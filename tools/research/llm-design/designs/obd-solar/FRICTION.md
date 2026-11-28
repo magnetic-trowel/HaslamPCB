@@ -28,7 +28,10 @@ thermal-corridor builder still reserves spokes unless it reads that rule: routin
 #27 decided: fetched footprints are kept as a record of the maker's land-pattern dimensions under
 `LicenseRef-EasyEDA-land-pattern` (LICENSING.md), with a REUSE `.license` sidecar that `fp-fetch` writes.
 
-**Open here**: #43 converter facts by role (API, in progress).
+#43 (`d.converter`: one declaration per converter writes its facts, cells, hot loops, near relations and terms;
+obd-solar's two converters use it, same 35 relations).
+
+**Open here**: none outside the corpus experiments.
 
 ## Log (in the order met)
 

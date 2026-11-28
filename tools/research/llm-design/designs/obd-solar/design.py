@@ -361,39 +361,37 @@ def calcs(d):
 
 def operating(d):
     k = d.haslam
-    k.net("CHG_OUT", 13.5, range_V=(11.5, 14.8), source="U201", from_="PV_IN", kind="switching", eta=(0.85, 0.92),
-          why="CN3767 non-synchronous buck, Schottky freewheel at 0.67 A")
-    k.net("VBUS", 12.0, range_V=(5.0, 12.1), source="U301", from_="VBAT", kind="switching", eta=(0.85, 0.94),
-          why="LTC3115-1 PWM efficiency 90-93 % at 0.3-1.5 A, 12 V in (DS p.35); 5/9/12 V PD levels")
+    # each converter once: rail and cell facts, hot loops, near relations, FB pickup, overshoot and Tj terms
+    f = d.find_part
+    u3, u2 = f("U301"), f("U201")
+    d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS", v_in=(11.5, 12.6, 24.0), v_out=(5.0, 12.0, 12.1),
+                i_out=(0.05, 1.0, 2.0), eta=(0.85, 0.94), f_sw_Hz=1e6, fb="USB/BB_FB", v_ref=1.0, abs_max_V=45,
+                tj_max_C=125,
+                hot_loops=[[u3["PVIN"], f("C306")["1"], f("C306")["2"], u3["PGND1"]],
+                           [u3["PVOUT"], f("C311")["1"], f("C311")["2"], u3["PGND4"]]],
+                near=[(f("L301"), "tight", "SW1/SW2 short (DS Fig. 17: inductor over the SW pins)"),
+                      (f("C304"), "tight"), (f("C305"), "tight")],
+                why="LTC3115-1 4-switch buck-boost: 12 V 1 A PD load (thermal limit) from a 12.6 V battery; 2 A at 5/9 V",
+                source="LTC3115-1 DS p.2 (VIN/PVIN/PVOUT 45 V, 125 C), p.3 (FB 1.0 V), p.35 (efficiency)")
+    d.converter("U201", "buck", vin="PV_IN", vout="CHG_OUT", v_in=(13.0, 16.5, 24.0), v_out=(11.5, 13.5, 14.8),
+                i_out=(0.01, 0.6, 0.75), eta=(0.85, 0.92), f_sw_Hz=300e3, fb="CHG/MPPT", v_ref=1.205, fb_rate="1 mW_eq/mV",
+                abs_max_V=33,
+                hot_loops=[[f("Q202")["S"], f("C202")["1"], f("C202")["2"], f("D202")["2"]]],
+                near=[(f("Q202"), "close", "DRV gate loop"), (f("C204"), "tight"), (f("L201"), "close")],
+                why="CN3767 non-synchronous buck, Schottky freewheel at 0.67 A; panel at the 16.5 V MPPT point",
+                source="CN3767 DS p.3 (VCC abs max 33 V), p.4 (MPPT 1.205 V, fosc 300 kHz)")
     k.net("+3V3", 3.3, source="U402", from_="VBAT", kind="linear", eta=(0.2, 0.3), why="TPS709 LDO")
-    k.cell("U201", "buck", I_A=(0.01, 0.6, 0.75), vin="PV_IN", vout="CHG_OUT", V_V=(13.0, 16.5, 24.0),
-           why="CN3767 buck: panel at the 16.5 V MPPT point, 0.67 A CC, up to 24 V Voc at float")
-    for cls in ("buck", "boost"):
-        k.cell("U301", cls, I_A=(0.05, 1.0, 2.0), vin="VBAT", vout="VBUS",
-               V_V=(11.5, 12.6, 24.0) if cls == "buck" else (5.0, 12.0, 12.1),
-               why="LTC3115-1 4-switch buck-boost: 12 V 1 A PD load (thermal limit) from a 12.6 V battery; 2 A at 5/9 V")
     # loads the evaluator cannot infer: without them its DC plan drew 50 mA + 30 mA and no track ran warm
     # (FRICTION.md #56)
     k.part("J301", I_A=(0.05, 1.0, 2.0), why="USB-C sink: 1 A at 12 V typical PD load, 2 A at 5/9 V (REQ-4)")
     k.cable("J101", 0.5, why="OBD-II pigtail, ~0.5 m")
     k.cable("J201", 5.0, why="panel lead on the dashboard/roof, <= 5 m")
     k.cable("J301", 1.0, why="USB-C cable")
-    k.term("T-FB", "limit", "pickup.peak", where={"net": "USB/BB_FB"}, max="12 mV", rate="2 mW_eq/mV",
-           why="1 % of the 1.0 V reference = 120 mV at 12 V out; PD allows 5 %", source="LTC3115-1 DS p.3 FB")
-    k.term("T-MPPT", "limit", "pickup.peak", where={"net": "CHG/MPPT"}, max="12 mV", rate="1 mW_eq/mV",
-           why="1 % of the 1.205 V MPPT reference = 165 mV on the panel", source="CN3767 DS p.4")
-    k.term("T-OS201", "hard", "overshoot.peak", where={"part": "U201"}, max="7.5 V",
-           source="CN3767 DS p.3 VCC abs max 33 V; PV_IN <= 25 V", why="33 - 25 - 0.5 V margin")
-    k.term("T-OS301", "hard", "overshoot.peak", where={"part": "U301"}, max="20 V",
-           source="LTC3115-1 DS p.2: VIN/PVIN/PVOUT 45 V, SW <= PVIN/PVOUT + 1.5 V for < 100 ns; VIN <= 24 V",
-           why="SW1 rides on PVIN <= 24 V: 45 - 24 - 0.5 V, rounded down")
     k.term("T-HEAT", "limit", "heat.track", max="20 K", rate="5 mW_eq/K",
            why="IPC-2221 conductor rise: net classes are sized for 10 C (BoardSpec.trace_rise_c), 20 K is the ceiling",
            source="IPC-2221; obd-solar FRICTION.md #31")
     k.term("T-DROP", "limit", "drop.rail", where={"rail": "VBUS"}, max="150 mV", rate="1 mW_eq/mV",
            why="VBUS drop from U301 to J301: 3 % of 5 V (USB PD allows 5 %)", source="USB PD vSafe5V")
-    k.term("T-TJ", "hard", "temp.junction", where={"part": "U*"}, max="125 C", source="LTC3115-1 DS p.2 (E/I grade 125 C)",
-           why="junction rating")
 
 
 def board(d):
@@ -406,19 +404,10 @@ def board(d):
 def placement(d):
     pl, f = d.place, d.find_part
     u3 = f("U301")
-    pl.hot_loop([u3["PVIN"], f("C306")["1"], f("C306")["2"], u3["PGND1"]])
-    pl.hot_loop([u3["PVOUT"], f("C311")["1"], f("C311")["2"], u3["PGND4"]])
-    pl.near(f("L301"), u3, "tight", note="SW1/SW2 short (DS Fig. 17: inductor over the SW pins)")
-    pl.near(f("C304"), u3, "tight")
-    pl.near(f("C305"), u3, "tight")
     pl.near(f("C303"), "U301.12", within_mm=3.0, note="VCC cap at the pin (DS p.11)")
     for r in ("R305", "R306", "R307", "R308", "R303", "C302", "R304", "C309"):
         pl.near(f(r), "U301.8", within_mm=6.0, note="FB/VC short, away from SW (DS p.11, Fig. 17)")
     u2 = f("U201")
-    pl.near(f("Q202"), u2, "close", note="DRV gate loop")
-    pl.near(f("C204"), u2, "tight")
-    pl.hot_loop([f("Q202")["S"], f("C202")["1"], f("C202")["2"], f("D202")["2"]])
-    pl.near(f("L201"), f("Q202"), "close")
     for r in ("R204", "R205"):
         pl.near(f(r), "U201.6", within_mm=5.0, note="MPPT node short")
     pl.near(f("R203"), u2, "close", note="CSP/BAT Kelvin")

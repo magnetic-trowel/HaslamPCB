@@ -590,6 +590,7 @@ class Design:
         self.waivers = []
         self.standby = []            # [StandbyBudget]
         self.zone_connects = []      # [(part or ref, [pad numbers], mode, why)]: d.zone_connect
+        self.converters = []         # [haslamsynth.converter.Converter]: d.converter
         self.derating = dict(DEFAULT_DERATING)
         self.boards = {}             # name -> BoardSpec, in declaration order
         from .placement import Placement
@@ -633,6 +634,12 @@ class Design:
         d = Domain(name, ref, **kw)
         self.domains[name] = d
         return d
+
+    def converter(self, ref, topology, **kw):
+        """One power converter declared once: rail and cell facts, hot loops, near relations and its pickup,
+        overshoot and junction terms (haslamsynth.converter); returns the Converter whose numbers calcs use."""
+        from .converter import converter
+        return converter(self, ref, topology, **kw)
 
     ZONE_MODES = {"solid": "solid", "thermal": "thermal_reliefs", "none": "none"}
 

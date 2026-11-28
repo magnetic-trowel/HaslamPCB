@@ -215,6 +215,24 @@ The build adds inferred relations (block groups, decoupling caps next to their I
 connectors on an edge) marked `source: auto`. `d.board(...)` records outline, layers, holes,
 height limits, enclosure and coating.
 
+### Power converters (`d.converter`)
+
+Declare each converter once; it writes the rail fact, its commutation cells, hot loops (requested tight near
+relations), near relations, and the feedback-pickup, switch-node-overshoot and junction terms, and returns an object
+whose numbers (`v_in`, `v_out`, `i_out`, `f_sw_Hz`, `eta`, `p_out`) the calcs use, so a part swap edits one call:
+
+```python
+u = d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS", v_in=(11.5, 12.6, 24), v_out=(5, 12, 12.1),
+                i_out=(0.05, 1, 2), eta=(0.85, 0.94), f_sw_Hz=1e6, fb="USB/BB_FB", v_ref=1.0, abs_max_V=45, tj_max_C=125,
+                hot_loops=[[u3["PVIN"], cin["1"], cin["2"], u3["PGND1"]]], near=[(l1, "tight", "DS Fig. 17")],
+                why="LTC3115-1 4-switch buck-boost", source="LTC3115-1 DS p.2-3, p.35")
+```
+
+Topologies: `buck`, `boost`, `buck_boost`, `half_bridge`, `linear`. Triples are (min, typ, max); `i_L` is the
+inductor current (defaults to `i_out`; give it for a boost). Terms are written only when their inputs are given; the
+docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
+and `d.place`.
+
 ### Pad connection to pours (`d.zone_connect`)
 
 `d.zone_connect(part_or_ref, pads, "solid"|"thermal"|"none", why=...)` overrides the zone's pad connection for those
