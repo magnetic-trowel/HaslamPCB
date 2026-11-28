@@ -584,3 +584,20 @@ def test_superlu_out_of_memory_is_a_memory_error(monkeypatch):
     monkeypatch.setattr(ES.sla, "splu", lambda *a, **k: (_ for _ in ()).throw(SystemError("something else")))
     with pytest.raises(SystemError):
         ES.splu_node_system(sp.identity(4, format="csc", dtype=complex))
+
+
+def test_the_window_budget_is_the_memory_really_available_unless_capped(monkeypatch):
+    """No made-up budget: a window plans for WINDOW_HEADROOM of what the process can still allocate (host, cgroup hard
+    limit, ulimit -v), so it keeps 0.0625 mm wherever the machine holds it; HASLAM_CELL_WINDOW_GB is an explicit cap."""
+    from haslam.excite import hotloop as HL
+    monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", None)
+    monkeypatch.setattr(HL, "_available_bytes", lambda: 100e9)
+    assert HL.window_budget() == pytest.approx(HL.WINDOW_HEADROOM * 100e9)
+    monkeypatch.setattr(HL, "_available_bytes", lambda: None)
+    assert HL.window_budget() is None                                   # nothing readable: the MemoryError fallback
+    monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", 6e9)
+    assert HL.window_budget() == 6e9
+    monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", 0.0)
+    assert HL.window_budget() is None
+    a = HL._available_bytes()                                           # this host: a positive number, at most its RAM
+    assert a is None or 0 <= a <= 2 ** 50

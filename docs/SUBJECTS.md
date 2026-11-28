@@ -3336,7 +3336,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - MAX_JOINS: [research/routing/haslam-last-mile#idea-and-how-it-works](research/routing/haslam-last-mile.md#idea-and-how-it-works)
 - max_passes: [routing/freerouting#internals](topics/routing/freerouting.md#internals)
 - MAX_RIP: [research/routing/haslam-last-mile#idea-and-how-it-works](research/routing/haslam-last-mile.md#idea-and-how-it-works)
-- MAX_WINDOW_BYTES: [research/physics/cell-window-memory#4-the-budget-and-the-fallback](research/physics/cell-window-memory.md#4-the-budget-and-the-fallback)
+- MAX_WINDOW_BYTES: [research/physics/cell-window-memory](research/physics/cell-window-memory.md)
 - max_work: [research/counted-budgets-2611#a-freerouting-work-budget](research/counted-budgets-2611.md#a-freerouting-work-budget)
 - maximum planar subset: [routing/net-ordering#ordering-inside-routers](topics/routing/net-ordering.md#ordering-inside-routers)
 - MaximumThreads: [verification/dev-eval-protocol#compute-on-the-benchmark-host](topics/verification/dev-eval-protocol.md#compute-on-the-benchmark-host)

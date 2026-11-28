@@ -51,9 +51,14 @@ nodes, 2 and 4 layers) it reads 1.02-2.3x the measured peak (median 1.2x); obd-s
 
 ## 4. The budget and the fallback
 
-1. `MAX_WINDOW_BYTES` = 6 GB (`HASLAM_CELL_WINDOW_GB`; 0 turns it off): a window estimated over it is refused
+1. The budget is the memory really available when the window starts (`window_budget`): `WINDOW_HEADROOM` (0.85) of the
+   least of the host's MemAvailable, the cgroup's hard `memory.max` less its use, and `ulimit -v` less the process size
+   (`_available_bytes`; haslamq's soft `memory.high` lease is no limit). A window estimated over it is refused
    (`WindowTooLarge`) and solved at the next coarser pitch, as past `MAX_CELLS`; at the board's pitch the board values
-   stand. A fixed number, not the host's free memory: a board's pitch never depends on its host's load.
+   stand. So full resolution wherever the machine holds it (on the shared host, about 135 GB), coarser only where it
+   cannot (obd-solar's 15 GB cloud container). `HASLAM_CELL_WINDOW_GB` sets an explicit cap instead (0: none). A first
+   version used a fixed 6 GB so that a pitch never depends on the host; it coarsened obd-solar's three cells to 0.125 mm
+   on a 251 GB host and was rejected: no made-up resolution budgets.
 2. A `MemoryError` inside a window solve (an allocation failing under a ulimit or a container limit) falls back the
    same way. SuperLU reports a failed allocation inside gstrf as `SystemError: gstrf was called with invalid arguments`
    (obd-solar's 978k-node window under a 14 GB address limit); `haslam.em.solve.splu_node_system` raises it as the
