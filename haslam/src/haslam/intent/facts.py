@@ -78,7 +78,8 @@ def load_doc(path):
     if not p.exists():
         return None
     from .objective import load
-    doc = load(json.loads(p.read_text()))
+    # a bad relation drops only itself (listed in doc["relations_dropped"]); the facts and terms stay
+    doc = load(json.loads(p.read_text()), bad_relations="drop")
     check_facts(doc.get("facts") or {})
     return doc
 

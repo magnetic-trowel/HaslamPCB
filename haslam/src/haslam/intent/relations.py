@@ -230,10 +230,13 @@ def for_brief(board_path):
         return None
     from .objective import IntentError, load
     try:
-        it = load(json.loads(p.read_text()))
+        it = load(json.loads(p.read_text()), bad_relations="drop")
     except (IntentError, ValueError, OSError) as e:
         return dict(origin=p.name, error=f"{type(e).__name__}: {e}")
     if not it.get("relations") and not it.get("defaults_off"):
         return None
-    return dict(origin=p.name, intent={k: it[k] for k in ("schema", "relations", "defaults_off", "sections", "terms",
-                                                          "generation") if k in it})
+    out = dict(origin=p.name, intent={k: it[k] for k in ("schema", "relations", "defaults_off", "sections", "terms",
+                                                         "generation") if k in it})
+    if it.get("relations_dropped"):          # reported, not fatal: the other relations and the facts still apply
+        out["dropped"] = it["relations_dropped"]
+    return out
