@@ -704,6 +704,12 @@ class Checker:
             if not self.fp.has(defn.footprint):
                 self.add("lib.footprint_missing", "error", f"{who}: footprint {defn.footprint} not in KiCad libraries", [p.ref])
                 continue
+            if defn.footprint.startswith("custom:") and not (getattr(defn, "source", None) or {}).get("footprint"):
+                # a land pattern drawn without a cited drawing can make a board the part does not fit or plug into
+                # (obd-solar FRICTION.md #15): name the drawing (datasheet page/figure, vendor file, generator)
+                self.add("lib.footprint_uncited", "warning",
+                         f"{who}: custom footprint {defn.footprint} cites no drawing: add source={{'footprint': "
+                         f"'<datasheet page/figure, vendor CAD file or generator it was made from>'}}", [p.ref])
             pads = self.fp.pads(defn.footprint)
             pins = {x.number for x in p.pins}
             missing = sorted(pins - pads, key=_natkey)

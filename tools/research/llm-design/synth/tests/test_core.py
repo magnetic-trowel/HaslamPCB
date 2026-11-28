@@ -759,3 +759,25 @@ def test_stale_mention_after_part_swap(tmp_path):
     f = stale_mentions(d, tmp_path, out)
     assert sorted(x.message.split(" names")[0] for x in f) == ["DESIGN.md:1", "design.py:1"]
     assert all(x.check == "part.stale_mention" and x.severity == "warning" for x in f)
+
+
+
+def test_custom_footprint_needs_a_cited_drawing():
+    """A custom land pattern with no cited drawing is a warning (obd-solar FRICTION.md #15)."""
+    class Sym:                                  # stand-ins for the KiCad libraries: the parts use generated symbols
+        def has(self, name): return True
+    class FP:
+        def has(self, name): return True
+        def pads(self, name): return {"1", "2"}
+    d = Design("fpcite")
+    d.domain("D", ref="GND")
+    gnd = d.net("GND", domain="D", v=0, kind="ground")
+    a = d.net("A", domain="D", v=1)
+    b = d.block("x")
+    for src in (None, {"footprint": "DS p.12 Fig. 30"}):
+        r = b.add(PartDef(mpn=f"X{bool(src)}", category="resistor", footprint="custom:X", value="1k",
+                          pins=[PinDef(1, "A"), PinDef(2, "B")], source=src))
+        a.connect(r[1]); gnd.connect(r[2])
+    ck = Checker(d.finalize(), symlibs=Sym(), fplibs=FP())
+    ck.check_library()
+    assert [f.message.split(" ")[0] for f in ck.findings if f.check == "lib.footprint_uncited"] == ["R101"]   # the uncited one only

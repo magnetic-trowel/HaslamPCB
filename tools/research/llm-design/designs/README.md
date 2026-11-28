@@ -14,6 +14,8 @@ Boards designed from plain-language briefs with [`haslamsynth`](../synth/README.
 
 Taking a design to a routed board: the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
 
+Parts already carded and cited (copy before re-reading datasheets), and parts rejected after reading: [BLOCKS.md](BLOCKS.md).
+
 Write-up: [docs/research/llm-design](../../../../docs/research/llm-design/README.md).
 Licensing: our files are GPL-3.0-or-later (docs CC-BY-4.0); the Phoenix Contact footprint in
 `liion-balancer/footprints/` is copied from the KiCad library (CC-BY-SA-4.0 with the KiCad

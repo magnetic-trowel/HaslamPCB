@@ -187,6 +187,8 @@ def run(lcsc, design=None, out=None, name=None, check_part=None, force=False, re
     log(f"{lcsc}: EasyEDA package {ee_name} -> {path} ({head} format)")
     log(f"  use footprint=\"{lib}:{fp_name}\"; {len(pads)} pads: "
         + " ".join(check_pads(pads, {})[1]))
+    log(f"  card: source={{'footprint': 'EasyEDA/LCSC {lcsc} via haslamsynth fp-fetch; checked against <datasheet "
+        f"page/figure>'}}")
     log(f"  {LICENCE_NOTE}")
     log("  check the land pattern against the datasheet's recommended footprint before ordering boards")
     if pins is None:

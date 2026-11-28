@@ -10,44 +10,19 @@ Keys: friction, e2e, obd-solar, onboarding, token cost, tooling gaps
 Severity: **H** = can produce a bad board or blocks the pipeline; **M** = costs a lot of time/tokens; **L** = annoyance.
 Tag `[tool]` = would be better as a command than as LLM work.
 
-## Summary for HaslamPCB (ranked by bad-board risk)
+## Status (2026-11-28)
 
-**Fixed in this run** (branch `obd-solar-e2e`, one commit each, tests added):
+**Fixed** on `obd-solar-e2e` (see each entry; tests added): #2-9, #10-11, #13, #16-20, #22-26, #28-32, #36-40, #42,
+#44-45, #47-53, #65-66, #68-71, #73, #75-77. #21 needed nothing.
 
-| Problem | Fix | Commit |
-|---|---|---|
-| Power nets routed at 0.127 mm while every gate passed (#31) | `width_check.py` post-route gate (IPC-2221 vs each net's `i_max`), run by `layout.sh`, required by `pipeline.py` | `a2e5ed6` |
-| Net classes sized for a current bucket (3.3 A → 2.8 mm), unreachable, so routers necked whole nets (#36) | widths from each net's real current; `BoardSpec.trace_rise_c` | `fb25efc` |
-| Only 2 of ~14 fab limits written; "DRC clean" meant clean vs KiCad defaults (#37) | fab profiles (`jlc-2layer-1oz.json`, cited): board setup, `.kicad_dru`, board file; preflight `board.fab` | `304f23e` |
-| Stages and gates were prose; steps skipped, fab files written anyway (#39) | `pipeline.py`: stages in order, gate records, refusal, fab last | `38a4e38` |
-| One board size, chosen once; absolute coordinates made resizing manual (#40) | edge-anchored `board.json` (`board_spec.py`), `size_search.py` | `cd36b35` |
-| haslam ignored a buck-boost whose output pin is `PVOUT` (#45) | `OUT_PIN` matches `P?VOUT`; also on `gfix-pvout-cell` for its own experiment | `10561d8` |
-| Current check charged every pin with its net's total (4 A on a 20 mA zener) (#19, #29) | path current for 2-terminal parts, contact split for connectors | `5c1ad72` |
-| `HASLAM_KICAD_WRAP` unset on apt installs: layout's DRC died silently (#7, #32); KiCad libraries not installed (#6) | `setup.sh` writes it and installs the libraries | `02e163b` |
-| Gradle's parallel fetches got 429s from Maven Central (#9, #28) | one worker in the installer; CLAUDE.md fetching rule | `4e3c61f` |
+**With the corpus experiments on the shared host** (routing/placement/evaluator behaviour; results in
+[power-net-track-width.md](../../../../../docs/research/routing/power-net-track-width.md) W9 and the experiment folders):
+#54-57 placer physics, joint loop, evaluator DC plan and memory; #59-64, #67, #72 router widths, widening, pours;
+#60 on `gfix-route-width`; #41 vendor power-stage layouts; #34 last-mile connectivity.
 
-| haslam ignored hot loops; the placer's cell terms barely price them (#54) | haslamsynth writes hot loops as requested `near` relations; `near(requested=True)` | `af417e4` |
-| Evaluator OOM at 0.0625 mm windows; DC plan injected 80 mA, so no track ran warm (#52, #56, #57) | 0.125 mm windows in layout.sh/pipeline.py; obd-solar load fact and heat/drop terms; evaluator now flags 200 K tracks (#62) | log #57, #62 |
-| Freerouting necks whole power nets (start_necked, pin ties) (#59, #60) | `power_copper` post-pass in layout.sh (partial); router fix on branch `gfix-route-width` (experiment pending) | `896a21d`, `5895488` |
-| LTC3115-1 PWM/SYNC tied low (Burst Mode) passed every gate; found by the review stage (#53) | design fixed; review is a pipeline gate | `a62d9fc` |
-
-**Open, highest value first:**
-
-1. **Router widths** (#59-61): run the `gfix-route-width` experiment; then neck only at pad entry and widen elsewhere
-   (a design study of that is under way, building on the fanout and centreline pad-entry work).
-1. **Joint-loop acceptance and placer physics** (#54, #55): refuse windows that break relations or push victims over
-   budget; budget cells at careful practice; pull bulk caps to their converters. Experiments.
-1. **Evaluator** (#56, #57): use cell currents for otherwise unloaded rails; memory-based window cap; haslamsynth
-   emits heat.track/drop.rail terms by default.
-2. **Power stages as vendor reference layouts / copper areas** (#41): converters whose datasheet layout is pour-based
-   cannot be drawn track by track.
-3. **Part selection tools** (#10, #11, #12, #42): `parts search` with pitch/function filters, a caching `datasheet`
-   fetcher with mirrors (LCSC and ST were unreachable), `fp-fetch` via easyeda2kicad with legacy-format upgrade (#16, #18).
-4. **A standby-current budget check** from per-part off-state currents (#13: LM74610's 60-110 µA reverse leakage).
-5. **Interval arithmetic in the rule checks** (#19, #43): bootstrap/switch domains summed to impossible voltages twice.
-6. **Pin-name robustness in haslam**: warn when an IC with switch nodes and an inductor yields no cell (#45).
-7. **Layout run time and evaluation as its own job** (#33); last-mile connectivity agrees with KiCad (#34).
-8. **Onboarding**: one setup command (#5), an API cheat sheet (#3), the `Blk` helper in the library (#4).
+**Open here** (tooling, checks, docs), in log order: #1 (nothing to do), #12 known-good building blocks, #14 and #15
+cited facts and drawings, #27 fetched-footprint licence policy, #33 run time and progress, #35 basic-value suggestions,
+#43 converter facts by role, #46 pins served by a track, #58 relation errors drop the whole intent, #74 (summary).
 
 ## Log (in the order met)
 
