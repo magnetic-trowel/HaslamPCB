@@ -38,3 +38,18 @@ def test_width_choice_ignores_a_non_positive_opt():
     assert w == 0.25 and mn == 0.127
     w, _, _ = constraints._width_choice(None, SimpleNamespace(min=0.127, max=None, opt=-1e-6), 0.25)
     assert w == 0.25
+
+
+def test_priority_wide_names_only_classes_wider_than_the_narrowest():
+    from haslam.route import bridge as B
+    from haslam.route.constraints import Plan, RoutingClass
+    p = Plan(copper=["F.Cu", "B.Cu"])
+    mk = lambda n, w, nets: RoutingClass(n, nets, n, {"F.Cu": w, "B.Cu": w}, (0.6, 0.3))   # noqa: E731
+    p.classes = {"sig": mk("sig", 0.25, ["a"]), "pwr": mk("pwr", 0.8, ["b"]), "mid": mk("mid", 0.3, ["c"]),
+                 "empty": mk("empty", 2.0, [])}
+    assert B.priority_wide_classes(p, {}) == []
+    assert B.priority_wide_classes(p, {"priority_wide": 1.5}) == ["pwr"]
+    assert B.priority_wide_classes(p, {"priority_wide": 1.1}) == ["mid", "pwr"]
+    s = B.router_settings(p, {"priority_wide": 1.5})
+    assert s["autorouter.priority_net_classes"] == "pwr"
+    assert "autorouter.priority_net_classes" not in B.router_settings(p, {})
