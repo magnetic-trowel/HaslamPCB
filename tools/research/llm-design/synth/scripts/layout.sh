@@ -41,6 +41,11 @@ OUT=$OUTD/$STEM.kicad_pcb
 # haslam's default budget: 8000 s x sqrt(footprints / 40) of counted work, of which restart.py gets 9/40
 NFP=$(grep -c '^\s*(footprint ' "$IN")
 T=${HASLAM_TIME:-$(python3 -c "import math; print(int(8000 * math.sqrt(max($NFP, 1) / 40) * 9 / 40))")}
+# progress: every stage prints "[layout] +Ns STAGE" and appends to eval/timing.tsv (stage, start s), so a long run
+# shows where it is and what each stage cost (FRICTION.md #33)
+T0=$(date +%s); : > "$OUTD/eval/timing.tsv"
+stage() { local n=$(( $(date +%s) - T0 )); echo "[layout] +${n}s $1"; printf '%s\t%s\n' "$1" "$n" >> "$OUTD/eval/timing.tsv"; }
+echo "[layout] $NFP footprints; place-and-route budget ${T} s of counted work (restart.py, 4 attempts in parallel)"
 E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING=$FORK PYTHONPATH=$SRC/haslam/src NUMBA_CACHE_DIR=$OUTD/numba $PY"
 # HASLAM_LAYOUT_SET="k=v k=v": extra --set options for every haslam command this script runs (e.g. bridge.neckdown=1
 # for a recipe variant), so a variant needs no edit of this script. joint.cli takes them as given; the route.cli
@@ -56,6 +61,7 @@ RES="if [ \"\$HASLAM_RESUME\" = 1 ]; then $E -m haslam.route.cli route @BEST@ @O
 # each Freerouting run's log and result file (with its settings snapshot) for layout_settings.py: restart.py points
 # this at each attempt's own folder, so this one catches the rest (open-alt phase, resumes); logging only
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
+stage place_route
 cd "$OUTD/work"
 env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$IN" --output "$OUT" --time "$T" --seed "$SEED" \
   --parallel 4 --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement \
@@ -63,12 +69,14 @@ env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$IN" --o
   --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0$JS; fi" \
   --open-alt "$E -m haslam.joint.cli run @IN@ @OUT@ --start @BEST@ --seed @SEED@ --time @TIME@ --no-modules --report @REPORT@$JS" \
   -- "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules$JS; fi"
+stage settings
 # which Freerouting settings each stage actually ran with (eval/settings.json, .txt)
 python3 "$SCRIPTS/layout_settings.py" "$OUTD" > "$OUTD/eval/settings.txt" 2>&1 || true
 # widen power copper into the space the routing left (haslam.route.power_copper, DRC-gated): Freerouting necks whole
 # power nets to the board minimum (start_necked, FRICTION.md #59); on obd-solar this took VBAT's 0.127 mm length
 # from 179 to 104 mm with DRC unchanged. HASLAM_POWER_COPPER=0 skips it. The output keeps the board's stem so the
 # post-pass reads the same project rules.
+stage power_copper
 if [ "${HASLAM_POWER_COPPER:-1}" = 1 ] && [ -f "$OUT" ]; then
   PC=$OUTD/work/power_copper; mkdir -p "$PC"
   for e in kicad_pro kicad_dru haslam_intent.json; do [ -f "$OUTD/$STEM.$e" ] && cp "$OUTD/$STEM.$e" "$PC/$STEM.$e"; done
@@ -86,6 +94,7 @@ fi
 # unless that splits a net, and move flagged silkscreen references clear of pads, silk and the edge, else to Fab; OUT
 # is kept only when KiCad's DRC is no worse (FRICTION.md #49). HASLAM_FINISH_BOARD=0 skips it; HASLAM_SILK_REF
 # (place|fab|hide|keep) and HASLAM_SILK_VALUE (keep|fab|hide) choose the silkscreen policy.
+stage finish
 if [ "${HASLAM_FINISH_BOARD:-1}" = 1 ] && [ -f "$OUT" ]; then
   FB=$OUTD/work/finish; mkdir -p "$FB"
   for e in kicad_pro kicad_dru; do [ -f "$OUTD/$STEM.$e" ] && cp "$OUTD/$STEM.$e" "$FB/$STEM.$e"; done
@@ -95,12 +104,15 @@ if [ "${HASLAM_FINISH_BOARD:-1}" = 1 ] && [ -f "$OUT" ]; then
     cp "$OUT" "$OUTD/work/$STEM.before_finish.kicad_pcb" && cp "$FB/$STEM.kicad_pcb" "$OUT"
   fi
 fi
+stage drc
 ( ulimit -v 40000000; $HASLAM_KICAD_WRAP kicad-cli pcb drc --format json --schematic-parity --refill-zones \
     -o "$OUTD/eval/drc.json" "$OUT" ) > "$OUTD/eval/drc.log" 2>&1 || true
+stage review
 # review images of every routed board (eval/review-top.png, review-bottom.png: pads, tracks, courtyards, references,
 # pours outlined; FRICTION.md #51); HASLAM_REVIEW=0 skips them
 [ "${HASLAM_REVIEW:-1}" = 1 ] && [ -f "$OUT" ] && python3 "$SCRIPTS/review_render.py" "$OUT" "$OUTD/eval" \
   > "$OUTD/eval/review.log" 2>&1 || true
+stage gates
 # fills in the file for the width gate (routers and power_copper leave zones unfilled)
 $HASLAM_KICAD_WRAP python3 "$SCRIPTS/refill.py" "$OUT" > /dev/null 2>&1 || true
 # small two-terminal parts with asymmetric pad copper (solid pour on one pad only: tombstoning in reflow, FRICTION.md
@@ -117,6 +129,7 @@ WI=; for f in "$(dirname "$IN")/width_injections.json" "$(dirname "$IN")/../widt
 export PYTHONPATH=$SRC/haslam/src
 # HASLAM_EVAL=0 skips the physics evaluation (tens of minutes): size_search.py judges each size on DRC and width
 # first and scores physics once, at the chosen size
+stage physics
 if [ "${HASLAM_EVAL:-1}" = 1 ]; then
 INT=$OUTD/$STEM.haslam_intent.json; [ -f "$INT" ] || INT=
 # cell windows at 0.125 mm (HASLAM_CELL_PITCH): the default 0.0625 mm window of a spread-out cell needed > 8.5 GB and
@@ -125,3 +138,4 @@ INT=$OUTD/$STEM.haslam_intent.json; [ -f "$INT" ] || INT=
   -o "$OUTD/eval/excite.json" > "$OUTD/eval/excite.txt"
 "$PY" -u -W ignore -m haslam.intent status "$OUTD/eval/excite.json" ${INT:+--intent "$INT"} --detailed -o "$OUTD/eval/status.json"
 fi
+stage done

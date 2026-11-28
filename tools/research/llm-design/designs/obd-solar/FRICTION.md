@@ -20,9 +20,12 @@ Tag `[tool]` = would be better as a command than as LLM work.
 #54-57 placer physics, joint loop, evaluator DC plan and memory; #59-64, #67, #72 router widths, widening, pours;
 #60 on `gfix-route-width`; #41 vendor power-stage layouts; #34 last-mile connectivity.
 
-**Open here** (tooling, checks, docs), in log order: #1 (nothing to do), #12 known-good building blocks, #14 and #15
-cited facts and drawings, #27 fetched-footprint licence policy, #33 run time and progress, #35 basic-value suggestions,
-#43 converter facts by role, #46 pins served by a track, #58 relation errors drop the whole intent, #74 (summary).
+Fixed after the status pass: #12 (designs/BLOCKS.md), #15 (`lib.footprint_uncited`), #33 (layout.sh stage progress and
+eval/timing.tsv; layout and physics were already separable with HASLAM_EVAL=0 and pipeline.py's physics stage), #35
+(`haslamsynth jlc` nearest basic values), #58 (`load(..., bad_relations="drop")`).
+
+**Open here**: #27 fetched-footprint licence policy (a decision), #43 converter facts by role (API), #46 pins served by a
+track instead of a thermal (board rules).
 
 ## Log (in the order met)
 
