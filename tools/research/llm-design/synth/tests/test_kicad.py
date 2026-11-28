@@ -171,3 +171,20 @@ def test_obd_solar_correlation_zener_and_standby():
     info = next(x for x in f if x.check == "standby.budget" and x.severity == "info")
     assert "11.8 uA typical" in info.message and "R214/R215 1.15 uA" in info.message
     assert not [x for x in f if x.check == "standby.undeclared"]
+
+
+def test_width_check_judges_length_piecewise():
+    """A long pad-to-pad run is not exempt just because both ends sit in pads; a track half under a pour gets
+    credit for that half (obd-solar width gate)."""
+    shapely = pytest.importorskip("shapely")
+    import importlib.util
+    from shapely.geometry import LineString, Point, box
+    spec = importlib.util.spec_from_file_location("width_check", Path(__file__).parents[1] / "scripts/width_check.py")
+    wc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wc)
+    seg = LineString([(0, 0), (20, 0)])
+    reach = Point(0, 0).buffer(1.0).union(Point(20, 0).buffer(1.0))          # pads at both ends, 1 mm neck reach
+    under, near, short = wc.split_narrow(seg, None, reach)
+    assert under == 0 and abs(near - 2.0) < 0.01 and abs(short - 18.0) < 0.01
+    under, near, short = wc.split_narrow(seg, box(5, -1, 15, 1), reach)     # middle 10 mm under a pour
+    assert abs(under - 10.0) < 0.01 and abs(near - 2.0) < 0.01 and abs(short - 8.0) < 0.01

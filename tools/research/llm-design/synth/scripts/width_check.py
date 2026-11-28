@@ -23,8 +23,8 @@ Current per segment (`--basis branch`, the default):
 - A net with no usable injections (no source and load on it) is judged by its `i_max` on every segment (`basis:
   net`, the conservative fallback); `--basis net` does that for every net.
 Required width: IPC-2221, I = k dT^0.44 A^0.725 (A in mil^2, k 0.048 outer / 0.024 inner), 35 um copper unless the
-board's stackup says otherwise, rise `--rise` (default the netlist's board.trace_rise_c, else 10 C). A segment whose
-two ends lie within `--neck` mm of a same-net pad is exempt (fine-pitch escapes); a segment lying >= 90 % under a
+board's stackup says otherwise, rise `--rise` (default the netlist's board.trace_rise_c, else 10 C). The length of a
+segment within `--neck` mm of a same-net pad is exempt (fine-pitch escapes; the rest of the segment is judged); the length under a
 same-net filled zone is counted as poured (the pour carries the current; zones must be filled in the file). Exit status 1 when any judged net has a non-exempt segment narrower than needed.
 """
 from __future__ import annotations
@@ -47,12 +47,24 @@ def ipc2221_width_mm(amps, rise_c, copper_um, outer=True):
     return area_mil2 / (copper_um / 1000 / MIL) * MIL
 
 
+def split_narrow(seg, pour, reach):
+    """(under a pour, within neck reach of a pad, too narrow) lengths of one too-narrow segment, in that order of
+    precedence; pour and reach are shapely geometries or None."""
+    rest, under = seg, 0.0
+    if pour is not None and not pour.is_empty:
+        under = min(seg.intersection(pour).length, seg.length)
+        rest = seg.difference(pour)
+    near = min(rest.intersection(reach).length, rest.length) if (reach is not None and not rest.is_empty) else 0.0
+    return under, near, max(0.0, rest.length - near)
+
+
 def _key(a, b):
     return (round(a[0], 4), round(a[1], 4), round(b[0], 4), round(b[1], 4))
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None):
-    from shapely.geometry import Point
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
     from haslam.board.kicad_file import load
     from haslam.route import power_copper as P
 
@@ -96,7 +108,9 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
                     cur[_key(c[0], c[-1])] = i * scale
                 used = "branch"
         geoms = [g for _tk, g, _l in pads[net]]
+        reach = unary_union([g.buffer(neck) for g in geoms]) if geoms else None
         fills = pc.fills.get(net) or {}               # {layer: [polygons]} of this net's filled zones
+        pour = {lay: unary_union(polys) for lay, polys in fills.items() if polys}
         r = {"i_max": i_net, "basis": used, "zone": bool(fills), "min_mm": math.inf, "short_mm": 0.0,
              "exempt_mm": 0.0, "poured_mm": 0.0, "total_mm": 0.0, "need_max_mm": 0.0}
         for t in mine:
@@ -107,26 +121,21 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             r["total_mm"] += L
             r["min_mm"] = min(r["min_mm"], t.width)
             r["need_max_mm"] = max(r["need_max_mm"], need)
-            if t.width + 1e-6 < need and fills.get(t.layer) and L > 0:
-                # a track under a same-net pour: the pour carries the current (power_copper's zones into pads,
-                # FRICTION.md #68); counted as poured where >= 90 % of its length lies inside the fill
-                from shapely.geometry import LineString
-                from shapely.ops import unary_union
-                inside = LineString([t.start, t.end]).intersection(unary_union(fills[t.layer])).length
-                if inside >= 0.9 * L:
-                    r["poured_mm"] += L
-                    continue
-            if t.width + 1e-6 < need:
-                d = [min((g.distance(Point(xy)) for g in geoms), default=math.inf) for xy in (t.start, t.end)]
-                if max(d) <= neck:
-                    r["exempt_mm"] += L
-                else:
-                    r["short_mm"] += L
+            if t.width + 1e-6 < need and L > 0:
+                # judge the too-narrow length piece by piece: the part under a same-net filled pour is carried by
+                # the pour (power_copper's zones into pads, FRICTION.md #68), the part within `neck` of a same-net
+                # pad is a fine-pitch escape, the rest is too narrow. (Judging whole segments by their end points
+                # exempted a straight pad-to-pad run of any length; an all-or-nothing 90 % pour rule gave no credit
+                # to a track half under a pour.)
+                under, near, short = split_narrow(LineString([t.start, t.end]), pour.get(t.layer), reach)
+                r["poured_mm"] += under
+                r["exempt_mm"] += near
+                r["short_mm"] += short
         for k in ("min_mm", "short_mm", "exempt_mm", "poured_mm", "total_mm", "need_max_mm"):
             r[k] = round(r[k], 3)
         # a net with pours is judged too: only its tracks outside the pours can fail (a whole-board GND pour covers
         # all of them); "zone" now just marks that pours carry part of it
-        r["verdict"] = "fail" if r["short_mm"] > 0 else "pass"
+        r["verdict"] = "fail" if r["short_mm"] > 0.1 else "pass"     # ignore slivers between pour edges and pad reach
         out[net] = r
     fails = sorted(n for n, r in out.items() if r["verdict"] == "fail")
     return {"rise_c": rise, "neck_mm": neck, "stub": stub, "basis": basis, "nets": out, "fail": fails}

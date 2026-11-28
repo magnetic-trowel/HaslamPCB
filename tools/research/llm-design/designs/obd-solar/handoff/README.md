@@ -22,10 +22,10 @@ may be committed. Generated on branch `obd-solar-e2e` with KiCad 10.0.8 and the 
 | `unplaced/bom.csv`, `fp-lib-table`, `sym-lib-table` | BOM with LCSC numbers; library tables (custom footprints in `../footprints/custom.pretty`) | haslamsynth |
 | `routed-s1/obd-solar.kicad_pcb` | seed 1 of `layout.sh` (restart.py recipe, HASLAM_TIME 1200), **before** any power-copper post-pass; this is the board measured in the research doc | `layout.sh` |
 | `routed-s1/eval/drc.json` | KiCad DRC with schematic parity: 4 `starved_thermal`, 0 unconnected, parity 0 | kicad-cli |
-| `routed-s1/eval/width.json`, `width.txt` | branch-current width gate: 7 nets too narrow (VBAT 69.7 mm, VBUS 20.9, CHG_OUT 41.7, BB_SW2 25.8, OBD_RAW 8.6, BB_SW1 6.8, ...) | `width_check.py` |
+| `routed-s1/eval/width.json`, `width.txt` | branch-current width gate, length judged piece by piece (FRICTION.md #75): 6 nets too narrow (VBAT 64.2 mm, CHG_OUT 40.0, BB_SW2 25.7, VBUS 18.9, OBD_RAW 6.6, BB_SW1 5.0) | `width_check.py` |
 | `routed-s1/eval/excite.json`, `status.json` | physics evaluation (0.125 mm cell windows): hottest track 199.6 K, VBUS drop 266 mV, U301 Tj 185 C, FB pickup 259 mV, copper loss 1.76 W | `haslam.excite.evaluate`, `haslam.intent status` |
-| `variants/widen/` | `routed-s1` after `power_copper` (widen mode): VBAT 68.2 / VBUS 15.5 / CHG_OUT 11.2 mm too narrow, DRC 4 | `haslam.route.power_copper` |
-| `variants/zones-into-pads/` | after `power_copper --mode vector --vector-out zones --no-neck` (67 zones pour into SMD pads): 65.2 / 11.8 / 8.3 mm, DRC 3 | same |
+| `variants/widen/` | `routed-s1` after `power_copper` (widen mode): VBAT 55.9 / VBUS 13.3 / CHG_OUT 9.3 mm too narrow, DRC 4 | `haslam.route.power_copper` |
+| `variants/zones-into-pads/` | after `power_copper --mode vector --vector-out zones --no-neck` (67 zones pour into SMD pads): 41.0 / 8.9 / 4.1 mm (18.3 mm of VBAT under pours), DRC 3 | same |
 
 `../width_injections.json` gives the DC current paths the evaluator's plan does not model (OBD feed, VBAT, PV_IN, CHG_OUT,
 switch nodes); `width_check.py` needs it for branch-current judging of those nets.
@@ -58,5 +58,7 @@ then `board`, `preflight`, `layout` (see the script's docstring for the gates).
    intent; its copy of the intent file is the current one (used for the evaluation). The unplaced board's intent is current.
 2. Zones written by power_copper are unfilled until refilled (`synth/scripts/refill.py`, KiCad's Python); the variant boards
    here are refilled.
-3. Smoke A/B of the router change (`gfix-route-width` + `bridge.neckdown=1` vs the current recipe) on `unplaced/` was running when
+3. The numbers in the research doc (W1-W7a) were measured with the earlier gate, which exempted whole segments by
+   their end points and credited pours only to tracks >= 90 % covered; the files here use the corrected gate.
+4. Smoke A/B of the router change (`gfix-route-width` + `bridge.neckdown=1` vs the current recipe) on `unplaced/` was running when
    this package was written; results go into FRICTION.md.
