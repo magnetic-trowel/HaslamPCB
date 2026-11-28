@@ -448,6 +448,54 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
     return pins
 
 
+def _divider_tap(b: _B, ic: str, net: str):
+    """The controller pin that senses `net` through a resistive divider, or None: a resistor from `net` to a tap net
+    that holds a pin of `ic` and a resistor (or a resistor chain) to ground, and nothing but resistors, capacitors and
+    `ic` (a feedback network). Topology only: the pins' names are not read."""
+    for p in b.nl.pins(net):
+        if b.k(p.ref) != 'resistor' or len(b.nl.parts[p.ref].nets) != 2:
+            continue
+        tap = b.nl.other_net(b.nl.parts[p.ref], net)
+        if not tap or tap in b.g or tap == net:
+            continue
+        pins = b.nl.pins(tap)
+        mine = [q for q in pins if q.ref == ic]
+        others = [q for q in pins if q.ref not in (ic, p.ref)]
+        if not mine or any(b.k(q.ref) not in ('resistor', 'capacitor') for q in others):
+            continue
+        for q in others:
+            if b.k(q.ref) != 'resistor':
+                continue
+            far = b.nl.other_net(b.nl.parts[q.ref], tap)
+            if far in b.g or (far and any(b.k(x.ref) == 'resistor' and b.nl.other_net(b.nl.parts[x.ref], far) in b.g
+                                          for x in b.nl.pins(far) if x.ref != q.ref)):
+                return mine[0]
+    return None
+
+
+def _out_pins(b: _B, ic: str, exclude: set, in_nets=()):
+    """Output pins of a converter controller, by what they do, not only by name: a pin is an output when its name says
+    so (OUT_PIN), or its electrical type is power_out, or its inferred role is supply_out, or, with no such pin, the
+    controller senses its net through a feedback divider (_divider_tap) and the net carries capacitors to ground or is
+    the far end of the controller's inductor (_downstream_of). Pad-number-only libraries (Eagle and Altium imports,
+    obd-solar FRICTION #45's PVOUT) are recognised by the last rule. Ranked: stated (name, type, role) before inferred;
+    then more capacitors."""
+    part = b.nl.parts[ic]
+    cand = [p for p in part.active_pins() if p.net and p.net not in b.g and p.net not in exclude and p.net not in in_nets]
+    stated = [p for p in cand if OUT_PIN.match(p.fn) or p.ptype == 'power_out' or b.r.sem(p) == 'supply_out']
+    pins = stated
+    if not pins:
+        seen = set()
+        for p in cand:
+            if p.net in seen:
+                continue
+            seen.add(p.net)
+            if _divider_tap(b, ic, p.net) is not None and (b.r.caps_to.get(p.net) or _downstream_of(b, p.net, ic)):
+                pins.append(p)
+    pins.sort(key=lambda p: (not OUT_PIN.match(p.fn), -len(b.r.caps_to.get(p.net, ())), _natkey(p.number)))
+    return pins
+
+
 def _downstream_of(b: _B, net, ic, depth=4) -> bool:
     """True when `net` is the far end of one of `ic`'s power inductors, or derives from one through series
     parts: the converter's own output, which cannot be its input. (A PMIC's VSYS output still feeds its bucks.)"""
@@ -663,7 +711,7 @@ def _converter(b: _B, L, lpart, swn, other):
         best = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))
         if best and (len(best) == 1 or best[0][1] > best[1][1]):
             vin_pins = [p for p in b.nl.parts[ctrl].active_pins() if p.net == best[0][0]]
-    out_pins = [p for p in b.nl.parts[ctrl].active_pins() if OUT_PIN.match(p.fn) and p.net not in (swn,) and p.net not in b.g] if ctrl else []
+    out_pins = _out_pins(b, ctrl, {swn}) if ctrl else []
     if ctrl and not out_pins:
         # a dual-rail IC's positive output (TPS6513x VPOS beside its SWP boost)
         out_pins = [p for p in b.nl.parts[ctrl].active_pins() if re.match(r'^(VPOS|VOUTP|OUTP)$', p.fn or '', re.I)
@@ -944,9 +992,13 @@ def _buck_boost(b: _B, L, swnets):
     ctrl = ics[0]
     swnets = _input_leg_first(b, ctrl, swnets)
     part = b.nl.parts[ctrl]
-    vin = _vin_pins(b, ctrl, set(swnets))
-    outs = [p for p in part.active_pins() if OUT_PIN.match(p.fn) and p.net not in swnets and p.net not in b.g]
-    if not vin or not outs:
+    outs = _out_pins(b, ctrl, set(swnets))
+    vin = _vin_pins(b, ctrl, set(swnets) | {p.net for p in outs[:1]})
+    if not vin and outs:
+        return []
+    if not outs and vin:
+        outs = _out_pins(b, ctrl, set(swnets), in_nets={vin[0].net})
+    if not vin or not outs or vin[0].net == outs[0].net:
         return []
     rin, rout = vin[0].net, outs[0].net
     gnd = _cell_ground(b, ctrl)

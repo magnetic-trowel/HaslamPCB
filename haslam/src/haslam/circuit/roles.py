@@ -1186,6 +1186,10 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         if pin_in:
             evs.append(ev('pinfunction', f"supply pin {pin_in[0].label} on it", -2.0))
         alone = [p for p in nv.pins if p.ref != ind_ref]
+        # a bootstrap capacitor (to a net that is not ground) rides on every switch node: it does not make the IC's
+        # pin less alone with the inductor (unnamed pins: obd-solar FRICTION #45, pad-number-only imports)
+        boot = [p for p in alone if roles.parts[p.ref].kind == 'capacitor' and nl.other_net(nl.parts[p.ref], net) not in g]
+        alone = [p for p in alone if p not in boot] if len(alone) - len(boot) == 1 else alone
         if (len(alone) == 1 and roles.parts[alone[0].ref].kind in ('ic', 'module') and not caps and len(roles.caps_to.get(other, ())) >= 2
                 and roles.sem(alone[0]) != 'supply'
                 and (roles.sem(alone[0]) == 'supply_out' or re.search(r'REG|LX|SW|VOUT|DCDC|SMPS|BUCK', alone[0].fn))):
@@ -1217,6 +1221,14 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             # an unannotated pin (Eagle, Altium or KiCad 5 import) of a switching regulator alone with the inductor
             evs.append(ev('topology', f"only unnamed pin {alone[0].label} of switching regulator {alone[0].ref} and the inductor on this node",
                           MODERATE + 1.0))
+        if (alone and len(alone) == 1 and roles.parts[alone[0].ref].kind in ('ic', 'module') and not caps
+                and roles.parts[alone[0].ref].subtype in SWITCHER_SUBS and not roles.sem(alone[0])):
+            # a 4-switch buck-boost: the far end is also one pin of the same switching IC (plus its bootstrap cap)
+            far = [q for q in nl.nets[other].pins if q.ref != ind_ref and not (roles.parts[q.ref].kind == 'capacitor'
+                   and nl.other_net(nl.parts[q.ref], other) not in g)] if other in nl.nets else []
+            if len(far) == 1 and far[0].ref == alone[0].ref and not roles.caps_to.get(other):
+                evs.append(ev('topology', f"both ends of the inductor are lone pins of switching regulator {alone[0].ref} "
+                                          f"({alone[0].label}, {far[0].label}): a 4-switch buck-boost", MODERATE + 1.0))
         if net in g:
             evs.append(ev('topology', 'ground', -10))
         return sum(e.weight for e in evs), evs
