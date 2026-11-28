@@ -56,7 +56,11 @@ FAR_MM = 10.0                # mm: a part carrying SHARE whose pads are all this
                              # loop's): the truncation correction counts what it takes
 MARGIN_H = 3.0               # x the outer layers' depth to their next layer, if larger (the return spreads over a few h)
 HARMONICS = (1, 3, 5)        # R_loop at these multiples of f_sw
-MAX_CELLS = 1.2e6            # raster budget of one window (cells x copper layers): the pitch doubles past it (5 min)
+# raster cap of one window (cells x copper layers): the pitch doubles past it. None by default: memory is guarded by what
+# is really available (window_budget), and a cap on cells only took resolution where the machine could have afforded it
+# (obd-solar's U201 window, 1.20M cells, 14.6 GB at 0.0625 mm, went to 0.125 mm on a 251 GB host). HASLAM_CELL_MAX_CELLS
+# sets one (a time limit, e.g. 1.2e6 for about 5 min per window)
+MAX_CELLS = float(os.environ["HASLAM_CELL_MAX_CELLS"]) if os.environ.get("HASLAM_CELL_MAX_CELLS") else None
 # memory a window solve may take (bytes, against its estimate before anything is factored: window_bytes): the memory
 # really available when it starts (window_budget), never a made-up number, so a window keeps its full resolution
 # wherever the machine can hold it and coarsens only where it cannot (a 15 GB cloud container for obd-solar's U301
@@ -420,7 +424,8 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
         if global_pitch and pc >= global_pitch and coarsened:
             why = (f"over the memory budget below the board's pitch ({'; '.join(f'{p_:g} mm: {w_}' for p_, w_ in coarsened)})")
         elif global_pitch and pc >= global_pitch:
-            why = f"over the budget of {MAX_CELLS:.3g} cells x layers below the board's pitch"
+            why = (f"over the cap of {MAX_CELLS:.3g} cells x layers below the board's pitch" if MAX_CELLS and pitch < global_pitch
+                   else f"the cell pitch {pitch:g} mm is no finer than the board's {global_pitch:g} mm")
         elif z is not None and zc is not None and _truncation_too_large(g, zc, Lc, f_fund):
             why = (f"the window's truncation exceeds {TRUNC_MAX:g} of the board's value (window grown {grown} times "
                    f"to {margin:g} mm): it misses where the loop closes")
