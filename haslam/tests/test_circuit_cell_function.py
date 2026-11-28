@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Converter output pins by function, not only by name (obd-solar FRICTION #45: PVOUT; corpus: converters whose pins
+carry only pad numbers got no cell)."""
+from circuit_fixtures import C, IC, L, R
+
+from haslam.circuit.netlist import Netlist
+from haslam.circuit.roles import infer_roles
+from haslam.circuit.structures import find_structures
+from circuit_fixtures import board
+
+
+def _cells(parts):
+    nl = Netlist.from_board(board(parts))
+    st = find_structures(nl, infer_roles(nl))
+    return {c['id']: c for c in st['commutation_cells']}, st
+
+
+def _ltc3115(names=True, types=True, nets=('+12V', 'VBUS', 'SW1', 'SW2', 'FB', 'B1', 'B2')):
+    vin, vout, sw1, sw2, fb, b1, b2 = nets
+    def pin(num, fn, net, t):
+        return (num, fn if names else '', net, t if types else 'passive')
+    u = IC('U1', 'LTC3115-1', 'Package_SO:TSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP2.15x3.35mm', [
+        pin('17', 'PVIN', vin, 'power_in'), pin('13', 'VIN', vin, 'power_in'), pin('18', 'SW1', sw1, 'passive'),
+        pin('3', 'SW2', sw2, 'passive'), pin('4', 'PVOUT', vout, 'power_out'), pin('1', 'PGND', 'GND', 'power_in'),
+        pin('8', 'FB', fb, 'input'), pin('16', 'BST1', b1, 'passive'), pin('15', 'BST2', b2, 'passive')])
+    return [u, L('L1', '10uH', sw1, sw2), C('C1', '10uF', vin, 'GND'), C('C2', '100nF', vin, 'GND'),
+            C('C3', '22uF', vout, 'GND'), C('C4', '100nF', vout, 'GND'), C('C5', '100nF', b1, sw1),
+            C('C6', '100nF', b2, sw2), R('R1', '1M', vout, fb), R('R2', '90.9k', fb, 'GND')]
+
+
+def _check(cells):
+    assert set(cells) == {'cell:buck:U1', 'cell:boost:U1'}, sorted(cells)
+    return cells['cell:buck:U1']['rail'], cells['cell:boost:U1']['rail']
+
+
+def test_pvout_named_and_typed():
+    assert _check(_cells(_ltc3115())[0]) == ('+12V', 'VBUS')
+
+
+def test_output_by_type_alone():
+    """An output pin with a name no pattern knows (XOUT) but electrical type power_out."""
+    parts = _ltc3115()
+    parts[0] = IC('U1', 'LTC3115-1', 'Package_SO:TSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP2.15x3.35mm', [
+        (n, 'XOUT' if n == '4' else f, net, t) for n, f, net, t in
+        [('17', 'PVIN', '+12V', 'power_in'), ('13', 'VIN', '+12V', 'power_in'), ('18', 'SW1', 'SW1', 'passive'),
+         ('3', 'SW2', 'SW2', 'passive'), ('4', 'PVOUT', 'VBUS', 'power_out'), ('1', 'PGND', 'GND', 'power_in'),
+         ('8', 'FB', 'FB', 'input'), ('16', 'BST1', 'B1', 'passive'), ('15', 'BST2', 'B2', 'passive')]])
+    assert _check(_cells(parts)[0]) == ('+12V', 'VBUS')
+
+
+def test_pad_numbers_only_named_nets():
+    """No pin names, no pin types (an Eagle or Altium import): the feedback divider and the capacitors find the output."""
+    assert _check(_cells(_ltc3115(names=False, types=False))[0]) == ('+12V', 'VBUS')
+
+
+def test_pad_numbers_only_numbered_nets():
+    """No pin names or types and numbered nets: only the input rail and ground keep a name."""
+    nets = ('+12V', 'Net-(U1-Pad4)', 'Net-(U1-Pad18)', 'Net-(U1-Pad3)', 'Net-(R1-Pad2)', 'Net-(C5-Pad1)', 'Net-(C6-Pad1)')
+    cells, st = _cells(_ltc3115(names=False, types=False, nets=nets))
+    assert _check(cells) == ('+12V', 'Net-(U1-Pad4)')
