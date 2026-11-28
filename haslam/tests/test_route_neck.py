@@ -53,3 +53,14 @@ def test_priority_wide_names_only_classes_wider_than_the_narrowest():
     s = B.router_settings(p, {"priority_wide": 1.5})
     assert s["autorouter.priority_net_classes"] == "pwr"
     assert "autorouter.priority_net_classes" not in B.router_settings(p, {})
+
+
+def test_neck_rewiden_and_steps_reach_the_fork_only_when_set():
+    from haslam.route import bridge as B
+    from haslam.route.constraints import Plan
+    p = Plan(copper=["F.Cu", "B.Cu"])
+    s = B.router_settings(p, {})
+    assert "autorouter.neck_rewiden" not in s and "autorouter.neck_steps" not in s
+    s = B.router_settings(p, {"neck_rewiden": 1, "neck_steps": 0.5})
+    assert s["autorouter.neck_rewiden"] == "true" and s["autorouter.neck_steps"] == "0.5"
+    assert "autorouter.neck_rewiden" not in B.router_settings(p, {"neck_rewiden": 0})

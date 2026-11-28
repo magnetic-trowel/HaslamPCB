@@ -138,6 +138,9 @@ DEFAULT_OPTS = dict(
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
     priority_wide=0.0,       # > 0: classes at least this factor wider than the narrowest class route first in every
                              # pass and are not ripped by other nets (the fork's autorouter.priority_net_classes)
+    neck_rewiden=False,      # the fork's autorouter.neck_rewiden (fork width/neck-rewiden): a connection that needed the
+                             # neck is set back to its class width (else 3/4, 1/2) wherever it fits, right after insertion
+    neck_steps="",           # the fork's autorouter.neck_steps, e.g. "0.5": class-width fractions tried before the neck
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -749,6 +752,10 @@ def router_settings(p, opts, repair=False):
         s["neck_width_um"] = specctra.fmt(nw * 1000)
     if not opts.get("start_necked", False):
         s["autorouter.start_necked"] = "false"
+    if opts.get("neck_rewiden"):
+        s["autorouter.neck_rewiden"] = "true"
+    if opts.get("neck_steps"):
+        s["autorouter.neck_steps"] = str(opts["neck_steps"])
     pri = priority_wide_classes(p, opts)
     if pri:
         s["autorouter.priority_net_classes"] = ",".join(pri)
