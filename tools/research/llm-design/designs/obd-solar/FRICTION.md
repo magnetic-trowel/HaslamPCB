@@ -25,7 +25,10 @@ eval/timing.tsv; layout and physics were already separable with HASLAM_EVAL=0 an
 (`haslamsynth jlc` nearest basic values), #58 (`load(..., bad_relations="drop")`), #46 synth side (`d.zone_connect`: a `.kicad_dru` zone_connection rule; haslam's
 thermal-corridor builder still reserves spokes unless it reads that rule: routing side).
 
-**Open here**: #27 fetched-footprint licence policy (a decision), #43 converter facts by role (API).
+#27 decided: fetched footprints are kept as a record of the maker's land-pattern dimensions under
+`LicenseRef-EasyEDA-land-pattern` (LICENSING.md), with a REUSE `.license` sidecar that `fp-fetch` writes.
+
+**Open here**: #43 converter facts by role (API, in progress).
 
 ## Log (in the order met)
 

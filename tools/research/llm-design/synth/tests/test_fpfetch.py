@@ -95,7 +95,8 @@ def test_run_upgrades_renames_and_checks(tmp_path, monkeypatch):
     body = out.read_text()
     assert body.startswith('(footprint "TEST4_X"') and "Source" in body and "no licence stated" in body
     assert read_footprint(out) == (frozenset({"1", "2", "3", "4"}), "footprint")
-    assert "no stated licence" in text and "pads match" in text and 'custom:TEST4_X' in text
+    assert out.with_name(out.name + ".license").read_text().endswith("LicenseRef-EasyEDA-land-pattern\n")
+    assert "LicenseRef-EasyEDA-land-pattern" in text and "pads match" in text and 'custom:TEST4_X' in text
     # exists -> refused; a card with a pin the land pattern lacks -> exit 1; EasyEDA asked only once
     assert fpfetch.run("C123", design=design, name="TEST4_X", client=c, log=log.append) == 1
     rc = fpfetch.run("C123", design=design, name="TEST4_X", force=True, check_part=f"{tmp_path / 'parts.py'}:U5",
@@ -111,3 +112,12 @@ def test_run_without_kicad_cli_says_so(tmp_path, monkeypatch):
     assert fpfetch.run("C123", out=tmp_path / "o.pretty", client=c, log=log.append) == 2
     assert "kicad-cli not found" in log[-1]
 
+
+
+def test_license_sidecar_is_reuse_shaped():
+    """fp-fetch writes <file>.kicad_mod.license naming the source and the LicenseRef (FRICTION #27)."""
+    from haslamsynth import fpfetch
+    t = fpfetch.license_text("C580689", date="2026-11-28")
+    assert t.splitlines() == [
+        "SPDX-FileCopyrightText: EasyEDA/LCSC component library, part C580689, fetched 2026-11-28 via easyeda2kicad",
+        "SPDX-License-Identifier: LicenseRef-EasyEDA-land-pattern"]

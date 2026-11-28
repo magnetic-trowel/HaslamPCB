@@ -183,9 +183,10 @@ haslamsynth fp-fetch C580689 --design ../designs/<slug> --name LTC3115_FE20 --ch
   separate library). The footprint reader also reads legacy `(module ...)` files and the build warns
   `lib.footprint_legacy`; upgrade them with `kicad-cli fp upgrade --force <lib>.pretty`.
 - **Licence:** footprints fetched from EasyEDA/LCSC have no stated licence (obd-solar FRICTION #27). The
-  command says so and writes it into the footprint's `Source` property. Before committing one, add a
-  REUSE.toml entry recording the decision, or redraw the land pattern from the datasheet. Always check it
-  against the datasheet's recommended land pattern.
+  command writes the source into the footprint's `Source` property and a REUSE sidecar `<file>.kicad_mod.license`
+  (`LicenseRef-EasyEDA-land-pattern`, [LICENSING.md](../../../../LICENSING.md): kept as a record of the maker's
+  land-pattern dimensions, removed on request); commit both. Always check it against the datasheet's recommended
+  land pattern.
 - Fetching is gentle (`src/haslamsynth/fetch.py`, shared by `jlc` too): one request at a time, >= 1 s between
   requests per host, `Retry-After` honoured, at most 3 tries and only for 429/5xx; 403s and timeouts are
   reported, remembered for 6 h and not retried. Responses are cached under `~/.cache/haslamsynth/http`

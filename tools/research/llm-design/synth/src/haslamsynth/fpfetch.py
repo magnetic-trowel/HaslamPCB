@@ -33,8 +33,15 @@ from . import fetch
 from .kicadlib import read_footprint
 
 EASYEDA_API = "https://easyeda.com/api/products/{lcsc}/components"
-LICENCE_NOTE = ("licence: EasyEDA/LCSC footprints have no stated licence (FRICTION #27); decide before committing "
-                "(REUSE.toml entry, or redraw from the datasheet)")
+LICENCE_NOTE = ("licence: EasyEDA/LCSC footprints state none; the .license file beside it marks it "
+                "LicenseRef-EasyEDA-land-pattern (LICENSING.md); commit both")
+
+
+def license_text(lcsc, date=None):
+    """The REUSE sidecar (<file>.kicad_mod.license) for a fetched footprint: source and date, no licence stated."""
+    date = date or datetime.date.today().isoformat()
+    return (f"SPDX-FileCopyrightText: EasyEDA/LCSC component library, part {lcsc}, fetched {date} via easyeda2kicad\n"
+            "SPDX-License-Identifier: LicenseRef-EasyEDA-land-pattern\n")
 
 
 class FpFetchError(RuntimeError):
@@ -182,6 +189,7 @@ def run(lcsc, design=None, out=None, name=None, check_part=None, force=False, re
         return 1
     d.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
+    path.with_name(path.name + ".license").write_text(license_text(lcsc))
     pads, head = read_footprint(path)
     lib = d.name[:-len(".pretty")] if d.name.endswith(".pretty") else d.name
     log(f"{lcsc}: EasyEDA package {ee_name} -> {path} ({head} format)")
