@@ -36,7 +36,7 @@ def cmd_jlc(a):
         d = load_design(path).finalize()
         cache = Path(path).resolve().parent / "jlc.json"
         print(f"{d.slug}: looking up generic passives -> {cache}")
-        jlc.resolve(d, cache)
+        jlc.resolve(d, cache, suggest_basic=not a.no_basic)
         left = jlc.apply(d, cache)
         print(f"{d.slug}: {len(left)} generic parts without an LCSC number"
               + (": " + ", ".join(f"{r} ({k})" for r, k in left) if left else ""))
@@ -153,6 +153,8 @@ def main(argv=None):
     b.set_defaults(fn=cmd_build)
     j = sub.add_parser("jlc", help="look up JLCPCB/LCSC numbers for the generic passives (writes jlc.json)")
     j.add_argument("design", nargs="+")
+    j.add_argument("--no-basic", action="store_true",
+                   help="skip the nearest-basic-value suggestions for extended resistors (two cached searches each)")
     j.set_defaults(fn=cmd_jlc)
     pa = sub.add_parser("parts", help="part selection: `parts search KEYWORD` (JLCPCB parts, one line per hit)")
     psub = pa.add_subparsers(dest="parts_cmd", required=True)
