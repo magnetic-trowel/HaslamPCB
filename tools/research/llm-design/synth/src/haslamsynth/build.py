@@ -300,6 +300,9 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
             spec = json.loads(bj.read_text()) if bj is not None and bj.exists() else {}
             outline = spec.get("outline") or ((d.board_spec.width_mm, d.board_spec.height_mm)
                                               if d.board_spec and d.board_spec.width_mm else None)
+            if spec.get("fixed") and outline:
+                # edge-anchored entries ({"edge", "along", "inset"}) carry no x/y until resolved for an outline
+                spec = LY._board_spec().resolve(dict(spec, outline=list(outline)))
             rows = LY.check_relations(d, fplibs, rows, lambda chk, sev, msg, objs=(): findings.append(
                 Finding(chk, sev, msg, list(objs))), fixed=spec.get("fixed"), outline=outline)
         doc, problems = d.haslam.document(relations=rows)

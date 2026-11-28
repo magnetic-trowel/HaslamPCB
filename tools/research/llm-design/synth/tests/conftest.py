@@ -7,7 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from haslamsynth.kicadlib import footprint_dir, symbol_dir
+# Test this checkout's haslamsynth, not whatever the venv's editable install points at (a git worktree shares the
+# main checkout's venv: obd-solar FRICTION.md #73).
+_SRC = Path(__file__).resolve().parents[1] / "src"
+sys.path.insert(0, str(_SRC))
+for _m in [m for m in sys.modules if m == "haslamsynth" or m.startswith("haslamsynth.")]:
+    del sys.modules[_m]
+
+from haslamsynth.kicadlib import footprint_dir, symbol_dir  # noqa: E402
 
 # The build's rules and intent checks import haslam (setup.sh --all puts haslam/src on the synth venv's path). In a
 # venv without it, use the checkout's: otherwise the KiCad tests see "dru_check not importable" instead of the

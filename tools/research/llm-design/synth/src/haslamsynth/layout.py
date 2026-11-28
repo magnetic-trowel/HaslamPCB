@@ -393,6 +393,9 @@ class _Parts:
             if f.get("side", "top") == "bottom":       # mirrored left-right, as KiCad flips a footprint
                 pads = [Pad(q.number, -q.x, q.y, q.w, q.h, -q.rot, q.smd, q.copper) for q in pads]
                 bbox = bbox and (-bbox[2], bbox[1], -bbox[0], bbox[3])
+            if "x" not in f or "y" not in f:
+                raise ValueError(f"board.json fixed {ref} has no x/y: resolve edge anchors first "
+                                 f"(board_spec.resolve; obd-solar FRICTION.md #77)")
             rot = fixed_rot(f, pads, bbox)
             return [(rot, *_placed(pads, bbox, rot, f["x"], f["y"]))]
         return [(r, *_placed(pads, bbox, r)) for r in (0, 90, 180, 270)]
