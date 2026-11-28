@@ -366,4 +366,12 @@ def dru_text(design, netclasses, info=None):
         lines.append("  (constraint clearance (min 0mm))")
         lines.append("  (constraint creepage (min 0mm)))")
         lines.append("")
+    for part, pads, mode, why in getattr(design, "zone_connects", []):
+        ref = part if isinstance(part, str) else part.ref
+        cond = " || ".join(f"A.Pad_Number == '{n}'" for n in pads)
+        lines.append(f"# {ref} pads {', '.join(pads)}: {mode} to pours ({why})")
+        lines.append(f'(rule "IR:zone_connect.{ref}.{"_".join(pads)}"')
+        lines.append("  (condition \"A.Type == 'Pad' && A.memberOfFootprint('" + ref + "') && (" + cond + ")\")")
+        lines.append(f"  (constraint zone_connection {design.ZONE_MODES[mode]}))")
+        lines.append("")
     return "\n".join(lines)

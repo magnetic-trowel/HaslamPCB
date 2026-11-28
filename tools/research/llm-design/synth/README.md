@@ -214,6 +214,13 @@ The build adds inferred relations (block groups, decoupling caps next to their I
 connectors on an edge) marked `source: auto`. `d.board(...)` records outline, layers, holes,
 height limits, enclosure and coating.
 
+### Pad connection to pours (`d.zone_connect`)
+
+`d.zone_connect(part_or_ref, pads, "solid"|"thermal"|"none", why=...)` overrides the zone's pad connection for those
+pads with a `.kicad_dru` `zone_connection` rule (KiCad's fill and DRC follow it): `"none"` for a pin the datasheet
+layout serves by a short trace (a Kelvin ground pin), so no spokes claim the room around it; `"solid"` for a thermal or
+high-current pad. Small two-terminal parts with solid copper on one pad only risk tombstoning (`tombstone_check.py`).
+
 ### Several boards and harness items
 
 `d.board("main", ...)`, `d.board("batt_end", ...)` declare boards; `d.block(..., board="batt_end")`

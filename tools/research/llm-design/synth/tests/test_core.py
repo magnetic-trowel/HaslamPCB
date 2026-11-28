@@ -781,3 +781,26 @@ def test_custom_footprint_needs_a_cited_drawing():
     ck = Checker(d.finalize(), symlibs=Sym(), fplibs=FP())
     ck.check_library()
     assert [f.message.split(" ")[0] for f in ck.findings if f.check == "lib.footprint_uncited"] == ["R101"]   # the uncited one only
+
+
+def test_zone_connect_writes_a_checked_dru_rule(tmp_path):
+    """d.zone_connect: a pad served by a track (no spokes) becomes a zone_connection rule (obd-solar FRICTION.md #46)."""
+    from haslamsynth.emit.project import dru_text
+    d = Design("zc")
+    d.domain("D", ref="GND")
+    gnd = d.net("GND", domain="D", v=0, kind="ground")
+    a = d.net("A", domain="D", v=1)
+    r = d.block("x").add(two_pin("R"), ref="U9")
+    a.connect(r[1]); gnd.connect(r[2])
+    d.zone_connect("U9", [2], "none", why="DS Fig. 17: Kelvin trace to ground")
+    with pytest.raises(DesignError):
+        d.zone_connect("U9", [2], "spokes", why="x")
+    from haslamsynth.checks import Checker
+    from haslamsynth.emit.project import NetClasses
+    d.finalize()
+    text = dru_text(d, NetClasses(d, Checker(d)).build())
+    assert "(constraint zone_connection none)" in text and "A.memberOfFootprint('U9') && (A.Pad_Number == '2')" in text
+    f = tmp_path / "zc.kicad_dru"
+    f.write_text(text)
+    dc = pytest.importorskip("haslam.board.dru_check")
+    assert dc.main([str(f)]) == 0                       # haslam dru-check accepts the file

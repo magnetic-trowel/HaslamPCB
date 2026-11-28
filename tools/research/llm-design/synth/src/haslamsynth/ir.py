@@ -589,6 +589,7 @@ class Design:
         self.calcs = []
         self.waivers = []
         self.standby = []            # [StandbyBudget]
+        self.zone_connects = []      # [(part or ref, [pad numbers], mode, why)]: d.zone_connect
         self.derating = dict(DEFAULT_DERATING)
         self.boards = {}             # name -> BoardSpec, in declaration order
         from .placement import Placement
@@ -632,6 +633,20 @@ class Design:
         d = Domain(name, ref, **kw)
         self.domains[name] = d
         return d
+
+    ZONE_MODES = {"solid": "solid", "thermal": "thermal_reliefs", "none": "none"}
+
+    def zone_connect(self, part, pads, mode, why):
+        """How these pads join a same-net pour, overriding the zone's default: "solid" (full copper), "thermal"
+        (spokes) or "none" (served by a track: no spokes reserve room around it). Written as a .kicad_dru
+        zone_connection rule, so KiCad's fill and DRC follow it (obd-solar FRICTION.md #46: a datasheet layout runs
+        a ground pin by a short Kelvin trace, not pour spokes). `part`: a Part or its fixed ref."""
+        if mode not in self.ZONE_MODES:
+            raise DesignError(f"zone_connect mode {mode!r}: use one of {sorted(self.ZONE_MODES)}")
+        if not why:
+            raise DesignError("zone_connect: say why (the datasheet layout page, or the reason)")
+        pads = [str(x) for x in (pads if isinstance(pads, (list, tuple, set)) else [pads])]
+        self.zone_connects.append((part, pads, mode, why))
 
     def barrier(self, a, b, **kw):
         a = a.name if isinstance(a, Domain) else a

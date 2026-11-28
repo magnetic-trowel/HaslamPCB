@@ -22,10 +22,10 @@ Tag `[tool]` = would be better as a command than as LLM work.
 
 Fixed after the status pass: #12 (designs/BLOCKS.md), #15 (`lib.footprint_uncited`), #33 (layout.sh stage progress and
 eval/timing.tsv; layout and physics were already separable with HASLAM_EVAL=0 and pipeline.py's physics stage), #35
-(`haslamsynth jlc` nearest basic values), #58 (`load(..., bad_relations="drop")`).
+(`haslamsynth jlc` nearest basic values), #58 (`load(..., bad_relations="drop")`), #46 synth side (`d.zone_connect`: a `.kicad_dru` zone_connection rule; haslam's
+thermal-corridor builder still reserves spokes unless it reads that rule: routing side).
 
-**Open here**: #27 fetched-footprint licence policy (a decision), #43 converter facts by role (API), #46 pins served by a
-track instead of a thermal (board rules).
+**Open here**: #27 fetched-footprint licence policy (a decision), #43 converter facts by role (API).
 
 ## Log (in the order met)
 
