@@ -146,9 +146,31 @@ Same unplaced board (`handoff/unplaced`), current intent, seed 1, `HASLAM_TIME=1
    route tasks keep human placement (compact power paths), many boards carry power on planes, scoring is opens/DRC/cp1, and
    without intent files the evaluator injects no real current. Not verified on the corpus (not on the host where this ran).
 
+## W9. Corpus width against the human's routing (branch `width/metric-human`)
+
+Metric (`haslam.route.width_human`): per power net, routed length past 1 mm from each pad, compared with the width the human
+drew on the same net. Scored on the stored `control-w48` runs (seeds 0, 1; no new routing; < 1 CPU-h); the human layout
+scored against itself is the floor (humans neck too). Write-up: `tools/haslamres/experiments/width-metric-human/VERDICT.md`
+on that branch.
+
+| Method (boards) | `share_x`: narrower than human | human floor | `share_neck`: narrower and below class width |
+|---|---|---|---|
+| bridge, human placement (145) | 0.44 | 0.06 | 0.09 (floor 0.02) |
+| staged, place then route (248) | 0.64 | 0.06 | 0.13 (floor 0.02) |
+
+1. The gap is corpus-wide and holds in the power-distribution, buck, boost and battery-charging suites (bridge 0.32-0.50).
+2. About 1/5 of it is necking below the class (W2); the rest is haslam staying at class width where the human widened past
+   the class by hand (1,116 of 1,705 power nets). Router neck fixes (Open question 3) can close at most `share_neck`
+   (~0.08 bridge, ~0.11 staged); the rest needs a width source other than the class (current sizing, W3; widening, W5).
+3. obd-solar (current-sized classes): all narrow length is necking: `share_neck` 0.70 routed, 0.45 widened, 0.31 zones into pads.
+4. Measures: `deficit` (missing width) is the most stable (seed-to-seed rank correlation 0.97 bridge, 0.98 staged); report
+   `share_neck` with it for neck experiments, `share_x` when a method adds zones (`deficit` sees tracks only). Current-weighted
+   `share_i` is weak without load facts.
+5. Limits: pour credit uses zone outlines (router outputs store no fills); the human's width is not a route-task input.
+
 ## Open questions (for a corpus run)
 
-1. **Class-independent width metric.** Per power net (corpus nets with a power role, or nets the human drew wider than the
+1. **Class-independent width metric.** Answered in W9. Per power net (corpus nets with a power role, or nets the human drew wider than the
    board's default), share of haslam-routed length narrower than the **human's routed width on the same net**: does haslam
    under-width power copper on corpus boards, or only with current-sized classes?
 2. **How often does class width exceed pad entry?** Over the corpus: power nets whose class width exceeds the narrowest pad
@@ -157,8 +179,8 @@ Same unplaced board (`handoff/unplaced`), current intent, seed 1, `HASLAM_TIME=1
    `--set bridge.neckdown=1` (pin-local neck, already in the fork: `MazeSearchEngine`, `FoundConnectionInserter`); suites
    sprint + `bench/suites/mech/` power-distribution, buck, boost, battery-charging (width gain) and fine-pitch, usb, diffpairs
    (neck regressions). Report completion, cp1/cpk, per-type DRC and the width metric of question 1.
-4. **Experiment `gfix-auto-widen`** (`to_class`) and zones into pads: zones need a scorer decision (a design task kind, or
-   pours scored) before route-task benchmarks can measure them.
+4. **Experiment `gfix-auto-widen`** (`to_class`) and zones into pads. Since score v10 the route scorer accepts zones a method
+   adds (integrity rules in `bench/src/haslambench/score.py`), so zones into pads can be benchmarked on route tasks.
 5. Fork option if (3c) falls short: after a necked retry, re-insert the connection's traces beyond k x pin pitch at class width.
 6. Check haslamsynth designs (solar-small, leadacid, liion, prius, rpi) with `width_check.py`: solar-small "routed clean" was
    never width-checked.

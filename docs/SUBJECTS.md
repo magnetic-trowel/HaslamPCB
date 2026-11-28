@@ -6406,7 +6406,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - zone_keepout: [research/placement/zone-aware-placement#mechanism](research/placement/zone-aware-placement.md#mechanism)
 - zone_pull: [research/placement/zone-aware-placement#mechanism](research/placement/zone-aware-placement.md#mechanism)
 - zones: [verification/checklist-full-thermal-routing-assembly-test#checklist-items](topics/verification/checklist-full-thermal-routing-assembly-test.md#checklist-items)
-- zones into pads: [research/routing/power-net-track-width#open-questions-for-a-corpus-run](research/routing/power-net-track-width.md#open-questions-for-a-corpus-run)
+- zones into pads: [research/routing/power-net-track-width#w9-corpus-width-against-the-humans-routing-branch-widthmetric-human](research/routing/power-net-track-width.md#w9-corpus-width-against-the-humans-routing-branch-widthmetric-human)
 - Zuken CR-8000 AIPR: [landscape/commercial-incumbents-and-startups#incumbent-eda-vendors](topics/landscape/commercial-incumbents-and-startups.md#incumbent-eda-vendors)
 - Z⟩: [architecture/physics-driven-design#2-five-properties-that-make-it-tractable](topics/architecture/physics-driven-design.md#2-five-properties-that-make-it-tractable)
 
