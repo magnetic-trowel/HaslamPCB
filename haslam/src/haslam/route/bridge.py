@@ -127,7 +127,10 @@ DEFAULT_OPTS = dict(
     neckdown=False,          # Freerouting's neck-down at pins, floored at the board's legal minimum width
     neckdown_wide=0.0,       # > 0 with neckdown: only classes at least this factor wider than the narrowest class
                              # neck at pins (the fork's autorouter.neckdown_net_classes, fork width/neckdown-classes);
-                             # every other net routes as without neck-down. 0: neck-down, when on, applies to every net
+                             # every other net routes as without neck-down. The same classes are sent as
+                             # autorouter.start_necked_exempt_classes, so their nets try the class width on every
+                             # connection although start_necked stays on for the others.
+                             # 0: neck-down, when on, applies to every net
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -666,6 +669,8 @@ def router_settings(p, opts, repair=False):
         # none wide enough: an empty list would mean "every net" to the fork, so neck-down goes off
         if nc:
             s["autorouter.neckdown_net_classes"] = ",".join(nc)
+            # one necked connection must not narrow the rest of a power net (start_necked)
+            s["autorouter.start_necked_exempt_classes"] = ",".join(nc)
         else:
             s["automatic_neckdown"] = "false"
     if p.min_width:
