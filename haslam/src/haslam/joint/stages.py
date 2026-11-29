@@ -78,6 +78,8 @@ STAGE_KEYS = frozenset({
     # routing
     "window_router", "window_route_s", "window_route_max_s", "window_passes", "window_rounds",
     "window_restart_open", "window_last_mile", "min_route_s", "finish_rounds", "finish_last_mile",
+    "keep_input_locks",   # routing the task input has locked stays locked through every route (a held layout's copper,
+                          # haslam.module); off: after each route all locked routing but critical copper is unlocked
     "portfolio_routers", "portfolio_first_s", "portfolio_growth",
     # evaluation
     "drc_timeout",
@@ -122,6 +124,16 @@ class HaslamStages:
         return self.relations.status(self._load(board_path), defaults=self.relations_defaults)
 
     # ------------------------------------------------------------------ helpers
+    def _input_locks(self):
+        """uuids of the routing the task input has locked, kept locked after each route when keep_input_locks is set
+        (a held layout's vias, haslam.module); empty otherwise."""
+        if not self.opts.get("keep_input_locks"):
+            return set()
+        if getattr(self, "_in_locks", None) is None:
+            from haslam.route import critical_write as W
+            self._in_locks = {r["uuid"] for r in W.routing(self.input) if r.get("locked")}
+        return self._in_locks
+
     def _path(self, it, name):
         d = self.wd / f"it{it:02d}"
         d.mkdir(parents=True, exist_ok=True)
@@ -483,8 +495,11 @@ class HaslamStages:
         d.mkdir(parents=True, exist_ok=True)
         keep = {r["uuid"] for r in W.routing(self.input)}
         inp = d / "placed.kicad_pcb"
-        W.edit(lay.board, inp, remove=[r["uuid"] for r in W.routing(lay.board) if r["uuid"] not in keep],
-               unlock="all", drop_guards=True)
+        held = self._input_locks()
+        cur = W.routing(lay.board)
+        W.edit(lay.board, inp, remove=[r["uuid"] for r in cur if r["uuid"] not in keep],
+               unlock=[r["uuid"] for r in cur if r["locked"] and r["uuid"] not in held] if held else "all",
+               drop_guards=True)
         _project(self.input, inp)
         routers = self.opts.get("portfolio_routers") or [["haslam.route.critical_cli", ["--last-mile-soft"]],
                                                           ["haslam.route.cli", []]]
@@ -565,7 +580,8 @@ class HaslamStages:
         out = self._path(it, "routed")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
-        W.edit(src, out, unlock=[r["uuid"] for r in allr if r["locked"] and r["uuid"] not in lay.crit],
+        keep = set(lay.crit) | self._input_locks()
+        W.edit(src, out, unlock=[r["uuid"] for r in allr if r["locked"] and r["uuid"] not in keep],
                drop_guards=True)
         _project(self.input, out)
         lm = None
