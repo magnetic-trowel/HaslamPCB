@@ -1,0 +1,80 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Placement physics that steers: budgets, cap models, bulk pull, acceptance, ranking, recognition (plx, 2611)
+
+Scope: the experiments that followed obd-solar's finding that haslam's placement physics barely steers placement
+(FRICTION #45, #54, #55, #58): what each change did on the corpus and on obd-solar, and what that says about where the
+leverage is. Not here: router track width -> [power-net-track-width](../routing/power-net-track-width.md).
+Keys: plx, cell_budget, careful hot-loop budget, cell_parallel, mutual parallel caps, power_pull, bulk pull, I2R power
+hop, accept_guard, rank-score, rankscore, worst_rail_mohm, PVOUT, converters_without_cell, name-to-function,
+function-based recognition, pads-only boards, numbered nets, cell-model-check, field window validation
+
+## 1. Results
+
+Every change is a setting that defaults to the old behaviour (one commit per change, arms by `--set`), except the
+recognition changes, which are on. Corpus experiments are staged place-and-route arms against the stored control-w48
+(`85993b60a886`) unless stated; paired per board and seed; evaluators DRC `7577aea9d70e`, physics `3814c9157282`.
+Folders: `$HASLAM_RESULTS/experiments/plx-*` (PLAN.md, VERDICT.md).
+
+| # | change (branch) | test | verdict |
+|---|---|---|---|
+| 1 | acceptance guard `accept_guard` (plx/accept-guard, on main) | replay of obd-solar iteration 39; obd-solar 4 seeds at 4800 s; sprint-quality 80 boards, loop on | **undecided**: reverts iteration 39; 20 live refusals on obd-solar, final boards unchanged (112 vs 112 relations met); never fires on the corpus |
+| 2a | careful hot-loop budgets `cell_budget=careful` (plx/cell-careful) | sprint + 4 converter suites, 286 boards | **worse**: routed cells u +0.16 [+0.03, +0.31], physics_total +0.13 [+0.003, +0.27] |
+| 2b | parallel-cap model `cell_parallel=nearest/mutual` (plx/cell-parallel) | same suites, 279 boards; field validation 69 cells | **did not work**: nearest physics +0.10 [+0.001, +0.21]; mutual no change |
+| 3 | bulk pull / I2R hops `power_pull` (plx/bulk-pull) | same suites, 279 boards; bulk distance; physics reasons (§4) | bulk pull moves caps 2x closer than humans; rail +3.2 mOhm [+0.07, +6.4]; i2r cells +0.14 [+0.07, +0.23]; physics reasons: pending |
+| 4 | restart ranking by `--rank-score` (plx/rank-physics) | sprint-quality, 80 boards, restart bridge | **better**: worst rail -10.3 mOhm [-16.9, -5.3], physics_total -0.16 [-0.30, -0.04], decaps -0.09, routing unchanged, CPU +12 % |
+| 5a | PVOUT pin name (plx/pvout-cell) | 5 suites (3 cancelled) | no corpus effect (no PVOUT pins); superseded by 5c |
+| 5b | warning `converter_without_cell` (plx/nocell-warn) | whole-corpus brief scan | **worked**: 112 converters on 93 boards get no cell (6 % of converter boards), a lower bound |
+| 5c | recognition by function (plx/cell-out-function) | whole-corpus brief scan; A/B on the 133 boards whose cells change | cells +261 on 177 boards, rails +1662, feedback +304; A/B (5 of 8 chunks, 80 boards): cells u -1.12 [-1.80, -0.51], physics_total -1.16 [-2.00, -0.40], worst rail -15.5 mOhm [-30.8, -0.03]; final: pending |
+| 6 | a bad relation drops only the relations (plx/relation-errors, on main) | unit tests; corpus intent count | **worked**; no corpus result can change (no corpus board has intent relations) |
+| — | docs: LLM-made boards label pins, rails, converters, nets (plx/llm-labels-doc) | — | synth README section and brief-to-board S2/S4 |
+
+## 2. Where the leverage is
+
+1. **Recognition before pricing.** Changes that re-price structures the placer already has (2a, 2b, 3) did not improve
+   routed physics. The change that gives the placer structures it was missing (5c) improved routed hot loops and
+   physics on the boards it touches. On a corpus where 48 % of boards have no pin names and 32 % of nets are named
+   `Net-(X-PadN)` (name audit, 200-board sample), recognising a converter by what is wired, not what it is called, is
+   worth more than any budget.
+2. **The placer's hot-loop estimate is weak.** On human-routed boards (69 cells), every closed form ranks cells only
+   moderately against the evaluator's field window (Spearman 0.51-0.54) and reads about 2x high, with a factor 2.7
+   spread per cell. Changing the budget (2a) or the cap combination (2b) on top of that estimate cannot reach the
+   routed copper. obd-solar's U301 (4.0 vs 19 nH, five far caps on one shared path) is real but not the corpus's case.
+3. **Bulk caps.** The baseline placer already places converter bulk caps like humans do (per-cap hop sum 16.4 vs
+   15.7 mm, 104 boards). The bulk pull halves that and pays in rail resistance. A distance budget is also the kind of
+   term the repo rules out for decoupling ("never promote a stated decap distance over the physics terms",
+   [llm-relations](../../topics/placement/llm-relations.md)); whether closeness buys anything is measured against the
+   physics reasons for bulk placement (§4), and a replacement would price those quantities, not a length.
+4. **On obd-solar, stating works, pricing does not.** No placer physics change brought U301's input caps within
+   20 mm (OBD.md); the design-side fix (hot loops as requested `near` relations) took C306 from 48 to 1.9 mm.
+5. **Ranking is cheap leverage.** Attempts of equal KiCad rank differ in copper on most boards (124 of 158 scored runs);
+   choosing among them by rail resistance and hot-loop quote improves physics at no routing cost.
+
+## 3. Side findings
+
+| finding | evidence | where to act |
+|---|---|---|
+| the joint loop retries windows with no movable parts | `window [] (0 parts)` 7 x 35 s on olimex-esp32-c5-evb | joint/loop.py window planning |
+| the pinned physics evaluator predates PVOUT: obd-solar's U301 is not scored | out-rank, out-guard evals | a scorer fix with re-scored baselines |
+| field window fails on some boards | `terminal bridge:eN:a: no copper under it` on 46 of 240 boards and on obd-solar here | haslam.em.mesh.bridge_gaps |
+| the physics evaluator scores identical copper differently | mikoto 19.53 vs 19.10, watchy 25.80 vs 25.76 with identical track length | evaluator determinism (zone refill) |
+| a regulator module's output caps go to it as a load once its cell exists | MPM3610 on arduino-abx00027 | circuit allocate_caps |
+| converters still without a cell after 5c | ISL854102, AP63200, TPS54339, TPS630701, TPS63001 boards | next recognition gates |
+| order of work | the PVOUT A/B ran on boards that cannot differ (about 40 CPU-h) before the scan said where the change acts | scan first, then A/B on the boards it changes |
+
+## 4. Bulk caps against the physics reasons (pending)
+
+Reasons from the physics docs, each with its observable: (1) AC loop loss, `loss.loop_ac`
+([hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md)); (2) PDN anti-resonance damping, worst |Z|/Z_t
+and peak Q ([decoupling-pdn](../../topics/rules/decoupling-pdn.md) PDN-02, bulk C = L/R^2); (3) regulator stability,
+u of regulator-output and bypass decap modules (10 nH, priors.L_STABILITY_NH); (4) power entry and hot-plug ringing,
+peak Q on connector-fed rails ([motor-drivers](../../topics/rules/power/motor-drivers.md) MOT-06,
+[cross-domain](../../ideas/physics-first/cross-domain.md) XD49); (5) human practice
+([measured-priors](../../topics/data/measured-priors.md): median 5.3 mm). (5) is in §2; (1)-(4): pending.
+
+## Sources
+
+- obd-solar: [FRICTION](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md) #45, #54, #55, #58 (branch obd-solar-e2e).
+- Tools: `tools/research/physics/plx/` (brief_scan, scan_diff2, cell_model_check, paired, bulk_dist, bulk_dist_human,
+  bulk_phys, obd_eval, reg_loop, reg_restart); replay `tools/research/joint/iter39_replay.py` (branch plx/accept-guard).
+- Experiments: `$HASLAM_RESULTS/experiments/plx-*`; field validation plx-cell-parallel/FIELD.md; obd-solar plx-obd-solar/OBD.md.
