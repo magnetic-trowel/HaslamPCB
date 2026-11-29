@@ -416,8 +416,11 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
         # no named input: the controller's power_in pins on decoupled rails it does not itself feed
         # a decoupled net the controller does not itself feed, rail or not: a numbered input net (`Net-(F1-Pad2)`) of a
         # pad-number-only board is not a rail by name (name-audit gate 3). An input may carry an enable/UVLO divider.
+        # One cap is enough when another power part shares the net; a pin whose net is only the controller and one
+        # cap (soft-start, internal LDO, compensation) is not an input.
         pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
-                and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply')
+                and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply'
+                     or _feeds_load(b, p.net, ic))     # one input cap on a net a FET/diode/connector also sits on
                 and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
