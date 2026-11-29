@@ -28,9 +28,16 @@ from haslam.board.kicad_file import load
 from haslam.circuit.brief import build
 from haslam.route.critical_recheck import board_physics
 from haslam.excite.evaluate import evaluate
-
+done = set()
+if os.path.exists(out):
+    for l in open(out):
+        r = json.loads(l)
+        if 'error' not in r:
+            done.add((r['arm'], r['attempt']))      # a retried job finishes only what is left
 fh = open(out, 'a')
 for m, a, src in items:
+    if (m, a) in done:
+        continue
     rec = dict(board=board, arm=m, attempt=a)
     t0 = time.time()
     try:
