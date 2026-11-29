@@ -414,8 +414,12 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
         pins = same or pins
     if not pins:
         # no named input: the controller's power_in pins on decoupled rails it does not itself feed
-        pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude and p.net in b.r.rails
-                and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
+        # a decoupled net the controller does not itself feed, rail or not: a numbered input net (`Net-(F1-Pad2)`) of a
+        # pad-number-only board is not a rail by name (name-audit gate 3)
+        pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
+                and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply')
+                and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)
+                and _divider_tap(b, ic, p.net) is None]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
     # rank: named PVIN/VIN first, then nets with capacitors
@@ -1706,7 +1710,15 @@ def feedback_victims(b: _B) -> list:
             continue
         for p in part.active_pins():
             unnamed = not p.fn or p.fn == p.number
-            if not (FB_PIN.match(p.fn) or (unnamed and pr.subtype in REGULATOR_SUBS and re.search(r'(^|[^A-Z])V?FB([^A-Z]|$)', b.short(p.net)))) \
+            # an unnamed pin is the feedback pin when its net is the tap of a resistive divider from a decoupled rail to
+            # ground, by name (a net named FB) or by topology alone (name-audit gate 5: numbered FB nets)
+            by_topology = unnamed and p.net not in b.g and any(
+                b.k(q.ref) == 'resistor' and (o := b.nl.other_net(b.nl.parts[q.ref], p.net)) and o not in b.g
+                and b.r.caps_to.get(o) and _divider_tap(b, ref, o) is not None and _divider_tap(b, ref, o).net == p.net
+                for q in b.nl.pins(p.net))
+            if not (FB_PIN.match(p.fn) or (unnamed and pr.subtype in REGULATOR_SUBS and re.search(r'(^|[^A-Z])V?FB([^A-Z]|$)', b.short(p.net)))
+                    or (by_topology and (pr.subtype in REGULATOR_SUBS or any(SW_PIN.match(x.fn) for x in part.pins)
+                                         or any(sw for sw in b.r.switch_nodes if sw in part.nets)))) \
                     or p.net in b.g:
                 continue
             f = p.net
