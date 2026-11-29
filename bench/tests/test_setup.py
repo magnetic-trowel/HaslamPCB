@@ -66,6 +66,17 @@ def test_kicad_none_keeps_an_earlier_container_setup(tmp_path):
     assert "APPTAINER_BIND" in names and f'HASLAM_HOME="{tmp_path}"' in env
 
 
+def test_host_lines_in_env_sh_are_kept(tmp_path):
+    """env.sh is shared by every checkout on a host: a rewrite (even --dry-run) keeps lines it does not manage."""
+    (tmp_path / "env.sh").write_text('export HASLAM_HOME="x"\nexport HASLAM_KICAD_WRAP="/k/kicad-exec a /img"\n'
+                                     '# transition aid\nexport KAE_HOME="/old"\n')
+    _, env = setup(tmp_path, "--all")
+    names = exports(env)
+    assert len(names) == len(set(names)), names
+    assert names[:2] == ["HASLAM_HOME", "HASLAM_KICAD_WRAP"]
+    assert "# transition aid\nexport KAE_HOME=\"/old\"" in env and f'HASLAM_HOME="{tmp_path}"' in env
+
+
 # -- doctor --------------------------------------------------------------------------------------------------------
 
 @pytest.fixture

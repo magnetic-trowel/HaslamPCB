@@ -181,9 +181,22 @@ install_kicad_container() {
 
 has_env() { printf '%s\n' "${ENV_LINES[@]}" | grep -q "^export $1="; }
 
-# env.sh, and the venv's activate script sourcing it
+# env.sh, and the venv's activate script sourcing it. Lines of an existing env.sh that set no variable this script
+# manages (a host's own additions, e.g. a rename transition aid, and their comments) are kept after the managed ones:
+# env.sh is shared by every checkout on the host, and --dry-run writes it too.
 write_env() {
-  printf '%s\n' "${ENV_LINES[@]}" > "$ENV_FILE"
+  local kept=() line name
+  if [ -f "$ENV_FILE" ]; then
+    while IFS= read -r line; do
+      case "$line" in
+        "export "*=*) name="${line#export }"; name="${name%%=*}"
+                      if has_env "$name" || [[ "$name" =~ ^(HASLAM_HOME|HASLAM_KICAD_|KICAD10_|APPTAINER_BIND$) ]]; then continue; fi ;;
+        "") continue ;;
+      esac
+      kept+=("$line")
+    done < "$ENV_FILE"
+  fi
+  printf '%s\n' "${ENV_LINES[@]}" "${kept[@]}" > "$ENV_FILE"
   if [ -f "$VENV/bin/activate" ] && ! grep -qF "$ENV_FILE" "$VENV/bin/activate"; then
     echo "[ -f \"$ENV_FILE\" ] && . \"$ENV_FILE\"" >> "$VENV/bin/activate"
   fi
