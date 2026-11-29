@@ -116,3 +116,13 @@ def test_share_neck_separates_class_width_from_necks(tmp_path, human):
         pw = W.measure(p, human, {"branch": False}, ref=(ref, w_sig))["pooled"]["power"]
         assert pw["share_x"] == pytest.approx(1.0)
         assert pw["share_neck"] == pytest.approx(neck)
+
+
+def test_planned_width_raised_inside_rule_limits():
+    from haslam.route import constraints as C
+    assert C._current_width(0.25, 0.2, None, None) == 0.25
+    assert C._current_width(0.25, 0.2, None, 0.1) == 0.25            # never narrower than the class
+    assert C._current_width(0.25, 0.2, None, 0.5) == pytest.approx(0.5)
+    assert C._current_width(0.25, 0.2, 0.4, 0.5) == pytest.approx(0.4)  # a rule's max wins
+    assert C.current_widths(None, {}, ["F.Cu", "B.Cu"]) == {}           # off by default
+    assert C.role_nets(None, {"width_role_floor": 2}) == set()
