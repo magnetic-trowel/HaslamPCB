@@ -144,6 +144,18 @@ def test_doctor_a_pin_other_than_the_control_warns(world):
     assert by_name(doctor.pipeline_checks(env, repo, home, strict=True))["freerouting pin"] == "warn"
 
 
+def test_doctor_a_control_build_in_an_old_folder_is_ok(world):
+    """The pin is identified by the build's VERSION commit, not its folder name (a pre-rename kae-... folder)."""
+    env, repo, home = world
+    ref = tools.freerouting_ref()
+    d = home / f"kae-freerouting-fork-{ref}"
+    (d / "bin").mkdir(parents=True)
+    (d / "bin" / "freerouting").write_text("")
+    (d / "VERSION").write_text(f"{ref} Merge\n")
+    (home / tools.FR_PIN).write_text(f"{d}/bin/freerouting\n")
+    assert by_name(doctor.pipeline_checks(env, repo, home, strict=True))["freerouting pin"] == "ok"
+
+
 def test_doctor_runs_on_this_host():
     """The real checks complete without raising (their verdicts depend on the host)."""
     assert {s for s, _, _ in doctor.pipeline_checks()} <= {"ok", "warn", "fail"}
