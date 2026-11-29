@@ -176,6 +176,35 @@ def build():
 that net. `i_max` drives current checks and net-class track widths. A part that carries less than its net's current
 declares `i_through=` (amps, or `{pin: amps}` per winding/pin).
 
+### Label what every pin and net is (haslam reads the board, not `design.py`)
+
+haslam never sees `design.py`. It rebuilds the circuit from the board file and the intent file beside it. What
+crosses over: each pad's pin name (`pinfunction`) and electrical type (`pintype`), net names, net classes, and
+`<slug>.haslam_intent.json`. A net's `kind=` and its domain do not cross. When a name or type is missing,
+haslam guesses from topology; corpus boards (48 % with no pin names at all, 32 % of nets auto-named) show where that
+guess fails (obd-solar FRICTION #45: a buck-boost whose output pin was `PVOUT` got no hot-loop cell). A board this
+pipeline makes states every function, so nothing is left to the guess.
+
+| what | rule | example |
+|---|---|---|
+| IC pin names | every pin carries its datasheet name; a library symbol with unnamed pins gets `pin_names=` | `PinDef("4", "PVOUT", "power_out")` |
+| supply inputs | type `power_in`: VIN, PVIN, VCC, VDD, VBAT and ground pins | `PinDef("17", "PVIN", "power_in")` |
+| regulator outputs | type `power_out` only on a pin that sources a rail other parts draw from | VOUT, PVOUT, VREG of a converter or LDO |
+| internal-regulator pins | type `passive`, not `power_out`: they feed only their own capacitor | VCAP, VCORE, DEC1-4, DCC |
+| switch, bootstrap, feedback | switch and bootstrap pins `passive`, feedback and sense pins `input`; keep the datasheet name | `SW1`, `BST1`, `FB` |
+| RF pins | `passive` (some library symbols type them `power_out`) | `RF_P` |
+| rail nets | named by function and voltage; declare `kind="power"` and `v_typ=` | `+3V3`, `VBUS_5V`, `VBAT`, `VIN_12V` |
+| ground nets | `GND`, and `PGND`/`AGND` for split returns; `kind="ground"` | `GND` |
+| converter nets | switch node `SW_<ref>` (both for a buck-boost: `SW1_<ref>`, `SW2_<ref>`), feedback `FB_<ref>`, bootstrap `BST_<ref>` | `SW_U301`, `FB_U301` |
+| every other net | a name, never a tool's auto name (`Net-(U3-Pad5)`); a local net in a block takes the block's prefix | `CHG_STAT` |
+| each regulator | its output rail's facts: `d.haslam.net(rail, V, source=<ref>, from_=<input rail>, kind="switching"/"linear", eta=, why=)` | `d.haslam.net("VBUS", 5.0, source="U301", from_="PV_IN", kind="switching", eta=(0.85, 0.93), why="DS p.1")` |
+| each switching converter | one `d.haslam.cell(controller, "buck"/"boost", vin=, vout=, I_A=(lo, typ, hi), why=)` per switch node; a 4-switch buck-boost is a buck cell and a boost cell | `d.haslam.cell("U301", "buck", vin="PV_IN", vout="VBUS", ...)` and the same with `"boost"` |
+
+How it is checked: S4 (`haslam brief`) and `scripts/preflight.py` `intent.facts` fail when a fact names a cell, net or
+part haslam does not find on the board, so a converter it cannot recognise is caught before placement instead of
+being placed without its hot loop; `intent.cells` reports the cells haslam found. Compare that count with the cells
+you declared.
+
 ### Placement relations (`d.place.*`; ordinal magnitudes, never coordinates)
 
 Read [layout intent from datasheets](../../../../docs/topics/workflow/layout-intent-from-datasheets.md) first: most datasheet layout advice (cap distances,
