@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Converter output pins by function, not only by name (obd-solar FRICTION #45: PVOUT; corpus: converters whose pins
 carry only pad numbers got no cell)."""
-from circuit_fixtures import C, IC, L, R
+from circuit_fixtures import C, D, IC, L, Q, R
 
 from haslam.circuit.netlist import Netlist
 from haslam.circuit.roles import infer_roles
@@ -138,3 +138,27 @@ def test_fixed_output_buck_boost_pads_only_takes_the_fed_rail_as_output():
     cells, _ = _cells(parts)
     assert cells.get('cell:boost:U1', {}).get('rail') == '+3V3', cells
     assert cells.get('cell:buck:U1', {}).get('rail') == 'VBAT', cells
+
+
+def _sy8089(fed=True):
+    """SY8089-style SOT23-5 buck, pad numbers only: 1 EN and 4 IN on the input net with ONE cap, 3 LX, 5 FB on a divider.
+    The input is fed through a power-path FET and a Schottky (olimex esp32-devkit-lipo); a soft-start-like pin net
+    holding only the controller and one cap stands beside it."""
+    u = IC('U1', 'SY8089AAAC', 'Package_TO_SOT_SMD:SOT-23-5', [
+        ('1', '', 'NIN', ''), ('2', '', 'GND', ''), ('3', '', 'NLX', ''), ('4', '', 'NIN', ''), ('5', '', 'NFB', '')])
+    parts = [u, L('L1', '2.2uH', 'NLX', '+3V3'), C('C1', '22uF', 'NIN', 'GND'), C('C2', '22uF', '+3V3', 'GND'),
+             R('R1', '470k', '+3V3', 'NFB'), R('R2', '100k', 'NFB', 'GND'),
+             IC('U2', 'ESP32', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', '+3V3', ''), ('2', '', 'GND', '')])]
+    if fed:
+        parts += [Q('Q1', 'WPM2015', 'NG', 'NIN', 'VBAT'), D('D1', '1N5819', 'NIN', 'VUSB'),
+                  C('C3', '10uF', 'VBAT', 'GND'), C('C4', '10uF', 'VUSB', 'GND')]
+    return parts
+
+
+def test_input_with_one_cap_counts_when_a_power_part_feeds_it():
+    """One input cap is enough when a FET or diode also sits on the net; without them (the net holds only the
+    controller and one cap, like a soft-start or internal-LDO pin) it is not taken as an input."""
+    cells, _ = _cells(_sy8089(fed=True))
+    assert cells.get('cell:buck:U1', {}).get('caps') == ['C1'], cells
+    cells, _ = _cells(_sy8089(fed=False))
+    assert 'cell:buck:U1' not in cells, cells
