@@ -131,6 +131,9 @@ DEFAULT_OPTS = dict(
                              # connection at the neck width without trying its class width. False: each connection
                              # tries its class width first and necks alone (obd-solar 96x66: VBAT 0 -> 53 %,
                              # VBUS 0 -> 81 % of length at class width on the first route)
+    neckdown_wide=0.0,       # > 0 with neckdown: only classes at least this factor wider than the narrowest class
+                             # neck at pins (the fork's autorouter.neckdown_net_classes, fork width/neckdown-classes);
+                             # every other net routes as without neck-down. 0: neck-down, when on, applies to every net
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -666,6 +669,13 @@ def router_settings(p, opts, repair=False):
         s["neck_width_um"] = specctra.fmt(p.neck_width * 1000)
     if not opts.get("start_necked", False):
         s["autorouter.start_necked"] = "false"
+    if neck and float(opts.get("neckdown_wide") or 0) > 0:
+        nc = wide_classes(p, opts["neckdown_wide"])
+        # none wide enough: an empty list would mean "every net" to the fork, so neck-down goes off
+        if nc:
+            s["autorouter.neckdown_net_classes"] = ",".join(nc)
+        else:
+            s["automatic_neckdown"] = "false"
     if p.min_width:
         # the fork's floor for every neck-down (pads, fanout, retries); older builds ignore it
         s["min_trace_width_um"] = specctra.fmt(p.min_width * 1000)
@@ -673,6 +683,19 @@ def router_settings(p, opts, repair=False):
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
     return s
+
+
+def wide_classes(p, factor):
+    """Routing classes whose narrowest layer width is at least factor x the narrowest class width and wider than
+    it (current-sized power classes; opts neckdown_wide). 0 / None: none."""
+    f = float(factor or 0)
+    if f <= 0 or not p.classes:
+        return []
+    ws = {n: min(rc.widths.values()) for n, rc in p.classes.items() if rc.widths and rc.nets}
+    if not ws:
+        return []
+    floor = min(ws.values())
+    return sorted(n for n, w in ws.items() if w >= f * floor - 1e-9 and w > floor + 1e-9)
 
 
 def ripup_cost(p, opts):
