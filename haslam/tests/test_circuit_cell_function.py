@@ -26,7 +26,8 @@ def _ltc3115(names=True, types=True, nets=('+12V', 'VBUS', 'SW1', 'SW2', 'FB', '
         pin('8', 'FB', fb, 'input'), pin('16', 'BST1', b1, 'passive'), pin('15', 'BST2', b2, 'passive')])
     return [u, L('L1', '10uH', sw1, sw2), C('C1', '10uF', vin, 'GND'), C('C2', '100nF', vin, 'GND'),
             C('C3', '22uF', vout, 'GND'), C('C4', '100nF', vout, 'GND'), C('C5', '100nF', b1, sw1),
-            C('C6', '100nF', b2, sw2), R('R1', '1M', vout, fb), R('R2', '90.9k', fb, 'GND')]
+            C('C6', '100nF', b2, sw2), R('R1', '1M', vout, fb), R('R2', '90.9k', fb, 'GND'),
+            IC('U2', 'ESP32-C3', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', vout, ''), ('2', '', 'GND', '')])]
 
 
 def _check(cells):
@@ -59,3 +60,16 @@ def test_pad_numbers_only_numbered_nets():
     nets = ('+12V', 'Net-(U1-Pad4)', 'Net-(U1-Pad18)', 'Net-(U1-Pad3)', 'Net-(R1-Pad2)', 'Net-(C5-Pad1)', 'Net-(C6-Pad1)')
     cells, st = _cells(_ltc3115(names=False, types=False, nets=nets))
     assert _check(cells) == ('+12V', 'Net-(U1-Pad4)')
+
+
+def test_internal_regulator_cap_pin_is_not_an_output():
+    """An MCU's VCAP pin is typed power_out but holds only its capacitors (an internal LDO): the MCU's SMPS buck must
+    not read it as a boost output (STM32H735 on azonenberg-dumptruck lost its buck cell)."""
+    from circuit_fixtures import buck_board
+    parts = buck_board()
+    u = parts[0]
+    u.pads.append(type(u.pads[0])(**{**u.pads[0].__dict__, 'number': '7', 'pinfunction': 'VCAP', 'pintype': 'power_out',
+                                     'net': 'VCORE'}))
+    parts.append(C('C9', '2.2uF', 'VCORE', 'GND'))
+    cells, _ = _cells(parts)
+    assert set(cells) == {'cell:buck:U1'}, sorted(cells)
