@@ -94,7 +94,7 @@ Ids are the [bme280-array friction log](../../../tools/research/llm-design/desig
 | # | Failure | Lost | Caught now by |
 |---|---|---|---|
 | F1, F16, F43 | apt KiCad: no symbol/footprint libraries; the PATH `python3` had no `pcbnew`, so S5 and S10 failed | setup steps, retries | `setup.sh` installs the libraries and writes `HASLAM_KICAD_PYTHON`; scripts honour it; `haslambench doctor` |
-| F2, F4 | no Freerouting pinned; the fork's ref named only in a README; Maven Central HTTP 429 | a build by hand | `setup.sh` builds and pins `FR_FORK_REF`; the installer retries |
+| F2, F4 | no Freerouting pinned; the fork's ref named only in a README; Maven Central HTTP 429 | a build by hand | `setup.sh` builds and pins the ref in `bench/freerouting.ref`; the installer retries |
 | F3 | KiCad 10.0.8, docs and drift tests written for 10.0.7 | drift tests by hand | `doctor` WARNs outside `KICAD_TESTED_VERSIONS` |
 | F18, F41 | layout scripts hard-coded solar-small and `$USER`; a crashed scoring exited 0 | 1 launch; a result found by luck | `layout.sh` (any board; exit 3 and `FAILED eval:` in `RESULT`) |
 | F21-F24, F27, F33, F42 | the thermal floorplan (power north of the slot) not enforced: `north` = northern third, no relation strength, physics demoted relations to weak, `required` regions soft, joint loop silent about relations | 2 of 3 layout rounds (~1 h) | S6b placement smoke (`relations: N of M met`); hard regions still open |
