@@ -1053,6 +1053,20 @@ def _decap_groups(b: _B, cells) -> list:
             for t in c.get('loop_core') or []:
                 if t[0] == c['controller']:
                     in_cell[(c['controller'], c['cap_rail'])].update(t[1] if isinstance(t[1], list) else [t[1]])
+    # a converter's own pins on its cell's output (a buck's VOUT sense, a module's output pins) are its output, not a
+    # load of that rail: as a load the module took the decaps of the parts it feeds (MPM3610 on arduino-abx00027)
+    cell_out = set()
+    for c in cells:
+        ctrl = c.get('controller')
+        if ctrl:
+            for n in (c.get('vout'), c.get('rail') if c.get('class') == 'boost' else None):
+                if n:
+                    cell_out.add((ctrl, n))
+            if not c.get('vout') and b.r.parts[ctrl].subtype == 'regulator_module':
+                # a module cell records no output: its other decoupled nets (not its input rail, not ground) are
+                for q in b.nl.parts[ctrl].active_pins():
+                    if q.net and q.net != c.get('rail') and q.net not in b.g and b.r.caps_to.get(q.net):
+                        cell_out.add((ctrl, q.net))
     groups = {}
     for ref, part in b.nl.parts.items():
         if b.k(ref) not in LOAD_KINDS or part.dnp:
@@ -1060,6 +1074,8 @@ def _decap_groups(b: _B, cells) -> list:
         for p, func in _power_pins(b, ref):
             if p.number in in_cell.get((ref, p.net), ()) or (func in ('regulator_input', 'regulator_output') and (ref, p.net) in in_cell):
                 continue           # the converter's own loop pins on its cell's rail are the cell (input or output side)
+            if func == 'load' and (ref, p.net) in cell_out:
+                continue
             g = groups.setdefault((ref, p.net, func), {'ref': ref, 'rail': p.net, 'function': func, 'pins': []})
             if p.number not in g['pins']:
                 g['pins'].append(p.number)
