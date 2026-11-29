@@ -76,12 +76,17 @@ def test_neckdown_wide_names_the_wide_classes_only_with_neckdown_on():
     # off by default: neck-down (when on) applies to every net, as before
     s = B.router_settings(p, {"neckdown": True})
     assert s["automatic_neckdown"] == "true" and "autorouter.neckdown_net_classes" not in s
+    assert "autorouter.start_necked_exempt_classes" not in s
     s = B.router_settings(p, {"neckdown": True, "neckdown_wide": 1.5})
     assert s["automatic_neckdown"] == "true" and s["autorouter.neckdown_net_classes"] == "pwr"
-    assert B.router_settings(p, {"neckdown": True, "neckdown_wide": 1.1})["autorouter.neckdown_net_classes"] == "mid,pwr"
+    assert s["autorouter.start_necked_exempt_classes"] == "pwr"
+    s = B.router_settings(p, {"neckdown": True, "neckdown_wide": 1.1})
+    assert s["autorouter.neckdown_net_classes"] == s["autorouter.start_necked_exempt_classes"] == "mid,pwr"
     # no neck-down: nothing to restrict
     s = B.router_settings(p, {"neckdown_wide": 1.5})
     assert s["automatic_neckdown"] == "false" and "autorouter.neckdown_net_classes" not in s
+    assert "autorouter.start_necked_exempt_classes" not in s
     # no class wide enough: no net necks (an empty list would mean every net to the fork)
     s = B.router_settings(p, {"neckdown": True, "neckdown_wide": 10})
     assert s["automatic_neckdown"] == "false" and "autorouter.neckdown_net_classes" not in s
+    assert "autorouter.start_necked_exempt_classes" not in s

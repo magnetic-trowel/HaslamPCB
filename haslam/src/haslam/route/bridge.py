@@ -140,7 +140,9 @@ DEFAULT_OPTS = dict(
                              # pass and are not ripped by other nets (the fork's autorouter.priority_net_classes)
     neckdown_wide=0.0,       # > 0 with neckdown: only classes at least this factor wider than the narrowest class
                              # neck at pins (the fork's autorouter.neckdown_net_classes); every other net routes as
-                             # without neck-down. 0: neck-down, when on, applies to every net
+                             # without neck-down. The same classes are sent as autorouter.start_necked_exempt_classes,
+                             # so their nets try the class width on every connection even with start_necked on.
+                             # 0: neck-down, when on, applies to every net
     neck_rewiden=False,      # the fork's autorouter.neck_rewiden (fork width/neck-rewiden): a connection that needed the
                              # neck is set back to its class width (else 3/4, 1/2) wherever it fits, right after insertion
     neck_steps="",           # the fork's autorouter.neck_steps, e.g. "0.5": class-width fractions tried before the neck
@@ -764,6 +766,8 @@ def router_settings(p, opts, repair=False):
         # none wide enough: an empty list would mean "every net" to the fork, so neck-down goes off
         if nc:
             s["autorouter.neckdown_net_classes"] = ",".join(nc)
+            # one necked connection must not narrow the rest of a power net (start_necked)
+            s["autorouter.start_necked_exempt_classes"] = ",".join(nc)
         else:
             s["automatic_neckdown"] = "false"
     pri = priority_wide_classes(p, opts.get("priority_wide"))
