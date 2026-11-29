@@ -14,7 +14,8 @@ A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint'
   priority `priority`), filled by KiCad like any zone.
 - vias: [{"x", "y", "net": role, "size", "drill"}], written locked; by default only those on the module's own copper
   of their net (the rest stitch the reference board's planes), and none on or near a held part's pad of another net.
-- every copper piece also becomes a rule area that keeps other footprints off it (tracks and vias may cross).
+- every copper piece, less the held parts' courtyards, also becomes a rule area that keeps
+  other footprints off it (tracks and vias may cross).
 - applies: what the reference layout assumed (layers, copper weight, plane under it); recorded, not enforced.
 
 `apply` moves the matched parts (haslam.board.pcbnew_io.write_poses), then locks them and the anchor and adds the
@@ -69,7 +70,7 @@ def _fit(fp, targets):
     return best
 
 
-def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True):
+def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True, keepout_margin=0.05):
     """{moves: {uuid: (x, y, rot, side)}, refs, zones, vias, slots, unmatched} for `module` held at `anchor` (a ref).
     at: (x, y, rot) of the anchor; default its pose on `board`. A part fills a slot only when its pads fit the slot's points
     within fit_tol mm rms (another package has another pad pitch: a 1206 in an 0603 slot fits at 0.78 mm and would sit
@@ -162,8 +163,60 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             dropped += 1
             continue
         vias.append(dict(net=n, x=x, y=y, size=v.get("size", 0.6), drill=v.get("drill", 0.3)))
-    return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, slots=out_slots,
-                unmatched=unmatched)
+    # footprints-only keep-outs over the module's copper, with the held parts cut out (KiCad's DRC would report a
+    # held part inside its own module's keep-out): each held part's courtyard (else its pads' box + 0.5 mm) grown by
+    # keepout_margin,
+    # outlines without holes (a hole is split away along a vertical line through it)
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    cut = []
+    for f in board.footprints:
+        if f.uuid not in moves:
+            continue
+        x0, y0, r0, s0 = moves[f.uuid]
+        cys = [c for c in (getattr(f, "courtyard", None) or []) if not c.is_empty]
+        if cys:
+            for c in cys:
+                for piece in getattr(c, "geoms", [c]):
+                    ring = [T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]
+                    cut.append(Polygon(ring).buffer(keepout_margin, join_style=2))
+            continue
+        pts = [T.to_board(p.lx + sx * p.size[0] / 2, p.ly + sy * p.size[1] / 2, x0, y0, r0, s0)
+               for p in f.pads for sx in (-1, 1) for sy in (-1, 1)]
+        if pts:
+            xs, ys = [u for u, _ in pts], [v for _, v in pts]
+            cut.append(box(min(xs), min(ys), max(xs), max(ys)).buffer(keepout_margin + 0.5, join_style=2))
+    cut = unary_union(cut) if cut else None
+    keepouts = []
+    for z in zones:
+        g = Polygon(z["outline"]).buffer(0)
+        if cut is not None:
+            g = g.difference(cut)
+        for piece in _simple(g):
+            if piece.area > 0.2:
+                keepouts.append(dict(layer=z["layer"], outline=[list(c) for c in piece.exterior.coords][:-1]))
+    return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, keepouts=keepouts,
+                slots=out_slots, unmatched=unmatched)
+
+
+def _simple(g):
+    """Polygons without holes covering `g`: a polygon with a hole is split along a vertical line through the hole."""
+    from shapely.geometry import LineString
+    from shapely.ops import split
+    todo = list(getattr(g, "geoms", [g])) if not g.is_empty else []
+    out = []
+    while todo:
+        p = todo.pop()
+        if p.geom_type != "Polygon" or p.is_empty:
+            todo.extend(getattr(p, "geoms", []))
+            continue
+        if not p.interiors:
+            out.append(p)
+            continue
+        hx = p.interiors[0].centroid.x
+        y0, y1 = p.bounds[1] - 1, p.bounds[3] + 1
+        todo.extend(split(p, LineString([(hx, y0), (hx, y1)])).geoms)
+    return out
 
 
 _PCBNEW = r'''
@@ -190,23 +243,23 @@ for z in s["zones"]:
         ol.Append(mm(x), mm(y))
     zone.SetZoneName("module")
     b.Add(zone)
-    if s.get("keepout", True):
-        # other parts stay off the module's copper (haslam.place.problem: rule areas that keep out footprints are
-        # obstacles); tracks and vias may still cross it (the zone's fill gives way)
-        ka = pcbnew.ZONE(b)
-        ka.SetIsRuleArea(True)
-        ka.SetLayer(lay[z["layer"]])
-        ka.SetDoNotAllowFootprints(True)
-        ka.SetDoNotAllowTracks(False)
-        ka.SetDoNotAllowVias(False)
-        ka.SetDoNotAllowPads(False)
-        ka.SetDoNotAllowZoneFills(False)
-        ko = ka.Outline()
-        ko.NewOutline()
-        for x, y in z["outline"]:
-            ko.Append(mm(x), mm(y))
-        ka.SetZoneName("module keep-out")
-        b.Add(ka)
+for k in s.get("keepouts", []):
+    # other parts stay off the module's copper (haslam.place.problem: rule areas that keep out footprints are
+    # obstacles); tracks and vias may cross it
+    ka = pcbnew.ZONE(b)
+    ka.SetIsRuleArea(True)
+    ka.SetLayer(lay[k["layer"]])
+    ka.SetDoNotAllowFootprints(True)
+    ka.SetDoNotAllowTracks(False)
+    ka.SetDoNotAllowVias(False)
+    ka.SetDoNotAllowPads(False)
+    ka.SetDoNotAllowZoneFills(False)
+    ko = ka.Outline()
+    ko.NewOutline()
+    for x, y in k["outline"]:
+        ko.Append(mm(x), mm(y))
+    ka.SetZoneName("module keep-out")
+    b.Add(ka)
 for v in s["vias"]:
     via = pcbnew.PCB_VIA(b)
     via.SetPosition(pcbnew.VECTOR2I(mm(v["x"]), mm(v["y"])))
@@ -229,7 +282,8 @@ def apply(src, dst, module_path, anchor, at=None, priority=10, report=None):
         moved = Path(d) / "moved.kicad_pcb"
         pcbnew_io.write_poses(src, moved, {u: dict(x=x, y=y, rot=r, side=sd) for u, (x, y, r, sd) in p["moves"].items()})
         spec = Path(d) / "spec.json"
-        spec.write_text(json.dumps(dict(refs=p["refs"], zones=p["zones"], vias=p["vias"], priority=priority)))
+        spec.write_text(json.dumps(dict(refs=p["refs"], zones=p["zones"], vias=p["vias"], keepouts=p["keepouts"],
+                                        priority=priority)))
         script = Path(d) / "module_apply.py"
         script.write_text(_PCBNEW)
         r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(moved), str(spec), str(Path(dst).resolve())],

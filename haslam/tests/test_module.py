@@ -96,3 +96,13 @@ def test_load_checks_the_schema(tmp_path):
     f.write_text('{"schema": "other"}')
     with pytest.raises(ValueError):
         M.load(f)
+
+
+def test_keepouts_cover_the_modules_copper_but_not_the_held_parts():
+    from shapely.geometry import Point, Polygon
+    p = M.plan(board(ic(), cap("C1", "VIN_NET", "GND")), MOD, "U1")
+    kos = [Polygon(k["outline"]) for k in p["keepouts"]]
+    assert kos and all(not k.interiors for k in kos)
+    # C1's VIN pad at (7, 22) lies on the VIN copper but is held: outside every keep-out; the copper's far corner is in
+    assert not any(k.contains(Point(7.0, 22.0)) for k in kos)
+    assert any(k.contains(Point(6.1, 21.1)) for k in kos)
