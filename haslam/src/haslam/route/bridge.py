@@ -138,6 +138,9 @@ DEFAULT_OPTS = dict(
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
     priority_wide=0.0,       # > 0: classes at least this factor wider than the narrowest class route first in every
                              # pass and are not ripped by other nets (the fork's autorouter.priority_net_classes)
+    neckdown_wide=0.0,       # > 0 with neckdown: only classes at least this factor wider than the narrowest class
+                             # neck at pins (the fork's autorouter.neckdown_net_classes); every other net routes as
+                             # without neck-down. 0: neck-down, when on, applies to every net
     neck_rewiden=False,      # the fork's autorouter.neck_rewiden (fork width/neck-rewiden): a connection that needed the
                              # neck is set back to its class width (else 3/4, 1/2) wherever it fits, right after insertion
     neck_steps="",           # the fork's autorouter.neck_steps, e.g. "0.5": class-width fractions tried before the neck
@@ -756,7 +759,14 @@ def router_settings(p, opts, repair=False):
         s["autorouter.neck_rewiden"] = "true"
     if opts.get("neck_steps"):
         s["autorouter.neck_steps"] = str(opts["neck_steps"])
-    pri = priority_wide_classes(p, opts)
+    if neck and float(opts.get("neckdown_wide") or 0) > 0:
+        nc = priority_wide_classes(p, opts["neckdown_wide"])
+        # none wide enough: an empty list would mean "every net" to the fork, so neck-down goes off
+        if nc:
+            s["autorouter.neckdown_net_classes"] = ",".join(nc)
+        else:
+            s["automatic_neckdown"] = "false"
+    pri = priority_wide_classes(p, opts.get("priority_wide"))
     if pri:
         s["autorouter.priority_net_classes"] = ",".join(pri)
     if p.min_width:
@@ -768,11 +778,12 @@ def router_settings(p, opts, repair=False):
     return s
 
 
-def priority_wide_classes(p, opts):
-    """Routing classes whose narrowest layer width is at least priority_wide x the narrowest class width
-    (current-sized power classes): the fork's autorouter.priority_net_classes routes them first in every pass,
-    on a board still empty of signals, and other nets may not rip them up. 0 / unset: none."""
-    f = float(opts.get("priority_wide") or 0)
+def priority_wide_classes(p, factor):
+    """Routing classes whose narrowest layer width is at least factor x the narrowest class width and wider
+    than it (current-sized power classes). With opts priority_wide the fork's autorouter.priority_net_classes
+    routes them first in every pass, on a board still empty of signals, and other nets may not rip them up;
+    with opts neckdown_wide only they neck at pins (autorouter.neckdown_net_classes). 0 / None: none."""
+    f = float(factor or 0)
     if f <= 0 or not p.classes:
         return []
     ws = {n: min(rc.widths.values()) for n, rc in p.classes.items() if rc.widths and rc.nets}

@@ -47,9 +47,9 @@ def test_priority_wide_names_only_classes_wider_than_the_narrowest():
     mk = lambda n, w, nets: RoutingClass(n, nets, n, {"F.Cu": w, "B.Cu": w}, (0.6, 0.3))   # noqa: E731
     p.classes = {"sig": mk("sig", 0.25, ["a"]), "pwr": mk("pwr", 0.8, ["b"]), "mid": mk("mid", 0.3, ["c"]),
                  "empty": mk("empty", 2.0, [])}
-    assert B.priority_wide_classes(p, {}) == []
-    assert B.priority_wide_classes(p, {"priority_wide": 1.5}) == ["pwr"]
-    assert B.priority_wide_classes(p, {"priority_wide": 1.1}) == ["mid", "pwr"]
+    assert B.priority_wide_classes(p, 0) == [] and B.priority_wide_classes(p, None) == []
+    assert B.priority_wide_classes(p, 1.5) == ["pwr"]
+    assert B.priority_wide_classes(p, 1.1) == ["mid", "pwr"]
     s = B.router_settings(p, {"priority_wide": 1.5})
     assert s["autorouter.priority_net_classes"] == "pwr"
     assert "autorouter.priority_net_classes" not in B.router_settings(p, {})
@@ -64,3 +64,24 @@ def test_neck_rewiden_and_steps_reach_the_fork_only_when_set():
     s = B.router_settings(p, {"neck_rewiden": 1, "neck_steps": 0.5})
     assert s["autorouter.neck_rewiden"] == "true" and s["autorouter.neck_steps"] == "0.5"
     assert "autorouter.neck_rewiden" not in B.router_settings(p, {"neck_rewiden": 0})
+
+
+def test_neckdown_wide_names_the_wide_classes_only_with_neckdown_on():
+    from haslam.route import bridge as B
+    from haslam.route.constraints import Plan, RoutingClass
+    p = Plan(copper=["F.Cu", "B.Cu"])
+    p.min_width = 0.127
+    mk = lambda n, w, nets: RoutingClass(n, nets, n, {"F.Cu": w, "B.Cu": w}, (0.6, 0.3))   # noqa: E731
+    p.classes = {"sig": mk("sig", 0.25, ["a"]), "pwr": mk("pwr", 0.8, ["b"]), "mid": mk("mid", 0.3, ["c"])}
+    # off by default: neck-down (when on) applies to every net, as before
+    s = B.router_settings(p, {"neckdown": True})
+    assert s["automatic_neckdown"] == "true" and "autorouter.neckdown_net_classes" not in s
+    s = B.router_settings(p, {"neckdown": True, "neckdown_wide": 1.5})
+    assert s["automatic_neckdown"] == "true" and s["autorouter.neckdown_net_classes"] == "pwr"
+    assert B.router_settings(p, {"neckdown": True, "neckdown_wide": 1.1})["autorouter.neckdown_net_classes"] == "mid,pwr"
+    # no neck-down: nothing to restrict
+    s = B.router_settings(p, {"neckdown_wide": 1.5})
+    assert s["automatic_neckdown"] == "false" and "autorouter.neckdown_net_classes" not in s
+    # no class wide enough: no net necks (an empty list would mean every net to the fork)
+    s = B.router_settings(p, {"neckdown": True, "neckdown_wide": 10})
+    assert s["automatic_neckdown"] == "false" and "autorouter.neckdown_net_classes" not in s
