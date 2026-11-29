@@ -539,6 +539,10 @@ def _downstream_of(b: _B, net, ic, depth=4) -> bool:
             return True
         nr = b.r.rails.get(net)
         src = (nr.attrs.get('source') if nr else None) or {}
+        if src.get('via') == 'diode' and any(b.k(p.ref) in ('connector', 'battery') for p in b.nl.pins(net)):
+            # a diode that can backfeed a net with its own power entry does not make it the converter's output
+            # (an SY8089's +5V input, fed from a header, with a 3V3 -> 5V diode: the input was refused)
+            return False
         net = src.get('upstream') if src.get('kind') == 'derived' else None
         if not net:
             return False
@@ -1030,6 +1034,14 @@ def _buck_boost(b: _B, L, swnets):
     swnets = _input_leg_first(b, ctrl, swnets)
     part = b.nl.parts[ctrl]
     outs = _out_pins(b, ctrl, set(swnets))
+    if not outs:
+        # no output pin stated or sensed (a fixed-output part: FB tied to VOUT, no divider): of the controller's
+        # decoupled nets, the most upstream (a connector, battery or another source; fewer loads) is the input and the
+        # least upstream the output (_up_score)
+        nets = sorted({p.net for p in part.active_pins() if p.net and p.net not in b.g and p.net not in swnets
+                       and b.r.caps_to.get(p.net)}, key=lambda n: (-_up_score(b, n), n))
+        if len(nets) >= 2:
+            outs = [p for p in part.active_pins() if p.net == nets[-1]]
     vin = _vin_pins(b, ctrl, set(swnets) | {p.net for p in outs[:1]})
     if not vin and outs:
         return []
