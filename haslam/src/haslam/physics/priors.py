@@ -68,6 +68,7 @@ class Knobs:
     #                               ~1 %; the old 0.3 read 17-27 % low at 2-10 mm, and on 58 routed pour-mode decaps
     #                               (50 boards) 0.15 fits better (42 of 58 closer; PP7, place-terms.md)
     jit: str = 'auto'             # 'auto' (numba when installed), 'on', 'off' (pure Python)
+    bulk_term: str = 'off'        # bulk caps priced by physics (physics.build): 'loop', 'rac', 'stab' or a '+' of them
     power_pull: str = 'off'       # converter power terms (physics.build): 'bulk' (bulk caps to their converter), 'i2r'
     #                               (I^2 R of the converter's DC hops), 'both', 'off'; obd-solar FRICTION #54
 
@@ -275,6 +276,14 @@ def decap_careful(target, l_careful, hf=True):
     if hf:
         return min(max(target, l_careful), DECAP_CAREFUL_SPAN * l_careful)
     return max(target, l_careful)
+
+
+def careful_clamp(target, l_careful, span=None):
+    """A loop budget held to careful practice: clamp(target, L_c, span L_c) (decap_careful's HF rule, for any loop)."""
+    span = DECAP_CAREFUL_SPAN if span is None else span
+    if not (l_careful > 0.0) or l_careful == float('inf'):
+        return target
+    return min(max(target, l_careful), span * l_careful)
 
 
 # Decap functions whose capacitor sets a regulator's stability rather than an IC's HF supply

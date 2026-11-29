@@ -369,6 +369,8 @@ DEFAULTS = dict(
     power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
                                    # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
                                    # experiment plx-bulk-pull (obd-solar FRICTION #54)
+    bulk_term="off",               # bulk caps priced by the physics they serve (Knobs.bulk_term): "loop", "rac", "stab" or
+                                   # joined by "+" ("rac+stab"); experiment plx-bulk-physics (plx-bulk-pull/VERDICT.md)
 )
 
 

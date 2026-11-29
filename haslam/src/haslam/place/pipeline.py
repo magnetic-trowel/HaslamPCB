@@ -869,6 +869,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             # 5.9) and 1.70 vs 1.78 nH (noisecard)
             knobs = dict(u_sat=SA_U_SAT)
             from haslam.route.constraints import setting
+            bt = str(setting("bulk_term", board_path, opts)).strip().lower()
+            if any(x not in ("off", "loop", "rac", "stab") for x in bt.split("+")):
+                raise ValueError(f"bulk_term {bt!r}: 'off', or 'loop', 'rac', 'stab' joined by '+'")
+            if bt != "off":
+                knobs["bulk_term"] = bt
             pp = str(setting("power_pull", board_path, opts)).strip().lower()
             if pp not in ("off", "bulk", "i2r", "both"):
                 raise ValueError(f"power_pull {pp!r}: 'off', 'bulk', 'i2r' or 'both'")

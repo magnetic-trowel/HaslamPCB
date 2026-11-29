@@ -284,6 +284,13 @@ def build_structures(terms):
                     S.append(st)
         except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
             terms.warnings.append(f"{s.get('id', kind)}: {type(e).__name__}: {e}")
+    bterm = ctx.t.knobs.bulk_term
+    if bterm and bterm != 'off':
+        for st, s in cells:
+            try:
+                S.extend(_bulk_physics(ctx, s, st, Struct, bterm))
+            except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
+                terms.warnings.append(f"{s.get('id')}: bulk_term: {type(e).__name__}: {e}")
     pull = ctx.t.knobs.power_pull
     if pull in ('bulk', 'i2r', 'both'):
         # one structure per (cap, net) and per net: a buck-boost's two cells share both nets and caps
@@ -449,9 +456,10 @@ def _cap_farads(p):
         return None
 
 
-def _bulk_caps(ctx, s, st, Struct):
-    """power_pull 'bulk': one structure per bulk capacitor of the cell (input: its owned caps and the converter-input
-    group; output: the converter-output group), valued by the hops' length (mm) to the converter."""
+def _bulk_items(ctx, s, st):
+    """The cell's bulk capacitors: [(part index, net, rail term, ground term, converter terminal, ground pin term,
+    side)] on the hot-loop net (its owned caps), the input net (converter-input group) and the output net
+    (converter-output group); a cap of at least BULK_MIN_F (or no readable value)."""
     bv = ctx.bv
     vin, vout, lnet, t_loop, t_gnd = _cell_ends(ctx, s, st)
     out = []
@@ -467,8 +475,7 @@ def _bulk_caps(ctx, s, st, Struct):
             if i is None or (i, net) in seen or i == tconv.i:
                 continue
             seen.add((i, net))
-            p = bv.parts[i]
-            f = _cap_farads(p)
+            f = _cap_farads(bv.parts[i])
             if f is not None and f < BULK_MIN_F:
                 continue
             tr = _pad_on(ctx, i, net)
@@ -476,12 +483,106 @@ def _bulk_caps(ctx, s, st, Struct):
             tg = _pad_on(ctx, i, gnet) if gnet else None
             if tr is None or tg is None:
                 continue
+            out.append((i, net, tr, tg, tconv, t_gnd, side))
+    return out
+
+
+def _bulk_caps(ctx, s, st, Struct):
+    """power_pull 'bulk': one structure per bulk capacitor of the cell (input: its owned caps and the converter-input
+    group; output: the converter-output group), valued by the hops' length (mm) to the converter."""
+    bv = ctx.bv
+    out = []
+    for i, net, tr, tg, tconv, t_gnd, side in _bulk_items(ctx, s, st):
+            p = bv.parts[i]
+            gnet = t_gnd.net
             comps = [FeedComp([tr, tconv], 1.0), FeedComp([tg, t_gnd], 1.0)]
             out.append(Struct(id=f"bulk:{s.get('id')}:{p.ref}", kind='bulk', conf=st.conf,
                               alloc=PR.Belief(BULK_MM, 'mm', f'bulk capacitor at its converter: {BULK_MM:g} mm of hops '
                                               '(rail pad to the converter terminal, ground pad to its ground pin), E5'),
                               comps=comps, reduce='sum', labels=[f'{p.ref}:{net}', f'{p.ref}:{gnet}'],
                               info=dict(side=side, cell=s.get('id'), net=net)))
+    return out
+
+
+# ----------------------------------------------------------------------------- (a'') bulk physics (Knobs.bulk_term)
+# The reasons bulk caps sit at their converter (plx-bulk-pull/VERDICT.md, measured): the commutated current's
+# harmonics reach them (loss.loop_ac falls x0.76 when they are near) and a regulator's output cap sets its loop
+# (stability decaps). Priced as those quantities, not as a distance:
+# - 'loop': each bulk cap's loop through the converter (cap rail pad -> converter terminal -> converter ground pin ->
+#   cap ground pad), nH, held to careful practice [L_c, 2 L_c] like the hot loop under cell_budget 'careful';
+# - 'rac': the cell's AC conduction loss through its bulk caps, I_ac,rms^2 R (mW), R the parallel of each cap's two
+#   hops at R' of 1 oz copper of the IPC width for the cell's current, I_ac,rms = I sqrt(D (1 - D)), against
+#   BULK_RAC_SHARE of the cell's throughput V I (the evaluator's loss.loop_ac, before routing);
+# - 'stab': regulator-output and bypass decaps held to [L_c, 2 L_c] instead of max(10 nH, L_c) (place_terms).
+BULK_RAC_SHARE = 0.002
+INF = float('inf')
+
+
+class _ParallelHops:
+    """I_ac^2 R' / sum_k 1/len_k (mW): each bulk cap's two hops in series, the caps in parallel (lengths: FeedComp)."""
+
+    def __init__(self, hops, scale):
+        self.hops = hops
+        self.scale = float(scale)
+        self.parts = tuple(sorted({i for a, b in hops for i in a.parts + b.parts}))
+        self._kern = None
+
+    @property
+    def kern(self):
+        return self._kern
+
+    @kern.setter
+    def kern(self, k):
+        self._kern = k
+        for a, b in self.hops:
+            a.kern = b.kern = k
+
+    def value(self, st):
+        g = sum(1.0 / max(0.5, a.value(st) + b.value(st)) for a, b in self.hops)
+        return self.scale / g if g > 0 else INF
+
+
+def _duty(cls, v_in, v_out):
+    if not (v_in and v_out) or v_in <= 0 or v_out <= 0:
+        return 0.5
+    d = v_out / v_in if cls != 'boost' else 1.0 - v_in / v_out
+    return min(max(d, 0.05), 0.95)
+
+
+def _bulk_physics(ctx, s, st, Struct, mode):
+    bv = ctx.bv
+    items = _bulk_items(ctx, s, st)
+    if not items:
+        return []
+    out = []
+    if 'loop' in mode:
+        for i, net, tr, tg, tconv, t_gnd, side in items:
+            p = bv.parts[i]
+            lc = _loop_comp(ctx, [tr, tconv, t_gnd, tg], True, 'commutation')
+            out.append(Struct(id=f"bulkloop:{s.get('id')}:{p.ref}", kind='bulk_loop', conf=st.conf,
+                              alloc=PR.Belief(PR.L_STABILITY_NH, 'nH', 'bulk capacitor loop through its converter, held to '
+                                              'careful practice'), comps=[lc], reduce='single', labels=[p.ref],
+                              info=dict(side=side, cell=s.get('id'), net=net, _careful_cell=True)))
+    if 'rac' in mode:
+        vin, vout, _, _, _ = _cell_ends(ctx, s, st)
+        ex = s.get('excite') or {}
+        i_l = float(ex.get('I') or 0.0)
+        v_in = ctx.net_volts(vin) if vin else None
+        v_out = ctx.net_volts(vout) if vout else None
+        v = v_in or v_out or ex.get('V')
+        if i_l > 0 and v:
+            d = _duty(s.get('class') or '', v_in, v_out)
+            i_ac2 = i_l * i_l * d * (1.0 - d)
+            w = _ipc_width_mm(i_l)
+            scale = i_ac2 * CU_RHO_OHM_MM / (w * CU_T_MM) * 1e3       # mW per (1/mm): I_ac^2 R' with R' per mm
+            hops = [(FeedComp([tr, tconv], 1.0), FeedComp([tg, t_gnd], 1.0)) for _, _, tr, tg, tconv, t_gnd, _ in items]
+            budget = BULK_RAC_SHARE * abs(float(v)) * i_l * 1e3
+            out.append(Struct(id=f"bulkrac:{s.get('id')}", kind='bulk_rac', conf=st.conf,
+                              alloc=PR.Belief(budget, 'mW', f'{BULK_RAC_SHARE:.1%} of {abs(float(v)):g} V x {i_l:.3g} A: '
+                                              f'I_ac,rms^2 R through {len(hops)} bulk cap(s), D {d:.2f}, {w:.2f} mm 1 oz'),
+                              comps=[_ParallelHops(hops, scale)], reduce='single',
+                              labels=[bv.parts[it[0]].ref for it in items][:1],
+                              info=dict(cell=s.get('id'), I_ac2=i_ac2, n_caps=len(hops))))
     return out
 
 

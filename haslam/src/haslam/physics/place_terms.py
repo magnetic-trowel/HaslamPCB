@@ -374,9 +374,14 @@ class Terms:
         st = self.st
         bv = self.bv
         for s in self.structs:
+            if s.info.pop('_careful_cell', None):
+                self._careful_loop(s)
+                continue
             hf = s.info.pop('_careful', None)
             if hf is None:
                 continue
+            if 'stab' in (self.knobs.bulk_term or '') and s.info.get('function') in PR.STABILITY_FUNCTIONS:
+                hf = True       # bulk_term 'stab': a regulator's output and bypass caps held to [L_c, 2 L_c]
             best = INF
             for c in s.comps:
                 for lp in (c.loops if isinstance(c, NearestLoopComp) else [c]):
@@ -403,6 +408,40 @@ class Terms:
                                         f'{PR.DECAP_CAREFUL_SPAN * best if hf else float("inf"):.2f}] nH by the loop of '
                                         f'a careful layout', s.alloc.cls)
                 s.info['L_careful'] = best
+
+    def _careful_loop(self, s):
+        """A loop's budget held to [L_c, 2 L_c] (priors.careful_clamp), L_c the lowest loop with its capacitor (the loop's
+        first terminal) put beside the terminal it reaches next (outward from that part, its side, five directions,
+        four rotations), as _careful_allocs does for decaps."""
+        from .structures import txy
+        st, bv = self.st, self.bv
+        best = INF
+        for c in s.comps:
+            T = getattr(c, 'T', None)
+            if not T or len(T) < 3 or T[0].i == T[1].i:
+                continue
+            i, tp = T[0].i, T[1]
+            j = tp.i
+            px, py = txy(st, tp)
+            ux, uy = px - st.X[j], py - st.Y[j]
+            n = math.hypot(ux, uy)
+            ux, uy = (ux / n, uy / n) if n > 0.1 else (1.0, 0.0)
+            b = bv.parts[i].cy_bbox
+            d = tp.a / 2 + 0.3 + 0.5 * max(b[2] - b[0], b[3] - b[1])
+            saved = st.get(i)
+            side = 'F' if st.G[j] > 0 else 'B'
+            for da in (-60.0, -30.0, 0.0, 30.0, 60.0):
+                ca, sa = math.cos(math.radians(da)), math.sin(math.radians(da))
+                vx, vy = ux * ca - uy * sa, ux * sa + uy * ca
+                for rot in (0.0, 90.0, 180.0, 270.0):
+                    st.set(i, px + vx * d, py + vy * d, rot, side)
+                    best = min(best, c.value(st))
+            st.set(i, *saved)
+        if best < INF:
+            a = PR.careful_clamp(s.alloc.value, best)
+            s.alloc = PR.Belief(a, 'nH', s.alloc.basis + f'; held to [{best:.2f}, {PR.DECAP_CAREFUL_SPAN * best:.2f}] nH by '
+                                f'the loop of a careful layout', s.alloc.cls)
+            s.info['L_careful'] = best
 
     def _cost(self, s, v):
         u = v / s.alloc.value if s.alloc.value > 0 else 0.0
