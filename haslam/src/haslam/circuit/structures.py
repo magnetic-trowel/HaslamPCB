@@ -1035,13 +1035,16 @@ def _buck_boost(b: _B, L, swnets):
     part = b.nl.parts[ctrl]
     outs = _out_pins(b, ctrl, set(swnets))
     if not outs:
-        # no output pin stated or sensed (a fixed-output part: FB tied to VOUT, no divider): of the controller's
-        # decoupled nets, the most upstream (a connector, battery or another source; fewer loads) is the input and the
-        # least upstream the output (_up_score)
+        # no output pin stated or sensed (a fixed-output part: FB tied to VOUT, no divider; TPS63031 with unnamed pins):
+        # the output is the rail the converter feeds the board with: of the controller's decoupled nets, the one with
+        # the most capacitors and other parts' supply pins; the input is then _vin_pins' choice of the rest
+        def fed(n):
+            return len(b.r.caps_to.get(n, ())) + sum(1 for q in b.nl.pins(n) if q.ref != ctrl and b.k(q.ref) in ('ic', 'module')
+                                                       and b.r.sem(q) == 'supply')
         nets = sorted({p.net for p in part.active_pins() if p.net and p.net not in b.g and p.net not in swnets
-                       and b.r.caps_to.get(p.net)}, key=lambda n: (-_up_score(b, n), n))
-        if len(nets) >= 2:
-            outs = [p for p in part.active_pins() if p.net == nets[-1]]
+                       and b.r.caps_to.get(p.net)}, key=lambda n: (-fed(n), n))
+        if len(nets) >= 2 and fed(nets[0]) > fed(nets[1]):
+            outs = [p for p in part.active_pins() if p.net == nets[0]]
     vin = _vin_pins(b, ctrl, set(swnets) | {p.net for p in outs[:1]})
     if not vin and outs:
         return []

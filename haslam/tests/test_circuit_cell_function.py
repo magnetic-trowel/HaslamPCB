@@ -123,3 +123,18 @@ def test_unnamed_pin_sem_by_topology():
     loads = [p for q in nl.parts.values() if q.ref.startswith('U') and q.ref != 'U1' for p in q.active_pins()
              if p.net == ren['+3V3']]
     assert loads and all(r.sem(p) == 'supply' for p in loads)      # an MCU's pins on the decoupled +3V3: supply
+
+
+def test_fixed_output_buck_boost_pads_only_takes_the_fed_rail_as_output():
+    """A fixed-output 4-switch buck-boost (TPS63031: FB tied to VOUT, no divider) with pad numbers only: the output is
+    the decoupled rail that feeds the board (most caps and loads), the input the other (VINA's RC node is not it)."""
+    u = IC('U1', 'TPS63031', 'Package_SON:Texas_DSK0010A', [
+        ('1', '', '+3V3', ''), ('2', '', 'SWB', ''), ('3', '', 'GND', ''), ('4', '', 'SWA', ''), ('5', '', 'VBAT', ''),
+        ('6', '', 'VINA', ''), ('7', '', 'VINA', ''), ('8', '', 'VINA', ''), ('9', '', 'GND', ''), ('10', '', '+3V3', '')])
+    parts = [u, L('L1', '1.5uH', 'SWA', 'SWB'), C('C1', '10uF', 'VBAT', 'GND'), C('C2', '10uF', 'VBAT', 'GND'),
+             C('C3', '22uF', '+3V3', 'GND'), C('C4', '22uF', '+3V3', 'GND'), C('C5', '100nF', '+3V3', 'GND'),
+             C('C6', '100nF', 'VINA', 'GND'), R('R1', '100', 'VBAT', 'VINA'),
+             IC('U2', 'ESP32-C3', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', '+3V3', ''), ('2', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert cells.get('cell:boost:U1', {}).get('rail') == '+3V3', cells
+    assert cells.get('cell:buck:U1', {}).get('rail') == 'VBAT', cells
