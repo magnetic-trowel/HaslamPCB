@@ -35,7 +35,7 @@ from collections import defaultdict
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
-from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, Roles, belief,
+from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
                     cap_class)
 
 CTRL_PIN = re.compile(r'^(N?PG|PGOOD|POK|MODE\w*|SYNC\w*|SS\w*|TR|TRK|RT\w*|ILIM\w*|COMP|SEL\w*|CFG\w*|PS|FSW|FREQ|CTRL|'
@@ -448,18 +448,41 @@ def _divider_tap(b: _B, ic: str, net: str):
     return None
 
 
+def _feeds_load(b: _B, net, ic) -> bool:
+    """Whether `net` powers a part other than `ic`: an IC or module, a power connector, a transistor, an inductor or a
+    diode; capacitors, resistors (a divider), test points and RF probe connectors do not count."""
+    for q in b.nl.pins(net):
+        if q.ref == ic:
+            continue
+        k, sub = b.k(q.ref), b.sub(q.ref)
+        if k in ('capacitor', 'resistor') or sub in ('test_point', 'rf', 'mounting_hole'):
+            continue
+        if k in ('ic', 'module', 'connector', 'transistor', 'inductor', 'diode', 'ferrite', 'fuse'):
+            return True
+    return False
+
+
 def _out_pins(b: _B, ic: str, exclude: set, in_nets=()):
     """Output pins of a converter controller, by what they do, not only by name: a pin is an output when its name says
     so (OUT_PIN), or its electrical type is power_out, or its inferred role is supply_out, or, with no such pin, the
     controller senses its net through a feedback divider (_divider_tap) and the net carries capacitors to ground or is
-    the far end of the controller's inductor (_downstream_of). Pad-number-only libraries (Eagle and Altium imports,
+    the far end of the controller's inductor (_downstream_of). A net that holds only the controller and capacitors is
+    never an output (an internal regulator's VCAP). Pad-number-only libraries (Eagle and Altium imports,
     obd-solar FRICTION #45's PVOUT) are recognised by the last rule. Ranked: stated (name, type, role) before inferred;
     then more capacitors."""
     part = b.nl.parts[ic]
-    cand = [p for p in part.active_pins() if p.net and p.net not in b.g and p.net not in exclude and p.net not in in_nets]
+    # an output powers something: a net that holds only the controller, capacitors, its divider and probe points is the
+    # IC's own internal regulator (an MCU's VCAP/VCORE, typed power_out; azonenberg-dumptruck's STM32H735), not the
+    # converter's output
+    # a net with an inductor on it is a switch node (a second stage's, e.g. the nRF52840's DCC), not an output
+    cand = [p for p in part.active_pins() if p.net and p.net not in b.g and p.net not in exclude and p.net not in in_nets
+            and p.net not in b.r.switch_nodes and not any(b.k(q.ref) == 'inductor' for q in b.nl.pins(p.net))
+            and _feeds_load(b, p.net, ic)]
     stated = [p for p in cand if OUT_PIN.match(p.fn) or p.ptype == 'power_out' or b.r.sem(p) == 'supply_out']
     pins = stated
-    if not pins:
+    # the divider fallback is a regulator's feedback: only for a regulator or an IC of no known kind (a pad-number-only
+    # part with no recognised part number); an MCU's, FPGA's or memory's strap or ADC divider is not one
+    if not pins and (b.sub(ic) in SWITCHER_SUBS + REGULATOR_SUBS or b.sub(ic) in (None, '', 'unknown')):
         seen = set()
         for p in cand:
             if p.net in seen:
@@ -673,7 +696,10 @@ def _converter(b: _B, L, lpart, swn, other):
         elif side == 'A' and o and o not in b.g and o != other:
             d_boost = (d, o)
     vin_pins = _vin_pins(b, ctrl, {swn, other}, suffix, token) if ctrl else []
-    out_pins = _out_pins(b, ctrl, {swn}) if ctrl else []
+    # the buck-or-boost vote keeps the output pin's name (a stated OUT_PIN); the function-based finder (_out_pins) only
+    # supplies the rail of a converter the other evidence already makes a boost. KiCad's power_out type and the divider
+    # fallback misread RF pins (CC1352P) and multi-rail PMICs (TPS65941, TPS65219) as boost outputs in the corpus scan.
+    out_pins = [p for p in b.nl.parts[ctrl].active_pins() if OUT_PIN.match(p.fn) and p.net not in (swn,) and p.net not in b.g] if ctrl else []
     ctrl_in_on_other = ctrl and any(p.net == other and b.r.sem(p) == 'supply' and not SW_PIN.match(p.fn) for p in b.nl.parts[ctrl].active_pins())
     sb, eb, sbo, ebo = 0.0, [], 0.0, []
     if vin_pins:
@@ -718,7 +744,9 @@ def _converter(b: _B, L, lpart, swn, other):
         rail = vin_pins[0].net if vin_pins else hs_rail
         out = other
     else:
-        rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None) or (hs_rail if hs_rail and hs_rail != other else None))
+        rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
+                                           or (hs_rail if hs_rail and hs_rail != other else None)
+                                           or (next((p.net for p in _out_pins(b, ctrl, {swn, other})), None) if ctrl else None))
         out = rail
     if rail is None:
         return None
