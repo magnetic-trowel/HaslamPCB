@@ -415,15 +415,17 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
     if not pins:
         # no named input: the controller's power_in pins on decoupled rails it does not itself feed
         # a decoupled net the controller does not itself feed, rail or not: a numbered input net (`Net-(F1-Pad2)`) of a
-        # pad-number-only board is not a rail by name (name-audit gate 3)
+        # pad-number-only board is not a rail by name (name-audit gate 3). An input may carry an enable/UVLO divider.
         pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
                 and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply')
-                and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)
-                and _divider_tap(b, ic, p.net) is None]
+                and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
     # rank: named PVIN/VIN first, then nets with capacitors
-    pins.sort(key=lambda p: (not re.match(r'^P?VIN', p.fn), -len(b.r.caps_to.get(p.net, ())), _natkey(p.number)))
+    # a net the controller senses through a divider (its feedback, or an enable/UVLO divider) ranks after one it does
+    # not: a boost's own output is never its input, a module's only input may carry an enable divider
+    pins.sort(key=lambda p: (not re.match(r'^P?VIN', p.fn), _divider_tap(b, ic, p.net) is not None,
+                             -len(b.r.caps_to.get(p.net, ())), _natkey(p.number)))
     return pins
 
 
@@ -479,10 +481,13 @@ def _out_pins(b: _B, ic: str, exclude: set, in_nets=()):
     # IC's own internal regulator (an MCU's VCAP/VCORE, typed power_out; azonenberg-dumptruck's STM32H735), not the
     # converter's output
     # a net with an inductor on it is a switch node (a second stage's, e.g. the nRF52840's DCC), not an output
-    cand = [p for p in part.active_pins() if p.net and p.net not in b.g and p.net not in exclude and p.net not in in_nets
-            and p.net not in b.r.switch_nodes and not any(b.k(q.ref) == 'inductor' for q in b.nl.pins(p.net))
+    base = [p for p in part.active_pins() if p.net and p.net not in b.g and p.net not in exclude and p.net not in in_nets]
+    # a pin its name calls an output is one (as before this finder); the type, role and topology readings must also
+    # pass the load tests (a VCAP or a second stage's switch pin is typed power_out)
+    named = [p for p in base if OUT_PIN.match(p.fn)]
+    cand = [p for p in base if p.net not in b.r.switch_nodes and not any(b.k(q.ref) == 'inductor' for q in b.nl.pins(p.net))
             and _feeds_load(b, p.net, ic)]
-    stated = [p for p in cand if OUT_PIN.match(p.fn) or p.ptype == 'power_out' or b.r.sem(p) == 'supply_out']
+    stated = named or [p for p in cand if p.ptype == 'power_out' or b.r.sem(p) == 'supply_out']
     pins = stated
     # the divider fallback is a regulator's feedback: only for a regulator or an IC of no known kind (a pad-number-only
     # part with no recognised part number); an MCU's, FPGA's or memory's strap or ADC divider is not one
@@ -1712,8 +1717,12 @@ def feedback_victims(b: _B) -> list:
             unnamed = not p.fn or p.fn == p.number
             # an unnamed pin is the feedback pin when its net is the tap of a resistive divider from a decoupled rail to
             # ground, by name (a net named FB) or by topology alone (name-audit gate 5: numbered FB nets)
+            # the divider's top must be the converter's own output (the far end of its inductor, or a net its output
+            # pin drives): a charger's thermistor divider from its REGN (BQ24195L TS) is a divider tap but not feedback
+            outs = {o for sw, d in b.r.switch_nodes.items() if sw in part.nets for L in d.get('inductors', [])
+                    for o in [b.nl.other_net(b.nl.parts[L], sw)] if o} | {x.net for x in part.active_pins() if OUT_PIN.match(x.fn)}
             by_topology = unnamed and p.net not in b.g and any(
-                b.k(q.ref) == 'resistor' and (o := b.nl.other_net(b.nl.parts[q.ref], p.net)) and o not in b.g
+                b.k(q.ref) == 'resistor' and (o := b.nl.other_net(b.nl.parts[q.ref], p.net)) and o not in b.g and o in outs
                 and b.r.caps_to.get(o) and _divider_tap(b, ref, o) is not None and _divider_tap(b, ref, o).net == p.net
                 for q in b.nl.pins(p.net))
             if not (FB_PIN.match(p.fn) or (unnamed and pr.subtype in REGULATOR_SUBS and re.search(r'(^|[^A-Z])V?FB([^A-Z]|$)', b.short(p.net)))
