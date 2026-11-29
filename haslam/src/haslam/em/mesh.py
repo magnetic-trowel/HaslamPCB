@@ -371,7 +371,13 @@ class Mesh:
                 P = key(pt)
                 width[P] = max(width.get(P, 0.0), w)
                 if cell is not None:
-                    att.setdefault(P, []).append((d, cell))
+                    # a chain's end cell that other copper took since it was painted (a pad's centre cell, painted
+                    # after the thin tracks) is no longer this net's: a terminal there had no copper of the net under
+                    # it and the whole mesh failed (obd-solar's 1 mm quote mesh, "bridge:e224:a"). The point still
+                    # attaches through the net's own copper around it (below), as the first loop of bridge_gaps
+                    # skips its overwritten cells
+                    if lab[cell] == k:
+                        att.setdefault(P, []).append((d, cell))
                 else:
                     Q = key(other)
                     adj.setdefault(P, []).append((Q, d))
