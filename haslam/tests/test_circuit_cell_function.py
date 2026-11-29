@@ -73,3 +73,48 @@ def test_internal_regulator_cap_pin_is_not_an_output():
     parts.append(C('C9', '2.2uF', 'VCORE', 'GND'))
     cells, _ = _cells(parts)
     assert set(cells) == {'cell:buck:U1'}, sorted(cells)
+
+
+def _strip(parts, keep_nets=('GND',)):
+    """Pad-number-only version of a board: no pin names or types; every net but `keep_nets` renamed Net-(<ref>-Pad<n>)."""
+    import copy
+    parts = copy.deepcopy(parts)
+    ren = {}
+    for f in parts:
+        for pad in f.pads:
+            if pad.net and pad.net not in keep_nets and pad.net not in ren:
+                ren[pad.net] = f"Net-({f.ref}-Pad{pad.number})"
+    for f in parts:
+        for pad in f.pads:
+            pad.pinfunction, pad.pintype = '', ''
+            if pad.net in ren:
+                pad.net = ren[pad.net]
+    return parts, ren
+
+
+def test_pads_only_buck_on_numbered_nets_gets_cell_rails_and_feedback():
+    """The name audit's hardest case (gates 1, 3, 4, 5): a buck with no pin names, no pin types and numbered nets
+    except GND still yields its switch node, input rail, cell and feedback victim."""
+    from circuit_fixtures import buck_board
+    parts, ren = _strip(buck_board())
+    nl = Netlist.from_board(board(parts))
+    r = infer_roles(nl)
+    st = find_structures(nl, r)
+    assert ren['SW'] in r.switch_nodes, sorted(r.switch_nodes)
+    cells = [c for c in st['commutation_cells'] if c['class'] == 'buck']
+    assert cells and cells[0]['rail'] == ren['+12V'], st['commutation_cells']
+    assert ren['+12V'] in r.rails and ren['+3V3'] in r.rails
+    fb = [v for v in st['victims'] if v.get('class') == 'feedback']
+    assert fb and ren['FB'] in fb[0]['nets'], st['victims']
+
+
+def test_unnamed_pin_sem_by_topology():
+    from circuit_fixtures import buck_board
+    parts, ren = _strip(buck_board())
+    nl = Netlist.from_board(board(parts))
+    r = infer_roles(nl)
+    u1 = nl.parts['U1']
+    sems = {p.number: r.sem(p) for p in u1.active_pins()}
+    assert sems['1'] == 'ground'            # on GND
+    assert sems['3'] == 'supply'            # on the decoupled input net (two caps to ground)
+    assert sems['2'] is None                 # the switch node: not a supply
