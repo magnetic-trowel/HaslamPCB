@@ -110,11 +110,16 @@ def test_pads_only_buck_on_numbered_nets_gets_cell_rails_and_feedback():
 
 def test_unnamed_pin_sem_by_topology():
     from circuit_fixtures import buck_board
-    parts, ren = _strip(buck_board())
+    load = IC('U2', 'STM32G031K8', 'Package_QFP:LQFP-32_7x7mm_P0.8mm', [('1', 'VDD', '+3V3', 'power_in'),
+                                                                        ('2', 'VSS', 'GND', 'power_in')])
+    parts, ren = _strip(buck_board() + [load])
     nl = Netlist.from_board(board(parts))
     r = infer_roles(nl)
     u1 = nl.parts['U1']
     sems = {p.number: r.sem(p) for p in u1.active_pins()}
     assert sems['1'] == 'ground'            # on GND
-    assert sems['3'] == 'supply'            # on the decoupled input net (two caps to ground)
-    assert sems['2'] is None                 # the switch node: not a supply
+    # a regulator's decoupled pins may be outputs: left to the converter code, never called a supply input
+    assert sems['3'] is None and sems['2'] is None
+    loads = [p for q in nl.parts.values() if q.ref.startswith('U') and q.ref != 'U1' for p in q.active_pins()
+             if p.net == ren['+3V3']]
+    assert loads and all(r.sem(p) == 'supply' for p in loads)      # an MCU's pins on the decoupled +3V3: supply

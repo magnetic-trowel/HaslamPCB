@@ -1456,18 +1456,24 @@ def pin_sem(roles, p) -> str | None:
     if GND_PIN.match(fn):
         return 'ground'
     if not fn and not p.ptype and kind in ('ic', 'module', 'oscillator') and p.net:
-        return _unannotated_pin_sem(p.net) or _unannotated_pin_topology(roles, p.net)
+        return _unannotated_pin_sem(p.net) or _unannotated_pin_topology(roles, p.net, sub)
     return None
 
 
-def _unannotated_pin_topology(roles, net) -> str | None:
+def _unannotated_pin_topology(roles, net, sub=None) -> str | None:
     """A pin with neither name nor type on a net whose name says nothing (a numbered net, `Net-(U3-Pad5)`): what the
     net does decides. On a ground (roles.grounds, found by topology when names fail) it is a ground pin; on a net with
-    two or more capacitors to ground it is a supply pin (decoupled). One capacitor alone is left undecided: a
+    two or more capacitors to ground it is a supply pin (decoupled), except on a regulator, charger or driver (POWER_SUBS),
+    whose decoupled pins may be outputs. One capacitor alone is left undecided: a
     soft-start, reference or compensation pin looks the same. Needs the ground and capacitor index (infer_roles
     clears the pin-semantics cache once they exist)."""
     if net in (roles.grounds or ()):
         return 'ground'
+    if sub in POWER_SUBS:
+        # a regulator's, charger's or driver's pin on a decoupled net may be its output or its sense of the output, not a
+        # supply input (an MP2322's unnamed VOUT pin on +3V3 made it a load of its own rail, taking its loads' decaps):
+        # the converter code finds input and output by topology (structures._vin_pins, _out_pins)
+        return None
     caps = (getattr(roles, 'caps_to', None) or {}).get(net) or ()
     if len(caps) >= 2 and net not in (getattr(roles, 'switch_nodes', None) or {}):
         return 'supply'
@@ -1562,6 +1568,12 @@ def _rails(nl: Netlist, roles: Roles):
             evs.append(ev('pinfunction', f"supply-named pins ({name_pin_in[0].label})", MODERATE))
         if caps:
             evs.append(ev('topology', f"{len(caps)} capacitor(s) to ground", min(2.4, 0.6 * len(caps))))
+        # names absent (pad-number pins on a numbered net): a decoupled net carrying a regulator's pin is its input or
+        # its output, a rail either way; a decoupled net on a connector is a power entry (name-audit gate 3)
+        reg_pin = [p for p in pins if roles.parts[p.ref].subtype in POWER_SUBS and not p.fn and not p.ptype]
+        if len(caps) >= 2 and reg_pin and not (p_out or reg_out or p_in or name_pin_in):
+            evs.append(ev('topology', f"decoupled pin {reg_pin[0].label} of {roles.parts[reg_pin[0].ref].subtype} "
+                                      f"{reg_pin[0].ref} (its input or output)", MODERATE))
         fed_rail = False
         feed = [p for p in pins if roles.parts[p.ref].kind in ('diode', 'fuse', 'ferrite') and roles.parts[p.ref].subtype not in
                 ('tvs', 'esd_array', 'zener', 'led') and len(nl.parts[p.ref].nets) == 2]
