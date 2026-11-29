@@ -63,7 +63,11 @@ def _pin(home):
     if not pin.is_file() or not pin.read_text().strip():
         return ("missing", "freerouting pin", f"no {pin}: tools/research/routing/install_freerouting_fork.sh {ref} --pin")
     text = pin.read_text().strip()
-    if ref and f"haslam-freerouting-fork-{ref}/" not in text:
+    # the fork's commit as the run records name it (its VERSION file, else the folder name): a build pinned under a
+    # pre-rename folder (kae-freerouting-fork-<sha>) is still the control
+    commit = tools.freerouting_identity([text]).get("source_commit") or ""
+    if ref and f"haslam-freerouting-fork-{ref}/" not in text and not (commit and ref.startswith(commit[:7])
+                                                                      and commit.startswith(ref[:7])):
         return ("warn", "freerouting pin", f"{text} is not the control's fork {ref} (bench/freerouting.ref)")
     return ("ok", "freerouting pin", text)
 
