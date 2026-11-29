@@ -77,6 +77,27 @@ U301 cell exists only with it):
 | before, `--cell-pitch 0.125` (layout.sh) | 6.1 GB | 28 min | 23.02 / 70.51 | 19.02 / 187.73 | 4.008 / 51.32 | 0.125 x 3 |
 | after, default pitch | 6.1 GB | 44 min | 23.02 / 70.51 | 19.02 / 187.73 | 4.008 / 51.32 | 0.125 x 3, each listing its refused 0.0625 |
 | after, budget off, `ulimit -v 14000000` | 11.5 GB | 27 min | 23.02 / 70.51 | 19.02 / 187.73 | 4.008 / 51.32 | 0.125 x 3, each 0.0625 refused "out of memory" |
+| final: budget = available memory (about 135 GB), no raster cap | 24.5 GB | 177 min | 22.19 / 73.95 | 20.10 / 188.05 | 4.247 / 51.64 | 0.0625 x 3 (U201 6080 s, U301 2480 s and 1374 s) |
+
+The final row is the default now (commits 4db0234a, cbe15370): every window at full resolution; tiers identical to the
+`--cell-pitch 0.125` run on this board (its priced overshoot and loop-loss terms move by under 2 %), at 3.9x the time.
+Re-scored with cells on, the 12-board set (14 inputs, main against the branch): 13 identical in tiers, cell rows and
+observations (no cap bound on them). solar-small A0 is the exception; tiers identical in every run, only the cells' AC loop
+losses move (under 4 %):
+
+| solar-small cell | main (raster cap) | branch, `ulimit -v 100000000` | branch, no ulimit |
+|---|---|---|---|
+| U101 buck (58 x 63 mm) | 0.125 mm: 6.251 nH / 19.21 mOhm | 0.0625: 6.109 / 18.78 | 0.0625: 6.109 / 18.78 (6770 s) |
+| U101 boost (121 x 91 mm) | board values (0.25): 7.521 / 28.47 | board values (MemoryError at 0.0625 and 0.125) | 0.125: 7.574 / 28.85 (MemoryError at 0.0625; 15015 s) |
+| U301 buck (99 x 39 mm) | 0.125: 1.716 / 44.14 | 0.125 (budget 16 GB: the address limit less the process) | 0.0625: 1.727 / 43.22 (3030 s) |
+| peak RSS, wall | 2.8 h | 30 GB, 4.6 h | 48.6 GB, 7.6 h |
+
+1. The evaluator scripts' `ulimit -v 100000000` (eval_intent.sh, ab_run.sh, new_board.sh) took resolution: address space
+   runs far ahead of RSS, so after one big window the budget fell to 16 GB. They now limit only KiCad (the host's 40 GB
+   rule) and the evaluator only when `HASLAM_EVAL_VMEM_KB` is set.
+2. U101 boost at 0.0625 mm fails inside SuperLU with ~135 GB free and no limit ("malloc fails for local dworkptr[]"):
+   not the host's memory; likely SuperLU's own size limits on a 3.5M-cell window (not confirmed). It falls back to
+   0.125 mm, recorded in the row.
 
 With the budget off, each 0.0625 mm window failed an allocation (two in SuperLU, one in numpy) and fell back; the
 observations equal the budgeted run's and the `--cell-pitch 0.125` run's exactly. After a failed allocation the heap
