@@ -838,6 +838,7 @@ def infer_roles(nl: Netlist) -> Roles:
         roles.parts[ref] = PartRole(ref=ref, kind=kind, subtype=sub, role=kind, confidence=p, evidence=evs, kind_confidence=p)
     _grounds(nl, roles)
     _caps_index(nl, roles)
+    roles.__dict__.pop('_sem', None)      # pin semantics may now read grounds and capacitors (unnamed pins)
     _switch_nodes(nl, roles)
     _rails(nl, roles)
     _connector_types(nl, roles)
@@ -1257,7 +1258,21 @@ def pin_sem(roles, p) -> str | None:
     if GND_PIN.match(fn):
         return 'ground'
     if not fn and not p.ptype and kind in ('ic', 'module', 'oscillator') and p.net:
-        return _unannotated_pin_sem(p.net)
+        return _unannotated_pin_sem(p.net) or _unannotated_pin_topology(roles, p.net)
+    return None
+
+
+def _unannotated_pin_topology(roles, net) -> str | None:
+    """A pin with neither name nor type on a net whose name says nothing (a numbered net, `Net-(U3-Pad5)`): what the
+    net does decides. On a ground (roles.grounds, found by topology when names fail) it is a ground pin; on a net with
+    two or more capacitors to ground it is a supply pin (decoupled). One capacitor alone is left undecided: a
+    soft-start, reference or compensation pin looks the same. Needs the ground and capacitor index (infer_roles
+    clears the pin-semantics cache once they exist)."""
+    if net in (roles.grounds or ()):
+        return 'ground'
+    caps = (getattr(roles, 'caps_to', None) or {}).get(net) or ()
+    if len(caps) >= 2 and net not in (getattr(roles, 'switch_nodes', None) or {}):
+        return 'supply'
     return None
 
 
