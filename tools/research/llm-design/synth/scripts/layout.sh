@@ -109,8 +109,11 @@ if [ "${EVAL_ONLY:-0}" != 1 ]; then
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
 stage place_route
 rc=0
+# --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
+# plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %
 (cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \
   --time "$T" --seed "$SEED" --parallel 4 --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement \
+  --rank-score "$E -m haslam.excite.rankscore @BOARD@ --score-out @OUT@" \
   --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@$RS" \
   --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0$JS; fi" \
   --open-alt "$E -m haslam.joint.cli run @IN@ @OUT@ --start @BEST@ --seed @SEED@ --time @TIME@ --no-modules --report @REPORT@$JS" \
