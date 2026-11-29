@@ -785,6 +785,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         if err:
             rep["relations_error"] = err
             log(f"intent file relations not applied: {err}")
+        dropped = ((brief or {}).get("relations") or {}).get("dropped")
+        if dropped:                 # rows that failed their own shape check; the rest of the intent applies
+            rep["relations_dropped"] = dropped
+            log(f"intent file: {len(dropped)} relation(s) dropped: "
+                + "; ".join(f"{d['id']}: {d['error']}" for d in dropped[:5]))
     if rel is not None:
         rel.applied, rel.struct_parts = {}, {}
         fixed |= set(rel.hold)

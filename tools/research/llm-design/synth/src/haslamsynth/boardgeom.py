@@ -208,10 +208,24 @@ def _same(a, b):
     return a == b
 
 
+def _resolved(hand):
+    """The hand board.json with its edge anchors (holes as corner insets, fixed parts by edge, a seed-area margin;
+    synth/scripts/board_spec.py) turned into coordinates for its own outline: what the design is compared with."""
+    if not hand.get("outline"):
+        return hand
+    from .layout import _board_spec
+    try:
+        return _board_spec().resolve(hand)
+    except (KeyError, TypeError, ValueError):
+        return hand
+
+
 def merge(generated, hand):
     """(merged dict, [(key, generated value, hand value)] disagreements, [keys only the hand file states]).
-    `fixed` is compared and merged per part; the other keys as a whole."""
+    `fixed` is compared and merged per part; the other keys as a whole. Edge-anchored hand entries are compared at
+    their resolved coordinates and kept anchored, so a size search's outline override still moves them."""
     out, bad, extra = dict(generated), [], []
+    rh = _resolved(hand)
     for k, v in hand.items():
         if k not in generated:
             out[k] = v
@@ -222,11 +236,15 @@ def merge(generated, hand):
                 if ref not in fx:
                     fx[ref] = f
                     extra.append(f"fixed.{ref}")
-                elif not _same({"rot": 0, "side": "top", **fx[ref]}, {"rot": 0, "side": "top", **f}):
+                elif not _same({"rot": 0, "side": "top", **fx[ref]}, {"rot": 0, "side": "top", **rh["fixed"][ref]}):
                     bad.append((f"fixed.{ref}", fx[ref], f))
+                elif "edge" in f:
+                    fx[ref] = f
             out["fixed"] = fx
-        elif not _same(generated[k], v):
+        elif not _same(generated[k], rh.get(k, v)):
             bad.append((k, generated[k], v))
+        elif not _same(v, rh.get(k, v)):
+            out[k] = v                                   # equal once resolved: keep the anchors
     return out, bad, extra
 
 

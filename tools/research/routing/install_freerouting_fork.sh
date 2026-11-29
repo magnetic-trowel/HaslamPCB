@@ -11,10 +11,13 @@
 # upstream release, so the human+Freerouting baseline does not change.
 #
 #   tools/research/routing/install_freerouting_fork.sh [REF] [SRC_DIR] [--pin]
-# REF defaults to origin/master; SRC_DIR to $HASLAM_HOME/src/freerouting (cloned if missing).
-# Gradle provisions the JDK 25 toolchain the fork needs; with no Java 17+ to start Gradle, a Temurin JDK 25 is
-# downloaded into $HASLAM_HOME/jdk-25. FR_RETRY_WAITS (default "30 90 240") are the seconds between build retries.
+# REF defaults to origin/master (the control's ref is in bench/freerouting.ref); SRC_DIR to
+# $HASLAM_HOME/src/freerouting (cloned if missing). Gradle provisions the JDK 25 toolchain the fork needs; with no
+# Java 17+ to start Gradle, a Temurin JDK 25 is downloaded into $HASLAM_HOME/jdk-25. FR_RETRY_WAITS (default
+# "30 90 240") are the seconds between build retries.
+# Exits non-zero with the reason on stderr when a step fails: a failed Gradle build is never reported as installed.
 set -euo pipefail
+die() { echo "install_freerouting_fork.sh: $*" >&2; exit 1; }
 PIN=0
 ARGS=()
 for a in "$@"; do
@@ -29,11 +32,12 @@ MODULES=java.base,java.datatransfer,java.xml,java.prefs,java.desktop,java.loggin
 
 if [ ! -d "$SRC/.git" ]; then
   # blobless: the full history is ~2.3 GB of old blobs; a checkout fetches only the blobs it needs
-  git clone -q --filter=blob:none "$URL" "$SRC" || { rm -rf "$SRC"; git clone -q "$URL" "$SRC"; }
+  git clone -q --filter=blob:none "$URL" "$SRC" || { rm -rf "$SRC"; git clone -q "$URL" "$SRC"; } ||
+    die "git clone $URL failed (network or proxy?)"
 fi
 git -C "$SRC" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
-git -C "$SRC" fetch -q --prune origin
-git -C "$SRC" checkout -q --detach "$REF"
+git -C "$SRC" fetch -q --prune origin || die "git fetch in $SRC failed (network or proxy?)"
+git -C "$SRC" checkout -q --detach "$REF" || die "ref $REF not found in $SRC (fetched from its origin)"
 SHA=$(git -C "$SRC" rev-parse --short=7 HEAD)
 DEST=$HASLAM_HOME/haslam-freerouting-fork-$SHA
 pin() {
@@ -69,7 +73,10 @@ if [ -z "${JAVA_HOME:-}" ] && [ "${JV:-0}" -lt 17 ]; then
 fi
 # Maven Central and the Gradle/JDK downloads rate-limit shared egress (HTTP 429): retry with backoff, and try
 # --offline once a cache exists (a failed attempt may have fetched everything already)
-build() { (cd "$SRC" && ./gradlew -q "$@" executableJar); }
+# one worker, no parallel project builds: parallel dependency fetches drew 429s from Maven Central through a
+# rate-limited proxy (obd-solar FRICTION.md #9)
+build() { (cd "$SRC" && ./gradlew -q --max-workers=1 -Dorg.gradle.parallel=false "$@" executableJar); }
+rm -f "$SRC"/build/libs/*-executable.jar   # a jar left by another ref must not pass for this build
 ok=0
 for wait in ${FR_RETRY_WAITS:-30 90 240}; do
   if build; then ok=1; break; fi
@@ -78,17 +85,17 @@ for wait in ${FR_RETRY_WAITS:-30 90 240}; do
   sleep "$wait"
 done
 if [ "$ok" = 0 ] && ! build; then
-  echo "gradle build failed 4 times; see the output above" >&2
-  exit 1
+  die "Gradle build of $REF ($SHA) failed 4 times, output above; nothing installed. On '429 Too Many Requests' (Maven Central rate limit) wait a few minutes and re-run once: Gradle keeps what it fetched"
 fi
-JAR=$(ls "$SRC"/build/libs/*-executable.jar)
+JAR=$(ls "$SRC"/build/libs/*-executable.jar 2>/dev/null | head -1 || true)
+[ -n "$JAR" ] || die "Gradle exited 0 but wrote no build/libs/*-executable.jar; nothing installed"
 # jlink from a JDK 25: the toolchain gradle provisioned, else JAVA_HOME (gradle uses it when it is 25)
 JDK=$( (ls -d "${GRADLE_USER_HOME:-$HOME/.gradle}"/jdks/*25*/ 2>/dev/null || true) | grep -v '\.tar' | head -1 || true)
 if [ ! -x "${JDK:-/nonexistent}/bin/jlink" ] && [ -n "${JAVA_HOME:-}" ] \
    && "$JAVA_HOME/bin/java" -version 2>&1 | grep -q 'version "25'; then
   JDK=$JAVA_HOME
 fi
-[ -x "${JDK:-/nonexistent}/bin/jlink" ] || { echo "no JDK 25 for jlink (gradle toolchain or JAVA_HOME)"; exit 1; }
+[ -x "${JDK:-/nonexistent}/bin/jlink" ] || die "no JDK 25 for jlink (gradle toolchain or JAVA_HOME); nothing installed"
 TMP=$DEST.tmp
 rm -rf "$TMP" && mkdir -p "$TMP/bin" "$TMP/lib"
 "$JDK/bin/jlink" --add-modules "$MODULES" --strip-debug --no-header-files --no-man-pages \

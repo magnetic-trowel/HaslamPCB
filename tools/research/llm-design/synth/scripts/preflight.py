@@ -14,6 +14,8 @@ Checks, each PASS / FAIL / WARN with the fix:
   .kicad_dru silently)
 - board.parity: KiCad's schematic parity is 0 (when the schematic is beside the board)
 - board.fixed: no DRC error between locked parts or between a locked part and the board edge
+- board.fab: the project carries a fab profile (FAB_PROFILE) and every board-setup limit, custom fab rule and
+  board-file limit is at least the profile's (haslamsynth/fab/*.json)
 - board.stackup: the board file has a stackup matching its copper layers (WARN otherwise: haslam's field solver
   and capacitances then assume KiCad's default 1.6 mm FR-4, not the fab's board)
 - intent.facts: the board's intent file loads, its facts match the board (brief["facts"]["unmatched"] empty),
@@ -36,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 RESULTS = []
@@ -152,6 +155,39 @@ def check_stackup(board):
         "" if st.source == "file" else "write the fab's stackup into the board (sch_to_board.py does: board.json 'stackup')")
 
 
+FAB_DIR = Path(__file__).resolve().parents[1] / "src" / "haslamsynth" / "fab"
+
+
+def check_fab(board):
+    """The board's limits against its fab profile: without one, DRC checks KiCad's defaults, not the fab's."""
+    pro = board.with_suffix(".kicad_pro")
+    try:
+        p = json.loads(pro.read_text())
+    except (OSError, ValueError):
+        rec("board.fab", "FAIL", f"cannot read {pro.name}", "copy the project file with the board")
+        return
+    name = p.get("text_variables", {}).get("FAB_PROFILE")
+    if not name or not (FAB_DIR / f"{name}.json").exists():
+        rec("board.fab", "FAIL", "no fab profile (FAB_PROFILE) in the project: DRC would check KiCad's defaults",
+            "set d.board(fab=...) and rebuild (haslamsynth/fab/*.json)")
+        return
+    prof = json.loads((FAB_DIR / f"{name}.json").read_text())
+    rules = p.get("board", {}).get("design_settings", {}).get("rules", {})
+    bad = [f"{k} {rules.get(k)} < {v[0]}" for k, v in prof.get("board", {}).items()
+           if rules.get(k) is None or rules[k] + 1e-9 < v[0]]
+    dru = board.with_suffix(".kicad_dru")
+    text = dru.read_text() if dru.exists() else ""
+    missing = [k for k in prof.get("dru", {}) if f'"FAB:{k}"' not in text]
+    m = re.search(r"\(solder_mask_min_width ([0-9.]+)\)", board.read_text())
+    want = prof.get("board_file", {}).get("solder_mask_min_width", [None])[0]
+    if want is not None and (not m or float(m.group(1)) + 1e-9 < want):
+        bad.append(f"solder_mask_min_width {m.group(1) if m else None} < {want}")
+    rec("board.fab", "PASS" if not bad and not missing else "FAIL",
+        f"{name}: {len(prof.get('board', {}))} setup limits, {len(prof.get('dru', {}))} rules"
+        + (f"; below profile: {', '.join(bad)}" if bad else "") + (f"; missing rules: {', '.join(missing)}" if missing else ""),
+        "rebuild with haslamsynth and re-run sch_to_board.py")
+
+
 def check_intent(board):
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
@@ -222,20 +258,17 @@ def probe(board):
         rel = next((ln.split("relations:", 1)[1].strip() for ln in (r.stdout + r.stderr).splitlines()
                     if "relations:" in ln), None)
         rec("probe.place", "PASS", "placed in 60 s" + (f"; relations: {rel[:200]}" if rel else ""))
+        total = open_connections(placed)
+        t0 = time.monotonic()
         r = run([sys.executable, "-m", "haslam.route.cli", "route", str(placed), str(routed), "--time", "120"],
                 timeout=1800, env=env)
+        secs = time.monotonic() - t0
         lines = [ln for ln in (r.stdout + r.stderr).splitlines() if "blocked:" in ln]
         rules = [ln for ln in lines if "congestion" not in ln and "connections the rules block" not in ln]
         summ = next((ln for ln in lines if "connections the rules block" in ln), None)
-        before = open_connections(placed)
-        after = open_connections(routed) if routed.exists() else None
-        if before is None or after is None:
-            counts = "routed/open counts unknown (" + ("no routed board" if not routed.exists() else "KiCad DRC failed") + ")"
-        else:
-            counts = f"{before - after} of {before} connections routed, {after} open (KiCad DRC)"
-        blocked = summ.split("blocked:", 1)[-1].strip()[:160] if summ else \
-            ("no blocked diagnosis (nothing left open)" if after == 0 else "no blocked diagnosis")
-        rec("probe.route", "PASS" if not rules else "WARN", f"{counts}; {blocked}"
+        left = open_connections(routed) if routed.exists() else None
+        rec("probe.route", "PASS" if not rules else "WARN",
+            probe_line(total, left, secs, summ.split("blocked:", 1)[-1].strip()[:160] if summ else None)
             + ("".join("\n     " + ln.split("blocked:", 1)[-1].strip()[:180] for ln in rules[:8])),
             "a rule-blocked connection is a rule to fix before the campaign")
     finally:
@@ -276,6 +309,17 @@ def check_priors(board):
         "state their supply current (part-card haslam=, or d.haslam.part(REF, I_A=...)) so physics prices facts")
 
 
+def probe_line(total, left, secs, blocked):
+    """'routed N/M connections in T s; blocked: ...' (FRICTION.md #25: the old line printed the diagnosis's own
+    seconds, which read like the probe's time, and no routed count). M is KiCad's unconnected count of the placed
+    board, N what routing removed from it."""
+    if total is None or left is None:
+        head = f"route ran {secs:.0f} s (connection counts unavailable: DRC did not run or no routed board)"
+    else:
+        head = f"routed {max(total - left, 0)}/{total} connections in {secs:.0f} s"
+    return head + f"; blocked: {blocked or 'nothing (no connection left open, or no diagnosis line)'}"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("board")
@@ -287,6 +331,7 @@ def main(argv=None):
     check_project(board)
     check_drc(board)
     check_stackup(board)
+    check_fab(board)
     check_intent(board)
     check_priors(board)
     if a.probe:

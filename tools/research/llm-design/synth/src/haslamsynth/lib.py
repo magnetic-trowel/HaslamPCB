@@ -100,16 +100,31 @@ def D(mpn, footprint, v_rrm, i_f, kind="D", manufacturer=None, p_max=None, **kw)
                    ratings=Ratings(v_max=v_rrm, i_max=i_f, p_max=p_max)), kw))
 
 
-def Zener(mpn, footprint, vz, p_max, manufacturer=None, i_max=None, **kw):
-    """Zener diode (Device:D_Zener, pin 1 = K, 2 = A). vz: breakdown (min, max) volts, or a nominal (taken as
-    +/-5 %); p_max: power rating (W). It clamps by design, so `rating.voltage` does not compare the nets across it
-    with Vz; `rating.power` checks Vz max x the instance's `i_through=` (the clamp current from your calculation)
-    against p_max, and `rating.current` i_through against i_max (default p_max / Vz max, the datasheet's IZM)."""
-    lo, hi = (vz * 0.95, vz * 1.05) if isinstance(vz, (int, float)) else (min(vz), max(vz))
+def Zener(mpn, footprint, vz, p_max, manufacturer=None, i_max=None, i_zm=None, i_f=None, **kw):
+    """Zener diode, a voltage reference or clamp (Device:D_Zener, pin 1 = K, 2 = A).
+
+    vz: breakdown at the datasheet's test current: (min, typ, max), (min, max) (typ the midpoint) or a nominal
+    (taken as +/-5 %); p_max: power rating (W) at the design's ambient. It sits at its Vz by design, so its rating
+    is power and current, not voltage: `rating.voltage` does not compare the nets across it with Vz;
+    `rating.power` checks p_diss=, else Vz max x the instance's `i_through=` (the clamp current from your
+    calculation), against p_max; `rating.current` checks i_through against i_max (`i_zm`, the datasheet's IZM;
+    default p_max / Vz max; `i_f` raises it for a forward current). `rating.zener` warns when the net ranges can
+    put more than Vz across it with neither given (it conducts: something must limit its current)."""
+    if isinstance(vz, (int, float)):
+        lo, typ, hi = vz * 0.95, vz, vz * 1.05
+    elif len(vz) == 2:
+        lo, hi = min(vz), max(vz)
+        typ = (lo + hi) / 2
+    else:
+        lo, typ, hi = vz
+    if not lo <= typ <= hi:
+        raise ValueError(f"{mpn}: vz must be (min, typ, max), got {vz!r}")
+    i_zm = i_zm if i_zm is not None else i_max if i_max is not None else p_max / hi
     return _mk(**_merge(dict(symbol="Device:D_Zener", footprint=footprint, mpn=mpn, manufacturer=manufacturer,
-                   category="diode", value=mpn, description=f"Zener {lo:.3g}-{hi:.3g}V {p_max}W",
-                   ratings=Ratings(v_clamp=(lo, hi), p_max=p_max,
-                                   i_max=i_max if i_max is not None else p_max / hi)), kw))
+                   category="diode", value=mpn, description=f"Zener {typ:.3g} V ({lo:.3g}-{hi:.3g} V) {p_max:g} W",
+                   ratings=Ratings(v_clamp=(float(lo), float(hi)), vz=(float(lo), float(typ), float(hi)),
+                                   p_max=p_max, i_max=max(i_zm, i_f or 0.0)),
+                   fields={"Vz": f"{typ:.3g}V"}), kw))
 
 
 def TVS_bi(mpn, footprint, v_rwm, manufacturer=None, p_pk=None, **kw):
