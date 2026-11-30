@@ -601,3 +601,25 @@ def test_the_window_budget_is_the_memory_really_available_unless_capped(monkeypa
     assert HL.window_budget() is None
     a = HL._available_bytes()                                           # this host: a positive number, at most its RAM
     assert a is None or 0 <= a <= 2 ** 50
+
+
+def test_a_window_over_budget_tries_one_cell_blocks_before_a_coarser_pitch(tmp, monkeypatch):
+    """Over the window budget at the cell pitch, but within it at PATCH1_SHARE of the estimate: the window keeps its pitch
+    with the 1 x 1-cell preconditioner (row window.precond_patch) and is not coarsened."""
+    from haslam.em import solve as ES
+    from haslam.excite import hotloop as HL
+    p = write_hotloop_board(f"{tmp}/onecell", "closed")
+    real = HL.window_bytes
+    monkeypatch.setattr(HL, "window_budget", lambda: 1e9)
+    monkeypatch.setattr(HL, "window_bytes", lambda net: 1.2e9 if net.m.pitch < 0.1 else real(net))   # 0.77 x 1.2 < 1
+    seen = []
+    real_sys = ES.System.__init__
+
+    def spy(self, op, f):
+        real_sys(self, op, f)
+        seen.append((op.net.m.pitch, self.precond_patch))
+    monkeypatch.setattr(ES.System, "__init__", spy)
+    ev = evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False)
+    c = next(r for r in ev["cells"] if r.get("state") == "ok")
+    assert c["window"]["pitch"] == HL.CELL_PITCH and c["window"].get("precond_patch") == 1 and not c["window"].get("coarsened")
+    assert any(pt < 0.1 and pp == 1 for pt, pp in seen) and ES.PRECOND_PATCH is None

@@ -110,6 +110,8 @@ def spmm(M, X):
 TOL = float(os.environ.get("HASLAM_EM_TOL", "1e-5"))   # COCG relative residual (HASLAM_EM_TOL overrides)
 BATCH = 8               # right-hand sides solved together (memory: FFT arrays per batch)
 PATCH = 2               # preconditioner blocks: all filaments of one orientation in PATCH x PATCH cells
+PRECOND_PATCH = None    # a smaller block for the preconditioner only (the Operator's tables stay PATCH's): set by a
+                        # caller whose memory budget the PATCH blocks would not fit (haslam.excite.hotloop)
 
 
 class Operator:
@@ -282,6 +284,11 @@ class System:
         # (a 121 x 91 mm cell window at 0.0625 mm, 4.5M nodes: MemoryError at 36 GB), 1 x 1 blocks keep the window at
         # its resolution: the same converged solution, its factor a third smaller, more COCG iterations (precond_patch)
         self.precond_patch = PATCH
+        if PRECOND_PATCH and PRECOND_PATCH < PATCH:
+            # the caller knows the PATCH blocks will not fit (haslam.excite.hotloop's window budget)
+            self.precond_patch = PRECOND_PATCH
+            self._precond(PRECOND_PATCH)
+            return
         try:
             self._precond()
         except MemoryError:

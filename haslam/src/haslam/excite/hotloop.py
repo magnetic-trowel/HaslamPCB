@@ -69,6 +69,9 @@ MAX_CELLS = float(os.environ["HASLAM_CELL_MAX_CELLS"]) if os.environ.get("HASLAM
 MAX_WINDOW_BYTES = float(os.environ["HASLAM_CELL_WINDOW_GB"]) * 1e9 if os.environ.get("HASLAM_CELL_WINDOW_GB") else None
 WINDOW_HEADROOM = 0.85       # share of the available memory a window solve may plan for (allocator slack, the rest of
                              # the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
+# a window's peak with the 1 x 1-cell preconditioner over window_bytes' estimate (made for PATCH 2): solar-small's U101
+# boost window at 0.0625 mm, 62.6 GB measured against 82 GB estimated (node-system fill 0.62x on a watchy window)
+PATCH1_SHARE = 0.77
 WINDOW_BYTES_PER_NODE_LOG = 420.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
 MAX_GROW = 4                 # margin doublings when the loop closes only outside the window
 TRUNC_MAX = 0.5              # the window's truncation (board solve minus the window at the board's pitch) may be
@@ -266,12 +269,18 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
         return t
     base = list(bm.m.lumped)
     nets = {}
+    one_cell = False
     for c in {id(x.circuit): x.circuit for x in bdf.values()}.values():
         bm.m.lumped = list(base)
         lump_into(c, tpad, lambda a, c_, zf, nm: bm.m.part(a, c_, name=nm, zf=zf))
         n_ = ES.Network(bm.m)
         if budget and not nets and window_bytes(n_) > budget:
-            raise WindowTooLarge(window_bytes(n_), budget)
+            # the 1 x 1-cell preconditioner (haslam.em.solve.PRECOND_PATCH) keeps this pitch where it fits; only past
+            # that the pitch doubles
+            if ES.PATCH > 1 and window_bytes(n_) * PATCH1_SHARE <= budget:
+                one_cell = True
+            else:
+                raise WindowTooLarge(window_bytes(n_), budget)
         nets[id(c)] = [n_, None]          # its Operator (kernel tables) only once a solve needs it
     from .evaluate import _band_start
     out, dropped, prev, rcu, lcu, states = {}, 0.0, None, {}, {}, {}
@@ -287,6 +296,7 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
         # the first band starts from the earlier solve; later ones from this solve's previous band (measured on the
         # fixture: 29 -> 25 iterations warm at f_fund, but 36 -> 39 at f_edge against the band start)
         st0 = (warm or {}).get(f) if prev is None else None
+        ES.PRECOND_PATCH = 1 if one_cell else None
         try:
             # a pad the window left out carries less than SHARE of the peak (window_pads): its current may leak
             (v, info), = ES.potentials_many(bm.m, [inj], f, net=net, op=op, light=True, leak=SHARE,
@@ -294,6 +304,7 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
                                             warm=[st0] if st0 is not None else None, keep_state=warm is not None,
                                             skip_open=True)
         finally:
+            ES.PRECOND_PATCH = None
             net.R = R0
         if info["unbalanced"]:
             return None, info, bm.m
@@ -312,6 +323,8 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
         vid = O.ideal(bdf[f], sols[f])
         out[f] = O.bilinear(Jk, v) - O.bilinear(Jk, vid)
     info = dict(dropped=dropped, rcu=rcu, lcu=lcu)
+    if one_cell:
+        info["precond_patch"] = 1
     if warm is not None:
         info["states"] = states
     return out, info, bm.m
@@ -480,6 +493,7 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
                                      trunc_R_mohm=round(dR * 1e3, 4), corrected=zc is not None, refined=True,
                                      **({"coarsened": [dict(pitch=p_, why=w_) for p_, w_ in coarsened]} if coarsened else {}),
                                      cells=int(m.nx * m.ny * len(m.layers)), dropped_injection=round(info["dropped"], 5),
+                                     **({"precond_patch": info["precond_patch"]} if info.get("precond_patch") else {}),
                                      skin=bool(skin), seconds=round(time.time() - t0, 1))))
         log(f"cell {s.name}: window {win[2] - win[0]:.1f} x {win[3] - win[1]:.1f} mm at {pc:g} mm: L_loop "
             f"{Le * 1e9:.3f} nH (board {g[0] * 1e9:.3f}), R_loop {R[0]['R_mohm']:.3f} mOhm at f_sw, "
