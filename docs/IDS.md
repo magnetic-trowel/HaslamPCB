@@ -461,10 +461,11 @@ Use: `grep -w XD113 docs/IDS.md`.
 | PST2 | Stage objective | [architecture/power-stage-synthesis#4-pst2-stage-objective-in-physical-units](topics/architecture/power-stage-synthesis.md#4-pst2-stage-objective-in-physical-units) |
 | PST3 | Stage synthesis | [architecture/power-stage-synthesis#5-pst3-stage-synthesis](topics/architecture/power-stage-synthesis.md#5-pst3-stage-synthesis) |
 | PST4 | Stage macro | [architecture/power-stage-synthesis#6-pst4-stage-macro-and-ports-integration-without-walls](topics/architecture/power-stage-synthesis.md#6-pst4-stage-macro-and-ports-integration-without-walls) |
-| PST5 | Physics-aware board rank | [architecture/power-stage-synthesis#7-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#7-pst5-physics-in-the-delivered-board-key) |
-| PST6 | Converter scoreboard | [architecture/power-stage-synthesis#8-pst6-converter-scoreboard](topics/architecture/power-stage-synthesis.md#8-pst6-converter-scoreboard) |
-| PST7 | Staged plan | [architecture/power-stage-synthesis#9-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#9-pst7-staged-plan-with-kill-criteria) |
-| PST8 | Active-line map | [architecture/power-stage-synthesis#10-pst8-relation-to-active-lines](topics/architecture/power-stage-synthesis.md#10-pst8-relation-to-active-lines) |
+| PST5 | Physics-aware board rank | [architecture/power-stage-synthesis#8-pst5-physics-in-the-delivered-board-key](topics/architecture/power-stage-synthesis.md#8-pst5-physics-in-the-delivered-board-key) |
+| PST6 | Converter scoreboard | [architecture/power-stage-synthesis#9-pst6-converter-scoreboard](topics/architecture/power-stage-synthesis.md#9-pst6-converter-scoreboard) |
+| PST7 | Staged plan | [architecture/power-stage-synthesis#10-pst7-staged-plan-with-kill-criteria](topics/architecture/power-stage-synthesis.md#10-pst7-staged-plan-with-kill-criteria) |
+| PST8 | Active-line map | [architecture/power-stage-synthesis#11-pst8-relation-to-active-lines](topics/architecture/power-stage-synthesis.md#11-pst8-relation-to-active-lines) |
+| PST9 | Port negotiation | [architecture/power-stage-synthesis#7-pst9-port-negotiation-between-stage-placer-and-router](topics/architecture/power-stage-synthesis.md#7-pst9-port-negotiation-between-stage-placer-and-router) |
 | PW1 | Waveform-derived copper roles | [ideas/physics-first/power#a-objectives-from-waveforms](ideas/physics-first/power.md#a-objectives-from-waveforms) |
 | PW2 | Width from the a·L + b·C + g·R optimum | [ideas/physics-first/power#a-objectives-from-waveforms](ideas/physics-first/power.md#a-objectives-from-waveforms) |
 | PW3 | Zero-length SW segment inside the commutation loop | [ideas/physics-first/power#a-objectives-from-waveforms](ideas/physics-first/power.md#a-objectives-from-waveforms) |

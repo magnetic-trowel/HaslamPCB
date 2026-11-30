@@ -1,14 +1,14 @@
 # Power-stage synthesis: switching converters as one physics object
 
 Scope: why haslam's switching-converter layouts lose to human ones, and the proposed architecture to beat them (status 2026-11-29: **untested idea**, nothing built under these ids). Not here: what the evaluator measures -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md); hot-loop router fixes R1–R5 -> [haslam-hot-loops](../../research/routing/haslam-hot-loops.md); converter currents -> [converter-currents](../physics/converter-currents.md); objective currency -> [intent-driven-objectives](intent-driven-objectives.md).
-Keys: power-stage synthesis, power stage macro, stage ledger, stage objective, stage watts, stage scoreboard, synthesized module, judge picks, PST1, PST2, PST3, PST4, PST5, PST6, PST7, PST8, switching converter layout, buck layout, hot loop synthesis, commutation cell synthesis
+Keys: power-stage synthesis, power stage macro, stage ledger, stage objective, stage watts, stage scoreboard, synthesized module, judge picks, PST1, PST2, PST3, PST4, PST5, PST6, PST7, PST8, PST9, port negotiation, stage ports, port price curve, aggressor map, switching converter layout, buck layout, hot loop synthesis, commutation cell synthesis
 
 **Results**
 - On the 94 converter boards of control-w48, haslam's own place and route has **2.28× [1.82, 2.88]** the human hot-loop AC loss per board, 2.10× median per cell. 136 of 267 cells are above 2× and 17 cells are open where the human is closed [C] (`~/haslam-baselines/experiments/plx-bulk-pull/VERDICT.md`).
 - The scalars experiments are judged by show no gap: `physics_total` median 0.98× human, and haslam reads *better* on Σu (14.5 vs 16.6). `physics_total` omits `loss.loop_ac`, and hard-tier terms are left out of the intent status sum (§1).
 - On corpus boards placement is not the main cause: the input-cap span is 0.88× human. The cause is copper: VIN/SW at 0.2 mm where humans draw 0.5 mm or pours, vias on SW in 31/84 cells (human 4/84), half the IC ground vias, foreign tracks under the loop. On brief designs placement fails too: input caps land 21–48 mm away (obd-solar, solar-small).
 - Every power line that put power copper down *after* placement died, or is still being fixed, on the same three causes: locked copper walls other nets, the router cannot honour shapes, and the delivered board is chosen without physics ([dead-ends-2611c §7](../../research/dead-ends-2611c.md), [2611d §2](../../research/dead-ends-2611d.md), cells-first rounds 3–4).
-- Proposal: synthesize each converter's power stage (part poses + copper polygons + via arrays + return-layer reservation) as one object at placement time. Score it in watts, volts and dBµV/m. Let the evaluator's own solver pick. Hand the rest of the board a macro with ports. Pick the delivered board with physics in the key.
+- Proposal: synthesize each converter's power stage (part poses + copper polygons + via arrays + return-layer reservation) as one object at placement time. Score it in watts, volts and dBµV/m. Let the evaluator's own solver pick. Hand the rest of the board a macro whose ports are settled with the placer and router by prices, not coordinates (PST9). Pick the delivered board with physics in the key.
 
 ## 1. Diagnosis: where the gap comes from
 
@@ -102,7 +102,7 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 | Element | Contract |
 |---|---|
 | Footprint | union of member courtyards and stage copper on each layer, plus the reserved return region on the reference layer; routability estimators count it as blocked |
-| Ports | VIN feed, VOUT, PGND tie, FB tap (at the output cap, Kelvin), EN/PG/control pins, and gate nets for external FETs: each a point + layer + exit direction + width on the macro boundary |
+| Ports | VIN feed, VOUT, PGND tie, FB tap (at the output cap, Kelvin), EN/PG/control pins, and gate nets for external FETs: each a boundary *range* with a price curve, layer set and width, settled with the placer and router by PST9 (§7) |
 | Through-nets | the macro declares channels (layer, width) where foreign nets may cross: never on the reference layer under the loop, never over SW |
 | Held copper | stage tracks, zones and vias are fixed wiring for every later stage: bridge, last mile, finish, `power_copper`, joint windows. This is the open item of `module/power-stage` round 1, where 4-layer routed tracks crossed locked vias (`keep_input_locks` fixes the joint loop only) |
 | Area pressure | when a dense board cannot fit any member, the placer takes the smallest member and the report states the stage cost it paid; it never drops to unsynthesized copper silently |
@@ -111,7 +111,43 @@ Because the region is reserved before routing, the failure that ended cells-firs
 
 The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays with the router and the active width/neck line (`gfix-route-width`, `width-beyond-class`).
 
-## 7. PST5 Physics in the delivered-board key
+## 7. PST9 Port negotiation between stage, placer and router
+
+- **PST9** Port negotiation: the stage, the placer and the router settle where each port leaves the stage by exchanging menus, demands and prices attached to ports and nets, never coordinates or copper. This follows [audit-2611b](../../research/audit-2611b.md#one-way-stage-boundaries) ("prices and bounds between stages"; parts move a median 11 % of the board diagonal between attempts, so coordinate feedback goes stale).
+
+**Separability.** Stage cost C_int(v, π) depends on the variant v and its port placement π (each port's position along the boundary, and its layer). It does not depend on where the stage sits or how it is turned: the 8 rotations and mirrors are free for C_int. The exception is a pose that changes the planes under the stage (a split, a board edge, a foreign keep-out), which the placer reports as a plane-continuity flag. Board cost C_ext depends on the pose and on π. So total = C_int(v, π) + C_ext(pose, π): two subproblems coupled only through π, which is a master/sub-problem split (Benders-style cuts flow from stage to placer).
+
+**What each port carries.**
+
+| Port role | Board's want (in C_ext) | Stage's price (in C_int) |
+|---|---|---|
+| power in (VIN feed, upstream bulk cap) | I²R and drop of the feed to the source at the width the router reaches; the input bulk loop's L (the second, slower loop) | moving the feed past the HF caps costs nothing; moving it between HF caps and the IC is forbidden (it would put the feed inside the hot loop) |
+| power out (VOUT) | I²R and drop to the loads, weighted by each load's current | the output plate grows; priced in mW by the fast model |
+| return (PGND tie) | where the stage's ripple and DC return enter the plane, relative to source, loads and victims' ground regions: plane-solved foreign current density under each victim | none inside the stage; the tie must sit on the stage side facing the source–load current path |
+| sense (FB, remote sense) | sense point at the output cap or at the load (intent states which); the sense route's exposure to the stage's aggressor map | divider and FB pin stay on the quiet side; the sense port may move only along the quiet-side boundary |
+| control (EN, PG, MODE, SS/COMP parts) | route length and congestion only | small parts stay inside as quiet satellites; the ports slide freely on the quiet side |
+| gate (external drivers) | driver position | gate and return as a stacked pair ending at the FET's Kelvin pin; L_g budget from ¼·R_G²·C_GS |
+| channel (foreign net crossing) | the detour the foreign net saves | allowed layers and widths; never on the reference layer under the loop or over SW; price = PST2 cost increase |
+
+**Messages per round.**
+
+| From → to | Content |
+|---|---|
+| stage → placer | menu: variants v with footprint, port ranges and price curves c_p(s) (mW_eq per mm of boundary travel, from the fast models, judge-confirmed at the endpoints), C_int, channel offers, and an **aggressor map**: the mV a unit victim loop or node would pick up at each position around the stage (M·di/dt + C·dV/dt), so the placer prices victims near the stage without re-solving |
+| placer → stage | per port: the pins it connects to, their currents and priority; the marginal board price ∂C_ext/∂s along the boundary; victim positions; the area envelope available at the chosen pose |
+| router → stage, placer | per port: realized route (length, width reached against the width required, vias, opens); a congestion price on the port's approach region (PathFinder history cost, as in `joint/engine`); channel requests from blocked foreign nets |
+| stage → all | re-synthesis only when a demand falls outside the menu's coverage: a new variant warm-started from the nearest one; otherwise the placer chooses among existing variants and poses |
+
+**Loop.**
+1. Round 0 (one-shot): synthesize the menu from the netlist and intent alone (loads, source, remote sense). The placer runs with the stage as a macro whose variants and poses it chooses. The router routes.
+2. Rounds 1…N: router and placer prices go back, damped like PathFinder's present/history costs, and the stage updates its menu. The placer then re-chooses variant, pose and ports with the other parts held unless the price change exceeds a threshold, so a round moves few things (the joint lesson: refine a converged start; 38 % of joint windows died as illegal placements when moves were large).
+3. Accept a round only if the PST5 board key improves under the judge; keep the best board seen. Stop when port assignments repeat for 2 rounds or a round fails to improve.
+
+**Cascades and shared parts.** A stage feeding another stage has a port on both sides, and both sides' price curves enter one C_ext. Bulk caps shared by two converters belong to the upstream port's region, not to either stage.
+
+**What the LLM supplies.** Intent facts only: which loads draw how much, where the source is, whether sense is remote, which nets are victims. It never supplies port coordinates.
+
+## 8. PST5 Physics in the delivered-board key
 
 - **PST5** Physics-aware board rank: key = (illegal, hard-physics violations, not clean, unconnected, stage cost in mW_eq, new DRC errors).
   - Hard-physics violations (V_pk > V_abs, T_j > T_j,max) rank a board below a clean one with a softer violation.
@@ -119,7 +155,7 @@ The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays
   - This extends the unmerged `plx/rank-score` (verdict better: worst rail −10.3 mΩ, routing unchanged), which ranks only equal-KiCad attempts.
 - Joint `accept` and the restart portfolio use the same key.
 
-## 8. PST6 Converter scoreboard
+## 9. PST6 Converter scoreboard
 
 - **PST6** Converter scoreboard: per cell and per board, the PST2 terms (W, V, dB, °C) for haslam and human under **one evaluator**. Human runs are re-measured with the current harness (`haslamres`, #191). Open cells rank worst. `loss.loop_ac` is included, and hard tiers are reported, never dropped from sums.
   - Gate for the scoreboard itself: it must reproduce the measured gap (about 2× loop AC loss on control-w48) before any arm is judged by it.
@@ -129,7 +165,7 @@ The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays
   - S3: brief designs (obd-solar, solar-small).
   - The usual routing guards on the sprint suites apply.
 
-## 9. PST7 Staged plan with kill criteria
+## 10. PST7 Staged plan with kill criteria
 
 - **PST7** Staged plan: phases P0–P5, each decided by a gate registered before it runs.
 
@@ -137,14 +173,15 @@ The rest of the converter's wiring (VIN from the connector, VOUT to loads) stays
 |---|---|---|---|
 | P0 | PST6 scoreboard; PST1 ledger read by placer and evaluator | whether we can see the problem | must show human better than haslam on S1, ratio within the CI of 2.28× |
 | P1 | cap bodies as bars in the evaluator (E3, today rejected) | orientation and alternation become visible to the judge | cap-body L vs FastHenry on fixtures ≤ 10 %; re-score S2 and report rank changes |
-| P2 | PST3 offline: replace only the stage region of the **human** board with the synthesized stage, rest untouched (generalized bq25306 what-if) | whether synthesis beats humans where routing noise cannot interfere | adopt to P3 if PST2 cost ≤ human on ≥ 70 % of S1 cells, median ≤ 0.8×, no overshoot worse, stage area ≤ 1.5× human; kill if median > 1.0× |
-| P3 | PST4 macro in placer + held-copper contract + PST5 rank | end-to-end gain | per-cell PST2 cost median ≤ 1.0× human on S1 (from 2.1×); opens and cp1 not worse than control beyond the sprint CI; no lost connection inside stages |
+| P2 | PST3 offline: replace only the stage region of the **human** board with the synthesized stage, rest untouched (generalized bq25306 what-if); the human's external copper ends are fixed ports, so no negotiation runs | whether synthesis beats humans where routing noise cannot interfere | adopt to P3 if PST2 cost ≤ human on ≥ 70 % of S1 cells, median ≤ 0.8×, no overshoot worse, stage area ≤ 1.5× human; kill if median > 1.0× |
+| P2b | on the same human boards, price curves c_p(s): stage cost of sliding each port along its boundary range | how much port freedom the stage really has, and so how much PST9 can matter | report only: share of ports whose curve stays within 5 % of C_int over ≥ 50 % of the boundary range |
+| P3 | PST4 macro in placer + held-copper contract + PST5 rank; two arms: round 0 only and PST9 negotiated, at the same counted work | end-to-end gain, and whether negotiation earns its CPU | per-cell PST2 cost median ≤ 1.0× human on S1 (from 2.1×); opens and cp1 not worse than control beyond the sprint CI; no lost connection inside stages; negotiation is adopted only if it beats round 0 on the PST5 key beyond seed noise, else round 0 ships and PST9 is recorded undecided or dead |
 | P4 | PST1 from datasheets for every cell in S1/S3; CVaR over intervals | robustness to missing facts | decisions stable (same Pareto pick) on ≥ 80 % of cells between point facts and intervals |
 | P5 | measurement: buck from P3 vs the human layout vs the vendor EVM, built at JLC defaults: efficiency curve, SW overshoot (tip-and-barrel probe), conducted EMI (LISN), near-field scan; folds into VAL-1 | whether the physics is right at all | predicted ranking of the three boards must match measured on efficiency and overshoot; otherwise recalibrate k_dev and the EMI chain before further optimization |
 
 P2 is the cheapest decisive experiment: no router, no placement, one evaluator, about a minute of window solve per candidate.
 
-## 10. PST8 Relation to active lines
+## 11. PST8 Relation to active lines
 
 - **PST8** Active-line map: PST3–PST5 subsume, without overruling, these live lines. None of them is a dead end. Each keeps its own verdict.
 
@@ -154,7 +191,7 @@ P2 is the cheapest decisive experiment: no router, no placement, one evaluator, 
 | `module/power-stage` round 2 | tests the held-module mechanism PST4 needs; its result decides the held-copper contract |
 | plx recognition by function (`plx/cell-gaps`) | prerequisite: PST3 synthesizes only recognized cells (+261 cells on 177 boards) |
 | `plx/rank-score`, `plx/bulk-physics` | PST5 generalizes rank-score; bulk caps join PST3 as cell members |
-| width / neck line | owns the non-stage power nets |
+| width / neck line | owns the non-stage power nets; their routes to stage ports report width reached vs required into PST9 |
 | inverting cells, hotloop-ab H arm, R3 pours | inverting topology is a PST3 family once its gates pass; R3/R4 become PST3 copper rules |
 
 ## Open questions
@@ -163,6 +200,7 @@ P2 is the cheapest decisive experiment: no router, no placement, one evaluator, 
 - Integrated converters (most of S1) hide the switches: package L and internal C_oss come from intervals. How much does the Pareto pick move across them (P4)?
 - Dense boards: how often does no stage member fit, and what does the smallest member cost?
 - Standing vs flat loop radiation in the evaluator: is the plane-image moment from the window solve adequate for f_r of 50–300 MHz, given the quasi-static limit at 300 MHz?
+- PST9 convergence: do damped port prices settle in a few rounds, or oscillate between variants on boards where two converters compete for one edge?
 - Conducted EMI needs an input-filter and LISN model that does not exist (`excite/wideband.py` stops at radiated + cable CM).
 
 ## Sources
