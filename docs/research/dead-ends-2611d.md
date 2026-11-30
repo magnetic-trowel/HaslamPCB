@@ -3,7 +3,7 @@
 # Dead ends 2026-11: placement, joint chassis, restarts and physics inputs
 
 Scope: placement, joint-chassis, restart and physics-input lines dropped, parked or superseded from 2026-11-09 to 2026-11-23 that had no write-up on main: what was tried, evidence, why each stopped, what would reopen it, and the tag that keeps its code. Not here: the 2026-11-20..22 drops -> [dead-ends-2611](dead-ends-2611.md); the larger 2026-11-16..24 lines -> [dead-ends-2611b](dead-ends-2611b.md); every archive tag -> [archive-tags-2611](archive-tags-2611.md).
-Keys: dead ends 2611d, module_soft, chassis-soft, module_rail_share, module-rails, module_clock, polish-merit, P-late, barrier_weight_mode, avoidable, detour, repair_physics, p6-repair-place2, bus_pose, bus-pose-ab, place_history design B, place-history-b, phys-tiebreak, alt-from-best, select-physics, layer oracle, net_layers, ROLE_WEIGHT analog, intent-fast-nets-analogw, RHO_CU_OHM_MM, IEC 60028, materials-values, dc-open-rail, dc-signed
+Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neckdown_net_classes, start_necked_exempt_classes, power-net necking, module_soft, chassis-soft, module_rail_share, module-rails, module_clock, polish-merit, P-late, barrier_weight_mode, avoidable, detour, repair_physics, p6-repair-place2, bus_pose, bus-pose-ab, place_history design B, place-history-b, phys-tiebreak, alt-from-best, select-physics, layer oracle, net_layers, ROLE_WEIGHT analog, intent-fast-nets-analogw, RHO_CU_OHM_MM, IEC 60028, materials-values, dc-open-rail, dc-signed
 
 **Status:** per item (first line of each section). **Code:** each item names the tag `archive/<branch>` (= branch tip at archiving, 2026-11-25) that keeps its code and branch-only write-ups; `git show archive/<branch>:<path>`. Branches predate PR #163, so paths and names inside them are the old ones (`kae/src/kae/...`, `tools/kaeres/...`, `KAE_*`); the text here uses the new names. Host-only sources (`~/haslam-baselines/experiments/<exp>/`, `/var/tmp/$USER/explore-2611/results/` on the benchmark host) are named; their key numbers are copied here. [C] = computed by our scripts, some re-read on 2026-11-25 from stored results.
 
@@ -165,3 +165,54 @@ Keys: dead ends 2611d, module_soft, chassis-soft, module_rail_share, module-rail
 - **Why dead:** the "far" dividers are the coupling term keeping the FB node away from the switch node, not a missing pull. Closing the distance raises pickup and costs opens where dividers exist.
 - **Reopen if:** a divider pull that is also priced by pickup (FB pin side away from SW), or boards where the FB trace length itself is a stated budget.
 - **Code:** branch `passive-priors` (same code as §13; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
+
+## 16. Re-widening necked power traces inside the router (neck_rewiden, neck_steps)
+
+**Did not work**; experiment `power-width` arms c6-c8, L7-L8, A7, 2026-11-28 ([power-net-necking-2611](routing/power-net-necking-2611.md)).
+
+- **Tried:** fork settings `autorouter.neck_rewiden` (after a necked connection is inserted, each narrow trace is set back to its class width, else 3/4, 1/2, where `checkPolylineTrace` allows, before other nets take the space) and `autorouter.neck_steps=0.5` (a half-width retry before the minimum), on top of start_necked off + pin neck (bridge `neck_rewiden`, `neck_steps`).
+- **Evidence** [C]:
+  - obd-solar route-only: BB_SW2 too-narrow 31 -> 16 mm, VBUS 9 -> 2; full recipe: physics without T-FB/T-MPPT 1157 vs 1179 for the same arm without it (no gain).
+  - Corpus testbed against start_necked off + pin neck, 61 pairs: unconnected 98 -> 140, x1.43 [1.27, 1.95]; 9 of 10 differing board-seeds worse.
+- **Why dead:** copper widened while routing takes the room later connections need; the physics gain over the policy without it was nil on obd-solar.
+- **Reopen if:** widening priced against the connections it blocks (rip-up cost of the wide copper), or applied in a final pass when no connection is left open.
+- **Code:** fork tag `archive/neck-rewiden` (bc68f2a); bridge options on tag `archive/width-power-trunk`.
+
+## 17. Current-sized classes routed first (priority_wide)
+
+**Did not work** as a default; arms c5, L8, A3, 2026-11-28.
+
+- **Tried:** bridge `priority_wide=1.4`: the classes at least 1.4x the narrowest go into the fork's `autorouter.priority_net_classes` (routed first in every pass, not rippable by other nets).
+- **Evidence** [C]: corpus testbed against the old behaviour, 82 pairs: unconnected x1.27 [0.99, 1.42], vias +6.5 %, no width gain over start_necked off + pin neck (4.4 vs 5.8 % of wide length below class width). obd-solar: alone it made VBAT/VBUS worse (route-only 38/32 mm vs 17/9); with re-widening and steps it gave the best physics (730 vs 1157 without T-FB/T-MPPT).
+- **Why dead:** reserving the power nets' room first costs other nets' completion on boards whose classes are the human's.
+- **Reopen if:** gated to designs whose intent file states the currents (haslamsynth designs), where the physics gain was measured.
+- **Code:** tag `archive/width-power-trunk` (`priority_wide`, `priority_wide_classes`).
+
+## 18. Necking no narrower than the narrowest class (neck_floor=class)
+
+**Did not work**; arms c3-c4, 2026-11-27.
+
+- **Tried:** bridge `neck_floor="class"` (branch `gfix-route-width`): `neck_width_um` at least the narrowest routing-class width.
+- **Evidence** [C]: obd-solar route-only VBAT too-narrow 96 mm (start_necked off alone 70, with pin neck 17).
+- **Why dead:** a wider neck fails more pad entries, so more connections fall back and spread the neck.
+- **Code:** branch `gfix-route-width` (58954886); tag `archive/width-power-trunk`.
+
+## 19. The necking policy limited to the current-sized classes (neckdown_net_classes, start_necked_exempt_classes)
+
+**Superseded** by the per-board gate (`power_boards`); sprints `sn-pinneck-wide`, `sn-pnwo`, `sn-pcp`, 2026-11-29.
+
+- **Tried:** fork settings `autorouter.neckdown_net_classes` (pin neck only for listed classes) and `autorouter.start_necked_exempt_classes` (listed classes never start necked), bridge `neckdown_wide=1.4` sending the wide classes to both.
+- **Evidence** [C]:
+  - Sprint (both suites): pin neck on wide classes only 0.977 [0.933, 1.004], with start_necked exempt 0.964 [0.920, 1.000] (both in), start_necked off for every net + pin neck on wide classes 0.980 [0.904, 1.064] (the same 4 clean -> 1-open flips as the policy on every net).
+  - obd-solar route-only VBAT too-narrow: 68 (pin neck on wide classes), 46 (+ start_necked exempt), 35 (start_necked off for every net + pin neck on wide classes) vs 17 for both on every net. Fork e5e6196 with the every-net settings reproduces 17-18 mm (no fork defect).
+- **Why superseded:** the power nets need the other nets' pin necks and their start_necked off too (they leave room); the per-board gate keeps the full policy where a current-sized class exists and changes nothing elsewhere.
+- **Code:** fork tag `archive/neckdown-classes` (e5e6196); haslam tags `archive/route-pinneck-wide-only-w48`, `archive/route-pinneck-wide-w48`.
+
+## 20. Zones poured into pads after the necking fix (power_copper vector zones)
+
+**Undecided**; arm c2z, 2026-11-28.
+
+- **Tried:** `power_copper --mode vector --vector-out zones --no-neck` on the start_necked off + pin neck boards (score v10+ allows added zones in route tasks).
+- **Evidence** [C]: obd-solar VBAT too-narrow 17.1 -> 17.1 mm, VBUS 8.6 -> 7.5, DRC errors 6 -> 3.3 (starved thermals filled). power_copper counted VBAT and VBUS quiet (not every load current stated) and gave them no copper.
+- **Reopen if:** the quiet-net rule counts a net with a stated source or i_max as carrying current.
+- **Code:** main (`haslam.route.power_copper`); data `~/haslam-baselines/experiments/power-width/`.

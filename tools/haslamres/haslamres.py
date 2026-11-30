@@ -1032,11 +1032,22 @@ def cmd_sprint(a):
         # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it)
         own = ((ctl.get("code") or {}).get("haslam") or {}).get("commit") or tag   # the control's haslam (a stored arm's: not the tag)
         template = ctl["recipe"]["runner"]["template"].replace(f"numba-default-{own[:7]}", f"numba-default-{commit[:7]}") + sets
+        fork = getattr(a, "fork", None)
+        if fork:
+            # an arm on another fork build (a fork setting the control's build lacks): the control's build path
+            # in the template, replaced by the given one; the build must be installed
+            olds = sorted(set(re.findall(r"haslam-freerouting-fork-([0-9a-f]{7,40})", template)))
+            if len(olds) != 1:
+                raise SystemExit(f"--fork: the control's template names {len(olds)} fork builds, not one")
+            path = Path(os.path.expanduser(f"~/.cache/haslambench/haslam-freerouting-fork-{fork}/bin/freerouting"))
+            if not path.is_file():
+                raise SystemExit(f"--fork: {path} is not installed (tools/research/routing/install_freerouting_fork.sh)")
+            template = template.replace(f"haslam-freerouting-fork-{olds[0]}", f"haslam-freerouting-fork-{fork}")
         # --param: method parameters over the control's (e.g. parallel=8 for an arm whose router runs 8 threads,
         # so the queue reserves them); they are part of the arm's identity, not haslam settings
         params = dict(ctl["recipe"]["params"], **dict(kv.split("=", 1) for kv in extra))
         mids.append(cmd_method_add(argparse.Namespace(
-            name=f"{label} {a.base} {commit[:7]}{sets}",
+            name=f"{label} {a.base} {commit[:7]}{' fr' + fork[:7] if fork else ''}{sets}",
             description=f"sprint arm {arm or ''} of {a.name}: {ctl['name']!r} at {commit[:7]}{sets}"
                         + (f"; {note}" if note else ""),
             reference=False, adapter=None, binary=None, command=template, kind=ctl["recipe"]["kind"], code=[f"{cname}={repo}@{commit}"],
@@ -3308,6 +3319,8 @@ def main():
     s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog "
                    "(default: 40 per treatment arm, the sprint limit)")
     s.add_argument("--note", help="appended to every arm's method description (e.g. a stage that runs on wall clock)")
+    s.add_argument("--fork", metavar="SHA", help="the arm runs this installed Freerouting fork build "
+                   "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the control's; part of the arm's identity")
     s.add_argument("--control", default="control-w48", help="the tag's stored control experiment")
     s.add_argument("--control-method", metavar="ID", help="which of the control experiment's methods is the control (default: "
                    "its first of the base's kind); the BGA baseline: --control hybrid-bga-w47 --control-method <hybrid id> "
