@@ -162,3 +162,16 @@ def test_input_with_one_cap_counts_when_a_power_part_feeds_it():
     assert cells.get('cell:buck:U1', {}).get('caps') == ['C1'], cells
     cells, _ = _cells(_sy8089(fed=False))
     assert 'cell:buck:U1' not in cells, cells
+
+
+def test_synchronous_boost_output_with_one_cap_is_not_its_input():
+    """MCP1640-style boost, pad numbers only (git4dcc rtb-d13): VIN/EN on the inductor's far end, VOUT on a net with one
+    cap that feeds loads and a feedback divider. VOUT is not taken as the input: the cell stays a boost."""
+    u = IC('U1', 'MCP1640', 'Package_TO_SOT_SMD:SOT-23-6', [
+        ('1', '', 'NSW', ''), ('2', '', 'GND', ''), ('3', '', 'VLDO', ''), ('4', '', 'NFB', ''), ('5', '', 'NOUT', ''),
+        ('6', '', 'VLDO', '')])
+    parts = [u, L('L1', '4.7uH', 'NSW', 'VLDO'), C('C1', '10uF', 'VLDO', 'GND'), C('C2', '1uF', 'VLDO', 'GND'),
+             C('C3', '10uF', 'NOUT', 'GND'), R('R1', '976k', 'NOUT', 'NFB'), R('R2', '562k', 'NFB', 'GND'),
+             IC('U2', 'MCU', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', 'NOUT', ''), ('2', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert 'cell:buck:U1' not in cells, cells
