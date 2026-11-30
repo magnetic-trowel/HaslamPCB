@@ -1247,6 +1247,12 @@ class PowerCopper:
         n_strips = 0
         area = 0.0
         self.vector_share = {}
+        if (out or self.o["vector_out"]) == "zones" and _no_outline(self.board):
+            # a zone on a board without an Edge.Cuts outline is never legal (the route scorer's zone integrity:
+            # "board has no outline"; a zone needs a board to lie inside), so none is written
+            self.stats["zones_no_outline"] = True
+            self.log("[power-copper] vector zones: the board has no outline; no zones written")
+            return 0
         for layer in sp.cu:
             cand = {}
             for net in sorted(nets if nets is not None else (self.power | self.ground) - set(self.quiet_nets())):
@@ -2038,6 +2044,15 @@ def _via_on_tracks(tracks, land, rv, neck_len, reach, step=0.05):
             if neck_len + rv - 1e-9 <= d <= reach + rv + 1e-9:
                 out.append((d, q.x, q.y))
     return sorted(out)
+
+
+def _no_outline(board):
+    """Whether the board has no closed Edge.Cuts outline (Board.outline: its polygons; none when not closed)."""
+    o = getattr(board, "outline", None)
+    if o is None:
+        return True
+    pieces = o if isinstance(o, (list, tuple)) else [o]
+    return not any(p is not None and not p.is_empty and p.area > 0 for p in pieces)
 
 
 def _any_segment(poly):
