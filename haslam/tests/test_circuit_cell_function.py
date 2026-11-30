@@ -175,3 +175,22 @@ def test_synchronous_boost_output_with_one_cap_is_not_its_input():
              IC('U2', 'MCU', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', 'NOUT', ''), ('2', '', 'GND', '')])]
     cells, _ = _cells(parts)
     assert 'cell:buck:U1' not in cells, cells
+
+
+def test_fixed_output_buck_boost_input_that_feeds_another_converter_stays_input():
+    """TPS63070 with pad numbers only (pqws-atmo): its input V_In from the connector also feeds two other regulators, so
+    it has more 'consumers' than the fixed 5V output (no divider) that feeds one sensor. Another converter's input is not
+    a load, so V_In is not taken as the output."""
+    u = IC('U4', 'TPS63070', 'Package_DFN_QFN:Texas_RNM0015A', [
+        ('1', '', 'V_In', ''), ('12', '', 'V_In', ''), ('7', '', '5V', ''), ('11', '', 'Net-(L2-Pad1)', ''), ('9', '', 'Net-(L2-Pad2)', ''),
+        ('10', '', 'GND', ''), ('3', '', 'NVAUX', '')])
+    J = IC('J1', 'Conn_01x02', 'Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', [('1', '', 'V_In', ''), ('2', '', 'GND', '')])
+    parts = [u, J, L('L2', '1.5uH', 'Net-(L2-Pad1)', 'Net-(L2-Pad2)'), C('C13', '10uF', 'V_In', 'GND'), C('C10', '10uF', 'V_In', 'GND'),
+             C('C15', '22uF', '5V', 'GND'), C('C16', '22uF', '5V', 'GND'), C('C14', '100nF', 'NVAUX', 'GND'),
+             IC('U3', 'TPS63031', 'Package_SON:Texas_DSK0010A', [('5', '', 'V_In', ''), ('3', '', 'GND', '')]),
+             IC('U6', 'AP2112K-1.8', 'Package_TO_SOT_SMD:SOT-23-5', [('1', '', 'V_In', ''), ('2', '', 'GND', '')]),
+             IC('U5', 'SCD41', 'Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm',
+                [('7', '', '5V', ''), ('6', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert cells.get('cell:buck:U4', {}).get('rail') == 'V_In', cells
+    assert cells.get('cell:boost:U4', {}).get('rail') == '5V', cells
