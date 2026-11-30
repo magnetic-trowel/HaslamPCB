@@ -5,7 +5,8 @@
 
     postpass_job.py --board ID --methods 288a499c[,85993b60] --arms ARMS.json --out DIR
 
-ARMS.json: {"arm name": ["power_copper option", ...], ...}; the arm "control" (no post-pass) is always added, and
+ARMS.json: {"arm name": ["power_copper option", ...] or [[pass 1 options], [pass 2 options], ...], ...} (a list of
+lists chains passes, each on the previous output); the arm "control" (no post-pass) is always added, and
 is re-scored the same way, so each arm is paired with its own untouched output on the same task.
 Per run and arm:
 1. the task the run was made on is prepared by the harness that prepared it (haslamres' task cache when it can);
@@ -117,20 +118,28 @@ def main(argv=None):
             info = rr["arms"][arm] = dict(fallback=False)
             final = ad / "routed.kicad_pcb"
             if opts is not None:
-                for e in ("kicad_pro", "kicad_dru"):
-                    if (ad / f"routed.{e}").exists():
-                        shutil.copy2(ad / f"routed.{e}", ad / f"post.{e}")
-                cmd = [pyh, "-m", "haslam.route.power_copper", ad / "routed.kicad_pcb", ad / "post.kicad_pcb",
-                       "--report", ad / "pc.json", "--timeout", a.pc_timeout, *opts]
-                prc, pto, secs = sh(cmd, log, dict(env, PYTHONPATH=str(REPO / "haslam" / "src"), PYTHONHASHSEED="0"),
-                                    a.pc_timeout + 600)
-                info.update(pc_rc=prc, pc_timeout=pto, pc_secs=secs)
-                rep = H.read_json(ad / "pc.json") or {}
-                info["pc"] = {k: rep.get(k) for k in ("stats", "gate", "kept", "reverted", "drc_runs") if k in rep}
-                if prc == 0 and (ad / "post.kicad_pcb").exists():
-                    final = ad / "post.kicad_pcb"
-                else:
-                    info["fallback"] = True
+                # one pass (a list of options) or a chain of passes (a list of lists), each on the last one's output
+                chain = opts if opts and isinstance(opts[0], list) else [opts]
+                src_b, secs_all, info["passes"] = ad / "routed.kicad_pcb", 0.0, []
+                for k, step in enumerate(chain):
+                    dst = ad / f"post{k}.kicad_pcb"
+                    for e in ("kicad_pro", "kicad_dru"):
+                        if (ad / f"routed.{e}").exists():
+                            shutil.copy2(ad / f"routed.{e}", ad / f"post{k}.{e}")
+                    cmd = [pyh, "-m", "haslam.route.power_copper", src_b, dst, "--report", ad / f"pc{k}.json",
+                           "--timeout", a.pc_timeout, *step]
+                    prc, pto, secs = sh(cmd, log, dict(env, PYTHONPATH=str(REPO / "haslam" / "src"), PYTHONHASHSEED="0"),
+                                        a.pc_timeout + 600)
+                    secs_all += secs
+                    rep = H.read_json(ad / f"pc{k}.json") or {}
+                    info["passes"].append(dict(rc=prc, timeout=pto, secs=secs, kept=rep.get("kept")))
+                    if prc == 0 and dst.exists():
+                        src_b = dst                 # a failed step leaves the previous output (the chain's fallback)
+                    else:
+                        info["fallback"] = True
+                info.update(pc_rc=info["passes"][-1]["rc"], pc_timeout=any(p["timeout"] for p in info["passes"]),
+                            pc_secs=round(secs_all, 1), pc={"kept": info["passes"][-1]["kept"]})
+                final = src_b
             info["final"] = final.name
             specs.append(f"{r['run']}.{arm}={final}:{kind}:0")
             try:
@@ -138,7 +147,8 @@ def main(argv=None):
                 info["width"] = m["pooled"]
             except Exception as e:     # noqa: BLE001
                 info["width_error"] = f"{type(e).__name__}: {e}"
-            if opts is not None and "zones" in opts or arm == "control":
+            flat = [x for st in (opts or []) for x in (st if isinstance(st, list) else [st])]
+            if "zones" in flat or arm == "control":
                 tb = ad / "tomb.kicad_pcb"
                 shutil.copy2(final, tb)
                 for e in ("kicad_pro", "kicad_dru"):
