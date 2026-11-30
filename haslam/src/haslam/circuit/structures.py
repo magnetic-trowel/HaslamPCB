@@ -443,9 +443,15 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
         # pad-number-only board is not a rail by name (name-audit gate 3). An input may carry an enable/UVLO divider.
         # One cap is enough when another power part shares the net; a pin whose net is only the controller and one
         # cap (soft-start, internal LDO, compensation) is not an input.
+        # one input cap is enough on a net a FET/diode/connector also sits on, unless the controller senses that net
+        # through a divider (its output) or has a pin on its inductor's far end (a boost: that far end is the input,
+        # and a decoupled net the controller drives, like a synchronous boost's VOUT, also feeds loads)
+        far = {o for sw, d in b.r.switch_nodes.items() if sw in part.nets for L in d.get('inductors', [])
+               for o in [b.nl.other_net(b.nl.parts[L], sw)] if o and o not in b.g}
+        one_cap_ok = not any(p.net in far for p in part.active_pins())
         pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
                 and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply'
-                     or _feeds_load(b, p.net, ic))     # one input cap on a net a FET/diode/connector also sits on
+                     or (one_cap_ok and _feeds_load(b, p.net, ic) and _divider_tap(b, ic, p.net) is None))
                 and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
