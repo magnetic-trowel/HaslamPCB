@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 DEFS = ("share", "share_x", "deficit", "share_i", "share_neck")
-NAMES = {"288a499c": "bridge", "85993b60": "staged", "human": "human"}
+NAMES = {"288a499c": "bridge", "85993b60": "staged", "a98dfe69": "rf15", "30bbb267": "rf2", "1e1901ab": "cm3", "human": "human"}
 
 
 def load(path):
