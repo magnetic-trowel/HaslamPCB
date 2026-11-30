@@ -81,7 +81,11 @@ def wideband_view(res, cell_id):
 
 
 def cost_W(view):
-    """Layout watts at the typical point; None when the cell is open or a term is missing."""
+    """Layout watts at the typical point; None when the cell is open or a term is missing. A compact view (as
+    stored by the scoreboard, with cost_W and limit_u already computed) is read as stored."""
+    if "cost_terms" in view and isinstance(next(iter(view["cost_terms"].values()), None), list) and \
+            "limit_u" in view and "obs" not in view:
+        return view.get("cost_W")
     if (view.get("cell_row") or {}).get("state") not in (None, "ok"):
         return None
     tot = 0.0
@@ -98,6 +102,8 @@ def cost_W(view):
 
 def limit_u(view):
     """{limit: worst u over its observations} (wideband pickup folds into pickup)."""
+    if "limit_u" in view and "obs" not in view:
+        return dict(view["limit_u"] or {})
     out = {}
     for k, ns in (view.get("limits") or {}).items():
         us = [n["u_worst"] for n in ns if n.get("u_worst") is not None]

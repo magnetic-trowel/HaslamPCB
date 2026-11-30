@@ -68,6 +68,8 @@ def main(argv=None):
     ap.add_argument("--copper", default="pair", choices=sorted(COPPER))
     ap.add_argument("--cells", default="")
     ap.add_argument("--wideband", type=int, default=4, help="finalists also scored by the wideband evaluator")
+    ap.add_argument("--human-from", default="", help="the scoreboard's JSONL for this board: its human views are used "
+                    "instead of scoring the human board again (same evaluator code required)")
     a = ap.parse_args(argv)
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
@@ -104,16 +106,28 @@ def main(argv=None):
     t0 = time.time()
     hdrc = tmp / "human.drc.json"
     hd = drc_counts(src, hdrc)
-    hev = evaluate(str(src), drc=str(hdrc), log=lambda *x: None)
-    hwb = WB.evaluate(str(src), log=lambda *x: None) if a.wideband else None
     hviews = {}
-    for c in cells:
-        v = ST.full_view(hev, c["id"])
-        if hwb is not None:
-            v["wideband"] = ST.wideband_view(hwb, c["id"])
-        hviews[c["id"]] = v
-        emit(dict(board=a.board, cell=c["id"], cand="human", drc=hd, quote=quote(src, hdrc, c["id"]),
-                  **_compact(v), s=round(time.time() - t0, 1)))
+    stored = None
+    if a.human_from and os.path.exists(a.human_from):
+        for line in open(a.human_from):
+            r = json.loads(line)
+            if r.get("arm") == "human" and "error" not in r and r.get("cells"):
+                stored = r["cells"]
+    if stored is not None and all(c["id"] in stored for c in cells):
+        for c in cells:
+            hviews[c["id"]] = stored[c["id"]]
+            emit(dict(board=a.board, cell=c["id"], cand="human", drc=hd, from_scoreboard=a.human_from,
+                      **stored[c["id"]], s=round(time.time() - t0, 1)))
+    else:
+        hev = evaluate(str(src), drc=str(hdrc), log=lambda *x: None)
+        hwb = WB.evaluate(str(src), log=lambda *x: None) if a.wideband else None
+        for c in cells:
+            v = ST.full_view(hev, c["id"])
+            if hwb is not None:
+                v["wideband"] = ST.wideband_view(hwb, c["id"])
+            hviews[c["id"]] = v
+            emit(dict(board=a.board, cell=c["id"], cand="human", drc=hd, quote=quote(src, hdrc, c["id"]),
+                      **_compact(v), s=round(time.time() - t0, 1)))
     by = {fp.uuid: fp for fp in b.footprints}
     for c in cells:
         info = stage_info(b, c)

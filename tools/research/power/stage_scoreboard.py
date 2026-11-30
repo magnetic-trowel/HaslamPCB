@@ -91,6 +91,7 @@ def main(argv=None):
     ap.add_argument("--no-human", action="store_true")
     ap.add_argument("--board-file", action="append", default=[], help="PATH:ARM, an extra board to score")
     ap.add_argument("--wideband", action="store_true", help="also the wideband evaluator (radiated, edge pickup)")
+    ap.add_argument("--arm", default="", help="only this arm: human, or METHOD:ATTEMPT (one job per arm)")
     a = ap.parse_args(argv)
     done = set()
     if os.path.exists(a.out):
@@ -100,6 +101,8 @@ def main(argv=None):
                 done.add((r["arm"], r["attempt"]))
     tmp = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp())
     items = items_for(a.board, a.method, [x for x in a.attempts.split(",") if x], not a.no_human, a.board_file)
+    if a.arm:
+        items = [it for it in items if (it[0] == "human" and a.arm == "human") or f"{it[0]}:{it[1]}" == a.arm]
     with open(a.out, "a") as fh:
         for arm, att, src, drc in items:
             if (arm, att) in done:
