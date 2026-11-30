@@ -186,60 +186,180 @@ def _mask_polys(mask, x0, y0, h):
     return unary_union(rects) if rects else None
 
 
-def _sw_corridor(pads, width):
-    """The switch node's corridor: its pads plus the minimum spanning tree of their centres, `width` wide."""
-    from shapely.geometry import LineString
-    from shapely.ops import unary_union
-    if not pads:
+def _disk(r_px):
+    r = max(0, int(math.ceil(r_px)))
+    yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    return (xx * xx + yy * yy) <= r_px * r_px + 1e-9
+
+
+def _dilate(mask, r_px):
+    from scipy.ndimage import binary_dilation
+    if r_px <= 0:
+        return mask.copy()
+    return binary_dilation(mask, structure=_disk(r_px))
+
+
+def _graph(allowed):
+    """8-connected grid graph over the allowed pixels: (csr matrix, flat index of each node, node of each pixel)."""
+    from scipy.sparse import coo_matrix
+    ny, nx = allowed.shape
+    idx = -np.ones(allowed.shape, dtype=np.int64)
+    flat = np.flatnonzero(allowed)
+    idx.ravel()[flat] = np.arange(len(flat))
+    rows, cols, w = [], [], []
+    for dy, dx, c in ((0, 1, 1.0), (1, 0, 1.0), (1, 1, math.sqrt(2)), (1, -1, math.sqrt(2))):
+        a = idx[0:ny - dy, max(0, -dx):nx - max(0, dx)]
+        b = idx[dy:ny, max(0, dx):nx + min(0, dx)]
+        ok = (a >= 0) & (b >= 0)
+        rows.append(a[ok])
+        cols.append(b[ok])
+        w.append(np.full(int(ok.sum()), c))
+    r, cc, ww = np.concatenate(rows), np.concatenate(cols), np.concatenate(w)
+    n = len(flat)
+    G = coo_matrix((np.concatenate([ww, ww]), (np.concatenate([r, cc]), np.concatenate([cc, r]))), shape=(n, n)).tocsr()
+    return G, flat, idx
+
+
+def _geodesic(allowed, sources):
+    """Geodesic distance (pixels) from the source pixels through the allowed pixels; inf elsewhere."""
+    from scipy.sparse.csgraph import dijkstra
+    d = np.full(allowed.shape, np.inf)
+    al = allowed | sources
+    G, flat, idx = _graph(al)
+    src = idx[sources]
+    src = src[src >= 0]
+    if len(src) == 0:
+        return d
+    dist = dijkstra(G, directed=False, indices=src, min_only=True)
+    d.ravel()[flat] = dist
+    return d
+
+
+def _route(allowed, tree, target):
+    """Shortest 8-connected pixel path from `tree` to `target` through allowed pixels (mask), or None."""
+    from scipy.sparse.csgraph import dijkstra
+    al = allowed | tree | target
+    G, flat, idx = _graph(al)
+    src = idx[tree]
+    src = src[src >= 0]
+    if len(src) == 0:
         return None
-    pts = [(pp.centroid.x, pp.centroid.y) for _fp, _p, pp in pads]
-    parts = [pp for _fp, _p, pp in pads]
-    inside, rest = [0], list(range(1, len(pts)))
-    while rest:
-        a, b = min(((i, j) for i in inside for j in rest), key=lambda ij: math.dist(pts[ij[0]], pts[ij[1]]))
-        parts.append(LineString([pts[a], pts[b]]).buffer(width / 2, cap_style=2))
-        inside.append(b)
-        rest.remove(b)
-    return unary_union(parts)
+    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    tg = idx[target]
+    tg = tg[tg >= 0]
+    if len(tg) == 0 or not np.isfinite(dist[tg]).any():
+        return None
+    k = tg[np.argmin(dist[tg])]
+    path = np.zeros(allowed.shape, dtype=bool)
+    while k >= 0:
+        path.ravel()[flat[k]] = True
+        k = pred[k]
+    return path
 
 
-def partition(board, info, R, kept, sw_width, weights, grid):
-    """{net: geometry} of the stage pour inside R."""
+def _components(mask):
+    from scipy.ndimage import label
+    lab, n = label(mask, structure=np.ones((3, 3)))
+    comps = [lab == i for i in range(1, n + 1)]
+    return sorted(comps, key=lambda m: -int(m.sum()))
+
+
+def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
+              widths=None):
+    """Route, then pour, the stage nets inside R on the raster `grid` mm.
+
+    1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
+    2. Route (switch node, input rail, ground, output, in that order): the pieces of a net are joined into one tree
+       by shortest paths whose centre line keeps clearance + width/2 from every other net's copper (other stage
+       nets' pads and trees, foreign copper), each path `widths[net]` wide (switch node: sw_width). A piece of a net
+       in `plane_nets` (a plane of that net on another layer) that cannot be reached gets a via beside it instead
+       (via_r = via radius + clearance). Other unreachable pieces are reported, not hidden.
+    3. Pour: every remaining free pixel goes to the stage net (not the switch node) whose tree is geodesically
+       nearest (minus its weight), keeping a band of `clearance` between different nets; the switch node keeps
+       only its corridor. Returns ({net: geometry}, notes with unreached pieces and the forced vias)."""
     from shapely.ops import unary_union
-    from scipy.ndimage import distance_transform_edt
     foes = _foes(board, info, R)
-    free = R.difference(foes.buffer(0.0)) if foes is not None else R
+    x0, y0, x1, y1 = R.bounds
+    h = grid
+    nx, ny = max(1, int(math.ceil((x1 - x0) / h))), max(1, int(math.ceil((y1 - y0) / h)))
+    inR = _rasterize(R, x0, y0, nx, ny, h)
+    foe = _rasterize(foes, x0, y0, nx, ny, h) if foes is not None else np.zeros((ny, nx), bool)
     seeds = {}
     for n in info["nets"]:
         geoms = [pp for _fp, _p, pp in _net_pads(board, info, n, R)] + list(kept.get(n) or [])
         if geoms:
-            seeds[n] = unary_union(geoms)
+            seeds[n] = _rasterize(unary_union(geoms), x0, y0, nx, ny, h) & inR
+    order = [n for n in (info["sw"], info["vin"], info["gnd"], info["vout"]) if n in seeds]
+    order += [n for n in seeds if n not in order]
+    widths = dict(widths or {})
+    widths.setdefault(info["sw"], sw_width)
+    c_px = clearance / h
+    trees, notes = {}, dict(unreached={}, forced_vias=[])
+    for n in order:
+        others = foe.copy()
+        for m in seeds:
+            if m != n:
+                others |= seeds[m]
+        for m, t in trees.items():
+            others |= t
+        w = float(widths.get(n, max(0.3, sw_width)))
+        centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
+        fill_ok = inR & ~_dilate(others, c_px)
+        comps = _components(seeds[n])
+        tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
+        left = comps[1:]
+        while left:
+            best = None
+            for k, comp in enumerate(left):
+                path = _route(centre_ok, tree, comp)
+                if path is not None and (best is None or path.sum() < best[1].sum()):
+                    best = (k, path)
+            if best is None:
+                break
+            k, path = best
+            tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
+            left.pop(k)
+        for comp in left:
+            if n in plane_nets:
+                # a via beside the piece: the nearest pixel where a via disk fits in free space touching the piece
+                room = fill_ok & ~_dilate(~fill_ok, via_r / h)
+                near = _dilate(comp, (via_r + 0.3) / h) & room
+                ys, xs = np.nonzero(near)
+                if len(xs):
+                    cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
+                    q = int(np.argmin((ys - cy) ** 2 + (xs - cx) ** 2))
+                    vx, vy = x0 + (xs[q] + 0.5) * h, y0 + (ys[q] + 0.5) * h
+                    notes["forced_vias"].append((n, vx, vy))
+                    disk = np.zeros((ny, nx), bool)
+                    disk[ys[q], xs[q]] = True
+                    tree |= comp | (_dilate(disk, via_r / h) & (fill_ok | comp))
+                    continue
+            notes["unreached"].setdefault(n, 0)
+            notes["unreached"][n] += 1
+            tree |= comp
+        trees[n] = tree
+    # pour: geodesic nearest tree, a clearance band between nets, the switch node kept to its corridor
+    pour_nets = [n for n in order if n != info["sw"]]
+    blocked = foe | trees.get(info["sw"], np.zeros((ny, nx), bool))
+    D = {}
+    for n in pour_nets:
+        others = blocked.copy()
+        for m in order:
+            if m != n:
+                others |= seeds[m] | trees[m]
+        ok = inR & ~_dilate(others, c_px)
+        D[n] = _geodesic(ok, trees[n]) * h - float(weights.get(n, 0.0))
     out = {}
-    sw = info["sw"]
-    if sw in seeds:
-        cor = _sw_corridor(_net_pads(board, info, sw, R), sw_width)
-        if cor is not None:
-            out[sw] = cor.intersection(free)
-            free = free.difference(cor.buffer(0.0))
-    others = [n for n in seeds if n != sw]
-    if not others or free.is_empty:
-        return out
-    x0, y0, x1, y1 = R.bounds
-    nx, ny = max(1, int(math.ceil((x1 - x0) / grid))), max(1, int(math.ceil((y1 - y0) / grid)))
-    fm = _rasterize(free, x0, y0, nx, ny, grid)
-    D = []
-    for n in others:
-        sm = _rasterize(seeds[n], x0, y0, nx, ny, grid)
-        d = distance_transform_edt(~sm) * grid if sm.any() else np.full((ny, nx), np.inf)
-        D.append(d - float(weights.get(n, 0.0)))
-    lab = np.argmin(np.stack(D), axis=0)
-    for i, n in enumerate(others):
-        m = fm & (lab == i)
-        g = _mask_polys(m, x0, y0, grid)
-        if g is not None:
-            g = g.intersection(free).buffer(0)
-            out[n] = g if n not in out else out[n].union(g)
-    return out
+    for n in order:
+        m = trees[n].copy()
+        if n in D:
+            dn = D[n]
+            rest = np.min(np.stack([D[k] for k in D if k != n]), axis=0) if len(D) > 1 else np.full(dn.shape, np.inf)
+            m |= np.isfinite(dn) & (dn + clearance <= rest)
+        g = _mask_polys(m & inR, x0, y0, h)
+        if g is not None and not g.is_empty:
+            out[n] = g.buffer(0)
+    return out, notes
 
 
 def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance):
@@ -309,8 +429,11 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
                        or [1.0])      # the narrowest switch-node terminal (the IC's SW pin)
-    parts = partition(b, info, R, kept, sw_width, weights or {}, grid)
+    size, drill, clr = _via_spec(b, info["gnd"])
     L = info["layer"]
+    planes = {z.net for z in b.zones if z.net and any(l != L for l in (z.layers or []))}
+    parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
+                             via_r=size / 2 + clr)
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
     zones = []
     order = [info["gnd"], info["vin"], info["vout"], info["sw"]]
@@ -323,9 +446,11 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
             rings = [list(poly.exterior.coords)]
             zones.append((n, L, rings, f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
             prio += 1
-    size, drill, clr = _via_spec(b, info["gnd"])
-    vias = [(info["gnd"], x, y, size, drill, new_uuid(), False)
-            for x, y in ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr)]
+    forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
+    gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr)
+    gv = [(x, y) for x, y in gv if all(math.dist((x, y), (fx, fy)) >= size + clr for _n, fx, fy in forced)]
+    vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced]
+    vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=rm_t + rm_v)
     _remove_zones(tmp, tmp, rm_z)
@@ -335,4 +460,5 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
                 vias=len(rm_v), zones=len(rm_z)), added=dict(zones=len(zones), vias=len(vias)),
                 params=dict(margin=margin, sw_width=round(sw_width, 3), n_vias=n_vias, weights=weights or {},
                             grid=grid),
-                area_mm2={n: round(g.area, 2) for n, g in parts.items()})
+                area_mm2={n: round(g.area, 2) for n, g in parts.items()},
+                unreached=notes["unreached"], forced_vias=len(forced))
