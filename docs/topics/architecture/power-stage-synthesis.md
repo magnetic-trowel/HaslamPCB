@@ -84,12 +84,13 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 
 **Copper rule per net, derived from the objective, not habit.** VIN/PGND plates widen to the terminals' span (saturates at W ≈ a + l, [pdn-and-commutation](../physics/pdn-and-commutation.md)); SW copper takes the PW2 width optimum w* = √((a·μ0·h + g·ρ/t)/(b·ε/h)), so it is short and just wide enough; spreading copper for heat goes on PGND/VIN, never SW; the inductor's start-winding pin goes to SW when the dot is known (Würth ANP047).
 
-**Search.**
-1. Enumerate the discrete choices: family × IC rotation × cap side and order × inductor rotation and side × output-cap side. That is typically 10²–10³ combinations.
-2. Legalize each with the existing CP-SAT cell micro-placer (`place/clusters.py`), with the objective replaced by PST2 closed forms.
-3. Grow copper polygons as clearance-limited unions of plates, place via arrays where `CD21` via passports price them, and reserve the return region.
-4. Prune with the closed forms (`physics/fastloop.py`) and `excite/cellquote.py` (orders 36/43 L pairs like the evaluator) to the top K (K = 8–16).
-5. Score the top K with the evaluator's 0.0625 mm window solve, plus electrostatic C_sw and thermal. The non-dominated set over (PST2 cost, area) is the result, and the judge's numbers are stored with it.
+**Search: poses and copper are one move.** No pose is ever scored with assumed copper. Today's placer prices assumed strips at terminal width, the router then lays different copper, and the placement margin is lost (ρ 0.02–0.18, [haslam-physics-terms](../../research/placement/haslam-physics-terms.md)). Inside a stage, every pose candidate gets its own synthesized copper (`haslam.stage.copper`, deterministic, seconds) before it is ranked.
+1. Enumerate the discrete choices from the pinout, per physics family: IC rotation (D4); each HF input cap turned so its rail pad faces the IC's VIN pin and its ground pad the PGND pin, abutting at clearance, on one or both sides (F3); inductor beside the SW pin, start winding to SW; output caps on the inductor's far side, their ground facing the input caps' ground (shared return); bulk caps behind the HF caps. That is typically 10²–10³ combinations.
+2. Legalize each with the existing CP-SAT cell micro-placer (`place/clusters.py`), the parts outside the stage held as obstacles.
+3. Synthesize each legal pose's copper: pours, SW corridor, via array, return reservation.
+4. Rank by a copper-aware fast quote on that synthesized copper (`excite/cellquote.py`, orders 36/43 L pairs like the evaluator). The placer closed forms rank cells at Spearman 0.51–0.54 and are used only to discard illegal or absurd poses. Keep the top K (K = 8–16).
+5. Local refinement on the top K: move or turn one member, re-synthesize, re-quote; accept improvements.
+6. Score the survivors with the evaluator's 0.0625 mm window solve, plus electrostatic C_sw and thermal. The non-dominated set over (PST2 cost, area) is the result, and the judge's numbers are stored with it.
 
 **Output.** `haslam.module/1` JSON (format on branch `module/power-stage`: anchor frame, slots, copper outlines, locked vias), extended with ports (§6) and with each Pareto member's footprint. The module is generated from footprints, pinouts and the PST1 ledger, so it is general code: no vendor layout or part-specific copper enters the repo; such layouts stay local as references.
 
