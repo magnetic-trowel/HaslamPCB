@@ -54,7 +54,7 @@ def drc_counts(path, out_json):
 def _compact(view):
     return dict(cell_row=view["cell_row"], cost_W=ST.cost_W(view), limit_u=ST.limit_u(view),
                 cost_terms={k: [n["typ"] for n in v] for k, v in view["cost_terms"].items()},
-                board={k: [dict(typ=n["typ"], u=n["u_worst"]) for n in v] for k, v in view["board"].items()},
+                board_terms={k: [dict(typ=n["typ"], u=n["u_worst"]) for n in v] for k, v in view["board"].items()},
                 limits={k: [dict(u=n["u_worst"], typ=n["typ"], label=n["label"]) for n in v]
                         for k, v in view["limits"].items()},
                 wideband=view.get("wideband"))
