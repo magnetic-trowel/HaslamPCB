@@ -125,7 +125,7 @@ def test_planned_width_raised_inside_rule_limits():
     assert C._current_width(0.25, 0.2, None, 0.5) == pytest.approx(0.5)
     assert C._current_width(0.25, 0.2, 0.4, 0.5) == pytest.approx(0.4)  # a rule's max wins
     assert C.current_widths(None, {}, ["F.Cu", "B.Cu"]) == {}           # off by default
-    assert C.role_nets(None, {"width_role_floor": 2}) == set()
+    assert not C.role_nets(None, {"width_role_floor": 2})
 
 
 def test_power_copper_writes_no_zones_without_an_outline():
