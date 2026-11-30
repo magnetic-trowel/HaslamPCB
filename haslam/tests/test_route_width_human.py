@@ -126,3 +126,18 @@ def test_planned_width_raised_inside_rule_limits():
     assert C._current_width(0.25, 0.2, 0.4, 0.5) == pytest.approx(0.4)  # a rule's max wins
     assert C.current_widths(None, {}, ["F.Cu", "B.Cu"]) == {}           # off by default
     assert C.role_nets(None, {"width_role_floor": 2}) == set()
+
+
+def test_power_copper_writes_no_zones_without_an_outline():
+    from shapely.geometry import box
+    from haslam.route.power_copper import _no_outline
+
+    class B:
+        pass
+    b = B()
+    b.outline = []
+    assert _no_outline(b)
+    b.outline = [box(0, 0, 10, 10)]
+    assert not _no_outline(b)
+    b.outline = None
+    assert _no_outline(b)
