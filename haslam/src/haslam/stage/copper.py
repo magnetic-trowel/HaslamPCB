@@ -294,50 +294,78 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     widths = dict(widths or {})
     widths.setdefault(info["sw"], sw_width)
     c_px = clearance / h
-    trees, notes = {}, dict(unreached={}, forced_vias=[])
-    for n in order:
-        others = foe.copy()
-        for m in seeds:
-            if m != n:
-                others |= seeds[m]
-        for m, t in trees.items():
-            others |= t
-        w = float(widths.get(n, max(0.3, sw_width)))
-        centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
-        fill_ok = inR & ~_dilate(others, c_px)
-        comps = _components(seeds[n])
-        tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
-        left = comps[1:]
-        while left:
-            best = None
-            for k, comp in enumerate(left):
-                path = _route(centre_ok, tree, comp)
-                if path is not None and (best is None or path.sum() < best[1].sum()):
-                    best = (k, path)
-            if best is None:
-                break
-            k, path = best
-            tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
-            left.pop(k)
-        for comp in left:
-            if n in plane_nets:
-                # a via beside the piece: the nearest pixel where a via disk fits in free space touching the piece
-                room = fill_ok & ~_dilate(~fill_ok, via_r / h)
-                near = _dilate(comp, (via_r + 0.3) / h) & room
-                ys, xs = np.nonzero(near)
-                if len(xs):
-                    cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
-                    q = int(np.argmin((ys - cy) ** 2 + (xs - cx) ** 2))
-                    vx, vy = x0 + (xs[q] + 0.5) * h, y0 + (ys[q] + 0.5) * h
-                    notes["forced_vias"].append((n, vx, vy))
-                    disk = np.zeros((ny, nx), bool)
-                    disk[ys[q], xs[q]] = True
-                    tree |= comp | (_dilate(disk, via_r / h) & (fill_ok | comp))
-                    continue
-            notes["unreached"].setdefault(n, 0)
-            notes["unreached"][n] += 1
-            tree |= comp
-        trees[n] = tree
+    min_w = max(0.2, float(getattr(board.rules, "track_min", 0.0) or 0.0)) if board.rules else 0.25
+
+    def route_all(order):
+        trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
+        for n in order:
+            others = foe.copy()
+            for m in seeds:
+                if m != n:
+                    others |= seeds[m]
+            for m, t in trees.items():
+                others |= t
+            w0 = float(widths.get(n, max(0.3, sw_width)))
+            fill_ok = inR & ~_dilate(others, c_px)
+            comps = _components(seeds[n])
+            tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
+            left = comps[1:]
+            while left:
+                best = None
+                # the net's width first; narrower (down to the board's minimum track) only where it does not fit
+                for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+                    centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
+                    for k, comp in enumerate(left):
+                        path = _route(centre_ok, tree, comp)
+                        if path is not None and (best is None or path.sum() < best[1].sum()):
+                            best = (k, path, w)
+                    if best is not None:
+                        break
+                if best is None:
+                    break
+                k, path, w = best
+                notes["narrowed"] += int(w < w0)
+                tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
+                left.pop(k)
+            for comp in left:
+                if n in plane_nets:
+                    # a via beside the piece: the nearest pixel where a via disk fits in free space touching it
+                    room = fill_ok & ~_dilate(~fill_ok, via_r / h)
+                    near = _dilate(comp, (via_r + 0.3) / h) & room
+                    ys, xs = np.nonzero(near)
+                    if len(xs):
+                        cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
+                        q = int(np.argmin((ys - cy) ** 2 + (xs - cx) ** 2))
+                        vx, vy = x0 + (xs[q] + 0.5) * h, y0 + (ys[q] + 0.5) * h
+                        notes["forced_vias"].append((n, vx, vy))
+                        disk = np.zeros((ny, nx), bool)
+                        disk[ys[q], xs[q]] = True
+                        tree |= comp | (_dilate(disk, via_r / h) & (fill_ok | comp))
+                        continue
+                notes["unreached"][n] = notes["unreached"].get(n, 0) + 1
+                tree |= comp
+            trees[n] = tree
+        return trees, notes
+
+    # route orders: the switch node always first (shortest, narrowest); nets that can fall back to a via to their
+    # plane go after those that cannot; the first order that connects every net is kept, else the one leaving the
+    # fewest pieces unreached
+    base = [n for n in order if n != info["sw"]]
+    cands = [order]
+    late = [n for n in base if n in plane_nets]
+    alt = [info["sw"]] + [n for n in base if n not in plane_nets] + late if info["sw"] in seeds else \
+        [n for n in base if n not in plane_nets] + late
+    if alt != order:
+        cands.append(alt)
+    best = None
+    for o in cands:
+        trees, notes = route_all(o)
+        k = sum(notes["unreached"].values())
+        if best is None or k < best[0]:
+            best = (k, trees, notes, o)
+        if k == 0:
+            break
+    _k, trees, notes, order = best
     # pour: geodesic nearest tree, a clearance band between nets, the switch node kept to its corridor
     pour_nets = [n for n in order if n != info["sw"]]
     blocked = foe | trees.get(info["sw"], np.zeros((ny, nx), bool))
