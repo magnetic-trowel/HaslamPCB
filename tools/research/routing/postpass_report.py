@@ -36,11 +36,19 @@ def main(argv=None):
     a = ap.parse_args(argv)
     per = defaultdict(lambda: defaultdict(dict))      # arm -> board -> attempt -> arm info
     arms = []
+    guarded = Counter()
     for p in sorted(Path(a.dir).glob("*.json")):
         r = json.loads(p.read_text())
         arms = arms or r["arms"]
         for run, rr in r["runs"].items():
+            ctl = (rr.get("arms") or {}).get("control")
             for arm, info in (rr.get("arms") or {}).items():
+                zp = ((info or {}).get("score") or {}).get("zone_problems") or []
+                if ctl and zp and all("board has no outline" in (z.get("reasons") or []) for z in zp):
+                    # power_copper 5b06c39 writes no zones on a board without a closed outline: its output is the
+                    # untouched routed board, i.e. this run's control (applied here instead of re-running)
+                    info = dict(ctl, guarded="no outline", tombstone=ctl.get("tombstone"))
+                    guarded[arm] += 1
                 per[arm][r["board"]][rr["attempt"]] = info
     out = [f"# post-pass arms vs their own control output ({len(per.get('control', {}))} boards, subset `{a.subset}`)", "",
            "## Width (mean of seeds per board; arm - control with 95 % board bootstrap)", "",
@@ -99,6 +107,8 @@ def main(argv=None):
         out.append(f"| {arm} | {len(bs)} | {f(sum(cp1) / len(cp1) if cp1 else None)} | {f(sum(cpk) / len(cpk) if cpk else None)} | "
                    f"+{plus} / -{minus} | {f(sum(comp) / len(comp) if comp else None)} | {f(sum(errs) / n, 2)} | {inval} | {fb} | "
                    f"{f(sum(zones) / n, 1)} | {tomb if arm != 'control' else '-'} |")
+    if guarded:
+        out += ["", f"No-outline guard (power_copper 5b06c39) applied after the fact, runs: {dict(guarded)}"]
     out += ["", "## DRC errors by type (all runs)", "", "| type | " + " | ".join(arms) + " |",
             "|---|" + "---|" * len(arms)]
     for t in sorted(set().union(*[set(c) for c in types.values()]), key=lambda t: -types["control"][t]):
