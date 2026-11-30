@@ -18,7 +18,8 @@ import random
 import sys
 
 PRIMARY = ("L_loop_nH", "R_loop_mohm")
-TERMS = ("loss.loop_ac", "loss.loop", "loss.copper_ac", "loss.swnode", "overshoot.peak")
+TERMS = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
+LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
 
 
 def load(paths):
@@ -31,26 +32,6 @@ def load(paths):
                 if "error" not in r:
                     rows.append(r)
     return rows
-
-
-def _cell_terms(rec, cell):
-    """{term: (typ, worst, open)} of one cell, summed over its observations of that term."""
-    out = {}
-    for tid, obs in ((rec.get("terms") or {}).get(cell) or {}).items():
-        typ = sum(o["typ"] for o in obs if o.get("typ") is not None) if any(o.get("typ") is not None for o in obs) else None
-        wor = sum(o["worst"] for o in obs if o.get("worst") is not None) if any(o.get("worst") is not None for o in obs) else None
-        out[tid] = (typ, wor, any(o.get("open") for o in obs))
-    return out
-
-
-def cell_table(rec):
-    """{cell source: dict(state, L, R, terms)}"""
-    t = {}
-    for c in rec.get("cells") or []:
-        src = c["source"]
-        t[src] = dict(state=c["state"], L_loop_nH=c.get("L_loop_nH"), R_loop_mohm=c.get("R_loop_mohm"),
-                      ov=(c.get("overshoot_V") or {}).get("worst"), terms=_cell_terms(rec, src))
-    return t
 
 
 def _ratio(a, b, open_a, open_b):
@@ -71,19 +52,20 @@ def _median(xs):
 
 
 def _geo_ci(ratios, n=2000, seed=1):
-    """Geometric-mean ratio over boards with a bootstrap 95 % interval (infinities clipped at the finite max x 10)."""
+    """Geometric-mean ratio with a bootstrap 95 % interval (infinities clipped at the finite max x 10)."""
     fin = [r for r in ratios if r is not None and 0 < r < math.inf]
     if not fin:
         return None
-    hi = max(fin) * 10
-    lo = min(fin) / 10
-    xs = [min(max(r, lo), hi) for r in ratios if r is not None]
-    lg = [math.log(x) for x in xs]
+    hi, lo = max(fin) * 10, min(fin) / 10
+    lg = [math.log(min(max(r, lo), hi)) for r in ratios if r is not None]
     rnd = random.Random(seed)
-    m = sum(lg) / len(lg)
     bs = sorted(sum(rnd.choice(lg) for _ in lg) / len(lg) for _ in range(n))
-    return dict(n=len(lg), gmean=round(math.exp(m), 3), lo=round(math.exp(bs[int(0.025 * n)]), 3),
+    return dict(n=len(lg), gmean=round(math.exp(sum(lg) / len(lg)), 3), lo=round(math.exp(bs[int(0.025 * n)]), 3),
                 hi=round(math.exp(bs[int(0.975 * n)]), 3))
+
+
+def _open(v):
+    return (v.get("cell_row") or {}).get("state") not in ("ok",)
 
 
 def report(rows, ref="human", arm="85993b60"):
@@ -94,51 +76,50 @@ def report(rows, ref="human", arm="85993b60"):
     for board, arms in sorted(by.items()):
         if ref not in arms or arm not in arms:
             continue
-        A = cell_table(arms[ref][0])
+        A = arms[ref][0].get("cells") or {}
         for rb in arms[arm]:
-            B = cell_table(rb)
-            bsum = {t: [0.0, 0.0, False, False] for t in TERMS}
-            for src, x in A.items():
-                y = B.get(src)
+            B = rb.get("cells") or {}
+            sa = sb = 0.0
+            oa = ob = False
+            for cid, x in A.items():
+                y = B.get(cid)
                 if y is None:
-                    cells.append(dict(board=board, attempt=rb["attempt"], cell=src, missing=True))
+                    cells.append(dict(board=board, attempt=rb["attempt"], cell=cid, missing=True))
                     continue
-                oa = x["state"] not in ("ok",)
-                ob = y["state"] not in ("ok",)
-                row = dict(board=board, attempt=rb["attempt"], cell=src, state_ref=x["state"], state_arm=y["state"])
+                o1, o2 = _open(x), _open(y)
+                row = dict(board=board, attempt=rb["attempt"], cell=cid, open_ref=o1, open_arm=o2)
                 for k in PRIMARY:
-                    row[k] = _ratio(x[k], y[k], oa, ob)
+                    row[k] = _ratio((x.get("cell_row") or {}).get(k), (y.get("cell_row") or {}).get(k), o1, o2)
+                row["cost_W"] = _ratio(x.get("cost_W"), y.get("cost_W"), o1 or x.get("cost_W") is None,
+                                       o2 or y.get("cost_W") is None)
                 for t in TERMS:
-                    ta, tb = x["terms"].get(t), y["terms"].get(t)
-                    if ta is None or tb is None:
-                        continue
-                    o1, o2 = oa or ta[2], ob or tb[2]
-                    row[t] = _ratio(ta[1], tb[1], o1, o2)
-                    if ta[1] is not None:
-                        bsum[t][0] += ta[1]
-                    if tb[1] is not None:
-                        bsum[t][1] += tb[1]
-                    bsum[t][2] |= o1
-                    bsum[t][3] |= o2
-                    if t == "overshoot.peak":
-                        bound = None
-                        for o in ((rb.get("terms") or {}).get(src) or {}).get(t, []):
-                            bound = o.get("bound") if o.get("bound") is not None else bound
-                        row["over_bound_arm"] = bool(bound is not None and tb[1] is not None and tb[1] > bound)
+                    ta, tb = (x.get("cost_terms") or {}).get(t), (y.get("cost_terms") or {}).get(t)
+                    if ta and tb and None not in ta and None not in tb:
+                        row[t] = _ratio(sum(ta), sum(tb), o1, o2)
+                for k in LIMITS:
+                    ua, ub = (x.get("limit_u") or {}).get(k), (y.get("limit_u") or {}).get(k)
+                    row[f"u.{k}"] = (ua, ub)
                 cells.append(row)
-            boards.append(dict(board=board, attempt=rb["attempt"],
-                               **{t: _ratio(v[0], v[1], v[2], v[3]) for t, v in bsum.items()}))
+                oa |= o1 or x.get("cost_W") is None
+                ob |= o2 or y.get("cost_W") is None
+                sa += x.get("cost_W") or 0.0
+                sb += y.get("cost_W") or 0.0
+            boards.append(dict(board=board, attempt=rb["attempt"], cost_W=_ratio(sa, sb, oa, ob)))
     summ = dict(cells=len(cells), boards=len({b["board"] for b in boards}),
-                open_ref_only=sum(1 for c in cells if c.get("L_loop_nH") == 0.0),
-                open_arm_only=sum(1 for c in cells if c.get("L_loop_nH") == math.inf),
-                missing=sum(1 for c in cells if c.get("missing")),
-                over_bound_arm=sum(1 for c in cells if c.get("over_bound_arm")))
-    for k in PRIMARY + TERMS:
+                open_ref_only=sum(1 for c in cells if c.get("open_ref") and not c.get("open_arm")),
+                open_arm_only=sum(1 for c in cells if c.get("open_arm") and not c.get("open_ref")),
+                missing=sum(1 for c in cells if c.get("missing")))
+    for k in PRIMARY + ("cost_W",) + TERMS:
         v = [c[k] for c in cells if c.get(k) is not None]
         summ[f"cell_median.{k}"] = _median(v)
         summ[f"cell_over2x.{k}"] = sum(1 for x in v if x > 2)
-    for t in TERMS:
-        summ[f"board.{t}"] = _geo_ci([b[t] for b in boards])
+        summ[f"cell_n.{k}"] = len(v)
+    for k in LIMITS:
+        pairs = [c[f"u.{k}"] for c in cells if c.get(f"u.{k}") and None not in c[f"u.{k}"]]
+        summ[f"limit.{k}"] = dict(n=len(pairs), ref_over1=sum(1 for a, _ in pairs if a > 1),
+                                  arm_over1=sum(1 for _, b in pairs if b > 1),
+                                  arm_worse=sum(1 for a, b in pairs if b > max(1.0, a)))
+    summ["board.cost_W"] = _geo_ci([b["cost_W"] for b in boards])
     return dict(summary=summ, cells=cells, boards=boards)
 
 

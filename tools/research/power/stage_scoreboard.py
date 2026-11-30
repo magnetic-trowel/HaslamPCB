@@ -6,10 +6,10 @@ terms, for the human layout and a method's stored runs, under ONE evaluator (the
     stage_scoreboard.py OUT.jsonl BOARD [--method 85993b60] [--attempts 0,1] [--no-human] [--board-file PATH:ARM]
 
 PYTHONPATH = this checkout's haslam/src; KiCad env (HASLAM_KICAD_WRAP). One JSON line per (board, arm, attempt):
-cells (haslam.excite.hotloop rows: state, L_loop_nH, R_loop_mohm, overshoot_V) and, per cell, the loss-scope
-observations it owns (loss.loop, loss.loop_ac, loss.copper_ac, loss.swnode, overshoot.peak, temp.junction) as
-typ / worst / bound / open. Each board is scored with its stored KiCad DRC report (so open cells are open), and at
-the evaluator's default cell pitch (no coarsening). A line already in OUT without an error is not redone.
+per commutation cell the compact stage view of stage_terms.py (cell row, layout watts and its terms, limit u's:
+overshoot, junction temperature, pickup, supply, cable CM, and with --wideband radiated loop emission and edge
+pickup), from the full-scope evaluator. Each board is scored with its stored KiCad DRC report (so open cells are
+open), at the evaluator's default cell pitch (no coarsening). A line already in OUT without an error is not redone.
 """
 import argparse
 import glob
@@ -25,7 +25,6 @@ from pathlib import Path
 
 RESULTS = Path(os.environ.get("HASLAM_RESULTS", Path.home() / "haslam-baselines"))
 CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
-TERMS = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode", "overshoot.peak", "temp.junction")
 
 
 def _newest(paths):
@@ -60,25 +59,27 @@ def _unzip(src, dst):
         shutil.copy2(src, dst)
 
 
-def score(path, drc):
-    """One board under the evaluator: {cells: [...], terms: {cell: {id: {...}}}, notes}."""
+def score(path, drc, wideband=False):
+    """One board under the evaluators: {cells: {cell id: compact view}} (stage_terms, full scope; wideband optional)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import stage_terms as ST
+    from p2_stage import _compact
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
     from haslam.excite.evaluate import evaluate
-    ev = evaluate(str(path), scope="losses", drc=drc if drc else False, log=lambda *a: None)
-    terms = {}
-    for o in ev.get("observations") or []:
-        if o.get("id") not in TERMS:
-            continue
-        sc = o.get("scope") or {}
-        cell = sc.get("from_struct") or sc.get("struct") or o.get("label", "")[:60]
-        vals = sorted(v for v in (o.get("values") or []) if v is not None)
-        terms.setdefault(cell, {}).setdefault(o["id"], []).append(dict(
-            typ=o.get("typ"), worst=o.get("worst"), median=vals[len(vals) // 2] if vals else None,
-            bound=o.get("bound"), unit=o.get("unit"), open=bool(o.get("open")), label=o.get("label", "")[:80]))
-    cells = []
-    for r in ev.get("cells") or []:
-        cells.append({k: r.get(k) for k in ("source", "state", "why", "L_loop_nH", "R_loop_mohm", "overshoot_V",
-                                            "R_harmonics", "window")})
-    return dict(cells=cells, terms=terms, evaluator_notes=(ev.get("notes") or [])[:20])
+    ev = evaluate(str(path), drc=drc if drc else False, log=lambda *a: None)
+    wb = None
+    if wideband:
+        from haslam.excite import wideband as WB
+        wb = WB.evaluate(str(path), log=lambda *a: None)
+    ids = [s["id"] for s in build(load(path), facts=False).get("structures") or [] if s.get("kind") == "commutation_cell"]
+    out = {}
+    for cid in ids:
+        v = ST.full_view(ev, cid)
+        if wb is not None:
+            v["wideband"] = ST.wideband_view(wb, cid)
+        out[cid] = _compact(v)
+    return dict(cells=out, evaluator_notes=(ev.get("notes") or [])[:20])
 
 
 def main(argv=None):
@@ -89,6 +90,7 @@ def main(argv=None):
     ap.add_argument("--attempts", default="0,1")
     ap.add_argument("--no-human", action="store_true")
     ap.add_argument("--board-file", action="append", default=[], help="PATH:ARM, an extra board to score")
+    ap.add_argument("--wideband", action="store_true", help="also the wideband evaluator (radiated, edge pickup)")
     a = ap.parse_args(argv)
     done = set()
     if os.path.exists(a.out):
@@ -113,7 +115,7 @@ def main(argv=None):
                 if drc:
                     drc_p = d / "drc.json"
                     _unzip(drc, drc_p)
-                rec.update(score(p, str(drc_p) if drc_p else None))
+                rec.update(score(p, str(drc_p) if drc_p else None, a.wideband))
             except Exception as e:  # noqa: BLE001 (one board's failure is recorded, the rest go on)
                 rec["error"] = f"{type(e).__name__}: {e}"[:300]
                 rec["tb"] = traceback.format_exc()[-800:]
