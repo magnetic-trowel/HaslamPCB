@@ -291,7 +291,10 @@ DEFAULTS = dict(
     width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
                                    # roles) at least this x its class width, within its rule limits: corpus humans draw
                                    # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
-                                   # (width-beyond-class, 2026-11-29). 0: off.
+                                   # (width-beyond-class, 2026-11-29). 0: off. Not on a layer where the net has a
+                                   # zone (the pour carries it; a widened track into a pad of that pour starves its
+                                   # thermal spokes: starved_thermal on 2 of 53 frontier boards at 71daa02).
+    width_role_floor_poured=0,     # 1: width_role_floor also on layers where the net has a zone (as at 71daa02)
     thermal_via_pitch=1.0,         # mm: grid pitch of thermal vias (the board's same-net via pitch still applies)
     thermal_via_max=16,            # thermal vias per part at most
     thermal_via_in_pad=1,          # 1: thermal vias inside an exposed pad (as critical routing's plane vias); 0:
@@ -548,16 +551,24 @@ def current_widths(board_path, opts, copper):
 
 
 def role_nets(board_path, opts):
-    """The rails, grounds and switch nodes of the board's circuit brief when width_role_floor > 0, else set()."""
+    """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
+    width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
     if float(setting("width_role_floor", board_path, opts)) <= 0 or board_path is None:
-        return set()
+        return {}
     try:
         from haslam.board.kicad_file import load
         from haslam.circuit.brief import build
-        brief = build(load(board_path))
+        board = load(board_path)
+        brief = build(board)
     except Exception:           # noqa: BLE001 - no brief: class widths as before
-        return set()
-    return {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") in ("rail", "ground", "switch_node")}
+        return {}
+    poured = {}
+    if not float(setting("width_role_floor_poured", board_path, opts)):
+        for z in board.zones:
+            if z.net:
+                poured.setdefault(z.net, set()).update(z.layers or ())
+    return {n: poured.get(n, set()) for n, r in (brief.get("nets") or {}).items()
+            if (r or {}).get("role") in ("rail", "ground", "switch_node")}
 
 
 def _current_width(w, mn, mx, need):
@@ -599,7 +610,7 @@ def plan(info, board_path, opts=None):
             strict = R.strictest(rb, "track_width", ti, None, l)
             w, mn, mx = _width_choice((pr.get("track") or {}).get(l, {}).get("width"), strict, nc.get("track_width"))
             need = by_current.get(net, {}).get(l)
-            if net in by_role:
+            if net in by_role and l not in by_role[net]:
                 need = max(need or 0.0, floor_k * w)
             if need:
                 w2 = _current_width(w, mn, mx, need)
