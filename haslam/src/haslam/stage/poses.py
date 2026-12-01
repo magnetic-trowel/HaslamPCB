@@ -78,7 +78,7 @@ def _order(cell, members):
 class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
-    def __init__(self, board, cell, info, members, clearance):
+    def __init__(self, board, cell, info, members, clearance, fills=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
@@ -142,11 +142,19 @@ class Scene:
             for g in (by_layer or {}).get(self.layer) or []:
                 items.append(g.buffer(clearance))
                 item_net.append(n)
-        for z in board.zones:
-            # kept zones of other nets: a moved pad must not land in another net's pour area
-            if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
-                items.append(z.outline)
-                item_net.append(z.net)
+        # other nets' zones: a moved pad must not land on another net's pour; their KiCad fill when given (an outline
+        # overstates a zone that higher-priority zones cut), else their outline
+        if fills is not None:
+            for n, by_layer in fills.items():
+                if n not in nets:
+                    for g in (by_layer or {}).get(self.layer) or []:
+                        items.append(g)
+                        item_net.append(n)
+        else:
+            for z in board.zones:
+                if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
+                    items.append(z.outline)
+                    item_net.append(z.net)
         self.items, self.item_net = items, item_net
         self.tree = STRtree(items) if items else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
@@ -220,7 +228,8 @@ class Scene:
         return sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
 
 
-def candidates(board, cell, info, step=0.25, radius=10.0, beam=6, per_member=5, clearance=None, spread=1.0):
+def candidates(board, cell, info, step=0.25, radius=10.0, beam=6, per_member=5, clearance=None, spread=1.0,
+               fills=None):
     """[{uuid: (x, y, rot, side)}] pose sets for the movable members, best proposal cost first, plus the human
     poses. Each member is searched within `radius` of where its targets are (plus its own size); picks of one member
     differ by >= `spread` mm or rotation, and the beam keeps states that differ by >= `spread` in some member."""
@@ -230,7 +239,7 @@ def candidates(board, cell, info, step=0.25, radius=10.0, beam=6, per_member=5, 
         return [dict()]
     if clearance is None:
         clearance = max(0.15, float(getattr(board.rules, "clearance", 0.0) or 0.0)) if board.rules else 0.2
-    sc = Scene(board, cell, info, members, clearance)
+    sc = Scene(board, cell, info, members, clearance, fills=fills)
     states = [(0.0, {}, [], {n: list(v) for n, v in sc.targets.items()})]
     for fp in members:
         nxt = []

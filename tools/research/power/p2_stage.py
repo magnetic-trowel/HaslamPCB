@@ -48,7 +48,13 @@ def drc_counts(path, out_json):
     for v in rep.get("violations") or []:
         if v.get("severity") == "error":
             by[v.get("type")] = by.get(v.get("type"), 0) + 1
-    return dict(unconnected=len(rep.get("unconnected_items") or []), errors=by)
+    nets = set()
+    for u in rep.get("unconnected_items") or []:
+        for it in u.get("items") or []:
+            d = it.get("description") or ""
+            if "[" in d and "]" in d:
+                nets.add(d[d.index("[") + 1:d.index("]")])
+    return dict(unconnected=len(rep.get("unconnected_items") or []), errors=by, unconnected_nets=sorted(nets))
 
 
 def _compact(view):
@@ -67,7 +73,8 @@ def main(argv=None):
     ap.add_argument("--poses", default="search", choices=("human", "search"))
     ap.add_argument("--copper", default="pair", choices=sorted(COPPER))
     ap.add_argument("--cells", default="")
-    ap.add_argument("--wideband", type=int, default=4, help="finalists also scored by the wideband evaluator")
+    ap.add_argument("--wideband", type=int, default=4, help="eligible finalists wanted after the wideband evaluator")
+    ap.add_argument("--wideband-max", type=int, default=12, help="most candidates sent to the wideband evaluator")
     ap.add_argument("--human-from", default="", help="the scoreboard's JSONL for this board: its human views are used "
                     "instead of scoring the human board again (same evaluator code required)")
     a = ap.parse_args(argv)
@@ -133,12 +140,14 @@ def main(argv=None):
             hviews[c["id"]] = v
             emit(dict(board=a.board, cell=c["id"], cand="human", drc=hd, quote=quote(src, hdrc, c["id"]),
                       **_compact(v), s=round(time.time() - t0, 1)))
+    from haslam.route.critical_recheck import fills_of
+    hfills = fills_of(str(src))
     by = {fp.uuid: fp for fp in b.footprints}
     for c in cells:
         info = stage_info(b, c)
         t1 = time.time()
         try:
-            pose_sets = candidates(b, c, info) if a.poses == "search" else [dict()]
+            pose_sets = candidates(b, c, info, fills=hfills) if a.poses == "search" else [dict()]
         except Exception as e:  # noqa: BLE001
             emit(dict(board=a.board, cell=c["id"], cand="poses", error=f"{type(e).__name__}: {e}"[:300],
                       tb=traceback.format_exc()[-800:]))
@@ -173,6 +182,13 @@ def main(argv=None):
                     rec["synth"] = synthesize(pb, dst, c, margin=cp["margin"], sw_width=sw0 * cp["sw_scale"],
                                               n_vias=cp["n_vias"], weights=wts, board=bp)
                     rec["drc"] = d = drc_counts(dst, drcp)
+                    lost = [n for n in d.get("unconnected_nets") or [] if n in infop["nets"]]
+                    if d["unconnected"] > hd["unconnected"] and lost:
+                        # connectivity fallback: keep the human copper of the stage nets left open, pours on top
+                        rec["synth_first"] = dict(rec["synth"], drc=d)
+                        rec["synth"] = synthesize(pb, dst, c, margin=cp["margin"], sw_width=sw0 * cp["sw_scale"],
+                                                  n_vias=cp["n_vias"], weights=wts, board=bp, keep_nets=lost)
+                        rec["drc"] = d = drc_counts(dst, drcp)
                     new_err = {t: v - hd["errors"].get(t, 0) for t, v in d["errors"].items()
                                if v > hd["errors"].get(t, 0)}
                     rec["drc_new"] = dict(unconnected=d["unconnected"] - hd["unconnected"], errors=new_err)
@@ -190,21 +206,26 @@ def main(argv=None):
                 rec["s"] = round(time.time() - t2, 1)
                 if not rec.get("drc_ok") or "error" in rec:
                     emit(rec)
-        # finalists: eligible on the full evaluator's limits, lowest layout watts first
+        # finalists: eligible on the full evaluator's limits, lowest layout watts first; each is also scored by the
+        # wideband evaluator (radiated emission, edge pickup), in that order, until `wideband` of them stay eligible
+        # or `wideband_max` have been tried (a low-watt stage can radiate more: the cheapest is not always eligible)
         pool = sorted([j for j in judged if ST.cost_W(j[1]) is not None and ST.eligible(j[1], hviews[c["id"]])[0]],
                       key=lambda j: ST.cost_W(j[1]))
-        fin = {j[0] for j in pool[:a.wideband]}
+        fin, n_ok = set(), 0
+        for cand, v, rec, dst in pool:
+            if not a.wideband or n_ok >= a.wideband or len(fin) >= a.wideband_max:
+                break
+            fin.add(cand)
+            t3 = time.time()
+            try:
+                res = WB.evaluate(str(keep_dir / f"{c['id'].replace(':', '_')}-{cand}.kicad_pcb"), log=lambda *x: None)
+                v["wideband"] = ST.wideband_view(res, c["id"])
+                rec.update(_compact(v))
+                n_ok += int(ST.eligible(v, hviews[c["id"]])[0])
+            except Exception as e:  # noqa: BLE001
+                rec["wideband_error"] = f"{type(e).__name__}: {e}"[:300]
+            rec["wideband_s"] = round(time.time() - t3, 1)
         for cand, v, rec, dst in judged:
-            if cand in fin:
-                t3 = time.time()
-                try:
-                    res = WB.evaluate(str(keep_dir / f"{c['id'].replace(':', '_')}-{cand}.kicad_pcb"),
-                                      log=lambda *x: None)
-                    v["wideband"] = ST.wideband_view(res, c["id"])
-                    rec.update(_compact(v))
-                except Exception as e:  # noqa: BLE001
-                    rec["wideband_error"] = f"{type(e).__name__}: {e}"[:300]
-                rec["wideband_s"] = round(time.time() - t3, 1)
             ok, bad = ST.eligible(v, hviews[c["id"]])
             rec["eligible"], rec["breaches"] = ok, bad
             emit(rec)

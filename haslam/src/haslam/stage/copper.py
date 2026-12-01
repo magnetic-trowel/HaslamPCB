@@ -90,17 +90,39 @@ def _track_geom(t):
     return LineString([t.start, t.end]).buffer(t.width / 2, cap_style=1)
 
 
-def cut_plan(board, info, R):
+def cut_plan(board, info, R, fills=None, keep_nets=()):
     """uuids of tracks / vias / zones to remove, and the kept stage-net copper inside R per net (seeds)."""
     from shapely.geometry import Point
     L = info["layer"]
     nets = set(info["nets"])
     rm_t, rm_v, rm_z, kept = [], [], [], {n: [] for n in nets}
+    from haslam.route.critical_recheck import pad_poly
+    # pads outside the region (or on parts the stage does not own) that a stage track may end on: such a track is a
+    # port, never cut (its pad would be left open)
+    outer = {}
+    for fp in board.footprints:
+        for p in fp.pads:
+            if p.net in nets and (L in (p.layers or []) or any("*" in x for x in p.layers or [])):
+                pp = pad_poly(fp, p, L)
+                if not R.buffer(-0.01).contains(pp.centroid):
+                    outer.setdefault(p.net, []).append(pp)
+    # a via that carries tracks on another layer (not a plane stitch) is a port, never cut
+    other_ends = {}
+    for t in board.tracks:
+        if t.layer != L:
+            for e in (t.start, t.end):
+                other_ends.setdefault(t.net, []).append(e)
+    keep_nets = set(keep_nets or ())
     for t in board.tracks:
         if t.net not in nets or t.layer != L:
             continue
         g = _track_geom(t)
-        if R.contains(g):
+        if t.net in keep_nets:                # this net's human copper stays (connectivity fallback)
+            if R.intersects(g):
+                kept[t.net].append(g.intersection(R))
+            continue
+        ends_out = any(pp.distance(Point(e)) < 1e-6 for e in (t.start, t.end) for pp in outer.get(t.net, ()))
+        if R.contains(g) and not ends_out:
             rm_t.append(t.uuid)
         elif R.intersects(g):
             kept[t.net].append(g.intersection(R))
@@ -110,15 +132,24 @@ def cut_plan(board, info, R):
         p = Point(v.x, v.y)
         if not R.contains(p):
             continue
-        if v.net == info["gnd"]:
+        anchors = any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ()))
+        if v.net == info["gnd"] and not anchors and v.net not in keep_nets:
             rm_v.append(v.uuid)
         else:
             kept[v.net].append(p.buffer(v.size / 2))
     for z in board.zones:
         if z.net not in nets or list(z.layers) != [L] or z.outline is None or z.outline.area <= 0:
             continue
-        if z.outline.intersection(R).area / z.outline.area > 0.5:
+        serves_outside = any(pp.intersects(z.outline) for pp in outer.get(z.net, ()))
+        if z.outline.intersection(R).area / z.outline.area > 0.5 and not serves_outside and z.net not in keep_nets:
             rm_z.append(z.uuid)
+        elif serves_outside and z.outline.intersects(R):
+            # a stage-net pour that also feeds pads outside the stage stays, and its copper is that net's own
+            # (its KiCad fill when known): the stage pours connect to it instead of cutting it off
+            fill = [g for g in ((fills or {}).get(z.net) or {}).get(L) or [] if g.intersects(z.outline)]
+            for g in (fill or [z.outline]):
+                if g.intersects(R):
+                    kept[z.net].append(g.intersection(R))
     # stage-net board-level copper shapes on the layer conduct and stay: they are that net's copper (seeds). Stage-net
     # zones that stay (mostly outside the region, e.g. a board-wide ground pour) are not: they fill around the stage
     # pours, and same-net pours merge
@@ -129,8 +160,10 @@ def cut_plan(board, info, R):
     return rm_t, rm_v, rm_z, kept
 
 
-def _foes(board, info, R):
-    """Other nets' copper on the layer inside R (pads, tracks, vias), and no-net pads."""
+def _foes(board, info, R, fills=None):
+    """Other nets' copper on the layer inside R (pads, tracks, vias), and no-net pads. Other nets' zones count by
+    their KiCad fill (`fills`: {net: {layer: [Polygon]}}, haslam.route.critical_recheck.fills_of) when given,
+    else by their outline (an outline overstates a zone that higher-priority zones cut)."""
     from shapely.ops import unary_union
     from haslam.route.critical_recheck import pad_poly
     L = info["layer"]
@@ -159,10 +192,15 @@ def _foes(board, info, R):
             g.append(k.outline)
     # other nets' zones on the layer (their fill must keep reaching its pads: a stage pour never takes their space)
     # and board-level copper shapes of other nets (solid copper)
-    for z in board.zones:
-        if z.net not in nets and not getattr(z, "keepout", False) and z.outline is not None and \
-                L in (z.layers or []) and z.outline.intersects(R):
-            g.append(z.outline)
+    if fills is not None:
+        for n, by_layer in fills.items():
+            if n not in nets:
+                g += [x for x in (by_layer or {}).get(L) or [] if x.intersects(R)]
+    else:
+        for z in board.zones:
+            if z.net not in nets and not getattr(z, "keepout", False) and z.outline is not None and \
+                    L in (z.layers or []) and z.outline.intersects(R):
+                g.append(z.outline)
     for n, by_layer in (board.copper or {}).items():
         if n not in nets:
             for gg in (by_layer or {}).get(L) or []:
@@ -288,7 +326,7 @@ def _components(mask):
 
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
-              widths=None, via_check=None):
+              widths=None, via_check=None, fills=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -301,7 +339,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
        nearest (minus its weight), keeping a band of `clearance` between different nets; the switch node keeps
        only its corridor. Returns ({net: geometry}, notes with unreached pieces and the forced vias)."""
     from shapely.ops import unary_union
-    foes = _foes(board, info, R)
+    foes = _foes(board, info, R, fills)
     x0, y0, x1, y1 = R.bounds
     h = grid
     nx, ny = max(1, int(math.ceil((x1 - x0) / h))), max(1, int(math.ceil((y1 - y0) / h)))
@@ -311,7 +349,14 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     for n in info["nets"]:
         geoms = [pp for _fp, _p, pp in _net_pads(board, info, n, R)] + list(kept.get(n) or [])
         if geoms:
-            seeds[n] = _rasterize(unary_union(geoms), x0, y0, nx, ny, h) & inR
+            sm = _rasterize(unary_union(geoms), x0, y0, nx, ny, h)
+            if not sm.any():                 # a pad only grazing the region: its nearest in-region pixel is its seed
+                c = unary_union(geoms).centroid
+                ix = min(max(int((c.x - x0) / h), 0), nx - 1)
+                iy = min(max(int((c.y - y0) / h), 0), ny - 1)
+                sm[iy, ix] = True
+            inR |= sm                        # a seed's pixels are always part of the region
+            seeds[n] = sm
     order = [n for n in (info["sw"], info["vin"], info["gnd"], info["vout"]) if n in seeds]
     order += [n for n in seeds if n not in order]
     widths = dict(widths or {})
@@ -536,14 +581,18 @@ def _via_spec(board, net):
     return size, drill, clr
 
 
-def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None):
+def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None, fills="kicad",
+               keep_nets=()):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added."""
     from haslam.board.kicad_file import load
     from haslam.route.critical_write import append_items, edit, new_uuid
     b = board or load(src)
     info = stage_info(b, cell)
     R = region_of(b, info, margin)
-    rm_t, rm_v, rm_z, kept = cut_plan(b, info, R)
+    if fills == "kicad":                      # the board's own zone fills (pcbnew refill)
+        from haslam.route.critical_recheck import fills_of
+        fills = fills_of(str(src))
+    rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets)
     if sw_width is None:
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
@@ -553,7 +602,7 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
     planes = {z.net for z in b.zones if z.net and any(l != L for l in (z.layers or []))}
     checks = {n: ViaCheck(b, n, size, drill, clr, removed=rm_t + rm_v) for n in planes if n in info["nets"]}
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
-                             via_r=size / 2 + clr, via_check=checks)
+                             via_r=size / 2 + clr, via_check=checks, fills=fills)
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
     zones = []
     order = [info["gnd"], info["vin"], info["vout"], info["sw"]]
@@ -582,4 +631,4 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
                 params=dict(margin=margin, sw_width=round(sw_width, 3), n_vias=n_vias, weights=weights or {},
                             grid=grid),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
-                unreached=notes["unreached"], forced_vias=len(forced))
+                unreached=notes["unreached"], forced_vias=len(forced), kept_human_nets=sorted(keep_nets or ()))
