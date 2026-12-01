@@ -21,11 +21,13 @@ Folders: `$HASLAM_RESULTS/experiments/plx-*` (PLAN.md, VERDICT.md).
 | 1 | acceptance guard `accept_guard` (plx/accept-guard, on main) | replay of obd-solar iteration 39; obd-solar 4 seeds at 4800 s; sprint-quality 80 boards, loop on | **undecided**: reverts iteration 39; 20 live refusals on obd-solar, final boards unchanged (112 vs 112 relations met); never fires on the corpus |
 | 2a | careful hot-loop budgets `cell_budget=careful` (plx/cell-careful) | sprint + 4 converter suites, 286 boards | **worse**: routed cells u +0.16 [+0.03, +0.31], physics_total +0.13 [+0.003, +0.27] |
 | 2b | parallel-cap model `cell_parallel=nearest/mutual` (plx/cell-parallel) | same suites, 279 boards; field validation 69 cells | **did not work**: nearest physics +0.10 [+0.001, +0.21]; mutual no change |
-| 3 | bulk pull / I2R hops `power_pull` (plx/bulk-pull) | same suites, 279 boards; bulk distance; physics reasons (§4) | **bulk pull buys physics, costs rails**: hot-loop AC loss x0.76 [0.66, 0.86], stability decaps -0.21 [-0.35, -0.07], worst rail +3.2 mOhm [+0.07, +6.4]; PDN and entry damping unchanged; I2R term no effect. Replace the distance budget with those terms |
+| 3 | bulk pull / I2R hops `power_pull` (plx/bulk-pull) | same suites, 279 boards; bulk distance; physics reasons (§4) | **bulk pull buys physics, costs rails**: hot-loop AC loss x0.80 [0.69, 0.93] (130 boards evaluated), stability decaps -0.20 [-0.35, -0.08], worst rail +3.2 mOhm [+0.07, +6.4]; PDN and entry damping unchanged; I2R term no effect. Replace the distance budget with those terms |
 | 4 | restart ranking by `--rank-score` (plx/rank-physics) | sprint-quality, 80 boards, restart bridge | **better**: worst rail -10.3 mOhm [-16.9, -5.3], physics_total -0.16 [-0.30, -0.04], decaps -0.09, routing unchanged, CPU +12 % |
 | 5a | PVOUT pin name (plx/pvout-cell) | 5 suites (3 cancelled) | no corpus effect (no PVOUT pins); superseded by 5c |
 | 5b | warning `converter_without_cell` (plx/nocell-warn) | whole-corpus brief scan | **worked**: 112 converters on 93 boards get no cell (6 % of converter boards), a lower bound |
-| 5c | recognition by function (plx/cell-out-function) | whole-corpus brief scan; A/B on the 133 boards whose cells change | cells +261 on 177 boards, rails +1662, feedback +304; A/B (5 of 8 chunks, 80 boards): cells u -1.12 [-1.80, -0.51], physics_total -1.16 [-2.00, -0.40], worst rail -15.5 mOhm [-30.8, -0.03]; final: pending |
+| 5c | recognition by function (plx/cell-out-function) | whole-corpus brief scan; A/B on the 133 boards whose cells change | cells +261 on 177 boards, rails +1662, feedback +304; **better**: A/B on 120 boards: cells u -0.95 [-1.48, -0.51], physics_total -0.92 [-1.61, -0.29], decaps u -0.45 [-0.92, -0.03], clean 11 = 11 |
+| 5d | recognition gaps (plx/cell-gaps, on 5c): fixed-output buck-boost output, diode backfeed, one-cap inputs fed by a power part, a converter's own output pins not a load | corpus rescan; A/B against 5c on the 71 boards whose structures change | **better where cells change**: cells +45 on 29 boards, 0 lost, converters without a cell 97 -> 69; cell boards (29): physics_total -1.52 [-2.88, -0.39], clean 6 -> 8; decap-only boards (42): no change; all: physics_total -0.70 [-1.40, -0.10] |
+| 7 | joint loop: a re-route-only window that repeats its result is exhausted `exhaust_repeats` (plx/cell-gaps) | unit test | done; the staged recipe does not run the joint loop, so no corpus A/B |
 | 6 | a bad relation drops only the relations (plx/relation-errors, on main) | unit tests; corpus intent count | **worked**; no corpus result can change (no corpus board has intent relations) |
 | — | docs: LLM-made boards label pins, rails, converters, nets (plx/llm-labels-doc) | — | synth README section and brief-to-board S2/S4 |
 
@@ -41,8 +43,8 @@ Folders: `$HASLAM_RESULTS/experiments/plx-*` (PLAN.md, VERDICT.md).
    spread per cell. Changing the budget (2a) or the cap combination (2b) on top of that estimate cannot reach the
    routed copper. obd-solar's U301 (4.0 vs 19 nH, five far caps on one shared path) is real but not the corpus's case.
 3. **Bulk caps.** The baseline placer already places converter bulk caps like humans do (per-cap hop sum 16.4 vs
-   15.7 mm, 104 boards). The bulk pull halves that, cuts the hot loop's AC loss by a quarter and improves the
-   regulator-stability loops, and pays in rail resistance (§4). The control's AC loop loss is 2.3x the human boards'
+   15.7 mm, 104 boards). The bulk pull halves that, cuts the hot loop's AC loss by a fifth and improves the
+   regulator-stability loops, and pays in rail resistance (§4). The control's AC loop loss is 2.2x the human boards'
    at the same distances: humans connect bulk caps better, not only nearer. A distance budget is also the kind of
    term the repo rules out for decoupling ("never promote a stated decap distance over the physics terms",
    [llm-relations](../../topics/placement/llm-relations.md)); whether closeness buys anything is measured against the
@@ -56,12 +58,12 @@ Folders: `$HASLAM_RESULTS/experiments/plx-*` (PLAN.md, VERDICT.md).
 
 | finding | evidence | where to act |
 |---|---|---|
-| the joint loop retries windows with no movable parts | `window [] (0 parts)` 7 x 35 s on olimex-esp32-c5-evb | joint/loop.py window planning |
+| the joint loop retries windows with no movable parts | `window [] (0 parts)` 7 x 35 s on olimex-esp32-c5-evb | fixed (row 7) |
 | the pinned physics evaluator predates PVOUT: obd-solar's U301 is not scored | out-rank, out-guard evals | a scorer fix with re-scored baselines |
 | field window fails on some boards | `terminal bridge:eN:a: no copper under it` on 46 of 240 boards and on obd-solar here | haslam.em.mesh.bridge_gaps |
 | the physics evaluator scores identical copper differently | mikoto 19.53 vs 19.10, watchy 25.80 vs 25.76 with identical track length | evaluator determinism (zone refill) |
-| a regulator module's output caps go to it as a load once its cell exists | MPM3610 on arduino-abx00027 | circuit allocate_caps |
-| converters still without a cell after 5c | ISL854102, AP63200, TPS54339, TPS630701, TPS63001 boards | next recognition gates |
+| a regulator module's output caps go to it as a load once its cell exists | MPM3610 on arduino-abx00027 | fixed (row 5d) |
+| converters still without a cell after 5d | 69 corpus-wide; TPS54339 (acubesat) has no input cap at all (warning right); TPS630701 (bfrigon, charger SYS in, no divider) ambiguous; Si3402 PoE controller gets a doubtful boost cell | next recognition gates |
 | order of work | the PVOUT A/B ran on boards that cannot differ (about 40 CPU-h) before the scan said where the change acts | scan first, then A/B on the boards it changes |
 
 ## 4. Bulk caps against the physics reasons
@@ -71,10 +73,10 @@ and the human board, 130 boards with a converter cell (123 complete when written
 
 | reason | observable | bulk vs control | control vs human |
 |---|---|---|---|
-| 1 AC loop loss ([hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md)) | loss.loop_ac, closed cells, ratio | **x0.76 [0.66, 0.86]** (101 boards) | x2.28 [1.82, 2.88] |
-| 2 PDN damping ([decoupling-pdn](../../topics/rules/decoupling-pdn.md) PDN-02) | worst \|Z\|/Z_t; highest peak Q | -0.07 [-0.23, +0.03]; -0.04 [-0.49, +0.41] | +0.21; -0.37 (n.s.) |
-| 3 regulator stability (priors.L_STABILITY_NH, 10 nH) | regulator-output and bypass decap u | **-0.21 [-0.35, -0.07]** (40 boards) | +0.05 (n.s.) |
-| 4 power entry, hot-plug ([motor-drivers](../../topics/rules/power/motor-drivers.md) MOT-06, [cross-domain](../../ideas/physics-first/cross-domain.md) XD49) | highest peak Q on connector-fed rails | -0.18 [-0.60, +0.24] | +0.32 (n.s.) |
+| 1 AC loop loss ([hot-loop-evaluation](../../topics/physics/hot-loop-evaluation.md)) | loss.loop_ac, closed cells, ratio | **x0.80 [0.69, 0.93]** (104 boards) | x2.18 [1.76, 2.71] |
+| 2 PDN damping ([decoupling-pdn](../../topics/rules/decoupling-pdn.md) PDN-02) | worst \|Z\|/Z_t; highest peak Q | -0.07 [-0.23, +0.03]; -0.05 [-0.50, +0.37] | +0.19; -0.60 (n.s.) |
+| 3 regulator stability (priors.L_STABILITY_NH, 10 nH) | regulator-output and bypass decap u | **-0.20 [-0.35, -0.08]** (41 boards) | +0.05 (n.s.) |
+| 4 power entry, hot-plug ([motor-drivers](../../topics/rules/power/motor-drivers.md) MOT-06, [cross-domain](../../ideas/physics-first/cross-domain.md) XD49) | highest peak Q on connector-fed rails | -0.19 [-0.61, +0.19] | -0.05 (n.s.) |
 | 5 human practice ([measured-priors](../../topics/data/measured-priors.md)) | per-cap hop sum to the converter | 8.1 vs 16.4 mm | 16.4 vs 15.7 mm |
 
 The routed module sum (physics_total) contains none of reasons 1, 2 or 4, which is why the sprint report read "no
