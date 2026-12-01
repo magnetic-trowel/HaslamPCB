@@ -97,7 +97,9 @@ def main(argv=None):
             return dict(error=f"{type(e).__name__}: {e}"[:200])
 
     src = tmp / "human.kicad_pcb"
-    shutil.copy2(CORPUS / "boards" / a.board / "board.kicad_pcb", src)
+    # KiCad's own reader and writer bring the corpus board to the current file format (haslam's board writer edits
+    # only KiCad 10 files); geometry and nets are unchanged
+    pcbnew_io.resave(str(CORPUS / "boards" / a.board / "board.kicad_pcb"), str(src))
     b = load(src)
     br = build(b, facts=False)
     cells = [s for s in br.get("structures") or [] if s.get("kind") == "commutation_cell"]

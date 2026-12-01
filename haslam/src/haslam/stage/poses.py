@@ -79,6 +79,7 @@ class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
     def __init__(self, board, cell, info, members, clearance):
+        from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
         from haslam.route.critical_recheck import pad_poly
@@ -93,7 +94,7 @@ class Scene:
             if c is not None:
                 courts.append(c)
         for k in board.keepouts:
-            if k.footprints and k.outline is not None and (not k.layers or self.layer in k.layers
+            if (k.footprints or k.pads) and k.outline is not None and (not k.layers or self.layer in k.layers
                                                            or any("*" in x for x in k.layers)):
                 courts.append(k.outline)
         self.courts = unary_union(courts) if courts else None
@@ -101,26 +102,55 @@ class Scene:
         edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
         self.inside = unary_union(board.outline).buffer(-max(edge, 0.3)) if board.outline else None
         self.inside_p = prep(self.inside) if self.inside is not None else None
-        foes = []
+        # copper a moved pad must keep clear of unless it is the pad's own net: every non-moving part's pads on the
+        # layer, tracks on the layer, all vias, through holes; the stage nets' tracks and ground vias that the cut
+        # will delete (inside the human stage region, as haslam.stage.copper cuts it) are not counted
+        from shapely.strtree import STRtree
+        from haslam.stage.copper import region_of
         nets = set(info["nets"])
+        cut_region = region_of(board, info, 1.5)
+        r = board.rules
+        self.hclr = max(clearance, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0)
+        items, item_net = [], []
         for fp in board.footprints:
             if fp.uuid in self.members:
                 continue
             for p in fp.pads:
-                if p.net in nets and fp.uuid in {f.uuid for f in info["fps"]}:
-                    continue
-                if self.layer in (p.layers or []) or any("*" in x for x in p.layers or []):
-                    if p.net not in nets:
-                        foes.append(pad_poly(fp, p, self.layer))
-        from shapely.geometry import LineString, Point
+                on = self.layer in (p.layers or []) or any("*" in x for x in p.layers or [])
+                if on:
+                    items.append(pad_poly(fp, p, self.layer).buffer(clearance))
+                    item_net.append(p.net or "")
+                if p.drill:
+                    items.append(Point(p.x, p.y).buffer(p.drill / 2 + self.hclr))
+                    item_net.append(None)          # a hole: no pad may touch it, whatever its net
         for t in board.tracks:
-            if t.layer == self.layer and t.net not in nets:
-                foes.append(LineString([t.start, t.end]).buffer(t.width / 2))
+            if t.layer != self.layer:
+                continue
+            g = LineString([t.start, t.end]).buffer(t.width / 2)
+            if t.net in nets and cut_region.contains(g):
+                continue
+            items.append(g.buffer(clearance))
+            item_net.append(t.net)
         for v in board.vias:
-            if v.net not in nets:
-                foes.append(Point(v.x, v.y).buffer(v.size / 2))
-        self.foes = unary_union(foes).buffer(clearance) if foes else None
-        self.foes_p = prep(self.foes) if self.foes is not None else None
+            if v.net == info["gnd"] and cut_region.contains(Point(v.x, v.y)):
+                continue
+            items.append(Point(v.x, v.y).buffer(v.size / 2 + clearance))
+            item_net.append(v.net)
+            items.append(Point(v.x, v.y).buffer(v.drill / 2 + self.hclr))
+            item_net.append(None)
+        for n, by_layer in (board.copper or {}).items():
+            for g in (by_layer or {}).get(self.layer) or []:
+                items.append(g.buffer(clearance))
+                item_net.append(n)
+        for z in board.zones:
+            # kept zones of other nets: a moved pad must not land in another net's pour area
+            if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
+                items.append(z.outline)
+                item_net.append(z.net)
+        self.items, self.item_net = items, item_net
+        self.tree = STRtree(items) if items else None
+        edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
+        self.pad_inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
         # fixed targets per net: pads of stage nets on parts that do not move (the anchor, others in the stage)
         self.loop_pads = {(fp.uuid, p.number) for fp, p in info["terms"]}
         self.targets = {}
@@ -150,9 +180,15 @@ class Scene:
         for _u, pc in placed:
             if pc.intersects(c) and pc.intersection(c).area > 1e-4:
                 return False
-        if self.foes_p is not None:
-            for p in fp.pads:
-                if p.net and self.foes_p.intersects(_pad_geom(fp, p, x, y, rot, self.layer)):
+        for p in fp.pads:
+            g = _pad_geom(fp, p, x, y, rot, self.layer)
+            if self.pad_inside is not None and not self.pad_inside.contains(g):
+                return False
+            if self.tree is None:
+                continue
+            for k in self.tree.query(g, predicate="intersects"):
+                n = self.item_net[int(k)]
+                if n is None or n != (p.net or "") or not p.net:
                     return False
         return True
 

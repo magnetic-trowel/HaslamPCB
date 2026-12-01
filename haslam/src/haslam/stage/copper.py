@@ -119,6 +119,13 @@ def cut_plan(board, info, R):
             continue
         if z.outline.intersection(R).area / z.outline.area > 0.5:
             rm_z.append(z.uuid)
+    # stage-net board-level copper shapes on the layer conduct and stay: they are that net's copper (seeds). Stage-net
+    # zones that stay (mostly outside the region, e.g. a board-wide ground pour) are not: they fill around the stage
+    # pours, and same-net pours merge
+    for n in nets:
+        for g in ((board.copper or {}).get(n) or {}).get(L) or []:
+            if g.intersects(R):
+                kept[n].append(g.intersection(R))
     return rm_t, rm_v, rm_z, kept
 
 
@@ -145,6 +152,22 @@ def _foes(board, info, R):
     for v in board.vias:
         if v.net not in nets and R.intersects(Point(v.x, v.y).buffer(v.size / 2)):
             g.append(Point(v.x, v.y).buffer(v.size / 2))
+    # rule areas on the layer that keep out tracks or pours: no stage copper there
+    for k in board.keepouts:
+        if (k.tracks or k.copperpour) and k.outline is not None and \
+                (not k.layers or L in k.layers or any("*" in x for x in k.layers)) and k.outline.intersects(R):
+            g.append(k.outline)
+    # other nets' zones on the layer (their fill must keep reaching its pads: a stage pour never takes their space)
+    # and board-level copper shapes of other nets (solid copper)
+    for z in board.zones:
+        if z.net not in nets and not getattr(z, "keepout", False) and z.outline is not None and \
+                L in (z.layers or []) and z.outline.intersects(R):
+            g.append(z.outline)
+    for n, by_layer in (board.copper or {}).items():
+        if n not in nets:
+            for gg in (by_layer or {}).get(L) or []:
+                if gg.intersects(R):
+                    g.append(gg)
     return unary_union(g) if g else None
 
 
@@ -265,7 +288,7 @@ def _components(mask):
 
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
-              widths=None):
+              widths=None, via_check=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -333,10 +356,16 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     room = fill_ok & ~_dilate(~fill_ok, via_r / h)
                     near = _dilate(comp, (via_r + 0.3) / h) & room
                     ys, xs = np.nonzero(near)
+                    q = None
                     if len(xs):
                         cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
-                        q = int(np.argmin((ys - cy) ** 2 + (xs - cx) ** 2))
-                        vx, vy = x0 + (xs[q] + 0.5) * h, y0 + (ys[q] + 0.5) * h
+                        for qq in np.argsort((ys - cy) ** 2 + (xs - cx) ** 2):
+                            vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
+                            if (via_check is None or via_check.get(n) is None or via_check[n].ok(vx, vy)) and \
+                                    all(math.dist((vx, vy), (fx, fy)) >= 2 * via_r for _n, fx, fy in notes["forced_vias"]):
+                                q = int(qq)
+                                break
+                    if q is not None:
                         notes["forced_vias"].append((n, vx, vy))
                         disk = np.zeros((ny, nx), bool)
                         disk[ys[q], xs[q]] = True
@@ -390,8 +419,68 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     return out, notes
 
 
-def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance):
-    """Up to n_vias via centres in the ground pour, nearest first to the loop's ground terminals."""
+class ViaCheck:
+    """Where a through via of `net` may go: its pad keeps `clearance` from every other net's copper on every copper
+    layer (tracks, pads, vias), its hole keeps the board's hole clearance from every hole and from other nets' pads,
+    and it stays inside the outline less the edge clearance. Items in `removed` (uuids the cut deletes) do not count."""
+
+    def __init__(self, board, net, size, drill, clearance, removed=()):
+        from shapely.geometry import LineString, Point
+        from shapely.ops import unary_union
+        from shapely.prepared import prep
+        from haslam.route.critical_recheck import pad_poly
+        removed = set(removed)
+        r = board.rules
+        self.size, self.drill = size, drill
+        self.clr = clearance
+        self.hclr = max(clearance, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0,
+                        float(getattr(r, "hole_to_hole", 0.0) or 0.0) if r else 0.0)
+        cu, holes = [], []
+        for t in board.tracks:
+            if t.net != net and t.uuid not in removed:
+                cu.append(LineString([t.start, t.end]).buffer(t.width / 2))
+        for v in board.vias:
+            if v.uuid in removed:
+                continue
+            holes.append(Point(v.x, v.y).buffer(v.drill / 2))
+            if v.net != net:
+                cu.append(Point(v.x, v.y).buffer(v.size / 2))
+        for fp in board.footprints:
+            for p in fp.pads:
+                if p.drill:
+                    holes.append(Point(p.x, p.y).buffer(p.drill / 2))
+                if p.net == net:
+                    continue
+                for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
+                    if L in (p.layers or []) or any("*" in x for x in p.layers or []):
+                        cu.append(pad_poly(fp, p, L))
+        for n, by_layer in (board.copper or {}).items():
+            if n != net:
+                for gs in (by_layer or {}).values():
+                    cu += list(gs)
+        for k in board.keepouts:                     # rule areas that keep out vias
+            if k.vias and k.outline is not None:
+                cu.append(k.outline)
+        self.cu = prep(unary_union(cu)) if cu else None
+        self.holes = prep(unary_union(holes)) if holes else None
+        edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
+        self.inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
+
+    def ok(self, x, y):
+        from shapely.geometry import Point
+        p = Point(x, y)
+        if self.inside is not None and not self.inside.contains(p.buffer(self.size / 2)):
+            return False
+        if self.cu is not None and self.cu.intersects(p.buffer(self.size / 2 + self.clr)):
+            return False
+        if self.holes is not None and self.holes.intersects(p.buffer(self.drill / 2 + self.hclr)):
+            return False
+        return True
+
+
+def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=()):
+    """Up to n_vias via centres in the ground pour, nearest first to the loop's ground terminals, each passing
+    `check` (ViaCheck) and spaced from `taken` ones."""
     from shapely.geometry import Point
     if gnd_geom is None or gnd_geom.is_empty or n_vias <= 0:
         return []
@@ -414,7 +503,9 @@ def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance):
     cand.sort()
     chosen = []
     for _d, x, y in cand:
-        if all(math.dist((x, y), c) >= pitch for c in chosen):
+        if check is not None and not check.ok(x, y):
+            continue
+        if all(math.dist((x, y), c) >= pitch for c in list(chosen) + list(taken)):
             chosen.append((x, y))
             if len(chosen) >= n_vias:
                 break
@@ -460,8 +551,9 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
     size, drill, clr = _via_spec(b, info["gnd"])
     L = info["layer"]
     planes = {z.net for z in b.zones if z.net and any(l != L for l in (z.layers or []))}
+    checks = {n: ViaCheck(b, n, size, drill, clr, removed=rm_t + rm_v) for n in planes if n in info["nets"]}
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
-                             via_r=size / 2 + clr)
+                             via_r=size / 2 + clr, via_check=checks)
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
     zones = []
     order = [info["gnd"], info["vin"], info["vout"], info["sw"]]
@@ -475,8 +567,9 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
             zones.append((n, L, rings, f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
             prio += 1
     forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
-    gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr)
-    gv = [(x, y) for x, y in gv if all(math.dist((x, y), (fx, fy)) >= size + clr for _n, fx, fy in forced)]
+    gchk = checks.get(info["gnd"]) or ViaCheck(b, info["gnd"], size, drill, clr, removed=rm_t + rm_v)
+    gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
+                     taken=[(fx, fy) for _n, fx, fy in forced])
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tmp = Path(str(dst) + ".cut.kicad_pcb")
