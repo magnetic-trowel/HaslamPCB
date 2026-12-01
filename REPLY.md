@@ -2,8 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Reply: width beyond the net class (item 2)
 
-Status: 2026-12-01. Verdicts for (a), (b), (c); (d) at 16 of 128 boards, all 128 queued. This file is updated in
-place when (d) finishes. Full write-up: `tools/haslamres/experiments/width-beyond-class/VERDICT.md` on this branch.
+Status: 2026-12-01, all verdicts in ((a), (b), (c), (d)). Full write-up: `tools/haslamres/experiments/width-beyond-class/VERDICT.md` on this branch.
 Results and per-run data: `$HASLAM_RESULTS/experiments/width-beyond-class*/`.
 
 ## Branches
@@ -36,7 +35,8 @@ Results and per-run data: `$HASLAM_RESULTS/experiments/width-beyond-class*/`.
 | (a) current-sized widths (`width_current_margin=3`) | deficit +0.004 [-0.007, +0.015] (quality) | none | no effect: dead end on the corpus (DC-plan currents for 499 of 1,682 power nets, all class priors) |
 | (a') role floor 1.5x / 2x class (`rf15`, `rf2`) | deficit -0.027 to -0.040 | starved_thermal 0 -> 12 / 20, 1-2 frontier boards lose clean | worse as run |
 | (a') `rf15z`: floor, not on a net's poured layers | deficit -0.026 [-0.038, -0.014] frontier, -0.021 [-0.033, -0.010] quality | cp1 +0/-0 and +1/-1, cpk 0.787 -> 0.827 (quality), completion level; starved_thermal +3 on frontier (no clean board lost) | undecided, leaning better |
-| (d) widen_class -> zones_neck, chained (`wc_zn`) | control outputs: share_x -0.168 [-0.237, -0.103]; on rf15z: -0.129 | none so far (tombstone +1) | **pending** (16/128 boards) |
+| (d) rf15z routing + zones_neck | share_x -0.130 [-0.155, -0.107] on rf15z outputs (128 boards); 0.446 (control-w48) -> 0.288 | none; tombstone 0 | **better** post-pass; rf15z itself undecided |
+| (d) widen_class -> zones_neck, chained (`wc_zn`) | share_x -0.142 (control outputs) / -0.139 (rf15z) | tombstone +22 / +32 | worse: ~0.01 more than zones_neck alone, tombstoning back |
 
 obd-solar handoff (routed seed 1, width_check too-narrow mm, VBAT / VBUS / BB_SW2): control 64 / 19 / 26;
 zones_neck 41 / 10 / 26; widen_class 56 / 13 / 17; zones_pads 41 / 9 / 26 but 14 tombstone warnings. CHG_OUT (40 mm)
@@ -59,13 +59,15 @@ is reached by none. DRC unchanged, 0 unconnected, parity 0 in every variant.
 
 1. power_copper no-outline zone guard (4dc64a6): an independent bug fix.
 2. `postpass_job.py`, `postpass_report.py`: stored-run post-pass A/Bs scored by the run's own scorer, chained passes.
-3. `zones_neck` (or `wc_zn` if (d) holds) as the power post-pass for route methods that may add zones.
+3. `zones_neck` alone (not chained with widen_class) as the power post-pass for route methods that may add zones.
 4. `width_role_floor` / `width_current_margin`: keep, off by default. cm3 goes into a dead-end entry; rf15z waits for
    the any-layer pour fix.
 5. Not: `zones_pads` (tombstoning).
 
 ## Open items
 
-- (d): 112 of 128 jobs queued (memory request lowered from 8 GB to 1.5 GB after they sat ~30 h; peaks are ~0.6 GB).
+- Wiring zones_neck into a route method (bridge finish or a haslamres method recipe) and a sprint of it as a method,
+  so the post-pass result is confirmed end to end (the stored-output A/B removes routing noise but not the method's
+  own budget split).
 - rf15z with the any-layer pour skip (one sprint arm, ~49 CPU-h on both suites).
 - Dead-end write-up for current-sized classes on corpus boards, with the code pointer (width/beyond-class-w48 71daa02).

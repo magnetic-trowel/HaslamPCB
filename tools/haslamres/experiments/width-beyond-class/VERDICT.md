@@ -1,9 +1,8 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# width-beyond-class: verdict (parts 1-3; part 4 pending)
+# width-beyond-class: verdict
 
-Status: 2026-12-01. Parts 1-3 concluded; part 4 ((d) combinations, 128 jobs `exp-width-beyond-class-d`) still queued
-behind other sessions' priority-10 work (3/128 done in ~26 h), appended below when it finishes. Plan and amendments:
+Status: 2026-12-01, all four parts concluded. Plan and amendments:
 PLAN.md. Code: branches `width/beyond-class-2611` (integrate/2611 + all of this line), `width/beyond-class-w48`
 (baseline/2026-w48 + the planned-width settings, what the sprint arms ran), `width/beyond-class` (the first base,
 superseded by -2611). Width metric: haslam.route.width_human (width-metric-human), subset `power`, option set d.
@@ -81,7 +80,25 @@ rely on the power-width study's neck fixes, which target the share_neck rise thi
 5. Not to merge: `to_class` stays a flag (widen_class is only 0.002 better than widen on the corpus; its value is the
    switch node on obd-solar).
 
-## Part 4 (pending)
+## Part 4: (d) combinations (128 sprint boards, seeds 0-1; REPORT-pp-d-control.md, REPORT-pp-d-rf15z.md)
 
-(d): widen_class, zones_neck and widen_class -> zones_neck on rf15z's outputs, and widen_class -> zones_neck on the
-control's, 128 sprint boards. Appended here when exp-width-beyond-class-d finishes.
+Each arm paired with its own untouched output. `wc_zn` = widen_class, then zones_neck on its output.
+
+| outputs of | arm | Δ deficit [95 %] | Δ share_x [95 %] | Δ share_neck | cp1 / cpk / completion / DRC | tombstone (arm - control) | verdict |
+|---|---|---|---|---|---|---|---|
+| control-w48 | wc_zn | -0.012 [-0.018, -0.008] | -0.142 [-0.170, -0.117] | -0.033 | all equal | **+22** | worse (tombstoning) |
+| rf15z | widen_class | -0.013 [-0.018, -0.008] | -0.027 [-0.039, -0.017] | -0.016 | all equal | 0 | better, small |
+| rf15z | zones_neck | 0 (tracks only) | -0.130 [-0.155, -0.107] | -0.035 | all equal | 0 | **better** |
+| rf15z | wc_zn | -0.012 [-0.017, -0.008] | -0.139 [-0.165, -0.115] | -0.042 | all equal | **+32** | worse (tombstoning) |
+
+1. Chaining buys ~0.01 share_x over zones_neck alone and brings tombstone warnings back (22 / 32 over 256 runs):
+   copper widened first gives the zones an asymmetric start at small lands. zones_neck alone adds none.
+2. Best path found: rf15z routing + zones_neck. On these 128 boards: control-w48 untouched share_x 0.446, deficit 0.250,
+   cp1 0.562 -> rf15z untouched 0.418 / 0.227 / 0.562 (cpk 0.586) -> rf15z + zones_neck share_x 0.288, no further cost.
+   About 40 % of the share_x gap to the human floor (0.446 vs ~0.06) closed; rf15z is still undecided (part 3).
+3. No-outline guard applied after the fact on 6 runs per zone arm (5b06c39).
+
+## Updated: what to merge
+
+Items 1-2 and 4-5 above stand. Item 3: **zones_neck alone** (not chained with widen_class) as the power post-pass for
+route methods that may add zones; widen_class stays a separate, small, cost-free option.

@@ -52,3 +52,9 @@ Every planned-width arm raises share_neck: a wider class meets more pads it cann
 connection at the board minimum and start_necked keeps the net there (power-net-track-width.md W2). The neck fixes of
 the power-width study (start_necked off, pin-local neck) and the role floor are complementary.
 | quality | rf15z | 146 | -0.021 [-0.033, -0.010] | -0.018 | +0.048 [+0.025, +0.073] |
+
+## Part 4 (d), preliminary at 16/128 boards (2026-12-01)
+
+control outputs: wc_zn deficit -0.016 [-0.038, -0.002], share_x 0.407 -> 0.239 (-0.168 [-0.237, -0.103]), cp1/completion/DRC
+equal, tombstone +1. rf15z outputs: widen_class share_x -0.019, zones_neck -0.121, wc_zn -0.129 [-0.196, -0.073], no cost.
+Full (d) path on these boards: share_x 0.407 (control-w48) -> 0.361 (rf15z) -> 0.232 (rf15z + wc_zn).
