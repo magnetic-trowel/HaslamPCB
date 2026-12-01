@@ -38,17 +38,28 @@ Library hygiene for any evaluation on a corpus board: the board itself, every bo
 - **PST17** A judge that fits the loop: (a) space mapping: the cell quote and closed forms as the coarse model, the full evaluator as the fine one; a per-term affine correction refit after each fine call, trust-region steps accepted by actual/predicted improvement; (b) a learned screen: every judge call is logged as rasterised per-layer copper + part masks → per-term outputs (129 already, thousands after S1); a U-Net/CNN (CNN-Cap: <1.3 % total C, ~4000x faster) ranks and screens candidates, ensemble disagreement chooses the next judge calls; never used to choose the delivered stage; (c) memory: the cell-window memory work (branch `physics/cell-window-memory`) brings the 12 dropped boards back without coarsening.
 - **PST18** Operating facts: per cell V_in, I, f_sw, edge times, C_oss/Q_oss, V_abs, inductor shield class from datasheets (haslamsynth pipeline) with CVaR over intervals, so overshoot, CM drive and pickup are judged in absolute terms (today: priors put even human layouts at 16x the overshoot line and 518x the pickup bound on the XL4015 board).
 
-## 4. Milestones and gates (each pre-registered before it runs)
+## 4. Tracks, milestones and gates (each pre-registered before it runs)
 
-| Milestone | Builds | Gate |
+Goal: better than the typical human layout, not only equal. All approaches are pursued together as tracks that share
+one judge, one legality contract and one scoreboard, so each track's contribution is measured against the same human
+yardstick and against the others:
+
+| Track | Approach | First deliverable |
 |---|---|---|
-| M1 Library | PST11 extraction from corpus layouts (leave-project-out), datasheet examples and vendor EVMs for the controllers with the most corpus boards; PST13 (1)–(4), (6); PST14 (b) rules as knobs; emission tolerance | library entries judged and ranked; on S1 boards whose controller has a library entry, the mapped best entry (human stage removed, other parts and copper of the board kept) is DRC-clean on ≥ 90 % of cells |
-| M2 Parity | M1 plus the search around the library stage (PST10 dominance over it) | delivered stage ≤ 1.0x human watts at the median, no limit worse beyond tolerance, on those S1 boards (leave-project-out) |
-| M3 Beyond parity | PST15 search, PST16 adjoint refinement, PST17 (a)–(b) | median ≤ 0.8x human watts and the CM-drive term ≤ human on ≥ 80 % of cells; judge calls per stage ≤ 300 |
-| M4 End to end | PST4 macro, PST9 ports, held copper, PST5 rank, on place-and-route tasks | per-cell watts ≤ human median and routing guards of the sprint suites (opens, cp1) not worse than control-w48 |
-| M5 Measured | P5 of the design doc: synthesized vs human vs vendor EVM boards built and measured (efficiency, overshoot, LISN conducted EMI, near-field scan) | predicted ranking matches measurement on efficiency and overshoot; emission tolerance and k_dev recalibrated |
+| T1 Library | PST11: per-chip templates from corpus layouts, datasheet examples, vendor EVMs | ranked library for the controllers with the most corpus boards |
+| T2 Primitives + search | PST12 cells, PST15 constrained multi-objective BO and a quality-diversity archive, starting from physics families with no template | Pareto front (watts, CM drive) per stage |
+| T3 Copper refinement | PST16 adjoint sensitivity maps, local pour edits | before/after on every T1/T2 stage |
+| T4 Emission | PST14 CM-drive term and vendor rules as knobs | emission-eligible stages where today there are none (ADP2384) |
+| T5 Judge | PST17 space mapping, learned screen on logged judge calls, window memory | judge calls per stage, boards covered |
+| T6 Legality | PST13 contract: KiCad-fill connectivity, satellite nets, min-displacement legalization | DRC-clean candidate rate |
+| T7 Facts | PST18 operating facts from datasheets | absolute limits instead of priors |
 
-M1 and M2 together decide whether library-based synthesis reaches human parity on designs it has never seen; the board's own layout enters only as the yardstick.
+| Milestone | Gate |
+|---|---|
+| M1 Legal and parity | on S1 boards with a converter in scope: DRC-clean delivered stage on ≥ 90 % of cells; median ≤ 1.0x human watts, no limit worse beyond tolerance (board's own layout used only as the yardstick) |
+| M2 Beyond the typical human | median ≤ 0.8x human watts and CM drive ≤ human on ≥ 80 % of cells; per-track ablation shows what each track adds |
+| M3 End to end | PST4 macro, PST9 ports, held copper, PST5 rank on place-and-route tasks: per-cell watts ≤ human median and routing guards not worse than control-w48 |
+| M4 Measured | synthesized vs human vs vendor EVM boards built and measured (efficiency, overshoot, LISN conducted EMI, near-field scan); predicted ranking matches; emission tolerance and k_dev recalibrated |
 
 ## 5. Evidence pending
 
