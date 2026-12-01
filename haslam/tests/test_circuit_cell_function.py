@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Converter output pins by function, not only by name (obd-solar FRICTION #45: PVOUT; corpus: converters whose pins
 carry only pad numbers got no cell)."""
-from circuit_fixtures import C, IC, L, R
+from circuit_fixtures import C, D, IC, L, Q, R
 
 from haslam.circuit.netlist import Netlist
 from haslam.circuit.roles import infer_roles
@@ -123,3 +123,78 @@ def test_unnamed_pin_sem_by_topology():
     loads = [p for q in nl.parts.values() if q.ref.startswith('U') and q.ref != 'U1' for p in q.active_pins()
              if p.net == ren['+3V3']]
     assert loads and all(r.sem(p) == 'supply' for p in loads)      # an MCU's pins on the decoupled +3V3: supply
+
+
+def test_fixed_output_buck_boost_pads_only_takes_the_fed_rail_as_output():
+    """A fixed-output 4-switch buck-boost (TPS63031: FB tied to VOUT, no divider) with pad numbers only: the output is
+    the decoupled rail that feeds the board (most caps and loads), the input the other (VINA's RC node is not it)."""
+    u = IC('U1', 'TPS63031', 'Package_SON:Texas_DSK0010A', [
+        ('1', '', '+3V3', ''), ('2', '', 'SWB', ''), ('3', '', 'GND', ''), ('4', '', 'SWA', ''), ('5', '', 'VBAT', ''),
+        ('6', '', 'VINA', ''), ('7', '', 'VINA', ''), ('8', '', 'VINA', ''), ('9', '', 'GND', ''), ('10', '', '+3V3', '')])
+    parts = [u, L('L1', '1.5uH', 'SWA', 'SWB'), C('C1', '10uF', 'VBAT', 'GND'), C('C2', '10uF', 'VBAT', 'GND'),
+             C('C3', '22uF', '+3V3', 'GND'), C('C4', '22uF', '+3V3', 'GND'), C('C5', '100nF', '+3V3', 'GND'),
+             C('C6', '100nF', 'VINA', 'GND'), R('R1', '100', 'VBAT', 'VINA'),
+             IC('U2', 'ESP32-C3', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', '+3V3', ''), ('2', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert cells.get('cell:boost:U1', {}).get('rail') == '+3V3', cells
+    assert cells.get('cell:buck:U1', {}).get('rail') == 'VBAT', cells
+
+
+def _sy8089(fed=True):
+    """SY8089-style SOT23-5 buck, pad numbers only: 1 EN and 4 IN on the input net with ONE cap, 3 LX, 5 FB on a divider.
+    The input is fed through a power-path FET and a Schottky (olimex esp32-devkit-lipo); a soft-start-like pin net
+    holding only the controller and one cap stands beside it."""
+    u = IC('U1', 'SY8089AAAC', 'Package_TO_SOT_SMD:SOT-23-5', [
+        ('1', '', 'NIN', ''), ('2', '', 'GND', ''), ('3', '', 'NLX', ''), ('4', '', 'NIN', ''), ('5', '', 'NFB', '')])
+    parts = [u, L('L1', '2.2uH', 'NLX', '+3V3'), C('C1', '22uF', 'NIN', 'GND'), C('C2', '22uF', '+3V3', 'GND'),
+             R('R1', '470k', '+3V3', 'NFB'), R('R2', '100k', 'NFB', 'GND'),
+             IC('U2', 'ESP32', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', '+3V3', ''), ('2', '', 'GND', '')])]
+    if fed:
+        parts += [Q('Q1', 'WPM2015', 'NG', 'NIN', 'VBAT'), D('D1', '1N5819', 'NIN', 'VUSB'),
+                  C('C3', '10uF', 'VBAT', 'GND'), C('C4', '10uF', 'VUSB', 'GND')]
+    return parts
+
+
+def test_input_with_one_cap_counts_when_a_power_part_feeds_it():
+    """One input cap is enough when a FET or diode also sits on the net; without them (the net holds only the
+    controller and one cap, like a soft-start or internal-LDO pin) _vin_pins does not take it as an input."""
+    cells, _ = _cells(_sy8089(fed=True))
+    assert cells.get('cell:buck:U1', {}).get('caps') == ['C1'], cells
+    # without the FET/diode, _vin_pins still finds no input; the buck finder of #184 then takes the controller's
+    # non-inductor pin by the part-number table, so a cell exists either way
+    from haslam.circuit import structures as S
+    nl = Netlist.from_board(board(_sy8089(fed=False))); r = infer_roles(nl)
+    u = [k for k, p in nl.parts.items() if p.refdes == 'U1'][0]
+    assert S._vin_pins(S._B(nl, r), u, set(r.switch_nodes)) == []
+
+
+def test_synchronous_boost_output_with_one_cap_is_not_its_input():
+    """MCP1640-style boost, pad numbers only (git4dcc rtb-d13): VIN/EN on the inductor's far end, VOUT on a net with one
+    cap that feeds loads and a feedback divider. VOUT is not taken as the input: the cell stays a boost."""
+    u = IC('U1', 'MCP1640', 'Package_TO_SOT_SMD:SOT-23-6', [
+        ('1', '', 'NSW', ''), ('2', '', 'GND', ''), ('3', '', 'VLDO', ''), ('4', '', 'NFB', ''), ('5', '', 'NOUT', ''),
+        ('6', '', 'VLDO', '')])
+    parts = [u, L('L1', '4.7uH', 'NSW', 'VLDO'), C('C1', '10uF', 'VLDO', 'GND'), C('C2', '1uF', 'VLDO', 'GND'),
+             C('C3', '10uF', 'NOUT', 'GND'), R('R1', '976k', 'NOUT', 'NFB'), R('R2', '562k', 'NFB', 'GND'),
+             IC('U2', 'MCU', 'Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm', [('1', '', 'NOUT', ''), ('2', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert 'cell:buck:U1' not in cells, cells
+
+
+def test_fixed_output_buck_boost_input_that_feeds_another_converter_stays_input():
+    """TPS63070 with pad numbers only (pqws-atmo): its input V_In from the connector also feeds two other regulators, so
+    it has more 'consumers' than the fixed 5V output (no divider) that feeds one sensor. Another converter's input is not
+    a load, so V_In is not taken as the output."""
+    u = IC('U4', 'TPS63070', 'Package_DFN_QFN:Texas_RNM0015A', [
+        ('1', '', 'V_In', ''), ('12', '', 'V_In', ''), ('7', '', '5V', ''), ('11', '', 'Net-(L2-Pad1)', ''), ('9', '', 'Net-(L2-Pad2)', ''),
+        ('10', '', 'GND', ''), ('3', '', 'NVAUX', '')])
+    J = IC('J1', 'Conn_01x02', 'Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', [('1', '', 'V_In', ''), ('2', '', 'GND', '')])
+    parts = [u, J, L('L2', '1.5uH', 'Net-(L2-Pad1)', 'Net-(L2-Pad2)'), C('C13', '10uF', 'V_In', 'GND'), C('C10', '10uF', 'V_In', 'GND'),
+             C('C15', '22uF', '5V', 'GND'), C('C16', '22uF', '5V', 'GND'), C('C14', '100nF', 'NVAUX', 'GND'),
+             IC('U3', 'TPS63031', 'Package_SON:Texas_DSK0010A', [('5', '', 'V_In', ''), ('3', '', 'GND', '')]),
+             IC('U6', 'AP2112K-1.8', 'Package_TO_SOT_SMD:SOT-23-5', [('1', '', 'V_In', ''), ('2', '', 'GND', '')]),
+             IC('U5', 'SCD41', 'Sensor:Sensirion_SCD4x-1EP_10.1x10.1mm_P1.25mm_EP4.8x4.8mm',
+                [('7', '', '5V', ''), ('6', '', 'GND', '')])]
+    cells, _ = _cells(parts)
+    assert cells.get('cell:buck:U4', {}).get('rail') == 'V_In', cells
+    assert cells.get('cell:boost:U4', {}).get('rail') == '5V', cells

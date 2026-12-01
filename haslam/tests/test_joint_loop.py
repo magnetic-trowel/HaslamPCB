@@ -408,3 +408,30 @@ def test_copper_totals_lines_and_arcs():
            vias=[1, 2])
     length, vias = copper_totals(b)
     assert vias == 2 and length == pytest.approx(5 + math.pi + 1.5 * math.pi + 0.5 * math.pi, rel=1e-6)
+
+
+class _AllLocked(FakeStages):
+    """Every part locked: each window is re-route-only, and a re-route changes nothing."""
+
+    def geometry(self, lay):
+        parts, bounds, centers, refs = super().geometry(lay)
+        parts = {u: PartGeom(uuid=g.uuid, ref=g.ref, bbox=g.bbox, locked=True) for u, g in parts.items()}
+        return parts, bounds, centers, refs
+
+    def repair(self, lay, window, history, it, seed, time_s, bump_refs=(), attempt=0, legal_refs=(), drc=None):
+        self.calls.append(("repair", it, seed, tuple(window.refs), attempt))
+        return copy.deepcopy(lay), dict(seconds=1.0)
+
+
+def _repairs_per_window(exhaust):
+    st = _AllLocked(broken=("R2",))
+    _run(st, exhaust_repeats=exhaust, max_attempts=6, recycle=False)
+    return [c for c in st.calls if c[0] == "repair"]
+
+
+def test_a_reroute_only_window_that_repeats_its_result_is_exhausted():
+    """olimex-esp32-c5-evb: a window with no movable part was re-routed 7 times with an identical result. With
+    exhaust_repeats (default) the second identical try ends that window for the cycle; off, it runs every attempt."""
+    on, off = _repairs_per_window(True), _repairs_per_window(False)
+    assert on and len(on) == 2
+    assert len(off) == 6

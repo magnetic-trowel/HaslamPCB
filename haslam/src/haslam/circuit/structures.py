@@ -441,8 +441,17 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
         # no named input: the controller's power_in pins on decoupled rails it does not itself feed
         # a decoupled net the controller does not itself feed, rail or not: a numbered input net (`Net-(F1-Pad2)`) of a
         # pad-number-only board is not a rail by name (name-audit gate 3). An input may carry an enable/UVLO divider.
+        # One cap is enough when another power part shares the net; a pin whose net is only the controller and one
+        # cap (soft-start, internal LDO, compensation) is not an input.
+        # one input cap is enough on a net a FET/diode/connector also sits on, unless the controller senses that net
+        # through a divider (its output) or has a pin on its inductor's far end (a boost: that far end is the input,
+        # and a decoupled net the controller drives, like a synchronous boost's VOUT, also feeds loads)
+        far = {o for sw, d in b.r.switch_nodes.items() if sw in part.nets for L in d.get('inductors', [])
+               for o in [b.nl.other_net(b.nl.parts[L], sw)] if o and o not in b.g}
+        one_cap_ok = not any(p.net in far for p in part.active_pins())
         pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude
-                and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply')
+                and (p.net in b.r.rails or len(b.r.caps_to.get(p.net, ())) >= 2 or b.r.sem(p) == 'supply'
+                     or (one_cap_ok and _feeds_load(b, p.net, ic) and _divider_tap(b, ic, p.net) is None))
                 and b.r.caps_to.get(p.net) and not FB_PIN.match(p.fn) and not EN_PIN.match(p.fn) and not _downstream_of(b, p.net, ic)]
         if any(b.r.sem(p) == 'supply' for p in pins):
             pins = [p for p in pins if b.r.sem(p) == 'supply']
@@ -539,6 +548,10 @@ def _downstream_of(b: _B, net, ic, depth=4) -> bool:
             return True
         nr = b.r.rails.get(net)
         src = (nr.attrs.get('source') if nr else None) or {}
+        if src.get('via') == 'diode' and any(b.k(p.ref) in ('connector', 'battery') for p in b.nl.pins(net)):
+            # a diode that can backfeed a net with its own power entry does not make it the converter's output
+            # (an SY8089's +5V input, fed from a header, with a 3V3 -> 5V diode: the input was refused)
+            return False
         net = src.get('upstream') if src.get('kind') == 'derived' else None
         if not net:
             return False
@@ -1030,6 +1043,19 @@ def _buck_boost(b: _B, L, swnets):
     swnets = _input_leg_first(b, ctrl, swnets)
     part = b.nl.parts[ctrl]
     outs = _out_pins(b, ctrl, set(swnets))
+    if not outs:
+        # no output pin stated or sensed (a fixed-output part: FB tied to VOUT, no divider; TPS63031 with unnamed pins):
+        # the output is the rail the converter feeds the board with: of the controller's decoupled nets, the one with
+        # the most capacitors and other parts' supply pins; the input is then _vin_pins' choice of the rest
+        # another converter's or charger's input on the net is not a load: an input bus that also feeds a second
+        # converter is not the output (TPS63070 on pqws-atmo: V_In feeds U3 too, 5V feeds the MQ-7 heater)
+        def fed(n):
+            return len(b.r.caps_to.get(n, ())) + sum(1 for q in b.nl.pins(n) if q.ref != ctrl and b.k(q.ref) in ('ic', 'module')
+                                                       and b.r.sem(q) == 'supply' and b.r.parts[q.ref].subtype not in REGULATOR_SUBS)
+        nets = sorted({p.net for p in part.active_pins() if p.net and p.net not in b.g and p.net not in swnets
+                       and b.r.caps_to.get(p.net)}, key=lambda n: (-fed(n), n))
+        if len(nets) >= 2 and fed(nets[0]) > fed(nets[1]):
+            outs = [p for p in part.active_pins() if p.net == nets[0]]
     vin = _vin_pins(b, ctrl, set(swnets) | {p.net for p in outs[:1]})
     if not vin and outs:
         return []
@@ -1386,6 +1412,20 @@ def _decap_groups(b: _B, cells) -> list:
             for t in c.get('loop_core') or []:
                 if t[0] == c['controller']:
                     in_cell[(c['controller'], c['cap_rail'])].update(t[1] if isinstance(t[1], list) else [t[1]])
+    # a converter's own pins on its cell's output (a buck's VOUT sense, a module's output pins) are its output, not a
+    # load of that rail: as a load the module took the decaps of the parts it feeds (MPM3610 on arduino-abx00027)
+    cell_out = set()
+    for c in cells:
+        ctrl = c.get('controller')
+        if ctrl:
+            for n in (c.get('vout'), c.get('rail') if c.get('class') == 'boost' else None):
+                if n:
+                    cell_out.add((ctrl, n))
+            if not c.get('vout') and b.r.parts[ctrl].subtype == 'regulator_module':
+                # a module cell records no output: its other decoupled nets (not its input rail, not ground) are
+                for q in b.nl.parts[ctrl].active_pins():
+                    if q.net and q.net != c.get('rail') and q.net not in b.g and b.r.caps_to.get(q.net):
+                        cell_out.add((ctrl, q.net))
     groups = {}
     for ref, part in b.nl.parts.items():
         if b.k(ref) not in LOAD_KINDS or part.dnp:
@@ -1393,6 +1433,8 @@ def _decap_groups(b: _B, cells) -> list:
         for p, func in _power_pins(b, ref):
             if p.number in in_cell.get((ref, p.net), ()) or (func in ('regulator_input', 'regulator_output') and (ref, p.net) in in_cell):
                 continue           # the converter's own loop pins on its cell's rail are the cell (input or output side)
+            if func == 'load' and (ref, p.net) in cell_out:
+                continue
             g = groups.setdefault((ref, p.net, func), {'ref': ref, 'rail': p.net, 'function': func, 'pins': []})
             if p.number not in g['pins']:
                 g['pins'].append(p.number)
