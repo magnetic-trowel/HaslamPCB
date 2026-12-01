@@ -82,6 +82,31 @@ def score(path, drc, wideband=False):
     return dict(cells=out, evaluator_notes=(ev.get("notes") or [])[:20])
 
 
+def _memory_cap(out, rec_base, cap_gb):
+    """Stop the job when this process's resident memory passes cap_gb (the user's limit for the shared host): a
+    'memory cap' error line is written so the board is counted as excluded, not lost."""
+    import threading
+
+    def rss_gb():
+        try:
+            for line in open("/proc/self/status"):
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1]) / 1048576
+        except OSError:
+            return 0.0
+        return 0.0
+
+    def watch():
+        while True:
+            g = rss_gb()
+            if g > cap_gb:
+                with open(out, "a") as fh:
+                    fh.write(json.dumps(dict(rec_base, error=f"memory cap: {g:.1f} GB resident > {cap_gb:g} GB")) + "\n")
+                os._exit(3)
+            time.sleep(5)
+    threading.Thread(target=watch, daemon=True).start()
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
@@ -92,6 +117,7 @@ def main(argv=None):
     ap.add_argument("--board-file", action="append", default=[], help="PATH:ARM, an extra board to score")
     ap.add_argument("--wideband", action="store_true", help="also the wideband evaluator (radiated, edge pickup)")
     ap.add_argument("--arm", default="", help="only this arm: human, or METHOD:ATTEMPT (one job per arm)")
+    ap.add_argument("--mem-cap-gb", type=float, default=0.0, help="stop (and record 'memory cap') past this RSS")
     a = ap.parse_args(argv)
     done = set()
     if os.path.exists(a.out):
@@ -108,6 +134,8 @@ def main(argv=None):
             if (arm, att) in done:
                 continue
             rec = dict(board=a.board, arm=arm, attempt=att, src=str(src), drc=drc)
+            if a.mem_cap_gb:
+                _memory_cap(a.out, rec, a.mem_cap_gb)
             t0 = time.time()
             try:
                 d = tmp / f"{arm}-{att}"
