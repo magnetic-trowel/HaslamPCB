@@ -115,9 +115,12 @@ def main(argv=None):
                 stored = r["cells"]
     if stored is not None and all(c["id"] in stored for c in cells):
         for c in cells:
-            hviews[c["id"]] = stored[c["id"]]
+            v = dict(stored[c["id"]])
+            if "board" in v and "board_terms" not in v:       # views stored before the key was renamed
+                v["board_terms"] = v.pop("board")
+            hviews[c["id"]] = v
             emit(dict(board=a.board, cell=c["id"], cand="human", drc=hd, from_scoreboard=a.human_from,
-                      **stored[c["id"]], s=round(time.time() - t0, 1)))
+                      **v, s=round(time.time() - t0, 1)))
     else:
         hev = evaluate(str(src), drc=str(hdrc), log=lambda *x: None)
         hwb = WB.evaluate(str(src), log=lambda *x: None) if a.wideband else None
