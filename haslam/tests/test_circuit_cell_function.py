@@ -157,11 +157,15 @@ def _sy8089(fed=True):
 
 def test_input_with_one_cap_counts_when_a_power_part_feeds_it():
     """One input cap is enough when a FET or diode also sits on the net; without them (the net holds only the
-    controller and one cap, like a soft-start or internal-LDO pin) it is not taken as an input."""
+    controller and one cap, like a soft-start or internal-LDO pin) _vin_pins does not take it as an input."""
     cells, _ = _cells(_sy8089(fed=True))
     assert cells.get('cell:buck:U1', {}).get('caps') == ['C1'], cells
-    cells, _ = _cells(_sy8089(fed=False))
-    assert 'cell:buck:U1' not in cells, cells
+    # without the FET/diode, _vin_pins still finds no input; the buck finder of #184 then takes the controller's
+    # non-inductor pin by the part-number table, so a cell exists either way
+    from haslam.circuit import structures as S
+    nl = Netlist.from_board(board(_sy8089(fed=False))); r = infer_roles(nl)
+    u = [k for k, p in nl.parts.items() if p.refdes == 'U1'][0]
+    assert S._vin_pins(S._B(nl, r), u, set(r.switch_nodes)) == []
 
 
 def test_synchronous_boost_output_with_one_cap_is_not_its_input():
