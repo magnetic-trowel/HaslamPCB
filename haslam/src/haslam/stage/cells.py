@@ -20,6 +20,7 @@ within `max_shift` (they keep their pose on the input board and the caller decid
 """
 from __future__ import annotations
 
+import itertools
 import math
 
 import numpy as np
@@ -155,6 +156,28 @@ def _operating_point(board, cell):
     return dict(I=I, f=f, V=V, D=D, V_out=vo, t_i=t_i, L_ind=L_ind, dI=dI)
 
 
+_PAD_DIMS = {}
+
+
+def _pad_w(p):
+    """(narrow, long) side (mm) of the pad's real copper (custom pads: their primitives, not the anchor size)."""
+    hit = _PAD_DIMS.get(id(p))
+    if hit is None or hit[0] is not p:
+        from haslam.place.legalize import pad_shape
+        x0, y0, x1, y1 = pad_shape(p).bounds
+        hit = _PAD_DIMS[id(p)] = (p, (min(x1 - x0, y1 - y0), max(x1 - x0, y1 - y0)))
+    return hit[1]
+
+
+def _conflict(h1, h2, clearance):
+    """True when copper strips h1 and h2 (each (a, b), points (x, y, width, ...)) of different nets would overlap or
+    break the board's clearance: centreline distance < (w1 + w2) / 2 + clearance (a crossing is distance 0)."""
+    from shapely.geometry import LineString
+    (a, b), (c, d) = h1, h2
+    w1, w2 = min(a[2], b[2]), min(c[2], d[2])
+    return LineString([a[:2], b[:2]]).distance(LineString([c[:2], d[:2]])) < 0.5 * (w1 + w2) + clearance
+
+
 def _plane_height(board, layer):
     """Height (mm) of `layer` above the nearest other copper layer (its reference plane): the stackup's dielectric."""
     st = board.stackup
@@ -170,7 +193,8 @@ def _pads_on(fp, net):
     return [p for p in fp.pads if p.net == net]
 
 
-def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None):
+def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None,
+          measure_only=False):
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
     members = _order(cell, movable(board, cell, info))
@@ -220,6 +244,12 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     loop_ac_factor = sum(p_ * fr for _n, p_, fr in harm)       # W per ohm of DC loop resistance
     ripple_factor = dI * dI / 12 * slab(f, t_cu)               # inductor ripple through the output path at f_sw
     loop_terms = [(u, [pins] if isinstance(pins, str) else list(pins)) for u, pins in cell.get("loop") or []]
+    from haslam.stage.copper import _via_spec
+    from haslam.materials import RHO_CU_OHM_MM, barrel_area_mm2
+    _vsize, _vdrill, cu_clear = _via_spec(board, gnd)          # cu_clear: the board's copper clearance rule
+    has_plane = bool(board.stackup and board.stackup.copper and len(board.stackup.copper) > 1)
+    via_r = _vsize / 2                                          # a ground via of the board's own rules
+    via_R = RHO_CU_OHM_MM * h_ref / barrel_area_mm2(_vdrill)   # its barrel from the stage layer to the plane
     notes["operating_point"] = op
 
     def pose_of(uuid):
@@ -229,13 +259,23 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     def _pads_at(member, xx, yy, q, uuid, pins=None, net=None):
         f_ = by[uuid]
         px, py, pr = (xx, yy, q) if member is not None and uuid == member.uuid else pose_of(uuid)
-        return [(transform.pad_xy(f_, p, px, py, pr, f_.side), min(p.size)) for p in f_.pads
+        return [(transform.pad_xy(f_, p, px, py, pr, f_.side), _pad_w(p)[0]) for p in f_.pads
                 if (pins is None or p.number in pins) and (net is None or p.net == net)]
 
     def loop_parts(member, xx, yy, q):
         """(L nH, R ohm) of the cell's hot loop with `member` at (xx, yy, q): each hop a strip at the narrower
         terminal's width at the layer's height above its reference plane (physics.fastloop; R from the sheet
-        resistance x squares)."""
+        resistance x squares).
+
+        A hop between two terminals of one net is copper on the stage layer; a hop inside a part (pin to pin of one
+        footprint) is the part itself. A terminal of several pins in parallel (a ground pin set with its exposed pad)
+        is as wide as its widest pad, which the copper joins. Where the board has a reference plane, a ground hop is
+        either top copper or vias at both ends with the current in the plane (fastloop's partial loop over a plane:
+        vertical via segments, no horizontal one; the images represent the plane), whichever costs the stage less;
+        R of the plane path is the vias' barrels plus the plane under the path, the return current spread over
+        w + pi h (the 1 / (1 + (x/h)^2) density under a strip at height h). Two copper hops of different nets that
+        would overlap or break the board's clearance cannot both be top copper: the ground one goes to the plane.
+        """
         pts = []
         for u, pins in loop_terms:
             if u not in by:
@@ -243,17 +283,46 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             pp = _pads_at(member, xx, yy, q, u, pins=pins)
             if not pp:
                 continue
-            pts.append((sum(a[0][0] for a in pp) / len(pp), sum(a[0][1] for a in pp) / len(pp), min(a[1] for a in pp)))
+            net_ = next((p.net for p in by[u].pads if p.number in pins), None)
+            pts.append((sum(a[0][0] for a in pp) / len(pp), sum(a[0][1] for a in pp) / len(pp), max(a[1] for a in pp),
+                        net_, u))
         if len(pts) < 3:
             return 0.0, 0.0
-        H, R = [], 0.0
-        for a, b2 in zip(pts, pts[1:] + pts[:1]):
-            ln = math.dist(a[:2], b2[:2])
-            if ln > 1e-6:
+        n = len(pts)
+        hops = [(pts[i], pts[(i + 1) % n]) for i in range(n)]
+        copper = [i for i, (a, b2) in enumerate(hops) if a[3] and a[3] == b2[3] and a[4] != b2[4]]
+        forced = set()
+        for ii, i in enumerate(copper):
+            for k_ in copper[ii + 1:]:
+                if hops[i][0][3] == hops[k_][0][3] or (k_ - i) % n in (1, n - 1):
+                    continue
+                if _conflict(hops[i], hops[k_], cu_clear):
+                    for h_ in (i, k_):
+                        if hops[h_][0][3] == gnd:
+                            forced.add(h_)
+        # each ground hop is either top copper or vias + the plane; the commutated current takes the cheaper path
+        free = [i for i in copper if hops[i][0][3] == gnd and i not in forced] if has_plane else []
+        best = None
+        for combo in itertools.product((False, True), repeat=len(free)):
+            in_plane = (forced if has_plane else set()) | {i for i, on in zip(free, combo) if on}
+            H, Vv, R = [], [], 0.0
+            for i, (a, b2) in enumerate(hops):
+                ln = math.dist(a[:2], b2[:2])
+                if ln <= 1e-6:
+                    continue
                 w = min(a[2], b2[2])
-                H.append((a[0], a[1], b2[0], b2[1], w, h_ref))
-                R += r_sheet * ln / max(w, 0.05)
-        return loop_fast(H), R
+                if i in in_plane:
+                    Vv.append((a[0], a[1], h_ref, 0.0, via_r))
+                    Vv.append((b2[0], b2[1], 0.0, h_ref, via_r))
+                    R += 2 * via_R + r_sheet * ln / max(w + math.pi * h_ref, 0.05)
+                else:
+                    H.append((a[0], a[1], b2[0], b2[1], w, h_ref))
+                    R += r_sheet * ln / max(w, 0.05)
+            L = loop_fast(H, Vv)
+            cost = 0.5 * L * 1e-9 * I_pk * I_pk * f + loop_ac_factor * R
+            if best is None or cost < best[0]:
+                best = (cost, L, R, in_plane)
+        return best[1], best[2]
 
     def sw_capacitance(member, xx, yy, q):
         """Switch-node copper capacitance (F) to the reference plane: the SW pads of the stage plus the shortest tree
@@ -297,7 +366,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             if not others:
                 continue
             d = min(math.dist((px, py), o) for o in others)
-            sq = d / max(min(p.size), 0.05)
+            sq = d / max(_pad_w(p)[0], 0.05)
             # DC load current, plus the inductor ripple on the switch-node / output path at f_sw (skin)
             ac = ripple_factor if p.net in (sw, vout) else 0.0
             tot += (I * I + ac) * r_sheet * sq
@@ -321,6 +390,11 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             if p.net:
                 placed_pads.setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
 
+    if measure_only:                    # the fast model of the board as placed: {L_nH, R_ohm, C_sw_F, W}
+        L_, R_ = loop_parts(None, 0.0, 0.0, 0.0)
+        return dict(L_nH=L_, R_ohm=R_, C_sw_F=sw_capacitance(None, 0.0, 0.0, 0.0),
+                    W=0.5 * L_ * 1e-9 * I_pk * I_pk * f + loop_ac_factor * R_
+                    + 0.5 * sw_capacitance(None, 0.0, 0.0, 0.0) * V * V * f)
     # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier -> ground ->
     # input cap. An external rectifier / low side goes first, at the SW exit, its ground pad turned toward the VIN pin
     # so the input cap can close the loop between the VIN pin and that ground pad
@@ -330,7 +404,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             continue
         dx, dy = _dir(k["rect_dir"])
         s0 = a_sw[0]
-        ts = _exit(ac, s0.x, s0.y, dx, dy, 0.3 + 0.5 * max(ps[0].size))
+        ts = _exit(ac, s0.x, s0.y, dx, dy, cu_clear + 0.5 * _pad_w(ps[0])[1])
         span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
         if a_vin:
             vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
@@ -360,12 +434,12 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
                 ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
                 nrm = math.hypot(ax_, ay_) or 1.0
                 ox, oy = -ay_ / nrm, ax_ / nrm               # beside: perpendicular to the cap's own axis
-                step_ = max(fp.pads[0].size) + 0.5
+                step_ = _pad_w(fp.pads[0])[1] + cu_clear
                 put(fp, {pv[0].number: (pv_xy[0][0] + ox * step_, pv_xy[0][1] + oy * step_),
                          pg[0].number: (pg_xy[0][0] + ox * step_, pg_xy[0][1] + oy * step_)}, "input_cap")
                 continue
         nx, ny = _outward(anchor, av)
-        g = float(k["cin_gap"]) + 0.5 * max(fp.pads[0].size)
+        g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
         tv = _exit(ac, av.x, av.y, nx, ny, g)
         rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
               for p in by[u].pads if p.net == gnd]
@@ -384,7 +458,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             dx, dy = _dir(k["ind_dir"])
             span = math.dist((ps[0].lx, ps[0].ly), (po[0].lx, po[0].ly))
             s0 = a_sw[0]
-            g = float(k["ind_gap"]) + 0.5 * max(ps[0].size)
+            g = float(k["ind_gap"]) + 0.5 * _pad_w(ps[0])[1]
             ts = _exit(ac, s0.x, s0.y, dx, dy, g)
             to = (ts[0] + dx * span, ts[1] + dy * span)
             put(ind, {ps[0].number: ts, po[0].number: to}, "inductor")
@@ -398,7 +472,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         gs = placed_pads.get(gnd) or [(base[0] + 1.0, base[1])]
         cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs))
         span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
-        g = float(k["out_gap"]) + 0.5 * max(fp.pads[0].size)
+        g = float(k["out_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
         ok = False
         for dd in range(8):
             dx, dy = _dir(int(k["out_dir"]) + dd)
