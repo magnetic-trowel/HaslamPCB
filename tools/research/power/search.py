@@ -62,10 +62,11 @@ def trial_stage(args):
     try:
         b = load(src)
         info = stage_info(b, cell)
+        fills = _fills(src)                     # other nets' pours by their KiCad fill, not their outline
         if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
-            poses, notes = legalize_poses(b, cell, info, fixed_poses)
+            poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills)
         else:
-            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS})
+            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills)
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -81,11 +82,11 @@ def trial_stage(args):
         sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
         dst = work / "cand.kicad_pcb"
         w = {infop["gnd"]: knobs["bias"], infop["vin"]: -knobs["bias"]} if knobs["bias"] else {}
-        rules = []
+        rules = {}
         if int(knobs.get("rule_no_gnd_under_ind", 0)):
-            rules.append("no_gnd_under_inductor")
+            rules["no_gnd_under_inductor"] = {}
         if float(knobs.get("rule_sw_band_mm", 0.0)) > 0.25:
-            rules.append({"no_gnd_around_sw": dict(width=float(knobs["rule_sw_band_mm"]))})
+            rules["no_gnd_around_sw"] = dict(width=float(knobs["rule_sw_band_mm"]))
         ko = None
         if rules:
             from haslam.stage.emission import rule_keepouts
@@ -115,14 +116,25 @@ def trial_stage(args):
     return rec
 
 
-def legalize_poses(b, cell, info, poses):
+_FILLS = {}
+
+
+def _fills(src):
+    """KiCad's fills of the input board, once per worker process."""
+    if src not in _FILLS:
+        from haslam.route.critical_recheck import fills_of
+        _FILLS[src] = fills_of(str(src))
+    return _FILLS[src]
+
+
+def legalize_poses(b, cell, info, poses, fills=None):
     """Member poses from elsewhere (a library template) made legal with haslam.stage.cells' legalizer: each mapped
     member moves to its nearest legal pose; a member the template does not map keeps its pose if legal."""
     from haslam.stage import cells as C
     from haslam.stage.poses import Scene, _court, _order, movable
     members = _order(cell, movable(b, cell, info))
     clr = max(0.15, float(getattr(b.rules, "clearance", 0.0) or 0.0)) if b.rules else 0.2
-    sc = Scene(b, cell, info, members, clr)
+    sc = Scene(b, cell, info, members, clr, fills=fills)
     placed, out, unplaced = [], {}, []
     for fp in members:
         x, y, r, side = poses.get(fp.uuid, (fp.x, fp.y, fp.rot, fp.side))

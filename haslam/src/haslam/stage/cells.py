@@ -163,6 +163,21 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             continue
         j = (i if int(k["cin_split"]) else 0)
         av, ag = a_vin[j % len(a_vin)], a_gnd[j % len(a_gnd)]
+        prev = [u for u in out if u in inc]
+        if prev and not int(k["cin_split"]):
+            # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
+            pu = prev[-1]
+            pf = by[pu]
+            pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == vin]
+            pg_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == gnd]
+            if pv_xy and pg_xy:
+                ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
+                nrm = math.hypot(ax_, ay_) or 1.0
+                ox, oy = -ay_ / nrm, ax_ / nrm               # beside: perpendicular to the cap's own axis
+                step_ = max(fp.pads[0].size) + 0.5
+                put(fp, {pv[0].number: (pv_xy[0][0] + ox * step_, pv_xy[0][1] + oy * step_),
+                         pg[0].number: (pg_xy[0][0] + ox * step_, pg_xy[0][1] + oy * step_)}, "input_cap")
+                continue
         nx, ny = _outward(anchor, av)
         g = float(k["cin_gap"]) + 0.5 * max(fp.pads[0].size)
         tv = _exit(ac, av.x, av.y, nx, ny, g)
@@ -191,17 +206,27 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         po, pg = _pads_on(fp, vout), _pads_on(fp, gnd)
         if not (po and pg):
             continue
-        base = (placed_pads.get(vout) or [(fp.x, fp.y)])[0]
-        dx, dy = _dir(k["out_dir"])
-        g = float(k["out_gap"]) + 0.5 * max(fp.pads[0].size)
-        to = (base[0] + dx * g, base[1] + dy * g)
-        gs = placed_pads.get(gnd) or [(to[0] + dx, to[1] + dy)]
+        # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a pile);
+        # the knob's direction first, then the other seven when it is blocked
+        base = (placed_pads.get(vout) or [(fp.x, fp.y)])[-1]
+        gs = placed_pads.get(gnd) or [(base[0] + 1.0, base[1])]
         cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs))
         span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
-        vx, vy = cg[0] - to[0], cg[1] - to[1]
-        n = math.hypot(vx, vy) or 1.0
-        tg = (to[0] + vx / n * span, to[1] + vy / n * span)
-        put(fp, {po[0].number: to, pg[0].number: tg}, "output_cap")
+        g = float(k["out_gap"]) + 0.5 * max(fp.pads[0].size)
+        ok = False
+        for dd in range(8):
+            dx, dy = _dir(int(k["out_dir"]) + dd)
+            to = (base[0] + dx * g, base[1] + dy * g)
+            vx, vy = cg[0] - to[0], cg[1] - to[1]
+            n = math.hypot(vx, vy) or 1.0
+            tg = (to[0] + vx / n * span, to[1] + vy / n * span)
+            x, y, r = _fit(fp, {po[0].number: to, pg[0].number: tg}, (0.0, 90.0, 180.0, 270.0))
+            if _legalize(sc, fp, x, y, r, placed, step=0.1, max_shift=2.0) is not None:
+                put(fp, {po[0].number: to, pg[0].number: tg}, "output_cap")
+                ok = True
+                break
+        if not ok:
+            put(fp, {po[0].number: (base[0] + g, base[1]), pg[0].number: cg}, "output_cap")
     for fp in members:                                   # any member without a role keeps its input pose
         if fp.uuid not in out:
             out[fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
