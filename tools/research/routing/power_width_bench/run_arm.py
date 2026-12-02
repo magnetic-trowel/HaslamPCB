@@ -24,7 +24,9 @@ metrics.json, per power net (a net whose class is >= 1.2 x the Default width, wi
   share_neck numerator, reach 1.0, tol 0.05; the "too narrow" length the router could have avoided).
 - share_neck: neck_mm / track length beyond the pad reach; deficit: width_human's missing-width share.
 Board level: unrouted (DRC unconnected_items), DRC errors / warnings by type, pooled share_neck and deficit,
-width_check fails and short mm, wall seconds, Freerouting's start-necked count when the arm wrote {workdir}/report.json.
+width_check fails and short mm, wall seconds, Freerouting's start-necked count when the arm wrote {workdir}/report.json,
+and a placement arm's placement cost (displacement, hot loops, courtyard overlaps, outline) when it wrote
+{workdir}/placement.json.
 """
 from __future__ import annotations
 
@@ -182,6 +184,16 @@ def run(arm, board, seed, time_s=120.0, results=HERE / "results", force=False):
         try:
             tel = json.loads(rep.read_text()).get("router", {}).get("report", {}).get("telemetry", {})
             m["start_necked"] = tel.get("start_necked")
+        except ValueError:
+            pass
+    pl = out / "placement.json"
+    if pl.exists():     # a placement arm's report (haslam.place.power_room, push_blockers.py)
+        try:
+            pr = json.loads(pl.read_text())
+            m["placement"] = {k: pr.get(k) for k in ("mode", "displacement_mm", "displaced", "loops_before",
+                                                     "loops_after", "loop_ratio", "overlaps_after",
+                                                     "outline_unchanged", "kept_round", "rounds", "partners",
+                                                     "escape_unresolved", "extra_unresolved") if k in pr}
         except ValueError:
             pass
     m["status"] = "ok"
