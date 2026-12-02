@@ -1156,20 +1156,17 @@ def _public(rec):
 def _islands(board, rec, net, dst, before=None):
     """Pieces of `net`'s zone fill on any layer of the written board `dst` (KiCad refill) that hold no via and no
     through-hole pad of the net: pieces cut off from the rest of an existing zone (by the stage pours, or because
-    a moved through-hole part used to join them to the plane); a via each joins them to the net's plane. Pieces
-    that were already there, alike, in `before` (the input board's fills) are not counted: their state is the
-    reference's."""
+    a moved through-hole part used to join them to the plane) and that hold a pad of the net; a via each joins them
+    to the net's plane. (`before`, the input board's fills, is not used to skip pieces: a piece can look the same
+    there and still have lost the through-hole pad that joined it.)"""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import fills_of
     polys = [g for gs in (fills_of(str(dst)).get(net) or {}).values() for g in gs]
     joins = [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == net and v.uuid not in rec["_removed"]]
     joins += [Point(x, y).buffer(0.2) for n, x, y in rec["_vias"] if n == net]
     joins += [Point(p.x, p.y).buffer(p.drill / 2) for fp in board.footprints for p in fp.pads if p.net == net and p.drill]
-    old = [g for gs in ((before or {}).get(net) or {}).values() for g in gs]
-
-    def was_there(g):
-        return any(o.intersects(g) and o.symmetric_difference(g).area < 0.05 * g.area for o in old)
-    return [g for g in polys if not any(g.intersects(v) for v in joins) and not was_there(g)]
+    pads = [Point(p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == net]
+    return [g for g in polys if not any(g.intersects(v) for v in joins) and any(g.contains(q) for q in pads)]
 
 
 def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=None, fills=None):
