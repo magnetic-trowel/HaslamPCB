@@ -161,6 +161,13 @@ def rails_first(a):
         j, f = route_tree(s, net, nets[net], m)
         rep[net] = dict(w=nets[net], joined=j, failed=[f"{t.fp[:8]}:{t.pad}" for t in f])
         log(f"{net}: w {nets[net]} joined {j} failed {len(f)}")
+        if f and a.whole:
+            # a partial tree only walls the bridge in: the net is left to the bridge (and the post-passes)
+            mine = [it for it in m.copper if it.net == net]
+            s.space.remove(mine)
+            m.copper = [it for it in m.copper if it.net != net]
+            rep[net]["dropped"] = len(mine)
+            log(f"{net}: partial tree dropped ({len(mine)} items)")
     pre = out.with_name(out.stem + ".pre.kicad_pcb")
     nt, nv = write_locked(s, inp, pre)
     log(f"pre-routed: {nt} tracks, {nv} vias in {time.monotonic() - t0:.1f} s")
@@ -599,7 +606,8 @@ def corridor(a):
                     and it.width >= w - 1e-6]
             if not segs:
                 continue
-            g = unary_union([it.geom.buffer(w / 2, quad_segs=8) for it in segs])
+            # 10 um beyond the track: the fill (simplified) never ends inside the spine track drawn later
+            g = unary_union([it.geom.buffer(w / 2 + 0.01, quad_segs=8) for it in segs])
             if cut is not None:
                 g = g.difference(cut)
             parts = [g] if g.geom_type == "Polygon" else list(getattr(g, "geoms", []))
@@ -649,6 +657,21 @@ def corridor(a):
                         tracks.append((t.net, t.layer, t.width, tuple(e), (q.x, q.y), W.new_uuid(), False))
                         break
         W.append_items(str(out), str(out), tracks=tracks)
+        copy_project(inp, out)
+        # the spine is the tree as routed before the bridge; what the bridge put near a trimmed or simplified
+        # corridor edge can conflict with it: spine pieces a DRC error names are dropped (twice at most)
+        added = {t[5] for t in tracks}
+        for k in range(2):
+            j = wd / f"spine{k}.drc.json"
+            kicad_drc(out, j)
+            d = json.loads(j.read_text())
+            bad = {i.get("uuid") for v in d.get("violations", []) if v.get("severity") == "error"
+                   for i in v.get("items", [])} & added
+            if not bad:
+                break
+            log(f"spine: {len(bad)} pieces named by DRC errors dropped")
+            W.edit(str(out), str(out), remove=sorted(bad))
+            added -= bad
     copy_project(inp, out)
     prep = post(a, inp, out, out, out.parent / "post") if a.post else None
     if a.report:
@@ -696,6 +719,7 @@ def main(argv=None):
         p.add_argument("--widths", type=lambda v: tuple(float(x) for x in v.split(",")), default=(1.0,),
                        help="rewiden: widths to try per chain, as fractions of the class width (default 1.0)")
     r.add_argument("--zone-nets", action="store_true", help="also pre-route nets that have a zone of their own")
+    r.add_argument("--whole", action="store_true", help="keep a net's pre-route only when its whole tree routes")
     r.add_argument("--no-rescue", action="store_true", help="no unlocked re-route when the locked one leaves opens")
     a = ap.parse_args(argv)
     return {"rails_first": rails_first, "rewiden": rewiden, "corridor": corridor, "plain": plain}[a.cmd](a)
