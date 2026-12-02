@@ -111,5 +111,37 @@
  "rails_whole+rwr+z": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
   "note": "rails_whole+rwr + zones_neck post-pass"
+ },
+ "escape_room+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room escape_room {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P1: clear w+2c x 1.5 mm boxes in front of small power pins (haslam.place.power_room); then routes as nd_corridor_end"
+ },
+ "escape_room+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room escape_room {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P1: clear w+2c x 1.5 mm boxes in front of small power pins (haslam.place.power_room); then routes as rails_whole+rwr+z"
+ },
+ "face_partner+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room face_partner {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P2: turn/move each small power pin's partner (inductor, bulk cap) to face the pin, pushing parts it lands on; then routes as nd_corridor_end"
+ },
+ "face_partner+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room face_partner {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P2: turn/move each small power pin's partner (inductor, bulk cap) to face the pin, pushing parts it lands on; then routes as rails_whole+rwr+z"
+ },
+ "channel_reserve+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room channel_reserve {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P4: reserve each power net's class-width spanning path (grid route) and move other-net pads out of it; then routes as nd_corridor_end"
+ },
+ "channel_reserve+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room channel_reserve {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P4: reserve each power net's class-width spanning path (grid route) and move other-net pads out of it; then routes as rails_whole+rwr+z"
+ },
+ "push_blockers+ndce": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/push_blockers.py nd_corridor_end {input} {output} --seed {seed} --time {time} --workdir {workdir} --rounds 4",
+  "note": "P3: route as nd_corridor_end, move the parts whose pads sit beside too-narrow stretches by the smallest legal step, re-route; up to 4 routes, keep the best"
+ },
+ "push_blockers+rwrz": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/push_blockers.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --rounds 4",
+  "note": "P3: route as rails_whole+rwr+z, move the parts whose pads sit beside too-narrow stretches by the smallest legal step, re-route; up to 4 routes, keep the best"
  }
 }

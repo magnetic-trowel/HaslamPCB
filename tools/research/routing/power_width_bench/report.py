@@ -8,7 +8,8 @@ Per arm and board, over its seeds: completion (unrouted connections, summed; run
 (summed), too-narrow mm per power net beyond 1 mm of its pads (`neck_mm`, mean), pooled share_neck and deficit
 (mean), width_check failing nets (mean count) and wall seconds (mean). Then each arm against `--base` paired by board
 and seed: mean difference of neck_mm total, share_neck, unrouted and DRC errors, and how many pairs got better /
-worse in neck_mm (a 0.5 mm dead band). Plain Python, no haslam imports.
+worse in neck_mm (a 0.5 mm dead band). Placement arms add a table of their placement cost (outline kept, courtyard
+overlaps, displacement, parts moved, the largest hot-loop length ratio to the input). Plain Python, no haslam imports.
 """
 from __future__ import annotations
 
@@ -84,6 +85,26 @@ def paired(runs, base="baseline", md=False, band=0.5):
     return render(head, rows, md)
 
 
+def placement(runs, md=False):
+    """Placement arms (metrics 'placement', from placement.json): per arm and board, over its seeds."""
+    by = defaultdict(list)
+    for (arm, board, _s), m in runs.items():
+        if m.get("placement"):
+            by[(arm, board)].append(m["placement"])
+    head = ["arm", "board", "seeds", "outline kept", "courtyard overlaps", "displacement mm (mean)", "parts moved",
+            "hot loop ratio max", "kept round"]
+    rows = []
+    for (arm, board), ps in sorted(by.items()):
+        moved = sorted({r for p in ps for r in (p.get("displaced") or {})})
+        lr = [v for p in ps for v in (p.get("loop_ratio") or {}).values()]
+        rows.append([arm, board, len(ps), "yes" if all(p.get("outline_unchanged", True) for p in ps) else "NO",
+                     sum(len(p.get("overlaps_after") or []) for p in ps),
+                     f(mean([p.get("displacement_mm") for p in ps]), 1), " ".join(moved) or "-",
+                     f(max(lr), 3) if lr else "-",
+                     ",".join(str(p.get("kept_round")) for p in ps) if any("kept_round" in p for p in ps) else "-"])
+    return render(head, rows, md) if rows else ""
+
+
 def render(head, rows, md):
     rows = [[str(c) for c in r] for r in rows]
     if md:
@@ -117,6 +138,10 @@ def main(argv=None):
     print(table(runs, a.markdown))
     print()
     print(paired(runs, a.base, a.markdown))
+    pl = placement(runs, a.markdown)
+    if pl:
+        print()
+        print(pl)
     return 0
 
 
