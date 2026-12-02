@@ -149,3 +149,45 @@ def test_member_without_room_is_placed_first(stage, monkeypatch):
     assert notes["unplaced"] == []
     assert notes["unplaced_first_pass"] == ["L1"]
     assert notes["order"][0] == "L1"
+
+
+def test_courtyard_may_be_nearer_the_edge_than_copper(stage):
+    """KiCad tests copper against the board edge, never courtyards: a courtyard closer to the edge than the edge
+    clearance is legal while its pads keep the clearance; a pad inside the clearance band is not."""
+    b, cell, info, members, sc = stage
+    fp = _by_ref(members, "C2")
+    edge = float(b.rules.edge_clearance)
+    assert edge > 0
+    x1 = sc.board_box[2]
+    c0 = P._court(fp, 0.0, 0.0, 90.0)
+    pads = [P._pad_geom(fp, p, 0.0, 0.0, 90.0, sc.layer) for p in fp.pads]
+    pad_right = max(g.bounds[2] for g in pads)
+    # pads exactly at the edge clearance; the courtyard reaches nearer the edge than that
+    x = x1 - edge - pad_right - 1e-3
+    y = 104.0
+    assert c0.bounds[2] + x > x1 - edge
+    assert sc.legal(fp, x, y, 90.0, []), sc.blockers(fp, x, y, 90.0, [])
+    assert not sc.legal(fp, x + 0.05, y, 90.0, [])
+    assert ("pad-edge", fp.pads[0].number) in sc.blockers(fp, x + 0.05, y, 90.0, []) or \
+        ("pad-edge", fp.pads[1].number) in sc.blockers(fp, x + 0.05, y, 90.0, [])
+
+
+def test_legalize_template_poses(stage):
+    """Template poses: legal ones are kept as given, an illegal one moves to the nearest legal pose, a member put on
+    the other side is unplaced."""
+    b, cell, info, members, sc = stage
+    human = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in members}
+    out, notes = C.legalize(b, cell, info, human, fills={})
+    assert notes["unplaced"] == []
+    for fp in members:
+        if sc.legal(fp, fp.x, fp.y, fp.rot, []):
+            assert out[fp.uuid][:3] == pytest.approx((fp.x, fp.y, fp.rot))
+    u1 = next(f for f in b.footprints if f.ref == "U1")
+    c1 = _by_ref(members, "C1")
+    moved = dict(human, **{c1.uuid: (u1.x, u1.y, 0.0, c1.side)})        # on top of the controller
+    out, notes = C.legalize(b, cell, info, moved, fills={})
+    assert notes["unplaced"] == []
+    assert out[c1.uuid][:2] != (u1.x, u1.y)
+    flipped = dict(human, **{c1.uuid: (c1.x, c1.y, c1.rot, "B" if c1.side == "F" else "F")})
+    out, notes = C.legalize(b, cell, info, flipped, fills={})
+    assert notes["unplaced"] == ["C1"]

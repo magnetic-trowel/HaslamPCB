@@ -18,9 +18,10 @@ candidates; each candidate's copper is synthesized and judged before anything is
 assumed copper). The human pose of every member is always one candidate, so the search contains the copper-only
 case.
 
-Legal: the member's courtyard (or body) does not overlap any other courtyard, stays inside the outline less the edge
-clearance, and its pads keep `clearance` from every other net's copper on its layer and from rule areas that keep
-out footprints. Scene.blockers names what makes a pose illegal.
+Legal: the member's courtyard (or body) does not overlap any other courtyard and stays on the board; its pads keep the
+board's edge clearance (KiCad's copper_edge_clearance; KiCad never tests courtyards against the edge) and `clearance`
+from every other net's copper on its layer and from rule areas that keep out footprints. Scene.blockers names what
+makes a pose illegal.
 
 Scene.place finds a member's legal pose for pad targets over the whole board (haslam.stage.cells.poses uses it): the
 obstacles are rasterized with every pixel they touch, and their correlation with the member's courtyard and pads (each
@@ -121,8 +122,9 @@ class Scene:
         self.court_list = courts
         self.courts = unary_union(courts) if courts else None
         self.courts_p = prep(self.courts) if self.courts is not None else None
-        edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
-        self.inside = unary_union(board.outline).buffer(-max(edge, 0.3)) if board.outline else None
+        # the courtyard (the part's body) stays on the board; only copper keeps the board's edge clearance (KiCad
+        # tests copper and holes against Edge.Cuts, never courtyards: human stages sit closer than that)
+        self.inside = unary_union(board.outline) if board.outline else None
         self.inside_p = prep(self.inside) if self.inside is not None else None
         # copper a moved pad must keep clear of unless it is the pad's own net: every non-moving part's pads on the
         # layer, tracks on the layer, all vias, through holes; the stage nets' tracks and ground vias that the cut
@@ -193,8 +195,9 @@ class Scene:
             src.append(("margin-edge",))
         self.items, self.item_net, self.item_src = items, item_net, src
         self.tree = STRtree(items) if items else None
-        edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
-        self.pad_inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
+        edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0      # KiCad's copper_edge_clearance
+        self.pad_region = unary_union(board.outline).buffer(-edge) if board.outline else None
+        self.pad_inside = prep(self.pad_region) if self.pad_region is not None else None
         # fixed targets per net: pads of stage nets on parts that do not move (the anchor, others in the stage)
         self.loop_pads = {(fp.uuid, p.number) for fp, p in info["terms"]}
         self.targets = {}
@@ -310,9 +313,9 @@ class Scene:
         for g in self.court_list:
             if g.intersects(win):
                 court |= self._raster(lv, g, r)
-        lv["outside"] = self._raster_outside(lv, self.inside, r) if self.inside is not None else \
-            np.zeros((ny, nx), bool)
-        lv["court"] = court | lv["outside"]
+        none = np.zeros((ny, nx), bool)
+        lv["outside"] = self._raster_outside(lv, self.pad_region, r) if self.pad_region is not None else none
+        lv["court"] = court | (self._raster_outside(lv, self.inside, r) if self.inside is not None else none)
         if self.tree is not None:
             for i in self.tree.query(win):
                 key_ = self.item_net[int(i)]

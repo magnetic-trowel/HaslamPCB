@@ -14,10 +14,11 @@ is placed by its role from knobs, never by a free grid search:
 
 A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
 When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes to
-the first legal pose along its knob's direction (the ray from the fit: `rect_dir`, the VIN pin's outward normal,
-`ind_dir`, `out_dir`), the rotation with the lowest fit objective among the rays' hits; with no hit on the board, to the
-legal pose nearest its targets (aim="nearest" uses that rule for every member). Both searches cover the whole board
-(Scene.place), so a member is unplaced only when the board has no room for it. Which knobs are best is not judged here:
+the legal pose nearest its targets (the fit's least-squares objective) over the whole board (Scene.place), so a member
+is unplaced only when the board has no room for it. aim="ray" instead takes the first legal pose along the knob's
+direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on eleven boards it
+moved members farther from their targets (mean shift +0.3 to +3 mm) without more distinct poses per knob set, so it is
+not the default. Which knobs are best is not judged here:
 the search (tools/research/power/search.py) asks the copper-aware quote and the evaluator. (A pad-to-pad fast loop
 model scored poses here until its loop L was found to rank trials against the evaluator; tag
 archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it; when one finds
@@ -154,11 +155,11 @@ def _pads_on(fp, net):
 
 
 def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
-          aim="ray"):
+          aim="nearest"):
     """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
 
-    aim="ray": a member whose fitted pose is illegal goes to the first legal pose along its knob's direction
-    (haslam.stage.poses.Scene.place); "nearest": to the legal pose nearest its targets. Members are placed in loop
+    aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
+    (haslam.stage.poses.Scene.place); "ray": to the first legal pose along its knob's direction. Members are placed in loop
     order; when one finds no legal pose, the stage is placed again with that member first (a member placed earlier
     took the only room it had), and the order with the fewest unplaced members is kept. (`max_shift`: the former
     ring search's compute bound, ignored: the search covers the board.)"""
@@ -309,6 +310,22 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
         plan.append((ind, f_ind(ind)))
     plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
 
+    best, order = _place_plan(sc, plan, members, aim)
+    notes["roles"] = best["roles"]
+    notes["unplaced"] = best["unplaced"]
+    if [e[0].ref for e in order] != [e[0].ref for e in plan]:
+        notes["order"] = [e[0].ref for e in order]
+    notes["unplaced_first_pass"] = best["first_pass"]
+    return best["out"], notes
+
+
+def _place_plan(sc, plan, members, aim="ray"):
+    """Place `plan` ([(fp, fn)], fn(state) -> (role, pad targets, ray direction) or None) in order, each member seeing
+    the ones before it; when some find no legal pose, again with them first (an earlier member took their room),
+    keeping the order with the fewest unplaced. Members not in the plan keep their input pose.
+    Returns (state, order): state has out {uuid: pose}, roles, unplaced, first_pass (unplaced in plan order)."""
+    from haslam.stage.poses import _court
+
     def run(order):
         st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[])
         for fp, fn in order:
@@ -338,7 +355,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
 
     order = list(plan)
     best = run(order)
-    tries = list(best["unplaced"])
+    first_pass = list(best["unplaced"])
     first = []
     while best["unplaced"] and len(first) < len(plan):
         # the member that found no room goes before the others (behind the ones moved forward already)
@@ -350,9 +367,39 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
         st = run(order2)
         if len(st["unplaced"]) < len(best["unplaced"]):
             best, order = st, order2
+    best["first_pass"] = first_pass
+    return best, order
+
+
+def legalize(board, cell, info, poses_in, clearance=None, fills=None, via_in_pad=None, aim="nearest"):
+    """Member poses from elsewhere (a library template: {uuid: (x, y, rot, side)}) made legal: each member goes to the
+    legal pose nearest its given pose (its pads' squared distance to where the template puts them), in loop order
+    with the same retry as poses() (a member without room is placed first);
+    a member the template does not map is fitted to its own input pose; one it puts on the other side is unplaced
+    (moving a part across sides is not a placement this does). Returns ({uuid: pose}, notes) as poses() does."""
+    from haslam.stage.poses import Scene, _order, movable
+    members = _order(cell, movable(board, cell, info))
+    notes = dict(unplaced=[], roles={})
+    if not members:
+        return {}, notes
+    if clearance is None:
+        clearance = max(0.15, float(getattr(board.rules, "clearance", 0.0) or 0.0)) if board.rules else 0.2
+    if via_in_pad is None:
+        from haslam.stage.options import via_in_pad as _vip
+        via_in_pad = _vip(getattr(board, "path", None))
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad)
+
+    flipped = [fp for fp in members if fp.uuid in poses_in and poses_in[fp.uuid][3] != fp.side]
+
+    def fn_of(fp):
+        x, y, r, _side = poses_in.get(fp.uuid, (fp.x, fp.y, fp.rot, fp.side))
+        tg = {p.number: transform.pad_xy(fp, p, x, y, r, fp.side) for p in fp.pads}
+        return lambda st: ("template" if fp.uuid in poses_in else "kept", tg, None)
+    plan = [(fp, fn_of(fp)) for fp in members if fp not in flipped]
+    best, order = _place_plan(sc, plan, [fp for fp in members if fp not in flipped], aim)
     notes["roles"] = best["roles"]
-    notes["unplaced"] = best["unplaced"]
+    notes["unplaced"] = best["unplaced"] + [fp.ref for fp in flipped]     # a side change is not a placement
     if [e[0].ref for e in order] != [e[0].ref for e in plan]:
         notes["order"] = [e[0].ref for e in order]
-    notes["unplaced_first_pass"] = tries
+    notes["unplaced_first_pass"] = best["first_pass"]
     return best["out"], notes
