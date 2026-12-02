@@ -350,7 +350,7 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     lines = [LineString([t.start, t.end]) for t in mine]
     ltree = STRtree(lines) if lines else None
     # T-junctions: a track ending on another's run (not at its ends) joins it there
-    tees, of_track = {}, {}
+    tees, of_track, span = {}, {}, {}
     for t in mine:
         for xy in (t.start, t.end):
             q = Point(xy)
@@ -382,6 +382,7 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
         for (x0, n0), (x1, n1) in zip(seq, seq[1:]):
             if n0 != n1:
                 of_track[len(edges)] = ti
+                span[len(edges)] = (x0, x1)
                 edges.append((n0, n1, t.width / max(x1 - x0, 1e-3), "track"))
         for x, tok in cuts:
             edges.append((node(("p", tok)), node(("c", tok, id(t))), link, tok))
@@ -449,6 +450,16 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
         stats.setdefault("entries", {}).update(n_in)
         # each track's current (for the pads that grown copper of a loaded track would reach)
         stats["track_i"] = stats.get("track_i", []) + [(lines[ti], i) for ti, i in t_i.items() if i > 0]
+        if stats.get("want_graph"):
+            # the solved network, for a caller that needs more than currents (synth's width gate: drop to each load
+            # and a conduction model of the copper). V is in units of the sheet resistance (volts = V * rho / t);
+            # tracks: (node a, node b, track, x0, x1) per piece of a track between its nodes (x along the track, mm);
+            # links: (node a, node b, tag) for pads ("p" keys), vias ("v") and fill pieces ("f") joined at `link`.
+            stats["graph"] = dict(
+                keys=dict(nodes), V=V,
+                tracks=[(a, k, mine[of_track[e]], *span[e]) for e, (a, k, _g, tag) in enumerate(edges)
+                        if tag == "track"],
+                links=[(a, k, tag) for a, k, g, tag in edges if tag != "track"])
     return out
 
 
