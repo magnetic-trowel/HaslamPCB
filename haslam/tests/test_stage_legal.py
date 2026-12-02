@@ -176,7 +176,7 @@ def test_repair_moves_escalate(tmp_path):
     info = C.stage_info(b, cell)
     P = dict(route_first=[], slack=0.0, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
              drop_vias=set(), fixed_vias=[])
-    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)])
+    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)], _size=(0.6, 0.3, 0.2))
     open_ = dict(unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad 1 [+3V3] of C2")])],
                  errors=[])
     pads = C.PadIndex(b, "F.Cu")
@@ -194,7 +194,7 @@ def test_repair_moves_escalate(tmp_path):
                                             dict(pos=(101.0, 101.0), description="Zone [GND] on B.Cu")])])
     moves = C._repair_moves(errs, rec, P, info, pads, set(), keep)
     assert [m["action"] for m in moves] == ["ban_via", "pad_room"]
-    assert P["via_bans"] == [(125.0, 112.0, 0.3)]
+    assert P["via_bans"] == [(125.0, 112.0, 0.6 / 2)]     # the rejected via's pad
     assert set(keep) == {"VIN", SW, "+3V3"}             # every stage net but the pad's own
 
 

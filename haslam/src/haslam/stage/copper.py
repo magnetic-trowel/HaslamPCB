@@ -91,7 +91,7 @@ def region_of(board, info, margin):
     R = unary_union(polys).convex_hull.buffer(margin, join_style=2)
     if board.outline:
         edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
-        R = R.intersection(unary_union(board.outline).buffer(-max(edge, 0.3)))
+        R = R.intersection(unary_union(board.outline).buffer(-edge))     # KiCad's copper-to-edge clearance
     return R
 
 
@@ -605,7 +605,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     if len(out) >= limit:
                         break
             return out
-        # beside the piece, or inside it (a via in its own pad or pour, clear of its edge)
+        # beside the piece, or inside it (a via in its own pad or pour, clear of its edge); "beside" searches 0.3 mm
+        # past the via's clearance disk (a compute bound: _link joins a via at any distance)
         near1 = (_dilate(comp, (via_r + 0.3) / h) & room) | (comp & ~_dilate(~comp, (via_r - jumper["clearance"]) / h))
         cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
         s1 = sorted(sites(near1, 400), key=lambda q: (q[0] - cy) ** 2 + (q[1] - cx) ** 2)[:12]
@@ -894,7 +895,7 @@ class ViaCheck:
         self.cu = prep(unary_union(cu)) if cu else None
         self.holes = prep(unary_union(holes)) if holes else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
-        self.inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
+        self.inside = prep(unary_union(board.outline).buffer(-edge)) if board.outline else None
 
     def ok(self, x, y):
         from shapely.geometry import Point
@@ -1711,7 +1712,7 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                 moves.append(dict(action="drop_via", type=e["type"], at=(x, y), uuid=it["uuid"]))
                 continue
             if desc.startswith("Via") and mine:
-                P["via_bans"].append((x, y, 0.3))
+                P["via_bans"].append((x, y, rec["_size"][0] / 2))   # its pad: no new via pad within clearance of it
                 moves.append(dict(action="ban_via", type=e["type"], at=(x, y)))
                 continue
             if desc.startswith("Pad"):
