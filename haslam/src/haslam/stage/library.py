@@ -19,7 +19,8 @@ each faces), `pours` (per relative layer and net role: coarse copper polygons in
 outlines less higher-priority zones, plus tracks and pads), `under` (per member and layer: share of its courtyard
 covered by each net role, e.g. ground under the inductor), `symmetry` (split input caps), `sw_area_mm2` (switch
 node copper per layer), `vias` (stage-net vias relative to the nearest member pad of their net), `copper`
-(suggested haslam.stage.copper.synthesize parameters), `judged` (PST2 terms, filled by a judge; None here).
+(suggested haslam.stage.copper.synthesize parameters), `context` (context(): the stackup in physical terms and the
+operating point the stage was laid out for), `judged` (PST2 terms, filled by a judge; None here).
 
 Net roles: vin, sw, gnd, vout, boot (the bootstrap capacitor's controller side), fb, en, nc, other. Member roles:
 hf_cap (the loop's first capacitor), loop_cap (its other capacitors), input_cap, bulk_cap (input capacitors of
@@ -511,7 +512,33 @@ def extract(board, cell, source=None):
         sw_area_mm2=sw_area, vias=vias,
         copper=dict(margin=margin, n_vias=len(near_g), sw_width=round(min(sw_tracks), 3) if sw_tracks else None),
         excite={k: (cell.get("excite") or {}).get(k) for k in ("V", "I", "f_sw_Hz")},
+        context=context(board, cell),
         judged=None)
+
+
+def context(board, cell):
+    """The physical circumstances a stage was laid out for (what a template carries to another board): the stackup
+    seen from the anchor's side (copper thickness per layer, L1 first; dielectric from L1 to the next copper, its
+    reference plane; relative permittivity there) and the operating point (haslam.stage.cells._operating_point: the
+    stage ledger's typical values, else the cell's excite estimate)."""
+    st = board.stackup
+    by = {f.uuid: f for f in board.footprints}
+    anc = by.get(anchor_of(cell))
+    side = getattr(anc, "side", "F") if anc is not None else "F"
+    cu_t, gaps, er = [], [], []
+    if st is not None and st.copper:
+        cu_t, gaps, er = list(st.cu_thickness or []), list(st.gaps or []), list(st.er or [])
+        if side == "B":                                   # anchor-relative: L1 is the anchor's side
+            cu_t, gaps, er = cu_t[::-1], gaps[::-1], er[::-1]
+    from haslam.stage.cells import _operating_point
+    try:
+        op = _operating_point(board, cell)
+    except Exception:  # noqa: BLE001
+        op = {}
+    return dict(stackup=dict(n_copper=len(st.copper) if st is not None and st.copper else None,
+                             source=getattr(st, "source", None), thickness_mm=getattr(st, "thickness", None),
+                             cu_thickness_mm=cu_t, h_ref_mm=gaps[0] if gaps else None, er_ref=er[0] if er else None),
+                operating={k: op.get(k) for k in ("V", "I", "f", "D", "V_out", "dI", "L_ind")})
 
 
 def template_key(t):
@@ -553,7 +580,9 @@ def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), t
     """Templates for `cell` on `board`, best first: same part key first, then same class by pinout similarity
     (>= min_similarity). Leave-project-out: templates whose project is in `exclude_projects`, whose board is in
     `exclude_boards`, or whose source board is a near-duplicate of `board` (MinHash Jaccard >= near_dup) are
-    dropped. Each returned template carries `_match` = dict(by, similarity, score)."""
+    dropped. Each returned template carries `_match` = dict(by, similarity, role_cover, same_layers). The order is
+    compatibility only, not suitability: a template from another stackup, current or voltage is ranked by the caller
+    on the target's own physics."""
     anc, pk, sig = _query(board, cell)
     fp_q = minhash(board_features(board))
     ex_p, ex_b = set(exclude_projects or ()), set(exclude_boards or ())
@@ -581,12 +610,14 @@ def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), t
         for m in t["members"]:
             roles_t[m["role"]] = roles_t.get(m["role"], 0) + 1
         cover = _wjacc(roles_q, roles_t)
-        score = (2.0 if by_ == "part" else 0.0) + sim + cover + (0.5 if s.get("drc_tier") == "board" else 0.0) \
-            + (0.25 if t["stackup"]["n_copper"] == n_cu else 0.0)
         tt = dict(t)
-        tt["_match"] = dict(by=by_, similarity=sim, role_cover=round(cover, 3), score=round(score, 4))
+        tt["_match"] = dict(by=by_, similarity=sim, role_cover=round(cover, 3),
+                            same_layers=t["stackup"]["n_copper"] == n_cu)
         out.append(tt)
-    out.sort(key=lambda t: (-t["_match"]["score"], t["source"].get("board_id") or "", t["source"].get("cell_id") or ""))
+    # compatibility order only (the same part, then the members it covers, then pinout similarity); which template
+    # suits this board is the target's physics to decide (the caller quotes and judges them on the target)
+    out.sort(key=lambda t: (t["_match"]["by"] != "part", -t["_match"]["role_cover"], -t["_match"]["similarity"],
+                            t["source"].get("board_id") or "", t["source"].get("cell_id") or ""))
     return out[:limit] if limit else out
 
 

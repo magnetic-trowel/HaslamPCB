@@ -160,8 +160,9 @@ def legalize_poses(b, cell, info, poses, fills=None):
 
 
 def library_seeds(board_id, b, cell, k=3, library_dir=None):
-    """Top-k library templates for this cell, leave-project-out (the board, its project and its near-duplicates are
-    excluded): [(template id, poses, copper params)]."""
+    """Up to k compatible library templates for this cell (library.match's compatibility order; k is a compute
+    bound: the caller quotes every one on this board and judges the best), leave-project-out (the board, its project
+    and its near-duplicates are excluded): [(template id, poses, copper params, match info)]."""
     from haslam.stage import library as LB
     import library_build as LBB
     lib = library_dir or os.environ.get("HASLAM_STAGE_LIBRARY", os.path.join("/var/tmp", os.environ.get("USER", ""), "pst-library", "lib"))
@@ -181,7 +182,58 @@ def library_seeds(board_id, b, cell, k=3, library_dir=None):
     out = []
     for t in ts[:k]:
         ap = LB.apply(t, b, cell, legalize=False)
-        out.append(("{}:{}".format(t["source"].get("board_id"), t["source"].get("cell_id")), dict(ap), ap.copper))
+        out.append(("{}:{}".format(t["source"].get("board_id"), t["source"].get("cell_id")), dict(ap), ap.copper,
+                    dict(t.get("_match") or {}, stackup=t.get("stackup"), excite=t.get("excite"),
+                         context=t.get("context"), judged_on_source=t.get("judged"))))
+    return out
+
+
+LOG_KNOBS = ("sw_scale", "n_vias")      # spans of a decade or more under --physical-ranges: sampled on a log scale
+
+
+def _suggest(t, n, lo, hi, physical):
+    """One knob from an Optuna trial. Under --physical-ranges the wide copper knobs are sampled on a log scale (equal
+    weight to each factor of two); n_vias, which may be 0, through log(1 + n)."""
+    if physical and n == "n_vias":
+        return int(round(math.expm1(t.suggest_float("n_vias_log1p", 0.0, math.log1p(hi)))))
+    if physical and n in LOG_KNOBS:
+        return t.suggest_float(n, float(lo), float(hi), log=True)
+    if isinstance(lo, int) and isinstance(hi, int):
+        return t.suggest_int(n, lo, hi)
+    return t.suggest_float(n, float(lo), float(hi))
+
+
+def _enq(k, physical):
+    """An enqueued start in the study's own parameter names."""
+    k = dict(k)
+    if physical and "n_vias" in k:
+        k["n_vias_log1p"] = math.log1p(k.pop("n_vias"))
+    return k
+
+
+def _clamp(space, name, v):
+    lo, hi = space[name]
+    v = min(max(v, lo), hi)
+    return int(round(v)) if isinstance(lo, int) and isinstance(hi, int) else float(v)
+
+
+def physical_ranges(b, cell):
+    """Copper knob ranges from this board's own parts (no fixed numbers): `sw_scale` (SW copper width over the
+    narrowest SW pad, as trial_stage applies it) up to the longest side of any SW pad in the stage (the inductor's
+    pad, which grows with its current rating); `n_vias` from 0 (the loop closed on the stage layer) to the number of
+    ground vias of the board's own via rule (size + clearance pitch) that fit in the members' courtyard hull."""
+    from haslam.stage.copper import _net_pads, _via_spec, region_of, stage_info
+    info = stage_info(b, cell)
+    sw = _net_pads(b, info, info["sw"], region_of(b, info, 2.0))
+    dims = [(min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]),
+             max(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1])) for _f, _p, pp in sw]
+    out = {}
+    if dims:
+        sw0, longest = min(d[0] for d in dims), max(d[1] for d in dims)
+        out["sw_scale"] = (1.0, max(1.0 + 1e-6, longest / max(sw0, 1e-3)))
+    size, _drill, clr = _via_spec(b, info["gnd"])
+    area = region_of(b, info, 0.0).area
+    out["n_vias"] = (0, max(1, int(area / (size + clr) ** 2)))
     return out
 
 
@@ -231,6 +283,13 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
+    ap.add_argument("--library-pool", type=int, default=16,
+                    help="compatible templates quoted on this board, the best --library of them judged (compute bound)")
+    ap.add_argument("--library-seed", action="store_true",
+                    help="templates become a layout choice of the search (knob 'layout'), their copper searched here")
+    ap.add_argument("--physical-ranges", action="store_true",
+                    help="copper knob ranges from this board's parts: SW width up to the longest SW pad side, ground "
+                         "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
     ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
                     help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
     a = ap.parse_args(argv)
@@ -273,47 +332,66 @@ def main(argv=None):
         sampler = (optuna.samplers.NSGAIISampler(seed=a.seed, constraints_func=constraints) if a.sampler == "nsga2"
                    else optuna.samplers.TPESampler(seed=a.seed, constraints_func=constraints, multivariate=True))
         study = optuna.create_study(directions=["minimize", "minimize"], sampler=sampler)
+        space = dict({**C.KNOBS, **COPPER_KNOBS})
+        if a.physical_ranges:
+            space.update(physical_ranges(b, cell))
         for d in range(8):                        # one start per inductor direction: the defaults are not a layout
-            study.enqueue_trial(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
-                                     bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0))
+            study.enqueue_trial(_enq(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
+                                     bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0,
+                                     **({"layout": "knobs"} if a.library_seed else {})), a.physical_ranges))
         done, pairs = 0, []
         lib_recs = []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
-            seeds = library_seeds(a.board, b, cell, k=a.library) if a.library else []
+            seeds = library_seeds(a.board, b, cell, k=max(a.library, a.library_pool)) if a.library else []
+            layouts = {}
             if seeds:
                 base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0, rule_no_gnd_under_ind=0,
                             rule_sw_band_mm=0.0)
                 jobs = []
-                for i, (tid, poses, cp) in enumerate(seeds):
-                    kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if kk in cp})
+                for i, (tid, poses, cp, _m) in enumerate(seeds):
+                    kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if cp.get(kk) is not None})
                     jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode), str(tmp / f"lib{i}"), ref_drc, poses,
                                  str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
-                ok = [r for r in staged if r.get("drc_excess") == 0]
-                judged = list(pool.map(trial_judge, [(r, cell, ref_u, a.tol) for r in ok]))
-                for (tid, _p, _c), r in zip(seeds, staged):
-                    rr = next((j for j in judged if j is r or j.get("board") == r.get("board")), r)
+                # the target decides: every template quoted on this board, the best `--library` judged
+                quoted = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
+                                key=lambda i: staged[i]["quote_W"])
+                pick = quoted[:a.library]
+                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol) for i in pick]))
+                for i, r in zip(pick, judged):
+                    staged[i] = r
+                for i, ((tid, poses, cp, m), rr) in enumerate(zip(seeds, staged)):
                     rr["library_template"] = tid
-                    rr["trial"] = "library"
+                    rr["library_match"] = m
+                    rr["trial"] = "library" if i in pick else "library-quote"
                     if rr.get("cost_W") is not None and rr.get("board"):
                         keep = out / f"{tag}.lib-{len(lib_recs)}.kicad_pcb"
                         shutil.copy2(rr["board"], keep)
                         rr["board"] = str(keep)
-                    lib_recs.append(rr)
+                    if i in pick:
+                        lib_recs.append(rr)
                     with open(log_path, "a") as fh:
                         fh.write(json.dumps(rr, default=str) + "\n")
+                if a.library_seed:
+                    for i in quoted:                       # DRC-clean templates, best quote first
+                        tid, poses, cp, _m = seeds[i]
+                        layouts[tid] = poses
+                        study.enqueue_trial(_enq(dict(base, layout=tid, **{kk: _clamp(space, kk, cp[kk])
+                                                                           for kk in ("margin", "n_vias")
+                                                                           if cp.get(kk) is not None}), a.physical_ranges))
             while done < a.trials:
                 n_ask = min(a.batch * a.oversample, a.trials - done)
                 trials, jobs = [], []
                 for i in range(n_ask):
                     t = study.ask()
                     k = {}
-                    for n, (lo, hi) in {**C.KNOBS, **COPPER_KNOBS}.items():
-                        k[n] = t.suggest_int(n, lo, hi) if isinstance(lo, int) and isinstance(hi, int) \
-                            else t.suggest_float(n, float(lo), float(hi))
+                    for n, (lo, hi) in space.items():
+                        k[n] = _suggest(t, n, lo, hi, a.physical_ranges)
+                    if a.library_seed and layouts:
+                        k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
                     trials.append(t)
-                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode), str(tmp / f"w{done + i}"), ref_drc, None,
-                                 str(tmp / "ref.drc.json")))
+                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode), str(tmp / f"w{done + i}"), ref_drc,
+                                 layouts.get(k.get("layout")), str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
@@ -355,7 +433,11 @@ def main(argv=None):
         for p_ in pareto:                          # PST10: does the search stage dominate the library stage?
             p_["dominates_library"] = None if lib_ref is None else bool(
                 p_["values"][0] <= lib_ref["cost_W"] and p_["values"][1] <= lib_ref["emission_u"] * (1 + a.tol))
+        from haslam.stage.library import context as _ctx
         json.dump(dict(board=a.board, cell=cell["id"], yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u),
+                       target_context=_ctx(b, cell), options=dict(library_seed=a.library_seed,
+                                                                  physical_ranges=a.physical_ranges,
+                                                                  library_pool=a.library_pool),
                        library_reference=None if lib_ref is None else dict(
                            template=lib_ref.get("library_template"), cost_W=lib_ref["cost_W"],
                            emission_u=lib_ref["emission_u"], board=lib_ref.get("board")),
