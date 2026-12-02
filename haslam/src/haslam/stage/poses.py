@@ -214,6 +214,7 @@ class Scene:
         self.placed = []          # [(uuid, court polygon)]
         # free-space search (place()): rasterized obstacles per window, built lazily
         self._levels = {}
+        self._kernels = {}
         hull = [c for c in (_court(fp, fp.x, fp.y, fp.rot) for fp in info["fps"]) if c is not None]
         self.stage_box = unary_union(hull).bounds if hull else None
         ob = unary_union(board.outline).bounds if board.outline else None
@@ -410,6 +411,16 @@ class Scene:
             m |= mm
         return m
 
+    def _kernel_of(self, fp, pad, rot, h, mode, g=None):
+        """_kernel of the member's courtyard (pad None) or of one pad at rotation `rot`, cached per Scene."""
+        key = (fp.uuid, pad.number if pad is not None else None, rot, h, mode)
+        hit = self._kernels.get(key)
+        if hit is None:
+            if g is None:
+                g = _court(fp, 0.0, 0.0, rot) if pad is None else _pad_geom(fp, pad, 0.0, 0.0, rot, self.layer)
+            hit = self._kernels[key] = self._kernel(g, h, mode)
+        return hit
+
     @staticmethod
     def _kernel(g, h, mode=""):
         """(kernel, a0, b0): grid offsets (rows a, columns b, from a0/b0) within half a pixel diagonal of g, a shape
@@ -484,12 +495,9 @@ class Scene:
         if c is None:
             F[:] = True
             return F
-        K, a0, b0 = self._kernel(c, h, mode)
-        F |= self._correlate(Oc, K, a0, b0)
+        F |= self._correlate(Oc, *self._kernel_of(fp, None, rot, h, mode, c))
         for p in fp.pads:
-            g = _pad_geom(fp, p, 0.0, 0.0, rot, self.layer)
-            K, a0, b0 = self._kernel(g, h, mode)
-            F |= self._correlate(self._pad_obstacles(lv, p.net, mode)[sl], K, a0, b0)
+            F |= self._correlate(self._pad_obstacles(lv, p.net, mode)[sl], *self._kernel_of(fp, p, rot, h, mode))
         pad = int(math.ceil(self._reach(fp) / h)) + 1
         F[:pad, :] = F[-pad:, :] = True
         F[:, :pad] = F[:, -pad:] = True
@@ -574,9 +582,9 @@ class Scene:
         while True:
             lv = self._level(k)
             h = lv["h"]
-            # the part of the window computed: the fits' box grown by CROP0 * 2^m mm (compute bound), plus the
+            # the part of the window computed: the fits' box grown by CROP0 * 4^m mm (compute bound), plus the
             # member's reach so obstacles of every candidate's shape are in it
-            w = CROP0 * 2 ** m
+            w = CROP0 * 4 ** m
             L0, M0, L1, M1 = lv["inner"]
             bx0, by0 = max(cx0 - w, L0), max(cy0 - w, M0)
             bx1, by1 = min(cx1 + w, L1), min(cy1 + w, M1)
@@ -639,7 +647,7 @@ class Scene:
             if ok or (whole and lv["full"]):
                 break
             if whole:
-                k, m = k + 1, 0
+                k += 1                         # a wider window; the crop keeps its size and grows from there
             else:
                 m += 1
         return None if best is None else best[1:]
