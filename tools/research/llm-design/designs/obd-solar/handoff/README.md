@@ -25,7 +25,7 @@ may be committed. Generated on branch `obd-solar-e2e` with KiCad 10.0.8 and the 
 | `routed-s1/eval/width.json`, `width.txt` | branch-current width gate, length judged piece by piece (FRICTION.md #75): 6 nets too narrow (VBAT 64.2 mm, CHG_OUT 40.0, BB_SW2 25.7, VBUS 18.9, OBD_RAW 6.6, BB_SW1 5.0) | `width_check.py` |
 | `routed-s1/eval/excite.json`, `status.json` | physics evaluation (0.125 mm cell windows): hottest track 199.6 K, VBUS drop 266 mV, U301 Tj 185 C, FB pickup 259 mV, copper loss 1.76 W | `haslam.excite.evaluate`, `haslam.intent status` |
 | `variants/widen/` | `routed-s1` after `power_copper` (widen mode): VBAT 55.9 / VBUS 13.3 / CHG_OUT 9.3 mm too narrow, DRC 4 | `haslam.route.power_copper` |
-| `variants/zones-into-pads/` | after `power_copper --mode vector --vector-out zones --no-neck` (67 zones pour into SMD pads): 41.0 / 8.9 / 4.1 mm (18.3 mm of VBAT under pours), DRC 3 | same |
+| `variants/zones-into-pads/` | after `power_copper --mode vector --vector-out zones --no-neck` (no longer the recipe default: tombstoning, FRICTION.md #78) (67 zones pour into SMD pads): 41.0 / 8.9 / 4.1 mm (18.3 mm of VBAT under pours), DRC 3 | same |
 
 `../width_injections.json` gives the DC current paths the evaluator's plan does not model (OBD feed, VBAT, PV_IN, CHG_OUT,
 switch nodes); `width_check.py` needs it for branch-current judging of those nets.

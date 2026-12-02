@@ -168,6 +168,27 @@ on that branch.
    `share_i` is weak without load facts.
 5. Limits: pour credit uses zone outlines (router outputs store no fills); the human's width is not a route-task input.
 
+## W10. Widths from beyond the net class (`width/beyond-class-2611`)
+
+Post-route passes on `control-w48`'s stored bridge outputs (147 boards, seeds 0, 1; each paired with its untouched output,
+scored by the control's scorer, no routing noise); planned widths as sprints. Write-up:
+`tools/haslamres/experiments/width-beyond-class/` (VERDICT.md, REPLY.md).
+
+| Approach | Width effect [95 %] | Cost | Verdict |
+|---|---|---|---|
+| zones into pads, necks kept (`zones_neck`) | share_x -0.132 [-0.155, -0.110] | none; tombstone -2 | better: design recipe default |
+| zones into pads, `--no-neck` (`zones_pads`) | share_x -0.139 [-0.163, -0.116] | +1,624 tombstone warnings | worse |
+| power_copper widen (`--to-class` alike) | deficit -0.016 to -0.018 | none | better, small |
+| current-sized classes (`width_current_margin`) | deficit +0.004 [-0.007, +0.015] | none | dead end on the corpus: currents known for 499 of 1,682 power nets |
+| role floor 1.5 x class off poured layers (`rf15z`) | deficit -0.026 / -0.021 | cpk 0.787 -> 0.827, starved_thermal +3 | undecided, leaning better |
+| rf15z + zones_neck | share_x 0.446 -> 0.288 (128 boards) | none | better post-pass; rf15z itself undecided |
+
+1. Every planned-width arm raises `share_neck` (+0.02 to +0.08): a wider class meets more pads it cannot enter, and the
+   fork's whole-connection neck retry (W2) keeps the net at the minimum, so the router neck fixes and wider planned widths
+   are complementary.
+2. obd-solar handoff (too narrow mm, VBAT / VBUS / BB_SW2): control 64 / 19 / 26; zones_neck 41 / 10 / 26; widen to class
+   56 / 13 / 17; zones_pads 41 / 9 / 26 with 14 tombstone warnings. CHG_OUT (40 mm) is reached by none.
+
 ## Open questions (for a corpus run)
 
 1. **Class-independent width metric.** Answered in W9. Per power net (corpus nets with a power role, or nets the human drew wider than the

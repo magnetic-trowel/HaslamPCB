@@ -134,11 +134,12 @@ stage power_copper
 if [ "${HASLAM_POWER_COPPER:-1}" = 1 ] && [ -f "$OUT" ]; then
   PC=$OUTD/work/power_copper; mkdir -p "$PC"
   for e in kicad_pro kicad_dru haslam_intent.json; do if [ -f "$OUTD/$STEM.$e" ]; then cp "$OUTD/$STEM.$e" "$PC/$STEM.$e"; fi; done
-  # default: vector copper written as zones that pour into SMD pads (no neck at small lands; THT pads keep their
-  # necks): on obd-solar seed 1 this beat track widening on VBUS (11.8 vs 15.5 mm too narrow) and DRC (3 vs 4
-  # errors). The benchmark's route tasks may not add zones (score.py), design boards may (FRICTION.md #68).
-  # HASLAM_POWER_COPPER_ARGS="" gives the widening pass instead.
-  if $E -m haslam.route.power_copper "$OUT" "$PC/$STEM.kicad_pcb" ${HASLAM_POWER_COPPER_ARGS---mode vector --vector-out zones --no-neck} \
+  # default: vector copper written as zones (zones_neck: power_copper keeps its necks at small lands). On control-w48's
+  # stored outputs (147 boards) it cut the narrow power length share_x by 0.13 at no DRC or completion cost and with
+  # no tombstone increase; pouring into the pads too (--no-neck, the former default) reached the same width but added
+  # 1,624 tombstone warnings (width-beyond-class VERDICT, tools/haslamres/experiments/width-beyond-class). Route tasks
+  # may add zones since score v10. HASLAM_POWER_COPPER_ARGS="" gives the widening pass instead.
+  if $E -m haslam.route.power_copper "$OUT" "$PC/$STEM.kicad_pcb" ${HASLAM_POWER_COPPER_ARGS---mode vector --vector-out zones} \
        --report "$OUTD/eval/power_copper.json" \
        > "$OUTD/eval/power_copper.log" 2>&1 && [ -f "$PC/$STEM.kicad_pcb" ]; then
     cp "$OUT" "$OUTD/work/$STEM.before_power_copper.kicad_pcb" && cp "$PC/$STEM.kicad_pcb" "$OUT"
