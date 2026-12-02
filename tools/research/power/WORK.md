@@ -13,20 +13,20 @@ compared against.
 | Item | What | Status | Branch / owner | Files owned |
 |---|---|---|---|---|
 | PST1 | stage ledger (operating point, device facts, intervals) | to build with PST18 | `pst/facts` | `haslam/src/haslam/stage/ledger.py`, tests |
-| PST2 | objective in physical units | built (stage_terms.py); add k_dev switching, CM drive (PST14) | main thread + `pst/emission` | `tools/research/power/stage_terms.py` (main thread) |
+| PST2 | objective in physical units | built (haslam.stage.terms; K_DEV option); CM drive from PST14 pending | main thread + `pst/emission` | `tools/research/power/stage_terms.py` (main thread) |
 | PST3 | synthesis (families, CP-SAT legalization, local refinement) | copper + pose search built | main thread | `haslam/src/haslam/stage/poses.py`, `p2_stage.py` |
-| PST4 | stage macro in the placer, held copper | to build | main thread, after PST13 | `haslam/src/haslam/stage/macro.py`, placer hook |
-| PST5 | physics in the delivered-board rank | to build | main thread | `haslam/src/haslam/rank.py` (behind a setting) |
+| PST4 | stage macro in the placer, held copper | export to haslam.module/1 + placer hook HASLAM_STAGE_MODULES built; held-copper apply via branch module/power-stage pending (M3) | main thread | `haslam/src/haslam/stage/macro.py`, placer hook |
+| PST5 | physics in the delivered-board rank | built: haslam.stage.rankstage (for restart.py --rank-score, branch plx/rank-physics), rank.physics_board_rank (opt-in) | main thread | `haslam/src/haslam/rank.py` (behind a setting) |
 | PST6 | converter scoreboard | done (pst-p0 RESULT.md) | — | `stage_scoreboard.py`, `stage_report.py` |
 | PST7 | staged plan with gates | ongoing | main thread | experiment PLANs |
 | PST8 | relation to active lines | doc | main thread | design doc |
-| PST9 | port negotiation | to build, after PST4 | main thread | `haslam/src/haslam/stage/ports.py` |
+| PST9 | port negotiation | primitives built (haslam.stage.ports: price curves, damped choice); loop with placer/router pending (M3) | main thread | `haslam/src/haslam/stage/ports.py` |
 | PST10 | library dominance | to build, after PST11 | main thread | `p2_stage.py` |
 | PST11 | per-chip library and retrieval | to build | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
-| PST12 | stage primitives (cells, knobs) | to build | main thread | `haslam/src/haslam/stage/cells.py` |
+| PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization) | main thread | `haslam/src/haslam/stage/cells.py` |
 | PST13 | legality contract | partly built | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
 | PST14 | emission: CM-drive term, vendor rules as knobs | to build | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
-| PST15 | constrained MO-BO and quality-diversity search | to build, after PST12 | main thread | `tools/research/power/search.py` |
+| PST15 | constrained MO-BO and quality-diversity search | built: search.py (Optuna multi-objective TPE/NSGA-II with constraints); smoke queued; QD archive pending | main thread | `tools/research/power/search.py` |
 | PST16 | adjoint copper sensitivity | to build | `pst/adjoint` | `haslam/src/haslam/stage/adjoint.py`, tests |
 | PST17 | judge speed: space mapping, learned screen, judge log | to build | `pst/judge` | `tools/research/power/judge_log.py`, `tools/research/power/surrogate.py` |
 | PST18 | operating facts from datasheets | to build with PST1 | `pst/facts` | as PST1 |
