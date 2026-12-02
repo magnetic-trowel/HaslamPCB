@@ -27,5 +27,13 @@
  "stubs_sn": {
   "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
   "note": "stubs with start_necked left on (the fork's default): the narrow locked stubs seed neckedRouteNets"
+ },
+ "fatpads": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --report {workdir}/report.json",
+  "note": "neckdown + DSN-only landing polygons (bridge fat_pins: pin = pad + pad_stubs corridor); start_necked on"
+ },
+ "fatpads_nostart": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --set start_necked=false --report {workdir}/report.json",
+  "note": "fatpads with start_necked off"
  }
 }

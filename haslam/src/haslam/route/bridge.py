@@ -136,6 +136,8 @@ DEFAULT_OPTS = dict(
                              # VBUS 0 -> 81 % of length at class width on the first route)
                              # (kept true here, so power_width_bench's baseline stays the production default;
                              # the nd_nostart arm sets it false)
+    fat_pins=False,          # DSN only: each small power pad's pin polygon grows by a breakout corridor to where its
+                             # class width fits (haslam.route.pad_stubs.fatten_dsn; power_width_bench arm fatpads)
     neck_floor="min",        # neck_width_um: "min" (the largest legal minimum, as before) or "class" (at least the
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
@@ -314,6 +316,12 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         p.pad_shapes = opts.get("pad_shapes") or "kicad"
         tree = specctra.read(kdsn)
         report["translate"] = translate.apply(tree, p, info)
+        if opts.get("fat_pins"):
+            # landing polygons for small power pads (pad_stubs.fatten_dsn): DSN only, the real pads come back
+            from haslam.board.kicad_file import load as load_board
+            from . import pad_stubs
+            report["fat_pins"] = pad_stubs.fatten_dsn(tree, pad_stubs.plan(load_board(input_path, rules=True)), info)
+            log(f"fat pins: {report['fat_pins']}")
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
         dsn = wd / "board.dsn"
