@@ -1795,7 +1795,7 @@ def _pad_rules(info, p, board_path, opts, sev):
         lands[comp] = [(i, True, pads[i].get("net") or "",
                         p.pad_rules[i].land_w if i in p.pad_rules else PadRule(i, pads[i], p).land_w) for i in idxs]
     necks, series = PC.land_necks(lands, power, ground, net_cur, p.process, margin)
-    if not opts.get("neck", True):
+    if PC.neck_mode(opts.get("neck", True)) == "none":
         necks = {}
     for i, w in necks.items():
         if i in p.pad_rules:

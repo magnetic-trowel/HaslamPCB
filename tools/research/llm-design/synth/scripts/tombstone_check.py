@@ -16,11 +16,13 @@ and that has exactly two numbered SMD pads, each pad's attachment on its own cop
 Warns when exactly one pad is `solid` (solid pour against thermal or tracks), or when one pad's tracks are at least as
 wide as the pad and more than 3x the other pad's copper (tracks, a thermal counted as its spokes' widths). A thermal
 relief against a thin track is not flagged: thermal relief is the usual remedy.
+The rule is haslam/src/haslam/route/tombstone.py's judge(), shared with power_copper's selective necks.
 Prints one line per warning and a summary; --json writes {"checked": N, "warnings": [...]}. Exit 0.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -74,23 +76,17 @@ def attachment(board, fp, pad):
     return out
 
 
-def judge(a, b, pad_w_mm):
-    """Why the two pads' copper is asymmetric, or None. a, b: attachment() records; pad_w_mm: the pads' smaller
-    dimension (mm)."""
-    sa, sb = a["zone"] == "solid", b["zone"] == "solid"
-    if sa != sb:
-        s, o = (a, b) if sa else (b, a)
-        other = (f"a thermal relief ({o['zone_name'] or 'zone'})" if o["zone"] == "thermal" else
-                 f"{o['tracks']} track(s), {o['track_w_mm']:g} mm wide" if o["tracks"] else "no copper")
-        return f"solid pour ({s['zone_name'] or 'zone'}) on one pad, {other} on the other"
-    if not sa:
-        cu = lambda x: x["track_w_mm"] + (x["spokes_w_mm"] if x["zone"] == "thermal" else 0)
-        h, o = (a, b) if cu(a) >= cu(b) else (b, a)
-        # the heavy side's tracks alone are as wide as the pad: a thermal relief is the accepted remedy, not a risk
-        if h["track_w_mm"] >= pad_w_mm and cu(h) > 3 * cu(o):
-            return (f"{h['track_w_mm']:g} mm of track into one pad, {cu(o):g} mm of copper into the other "
-                    f"(pad {pad_w_mm:g} mm)")
-    return None
+def _load_judge():
+    """haslam.route.tombstone (the judge power_copper's selective necks share), loaded by path: KiCad's Python has
+    no haslam venv, and the file is plain Python."""
+    path = Path(__file__).resolve().parents[5] / "haslam/src/haslam/route/tombstone.py"
+    spec = importlib.util.spec_from_file_location("haslam_tombstone", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+judge = _load_judge().judge
 
 
 def check(board, sizes):
