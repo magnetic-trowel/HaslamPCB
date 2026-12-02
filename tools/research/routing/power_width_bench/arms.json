@@ -143,5 +143,13 @@
  "push_blockers+rwrz": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/push_blockers.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --rounds 4",
   "note": "P3: route as rails_whole+rwr+z, move the parts whose pads sit beside too-narrow stretches by the smallest legal step, re-route; up to 4 routes, keep the best"
+ },
+ "all+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room all {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P2 then P1 then P4 (haslam.place.power_room all); then routes as nd_corridor_end"
+ },
+ "all+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room all {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P2 then P1 then P4 (haslam.place.power_room all); then routes as rails_whole+rwr+z"
  }
 }
