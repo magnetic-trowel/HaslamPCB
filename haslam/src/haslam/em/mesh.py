@@ -339,6 +339,9 @@ class Mesh:
             self.part(ta, tb, R=R, L=self.THIN_L_H_PER_MM * length, name=f"bridge:{net}")
             n += 1
         for l, net, ca, cb, length, width in self._end_bridges():
+            k = self.net_id(net)
+            if self.lab[l][ca] != k or self.lab[l][cb] != k:
+                continue                      # as above: a cell another net's copper took since; terminal() would fail
             ma = np.zeros((self.ny, self.nx), bool)
             mb = np.zeros((self.ny, self.nx), bool)
             ma[ca], mb[cb] = True, True
