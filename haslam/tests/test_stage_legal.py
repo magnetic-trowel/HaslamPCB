@@ -262,3 +262,22 @@ def test_held_copper_is_other_stage_pours_and_foreign_fills(tmp_path):
              info["gnd"]: {info["layer"]: [box(140, 140, 141, 141)]}}
     h = C._held_copper(b, info, R, fills, parts, info["gnd"])
     assert h.area == pytest.approx(2.0)                # the VIN pour and the foreign fill on the layer, not GND's own
+
+
+def test_keepout_ring_cannot_open_the_nets_own_pad(tmp_path):
+    # a keepout ring for GND around U1's GND pin (as a rule band around the neighbouring SW pin draws one): the pin is
+    # still joined, by a track through the ring; the pour stays out of the rest of the ring
+    from haslam.route.critical_recheck import pad_poly
+    p = _board(tmp_path, extra=())
+    b = load(p)
+    cell = _cell(b)
+    u1 = [f for f in b.footprints if f.ref == "U1"][0]
+    pin = [q for q in u1.pads if q.number == "4"][0]
+    assert pin.net == "GND"
+    pp = pad_poly(u1, pin, "F.Cu")
+    ring = pp.buffer(0.6).difference(pp.buffer(0.05))
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, keepouts={"GND": {"F.Cu": [ring]}})
+    assert r["unreached"].get("GND", 0) == 0               # (sealed, 1 unreached, before routes could cross)
+    zg = [z.outline for z in _zones(tmp_path / "s.kicad_pcb") if z.net == "GND"]
+    through = sum(z.intersection(ring).area for z in zg)
+    assert 0 < through < 0.5 * ring.area                   # a track's worth of the ring, not a pour over it

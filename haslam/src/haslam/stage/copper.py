@@ -542,7 +542,9 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         if gs:
             ko[n] = _rasterize(unary_union(gs), x0, y0, nx, ny, h) & ~seeds[n]
     nok = {n: ~ko[n] if n in ko else np.ones((ny, nx), bool) for n in seeds}
-    min_w = max(0.2, float(getattr(board.rules, "track_min", 0.0) or 0.0)) if board.rules else 0.25
+    # the board's minimum track width (KiCad's default, 0.2 mm, when the board gives none)
+    min_w = float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0
+    min_w = min_w if min_w > 0 else 0.2
 
     def _jumper(n, comp, tree, fill_ok, notes):
         """A piece of net n the layer cannot reach: a via beside it, a track on the other layer, a via beside the
@@ -604,6 +606,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
 
     def route_all(order, allow_jumper=False):
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
+        forced = notes["_forced"] = {}
         for n in order:
             others = foe.copy()
             for m in seeds:
@@ -618,20 +621,34 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             left = comps[1:]
             while left:
                 best = None
-                # the net's width first; narrower (down to the board's minimum track) only where it does not fit
-                for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
-                    centre_ok = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
-                    for k, comp in enumerate(left):
-                        path = _route(centre_ok, tree, comp)
-                        if path is not None and (best is None or path.sum() < best[1].sum()):
-                            best = (k, path, w)
+                # the net's width first; narrower (down to the board's minimum track) only where it does not fit;
+                # last, a piece the net's keepouts seal off (a rule area around a neighbouring pin) is joined by a
+                # track through them: a keepout keeps the net's pour out, it cannot make the net's own pad open
+                for relax in ((False, True) if n in ko else (False,)):
+                    for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+                        centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
+                        if not relax:
+                            centre_ok &= ~_dilate(~nok[n], w / 2 / h)
+                        for k, comp in enumerate(left):
+                            path = _route(centre_ok, tree, comp)
+                            if path is not None and (best is None or path.sum() < best[1].sum()):
+                                best = (k, path, w, relax)
+                        if best is not None:
+                            break
                     if best is not None:
                         break
                 if best is None:
                     break
-                k, path, w = best
+                k, path, w, relax = best
                 notes["narrowed"] += int(w < w0)
-                tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
+                if relax:
+                    room = inR & ~_dilate(others, c_px)
+                    through = _dilate(path, w / 2 / h) & (room | seeds[n])
+                    forced[n] = forced.get(n, np.zeros((ny, nx), bool)) | through
+                    notes["through_keepout"] = notes.get("through_keepout", 0) + 1
+                    tree |= through | left[k]
+                else:
+                    tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
                 left.pop(k)
             for comp in left:
                 if n in plane_nets:
@@ -722,7 +739,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             rest = np.min(np.stack([D[k] for k in D if k != n]), axis=0) if len(D) > 1 else np.full(dn.shape, np.inf)
             m |= np.isfinite(dn) & (dn + clearance + slack <= rest)
         if n in ko:
-            m &= ~ko[n]
+            m &= ~ko[n] | notes["_forced"].get(n, np.zeros((ny, nx), bool))   # routes laid through the keepouts
         g = _mask_polys(m & inR, x0, y0, h)
         if g is not None and not g.is_empty:
             out[n] = g.buffer(0)
