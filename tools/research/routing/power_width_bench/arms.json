@@ -59,5 +59,57 @@
  "nd_corridor_end": {
   "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
   "note": "nd_rwend + neck_corridor_um 2000: necked retries first search a route with room for the class width beyond 2 mm of the pins"
+ },
+ "rails_first": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "power nets pre-routed at class width by the critical grid router (Prim tree, necks only into lands the class cannot enter), locked; then the baseline bridge"
+ },
+ "rails_first+nd": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "rails_first with the bridge's neckdown"
+ },
+ "rewiden": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "baseline bridge, then up to 3 rounds: each power-net neck chain (narrow run with >= 0.5 mm beyond 1 mm of pads) ripped and its islands re-joined at class width by the critical grid router (necks only into lands); a round kept only when KiCad DRC is no worse"
+ },
+ "rewiden_rip": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden --rip {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "rewiden; a chain with no class-width route may rip unlocked signal copper within 1.5 mm, those nets re-joined by the bridge's last mile"
+ },
+ "rewiden+nd": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden --neckdown {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "rewiden on the neckdown bridge"
+ },
+ "corridor": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py corridor {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "class-width trees (as rails_first) written as haslam-crit: zones less necks and 0.5 mm round small pads, plus locked vias; the bridge routes all and joins them; corridors then become class-width tracks"
+ },
+ "corridor_z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py corridor --keep zones {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "corridor, the corridors kept as zones of the net (priority 50)"
+ },
+ "zones_neck": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py plain {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "baseline bridge + power_copper --mode vector --vector-out zones (W10 zones_neck), kept when DRC is no worse: the reference post-pass"
+ },
+ "rails_first+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "rails_first + zones_neck post-pass"
+ },
+ "rails_first+rw": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden",
+  "note": "rails_first + rewiden rounds on what the bridge necked"
+ },
+ "rails_first+rw+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones",
+  "note": "rails_first + rewiden + zones_neck"
+ },
+ "rails_whole+rwr": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden --rip",
+  "note": "rails_first keeping only nets whose whole tree routes at class width, then rewiden with rip-up"
+ },
+ "rails_whole+rwr+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "rails_whole+rwr + zones_neck post-pass"
  }
 }
