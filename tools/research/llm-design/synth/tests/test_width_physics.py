@@ -118,3 +118,56 @@ def test_drop_allowance_sources():
     assert wc.drop_allowance("V5", nets, None)[0] == pytest.approx(0.5 * 0.02 * 5.5)
     assert wc.drop_allowance("GND", nets, facts)[0] == pytest.approx(0.5 * 0.04 * 5.0)
     assert wc.drop_allowance("SW", nets, None)[0] is None
+
+
+# obd-solar-like ground: J1 feeds VIN through fuse F1 to VBAT, U1 (a converter) loads VBAT and sources VOUT into J2;
+# U9 -> U8 is a 50 mA side load, all the DC plan knows about the ground
+_RAILS = {"VIN": {"J1.1": 3.5, "F1.1": -3.5}, "VBAT": {"F1.2": 3.5, "U1.1": -3.5}, "VOUT": {"U1.5": 2.0, "J2.1": -2.0}}
+_PINS = {"J1": {"GND": ["J1.2"]}, "U1": {"GND": ["U1.3", "U1.4"]}, "J2": {"GND": ["J2.2"]}, "F1": {},
+         "U9": {"GND": ["U9.2"]}, "U8": {"GND": ["U8.2"]}}
+_PLAN = {"U9.2": 0.05, "U8.2": -0.05}
+
+
+def test_derive_ground_mirrors_the_rails():
+    """Loads return their current at their ground pins; the source takes it out, through the fuse to J1; the
+    converter's pins carry input minus output (3.5 - 2 A)."""
+    inj, notes = wc.derive_ground("GND", _RAILS, _PINS)
+    assert inj["J1.2"] == pytest.approx(-3.5)
+    assert inj["U1.3"] + inj["U1.4"] == pytest.approx(1.5)
+    assert inj["J2.2"] == pytest.approx(2.0)
+    assert sum(inj.values()) == pytest.approx(0.0)
+    inj, src, absolute, _n = wc.ground_injections("GND", 4.0, {}, _PLAN, _RAILS, _PINS)
+    assert src == "derived" and absolute
+    assert sum(v for v in inj.values() if v > 0) == pytest.approx(4.0)      # 3.5 A returned, scaled up to i_max
+    assert wc.ground_injections("GND", 4.0, {"J1.2": -1, "J2.2": 1}, _PLAN, _RAILS, _PINS)[1] == "given"
+    assert wc.ground_injections("GND", 4.0, {}, _PLAN, {}, _PINS)[1] == "plan (partial)"
+
+
+def _ground_board(w_return):
+    pads = [_pad("J1.2", 0, 0), _pad("U1.3", 20, 0, 0.6, 0.6), _pad("U1.4", 20, 1.0, 0.6, 0.6), _pad("J2.2", 40, 0),
+            _pad("U9.2", 20, 6, 0.6, 0.6), _pad("U8.2", 26, 6, 0.6, 0.6)]
+    tracks = [_track((0, 0), (20, 0), w_return, "GND"), _track((20, 0), (40, 0), 2.0, "GND"),
+              _track((20, 0), (20, 1.0), 0.4, "GND"), _track((20, 1.0), (20, 6), 0.127, "GND"),
+              _track((20, 6), (26, 6), 0.127, "GND")]
+    return tracks, pads
+
+
+def _judge_gnd(tracks, pads, inj, absolute):
+    return wc.physics_net("GND", tracks, [], pads, {}, inj, 4.0, 10.0, absolute=absolute)
+
+
+def test_derived_ground_return_passes_a_wide_return():
+    """With the plan's 50 mA side flow scaled to 4 A the thin side tracks fail; the derived return puts the current
+    in the wide copper and the side stubs at the 10 % floor."""
+    tracks, pads = _ground_board(2.0)
+    assert _judge_gnd(tracks, pads, _PLAN, False)["physics_fail"]
+    inj, _src, absolute, _n = wc.ground_injections("GND", 4.0, {}, _PLAN, _RAILS, _PINS)
+    assert _judge_gnd(tracks, pads, inj, absolute)["physics_fail"] == []
+
+
+def test_derived_ground_still_fails_a_thin_return():
+    """20 mm of 0.127 mm carrying the 3.5 A input return (scaled up to 4 A) from U1 to J1 fails."""
+    tracks, pads = _ground_board(0.127)
+    inj, _src, absolute, _n = wc.ground_injections("GND", 4.0, {}, _PLAN, _RAILS, _PINS)
+    r = _judge_gnd(tracks, pads, inj, absolute)
+    assert "heat" in r["physics_fail"] and "current_density" in r["physics_fail"]

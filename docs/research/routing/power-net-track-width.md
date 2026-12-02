@@ -219,27 +219,34 @@ net on what its copper does at `i_max`, in the same resistive solve (currents sc
 | neckdown | dense_cross | 12 | 9 | 4 | 4 | 5 | 0 |
 | neckdown | ldo_sot23 | 9 | 2 | 2 | 2 | 0 | 0 |
 | neckdown | obd_u301 | 15 | 13 | 12 | 10 | 3 | 2 |
-| rails_whole+rwr+z | buck / dense / ldo | 33 | 0 | 1 | 0 | 0 | 1 |
-| rails_whole+rwr+z | obd_u301 | 15 | 12 | 14 | 11 | 1 | 3 |
-| all+ndce | dense_cross | 12 | 4 | 2 | 2 | 2 | 0 |
+| rails_whole+rwr+z | buck / dense / ldo | 33 | 0 | 2 | 0 | 0 | 2 |
+| rails_whole+rwr+z | obd_u301 | 15 | 12 | 12 | 9 | 3 | 3 |
+| all+ndce | dense_cross | 12 | 4 | 3 | 2 | 2 | 1 |
 | all+ndce | obd_u301 | 15 | 11 | 9 | 8 | 3 | 1 |
 
-   - ipc only (37): pin entries 0.39-0.55 mm with ≤ 1 mm bare (hottest ≤ 5.2 °C); 0.127 mm stubs at the 10 % floor
+   - ipc only (39): pin entries 0.39-0.55 mm with ≤ 1 mm bare (hottest ≤ 5.2 °C); 0.127 mm stubs at the 10 % floor
      (0.3-0.4 A, ≤ 2.7 °C); ldo_sot23 VIN 0.127 mm, 3.5-7 mm at 1 A (7.2-7.6 °C, 225 A/mm², 20-26 mV of 50); buck VIN
      0.3 mm, 2.3 mm at 2.5 A (8.9 °C, 238 A/mm²) [C].
-   - physics only (10): obd_u301 VBUS 0.127 mm at 2 A within 1 mm of the pads (1.5-2.1 mm, 10-18 °C, 450 A/mm²; W6's pad
-     reach exempted it), ldo_sot23 GND drop 52 mV of 33, dense_cross GND 0.127 mm at 2.5 A (565 A/mm²) [C].
+   - physics only (12): obd_u301 VBUS 0.127 mm at 2 A within 1 mm of the pads (1.5-2.1 mm, 10-18 °C, 450 A/mm²; W6's pad
+     reach exempted it), ldo_sot23 GND drop 52 mV of 33, dense_cross GND with the given 3 A return: 0.127 mm
+     (675 A/mm²), 0.3 mm (286 A/mm²), 1.5 mm × 23 mm dropping 38 mV of 33 [C].
+   - A flow the pours carry whole leaves the tracks at the 10 % floor (before 2026-12-02's ground-return commit it fell
+     back to `i_max` on every piece: obd_u301 rails_whole+rwr+z GND s1, s2 failed on that) [C].
    - The baseline long necks on obd_u301 still fail: BB_SW2 20 mm of 0.127 mm at 3 A, 285 °C; VBAT 17 mm, 318 °C,
      drop 223 mV of 126 [C].
-4. obd-solar handoff (`width_injections.json`; intent beside the board): zones-into-pads fails 6 nets either way, not the
-   same 6. BB_SW1, BB_SW2, OBD_RAW, VBAT, VBUS fail both (0.127 mm stretches of 7.8-155 mm, 78-390 °C, 450-787 A/mm²;
-   VBAT drop 966 mV of 126, VBUS 129 of 75). CHG_OUT passes physics (6.4 °C, 37 mV of 135; on routed-s1 it fails,
-   57.9 mm at 21.7 °C, 140 mV). GND fails physics only: the DC plan's ground flow is 80 mA of small loads, scaled to
-   `i_max` 4 A it puts 1.9-2.7 A through 0.127 mm tracks at U401/U402; with a stated return path in the injections
-   (J301 → U301 → J101.2) GND passes on all five boards (≤ 4.4 °C) [C]. smoke B's VBUS (0.4 mm IPC-narrow) passes
-   physics: 5.3 °C, 56 mV of 75 [C]. The re-run's s2 board (RERUN.md) is not on this host.
-5. Give every high-current net a source and load in `width_injections.json`, grounds included: the scaling trusts the
-   plan's flow shape, and a plan of small loads overstates the tracks [I].
+4. Ground returns: a ground net without `--injections` whose DC plan does not cover `i_max` gets derived injections
+   (`derive_ground`): each rail's loads return their current (rail scaled to its `i_max`) at their pins on that
+   ground; the rail's source takes it out, traced upstream through parts with no ground pin (a fuse, a series FET);
+   a converter's pins carry input minus output; total scaled up to the ground's `i_max` if less. JSON
+   `ground_injections`: given / plan / derived / plan (partial) / fallback. Without it, obd-solar's plan (80 mA of
+   small loads) scaled to 4 A put 1.9-2.7 A through 0.127 mm tracks at U401/U402 and failed GND [C].
+5. obd-solar handoff (`width_injections.json`, no GND entry; intent beside the board): zones-into-pads fails 6 nets on
+   the IPC verdict, 5 on physics. BB_SW1, BB_SW2, OBD_RAW, VBAT, VBUS fail both (0.127 mm stretches of 7.8-155 mm,
+   78-390 °C, 450-787 A/mm²; VBAT drop 966 mV of 126, VBUS 129 of 75). CHG_OUT passes physics (6.4 °C, 37 mV of 135;
+   on routed-s1 it fails, 57.9 mm at 21.7 °C, 140 mV). GND (derived: VBAT 3.5, VBUS 2, BB_SW2 3, +3V3 0.05 A
+   returned, J101.2 the sink through F101) passes on all five boards: ≤ 4.4 °C, ≤ 5.8 mV of 33, 90 A/mm² [C].
+   smoke B's VBUS (0.4 mm IPC-narrow) passes physics: 5.3 °C, 56 mV of 75 [C]. The re-run's s2 board (RERUN.md) is
+   not on this host.
 6. The 280 A/mm² bound is a fusing bound, not a thermal one; buck_tssop baseline s1 fails on it alone (0.3 mm SW at
    3 A, 286 A/mm², 9.4 °C) [C].
 

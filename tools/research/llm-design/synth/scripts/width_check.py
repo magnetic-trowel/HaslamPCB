@@ -26,6 +26,12 @@ Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `ver
     conduction credit stops there (0.127 mm at 3 A is 675 A/mm^2; 0.4 mm at 3 A 214).
   Currents: the same flow shape as below, scaled so the sources inject i_max in total (not the largest track: a net
   whose pours carry the current then puts less on its tracks), with the `--stub` floor.
+  Ground nets (netlist kind ground, or power_copper's grounds): `--injections` for the net if given; else the DC
+  plan's if its sources cover i_max; else derived (`derive_ground`): every rail's loads return their current at
+  their pins on that ground and the rail's source (traced upstream through parts with no ground pin, such as a
+  fuse) takes it out, in amps, scaled up to i_max if the total is less; else the plan's partial flow; else i_max
+  on every piece. JSON `ground_injections` says which (given / plan / derived / plan (partial) / fallback),
+  `ground_rails` what each rail returned. The ipc verdict keeps the plan's ground flow.
 - ipc (the gate until 2026-12, `--verdict ipc`): mm of track narrower than the IPC-2221 width for its current, as
   below; > 0.1 mm fails. Kept as information. It fails a 0.5 mm long, 0.4 mm entry to a 0.4 mm pin beside wide
   copper (a datasheet layout) and exempts any neck within `--neck` of a pad however thin; on long tracks the two
@@ -247,8 +253,9 @@ def drop_allowance(net, nl_nets, intent, split=DROP_SPLIT):
 
 
 def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None, t_of=None, stub=0.1, law="ipc2221",
-                v_allow=None, board_h=1.6, j_max=J_MAX, sliver=0.1):
-    """Physics verdict of one net's routed copper at i_max (module docstring). pads: [(token, geometry, layers)];
+                v_allow=None, board_h=1.6, j_max=J_MAX, sliver=0.1, absolute=False):
+    """Physics verdict of one net's routed copper at i_max (module docstring). absolute: take inj as amps (derived
+    ground returns, ground_injections) instead of scaling the sources to i_net. pads: [(token, geometry, layers)];
     fills: {layer: [polygons]}; inj: {"REF.PAD": A} (with both signs, currents follow the resistive solve scaled so
     the largest piece carries i_net, and the drop is judged; else every piece carries i_net); outer: the outer
     copper layers (None: all); t_of: {layer: copper mm}. Returns drop, hottest rise and current density results."""
@@ -268,7 +275,8 @@ def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None,
     # the net delivers i_max: its sources together inject i_max (the IPC verdict scales the largest track instead,
     # which overstates the tracks of a net whose pours carry most of the current; for one path they agree)
     total = sum(v for v in inj.values() if v > 0)
-    scale = i_net / total if (flow and total > 0 and max(cur, default=0.0) > 0) else 0.0
+    # (a flow the pours carry whole leaves the tracks at the stub floor, not at i_net)
+    scale = (1.0 if absolute else i_net / total) if (flow and total > 0) else 0.0
     if scale:
         r["basis"] = "branch"
     amps = [max(c * scale, stub * i_net) for c in cur] if scale else [i_net] * len(cur)
@@ -405,6 +413,111 @@ def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None,
     return r
 
 
+def rail_flows(inj_by_net, imax, grounds, shape_nets=()):
+    """{rail: {token: A}}: each non-ground net's injections in amps at its worst case. A rail with an i_max is
+    scaled so its sources inject i_max; one without keeps the plan's amps, unless its injections are a shape only
+    (`shape_nets`: from --injections), which then has no magnitude and is left out."""
+    out = {}
+    for net, inj in inj_by_net.items():
+        if net in grounds:
+            continue
+        tot = sum(v for v in inj.values() if v > 0)
+        if tot <= 0 or not any(v < 0 for v in inj.values()):
+            continue
+        if net in imax:
+            k = imax[net] / tot
+        elif net in shape_nets:
+            continue
+        else:
+            k = 1.0
+        out[net] = {t: v * k for t, v in inj.items()}
+    return out
+
+
+def derive_ground(gnd, rails, part_pins, depth=4):
+    """({token: A} on ground net `gnd`, notes): the return currents of `rails` ({rail: {token: A}}, rail_flows).
+    Each load (negative token) injects its current at its part's pins on `gnd` (split evenly); the rail's source
+    parts take the rail's returned total out at their pins on `gnd`, in proportion to what they source. A source
+    with no pin on `gnd` (a fuse, a diode, a series FET) passes the question upstream: the sources of the rails
+    it loads, up to `depth` steps. A regulator is a load on its input rail and a source of its output rail, so its
+    ground pins carry input minus output current. A rail whose loads have no pin on `gnd`, or whose source ground
+    is not found, adds nothing (noted). part_pins: {ref: {net: [tokens]}}."""
+    loads_of, sources_of = defaultdict(set), defaultdict(dict)
+    for rail, inj in rails.items():
+        for tok, v in inj.items():
+            ref = tok.rsplit(".", 1)[0]
+            if v < 0:
+                loads_of[ref].add(rail)
+            elif v > 0:
+                sources_of[rail][ref] = sources_of[rail].get(ref, 0.0) + v
+
+    def ground_of(ref, seen):
+        pins = (part_pins.get(ref) or {}).get(gnd)
+        if pins:
+            return {ref: 1.0}
+        if len(seen) >= depth:
+            return {}
+        out = {}
+        for r2 in loads_of.get(ref, ()):
+            if r2 in seen:
+                continue
+            tot = sum(sources_of[r2].values())
+            for s2, v in sources_of[r2].items():
+                for g, w in ground_of(s2, seen | {r2}).items():
+                    out[g] = out.get(g, 0.0) + w * v / tot
+        return out
+    inj, notes = defaultdict(float), []
+    for rail, flow in sorted(rails.items()):
+        back = 0.0
+        add = defaultdict(float)
+        for tok, v in flow.items():
+            pins = (part_pins.get(tok.rsplit(".", 1)[0]) or {}).get(gnd)
+            if v < 0 and pins:
+                for p in pins:
+                    add[p] += -v / len(pins)
+                back += -v
+        if back <= 0:
+            continue
+        tot = sum(sources_of[rail].values())
+        sinks = defaultdict(float)
+        for s, v in sources_of[rail].items():
+            for g, w in ground_of(s, {rail}).items():
+                sinks[g] += w * v / tot
+        if not sinks:
+            notes.append(f"{rail}: no ground pin of its source on {gnd}")
+            continue
+        norm = sum(sinks.values())
+        for g, w in sinks.items():
+            pins = part_pins[g][gnd]
+            for p in pins:
+                add[p] -= back * w / norm / len(pins)
+        for p, v in add.items():
+            inj[p] += v
+        notes.append(f"{rail}: {back:.3g} A")
+    return {p: v for p, v in inj.items() if abs(v) > 1e-12}, notes
+
+
+def ground_injections(gnd, i_net, given, plan, rails, part_pins):
+    """(injections, source, absolute, notes) of ground net `gnd` for the physics verdict: `given` (--injections) as they
+    are; else the DC plan's when its sources cover i_net; else the rails' returns (derive_ground), in amps, scaled up
+    to i_net when they total less (a derived total above i_net stands: the loads draw it); else the plan's flow
+    scaled to i_net ('plan', partial); else none ('fallback': every piece carries i_net)."""
+    def flows(d):
+        return any(v > 0 for v in d.values()) and any(v < 0 for v in d.values())
+    if given and flows(given):
+        return given, "given", False, []
+    if plan and flows(plan) and sum(v for v in plan.values() if v > 0) >= i_net:
+        return plan, "plan", False, []
+    der, notes = derive_ground(gnd, rails, part_pins)
+    if flows(der):
+        tot = sum(v for v in der.values() if v > 0)
+        k = i_net / tot if tot < i_net else 1.0
+        return {p: v * k for p, v in der.items()}, "derived", True, notes
+    if plan and flows(plan):
+        return plan, "plan (partial)", False, notes
+    return {}, "fallback", False, notes
+
+
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
           law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None):
     from shapely.geometry import LineString
@@ -444,6 +557,19 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     extra = injections or {}
     outer = {pc.sp.cu[0], pc.sp.cu[-1]} if pc.sp.cu else set()
     cu_um = 35.0
+    # ground returns for the physics verdict: every net's flow, each part's pins per net
+    grounds = {n for n, d in nl_nets.items() if d.get("kind") == "ground"} | set(getattr(pc, "ground", ()) or ())
+    part_pins = defaultdict(lambda: defaultdict(list))
+    inj_by_net = {}
+    for n, lst in pads.items():
+        for tk, _g, _l in lst:
+            part_pins[tk.rsplit(".", 1)[0]][n].append(tk)
+        toks = {tk for tk, _g, _l in lst}
+        d = {k: v for k, v in inj_all.items() if k in toks}
+        d.update({k: float(v) for k, v in (extra.get(n) or {}).items()})
+        if d:
+            inj_by_net[n] = d
+    rails = rail_flows(inj_by_net, imax, grounds, shape_nets=set(extra))
     out = {}
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
@@ -495,9 +621,19 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         # ignore slivers between pour edges and pad reach
         r["ipc_verdict"] = "fail" if r["short_mm"] > 0.1 else "pass"
         allow, allow_src = drop_allowance(net, nl_nets, intent, drop_split)
-        ph = physics_net(net, pc.board.tracks, pc.board.vias, pads[net], fills, inj if basis == "branch" else {}, i_net,
+        p_inj, p_abs, g_src = (inj if basis == "branch" else {}), False, None
+        if basis == "branch" and net in grounds:
+            plan_g = {k: v for k, v in inj_all.items() if k in tokens}
+            given_g = {k: float(v) for k, v in (extra.get(net) or {}).items()}
+            p_inj, g_src, p_abs, g_notes = ground_injections(net, i_net, given_g, plan_g, rails, part_pins)
+        ph = physics_net(net, pc.board.tracks, pc.board.vias, pads[net], fills, p_inj, i_net,
                          rise_phys, outer=outer or None, t_of=dict(pc.sp.tcu), stub=stub, law=law, v_allow=allow,
-                         board_h=pc.sp.thickness, j_max=j_max)
+                         board_h=pc.sp.thickness, j_max=j_max, absolute=p_abs)
+        if g_src:
+            ph["ground_injections"] = g_src
+            ph["ground_rails"] = g_notes
+            if g_src == "derived":
+                ph["ground_return_a"] = round(sum(v for v in p_inj.values() if v > 0), 3)
         ph["drop_allow_src"] = allow_src
         ph["physics_basis"] = ph.pop("basis")
         r.update(ph)
@@ -549,8 +685,8 @@ def main(argv=None):
             drop = "drop not judged (no source and load)"
         h = r.get("hot_at") or {}
         heat = (f"hottest {r['hot_rise_c']:.1f} of {r['rise_limit_c']:g} C at ({h['x']:.2f}, {h['y']:.2f}) "
-                f"{h['layer']}, {h['width_mm']:.3f} mm wide stretch of {h['stretch_mm']:.1f} mm, {h['amps']:.2f} A (IPC long-track "
-                f"{h['ipc_rise_c']:.0f} C)") if h else "no tracks"
+                f"{h['layer']}, {h['width_mm']:.3f} mm wide stretch of {h['stretch_mm']:.1f} mm, {h['amps']:.2f} A "
+                f"(IPC long-track {h['ipc_rise_c']:.0f} C)") if h else "no tracks"
         jd = f"J {r['j_a_mm2']:.0f} of {r['j_limit_a_mm2']:.0f} A/mm^2"
         if r.get("j_at"):
             jd += f" at ({r['j_at']['x']:.2f}, {r['j_at']['y']:.2f})"
