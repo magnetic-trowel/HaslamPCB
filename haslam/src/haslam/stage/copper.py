@@ -977,7 +977,8 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
 
 
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
-                slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=()):
+                slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
+                allow_human_copper=True):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -1150,7 +1151,7 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
 
 def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
                      fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
-                     satellites=True, route_first=(), slack=0.0):
+                     satellites=True, route_first=(), slack=0.0, allow_human_copper=True):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
     keepouts: {net or "*": {layer: [Polygon]}}: regions where that net's stage copper (any stage net for "*") must
@@ -1175,7 +1176,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     if fills == "kicad":                      # the board's own zone fills (pcbnew refill)
         from haslam.route.critical_recheck import fills_of
         fills = fills_of(str(src))
-    P = dict(margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
+    P = dict(allow_human_copper=allow_human_copper, margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
              fixed_vias=[])
@@ -1285,10 +1286,11 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                         P["via_hints"] += [(n, it["pos"][0], it["pos"][1]) for it in v["items"]
                                            if it["pos"][0] is not None]
                 moves.append(dict(action="via_to_plane", net=n))
-            elif n not in P["keep_nets"]:
+            elif n not in P["keep_nets"] and P.get("allow_human_copper", True):
                 P["keep_nets"].add(n)
                 moves.append(dict(action="keep_human_copper", net=n))
-        elif n and n not in P["sat_skip"] and any(k.split("@")[0] == n for k in rec.get("satellites") or {}):
+        elif n and n not in P["sat_skip"] and P.get("allow_human_copper", True) and \
+                any(k.split("@")[0] == n for k in rec.get("satellites") or {}):
             P["sat_skip"].add(n)
             moves.append(dict(action="keep_satellite", net=n))
         elif n:

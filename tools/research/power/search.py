@@ -96,7 +96,8 @@ def trial_stage(args):
         rec["synth"] = synthesize(pb, dst, cell, margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"],
                                   n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
-                                  via_in_pad=knobs.get("_via_in_pad"))
+                                  via_in_pad=knobs.get("_via_in_pad"),
+                                  allow_human_copper=False)  # a new design has no human copper to fall back on
         d = drc_counts(dst, work / "cand.drc.json")
         new_err = {t: v - ref_drc["errors"].get(t, 0) for t, v in d["errors"].items() if v > ref_drc["errors"].get(t, 0)}
         rec["drc"] = dict(unconnected=d["unconnected"], new_errors=new_err)
