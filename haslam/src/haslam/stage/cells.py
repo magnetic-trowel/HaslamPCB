@@ -16,9 +16,9 @@ A member is fitted to its two pad targets by a rigid fit over its four rotations
 When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes to
 the legal pose nearest its targets (the fit's least-squares objective) over the whole board (Scene.place), so a member
 is unplaced only when the board has no room for it. aim="ray" instead takes the first legal pose along the knob's
-direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on eleven boards it
-moved members farther from their targets (mean shift +0.3 to +3 mm) without more distinct poses per knob set, so it is
-not the default. Which knobs are best is not judged here:
+direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on ten boards it moved
+members 0 to 2 mm farther from their targets on average for at most 0.06 more distinct poses per knob set (blocked
+directions mostly leave the board and fall back to the nearest pose), so it is not the default. Which knobs are best is not judged here:
 the search (tools/research/power/search.py) asks the copper-aware quote and the evaluator. (A pad-to-pad fast loop
 model scored poses here until its loop L was found to rank trials against the evaluator; tag
 archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it; when one finds
