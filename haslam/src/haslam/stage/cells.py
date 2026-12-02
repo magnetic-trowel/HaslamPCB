@@ -130,12 +130,29 @@ def _operating_point(board, cell):
     except Exception:  # noqa: BLE001 (the ledger is an improvement, the excite estimate a fallback)
         pass
     I, f, V = float(I or 1.0), float(f or 1e6), float(V or 12.0)
+    t_i = ex.get("t_sw_ns")
+    t_i = float(t_i) * 1e-9 if t_i else None
+    try:
+        from haslam.stage.ledger import stage_facts as _sf
+        _ti = (_sf(board, cell).get("t_i_s") or {}).get("value")
+        t_i = float(_ti) if _ti else t_i
+    except Exception:  # noqa: BLE001
+        pass
+    t_i = t_i or 2e-9
+    L_ind = None
+    ind = next((fp for fp in board.footprints if fp.uuid == cell.get("inductor")), None)
+    if ind is not None:
+        from haslam.circuit.values import inductance
+        L_ind = inductance(ind.value)
     cls = cell.get("class") or ""
     if vo and V:
         D = min(0.95, max(0.05, vo / V if cls != "boost" else 1 - V / vo))
     else:
         D = 0.5
-    return dict(I=I, f=f, V=V, D=D, V_out=vo)
+    from haslam.physics.converter import ripple_pp
+    dI = ripple_pp(V, D, L_ind, f) if L_ind else None
+    dI = min(dI, 2 * I) if dI is not None else 0.3 * I      # no inductor value: a 30 % ripple design prior
+    return dict(I=I, f=f, V=V, D=D, V_out=vo, t_i=t_i, L_ind=L_ind, dI=dI)
 
 
 def _plane_height(board, layer):
@@ -183,8 +200,21 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     er = float((board.stackup.er or [4.5])[0]) if board.stackup and board.stackup.er else 4.5
     op = _operating_point(board, cell)
     I, f, V, D = op["I"], op["f"], op["V"], op["D"]
-    I_pk = I * 1.15                                           # peak at turn-off: I + ripple/2 (ripple ~30 % of I)
-    r_sheet = 1.72e-8 / 35e-6                                  # ohm per square, 1 oz outer copper
+    t_i, dI = op["t_i"], op["dI"]
+    I_pk = I + dI / 2                                         # turn-off current: I + ripple/2
+    r_sheet = 1.72e-8 / 35e-6                                  # ohm per square, 1 oz outer copper, DC
+    from haslam.em.skin import slab
+    t_cu = 35e-6
+    # the hot loop's trapezoid current harmonics (as haslam.excite's loss.loop_ac): c_n = (2I/n pi)|sin n pi D|
+    # sinc(n f t_i); each sees R(n f) = R_dc x slab(n f) (one-sided field: copper over its reference plane)
+    harm = []
+    for n_ in range(1, 200):
+        x_ = n_ * f * t_i
+        sinc = math.sin(math.pi * x_) / (math.pi * x_) if x_ > 0 else 1.0
+        c = 2 * I / (n_ * math.pi) * abs(math.sin(n_ * math.pi * D)) * abs(sinc)
+        harm.append((n_, c * c / 2, slab(n_ * f, t_cu)))
+    loop_ac_factor = sum(p_ * fr for _n, p_, fr in harm)       # W per ohm of DC loop resistance
+    ripple_factor = dI * dI / 12 * slab(f, t_cu)               # inductor ripple through the output path at f_sw
     loop_terms = [(u, [pins] if isinstance(pins, str) else list(pins)) for u, pins in cell.get("loop") or []]
     notes["operating_point"] = op
 
@@ -246,7 +276,8 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         """Layout watts of the stage with `member` at (xx, yy, q): 1/2 L I_pk^2 f + I^2 D (1 - D) R_loop + 1/2 C_sw V^2 f
         + the member's own conduction (I^2 R to its nearest same-net pads)."""
         L, R = loop_parts(member, xx, yy, q)
-        P = 0.5 * L * 1e-9 * I_pk * I_pk * f + I * I * D * (1 - D) * R
+        P = 0.5 * L * 1e-9 * I_pk * I_pk * f              # loop inductance energy at each turn-off
+        P += loop_ac_factor * R                             # loop copper at every harmonic of the commutated current
         P += 0.5 * sw_capacitance(member, xx, yy, q) * V * V * f
         return P + path_score(member, xx, yy, q)
 
@@ -262,7 +293,10 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             if not others:
                 continue
             d = min(math.dist((px, py), o) for o in others)
-            tot += I * I * r_sheet * d / max(min(p.size), 0.05)
+            sq = d / max(min(p.size), 0.05)
+            # DC load current, plus the inductor ripple on the switch-node / output path at f_sw (skin)
+            ac = ripple_factor if p.net in (sw, vout) else 0.0
+            tot += (I * I + ac) * r_sheet * sq
         return tot
 
     def put(fp, targets, role):
