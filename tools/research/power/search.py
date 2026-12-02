@@ -163,10 +163,13 @@ def legalize_poses(b, cell, info, poses, fills=None):
     return out, dict(unplaced=unplaced)
 
 
-def library_seeds(board_id, b, cell, k=3, library_dir=None):
-    """Up to k compatible library templates for this cell (library.match's compatibility order; k is a compute
-    bound: the caller quotes every one on this board and judges the best), leave-project-out (the board, its project
-    and its near-duplicates are excluded): [(template id, poses, copper params, match info)]."""
+def library_seeds(board_id, b, cell, k=3, library_dir=None, origins=("human",)):
+    """Up to k compatible library templates for this cell (library.retrieve: compatibility order spread over the
+    operating points and stackups the templates stand for; k is a compute bound: the caller quotes every one on this
+    board and judges the best), leave-project-out over each template's lineage (the board, its project and its
+    near-duplicates are excluded, also as the source of a synthesized template's seed). `origins`: "human" and/or
+    "synthesized" templates. [(template id, poses, copper params, match info)]; a synthesized template's copper
+    params carry the search's copper knob names (COPPER_KNOBS)."""
     from haslam.stage import library as LB
     import library_build as LBB
     lib = library_dir or os.environ.get("HASLAM_STAGE_LIBRARY", os.path.join("/var/tmp", os.environ.get("USER", ""), "pst-library", "lib"))
@@ -180,15 +183,22 @@ def library_seeds(board_id, b, cell, k=3, library_dir=None):
                     proj = LBB.project_key(row)
                     break
     try:
-        ts = LB.match(b, cell, lib, exclude_projects=[proj] if proj else (), exclude_boards=[board_id], limit=k)
+        ts = LB.retrieve(b, cell, lib, exclude_projects=[proj] if proj else (), exclude_boards=[board_id], limit=k,
+                         origins=tuple(origins))
     except Exception:  # noqa: BLE001
         return []
     out = []
     for t in ts[:k]:
         ap = LB.apply(t, b, cell, legalize=False)
-        out.append(("{}:{}".format(t["source"].get("board_id"), t["source"].get("cell_id")), dict(ap), ap.copper,
+        s = t["source"]
+        tid = "{}:{}".format(s.get("board_id"), s.get("cell_id"))
+        if LB.origin(t) == "synthesized":          # one board yields a synthesized template per operating point
+            tid = "synth:{}:{}".format(tid, LB.layout_key(t))
+        out.append((tid, dict(ap), ap.copper,
                     dict(t.get("_match") or {}, stackup=t.get("stackup"), excite=t.get("excite"),
-                         context=t.get("context"), judged_on_source=t.get("judged"))))
+                         context=t.get("context"), judged_on_source=t.get("judged"),
+                         won_at=[dict(point=w.get("point"), operating=w.get("operating"))
+                                 for w in (t.get("variant") or {}).get("won_at") or []] or None)))
     return out
 
 
@@ -348,6 +358,9 @@ def main(argv=None):
     ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
     ap.add_argument("--library-pool", type=int, default=16,
                     help="compatible templates quoted on this board, the best --library of them judged (compute bound)")
+    ap.add_argument("--library-origins", default="human",
+                    help="which library templates to retrieve: human, synthesized or human,synthesized "
+                         "(haslam.stage.library origins; synthesized ones are LIB/synthesized/*.jsonl)")
     ap.add_argument("--library-seed", action="store_true",
                     help="templates become a layout choice of the search (knob 'layout'), their copper searched here")
     ap.add_argument("--physical-ranges", action="store_true",
@@ -418,14 +431,15 @@ def main(argv=None):
         done, pairs = 0, []
         lib_recs = []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
-            seeds = library_seeds(a.board, b, cell, k=max(a.library, a.library_pool)) if a.library else []
+            seeds = library_seeds(a.board, b, cell, k=max(a.library, a.library_pool),
+                                  origins=[o for o in a.library_origins.split(",") if o]) if a.library else []
             layouts = {}
             if seeds:
                 base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0, rule_no_gnd_under_ind=0,
                             rule_sw_band_mm=0.0)
                 jobs = []
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
-                    kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if cp.get(kk) is not None})
+                    kn = dict(base, **{kk: cp[kk] for kk in COPPER_KNOBS if cp.get(kk) is not None})
                     jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode), str(tmp / f"lib{i}"), ref_drc, poses,
                                  str(tmp / "ref.drc.json"), facts))
                 staged = list(pool.map(trial_stage, jobs))
@@ -453,7 +467,7 @@ def main(argv=None):
                         tid, poses, cp, _m = seeds[i]
                         layouts[tid] = poses
                         study.enqueue_trial(_enq(dict(base, layout=tid, **{kk: _clamp(space, kk, cp[kk])
-                                                                           for kk in ("margin", "n_vias")
+                                                                           for kk in COPPER_KNOBS
                                                                            if cp.get(kk) is not None}), a.physical_ranges))
             while done < a.trials:
                 n_ask = min(a.batch * a.oversample, a.trials - done)
@@ -512,6 +526,7 @@ def main(argv=None):
         from haslam.stage.library import context as _ctx
         json.dump(dict(board=a.board, cell=cell["id"], yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u),
                        target_context=_ctx(b, cell), options=dict(library_seed=a.library_seed,
+                                                                  library_origins=a.library_origins,
                                                                   physical_ranges=a.physical_ranges,
                                                                   library_pool=a.library_pool),
                        facts=facts, set_values=a.set_value,
