@@ -24,6 +24,18 @@ def test_start_necked_is_the_forks_default_and_can_be_turned_off():
     assert bridge.router_settings(_plan(), _opts(start_necked=False))["autorouter.start_necked"] == "false"
 
 
+def test_neck_rewiden_and_corridor_settings_are_off_by_default():
+    s = bridge.router_settings(_plan(), _opts())
+    assert not any(k.startswith(("autorouter.neck_rewiden", "autorouter.neck_corridor")) for k in s)
+    # neck_rewiden_end only with neck_rewiden
+    assert "autorouter.neck_rewiden_end" not in bridge.router_settings(_plan(), _opts(neck_rewiden_end=True))
+    s = bridge.router_settings(_plan(), _opts(neck_rewiden=3, neck_rewiden_end=True, neck_corridor_um=2000))
+    assert s["autorouter.neck_rewiden"] == "3"
+    assert s["autorouter.neck_rewiden_end"] == "true"
+    assert s["autorouter.neck_rewiden_keepout_um"] == "2000"
+    assert s["autorouter.neck_corridor_um"] == "2000"
+
+
 def test_neck_floor_class_raises_the_neck_to_the_narrowest_class_width():
     assert bridge.router_settings(_plan(), _opts())["neck_width_um"] == "127"
     assert bridge.router_settings(_plan(), _opts(neck_floor="class"))["neck_width_um"] == "250"
