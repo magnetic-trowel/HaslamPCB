@@ -26,6 +26,7 @@ from __future__ import annotations
 import math
 
 from haslam.physics import converter as CV
+from haslam.physics import criteria as CR
 
 from .beliefs import Param, intent_value, lookup
 
@@ -80,7 +81,19 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     elif vb:
         out["V"] = _p(L, sid, "V_V", *vb, "V", "board", f"rail {s.meta.get('bus')}: its name, regulator or divider")
     else:
-        out["V"] = _p(L, sid, "V_V", 12.0, 3.3, 48.0, "V", "prior", "bus voltage unknown")
+        # no rail voltage: the class prior, capped at V_abs / RATING_MARGIN when the switch's rating is known (the
+        # facts' or the part table's), the rule haslam.physics.priors.cell_v_in applies for the placer: a part is not
+        # run above its rating and E5 rates parts one step above 1.25 x their bus. Uncapped, a 20-25.5 V part had a
+        # 48 V corner, past its own rating, where the overshoot headroom 0.85 V_abs - V was negative (u ~ 1e3,
+        # docs/research/physics/component-priors.md#overshoot)
+        va = _rating(intent, sid, st, brief, tab)
+        cap = va / CR.RATING_MARGIN if va else None
+        if cap and cap < 48.0:
+            out["V"] = _p(L, sid, "V_V", min(12.0, cap), min(3.3, cap), cap, "V", "prior",
+                          f"bus voltage unknown; class prior capped at V_abs / {CR.RATING_MARGIN:g} = {cap:.3g} V "
+                          f"(switch rating {va:g} V)")
+        else:
+            out["V"] = _p(L, sid, "V_V", 12.0, 3.3, 48.0, "V", "prior", "bus voltage unknown")
     vin_net = st.get("vin") if cls == "boost" and st.get("vin") else vin_net
     vi = volts(vin_net) if vin_net else None
     icell = ((intent or {}).get("cells") or {}).get(sid) or {}
@@ -221,6 +234,16 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         t, lo, hi, src = tab["v_sw_max_V"]
         out["V_max"] = _p(L, sid, "V_max_V", t, lo, hi, "V", "part_table", src)
     return out
+
+
+def _rating(intent, sid, st, brief, tab):
+    """The switch's rating (V) the cell's V_max param takes below: the facts', else the part table's lowest; None."""
+    rated = switch_rating(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
+    if rated:
+        return rated[0]
+    if "v_sw_max_V" in tab:
+        return tab["v_sw_max_V"][1]
+    return None
 
 
 def cell_facts(intent, sid, ctrl_ref):
