@@ -42,12 +42,12 @@ def _limits_ok(u, ref, keys, tol):
     return max([0.0] + [u.get(k, 0.0) - max(1.0, ref.get(k, 0.0)) * (1 + tol) for k in keys if k in u])
 
 
-def trial_eval(args):
-    """One trial in a worker process: returns a JSON-able record."""
-    (src, cell, knobs, work, ref_drc, ref_u, tol) = args
+def trial_stage(args):
+    """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation)."""
+    (src, cell, knobs, work, ref_drc) = args
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
-    from haslam.excite.evaluate import evaluate
+    from haslam.excite.cellquote import quote_cells
     from haslam.stage import cells as C
     from haslam.stage import terms as T
     from haslam.stage.copper import _net_pads, region_of, stage_info, synthesize
@@ -57,8 +57,7 @@ def trial_eval(args):
     try:
         b = load(src)
         info = stage_info(b, cell)
-        mk = {k: knobs[k] for k in C.KNOBS}
-        poses, notes = C.poses(b, cell, info, mk)
+        poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS})
         rec["unplaced"] = notes["unplaced"]
         work = Path(work)
         work.mkdir(parents=True, exist_ok=True)
@@ -76,20 +75,54 @@ def trial_eval(args):
         new_err = {t: v - ref_drc["errors"].get(t, 0) for t, v in d["errors"].items() if v > ref_drc["errors"].get(t, 0)}
         rec["drc"] = dict(unconnected=d["unconnected"], new_errors=new_err)
         rec["drc_excess"] = max(0, d["unconnected"] - ref_drc["unconnected"]) + sum(new_err.values())
+        rec["board"] = str(dst)
+        rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
-            ev = evaluate(str(dst), drc=str(work / "cand.drc.json"), log=lambda *a: None)
-            v = T.full_view(ev, cell["id"])
-            rec["cost_W"] = T.cost_W(v)
-            rec["limit_u"] = T.limit_u(v)
-            rec["cell_row"] = v["cell_row"]
-            rec["emission_u"] = max([rec["limit_u"].get(k, 0.0) for k in EMISSION] + [0.0])
-            rec["other_excess"] = _limits_ok(rec["limit_u"], ref_u, OTHER, tol)
-            rec["board"] = str(dst)
+            rows = quote_cells(str(dst), drc=rec["drc_path"], log=lambda *a: None, only=[cell["id"]])
+            r = next((x for x in rows if T._is_cell(x.get("source"), cell["id"])), None) or {}
+            rec["quote"] = {k: r.get(k) for k in ("state", "L_nH", "R_mohm")}
+            ex = cell.get("excite") or {}
+            I, f = ex.get("I") or 1.0, ex.get("f_sw_Hz") or 1e6
+            if r.get("state") == "ok" and r.get("L_nH") is not None:
+                rec["quote_W"] = 0.5 * r["L_nH"] * 1e-9 * I * I * f + I * I * 0.25 * (r.get("R_mohm") or 0) * 1e-3
     except Exception as e:  # noqa: BLE001
         rec["error"] = f"{type(e).__name__}: {e}"[:300]
         rec["tb"] = traceback.format_exc()[-800:]
-    rec["s"] = round(time.time() - t0, 1)
+    rec["stage_s"] = round(time.time() - t0, 1)
     return rec
+
+
+def trial_judge(args):
+    """Phase 2: the full evaluator on a staged candidate."""
+    (rec, cell, ref_u, tol) = args
+    from haslam.excite.evaluate import evaluate
+    from haslam.stage import terms as T
+    t0 = time.time()
+    try:
+        ev = evaluate(rec["board"], drc=rec["drc_path"], log=lambda *a: None)
+        v = T.full_view(ev, cell["id"])
+        rec["cost_W"] = T.cost_W(v)
+        rec["limit_u"] = T.limit_u(v)
+        rec["cell_row"] = v["cell_row"]
+        rec["emission_u"] = max([rec["limit_u"].get(k, 0.0) for k in EMISSION] + [0.0])
+        rec["other_excess"] = _limits_ok(rec["limit_u"], ref_u, OTHER, tol)
+        rec["fidelity"] = "full"
+    except Exception as e:  # noqa: BLE001
+        rec["judge_error"] = f"{type(e).__name__}: {e}"[:300]
+    rec["judge_s"] = round(time.time() - t0, 1)
+    return rec
+
+
+def _fit(pairs):
+    """log(full) = a + b log(quote) by least squares over judged pairs; (a, b) or None with < 3 pairs."""
+    import numpy as np
+    pairs = [(q, f) for q, f in pairs if q and f and q > 0 and f > 0]
+    if len(pairs) < 3:
+        return None
+    x = np.log([q for q, _ in pairs])
+    y = np.log([f for _, f in pairs])
+    b, a = np.polyfit(x, y, 1)
+    return float(a), float(b)
 
 
 def main(argv=None):
@@ -98,7 +131,8 @@ def main(argv=None):
     ap.add_argument("board")
     ap.add_argument("--cells", default="")
     ap.add_argument("--trials", type=int, default=60)
-    ap.add_argument("--batch", type=int, default=4)
+    ap.add_argument("--batch", type=int, default=4, help="trials judged by the full evaluator per round")
+    ap.add_argument("--oversample", type=int, default=3, help="trials staged and quoted per judged trial")
     ap.add_argument("--sampler", default="tpe", choices=("tpe", "nsga2"))
     ap.add_argument("--human-from", default="", help="scoreboard JSONL with the human stage's views (yardstick only)")
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
@@ -140,28 +174,47 @@ def main(argv=None):
                    else optuna.samplers.TPESampler(seed=a.seed, constraints_func=constraints, multivariate=True))
         study = optuna.create_study(directions=["minimize", "minimize"], sampler=sampler)
         study.enqueue_trial(dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=8, bias=0.0))
-        done = 0
+        done, pairs = 0, []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
             while done < a.trials:
+                n_ask = min(a.batch * a.oversample, a.trials - done)
                 trials, jobs = [], []
-                for i in range(min(a.batch, a.trials - done)):
+                for i in range(n_ask):
                     t = study.ask()
                     k = {}
                     for n, (lo, hi) in {**C.KNOBS, **COPPER_KNOBS}.items():
                         k[n] = t.suggest_int(n, lo, hi) if isinstance(lo, int) and isinstance(hi, int) \
                             else t.suggest_float(n, float(lo), float(hi))
                     trials.append(t)
-                    jobs.append((str(src), cell, k, str(tmp / f"w{done + i}"), ref_drc, ref_u, a.tol))
-                for t, rec in zip(trials, pool.map(trial_eval, jobs)):
-                    feasible = "cost_W" in rec and rec["cost_W"] is not None
-                    cons = [float(rec.get("drc_excess", 1.0) if "drc_excess" in rec else 1.0),
-                            float(rec.get("other_excess", 0.0)) if feasible else 1.0]
+                    jobs.append((str(src), cell, k, str(tmp / f"w{done + i}"), ref_drc))
+                staged = list(pool.map(trial_stage, jobs))
+                # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
+                order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
+                               key=lambda i: staged[i]["quote_W"])
+                pick = order[:a.batch]
+                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol) for i in pick]))
+                for i, r in zip(pick, judged):
+                    staged[i] = r
+                    if r.get("cost_W"):
+                        pairs.append((r["quote_W"], r["cost_W"]))
+                fit = _fit(pairs)
+                for t, rec in zip(trials, staged):
+                    full = rec.get("fidelity") == "full" and rec.get("cost_W") is not None
+                    if full:
+                        vals = [rec["cost_W"], rec["emission_u"]]
+                        cons = [float(rec["drc_excess"]), float(rec.get("other_excess", 0.0))]
+                    elif rec.get("quote_W") is not None:
+                        est = math.exp(fit[0] + fit[1] * math.log(rec["quote_W"])) if fit else rec["quote_W"]
+                        rec["fidelity"], rec["cost_est_W"] = "quote", est
+                        vals = [est, 1e3]                    # emission unknown at quote fidelity: never preferred
+                        cons = [0.0, 0.0]
+                    else:
+                        vals, cons = [1e3, 1e6], [float(rec.get("drc_excess", 1.0) or 1.0), 1.0]
                     t.set_user_attr("constraints", cons)
-                    vals = [rec["cost_W"], rec["emission_u"]] if feasible else [1e3, 1e6]
+                    t.set_user_attr("fidelity", rec.get("fidelity", "none"))
                     study.tell(t, vals)
-                    rec["trial"] = t.number
-                    rec["constraints"] = cons
-                    if feasible and rec.get("board"):
+                    rec["trial"], rec["constraints"] = t.number, cons
+                    if full and rec.get("board"):
                         keep = out / f"{tag}.t{t.number}.kicad_pcb"
                         shutil.copy2(rec["board"], keep)
                         rec["board"] = str(keep)
@@ -169,7 +222,7 @@ def main(argv=None):
                         fh.write(json.dumps(rec, default=str) + "\n")
                 done += len(trials)
         pareto = [dict(trial=t.number, values=t.values, knobs=t.params) for t in study.best_trials
-                  if all(c <= 0 for c in t.user_attrs.get("constraints", [1]))]
+                  if all(c <= 0 for c in t.user_attrs.get("constraints", [1])) and t.user_attrs.get("fidelity") == "full"]
         json.dump(dict(board=a.board, cell=cell["id"], yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u),
                        pareto=pareto), open(out / f"{tag}.pareto.json", "w"), indent=1, default=str)
     return 0
