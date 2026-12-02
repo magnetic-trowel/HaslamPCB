@@ -124,7 +124,9 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
 
     def put(fp, targets, role):
         x, y, r = _fit(fp, targets, (0.0, 90.0, 180.0, 270.0))
-        got = _legalize(sc, fp, x, y, r, placed, max_shift=max_shift)
+        c0 = _court(fp, fp.x, fp.y, fp.rot)
+        size = math.hypot(c0.bounds[2] - c0.bounds[0], c0.bounds[3] - c0.bounds[1]) if c0 is not None else 2.0
+        got = _legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(max_shift, 1.5 * size))
         notes["roles"][fp.ref] = role
         if got is None:
             notes["unplaced"].append(fp.ref)

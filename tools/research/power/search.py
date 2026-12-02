@@ -59,6 +59,10 @@ def trial_stage(args):
         info = stage_info(b, cell)
         poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS})
         rec["unplaced"] = notes["unplaced"]
+        if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
+            rec["drc_excess"] = 10 * len(notes["unplaced"])
+            rec["stage_s"] = round(time.time() - t0, 1)
+            return rec
         work = Path(work)
         work.mkdir(parents=True, exist_ok=True)
         pb = work / "poses.kicad_pcb"
@@ -173,7 +177,9 @@ def main(argv=None):
         sampler = (optuna.samplers.NSGAIISampler(seed=a.seed, constraints_func=constraints) if a.sampler == "nsga2"
                    else optuna.samplers.TPESampler(seed=a.seed, constraints_func=constraints, multivariate=True))
         study = optuna.create_study(directions=["minimize", "minimize"], sampler=sampler)
-        study.enqueue_trial(dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=8, bias=0.0))
+        for d in range(8):                        # one start per inductor direction: the defaults are not a layout
+            study.enqueue_trial(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
+                                     bias=0.0))
         done, pairs = 0, []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
             while done < a.trials:
