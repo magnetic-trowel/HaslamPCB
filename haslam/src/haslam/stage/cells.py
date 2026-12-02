@@ -17,7 +17,7 @@ legalized to the legal pose (haslam.stage.poses.Scene: courtyards, other nets' c
 are closest to their targets (the fit's own least-squares objective), found by a spiral search around the fit. Which
 knobs are best is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the
 evaluator. (A pad-to-pad fast loop model scored poses here until its loop L was found to rank trials against the
-evaluator; tag dead-end/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed
+evaluator; tag archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed
 before it. `poses(...)` returns ({uuid: (x, y, rot, side)}, notes); notes list members that could not be legalized
 within `max_shift` (they keep their pose on the input board and the caller decides).
 """

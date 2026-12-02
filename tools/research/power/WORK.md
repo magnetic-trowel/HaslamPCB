@@ -23,7 +23,7 @@ compared against.
 | PST9 | port negotiation | primitives built (haslam.stage.ports: price curves, damped choice); loop with placer/router pending (M3) | main thread | `haslam/src/haslam/stage/ports.py` |
 | PST10 | library dominance | built in search.py: top-3 library stages (leave-project-out, legalized by the stage scene) judged first; Pareto members flagged dominates_library | main thread | `p2_stage.py` |
 | PST11 | per-chip library and retrieval | built (merged): 252 templates / 281 boards, data local | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
-| PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization) | main thread | `haslam/src/haslam/stage/cells.py` |
+| PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization to the pose closest to the pad targets; fast pose score dropped, human-parity doc section 6) | main thread | `haslam/src/haslam/stage/cells.py` |
 | PST13 | legality contract | built (merged): KiCad-fill check + repair loop, jumpers, satellites, keepouts; 72/81 DRC-clean on 6 boards (shiogw moved: 0/9) | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
 | PST14 | emission: CM-drive term, vendor rules as knobs | built (merged); keepouts await PST13's copper hook | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
 | PST15 | constrained MO-BO and quality-diversity search | built: search.py (Optuna multi-objective TPE/NSGA-II with constraints); smoke queued; QD archive pending | main thread | `tools/research/power/search.py` |

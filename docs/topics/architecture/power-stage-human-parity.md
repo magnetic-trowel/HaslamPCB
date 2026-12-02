@@ -66,6 +66,42 @@ yardstick and against the others:
 - Corpus coverage for PST11: 404 of 14,597 corpus boards carry at least one of 23 common controllers (XL4015, MP1584, LM2596, TPS5430/54331/563200/562200, AP6320x, MP2307, MT3608, TPS61023, LMR33630/14030, SY8089, RT8059, TLV62569, TPS62130, LTC3115, MAX17501, MP2359, AOZ1282, TPS5450; part-number grep, 2026-12-01); per-controller counts, and how many are DRC-clean human layouts usable as templates, are the next count.
 - P0 on the remaining S1 boards, P2 on the last S2 jobs.
 
+## 6. Dropped inside this line
+
+### Fast pad-to-pad pose score (PST12 legalizer)
+
+**Did not work** (2026-12-02). Code: tag `archive/pst-fast-pose-score` (`haslam/src/haslam/stage/cells.py`).
+
+- **Tried:** the PST12 legalizer chose among legal poses by layout watts from a fast model: the hot loop as straight strips
+  between the loop's terminals (pad centroids) at the narrower pad's width, `physics.fastloop` with plane images,
+  ½ L I_pk² f + R at the loop's harmonics + ½ C_sw V² f + I² R of each member's connections. Fixed before dropping:
+  pad widths from the real pad copper (custom pads had read their 0.1 mm anchor size), a ground hop that would overlap
+  another net's hop (distance < (w₁ + w₂)/2 + the board's clearance) sent through vias to the plane, and every ground
+  hop taking the cheaper of top copper and the plane.
+- **Evidence:** Spearman of fast L against the evaluator's L_loop over the saved trial boards of the 7 S2 boards
+  (149 boards):
+
+  | Board | n | fast model (as first built) | fast model (fixed) | copper-aware quote |
+  |---|---|---|---|---|
+  | ADP2384 | 18 | −0.42 | −0.50 | 0.97 |
+  | bq25306 | 33 | −0.27 | −0.17 | 0.95 |
+  | feastorg | 8 | 0.76 | 0.69 | 0.86 |
+  | XL4015 | 30 | 0.89 | 0.73 | 0.98 |
+  | qubik | 14 | −0.94 | −0.52 | 0.98 |
+  | murex | 16 | −0.51 | −0.56 | 0.94 |
+  | canhat | 30 | −0.31 | −0.30 | 0.97 |
+
+  On bq25306 it turned the PMID input cap 180° from the human's orientation (fast score 54.8 vs 65.3 mW for the
+  human's, through a bowtie loop whose ground hop passed 0.01 mm from the PMID pin); the evaluator gave the human
+  orientation 1.47 nH against 1.74 nH, and every one of 48 trials failed the overshoot limit.
+- **Why dropped:** the loop L of a stage is set by its copper (pour widths, return path, vias), which a pad-to-pad
+  model does not see; the quote, which runs on the synthesized copper, ranks trials at 0.86-0.98. The legalizer now
+  keeps the legal pose closest to the knobs' pad targets, and the search chooses between knob settings with the quote
+  and the evaluator.
+- **Reopen if:** a fast model built on the copper the synthesizer will draw (pours, vias) reaches the quote's rank
+  correlation at a cost a ring search can afford.
+- **Source:** `/var/tmp/$USER/pst/fastcal/fastcal.json` (host), script beside it.
+
 ## Sources
 
 - Repo: [power-stage-synthesis](power-stage-synthesis.md), [hot-loop-evaluation](../physics/hot-loop-evaluation.md), [fields-emi-budget](../physics/fields-emi-budget.md), [dead-ends-2611b §3](../../research/dead-ends-2611b.md) (strip quote), [audit-2611b](../../research/audit-2611b.md#one-way-stage-boundaries); experiments `~/haslam-baselines/experiments/pst-p0`, `pst-p2`.
