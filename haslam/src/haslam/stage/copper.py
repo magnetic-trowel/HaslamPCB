@@ -658,13 +658,37 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     return out, notes
 
 
+import contextvars
+
+_VIP = contextvars.ContextVar("stage_via_in_pad", default="warn")    # set by synthesize (haslam.stage.options)
+
+
+def vias_in_pads(board, nets=None):
+    """[(ref.pad, net, x, y)] of vias (of `nets`, else any) whose hole lies inside an SMD pad of the via's own net."""
+    from shapely.geometry import Point
+    from haslam.route.critical_recheck import pad_poly
+    out = []
+    pads = [(fp, p) for fp in board.footprints for p in fp.pads if not p.drill and p.net]
+    for v in board.vias:
+        if nets is not None and v.net not in nets:
+            continue
+        pt = Point(v.x, v.y)
+        for fp, p in pads:
+            if p.net == v.net and any(L in (p.layers or []) for L in ("F.Cu", "B.Cu")):
+                L = "F.Cu" if "F.Cu" in p.layers else "B.Cu"
+                if pad_poly(fp, p, L).contains(pt):
+                    out.append((f"{fp.ref}.{p.number}", v.net, round(v.x, 3), round(v.y, 3)))
+                    break
+    return out
+
+
 class ViaCheck:
     """Where a through via of `net` may go: its pad keeps `clearance` from every other net's copper on every copper
     layer (tracks, pads, vias), its hole keeps the board's hole clearance from every hole and from other nets' pads,
     and it stays inside the outline less the edge clearance. Items in `removed` (uuids the cut deletes) do not count;
     `extra` geometries (other nets' copper the synthesis adds) and `banned` areas (spots KiCad rejected) do."""
 
-    def __init__(self, board, net, size, drill, clearance, removed=(), extra=(), banned=()):
+    def __init__(self, board, net, size, drill, clearance, removed=(), extra=(), banned=(), pads_block=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
@@ -702,6 +726,14 @@ class ViaCheck:
             if k.vias and k.outline is not None:
                 cu.append(k.outline)
         cu += list(extra or ()) + list(banned or ())
+        if pads_block if pads_block is not None else _VIP.get() == "forbid":
+            # via-in-pad forbidden: every SMD pad (any net, the via's own included) is an obstacle for a via's barrel
+            for fp in board.footprints:
+                for p in fp.pads:
+                    if not p.drill:
+                        for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
+                            if L in (p.layers or []):
+                                cu.append(pad_poly(fp, p, L))
         self.cu = prep(unary_union(cu)) if cu else None
         self.holes = prep(unary_union(holes)) if holes else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
@@ -1087,9 +1119,38 @@ def _merge_keepouts(*ks):
     return out
 
 
-def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None, fills="kicad",
-               keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5, satellites=True,
-               route_first=(), slack=0.0):
+def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
+    """synthesize_stage(...) with the design's via-in-pad option (haslam.stage.options): "forbid" keeps every stage
+    via out of SMD pads; the record lists the stage's vias in pads ("via_in_pad") and, under "warn", "warnings"."""
+    from haslam.stage.options import via_in_pad as _opt
+    mode = via_in_pad or _opt(src)
+    tok = _VIP.set(mode)
+    try:
+        rec = synthesize_stage(src, dst, cell, *args, **kw)
+    finally:
+        _VIP.reset(tok)
+    try:
+        from haslam.board.kicad_file import load
+        b2 = load(dst)
+        info2 = stage_info(b2, cell)
+        vip = vias_in_pads(b2, set(info2["nets"]))
+    except Exception as e:  # noqa: BLE001 (the report is diagnostic)
+        vip = []
+        rec["via_in_pad_error"] = f"{type(e).__name__}: {e}"[:200]
+    rec["via_in_pad_mode"] = mode
+    rec["via_in_pad"] = vip
+    if vip and mode == "warn":
+        import sys as _sys
+        msg = f"stage {cell.get('id')}: {len(vip)} via(s) in SMD pads ({', '.join(v[0] for v in vip[:6])}): needs filled, " \
+              f"capped vias at the fab; set knobs.stage.via_in_pad to 'forbid' to avoid, 'allow' to silence"
+        rec.setdefault("warnings", []).append(msg)
+        print("warning: " + msg, file=_sys.stderr)
+    return rec
+
+
+def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
+                     fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
+                     satellites=True, route_first=(), slack=0.0):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
     keepouts: {net or "*": {layer: [Polygon]}}: regions where that net's stage copper (any stage net for "*") must
@@ -1201,8 +1262,9 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                                  if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
                 if pick is None:
                     # a piece too thin for a via of its own: a via in one of its pads (the pad is the net's copper)
-                    pick = next(((p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == n and not p.drill
-                                 and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y)), None)
+                    pick = None if _VIP.get() == "forbid" else next(
+                        ((p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == n and not p.drill
+                         and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y)), None)
                 if pick is not None:
                     P["fixed_vias"].append((n, pick[0], pick[1]))
                     got += 1

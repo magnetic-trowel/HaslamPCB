@@ -170,7 +170,7 @@ def _pads_on(fp, net):
     return [p for p in fp.pads if p.net == net]
 
 
-def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0):
+def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None):
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
     members = _order(cell, movable(board, cell, info))
@@ -179,7 +179,11 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         return {}, notes
     if clearance is None:
         clearance = max(0.15, float(getattr(board.rules, "clearance", 0.0) or 0.0)) if board.rules else 0.2
-    sc = Scene(board, cell, info, members, clearance, fills=fills)
+    if via_in_pad is None:
+        from haslam.stage.options import via_in_pad as _vip
+        via_in_pad = _vip(getattr(board, "path", None))
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad)
+    notes["via_in_pad_mode"] = via_in_pad
     by = {fp.uuid: fp for fp in board.footprints}
     anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
     vin, sw, gnd, vout = info["vin"], info["sw"], info["gnd"], info["vout"]

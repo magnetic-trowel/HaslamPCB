@@ -66,7 +66,8 @@ def trial_stage(args):
         if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
             poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills)
         else:
-            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills)
+            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
+                                   via_in_pad=knobs.get("_via_in_pad"))
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -94,10 +95,12 @@ def trial_stage(args):
         rec["rules"] = rules
         rec["synth"] = synthesize(pb, dst, cell, margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"],
                                   n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
-                                  repair=bool(ref_drc_path), reference_drc=ref_drc_path)
+                                  repair=bool(ref_drc_path), reference_drc=ref_drc_path,
+                                  via_in_pad=knobs.get("_via_in_pad"))
         d = drc_counts(dst, work / "cand.drc.json")
         new_err = {t: v - ref_drc["errors"].get(t, 0) for t, v in d["errors"].items() if v > ref_drc["errors"].get(t, 0)}
         rec["drc"] = dict(unconnected=d["unconnected"], new_errors=new_err)
+        rec["warnings"] = (rec["synth"] or {}).get("warnings") or []
         rec["drc_excess"] = max(0, d["unconnected"] - ref_drc["unconnected"]) + sum(new_err.values())
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
@@ -224,6 +227,8 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
+    ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
+                    help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
     a = ap.parse_args(argv)
     import optuna
     from haslam.board import pcbnew_io
@@ -238,6 +243,8 @@ def main(argv=None):
     src = tmp / "board.kicad_pcb"
     pcbnew_io.resave(str(CORPUS / "boards" / a.board / "board.kicad_pcb"), str(src))
     ref_drc = drc_counts(src, tmp / "ref.drc.json")
+    from haslam.stage.options import via_in_pad as _vip
+    vip_mode = a.via_in_pad or _vip(CORPUS / "boards" / a.board / "board.kicad_pcb")
     b = load(src)
     cells = [s for s in build(b, facts=False).get("structures") or [] if s.get("kind") == "commutation_cell"]
     if a.cells:
@@ -273,7 +280,8 @@ def main(argv=None):
                 jobs = []
                 for i, (tid, poses, cp) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if kk in cp})
-                    jobs.append((str(src), cell, kn, str(tmp / f"lib{i}"), ref_drc, poses, str(tmp / "ref.drc.json")))
+                    jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode), str(tmp / f"lib{i}"), ref_drc, poses,
+                                 str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
                 ok = [r for r in staged if r.get("drc_excess") == 0]
                 judged = list(pool.map(trial_judge, [(r, cell, ref_u, a.tol) for r in ok]))
@@ -298,7 +306,8 @@ def main(argv=None):
                         k[n] = t.suggest_int(n, lo, hi) if isinstance(lo, int) and isinstance(hi, int) \
                             else t.suggest_float(n, float(lo), float(hi))
                     trials.append(t)
-                    jobs.append((str(src), cell, k, str(tmp / f"w{done + i}"), ref_drc, None, str(tmp / "ref.drc.json")))
+                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode), str(tmp / f"w{done + i}"), ref_drc, None,
+                                 str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],

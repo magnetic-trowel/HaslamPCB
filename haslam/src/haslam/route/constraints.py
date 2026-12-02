@@ -305,6 +305,7 @@ DEFAULTS = dict(
                                    # isolated sensor field, an area the design keeps bare); "" none
     thermal_via_pitch=1.0,         # mm: grid pitch of thermal vias (the board's same-net via pitch still applies)
     thermal_via_max=16,            # thermal vias per part at most
+    stage_via_in_pad="warn",       # power-stage synthesis: "warn" | "allow" | "forbid" vias in SMD pads (haslam.stage.options)
     thermal_via_in_pad=1,          # 1: thermal vias inside an exposed pad (as critical routing's plane vias); 0:
                                    # only on the pour around it (for assembly that cannot plug vias in pads)
     escape_fanout=0,               # placement: 1 also reserves the dog-bone via sites of each ball grid on the

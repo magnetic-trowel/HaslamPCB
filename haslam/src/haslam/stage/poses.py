@@ -78,12 +78,13 @@ def _order(cell, members):
 class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
-    def __init__(self, board, cell, info, members, clearance, fills=None):
+    def __init__(self, board, cell, info, members, clearance, fills=None, via_in_pad="warn"):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
         from haslam.route.critical_recheck import pad_poly
         self.board, self.cell, self.info, self.layer = board, cell, info, info["layer"]
+        self.via_in_pad = via_in_pad
         self.members = {fp.uuid for fp in members}
         self.clearance = clearance
         courts = []
@@ -197,7 +198,7 @@ class Scene:
             for k in self.tree.query(g, predicate="intersects"):
                 n = self.item_net[int(k)]
                 if isinstance(n, tuple):                 # a via hole: allowed only under a pad of its own net
-                    if not p.net or n[1] != p.net:
+                    if not p.net or n[1] != p.net or self.via_in_pad == "forbid":
                         return False
                     continue
                 if n is None or n != (p.net or "") or not p.net:
