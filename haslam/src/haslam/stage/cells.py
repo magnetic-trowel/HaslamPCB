@@ -74,23 +74,79 @@ def _fit(fp, targets, rots):
     return best[1:] if best else (fp.x, fp.y, fp.rot)
 
 
-def _legalize(sc, fp, x, y, r, placed, step=0.1, max_shift=6.0):
+def _legalize(sc, fp, x, y, r, placed, step=0.1, max_shift=6.0, score=None):
+    """The legal pose with the lowest physics `score(x, y, rot)` near the rigid fit (x, y, r).
+
+    Poses are searched in rings around the fit (all four rotations), the ring spacing `step` and the search radius
+    `max_shift` being a compute bound, not a physics rule. Without `score`, the first legal pose (nearest the fit)
+    is taken; with it, every legal pose found within the radius competes and the lowest score wins (the hot-loop
+    inductance of the cell's loop for loop members, the conduction loss of the member's connections otherwise)."""
     rots = [r] + [q for q in (0.0, 90.0, 180.0, 270.0) if q != r]
+    best = None
+
+    def consider(xx, yy, q):
+        nonlocal best
+        if not sc.legal(fp, xx, yy, q, placed):
+            return False
+        v = score(xx, yy, q) if score else 0.0
+        if best is None or v < best[0]:
+            best = (v, xx, yy, q)
+        return True
+
     for q in rots:
-        if sc.legal(fp, x, y, q, placed):
+        if consider(x, y, q) and score is None:
             return x, y, q
     ring = 1
     while ring * step <= max_shift:
         d = ring * step
-        n = max(8, int(2 * math.pi * d / step))
+        n = max(8, int(2 * math.pi * d / max(step, d * 0.05)))     # angular resolution ~3 degrees far out
+        hit = False
         for i in range(n):
             a = 2 * math.pi * i / n
-            xx, yy = x + d * math.cos(a), y + d * math.sin(a)
-            for q in rots[:2]:
-                if sc.legal(fp, xx, yy, q, placed):
-                    return xx, yy, q
-        ring += 1
-    return None
+            for q in rots:
+                hit |= consider(x + d * math.cos(a), y + d * math.sin(a), q)
+        if hit and score is None:
+            break
+        ring += 1 if ring < 20 else max(1, ring // 10)                # coarser far rings (compute bound)
+    return None if best is None else best[1:]
+
+
+def _operating_point(board, cell):
+    """I (A), f_sw (Hz), V (switch-node swing, V), D for the cell: the stage ledger's typical values (haslam.stage.ledger:
+    intent, datasheet, schematic) where it has them, else the cell's own excite estimate."""
+    ex = cell.get("excite") or {}
+    I, f, V, vo = ex.get("I"), ex.get("f_sw_Hz"), ex.get("V"), None
+    try:
+        from haslam.stage.ledger import stage_facts
+        fa = stage_facts(board, cell)
+
+        def typ(k):
+            v = fa.get(k)
+            return v.get("value") if isinstance(v, dict) else None
+        I = typ("I_out_A") or I
+        f = typ("f_sw_Hz") or f
+        V = typ("V_in_V") or typ("V_V") or V
+        vo = typ("V_out_V")
+    except Exception:  # noqa: BLE001 (the ledger is an improvement, the excite estimate a fallback)
+        pass
+    I, f, V = float(I or 1.0), float(f or 1e6), float(V or 12.0)
+    cls = cell.get("class") or ""
+    if vo and V:
+        D = min(0.95, max(0.05, vo / V if cls != "boost" else 1 - V / vo))
+    else:
+        D = 0.5
+    return dict(I=I, f=f, V=V, D=D, V_out=vo)
+
+
+def _plane_height(board, layer):
+    """Height (mm) of `layer` above the nearest other copper layer (its reference plane): the stackup's dielectric."""
+    st = board.stackup
+    if st is None or not st.copper:
+        return 1.5
+    cu = list(st.copper)
+    k = cu.index(layer) if layer in cu else 0
+    g = st.gaps[k] if k < len(st.gaps) and k == 0 else (st.gaps[k - 1] if k > 0 else 1.5)
+    return float(g)
 
 
 def _pads_on(fp, net):
@@ -121,12 +177,101 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     outc = set(cell.get("output_caps") or [])
     placed, out = [], {}
     placed_pads = {}            # net -> [(x, y)] of members already placed
+    from haslam.physics.fastloop import loop_fast
+    from haslam.stage.emission import plate_c
+    h_ref = _plane_height(board, info["layer"])
+    er = float((board.stackup.er or [4.5])[0]) if board.stackup and board.stackup.er else 4.5
+    op = _operating_point(board, cell)
+    I, f, V, D = op["I"], op["f"], op["V"], op["D"]
+    I_pk = I * 1.15                                           # peak at turn-off: I + ripple/2 (ripple ~30 % of I)
+    r_sheet = 1.72e-8 / 35e-6                                  # ohm per square, 1 oz outer copper
+    loop_terms = [(u, [pins] if isinstance(pins, str) else list(pins)) for u, pins in cell.get("loop") or []]
+    notes["operating_point"] = op
+
+    def pose_of(uuid):
+        f_ = by[uuid]
+        return out.get(uuid, (f_.x, f_.y, f_.rot, f_.side))[:3]
+
+    def _pads_at(member, xx, yy, q, uuid, pins=None, net=None):
+        f_ = by[uuid]
+        px, py, pr = (xx, yy, q) if member is not None and uuid == member.uuid else pose_of(uuid)
+        return [(transform.pad_xy(f_, p, px, py, pr, f_.side), min(p.size)) for p in f_.pads
+                if (pins is None or p.number in pins) and (net is None or p.net == net)]
+
+    def loop_parts(member, xx, yy, q):
+        """(L nH, R ohm) of the cell's hot loop with `member` at (xx, yy, q): each hop a strip at the narrower
+        terminal's width at the layer's height above its reference plane (physics.fastloop; R from the sheet
+        resistance x squares)."""
+        pts = []
+        for u, pins in loop_terms:
+            if u not in by:
+                continue
+            pp = _pads_at(member, xx, yy, q, u, pins=pins)
+            if not pp:
+                continue
+            pts.append((sum(a[0][0] for a in pp) / len(pp), sum(a[0][1] for a in pp) / len(pp), min(a[1] for a in pp)))
+        if len(pts) < 3:
+            return 0.0, 0.0
+        H, R = [], 0.0
+        for a, b2 in zip(pts, pts[1:] + pts[:1]):
+            ln = math.dist(a[:2], b2[:2])
+            if ln > 1e-6:
+                w = min(a[2], b2[2])
+                H.append((a[0], a[1], b2[0], b2[1], w, h_ref))
+                R += r_sheet * ln / max(w, 0.05)
+        return loop_fast(H), R
+
+    def sw_capacitance(member, xx, yy, q):
+        """Switch-node copper capacitance (F) to the reference plane: the SW pads of the stage plus the shortest tree
+        of strips joining them at the narrowest SW terminal's width (emission.plate_c, microstrip + open ends)."""
+        pts = []
+        for f_ in [by[u] for u in {u for u, _ in loop_terms} | {fp.uuid for fp in members} | {anchor.uuid if anchor else None}
+                   if u in by]:
+            pts += _pads_at(member, xx, yy, q, f_.uuid, net=sw)
+        if not pts:
+            return 0.0
+        w = min(a[1] for a in pts)
+        C = sum(plate_c(a[1], a[1], h_ref, er) for a in pts)
+        inside, rest = [pts[0]], pts[1:]
+        while rest:
+            j, k_ = min(((j, k_) for j in range(len(inside)) for k_ in range(len(rest))),
+                        key=lambda t: math.dist(inside[t[0]][0], rest[t[1]][0]))
+            ln = math.dist(inside[j][0], rest[k_][0])
+            if ln > 1e-3:
+                C += plate_c(ln, w, h_ref, er)
+            inside.append(rest.pop(k_))
+        return C
+
+    def stage_watts(member, xx, yy, q):
+        """Layout watts of the stage with `member` at (xx, yy, q): 1/2 L I_pk^2 f + I^2 D (1 - D) R_loop + 1/2 C_sw V^2 f
+        + the member's own conduction (I^2 R to its nearest same-net pads)."""
+        L, R = loop_parts(member, xx, yy, q)
+        P = 0.5 * L * 1e-9 * I_pk * I_pk * f + I * I * D * (1 - D) * R
+        P += 0.5 * sw_capacitance(member, xx, yy, q) * V * V * f
+        return P + path_score(member, xx, yy, q)
+
+    def path_score(member, xx, yy, q):
+        """Conduction loss (W) of the member's connections: squares of copper from each of its pads to the nearest pad
+        of its net already fixed or placed, times the sheet resistance and the cell's current squared."""
+        tot = 0.0
+        for p in member.pads:
+            if not p.net or p.net not in sc.targets and p.net not in placed_pads:
+                continue
+            px, py = transform.pad_xy(member, p, xx, yy, q, member.side)
+            others = [t[0] for t in sc.targets.get(p.net, [])] + placed_pads.get(p.net, [])
+            if not others:
+                continue
+            d = min(math.dist((px, py), o) for o in others)
+            tot += I * I * r_sheet * d / max(min(p.size), 0.05)
+        return tot
 
     def put(fp, targets, role):
         x, y, r = _fit(fp, targets, (0.0, 90.0, 180.0, 270.0))
         c0 = _court(fp, fp.x, fp.y, fp.rot)
         size = math.hypot(c0.bounds[2] - c0.bounds[0], c0.bounds[3] - c0.bounds[1]) if c0 is not None else 2.0
-        got = _legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(max_shift, 1.5 * size))
+        sc_fn = (lambda xx, yy, q, f=fp: stage_watts(f, xx, yy, q))
+        got = _legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(max_shift, 1.5 * size),
+                        score=sc_fn)
         notes["roles"][fp.ref] = role
         if got is None:
             notes["unplaced"].append(fp.ref)
@@ -161,8 +306,11 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
         if not (pv and pg and a_vin and a_gnd):
             continue
+        # the controller's VIN/PGND pin pairs, closest first (a cap bridges a pair; on a QFN they can sit on different
+        # sides, and only a close pair is reachable by one cap); with cin_split, cap i takes the i-th closest pair
+        pairs = sorted(((math.dist((v.x, v.y), (g.x, g.y)), v, g) for v in a_vin for g in a_gnd), key=lambda t: t[0])
         j = (i if int(k["cin_split"]) else 0)
-        av, ag = a_vin[j % len(a_vin)], a_gnd[j % len(a_gnd)]
+        _d, av, ag = pairs[j % len(pairs)]
         prev = [u for u in out if u in inc]
         if prev and not int(k["cin_split"]):
             # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
