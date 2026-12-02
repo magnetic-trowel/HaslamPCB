@@ -334,3 +334,16 @@ def test_via_pitch_from_board_hole_rules(tmp_path):
     assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.9)     # drill + hole-to-hole
     b.rules.hole_to_hole = 0.25
     assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.8)     # pad + clearance
+
+
+def test_stage_vias_are_written_free(tmp_path):
+    # KiCad re-nets a non-free via from the copper it touches on load; stage vias keep the net they were placed on
+    t = C.via_text("+3V3", 1.0, 2.0, 0.6, 0.3, "u-1")
+    assert "(free yes)" in t and '(net "+3V3")' in t and "(locked" not in t
+    p = _board(tmp_path)
+    b = load(p)
+    out = tmp_path / "s.kicad_pcb"
+    r = C.synthesize(p, out, _cell(b), board=b, fills={}, n_vias=4)
+    text = out.read_text()
+    assert r["added"]["vias"] >= 1 and text.count("(free yes)") == r["added"]["vias"]
+    assert len(load(out).vias) == len(b.vias) - r["removed"]["vias"] + r["added"]["vias"]

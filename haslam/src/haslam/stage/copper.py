@@ -1254,7 +1254,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
     _remove_zones(tmp, tmp, rm_z)
-    append_items(tmp, dst, tracks=tracks, vias=vias)
+    append_items(tmp, dst, tracks=tracks)
+    _append_vias(dst, vias)
     _append_zones(dst, zones)
     tmp.unlink(missing_ok=True)
     return dict(cell=cell.get("id"), layer=L, region_mm2=round(R.area, 2), removed=dict(tracks=len(rm_t),
@@ -1435,6 +1436,24 @@ def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15):
     holes = "".join("\t\t(polygon\n\t\t\t(pts " + " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r) + ")\n\t\t)\n"
                     for r in rings[1:])
     return s[:-len(tail)] + holes + tail
+
+
+def via_text(net, x, y, size, drill, uid):
+    """A through via of `net` (haslam.route.critical_write.via_sexpr, unlocked) marked free: KiCad keeps a free
+    via's net; it gives any other via the net of the copper it touches when it loads the board (a stage via placed
+    on another net's stored zone fill would otherwise be re-netted to that zone's net)."""
+    from haslam.route.critical_write import via_sexpr
+    t = via_sexpr(net, x, y, size, drill, uid=uid, locked=False)
+    return t.replace("\t\t(net ", "\t\t(free yes)\n\t\t(net ", 1)
+
+
+def _append_vias(path, vias):
+    """Append stage vias [(net, x, y, size, drill, uuid, locked)] to the board file `path` as free vias."""
+    if not vias:
+        return
+    from haslam.route.critical_write import _insert
+    text = Path(path).read_text(encoding="utf-8")
+    Path(path).write_text(_insert(text, [via_text(*v[:6]) for v in vias]), encoding="utf-8")
 
 
 def _append_zones(path, zones):
