@@ -20,7 +20,15 @@ case.
 
 Legal: the member's courtyard (or body) does not overlap any other courtyard, stays inside the outline less the edge
 clearance, and its pads keep `clearance` from every other net's copper on its layer and from rule areas that keep
-out footprints.
+out footprints. Scene.blockers names what makes a pose illegal.
+
+Scene.place finds a member's legal pose for pad targets over the whole board (haslam.stage.cells.poses uses it): the
+obstacles are rasterized with every pixel they touch, and their correlation with the member's courtyard and pads (each
+pad against the copper its net must keep clear of) is the configuration space at that rotation; it over-covers, so a
+free origin is legal and only a forbidden one needs legal()'s exact test. The best free origin (least squares of
+pad-to-target distance, or the first along a ray) is confirmed with legal() and refined toward the fit by bisection.
+The raster window starts around the stage and doubles until the best pose is provably inside it or it is the board;
+its pitch and size are compute bounds (W0, H0, NMAX), not rules.
 """
 from __future__ import annotations
 

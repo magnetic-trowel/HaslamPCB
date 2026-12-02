@@ -12,14 +12,18 @@ is placed by its role from knobs, never by a free grid search:
 | inductor (switch-node cell) | switch-node pad beside the SW pin in direction `ind_dir`, the other pad beyond it | `ind_dir` (0-7), `ind_gap` (mm), `ind_flip` (which pad faces SW: start winding) |
 | output caps | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground | `out_dir` (0-7), `out_gap` (mm) |
 
-A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions), then
-legalized to the legal pose (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas) whose pads
-are closest to their targets (the fit's own least-squares objective), found by a spiral search around the fit. Which
-knobs are best is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the
-evaluator. (A pad-to-pad fast loop model scored poses here until its loop L was found to rank trials against the
-evaluator; tag archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed
-before it. `poses(...)` returns ({uuid: (x, y, rot, side)}, notes); notes list members that could not be legalized
-within `max_shift` (they keep their pose on the input board and the caller decides).
+A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
+When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes to
+the first legal pose along its knob's direction (the ray from the fit: `rect_dir`, the VIN pin's outward normal,
+`ind_dir`, `out_dir`), the rotation with the lowest fit objective among the rays' hits; with no hit on the board, to the
+legal pose nearest its targets (aim="nearest" uses that rule for every member). Both searches cover the whole board
+(Scene.place), so a member is unplaced only when the board has no room for it. Which knobs are best is not judged here:
+the search (tools/research/power/search.py) asks the copper-aware quote and the evaluator. (A pad-to-pad fast loop
+model scored poses here until its loop L was found to rank trials against the evaluator; tag
+archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it; when one finds
+no room (an earlier member took it), the stage is placed again with that member first. `poses(...)` returns
+({uuid: (x, y, rot, side)}, notes); notes list the members still without a legal pose (they keep their pose on the
+input board and the caller decides), the order when it changed, and the members unplaced by the first pass.
 """
 from __future__ import annotations
 
