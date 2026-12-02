@@ -55,5 +55,13 @@
  "rails_first+rw+z": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones",
   "note": "rails_first + rewiden + zones_neck"
+ },
+ "rails_whole+rwr": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden --rip",
+  "note": "rails_first keeping only nets whose whole tree routes at class width, then rewiden with rip-up"
+ },
+ "rails_whole+rwr+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "rails_whole+rwr + zones_neck post-pass"
  }
 }
