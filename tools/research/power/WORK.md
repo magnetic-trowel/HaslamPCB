@@ -27,7 +27,7 @@ compared against.
 | PST13 | legality contract | partly built | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
 | PST14 | emission: CM-drive term, vendor rules as knobs | built (merged); keepouts await PST13's copper hook | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
 | PST15 | constrained MO-BO and quality-diversity search | built: search.py (Optuna multi-objective TPE/NSGA-II with constraints); smoke queued; QD archive pending | main thread | `tools/research/power/search.py` |
-| PST16 | adjoint copper sensitivity | to build | `pst/adjoint` | `haslam/src/haslam/stage/adjoint.py`, tests |
+| PST16 | adjoint copper sensitivity | built (merged): maps rank pixels at Spearman 1.0 (loss), 0.997 (L); magnitudes 2-4x off; refinement loop pending | `pst/adjoint` | `haslam/src/haslam/stage/adjoint.py`, tests |
 | PST17 | judge speed: space mapping, learned screen, judge log | built (merged); quote-first space mapping in search.py | `pst/judge` | `tools/research/power/judge_log.py`, `tools/research/power/surrogate.py` |
 | PST18 | operating facts from datasheets | built (merged): 64/146 S1 cells datasheet-backed | `pst/facts` | as PST1 |
 
