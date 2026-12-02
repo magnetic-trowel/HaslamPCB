@@ -138,6 +138,24 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             if p.net:
                 placed_pads.setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
 
+    # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier -> ground ->
+    # input cap. An external rectifier / low side goes first, at the SW exit, its ground pad turned toward the VIN pin
+    # so the input cap can close the loop between the VIN pin and that ground pad
+    for fp in [m for m in members if m.uuid in rect]:
+        ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
+        if not (ps and pg and a_sw):
+            continue
+        dx, dy = _dir(k["rect_dir"])
+        s0 = a_sw[0]
+        ts = _exit(ac, s0.x, s0.y, dx, dy, 0.3 + 0.5 * max(ps[0].size))
+        span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
+        if a_vin:
+            vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
+            n = math.hypot(vx, vy) or 1.0
+            tg = (ts[0] + vx / n * span, ts[1] + vy / n * span)
+        else:
+            tg = (ts[0] + dx * span, ts[1] + dy * span)
+        put(fp, {ps[0].number: ts, pg[0].number: tg}, "rectifier")
     caps_in = [fp for fp in members if fp.uuid in inc]
     for i, fp in enumerate(caps_in):
         pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
@@ -148,19 +166,14 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
         nx, ny = _outward(anchor, av)
         g = float(k["cin_gap"]) + 0.5 * max(fp.pads[0].size)
         tv = _exit(ac, av.x, av.y, nx, ny, g)
-        mx, my = _outward(anchor, ag)
-        tg = _exit(ac, ag.x, ag.y, mx, my, g)
+        rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+              for p in by[u].pads if p.net == gnd]
+        if rg:                                   # close the loop on the rectifier's ground pad
+            tg = min(rg, key=lambda q: math.dist(q, tv))
+        else:
+            mx, my = _outward(anchor, ag)
+            tg = _exit(ac, ag.x, ag.y, mx, my, g)
         put(fp, {pv[0].number: tv, pg[0].number: tg}, "input_cap")
-    for fp in [m for m in members if m.uuid in rect]:
-        ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
-        if not (ps and pg and a_sw):
-            continue
-        dx, dy = _dir(k["rect_dir"])
-        s0 = a_sw[0]
-        ts = _exit(ac, s0.x, s0.y, dx, dy, 0.3 + 0.5 * max(ps[0].size))
-        gs = placed_pads.get(gnd) or [(ts[0] + dx, ts[1] + dy)]
-        tg = min(gs, key=lambda q: math.dist(q, ts))
-        put(fp, {ps[0].number: ts, pg[0].number: tg}, "rectifier")
     ind = by.get(cell.get("inductor"))
     if ind is not None and ind in members and a_sw:
         ps, po = _pads_on(ind, sw), [p for p in ind.pads if p.net and p.net != sw]
