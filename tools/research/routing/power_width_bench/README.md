@@ -8,6 +8,7 @@ and the baseline table. Not here: the mechanism and corpus results ->
 [power-net-track-width](../../../../docs/research/routing/power-net-track-width.md) (W2 router, W9 metric, W10
 post-passes); the bridge -> `haslam/src/haslam/route/bridge.py`.
 Keys: power_width_bench, power width harness, track width A/B, share_neck, neck_mm, classmin, neckdown arm, start_necked,
+nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads,
 buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
@@ -127,6 +128,57 @@ baseline, same board and seed; better/worse counts pairs beyond a 0.5 mm dead ba
 6. Seed spread of baseline (neck mm): buck_tssop 22.6-34.9, ldo_sot23 8.3-23.5, dense_cross 82.7-102.3, obd_u301
    54.5-61.8. Run time: each route 10-43 s at --time 120 (the bridge stops early: COMPLETED); the 36 runs took
    8.7 min wall at -j 2 on 4 cores.
+
+## Router-input arms (branch `width/router-arms-dsn`, seeds 1-3, `--time 120`)
+
+Arms (`arms.json`): `nd_nostart` = neckdown + `--set start_necked=false` (bridge option from `5895488`; the bridge
+default stays the fork's true); `nd_nostart_floor` + `neck_floor=class` (neck 0.20 / 0.25 mm, not 0.127); `stubs` =
+nd_nostart on a copy with locked breakout stubs (`haslam.route.pad_stubs`); `stubs_sn` the same with start_necked on;
+`stubs_neck` = stubs + a locked neck run (any legal width, <= 4 mm) where no breakout fits; `fatpads` = neckdown +
+bridge `fat_pins` (DSN-only landing polygon: convex hull of pad + stub corridor); `fatpads_nostart` + start_necked off.
+
+| arm | buck_tssop | dense_cross | ldo_sot23 | obd_u301 | unrouted | DRC errors | d neck vs baseline / neckdown (all 12) |
+|---|---|---|---|---|---|---|---|
+| baseline | 30.1 | 91.2 | 17.2 | 58.8 | 0 | 0 | - |
+| neckdown | 13.6 | 56.8 | 7.8 | 62.6 | 0 | 0 | -14.1 (9/3) / - |
+| nd_nostart | 9.1 | 30.4 | 0.6 | 42.3 | 1 (obd s2, BB_BOOT1) | 0 | -28.7 (12/0) / -14.6 (10/0) |
+| nd_nostart_floor | 14.5 | 26.4 | 0.6 | 41.0 | 1 (obd s2, VBAT) | 0 | -28.7 (12/0) / -14.6 (9/1) |
+| stubs | 14.3 | 18.9 | 1.8 | 42.0 | 0 | 0 | -30.1 (12/0) / -16.0 (10/2) |
+| stubs_neck | 14.2 | 27.3 | 1.8 | 48.5 | 0 | 0 | -26.4 (12/0) / -12.3 (10/2) |
+| stubs_sn | 27.0 | 98.5 | 17.3 | 72.3 | 0 | 0 | +4.5 (5/7) / +18.6 (2/10) |
+| fatpads | 17.0 | 44.7 | 13.3 | 54.9 | 0 | 0 | -16.9 (9/3) / -2.7 (5/7) |
+| fatpads_nostart | 9.1 | 25.9 | 2.1 | 51.0 | 0 | 4 (buck s3: short SW-BOOT at C5) | -27.3 (11/1) / -13.2 (8/3) |
+
+Cells: neck mm, mean of 3 seeds; better/worse pairs in brackets (0.5 mm band). Per-seed rows: `report.py`.
+
+1. obd_u301 diagnosis. The fork necks every power net there at its **first** connection (fork log: "Necked retry routed
+   net" for BB_SW1, VBAT, BB_VCC, VBUS, BB_SW2 in pass 1, with and without neckdown, with and without plane escapes);
+   start_necked then carries the neck to the rest of the net (51-79 "start necked" connections: a count over the
+   21-39 rip-up passes this board takes for its one hard BB_RT connection, against 3 on buck_tssop). The cause is the
+   FE20 pin-out and the placement, not the bridge: VBAT (13, 17), SW1 (18), SW2 (3) and VBUS (4) are single 0.40 mm
+   pins between other nets' pins 0.25 mm away, and C303-C305 sit 1-2 mm beyond the pin ends. A 2.05 mm track must
+   stay narrow ~1.1 mm past the pin tips (sqrt((1.025 + 0.15)^2 - 0.45^2)), beyond the one expansion room the fork's
+   pin neck-down narrows. Evidence: DSN surgery on the routed input (fork alone, neckdown): dropping U301's signal pins
+   alone leaves VBAT, SW1, SW2, VBUS necked; dropping its GND pins too removes VBAT's neck retries; `pad_stubs.plan` finds no straight breakout >= 0.36 mm wide within
+   2.5 mm for U301.13/17/18/3 (VBUS.4: 1.0 mm). buck_tssop's power pins are same-net corner groups (VIN 1-3, SW
+   18-20), so its pin neck-down suffices. Ruled out: tie_pins (8 ties, all GND plane-escape stubs), the .kicad_dru
+   (only absent-net functional spacing), class grouping (classes as the board's), pad shapes (same polygon as
+   buck's TSSOP). The 19 "pre-existing clearance violations" the fork reports are haslam's GND escape vias (1.94 mm
+   class vias) and appear on buck_tssop too (21); KiCad's DRC is clean.
+2. start_necked is the lever: off (nd_nostart) halves neckdown's neck mm on every board, obd_u301 included
+   (62.6 -> 42.3). On obd_u301 BB_SW2 (26 mm) and VBAT (14 mm) stay necked in every arm: their whole connections are
+   retried at the neck even from a stub end where the class width fits (stubs_neck: BB_SW2 100 % narrow), so
+   their bottleneck is on the way around the package as well as at the pin; only a fork change (neck only near the
+   pad) can reach it.
+3. Stubs need start_necked off: with it on, the narrow locked stubs seed neckedRouteNets (stubs_sn, worse than
+   baseline). With it off they add little to nd_nostart (paired -1.4 mm over 12, 3/6 better/worse; dense_cross
+   -11.6, ldo_sot23 +1.2: a GND stub's constant 1.8 mm), but complete every run.
+4. fatpads: a non-convex landing polygon is split by the fork into a core pin and auxiliary obstacles and other
+   nets then cross the real pad (first run: EN over VIN's U1.3, 2 errors on every buck_tssop seed); convex hulls fix
+   that. With start_necked on it does little (vs neckdown -2.7, 5/7); off, one buck_tssop seed shorts SW to C5's BOOT
+   pad beside the fattened C5.2: worse than nd_nostart.
+5. To take to the corpus: nd_nostart (bridge neckdown=True, start_necked=False) against control-w48, watching
+   completion (1 open connection in 12 runs here); stubs as a second arm only if it holds completion there.
 
 ## Sources
 
