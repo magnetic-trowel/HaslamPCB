@@ -1179,8 +1179,9 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
                              jumper=jumper, via_pitch=vp)
-    bad = sum(notes["unreached"].values()) + len(notes.get("jumpers") or [])
-    if bad:
+    # open pieces first (an open net is illegal), then jumpers (legal, but a detour through the other layer)
+    bad = (sum(notes["unreached"].values()), len(notes.get("jumpers") or []))
+    if any(bad):
         # pieces walled in: staying stage-net pours give up their space inside the region (cut_plan soft) and the
         # partition runs again; kept when it leaves fewer pieces unreached or jumpered
         _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=1.0,
@@ -1192,7 +1193,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          route_first=route_first, slack=slack, keepouts=keepouts,
                                          removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
                                          via_pitch=vp)
-            if sum(notes_s["unreached"].values()) + len(notes_s.get("jumpers") or []) < bad:
+            if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
