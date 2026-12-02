@@ -13,18 +13,18 @@ is placed by its role from knobs, never by a free grid search:
 | output caps | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground | `out_dir` (0-7), `out_gap` (mm) |
 
 A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
-When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes to
-the legal pose nearest its targets (the fit's least-squares objective) over the whole board (Scene.place), so a member
-is unplaced only when the board has no room for it. aim="ray" instead takes the first legal pose along the knob's
-direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on ten boards it moved
-members 0 to 2 mm farther from their targets on average for at most 0.06 more distinct poses per knob set (blocked
-directions mostly leave the board and fall back to the nearest pose), so it is not the default. Which knobs are best
-is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the evaluator. (A pad-to-pad fast loop
-model scored poses here until its loop L was found to rank trials against the evaluator; tag
-archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it; when one finds
-no room (an earlier member took it), the stage is placed again with that member first. `poses(...)` returns
-({uuid: (x, y, rot, side)}, notes); notes list the members still without a legal pose (they keep their pose on the
-input board and the caller decides), the order when it changed, and the members unplaced by the first pass.
+When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes
+to the legal pose nearest its targets (the fit's least-squares objective) over the whole board (Scene.place), so a
+member is unplaced only when the board has no room for it. aim="ray" instead takes the first legal pose along the
+knob's direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on ten boards
+it moved members 0 to 2 mm farther from their targets on average for at most 0.06 more distinct poses per knob set
+(blocked directions mostly leave the board and fall back to the nearest pose), so it is not the default. Which knobs
+are best is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the
+evaluator. (A pad-to-pad fast loop model scored poses here until its loop L was found to rank trials against the
+evaluator; tag archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it;
+when one finds no room (an earlier member took it), the stage is placed again with that member first. `poses(...)`
+returns ({uuid: (x, y, rot, side)}, notes); notes list the members still without a legal pose (they keep their pose on
+the input board and the caller decides), the order when it changed, and the members unplaced by the first pass.
 """
 from __future__ import annotations
 
@@ -162,10 +162,11 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
 
     aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
-    (haslam.stage.poses.Scene.place); "ray": to the first legal pose along its knob's direction. Members are placed in loop
-    order; when one finds no legal pose, the stage is placed again with that member first (a member placed earlier
-    took the only room it had), and the order with the fewest unplaced members is kept. (`max_shift`: the former
-    ring search's compute bound, ignored: the search covers the board.)"""
+    (haslam.stage.poses.Scene.place); "ray": to the first legal pose along its knob's direction. Members are
+    placed in loop order; when one finds no legal pose, the stage is placed again with that member first (a member
+    placed earlier took the only room it had), and the order with the fewest unplaced members is kept.
+    (`max_shift`: the former ring search's compute bound, ignored: the search covers the board.)
+    """
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
     members = _order(cell, movable(board, cell, info))
