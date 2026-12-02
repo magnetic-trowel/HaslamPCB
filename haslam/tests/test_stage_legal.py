@@ -1,0 +1,227 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""PST13 legality contract: haslam.stage.legal (DRC comparison) and the repair machinery of haslam.stage.copper
+(stale-track trimming, satellite re-routing, keepouts, jumpers, repair moves). KiCad-free: the synthetic critical
+fixture board, zone fills given as {} (no KiCad refill)."""
+from pathlib import Path
+
+import pytest
+from shapely.geometry import LineString, Point, box
+
+from critical_fixtures import write_board
+
+from haslam.board.kicad_file import load
+from haslam.circuit.brief import build
+from haslam.route.critical_write import append_items, new_uuid
+from haslam.stage import copper as C
+from haslam.stage import legal
+
+BST = "Net-(U1-BST)"
+SW = "Net-(U1-SW)"
+# a bootstrap cap beside U1 (BST pad at 123.02, 106.8; SW pad at 123.98, 106.8)
+CBOOT = ("C6", "100nF", "Capacitor_SMD:C_0402_1005Metric", 123.5, 106.8, 0.0,
+         [("1", BST, -0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive"),
+          ("2", SW, 0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive")], (0.95, 0.5))
+
+
+def _cell(b):
+    return [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+
+
+def _board(tmp_path, tracks=(), extra=(CBOOT,)):
+    p = write_board(tmp_path / "b", extra=extra)
+    if tracks:
+        q = p.with_name("t.kicad_pcb")
+        append_items(p, q, tracks=[(n, lay, w, a, b, new_uuid(), False) for n, lay, w, a, b in tracks])
+        q.replace(p)
+    return p
+
+
+# ----------------------------------------------------------------------------- legal.compare
+def _item(desc, x=0.0, y=0.0):
+    return dict(description=desc, pos=dict(x=x, y=y), uuid="u")
+
+
+def test_compare_counts_per_net_and_per_type():
+    ref = dict(violations=[dict(type="clearance", severity="error", items=[_item("Track [A] on F.Cu")]),
+                           dict(type="starved_thermal", severity="error", items=[_item("Pad 4 [GND] of U1")])],
+               unconnected_items=[dict(items=[_item("Pad 1 [A] of R1"), _item("Pad 2 [A] of R2")])])
+    rep = dict(violations=[dict(type="clearance", severity="error", items=[_item("Track [A] on F.Cu")]),
+                           dict(type="starved_thermal", severity="error", items=[_item("Pad 4 [GND] of U1")]),
+                           dict(type="starved_thermal", severity="error", items=[_item("Pad 2 [GND] of C3", 1, 2)]),
+                           dict(type="silk_overlap", severity="warning", items=[])],
+               unconnected_items=[dict(items=[_item("Pad 1 [A] of R1"), _item("Pad 2 [A] of R2")]),
+                                  dict(items=[_item("Zone [VIN] on F.Cu"), _item("Pad 3 [VIN] of U1", 5, 6)])])
+    r = legal.compare(rep, ref)
+    assert not r["ok"]
+    assert r["unconnected_nets"] == ["VIN"]            # net A: as many open items as the reference
+    assert r["new_errors"] == {"starved_thermal": 1}   # warnings never count
+    assert r["unconnected"][0]["items"][1]["pos"] == (5, 6)
+    assert legal.compare(ref, ref)["ok"]
+
+
+def test_check_reads_reference_and_flags_stage_nets(monkeypatch, tmp_path):
+    from haslam.route import drc
+    rep = dict(violations=[], unconnected_items=[dict(items=[_item("Pad 1 [Net-(U1-SW)] of L1"),
+                                                             _item("Pad 5 [Net-(U1-SW)] of U1")])])
+    monkeypatch.setattr(drc, "run", lambda board, out: rep)
+    ref = tmp_path / "ref.json"
+    ref.write_text('{"violations": [], "unconnected_items": []}')
+    r = legal.check(tmp_path / "x.kicad_pcb", dict(vin="VIN", sw=SW, gnd="GND"), ref, repairs=[dict(action="a")])
+    assert r["ok"] is False and r["stage_nets_open"] == [SW] and r["repairs"] == [dict(action="a")]
+
+
+# ----------------------------------------------------------------------------- stale copper
+def test_trim_stale_keeps_clear_stub_outside_region(tmp_path):
+    # a +3V3 track from far right running over C2's GND pad (as if C2 had moved onto it)
+    b0 = load(_board(tmp_path / "0"))
+    gy = [p.y for f in b0.footprints if f.ref == "C2" for p in f.pads if p.net == "GND"][0]
+    p = _board(tmp_path, tracks=[("+3V3", "F.Cu", 0.25, (138.0, gy), (131.0, gy))])
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = C.region_of(b, info, 1.0)
+    t = [t for t in b.tracks if t.net == "+3V3"][0]
+    pads = C.PadIndex(b, "F.Cu")
+    st = C.trim_stale(b, t, R, pads, 0.1)
+    assert st and len(st) == 1
+    a, e = st[0]
+    assert a == pytest.approx((138.0, gy))
+    assert R.exterior.distance(Point(e)) < 1e-6         # the stub ends on R's edge
+    assert not pads.crowds(LineString(st[0]).buffer(0.125), "+3V3", 0.1)
+    # a track clear of every other net's pad is not stale
+    t2 = type(t)(**dict(t.__dict__, start=(138.0, 104.0), end=(131.0, 104.0)))
+    assert C.trim_stale(b, t2, R, pads, 0.1) is None
+
+
+def test_satellite_bootstrap_rerouted_when_its_track_dangles(tmp_path):
+    # the human's BST track from U1.6 runs to where the bootstrap cap used to be (now empty): stale; the cap is at C6
+    p = _board(tmp_path, tracks=[(BST, "F.Cu", 0.25, (122.31, 109.05), (124.5, 108.6))])
+    b = load(p)
+    cell = _cell(b)
+    info = C.stage_info(b, cell)
+    R = C.region_of(b, info, 1.5)
+    res = C.satellite_plan(b, info, R, {}, C.PadIndex(b, "F.Cu"), 0.05)
+    assert res["nets"][BST]["status"] == "rerouted"
+    assert res["nets"][BST]["dangling"] >= 1
+    assert len(res["removed"]) == 1
+    segs = [(a, e) for n, _l, _w, a, e in res["tracks"] if n == BST]
+    assert segs
+    route = LineString([segs[0][0]] + [e for _a, e in segs])
+    u16 = box(122.31 - 0.53, 109.05 - 0.325, 122.31 + 0.53, 109.05 + 0.325)
+    c6 = box(123.02 - 0.28, 106.8 - 0.31, 123.02 + 0.28, 106.8 + 0.31)
+    assert route.intersects(u16) and route.intersects(c6)
+    sw_pad = box(123.98 - 0.28, 106.8 - 0.31, 123.98 + 0.28, 106.8 + 0.31)
+    assert route.buffer(0.125).distance(sw_pad) >= 0.2 - 0.06      # the net's clearance, less a pixel
+
+
+def test_satellite_untouched_when_fine(tmp_path):
+    p = _board(tmp_path, tracks=[(BST, "F.Cu", 0.25, (122.31, 109.05), (123.02, 106.8))])
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    res = C.satellite_plan(b, info, C.region_of(b, info, 1.5), {}, C.PadIndex(b, "F.Cu"), 0.05)
+    assert res == dict(removed=[], tracks=[], nets={})
+
+
+# ----------------------------------------------------------------------------- synthesize (no KiCad)
+def _zones(path):
+    from haslam.board.kicad_file import load as ld
+    return [z for z in ld(path).zones if (z.name or "").startswith(C.STAGE_ZONE_PREFIX)]
+
+
+def test_keepouts_honoured(tmp_path):
+    p = _board(tmp_path)
+    b = load(p)
+    cell = _cell(b)
+    ko = box(123.0, 111.5, 126.0, 113.5)                 # below the SW/L1 area, in the stage region
+    out = tmp_path / "s.kicad_pcb"
+    r0 = C.synthesize(p, tmp_path / "s0.kicad_pcb", cell, board=b, fills={})
+    hit0 = sum(z.outline.intersection(ko).area for z in _zones(tmp_path / "s0.kicad_pcb"))
+    assert hit0 > 0.5                                     # without the keepout the pours use it
+    r = C.synthesize(p, out, cell, board=b, fills={}, keepouts={"*": {"F.Cu": [ko]}})
+    for z in _zones(out):
+        assert z.outline.intersection(ko).area < 0.02
+    gnd_only = C.synthesize(p, out, cell, board=b, fills={}, keepouts={"GND": {"F.Cu": [ko]}})
+    assert all(z.outline.intersection(ko).area < 0.02 for z in _zones(out) if z.net == "GND")
+    assert r0["cell"] == r["cell"] == gnd_only["cell"]
+
+
+def test_jumper_reaches_an_enclosed_pad(tmp_path):
+    # C2's +3V3 pad walled in on F.Cu by another net's ring: no single-layer route; a jumper through B.Cu joins it
+    b0 = load(_board(tmp_path / "0", extra=()))
+    c2 = {p.net: (p.x, p.y) for f in b0.footprints if f.ref == "C2" for p in f.pads}
+    (cx, cy), gy = c2["+3V3"], c2["GND"][1]
+    far = cy + (2.05 if cy > gy else -2.05)
+    x0, x1, y0, y1 = cx - 1.2, cx + 1.2, min((cy + gy) / 2, far), max((cy + gy) / 2, far)
+    ring = [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]
+    p = _board(tmp_path, tracks=[("Net-(U2-XTAL1)", "F.Cu", 0.2, a, e) for a, e in ring], extra=())
+    b = load(p)
+    cell = _cell(b)
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, margin=1.5)
+    assert r["unreached"].get("+3V3", 0) == 0
+    assert r["jumpers"] == 1
+    out = load(tmp_path / "s.kicad_pcb")
+    back = [t for t in out.tracks if t.net == "+3V3" and t.layer == "B.Cu"]
+    assert back
+    vias = [v for v in out.vias if v.net == "+3V3"]
+    assert len(vias) == 2
+    inside = box(x0, y0, x1, y1)
+    assert sum(inside.contains(Point(v.x, v.y)) for v in vias) == 1
+
+
+# ----------------------------------------------------------------------------- repair moves
+def test_repair_moves_escalate(tmp_path):
+    p = _board(tmp_path)
+    b = load(p)
+    cell = _cell(b)
+    info = C.stage_info(b, cell)
+    P = dict(route_first=[], slack=0.0, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set())
+    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)])
+    open_ = dict(unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad 1 [+3V3] of C2")])],
+                 errors=[])
+    pads = C.PadIndex(b, "F.Cu")
+    seq = []
+    keep = {}
+    for _ in range(5):
+        seq += [m["action"] for m in C._repair_moves(open_, rec, P, info, pads, set(), keep)]
+    assert seq == ["route_earlier", "widen_neck", "widen_neck", "keep_human_copper"]
+    assert P["route_first"] == ["+3V3"] and P["slack"] == pytest.approx(0.1) and P["keep_nets"] == {"+3V3"}
+    # a via of ours KiCad rejects is banned; a pad named by starved_thermal gets room from the other stage nets
+    errs = dict(unconnected=[], errors=[
+        dict(type="items_not_allowed", items=[dict(pos=(125.0, 112.0), description="Via [GND] on F.Cu - B.Cu")]),
+        dict(type="starved_thermal", items=[dict(pos=(122.31, 110.95), description="Pad 4 [GND] of U1 on F.Cu",
+                                                 net="GND"),
+                                            dict(pos=(101.0, 101.0), description="Zone [GND] on B.Cu")])])
+    moves = C._repair_moves(errs, rec, P, info, pads, set(), keep)
+    assert [m["action"] for m in moves] == ["ban_via", "pad_room"]
+    assert P["via_bans"] == [(125.0, 112.0, 0.3)]
+    assert set(keep) == {"VIN", SW, "+3V3"}             # every stage net but the pad's own
+
+
+def test_synthesize_repair_needs_reference(tmp_path):
+    p = _board(tmp_path)
+    b = load(p)
+    with pytest.raises(ValueError):
+        C.synthesize(p, tmp_path / "s.kicad_pcb", _cell(b), board=b, fills={}, repair=True)
+
+
+def test_synthesize_repair_loop_records_moves(monkeypatch, tmp_path):
+    # legal.check fails once (an open +3V3), then passes: one round of moves, recorded, and the final verdict
+    p = _board(tmp_path)
+    b = load(p)
+    cell = _cell(b)
+    calls = []
+
+    def fake_check(path, cell_, ref, repairs=None):
+        calls.append(Path(path).name)
+        if len(calls) == 1:
+            return dict(ok=False, unconnected_nets=["+3V3"], new_errors={}, stage_nets_open=["+3V3"],
+                        unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad")])],
+                        errors=[], repairs=list(repairs or []))
+        return dict(ok=True, unconnected_nets=[], new_errors={}, stage_nets_open=[], unconnected=[], errors=[],
+                    repairs=list(repairs or []))
+    monkeypatch.setattr(legal, "check", fake_check)
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, repair=True, reference_drc={})
+    assert len(calls) == 2
+    assert r["legal"]["ok"] is True
+    assert [m["action"] for m in r["repairs"]] == ["widen_neck"] and r["repairs"][0]["round"] == 1
+    assert r["params"]["slack"] == pytest.approx(0.05)
