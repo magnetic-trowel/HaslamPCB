@@ -136,13 +136,13 @@ def _stubs(t, R):
     return segs
 
 
-def trim_stale(board, t, R, pads, gap):
+def trim_stale(board, t, R, pads, gap, stale=()):
     """A track left over from the parts' old poses: it crowds another net's pad (a moved part now sits on or beside
-    it). Returns None when the track is fine, else the stubs to keep in its place (its pieces outside R that do not
-    crowd any pad; [] = delete it whole)."""
+    it), or its uuid is in `stale` (KiCad named it in a new error). Returns None when the track is fine, else the
+    stubs to keep in its place (its pieces outside R that do not crowd any pad; [] = delete it whole)."""
     from shapely.geometry import LineString
     g = _track_geom(t)
-    if not pads.crowds(g, t.net, gap):
+    if t.uuid not in stale and not pads.crowds(g, t.net, gap):
         return None
     if t.mid is not None:
         return []
@@ -153,7 +153,8 @@ def trim_stale(board, t, R, pads, gap):
     return keep
 
 
-def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, gap=0.1, soft=0.0):
+def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, gap=0.1, soft=0.0, stale=(),
+             drop_vias=()):
     """uuids of tracks / vias / zones to remove, and the kept stage-net copper inside R per net (seeds).
 
     With `trims` (a dict, filled here) and `pads` (PadIndex of the layer): a stage-net track that would stay (a port
@@ -188,7 +189,7 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
 
     def keep(t, g):
         """t stays unless it is stale (trimmed to its clear stubs outside R)."""
-        st = trim_stale(board, t, R, pads, gap) if pads is not None and trims is not None else None
+        st = trim_stale(board, t, R, pads, gap, stale) if pads is not None and trims is not None else None
         if st is None:
             kept[t.net].append(g.intersection(R))
             return
@@ -212,6 +213,8 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
             rm_t.append(t.uuid)
         elif R.intersects(g):
             keep(t, g)
+    drop = set(drop_vias or ())
+    no_via = [k.outline for k in board.keepouts if k.vias and k.outline is not None and k.outline.intersects(R)]
     for v in board.vias:
         if v.net not in nets:
             continue
@@ -219,7 +222,9 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
         if not R.contains(p):
             continue
         anchors = any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ()))
-        if v.net == info["gnd"] and not anchors and v.net not in keep_nets:
+        if v.uuid in drop or (not anchors and any(k.contains(p) for k in no_via)):
+            rm_v.append(v.uuid)            # a moved part's rule area now covers it (or KiCad rejected it)
+        elif v.net == info["gnd"] and not anchors and v.net not in keep_nets:
             rm_v.append(v.uuid)
         else:
             kept[v.net].append(p.buffer(v.size / 2))
@@ -836,7 +841,8 @@ def _dangling(board, net, layer, R, fills):
     return out
 
 
-def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_seeds=(), gap=0.1, skip=()):
+def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_seeds=(), gap=0.1, skip=(), stale=(),
+                   dangling=True):
     """Re-route the stage's satellite nets that the parts' new poses left stale.
 
     A satellite net is a non-stage net with tracks on the stage layer inside R (bootstrap, feedback tap, enable, ...).
@@ -846,6 +852,8 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     narrow tracks (the net's class width) with the raster router, clear of every other net's copper and of the stage
     nets' pads and kept copper (the stage pours come afterwards and avoid these tracks). Nets in `skip` are left as
     they are; a net whose pieces cannot all be joined is left as it is too (the legality check reports it).
+    `stale` track uuids count as crowding (KiCad named them); with info["layer"] another copper layer, info["nets"]
+    empty and fills {}, the same re-routes that layer's stale tracks (a moved through-hole part on them).
     Returns dict(removed=[uuid], tracks=[(net, layer, width, a, b)], nets={net: status})."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
@@ -863,8 +871,8 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     inR = None
     for n in cands:
         ts = [t for t in board.tracks if t.net == n and t.layer == L and R.intersects(_track_geom(t))]
-        trims = {t.uuid: trim_stale(board, t, R, pads, gap) for t in ts}
-        dang = _dangling(board, n, L, R, fills)
+        trims = {t.uuid: trim_stale(board, t, R, pads, gap, stale) for t in ts}
+        dang = _dangling(board, n, L, R, fills) if dangling else []
         if all(v is None for v in trims.values()) and not dang:
             continue
         w, clr = _track_spec(board, n)
@@ -936,7 +944,7 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
 
 
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
-                slack, via_bans, via_hints, satellites, sat_skip):
+                slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=()):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -946,7 +954,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     pads = PadIndex(b, L)
     gap = 0.5 * clr
     trims = {}
-    rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap)
+    rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap, stale=stale,
+                                      drop_vias=drop_vias)
     stage_stubs = [(net, lay, w, a, bb) for net, lay, w, st in trims.values() for a, bb in st]
     sat = dict(removed=[], tracks=[], nets={})
     if satellites:
@@ -955,8 +964,14 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         seeds += [pad_poly(fp, p, L) for fp in b.footprints for p in fp.pads if p.net in info["nets"]
                   and (L in (p.layers or []) or any("*" in x for x in p.layers or []))]
         sat = satellite_plan(b, info, R, fills, pads, grid, stage_removed=rm_t, stage_seeds=seeds, gap=gap,
-                             skip=sat_skip)
-    sat_geoms = [LineString([a, bb]).buffer(w / 2) for _n, _l, w, a, bb in sat["tracks"]]
+                             skip=sat_skip, stale=stale)
+        # the other outer layer: tracks a moved through-hole part now sits on (no pours there: re-routed as tracks)
+        L2 = "B.Cu" if L == "F.Cu" else "F.Cu"
+        sat2 = satellite_plan(b, dict(info, layer=L2, nets=[]), R, {}, PadIndex(b, L2), grid,
+                              stage_removed=rm_t + sat["removed"], gap=gap, skip=sat_skip, stale=stale, dangling=False)
+        sat = dict(removed=sat["removed"] + sat2["removed"], tracks=sat["tracks"] + sat2["tracks"],
+                   nets=dict(sat["nets"], **{f"{n}@{L2}": v for n, v in sat2["nets"].items()}))
+    sat_geoms = [LineString([a, bb]).buffer(w / 2) for _n, lay, w, a, bb in sat["tracks"] if lay == L]
     if sw_width is None:
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
@@ -992,7 +1007,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     if bad:
         # pieces walled in: staying stage-net pours give up their space inside the region (cut_plan soft) and the
         # partition runs again; kept when it leaves fewer pieces unreached or jumpered
-        _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=1.0)
+        _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=1.0,
+                                      stale=stale, drop_vias=drop_vias)
         if any(len(kept_s[n]) != len(kept[n]) or sum(g.area for g in kept_s[n]) < sum(g.area for g in kept[n]) - 1e-6
                for n in kept):
             parts_s, notes_s = partition(b, info, R, kept_s, sw_width, weights or {}, grid, clearance=clr,
@@ -1040,9 +1056,10 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             hinted.append((n, best[1], best[2]))
     gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
                      taken=[(fx, fy) for _n, fx, fy in forced + hinted])
-    vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted]
+    vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
+    ours = {t[5] for t in tracks} | {v[5] for v in vias}
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
     _remove_zones(tmp, tmp, rm_z)
@@ -1056,7 +1073,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
                 hinted_vias=len(hinted), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
-                satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _info=info)
+                satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
+                _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
 
 
 def _merge_keepouts(*ks):
@@ -1097,7 +1115,8 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
         fills = fills_of(str(src))
     P = dict(margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
-             via_bans=[], via_hints=[], satellites=satellites, sat_skip=set())
+             via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
+             fixed_vias=[])
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
         return _public(rec)
@@ -1117,7 +1136,7 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
         res = legal.check(dst, cell, reference_drc, repairs=repairs)
         if res["ok"] or rnd == max_repairs:
             break
-        moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep)
+        moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst)
         if not moves:
             break
         repairs += [dict(m, round=rnd + 1) for m in moves]
@@ -1133,9 +1152,22 @@ def _public(rec):
     return {k: v for k, v in rec.items() if not k.startswith("_")}
 
 
-def _repair_moves(res, rec, P, info, pads, planes, rep_keep):
-    """Repair moves for one failed legality check (see synthesize). Updates P and rep_keep; returns the moves."""
+def _islands(board, rec, net, dst):
+    """Pieces of `net`'s zone fill on any layer of the written board `dst` (KiCad refill) near the stage region that
+    hold no via of the net: pieces the stage pours may have cut off from the rest of an existing zone (a via each
+    joins them to the net's plane)."""
     from shapely.geometry import Point
+    from haslam.route.critical_recheck import fills_of
+    polys = [g for gs in (fills_of(str(dst)).get(net) or {}).values() for g in gs]
+    vias = [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == net and v.uuid not in rec["_removed"]]
+    vias += [Point(x, y).buffer(0.2) for n, x, y in rec["_vias"] if n == net]
+    near = rec["_R"].buffer(1.0)
+    return [g for g in polys if g.intersects(near) and not any(g.intersects(v) for v in vias)]
+
+
+def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=None):
+    """Repair moves for one failed legality check (see synthesize). Updates P and rep_keep; returns the moves."""
+    from shapely.geometry import LineString, Point
     L = info["layer"]
     stage = set(info["nets"])
     moves = []
@@ -1145,6 +1177,29 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep):
         if n in done:
             continue
         done.add(n)
+        zone_only = all((it.get("description") or "").startswith("Zone") for v in res["unconnected"] if v["net"] == n
+                        for it in v["items"])
+        if n in stage and zone_only and n in planes and board is not None:
+            # an existing zone of the net cut into islands by the stage pours: a via to the net's plane in each piece
+            # near the stage that holds none yet (a later round's new islands get theirs too)
+            size, drill, clr = rec["_size"]
+            chk = ViaCheck(board, n, size, drill, clr, removed=rec["_removed"],
+                           extra=[LineString([a, b]).buffer(w / 2) for m, _l, w, a, b in rec["_added"] if m != n],
+                           banned=rec["_bans"])
+            got = 0
+            for g in _islands(board, rec, n, dst):
+                inner = g.buffer(-(size / 2 + 0.05))
+                if inner.is_empty:
+                    continue
+                x0, y0, x1, y1 = inner.bounds
+                pick = next(((x, y) for x in np.arange(x0, x1 + 1e-9, size / 2) for y in np.arange(y0, y1 + 1e-9, size / 2)
+                             if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
+                if pick is not None:
+                    P["fixed_vias"].append((n, pick[0], pick[1]))
+                    got += 1
+            if got:
+                moves.append(dict(action="via_in_island", net=n, vias=got))
+                continue
         if n in stage:
             if n in rec["unreached"] and n not in P["route_first"]:
                 P["route_first"].append(n)
@@ -1162,7 +1217,7 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep):
             elif n not in P["keep_nets"]:
                 P["keep_nets"].add(n)
                 moves.append(dict(action="keep_human_copper", net=n))
-        elif n and n not in P["sat_skip"] and n in (rec.get("satellites") or {}):
+        elif n and n not in P["sat_skip"] and any(k.split("@")[0] == n for k in rec.get("satellites") or {}):
             P["sat_skip"].add(n)
             moves.append(dict(action="keep_satellite", net=n))
         elif n:
@@ -1178,7 +1233,17 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep):
             if x is None:
                 continue
             desc = it.get("description") or ""
-            if desc.startswith("Via") and (round(x, 2), round(y, 2)) in ours:
+            mine = it.get("uuid") in rec.get("_ours", ()) or (round(x, 2), round(y, 2)) in ours
+            if desc.startswith("Track") and not mine and it.get("uuid") and it["uuid"] not in P["stale"]:
+                # existing copper a moved part now crowds: trim and re-route it (stage net: the pours take over)
+                P["stale"].add(it["uuid"])
+                moves.append(dict(action="reroute_stale_track", type=e["type"], at=(x, y), uuid=it["uuid"]))
+                continue
+            if desc.startswith("Via") and not mine and it.get("uuid") and it["uuid"] not in P["drop_vias"]:
+                P["drop_vias"].add(it["uuid"])
+                moves.append(dict(action="drop_via", type=e["type"], at=(x, y), uuid=it["uuid"]))
+                continue
+            if desc.startswith("Via") and mine:
                 P["via_bans"].append((x, y, 0.3))
                 moves.append(dict(action="ban_via", type=e["type"], at=(x, y)))
                 continue
