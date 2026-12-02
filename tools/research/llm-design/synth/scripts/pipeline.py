@@ -172,12 +172,31 @@ def st_layout(c, a):
                     seeds=res, best=str(best) if best else None)
 
 
+def _provisional_rank(run):
+    """Sort key for a seed that failed a gate: KiCad DRC errors + unconnected, then the too-narrow length summed over
+    nets (width.json short_mm), then the seed's name. A missing report ranks last."""
+    try:
+        d = json.loads((run / "eval" / "drc.json").read_text())
+        drc = sum(v.get("severity") == "error" for v in d.get("violations", [])) + len(d.get("unconnected_items", []))
+    except (OSError, ValueError):
+        drc = float("inf")
+    try:
+        nets = json.loads((run / "eval" / "width.json").read_text()).get("nets", {})
+        narrow = sum(n.get("short_mm", 0.0) for n in nets.values() if n.get("verdict") == "fail")
+    except (OSError, ValueError):
+        narrow = float("inf")
+    return (drc, narrow, run.name)
+
+
 def _best(c):
-    """The best passing seed; provisionally (no passing seed) the first routed one."""
+    """The best passing seed; provisionally (no passing seed) the least bad routed one (_provisional_rank). Before,
+    provisional physics took the first seed, whatever its DRC and width (obd-solar FRICTION.md #82)."""
     best = c.status.get("layout", {}).get("best")
     if not best and c.provisional:
-        runs = _seed_runs(c)
+        runs = sorted(_seed_runs(c), key=_provisional_rank)
         best = str(runs[0]) if runs else None
+        if best:
+            print(f"provisional: using {Path(best).name}, the seed with the fewest DRC errors, then least too-narrow mm")
     return best
 
 

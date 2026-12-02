@@ -156,3 +156,22 @@ def test_review_compose_recolours_layers_in_order():
     s = rr.compose([(a, "#111111"), (b, "#222222")])
     assert s.count("<svg") == 1 and s.index(">A<") < s.index(">B<")
     assert "#C83434" not in s and "#B4DBD2" not in s and "#FFFFFF" in s and "#222222" in s
+
+
+def test_provisional_best_is_the_least_bad_seed(tmp_path):
+    """Provisional physics takes the seed with the fewest DRC errors, then the least too-narrow mm, not seed 1."""
+    pl = _load("pipeline")
+
+    def seed(name, errors, narrow):
+        e = tmp_path / "layout" / name / "eval"
+        e.mkdir(parents=True)
+        (e / "drc.json").write_text(json.dumps({"violations": [{"severity": "error", "type": "x"}] * errors,
+                                                "unconnected_items": []}))
+        (e / "width.json").write_text(json.dumps({"nets": {"A": {"verdict": "fail", "short_mm": narrow},
+                                                           "B": {"verdict": "pass", "short_mm": 99.0}}}))
+
+    seed("s1", 1, 10.0)
+    seed("s2", 0, 60.0)
+    seed("s3", 0, 30.0)
+    c = type("C", (), {"work": tmp_path, "status": {}, "provisional": True})()
+    assert Path(pl._best(c)).name == "s3"
