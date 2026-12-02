@@ -40,6 +40,7 @@ import numpy as np
 from haslam.board import transform
 
 STAGE_ZONE_PREFIX = "haslam-pst:"
+STAGE_ZONE_MIN_THICKNESS = 0.15        # mm: the stage zones' fill minimum thickness (KiCad zone setting)
 
 
 def _layer_of(fp, n_copper):
@@ -492,7 +493,7 @@ def _components(mask):
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
-              removed=(), extra_foes=(), jumper=None):
+              removed=(), extra_foes=(), jumper=None, via_pitch=0.0):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -508,8 +509,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     Route orders: the given one and alternatives (plane nets last; a net left with unreached pieces moved earlier,
     up to `max_orders`; `route_first` nets lead). `slack` widens the clearance band (so KiCad's fill keeps the necks
     the raster keeps); `keepouts` {net or "*": {layer: [Polygon]}} are areas a net's copper avoids; `removed` tracks
-    and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes))
-    lets a piece still unreached on the best order join through the other layer (notes["jumpers"])."""
+    and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes,
+    pitch)) lets a piece still unreached on the best order join through the other layer (notes["jumpers"]); a via
+    beside a piece is joined to it by a track. A piece the net's keepouts seal off is joined by a track through them
+    (notes["through_keepout"]; an order that needs fewer is preferred). New vias keep `via_pitch` apart."""
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes)
     x0, y0, x1, y1 = R.bounds
@@ -542,9 +545,24 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         if gs:
             ko[n] = _rasterize(unary_union(gs), x0, y0, nx, ny, h) & ~seeds[n]
     nok = {n: ~ko[n] if n in ko else np.ones((ny, nx), bool) for n in seeds}
-    # the board's minimum track width (KiCad's default, 0.2 mm, when the board gives none)
-    min_w = float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0
-    min_w = min_w if min_w > 0 else 0.2
+    # the narrowest route: it becomes zone copper, which KiCad's fill keeps only where it is at least the zone's
+    # minimum thickness wide (the raster can lose one pixel of it), and never below the board's minimum track width
+    min_w = max(float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0,
+                STAGE_ZONE_MIN_THICKNESS + h)
+
+    def _link(q, piece, fill_ok):
+        """Pixels joining a via at pixel q to `piece` (its copper on this layer): its pad if that already overlaps
+        the piece, else a track of the board's minimum width along the shortest legal path; None when none fits."""
+        disk = np.zeros((ny, nx), bool)
+        disk[q] = True
+        disk = _dilate(disk, (via_r - clearance) / h)
+        if (disk & piece).any():
+            return disk
+        centre = (fill_ok | piece) & ~_dilate(~(fill_ok | piece), min_w / 2 / h)
+        path = _route(centre, disk & centre if (disk & centre).any() else disk, piece)
+        if path is None:
+            return None
+        return disk | (_dilate(path, min_w / 2 / h) & (fill_ok | piece))
 
     def _jumper(n, comp, tree, fill_ok, notes):
         """A piece of net n the layer cannot reach: a via beside it, a track on the other layer, a via beside the
@@ -557,16 +575,30 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             g2 = jumper["foes"](n)
             jumper["_cache"][n]["obst"] = _rasterize(g2, x0, y0, nx, ny, h) if g2 is not None else \
                 np.zeros((ny, nx), bool)
-        ok2 = inR & ~_dilate(jumper["_cache"][n]["obst"], (clr2 + w2 / 2) / h + 1.0)
+        # copper this synthesis already put on the other layer for other nets: their jumpers' tracks and vias, and
+        # forced vias (a via's pad is on every layer)
+        from shapely.geometry import Point
+        from shapely.ops import unary_union
+        vrad = via_r - clr2                                   # the via's pad radius
+        mine = [Point(fx, fy).buffer(vrad) for m, fx, fy in notes["forced_vias"] if m != n]
+        mine += [LineString([a, b]).buffer(j["width"] / 2) for j in notes.get("jumpers") or [] if j["net"] != n
+                 for a, b in j["segs"]]
+        mine = unary_union(mine) if mine else None
+        obst = jumper["_cache"][n]["obst"]
+        if mine is not None:
+            obst = obst | _rasterize(mine, x0, y0, nx, ny, h)
+        ok2 = inR & ~_dilate(obst, (clr2 + w2 / 2) / h + 1.0)
         room = fill_ok & ~_dilate(~fill_ok, via_r / h)
+        pitch = max(2 * via_r, float(jumper.get("pitch") or 0.0))
 
         def sites(mask, limit):
             ys, xs = np.nonzero(mask)
             out = []
             for qq in range(0, len(xs), 2):
                 vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
-                if chk.ok(vx, vy) and all(math.dist((vx, vy), (fx, fy)) >= 2 * via_r
-                                          for _n, fx, fy in notes["forced_vias"]):
+                if chk.ok(vx, vy) and all(math.dist((vx, vy), (fx, fy)) >= pitch
+                                          for _n, fx, fy in notes["forced_vias"]) and \
+                        (mine is None or mine.distance(Point(vx, vy)) >= via_r):
                     out.append((ys[qq], xs[qq]))
                     if len(out) >= limit:
                         break
@@ -595,10 +627,11 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             cs = list(line.coords)
             v1 = (x0 + (q1[1] + 0.5) * h, y0 + (q1[0] + 0.5) * h)
             v2 = (x0 + (q2[1] + 0.5) * h, y0 + (q2[0] + 0.5) * h)
-            disks = np.zeros((ny, nx), bool)
-            disks[q1] = True
-            disks[q2] = True
-            disks = _dilate(disks, via_r / h) & (fill_ok | comp | tree)
+            # each via joined to its side on this layer (a via beside a piece is not yet part of it)
+            l1, l2 = _link(q1, comp, fill_ok), _link(q2, tree, fill_ok)
+            if l1 is None or l2 is None:
+                continue
+            disks = (l1 | l2) & (fill_ok | comp | tree)
             notes["forced_vias"] += [(n, v1[0], v1[1]), (n, v2[0], v2[1])]
             return dict(net=n, layer=L2, width=w2, vias=[v1, v2],
                         segs=[(tuple(a), tuple(b)) for a, b in zip(cs[:-1], cs[1:]) if math.dist(a, b) > 1e-4]), disks
@@ -645,7 +678,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     room = inR & ~_dilate(others, c_px)
                     through = _dilate(path, w / 2 / h) & (room | seeds[n])
                     forced[n] = forced.get(n, np.zeros((ny, nx), bool)) | through
-                    notes["through_keepout"] = notes.get("through_keepout", 0) + 1
+                    notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
                     tree |= through | left[k]
                 else:
                     tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
@@ -662,15 +695,16 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                         for qq in np.argsort((ys - cy) ** 2 + (xs - cx) ** 2):
                             vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
                             if (via_check is None or via_check.get(n) is None or via_check[n].ok(vx, vy)) and \
-                                    all(math.dist((vx, vy), (fx, fy)) >= 2 * via_r for _n, fx, fy in notes["forced_vias"]):
+                                    all(math.dist((vx, vy), (fx, fy)) >= max(2 * via_r, via_pitch)
+                                        for _n, fx, fy in notes["forced_vias"]):
                                 q = int(qq)
                                 break
                     if q is not None:
-                        notes["forced_vias"].append((n, vx, vy))
-                        disk = np.zeros((ny, nx), bool)
-                        disk[ys[q], xs[q]] = True
-                        tree |= comp | (_dilate(disk, via_r / h) & (fill_ok | comp))
-                        continue
+                        lk = _link((ys[q], xs[q]), comp, fill_ok)
+                        if lk is not None:
+                            notes["forced_vias"].append((n, vx, vy))
+                            tree |= comp | (lk & (fill_ok | comp))
+                            continue
                 if allow_jumper and jumper is not None:
                     j = _jumper(n, comp, tree, fill_ok, notes)
                     if j is not None:
@@ -704,19 +738,21 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             continue
         tried.append(o)
         trees, notes = route_all(o)
-        k = sum(notes["unreached"].values())
+        # unreached pieces first, then routes laid through keepouts (an order that needs none is better)
+        k = (sum(notes["unreached"].values()), sum((notes.get("through_keepout") or {}).values()))
         log.append((o, dict(notes["unreached"])))
         if best is None or k < best[0]:
             best = (k, trees, notes, o)
-        if k == 0:
+        if k == (0, 0):
             break
-        for n in notes["unreached"]:
+        for n in list(notes["unreached"]) + [m for m in notes.get("through_keepout") or {}
+                                             if m not in notes["unreached"]]:
             rest = [m for m in o if m != n]
             if n != info["sw"] and info["sw"] in seeds:
                 queue.append([info["sw"], n] + [m for m in rest if m != info["sw"]])
             queue.append([n] + rest)
     _k, trees, notes, order = best
-    if best[0] and jumper is not None:
+    if best[0][0] and jumper is not None:
         # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
         trees, notes = route_all(order, allow_jumper=True)
     notes["orders_tried"] = log
@@ -842,7 +878,16 @@ class ViaCheck:
         return True
 
 
-def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=()):
+def via_pitch(board, size, drill, clearance):
+    """Least centre distance between two new through vias of any nets: their pads `clearance` apart, their holes the
+    board's hole-to-hole apart, and each hole the board's hole clearance from the other's pad."""
+    r = board.rules
+    h2h = float(getattr(r, "hole_to_hole", 0.0) or 0.0) if r else 0.0
+    hcl = float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0
+    return max(size + clearance, drill + h2h, (size + drill) / 2 + hcl)
+
+
+def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=(), pitch=None):
     """Up to n_vias via centres in the ground pour, nearest first to the loop's ground terminals, each passing
     `check` (ViaCheck) and spaced from `taken` ones."""
     from shapely.geometry import Point
@@ -855,7 +900,7 @@ def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=Non
     inner = gnd_geom.buffer(-(size / 2 + 0.05))
     if inner.is_empty:
         return []
-    pitch = size + clearance
+    pitch = max(pitch or 0.0, size + clearance)
     x0, y0, x1, y1 = inner.bounds
     cand = []
     step = pitch / 2
@@ -1123,11 +1168,12 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         g = [x for key in (n, "*") for x in (((keepouts or {}).get(key) or {}).get(L2) or [])]
         f = _foes(b, dict(info, layer=L2, nets=[n]), R, {}, removed, extra_for(n) + g)
         return f
-    jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2)
+    vp = via_pitch(b, size, drill, clr)
+    jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2, pitch=vp)
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
-                             jumper=jumper)
+                             jumper=jumper, via_pitch=vp)
     bad = sum(notes["unreached"].values()) + len(notes.get("jumpers") or [])
     if bad:
         # pieces walled in: staying stage-net pours give up their space inside the region (cut_plan soft) and the
@@ -1139,7 +1185,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             parts_s, notes_s = partition(b, info, R, kept_s, sw_width, weights or {}, grid, clearance=clr,
                                          plane_nets=planes, via_r=size / 2 + clr, via_check=checks, fills=fills,
                                          route_first=route_first, slack=slack, keepouts=keepouts,
-                                         removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper)
+                                         removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
+                                         via_pitch=vp)
             if sum(notes_s["unreached"].values()) + len(notes_s.get("jumpers") or []) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
@@ -1159,17 +1206,25 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             if poly.geom_type != "Polygon" or poly.area < 0.05:
                 continue
             poly = poly.simplify(0.01)
-            zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
+            zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio,
+                          STAGE_ZONE_MIN_THICKNESS))
             prio += 1
     forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
-    gchk = ViaCheck(b, info["gnd"], size, drill, clr, removed=removed, extra=extra_for(info["gnd"]), banned=bans)
+    # vias placed from here on keep clear of everything this synthesis added: tracks of other nets (stubs,
+    # satellites, jumpers on either layer: extra_for) and the new vias of other nets (their pads are on every layer)
+    def new_vias_of_others(net, extra_vias=()):
+        return [Point(x, y).buffer(size / 2) for m, x, y in list(forced) + list(fixed_vias or ()) + list(extra_vias)
+                if m != net]
+    gchk = ViaCheck(b, info["gnd"], size, drill, clr, removed=removed,
+                    extra=extra_for(info["gnd"]) + new_vias_of_others(info["gnd"]), banned=bans)
     # vias asked for by a repair (a plane net KiCad found open): the point of the net's pour nearest the hint
     hinted = []
     for n, hx, hy in via_hints or ():
-        chk = checks.get(n)
         g = parts.get(n)
-        if chk is None or g is None or g.is_empty:
+        if checks.get(n) is None or g is None or g.is_empty:
             continue
+        chk = ViaCheck(b, n, size, drill, clr, removed=removed, extra=extra_for(n) + new_vias_of_others(n, hinted),
+                       banned=bans)
         inner = g.buffer(-(size / 2 + 0.05))
         if inner.is_empty:
             continue
@@ -1177,15 +1232,15 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         ix0, iy0, ix1, iy1 = inner.bounds
         for x in np.arange(ix0, ix1 + 1e-9, size / 2):
             for y in np.arange(iy0, iy1 + 1e-9, size / 2):
-                if inner.contains(Point(x, y)) and all(math.dist((x, y), (fx, fy)) >= size + clr
-                                                       for _n, fx, fy in forced + hinted):
+                if inner.contains(Point(x, y)) and all(math.dist((x, y), (fx, fy)) >= vp
+                                                       for _n, fx, fy in forced + hinted + list(fixed_vias or ())):
                     d = math.dist((x, y), (hx, hy))
                     if (best is None or d < best[0]) and chk.ok(x, y):
                         best = (d, x, y)
         if best is not None:
             hinted.append((n, best[1], best[2]))
     gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
-                     taken=[(fx, fy) for _n, fx, fy in forced + hinted])
+                     taken=[(fx, fy) for _n, fx, fy in forced + hinted + list(fixed_vias or ())], pitch=vp)
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
@@ -1203,7 +1258,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
-                hinted_vias=len(hinted), thermal_halos=n_halo, soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
+                hinted_vias=len(hinted), thermal_halos=n_halo,
+                through_keepout=dict(notes.get("through_keepout") or {}), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
                 satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
 
@@ -1526,6 +1582,11 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                            extra=[LineString([a, b]).buffer(w / 2) for m, _l, w, a, b in rec["_added"] if m != n],
                            banned=rec["_bans"])
             got = 0
+            vp = via_pitch(board, size, drill, clr)
+            placed = [(x, y) for _m, x, y in rec["_vias"]]
+
+            def spaced(x, y):
+                return all(math.dist((x, y), q) >= vp for q in placed + [(fx, fy) for _m, fx, fy in P["fixed_vias"]])
             for g in _islands(board, rec, n, dst, before=fills):
                 inner = g.buffer(-(size / 2 + 0.05))
                 pick = None
@@ -1533,12 +1594,12 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                     x0, y0, x1, y1 = inner.bounds
                     pick = next(((x, y) for x in np.arange(x0, x1 + 1e-9, size / 2)
                                  for y in np.arange(y0, y1 + 1e-9, size / 2)
-                                 if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
+                                 if inner.contains(Point(x, y)) and chk.ok(x, y) and spaced(x, y)), None)
                 if pick is None:
                     # a piece too thin for a via of its own: a via in one of its pads (the pad is the net's copper)
                     pick = None if _VIP.get() == "forbid" else next(
                         ((p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == n and not p.drill
-                         and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y)), None)
+                         and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y) and spaced(p.x, p.y)), None)
                 if pick is not None:
                     P["fixed_vias"].append((n, pick[0], pick[1]))
                     got += 1
