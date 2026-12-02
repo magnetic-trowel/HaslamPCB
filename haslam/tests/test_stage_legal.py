@@ -347,3 +347,24 @@ def test_stage_vias_are_written_free(tmp_path):
     text = out.read_text()
     assert r["added"]["vias"] >= 1 and text.count("(free yes)") == r["added"]["vias"]
     assert len(load(out).vias) == len(b.vias) - r["removed"]["vias"] + r["added"]["vias"]
+
+
+def test_cut_drops_a_stage_via_a_moved_pad_crowds(tmp_path):
+    # a VIN via 0.05 mm from C2's +3V3 pad (as if C2 had moved beside it) goes in the cut; one far from pads stays
+    b0 = load(_board(tmp_path / "0", extra=()))
+    c2 = [f for f in b0.footprints if f.ref == "C2"][0]
+    pad = [q for q in c2.pads if q.net == "+3V3"][0]
+    from haslam.route.critical_recheck import pad_poly
+    pp = pad_poly(c2, pad, "F.Cu")
+    x0, y0, x1, y1 = pp.bounds
+    p = _board(tmp_path, extra=())
+    q = p.with_name("v.kicad_pcb")
+    near, far = (x1 + 0.05 + 0.3, (y0 + y1) / 2), (x1 + 4.0, y1 + 4.0)
+    append_items(p, q, vias=[("VIN", near[0], near[1], 0.6, 0.3, "via-near", False),
+                             ("VIN", far[0], far[1], 0.6, 0.3, "via-far", False)])
+    q.replace(p)
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = box(90, 90, 160, 140)
+    _t, rm_v, _z, _k = C.cut_plan(b, info, R, {}, trims={}, pads=C.PadIndex(b, "F.Cu"))
+    assert "via-near" in rm_v and "via-far" not in rm_v

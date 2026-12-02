@@ -258,7 +258,10 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
         if not R.contains(p):
             continue
         anchors = any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ()))
-        if v.uuid in drop or (not anchors and any(k.contains(p) for k in no_via)):
+        # a via a moved part's pad now crowds (KiCad clearance; the placement Scene ignored the stage nets' copper
+        # of the human stage) goes, as a via KiCad rejects does
+        crowded = pads is not None and trims is not None and pads.crowds(p.buffer(v.size / 2), v.net)
+        if v.uuid in drop or crowded or (not anchors and any(k.contains(p) for k in no_via)):
             rm_v.append(v.uuid)            # a moved part's rule area now covers it (or KiCad rejected it)
         elif v.net == info["gnd"] and not anchors and v.net not in keep_nets:
             rm_v.append(v.uuid)
