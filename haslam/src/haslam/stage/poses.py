@@ -137,7 +137,7 @@ class Scene:
             items.append(Point(v.x, v.y).buffer(v.size / 2 + clearance))
             item_net.append(v.net)
             items.append(Point(v.x, v.y).buffer(v.drill / 2 + self.hclr))
-            item_net.append(None)
+            item_net.append(("via-hole", v.net))      # a via of the pad's own net may sit in the pad (via-in-pad)
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
                 items.append(g.buffer(clearance))
@@ -196,6 +196,10 @@ class Scene:
                 continue
             for k in self.tree.query(g, predicate="intersects"):
                 n = self.item_net[int(k)]
+                if isinstance(n, tuple):                 # a via hole: allowed only under a pad of its own net
+                    if not p.net or n[1] != p.net:
+                        return False
+                    continue
                 if n is None or n != (p.net or "") or not p.net:
                     return False
         return True
