@@ -151,5 +151,17 @@
  "all+rwrz": {
   "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room all {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
   "note": "P2 then P1 then P4 (haslam.place.power_room all); then routes as rails_whole+rwr+z"
+ },
+ "rwrz+neck_all": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck all",
+  "note": "rails_whole+rwr+z with power_copper --neck all (every small two-terminal land necked: the current default; the zones-neck-all control)"
+ },
+ "rwrz+neck_none": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck none",
+  "note": "rails_whole+rwr+z with power_copper --neck none (no necks, no land caps: the former --no-neck)"
+ },
+ "rwrz+neck_selective": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck selective",
+  "note": "rails_whole+rwr+z with power_copper --neck selective: a part's lands keep their necks only when its predicted copper without them fails the tombstone judge (haslam.route.tombstone, shared with tombstone_check)"
  }
 }

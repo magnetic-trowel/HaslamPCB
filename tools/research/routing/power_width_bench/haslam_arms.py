@@ -15,6 +15,7 @@ Runs in the haslam venv (PYTHONPATH=<repo>/haslam/src). Prints a JSON line per s
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import shutil
@@ -497,20 +498,32 @@ def rewiden_rounds(inp, r0, wd, rounds=3, widths=(1.0,), rip=False, seed=1):
     return best, out
 
 
-def zones_post(inp, board, wd):
-    """power_copper's zones_neck post-pass (vector zones, necks at small lands) on `board`, kept when KiCad's DRC
-    is no worse. Returns (board kept, log)."""
+def zones_post(inp, board, wd, neck="all"):
+    """power_copper's zones_neck post-pass (vector zones, necks at small lands: power_copper --neck `neck`) on
+    `board`, kept when KiCad's DRC is no worse. Returns (board kept, log); the log has the routed board's sha1 (arms
+    that differ only in the post-pass should match) and power_copper's planned and kept copper."""
     z = wd / "zones.kicad_pcb"
+    zr = wd / "zones.report.json"
+    sha = hashlib.sha1(Path(board).read_bytes()).hexdigest()[:12]
     r = subprocess.run([sys.executable, "-m", "haslam.route.power_copper", str(board), str(z), "--mode", "vector",
-                        "--vector-out", "zones"], capture_output=True, text=True)
+                        "--vector-out", "zones", "--neck", neck, "--report", str(zr)], capture_output=True, text=True)
     if not z.exists():
-        return board, dict(error=f"rc {r.returncode}: {r.stderr[-300:]}")
+        return board, dict(error=f"rc {r.returncode}: {r.stderr[-300:]}", routed_sha1=sha)
+    pc = {}
+    try:
+        pr = json.loads(zr.read_text())
+        sel = dict(pr["planned"].get("neck_selective") or {})
+        sel.pop("why", None)
+        pc = dict(neck=neck, vector_mm2=pr["planned"].get("vector_mm2"), zones_kept=pr["kept"].get("vector_zones"),
+                  reverted=pr.get("reverted"), neck_selective=sel or None)
+    except (OSError, ValueError, KeyError):
+        pass
     copy_project(inp, z)
     d0 = kicad_drc(board, wd / "zones.drc0.json")
     d1 = kicad_drc(z, wd / "zones.drc1.json")
     keep = not drc_worse(d1, d0)
     log(f"zones_neck: DRC {d0} -> {d1}: {'kept' if keep else 'dropped'}")
-    return (z if keep else board), dict(drc0=d0, drc1=d1, kept=keep)
+    return (z if keep else board), dict(drc0=d0, drc1=d1, kept=keep, routed_sha1=sha, power_copper=pc)
 
 
 def post(a, inp, routed, out, wd):
@@ -522,7 +535,7 @@ def post(a, inp, routed, out, wd):
     if "rewiden" in steps:
         best, rep["rewiden"] = rewiden_rounds(inp, best, wd, a.rounds, a.widths, a.rip, a.seed)
     if "zones" in steps:
-        best, rep["zones"] = zones_post(inp, best, wd)
+        best, rep["zones"] = zones_post(inp, best, wd, getattr(a, "neck", "all") or "all")
     if best.resolve() != Path(out).resolve():
         shutil.copy2(best, out)
     copy_project(inp, out)
@@ -713,6 +726,8 @@ def main(argv=None):
         p.add_argument("--neckdown", action="store_true")
         p.add_argument("--report")
         p.add_argument("--post", default="", help="post-passes on the routed board: rewiden,zones")
+        p.add_argument("--neck", choices=("all", "none", "selective"), default="all",
+                       help="zones post-pass: power_copper --neck (necks at small two-terminal lands)")
         p.add_argument("--rounds", type=int, default=3, help="rewiden rounds at most")
         p.add_argument("--rip", action="store_true", help="rewiden: rip unlocked signal copper near a chain "
                                                           "that finds no route, re-joined by the last mile")

@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen, selective neck, neck selective, tombstone judge
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -201,6 +201,13 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    are complementary.
 2. obd-solar handoff (too narrow mm, VBAT / VBUS / BB_SW2): control 64 / 19 / 26; zones_neck 41 / 10 / 26; widen to class
    56 / 13 / 17; zones_pads 41 / 9 / 26 with 14 tombstone warnings. CHG_OUT (40 mm) is reached by none.
+3. **Selective necks** (`power_copper --neck selective`, branch `width/selective-neck`; default still `all`): neck a
+   0201-0805 part's lands only when its predicted unnecked copper fails the tombstone judge
+   (`haslam/src/haslam/route/tombstone.py`, shared with `tombstone_check.py`). Bench (power_width_bench, 4 boards x 3
+   seeds, same routed boards): tombstone warnings all 63 / none 55 / selective 51 (0 from pours; the rest are
+   class-width router tracks into one land); land entry width 29.7 / 42.1 / 38.7 mm per board (73 % of the neck's cost
+   recovered); DRC and completion unchanged. Table: [power_width_bench README](../../../tools/research/routing/power_width_bench/README.md#selective-necks-branch-widthselective-neck-seeds-1-3---time-120).
+   Corpus check pending (postpass_job.py arms `postpass_neck_arms.json`).
 
 ## Open questions (for a corpus run)
 

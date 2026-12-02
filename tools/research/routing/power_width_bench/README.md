@@ -10,7 +10,8 @@ post-passes); the bridge -> `haslam/src/haslam/route/bridge.py`.
 Keys: power_width_bench, power width harness, track width A/B, share_neck, neck_mm, classmin, neckdown arm, start_necked,
 nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads, neck_rewiden, nd_rewiden3, neck_corridor_um, nd_corridor_end,
 nd_rwend, BB_SW2 blockers, rails_first, rewiden, corridor, haslam_arms, rails_whole, zones_neck, placement arms,
-power_room, escape_room, face_partner, channel_reserve, push_blockers,
+power_room, escape_room, face_partner, channel_reserve, push_blockers, selective neck, neck selective, rwrz+neck_selective,
+tombstone_check, land_entry,
 buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
@@ -529,6 +530,39 @@ No bench board has an intent file, so no relation is checked. Per-seed rows and 
    haslam-placed boards, run P2 (`face_partner`, partner facing) gated on a small power pin whose partner's approach is
    blocked (cost drop >= 20 %), then the router arm; P4 and P3 only as diagnostics (P4 hurts where there is room, P3
    costs routes and selects). Watch completion and hot-loop length; neither moved here.
+
+## Selective necks (branch `width/selective-neck`, seeds 1-3, `--time 120`)
+
+`power_copper --neck selective` (default stays `all`): a small two-terminal part's lands keep their neck only when the
+copper power copper would give them unnecked fails the tombstone judge (`haslam/src/haslam/route/tombstone.py`, the
+`judge()` that `tombstone_check.py` now loads, so rule and check cannot drift). Per round: plan the vector copper dry
+(`grow_vector(dry=True)`) with the parts decided so far necked, predict each land's attachment (a planned piece over the
+pad centre: solid, thermal when hand soldered; an existing fill over it: solid, touching it: thermal; the routed
+tracks ending in it), neck the parts the judge flags; stop when a round adds none (2 rounds on every bench run). Vector
+mode only (widen mode keeps every neck). Arms `rwrz+neck_all|none|selective`: `rails_whole+rwr+z` with that option;
+the routed boards before the post-pass are the same per board and seed (neck mm, deficit identical across arms).
+`run_arm.py` now also runs `tombstone_check.py` (KiCad's Python, `HASLAM_KICAD_PYTHON`) and `land_entry` (copper width
+on a ring 0.25 mm outside each land of a 0201-0805 two-terminal part, summed per board); `--rescore` re-scores
+finished runs without routing.
+
+| arm | tombstone warnings (12 runs) | from a pour / from tracks | land entry mm (mean / board) | copper mm2 (mean) | necked parts | DRC errors, open |
+|---|---|---|---|---|---|---|
+| rwrz+neck_all | 63 | 0 / 63 | 29.7 | 272.1 | all 159 | 0, 0 |
+| rwrz+neck_none | 55 | 32 / 23 | 42.1 | 299.6 | 0 | 0, 0 |
+| rwrz+neck_selective | **51** | **0** / 51 | **38.7** | 289.1 | 59 of 159 | 0, 0 |
+
+Per board (warnings / land entry mm): buck_tssop all 21 / 25.6, none 18 / 31.5, selective 18 / 28.4; ldo_sot23 3 / 32.8,
+3 / 50.0, 3 / 48.3; dense_cross 20 / 27.7, 17 / 38.7, 17 / 35.4; obd_u301 19 / 32.8, 17 / 48.0, 13 / 42.6. Every post-pass
+kept by the DRC gate, none reverted a zone. `report.py --base rwrz+neck_all --arms rwrz+neck_none,rwrz+neck_selective`.
+
+1. Selective recovers 73 % of the land width that necking costs (entry 29.7 -> 38.7 of 42.1 mm) and 62 % of the poured
+   area, with fewer tombstone warnings than either: no warning comes from a pour (none: 32), and 12 track warnings of
+   `all` disappear (C6, C104, C303 kinds: a decap between two poured nets, which `all` leaves with a thin track on one
+   side against a board pour or a wider track on the other; poured on both sides it is symmetric).
+2. Every warning left under selective is the router's: a class-width track (1.5-4.5 mm, rails_first) into one land of a
+   0603/0805 against a 0.2-0.5 mm track into the other. Power copper never narrows a routed track, so no neck setting
+   moves these; they belong to the router's pad entry (pad_entry / rails_first).
+3. Cost: one or two dry vector plans more (obd_u301: power_copper 6 -> 11 s).
 
 ## Sources
 

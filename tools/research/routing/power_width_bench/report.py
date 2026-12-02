@@ -9,7 +9,11 @@ Per arm and board, over its seeds: completion (unrouted connections, summed; run
 (mean), width_check failing nets (mean count) and wall seconds (mean). Then each arm against `--base` paired by board
 and seed: mean difference of neck_mm total, share_neck, unrouted and DRC errors, and how many pairs got better /
 worse in neck_mm (a 0.5 mm dead band). Placement arms add a table of their placement cost (outline kept, courtyard
-overlaps, displacement, parts moved, the largest hot-loop length ratio to the input). Plain Python, no haslam imports.
+overlaps, displacement, parts moved, the largest hot-loop length ratio to the input). Runs with a tombstone check or a
+zones post-pass add a table of the power copper: tombstone warnings (summed) of parts checked, the copper width at
+small two-terminal lands (run_arm.land_entry, mean), the vector copper
+power_copper planned (mm2, mean), selective necks (parts necked of parts decided, summed) and post-passes kept.
+Plain Python, no haslam imports.
 """
 from __future__ import annotations
 
@@ -105,6 +109,30 @@ def placement(runs, md=False):
     return render(head, rows, md) if rows else ""
 
 
+def copper(runs, md=False):
+    """Power copper post-pass and tombstone risk, per arm and board over its seeds (metrics 'tombstone',
+    'zones_post')."""
+    by = defaultdict(list)
+    for (arm, board, _s), m in runs.items():
+        if m.get("tombstone") or m.get("zones_post"):
+            by[(arm, board)].append(m)
+    head = ["arm", "board", "seeds", "tombstone warnings", "parts checked", "land entry mm (mean)", "copper mm2 (mean)",
+            "necked parts",
+            "zones kept"]
+    rows = []
+    for (arm, board), ms in sorted(by.items()):
+        tw = [(m.get("tombstone") or {}).get("warnings") for m in ms]
+        pcs = [((m.get("zones_post") or {}).get("power_copper") or {}) for m in ms]
+        sel = [p.get("neck_selective") for p in pcs if p.get("neck_selective")]
+        rows.append([arm, board, len(ms), sum(x for x in tw if x is not None),
+                     sum((m.get("tombstone") or {}).get("checked") or 0 for m in ms),
+                     f(mean([(m.get("land_entry") or {}).get("entry_mm") for m in ms]), 1),
+                     f(mean([p.get("vector_mm2") for p in pcs]), 1),
+                     (f"{sum(x.get('necked', 0) for x in sel)}/{sum(x.get('parts', 0) for x in sel)}" if sel else "-"),
+                     f"{sum(1 for m in ms if (m.get('zones_post') or {}).get('kept'))}/{len(ms)}"])
+    return render(head, rows, md) if rows else ""
+
+
 def render(head, rows, md):
     rows = [[str(c) for c in r] for r in rows]
     if md:
@@ -138,6 +166,10 @@ def main(argv=None):
     print(table(runs, a.markdown))
     print()
     print(paired(runs, a.base, a.markdown))
+    cu = copper(runs, a.markdown)
+    if cu:
+        print()
+        print(cu)
     pl = placement(runs, a.markdown)
     if pl:
         print()
