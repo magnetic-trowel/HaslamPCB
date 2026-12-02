@@ -9,7 +9,8 @@ and the baseline table. Not here: the mechanism and corpus results ->
 post-passes); the bridge -> `haslam/src/haslam/route/bridge.py`.
 Keys: power_width_bench, power width harness, track width A/B, share_neck, neck_mm, classmin, neckdown arm, start_necked,
 nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads, neck_rewiden, nd_rewiden3, neck_corridor_um, nd_corridor_end,
-nd_rwend, BB_SW2 blockers, rails_first, rewiden, corridor, haslam_arms, rails_whole, zones_neck,
+nd_rwend, BB_SW2 blockers, rails_first, rewiden, corridor, haslam_arms, rails_whole, zones_neck, placement arms,
+power_room, escape_room, face_partner, channel_reserve, push_blockers,
 buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
@@ -451,7 +452,86 @@ The `+z` arms paired with zones_neck, all boards (`--base zones_neck`):
 6. Cost: wall 1.5-3x baseline (rails_first's grid trees 6-35 s, rewiden's DRC per round 2-5 s; obd_u301 rescue runs
    up to 194 s).
 
+## Placement arms (branch `width/placement-room`, seeds 1-3, `--time 120`)
+
+Each arm moves parts on the fixed bench placement, then routes with `nd_corridor_end` (`+ndce`) or
+`rails_whole+rwr+z` (`+rwrz`); compare each with its own router (`+z` arms credit track under same-net zones). The
+moves are a deterministic post-placement pass (`haslam.place.power_room`, CLI `python -m haslam.place.power_room
+MODE in out`), not a placer run: haslam's placer re-places every part from a seed, so a placer run would not keep the
+bench placement comparable. The placer has the P1 term too (setting `power_room` 1, below). Mover: smallest legal
+step (0.1 mm spiral to 6 mm, own rotation first, a turn costs 1 mm), courtyards inside the outline and off every other
+courtyard, pads >= copper-to-edge clearance, no reserved area of another net entered, no hot loop above 1.1 x its input
+length; ICs (>= 3 pads on nets), connectors and locked parts are held.
+
+| arm | what moves |
+|---|---|
+| `escape_room` (P1) | parts in a box w + 2c wide, 1.5 mm long, ahead of each small power pin (pad narrower than its class) of an IC; nets with a same-net zone skipped |
+| `face_partner` (P2) | the largest-pad part on each small pin's net (inductor, bulk cap), turned and moved (<= 15 mm) so its pad on the net lies ahead of the pin and its other pads off the approach (segment length + 3 x its length inside other-net copper grown by w/2 + c or other courtyards); taken at >= 20 % and 1 mm lower cost; parts its courtyard lands on are pushed by the mover |
+| `channel_reserve` (P4) | other-net pads in each power net's class-width spanning path (Prim over its parts, A* on a 0.2 mm grid: walls = held or same-net parts' other-net pads grown by w/2 + c, movable parts' pads 4 / cell), 2 rounds |
+| `push_blockers` (P3) | `push_blockers.py`: route, name the other-net copper within w/2 + c of each too-narrow stretch, reserve the stretch's corridor, move every movable part with a pad in it, re-route; up to 4 routes, keeps the best (open, DRC errors, neck mm) |
+| `all` | P2, then P1, then P4 |
+
+Blockers come from the routed board (`push_blockers.py --blockers BOARD`), not from the fork's log: with
+`neck_rewiden_end` the fork's end sweep logs no blockers, and the haslam-router arms have no log.
+
+Neck mm (mean of seeds 1-3), paired d vs the same router on the bench placement (better/worse pairs, 0.5 mm band).
+Every run completes, every run 0 DRC errors except `face_partner+rwrz` dense_cross s1 (1 clearance: a GND track
+0.02 mm from R2's FB pad).
+
+| arm | buck_tssop | dense_cross | ldo_sot23 | obd_u301 | open (12 runs) | displacement mm (obd / dense) | hot loop max ratio |
+|---|---|---|---|---|---|---|---|
+| nd_corridor_end | 3.5 | 13.2 | 0.3 | 32.7 | 1 | - | - |
+| escape_room+ndce | = | = (no move) | 0.3 (+0.0) | 28.7 (-4.0, 2/1) | 0 | 2.4 / 0 | 1.077 |
+| face_partner+ndce | 10.4 (+6.8, 0/2) | 23.5 (+10.3, 1/2) | 0.0 (-0.3) | 20.5 (-12.2, 3/0) | 0 | 37.9 / 20.1 | 1.000 |
+| channel_reserve+ndce | = (no move) | 18.3 (+5.1, 0/3) | = | 18.4 (-14.3, 3/0) | 0 | 8.0 / 1.0 | 1.000 |
+| push_blockers+ndce | - | = (no movable blocker) | - | 20.2 (-12.5, 3/0) | 0 | 10.0 / 0 | 1.000 |
+| all+ndce | - | 15.0 (+1.7, 1/2) | - | **13.0 (-19.7, 3/0)** | 0 | 49.3 / 19.3 | 1.000 |
+| rails_whole+rwr+z | 0.0 | 1.8 | 0.0 | 31.2 | 0 | - | - |
+| escape_room+rwrz | = | = | 0.0 | 27.7 (-3.5, 3/0) | 0 | 2.4 / 0 | 1.077 |
+| face_partner+rwrz | 0.25 (+0.2) | 3.0 (+1.2, 1/1; 1 DRC error) | 0.3 (+0.3) | 25.7 (-5.5, 3/0) | 0 | 37.9 / 20.1 | 1.000 |
+| channel_reserve+rwrz | = | 8.0 (+6.2, 0/2) | 0.0 | 23.0 (-8.2, 3/0) | 0 | 8.0 / 1.0 | 1.000 |
+| push_blockers+rwrz | - | 0.6 (-1.3, 1/0) | - | **13.5 (-17.8, 3/0)** | 0 | 11.9 / 0.2 | 1.000 |
+| all+rwrz | - | 4.2 (+2.3, 1/1) | - | 27.1 (-4.1, 2/1) | 0 | 49.3 / 19.3 | 1.000 |
+
+`=`: the pass moved nothing (or 0.1 mm); where routed (dense_cross, ldo_sot23) the metrics equal the control's, on
+buck_tssop not routed. `-`: not run.
+Outline unchanged and 0 courtyard overlaps on every placement (the mover's check; KiCad's DRC on the routed boards
+agrees: no courtyard error). Hot loops: the brief's commutation cells on obd_u301 (`cell:buck:U301` through C104,
+`cell:boost:U301` through C312), else its input / output decap loops; the largest ratio is `escape_room`'s boost loop
+(C312 moved 0.6 mm, 1.077); face_partner shortens obd's buck loop to 0.33 x (C104 moved 14 mm to the VBAT pins).
+No bench board has an intent file, so no relation is checked. Per-seed rows and the placement table:
+`report.py --base nd_corridor_end --arms ...+ndce` / `--base rails_whole+rwr+z --arms ...+rwrz`.
+
+1. obd_u301 is the board where placement holds width: every arm narrows less there with both routers (3/0 in 8 of 10
+   arm x router cells, 2/1 in the other two). On the generated boards the parts are already apart (P1 finds no part in a box on buck_tssop
+   and dense_cross; P4 moves one resistor 1 mm on dense_cross); any move there changes the routes and costs width
+   (P2 +6.8 / +10.3 with ndce, P4 +5.1 / +6.2 on dense_cross from R2 moved 1 mm). Gate a placement pass on need.
+2. What each arm frees on obd_u301 (blocker analysis, mean mm of too-narrow stretch beside each obstacle over the
+   seeds): VBAT is held by L301's pads (L301 sits between J1 and U301's VBAT pins: 3-11 mm beside L301.1 / L301.2 in
+   P1 and P4); P2 moves L301 under U301 (pad 1 below SW1's pin 18 side, pad 2 below SW2's pin 3 side) and C104 to the
+   VBAT pins, and VBAT drops to 2.9 (ndce) / 1.5 (rwrz). BB_SW2 is what is left: after P2 it is held by SW1 copper and
+   C304 (BB_SW1/BOOT1) and by VBUS / BB_EN tracks, because the SW2 net still has to reach C305.2 (the BOOT2 cap on the
+   pins 15/16 side): the LTC3115's bootstrap pins sit across the package from SW2, so one SW2 leg must cross the
+   package. P3 attacks the stretches the router actually left (GND tracks and escape vias, C307, L301.1) and is the best
+   single arm with rwrz.
+3. P3 keeps the best of up to 4 routes, which is a selection on the measure. Without it (round 1 only, the first
+   re-placement): ndce 14.1 / 25.2 / 27.9 = 22.4 (-10.3 vs control), rwrz 31.6 / 6.7 / 24.3 = 20.9 (-10.3). Rounds 2-3
+   vary by seed (ndce s3 28.2, 43.6): pushing parts by blockers does not converge; it re-shuffles where the router
+   necks. Its cost is 3-4 routes per board (wall 178 s ndce, 379 s rwrz).
+4. `all` (P2 + P1 + P4) is the best ndce arm on obd_u301 (13.0, -19.7: BB_SW2 7.1, VBAT 3.6, the rest <= 1.2 mm) but
+   with rwrz BB_SW2 grows to 22.3 (VBAT 1.5): the moved parts take the room the grid router's whole-tree SW2 needed.
+   Its placement cost is the largest: 10 parts, 49 mm summed displacement, L301 moved 13 mm and turned.
+5. The placer's own form (setting `power_room` 1, P1 as a soft annealer term like escape_band 1, `power_room.escape_grid`):
+   haslam's placer on obd_u301 from scratch (90 s, seeds 1-2, with and without the term) leaves no part in any escape
+   box either way, with hot loops of 11-13 mm against the bench placement's 42 / 14 mm: the bench placement (the
+   routed obd-solar positions) is the problem, not something haslam's placer would make. The term is off by default.
+6. To take to the corpus: a placement pass needs a placement worth fixing, so not as a default on placed boards. On
+   haslam-placed boards, run P2 (`face_partner`, partner facing) gated on a small power pin whose partner's approach is
+   blocked (cost drop >= 20 %), then the router arm; P4 and P3 only as diagnostics (P4 hurts where there is room, P3
+   costs routes and selects). Watch completion and hot-loop length; neither moved here.
+
 ## Sources
 
 - Mechanism and corpus numbers: [power-net-track-width W2, W9, W10](../../../../docs/research/routing/power-net-track-width.md).
+- Placement arms: `haslam/src/haslam/place/power_room.py`, `push_blockers.py`.
 - Measures: `haslam/src/haslam/route/width_human.py`, `tools/research/llm-design/synth/scripts/width_check.py`.

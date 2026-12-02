@@ -81,6 +81,12 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
    moved C311 from 2.2 to 15 mm off U301 and raised the placer's FB pickup estimate 23 -> 773 mV, accepted as "physics better".
    Width is in neither the rank nor the acceptance; restart ranking (`rank.board_rank`) ignores it too.
 3. Consequence for width: power trunks are long and pass close to other pads and vias, where no post-pass can widen them (W5).
+4. Placement passes for room (`haslam.place.power_room`, branch `width/placement-room`): on obd_u301 moving parts out of
+   power pins' escape boxes, facing the inductor and input cap to their pins, reserving class-width channels or pushing
+   the routed board's blockers each narrows less track with both router settings (best: all three passes -19.7 mm with
+   nd_corridor_end; push_blockers -17.8 with rails_whole+rwr+z), at no completion, DRC or hot-loop cost; on the generated
+   boards, which have room, the same moves cost width. BB_SW2 stays narrow: its bootstrap leg crosses the LTC3115
+   package. Tables: [power_width_bench, placement arms](../../../tools/research/routing/power_width_bench/README.md#placement-arms-branch-widthplacement-room-seeds-1-3---time-120).
 
 ## W5. Post-route widening and pours (FRICTION.md #61, #63-64, #68)
 
