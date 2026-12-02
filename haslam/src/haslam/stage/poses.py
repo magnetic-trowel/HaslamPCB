@@ -156,6 +156,11 @@ class Scene:
                 if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
                     items.append(z.outline)
                     item_net.append(z.net)
+        from haslam.stage.copper import margin_edges
+        me = margin_edges(board)                  # Margin-layer lines count as board edges (KiCad edge clearance)
+        if me is not None:
+            items.append(me)
+            item_net.append(None)
         self.items, self.item_net = items, item_net
         self.tree = STRtree(items) if items else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0

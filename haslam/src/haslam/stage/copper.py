@@ -252,6 +252,39 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     return rm_t, rm_v, rm_z, kept
 
 
+_MARGIN = {}
+
+
+def margin_edges(board, clearance=None):
+    """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance), as one geometry
+    grown by the board's edge clearance, or None. Read from the board file (the loader keeps only copper and mask
+    graphics); cached per file."""
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
+    path = getattr(board, "path", None)
+    if not path:
+        return None
+    if path not in _MARGIN:
+        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, parse_board, shape_pieces
+        geoms = []
+        try:
+            tree = parse_board(Path(path).read_text(encoding="utf-8"))
+            for g in tree:
+                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
+                    opens, rings = shape_pieces(g)
+                    geoms += [LineString(list(o)) for o in opens if len(list(o)) >= 2]
+                    geoms += [Polygon(r).exterior for r in rings if len(r) >= 3]
+        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
+            geoms = []
+        _MARGIN[path] = unary_union(geoms) if geoms else None
+    g = _MARGIN[path]
+    if g is None:
+        return None
+    if clearance is None:
+        clearance = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+    return g.buffer(max(clearance, 0.01))
+
+
 def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=()):
     """Other nets' copper on the layer inside R (pads, tracks, vias), and no-net pads. Other nets' zones count by
     their KiCad fill (`fills`: {net: {layer: [Polygon]}}, haslam.route.critical_recheck.fills_of) when given,
@@ -300,6 +333,9 @@ def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=()):
             for gg in (by_layer or {}).get(L) or []:
                 if gg.intersects(R):
                     g.append(gg)
+    me = margin_edges(board)                  # Margin-layer lines: board edges for KiCad's edge clearance
+    if me is not None and me.intersects(R):
+        g.append(me)
     return unary_union(g) if g else None
 
 
@@ -734,6 +770,9 @@ class ViaCheck:
                         for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
                             if L in (p.layers or []):
                                 cu.append(pad_poly(fp, p, L))
+        me = margin_edges(board)
+        if me is not None:
+            cu.append(me)
         self.cu = prep(unary_union(cu)) if cu else None
         self.holes = prep(unary_union(holes)) if holes else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0

@@ -41,7 +41,25 @@ COPPER = {
 }
 
 
+PROJECT_SRC = []      # the corpus board's project files (.kicad_pro, .kicad_dru), copied beside every board we write
+
+
+def with_project(path):
+    """Copy the source board's project files beside `path` (same stem), so KiCad's DRC and haslam's rule reader use the
+    board's own rules (net classes, clearances, edge clearance) and not KiCad's defaults."""
+    for f in PROJECT_SRC:
+        dst = Path(path).with_suffix(Path(f).suffix)
+        if not dst.exists():
+            shutil.copy2(f, dst)
+    return path
+
+
+def set_project(board_id):
+    PROJECT_SRC[:] = [str(p) for p in (CORPUS / "boards" / board_id).glob("board.kicad_[pd][rr][ou]")]
+
+
 def drc_counts(path, out_json):
+    with_project(path)
     from haslam.route import drc
     rep = drc.run(path, out_json)
     by = {}
@@ -107,6 +125,8 @@ def main(argv=None):
     # KiCad's own reader and writer bring the corpus board to the current file format (haslam's board writer edits
     # only KiCad 10 files); geometry and nets are unchanged
     pcbnew_io.resave(str(CORPUS / "boards" / a.board / "board.kicad_pcb"), str(src))
+    set_project(a.board)
+    with_project(src)
     b = load(src)
     br = build(b, facts=False)
     cells = [s for s in br.get("structures") or [] if s.get("kind") == "commutation_cell"]
@@ -161,6 +181,7 @@ def main(argv=None):
             try:
                 if moved:
                     pcbnew_io.write_poses(src, pb, dict(poses))
+                    with_project(pb)
                 else:
                     shutil.copy2(src, pb)
                 bp = load(pb)
@@ -177,6 +198,7 @@ def main(argv=None):
                 rec = dict(board=a.board, cell=c["id"], cand=cand, moved=moved, pose_s=pose_s, copper=cp)
                 t2 = time.time()
                 dst, drcp = tmp / f"{cand}.kicad_pcb", tmp / f"{cand}.drc.json"
+                with_project(dst)
                 try:
                     wts = {infop["gnd"]: cp["bias"], infop["vin"]: -cp["bias"]} if cp["bias"] else {}
                     rec["synth"] = synthesize(pb, dst, c, margin=cp["margin"], sw_width=sw0 * cp["sw_scale"],

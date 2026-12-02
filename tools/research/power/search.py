@@ -77,11 +77,14 @@ def trial_stage(args):
         work.mkdir(parents=True, exist_ok=True)
         pb = work / "poses.kicad_pcb"
         pcbnew_io.write_poses(src, str(pb), poses)
+        from p2_stage import with_project
+        with_project(pb)
         bp = load(pb)
         infop = stage_info(bp, cell)
         sw_pads = _net_pads(bp, infop, infop["sw"], region_of(bp, infop, 2.0))
         sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
         dst = work / "cand.kicad_pcb"
+        with_project(dst)                         # the repair loop's own DRCs judge with the board's rules
         w = {infop["gnd"]: knobs["bias"], infop["vin"]: -knobs["bias"]} if knobs["bias"] else {}
         rules = {}
         if int(knobs.get("rule_no_gnd_under_ind", 0)):
@@ -236,13 +239,15 @@ def main(argv=None):
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     from haslam.stage import cells as C
-    from p2_stage import drc_counts
+    from p2_stage import drc_counts, set_project, with_project
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp())
     src = tmp / "board.kicad_pcb"
     pcbnew_io.resave(str(CORPUS / "boards" / a.board / "board.kicad_pcb"), str(src))
+    set_project(a.board)                      # forked workers inherit it: every written board gets the project rules
+    with_project(src)
     ref_drc = drc_counts(src, tmp / "ref.drc.json")
     from haslam.stage.options import via_in_pad as _vip
     vip_mode = a.via_in_pad or _vip(CORPUS / "boards" / a.board / "board.kicad_pcb")
