@@ -27,18 +27,21 @@ symmetric) give dJ = -2 Re(mu^T dK x) + I^H dW I with K mu = [W conj(I); 0] (the
 with the right-hand side as branch EMFs). conj(I) is not I up to a phase on a complex network, so the adjoint is a
 second solve, not the forward solution again.
 
-- Copper present (removal): a pixel's copper is a density rho in [0, 1] whose bars' resistance is R_b / 2 (1/rho_a +
-  1/rho_b) (each end cell carries half of each bar it ends); d Z_b / d rho = -R_b / 2 at rho = 1, summed over the
-  bars ending in the pixel, every sublayer filament. L_p is geometric and unchanged.
-- Copper absent (addition): the pixel's would-be bars to its same-net neighbours on its layer, at the full-width
-  resistance of the layer's sublayers. To first order in their conductance g = rho / R the new node floats at the
-  conductance-weighted mean of its neighbours' driving voltages w_b = phi_nbr -+ jw (L_p I)_b, where (L_p I)_b is
-  the existing currents' flux at the new bar's position (the FFT operator read on the full grid, so the induced EMF
-  is included, not only the potential difference); dJ = 2 Re sum g e_b(mu) e_b(x) + the new bars' own explicit terms
-  (sum g |e_b|^2 for R, 2 Re(conj(I_b) (L_p I)_b) for L), e_b = w_b - mean w. This is a local neighbour-conductance
-  model: the codebase has no rank-1 (Woodbury) edit machinery in haslam.em (the edit spectrum of
-  docs/topics/physics/physics-core-v2.md section 4 is a design, not code), so a pixel added where no copper of its net
-  touches it reads 0 (floating copper changes R and L only at second order, through eddy currents).
+- Copper present (removal): a pixel's copper is a density rho in [0, 1] that scales the own impedance z_b = R_b + jw
+  L_self,b of each bar ending in it as z_b / 2 (1/rho_a + 1/rho_b) (each end cell carries half of the bar; a thinner
+  bar has both more resistance and more self-inductance); d z_b / d rho = -z_b / 2 at rho = 1, summed over those bars,
+  every sublayer filament. The mutual partial inductances are geometric and unchanged. Scaling R alone (maps(...,
+  self_z=False)) misses that at the edge band, where jw L >> R, a removed bar's current has to go round: on the XL4015
+  window it read L_loop changes of the wrong sign.
+- Copper absent (addition): the pixel's would-be full-width bars to its same-net neighbours on its layer, impedance z =
+  R + jw L_self per sublayer. To first order in their admittance g = rho / z the new node floats at the g-weighted
+  mean of its neighbours' driving voltages w_b = phi_nbr -+ jw (L_p I)_b, where (L_p I)_b is the existing currents'
+  flux at the new bar's position (the FFT operator read on the full grid, so the induced EMF is included, not only
+  the potential difference); dJ = 2 Re sum g e_b(mu) e_b(x) + the new bars' own explicit terms (sum R |I_b|^2 for R;
+  2 Re(conj(I_b) (L_p I)_b) + L_self |I_b|^2 for L), e_b = w_b - mean w, I_b = g e_b. This is a local
+  neighbour-conductance model: the codebase has no rank-1 (Woodbury) edit machinery in haslam.em (the edit spectrum
+  of docs/topics/physics/physics-core-v2.md section 4 is a design, not code), so a pixel added where no copper of its
+  net touches it reads 0 (floating copper changes R and L only at second order, through eddy currents).
 - C_sw: the panel charges q (P q = v, v = 1 on the switch net) and the potentials V = P q on every cell. Removing panel
   r changes C by -q_r^2 / (P^-1)_rr exactly; with (P^-1)_rr ~ 1 / P_rr it reads -q_r^2 P_rr (an overestimate of
   the magnitude). Adding a panel of net n (potential v_n) at r changes it by (v_n - V_r)^2 / S_r, S_r the panel's
@@ -52,7 +55,6 @@ Research code, opt-in: nothing in the default haslam flow calls it.
 """
 from __future__ import annotations
 
-import math
 import time
 from dataclasses import dataclass, field
 
@@ -647,9 +649,10 @@ def write_png(path, rgb):
 
 def render(maps_by_obj, lab, path, scale=2, q=0.99):
     """One row per layer, one column per objective: blue where toggling the pixel lowers the objective, red where
-    it raises it (signed log-like scale, clipped at the q quantile of |change|), copper outline in grey, NaN black.
-    maps_by_obj: {objective: (L, ny, nx) d/d presence}; lab: the mesh's labels."""
-    objs = list(maps_by_obj)
+    it raises it (square-root scale, clipped at the q quantile of |change| per objective), copper slightly darker, NaN
+    (pads, vias: not editable) black. Columns in OBJECTIVES order (loss, L_loop, R_loop, C_sw), rows the layers top
+    first, KiCad's orientation (y down). maps_by_obj: {objective: (L, ny, nx) d/d presence}; lab: the mesh's labels."""
+    objs = sorted(maps_by_obj, key=lambda k: OBJECTIVES.index(k) if k in OBJECTIVES else len(OBJECTIVES))
     L, ny, nx = lab.shape
     gap = 4
     H, W_ = L * ny * scale + (L - 1) * gap, len(objs) * nx * scale + (len(objs) - 1) * gap
