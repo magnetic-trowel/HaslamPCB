@@ -175,3 +175,21 @@ def test_provisional_best_is_the_least_bad_seed(tmp_path):
     seed("s3", 0, 30.0)
     c = type("C", (), {"work": tmp_path, "status": {}, "provisional": True})()
     assert Path(pl._best(c)).name == "s3"
+
+
+def test_edit_time_uses_commit_time_for_clean_tracked_files(tmp_path):
+    """A fresh checkout's mtimes follow write order; a clean tracked file's edit time is its last commit's."""
+    import os
+    import subprocess
+    pl = _load("pipeline")
+    g = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "user.useConfigOnly=false", "-c", "core.hooksPath=/dev/null"]
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    for name, when in (("REVIEW.md", "2026-01-02T00:00:00"), ("design.py", "2026-01-01T00:00:00")):
+        (tmp_path / name).write_text(name)
+        subprocess.run(g + ["add", name], cwd=tmp_path, check=True)
+        subprocess.run(g + ["commit", "-q", "-m", name], cwd=tmp_path, check=True,
+                       env=dict(os.environ, GIT_COMMITTER_DATE=when, GIT_AUTHOR_DATE=when))
+    os.utime(tmp_path / "design.py", (2e9, 2e9))            # checked out after REVIEW.md
+    assert pl.edit_time(tmp_path / "REVIEW.md") > pl.edit_time(tmp_path / "design.py")
+    (tmp_path / "design.py").write_text("edited")             # an uncommitted edit counts by its mtime
+    assert pl.edit_time(tmp_path / "design.py") > pl.edit_time(tmp_path / "REVIEW.md")

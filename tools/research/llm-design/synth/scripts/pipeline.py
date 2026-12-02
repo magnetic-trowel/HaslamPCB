@@ -283,9 +283,26 @@ def warning_table(drc, ack, extra=None):
             for t, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
 
 
+def edit_time(p):
+    """When file p last changed: its last commit's time if git tracks it unmodified, else its mtime. A fresh checkout
+    gives every file the checkout's mtime in write order, so mtimes alone made the review gate's verdict depend on
+    which file git wrote last (obd-solar FRICTION.md #84)."""
+    p = Path(p)
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", p.name], cwd=p.parent, capture_output=True,
+                               text=True, timeout=30)
+        log = subprocess.run(["git", "log", "-1", "--format=%ct", "--", p.name], cwd=p.parent, capture_output=True,
+                             text=True, timeout=30)
+        if dirty.returncode == 0 and not dirty.stdout.strip() and log.returncode == 0 and log.stdout.strip():
+            return float(log.stdout.strip())
+    except (OSError, subprocess.SubprocessError, ValueError):
+        pass
+    return p.stat().st_mtime
+
+
 def st_review(c, a):
     rv = c.dd / "REVIEW.md"
-    ok = rv.exists() and rv.stat().st_mtime >= max((c.dd / f).stat().st_mtime for f in ("design.py", "parts.py"))
+    ok = rv.exists() and edit_time(rv) >= max(edit_time(c.dd / f) for f in ("design.py", "parts.py"))
     return c.record("review", ok, "REVIEW.md is current" if ok else
                     "write REVIEW.md: an independent review of design.py/parts.py (newer than both), following "
                     "docs/topics/workflow/design-review-checklist.md")
