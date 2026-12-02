@@ -1,0 +1,15 @@
+{
+ "baseline": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "the production bridge, defaults (Freerouting fork: whole-connection neck retry, start_necked, finish stage)"
+ },
+ "neckdown": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "baseline + Freerouting automatic_neckdown at pins (bridge.neckdown), floored at the board minimum"
+ },
+ "classmin": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "classes": "min",
+  "note": "baseline with every power class at the board minimum (route at what fits): the floor"
+ }
+}
