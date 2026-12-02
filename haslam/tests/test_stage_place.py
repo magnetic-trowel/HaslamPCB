@@ -68,6 +68,26 @@ def test_forbidden_is_conservative(stage):
                 assert sc.legal(fp, x, y, q, []), (fp.ref, x, y, q)
 
 
+def test_surely_illegal_is_illegal(stage):
+    """Every origin the under-covered raster forbids fails legal() (so skipping them loses no legal pose)."""
+    b, cell, info, members, sc = stage
+    lv = sc._level(0)
+    h = lv["h"]
+    rng = np.random.default_rng(0)
+    pad = int(math.ceil(sc.reach_max / h)) + 2
+    for fp in members:
+        for q in (0.0, 90.0):
+            F = sc.forbidden(lv, fp, q, [], "_in")
+            F[:pad, :] = F[-pad:, :] = False                 # the grid's border is forbidden for want of data
+            F[:, :pad] = F[:, -pad:] = False
+            I, J = np.nonzero(F)
+            assert len(I)
+            pick = rng.choice(len(I), size=min(300, len(I)), replace=False)
+            for i, j in zip(I[pick], J[pick]):
+                x, y = lv["x0"] + (j + 0.5) * h, lv["y0"] + (i + 0.5) * h
+                assert not sc.legal(fp, x, y, q, []), (fp.ref, x, y, q)
+
+
 def _objective(fp, targets, x, y, q):
     return sum(math.dist(transform.pad_xy(fp, p, x, y, q, fp.side), targets[p.number]) ** 2
                for p in fp.pads if p.number in targets)

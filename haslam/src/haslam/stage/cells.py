@@ -98,6 +98,7 @@ def _operating_point(board, cell, facts=None):
     ex = cell.get("excite") or {}
     I, f, V, vo = ex.get("I"), ex.get("f_sw_Hz"), ex.get("V"), None
     src = {"intent": facts} if facts else None
+    fa = None
     try:
         from haslam.stage.ledger import stage_facts
         fa = stage_facts(board, cell, src)
@@ -115,8 +116,10 @@ def _operating_point(board, cell, facts=None):
     t_i = ex.get("t_sw_ns")
     t_i = float(t_i) * 1e-9 if t_i else None
     try:
-        from haslam.stage.ledger import stage_facts as _sf
-        _ti = (_sf(board, cell, src).get("t_i_s") or {}).get("value")
+        if fa is None:                        # (the ledger failed above: as before, ask it again)
+            from haslam.stage.ledger import stage_facts as _sf
+            fa = _sf(board, cell, src)
+        _ti = (fa.get("t_i_s") or {}).get("value")
         t_i = float(_ti) if _ti else t_i
     except Exception:  # noqa: BLE001
         pass
