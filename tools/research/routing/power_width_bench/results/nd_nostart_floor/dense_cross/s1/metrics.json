@@ -1,0 +1,85 @@
+{
+ "arm": "nd_nostart_floor",
+ "board": "dense_cross",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 26.6,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/nd_nostart_floor/dense_cross/s1/in/dense_cross.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/nd_nostart_floor/dense_cross/s1/board.kicad_pcb --seed 1 --time 120 --neckdown --set start_necked=false --set neck_floor=class --report /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/nd_nostart_floor/dense_cross/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "GND",
+   "SW",
+   "VIN",
+   "VOUT"
+  ],
+  "short_mm": {
+   "GND": 1.01,
+   "SW": 0.5,
+   "VIN": 0.75,
+   "VOUT": 0.5
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 108.92,
+   "narrow_mm": 18.33,
+   "neck_mm": 1.1,
+   "beyond_mm": 56.87,
+   "share_neck": 0.019368841685519222,
+   "deficit": 0.12085687509905062,
+   "min_width": 0.2,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 18.65,
+   "narrow_mm": 4.85,
+   "neck_mm": 1.0,
+   "beyond_mm": 9.43,
+   "share_neck": 0.1060933039379844,
+   "deficit": 0.20679086552930043,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 27.78,
+   "narrow_mm": 5.9,
+   "neck_mm": 0.75,
+   "beyond_mm": 14.87,
+   "share_neck": 0.05045254787970149,
+   "deficit": 0.12604500118900933,
+   "min_width": 0.3,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 83.44,
+   "narrow_mm": 26.73,
+   "neck_mm": 12.77,
+   "beyond_mm": 54.28,
+   "share_neck": 0.23519718812693782,
+   "deficit": 0.2300514202990185,
+   "min_width": 0.2,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.1153110555669484,
+  "deficit": 0.16632762054324918,
+  "share_x": 0.1153110555669484
+ },
+ "neck_mm_total": 15.62,
+ "narrow_mm_total": 55.81,
+ "start_necked": null,
+ "status": "ok"
+}
