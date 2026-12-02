@@ -616,7 +616,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         for q1 in s1:
             src1 = np.zeros((ny, nx), bool)
             src1[q1] = True
-            pts = _route_pts(ok2 | src1, src1, tgt)
+            far = tgt & ~_dilate(src1, pitch / h)          # the far via keeps the via pitch from this one
+            if not far.any():
+                continue
+            pts = _route_pts(ok2 | src1, src1, far)
             if pts is None:
                 continue
             q2 = pts[0]
@@ -627,6 +630,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             cs = list(line.coords)
             v1 = (x0 + (q1[1] + 0.5) * h, y0 + (q1[0] + 0.5) * h)
             v2 = (x0 + (q2[1] + 0.5) * h, y0 + (q2[0] + 0.5) * h)
+            if math.dist(v1, v2) < pitch:          # the jumper's own two vias keep the via pitch too
+                continue
             # each via joined to its side on this layer (a via beside a piece is not yet part of it)
             l1, l2 = _link(q1, comp, fill_ok), _link(q2, tree, fill_ok)
             if l1 is None or l2 is None:
