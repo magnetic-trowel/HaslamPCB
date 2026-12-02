@@ -71,4 +71,5 @@ def test_fatten_dsn_grows_one_pin_of_a_component_copy():
     ps = next(p for p in findall(lib, "padstack") if str(p[1]) == pins["1"])
     g = P._dsn_shape(find(ps, "shape")[1])
     # board y down, DSN y up: the stub runs to board y -1 mm = DSN +1000 in the pin's frame
+    assert g.equals(g.convex_hull)          # the fork splits non-convex pins (and lets other nets cross them)
     assert g.contains(Point(0, 0)) and g.buffer(1).contains(Point(0, 1000)) and not g.contains(Point(0, -500))

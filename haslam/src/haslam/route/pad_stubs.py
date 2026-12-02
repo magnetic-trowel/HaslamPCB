@@ -24,7 +24,8 @@ ones. Two users:
 1. `write(src, dst, stubs)` (power_width_bench arm "stubs"): the stubs as locked tracks in a copy of
    the board, so Freerouting gets them as fixed wiring and starts its class-width route at E.
 2. `fatten_dsn(tree, stubs)` (bridge option fat_pins, arm "fatpads"): in the DSN only, each such pin's
-   padstack becomes pad + stub corridor (a landing polygon), so the class-width search can end at
+   padstack becomes the convex hull of pad + stub corridor (a landing polygon; only where that hull
+   clears the neighbours, `hull_ok`: the fork splits non-convex pins and then lets other nets cross them), so the class-width search can end at
    E and the pin neck-down covers the run inside; KiCad's import keeps the real pads.
 """
 from __future__ import annotations
@@ -161,9 +162,15 @@ def plan(board, nets=None):
         if best is None:
             continue
         _, _, _, e, ws, L = best
-        out.append(dict(net=p.net, ref=f.ref, pad=p.number, layer=l, start=[round(c[0], 4), round(c[1], 4)],
-                        end=[round(e[0], 4), round(e[1], 4)], width=ws, w_class=w, length=round(L, 3)))
         seg = LineString([c, e]).buffer(ws / 2)
+        # fatten_dsn's landing polygon is the convex hull of pad and corridor (the fork splits a non-convex
+        # padstack into a core pin and auxiliary copper, and lets other nets through the pad: buck_tssop EN
+        # over VIN's U1.3): usable only where that hull clears the neighbours too
+        hull = unary_union([g, seg]).convex_hull
+        hull_ok = all(items[i][0].distance(hull) >= clr[i] - 1e-9 for i in tree.query(hull.buffer(1.0)))
+        out.append(dict(net=p.net, ref=f.ref, pad=p.number, layer=l, start=[round(c[0], 4), round(c[1], 4)],
+                        end=[round(e[0], 4), round(e[1], 4)], width=ws, w_class=w, length=round(L, 3),
+                        hull_ok=hull_ok))
         planned.setdefault(l, []).extend([(seg, p.net), (Point(e).buffer(w / 2), p.net)])
     return out
 
@@ -191,7 +198,8 @@ def write(src, dst, stubs):
 
 def fatten_dsn(tree, stubs, info):
     """Give each stubbed pin (DSN pin of stub ref/pad) a padstack of its own whose shape on the stub's
-    layer is the pad's polygon united with the stub corridor (width = stub width), in place. Pins of a
+    layer is the convex hull of the pad's polygon and the stub corridor (width = stub width), in place;
+    stubs whose hull is not `hull_ok` are skipped. Pins of a
     shared image are moved to a per-component copy of the image. Returns a summary."""
     from shapely.geometry import LineString, Polygon
     from shapely.ops import unary_union
@@ -238,7 +246,10 @@ def fatten_dsn(tree, stubs, info):
         except ValueError:
             skipped += 1
             continue
-        fat = unary_union([pad_g, corr]).simplify(0.2 * S.unit_scale(tree) / 1000)
+        if not s.get("hull_ok", True):
+            skipped += 1
+            continue
+        fat = unary_union([pad_g, corr]).convex_hull
         if fat.geom_type != "Polygon":
             skipped += 1
             continue
