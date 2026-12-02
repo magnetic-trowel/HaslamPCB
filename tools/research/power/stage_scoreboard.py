@@ -59,15 +59,16 @@ def _unzip(src, dst):
         shutil.copy2(src, dst)
 
 
-def score(path, drc, wideband=False):
-    """One board under the evaluators: {cells: {cell id: compact view}} (stage_terms, full scope; wideband optional)."""
+def score(path, drc, wideband=False, facts=None):
+    """One board under the evaluators: {cells: {cell id: compact view}} (stage_terms, full scope; wideband optional).
+    `facts`: operating facts given to the evaluator (as search.py --facts), else the board's own."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import stage_terms as ST
     from p2_stage import _compact
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     from haslam.excite.evaluate import evaluate
-    ev = evaluate(str(path), drc=drc if drc else False, log=lambda *a: None)
+    ev = evaluate(str(path), drc=drc if drc else False, log=lambda *a: None, **({"intent": facts} if facts else {}))
     wb = None
     if wideband:
         from haslam.excite import wideband as WB
@@ -118,7 +119,15 @@ def main(argv=None):
     ap.add_argument("--wideband", action="store_true", help="also the wideband evaluator (radiated, edge pickup)")
     ap.add_argument("--arm", default="", help="only this arm: human, or METHOD:ATTEMPT (one job per arm)")
     ap.add_argument("--mem-cap-gb", type=float, default=0.0, help="stop (and record 'memory cap') past this RSS")
+    ap.add_argument("--facts", default="", help="operating facts JSON given to the evaluator (as search.py --facts), "
+                                                "so a yardstick is judged at the same operating point as the search")
+    ap.add_argument("--set-value", action="append", default=[], metavar="REF=VALUE",
+                    help="a part value written on the scored copy (as search.py --set-value)")
     a = ap.parse_args(argv)
+    facts = None
+    if a.facts:
+        from haslam.intent.facts import facts_of
+        facts = facts_of(json.loads(Path(a.facts).read_text()))
     done = set()
     if os.path.exists(a.out):
         for line in open(a.out):
@@ -146,7 +155,14 @@ def main(argv=None):
                 if drc:
                     drc_p = d / "drc.json"
                     _unzip(drc, drc_p)
-                rec.update(score(p, str(drc_p) if drc_p else None, a.wideband))
+                if a.set_value:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    from search import set_values
+                    set_values(p, dict(kv.split("=", 1) for kv in a.set_value))
+                    rec["set_values"] = a.set_value
+                if facts:
+                    rec["facts"] = a.facts
+                rec.update(score(p, str(drc_p) if drc_p else None, a.wideband, facts))
             except Exception as e:  # noqa: BLE001 (one board's failure is recorded, the rest go on)
                 rec["error"] = f"{type(e).__name__}: {e}"[:300]
                 rec["tb"] = traceback.format_exc()[-800:]
