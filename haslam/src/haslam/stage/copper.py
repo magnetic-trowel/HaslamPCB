@@ -99,28 +99,63 @@ def _track_geom(t):
     return LineString([t.start, t.end]).buffer(t.width / 2, cap_style=1)
 
 
+def net_clearance(board, net, local=0.0):
+    """KiCad's clearance of an item of `net`: its local override (a pad's or footprint's clearance, when set) else its
+    net class's clearance (Default for no net), never below the board's minimum clearance. Custom .kicad_dru rules
+    are not evaluated here (KiCad's DRC judges them)."""
+    r = board.rules
+    if r is None:
+        return float(local or 0.0)
+    if local:
+        c = float(local)
+    else:
+        nc = None
+        if net and board.nets.get(net) is not None:
+            nc = (r.netclasses or {}).get(board.nets[net].netclass)
+        nc = nc or (r.netclasses or {}).get("Default")
+        c = float(nc.clearance) if nc is not None and nc.clearance is not None else 0.0
+    return max(c, float(r.clearance or 0.0))
+
+
 class PadIndex:
     """Pads on one copper layer, for "does this copper of net n touch or crowd another net's pad" queries."""
 
     def __init__(self, board, layer):
         from shapely.strtree import STRtree
         from haslam.route.critical_recheck import pad_poly
+        self.board = board
         self.items = []
         for fp in board.footprints:
             for p in fp.pads:
                 if layer in (p.layers or []) or any("*" in x for x in p.layers or []):
                     self.items.append((p.net or "", pad_poly(fp, p, layer), fp, p))
         self.tree = STRtree([g for _n, g, _f, _p in self.items]) if self.items else None
+        self._clr = {}
 
-    def crowds(self, geom, net, gap):
-        """True when `geom` (copper of `net`) comes within `gap` of a pad of another net (or a no-net pad)."""
+    def clearance(self, net, pad):
+        """KiCad's clearance between copper of `net` (no local override) and `pad`: the larger of the two items'."""
+        key = (net, pad.net or "", float(getattr(pad, "clearance", 0.0) or 0.0))
+        if key not in self._clr:
+            self._clr[key] = max(net_clearance(self.board, net), net_clearance(self.board, pad.net, key[2]))
+        return self._clr[key]
+
+    def crowds(self, geom, net, gap=0.0):
+        """True when `geom` (copper of `net`) comes within KiCad's clearance (at least `gap`) of a pad of another net
+        (or a no-net pad)."""
         if self.tree is None:
             return False
-        for k in self.tree.query(geom.buffer(gap)):
-            n, g, _f, _p = self.items[int(k)]
-            if (n != net or not n) and g.distance(geom) < gap:
+        for k in self.tree.query(geom.buffer(self._reach(gap))):
+            n, g, _f, p = self.items[int(k)]
+            if (n != net or not n) and g.distance(geom) < max(gap, self.clearance(net, p)) - 1e-9:
                 return True
         return False
+
+    def _reach(self, gap):
+        if not hasattr(self, "_maxclr"):
+            self._maxclr = max([net_clearance(self.board, p.net, getattr(p, "clearance", 0.0) or 0.0)
+                                for _n, _g, _f, p in self.items] + [net_clearance(self.board, n)
+                                                                    for n in (self.board.nets or {})] + [0.0])
+        return max(gap, self._maxclr)
 
 
 def _stubs(t, R):
@@ -1025,7 +1060,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     L = info["layer"]
     size, drill, clr = _via_spec(b, info["gnd"])
     pads = PadIndex(b, L)
-    gap = 0.5 * clr
+    gap = 0.0            # PadIndex.crowds: KiCad's clearance between the track's net and each pad
     trims = {}
     rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap, stale=stale,
                                       drop_vias=drop_vias)
@@ -1093,16 +1128,21 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
+    # thermal halos: a pour that reaches into the halo of its own net's pad, where a staying zone of that net has a
+    # thermal relief, takes all of the halo (prevention of KiCad's starved_thermal; thermal_halos)
+    halos = thermal_halos(b, info, removed_zones=rm_z)
+    held_all = _held_copper(b, info, R, fills, {}, None)
+    parts, n_halo = cover_halos(parts, halos, clr, held=held_all, tol=0.01)
     zones = []
     order = [info["gnd"], info["vin"], info["vout"], info["sw"]]
     for n in [x for x in order if x in parts] + [x for x in parts if x not in order]:
         g = parts[n]
+        held = _held_copper(b, info, R, fills, parts, n)
         for poly in getattr(g, "geoms", [g]):
             if poly.geom_type != "Polygon" or poly.area < 0.05:
                 continue
             poly = poly.simplify(0.01)
-            rings = [list(poly.exterior.coords)]
-            zones.append((n, L, rings, f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
+            zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
             prio += 1
     forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
     gchk = ViaCheck(b, info["gnd"], size, drill, clr, removed=removed, extra=extra_for(info["gnd"]), banned=bans)
@@ -1136,7 +1176,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
     _remove_zones(tmp, tmp, rm_z)
-    append_items(tmp, dst, tracks=tracks, vias=vias, zones=zones)
+    append_items(tmp, dst, tracks=tracks, vias=vias)
+    _append_zones(dst, zones)
     tmp.unlink(missing_ok=True)
     return dict(cell=cell.get("id"), layer=L, region_mm2=round(R.area, 2), removed=dict(tracks=len(rm_t),
                 vias=len(rm_v), zones=len(rm_z), satellite_tracks=len(sat["removed"])),
@@ -1145,9 +1186,185 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
-                hinted_vias=len(hinted), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
+                hinted_vias=len(hinted), thermal_halos=n_halo, soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
                 satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
+
+
+ARC_LOW_DEF = 0.02          # mm: KiCad's ARC_LOW_DEF, the arc error its DRC uses for a pad outline (error outside)
+_ZONE_CONNECT = {"0": "none", "1": "thermal", "2": "solid", "3": "thru_hole_only"}
+_THERMAL = {}
+
+
+def thermal_settings(board):
+    """The board file's thermal-relief settings that haslam.board.model leaves out, cached per file:
+    dict(zones={zone uuid: thermal_gap}, pads={(footprint uuid, pad index): dict(connect, gap)}) where a pad's
+    connect / gap are its own override, else its footprint's (None: inherit the zone's), and custom=(gap bound,
+    custom zone_connection rules exist) from the .kicad_dru (rule conditions are not evaluated: the largest
+    thermal_relief_gap minimum is a bound)."""
+    path = getattr(board, "path", None)
+    if path and path in _THERMAL:
+        return _THERMAL[path]
+    from haslam.board.kicad_file import _f, parse_board
+    from haslam.board.sexpr import first, kids, value
+    out = dict(zones={}, pads={}, custom=(0.0, False))
+    try:
+        tree = parse_board(Path(path).read_text(encoding="utf-8")) if path else []
+    except Exception:  # noqa: BLE001 (no file: the zones' own settings, below, are all we know)
+        tree = []
+    for z in kids(tree, "zone") if tree else []:
+        fill = first(z, "fill")
+        g = _f(value(fill, "thermal_gap"), None) if fill is not None else None
+        u = value(z, "uuid") or value(z, "tstamp")
+        if u and g is not None:
+            out["zones"][u] = g
+    for fp in kids(tree, "footprint") if tree else []:
+        fu = value(fp, "uuid") or value(fp, "tstamp") or ""
+        fc, fg = value(fp, "zone_connect"), _f(value(fp, "thermal_gap"), None)
+        for i, pd in enumerate(kids(fp, "pad")):
+            pc, pg = value(pd, "zone_connect"), _f(value(pd, "thermal_gap"), None)
+            c = _ZONE_CONNECT.get(str(pc if pc is not None else fc)) if (pc if pc is not None else fc) is not None \
+                else None
+            g = pg if pg else (fg if fg else None)
+            if c is not None or g is not None:
+                out["pads"][(fu, i)] = dict(connect=c, gap=g)
+    gaps, zc = [], False
+    for r in (getattr(board.rules, "custom", None) or []) if board.rules else []:
+        for c in r.get("constraints") or []:
+            if c.get("type") == "thermal_relief_gap" and isinstance(c.get("min"), (int, float)):
+                gaps.append(float(c["min"]))
+            zc = zc or c.get("type") == "zone_connection"
+    out["custom"] = (max(gaps) if gaps else 0.0, zc)
+    if path:
+        _THERMAL[path] = out
+    return out
+
+
+def thermal_halos(board, info, removed_zones=()):
+    """Stage-net pads on the stage layer that a staying zone of their own net (one the synthesis keeps, of lower
+    priority than the stage pours) connects by thermal relief, as KiCad 10 resolves it: [(net, pad polygon,
+    halo)]. halo = the part inside those zones' outlines (only there can their fill reach) of the pad grown by half the thermal relief gap (the pad's override, else its footprint's, else the
+    zone's; custom rules as a bound) plus KiCad's arc error: KiCad's starved-thermal check counts the spokes where
+    that zone's fill crosses this outline. A stage pour of the pad's net that covers part of the halo knocks the zone
+    out there (a higher-priority zone of the same net); one that covers all of it leaves the zone nothing to count
+    (the pad is then connected by the pour alone), one that covers part of it starves the thermal."""
+    from haslam.route.critical_recheck import pad_poly
+    L = info["layer"]
+    stage = set(info["nets"])
+    removed_zones = set(removed_zones or ())
+    th = thermal_settings(board)
+    cgap, czc = th["custom"]
+    zs = [z for z in board.zones if z.net in stage and L in (z.layers or []) and z.uuid not in removed_zones
+          and not (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None
+          and not getattr(z, "keepout", False)]
+    if not zs:
+        return []
+    out = []
+    for fp in board.footprints:
+        for i, p in enumerate(fp.pads):
+            if p.net not in stage or not (L in (p.layers or []) or any("*" in x for x in p.layers or [])):
+                continue
+            ov = th["pads"].get((fp.uuid, i)) or {}
+            pp = None
+            best = None
+            for z in zs:
+                if z.net != p.net:
+                    continue
+                conn = ov.get("connect") or z.connect
+                if conn == "thru_hole_only":
+                    conn = "thermal" if p.drill else "solid"
+                if conn != "thermal" and not czc:
+                    continue
+                gap = ov.get("gap") or th["zones"].get(z.uuid)
+                gap = max(gap if gap is not None else 0.5, cgap)      # 0.5: KiCad's default zone thermal gap
+                if pp is None:
+                    pp = pad_poly(fp, p, L)
+                halo = pp.buffer(gap / 2 + ARC_LOW_DEF)
+                if z.outline.intersects(halo):
+                    best = halo if best is None or halo.area > best[0].area else best[0], \
+                        (best[1] + [z.outline]) if best else [z.outline]
+            if best is not None:
+                from shapely.ops import unary_union
+                out.append((p.net, pp, best[0].intersection(unary_union(best[1]))))
+    return out
+
+
+def cover_halos(parts, halos, clearance, held=None, tol=0.0):
+    """parts with every thermal halo (thermal_halos) that its net's pour touches but does not cover added to that
+    pour, less the other stage nets' pours grown by `clearance` (and `held` copper grown by it): the staying zone of
+    the pad's net is then knocked out of the whole halo (KiCad counts no spoke and the pour alone connects the pad)
+    instead of being left a starved part of it. Stage keepouts do not apply: a halo lies inside the staying zone of
+    the same net, whose copper fills it otherwise. `tol`: how far the written outline may fall inside the geometry
+    (simplify). Returns (parts, number of halos covered)."""
+    from shapely.ops import unary_union
+    parts = dict(parts)
+    k = 0
+    for net, _pp, halo in halos:
+        g = parts.get(net)
+        if g is None or g.is_empty or not g.intersects(halo):
+            continue
+        h = halo.buffer(tol) if tol > 0 else halo
+        if g.contains(h):
+            continue
+        cut = [p.buffer(clearance) for m, p in parts.items() if m != net and p is not None and not p.is_empty
+               and p.distance(h) < clearance]
+        if held is not None and not held.is_empty and held.distance(h) < clearance:
+            cut.append(held.buffer(clearance))
+        add = h.difference(unary_union(cut)) if cut else h
+        if not add.is_empty:
+            parts[net] = unary_union([g, add]).buffer(0)
+            k += 1
+    return parts, k
+
+
+def _held_copper(board, info, R, fills, parts, net):
+    """Copper on the stage layer inside R that a pour of `net` must leave where it is: the other stage nets' pours
+    and other nets' zone fills (`fills`, the board's KiCad fill). A stage zone has a higher priority than every zone
+    on the layer, so KiCad's fill gives it all of its outline: where such copper lies in a hole of the pour, the hole
+    has to be in the zone's outline too (pads, tracks and vias of other nets need no hole: KiCad keeps their
+    clearance in any zone)."""
+    from shapely.ops import unary_union
+    L = info["layer"]
+    stage = set(info["nets"])
+    g = [p for m, p in parts.items() if m != net and p is not None and not p.is_empty]
+    for n, by_layer in (fills or {}).items():
+        if n not in stage:
+            g += [x for x in (by_layer or {}).get(L) or [] if x.intersects(R)]
+    return unary_union(g) if g else None
+
+
+def zone_rings(poly, held=None):
+    """Rings of a stage zone for `poly` ([exterior, holes...]): the holes that hold `held` copper (_held_copper);
+    other holes (around other nets' pads, tracks, vias) are left to KiCad's clearance."""
+    rings = [list(poly.exterior.coords)]
+    if held is None or held.is_empty:
+        return rings
+    from shapely.geometry import Polygon
+    for hole in poly.interiors:
+        hp = Polygon(hole)
+        if hp.is_valid and hp.intersection(held).area > 1e-6:
+            rings.append(list(hole.coords))
+    return rings
+
+
+def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15):
+    """A solid-connect zone (haslam.route.critical_write.zone_sexpr) with its holes: KiCad reads a zone's first
+    (polygon) as its outline and every later one as a hole in it (as haslam.board.kicad_file does)."""
+    from haslam.route.critical_write import fmt, zone_sexpr
+    s = zone_sexpr(net, layer, [rings[0]], name, priority=priority, min_thickness=min_thickness)
+    tail = "\t)\n"
+    holes = "".join("\t\t(polygon\n\t\t\t(pts " + " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r) + ")\n\t\t)\n"
+                    for r in rings[1:])
+    return s[:-len(tail)] + holes + tail
+
+
+def _append_zones(path, zones):
+    """Append stage zones [(net, layer, rings, name, priority, min_thickness)] to the board file `path`."""
+    if not zones:
+        return
+    from haslam.route.critical_write import _insert
+    text = Path(path).read_text(encoding="utf-8")
+    Path(path).write_text(_insert(text, [zone_text(*z) for z in zones]), encoding="utf-8")
 
 
 def _merge_keepouts(*ks):

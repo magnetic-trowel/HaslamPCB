@@ -226,3 +226,39 @@ def test_synthesize_repair_loop_records_moves(monkeypatch, tmp_path):
     assert r["legal"]["ok"] is True
     assert [m["action"] for m in r["repairs"]] == ["widen_neck"] and r["repairs"][0]["round"] == 1
     assert r["params"]["slack"] == pytest.approx(0.05)
+
+
+# ----------------------------------------------------------------------------- zone holes (KiCad fill priority)
+def test_zone_rings_keep_holes_that_hold_other_copper():
+    # a pour with two holes: one around a piece of another net's pour (must stay a hole: the stage zone outranks
+    # every zone on the layer and would fill it), one around a foreign pad only (KiCad keeps the pad's clearance)
+    outer = box(0, 0, 10, 10)
+    pour = outer.difference(box(2, 2, 4, 4)).difference(box(6, 6, 8, 8))
+    held = box(2.3, 2.3, 3.7, 3.7)
+    rings = C.zone_rings(pour, held)
+    assert len(rings) == 2
+    from shapely.geometry import Polygon
+    assert Polygon(rings[1]).buffer(0).contains(held)
+    assert len(C.zone_rings(pour, None)) == 1
+
+
+def test_zone_text_writes_holes_kicad_and_haslam_read_back(tmp_path):
+    p = _board(tmp_path)
+    pour = box(100.0, 100.0, 104.0, 104.0).difference(box(101.0, 101.0, 102.0, 102.0))
+    rings = C.zone_rings(pour, box(101.2, 101.2, 101.8, 101.8))
+    C._append_zones(p, [("GND", "F.Cu", rings, "haslam-pst:test:GND", 7, 0.15)])
+    z = [z for z in load(p).zones if z.name == "haslam-pst:test:GND"][0]
+    assert len(z.outline.interiors) == 1
+    assert z.outline.area == pytest.approx(15.0, abs=1e-6)
+    assert z.priority == 7 and z.connect == "solid"
+
+
+def test_held_copper_is_other_stage_pours_and_foreign_fills(tmp_path):
+    b = load(_board(tmp_path))
+    info = C.stage_info(b, _cell(b))
+    R = box(90, 90, 150, 150)
+    parts = {info["gnd"]: box(100, 100, 101, 101), info["vin"]: box(110, 110, 111, 111)}
+    fills = {"FOREIGN": {info["layer"]: [box(120, 120, 121, 121)], "B.Cu": [box(130, 130, 131, 131)]},
+             info["gnd"]: {info["layer"]: [box(140, 140, 141, 141)]}}
+    h = C._held_copper(b, info, R, fills, parts, info["gnd"])
+    assert h.area == pytest.approx(2.0)                # the VIN pour and the foreign fill on the layer, not GND's own
