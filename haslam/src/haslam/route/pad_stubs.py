@@ -82,8 +82,10 @@ def power_nets(board):
     return out
 
 
-def plan(board, nets=None):
-    """[dict(net, ref, pad, layer, start, end, width, w_class, length)] in board mm (see the module doc)."""
+def plan(board, nets=None, min_share=MIN_SHARE, max_len=MAX_LEN, fallback_len=0.0):
+    """[dict(net, ref, pad, layer, start, end, width, w_class, length, hull_ok, kind)] in board mm (see the
+    module doc). With `fallback_len`, a pad that has no stub of at least `min_share` x its width within `max_len`
+    gets the shortest run within `fallback_len` at any width down to the board minimum (kind "neck")."""
     from shapely import STRtree
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
@@ -122,7 +124,6 @@ def plan(board, nets=None):
     planned = {}        # layer -> [(geometry, net)] stubs and their end disks
     for f, p, l, g, w in todo:
         c = (p.x, p.y)
-        floor = max(wmin, MIN_SHARE * min(min(p.size), w))
         items = [(geo, n) for geo, n in obst.get(l, []) + planned.get(l, []) if n != p.net]
         if not items:
             continue
@@ -139,26 +140,33 @@ def plan(board, nets=None):
             return True
         if fits(c, w / 2):
             continue                     # the class width fits at the centre: no stub
-        best = None
-        for k in range(DIRS):
-            a = 2 * math.pi * k / DIRS
-            d = (math.cos(a), math.sin(a))
-            n_steps = int(MAX_LEN / STEP)
-            for s in range(1, n_steps + 1):
-                L = s * STEP
-                e = (c[0] + d[0] * L, c[1] + d[1] * L)
-                if not fits(e, w / 2):
-                    continue
-                seg = LineString([c, e])
-                ws = w
-                for i in tree.query(seg.buffer(w / 2 + 1.0)):
-                    ws = min(ws, 2 * (items[i][0].distance(seg) - clr[i]))
-                ws = math.floor(ws * 1000 + 1e-6) / 1000
-                if ws >= floor - 1e-9 and ws > 0:
-                    cand = (round(L / 0.05), -ws, k, e, ws, L)
-                    if best is None or cand[:2] < best[:2]:
-                        best = cand
-                break                    # the shortest fit in this direction
+        def search(floor, max_len):
+            best = None
+            for k in range(DIRS):
+                a = 2 * math.pi * k / DIRS
+                d = (math.cos(a), math.sin(a))
+                for s in range(1, int(max_len / STEP + 1e-9) + 1):
+                    L = s * STEP
+                    e = (c[0] + d[0] * L, c[1] + d[1] * L)
+                    if not fits(e, w / 2):
+                        continue
+                    seg = LineString([c, e])
+                    ws = w
+                    for i in tree.query(seg.buffer(w / 2 + 1.0)):
+                        ws = min(ws, 2 * (items[i][0].distance(seg) - clr[i]))
+                    ws = math.floor(ws * 1000 + 1e-6) / 1000
+                    if ws >= floor - 1e-9 and ws > 0:
+                        cand = (round(L / 0.05), -ws, k, e, ws, L)
+                        if best is None or cand[:2] < best[:2]:
+                            best = cand
+                    break                    # the shortest fit in this direction (longer runs are no wider)
+            return best
+        best = search(max(wmin, min_share * min(min(p.size), w)), max_len)
+        kind = "stub"
+        if best is None and fallback_len:
+            # no breakout at the pad's width: a short neck at whatever width clears (>= the board minimum), so
+            # the neck stays this long instead of the fork's whole-connection retry
+            best, kind = search(max(wmin, 1e-3), fallback_len), "neck"
         if best is None:
             continue
         _, _, _, e, ws, L = best
@@ -170,7 +178,7 @@ def plan(board, nets=None):
         hull_ok = all(items[i][0].distance(hull) >= clr[i] - 1e-9 for i in tree.query(hull.buffer(1.0)))
         out.append(dict(net=p.net, ref=f.ref, pad=p.number, layer=l, start=[round(c[0], 4), round(c[1], 4)],
                         end=[round(e[0], 4), round(e[1], 4)], width=ws, w_class=w, length=round(L, 3),
-                        hull_ok=hull_ok))
+                        hull_ok=hull_ok, kind=kind))
         planned.setdefault(l, []).extend([(seg, p.net), (Point(e).buffer(w / 2), p.net)])
     return out
 
@@ -316,10 +324,14 @@ def main(argv=None):
     ap.add_argument("input")
     ap.add_argument("output")
     ap.add_argument("--json")
+    ap.add_argument("--min-share", type=float, default=MIN_SHARE)
+    ap.add_argument("--max-len", type=float, default=MAX_LEN)
+    ap.add_argument("--fallback-len", type=float, default=0.0,
+                    help="pads with no stub: a neck run at any legal width up to this long (0: none)")
     a = ap.parse_args(argv)
     from haslam.board.kicad_file import load
     b = load(a.input, rules=True)
-    st = plan(b)
+    st = plan(b, min_share=a.min_share, max_len=a.max_len, fallback_len=a.fallback_len)
     write(a.input, a.output, st)
     if a.json:
         Path(a.json).write_text(json.dumps(dict(stubs=st), indent=1) + "\n")

@@ -28,6 +28,10 @@
   "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
   "note": "stubs with start_necked left on (the fork's default): the narrow locked stubs seed neckedRouteNets"
  },
+ "stubs_neck": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --fallback-len 4 --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "stubs + for pads with no breakout at the pad's width, a locked neck run (any legal width, <= 4 mm) to where the class width fits: the neck stays that long instead of the fork's whole-connection retry"
+ },
  "fatpads": {
   "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --report {workdir}/report.json",
   "note": "neckdown + DSN-only landing polygons (bridge fat_pins: pin = pad + pad_stubs corridor); start_necked on"
