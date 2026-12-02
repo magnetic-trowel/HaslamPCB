@@ -59,6 +59,10 @@ class Ctx:
     provisional = False
 
     def record(self, stage, ok, detail, **extra):
+        # re-read first: stages run as separate (queued) processes, and writing back the copy read at start erased
+        # what other stages recorded meanwhile (obd-solar FRICTION.md #86: a 10-min physics job wiped warnings/review)
+        if self.status_p.exists():
+            self.status = json.loads(self.status_p.read_text())
         self.status[stage] = {"ok": bool(ok), "detail": detail, "at": time.time(), **extra}
         if self.provisional:
             self.status[stage]["provisional"] = True
