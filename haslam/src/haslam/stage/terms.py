@@ -80,7 +80,11 @@ def wideband_view(res, cell_id):
     return out
 
 
-def cost_W(view):
+K_DEV = 1.0   # PST2: layout switching loss = K_DEV x loss.loop (1/2 L I^2 f); EPC WP009/WP010 measured ~2x (0.4 W/nH
+#               at 20 A, 1 MHz), prior 2.0 [1.0, 2.5] per device class; 1.0 keeps the evaluator's own number (default)
+
+
+def cost_W(view, k_dev=None):
     """Layout watts at the typical point; None when the cell is open or a term is missing. A compact view (as
     stored by the scoreboard, with cost_W and limit_u already computed) is read as stored."""
     if "cost_terms" in view and isinstance(next(iter(view["cost_terms"].values()), None), list) and \
@@ -88,12 +92,13 @@ def cost_W(view):
         return view.get("cost_W")
     if (view.get("cell_row") or {}).get("state") not in (None, "ok"):
         return None
+    k_dev = K_DEV if k_dev is None else k_dev
     tot = 0.0
     for t in CELL_COST:
         for n in view["cost_terms"].get(t) or []:
             if n["open"] or n["typ"] is None:
                 return None
-            tot += n["typ"]
+            tot += n["typ"] * (k_dev if t == "loss.loop" else 1.0)
     for n in view["board"].get("loss.copper") or []:
         if n["typ"] is not None:
             tot += n["typ"]

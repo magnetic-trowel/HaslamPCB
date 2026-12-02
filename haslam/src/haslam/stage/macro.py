@@ -1,0 +1,125 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Stage macro (PST4, docs/topics/architecture/power-stage-synthesis.md): a synthesized stage as a held layout module.
+
+    export(board_path, cell) -> dict in the "haslam.module/1" schema (branch module/power-stage, haslam.module)
+
+The module is drawn in the anchor footprint's library frame (the anchor: controller IC, else the high-side switch), so
+the placer can move and turn the whole stage as one body (its internal physics does not change under a rigid move):
+
+- anchor.pins: {pad number: role}, roles from the stage nets ("vin", "sw", "gnd", "vout") or "n<pad>" for others;
+- slots: one per moved member (haslam.stage.poses.movable), its pads as role points;
+- copper: the stage's own zones (haslam.stage.copper.STAGE_ZONE_PREFIX), outlines in the anchor frame;
+- vias: the stage nets' vias inside the stage region;
+- ports (PST9): where stage-net copper of this board crosses the stage region's edge, with its net role, layer and width;
+- applies: copper layer count and the stackup the stage was judged with.
+
+Several exports of one cell (Pareto members of haslam.stage search) are the macro's alternative layouts for the placer
+(haslam.place.clusters macros take layouts x 4 rotations as CP-SAT variants).
+"""
+from __future__ import annotations
+
+from haslam.board import transform
+
+SCHEMA = "haslam.module/1"
+
+
+def _roles(info):
+    return {info["vin"]: "vin", info["sw"]: "sw", info["gnd"]: "gnd", info["vout"]: "vout"}
+
+
+def _local(anchor, x, y):
+    return transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)
+
+
+def export(board_path, cell, margin=1.0):
+    from shapely.geometry import LineString, Point
+    from haslam.board.kicad_file import load
+    from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
+    from haslam.stage.poses import movable
+    b = load(board_path)
+    info = stage_info(b, cell)
+    by = {fp.uuid: fp for fp in b.footprints}
+    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
+    if anchor is None:
+        raise ValueError(f"{cell.get('id')}: no anchor part")
+    roles = _roles(info)
+
+    def role(net, pad=None):
+        return roles.get(net) or (f"n{pad}" if pad is not None else (net or ""))
+
+    m = dict(schema=SCHEMA, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
+             anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id,
+                         pins={p.number: role(p.net, p.number) for p in anchor.pads if p.net}),
+             slots=[], copper=[], vias=[], ports=[],
+             applies=dict(copper_layers=len(b.stackup.copper) if b.stackup else 2,
+                          stackup=b.stackup.to_dict() if b.stackup else None))
+    for fp in movable(b, cell, info):
+        lx, ly = _local(anchor, fp.x, fp.y)
+        rel = (fp.rot - anchor.rot) % 360.0 if fp.side == anchor.side else None
+        m["slots"].append(dict(ref=fp.ref, lib_id=fp.lib_id, pose=dict(x=lx, y=ly, rot=rel, side_flip=fp.side != anchor.side),
+                               pads=[
+            dict(number=p.number, net=role(p.net), x=_local(anchor, p.x, p.y)[0], y=_local(anchor, p.x, p.y)[1])
+            for p in fp.pads if p.net]))
+    for z in b.zones:
+        if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None:
+            m["copper"].append(dict(layer=z.layers[0], net=role(z.net), priority=z.priority,
+                                    outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords]))
+    R = region_of(b, info, margin)
+    nets = set(info["nets"])
+    for v in b.vias:
+        if v.net in nets and R.contains(Point(v.x, v.y)):
+            x, y = _local(anchor, v.x, v.y)
+            m["vias"].append(dict(x=x, y=y, net=role(v.net), size=v.size, drill=v.drill))
+    edge = R.exterior
+    for t in b.tracks:
+        if t.net in nets:
+            g = LineString([t.start, t.end])
+            hit = g.intersection(edge)
+            for q in [hit] if hit.geom_type == "Point" else list(getattr(hit, "geoms", [])):
+                if hasattr(q, "x"):
+                    x, y = _local(anchor, q.x, q.y)
+                    m["ports"].append(dict(net=role(t.net), layer=t.layer, width=t.width, x=x, y=y))
+    return m
+
+
+def placer_layout(P, mac, module):
+    """A haslam.place.clusters Layout for macro `mac` from a stage module (anchor at the grid origin, rotation 0), or None
+    when the module's slots do not name exactly the macro's other members (by reference) or a slot is on the other side."""
+    from haslam.place import clusters
+    from haslam.place.problem import ROTS
+    g = P.g
+    refs = {P.parts[i].ref: i for i in mac.members}
+    if P.parts[mac.anchor].ref != (module.get("anchor") or {}).get("ref"):
+        return None
+    off = {mac.anchor: (0, 0, 0)}
+    for sl in module.get("slots") or []:
+        i = refs.get(sl.get("ref"))
+        pose = sl.get("pose") or {}
+        if i is None or pose.get("rot") is None or pose.get("side_flip"):
+            return None
+        k = min(range(len(ROTS)), key=lambda q: abs(((ROTS[q] - pose["rot"]) + 180) % 360 - 180))
+        if k >= len(P.parts[i].rots):
+            return None
+        off[i] = (int(round(pose["x"] / g)), int(round(pose["y"] / g)), k)
+    if set(off) != set(mac.members):
+        return None
+    return clusters._layout(P, off, 0.0)
+
+
+def add_module_layouts(P, macros, folder, log=None):
+    """Prepend layouts from every stage module in `folder` (*.module.json) to the macro whose anchor and members it names
+    (opt-in: haslam.place.pipeline calls this when HASLAM_STAGE_MODULES is set). Returns the number added."""
+    import json
+    from pathlib import Path
+    n = 0
+    for f in sorted(Path(folder).glob("*.module.json")):
+        mod = json.loads(f.read_text())
+        for mac in macros:
+            lay = placer_layout(P, mac, mod)
+            if lay is not None:
+                mac.layouts.insert(0, lay)
+                n += 1
+                if log:
+                    log(f"stage module {f.name}: layout for the macro around {P.parts[mac.anchor].ref}")
+    return n

@@ -982,6 +982,9 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         structs = clusters.structures(P, brief)
         macros = clusters.build_macros(P, structs, time_s=min(0.1 * budget, 30.0), workers=workers,
                                        seed=seed, log=log, terms=terms)
+        if os.environ.get("HASLAM_STAGE_MODULES"):  # opt-in (PST4): synthesized power stages as macro layouts
+            from haslam.stage.macro import add_module_layouts
+            rep["stage_module_layouts"] = add_module_layouts(P, macros, os.environ["HASLAM_STAGE_MODULES"], log=log)
         order = clusters.protection_order(P, brief)
         P.order_rules = order          # the closed loop's repair keeps them (haslam.place.exact)
         if rel is not None:
