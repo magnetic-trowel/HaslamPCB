@@ -1193,11 +1193,16 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
             got = 0
             for g in _islands(board, rec, n, dst, before=fills):
                 inner = g.buffer(-(size / 2 + 0.05))
-                if inner.is_empty:
-                    continue
-                x0, y0, x1, y1 = inner.bounds
-                pick = next(((x, y) for x in np.arange(x0, x1 + 1e-9, size / 2) for y in np.arange(y0, y1 + 1e-9, size / 2)
-                             if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
+                pick = None
+                if not inner.is_empty:
+                    x0, y0, x1, y1 = inner.bounds
+                    pick = next(((x, y) for x in np.arange(x0, x1 + 1e-9, size / 2)
+                                 for y in np.arange(y0, y1 + 1e-9, size / 2)
+                                 if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
+                if pick is None:
+                    # a piece too thin for a via of its own: a via in one of its pads (the pad is the net's copper)
+                    pick = next(((p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == n and not p.drill
+                                 and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y)), None)
                 if pick is not None:
                     P["fixed_vias"].append((n, pick[0], pick[1]))
                     got += 1
