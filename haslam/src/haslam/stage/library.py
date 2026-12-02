@@ -27,6 +27,19 @@ hf_cap (the loop's first capacitor), loop_cap (its other capacitors), input_cap,
 10 uF or more), rectifier (diode), low_side (switch), high_side (switch, when the anchor is a controller),
 inductor, output_cap, bootstrap_cap, bootstrap_r, snubber.
 
+Origins and variants. A template is `origin` "human" (extracted from a corpus board; the field absent means human)
+or "synthesized" (synthesized(): a stage search's winner at a given operating point, with the search's `knobs`, its
+copper parameters in `copper` under the search's knob names, the operating facts it was searched for in
+`context.facts`, its judged terms, and `variant.won_at`: every operating point at which this same layout was the
+judged winner). Synthesized templates live in LIB/synthesized/*.jsonl beside the human LIB/*.jsonl; match() reads
+them only when asked (`origins`). Leave-project-out covers lineage: `source.lineage` lists every board whose layout
+fed the template (the searched board, and the template a search was seeded from, recursively), and a template is
+dropped when any of them is the target's project, board or near-duplicate. A chip's variants (variants()) are its
+distinct layouts (layout_key()), each described by the operating points and stackups it stands for; spread() orders
+candidates so a compute-bounded pool spans those points (round robin over the distinct points; no similarity
+weights). Which one suits a target is the target's physics to decide (the caller quotes and judges them); regimes()
+derives where the winner changes from cross-judged data, never from thresholds.
+
 Pour polygons come from zone outlines, not fills (the board loader does not read fills): a coarse ownership map,
 not copper to reproduce. Opt-in research code: nothing in haslam calls it. Library data stays local (no
 hardware-specific layouts in the repo).
@@ -42,6 +55,8 @@ from pathlib import Path
 from haslam.board import transform
 
 SCHEMA = "haslam-stage-template/1"
+ORIGINS = ("human", "synthesized")
+SYNTH_DIR = "synthesized"  # LIB/synthesized/<part>.jsonl: synthesized templates beside the human LIB/<part>.jsonl
 WINDOW_MM = 3.0            # pour/via window: the members' courtyard hull grown by this
 SIMPLIFY_MM = 0.2          # pour polygon simplification tolerance
 NEARDUP_JACCARD = 0.75     # corpus near-duplicate threshold (docs/research/data/board-corpus.md)
@@ -516,11 +531,12 @@ def extract(board, cell, source=None):
         judged=None)
 
 
-def context(board, cell):
+def context(board, cell, facts=None):
     """The physical circumstances a stage was laid out for (what a template carries to another board): the stackup
     seen from the anchor's side (copper thickness per layer, L1 first; dielectric from L1 to the next copper, its
     reference plane; relative permittivity there) and the operating point (haslam.stage.cells._operating_point: the
-    stage ledger's typical values, else the cell's excite estimate)."""
+    stage ledger's typical values, else the cell's excite estimate; `facts`: the haslam.intent operating facts a
+    search was given, read as the ledger's intent source, as the search's evaluator read them)."""
     st = board.stackup
     by = {f.uuid: f for f in board.footprints}
     anc = by.get(anchor_of(cell))
@@ -532,7 +548,7 @@ def context(board, cell):
             cu_t, gaps, er = cu_t[::-1], gaps[::-1], er[::-1]
     from haslam.stage.cells import _operating_point
     try:
-        op = _operating_point(board, cell)
+        op = _operating_point(board, cell, facts)
     except Exception:  # noqa: BLE001
         op = {}
     return dict(stackup=dict(n_copper=len(st.copper) if st is not None and st.copper else None,
@@ -552,10 +568,10 @@ _CACHE = {}
 
 
 def load_library(library_dir):
-    """All templates under `library_dir` (*.jsonl), cached by the files' mtimes."""
+    """All templates under `library_dir` (*.jsonl, and synthesized/*.jsonl), cached by the files' mtimes."""
     d = Path(library_dir)
-    files = sorted(d.glob("*.jsonl"))
-    key = (str(d), tuple((f.name, f.stat().st_mtime_ns) for f in files))
+    files = sorted(d.glob("*.jsonl")) + sorted((d / SYNTH_DIR).glob("*.jsonl"))
+    key = (str(d), tuple((str(f), f.stat().st_mtime_ns) for f in files))
     if key not in _CACHE:
         out = []
         for f in files:
@@ -576,11 +592,13 @@ def _query(board, cell):
 
 
 def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), tiers=("board", "stage"),
-          min_similarity=PINOUT_MIN_SIM, near_dup=NEARDUP_JACCARD, limit=None):
+          min_similarity=PINOUT_MIN_SIM, near_dup=NEARDUP_JACCARD, limit=None, origins=("human",)):
     """Templates for `cell` on `board`, best first: same part key first, then same class by pinout similarity
-    (>= min_similarity). Leave-project-out: templates whose project is in `exclude_projects`, whose board is in
-    `exclude_boards`, or whose source board is a near-duplicate of `board` (MinHash Jaccard >= near_dup) are
-    dropped. Each returned template carries `_match` = dict(by, similarity, role_cover, same_layers). The order is
+    (>= min_similarity). Leave-project-out over the whole lineage (lineage()): a template is dropped when any board
+    whose layout fed it has its project in `exclude_projects`, is in `exclude_boards`, or is a near-duplicate of
+    `board` (MinHash Jaccard >= near_dup). `origins`: which templates to read ("human", "synthesized"); `tiers` (the
+    source board's DRC tier) applies to human templates (a synthesized one passed its search's DRC constraint).
+    Each returned template carries `_match` = dict(by, similarity, role_cover, same_layers, origin). The order is
     compatibility only, not suitability: a template from another stackup, current or voltage is ranked by the caller
     on the target's own physics."""
     anc, pk, sig = _query(board, cell)
@@ -593,9 +611,13 @@ def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), t
     out = []
     for t in load_library(library_dir):
         s = t.get("source") or {}
-        if s.get("project") in ex_p or s.get("board_id") in ex_b or s.get("drc_tier") not in tiers:
+        og = origin(t)
+        if og not in origins or (og == "human" and s.get("drc_tier") not in tiers):
             continue
-        if near_dup and minhash_jaccard(fp_q, s.get("fingerprint") or []) >= near_dup:
+        lin = lineage(t)
+        if any(x.get("project") in ex_p or x.get("board_id") in ex_b for x in lin):
+            continue
+        if near_dup and any(minhash_jaccard(fp_q, x.get("fingerprint") or []) >= near_dup for x in lin):
             continue
         if t.get("class") != cell.get("class"):
             continue
@@ -612,13 +634,183 @@ def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), t
         cover = _wjacc(roles_q, roles_t)
         tt = dict(t)
         tt["_match"] = dict(by=by_, similarity=sim, role_cover=round(cover, 3),
-                            same_layers=t["stackup"]["n_copper"] == n_cu)
+                            same_layers=t["stackup"]["n_copper"] == n_cu, origin=og)
         out.append(tt)
     # compatibility order only (the same part, then the members it covers, then pinout similarity); which template
     # suits this board is the target's physics to decide (the caller quotes and judges them on the target)
     out.sort(key=lambda t: (t["_match"]["by"] != "part", -t["_match"]["role_cover"], -t["_match"]["similarity"],
                             t["source"].get("board_id") or "", t["source"].get("cell_id") or ""))
     return out[:limit] if limit else out
+
+
+# ----------------------------------------------------------------------------------------------- variants
+def origin(t):
+    """"human" or "synthesized" (module docstring); a template without the field is human."""
+    return t.get("origin") or "human"
+
+
+def lineage(t):
+    """Every board whose layout fed template `t`: [{board_id, project, fingerprint}], its source board first, then
+    source.lineage (a synthesized template: the templates its search was seeded from, recursively)."""
+    s = t.get("source") or {}
+    out = [dict(board_id=s.get("board_id"), project=s.get("project"), fingerprint=s.get("fingerprint"))]
+    return out + [dict(x) for x in s.get("lineage") or []]
+
+
+def synthesized(board, cell, *, source, knobs, copper_keys=(), facts=None, facts_doc=None, judged=None,
+                seeded_from=None, run=None):
+    """Template of a search winner: extract() of the winning board (`board`, `cell`: the search's board with the
+    winner's poses and synthesized copper) with `origin` "synthesized", the search's `knobs` (private keys dropped),
+    `copper` = the extracted parameters overridden by the knobs named in `copper_keys` (the search's copper knobs,
+    so a seed reproduces the synthesis settings rather than a measurement of them), `context` at the operating facts
+    the search was given (`facts`, parsed; `facts_doc`: the facts document, kept in context.facts), `judged` (the
+    evaluator's terms of the winning trial), `source.lineage` from `seeded_from` (the library template the winning
+    layout came from, if any: its own lineage is inherited), `source.run` (where the trial is logged) and
+    `variant.won_at` = [this point]. `source` needs board_id and project of the searched board."""
+    t = extract(board, cell, source)
+    t["origin"] = "synthesized"
+    t["knobs"] = {k: v for k, v in (knobs or {}).items() if not str(k).startswith("_")}
+    t["copper"] = dict(t["copper"], **{k: knobs[k] for k in copper_keys if k in (knobs or {})})
+    t["context"] = context(board, cell, facts)
+    t["context"]["facts"] = facts_doc
+    t["judged"] = judged
+    lin, seen = [], {(t["source"].get("board_id"), t["source"].get("project"))}
+    for x in (lineage(seeded_from) if seeded_from else []):
+        k = (x.get("board_id"), x.get("project"))
+        if k not in seen:
+            seen.add(k)
+            lin.append(x)
+    t["source"]["lineage"] = lin
+    t["source"]["run"] = run
+    t["variant"] = dict(won_at=[dict(point=(run or {}).get("point"), operating=t["context"]["operating"],
+                                     stackup=t["context"]["stackup"], judged=judged)])
+    return t
+
+
+def _sig(x, n=3):
+    """`x` to n significant figures: the key's representation of a measured value, not a tolerance."""
+    if not isinstance(x, (int, float)) or isinstance(x, bool) or x == 0 or not math.isfinite(x):
+        return x
+    return round(x, n - 1 - int(math.floor(math.log10(abs(x)))))
+
+
+OP_KEYS = ("V", "I", "f", "V_out", "L_ind")     # the independent operating values (D and dI follow from them)
+
+
+def operating_key(operating, stackup=None):
+    """Identity of an operating point and stackup (values to 3 significant figures; equality, no distance)."""
+    op, st = operating or {}, stackup or {}
+    return tuple(_sig(op.get(k)) for k in OP_KEYS) + (st.get("n_copper"), _sig(st.get("h_ref_mm")))
+
+
+def points(t):
+    """The (operating, stackup) points template `t` stands for: variant.won_at when synthesized, else its context."""
+    w = (t.get("variant") or {}).get("won_at")
+    if w:
+        return [(x.get("operating"), x.get("stackup")) for x in w]
+    c = t.get("context") or {}
+    return [(c.get("operating"), c.get("stackup"))]
+
+
+def layout_key(t):
+    """Identity of a template's layout: its member poses in the anchor frame, its copper parameters and its stage
+    vias, exactly as recorded (two searches that reach the same layout give the same key)."""
+    mem = tuple(sorted((m["role"], m["dx"], m["dy"], m["rot"], bool(m["flip"])) for m in t.get("members") or []))
+    cop = tuple(sorted((k, v) for k, v in (t.get("copper") or {}).items() if v is not None))
+    via = tuple(sorted((v["role"], v["x"], v["y"]) for v in t.get("vias") or []))
+    return hashlib.sha1(json.dumps([mem, cop, via], default=str).encode()).hexdigest()[:16]
+
+
+def merge(templates):
+    """Templates with the same chip and layout merged into one: the first record, its variant.won_at extended by the
+    others' (a layout that wins at several operating points is one variant standing for all of them)."""
+    out, by = [], {}
+    for t in templates:
+        k = (template_key(t), layout_key(t))
+        if k in by:
+            w = by[k].setdefault("variant", {}).setdefault("won_at", [])
+            w += [x for x in (t.get("variant") or {}).get("won_at") or [] if x not in w]
+            continue
+        t = json.loads(json.dumps(t))
+        by[k] = t
+        out.append(t)
+    return out
+
+
+def variants(templates):
+    """Per chip (template_key): its distinct layouts, each described by origin, source, the operating points and
+    stackups it stands for and their judged terms: {chip: [dict(layout, origin, source, points=[...])]}."""
+    out = {}
+    for t in merge(templates):
+        s = t.get("source") or {}
+        pts = []
+        for (op, st), w in zip(points(t), (t.get("variant") or {}).get("won_at") or [None] * len(points(t))):
+            pts.append(dict(point=(w or {}).get("point"), operating=op, stackup=st,
+                            judged=(w or {}).get("judged") if w else t.get("judged")))
+        out.setdefault(template_key(t), []).append(dict(layout=layout_key(t), origin=origin(t),
+                                                        source="{}:{}".format(s.get("board_id"), s.get("cell_id")),
+                                                        project=s.get("project"), points=pts))
+    return out
+
+
+def spread(templates):
+    """`templates` (compatibility order) reordered so that any prefix spans the operating space they cover: round
+    robin over the distinct (operating point, stackup) groups (operating_key; groups in order of first appearance),
+    each turn taking a group's next template in compatibility order; a template standing for several points is
+    listed once, a layout already listed (layout_key) is dropped. No distances or weights: a compute bound k on the
+    result takes one candidate from each of the first k groups before a second from any."""
+    groups, order = {}, []
+    for i, t in enumerate(templates):
+        for op, st in points(t):
+            k = operating_key(op, st)
+            if k not in groups:
+                groups[k] = []
+                order.append(k)
+            if i not in groups[k]:
+                groups[k].append(i)
+    out, taken, layouts = [], set(), set()
+    while any(groups[k] for k in order):
+        for k in order:
+            g = groups[k]
+            while g:
+                i = g.pop(0)
+                if i in taken:
+                    continue
+                taken.add(i)
+                lk = layout_key(templates[i])
+                if lk in layouts:
+                    continue
+                layouts.add(lk)
+                out.append(templates[i])
+                break
+    return out
+
+
+def retrieve(board, cell, library_dir, exclude_projects=(), *, limit=None, **kw):
+    """match() in spread() order: the candidates a search quotes on `board` (the first `limit`, a compute bound)."""
+    got = spread(match(board, cell, library_dir, exclude_projects, **kw))
+    return got[:limit] if limit else got
+
+
+def regimes(cross):
+    """Operating regimes from cross-judged data: `cross` = [dict(layout, point, cost_W, feasible)] (every layout
+    judged by the same evaluator at the points where it was re-judged). Returns (winner, regions): winner = {point:
+    the feasible layout of least cost_W there, else None}; regions = {layout: [points it wins]}. A regime is where a
+    layout wins; its boundary is where the winner changes, read from the data."""
+    best = {}
+    for r in cross:
+        p = r["point"]
+        best.setdefault(p, None)
+        if not r.get("feasible", True) or r.get("cost_W") is None:
+            continue
+        if best[p] is None or r["cost_W"] < best[p][1]:
+            best[p] = (r["layout"], r["cost_W"])
+    winner = {p: (b[0] if b else None) for p, b in best.items()}
+    regions = {}
+    for p, lay in winner.items():
+        if lay is not None:
+            regions.setdefault(lay, []).append(p)
+    return winner, regions
 
 
 # ----------------------------------------------------------------------------------------------- apply
