@@ -24,7 +24,7 @@ compared against.
 | PST10 | library dominance | built in search.py: top-3 library stages (leave-project-out, legalized by the stage scene) judged first; Pareto members flagged dominates_library | main thread | `p2_stage.py` |
 | PST11 | per-chip library and retrieval | built (merged): 252 templates / 281 boards, data local | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
 | PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization) | main thread | `haslam/src/haslam/stage/cells.py` |
-| PST13 | legality contract | partly built | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
+| PST13 | legality contract | built (merged): KiCad-fill check + repair loop, jumpers, satellites, keepouts; 72/81 DRC-clean on 6 boards (shiogw moved: 0/9) | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
 | PST14 | emission: CM-drive term, vendor rules as knobs | built (merged); keepouts await PST13's copper hook | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
 | PST15 | constrained MO-BO and quality-diversity search | built: search.py (Optuna multi-objective TPE/NSGA-II with constraints); smoke queued; QD archive pending | main thread | `tools/research/power/search.py` |
 | PST16 | adjoint copper sensitivity | built (merged): maps rank pixels at Spearman 1.0 (loss), 0.997 (L); magnitudes 2-4x off; refinement loop pending | `pst/adjoint` | `haslam/src/haslam/stage/adjoint.py`, tests |

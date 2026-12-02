@@ -33,7 +33,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
-COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16), "bias": (-1.0, 1.0)}
+COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16), "bias": (-1.0, 1.0),
+                # PST14 vendor rules as knobs (the search decides whether they pay): no ground pour under the inductor,
+                # a band around the switch node free of other stage pours (0 = off, else its width in mm)
+                "rule_no_gnd_under_ind": (0, 1), "rule_sw_band_mm": (0.0, 2.0)}
 EMISSION = ("cable_cm", "supply")
 OTHER = ("overshoot", "pickup", "temp.junction")
 
@@ -46,6 +49,7 @@ def trial_stage(args):
     """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation)."""
     (src, cell, knobs, work, ref_drc) = args[:5]
     fixed_poses = args[5] if len(args) > 5 else None
+    ref_drc_path = args[6] if len(args) > 6 else None
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
     from haslam.excite.cellquote import quote_cells
@@ -77,8 +81,19 @@ def trial_stage(args):
         sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
         dst = work / "cand.kicad_pcb"
         w = {infop["gnd"]: knobs["bias"], infop["vin"]: -knobs["bias"]} if knobs["bias"] else {}
+        rules = []
+        if int(knobs.get("rule_no_gnd_under_ind", 0)):
+            rules.append("no_gnd_under_inductor")
+        if float(knobs.get("rule_sw_band_mm", 0.0)) > 0.25:
+            rules.append({"no_gnd_around_sw": dict(width=float(knobs["rule_sw_band_mm"]))})
+        ko = None
+        if rules:
+            from haslam.stage.emission import rule_keepouts
+            ko = rule_keepouts(bp, cell, rules)
+        rec["rules"] = rules
         rec["synth"] = synthesize(pb, dst, cell, margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"],
-                                  n_vias=int(knobs["n_vias"]), weights=w, board=bp)
+                                  n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
+                                  repair=bool(ref_drc_path), reference_drc=ref_drc_path)
         d = drc_counts(dst, work / "cand.drc.json")
         new_err = {t: v - ref_drc["errors"].get(t, 0) for t, v in d["errors"].items() if v > ref_drc["errors"].get(t, 0)}
         rec["drc"] = dict(unconnected=d["unconnected"], new_errors=new_err)
@@ -235,17 +250,18 @@ def main(argv=None):
         study = optuna.create_study(directions=["minimize", "minimize"], sampler=sampler)
         for d in range(8):                        # one start per inductor direction: the defaults are not a layout
             study.enqueue_trial(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
-                                     bias=0.0))
+                                     bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0))
         done, pairs = 0, []
         lib_recs = []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
             seeds = library_seeds(a.board, b, cell, k=a.library) if a.library else []
             if seeds:
-                base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0)
+                base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0, rule_no_gnd_under_ind=0,
+                            rule_sw_band_mm=0.0)
                 jobs = []
                 for i, (tid, poses, cp) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if kk in cp})
-                    jobs.append((str(src), cell, kn, str(tmp / f"lib{i}"), ref_drc, poses))
+                    jobs.append((str(src), cell, kn, str(tmp / f"lib{i}"), ref_drc, poses, str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
                 ok = [r for r in staged if r.get("drc_excess") == 0]
                 judged = list(pool.map(trial_judge, [(r, cell, ref_u, a.tol) for r in ok]))
@@ -270,7 +286,7 @@ def main(argv=None):
                         k[n] = t.suggest_int(n, lo, hi) if isinstance(lo, int) and isinstance(hi, int) \
                             else t.suggest_float(n, float(lo), float(hi))
                     trials.append(t)
-                    jobs.append((str(src), cell, k, str(tmp / f"w{done + i}"), ref_drc))
+                    jobs.append((str(src), cell, k, str(tmp / f"w{done + i}"), ref_drc, None, str(tmp / "ref.drc.json")))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
