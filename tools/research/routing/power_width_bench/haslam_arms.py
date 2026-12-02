@@ -199,8 +199,11 @@ def rails_first(a):
                         shutil.copy2(o3, out)
                         rescue["kept"] = "plain"
             log(f"rescue: {rescue}")
+    prep = None
+    if out.exists() and a.post:
+        prep = post(a, inp, out, out, out.parent / "post")
     if a.report:
-        _merge_report(a.report, dict(rails_first=rep, pre_tracks=nt, pre_vias=nv, rescue=rescue))
+        _merge_report(a.report, dict(rails_first=rep, pre_tracks=nt, pre_vias=nv, rescue=rescue, post=prep))
     return rc
 
 
@@ -227,57 +230,84 @@ def _pad_geoms(s, net):
 
 
 def neck_chains(s, net, w, reach=1.0, tol=0.05, min_beyond=0.5):
-    """Connected runs of the net's existing tracks narrower than (1 - tol) w (with the vias joining only such
-    tracks), whose length beyond `reach` of the net's pads is at least `min_beyond`: [(beyond mm, [Item])]."""
+    """The net's necked connections: runs of existing tracks narrower than (1 - tol) w, split at pads, at
+    junctions (three or more track ends) and where they meet copper of the net that is not narrow; a via whose
+    tracks are all narrow is inside a run. Kept when the run's length beyond `reach` of the net's pads is at
+    least `min_beyond`: [(beyond mm, [Item])], longest first."""
+    from shapely.geometry import Point
     sp = s.space
     pads = _pad_geoms(s, net)
-    zone = None
     narrow = [it for it in sp.existing if it.net == net and it.kind == "track" and it.width < (1 - tol) * w]
     if not narrow:
         return []
     tracks = [it for it in sp.existing if it.net == net and it.kind == "track"]
     vias = [it for it in sp.existing if it.net == net and it.kind == "via"]
-    par = {id(t): id(t) for t in narrow}
 
-    def find(i):
-        while par[i] != i:
-            par[i] = par[par[i]]
-            i = par[i]
-        return i
-
-    def ends(t):
-        c = t.geom.coords
-        return [c[0], c[-1]]
-    # vias whose touching tracks are all narrow belong to the chain
-    via_of = {}
+    def key(p, layer):
+        return (layer, round(p[0], 3), round(p[1], 3))
+    # nodes: (layer, x, y); a via node is shared by its layers
+    alias = {}
     for v in vias:
-        touch = [t for t in tracks if any(math.dist(e, (v.geom.x, v.geom.y)) < 1e-3 for e in ends(t))]
-        if touch and all(t.width < (1 - tol) * w for t in touch):
-            par[id(v)] = id(v)
-            via_of[id(v)] = (v, touch)
-    byid = {id(t): t for t in narrow}
-    byid.update({k: v for k, (v, _) in via_of.items()})
-    for i, a in enumerate(narrow):
-        for b in narrow[i + 1:]:
-            if next(iter(a.layers)) != next(iter(b.layers)):
-                continue
-            if any(math.dist(e, f) < 1e-3 for e in ends(a) for f in ends(b)):
-                par[find(id(a))] = find(id(b))
-    for k, (v, touch) in via_of.items():
-        for t in touch:
-            par[find(id(t))] = find(k)
-    groups = defaultdict(list)
-    for k in par:
-        groups[find(k)].append(byid[k])
-    out = []
-    for items in groups.values():
+        for l in v.layers:
+            alias[key((v.geom.x, v.geom.y), l)] = ("via", id(v))
+
+    def node(p, layer):
+        k = key(p, layer)
+        return alias.get(k, k)
+    adj = defaultdict(list)
+    wide_nodes = set()
+    for t in tracks:
+        l = next(iter(t.layers))
+        c = t.geom.coords
+        a, b = node(c[0], l), node(c[-1], l)
+        if t.width < (1 - tol) * w:
+            adj[a].append((t, b))
+            adj[b].append((t, a))
+        else:
+            wide_nodes |= {a, b}
+    via_by = {("via", id(v)): v for v in vias}
+    for k, v in via_by.items():
+        if k not in adj:
+            continue
+    padsl = {}
+    for it in sp.pads:
+        if it.net == net and it.kind == "pad":
+            for l in it.layers:
+                padsl.setdefault(l, []).append(it.geom)
+
+    def terminal(n):
+        if n in wide_nodes or len(adj[n]) != 2:
+            return True
+        if n[0] == "via":
+            return False
+        l, x, y = n
+        return any(g.distance(Point(x, y)) < 1e-3 for g in padsl.get(l, ()))
+    seen, out = set(), []
+    for t0 in narrow:
+        if id(t0) in seen:
+            continue
+        # walk both ways from t0 until terminals
+        seen.add(id(t0))
+        items = [t0]
+        l = next(iter(t0.layers))
+        c = t0.geom.coords
+        for start in (node(c[0], l), node(c[-1], l)):
+            n, prev = start, t0
+            while not terminal(n):
+                nxt = [(t, m) for t, m in adj[n] if t is not prev and id(t) not in seen]
+                if not nxt:
+                    break
+                if n[0] == "via":
+                    items.append(via_by[n])
+                t, m = nxt[0]
+                seen.add(id(t))
+                items.append(t)
+                n, prev = m, t
         beyond = 0.0
         for it in items:
             if it.kind != "track":
                 continue
-            g = it.geom
-            if pads is not None:
-                g = g.difference(pads.buffer(reach))
+            g = it.geom if pads is None else it.geom.difference(pads.buffer(reach))
             beyond += g.length
         if beyond >= min_beyond:
             out.append((beyond, items))
@@ -375,7 +405,8 @@ def rewiden_pass(src, dst, widths_f=(1.0,), log_=log, rip=False, rip_margin=1.5)
     from haslam.route.critical_modules import Module
     b = load(src, rules=True)
     nets = power_nets(b)
-    s = session(src)
+    # on a routed board every other pin already has its copper: no escape space to keep (route_hop's boxes_in)
+    s = session(src, dict(keep_escapes=False))
     sp = s.space
     m = Module(id="rewiden", kind="rail", spec={}, parts=[])
     ripped, tried, done, rep = [], 0, 0, {}
@@ -418,6 +449,79 @@ def rewiden_pass(src, dst, widths_f=(1.0,), log_=log, rip=False, rip_margin=1.5)
     return tried, done, rep, len(ripped_foreign)
 
 
+def rewiden_rounds(inp, r0, wd, rounds=3, widths=(1.0,), rip=False, seed=1):
+    """Up to `rounds` rewiden passes on routed board r0 (project files beside it), each kept only when KiCad's DRC
+    is no worse than the board before it. Returns (best board, per-round log)."""
+    best = r0
+    base = kicad_drc(best, wd / "drc0.json")
+    log(f"routed: DRC {base}")
+    out = []
+    for k in range(1, rounds + 1):
+        cand = wd / f"round{k}.kicad_pcb"
+        tried, done, rep, nrip = rewiden_pass(best, cand, widths_f=widths, rip=rip)
+        if not done:
+            out.append(dict(round=k, tried=tried, done=0))
+            break
+        if nrip:
+            # the ripped signal nets re-joined by the bridge's last mile (grid router, own rip-up, DRC-judged)
+            lm = wd / f"round{k}.lm.kicad_pcb"
+            subprocess.run([sys.executable, "-m", "haslam.route.cli", "lastmile", str(inp), str(cand), str(lm),
+                            "--seed", str(seed), "--time", "60"])
+            if lm.exists():
+                copy_project(inp, lm)
+                cand = lm
+        d = kicad_drc(cand, wd / f"drc{k}.json")
+        keep = not drc_worse(d, base)
+        out.append(dict(round=k, tried=tried, done=done, drc=d, kept=keep, nets=rep, rip=bool(nrip)))
+        log(f"round {k}: {done}/{tried} chains, DRC {d} -> {'kept' if keep else 'dropped'}")
+        if not keep and nrip:
+            # the rip-up round is worse (a ripped net the last mile could not re-join): the round without rip-up
+            cand = wd / f"round{k}.norip.kicad_pcb"
+            tried, done, rep, _ = rewiden_pass(best, cand, widths_f=widths, rip=False)
+            if done:
+                d = kicad_drc(cand, wd / f"drc{k}.norip.json")
+                keep = not drc_worse(d, base)
+                out.append(dict(round=k, tried=tried, done=done, drc=d, kept=keep, nets=rep, rip=False))
+                log(f"round {k} without rip-up: {done}/{tried} chains, DRC {d} -> {'kept' if keep else 'dropped'}")
+            rip = False      # later rounds without rip-up too
+        if not keep:
+            break
+        best, base = cand, d
+    return best, out
+
+
+def zones_post(inp, board, wd):
+    """power_copper's zones_neck post-pass (vector zones, necks at small lands) on `board`, kept when KiCad's DRC
+    is no worse. Returns (board kept, log)."""
+    z = wd / "zones.kicad_pcb"
+    r = subprocess.run([sys.executable, "-m", "haslam.route.power_copper", str(board), str(z), "--mode", "vector",
+                        "--vector-out", "zones"], capture_output=True, text=True)
+    if not z.exists():
+        return board, dict(error=f"rc {r.returncode}: {r.stderr[-300:]}")
+    copy_project(inp, z)
+    d0 = kicad_drc(board, wd / "zones.drc0.json")
+    d1 = kicad_drc(z, wd / "zones.drc1.json")
+    keep = not drc_worse(d1, d0)
+    log(f"zones_neck: DRC {d0} -> {d1}: {'kept' if keep else 'dropped'}")
+    return (z if keep else board), dict(drc0=d0, drc1=d1, kept=keep)
+
+
+def post(a, inp, routed, out, wd):
+    """The post-passes `a.post` names (rewiden, zones) on routed board `routed`, in that order; out = the result."""
+    steps = [x for x in (getattr(a, "post", "") or "").split(",") if x]
+    wd.mkdir(exist_ok=True)
+    copy_project(inp, routed)
+    best, rep = Path(routed), {}
+    if "rewiden" in steps:
+        best, rep["rewiden"] = rewiden_rounds(inp, best, wd, a.rounds, a.widths, a.rip, a.seed)
+    if "zones" in steps:
+        best, rep["zones"] = zones_post(inp, best, wd)
+    if best.resolve() != Path(out).resolve():
+        shutil.copy2(best, out)
+    copy_project(inp, out)
+    return rep
+
+
 def rewiden(a):
     t0 = time.monotonic()
     inp, out = Path(a.input).resolve(), Path(a.output).resolve()
@@ -427,37 +531,26 @@ def rewiden(a):
     rc = bridge(inp, r0, a.seed, a.time, neckdown=a.neckdown, report=a.report)
     if not r0.exists():
         return rc
-    copy_project(inp, r0)
-    shutil.copy2(r0, out)
-    best = r0
-    base = kicad_drc(best, wd / "drc0.json")
-    log(f"routed: DRC {base}")
-    rounds = []
-    for k in range(1, a.rounds + 1):
-        cand = wd / f"round{k}.kicad_pcb"
-        tried, done, rep, nrip = rewiden_pass(best, cand, widths_f=a.widths, rip=a.rip)
-        if not done:
-            rounds.append(dict(round=k, tried=tried, done=0))
-            break
-        if nrip:
-            # the ripped signal nets re-joined by the bridge's last mile (grid router, own rip-up, DRC-judged)
-            lm = wd / f"round{k}.lm.kicad_pcb"
-            subprocess.run([sys.executable, "-m", "haslam.route.cli", "lastmile", str(inp), str(cand), str(lm),
-                            "--seed", str(a.seed), "--time", "60"])
-            if lm.exists():
-                copy_project(inp, lm)
-                cand = lm
-        d = kicad_drc(cand, wd / f"drc{k}.json")
-        keep = not drc_worse(d, base)
-        rounds.append(dict(round=k, tried=tried, done=done, drc=d, kept=keep, nets=rep))
-        log(f"round {k}: {done}/{tried} chains, DRC {d} -> {'kept' if keep else 'dropped'}")
-        if not keep:
-            break
-        best, base = cand, d
-    shutil.copy2(best, out)
-    copy_project(inp, out)
+    a.post = ",".join(["rewiden"] + [x for x in (a.post or "").split(",") if x and x != "rewiden"])
+    rep = post(a, inp, r0, out, wd)
     if a.report:
-        _merge_report(a.report, dict(rewiden=rounds, seconds=round(time.monotonic() - t0, 1)))
+        _merge_report(a.report, dict(post=rep, seconds=round(time.monotonic() - t0, 1)))
+    return 0
+
+
+def plain(a):
+    """The baseline bridge, then the post-passes `--post` names."""
+    t0 = time.monotonic()
+    inp, out = Path(a.input).resolve(), Path(a.output).resolve()
+    wd = out.parent / "plain"
+    wd.mkdir(exist_ok=True)
+    r0 = wd / "routed0.kicad_pcb"
+    rc = bridge(inp, r0, a.seed, a.time, neckdown=a.neckdown, report=a.report)
+    if not r0.exists():
+        return rc
+    rep = post(a, inp, r0, out, wd)
+    if a.report:
+        _merge_report(a.report, dict(post=rep, seconds=round(time.monotonic() - t0, 1)))
     return 0
 
 
@@ -557,8 +650,9 @@ def corridor(a):
                         break
         W.append_items(str(out), str(out), tracks=tracks)
     copy_project(inp, out)
+    prep = post(a, inp, out, out, out.parent / "post") if a.post else None
     if a.report:
-        _merge_report(a.report, dict(corridor=rep, zones=len(zones), spine=len(spine), vias=len(vias),
+        _merge_report(a.report, dict(post=prep, corridor=rep, zones=len(zones), spine=len(spine), vias=len(vias),
                                      keep=a.keep, seconds=round(time.monotonic() - t0, 1)))
     return 0
 
@@ -584,24 +678,27 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("rails_first")
     w = sub.add_parser("rewiden")
-    w.add_argument("--rounds", type=int, default=3)
-    w.add_argument("--rip", action="store_true", help="rip unlocked signal copper near a chain that finds no route")
-    w.add_argument("--widths", type=lambda v: tuple(float(x) for x in v.split(",")), default=(1.0,),
-                   help="widths to try per chain, as fractions of the class width (default 1.0)")
+    pl = sub.add_parser("plain")
     c = sub.add_parser("corridor")
     c.add_argument("--trim", type=float, default=0.5, help="corridor kept this far from pads the class cannot enter")
     c.add_argument("--keep", choices=("tracks", "zones"), default="tracks")
-    for p in (r, w, c):
+    for p in (r, w, c, pl):
         p.add_argument("input")
         p.add_argument("output")
         p.add_argument("--seed", type=int, default=1)
         p.add_argument("--time", type=float, default=120.0)
         p.add_argument("--neckdown", action="store_true")
         p.add_argument("--report")
+        p.add_argument("--post", default="", help="post-passes on the routed board: rewiden,zones")
+        p.add_argument("--rounds", type=int, default=3, help="rewiden rounds at most")
+        p.add_argument("--rip", action="store_true", help="rewiden: rip unlocked signal copper near a chain "
+                                                          "that finds no route, re-joined by the last mile")
+        p.add_argument("--widths", type=lambda v: tuple(float(x) for x in v.split(",")), default=(1.0,),
+                       help="rewiden: widths to try per chain, as fractions of the class width (default 1.0)")
     r.add_argument("--zone-nets", action="store_true", help="also pre-route nets that have a zone of their own")
     r.add_argument("--no-rescue", action="store_true", help="no unlocked re-route when the locked one leaves opens")
     a = ap.parse_args(argv)
-    return {"rails_first": rails_first, "rewiden": rewiden, "corridor": corridor}[a.cmd](a)
+    return {"rails_first": rails_first, "rewiden": rewiden, "corridor": corridor, "plain": plain}[a.cmd](a)
 
 
 if __name__ == "__main__":

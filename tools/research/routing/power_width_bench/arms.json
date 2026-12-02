@@ -39,5 +39,21 @@
  "corridor_z": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py corridor --keep zones {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
   "note": "corridor, the corridors kept as zones of the net (priority 50)"
+ },
+ "zones_neck": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py plain {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "baseline bridge + power_copper --mode vector --vector-out zones (W10 zones_neck), kept when DRC is no worse: the reference post-pass"
+ },
+ "rails_first+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "rails_first + zones_neck post-pass"
+ },
+ "rails_first+rw": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden",
+  "note": "rails_first + rewiden rounds on what the bridge necked"
+ },
+ "rails_first+rw+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones",
+  "note": "rails_first + rewiden + zones_neck"
  }
 }
