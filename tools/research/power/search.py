@@ -50,6 +50,7 @@ def trial_stage(args):
     (src, cell, knobs, work, ref_drc) = args[:5]
     fixed_poses = args[5] if len(args) > 5 else None
     ref_drc_path = args[6] if len(args) > 6 else None
+    facts = args[7] if len(args) > 7 else None      # --facts: the operating facts the evaluator is given, or None
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
     from haslam.excite.cellquote import quote_cells
@@ -67,7 +68,7 @@ def trial_stage(args):
             poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills)
         else:
             poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
-                                   via_in_pad=knobs.get("_via_in_pad"))
+                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts)
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -109,11 +110,14 @@ def trial_stage(args):
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
-            rows = quote_cells(str(dst), drc=rec["drc_path"], log=lambda *a: None, only=[cell["id"]])
+            rows = quote_cells(str(dst), intent=facts, drc=rec["drc_path"], log=lambda *a: None, only=[cell["id"]])
             r = next((x for x in rows if T._is_cell(x.get("source"), cell["id"])), None) or {}
             rec["quote"] = {k: r.get(k) for k in ("state", "L_nH", "R_mohm")}
             ex = cell.get("excite") or {}
             I, f = ex.get("I") or 1.0, ex.get("f_sw_Hz") or 1e6
+            if facts:                            # the quote prices the operating point the evaluator is given
+                op = C._operating_point(bp, cell, facts)
+                I, f = op["I"], op["f"]
             if r.get("state") == "ok" and r.get("L_nH") is not None:
                 rec["quote_W"] = 0.5 * r["L_nH"] * 1e-9 * I * I * f + I * I * 0.25 * (r.get("R_mohm") or 0) * 1e-3
     except Exception as e:  # noqa: BLE001
@@ -237,18 +241,77 @@ def physical_ranges(b, cell):
     return out
 
 
+def _sexpr_end(text, i):
+    """Index just past the s-expression that opens at text[i] ('('), quoted strings skipped."""
+    depth, q, n = 0, False, len(text)
+    while i < n:
+        c = text[i]
+        if q:
+            if c == "\\":
+                i += 1
+            elif c == '"':
+                q = False
+        elif c == '"':
+            q = True
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise ValueError("unbalanced s-expression")
+
+
+def set_values(path, values):
+    """Rewrite the value of the footprints whose reference is in `values` ({ref: value}) in a .kicad_pcb (KiCad 8+
+    properties or KiCad 6/7 fp_text). Every named reference must be found exactly once. The new value is written
+    quoted."""
+    import re
+    text = Path(path).read_text()
+    found, out, pos = {}, [], 0
+    for m in re.finditer(r"\(footprint\s", text):
+        if m.start() < pos:
+            continue
+        end = _sexpr_end(text, m.start())
+        blk = text[m.start():end]
+        # KiCad 8+: (property "Reference" "L1"); KiCad 6/7: (fp_text reference "L1") / (fp_text value 4.7u)
+        r = re.search(r'\((?:property\s+"Reference"|fp_text\s+reference)\s+"?((?:[^"\\\s()]|\\.)*)"?', blk)
+        if r and r.group(1) in values:
+            v = (re.search(r'(\(property\s+"Value"\s+")((?:[^"\\]|\\.)*)(")', blk)
+                 or re.search(r'(\(fp_text\s+value\s+")((?:[^"\\]|\\.)*)(")', blk)
+                 or re.search(r'(\(fp_text\s+value\s+)([^"\s()]+)()', blk))
+            if v is None:
+                raise ValueError(f"{r.group(1)}: no Value property")
+            found[r.group(1)] = found.get(r.group(1), 0) + 1
+            new = values[r.group(1)].replace('"', '\\"')
+            blk = blk[:v.start(2)] + (new if v.group(3) else f'"{new}"') + blk[v.end(2):]
+        out.append(text[pos:m.start()])
+        out.append(blk)
+        pos = end
+    out.append(text[pos:])
+    bad = {k: found.get(k, 0) for k in values if found.get(k, 0) != 1}
+    if bad:
+        raise ValueError(f"--set-value: references not found exactly once: {bad}")
+    Path(path).write_text("".join(out))
+
+
 def trial_judge(args):
     """Phase 2: the full evaluator on a staged candidate."""
-    (rec, cell, ref_u, tol) = args
+    (rec, cell, ref_u, tol) = args[:4]
+    facts = args[4] if len(args) > 4 else None
     from haslam.excite.evaluate import evaluate
     from haslam.stage import terms as T
     t0 = time.time()
     try:
-        ev = evaluate(rec["board"], drc=rec["drc_path"], log=lambda *a: None)
+        ev = evaluate(rec["board"], drc=rec["drc_path"], log=lambda *a: None,
+                      **({"intent": facts} if facts else {}))   # without --facts: the board's own (sidecar) facts
         v = T.full_view(ev, cell["id"])
         rec["cost_W"] = T.cost_W(v)
         rec["limit_u"] = T.limit_u(v)
         rec["cell_row"] = v["cell_row"]
+        rec["terms"] = {t: sum(n["typ"] or 0.0 for n in ns) for t, ns in v["cost_terms"].items()}   # W per cost term
+        rec["terms"]["loss.copper"] = sum(n["typ"] or 0.0 for n in v["board"].get("loss.copper") or [])
         rec["emission_u"] = max([rec["limit_u"].get(k, 0.0) for k in EMISSION] + [0.0])
         rec["other_excess"] = _limits_ok(rec["limit_u"], ref_u, OTHER, tol)
         rec["fidelity"] = "full"
@@ -292,6 +355,13 @@ def main(argv=None):
                          "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
     ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
                     help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
+    ap.add_argument("--facts", default="",
+                    help="operating facts JSON (haslam.intent facts: cells.<id>.I_out_A, V_in_V, V_out_V, V_V, f_sw_Hz, "
+                         "nets...) given to the evaluator, the cell quote and the pose targets alike (default: none, "
+                         "the evaluator reads the board's own facts as before)")
+    ap.add_argument("--set-value", action="append", default=[], metavar="REF=VALUE",
+                    help="a part's value on the searched copy of the board (e.g. the inductor a ripple requirement "
+                         "sizes, L1=2.2uH); the evaluator and the pose targets read part values from the board")
     a = ap.parse_args(argv)
     import optuna
     from haslam.board import pcbnew_io
@@ -305,6 +375,12 @@ def main(argv=None):
     tmp = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp())
     src = tmp / "board.kicad_pcb"
     pcbnew_io.resave(str(CORPUS / "boards" / a.board / "board.kicad_pcb"), str(src))
+    facts = None
+    if a.facts:
+        from haslam.intent.facts import facts_of
+        facts = facts_of(json.loads(Path(a.facts).read_text()))
+    if a.set_value:
+        set_values(src, dict(kv.split("=", 1) for kv in a.set_value))
     set_project(a.board)                      # forked workers inherit it: every written board gets the project rules
     with_project(src)
     ref_drc = drc_counts(src, tmp / "ref.drc.json")
@@ -351,13 +427,13 @@ def main(argv=None):
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if cp.get(kk) is not None})
                     jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode), str(tmp / f"lib{i}"), ref_drc, poses,
-                                 str(tmp / "ref.drc.json")))
+                                 str(tmp / "ref.drc.json"), facts))
                 staged = list(pool.map(trial_stage, jobs))
                 # the target decides: every template quoted on this board, the best `--library` judged
                 quoted = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
                                 key=lambda i: staged[i]["quote_W"])
                 pick = quoted[:a.library]
-                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol) for i in pick]))
+                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol, facts) for i in pick]))
                 for i, r in zip(pick, judged):
                     staged[i] = r
                 for i, ((tid, poses, cp, m), rr) in enumerate(zip(seeds, staged)):
@@ -391,13 +467,13 @@ def main(argv=None):
                         k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
                     trials.append(t)
                     jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode), str(tmp / f"w{done + i}"), ref_drc,
-                                 layouts.get(k.get("layout")), str(tmp / "ref.drc.json")))
+                                 layouts.get(k.get("layout")), str(tmp / "ref.drc.json"), facts))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
                                key=lambda i: staged[i]["quote_W"])
                 pick = order[:a.batch]
-                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol) for i in pick]))
+                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol, facts) for i in pick]))
                 for i, r in zip(pick, judged):
                     staged[i] = r
                     if r.get("cost_W"):
@@ -438,6 +514,8 @@ def main(argv=None):
                        target_context=_ctx(b, cell), options=dict(library_seed=a.library_seed,
                                                                   physical_ranges=a.physical_ranges,
                                                                   library_pool=a.library_pool),
+                       facts=facts, set_values=a.set_value,
+                       operating_point=C._operating_point(b, cell, facts) if facts else None,
                        library_reference=None if lib_ref is None else dict(
                            template=lib_ref.get("library_template"), cost_W=lib_ref["cost_W"],
                            emission_u=lib_ref["emission_u"], board=lib_ref.get("board")),

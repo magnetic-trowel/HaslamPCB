@@ -115,14 +115,17 @@ def _legalize(sc, fp, x, y, r, placed, step=0.1, max_shift=6.0, score=None):
     return None if best is None else best[1:]
 
 
-def _operating_point(board, cell):
+def _operating_point(board, cell, facts=None):
     """I (A), f_sw (Hz), V (switch-node swing, V), D for the cell: the stage ledger's typical values (haslam.stage.ledger:
-    intent, datasheet, schematic) where it has them, else the cell's own excite estimate."""
+    intent, datasheet, schematic) where it has them, else the cell's own excite estimate. `facts` (opt-in; default
+    None = unchanged): haslam.intent operating facts the ledger reads as its "intent" source, the same facts the
+    caller hands the evaluator (haslam.excite.evaluate(intent=...))."""
     ex = cell.get("excite") or {}
     I, f, V, vo = ex.get("I"), ex.get("f_sw_Hz"), ex.get("V"), None
+    src = {"intent": facts} if facts else None
     try:
         from haslam.stage.ledger import stage_facts
-        fa = stage_facts(board, cell)
+        fa = stage_facts(board, cell, src)
 
         def typ(k):
             v = fa.get(k)
@@ -138,7 +141,7 @@ def _operating_point(board, cell):
     t_i = float(t_i) * 1e-9 if t_i else None
     try:
         from haslam.stage.ledger import stage_facts as _sf
-        _ti = (_sf(board, cell).get("t_i_s") or {}).get("value")
+        _ti = (_sf(board, cell, src).get("t_i_s") or {}).get("value")
         t_i = float(_ti) if _ti else t_i
     except Exception:  # noqa: BLE001
         pass
@@ -176,7 +179,7 @@ def _pads_on(fp, net):
     return [p for p in fp.pads if p.net == net]
 
 
-def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None):
+def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None, facts=None):
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
     members = _order(cell, movable(board, cell, info))
@@ -204,7 +207,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     outc = set(cell.get("output_caps") or [])
     placed, out = [], {}
     placed_pads = {}            # net -> [(x, y)] of members already placed
-    op = _operating_point(board, cell)
+    op = _operating_point(board, cell, facts)
     from haslam.stage.copper import _via_spec
     cu_clear = _via_spec(board, gnd)[2]                       # the board's copper clearance rule
     notes["operating_point"] = op
