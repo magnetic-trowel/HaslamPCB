@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -102,7 +102,8 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
    from the segment's **branch current** (resistive solve of the routed copper, `power_copper.branch_currents`, under the
    evaluator's DC plan plus a design's `width_injections.json`), scaled so the largest branch carries the net's `i_max`, with a
    10 % floor for stubs; segments within 1 mm of a same-net pad are exempt; segments >= 90 % under a same-net fill count as
-   poured. `--basis net` judges every segment by `i_max`.
+   poured. `--basis net` judges every segment by `i_max`. Since 2026-12 this is the `--verdict ipc` information; the gate
+   judges drop, hottest rise and current density -> [W11](#w11-physics-verdict-for-the-width-gate).
 2. The evaluator modelled width correctly but its DC plan injected 50 mA + 30 mA (no load facts), so 0.127 mm on a 3.5 A net
    read 0 K; with `parts.J301.I_A` the track reads 120 K, and a `heat.track` term prices it. Its DC plan covers neither a charger
    into an external battery nor converter inputs, so obd-solar supplies injections by hand.
@@ -188,6 +189,59 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    are complementary.
 2. obd-solar handoff (too narrow mm, VBAT / VBUS / BB_SW2): control 64 / 19 / 26; zones_neck 41 / 10 / 26; widen to class
    56 / 13 / 17; zones_pads 41 / 9 / 26 with 14 tombstone warnings. CHG_OUT (40 mm) is reached by none.
+
+## W11. Physics verdict for the width gate
+
+Branch `width/physics-verdict` (from integrate/2611), 2026-12-02. `width_check.py --verdict physics` (default; `--verdict ipc` keeps W6's mm-of-narrow verdict, both in the JSON) fails a
+net on what its copper does at `i_max`, in the same resistive solve (currents scaled so the sources inject `i_max`):
+
+| Check | Model | Limit (source) |
+|---|---|---|
+| drop | source pad to worst load pad, `ΔV = R_s·ΔV_solve`, `R_s = ρ/t` (pads, vias, fills ideal) | ½ × intent `drop.rail` term max, else ½ × drop_share (intent, else 2 %: `excite.dc.DROP_SHARE`) × rail V (intent `V_V`, else netlist `v`); ground: smallest rail; switch nodes not judged [I] |
+| heat | 1-D fin per track piece: `kA·T'' − G'·T + I²ρ/A = 0`, exact node equations; `G'` fitted so an infinite track at the IPC-2221 ampacity rises exactly the limit; pads lumped film sinks, fills sheet sinks `2πkt/ln(1.123λ/r0)`, vias half barrels; length inside pads or under wider same-net copper is not neck | `--rise`, else min(board.trace_rise_c, intent dT_max_K) |
+| current_density | bare piece > 0.1 mm | 280 A/mm²: adiabatic melt in 1 s from 50 °C (Onderdonk with TCR) [C] |
+
+1. Decay length `λ = √(kA/G')` at 10 °C, 35 µm: 4.0 mm (0.127 mm), 5.4 mm (0.4 mm), 8.4 mm (2.0 mm) [C]. A 0.4 mm neck at
+   3 A (IPC-2221 infinite-track rise 59 °C) between 2 mm tracks, bare length 0.5 / 2 / 5 / 10 / 50 mm: 5.9 / 9.2 / 16.9 /
+   29.8 / 58.6 °C [C]. A 0.4 mm entry 0.5 mm bare into a 0.4 × 1.0 mm pin from a 2 mm track: 6.4 °C, 214 A/mm²: passes;
+   the IPC verdict fails it beyond the 1 mm pad reach [C].
+2. Long tracks: both verdicts agree by construction (50 mm of 0.2 mm at 1.2 A: 25.9 °C vs IPC 26.0 °C) [C].
+3. power_width_bench (routed boards of branch `width/placement-room`, 3 seeds; rail voltages assumed: buck 12 V in /
+   3.3 V out, LDO 5 / 3.3 V, obd_u301 VBAT 12.6, VBUS 12 V), net-seeds failing:
+
+| arm | board | net-seeds | ipc | physics | both | ipc only | physics only |
+|---|---|---|---|---|---|---|---|
+| baseline | buck_tssop | 12 | 9 | 3 | 3 | 6 | 0 |
+| baseline | dense_cross | 12 | 12 | 7 | 7 | 5 | 0 |
+| baseline | ldo_sot23 | 9 | 8 | 6 | 5 | 3 | 1 |
+| baseline | obd_u301 | 15 | 13 | 12 | 10 | 3 | 2 |
+| neckdown | buck_tssop | 12 | 6 | 0 | 0 | 6 | 0 |
+| neckdown | dense_cross | 12 | 9 | 4 | 4 | 5 | 0 |
+| neckdown | ldo_sot23 | 9 | 2 | 2 | 2 | 0 | 0 |
+| neckdown | obd_u301 | 15 | 13 | 12 | 10 | 3 | 2 |
+| rails_whole+rwr+z | buck / dense / ldo | 33 | 0 | 1 | 0 | 0 | 1 |
+| rails_whole+rwr+z | obd_u301 | 15 | 12 | 14 | 11 | 1 | 3 |
+| all+ndce | dense_cross | 12 | 4 | 2 | 2 | 2 | 0 |
+| all+ndce | obd_u301 | 15 | 11 | 9 | 8 | 3 | 1 |
+
+   - ipc only (37): pin entries 0.39-0.55 mm with ≤ 1 mm bare (hottest ≤ 5.2 °C); 0.127 mm stubs at the 10 % floor
+     (0.3-0.4 A, ≤ 2.7 °C); ldo_sot23 VIN 0.127 mm, 3.5-7 mm at 1 A (7.2-7.6 °C, 225 A/mm², 20-26 mV of 50); buck VIN
+     0.3 mm, 2.3 mm at 2.5 A (8.9 °C, 238 A/mm²) [C].
+   - physics only (10): obd_u301 VBUS 0.127 mm at 2 A within 1 mm of the pads (1.5-2.1 mm, 10-18 °C, 450 A/mm²; W6's pad
+     reach exempted it), ldo_sot23 GND drop 52 mV of 33, dense_cross GND 0.127 mm at 2.5 A (565 A/mm²) [C].
+   - The baseline long necks on obd_u301 still fail: BB_SW2 20 mm of 0.127 mm at 3 A, 285 °C; VBAT 17 mm, 318 °C,
+     drop 223 mV of 126 [C].
+4. obd-solar handoff (`width_injections.json`; intent beside the board): zones-into-pads fails 6 nets either way, not the
+   same 6. BB_SW1, BB_SW2, OBD_RAW, VBAT, VBUS fail both (0.127 mm stretches of 7.8-155 mm, 78-390 °C, 450-787 A/mm²;
+   VBAT drop 966 mV of 126, VBUS 129 of 75). CHG_OUT passes physics (6.4 °C, 37 mV of 135; on routed-s1 it fails,
+   57.9 mm at 21.7 °C, 140 mV). GND fails physics only: the DC plan's ground flow is 80 mA of small loads, scaled to
+   `i_max` 4 A it puts 1.9-2.7 A through 0.127 mm tracks at U401/U402; with a stated return path in the injections
+   (J301 → U301 → J101.2) GND passes on all five boards (≤ 4.4 °C) [C]. smoke B's VBUS (0.4 mm IPC-narrow) passes
+   physics: 5.3 °C, 56 mV of 75 [C]. The re-run's s2 board (RERUN.md) is not on this host.
+5. Give every high-current net a source and load in `width_injections.json`, grounds included: the scaling trusts the
+   plan's flow shape, and a plan of small loads overstates the tracks [I].
+6. The 280 A/mm² bound is a fusing bound, not a thermal one; buck_tssop baseline s1 fails on it alone (0.3 mm SW at
+   3 A, 286 A/mm², 9.4 °C) [C].
 
 ## Open questions (for a corpus run)
 
