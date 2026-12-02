@@ -281,3 +281,56 @@ def test_keepout_ring_cannot_open_the_nets_own_pad(tmp_path):
     zg = [z.outline for z in _zones(tmp_path / "s.kicad_pcb") if z.net == "GND"]
     through = sum(z.intersection(ring).area for z in zg)
     assert 0 < through < 0.5 * ring.area                   # a track's worth of the ring, not a pour over it
+
+
+# ----------------------------------------------------------------------------- thermal halos, via pitch
+def test_thermal_halo_covered_where_a_staying_zone_has_relief(tmp_path):
+    # a board GND pour on F.Cu with thermal reliefs over the whole stage: a stage GND pour that reaches a GND pad's
+    # halo (pad grown by half the thermal gap) covers all of it, so KiCad's starved-thermal count finds no spoke
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    ring = [(100.0, 100.0), (150.0, 100.0), (150.0, 125.0), (100.0, 125.0)]
+    append_items(p, q, zones=[("GND", "F.Cu", [ring], "board-gnd", 0, 0.2, dict(connect="thermal", thermal_gap=0.5))])
+    q.replace(p)
+    b = load(p)
+    cell = _cell(b)
+    info = C.stage_info(b, cell)
+    halos = C.thermal_halos(b, info)
+    assert halos and all(n == "GND" for n, _pp, _h in halos)
+    pp0, h0 = halos[0][1], halos[0][2]
+    assert h0.area > pp0.area and pp0.buffer(0.25 + C.ARC_LOW_DEF + 1e-6).contains(h0)
+    out = tmp_path / "s.kicad_pcb"
+    r = C.synthesize(p, out, cell, board=b, fills={})
+    assert r["thermal_halos"] >= 1
+    from shapely.ops import unary_union
+    ours = unary_union([z.outline for z in _zones(out) if z.net == "GND"])
+    others = unary_union([z.outline for z in _zones(out) if z.net != "GND"])
+    for _n, _pp, h in halos:
+        if ours.intersects(h):                          # touched: all of it but the other nets' clearance band
+            assert h.difference(ours).difference(others.buffer(0.25)).area < 1e-3
+
+
+def test_thermal_halos_follow_pad_overrides(tmp_path):
+    # a solid-connected pad (zone_connect 2 on the footprint) has no halo
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    ring = [(100.0, 100.0), (150.0, 100.0), (150.0, 125.0), (100.0, 125.0)]
+    append_items(p, q, zones=[("GND", "F.Cu", [ring], "board-gnd", 0, 0.2, dict(connect="thermal", thermal_gap=0.5))])
+    q.replace(p)
+    n0 = len(C.thermal_halos(load(p), C.stage_info(load(p), _cell(load(p)))))
+    text = p.read_text()
+    i = text.index('(property "Reference" "U1"')
+    j = text.rindex("(footprint", 0, i)
+    p.write_text(text[:j] + text[j:i].replace("(layer", "(zone_connect 2)\n\t\t(layer", 1) + text[i:])
+    C._THERMAL.clear()
+    b = load(p)
+    n1 = len(C.thermal_halos(b, C.stage_info(b, _cell(b))))
+    assert n1 < n0
+
+
+def test_via_pitch_from_board_hole_rules(tmp_path):
+    b = load(_board(tmp_path))
+    b.rules.hole_to_hole, b.rules.hole_clearance = 0.6, 0.0
+    assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.9)     # drill + hole-to-hole
+    b.rules.hole_to_hole = 0.25
+    assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.8)     # pad + clearance
