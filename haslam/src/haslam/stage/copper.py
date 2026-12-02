@@ -518,6 +518,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     (notes["through_keepout"]; an order that needs fewer is preferred), after a via to the net's plane, and not at
     all when it holds one of `plane_joins` ({net: [geometry]}: what joins it without stage copper: the net's through
     vias and through-hole pads when it has a plane, a staying zone of the net on the layer). New vias keep `via_pitch` apart."""
+    from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes)
     x0, y0, x1, y1 = R.bounds
@@ -713,6 +714,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     # a via beside the piece: the nearest pixel where a via disk fits in free space touching it
                     room = fill_ok & ~_dilate(~fill_ok, via_r / h)
                     near = _dilate(comp, (via_r + 0.3) / h) & room
+                    # other nets' jumper tracks laid in this pass (on the other layer; a via's pad is on every layer)
+                    jt = [LineString([a, b_]).buffer(j["width"] / 2) for j in notes.get("jumpers") or []
+                          if j["net"] != n for a, b_ in j["segs"]]
+                    jtracks = unary_union(jt) if jt else None
                     ys, xs = np.nonzero(near)
                     q = None
                     if len(xs):
@@ -721,7 +726,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                             vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
                             if (via_check is None or via_check.get(n) is None or via_check[n].ok(vx, vy)) and \
                                     all(math.dist((vx, vy), (fx, fy)) >= max(2 * via_r, via_pitch)
-                                        for _n, fx, fy in notes["forced_vias"]):
+                                        for _n, fx, fy in notes["forced_vias"]) and \
+                                    (jtracks is None or jtracks.distance(Point(vx, vy)) >= via_r):
                                 q = int(qq)
                                 break
                     if q is not None:
