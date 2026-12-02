@@ -138,6 +138,22 @@ class HaslamIntent:
                                 f"rating already reaches haslam from the facts. Restate it as the ring limit V_abs - "
                                 f"V_bus,max less a margin, or drop it", [ref]))
         out += self.supply_priors(parts)
+        out += self.thermal_priors(parts)
+        return out
+
+    def thermal_priors(self, parts):
+        """`haslam_intent.thermal_prior` (warning): a converter controller (a d.haslam.cell) with no stated
+        theta_jb_C_W, so haslam.excite takes a class prior by pin count (20 K/W, 10-40, for > 8 pins) for its
+        junction-to-board path: obd-solar's LTC3115-1 read 251-261 C against a datasheet theta_JC of 10 C/W to its
+        soldered exposed pad, and the hard Tj tier failed on every board (FRICTION #89). State it from the
+        datasheet's package table (d.converter(..., theta_jb_C_W=...) or d.haslam.part(ref, theta_jb_C_W=...))."""
+        out = []
+        for ref in sorted({cid.split(":")[-1] for cid in self.cells}):
+            if parts.get(ref, {}).get("theta_jb_C_W") is None:
+                out.append(("haslam_intent.thermal_prior",
+                            f"{ref}: a converter controller with no theta_jb_C_W; its junction temperature uses a "
+                            f"class prior (20 K/W for > 8 pins). State the datasheet's theta_JB (or theta_JC to a "
+                            f"soldered exposed pad): d.converter(..., theta_jb_C_W=...)", [ref]))
         return out
 
     def supply_priors(self, parts):

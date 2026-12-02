@@ -55,3 +55,15 @@ def test_refuses_bad_input():
         d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(24, 12), v_out=5, i_out=1, why="x")
     with pytest.raises(DesignError):                                   # no overshoot room
         d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, abs_max_V=24, why="x")
+
+
+def test_theta_jb_reaches_facts_and_missing_one_warns():
+    """theta_jb_C_W on d.converter becomes a part fact; a converter without it warns (FRICTION #89)."""
+    d, u, c = design()
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x",
+                theta_jb_C_W=(10, 10, 15))
+    assert d.haslam.parts["U1"]["theta_jb_C_W"] == (10, 10, 15)
+    assert not [w for w in d.haslam.thermal_priors(d.haslam.parts)]
+    d2, u2, c2 = design()
+    d2.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x")
+    assert [w[0] for w in d2.haslam.thermal_priors(d2.haslam.parts)] == ["haslam_intent.thermal_prior"]

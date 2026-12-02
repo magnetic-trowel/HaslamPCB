@@ -22,7 +22,9 @@ What it writes (each also available by hand, for what this does not cover):
 3. hot loops (d.place.hot_loop, which haslamsynth writes as requested tight near relations) and near relations;
 4. terms: feedback pickup (limit, `fb_pickup_pct` of v_ref, default 1 %), switch-node overshoot (hard, abs_max_V minus
    the highest switched voltage minus 0.5 V margin), junction temperature (hard, tj_max_C). Each term is written only
-   when its inputs are given.
+   when its inputs are given;
+5. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
+   exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior).
 Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
 """
 from __future__ import annotations
@@ -76,7 +78,7 @@ class Converter:
 
 def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source="", eta=None, f_sw_Hz=None, i_L=None,
               hot_loops=(), near=(), fb=None, v_ref=None, fb_pickup_pct=1.0, abs_max_V=None, tj_max_C=None,
-              fb_rate="2 mW_eq/mV"):
+              fb_rate="2 mW_eq/mV", theta_jb_C_W=None):
     if topology not in TOPOLOGIES:
         raise DesignError(f"converter {ref}: topology {topology!r}; use one of {sorted(TOPOLOGIES)}")
     if not why:
@@ -111,6 +113,9 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         cv.terms.append(f"T-OS-{ref}")
         k.term(f"T-OS-{ref}", "hard", "overshoot.peak", where={"part": ref}, max=f"{head:g} V", source=source or why,
                why=f"abs max {abs_max_V:g} V - switched {cv.v_switched_max:g} V - 0.5 V margin")
+    if theta_jb_C_W is not None:
+        # junction to board, K/W: the datasheet's theta_JB, or theta_JC to an exposed pad soldered to the board
+        k.part(ref, theta_jb_C_W=theta_jb_C_W, why=f"{ref} junction to board: {source or why}")
     if tj_max_C:
         cv.terms.append(f"T-TJ-{ref}")
         k.term(f"T-TJ-{ref}", "hard", "temp.junction", where={"part": ref}, max=f"{tj_max_C:g} C",

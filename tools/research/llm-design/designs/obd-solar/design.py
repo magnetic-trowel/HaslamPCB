@@ -326,6 +326,9 @@ def waivers(d):
     w("protect.threat", r"VBUS declares threat 'overcurrent'", "U301's inductor current limit (2.4-3.7 A, fast limit "
       "at 160 %, foldback below 1.85 V out, LTC3115-1 DS p.3/p.13) limits VBUS; F101 backs it up on the input")
     w("protect.entry_fuse", r"VBUS", "VBUS is an output; U301 current-limits it (as the overcurrent waiver)")
+    w("haslam_intent.thermal_prior", r"U201", "The CN3767 datasheet gives no thermal resistance; it is a PWM "
+      "controller driving the external PMOS Q202, which carries the switch loss (the evaluator heats the external "
+      "FET, not the controller), so U201's own dissipation is small")
 
 
 def calcs(d):
@@ -367,12 +370,15 @@ def operating(d):
     d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS", v_in=(11.5, 12.6, 24.0), v_out=(5.0, 12.0, 12.1),
                 i_out=(0.05, 1.0, 2.0), eta=(0.85, 0.94), f_sw_Hz=1e6, fb="USB/BB_FB", v_ref=1.0, abs_max_V=45,
                 tj_max_C=125,
+                # FE package: theta_JC 10 C/W to the exposed pad (pin 21, PGND, soldered); up to 15 for pad voiding
+                theta_jb_C_W=(10.0, 10.0, 15.0),
                 hot_loops=[[u3["PVIN"], f("C306")["1"], f("C306")["2"], u3["PGND1"]],
                            [u3["PVOUT"], f("C311")["1"], f("C311")["2"], u3["PGND4"]]],
                 near=[(f("L301"), "tight", "SW1/SW2 short (DS Fig. 17: inductor over the SW pins)"),
                       (f("C304"), "tight"), (f("C305"), "tight")],
                 why="LTC3115-1 4-switch buck-boost: 12 V 1 A PD load (thermal limit) from a 12.6 V battery; 2 A at 5/9 V",
-                source="LTC3115-1 DS p.2 (VIN/PVIN/PVOUT 45 V, 125 C), p.3 (FB 1.0 V), p.35 (efficiency)")
+                source="LTC3115-1 DS p.2 (VIN/PVIN/PVOUT 45 V, 125 C; FE package theta_JA 38, theta_JC 10 C/W), p.3 (FB 1.0 V), "
+                       "p.35 (efficiency)")
     d.converter("U201", "buck", vin="PV_IN", vout="CHG_OUT", v_in=(13.0, 16.5, 24.0), v_out=(11.5, 13.5, 14.8),
                 i_out=(0.01, 0.6, 0.75), eta=(0.85, 0.92), f_sw_Hz=300e3, fb="CHG/MPPT", v_ref=1.205, fb_rate="1 mW_eq/mV",
                 abs_max_V=33,
