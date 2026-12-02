@@ -852,8 +852,9 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     narrow tracks (the net's class width) with the raster router, clear of every other net's copper and of the stage
     nets' pads and kept copper (the stage pours come afterwards and avoid these tracks). Nets in `skip` are left as
     they are; a net whose pieces cannot all be joined is left as it is too (the legality check reports it).
-    `stale` track uuids count as crowding (KiCad named them); with info["layer"] another copper layer, info["nets"]
-    empty and fills {}, the same re-routes that layer's stale tracks (a moved through-hole part on them).
+    `stale` track uuids count as crowding (KiCad named them). dangling=False (another copper layer, info["nets"]
+    empty, fills {}): only the stale tracks are removed and the gap they leave is routed (a moved through-hole part
+    on them), so the net's other copper on that layer, and the planes around it, stay as they were.
     Returns dict(removed=[uuid], tracks=[(net, layer, width, a, b)], nets={net: status})."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
@@ -879,8 +880,8 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
         rm, stubs, pieces = [], [], []
         for t in ts:
             g = _track_geom(t)
-            if R.contains(g):
-                rm.append(t.uuid)
+            if R.contains(g) and (dangling or trims[t.uuid] is not None):
+                rm.append(t.uuid)     # (other layer: only the stale tracks go; the rest of the net's copper stays)
             elif trims[t.uuid] is not None:
                 rm.append(t.uuid)
                 for a, b in trims[t.uuid]:
@@ -1136,7 +1137,7 @@ def synthesize(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None
         res = legal.check(dst, cell, reference_drc, repairs=repairs)
         if res["ok"] or rnd == max_repairs:
             break
-        moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst)
+        moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst, fills=fills)
         if not moves:
             break
         repairs += [dict(m, round=rnd + 1) for m in moves]
@@ -1152,20 +1153,26 @@ def _public(rec):
     return {k: v for k, v in rec.items() if not k.startswith("_")}
 
 
-def _islands(board, rec, net, dst):
-    """Pieces of `net`'s zone fill on any layer of the written board `dst` (KiCad refill) near the stage region that
-    hold no via of the net: pieces the stage pours may have cut off from the rest of an existing zone (a via each
-    joins them to the net's plane)."""
+def _islands(board, rec, net, dst, before=None):
+    """Pieces of `net`'s zone fill on any layer of the written board `dst` (KiCad refill) that hold no via and no
+    through-hole pad of the net: pieces cut off from the rest of an existing zone (by the stage pours, or because
+    a moved through-hole part used to join them to the plane); a via each joins them to the net's plane. Pieces
+    that were already there, alike, in `before` (the input board's fills) are not counted: their state is the
+    reference's."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import fills_of
     polys = [g for gs in (fills_of(str(dst)).get(net) or {}).values() for g in gs]
-    vias = [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == net and v.uuid not in rec["_removed"]]
-    vias += [Point(x, y).buffer(0.2) for n, x, y in rec["_vias"] if n == net]
-    near = rec["_R"].buffer(1.0)
-    return [g for g in polys if g.intersects(near) and not any(g.intersects(v) for v in vias)]
+    joins = [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == net and v.uuid not in rec["_removed"]]
+    joins += [Point(x, y).buffer(0.2) for n, x, y in rec["_vias"] if n == net]
+    joins += [Point(p.x, p.y).buffer(p.drill / 2) for fp in board.footprints for p in fp.pads if p.net == net and p.drill]
+    old = [g for gs in ((before or {}).get(net) or {}).values() for g in gs]
+
+    def was_there(g):
+        return any(o.intersects(g) and o.symmetric_difference(g).area < 0.05 * g.area for o in old)
+    return [g for g in polys if not any(g.intersects(v) for v in joins) and not was_there(g)]
 
 
-def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=None):
+def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=None, fills=None):
     """Repair moves for one failed legality check (see synthesize). Updates P and rep_keep; returns the moves."""
     from shapely.geometry import LineString, Point
     L = info["layer"]
@@ -1187,7 +1194,7 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                            extra=[LineString([a, b]).buffer(w / 2) for m, _l, w, a, b in rec["_added"] if m != n],
                            banned=rec["_bans"])
             got = 0
-            for g in _islands(board, rec, n, dst):
+            for g in _islands(board, rec, n, dst, before=fills):
                 inner = g.buffer(-(size / 2 + 0.05))
                 if inner.is_empty:
                     continue
