@@ -516,8 +516,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     pitch)) lets a piece still unreached on the best order join through the other layer (notes["jumpers"]); a via
     beside a piece is joined to it by a track. A piece the net's keepouts seal off is joined by a track through them
     (notes["through_keepout"]; an order that needs fewer is preferred), after a via to the net's plane, and not at
-    all when it holds one of `plane_joins` ({net: [geometry]}: what joins it without stage copper: the net's through
-    vias and through-hole pads when it has a plane, a staying zone of the net on the layer). New vias keep `via_pitch` apart."""
+    all when it holds one of `plane_joins` ({net: [geometry]}: the net's through vias and through-hole pads, which
+    join it to its plane). New vias keep `via_pitch` apart."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes)
@@ -737,8 +737,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                             tree |= comp | (lk & (fill_ok | comp))
                             continue
                     if n in ko and not (comp & joins.get(n, np.zeros((ny, nx), bool))).any():
-                        # (a piece holding a through via or through-hole pad of a plane net, or lying in a staying
-                        # zone of its net, is joined without stage copper: it is left as it is, as without keepouts)
+                        # (a piece holding a through via or through-hole pad of a plane net is joined through the
+                        # plane already: it is left as it is, as without keepouts)
                         through = _through(n, others, tree, comp)
                         if through is not None:
                             notes["_forced"][n] = notes["_forced"].get(n, np.zeros((ny, nx), bool)) | through
@@ -1212,13 +1212,10 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     from haslam.route.critical_recheck import pad_poly as _pp
     gone = set(removed)
     # what joins a piece of a stage net without stage copper: a through via or through-hole pad of a net with a
-    # plane on another layer, and a staying zone of the net on this layer (it refills around the stage pours)
+    # plane on another layer (a staying zone of the net on this layer does not: the stage pours knock its fill out
+    # around the piece)
     pj = {n: [Point(v.x, v.y).buffer(v.size / 2) for v in b.vias if v.net == n and v.uuid not in gone] +
           [_pp(fp, p, L) for fp in b.footprints for p in fp.pads if p.net == n and p.drill] for n in planes}
-    for z in b.zones:
-        if z.net in info["nets"] and L in (z.layers or []) and z.uuid not in set(rm_z) and z.outline is not None \
-                and not (z.name or "").startswith(STAGE_ZONE_PREFIX):
-            pj.setdefault(z.net, []).append(z.outline)
     jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2, pitch=vp)
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
