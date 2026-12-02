@@ -11,5 +11,13 @@
   "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
   "classes": "min",
   "note": "baseline with every power class at the board minimum (route at what fits): the floor"
+ },
+ "nd_nostart": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "neckdown + autorouter.start_necked false (bridge opt start_necked, from 5895488): each connection tries its class width first and necks alone"
+ },
+ "nd_nostart_floor": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_floor=class --report {workdir}/report.json",
+  "note": "nd_nostart + neck_floor class: the fork's neck width (retries, pins) is the narrowest class width (0.2-0.25 mm), not the board minimum 0.127"
  }
 }

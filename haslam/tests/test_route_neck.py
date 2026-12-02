@@ -19,9 +19,9 @@ def _opts(**kw):
     return o
 
 
-def test_start_necked_is_off_by_default_and_can_be_restored():
-    assert bridge.router_settings(_plan(), _opts())["autorouter.start_necked"] == "false"
-    assert "autorouter.start_necked" not in bridge.router_settings(_plan(), _opts(start_necked=True))
+def test_start_necked_is_the_forks_default_and_can_be_turned_off():
+    assert "autorouter.start_necked" not in bridge.router_settings(_plan(), _opts())
+    assert bridge.router_settings(_plan(), _opts(start_necked=False))["autorouter.start_necked"] == "false"
 
 
 def test_neck_floor_class_raises_the_neck_to_the_narrowest_class_width():
