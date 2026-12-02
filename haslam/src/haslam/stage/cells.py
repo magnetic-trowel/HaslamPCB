@@ -77,42 +77,12 @@ def _fit(fp, targets, rots):
     return best[1:] if best else (fp.x, fp.y, fp.rot)
 
 
-def _legalize(sc, fp, x, y, r, placed, step=0.1, max_shift=6.0, score=None):
-    """The legal pose with the lowest `score(x, y, rot)` near the rigid fit (x, y, r).
-
-    Poses are searched in rings around the fit (all four rotations), the ring spacing `step` and the search radius
-    `max_shift` being a compute bound, not a physics rule. Without `score`, the first legal pose (nearest the fit)
-    is taken; with it, every legal pose found within the radius competes and the lowest score wins. Placement passes
-    the fit's own objective (squared pad-to-target distance), so the pose kept is the legal one closest to what the
-    knobs asked for; which knobs are best is the search's question, answered by the quote and the evaluator."""
-    rots = [r] + [q for q in (0.0, 90.0, 180.0, 270.0) if q != r]
-    best = None
-
-    def consider(xx, yy, q):
-        nonlocal best
-        if not sc.legal(fp, xx, yy, q, placed):
-            return False
-        v = score(xx, yy, q) if score else 0.0
-        if best is None or v < best[0]:
-            best = (v, xx, yy, q)
-        return True
-
-    for q in rots:
-        if consider(x, y, q) and score is None:
-            return x, y, q
-    ring = 1
-    while ring * step <= max_shift:
-        d = ring * step
-        n = max(8, int(2 * math.pi * d / max(step, d * 0.05)))     # angular resolution ~3 degrees far out
-        hit = False
-        for i in range(n):
-            a = 2 * math.pi * i / n
-            for q in rots:
-                hit |= consider(x + d * math.cos(a), y + d * math.sin(a), q)
-        if hit and score is None:
-            break
-        ring += 1 if ring < 20 else max(1, ring // 10)                # coarser far rings (compute bound)
-    return None if best is None else best[1:]
+def _legalize(sc, fp, x, y, r, placed, step=None, max_shift=None):
+    """The legal pose nearest the pose (x, y, r): the pads' squared distance to where they are at that pose, over the
+    four rotations and the whole board (haslam.stage.poses.Scene.place), or None when the board has none.
+    (`step`, `max_shift`: the former ring search's compute bounds, ignored; kept for callers.)"""
+    targets = {p.number: transform.pad_xy(fp, p, x, y, r, fp.side) for p in fp.pads}
+    return sc.place(fp, targets, placed)
 
 
 def _operating_point(board, cell, facts=None):
@@ -179,7 +149,15 @@ def _pads_on(fp, net):
     return [p for p in fp.pads if p.net == net]
 
 
-def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=10.0, via_in_pad=None, facts=None):
+def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
+          aim="ray"):
+    """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
+
+    aim="ray": a member whose fitted pose is illegal goes to the first legal pose along its knob's direction
+    (haslam.stage.poses.Scene.place); "nearest": to the legal pose nearest its targets. Members are placed in loop
+    order; when one finds no legal pose, the stage is placed again with that member first (a member placed earlier
+    took the only room it had), and the order with the fewest unplaced members is kept. (`max_shift`: the former
+    ring search's compute bound, ignored: the search covers the board.)"""
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
     members = _order(cell, movable(board, cell, info))
@@ -205,91 +183,80 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
     inc = set(cell.get("caps") or []) | set(cell.get("input_caps") or [])
     rect = {v for kk, v in (cell.get("switches") or {}).items() if kk in ("low", "rectifier") and v}
     outc = set(cell.get("output_caps") or [])
-    placed, out = [], {}
-    placed_pads = {}            # net -> [(x, y)] of members already placed
     op = _operating_point(board, cell, facts)
     from haslam.stage.copper import _via_spec
     cu_clear = _via_spec(board, gnd)[2]                       # the board's copper clearance rule
     notes["operating_point"] = op
 
-    def put(fp, targets, role):
-        x, y, r = _fit(fp, targets, (0.0, 90.0, 180.0, 270.0))
-        c0 = _court(fp, fp.x, fp.y, fp.rot)
-        size = math.hypot(c0.bounds[2] - c0.bounds[0], c0.bounds[3] - c0.bounds[1]) if c0 is not None else 2.0
-        def sc_fn(xx, yy, q, f=fp):                      # the fit's objective: squared pad-to-target distance
-            return sum(math.dist(transform.pad_xy(f, p, xx, yy, q, f.side), targets[p.number]) ** 2
-                       for p in f.pads if p.number in targets)
-        got = _legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(max_shift, 1.5 * size),
-                        score=sc_fn)
-        notes["roles"][fp.ref] = role
-        if got is None:
-            notes["unplaced"].append(fp.ref)
-            got = (fp.x, fp.y, fp.rot)
-        x, y, r = got
-        out[fp.uuid] = (x, y, r, fp.side)
-        placed.append((fp.uuid, _court(fp, x, y, r)))
-        for p in fp.pads:
-            if p.net:
-                placed_pads.setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
+    # each member's targets from the state of the members placed before it: fn(st) -> (role, targets, ray) or None
+    def f_rect(fp):
+        def fn(st):
+            ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
+            if not (ps and pg and a_sw):
+                return None
+            # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier ->
+            # ground -> input cap. The rectifier / low side sits at the SW exit, its ground pad turned toward the VIN
+            # pin so the input cap can close the loop between the VIN pin and that ground pad
+            dx, dy = _dir(k["rect_dir"])
+            s0 = a_sw[0]
+            ts = _exit(ac, s0.x, s0.y, dx, dy, cu_clear + 0.5 * _pad_w(ps[0])[1])
+            span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
+            if a_vin:
+                vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
+                n = math.hypot(vx, vy) or 1.0
+                tg = (ts[0] + vx / n * span, ts[1] + vy / n * span)
+            else:
+                tg = (ts[0] + dx * span, ts[1] + dy * span)
+            return "rectifier", {ps[0].number: ts, pg[0].number: tg}, (dx, dy)
+        return fn
 
-    # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier -> ground ->
-    # input cap. An external rectifier / low side goes first, at the SW exit, its ground pad turned toward the VIN pin
-    # so the input cap can close the loop between the VIN pin and that ground pad
-    for fp in [m for m in members if m.uuid in rect]:
-        ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
-        if not (ps and pg and a_sw):
-            continue
-        dx, dy = _dir(k["rect_dir"])
-        s0 = a_sw[0]
-        ts = _exit(ac, s0.x, s0.y, dx, dy, cu_clear + 0.5 * _pad_w(ps[0])[1])
-        span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
-        if a_vin:
-            vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
-            n = math.hypot(vx, vy) or 1.0
-            tg = (ts[0] + vx / n * span, ts[1] + vy / n * span)
-        else:
-            tg = (ts[0] + dx * span, ts[1] + dy * span)
-        put(fp, {ps[0].number: ts, pg[0].number: tg}, "rectifier")
-    caps_in = [fp for fp in members if fp.uuid in inc]
-    for i, fp in enumerate(caps_in):
-        pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
-        if not (pv and pg and a_vin and a_gnd):
-            continue
-        # the controller's VIN/PGND pin pairs, closest first (a cap bridges a pair; on a QFN they can sit on different
-        # sides, and only a close pair is reachable by one cap); with cin_split, cap i takes the i-th closest pair
-        pairs = sorted(((math.dist((v.x, v.y), (g.x, g.y)), v, g) for v in a_vin for g in a_gnd), key=lambda t: t[0])
-        j = (i if int(k["cin_split"]) else 0)
-        _d, av, ag = pairs[j % len(pairs)]
-        prev = [u for u in out if u in inc]
-        if prev and not int(k["cin_split"]):
-            # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
-            pu = prev[-1]
-            pf = by[pu]
-            pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == vin]
-            pg_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == gnd]
-            if pv_xy and pg_xy:
-                ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
-                nrm = math.hypot(ax_, ay_) or 1.0
-                ox, oy = -ay_ / nrm, ax_ / nrm               # beside: perpendicular to the cap's own axis
-                step_ = _pad_w(fp.pads[0])[1] + cu_clear
-                put(fp, {pv[0].number: (pv_xy[0][0] + ox * step_, pv_xy[0][1] + oy * step_),
-                         pg[0].number: (pg_xy[0][0] + ox * step_, pg_xy[0][1] + oy * step_)}, "input_cap")
-                continue
-        nx, ny = _outward(anchor, av)
-        g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
-        tv = _exit(ac, av.x, av.y, nx, ny, g)
-        rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
-              for p in by[u].pads if p.net == gnd]
-        if rg:                                   # close the loop on the rectifier's ground pad
-            tg = min(rg, key=lambda q: math.dist(q, tv))
-        else:
-            mx, my = _outward(anchor, ag)
-            tg = _exit(ac, ag.x, ag.y, mx, my, g)
-        put(fp, {pv[0].number: tv, pg[0].number: tg}, "input_cap")
-    ind = by.get(cell.get("inductor"))
-    if ind is not None and ind in members and a_sw:
-        ps, po = _pads_on(ind, sw), [p for p in ind.pads if p.net and p.net != sw]
-        if ps and po:
+    def f_cin(fp):
+        def fn(st):
+            out = st["out"]
+            i = st["n_cin"]
+            st["n_cin"] += 1
+            pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
+            if not (pv and pg and a_vin and a_gnd):
+                return None
+            # the controller's VIN/PGND pin pairs, closest first (a cap bridges a pair; on a QFN they can sit on
+            # different sides, and only a close pair is reachable by one cap); with cin_split, cap i takes the i-th
+            # closest pair
+            pairs = sorted(((math.dist((v.x, v.y), (g.x, g.y)), v, g) for v in a_vin for g in a_gnd),
+                           key=lambda t: t[0])
+            j = (i if int(k["cin_split"]) else 0)
+            _d, av, ag = pairs[j % len(pairs)]
+            prev = [u for u in out if u in inc and u not in st["kept"]]
+            if prev and not int(k["cin_split"]):
+                # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
+                pu = prev[-1]
+                pf = by[pu]
+                pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == vin]
+                pg_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == gnd]
+                if pv_xy and pg_xy:
+                    ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
+                    nrm = math.hypot(ax_, ay_) or 1.0
+                    ox, oy = -ay_ / nrm, ax_ / nrm               # beside: perpendicular to the cap's own axis
+                    step_ = _pad_w(fp.pads[0])[1] + cu_clear
+                    return "input_cap", {pv[0].number: (pv_xy[0][0] + ox * step_, pv_xy[0][1] + oy * step_),
+                                         pg[0].number: (pg_xy[0][0] + ox * step_, pg_xy[0][1] + oy * step_)}, (ox, oy)
+            nx, ny = _outward(anchor, av)
+            g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+            tv = _exit(ac, av.x, av.y, nx, ny, g)
+            rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+                  and u not in st["kept"] for p in by[u].pads if p.net == gnd]
+            if rg:                                   # close the loop on the rectifier's ground pad
+                tg = min(rg, key=lambda q: math.dist(q, tv))
+            else:
+                mx, my = _outward(anchor, ag)
+                tg = _exit(ac, ag.x, ag.y, mx, my, g)
+            return "input_cap", {pv[0].number: tv, pg[0].number: tg}, (nx, ny)
+        return fn
+
+    def f_ind(ind):
+        def fn(st):
+            ps, po = _pads_on(ind, sw), [p for p in ind.pads if p.net and p.net != sw]
+            if not (ps and po and a_sw):
+                return None
             if int(k["ind_flip"]) and len(ind.pads) == 2:
                 ps, po = po, ps                       # the other pad faces SW (start winding on the far pin)
             dx, dy = _dir(k["ind_dir"])
@@ -298,39 +265,90 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=1
             g = float(k["ind_gap"]) + 0.5 * _pad_w(ps[0])[1]
             ts = _exit(ac, s0.x, s0.y, dx, dy, g)
             to = (ts[0] + dx * span, ts[1] + dy * span)
-            put(ind, {ps[0].number: ts, po[0].number: to}, "inductor")
-    for fp in [m for m in members if m.uuid in outc]:
-        po, pg = _pads_on(fp, vout), _pads_on(fp, gnd)
-        if not (po and pg):
-            continue
-        # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a pile);
-        # the knob's direction first, then the next of the other seven whose fitted pose is legal as it stands
-        base = (placed_pads.get(vout) or [(fp.x, fp.y)])[-1]
-        gs = placed_pads.get(gnd)
-        cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs)) if gs else None
-        span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
-        g = float(k["out_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
-        ok = False
-        for dd in range(8):
-            dx, dy = _dir(int(k["out_dir"]) + dd)
-            to = (base[0] + dx * g, base[1] + dy * g)
-            vx, vy = (cg[0] - to[0], cg[1] - to[1]) if cg else (dx, dy)    # ground pad toward the stage's ground
-            n = math.hypot(vx, vy) or 1.0
-            tg = (to[0] + vx / n * span, to[1] + vy / n * span)
-            x, y, r = _fit(fp, {po[0].number: to, pg[0].number: tg}, (0.0, 90.0, 180.0, 270.0))
-            if sc.legal(fp, x, y, r, placed):
-                put(fp, {po[0].number: to, pg[0].number: tg}, "output_cap")
-                ok = True
-                break
-        if not ok:                                       # none legal as fitted: the knob's direction, legalized
-            dx, dy = _dir(int(k["out_dir"]))
-            to = (base[0] + dx * g, base[1] + dy * g)
-            vx, vy = (cg[0] - to[0], cg[1] - to[1]) if cg else (dx, dy)
-            n = math.hypot(vx, vy) or 1.0
-            put(fp, {po[0].number: to, pg[0].number: (to[0] + vx / n * span, to[1] + vy / n * span)}, "output_cap")
-    for fp in members:                                   # any member without a role keeps its input pose
-        if fp.uuid not in out:
-            out[fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
-            placed.append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot)))
-            notes["roles"].setdefault(fp.ref, "kept")
-    return out, notes
+            return "inductor", {ps[0].number: ts, po[0].number: to}, (dx, dy)
+        return fn
+
+    def f_cout(fp):
+        def fn(st):
+            po, pg = _pads_on(fp, vout), _pads_on(fp, gnd)
+            if not (po and pg):
+                return None
+            # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a
+            # pile); the knob's direction first, then the next of the other seven whose fitted pose is legal as it
+            # stands
+            pp = st["placed_pads"]
+            base = (pp.get(vout) or [(fp.x, fp.y)])[-1]
+            gs = pp.get(gnd)
+            cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs)) if gs else None
+            span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
+            g = float(k["out_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+
+            def tgt(dd):
+                dx, dy = _dir(int(k["out_dir"]) + dd)
+                to = (base[0] + dx * g, base[1] + dy * g)
+                vx, vy = (cg[0] - to[0], cg[1] - to[1]) if cg else (dx, dy)    # ground pad toward the stage's ground
+                n = math.hypot(vx, vy) or 1.0
+                return {po[0].number: to, pg[0].number: (to[0] + vx / n * span, to[1] + vy / n * span)}, (dx, dy)
+            for dd in range(8):
+                t, d = tgt(dd)
+                x, y, r = _fit(fp, t, (0.0, 90.0, 180.0, 270.0))
+                if sc.legal(fp, x, y, r, st["placed"]):
+                    return "output_cap", t, d
+            t, d = tgt(0)                                # none legal as fitted: the knob's direction, legalized
+            return "output_cap", t, d
+        return fn
+
+    plan = [(fp, f_rect(fp)) for fp in members if fp.uuid in rect]
+    plan += [(fp, f_cin(fp)) for fp in members if fp.uuid in inc]
+    ind = by.get(cell.get("inductor"))
+    if ind is not None and ind in members and a_sw:
+        plan.append((ind, f_ind(ind)))
+    plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
+
+    def run(order):
+        st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[])
+        for fp, fn in order:
+            spec = fn(st)
+            if spec is None:
+                continue
+            role, targets, ray = spec
+            got = sc.place(fp, targets, st["placed"], ray=ray if aim == "ray" else None)
+            st["roles"][fp.ref] = role
+            if got is None:
+                st["unplaced"].append(fp.ref)
+                st["kept"].add(fp.uuid)
+                got = (fp.x, fp.y, fp.rot)
+            x, y, r = got
+            st["out"][fp.uuid] = (x, y, r, fp.side)
+            st["placed"].append((fp.uuid, _court(fp, x, y, r)))
+            if fp.uuid not in st["kept"]:
+                for p in fp.pads:
+                    if p.net:
+                        st["placed_pads"].setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
+        for fp in members:                                   # any member without a role keeps its input pose
+            if fp.uuid not in st["out"]:
+                st["out"][fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
+                st["placed"].append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot)))
+                st["roles"].setdefault(fp.ref, "kept")
+        return st
+
+    order = list(plan)
+    best = run(order)
+    tries = list(best["unplaced"])
+    first = []
+    while best["unplaced"] and len(first) < len(plan):
+        # the member that found no room goes before the others (behind the ones moved forward already)
+        ref = next((r for r in best["unplaced"] if r not in [f.ref for f, _ in first]), None)
+        if ref is None:
+            break
+        first.append(next(e for e in order if e[0].ref == ref))
+        order2 = first + [e for e in plan if e not in first]
+        st = run(order2)
+        if len(st["unplaced"]) < len(best["unplaced"]):
+            best, order = st, order2
+    notes["roles"] = best["roles"]
+    notes["unplaced"] = best["unplaced"]
+    if [e[0].ref for e in order] != [e[0].ref for e in plan]:
+        notes["order"] = [e[0].ref for e in order]
+    notes["unplaced_first_pass"] = tries
+    return best["out"], notes

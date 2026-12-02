@@ -29,6 +29,10 @@ import math
 from haslam.board import transform
 
 W_LOOP, W_SW, W_OTHER = 3.0, 2.0, 1.0
+# free-space search compute bounds (Scene.place), not physics: the first window's margin around the stage (mm, doubled
+# until the best pose is provably inside or the window is the board), the raster pitch (mm) and the largest raster side
+# (pixels; a bigger window gets a coarser pitch). The raster only proposes: every pose kept passes the exact legal().
+W0, H0, NMAX = 8.0, 0.05, 600
 
 
 def _pad_geom(fp, pad, x, y, rot, layer):
@@ -87,7 +91,7 @@ class Scene:
         self.via_in_pad = via_in_pad
         self.members = {fp.uuid for fp in members}
         self.clearance = clearance
-        courts = []
+        courts, self.court_src = [], []
         side = "F" if self.layer == "F.Cu" else "B"
         from shapely.ops import unary_union as _uu
         for fp in board.footprints:
@@ -100,10 +104,13 @@ class Scene:
                 c = _uu(list(cc)) if cc else None
             if c is not None:
                 courts.append(c)
+                self.court_src.append(("courtyard", fp.ref))
         for k in board.keepouts:
             if (k.footprints or k.pads) and k.outline is not None and (not k.layers or self.layer in k.layers
                                                            or any("*" in x for x in k.layers)):
                 courts.append(k.outline)
+                self.court_src.append(("rule-area", getattr(k, "name", "") or ""))
+        self.court_list = courts
         self.courts = unary_union(courts) if courts else None
         self.courts_p = prep(self.courts) if self.courts is not None else None
         edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
@@ -118,7 +125,7 @@ class Scene:
         cut_region = region_of(board, info, 1.5)
         r = board.rules
         self.hclr = max(clearance, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0)
-        items, item_net = [], []
+        items, item_net, src = [], [], []
         for fp in board.footprints:
             if fp.uuid in self.members:
                 continue
@@ -127,9 +134,11 @@ class Scene:
                 if on:
                     items.append(pad_poly(fp, p, self.layer).buffer(clearance))
                     item_net.append(p.net or "")
+                    src.append(("pad", fp.ref, p.number))
                 if p.drill:
                     items.append(Point(p.x, p.y).buffer(p.drill / 2 + self.hclr))
                     item_net.append(None)          # a hole: no pad may touch it, whatever its net
+                    src.append(("hole", fp.ref, p.number))
         for t in board.tracks:
             if t.layer != self.layer:
                 continue
@@ -138,17 +147,21 @@ class Scene:
                 continue
             items.append(g.buffer(clearance))
             item_net.append(t.net)
+            src.append(("track", t.uuid))
         for v in board.vias:
             if v.net == info["gnd"] and cut_region.contains(Point(v.x, v.y)):
                 continue
             items.append(Point(v.x, v.y).buffer(v.size / 2 + clearance))
             item_net.append(v.net)
+            src.append(("via", v.uuid))
             items.append(Point(v.x, v.y).buffer(v.drill / 2 + self.hclr))
             item_net.append(("via-hole", v.net))      # a via of the pad's own net may sit in the pad (via-in-pad)
+            src.append(("via-hole", v.uuid))
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
                 items.append(g.buffer(clearance))
                 item_net.append(n)
+                src.append(("copper", n))
         # other nets' zones: a moved pad must not land on another net's pour; their KiCad fill when given (an outline
         # overstates a zone that higher-priority zones cut), else their outline
         if fills is not None:
@@ -157,17 +170,20 @@ class Scene:
                     for g in (by_layer or {}).get(self.layer) or []:
                         items.append(g)
                         item_net.append(n)
+                        src.append(("fill", n))
         else:
             for z in board.zones:
                 if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
                     items.append(z.outline)
                     item_net.append(z.net)
+                    src.append(("zone", z.net))
         from haslam.stage.copper import margin_edges
         me = margin_edges(board)                  # Margin-layer lines count as board edges (KiCad edge clearance)
         if me is not None:
             items.append(me)
             item_net.append(None)
-        self.items, self.item_net = items, item_net
+            src.append(("margin-edge",))
+        self.items, self.item_net, self.item_src = items, item_net, src
         self.tree = STRtree(items) if items else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
         self.pad_inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
@@ -181,6 +197,15 @@ class Scene:
                 if p.net in nets:
                     self.targets.setdefault(p.net, []).append(((p.x, p.y), (fp.uuid, p.number) in self.loop_pads))
         self.placed = []          # [(uuid, court polygon)]
+        # free-space search (place()): rasterized obstacles per window, built lazily
+        self._levels = {}
+        hull = [c for c in (_court(fp, fp.x, fp.y, fp.rot) for fp in info["fps"]) if c is not None]
+        self.stage_box = unary_union(hull).bounds if hull else None
+        ob = unary_union(board.outline).bounds if board.outline else None
+        if ob is None and items:
+            ob = unary_union([g.envelope for g in items]).bounds
+        self.board_box = ob
+        self.reach_max = max([self._reach(fp) for fp in members] or [1.0])
 
     def weight(self, fp, pad, is_loop_target):
         if is_loop_target and (fp.uuid, pad.number) in self.loop_pads:
@@ -215,6 +240,382 @@ class Scene:
                 if n is None or n != (p.net or "") or not p.net:
                     return False
         return True
+
+    def blockers(self, fp, x, y, rot, placed):
+        """What makes the pose illegal (legal()'s tests, every one that fails): [(kind, detail...)], [] if legal."""
+        out = []
+        c = _court(fp, x, y, rot)
+        if c is None:
+            return [("no-courtyard",)]
+        if self.inside is not None and not self.inside.contains(c):
+            out.append(("outline",))
+        for g, s in zip(self.court_list, self.court_src):
+            if g.intersects(c) and g.intersection(c).area > 1e-4:
+                out.append(s)
+        for u, pc in placed:
+            if pc.intersects(c) and pc.intersection(c).area > 1e-4:
+                out.append(("member", u))
+        for p in fp.pads:
+            g = _pad_geom(fp, p, x, y, rot, self.layer)
+            if self.pad_inside is not None and not self.pad_inside.contains(g):
+                out.append(("pad-edge", p.number))
+            if self.tree is None:
+                continue
+            for k in self.tree.query(g, predicate="intersects"):
+                n = self.item_net[int(k)]
+                if isinstance(n, tuple):
+                    if not p.net or n[1] != p.net or self.via_in_pad == "forbid":
+                        out.append(self.item_src[int(k)] + (n[1], p.number))
+                    continue
+                if n is None or n != (p.net or "") or not p.net:
+                    out.append(self.item_src[int(k)] + (n, p.number))
+        return out
+
+    # ------------------------------------------------------------------ free-space search
+    def _level(self, k):
+        """Window k: the stage's box grown by W0 * 2^k mm (clipped to the board), rasterized at a pitch h
+        (`H0` mm, coarser when the window would exceed `NMAX` pixels a side: both compute bounds), padded by the
+        largest member extent from its origin so the shapes of the window's poses stay on the grid."""
+        import numpy as np
+        box = self.stage_box or self.board_box
+        bb = self.board_box or box
+        w = W0 * 2 ** k
+        x0, y0 = max(box[0] - w, bb[0]), max(box[1] - w, bb[1])
+        x1, y1 = min(box[2] + w, bb[2]), min(box[3] + w, bb[3])
+        full = x0 <= bb[0] and y0 <= bb[1] and x1 >= bb[2] and y1 >= bb[3]
+        h = max(H0, max(x1 - x0, y1 - y0) / NMAX)
+        key = k
+        reach = self.reach_max
+        lv = self._levels.get(key)
+        if lv is not None:
+            return lv
+        pad = int(math.ceil(reach / h)) + 2
+        gx0, gy0 = x0 - pad * h, y0 - pad * h
+        nx, ny = int(math.ceil((x1 - x0) / h)) + 2 * pad, int(math.ceil((y1 - y0) / h)) + 2 * pad
+        lv = dict(k=k, h=h, x0=gx0, y0=gy0, nx=nx, ny=ny, inner=(x0, y0, x1, y1), full=full, by_key={}, by_net={},
+                  placed={})
+        from shapely.geometry import box as _box
+        win = _box(gx0, gy0, gx0 + nx * h, gy0 + ny * h)
+        r = h * math.sqrt(0.5)
+        # courtyards (other parts, rule areas) and, for the courtyard, everything outside the allowed region
+        court = np.zeros((ny, nx), bool)
+        for g in self.court_list:
+            if g.intersects(win):
+                court |= self._raster(lv, g, r)
+        lv["outside"] = self._raster_outside(lv, self.inside, r) if self.inside is not None else \
+            np.zeros((ny, nx), bool)
+        lv["court"] = court | lv["outside"]
+        if self.tree is not None:
+            for i in self.tree.query(win):
+                key_ = self.item_net[int(i)]
+                m = lv["by_key"].get(key_)
+                if m is None:
+                    m = lv["by_key"][key_] = np.zeros((ny, nx), bool)
+                m |= self._raster(lv, self.items[int(i)], r)
+        self._levels[key] = lv
+        return lv
+
+    def _pixels(self, lv, bounds):
+        h = lv["h"]
+        j0 = max(0, int(math.floor((bounds[0] - lv["x0"]) / h)) - 1)
+        i0 = max(0, int(math.floor((bounds[1] - lv["y0"]) / h)) - 1)
+        j1 = min(lv["nx"], int(math.ceil((bounds[2] - lv["x0"]) / h)) + 1)
+        i1 = min(lv["ny"], int(math.ceil((bounds[3] - lv["y0"]) / h)) + 1)
+        return i0, i1, j0, j1
+
+    def _raster(self, lv, g, r):
+        """Pixels whose centre lies within r (half the pixel diagonal) of g: every pixel g touches."""
+        import numpy as np
+        import shapely
+        m = np.zeros((lv["ny"], lv["nx"]), bool)
+        if g is None or g.is_empty:
+            return m
+        i0, i1, j0, j1 = self._pixels(lv, g.bounds)
+        if i0 >= i1 or j0 >= j1:
+            return m
+        h = lv["h"]
+        X, Y = np.meshgrid(lv["x0"] + (np.arange(j0, j1) + 0.5) * h, lv["y0"] + (np.arange(i0, i1) + 0.5) * h)
+        shapely.prepare(g)
+        m[i0:i1, j0:j1] = shapely.dwithin(g, shapely.points(X.ravel(), Y.ravel()), r).reshape(X.shape)
+        return m
+
+    def _raster_outside(self, lv, region, r):
+        """Pixels touching the complement of `region`."""
+        import numpy as np
+        import shapely
+        h = lv["h"]
+        inner = region.buffer(-r)
+        X, Y = np.meshgrid(lv["x0"] + (np.arange(lv["nx"]) + 0.5) * h, lv["y0"] + (np.arange(lv["ny"]) + 0.5) * h)
+        if inner.is_empty:
+            return np.ones(X.shape, bool)
+        shapely.prepare(inner)
+        return ~shapely.contains_xy(inner, X.ravel(), Y.ravel()).reshape(X.shape)
+
+    def _pad_obstacles(self, lv, net):
+        """Pixels a pad of `net` ('' or None: no net) must not touch: legal()'s rule per item kind."""
+        import numpy as np
+        net = net or ""
+        m = lv["by_net"].get(net)
+        if m is not None:
+            return m
+        m = lv["outside"].copy()
+        for k, km in lv["by_key"].items():
+            if isinstance(k, tuple):            # a via hole: allowed only under a pad of its own net
+                blocks = not net or k[1] != net or self.via_in_pad == "forbid"
+            else:
+                blocks = k is None or k != net or not net
+            if blocks:
+                m |= km
+        lv["by_net"][net] = m
+        return m
+
+    def _placed_mask(self, lv, placed):
+        import numpy as np
+        m = np.zeros((lv["ny"], lv["nx"]), bool)
+        r = lv["h"] * math.sqrt(0.5)
+        for u, pc in placed:
+            key = (u, pc.wkb if pc is not None else None)
+            mm = lv["placed"].get(key)
+            if mm is None:
+                mm = lv["placed"][key] = self._raster(lv, pc, r)
+            m |= mm
+        return m
+
+    @staticmethod
+    def _kernel(g, h):
+        """(kernel, a0, b0): grid offsets (rows a, columns b, from a0/b0) within half a pixel diagonal of g, a shape
+        placed at the origin."""
+        import numpy as np
+        import shapely
+        x0, y0, x1, y1 = g.bounds
+        b0, b1 = int(math.floor(x0 / h)) - 1, int(math.ceil(x1 / h)) + 1
+        a0, a1 = int(math.floor(y0 / h)) - 1, int(math.ceil(y1 / h)) + 1
+        B, A = np.meshgrid(np.arange(b0, b1 + 1) * h, np.arange(a0, a1 + 1) * h)
+        shapely.prepare(g)
+        K = shapely.dwithin(g, shapely.points(B.ravel(), A.ravel()), h * math.sqrt(0.5)).reshape(B.shape)
+        return K, a0, b0
+
+    @staticmethod
+    def _correlate(O, K, a0, b0):
+        """F[i, j] = OR over kernel offsets (a, b) (K[a - a0, b - b0] True) of O[i + a, j + b] (O is False beyond its
+        edge). The kernel is taken row by row as runs of columns; rows sharing a run are one horizontal window-OR and
+        one vertical window-OR (prefix sums), so a rectangle costs two passes over the grid."""
+        import numpy as np
+        ny, nx = O.shape
+        runs = {}
+        for a in range(K.shape[0]):
+            row = K[a]
+            if not row.any():
+                continue
+            d = np.diff(np.concatenate(([0], row.view(np.int8), [0])))
+            for s_, e_ in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):
+                runs.setdefault((int(s_) + b0, int(e_) - 1 + b0), []).append(a + a0)
+        F = np.zeros((ny, nx), bool)
+        P = max([abs(v) for r in runs for v in r] + [abs(a) for rs in runs.values() for a in rs] + [0]) + 1
+        # prefix sums padded on both sides (0 before, the total after), so every window is two slices
+        cs = np.zeros((ny, nx + 1 + 2 * P), np.int32)
+        np.cumsum(O, axis=1, out=cs[:, P + 1:P + 1 + nx])
+        cs[:, P + 1 + nx:] = cs[:, P + nx:P + 1 + nx]
+        ch = np.zeros((ny + 1 + 2 * P, nx), np.int32)
+        for (blo, bhi), rows in runs.items():
+            lo, hi = P + max(blo, -nx), P + min(bhi + 1, nx)
+            Hm = cs[:, hi:hi + nx] > cs[:, lo:lo + nx]        # any O in columns j+blo .. j+bhi
+            ch[:P + 1] = 0
+            np.cumsum(Hm, axis=0, out=ch[P + 1:P + 1 + ny])
+            ch[P + 1 + ny:] = ch[P + ny]
+            rows.sort()
+            start = prev = rows[0]
+            for a in rows[1:] + [None]:
+                if a is not None and a == prev + 1:
+                    prev = a
+                    continue
+                lo_, hi_ = P + max(start, -ny), P + min(prev + 1, ny)
+                F |= ch[hi_:hi_ + ny] > ch[lo_:lo_ + ny]       # any in rows i+start .. i+prev
+                if a is not None:
+                    start = prev = a
+        return F
+
+    def forbidden(self, lv, fp, rot, placed):
+        """Grid of origins at which `fp` (rotation `rot`) may be illegal. Conservative: obstacles and the member's
+        shapes are over-covered by half a pixel diagonal, so every free origin passes legal(); a forbidden one may
+        still be legal (in a gap narrower than about two pixels, or touching), which the exact refinement recovers."""
+        import numpy as np
+        h = lv["h"]
+        c = _court(fp, 0.0, 0.0, rot)
+        F = np.zeros((lv["ny"], lv["nx"]), bool)
+        if c is None:
+            F[:] = True
+            return F
+        K, a0, b0 = self._kernel(c, h)
+        F |= self._correlate(lv["court"] | self._placed_mask(lv, placed), K, a0, b0)
+        for p in fp.pads:
+            g = _pad_geom(fp, p, 0.0, 0.0, rot, self.layer)
+            K, a0, b0 = self._kernel(g, h)
+            F |= self._correlate(self._pad_obstacles(lv, p.net), K, a0, b0)
+        # origins whose shape would leave the grid: unknown, so not free
+        pad = int(math.ceil(self._reach(fp) / h)) + 1
+        F[:pad, :] = F[-pad:, :] = True
+        F[:, :pad] = F[:, -pad:] = True
+        return F
+
+    def _reach(self, fp):
+        """Largest distance (mm) from the footprint origin to its courtyard or pads (the same at any rotation)."""
+        gs = [_court(fp, 0.0, 0.0, 0.0)] + [_pad_geom(fp, p, 0.0, 0.0, 0.0, self.layer) for p in fp.pads]
+        d = [math.hypot(x, y) for g in gs if g is not None and not g.is_empty
+             for x, y in (lambda b: [(b[0], b[1]), (b[2], b[3]), (b[0], b[3]), (b[2], b[1])])(g.bounds)]
+        return max(d or [1.0])
+
+    def fits(self, fp, targets, rots=(0.0, 90.0, 180.0, 270.0)):
+        """Per rotation: (cx, cy, err, n), the least-squares origin putting the pads on `targets` ({pad number:
+        (x, y)}) and its residual. For a rigid translation t from (cx, cy) the objective is err + n |t|^2 (the
+        residuals sum to zero at the least-squares point), so nearer is better within a rotation."""
+        out = {}
+        for r in rots:
+            offs = {p.number: transform.pad_xy(fp, p, 0.0, 0.0, r, fp.side) for p in fp.pads if p.number in targets}
+            if not offs:
+                continue
+            n = len(offs)
+            cx = sum(targets[k][0] - offs[k][0] for k in offs) / n
+            cy = sum(targets[k][1] - offs[k][1] for k in offs) / n
+            err = sum((cx + offs[k][0] - targets[k][0]) ** 2 + (cy + offs[k][1] - targets[k][1]) ** 2 for k in offs)
+            out[r] = (cx, cy, err, n)
+        return out
+
+    def _refine(self, fp, q, placed, far, near, iters=10):
+        """Bisection on the segment from a legal pose `far` toward `near`: the legal point closest to `near` that the
+        bisection meets (exact legal(); `iters` halvings, a compute bound)."""
+        if self.legal(fp, near[0], near[1], q, placed):
+            return near
+        lo, hi = near, far
+        for _ in range(iters):
+            mid = (0.5 * (lo[0] + hi[0]), 0.5 * (lo[1] + hi[1]))
+            if self.legal(fp, mid[0], mid[1], q, placed):
+                hi = mid
+            else:
+                lo = mid
+        return hi
+
+    def place(self, fp, targets, placed, ray=None, max_checks=64):
+        """The legal pose (x, y, rot) of `fp` for pad `targets` ({pad number: (x, y)}), or None when the board has
+        none (at the raster pitch).
+
+        ray=None: the legal pose closest to the targets (least squares of pad-to-target distance over the four
+        rotations), found exactly over the whole board: obstacles are rasterized conservatively and correlated with
+        the member's courtyard and pads (configuration space), the best free origin is confirmed by legal() and
+        refined toward the fit. The window grows from the stage's surroundings until the best pose is provably
+        inside it or the window is the board.
+        ray=(dx, dy): the first legal pose along the ray from each rotation's fit in that direction (the knob's
+        direction: a blocked direction lands in the first free space beyond the obstacle, not on the nearest free
+        spot of another direction); the rotation with the lowest objective among the hits wins. Without a hit on the
+        board, the nearest legal pose.
+        max_checks: exact legal() calls per window (compute bound)."""
+        import numpy as np
+        fits = self.fits(fp, targets)
+        if not fits:
+            return None
+        reach = self._reach(fp)
+        self.reach_max = max(self.reach_max, reach)
+        Fc = {}
+
+        def forb(lv, q):
+            if (lv["k"], q) not in Fc:
+                Fc[(lv["k"], q)] = self.forbidden(lv, fp, q, placed)
+            return Fc[(lv["k"], q)]
+        if ray is not None:
+            nr = math.hypot(*ray)
+            if nr > 0:
+                got = self._place_ray(fp, fits, placed, (ray[0] / nr, ray[1] / nr), forb, max_checks)
+                if got is not None:
+                    return got
+        k = 0
+        best = None
+        while True:
+            lv = self._level(k)
+            h = lv["h"]
+            xs = lv["x0"] + (np.arange(lv["nx"]) + 0.5) * h
+            ys = lv["y0"] + (np.arange(lv["ny"]) + 0.5) * h
+            cands = []
+            for q, (cx, cy, err, n) in fits.items():
+                F = forb(lv, q)
+                S = err + n * ((xs[None, :] - cx) ** 2 + (ys[:, None] - cy) ** 2)
+                S[F] = np.inf
+                m = min(max_checks, S.size - 1)
+                flat = np.argpartition(S, m, axis=None)[:m]
+                flat = flat[np.argsort(S.flat[flat])]
+                for f in flat:
+                    v = S.flat[f]
+                    if not np.isfinite(v):
+                        break
+                    i, j = divmod(int(f), lv["nx"])
+                    cands.append((float(v), q, float(xs[j]), float(ys[i])))
+            cands.sort()
+            best = None
+            for v, q, x, y in cands[:max_checks]:
+                if self.legal(fp, x, y, q, placed):
+                    cx, cy, err, n = fits[q]
+                    rx, ry = self._refine(fp, q, placed, (x, y), (cx, cy))
+                    best = (err + n * ((rx - cx) ** 2 + (ry - cy) ** 2), rx, ry, q)
+                    break
+            if lv["full"]:
+                break
+            if best is not None:
+                # provably best: every pose scoring below it lies inside the window (its shape too), or beyond a
+                # side the window shares with the board
+                x0, y0, x1, y1 = self._open(lv)
+                ok = True
+                for q, (cx, cy, err, n) in fits.items():
+                    if err >= best[0]:
+                        continue
+                    rad = math.sqrt((best[0] - err) / n) + reach
+                    if cx - rad < x0 or cy - rad < y0 or cx + rad > x1 or cy + rad > y1:
+                        ok = False
+                if ok:
+                    break
+            k += 1
+        return None if best is None else best[1:]
+
+    def _open(self, lv):
+        """The window's sides, a side the window shares with the board at +-infinity (nothing lies beyond it)."""
+        x0, y0, x1, y1 = lv["inner"]
+        bb = self.board_box or lv["inner"]
+        inf = float("inf")
+        return (-inf if x0 <= bb[0] else x0, -inf if y0 <= bb[1] else y0,
+                inf if x1 >= bb[2] else x1, inf if y1 >= bb[3] else y1)
+
+    def _place_ray(self, fp, fits, placed, d, forb, max_checks):
+        k = 0
+        while True:
+            lv = self._level(k)
+            h = lv["h"]
+            x0, y0, x1, y1 = lv["inner"]
+            ox0, oy0, ox1, oy1 = self._open(lv)
+            hits = []
+            bound = []                                # rays that left the window: their lowest possible objective
+            for q, (cx, cy, err, n) in fits.items():
+                F = forb(lv, q)
+                checks, prev, t = 0, None, 0.0
+                while True:
+                    x, y = cx + d[0] * t, cy + d[1] * t
+                    if not (x0 <= x <= x1 and y0 <= y <= y1):
+                        if ox0 <= x <= ox1 and oy0 <= y <= oy1:      # left through a side the board extends past
+                            bound.append(err + n * t * t)
+                        break
+                    j, i = int((x - lv["x0"]) / h), int((y - lv["y0"]) / h)
+                    if 0 <= i < lv["ny"] and 0 <= j < lv["nx"] and not F[i, j] or t == 0.0:
+                        checks += 1
+                        if self.legal(fp, x, y, q, placed):
+                            rx, ry = (x, y) if prev is None else self._refine(fp, q, placed, (x, y), prev)
+                            hits.append((err + n * ((rx - cx) ** 2 + (ry - cy) ** 2), rx, ry, q))
+                            break
+                        if checks >= max_checks:
+                            break
+                    prev = (x, y)
+                    t += 0.5 * h
+            if hits and (lv["full"] or not bound or min(bound) >= min(hits)[0]):
+                return min(hits)[1:]
+            if lv["full"] or not bound:
+                return None
+            k += 1
 
     def cost(self, fp, x, y, rot, targets):
         import numpy as np
