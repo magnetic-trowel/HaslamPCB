@@ -19,5 +19,13 @@
  "nd_nostart_floor": {
   "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_floor=class --report {workdir}/report.json",
   "note": "nd_nostart + neck_floor class: the fork's neck width (retries, pins) is the narrowest class width (0.2-0.25 mm), not the board minimum 0.127"
+ },
+ "stubs": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "nd_nostart on a copy with locked breakout stubs (haslam.route.pad_stubs) from each small power pad to where its class width fits"
+ },
+ "stubs_sn": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "stubs with start_necked left on (the fork's default): the narrow locked stubs seed neckedRouteNets"
  }
 }
