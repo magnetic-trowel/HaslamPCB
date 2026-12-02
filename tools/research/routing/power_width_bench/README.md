@@ -1,0 +1,134 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Power-width router harness (`power_width_bench`)
+
+Scope: a small, fast A/B harness for power-net track width in haslam's router: four fixed-placement 2-layer boards
+with current-sized net classes, a runner that routes one arm x board x seed and scores the re-opened board, a report,
+and the baseline table. Not here: the mechanism and corpus results ->
+[power-net-track-width](../../../../docs/research/routing/power-net-track-width.md) (W2 router, W9 metric, W10
+post-passes); the bridge -> `haslam/src/haslam/route/bridge.py`.
+Keys: power_width_bench, power width harness, track width A/B, share_neck, neck_mm, classmin, neckdown arm, start_necked,
+buck_tssop, ldo_sot23, dense_cross, obd_u301
+
+Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
+
+## Boards (`boards/`, made by `make_boards.py`)
+
+| Board | Parts | Power classes (width mm) | Small pads the class meets | Pour |
+|---|---|---|---|---|
+| `buck_tssop` | 16: TSSOP-20 + EP buck, 2 x 1206 in, SWPA8040 L, 2 x 1206 out, 2 headers, 0603 R/C | VIN 1.5, SW 2.0, VOUT 2.0, GND 1.5 | TSSOP pins 0.40 x 1.475, 0603 0.80 | GND, B.Cu |
+| `ldo_sot23` | 12: SOT-23-5 LDO, 0805 in/out, six 0402 on VOUT, 0402 EN pull-up, 2 headers | VIN / VOUT / GND 1.0 | SOT-23 pins 0.60, 0402 0.56 | none |
+| `dense_cross` | 20: `buck_tssop` + QFN-32 (0.5 mm) MCU on VOUT below it, 2 x 0402, 1x10 header above the power path | as `buck_tssop` | + QFN pins 0.25 | none |
+| `obd_u301` | 19: obd-solar U301 (LTC3115-1, FE20) stage cropped from `handoff/routed-s1` at its routed positions, + VBAT in / VBUS out headers | obd-solar's own: VBAT / GND 2.05, SW1 / SW2 1.4, VBUS 0.8 | FE20 pins 0.40, 0603 | GND, B.Cu |
+
+1. Rules: obd-solar's JLC board setup (min track 0.127, clearance 0.15, via 0.5 / 0.3) and fab rules (`.kicad_dru`,
+   `haslam dru-check` clean); power classes clearance 0.2 mm, via 0.8 / 0.4; Default 0.2 mm wide, 0.15 clearance.
+   `obd_u301` keeps obd-solar's `.kicad_pro` and `.kicad_dru` unchanged except `lib_footprint_*` severities (ignored
+   on every board: its custom LTC footprint has no library table here).
+2. Placement is fixed and courtyard-legal (`make_boards.py` checks it with `kicad-cli pcb drc`), with room for class-width
+   copper between parts; only the pad entries are too small for the class. `baseline` routes every board complete
+   with 0 DRC errors.
+3. Beside each board: `netlist.json` (haslamsynth's shape: nets with `i_max`, `board.trace_rise_c` 10 C) for
+   `width_check.py`, and `injections.json` (DC path, `{net: {"REF.PAD": A}}`). i_max: buck VIN 2.5, SW / VOUT / GND
+   3.0 A (IPC-2221 need 1.0-1.4 mm); LDO 1.0 A; obd_u301 obd-solar's (VBAT 3.5, SW 3.0, VBUS 2.0, GND 4 A).
+4. Regenerate: `/usr/bin/python3 make_boards.py` (KiCad's Python; deterministic apart from KiCad's uuids).
+
+## Running
+
+```bash
+H=tools/research/routing/power_width_bench
+PYTHONPATH=haslam/src haslam/.venv/bin/python $H/run_arm.py baseline buck_tssop 1         # one run
+PYTHONPATH=haslam/src haslam/.venv/bin/python $H/run_arm.py --all -j 2 [--arms a,b]      # every arm x board x seeds 1-3
+python3 $H/report.py [--markdown]
+```
+
+1. `run_arm.py` sets HASLAM_HOME, KICAD10_* and HASLAM_BRIDGE_FREEROUTING (the fork 06d2686) when unset,
+   PYTHONHASHSEED=0 and one worker. Finished runs are skipped (`--force` re-runs). Each run of `-j 2` runs one
+   Freerouting at a time.
+2. Per run, in `results/<arm>/<board>/s<seed>/`: `in/` (the copy the arm routes), `board.kicad_pcb` (the arm's
+   output, refilled and saved by `kicad-cli pcb drc --refill-zones --save-board`, with the board's own `.kicad_pro`
+   / `.kicad_dru` beside it), `drc.json`, `width.json` (width_check), `metrics.json`, `log.txt`. Only `metrics.json`
+   is committed.
+3. Measures (`metrics.json`; power net = class >= 1.2 x Default width, >= 2 pads):
+   - `neck_mm`: track length narrower than 0.95 x the net's class width, beyond 1 mm of every same-net pad and outside
+     a same-net zone outline on its layer (the numerator of width_human's `share_neck`, `--ref class`): the too-narrow
+     length a router could have drawn at class width.
+   - `share_neck` = `neck_mm` / length beyond the 1 mm pad reach; `deficit`: width_human's missing-width share
+     (Σ L·max(0, 1 − w/w_class) / routed length, all length).
+   - `narrow_mm`: length below class anywhere (pad entries included).
+   - `unrouted`: DRC `unconnected_items`; DRC errors and warnings by type (`--severity-all`, error severity counted).
+   - width_check: failing nets and `short_mm` per net (IPC-2221 at 10 C, branch currents from `injections.json`).
+   - `start_necked`: the fork's count of connections routed at the neck from the start (from the bridge's report).
+
+## Adding an arm
+
+1. Add an entry to `arms.json`: `"name": {"command": "...", "note": "..."}`. The command is a shell template with
+   `{input}` (a copy of the board, project files beside it), `{output}`, `{seed}`, `{time}` (default 120 s),
+   `{workdir}` (the run folder), `{py}` (the haslam venv Python) and `{repo}`. Write `{workdir}/report.json` to get
+   `start_necked`. `"classes": "min"` routes a copy whose power classes are at the board minimum; scoring always uses
+   the board's own classes.
+2. Bridge options go in as `--set KEY=VALUE` on `haslam.route.cli route` (bridge.DEFAULT_OPTS keys); fork settings
+   the bridge does not expose need a bridge change (`bridge.router_settings`).
+3. `run_arm.py --all --arms name -j 2`, then `report.py`: the second table pairs every arm with `baseline` by board
+   and seed. With 3 seeds per board, read a difference as real only when it is consistent across seeds (better/worse
+   column) and larger than the seed spread of `baseline`.
+
+## Baseline (seeds 1-3, `--time 120`)
+
+All three arms (`python3 report.py --markdown`):
+
+| arm | board | seeds | unrouted | DRC errors | too narrow mm per power net (mean) | neck mm | share_neck | deficit | wc fails | wall s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | buck_tssop | 3 | 0 | 0 | GND 0.0, SW 6.6, VIN 2.3, VOUT 21.1 | 30.1 | 0.64 | 0.38 | 3 | 25 |
+| baseline | dense_cross | 3 | 0 | 0 | GND 47.9, SW 8.6, VIN 0.5, VOUT 34.2 | 91.2 | 0.60 | 0.50 | 4 | 34 |
+| baseline | ldo_sot23 | 3 | 0 | 0 | GND 7.6, VIN 5.9, VOUT 3.8 | 17.2 | 0.68 | 0.62 | 2.7 | 10 |
+| baseline | obd_u301 | 3 | 0 | 0 | /USB/BB_SW1 0.2, /USB/BB_SW2 26.0, GND 0.9, VBAT 19.8, VBUS 11.9 | 58.8 | 0.80 | 0.64 | 4.3 | 35 |
+| classmin | buck_tssop | 3 | 0 | 0 | GND 0.0, SW 8.6, VIN 6.2, VOUT 20.7 | 35.6 | 0.78 | 0.57 | 3 | 21 |
+| classmin | dense_cross | 3 | 0 | 0 | GND 49.7, SW 9.5, VIN 10.2, VOUT 38.8 | 108.2 | 0.78 | 0.61 | 4 | 31 |
+| classmin | ldo_sot23 | 3 | 0 | 0 | GND 7.4, VIN 8.8, VOUT 3.8 | 20.0 | 1.00 | 0.76 | 3 | 10 |
+| classmin | obd_u301 | 3 | 0 | 0 | /USB/BB_SW1 1.1, /USB/BB_SW2 30.1, GND 0.6, VBAT 19.8, VBUS 18.7 | 70.3 | 0.89 | 0.79 | 5 | 28 |
+| neckdown | buck_tssop | 3 | 0 | 0 | GND 0.0, SW 0.5, VIN 0.6, VOUT 12.5 | 13.6 | 0.26 | 0.18 | 2 | 22 |
+| neckdown | dense_cross | 3 | 0 | 0 | GND 24.5, SW 0.7, VIN 0.4, VOUT 31.2 | 56.8 | 0.38 | 0.36 | 3 | 34 |
+| neckdown | ldo_sot23 | 3 | 0 | 0 | GND 7.8, VIN 0.0, VOUT 0.0 | 7.8 | 0.18 | 0.14 | 0.7 | 11 |
+| neckdown | obd_u301 | 3 | 0 | 0 | /USB/BB_SW1 0.2, /USB/BB_SW2 32.1, GND 1.0, VBAT 18.4, VBUS 11.0 | 62.6 | 0.81 | 0.63 | 4.3 | 40 |
+
+| arm vs baseline | board | pairs | d neck mm | d share_neck | d unrouted | d DRC errors | neck better/worse |
+|---|---|---|---|---|---|---|---|
+| classmin | buck_tssop | 3 | +5.5 | +0.137 | +0.00 | +0.00 | 0/2 |
+| classmin | dense_cross | 3 | +17.0 | +0.190 | +0.00 | +0.00 | 0/3 |
+| classmin | ldo_sot23 | 3 | +2.8 | +0.319 | +0.00 | +0.00 | 1/1 |
+| classmin | obd_u301 | 3 | +11.5 | +0.085 | +0.00 | +0.00 | 0/3 |
+| classmin | (all) | 12 | +9.2 | +0.183 | +0.00 | +0.00 | 1/9 |
+| neckdown | buck_tssop | 3 | -16.4 | -0.376 | +0.00 | +0.00 | 3/0 |
+| neckdown | dense_cross | 3 | -34.4 | -0.212 | +0.00 | +0.00 | 3/0 |
+| neckdown | ldo_sot23 | 3 | -9.4 | -0.502 | +0.00 | +0.00 | 2/1 |
+| neckdown | obd_u301 | 3 | +3.8 | +0.007 | +0.00 | +0.00 | 1/2 |
+| neckdown | (all) | 12 | -14.1 | -0.271 | +0.00 | +0.00 | 9/3 |
+
+Columns: unrouted and DRC errors summed over the seeds; per-net too-narrow mm (`neck_mm`), `neck mm` (board total),
+share_neck, deficit, width_check failing nets (`wc fails`) and wall seconds are means over the seeds. `d` = arm minus
+baseline, same board and seed; better/worse counts pairs beyond a 0.5 mm dead band.
+
+1. Every run of every arm completes (0 unrouted, 0 DRC errors; warnings only: silkscreen, one `copper_sliver` on
+   some dense_cross runs, dangling track/via on one obd_u301 baseline run). Width is the only thing that moves.
+2. baseline draws every power net down to the board minimum 0.127 mm (each run's minimum width on every power net)
+   and 0.60-0.80 of the length beyond 1 mm of the pads below class (`share_neck`): the W2 mechanism on boards with
+   room. The fork's `start_necked` telemetry: 10-12 (buck_tssop), 23-26 (ldo_sot23), 50-64 (dense_cross), 44-78
+   (obd_u301) connections routed at the neck from the start.
+3. classmin (power classes at 0.127 mm) is the floor: share_neck 0.78-1.00 (below 1 where the finish stage's power
+   copper widens). baseline's share_neck is only 0.09-0.32 below that floor.
+4. neckdown (`--neckdown`: Freerouting's automatic neck-down at pins) more than halves the too-narrow length on the
+   three generated boards (share_neck 0.64 -> 0.26, 0.68 -> 0.18, 0.60 -> 0.38; 8 of 9 pairs better), at no
+   completion or DRC cost; SW and VIN then neck only to 0.39-0.40 mm (the TSSOP pin) and only at the pins. VOUT
+   (2.0 mm into 0603 FB-divider and 0402 MCU pads) and GND on dense_cross stay mostly necked.
+5. On obd_u301 neckdown changes nothing (share_neck 0.80 -> 0.81; 1 of 3 pairs better): the fork still starts 51-79
+   connections necked and every power net still reaches 0.127 mm. The generated boards do not reproduce what holds
+   the real board at the minimum; obd_u301 is the board to test a neck fix on.
+6. Seed spread of baseline (neck mm): buck_tssop 22.6-34.9, ldo_sot23 8.3-23.5, dense_cross 82.7-102.3, obd_u301
+   54.5-61.8. Run time: each route 10-43 s at --time 120 (the bridge stops early: COMPLETED); the 36 runs took
+   8.7 min wall at -j 2 on 4 cores.
+
+## Sources
+
+- Mechanism and corpus numbers: [power-net-track-width W2, W9, W10](../../../../docs/research/routing/power-net-track-width.md).
+- Measures: `haslam/src/haslam/route/width_human.py`, `tools/research/llm-design/synth/scripts/width_check.py`.
