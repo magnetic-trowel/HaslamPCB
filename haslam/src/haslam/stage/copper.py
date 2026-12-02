@@ -493,7 +493,7 @@ def _components(mask):
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
-              removed=(), extra_foes=(), jumper=None, via_pitch=0.0):
+              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -512,7 +512,9 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes,
     pitch)) lets a piece still unreached on the best order join through the other layer (notes["jumpers"]); a via
     beside a piece is joined to it by a track. A piece the net's keepouts seal off is joined by a track through them
-    (notes["through_keepout"]; an order that needs fewer is preferred). New vias keep `via_pitch` apart."""
+    (notes["through_keepout"]; an order that needs fewer is preferred), after a via to the net's plane, and not at
+    all when it holds one of `plane_joins` ({net: [geometry]}: what joins it without stage copper: the net's through
+    vias and through-hole pads when it has a plane, a staying zone of the net on the layer). New vias keep `via_pitch` apart."""
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes)
     x0, y0, x1, y1 = R.bounds
@@ -642,6 +644,18 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                         segs=[(tuple(a), tuple(b)) for a, b in zip(cs[:-1], cs[1:]) if math.dist(a, b) > 1e-4]), disks
         return None
 
+    joins = {n: _rasterize(unary_union(gs), x0, y0, nx, ny, h) for n, gs in (plane_joins or {}).items() if gs}
+
+    def _through(n, others, tree, comp):
+        """A route of net n from `tree` to `comp` through n's keepouts (other copper keeps its clearance), as the
+        pixels it adds, or None."""
+        w0 = float(widths.get(n, max(0.3, sw_width)))
+        for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+            path = _route(inR & ~_dilate(others, c_px + w / 2 / h), tree, comp)
+            if path is not None:
+                return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
+        return None
+
     def route_all(order, allow_jumper=False):
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
         forced = notes["_forced"] = {}
@@ -662,7 +676,9 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 # the net's width first; narrower (down to the board's minimum track) only where it does not fit;
                 # last, a piece the net's keepouts seal off (a rule area around a neighbouring pin) is joined by a
                 # track through them: a keepout keeps the net's pour out, it cannot make the net's own pad open
-                for relax in ((False, True) if n in ko else (False,)):
+                # (a net with a plane on another layer first takes a via to it, below; it crosses its keepouts only
+                # where no via fits)
+                for relax in ((False, True) if n in ko and n not in plane_nets else (False,)):
                     for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
                         centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
                         if not relax:
@@ -709,6 +725,15 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                         if lk is not None:
                             notes["forced_vias"].append((n, vx, vy))
                             tree |= comp | (lk & (fill_ok | comp))
+                            continue
+                    if n in ko and not (comp & joins.get(n, np.zeros((ny, nx), bool))).any():
+                        # (a piece holding a through via or through-hole pad of a plane net, or lying in a staying
+                        # zone of its net, is joined without stage copper: it is left as it is, as without keepouts)
+                        through = _through(n, others, tree, comp)
+                        if through is not None:
+                            notes["_forced"][n] = notes["_forced"].get(n, np.zeros((ny, nx), bool)) | through
+                            notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
+                            tree |= through | comp
                             continue
                 if allow_jumper and jumper is not None:
                     j = _jumper(n, comp, tree, fill_ok, notes)
@@ -1174,11 +1199,21 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         f = _foes(b, dict(info, layer=L2, nets=[n]), R, {}, removed, extra_for(n) + g)
         return f
     vp = via_pitch(b, size, drill, clr)
+    from haslam.route.critical_recheck import pad_poly as _pp
+    gone = set(removed)
+    # what joins a piece of a stage net without stage copper: a through via or through-hole pad of a net with a
+    # plane on another layer, and a staying zone of the net on this layer (it refills around the stage pours)
+    pj = {n: [Point(v.x, v.y).buffer(v.size / 2) for v in b.vias if v.net == n and v.uuid not in gone] +
+          [_pp(fp, p, L) for fp in b.footprints for p in fp.pads if p.net == n and p.drill] for n in planes}
+    for z in b.zones:
+        if z.net in info["nets"] and L in (z.layers or []) and z.uuid not in set(rm_z) and z.outline is not None \
+                and not (z.name or "").startswith(STAGE_ZONE_PREFIX):
+            pj.setdefault(z.net, []).append(z.outline)
     jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2, pitch=vp)
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
-                             jumper=jumper, via_pitch=vp)
+                             jumper=jumper, via_pitch=vp, plane_joins=pj)
     # open pieces first (an open net is illegal), then jumpers (legal, but a detour through the other layer)
     bad = (sum(notes["unreached"].values()), len(notes.get("jumpers") or []))
     if any(bad):
@@ -1192,7 +1227,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          plane_nets=planes, via_r=size / 2 + clr, via_check=checks, fills=fills,
                                          route_first=route_first, slack=slack, keepouts=keepouts,
                                          removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
-                                         via_pitch=vp)
+                                         via_pitch=vp, plane_joins=pj)
             if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
