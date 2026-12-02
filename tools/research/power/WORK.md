@@ -12,7 +12,7 @@ compared against.
 
 | Item | What | Status | Branch / owner | Files owned |
 |---|---|---|---|---|
-| PST1 | stage ledger (operating point, device facts, intervals) | to build with PST18 | `pst/facts` | `haslam/src/haslam/stage/ledger.py`, tests |
+| PST1 | stage ledger (operating point, device facts, intervals) | built (merged): haslam.stage.ledger | `pst/facts` | `haslam/src/haslam/stage/ledger.py`, tests |
 | PST2 | objective in physical units | built (haslam.stage.terms; K_DEV option); CM drive from PST14 pending | main thread + `pst/emission` | `tools/research/power/stage_terms.py` (main thread) |
 | PST3 | synthesis (families, CP-SAT legalization, local refinement) | copper + pose search built | main thread | `haslam/src/haslam/stage/poses.py`, `p2_stage.py` |
 | PST4 | stage macro in the placer, held copper | export to haslam.module/1 + placer hook HASLAM_STAGE_MODULES built; held-copper apply via branch module/power-stage pending (M3) | main thread | `haslam/src/haslam/stage/macro.py`, placer hook |
@@ -21,15 +21,15 @@ compared against.
 | PST7 | staged plan with gates | ongoing | main thread | experiment PLANs |
 | PST8 | relation to active lines | doc | main thread | design doc |
 | PST9 | port negotiation | primitives built (haslam.stage.ports: price curves, damped choice); loop with placer/router pending (M3) | main thread | `haslam/src/haslam/stage/ports.py` |
-| PST10 | library dominance | to build, after PST11 | main thread | `p2_stage.py` |
-| PST11 | per-chip library and retrieval | to build | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
+| PST10 | library dominance | built in search.py: top-3 library stages (leave-project-out, legalized by the stage scene) judged first; Pareto members flagged dominates_library | main thread | `p2_stage.py` |
+| PST11 | per-chip library and retrieval | built (merged): 252 templates / 281 boards, data local | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
 | PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization) | main thread | `haslam/src/haslam/stage/cells.py` |
 | PST13 | legality contract | partly built | `pst/legality` | `haslam/src/haslam/stage/copper.py`, `haslam/src/haslam/stage/legal.py`, tests |
-| PST14 | emission: CM-drive term, vendor rules as knobs | to build | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
+| PST14 | emission: CM-drive term, vendor rules as knobs | built (merged); keepouts await PST13's copper hook | `pst/emission` | `haslam/src/haslam/stage/emission.py`, tests |
 | PST15 | constrained MO-BO and quality-diversity search | built: search.py (Optuna multi-objective TPE/NSGA-II with constraints); smoke queued; QD archive pending | main thread | `tools/research/power/search.py` |
 | PST16 | adjoint copper sensitivity | to build | `pst/adjoint` | `haslam/src/haslam/stage/adjoint.py`, tests |
-| PST17 | judge speed: space mapping, learned screen, judge log | to build | `pst/judge` | `tools/research/power/judge_log.py`, `tools/research/power/surrogate.py` |
-| PST18 | operating facts from datasheets | to build with PST1 | `pst/facts` | as PST1 |
+| PST17 | judge speed: space mapping, learned screen, judge log | built (merged); quote-first space mapping in search.py | `pst/judge` | `tools/research/power/judge_log.py`, `tools/research/power/surrogate.py` |
+| PST18 | operating facts from datasheets | built (merged): 64/146 S1 cells datasheet-backed | `pst/facts` | as PST1 |
 
 ## Interfaces (fixed; change only by agreement in this file)
 

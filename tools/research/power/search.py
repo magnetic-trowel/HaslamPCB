@@ -44,7 +44,8 @@ def _limits_ok(u, ref, keys, tol):
 
 def trial_stage(args):
     """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation)."""
-    (src, cell, knobs, work, ref_drc) = args
+    (src, cell, knobs, work, ref_drc) = args[:5]
+    fixed_poses = args[5] if len(args) > 5 else None
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
     from haslam.excite.cellquote import quote_cells
@@ -57,7 +58,10 @@ def trial_stage(args):
     try:
         b = load(src)
         info = stage_info(b, cell)
-        poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS})
+        if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
+            poses, notes = legalize_poses(b, cell, info, fixed_poses)
+        else:
+            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS})
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -94,6 +98,57 @@ def trial_stage(args):
         rec["tb"] = traceback.format_exc()[-800:]
     rec["stage_s"] = round(time.time() - t0, 1)
     return rec
+
+
+def legalize_poses(b, cell, info, poses):
+    """Member poses from elsewhere (a library template) made legal with haslam.stage.cells' legalizer: each mapped
+    member moves to its nearest legal pose; a member the template does not map keeps its pose if legal."""
+    from haslam.stage import cells as C
+    from haslam.stage.poses import Scene, _court, _order, movable
+    members = _order(cell, movable(b, cell, info))
+    clr = max(0.15, float(getattr(b.rules, "clearance", 0.0) or 0.0)) if b.rules else 0.2
+    sc = Scene(b, cell, info, members, clr)
+    placed, out, unplaced = [], {}, []
+    for fp in members:
+        x, y, r, side = poses.get(fp.uuid, (fp.x, fp.y, fp.rot, fp.side))
+        if side != fp.side:
+            unplaced.append(fp.ref)
+            continue
+        c0 = _court(fp, fp.x, fp.y, fp.rot)
+        size = math.hypot(c0.bounds[2] - c0.bounds[0], c0.bounds[3] - c0.bounds[1]) if c0 is not None else 2.0
+        got = C._legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(10.0, 1.5 * size))
+        if got is None:
+            unplaced.append(fp.ref)
+            continue
+        out[fp.uuid] = (got[0], got[1], got[2], fp.side)
+        placed.append((fp.uuid, _court(fp, got[0], got[1], got[2])))
+    return out, dict(unplaced=unplaced)
+
+
+def library_seeds(board_id, b, cell, k=3, library_dir=None):
+    """Top-k library templates for this cell, leave-project-out (the board, its project and its near-duplicates are
+    excluded): [(template id, poses, copper params)]."""
+    from haslam.stage import library as LB
+    import library_build as LBB
+    lib = library_dir or os.environ.get("HASLAM_STAGE_LIBRARY", os.path.join("/var/tmp", os.environ.get("USER", ""), "pst-library", "lib"))
+    proj = None
+    man = CORPUS / "manifest.jsonl"
+    if man.exists():
+        for line in open(man):
+            if f'"{board_id}"' in line:
+                row = json.loads(line)
+                if row.get("id") == board_id or row.get("board_id") == board_id:
+                    proj = LBB.project_key(row)
+                    break
+    try:
+        ts = LB.match(b, cell, lib, exclude_projects=[proj] if proj else (), exclude_boards=[board_id], limit=k)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for t in ts[:k]:
+        ap = LB.apply(t, b, cell, legalize=False)
+        out.append(("{}:{}".format(t["source"].get("board_id"), t["source"].get("cell_id")), dict(ap), ap.copper))
+    return out
 
 
 def trial_judge(args):
@@ -141,6 +196,7 @@ def main(argv=None):
     ap.add_argument("--human-from", default="", help="scoreboard JSONL with the human stage's views (yardstick only)")
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
     a = ap.parse_args(argv)
     import optuna
     from haslam.board import pcbnew_io
@@ -181,7 +237,29 @@ def main(argv=None):
             study.enqueue_trial(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
                                      bias=0.0))
         done, pairs = 0, []
+        lib_recs = []
         with ProcessPoolExecutor(max_workers=a.batch) as pool:
+            seeds = library_seeds(a.board, b, cell, k=a.library) if a.library else []
+            if seeds:
+                base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0)
+                jobs = []
+                for i, (tid, poses, cp) in enumerate(seeds):
+                    kn = dict(base, **{kk: cp[kk] for kk in ("margin", "n_vias") if kk in cp})
+                    jobs.append((str(src), cell, kn, str(tmp / f"lib{i}"), ref_drc, poses))
+                staged = list(pool.map(trial_stage, jobs))
+                ok = [r for r in staged if r.get("drc_excess") == 0]
+                judged = list(pool.map(trial_judge, [(r, cell, ref_u, a.tol) for r in ok]))
+                for (tid, _p, _c), r in zip(seeds, staged):
+                    rr = next((j for j in judged if j is r or j.get("board") == r.get("board")), r)
+                    rr["library_template"] = tid
+                    rr["trial"] = "library"
+                    if rr.get("cost_W") is not None and rr.get("board"):
+                        keep = out / f"{tag}.lib-{len(lib_recs)}.kicad_pcb"
+                        shutil.copy2(rr["board"], keep)
+                        rr["board"] = str(keep)
+                    lib_recs.append(rr)
+                    with open(log_path, "a") as fh:
+                        fh.write(json.dumps(rr, default=str) + "\n")
             while done < a.trials:
                 n_ask = min(a.batch * a.oversample, a.trials - done)
                 trials, jobs = [], []
@@ -229,7 +307,18 @@ def main(argv=None):
                 done += len(trials)
         pareto = [dict(trial=t.number, values=t.values, knobs=t.params) for t in study.best_trials
                   if all(c <= 0 for c in t.user_attrs.get("constraints", [1])) and t.user_attrs.get("fidelity") == "full"]
+        libs = [r for r in lib_recs if r.get("cost_W") is not None and r.get("other_excess", 1) <= 0]
+        lib_ref = min(libs, key=lambda r: r["cost_W"]) if libs else None
+        for p_ in pareto:                          # PST10: does the search stage dominate the library stage?
+            p_["dominates_library"] = None if lib_ref is None else bool(
+                p_["values"][0] <= lib_ref["cost_W"] and p_["values"][1] <= lib_ref["emission_u"] * (1 + a.tol))
         json.dump(dict(board=a.board, cell=cell["id"], yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u),
+                       library_reference=None if lib_ref is None else dict(
+                           template=lib_ref.get("library_template"), cost_W=lib_ref["cost_W"],
+                           emission_u=lib_ref["emission_u"], board=lib_ref.get("board")),
+                       library_tried=[dict(template=r.get("library_template"), cost_W=r.get("cost_W"),
+                                           drc_excess=r.get("drc_excess"), unplaced=r.get("unplaced"))
+                                      for r in lib_recs],
                        pareto=pareto), open(out / f"{tag}.pareto.json", "w"), indent=1, default=str)
     return 0
 
