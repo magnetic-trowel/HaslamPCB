@@ -88,10 +88,16 @@ class Scene:
         self.members = {fp.uuid for fp in members}
         self.clearance = clearance
         courts = []
+        side = "F" if self.layer == "F.Cu" else "B"
+        from shapely.ops import unary_union as _uu
         for fp in board.footprints:
             if fp.uuid in self.members or not fp.on_board:
                 continue
-            c = _court(fp, fp.x, fp.y, fp.rot)
+            if fp.side == side:                   # a part on the stage's side: its own courtyard
+                c = _court(fp, fp.x, fp.y, fp.rot)
+            else:                                 # the other side: only its opposite-side courtyard (a through-hole
+                cc = transform.courtyard(fp, which="opposite")    # part's), never its body
+                c = _uu(list(cc)) if cc else None
             if c is not None:
                 courts.append(c)
         for k in board.keepouts:
