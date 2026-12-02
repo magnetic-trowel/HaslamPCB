@@ -55,6 +55,13 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
 7. A per-net KiCad `track_width (min X)` rule is honoured but does not suffice: `rules.strictest` takes the larger minimum of
    the geometric and non-geometric passes, so courtyard exemptions bind everywhere, and `plan` makes X the global neck and
    the fork's floor: fine-pitch pins become unroutable.
+8. Fork patch `freerouting-patches/0001-neck-rewiden-corridor.patch` (branch `width/router-fork-neck`): after a necked
+   retry, re-widen each piece of the necked trace that clears (`neck_rewiden`), optionally first searching a route with
+   room for the class width beyond 2 mm of the pins (`neck_corridor_um`) and re-widening once at the end away from open
+   connections (`neck_rewiden_end`). On the power-width bench it narrows less track than nd_nostart at the same
+   completion and DRC (arms nd_rewiden3, nd_corridor_end); the more greedy arms cost obd_u301 completion. Tables, the
+   BB_SW2 diagnosis and the corpus recommendation:
+   [power_width_bench, fork neck arms](../../../tools/research/routing/power_width_bench/README.md#fork-neck-arms-branch-widthrouter-fork-neck-seeds-1-3---time-120).
 
 ## W3. Net-class sizing (haslamsynth; FRICTION.md #36)
 

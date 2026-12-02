@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Tables of the power-width harness runs (run_arm.py's metrics.json files).
 
-    python report.py [--results DIR] [--base baseline] [--markdown]
+    python report.py [--results DIR] [--base baseline] [--markdown] [--seeds 1,2,3|all] [--arms a,b]
 
 Per arm and board, over its seeds: completion (unrouted connections, summed; runs with any open), DRC errors by type
 (summed), too-narrow mm per power net beyond 1 mm of its pads (`neck_mm`, mean), pooled share_neck and deficit
@@ -101,8 +101,16 @@ def main(argv=None):
     ap.add_argument("--results", default=str(HERE / "results"))
     ap.add_argument("--base", default="baseline")
     ap.add_argument("--markdown", action="store_true")
+    ap.add_argument("--seeds", default="1,2,3", help="comma-separated seeds to include ('all': every seed run)")
+    ap.add_argument("--arms", default="", help="comma-separated arms to include (default all)")
     a = ap.parse_args(argv)
     runs = load(a.results)
+    if a.seeds != "all":
+        keep = {int(x) for x in a.seeds.split(",")}
+        runs = {k: v for k, v in runs.items() if k[2] in keep}
+    if a.arms:
+        keep_arms = set(a.arms.split(",")) | {a.base}
+        runs = {k: v for k, v in runs.items() if k[0] in keep_arms}
     if not runs:
         print("no finished runs under", a.results)
         return 1

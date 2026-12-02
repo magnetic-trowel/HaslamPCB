@@ -39,5 +39,25 @@
  "fatpads_nostart": {
   "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --set start_necked=false --report {workdir}/report.json",
   "note": "fatpads with start_necked off"
+ },
+ "nd_rewiden": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-rewiden/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=1 --report {workdir}/report.json",
+  "note": "nd_nostart on the fork + freerouting-patches/neck-rewiden (autorouter.neck_rewiden 1): after a necked connection routes, each neck-width trace is re-inserted at class width in every 0.1 mm piece that clears; the neck stays only where class width does not fit"
+ },
+ "nd_rewiden3": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-rewiden/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --report {workdir}/report.json",
+  "note": "nd_rewiden with 3 width steps: a piece where class width does not clear takes the widest of the widths 2/3 and 1/3 of the way from neck to class that does"
+ },
+ "nd_corridor": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck2/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=1 --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "nd_rewiden + autorouter.neck_corridor_um 2000: the necked retry first searches a route whose rooms and doors fit the class width beyond 2 mm of the connection's pins (laid at the neck, then re-widened); the plain necked route only if that fails"
+ },
+ "nd_rwend": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --report {workdir}/report.json",
+  "note": "nd_nostart + the re-widen of nd_rewiden3 done once when Freerouting's routing ends (after its fallbacks; autorouter.neck_rewiden_end), not after each necked connection, keeping the neck within 2 mm of the airline of every connection still open (neck_rewiden_keepout_um 2000)"
+ },
+ "nd_corridor_end": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "nd_rwend + neck_corridor_um 2000: necked retries first search a route with room for the class width beyond 2 mm of the pins"
  }
 }

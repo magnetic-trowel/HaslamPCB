@@ -8,7 +8,8 @@ and the baseline table. Not here: the mechanism and corpus results ->
 [power-net-track-width](../../../../docs/research/routing/power-net-track-width.md) (W2 router, W9 metric, W10
 post-passes); the bridge -> `haslam/src/haslam/route/bridge.py`.
 Keys: power_width_bench, power width harness, track width A/B, share_neck, neck_mm, classmin, neckdown arm, start_necked,
-nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads,
+nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads, neck_rewiden, nd_rewiden3, neck_corridor_um, nd_corridor_end,
+nd_rwend, BB_SW2 blockers,
 buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
@@ -179,6 +180,79 @@ Cells: neck mm, mean of 3 seeds; better/worse pairs in brackets (0.5 mm band). P
    pad beside the fattened C5.2: worse than nd_nostart.
 5. To take to the corpus: nd_nostart (bridge neckdown=True, start_necked=False) against control-w48, watching
    completion (1 open connection in 12 runs here); stubs as a second arm only if it holds completion there.
+
+## Fork neck arms (branch `width/router-fork-neck`, seeds 1-3, `--time 120`)
+
+All on the nd_nostart setting (neckdown, start_necked off) with a patched fork,
+[`freerouting-patches/0001-neck-rewiden-corridor.patch`](../freerouting-patches/README.md) (06d2686 + three
+`autorouter` settings, bridge opts of the same names). `nd_rewiden` / `nd_rewiden3`: after each necked connection,
+re-widen every 0.1 mm piece of its neck trace that clears at class width (3: else at 2/3 or 1/3 of the way from neck to
+class); `nd_corridor`: + the necked retry first searches a route with room for the class width beyond 2 mm of the pins;
+`nd_rwend` / `nd_corridor_end`: re-widen (3 steps) once when Freerouting's routing ends, keeping the neck within 2 mm
+of every open connection's airline. Report: `report.py --base nd_nostart --arms nd_nostart,nd_rewiden,...`.
+
+| arm | board | unrouted | DRC errors | neck mm | share_neck | deficit | wc fails | wall s | d neck mm vs nd_nostart (better/worse) |
+|---|---|---|---|---|---|---|---|---|---|
+| nd_nostart | buck_tssop | 0 | 0 | 9.1 | 0.16 | 0.13 | 2.7 | 21 | - |
+| nd_nostart | dense_cross | 0 | 0 | 30.4 | 0.20 | 0.21 | 3.7 | 33 | - |
+| nd_nostart | ldo_sot23 | 0 | 0 | 0.6 | 0.01 | 0.05 | 0 | 12 | - |
+| nd_nostart | obd_u301 | 1 | 0 | 42.3 | 0.51 | 0.45 | 4 | 45 | - |
+| nd_rewiden | buck_tssop | 0 | 0 | 3.8 | 0.06 | 0.08 | 2.7 | 20 | -5.4 (1/0) |
+| nd_rewiden | dense_cross | 0 | 0 | 17.7 | 0.11 | 0.14 | 3.3 | 36 | -12.7 (3/0) |
+| nd_rewiden | ldo_sot23 | 0 | 0 | 0.0 | 0.00 | 0.04 | 0 | 12 | -0.6 (2/0) |
+| nd_rewiden | obd_u301 | **2** | 0 | 29.7 | 0.31 | 0.31 | 4 | 60 | -12.6 (3/0) |
+| nd_rewiden3 | buck_tssop | 0 | 0 | 3.9 | 0.06 | 0.08 | 2.7 | 31 | -5.2 (1/0) |
+| nd_rewiden3 | dense_cross | 0 | 0 | 21.6 | 0.13 | 0.15 | 3 | 33 | -8.8 (3/0) |
+| nd_rewiden3 | ldo_sot23 | 0 | 0 | 0.0 | 0.00 | 0.04 | 0 | 11 | -0.6 (2/0) |
+| nd_rewiden3 | obd_u301 | 0 | 0 | 28.5 | 0.33 | 0.26 | 4 | 50 | -13.8 (3/0) |
+| nd_corridor | buck_tssop | 0 | 0 | 3.6 | 0.05 | 0.08 | 2.3 | 20 | -5.5 (1/0) |
+| nd_corridor | dense_cross | 0 | 0 | 11.2 | 0.07 | 0.13 | 3 | 43 | -19.2 (3/0) |
+| nd_corridor | ldo_sot23 | 0 | 0 | 0.0 | 0.00 | 0.04 | 0 | 12 | -0.6 (2/0) |
+| nd_corridor | obd_u301 | **4** | 0 | 25.1 | 0.29 | 0.29 | 4.3 | 68 | -17.2 (3/0) |
+| nd_rwend | buck_tssop | 0 | 0 | 7.3 | 0.12 | 0.10 | 2.7 | 20 | -1.8 (1/0) |
+| nd_rwend | dense_cross | 0 | 0 | 31.9 | 0.21 | 0.19 | 3.7 | 37 | +1.4 (1/2) |
+| nd_rwend | ldo_sot23 | 0 | 0 | 0.3 | 0.01 | 0.04 | 0 | 15 | -0.3 (1/0) |
+| nd_rwend | obd_u301 | 1 | 0 | 25.1 | 0.30 | 0.27 | 4 | 45 | -17.3 (3/0) |
+| nd_corridor_end | buck_tssop | 0 | 0 | 3.5 | 0.05 | 0.07 | 2.3 | 19 | -5.6 (1/0) |
+| nd_corridor_end | dense_cross | 0 | 0 | 13.2 | 0.08 | 0.11 | 3 | 39 | -17.2 (3/0) |
+| nd_corridor_end | ldo_sot23 | 0 | 0 | 0.3 | 0.01 | 0.04 | 0 | 12 | -0.3 (1/0) |
+| nd_corridor_end | obd_u301 | 1 | 0 | 32.7 | 0.37 | 0.32 | 4 | 56 | -9.6 (3/0) |
+
+| arm, all 12 board-seeds | d neck mm vs nd_nostart | vs neckdown | vs baseline | d unrouted vs nd_nostart | better/worse vs nd_nostart |
+|---|---|---|---|---|---|
+| nd_rewiden | -7.8 | -22.4 | -36.5 | +1 | 9/0 |
+| nd_rewiden3 | -7.1 | -21.7 | -35.8 | -1 | 9/0 |
+| nd_corridor | -10.6 | -25.2 | -39.3 | +3 | 9/0 |
+| nd_rwend | -4.5 | -19.1 | -33.2 | 0 | 6/2 |
+| nd_corridor_end | -8.2 | -22.8 | -36.9 | 0 | 8/0 |
+
+1. No arm adds a DRC error (0 on all 60 runs). Warnings besides silkscreen (same on every arm), over 12 runs:
+   track_dangling nd_nostart 3, nd_rewiden 3, nd_rewiden3 0, nd_rwend 2, nd_corridor 7 (+1 via_dangling),
+   nd_corridor_end 10 (+1 via_dangling).
+2. Completion: the per-connection re-widen at class width only (nd_rewiden) leaves U301.12-U301.14 (BB_VCC, around
+   VBAT's pin 13) open on obd_u301 s2 and s3: the widened VBAT takes the room the last mile needs. nd_corridor loses 1-2
+   connections on every obd_u301 seed (s1: BB_BOOT2 and BB_VC). Both are worse than nd_nostart whatever their width. The end
+   re-widen keeps nd_nostart's routing and its single open connection (s2 BB_BOOT1 in nd_rwend, as in nd_nostart;
+   BB_BOOT2 in nd_corridor_end). obd_u301 seeds 4-6 (`--seeds 4,5,6`): unrouted nd_nostart 1 (s4), nd_rewiden3 1 (s4),
+   nd_corridor_end 1 (s4); d neck mm vs nd_nostart -13.3 (nd_rewiden3) and -16.0 (nd_corridor_end), 3/0 each. Over 6
+   obd_u301 seeds nd_rewiden3 has 1 open connection against nd_nostart's 2: no evidence it costs completion, but the
+   same mechanism did in nd_rewiden.
+3. Per-connection re-widening gains more than the end re-widen on the generated boards (dense_cross -8.8 vs +1.4): by the
+   end other nets fill the space beside a necked trace. A corridor route leaves that space, so its end re-widen
+   (nd_corridor_end) recovers most of it (-17.2) without nd_corridor's completion cost.
+4. obd_u301 BB_SW2 (class 1.4 mm), still 13.5-16.7 mm below class (26.3 in nd_nostart). The re-widener's log (fork log,
+   nd_rewiden s1, 24 re-widens of BB_SW2, 8.3 mm widened and 9.8 mm left per re-widen) names what keeps class width
+   out beyond the U301.3 entry: the inductor's other pad L301.1 (BB_SW1) along the approach to L301.2, 2.9 mm per
+   re-widen; VBAT's track in the same channel, 2.1 mm; BB_VCC's track and via, 1.1 mm; GND escape vias 0.6 mm;
+   VBUS's track 0.6 mm; C305.1 (BB_BOOT2) 0.5 mm; BB_BOOT1's track 0.4 mm. So besides the FE20 pin, BB_SW2 is held
+   narrow by L301's pad spacing at its destination and by VBAT/BB_VCC tracks routed earlier in the channel between
+   U301 and L301 (the order the router takes the nets), not by any single obstacle. VBAT itself (2.05 mm) is kept
+   narrow by L301.1 / L301.2 and BB_BOOT2's track for the same reason.
+5. To take to the corpus: `nd_corridor_end` (bridge `neckdown=True, start_necked=False, neck_rewiden=3,
+   neck_rewiden_end=True, neck_corridor_um=2000`, fork patch built as `-neck3`) as the arm with the largest gain at no
+   completion or DRC cost here; `nd_rewiden3` (per connection, `neck_rewiden=3`) as the second arm, watched for
+   completion. Not `nd_rewiden` or `nd_corridor` (completion). The fork patch must be merged into the fork (or the
+   corpus host must build `-neck3`) first.
 
 ## Sources
 
