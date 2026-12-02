@@ -278,19 +278,32 @@ class System:
         k = cols >= 0
         self.D = sp.csr_matrix((vals[k], (rows[k], cols[k])), shape=(net.n_br, self.nfree))
         self.DT = self.D.T.tocsr()
-        self._precond()
+        # the preconditioner's blocks couple the filaments of PATCH x PATCH cells; where they cannot be built or factored
+        # (a 121 x 91 mm cell window at 0.0625 mm, 4.5M nodes: MemoryError at 36 GB), 1 x 1 blocks keep the window at
+        # its resolution: the same converged solution, its factor a third smaller, more COCG iterations (precond_patch)
+        self.precond_patch = PATCH
+        try:
+            self._precond()
+        except MemoryError:
+            if PATCH <= 1:
+                raise
+            self.lu = self.Zn_inv = None
+            self.precond_patch = 1
+            self._precond(1)
 
-    def _precond(self):
-        """Zn: R + jw (zero-offset blocks of L_p) per bar stack; vias and parts diagonal."""
+    def _precond(self, patch=None):
+        """Zn: R + jw (zero-offset blocks of L_p) per bar stack of patch x patch cells (PATCH; a smaller patch takes the
+        centre of the Operator's (2 PATCH - 1)^2 near tables); vias and parts diagonal."""
         net, op, w = self.net, self.op, self.w
         rows, cols, vals = [], [], []
         C0 = {}
-        b = PATCH
+        b = patch or PATCH
+        cut = PATCH - b                             # the near tables' rows and columns outside a smaller patch
         dense = 0
         for o in ("x", "y"):
             C0[o] = np.zeros((len(net.subs), len(net.subs), 2 * b - 1, 2 * b - 1))
             for (r, q), c in op.centre[o].items():
-                C0[o][r, q] = c
+                C0[o][r, q] = c[cut:c.shape[0] - cut, cut:c.shape[1] - cut] if cut else c
         for o in ("x", "y"):
             f = net.fil[o]
             a0 = net.off[o]
