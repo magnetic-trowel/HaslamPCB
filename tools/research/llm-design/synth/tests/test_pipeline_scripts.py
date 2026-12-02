@@ -193,3 +193,15 @@ def test_edit_time_uses_commit_time_for_clean_tracked_files(tmp_path):
     assert pl.edit_time(tmp_path / "REVIEW.md") > pl.edit_time(tmp_path / "design.py")
     (tmp_path / "design.py").write_text("edited")             # an uncommitted edit counts by its mtime
     assert pl.edit_time(tmp_path / "design.py") > pl.edit_time(tmp_path / "REVIEW.md")
+
+
+def test_record_keeps_what_other_processes_recorded(tmp_path, monkeypatch):
+    """Two stages in separate processes: the later writer keeps the earlier one's result."""
+    pl = _load("pipeline")
+    monkeypatch.setattr(pl, "REPO", tmp_path)
+    (tmp_path / "d" / "obd").mkdir(parents=True)
+    a, b = pl.Ctx(tmp_path / "d" / "obd"), pl.Ctx(tmp_path / "d" / "obd")   # both read the empty status
+    a.record("warnings", False, "x")
+    b.record("physics", True, "y")
+    st = json.loads((tmp_path / "haslam-work" / "obd" / "pipeline" / "status.json").read_text())
+    assert set(st) == {"warnings", "physics"}
