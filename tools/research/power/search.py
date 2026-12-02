@@ -139,28 +139,10 @@ def _fills(src):
 
 
 def legalize_poses(b, cell, info, poses, fills=None):
-    """Member poses from elsewhere (a library template) made legal with haslam.stage.cells' legalizer: each mapped
-    member moves to its nearest legal pose; a member the template does not map keeps its pose if legal."""
+    """Member poses from elsewhere (a library template) made legal by haslam.stage.cells.legalize: each member to the
+    legal pose nearest the template's, in loop order with poses()' retry; a member put on the other side is unplaced."""
     from haslam.stage import cells as C
-    from haslam.stage.poses import Scene, _court, _order, movable
-    members = _order(cell, movable(b, cell, info))
-    clr = max(0.15, float(getattr(b.rules, "clearance", 0.0) or 0.0)) if b.rules else 0.2
-    sc = Scene(b, cell, info, members, clr, fills=fills)
-    placed, out, unplaced = [], {}, []
-    for fp in members:
-        x, y, r, side = poses.get(fp.uuid, (fp.x, fp.y, fp.rot, fp.side))
-        if side != fp.side:
-            unplaced.append(fp.ref)
-            continue
-        c0 = _court(fp, fp.x, fp.y, fp.rot)
-        size = math.hypot(c0.bounds[2] - c0.bounds[0], c0.bounds[3] - c0.bounds[1]) if c0 is not None else 2.0
-        got = C._legalize(sc, fp, x, y, r, placed, step=max(0.1, size / 40), max_shift=max(10.0, 1.5 * size))
-        if got is None:
-            unplaced.append(fp.ref)
-            continue
-        out[fp.uuid] = (got[0], got[1], got[2], fp.side)
-        placed.append((fp.uuid, _court(fp, got[0], got[1], got[2])))
-    return out, dict(unplaced=unplaced)
+    return C.legalize(b, cell, info, poses, fills=fills)
 
 
 def library_seeds(board_id, b, cell, k=3, library_dir=None):
