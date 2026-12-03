@@ -145,3 +145,18 @@ def test_corpus_board_adp2384():
     assert led["datasheet_part"] == "ADP2384"
     assert led["V_out_V"]["value"] == pytest.approx(3.3, rel=0.03)
     assert led["v_sw_max_V"]["value"] == 22 and led["V_in_V"]["interval"][1] == 20
+
+
+def test_thermal_facts_read_the_bottom_case_resistance_and_psi_from_the_table_row():
+    """Datasheets put theta_JC top and bottom (and psi_JB beside theta_JB) in one row; the library keeps one as the value
+    and the other in its conditions. theta_JA is never read (the JEDEC board's own path)."""
+    from haslam.stage.ledger import jc_bottom, psi_jb
+    rec = lambda typ, cond: (typ, typ, typ, "cite", cond)
+    assert jc_bottom(rec(26.2, "RthetaJC(top), RJE; RthetaJC(bot) 16.1 C/W (page 5)")) == 16.1
+    assert jc_bottom(rec(48.5, "Junction-to-case (top); bottom is 7.9 C/W")) == 7.9
+    assert jc_bottom(rec(29.8, "RGE 24 pin, RthetaJCtop; RthetaJCbot 2.2")) == 2.2
+    assert jc_bottom(rec(1.4, "junction-to-case (bottom); 18.7 C/W junction-to-case (top)")) == 1.4
+    assert jc_bottom(rec(39, "TSOT26")) is None
+    assert psi_jb(rec(13, "RthetaJB, RJE (psiJB 12.4, page 5)")) == 12.4
+    assert psi_jb(rec(19.0, "RthetaJB, RTE 16-pin WQFN (psiJB is 19)")) == 19.0
+    assert psi_jb(rec(7.5, "RthetaJB, RGZ (VQFN) 48 pin, JEDEC board")) is None
