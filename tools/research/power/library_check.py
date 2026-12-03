@@ -124,7 +124,7 @@ def report(a):
             continue
         p = row["point"]
         for arm in ARMS:
-            d = out / "runs" / arm / p
+            d = out / a.runs / arm / p
             m = measures(_recs(d))
             m["finished"] = bool(list(d.glob("*.pareto.json"))) if d.exists() else False
             res.setdefault(p, {})[arm] = m
@@ -166,6 +166,7 @@ def main(argv=None):
     p.add_argument("out_dir")
     p = sp.add_parser("report")
     p.add_argument("out_dir")
+    p.add_argument("--runs", default="runs", help="the runs folder under out_dir (runs2: the rerun with yardsticks)")
     a = ap.parse_args(argv)
     return {"plan": plan, "report": report}[a.cmd](a)
 
