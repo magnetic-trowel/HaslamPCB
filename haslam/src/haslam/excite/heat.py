@@ -21,9 +21,13 @@ Heat, per corner of the ledger (the DC band's operating point, haslam.excite.dc)
     load         V I of every load at its pads (an export through a connector leaves the board)
     ac           each part's loss from the switching harmonics (haslam.excite.spectrum), when given
 
-Each part's junction is its pads' mean temperature plus theta_jb P (a class prior by pin count); its
-bound is its class's rating above ambient. Ambient, the surface's cooling and theta_jb are flagged
-priors in the ledger; the intent file can state them.
+Each dissipating part is a junction node of the board's conduction network (haslam.em.thermal), its heat put there
+and joined to the cells under its pads through its junction-to-pads resistance R_jp (JUNCTION_KEYS: the datasheet's
+theta_JC(bottom), psi_JB or theta_JB through the facts, else a class prior by pin count), and to the ambient where it
+has a second way out (a heat sink on it, a module's own board); its bound is its class's rating above ambient. A
+switch's conduction loss and an inductor winding's loss rise with their junction's temperature (R_on(T), copper TCR),
+solved to the steady state together with the copper's own TCR (etc_solve). Ambient, the surface's cooling, R_jp and
+R_on's temperature coefficient are flagged priors in the ledger; the intent file can state them.
 """
 from __future__ import annotations
 
@@ -132,14 +136,58 @@ def sustained_A(intent, ref, rail=None, share=1.0):
     return t[0] * share if t[0] >= 0 else None
 
 
+# A part's junction-to-pads resistance without a datasheet value (K/W: typ, lo, hi), by pin count: the median and
+# quartiles of the verified theta_JB (JESD51-8) of the datasheet library's parts (the haslamsynth datasheet library, Dec 2026):
+# 41 packages of <= 8 pins (SOT-23, SOT-223, SOIC-8, WSON, HSOIC PowerPAD, TO-220/252; 5.3 .. 106 K/W) and 39 of more
+# (QFN, TSSOP, QFP; 4.4 .. 77 K/W). The class range it replaced (60, 30 .. 120 K/W for <= 8 pins) had no source and sat
+# above three quarters of the measured small packages.
+THETA_JB_PRIOR = {"small": (29.7, 16.4, 45.8), "large": (21.4, 13.0, 29.0)}
+
+
 def _theta_jb(npins):
-    """(typ, lo, hi) K/W junction to board by package size."""
-    return (60.0, 30.0, 120.0) if npins <= 8 else (20.0, 10.0, 40.0)
+    """(typ, lo, hi) K/W junction to board by package size (THETA_JB_PRIOR)."""
+    return THETA_JB_PRIOR["small" if npins <= 8 else "large"]
+
+
+# A part's junction-to-pads resistance R_jp (K/W): the package's own path from its die into the copper under it, which
+# the board's network then carries. The facts' keys in the order taken (JEDEC JESD51 package numbers, the part's
+# datasheet through the intent file); theta_JA is never one: it is the JEDEC test board's
+# (JESD51-2/-7) junction to air, mostly that board's own spreading and convection, which this network computes for
+# the board at hand.
+JUNCTION_KEYS = (
+    ("theta_jc_bot_C_W", "theta_JC(bottom) (JESD51-14): junction to the package's soldered face"),
+    ("psi_jb_C_W", "psi_JB (JESD51-12): junction over the board beside the package per watt; the pads stand for that "
+                   "board point, warmer than it, so an upper bound"),
+    ("theta_jb_C_W", "theta_JB (JESD51-8): junction to a ring-cooled board, which includes spreading in the board this "
+                     "network computes again: an upper bound"),
+)
+# A switch's on-resistance rises with its junction temperature, R_on(T) = R_on(T_ref) (1 + alpha (T - T_ref)), T_ref the
+# datasheet's 25 C. alpha (1/K: lo, typ, hi) without a datasheet curve: the slope of a straight line through the -40 C
+# and 125 C ends of integrated buck switches' R_DS(on) vs T_J curves over its own 25 C value: TPS56C230 (SLUSDE4A
+# Fig. 6-7) 0.00285 high side / 0.00283 low side, ADP2384 (Rev. 0 Fig. 16) 0.00316 / 0.00356, AP63205 (DS41326 Rev. 3-2
+# Fig. 9) 0.00415 / 0.00422; typical their median.
+R_ON_TC = (0.0028, 0.0034, 0.0042)
+R_ON_T_REF_C = 25.0
+
+
+def junction_param(bd, intent, ref):
+    """Param heat:<ref>.R_jp: the first of JUNCTION_KEYS the facts give for the part, else the class prior by pin count."""
+    why = ((intent or {}).get("provenance") or {}).get("why", {})
+    for key, basis in JUNCTION_KEYS:
+        iv = intent_value(intent, "parts", ref, key)
+        if iv:
+            src = why.get(f"parts.{ref}.{key}") or (((intent or {}).get("parts") or {}).get(ref) or {}).get("why") or "the facts"
+            return Param(f"heat:{ref}", "R_jp", *iv, "K/W", "intent", f"{basis} ({str(src)[:300]})")
+    npins = sum(1 for t in bd.net_of if t.rsplit(".", 1)[0] == ref)
+    typ, lo, hi = _theta_jb(npins)
+    return Param(f"heat:{ref}", "R_jp", typ, lo, hi, "K/W", "prior",
+                 f"junction to its pads by package size ({npins} pins; class range), no datasheet value: state "
+                 f"parts.{ref}.theta_jc_bot_C_W, psi_jb_C_W or theta_jb_C_W")
 
 
 def params(bd, dcp, P, intent=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's theta_jb."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient."""
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -175,21 +223,14 @@ def params(bd, dcp, P, intent=None):
     hot = {ld["ref"] for ld in dcp.loads if bd.part_kind.get(ld["ref"], ("",))[0] != "connector"}
     hot |= {sl["ref"] for sl in getattr(dcp, "self_loads", [])}
     for f in dcp.feeds.values():
-        # a cell's inductor heats by its winding's DC loss (lumped_heat): its theta_jb is a prior like any part's (it
+        # a cell's inductor heats by its winding's DC loss (lumped_heat): its R_jp is a prior like any part's (it
         # took the 2-pin class value at its typical point only, never sampled and never asked for)
-        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | {r for r, _ in _switch_parts(f["cell"], 0.5)} \
+        # (and the cell's external switch FETs, which take its switch losses: switch_parts)
+        hot |= {f["cell"]["ctrl"], f["cell"]["rect"], f["cell"].get("ind")} | {r for r, _, _ in switch_parts(f["cell"], 0.5)} \
             if f["kind"] == "cell" else \
             ({f["ref"]} if f["kind"] in ("linear", "switching") else set())
     for ref in sorted(r for r in hot if r):
-        iv = intent_value(intent, "parts", ref, "theta_jb_C_W")       # from the part's datasheet, via the facts
-        if iv:
-            why = ((intent or {}).get("provenance") or {}).get("why", {}).get(f"parts.{ref}.theta_jb_C_W")
-            out.append(Param(f"heat:{ref}", "theta_jb", *iv, "K/W", "intent", why or "the intent file"))
-            continue
-        npins = sum(1 for t in bd.net_of if t.rsplit(".", 1)[0] == ref)
-        typ, lo, hi = _theta_jb(npins)
-        out.append(Param(f"heat:{ref}", "theta_jb", typ, lo, hi, "K/W", "prior",
-                         f"junction to board by package size ({npins} pins; class range), no datasheet value"))
+        out.append(junction_param(bd, intent, ref))
     for f in dcp.feeds.values():
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
             iv = intent_value(intent, "parts", f["ref"], "R_on_ohm")
@@ -206,6 +247,12 @@ def params(bd, dcp, P, intent=None):
         out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
                    Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                          "switch on-resistance (integrated switch class range); no datasheet value"))
+        iv = intent_value(intent, "parts", c["ctrl"], "R_on_tc_per_K")
+        if (f"heat:{c['ctrl']}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
+            out.append(Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
+                       else Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", R_ON_TC[1], R_ON_TC[0], R_ON_TC[2], "1/K", "prior",
+                                  "switch R_on temperature coefficient from 25 C (three integrated bucks' R_DS(on) vs T_J "
+                                  "curves, heat.R_ON_TC); no datasheet curve: state parts.%s.R_on_tc_per_K" % c["ctrl"]))
     return out
 
 
@@ -239,7 +286,7 @@ def switching_loss(V, IL, v):
     return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
 
 
-def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None):
+def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     """{part ref: W} at one corner. cv: the DC band's corner (haslam.excite.dc); val: {(subject, name): value}
     of the heat parameters; inj: the DC flow's injections at this corner. losses: a dict that gets each
     part's loss alone (the heat without the loads' own consumption, which is the board's purpose, not a loss)."""
@@ -294,8 +341,10 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None):
                 # heat at the inductor already (lumped_heat, I_L^2 DCR from the DC flow), so the controller takes the
                 # rest. Counted at both, a 5 V 2 A converter at eta 0.9 put 1.31 W into the board for its 1.11 W loss
                 lw = min(loss - rw, IL ** 2 * winding_R(bd, c.get("ind")))
-                for ref, k_ in _switch_parts(c, D):
-                    add(ref, k_ * (loss - rw - lw))
+                # the stated loss has no breakdown into conduction and switching: the switches share it by the time
+                # each conducts (switch_parts)
+                for ref, kc, _ in switch_parts(c, D):
+                    add(ref, kc * (loss - rw - lw))
                 continue
             if c["cls"] == "buckboost":
                 # a 4-switch buck-boost: one switch of each leg is on at any time (two R_on in the inductor's path);
@@ -313,8 +362,15 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None):
             # guessed for a 13.5 V input, 2 MHz) read 6 W in a 3.3 V, 0.35 A buck: 1332 C at its junction
             cap = (1 / DC.ETA[0] - 1) * vo * I_out if vo and I_out > 0 else None
             k = min(1.0, cap / (w_c + w_r)) if cap is not None and w_c + w_r > 0 else 1.0
-            for ref, k_ in _switch_parts(c, D):
-                add(ref, k_ * k * w_c)
+            # each switch takes its own conduction (the share of cond its on-time carries) and the main switch the
+            # switching loss (it commutates; a synchronous FET turns on and off at its body diode's few hundred mV);
+            # an integrated switch is the controller's. R_on(T) follows the part that conducts.
+            w_sw = w_c - cond
+            alpha = val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1])
+            for ref, kc, main in switch_parts(c, D):
+                add(ref, k * (kc * cond + (w_sw if main else 0.0)))
+                if tsens is not None and k * kc * cond > 0:
+                    tsens.setdefault(ref, []).append((k * kc * cond, alpha, R_ON_T_REF_C))
             add(c["rect"], k * w_r)
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
@@ -342,6 +398,27 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None):
     for ref, w in (ac_parts or {}).items():
         add(ref, w)
     return out
+
+
+def switch_parts(c, D):
+    """[(part, share, is the main switch)] that a cell's switch losses heat: its external switch FETs where it has
+    them, else the controller (an integrated switch; a 4-switch stage with external legs, c["ext"], keeps the
+    controller, as before). The main switch (a buck's high side, a boost's low side) conducts I_L for D, a synchronous
+    rectifier FET (no rectifier diode) for 1 - D: the shares of the conduction loss (part_heat's cond, which counts D
+    with a rectifier diode and D + (1 - D) without), and of a stated efficiency's loss, which has no breakdown. A
+    controller driving external FETs dissipates its quiescent and gate-drive power, tens of mW: with the switches'
+    loss, obd-solar's 10-pin CN3767 (external PFET Q202) read 1.36 W and 225 C."""
+    boost = (c.get("top") or c["cls"]) in ("boost", "boost_led")
+    main, sync = (c.get("low"), c.get("high")) if boost else (c.get("high"), c.get("low"))
+    ext = bool(c.get("ext"))
+    main = main if main and not ext else c["ctrl"]
+    if c.get("rect"):
+        return [(main, 1.0, True)]
+    sync = sync if sync and not ext else c["ctrl"]
+    if sync == main:
+        return [(main, 1.0, True)]
+    D = min(max(D, 0.0), 1.0)
+    return [(main, D, True), (sync, 1.0 - D, False)]
 
 
 def unpriced_feeds(bd, dcp):
@@ -423,33 +500,50 @@ TCR_RUNAWAY_GAIN = 0.98  # a loop gain this close to 1 that has not converged: n
 
 
 def tcr_solve(th, Qp, Qc0, a0, t_sinks=None, tol=TCR_TOL_K, max_it=TCR_MAX_IT):
-    """Temperature rise with hot copper: the copper's heat Qc0 (I^2 R at T_REF_C, per cell) grows with each cell's
-    own temperature, Qc = Qc0 (a0 + ALPHA_CU T), a0 = 1 + ALPHA_CU (T_amb - T_REF_C), at the DC flow's current
-    pattern (its redistribution toward cooler parallel copper, a stabilizing second-order effect, is left out).
-    Picard iteration T <- th.solve(Qp + Qc(T)): its increments shrink by the loop gain g, the spectral radius of
-    ALPHA_CU Theta diag(Qc0) (Theta the board's thermal resistance matrix). g >= 1 has no fixed point: the
-    copper's resistance rises with its temperature faster than the board sheds the heat (thermal-physics.md,
-    'TCR feedback': dT = dT0 / (1 - alpha dT0) for one conductor).
-    Returns (T, Qc, dict(iters, gain, converged, runaway))."""
+    """Temperature rise with hot copper (etc_solve without junction heat). Returns (T, Qc, info)."""
+    T, _, Qc, _, info = etc_solve(th, Qp, Qc0, a0, t_sinks, tol=tol, max_it=max_it)
+    return T, Qc, info
+
+
+def etc_solve(th, Qp, Qc0, a0, t_sinks=None, pj=None, s=None, tol=TCR_TOL_K, max_it=TCR_MAX_IT):
+    """Temperature rise with hot copper and hot parts. The copper's heat Qc0 (I^2 R at T_REF_C, per cell) grows with
+    each cell's own temperature, Qc = Qc0 (a0 + ALPHA_CU T), a0 = 1 + ALPHA_CU (T_amb - T_REF_C), at the DC flow's
+    current pattern (its redistribution toward cooler parallel copper, a stabilizing second-order effect, is left
+    out). Each junction's heat (th's junction nodes) is pj at the ambient plus s (W/K) times its own rise: a switch's
+    conduction loss through R_on(T), an inductor winding's through its copper's TCR.
+    Picard iteration (T, T_J) <- th.solve_j(Qp + Qc(T), pj + s T_J): its increments shrink by the loop gain g, the
+    spectral radius of the network's thermal resistance times the loss's temperature slopes. g >= 1 has no fixed
+    point: losses rise with temperature faster than the board sheds the heat (thermal-physics.md, 'TCR feedback':
+    dT = dT0 / (1 - alpha dT0) for one conductor; for a switch, alpha_Ron R_th P_cond >= 1).
+    Returns (T, T_J, Qc, junction heat, dict(iters, gain, converged, runaway, dT, dTJ))."""
     ALPHA_CU = MAT.ALPHA_CU
-    T = T0 = th.solve(Qp + a0 * Qc0, t_sinks)
-    if not np.any(Qc0):
-        return T, a0 * Qc0, dict(iters=0, gain=0.0, converged=True, runaway=False, dT=0.0)
+    nj = len(getattr(th, "junctions", ()) or ())
+    pj = np.zeros(nj) if pj is None else np.asarray(pj, float)
+    s = np.zeros(nj) if s is None else np.asarray(s, float)
+    T, TJ = th.solve_j(Qp + a0 * Qc0, pj, t_sinks)
+    T0, TJ0 = T, TJ
+
+    def out(it, g, conv, run):
+        return (T, TJ, Qc0 * (a0 + ALPHA_CU * T), pj + s * TJ,
+                dict(iters=it, gain=g, converged=conv, runaway=run, dT=float(np.max(T - T0)),
+                     dTJ=float(np.max(TJ - TJ0)) if nj else 0.0))
+    if not np.any(Qc0) and not np.any(s):
+        return out(0, 0.0, True, False)
     prev, g, it = None, 0.0, 0
     for it in range(1, max_it + 1):
-        Tn = th.solve(Qp + Qc0 * (a0 + ALPHA_CU * T), t_sinks)
+        Tn, TJn = th.solve_j(Qp + Qc0 * (a0 + ALPHA_CU * T), pj + s * TJ, t_sinks)
         d = float(np.max(np.abs(Tn - T)))
+        if nj:
+            d = max(d, float(np.max(np.abs(TJn - TJ))))
         if prev:
             g = d / prev
-        T = Tn
+        T, TJ = Tn, TJn
         if d < tol:
-            return T, Qc0 * (a0 + ALPHA_CU * T), dict(iters=it, gain=g, converged=True, runaway=False,
-                                                      dT=float(np.max(T - T0)))
+            return out(it, g, True, False)
         if not np.isfinite(d) or (it >= 3 and g >= 1.0):
             break
         prev = d
-    return T, Qc0 * (a0 + ALPHA_CU * T), dict(iters=it, gain=g, converged=False, dT=float(np.max(T - T0)),
-                                              runaway=bool(not np.isfinite(g) or g >= TCR_RUNAWAY_GAIN))
+    return out(it, g, False, bool(not np.isfinite(g) or g >= TCR_RUNAWAY_GAIN))
 
 
 def _net_factors(m, Qc, Qc0):
@@ -466,24 +560,6 @@ def _net_factors(m, Qc, Qc0):
 def cell_current_param(P, src):
     """The cell's I_A ledger parameter (haslam.excite.params), or None."""
     return next((p for p in (P.get(src) or {}).values() if getattr(p, "name", "") == "I_A"), None)
-
-
-def _switch_parts(c, D):
-    """[(part, share)] that a cell's switch losses heat: its external switch FETs where it has them, else the
-    controller. The main switch (a buck's high side, a boost's low side) conducts for D, a synchronous rectifier FET of
-    its own (no rectifier diode) for 1 - D; a share whose FET is the controller's (integrated) stays at the controller.
-    A controller driving external FETs dissipates its quiescent and gate-drive power, tens of mW; given the switches'
-    conduction and switching loss, obd-solar's 10-pin CN3767 (external PFET Q202) read 1.36 W and 225 C once its
-    charge current was modelled (FRICTION.md #56). A 4-switch stage with external legs (c["ext"]) keeps the
-    controller, as before."""
-    boost = (c.get("top") or c["cls"]) in ("boost", "boost_led")
-    main, sync = (c.get("low"), c.get("high")) if boost else (c.get("high"), c.get("low"))
-    if c.get("ext") or not main or main == c["ctrl"]:
-        return [(c["ctrl"], 1.0)]
-    D = min(max(D, 0.0), 1.0)
-    if c.get("rect") or not sync:
-        return [(main, 1.0)]
-    return [(main, D), (sync if sync != main else c["ctrl"], 1.0 - D)]
 
 
 def idle_cells(bd, cell_out):
@@ -694,12 +770,52 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             js, is_ = [q[1] for q in cells], [q[2] for q in cells]
             a = max(a, (max(js) - min(js) + 1) * (max(is_) - min(is_) + 1) * m.pitch ** 2)
         areas[fp.ref] = a
-    U, Tj, Rj, Lp = {}, {}, {}, {}
+    U, Tj, Rj, Lp, La = {}, {}, {}, {}, {}
+    # every corner's heat first: the network carries one junction node per part that dissipates at any corner
+    per = []
+    for c in range(ncp):
+        val = hc[c]
+        V, info = res[c]
+        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape)       # I^2 R at T_REF_C
+        lc, ts = {}, {}
+        heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc,
+                         tsens=ts)
+        # the lumped parts' own DC loss at their pads (part_heat leaves inductors, ferrites and resistors
+        # to the copper model, whose bars and vias alone never counted them); an inductor's winding is its own loss
+        # (loss.part) and its copper's resistance rises with the winding's temperature (copper TCR from T_REF_C)
+        for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
+            heat[ref] = heat.get(ref, 0.0) + w
+            if kinds.get(ref) == "L":
+                lc[ref] = lc.get(ref, 0.0) + w
+                ts.setdefault(ref, []).append((w, MAT.ALPHA_CU, MAT.T_REF_C))
+        per.append((Qc0, heat, lc, ts))
+    jrefs = sorted({r for _, heat, _, _ in per for r, w in heat.items() if w > 0 and pads_of.get(r)})
+    jk = {r: k for k, r in enumerate(jrefs)}
+    npins_of = {}
+    for t in m.terminals:
+        npins_of[t.rsplit(".", 1)[0]] = npins_of.get(t.rsplit(".", 1)[0], 0) + 1
+
+    def jlinks(val, h):
+        """[(G junction to its pads, G junction to the ambient)] per junction at a corner: 1 / R_jp, and a second way
+        out where the part has one (a heat sink on it: theta_JC + theta_CS + theta_SA; a module's own board, cooled
+        from both faces: h x 2 x its area), in parallel."""
+        out = []
+        for ref in jrefs:
+            R = val.get((f"heat:{ref}", "R_jp"), _theta_jb(npins_of.get(ref, 2))[0])
+            ga = 0.0
+            if ref in part_sinks and (f"heat:{ref}", "R_sink") in val:
+                ga += 1.0 / val[(f"heat:{ref}", "R_sink")]
+            if bd.part_kind.get(ref, ("",))[0] == "module" or areas.get(ref, 0.0) >= MODULE_AREA_MM2:
+                ga += h * 2 * areas.get(ref, 0.0) * 1e-6
+            out.append((1.0 / max(R, 1e-6), ga))
+        return out
     th_cache = {}
+    extra = [0.0] * ncp           # the parts' loss at their junction temperature over the same at ambient (W)
     for c in range(ncp):
         val = hc[c]
         h = round(val[("heat", "h_W_m2K")], 3)
-        sinks, t_sinks, key = [], [], [h]
+        Tamb = val[("heat", "T_amb_C")]
+        sinks, t_sinks = [], []
         for k, li, mask, tc in regions:
             if (f"heat:sink{k}", "G_W_K") in val:
                 G = val[(f"heat:sink{k}", "G_W_K")]
@@ -707,61 +823,39 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             else:
                 G = val[(f"heat:sink{k}", "h_W_m2K")]
                 sinks.append((li, mask * (G * (m.pitch * 1e-3) ** 2)))
-            t_sinks.append((tc[0] - val[("heat", "T_amb_C")]) if tc else 0.0)
-            key.append(round(G, 6))
-        key = tuple(key)
-        # one factorization, at the first corner (the typical point); every other corner's cooling differs only on
-        # the diagonal and is solved on it by preconditioned CG (factoring each corner took most of this band's time)
+            t_sinks.append((tc[0] - Tamb) if tc else 0.0)
+        jl = jlinks(val, h)
+        # one factorization, at the first corner (the typical point); every other corner's cooling and junction links
+        # differ by a small symmetric change and are solved on it by preconditioned CG
         if "base" not in th_cache:
-            th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links)
-        th = th_cache["base"] if c == 0 else th_cache["base"].variant(h=h, sinks=sinks)
-        V, info = res[c]
-        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape)       # I^2 R at T_REF_C
-        Q = np.zeros(m.lab.shape)                                    # the parts' heat
-        lc = {}
-        heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc)
+            th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links,
+                                          junctions=[(pads_of[r], G, Ga) for r, (G, Ga) in zip(jrefs, jl)])
+        th = th_cache["base"] if c == 0 else th_cache["base"].variant(h=h, sinks=sinks, junctions=jl)
+        Qc0, heat, lc, ts = per[c]
         for ref, w in lc.items():
             Lp.setdefault(ref, [0.0] * ncp)[c] = w
-        # the lumped parts' own DC loss at their pads (part_heat leaves inductors, ferrites and resistors
-        # to the copper model, whose bars and vias alone never counted them)
-        for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
-            heat[ref] = heat.get(ref, 0.0) + w
+        # each junction's heat at the ambient, and how fast it grows with the junction's rise (W/K): a switch's
+        # R_on(T) = R_on(T_ref) (1 + alpha (T - T_ref)), an inductor winding's copper likewise
+        Pj = np.array([heat.get(r, 0.0) for r in jrefs])
+        S = np.zeros(len(jrefs))
+        for r, lst in ts.items():
+            for w, a, tr in lst:
+                if r in jk:
+                    S[jk[r]] += w * a
+                    Pj[jk[r]] += w * a * (Tamb - tr)
+        a0 = 1.0 + MAT.ALPHA_CU * (Tamb - MAT.T_REF_C)
+        T, TJ, Qc, Pjt, tcr = etc_solve(th, np.zeros(m.lab.shape), Qc0, a0, t_sinks, pj=Pj, s=S)
+        for r, lst in ts.items():
+            t_j = Tamb + (float(TJ[jk[r]]) if r in jk else 0.0)
+            hot = sum(w * a * (t_j - tr) for w, a, tr in lst)
+            amb = sum(w * a * (Tamb - tr) for w, a, tr in lst)
+            Lp.setdefault(r, [0.0] * ncp)[c] = lc.get(r, 0.0) + hot
+            La.setdefault(r, [0.0] * ncp)[c] = lc.get(r, 0.0) + amb
+            extra[c] += hot - amb
         if c == 0 and power_out is not None:
             power_out.update(heat)
-        for ref, w in heat.items():
-            cells = pads_of.get(ref)
-            if cells:
-                for (l, j, i) in cells:
-                    Q[l, j, i] += w / len(cells)
-        a0 = 1.0 + MAT.ALPHA_CU * (val[("heat", "T_amb_C")] - MAT.T_REF_C)
-        T, Qc, tcr = tcr_solve(th, Q, Qc0, a0, t_sinks)
-        # A part with a second way out for its heat besides its pads: a heat sink on it (junction to air through
-        # theta_JC + theta_CS + theta_SA), or a module's own board, cooling from both faces (h x 2 x its area).
-        # That path (R) runs beside the one into the carrier (theta_JB, then the carrier's rise per watt under
-        # its pads), which therefore takes R / (R + theta_JB + R_board) of the heat.
-        mods = {}
-        for ref, w in heat.items():
-            cells = pads_of.get(ref)
-            if not cells or w <= 0:
-                continue
-            rs = []
-            if ref in part_sinks and (f"heat:{ref}", "R_sink") in val:
-                rs.append(val[(f"heat:{ref}", "R_sink")])
-            area = areas.get(ref, 0.0)
-            if bd.part_kind.get(ref, ("",))[0] == "module" or area >= MODULE_AREA_MM2:
-                rs.append(1.0 / max(h * 2 * area * 1e-6, 1e-9))
-            if not rs:
-                continue
-            r = 1.0 / sum(1.0 / x for x in rs)
-            rise = max(float(np.mean([T[l, j, i] for (l, j, i) in cells])), 1e-3)
-            npins = len({t for t in m.terminals if t.rsplit(".", 1)[0] == ref})
-            tjb = val.get((f"heat:{ref}", "theta_jb"), _theta_jb(npins)[0])
-            f = r / (r + tjb + rise / w)
-            mods[ref] = f
-            for (l, j, i) in cells:
-                Q[l, j, i] -= (1 - f) * w / len(cells)
-        if mods:
-            T, Qc, tcr = tcr_solve(th, Q, Qc0, a0, t_sinks)
+            for r, k in jk.items():
+                power_out[r] = float(Pjt[k])
         if tcr_out is not None:
             q0 = float(Qc0.sum())
             tcr_out.setdefault("factor", [1.0] * ncp)[c] = float(Qc.sum()) / q0 if q0 > 0 else a0
@@ -774,30 +868,26 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                 hot = _net_factors(m, Qc, Qc0)
                 tcr_out.setdefault("runaway", []).append(dict(
                     corner=c, runaway=tcr["runaway"], gain=round(tcr["gain"], 3),
-                    T_max_C=round(float(T.max()) + val[("heat", "T_amb_C")], 1), T_amb_C=val[("heat", "T_amb_C")],
+                    T_max_C=round(max(float(T.max()), float(TJ.max()) if len(TJ) else 0.0) + Tamb, 1), T_amb_C=Tamb,
                     copper_W_at_20C=round(float(Qc0.sum()), 4),
-                    nets=[n for n, _ in sorted(hot.items(), key=lambda kv: -kv[1])[:6]]))
-        Tamb = val[("heat", "T_amb_C")]
-        for ref, w in heat.items():
-            cells = pads_of.get(ref)
-            if not cells:
-                continue
+                    nets=[n for n, _ in sorted(hot.items(), key=lambda kv: -kv[1])[:6]],
+                    parts=[jrefs[k] for k in np.argsort(-TJ)[:4]] if len(TJ) else []))
+        for ref, k in jk.items():
             kind = bd.part_kind.get(ref, ("",))[0]
             Tmax = T_MAX.get(kind, 85.0)
-            npins = len({t for t in m.terminals if t.rsplit(".", 1)[0] == ref})
-            tj = val.get((f"heat:{ref}", "theta_jb"), _theta_jb(npins)[0])
-            # a sinked part's junction sits theta_JB above its pads for the share that goes into the board
-            dT = float(np.mean([T[l, j, i] for (l, j, i) in cells])) + tj * w * mods.get(ref, 1.0)
+            dT = float(TJ[k])
             U.setdefault(ref, [0.0] * ncp)[c] = dT / max(Tmax - Tamb, 1.0)
             Tj.setdefault(ref, [0.0] * ncp)[c] = Tamb + dT
             Rj.setdefault(ref, [0.0] * ncp)[c] = max(dT, 0.0)
+    if tcr_out is not None:
+        tcr_out["part_extra_W"] = extra
     rows = []
     for ref, us in U.items():
         for c in range(ncp):
             tot[c] += HA.phi(us[c])
         rows.append(dict(observer=f"heat:{ref}", source="dc", kind="heat", u=us[0], u_lo=min(us), u_hi=max(us),
                          T_C=round(Tj[ref][0], 1), T_hi_C=round(max(Tj[ref]), 1),
-                         basis=f"junction (pads' mean + theta_jb P) against {T_MAX.get(bd.part_kind.get(ref, ('',))[0], 85.0):g} C"))
+                         basis=f"junction (its node in the board's network, joined to its pads through R_jp) against {T_MAX.get(bd.part_kind.get(ref, ('',))[0], 85.0):g} C"))
     if obs_out is not None:
         for ref, ts in Tj.items():
             kind = bd.part_kind.get(ref, ("",))[0]
@@ -820,9 +910,11 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             QT.check(obs_out[-1])
         for ref, ws in Lp.items():
             obs_out.append(dict(id="loss.part", unit="W", values=[float(w) for w in ws], u=[0.0] * ncp,
-                                scope=dict(kind="part_loss", observer=f"loss:{ref}", source="dc", part=ref, parts=[ref]),
+                                scope=dict(kind="part_loss", observer=f"loss:{ref}", source="dc", part=ref, parts=[ref],
+                                           **({"loss_at_ambient": [float(w) for w in La[ref]]} if ref in La else {})),
                                 reference=dict(value=None, basis="none: a loss is priced, not bounded"),
-                                label=f"dissipation of {ref} (switching, conduction, rectification, linear drop)"))
+                                label=f"dissipation of {ref} (switching, conduction, rectification, linear drop, winding)"
+                                      + (" at its junction temperature" if ref in La else "")))
             QT.check(obs_out[-1])
     if tcr_out is not None and tcr_out.get("factor"):
         fs, gs = tcr_out["factor"], tcr_out["gain"]
@@ -830,9 +922,15 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                      f"copper loss x{fs[0]:.3f} at the typical corner, x{max(fs):.3f} at the worst; hot copper raised "
                      f"temperatures by up to {max(tcr_out.get('dT', [0.0])):.2f} K over copper at ambient; loop gain up to "
                      f"{max(gs):.3f} where measured (1 = thermal runaway)")
+        ex = tcr_out.get("part_extra_W") or [0.0]
+        if any(ex):
+            notes.append(f"thermal: part losses at their junction temperature (switch R_on(T), inductor winding copper TCR, "
+                         f"fixed point): +{ex[0] * 1e3:.2f} mW over the same parts at ambient at the typical corner, "
+                         f"+{max(ex) * 1e3:.2f} mW at the worst")
         for r in tcr_out.get("runaway", []):
-            notes.append(f"thermal: {'RUNAWAY' if r['runaway'] else 'not converged'} at corner {r['corner']}: copper loop gain "
+            notes.append(f"thermal: {'RUNAWAY' if r['runaway'] else 'not converged'} at corner {r['corner']}: electro-thermal loop gain "
                          f"{r['gain']} (no steady state at >= {TCR_RUNAWAY_GAIN}), {r['T_max_C']} C and rising; hottest copper "
-                         f"on {', '.join(r['nets'])}")
+                         f"on {', '.join(r['nets'])}; hottest parts {', '.join(r.get('parts') or [])}")
     log(f"thermal: {len(U)} dissipating parts, {ncp} corners in {time.time() - t0:.1f}s")
     return rows
+

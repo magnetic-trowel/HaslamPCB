@@ -107,3 +107,25 @@ def test_field_harm_within_the_mesh_error_band_gets_a_hazard():
     assert [(h["objects"][0], h["severity"]) for h in hz] == [("ovs:Q1", "info"), ("sup:U3", "warn")]
     assert hz[1]["category"] == "electrical" and hz[0]["evidence"]["error_band"] == [-0.05, 0.16]
     assert bias_hazards(harms, 0.125) == []          # half the pitch, half the band: 0.97 and 1.1 lie outside it
+
+
+def test_a_switch_whose_loss_rises_with_its_junction_settles_at_the_closed_form():
+    """One junction of thermal resistance R from a board kept at ambient (a cold plate): heat P0 + s T_J, so
+    T_J = P0 R / (1 - s R); s R >= 1 has no steady state (runaway)."""
+    from haslam.em import thermal as TH
+    from haslam.em.mesh import Layer, Mesh
+    from haslam.excite import heat as H
+    m = Mesh.over(0, 0, 4, 4, 1.0, [Layer("T", 0, 0.035, 1)])
+    m.rect(0, "A", 0, 0, 4, 4)
+    ny, nx = m.lab.shape[1:]
+    sink = [(0, np.full((ny, nx), 1e6))]              # the board at ambient
+    R = 20.0
+    th = TH.Thermal(m, [], h=10.0, k_fr4=0.0, sinks=sink, junctions=[([(0, 1, 1)], 1 / R, 0.0)])
+    Q0 = np.zeros(m.lab.shape)
+    for s, ok in ((0.01, True), (0.06, False)):
+        T, TJ, Qc, Pj, info = H.etc_solve(th, Q0, Q0, 1.0, pj=[0.5], s=[s], tol=1e-6)
+        if ok:
+            assert info["converged"] and TJ[0] == pytest.approx(0.5 * R / (1 - s * R), rel=1e-4)
+            assert Pj[0] == pytest.approx(0.5 + s * TJ[0], rel=1e-9)
+        else:
+            assert not info["converged"] and info["runaway"]

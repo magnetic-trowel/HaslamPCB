@@ -965,7 +965,7 @@ def test_a_stated_efficiency_is_not_counted_twice_at_the_inductor():
     assert H.winding_R(NS(circuit=c), "L1") == pytest.approx(0.05)
 
 
-def test_a_cells_inductor_has_a_sampled_theta_jb_prior():
+def test_a_cells_inductor_has_a_sampled_junction_prior():
     """A cell's inductor heats (I_L^2 DCR at its pads), but heat.params gave it no theta_jb: its junction took the
     2-pin class value at the typical point at every corner, and the ledger never asked for it."""
     from types import SimpleNamespace as NS
@@ -975,8 +975,8 @@ def test_a_cells_inductor_has_a_sampled_theta_jb_prior():
     dcp = NS(loads=[], self_loads=[], feeds={"5V": dict(kind="cell", cell=cell, ref="U1")})
     bd = NS(part_kind={}, net_of={"L1.1": "SW", "L1.2": "5V", "U1.1": "VIN"})
     ps = {(p.subject, p.name): p for p in H.params(bd, dcp, {}, {})}
-    p = ps[("heat:L1", "theta_jb")]
-    assert (p.typ, p.lo, p.hi, p.source) == (60.0, 30.0, 120.0, "prior")
+    p = ps[("heat:L1", "R_jp")]          # junction to its pads (was theta_jb)
+    assert (p.typ, p.lo, p.hi, p.source) == (*H.THETA_JB_PRIOR["small"], "prior")
 
 
 def test_a_regulator_whose_rail_voltage_is_unknown_is_not_priced_and_is_named():
@@ -1000,3 +1000,21 @@ def test_a_regulators_stated_own_draw_that_the_plan_cannot_use_is_said():
     """parts.<ref>.I_A on a linear regulator (its own draw) was dropped from the DC plan without a word."""
     pl = _board_plan({"nets": {"VIN": {"V_V": 5.0}}, "parts": {"U1": {"I_A": 0.005}}})
     assert any("not used for a regulator's own draw" in n and "U1" in n for n in pl.notes)
+
+
+def test_a_cells_switch_has_an_on_resistance_temperature_coefficient():
+    """R_on(T) = R_on(25 C) (1 + alpha (T - 25)): alpha is a ledger parameter per controller, from the facts
+    (parts.<ref>.R_on_tc_per_K, a datasheet's R_DS(on) vs T_J curve) or the flagged class prior heat.R_ON_TC."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite import heat as H
+    cell = dict(id="c", cls="buck", src="cell:c", vin="VIN", vout="5V", sw="SW", ctrl="U1", rect=None, ind="L1")
+    dcp = NS(loads=[], self_loads=[], feeds={"5V": dict(kind="cell", cell=cell, ref="U1")})
+    bd = NS(part_kind={}, net_of={"L1.1": "SW", "L1.2": "5V", "U1.1": "VIN"})
+    ps = {(p.subject, p.name): p for p in H.params(bd, dcp, {}, {})}
+    p = ps[("heat:U1", "R_on_tc_per_K")]
+    assert (p.lo, p.typ, p.hi, p.source) == (*H.R_ON_TC, "prior")
+    ps = {(p.subject, p.name): p for p in H.params(bd, dcp, {}, {"parts": {"U1": {"R_on_tc_per_K": 0.0028,
+                                                                                   "theta_jc_bot_C_W": 16.1}}})}
+    assert ps[("heat:U1", "R_on_tc_per_K")].typ == 0.0028 and ps[("heat:U1", "R_on_tc_per_K")].source == "intent"
+    assert ps[("heat:U1", "R_jp")].typ == 16.1 and "JESD51-14" in ps[("heat:U1", "R_jp")].basis
