@@ -182,15 +182,16 @@ def main():
         if a.facts != "ledger" and not a.load:
             return None
         from haslam.intent import facts as F
-        from haslam.stage.ledger import thermal_facts
         base, _ = F.for_board(path)
         f = copy.deepcopy(F.facts_of(base) or {})
         for spec in a.load or []:
             # a what-if load: parts.<REF>.I_sustained_A_by_rail.<NET> = A (the stage at a stated output current)
             ref, net, amps = spec.rsplit(":", 2)
-            f.setdefault("parts", {}).setdefault(ref, {}).setdefault("I_sustained_A_by_rail", {})[net] = float(amps)
+            for key in ("I_A_by_rail", "I_sustained_A_by_rail"):     # the DC band's range and the heat band's draw
+                f.setdefault("parts", {}).setdefault(ref, {}).setdefault(key, {})[net] = float(amps)
         if a.facts != "ledger":
             return f
+        from haslam.stage.ledger import thermal_facts
         for ref, d in thermal_facts(b, cell).items():
             d = {k: v for k, v in d.items() if k != "exposed_pad"}
             f.setdefault("parts", {}).setdefault(ref, {}).update({k: v for k, v in d.items() if k not in f["parts"][ref]})
