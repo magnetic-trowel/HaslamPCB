@@ -132,9 +132,17 @@ def sustained_A(intent, ref, rail=None, share=1.0):
     return t[0] * share if t[0] >= 0 else None
 
 
+# A part's junction-to-pads resistance without a datasheet value (K/W: typ, lo, hi), by pin count: the median and
+# quartiles of the verified theta_JB (JESD51-8) of the datasheet library's parts (haslam.stage.ledger.library, Dec 2026):
+# 41 packages of <= 8 pins (SOT-23, SOT-223, SOIC-8, WSON, HSOIC PowerPAD, TO-220/252; 5.3 .. 106 K/W) and 39 of more
+# (QFN, TSSOP, QFP; 4.4 .. 77 K/W). The class range it replaced (60, 30 .. 120 K/W for <= 8 pins) had no source and sat
+# above three quarters of the measured small packages.
+THETA_JB_PRIOR = {"small": (29.7, 16.4, 45.8), "large": (21.4, 13.0, 29.0)}
+
+
 def _theta_jb(npins):
-    """(typ, lo, hi) K/W junction to board by package size."""
-    return (60.0, 30.0, 120.0) if npins <= 8 else (20.0, 10.0, 40.0)
+    """(typ, lo, hi) K/W junction to board by package size (THETA_JB_PRIOR)."""
+    return THETA_JB_PRIOR["small" if npins <= 8 else "large"]
 
 
 def params(bd, dcp, P, intent=None):
