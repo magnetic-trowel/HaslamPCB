@@ -45,9 +45,24 @@ def _LR(info, f_fund, f_edge):
     return info["lcu"][f_edge], info["rcu"][f_fund]
 
 
+# The least copper a closed loop has between its distinct pads, from the most compact geometry a board can have:
+# - L: a loop over its return plane stores at least mu0 h l / w (parallel plates). With the thinnest default prepreg
+#   (JLC 3313, h = 0.0994 mm), an 0201 pair's pad span (l = 0.5 mm) and a 1 mm wide path, that is 63 pH.
+# - R: the current between two distinct terminals crosses copper at least one terminal size long: in a sheet, the
+#   spreading resistance between two pads one pad apart, R_sq / pi x ln(2) = 0.11 mOhm in 35 um copper (R_sq =
+#   0.49 mOhm), 0.054 mOhm in 70 um.
+# L_MIN_H and R_MIN_OHM sit about 60x and 50x below those. A window whose copper reads below them carries no loop
+# current: its pieces are open in the window (the solve skips open pieces, so the pattern closes only through the parts'
+# models and the copper's capacitance) or the loop closes outside it. obd-solar's U201 buck read 1.9e-14 H and 1.3e-9
+# ohm there, its observer's z a 150 pF capacitance: 3 to 5 orders below the floors, while the closed loops quoted here
+# read 3-28 nH and 16-141 mOhm. Any floor in that gap sorts the same windows, so its exact value changes no result.
+L_MIN_H = 1e-12
+R_MIN_OHM = 1e-6
+
+
 def _physical(L, R):
-    """A window value a loop can have: 0 < L < 1 uH and 0 < R < 100 ohm."""
-    return 0 < L < 1e-6 and 0 < R < 100
+    """A window value a loop can have: L_MIN_H < L < 1 uH and R_MIN_OHM < R < 100 ohm."""
+    return L_MIN_H < L < 1e-6 and R_MIN_OHM < R < 100
 
 
 def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max_cells=MAX_CELLS, log=print, only=None,
@@ -208,6 +223,9 @@ def unphysical(L, R, V, I, f_edge):
     V = abs(V)          # the load's V / I is a magnitude: a -12 V cell's loop is judged as a +12 V one's (signed, never)
     if L <= 0:
         return f"L_loop {L * 1e9:.3g} nH is not positive: the window misses where the loop closes"
+    if L < L_MIN_H or R < R_MIN_OHM:
+        return (f"L_loop {L * 1e9:.3g} nH, R {R * 1e3:.3g} mOhm: the copper carries no loop current (the loop is "
+                f"open in the window or closes outside its copper)")
     if V > 0 and I > 0 and (R > OPEN_R_FRAC * V / I or L * 2 * math.pi * f_edge > V / I):
         return f"R {R:.3g} ohm or X {L * 2 * math.pi * f_edge:.3g} ohm above the load's V / I = {V / I:.3g} ohm"
     return None
