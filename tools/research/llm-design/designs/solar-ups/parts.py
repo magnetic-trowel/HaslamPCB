@@ -168,7 +168,8 @@ FIREBEETLE = IC(
                          "mm, two 2.54 mm rows 22.86 mm apart)"},
     notes="The module plugs in; JLC places the two headers (J1x, see BOM). Not soldered by JLC.",
     fields={"Assembly": "plug-in module, not in the JLC BOM"},
-    haslam=dict(I_A=(0.002, 0.03, 0.35), why="ESP32-C6: light sleep with Wi-Fi DTIM ~2-30 mA average, TX peaks "
+    haslam=dict(I_A=(0.002, 0.03, 0.35), core_I_A=(0.1, 0.25, 0.35), core_t_s=(1e-6, 2e-6, 5e-6), core_f_Hz=(1.0, 10.0, 100.0),
+                why="core step = the Wi-Fi TX burst seen at the module pins (its own decoupling and the TPS62A02 output caps slow the edge to us), repeated per DTIM beacon; ESP32-C6: light sleep with Wi-Fi DTIM ~2-30 mA average, TX peaks "
                                               "~350 mA [S, Espressif ESP32-C6 datasheet typical]"))
 
 # ---------------------------------------------------------------------------------------------
