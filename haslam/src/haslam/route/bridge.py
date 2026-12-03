@@ -505,7 +505,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     finally:
         report["opts"] = {k: v for k, v in opts.items()
                           if k not in ("crit_zones", "fixed_uuids", "severities", "soft_fixed", "physics_guard",
-                                       "intent")}
+                                       "intent", "stage_soft", "stage_ports")}
         report["seconds"] = round(clock_now() - t_start, 2)
         if own_wd and not opts.get("keep"):
             shutil.rmtree(wd, ignore_errors=True)

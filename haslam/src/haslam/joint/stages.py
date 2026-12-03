@@ -81,6 +81,11 @@ STAGE_KEYS = frozenset({
     "keep_input_locks",   # routing the task input has locked stays locked through every route (a held layout's copper,
                           # haslam.module); off: after each route all locked routing but critical copper is unlocked
     "portfolio_routers", "portfolio_first_s", "portfolio_growth",
+    # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; all off unless stage_modules is set)
+    "stage_modules",      # folder of stage modules (*.module.json, or <board id>/*.module.json): rigid macros, held copper
+    "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
+    "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
+    "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
     # evaluation
     "drc_timeout",
 })
@@ -108,6 +113,10 @@ class HaslamStages:
         self.edge_parts = set()
         self.relations = None            # the intent's relations as placement compiled them (relations_status)
         self.relations_defaults = None
+        self._stage_mods = []            # (path, module) of the held power stages (haslam.stage.integrate; opt-in)
+        self._stage_cells = set()
+        self._stage_locks = set()        # their locked vias: kept locked through every route
+        self.stage_report = {}
         self.relations_error = None
 
     def relations_status(self, board_path):
@@ -183,6 +192,14 @@ class HaslamStages:
         opts = dict(self.opts)
         if self.opts.get("budget_s") and "next_stage_s" not in opts:
             opts["next_stage_s"] = max(0.0, float(self.opts["budget_s"]) - float(time_s))
+        smods = None
+        if self.opts.get("stage_modules"):      # opt-in (M3): synthesized power stages as rigid macros
+            from haslam.stage import integrate as SI
+            files = SI.module_files(self.input, self.opts["stage_modules"])
+            self.stage_report = dict(modules=[f.name for f in files])
+            if files:
+                smods = SI.load_modules(files)
+                opts.update(stage_module_dir=str(SI.placer_dir(files, self.wd)), stage_rigid=True)
         res = place(board, seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
                     log=lambda m: self.log(f"place: {m}"), edge_mate=bool(self.opts.get("edge_mate")),
                     angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
@@ -193,6 +210,8 @@ class HaslamStages:
             shutil.copy2(self.input, out)
             _project(self.input, out)
         rep = res.report
+        if smods:
+            self._hold(out, smods, rep)
         for h in rep.get("hazards") or []:
             if h.get("code") == "input_locked_errors":
                 self.place_hz[h["code"]] = h
@@ -216,6 +235,81 @@ class HaslamStages:
                                channel=rep.get("channel_term"),
                                stops=place_stops(rep)))
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
+
+    def _hold(self, placed, mods, place_rep):
+        """M3: the stages' hot-loop copper written at their placed anchors (haslam.stage.integrate.hold), in place."""
+        from haslam.route import critical_write as W
+        from haslam.stage import integrate as SI
+        before = {r["uuid"] for r in W.routing(placed)}
+        held = Path(placed).with_name("stage_held.kicad_pcb")
+        try:
+            r = SI.hold(placed, held, mods, log=lambda m: self.log(f"stage: {m}"))
+        except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
+            self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
+            self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
+            return
+        shutil.copy2(held, placed)
+        _project(self.input, placed)
+        self.stage_report.update(hold=r, layouts=place_rep.get("stage_module_layouts"))
+        self._stage_cells = SI.held_cells(r)
+        self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]
+        self._stage_locks = {x["uuid"] for x in W.routing(placed) if x["locked"] and x["uuid"] not in before}
+
+    def _stage_route(self, lay, seed, time_s):
+        """M3 route: the soft-copper price, PST9 port rounds (each with an equal share of the route's budget), the best
+        round by stage_key, then the soft spreading zones written as the lowest-priority pours."""
+        from haslam.stage import integrate as SI
+        wd = self.wd / "it00" / "stage"
+        wd.mkdir(parents=True, exist_ok=True)
+        extra = {}
+        if self.opts.get("stage_soft_price"):
+            try:
+                items, r = SI.soft_price(lay.board, self._stage_mods, self._stage_cells, wd,
+                                         log=lambda m: self.log(f"stage: {m}"))
+                extra["stage_soft"] = items
+                self.stage_report["soft_price"] = r
+            except Exception as e:  # noqa: BLE001 - opt-in: unpriced, reported
+                self.stage_report["soft_price_error"] = f"{type(e).__name__}: {e}"
+        R = int(self.opts.get("stage_port_rounds") or 0)
+        share = time_s / (1 + R)
+        mode = self.opts.get("stage_rank") or "tiebreak"
+        rounds, best, state, src = [], None, {}, lay.board
+        for k in range(1 + R):
+            ex = dict(extra)
+            rr = dict(round=k)
+            prep = None
+            if k > 0:
+                win, prep = SI.port_round(src, self._stage_mods, self._stage_cells, state)
+                rr["ports"] = prep
+                if not win:
+                    rr["stop"] = "no port to negotiate"
+                    rounds.append(rr)
+                    break
+                ex["stage_ports"] = win
+            new = self.route(lay, 0, seed, share, _stage=(ex, k))
+            ri = new.info["route"]
+            rr.update(unconnected=ri.get("unconnected"), errors=ri.get("errors"))
+            if R:
+                key, sc = SI.stage_key(new.board, ri.get("unconnected") or 0, ri.get("errors") or 0, mode=mode)
+                rr.update(key=list(key), cells=sc.get("cells"))
+            else:
+                key = (0,)
+            if best is None or key < best[0]:
+                best = (key, new, k)
+            rounds.append(rr)
+            src = new.board
+            if prep and all(c.get("converged") for c in prep if "converged" in c):
+                rr["stop"] = "converged"
+                break
+        else:
+            if R:
+                rounds[-1]["stop"] = f"round bound {R} (compute bound)"
+        new = best[1]
+        n = SI.add_soft(new.board, new.board, self._stage_mods)
+        _project(self.input, new.board)
+        self.stage_report.update(rounds=rounds, best_round=best[2], soft_zones=n)
+        new.info["stage"] = self.stage_report
+        return new
 
     def layout_from(self, board_path):
         """A Layout from a placed board (no loop placement: e.g. the human placement)."""
@@ -529,7 +623,7 @@ class HaslamStages:
                                  blocked=brep.get("blocked"))
         return new
 
-    def route(self, lay, it, seed, time_s, finish=False, nets=None):
+    def route(self, lay, it, seed, time_s, finish=False, nets=None, _stage=None):
         """The bridge around everything already on lay.board (locked) and the guards. A
         window (it > 0) goes to the incremental router; `finish`: the full bridge with its
         repair rounds over the whole board, only the critical copper locked (the rest is
@@ -537,14 +631,16 @@ class HaslamStages:
         from haslam.route import bridge as BR
         from haslam.route import critical_write as W
         from haslam.route.critical_recheck import merge_guards
+        if it == 0 and not finish and self._stage_mods and _stage is None:
+            return self._stage_route(lay, seed, time_s)      # opt-in (M3): held power stages
         t0 = clock_now()
-        locked = self._path(it, "route_in")
+        locked = self._path(it, "route_in") if _stage is None else self._path(it, f"route_in_s{_stage[1]}")
         W.edit(lay.board, locked, lock=sorted(lay.crit) if finish else "all", drop_guards=True)
         guards = merge_guards([g for _, gs in sorted(lay.guards.items()) for g in gs])
         if guards:
             W.append_items(locked, locked, zones=guards)
         _project(self.input, locked)
-        raw = self._path(it, "route_raw")
+        raw = self._path(it, "route_raw") if _stage is None else self._path(it, f"route_raw_s{_stage[1]}")
         if it > 0 and not finish and self.opts.get("window_router", "incremental") == "incremental":
             # a window: only its open connections, one fast pass (haslam.route.incremental); the
             # loop's evaluate is the one DRC
@@ -575,12 +671,14 @@ class HaslamStages:
                 # mile (haslam.route.lastmile: grid joins with negotiated rip-up)
                 bopts.update(rounds=self.opts.get("finish_rounds", "auto"),
                              last_mile=bool(self.opts.get("finish_last_mile", True)))
+            if _stage is not None:
+                bopts.update(_stage[0])
             rep = BR.route(locked, raw, seed=seed, time_s=time_s, workdir=self.wd / f"it{it:02d}" / "bridge",
                            opts=bopts, log=lambda m: self.log(f"bridge: {m}"))
-        out = self._path(it, "routed")
+        out = self._path(it, "routed") if _stage is None else self._path(it, f"routed_s{_stage[1]}")
         src = raw if raw.exists() else locked
         allr = W.routing(src)
-        keep = set(lay.crit) | self._input_locks()
+        keep = set(lay.crit) | self._input_locks() | self._stage_locks
         W.edit(src, out, unlock=[r["uuid"] for r in allr if r["locked"] and r["uuid"] not in keep],
                drop_guards=True)
         _project(self.input, out)

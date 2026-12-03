@@ -9,7 +9,10 @@ the placer can move and turn the whole stage as one body (its internal physics d
 
 - anchor.pins: {pad number: role}, roles from the stage nets ("vin", "sw", "gnd", "vout") or "n<pad>" for others;
 - slots: one per moved member (haslam.stage.poses.movable), its pads as role points;
-- copper: the stage's own zones (haslam.stage.copper.STAGE_ZONE_PREFIX), outlines in the anchor frame;
+- copper: the stage's own zones (haslam.stage.copper.STAGE_ZONE_PREFIX), outlines in the anchor frame, each with its
+  zone name (prefix, cell id, net role) and fill priority: the hot-loop copper a placed stage holds;
+- soft: the stage's soft heat-spreading zones (name suffix haslam.stage.resources.SOFT_ZONE_SUFFIX), kept apart: they
+  are not held, but written at the end as the board's lowest-priority pour (haslam.stage.integrate);
 - vias: the stage nets' vias inside the stage region;
 - ports (PST9): where stage-net copper of this board crosses the stage region's edge, with its net role, layer and width;
 - applies: copper layer count and the stackup the stage was judged with.
@@ -37,6 +40,7 @@ def export(board_path, cell, margin=1.0):
     from haslam.board.kicad_file import load
     from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
     from haslam.stage.poses import movable
+    from haslam.stage.resources import SOFT_ZONE_SUFFIX
     b = load(board_path)
     info = stage_info(b, cell)
     by = {fp.uuid: fp for fp in b.footprints}
@@ -61,10 +65,14 @@ def export(board_path, cell, margin=1.0):
                                pads=[
             dict(number=p.number, net=role(p.net), x=_local(anchor, p.x, p.y)[0], y=_local(anchor, p.x, p.y)[1])
             for p in fp.pads if p.net]))
+    m["soft"] = []
     for z in b.zones:
         if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None:
-            m["copper"].append(dict(layer=z.layers[0], net=role(z.net), priority=z.priority,
-                                    outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords]))
+            soft = z.name.endswith(SOFT_ZONE_SUFFIX)
+            item = dict(layer=z.layers[0], net=role(z.net), priority=z.priority,
+                        name=z.name if soft else f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{role(z.net)}",
+                        outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords])
+            m["soft" if soft else "copper"].append(item)
     R = region_of(b, info, margin)
     nets = set(info["nets"])
     for v in b.vias:
@@ -107,9 +115,11 @@ def placer_layout(P, mac, module):
     return clusters._layout(P, off, 0.0)
 
 
-def add_module_layouts(P, macros, folder, log=None):
+def add_module_layouts(P, macros, folder, log=None, rigid=False):
     """Prepend layouts from every stage module in `folder` (*.module.json) to the macro whose anchor and members it names
-    (opt-in: haslam.place.pipeline calls this when HASLAM_STAGE_MODULES is set). Returns the number added."""
+    (opt-in: haslam.place.pipeline calls this when HASLAM_STAGE_MODULES or the stage_module_dir option is set).
+    rigid: the module's layout replaces the macro's own (the placer chooses only its position and rotation; the M3
+    integration, whose held copper fits that layout only). Returns the number added."""
     import json
     from pathlib import Path
     n = 0
@@ -118,7 +128,10 @@ def add_module_layouts(P, macros, folder, log=None):
         for mac in macros:
             lay = placer_layout(P, mac, mod)
             if lay is not None:
-                mac.layouts.insert(0, lay)
+                if rigid:
+                    mac.layouts[:] = [lay]
+                else:
+                    mac.layouts.insert(0, lay)
                 n += 1
                 if log:
                     log(f"stage module {f.name}: layout for the macro around {P.parts[mac.anchor].ref}")

@@ -1064,8 +1064,16 @@ def stage(input_path, info, workdir, opts=None, log=_log, time_s=None):
 
 def hard_zone(name):
     """Whether a zone (by name) is a hard obstacle for other nets in the bridge: haslam.route.critical's
-    guards and keep-outs (haslam-crit:) and this stage's pours (haslam-hl:)."""
-    return (name or "").startswith((GUARD_PREFIX, HL_PREFIX))
+    guards and keep-outs (haslam-crit:), this stage's pours (haslam-hl:), and a placed power stage's held copper
+    (haslam.stage.integrate: haslam-pst: zones, not the soft heat-spreading ones, which other nets may cut)."""
+    n = name or ""
+    if n.startswith(STAGE_PREFIX):
+        return not n.endswith(STAGE_SOFT_SUFFIX)
+    return n.startswith((GUARD_PREFIX, HL_PREFIX))
+
+
+STAGE_PREFIX = "haslam-pst:"        # haslam.stage.copper.STAGE_ZONE_PREFIX (not imported: the stage package is optional)
+STAGE_SOFT_SUFFIX = ":spread"       # haslam.stage.resources.SOFT_ZONE_SUFFIX
 
 
 _NET_IN = re.compile(r"\[([^\]]*)\]")

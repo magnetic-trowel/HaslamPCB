@@ -11,7 +11,7 @@ A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint'
   those roles' nets on its pads; its pose is fitted so each of its pads lands on its role's point (rotation searched in
   1 degree steps, position by least squares), and the best fit within fit_tol wins.
 - copper: [{"layer": "F.Cu", "net": role, "outline": [[x, y], ...]}]: written as zones (solid pad connection,
-  priority `priority`), filled by KiCad like any zone.
+  priority `priority`), filled by KiCad like any zone; an item may carry its own "name" and "priority".
 - vias: [{"x", "y", "net": role, "size", "drill"}], written locked; by default only those on the module's own copper
   of their net (the rest stitch the reference board's planes), and none on or near a held part's pad of another net.
 - every copper piece, less the held parts' courtyards, also becomes a rule area that keeps
@@ -132,7 +132,11 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         n = role_net.get(c["net"])
         if n is None:
             continue
-        zones.append(dict(net=n, layer=flip(c["layer"]), outline=[B(x, y) for x, y in c["outline"]]))
+        z = dict(net=n, layer=flip(c["layer"]), outline=[B(x, y) for x, y in c["outline"]])
+        for k in ("name", "priority"):          # optional: the zone's own name and fill priority (haslam.stage.macro)
+            if c.get(k) is not None:
+                z[k] = c[k]
+        zones.append(z)
     # the held parts' pads at their new poses: a module via on (or within via_clearance of) a pad of another net is
     # dropped (the reference layout's pads may be smaller than the board's footprints')
     from shapely.geometry import Point, Polygon
@@ -234,14 +238,14 @@ for z in s["zones"]:
     zone = pcbnew.ZONE(b)
     zone.SetLayer(lay[z["layer"]])
     zone.SetNetCode(b.FindNet(z["net"]).GetNetCode())
-    zone.SetAssignedPriority(int(s.get("priority", 10)))
+    zone.SetAssignedPriority(int(z.get("priority", s.get("priority", 10))))
     zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     zone.SetIsRuleArea(False)
     ol = zone.Outline()
     ol.NewOutline()
     for x, y in z["outline"]:
         ol.Append(mm(x), mm(y))
-    zone.SetZoneName("module")
+    zone.SetZoneName(z.get("name") or "module")
     b.Add(zone)
 for k in s.get("keepouts", []):
     # other parts stay off the module's copper (haslam.place.problem: rule areas that keep out footprints are

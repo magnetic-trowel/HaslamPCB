@@ -573,6 +573,9 @@ class GridRouter:
                 hit = [g for g in polys if g.intersects(box)]
                 if hit:
                     c[_pour_mask(grid, hit, box)] += weight * self.pour_cost * layer_factor
+        soft = getattr(getattr(sp, "plan", None), "stage_soft", None)
+        if soft:                         # opt-in (haslam.stage.integrate): the price of cutting a stage's soft copper
+            c += stage_soft_cost(grid, soft, net, layer, w) * layer_factor
         if self.escapes and self.escape_cost > 0:
             box = _box(grid)
             em = np.zeros_like(blk)
@@ -1399,6 +1402,40 @@ def _pour_mask(grid, polys, box, step=4):
     m = shapely.contains_xy(g, X, Y)
     full = np.repeat(np.repeat(m, step, axis=0), step, axis=1)
     return full[:grid.ny, :grid.nx]
+
+
+def stage_soft_cost(grid, soft, net, layer, w):
+    """Per-mm cost (mm of track per mm) of crossing a power stage's soft heat-spreading copper, on `grid` for a track
+    of `net`, width `w`, on `layer` (haslam.stage.integrate.soft_price builds `soft`). A step ds through soft copper
+    whose value is v (W/mm^2: heat.copper_value's cost_W map, negated: what removing copper there costs the stage)
+    cuts ds x (w + 2 clearance) of it, costing v (w + 2 c) ds watts; the stage search's own exchange rate between
+    watts and displaced routing (lambda_W_per_mm2, haslam.stage.integrate.exchange_rate) turns that into mm^2 of
+    displaced routing, and a track of pitch w + c displaces (w + c) mm^2 per mm: cost = v (w + 2c) / (lambda (w + c))
+    per mm. The zone's own net pays nothing (its copper joins the pour)."""
+    out = np.zeros((grid.ny, grid.nx))
+    xs = grid.x0 + np.arange(grid.nx) * grid.res
+    ys = grid.y0 + np.arange(grid.ny) * grid.res
+    for it in soft:
+        if it["layer"] != layer or it.get("net") == net or not it.get("lambda_W_per_mm2"):
+            continue
+        r = np.asarray(it["raster"], float)
+        ny, nx = r.shape
+        p = float(it["pitch"])
+        ii = np.floor((xs - float(it["x0"])) / p).astype(int)
+        jj = np.floor((ys - float(it["y0"])) / p).astype(int)
+        okx, oky = (ii >= 0) & (ii < nx), (jj >= 0) & (jj < ny)
+        if not okx.any() or not oky.any():
+            continue
+        v = np.zeros((grid.ny, grid.nx))
+        v[np.ix_(oky, okx)] = r[np.ix_(jj[oky], ii[okx])]
+        v = np.clip(v, 0.0, None)
+        if it.get("mask") is not None:
+            m = np.zeros((grid.ny, grid.nx), bool)
+            grid.within(it["mask"], 0.0, m)
+            v[~m] = 0.0
+        c = float(it.get("clearance") or 0.0)
+        out += v * (w + 2.0 * c) / (float(it["lambda_W_per_mm2"]) * (w + c))
+    return out
 
 
 def _merge_collinear(pts):
