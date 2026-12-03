@@ -40,6 +40,7 @@ import numpy as np
 from haslam.board import transform
 
 STAGE_ZONE_PREFIX = "haslam-pst:"
+STAGE_ZONE_MIN_THICKNESS = 0.15        # mm: the stage zones' fill minimum thickness (KiCad zone setting)
 
 
 def _layer_of(fp, n_copper):
@@ -90,7 +91,7 @@ def region_of(board, info, margin):
     R = unary_union(polys).convex_hull.buffer(margin, join_style=2)
     if board.outline:
         edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
-        R = R.intersection(unary_union(board.outline).buffer(-max(edge, 0.3)))
+        R = R.intersection(unary_union(board.outline).buffer(-edge))     # KiCad's copper-to-edge clearance
     return R
 
 
@@ -99,28 +100,63 @@ def _track_geom(t):
     return LineString([t.start, t.end]).buffer(t.width / 2, cap_style=1)
 
 
+def net_clearance(board, net, local=0.0):
+    """KiCad's clearance of an item of `net`: its local override (a pad's or footprint's clearance, when set) else its
+    net class's clearance (Default for no net), never below the board's minimum clearance. Custom .kicad_dru rules
+    are not evaluated here (KiCad's DRC judges them)."""
+    r = board.rules
+    if r is None:
+        return float(local or 0.0)
+    if local:
+        c = float(local)
+    else:
+        nc = None
+        if net and board.nets.get(net) is not None:
+            nc = (r.netclasses or {}).get(board.nets[net].netclass)
+        nc = nc or (r.netclasses or {}).get("Default")
+        c = float(nc.clearance) if nc is not None and nc.clearance is not None else 0.0
+    return max(c, float(r.clearance or 0.0))
+
+
 class PadIndex:
     """Pads on one copper layer, for "does this copper of net n touch or crowd another net's pad" queries."""
 
     def __init__(self, board, layer):
         from shapely.strtree import STRtree
         from haslam.route.critical_recheck import pad_poly
+        self.board = board
         self.items = []
         for fp in board.footprints:
             for p in fp.pads:
                 if layer in (p.layers or []) or any("*" in x for x in p.layers or []):
                     self.items.append((p.net or "", pad_poly(fp, p, layer), fp, p))
         self.tree = STRtree([g for _n, g, _f, _p in self.items]) if self.items else None
+        self._clr = {}
 
-    def crowds(self, geom, net, gap):
-        """True when `geom` (copper of `net`) comes within `gap` of a pad of another net (or a no-net pad)."""
+    def clearance(self, net, pad):
+        """KiCad's clearance between copper of `net` (no local override) and `pad`: the larger of the two items'."""
+        key = (net, pad.net or "", float(getattr(pad, "clearance", 0.0) or 0.0))
+        if key not in self._clr:
+            self._clr[key] = max(net_clearance(self.board, net), net_clearance(self.board, pad.net, key[2]))
+        return self._clr[key]
+
+    def crowds(self, geom, net, gap=0.0):
+        """True when `geom` (copper of `net`) comes within KiCad's clearance (at least `gap`) of a pad of another net
+        (or a no-net pad)."""
         if self.tree is None:
             return False
-        for k in self.tree.query(geom.buffer(gap)):
-            n, g, _f, _p = self.items[int(k)]
-            if (n != net or not n) and g.distance(geom) < gap:
+        for k in self.tree.query(geom.buffer(self._reach(gap))):
+            n, g, _f, p = self.items[int(k)]
+            if (n != net or not n) and g.distance(geom) < max(gap, self.clearance(net, p)) - 1e-9:
                 return True
         return False
+
+    def _reach(self, gap):
+        if not hasattr(self, "_maxclr"):
+            self._maxclr = max([net_clearance(self.board, p.net, getattr(p, "clearance", 0.0) or 0.0)
+                                for _n, _g, _f, p in self.items] + [net_clearance(self.board, n)
+                                                                    for n in (self.board.nets or {})] + [0.0])
+        return max(gap, self._maxclr)
 
 
 def _stubs(t, R):
@@ -222,7 +258,10 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
         if not R.contains(p):
             continue
         anchors = any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ()))
-        if v.uuid in drop or (not anchors and any(k.contains(p) for k in no_via)):
+        # a via a moved part's pad now crowds (KiCad clearance; the placement Scene ignored the stage nets' copper
+        # of the human stage) goes, as a via KiCad rejects does
+        crowded = pads is not None and trims is not None and pads.crowds(p.buffer(v.size / 2), v.net)
+        if v.uuid in drop or crowded or (not anchors and any(k.contains(p) for k in no_via)):
             rm_v.append(v.uuid)            # a moved part's rule area now covers it (or KiCad rejected it)
         elif v.net == info["gnd"] and not anchors and v.net not in keep_nets:
             rm_v.append(v.uuid)
@@ -384,10 +423,14 @@ def _disk(r_px):
 
 
 def _dilate(mask, r_px):
-    from scipy.ndimage import binary_dilation
+    """Pixels whose centre lies within r_px of a set pixel's centre: binary dilation by the disk _disk(r_px), by
+    the exact Euclidean distance transform (its cost does not grow with the radius)."""
+    from scipy.ndimage import binary_dilation, distance_transform_edt
     if r_px <= 0:
         return mask.copy()
-    return binary_dilation(mask, structure=_disk(r_px))
+    if r_px < 3 or not mask.any():
+        return binary_dilation(mask, structure=_disk(r_px))
+    return distance_transform_edt(~mask) ** 2 <= r_px * r_px + 1e-9
 
 
 def _graph(allowed):
@@ -448,6 +491,41 @@ def _route(allowed, tree, target):
     return path
 
 
+def _route_many(allowed, tree, targets):
+    """_route(allowed, tree, t) for every t in `targets`, from one shortest-path search over allowed | tree | all
+    targets; a path that crosses another target's pixels outside `allowed` (which _route would not use) is searched
+    again alone. Returns [path or None] in the order of `targets`."""
+    from scipy.sparse.csgraph import dijkstra
+    if not targets:
+        return []
+    anyt = np.zeros(allowed.shape, dtype=bool)
+    for t in targets:
+        anyt |= t
+    al = allowed | tree | anyt
+    G, flat, idx = _graph(al)
+    src = idx[tree]
+    src = src[src >= 0]
+    if len(src) == 0:
+        return [None] * len(targets)
+    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    out = []
+    for t in targets:
+        tg = idx[t]
+        tg = tg[tg >= 0]
+        if len(tg) == 0 or not np.isfinite(dist[tg]).any():
+            out.append(None)                         # (the search's graph holds _route's: none there either)
+            continue
+        k = tg[np.argmin(dist[tg])]
+        path = np.zeros(allowed.shape, dtype=bool)
+        while k >= 0:
+            path.ravel()[flat[k]] = True
+            k = pred[k]
+        if (path & anyt & ~t & ~allowed & ~tree).any():
+            path = _route(allowed, tree, t)          # it used another target's pixels: as _route alone
+        out.append(path)
+    return out
+
+
 def _components(mask):
     from scipy.ndimage import label
     lab, n = label(mask, structure=np.ones((3, 3)))
@@ -457,7 +535,7 @@ def _components(mask):
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
-              removed=(), extra_foes=(), jumper=None):
+              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -473,8 +551,13 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     Route orders: the given one and alternatives (plane nets last; a net left with unreached pieces moved earlier,
     up to `max_orders`; `route_first` nets lead). `slack` widens the clearance band (so KiCad's fill keeps the necks
     the raster keeps); `keepouts` {net or "*": {layer: [Polygon]}} are areas a net's copper avoids; `removed` tracks
-    and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes))
-    lets a piece still unreached on the best order join through the other layer (notes["jumpers"])."""
+    and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes,
+    pitch)) lets a piece still unreached on the best order join through the other layer (notes["jumpers"]); a via
+    beside a piece is joined to it by a track. A piece still sealed off (by the net's keepouts) after a via to the
+    net's plane and a jumper is joined by a track through the keepouts (notes["through_keepout"]), and not at
+    all when it holds one of `plane_joins` ({net: [geometry]}: the net's through vias and through-hole pads, which
+    join it to its plane). New vias keep `via_pitch` apart."""
+    from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes)
     x0, y0, x1, y1 = R.bounds
@@ -507,7 +590,24 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         if gs:
             ko[n] = _rasterize(unary_union(gs), x0, y0, nx, ny, h) & ~seeds[n]
     nok = {n: ~ko[n] if n in ko else np.ones((ny, nx), bool) for n in seeds}
-    min_w = max(0.2, float(getattr(board.rules, "track_min", 0.0) or 0.0)) if board.rules else 0.25
+    # the narrowest route: it becomes zone copper, which KiCad's fill keeps only where it is at least the zone's
+    # minimum thickness wide (the raster can lose one pixel of it), and never below the board's minimum track width
+    min_w = max(float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0,
+                STAGE_ZONE_MIN_THICKNESS + h)
+
+    def _link(q, piece, fill_ok):
+        """Pixels joining a via at pixel q to `piece` (its copper on this layer): its pad if that already overlaps
+        the piece, else a track of the board's minimum width along the shortest legal path; None when none fits."""
+        disk = np.zeros((ny, nx), bool)
+        disk[q] = True
+        disk = _dilate(disk, (via_r - clearance) / h)
+        if (disk & piece).any():
+            return disk
+        centre = (fill_ok | piece) & ~_dilate(~(fill_ok | piece), min_w / 2 / h)
+        path = _route(centre, disk & centre if (disk & centre).any() else disk, piece)
+        if path is None:
+            return None
+        return disk | (_dilate(path, min_w / 2 / h) & (fill_ok | piece))
 
     def _jumper(n, comp, tree, fill_ok, notes):
         """A piece of net n the layer cannot reach: a via beside it, a track on the other layer, a via beside the
@@ -520,21 +620,36 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             g2 = jumper["foes"](n)
             jumper["_cache"][n]["obst"] = _rasterize(g2, x0, y0, nx, ny, h) if g2 is not None else \
                 np.zeros((ny, nx), bool)
-        ok2 = inR & ~_dilate(jumper["_cache"][n]["obst"], (clr2 + w2 / 2) / h + 1.0)
+        # copper this synthesis already put on the other layer for other nets: their jumpers' tracks and vias, and
+        # forced vias (a via's pad is on every layer)
+        from shapely.geometry import Point
+        from shapely.ops import unary_union
+        vrad = via_r - clr2                                   # the via's pad radius
+        mine = [Point(fx, fy).buffer(vrad) for m, fx, fy in notes["forced_vias"] if m != n]
+        mine += [LineString([a, b]).buffer(j["width"] / 2) for j in notes.get("jumpers") or [] if j["net"] != n
+                 for a, b in j["segs"]]
+        mine = unary_union(mine) if mine else None
+        obst = jumper["_cache"][n]["obst"]
+        if mine is not None:
+            obst = obst | _rasterize(mine, x0, y0, nx, ny, h)
+        ok2 = inR & ~_dilate(obst, (clr2 + w2 / 2) / h + 1.0)
         room = fill_ok & ~_dilate(~fill_ok, via_r / h)
+        pitch = max(2 * via_r, float(jumper.get("pitch") or 0.0))
 
         def sites(mask, limit):
             ys, xs = np.nonzero(mask)
             out = []
             for qq in range(0, len(xs), 2):
                 vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
-                if chk.ok(vx, vy) and all(math.dist((vx, vy), (fx, fy)) >= 2 * via_r
-                                          for _n, fx, fy in notes["forced_vias"]):
+                if chk.ok(vx, vy) and all(math.dist((vx, vy), (fx, fy)) >= pitch
+                                          for _n, fx, fy in notes["forced_vias"]) and \
+                        (mine is None or mine.distance(Point(vx, vy)) >= via_r):
                     out.append((ys[qq], xs[qq]))
                     if len(out) >= limit:
                         break
             return out
-        # beside the piece, or inside it (a via in its own pad or pour, clear of its edge)
+        # beside the piece, or inside it (a via in its own pad or pour, clear of its edge); "beside" searches 0.3 mm
+        # past the via's clearance disk (a compute bound: _link joins a via at any distance)
         near1 = (_dilate(comp, (via_r + 0.3) / h) & room) | (comp & ~_dilate(~comp, (via_r - jumper["clearance"]) / h))
         cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
         s1 = sorted(sites(near1, 400), key=lambda q: (q[0] - cy) ** 2 + (q[1] - cx) ** 2)[:12]
@@ -547,7 +662,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         for q1 in s1:
             src1 = np.zeros((ny, nx), bool)
             src1[q1] = True
-            pts = _route_pts(ok2 | src1, src1, tgt)
+            far = tgt & ~_dilate(src1, pitch / h)          # the far via keeps the via pitch from this one
+            if not far.any():
+                continue
+            pts = _route_pts(ok2 | src1, src1, far)
             if pts is None:
                 continue
             q2 = pts[0]
@@ -558,17 +676,33 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             cs = list(line.coords)
             v1 = (x0 + (q1[1] + 0.5) * h, y0 + (q1[0] + 0.5) * h)
             v2 = (x0 + (q2[1] + 0.5) * h, y0 + (q2[0] + 0.5) * h)
-            disks = np.zeros((ny, nx), bool)
-            disks[q1] = True
-            disks[q2] = True
-            disks = _dilate(disks, via_r / h) & (fill_ok | comp | tree)
+            if math.dist(v1, v2) < pitch:          # the jumper's own two vias keep the via pitch too
+                continue
+            # each via joined to its side on this layer (a via beside a piece is not yet part of it)
+            l1, l2 = _link(q1, comp, fill_ok), _link(q2, tree, fill_ok)
+            if l1 is None or l2 is None:
+                continue
+            disks = (l1 | l2) & (fill_ok | comp | tree)
             notes["forced_vias"] += [(n, v1[0], v1[1]), (n, v2[0], v2[1])]
             return dict(net=n, layer=L2, width=w2, vias=[v1, v2],
                         segs=[(tuple(a), tuple(b)) for a, b in zip(cs[:-1], cs[1:]) if math.dist(a, b) > 1e-4]), disks
         return None
 
+    joins = {n: _rasterize(unary_union(gs), x0, y0, nx, ny, h) for n, gs in (plane_joins or {}).items() if gs}
+
+    def _through(n, others, tree, comp):
+        """A route of net n from `tree` to `comp` through n's keepouts (other copper keeps its clearance), as the
+        pixels it adds, or None."""
+        w0 = float(widths.get(n, max(0.3, sw_width)))
+        for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+            path = _route(inR & ~_dilate(others, c_px + w / 2 / h), tree, comp)
+            if path is not None:
+                return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
+        return None
+
     def route_all(order, allow_jumper=False):
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
+        forced = notes["_forced"] = {}
         for n in order:
             others = foe.copy()
             for m in seeds:
@@ -581,13 +715,14 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             comps = _components(seeds[n])
             tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
             left = comps[1:]
+            centre = {}
             while left:
                 best = None
                 # the net's width first; narrower (down to the board's minimum track) only where it does not fit
                 for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
-                    centre_ok = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
-                    for k, comp in enumerate(left):
-                        path = _route(centre_ok, tree, comp)
+                    if w not in centre:                         # `others` is fixed while this net routes
+                        centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
+                    for k, path in enumerate(_route_many(centre[w], tree, left)):
                         if path is not None and (best is None or path.sum() < best[1].sum()):
                             best = (k, path, w)
                     if best is not None:
@@ -603,6 +738,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     # a via beside the piece: the nearest pixel where a via disk fits in free space touching it
                     room = fill_ok & ~_dilate(~fill_ok, via_r / h)
                     near = _dilate(comp, (via_r + 0.3) / h) & room
+                    # other nets' jumper tracks laid in this pass (on the other layer; a via's pad is on every layer)
+                    jt = [LineString([a, b_]).buffer(j["width"] / 2) for j in notes.get("jumpers") or []
+                          if j["net"] != n for a, b_ in j["segs"]]
+                    jtracks = unary_union(jt) if jt else None
                     ys, xs = np.nonzero(near)
                     q = None
                     if len(xs):
@@ -610,20 +749,32 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                         for qq in np.argsort((ys - cy) ** 2 + (xs - cx) ** 2):
                             vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
                             if (via_check is None or via_check.get(n) is None or via_check[n].ok(vx, vy)) and \
-                                    all(math.dist((vx, vy), (fx, fy)) >= 2 * via_r for _n, fx, fy in notes["forced_vias"]):
+                                    all(math.dist((vx, vy), (fx, fy)) >= max(2 * via_r, via_pitch)
+                                        for _n, fx, fy in notes["forced_vias"]) and \
+                                    (jtracks is None or jtracks.distance(Point(vx, vy)) >= via_r):
                                 q = int(qq)
                                 break
                     if q is not None:
-                        notes["forced_vias"].append((n, vx, vy))
-                        disk = np.zeros((ny, nx), bool)
-                        disk[ys[q], xs[q]] = True
-                        tree |= comp | (_dilate(disk, via_r / h) & (fill_ok | comp))
-                        continue
+                        lk = _link((ys[q], xs[q]), comp, fill_ok)
+                        if lk is not None:
+                            notes["forced_vias"].append((n, vx, vy))
+                            tree |= comp | (lk & (fill_ok | comp))
+                            continue
                 if allow_jumper and jumper is not None:
                     j = _jumper(n, comp, tree, fill_ok, notes)
                     if j is not None:
                         notes.setdefault("jumpers", []).append(j[0])
                         tree |= comp | j[1]
+                        continue
+                # last resort, for a piece the net's keepouts seal off (a rule area around a neighbouring pin): a track
+                # through them; a keepout keeps the net's pour out, it cannot make the net's own pad open (a piece that
+                # holds a through via or through-hole pad of a plane net is joined through the plane already)
+                if allow_jumper and n in ko and not (comp & joins.get(n, np.zeros((ny, nx), bool))).any():
+                    through = _through(n, others, tree, comp)
+                    if through is not None:
+                        forced[n] = forced.get(n, np.zeros((ny, nx), bool)) | through
+                        notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
+                        tree |= through | comp
                         continue
                 notes["unreached"][n] = notes["unreached"].get(n, 0) + 1
                 ys, xs = np.nonzero(comp)
@@ -652,19 +803,21 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             continue
         tried.append(o)
         trees, notes = route_all(o)
-        k = sum(notes["unreached"].values())
+        # unreached pieces first, then routes laid through keepouts (an order that needs none is better)
+        k = (sum(notes["unreached"].values()), sum((notes.get("through_keepout") or {}).values()))
         log.append((o, dict(notes["unreached"])))
         if best is None or k < best[0]:
             best = (k, trees, notes, o)
-        if k == 0:
+        if k == (0, 0):
             break
-        for n in notes["unreached"]:
+        for n in list(notes["unreached"]) + [m for m in notes.get("through_keepout") or {}
+                                             if m not in notes["unreached"]]:
             rest = [m for m in o if m != n]
             if n != info["sw"] and info["sw"] in seeds:
                 queue.append([info["sw"], n] + [m for m in rest if m != info["sw"]])
             queue.append([n] + rest)
     _k, trees, notes, order = best
-    if best[0] and jumper is not None:
+    if best[0][0] and (jumper is not None or ko):
         # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
         trees, notes = route_all(order, allow_jumper=True)
     notes["orders_tried"] = log
@@ -687,7 +840,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             rest = np.min(np.stack([D[k] for k in D if k != n]), axis=0) if len(D) > 1 else np.full(dn.shape, np.inf)
             m |= np.isfinite(dn) & (dn + clearance + slack <= rest)
         if n in ko:
-            m &= ~ko[n]
+            m &= ~ko[n] | notes["_forced"].get(n, np.zeros((ny, nx), bool))   # routes laid through the keepouts
         g = _mask_polys(m & inR, x0, y0, h)
         if g is not None and not g.is_empty:
             out[n] = g.buffer(0)
@@ -776,7 +929,7 @@ class ViaCheck:
         self.cu = prep(unary_union(cu)) if cu else None
         self.holes = prep(unary_union(holes)) if holes else None
         edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
-        self.inside = prep(unary_union(board.outline).buffer(-max(edge, 0.3))) if board.outline else None
+        self.inside = prep(unary_union(board.outline).buffer(-edge)) if board.outline else None
 
     def ok(self, x, y):
         from shapely.geometry import Point
@@ -790,7 +943,16 @@ class ViaCheck:
         return True
 
 
-def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=()):
+def via_pitch(board, size, drill, clearance):
+    """Least centre distance between two new through vias of any nets: their pads `clearance` apart, their holes the
+    board's hole-to-hole apart, and each hole the board's hole clearance from the other's pad."""
+    r = board.rules
+    h2h = float(getattr(r, "hole_to_hole", 0.0) or 0.0) if r else 0.0
+    hcl = float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0
+    return max(size + clearance, drill + h2h, (size + drill) / 2 + hcl)
+
+
+def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=(), pitch=None):
     """Up to n_vias via centres in the ground pour, nearest first to the loop's ground terminals, each passing
     `check` (ViaCheck) and spaced from `taken` ones."""
     from shapely.geometry import Point
@@ -803,7 +965,7 @@ def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=Non
     inner = gnd_geom.buffer(-(size / 2 + 0.05))
     if inner.is_empty:
         return []
-    pitch = size + clearance
+    pitch = max(pitch or 0.0, size + clearance)
     x0, y0, x1, y1 = inner.bounds
     cand = []
     step = pitch / 2
@@ -1025,7 +1187,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     L = info["layer"]
     size, drill, clr = _via_spec(b, info["gnd"])
     pads = PadIndex(b, L)
-    gap = 0.5 * clr
+    gap = 0.0            # PadIndex.crowds: KiCad's clearance between the track's net and each pad
     trims = {}
     rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap, stale=stale,
                                       drop_vias=drop_vias)
@@ -1071,13 +1233,22 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         g = [x for key in (n, "*") for x in (((keepouts or {}).get(key) or {}).get(L2) or [])]
         f = _foes(b, dict(info, layer=L2, nets=[n]), R, {}, removed, extra_for(n) + g)
         return f
-    jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2)
+    vp = via_pitch(b, size, drill, clr)
+    from haslam.route.critical_recheck import pad_poly as _pp
+    gone = set(removed)
+    # what joins a piece of a stage net without stage copper: a through via or through-hole pad of a net with a
+    # plane on another layer (a staying zone of the net on this layer does not: the stage pours knock its fill out
+    # around the piece)
+    pj = {n: [Point(v.x, v.y).buffer(v.size / 2) for v in b.vias if v.net == n and v.uuid not in gone] +
+          [_pp(fp, p, L) for fp in b.footprints for p in fp.pads if p.net == n and p.drill] for n in planes}
+    jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2, pitch=vp)
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
-                             jumper=jumper)
-    bad = sum(notes["unreached"].values()) + len(notes.get("jumpers") or [])
-    if bad:
+                             jumper=jumper, via_pitch=vp, plane_joins=pj)
+    # open pieces first (an open net is illegal), then jumpers (legal, but a detour through the other layer)
+    bad = (sum(notes["unreached"].values()), len(notes.get("jumpers") or []))
+    if any(bad):
         # pieces walled in: staying stage-net pours give up their space inside the region (cut_plan soft) and the
         # partition runs again; kept when it leaves fewer pieces unreached or jumpered
         _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=1.0,
@@ -1087,32 +1258,46 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             parts_s, notes_s = partition(b, info, R, kept_s, sw_width, weights or {}, grid, clearance=clr,
                                          plane_nets=planes, via_r=size / 2 + clr, via_check=checks, fills=fills,
                                          route_first=route_first, slack=slack, keepouts=keepouts,
-                                         removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper)
-            if sum(notes_s["unreached"].values()) + len(notes_s.get("jumpers") or []) < bad:
+                                         removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
+                                         via_pitch=vp, plane_joins=pj)
+            if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
+    # thermal halos: a pour that reaches into the halo of its own net's pad, where a staying zone of that net has a
+    # thermal relief, takes all of the halo (prevention of KiCad's starved_thermal; thermal_halos)
+    halos = thermal_halos(b, info, removed_zones=rm_z)
+    held_all = _held_copper(b, info, R, fills, {}, None)
+    parts, n_halo = cover_halos(parts, halos, clr, held=held_all, tol=0.01)
     zones = []
     order = [info["gnd"], info["vin"], info["vout"], info["sw"]]
     for n in [x for x in order if x in parts] + [x for x in parts if x not in order]:
         g = parts[n]
+        held = _held_copper(b, info, R, fills, parts, n)
         for poly in getattr(g, "geoms", [g]):
             if poly.geom_type != "Polygon" or poly.area < 0.05:
                 continue
             poly = poly.simplify(0.01)
-            rings = [list(poly.exterior.coords)]
-            zones.append((n, L, rings, f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio, 0.15))
+            zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio,
+                          STAGE_ZONE_MIN_THICKNESS))
             prio += 1
     forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
-    gchk = ViaCheck(b, info["gnd"], size, drill, clr, removed=removed, extra=extra_for(info["gnd"]), banned=bans)
+    # vias placed from here on keep clear of everything this synthesis added: tracks of other nets (stubs,
+    # satellites, jumpers on either layer: extra_for) and the new vias of other nets (their pads are on every layer)
+    def new_vias_of_others(net, extra_vias=()):
+        return [Point(x, y).buffer(size / 2) for m, x, y in list(forced) + list(fixed_vias or ()) + list(extra_vias)
+                if m != net]
+    gchk = ViaCheck(b, info["gnd"], size, drill, clr, removed=removed,
+                    extra=extra_for(info["gnd"]) + new_vias_of_others(info["gnd"]), banned=bans)
     # vias asked for by a repair (a plane net KiCad found open): the point of the net's pour nearest the hint
     hinted = []
     for n, hx, hy in via_hints or ():
-        chk = checks.get(n)
         g = parts.get(n)
-        if chk is None or g is None or g.is_empty:
+        if checks.get(n) is None or g is None or g.is_empty:
             continue
+        chk = ViaCheck(b, n, size, drill, clr, removed=removed, extra=extra_for(n) + new_vias_of_others(n, hinted),
+                       banned=bans)
         inner = g.buffer(-(size / 2 + 0.05))
         if inner.is_empty:
             continue
@@ -1120,15 +1305,15 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         ix0, iy0, ix1, iy1 = inner.bounds
         for x in np.arange(ix0, ix1 + 1e-9, size / 2):
             for y in np.arange(iy0, iy1 + 1e-9, size / 2):
-                if inner.contains(Point(x, y)) and all(math.dist((x, y), (fx, fy)) >= size + clr
-                                                       for _n, fx, fy in forced + hinted):
+                if inner.contains(Point(x, y)) and all(math.dist((x, y), (fx, fy)) >= vp
+                                                       for _n, fx, fy in forced + hinted + list(fixed_vias or ())):
                     d = math.dist((x, y), (hx, hy))
                     if (best is None or d < best[0]) and chk.ok(x, y):
                         best = (d, x, y)
         if best is not None:
             hinted.append((n, best[1], best[2]))
     gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
-                     taken=[(fx, fy) for _n, fx, fy in forced + hinted])
+                     taken=[(fx, fy) for _n, fx, fy in forced + hinted + list(fixed_vias or ())], pitch=vp)
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
@@ -1136,7 +1321,9 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
     _remove_zones(tmp, tmp, rm_z)
-    append_items(tmp, dst, tracks=tracks, vias=vias, zones=zones)
+    append_items(tmp, dst, tracks=tracks)
+    _append_vias(dst, vias)
+    _append_zones(dst, zones)
     tmp.unlink(missing_ok=True)
     return dict(cell=cell.get("id"), layer=L, region_mm2=round(R.area, 2), removed=dict(tracks=len(rm_t),
                 vias=len(rm_v), zones=len(rm_z), satellite_tracks=len(sat["removed"])),
@@ -1145,9 +1332,204 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
-                hinted_vias=len(hinted), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
+                hinted_vias=len(hinted), thermal_halos=n_halo,
+                through_keepout=dict(notes.get("through_keepout") or {}), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
                 satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
+
+
+ARC_LOW_DEF = 0.02          # mm: KiCad's ARC_LOW_DEF, the arc error its DRC uses for a pad outline (error outside)
+_ZONE_CONNECT = {"0": "none", "1": "thermal", "2": "solid", "3": "thru_hole_only"}
+_THERMAL = {}
+
+
+def thermal_settings(board):
+    """The board file's thermal-relief settings that haslam.board.model leaves out, cached per file:
+    dict(zones={zone uuid: thermal_gap}, pads={(footprint uuid, pad index): dict(connect, gap)}) where a pad's
+    connect / gap are its own override, else its footprint's (None: inherit the zone's), and custom=(gap bound,
+    custom zone_connection rules exist) from the .kicad_dru (rule conditions are not evaluated: the largest
+    thermal_relief_gap minimum is a bound)."""
+    path = getattr(board, "path", None)
+    if path and path in _THERMAL:
+        return _THERMAL[path]
+    from haslam.board.kicad_file import _f, parse_board
+    from haslam.board.sexpr import first, kids, value
+    out = dict(zones={}, pads={}, custom=(0.0, False))
+    try:
+        tree = parse_board(Path(path).read_text(encoding="utf-8")) if path else []
+    except Exception:  # noqa: BLE001 (no file: the zones' own settings, below, are all we know)
+        tree = []
+    for z in kids(tree, "zone") if tree else []:
+        fill = first(z, "fill")
+        g = _f(value(fill, "thermal_gap"), None) if fill is not None else None
+        u = value(z, "uuid") or value(z, "tstamp")
+        if u and g is not None:
+            out["zones"][u] = g
+    for fp in kids(tree, "footprint") if tree else []:
+        fu = value(fp, "uuid") or value(fp, "tstamp") or ""
+        fc, fg = value(fp, "zone_connect"), _f(value(fp, "thermal_gap"), None)
+        for i, pd in enumerate(kids(fp, "pad")):
+            pc, pg = value(pd, "zone_connect"), _f(value(pd, "thermal_gap"), None)
+            c = _ZONE_CONNECT.get(str(pc if pc is not None else fc)) if (pc if pc is not None else fc) is not None \
+                else None
+            g = pg if pg else (fg if fg else None)
+            if c is not None or g is not None:
+                out["pads"][(fu, i)] = dict(connect=c, gap=g)
+    gaps, zc = [], False
+    for r in (getattr(board.rules, "custom", None) or []) if board.rules else []:
+        for c in r.get("constraints") or []:
+            if c.get("type") == "thermal_relief_gap" and isinstance(c.get("min"), (int, float)):
+                gaps.append(float(c["min"]))
+            zc = zc or c.get("type") == "zone_connection"
+    out["custom"] = (max(gaps) if gaps else 0.0, zc)
+    if path:
+        _THERMAL[path] = out
+    return out
+
+
+def thermal_halos(board, info, removed_zones=()):
+    """Stage-net pads on the stage layer that a staying zone of their own net (one the synthesis keeps, of lower
+    priority than the stage pours) connects by thermal relief, as KiCad 10 resolves it: [(net, pad polygon,
+    halo)]. halo = the part inside those zones' outlines (only there can their fill reach) of the pad grown by half the thermal relief gap (the pad's override, else its footprint's, else the
+    zone's; custom rules as a bound) plus KiCad's arc error: KiCad's starved-thermal check counts the spokes where
+    that zone's fill crosses this outline. A stage pour of the pad's net that covers part of the halo knocks the zone
+    out there (a higher-priority zone of the same net); one that covers all of it leaves the zone nothing to count
+    (the pad is then connected by the pour alone), one that covers part of it starves the thermal."""
+    from haslam.route.critical_recheck import pad_poly
+    L = info["layer"]
+    stage = set(info["nets"])
+    removed_zones = set(removed_zones or ())
+    th = thermal_settings(board)
+    cgap, czc = th["custom"]
+    zs = [z for z in board.zones if z.net in stage and L in (z.layers or []) and z.uuid not in removed_zones
+          and not (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None
+          and not getattr(z, "keepout", False)]
+    if not zs:
+        return []
+    out = []
+    for fp in board.footprints:
+        for i, p in enumerate(fp.pads):
+            if p.net not in stage or not (L in (p.layers or []) or any("*" in x for x in p.layers or [])):
+                continue
+            ov = th["pads"].get((fp.uuid, i)) or {}
+            pp = None
+            best = None
+            for z in zs:
+                if z.net != p.net:
+                    continue
+                conn = ov.get("connect") or z.connect
+                if conn == "thru_hole_only":
+                    conn = "thermal" if p.drill else "solid"
+                if conn != "thermal" and not czc:
+                    continue
+                gap = ov.get("gap") or th["zones"].get(z.uuid)
+                gap = max(gap if gap is not None else 0.5, cgap)      # 0.5: KiCad's default zone thermal gap
+                if pp is None:
+                    pp = pad_poly(fp, p, L)
+                halo = pp.buffer(gap / 2 + ARC_LOW_DEF)
+                if z.outline.intersects(halo):
+                    best = halo if best is None or halo.area > best[0].area else best[0], \
+                        (best[1] + [z.outline]) if best else [z.outline]
+            if best is not None:
+                from shapely.ops import unary_union
+                out.append((p.net, pp, best[0].intersection(unary_union(best[1]))))
+    return out
+
+
+def cover_halos(parts, halos, clearance, held=None, tol=0.0):
+    """parts with every thermal halo (thermal_halos) that its net's pour touches but does not cover added to that
+    pour, less the other stage nets' pours grown by `clearance` (and `held` copper grown by it): the staying zone of
+    the pad's net is then knocked out of the whole halo (KiCad counts no spoke and the pour alone connects the pad)
+    instead of being left a starved part of it. Stage keepouts do not apply: a halo lies inside the staying zone of
+    the same net, whose copper fills it otherwise. `tol`: how far the written outline may fall inside the geometry
+    (simplify). Returns (parts, number of halos covered)."""
+    from shapely.ops import unary_union
+    parts = dict(parts)
+    k = 0
+    for net, _pp, halo in halos:
+        g = parts.get(net)
+        if g is None or g.is_empty or not g.intersects(halo):
+            continue
+        h = halo.buffer(tol) if tol > 0 else halo
+        if g.contains(h):
+            continue
+        cut = [p.buffer(clearance) for m, p in parts.items() if m != net and p is not None and not p.is_empty
+               and p.distance(h) < clearance]
+        if held is not None and not held.is_empty and held.distance(h) < clearance:
+            cut.append(held.buffer(clearance))
+        add = h.difference(unary_union(cut)) if cut else h
+        if not add.is_empty:
+            parts[net] = unary_union([g, add]).buffer(0)
+            k += 1
+    return parts, k
+
+
+def _held_copper(board, info, R, fills, parts, net):
+    """Copper on the stage layer inside R that a pour of `net` must leave where it is: the other stage nets' pours
+    and other nets' zone fills (`fills`, the board's KiCad fill). A stage zone has a higher priority than every zone
+    on the layer, so KiCad's fill gives it all of its outline: where such copper lies in a hole of the pour, the hole
+    has to be in the zone's outline too (pads, tracks and vias of other nets need no hole: KiCad keeps their
+    clearance in any zone)."""
+    from shapely.ops import unary_union
+    L = info["layer"]
+    stage = set(info["nets"])
+    g = [p for m, p in parts.items() if m != net and p is not None and not p.is_empty]
+    for n, by_layer in (fills or {}).items():
+        if n not in stage:
+            g += [x for x in (by_layer or {}).get(L) or [] if x.intersects(R)]
+    return unary_union(g) if g else None
+
+
+def zone_rings(poly, held=None):
+    """Rings of a stage zone for `poly` ([exterior, holes...]): the holes that hold `held` copper (_held_copper);
+    other holes (around other nets' pads, tracks, vias) are left to KiCad's clearance."""
+    rings = [list(poly.exterior.coords)]
+    if held is None or held.is_empty:
+        return rings
+    from shapely.geometry import Polygon
+    for hole in poly.interiors:
+        hp = Polygon(hole)
+        if hp.is_valid and hp.intersection(held).area > 1e-6:
+            rings.append(list(hole.coords))
+    return rings
+
+
+def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15):
+    """A solid-connect zone (haslam.route.critical_write.zone_sexpr) with its holes: KiCad reads a zone's first
+    (polygon) as its outline and every later one as a hole in it (as haslam.board.kicad_file does)."""
+    from haslam.route.critical_write import fmt, zone_sexpr
+    s = zone_sexpr(net, layer, [rings[0]], name, priority=priority, min_thickness=min_thickness)
+    tail = "\t)\n"
+    holes = "".join("\t\t(polygon\n\t\t\t(pts " + " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r) + ")\n\t\t)\n"
+                    for r in rings[1:])
+    return s[:-len(tail)] + holes + tail
+
+
+def via_text(net, x, y, size, drill, uid):
+    """A through via of `net` (haslam.route.critical_write.via_sexpr, unlocked) marked free: KiCad keeps a free
+    via's net; it gives any other via the net of the copper it touches when it loads the board (a stage via placed
+    on another net's stored zone fill would otherwise be re-netted to that zone's net)."""
+    from haslam.route.critical_write import via_sexpr
+    t = via_sexpr(net, x, y, size, drill, uid=uid, locked=False)
+    return t.replace("\t\t(net ", "\t\t(free yes)\n\t\t(net ", 1)
+
+
+def _append_vias(path, vias):
+    """Append stage vias [(net, x, y, size, drill, uuid, locked)] to the board file `path` as free vias."""
+    if not vias:
+        return
+    from haslam.route.critical_write import _insert
+    text = Path(path).read_text(encoding="utf-8")
+    Path(path).write_text(_insert(text, [via_text(*v[:6]) for v in vias]), encoding="utf-8")
+
+
+def _append_zones(path, zones):
+    """Append stage zones [(net, layer, rings, name, priority, min_thickness)] to the board file `path`."""
+    if not zones:
+        return
+    from haslam.route.critical_write import _insert
+    text = Path(path).read_text(encoding="utf-8")
+    Path(path).write_text(_insert(text, [zone_text(*z) for z in zones]), encoding="utf-8")
 
 
 def _merge_keepouts(*ks):
@@ -1292,6 +1674,11 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                            extra=[LineString([a, b]).buffer(w / 2) for m, _l, w, a, b in rec["_added"] if m != n],
                            banned=rec["_bans"])
             got = 0
+            vp = via_pitch(board, size, drill, clr)
+            placed = [(x, y) for _m, x, y in rec["_vias"]]
+
+            def spaced(x, y):
+                return all(math.dist((x, y), q) >= vp for q in placed + [(fx, fy) for _m, fx, fy in P["fixed_vias"]])
             for g in _islands(board, rec, n, dst, before=fills):
                 inner = g.buffer(-(size / 2 + 0.05))
                 pick = None
@@ -1299,12 +1686,12 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                     x0, y0, x1, y1 = inner.bounds
                     pick = next(((x, y) for x in np.arange(x0, x1 + 1e-9, size / 2)
                                  for y in np.arange(y0, y1 + 1e-9, size / 2)
-                                 if inner.contains(Point(x, y)) and chk.ok(x, y)), None)
+                                 if inner.contains(Point(x, y)) and chk.ok(x, y) and spaced(x, y)), None)
                 if pick is None:
                     # a piece too thin for a via of its own: a via in one of its pads (the pad is the net's copper)
                     pick = None if _VIP.get() == "forbid" else next(
                         ((p.x, p.y) for fp in board.footprints for p in fp.pads if p.net == n and not p.drill
-                         and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y)), None)
+                         and g.contains(Point(p.x, p.y)) and chk.ok(p.x, p.y) and spaced(p.x, p.y)), None)
                 if pick is not None:
                     P["fixed_vias"].append((n, pick[0], pick[1]))
                     got += 1
@@ -1356,7 +1743,7 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                 moves.append(dict(action="drop_via", type=e["type"], at=(x, y), uuid=it["uuid"]))
                 continue
             if desc.startswith("Via") and mine:
-                P["via_bans"].append((x, y, 0.3))
+                P["via_bans"].append((x, y, rec["_size"][0] / 2))   # its pad: no new via pad within clearance of it
                 moves.append(dict(action="ban_via", type=e["type"], at=(x, y)))
                 continue
             if desc.startswith("Pad"):

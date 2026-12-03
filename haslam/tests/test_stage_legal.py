@@ -176,7 +176,7 @@ def test_repair_moves_escalate(tmp_path):
     info = C.stage_info(b, cell)
     P = dict(route_first=[], slack=0.0, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
              drop_vias=set(), fixed_vias=[])
-    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)])
+    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)], _size=(0.6, 0.3, 0.2))
     open_ = dict(unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad 1 [+3V3] of C2")])],
                  errors=[])
     pads = C.PadIndex(b, "F.Cu")
@@ -194,7 +194,7 @@ def test_repair_moves_escalate(tmp_path):
                                             dict(pos=(101.0, 101.0), description="Zone [GND] on B.Cu")])])
     moves = C._repair_moves(errs, rec, P, info, pads, set(), keep)
     assert [m["action"] for m in moves] == ["ban_via", "pad_room"]
-    assert P["via_bans"] == [(125.0, 112.0, 0.3)]
+    assert P["via_bans"] == [(125.0, 112.0, 0.6 / 2)]     # the rejected via's pad
     assert set(keep) == {"VIN", SW, "+3V3"}             # every stage net but the pad's own
 
 
@@ -226,3 +226,145 @@ def test_synthesize_repair_loop_records_moves(monkeypatch, tmp_path):
     assert r["legal"]["ok"] is True
     assert [m["action"] for m in r["repairs"]] == ["widen_neck"] and r["repairs"][0]["round"] == 1
     assert r["params"]["slack"] == pytest.approx(0.05)
+
+
+# ----------------------------------------------------------------------------- zone holes (KiCad fill priority)
+def test_zone_rings_keep_holes_that_hold_other_copper():
+    # a pour with two holes: one around a piece of another net's pour (must stay a hole: the stage zone outranks
+    # every zone on the layer and would fill it), one around a foreign pad only (KiCad keeps the pad's clearance)
+    outer = box(0, 0, 10, 10)
+    pour = outer.difference(box(2, 2, 4, 4)).difference(box(6, 6, 8, 8))
+    held = box(2.3, 2.3, 3.7, 3.7)
+    rings = C.zone_rings(pour, held)
+    assert len(rings) == 2
+    from shapely.geometry import Polygon
+    assert Polygon(rings[1]).buffer(0).contains(held)
+    assert len(C.zone_rings(pour, None)) == 1
+
+
+def test_zone_text_writes_holes_kicad_and_haslam_read_back(tmp_path):
+    p = _board(tmp_path)
+    pour = box(100.0, 100.0, 104.0, 104.0).difference(box(101.0, 101.0, 102.0, 102.0))
+    rings = C.zone_rings(pour, box(101.2, 101.2, 101.8, 101.8))
+    C._append_zones(p, [("GND", "F.Cu", rings, "haslam-pst:test:GND", 7, 0.15)])
+    z = [z for z in load(p).zones if z.name == "haslam-pst:test:GND"][0]
+    assert len(z.outline.interiors) == 1
+    assert z.outline.area == pytest.approx(15.0, abs=1e-6)
+    assert z.priority == 7 and z.connect == "solid"
+
+
+def test_held_copper_is_other_stage_pours_and_foreign_fills(tmp_path):
+    b = load(_board(tmp_path))
+    info = C.stage_info(b, _cell(b))
+    R = box(90, 90, 150, 150)
+    parts = {info["gnd"]: box(100, 100, 101, 101), info["vin"]: box(110, 110, 111, 111)}
+    fills = {"FOREIGN": {info["layer"]: [box(120, 120, 121, 121)], "B.Cu": [box(130, 130, 131, 131)]},
+             info["gnd"]: {info["layer"]: [box(140, 140, 141, 141)]}}
+    h = C._held_copper(b, info, R, fills, parts, info["gnd"])
+    assert h.area == pytest.approx(2.0)                # the VIN pour and the foreign fill on the layer, not GND's own
+
+
+def test_keepout_ring_cannot_open_the_nets_own_pad(tmp_path):
+    # a keepout ring for GND around U1's GND pin (as a rule band around the neighbouring SW pin draws one): the pin is
+    # still joined, by a track through the ring; the pour stays out of the rest of the ring
+    from haslam.route.critical_recheck import pad_poly
+    p = _board(tmp_path, extra=())
+    b = load(p)
+    cell = _cell(b)
+    u1 = [f for f in b.footprints if f.ref == "U1"][0]
+    pin = [q for q in u1.pads if q.number == "4"][0]
+    assert pin.net == "GND"
+    pp = pad_poly(u1, pin, "F.Cu")
+    ring = pp.buffer(0.6).difference(pp.buffer(0.05))
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, keepouts={"GND": {"F.Cu": [ring]}})
+    assert r["unreached"].get("GND", 0) == 0               # (sealed, 1 unreached, before routes could cross)
+    zg = [z.outline for z in _zones(tmp_path / "s.kicad_pcb") if z.net == "GND"]
+    through = sum(z.intersection(ring).area for z in zg)
+    assert 0 < through < 0.5 * ring.area                   # a track's worth of the ring, not a pour over it
+
+
+# ----------------------------------------------------------------------------- thermal halos, via pitch
+def test_thermal_halo_covered_where_a_staying_zone_has_relief(tmp_path):
+    # a board GND pour on F.Cu with thermal reliefs over the whole stage: a stage GND pour that reaches a GND pad's
+    # halo (pad grown by half the thermal gap) covers all of it, so KiCad's starved-thermal count finds no spoke
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    ring = [(100.0, 100.0), (150.0, 100.0), (150.0, 125.0), (100.0, 125.0)]
+    append_items(p, q, zones=[("GND", "F.Cu", [ring], "board-gnd", 0, 0.2, dict(connect="thermal", thermal_gap=0.5))])
+    q.replace(p)
+    b = load(p)
+    cell = _cell(b)
+    info = C.stage_info(b, cell)
+    halos = C.thermal_halos(b, info)
+    assert halos and all(n == "GND" for n, _pp, _h in halos)
+    pp0, h0 = halos[0][1], halos[0][2]
+    assert h0.area > pp0.area and pp0.buffer(0.25 + C.ARC_LOW_DEF + 1e-6).contains(h0)
+    out = tmp_path / "s.kicad_pcb"
+    r = C.synthesize(p, out, cell, board=b, fills={})
+    assert r["thermal_halos"] >= 1
+    from shapely.ops import unary_union
+    ours = unary_union([z.outline for z in _zones(out) if z.net == "GND"])
+    others = unary_union([z.outline for z in _zones(out) if z.net != "GND"])
+    for _n, _pp, h in halos:
+        if ours.intersects(h):                          # touched: all of it but the other nets' clearance band
+            assert h.difference(ours).difference(others.buffer(0.25)).area < 1e-3
+
+
+def test_thermal_halos_follow_pad_overrides(tmp_path):
+    # a solid-connected pad (zone_connect 2 on the footprint) has no halo
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    ring = [(100.0, 100.0), (150.0, 100.0), (150.0, 125.0), (100.0, 125.0)]
+    append_items(p, q, zones=[("GND", "F.Cu", [ring], "board-gnd", 0, 0.2, dict(connect="thermal", thermal_gap=0.5))])
+    q.replace(p)
+    n0 = len(C.thermal_halos(load(p), C.stage_info(load(p), _cell(load(p)))))
+    text = p.read_text()
+    i = text.index('(property "Reference" "U1"')
+    j = text.rindex("(footprint", 0, i)
+    p.write_text(text[:j] + text[j:i].replace("(layer", "(zone_connect 2)\n\t\t(layer", 1) + text[i:])
+    C._THERMAL.clear()
+    b = load(p)
+    n1 = len(C.thermal_halos(b, C.stage_info(b, _cell(b))))
+    assert n1 < n0
+
+
+def test_via_pitch_from_board_hole_rules(tmp_path):
+    b = load(_board(tmp_path))
+    b.rules.hole_to_hole, b.rules.hole_clearance = 0.6, 0.0
+    assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.9)     # drill + hole-to-hole
+    b.rules.hole_to_hole = 0.25
+    assert C.via_pitch(b, 0.6, 0.3, 0.2) == pytest.approx(0.8)     # pad + clearance
+
+
+def test_stage_vias_are_written_free(tmp_path):
+    # KiCad re-nets a non-free via from the copper it touches on load; stage vias keep the net they were placed on
+    t = C.via_text("+3V3", 1.0, 2.0, 0.6, 0.3, "u-1")
+    assert "(free yes)" in t and '(net "+3V3")' in t and "(locked" not in t
+    p = _board(tmp_path)
+    b = load(p)
+    out = tmp_path / "s.kicad_pcb"
+    r = C.synthesize(p, out, _cell(b), board=b, fills={}, n_vias=4)
+    text = out.read_text()
+    assert r["added"]["vias"] >= 1 and text.count("(free yes)") == r["added"]["vias"]
+    assert len(load(out).vias) == len(b.vias) - r["removed"]["vias"] + r["added"]["vias"]
+
+
+def test_cut_drops_a_stage_via_a_moved_pad_crowds(tmp_path):
+    # a VIN via 0.05 mm from C2's +3V3 pad (as if C2 had moved beside it) goes in the cut; one far from pads stays
+    b0 = load(_board(tmp_path / "0", extra=()))
+    c2 = [f for f in b0.footprints if f.ref == "C2"][0]
+    pad = [q for q in c2.pads if q.net == "+3V3"][0]
+    from haslam.route.critical_recheck import pad_poly
+    pp = pad_poly(c2, pad, "F.Cu")
+    x0, y0, x1, y1 = pp.bounds
+    p = _board(tmp_path, extra=())
+    q = p.with_name("v.kicad_pcb")
+    near, far = (x1 + 0.05 + 0.3, (y0 + y1) / 2), (x1 + 4.0, y1 + 4.0)
+    append_items(p, q, vias=[("VIN", near[0], near[1], 0.6, 0.3, "via-near", False),
+                             ("VIN", far[0], far[1], 0.6, 0.3, "via-far", False)])
+    q.replace(p)
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = box(90, 90, 160, 140)
+    _t, rm_v, _z, _k = C.cut_plan(b, info, R, {}, trims={}, pads=C.PadIndex(b, "F.Cu"))
+    assert "via-near" in rm_v and "via-far" not in rm_v
