@@ -305,6 +305,12 @@ def build_structures(terms):
                 terms.warnings.append(f"{s.get('id')}: power_pull: {type(e).__name__}: {e}")
         S.extend(bulk.values())
         S.extend(hops.values())
+    if ctx.t.knobs.distribution:
+        try:
+            from .distribution import build as _distribution
+            S.extend(_distribution(ctx, Struct))
+        except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
+            terms.warnings.append(f'distribution: {type(e).__name__}: {e}')
     try:
         groups = [s for s in specs if s.get('kind') == 'rail_group']
         S.extend(_decap_nearest(ctx, low, Struct, [s for s in specs if s.get('kind') == 'decap'], groups))

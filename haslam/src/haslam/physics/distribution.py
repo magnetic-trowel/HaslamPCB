@@ -1,0 +1,242 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Place term (g) distribution: the track copper a rail needs to keep its loads within their drop budget,
+from where its source and loads sit (docs/ideas/physics-first/power-distribution.md §1.2-1.3, PD1).
+
+Physics. A track of width w and length d drops R_s I d / w (R_s = rho / t, the sheet resistance). Holding drop
+dV over a load path needs w >= R_s I d / dV, so the copper is d w = R_s I d^2 / dV: quadratic in distance. With
+separate paths per load (the optimum: a shared trunk costs as much or more, by up to 7 % on unequal branches) the
+rail needs
+
+    A = (R_s / dV) * E,    E = sum_{s, l} I_s I_l D(s, l)^2 / I_tot      (mm^2 of copper)
+
+over its sources s and loads l (one source: E = sum_l I_l D_l^2), D the expected routed length of the hop
+(straight distance stretched by 1 + c sqrt(d), the hop detour of place-terms §2a).
+
+Allocation. Heat alone sets a width w_f (IPC-2221 for the rail's current, at least the net class's width) that
+the router draws without being asked. The rail fits its budget at that width out to the crossover length
+l* = w_f dV / (R_s I_tot); the allocation is that copper, w_f l*. Utilisation is then u = E / (I_tot l*^2) =
+(rms routed distance / l*)^2: under 1 the free width already holds the drop and the term is a weak quadratic
+spring toward the source; over 1 the rail needs more copper than routing gives it unasked, and phi's barrier
+grows. Stiff rails (low V, high I: a 1 V 5 A rail has l* ~ 23 mm) get a strong pull, while a 12 V 0.5 A rail
+(l* ~ 0.7 m) is left out: a rail whose u cannot reach U_MIN anywhere on the board is not built at all.
+
+Inputs, from the evaluator's own DC plan so placement prices the flows that the physics score judges
+(haslam.excite.dc.planned_injections, per net, typical point, the board's operating facts): each rail net's
+pads with their injected currents (positive in). A series part (ferrite, fuse, pass FET) joins the nets on its two
+sides into one chain with one budget: a load's path runs through it (chains()). Rails only: ground returns are charged on the rail by halving
+its budget when the board has no ground zone (critical_rails' rail/ground split: 1 %/1 %, or 1.6 %/0.4 % over
+a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own is a sheet
+(drop logarithmic in distance, PD2: not priced here).
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from . import priors as PR
+from .structures import txy
+
+R_S = 1.72e-5 / 0.035          # ohm per square: 1 oz (35 um) copper at 20 C (build.CU_RHO_OHM_MM / CU_T_MM)
+U_MIN = 0.01                   # a rail whose u stays below this over the whole board is not priced
+CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
+GROUND_SHARE = {True: 0.8, False: 0.5}   # the rail's part of the rail + ground drop budget, by ground zone present
+
+
+class TransportComp:
+    """E = sum over source-to-load paths of f (sum of the path's hop lengths D)^2 (A mm^2). A path runs from a rail's
+    source through any series parts (ferrite, fuse, pass FET) to a load; f is the current it carries (each net's
+    loads share its sources' current in proportion), D = d (1 + c sqrt d) the routed length estimate of a hop.
+    One source and one net: E = sum_l I_l D_l^2."""
+
+    kern = None
+
+    def __init__(self, hops, paths, c_detour):
+        self.hops = list(hops)          # [(Term, Term)]
+        self.paths = [(float(f), tuple(ix)) for f, ix in paths]   # [(A, hop indices)]
+        self.c = float(c_detour)
+        self.parts = tuple(sorted({t.i for h in self.hops for t in h}))
+
+    def value(self, st):
+        c = self.c
+        D = []
+        for ta, tb in self.hops:
+            xa, ya = txy(st, ta)
+            xb, yb = txy(st, tb)
+            d = math.hypot(xa - xb, ya - yb)
+            D.append(d * (1.0 + c * math.sqrt(d)))
+        e = 0.0
+        for f, ix in self.paths:
+            L = 0.0
+            for k in ix:
+                L += D[k]
+            e += f * L * L
+        return e
+
+
+def ipc_width_mm(i_a, dT, t_mm=0.035):
+    """IPC-2221 external width (mm) that carries i_a at a dT rise: I = k dT^0.44 A^0.725, A in mil^2 (the
+    evaluator's own law, haslam.excite.dc.K_IPC)."""
+    from haslam.excite.dc import K_IPC
+    if not (i_a > 0):
+        return 0.0
+    area_mil2 = (i_a / (K_IPC[True] * dT ** 0.44)) ** (1.0 / 0.725)
+    return area_mil2 / (t_mm / 0.0254) * 0.0254
+
+
+def _class_width(board, net):
+    try:
+        r = board.rules
+        nc = r.netclasses.get(board.nets[net].netclass) or r.netclasses.get('Default')
+        return float(nc.track_width or 0.0)
+    except (AttributeError, KeyError, TypeError):
+        return 0.0
+
+
+def _flows(board):
+    """{net: {"REF.NUM": A}} of the evaluator's DC plan under the board's operating facts, and the facts."""
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    doc, _ = F.for_board(getattr(board, 'path', None))
+    facts = F.facts_of(doc) or {}
+    try:
+        inj = DC.planned_injections(board, facts, per_net=True)
+    except TypeError:                   # an evaluator without per-net flows: series parts' flows on their upstream net
+        inj = DC.planned_injections(board, facts)
+    net_of = {(f.ref, p.number): p.net for f in board.footprints for p in f.pads}
+    out = {}
+    for tok, a in inj.items():
+        ref, num = tok.rsplit('.', 1)
+        n = net_of.get((ref, num))
+        if n:
+            out.setdefault(n, {})[tok] = float(a)
+    return out, facts
+
+
+def _terminals(ctx, toks, net):
+    """({part index: (Term, A)} sources, {part index: (Term, A)} sinks): a part's pads of one sign on the net merge
+    into one terminal at their centroid."""
+    by = {}
+    for tok, a in toks.items():
+        ref, num = tok.rsplit('.', 1)
+        i = ctx.part(ref)
+        if i is None:
+            continue
+        k = by.setdefault((i, a > 0), [[], 0.0])
+        k[0].append(num)
+        k[1] += a
+    out = ({}, {})
+    for (i, pos), (nums, a) in by.items():
+        t = ctx.term(i, ctx.pads(i, nums), net)
+        if t is not None and abs(a) > 0:
+            out[0 if pos else 1][i] = (t, abs(a))
+    return out
+
+
+def chains(ctx, flows, skip):
+    """Rail chains of the DC plan: [dict(root, nets, I_A, hops, paths)]. A part that takes current from one priced
+    net and gives it to another, and is a series element (haslam.excite.dc.SERIES: ferrite, fuse, diode, pass FET,
+    ...; not a regulator), joins the two nets into one chain with one drop budget: its loads' paths run through it.
+    A chain's root is a net with a source that is no such bridge (a regulator output, a connector)."""
+    from haslam.excite import dc as DC
+    nets = {}
+    for net, toks in flows.items():
+        if net in skip:
+            continue
+        src, snk = _terminals(ctx, toks, net)
+        if src and snk:
+            nets[net] = (src, snk)
+
+    def series(i):
+        p = ctx.parts.get(ctx.bv.parts[i].uuid) or {}
+        return p.get('kind') in DC.SERIES
+    bridge = {}                         # (net, sink part) -> downstream net where that part is a source
+    fed = set()                         # (net, source part) fed through a bridge
+    for na, (_, snk) in nets.items():
+        for i in snk:
+            if not series(i):
+                continue
+            for nb, (src, _) in nets.items():
+                if nb != na and i in src:
+                    bridge[(na, i)] = nb
+                    fed.add((nb, i))
+    out, owned = [], set()
+    for root, (src, _) in sorted(nets.items()):
+        own = {i: v for i, v in src.items() if (root, i) not in fed}
+        if not own or root in owned:
+            continue
+        hops, hix, paths, members = [], {}, [], {root}
+
+        def hop(ta, tb):
+            k = (ta.i, ta.ks, tb.i, tb.ks)
+            if k not in hix:
+                hix[k] = len(hops)
+                hops.append((ta, tb))
+            return hix[k]
+
+        def walk(net, t_in, f_in, path, seen):
+            src_n, snk_n = nets[net]
+            i_tot = sum(a for _, a in src_n.values())
+            for j, (tj, a_j) in snk_n.items():
+                f = f_in * a_j / i_tot
+                p = path + (hop(t_in, tj),)
+                nb = bridge.get((net, j))
+                if nb is not None and nb not in seen:
+                    members.add(nb)
+                    walk(nb, nets[nb][0][j][0], f, p, seen | {nb})
+                else:
+                    paths.append((f, p))
+        for i, (t, a) in own.items():
+            walk(root, t, a, (), {root})
+        owned |= members
+        out.append(dict(root=root, nets=sorted(members), I_A=sum(a for _, a in own.values()), hops=hops,
+                        paths=paths))
+    return out
+
+
+def build(ctx, Struct):
+    """Distribution structures, one per priced rail (see the module docstring)."""
+    board = ctx.t.board
+    if board is None:
+        return []
+    from haslam.excite import dc as DC
+    flows, facts = _flows(board)
+    bv = ctx.bv
+    req = facts.get('requirements') or {}
+    p_drop = float(req.get('drop_share') or DC.DROP_SHARE)
+    dT = float(req.get('dT_max_K') or DC.DT_MAX)
+    zone_nets = {z[0] for z in (bv.zones or [])}
+    gnd_zone = bool(zone_nets & ctx.gnd)
+    sw = {n for n, r in ctx.nets.items() if (r or {}).get('role') == 'switch_node'}
+    for s in (ctx.t.brief or {}).get('structures') or []:
+        sw |= set(s.get('sw_nets') or [])
+    x0, y0, x1, y1 = bv.bbox
+    diag = math.hypot(x1 - x0, y1 - y0)
+    c = ctx.t.knobs.detour('distribution')
+    d_max = diag * (1.0 + c * math.sqrt(diag))
+    skip = set(ctx.gnd) | sw | zone_nets
+    out = []
+    for ch in chains(ctx, flows, skip):
+        net = ch['root']
+        v = ctx.net_volts(net) or next((ctx.net_volts(n) for n in ch['nets'] if ctx.net_volts(n)), None)
+        if not v or v <= 0:
+            continue
+        i_tot = ch['I_A']
+        dv = p_drop * v * GROUND_SHARE[gnd_zone]
+        w_f = max(ipc_width_mm(i_tot, dT), _class_width(board, net), float(bv.track_min or 0.0))
+        l_star = w_f * dv / (R_S * i_tot)
+        if (d_max * max(len(ix) for _, ix in ch['paths']) / l_star) ** 2 < U_MIN:
+            continue
+        comp = TransportComp(ch['hops'], ch['paths'], c)
+        alloc_mm2 = w_f * l_star
+        via = f" via {', '.join(ch['nets'][1:])}" if len(ch['nets']) > 1 else ''
+        out.append(Struct(
+            id=f'dist:{net}', kind='distribution', conf=CONF,
+            alloc=PR.Belief(i_tot * l_star ** 2, 'A mm2',
+                            f'{net}{via}: {i_tot:.3g} A, drop {dv * 1e3:.3g} mV ({p_drop:.1%} of {v:g} V, rail share '
+                            f'{GROUND_SHARE[gnd_zone]:g}); free width {w_f:.2f} mm holds it to l* = {l_star:.0f} mm '
+                            f'(copper {alloc_mm2:.0f} mm2)'),
+            comps=[comp], reduce='single', labels=[net],
+            info=dict(net=net, nets=ch['nets'], I_A=i_tot, dV=dv, w_f_mm=w_f, l_star_mm=l_star)))
+    return out
