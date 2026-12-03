@@ -412,9 +412,6 @@ def control(d):
 
 def waivers(d):
     w = d.waive
-    w("layout.fab_profile", r"min_clearance_mm 0\.127", "JLC's track spacing minimum is 0.10 mm; its 0.15 mm SMD "
-      "pad-to-pad figure is an assembly guideline that TI's own CSD18543Q3A land pattern (KiCad VSON-8 NexFET, "
-      "S-G gap 0.14 mm) does not meet; 0.127 keeps the fab margin for tracks")
     w("rules.pin_escape", r"U1\.[1245] ", "IPC-2221B B2 asks 0.6 mm for 31-50 V; U1's own SOT-23 pins sit 0.35 mm "
       "apart at those voltages (VCAP to GND: 25 V panel + 13.9 V charge pump; GATE to CATHODE: reversed panel), "
       "which TI rates (ANODE -65 V, VCAP 15 V over ANODE). The escape must leave on the side away from the high-"
@@ -539,7 +536,7 @@ def board(d):
     W, H = 130, 100
     d.board("main", width_mm=W, height_mm=H, layers=2, thickness_mm=1.6, copper_oz=1.0, quantity=5,
             holes=[Hole(3.5, 3.5, 3.2), Hole(W - 3.5, 3.5, 3.2), Hole(3.5, H - 3.5, 3.2), Hole(W - 66, H - 3.5, 3.2)],
-            min_track_mm=0.127, min_clearance_mm=0.127, max_component_height_mm=15,
+            min_track_mm=0.127, min_clearance_mm=0.15, max_component_height_mm=15,
             zones=[{"net": "GND", "layer": "B.Cu", "name": "GND_B"}, {"net": "GND", "layer": "F.Cu", "name": "GND_F"}],
             keepouts=[{"rect": [W - 60, H - 26.9, W - 56, H - 1.5], "layers": ["F.Cu", "B.Cu"], "no": ["pours"],
                        "name": "FireBeetle antenna end (Q-6, assumed): no pour under it"}],

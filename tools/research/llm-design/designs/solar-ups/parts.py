@@ -73,7 +73,7 @@ BQ24650 = PartDef(
 LM5175 = PartDef(
     mpn="LM5175PWPR", manufacturer="Texas Instruments", datasheet=DS["LM5175"], category="ic",
     symbol="Regulator_Switching:LM5175PWP",
-    footprint="Package_SO:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.5mm_ThermalVias",
+    footprint="custom:HTSSOP-28-1EP_4.4x9.7mm_P0.65mm_EP3.4x9.5mm_ThermalVias_A0.18",
     description="42 V synchronous 4-switch buck-boost controller, DCM/skip at light load",
     ratings=Ratings(limits=[VLimit(("VIN", "EN/UVLO", "VISNS", "VOSNS", "ISNS(+)", "ISNS(-)"), ("AGND",), 60,
                                    v_rec=42),
@@ -85,7 +85,9 @@ LM5175 = PartDef(
                             VLimit(("BOOT2", "HDRV2"), ("SW2",), 8.5, derate=False),
                             VLimit(("BOOT1", "BOOT2"), ("PGND",), 68),
                             VLimit(("CS", "CSG"), ("PGND",), 0.3, v_min=-0.3, derate=False)]),
-    source={"pins": "LM5175 DS SNVSA37A (May 2016) p.4 Pin Functions, HTSSOP column = KiCad "
+    source={"footprint": "footprints/make_footprints.py: KiCad HTSSOP-28 EP3.4x9.5 ThermalVias with 0.66 mm via pads "
+                         "(JLC 0.18 mm annular ring)",
+            "pins": "LM5175 DS SNVSA37A (May 2016) p.4 Pin Functions, HTSSOP column = KiCad "
                     "Regulator_Switching:LM5175PWP (pin 29 PowerPAD to AGND)",
             "ratings": "DS p.5 7.1 Abs Max: VIN, EN/UVLO, VISNS, VOSNS, ISNS 60 V; BIAS 40 V; SW -1..60 V; FB, SS, DITH, "
                        "RT, SLOPE, COMP 3.6 V; VCC, MODE, PGOOD, LDRV 8.5 V; BOOT-SW 8.5 V; CS, CSG 0.3 V. 7.3: VIN "
@@ -178,11 +180,13 @@ FIREBEETLE = IC(
 # One switch type for all eight power positions (charger, buck-boost, both ideal diodes): one BOM line.
 CSD18543 = PartDef(
     mpn="CSD18543Q3A", manufacturer="Texas Instruments", datasheet=DS["CSD18543"], category="mosfet",
-    symbol="Transistor_FET:CSD18543Q3A", footprint="Package_SON:VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+    symbol="Transistor_FET:CSD18543Q3A", footprint="custom:VSON-8_3.3x3.3mm_P0.65mm_NexFET_G0.15",
     description="60 V N-MOSFET, 8.1 mOhm at 10 V, 12 mOhm at 4.5 V, Qg 11.1 nC",
     ratings=Ratings(limits=[VLimit(("D",), ("S",), 60), VLimit(("G",), ("S",), 20, v_min=-20)],
                     pin_i_max={"D": 12, "S": 12}, p_max=2.8),
-    source={"pins": "KiCad Transistor_FET:CSD18543Q3A (S 1-3, G 4, D 5 = pads 5-8 and the tab) = DS SLPS473 p.1 "
+    source={"footprint": "footprints/make_footprints.py: KiCad VSON-8 NexFET (TI land pattern) with the gate pad "
+                         "10 um shorter: 0.15 mm S-G gap for JLC",
+            "pins": "KiCad Transistor_FET:CSD18543Q3A (S 1-3, G 4, D 5 = pads 5-8 and the tab) = DS SLPS473 p.1 "
                     "package drawing",
             "ratings": "CSD18543Q3A DS p.1-2: VDS 60 V, VGS +/-20 V, 12 A continuous at RθJA 45 C/W (1 in2 2 oz), "
                        "PD 2.8 W at RθJA 45 C/W (TA 25 C); RDS(on) 8.1/9.9 mOhm at 10 V, 12.0/15.6 at 4.5 V; VGS(th) 1.5-2.7 V; Qg 5.6 nC (4.5 V), "
