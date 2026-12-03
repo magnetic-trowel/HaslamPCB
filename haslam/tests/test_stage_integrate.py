@@ -104,3 +104,27 @@ def test_drop_keepouts(tmp_path):
     assert SI.drop_keepouts(src, tmp_path / "b.kicad_pcb") == 1
     t = (tmp_path / "b.kicad_pcb").read_text()
     assert "module keep-out" not in t and "haslam-pst:c:vin" in t
+
+
+def test_strip_cell_and_soft(tmp_path):
+    src = tmp_path / "a.kicad_pcb"
+    src.write_text('(kicad_pcb\n\t(zone\n\t\t(name "haslam-pst:cell:buck:U1:vin")\n\t)\n'
+                   '\t(zone\n\t\t(name "haslam-pst:cell:buck:U1:spread")\n\t)\n'
+                   '\t(zone\n\t\t(name "haslam-pst:cell:buck:U2:vin")\n\t)\n\t(zone\n\t\t(name "GND")\n\t)\n)\n')
+    SI.strip_soft(src, tmp_path / "b.kicad_pcb")
+    t = (tmp_path / "b.kicad_pcb").read_text()
+    assert ":spread" not in t and "U1:vin" in t and "GND" in t
+    SI.strip_cell(src, tmp_path / "c.kicad_pcb", "cell:buck:U1", [])
+    t = (tmp_path / "c.kicad_pcb").read_text()
+    assert "U1:" not in t and "U2:vin" in t and '"GND"' in t
+
+
+def test_fixed_copper_reads_graphics_and_locked_routing():
+    from types import SimpleNamespace as NS
+    b = NS(stackup=None, copper={"/SW": {"F.Cu": [box(0, 0, 1, 1)]}},
+           tracks=[NS(locked=True, uuid="t1", net="A", layer="B.Cu", start=(0, 0), end=(1, 0), width=0.2),
+                   NS(locked=False, uuid="t2", net="A", layer="B.Cu", start=(0, 0), end=(1, 0), width=0.2)],
+           vias=[NS(locked=True, uuid="v1", net="GND", x=0, y=0, size=0.6), NS(locked=True, uuid="v2", net="GND", x=1,
+                                                                                  y=1, size=0.6)])
+    got = SI.fixed_copper(b, exclude={"v2"})
+    assert sorted((n, l) for n, l, _g in got) == [("/SW", "F.Cu"), ("A", "B.Cu"), ("GND", "B.Cu"), ("GND", "F.Cu")]

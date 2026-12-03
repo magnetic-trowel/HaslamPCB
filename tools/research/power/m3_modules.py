@@ -12,7 +12,8 @@ OUT_DIR/<board>/<cell>.module.json, with:
   objective or a leaner member);
 - currents {vin, vout, gnd} (A) for PST9 from the ledger at the search's facts (FACTS_DIR/<board>.facts.json):
   I_vout = I_out, I_vin = V_out I_out / (V_in eta) (power balance), I_gnd = I_out (the load's return);
-- source.trial, objectives, values.
+- source.trial, objectives, values, and the trial's knobs (haslam.stage.integrate.legalize synthesizes the copper
+  again from them when the stage, moved, is not legal on the placed board).
 Modules are hardware-specific data: they stay local (never committed).
 """
 import argparse
@@ -69,7 +70,7 @@ def main(argv=None):
         st = next((s for s in build(b, facts=False).get("structures") or [] if s.get("id") == cell), None)
         m = export(str(bp), st)
         m["source"].update(trial=best["trial"], search=str(pj))
-        m.update(objectives=objs, values=best["values"],
+        m.update(objectives=objs, values=best["values"], knobs=best.get("knobs") or {},
                  exchange=dict(lambda_W_per_mm2=exchange_rate(par, objs, best["trial"]),
                                rule="smallest dW/dR to a Pareto member using less routing room"))
         facts = None

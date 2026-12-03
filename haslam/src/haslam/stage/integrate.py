@@ -82,10 +82,28 @@ def _poly_layers(p, cu):
     return set(out)
 
 
-def conflicts(board, plan):
+def fixed_copper(board, exclude=()):
+    """Copper that placement does not move: the board's net-carrying copper graphics (a task input's drawn pours) and
+    its locked tracks and vias (uuids in `exclude` left out: a held module's own). [(net, layer, geometry)]."""
+    from shapely.geometry import LineString, Point
+    cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
+    out = [(n, l, g) for n, per in (getattr(board, "copper", None) or {}).items() for l, polys in per.items()
+           for g in polys]
+    for t in board.tracks:
+        if t.locked and t.uuid not in exclude:
+            out.append((t.net, t.layer, LineString([t.start, t.end]).buffer(t.width / 2)))
+    for v in board.vias:
+        if v.locked and v.uuid not in exclude:
+            out += [(v.net, l, Point(v.x, v.y).buffer(v.size / 2)) for l in cu]
+    return out
+
+
+def conflicts(board, plan, exclude=()):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
-    parts' courtyards at their module poses (same side), or other parts' pads on the module's copper (same layer)."""
-    from shapely.geometry import Polygon
+    parts' courtyards at their module poses (same side), other parts' pads on the module's copper (same layer), or
+    fixed copper (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or
+    via."""
+    from shapely.geometry import Point, Polygon
     from haslam.board import transform as T
     from haslam.route.critical_recheck import pad_poly
     cu = list(board.stackup.copper) if board.stackup and board.stackup.copper else ["F.Cu", "B.Cu"]
@@ -100,6 +118,25 @@ def conflicts(board, plan):
                 held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
+    from haslam.stage.resources import clearance
+    # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
+    pads = []
+    for f in board.footprints:
+        if f.uuid in held:
+            x0, y0, r0, s0 = plan["moves"][f.uuid]
+            for q in f.pads:
+                if q.net:
+                    pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
+                        max(q.size) / 2)))
+    for n, l, g in fixed_copper(board, exclude):
+        for pn, pl, pg in pads:
+            if pn != n and l in pl and pg.distance(g) < clearance(board, n):
+                why.append(f"fixed copper of {n} on a held {pn} pad")
+                break
+        for v in plan["vias"]:
+            if v["net"] != n and Point(v["x"], v["y"]).distance(g) < v.get("size", 0.6) / 2 + clearance(board, n):
+                why.append(f"fixed copper of {n} on a held {v['net']} via")
+                break
     inside = board_inside(board)
     if inside is not None:
         for s0, g in held_cy:
@@ -182,7 +219,11 @@ def fit_pose(board, module, anchor):
     L, LC = affinity.affine_transform(G, inv), affinity.affine_transform(C, inv)   # copper is clipped to the board
     inside = board_inside(board)
     ins = prep(inside) if inside is not None else None
+    from haslam.stage.resources import clearance
     locked = [c for f in board.footprints if f.locked and f.uuid not in held for c in (T.courtyard(f, which="extent") or [])]
+    # fixed copper of any net and layer, grown by its net's clearance: conservative (the stage's own nets and the
+    # other layer are not told apart here; conflicts() is exact per layer and net)
+    locked += [g.buffer(clearance(board, n)) for n, _l, g in fixed_copper(board)]
     obs = prep(unary_union(locked)) if locked else None
     x0, y0, x1, y1 = (inside or G).bounds
     n = int(max(x1 - x0, y1 - y0) / FIT_STEP_MM) + 1
@@ -222,7 +263,8 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             p = plan(b, m, anchor, inside=inside)
             why = conflicts(b, p)
             if overlap_ok and not p["unmatched"] and (
-                    "a held part off the board" in why or _locked_conflict(b, p)):
+                    "a held part off the board" in why or _locked_conflict(b, p)
+                    or any(w.startswith("fixed copper") for w in why)):
                 at = fit_pose(b, m, anchor)            # parts around it are placed again: only outline and locked parts
                 if at is not None:
                     p = plan(b, m, anchor, at=at, inside=inside)
@@ -240,14 +282,17 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             continue
         fp_at = {f.uuid: (f.x, f.y) for f in b.footprints}
         snap = max((math.dist(fp_at[u], mv[:2]) for u, mv in p["moves"].items() if u in fp_at), default=0.0)
-        if any(w == "a held part off the board" for w in why):
+        if any(w == "a held part off the board" or w.startswith("fixed copper") for w in why):
             rep["skipped"].append(dict(cell=cell, why=why[:8], snap_mm=round(snap, 2)))
-            log(f"stage {cell}: not held (a held part would be off the board; snap {snap:.1f} mm)")
+            log(f"stage {cell}: not held ({'; '.join(w for w in why if w.startswith(('a held', 'fixed')))[:200]}; snap {snap:.1f} mm)")
             continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
+        from haslam.route.critical_write import routing
+        before = {x["uuid"] for x in routing(cur)}
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
+        r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
-                                conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at))
+                                conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at, via_uuids=r["via_uuids"]))
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
@@ -263,8 +308,9 @@ def _locked_conflict(board, plan_):
                for c in (T.courtyard(f, which="extent") or []))
 
 
-def board_conflicts(board_path, modules, cells):
-    """conflicts() of each held module on the board as it now stands: {cell: [why]} for cells with any."""
+def board_conflicts(board_path, modules, cells, held_vias=()):
+    """conflicts() of each held module on the board as it now stands: {cell: [why]} for cells with any (held_vias:
+    the modules' own locked vias, not fixed copper of the board)."""
     from haslam.board.kicad_file import load
     from haslam.module import plan
     b = load(str(board_path))
@@ -272,7 +318,7 @@ def board_conflicts(board_path, modules, cells):
     for _f, m in modules:
         cell = (m.get("source") or {}).get("cell")
         if cell in cells:
-            why = conflicts(b, plan(b, m, m["anchor"]["ref"], inside=board_inside(b)))
+            why = conflicts(b, plan(b, m, m["anchor"]["ref"], inside=board_inside(b)), exclude=held_vias)
             if why:
                 out[cell] = why[:8]
     return out
@@ -312,6 +358,125 @@ def carry_zones(src, dst):
     out.append(dt[pos:])
     Path(dst).write_text(_insert("".join(out), [z if z.endswith("\n") else z + "\n" for z in zones]), encoding="utf-8")
     return len(zones)
+
+
+EP_CONNECT = (None, "solid", "relief")   # the search's ep_connect_i knob (tools/research/power/search.py EP_CONNECT)
+
+
+def synth_kwargs(board, cell, knobs, reference_drc):
+    """haslam.stage.copper.synthesize keyword arguments from a stage search trial's copper knobs (the mapping of
+    tools/research/power/search.py: sw_width from the switch-node pads' smallest side, ground/input bias, PST14 rule
+    keep-outs, thermal vias, the soft spreading zone, exposed-pad connection), with its repair loop against
+    `reference_drc`. Keep it in step with search.py."""
+    from haslam.stage.copper import _net_pads, region_of, stage_info
+    info = stage_info(board, cell)
+    sw_pads = _net_pads(board, info, info["sw"], region_of(board, info, 2.0))
+    sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
+    w = {info["gnd"]: knobs["bias"], info["vin"]: -knobs["bias"]} if knobs.get("bias") else {}
+    rules = {}
+    if int(knobs.get("rule_no_gnd_under_ind", 0)):
+        rules["no_gnd_under_inductor"] = {}
+    if float(knobs.get("rule_sw_band_mm", 0.0)) > 0.25:
+        rules["no_gnd_around_sw"] = dict(width=float(knobs["rule_sw_band_mm"]))
+    ko = None
+    if rules:
+        from haslam.stage.emission import rule_keepouts
+        ko = rule_keepouts(board, cell, rules)
+    return dict(margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"], n_vias=int(knobs["n_vias"]), weights=w,
+                board=board, keepouts=ko, n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
+                spread_mm=float(knobs.get("spread_mm", 0.0)), ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
+                repair=True, reference_drc=reference_drc, via_in_pad=knobs.get("_via_in_pad"),
+                allow_human_copper=False)
+
+
+def strip_cell(src, dst, cell, via_uuids):
+    """dst = src without a held cell's copper (its haslam-pst:<cell>: zones, soft ones included, and its vias)."""
+    from haslam.route.critical_write import _blocks, _eat_newline, edit
+    edit(src, dst, remove=list(via_uuids))
+    text = Path(dst).read_text(encoding="utf-8")
+    out, pos = [], 0
+    tag = f'(name "haslam-pst:{cell}:'
+    for _h, a, b in _blocks(text, ("zone",)):
+        if tag in text[a:b]:
+            out.append(text[pos:a])
+            pos = _eat_newline(text, b)
+    out.append(text[pos:])
+    Path(dst).write_text("".join(out), encoding="utf-8")
+
+
+def legalize(board_path, modules, rep, workdir, log=print):
+    """KiCad's verdict on each held stage of the board at `board_path` (in place), as placed: haslam.stage.legal.check
+    of the board against the same board without that stage's copper (no new DRC error, no stage net newly open).
+    A stage that is not legal as moved is synthesized again at its pose (haslam.stage.copper.synthesize, the module's
+    copper knobs, its repair loop); if that is not legal either, its copper is removed (the cell is left to the
+    router, its parts stay). Updates rep["held"] / rep["skipped"]; returns {cell: verdict}."""
+    from haslam.board.kicad_file import load
+    from haslam.route import drc
+    from haslam.stage.copper import synthesize
+    from haslam.stage.legal import check
+    wd = Path(workdir)
+    wd.mkdir(parents=True, exist_ok=True)
+    out, keep = {}, []
+    for h in rep.get("held") or []:
+        cell = h["cell"]
+        m = next((m for _f, m in modules if (m.get("source") or {}).get("cell") == cell), None)
+        tag = cell.replace(":", "_")
+        bare = wd / f"{tag}.bare.kicad_pcb"
+        strip_cell(board_path, bare, cell, h.get("via_uuids") or [])
+        _with_project(board_path, bare)
+        ref = drc.run(str(bare), str(wd / f"{tag}.bare.drc.json"))
+        st = _cell_struct(load(str(board_path)), cell)
+        v = check(board_path, st, ref, out_json=str(wd / f"{tag}.held.drc.json"))
+        verdict = dict(as_moved=dict(ok=v["ok"], new_errors=v["new_errors"], stage_nets_open=v["stage_nets_open"]))
+        if not v["ok"] and m and m.get("knobs"):
+            syn = wd / f"{tag}.synth.kicad_pcb"
+            _with_project(board_path, syn)
+            try:
+                bb = load(str(bare))
+                r = synthesize(str(bare), str(syn), _cell_struct(bb, cell), **synth_kwargs(bb, _cell_struct(bb, cell), m["knobs"], str(wd / f"{tag}.bare.drc.json")))
+                strip_soft(syn, syn)
+                v2 = check(syn, st, ref, out_json=str(wd / f"{tag}.synth.drc.json"))
+                verdict["resynthesized"] = dict(ok=v2["ok"], new_errors=v2["new_errors"],
+                                                stage_nets_open=v2["stage_nets_open"], repairs=len((r or {}).get("repairs") or []))
+                if v2["ok"]:
+                    shutil.copy2(syn, board_path)
+            except Exception as e:  # noqa: BLE001 - reported; the stage is then not held
+                verdict["resynthesized"] = dict(ok=False, error=f"{type(e).__name__}: {e}")
+        ok = v["ok"] or (verdict.get("resynthesized") or {}).get("ok")
+        if not ok:
+            shutil.copy2(bare, board_path)
+            rep.setdefault("skipped", []).append(dict(cell=cell, why=["not legal as moved, nor synthesized again"],
+                                                      legal=verdict))
+            log(f"stage {cell}: not legal on the placed board ({v['new_errors']}, open {v['stage_nets_open']}); "
+                f"copper removed")
+        else:
+            h["legal"] = verdict
+            keep.append(h)
+            log(f"stage {cell}: legal {'as moved' if v['ok'] else 'after synthesis at its pose'}")
+        out[cell] = verdict
+    rep["held"] = keep
+    return out
+
+
+def strip_soft(src, dst):
+    """dst = src without soft stage zones (they are written at the end, add_soft)."""
+    from haslam.route.critical_write import _blocks, _eat_newline
+    text = Path(src).read_text(encoding="utf-8")
+    out, pos = [], 0
+    for _h, a, b in _blocks(text, ("zone",)):
+        blk = text[a:b]
+        if '(name "haslam-pst:' in blk and f'{SOFT_SUFFIX}")' in blk:
+            out.append(text[pos:a])
+            pos = _eat_newline(text, b)
+    out.append(text[pos:])
+    Path(dst).write_text("".join(out), encoding="utf-8")
+
+
+def _with_project(src_board, dst_board):
+    for ext in (".kicad_pro", ".kicad_dru"):
+        s_ = Path(src_board).with_suffix(ext)
+        if s_.exists():
+            shutil.copy2(s_, Path(dst_board).with_suffix(ext))
 
 
 def held_cells(rep):
@@ -506,7 +671,8 @@ def port_round(board_path, modules, cells, state, margin=1.0):
         conv = PT.converged(cs["choice"], choice)
         cs["choice"] = choice
         for role, ch in choice.items():
-            z = zones.get(f"haslam-pst:{cell}:{role}")
+            # held as moved: named by role; synthesized again at its pose (legalize): named by net
+            z = zones.get(f"haslam-pst:{cell}:{role}") or zones.get(f"haslam-pst:{cell}:{info[role]}")
             if z is None or z.outline is None:
                 continue
             pt = Point(ch[1], ch[2])

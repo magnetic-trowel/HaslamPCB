@@ -269,7 +269,7 @@ class HaslamStages:
                     self._write_poses(held, re_, res2.poses)
                 else:
                     shutil.copy2(held, re_)
-                left = SI.board_conflicts(re_, mods, cells)
+                left = SI.board_conflicts(re_, mods, cells, held_vias={u for h in r["held"] for u in h["via_uuids"]})
                 r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
                                     conflicts_after=left)
                 if left:            # still on top of a stage: hold none of the clashing cells (default flow there)
@@ -281,6 +281,9 @@ class HaslamStages:
                     shutil.copy2(re_, held)
                     res = res2
             SI.drop_keepouts(held, held)
+            _project(self.input, held)
+            if r["held"]:                       # KiCad's verdict on each held stage as placed; synthesized again if not
+                r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
             self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
