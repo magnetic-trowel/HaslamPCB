@@ -423,10 +423,14 @@ def _disk(r_px):
 
 
 def _dilate(mask, r_px):
-    from scipy.ndimage import binary_dilation
+    """Pixels whose centre lies within r_px of a set pixel's centre: binary dilation by the disk _disk(r_px), by
+    the exact Euclidean distance transform (its cost does not grow with the radius)."""
+    from scipy.ndimage import binary_dilation, distance_transform_edt
     if r_px <= 0:
         return mask.copy()
-    return binary_dilation(mask, structure=_disk(r_px))
+    if r_px < 3 or not mask.any():
+        return binary_dilation(mask, structure=_disk(r_px))
+    return distance_transform_edt(~mask) ** 2 <= r_px * r_px + 1e-9
 
 
 def _graph(allowed):
@@ -485,6 +489,41 @@ def _route(allowed, tree, target):
         path.ravel()[flat[k]] = True
         k = pred[k]
     return path
+
+
+def _route_many(allowed, tree, targets):
+    """_route(allowed, tree, t) for every t in `targets`, from one shortest-path search over allowed | tree | all
+    targets; a path that crosses another target's pixels outside `allowed` (which _route would not use) is searched
+    again alone. Returns [path or None] in the order of `targets`."""
+    from scipy.sparse.csgraph import dijkstra
+    if not targets:
+        return []
+    anyt = np.zeros(allowed.shape, dtype=bool)
+    for t in targets:
+        anyt |= t
+    al = allowed | tree | anyt
+    G, flat, idx = _graph(al)
+    src = idx[tree]
+    src = src[src >= 0]
+    if len(src) == 0:
+        return [None] * len(targets)
+    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    out = []
+    for t in targets:
+        tg = idx[t]
+        tg = tg[tg >= 0]
+        if len(tg) == 0 or not np.isfinite(dist[tg]).any():
+            out.append(None)                         # (the search's graph holds _route's: none there either)
+            continue
+        k = tg[np.argmin(dist[tg])]
+        path = np.zeros(allowed.shape, dtype=bool)
+        while k >= 0:
+            path.ravel()[flat[k]] = True
+            k = pred[k]
+        if (path & anyt & ~t & ~allowed & ~tree).any():
+            path = _route(allowed, tree, t)          # it used another target's pixels: as _route alone
+        out.append(path)
+    return out
 
 
 def _components(mask):
@@ -676,6 +715,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             comps = _components(seeds[n])
             tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
             left = comps[1:]
+            centre = {}
             while left:
                 best = None
                 # the net's width first; narrower (down to the board's minimum track) only where it does not fit;
@@ -685,11 +725,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 # where no via fits)
                 for relax in ((False, True) if n in ko and n not in plane_nets else (False,)):
                     for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
-                        centre_ok = inR & ~_dilate(others, c_px + w / 2 / h)
-                        if not relax:
-                            centre_ok &= ~_dilate(~nok[n], w / 2 / h)
-                        for k, comp in enumerate(left):
-                            path = _route(centre_ok, tree, comp)
+                        if (w, relax) not in centre:            # `others` is fixed while this net routes
+                            c = inR & ~_dilate(others, c_px + w / 2 / h)
+                            centre[(w, relax)] = c if relax else c & ~_dilate(~nok[n], w / 2 / h)
+                        for k, path in enumerate(_route_many(centre[(w, relax)], tree, left)):
                             if path is not None and (best is None or path.sum() < best[1].sum()):
                                 best = (k, path, w, relax)
                         if best is not None:
