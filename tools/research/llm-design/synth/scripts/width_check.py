@@ -4,7 +4,7 @@
 
     width_check.py BOARD.kicad_pcb NETLIST.json [--verdict physics|ipc] [--basis branch|net] [--rise C] [--neck 1.0]
                    [--stub 0.1] [--injections FILE.json] [--intent FILE] [--heat-law ipc2221|ipc2152|hotter]
-                   [--drop-split 0.5] [--j-max A_MM2] [--json OUT]
+                   [--drop-split 0.5] [--j-max A_MM2] [--margin 0.9] [--json OUT]
 
 Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `verdict` and `fail` follow `--verdict`):
 - physics (the default): what the copper does. Fails on any of
@@ -32,6 +32,8 @@ Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `ver
   fuse) takes it out, in amps, scaled up to i_max if the total is less; else the plan's partial flow; else i_max
   on every piece. JSON `ground_injections` says which (given / plan / derived / plan (partial) / fallback),
   `ground_rails` what each rail returned. The ipc verdict keeps the plan's ground flow.
+  Each check fails at `--margin` (default 0.9) x its limit: i_max is often a class prior, so a net with no
+  headroom is not a pass (corpus-combo: 11 nets the IPC rule flagged passed physics within 10 % of a limit).
 - ipc (the gate until 2026-12, `--verdict ipc`): mm of track narrower than the IPC-2221 width for its current, as
   below; > 0.1 mm fails. Kept as information. It fails a 0.5 mm long, 0.4 mm entry to a 0.4 mm pin beside wide
   copper (a datasheet layout) and exempts any neck within `--neck` of a pad however thin; on long tracks the two
@@ -123,6 +125,7 @@ def j_fuse(t_s=FUSE_S, t0=T_AMB_C, t1=T_MELT_C):
     return math.sqrt(CV_CU * lnr / (RHO_CU * ALPHA_CU * t_s)) / 1e6
 
 
+MARGIN = 0.9          # physics verdict fails at 0.9 x each limit (corpus-combo REPLY.md: 11 nets passed within 10 %)
 J_MAX = j_fuse()       # A/mm^2
 
 
@@ -253,7 +256,7 @@ def drop_allowance(net, nl_nets, intent, split=DROP_SPLIT):
 
 
 def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None, t_of=None, stub=0.1, law="ipc2221",
-                v_allow=None, board_h=1.6, j_max=J_MAX, sliver=0.1, absolute=False):
+                v_allow=None, board_h=1.6, j_max=J_MAX, sliver=0.1, absolute=False, margin=MARGIN):
     """Physics verdict of one net's routed copper at i_max (module docstring). absolute: take inj as amps (derived
     ground returns, ground_injections) instead of scaling the sources to i_net. pads: [(token, geometry, layers)];
     fills: {layer: [polygons]}; inj: {"REF.PAD": A} (with both signs, currents follow the resistive solve scaled so
@@ -404,11 +407,13 @@ def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None,
     r["j_limit_a_mm2"] = round(j_max, 1)
     if jat:
         r["j_at"] = jat
-    if "drop_mv" in r and v_allow is not None and r["drop_mv"] > v_allow * 1e3:
+    # each check fails at `margin` x its limit (a net judged at a guessed i_max with no headroom is not a pass)
+    r["margin"] = margin
+    if "drop_mv" in r and v_allow is not None and r["drop_mv"] > margin * v_allow * 1e3:
         r["physics_fail"].append("drop")
-    if r.get("hot_rise_c", 0.0) > rise + 1e-6:
+    if r.get("hot_rise_c", 0.0) > margin * rise + 1e-6:
         r["physics_fail"].append("heat")
-    if jw > j_max:
+    if jw > margin * j_max:
         r["physics_fail"].append("current_density")
     return r
 
@@ -519,7 +524,7 @@ def ground_injections(gnd, i_net, given, plan, rails, part_pins):
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
-          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None):
+          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None):
     from shapely.geometry import LineString
     from shapely.ops import unary_union
     from haslam.board.kicad_file import load
@@ -628,7 +633,8 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             p_inj, g_src, p_abs, g_notes = ground_injections(net, i_net, given_g, plan_g, rails, part_pins)
         ph = physics_net(net, pc.board.tracks, pc.board.vias, pads[net], fills, p_inj, i_net,
                          rise_phys, outer=outer or None, t_of=dict(pc.sp.tcu), stub=stub, law=law, v_allow=allow,
-                         board_h=pc.sp.thickness, j_max=j_max, absolute=p_abs)
+                         board_h=pc.sp.thickness, j_max=j_max, absolute=p_abs,
+                         margin=MARGIN if margin is None else margin)
         if g_src:
             ph["ground_injections"] = g_src
             ph["ground_rails"] = g_notes
@@ -667,12 +673,15 @@ def main(argv=None):
     ap.add_argument("--j-max", type=float, default=J_MAX,
                     help=f"A/mm^2 no track piece outside its pads may exceed (default {J_MAX:.0f}: copper melts in "
                          f"{FUSE_S:g} s at it with no heat leaving)")
+    ap.add_argument("--margin", type=float, default=MARGIN,
+                    help="physics verdict fails at this fraction of each limit (drop, rise, current density); "
+                         "default %(default)s: i_max is often a prior, so a net at its limit is not a pass")
     ap.add_argument("--intent", help="haslam intent file for the limits (default: <board>.haslam_intent.json)")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
     inj = json.loads(Path(a.injections).read_text()) if a.injections else None
     res = check(a.board, a.netlist, a.rise, a.neck, a.stub, a.basis, inj, a.verdict, a.heat_law, a.drop_split,
-                a.j_max, a.intent)
+                a.j_max, a.intent, a.margin)
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
     for net, r in sorted(res["nets"].items(), key=lambda kv: (kv[1]["verdict"] != "fail", kv[0])):

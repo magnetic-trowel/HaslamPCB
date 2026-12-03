@@ -134,12 +134,15 @@ stage power_copper
 if [ "${HASLAM_POWER_COPPER:-1}" = 1 ] && [ -f "$OUT" ]; then
   PC=$OUTD/work/power_copper; mkdir -p "$PC"
   for e in kicad_pro kicad_dru haslam_intent.json; do if [ -f "$OUTD/$STEM.$e" ]; then cp "$OUTD/$STEM.$e" "$PC/$STEM.$e"; fi; done
-  # default: vector copper written as zones (zones_neck: power_copper keeps its necks at small lands). On control-w48's
+  # default: vector copper written as zones, necked at a small land only where the tombstone judge flags the pair
+  # (--neck selective). corpus-combo (147 boards, tools/haslamres/experiments/corpus-combo): share_x -0.137 against
+  # --neck all's -0.133 and none's -0.140, tombstone warnings below --neck all's (ratio 1,424 vs 1,606, physics
+  # 3,242 vs 4,353, no board worse), cp1/cpk/completion/DRC equal. Before that (--neck all): on control-w48's
   # stored outputs (147 boards) it cut the narrow power length share_x by 0.13 at no DRC or completion cost and with
   # no tombstone increase; pouring into the pads too (--no-neck, the former default) reached the same width but added
   # 1,624 tombstone warnings (width-beyond-class VERDICT, tools/haslamres/experiments/width-beyond-class). Route tasks
   # may add zones since score v10. HASLAM_POWER_COPPER_ARGS="" gives the widening pass instead.
-  if $E -m haslam.route.power_copper "$OUT" "$PC/$STEM.kicad_pcb" ${HASLAM_POWER_COPPER_ARGS---mode vector --vector-out zones} \
+  if $E -m haslam.route.power_copper "$OUT" "$PC/$STEM.kicad_pcb" ${HASLAM_POWER_COPPER_ARGS---mode vector --vector-out zones --neck selective} \
        --report "$OUTD/eval/power_copper.json" \
        > "$OUTD/eval/power_copper.log" 2>&1 && [ -f "$PC/$STEM.kicad_pcb" ]; then
     cp "$OUT" "$OUTD/work/$STEM.before_power_copper.kicad_pcb" && cp "$PC/$STEM.kicad_pcb" "$OUT"

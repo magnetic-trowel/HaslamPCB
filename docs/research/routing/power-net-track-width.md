@@ -273,6 +273,19 @@ net on what its copper does at `i_max`, in the same resistive solve (currents sc
 6. The 280 A/mm² bound is a fusing bound, not a thermal one; buck_tssop baseline s1 fails on it alone (0.3 mm SW at
    3 A, 286 A/mm², 9.4 °C) [C].
 
+### W11.1 Corpus check and margin (corpus-combo, 2026-12-03)
+
+147 boards, control-w48 outputs, i_max = 3 x the DC plan's typical current (1,055 of 1,911 power nets judged;
+`tools/haslamres/experiments/corpus-combo/REPLY.md`): ipc fails 243 nets, physics 229; 93 ipc-only, 79 physics-only.
+
+| Disagreement | Count | Reading |
+|---|---|---|
+| physics only | 79 | real: current density at necks the 1 mm pad exemption hid (GND 562-759 A/mm2), rail drop at 0.127 mm |
+| ipc only, under half of every physics limit | 38 | harmless (7.3 A on 2 mm: 7 C, 104 A/mm2) |
+| ipc only, within 10 % of a physics limit | 11 | marginal (VBUS 0.72 A on 0.09 mm: 9.96 / 10 C; drop 31.9 / 33 mV) |
+
+Consequence: the physics verdict fails at `--margin` (default 0.9) x each limit, since i_max is often a prior.
+
 ## Open questions (for a corpus run)
 
 1. **Class-independent width metric.** Answered in W9. Per power net (corpus nets with a power role, or nets the human drew wider than the
