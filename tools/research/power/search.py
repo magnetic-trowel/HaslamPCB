@@ -312,6 +312,34 @@ def _clamp(space, name, v):
     return int(round(v)) if isinstance(lo, int) and isinstance(hi, int) else float(v)
 
 
+def evaluator_facts(board_path, b, cells, base=None):
+    """The facts the evaluator is given: `base` (--facts) or else the board's own intent file, plus each cell's datasheet
+    thermal facts (haslam.stage.ledger.thermal_facts: junction-to-pads resistance, R_on temperature coefficient) for
+    parts whose facts do not state those keys already. The same function serves the search and the yardstick
+    (stage_scoreboard.py --thermal-facts), so both are judged on the same inputs. None when there is nothing."""
+    import copy
+    from haslam.intent.facts import facts_of, for_board
+    from haslam.stage.ledger import thermal_facts
+    if base:
+        f = copy.deepcopy(base)
+    else:
+        doc, _p = for_board(board_path)
+        f = copy.deepcopy(facts_of(doc)) if doc else {}
+    parts = f.setdefault("parts", {})
+    for c in cells:
+        try:
+            tf = thermal_facts(b, c)
+        except Exception:  # noqa: BLE001 (no datasheet record: the heat band keeps its flagged prior)
+            continue
+        for ref, d in tf.items():
+            cur = parts.setdefault(ref, {})
+            for k, v in d.items():
+                cur.setdefault(k, v)
+    if not parts:
+        f.pop("parts", None)
+    return f or None
+
+
 def heat_ranges(b, cell):
     """Ranges of the heat knobs from this board's physics (haslam.stage.copper synthesize n_thermal_vias, spread_mm):
     `n_thermal_vias` from 0 to how many vias of the board's own rule (size + clearance pitch) fit inside the stage's
@@ -540,6 +568,9 @@ def main(argv=None):
                          "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
     ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
                     help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
+    ap.add_argument("--thermal-facts", action="store_true",
+                    help="add each cell's datasheet thermal facts (ledger.thermal_facts) to the evaluator's facts; the "
+                         "yardstick must be judged the same way (stage_scoreboard.py --thermal-facts)")
     ap.add_argument("--facts", default="",
                     help="operating facts JSON (haslam.intent facts: cells.<id>.I_out_A, V_in_V, V_out_V, V_V, f_sw_Hz, "
                          "nets...) given to the evaluator, the cell quote and the pose targets alike (default: none, "
@@ -587,6 +618,8 @@ def main(argv=None):
     cells = [s for s in build(b, facts=False).get("structures") or [] if s.get("kind") == "commutation_cell"]
     if a.cells:
         cells = [c for c in cells if c["id"] in set(a.cells.split(","))]
+    if a.thermal_facts:
+        facts = evaluator_facts(CORPUS / "boards" / a.board / "board.kicad_pcb", b, cells, base=facts)
     human = {}
     if a.human_from and os.path.exists(a.human_from):
         for line in open(a.human_from):

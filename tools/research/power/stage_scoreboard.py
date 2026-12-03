@@ -121,6 +121,8 @@ def main(argv=None):
     ap.add_argument("--mem-cap-gb", type=float, default=0.0, help="stop (and record 'memory cap') past this RSS")
     ap.add_argument("--facts", default="", help="operating facts JSON given to the evaluator (as search.py --facts), "
                                                 "so a yardstick is judged at the same operating point as the search")
+    ap.add_argument("--thermal-facts", action="store_true",
+                    help="add the cells' datasheet thermal facts to the evaluator's facts (as search.py --thermal-facts)")
     ap.add_argument("--set-value", action="append", default=[], metavar="REF=VALUE",
                     help="a part value written on the scored copy (as search.py --set-value)")
     a = ap.parse_args(argv)
@@ -162,7 +164,18 @@ def main(argv=None):
                     rec["set_values"] = a.set_value
                 if facts:
                     rec["facts"] = a.facts
-                rec.update(score(p, str(drc_p) if drc_p else None, a.wideband, facts))
+                f_ev = facts
+                if a.thermal_facts:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    from search import evaluator_facts
+                    from haslam.board.kicad_file import load as _load
+                    from haslam.circuit.brief import build as _build
+                    bb = _load(str(p))
+                    cs = [s_ for s_ in _build(bb, facts=False).get("structures") or []
+                          if s_.get("kind") == "commutation_cell"]
+                    f_ev = evaluator_facts(src, bb, cs, base=facts)
+                    rec["thermal_facts"] = True
+                rec.update(score(p, str(drc_p) if drc_p else None, a.wideband, f_ev))
             except Exception as e:  # noqa: BLE001 (one board's failure is recorded, the rest go on)
                 rec["error"] = f"{type(e).__name__}: {e}"[:300]
                 rec["tb"] = traceback.format_exc()[-800:]
