@@ -366,6 +366,8 @@ DEFAULTS = dict(
                                    # elsewhere, kept per cell only when no worse and its quote 5 % better
     hotloop_clear_force=0,         # 1 keeps a cleared cell even when a ripped net finds no other way (left open)
     hotloop_budget_s=120.0,        # s: the cell stage stops starting cells after this (and after 15 % of the budget)
+    distribution=0,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
+                                   # the drop budget, sum of I d^2 against the free width's reach (PD1)
 )
 
 
