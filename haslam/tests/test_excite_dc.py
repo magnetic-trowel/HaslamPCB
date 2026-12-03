@@ -976,7 +976,7 @@ def test_a_cells_inductor_has_a_sampled_theta_jb_prior():
     bd = NS(part_kind={}, net_of={"L1.1": "SW", "L1.2": "5V", "U1.1": "VIN"})
     ps = {(p.subject, p.name): p for p in H.params(bd, dcp, {}, {})}
     p = ps[("heat:L1", "theta_jb")]
-    assert (p.typ, p.lo, p.hi, p.source) == (60.0, 30.0, 120.0, "prior")
+    assert (p.typ, p.lo, p.hi, p.source) == (*H.THETA_JB_PRIOR["small"], "prior")
 
 
 def test_a_regulator_whose_rail_voltage_is_unknown_is_not_priced_and_is_named():
