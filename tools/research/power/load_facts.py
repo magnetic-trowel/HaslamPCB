@@ -52,6 +52,26 @@ def classify(board, brief, cell):
     return ("power" if conns else "onboard"), sorted(conns)
 
 
+PASSIVE = {"resistor", "capacitor", "inductor", "ferrite", "connector", "testpoint", "mounting", "jumper", "fiducial"}
+
+
+def consumers(board, brief, cell):
+    """{ref: supply pads on the cell's output rail} of the active parts it powers on the board (not the stage's own
+    members, not passives): where an on-board load draws its current."""
+    members = {cell.get(k) for k in ("controller", "inductor", "rectifier")} | set((cell.get("switches") or {}).values())
+    for k in ("caps", "input_caps", "output_caps"):
+        members |= set(cell.get(k) or [])
+    parts = brief.get("parts") or {}
+    out = {}
+    for fp in board.footprints:
+        if fp.uuid in members or (parts.get(fp.uuid) or {}).get("kind") in PASSIVE:
+            continue
+        n = sum(1 for p in fp.pads if p.net == cell.get("vout"))
+        if n:
+            out[fp.ref] = n
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("out_dir")
@@ -94,15 +114,22 @@ def main(argv=None):
             if judged:
                 why += f"; role set by the design's judgment: {judged}"
             if role == "power" and conns:
-                ref = conns[0]
+                sinks = {conns[0]: 1}
+            else:
+                # on-board loads: the stated current split over the rail's active parts by their supply pads on it
+                # (the evaluator's own split of a part's current over its rails)
+                sinks = consumers(b, brief, cell)
+            tot = sum(sinks.values())
+            for ref, n in sinks.items():
                 d = f.setdefault("parts", {}).setdefault(ref, {})
                 for key in ("I_A_by_rail", "I_sustained_A_by_rail"):
-                    d.setdefault(key, {}).setdefault(cell["vout"], amps)
+                    d.setdefault(key, {}).setdefault(cell["vout"], round(amps * n / tot, 4))
                 d.setdefault("why", why)
             c = f.setdefault("cells", {}).setdefault(cell["id"], {})
             c.setdefault("I_out_A", amps)
             c.setdefault("why", why)
-            print(f"{bid[:40]:40} {cell['id']:22} {role:8} R {R:6.3g} A -> {amps:6.3g} A  via {','.join(conns) or '-'}")
+            print(f"{bid[:40]:40} {cell['id']:22} {role:8} R {R:6.3g} A -> {amps:6.3g} A  into "
+                  f"{', '.join(f'{r} {amps * n / tot:.3g}' for r, n in sinks.items()) if tot else 'NOTHING (no load part)'}")
         (out / f"{bid}.facts.json").write_text(json.dumps(f, indent=1))
     return 0
 
