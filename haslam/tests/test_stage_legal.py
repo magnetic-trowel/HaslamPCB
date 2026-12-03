@@ -174,7 +174,7 @@ def test_repair_moves_escalate(tmp_path):
     b = load(p)
     cell = _cell(b)
     info = C.stage_info(b, cell)
-    P = dict(route_first=[], slack=0.0, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
+    P = dict(route_first=[], slack=0.0, grid=0.05, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
              drop_vias=set(), fixed_vias=[])
     rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)], _size=(0.6, 0.3, 0.2))
     open_ = dict(unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad 1 [+3V3] of C2")])],
@@ -185,7 +185,7 @@ def test_repair_moves_escalate(tmp_path):
     for _ in range(5):
         seq += [m["action"] for m in C._repair_moves(open_, rec, P, info, pads, set(), keep)]
     assert seq == ["route_earlier", "widen_neck", "widen_neck", "keep_human_copper"]
-    assert P["route_first"] == ["+3V3"] and P["slack"] == pytest.approx(0.1) and P["keep_nets"] == {"+3V3"}
+    assert P["route_first"] == ["+3V3"] and P["slack"] == pytest.approx(2 * 0.05) and P["keep_nets"] == {"+3V3"}
     # a via of ours KiCad rejects is banned; a pad named by starved_thermal gets room from the other stage nets
     errs = dict(unconnected=[], errors=[
         dict(type="items_not_allowed", items=[dict(pos=(125.0, 112.0), description="Via [GND] on F.Cu - B.Cu")]),

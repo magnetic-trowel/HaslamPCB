@@ -690,15 +690,33 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
 
     joins = {n: _rasterize(unary_union(gs), x0, y0, nx, ny, h) for n, gs in (plane_joins or {}).items() if gs}
 
+    def _widest(w0, probe):
+        """(width, probe(width)) for the widest width in [min_w, w0] whose probe finds a route (a route of width w
+        fits wherever a wider one does), to the raster resolution h; (None, None) when even min_w finds none."""
+        r = probe(w0)
+        if r is not None or w0 <= min_w:
+            return (w0, r) if r is not None else (None, None)
+        lo_r = probe(min_w)
+        if lo_r is None:
+            return None, None
+        lo, hi = min_w, w0
+        while hi - lo > h:
+            mid = (lo + hi) / 2
+            r = probe(mid)
+            if r is not None:
+                lo, lo_r = mid, r
+            else:
+                hi = mid
+        return lo, lo_r
+
     def _through(n, others, tree, comp):
         """A route of net n from `tree` to `comp` through n's keepouts (other copper keeps its clearance), as the
         pixels it adds, or None."""
         w0 = float(widths.get(n, max(0.3, sw_width)))
-        for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
-            path = _route(inR & ~_dilate(others, c_px + w / 2 / h), tree, comp)
-            if path is not None:
-                return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
-        return None
+        w, path = _widest(w0, lambda w: _route(inR & ~_dilate(others, c_px + w / 2 / h), tree, comp))
+        if path is None:
+            return None
+        return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
 
     def route_all(order, allow_jumper=False):
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
@@ -718,18 +736,19 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             centre = {}
             while left:
                 best = None
-                # the net's width first; narrower (down to the board's minimum track) only where it does not fit
-                for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+                # the net's width; where it does not fit, the widest that does, down to the board's minimum track
+                def probe(w):
                     if w not in centre:                         # `others` is fixed while this net routes
                         centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
+                    got = None
                     for k, path in enumerate(_route_many(centre[w], tree, left)):
-                        if path is not None and (best is None or path.sum() < best[1].sum()):
-                            best = (k, path, w)
-                    if best is not None:
-                        break
+                        if path is not None and (got is None or path.sum() < got[1].sum()):
+                            got = (k, path)
+                    return got
+                w, best = _widest(w0, probe)
                 if best is None:
                     break
-                k, path, w = best
+                k, path = best
                 notes["narrowed"] += int(w < w0)
                 tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
                 left.pop(k)
@@ -952,7 +971,7 @@ def via_pitch(board, size, drill, clearance):
     return max(size + clearance, drill + h2h, (size + drill) / 2 + hcl)
 
 
-def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=(), pitch=None):
+def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=None, taken=(), pitch=None, grid=0.05):
     """Up to n_vias via centres in the ground pour, nearest first to the loop's ground terminals, each passing
     `check` (ViaCheck) and spaced from `taken` ones."""
     from shapely.geometry import Point
@@ -962,7 +981,7 @@ def ground_vias(board, info, gnd_geom, n_vias, size, drill, clearance, check=Non
     terms = [pad_poly(fp, p, info["layer"]) for fp, p in info["terms"] if p.net == info["gnd"]]
     if not terms:
         return []
-    inner = gnd_geom.buffer(-(size / 2 + 0.05))
+    inner = gnd_geom.buffer(-(size / 2 + grid))      # the pour is a raster polygon: its edge is known to one pixel
     if inner.is_empty:
         return []
     pitch = max(pitch or 0.0, size + clearance)
@@ -1276,7 +1295,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         g = parts[n]
         held = _held_copper(b, info, R, fills, parts, n)
         for poly in getattr(g, "geoms", [g]):
-            if poly.geom_type != "Polygon" or poly.area < 0.05:
+            # KiCad's fill keeps no piece narrower than the zone's minimum thickness
+            if poly.geom_type != "Polygon" or poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
                 continue
             poly = poly.simplify(0.01)
             zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio,
@@ -1298,7 +1318,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             continue
         chk = ViaCheck(b, n, size, drill, clr, removed=removed, extra=extra_for(n) + new_vias_of_others(n, hinted),
                        banned=bans)
-        inner = g.buffer(-(size / 2 + 0.05))
+        inner = g.buffer(-(size / 2 + grid))         # (a raster polygon: its edge is known to one pixel)
         if inner.is_empty:
             continue
         best = None
@@ -1313,7 +1333,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         if best is not None:
             hinted.append((n, best[1], best[2]))
     gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
-                     taken=[(fx, fy) for _n, fx, fy in forced + hinted + list(fixed_vias or ())], pitch=vp)
+                     taken=[(fx, fy) for _n, fx, fy in forced + hinted + list(fixed_vias or ())], pitch=vp, grid=grid)
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
@@ -1583,10 +1603,10 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
 
     - a stage net KiCad finds open that the raster router could not reach: route it earlier (route_first);
     - a stage net open on KiCad's fill only (a neck the raster kept and KiCad's fill drops): widen the clearance band
-      (slack +0.05 mm, twice), then, for a net with a plane on another layer, a via to the plane at the open item;
+      (slack + one raster pixel, twice), then, for a net with a plane on another layer, a via to the plane at the open item;
     - still open: keep that net's existing copper (keep_nets; stale tracks under moved parts are trimmed);
     - a satellite net left open: leave its copper as it was (no re-route);
-    - another net cut off by the stage: no stage copper within 1 mm of its open items;
+    - another net cut off by the stage: no stage copper within its track width plus clearance of its open items;
     - a new DRC error: a via KiCad rejects is banned from that spot; a pad it names gets room from the other stage
       nets' copper (starved_thermal: the thermal spokes of an existing zone); any other item a small keepout.
 
@@ -1680,7 +1700,8 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
             def spaced(x, y):
                 return all(math.dist((x, y), q) >= vp for q in placed + [(fx, fy) for _m, fx, fy in P["fixed_vias"]])
             for g in _islands(board, rec, n, dst, before=fills):
-                inner = g.buffer(-(size / 2 + 0.05))
+                me = float(getattr(board.rules, "max_error", 0.0) or 0.0) if board.rules else 0.0
+                inner = g.buffer(-(size / 2 + me))          # KiCad's fill polygon: exact to its arc error
                 pick = None
                 if not inner.is_empty:
                     x0, y0, x1, y1 = inner.bounds
@@ -1702,9 +1723,10 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
             if n in rec["unreached"] and n not in P["route_first"]:
                 P["route_first"].append(n)
                 moves.append(dict(action="route_earlier", net=n))
-            elif n not in P["keep_nets"] and P["slack"] < 0.1 - 1e-9 and not any(
+            elif n not in P["keep_nets"] and P["slack"] < 2 * P["grid"] - 1e-9 and not any(
                     m["action"] == "widen_neck" for m in moves):
-                P["slack"] = round(P["slack"] + 0.05, 3)
+                # a neck the raster kept and KiCad's fill drops: one more raster pixel of clearance band (twice)
+                P["slack"] = round(P["slack"] + P["grid"], 6)
                 moves.append(dict(action="widen_neck", net=n, slack=P["slack"]))
             elif n in planes and n not in P["keep_nets"] and not any(hh[0] == n for hh in P["via_hints"]):
                 for v in res["unconnected"]:
@@ -1723,7 +1745,9 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
             # another net cut off by the stage copper: no stage copper near its open items
             at = [it["pos"] for v in res["unconnected"] if v["net"] == n for it in v["items"] if it["pos"][0] is not None]
             if at:
-                rep_keep.setdefault("*", {}).setdefault(L, []).extend(Point(*p).buffer(1.0) for p in at)
+                tw, tc = _track_spec(board, n) if board is not None else (rec["_size"][2], rec["_size"][2])
+                # room for a track of that net beside each open item, and its clearance
+                rep_keep.setdefault("*", {}).setdefault(L, []).extend(Point(*p).buffer(tw + tc) for p in at)
                 moves.append(dict(action="keepout_open", net=n, at=at))
     ours = {(round(x, 2), round(y, 2)) for _n, x, y in rec["_vias"]}
     for e in res["errors"]:
@@ -1754,7 +1778,8 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                         hit = (pn, pp)
                         break
                 if hit is not None:
-                    grow = 0.5 * (1 + sum(1 for m in P.setdefault("_pad_room", []) if m == (x, y)))
+                    # one clearance more each time KiCad names the pad again
+                    grow = rec["_size"][2] * (1 + sum(1 for m in P.setdefault("_pad_room", []) if m == (x, y)))
                     P["_pad_room"].append((x, y))
                     for m in stage - {hit[0]}:
                         rep_keep.setdefault(m, {}).setdefault(L, []).append(hit[1].buffer(grow))
@@ -1762,6 +1787,6 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                     continue
             if desc.startswith("Zone"):
                 continue                       # a zone's reported position is any point of it: nothing to aim at
-            rep_keep.setdefault("*", {}).setdefault(L, []).append(Point(x, y).buffer(0.5))
+            rep_keep.setdefault("*", {}).setdefault(L, []).append(Point(x, y).buffer(rec["_size"][2]))   # a clearance
             moves.append(dict(action="keepout_error", type=e["type"], at=(x, y)))
     return moves
