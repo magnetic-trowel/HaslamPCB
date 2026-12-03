@@ -553,8 +553,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     the raster keeps); `keepouts` {net or "*": {layer: [Polygon]}} are areas a net's copper avoids; `removed` tracks
     and `extra_foes` geometries adjust the foreign copper; `jumper` (dict(layer, check, width, clearance, foes,
     pitch)) lets a piece still unreached on the best order join through the other layer (notes["jumpers"]); a via
-    beside a piece is joined to it by a track. A piece the net's keepouts seal off is joined by a track through them
-    (notes["through_keepout"]; an order that needs fewer is preferred), after a via to the net's plane, and not at
+    beside a piece is joined to it by a track. A piece still sealed off (by the net's keepouts) after a via to the
+    net's plane and a jumper is joined by a track through the keepouts (notes["through_keepout"]), and not at
     all when it holds one of `plane_joins` ({net: [geometry]}: the net's through vias and through-hole pads, which
     join it to its plane). New vias keep `via_pitch` apart."""
     from shapely.geometry import LineString, Point
@@ -718,35 +718,20 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             centre = {}
             while left:
                 best = None
-                # the net's width first; narrower (down to the board's minimum track) only where it does not fit;
-                # last, a piece the net's keepouts seal off (a rule area around a neighbouring pin) is joined by a
-                # track through them: a keepout keeps the net's pour out, it cannot make the net's own pad open
-                # (a net with a plane on another layer first takes a via to it, below; it crosses its keepouts only
-                # where no via fits)
-                for relax in ((False, True) if n in ko and n not in plane_nets else (False,)):
-                    for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
-                        if (w, relax) not in centre:            # `others` is fixed while this net routes
-                            c = inR & ~_dilate(others, c_px + w / 2 / h)
-                            centre[(w, relax)] = c if relax else c & ~_dilate(~nok[n], w / 2 / h)
-                        for k, path in enumerate(_route_many(centre[(w, relax)], tree, left)):
-                            if path is not None and (best is None or path.sum() < best[1].sum()):
-                                best = (k, path, w, relax)
-                        if best is not None:
-                            break
+                # the net's width first; narrower (down to the board's minimum track) only where it does not fit
+                for w in sorted({w0, max(min_w, w0 * 0.6), min_w}, reverse=True):
+                    if w not in centre:                         # `others` is fixed while this net routes
+                        centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
+                    for k, path in enumerate(_route_many(centre[w], tree, left)):
+                        if path is not None and (best is None or path.sum() < best[1].sum()):
+                            best = (k, path, w)
                     if best is not None:
                         break
                 if best is None:
                     break
-                k, path, w, relax = best
+                k, path, w = best
                 notes["narrowed"] += int(w < w0)
-                if relax:
-                    room = inR & ~_dilate(others, c_px)
-                    through = _dilate(path, w / 2 / h) & (room | seeds[n])
-                    forced[n] = forced.get(n, np.zeros((ny, nx), bool)) | through
-                    notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
-                    tree |= through | left[k]
-                else:
-                    tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
+                tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
                 left.pop(k)
             for comp in left:
                 if n in plane_nets:
@@ -775,20 +760,21 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                             notes["forced_vias"].append((n, vx, vy))
                             tree |= comp | (lk & (fill_ok | comp))
                             continue
-                    if n in ko and not (comp & joins.get(n, np.zeros((ny, nx), bool))).any():
-                        # (a piece holding a through via or through-hole pad of a plane net is joined through the
-                        # plane already: it is left as it is, as without keepouts)
-                        through = _through(n, others, tree, comp)
-                        if through is not None:
-                            notes["_forced"][n] = notes["_forced"].get(n, np.zeros((ny, nx), bool)) | through
-                            notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
-                            tree |= through | comp
-                            continue
                 if allow_jumper and jumper is not None:
                     j = _jumper(n, comp, tree, fill_ok, notes)
                     if j is not None:
                         notes.setdefault("jumpers", []).append(j[0])
                         tree |= comp | j[1]
+                        continue
+                # last resort, for a piece the net's keepouts seal off (a rule area around a neighbouring pin): a track
+                # through them; a keepout keeps the net's pour out, it cannot make the net's own pad open (a piece that
+                # holds a through via or through-hole pad of a plane net is joined through the plane already)
+                if allow_jumper and n in ko and not (comp & joins.get(n, np.zeros((ny, nx), bool))).any():
+                    through = _through(n, others, tree, comp)
+                    if through is not None:
+                        forced[n] = forced.get(n, np.zeros((ny, nx), bool)) | through
+                        notes.setdefault("through_keepout", {})[n] = notes.get("through_keepout", {}).get(n, 0) + 1
+                        tree |= through | comp
                         continue
                 notes["unreached"][n] = notes["unreached"].get(n, 0) + 1
                 ys, xs = np.nonzero(comp)
@@ -831,7 +817,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 queue.append([info["sw"], n] + [m for m in rest if m != info["sw"]])
             queue.append([n] + rest)
     _k, trees, notes, order = best
-    if best[0][0] and jumper is not None:
+    if best[0][0] and (jumper is not None or ko):
         # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
         trees, notes = route_all(order, allow_jumper=True)
     notes["orders_tried"] = log
