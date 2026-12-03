@@ -58,6 +58,12 @@ KiCad markup is stripped first (`V_{DD}` → VDD).
 
 Part kinds from lib ids (`R_Shunt_*_Kelvin`, `Crystal`), part-number families (USBLC6, BQ769xx, GAQY), values as quantities (`4u7`, `0R05`, `16V` on a diode), pin sets (G/D/S, A/K), refdes prefixes. A pad census rules out electrical kinds for logos and holes. Package codes are stripped from values first (`10k/0402` ≠ 0.04 Ω).
 
+IC subtype, in order ([roles.py](../../../haslam/src/haslam/circuit/roles.py) `ic_subtype`):
+
+1. A datasheet-library identity (`circuit/part_kinds.json`, built by `tools/research/physics/build_part_kinds.py`) outranks part-number patterns; a pattern that disagrees counts −1.5 against it.
+2. A pattern match the part's body rules out is dropped (weight 0, kept as evidence): fewer pins than the subtype's smallest package (FPGA 16, MCU 6; pins from pads or the footprint name), or a regulator's pin set (power_in, power_out, ground, enable, feedback) on a subtype that needs signal pins.
+3. Otherwise the first pattern in table order. Part-number prefixes are shared across vendors (`XC6206`: Torex LDO; `XC6SLX9`: Xilinx FPGA; `Si4435DY`: Vishay MOSFET; `Si4463`: Silicon Labs radio), so patterns carry the family letters or suffix that separates them.
+
 | Role | For | Against |
 |---|---|---|
 | Ground | net class, names, ground pins, many 2-pin caps; battery negative net-tied to ground | splits stay distinct (analog, power, isolated, chassis); Kelvin lines tied to ground keep their role |

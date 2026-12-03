@@ -30,12 +30,15 @@ All decisions carry `Evidence` (evidence.py); confidences are logistic in summed
 """
 from __future__ import annotations
 
+import json
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 from . import values as V
-from .evidence import MODERATE, STRONG, WEAK, confidence, ev, softmax_pick
+from .evidence import MODERATE, STRONG, WEAK, Evidence, confidence, ev, softmax_pick
 from .mcu_pins import adc_channel
 from .netlist import Netlist, Part
 
@@ -92,11 +95,11 @@ PREFIX = {
 TEXT_RULES = [
     # capacitors
     ('capacitor', None, 2.0, rx(r'\bcapacitor\b|\bcap(acitor)?\s+(cer|ceramic|tant|alu|elec)|\bMLCC\b|unpolari[sz]ed cap|polari[sz]ed cap')),
-    ('capacitor', None, 1.5, rx(r'\b(GRM|GCM|CL\d{2}[ABC]|C\d{4}X\d|CC\d{4}|EMK|JMK|LMK|TMK|UMK|C1005|C1608|C2012|C3216|'
+    ('capacitor', None, 1.5, rx(r'\b(GRM|GCM|CL\d{2}[ABC]|C\d{4}X\d|CC(0201|0402|0603|0805|1206|1210|1812|2220)|[EJLTU]MK(063|105|107|212|316|325|432)|C1005|C1608|C2012|C3216|'
                                  r'CGA\d|GJM|EEE-|EEU-|UVR|UWT|T491|T520|TAJ[A-E]|TPS[A-E]\d)\w*', 0)),
     # resistors
     ('resistor', None, 2.0, rx(r'\bresistor\b|\bthick film\b|\bthin film\b|\bres\s+(smd|thick|thin|0402|0603|0805)')),
-    ('resistor', None, 1.5, rx(r'\b(RC\d{4}|ERJ-?\w+|CRCW\d+|RMCF|WR\d{2}|ERA-|RK73|MCR\d{2}|CR\d{4}-|0402WGF|0603WAF|'
+    ('resistor', None, 1.5, rx(r'\b(RC(0[1-8]0[0-5]|1005|1608|2012|3216|12(06|10|18)|2010|2512)|ERJ-?\w+|CRCW\d+|RMCF|WR\d{2}|ERA-|RK73|MCR\d{2}|CR\d{4}-|0402WGF|0603WAF|'
                                 r'RT0402|RT0603|RC0402|RC0603)', 0)),
     ('resistor', 'shunt', 2.0, rx(r'\bshunt\b|current sense res|\bWSL\d|\bWSK\d|\bWSR\d|\bCSR\d|\bPMR\d|\bLRMAP|\bKRL\d|\bCSS\d|\bULR\d|\bERJ-?\w*M\w*|Kelvin')),
     # inductors, beads, chokes, transformers
@@ -110,12 +113,12 @@ TEXT_RULES = [
     ('common_mode_choke', None, 3.0, rx(r'common.?mode|\bCMC\b|\bACM\d|\bDLW\d|\bDLP\d|\bWE-CNSW|\bSRF\d{4}|\bACT45|\bCMM\d|\bMCZ\d')),
     ('transformer', None, 2.5, rx(r'transformer|\btrafo\b|\bpulse transformer|\bmagnetics\b|\bHX\d{4}|\bH1102|\bHR6\d{4}|\bTL016')),
     # diodes
-    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bSS\d{2,3}\b|\bSK\d{2,3}|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
+    ('diode', 'schottky', 3.0, rx(r'schottky|\bBAT\d{2}|\bBAS40|\bSS\d{2,3}\b|\bSK\d{2,3}(?!\d)|\bSM5819|\b1N58\d{2}|\bMBRS?\d|\bPMEG\d|'
                                    r'\bSBR\d|\bSTPS\d|\bRB\d{3}|\bCUS\d|\bBS5817|\bSSA\d{2}|\bSKL\d|\bVSS\d|\bNSR\d|\bCDBA|\bDSS\d|'
                                    r'\bB\d{3,4}(-13|W|LW)?\b|\bSBRT|\bPDS\d|\bSL\d{2}\b|\bXBS\d|\b1N5817|\b1N5819')),
     ('diode', 'tvs', 3.0, rx(r'\bTVS\b|transient|\bSMAJ|\bSMBJ|\bSMCJ|\bSMF\d|\bP6KE|\bP4SMA|\b1\.5KE|\bSMDJ|\bSZ\w*\d|\bSLVU|'
                               r'\bLXES|\bSD\d{2}C?\b|\bPESD\d|\bESDA\d|\bESD\d{1,2}[A-Z]|\bD5V0|\bCDSOD|\bH5V|\bNSPM|\bSMS\d|\bTVS\d|'
-                              r'\bSP\d{4}|\bGBLC|\bESD5|\bCESD|\bMMBZ|\bSMAZ|\bTPSMA|\bSMBZ|\bUCLAMP|\bDT1042|\bESDLC|\bLC03')),
+                              r'\bSP(?!3[2-4]\d\d|30[78]\d)\d{4}|\bGBLC|\bESD5|\bCESD|\bMMBZ|\bSMAZ|\bTPSMA|\bSMBZ|\bUCLAMP|\bDT1042|\bESDLC|\bLC03')),
     ('diode', 'esd_array', 3.0, rx(r'\bUSBLC\d|\bTPD\d+E|\bESD\d{3}|\bPRTR5V|\bRCLAMP|\bSRV05|\bIP42\d{2}|\bNUP\d|\bSP05\d|'
                                     r'\bTPD\d[A-Z]|\bCM1213|\bESDA6|\bSRDA|\bPGB\d|\bNUF\d|\bECMF|\bESD7|\bTPD2|\bTPD4|\bPESD2CAN|'
                                     r'\bLCDA|\bULC\d|\bSMF05|\bCDDFN|\bH5VU|\besd protection|ESD array')),
@@ -124,7 +127,7 @@ TEXT_RULES = [
                                    r'\bRS1[A-M]|\bGS1[A-M]|\bSM4007|\bSOD4007|\bFR10\d|\bRL20\d|\bM7\b|\bUS2[A-M]|\bES1D|\bSF\d{2}\b')),
     ('diode', 'signal', 2.0, rx(r'switching diode|small signal|\b1N4148|\b1N914|\bBAV\d{2}|\bBAS\d{2,3}|\bBAW\d{2}|\b1SS\d|\bLL4148|'
                                 r'\bMMBD\d|\bLBAV|\b4148\b')),
-    ('diode', 'bridge', 2.5, rx(r'bridge rectifier|\bMB\d{1,2}[SF]\b|\bDB\d{3}|\bKBP\d|\bGBU\d|\bABS\d{1,2}\b|\bDF\d{2}S?\b|\bHD0\d')),
+    ('diode', 'bridge', 2.5, rx(r'bridge rectifier|\bMB\d{1,2}[SF]\b|\bDB\d{3}|\bKBP\d|\bGBU\d|\bABS\d{1,2}\b|\bDF(005|0[1-8]|10)[SM]\b|\bHD0\d')),
     ('diode', None, 1.5, rx(r'\bdiode\b')),
     ('led', None, 3.0, rx(r'light emitting|\bLED\b|\bWS2812|\bSK6812|\bSK6805|\bAPA102|\bAPA107|\bLTST|\bKP-\d|\bKPH-|\bAPT\d{4}|\bSML-|'
                            r'\bOSK\d|\bNCD\d{4}|\bLTE-|\bTLPR|\bRGB\b|\bXTEAWT|\bAPHB|\bORH-')),
@@ -132,21 +135,21 @@ TEXT_RULES = [
     ('led', None, 0.6, rx(r'^(PWR|POWER|STATUS)\b')),
     # transistors
     ('transistor', 'nmos', 2.5, rx(r'N-?MOS|N-?ch(annel)?\b|\b2N7002|\bBSS138|\bBSS123|\bAO3400|\bAO34[01][02]\b|\bIRLML(2502|0030|6244|2060)|'
-                                   r'\bSI2302|\bSI2300|\bDMN\d|\bDMG1012|\bNTR4\d|\bFDN3[35]\d|\bFDC3601|\bCSD\d{5}|\bBSC\d{3}N|\bIPT\d{3}N|'
-                                   r'\bIPB\d{3}N|\bIPD\d{3}N|\bPMV\d{2}EN|\bPMZ\d{3}UN|\bBS170|\bIRF\w*\d|\bIRL[BRSZ]\d|\bEPC\d{4}|\bAON\d|'
+                                   r'\bSI2302|\bSI2300|\bDMN\d|\bDMG1012|\bNTR4\d{3}N|\bFDN3\d\dA?N\b|\bFDC3601|\bCSD[18]\d{4}|\bBSC\d{3}N|\bIPT\d{3}N|'
+                                   r'\bIPB\d{3}N|\bIPD\d{3}N|\bPMV\d{2}EN|\bPMZ\d{3}UN|\bBS170|\bIRF(?!9)\w*\d|\bIRL[BRSZ]\d|\bEPC\d{4}|\bAON\d|'
                                    r'\bSQ\d{4}EN|\bBUK\d|\bPSMN|\bNVMFS|\bNTMFS|\bMMBT7002|\bDMN10H|\bPMV50ENE|\bRQ\dE|\bAOD4\d\d\b')),
     ('transistor', 'pmos', 2.5, rx(r'P-?MOS|P-?ch(annel)?\b|\bBSS84|\bAO3401|\bAO3407|\bIRLML(6402|6401|9301)|\bSI230[17]|\bSI2305|\bDMP\d|'
-                                   r'\bDMG2305|\bDMG3415|\bFDN3[0-4]\dP|\bNTR1P|\bPMZB\d{3}UP|\bAOD403|\bSIA445|\bZXMP\d|\bBC2301|\bIRF9|\bSI4435|'
+                                   r'\bDMG2305|\bDMG3415|\bFDN3\d\dA?P\b|\bCSD2[2-5]\d{3}|\bNTR\d{4}P|\bNTR1P|\bPMZB\d{3}UP|\bAOD403|\bSIA445|\bZXMP\d|\bBC2301|\bIRF9|\bSI4435|'
                                    r'\bFDS\d{4}P|\bAO4407')),
     ('transistor', 'npn', 2.5, rx(r'\bNPN\b|\b2N3904|\b2N2222|\bMMBT3904|\bMMBT2222|\bBC8[1-4]\d|\bBC54[6-9]|\bBC23[7-9]|\bBC18[2-4]|\bS8050|\bS9013|'
-                                  r'\bPMBT3904|\bMPSA4[2-4]|\bBCX5[456]|\bTIP\d{2}\b|\bBD13\d|\bMJD\d{2}|\bMBT3904|\bLBC846|\bBCV27')),
-    ('transistor', 'pnp', 2.5, rx(r'\bPNP\b|\b2N3906|\b2N2907|\bMMBT3906|\bMMDT3906|\bBC8[5-6]\d|\bBC80[7-8]|\bBC5[5-6]\d|\bBC30[7-9]|\bS8550|\bS9012|'
+                                  r'\bPMBT3904|\bMPSA4[2-4]|\bBCX5[456]|\bTIP(29|3[135]|41|4[7-9]|50)(?!\d)|\bTIP12[0-2](?!\d)|\bBD13[579](?!\d)|\bMJD(31|41|44|3055)|\bBC550|\bMBT3904|\bLBC846|\bBCV27')),
+    ('transistor', 'pnp', 2.5, rx(r'\bPNP\b|\b2N3906|\b2N2907|\bMMBT3906|\bMMDT3906|\bBC8[5-6]\d|\bBC80[7-8]|\bBC5(5[6-9]|60)|\bTIP(3[0246]|42)(?!\d)|\bTIP12[5-7](?!\d)|\bBD1(3[68]|40)(?!\d)|\bMJD(32|42|45|2955)|\bBC30[7-9]|\bS8550|\bS9012|'
                                   r'\bMPSA9[2-3]|\bBCX5[1-3]|\bBCM857|\b3906\b|\bHN4A56')),
     ('transistor', None, 2.0, rx(r'\bMOSFET\b|\btransistor\b|\bBJT\b|\bIGBT\b|\bFET\b')),
     # crystals, oscillators
     ('crystal', None, 3.0, rx(r'\bcrystal\b|\bquartz\b|\bresonator\b|\bXTAL|\bABM\d|\bABS\d{2}|\bECS-\d{2,3}|\bTSX-?\d|\bCX3225|\bFA-\d{3}|'
-                               r'\bNX\d{4}|\bFC-\d{3}|\b7A-\d|\bYIC-|\bASEK|\bQ\d+(\.\d+)?MHz|\bCrystal_GND')),
-    ('oscillator', None, 3.0, rx(r'oscillator|\bTCXO\b|\bVCXO\b|\bOCXO\b|\bMEMS osc|\bASE-|\bASDM|\bDSC\d{4}|\bSIT\d{4}|\bSG-?\d{3}|'
+                               r'\bNX(1612|20(12|16)|2520|3215|3225|5032|8045)|\bFC-\d{3}|\b7A-\d|\bYIC-|\bASEK|\bQ\d+(\.\d+)?MHz|\bCrystal_GND')),
+    ('oscillator', None, 3.0, rx(r'oscillator|\bTCXO\b|\bVCXO\b|\bOCXO\b|\bMEMS osc|\bASE-|\bASDM|\bDSC\d{4}|\bSIT\d{4}|\bSG-\d{3,4}|\bSG\d{3}(?!\d)|\bSG(1612|2016|2520|3225|5032|7050)(?!\d)|'
                                   r'\bKC2520|\bOB3225|\bECS-\d{4}MV|\bASFL|\bCB3LV|\bASV-|\bFXO-|\b512MLF|\bSi5\d{2}\b')),
     # connectors and friends
     ('connector', None, 2.5, rx(r'\bconn(ector)?\b|Conn_\d|\bheader\b|\breceptacle\b|\bplug\b|\bbarrel\b|\bterminal block|\bscrew terminal|'
@@ -165,7 +168,7 @@ TEXT_RULES = [
     ('jumper', None, 2.5, rx(r'\bjumper\b|SolderJumper|\bJumper_|^JP\d*$|^SJ\d*$')),
     ('net_tie', None, 3.5, rx(r'net.?tie|NetTie')),
     ('fuse', None, 3.0, rx(r'\bfuse\b|\bpolyfuse\b|\bPTC\b|\bMF-MSMF|\bnSMD\d|\bmSMD\d|\b0ZCJ|\b0ZCG|\bMF-R\d|\b1812L\d|\bSMD\d{3}P|\bPTCR|\bresettable')),
-    ('battery', None, 3.0, rx(r'\bbattery\b|\bCR2032|\bCR\d{4}\b|\bcell holder|\bCellHolder|\bBatteryHolder|\bBattery_Cell')),
+    ('battery', None, 3.0, rx(r'\bbattery\b|\bCR2032|\bCR(?!0[2468]0[1-5]|1206|1210|1812|2010|2512)\d{4}\b|\bcell holder|\bCellHolder|\bBatteryHolder|\bBattery_Cell')),
     ('buzzer', None, 3.0, rx(r'\bbuzzer\b|\bbeeper\b|\bspeaker\b|\bpiezo\b|\bPS1240|\bCMI-\d|\bCMT-\d')),
     ('microphone', None, 3.0, rx(r'microphone|\bMEMS mic|\bSPH0\d|\bSPK0\d|\bICS-\d{5}|\bCMC-\d{4}|\bMic_')),
     ('relay', None, 3.0, rx(r'\brelay\b|\bSRD-\d|\bG5V|\bG6K|\bHF\d{2}F|\bTQ2|\bAQY\d')),
@@ -173,7 +176,7 @@ TEXT_RULES = [
     ('thermistor', None, 3.0, rx(r'thermistor|\bNTC\b|\bNTCG|\bNCP\d{2}[XW]|\b\d+k\s*\d{4}K\b|\bB57\d{3}')),
     ('varistor', None, 3.0, rx(r'varistor|\bMOV\b|\bMOV-|\bV\d{2,3}E|\bS\d{2}K\d')),
     ('optocoupler', None, 5.5, rx(r'opto.?coupler|optoisolator|photocoupler|solid.?state relay|PhotoMOS|\bPC817|\b6N13[5-9]|\bTLP\d{3}|\bH11[A-L]\d|\b4N2[5-8]|\b4N3[5-7]|'
-                                   r'\bMOC\d{4}|\bGAQY|\bEL817|\bPS2501|\bVTL5C|\bLTV-?\d|\bSFH\d{3}|\bACPL|\bHCPL|\bVO\d{3,4}')),
+                                   r'\bMOC\d{4}|\bGAQY|\bEL817|\bPS2501|\bVTL5C|\bLTV-?\d|\bSFH6\d{2}|\bACPL|\bHCPL|\bVO\d{3,4}')),
     ('module', None, 3.0, rx(r'\bmodule\b|\bWROOM|\bWROVER|\bESP32-[A-Z0-9]+-MINI|\bMINI-1|\bESP-\d{2}|\bXIAO|\bRPi_Pico|^Pico\w*$|\bArduino|'
                               r'\bWeMos|\bDevKit|breakout|\bXBEE|\bXB24|\bNORA-|\bBL54L|\bRFM9\d|\bSIM\d{3,4}|\bProMicro|\bRP2040-Zero|'
                               r'\bDFPlayer|\bMini360|\bSC14CVMDECT|\bmikoto|\bSAMD21_breakout|SUPERMINI|\bHC-0\d|\bnRF52\d{2}-\w*module|'
@@ -229,15 +232,15 @@ LIB_RULES = [
 ]
 
 # IC subtypes from part numbers; first match wins, order matters
-IC_RULES = [  # specific families first: the first match wins
+IC_RULES = [  # specific families first: the first match the part's body allows wins (ic_subtype)
     ('esd_array', rx(r'\bUSBLC\d|\bTPD\d+E|\bESD\d{3}|\bPRTR5V|\bRCLAMP|\bSRV05|\bIP42\d{2}|\bNUP\d|\bSP05\d|\bCM1213|\bECMF|\bNUF\d|\bCDDFN|\bH5VU')),
-    ('fpga', rx(r'\bXC[2-7][A-Z]?\d|\bXCR3|\bXC95|\bXCKU|\bXCZU|\bICE40|\bLFE5|\bLCMXO|\bECP5|\b10M\d{2}|\bEP4C|\bEP2C|\bEPM\d|\bGW1N|'
-                  r'\bATF1[56]|\bGAL\d|\bPAL\d|\bAGL\d|\bA3P\d|\bT20F|\bTi60|\bCCGM|\bS5933|\bXC1736|\bXC4\d{3}')),
+    ('fpga', rx(r'\bXC[2-7][A-Z]{1,3}\d|\bXCR3|\bXC95|\bXCKU|\bXCZU|\bICE40|\bLFE5|\bLCMXO|\bECP5|\b10M\d{2}|\bEP4C|\bEP2C|\bEPM\d|\bGW1N|'
+                  r'\bATF1[56]|\bGAL\d|\bPAL\d|\bAGL\d|\bA3P\d|\bT20F|\bTi60|\bCCGM|\bS5933|\bXC4\d{3}')),
     ('mcu', rx(r'\bSTM32|\bSTM8|\bATMEGA|\bATTINY|\bATXMEGA|\bAVR\d{2,3}[A-Z]{2}|\bAT90|\bPIC1\d|\bPIC2\d|\bPIC_\d|\bdsPIC|\bRP2040|\bRP2350|'
                  r'\bESP32(?!-[A-Z0-9]+-(MINI|WROOM|WROVER))|\bESP8266|\bnRF5\d|\bnRF9\d|\bSAM[DEGLCV]\d|\bATSAM|\bMCF52|\bCH55\d|\bCH32V|\bEFM32|'
-                 r'\bEFR32|\bGD32|\bLPC\d{3,4}|\bMSP430|\bCY8C|\bMKL\d|\bMK\d{2}|\bK\d{2}F|\bR7FA|\bRA[246][A-Z]\d|\bTM4C|\bF1C100|\bT113|'
-                 r'\bZ80|\bW806|\bCC2\d{3}|\bCC13\d{2}|\bCC26\d{2}|\bAPM32|\bMIMXRT|\bIMXRT|\bi\.MX|\bSTM32H|\bMyra|\bBM1362|\bmicrocontroller')),
-    ('memory', rx(r'\bW25[QNX]\d|\bMX25|\bMX66|\bS25FL|\bIS25|\bGD25|\bAT25|\bAT24|\b24C\d|\b24AA|\b24LC|\bM24C|\bM24\d|\b93C\d|\bMT4[17]|\bMT48|'
+                 r'\bEFR32|\bGD32|\bPIC32|\bMSPM0|\bMCIMX\d|\bLPC\d{3,4}|\bMSP430|\bCY8C|\bMKL\d|\bMK\d{2}|\bK\d{2}F|\bR7FA|\bRA[246][A-Z]\d|\bTM4C|\bF1C100|\bT113|'
+                 r'\bZ80|\bW806|\bCC2(?!5[029]\d)\d{3}|\bCC13\d{2}|\bCC26\d{2}|\bAPM32|\bMIMXRT|\bIMXRT|\bi\.MX|\bSTM32H|\bMyra|\bBM1362|\bmicrocontroller')),
+    ('memory', rx(r'\bXC17[0-9S]\d|\bXCF\d{2}[SP]|\bW25[QNX]\d|\bMX25|\bMX66|\bS25FL|\bIS25|\bGD25|\bAT25|\bAT24|\b24C\d|\b24AA|\b24LC|\bM24C|\bM24\d|\b93C\d|\bMT4[17]|\bMT48|'
                     r'\bMT29|\bMT25|\bMT60|\bMT53|\bIS6[1-6]|\bIS4[2-6]|\bIDT61|\bSST\d{2}|\bAPS6404|\bS27K|\beMMC|\bMB85|\bFM25|\bFM24|'
                     r'\b23LC|\bCY62|\bAS4C|\bK4[ABT]\d|\bH5[TA]Q|\bDDR\d|\bSDRAM|\bZDSD|\b4C4001|\bKGST|\bTHGB|\bFLASH\b|\bEEPROM\b|'
                     r'\bSRAM\b|\b28C\d{2}|\b27C\d{2}|\b62256|\bAT28|\bAT49')),
@@ -255,19 +258,19 @@ IC_RULES = [  # specific families first: the first match wins
     ('motor_driver', rx(r'\bDRV8\d{2,3}|\bTB6612|\bTB67|\bA49\d{2}|\bA39\d{2}|\bL29[38]|\bL62\d{2}|\bTMC2\d{3}|\bTMC5\d{3}|\bTMC6\d{3}|'
                         r'\bMP65\d{2}|\bBD6\d{3}|\bMCF83\d{2}|\bSTSPIN|\bL6474|\bDRV2603|\bAT8236|\bMX1508|\bVNH\d|\bBTN\d{4}|\bMCF8316|'
                         r'\bmotor driver|\bH-?bridge')),
-    ('gate_driver', rx(r'\bIX44\d{2}|\bUCC27\d{3}|\bUCC21\d{3}|\bIR21\d{2}|\bIR2\d{3}|\bLM510[0-9]|\bDRV83\d{2}|\bFAN73\d{2}|\bNCP51\d{2}|'
+    ('gate_driver', rx(r'\bIX44\d{2}|\bMIC50[12]\d|\bUCC27\d{3}|\bUCC21\d{3}|\bIR21\d{2}|\bIR2\d{3}|\bLM510[0-9]|\bDRV83\d{2}|\bFAN73\d{2}|\bNCP51\d{2}|'
                        r'\bMIC44\d{2}|\bTC44\d{2}|\bADUM4\d{3}|\bLTC70\d{2}|\bMAX1561|\bgate driver|\bEPC23104|\bLM5113|\bLMG1\d{3}')),
     ('audio_amp', rx(r'\bMAX9835\d|\bMAX9836\d|\bTPA\d{4}|\bPAM8\d{3}|\bTAS\d{4}|\bSSM2\d{3}|\bNS4168|\bLM386|\bTDA\d{4}|\bCS4\d{3}|\bPCM\d{4}|'
                      r'\bWM8\d{3}|\bTLV320|\bSGTL5000|\bES8\d{3}|\bAK4\d{3}|\bCS42\d{2}|\bmax98357')),
-    ('current_sense', rx(r'\bINA1[89]\d|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX40\d{2}|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
+    ('current_sense', rx(r'\bINA1[89]\d|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
                          r'\bZXCT\d|\bLT6106|\bINA2\d{2}A|\bcurrent sense')),
-    ('load_switch', rx(r'\bTPS22\d{3}|\bTPS2[01]\d{2}|\bAP22[89]\d|\bAP25\d{2}|\bSLG5NT|\bRT9742|\bMAX17613|\bNCP4556\d|\bSY62\d{2}|\bMIC20\d{2}|'
+    ('load_switch', rx(r'\bTPS22\d{3}|\bMAX4020[0-3]|\bAP21[4-9]\d|\bAP226\d|\bTPS2[01]\d{2}|\bAP22[89]\d|\bAP25\d{2}|\bSLG5NT|\bRT9742|\bMAX17613|\bNCP4556\d|\bSY62\d{2}|\bMIC20\d{2}|'
                        r'\bLTC4412|\bTPS2115|\bLM6600|\bpower switch|\bload switch|\bideal diode|\bLM5050|\bLTC435\d|\bTPS2116')),
     ('adc_dac', rx(r'\bADS\d{4}|\bADS1\d{3}|\bMCP3\d{3}|\bMCP4\d{3}|\bAD7\d{3}|\bAD5\d{3}|\bDAC\d{3,5}|\bMAX11\d{3}|\bMAX5\d{3}|\bLTC2\d{3}|'
                     r'\bMAX6675|\bMAX31855|\bMAX318\d{2}|\bADC\d{3,4}|\bPCM18\d{2}|\bDS4432|\bAD9\d{3}|\bHX711|\bNAU7802|\bCS55\d{2}')),
     ('reference', rx(r'\bLM4040|\bLM4041|\bREF\d{2,4}|\bTL431|\bLM431|\bADR\d{3}|\bMAX6\d{3}|\bLT6656|\bLT1009|\bAZ431|\bvoltage reference|\bshunt reference')),
-    ('rf', rx(r'\bSX12\d{2}|\bSX127\d|\bSX126\d|\bCC1101|\bCC1\d{3}|\bnRF24|\bAT86RF|\bSI44\d{2}|\bRFM6\d|\bRFM9\d|\bA7105|\bRFX\d{4}|'
-                r'\bSKY\d{5}|\bQPF\d{4}|\bLNA\b|\bBGA7\d{2}|\bMAX2\d{3}|\bTRF\d{4}|\bADF\d{4}|\bSi4\d{3}|\bLR11\d{2}|\bRF\s*transceiver')),
+    ('rf', rx(r'\bSX12\d{2}|\bSX127\d|\bSX126\d|\bCC1101|\bCC25[029]\d|\bCC1\d{3}|\bnRF24|\bAT86RF|\bSI44\d{2}(?!\w*[DE]Y\b)|\bRFM6\d|\bRFM9\d|\bA7105|\bRFX\d{4}|'
+                r'\bSKY\d{5}|\bQPF\d{4}|\bLNA\b|\bBGA7\d{2}|\bMAX2\d{3}|\bTRF\d{4}|\bADF\d{4}|\bSi4\d{3}(?!\w*[DE]Y\b)|\bLR11\d{2}|\bRF\s*transceiver')),
     ('sensor', rx(r'\bBME\d{3}|\bBMP\d{3}|\bBMI\d{3}|\bBMA\d{3}|\bBNO\d{3}|\bBMM\d{3}|\bLIS[23]\w+|\bLSM\d|\bISM330|\bLSM6|\bMPU\d{4}|'
                     r'\bICM\d{5}|\bMMC5\d{3}|\bQMC\d|\bAPDS\d|\bTSL\d{4}|\bVEML\d|\bOPT\d{4}|\bPAW\d{4}|\bPMW\d{4}|\bDHT\d{2}|\bSHT\d{2}|'
                     r'\bSHTC\d|\bHDC\d{4}|\bSi70\d{2}|\bMCP98\d{2}|\bTMP\d{3,4}|\bAT30TS|\bLM75|\bDS18B20|\bMAX3\d{4}|\bSCD\d{2}|'
@@ -278,30 +281,30 @@ IC_RULES = [  # specific families first: the first match wins
                             r'\bMini360|\bConverter_DCDC|\bMPT1584|\bVXO\d|power module')),
     ('charge_pump', rx(r'\bICL7660|\bLM2664|\bLM2775|\bTPS60\d{3}|\bMAX1044|\bLTC1044|\bMAX660|\bCAT3200|\bLM27762|\bMAX1680')),
     ('pmic', rx(r'\bnPM\d{4}|\bAXP\d{3}|\bTPS65\d{3}|\bDA9\d{3}|\bACT88\d{2}|\bRT5\d{3}|\bMAX7765|\bBD71\d{3}|\bPF\d{4}|\bMP5\d{3}|\bTPS6521')),
-    ('charger', rx(r'\bBQ24\d{3}|\bBQ25\d{3}|\bMCP7383\d|\bMCP73831|\bTP4056|\bTP4054|\bLTC4054|\bIP5306|\bMAX1555|\bCN3065|\bLTC4067|'
+    ('charger', rx(r'\bXC680\d|\bBQ24\d{3}|\bBQ25\d{3}|\bMCP7383\d|\bMCP73831|\bTP4056|\bTP4054|\bLTC4054|\bIP5306|\bMAX1555|\bCN3065|\bLTC4067|'
                    r'\bSL9062|\bMCP7303\d|\bBQ2105\d|\bLTC4162|\bMAX7765')),
     ('regulator_switching', rx(r'\bTPS5\d{3,4}|\bTPS56\d|\bTPS6[0-3]\d{2,3}|\bTPS82|\bTLV6[12]\d{3}|\bLMR\d{4,5}|\bLM259[16]|\bLM257[56]|'
                                r'\bLM267\d|\bLM25\d{3}|\bLM3671|\bLM3670|\bMP1584|\bMP2\d{3}|\bMP1\d{3}|\bMP8\d{3}|\bMPQ\d|\bSY8\d{3}|'
                                r'\bAP63\d{3}|\bAP62\d{3}|\bAP3441|\bAP3012|\bAP3015|\bAOZ\d{4}|\bRT8\d{3}|\bRT60\d{2}|\bRT7\d{3}|\bXL[1-7]\d{3}|'
-                               r'\bMT2492|\bMT3410|\bMT3608|\bSX1308|\bTX4138|\bFAN53\d{2}|\bISL85\d{2}|\bLTC3\d{3}|\bLT8\d{3}|'
-                               r'\bLT3\d{3}|\bLT1373|\bLT1930|\bLT1935|\bMAX1503\d|\bMAX1750\d|\bMIC2\d{4}|\bMIC28\d{3}|\bNCP3\d{3}|\bADP2\d{3}|'
+                               r'\bMT2492|\bMT3410|\bMT3608|\bSX1308|\bTX4138|\bFAN53\d{2}|\bISL85\d{2}|\bLTC3\d{3}|\bLT8\d{3}|\bLT1(37[0-7]|9[34]\d|07[0-6]|17[0-2])(?!\d)|'
+                               r'\bLT3(?!0(0[7-9]|[1-9]\d))\d{3}|\bLT1373|\bLT1930|\bLT1935|\bMAX1503\d|\bMAX1750\d|\bMIC2(?!9)\d{4}|\bMIC28\d{3}|\bNCP3\d{3}|\bADP2\d{3}|\bADP1[68]\d{2}(?!\d)|'
                                r'\bST1S\d|\bL5973|\bBD9\w+|\bSC4\d{2}|\bJW5\d|\bETA\d{4}|\bLM27313|\bLM2731|\bLM2735|\bMCP16\d{2}|\bNCP1402|'
                                r'\bBL8530|\bCE8301|\bRT9266|\bHT77\d\d|\bACT4\d{3}|\bSGM61\d{2}|\bLM5\d{3}|\bLM3478|\bMAX1724|\bMIC2250|'
-                               r'\bME2108|\bLT8364|\bLM25119|\bTPS55340|\bLM2842|\bLM2853|\bAP3211|\bMIC28517|\bR7\d{3}|\bbuck\b|\bboost\b|'
+                               r'\bME2108|\bME2188|\bXC9[1-3]\d{2}|\bXC63[67]\d|\bLT8364|\bLM25119|\bTPS55340|\bLM2842|\bLM2853|\bAP3211|\bMIC28517|\bR7\d{3}|\bbuck\b|\bboost\b|'
                                r'step.?down|step.?up|switching regulator|\bDC-?DC\b|DC/DC')),
     # TLV7: TI's TLV70x/TLV73x-TLV76x LDOs, but TLV7011-TLV7044 are comparators (opendrone whoop TLV7031
     # made its push-pull output /OSD_SYNC a rail)
-    ('regulator_linear', rx(r'\bLDO\b|\b(AMS|AZ|LM|LT|LD|NCP|SPX|TLV|BL|REG|IL|CJT|MC33|UA)?1117|\bLM317|\bLM337|\b(L|LM|MC|UA|KA|NJM|AN|LM3)?78[LM]?\d\d\b|'
-                            r'\b(L|LM|MC|UA|KA)?79[LM]?\d\d\b|\bAP21\d{2}|\bAP22\d{2}|\bAP7\d{3}|\bMCP17\d{2}|\bMCP18\d{2}|\bXC62\d{2}|\bRT90\d{2}|'
+    ('regulator_linear', rx(r'\bLDO\b|\b(AMS|AZ|LM|LT|LD|NCP|SPX|TLV|BL|REG|IL|CJT|MC33|UA)?1117|\bLM317|\bLM337|\b(L|LM|MC|UA|KA|NJM|AN|LM3)?78[LM]?\d\d(?!\d)|'
+                            r'\b(L|LM|MC|UA|KA)?79[LM]?\d\d(?!\d)|\bLM29(3[1-9]|4\d)|\bAP21\d{2}|\bAP22\d{2}|\bAP7\d{3}|\bMCP17\d{2}|\bMCP18\d{2}|\bXC6[2456]\d{2}|\bXC670\d|\bRT90\d{2}|'
                             r'\bRT91\d{2}|\bTLV7(?!0[1-4][1-4](?!\d))\d{2,3}|\bTLV1117|\bTPS7\d{2}|\bTPS7A|\bLP59\d{2}|\bLP29\d{2}|\bLP38\d{2}|\bMIC5\d{3}|\bMIC29\d{3}|'
-                            r'\bSPX\d{4}|\bHT7[0-9]{3}|\bME62\d{2}|\bME2188|\bLD39\d{3}|\bLD29\d{3}|\bLDL\d|\bLDLN|\bLDO\d{2}|\bL4931|'
-                            r'\bNCP1[01]\d|\bNCP7\d{2}|\bNCV\d{4}|\bNCP177|\bNJM\d{4}|\bLT1129|\bLT1763|\bLT3042|\bLT1086|\bADP1\d{2}|\bADP7\d{3}|'
+                            r'\bSPX\d{4}|\bHT7[0-9]{3}|\bME62\d{2}|\bLD39\d{3}|\bLD29\d{3}|\bLDL\d|\bLDLN|\bLDO\d{2}|\bL4931|'
+                            r'\bNCP1[01]\d(?!\d)|\bNCP16\d(?!\d)|\bNCP7\d{2}|\bNCV(42\d\d|4949|59\d{3}|81\d\d|1117|33375)|\bMC33375|\bNCP177|\bNJM\d{4}|\bLT1129|\bLT1763|\bLT3042|\bLT1086|\bLT30(0[7-9]|[1-9]\d)|\bLT1(08[4-7]|175|185|52[19]|58[4-7]|76[1-4]|96[2-5])|\bADP1\d{2}(?!\d)|\bADP17\d{2}|\bADP7\d{3}|'
                             r'\bRT9078|\bSGM2\d{3}|\bTC1185|\bTC1262|\bTPL810|\bR5617|\bZLDO|\blinear regulator|\blow.?dropout|\bvoltage regulator')),
     ('opamp', rx(r'\bLM358|\bLM324|\bLM2904|\bLM6\d{3}|\bTL07\d|\bTL08\d|\bNE5532|\bNE5534|\bOPA\d{3,4}|\bMCP60\d{2}|\bMCP6\d{3}|\bMCP6N|'
                    r'\bLMV3\d{2}|\bLMV7\d{2}|\bAD8\d{2,3}|\bAD86\d{2}|\bADA4\d{3}|\bLT1\d{3}|\bLT6\d{3}|\bTLV9\d{3}|\bTLV2\d{3}|'
                    r'\bTSV\d{3}|\bGS32\d|\bGSV33\d|\bINA8\d{2}|\bINA12\d|\bTHS4\d{3}|\bECC83|\bop.?amp|\boperational amplifier|'
                    r'\binstrumentation amp|\bLM393|\bLM339|\bLMV331|\bTLV3\d{3}|\bTLV70[1-4][1-4](?!\d)|\bcomparator|\bAD8338|\bLT1794')),
-    ('logic', rx(r'\b74[A-Z]*\d{2,4}|\bSN74|\bCD40\d{2}|\bCD74|\bNC7[SZ]|\bHEF4\d{3}|\bMC14\d{3}|\bTC74|\bAiP74|\b4C\d{3}|\bTC7S|\bMAX809|'
+    ('logic', rx(r'\b74[A-Z]+\d{2,6}|\b74\d{2,4}(?!\d)|\bSN74|\bCD40\d{2}|\bCD74|\bNC7[SZ]|\bHEF4\d{3}|\bMC14\d{3}|\bTC74|\bAiP74|\b4C\d{3}|\bTC7S|\bMAX809|'
                    r'\bAPX8\d{2}|\bTPS3\d{3}|\bSTM6\d{3}|\bMCP1[0-3]\d\b|\bsupervisor|\bDS1\d{3}|\bNE555|\bLM555|\bTLC555|\bICM7555')),
 ]
 
@@ -587,18 +590,137 @@ def _text(part: Part) -> str:
 
 
 def _ic_subtype(part: Part) -> tuple[str | None, str]:
+    sub, m, _ = ic_subtype(part)
+    return sub, m
+
+
+# The smallest package each IC subtype comes in, from the vendors' datasheets: a part with fewer pads cannot be
+# one, whatever its part number reads as. Only subtypes whose floor a datasheet states are listed.
+SUBTYPE_MIN_PADS = {
+    'fpga': (16, 'the smallest FPGA package is 16 balls (Lattice iCE40 UltraLite UWG16, DS1050); PLDs have 20 pins (GAL16V8)'),
+    'mcu': (6, 'the smallest MCU package is 6 pins (Microchip ATtiny4/5/9/10 and PIC10F200, SOT-23-6)'),
+}
+# Subtypes that need signal pins (a logic, bus, clock or data interface): a part whose named pins are only supply
+# in, supply out, ground, enable and feedback (a three-terminal regulator's pin set) is none of them. Analog subtypes
+# are not listed: a temperature or Hall sensor (LM35, MCP9700, A1301) and a reference have exactly +VS, VOUT and GND.
+SIGNAL_SUBS = ('fpga', 'mcu', 'memory', 'phy', 'interface', 'rf', 'usb_pd', 'battery_monitor', 'adc_dac', 'logic',
+               'audio_amp', 'motor_driver', 'gate_driver')
+REG_PIN_SET_EXTRA = re.compile(r'^(NC|N\.?C\.?|DNC|BYP(ASS)?|NR|NR/SS|SS|PG|PGOOD|TAB|EP|PAD|~)$', re.I)
+
+
+def regulator_pin_set(part: Part) -> bool:
+    """A supply input typed power_in, a supply output typed power_out, ground, and otherwise only enable, feedback
+    or regulator accessory pins (bypass, soft start, power good, no-connect): the pin set of a regulator or a load
+    switch, not of a part with signal pins. The pin types are required: names alone do not tell a regulator's
+    IN/OUT from a logic gate's (SN74LVC1G14: IN, OUT, VCC, GND) or a gate driver's (TC4428: IN, OUT, VDD, GND)."""
+    pins = [p for p in part.pins if p.fn]
+    if not pins or len(part.active_pins()) > 8:
+        return False
+    has_in = any(IN_PIN.match(p.fn) and p.ptype == 'power_in' for p in pins)
+    has_out = any(OUT_PIN.match(p.fn) and p.ptype == 'power_out' for p in pins)
+    has_g = any(GND_PIN.match(p.fn) for p in pins)
+    ok = all(GND_PIN.match(p.fn) or EN_PIN.match(p.fn) or FB_PIN.match(p.fn) or REG_PIN_SET_EXTRA.match(p.fn) or
+             (IN_PIN.match(p.fn) and p.ptype in ('power_in', 'passive', '')) or (OUT_PIN.match(p.fn) and p.ptype == 'power_out')
+             for p in pins)
+    return has_in and has_out and has_g and ok
+
+
+PACKAGE_PINS = re.compile(r'(?:^|[:_ -])(?:SOT-?23|SOT-?323|SOT-?523|SC-?70|SOT-?89|SOT-?223|TO-?92|TO-?220|TO-?252|TO-?263|DPAK|D2PAK|'
+                          r'MLF|SOIC|SOP|SSOP|TSSOP|MSOP|VSSOP|QFN|DFN|VQFN|WQFN|UQFN|SON|WSON|VSON|LQFP|TQFP|QFP|PQFP|BGA|LGA|'
+                          r'DIP|PDIP|PLCC|WLCSP|CSP|TSOT-?23|SC-?74)(?:[-_]?(\d{1,4}))?(?=$|[-_ x.:])', re.I)
+# the pin count of a package named without one (its JEDEC outline): SOT-23 and SOT-89 have 3 leads, SOT-223 and
+# DPAK/D2PAK 3 leads and a tab, TO-92 3 leads
+PACKAGE_DEFAULT_PINS = {'SOT23': 3, 'SOT323': 3, 'SOT523': 3, 'SC70': 3, 'SOT89': 3, 'SOT223': 4, 'TO92': 3, 'TO220': 3,
+                        'TO252': 3, 'TO263': 3, 'DPAK': 3, 'D2PAK': 3, 'TSOT23': 3}
+
+
+def package_pins(part: Part) -> int:
+    """The part's pin count: its pads, or the count its footprint name states ('QFN-48', 'SOT-23-5', 'TQFP-144')
+    when that is larger (a test fixture or a symbol-only part lists fewer pads than its package has)."""
+    n = part.npads
+    for m in PACKAGE_PINS.finditer(part.lib_id or ''):
+        pk = re.sub(r'[^A-Z0-9]', '', m.group(0).upper())
+        n = max(n, int(m.group(1)) if m.group(1) else PACKAGE_DEFAULT_PINS.get(pk, 0))
+    return n
+
+
+def subtype_veto(part: Part, sub: str) -> Evidence | None:
+    """Why the part's own body rules `sub` out (its pin count, its pin set), as zero-weight evidence; None if it
+    does not. Zero weight: a name the body contradicts is explained away, not counted against the other reading."""
+    floor = SUBTYPE_MIN_PADS.get(sub)
+    n = package_pins(part)
+    if floor and 0 < n < floor[0]:
+        return ev('count', f"{n} pins rule out {sub}: {floor[1]}", 0.0)
+    if sub in SIGNAL_SUBS and regulator_pin_set(part):
+        return ev('pinfunction', f"pins {', '.join(sorted({p.fn for p in part.pins if p.fn}))} are a regulator's pin set, "
+                                 f"not a {sub}'s", 0.0)
+    return None
+
+
+IDENTITY_FILE = Path(__file__).with_name('part_kinds.json')
+# the IC subtypes a datasheet-library identity admits as a refinement of its own subtype (a switching regulator the
+# name rules call a module, PMIC or charge pump is still one)
+IDENTITY_ADMITS = {'regulator_switching': ('regulator_switching', 'regulator_module', 'pmic', 'charge_pump'),
+                   'charger': ('charger', 'pmic')}
+
+
+@lru_cache(maxsize=1)
+def _identities() -> tuple:
+    if not IDENTITY_FILE.exists():
+        return ()
+    return tuple(json.loads(IDENTITY_FILE.read_text()).get('parts', []))
+
+
+def library_identity(part: Part) -> dict | None:
+    """The datasheet-library entry (part_kinds.json) whose part-number pattern names this part best, or None:
+    haslam.excite.beliefs.best_match on the value and part-number fields."""
+    ents = _identities()
+    if not ents:
+        return None
+    from haslam.excite.beliefs import best_match
+    return best_match(ents, lambda e: e['match'], part_number_text(part), value=part.value, name_of=lambda e: e.get('part'))
+
+
+def ic_subtype(part: Part) -> tuple[str | None, str, list]:
+    """(subtype, what named it, evidence) for a part read as an IC.
+
+    1. A DC/DC module footprint (MODULE_LIB) makes a regulator module.
+    2. Every IC_RULES pattern that matches is a candidate, in table order; a candidate the part's own body rules out
+       (subtype_veto: too few pads for that subtype, or a regulator's pin set on a part that needs signal pins) is
+       dropped. Part-number prefixes are shared across vendors ('XC6206' is a Torex LDO; 'XC6S' a Xilinx Spartan-6).
+    3. A datasheet-library identity (part_kinds.json) outranks the name patterns. Where the first remaining name
+       candidate disagrees with it, that candidate is evidence against the identity's subtype (-MODERATE, the
+       weight it would have had for its own), so the confidence says the two sources disagree."""
     t = f"{part.value} {part.fields.get('MPN', '')} {part.fields.get('Manufacturer Part Number', '')} " \
         f"{part.fields.get('Part Number', '')} {part.fpname} {part.description}"
     m = MODULE_LIB.search(part.lib_id)
     if m:
         # a DC/DC module footprint (Murata OKI-78SR, Recom R-78, Traco TSR): whatever the value names
         # ('LM7805' on a drop-in switching module), the part is a switching module with its inductor inside
-        return 'regulator_module', m.group(0).strip(':_')
+        return 'regulator_module', m.group(0).strip(':_'), [ev('lib_id', f"DC/DC module footprint '{part.lib_id}'", MODERATE)]
+    evs, cands = [], []
     for sub, r in IC_RULES:
-        m = r.search(t)
-        if m:
-            return sub, m.group(0).strip()
-    return None, ''
+        mm = r.search(t)
+        if not mm:
+            continue
+        veto = subtype_veto(part, sub)
+        if veto is not None:
+            evs.append(ev(veto.kind, f"part number '{mm.group(0).strip()}' reads as {sub}, but {veto.fact}", 0.0))
+            continue
+        cands.append((sub, mm.group(0).strip()))
+    ident = library_identity(part) if part.npads else None
+    if ident is not None:
+        isub = ident['subtype']
+        admits = IDENTITY_ADMITS.get(isub, (isub,))
+        evs.append(ev('table', f"datasheet library: {ident.get('part')} is a {ident.get('library_kind')} ({ident.get('source')})", STRONG))
+        if cands and cands[0][0] in admits:
+            return cands[0][0], cands[0][1], evs + [ev('table', f"part number '{cands[0][1]}' ({cands[0][0]})", MODERATE)]
+        if cands:
+            evs.append(ev('table', f"part number '{cands[0][1]}' also reads as {cands[0][0]}", -MODERATE))
+        return isub, str(ident.get('part') or ''), evs
+    if cands:
+        return cands[0][0], cands[0][1], evs + [ev('table', f"part number '{cands[0][1]}' ({cands[0][0]})", MODERATE)]
+    return None, '', evs
 
 
 MODULE_LIB = rx(0, r'Converter_DCDC|OKI-?78SR|(^|[_:])R-?78[A-Z]{1,2}\d|RECOM_R-?78|TRACO_TSR|(^|[_:])TSR_?1-|MORNSUN_K78|(^|[_:])K78\d\d-')
@@ -836,6 +958,13 @@ def infer_roles(nl: Netlist) -> Roles:
     for ref, part in nl.parts.items():
         kind, sub, p, evs = classify_part(part)
         roles.parts[ref] = PartRole(ref=ref, kind=kind, subtype=sub, role=kind, confidence=p, evidence=evs, kind_confidence=p)
+        if kind == 'ic':
+            _, _, sevs = ic_subtype(part)
+            if any(e.weight <= 0 for e in sevs):
+                # the sources disagree (a name the part's body rules out, or a name against its datasheet): say so in
+                # the evidence and in the role's confidence
+                roles.parts[ref].evidence = list(evs) + [e for e in sevs if e.fact not in {x.fact for x in evs}]
+                roles.parts[ref].confidence = min(p, confidence(sevs, prior=0.0)) if sub else p
     _grounds(nl, roles)
     _caps_index(nl, roles)
     _switch_nodes(nl, roles)
@@ -2344,7 +2473,7 @@ def _part_roles(nl: Netlist, roles: Roles):
         if evs:
             pr.evidence = list(pr.evidence) + evs
         if role != k:
-            pr.confidence = min(pr.kind_confidence, confidence(evs, prior=0.0)) if evs else pr.kind_confidence
+            pr.confidence = min(pr.confidence, confidence(evs, prior=0.0)) if evs else pr.confidence
 
 
 def _looks_like_regulator(part: Part, roles: Roles) -> str | None:
