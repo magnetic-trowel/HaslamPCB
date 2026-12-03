@@ -1856,7 +1856,7 @@ def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
 
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
-                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0):
+                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -1984,23 +1984,29 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     added += list(notes.get("ko_tracks") or [])          # routes across pour-only rule areas
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
-    # heat spreading on the stage layer: the controller's thermal pad net's pour reaches beyond the region
+    # heat spreading on the stage layer: a soft zone of the controller's thermal pad net, written at the lowest priority
+    # on the board, so every other zone, track and part wins and it fills only what is left (spread_zone)
     tpads = thermal_pads(b, cell, info)
-    spread_g, spread_ref = None, None
+    spread_g, spread_ref, spread_omitted, spread_zone = None, None, None, None
     ctrl = cell.get("controller")
     tp_ctrl = next(((fp, p, g) for fp, p, g in tpads if fp.uuid == ctrl), None)
-    if spread_mm > 0 and tp_ctrl is not None and tp_ctrl[1].net in parts:
-        sg = spread_area(b, info, R, fills, parts, tp_ctrl[1].net, tp_ctrl[2], spread_mm, clr)
-        if sg is not None:
-            from shapely.ops import unary_union as _uu
-            joined = _uu([parts[tp_ctrl[1].net], sg]).buffer(0)
-            # keep only the spread copper that joins the net's pour (KiCad would drop the rest as islands)
-            own = parts[tp_ctrl[1].net]
-            pieces = [q for q in getattr(joined, "geoms", [joined]) if q.intersects(own)]
-            if pieces:
-                parts[tp_ctrl[1].net] = _uu(pieces).buffer(0)
-                spread_g = _uu(pieces).difference(own)
-                spread_ref = f"{tp_ctrl[0].ref}.{tp_ctrl[1].number}"
+    if spread_mm > 0 and tp_ctrl is not None and tp_ctrl[1].net != info["gnd"]:
+        spread_ref = f"{tp_ctrl[0].ref}.{tp_ctrl[1].number}"
+        spread_omitted = f"thermal pad {spread_ref} is on {tp_ctrl[1].net}, not ground (heat spreads into ground)"
+    elif spread_mm > 0 and tp_ctrl is not None:
+        net_t, pad_t = tp_ctrl[1].net, tp_ctrl[2]
+        spread_ref = f"{tp_ctrl[0].ref}.{tp_ctrl[1].number}"
+        # a pour of the net on this layer that stays and reaches the pad already fills what is left: nothing to add
+        reach = pad_t.buffer(spread_mm)
+        board_pour = next((z for z in b.zones if z.net == net_t and L in (z.layers or []) and z.uuid not in set(rm_z)
+                           and not (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None
+                           and z.outline.intersects(pad_t)), None)
+        if board_pour is not None:
+            spread_omitted = f"board pour {board_pour.name or board_pour.uuid} of {net_t} reaches {spread_ref}"
+        else:
+            spread_g = spread_zone_outline(b, info, pad_t, spread_mm)
+            if spread_g is not None:
+                spread_zone = (net_t, spread_g)
     # thermal halos: a pour that reaches into the halo of its own net's pad, where a staying zone of that net has a
     # thermal relief, takes all of the halo (prevention of KiCad's starved_thermal; thermal_halos)
     halos = thermal_halos(b, info, removed_zones=rm_z)
@@ -2019,6 +2025,11 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio,
                           STAGE_ZONE_MIN_THICKNESS))
             prio += 1
+    if spread_zone is not None:
+        for poly in getattr(spread_zone[1], "geoms", [spread_zone[1]]):
+            if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
+                zones.append((spread_zone[0], L, [list(poly.simplify(0.01).exterior.coords)],
+                              f"{STAGE_ZONE_PREFIX}{cell.get('id')}:spread", 0, STAGE_ZONE_MIN_THICKNESS))
     forced = [(n, x, y) for n, x, y in notes["forced_vias"]]
     # vias placed from here on keep clear of everything this synthesis added: tracks of other nets (stubs,
     # satellites, jumpers on either layer: extra_for) and the new vias of other nets (their pads are on every layer)
@@ -2068,6 +2079,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                           check=tchk, mode=_VIP.get(), grid=grid)
         vias += [(n, x, y, size, drill, new_uuid(), False) for n, x, y, _ref in tv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
+    zones = [tuple(z) + (new_uuid(),) for z in zones]
     ours = {t[5] for t in tracks} | {v[5] for v in vias}
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
@@ -2075,6 +2087,12 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     append_items(tmp, dst, tracks=tracks)
     _append_vias(dst, vias)
     _append_zones(dst, zones)
+    if spread_zone is not None:
+        # the soft zone at the lowest priority: every other zone on the board one above it (their order kept)
+        _raise_zone_priorities(dst, keep=[z[6] for z in zones if z[3].endswith(":spread")])
+    if ep_connect in ("solid", "relief"):
+        for fp, p, _g in tpads:
+            _set_pad_zone_connect(dst, p.uuid, 2 if ep_connect == "solid" else 1)
     tmp.unlink(missing_ok=True)
     return dict(cell=cell.get("id"), layer=L, region_mm2=round(R.area, 2), removed=dict(tracks=len(rm_t),
                 vias=len(rm_v), zones=len(rm_z), satellite_tracks=len(sat["removed"])),
@@ -2085,8 +2103,11 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                                                   and v.net == p.net and g.contains(Point(v.x, v.y)))
                                        for fp, p, g in tpads},
                 spread_mm2=round(spread_g.area, 2) if spread_g is not None else 0.0, spread_pad=spread_ref,
+                spread_omitted=spread_omitted, ep_connect=ep_connect or "",
+                added_uuids=dict(tracks=[t[5] for t in tracks], vias=[v[5] for v in vias],
+                                 zones=[z[6] for z in zones]),
                 params=dict(margin=margin, sw_width=round(sw_width, 3), n_vias=n_vias, n_thermal_vias=n_thermal_vias,
-                            spread_mm=spread_mm, weights=weights or {},
+                            spread_mm=spread_mm, ep_connect=ep_connect or "", weights=weights or {},
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
@@ -2253,11 +2274,11 @@ def zone_rings(poly, held=None):
     return rings
 
 
-def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15):
+def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15, uid=None):
     """A solid-connect zone (haslam.route.critical_write.zone_sexpr) with its holes: KiCad reads a zone's first
     (polygon) as its outline and every later one as a hole in it (as haslam.board.kicad_file does)."""
     from haslam.route.critical_write import fmt, zone_sexpr
-    s = zone_sexpr(net, layer, [rings[0]], name, priority=priority, min_thickness=min_thickness)
+    s = zone_sexpr(net, layer, [rings[0]], name, uid=uid, priority=priority, min_thickness=min_thickness)
     tail = "\t)\n"
     holes = "".join("\t\t(polygon\n\t\t\t(pts " + " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r) + ")\n\t\t)\n"
                     for r in rings[1:])
@@ -2283,12 +2304,76 @@ def _append_vias(path, vias):
 
 
 def _append_zones(path, zones):
-    """Append stage zones [(net, layer, rings, name, priority, min_thickness)] to the board file `path`."""
+    """Append stage zones [(net, layer, rings, name, priority, min_thickness[, uuid])] to the board file `path`."""
     if not zones:
         return
     from haslam.route.critical_write import _insert
     text = Path(path).read_text(encoding="utf-8")
     Path(path).write_text(_insert(text, [zone_text(*z) for z in zones]), encoding="utf-8")
+
+
+def spread_zone_outline(board, info, pad, spread):
+    """The soft heat-spreading zone's outline: the thermal pad grown by `spread`, inside the board less its edge
+    clearance. Written at the lowest priority it yields to every other zone, track and part (KiCad's fill keeps their
+    clearance and drops islands), so nothing is subtracted here."""
+    from shapely.ops import unary_union
+    g = pad.buffer(spread)
+    if board.outline:
+        edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+        g = g.intersection(unary_union(board.outline).buffer(-edge))
+    return None if g.is_empty else g
+
+
+def _raise_zone_priorities(path, keep=()):
+    """Every zone in the board file one priority up, except the zones whose uuid is in `keep` (left at their
+    priority): those become the lowest on the board, the others keep their order."""
+    import re
+    from haslam.route.critical_write import _blocks, _uuid_of
+    keep = set(keep)
+    text = Path(path).read_text(encoding="utf-8")
+    out, pos = [], 0
+    for _head, a, b in _blocks(text, ("zone",)):
+        blk = text[a:b]
+        if _uuid_of(blk) not in keep:
+            m = re.search(r"\(priority\s+(\d+)\)", blk)
+            if m:
+                blk = blk[:m.start()] + f"(priority {int(m.group(1)) + 1})" + blk[m.end():]
+            else:                                    # no priority: 0, now 1
+                i = blk.index("\n") + 1
+                blk = blk[:i] + "\t\t(priority 1)\n" + blk[i:]
+        out.append(text[pos:a])
+        out.append(blk)
+        pos = b
+    out.append(text[pos:])
+    Path(path).write_text("".join(out), encoding="utf-8")
+
+
+def _set_pad_zone_connect(path, pad_uuid, mode):
+    """Set the zone connection override of the pad with uuid `pad_uuid` in the board file (KiCad: 1 thermal relief,
+    2 solid)."""
+    import re
+    text = Path(path).read_text(encoding="utf-8")
+    k = text.find(f'(uuid "{pad_uuid}")')
+    if k < 0 or not pad_uuid:
+        return False
+    a = text.rfind("(pad ", 0, k)
+    depth, i = 0, a
+    while i < len(text):
+        c = text[i]
+        if c == '"':
+            i = text.index('"', i + 1)
+        elif c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    blk = text[a:i]
+    m = re.search(r"\(zone_connect\s+\d+\)", blk)
+    blk = blk[:m.start()] + f"(zone_connect {mode})" + blk[m.end():] if m else blk + f"\n\t\t\t(zone_connect {mode})\n\t\t"
+    Path(path).write_text(text[:a] + blk + text[i:], encoding="utf-8")
+    return True
 
 
 def _merge_keepouts(*ks):
@@ -2332,7 +2417,7 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
 def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
                      fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
                      satellites=True, route_first=(), slack=0.0, allow_human_copper=True, n_thermal_vias=0,
-                     spread_mm=0.0):
+                     spread_mm=0.0, ep_connect=None):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
     keepouts: {net or "*": {layer: [Polygon]}}: regions where that net's stage copper (any stage net for "*") must
@@ -2351,9 +2436,14 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
       nets' copper (starved_thermal: the thermal spokes of an existing zone); any other item a small keepout.
 
     Heat: n_thermal_vias (default 0) thermal vias in the heat sources' thermal pads (thermal_vias; apart from the
-    loop's n_vias ground vias); spread_mm (default 0) lets the controller's thermal pad net's pour reach that far
-    beyond the region on the stage layer (spread_area). The record lists thermal_vias, thermal_via_at, thermal_pads,
-    spread_mm2 and spread_pad. n_vias = n_thermal_vias = 0 adds no via the stage layer does not need.
+    loop's n_vias ground vias); spread_mm (default 0) a soft zone of ground, "<prefix><cell>:spread", over the
+    controller's ground thermal pad grown by spread_mm, at the lowest priority on the board (every other zone one
+    up), so every other zone, track and part wins and it fills only what is left; omitted, with the reason in
+    spread_omitted, when a pour of ground on the layer already reaches the pad or the pad is not on ground.
+    ep_connect ("solid" | "relief"; default: the footprint's own) overrides the thermal pads' zone connection. The
+    record lists thermal_vias, thermal_via_at, thermal_pads, thermal_vias_existing, spread_mm2 (the soft zone's
+    outline; KiCad's fill decides what it keeps), spread_pad, spread_omitted, ep_connect and added_uuids (tracks,
+    vias, zones written). n_vias = n_thermal_vias = 0 adds no via the stage layer does not need.
 
     The record's `legal` is the last check (ok, unconnected_nets, new_errors, stage_nets_open) and `repairs` lists
     the moves made, in order."""
@@ -2365,7 +2455,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     P = dict(allow_human_copper=allow_human_copper, margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
-             fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm)
+             fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm, ep_connect=ep_connect)
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
         return _public(rec)

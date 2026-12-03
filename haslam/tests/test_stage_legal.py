@@ -496,3 +496,27 @@ def test_spread_area_stays_out_of_other_copper(tmp_path):
     assert g.distance(foreign) >= 0.2 - 1e-6
     assert pad.buffer(3.0 + 1e-6).contains(g)
     assert C.spread_area(b, info, R, {}, {}, "GND", pad, 0.0, 0.2) is None
+
+
+def test_soft_spread_zone_is_lowest_priority_and_pad_override(tmp_path):
+    # the spread zone keeps priority 0 while every other zone moves one up (order kept); a pad's zone_connect
+    # override is written into its pad block and read back
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    append_items(p, q, zones=[("GND", "F.Cu", [[(100, 100), (110, 100), (110, 110)]], "a", 0, 0.2, None),
+                              ("VIN", "F.Cu", [[(100, 100), (110, 100), (110, 110)]], "b", 3, 0.2, None)])
+    q.replace(p)
+    C._append_zones(p, [("GND", "F.Cu", [[(101, 101), (105, 101), (105, 105)]], "haslam-pst:c:spread", 0, 0.15,
+                         "spread-uid")])
+    C._raise_zone_priorities(p, keep=["spread-uid"])
+    pr = {z.name: z.priority for z in load(p).zones}
+    assert pr["haslam-pst:c:spread"] == 0 and pr["a"] == 1 and pr["b"] == 4
+    b = load(p)
+    fp = [f for f in b.footprints if f.ref == "U1"][0]
+    pad = fp.pads[0]
+    assert pad.uuid and C._set_pad_zone_connect(p, pad.uuid, 2)
+    C._THERMAL.clear()
+    th = C.thermal_settings(load(p))
+    assert th["pads"][(fp.uuid, 0)]["connect"] == "solid"
+    assert C._set_pad_zone_connect(p, pad.uuid, 1)            # replaced, not doubled
+    assert p.read_text().count("(zone_connect") == 1
