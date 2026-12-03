@@ -23,7 +23,8 @@ What it writes (each also available by hand, for what this does not cover):
 4. terms: feedback pickup (limit, `fb_pickup_pct` of v_ref, default 1 %), switch-node overshoot (hard, abs_max_V minus
    the highest switched voltage minus 0.5 V margin), junction temperature (hard, tj_max_C). Each term is written only
    when its inputs are given;
-5. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
+5. the switching frequency (`f_sw_Hz`) as a part fact, which haslam's cells read;
+6. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
    exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior).
 Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
 """
@@ -113,6 +114,10 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         cv.terms.append(f"T-OS-{ref}")
         k.term(f"T-OS-{ref}", "hard", "overshoot.peak", where={"part": ref}, max=f"{head:g} V", source=source or why,
                why=f"abs max {abs_max_V:g} V - switched {cv.v_switched_max:g} V - 0.5 V margin")
+    if f_sw_Hz:
+        # the cells' switching frequency: haslam reads it from the controller's part fact (haslam.intent cells), so a
+        # converter that states f_sw_Hz writes it there too, or its cells go unpriced (solar-ups FRICTION.md F16)
+        k.part(ref, f_sw_Hz=float(f_sw_Hz), why=f"{ref} switching frequency: {source or why}")
     if theta_jb_C_W is not None:
         # junction to board, K/W: the datasheet's theta_JB, or theta_JC to an exposed pad soldered to the board
         k.part(ref, theta_jb_C_W=theta_jb_C_W, why=f"{ref} junction to board: {source or why}")

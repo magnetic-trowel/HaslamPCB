@@ -40,6 +40,7 @@ def test_buck_boost_writes_everything_once():
     assert terms["T-FB-U1"]["max"] == "10 mV"                         # 1 % of the 1.0 V reference
     assert terms["T-OS-U1"]["max"] == "20.5 V"                        # 45 - 24 (switched max) - 0.5
     assert terms["T-TJ-U1"]["max"] == "125 C"
+    assert k.parts["U1"]["f_sw_Hz"] == 1e6                            # the cells' frequency (solar-ups F16)
     kinds = [r["kind"] for r in d.place.relations] if hasattr(d.place, "relations") else None
     assert cv.p_out == (0.25, 12.0, 24.2) and cv.v_switched_max == 24
     assert d.converters == [cv]
