@@ -327,7 +327,7 @@ def plan_neck(heavy, light, part, path, amps=0.0, w_min=0.127, len_max=3.0, env=
 # under MARGIN x allowed at the declared ramp in every model variant (the uncertain inputs of the sensitivity in
 # docs/research/routing/tombstone-land-balance.md B2), so the warning does not come back when the body conducts less or
 # the board is thicker than assumed.
-MARGIN = 0.6             # remedy target: |dT| <= MARGIN x allowed in every variant
+MARGIN = 0.75            # remedy target: |dT| <= MARGIN x allowed in every variant (1.33x room for model error)
 K_BODY_LOW = {"C": 3.0, "R": 15.0}       # W/(m K): a low-capacitance MLCC (few electrodes), a thin resistor substrate
 ENTRY_OFFSET_MM = 0.3    # a widened track keeps the land's width this far out of the land (pad_entry: no wicking)
 WIDEN_MAX_MM = 3.0       # widest track the light-side remedy draws
@@ -384,15 +384,17 @@ def _area(path, ln):
 
 def plan_remedy(heavy, light, part, env=None, heavy_path=None, light_path=None, amps=0.0, w_min=0.127,
                 len_max=3.0, step=0.25, wstep=0.1, margin=MARGIN, rise=RISE_K, legal=None, board_known=True,
-                low_k=True):
+                low_k=True, patches=None, legal_patch=None):
     """The least-copper remedy that brings a part's lands within margin x allowed in every variant.
 
     heavy, light: attachment records (with 'paths'); heavy_path: the heavy land's track to neck, light_path: the light
     land's track to widen ([(w, len)] outward from the land; None: that remedy is not open). Necks: widths from the
     track's down to max(w_min, NECK_FLOOR) by `wstep`, lengths by `step` to len_max, each passing neck_ok at `amps`.
     Widenings: widths above the track's up to WIDEN_MAX_MM, the first ENTRY_OFFSET_MM no wider than the land,
-    lengths from 0.5 mm; `legal(w, ln)` (the caller's clearance check) must accept them. Cost: copper removed plus
-    added (mm^2). Returns dict(kind 'neck'|'widen'|'combo', neck (w, len) or None, widen (w, len) or None, dt (worst
+    lengths from 0.5 mm; `legal(w, ln)` (the caller's clearance check) must accept them. Patches: same-net copper
+    beside the light land, `patches` [(key, path, mm^2)] (path: the patch as a fin chain from the land's edge, added
+    to the light land's paths; patch_path), `legal_patch(key)` the caller's clearance check. Cost: copper removed plus
+    added (mm^2); a neck may combine with a widening or a patch. Returns dict(kind 'neck'|'widen'|'combo', neck (w, len) or None, widen (w, len) or None, dt (worst
     variant, K), allow, target, cost_mm2, rise), dict(ok=True) when already within the target, or dict(hazard=why)."""
     env = env or Env()
     var = variants(env, part, board_known, low_k)
@@ -401,8 +403,8 @@ def plan_remedy(heavy, light, part, env=None, heavy_path=None, light_path=None, 
     d0 = robust_dt(heavy, light, var)
     if d0 <= target:
         return dict(ok=True, dt=d0, allow=allow, target=target)
-    if not heavy_path and not light_path:
-        return dict(hazard="neither land has a track this pass may neck or widen")
+    if not heavy_path and not light_path and not patches:
+        return dict(hazard="neither land has a track this pass may neck or widen, and no patch is offered")
     necks = [(None, 0.0, heavy)]
     if heavy_path:
         lim = min(len_max, sum(pl for _w, pl in heavy_path))
@@ -429,6 +431,8 @@ def plan_remedy(heavy, light, part, env=None, heavy_path=None, light_path=None, 
                 widens.append(((w, ln), _area(p, ln) - _area(light_path, ln), dict(light, paths=[p] + rest)))
                 ln = round(ln + step, 4)
             w = round(w + wstep, 4)
+    for key, path, area in patches or ():
+        widens.append((("patch", key), area, dict(light, paths=list(light.get("paths") or []) + [path])))
     cands = sorted(((na + wa, k, nk, wd) for k, (nk, na, _h) in enumerate(necks)
                     for wd in range(len(widens)) for wa in (widens[wd][1],) if k or wd), key=lambda c: c[0])
     legal_of = {}
@@ -439,16 +443,31 @@ def plan_remedy(heavy, light, part, env=None, heavy_path=None, light_path=None, 
         best = d if best is None else min(best, d)
         if d > target:
             continue
-        if wd is not None and legal is not None:
+        is_patch = wd is not None and wd[0] == "patch"
+        chk = (legal_patch if is_patch else legal) if wd is not None else None
+        if chk is not None:
             if wd not in legal_of:
-                legal_of[wd] = bool(legal(*wd))
+                legal_of[wd] = bool(chk(wd[1]) if is_patch else chk(*wd))
             if not legal_of[wd]:
                 continue
-        kind = "combo" if nk and wd else "neck" if nk else "widen"
-        return dict(kind=kind, neck=nk, widen=wd, dt=d, allow=allow, target=target, cost_mm2=round(cost, 4),
+        kind = "combo" if nk and wd else "neck" if nk else "patch" if is_patch else "widen"
+        return dict(kind=kind, neck=nk, widen=None if is_patch else wd, patch=wd[1] if is_patch else None, dt=d,
+                    allow=allow, target=target, cost_mm2=round(cost, 4),
                     rise=round(neck_rise(nk[0], nk[1], amps, env.cu * 1e3, rise), 2) if nk else 0.0)
-    why = (f"no neck{' at ' + format(amps, 'g') + ' A' if amps else ''}, widening (clear of other copper) or both "
+    why = (f"no neck{' at ' + format(amps, 'g') + ' A' if amps else ''}, widening or patch (clear of other copper) "
+           f"or neck with either "
            f"within {len_max:g} mm brings |dT| to {margin:g} x {allow:.2f} K in every model variant")
     if best is not None:
         why += f" (best {best:.2f} K, from {d0:.2f})"
     return dict(hazard=why)
+
+
+PATCH_W = (0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0)      # mm: patch widths tried
+PATCH_L = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0)            # mm: patch lengths tried
+
+
+def patch_path(entry_w, w, ln, off=ENTRY_OFFSET_MM):
+    """A same-net patch beside a land as a fin chain from the land's edge: an entry no wider than the land
+    (min(w, entry_w)) out to off + w/2 (where the patch's round end begins, so nothing wider than the land touches
+    it), then the patch (w wide, ln long), ending there (a dead end: terminal 0)."""
+    return [(min(w, entry_w), off + w / 2), (w, ln), (0.0, 0.0)]

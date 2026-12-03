@@ -542,9 +542,9 @@ def balance_post(inp, board, wd):
     pr = json.loads(zr.read_text())
     keep_keys = ("before", "after", "planned", "kept", "removed_mm2", "added_mm2", "drc_in", "drc_out")
     rep = {k: pr.get(k) for k in keep_keys}
-    rep["remedies"] = [{k: x.get(k) for k in ("ref", "size", "action", "dt", "dt_after", "neck", "widen", "cost_mm2",
-                                              "amps", "ramp", "ramp_from")}
-                       for x in pr["rows"] if x.get("action") in ("neck", "widen", "combo")]
+    rep["remedies"] = [{k: x.get(k) for k in ("ref", "size", "action", "dt", "dt_after", "neck", "widen", "patch",
+                                              "cost_mm2", "amps", "ramp", "ramp_from")}
+                       for x in pr["rows"] if x.get("action") in ("neck", "widen", "patch", "combo")]
     rep["hazards"] = [x["message"] for x in pr.get("hazards") or []]
     if not pr.get("kept"):
         return board, rep

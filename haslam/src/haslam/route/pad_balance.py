@@ -14,9 +14,12 @@ against what the part's size tolerates. For each part it fails, tombstone.plan_r
 - widen: the light land's track widened over its first L mm, no wider than the land for the first
   tombstone.ENTRY_OFFSET_MM (pad_entry's land rule: no land enlarged by its track), copper only added, each new piece
   checked exactly for clearance (critical_space.Space.track_violations);
-- combo: both.
-The remedy is sized to margin x allowed (tombstone.MARGIN, 0.6) in every model variant (body conductivity at its low
-end; a 1.5x thicker board when the stackup is not in the file), so it holds under the model's uncertainty. No remedy:
+- patch: same-net copper beside the light land (out of its toe or a side where no track leaves), joined through an
+  entry no wider than the land, clearance-checked; for a light land with a short run or no track at all;
+- combo: a neck with a widening or a patch.
+The remedy is sized to margin x allowed (tombstone.MARGIN, 0.75) in every model variant (body conductivity at its low
+end; opt-in `thick_variant`: a 1.5x thicker board), so it holds under the model's uncertainty. The board's thickness
+is its stackup's, else the board setup's, else KiCad's default 1.6 mm. No remedy:
 hazard `land_unbalanced`.
 
 What it changes: track widths near lands, segments split where a width changes (ends kept exactly). With `gate` (the
@@ -58,7 +61,7 @@ TOL = 1e-3
 # ramp None: the board's declared ramp (declared_process), else tombstone.RAMP_K_S (3 K/s); margin: the remedy's
 # target as a share of the allowed dT, held in every model variant (tombstone.MARGIN, variants)
 DEFAULTS = dict(ramp=None, len_max=3.0, margin=TS.MARGIN, step=0.25, rise=TS.RISE_K, sizes=SIZES,
-                thick_variant=True, low_k_variant=True)
+                thick_variant=False, low_k_variant=True, patch=True)
 
 
 def _short_long(g):
@@ -227,16 +230,26 @@ def _wide_nets(board):
     return {n for n in nets if (class_width(board, n) or w0) > 1.2 * w0 - 1e-9}
 
 
-def _board_env(board, ramp, pasty=None):
-    """(Env from the board's stackup, whether the stackup came from the file)."""
+def _board_env(board, ramp, pasty=None, board_path=None):
+    """(Env, thickness source): the board's thickness from its stackup when the file has one, else the board setup's
+    (general (thickness ...)), else KiCad's default 1.6 mm; copper from the stackup, else 1 oz."""
+    cu, th, src = 0.035, None, "KiCad default 1.6 mm"
     try:
         st = board.stackup
-        cu = st.cu_thickness[0]
-        th = sum(st.cu_thickness) + sum(st.gaps)
-        known = st.source == "file"
-    except Exception:       # noqa: BLE001 - a board without a stackup: 1 oz on 1.6 mm
-        cu, th, known = 0.035, 1.6, False
-    return TS.Env(cu_mm=cu or 0.035, board_mm=th or 1.6, ramp=ramp, pasty=pasty or TS.PASTY_K), known
+        cu = st.cu_thickness[0] or 0.035
+        if st.source == "file":
+            th, src = sum(st.cu_thickness) + sum(st.gaps), "stackup"
+    except Exception:       # noqa: BLE001 - no stackup: the setup's thickness or the default
+        pass
+    if th is None and board_path:
+        try:
+            text = Path(board_path).read_text(errors="replace")[:20000]
+            m = re.search(r"\(general\s*\(thickness\s+([0-9.]+)\)", text)
+            if m:
+                th, src = float(m.group(1)), "board setup"
+        except OSError:
+            pass
+    return TS.Env(cu_mm=cu, board_mm=th or 1.6, ramp=ramp, pasty=pasty or TS.PASTY_K), src
 
 
 def declared_process(board_path, operating=None):
@@ -349,7 +362,7 @@ def plan(board_path, opts=None, injections=None, operating=None):
     ramp, pasty, ramp_src = declared_process(board_path, operating)
     if o.get("ramp"):
         ramp, ramp_src = float(o["ramp"]), "option"
-    env, known = _board_env(b, ramp, pasty)
+    env, th_src = _board_env(b, ramp, pasty, board_path)
     try:
         w_min = float(b.rules.min_track_width)
     except (AttributeError, TypeError, ValueError):
@@ -394,10 +407,18 @@ def plan(board_path, opts=None, injections=None, operating=None):
                     if not legal_board(p.net, layer, wid, p0, p1):
                         return False
             return True
+        pats = patch_candidates(lands[1 - hi], lands[hi], part, l_chains) if o["patch"] else {}
+
+        def legal_patch(key, pats=pats, l_land=l_land):
+            if legal_board is None:
+                return True
+            p, _g, layer = l_land
+            return all(legal_board(p.net, layer, w_, a_, b_) for a_, b_, w_ in pats[key][0])
         rem = TS.plan_remedy(heavy, light, part, env, heavy_path=h_ch[0] if h_ch else None,
                              light_path=l_ch[0] if l_ch else None, amps=amps, w_min=w_min, len_max=o["len_max"],
                              step=o["step"], margin=o["margin"], rise=o["rise"], legal=legal,
-                             board_known=known or not o["thick_variant"], low_k=o["low_k_variant"])
+                             board_known=not o["thick_variant"], low_k=o["low_k_variant"],
+                             patches=[(k, v[1], v[2]) for k, v in pats.items()], legal_patch=legal_patch)
         row.update(amps=round(amps, 3), amps_from=src)
         if "hazard" in rem:
             row["action"] = "hazard"
@@ -408,7 +429,8 @@ def plan(board_path, opts=None, injections=None, operating=None):
         if rem.get("ok"):
             row["action"] = "balanced"
             continue
-        row.update(action=rem["kind"], neck=rem["neck"], widen=rem["widen"], dt_after=round(rem["dt"], 3),
+        row.update(action=rem["kind"], neck=rem["neck"], widen=rem["widen"], patch=rem.get("patch"),
+                   dt_after=round(rem["dt"], 3),
                    target=round(rem["target"], 3), cost_mm2=rem["cost_mm2"], neck_rise=rem["rise"])
         if rem["neck"]:
             edits.append(dict(ref=fp.ref, kind="neck", land=h_land[1], segs=h_ch[1],
@@ -416,7 +438,54 @@ def plan(board_path, opts=None, injections=None, operating=None):
         if rem["widen"]:
             edits.append(dict(ref=fp.ref, kind="widen", land=l_land[1], segs=l_ch[1],
                               widths=Widths(widen=rem["widen"], entry_w=part["pad_w"])))
+        if rem.get("patch"):
+            pc = lands[1 - hi][0]
+            edits.append(dict(ref=fp.ref, kind="patch", land=l_land[1], net=pc.net, layer=l_land[2],
+                              new=pats[rem["patch"]][0], key=rem["patch"]))
     return edits, rows
+
+
+def patch_candidates(light_land, heavy_land, part, l_chains, off=TS.ENTRY_OFFSET_MM):
+    """{(direction, w, len): ([(a, b, width)] the two new segments, fin path, mm^2)} for a same-net patch beside the
+    light land: out of its toe (away from the part), 45 degrees either way of it or either side, not where one of
+    its tracks already leaves (within 45 degrees). Each: an entry from the land's centre no wider than the land (min(w, land short side)) to
+    off + w/2 beyond the land's edge, then a w-wide segment `len` long (its round end starts off beyond the edge:
+    nothing wider than the land touches it)."""
+    p, g, _layer = light_land
+    c = (p.x, p.y)
+    o = (heavy_land[0].x, heavy_land[0].y)
+    d = math.dist(c, o) or 1.0
+    u = ((c[0] - o[0]) / d, (c[1] - o[1]) / d)
+    r2 = math.sqrt(0.5)
+    dirs = {"toe": u, "side+": (-u[1], u[0]), "side-": (u[1], -u[0]),
+            "toe+": (r2 * (u[0] - u[1]), r2 * (u[1] + u[0])), "toe-": (r2 * (u[0] + u[1]), r2 * (u[1] - u[0]))}
+    used = []
+    for _path, segs in l_chains:
+        t, e = segs[0]
+        a, b = (t.start, t.end) if e == "start" else (t.end, t.start)
+        ln = math.dist(a, b) or 1.0
+        used.append(((b[0] - a[0]) / ln, (b[1] - a[1]) / ln))
+    entry_w = part["pad_w"]
+    out = {}
+    for name, v in dirs.items():
+        if any(v[0] * x + v[1] * y > math.cos(math.radians(45)) for x, y in used):
+            continue
+        far = (c[0] + v[0] * 10, c[1] + v[1] * 10)
+        hit = LineString([c, far]).intersection(g.boundary)
+        pts = [h.representative_point() for h in getattr(hit, "geoms", [hit]) if not h.is_empty]
+        edge = min((Point(c).distance(q) for q in pts), default=None)
+        if edge is None:
+            continue
+        for w in TS.PATCH_W:
+            for ln in TS.PATCH_L:
+                s0 = edge + off + w / 2
+                p0 = (round(c[0] + v[0] * s0, 6), round(c[1] + v[1] * s0, 6))
+                p1 = (round(p0[0] + v[0] * ln, 6), round(p0[1] + v[1] * ln, 6))
+                ew = min(w, entry_w)
+                segs_ = [(c, p0, ew), (p0, p1, w)]
+                area = ew * (off + w / 2) + w * ln + math.pi * w * w / 8
+                out[(name, w, ln)] = (segs_, TS.patch_path(entry_w, w, ln, off), round(area, 4))
+    return out
 
 
 def _piece_uuid(u, i):
@@ -431,8 +500,13 @@ def write(text, edits, skip=frozenset()):
     from .pad_trim import _segments
     by_uuid = {s["uuid"]: s for s in _segments(text)}
     rep = {}
+    extra = []
     for ed in edits:
         if ed["ref"] in skip:
+            continue
+        if ed["kind"] == "patch":
+            for i, (a, b, w) in enumerate(ed["new"]):
+                extra.append(W.track_sexpr(ed["net"], ed["layer"], w, a, b, uid=_patch_uuid(ed, i), locked=False))
             continue
         for t, ps in pieces(ed["segs"], ed["land"], ed["widths"]):
             s = by_uuid.get(t.uuid)
@@ -448,13 +522,22 @@ def write(text, edits, skip=frozenset()):
         out.append(r)
         pos = b
     out.append(text[pos:])
-    return "".join(out)
+    text = "".join(out)
+    return W._insert(text, extra) if extra else text
+
+
+def _patch_uuid(ed, i):
+    import uuid as _uuid
+    return str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"haslam-pad-balance-patch:{ed['ref']}:{ed['key']}:{i}"))
 
 
 def copper_delta(edits):
     """(mm^2 removed, mm^2 added) by the remedies (outside the lands; widths x lengths of the changed pieces)."""
     rem = add = 0.0
     for ed in edits:
+        if ed["kind"] == "patch":
+            add += sum(LineString([a, b]).buffer(w / 2).difference(ed["land"]).area for a, b, w in ed["new"])
+            continue
         for t, ps in pieces(ed["segs"], ed["land"], ed["widths"]):
             for p0, p1, w in ps or ():
                 seg = LineString([p0, p1]).difference(ed["land"]).length
@@ -469,7 +552,7 @@ def summary(rows):
     acts = [r.get("action") for r in rows]
     return dict(parts=len(rows), ratio_warnings=sum(1 for r in rows if r["ratio"]),
                 physics_warnings=sum(1 for r in rows if r["physics"]),
-                **{k: acts.count(k) for k in ("neck", "widen", "combo", "hazard")})
+                **{k: acts.count(k) for k in ("neck", "widen", "patch", "combo", "hazard")})
 
 
 def hazards(rows):
@@ -516,6 +599,9 @@ def run(input_path, output_path, opts=None, workdir=None, injections=None, gate=
         J.write(new, output_path, inp)
         keys = {}
         for e in edits:
+            if e["kind"] == "patch":
+                keys.update({_patch_uuid(e, i): e["ref"] for i in range(len(e["new"]))})
+                continue
             for t, ps in pieces(e["segs"], e["land"], e["widths"]):
                 if ps:
                     keys[t.uuid] = e["ref"]

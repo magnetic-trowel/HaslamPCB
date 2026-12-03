@@ -209,7 +209,7 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    recovered); DRC and completion unchanged. Table: [power_width_bench README](../../../tools/research/routing/power_width_bench/README.md#selective-necks-branch-widthselective-neck-seeds-1-3---time-120).
    Corpus check pending (postpass_job.py arms `postpass_neck_arms.json`).
 4. **Land balance** (branch `width/pad-balance`): a physics tombstone judge (reflow lag of each land, tracks as fins)
-   and a post-pass that necks the heavy land's track (within the physics width verdict), widens the light land's, or both,
+   and a post-pass that necks the heavy land's track (within the physics width verdict), widens or patches the light land,
    least copper first, at the declared reflow ramp: [tombstone-land-balance](tombstone-land-balance.md).
 
 ## Open questions (for a corpus run)

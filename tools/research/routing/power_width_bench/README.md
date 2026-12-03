@@ -568,14 +568,14 @@ kept by the DRC gate, none reverted a zone. `report.py --base rwrz+neck_all --ar
 
 `rwrz+neck_selective+balance`: the control, then post step `balance` (`haslam.route.pad_balance`: the physics
 tombstone judge at the board's declared reflow ramp, 3 K/s when undeclared; for each failing part the least-copper of
-a neck at the heavy land, a widening at the light land, or both, sized to 0.6x the allowance in every model variant;
-else a `land_unbalanced` hazard). New measures on every run: `tombstone_physics` (tombstone_check `--model physics`)
-and `balance` (pad_balance's judge: ratio and physics warnings with tracks followed outward, at the declared ramp and
-at 1 / 2 / 3 K/s, worst dT / allowed). `balance_replay.py SRC_RESULTS BOARD SEED` copies a finished control run and
-runs only the balance step on its board (the queue here could not run re-routes; the routing is deterministic per
-seed). Physics warnings at 3 K/s 24 -> 21 (3 combos, 21 hazards: clearance 7, short light-side runs 11, nothing to
-change 3), ratio 51 -> 50; DRC 0, unrouted 0, width_check and neck mm unchanged. Table, model, settings sweep and
-caveats: [tombstone-land-balance](../../../../docs/research/routing/tombstone-land-balance.md#b5-bench-rwrzneck_selective-vs-balance-power_width_bench-seeds-1-3---time-120).
+a neck at the heavy land, a widening or a same-net patch at the light land, or a neck with either, sized to 0.75x the
+allowance with the low-conductivity body variant; else a `land_unbalanced` hazard). New measures on every run:
+`tombstone_physics` (tombstone_check `--model physics`) and `balance` (pad_balance's judge: ratio and physics warnings
+with tracks followed outward, at the declared ramp and at 1 / 2 / 3 K/s, worst dT / allowed). `balance_replay.py
+SRC_RESULTS BOARD SEED` copies a finished control run and runs only the balance step on its board (the queue here could
+not run re-routes; the routing is deterministic per seed). Physics warnings at 3 K/s 24 -> 8 (16 remedies: 2 necks,
+2 patches, 12 combos; 8 hazards where every remedy hits other copper), ratio 51 -> 47, copper removed / added 21 / 23
+mm^2; DRC 0, unrouted 0, width_check unchanged. Table, model, settings sweep and caveats: [tombstone-land-balance](../../../../docs/research/routing/tombstone-land-balance.md#b5-bench-rwrzneck_selective-vs-balance-power_width_bench-seeds-1-3---time-120).
 
 ## Sources
 

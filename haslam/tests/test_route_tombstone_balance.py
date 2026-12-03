@@ -210,3 +210,45 @@ def test_pad_balance_widens_when_the_net_passes_through(tmp_path):
     row = next(r for r in rows if r["ref"] == "C7")
     assert row["physics"] and row["action"] == "widen" and row["neck"] is None
     assert {e["kind"] for e in edits if e["ref"] == "C7"} == {"widen"}
+
+
+def test_remedy_patch_when_the_light_land_has_no_track():
+    env = TS.Env(ramp=3.0)
+    h = tr(1.5, [[(1.5, 5.0)]])          # heavy_path None: not to be necked (a pour, a pass-through)
+    patches = [(("toe", w, ln), TS.patch_path(0.9, w, ln), w * ln) for w in TS.PATCH_W for ln in TS.PATCH_L]
+    r = TS.plan_remedy(h, tr(0.0), P0603, env, patches=patches)
+    assert r["kind"] == "patch" and r["patch"][0] == "toe" and r["dt"] <= TS.MARGIN * r["allow"] + 1e-9
+    # the patch's entry is no wider than the land; nothing balances when every placement is blocked
+    assert TS.patch_path(0.9, 2.0, 1.0)[0][0] == 0.9
+    assert "hazard" in TS.plan_remedy(h, tr(0.0), P0603, env, patches=patches, legal_patch=lambda k: False)
+
+
+@pytest.mark.skipif(not (BENCH / "buck_tssop.kicad_pcb").exists(), reason="bench board missing")
+def test_pad_balance_patches_a_land_without_a_track(tmp_path):
+    from haslam.board.kicad_file import load
+    from haslam.route import pad_balance as PB
+    src, pads = _board_with(tmp_path, [[(1.5, 4)], [(1.5, 4)]], [])
+    edits, rows = PB.plan(src, dict(legal=False))
+    row = next(r for r in rows if r["ref"] == "C7")
+    assert row["physics"] and row["action"] == "patch" and row["patch"]
+    dst = tmp_path / "o.kicad_pcb"
+    dst.write_text(PB.write(src.read_text(), edits))
+    shutil.copy(tmp_path / "b.kicad_pro", tmp_path / "o.kicad_pro")
+    new = [t for t in load(dst).tracks if t.net == pads[0].net]
+    assert len(new) == 2
+    entry = next(t for t in new if math.dist(t.start, (pads[0].x, pads[0].y)) < 1e-6)
+    assert entry.width <= min(pads[0].size) + 1e-9
+    _e2, rows2 = PB.plan(dst, dict(legal=False))
+    r2 = next(r for r in rows2 if r["ref"] == "C7")
+    assert r2["physics"] is None and abs(r2["dt"]) <= TS.MARGIN * r2["allow"] + 1e-6
+
+
+def test_board_thickness_source(tmp_path):
+    from haslam.route import pad_balance as PB
+    pcb = tmp_path / "b.kicad_pcb"
+    pcb.write_text("(kicad_pcb (version 20240108)\n\t(general\n\t\t(thickness 0.8)\n\t)\n)\n")
+    env, src = PB._board_env(None, 3.0, None, pcb)
+    assert src == "board setup" and env.board == pytest.approx(0.8e-3)
+    pcb.write_text("(kicad_pcb)\n")
+    env, src = PB._board_env(None, 3.0, None, pcb)
+    assert env.board == pytest.approx(1.6e-3) and "default" in src
