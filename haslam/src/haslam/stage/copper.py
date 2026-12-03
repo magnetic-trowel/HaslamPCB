@@ -794,7 +794,12 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         near1 = (_dilate(comp, (via_r + 0.3) / h) & room) | (comp & ~_dilate(~comp, (via_r - jumper["clearance"]) / h))
         cy, cx = np.mean(np.nonzero(comp)[0]), np.mean(np.nonzero(comp)[1])
         s1 = sorted(sites(near1, 400), key=lambda q: (q[0] - cy) ** 2 + (q[1] - cx) ** 2)[:12]
+        if not s1:
+            # none beside it: anywhere the piece reaches on this layer (_link joins it), nearest by path first
+            s1 = _reach_sites(comp, fill_ok, room, sites)[:12]
         s2 = sites(_dilate(tree, (via_r + 0.3) / h) & room, 4000)
+        if not s2:
+            s2 = _reach_sites(tree, fill_ok, room, sites, limit=4000)
         if not s1 or not s2:
             return None
         tgt = np.zeros((ny, nx), bool)
@@ -903,6 +908,16 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             return None
         return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
 
+    def _reach_sites(piece, fill_ok, room, accept, limit=400):
+        """Via sites in `room` that `piece` reaches through fill_ok on this layer, nearest by path first, passing
+        `accept(mask, limit)` (a site filter returning pixels)."""
+        d = _geodesic(fill_ok | piece, piece)
+        cand = room & np.isfinite(d) & ~piece
+        if not cand.any():
+            return []
+        got = accept(cand, limit)
+        return sorted(got, key=lambda q: d[q])
+
     def _plane_via(n, piece, fill_ok, notes, where=None):
         """A via of net n to its plane beside `piece`: the nearest pixel where a via disk fits in free space, clear of
         the vias and jumper tracks laid so far, joined to the piece (_link), inside the plane polygon mask `where`:
@@ -916,9 +931,17 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         jtracks = unary_union(jt) if jt else None
         ys, xs = np.nonzero(near)
         if not len(xs):
-            return None
-        cy, cx = np.mean(np.nonzero(piece)[0]), np.mean(np.nonzero(piece)[1])
-        for qq in np.argsort((ys - cy) ** 2 + (xs - cx) ** 2):
+            # none beside it: anywhere the piece reaches on this layer (_link joins it), nearest by path first
+            d = _geodesic(fill_ok | piece, piece)
+            far = room & np.isfinite(d) & ~piece
+            ys, xs = np.nonzero(far)
+            if not len(xs):
+                return None
+            order = np.argsort(d[ys, xs])
+        else:
+            cy, cx = np.mean(np.nonzero(piece)[0]), np.mean(np.nonzero(piece)[1])
+            order = np.argsort((ys - cy) ** 2 + (xs - cx) ** 2)
+        for qq in order:
             vx, vy = x0 + (xs[qq] + 0.5) * h, y0 + (ys[qq] + 0.5) * h
             if (via_check is None or via_check.get(n) is None or via_check[n].ok(vx, vy)) and \
                     all(math.dist((vx, vy), (fx, fy)) >= max(2 * via_r, via_pitch)
@@ -930,13 +953,18 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 return None
         return None
 
-    def route_all(order, allow_jumper=False, nego=None):
+    def route_all(order, allow_jumper=False, nego=None, reserve=None):
         """Route the nets in `order` (one tree each). nego (negotiated routing: dict(hist, pfac, prev)): other nets'
         routes are passable at a price instead of walls: a pixel costs 1 + hist + pfac x (other routes that need it,
-        this pass's or the previous pass's `prev`); pads, kept copper and foreign copper stay walls."""
+        this pass's or the previous pass's `prev`); pads, kept copper and foreign copper stay walls. reserve: {net:
+        mask} corridors kept for one net: every other net's copper stays out of them."""
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
         forced = notes["_forced"] = {}
         for n in order:
+            nok_r = dict(nok)
+            for m, rm in (reserve or {}).items():
+                if m != n:
+                    nok_r[n] = nok_r[n] & ~rm
             others = foe.copy()
             for m in seeds:
                 if m != n:
@@ -955,7 +983,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     if t is not None:
                         occ += _dilate(t & ~seeds[m], c_px + w0 / 2 / h)
                 cost = 1.0 + nego["hist"] + nego["pfac"] * occ
-            fill_ok = inR & ~_dilate(others, c_px) & nok[n]
+            fill_ok = inR & ~_dilate(others, c_px) & nok_r[n]
             comps = _components(seeds[n])
             tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
             left = comps[1:]
@@ -988,7 +1016,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     # the net's width; where it does not fit, the widest that does, down to the board's minimum track
                     def probe(w):
                         if w not in centre:                         # `others` is fixed while this net routes
-                            centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
+                            centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok_r[n], w / 2 / h)
                         got = None
                         if cost is None:
                             for k, path in enumerate(_route_many(centre[w], tree, left)):
@@ -1026,7 +1054,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     t = trees.get(m, (nego["prev"] or {}).get(m)) if m != n else None
                     if t is not None:
                         others |= t
-                fill_ok = inR & ~_dilate(others, c_px) & nok[n]
+                fill_ok = inR & ~_dilate(others, c_px) & nok_r[n]
                 centre.clear()
             held = []
             while left:
@@ -1078,6 +1106,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 notes.setdefault("unreached_at", []).append((n, round(x0 + (xs.mean() + 0.5) * h, 3),
                                                              round(y0 + (ys.mean() + 0.5) * h, 3)))
                 held.append(comp)    # open: part of the net's copper, not of its joined tree
+                notes.setdefault("_held", []).append((n, comp))
             for comp in held:
                 tree |= comp
             trees[n] = tree
@@ -1123,7 +1152,30 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         ng = _negotiate(route_all, order, trees, best[0])
         if ng is not None:
             trees, notes = ng
-    if sum(notes["unreached"].values()) and (jumper is not None or ko):
+    if sum(notes["unreached"].values()):
+        # a piece still open: reserve for its net the corridor it would take were the other nets' routes not there
+        # (pads and foreign copper stay walls), so a net that crossed it routes around or jumps the other layer;
+        # kept when fewer pieces stay open
+        reserve = {}
+        for n, comp in notes.get("_held") or []:
+            w = min_w
+            hard = foe.copy()
+            for m in seeds:
+                if m != n:
+                    hard |= seeds[m]
+            mine = trees[n] & ~comp
+            for m2, c2 in notes.get("_held") or []:
+                if m2 == n:
+                    mine &= ~c2
+            centre_n = inR & ~_dilate(hard, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
+            path = _route(centre_n, mine, comp) if mine.any() else None
+            if path is not None:
+                reserve[n] = reserve.get(n, np.zeros((ny, nx), bool)) | _dilate(path, c_px + w / 2 / h)
+        if reserve:
+            t3, n3 = route_all(order, allow_jumper=jumper is not None, reserve=reserve)
+            if sum(n3["unreached"].values()) < sum(notes["unreached"].values()) and not _overlaps(t3).any():
+                trees, notes = t3, dict(n3, reserved=sorted(reserve))
+    if sum(notes["unreached"].values()) and (jumper is not None or ko) and not notes.get("reserved"):
         # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
         if notes.get("_nego") is not None:
             t2, n2 = route_all(order, allow_jumper=True, nego=notes["_nego"])
