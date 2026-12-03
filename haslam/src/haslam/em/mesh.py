@@ -109,6 +109,9 @@ class Mesh:
         self.bridges = []       # thin tracks' skipped cells: (layer, net, cell a, cell b, length mm, width mm)
         self.ends = []          # thin tracks' ends: (layer, net, point, chain cell | None, other point | None,
         #                         length mm from the point to the cell (or to the other point), width mm)
+        self.end_chains = []    # per end (same order): (the track's chain cells from that end inward with their
+        #                         distance along the track from the end cell (mm), the track's other end point,
+        #                         its length mm); None for a track with no cell of its own
         self.cov = np.zeros(self.lab.shape)    # copper coverage of each cell (0..1), for edge cells
 
     @classmethod
@@ -249,6 +252,7 @@ class Mesh:
         lab = self.lab[layer]
         p = self.pitch
         carry, gap = None, 0.0               # the last cell of the net's chain, and the skipped length since
+        chain = []                           # the chain's cells in order, with the track length at each (mm)
         lead, total = None, 0.0              # the chain's first cell and the skipped length before it; the length
         for (xa, ya), (xb, yb) in zip(pts[:-1], pts[1:]):
             seg = float(np.hypot(xb - xa, yb - ya))
@@ -274,6 +278,8 @@ class Mesh:
                         if carry is None:
                             lead = ((j, i), total)
                         carry, gap = (j, i), 0.0
+                        if not chain or chain[-1][0] != (j, i):
+                            chain.append(((j, i), total))
                 total += seg
                 if carry is not None and not (cells and carry == cells[-1]):
                     gap += seg
@@ -295,6 +301,8 @@ class Mesh:
                 if carry is not None and carry != c and gap > p * scale * 1.5:
                     self.bridges.append((layer, net, carry, c, gap, width))
                 carry, gap = c, 0.0
+                if not chain or chain[-1][0] != c:
+                    chain.append((c, total))
             for q in range(len(cells) - 1):
                 if not (mine[q] and mine[q + 1]):
                     continue
@@ -314,9 +322,12 @@ class Mesh:
         # cell of its own joins its two end points
         if carry is None:
             self.ends.append((layer, net, tuple(pts[0]), None, tuple(pts[-1]), total, width))
+            self.end_chains.append(None)
         else:
             self.ends.append((layer, net, tuple(pts[0]), lead[0], None, lead[1], width))
             self.ends.append((layer, net, tuple(pts[-1]), carry, None, gap, width))
+            self.end_chains.append(([(c, t - chain[0][1]) for c, t in chain], tuple(pts[-1]), total))
+            self.end_chains.append(([(c, chain[-1][1] - t) for c, t in reversed(chain)], tuple(pts[0]), total))
 
     RHO_CU_OHM_MM = MAT.RHO_CU_OHM_MM
     THIN_L_H_PER_MM = 1.0e-9          # a thin track's partial self inductance, about 1 nH/mm
@@ -349,6 +360,21 @@ class Mesh:
             n += 1
         return n
 
+    def _own_at(self, lab, k, P):
+        """(distance mm, cell) of the cell of net k nearest to point P among the cell under P and its 8 neighbours, or
+        None."""
+        j, i = self.cell(*P)
+        best = None
+        for dj in (-1, 0, 1):
+            for di in (-1, 0, 1):
+                jj, ii = j + dj, i + di
+                if 0 <= jj < self.ny and 0 <= ii < self.nx and lab[jj, ii] == k:
+                    cx, cy = self.x0 + (ii + 0.5) * self.pitch, self.y0 + (jj + 0.5) * self.pitch
+                    d = 0.0 if (dj, di) == (0, 0) else float(np.hypot(cx - P[0], cy - P[1]))
+                    if best is None or d < best[0]:
+                        best = (d, (jj, ii))
+        return best
+
     def _end_bridges(self):
         """[(layer, net, cell a, cell b, length mm, width mm)]: thin tracks whose chains stop short of their end
         points (paint_line) joined at those points, to each other and to the net's copper under the point: per
@@ -356,8 +382,11 @@ class Mesh:
         one that reached the point (or came nearest), over the length skipped on both sides."""
         import heapq
         groups = {}
-        for e in self.ends:
+        walk = {}               # (layer, chain-end cell) -> the chains ending there, from that end inward
+        for e, ch in zip(self.ends, self.end_chains):
             groups.setdefault((e[0], e[1]), []).append(e)
+            if e[3] is not None and ch:
+                walk.setdefault((e[0], e[3]), []).append(ch)
         out = []
         p = self.pitch
         for (l, net), es in groups.items():
@@ -379,18 +408,26 @@ class Mesh:
                     width[Q] = max(width.get(Q, 0.0), w)
             # the net's copper under each point (a pad, a pour, another chain): the nearest own cell within one cell
             for P in set(att) | set(adj):
-                j, i = self.cell(*P)
-                best = None
-                for dj in (-1, 0, 1):
-                    for di in (-1, 0, 1):
-                        jj, ii = j + dj, i + di
-                        if 0 <= jj < self.ny and 0 <= ii < self.nx and lab[jj, ii] == k:
-                            cx, cy = self.x0 + (ii + 0.5) * p, self.y0 + (jj + 0.5) * p
-                            d = 0.0 if (dj, di) == (0, 0) else float(np.hypot(cx - P[0], cy - P[1]))
-                            if best is None or d < best[0]:
-                                best = (d, (jj, ii))
+                best = self._own_at(lab, k, P)
                 if best is not None:
                     att.setdefault(P, []).append(best)
+
+            def inward(c, l=l, k=k, lab=lab):
+                """(c, 0) if c is still the net's; else the first own cell along a chain ending at c and the track
+                length to it (the nearest over the chains that end there). A chain other copper took entirely ends
+                where its track does: the net's copper at the track's other end point (the rule for any point, within
+                one cell of it), the whole track length away. (None, 0.0) if neither has copper of the net."""
+                if lab[c] == k:
+                    return c, 0.0
+                best = None
+                for cells, other, total in walk.get((l, c), ()):
+                    q = next(((cc, t) for cc, t in cells if lab[cc] == k), None)
+                    if q is None:
+                        o = self._own_at(lab, k, other)
+                        q = (o[1], total + o[0]) if o is not None else None
+                    if q is not None and (best is None or q[1] < best[1]):
+                        best = q
+                return best if best is not None else (None, 0.0)
             seen = set()
             for P0 in list(att) + list(adj):
                 if P0 in seen:
@@ -416,8 +453,20 @@ class Mesh:
                     if cell in done or abs(cell[0] - hub[0]) + abs(cell[1] - hub[1]) <= 1:
                         continue
                     done.add(cell)
-                    length = max(d + d_hub, p)
-                    out.append((l, net, hub, cell, length, width.get(P, 0.1)))
+                    # a chain's end cell that other copper took since it was painted (a pad's centre cell, painted
+                    # after the thin tracks) is no longer this net's: a terminal there had no copper of the net under
+                    # it and the whole mesh failed ("terminal bridge:eN:a: no copper under it"; obd-solar's 1 mm quote
+                    # mesh). The bridge then ends where the track's own chain is still the net's, walking inward along
+                    # the chain it was painted as, longer by the track length walked: the bridge stands for that track
+                    # (its width, its length), so no radius is chosen. A chain with no own cell left is left out, as
+                    # bridge_gaps' first loop leaves out its overwritten cells. The choice of bridges is the one made
+                    # before, so a mesh that built is unchanged
+                    a_, da = inward(hub)
+                    b_, db = inward(cell)
+                    if a_ is None or b_ is None or a_ == b_:
+                        continue
+                    length = max(d + d_hub + da + db, p)
+                    out.append((l, net, a_, b_, length, width.get(P, 0.1)))
         return out
 
     def rect(self, layer, net, x0, y0, x1, y1):
