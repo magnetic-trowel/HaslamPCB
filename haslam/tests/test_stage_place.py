@@ -350,3 +350,27 @@ def test_other_parts_holes_stay_out_of_member_courtyards(tmp_path):
     hole = next(q for q in j1.pads if q.drill)
     bl = sc.blockers(fp, hole.x, hole.y, 0.0, [])
     assert ("hole-in-courtyard", "J1", hole.number) in bl
+
+
+def test_members_stay_on_the_stage_side_of_margin_lines(tmp_path):
+    """A Margin line across the board is an edge for copper: a member pad beyond it would be cut off from its nets'
+    other stage pads, so pads stay in the piece of the board that holds the stage's fixed pads."""
+    p = write_board(tmp_path / "b")
+    text = p.read_text()
+    i = text.rstrip().rfind(")")
+    line = ('(gr_line (start 112 99) (end 112 131) (stroke (width 0.1) (type solid)) (layer "Margin") '
+            '(uuid "00000000-0000-0000-0000-00000000beee"))\n')
+    p.write_text(text[:i] + line + text[i:])
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    info = stage_info(b, cell)
+    members = P._order(cell, P.movable(b, cell, info))
+    sc = P.Scene(b, cell, info, members, fills={})
+    assert sc.stage_area().bounds[0] >= 112.0            # the controller (x 121) is right of the line
+    fp = _by_ref(members, "C1")
+    assert any(x[0] == "pad-edge" for x in sc.blockers(fp, 108.0, 104.0, 0.0, []))
+    u1 = next(f for f in b.footprints if f.ref == "U1")
+    targets = {"1": (108.0, 103.5), "2": (108.0, 104.5)}     # asked for the far side: placed on the stage's side
+    x, y, r = sc.place(fp, targets, [])
+    assert all(P._pad_geom(fp, q, x, y, r, sc.layer).bounds[0] > 112.05 for q in fp.pads)
+    assert u1.x > 112

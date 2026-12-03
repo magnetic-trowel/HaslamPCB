@@ -445,11 +445,31 @@ class Scene:
             self._req[k] = v + 2 * ARC_ERR
         return self._req[k]
 
+    def stage_area(self):
+        """The part of the board the stage's copper can reach: the outline cut by the Margin-layer shapes (KiCad's
+        DRC treats them as board edges, so no copper crosses them), the piece holding the stage's fixed pads (the
+        anchor's first). A member beyond a Margin line would be cut off from its nets' other stage pads."""
+        if not hasattr(self, "_stage_area"):
+            from shapely.geometry import Point
+            area = self.outline
+            me = _margin_shapes(self.board)
+            if area is not None and me is not None:
+                cut = area.difference(me)
+                parts = list(getattr(cut, "geoms", [cut]))
+                fixed = [fp for fp in self.info["fps"] if fp.uuid not in self.members]
+                pts = [Point(transform.pad_xy(fp, p)) for fp in fixed for p in fp.pads if p.net in self.info["nets"]]
+                if parts and pts:
+                    area = max(parts, key=lambda g: (sum(g.contains(q) for q in pts), g.area))
+            self._stage_area = area
+        return self._stage_area
+
     def pad_region(self, sig):
-        """Where a pad of `sig` may lie: the outline less KiCad's copper-to-edge clearance for it."""
+        """Where a pad of `sig` may lie: the stage's piece of the board (stage_area) less KiCad's copper-to-edge
+        clearance for it."""
         if sig not in self._regions:
             e = self.rules.edge(self._sigs[sig][0]) + ARC_ERR
-            self._regions[sig] = self.outline.buffer(-e) if self.outline is not None else None
+            a = self.stage_area()
+            self._regions[sig] = a.buffer(-e) if a is not None else None
         return self._regions[sig]
 
     def _max_need(self, sig):
