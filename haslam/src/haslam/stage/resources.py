@@ -180,12 +180,17 @@ def demand_of(board, cell):
     return Demand(board, exclude=info["nets"], members=[fp.uuid for fp in info["fps"]])
 
 
+SOFT_ZONE_SUFFIX = ":spread"
+
+
 def stage_items_trial(board, input_board, cell):
     """The stage copper a synthesis put on `board`: its zones (named STAGE_ZONE_PREFIX + cell id) and the tracks and
     vias not on `input_board` (uuids survive pcbnew writes; synthesis adds only stage copper)."""
     old = {t.uuid for t in input_board.tracks} | {v.uuid for v in input_board.vias}
     tag = f"{STAGE_ZONE_PREFIX}{cell.get('id')}:"
-    zones = [z for z in board.zones if (z.name or "").startswith(tag)]
+    # a soft zone (SOFT_ZONE_SUFFIX: the heat-spreading pour, written at the layer's lowest priority) yields to every
+    # other net's copper and part: it takes nothing from the rest of the board, so it is not stage resource
+    zones = [z for z in board.zones if (z.name or "").startswith(tag) and not (z.name or "").endswith(SOFT_ZONE_SUFFIX)]
     tracks = [t for t in board.tracks if t.uuid not in old]
     vias = [v for v in board.vias if v.uuid not in old]
     return zones, tracks, vias

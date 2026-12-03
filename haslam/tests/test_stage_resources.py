@@ -116,3 +116,13 @@ def test_port_frontier_and_feed_congestion():
     ch = P.negotiate({"vin": [(s, s, 0, w) for s, _x, _y, w in curve]}, {}, history={},
                      congestion={"vin": lambda x, y: cong.get(x, 0.0)})
     assert ch["vin"][0] == 0.0 and ch["vin"][5] == 5.0
+
+
+def test_soft_spread_zone_is_not_stage_resource():
+    from types import SimpleNamespace as NS
+    from haslam.stage import resources as R
+    z = lambda name: NS(name=name, uuid=name, net="GND", outline=None, layers=["F.Cu"])
+    b = NS(zones=[z(f"{R.STAGE_ZONE_PREFIX}cell:buck:U1:GND"), z(f"{R.STAGE_ZONE_PREFIX}cell:buck:U1:spread")],
+           tracks=[], vias=[])
+    zones, _t, _v = R.stage_items_trial(b, NS(tracks=[], vias=[]), {"id": "cell:buck:U1"})
+    assert [x.name for x in zones] == [f"{R.STAGE_ZONE_PREFIX}cell:buck:U1:GND"]
