@@ -953,6 +953,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 return None
         return None
 
+    use_groups = [False]          # joined_copper groups count as joined: only when routing on the layer leaves pieces open
+
     def route_all(order, allow_jumper=False, nego=None, reserve=None):
         """Route the nets in `order` (one tree each). nego (negotiated routing: dict(hist, pfac, prev)): other nets'
         routes are passable at a price instead of walls: a pixel costs 1 + hist + pfac x (other routes that need it,
@@ -990,7 +992,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             # pieces joined off this layer are one piece: those touching one group of the net's copper that stays
             # (joined_copper: through vias, other layers' tracks and fills); the largest is the tree, the rest still
             # need a route or a via
-            groups = list(zgroups.get(n) or [])
+            groups = list(zgroups.get(n) or []) if use_groups[0] else []
             if groups and len(comps) > 1:
                 merged = []
                 for c in comps:
@@ -1145,6 +1147,16 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 queue.append([info["sw"], n] + [m for m in rest if m != info["sw"]])
             queue.append([n] + rest)
     _k, trees, notes, order = best
+    if best[0][0] and zgroups:
+        # pieces left open: those joined off this layer by copper that stays (joined_copper) need no route here, which
+        # frees the layer for the others (a stage-layer connection is preferred while every piece can have one)
+        use_groups[0] = True
+        t1, n1 = route_all(order)
+        k1 = (sum(n1["unreached"].values()), sum((n1.get("through_keepout") or {}).values()))
+        if k1 < best[0]:
+            trees, notes, best = t1, n1, (k1, t1, n1, order)
+        else:
+            use_groups[0] = False
     if best[0][0]:
         # pieces walled off by other nets' routes: negotiate (PathFinder): every net takes its cheapest route, a
         # route through another net's costs more each round they overlap, until none overlaps; a net with another
