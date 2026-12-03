@@ -332,10 +332,10 @@ def joined_copper(board, info, R, fills, removed=(), removed_zones=(), grid=0.05
                 if l == L:
                     if any(z.contains(g.representative_point()) for z in rz):
                         continue                     # a zone the cut removes
-                    g = g.difference(R)
-                    if g.is_empty:
-                        continue
-                    items.append((g, {l}, "fill"))
+                    # (outside R only; the parts it falls into there are separate copper)
+                    for part in getattr(g.difference(R), "geoms", [g.difference(R)]):
+                        if not part.is_empty and part.area > 0:
+                            items.append((part, {l}, "fill"))
                 else:
                     items.append((g, {l}))
         for l, gs in ((board.copper or {}).get(n) or {}).items():
@@ -1152,10 +1152,18 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         ng = _negotiate(route_all, order, trees, best[0])
         if ng is not None:
             trees, notes = ng
+    if sum(notes["unreached"].values()) and (jumper is not None or ko):
+        # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
+        if notes.get("_nego") is not None:
+            t2, n2 = route_all(order, allow_jumper=True, nego=notes["_nego"])
+            if not _overlaps(t2).any():
+                trees, notes = t2, dict(n2, _nego=notes["_nego"])
+        else:
+            trees, notes = route_all(order, allow_jumper=True)
     if sum(notes["unreached"].values()):
         # a piece still open: reserve for its net the corridor it would take were the other nets' routes not there
         # (pads and foreign copper stay walls), so a net that crossed it routes around or jumps the other layer;
-        # kept when fewer pieces stay open
+        # kept when fewer pieces stay open than with the jumpers above
         reserve = {}
         for n, comp in notes.get("_held") or []:
             w = min_w
@@ -1175,14 +1183,6 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             t3, n3 = route_all(order, allow_jumper=jumper is not None, reserve=reserve)
             if sum(n3["unreached"].values()) < sum(notes["unreached"].values()) and not _overlaps(t3).any():
                 trees, notes = t3, dict(n3, reserved=sorted(reserve))
-    if sum(notes["unreached"].values()) and (jumper is not None or ko) and not notes.get("reserved"):
-        # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
-        if notes.get("_nego") is not None:
-            t2, n2 = route_all(order, allow_jumper=True, nego=notes["_nego"])
-            if not _overlaps(t2).any():
-                trees, notes = t2, dict(n2, _nego=notes["_nego"])
-        else:
-            trees, notes = route_all(order, allow_jumper=True)
     notes["orders_tried"] = log
     notes["_raster"] = dict(trees=trees, seeds=seeds, foe=foe, inR=inR, x0=x0, y0=y0, h=h, c_px=c_px, min_w=min_w,
                             nok=nok)   # (diagnostics)
@@ -1456,8 +1456,9 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     nets' pads and kept copper (the stage pours come afterwards and avoid these tracks). Nets in `skip` are left as
     they are; a net whose pieces cannot all be joined is left as it is too (the legality check reports it).
     `stale` track uuids count as crowding (KiCad named them). dangling=False (another copper layer, info["nets"]
-    empty, fills {}): only the stale tracks are removed and the gap they leave is routed (a moved through-hole part
-    on them), so the net's other copper on that layer, and the planes around it, stay as they were.
+    empty): only the stale tracks and those left ending in the air (a part on that side moved; judged with the
+    layer's `fills`) are removed and the gaps routed, other nets' zones there being no obstacle (they refill around
+    a track), so the net's other copper on that layer, and the planes around it, stay as they were.
     Returns dict(removed=[uuid], tracks=[(net, layer, width, a, b)], nets={net: status})."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
@@ -1481,7 +1482,9 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     for n in cands:
         ts = [t for t in board.tracks if t.net == n and t.layer == L and R.intersects(_track_geom(t))]
         trims = {t.uuid: trim_stale(board, t, R, pads, gap, stale) for t in ts}
-        dang = _dangling(board, n, L, R, fills) if dangling else []
+        # (another layer: ends left in the air by a part that moved, judged with that layer's fills)
+        dang = _dangling(board, n, L, R, fills)
+        dang_ids = {u for u, _e in dang}
         crowd_n = [v for v in crowded if v.net == n]
         if all(v is None for v in trims.values()) and not dang and not crowd_n:
             continue
@@ -1501,7 +1504,7 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
             links += lk
         for t in ts:
             g = _track_geom(t)
-            if R.contains(g) and (dangling or trims[t.uuid] is not None):
+            if R.contains(g) and (dangling or trims[t.uuid] is not None or t.uuid in dang_ids):
                 rm.append(t.uuid)     # (other layer: only the stale tracks go; the rest of the net's copper stays)
             elif trims[t.uuid] is not None:
                 rm.append(t.uuid)
@@ -1528,7 +1531,9 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
         new = []
         if len(comps) > 1:
             removed_all = set(stage_removed) | set(res["removed"]) | set(rm)
-            obst_g = _foes(board, info, R, fills, removed_all, list(stage_seeds) + added_geoms, exclude=(n,))
+            # (another layer: other nets' zones are no obstacle, they refill around a track)
+            obst_g = _foes(board, info, R, fills if dangling else {}, removed_all, list(stage_seeds) + added_geoms,
+                           exclude=(n,))
             obst = _rasterize(obst_g, x0, y0, nx, ny, h) if obst_g is not None else np.zeros((ny, nx), bool)
             obst &= ~own
             centre_ok = (inR | own) & ~_dilate(obst, (clr + w / 2) / h + 1.0)
@@ -1693,14 +1698,34 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                              skip=sat_skip, stale=stale)
         # the other outer layer: tracks a moved through-hole part now sits on (no pours there: re-routed as tracks)
         L2 = "B.Cu" if L == "F.Cu" else "F.Cu"
-        sat2 = satellite_plan(b, dict(info, layer=L2, nets=[]), R, {}, PadIndex(b, L2), grid,
+        sat2 = satellite_plan(b, dict(info, layer=L2, nets=[]), R, fills, PadIndex(b, L2), grid,
                               stage_removed=rm_t + sat["removed"], gap=gap, skip=sat_skip, stale=stale, dangling=False)
         sat = dict(removed=sat["removed"] + sat2["removed"], tracks=sat["tracks"] + sat2["tracks"],
                    nets=dict(sat["nets"], **{f"{n}@{L2}": v for n, v in sat2["nets"].items()}),
                    vias=sat["vias"] + sat2.get("vias", []))
     sat_vias = [(n, x, y, sz, dr) for n, x, y, sz, dr in sat["vias"]]      # relocated satellite vias
+    # stage-net vias the cut drops because a moved pad crowds them, that carry the net's tracks on other layers: moved
+    # too (the tracks would be left open), and the stage pour of their net joins them at the new spot
+    for v in b.vias:
+        if v.uuid not in set(rm_v) or v.net not in info["nets"] or v.uuid in set(drop_vias or ()):
+            continue
+        if not pads.crowds(Point(v.x, v.y).buffer(v.size / 2), v.net):
+            continue
+        if not any(t.net == v.net and t.layer != L and t.uuid not in set(rm_t)
+                   and min(math.dist(t.start, (v.x, v.y)), math.dist(t.end, (v.x, v.y))) <= v.size / 2 + 1e-6
+                   for t in b.tracks):
+            continue
+        got = _relocate_via(b, info, R, fills, v, grid, removed=set(rm_t) | set(rm_v) | set(sat["removed"]),
+                            extra=[LineString([a, bb]).buffer(w / 2) for _n, _l, w, a, bb in stage_stubs + sat["tracks"]]
+                            + [Point(x, y).buffer(sz / 2) for _n, x, y, sz, _d in sat_vias])
+        if got is None:
+            continue
+        (vx, vy), lk = got
+        sat_vias.append((v.net, vx, vy, v.size, v.drill))
+        sat["tracks"] = sat["tracks"] + lk
+        kept.setdefault(v.net, []).append(Point(vx, vy).buffer(v.size / 2))
     sat_geoms = [LineString([a, bb]).buffer(w / 2) for _n, lay, w, a, bb in sat["tracks"] if lay == L]
-    sat_geoms += [Point(x, y).buffer(sz / 2) for _n, x, y, sz, _d in sat_vias]
+    sat_geoms += [Point(x, y).buffer(sz / 2) for n_, x, y, sz, _d in sat_vias if n_ not in info["nets"]]
     if sw_width is None:
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
@@ -1738,7 +1763,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
 
     def foes2(n):
         g = [x for key in (n, "*") for x in (((keepouts or {}).get(key) or {}).get(L2) or [])]
-        f = _foes(b, dict(info, layer=L2, nets=[n]), R, {}, removed, extra_for(n) + g)
+        f = _foes(b, dict(info, layer=L2, nets=[n]), R, {}, removed, extra_for(n) + g, pour_keepouts=False)
         return f
     vp = via_pitch(b, size, drill, clr)
     from haslam.route.critical_recheck import pad_poly as _pp
@@ -2131,9 +2156,18 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     repairs, rep_keep = [], {}
     pads = PadIndex(b, L)
     planes = {z.net for z in b.zones if z.net and any(l != L for l in (z.layers or []))}
-    res = None
+    import copy
+
+    def excess(r):
+        """KiCad's verdict as a count: open items of nets beyond the reference, and new errors."""
+        return len(r.get("unconnected") or []) + sum((r.get("new_errors") or {}).values())
+
+    res, best = None, None
     for rnd in range(max_repairs + 1):
         res = legal.check(dst, cell, reference_drc, repairs=repairs)
+        if best is None or excess(res) < best[0]:
+            best = (excess(res), copy.deepcopy({k: v for k, v in P.items() if not k.startswith("_")}),
+                    copy.deepcopy(rep_keep), rnd)
         if res["ok"] or rnd == max_repairs:
             break
         moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst, fills=fills)
@@ -2142,6 +2176,11 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
         repairs += [dict(m, round=rnd + 1) for m in moves]
         rec = _synth_once(b, src, dst, cell, fills, **dict({k: v for k, v in P.items() if not k.startswith("_")},
                                                            keepouts=_merge_keepouts(keepouts, rep_keep)))
+    if best is not None and excess(res) > best[0]:
+        # a later round did worse than an earlier one (a repair move can): the best round is written again
+        rec = _synth_once(b, src, dst, cell, fills, **dict(best[1], keepouts=_merge_keepouts(keepouts, best[2])))
+        res = legal.check(dst, cell, reference_drc, repairs=repairs)
+        repairs.append(dict(action="back_to_round", round=best[3]))
     out = _public(rec)
     out["repairs"] = repairs
     out["legal"] = {k: v for k, v in res.items() if k in ("ok", "unconnected_nets", "new_errors", "stage_nets_open")}
