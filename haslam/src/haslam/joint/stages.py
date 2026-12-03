@@ -973,6 +973,9 @@ class HaslamStages:
         # may use the write reserve) leaves the previous incumbent, never a cut-off file
         part = output.with_name(output.name + ".part")
         W.transplant(lay.board, tmp, part)
+        if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
+            from haslam.stage.integrate import carry_zones
+            carry_zones(lay.board, part)
         os.replace(part, output)
         return dict(moved=len(moved), output=str(output))
 

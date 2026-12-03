@@ -187,6 +187,24 @@ def drop_keepouts(src, dst):
     return n
 
 
+def carry_zones(src, dst):
+    """dst's zones replaced by src's (every zone and rule area, as the routed work board has them: the input's, their
+    priorities as add_soft left them, the held stage copper and the soft pours). The joint loop's output is the input
+    plus poses and routing (haslam.joint.stages.finish); with held stages their zones belong to it too. Returns the
+    number of zones written."""
+    from haslam.route.critical_write import _blocks, _eat_newline, _insert
+    st = Path(src).read_text(encoding="utf-8")
+    zones = [st[a:b] for _h, a, b in _blocks(st, ("zone",))]
+    dt = Path(dst).read_text(encoding="utf-8")
+    out, pos = [], 0
+    for _h, a, b in _blocks(dt, ("zone",)):
+        out.append(dt[pos:a])
+        pos = _eat_newline(dt, b)
+    out.append(dt[pos:])
+    Path(dst).write_text(_insert("".join(out), [z if z.endswith("\n") else z + "\n" for z in zones]), encoding="utf-8")
+    return len(zones)
+
+
 def held_cells(rep):
     return {h["cell"] for h in (rep or {}).get("held") or []}
 
