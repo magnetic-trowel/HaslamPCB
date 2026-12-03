@@ -235,6 +235,8 @@ class HaslamStages:
                                input_locked_errors=rep.get("input_locked_errors"),
                                channel=rep.get("channel_term"),
                                stops=place_stops(rep)))
+        if self.stage_report:                 # opt-in (M3): what the stage integration did at placement
+            info["stage"] = self.stage_report
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
 
     def _hold(self, placed, mods, res, seed, time_s, opts, board):
