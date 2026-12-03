@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "research" / "power"))
 import space_mapping as SM  # noqa: E402
@@ -69,3 +70,17 @@ def test_full_view_counts_only_the_stage_parts_junctions():
     ev = dict(cells=[], observations=[ob("U1", 0.4), ob("U9", 2.1)])
     assert T.limit_u(T.full_view(ev, "cell:buck:U1", parts={"U1", "L1"}))["temp.junction"] == 0.4
     assert T.limit_u(T.full_view(ev, "cell:buck:U1"))["temp.junction"] == 2.1     # no board to read: every part
+
+
+def test_cost_counts_the_stage_parts_loss_at_their_temperature_over_ambient():
+    """loss.part at the junction temperature over the same part at ambient (scope loss_at_ambient) is layout watts for the
+    stage's own parts only; a part elsewhere, or a loss.part without the ambient value (an older evaluator), adds nothing."""
+    from haslam.stage import terms as T
+    lp = lambda ref, w, amb: dict(id="loss.part", values=[w], u=[0.0], reference=dict(value=None),
+                                  scope=dict(kind="part_loss", part=ref, **({"loss_at_ambient": [amb]} if amb is not None else {})))
+    cu = dict(id="loss.copper", values=[0.010], u=[0.1], scope=dict(kind="dc_loss"), reference=dict(value=0.1))
+    ev = dict(cells=[], observations=[cu, lp("U1", 0.300, 0.290), lp("L1", 0.050, 0.048), lp("U9", 1.0, 0.5),
+                                      lp("C1", 0.001, None)])
+    v = T.full_view(ev, "cell:buck:U1", parts={"U1", "L1", "C1"})
+    assert T.cost_W(v) == pytest.approx(0.010 + 0.010 + 0.002)
+    assert T.cost_W(T.full_view(dict(cells=[], observations=[cu]), "cell:buck:U1", parts={"U1"})) == pytest.approx(0.010)

@@ -18,11 +18,15 @@ Objective (PST2, lexicographic): limits are u-type terms that must stay at or be
 reference board's where it already exceeds 1: overshoot (0.85 V_abs line), junction temperature (part class
 rating), pickup and supply noise on named victims, radiated loop emission, cable common mode. Cost: layout watts at
 the typical point = the cell's loss.loop + loss.loop_ac + loss.copper_ac + loss.swnode + the board's loss.copper
-(the rest of the board is identical between candidates, so its copper loss differs only by the stage).
+(the rest of the board is identical between candidates, so its copper loss differs only by the stage) + loss.part_temp:
+the cell's own parts' loss at the junction temperature their heat path gives over the same parts at ambient (a
+switch's R_on(T), its inductor winding's copper; haslam.excite.heat, loss.part's scope loss_at_ambient): the watts a
+layout that cools its parts worse costs. A view from an evaluator before that term has none (it adds nothing).
 """
 import math
 
 CELL_COST = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
+THERMAL_COST = ("loss.part_temp",)
 LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
 
 
@@ -92,6 +96,14 @@ def full_view(ev, cell_id, parts=None):
             v["limits"].setdefault(n["id"].split(".")[0], []).append(n)
         elif n["id"] == "temp.junction" and (parts is None or n["scope"].get("part") in parts):
             v["limits"].setdefault("temp.junction", []).append(n)
+        elif n["id"] == "loss.part" and parts is not None and n["scope"].get("part") in parts:
+            amb = (o.get("scope") or {}).get("loss_at_ambient")
+            if not amb or n["typ"] is None:
+                continue
+            t = dict(n, id="loss.part_temp", typ=n["typ"] - amb[0], worst=None, label=f"{n['label'][:60]}: over ambient")
+            v["cost_terms"].setdefault("loss.part_temp", []).append(t)
+            v["obs"].append(t)
+            continue
         elif n["id"] == "cable_cm.v" and own:
             v["limits"].setdefault("cable_cm", []).append(n)
         elif n["id"] in ("loss.copper", "drop.rail", "heat.track"):
@@ -129,7 +141,7 @@ def cost_W(view, k_dev=None):
         return None
     k_dev = K_DEV if k_dev is None else k_dev
     tot = 0.0
-    for t in CELL_COST:
+    for t in CELL_COST + THERMAL_COST:
         for n in view["cost_terms"].get(t) or []:
             if n["open"] or n["typ"] is None:
                 return None
