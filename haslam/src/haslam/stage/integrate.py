@@ -116,6 +116,15 @@ def conflicts(board, plan):
     return why
 
 
+def board_inside(board):
+    """The board less its copper-to-edge clearance (held copper is clipped to it), or None without an outline."""
+    from shapely.ops import unary_union
+    if not board.outline:
+        return None
+    edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+    return unary_union(board.outline).buffer(-edge)
+
+
 def hold(src, dst, modules, log=print, overlap_ok=False):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
@@ -130,8 +139,9 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
         cell = (m.get("source") or {}).get("cell")
         anchor = (m.get("anchor") or {}).get("ref")
         b = load(str(cur))
+        inside = board_inside(b)
         try:
-            p = plan(b, m, anchor)
+            p = plan(b, m, anchor, inside=inside)
         except ValueError as e:
             rep["skipped"].append(dict(cell=cell, why=str(e)))
             continue
@@ -145,7 +155,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             log(f"stage {cell}: not held ({'; '.join(why[:3])})")
             continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
-        r = apply(str(cur), str(nxt), str(f), anchor)
+        r = apply(str(cur), str(nxt), str(f), anchor, inside=inside)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
                                 conflicts=why[:8]))
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
@@ -163,7 +173,7 @@ def board_conflicts(board_path, modules, cells):
     for _f, m in modules:
         cell = (m.get("source") or {}).get("cell")
         if cell in cells:
-            why = conflicts(b, plan(b, m, m["anchor"]["ref"]))
+            why = conflicts(b, plan(b, m, m["anchor"]["ref"], inside=board_inside(b)))
             if why:
                 out[cell] = why[:8]
     return out

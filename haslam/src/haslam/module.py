@@ -71,11 +71,13 @@ def _fit(fp, targets):
     return best
 
 
-def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True, keepout_margin=0.05):
+def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True, keepout_margin=0.05,
+         inside=None):
     """{moves: {uuid: (x, y, rot, side)}, refs, zones, vias, slots, unmatched} for `module` held at `anchor` (a ref).
     at: (x, y, rot) of the anchor; default its pose on `board`. A part fills a slot only when its pads fit the slot's points
     within fit_tol mm rms (another package has another pad pitch: a 1206 in an 0603 slot fits at 0.78 mm and would sit
-    on its neighbours); the best fit wins."""
+    on its neighbours); the best fit wins. inside: a polygon (board mm) the module's copper is clipped to (the board
+    less its edge clearance): zones are cut to it, vias outside it dropped; None: no clipping."""
     fps = {f.ref: f for f in board.footprints}
     if anchor not in fps:
         raise ValueError(f"anchor {anchor} not on the board")
@@ -143,6 +145,13 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         for k in ("name", "priority"):          # optional: the zone's own name and fill priority (haslam.stage.macro)
             if c.get(k) is not None:
                 z[k] = c[k]
+        if inside is not None:
+            from shapely.geometry import Polygon
+            g = Polygon(z["outline"]).buffer(0).intersection(inside)
+            for piece in getattr(g, "geoms", [g]):
+                if piece.geom_type == "Polygon" and piece.area > 1e-6:
+                    zones.append(dict(z, outline=[list(c) for c in piece.exterior.coords][:-1]))
+            continue
         zones.append(z)
     # the held parts' pads at their new poses: a module via on (or within via_clearance of) a pad of another net is
     # dropped (the reference layout's pads may be smaller than the board's footprints')
@@ -167,6 +176,9 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             continue
         x, y = B(v["x"], v["y"])
         disk = Point(x, y).buffer(v.get("size", 0.6) / 2 + via_clearance)
+        if inside is not None and not inside.contains(Point(x, y).buffer(v.get("size", 0.6) / 2)):
+            dropped += 1        # off the board (less its edge clearance)
+            continue
         if vias_on_copper and not any(z["net"] == n and Polygon(z["outline"]).contains(Point(x, y)) for z in zones):
             dropped += 1        # off the module's own copper: the reference board's plane stitching, not the module's
             continue
@@ -284,11 +296,11 @@ print(json.dumps({"locked": len(s["refs"]), "zones": len(s["zones"]), "vias": le
 '''
 
 
-def apply(src, dst, module_path, anchor, at=None, priority=10, report=None):
+def apply(src, dst, module_path, anchor, at=None, priority=10, report=None, inside=None):
     from .board import pcbnew_io
     from .board.kicad_file import load as load_board
     m = load(module_path)
-    p = plan(load_board(Path(src)), m, anchor, at=at)
+    p = plan(load_board(Path(src)), m, anchor, at=at, inside=inside)
     with tempfile.TemporaryDirectory(prefix="haslam-module-") as d:
         moved = Path(d) / "moved.kicad_pcb"
         pcbnew_io.write_poses(src, moved, {u: dict(x=x, y=y, rot=r, side=sd) for u, (x, y, r, sd) in p["moves"].items()})
