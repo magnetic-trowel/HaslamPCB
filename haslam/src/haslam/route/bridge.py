@@ -776,7 +776,7 @@ def router_settings(p, opts, repair=False):
         if opts.get("neck_floor") == "class" and p.class_floor > nw:
             nw = p.class_floor
         s["neck_width_um"] = specctra.fmt(nw * 1000)
-    if not opts.get("start_necked", False):
+    if not opts.get("start_necked", True):
         s["autorouter.start_necked"] = "false"
     if int(float(opts.get("neck_rewiden") or 0)) > 0:
         s["autorouter.neck_rewiden"] = str(int(float(opts["neck_rewiden"])))
