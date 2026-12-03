@@ -37,3 +37,9 @@ def test_a_chain_end_cell_taken_by_other_copper_is_no_terminal():
     for e in ends:
         m.lab[0][e[3]] = m.net_id("C")                                  # their end cells are another net's now
     m.bridge_gaps()                                                     # no ValueError
+    # and the A track stays one piece: each taken end walks inward along its own chain to copper still the net's, so the
+    # mesh does not build with a net split in two (a quote on it read L 0.0 nH through the open piece)
+    m.terminal("a0", 0, xy=(0.2, 0.05), net="A")
+    m.terminal("a1", 0, xy=(5.8, 0.05), net="A")
+    net = ES.Network(m)
+    assert net.comp[net.term_node["a0"]] == net.comp[net.term_node["a1"]]
