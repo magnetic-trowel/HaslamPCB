@@ -198,9 +198,10 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     (stale copper from a moved part) is removed; its pieces outside R that are clear stay as stubs
     (trims[uuid] = (net, layer, width, [(a, b)])) and the stub's end inside R is a seed for the pour.
 
-    soft > 0: a staying stage-net pour (one that also feeds pads outside the stage) is a seed only in a band `soft` mm
-    wide along R's edge (where it joins the stage); inside, its space is free for the stage pours, which have the
-    higher priority and which it refills around (used when its full fill walls a piece of another net in)."""
+    soft > 0: a staying stage-net pour (one that also feeds pads outside the stage) is lower-priority copper: a seed
+    only where it crosses R's edge (the strip `soft` wide inside it: the synthesis passes one raster pixel), where
+    the stage pour of its net must join it; inside, its space is free for the stage pours, which outrank it and
+    which it refills around (used when its full fill walls a piece of another net in)."""
     from shapely.geometry import LineString, Point
     L = info["layer"]
     nets = set(info["nets"])
@@ -1270,7 +1271,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     if any(bad):
         # pieces walled in: staying stage-net pours give up their space inside the region (cut_plan soft) and the
         # partition runs again; kept when it leaves fewer pieces unreached or jumpered
-        _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=1.0,
+        _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=grid,
                                       stale=stale, drop_vias=drop_vias)
         if any(len(kept_s[n]) != len(kept[n]) or sum(g.area for g in kept_s[n]) < sum(g.area for g in kept[n]) - 1e-6
                for n in kept):
