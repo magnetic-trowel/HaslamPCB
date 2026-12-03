@@ -7,6 +7,7 @@
 A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint's library frame:
 
 - anchor: {"pins": {pad number: role}}: roles name the anchor's nets; a role's board net is the net of that pad.
+- nets (optional): {role: net name} for roles no anchor pad carries; used when the board has a net of that name.
 - slots: [{"pads": [{"net": role, "x": mm, "y": mm}, ...]}]: one part each. The board part filling a slot has exactly
   those roles' nets on its pads; its pose is fitted so each of its pads lands on its role's point (rotation searched in
   1 degree steps, position by least squares), and the best fit within fit_tol wins.
@@ -86,6 +87,12 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         r = module["anchor"]["pins"].get(p.number)
         if r and p.net:
             role_net.setdefault(r, p.net)
+    # roles no anchor pad carries (an output rail, a feedback node): the module's own role -> net names, when that net
+    # is on this board (a module exported from this board; another board's names match nothing)
+    names = {n for f in board.footprints for q in f.pads for n in [q.net] if n}
+    for r, n in (module.get("nets") or {}).items():
+        if r not in role_net and n in names:
+            role_net[r] = n
 
     def B(x, y):
         return T.to_board(x, y, ax, ay, arot, side)

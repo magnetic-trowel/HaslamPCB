@@ -66,7 +66,7 @@ def test_stage_key_orders():
     assert k(good, u=1, mode="pst5") < k(hard, mode="pst5")   # pst5: hard physics before clean
 
 
-def test_add_module_layouts_rigid_replaces(monkeypatch, tmp_path):
+def test_add_module_layouts_prepends(monkeypatch, tmp_path):
     from haslam.stage import macro
     (tmp_path / "a.module.json").write_text("{}")
 
@@ -74,9 +74,25 @@ def test_add_module_layouts_rigid_replaces(monkeypatch, tmp_path):
         layouts = ["own1", "own2"]
     m = Mac()
     monkeypatch.setattr(macro, "placer_layout", lambda P, mac, mod: "stage")
-    P = type("P", (), {"parts": {}})()
-    macro.add_module_layouts(P, [m], tmp_path)
+    macro.add_module_layouts(type("P", (), {"parts": {}})(), [m], tmp_path)
     assert m.layouts == ["stage", "own1", "own2"]
-    m.layouts = ["own1"]
-    macro.add_module_layouts(P, [m], tmp_path, rigid=True)
-    assert m.layouts == ["stage"]
+
+
+def test_stage_macro_dissolves_overlapping_macros():
+    from types import SimpleNamespace as NS
+    from haslam.place import clusters
+    from haslam.stage.macro import stage_macro
+    rot = NS(g_own=(-2, 2, -1, 1))
+    parts = [NS(ref=r, movable=True, rots=[rot] * 4) for r in ("U1", "C1", "L1", "R1", "C9")]
+    P = NS(parts=parts, g=0.1)
+    other = clusters.Macro(members=[1, 3], anchor=3, layouts=["x"], structs=["s1"])   # C1 + R1
+    keep = clusters.Macro(members=[4], anchor=4, layouts=["y"], structs=["s2"])
+    macros = [other, keep]
+    mod = dict(anchor=dict(ref="U1"), slots=[dict(ref="C1", pose=dict(x=1.0, y=0.0, rot=90.0, side_flip=False)),
+                                            dict(ref="L1", pose=dict(x=0.0, y=2.0, rot=0.0, side_flip=False))])
+    assert stage_macro(P, macros, mod) is None
+    assert keep in macros and other not in macros
+    st = macros[-1]
+    assert st.anchor == 0 and sorted(st.members) == [0, 1, 2] and len(st.layouts) == 1
+    assert st.layouts[0].offsets[1] == (10, 0, 1) and st.structs == ["s1"]
+    assert stage_macro(P, macros, dict(mod, anchor=dict(ref="U9"))) == "anchor not on the board"

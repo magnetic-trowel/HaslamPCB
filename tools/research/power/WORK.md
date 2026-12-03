@@ -15,12 +15,12 @@ compared against.
 | PST1 | stage ledger (operating point, device facts, intervals) | built (merged): haslam.stage.ledger | `pst/facts` | `haslam/src/haslam/stage/ledger.py`, tests |
 | PST2 | objective in physical units | built (haslam.stage.terms; K_DEV option); CM drive from PST14 pending | main thread + `pst/emission` | `tools/research/power/stage_terms.py` (main thread) |
 | PST3 | synthesis (families, CP-SAT legalization, local refinement) | copper + pose search built | main thread | `haslam/src/haslam/stage/poses.py`, `p2_stage.py` |
-| PST4 | stage macro in the placer, held copper | export to haslam.module/1 + placer hook HASLAM_STAGE_MODULES built; held-copper apply via branch module/power-stage pending (M3) | main thread | `haslam/src/haslam/stage/macro.py`, placer hook |
+| PST4 | stage macro in the placer, held copper | export to haslam.module/1 + placer hook built; M3 integration built on `power/m3` (haslam.stage.integrate: rigid macro, held hot-loop copper via haslam.module, soft zone last, joint settings stage_*); A/B pst-m3 pre-registered | main thread | `haslam/src/haslam/stage/macro.py`, placer hook |
 | PST5 | physics in the delivered-board rank | built: haslam.stage.rankstage (for restart.py --rank-score, branch plx/rank-physics), rank.physics_board_rank (opt-in) | main thread | `haslam/src/haslam/rank.py` (behind a setting) |
 | PST6 | converter scoreboard | done (pst-p0 RESULT.md) | — | `stage_scoreboard.py`, `stage_report.py` |
 | PST7 | staged plan with gates | ongoing | main thread | experiment PLANs |
 | PST8 | relation to active lines | doc | main thread | design doc |
-| PST9 | port negotiation | primitives built (haslam.stage.ports: price curves, damped choice); loop with placer/router pending (M3) | main thread | `haslam/src/haslam/stage/ports.py` |
+| PST9 | port negotiation | primitives built (haslam.stage.ports); M3 loop built on `power/m3` (integrate.port_round: router-detour external price, attach windows, bounded rounds) | main thread | `haslam/src/haslam/stage/ports.py` |
 | PST10 | library dominance | built in search.py: top-3 library stages (leave-project-out, legalized by the stage scene) judged first; Pareto members flagged dominates_library | main thread | `p2_stage.py` |
 | PST11 | per-chip library and retrieval | built (merged): 252 templates / 281 boards, data local | `pst/library` | `haslam/src/haslam/stage/library.py`, `tools/research/power/library_build.py`, tests |
 | PST12 | stage primitives (cells, knobs) | built: haslam.stage.cells (member poses from knobs, rigid fit, legalization to the pose closest to the pad targets; fast pose score dropped, human-parity doc section 6) | main thread | `haslam/src/haslam/stage/cells.py` |

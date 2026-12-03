@@ -65,6 +65,11 @@ def export(board_path, cell, margin=1.0):
                                pads=[
             dict(number=p.number, net=role(p.net), x=_local(anchor, p.x, p.y)[0], y=_local(anchor, p.x, p.y)[1])
             for p in fp.pads if p.net]))
+    m["nets"] = {}
+    for fp in [anchor] + list(movable(b, cell, info)):
+        for p in fp.pads:
+            if p.net:
+                m["nets"].setdefault(role(p.net, p.number) if fp is anchor else role(p.net), p.net)
     m["soft"] = []
     for z in b.zones:
         if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None:
@@ -125,6 +130,12 @@ def add_module_layouts(P, macros, folder, log=None, rigid=False):
     n = 0
     for f in sorted(Path(folder).glob("*.module.json")):
         mod = json.loads(f.read_text())
+        if rigid:
+            why = stage_macro(P, macros, mod)
+            if log:
+                log(f"stage module {f.name}: " + (why or "a rigid macro of its members"))
+            n += why is None
+            continue
         for mac in macros:
             lay = placer_layout(P, mac, mod)
             if lay is not None:
@@ -136,3 +147,37 @@ def add_module_layouts(P, macros, folder, log=None, rigid=False):
                 if log:
                     log(f"stage module {f.name}: layout for the macro around {P.parts[mac.anchor].ref}")
     return n
+
+
+def stage_macro(P, macros, module):
+    """Rigid mode: the module's parts (anchor and slots, by reference) become one macro whose only layout is the module's;
+    every macro holding any of them is dissolved (its other members are placed freely), `macros` is edited in place.
+    Returns None, or why the module could not be made a macro (a part missing, locked, or a slot on the other side)."""
+    from haslam.place import clusters
+    from haslam.place.problem import ROTS
+    g = P.g
+    by = {p.ref: i for i, p in enumerate(P.parts)}
+    a = by.get((module.get("anchor") or {}).get("ref"))
+    if a is None:
+        return "anchor not on the board"
+    off = {a: (0, 0, 0)}
+    for sl in module.get("slots") or []:
+        i = by.get(sl.get("ref"))
+        pose = sl.get("pose") or {}
+        if i is None:
+            return f"slot part {sl.get('ref')} not on the board"
+        if pose.get("rot") is None or pose.get("side_flip"):
+            return f"slot {sl.get('ref')} on the other side"
+        k = min(range(len(ROTS)), key=lambda q: abs(((ROTS[q] - pose["rot"]) + 180) % 360 - 180))
+        if k >= len(P.parts[i].rots):
+            return f"slot {sl.get('ref')}: rotation {pose['rot']} not allowed"
+        off[i] = (int(round(pose["x"] / g)), int(round(pose["y"] / g)), k)
+    locked = [P.parts[i].ref for i in off if not P.parts[i].movable]
+    if locked:
+        return f"locked part(s) {', '.join(locked)}"
+    hit = [m for m in macros if set(m.members) & set(off)]
+    structs = [s for m in hit for s in m.structs]
+    macros[:] = [m for m in macros if m not in hit]
+    macros.append(clusters.Macro(members=list(off), anchor=a, layouts=[clusters._layout(P, off, 0.0)],
+                                 structs=structs, anchored=False))
+    return None

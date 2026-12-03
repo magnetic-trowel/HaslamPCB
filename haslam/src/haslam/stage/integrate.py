@@ -169,6 +169,8 @@ def _soft_zones(board, module):
         r = (module["anchor"].get("pins") or {}).get(p.number)
         if r and p.net:
             role_net.setdefault(r, p.net)
+    for r, n in (module.get("nets") or {}).items():     # roles no anchor pad carries (haslam.module.plan does the same)
+        role_net.setdefault(r, n)
     flip = (lambda l: {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(l, l)) if T.side_sign(a.side) < 0 else (lambda l: l)
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
     inside = unary_union(board.outline).buffer(-edge) if board.outline else None
