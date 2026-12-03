@@ -190,6 +190,7 @@ def trial_stage(args):
                                   n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
                                   n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
                                   spread_mm=float(knobs.get("spread_mm", 0.0)),
+                                  ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
                                   via_in_pad=knobs.get("_via_in_pad"),
                                   allow_human_copper=False)  # a new design has no human copper to fall back on
@@ -336,7 +337,11 @@ def heat_ranges(b, cell):
     lam_mm = math.sqrt(MAT.K_CU * t_mm * 1e-3 / (2 * MAT.H_AIR)) * 1e3
     if any(fp.uuid == cell.get("controller") for fp, _p, _g in tp):
         out["spread_mm"] = (0.0, float(lam_mm))
+    out["ep_connect_i"] = (0, len(EP_CONNECT) - 1)   # the thermal pads' zone connection (EP_CONNECT)
     return out
+
+
+EP_CONNECT = (None, "solid", "relief")      # ep_connect_i: keep the footprint's own, solid, thermal relief
 
 
 def physical_ranges(b, cell):
@@ -606,7 +611,7 @@ def main(argv=None):
         space.update(heat_ranges(b, cell))       # heat knobs: always offered, bounded by the board's physics
         for d in range(8):                        # one start per inductor direction: the defaults are not a layout
             study.enqueue_trial(_enq(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
-                                     n_thermal_vias=0, spread_mm=0.0,
+                                     n_thermal_vias=0, spread_mm=0.0, ep_connect_i=0,
                                      bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0,
                                      **({"layout": "knobs"} if a.library_seed else {})), a.physical_ranges))
         done, pairs = 0, []
