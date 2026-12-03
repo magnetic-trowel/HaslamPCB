@@ -965,7 +965,7 @@ def test_a_stated_efficiency_is_not_counted_twice_at_the_inductor():
     assert H.winding_R(NS(circuit=c), "L1") == pytest.approx(0.05)
 
 
-def test_a_cells_inductor_has_a_sampled_theta_jb_prior():
+def test_a_cells_inductor_has_a_sampled_junction_prior():
     """A cell's inductor heats (I_L^2 DCR at its pads), but heat.params gave it no theta_jb: its junction took the
     2-pin class value at the typical point at every corner, and the ledger never asked for it."""
     from types import SimpleNamespace as NS
@@ -975,7 +975,7 @@ def test_a_cells_inductor_has_a_sampled_theta_jb_prior():
     dcp = NS(loads=[], self_loads=[], feeds={"5V": dict(kind="cell", cell=cell, ref="U1")})
     bd = NS(part_kind={}, net_of={"L1.1": "SW", "L1.2": "5V", "U1.1": "VIN"})
     ps = {(p.subject, p.name): p for p in H.params(bd, dcp, {}, {})}
-    p = ps[("heat:L1", "theta_jb")]
+    p = ps[("heat:L1", "R_jp")]          # junction to its pads (was theta_jb)
     assert (p.typ, p.lo, p.hi, p.source) == (*H.THETA_JB_PRIOR["small"], "prior")
 
 
@@ -1000,3 +1000,4 @@ def test_a_regulators_stated_own_draw_that_the_plan_cannot_use_is_said():
     """parts.<ref>.I_A on a linear regulator (its own draw) was dropped from the DC plan without a word."""
     pl = _board_plan({"nets": {"VIN": {"V_V": 5.0}}, "parts": {"U1": {"I_A": 0.005}}})
     assert any("not used for a regulator's own draw" in n and "U1" in n for n in pl.notes)
+
