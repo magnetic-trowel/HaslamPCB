@@ -192,18 +192,24 @@ def stage_items_trial(board, input_board, cell):
 
 
 def stage_items_human(board, cell, margin=1.0):
-    """The copper of the board's own stage, as synthesis sees it (copper.cut_plan over the region at `margin`): the
-    stage nets' zones and tracks on the stage layer it would remove, and every stage-net via inside the region. For
-    the yardstick only."""
-    from shapely.geometry import Point
-    from haslam.stage.copper import cut_plan, region_of
+    """The copper of the board's own stage inside the stage region (copper.region_of at `margin`, as synthesis draws
+    its pours): the stage nets' zones on the stage layer clipped to the region (their zones on other layers, e.g. a
+    ground plane, stay on every trial board too: not the stage's), their tracks that reach into it (any layer) and
+    their vias inside it. For the yardstick only."""
+    import copy
+    from shapely.geometry import LineString, Point
+    from haslam.stage.copper import region_of
     info = stage_info(board, cell)
     R = region_of(board, info, margin)
-    rm_t, _rm_v, rm_z, _kept = cut_plan(board, info, R)
-    rm_t, rm_z = set(rm_t), set(rm_z)
     nets = set(info["nets"])
-    zones = [z for z in board.zones if z.uuid in rm_z]
-    tracks = [t for t in board.tracks if t.uuid in rm_t]
+    zones = []
+    for z in board.zones:
+        if z.net in nets and list(z.layers or ()) == [info["layer"]] and z.outline is not None \
+                and z.outline.intersects(R):
+            zc = copy.copy(z)
+            zc.outline = z.outline.intersection(R)
+            zones.append(zc)
+    tracks = [t for t in board.tracks if t.net in nets and LineString([t.start, t.end]).intersects(R)]
     vias = [v for v in board.vias if v.net in nets and R.contains(Point(v.x, v.y))]
     return zones, tracks, vias
 
