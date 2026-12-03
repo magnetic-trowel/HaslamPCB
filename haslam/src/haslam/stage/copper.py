@@ -40,6 +40,7 @@ import numpy as np
 from haslam.board import transform
 
 STAGE_ZONE_PREFIX = "haslam-pst:"
+NEGOTIATION_ROUNDS = 12   # compute bound: rounds of negotiated routing (prices 0.5, 1, 2, ... per overlap, history +1)
 STAGE_ZONE_MIN_THICKNESS = 0.15        # mm: the stage zones' fill minimum thickness (KiCad zone setting)
 
 
@@ -295,6 +296,21 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
 _MARGIN = {}
 
 
+def footprint_copper(board, layer):
+    """Copper graphics of the footprints (net-tie bridges, logos, copper shapes) on a board copper layer, in board
+    coordinates: [Polygon]. KiCad gives them no net: every net keeps its clearance from them."""
+    from haslam.board import transform
+    out = []
+    for fp in board.footprints:
+        for lib_layer, polys in (fp.graphics or {}).items():
+            if not lib_layer.endswith(".Cu"):
+                continue
+            on = lib_layer if fp.side == "F" else {"F.Cu": "B.Cu", "B.Cu": "F.Cu"}.get(lib_layer, lib_layer)
+            if on == layer:
+                out += [transform.place_geom(g, fp.x, fp.y, fp.rot, fp.side) for g in polys]
+    return out
+
+
 def margin_edges(board, clearance=None):
     """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance), as one geometry
     grown by the board's edge clearance, or None. Read from the board file (the loader keeps only copper and mask
@@ -376,6 +392,7 @@ def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=()):
     me = margin_edges(board)                  # Margin-layer lines: board edges for KiCad's edge clearance
     if me is not None and me.intersects(R):
         g.append(me)
+    g += [x for x in footprint_copper(board, L) if x.intersects(R)]       # no-net footprint copper
     return unary_union(g) if g else None
 
 
@@ -434,8 +451,9 @@ def _dilate(mask, r_px):
     return distance_transform_edt(~mask) ** 2 <= r_px * r_px + 1e-9
 
 
-def _graph(allowed):
-    """8-connected grid graph over the allowed pixels: (csr matrix, flat index of each node, node of each pixel)."""
+def _graph(allowed, cost=None):
+    """8-connected grid graph over the allowed pixels: (csr matrix, flat index of each node, node of each pixel). With
+    `cost` (an array over the pixels), an edge weighs its length times the mean cost of its two pixels."""
     from scipy.sparse import coo_matrix
     ny, nx = allowed.shape
     idx = -np.ones(allowed.shape, dtype=np.int64)
@@ -448,7 +466,12 @@ def _graph(allowed):
         ok = (a >= 0) & (b >= 0)
         rows.append(a[ok])
         cols.append(b[ok])
-        w.append(np.full(int(ok.sum()), c))
+        if cost is None:
+            w.append(np.full(int(ok.sum()), c))
+        else:
+            ca = cost[0:ny - dy, max(0, -dx):nx - max(0, dx)][ok]
+            cb = cost[dy:ny, max(0, dx):nx + min(0, dx)][ok]
+            w.append(c * 0.5 * (ca + cb))
     r, cc, ww = np.concatenate(rows), np.concatenate(cols), np.concatenate(w)
     n = len(flat)
     G = coo_matrix((np.concatenate([ww, ww]), (np.concatenate([r, cc]), np.concatenate([cc, r]))), shape=(n, n)).tocsr()
@@ -527,6 +550,39 @@ def _route_many(allowed, tree, targets):
     return out
 
 
+def _route_cost(allowed, tree, targets, cost):
+    """For every target: (path, cost) of the cheapest 8-connected path from `tree` through allowed | tree | targets,
+    pixels weighted by `cost` (_graph), or None."""
+    from scipy.sparse.csgraph import dijkstra
+    if not targets:
+        return []
+    anyt = np.zeros(allowed.shape, dtype=bool)
+    for t in targets:
+        anyt |= t
+    al = allowed | tree | anyt
+    G, flat, idx = _graph(al, cost)
+    src = idx[tree]
+    src = src[src >= 0]
+    if len(src) == 0:
+        return [None] * len(targets)
+    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    out = []
+    for t in targets:
+        tg = idx[t]
+        tg = tg[tg >= 0]
+        if len(tg) == 0 or not np.isfinite(dist[tg]).any():
+            out.append(None)
+            continue
+        k = tg[np.argmin(dist[tg])]
+        d = float(dist[k])
+        path = np.zeros(allowed.shape, dtype=bool)
+        while k >= 0:
+            path.ravel()[flat[k]] = True
+            k = pred[k]
+        out.append((path, d))
+    return out
+
+
 def _components(mask):
     from scipy.ndimage import label
     lab, n = label(mask, structure=np.ones((3, 3)))
@@ -536,7 +592,7 @@ def _components(mask):
 
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
-              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None):
+              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None, zone_joins=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -690,6 +746,39 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         return None
 
     joins = {n: _rasterize(unary_union(gs), x0, y0, nx, ny, h) for n, gs in (plane_joins or {}).items() if gs}
+    # each fill polygon of a staying zone of a stage net joins, outside R, the pieces of the net it touches in R
+    zgroups = {n: [m for m in (_rasterize(g.intersection(R), x0, y0, nx, ny, h) for g in gs if g.intersects(R))
+                   if m.any()] for n, gs in (zone_joins or {}).items()}
+
+    def _overlaps(trees):
+        """Pixels where one net's route comes within the clearance of another net's tree (a short)."""
+        bad = np.zeros((ny, nx), bool)
+        nets = list(trees)
+        for i, a in enumerate(nets):
+            ra = _dilate(trees[a] & ~seeds[a], c_px)
+            for b_ in nets:
+                if b_ != a:
+                    bad |= ra & trees[b_]
+        return bad
+
+    def _negotiate(route_all, order, trees0, k0, rounds=NEGOTIATION_ROUNDS):
+        """Negotiated routing from the sequential trees `trees0` (cost k0): (trees, notes) with fewer unreached
+        pieces and no overlap, or None."""
+        hist = np.zeros((ny, nx))
+        prev, pfac = trees0, 0.5
+        for _r in range(rounds):
+            t2, n2 = route_all(order, nego=dict(hist=hist, pfac=pfac, prev=prev))
+            bad = _overlaps(t2)
+            if not bad.any():
+                k = (sum(n2["unreached"].values()), sum((n2.get("through_keepout") or {}).values()))
+                if k < k0:
+                    n2["_nego"] = dict(hist=hist, pfac=pfac, prev=t2)
+                    n2["negotiated"] = _r + 1
+                    return t2, n2
+                return None
+            hist = hist + _dilate(bad, c_px)
+            prev, pfac = t2, pfac * 2
+        return None
 
     def _widest(w0, probe):
         """(width, probe(width)) for the widest width in [min_w, w0] whose probe finds a route (a route of width w
@@ -719,7 +808,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             return None
         return _dilate(path, w / 2 / h) & ((inR & ~_dilate(others, c_px)) | seeds[n])
 
-    def route_all(order, allow_jumper=False):
+    def route_all(order, allow_jumper=False, nego=None):
+        """Route the nets in `order` (one tree each). nego (negotiated routing: dict(hist, pfac, prev)): other nets'
+        routes are passable at a price instead of walls: a pixel costs 1 + hist + pfac x (other routes that need it,
+        this pass's or the previous pass's `prev`); pads, kept copper and foreign copper stay walls."""
         trees, notes = {}, dict(unreached={}, forced_vias=[], order=list(order), narrowed=0)
         forced = notes["_forced"] = {}
         for n in order:
@@ -727,13 +819,41 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             for m in seeds:
                 if m != n:
                     others |= seeds[m]
-            for m, t in trees.items():
-                others |= t
             w0 = float(widths.get(n, max(0.3, sw_width)))
+            cost = None
+            if nego is None:
+                for m, t in trees.items():
+                    others |= t
+            else:
+                occ = np.zeros((ny, nx))
+                for m in order:
+                    if m == n:
+                        continue
+                    t = trees.get(m, (nego["prev"] or {}).get(m))
+                    if t is not None:
+                        occ += _dilate(t & ~seeds[m], c_px + w0 / 2 / h)
+                cost = 1.0 + nego["hist"] + nego["pfac"] * occ
             fill_ok = inR & ~_dilate(others, c_px) & nok[n]
             comps = _components(seeds[n])
             tree = comps[0].copy() if comps else np.zeros((ny, nx), bool)
             left = comps[1:]
+            # pieces joined off this layer are one piece: those holding a through via or through-hole pad of a net
+            # with a plane (through the plane), and those touching one fill polygon of a staying zone of the net
+            # (through that fill outside R); the largest group is the tree, the rest still need a route or a via
+            groups = [joins[n]] if n in plane_nets and n in joins else []
+            groups += zgroups.get(n) or []
+            if groups and len(comps) > 1:
+                merged = []
+                for c in comps:
+                    hit = [i for i, gm in enumerate(merged) if any((c & g).any() and (gm & g).any() for g in groups)]
+                    if hit:
+                        merged[hit[0]] |= c
+                        for i in sorted(hit[1:], reverse=True):
+                            merged[hit[0]] |= merged.pop(i)
+                    else:
+                        merged.append(c.copy())
+                merged.sort(key=lambda m: -int(m.sum()))
+                tree, left = merged[0], merged[1:]
             centre = {}
             while left:
                 best = None
@@ -742,10 +862,15 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                     if w not in centre:                         # `others` is fixed while this net routes
                         centre[w] = inR & ~_dilate(others, c_px + w / 2 / h) & ~_dilate(~nok[n], w / 2 / h)
                     got = None
-                    for k, path in enumerate(_route_many(centre[w], tree, left)):
-                        if path is not None and (got is None or path.sum() < got[1].sum()):
-                            got = (k, path)
-                    return got
+                    if cost is None:
+                        for k, path in enumerate(_route_many(centre[w], tree, left)):
+                            if path is not None and (got is None or path.sum() < got[1].sum()):
+                                got = (k, path)
+                        return got
+                    for k, pc in enumerate(_route_cost(centre[w], tree, left, cost)):
+                        if pc is not None and (got is None or pc[1] < got[2]):
+                            got = (k, pc[0], pc[1])
+                    return got[:2] if got is not None else None
                 w, best = _widest(w0, probe)
                 if best is None:
                     break
@@ -753,6 +878,13 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 notes["narrowed"] += int(w < w0)
                 tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
                 left.pop(k)
+            if left and nego is not None:
+                # vias and jumpers for what is left keep clear of the other nets' routes as they stand
+                for m in order:
+                    t = trees.get(m, (nego["prev"] or {}).get(m)) if m != n else None
+                    if t is not None:
+                        others |= t
+                fill_ok = inR & ~_dilate(others, c_px) & nok[n]
             for comp in left:
                 if n in plane_nets:
                     # a via beside the piece: the nearest pixel where a via disk fits in free space touching it
@@ -837,10 +969,23 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                 queue.append([info["sw"], n] + [m for m in rest if m != info["sw"]])
             queue.append([n] + rest)
     _k, trees, notes, order = best
-    if best[0][0] and (jumper is not None or ko):
+    if best[0][0]:
+        # pieces walled off by other nets' routes: negotiate (PathFinder): every net takes its cheapest route, a
+        # route through another net's costs more each round they overlap, until none overlaps; a net with another
+        # way gives way to one without. Connections come before pour area (the pour takes what is left).
+        ng = _negotiate(route_all, order, trees, best[0])
+        if ng is not None:
+            trees, notes = ng
+    if sum(notes["unreached"].values()) and (jumper is not None or ko):
         # pieces no order reaches on this layer: jumpers through the other layer (PST13 repair "add a via")
-        trees, notes = route_all(order, allow_jumper=True)
+        if notes.get("_nego") is not None:
+            t2, n2 = route_all(order, allow_jumper=True, nego=notes["_nego"])
+            if not _overlaps(t2).any():
+                trees, notes = t2, dict(n2, _nego=notes["_nego"])
+        else:
+            trees, notes = route_all(order, allow_jumper=True)
     notes["orders_tried"] = log
+    notes["_raster"] = dict(trees=trees, seeds=seeds, foe=foe, inR=inR, x0=x0, y0=y0, h=h)   # (diagnostics)
     # pour: geodesic nearest tree, a clearance band between nets, the switch node kept to its corridor
     pour_nets = [n for n in order if n != info["sw"]]
     blocked = foe | trees.get(info["sw"], np.zeros((ny, nx), bool))
@@ -908,6 +1053,7 @@ class ViaCheck:
         self.clr = clearance
         self.hclr = max(clearance, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0,
                         float(getattr(r, "hole_to_hole", 0.0) or 0.0) if r else 0.0)
+        self.hole_cu = float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0   # hole to other copper
         cu, holes = [], []
         for t in board.tracks:
             if t.net != net and t.uuid not in removed:
@@ -934,6 +1080,8 @@ class ViaCheck:
         for k in board.keepouts:                     # rule areas that keep out vias
             if k.vias and k.outline is not None:
                 cu.append(k.outline)
+        for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
+            cu += footprint_copper(board, L)         # no-net footprint copper (net-tie bridges, logos)
         cu += list(extra or ()) + list(banned or ())
         if pads_block if pads_block is not None else _VIP.get() == "forbid":
             # via-in-pad forbidden: every SMD pad (any net, the via's own included) is an obstacle for a via's barrel
@@ -956,7 +1104,8 @@ class ViaCheck:
         p = Point(x, y)
         if self.inside is not None and not self.inside.contains(p.buffer(self.size / 2)):
             return False
-        if self.cu is not None and self.cu.intersects(p.buffer(self.size / 2 + self.clr)):
+        if self.cu is not None and (self.cu.intersects(p.buffer(self.size / 2 + self.clr)) or
+                                    self.cu.intersects(p.buffer(self.drill / 2 + self.hole_cu))):
             return False
         if self.holes is not None and self.holes.intersects(p.buffer(self.drill / 2 + self.hclr)):
             return False
@@ -1398,11 +1547,19 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     # around the piece)
     pj = {n: [Point(v.x, v.y).buffer(v.size / 2) for v in b.vias if v.net == n and v.uuid not in gone] +
           [_pp(fp, p, L) for fp in b.footprints for p in fp.pads if p.net == n and p.drill] for n in planes}
+    # staying zones of the stage nets on the layer: their KiCad fill polygons (each one copper outside R)
+    stay = [z for z in b.zones if z.net in info["nets"] and L in (z.layers or []) and z.uuid not in set(rm_z)
+            and z.outline is not None and not (z.name or "").startswith(STAGE_ZONE_PREFIX)]
+    zj = {}
+    for n in info["nets"]:
+        for g in ((fills or {}).get(n) or {}).get(L) or []:
+            if g.intersects(R) and any(z.net == n and z.outline.contains(g.representative_point()) for z in stay):
+                zj.setdefault(n, []).append(g)
     jumper = dict(layer=L2, check=check_for, width=lambda n: _track_spec(b, n)[0], clearance=clr, foes=foes2, pitch=vp)
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
-                             jumper=jumper, via_pitch=vp, plane_joins=pj)
+                             jumper=jumper, via_pitch=vp, plane_joins=pj, zone_joins=zj)
     # open pieces first (an open net is illegal), then jumpers (legal, but a detour through the other layer)
     bad = (sum(notes["unreached"].values()), len(notes.get("jumpers") or []))
     if any(bad):
@@ -1418,7 +1575,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          plane_nets=planes, via_r=size / 2 + clr, via_check=checks, fills=fills,
                                          route_first=route_first, slack=slack, keepouts=keepouts,
                                          removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
-                                         via_pitch=vp, plane_joins=pj)
+                                         via_pitch=vp, plane_joins=pj, zone_joins=zj)
             if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
@@ -1494,6 +1651,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
                 hinted_vias=len(hinted), thermal_halos=n_halo, ports=n_ports,
+                negotiated=int(notes.get("negotiated") or 0),
                 through_keepout=dict(notes.get("through_keepout") or {}), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
                 satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
