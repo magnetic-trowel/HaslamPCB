@@ -116,9 +116,11 @@ def conflicts(board, plan):
     return why
 
 
-def hold(src, dst, modules, log=print):
+def hold(src, dst, modules, log=print, overlap_ok=False):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
-    Returns {held: [{cell, anchor, zones, vias, unmatched}], skipped: [{cell, why}]}."""
+    overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
+    around it (haslam.joint.stages: the held parts are locked and the module's keep-outs keep footprints off its
+    copper). Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped: [{cell, why}]}."""
     from haslam.board.kicad_file import load
     from haslam.module import apply, plan
     cur = Path(dst).with_suffix(".hold0.kicad_pcb")
@@ -135,18 +137,54 @@ def hold(src, dst, modules, log=print):
             continue
         why = conflicts(b, p)
         if p["unmatched"]:
-            why.append(f"{len(p['unmatched'])} slot(s) unmatched")
-        if why:
+            rep["skipped"].append(dict(cell=cell, why=[f"{len(p['unmatched'])} slot(s) unmatched"] + why[:8]))
+            log(f"stage {cell}: not held ({len(p['unmatched'])} slot(s) unmatched)")
+            continue
+        if why and not overlap_ok:
             rep["skipped"].append(dict(cell=cell, why=why[:8]))
             log(f"stage {cell}: not held ({'; '.join(why[:3])})")
             continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         r = apply(str(cur), str(nxt), str(f), anchor)
-        rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"]))
+        rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
+                                conflicts=why[:8]))
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
     return rep
+
+
+def board_conflicts(board_path, modules, cells):
+    """conflicts() of each held module on the board as it now stands: {cell: [why]} for cells with any."""
+    from haslam.board.kicad_file import load
+    from haslam.module import plan
+    b = load(str(board_path))
+    out = {}
+    for _f, m in modules:
+        cell = (m.get("source") or {}).get("cell")
+        if cell in cells:
+            why = conflicts(b, plan(b, m, m["anchor"]["ref"]))
+            if why:
+                out[cell] = why[:8]
+    return out
+
+
+KEEPOUT_NAME = "module keep-out"      # haslam.module.apply's footprint keep-outs over the module copper
+
+
+def drop_keepouts(src, dst):
+    """dst = src without haslam.module's footprint keep-outs (placement-only: the routed board does not carry them)."""
+    from haslam.route.critical_write import _blocks, _eat_newline
+    text = Path(src).read_text(encoding="utf-8")
+    out, pos, n = [], 0, 0
+    for _h, a, b in _blocks(text, ("zone",)):
+        if f'(name "{KEEPOUT_NAME}")' in text[a:b]:
+            out.append(text[pos:a])
+            pos = _eat_newline(text, b)
+            n += 1
+    out.append(text[pos:])
+    Path(dst).write_text("".join(out), encoding="utf-8")
+    return n
 
 
 def held_cells(rep):

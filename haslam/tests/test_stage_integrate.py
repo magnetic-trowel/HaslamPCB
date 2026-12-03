@@ -96,3 +96,11 @@ def test_stage_macro_dissolves_overlapping_macros():
     assert st.anchor == 0 and sorted(st.members) == [0, 1, 2] and len(st.layouts) == 1
     assert st.layouts[0].offsets[1] == (10, 0, 1) and st.structs == ["s1"]
     assert stage_macro(P, macros, dict(mod, anchor=dict(ref="U9"))) == "anchor not on the board"
+
+
+def test_drop_keepouts(tmp_path):
+    src = tmp_path / "a.kicad_pcb"
+    src.write_text('(kicad_pcb\n\t(zone\n\t\t(name "module keep-out")\n\t)\n\t(zone\n\t\t(name "haslam-pst:c:vin")\n\t)\n)\n')
+    assert SI.drop_keepouts(src, tmp_path / "b.kicad_pcb") == 1
+    t = (tmp_path / "b.kicad_pcb").read_text()
+    assert "module keep-out" not in t and "haslam-pst:c:vin" in t

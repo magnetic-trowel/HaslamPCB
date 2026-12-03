@@ -211,7 +211,8 @@ class HaslamStages:
             _project(self.input, out)
         rep = res.report
         if smods:
-            self._hold(out, smods, rep)
+            res = self._hold(out, smods, res, seed, time_s, opts, board)
+            rep = res.report
         for h in rep.get("hazards") or []:
             if h.get("code") == "input_locked_errors":
                 self.place_hz[h["code"]] = h
@@ -236,24 +237,59 @@ class HaslamStages:
                                stops=place_stops(rep)))
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
 
-    def _hold(self, placed, mods, place_rep):
-        """M3: the stages' hot-loop copper written at their placed anchors (haslam.stage.integrate.hold), in place."""
+    def _hold(self, placed, mods, res, seed, time_s, opts, board):
+        """M3: the stages' hot-loop copper written at their placed anchors (haslam.stage.integrate.hold), in place.
+        Where other parts lie on a held stage, they are placed again around it: a second placement of the board with
+        the stage parts locked and the module's footprint keep-outs over its copper (the placer's obstacles), at the
+        same time as the first (reported as replace_s: extra work only on boards that need it). Cells still in conflict
+        after that are not held. Returns the placement result in use."""
+        from haslam.place.pipeline import place
         from haslam.route import critical_write as W
         from haslam.stage import integrate as SI
         before = {r["uuid"] for r in W.routing(placed)}
         held = Path(placed).with_name("stage_held.kicad_pcb")
+        lg = lambda m: self.log(f"stage: {m}")
+        self.stage_report["layouts"] = res.report.get("stage_module_layouts")
         try:
-            r = SI.hold(placed, held, mods, log=lambda m: self.log(f"stage: {m}"))
+            r = SI.hold(placed, held, mods, log=lg, overlap_ok=True)
+            cells = SI.held_cells(r)
+            clash = {h["cell"] for h in r["held"] if h.get("conflicts")}
+            if clash:
+                t0 = clock_now()
+                _project(self.input, held)
+                o2 = {k: v for k, v in opts.items() if k not in ("stage_module_dir", "stage_rigid")}
+                res2 = place(self._load(held), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"),
+                             workers=1, log=lambda m: self.log(f"place (around stages): {m}"),
+                             edge_mate=bool(self.opts.get("edge_mate")), angle_step=self.opts.get("angle_step") or None,
+                             board_path=str(held), opts=o2)
+                re_ = Path(placed).with_name("stage_replaced.kicad_pcb")
+                if res2.poses:
+                    self._write_poses(held, re_, res2.poses)
+                else:
+                    shutil.copy2(held, re_)
+                left = SI.board_conflicts(re_, mods, cells)
+                r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
+                                    conflicts_after=left)
+                if left:            # still on top of a stage: hold none of the clashing cells (default flow there)
+                    keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in left]
+                    r2 = SI.hold(placed, held, keep, log=lg)
+                    r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
+                        dict(cell=c, why=["after placing again: " + w for w in left[c]]) for c in left]
+                else:
+                    shutil.copy2(re_, held)
+                    res = res2
+            SI.drop_keepouts(held, held)
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
             self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
-            return
+            return res
         shutil.copy2(held, placed)
         _project(self.input, placed)
-        self.stage_report.update(hold=r, layouts=place_rep.get("stage_module_layouts"))
+        self.stage_report.update(hold=r)
         self._stage_cells = SI.held_cells(r)
         self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]
         self._stage_locks = {x["uuid"] for x in W.routing(placed) if x["locked"] and x["uuid"] not in before}
+        return res
 
     def _stage_route(self, lay, seed, time_s):
         """M3 route: the soft-copper price, PST9 port rounds (each with an equal share of the route's budget), the best
