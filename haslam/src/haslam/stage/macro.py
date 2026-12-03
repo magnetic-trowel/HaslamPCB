@@ -76,7 +76,8 @@ def export(board_path, cell, margin=1.0):
             soft = z.name.endswith(SOFT_ZONE_SUFFIX)
             item = dict(layer=z.layers[0], net=role(z.net), priority=z.priority,
                         name=z.name if soft else f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{role(z.net)}",
-                        outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords])
+                        outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords],
+                        holes=[[list(_local(anchor, x, y)) for x, y in h.coords] for h in z.outline.interiors])
             m["soft" if soft else "copper"].append(item)
     R = region_of(b, info, margin)
     nets = set(info["nets"])

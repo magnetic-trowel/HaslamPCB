@@ -12,7 +12,8 @@ A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint'
   those roles' nets on its pads; its pose is fitted so each of its pads lands on its role's point (rotation searched in
   1 degree steps, position by least squares), and the best fit within fit_tol wins.
 - copper: [{"layer": "F.Cu", "net": role, "outline": [[x, y], ...]}]: written as zones (solid pad connection,
-  priority `priority`), filled by KiCad like any zone; an item may carry its own "name" and "priority".
+  priority `priority`), filled by KiCad like any zone; an item may carry its own "name", "priority" and "holes"
+  ([[x, y], ...] each: the zone's own holes, e.g. around another net's via).
 - vias: [{"x", "y", "net": role, "size", "drill"}], written locked; by default only those on the module's own copper
   of their net (the rest stitch the reference board's planes), and none on or near a held part's pad of another net.
 - every copper piece, less the held parts' courtyards, also becomes a rule area that keeps
@@ -141,16 +142,18 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         n = role_net.get(c["net"])
         if n is None:
             continue
-        z = dict(net=n, layer=flip(c["layer"]), outline=[B(x, y) for x, y in c["outline"]])
+        z = dict(net=n, layer=flip(c["layer"]), outline=[B(x, y) for x, y in c["outline"]],
+                 holes=[[B(x, y) for x, y in h] for h in c.get("holes") or []])
         for k in ("name", "priority"):          # optional: the zone's own name and fill priority (haslam.stage.macro)
             if c.get(k) is not None:
                 z[k] = c[k]
         if inside is not None:
             from shapely.geometry import Polygon
-            g = Polygon(z["outline"]).buffer(0).intersection(inside)
+            g = Polygon(z["outline"], z["holes"]).buffer(0).intersection(inside)
             for piece in getattr(g, "geoms", [g]):
                 if piece.geom_type == "Polygon" and piece.area > 1e-6:
-                    zones.append(dict(z, outline=[list(c) for c in piece.exterior.coords][:-1]))
+                    zones.append(dict(z, outline=[list(c) for c in piece.exterior.coords][:-1],
+                                      holes=[[list(c) for c in h.coords][:-1] for h in piece.interiors]))
             continue
         zones.append(z)
     # the held parts' pads at their new poses: a module via on (or within via_clearance of) a pad of another net is
@@ -261,9 +264,13 @@ for z in s["zones"]:
     zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     zone.SetIsRuleArea(False)
     ol = zone.Outline()
-    ol.NewOutline()
+    oi = ol.NewOutline()
     for x, y in z["outline"]:
-        ol.Append(mm(x), mm(y))
+        ol.Append(mm(x), mm(y), oi, -1)
+    for h in z.get("holes") or []:
+        hi = ol.NewHole(oi)
+        for x, y in h:
+            ol.Append(mm(x), mm(y), oi, hi)
     zone.SetZoneName(z.get("name") or "module")
     b.Add(zone)
 for k in s.get("keepouts", []):

@@ -98,7 +98,7 @@ def conflicts(board, plan):
         for c in getattr(f, "courtyard", None) or []:
             for piece in getattr(c, "geoms", [c]):
                 held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
-    zones = [(z["layer"], Polygon(z["outline"]).buffer(0)) for z in plan["zones"]]
+    zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
     inside = board_inside(board)
     if inside is not None:
@@ -147,7 +147,7 @@ def _held_geometry(board, plan_, parts_only=False):
         for c in getattr(f, "courtyard", None) or []:
             for piece in getattr(c, "geoms", [c]):
                 geo.append(Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]))
-    zones = [Polygon(z["outline"]).buffer(0) for z in plan_["zones"]]
+    zones = [Polygon(z["outline"], z.get("holes") or []).buffer(0) for z in plan_["zones"]]
     cy = unary_union([g for g in geo if g.is_valid and not g.is_empty])
     return cy if parts_only else unary_union([cy] + [g for g in zones if not g.is_empty])
 
