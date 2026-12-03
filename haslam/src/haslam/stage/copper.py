@@ -415,7 +415,13 @@ def margin_edges(board, clearance=None):
     return g.buffer(max(clearance, 0.01))
 
 
-def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=()):
+def pour_keepouts(board, layer, R):
+    """Rule areas on `layer` that keep out copper pours but allow tracks (inside R): [Polygon]."""
+    return [k.outline for k in board.keepouts if k.copperpour and not k.tracks and k.outline is not None
+            and (not k.layers or layer in k.layers or any("*" in x for x in k.layers)) and k.outline.intersects(R)]
+
+
+def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=(), pour_keepouts=True):
     """Other nets' copper on the layer inside R (pads, tracks, vias), and no-net pads. Other nets' zones count by
     their KiCad fill (`fills`: {net: {layer: [Polygon]}}, haslam.route.critical_recheck.fills_of) when given,
     else by their outline (an outline overstates a zone that higher-priority zones cut). Tracks in `removed` (uuids)
@@ -442,9 +448,10 @@ def _foes(board, info, R, fills=None, removed=(), extra=(), exclude=()):
     for v in board.vias:
         if v.net not in nets and R.intersects(Point(v.x, v.y).buffer(v.size / 2)):
             g.append(Point(v.x, v.y).buffer(v.size / 2))
-    # rule areas on the layer that keep out tracks or pours: no stage copper there
+    # rule areas on the layer that keep out tracks or pours: no stage copper there (pour_keepouts=False: areas that
+    # keep out pours only are left to the caller, which may cross them with tracks)
     for k in board.keepouts:
-        if (k.tracks or k.copperpour) and k.outline is not None and \
+        if (k.tracks or (k.copperpour and pour_keepouts)) and k.outline is not None and \
                 (not k.layers or L in k.layers or any("*" in x for x in k.layers)) and k.outline.intersects(R):
             g.append(k.outline)
     # other nets' zones on the layer (their fill must keep reaching its pads: a stage pour never takes their space)
@@ -690,12 +697,15 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     join it to its plane). New vias keep `via_pitch` apart."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
-    foes = _foes(board, info, R, fills, removed, extra_foes)
+    foes = _foes(board, info, R, fills, removed, extra_foes, pour_keepouts=False)
     x0, y0, x1, y1 = R.bounds
     h = grid
     nx, ny = max(1, int(math.ceil((x1 - x0) / h))), max(1, int(math.ceil((y1 - y0) / h)))
     inR = _rasterize(R, x0, y0, nx, ny, h)
     foe = _rasterize(foes, x0, y0, nx, ny, h) if foes is not None else np.zeros((ny, nx), bool)
+    # pour-only keepouts: routes may cross them (written as tracks there), pours may not
+    pk = pour_keepouts(board, info["layer"], R)
+    pko = _rasterize(unary_union(pk), x0, y0, nx, ny, h) if pk else np.zeros((ny, nx), bool)
     seeds = {}
     for n in info["nets"]:
         geoms = [pp for _fp, _p, pp in _net_pads(board, info, n, R)] + list(kept.get(n) or [])
@@ -994,6 +1004,19 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                         break
                     k, path = best
                     notes["narrowed"] += int(w < w0)
+                    if (path & pko).any():
+                        # it crosses a rule area that keeps pours out: there it is a track of its width
+                        pts = _route_pts(centre[w], tree, left[k]) or []
+                        if len(pts) >= 2:
+                            pm = np.zeros((ny, nx), bool)
+                            for iy, ix in pts:
+                                pm[iy, ix] = True
+                            path = path | pm
+                            xy = [(x0 + (ix + 0.5) * h, y0 + (iy + 0.5) * h) for iy, ix in pts]
+                            cs = list(LineString(xy).simplify(h * 0.5).coords)
+                            notes.setdefault("ko_tracks", []).extend(
+                                (n, info["layer"], w, tuple(a), tuple(b_)) for a, b_ in zip(cs[:-1], cs[1:])
+                                if math.dist(a, b_) > 1e-4)
                     tree |= (_dilate(path, w / 2 / h) & (fill_ok | seeds[n])) | left[k]
                     left.pop(k)
             connect()
@@ -1120,7 +1143,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         for m in order:
             if m != n:
                 others |= seeds[m] | trees[m]
-        ok = inR & ~_dilate(others, c_px) & nok[n]
+        ok = inR & ~_dilate(others, c_px) & nok[n] & ~pko
         D[n] = _geodesic(ok, trees[n]) * h - float(weights.get(n, 0.0))
     out = {}
     for n in order:
@@ -1131,6 +1154,7 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             m |= np.isfinite(dn) & (dn + clearance + slack <= rest)
         if n in ko:
             m &= ~ko[n] | notes["_forced"].get(n, np.zeros((ny, nx), bool))   # routes laid through the keepouts
+        m &= ~pko                            # no pour in a pour keepout (routes there are tracks: ko_tracks)
         g = _mask_polys(m & inR, x0, y0, h)
         if g is not None and not g.is_empty:
             out[n] = g.buffer(0)
@@ -1566,7 +1590,7 @@ def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
     # staying stage pour refills around the track), their pads, tracks and vias are
     stage = set(info["nets"])
     fl = {n: v for n, v in (fills or {}).items() if n not in stage}
-    foes = _foes(board, dict(info, nets=[net]), win, fl, gone, extra)
+    foes = _foes(board, dict(info, nets=[net]), win, fl, gone, extra, pour_keepouts=False)
     x0, y0, x1, y1 = win.bounds
     h = grid
     nx, ny = max(1, int(math.ceil((x1 - x0) / h))), max(1, int(math.ceil((y1 - y0) / h)))
@@ -1700,6 +1724,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
+    added += list(notes.get("ko_tracks") or [])          # routes across pour-only rule areas
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
     # thermal halos: a pour that reaches into the halo of its own net's pad, where a staying zone of that net has a
     # thermal relief, takes all of the halo (prevention of KiCad's starved_thermal; thermal_halos)
