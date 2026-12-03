@@ -980,7 +980,35 @@ class HaslamStages:
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
         os.replace(part, output)
-        return dict(moved=len(moved), output=str(output))
+        out = dict(moved=len(moved), output=str(output))
+        if self._stage_mods:
+            out["stage_check"] = self._stage_check(output)
+        return out
+
+    def _stage_check(self, output):
+        """M3: KiCad's verdict on the delivered board as the benchmark judges it (kicad-cli DRC with zone refill, the
+        task's project rules beside a copy in the work directory; the output itself is not touched): unconnected
+        count and errors by type, so a stage run's report states its delivered connectivity, not the route's."""
+        import json as _json
+        from haslam.route import drc as D
+        d = self.wd / "stage_check"
+        d.mkdir(parents=True, exist_ok=True)
+        b = d / "delivered.kicad_pcb"
+        shutil.copy2(output, b)
+        _project(self.input, b)
+        try:
+            rep = D.run(str(b), str(d / "drc.json"), cache=False)
+        except Exception as e:  # noqa: BLE001 - a check: reported, never changes the output
+            return dict(error=f"{type(e).__name__}: {e}")
+        errs = {}
+        for v in rep.get("violations") or []:
+            if v.get("severity") == "error":
+                errs[v["type"]] = errs.get(v["type"], 0) + 1
+        res = dict(unconnected=len(rep.get("unconnected_items") or []), errors=sum(errs.values()), errors_by_type=errs)
+        self.log(f"stage: delivered board, KiCad with zone refill: {res['unconnected']} unconnected, "
+                 f"{res['errors']} errors {errs}")
+        (d / "check.json").write_text(_json.dumps(res))
+        return res
 
 
 def _courtyard(fp, *pose):
