@@ -72,7 +72,7 @@ def test_a_self_powered_module_heats_the_board_with_no_dc_flow(tmp_path):
     from haslam.excite import heat as HT
     heat = HT.part_heat(bd, pl, {pl.self_loads[0]["key"]: 0.036}, {}, {})
     assert heat == {"U1": pytest.approx(0.18)}
-    assert any(p.subject == "heat:U1" and p.name == "theta_jb" for p in HT.params(bd, pl, {}, intent))
+    assert any(p.subject == "heat:U1" and p.name == "R_jp" for p in HT.params(bd, pl, {}, intent))
 
 
 def test_split_footprints_are_one_part_and_a_module_that_regulates_is_also_a_load(tmp_path):
