@@ -179,5 +179,5 @@ def stage_macro(P, macros, module):
     structs = [s for m in hit for s in m.structs]
     macros[:] = [m for m in macros if m not in hit]
     macros.append(clusters.Macro(members=list(off), anchor=a, layouts=[clusters._layout(P, off, 0.0)],
-                                 structs=structs, anchored=False))
+                                 structs=structs, anchored=False, rigid=True))
     return None

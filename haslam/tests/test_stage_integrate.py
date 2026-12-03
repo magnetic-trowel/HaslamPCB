@@ -93,7 +93,7 @@ def test_stage_macro_dissolves_overlapping_macros():
     assert stage_macro(P, macros, mod) is None
     assert keep in macros and other not in macros
     st = macros[-1]
-    assert st.anchor == 0 and sorted(st.members) == [0, 1, 2] and len(st.layouts) == 1
+    assert st.anchor == 0 and sorted(st.members) == [0, 1, 2] and len(st.layouts) == 1 and st.rigid
     assert st.layouts[0].offsets[1] == (10, 0, 1) and st.structs == ["s1"]
     assert stage_macro(P, macros, dict(mod, anchor=dict(ref="U9"))) == "anchor not on the board"
 

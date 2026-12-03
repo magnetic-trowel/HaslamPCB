@@ -196,6 +196,8 @@ class Annealer:
             for i in m.members:
                 if i in self.movset:
                     self.macro_of[i] = mi
+        # members of rigid macros (haslam.stage.macro.stage_macro; none by default): never a swap partner
+        self._rigid_parts = {i for m in self.macros if getattr(m, "rigid", False) for i in m.members}
         # ---- equal-footprint swap classes
         cls = {}
         for i in self.active:
@@ -646,8 +648,8 @@ class Annealer:
         i = self.active[rng.randrange(len(self.active))]
         u = rng.random()
         mi = self.macro_of.get(i)
-        if mi is not None and u < 0.25:
-            return self._macro_move(mi, r)
+        if mi is not None and (u < 0.25 or getattr(self.macros[mi], "rigid", False)):
+            return self._macro_move(mi, r)          # a rigid macro (a held power stage) moves only whole
         if u < 0.62:
             X = self.X[i] + rng.randint(-r, r)
             Y = self.Y[i] + rng.randint(-r, r)
@@ -664,12 +666,13 @@ class Annealer:
             return (i,), [(X, Y, k1)], kind
         # swap: an equal footprint if there is one, else any part on the same side
         cls = self.swap_class.get(i)
+        rig = self._rigid_parts
         if cls and rng.random() < 0.7:
             j = cls[rng.randrange(len(cls))]
-            if j != i:
+            if j != i and j not in rig:
                 return (i, j), [(self.X[j], self.Y[j], self.K[j]), (self.X[i], self.Y[i], self.K[i])], "swap_equal"
         j = self.active[rng.randrange(len(self.active))]
-        if j == i or self.side[j] != self.side[i]:
+        if j == i or self.side[j] != self.side[i] or j in rig:
             X = self.X[i] + rng.randint(-r, r)
             Y = self.Y[i] + rng.randint(-r, r)
             X, Y = self._clamp(i, X, Y, self.K[i])

@@ -100,6 +100,12 @@ def conflicts(board, plan):
                 held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
     zones = [(z["layer"], Polygon(z["outline"]).buffer(0)) for z in plan["zones"]]
     why = []
+    inside = board_inside(board)
+    if inside is not None:
+        for s0, g in held_cy:
+            if not inside.buffer(1e-3).contains(g):
+                why.append("a held part off the board")
+                break
     for f in board.footprints:
         if f.uuid in held:
             continue
@@ -154,10 +160,16 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             rep["skipped"].append(dict(cell=cell, why=why[:8]))
             log(f"stage {cell}: not held ({'; '.join(why[:3])})")
             continue
+        fp_at = {f.uuid: (f.x, f.y) for f in b.footprints}
+        snap = max((math.dist(fp_at[u], mv[:2]) for u, mv in p["moves"].items() if u in fp_at), default=0.0)
+        if any(w == "a held part off the board" for w in why):
+            rep["skipped"].append(dict(cell=cell, why=why[:8], snap_mm=round(snap, 2)))
+            log(f"stage {cell}: not held (a held part would be off the board; snap {snap:.1f} mm)")
+            continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         r = apply(str(cur), str(nxt), str(f), anchor, inside=inside)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
-                                conflicts=why[:8]))
+                                conflicts=why[:8], snap_mm=round(snap, 2)))
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
