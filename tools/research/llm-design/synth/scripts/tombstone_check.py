@@ -19,7 +19,8 @@ relief against a thin track is not flagged: thermal relief is the usual remedy.
 The rule is haslam/src/haslam/route/tombstone.py's judge(), shared with power_copper's selective necks (`--model
 ratio`, the default). `--model physics`: tombstone.judge_physics, the lands' reflow temperature difference at liquidus
 against what the part's size tolerates (docs/research/routing/tombstone-land-balance.md; each track a semi-infinite
-fin of its width here: haslam.route.pad_balance follows tracks outward for the finer measure). `--ramp` K/s.
+fin of its width here: haslam.route.pad_balance follows tracks outward for the finer measure). `--ramp` K/s, default
+the project's HASLAM_REFLOW_RAMP, else 3 (J-STD-020's maximum ramp-up).
 Prints one line per warning and a summary; --json writes {"checked": N, "warnings": [...]}. Exit 0.
 """
 from __future__ import annotations
@@ -131,7 +132,14 @@ def main(argv=None):
     board = pcbnew.LoadBoard(str(Path(a.board).resolve()))
     if not any(z.IsFilled() for z in board.Zones()):
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())    # router outputs store no fills (not saved)
-    n, rows = check(board, set(a.sizes.split(",")), a.model, a.ramp)
+    ramp = a.ramp
+    if ramp is None:        # the board's declared ramp (haslam.route.pad_balance.declared_process's project variable)
+        try:
+            tv = json.loads(Path(a.board).with_suffix(".kicad_pro").read_text()).get("text_variables") or {}
+            ramp = float(tv["HASLAM_REFLOW_RAMP"]) if tv.get("HASLAM_REFLOW_RAMP") else None
+        except (OSError, ValueError, TypeError):
+            ramp = None
+    n, rows = check(board, set(a.sizes.split(",")), a.model, ramp)
     for r in rows:
         print(f"WARN tombstone {r['ref']} ({r['size']}): {r['why']}")
     print(f"tombstone check: {len(rows)} of {n} small two-terminal parts with asymmetric pad copper")

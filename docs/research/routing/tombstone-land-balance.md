@@ -9,7 +9,8 @@ bench result. Not here: the torque table and the plane/heavy-part lumped model -
 [hv-and-manufacturing-physics § solder-joint physics](../../topics/physics/hv-and-manufacturing-physics.md#solder-joint-physics);
 power copper's land necks and selective necks -> [power-net-track-width W10](power-net-track-width.md); the width
 verdict -> `tools/research/llm-design/synth/scripts/width_check.py` (branch `width/physics-verdict`).
-Keys: tombstone land balance, land balance, reflow balance, land_unbalanced, pad_balance, balance neck, tombstone
+Keys: plan_remedy, widen the light land, ENTRY_OFFSET_MM, MARGIN 0.6, model variants, low_k_variant,
+thick_variant, HASLAM_REFLOW_RAMP, HASLAM_REFLOW_PASTY_K, reflow_ramp_k_s, declared_process, tombstone land balance, land balance, reflow balance, land_unbalanced, pad_balance, balance neck, tombstone
 physics judge, judge_physics, judge_by, plan_neck, wetting time difference, quasi-steady ramp, land lag, tau_b, fin
 decay length 5.5 mm, track fin conductance 2.49 mW/K per mm, MLCC body conductance, pasty range, allowed dT,
 torque ratio L^2, 3x heuristic, rwrz+neck_selective+balance, tombstone_physics
@@ -36,7 +37,8 @@ d6e95d1d).
 4. Tolerance used here [J: judgement, not measured]: the land temperature difference at the moment the first land
    reaches liquidus, `ΔT = r·|τ_A − τ_B|` (r ramp K/s), must stay under
    `ΔT_allow = ΔT_pasty · R(0805 MLCC) / R(part) = 2 K · (ρ/5.8)·(L/2 mm)²`: the 0805 MLCC gets the whole 2 K pasty
-   range, smaller or lighter parts less in proportion to their torque ratio.
+   range, smaller or lighter parts less in proportion to their torque ratio. r is the board's declared ramp, 3 K/s
+   when undeclared (B4.1).
 
 | Part | L mm | R (MLCC) | ΔT_allow MLCC K | ΔT_allow resistor K |
 |---|---|---|---|---|
@@ -83,7 +85,7 @@ balance `C·r = G_h·ℓ + Σ G_j·(ℓ − ℓ_j)` (ℓ the lag in K) is linear
 5. Solve the 2x2 system (`lags`) for τ_A, τ_B; `balance()` returns ΔT = r·(τ_A − τ_B) and the allowance;
    `judge_physics()` the message; `judge_by("ratio"|"physics")` selects the judge (`ratio` = the old `judge()`).
 
-### ΔT at liquidus, r = 2 K/s (MLCC; first land's copper | second land's)
+### ΔT at liquidus, r = 2 K/s (MLCC; first land's copper | second land's; x1.5 at the 3 K/s default)
 
 | Part | 0.25 \| 0.25 | pad-wide \| 0.2 | 1.0 \| 0.2 | 2.0 \| 0.2 | 4.0 \| 0.2 | solid pour \| 0.2 | relief \| 0.2 | solid \| relief | 0.2 \| nothing | allowed |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -118,60 +120,89 @@ thickness move ΔT by 2x either way; both are inputs (`BODY`, `Env(board_mm=)`),
    λ: power copper's 0.3 x 0.5 mm neck into a 2 mm track cuts ΔT only 1.46 → 1.21 K (0603) and 1.14 → 0.98 K
    (0402, still failing).
 
-## B4. The balancing neck (`tombstone.plan_neck`, `haslam.route.pad_balance`)
+## B4. Remedies: neck the heavy land, widen the light land, or both (`tombstone.plan_remedy`, `haslam.route.pad_balance`)
 
-1. For a part the physics judge fails: the late (heavy) land, if it has exactly one track (a tap: the part's own
-   current through it) whose first piece is a segment, gets its first L mm at width w. Shortest L first (0.25 mm
-   steps, ≤ 3 mm and ≤ the track's run to the next branch/via/pad), at that L the widest w (0.05 mm steps) down to
-   max(board min track width, NECK_FLOOR: 0201 0.15, 0402 0.20, 0603/0805 0.25, 1206 0.30 mm) that brings
-   |ΔT| ≤ 0.9·ΔT_allow.
-2. Electrical gate = the physics width verdict for a neck between two heat sinks: hottest rise
-   `T_∞·(1 − 1/cosh(m/2))`, `T_∞ = I²ρ/(A·G')`, `G'` the film that makes an infinitely long piece at its IPC-2221
-   ampacity rise the limit (10 K), `m = L/√(kA/G')`; and `I/A ≤ 280 A/mm²` (fusing in 1 s). A balancing neck that
-   fails it → hazard. Current: injections when given; else 0 A for a part with a ground-named pad or a pad on a net
-   no wider than the Default class (decap, pull-up, divider), and the heavy track's IPC ampacity otherwise (a series
-   part).
-3. Not necked, reported as hazard `land_unbalanced` (haslam.hazards, assembly): the late land solid in a pour (power
-   copper's), more than one track on it (the net passes through: a neck would carry the net's current), no neck
-   within the limits balances it, or the balancing neck fails the verdict.
-4. Edit: whole segments within L get width w; the segment where the neck ends is split (narrow piece pad side, uuid
-   derived). Copper only shrinks, ends are kept exactly: no clearance or connectivity can get worse; a KiCad DRC gate
-   drops all necks if anything is worse (none was on the bench).
-5. Typical necks (2 mm track vs 0.2 mm, MLCC, 0 A): 0603 0.35 x 0.75 mm; 0402 0.20 x 2.25 mm; 0201 0.15 x 2.75 mm;
-   0805 and 1206 need none. At 3 A the 0402/0201 necks fail the verdict (430 A/mm² at 0.2 mm) → hazard.
+1. Ramp: the board's declared reflow (`pad_balance.declared_process`): operating facts
+   `requirements.assembly.reflow_ramp_k_s` / `pasty_k`, else the project text variables `HASLAM_REFLOW_RAMP` /
+   `HASLAM_REFLOW_PASTY_K`, which haslamsynth writes from the board spec (`reflow_ramp_k_s`, `reflow_pasty_k`) or the
+   fab profile's optional `assembly` section (`haslamsynth.fab.process_variables`). Undeclared: **3 K/s**, J-STD-020's
+   maximum ramp-up (the designer does not control the oven, so the conservative end), and SAC305's 2 K. The judge, the
+   remedy and `tombstone_check.py --model physics` all use it.
+2. Candidates for a part the judge fails (late = heavy land, early = light land):
+   - neck: the heavy land's lone segment-led track narrowed over its first L mm (0.25 mm steps to 3 mm and to the end
+     of its run), widths in 0.1 mm steps down to max(board min track, NECK_FLOOR: 0201 0.15, 0402 0.20, 0603/0805
+     0.25, 1206 0.30 mm). Not when the heavy land is solid in a pour or has 2+ tracks (the net passes through it: a
+     neck would carry the net's current). Gated by the physics width verdict for a neck between two heat sinks:
+     rise `T_∞·(1 − 1/cosh(m/2))`, `T_∞ = I²ρ/(A·G')`, G' fitted so an infinitely long piece at its IPC-2221 ampacity
+     rises the limit (10 K), `m = L/√(kA/G')`, and `I/A ≤ 280 A/mm²`. Current: injections when given; else 0 A for a
+     part with a ground-named pad or a pad on a Default-width net, the heavy track's IPC ampacity otherwise.
+   - widen: the light land's segment-led track with the longest run widened over its first L mm (0.5-3 mm), widths
+     in 0.1 mm steps to 3 mm, but no wider than the land for the first ENTRY_OFFSET_MM = 0.3 mm (pad_entry's rule: a
+     track wider than its land enlarges the land: wicking, `land_enlarged_by_track`). Copper only added, so no
+     width-verdict risk; every new piece is checked exactly for clearance (`critical_space.Space.track_violations`).
+     Works whatever the heavy side is (a pour, a pass-through net, a current-carrying track).
+   - combo: any neck with any widening.
+3. Choice: the least copper changed (mm² removed plus added) whose worst |ΔT| over the model variants is at most
+   MARGIN x ΔT_allow, MARGIN = **0.6** (`--margin`). Variants (`tombstone.variants`): the body's conductivity at its
+   low end (MLCC 3, resistor 15 W/mK: B2's sensitivity, the largest model uncertainty) and, when the board's file has
+   no stackup, a 1.5x thicker board (2.4 mm) with each (pad_balance options `low_k_variant`, `thick_variant`). Why a
+   margin: a remedy sized to the allowance at nominal inputs flips back to a warning when the body conducts less,
+   the board is thicker or the oven ramps faster than assumed; 0.6 leaves room for a 1.7x error in ΔT.
+4. No candidate fits → hazard `land_unbalanced` (haslam.hazards, assembly) with the best reachable ΔT.
+5. Edit: each changed segment is replaced by its pieces at the new widths (ends kept exactly, uuids derived); a KiCad
+   DRC gate drops every remedy if anything is worse (never on the bench).
+6. A land's track chain ends at the first branch, via, other pad, arc or dead end, and the copper beyond stands in as a
+   terminal semi-infinite fin (via diameter, pad short side, the branches' widths summed, 0 at a dead end), which no
+   remedy changes; so a remedy is planned and re-measured on the same model.
 
-Use: `python -m haslam.route.pad_balance IN OUT [--injections I.json] [--ramp 2]`, `... check BOARD`; finish part
-`balance` (gate off, journal entries); harness post step `balance` (`haslam_arms.py --post rewiden,zones,balance`);
-`tombstone_check.py --model physics` (each track a semi-infinite fin: no chains under KiCad's Python).
+Unit cases (0603 MLCC, 1.5 vs 0.2 mm, 0 A, 3 K/s, both variants, board known): combo neck 0.3 x 1.25 + widen 1.7 x
+1.25 mm (3.1 mm²); widen only 2.2 x 2.5 mm (4.6 mm²); neck only: no fit (best 1.68 K of 0.77: the low-conductivity
+body variant needs the lands near-symmetric, which narrowing alone cannot reach).
+
+Use: `python -m haslam.route.pad_balance IN OUT [--injections I.json] [--ramp K/s] [--margin 0.6]`,
+`... check BOARD`; finish part `balance` (gate off, journal entries); harness post step `balance`
+(`haslam_arms.py --post rewiden,zones,balance`); `tombstone_check.py --model physics` (each track a semi-infinite fin:
+no chains under KiCad's Python; ramp from `--ramp`, else HASLAM_REFLOW_RAMP, else 3).
 
 ## B5. Bench: rwrz+neck_selective vs +balance (power_width_bench, seeds 1-3, --time 120)
 
 Replayed, not re-routed: `balance_replay.py` copies each finished `rwrz+neck_selective` run (routed and post-passed
 with the selective-neck code at d6e95d1d) and runs the `balance` post step (pad_balance with its DRC gate, then the
-harness gate; currents by the fallback rule, no injections) on its final board; both are rescored by
-`run_arm.py --rescore`. The routing is deterministic per board and seed and balance is the last step, so this is the
-arm's result if the routing reproduces (the queue on this host could not run the 24 re-routes).
+harness gate; currents by the fallback rule) on its final board; both are rescored by `run_arm.py --rescore`. The
+routing is deterministic per board and seed and balance is the last step, so this is the arm's result if the routing
+reproduces (the queue on this host could not run the 24 re-routes). The bench boards declare no ramp and have no
+stackup in the file: 3 K/s, and both variants apply.
 
-| arm (12 runs) | ratio warnings (tombstone_check) | physics warnings (pad_balance, tracks followed) | physics, tracks as semi-infinite fins (tombstone_check --model physics) | necks / mm | hazards | land entry mm per board | bench neck mm per board | width_check failing nets | DRC errors, unrouted |
+| arm (12 runs) | ratio warnings | physics @1 / @2 / @3 K/s | physics, tracks as plain fins (tombstone_check) | remedies (neck / widen / combo) | copper removed / added mm² | hazards | land entry mm per board | width_check failing nets | DRC errors, unrouted |
 |---|---|---|---|---|---|---|---|---|---|
-| rwrz+neck_selective | 51 | 16 | 22 | - | - | 38.7 | 8.26 | 12 | 0, 0 |
-| +balance | 38 | **3** | 9 | 13 / 5.0 | 3 | 37.3 | 8.26 | 12 | 0, 0 |
+| rwrz+neck_selective | 51 | 0 / 4 / 24 | 42 | - | - | - | 38.7 | 12 | 0, 0 |
+| +balance | 50 | 0 / 4 / 21 | 39 | 0 / 0 / 3 | 4.67 / 2.12 | 21 | 38.5 | 12 | 0, 0 |
 
-Per board (ratio / physics warnings, control → balance): buck_tssop 18/6 → 12/0, ldo_sot23 3/3 → 0/0, dense_cross 17/6 →
-13/2, obd_u301 13/1 → 13/1.
+1. Remedied: C5 (0603 bootstrap cap, 2 mm SW track against 0.2 mm BOOT) on buck_tssop s1, s2 and dense_cross s1, each
+   a combo (neck 0.3 x 0.75-1.0 mm on SW at 0 A, BOOT widened to 0.7-1.9 mm over 0.75-1.25 mm; 2.2-2.3 mm²).
+2. Hazards (21): no remedy reaches 0.6 x allowance in all four variants. Three causes:
+   - clearance (7): a balancing widening exists in the model but every one hits other copper: C8 on buck_tssop (3)
+     and dense_cross (2), R301 and C309 on obd_u301;
+   - reach (11): the light land's track stops at a via or branch within about 1 mm and the heavy side cannot be
+     necked enough (pass-through, short run, or the low-k variant): C5, C7, R1, R2 on buck_tssop / dense_cross, the
+     0402 R1 of ldo_sot23 (3), C312;
+   - nothing to change (3): no track on the light land or a light run under 0.5 mm, and no neck below the floor
+     (C305 twice, dense_cross s2 C7).
+   A same-net fill beside the light land (copper not along its track) is the remedy left for the last two; not built.
+3. Nothing got worse: DRC 0, unrouted 0, width_check 12 failing nets (obd_u301's own) in both, bench neck mm unchanged.
+4. Settings decide the count. Seed-1 boards (6 parts failing at 3 K/s), remedies / hazards by setting:
 
-1. The physics judge flags 16 of the 51 ratio warnings: 0603 MLCC decaps on a 1.5 mm GND track (C7, C8 on
-   buck_tssop and dense_cross, C309 on obd_u301 s3) and the ldo_sot23 0402 resistor R1 on its 1 mm VIN track.
-2. Necks: 13, all at 0 A (a decap or pull-up land), 0.25 x 0.25 mm on most 0603 (ΔT 1.28 → 1.15 K), 0.45 x 0.5 on one,
-   0.25 x 0.75 mm on the 0402 (0.40 → 0.31 K); all within 1 mm of the land, so the bench neck mm is unchanged, land
-   entry falls 1.4 mm per board. Kept by both DRC gates on every run; completion and width_check unchanged.
-3. Left as hazards (`land_unbalanced`): two lands the net passes through (2 tracks: dense_cross s2 C7, obd_u301 s3
-   C309) and one whose track branches 0.21 mm from the land (dense_cross s1 C8).
-4. The ratio heuristic still counts 38 (the 0603 resistors, and the necked parts it measures the same).
-5. **Margins are thin.** Every control failure is within 1.25x of its allowance (C7: 1.28 K against 1.28). The count
-   depends on the ramp: on the seed-1 boards the control fails 0 parts at 1 K/s, 5 at 2 K/s, 16 at 3 K/s, and the
-   necks sized at 2 K/s fix 2 of the 16 at 3 K/s. The judge's verdict on this bench is "marginal at a typical ramp";
-   the tolerance anchor (B1.4) and the ramp decide whether it fires.
+   | margin, variants | remedied | hazards |
+   |---|---|---|
+   | 0.6, low-k body + thick board (default) | 2 | 4 |
+   | 0.6, low-k body | 3 | 3 |
+   | 0.6, none | 5 | 1 |
+   | 0.9, none | 6 | 0 |
+
+   The 2.4 mm board variant alone triples the worst-case ΔT of a 1.5 mm vs 0.2 mm 0603 (1.44 → 5.1 K with the low-k
+   body). On a board whose stackup is declared it does not apply.
+5. Margins of the control: at 1 K/s no part fails, at 2 K/s 4, at 3 K/s 24 (all within 1.9x of the allowance). The
+   judge's verdict on this bench is "marginal at a typical ramp, a risk at the fastest allowed one".
 
 ## Open questions
 
@@ -192,4 +223,4 @@ Per board (ratio / physics warnings, control → balance): buck_tssop 18/6 → 1
   `tools/research/physics/tm_solder_reflow.py`; relief audit D7: [rule-genealogy R25](../../topics/physics/rule-genealogy-routing-style-dfm.md).
 - [C] Fin and sheet formulas: standard extended-surface conduction (Incropera, fins of uniform cross-section; 2-D
   radial fin K0/K1); width verdict film: `width_check.py` `film_g` (branch `width/physics-verdict`).
-- J-STD-020 (ramp-up ≤ 3 K/s) for the ramp range; the default 2 K/s is between it and EFD's 1 K/s.
+- J-STD-020 (ramp-up ≤ 3 K/s): the undeclared-ramp default (the conservative end; EFD advises ~1 K/s).

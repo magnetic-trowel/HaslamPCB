@@ -68,7 +68,10 @@ K_FR4 = 0.30             # W/(m K) through-plane FR-4
 CV_FR4 = 1850 * 1100.0   # J/(m^3 K) FR-4 (1850 kg/m^3, 1.1 kJ/(kg K))
 CV_PASTE = 2.0e6         # J/(m^3 K) solder paste (about half metal by volume, flux vehicle the rest)
 H_REFLOW = 80.0          # W/(m^2 K) forced-convection reflow (50-150; tm_solder_reflow.py uses 80)
-RAMP_K_S = 2.0           # K/s ramp through liquidus: EFD advises ~1 for tombstone-prone boards, J-STD-020 allows 3
+RAMP_K_S = 3.0           # K/s ramp through liquidus when the board declares none: J-STD-020's maximum ramp-up (the
+#                          conservative end; EFD advises ~1 for tombstone-prone boards). A declared ramp wins:
+#                          pad_balance.declared_ramp (operating facts requirements.assembly.reflow_ramp_k_s, project
+#                          text variable HASLAM_REFLOW_RAMP that haslamsynth writes from the board spec / fab profile)
 PASTY_K = 2.0            # K SAC305 solidus-liquidus 217-219 C (EFD SSL014): the window both ends' wetting overlaps in
 GAMMA = 0.5              # N/m molten SAC with flux (hv-and-manufacturing-physics, tombstoning torque)
 L_REF_MM = 2.0           # the 0805 MLCC (torque ratio 4.4): allowed dT = PASTY_K at this length and MLCC density
@@ -138,10 +141,12 @@ class Env:
         return gs * sh / (gs + sh) if gs > 0 else 0.0
 
 
-def land_node(size, kind, pad_w, pad_l, env):
-    """(C J/K, G_h W/K, G_v W/K, G_body W/K) of one land of a chip part (size '0603', kind 'C'|'R')."""
+def land_node(size, kind, pad_w, pad_l, env, k_body=None):
+    """(C J/K, G_h W/K, G_v W/K, G_body W/K) of one land of a chip part (size '0603', kind 'C'|'R'); k_body overrides
+    the body's conductivity (W/(m K))."""
     L, W, H = (v * 1e-3 for v in CHIP[kind].get(size, CHIP[kind]["0603"]))
     cv, kb, _rho = BODY[kind]
+    kb = k_body or kb
     a = pad_w * pad_l * 1e-6
     st = STENCIL_MM.get(size, 0.12) * 1e-3
     c = 0.5 * cv * L * W * H + CV_CU * a * env.cu + CV_PASTE * a * st
@@ -164,9 +169,9 @@ def copper_g(x, pad_w, pad_l, env):
     return g
 
 
-def lags(ga, gb, size, kind, pad_w, pad_l, env):
+def lags(ga, gb, size, kind, pad_w, pad_l, env, k_body=None):
     """(tau_A, tau_B) s: each land's lag behind the gas per K/s of ramp, with copper conductances ga, gb (W/K)."""
-    c, gh, gv, gb_ = land_node(size, kind, pad_w, pad_l, env)
+    c, gh, gv, gb_ = land_node(size, kind, pad_w, pad_l, env, k_body)
     a11, a22 = gh + gv + ga + gb_, gh + gv + gb + gb_
     b1, b2 = c + (gv + ga) * env.tau_b, c + (gv + gb) * env.tau_b
     det = a11 * a22 - gb_ * gb_
@@ -191,7 +196,7 @@ def balance(a, b, part, env=None):
     env = env or Env()
     pw, pl = part["pad_w"], part.get("pad_l") or part["pad_w"]
     ga, gb = copper_g(a, pw, pl, env), copper_g(b, pw, pl, env)
-    ta, tb = lags(ga, gb, part["size"], part["kind"], pw, pl, env)
+    ta, tb = lags(ga, gb, part["size"], part["kind"], pw, pl, env, part.get("k_body"))
     dt = env.ramp * (ta - tb)
     allow = allowed_dt(part["size"], part["kind"], env)
     return dict(tau_a=ta, tau_b=tb, dt=dt, allow=allow, ok=abs(dt) <= allow, g_a=ga, g_b=gb)
@@ -312,4 +317,138 @@ def plan_neck(heavy, light, part, path, amps=0.0, w_min=0.127, len_max=3.0, env=
         why += f" (best {best:.2f} K of {allow:.2f} K allowed)"
     if hot:
         why += f"; the balancing necks fail the physics width verdict at {amps:g} A"
+    return dict(hazard=why)
+
+
+# ------------------------------------------------------------------------------------------------- remedies
+# A part out of balance is fixed by the cheapest of: necking the heavy land's track (copper removed: the width verdict
+# at its current gates it), widening the light land's track beyond a short land-width entry (copper added: clearance
+# gates it, the caller's `legal`), or both. The remedy is sized with margin, not to the allowance: the lands must stay
+# under MARGIN x allowed at the declared ramp in every model variant (the uncertain inputs of the sensitivity in
+# docs/research/routing/tombstone-land-balance.md B2), so the warning does not come back when the body conducts less or
+# the board is thicker than assumed.
+MARGIN = 0.6             # remedy target: |dT| <= MARGIN x allowed in every variant
+K_BODY_LOW = {"C": 3.0, "R": 15.0}       # W/(m K): a low-capacitance MLCC (few electrodes), a thin resistor substrate
+ENTRY_OFFSET_MM = 0.3    # a widened track keeps the land's width this far out of the land (pad_entry: no wicking)
+WIDEN_MAX_MM = 3.0       # widest track the light-side remedy draws
+
+
+def variants(env, part, board_known=True, low_k=True):
+    """[(env, part)] a remedy must hold in: the model as given and with the body's conductivity at its low end; when
+    the board's thickness is not from a stackup, each again on a 1.5x thicker board."""
+    envs = [env]
+    if not board_known:
+        envs.append(Env(cu_mm=env.cu * 1e3, board_mm=env.board * 1e3 * 1.5, ramp=env.ramp, h=env.h, pasty=env.pasty))
+    parts = [part, dict(part, k_body=K_BODY_LOW[part["kind"]])] if low_k else [part]
+    return [(e, p) for e in envs for p in parts]
+
+
+def robust_dt(a, b, var):
+    """The largest |dT| (K) of a part's lands over the variants [(env, part)]."""
+    return max(abs(balance(a, b, p, e)["dt"]) for e, p in var)
+
+
+def widen_path(path, w, ln, entry_w, off=ENTRY_OFFSET_MM):
+    """path [(w, len), ...] with its first `off` mm at least min(w, entry_w) wide and on to `ln` mm at least w wide
+    (copper only added; the last piece runs on)."""
+    bounds = [(off, min(w, entry_w)), (ln, w)]
+    out, pos = [], 0.0
+    for i, (pw, pl) in enumerate(path):
+        last = i == len(path) - 1
+        end = max(pos + pl, ln) if last else pos + pl
+        a = pos
+        for c, cw in bounds:
+            if a < c and a < end:
+                b = min(c, end)
+                out.append((max(pw, cw), b - a))
+                a = b
+        if last:
+            out.append((pw, max(end - a, 0.0)))
+        elif a < end:
+            out.append((pw, end - a))
+        pos = end
+    return [p for p in out[:-1] if p[1] > 1e-9] + out[-1:]
+
+
+def _area(path, ln):
+    """mm^2 of a path's copper within its first ln mm (the last piece runs on)."""
+    left, area = ln, 0.0
+    for i, (pw, pl) in enumerate(path):
+        d = left if i == len(path) - 1 else min(pl, left)
+        area += pw * d
+        left -= d
+        if left <= 1e-9:
+            break
+    return area
+
+
+def plan_remedy(heavy, light, part, env=None, heavy_path=None, light_path=None, amps=0.0, w_min=0.127,
+                len_max=3.0, step=0.25, wstep=0.1, margin=MARGIN, rise=RISE_K, legal=None, board_known=True,
+                low_k=True):
+    """The least-copper remedy that brings a part's lands within margin x allowed in every variant.
+
+    heavy, light: attachment records (with 'paths'); heavy_path: the heavy land's track to neck, light_path: the light
+    land's track to widen ([(w, len)] outward from the land; None: that remedy is not open). Necks: widths from the
+    track's down to max(w_min, NECK_FLOOR) by `wstep`, lengths by `step` to len_max, each passing neck_ok at `amps`.
+    Widenings: widths above the track's up to WIDEN_MAX_MM, the first ENTRY_OFFSET_MM no wider than the land,
+    lengths from 0.5 mm; `legal(w, ln)` (the caller's clearance check) must accept them. Cost: copper removed plus
+    added (mm^2). Returns dict(kind 'neck'|'widen'|'combo', neck (w, len) or None, widen (w, len) or None, dt (worst
+    variant, K), allow, target, cost_mm2, rise), dict(ok=True) when already within the target, or dict(hazard=why)."""
+    env = env or Env()
+    var = variants(env, part, board_known, low_k)
+    allow = allowed_dt(part["size"], part["kind"], env)
+    target = margin * allow
+    d0 = robust_dt(heavy, light, var)
+    if d0 <= target:
+        return dict(ok=True, dt=d0, allow=allow, target=target)
+    if not heavy_path and not light_path:
+        return dict(hazard="neither land has a track this pass may neck or widen")
+    necks = [(None, 0.0, heavy)]
+    if heavy_path:
+        lim = min(len_max, sum(pl for _w, pl in heavy_path))
+        rest = list(heavy.get("paths") or [])[1:]
+        floor = max(w_min, NECK_FLOOR.get(part["size"], 0.25))
+        w = round(heavy_path[0][0] - wstep, 4)
+        while w >= floor - 1e-9:
+            ln = step
+            while ln <= lim + 1e-9:
+                if neck_ok(w, ln, amps, env.cu * 1e3, rise):
+                    p = cut_path(heavy_path, w, ln)
+                    necks.append(((w, ln), _area(heavy_path, ln) - _area(p, ln), dict(heavy, paths=[p] + rest)))
+                ln = round(ln + step, 4)
+            w = round(w - wstep, 4)
+    widens = [(None, 0.0, light)]
+    if light_path:
+        lim = min(len_max, sum(pl for _w, pl in light_path))
+        rest = list(light.get("paths") or [])[1:]
+        w = round(light_path[0][0] + wstep, 4)
+        while w <= WIDEN_MAX_MM + 1e-9:
+            ln = 0.5
+            while ln <= lim + 1e-9:
+                p = widen_path(light_path, w, ln, part["pad_w"])
+                widens.append(((w, ln), _area(p, ln) - _area(light_path, ln), dict(light, paths=[p] + rest)))
+                ln = round(ln + step, 4)
+            w = round(w + wstep, 4)
+    cands = sorted(((na + wa, k, nk, wd) for k, (nk, na, _h) in enumerate(necks)
+                    for wd in range(len(widens)) for wa in (widens[wd][1],) if k or wd), key=lambda c: c[0])
+    legal_of = {}
+    best = None
+    for cost, k, _nk, j in cands:
+        nk, wd = necks[k][0], widens[j][0]
+        d = robust_dt(necks[k][2], widens[j][2], var)
+        best = d if best is None else min(best, d)
+        if d > target:
+            continue
+        if wd is not None and legal is not None:
+            if wd not in legal_of:
+                legal_of[wd] = bool(legal(*wd))
+            if not legal_of[wd]:
+                continue
+        kind = "combo" if nk and wd else "neck" if nk else "widen"
+        return dict(kind=kind, neck=nk, widen=wd, dt=d, allow=allow, target=target, cost_mm2=round(cost, 4),
+                    rise=round(neck_rise(nk[0], nk[1], amps, env.cu * 1e3, rise), 2) if nk else 0.0)
+    why = (f"no neck{' at ' + format(amps, 'g') + ' A' if amps else ''}, widening (clear of other copper) or both "
+           f"within {len_max:g} mm brings |dT| to {margin:g} x {allow:.2f} K in every model variant")
+    if best is not None:
+        why += f" (best {best:.2f} K, from {d0:.2f})"
     return dict(hazard=why)

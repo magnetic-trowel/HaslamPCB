@@ -41,17 +41,30 @@
   ]
  },
  "tombstone_physics": {
-  "warnings": 0,
-  "refs": []
+  "warnings": 5,
+  "refs": [
+   "C305",
+   "C309",
+   "R301",
+   "R306",
+   "R311"
+  ]
  },
  "balance": {
   "parts": 15,
   "ratio_warnings": 6,
-  "physics_warnings": 1,
+  "physics_warnings": 3,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
   "physics_refs": [
-   "C309"
+   "C305",
+   "C309",
+   "C312"
   ],
-  "worst_ratio": 1.014
+  "worst_ratio": 1.442,
+  "physics_at_1": 0,
+  "physics_at_2": 0,
+  "physics_at_3": 3
  },
  "nets": {
   "/USB/BB_SW1": {
@@ -149,19 +162,24 @@
   "before": {
    "parts": 15,
    "ratio_warnings": 6,
-   "physics_warnings": 1,
-   "necks": 0,
-   "hazards": 1
+   "physics_warnings": 3,
+   "neck": 0,
+   "widen": 0,
+   "combo": 0,
+   "hazard": 3
   },
   "after": null,
   "planned": 0,
   "kept": 0,
-  "neck_mm": 0,
+  "removed_mm2": 0.0,
+  "added_mm2": 0.0,
   "drc_in": null,
   "drc_out": null,
-  "necks": [],
+  "remedies": [],
   "hazards": [
-   "tombstone risk: C309 (0603) lands 1.30 K apart at liquidus, 1.28 K tolerated; the late land has 2 tracks: the net passes through it, so a neck would carry the net's current"
+   "tombstone risk: C305 (0603) lands 1.50 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 1.28 K in every model variant",
+   "tombstone risk: C312 (0603) lands 1.85 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 1.28 K in every model variant (best 1.96 K, from 3.41)",
+   "tombstone risk: C309 (0603) lands 1.67 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 1.28 K in every model variant (best 0.29 K, from 3.07)"
   ]
  }
 }

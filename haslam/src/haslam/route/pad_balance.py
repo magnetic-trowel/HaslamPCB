@@ -1,24 +1,31 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Balance the reflow heating of the two lands of small two-terminal SMD parts by necking the heavy land's track.
+"""Balance the reflow heating of the two lands of small two-terminal SMD parts: neck the heavy land's track, widen
+the light land's, or both.
 
 A routed track into one land of an 0201-1206 part, much wider than the track into the other, holds that land back
 towards the board's slower heating; the other land reaches liquidus first and its fillet can stand the part up
 (tombstoning). haslam.route.tombstone's physics judge (balance, judge_physics) puts a number on it: the lands'
-temperature difference at liquidus against what the part's size tolerates. This pass finds the parts the judge fails
-on a routed board and narrows the first L mm of the heavy land's track to width w, the shortest neck that brings the
-difference under 0.9 x the allowance and that the physics width verdict passes at the land's current
-(tombstone.plan_neck). When none does (current too high, track too short, the heavy land in a pour, or a land the
-net passes through) the part is reported as a hazard instead (`land_unbalanced`).
+temperature difference at liquidus, at the board's declared reflow ramp (declared_process; 3 K/s when undeclared),
+against what the part's size tolerates. For each part it fails, tombstone.plan_remedy picks the least copper changed
+(removed plus added) of:
+- neck: the heavy land's lone track narrowed over its first L mm (the physics width verdict at the land's current must
+  pass: tombstone.neck_ok); not when the heavy land is solid in a pour or the net passes through it (2+ tracks);
+- widen: the light land's track widened over its first L mm, no wider than the land for the first
+  tombstone.ENTRY_OFFSET_MM (pad_entry's land rule: no land enlarged by its track), copper only added, each new piece
+  checked exactly for clearance (critical_space.Space.track_violations);
+- combo: both.
+The remedy is sized to margin x allowed (tombstone.MARGIN, 0.6) in every model variant (body conductivity at its low
+end; a 1.5x thicker board when the stackup is not in the file), so it holds under the model's uncertainty. No remedy:
+hazard `land_unbalanced`.
 
-What it changes: only track widths near lands (a narrowed piece is a subset of the old copper; a split segment keeps
-its end exactly), so clearances cannot get worse and nothing disconnects. With `gate` (the CLI's default) KiCad's
-DRC on the re-opened board must not be worse, else every neck is dropped; with gate=False (haslam.route.finish's
-`balance` part) the changes come back as journal entries for finish's own gate.
+What it changes: track widths near lands, segments split where a width changes (ends kept exactly). With `gate` (the
+CLI's default) KiCad's DRC on the re-opened board must not be worse, else every remedy is dropped; with gate=False
+(haslam.route.finish's `balance` part) the changes come back as journal entries for finish's own gate.
 
-Scope of a land's copper (tombstone.copper_g): its tracks as fin chains, followed outward along same-net same-layer
-segments to a branch, via, pad or arc, at most 3 decay lengths (about 16 mm); a pour over a land counts as solid
-(the zone's connect setting) and such a part is judged but never necked (pours are power_copper's: --neck).
+A land's copper (tombstone.copper_g): its tracks as fin chains, followed outward along same-net same-layer segments to
+a branch, via, pad or arc, at most 3 decay lengths (about 16 mm); a zone of the land's net covering it counts as solid
+or a relief by its connect setting.
 
 Currents (the neck's electrical check): `injections` ({net: {"REF.PAD": A}}, power_width_bench's injections.json),
 else a part with a ground-named pad or with a pad on a net no wider than the Default class carries 0 A (a decap, a
@@ -26,8 +33,8 @@ pull-up, a divider: no DC through the land) and any other part the heavy track's
 the neck must carry what the track could).
 
     python -m haslam.route.pad_balance IN.kicad_pcb OUT.kicad_pcb [--report R.json] [--injections I.json]
-        [--ramp 2] [--no-gate] [--len-max 3]
-    python -m haslam.route.pad_balance check BOARD.kicad_pcb [--ramp 2]     # judge only
+        [--ramp K/s] [--margin 0.6] [--no-gate] [--len-max 3]
+    python -m haslam.route.pad_balance check BOARD.kicad_pcb [--ramp K/s]     # judge only
 """
 from __future__ import annotations
 
@@ -46,9 +53,12 @@ from . import tombstone as TS
 
 SIZE_RE = re.compile(r"(?:^|[_:])(0201|0402|0603|0805|1206)(?:_|$)")
 SIZES = ("0201", "0402", "0603", "0805", "1206")
-GROUND_RE = re.compile(r"(^|[^A-Z])(A|D|P|S)?GND|^VSS|^0V$", re.I)
+GROUND_RE = re.compile(r"(^|[^A-Z])(A|D|P|S)?GND|^VSS|^0V$", re.IGNORECASE)
 TOL = 1e-3
-DEFAULTS = dict(ramp=TS.RAMP_K_S, len_max=3.0, margin=0.9, step=0.25, rise=TS.RISE_K, sizes=SIZES)
+# ramp None: the board's declared ramp (declared_process), else tombstone.RAMP_K_S (3 K/s); margin: the remedy's
+# target as a share of the allowed dT, held in every model variant (tombstone.MARGIN, variants)
+DEFAULTS = dict(ramp=None, len_max=3.0, margin=TS.MARGIN, step=0.25, rise=TS.RISE_K, sizes=SIZES,
+                thick_variant=True, low_k_variant=True)
 
 
 def _short_long(g):
@@ -100,7 +110,8 @@ class Copper:
             for p in f.pads:
                 if p.net:
                     try:
-                        self.pads.append((p.net, pad_poly(f, p)))
+                        g = pad_poly(f, p)
+                        self.pads.append((p.net, g, _short_long(g)[0]))
                     except Exception:       # noqa: BLE001
                         pass
 
@@ -110,10 +121,16 @@ class Copper:
                 and (math.dist(t.start, q) < TOL or math.dist(t.end, q) < TOL)]
 
     def stop_at(self, net, q):
-        """A via or another pad of the net at q: the chain ends there."""
+        """The width (mm) of a via (its diameter) or another pad (its short side) of the net at q, where a chain ends
+        and its copper runs on as that width, or None."""
         pq = Point(q)
-        return (any(n == net and math.dist(c, q) <= s / 2 + TOL for n, c, s in self.vias)
-                or any(n == net and g.distance(pq) < TOL for n, g in self.pads))
+        for n, c, s_ in self.vias:
+            if n == net and math.dist(c, q) < TOL:
+                return s_
+        for n, g, w in self.pads:
+            if n == net and g.distance(pq) < TOL:
+                return w
+        return None
 
 
 def land_tracks(cu, net, layer, land):
@@ -128,17 +145,25 @@ def land_tracks(cu, net, layer, land):
 
 def chain(cu, t, inner, land, net, layer, reach):
     """The path [(w, len)] of track t outward from the land and the segments it follows: [(track, pad-side end)].
-    Lengths are outside the land's copper; it follows a lone continuation (no branch, via, pad or arc) to `reach` mm."""
+    Lengths are outside the land's copper; it follows a lone continuation to `reach` mm. Where it stops first, a
+    terminal piece (w, 0.0) stands for the copper beyond (a semi-infinite fin of that width, which no remedy changes):
+    a via's diameter or a pad's short side at the node, the continuations' widths summed at a branch, an arc's width,
+    0 at a dead end. Reaching `reach`, the last piece runs on."""
     pts = [t.start, t.end] if inner == "start" else [t.end, t.start]
     seg = LineString(pts)
     first = seg.difference(land).length
     path, segs, total = [(t.width, first)], [(t, inner)], first
     cur, q = t, pts[1]
-    while total < reach and t.mid is None:
-        if cu.stop_at(net, q):
+    if t.mid is not None:
+        return path, segs
+    while total < reach:
+        w_end = cu.stop_at(net, q)
+        if w_end is not None:
+            path.append((w_end, 0.0))
             break
         nxt = cu.at(net, layer, q, {s.uuid for s, _ in segs})
         if len(nxt) != 1 or nxt[0].mid is not None:
+            path.append((sum(x.width for x in nxt), 0.0))
             break
         cur = nxt[0]
         e = "start" if math.dist(cur.start, q) < TOL else "end"
@@ -202,24 +227,129 @@ def _wide_nets(board):
     return {n for n in nets if (class_width(board, n) or w0) > 1.2 * w0 - 1e-9}
 
 
-def _board_env(board, ramp):
+def _board_env(board, ramp, pasty=None):
+    """(Env from the board's stackup, whether the stackup came from the file)."""
     try:
         st = board.stackup
         cu = st.cu_thickness[0]
         th = sum(st.cu_thickness) + sum(st.gaps)
+        known = st.source == "file"
     except Exception:       # noqa: BLE001 - a board without a stackup: 1 oz on 1.6 mm
-        cu, th = 0.035, 1.6
-    return TS.Env(cu_mm=cu or 0.035, board_mm=th or 1.6, ramp=ramp)
+        cu, th, known = 0.035, 1.6, False
+    return TS.Env(cu_mm=cu or 0.035, board_mm=th or 1.6, ramp=ramp, pasty=pasty or TS.PASTY_K), known
 
 
-def plan(board_path, opts=None, injections=None):
-    """Judge every small two-terminal part and plan the balancing necks. Returns (necks, rows): necks
-    [dict(ref, segs, w, len, ...)], rows: one per part judged (ref, size, kind, dt, allow, ratio warning, physics
-    warning, action)."""
+def declared_process(board_path, operating=None):
+    """(ramp K/s, pasty range K, where from) of the board's reflow: the operating facts' requirements.assembly
+    (reflow_ramp_k_s, pasty_k), else the project text variables HASLAM_REFLOW_RAMP / HASLAM_REFLOW_PASTY_K (haslamsynth
+    writes them from the board spec or the fab profile's assembly section), else J-STD-020's 3 K/s maximum ramp-up and
+    SAC305's 2 K (tombstone.RAMP_K_S, PASTY_K)."""
+    asm = ((operating or {}).get("requirements") or {}).get("assembly") or {}
+    ramp, pasty, src = asm.get("reflow_ramp_k_s"), asm.get("pasty_k"), "operating facts"
+    if ramp is None:
+        try:
+            tv = json.loads(Path(board_path).with_suffix(".kicad_pro").read_text()).get("text_variables") or {}
+        except (OSError, ValueError):
+            tv = {}
+        ramp, src = tv.get("HASLAM_REFLOW_RAMP"), "project HASLAM_REFLOW_RAMP"
+        pasty = pasty if pasty is not None else tv.get("HASLAM_REFLOW_PASTY_K")
+    try:
+        ramp = float(ramp) if ramp not in (None, "") else None
+        pasty = float(pasty) if pasty not in (None, "") else None
+    except (TypeError, ValueError):
+        ramp = pasty = None
+    if not ramp or ramp <= 0:
+        ramp, src = TS.RAMP_K_S, "undeclared: J-STD-020 maximum ramp-up"
+    return ramp, pasty or TS.PASTY_K, src
+
+
+def _legal_fn(board_path):
+    """A lazy exact clearance check (critical_space.Space.track_violations) on the board, or None without one."""
+    cache = {}
+
+    def legal(net, layer, w, a, b):
+        if "f" not in cache:
+            try:
+                from .pad_trim import _info, _legal
+                cache["f"] = _legal(Path(board_path), _info(Path(board_path)))
+            except Exception as e:      # noqa: BLE001 - no exact check: the DRC gate is the judge
+                cache["f"] = None
+                cache["why"] = repr(e)
+        f = cache["f"]
+        return True if f is None else f(net, layer, w, a, b)
+    return legal
+
+
+def _chain_coords(segs, land):
+    """[(track, pad-side end point, far end point, u0, u1)] with u the chain coordinate from the land-side end and
+    the offset s_in (chain coordinate of the land's edge on the first segment)."""
+    out, u = [], 0.0
+    s_in = 0.0
+    for k, (t, e) in enumerate(segs):
+        a, b = (t.start, t.end) if e == "start" else (t.end, t.start)
+        ln = math.dist(a, b)
+        if k == 0:
+            s_in = ln - LineString([a, b]).difference(land).length
+        out.append((t, a, b, u, u + ln))
+        u += ln
+    return out, s_in
+
+
+def pieces(segs, land, width_at):
+    """The chain's segments cut where width_at(d) (d: distance from the land's edge) changes: per segment
+    [(a, b, width)], or None where the segment keeps its width. width_at(d, w_old) -> new width."""
+    co, s_in = _chain_coords(segs, land)
+    out = []
+    for t, a, b, u0, u1 in co:
+        ln = max(u1 - u0, 1e-12)
+        cuts = sorted({u0, u1, *[c + s_in for c in width_at.bounds if u0 < c + s_in < u1]})
+        ps = []
+        for x0, x1 in zip(cuts, cuts[1:]):
+            w = width_at((x0 + x1) / 2 - s_in, t.width)
+            p0 = a if x0 == u0 else (round(a[0] + (b[0] - a[0]) * (x0 - u0) / ln, 6),
+                                      round(a[1] + (b[1] - a[1]) * (x0 - u0) / ln, 6))
+            p1 = b if x1 == u1 else (round(a[0] + (b[0] - a[0]) * (x1 - u0) / ln, 6),
+                                      round(a[1] + (b[1] - a[1]) * (x1 - u0) / ln, 6))
+            ps.append((p0, p1, w))
+        out.append((t, None if all(abs(w - t.width) < 1e-9 for _p, _q, w in ps) else ps))
+    return out
+
+
+class Widths:
+    """width_at for a remedy: a neck (w, L) narrows to w up to L; a widening (w, L, entry_w) widens to
+    min(w, entry_w) up to ENTRY_OFFSET_MM and to w up to L (never narrows)."""
+
+    def __init__(self, neck=None, widen=None, entry_w=None):
+        self.neck, self.widen, self.entry_w = neck, widen, entry_w
+        b = []
+        if neck:
+            b.append(neck[1])
+        if widen:
+            b += [TS.ENTRY_OFFSET_MM, widen[1]]
+        self.bounds = b
+
+    def __call__(self, d, w):
+        if self.neck and d < self.neck[1]:
+            return min(w, self.neck[0])
+        if self.widen:
+            if d < TS.ENTRY_OFFSET_MM:
+                return max(w, min(self.widen[0], self.entry_w))
+            if d < self.widen[1]:
+                return max(w, self.widen[0])
+        return w
+
+
+def plan(board_path, opts=None, injections=None, operating=None):
+    """Judge every small two-terminal part and plan the remedies. Returns (edits, rows): edits [dict(ref, kind,
+    land, segs, widths)] (one per chain changed), rows: one per part judged (ref, size, kind, dt, allow, ratio
+    warning, physics warning, action, remedy)."""
     from haslam.board.kicad_file import load
     o = {**DEFAULTS, **(opts or {})}
     b = load(board_path, rules=True)
-    env = _board_env(b, o["ramp"])
+    ramp, pasty, ramp_src = declared_process(board_path, operating)
+    if o.get("ramp"):
+        ramp, ramp_src = float(o["ramp"]), "option"
+    env, known = _board_env(b, ramp, pasty)
     try:
         w_min = float(b.rules.min_track_width)
     except (AttributeError, TypeError, ValueError):
@@ -227,148 +357,133 @@ def plan(board_path, opts=None, injections=None):
     cu = Copper(b)
     wide = _wide_nets(b)
     reach = 3 * env.lam * 1e3
-    necks, rows = [], []
+    legal_board = _legal_fn(board_path) if o.get("legal", True) else None
+    edits, rows = [], []
     for fp, lands, size, kind, pw, pl in _parts(b, o["sizes"]):
         part = dict(size=size, kind=kind, pad_w=round(pw, 4), pad_l=round(pl, 4))
         (a, ca), (bb, cb) = attachments(b, cu, lands, reach)
         r = TS.balance(a, bb, part, env)
         row = dict(ref=fp.ref, size=size, kind=kind, nets=[lands[0][0].net, lands[1][0].net],
                    tracks=[a["track_w_mm"], bb["track_w_mm"]], zones=[a["zone"], bb["zone"]],
-                   dt=round(r["dt"], 3), allow=round(r["allow"], 3),
+                   dt=round(r["dt"], 3), allow=round(r["allow"], 3), ramp=ramp, ramp_from=ramp_src,
                    ratio=TS.judge(a, bb, round(pw, 4)), physics=None if r["ok"] else TS.judge_physics(a, bb, part, env))
         rows.append(row)
         if r["ok"]:
             row["action"] = "balanced"
             continue
         hi = 0 if r["dt"] > 0 else 1
-        heavy, light = ((a, ca), (bb, cb))[hi], ((a, ca), (bb, cb))[1 - hi]
-        h_att, h_chains = heavy
-        if h_att["zone"] == "solid":
-            row["action"] = "hazard"
-            row["hazard"] = "the late land is solid in a pour: a track neck cannot balance it (power_copper --neck)"
-            continue
-        if len(h_chains) != 1:
-            row["action"] = "hazard"
-            row["hazard"] = (f"the late land has {len(h_chains)} tracks: the net passes through it, so a neck would "
-                             "carry the net's current" if h_chains else "the late land has no track to neck")
-            continue
-        path, segs = h_chains[0]
-        if any(s.mid is not None for s, _e in segs[:1]):
-            row["action"] = "hazard"
-            row["hazard"] = "the late land's track starts with an arc"
-            continue
-        amps, src = _amps(fp, lands, hi, injections, wide, path[0][0], env.cu * 1e3)
-        light_att = light[0]
-        heavy_att = dict(h_att)
-        np_ = TS.plan_neck(heavy_att, light_att, part, path, amps=amps, w_min=w_min, len_max=o["len_max"], env=env,
-                           step=o["step"], margin=o["margin"], rise=o["rise"])
+        (h_att, h_chains), (l_att, l_chains) = ((a, ca), (bb, cb))[hi], ((a, ca), (bb, cb))[1 - hi]
+        h_land, l_land = lands[hi], lands[1 - hi]
+        # neck: a lone segment-led track on a land outside a pour (more tracks: the net passes through the land)
+        h_ch = h_chains[0] if (len(h_chains) == 1 and h_att["zone"] != "solid"
+                               and h_chains[0][1][0][0].mid is None) else None
+        # widen: the light land's segment-led track with the longest run
+        l_ok = [c for c in l_chains if c[1][0][0].mid is None]
+        l_ch = max(l_ok, key=lambda c: sum(pl_ for _w, pl_ in c[0])) if l_ok else None
+        amps, src = _amps(fp, lands, hi, injections, wide, h_ch[0][0][0] if h_ch else 0.0, env.cu * 1e3)
+        heavy = dict(h_att, paths=[h_ch[0]] + [c[0] for c in h_chains if c is not h_ch]) if h_ch else h_att
+        light = dict(l_att, paths=[l_ch[0]] + [c[0] for c in l_chains if c is not l_ch]) if l_ch else l_att
+
+        def legal(w, ln, l_ch=l_ch, l_land=l_land):
+            if legal_board is None:
+                return True
+            p, g, layer = l_land
+            ws = Widths(widen=(w, ln), entry_w=part["pad_w"])
+            for _t, ps in pieces(l_ch[1], g, ws):
+                for p0, p1, wid in ps or ():
+                    if not legal_board(p.net, layer, wid, p0, p1):
+                        return False
+            return True
+        rem = TS.plan_remedy(heavy, light, part, env, heavy_path=h_ch[0] if h_ch else None,
+                             light_path=l_ch[0] if l_ch else None, amps=amps, w_min=w_min, len_max=o["len_max"],
+                             step=o["step"], margin=o["margin"], rise=o["rise"], legal=legal,
+                             board_known=known or not o["thick_variant"], low_k=o["low_k_variant"])
         row.update(amps=round(amps, 3), amps_from=src)
-        if "hazard" in np_:
+        if "hazard" in rem:
             row["action"] = "hazard"
-            row["hazard"] = np_["hazard"]
+            row["hazard"] = rem["hazard"] if (h_ch or l_ch) else (
+                "the late land is solid in a pour or the net passes through it, and the early land has no track to "
+                "widen")
             continue
-        if np_.get("ok"):
+        if rem.get("ok"):
             row["action"] = "balanced"
             continue
-        # sign: plan_neck's dt is heavy minus light
-        row.update(action="neck", neck_w=np_["w"], neck_len=np_["len"], dt_after=round(abs(np_["dt"]), 3),
-                   neck_rise=np_["rise"])
-        necks.append(dict(ref=fp.ref, w=np_["w"], len=np_["len"], land=lands[hi][1], segs=segs, path=path))
-    return necks, rows
+        row.update(action=rem["kind"], neck=rem["neck"], widen=rem["widen"], dt_after=round(rem["dt"], 3),
+                   target=round(rem["target"], 3), cost_mm2=rem["cost_mm2"], neck_rise=rem["rise"])
+        if rem["neck"]:
+            edits.append(dict(ref=fp.ref, kind="neck", land=h_land[1], segs=h_ch[1],
+                              widths=Widths(neck=rem["neck"])))
+        if rem["widen"]:
+            edits.append(dict(ref=fp.ref, kind="widen", land=l_land[1], segs=l_ch[1],
+                              widths=Widths(widen=rem["widen"], entry_w=part["pad_w"])))
+    return edits, rows
 
 
-def _cut_point(t, inner, land, ln):
-    """The point ln mm outside the land along track t from its pad-side end, or None when the track is shorter."""
-    a, b = (t.start, t.end) if inner == "start" else (t.end, t.start)
-    seg = LineString([a, b])
-    inside = seg.length - seg.difference(land).length
-    d = inside + ln
-    if d >= seg.length - 1e-4:
-        return None
-    q = seg.interpolate(d)
-    return (round(q.x, 6), round(q.y, 6))
+def _piece_uuid(u, i):
+    """The uuid of piece i of segment u after a remedy (derived: the same on every run)."""
+    import uuid as _uuid
+    return str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"haslam-pad-balance:{u}:{i}"))
 
 
-def write(text, necks, skip=frozenset()):
-    """The board text with `necks` applied (refs in `skip` left out): whole segments within the neck get width w; the
-    segment where it ends is split, its pad-side piece narrow, the rest at its width (a new segment, uuid derived)."""
+def write(text, edits, skip=frozenset()):
+    """The board text with the remedies applied (refs in `skip` left out): each changed segment is replaced by its
+    pieces (pad_balance.pieces; ends kept exactly, uuids derived)."""
     from .pad_trim import _segments
     by_uuid = {s["uuid"]: s for s in _segments(text)}
-    edits, extra = [], []
-    for nk in necks:
-        if nk["ref"] in skip:
+    rep = {}
+    for ed in edits:
+        if ed["ref"] in skip:
             continue
-        left = nk["len"]
-        for k, (t, inner) in enumerate(nk["segs"]):
+        for t, ps in pieces(ed["segs"], ed["land"], ed["widths"]):
             s = by_uuid.get(t.uuid)
-            if s is None:
-                break
-            a0, b0 = s["span"]
-            blk = text[a0:b0]
-            land = nk["land"] if k == 0 else None
-            if land is not None:
-                cut = _cut_point(t, inner, land, left)
-            else:
-                ln = math.dist(t.start, t.end)
-                cut = None if ln <= left + 1e-4 else _along(t, inner, left)
-            m = re.search(r"\(width " + r"(-?[0-9.]+(?:e-?\d+)?)" + r"\)", blk)
-            if cut is None:
-                edits.append((a0 + m.start(), a0 + m.end(), f"(width {W.fmt(nk['w'])})"))
-                seg_out = (LineString([t.start, t.end]).difference(land).length if land is not None
-                           else math.dist(t.start, t.end))
-                left -= seg_out
-                if left <= 1e-6:
-                    break
+            if s is None or ps is None:
                 continue
-            # split: this block keeps the outer piece (pad-side end moved to the cut), a new narrow piece to the pad
-            sp = s["sa"] if inner == "start" else s["se"]
-            key = "start" if inner == "start" else "end"
-            edits.append((a0 + sp[0], a0 + sp[1], f"({key} {W.fmt(cut[0])} {W.fmt(cut[1])})"))
-            pad_end = t.start if inner == "start" else t.end
-            uid = _split_uuid(t.uuid)
-            extra.append(W.track_sexpr(s["net"], s["layer"], nk["w"], pad_end, cut, uid=uid,
-                                       locked="(locked yes)" in blk))
-            break
+            blk = text[s["span"][0]:s["span"][1]]
+            new = "".join(W.track_sexpr(s["net"], s["layer"], w, p0, p1, uid=_piece_uuid(t.uuid, i),
+                                        locked="(locked yes)" in blk) for i, (p0, p1, w) in enumerate(ps))
+            rep[s["span"]] = new.strip()
     out, pos = [], 0
-    for a, b, rep in sorted(edits):
+    for (a, b), r in sorted(rep.items()):
         out.append(text[pos:a])
-        out.append(rep)
+        out.append(r)
         pos = b
     out.append(text[pos:])
-    text = "".join(out)
-    return W._insert(text, extra) if extra else text
+    return "".join(out)
 
 
-def _split_uuid(u):
-    """The uuid of the narrow piece split off segment u (derived: the same on every run)."""
-    import uuid as _uuid
-    return str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"haslam-pad-balance:{u}"))
-
-
-def _along(t, inner, d):
-    a, b = (t.start, t.end) if inner == "start" else (t.end, t.start)
-    q = LineString([a, b]).interpolate(d)
-    return (round(q.x, 6), round(q.y, 6))
+def copper_delta(edits):
+    """(mm^2 removed, mm^2 added) by the remedies (outside the lands; widths x lengths of the changed pieces)."""
+    rem = add = 0.0
+    for ed in edits:
+        for t, ps in pieces(ed["segs"], ed["land"], ed["widths"]):
+            for p0, p1, w in ps or ():
+                seg = LineString([p0, p1]).difference(ed["land"]).length
+                if w < t.width:
+                    rem += (t.width - w) * seg
+                else:
+                    add += (w - t.width) * seg
+    return round(rem, 3), round(add, 3)
 
 
 def summary(rows):
+    acts = [r.get("action") for r in rows]
     return dict(parts=len(rows), ratio_warnings=sum(1 for r in rows if r["ratio"]),
                 physics_warnings=sum(1 for r in rows if r["physics"]),
-                necks=sum(1 for r in rows if r.get("action") == "neck"),
-                hazards=sum(1 for r in rows if r.get("action") == "hazard"))
+                **{k: acts.count(k) for k in ("neck", "widen", "combo", "hazard")})
 
 
 def hazards(rows):
-    """haslam.hazards entries (land_unbalanced) for the parts no neck balanced."""
+    """haslam.hazards entries (land_unbalanced) for the parts no remedy balanced."""
     from haslam import hazards as H
     return [H.make("land_unbalanced", "warn", "assembly",
-                   f"tombstone risk: {r['ref']} ({r['size']}) lands {abs(r['dt']):.2f} K apart at liquidus, "
-                   f"{r['allow']:.2f} K tolerated; {r['hazard']}",
+                   f"tombstone risk: {r['ref']} ({r['size']}) lands {abs(r['dt']):.2f} K apart at liquidus "
+                   f"(ramp {r['ramp']:g} K/s), {r['allow']:.2f} K tolerated; {r['hazard']}",
                    objects=[r["ref"], *r["nets"]],
-                   evidence=dict(dt_k=r["dt"], allow_k=r["allow"], tracks_mm=r["tracks"],
-                                 source="docs/research/routing/tombstone-land-balance.md"),
-                   fix="give both lands similar copper within ~5 mm (a thinner track into the late land over a few "
-                       "mm, or more copper into the early one), or ask for a slower ramp through liquidus")
+                   evidence=dict(dt_k=r["dt"], allow_k=r["allow"], tracks_mm=r["tracks"], ramp_k_s=r["ramp"],
+                                 ramp_from=r["ramp_from"], source="docs/research/routing/tombstone-land-balance.md"),
+                   fix="give both lands similar copper within ~5 mm (a thinner track into the late land, a wider one "
+                       "or a same-net fill at the early one), or declare a slower ramp through liquidus "
+                       "(requirements.assembly.reflow_ramp_k_s / HASLAM_REFLOW_RAMP)")
             for r in rows if r.get("action") == "hazard"]
 
 
@@ -376,32 +491,39 @@ def load_injections(path):
     return json.loads(Path(path).read_text()) if path else None
 
 
-def run(input_path, output_path, opts=None, workdir=None, injections=None, gate=True, timeout=900, log=print):
-    """Plan, write and (gate) check against KiCad's DRC; a worse board drops every neck. Returns the report:
-    summary before, necks, rows, hazards, DRC in and out, kept."""
+def run(input_path, output_path, opts=None, workdir=None, injections=None, gate=True, timeout=900, log=print,
+        operating=None):
+    """Plan, write and (gate) check against KiCad's DRC; a worse board drops every remedy. Returns the report:
+    summary before (and after), rows, hazards, copper removed / added, DRC in and out, kept."""
     from . import drc
     inp = Path(input_path).resolve()
     wd = Path(workdir or tempfile.mkdtemp(prefix="haslam-balance-"))
     wd.mkdir(parents=True, exist_ok=True)
     staged = W.stage(inp, wd / "in", "board")
-    necks, rows = plan(staged, opts, injections)
+    if operating is None:
+        from .power_copper import _operating
+        operating = _operating(staged)
+    edits, rows = plan(staged, opts, injections, operating)
     text = staged.read_text(encoding="utf-8")
-    new = write(text, necks)
-    rep = dict(board=str(inp), before=summary(rows), rows=rows, hazards=hazards(rows), planned=len(necks),
-               neck_mm=round(sum(n["len"] for n in necks), 3))
+    new = write(text, edits)
+    removed, added = copper_delta(edits)
+    parts = sorted({e["ref"] for e in edits})
+    rep = dict(board=str(inp), before=summary(rows), rows=rows, hazards=hazards(rows), planned=len(parts),
+               removed_mm2=removed, added_mm2=added)
     log(f"[pad-balance] {rep['before']}")
     if not gate:
         from . import journal as J
         J.write(new, output_path, inp)
         keys = {}
-        for n in necks:
-            for t, _e in n["segs"]:
-                keys[t.uuid] = n["ref"]
-                keys[_split_uuid(t.uuid)] = n["ref"]
-        rep.update(kept=len(necks), gate=False, _entries=J.diff_entries("balance", text, new, keys))
+        for e in edits:
+            for t, ps in pieces(e["segs"], e["land"], e["widths"]):
+                if ps:
+                    keys[t.uuid] = e["ref"]
+                    keys.update({_piece_uuid(t.uuid, i): e["ref"] for i in range(len(ps))})
+        rep.update(kept=len(parts), gate=False, _entries=J.diff_entries("balance", text, new, keys))
         return rep
     out = Path(output_path)
-    if not necks:
+    if not edits:
         shutil.copy2(staged, out)
         rep["kept"] = 0
     else:
@@ -416,17 +538,17 @@ def run(input_path, output_path, opts=None, workdir=None, injections=None, gate=
         worse = s1["unconnected"] > s0["unconnected"] or any(v > s0["by_type"].get(k, 0)
                                                              for k, v in s1["by_type"].items())
         rep.update(drc_in=s0, drc_out=s1)
-        log(f"[pad-balance] {len(necks)} necks; DRC {s0['errors']}/{s0['unconnected']} -> "
+        log(f"[pad-balance] {len(parts)} parts remedied; DRC {s0['errors']}/{s0['unconnected']} -> "
             f"{s1['errors']}/{s1['unconnected']}: {'dropped' if worse else 'kept'}")
         shutil.copy2(staged if worse else cand, out)
-        rep["kept"] = 0 if worse else len(necks)
+        rep["kept"] = 0 if worse else len(parts)
     for ext in (".kicad_pro", ".kicad_dru", ".haslam_intent.json"):
         s_ = inp.with_suffix(ext)
         if s_.exists() and s_.resolve() != out.with_suffix(ext).resolve():
             shutil.copy2(s_, out.with_suffix(ext))
     if rep["kept"]:
-        _n, after = plan(out, opts, injections)
-        rep["after"] = summary(after)
+        _n, after = plan(out, dict(opts or {}, legal=False), injections, operating)
+        rep["after"] = {k: v for k, v in summary(after).items() if k in ("parts", "ratio_warnings", "physics_warnings")}
     return rep
 
 
@@ -436,25 +558,27 @@ def main(argv=None):
     ap.add_argument("output", nargs="?")
     ap.add_argument("--report")
     ap.add_argument("--injections")
-    ap.add_argument("--ramp", type=float, default=DEFAULTS["ramp"])
+    ap.add_argument("--ramp", type=float, default=None, help="K/s through liquidus (default: the board's declared "
+                    "ramp, else 3)")
+    ap.add_argument("--margin", type=float, default=DEFAULTS["margin"], help="remedy target, x allowed dT")
     ap.add_argument("--len-max", type=float, default=DEFAULTS["len_max"])
     ap.add_argument("--no-gate", action="store_true")
     a = ap.parse_args(argv)
-    opts = dict(ramp=a.ramp, len_max=a.len_max)
+    opts = dict(ramp=a.ramp, len_max=a.len_max, margin=a.margin)
     inj = load_injections(a.injections)
     if a.input == "check":
-        _n, rows = plan(a.output, opts, inj)
+        _n, rows = plan(a.output, dict(opts, legal=False), inj)
         for r in rows:
             if r["physics"] or r["ratio"]:
-                print(f"{r['ref']:6} {r['size']} {r['kind']} dT {r['dt']:+.2f} K (allow {r['allow']:.2f}) "
-                      f"ratio: {'WARN' if r['ratio'] else 'ok'} physics: {'WARN' if r['physics'] else 'ok'} "
-                      f"-> {r.get('action')} {r.get('hazard') or ''}")
+                print(f"{r['ref']:6} {r['size']} {r['kind']} dT {r['dt']:+.2f} K (allow {r['allow']:.2f}, ramp "
+                      f"{r['ramp']:g}) ratio: {'WARN' if r['ratio'] else 'ok'} physics: "
+                      f"{'WARN' if r['physics'] else 'ok'} -> {r.get('action')} {r.get('hazard') or ''}")
         print(summary(rows))
         return 0
     rep = run(a.input, a.output, opts, injections=inj, gate=not a.no_gate)
     if a.report:
         Path(a.report).write_text(json.dumps(rep, indent=1, default=str))
-    print(json.dumps({k: rep.get(k) for k in ("before", "after", "planned", "kept", "neck_mm")}))
+    print(json.dumps({k: rep.get(k) for k in ("before", "after", "planned", "kept", "removed_mm2", "added_mm2")}))
     return 0
 
 

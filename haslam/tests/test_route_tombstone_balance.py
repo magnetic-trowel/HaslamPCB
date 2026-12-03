@@ -68,7 +68,7 @@ def test_judges_by_name_and_where_they_differ():
     a, b = tr(1.0), tr(0.2)
     assert TS.judge_by("ratio", a, b, 0.9) == TS.judge(a, b, 0.9)
     assert TS.judge(a, b, 0.9) is not None
-    assert TS.judge_by("physics", a, b, 0.9, P0603) is None          # 1 mm into an 0603 MLCC: in balance
+    assert TS.judge_by("physics", a, b, 0.9, P0603, TS.Env(ramp=2.0)) is None    # 1 mm into an 0603 MLCC at 2 K/s
     p0402 = dict(size="0402", kind="C", pad_w=0.54, pad_l=0.64)
     assert TS.judge(tr(0.5), tr(0.15), 0.54) is None                  # under the pad width: ratio never looks
     assert TS.judge_physics(tr(0.5), tr(0.15), p0402) is not None     # physics: 0402 tolerates 0.5 K
@@ -101,11 +101,56 @@ def test_plan_neck_balances_or_reports():
     assert "hazard" in h and "physics width verdict" in h["hazard"]
 
 
-@pytest.mark.skipif(not (BENCH / "buck_tssop.kicad_pcb").exists(), reason="bench board missing")
-def test_pad_balance_necks_a_wide_track(tmp_path):
+def test_widen_path_keeps_a_land_width_entry():
+    p = TS.widen_path([(0.2, 5.0)], 1.5, 2.0, 0.9)
+    assert p == [(0.9, TS.ENTRY_OFFSET_MM), (1.5, 2.0 - TS.ENTRY_OFFSET_MM), (0.2, 3.0)]
+    # never narrower than before; a terminal piece (len 0) stays
+    assert TS.widen_path([(2.0, 1.0), (0.4, 0.0)], 1.0, 1.0, 0.9) == [(2.0, TS.ENTRY_OFFSET_MM), (2.0, 0.7),
+                                                                        (0.4, 0.0)]
+
+
+def test_variants_and_remedy_margin():
+    env = TS.Env(ramp=3.0)
+    assert len(TS.variants(env, P0603)) == 2 and len(TS.variants(env, P0603, board_known=False)) == 4
+    h, l_ = tr(1.5, [[(1.5, 5.0)]]), tr(0.2, [[(0.2, 5.0)]])
+    r = TS.plan_remedy(h, l_, P0603, env, heavy_path=[(1.5, 5.0)], light_path=[(0.2, 5.0)])
+    assert r["kind"] in ("neck", "widen", "combo")
+    assert r["dt"] <= TS.MARGIN * r["allow"] + 1e-9
+    # the result holds in the low-conductivity body variant too
+    hh = dict(h, paths=[TS.cut_path([(1.5, 5.0)], *r["neck"])]) if r["neck"] else h
+    ll = dict(l_, paths=[TS.widen_path([(0.2, 5.0)], *r["widen"], P0603["pad_w"])]) if r["widen"] else l_
+    low = dict(P0603, k_body=TS.K_BODY_LOW["C"])
+    assert abs(TS.balance(hh, ll, low, env)["dt"]) <= TS.MARGIN * r["allow"] + 1e-9
+
+
+def test_remedy_widens_when_the_heavy_land_cannot_be_necked():
+    env = TS.Env(ramp=3.0)
+    h, l_ = tr(1.2, [[(0.6, 5.0)], [(0.6, 5.0)]]), tr(0.2, [[(0.2, 5.0)]])     # the net passes through the land
+    r = TS.plan_remedy(h, l_, P0603, env, heavy_path=None, light_path=[(0.2, 5.0)])
+    assert r["kind"] == "widen" and r["neck"] is None
+    assert "hazard" in TS.plan_remedy(h, l_, P0603, env, heavy_path=None, light_path=[(0.2, 5.0)],
+                                      legal=lambda w, ln: False)
+    assert "hazard" in TS.plan_remedy(h, tr(0.0), P0603, env)
+
+
+def test_declared_process(tmp_path):
+    import json
+    from haslam.route import pad_balance as PB
+    pcb = tmp_path / "b.kicad_pcb"
+    pro = tmp_path / "b.kicad_pro"
+    pro.write_text(json.dumps({"text_variables": {}}))
+    assert PB.declared_process(pcb)[0] == TS.RAMP_K_S == 3.0
+    pro.write_text(json.dumps({"text_variables": {"HASLAM_REFLOW_RAMP": "1.2", "HASLAM_REFLOW_PASTY_K": "3"}}))
+    assert PB.declared_process(pcb)[:2] == (1.2, 3.0)
+    op = {"requirements": {"assembly": {"reflow_ramp_k_s": 0.8}}}
+    assert PB.declared_process(pcb, op)[0] == 0.8
+
+
+def _board_with(tmp_path, heavy, light):
+    """buck_tssop with C7's pad 2 fed by `heavy` and pad 1 by `light`: lists of (width, length mm) segments run
+    straight out along the part's axis (more lists: more tracks, the next one turned 90 degrees)."""
     from haslam.board.kicad_file import load
     from haslam.route import critical_write as W
-    from haslam.route import pad_balance as PB
     src = tmp_path / "b.kicad_pcb"
     for ext in ("kicad_pcb", "kicad_pro", "kicad_dru"):
         shutil.copy(BENCH / f"buck_tssop.{ext}", tmp_path / f"b.{ext}")
@@ -113,26 +158,55 @@ def test_pad_balance_necks_a_wide_track(tmp_path):
     fp = next(f for f in b.footprints if f.ref == "C7")
     pads = sorted(fp.pads, key=lambda p: p.number)
     (x1, y1), (x2, y2) = (pads[0].x, pads[0].y), (pads[1].x, pads[1].y)
-    ux, uy = (x2 - x1) / math.dist((x1, y1), (x2, y2)), (y2 - y1) / math.dist((x1, y1), (x2, y2))
+    d = math.dist((x1, y1), (x2, y2))
+    ux, uy = (x2 - x1) / d, (y2 - y1) / d
     layer = next(ly for ly in pads[0].layers if ly.endswith(".Cu"))
-    segs = [W.track_sexpr(pads[1].net, layer, 1.5, (x2, y2), (x2 + 4 * ux, y2 + 4 * uy), locked=False),
-            W.track_sexpr(pads[1].net, layer, 1.5, (x2 + 4 * ux, y2 + 4 * uy), (x2 + 8 * ux, y2 + 8 * uy),
-                          locked=False),
-            W.track_sexpr(pads[0].net, layer, 0.2, (x1, y1), (x1 - 4 * ux, y1 - 4 * uy), locked=False)]
+    segs = []
+    for pad, (cx, cy), sgn, tracks in ((pads[1], (x2, y2), 1, heavy), (pads[0], (x1, y1), -1, light)):
+        for k, pieces_ in enumerate(tracks):
+            dx, dy = (sgn * ux, sgn * uy) if k == 0 else (-uy, ux)
+            p = (cx, cy)
+            for w, ln in pieces_:
+                q = (p[0] + dx * ln, p[1] + dy * ln)
+                segs.append(W.track_sexpr(pad.net, layer, w, p, q, locked=False))
+                p = q
     src.write_text(W._insert(src.read_text(), segs))
-    necks, rows = PB.plan(src)
+    return src, pads
+
+
+@pytest.mark.skipif(not (BENCH / "buck_tssop.kicad_pcb").exists(), reason="bench board missing")
+def test_pad_balance_remedies_a_wide_track(tmp_path):
+    from haslam.board.kicad_file import load
+    from haslam.route import pad_balance as PB
+    src, pads = _board_with(tmp_path, [[(1.5, 4), (1.5, 4)]], [[(0.2, 4), (0.2, 4)]])
+    edits, rows = PB.plan(src, dict(legal=False))
     row = next(r for r in rows if r["ref"] == "C7")
-    assert row["physics"] and row["action"] == "neck" and row["amps"] == 0.0
-    assert len(necks) == 1
-    out = PB.write(src.read_text(), necks)
+    assert row["physics"] and row["action"] in ("neck", "widen", "combo") and row["amps"] == 0.0
+    assert row["dt_after"] <= TS.MARGIN * row["allow"] + 1e-9
+    removed, added = PB.copper_delta(edits)
+    assert removed + added == pytest.approx(row["cost_mm2"], rel=0.1, abs=0.05)
     dst = tmp_path / "o.kicad_pcb"
-    dst.write_text(out)
+    dst.write_text(PB.write(src.read_text(), edits))
     shutil.copy(tmp_path / "b.kicad_pro", tmp_path / "o.kicad_pro")
     b2 = load(dst)
-    narrow = [t for t in b2.tracks if t.net == pads[1].net and abs(t.width - row["neck_w"]) < 1e-6]
-    assert len(narrow) == 1
-    assert math.dist(narrow[0].start, (x2, y2)) < 1e-6           # from the pad's end to the cut
-    wide = [t for t in b2.tracks if t.net == pads[1].net and t.width == 1.5]
-    assert len(wide) == 2 and any(math.dist(w.start, narrow[0].end) < 1e-6 for w in wide)
-    _n2, rows2 = PB.plan(dst)
-    assert next(r for r in rows2 if r["ref"] == "C7")["physics"] is None
+    hv = [t for t in b2.tracks if t.net == pads[1].net]
+    lt = [t for t in b2.tracks if t.net == pads[0].net]
+    assert all(t.width <= 1.5 + 1e-9 for t in hv) and all(t.width >= 0.2 - 1e-9 for t in lt)
+    # the light land's entry is no wider than the land; every piece end meets another piece or a pad
+    land_w = min(pads[0].size)
+    for t in lt:
+        if math.dist(t.start, (pads[0].x, pads[0].y)) < 1e-6 and row.get("widen"):
+            assert t.width <= land_w + 1e-9
+    _e2, rows2 = PB.plan(dst, dict(legal=False))
+    r2 = next(r for r in rows2 if r["ref"] == "C7")
+    assert r2["physics"] is None and abs(r2["dt"]) <= TS.MARGIN * r2["allow"] + 1e-6
+
+
+@pytest.mark.skipif(not (BENCH / "buck_tssop.kicad_pcb").exists(), reason="bench board missing")
+def test_pad_balance_widens_when_the_net_passes_through(tmp_path):
+    from haslam.route import pad_balance as PB
+    src, _pads = _board_with(tmp_path, [[(1.5, 4)], [(1.5, 4)]], [[(0.2, 4), (0.2, 4)]])
+    edits, rows = PB.plan(src, dict(legal=False))
+    row = next(r for r in rows if r["ref"] == "C7")
+    assert row["physics"] and row["action"] == "widen" and row["neck"] is None
+    assert {e["kind"] for e in edits if e["ref"] == "C7"} == {"widen"}

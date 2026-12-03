@@ -24,36 +24,51 @@
  },
  "tombstone": {
   "checked": 10,
-  "warnings": 4,
+  "warnings": 6,
   "refs": [
    "C5",
+   "C7",
+   "C8",
    "R1",
    "R2",
    "R3"
   ]
  },
  "tombstone_physics": {
-  "warnings": 1,
+  "warnings": 5,
   "refs": [
-   "C5"
+   "C5",
+   "C7",
+   "C8",
+   "R1",
+   "R2"
   ]
  },
  "balance": {
   "parts": 14,
-  "ratio_warnings": 4,
-  "physics_warnings": 0,
-  "physics_refs": [],
-  "worst_ratio": 0.984
+  "ratio_warnings": 6,
+  "physics_warnings": 3,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C5",
+   "C8",
+   "R2"
+  ],
+  "worst_ratio": 1.478,
+  "physics_at_1": 0,
+  "physics_at_2": 0,
+  "physics_at_3": 3
  },
  "nets": {
   "GND": {
    "w_class": 1.5,
    "routed_mm": 113.63,
-   "narrow_mm": 27.26,
+   "narrow_mm": 25.78,
    "neck_mm": 0.52,
    "beyond_mm": 59.03,
-   "share_neck": 0.008876439139326694,
-   "deficit": 0.18313365520093594,
+   "share_neck": 0.008876439133640612,
+   "deficit": 0.1723420171713789,
    "min_width": 0.127,
    "pads": 22
   },
@@ -92,17 +107,17 @@
   }
  },
  "pooled": {
-  "share_neck": 0.004786122537586422,
-  "deficit": 0.15755513507345528,
-  "share_x": 0.004786122537586422
+  "share_neck": 0.004786122535933307,
+  "deficit": 0.15155311532004132,
+  "share_x": 0.004786122535933307
  },
  "land_entry": {
   "lands": 20,
-  "entry_mm": 34.59,
+  "entry_mm": 37.28,
   "poured": 0
  },
  "neck_mm_total": 0.52,
- "narrow_mm_total": 42.55,
+ "narrow_mm_total": 41.07,
  "start_necked": [
   {
    "routed": 51,
@@ -130,59 +145,24 @@
   "before": {
    "parts": 14,
    "ratio_warnings": 6,
-   "physics_warnings": 2,
-   "necks": 2,
-   "hazards": 0
+   "physics_warnings": 3,
+   "neck": 0,
+   "widen": 0,
+   "combo": 0,
+   "hazard": 3
   },
-  "after": {
-   "parts": 14,
-   "ratio_warnings": 4,
-   "physics_warnings": 0,
-   "necks": 0,
-   "hazards": 0
-  },
-  "planned": 2,
-  "kept": 2,
-  "neck_mm": 0.5,
-  "drc_in": {
-   "errors": 0,
-   "unconnected": 0,
-   "by_type": {}
-  },
-  "drc_out": {
-   "errors": 0,
-   "unconnected": 0,
-   "by_type": {}
-  },
-  "necks": [
-   {
-    "ref": "C7",
-    "size": "0603",
-    "dt": -1.284,
-    "dt_after": 1.147,
-    "neck_w": 0.25,
-    "neck_len": 0.25,
-    "amps": 0.0
-   },
-   {
-    "ref": "C8",
-    "size": "0603",
-    "dt": -1.284,
-    "dt_after": 1.147,
-    "neck_w": 0.25,
-    "neck_len": 0.25,
-    "amps": 0.0
-   }
-  ],
-  "hazards": [],
-  "gate0": [
-   {},
-   0
-  ],
-  "gate1": [
-   {},
-   0
-  ],
-  "gate_kept": true
+  "after": null,
+  "planned": 0,
+  "kept": 0,
+  "removed_mm2": 0.0,
+  "added_mm2": 0.0,
+  "drc_in": null,
+  "drc_out": null,
+  "remedies": [],
+  "hazards": [
+   "tombstone risk: C5 (0603) lands 1.89 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 1.28 K in every model variant (best 2.33 K, from 6.43)",
+   "tombstone risk: C8 (0603) lands 1.85 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 1.28 K in every model variant (best 0.17 K, from 6.44)",
+   "tombstone risk: R2 (0603) lands 1.01 K apart at liquidus (ramp 3 K/s), 0.88 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 0.88 K in every model variant (best 2.08 K, from 2.58)"
+  ]
  }
 }

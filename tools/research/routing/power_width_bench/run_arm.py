@@ -19,7 +19,7 @@ metrics.json, log.txt}.
 
 tombstone_check.py runs on the refilled board too (tombstone.json; metrics: checked, warnings, refs; again with
 --model physics: tombstone_physics), pad_balance's judge (balance: ratio and physics warnings with tracks followed
-outward, worst dT / allowed), and land_entry
+outward at the board's declared ramp and at 1, 2 and 3 K/s, worst dT / allowed), and land_entry
 measures the copper width at the lands of small two-terminal parts (what a neck narrows: entry_mm, poured lands).
 
 metrics.json, per power net (a net whose class is >= 1.2 x the Default width, with >= 2 pads):
@@ -177,12 +177,14 @@ def balance_measure(pcb):
     """haslam.route.pad_balance's judge on the finished board (its tracks followed outward as fin chains): parts,
     ratio and physics warnings, the physics-failing refs, and the worst |dT| / allowed ratio."""
     from haslam.route import pad_balance as PB
-    _necks, rows = PB.plan(pcb)
-    s = PB.summary(rows)
-    s.pop("necks", None)
-    s.pop("hazards", None)
+    _e, rows = PB.plan(pcb, dict(legal=False))
+    s = {k: v for k, v in PB.summary(rows).items() if k in ("parts", "ratio_warnings", "physics_warnings")}
+    s["ramp"], s["ramp_from"] = (rows[0]["ramp"], rows[0]["ramp_from"]) if rows else (None, None)
     s["physics_refs"] = sorted(r["ref"] for r in rows if r["physics"])
     s["worst_ratio"] = round(max((abs(r["dt"]) / r["allow"] for r in rows), default=0.0), 3)
+    for ramp in (1.0, 2.0, 3.0):        # the same judge at fixed ramps (the declared one above)
+        _e, rr = PB.plan(pcb, dict(legal=False, ramp=ramp))
+        s[f"physics_at_{ramp:g}"] = sum(1 for r in rr if r["physics"])
     return s
 
 

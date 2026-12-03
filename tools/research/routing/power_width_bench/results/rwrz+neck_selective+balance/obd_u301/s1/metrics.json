@@ -42,17 +42,26 @@
   ]
  },
  "tombstone_physics": {
-  "warnings": 1,
+  "warnings": 3,
   "refs": [
-   "C312"
+   "C305",
+   "C312",
+   "R301"
   ]
  },
  "balance": {
   "parts": 15,
   "ratio_warnings": 7,
-  "physics_warnings": 0,
-  "physics_refs": [],
-  "worst_ratio": 0.826
+  "physics_warnings": 1,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "R301"
+  ],
+  "worst_ratio": 1.108,
+  "physics_at_1": 0,
+  "physics_at_2": 0,
+  "physics_at_3": 1
  },
  "nets": {
   "/USB/BB_SW1": {
@@ -154,17 +163,22 @@
   "before": {
    "parts": 15,
    "ratio_warnings": 7,
-   "physics_warnings": 0,
-   "necks": 0,
-   "hazards": 0
+   "physics_warnings": 1,
+   "neck": 0,
+   "widen": 0,
+   "combo": 0,
+   "hazard": 1
   },
   "after": null,
   "planned": 0,
   "kept": 0,
-  "neck_mm": 0,
+  "removed_mm2": 0.0,
+  "added_mm2": 0.0,
   "drc_in": null,
   "drc_out": null,
-  "necks": [],
-  "hazards": []
+  "remedies": [],
+  "hazards": [
+   "tombstone risk: R301 (0603) lands 0.98 K apart at liquidus (ramp 3 K/s), 0.88 K tolerated; no neck, widening (clear of other copper) or both within 3 mm brings |dT| to 0.6 x 0.88 K in every model variant (best 0.00 K, from 1.47)"
+  ]
  }
 }
