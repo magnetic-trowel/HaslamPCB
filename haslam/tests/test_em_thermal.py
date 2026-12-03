@@ -125,3 +125,84 @@ def test_via_barrel_conducts_through_its_annulus():
     g = -th.A[a, b]
     assert g == pytest.approx(TH.K_CU * MAT.barrel_area_mm2(0.3, 0.020) * 1e-6 / 1.6e-3, rel=1e-9)
     assert MAT.VIA_PLATING_MM == 0.020 and TH.H_AIR == 10.0
+
+
+def _board_with_part(vias, pitch=0.25):
+    """A 2-layer 40 x 40 mm board, both layers a ground pour, with a 3 x 3 mm QFN-like part at the centre: a 1.6 mm
+    exposed pad on the pour (a gap of 0.3 mm around it, joined by four 0.3 mm necks) and four 0.25 mm signal pins on
+    islands of their own; `vias` through-vias in the exposed pad."""
+    from shapely.geometry import box
+    m = Mesh.over(-20, -20, 20, 20, pitch, [Layer("T", 1.6, 0.035, 1), Layer("B", 0, 0.035, 1)])
+    ep = box(-0.8, -0.8, 0.8, 0.8)
+    pins = [box(x - 0.125, -1.5, x + 0.125, -1.2) for x in (-0.75, -0.25, 0.25, 0.75)]
+    m.paint(0, "GND", box(-20, -20, 20, 20).difference(box(-1.1, -1.6, 1.1, 1.1)).union(ep)
+            .union(box(-0.15, 0.8, 0.15, 1.1)).union(box(-1.1, -0.15, -0.8, 0.15)).union(box(0.8, -0.15, 1.1, 0.15)))
+    for k, p in enumerate(pins):
+        m.paint(0, f"S{k}", p)
+    m.rect(1, "GND", -20, -20, 20, 20)
+    for x, y in vias:
+        m.via(x, y, [0, 1], "GND", drill=0.3)
+    cells = [(0, j, i) for j, i in zip(*np.nonzero(m.cells_in(ep)))]
+    for p in pins:
+        cells += [(0, j, i) for j, i in zip(*np.nonzero(m.cells_under(0, p)))]
+    return m, cells
+
+
+def test_a_junction_sits_its_link_above_the_mean_of_its_cells():
+    """Heat into a junction joined to n cells by G / n each: T_J = mean(T_cells) + P / G (the network's own balance)."""
+    m, cells = _board_with_part([])
+    G = 1 / 16.0
+    th = TH.Thermal(m, [1.6], junctions=[(cells, G, 0.0)])
+    T, TJ = th.solve_j(np.zeros(m.lab.shape), [0.5])
+    mean = np.mean([T[c] for c in cells])
+    assert TJ[0] == pytest.approx(mean + 0.5 / G, rel=1e-6)
+
+
+def test_vias_under_the_exposed_pad_cool_the_junction():
+    """The heat path decides the junction: five vias in the exposed pad lower T_J by several kelvin (1 W, R_jp 5 K/W),
+    and all the junction's heat leaves through its pads (the split among them is the network's)."""
+    out = {}
+    for name, vias in (("none", []), ("five", [(0, 0), (-0.5, -0.5), (0.5, -0.5), (-0.5, 0.5), (0.5, 0.5)])):
+        m, cells = _board_with_part(vias)
+        th = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 5.0, 0.0)])
+        T, TJ = th.solve_j(np.zeros(m.lab.shape), [1.0])
+        G = 1 / 5.0 / len(cells)
+        out[name] = (TJ[0], sum(G * (TJ[0] - T[c]) for c in cells))
+    assert out["none"][0] - out["five"][0] > 3.0
+    assert out["none"][1] == pytest.approx(1.0, rel=1e-6) and out["five"][1] == pytest.approx(1.0, rel=1e-6)
+
+
+def test_a_junction_variant_solved_on_the_base_factor_matches_its_own_factorization():
+    m, cells = _board_with_part([(0, 0)], pitch=0.5)
+    base = TH.Thermal(m, [1.6], h=10.0, junctions=[(cells, 1 / 20.0, 0.0)])
+    own = TH.Thermal(m, [1.6], h=12.0, junctions=[(cells, 1 / 8.0, 0.01)])
+    v = base.variant(h=12.0, junctions=[(1 / 8.0, 0.01)])
+    Q = np.zeros(m.lab.shape)
+    Q[1, 3, 3] = 0.2
+    a, b = v.solve_j(Q, [0.7]), own.solve_j(Q, [0.7])
+    assert a[1][0] == pytest.approx(b[1][0], rel=1e-6)
+    assert np.allclose(a[0], b[0], rtol=1e-6, atol=1e-9)
+
+
+def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
+    """dJ/dg of one cell (J = s T_J at the fixed point of heat P0 + s T_J) against re-solving with that cell's sheet
+    conductance changed by a little."""
+    m, cells = _board_with_part([(0, 0)], pitch=0.5)
+    s, P0 = 0.004, 1.0
+    th = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 10.0, 0.0)])
+
+    def J(th):
+        T, TJ = th.solve_j(np.zeros(m.lab.shape), [P0])
+        TJf = TJ[0] / (1 - s * TJ[0] / P0)             # one junction: the fixed point is linear in P0
+        return s * TJf, T * (TJf / TJ[0]), TJf
+    J0, T, _ = J(th)
+    lam, _ = th.solve_shifted(np.zeros(th.shape), [s], d_j=[s])
+    grad = th.sheet_gradient(T, lam)
+    for c in [(0, *m.cell(2.0, 0.0)), (1, *m.cell(0.0, 3.0))]:
+        dg = th.g[c] * 1e-4
+        g = th.g.copy()
+        g[c] += dg
+        th2 = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 10.0, 0.0)], sheet=g)
+        J1 = J(th2)[0]
+        assert (J1 - J0) / dg == pytest.approx(grad[c], rel=2e-3), c
+

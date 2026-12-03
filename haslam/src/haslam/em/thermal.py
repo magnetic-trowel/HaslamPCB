@@ -13,6 +13,12 @@ every copper layer above ambient, for heat injected anywhere.
                  the pad and the pour
     to a sink    optional (sinks): extra conductance per cell to a body at its own temperature (a cold
                  plate or enclosure under the board, a fan's stronger cooling over a region)
+    junctions    optional (junctions): one node per part, its die (or a passive's winding), joined to the cells under
+                 its pads (a package's own junction-to-pads resistance, split equally over those cells: the package
+                 bottom an isothermal face, as JESD51-14 measures theta_JC(bottom)) and, where the part has a second way
+                 out (a heat sink on it, a module's own board), to the ambient. Heat put into a junction finds its own
+                 way into the board: a pad whose copper cannot take heat away (a signal pin on a thin trace) takes
+                 little, an exposed pad on vias takes most
 
 Neighbouring cells join through their half-cells in series. The system is symmetric positive
 definite; one sparse factorization serves every heat pattern.
@@ -61,20 +67,30 @@ class Thermal:
     (solve() takes each sink's temperature rise above ambient; 0 = at ambient). k_fr4 is the laminate
     through its thickness, k_fr4_in along it (None: K_FR4_IN, or k_fr4 when that is given)."""
 
-    def __init__(self, m, gaps, h=H_AIR, k_fr4=K_FR4, k_cu=K_CU, sinks=(), cut=(), links=(), k_fr4_in=None):
+    def __init__(self, m, gaps, h=H_AIR, k_fr4=K_FR4, k_cu=K_CU, sinks=(), cut=(), links=(), k_fr4_in=None,
+                 junctions=(), sheet=None):
+        """junctions: [(cells, G, G_air)]: cells [(layer, j, i)] under the part's pads, G (W/K) the junction to all of
+        them (split equally), G_air (W/K) the junction to the ambient (0: none). solve_j() puts heat into them.
+        sheet: (L, ny, nx) sheet conductances (W/K per square) in place of the raster's (a what-if, a derivative check)."""
         self.m = m
         self.sinks = [(int(l), np.asarray(G, float)) for l, G in sinks]
         L, ny, nx = m.lab.shape
         self.shape = (L, ny, nx)
         p = m.pitch * 1e-3
-        n = L * ny * nx
-        idx = np.arange(n).reshape(L, ny, nx)
+        self.n_cells = n_cells = L * ny * nx
+        self.junctions = [(list(dict.fromkeys(tuple(c) for c in cells)), float(G), float(Ga)) for cells, G, Ga in junctions]
+        n = n_cells + len(self.junctions)
+        idx = np.arange(n_cells).reshape(L, ny, nx)
         if k_fr4_in is None:
             k_fr4_in = K_FR4_IN if k_fr4 == K_FR4 else k_fr4
         lam = k_fr4_in * sum(gaps) * 1e-3 / L                      # each layer's share of the laminate
         g = np.where(m.lab >= 0, k_cu * np.array([l.t for l in m.layers])[:, None, None] * 1e-3, 0.0) + lam
         for l, mask in cut:                                        # relief gaps: laminate only
             g[l] = np.where(mask, lam, g[l])
+        if sheet is not None:
+            g = np.asarray(sheet, float)
+        self.g = g                                                 # each cell's sheet conductance (W/K per square)
+        self.g_cu = k_cu * np.array([l.t for l in m.layers]) * 1e-3   # a layer's copper alone (W/K per square)
         rows, cols, vals = [], [], []
 
         def link(a, b, G):
@@ -102,10 +118,19 @@ class Thermal:
         for (la, ja, ia), (lb, jb, ib), G in links:                # relief spokes and other lumped paths
             if 0 <= ja < ny and 0 <= ia < nx and 0 <= jb < ny and 0 <= ib < nx:
                 link(np.array([idx[la, ja, ia]]), np.array([idx[lb, jb, ib]]), np.array([float(G)]))
+        self.jlinks = []                   # per junction: (its node, the cells' nodes)
+        for k, (cells, G, Ga) in enumerate(self.junctions):
+            node = n_cells + k
+            cs = np.array([idx[l, j, i] for l, j, i in cells if 0 <= j < ny and 0 <= i < nx], np.int64)
+            self.jlinks.append((node, cs))
+            if len(cs):
+                link(np.full(len(cs), node), cs, np.full(len(cs), G / len(cs)))
         rows = np.concatenate([np.atleast_1d(r) for r in rows])
         cols = np.concatenate([np.atleast_1d(c) for c in cols])
         vals = np.concatenate([np.atleast_1d(v) for v in vals])
         diag = np.zeros(n)
+        for k, (cells, G, Ga) in enumerate(self.junctions):
+            diag[n_cells + k] += Ga + (0.0 if len(self.jlinks[k][1]) else max(G, 1e-12))   # padless: a floor, never singular
         diag[idx[0].ravel()] += h * p * p
         diag[idx[-1].ravel()] += h * p * p
         for l, G in self.sinks:
@@ -115,12 +140,14 @@ class Thermal:
         self.lu = sla.splu(self.A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
         self.nnz = self.lu.L.nnz + self.lu.U.nnz
         budget.charge("em_factor", self.nnz)        # units: nonzeros of the thermal network's LU factor
-        self.delta = None                # a variant's diagonal change (cooling), solved by CG on this factor
+        self.delta = None                # a variant's change (cooling, junction links), solved by CG on this factor
+        self.n = n
 
-    def variant(self, h=None, sinks=None):
-        """The same network with other surface cooling h and other sink conductances (the same sinks' layers
-        and cells, other G): only the diagonal changes, so its solves reuse this factorization as the
-        preconditioner of a conjugate-gradient solve (a few iterations) instead of factoring again."""
+    def variant(self, h=None, sinks=None, junctions=None):
+        """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
+        other G) and other junction conductances (junctions: [(G, G_air)] per junction, the same cells): a small
+        symmetric change, so its solves reuse this factorization as the preconditioner of a conjugate-gradient
+        solve (a few iterations) instead of factoring again."""
         v = object.__new__(Thermal)
         v.__dict__.update(self.__dict__)
         d = np.zeros_like(self.diag)
@@ -130,24 +157,104 @@ class Thermal:
         new = [(int(l), np.asarray(G, float)) for l, G in sinks] if sinks is not None else self.sinks
         for (l, G0), (_, G1) in zip(self.sinks, new):
             d[self.idx[l].ravel()] += (G1 - G0).ravel()
-        v.sinks, v.h = new, (h if h is not None else self.h)
-        v.delta = d if np.any(d) else None
-        v.Av = self.A + sp.diags(d) if v.delta is not None else None
+        rows, cols, vals = [], [], []
+        jn = list(self.junctions)
+        for k, (G1, Ga1) in enumerate(junctions or ()):
+            cells, G0, Ga0 = self.junctions[k]
+            node, cs = self.jlinks[k]
+            d[node] += Ga1 - Ga0
+            if len(cs) and G1 != G0:
+                g = (G1 - G0) / len(cs)
+                d[node] += g * len(cs)
+                d[cs] += g
+                rows += [np.full(len(cs), node), cs]
+                cols += [cs, np.full(len(cs), node)]
+                vals += [np.full(len(cs), -g)] * 2
+            jn[k] = (cells, float(G1), float(Ga1))
+        v.sinks, v.h, v.junctions = new, (h if h is not None else self.h), jn
+        D = sp.diags(d)
+        if rows:
+            D = D + sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=self.A.shape)
+        v.delta = D if (np.any(d) or rows) else None
+        v.Av = (self.A + D).tocsr() if v.delta is not None else None
         return v
+
+    def solve_shifted(self, rhs_cells, rhs_j=None, d_cells=None, d_j=None):
+        """x for (A - diag(d)) x = rhs: the network linearised about a steady state whose heat grows with temperature
+        (d: W/K per cell node, per junction node: the copper's TCR, a switch's R_on(T)). Symmetric, so it is also the
+        adjoint solve. Preconditioned CG on this factor; (cells (L, ny, nx), junctions (nj,))."""
+        nj = len(self.junctions)
+        b = np.zeros(self.n)
+        b[:self.n_cells] = np.asarray(rhs_cells, float).ravel()
+        if rhs_j is not None and nj:
+            b[self.n_cells:] = np.asarray(rhs_j, float)
+        d = np.zeros(self.n)
+        if d_cells is not None:
+            d[:self.n_cells] = np.asarray(d_cells, float).ravel()
+        if d_j is not None and nj:
+            d[self.n_cells:] = np.asarray(d_j, float)
+        A = self.A if self.delta is None else self.A + self.delta
+        if np.any(d):
+            A = (A - sp.diags(d)).tocsr()
+            M = sla.LinearOperator(A.shape, matvec=lambda r: self.lu.solve(np.asarray(r, float)), dtype=float)
+            x, info = sla.cg(A, b, x0=self.lu.solve(b), rtol=1e-10, atol=0.0, M=M, maxiter=400)
+            if info != 0:
+                x = sla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True)).solve(b)
+        else:
+            x = self._solve(b[:, None])[:, 0]
+        budget.charge("em_thermal_solve", self.nnz)
+        return x[:self.n_cells].reshape(self.shape), x[self.n_cells:]
+
+    def sheet_gradient(self, T, lam):
+        """dJ/dg per cell, (L, ny, nx) in J-units per (W/K per square): the change of an objective J with a cell's sheet
+        conductance g, from the steady rise T (cells) and the adjoint lam of J (solve_shifted with dJ/dT). Each in-plane
+        link of two half-cells in series, G = 2 g_a g_b / (g_a + g_b), changes by 2 g_b^2 / (g_a + g_b)^2 per unit g_a:
+        dJ/dg_a = -sum over its links of that times (lam_a - lam_b)(T_a - T_b)."""
+        g = self.g
+        out = np.zeros(self.shape)
+        for ax in (1, 2):
+            sa = [slice(None)] * 3
+            sb = [slice(None)] * 3
+            sa[ax], sb[ax] = slice(None, -1), slice(1, None)
+            sa, sb = tuple(sa), tuple(sb)
+            ga, gb = g[sa], g[sb]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                den = (ga + gb) ** 2
+                da = np.where(den > 0, 2 * gb ** 2 / den, 0.0)
+                db = np.where(den > 0, 2 * ga ** 2 / den, 0.0)
+            f = (lam[sa] - lam[sb]) * (T[sa] - T[sb])
+            out[sa] -= da * f
+            out[sb] -= db * f
+        return out
 
     def solve(self, Q, t_sinks=None):
         """Temperature rise (K) of every cell, (L, ny, nx), for heat Q (W) per cell, same shape; Q may
         carry a trailing axis of patterns. t_sinks: each sink's temperature rise above ambient (K)."""
+        return self.solve_j(Q, None, t_sinks)[0]
+
+    def solve_j(self, Q, Pj=None, t_sinks=None):
+        """(cells' rise (L, ny, nx), junctions' rise (n_junctions,)) in K for heat Q (W) per cell and Pj (W) per
+        junction (None: none). Q may carry a trailing axis of patterns (Pj then (n_junctions, patterns))."""
         Q = np.array(Q, float)
         for (l, G), t in zip(self.sinks, t_sinks or ()):
             if t:
                 Q[l] += (G * t).reshape(G.shape + (1,) * (Q.ndim - 3))
-        flat = Q.reshape(int(np.prod(self.shape)), -1)
+        k = 1 if Q.ndim == 3 else Q.shape[-1]
+        flat = np.zeros((self.n, k))
+        flat[:self.n_cells] = Q.reshape(self.n_cells, k)
+        if Pj is not None and len(self.junctions):
+            flat[self.n_cells:] = np.asarray(Pj, float).reshape(len(self.junctions), k)
+        X = self._solve(flat)
+        nj = len(self.junctions)
+        TJ = X[self.n_cells:].reshape((nj,) + Q.shape[3:]) if nj else np.zeros((0,) + Q.shape[3:])
+        return X[:self.n_cells].reshape(Q.shape), TJ
+
+    def _solve(self, flat):
         X = self.lu.solve(flat)
         if self.delta is None:
             budget.charge("em_thermal_solve", self.nnz * flat.shape[1])   # units: factor nonzeros applied
-            return X.reshape(Q.shape)
-        # a variant: A + diag(delta), symmetric positive definite; the base factor preconditions CG
+            return X
+        # a variant: A + delta, symmetric positive definite; the base factor preconditions CG
         A = self.Av
         M = sla.LinearOperator(A.shape, matvec=lambda r: self.lu.solve(np.asarray(r, float)), dtype=float)
         its = [0]
@@ -160,7 +267,7 @@ class Thermal:
                 budget.charge("em_thermal_solve", self.nnz * (flat.shape[1] + its[0]))
                 lu = sla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
                 budget.charge("em_factor", lu.L.nnz + lu.U.nnz)
-                return lu.solve(flat).reshape(Q.shape)
+                return lu.solve(flat)
             X[:, k] = x
         budget.charge("em_thermal_solve", self.nnz * (flat.shape[1] + its[0]))   # units: factor nonzeros applied
-        return X.reshape(Q.shape)
+        return X
