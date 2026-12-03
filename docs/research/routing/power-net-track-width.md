@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge, net_current, i_max estimate, i_max_src, estimate tier, gate coverage, part rating, fuse hold current, copper tier, low-confidence warn, width_gate_coverage
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -293,6 +293,65 @@ net on what its copper does at `i_max`, in the same resistive solve (currents sc
 | ipc only, within 10 % of a physics limit | 11 | marginal (VBUS 0.72 A on 0.09 mm: 9.96 / 10 C; drop 31.9 / 33 mV) |
 
 Consequence: the physics verdict fails at `--margin` (default 0.9) x each limit, since i_max is often a prior.
+
+### W11.2 A current for every power net (`width/gate-coverage`, 2026-12-03)
+
+Why 45 % of power nets went unjudged. The DC plan (`haslam.excite.dc.planned_injections`, no intent) on the 127 GitHub
+boards of the sprint suites (fetched at their manifest commits, 117 parse; 754 power nets; 404 (54 %) with a plan current,
+as corpus-combo's 55 %), per unjudged net [C]:
+
+| Cause | Nets | Example |
+|---|---|---|
+| rail has a source but no recognised load (pull-ups, caps, internal-regulator pins, exports with no ground pad) | 118 | doorman +3.3V (U3, R, C, TP) |
+| net behind a series part (ferrite, inductor, fuse): the plan books its flow on the upstream net | 39 | cp-som +1V0 (L3, FPGA) |
+| rail with no source part (no regulator, connector or facts) | 78 | pocketbeagle VDD_RTC |
+| switch node without a recognised cell (H-bridge, class-D and motor outputs, unknown LX) | 32 | turtlepico IC1-AOUT1 |
+| ground no rail returns on (isolated, analog, chassis, switched) | 31 | hbr-mk2 BPF_10_GND |
+| whole-board plan error (imbalance) | 20 | acmo0 pedalboard, n1kdo bandselector |
+| no tracks (pour or unrouted: width_check cannot judge it anyway) | 32 | f3-backplane SATA_12V |
+
+Estimator ([net_current.py](../../../tools/research/llm-design/synth/scripts/net_current.py)), first tier that applies,
+recorded per net as `tier`, `i_max_src`, `confidence`; `shape` is the flow it is spread with:
+
+| Tier | i_max | Confidence |
+|---|---|---|
+| declared | netlist i_max, else intent facts nets.I_A | high |
+| dc_plan | 3 x plan current, per net (series parts carry their current on their own pads: closes the 39) | high (stated loads), medium (class priors), low when 3 x prior exceeds what the designer's own widest copper carries |
+| part_rating | fuse hold current (value or part-number code; summed over a net's fuses), USB VBUS 0.5 A | medium |
+| part_rating | regulator output (headline current by part number, else package), ferrite / inductor (value, else size), connector family | low, capped at own copper |
+| rail_return | ground: largest rail sharing a part with it | low, capped at own copper |
+| copper | widest track width making up >= 25 % of the net's length: 0.95 x its IPC-2221 ampacity at 0.9 x rise | low |
+
+Shape: the plan's per-net injections, else part roles (source: the brief's source part, its source path's series part,
+regulator output pins, a connector with a ground pad; loads: IC supply pins, LEDs, connectors, series parts; caps and
+pull-ups are stubs; a ground: connector ground pads in, IC ground pads out). A medium estimate with no shape is low
+(width_check would put the whole current on every stub). Low confidence turns a fail into `warn` (JSON `warn`, exit 0).
+`--copper-from HUMAN` makes the copper reads judge a router's output against the human layout, not its own copper.
+
+Validation on the 116 human layouts width_check reads (they were built and work; refilled as saved, physics verdict) [C]:
+
+| Tier / confidence | Judged | Fail (medium) or warn (low) |
+|---|---|---|
+| dc_plan / medium | 262 | 21 (8 %), all drop at 0.9 x half of 2 % |
+| part_rating / medium (fuse, USB) | 28 | 0 |
+| dc_plan / low (3 x prior over own copper) | 153 | 63 (41 %) |
+| part_rating / low | 84 | 6 (7 %) |
+| rail_return / low | 24 | 0 |
+| copper / low | 142 | 20 (14 %; 92 of the 142 have no shape) |
+
+Coverage: 740 of 748 power nets have a current (99 %, was 54 %), 693 judged (the rest have no tracks). On the same
+layouts the plan-only netlist (corpus-combo's) failed 68 of 376 (18 %); 51 of those 68 are now warns (3 x class prior
+over the designer's copper), so fail-capable verdicts fail 21 of 290 (7 %). Nets only the new tiers judge: 28 medium,
+0 fail; 250 low, 26 warn. obd-solar routed-s1: 6 declared fails unchanged; 4 nets without netlist i_max now judged
+(1 warn: BB_VCC at its 0.25 mm copper's 0.79 A, a bias pin).
+
+Re-run on the corpus and the stored control outputs (Tibia; read-only, ~1 CPU-h):
+
+```bash
+haslamq submit --owner wgc --prio 5 --cpus 1 --mem 2G --timeout 4h --kicad -- \
+  haslam/.venv/bin/python tools/research/routing/width_gate_coverage.py --out haslam-work/wgc --methods 288a499c
+python3 tools/research/routing/width_gate_coverage.py --report haslam-work/wgc -o haslam-work/wgc/REPORT.md
+```
 
 ## Open questions (for a corpus run)
 

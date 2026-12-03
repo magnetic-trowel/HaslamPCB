@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Post-route gate: does the copper of each current-carrying net hold its rail and stay cool at the net's i_max?
 
-    width_check.py BOARD.kicad_pcb NETLIST.json [--verdict physics|ipc] [--basis branch|net] [--rise C] [--neck 1.0]
+    width_check.py BOARD.kicad_pcb [NETLIST.json] [--verdict physics|ipc] [--basis branch|net] [--rise C] [--neck 1.0]
                    [--stub 0.1] [--injections FILE.json] [--intent FILE] [--heat-law ipc2221|ipc2152|hotter]
-                   [--drop-split 0.5] [--j-max A_MM2] [--margin 0.9] [--json OUT]
+                   [--drop-split 0.5] [--j-max A_MM2] [--margin 0.9] [--copper-from HUMAN.kicad_pcb] [--no-estimate]
+                   [--json OUT]
 
 Two verdicts per net, both reported (JSON `ipc_verdict`, `physics_verdict`; `verdict` and `fail` follow `--verdict`):
 - physics (the default): what the copper does. Fails on any of
@@ -44,6 +45,15 @@ with its own parser and uses KiCad only to export the DSN). NETLIST.json is hasl
 (per-net `i_max`, `board.trace_rise_c`). A KiCad net-class track width is only the default for new tracks, not a
 rule, so a router may neck a 3 A net to the board minimum while KiCad's DRC stays clean (obd-solar FRICTION.md #31);
 this gate looks at the copper that was drawn.
+
+Nets and i_max (W11.2): the netlist's power / high_current / ground / switching nets, each at its i_max. A net with no
+i_max, or every power net of the board's brief when no netlist is given, gets one from net_current.py
+(`netlist_with_estimates`; first tier that applies: declared > dc_plan > part_rating > rail_return > copper), with its
+`tier`, `i_max_src` and `confidence` in the JSON and its flow `shape` used where the DC plan gives the net none (a
+ground's after the plan's and the derived returns). A net judged at a low-confidence i_max (a part rating, 3 x a class
+prior its own copper could not carry, the net's own copper) does not fail: its failing verdict reads `warn` (JSON
+`warn`; exit status 0). `--copper-from` reads the designer's copper from the human layout when judging a router's
+output; `--no-estimate` judges only the netlist's i_max nets (the gate before W11.2).
 
 Current per segment (`--basis branch`, the default):
 - The shape of the DC flow comes from a resistive solve of the net's routed copper
@@ -418,6 +428,10 @@ def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None,
     return r
 
 
+def _flows(d):
+    return any(v > 0 for v in d.values()) and any(v < 0 for v in d.values())
+
+
 def rail_flows(inj_by_net, imax, grounds, shape_nets=()):
     """{rail: {token: A}}: each non-ground net's injections in amps at its worst case. A rail with an i_max is
     scaled so its sources inject i_max; one without keeps the plan's amps, unless its injections are a shape only
@@ -502,11 +516,12 @@ def derive_ground(gnd, rails, part_pins, depth=4):
     return {p: v for p, v in inj.items() if abs(v) > 1e-12}, notes
 
 
-def ground_injections(gnd, i_net, given, plan, rails, part_pins):
+def ground_injections(gnd, i_net, given, plan, rails, part_pins, shape=None):
     """(injections, source, absolute, notes) of ground net `gnd` for the physics verdict: `given` (--injections) as they
     are; else the DC plan's when its sources cover i_net; else the rails' returns (derive_ground), in amps, scaled up
     to i_net when they total less (a derived total above i_net stands: the loads draw it); else the plan's flow
-    scaled to i_net ('plan', partial); else none ('fallback': every piece carries i_net)."""
+    scaled to i_net ('plan', partial); else the netlist's part-role shape (net_current.infer_shape: connector ground
+    pads in, IC ground pads out; 'part roles'); else none ('fallback': every piece carries i_net)."""
     def flows(d):
         return any(v > 0 for v in d.values()) and any(v < 0 for v in d.values())
     if given and flows(given):
@@ -520,19 +535,68 @@ def ground_injections(gnd, i_net, given, plan, rails, part_pins):
         return {p: v * k for p, v in der.items()}, "derived", True, notes
     if plan and flows(plan):
         return plan, "plan (partial)", False, notes
+    if shape and flows(shape):
+        return shape, "part roles", False, notes
     return {}, "fallback", False, notes
 
 
+def low_confidence_warns(r):
+    """A net judged at a low-confidence i_max (a part rating, the net's own copper: net_current.py) warns instead of
+    failing: the estimate is a bound, not what the board draws."""
+    if r.get("confidence") == "low":
+        for k in ("ipc_verdict", "physics_verdict"):
+            if r.get(k) == "fail":
+                r[k] = "warn"
+    return r
+
+
+def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=MARGIN, copper_from=None):
+    """`nl` (a haslamsynth netlist dict, or None: the board alone) with i_max filled in by net_current.estimate for
+    every current-carrying net that has none: a netlist's power / high_current / ground / switching nets without
+    i_max, or, with no netlist, every power net of the board's brief. Each filled net carries `tier`, `i_max_src`,
+    `confidence` and its flow `shape`; a net the design states keeps its i_max (confidence high)."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import net_current as NC
+    nl = json.loads(json.dumps(nl)) if nl else {"board": {"trace_rise_c": rise}, "nets": []}
+    have = {n["name"]: n for n in nl["nets"]}
+    want = None if not nl["nets"] else {n for n, d in have.items()
+                                        if d.get("kind") in ("power", "high_current", "ground", "switching")}
+    ip = Path(intent_path) if intent_path else Path(board_path).with_suffix(".haslam_intent.json")
+    op = json.loads(ip.read_text()) if ip.exists() else None
+    declared = {n: float(d["i_max"]) for n, d in have.items() if d.get("i_max")}
+    if want is not None and want <= set(declared):
+        return nl                                   # every current-carrying net states its i_max
+    est, _meta = NC.estimate(board_path, declared=declared, operating=op, nets=want, rise=rise, gate_margin=margin,
+                             copper_from=copper_from)
+    for n, e in est.items():
+        d = have.get(n)
+        if d is None:
+            d = have[n] = {"name": n, "kind": e["kind"], **({"v": e["v"]} if e.get("v") else {})}
+            nl["nets"].append(d)
+        if d.get("i_max"):
+            d.setdefault("confidence", "high")
+            d.setdefault("tier", "declared")
+            if e.get("shape"):
+                d.setdefault("shape", e["shape"])
+            continue
+        for k in ("i_max", "tier", "i_max_src", "confidence", "shape", "shape_src"):
+            if k in e:
+                d[k] = e[k]
+    return nl
+
+
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
-          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None):
+          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None):
     from shapely.geometry import LineString
     from shapely.ops import unary_union
     from haslam.board.kicad_file import load
     from haslam.route import power_copper as P
 
-    nl = json.loads(Path(netlist_path).read_text())
+    nl = json.loads(Path(netlist_path).read_text()) if netlist_path else None
     rise_given = rise is not None
-    rise = rise if rise_given else float((nl.get("board") or {}).get("trace_rise_c") or 10.0)
+    rise = rise if rise_given else float(((nl or {}).get("board") or {}).get("trace_rise_c") or 10.0)
+    if estimate or nl is None:
+        nl = netlist_with_estimates(board_path, nl, intent, rise, MARGIN if margin is None else margin, copper_from)
     imax = {n["name"]: float(n["i_max"]) for n in nl["nets"] if n.get("i_max")}
     nl_nets = {n["name"]: n for n in nl["nets"]}
     pc = P.PowerCopper(board_path, {}, log=lambda *a, **k: None)
@@ -560,21 +624,25 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         except Exception as e:                      # no intent file, or a plan the evaluator cannot build
             print(f"width_check: no DC plan ({type(e).__name__}: {e}); nets without --injections use i_max")
     extra = injections or {}
+    shapes = {n["name"]: n["shape"] for n in nl["nets"] if n.get("shape")}
     outer = {pc.sp.cu[0], pc.sp.cu[-1]} if pc.sp.cu else set()
     cu_um = 35.0
     # ground returns for the physics verdict: every net's flow, each part's pins per net
     grounds = {n for n, d in nl_nets.items() if d.get("kind") == "ground"} | set(getattr(pc, "ground", ()) or ())
     part_pins = defaultdict(lambda: defaultdict(list))
-    inj_by_net = {}
+    inj_by_net, used_shape = {}, set()
     for n, lst in pads.items():
         for tk, _g, _l in lst:
             part_pins[tk.rsplit(".", 1)[0]][n].append(tk)
         toks = {tk for tk, _g, _l in lst}
         d = {k: v for k, v in inj_all.items() if k in toks}
         d.update({k: float(v) for k, v in (extra.get(n) or {}).items()})
+        if not _flows(d) and n in shapes and n not in grounds:
+            d = {k: float(v) for k, v in shapes[n].items()}     # the netlist's shape: its estimate's flow
+            used_shape.add(n)
         if d:
             inj_by_net[n] = d
-    rails = rail_flows(inj_by_net, imax, grounds, shape_nets=set(extra))
+    rails = rail_flows(inj_by_net, imax, grounds, shape_nets=set(extra) | used_shape)
     out = {}
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
@@ -583,6 +651,8 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         tokens = {tk for tk, _g, _l in pads[net]}
         inj = {k: v for k, v in inj_all.items() if k in tokens}
         inj.update({k: float(v) for k, v in (extra.get(net) or {}).items()})
+        if net in used_shape:
+            inj = dict(inj_by_net[net])
         cur, used = {}, "net"
         if basis == "branch" and any(v > 0 for v in inj.values()) and any(v < 0 for v in inj.values()):
             st = {}
@@ -630,7 +700,8 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         if basis == "branch" and net in grounds:
             plan_g = {k: v for k, v in inj_all.items() if k in tokens}
             given_g = {k: float(v) for k, v in (extra.get(net) or {}).items()}
-            p_inj, g_src, p_abs, g_notes = ground_injections(net, i_net, given_g, plan_g, rails, part_pins)
+            p_inj, g_src, p_abs, g_notes = ground_injections(net, i_net, given_g, plan_g, rails, part_pins,
+                                                             shapes.get(net))
         ph = physics_net(net, pc.board.tracks, pc.board.vias, pads[net], fills, p_inj, i_net,
                          rise_phys, outer=outer or None, t_of=dict(pc.sp.tcu), stub=stub, law=law, v_allow=allow,
                          board_h=pc.sp.thickness, j_max=j_max, absolute=p_abs,
@@ -644,19 +715,26 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         ph["physics_basis"] = ph.pop("basis")
         r.update(ph)
         r["physics_verdict"] = "fail" if r["physics_fail"] else "pass"
+        # where i_max came from: a low-confidence estimate (a part rating, the net's own copper) only warns
+        d = nl_nets.get(net) or {}
+        r.update(tier=d.get("tier", "declared"), confidence=d.get("confidence", "high"))
+        for k in ("i_max_src", "shape_src"):
+            if d.get(k):
+                r[k] = d[k]
+        low_confidence_warns(r)
         r["verdict"] = r["physics_verdict"] if verdict == "physics" else r["ipc_verdict"]
         out[net] = r
     fails = sorted(n for n, r in out.items() if r["verdict"] == "fail")
     return {"rise_c": rise, "neck_mm": neck, "stub": stub, "basis": basis, "verdict": verdict, "heat_law": law,
             "rise_limit_c": rise_phys, "j_limit_a_mm2": round(j_max, 1), "drop_split": drop_split, "nets": out,
-            "fail": fails, "fail_ipc": sorted(n for n, r in out.items() if r["ipc_verdict"] == "fail"),
+            "fail": fails, "warn": sorted(n for n, r in out.items() if r["verdict"] == "warn"), "fail_ipc": sorted(n for n, r in out.items() if r["ipc_verdict"] == "fail"),
             "fail_physics": sorted(n for n, r in out.items() if r["physics_verdict"] == "fail")}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("board")
-    ap.add_argument("netlist")
+    ap.add_argument("netlist", nargs="?", help="haslamsynth netlist.json (omit: estimate every power net)")
     ap.add_argument("--basis", choices=("branch", "net"), default="branch")
     ap.add_argument("--rise", type=float, default=None,
                     help="allowed temperature rise, C (default: the netlist's board.trace_rise_c, else 10)")
@@ -677,15 +755,20 @@ def main(argv=None):
                     help="physics verdict fails at this fraction of each limit (drop, rise, current density); "
                          "default %(default)s: i_max is often a prior, so a net at its limit is not a pass")
     ap.add_argument("--intent", help="haslam intent file for the limits (default: <board>.haslam_intent.json)")
+    ap.add_argument("--copper-from", help="estimates read the designer's copper from this file of the same board "
+                                          "(the human layout of a router's output); default the board itself")
+    ap.add_argument("--no-estimate", action="store_true",
+                    help="judge only the netlist's nets with an i_max (no net_current estimates for the rest)")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
     inj = json.loads(Path(a.injections).read_text()) if a.injections else None
     res = check(a.board, a.netlist, a.rise, a.neck, a.stub, a.basis, inj, a.verdict, a.heat_law, a.drop_split,
-                a.j_max, a.intent, a.margin)
+                a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from)
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
     for net, r in sorted(res["nets"].items(), key=lambda kv: (kv[1]["verdict"] != "fail", kv[0])):
-        print(f"{r['verdict']:4} {net}: {r['i_max']:g} A ({r['basis']})")
+        print(f"{r['verdict']:4} {net}: {r['i_max']:g} A ({r['basis']}; {r['tier']}, {r['confidence']} confidence"
+              + (f": {r['i_max_src']}" if r.get("i_max_src") else "") + ")")
         if "drop_mv" in r and "drop_allow_mv" in r:
             drop = f"drop {r['drop_mv']:.0f} of {r['drop_allow_mv']:.0f} mV (to {r['drop_load']})"
         elif "drop_mv" in r:
@@ -704,7 +787,7 @@ def main(argv=None):
         print(f"     ipc {r['ipc_verdict']}: widest need {r['need_max_mm']:.2f} mm; narrowest {r['min_mm']:.3f} mm; "
               f"{r['short_mm']:.1f} of {r['total_mm']:.1f} mm too narrow ({r['exempt_mm']:.1f} mm exempt at pads, "
               f"{r['poured_mm']:.1f} mm under pours)")
-    print(f"width_check: {len(res['fail'])} net(s) fail ({res['verdict']} verdict). "
+    print(f"width_check: {len(res['fail'])} net(s) fail, {len(res['warn'])} warn ({res['verdict']} verdict). "
           f"physics {len(res['fail_physics'])}: "
           f"drop, rise {res['rise_limit_c']:g} C (fins fitted to {res['heat_law']}), "
           f"J {res['j_limit_a_mm2']:g} A/mm^2; "
