@@ -40,8 +40,43 @@ def _is_cell(source, cell_id):
     return source in (cell_id, f"cell:{cell_id}")
 
 
-def full_view(ev, cell_id):
-    """The cell's terms from a full-scope haslam.excite.evaluate result."""
+_PARTS = {}
+
+
+def stage_parts(board, cell):
+    """Refs of the cell's own parts: controller, switches, rectifier, inductor and its capacitors."""
+    by = {fp.uuid: fp.ref for fp in board.footprints}
+    us = [cell.get("controller"), cell.get("inductor"), cell.get("rectifier")]
+    us += list((cell.get("switches") or {}).values())
+    for k in ("caps", "input_caps", "output_caps"):
+        us += list(cell.get(k) or [])
+    return {by[u] for u in us if u in by}
+
+
+def _parts_of(path, cell_id):
+    """stage_parts of `cell_id` on the board at `path`, cached per (path, mtime)."""
+    import os
+    key = (str(path), os.path.getmtime(path) if path and os.path.exists(path) else None, cell_id)
+    if key not in _PARTS:
+        from haslam.board.kicad_file import load
+        from haslam.circuit.brief import build
+        b = load(str(path))
+        cell = next((s for s in build(b, facts=False).get("structures") or [] if s.get("id") == cell_id), None)
+        _PARTS[key] = stage_parts(b, cell) if cell else None
+    return _PARTS[key]
+
+
+def full_view(ev, cell_id, parts=None):
+    """The cell's terms from a full-scope haslam.excite.evaluate result.
+
+    temp.junction counts only the cell's own parts (`parts`, refs; default: stage_parts of the evaluated board): every
+    other limit is the cell's own observation, and the hottest part elsewhere on the board (a processor, an LDO) is not
+    something the stage's layout sets."""
+    if parts is None and ev.get("board"):
+        try:
+            parts = _parts_of(ev["board"], cell_id)
+        except Exception:  # noqa: BLE001 (no board to read: every junction counts, as before)
+            parts = None
     row = next((r for r in ev.get("cells") or [] if _is_cell(r.get("source"), cell_id)), None) or {}
     v = dict(cell_row={k: row.get(k) for k in ("state", "why", "L_loop_nH", "R_loop_mohm", "overshoot_V")},
              cost_terms={}, limits={}, board={}, obs=[])
@@ -55,7 +90,7 @@ def full_view(ev, cell_id):
             v["limits"].setdefault("overshoot", []).append(n)
         elif n["id"] in ("pickup.peak", "supply.peak") and own and not n["implausible"]:
             v["limits"].setdefault(n["id"].split(".")[0], []).append(n)
-        elif n["id"] == "temp.junction":
+        elif n["id"] == "temp.junction" and (parts is None or n["scope"].get("part") in parts):
             v["limits"].setdefault("temp.junction", []).append(n)
         elif n["id"] == "cable_cm.v" and own:
             v["limits"].setdefault("cable_cm", []).append(n)

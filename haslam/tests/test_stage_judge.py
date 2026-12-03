@@ -60,3 +60,12 @@ def test_space_mapping_finds_best_with_shifted_coarse():
 def test_simulate_group():
     res = SM.simulate_group([r for r in _rows() if r["group"] == "r|b1|c"])
     assert res["n"] == 12 and 1 <= res["calls_at_stop"] <= 12
+
+
+def test_full_view_counts_only_the_stage_parts_junctions():
+    from haslam.stage import terms as T
+    ob = lambda ref, u: dict(id="temp.junction", values=[100.0], u=[u], scope=dict(kind="heat", part=ref),
+                             reference=dict(value=125.0))
+    ev = dict(cells=[], observations=[ob("U1", 0.4), ob("U9", 2.1)])
+    assert T.limit_u(T.full_view(ev, "cell:buck:U1", parts={"U1", "L1"}))["temp.junction"] == 0.4
+    assert T.limit_u(T.full_view(ev, "cell:buck:U1"))["temp.junction"] == 2.1     # no board to read: every part
