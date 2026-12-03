@@ -66,7 +66,7 @@ def test_operating_point_sources():
 
 def test_rule_params_reject_unknown_and_merge_defaults():
     p = E._params({"no_gnd_around_sw": {"width": 2.0}, "quiet_zone": False})
-    assert p == {"no_gnd_around_sw": {"width": 2.0, "clearance": 0.2}}
+    assert p == {"no_gnd_around_sw": {"width": 2.0, "clearance": None}}
     with pytest.raises(ValueError):
         E._params(["no_such_rule"])
 
@@ -113,3 +113,23 @@ def test_rules_on_a_corpus_buck():
     assert rep["filter_caps_through_pads"]["status"] == "keepout"
     assert rep["solid_return_under_loop"]["status"] in ("solid", "cut", "no_plane")
     assert rep["inductor_start_at_sw"]["status"] == "unknown"   # a generic 12x12 footprint marks no start
+
+
+def test_sw_band_leaves_the_switch_ics_own_pins_their_side(tmp_path):
+    # a SW track from U1's SW pin to L1: the band around it covers U1's ground pin's surroundings, but the part nearer
+    # to that pin than to the SW copper stays open to ground; farther along the track the band keeps ground out
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+
+    from critical_fixtures import write_board
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.route.critical_write import append_items, new_uuid
+    p = write_board(tmp_path / "b")
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("Net-(U1-SW)", "F.Cu", 0.3, (122.31, 110.0), (126.0, 110.0), new_uuid(), False)])
+    b = load(q)
+    cell = next(s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell")
+    g = unary_union(E.rule_keepouts(b, cell, {"no_gnd_around_sw": {"width": 1.0}})["GND"]["F.Cu"])
+    assert not g.contains(Point(123.3, 110.95))     # 0.46 mm from U1's GND pin, 0.8 mm from the SW track
+    assert g.contains(Point(124.3, 110.6))          # along the track, away from the pin

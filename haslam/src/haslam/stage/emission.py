@@ -277,7 +277,7 @@ RULES = ("no_gnd_under_inductor", "no_gnd_around_sw", "filter_caps_through_pads"
          "solid_return_under_loop", "quiet_zone")
 DEFAULTS = {
     "no_gnd_under_inductor": dict(margin=0.0),
-    "no_gnd_around_sw": dict(width=1.0, clearance=0.2),
+    "no_gnd_around_sw": dict(width=1.0, clearance=None),   # clearance None: KiCad's between the two nets
     "filter_caps_through_pads": dict(fence=3.0, thickness=0.3, clearance=0.2),
     "quiet_zone": dict(gap=3.0),
     "solid_return_under_loop": dict(margin=0.5),
@@ -331,10 +331,31 @@ def _sw_copper(b, cell, layer, exclude_fps=()):
     return unary_union(gs) if gs else None
 
 
-def _net_pads(b, net, layer):
+def _net_pads(b, net, layer, only_fps=None):
     from shapely.ops import unary_union
-    gs = [_pad_poly(fp, p, layer) for fp in b.footprints for p in fp.pads if p.net == net and _on_layer(p, layer)]
+    gs = [_pad_poly(fp, p, layer) for fp in b.footprints for p in fp.pads if p.net == net and _on_layer(p, layer)
+          and (only_fps is None or fp.uuid in only_fps)]
     return unary_union(gs) if gs else None
+
+
+RASTER = 0.05      # mm: the stage copper raster (haslam.stage.copper.synthesize's grid), on which the band is used
+
+
+def _nearer(region, a, b, res=RASTER):
+    """The part of `region` nearer to geometry `a` than to geometry `b` (a raster Voronoi split at `res`)."""
+    import numpy as np
+    from scipy.ndimage import distance_transform_edt
+    from haslam.stage.copper import _mask_polys, _rasterize
+    x0, y0, x1, y1 = region.bounds
+    pad = max(a.distance(region), b.distance(region)) + res
+    x0, y0, x1, y1 = x0 - pad, y0 - pad, x1 + pad, y1 + pad
+    nx, ny = max(1, int(np.ceil((x1 - x0) / res))), max(1, int(np.ceil((y1 - y0) / res)))
+    ma, mb = _rasterize(a, x0, y0, nx, ny, res), _rasterize(b, x0, y0, nx, ny, res)
+    if not ma.any() or not mb.any():
+        return region if ma.any() else region.difference(region)
+    da, db = distance_transform_edt(~ma), distance_transform_edt(~mb)
+    g = _mask_polys(_rasterize(region, x0, y0, nx, ny, res) & (da < db), x0, y0, res)
+    return g.buffer(0) if g is not None else region.difference(region)
 
 
 def _stage_nets(cell):
@@ -382,7 +403,18 @@ def rule_keepouts(board, cell, rules=RULES, report=None):
                 if n == sw:
                     continue
                 own = _net_pads(b, n, layer)
-                _add(ko, n, layer, band.difference(own.buffer(p["clearance"])) if own is not None else band)
+                ko_n = band
+                if own is not None:
+                    from haslam.stage.copper import net_clearance
+                    c = p["clearance"] if p["clearance"] is not None else \
+                        max(net_clearance(b, n), net_clearance(b, sw))
+                    ko_n = ko_n.difference(own.buffer(c))
+                # the switch ICs' own pins of this net keep their side of the band (the part nearer to them than to
+                # the SW copper): a band drawn around the SW pin's neighbour must not seal the pin in
+                pins = _net_pads(b, n, layer, only_fps=ics)
+                if pins is not None and not ko_n.is_empty:
+                    ko_n = ko_n.difference(_nearer(ko_n, pins, swc))
+                _add(ko, n, layer, ko_n)
             rep["no_gnd_around_sw"] = dict(status="keepout", layer=layer, width_mm=p["width"],
                                            area_mm2=round(band.area, 2))
 
