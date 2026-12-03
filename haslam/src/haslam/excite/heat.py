@@ -25,8 +25,9 @@ Each dissipating part is a junction node of the board's conduction network (hasl
 and joined to the cells under its pads through its junction-to-pads resistance R_jp (JUNCTION_KEYS: the datasheet's
 theta_JC(bottom), psi_JB or theta_JB through the facts, else a class prior by pin count), and to the ambient where it
 has a second way out (a heat sink on it, a module's own board); its bound is its class's rating above ambient. A
-part's heat may grow with its junction's temperature (etc_solve, solved to the steady state with the copper's own TCR).
-Ambient, the surface's cooling and R_jp are flagged priors in the ledger; the intent file can state them.
+switch's conduction loss and an inductor winding's loss rise with their junction's temperature (R_on(T), copper TCR),
+solved to the steady state together with the copper's own TCR (etc_solve). Ambient, the surface's cooling, R_jp and
+R_on's temperature coefficient are flagged priors in the ledger; the intent file can state them.
 """
 from __future__ import annotations
 
@@ -160,6 +161,13 @@ JUNCTION_KEYS = (
     ("theta_jb_C_W", "theta_JB (JESD51-8): junction to a ring-cooled board, which includes spreading in the board this "
                      "network computes again: an upper bound"),
 )
+# A switch's on-resistance rises with its junction temperature, R_on(T) = R_on(T_ref) (1 + alpha (T - T_ref)), T_ref the
+# datasheet's 25 C. alpha (1/K: lo, typ, hi) without a datasheet curve: the slope of a straight line through the -40 C
+# and 125 C ends of integrated buck switches' R_DS(on) vs T_J curves over its own 25 C value: TPS56C230 (SLUSDE4A
+# Fig. 6-7) 0.00285 high side / 0.00283 low side, ADP2384 (Rev. 0 Fig. 16) 0.00316 / 0.00356, AP63205 (DS41326 Rev. 3-2
+# Fig. 9) 0.00415 / 0.00422; typical their median.
+R_ON_TC = (0.0028, 0.0034, 0.0042)
+R_ON_T_REF_C = 25.0
 
 
 def junction_param(bd, intent, ref):
@@ -179,7 +187,7 @@ def junction_param(bd, intent, ref):
 
 def params(bd, dcp, P, intent=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's junction-to-pads R_jp."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient."""
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -237,6 +245,12 @@ def params(bd, dcp, P, intent=None):
         out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
                    Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                          "switch on-resistance (integrated switch class range); no datasheet value"))
+        iv = intent_value(intent, "parts", c["ctrl"], "R_on_tc_per_K")
+        if (f"heat:{c['ctrl']}", "R_on_tc_per_K") not in {(p.subject, p.name) for p in out}:
+            out.append(Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", *iv, "1/K", "intent", "R_DS(on) vs T_J (the facts)") if iv
+                       else Param(f"heat:{c['ctrl']}", "R_on_tc_per_K", R_ON_TC[1], R_ON_TC[0], R_ON_TC[2], "1/K", "prior",
+                                  "switch R_on temperature coefficient from 25 C (three integrated bucks' R_DS(on) vs T_J "
+                                  "curves, heat.R_ON_TC); no datasheet curve: state parts.%s.R_on_tc_per_K" % c["ctrl"]))
     return out
 
 
@@ -344,6 +358,9 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
             cap = (1 / DC.ETA[0] - 1) * vo * I_out if vo and I_out > 0 else None
             k = min(1.0, cap / (w_c + w_r)) if cap is not None and w_c + w_r > 0 else 1.0
             add(c["ctrl"], k * w_c)
+            if tsens is not None and k * cond > 0:
+                tsens.setdefault(c["ctrl"], []).append(
+                    (k * cond, val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1]), R_ON_T_REF_C))
             add(c["rect"], k * w_r)
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
@@ -737,6 +754,9 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         # (loss.part) and its copper's resistance rises with the winding's temperature (copper TCR from T_REF_C)
         for ref, w in lumped_heat(info["net"], info["x"], kinds).items():
             heat[ref] = heat.get(ref, 0.0) + w
+            if kinds.get(ref) == "L":
+                lc[ref] = lc.get(ref, 0.0) + w
+                ts.setdefault(ref, []).append((w, MAT.ALPHA_CU, MAT.T_REF_C))
         per.append((Qc0, heat, lc, ts))
     jrefs = sorted({r for _, heat, _, _ in per for r, w in heat.items() if w > 0 and pads_of.get(r)})
     jk = {r: k for k, r in enumerate(jrefs)}
