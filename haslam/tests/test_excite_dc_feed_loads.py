@@ -222,10 +222,19 @@ def test_an_external_switch_fet_takes_the_switch_loss_not_the_controller(stated)
     cv = {"cell:c": {"I_A": 0.6, "D": 0.82, "V_V": 16.5, "t_i_s": 5e-9, "t_v_s": 5e-9, "f_sw_Hz": 3e5}}
     heat = H.part_heat(bd, pl, cv, {}, {})
     assert heat.get("Q1", 0) > 0 and heat.get("D1", 0) > 0 and heat.get("U1", 0.0) == 0.0
-    # a synchronous stage with both FETs external splits the switches' loss by duty
+    # a synchronous stage with both FETs external: each takes the conduction of its own on-time; the high side, which
+    # commutates, also takes the switching loss (the synchronous FET turns on and off at its body diode's few hundred
+    # mV). With the stated efficiency there is no breakdown, so the loss splits by on-time.
     cell.update(rect=None, low="Q2")
     heat = H.part_heat(bd, pl, cv, {}, {})
-    assert heat["Q1"] / heat["Q2"] == pytest.approx(0.82 / 0.18) and heat.get("U1", 0.0) == 0.0
+    if stated:
+        assert heat["Q1"] / heat["Q2"] == pytest.approx(0.82 / 0.18)
+    else:
+        assert heat["Q1"] / heat["Q2"] > 0.82 / 0.18
+        no_sw = dict(cv["cell:c"], t_i_s=1e-15, t_v_s=1e-15)             # no switching: conduction by duty only
+        h0 = H.part_heat(bd, pl, {"cell:c": no_sw}, {}, {})
+        assert h0["Q1"] / h0["Q2"] == pytest.approx(0.82 / 0.18, rel=1e-3)
+    assert heat.get("U1", 0.0) == 0.0
 
 
 def test_band_mode_keeps_the_typical_and_raises_the_top_to_the_feeds():

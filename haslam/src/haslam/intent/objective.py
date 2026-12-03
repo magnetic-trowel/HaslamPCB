@@ -93,8 +93,9 @@ KINDS = {
                        "commutated current) prices. Priced like loss.copper when the intent says nothing else."),
     "loss.swnode": ("W", "The layout's capacitance of a switch node (its copper to every other net and the world, "
                     "in the board's stackup) charged through the switch every cycle, 1/2 C V^2 f_sw."),
-    "temp.junction": ("C", "A dissipating part's junction temperature: the board's heat flow (copper I^2 R, every "
-                      "part's heat, face cooling) at its pads plus theta_jb times its power, at each corner."),
+    "temp.junction": ("C", "A dissipating part's junction temperature: its junction node in the board's heat flow "
+                      "(copper I^2 R, every part's heat, face cooling), joined to its pads through R_jp, at each "
+                      "corner."),
     "temp.rise": ("K", "The same junction's rise above the corner's ambient (temp.junction - T_amb): a bound that must "
                   "hold at every ambient, e.g. a sensor's self-heating error ('max': '10 mK', where part)."),
     "emission.cable_E": ("dBuV/m", "Field at 10 m from a declared cable driven by cable_cm.v (Ott 12-7: "
