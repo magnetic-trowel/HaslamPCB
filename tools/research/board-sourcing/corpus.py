@@ -30,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from haslambench import fetch as kfetch, tools
+from haslambench import fetch as kfetch, manifest, tools
 
 import dru_fixes
 
@@ -98,11 +98,9 @@ def main():
     for spec in a.specs:
         name, rest = spec.split("=", 1)
         path, work = rest.split("@", 1) if "@" in rest else (rest, ".")
-        for line in open(path):
-            if line.strip():
-                r = json.loads(line)
-                prev = rows.get(r["id"])
-                rows[r["id"]] = (name, r, Path(work).expanduser(), prev[0] if prev else None)
+        for r in manifest.load(path):  # validated: ids become folder names under boards/ and cache/
+            prev = rows.get(r["id"])
+            rows[r["id"]] = (name, r, Path(work).expanduser(), prev[0] if prev else None)
     boards = out / "boards"
     boards.mkdir(parents=True, exist_ok=True)
     no_fetch = set(a.no_fetch_tag)
@@ -116,7 +114,7 @@ def main():
         res = list(ex.map(one, sorted(rows.items())))
     ok = [r for _, r in res if isinstance(r, dict)]
     if a.prune:
-        keep = {r["id"] for r in ok}
+        keep = set(rows)  # every input id, so a board that failed to copy this run is kept
         stale = [d for d in boards.iterdir() if d.name not in keep]
         for d in stale:
             shutil.rmtree(d)

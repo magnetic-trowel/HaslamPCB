@@ -34,8 +34,9 @@ def validate(entry, lineno=0):
     missing = [k for k in REQUIRED if not entry.get(k)]
     if missing:
         raise ManifestError(f"{where}: missing {missing}")
-    if not re.fullmatch(r"[A-Za-z0-9._-]+", entry["id"]):
-        raise ManifestError(f"{where}: id must be a slug")
+    # ids name directories (cache, tasks, results, corpus) and land on command lines: no ".", "..", hidden names or "-x"
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", entry["id"]):
+        raise ManifestError(f"{where}: id must be a slug starting with a letter or digit")
     if entry.get("archive_sha256"):
         # zip download (vendor design-file archives): pinned by the archive hash instead of a commit
         if not re.fullmatch(r"[0-9a-f]{64}", entry["archive_sha256"]) or entry.get("commit"):

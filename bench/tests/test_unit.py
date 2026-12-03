@@ -39,6 +39,15 @@ def test_manifest_validation(tmp_path):
             manifest.validate(bad)
 
 
+def test_ids_are_safe_directory_names():
+    # ids become cache/tasks/results/corpus folder names: ".." would make fetch rmtree the cache's parent
+    for ok in ("b1", "9v-reg_2.1", "A.b"):
+        assert manifest.validate(entry(id=ok))
+    for bad in (".", "..", ".hidden", "-rf", "_x", "a/b", ""):
+        with pytest.raises(manifest.ManifestError):
+            manifest.validate(entry(id=bad))
+
+
 def test_duplicate_ids(tmp_path):
     p = tmp_path / "m.jsonl"
     p.write_text(json.dumps(entry()) + "\n" + json.dumps(entry()) + "\n")
