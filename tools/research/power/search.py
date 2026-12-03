@@ -65,10 +65,10 @@ def trial_stage(args):
         info = stage_info(b, cell)
         fills = _fills(src)                     # other nets' pours by their KiCad fill, not their outline
         if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
-            poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills)
+            poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
         else:
             poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
-                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts)
+                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"))
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -138,11 +138,11 @@ def _fills(src):
     return _FILLS[src]
 
 
-def legalize_poses(b, cell, info, poses, fills=None):
+def legalize_poses(b, cell, info, poses, fills=None, margin=None):
     """Member poses from elsewhere (a library template) made legal by haslam.stage.cells.legalize: each member to the
     legal pose nearest the template's, in loop order with poses()' retry; a member put on the other side is unplaced."""
     from haslam.stage import cells as C
-    return C.legalize(b, cell, info, poses, fills=fills)
+    return C.legalize(b, cell, info, poses, fills=fills, margin=margin)
 
 
 def library_seeds(board_id, b, cell, k=3, library_dir=None, origins=("human",)):
