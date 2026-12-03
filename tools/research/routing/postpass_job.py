@@ -18,7 +18,7 @@ Per run and arm:
 4. measured by haslam.route.width_human against the corpus board (the human layout) and, on a refilled copy
    (synth/scripts/refill.py), by tombstone_check.py with the ratio and the physics model; with --measure-all also
    pad_balance's judge (pad_balance_check.py, report only) and width_check.py (both verdicts per net) on a netlist
-   from corpus_netlist.py (DC-plan currents x power_copper's margin; nets without a plan current are not judged).
+   from corpus_netlist.py (net_current.py tiers since W11.2: DC plan x 3, part ratings, own copper; low confidence warns).
 Writes DIR/<board>.json. Runs in the main haslambench venv with KiCad's env.sh sourced (haslamq --kicad).
 """
 from __future__ import annotations
@@ -117,7 +117,8 @@ def main(argv=None):
             nl_src = ws / "arms" / r["run"] / "nl-src.kicad_pcb"
             with gzip.open(d / "output.kicad_pcb.gz", "rb") as f, open(nl_src, "wb") as g:
                 shutil.copyfileobj(f, g)
-            sh([pyh, REPO / "tools" / "research" / "routing" / "corpus_netlist.py", nl_src, nl_p], log,
+            sh([pyh, REPO / "tools" / "research" / "routing" / "corpus_netlist.py", nl_src, nl_p,
+                "--copper-from", human_path], log,
                dict(env, PYTHONPATH=str(REPO / "haslam" / "src"), PYTHONHASHSEED="0"), 1800)
             rr["netlist"] = (H.read_json(nl_p) or {}).get("source")
         for arm, opts in arms.items():
