@@ -18,10 +18,14 @@ candidates; each candidate's copper is synthesized and judged before anything is
 assumed copper). The human pose of every member is always one candidate, so the search contains the copper-only
 case.
 
-Legal: the member's courtyard (or body) does not overlap any other courtyard and stays on the board; its pads keep the
-board's edge clearance (KiCad's copper_edge_clearance; KiCad never tests courtyards against the edge) and `clearance`
-from every other net's copper on its layer and from rule areas that keep out footprints. Scene.blockers names what
-makes a pose illegal.
+Legal: the member's courtyard (or body) does not overlap any other courtyard and stays on the board; each of its pads
+keeps KiCad's requirement for the pair from every other net's copper on the layer (pads, tracks, vias, copper shapes),
+from holes, from the pads of members placed before it, and from the board edge (Edge.Cuts less copper_edge_clearance,
+Margin lines): the clearance KiCad's rule engine resolves (board setup, the larger net class, custom .kicad_dru rules,
+local overrides; haslam.route.rules), the hole clearance, the edge clearance, and between two pads of different nets
+with mask openings their mask margins plus the minimum web width (solder_mask_bridge). A pad must not land on another
+net's pour (fill) or rule areas that keep out footprints. Stage-net copper the synthesis surely cuts (inside the stage's
+fixed parts' hull grown by the trial's `margin`) is not an obstacle. Scene.blockers names what makes a pose illegal.
 
 Scene.place finds a member's legal pose for pad targets over the whole board (haslam.stage.cells.poses uses it). Per
 rotation the configuration space is rasterized twice: obstacles over-covered (every pixel they touch) correlated with
@@ -37,12 +41,14 @@ from __future__ import annotations
 import math
 
 from haslam.board import transform
+from haslam.place.legalize import ARC_ERR, arc_segs
 
 W_LOOP, W_SW, W_OTHER = 3.0, 2.0, 1.0
 # free-space search compute bounds (Scene.place), not physics: the first window's margin around the stage (mm, doubled
 # until the best pose is provably inside or the window is the board), the raster pitch (mm) and the largest raster side
 # (pixels; a bigger window gets a coarser pitch). The raster only proposes: every pose kept passes the exact legal().
 W0, H0, NMAX = 8.0, 0.1, 600
+SYNTH_MARGIN = 1.0        # mm: haslam.stage.copper.synthesize_stage's default stage-region margin
 MAX_CHECKS = 2000         # exact legal() tests per window for origins the raster cannot decide (compute bound)
 CROP0 = 2.0               # mm: first margin of the part of a window searched around a member's fits (compute bound)
 EPS = 0.01                # mm: a point this deep in two shapes means their overlap exceeds legal()'s 1e-4 mm^2
@@ -92,10 +98,142 @@ def _order(cell, members):
     return sorted(members, key=key)
 
 
+_MARGIN = {}
+
+
+def _margin_shapes(board):
+    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance: each shape with its
+    stroke (a 0.1 mm line reaches 0.05 mm past its centre line; haslam.board.kicad_file._stroked), filled shapes
+    filled; None without any. Read from the board file, cached per file."""
+    from pathlib import Path
+    from shapely.ops import unary_union
+    path = getattr(board, "path", None)
+    if not path:
+        return None
+    if path not in _MARGIN:
+        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, _stroked, parse_board, shape_pieces
+        geoms = []
+        try:
+            for g in parse_board(Path(path).read_text(encoding="utf-8")):
+                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
+                    geoms += _stroked(g, *shape_pieces(g))
+        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
+            geoms = []
+        _MARGIN[path] = unary_union(geoms) if geoms else None
+    return _MARGIN[path]
+
+
+class _RuleBook:
+    """KiCad's clearances between a member's pad and the board's other items on the stage layer, KiCad-free:
+    haslam.route.rules resolves board setup, net classes (the larger of the two items' classes), custom .kicad_dru
+    rules and pad/footprint overrides as KiCad's DRC engine does; the board's solder-mask settings add the mask
+    requirement between pads of different nets (each pad's aperture is its copper grown by its mask margin, and two
+    apertures closer than the minimum web width merge and bridge the nets). Cached per item kind."""
+
+    def __init__(self, board, layer):
+        self.board, self.layer = board, layer
+        r = board.rules
+        self.r = r
+        self.rb = None
+        self.custom = False
+        if r is not None:
+            from haslam.route import rules as R
+            copper = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
+            settings = dict(min_clearance=r.clearance, min_track=r.track_min, min_via=r.via_min,
+                            min_drill=r.via_drill_min, min_annular=r.annular_min, hole_to_hole=r.hole_to_hole,
+                            hole_clearance=r.hole_clearance, edge_clearance=r.edge_clearance,
+                            min_uvia=r.microvia_min, min_uvia_drill=r.microvia_drill_min)
+            ncs = {n: dict(clearance=c.clearance, track_width=c.track_width, via_diameter=c.via_diameter,
+                           via_drill=c.via_drill, dp_width=c.diff_pair_width, dp_gap=c.diff_pair_gap)
+                   for n, c in (r.netclasses or {}).items()}
+            path = getattr(board, "path", None)
+            try:
+                if path:
+                    from haslam.route.constraints import rule_board
+                    self.rb = rule_board(dict(copper=copper, settings=settings, netclasses=ncs,
+                                              nets={n: {} for n in board.nets}), path)
+                else:
+                    self.rb = R.build(copper, settings, ncs, set(board.nets))
+            except Exception:  # noqa: BLE001 (no rule engine: net-class clearances, haslam.stage.copper)
+                self.rb = None
+            self.custom = bool(self.rb is not None and any(x.source == "custom" for x in self.rb.rules))
+        self.mask_layer = "F.Mask" if layer.startswith("F.") else "B.Mask"
+        self.web = float(getattr(r, "mask_min_width", 0.0) or 0.0) if r else 0.0
+        self.to_copper = float(getattr(r, "mask_to_copper", 0.0) or 0.0) if r else 0.0
+        self._c = {}
+
+    def netclass(self, net):
+        n = self.board.nets.get(net) if net else None
+        return n.netclass if n is not None else "Default"
+
+    def pad_item(self, fp, p):
+        nc = self.netclass(p.net)
+        ov = float(getattr(p, "clearance", 0.0) or 0.0)
+        return dict(type="Pad", net=p.net or "", netclass=nc, constituents=nc.split(","), copper=True,
+                    connected=True, pad_type="Through-hole" if p.drill else "SMD",
+                    fab_property=getattr(p, "fab", "") or "None", drilled=bool(p.drill),
+                    # the part's reference and footprint only matter to custom rules (fewer distinct items to resolve)
+                    ref=fp.ref if self.custom else None, lib=fp.lib_id if self.custom else None,
+                    override=ov if ov > 0 else None, local=None, layers=list(p.layers or []))
+
+    def item(self, kind, net, width=None):
+        nc = self.netclass(net)
+        it = dict(type=kind, net=net or "", netclass=nc, constituents=nc.split(","), copper=True, connected=True,
+                  layers=[self.layer])
+        if kind == "Track":
+            it.update(width=width)
+        if kind == "Via":
+            it.update(via_type="Through", drilled=True, plated=True)
+        return it
+
+    @staticmethod
+    def key(it):
+        return tuple((k, tuple(v) if isinstance(v, list) else v) for k, v in sorted(it.items()) if k != "layers")
+
+    def _min(self, ctype, a, b, ka=None, kb=None):
+        key = (ctype, ka or self.key(a), (kb or self.key(b)) if b is not None else None)
+        v = self._c.get(key)
+        if v is None:
+            if self.rb is not None:
+                from haslam.route import rules as R
+                v = float(R.strictest(self.rb, ctype, a, b, self.layer).min or 0.0)
+            else:
+                from haslam.stage.copper import net_clearance
+                r = self.r
+                if ctype == "edge_clearance":
+                    v = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0
+                else:
+                    v = max(net_clearance(self.board, a.get("net"), a.get("override") or 0.0),
+                            net_clearance(self.board, (b or {}).get("net"), (b or {}).get("override") or 0.0))
+                    if ctype == "hole_clearance":
+                        v = max(v, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0)
+            self._c[key] = v
+        return v
+
+    def clearance(self, a, b, ka=None, kb=None):
+        return self._min("clearance", a, b, ka, kb)
+
+    def hole(self, a, b, ka=None, kb=None):
+        return self._min("hole_clearance", a, b, ka, kb)
+
+    def edge(self, a):
+        return self._min("edge_clearance", a, None)
+
+    def mask_margin(self, p):
+        """The pad's solder-mask expansion on the stage side, or None when it has no mask opening there."""
+        lay = p.layers or []
+        if self.mask_layer not in lay and "*.Mask" not in lay and not any(x.endswith(".Mask") and "*" in x
+                                                                          for x in lay):
+            return None
+        m = p.mask_margin if getattr(p, "mask_margin", None) is not None else \
+            (float(getattr(self.r, "mask_margin", 0.0) or 0.0) if self.r else 0.0)
+        return float(m)
+
+
 class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
-    def __init__(self, board, cell, info, members, clearance, fills=None, via_in_pad="warn"):
+    def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="warn", margin=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
@@ -103,7 +241,9 @@ class Scene:
         self.board, self.cell, self.info, self.layer = board, cell, info, info["layer"]
         self.via_in_pad = via_in_pad
         self.members = {fp.uuid for fp in members}
-        self.clearance = clearance
+        self.member_fps = {fp.uuid: fp for fp in members}
+        self.clearance = clearance                # (unused: KiCad's rules decide every clearance; kept for callers)
+        self.rules = _RuleBook(board, self.layer)
         courts, self.court_src = [], []
         side = "F" if self.layer == "F.Cu" else "B"
         from shapely.ops import unary_union as _uu
@@ -123,85 +263,107 @@ class Scene:
                                                            or any("*" in x for x in k.layers)):
                 courts.append(k.outline)
                 self.court_src.append(("rule-area", getattr(k, "name", "") or ""))
-        self.court_list = courts
-        self.courts = unary_union(courts) if courts else None
-        self.courts_p = prep(self.courts) if self.courts is not None else None
         # the courtyard (the part's body) stays on the board; only copper keeps the board's edge clearance (KiCad
         # tests copper and holes against Edge.Cuts, never courtyards: human stages sit closer than that)
-        self.inside = unary_union(board.outline) if board.outline else None
+        self.outline = unary_union(board.outline) if board.outline else None
+        self.inside = self.outline
         self.inside_p = prep(self.inside) if self.inside is not None else None
-        # copper a moved pad must keep clear of unless it is the pad's own net: every non-moving part's pads on the
-        # layer, tracks on the layer, all vias, through holes; the stage nets' tracks and ground vias that the cut
-        # will delete (inside the human stage region, as haslam.stage.copper cuts it) are not counted
+        # copper a moved pad must keep clear of (at KiCad's clearance for the pair, _RuleBook): every non-moving
+        # part's pads on the layer, their holes, tracks on the layer, all vias and their holes, copper shapes, other
+        # nets' fills, Margin-layer edges. Stage-net tracks and ground vias the cut surely deletes are left out:
+        # those inside the region haslam.stage.copper cuts whatever the members' poses (the hull of the stage's
+        # parts that do not move, grown by the trial's `margin`), as its cut_plan keeps them (a track ending on a
+        # stage-net pad outside the region, a via carrying another layer's track, stay)
         from shapely.strtree import STRtree
         from haslam.stage.copper import region_of
         nets = set(info["nets"])
-        cut_region = region_of(board, info, 1.5)
-        r = board.rules
-        self.hclr = max(clearance, float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0)
-        items, item_net, src = [], [], []
+        if margin is None:
+            margin = SYNTH_MARGIN
+        fixed = [fp for fp in info["fps"] if fp.uuid not in self.members]
+        cut_region = region_of(board, dict(info, fps=fixed), margin) if fixed else None
+        self.cut_region = cut_region
+        if cut_region is not None:
+            cut_in = cut_region.buffer(-0.01)
+            outer = [pad_poly(fp, p, self.layer) for fp in board.footprints if fp.uuid not in self.members
+                     for p in fp.pads if p.net in nets
+                     and (self.layer in (p.layers or []) or any("*" in x for x in p.layers or []))
+                     and not cut_in.contains(Point(transform.pad_xy(fp, p))) ]
+            other_ends = {}
+            for t in board.tracks:
+                if t.layer != self.layer:
+                    for e in (t.start, t.end):
+                        other_ends.setdefault(t.net, []).append(e)
+        RB = self.rules
+        items, desc = [], []
+
+        rkeys = {}
+
+        def add(g, kind, net, rule, src, **kw):
+            items.append(g)
+            rk = None
+            if rule is not None:
+                rk = RB.key(rule)
+                rule = rkeys.setdefault(rk, rule)
+            desc.append(dict(kind=kind, net=net, rule=rule, rk=rk, src=src, **kw))
         for fp in board.footprints:
             if fp.uuid in self.members:
                 continue
             for p in fp.pads:
                 on = self.layer in (p.layers or []) or any("*" in x for x in p.layers or [])
+                it = RB.pad_item(fp, p)
                 if on:
-                    items.append(pad_poly(fp, p, self.layer).buffer(clearance))
-                    item_net.append(p.net or "")
-                    src.append(("pad", fp.ref, p.number))
+                    add(pad_poly(fp, p, self.layer), "pad", p.net or "", it, ("pad", fp.ref, p.number),
+                        mask=RB.mask_margin(p))
                 if p.drill:
-                    items.append(Point(p.x, p.y).buffer(p.drill / 2 + self.hclr))
-                    item_net.append(None)          # a hole: no pad may touch it, whatever its net
-                    src.append(("hole", fp.ref, p.number))
+                    hole = Point(p.x, p.y).buffer(p.drill / 2, quad_segs=arc_segs(p.drill / 2))
+                    add(hole, "hole", p.net or "", it, ("hole", fp.ref, p.number))
+                    # KiCad's pth/npth_inside_courtyard: no other part's hole inside a member's courtyard
+                    courts.append(hole)
+                    self.court_src.append(("hole-in-courtyard", fp.ref, p.number))
         for t in board.tracks:
             if t.layer != self.layer:
                 continue
             g = LineString([t.start, t.end]).buffer(t.width / 2)
-            if t.net in nets and cut_region.contains(g):
+            if t.net in nets and cut_region is not None and cut_region.contains(g) and \
+                    not any(pp.distance(Point(e)) < 1e-6 for e in (t.start, t.end) for pp in outer):
                 continue
-            items.append(g.buffer(clearance))
-            item_net.append(t.net)
-            src.append(("track", t.uuid))
+            add(g, "track", t.net or "", RB.item("Track", t.net, t.width), ("track", t.uuid))
         for v in board.vias:
-            if v.net == info["gnd"] and cut_region.contains(Point(v.x, v.y)):
+            if v.net == info["gnd"] and cut_region is not None and cut_region.contains(Point(v.x, v.y)) and \
+                    not any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ())):
                 continue
-            items.append(Point(v.x, v.y).buffer(v.size / 2 + clearance))
-            item_net.append(v.net)
-            src.append(("via", v.uuid))
-            items.append(Point(v.x, v.y).buffer(v.drill / 2 + self.hclr))
-            item_net.append(("via-hole", v.net))      # a via of the pad's own net may sit in the pad (via-in-pad)
-            src.append(("via-hole", v.uuid))
+            it = RB.item("Via", v.net)
+            add(Point(v.x, v.y).buffer(v.size / 2, quad_segs=arc_segs(v.size / 2)), "via", v.net or "", it,
+                ("via", v.uuid))
+            add(Point(v.x, v.y).buffer(v.drill / 2, quad_segs=arc_segs(v.drill / 2)), "via-hole", v.net or "", it,
+                ("via-hole", v.uuid))
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
-                items.append(g.buffer(clearance))
-                item_net.append(n)
-                src.append(("copper", n))
+                add(g, "copper", n or "", RB.item("Graphic", n), ("copper", n))
         # other nets' zones: a moved pad must not land on another net's pour; their KiCad fill when given (an outline
         # overstates a zone that higher-priority zones cut), else their outline
         if fills is not None:
             for n, by_layer in fills.items():
                 if n not in nets:
                     for g in (by_layer or {}).get(self.layer) or []:
-                        items.append(g)
-                        item_net.append(n)
-                        src.append(("fill", n))
+                        add(g, "fill", n or "", None, ("fill", n))
         else:
             for z in board.zones:
                 if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
-                    items.append(z.outline)
-                    item_net.append(z.net)
-                    src.append(("zone", z.net))
-        from haslam.stage.copper import margin_edges
-        me = margin_edges(board)                  # Margin-layer lines count as board edges (KiCad edge clearance)
+                    add(z.outline, "fill", z.net, None, ("zone", z.net))
+        me = _margin_shapes(board)                # Margin-layer shapes count as board edges (KiCad edge clearance)
         if me is not None:
-            items.append(me)
-            item_net.append(None)
-            src.append(("margin-edge",))
-        self.items, self.item_net, self.item_src = items, item_net, src
+            add(me, "edge", None, None, ("margin-edge",))
+        self.items, self.desc = items, desc
+        self.court_list = courts
+        self.courts = unary_union(courts) if courts else None
+        self.courts_p = prep(self.courts) if self.courts is not None else None
+        self.item_net = [d["net"] for d in desc]
+        self.item_src = [d["src"] for d in desc]
         self.tree = STRtree(items) if items else None
-        edge = float(getattr(r, "edge_clearance", 0.0) or 0.0) if r else 0.0      # KiCad's copper_edge_clearance
-        self.pad_region = unary_union(board.outline).buffer(-edge) if board.outline else None
-        self.pad_inside = prep(self.pad_region) if self.pad_region is not None else None
+        self._req = {}
+        self._sigs = {}
+        self._regions = {}
         # fixed targets per net: pads of stage nets on parts that do not move (the anchor, others in the stage)
         self.loop_pads = {(fp.uuid, p.number) for fp, p in info["terms"]}
         self.targets = {}
@@ -211,17 +373,132 @@ class Scene:
             for p in fp.pads:
                 if p.net in nets:
                     self.targets.setdefault(p.net, []).append(((p.x, p.y), (fp.uuid, p.number) in self.loop_pads))
-        self.placed = []          # [(uuid, court polygon)]
+        self.placed = []          # [(uuid, court polygon[, (x, y, rot)])]
         # free-space search (place()): rasterized obstacles per window, built lazily
         self._levels = {}
         self._kernels = {}
         hull = [c for c in (_court(fp, fp.x, fp.y, fp.rot) for fp in info["fps"]) if c is not None]
         self.stage_box = unary_union(hull).bounds if hull else None
-        ob = unary_union(board.outline).bounds if board.outline else None
+        ob = self.outline.bounds if self.outline is not None else None
         if ob is None and items:
             ob = unary_union([g.envelope for g in items]).bounds
         self.board_box = ob
         self.reach_max = max([self._reach(fp) for fp in members] or [1.0])
+        self.req_max = 0.0
+
+    # ------------------------------------------------------------------ rules per member pad
+    def sig(self, fp, p):
+        """The member pad's rule signature: what KiCad's rules can tell apart (net, class, overrides, mask; with
+        custom rules also the part's reference and footprint)."""
+        it = self.rules.pad_item(fp, p)
+        key = (self.rules.key(it), self.rules.mask_margin(p))
+        if key not in self._sigs:
+            self._sigs[key] = (it, key[1])
+        return key
+
+    def need(self, sig, j):
+        """Distance (mm) a pad of signature `sig` must keep from item j, 0.0 for no overlap, None for none needed."""
+        d = self.desc[j]
+        k = (sig, d["kind"], d["net"], d["rk"], d.get("mask"))
+        if k in self._req:
+            return self._req[k]
+        it, mk = self._sigs[sig]
+        ka, kb = sig[0], d["rk"]
+        net, kind = it["net"], d["kind"]
+        RB = self.rules
+        v = None
+        if kind == "edge":
+            v = RB.edge(it)
+        elif kind == "via-hole" and net and d["net"] == net:
+            v = None if self.via_in_pad != "forbid" else 0.0   # a via of the pad's own net may sit in it (via-in-pad)
+        elif kind in ("hole", "via-hole"):
+            v = 0.0 if net and d["net"] == net else RB.hole(it, d["rule"], ka, kb)
+        elif kind == "fill":
+            if not (net and d["net"] == net):
+                v = 0.0                              # a pour of another net: the pad must not land on it
+        elif not (net and d["net"] == net):
+            v = RB.clearance(it, d["rule"], ka, kb)
+            if kind == "pad" and mk is not None and d.get("mask") is not None:
+                v = max(v, mk + d["mask"] + RB.web)     # mask apertures of two nets: at least the web apart
+            elif kind != "pad" and mk is not None and mk + RB.to_copper > 0:
+                v = max(v, mk + RB.to_copper)          # the aperture must not expose another net's copper
+        if v is not None and v > 0:
+            v += 2 * ARC_ERR                         # both shapes' arcs may sit ARC_ERR outside their polygons
+        self._req[k] = v
+        if v is not None:
+            self.req_max = max(self.req_max, v)
+        return v
+
+    def need_pad(self, sig, other_fp, q):
+        """Distance a pad of `sig` must keep from pad q of a member already placed (None: same net)."""
+        it, mk = self._sigs[sig]
+        if it["net"] and it["net"] == (q.net or ""):
+            return None
+        RB = self.rules
+        k = (sig, "member", other_fp.uuid, q.number)
+        if k not in self._req:
+            other = RB.pad_item(other_fp, q)
+            v = RB.clearance(it, other)
+            mq = RB.mask_margin(q)
+            if mk is not None and mq is not None:
+                v = max(v, mk + mq + RB.web)
+            self._req[k] = v + 2 * ARC_ERR
+        return self._req[k]
+
+    def stage_area(self):
+        """The part of the board the stage's copper can reach: the outline cut by the Margin-layer shapes (KiCad's
+        DRC treats them as board edges, so no copper crosses them), the piece holding the stage's fixed pads (the
+        anchor's first). A member beyond a Margin line would be cut off from its nets' other stage pads."""
+        if not hasattr(self, "_stage_area"):
+            from shapely.geometry import Point
+            area = self.outline
+            me = _margin_shapes(self.board)
+            if area is not None and me is not None:
+                cut = area.difference(me)
+                parts = list(getattr(cut, "geoms", [cut]))
+                fixed = [fp for fp in self.info["fps"] if fp.uuid not in self.members]
+                pts = [Point(transform.pad_xy(fp, p)) for fp in fixed for p in fp.pads if p.net in self.info["nets"]]
+                if parts and pts:
+                    area = max(parts, key=lambda g: (sum(g.contains(q) for q in pts), g.area))
+            self._stage_area = area
+        return self._stage_area
+
+    def pad_region(self, sig):
+        """Where a pad of `sig` may lie: the stage's piece of the board (stage_area) less KiCad's copper-to-edge
+        clearance for it."""
+        if sig not in self._regions:
+            e = self.rules.edge(self._sigs[sig][0]) + ARC_ERR
+            a = self.stage_area()
+            self._regions[sig] = a.buffer(-e) if a is not None else None
+        return self._regions[sig]
+
+    def _max_need(self, sig):
+        it = self._sigs[sig][0]
+        RB = self.rules
+        m = max([RB.clearance(it, self.desc[j]["rule"], sig[0], self.desc[j]["rk"]) for j in self._probe_items()]
+                + [RB.edge(it), RB.hole(it, it)])
+        mk = self._sigs[sig][1]
+        return m + (max(mk, 0.0) * 2 + RB.web + RB.to_copper + 1.0 if mk is not None else 0.0)
+
+    def _probe_items(self):
+        if not hasattr(self, "_probe"):
+            seen, out = set(), []
+            for j, d in enumerate(self.desc):
+                if d["rule"] is None:
+                    continue
+                k = d["rk"]
+                if k not in seen:
+                    seen.add(k)
+                    out.append(j)
+            self._probe = out
+        return self._probe
+
+    def _reach_need(self, sig):
+        if not hasattr(self, "_reachn"):
+            self._reachn = {}
+        if sig not in self._reachn:
+            self._reachn[sig] = self._max_need(sig)
+        return self._reachn[sig]
 
     def weight(self, fp, pad, is_loop_target):
         if is_loop_target and (fp.uuid, pad.number) in self.loop_pads:
@@ -229,6 +506,42 @@ class Scene:
         if pad.net == self.info["sw"]:
             return W_SW
         return W_OTHER
+
+    def _pad_faults(self, fp, p, g, placed, first=True):
+        """Why pad p (copper g at the trial pose) is illegal: [(kind, detail...)], stopping at the first if `first`."""
+        out = []
+        s = self.sig(fp, p)
+        reg = self.pad_region(s)
+        if reg is not None and not reg.contains(g):
+            out.append(("pad-edge", p.number))
+            if first:
+                return out
+        if self.tree is not None:
+            for k in self.tree.query(g, predicate="dwithin", distance=self._reach_need(s)):
+                j = int(k)
+                v = self.need(s, j)
+                if v is None:
+                    continue
+                gi = self.items[j]
+                if (g.intersects(gi) if v <= 0 else g.distance(gi) < v - 1e-6):
+                    out.append(self.item_src[j] + (self.item_net[j], p.number))
+                    if first:
+                        return out
+        for e in placed:
+            if len(e) < 3 or e[0] not in self.member_fps:
+                continue
+            of = self.member_fps[e[0]]
+            ox, oy, orot = e[2]
+            for q in of.pads:
+                v = self.need_pad(s, of, q)
+                if v is None:
+                    continue
+                gq = _pad_geom(of, q, ox, oy, orot, self.layer)
+                if g.distance(gq) < v - 1e-6:
+                    out.append(("member-pad", of.ref, q.number, p.number))
+                    if first:
+                        return out
+        return out
 
     def legal(self, fp, x, y, rot, placed):
         c = _court(fp, x, y, rot)
@@ -238,23 +551,13 @@ class Scene:
             return False
         if self.courts_p is not None and self.courts_p.intersects(c) and self.courts.intersection(c).area > 1e-4:
             return False
-        for _u, pc in placed:
-            if pc.intersects(c) and pc.intersection(c).area > 1e-4:
+        for e in placed:
+            pc = e[1]
+            if pc is not None and pc.intersects(c) and pc.intersection(c).area > 1e-4:
                 return False
         for p in fp.pads:
-            g = _pad_geom(fp, p, x, y, rot, self.layer)
-            if self.pad_inside is not None and not self.pad_inside.contains(g):
+            if self._pad_faults(fp, p, _pad_geom(fp, p, x, y, rot, self.layer), placed):
                 return False
-            if self.tree is None:
-                continue
-            for k in self.tree.query(g, predicate="intersects"):
-                n = self.item_net[int(k)]
-                if isinstance(n, tuple):                 # a via hole: allowed only under a pad of its own net
-                    if not p.net or n[1] != p.net or self.via_in_pad == "forbid":
-                        return False
-                    continue
-                if n is None or n != (p.net or "") or not p.net:
-                    return False
         return True
 
     def blockers(self, fp, x, y, rot, placed):
@@ -268,23 +571,12 @@ class Scene:
         for g, s in zip(self.court_list, self.court_src):
             if g.intersects(c) and g.intersection(c).area > 1e-4:
                 out.append(s)
-        for u, pc in placed:
-            if pc.intersects(c) and pc.intersection(c).area > 1e-4:
-                out.append(("member", u))
+        for e in placed:
+            pc = e[1]
+            if pc is not None and pc.intersects(c) and pc.intersection(c).area > 1e-4:
+                out.append(("member", e[0]))
         for p in fp.pads:
-            g = _pad_geom(fp, p, x, y, rot, self.layer)
-            if self.pad_inside is not None and not self.pad_inside.contains(g):
-                out.append(("pad-edge", p.number))
-            if self.tree is None:
-                continue
-            for k in self.tree.query(g, predicate="intersects"):
-                n = self.item_net[int(k)]
-                if isinstance(n, tuple):
-                    if not p.net or n[1] != p.net or self.via_in_pad == "forbid":
-                        out.append(self.item_src[int(k)] + (n[1], p.number))
-                    continue
-                if n is None or n != (p.net or "") or not p.net:
-                    out.append(self.item_src[int(k)] + (n, p.number))
+            out += self._pad_faults(fp, p, _pad_geom(fp, p, x, y, rot, self.layer), placed, first=False)
         return out
 
     # ------------------------------------------------------------------ free-space search
@@ -314,26 +606,18 @@ class Scene:
         r = h * math.sqrt(0.5)
         # every mask twice: "over" (pixels the geometry touches: a free origin is surely legal) and "in" (pixels whose
         # centre lies inside the geometry less EPS: a forbidden origin is surely illegal); origins between the two
-        # are decided by legal()
+        # are decided by legal(). Pads' masks are built per rule signature (_pad_obstacles).
         none = np.zeros((ny, nx), bool)
+        lv["win"] = win
+        lv["raster"] = {}
         for mode, rr in (("", r), ("_in", -EPS)):
             court = np.zeros((ny, nx), bool)
             for g in self.court_list:                 # courtyards (other parts, rule areas)
                 if g.intersects(win):
                     court |= self._raster(lv, g, rr)
-            # pads: outside the board less its edge clearance; courtyards: off the board
-            lv["outside" + mode] = self._raster_outside(lv, self.pad_region, rr) if self.pad_region is not None \
-                else none
+            # courtyards: off the board
             lv["court" + mode] = court | (self._raster_outside(lv, self.inside, rr) if self.inside is not None
                                           else none)
-            bk = lv["by_key" + mode] = {}
-            if self.tree is not None:
-                for i in self.tree.query(win):
-                    key_ = self.item_net[int(i)]
-                    m = bk.get(key_)
-                    if m is None:
-                        m = bk[key_] = np.zeros((ny, nx), bool)
-                    m |= self._raster(lv, self.items[int(i)], rr)
         self._levels[key] = lv
         return lv
 
@@ -346,7 +630,7 @@ class Scene:
         return i0, i1, j0, j1
 
     def _raster(self, lv, g, r):
-        """r > 0: pixels whose centre lies within r (half the pixel diagonal) of g, every pixel g touches; r < 0:
+        """r >= 0: pixels whose centre lies within r of g (r half the pixel diagonal: every pixel g touches); r < 0:
         pixels whose centre lies inside g shrunk by -r."""
         import numpy as np
         import shapely
@@ -381,29 +665,85 @@ class Scene:
         shapely.prepare(inner)
         return ~shapely.contains_xy(inner, X.ravel(), Y.ravel()).reshape(X.shape)
 
-    def _pad_obstacles(self, lv, net, mode=""):
-        """Pixels a pad of `net` ('' or None: no net) must not touch: legal()'s rule per item kind (mode "" over-,
-        "_in" under-covered)."""
-        net = net or ""
-        m = lv["by_net"].get((net, mode))
+    def _item_raster(self, lv, j, v, mode):
+        """Item j's pixels a pad must keep `v` mm from (mode "" over-, "_in" under-covered), as (rows, cols, mask)
+        on the item's own box, cached per level."""
+        key = (j, round(v, 6), mode)
+        if key not in lv["raster"]:
+            g = self.items[j]
+            r = (v - EPS if v - EPS > 0 else 0.0) if mode else v + lv["h"] * math.sqrt(0.5)
+            lv["raster"][key] = self._raster_box(lv, g, r)
+        return lv["raster"][key]
+
+    def _raster_box(self, lv, g, r):
+        """_raster(lv, g, r >= 0) on the box of g grown by r only: (row slice, column slice, mask) or None."""
+        import numpy as np
+        import shapely
+        if g is None or g.is_empty:
+            return None
+        b = g.bounds
+        i0, i1, j0, j1 = self._pixels(lv, (b[0] - r, b[1] - r, b[2] + r, b[3] + r))
+        if i0 >= i1 or j0 >= j1:
+            return None
+        h = lv["h"]
+        X, Y = np.meshgrid(lv["x0"] + (np.arange(j0, j1) + 0.5) * h, lv["y0"] + (np.arange(i0, i1) + 0.5) * h)
+        shapely.prepare(g)
+        m = shapely.dwithin(g, shapely.points(X.ravel(), Y.ravel()), r).reshape(X.shape)
+        return (slice(i0, i1), slice(j0, j1), m) if m.any() else None
+
+    def _pad_obstacles(self, lv, sig, mode=""):
+        """Pixels the copper of a pad of signature `sig` must not cover: each item grown by KiCad's requirement for
+        the pair (need()), and everything outside the outline less the edge clearance."""
+        import numpy as np
+        key = (sig, mode)
+        m = lv["by_net"].get(key)
         if m is not None:
             return m
-        m = lv["outside" + mode].copy()
-        for k, km in lv["by_key" + mode].items():
-            if isinstance(k, tuple):            # a via hole: allowed only under a pad of its own net
-                blocks = not net or k[1] != net or self.via_in_pad == "forbid"
-            else:
-                blocks = k is None or k != net or not net
-            if blocks:
-                m |= km
-        lv["by_net"][(net, mode)] = m
+        ok = ("outside", round(self.rules.edge(self._sigs[sig][0]), 6), mode)
+        out = lv["by_net"].get(ok)
+        if out is None:
+            reg = self.pad_region(sig)
+            out = lv["by_net"][ok] = self._raster_outside(lv, reg, lv["h"] * math.sqrt(0.5) if not mode else -EPS) \
+                if reg is not None else np.zeros((lv["ny"], lv["nx"]), bool)
+        m = out.copy()
+        near = self.tree.query(lv["win"], predicate="dwithin", distance=self._reach_need(sig)) \
+            if self.tree is not None else []
+        for j in (int(k) for k in near):
+            v = self.need(sig, j)
+            if v is not None:
+                bx = self._item_raster(lv, j, v, mode)
+                if bx is not None:
+                    m[bx[0], bx[1]] |= bx[2]
+        lv["by_net"][key] = m
+        return m
+
+    def _placed_pads_mask(self, lv, placed, sig, mode=""):
+        """Pixels a pad of `sig` must not cover for the pads of the members already placed."""
+        import numpy as np
+        m = np.zeros((lv["ny"], lv["nx"]), bool)
+        for e in placed:
+            if len(e) < 3 or e[0] not in self.member_fps:
+                continue
+            of = self.member_fps[e[0]]
+            for q in of.pads:
+                v = self.need_pad(sig, of, q)
+                if v is None:
+                    continue
+                key = ("pad", e[0], tuple(round(t, 6) for t in e[2]), q.number, round(v, 6), mode)
+                mm = lv["placed"].get(key)
+                if mm is None:
+                    gq = _pad_geom(of, q, *e[2], self.layer)
+                    mm = lv["placed"][key] = self._raster(lv, gq, (v + lv["h"] * math.sqrt(0.5)) if not mode
+                                                          else max(v - EPS, 0.0))
+                m |= mm
         return m
 
     def _placed_mask(self, lv, placed, mode=""):
         import numpy as np
         m = np.zeros((lv["ny"], lv["nx"]), bool)
         r = lv["h"] * math.sqrt(0.5) if not mode else -EPS
-        for u, pc in placed:
+        for e in placed:
+            u, pc = e[0], e[1]
             key = (u, pc.wkb if pc is not None else None, mode)
             mm = lv["placed"].get(key)
             if mm is None:
@@ -497,7 +837,9 @@ class Scene:
             return F
         F |= self._correlate(Oc, *self._kernel_of(fp, None, rot, h, mode, c))
         for p in fp.pads:
-            F |= self._correlate(self._pad_obstacles(lv, p.net, mode)[sl], *self._kernel_of(fp, p, rot, h, mode))
+            sg = self.sig(fp, p)
+            O = self._pad_obstacles(lv, sg, mode)[sl] | self._placed_pads_mask(lv, placed, sg, mode)[sl]
+            F |= self._correlate(O, *self._kernel_of(fp, p, rot, h, mode))
         pad = int(math.ceil(self._reach(fp) / h)) + 1
         F[:pad, :] = F[-pad:, :] = True
         F[:, :pad] = F[:, -pad:] = True
