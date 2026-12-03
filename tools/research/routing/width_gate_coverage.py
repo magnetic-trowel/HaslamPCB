@@ -82,7 +82,10 @@ def measure(a):
     if a.boards:
         ids = [l.strip() for l in Path(a.boards).read_text().splitlines() if l.strip() and not l.startswith("#")]
     else:
-        ids = [b for b in sorted(rows) if any(r["method_id"][:8] in want for _d, r in H.board_runs(b))]
+        # one glob over the run folders (named <slug>.<method id8>.a<attempt>) instead of reading every corpus
+        # board's run.json files: that walked ~14,700 boards' records over NFS and took longer than the measuring
+        ids = sorted({p.parent.parent.name for m in want for p in (H.STORE / "boards").glob(f"*/runs/*.{m}.a*")}
+                     & set(rows))
     ids = ids[:a.limit] if a.limit else ids
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
