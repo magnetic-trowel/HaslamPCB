@@ -206,3 +206,21 @@ def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
         J1 = J(th2)[0]
         assert (J1 - J0) / dg == pytest.approx(grad[c], rel=2e-3), c
 
+
+def test_copper_value_falls_with_distance_from_the_heat_and_vanishes_far_away():
+    """value_maps on a board with one hot part: d cost / d copper is negative (copper lowers the part's loss), largest next
+    to the part, smaller farther out, and nil where the copper has no thermal bearing on the part (far away); the cost map
+    is the temperature map times d loss / d T_J."""
+    from haslam.excite.heat import value_maps
+    m, cells = _board_with_part([(0, 0)], pitch=0.5)
+    s = 0.003
+    th = TH.Thermal(m, [1.6], junctions=[(cells, 1 / 10.0, 0.0)])
+    T, TJ = th.solve_j(np.zeros(m.lab.shape), [1.0])
+    v = value_maps(th, T, TJ, [s], ["U1"], {"U1"})
+    top = v["cost_W"]["T"][0]
+    near, mid, far = (top[m.cell(x, 0.0)] for x in (2.0, 6.0, 19.0))
+    assert near < mid < 0
+    assert abs(far) < 0.05 * abs(near)
+    assert np.allclose(v["cost_W"]["T"][0], s * v["T_J"]["T"][0], rtol=1e-6, atol=1e-15)
+    v0 = value_maps(th, T, TJ, [s], ["U1"], {"U2"})          # a part outside the stage: no value anywhere
+    assert not np.any(v0["cost_W"]["T"][0]) and not np.any(v0["T_J"]["B"][0])
