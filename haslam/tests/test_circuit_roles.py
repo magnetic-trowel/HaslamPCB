@@ -836,3 +836,115 @@ def test_a_chargers_current_setting_pin_is_analog():
                                                                       ('4', 'VCC', 'VBUS', 'power_in'), ('5', 'PROG', 'Net-(U4-PROG)', 'bidirectional')])
     nl, r = roles_of([chg, R('R4', '2k', 'Net-(U4-PROG)', 'GND'), C('C1', '1uF', 'VBUS', 'GND'), C('C2', '1uF', 'VBAT', 'GND')])
     assert r.nets['Net-(U4-PROG)'].role == 'analog', r.nets['Net-(U4-PROG)']
+
+
+# ------------------------------------------------------------------------------- part-number prefixes shared across vendors
+SOT5 = 'Package_TO_SOT_SMD:SOT-23-5'
+LDO_PINS = [('1', 'VIN', 'VIN', 'power_in'), ('2', 'GND', 'GND', 'power_in'), ('3', 'CE', 'VIN', 'input'),
+            ('4', 'NC', '', 'no_connect'), ('5', 'VOUT', '+3V3', 'power_out')]
+
+
+def _many(n, prefix='IO'):
+    return [(str(i), f'{prefix}{i}', f'N{i}', 'bidirectional') for i in range(1, n + 1)]
+
+
+def test_a_part_number_prefix_the_body_rules_out_is_not_the_subtype(monkeypatch):
+    from haslam.circuit import roles as RM
+    parts = [IC('U1', 'XC6219B332MR', SOT5, LDO_PINS), C('C1', '1uF', 'VIN', 'GND'), C('C2', '1uF', '+3V3', 'GND')]
+    # the Xilinx pattern no longer reads Torex's 'XC62xx' LDOs
+    assert roles_of(parts)[1].parts['U1'].subtype == 'regulator_linear'
+    # and were a pattern that loose again ('XC[2-7][A-Z]?\d', the old one), the body still rules the FPGA out
+    monkeypatch.setattr(RM, 'IC_RULES', [('fpga', RM.rx(r'\bXC[2-7][A-Z]?\d'))] + [x for x in RM.IC_RULES if x[0] != 'regulator_linear'])
+    monkeypatch.setattr(RM, '_identities', lambda: ())
+    pr = roles_of(parts)[1].parts['U1']
+    assert pr.kind == 'ic' and pr.subtype != 'fpga'
+    assert any('pins rule out fpga' in e.fact for e in pr.evidence)
+    # the ruled-out name adds nothing for the IC kind: the part is an IC on its prefix and pins alone
+    assert pr.confidence <= pr.kind_confidence < 0.9
+    # a Xilinx device on an FPGA body stays an FPGA; 'XC6SLX9' and 'XC7A35T' keep their family letters
+    for v in ('XC7A35T-1CSG324C', 'XC6SLX9-2TQG144C', 'XC3S200A'):
+        assert kind('U2', v, 'Package_BGA:BGA-324', _many(40))[1] == 'fpga', v
+    # an MCU part number on a 3-pad body is not an MCU
+    assert kind('U3', 'STM32-LDO', 'Package_TO_SOT_SMD:SOT-23',
+                [('1', 'GND', 'GND', 'power_in'), ('2', 'VO', 'O', 'power_out'), ('3', 'VI', 'I', 'power_in')])[1] != 'mcu'
+
+
+def test_regulator_pin_set_does_not_veto_analog_parts():
+    # a temperature sensor has exactly +VS, VOUT and GND: the signal-pin veto does not apply to sensors
+    pins = [('1', 'VDD', 'VCC', 'power_in'), ('2', 'VOUT', 'T', 'power_out'), ('3', 'GND', 'GND', 'power_in')]
+    assert kind('U4', 'MCP9700', 'Package_TO_SOT_SMD:SOT-23', pins)[0] == 'ic'
+    from haslam.circuit.roles import subtype_veto
+    nl = Netlist.from_board(board([IC('U4', 'MCP9700', 'Package_TO_SOT_SMD:SOT-23', pins)]))
+    assert subtype_veto(nl.parts['U4'], 'sensor') is None
+    assert subtype_veto(nl.parts['U4'], 'memory') is not None
+    # a single gate's IN/OUT are signal pins (typed input/output): no regulator pin set, so 'logic' stands
+    gate = [('1', 'IN', 'A', 'input'), ('2', 'GND', 'GND', 'power_in'), ('3', 'OUT', 'Y', 'output'), ('4', 'VCC', 'VCC', 'power_in')]
+    nl = Netlist.from_board(board([IC('U5', 'SN74LVC1G14DCK', SOT5, gate)]))
+    assert subtype_veto(nl.parts['U5'], 'logic') is None
+
+
+def test_datasheet_identity_outranks_a_name_pattern_and_disagreement_lowers_confidence(monkeypatch):
+    from haslam.circuit import roles as RM
+    ent = {'match': '(?i)^QQ1234', 'part': 'QQ1234', 'subtype': 'regulator_linear', 'library_kind': 'linear_regulator',
+           'source': 'fixture datasheet'}
+    monkeypatch.setattr(RM, '_identities', lambda: (ent,))
+    monkeypatch.setattr(RM, 'IC_RULES', [('mcu', RM.rx(r'\bQQ\d'))] + list(RM.IC_RULES))
+    pins = [('1', 'IN', 'VIN', 'power_in'), ('2', 'GND', 'GND', 'power_in'), ('3', 'A', 'X', 'input'),
+            ('4', 'B', 'Y', 'input'), ('5', 'OUT', 'VO', 'power_out'), ('6', 'C', 'Z', 'input')]
+    nl, r = roles_of([IC('U1', 'QQ1234-33', 'Package_TO_SOT_SMD:SOT-23-6', pins)])
+    pr = r.parts['U1']
+    assert pr.subtype == 'regulator_linear'
+    assert any(e.weight < 0 and 'mcu' in e.fact for e in pr.evidence)
+    assert pr.confidence < pr.kind_confidence
+    # no identity: the name rule decides as before
+    monkeypatch.setattr(RM, '_identities', lambda: ())
+    assert RM.ic_subtype(nl.parts['U1'])[0] == 'mcu'
+
+
+def test_vendor_prefix_collisions_in_the_subtype_table():
+    from haslam.circuit.roles import ic_subtype
+    six = [('1', 'A', 'A', 'input'), ('2', 'B', 'B', 'input'), ('3', 'C', 'C', 'input'), ('4', 'D', 'D', 'input'),
+           ('5', 'E', 'E', 'input'), ('6', 'F', 'F', 'input')]
+
+    def sub(v):
+        nl = Netlist.from_board(board([IC('U1', v, 'Package_SO:SOIC-8_3.9x4.9mm', six)]))
+        return ic_subtype(nl.parts['U1'])[0]
+    assert sub('LT3045EDD') == 'regulator_linear'       # LT30xx are linear regulators, LT3xxx otherwise switchers
+    assert sub('LT3066') == 'regulator_linear'
+    assert sub('LT3480') == 'regulator_switching'
+    assert sub('LT1944EMS') == 'regulator_switching'    # not an op amp
+    assert sub('LT1964-5') == 'regulator_linear'
+    assert sub('MIC29302WU') == 'regulator_linear'      # MIC29xxx LDOs, not MIC2xxxx switchers
+    assert sub('ME2188A33PG') == 'regulator_switching'  # Microne ME2188 is a PFM boost
+    assert sub('AP2151WG-7') == 'load_switch'           # AP214x-AP219x power switches; AP2112 an LDO
+    assert sub('AP2112K-3.3') == 'regulator_linear'
+    assert sub('ADP1613') == 'regulator_switching'      # ADP16xx boost, ADP1xx LDO
+    assert sub('ADP150') == 'regulator_linear'
+    assert sub('L7805CV') == 'regulator_linear'         # a suffix after the voltage code
+    assert sub('NCP1014') is None                       # an off-line switcher, not an NCP1xx LDO
+    assert sub('Si4435DDY') != 'rf'                     # Vishay Siliconix MOSFET, not a Silicon Labs radio
+    assert sub('Si4463') == 'rf'
+    assert sub('CC2591') == 'rf' and sub('CC2640R2F') == 'mcu'
+    assert sub('XC1736') == 'memory'                    # a Xilinx configuration PROM
+    assert sub('744232102') is None                     # a Wurth part number is not a 74-series logic part
+    assert sub('74ALVC164245DG') == 'logic' and sub('74HC595') == 'logic'
+    assert sub('XC6504A331MR') == 'regulator_linear' and sub('XC9141') == 'regulator_switching'
+
+
+def test_vendor_prefix_collisions_in_the_kind_table():
+    two = [('1', 'A', 'A', ''), ('2', 'B', 'B', '')]
+    three = [('1', 'G', 'G', ''), ('2', 'S', 'S', ''), ('3', 'D', 'D', '')]
+    assert kind('Q1', 'IRF9540N', 'Package_TO_SOT_THT:TO-220-3_Vertical', three)[:2] == ('transistor', 'pmos')
+    assert kind('Q1', 'CSD25402Q3A', 'Package_SON:VSON-8', three)[:2] == ('transistor', 'pmos')
+    assert kind('Q1', 'FDN358P', 'Package_TO_SOT_SMD:SOT-23', three)[:2] == ('transistor', 'pmos')
+    bce = [('1', '1', '', ''), ('2', '2', '', ''), ('3', '3', '', '')]
+    assert kind('Q2', 'TIP42C', 'Package_TO_SOT_THT:TO-220-3_Vertical', bce)[:2] == ('transistor', 'pnp')
+    assert kind('Q2', 'BD136', 'Package_TO_SOT_THT:TO-126-3_Vertical', bce)[:2] == ('transistor', 'pnp')
+    assert kind('R1', 'CR0603-FX-1002ELF', 'Resistor_SMD:R_0603_1608Metric', two)[0] == 'resistor'
+    assert kind('R2', 'RC1005F103CS', 'Resistor_SMD:R_0402_1005Metric', two)[0] == 'resistor'
+    assert kind('X1', 'SG3225', 'Oscillator:Oscillator_SMD_EuroQuartz_XO32-4Pin_3.2x2.5mm',
+                [('1', 'OE', 'EN', 'input'), ('2', 'GND', 'GND', 'power_in'), ('3', 'OUT', 'CLK', 'output'), ('4', 'VCC', 'VDD', 'power_in')])[0] == 'oscillator'
+    assert kind('BT1', 'CR2032', 'Battery:BatteryHolder_Keystone_3034_1x20mm', two)[0] == 'battery'
+    assert kind('J1', 'DF13-2P-1.25DSA', 'Connector_Hirose:Hirose_DF13-02P-1.25DSA_1x02_P1.25mm_Vertical', two)[0] == 'connector'
+    assert kind('D1', 'SK6812MINI', 'LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm',
+                [('1', 'V', 'VDD', ''), ('2', 'O', 'DOUT', ''), ('3', 'G', 'VSS', ''), ('4', 'I', 'DIN', '')])[1] != 'schottky'
