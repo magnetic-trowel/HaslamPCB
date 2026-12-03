@@ -208,6 +208,9 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    class-width router tracks into one land); land entry width 29.7 / 42.1 / 38.7 mm per board (73 % of the neck's cost
    recovered); DRC and completion unchanged. Table: [power_width_bench README](../../../tools/research/routing/power_width_bench/README.md#selective-necks-branch-widthselective-neck-seeds-1-3---time-120).
    Corpus check pending (postpass_job.py arms `postpass_neck_arms.json`).
+4. **Land balance** (branch `width/pad-balance`): a physics tombstone judge (reflow lag of each land, tracks as fins)
+   and a post-pass that necks the router's heavy track at the land just enough to balance it, within the physics width
+   verdict: [tombstone-land-balance](tombstone-land-balance.md).
 
 ## Open questions (for a corpus run)
 

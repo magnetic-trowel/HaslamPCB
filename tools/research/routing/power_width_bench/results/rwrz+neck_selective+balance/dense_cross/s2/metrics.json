@@ -1,0 +1,184 @@
+{
+ "arm": "rwrz+neck_selective+balance",
+ "board": "dense_cross",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 98.5,
+ "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones,balance --rip --neck selective (replayed: balance_replay.py on the control's board)",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 10,
+  "warnings": 4,
+  "refs": [
+   "C5",
+   "C7",
+   "R2",
+   "R3"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 2,
+  "refs": [
+   "C5",
+   "C7"
+  ]
+ },
+ "balance": {
+  "parts": 14,
+  "ratio_warnings": 4,
+  "physics_warnings": 1,
+  "physics_refs": [
+   "C7"
+  ],
+  "worst_ratio": 1.227
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 110.3,
+   "narrow_mm": 31.83,
+   "neck_mm": 0.25,
+   "beyond_mm": 56.03,
+   "share_neck": 0.0044587223342454595,
+   "deficit": 0.23114856464470893,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 15.13,
+   "narrow_mm": 4.59,
+   "neck_mm": 0.0,
+   "beyond_mm": 8.41,
+   "share_neck": 0.0,
+   "deficit": 0.25148687169844014,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 20.56,
+   "narrow_mm": 2.98,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.32,
+   "share_neck": 0.0,
+   "deficit": 0.06825999897567911,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 74.48,
+   "narrow_mm": 18.59,
+   "neck_mm": 4.76,
+   "beyond_mm": 47.52,
+   "share_neck": 0.10014988478785654,
+   "deficit": 0.22564322965097916,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.04199525275949473,
+  "deficit": 0.21549208669838574,
+  "share_x": 0.04199525275949473
+ },
+ "land_entry": {
+  "lands": 20,
+  "entry_mm": 29.74,
+  "poured": 0
+ },
+ "neck_mm_total": 5.01,
+ "narrow_mm_total": 57.99,
+ "start_necked": [
+  {
+   "routed": 40,
+   "failed": 0
+  }
+ ],
+ "zones_post": {
+  "kept": true,
+  "routed_sha1": "1b3926462817",
+  "power_copper": {
+   "neck": "selective",
+   "vector_mm2": 418.4,
+   "zones_kept": 14,
+   "reverted": 0,
+   "neck_selective": {
+    "parts": 15,
+    "necked": 5,
+    "open": 10,
+    "rounds": 2
+   }
+  }
+ },
+ "status": "ok",
+ "balance_post": {
+  "before": {
+   "parts": 14,
+   "ratio_warnings": 5,
+   "physics_warnings": 2,
+   "necks": 1,
+   "hazards": 1
+  },
+  "after": {
+   "parts": 14,
+   "ratio_warnings": 4,
+   "physics_warnings": 1,
+   "necks": 0,
+   "hazards": 1
+  },
+  "planned": 1,
+  "kept": 1,
+  "neck_mm": 0.5,
+  "drc_in": {
+   "errors": 0,
+   "unconnected": 0,
+   "by_type": {}
+  },
+  "drc_out": {
+   "errors": 0,
+   "unconnected": 0,
+   "by_type": {}
+  },
+  "necks": [
+   {
+    "ref": "C8",
+    "size": "0603",
+    "dt": -1.29,
+    "dt_after": 1.152,
+    "neck_w": 0.45,
+    "neck_len": 0.5,
+    "amps": 0.0
+   }
+  ],
+  "hazards": [
+   "tombstone risk: C7 (0603) lands 1.61 K apart at liquidus, 1.28 K tolerated; the late land has 2 tracks: the net passes through it, so a neck would carry the net's current"
+  ],
+  "gate0": [
+   {},
+   0
+  ],
+  "gate1": [
+   {},
+   0
+  ],
+  "gate_kept": true
+ }
+}
