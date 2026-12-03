@@ -1829,6 +1829,12 @@ def _keep_restart_files(art, tmp):
             shutil.copy2(art / src, tmp / dst)
 
 
+def _own_file(path, adir):
+    """A regular file in the attempt dir, reached without a link (as haslambench's adapters._own_file): its work
+    and probe dirs are the method's, and this runs outside the sandbox, where a link could point at another run."""
+    return path.is_file() and path.resolve() == adir.resolve() / path.relative_to(adir)
+
+
 def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=None):
     """Archive one run (output, logs, evaluations, bugs) atomically under the board."""
     suffix = f".repro-{datetime.now().strftime('%Y%m%dT%H%M%S')}" if a.repro else ""
@@ -1842,7 +1848,7 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     shutil.rmtree(tmp, ignore_errors=True)
     (tmp / "evals").mkdir(parents=True)
     out = adir / "output" / "board.kicad_pcb"
-    if out.exists():
+    if _own_file(out, adir):
         gz(out, tmp / "output.kicad_pcb.gz")
     if (adir / "adapter.log").exists():
         gz(adir / "adapter.log", tmp / "adapter.log.gz")
@@ -1854,7 +1860,7 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     if any(b["category"] not in ("drc",) for b in bugs) and art.exists():  # the router's exact input, to reproduce
         (tmp / "artifacts").mkdir()
         for p in art.iterdir():
-            if p.is_file() and p.name not in ("result.json", "board.ses", *RESTART_FILES):
+            if _own_file(p, adir) and p.name not in ("result.json", "board.ses", *RESTART_FILES):
                 gz(p, tmp / "artifacts" / (p.name + ".gz"))
     if (adir / "score_error.log").exists():
         shutil.copy2(adir / "score_error.log", tmp / "score_error.log")
@@ -1868,8 +1874,9 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     _keep_restart_files(art, tmp)
     if not (tmp / "restarts.json").exists():
         for sj in adir.rglob("restarts/summary.json"):  # a place method's probe: restart.py's per-attempt log
-            shutil.copy2(sj, tmp / "restarts.json")
-            break
+            if _own_file(sj, adir):
+                shutil.copy2(sj, tmp / "restarts.json")
+                break
     if aj.get("score") is not None:
         ev = dict(schema=SCHEMA, evaluator=evs["drc"], run=dest.name, at=now(), score=aj["score"], probe=aj.get("probe"),
                   scoring_s=aj.get("scoring_s"), scoring_usage=aj.get("scoring_usage"))

@@ -920,6 +920,26 @@ def test_command_keeps_restart_reports_as_artifacts(tmp_path):
     assert adapters._restart_reports(tmp_path / "empty") == []
 
 
+def test_command_output_or_report_through_a_link_is_not_the_methods(tmp_path, monkeypatch):
+    """The harness reads a method's files outside the sandbox: a link to a file outside the work dir (another run's
+    output, the human layout), or through a linked directory, is no output and no artifact."""
+    monkeypatch.setenv("PYTHONPATH", str(Path(adapters.__file__).resolve().parents[1]))  # the method's log tee, run in w
+    inp, other = tmp_path / "in", tmp_path / "other-run"
+    for d in (inp, other):
+        d.mkdir()
+        (d / "board.kicad_pcb").write_text("(kicad_pcb)")
+    (other / "summary.json").write_text("{}")
+    sandbox = adapters.Sandbox(enabled=False)
+    for cmd in (f"ln -s {other / 'board.kicad_pcb'} {{output}} && ln -s {other} restarts",
+                f"rmdir output && ln -s {other} output"):
+        res = adapters.Command(cmd, sandbox=sandbox).run("route", inp, tmp_path / "w", 0, 30)
+        assert res.output is None and res.meta["artifacts"] == [], (cmd, res.log)
+        shutil.rmtree(tmp_path / "w")
+    res = adapters.Command("cp {input} {output}", sandbox=sandbox).run("route", inp, tmp_path / "w", 0, 30)
+    assert res.output == (tmp_path / "w").resolve() / "output" / "board.kicad_pcb", res.log
+    tools.usage_take()  # the processes run here are not another test's
+
+
 
 SAVER = ("import signal, sys, time\n"
          "def term(*_):\n"

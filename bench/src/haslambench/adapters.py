@@ -273,13 +273,18 @@ def _router_report(path):
                 cpu_time_s=use.get("cpu_time"), peak_memory_mb=use.get("peak_memory"))
 
 
+def _own_file(path, workdir):
+    """True when `path` is a regular file the method wrote in `workdir`: no link on the way. The harness reads it
+    outside the sandbox, where a link could pass off another run's output or the human layout as the method's."""
+    return path.is_file() and path.resolve() == Path(workdir).resolve() / path.relative_to(workdir)
+
+
 def _restart_reports(workdir):
     """What tools/haslamres/restart.py leaves in the work directory, which the runner deletes: its
-    per-attempt log and the kept attempt's own report. Links are left out: this copy runs outside
-    the sandbox, and only files the method wrote belong in the results."""
+    per-attempt log and the kept attempt's own report."""
     d = Path(workdir) / "restarts"
     return [d / n for n in ("summary.json", "report.json", "report-windows.json", "report-origin.json", "fr-telemetry.tar")
-            if (d / n).is_file() and not (d / n).is_symlink()]
+            if _own_file(d / n, workdir)]
 
 
 class Command(Adapter):
@@ -326,12 +331,12 @@ class Command(Adapter):
             # Like Freerouting's partial session: what the method wrote by the deadline is its output
             # (restart.py and other anytime methods keep their best board in {output} as they go). A
             # file cut off mid-write does not load and scores invalid.
-            ok = board_path(out).exists()
+            ok = _own_file(board_path(out), w)
             return AdapterResult(board_path(out) if ok else None,
                                  f"timed out after {timeout}s\n{e.stdout or ''}{e.stderr or ''}",
                                  dict(timed_out=True, partial=ok, sandboxed=self.sandbox.enabled,
                                       artifacts=_restart_reports(w)))
-        ok = board_path(out).exists()
+        ok = _own_file(board_path(out), w)
         return AdapterResult(board_path(out) if ok else None, log,
                              dict(rc=r.returncode, sandboxed=self.sandbox.enabled, artifacts=_restart_reports(w)))
 
