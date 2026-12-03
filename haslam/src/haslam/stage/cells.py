@@ -158,14 +158,16 @@ def _pads_on(fp, net):
 
 
 def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
-          aim="nearest"):
+          aim="nearest", margin=None):
     """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
 
     aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
     (haslam.stage.poses.Scene.place); "ray": to the first legal pose along its knob's direction. Members are
     placed in loop order; when one finds no legal pose, the stage is placed again with that member first (a member
     placed earlier took the only room it had), and the order with the fewest unplaced members is kept.
-    (`max_shift`: the former ring search's compute bound, ignored: the search covers the board.)
+    `margin` (else knobs["margin"], else synthesis' default): the stage-region margin the copper synthesis will cut
+    with, so the scene knows which of the human stage-net copper surely goes. (`max_shift`: the former ring search's
+    compute bound, ignored: the search covers the board. `clearance`: unused, KiCad's rules decide clearances.)
     """
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
@@ -173,12 +175,12 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     notes = dict(unplaced=[], roles={})
     if not members:
         return {}, notes
-    if clearance is None:
-        clearance = max(0.15, float(getattr(board.rules, "clearance", 0.0) or 0.0)) if board.rules else 0.2
     if via_in_pad is None:
         from haslam.stage.options import via_in_pad as _vip
         via_in_pad = _vip(getattr(board, "path", None))
-    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad)
+    if margin is None:
+        margin = (knobs or {}).get("margin")
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad, margin=margin)
     notes["via_in_pad_mode"] = via_in_pad
     by = {fp.uuid: fp for fp in board.footprints}
     anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
@@ -345,7 +347,7 @@ def _place_plan(sc, plan, members, aim="ray"):
                 got = (fp.x, fp.y, fp.rot)
             x, y, r = got
             st["out"][fp.uuid] = (x, y, r, fp.side)
-            st["placed"].append((fp.uuid, _court(fp, x, y, r)))
+            st["placed"].append((fp.uuid, _court(fp, x, y, r), (x, y, r)))
             if fp.uuid not in st["kept"]:
                 for p in fp.pads:
                     if p.net:
@@ -353,7 +355,7 @@ def _place_plan(sc, plan, members, aim="ray"):
         for fp in members:                                   # any member without a role keeps its input pose
             if fp.uuid not in st["out"]:
                 st["out"][fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
-                st["placed"].append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot)))
+                st["placed"].append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot), (fp.x, fp.y, fp.rot)))
                 st["roles"].setdefault(fp.ref, "kept")
         return st
 
@@ -375,23 +377,22 @@ def _place_plan(sc, plan, members, aim="ray"):
     return best, order
 
 
-def legalize(board, cell, info, poses_in, clearance=None, fills=None, via_in_pad=None, aim="nearest"):
+def legalize(board, cell, info, poses_in, clearance=None, fills=None, via_in_pad=None, aim="nearest", margin=None):
     """Member poses from elsewhere (a library template: {uuid: (x, y, rot, side)}) made legal: each member goes to the
     legal pose nearest its given pose (its pads' squared distance to where the template puts them), in loop order
     with the same retry as poses() (a member without room is placed first);
     a member the template does not map is fitted to its own input pose; one it puts on the other side is unplaced
-    (moving a part across sides is not a placement this does). Returns ({uuid: pose}, notes) as poses() does."""
+    (moving a part across sides is not a placement this does). `margin`: the synthesis' stage-region margin (default
+    its default). Returns ({uuid: pose}, notes) as poses() does."""
     from haslam.stage.poses import Scene, _order, movable
     members = _order(cell, movable(board, cell, info))
     notes = dict(unplaced=[], roles={})
     if not members:
         return {}, notes
-    if clearance is None:
-        clearance = max(0.15, float(getattr(board.rules, "clearance", 0.0) or 0.0)) if board.rules else 0.2
     if via_in_pad is None:
         from haslam.stage.options import via_in_pad as _vip
         via_in_pad = _vip(getattr(board, "path", None))
-    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad)
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad, margin=margin)
 
     flipped = [fp for fp in members if fp.uuid in poses_in and poses_in[fp.uuid][3] != fp.side]
 
