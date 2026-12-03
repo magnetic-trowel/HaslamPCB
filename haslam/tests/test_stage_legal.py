@@ -437,3 +437,24 @@ def test_satellite_via_a_moved_pad_crowds_is_relocated(tmp_path):
     assert n == BST and not pads.crowds(Point(nx_, ny_).buffer(sz / 2), BST)
     links = [t for t in res["tracks"] if t[1] == "B.Cu"]
     assert links and links[0][3] == (vx, vy) and links[0][4] == (nx_, ny_)
+
+
+def test_joined_copper_groups_pieces_joined_on_another_layer(tmp_path):
+    # two VIN vias in the stage region joined by a B.Cu VIN track form one group; a third VIN via with nothing on
+    # B.Cu is a group of its own
+    b0 = load(_board(tmp_path / "0", extra=()))
+    info0 = C.stage_info(b0, _cell(b0))
+    R0 = C.region_of(b0, info0, 1.0)
+    c = R0.centroid
+    a, e, f = (c.x - 6.0, c.y + 2.0), (c.x + 6.0, c.y + 2.0), (c.x - 6.0, c.y - 2.0)
+    p = _board(tmp_path, tracks=[("VIN", "B.Cu", 0.3, a, e)], extra=())
+    q = p.with_name("v.kicad_pcb")
+    append_items(p, q, vias=[("VIN", a[0], a[1], 0.6, 0.3, "va", False), ("VIN", e[0], e[1], 0.6, 0.3, "ve", False),
+                             ("VIN", f[0], f[1], 0.6, 0.3, "vf", False)])
+    q.replace(p)
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = C.region_of(b, info, 1.0)
+    groups = C.joined_copper(b, info, R, {}, grid=0.05)["VIN"]
+    ga = [g for g in groups if g.contains(Point(a))]
+    assert len(ga) == 1 and ga[0].contains(Point(e)) and not ga[0].contains(Point(f))
