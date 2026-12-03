@@ -368,3 +368,24 @@ def test_cut_drops_a_stage_via_a_moved_pad_crowds(tmp_path):
     R = box(90, 90, 160, 140)
     _t, rm_v, _z, _k = C.cut_plan(b, info, R, {}, trims={}, pads=C.PadIndex(b, "F.Cu"))
     assert "via-near" in rm_v and "via-far" not in rm_v
+
+
+def test_soft_cut_seeds_a_staying_pour_only_at_the_region_edge(tmp_path):
+    # a board GND pour over the stage that also feeds pads off it stays; in the soft cut its fill is a seed only in
+    # the edge strip given (one raster pixel), not inside the region
+    p = _board(tmp_path, extra=())
+    q = p.with_name("z.kicad_pcb")
+    ring = [(100.0, 100.0), (150.0, 100.0), (150.0, 125.0), (100.0, 125.0)]
+    append_items(p, q, zones=[("GND", "F.Cu", [ring], "board-gnd", 0, 0.2, dict(connect="thermal", thermal_gap=0.5))])
+    q.replace(p)
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = C.region_of(b, info, 1.0)
+    fill = {"GND": {"F.Cu": [box(100.0, 100.0, 150.0, 125.0)]}}
+    from shapely.ops import unary_union
+    _t, _v, rm_z, hard = C.cut_plan(b, info, R, fill)
+    _t, _v, _z, soft = C.cut_plan(b, info, R, fill, soft=0.05)
+    assert not rm_z                                         # it feeds pads off the stage: it stays
+    hz = unary_union(hard["GND"]).area
+    sz = unary_union(soft["GND"]).area
+    assert sz < 0.05 * R.length + 1e-6 < hz                 # a one-pixel strip along the edge, not the fill
