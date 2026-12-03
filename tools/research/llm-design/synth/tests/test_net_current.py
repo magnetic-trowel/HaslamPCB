@@ -135,3 +135,11 @@ def test_low_confidence_fails_only_warn():
     assert r["physics_verdict"] == "warn" and r["ipc_verdict"] == "pass"
     r = wc.low_confidence_warns({"confidence": "medium", "physics_verdict": "fail", "ipc_verdict": "fail"})
     assert r["physics_verdict"] == "fail" and r["ipc_verdict"] == "fail"
+
+
+def test_drop_only_on_estimated_current_warns():
+    import width_check as wc
+    est = {"tier": "dc_plan", "confidence": "medium", "physics_verdict": "fail", "physics_fail": ["drop"]}
+    assert wc.low_confidence_warns(dict(est))["physics_verdict"] == "warn"
+    assert wc.low_confidence_warns(dict(est, physics_fail=["drop", "heat"]))["physics_verdict"] == "fail"
+    assert wc.low_confidence_warns(dict(est, tier="declared"))["physics_verdict"] == "fail"

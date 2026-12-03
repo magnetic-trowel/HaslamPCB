@@ -52,7 +52,8 @@ i_max, or every power net of the board's brief when no netlist is given, gets on
 `tier`, `i_max_src` and `confidence` in the JSON and its flow `shape` used where the DC plan gives the net none (a
 ground's after the plan's and the derived returns). A net judged at a low-confidence i_max (a part rating, 3 x a class
 prior its own copper could not carry, the net's own copper) does not fail: its failing verdict reads `warn` (JSON
-`warn`; exit status 0). `--copper-from` reads the designer's copper from the human layout when judging a router's
+`warn`; exit status 0); so does a net that fails on drop alone at any estimated i_max (every tier but `declared`;
+heat and current density still fail). `--copper-from` reads the designer's copper from the human layout when judging a router's
 output; `--no-estimate` judges only the netlist's i_max nets (the gate before W11.2).
 
 Current per segment (`--basis branch`, the default):
@@ -547,6 +548,12 @@ def low_confidence_warns(r):
         for k in ("ipc_verdict", "physics_verdict"):
             if r.get(k) == "fail":
                 r[k] = "warn"
+    # drop alone on an estimated i_max (any tier but `declared`) warns too: on 170 human corpus layouts 33 of 40
+    # medium-confidence fails were drop only, on 3 x a class-prior current over copper that runs cool (W11.2,
+    # placement-approach REPLY.md). Heat and current density fail on any tier: they are what a router's neck breaks.
+    elif (r.get("tier", "declared") != "declared" and r.get("physics_verdict") == "fail"
+          and set(r.get("physics_fail") or ()) == {"drop"}):
+        r["physics_verdict"] = "warn"
     return r
 
 
