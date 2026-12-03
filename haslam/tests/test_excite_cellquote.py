@@ -129,3 +129,15 @@ def test_an_open_window_is_judged_without_a_solve(tmp_path, monkeypatch):
     monkeypatch.setattr(ES.System, "__init__", spy)
     r = _q(tmp_path, "open", monkeypatch)
     assert r["state"] == "open" and built == []
+
+
+def test_a_window_whose_copper_carries_no_loop_current_is_not_ok():
+    """obd-solar's U201 buck: a window that left the loop open read L 1.9e-14 H, R 1.3e-9 ohm (its observer saw a 150 pF
+    capacitance) and was reported "ok" with L 0.0 nH. Such a window is not physical (it grows), and a final value below
+    the floor is an invalid state, never an "ok" with zero L."""
+    from haslam.excite import cellquote as CQ
+    assert not CQ._physical(1.868e-14, 1.307e-9)
+    assert not CQ._physical(1e-9, 1e-8) and not CQ._physical(1e-14, 0.01)
+    assert CQ._physical(3.17e-9, 0.0159)                                  # the same cell on a layout whose loop closes
+    assert "no loop current" in CQ.unphysical(1.868e-14, 1.307e-9, 16.5, 0.6, 1e7)
+    assert CQ.unphysical(3.17e-9, 0.0159, 16.5, 0.6, 1e7) is None
