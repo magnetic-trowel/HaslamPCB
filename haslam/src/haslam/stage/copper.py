@@ -1625,6 +1625,60 @@ def _relocate_via(board, info, R, fills, v, grid, removed=(), extra=()):
     return None
 
 
+def _joined_on_layer(board, info, R, fills, net, at, removed=()):
+    """The parts, on the stage layer and outside R, of `net`'s copper that KiCad connects to the item at `at` (on
+    any layer), nearest R first ([] or None when there are none)."""
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+    from shapely.strtree import STRtree
+    from haslam.route.critical_recheck import pad_poly
+    L = info["layer"]
+    cu_layers = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
+    gone = set(removed or ())
+    items = []
+    for t in board.tracks:
+        if t.net == net and t.uuid not in gone:
+            items.append((_track_geom(t), {t.layer}))
+    for v in board.vias:
+        if v.net == net and v.uuid not in gone:
+            items.append((Point(v.x, v.y).buffer(v.size / 2), set(v.layers or cu_layers)))
+    for fp in board.footprints:
+        for p in fp.pads:
+            if p.net == net:
+                lays = [l for l in cu_layers if l in (p.layers or []) or any("*" in x for x in p.layers or [])]
+                for l in lays:
+                    items.append((pad_poly(fp, p, l), set(lays) if p.drill else {l}))
+    for l, gs in ((fills or {}).get(net) or {}).items():
+        for g in gs:
+            parts = getattr(g.difference(R), "geoms", [g.difference(R)]) if l == L else [g]
+            items += [(q, {l}) for q in parts if not q.is_empty and q.area > 0]
+    if not items:
+        return None
+    parent = list(range(len(items)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    tree = STRtree([g for g, _l in items])
+    for i, (g, ls) in enumerate(items):
+        for j in tree.query(g):
+            j = int(j)
+            if j > i and ls & items[j][1] and g.intersects(items[j][0]):
+                a, b = find(i), find(j)
+                if a != b:
+                    parent[a] = b
+    start = [i for i, (g, _l) in enumerate(items) if g.distance(at) < 1e-3]
+    if not start:
+        # (a zone's reported position is any point of its outline: the net's copper nearest to it)
+        start = [min(range(len(items)), key=lambda i: items[i][0].distance(at))]
+    root = find(start[0])
+    on_l = [g.difference(R) for i, (g, ls) in enumerate(items) if find(i) == root and L in ls]
+    on_l = [q for g in on_l for q in getattr(g, "geoms", [g]) if not q.is_empty and q.area > 0]
+    return sorted(on_l, key=lambda q: q.distance(R))
+
+
 def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
     """A track of `net` on the stage layer from its copper outside R at `pos` (the piece KiCad reports open: a pad,
     track or zone fill there) to R, clear of every other net's copper (other stage nets included) by KiCad's
@@ -1647,7 +1701,15 @@ def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
     pieces = list(getattr(u, "geoms", [u]))
     at = Point(pos)
     piece = min(pieces, key=lambda g: g.distance(at))
-    if piece.distance(at) > w or piece.intersects(R):
+    if piece.distance(at) > w:
+        # the open item is on another layer (a plane): the stage-layer copper outside R that KiCad joins to it,
+        # nearest first, the first a route reaches R from
+        for cand in _joined_on_layer(board, info, R, fills, net, at, gone) or []:
+            r = port_route(board, info, R, fills, net, cand.representative_point().coords[0], grid, removed, extra)
+            if r is not None:
+                return r
+        return None
+    if piece.intersects(R):
         return None
     win = unary_union([R, piece]).envelope.buffer(clr + w)
     if board.outline:
@@ -1685,9 +1747,116 @@ def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
     return dict(tracks=segs, seed=seed)
 
 
+def thermal_pads(board, cell, info):
+    """The thermal pads of the stage's heat sources on the stage layer: for the controller and the switches
+    (high, low, rectifier), the footprint's SMD pad on a stage net that is larger than every other pad of it (an
+    exposed pad or tab). [(footprint, pad, polygon)], largest first."""
+    from haslam.route.critical_recheck import pad_poly
+    by = {fp.uuid: fp for fp in board.footprints}
+    L = info["layer"]
+    uids = [cell.get("controller")] + [v for v in (cell.get("switches") or {}).values() if v]
+    out, seen = [], set()
+    for u in uids:
+        fp = by.get(u)
+        if fp is None or fp.uuid in seen:
+            continue
+        seen.add(fp.uuid)
+        pads = [(p, pad_poly(fp, p, L)) for p in fp.pads if L in (p.layers or [])]
+        if len(pads) < 2:
+            continue
+        pads.sort(key=lambda t: -t[1].area)
+        (p0, g0), (_p1, g1) = pads[0], pads[1]
+        if g0.area > g1.area + 1e-9 and not p0.drill and p0.net in info["nets"]:
+            out.append((fp, p0, g0))
+    return sorted(out, key=lambda t: -t[2].area)
+
+
+def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, parts, taken=(), check=None,
+                 mode="warn", grid=0.05):
+    """Up to `n_total` thermal vias for the thermal pads (thermal_pads), shared round-robin, largest pad first: in
+    the pad (via in pad: mode "warn" or "allow"), or with mode "forbid" in a ring in the pad net's pour around it;
+    each one's pad inside a fill polygon of the pad's net on another layer (the plane it carries the heat to),
+    passing `check(net)` (ViaCheck), spaced by the board's hole-to-hole from the same net's vias and by via_pitch
+    from other nets' vias in `taken` [(net, x, y)]. Returns [(net, x, y, "REF.pad")], nearest the pad's centre
+    first."""
+    from shapely.geometry import Point
+    from shapely.ops import unary_union
+    L = info["layer"]
+    r = board.rules
+    h2h = float(getattr(r, "hole_to_hole", 0.0) or 0.0) if r else 0.0
+    same = max(drill + h2h, 1e-6)
+    other = via_pitch(board, size, drill, clearance)
+    placed = list(taken)
+    queues = []
+    for fp, p, g in tpads:
+        planes = [x for l, gs in ((fills or {}).get(p.net) or {}).items() if l != L for x in gs]
+        if not planes:
+            continue
+        plane = unary_union(planes).buffer(-size / 2)
+        if plane.is_empty:
+            continue
+        c = g.centroid
+        if mode == "forbid":
+            pour = parts.get(p.net)
+            if pour is None or pour.is_empty:
+                continue
+            area = pour.buffer(-(size / 2 + grid)).difference(g.buffer(size / 2 + clearance))
+        else:
+            area = g.buffer(-size / 2)
+        area = area.intersection(plane)
+        if area.is_empty:
+            continue
+        x0, y0, x1, y1 = area.bounds
+        k0x, k1x = math.floor((x0 - c.x) / same), math.ceil((x1 - c.x) / same)
+        k0y, k1y = math.floor((y0 - c.y) / same), math.ceil((y1 - c.y) / same)
+        cand = [(c.x + i * same, c.y + j * same) for i in range(k0x, k1x + 1) for j in range(k0y, k1y + 1)]
+        cand = sorted((q for q in cand if area.contains(Point(q))), key=lambda q: math.dist(q, (c.x, c.y)))
+        queues.append((p.net, f"{fp.ref}.{p.number}", cand))
+    out = []
+    while len(out) < n_total and any(q[2] for q in queues):
+        for net, ref, cand in queues:
+            if len(out) >= n_total:
+                break
+            chk = check(net) if check is not None else None
+            while cand:
+                x, y = cand.pop(0)
+                if all(math.dist((x, y), (fx, fy)) >= (same if fn == net else other) for fn, fx, fy in placed) \
+                        and (chk is None or chk.ok(x, y)):
+                    placed.append((net, x, y))
+                    out.append((net, x, y, ref))
+                    break
+    return out
+
+
+def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
+    """Stage-layer copper of `net` beyond R within `spread` mm of the thermal pad `pad`: inside the board less its
+    edge clearance, clear (by `clearance`) of every other net's zone fill and of the other stage pours, out of rule
+    areas that keep pours out. KiCad's fill keeps the clearance to pads, tracks and vias and drops islands."""
+    from shapely.ops import unary_union
+    if spread <= 0:
+        return None
+    L = info["layer"]
+    g = pad.buffer(spread).difference(R)
+    if board.outline:
+        edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+        g = g.intersection(unary_union(board.outline).buffer(-edge))
+    cut = [x for n, by in (fills or {}).items() if n != net for x in (by or {}).get(L) or []]
+    cut += [x for m, x in parts.items() if m != net and x is not None]
+    cut += [k.outline for k in board.keepouts if (k.copperpour or k.tracks) and k.outline is not None
+            and (not k.layers or L in k.layers or any("*" in y for y in k.layers))]
+    cut += footprint_copper(board, L)
+    if cut:
+        me_err = float(getattr(board.rules, "max_error", 0.0) or 0.0) if board.rules else 0.0
+        g = g.difference(unary_union(cut).buffer(clearance + me_err))     # (+ KiCad's arc error: buffers are polygons)
+    me = margin_edges(board)
+    if me is not None:
+        g = g.difference(me)
+    return None if g.is_empty else g
+
+
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
-                allow_human_copper=True, ports=()):
+                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -1815,6 +1984,23 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     added += list(notes.get("ko_tracks") or [])          # routes across pour-only rule areas
     prio = max([int(z.priority or 0) for z in b.zones if L in (z.layers or [])] or [0]) + 1
+    # heat spreading on the stage layer: the controller's thermal pad net's pour reaches beyond the region
+    tpads = thermal_pads(b, cell, info)
+    spread_g, spread_ref = None, None
+    ctrl = cell.get("controller")
+    tp_ctrl = next(((fp, p, g) for fp, p, g in tpads if fp.uuid == ctrl), None)
+    if spread_mm > 0 and tp_ctrl is not None and tp_ctrl[1].net in parts:
+        sg = spread_area(b, info, R, fills, parts, tp_ctrl[1].net, tp_ctrl[2], spread_mm, clr)
+        if sg is not None:
+            from shapely.ops import unary_union as _uu
+            joined = _uu([parts[tp_ctrl[1].net], sg]).buffer(0)
+            # keep only the spread copper that joins the net's pour (KiCad would drop the rest as islands)
+            own = parts[tp_ctrl[1].net]
+            pieces = [q for q in getattr(joined, "geoms", [joined]) if q.intersects(own)]
+            if pieces:
+                parts[tp_ctrl[1].net] = _uu(pieces).buffer(0)
+                spread_g = _uu(pieces).difference(own)
+                spread_ref = f"{tp_ctrl[0].ref}.{tp_ctrl[1].number}"
     # thermal halos: a pour that reaches into the halo of its own net's pad, where a staying zone of that net has a
     # thermal relief, takes all of the halo (prevention of KiCad's starved_thermal; thermal_halos)
     halos = thermal_halos(b, info, removed_zones=rm_z)
@@ -1868,6 +2054,19 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
     vias += [(n, x, y, sz, dr, new_uuid(), False) for n, x, y, sz, dr in sat_vias]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
+    # thermal vias (their own element, apart from the loop's ground vias): in the heat sources' thermal pads
+    tv = []
+    if n_thermal_vias > 0 and tpads:
+        taken = [(n, x, y) for n, x, y in forced + hinted + list(fixed_vias or ())] + \
+                [(info["gnd"], x, y) for x, y in gv] + [(n, x, y) for n, x, y, _s, _d in sat_vias]
+
+        def tchk(net):
+            return ViaCheck(b, net, size, drill, clr, removed=removed,
+                            extra=extra_for(net) + [Point(x, y).buffer(size / 2) for m, x, y in taken if m != net],
+                            banned=bans)
+        tv = thermal_vias(b, info, fills, tpads, int(n_thermal_vias), size, drill, clr, parts, taken=taken,
+                          check=tchk, mode=_VIP.get(), grid=grid)
+        vias += [(n, x, y, size, drill, new_uuid(), False) for n, x, y, _ref in tv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
     ours = {t[5] for t in tracks} | {v[5] for v in vias}
     tmp = Path(str(dst) + ".cut.kicad_pcb")
@@ -1880,7 +2079,14 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     return dict(cell=cell.get("id"), layer=L, region_mm2=round(R.area, 2), removed=dict(tracks=len(rm_t),
                 vias=len(rm_v), zones=len(rm_z), satellite_tracks=len(sat["removed"])),
                 added=dict(zones=len(zones), vias=len(vias), tracks=len(tracks)),
-                params=dict(margin=margin, sw_width=round(sw_width, 3), n_vias=n_vias, weights=weights or {},
+                thermal_vias=len(tv), thermal_via_at=[(ref, round(x, 3), round(y, 3)) for _n, x, y, ref in tv],
+                thermal_pads=[f"{fp.ref}.{p.number}" for fp, p, _g in tpads],
+                thermal_vias_existing={f"{fp.ref}.{p.number}": sum(1 for v in b.vias if v.uuid not in set(removed)
+                                                                  and v.net == p.net and g.contains(Point(v.x, v.y)))
+                                       for fp, p, g in tpads},
+                spread_mm2=round(spread_g.area, 2) if spread_g is not None else 0.0, spread_pad=spread_ref,
+                params=dict(margin=margin, sw_width=round(sw_width, 3), n_vias=n_vias, n_thermal_vias=n_thermal_vias,
+                            spread_mm=spread_mm, weights=weights or {},
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
@@ -2125,7 +2331,8 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
 
 def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
                      fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
-                     satellites=True, route_first=(), slack=0.0, allow_human_copper=True):
+                     satellites=True, route_first=(), slack=0.0, allow_human_copper=True, n_thermal_vias=0,
+                     spread_mm=0.0):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
     keepouts: {net or "*": {layer: [Polygon]}}: regions where that net's stage copper (any stage net for "*") must
@@ -2143,6 +2350,11 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     - a new DRC error: a via KiCad rejects is banned from that spot; a pad it names gets room from the other stage
       nets' copper (starved_thermal: the thermal spokes of an existing zone); any other item a small keepout.
 
+    Heat: n_thermal_vias (default 0) thermal vias in the heat sources' thermal pads (thermal_vias; apart from the
+    loop's n_vias ground vias); spread_mm (default 0) lets the controller's thermal pad net's pour reach that far
+    beyond the region on the stage layer (spread_area). The record lists thermal_vias, thermal_via_at, thermal_pads,
+    spread_mm2 and spread_pad. n_vias = n_thermal_vias = 0 adds no via the stage layer does not need.
+
     The record's `legal` is the last check (ok, unconnected_nets, new_errors, stage_nets_open) and `repairs` lists
     the moves made, in order."""
     from haslam.board.kicad_file import load
@@ -2153,7 +2365,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     P = dict(allow_human_copper=allow_human_copper, margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
-             fixed_vias=[], ports=[])
+             fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm)
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
         return _public(rec)
@@ -2233,6 +2445,21 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
         done.add(n)
         zone_only = all((it.get("description") or "").startswith("Zone") for v in res["unconnected"] if v["net"] == n
                         for it in v["items"])
+        if n in stage and zone_only and P["slack"] < 2 * P["grid"] - 1e-9 and not any(
+                m["action"] == "widen_neck" for m in moves):
+            # a pour piece cut off on KiCad's fill only (a neck the raster kept): the stage layer closes it first
+            P["slack"] = round(P["slack"] + P["grid"], 6)
+            moves.append(dict(action="widen_neck", net=n, slack=P["slack"]))
+            continue
+        if n in stage:
+            # an open item off the region (a network of the net the moved parts left behind, or its plane on another
+            # layer): a port track on the stage layer joins it, before any via does
+            off = [tuple(it["pos"]) for v in res["unconnected"] if v["net"] == n for it in v["items"]
+                   if it["pos"][0] is not None and not rec["_R"].contains(Point(*it["pos"]))]
+            if off and not any(q[0] == n for q in P["ports"]):
+                P["ports"] += [(n, x, y) for x, y in off]
+                moves.append(dict(action="port", net=n, at=off))
+                continue
         if n in stage and zone_only and n in planes and board is not None:
             # an existing zone of the net cut into islands by the stage pours: a via to the net's plane in each piece
             # near the stage that holds none yet (a later round's new islands get theirs too)
@@ -2267,13 +2494,6 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                 moves.append(dict(action="via_in_island", net=n, vias=got))
                 continue
         if n in stage:
-            # an open item off the region: the moved parts left a network of the net behind; a port track joins it
-            off = [tuple(it["pos"]) for v in res["unconnected"] if v["net"] == n for it in v["items"]
-                   if it["pos"][0] is not None and not rec["_R"].contains(Point(*it["pos"]))]
-            if off and not any(q[0] == n for q in P["ports"]):
-                P["ports"] += [(n, x, y) for x, y in off]
-                moves.append(dict(action="port", net=n, at=off))
-                continue
             if n in rec["unreached"] and n not in P["route_first"]:
                 P["route_first"].append(n)
                 moves.append(dict(action="route_earlier", net=n))
