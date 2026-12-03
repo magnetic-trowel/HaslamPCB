@@ -17,7 +17,9 @@ After the command: the board's real .kicad_pro / .kicad_dru are put beside the o
 measures run on the refilled board. Writes RESULTS/<arm>/<board>/s<seed>/{board.kicad_pcb, drc.json, width.json,
 metrics.json, log.txt}.
 
-tombstone_check.py runs on the refilled board too (tombstone.json; metrics: checked, warnings, refs), and land_entry
+tombstone_check.py runs on the refilled board too (tombstone.json; metrics: checked, warnings, refs; again with
+--model physics: tombstone_physics), pad_balance's judge (balance: ratio and physics warnings with tracks followed
+outward, worst dT / allowed), and land_entry
 measures the copper width at the lands of small two-terminal parts (what a neck narrows: entry_mm, poured lands).
 
 metrics.json, per power net (a net whose class is >= 1.2 x the Default width, with >= 2 pads):
@@ -171,6 +173,19 @@ def land_entry(pcb, ring=0.25, max_land=1.05):
     return dict(lands=lands, entry_mm=round(entry, 2), poured=poured)
 
 
+def balance_measure(pcb):
+    """haslam.route.pad_balance's judge on the finished board (its tracks followed outward as fin chains): parts,
+    ratio and physics warnings, the physics-failing refs, and the worst |dT| / allowed ratio."""
+    from haslam.route import pad_balance as PB
+    _necks, rows = PB.plan(pcb)
+    s = PB.summary(rows)
+    s.pop("necks", None)
+    s.pop("hazards", None)
+    s["physics_refs"] = sorted(r["ref"] for r in rows if r["physics"])
+    s["worst_ratio"] = round(max((abs(r["dt"]) / r["allow"] for r in rows), default=0.0), 3)
+    return s
+
+
 def drc_summary(drc):
     err, warn = Counter(), Counter()
     for v in drc.get("violations", []):
@@ -248,6 +263,19 @@ def score(out, src, board, m, log):
                               refs=sorted(w["ref"] for w in tj.get("warnings") or []))
     except (OSError, ValueError, KeyError) as e:
         m["tombstone"] = dict(error=repr(e))
+    r = subprocess.run([*os.environ.get("HASLAM_KICAD_WRAP", "").split(), KICAD_PY, str(TOMBSTONE_CHECK), str(pcb),
+                        "--model", "physics", "--json", str(out / "tombstone_physics.json")], capture_output=True,
+                       text=True, env=env())
+    try:
+        tj = json.loads((out / "tombstone_physics.json").read_text())
+        m["tombstone_physics"] = dict(warnings=len(tj.get("warnings") or []),
+                                      refs=sorted(w["ref"] for w in tj.get("warnings") or []))
+    except (OSError, ValueError, KeyError) as e:
+        m["tombstone_physics"] = dict(error=repr(e))
+    try:
+        m["balance"] = balance_measure(pcb)
+    except Exception as e:      # noqa: BLE001 - a measure, never a failed run
+        m["balance"] = dict(error=repr(e))
     m["nets"], m["pooled"] = width_measures(pcb)
     try:
         m["land_entry"] = land_entry(pcb)

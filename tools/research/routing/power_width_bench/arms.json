@@ -163,5 +163,9 @@
  "rwrz+neck_selective": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck selective",
   "note": "rails_whole+rwr+z with power_copper --neck selective: a part's lands keep their necks only when its predicted copper without them fails the tombstone judge (haslam.route.tombstone, shared with tombstone_check)"
+ },
+ "rwrz+neck_selective+balance": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones,balance --rip --neck selective",
+  "note": "rwrz+neck_selective, then haslam.route.pad_balance: the heavy land's track of a part the reflow-balance physics judge (haslam.route.tombstone.balance) fails is necked just enough to balance it, within the physics width verdict at its current; else a land_unbalanced hazard"
  }
 }

@@ -16,7 +16,10 @@ and that has exactly two numbered SMD pads, each pad's attachment on its own cop
 Warns when exactly one pad is `solid` (solid pour against thermal or tracks), or when one pad's tracks are at least as
 wide as the pad and more than 3x the other pad's copper (tracks, a thermal counted as its spokes' widths). A thermal
 relief against a thin track is not flagged: thermal relief is the usual remedy.
-The rule is haslam/src/haslam/route/tombstone.py's judge(), shared with power_copper's selective necks.
+The rule is haslam/src/haslam/route/tombstone.py's judge(), shared with power_copper's selective necks (`--model
+ratio`, the default). `--model physics`: tombstone.judge_physics, the lands' reflow temperature difference at liquidus
+against what the part's size tolerates (docs/research/routing/tombstone-land-balance.md; each track a semi-infinite
+fin of its width here: haslam.route.pad_balance follows tracks outward for the finer measure). `--ramp` K/s.
 Prints one line per warning and a summary; --json writes {"checked": N, "warnings": [...]}. Exit 0.
 """
 from __future__ import annotations
@@ -86,10 +89,11 @@ def _load_judge():
     return m
 
 
-judge = _load_judge().judge
+TS = _load_judge()
+judge = TS.judge
 
 
-def check(board, sizes):
+def check(board, sizes, model="ratio", ramp=None):
     rows, n = [], 0
     for fp in board.GetFootprints():
         m = SIZE.search(fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str")
@@ -102,7 +106,13 @@ def check(board, sizes):
         n += 1
         a, b = (attachment(board, fp, p) for p in pads)
         w = min(pcbnew.ToMM(min(p.GetSize().x, p.GetSize().y)) for p in pads)
-        why = judge(a, b, round(w, 4))
+        if model == "physics":
+            dims = [sorted((pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y))) for p in pads]
+            part = dict(size=m.group(1), kind=TS.body_kind(fp.GetReference()), pad_w=round(w, 4),
+                        pad_l=round(min(d[1] for d in dims), 4))
+            why = TS.judge_physics(a, b, part, TS.Env(ramp=ramp or TS.RAMP_K_S))
+        else:
+            why = judge(a, b, round(w, 4))
         if why:
             rows.append(dict(ref=fp.GetReference(), footprint=fp.GetFPIDAsString(), size=m.group(1), why=why,
                              pads={pads[0].GetNumber(): dict(net=pads[0].GetNetname(), **a),
@@ -115,11 +125,13 @@ def main(argv=None):
     ap.add_argument("board")
     ap.add_argument("--json")
     ap.add_argument("--sizes", default="0201,0402,0603,0805")
+    ap.add_argument("--model", default="ratio", choices=("ratio", "physics"))
+    ap.add_argument("--ramp", type=float, default=None, help="K/s through liquidus (physics model)")
     a = ap.parse_args(argv)
     board = pcbnew.LoadBoard(str(Path(a.board).resolve()))
     if not any(z.IsFilled() for z in board.Zones()):
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())    # router outputs store no fills (not saved)
-    n, rows = check(board, set(a.sizes.split(",")))
+    n, rows = check(board, set(a.sizes.split(",")), a.model, a.ramp)
     for r in rows:
         print(f"WARN tombstone {r['ref']} ({r['size']}): {r['why']}")
     print(f"tombstone check: {len(rows)} of {n} small two-terminal parts with asymmetric pad copper")

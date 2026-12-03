@@ -46,3 +46,270 @@ def judge(a, b, pad_w_mm):
             return (f"{h['track_w_mm']:g} mm of track into one pad, {copper_w(o):g} mm of copper into the other "
                     f"(pad {pad_w_mm:g} mm)")
     return None
+
+
+# ===================================================================================================== physics judge
+# Reflow heat balance of the two lands (docs/research/routing/tombstone-land-balance.md). In the ramp to peak every
+# node of the board lags the oven gas by tau x ramp (quasi-steady ramp: all nodes heat at the ramp rate). A land node
+# (land copper, paste, half the part) takes heat from the gas (G_h), from the board column under it (G_v), from the
+# other land through the part's body (G_body) and through its copper (tracks as 1-D fins over the board, a pour as a
+# 2-D sheet fin, a relief's spokes in series with it). Copper on FR-4 sits at the board's lag tau_b; the land alone
+# would run ahead of the board (a chip part has less heat capacity per heated area than a 1.6 mm board), so the land
+# with more copper is held back towards tau_b and reaches liquidus later. Tombstone risk: the lands' temperature
+# difference at liquidus, ramp x |tau_A - tau_B|, over what the part tolerates: the alloy's pasty range scaled by the
+# part's torque ratio (surface-tension torque / weight torque = 2 gamma / (rho g L^2), so allowed dT ~ L^2).
+# Plain math only (tombstone_check runs it under KiCad's Python).
+
+import math  # noqa: E402 - the physics half of the module
+
+K_CU = 390.0             # W/(m K), haslam.materials.K_CU
+CV_CU = 3.45e6           # J/(m^3 K) copper
+K_FR4 = 0.30             # W/(m K) through-plane FR-4
+CV_FR4 = 1850 * 1100.0   # J/(m^3 K) FR-4 (1850 kg/m^3, 1.1 kJ/(kg K))
+CV_PASTE = 2.0e6         # J/(m^3 K) solder paste (about half metal by volume, flux vehicle the rest)
+H_REFLOW = 80.0          # W/(m^2 K) forced-convection reflow (50-150; tm_solder_reflow.py uses 80)
+RAMP_K_S = 2.0           # K/s ramp through liquidus: EFD advises ~1 for tombstone-prone boards, J-STD-020 allows 3
+PASTY_K = 2.0            # K SAC305 solidus-liquidus 217-219 C (EFD SSL014): the window both ends' wetting overlaps in
+GAMMA = 0.5              # N/m molten SAC with flux (hv-and-manufacturing-physics, tombstoning torque)
+L_REF_MM = 2.0           # the 0805 MLCC (torque ratio 4.4): allowed dT = PASTY_K at this length and MLCC density
+RHO_REF = 5800.0         # kg/m^3 MLCC
+STENCIL_MM = {"0201": 0.10, "0402": 0.10}     # paste height; 0.12 mm otherwise
+# EIA chip outlines (L, W, H mm) for MLCC-like bodies ("C": also inductors, LEDs, diodes, fuses) and thick-film
+# resistors ("R": thinner alumina)
+CHIP = {"C": {"0201": (0.6, 0.3, 0.3), "0402": (1.0, 0.5, 0.5), "0603": (1.6, 0.8, 0.8), "0805": (2.0, 1.25, 0.85),
+              "1206": (3.2, 1.6, 1.0)},
+        "R": {"0201": (0.6, 0.3, 0.23), "0402": (1.0, 0.5, 0.35), "0603": (1.6, 0.8, 0.45), "0805": (2.0, 1.25, 0.5),
+              "1206": (3.2, 1.6, 0.55)}}
+# body: (volumetric heat J/(m^3 K), conductivity along the part W/(m K), density kg/m^3)
+BODY = {"C": (3.0e6, 8.0, 5800.0),      # BaTiO3 (k 2.5-4) with Ni electrodes running along the part
+        "R": (3.0e6, 25.0, 4000.0)}     # 96 % alumina substrate
+RELIEF_GAP_MM = 0.5      # a thermal relief's spoke length (KiCad's default gap)
+
+
+def body_kind(ref):
+    """'R' for a resistor reference (R, RN), 'C' (MLCC-like body) otherwise."""
+    r = (ref or "").upper()
+    return "R" if r[:1] == "R" else "C"
+
+
+def size_of(land_w, land_l=None):
+    """The EIA size a two-terminal land's short side suggests (power_copper.PKG_CLASSES' bounds, 0603 for 0603-0805
+    unless the land is long)."""
+    if land_w <= 0.35:
+        return "0201"
+    if land_w <= 0.65:
+        return "0402"
+    if land_w <= 1.05:
+        return "0805" if land_w > 0.95 else "0603"
+    return "1206"
+
+
+class Env:
+    """The board and process the balance is judged in: copper thickness (mm), board thickness (mm), ramp (K/s)."""
+
+    def __init__(self, cu_mm=0.035, board_mm=1.6, ramp=RAMP_K_S, h=H_REFLOW, pasty=PASTY_K):
+        self.cu, self.board, self.ramp, self.h, self.pasty = cu_mm * 1e-3, board_mm * 1e-3, ramp, h, pasty
+        self.g = K_FR4 / (self.board / 2) + h                 # W/(m^2 K): surface copper to board column and gas
+        self.kt = K_CU * self.cu                              # W/K per square of copper
+        self.lam = math.sqrt(self.kt / self.g)                # m: decay length of a track fin (width-free)
+        self.gf = math.sqrt(self.kt * self.g)                 # W/(m K): a semi-infinite track's conductance per width
+        self.tau_b = (CV_FR4 * self.board + CV_CU * self.cu * 2) / (2 * h)   # s: the board's own lag per K/s
+
+    def track_g(self, path):
+        """W/K into a track from the land: path [(w mm, len mm), ...] outward from the land's edge; the last piece
+        runs on as a semi-infinite fin (its length ignored), each earlier one is an exact fin segment."""
+        if not path:
+            return 0.0
+        g = path[-1][0] * 1e-3 * self.gf
+        for w, ln in reversed(path[:-1]):
+            gc, t = w * 1e-3 * self.gf, math.tanh(ln * 1e-3 / self.lam)
+            g = gc * (g + gc * t) / (gc + g * t) if gc > 0 else 0.0
+        return g
+
+    def sheet_g(self, r0_mm):
+        """W/K into a solid pour from a land of equivalent radius r0 (2-D fin, small-radius form of
+        2 pi k t (r0/lam) K1/K0: 2 pi k t / ln(1.123 lam / r0))."""
+        return 2 * math.pi * self.kt / math.log(max(1.123 * self.lam / (r0_mm * 1e-3), 1.5))
+
+    def spokes_g(self, spokes_w_mm, r0_mm):
+        """W/K through a relief: its spokes (total width, RELIEF_GAP_MM long) in series with the pour's sheet."""
+        gs = self.kt * spokes_w_mm / RELIEF_GAP_MM
+        sh = self.sheet_g(r0_mm + RELIEF_GAP_MM)
+        return gs * sh / (gs + sh) if gs > 0 else 0.0
+
+
+def land_node(size, kind, pad_w, pad_l, env):
+    """(C J/K, G_h W/K, G_v W/K, G_body W/K) of one land of a chip part (size '0603', kind 'C'|'R')."""
+    L, W, H = (v * 1e-3 for v in CHIP[kind].get(size, CHIP[kind]["0603"]))
+    cv, kb, _rho = BODY[kind]
+    a = pad_w * pad_l * 1e-6
+    st = STENCIL_MM.get(size, 0.12) * 1e-3
+    c = 0.5 * cv * L * W * H + CV_CU * a * env.cu + CV_PASTE * a * st
+    s_part = 2 * (L * W + L * H + W * H)
+    gh = env.h * (s_part / 2 + 0.5 * a)
+    gv = K_FR4 * a / (env.board / 2)
+    return c, gh, gv, kb * W * H / L
+
+
+def copper_g(x, pad_w, pad_l, env):
+    """W/K a land's copper ties it to the board with: its tracks (x['paths'] when given, else one semi-infinite fin
+    of the total track width), plus a solid pour's sheet or a relief's spokes."""
+    paths = x.get("paths")
+    g = sum(env.track_g(p) for p in paths) if paths else env.track_g([(x.get("track_w_mm", 0.0), 0.0)])
+    r0 = math.sqrt(pad_w * pad_l / math.pi)
+    if x.get("zone") == "solid":
+        g += env.sheet_g(r0)
+    elif x.get("zone") == "thermal":
+        g += env.spokes_g(x.get("spokes_w_mm", 0.0), r0)
+    return g
+
+
+def lags(ga, gb, size, kind, pad_w, pad_l, env):
+    """(tau_A, tau_B) s: each land's lag behind the gas per K/s of ramp, with copper conductances ga, gb (W/K)."""
+    c, gh, gv, gb_ = land_node(size, kind, pad_w, pad_l, env)
+    a11, a22 = gh + gv + ga + gb_, gh + gv + gb + gb_
+    b1, b2 = c + (gv + ga) * env.tau_b, c + (gv + gb) * env.tau_b
+    det = a11 * a22 - gb_ * gb_
+    return (b1 * a22 + gb_ * b2) / det, (a11 * b2 + gb_ * b1) / det
+
+
+def torque_ratio(size, kind):
+    """Surface-tension torque of one molten fillet over the part's weight torque: gamma W H / (rho L W H g L / 2)."""
+    L = CHIP[kind].get(size, CHIP[kind]["0603"])[0] * 1e-3
+    return 2 * GAMMA / (BODY[kind][2] * 9.81 * L * L)
+
+
+def allowed_dt(size, kind, env):
+    """K: the largest land temperature difference at liquidus the part is judged to tolerate: the pasty range at the
+    0805 MLCC, scaled by the torque ratio relative to it (shorter or lighter parts tolerate less)."""
+    return env.pasty * torque_ratio("0805", "C") / torque_ratio(size, kind)
+
+
+def balance(a, b, part, env=None):
+    """The reflow balance of a part's two lands: dict(tau_a, tau_b s per K/s, dt K at env.ramp (A minus B: positive
+    when A is the later, heavier land), allow K, ok, g_a, g_b W/K). part: dict(size, kind, pad_w, pad_l) (mm)."""
+    env = env or Env()
+    pw, pl = part["pad_w"], part.get("pad_l") or part["pad_w"]
+    ga, gb = copper_g(a, pw, pl, env), copper_g(b, pw, pl, env)
+    ta, tb = lags(ga, gb, part["size"], part["kind"], pw, pl, env)
+    dt = env.ramp * (ta - tb)
+    allow = allowed_dt(part["size"], part["kind"], env)
+    return dict(tau_a=ta, tau_b=tb, dt=dt, allow=allow, ok=abs(dt) <= allow, g_a=ga, g_b=gb)
+
+
+def judge_physics(a, b, part, env=None):
+    """Why the part's lands are out of reflow balance (the physics judge), or None."""
+    env = env or Env()
+    r = balance(a, b, part, env)
+    if r["ok"]:
+        return None
+    gh, gl = (r["g_a"], r["g_b"]) if r["dt"] > 0 else (r["g_b"], r["g_a"])
+    return (f"lands {abs(r['dt']):.2f} K apart at liquidus (ramp {env.ramp:g} K/s), over the {r['allow']:.2f} K a "
+            f"{part['size']} tolerates: the late land's copper ties it to the board with {gh * 1e3:.2f} mW/K, the "
+            f"other's {gl * 1e3:.2f} mW/K")
+
+
+def judge_by(model, a, b, pad_w_mm, part=None, env=None):
+    """The tombstone judge by name: 'ratio' (judge(): the 3x copper-width heuristic) or 'physics' (judge_physics;
+    needs `part`)."""
+    if model == "physics":
+        return judge_physics(a, b, part, env)
+    if model != "ratio":
+        raise ValueError(f"tombstone model {model!r}: ratio or physics")
+    return judge(a, b, pad_w_mm)
+
+
+# ----------------------------------------------------------------------------------------------- the balance neck
+RISE_K = 10.0            # K: the physics width verdict's default rise limit (board.trace_rise_c)
+RHO_CU = 1.72e-8         # ohm m
+J_MAX = 280.0            # A/mm^2: width_check's fusing density (Onderdonk, 1 s from 50 C)
+MIL = 0.0254
+
+
+def ipc_amps(w_mm, t_mm, rise=RISE_K):
+    """IPC-2221 external ampacity (A) of an infinitely long track at `rise` K."""
+    return 0.048 * rise ** 0.44 * ((w_mm / MIL) * (t_mm / MIL)) ** 0.725
+
+
+def neck_rise(w_mm, len_mm, amps, t_mm=0.035, rise=RISE_K):
+    """K: the hottest rise of a neck (w x len) carrying `amps` between two ends held at the surrounding copper's
+    temperature (the land and the wider track): a 1-D fin with Joule heat and the film the physics width verdict fits
+    to IPC-2221 (an infinitely long piece at its ampacity rises exactly `rise`): T_inf (1 - 1/cosh(m/2))."""
+    if amps <= 0:
+        return 0.0
+    a = w_mm * t_mm * 1e-6
+    i0 = ipc_amps(w_mm, t_mm, rise)
+    film = i0 * i0 * RHO_CU / a / rise                  # W/(m K)
+    lam = math.sqrt(K_CU * a / film)
+    t_inf = amps * amps * RHO_CU / a / film
+    return t_inf * (1 - 1 / math.cosh(min(len_mm * 1e-3 / lam / 2, 300)))
+
+
+def neck_ok(w_mm, len_mm, amps, t_mm=0.035, rise=RISE_K):
+    """Whether a neck passes the physics width verdict at `amps`: rise and current density."""
+    return neck_rise(w_mm, len_mm, amps, t_mm, rise) <= rise and amps / (w_mm * t_mm) <= J_MAX
+
+
+def cut_path(path, w, ln):
+    """path [(w, len), ...] with its first `ln` mm narrowed to width w (the piece where the neck ends split)."""
+    out, left = [], ln
+    for i, (pw, pl) in enumerate(path):
+        last = i == len(path) - 1
+        if left <= 1e-9:
+            out.append((pw, pl))
+        elif last or pl > left:
+            out.append((min(w, pw), left))
+            out.append((pw, max(pl - left, 0.0)))
+            left = 0.0
+        else:
+            out.append((min(w, pw), pl))
+            left -= pl
+    return out
+
+
+# Narrowest balance neck per size (mm): power_copper.NECK_TABLE's reflow necks (0.25 at 0603-1206 rather than 0.3, a
+# floor not a target); never below the board's minimum track width (plan_neck w_min)
+NECK_FLOOR = {"0201": 0.15, "0402": 0.2, "0603": 0.25, "0805": 0.25, "1206": 0.3}
+
+
+def plan_neck(heavy, light, part, path, amps=0.0, w_min=0.127, len_max=3.0, env=None, step=0.25, margin=0.9,
+              rise=RISE_K):
+    """The neck that balances a part: the heavy land's track `path` [(w, len), ...] (outward from the land's edge;
+    the heavy land's other tracks, heavy['paths'][1:], stay) gets its first L mm at width w. heavy is balance()'s
+    argument a.
+
+    The shortest neck wins (L in `step` mm up to len_max and the path's length: the change stays near the land), and
+    at that length the widest (0.05 mm steps from the track's width down to max(w_min, NECK_FLOOR)) that brings |dT|
+    to margin x allowed while it passes the physics width verdict at `amps` (neck_ok). Returns dict(w, len, dt,
+    allow, rise), dict(ok=True) when the part is balanced already, or dict(hazard=why) when no neck balances it."""
+    env = env or Env()
+    lim = min(len_max, sum(ln for _w, ln in path))
+    w0 = path[0][0]
+    allow = allowed_dt(part["size"], part["kind"], env)
+    if balance(heavy, light, part, env)["ok"]:
+        return dict(ok=True)
+    floor = max(w_min, NECK_FLOOR.get(part["size"], 0.25))
+    rest = list(heavy.get("paths") or [])[1:]
+    best, hot = None, False
+    ln = step
+    while ln <= lim + 1e-9:
+        w = round(w0 - 0.05, 4)
+        while w >= floor - 1e-9:
+            x = dict(heavy, paths=[cut_path(path, w, ln)] + rest)
+            r = balance(x, light, part, env)
+            best = abs(r["dt"]) if best is None else min(best, abs(r["dt"]))
+            if abs(r["dt"]) <= margin * allow:
+                if neck_ok(w, ln, amps, env.cu * 1e3, rise):
+                    return dict(w=round(w, 3), len=round(ln, 3), dt=r["dt"], allow=allow,
+                                rise=round(neck_rise(w, ln, amps, env.cu * 1e3, rise), 2))
+                hot = True
+                break           # narrower at this length is only hotter
+            w = round(w - 0.05, 4)
+        ln = round(ln + step, 4)
+    w_min = floor
+    why = f"no neck of at most {lim:.2f} mm, {w_min:g}-{w0:g} mm wide balances it"
+    if best is not None:
+        why += f" (best {best:.2f} K of {allow:.2f} K allowed)"
+    if hot:
+        why += f"; the balancing necks fail the physics width verdict at {amps:g} A"
+    return dict(hazard=why)

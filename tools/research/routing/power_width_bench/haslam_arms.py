@@ -526,8 +526,38 @@ def zones_post(inp, board, wd, neck="all"):
     return (z if keep else board), dict(drc0=d0, drc1=d1, kept=keep, routed_sha1=sha, power_copper=pc)
 
 
+def balance_post(inp, board, wd):
+    """haslam.route.pad_balance (necks that balance the reflow heating of small two-terminal parts' lands, its own
+    DRC gate; currents by its fallback rule, no injections: what the router knows) on `board`, then this harness's
+    DRC gate as for zones. Returns (board kept, report)."""
+    z = wd / "balance.kicad_pcb"
+    zr = wd / "balance.report.json"
+    copy_project(inp, board)
+    r = subprocess.run([sys.executable, "-m", "haslam.route.pad_balance", str(board), str(z), "--report", str(zr)],
+                       capture_output=True, text=True)
+    log(f"pad_balance rc {r.returncode}: {r.stdout[-400:]}{r.stderr[-1500:]}")
+    if r.returncode or not z.exists():
+        return board, dict(error=r.stderr[-500:])
+    copy_project(inp, z)
+    pr = json.loads(zr.read_text())
+    keep_keys = ("before", "after", "planned", "kept", "neck_mm", "drc_in", "drc_out")
+    rep = {k: pr.get(k) for k in keep_keys}
+    rep["necks"] = [{k: x.get(k) for k in ("ref", "size", "dt", "dt_after", "neck_w", "neck_len", "amps")}
+                    for x in pr["rows"] if x.get("action") == "neck"]
+    rep["hazards"] = [x["message"] for x in pr.get("hazards") or []]
+    if not pr.get("kept"):
+        return board, rep
+    d0 = kicad_drc(board, wd / "balance.drc0.json")
+    d1 = kicad_drc(z, wd / "balance.drc1.json")
+    keep = not drc_worse(d1, d0)
+    rep.update(gate0=d0, gate1=d1, gate_kept=keep)
+    log(f"balance: DRC {d0} -> {d1}: {'kept' if keep else 'dropped'}")
+    return (z if keep else board), rep
+
+
 def post(a, inp, routed, out, wd):
-    """The post-passes `a.post` names (rewiden, zones) on routed board `routed`, in that order; out = the result."""
+    """The post-passes `a.post` names (rewiden, zones, balance) on routed board `routed`, in that order; out = the
+    result."""
     steps = [x for x in (getattr(a, "post", "") or "").split(",") if x]
     wd.mkdir(exist_ok=True)
     copy_project(inp, routed)
@@ -536,6 +566,8 @@ def post(a, inp, routed, out, wd):
         best, rep["rewiden"] = rewiden_rounds(inp, best, wd, a.rounds, a.widths, a.rip, a.seed)
     if "zones" in steps:
         best, rep["zones"] = zones_post(inp, best, wd, getattr(a, "neck", "all") or "all")
+    if "balance" in steps:
+        best, rep["balance"] = balance_post(inp, best, wd)
     if best.resolve() != Path(out).resolve():
         shutil.copy2(best, out)
     copy_project(inp, out)
@@ -725,7 +757,7 @@ def main(argv=None):
         p.add_argument("--time", type=float, default=120.0)
         p.add_argument("--neckdown", action="store_true")
         p.add_argument("--report")
-        p.add_argument("--post", default="", help="post-passes on the routed board: rewiden,zones")
+        p.add_argument("--post", default="", help="post-passes on the routed board: rewiden,zones,balance")
         p.add_argument("--neck", choices=("all", "none", "selective"), default="all",
                        help="zones post-pass: power_copper --neck (necks at small two-terminal lands)")
         p.add_argument("--rounds", type=int, default=3, help="rewiden rounds at most")
