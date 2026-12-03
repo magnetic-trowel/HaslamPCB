@@ -188,6 +188,8 @@ def trial_stage(args):
         rec["rules"] = rules
         rec["synth"] = synthesize(pb, dst, cell, margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"],
                                   n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
+                                  n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
+                                  spread_mm=float(knobs.get("spread_mm", 0.0)),
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
                                   via_in_pad=knobs.get("_via_in_pad"),
                                   allow_human_copper=False)  # a new design has no human copper to fall back on
@@ -284,8 +286,8 @@ LOG_KNOBS = ("sw_scale", "n_vias")      # spans of a decade or more under --phys
 def _suggest(t, n, lo, hi, physical):
     """One knob from an Optuna trial. Under --physical-ranges the wide copper knobs are sampled on a log scale (equal
     weight to each factor of two); n_vias, which may be 0, through log(1 + n)."""
-    if physical and n == "n_vias":
-        return int(round(math.expm1(t.suggest_float("n_vias_log1p", 0.0, math.log1p(hi)))))
+    if n == "n_thermal_vias" or (physical and n == "n_vias"):   # counts from 0 over decades: log(1 + n)
+        return int(round(math.expm1(t.suggest_float(f"{n}_log1p", 0.0, math.log1p(hi)))))
     if physical and n in LOG_KNOBS:
         return t.suggest_float(n, float(lo), float(hi), log=True)
     if isinstance(lo, int) and isinstance(hi, int):
@@ -298,6 +300,8 @@ def _enq(k, physical):
     k = dict(k)
     if physical and "n_vias" in k:
         k["n_vias_log1p"] = math.log1p(k.pop("n_vias"))
+    if "n_thermal_vias" in k:
+        k["n_thermal_vias_log1p"] = math.log1p(k.pop("n_thermal_vias"))
     return k
 
 
@@ -305,6 +309,34 @@ def _clamp(space, name, v):
     lo, hi = space[name]
     v = min(max(v, lo), hi)
     return int(round(v)) if isinstance(lo, int) and isinstance(hi, int) else float(v)
+
+
+def heat_ranges(b, cell):
+    """Ranges of the heat knobs from this board's physics (haslam.stage.copper synthesize n_thermal_vias, spread_mm):
+    `n_thermal_vias` from 0 to how many vias of the board's own rule (size + clearance pitch) fit inside the stage's
+    thermal pads (exposed pads/tabs of the controller and switches); `spread_mm` from 0 to the thermal spreading
+    length of the stage layer's copper, sqrt(k_cu t / (2 h)) (both faces cooling at h, haslam.materials): beyond a
+    few of it a copper sheet adds little more cooling. A knob whose stage has no thermal pad is left out (0)."""
+    from haslam import materials as MAT
+    from haslam.stage.copper import _via_spec, stage_info, thermal_pads
+    info = stage_info(b, cell)
+    tp = thermal_pads(b, cell, info)
+    out = {}
+    if not tp:
+        return out
+    size, _drill, clr = _via_spec(b, info["gnd"])
+    pitch = size + clr
+    fit = sum(int(max(0.0, g.buffer(-size / 2).area) / pitch ** 2) for _fp, _p, g in tp)
+    if fit >= 1:
+        out["n_thermal_vias"] = (0, fit)
+    st = b.stackup
+    t_mm = MAT.CU_1OZ_MM
+    if st is not None and st.copper and st.cu_thickness and info["layer"] in st.copper:
+        t_mm = st.cu_thickness[list(st.copper).index(info["layer"])] or t_mm
+    lam_mm = math.sqrt(MAT.K_CU * t_mm * 1e-3 / (2 * MAT.H_AIR)) * 1e3
+    if any(fp.uuid == cell.get("controller") for fp, _p, _g in tp):
+        out["spread_mm"] = (0.0, float(lam_mm))
+    return out
 
 
 def physical_ranges(b, cell):
@@ -571,8 +603,10 @@ def main(argv=None):
         space = dict({**C.KNOBS, **COPPER_KNOBS})
         if a.physical_ranges:
             space.update(physical_ranges(b, cell))
+        space.update(heat_ranges(b, cell))       # heat knobs: always offered, bounded by the board's physics
         for d in range(8):                        # one start per inductor direction: the defaults are not a layout
             study.enqueue_trial(_enq(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
+                                     n_thermal_vias=0, spread_mm=0.0,
                                      bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0,
                                      **({"layout": "knobs"} if a.library_seed else {})), a.physical_ranges))
         done, pairs = 0, []
