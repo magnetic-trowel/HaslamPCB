@@ -425,6 +425,8 @@ DEFAULTS = dict(
     power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
                                    # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
                                    # experiment plx-bulk-pull (obd-solar FRICTION #54)
+    distribution=0,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
+                                   # the drop budget, sum of I d^2 against the free width's reach (PD1)
 )
 
 

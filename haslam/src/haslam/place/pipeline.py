@@ -981,6 +981,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                 raise ValueError(f"power_pull {pp!r}: 'off', 'bulk', 'i2r' or 'both'")
             if pp != "off":
                 knobs["power_pull"] = pp
+            if setting("distribution", board_path, opts):
+                knobs["distribution"] = True
             knobs.update(terms_knobs)
             report_terms, tsrc = make_terms(board, brief, barrier=0.0, **knobs)
         except Exception as e:
