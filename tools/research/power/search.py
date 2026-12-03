@@ -563,6 +563,8 @@ def main(argv=None):
                          "(haslam.stage.library origins; synthesized ones are LIB/synthesized/*.jsonl)")
     ap.add_argument("--library-seed", action="store_true",
                     help="templates become a layout choice of the search (knob 'layout'), their copper searched here")
+    ap.add_argument("--library-seed-k", type=int, default=0,
+                    help="with --library-seed: enqueue only the best k templates by quote (0: every DRC-clean one)")
     ap.add_argument("--physical-ranges", action="store_true",
                     help="copper knob ranges from this board's parts: SW width up to the longest SW pad side, ground "
                          "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
@@ -682,7 +684,9 @@ def main(argv=None):
                     with open(log_path, "a") as fh:
                         fh.write(json.dumps(rr, default=str) + "\n")
                 if a.library_seed:
-                    for i in quoted:                       # DRC-clean templates, best quote first
+                    # DRC-clean templates, best quote first; --library-seed-k > 0 enqueues only that many (light
+                    # seeding: the search's own starts keep most of the budget)
+                    for i in (quoted[:a.library_seed_k] if a.library_seed_k > 0 else quoted):
                         tid, poses, cp, _m = seeds[i]
                         layouts[tid] = poses
                         study.enqueue_trial(_enq(dict(base, layout=tid, **{kk: _clamp(space, kk, cp[kk])
