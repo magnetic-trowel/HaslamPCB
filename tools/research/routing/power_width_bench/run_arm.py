@@ -302,7 +302,8 @@ def score(out, src, board, m, log):
             m["placement"] = {k: pr.get(k) for k in ("mode", "displacement_mm", "displaced", "loops_before",
                                                      "loops_after", "loop_ratio", "overlaps_after",
                                                      "outline_unchanged", "kept_round", "rounds", "partners",
-                                                     "escape_unresolved", "extra_unresolved") if k in pr}
+                                                     "escape_unresolved", "extra_unresolved", "placer", "placement_key",
+                                                     "repair") if k in pr}
         except ValueError:
             pass
     m["status"] = "ok"

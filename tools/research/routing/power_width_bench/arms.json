@@ -167,5 +167,33 @@
  "rwrz+neck_selective+balance": {
   "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones,balance --rip --neck selective",
   "note": "rwrz+neck_selective, then haslam.route.pad_balance: the heavy land's track of a part the reflow-balance physics judge (haslam.route.tombstone.balance) fails is necked just enough to balance it, within the physics width verdict at its current; else a land_unbalanced hazard"
+ },
+ "hp+rwrz": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir}",
+  "note": "haslam's placer from scratch (work mode, 60 s, seed = run seed), then rails_whole+rwr+z"
+ },
+ "hp+ndce": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py nd_corridor_end {input} {output} --seed {seed} --time {time} --workdir {workdir}",
+  "note": "haslam's placer from scratch, then nd_corridor_end"
+ },
+ "hpa+rwrz": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --place-set power_approach=1",
+  "note": "haslam's placer with the power_approach refinement (ApproachTerm, weight 1, gated), then rails_whole+rwr+z"
+ },
+ "hpa+ndce": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py nd_corridor_end {input} {output} --seed {seed} --time {time} --workdir {workdir} --place-set power_approach=1",
+  "note": "haslam's placer with the power_approach refinement, then nd_corridor_end"
+ },
+ "hp+rwrz+rep": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --repair 4",
+  "note": "hp+rwrz, then haslam.route.power_repair (<= 4 tries: move one part, rip and re-route its nets, keep only a better whole board; power_copper zones drawn again)"
+ },
+ "hp+ndce+rep": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py nd_corridor_end {input} {output} --seed {seed} --time {time} --workdir {workdir} --repair 4",
+  "note": "hp+ndce, then haslam.route.power_repair (<= 4 tries)"
+ },
+ "hpa+rwrz+rep": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/place_arm.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --place-set power_approach=1 --repair 4",
+  "note": "hpa+rwrz, then haslam.route.power_repair (<= 4 tries)"
  }
 }

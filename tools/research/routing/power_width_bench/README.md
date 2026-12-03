@@ -12,7 +12,8 @@ nd_nostart, pad_stubs, breakout stubs, fat_pins, fatpads, neck_rewiden, nd_rewid
 nd_rwend, BB_SW2 blockers, rails_first, rewiden, corridor, haslam_arms, rails_whole, zones_neck, placement arms,
 power_room, escape_room, face_partner, channel_reserve, push_blockers, selective neck, neck selective, rwrz+neck_selective,
 tombstone_check, land_entry, balance, pad_balance, balance_replay, tombstone_physics, rwrz+neck_selective+balance,
-buck_tssop, ldo_sot23, dense_cross, obd_u301
+place_arm, haslam-placed arms, hp+rwrz, hp+ndce, hpa+rwrz, power_approach, ApproachTerm, WithApproach, power_repair,
+move-and-repair, +rep, buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
 
@@ -576,6 +577,72 @@ SRC_RESULTS BOARD SEED` copies a finished control run and runs only the balance 
 not run re-routes; the routing is deterministic per seed). Physics warnings at 3 K/s 24 -> 8 (16 remedies: 2 necks,
 2 patches, 12 combos; 8 hazards where every remedy hits other copper), ratio 51 -> 47, copper removed / added 21 / 23
 mm^2; DRC 0, unrouted 0, width_check unchanged. Table, model, settings sweep and caveats: [tombstone-land-balance](../../../../docs/research/routing/tombstone-land-balance.md#b5-bench-rwrzneck_selective-vs-balance-power_width_bench-seeds-1-3---time-120).
+
+## Haslam-placed arms (branch `width/placement-approach`; obd_u301 probes only, bench not run)
+
+`place_arm.py ROUTER_ARM ...`: place the board from scratch with `haslam place` (HASLAM_BUDGET=work, 60 nominal s,
+seed = the run's seed; the same work on any host load, so a placement is a function of board, settings and seed),
+then route it with ROUTER_ARM's command; `--place-set K=V` sets a placer setting (the project's HASLAM_K text
+variable), `--repair N` runs `haslam.route.power_repair` on the routed board with the bench's width_check as its judge.
+Placements are cached in `results/_placed/` (env PWB_PLACE_CACHE), so the router arms of one setting and seed route the
+same placement. `placement.json`: hot loops of the bench placement (`loops_before`) and of the placed board.
+
+| arm | placer | router | after routing |
+|---|---|---|---|
+| `hp+rwrz`, `hp+ndce` | haslam, defaults (control) | rails_whole+rwr+z, nd_corridor_end | - |
+| `hpa+rwrz`, `hpa+ndce` | + `power_approach=1` | as above | - |
+| `hp+rwrz+rep`, `hp+ndce+rep`, `hpa+rwrz+rep` | as above | as above | power_repair, <= 4 tries |
+
+Mechanisms (both off by default; option-gated):
+
+1. `power_approach` (placer setting; `haslam.place.power_room.ApproachTerm`, `pipeline._power_approach`): after the
+   anneal, a second anneal from the legal annealed state at 0.05 x the start temperature (`power_approach_t0`),
+   legality at its final weight, 400 moves per part (`power_approach_moves`), with P2's approach cost added: per small
+   power pin, the segment from its escape point to the partner's nearest same-net pad, length + 3 x its length inside
+   other-net pads grown by w/2 + c and other courtyards, pad geometry only; weighted by class width / widest class (the
+   current proxy) and priced as `power_approach_w` (1) physics structures per 5 mm. Blockers seen: the pins' owners and
+   partners, the physics parts and hot-loop members. Hot commutation and decap structures carry a barrier (50 x the
+   cost ratio above 1.1, `WithApproach`), hot loops (`hot_loops(decaps=True)`) another. Kept only when legal, the
+   approach drops >= 20 % and 1 mm, and no hot loop grows > 1.1 x, by pad-centre length or by the physics value
+   (nH); else the annealed state stands (the control's placement, bit for bit: hpa+rwrz s2 = hp+rwrz s2).
+2. `power_repair` (`python -m haslam.route.power_repair ROUTED OUT --placed P [--judge CMD]`): per necked power net,
+   worst first, one move per try: the net's partner faced to its small pins (P2 restricted to the net), else its
+   worst movable blocker pushed off the neck's corridor (Mover); the nets on moved parts ripped (a zoned net only
+   within 1.5 mm), the ripped power nets re-joined at class width by the critical grid router, the rest by
+   `incremental.route_open` (only the items Freerouting adds are taken: its session rounds the fixed wiring by
+   0.001 mm, which put 13 clearance errors on U301's pins), then the bridge's last mile; kept only when no unconnected
+   item, error type, judge failure or hot loop (> 1.1 x the placed board's, decap loops included) gets worse and neck mm
+   drops >= 0.5 mm or a judged net passes. power_copper zones are taken off for the tries and drawn again on a kept
+   result, which is gated again against the input.
+
+Probes (obd_u301, `--time 120`; the bench rows need the queue, see 3):
+
+| run | seed | neck mm | too narrow mm per power net | wc fails | open, DRC errors | buck / boost loop mm |
+|---|---|---|---|---|---|---|
+| rails_whole+rwr+z, bench placement | 1-3 mean | 31.2 | BB_SW1 0.2, BB_SW2 17.7, GND 0.8, VBAT 12.4, VBUS 0.1 | 4 | 0, 0 | 42.0 / 13.7 |
+| hp+rwrz | 1 | 3.9 | BB_SW2 1.8, VBAT 1.4, GND 0.7 | 3 | 0, 0 | 11.5 / 12.7 |
+| hp+rwrz | 2 | 41.6 | BB_SW2 28.4, VBAT 8.9, GND 2.7, BB_SW1 1.6 | 4 | 0, 0 | 13.0 / 11.5 |
+| hpa+rwrz (refinement kept, approach 29.1 -> 21.9 mm) | 1 | 22.0 | BB_SW2 20.1, VBAT 1.4, VBUS 0.4, GND 0.1 | 3 | 0, 0 | 11.6 / 12.7 |
+| hpa+rwrz (dropped: buck cell 1.125 x in nH) | 2 | 41.6 | = hp+rwrz s2 | 4 | 0, 0 | 13.0 / 11.5 |
+| hp+rwrz + power_repair, 4 tries | 1 | 3.9 (none kept) | = hp+rwrz s1 | 3 | 0, 0 | = |
+| hp+rwrz + power_repair, 4 tries | 2 | **15.8** | BB_SW2 3.3, VBAT 8.9, BB_SW1 1.9, GND 1.7 | 4 | 0, 0 | 13.0 / 11.5 (=) |
+
+1. haslam's own placement is the comparison that matters, and on obd_u301 it varies by seed more than any arm moves
+   the bench placement: 3.9 and 41.6 mm (two seeds, same router), against 31.2 on the hand placement; its hot loops are
+   11.5-13.0 / 11.5-12.7 mm against 42.0 / 13.7. Seed 3 and the other boards are not run.
+2. The placement term lowers the pad-geometry approach (29.1 -> 21.9 mm on s1) but the routed neck rose 3.9 -> 22.0 mm
+   (BB_SW2 1.8 -> 20.1): a straight-segment cost does not see where the router's whole-tree SW2 must go (the BOOT2 leg
+   across the package, W4.4). One seed: no verdict; it stays off. The gate is what keeps it safe: without the physics
+   check the first version kept a placement with the boost cell 1.20 x and the BB_VCC decap 3.4 x in nH.
+3. Local repair on s2: one kept try (L301 moved 13.5 mm, same rotation, to face U301.3; C308 and R311 pushed)
+   cuts 41.6 -> 15.8 mm (BB_SW2 28.4 -> 3.3) at 0 open, 0 DRC errors, unchanged hot loops, width verdict 4 -> 4 failing
+   nets; it adds one track_dangling and one via_dangling warning. On s1 every try was undone: each made the width
+   verdict fail BB_SW1 too (3 -> 4), or a VBAT partner move lengthened the buck loop 1.21 x. Cost 2-5 min per board
+   (each try: rip, grid rails, Freerouting, last mile, DRC, judge).
+4. Not run: the 3-seed bench of these arms on the four boards (hp+ndce, hpa+ndce, the +rep arms; `run_arm.py --all
+   --arms hp+rwrz,hp+ndce,hpa+rwrz,hpa+ndce,hp+rwrz+rep,hp+ndce+rep,hpa+rwrz+rep`). This host's haslamq preempts every
+   job at once ("free memory 14.5G < 28.0G": `emergency_floor_gb` 28 on a 16 GB machine), and heavy jobs may not run
+   outside the queue.
 
 ## Sources
 

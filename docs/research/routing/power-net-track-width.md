@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -87,6 +87,14 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
    nd_corridor_end; push_blockers -17.8 with rails_whole+rwr+z), at no completion, DRC or hot-loop cost; on the generated
    boards, which have room, the same moves cost width. BB_SW2 stays narrow: its bootstrap leg crosses the LTC3115
    package. Tables: [power_width_bench, placement arms](../../../tools/research/routing/power_width_bench/README.md#placement-arms-branch-widthplacement-room-seeds-1-3---time-120).
+5. Room in haslam's own placement (branch `width/placement-approach`, obd_u301 probes, 2 seeds; the 3-seed bench is
+   not run): the placer from scratch gives 3.9 and 41.6 mm of neck by seed (rails_whole+rwr+z) against 31.2 on the
+   hand placement, hot loops 11.5-13.0 mm against 42.0. Two option-gated mechanisms, both off by default:
+   `power_approach` (P2's pad-geometry approach cost as a gated low-temperature refinement of the anneal) lowered the
+   approach 29.1 -> 21.9 mm on s1 but the routed neck rose 3.9 -> 22.0; `haslam.route.power_repair` (one move per
+   try, rip and re-route only the moved parts' nets, keep only a better whole board) cut s2 41.6 -> 15.8 mm at no
+   completion, DRC, hot-loop or width-verdict cost and kept nothing on s1. Tables and what blocks the bench:
+   [power_width_bench, haslam-placed arms](../../../tools/research/routing/power_width_bench/README.md#haslam-placed-arms-branch-widthplacement-approach-obd_u301-probes-only-bench-not-run).
 
 ## W5. Post-route widening and pours (FRICTION.md #61, #63-64, #68)
 

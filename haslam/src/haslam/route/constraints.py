@@ -219,6 +219,15 @@ DEFAULTS = dict(
                                    # as a post-placement pass so far (power_width_bench, placement arms)
     power_room_w=1.0,              # weight of the soft power-room term (overlap / mean part area, as silk)
     power_room_len=1.5,            # mm: escape box length beyond the pin's outer end
+    power_approach=0,              # placement (haslam.place.power_room.ApproachTerm): 1 refines the annealed
+                                   # placement with the class-width approach from each small power pin to its
+                                   # partner (P2's cost, weighted by class width as the current) as an annealer
+                                   # term, kept only when the approach drops >= 20 % and 1 mm, every hot loop stays
+                                   # within 1.1 x and the result is legal; 0: off (power_width_bench W4.5)
+    power_approach_w=1.0,          # weight: one unit = APPROACH_REF (5 mm) of the heaviest net's approach, priced
+                                   # as one physics structure at its budget
+    power_approach_moves=400,      # refinement moves per movable part
+    power_approach_t0=0.05,        # refinement start temperature, x the main anneal's rule (low: a local repair)
     place_severity="strict_then_level_c",  # placement legality: courtyards, copper-to-edge, rule areas,
                                    # clearance, shorts and hole clearance are errors whatever the project says.
                                    # "strict_then_level_c" (default) places with drawn courtyards and, only when

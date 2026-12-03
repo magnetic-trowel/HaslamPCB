@@ -788,7 +788,7 @@ class Annealer:
         """Labelled parts beyond their label's dead zone."""
         return sum(1 for i in self.labels if self._lab([i]) > 0)
 
-    def run(self, cpu_s, moves_per_part=4000, max_moves=None, log_every=0.25, deadline=None):
+    def run(self, cpu_s, moves_per_part=4000, max_moves=None, log_every=0.25, deadline=None, t0_scale=1.0):
         """Anneal for at most cpu_s CPU seconds (and, with `deadline`, until that
         clock_now(): under CPU contention wall time runs ahead of CPU time)."""
         n = len(self.active)
@@ -809,7 +809,7 @@ class Annealer:
             if 0 < d < HARD:
                 ups.append(d)
         ups.sort()
-        T0 = ups[len(ups) // 2] / math.log(1 / 0.3) if ups else 1e-3
+        T0 = (ups[len(ups) // 2] / math.log(1 / 0.3) if ups else 1e-3) * t0_scale   # t0_scale < 1: a refinement
         T1 = T0 * 1e-4
         self.T0 = T0
         self.stats = dict(moves=0, accepted=0, by_move={})
