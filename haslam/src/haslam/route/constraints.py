@@ -146,6 +146,7 @@ class Plan:
     net_graphics: list = field(default_factory=list)   # (net, {layer: polygon}, obstacle class, why)
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
+    class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -212,6 +213,12 @@ DEFAULTS = dict(
     escape_band_scale=1.0,         # band depth per side = scale x escapes on that side x (track + clearance)
     escape_band_max_mm=2.5,        # mm: the deepest band on one side
     escape_ring_pitch=0.5,         # mm: pad rings (QFN, QFP) at most this fine get bands
+    power_room=0,                  # placement (haslam.place.power_room): 1 prices the escape box in front of each
+                                   # small power pin (w + 2c wide, power_room_len long) as a soft annealer term
+                                   # against parts with no pad on its net (as escape_band 1); 0: off. Measured only
+                                   # as a post-placement pass so far (power_width_bench, placement arms)
+    power_room_w=1.0,              # weight of the soft power-room term (overlap / mean part area, as silk)
+    power_room_len=1.5,            # mm: escape box length beyond the pin's outer end
     place_severity="strict_then_level_c",  # placement legality: courtyards, copper-to-edge, rule areas,
                                    # clearance, shorts and hole clearance are errors whatever the project says.
                                    # "strict_then_level_c" (default) places with drawn courtyards and, only when
@@ -505,9 +512,13 @@ def _width_choice(probe_w, strict, nc_width):
     mn = max(v for v in ((probe_w or [None])[0], strict.min) if v is not None) if (probe_w or strict.min) else 0.0
     mx_c = [v for v in (((probe_w or [None, None, None])[2]), strict.max) if v is not None]
     mx = min(mx_c) if mx_c else None
-    opt = (probe_w or [None, None])[1]
+    # a net KiCad reads as a diff pair (a name ending in P/N, +/-) whose class has no diff-pair width gets opt
+    # -1 nm, i.e. none, from KiCad's probe and the implicit "(diff pair)" rule (rules.py): it would route at the
+    # minimum (obd-solar /BLK/CMP_INN, CMP_INP at 0.127 mm, not their class's 0.25)
+    pos = lambda v: v if v is not None and v > 0 else None   # noqa: E731
+    opt = pos((probe_w or [None, None])[1])
     if opt is None:
-        opt = strict.opt if strict.opt is not None else nc_width
+        opt = pos(strict.opt) if pos(strict.opt) is not None else nc_width
     w = opt if opt is not None else mn
     w = max(w, mn or 0.0)
     if mx is not None and w > mx:
@@ -701,6 +712,9 @@ def plan(info, board_path, opts=None):
         neck = min(widths_all or [0.0])
     if neck > 0 and any(w > neck + 1e-9 for w in widths_all):
         p.neck_width = up(neck)
+    # the narrowest class width (legal for every class: each class width is >= its own minimum, and the
+    # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
+    p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)
@@ -1781,7 +1795,7 @@ def _pad_rules(info, p, board_path, opts, sev):
         lands[comp] = [(i, True, pads[i].get("net") or "",
                         p.pad_rules[i].land_w if i in p.pad_rules else PadRule(i, pads[i], p).land_w) for i in idxs]
     necks, series = PC.land_necks(lands, power, ground, net_cur, p.process, margin)
-    if not opts.get("neck", True):
+    if PC.neck_mode(opts.get("neck", True)) == "none":
         necks = {}
     for i, w in necks.items():
         if i in p.pad_rules:

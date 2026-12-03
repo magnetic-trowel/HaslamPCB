@@ -1,0 +1,118 @@
+{
+ "arm": "rwrz+neck_all",
+ "board": "buck_tssop",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 57.1,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-ae9c3b0f09fa5e936/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-ae9c3b0f09fa5e936/tools/research/routing/power_width_bench/results/rwrz+neck_all/buck_tssop/s1/in/buck_tssop.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-ae9c3b0f09fa5e936/tools/research/routing/power_width_bench/results/rwrz+neck_all/buck_tssop/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-ae9c3b0f09fa5e936/tools/research/routing/power_width_bench/results/rwrz+neck_all/buck_tssop/s1/report.json --post rewiden,zones --rip --neck all",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 8,
+  "warnings": 7,
+  "refs": [
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "R1",
+   "R2",
+   "R3"
+  ]
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 19.4,
+   "narrow_mm": 1.93,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.08699713309549494,
+   "min_width": 0.127,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 15.13,
+   "narrow_mm": 4.59,
+   "neck_mm": 0.0,
+   "beyond_mm": 8.41,
+   "share_neck": 0.0,
+   "deficit": 0.2514868716984402,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 20.56,
+   "narrow_mm": 2.98,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.32,
+   "share_neck": 0.0,
+   "deficit": 0.0682599989756797,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 50.18,
+   "narrow_mm": 0,
+   "neck_mm": 0.0,
+   "beyond_mm": 38.99,
+   "share_neck": 0.0,
+   "deficit": 0.0,
+   "min_width": 2.0,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.0,
+  "deficit": 0.06551213681508919,
+  "share_x": 0.0
+ },
+ "land_entry": {
+  "lands": 16,
+  "entry_mm": 25.47,
+  "poured": 1
+ },
+ "neck_mm_total": 0.0,
+ "narrow_mm_total": 9.5,
+ "start_necked": [
+  {
+   "routed": 50,
+   "failed": 0
+  },
+  {
+   "routed": 40,
+   "failed": 0
+  }
+ ],
+ "zones_post": {
+  "kept": true,
+  "routed_sha1": "0564fd519db3",
+  "power_copper": {
+   "neck": "all",
+   "vector_mm2": 239.4,
+   "zones_kept": 13,
+   "reverted": 0,
+   "neck_selective": null
+  }
+ },
+ "status": "ok"
+}

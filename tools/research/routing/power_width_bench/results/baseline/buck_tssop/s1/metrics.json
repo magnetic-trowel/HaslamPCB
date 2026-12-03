@@ -1,0 +1,89 @@
+{
+ "arm": "baseline",
+ "board": "buck_tssop",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 21.9,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/baseline/buck_tssop/s1/in/buck_tssop.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/baseline/buck_tssop/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/baseline/buck_tssop/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "SW",
+   "VIN",
+   "VOUT"
+  ],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 4.66,
+   "VIN": 2.76,
+   "VOUT": 1.84
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 19.67,
+   "narrow_mm": 1.23,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.05346565180368149,
+   "min_width": 0.127,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 16.8,
+   "narrow_mm": 13.06,
+   "neck_mm": 8.32,
+   "beyond_mm": 9.35,
+   "share_neck": 0.8901945492293744,
+   "deficit": 0.5391172396276457,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 21.86,
+   "narrow_mm": 12.42,
+   "neck_mm": 3.01,
+   "beyond_mm": 8.27,
+   "share_neck": 0.36397262010554277,
+   "deficit": 0.29899789505572405,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 42.13,
+   "narrow_mm": 33.52,
+   "neck_mm": 21.34,
+   "beyond_mm": 28.1,
+   "share_neck": 0.7593525188165194,
+   "deficit": 0.5989951561815744,
+   "min_width": 0.127,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.714586755094319,
+  "deficit": 0.41687744340176897,
+  "share_x": 0.714586755094319
+ },
+ "neck_mm_total": 32.67,
+ "narrow_mm_total": 60.23,
+ "start_necked": [
+  {
+   "routed": 12,
+   "failed": 0
+  }
+ ],
+ "status": "ok"
+}

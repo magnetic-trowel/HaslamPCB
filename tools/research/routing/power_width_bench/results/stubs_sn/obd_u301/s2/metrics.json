@@ -1,0 +1,107 @@
+{
+ "arm": "stubs_sn",
+ "board": "obd_u301",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 25.2,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.pad_stubs /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/in/stubbed.kicad_pcb --json /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/stubs.json && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/in/stubbed.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/board.kicad_pcb --seed 2 --time 120 --neckdown --report /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_sn/obd_u301/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 14,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT",
+   "VBUS"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.18,
+   "/USB/BB_SW2": 17.63,
+   "GND": 0.18,
+   "VBAT": 17.7,
+   "VBUS": 3.11
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 5.36,
+   "narrow_mm": 5.36,
+   "neck_mm": 0.18,
+   "beyond_mm": 0.18,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857143,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 33.91,
+   "narrow_mm": 33.92,
+   "neck_mm": 25.65,
+   "beyond_mm": 25.65,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857144,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 27.75,
+   "narrow_mm": 15.36,
+   "neck_mm": 0.18,
+   "beyond_mm": 0.2,
+   "share_neck": 0.9090865962437521,
+   "deficit": 0.48841622801438594,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 27.4,
+   "narrow_mm": 26.28,
+   "neck_mm": 19.81,
+   "beyond_mm": 19.81,
+   "share_neck": 1.0,
+   "deficit": 0.7843593574521641,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 37.24,
+   "narrow_mm": 34.44,
+   "neck_mm": 18.76,
+   "beyond_mm": 19.71,
+   "share_neck": 0.9521495892692492,
+   "deficit": 0.7257538795817254,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.9853374295443209,
+  "deficit": 0.7426824835578136,
+  "share_x": 0.9853374295443209
+ },
+ "neck_mm_total": 64.58,
+ "narrow_mm_total": 115.36,
+ "start_necked": [
+  {
+   "routed": 45,
+   "failed": 2
+  },
+  {
+   "routed": 18,
+   "failed": 0
+  }
+ ],
+ "status": "ok"
+}

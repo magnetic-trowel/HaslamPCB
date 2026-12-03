@@ -1,0 +1,93 @@
+{
+ "arm": "escape_room+ndce",
+ "board": "ldo_sot23",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 12.4,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room escape_room /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/in/ldo_sot23.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/board.kicad_pcb --seed 1 --time 120 --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+ndce/ldo_sot23/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 9,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 54.41,
+   "narrow_mm": 3.46,
+   "neck_mm": 0.0,
+   "beyond_mm": 27.74,
+   "share_neck": 0.0,
+   "deficit": 0.02915855025289183,
+   "min_width": 0.5,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 29.34,
+   "narrow_mm": 1.76,
+   "neck_mm": 0.0,
+   "beyond_mm": 20.94,
+   "share_neck": 0.0,
+   "deficit": 0.026936662541764217,
+   "min_width": 0.53,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 26.19,
+   "narrow_mm": 3.87,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.84,
+   "share_neck": 0.0,
+   "deficit": 0.06157672712641027,
+   "min_width": 0.55,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.0,
+  "deficit": 0.03628789239212792,
+  "share_x": 0.0
+ },
+ "neck_mm_total": 0.0,
+ "narrow_mm_total": 9.09,
+ "start_necked": null,
+ "placement": {
+  "mode": "escape_room",
+  "displacement_mm": 0.1,
+  "displaced": {
+   "C2": {
+    "mm": 0.1,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "decap:U1:VIN:C1": 10.206,
+   "decap:U1:VOUT:C2": 13.026
+  },
+  "loops_after": {
+   "decap:U1:VIN:C1": 10.206,
+   "decap:U1:VOUT:C2": 13.208
+  },
+  "loop_ratio": {
+   "decap:U1:VIN:C1": 1.0,
+   "decap:U1:VOUT:C2": 1.014
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "escape_unresolved": []
+ },
+ "status": "ok"
+}

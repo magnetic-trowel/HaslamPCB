@@ -16,11 +16,17 @@ and that has exactly two numbered SMD pads, each pad's attachment on its own cop
 Warns when exactly one pad is `solid` (solid pour against thermal or tracks), or when one pad's tracks are at least as
 wide as the pad and more than 3x the other pad's copper (tracks, a thermal counted as its spokes' widths). A thermal
 relief against a thin track is not flagged: thermal relief is the usual remedy.
+The rule is haslam/src/haslam/route/tombstone.py's judge(), shared with power_copper's selective necks (`--model
+ratio`, the default). `--model physics`: tombstone.judge_physics, the lands' reflow temperature difference at liquidus
+against what the part's size tolerates (docs/research/routing/tombstone-land-balance.md; each track a semi-infinite
+fin of its width here: haslam.route.pad_balance follows tracks outward for the finer measure). `--ramp` K/s, default
+the project's HASLAM_REFLOW_RAMP, else 3 (J-STD-020's maximum ramp-up).
 Prints one line per warning and a summary; --json writes {"checked": N, "warnings": [...]}. Exit 0.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -74,26 +80,21 @@ def attachment(board, fp, pad):
     return out
 
 
-def judge(a, b, pad_w_mm):
-    """Why the two pads' copper is asymmetric, or None. a, b: attachment() records; pad_w_mm: the pads' smaller
-    dimension (mm)."""
-    sa, sb = a["zone"] == "solid", b["zone"] == "solid"
-    if sa != sb:
-        s, o = (a, b) if sa else (b, a)
-        other = (f"a thermal relief ({o['zone_name'] or 'zone'})" if o["zone"] == "thermal" else
-                 f"{o['tracks']} track(s), {o['track_w_mm']:g} mm wide" if o["tracks"] else "no copper")
-        return f"solid pour ({s['zone_name'] or 'zone'}) on one pad, {other} on the other"
-    if not sa:
-        cu = lambda x: x["track_w_mm"] + (x["spokes_w_mm"] if x["zone"] == "thermal" else 0)
-        h, o = (a, b) if cu(a) >= cu(b) else (b, a)
-        # the heavy side's tracks alone are as wide as the pad: a thermal relief is the accepted remedy, not a risk
-        if h["track_w_mm"] >= pad_w_mm and cu(h) > 3 * cu(o):
-            return (f"{h['track_w_mm']:g} mm of track into one pad, {cu(o):g} mm of copper into the other "
-                    f"(pad {pad_w_mm:g} mm)")
-    return None
+def _load_judge():
+    """haslam.route.tombstone (the judge power_copper's selective necks share), loaded by path: KiCad's Python has
+    no haslam venv, and the file is plain Python."""
+    path = Path(__file__).resolve().parents[5] / "haslam/src/haslam/route/tombstone.py"
+    spec = importlib.util.spec_from_file_location("haslam_tombstone", path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
-def check(board, sizes):
+TS = _load_judge()
+judge = TS.judge
+
+
+def check(board, sizes, model="ratio", ramp=None):
     rows, n = [], 0
     for fp in board.GetFootprints():
         m = SIZE.search(fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str")
@@ -106,7 +107,13 @@ def check(board, sizes):
         n += 1
         a, b = (attachment(board, fp, p) for p in pads)
         w = min(pcbnew.ToMM(min(p.GetSize().x, p.GetSize().y)) for p in pads)
-        why = judge(a, b, round(w, 4))
+        if model == "physics":
+            dims = [sorted((pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y))) for p in pads]
+            part = dict(size=m.group(1), kind=TS.body_kind(fp.GetReference()), pad_w=round(w, 4),
+                        pad_l=round(min(d[1] for d in dims), 4))
+            why = TS.judge_physics(a, b, part, TS.Env(ramp=ramp or TS.RAMP_K_S))
+        else:
+            why = judge(a, b, round(w, 4))
         if why:
             rows.append(dict(ref=fp.GetReference(), footprint=fp.GetFPIDAsString(), size=m.group(1), why=why,
                              pads={pads[0].GetNumber(): dict(net=pads[0].GetNetname(), **a),
@@ -119,11 +126,20 @@ def main(argv=None):
     ap.add_argument("board")
     ap.add_argument("--json")
     ap.add_argument("--sizes", default="0201,0402,0603,0805")
+    ap.add_argument("--model", default="ratio", choices=("ratio", "physics"))
+    ap.add_argument("--ramp", type=float, default=None, help="K/s through liquidus (physics model)")
     a = ap.parse_args(argv)
     board = pcbnew.LoadBoard(str(Path(a.board).resolve()))
     if not any(z.IsFilled() for z in board.Zones()):
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())    # router outputs store no fills (not saved)
-    n, rows = check(board, set(a.sizes.split(",")))
+    ramp = a.ramp
+    if ramp is None:        # the board's declared ramp (haslam.route.pad_balance.declared_process's project variable)
+        try:
+            tv = json.loads(Path(a.board).with_suffix(".kicad_pro").read_text()).get("text_variables") or {}
+            ramp = float(tv["HASLAM_REFLOW_RAMP"]) if tv.get("HASLAM_REFLOW_RAMP") else None
+        except (OSError, ValueError, TypeError):
+            ramp = None
+    n, rows = check(board, set(a.sizes.split(",")), a.model, ramp)
     for r in rows:
         print(f"WARN tombstone {r['ref']} ({r['size']}): {r['why']}")
     print(f"tombstone check: {len(rows)} of {n} small two-terminal parts with asymmetric pad copper")

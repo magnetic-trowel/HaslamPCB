@@ -1,0 +1,171 @@
+{
+ "baseline": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "the production bridge, defaults (Freerouting fork: whole-connection neck retry, start_necked, finish stage)"
+ },
+ "neckdown": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "baseline + Freerouting automatic_neckdown at pins (bridge.neckdown), floored at the board minimum"
+ },
+ "classmin": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "classes": "min",
+  "note": "baseline with every power class at the board minimum (route at what fits): the floor"
+ },
+ "nd_nostart": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "neckdown + autorouter.start_necked false (bridge opt start_necked, from 5895488): each connection tries its class width first and necks alone"
+ },
+ "nd_nostart_floor": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_floor=class --report {workdir}/report.json",
+  "note": "nd_nostart + neck_floor class: the fork's neck width (retries, pins) is the narrowest class width (0.2-0.25 mm), not the board minimum 0.127"
+ },
+ "stubs": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "nd_nostart on a copy with locked breakout stubs (haslam.route.pad_stubs) from each small power pad to where its class width fits"
+ },
+ "stubs_sn": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "stubs with start_necked left on (the fork's default): the narrow locked stubs seed neckedRouteNets"
+ },
+ "stubs_neck": {
+  "command": "{py} -m haslam.route.pad_stubs {input} {workdir}/in/stubbed.kicad_pcb --fallback-len 4 --json {workdir}/stubs.json && {py} -m haslam.route.cli route {workdir}/in/stubbed.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --report {workdir}/report.json",
+  "note": "stubs + for pads with no breakout at the pad's width, a locked neck run (any legal width, <= 4 mm) to where the class width fits: the neck stays that long instead of the fork's whole-connection retry"
+ },
+ "fatpads": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --report {workdir}/report.json",
+  "note": "neckdown + DSN-only landing polygons (bridge fat_pins: pin = pad + pad_stubs corridor); start_necked on"
+ },
+ "fatpads_nostart": {
+  "command": "{py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set fat_pins=true --set start_necked=false --report {workdir}/report.json",
+  "note": "fatpads with start_necked off"
+ },
+ "nd_rewiden": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-rewiden/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=1 --report {workdir}/report.json",
+  "note": "nd_nostart on the fork + freerouting-patches/neck-rewiden (autorouter.neck_rewiden 1): after a necked connection routes, each neck-width trace is re-inserted at class width in every 0.1 mm piece that clears; the neck stays only where class width does not fit"
+ },
+ "nd_rewiden3": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-rewiden/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --report {workdir}/report.json",
+  "note": "nd_rewiden with 3 width steps: a piece where class width does not clear takes the widest of the widths 2/3 and 1/3 of the way from neck to class that does"
+ },
+ "nd_corridor": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck2/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=1 --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "nd_rewiden + autorouter.neck_corridor_um 2000: the necked retry first searches a route whose rooms and doors fit the class width beyond 2 mm of the connection's pins (laid at the neck, then re-widened); the plain necked route only if that fails"
+ },
+ "nd_rwend": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --report {workdir}/report.json",
+  "note": "nd_nostart + the re-widen of nd_rewiden3 done once when Freerouting's routing ends (after its fallbacks; autorouter.neck_rewiden_end), not after each necked connection, keeping the neck within 2 mm of the airline of every connection still open (neck_rewiden_keepout_um 2000)"
+ },
+ "nd_corridor_end": {
+  "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {input} {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "nd_rwend + neck_corridor_um 2000: necked retries first search a route with room for the class width beyond 2 mm of the pins"
+ },
+ "rails_first": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "power nets pre-routed at class width by the critical grid router (Prim tree, necks only into lands the class cannot enter), locked; then the baseline bridge"
+ },
+ "rails_first+nd": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --neckdown --report {workdir}/report.json",
+  "note": "rails_first with the bridge's neckdown"
+ },
+ "rewiden": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "baseline bridge, then up to 3 rounds: each power-net neck chain (narrow run with >= 0.5 mm beyond 1 mm of pads) ripped and its islands re-joined at class width by the critical grid router (necks only into lands); a round kept only when KiCad DRC is no worse"
+ },
+ "rewiden_rip": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden --rip {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "rewiden; a chain with no class-width route may rip unlocked signal copper within 1.5 mm, those nets re-joined by the bridge's last mile"
+ },
+ "rewiden+nd": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rewiden --neckdown {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "rewiden on the neckdown bridge"
+ },
+ "corridor": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py corridor {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "class-width trees (as rails_first) written as haslam-crit: zones less necks and 0.5 mm round small pads, plus locked vias; the bridge routes all and joins them; corridors then become class-width tracks"
+ },
+ "corridor_z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py corridor --keep zones {input} {output} --seed {seed} --time {time} --report {workdir}/report.json",
+  "note": "corridor, the corridors kept as zones of the net (priority 50)"
+ },
+ "zones_neck": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py plain {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "baseline bridge + power_copper --mode vector --vector-out zones (W10 zones_neck), kept when DRC is no worse: the reference post-pass"
+ },
+ "rails_first+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post zones",
+  "note": "rails_first + zones_neck post-pass"
+ },
+ "rails_first+rw": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden",
+  "note": "rails_first + rewiden rounds on what the bridge necked"
+ },
+ "rails_first+rw+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones",
+  "note": "rails_first + rewiden + zones_neck"
+ },
+ "rails_whole+rwr": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden --rip",
+  "note": "rails_first keeping only nets whose whole tree routes at class width, then rewiden with rip-up"
+ },
+ "rails_whole+rwr+z": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "rails_whole+rwr + zones_neck post-pass"
+ },
+ "escape_room+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room escape_room {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P1: clear w+2c x 1.5 mm boxes in front of small power pins (haslam.place.power_room); then routes as nd_corridor_end"
+ },
+ "escape_room+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room escape_room {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P1: clear w+2c x 1.5 mm boxes in front of small power pins (haslam.place.power_room); then routes as rails_whole+rwr+z"
+ },
+ "face_partner+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room face_partner {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P2: turn/move each small power pin's partner (inductor, bulk cap) to face the pin, pushing parts it lands on; then routes as nd_corridor_end"
+ },
+ "face_partner+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room face_partner {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P2: turn/move each small power pin's partner (inductor, bulk cap) to face the pin, pushing parts it lands on; then routes as rails_whole+rwr+z"
+ },
+ "channel_reserve+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room channel_reserve {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P4: reserve each power net's class-width spanning path (grid route) and move other-net pads out of it; then routes as nd_corridor_end"
+ },
+ "channel_reserve+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room channel_reserve {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P4: reserve each power net's class-width spanning path (grid route) and move other-net pads out of it; then routes as rails_whole+rwr+z"
+ },
+ "push_blockers+ndce": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/push_blockers.py nd_corridor_end {input} {output} --seed {seed} --time {time} --workdir {workdir} --rounds 4",
+  "note": "P3: route as nd_corridor_end, move the parts whose pads sit beside too-narrow stretches by the smallest legal step, re-route; up to 4 routes, keep the best"
+ },
+ "push_blockers+rwrz": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/push_blockers.py rails_whole+rwr+z {input} {output} --seed {seed} --time {time} --workdir {workdir} --rounds 4",
+  "note": "P3: route as rails_whole+rwr+z, move the parts whose pads sit beside too-narrow stretches by the smallest legal step, re-route; up to 4 routes, keep the best"
+ },
+ "all+ndce": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room all {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting {py} -m haslam.route.cli route {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report {workdir}/report.json",
+  "note": "P2 then P1 then P4 (haslam.place.power_room all); then routes as nd_corridor_end"
+ },
+ "all+rwrz": {
+  "command": "mkdir -p {workdir}/placed && {py} -m haslam.place.power_room all {input} {workdir}/placed/board.kicad_pcb --report {workdir}/placement.json --cache $HOME/.cache/haslambench/power_room && {py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {workdir}/placed/board.kicad_pcb {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip",
+  "note": "P2 then P1 then P4 (haslam.place.power_room all); then routes as rails_whole+rwr+z"
+ },
+ "rwrz+neck_all": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck all",
+  "note": "rails_whole+rwr+z with power_copper --neck all (every small two-terminal land necked: the current default; the zones-neck-all control)"
+ },
+ "rwrz+neck_none": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck none",
+  "note": "rails_whole+rwr+z with power_copper --neck none (no necks, no land caps: the former --no-neck)"
+ },
+ "rwrz+neck_selective": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones --rip --neck selective",
+  "note": "rails_whole+rwr+z with power_copper --neck selective: a part's lands keep their necks only when its predicted copper without them fails the tombstone judge (haslam.route.tombstone, shared with tombstone_check)"
+ },
+ "rwrz+neck_selective+balance": {
+  "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones,balance --rip --neck selective",
+  "note": "rwrz+neck_selective, then haslam.route.pad_balance: the heavy land's track of a part the reflow-balance physics judge (haslam.route.tombstone.balance) fails is necked just enough to balance it, within the physics width verdict at its current; else a land_unbalanced hazard"
+ }
+}

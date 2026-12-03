@@ -9,7 +9,7 @@ what is on experiment branches, and the corpus questions still open. Board packa
 power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper.md); the bridge ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md); the run's full friction log ->
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
-Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc
+Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge
 
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
@@ -55,6 +55,13 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
 7. A per-net KiCad `track_width (min X)` rule is honoured but does not suffice: `rules.strictest` takes the larger minimum of
    the geometric and non-geometric passes, so courtyard exemptions bind everywhere, and `plan` makes X the global neck and
    the fork's floor: fine-pitch pins become unroutable.
+8. Fork patch `freerouting-patches/0001-neck-rewiden-corridor.patch` (branch `width/router-fork-neck`): after a necked
+   retry, re-widen each piece of the necked trace that clears (`neck_rewiden`), optionally first searching a route with
+   room for the class width beyond 2 mm of the pins (`neck_corridor_um`) and re-widening once at the end away from open
+   connections (`neck_rewiden_end`). On the power-width bench it narrows less track than nd_nostart at the same
+   completion and DRC (arms nd_rewiden3, nd_corridor_end); the more greedy arms cost obd_u301 completion. Tables, the
+   BB_SW2 diagnosis and the corpus recommendation:
+   [power_width_bench, fork neck arms](../../../tools/research/routing/power_width_bench/README.md#fork-neck-arms-branch-widthrouter-fork-neck-seeds-1-3---time-120).
 
 ## W3. Net-class sizing (haslamsynth; FRICTION.md #36)
 
@@ -74,6 +81,12 @@ Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked
    moved C311 from 2.2 to 15 mm off U301 and raised the placer's FB pickup estimate 23 -> 773 mV, accepted as "physics better".
    Width is in neither the rank nor the acceptance; restart ranking (`rank.board_rank`) ignores it too.
 3. Consequence for width: power trunks are long and pass close to other pads and vias, where no post-pass can widen them (W5).
+4. Placement passes for room (`haslam.place.power_room`, branch `width/placement-room`): on obd_u301 moving parts out of
+   power pins' escape boxes, facing the inductor and input cap to their pins, reserving class-width channels or pushing
+   the routed board's blockers each narrows less track with both router settings (best: all three passes -19.7 mm with
+   nd_corridor_end; push_blockers -17.8 with rails_whole+rwr+z), at no completion, DRC or hot-loop cost; on the generated
+   boards, which have room, the same moves cost width. BB_SW2 stays narrow: its bootstrap leg crosses the LTC3115
+   package. Tables: [power_width_bench, placement arms](../../../tools/research/routing/power_width_bench/README.md#placement-arms-branch-widthplacement-room-seeds-1-3---time-120).
 
 ## W5. Post-route widening and pours (FRICTION.md #61, #63-64, #68)
 
@@ -189,6 +202,16 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    are complementary.
 2. obd-solar handoff (too narrow mm, VBAT / VBUS / BB_SW2): control 64 / 19 / 26; zones_neck 41 / 10 / 26; widen to class
    56 / 13 / 17; zones_pads 41 / 9 / 26 with 14 tombstone warnings. CHG_OUT (40 mm) is reached by none.
+3. **Selective necks** (`power_copper --neck selective`, branch `width/selective-neck`; default still `all`): neck a
+   0201-0805 part's lands only when its predicted unnecked copper fails the tombstone judge
+   (`haslam/src/haslam/route/tombstone.py`, shared with `tombstone_check.py`). Bench (power_width_bench, 4 boards x 3
+   seeds, same routed boards): tombstone warnings all 63 / none 55 / selective 51 (0 from pours; the rest are
+   class-width router tracks into one land); land entry width 29.7 / 42.1 / 38.7 mm per board (73 % of the neck's cost
+   recovered); DRC and completion unchanged. Table: [power_width_bench README](../../../tools/research/routing/power_width_bench/README.md#selective-necks-branch-widthselective-neck-seeds-1-3---time-120).
+   Corpus check pending (postpass_job.py arms `postpass_neck_arms.json`).
+4. **Land balance** (branch `width/pad-balance`): a physics tombstone judge (reflow lag of each land, tracks as fins)
+   and a post-pass that necks the heavy land's track (within the physics width verdict), widens or patches the light land,
+   least copper first, at the declared reflow ramp: [tombstone-land-balance](tombstone-land-balance.md).
 
 ## W11. Physics verdict for the width gate
 

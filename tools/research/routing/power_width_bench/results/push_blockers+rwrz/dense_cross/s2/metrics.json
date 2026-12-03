@@ -1,0 +1,192 @@
+{
+ "arm": "push_blockers+rwrz",
+ "board": "dense_cross",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 178.3,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/push_blockers.py rails_whole+rwr+z /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/dense_cross/s2/in/dense_cross.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/dense_cross/s2/board.kicad_pcb --seed 2 --time 120 --workdir /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/dense_cross/s2 --rounds 4",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 4,
+  "track_dangling": 1
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 135.54,
+   "narrow_mm": 26.04,
+   "neck_mm": 1.18,
+   "beyond_mm": 82.25,
+   "share_neck": 0.014292922873378541,
+   "deficit": 0.15217600455944247,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 15.13,
+   "narrow_mm": 4.59,
+   "neck_mm": 0.0,
+   "beyond_mm": 8.41,
+   "share_neck": 0.0,
+   "deficit": 0.25148687169844014,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 20.56,
+   "narrow_mm": 2.98,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.32,
+   "share_neck": 0.0,
+   "deficit": 0.06825999897567911,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 64.62,
+   "narrow_mm": 7.84,
+   "neck_mm": 0.0,
+   "beyond_mm": 38.18,
+   "share_neck": 0.0,
+   "deficit": 0.10162836620657865,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.008634220753283888,
+  "deficit": 0.13738177437006918,
+  "share_x": 0.008634220753283888
+ },
+ "neck_mm_total": 1.18,
+ "narrow_mm_total": 41.45,
+ "placement": {
+  "mode": "push_blockers",
+  "displacement_mm": 0.583,
+  "displaced": {
+   "R1": {
+    "mm": 0.583,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 23.25,
+   "decap:U1:VCC:C6": 21.319,
+   "decap:U2:VOUT:C3": 46.939,
+   "decap:U2:VOUT:C4": 37.078
+  },
+  "loops_after": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 23.25,
+   "decap:U1:VCC:C6": 21.319,
+   "decap:U2:VOUT:C3": 46.939,
+   "decap:U2:VOUT:C4": 37.078
+  },
+  "loop_ratio": {
+   "decap:U1:VIN:C1": 1.0,
+   "decap:U1:VIN:C2": 1.0,
+   "decap:U1:VCC:C6": 1.0,
+   "decap:U2:VOUT:C3": 1.0,
+   "decap:U2:VOUT:C4": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "kept_round": 1,
+  "rounds": [
+   {
+    "round": 0,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 4.97,
+    "blockers": [
+     {
+      "net": "GND",
+      "narrow_mm": 0.25,
+      "blockers": {}
+     },
+     {
+      "net": "VOUT",
+      "narrow_mm": 4.72,
+      "blockers": {
+       "track FB": 5.64,
+       "track GND": 4.78,
+       "via FB": 4.16,
+       "pad R1.2 FB": 2.09,
+       "pad U1.10 GND": 0.78,
+       "pad C9.2 GND": 0.39
+      }
+     }
+    ],
+    "placement": null
+   },
+   {
+    "round": 1,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 1.18,
+    "blockers": [
+     {
+      "net": "GND",
+      "narrow_mm": 1.18,
+      "blockers": {
+       "track VOUT": 1.31,
+       "track S0": 0.93,
+       "via S0": 0.93
+      }
+     }
+    ],
+    "placement": {
+     "displacement_mm": 0.583,
+     "displaced": {
+      "R1": {
+       "mm": 0.583,
+       "rot": 0.0
+      }
+     },
+     "loop_ratio": {
+      "decap:U1:VIN:C1": 1.0,
+      "decap:U1:VIN:C2": 1.0,
+      "decap:U1:VCC:C6": 1.0,
+      "decap:U2:VOUT:C3": 1.0,
+      "decap:U2:VOUT:C4": 1.0
+     },
+     "overlaps_after": [],
+     "outline_unchanged": true,
+     "extra_unresolved": [
+      {
+       "ref": "U1",
+       "reason": "fixed",
+       "areas": "push narrow 4.7 mm"
+      }
+     ]
+    },
+    "stop": "no movable blocker left (placement unchanged)"
+   }
+  ],
+  "extra_unresolved": [
+   {
+    "ref": "U1",
+    "reason": "fixed",
+    "areas": "push narrow 4.7 mm"
+   }
+  ]
+ },
+ "status": "ok"
+}

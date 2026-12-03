@@ -33,6 +33,25 @@ def board_rules(profile):
     return {k: v[0] for k, v in profile.get("board", {}).items()}
 
 
+def assembly(profile):
+    """{"reflow_ramp_k_s": K/s, "reflow_pasty_k": K} from the profile's optional "assembly" section ([value, source]
+    entries, like "board"); {} when the profile declares no reflow process."""
+    return {k: v[0] for k, v in (profile or {}).get("assembly", {}).items()
+            if k in ("reflow_ramp_k_s", "reflow_pasty_k")}
+
+
+def process_variables(profile, board_spec=None):
+    """Project text variables for the declared reflow process (the board spec wins over the profile):
+    HASLAM_REFLOW_RAMP (K/s), HASLAM_REFLOW_PASTY_K (K)."""
+    d = assembly(profile)
+    for k in ("reflow_ramp_k_s", "reflow_pasty_k"):
+        v = getattr(board_spec, k, None) if board_spec is not None else None
+        if v:
+            d[k] = v
+    names = {"reflow_ramp_k_s": "HASLAM_REFLOW_RAMP", "reflow_pasty_k": "HASLAM_REFLOW_PASTY_K"}
+    return {names[k]: f"{float(v):g}" for k, v in d.items() if v}
+
+
 def dru_rules(profile):
     """Custom-rule text for the limits the board setup cannot express (plated pads differ from vias)."""
     d = {k: v[0] for k, v in profile.get("dru", {}).items()}

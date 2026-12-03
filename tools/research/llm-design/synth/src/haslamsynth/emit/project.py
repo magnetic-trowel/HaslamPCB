@@ -156,7 +156,8 @@ def write_project(outdir, design, symtable, netclasses, slug=None, parts=None, f
         "net_settings": {},
         "pcbnew": {"page_layout_descr_file": ""},
         "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
-        "sheets": [], "text_variables": {"FAB_PROFILE": prof["name"]} if prof else {},
+        "sheets": [], "text_variables": {**({"FAB_PROFILE": prof["name"]} if prof else {}),
+                                         **FAB.process_variables(prof, bs)},
     }
     pro = netclasses.project_json(template)
     (outdir / f"{slug}.kicad_pro").write_text(json.dumps(pro, indent=2) + "\n")

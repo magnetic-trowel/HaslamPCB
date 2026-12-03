@@ -1,0 +1,128 @@
+{
+ "arm": "face_partner+rwrz",
+ "board": "ldo_sot23",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 31.4,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room face_partner /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/in/ldo_sot23.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/placement.json --cache $HOME/.cache/haslambench/power_room && /home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/board.kicad_pcb --seed 2 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/ldo_sot23/s2/report.json --post rewiden,zones --rip",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "copper_sliver": 2,
+  "silk_overlap": 11,
+  "silk_over_copper": 12,
+  "track_dangling": 1
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 40.22,
+   "narrow_mm": 22.47,
+   "neck_mm": 0.32,
+   "beyond_mm": 14.37,
+   "share_neck": 0.022353238052614317,
+   "deficit": 0.4381649085842006,
+   "min_width": 0.127,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 21.86,
+   "narrow_mm": 2.15,
+   "neck_mm": 0.0,
+   "beyond_mm": 10.84,
+   "share_neck": 0.0,
+   "deficit": 0.06408916987826731,
+   "min_width": 0.3,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 26.27,
+   "narrow_mm": 1.88,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.55,
+   "share_neck": 0.0,
+   "deficit": 0.062435554339817054,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.01247498992707988,
+  "deficit": 0.23389380505319707,
+  "share_x": 0.01247498992707988
+ },
+ "neck_mm_total": 0.32,
+ "narrow_mm_total": 26.5,
+ "start_necked": [
+  {
+   "routed": 37,
+   "failed": 0
+  }
+ ],
+ "placement": {
+  "mode": "face_partner",
+  "displacement_mm": 0.901,
+  "displaced": {
+   "C1": {
+    "mm": 0.901,
+    "rot": 180.0
+   },
+   "C2": {
+    "mm": 0.0,
+    "rot": 180.0
+   }
+  },
+  "loops_before": {
+   "decap:U1:VIN:C1": 10.206,
+   "decap:U1:VOUT:C2": 13.026
+  },
+  "loops_after": {
+   "decap:U1:VIN:C1": 8.161,
+   "decap:U1:VOUT:C2": 12.452
+  },
+  "loop_ratio": {
+   "decap:U1:VIN:C1": 0.8,
+   "decap:U1:VOUT:C2": 0.956
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "partners": [
+   {
+    "partner": "C1",
+    "pins": [
+     "U1.1",
+     "U1.2"
+    ],
+    "cost_before": 6.69,
+    "cost_after": 0.0,
+    "moved_mm": 0.9,
+    "rot": 270.0,
+    "pushed": []
+   },
+   {
+    "partner": "C2",
+    "pins": [
+     "U1.5"
+    ],
+    "cost_before": 5.33,
+    "cost_after": 0.0,
+    "moved_mm": 0.0,
+    "rot": 270.0,
+    "pushed": []
+   }
+  ]
+ },
+ "status": "ok"
+}

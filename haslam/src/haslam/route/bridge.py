@@ -128,6 +128,29 @@ DEFAULT_OPTS = dict(
     plane_cost=4.0,          # plane-layer trace cost for planes="cost"
     outer_surcharge=None,    # outer-layer trace cost per signal layer beyond two (None: Freerouting's 0.2)
     neckdown=False,          # Freerouting's neck-down at pins, floored at the board's legal minimum width
+    start_necked=True,       # the fork's autorouter.start_necked (its default true): a net whose connection once
+                             # needed the neck-width retry, or that has any trace narrower than its class when the
+                             # pass loop starts (translate.tie_pins' 0.05 mm pin ties count), routes every later
+                             # connection at the neck width without trying its class width. False: each connection
+                             # tries its class width first and necks alone (obd-solar 96x66: VBAT 0 -> 53 %,
+                             # VBUS 0 -> 81 % of length at class width on the first route)
+                             # (kept true here, so power_width_bench's baseline stays the production default;
+                             # the nd_nostart arm sets it false)
+    neck_rewiden=0,          # the fork's autorouter.neck_rewiden (HaslamPCB patch 06d2686-neck-rewiden; older builds
+                             # ignore it): after a connection routed at the neck width, re-widen its traces where they
+                             # clear. 0 off, 1 class width only, n > 1 also n - 1 widths between neck and class
+                             # (power_width_bench arms nd_rewiden, nd_rewiden3)
+    neck_rewiden_end=False,  # with neck_rewiden: re-widen once when Freerouting's routing ends (autorouter.neck_rewiden_end),
+                             # keeping the neck within neck_rewiden_keepout_um of every connection still open, instead of
+                             # after each necked connection (arms nd_rwend, nd_corridor_end)
+    neck_rewiden_keepout_um=2000,
+    neck_corridor_um=0,      # the fork's autorouter.neck_corridor_um (HaslamPCB patch): a necked retry first searches
+                             # a route with room for the class width beyond this radius (um) of the connection's pins,
+                             # laid at the neck (neck_rewiden widens it); else the plain neck. 0 off (arm nd_corridor)
+    fat_pins=False,          # DSN only: each small power pad's pin polygon grows by a breakout corridor to where its
+                             # class width fits (haslam.route.pad_stubs.fatten_dsn; power_width_bench arm fatpads)
+    neck_floor="min",        # neck_width_um: "min" (the largest legal minimum, as before) or "class" (at least the
+                             # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -304,6 +327,12 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         p.pad_shapes = opts.get("pad_shapes") or "kicad"
         tree = specctra.read(kdsn)
         report["translate"] = translate.apply(tree, p, info)
+        if opts.get("fat_pins"):
+            # landing polygons for small power pads (pad_stubs.fatten_dsn): DSN only, the real pads come back
+            from haslam.board.kicad_file import load as load_board
+            from . import pad_stubs
+            report["fat_pins"] = pad_stubs.fatten_dsn(tree, pad_stubs.plan(load_board(input_path, rules=True)), info)
+            log(f"fat pins: {report['fat_pins']}")
         report["permuted"] = translate.permute(tree, seed)
         report["plan"] = plan_summary(p)
         dsn = wd / "board.dsn"
@@ -733,7 +762,19 @@ def router_settings(p, opts, repair=False):
         s["fanout.enabled"] = "false"
     s["copper_to_edge_clearance_um"] = specctra.fmt(p.edge_clearance * 1000)
     if p.neck_width:
-        s["neck_width_um"] = specctra.fmt(p.neck_width * 1000)
+        nw = p.neck_width
+        if opts.get("neck_floor") == "class" and p.class_floor > nw:
+            nw = p.class_floor
+        s["neck_width_um"] = specctra.fmt(nw * 1000)
+    if not opts.get("start_necked", False):
+        s["autorouter.start_necked"] = "false"
+    if int(float(opts.get("neck_rewiden") or 0)) > 0:
+        s["autorouter.neck_rewiden"] = str(int(float(opts["neck_rewiden"])))
+        if opts.get("neck_rewiden_end"):
+            s["autorouter.neck_rewiden_end"] = "true"
+            s["autorouter.neck_rewiden_keepout_um"] = specctra.fmt(float(opts.get("neck_rewiden_keepout_um") or 0))
+    if float(opts.get("neck_corridor_um") or 0) > 0:
+        s["autorouter.neck_corridor_um"] = specctra.fmt(float(opts["neck_corridor_um"]))
     if p.min_width:
         # the fork's floor for every neck-down (pads, fanout, retries); older builds ignore it
         s["min_trace_width_um"] = specctra.fmt(p.min_width * 1000)
