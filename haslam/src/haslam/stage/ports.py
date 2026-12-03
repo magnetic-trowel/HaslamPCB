@@ -14,6 +14,11 @@ satellite nets. A port is a position s along the region's boundary (arc length, 
 
 negotiate(...) picks, per port, the s minimising internal + external price, with the external prices damped across
 rounds (PathFinder-style: present price x (1 + history)), and reports when the choice repeats (converged).
+
+Congestion is not converted to watts (no defensible rate exists): feed_congestion(...) prices a port position in mm^2
+of other nets' routing its feed is expected to displace (haslam.stage.resources.Demand, the board's own nets), and
+port_frontier(...) keeps the positions no other position beats on both watts and mm^2, for the placer and router to
+choose from with their own costs. negotiate(..., congestion=) reports the mm^2 of its choice beside the watts.
 """
 from __future__ import annotations
 
@@ -71,11 +76,13 @@ def menu(board, cell, info, region, currents, widths=None, step=0.5):
     return out
 
 
-def negotiate(curves, external, history=None, damp=0.5):
+def negotiate(curves, external, history=None, damp=0.5, congestion=None):
     """One round: {role: chosen (s, x, y, W_int, W_ext)} minimising internal + damped external price.
 
     curves: {role: [(s, x, y, W_int)]}; external: {role: callable (x, y) -> W_ext} from the placer/router this round;
-    history: {role: {s: accumulated price}} kept by the caller across rounds (PathFinder history), updated here."""
+    history: {role: {s: accumulated price}} kept by the caller across rounds (PathFinder history), updated here.
+    congestion: {role: callable (x, y) -> mm^2} (feed_congestion): the choice (still by watts) carries its mm^2 as a
+    sixth element, for the caller's report; port_frontier gives the watts / mm^2 trade-off itself."""
     history = history if history is not None else {}
     choice = {}
     for role, cur in curves.items():
@@ -91,6 +98,8 @@ def negotiate(curves, external, history=None, damp=0.5):
                 best = (s, x, y, wi, we, tot)
         if best is not None:
             choice[role] = best[:5]
+            if congestion and congestion.get(role):
+                choice[role] = best[:5] + (congestion[role](best[1], best[2]),)
             for s, x, y, wi in cur:
                 if f and not math.isinf(wi):
                     h[round(s, 3)] = h.get(round(s, 3), 0.0) + damp * (f(x, y) > 0)
@@ -99,3 +108,33 @@ def negotiate(curves, external, history=None, damp=0.5):
 
 def converged(prev, cur, tol_mm=0.5):
     return bool(prev) and set(prev) == set(cur) and all(abs(prev[r][0] - cur[r][0]) <= tol_mm for r in cur)
+
+
+def feed_congestion(demand, dest, width_mm, clearance_mm):
+    """External congestion hook: callable (x, y) -> mm^2 of other nets' routing (haslam.stage.resources.Demand) that a
+    feed of `width_mm` (other nets keep `clearance_mm` from it) from the port at (x, y) to `dest` (x, y) displaces, on
+    one copper layer. The straight segment is the shortest feed: a lower bound."""
+    from shapely.geometry import LineString
+
+    def f(x, y):
+        if math.dist((x, y), dest) < 1e-9:
+            return 0.0
+        return demand.displaced(LineString([(x, y), dest]).buffer(width_mm / 2 + clearance_mm))
+    return f
+
+
+def port_frontier(curve, external=None, congestion=None):
+    """[(s, x, y, W, mm2)]: the port positions of one role not dominated on (internal + external watts, congestion
+    mm^2); forbidden positions (infinite price) left out. external, congestion: callables (x, y) or None (0)."""
+    pts = []
+    for s, x, y, wi in curve:
+        if math.isinf(wi):
+            continue
+        pts.append((s, x, y, wi + (external(x, y) if external else 0.0), congestion(x, y) if congestion else 0.0))
+    pts.sort(key=lambda p: (p[3], p[4]))
+    out, best = [], math.inf
+    for p in pts:
+        if p[4] < best:
+            out.append(p)
+            best = p[4]
+    return out
