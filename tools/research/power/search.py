@@ -7,16 +7,33 @@ knobs (haslam.stage.cells member knobs + haslam.stage.copper settings), every tr
 
 Per cell: an Optuna study (multi-objective TPE with a constraints function; NSGA-II with --sampler nsga2) over
 KNOBS. A trial: knobs -> member poses (cells.poses) -> board written through pcbnew -> stage copper
-(copper.synthesize) -> KiCad DRC -> full evaluator (haslam.excite.evaluate). Objectives (both minimised): layout watts
-(haslam.stage.terms.cost_W) and the worst emission-side u among cable CM and supply noise (radiated needs the wideband
-evaluator: the `wideband` best Pareto members get it at the end). Constraints (feasible when <= 0): DRC no worse than
-the board as given (unconnected, error types), every other limit not above max(1, yardstick) (the yardstick is the
-board's own human stage, read from the scoreboard; it is a measuring stick only: no knob, pose or copper comes from it).
+(copper.synthesize) -> KiCad DRC -> resource account (haslam.stage.resources) -> full evaluator
+(haslam.excite.evaluate). Objectives (all minimised; --objectives picks them, in this order):
+
+- watts: layout watts (haslam.stage.terms.cost_W; thermal effects enter through it);
+- emission: the worst emission-side u among cable CM and supply noise (radiated needs the wideband evaluator);
+- resources: mm^2 of other nets' routing the stage is expected to displace on all copper layers (pours, tracks, every
+  via on every layer it passes, member pads, each grown by KiCad's clearance; weighted by the board's own routing
+  demand there: haslam.stage.resources), exact already at quote fidelity;
+- margin: the binding limit, max over overshoot, pickup, temp.junction of u / max(1, yardstick u): how close the
+  stage runs to the line it may not cross (the constraint below keeps it <= 1 + tol, so infeasible stays infeasible).
+
+Constraints (feasible when <= 0): DRC no worse than the board as given (unconnected, error types), every other limit
+not above max(1, yardstick) (the yardstick is the board's own human stage, read from the scoreboard; it is a
+measuring stick only: no knob, pose or copper comes from it). The Pareto output flags members that dominate the
+yardstick on every objective (PST10's parity reading); no knee or scalarisation is applied (the objectives are in
+different physical units and no rate between them is measured).
 The search starts at cells.DEFAULT and the copper defaults; never at the human poses. `batch` trials run in parallel
 worker processes (each holds one board evaluation in memory: declare --mem accordingly).
 
 Output: OUT_DIR/<board>.<cell>.trials.jsonl (one line per trial), OUT_DIR/<board>.<cell>.pareto.json, and the Pareto
 members' boards. Optuna is imported from PYTHONPATH (installed apart from the evaluator's venv).
+
+    search.py OUT_DIR BOARD --rerank-from DIR [--objectives ...]
+
+re-ranks the judged trials a search stored in DIR (no new evaluation): their resource account on the stored boards,
+the margin from their limit u, and the Pareto set under watts + emission against the one under --objectives
+(OUT_DIR/<board>.<cell>.rerank.json).
 """
 import argparse
 import json
@@ -39,6 +56,78 @@ COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16),
                 "rule_no_gnd_under_ind": (0, 1), "rule_sw_band_mm": (0.0, 2.0)}
 EMISSION = ("cable_cm", "supply")
 OTHER = ("overshoot", "pickup", "temp.junction")
+OBJECTIVES = ("watts", "emission", "resources", "margin")
+UNKNOWN = 1e3           # an objective not known at a trial's fidelity: never preferred
+FAILED = dict(watts=1e3, emission=1e6, resources=1e6, margin=1e6)
+
+
+def margin_u(u, ref, keys=OTHER):
+    """The binding limit: max over `keys` of u / max(1, yardstick u) (0 without any): <= 1 + tol is feasible (the
+    constraint _limits_ok); lower is more margin."""
+    return max([0.0] + [u[k] / max(1.0, ref.get(k, 0.0)) for k in keys if k in u and u[k] is not None])
+
+
+def objective_values(rec, objectives, fit=None):
+    """(values, constraints, fidelity) of a trial record for the study: full evaluation, quote only (watts from the
+    space-mapping fit, resources exact, emission and margin unknown) or failed."""
+    res = (rec.get("resources") or {}).get("objective_mm2")
+    if rec.get("fidelity") == "full" and rec.get("cost_W") is not None:
+        got = dict(watts=rec["cost_W"], emission=rec["emission_u"], margin=rec.get("margin_u", UNKNOWN),
+                   resources=FAILED["resources"] if res is None else res)
+        cons = [float(rec["drc_excess"]), float(rec.get("other_excess", 0.0))]
+        return [got[o] for o in objectives], cons, "full"
+    if rec.get("quote_W") is not None:
+        est = math.exp(fit[0] + fit[1] * math.log(rec["quote_W"])) if fit else rec["quote_W"]
+        rec["cost_est_W"] = est
+        got = dict(watts=est, emission=UNKNOWN, margin=UNKNOWN, resources=FAILED["resources"] if res is None else res)
+        return [got[o] for o in objectives], [0.0, 0.0], "quote"
+    return [FAILED[o] for o in objectives], [float(rec.get("drc_excess", 1.0) or 1.0), 1.0], "none"
+
+
+def nondominated(points):
+    """Indices of the points (tuples, all minimised) no other point dominates."""
+    out = []
+    for i, p in enumerate(points):
+        if not any(all(a <= b for a, b in zip(q, p)) and any(a < b for a, b in zip(q, p))
+                   for j, q in enumerate(points) if j != i):
+            out.append(i)
+    return out
+
+
+def dominates(vals, ref, objectives, tol=0.0):
+    """True when `vals` is no worse than `ref` on every objective (emission and margin within the relative tol);
+    None when the reference lacks one."""
+    if any(ref.get(o) is None for o in objectives):
+        return None
+    return all(vals[o] <= ref[o] * (1 + (tol if o in ("emission", "margin") else 0.0)) for o in objectives)
+
+
+def yardstick_values(ref, resources=None):
+    """The human stage's objective values from its scoreboard row (and its resource account, if made)."""
+    u = ref.get("limit_u") or {}
+    return dict(watts=ref.get("cost_W"),
+                emission=max([u[k] for k in EMISSION if u.get(k) is not None] + [0.0]) if u else None,
+                margin=margin_u(u, u) if u else None,
+                resources=None if resources is None else resources.get("objective_mm2"))
+
+
+_INPUT = {}
+
+
+def _input_board(src):
+    """The board as given, loaded once per worker process (stage items are what a trial board adds to it)."""
+    if src not in _INPUT:
+        from haslam.board.kicad_file import load
+        _INPUT[src] = load(src)
+    return _INPUT[src]
+
+
+def stage_resources(board_path, src, cell, fills=None):
+    """haslam.stage.resources account of the stage on `board_path` (against the input board `src`): (summary, full)."""
+    from haslam.board.kicad_file import load
+    from haslam.stage import resources as RS
+    acc = RS.of_trial(load(board_path), _input_board(src), cell, fills=fills)
+    return RS.summary(acc), acc
 
 
 def _limits_ok(u, ref, keys, tol):
@@ -110,6 +199,11 @@ def trial_stage(args):
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
+            try:                                 # geometry only: exact at every fidelity
+                rec["resources"], acc = stage_resources(dst, src, cell, fills=fills)
+                rec["resources"]["layers"] = acc["layers"]
+            except Exception as e:  # noqa: BLE001
+                rec["resources_error"] = f"{type(e).__name__}: {e}"[:300]
             rows = quote_cells(str(dst), intent=facts, drc=rec["drc_path"], log=lambda *a: None, only=[cell["id"]])
             r = next((x for x in rows if T._is_cell(x.get("source"), cell["id"])), None) or {}
             rec["quote"] = {k: r.get(k) for k in ("state", "L_nH", "R_mohm")}
@@ -306,6 +400,7 @@ def trial_judge(args):
         rec["terms"]["loss.copper"] = sum(n["typ"] or 0.0 for n in v["board"].get("loss.copper") or [])
         rec["emission_u"] = max([rec["limit_u"].get(k, 0.0) for k in EMISSION] + [0.0])
         rec["other_excess"] = _limits_ok(rec["limit_u"], ref_u, OTHER, tol)
+        rec["margin_u"] = margin_u(rec["limit_u"], ref_u)
         rec["fidelity"] = "full"
     except Exception as e:  # noqa: BLE001
         rec["judge_error"] = f"{type(e).__name__}: {e}"[:300]
@@ -323,6 +418,64 @@ def _fit(pairs):
     y = np.log([f for _, f in pairs])
     b, a = np.polyfit(x, y, 1)
     return float(a), float(b)
+
+
+def rerank(a, objectives):
+    """--rerank-from: the judged, feasible trials of a stored search, ranked under watts + emission and under
+    `objectives` (resource account on each stored board, margin from its limit u against the stored yardstick)."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.stage import resources as RS
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    src = str(CORPUS / "boards" / a.board / "board.kicad_pcb")
+    b = load(src)
+    fills = None
+    try:
+        fills = _fills(src)
+    except Exception as e:  # noqa: BLE001 (no KiCad: other nets' zones by outline, an upper bound)
+        print(f"no KiCad fills ({type(e).__name__}: {e}); zones by outline", file=sys.stderr)
+    cells = [c for c in build(b, facts=False).get("structures") or [] if c.get("kind") == "commutation_cell"]
+    if a.cells:
+        cells = [c for c in cells if c["id"] in set(a.cells.split(","))]
+    for cell in cells:
+        tag = f"{a.board}.{cell['id'].replace(':', '_')}"
+        tp = Path(a.rerank_from) / f"{tag}.trials.jsonl"
+        if not tp.exists():
+            continue
+        pj = Path(a.rerank_from) / f"{tag}.pareto.json"
+        ref = (json.loads(pj.read_text()).get("yardstick") or {}) if pj.exists() else {}
+        ref_u = ref.get("limit_u") or {}
+        demand = RS.demand_of(b, cell)
+        human = RS.summary(RS.of_human(b, cell, margin=1.0, fills=fills, demand=demand))
+        yard = yardstick_values(ref, human)
+        rows = []
+        for line in open(tp):
+            r = json.loads(line)
+            if r.get("fidelity") != "full" or r.get("cost_W") is None or not r.get("board") \
+                    or not os.path.exists(r["board"]):
+                continue
+            feasible = r.get("drc_excess", 1) == 0 and (r.get("other_excess") or 0.0) <= 0
+            bt = load(r["board"])
+            acc = RS.of_trial(bt, b, cell, fills=fills, demand=RS.demand_of(bt, cell))
+            v = dict(watts=r["cost_W"], emission=r["emission_u"], margin=margin_u(r["limit_u"], ref_u),
+                     resources=acc["objective_mm2"])
+            rows.append(dict(trial=r.get("trial"), library_template=r.get("library_template"), feasible=feasible,
+                             objectives=v, resources=RS.summary(acc), n_vias_knob=(r.get("knobs") or {}).get("n_vias"),
+                             board=r["board"]))
+        feas = [x for x in rows if x["feasible"]]
+        two = nondominated([(x["objectives"]["watts"], x["objectives"]["emission"]) for x in feas])
+        full = nondominated([tuple(x["objectives"][o] for o in objectives) for x in feas])
+        for i, x in enumerate(feas):
+            x["pareto_watts_emission"] = i in two
+            x["pareto_objectives"] = i in full
+            x["dominates_yardstick"] = dominates(x["objectives"], yard, objectives, a.tol)
+        json.dump(dict(board=a.board, cell=cell["id"], objectives=objectives, yardstick=dict(objectives=yard,
+                       resources=human), judged=len(rows), feasible=len(feas),
+                       pareto_watts_emission=[feas[i]["trial"] for i in two],
+                       pareto_objectives=[feas[i]["trial"] for i in full], trials=rows),
+                  open(out / f"{tag}.rerank.json", "w"), indent=1, default=str)
+    return 0
 
 
 def main(argv=None):
@@ -354,10 +507,22 @@ def main(argv=None):
                     help="operating facts JSON (haslam.intent facts: cells.<id>.I_out_A, V_in_V, V_out_V, V_V, f_sw_Hz, "
                          "nets...) given to the evaluator, the cell quote and the pose targets alike (default: none, "
                          "the evaluator reads the board's own facts as before)")
+    ap.add_argument("--objectives", default=",".join(OBJECTIVES),
+                    help="comma list of the study's objectives, in order, from " + ",".join(OBJECTIVES) +
+                         " (watts,emission: the search as before)")
+    ap.add_argument("--rerank-from", default="",
+                    help="no search: re-rank the judged trials stored in this directory (resource account on the "
+                         "stored boards, margin from their limit u) and write OUT_DIR/<board>.<cell>.rerank.json")
     ap.add_argument("--set-value", action="append", default=[], metavar="REF=VALUE",
                     help="a part's value on the searched copy of the board (e.g. the inductor a ripple requirement "
                          "sizes, L1=2.2uH); the evaluator and the pose targets read part values from the board")
     a = ap.parse_args(argv)
+    objectives = [o for o in a.objectives.split(",") if o]
+    bad = [o for o in objectives if o not in OBJECTIVES] + (["watts"] if "watts" not in objectives else [])
+    if bad or len(set(objectives)) != len(objectives):
+        ap.error(f"--objectives: {a.objectives!r} (names from {OBJECTIVES}, watts required, each once)")
+    if a.rerank_from:
+        return rerank(a, objectives)
     import optuna
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
@@ -402,7 +567,7 @@ def main(argv=None):
 
         sampler = (optuna.samplers.NSGAIISampler(seed=a.seed, constraints_func=constraints) if a.sampler == "nsga2"
                    else optuna.samplers.TPESampler(seed=a.seed, constraints_func=constraints, multivariate=True))
-        study = optuna.create_study(directions=["minimize", "minimize"], sampler=sampler)
+        study = optuna.create_study(directions=["minimize"] * len(objectives), sampler=sampler)
         space = dict({**C.KNOBS, **COPPER_KNOBS})
         if a.physical_ranges:
             space.update(physical_ranges(b, cell))
@@ -476,17 +641,10 @@ def main(argv=None):
                         pairs.append((r["quote_W"], r["cost_W"]))
                 fit = _fit(pairs)
                 for t, rec in zip(trials, staged):
-                    full = rec.get("fidelity") == "full" and rec.get("cost_W") is not None
-                    if full:
-                        vals = [rec["cost_W"], rec["emission_u"]]
-                        cons = [float(rec["drc_excess"]), float(rec.get("other_excess", 0.0))]
-                    elif rec.get("quote_W") is not None:
-                        est = math.exp(fit[0] + fit[1] * math.log(rec["quote_W"])) if fit else rec["quote_W"]
-                        rec["fidelity"], rec["cost_est_W"] = "quote", est
-                        vals = [est, 1e3]                    # emission unknown at quote fidelity: never preferred
-                        cons = [0.0, 0.0]
-                    else:
-                        vals, cons = [1e3, 1e6], [float(rec.get("drc_excess", 1.0) or 1.0), 1.0]
+                    vals, cons, fid = objective_values(rec, objectives, fit)
+                    full = fid == "full"
+                    if fid == "quote":
+                        rec["fidelity"] = "quote"
                     t.set_user_attr("constraints", cons)
                     t.set_user_attr("fidelity", rec.get("fidelity", "none"))
                     study.tell(t, vals)
@@ -498,15 +656,33 @@ def main(argv=None):
                     with open(log_path, "a") as fh:
                         fh.write(json.dumps(rec, default=str) + "\n")
                 done += len(trials)
-        pareto = [dict(trial=t.number, values=t.values, knobs=t.params) for t in study.best_trials
+        by_trial = {}
+        for line in open(log_path):
+            r = json.loads(line)
+            if isinstance(r.get("trial"), int):
+                by_trial[r["trial"]] = r
+        pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(objectives, t.values)), knobs=t.params,
+                       resources=(by_trial.get(t.number) or {}).get("resources"),
+                       board=(by_trial.get(t.number) or {}).get("board"))
+                  for t in study.best_trials
                   if all(c <= 0 for c in t.user_attrs.get("constraints", [1])) and t.user_attrs.get("fidelity") == "full"]
         libs = [r for r in lib_recs if r.get("cost_W") is not None and r.get("other_excess", 1) <= 0]
         lib_ref = min(libs, key=lambda r: r["cost_W"]) if libs else None
+        try:                                       # the yardstick's resources: the human stage's copper, measured
+            from haslam.stage import resources as RS
+            human_res = RS.summary(RS.of_human(b, cell, margin=1.0, fills=_fills(str(src))))
+        except Exception as e:  # noqa: BLE001
+            human_res = dict(error=f"{type(e).__name__}: {e}"[:300])
+        yard = yardstick_values(ref, human_res if "error" not in human_res else None)
         for p_ in pareto:                          # PST10: does the search stage dominate the library stage?
             p_["dominates_library"] = None if lib_ref is None else bool(
-                p_["values"][0] <= lib_ref["cost_W"] and p_["values"][1] <= lib_ref["emission_u"] * (1 + a.tol))
+                p_["objectives"]["watts"] <= lib_ref["cost_W"]
+                and p_["objectives"].get("emission", lib_ref["emission_u"]) <= lib_ref["emission_u"] * (1 + a.tol))
+            p_["dominates_yardstick"] = dominates(p_["objectives"], yard, objectives, a.tol)
         from haslam.stage.library import context as _ctx
-        json.dump(dict(board=a.board, cell=cell["id"], yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u),
+        json.dump(dict(board=a.board, cell=cell["id"], objectives=objectives,
+                       yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref_u, resources=human_res,
+                                      objectives=yard),
                        target_context=_ctx(b, cell), options=dict(library_seed=a.library_seed,
                                                                   library_origins=a.library_origins,
                                                                   physical_ranges=a.physical_ranges,
