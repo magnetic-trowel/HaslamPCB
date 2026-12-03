@@ -578,7 +578,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         sys_dc = {}                          # built by the first solve that needs it (_dc_system)
         harms += _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, log, obs_out=observations,
                            system=sys_dc)
-        if (dcp.loads or dcp.self_loads) and not any(n.startswith(("DC: copper open", DC_UNBALANCED)) for n in notes):
+        # the heat band runs on the rails the DC band computed (an open rail's loads left out, DC_OPEN_RAILS)
+        if (dcp.loads or dcp.self_loads) and not any(n.startswith(("DC: copper open", DC_UNBALANCED))
+                                                     and not n.startswith(DC_OPEN_RAILS) for n in notes):
             # part temperatures from the board's own heat flow, and each part's loss (haslam.excite.heat)
             from . import heat as HT
             harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, [0.0] * ncp, notes,
@@ -684,6 +686,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     return dict(board=path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
                 ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 bands={k: v for k, v in bands.items()}, rings=rings,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
@@ -953,6 +956,47 @@ def print_total(t):
 # the DC band's notes that void the score: an open flow, or load/source currents left out of the copper
 DC_UNBALANCED = "DC: the plan's current does not balance"
 DC_VOID = ("DC: copper open", "DC: pads outside the copper model", DC_UNBALANCED)
+# copper open on some rails only: their loads are left out and the other rails computed (the note starts with
+# "DC: copper open", so the total stays incomplete); the band is dropped whole only when no load is left
+DC_OPEN_RAILS = "DC: copper open on"
+OPEN_PASSES = 8          # solves at most: each pass leaves out the loads of the open pieces it found
+
+
+def open_loads(dcp, info, net_of):
+    """(loads, rails) an open DC solve leaves out. An open piece of copper that holds none of its rail's source pads
+    (the feed's output, or for a ground piece the feeds' ground pads) is cut off its source: the loads with a pad in
+    it are left out, and so are the loads on rails fed from it (a regulator whose input pad lies in it). The loads
+    in the source's own piece stay (their current then balances there). Without such a piece, every load on the
+    open pieces' rails (on them, fed from them or returning into them) is left out. ([], []) when none: the band
+    is then not computed."""
+    src = {}                                    # pad -> rails it sources (feed outputs; feed grounds for grounds)
+    for r, f in dcp.feeds.items():
+        for t in (f.get("out") or []) + (f.get("entry") or []):
+            src.setdefault(t, set()).add(r)
+        for t in f.get("gnd") or []:
+            src.setdefault(t, set()).add(net_of.get(t))
+    cut, fed_from = set(), set()                # pads in pieces cut off their source; rails whose feed input is cut
+    for isl in info.get("open_islands") or []:
+        ts = set(isl["terms"])
+        if any(src.get(t, set()) & {net_of.get(t)} for t in ts):
+            continue
+        cut |= ts
+        fed_from |= {r for r, f in dcp.feeds.items() if ts & set(f.get("inp") or [])}
+    out = []
+    if cut or fed_from:
+        for ld in dcp.loads:
+            chain = set(DC._chain(dcp, ld["rail"]))
+            if cut & (set(ld.get("sup") or []) | set(ld.get("gnd") or [])) or chain & fed_from:
+                out.append(ld)
+    if not out:
+        terms = {t for isl in info.get("open_islands") or [] for t in isl["terms"]}
+        nets = {net_of.get(t) for t in terms} - {None} - set(dcp.grounds)
+        bad = {n for n in nets if n in dcp.feeds or any(ld["rail"] == n for ld in dcp.loads)}
+        for ld in dcp.loads:
+            chain = set(DC._chain(dcp, ld["rail"])) | {ld["rail"]} | ({ld["ret"]} if ld.get("ret") else set())
+            if chain & bad:
+                out.append(ld)
+    return out, sorted({ld["rail"] for ld in out})
 
 
 def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, log, ac_copper=None, obs_out=None,
@@ -974,35 +1018,58 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
                 cv[s.name] = {k[1]: v for k, v in cps[s.name][c].items()}
         cvs.append(cv)
     m = bm.m
-    raw, bad = [], []
-    for cv in cvs:
-        lost = []
-        raw.append(DC.injections(dcp, cv, lost))
-        bad += [x for x in DC.imbalance(dcp, raw[-1], lost) if x not in bad]
-    if bad:
-        # a plan whose current does not balance is no power flow: the solve would call it open copper (or absorb a
-        # small error as a cut-off pad). Said as what it is, and the band is not computed
-        notes.append(f"{DC_UNBALANCED}: {'; '.join(bad[:4])}{'; ...' if len(bad) > 4 else ''}: the DC band is not computed")
-        return []
-    out_ = sorted({p for inj in raw for p in inj if p not in m.terminals})
-    if out_:
-        notes.append(f"DC: pads outside the copper model ({', '.join(out_[:6])}): their currents are left out")
-    injs = [{p: a for p, a in inj.items() if p in m.terminals} for inj in raw]
     net_of = {f"{fp.ref}.{p.number}": p.net for fp in b.footprints for p in fp.pads}
-    if not any(injs):
-        notes.append("DC: no rail with a source and a load; the DC band is empty")
-        return []
-    t_band = time.time()
-    res = ES.potentials_many(m, injs, 0.0, net=net_dc, op=op_dc, light=True,
-                             system=_dc_system(system, op_dc) if isinstance(system, dict) else system)
-    log("solver: " + _solver_line(_solver_row(0.0, res, time.time() - t_band, band="dc")))
-    trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
-    loss, drops, heat = [], {}, []
-    for c, (V, info) in enumerate(res):
-        if V is None:
+    dcp.open_rails = {}
+    for _ in range(OPEN_PASSES):
+        raw, bad = [], []
+        for cv in cvs:
+            lost = []
+            raw.append(DC.injections(dcp, cv, lost))
+            bad += [x for x in DC.imbalance(dcp, raw[-1], lost) if x not in bad]
+        if bad:
+            # a plan whose current does not balance is no power flow: the solve would call it open copper (or absorb a
+            # small error as a cut-off pad). Said as what it is, and the band is not computed
+            notes.append(f"{DC_UNBALANCED}: {'; '.join(bad[:4])}{'; ...' if len(bad) > 4 else ''}: the DC band is not "
+                         f"computed")
+            return []
+        out_ = sorted({p for inj in raw for p in inj if p not in m.terminals})
+        if out_ and not dcp.open_rails:
+            notes.append(f"DC: pads outside the copper model ({', '.join(out_[:6])}): their currents are left out")
+        injs = [{p: a for p, a in inj.items() if p in m.terminals} for inj in raw]
+        if not any(injs):
+            notes.append("DC: no rail with a source and a load" + (" left (every rail is open)" if dcp.open_rails else "")
+                         + "; the DC band is empty")
+            return []
+        t_band = time.time()
+        res = ES.potentials_many(m, injs, 0.0, net=net_dc, op=op_dc, light=True,
+                                 system=_dc_system(system, op_dc) if isinstance(system, dict) else system)
+        log("solver: " + _solver_line(_solver_row(0.0, res, time.time() - t_band, band="dc")))
+        info = next((i for V, i in res if V is None), None)
+        if info is None:
+            break
+        # copper open on some rails (an unrouted connection, a fill island): the loads whose current has no way
+        # through it are left out and the rest of the board is solved again; one open rail no longer voids the DC
+        # and heat bands of every other rail (the total stays incomplete: the open rail's harms are missing)
+        drop, rails = open_loads(dcp, info, net_of)
+        if not drop:
             notes.append(f"DC: copper open: {open_note(info, net_of)} (unrouted, or a path "
                          f"only through a part that is open at DC): the DC band is not computed")
             return []
+        for r in rails:
+            dcp.open_rails.setdefault(r, dict(note=open_note(info, net_of), loads=[]))
+        for ld in drop:
+            dcp.open_rails.setdefault(ld["rail"], dict(note=open_note(info, net_of), loads=[]))["loads"].append(
+                f"{ld['ref']}@{ld['rail']}")
+        dcp.loads = [ld for ld in dcp.loads if not any(ld is x for x in drop)]
+        notes.append(f"{DC_OPEN_RAILS} {', '.join(rails)}: {open_note(info, net_of)} (unrouted, or a path only through a "
+                     f"part that is open at DC): {', '.join(sorted({ld['ref'] + '@' + ld['rail'] for ld in drop}))} "
+                     f"left out of the DC and heat bands; the other rails are computed")
+    else:
+        notes.append(f"DC: copper open after {OPEN_PASSES} passes: the DC band is not computed")
+        return []
+    trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
+    loss, drops, heat = [], {}, []
+    for c, (V, info) in enumerate(res):
         ob = DC.observe(dcp, cvs[c], V, info, tracks=trk)
         if ac_copper is not None:
             u_, P_, bud = ob["loss"]
