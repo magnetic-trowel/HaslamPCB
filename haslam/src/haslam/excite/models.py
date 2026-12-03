@@ -332,6 +332,9 @@ def build(board, brief=None):
     for fp in board.footprints:
         for p in fp.pads:
             bd.pad_xy.setdefault(f"{fp.ref}.{p.number}", transform.pad_xy(fp, p))
+    # each part's largest drill (mm): a connector's class rating where its name gives none (haslam.excite.loads)
+    bd._drill = {fp.ref: max([float(p.drill or 0.0) for p in fp.pads if isinstance(p.drill, (int, float))] or [0.0])
+                 for fp in board.footprints}
     _port_supplies(bd)
     return bd
 

@@ -270,7 +270,10 @@ def test_the_inductor_ripple_copper_loss_matches_a_hand_estimate(tmp):
     (ob,) = _obs(ev, "loss.copper_ac")
     R1 = ob["scope"]["R_eff_ohm"][0]
     assert 7e-3 < R1 < 12e-3
-    dI = 12.0 * 0.275 * 0.725 / (ob["scope"]["L_H"] * 1.1e6)
+    # the fixture states no load: the stage runs at its assumed load (haslam.excite.loads, 0.2 A), where the CCM ripple
+    # (0.46 A) would exceed 2 I: the ripple is capped at the DCM boundary 2 I, as the evaluator caps it
+    I = next(r["typ"] for r in ev["ledger"] if str(r["subject"]).startswith("cell:") and r["name"] == "I_A")
+    dI = min(12.0 * 0.275 * 0.725 / (ob["scope"]["L_H"] * 1.1e6), 2 * I)
     assert ob["values"][0] == pytest.approx(dI ** 2 / 12 * R1, rel=0.03)       # the harmonics add a little
     st = OB.evaluate(ev, {"terms": [{"id": "P1", "tier": "cost", "obs": "loss.copper", "rate": "1 mW_eq/mW", "why": "dc"}]})
     row = next(r for r in st["terms"] if r["id"] == "P1ac")
