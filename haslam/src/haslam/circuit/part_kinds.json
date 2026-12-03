@@ -1,0 +1,1384 @@
+{
+ "_doc": "Part identities from the datasheet library (tools/research/physics/build_part_kinds.py): match is a case-insensitive part-number regex (haslam.excite.beliefs.match_rank rules), subtype the haslam IC subtype the datasheet states. Generated; edit the library, not this file.",
+ "parts": [
+  {
+   "match": "(?i)^(LM|L|MC|uA|KA)?7805",
+   "part": "LM7805 (7805, 5 V 1 A fixed regulator)",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LM7805 (7805, 5 V 1 A fixed regulator) datasheet library copy pdf/lm7805.pdf"
+  },
+  {
+   "match": "(?i)^(L|MC|UA)?78L33",
+   "part": "L78L33",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "STMicroelectronics L78L33 datasheet https://media.digikey.com/pdf/Data%20Sheets/ST%20Microelectronics%20PDFS/L78L.pdf"
+  },
+  {
+   "match": "(?i)^AAT1217(ICA|IGU)?-3\\.3",
+   "part": "AAT1217ICA-3.3",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Advanced Analogic Technologies (AnalogicTech, now Skyworks Solutions) AAT1217ICA-3.3 datasheet https://basicaodaeletronica.com.br/smd/pdfs/aat1217_analogic.pdf"
+  },
+  {
+   "match": "(?i)^ADP150",
+   "part": "ADP150-1.8",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Analog Devices ADP150-1.8 datasheet https://store.comet.bg/download-file.php?id=26483"
+  },
+  {
+   "match": "(?i)^ADP2384",
+   "part": "ADP2384",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Analog Devices ADP2384 datasheet https://atta.szlcsc.com/upload/public/pdf/source/20180424/C208277_E3FB7E20F1B92FC337461D835F81F912.pdf"
+  },
+  {
+   "match": "(?i)^ADP7142",
+   "part": "ADP7142AUJZ-5.0",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Analog Devices ADP7142AUJZ-5.0 datasheet https://static.chipdip.ru/lib/362/DOC011362127.pdf"
+  },
+  {
+   "match": "(?i)^AMS1117([-_ ]?3[.-]?3)?\\b",
+   "part": "AMS1117-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Advanced Monolithic Systems AMS1117-3.3 datasheet http://www.advanced-monolithic.com/pdf/ds1117.pdf"
+  },
+  {
+   "match": "(?i)^AP2112",
+   "part": "AP2112K-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2112K-3.3 datasheet https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
+  {
+   "match": "(?i)^AP2112K?-1\\.8",
+   "part": "AP2112K-1.8",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2112K-1.8 datasheet https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
+  {
+   "match": "(?i)^AP2112K?-?1\\.8",
+   "part": "AP2112K-1.8",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2112K-1.8 datasheet https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
+  {
+   "match": "(?i)^AP2112K?-?3\\.?3",
+   "part": "AP2112K-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2112K-3.3 datasheet https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
+  {
+   "match": "(?i)^AP2112K?-?3[.-]?3",
+   "part": "AP2112K-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2112K-3.3 datasheet https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+  },
+  {
+   "match": "(?i)^AP2127K?-?3\\.?3",
+   "part": "AP2127K-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP2127K-3.3 datasheet https://www.diodes.com/assets/Datasheets/AP2127.pdf"
+  },
+  {
+   "match": "(?i)^AP2151(?!A|D)",
+   "part": "AP2151",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Diodes Incorporated AP2151 datasheet https://www.diodes.com/assets/Datasheets/AP2141-51.pdf"
+  },
+  {
+   "match": "(?i)^AP2265[23]A?(W6|FDZ)?",
+   "part": "AP22652W6",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Diodes Incorporated AP22652W6 datasheet https://www.diodes.com/assets/Datasheets/AP22652_AP22653.pdf (copy already in library as pdf/ap22653w6.pdf)"
+  },
+  {
+   "match": "(?i)^AP22653",
+   "part": "AP22653W6-7",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Diodes Incorporated AP22653W6-7 datasheet https://www.diodes.com/assets/Datasheets/AP22652_53.pdf"
+  },
+  {
+   "match": "(?i)^AP3012",
+   "part": "AP3012",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP3012 datasheet https://www.diodes.com/assets/Datasheets/AP3012.pdf"
+  },
+  {
+   "match": "(?i)^AP3015(?!A)",
+   "part": "AP3015",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated (BCD Semiconductor) AP3015 datasheet https://www.diodes.com/assets/Datasheets/AP3015_A.pdf"
+  },
+  {
+   "match": "(?i)^AP3032",
+   "part": "AP3032",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated (document BCD Semiconductor) AP3032 datasheet https://www.diodes.com/assets/Datasheets/AP3032.pdf"
+  },
+  {
+   "match": "(?i)^AP3402",
+   "part": "AP3402",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP3402 datasheet https://www.diodes.com/assets/Datasheets/AP3402.pdf"
+  },
+  {
+   "match": "(?i)^AP5726",
+   "part": "AP5726",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP5726 datasheet https://www.diodes.com/assets/Datasheets/AP5726.pdf"
+  },
+  {
+   "match": "(?i)^AP62301",
+   "part": "AP62301 (TSOT26, orderable AP62301WU-7)",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP62301 (TSOT26, orderable AP62301WU-7) datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf"
+  },
+  {
+   "match": "(?i)^AP6230[01]",
+   "part": "AP62301WU-7",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP62301WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf"
+  },
+  {
+   "match": "(?i)^AP63203WU-7",
+   "part": "AP63203WU-7",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP63203WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+  },
+  {
+   "match": "(?i)^AP63203WU",
+   "part": "AP63203WU",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP63203WU datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+  },
+  {
+   "match": "(?i)^AP63205",
+   "part": "AP63205",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP63205 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+  },
+  {
+   "match": "(?i)^AP64060WU",
+   "part": "AP64060WU-7",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP64060WU-7 datasheet https://datasheet.lcsc.com/datasheet/pdf/5bd14579caf9725a17ae9bed47e368e5.pdf"
+  },
+  {
+   "match": "(?i)^AP64501SP",
+   "part": "AP64501SP-13",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated AP64501SP-13 datasheet https://www.diodes.com/assets/Datasheets/AP64501.pdf"
+  },
+  {
+   "match": "(?i)^AP7330",
+   "part": "AP7330-W5-7",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP7330-W5-7 datasheet https://www.diodes.com/assets/Datasheets/AP7330.pdf"
+  },
+  {
+   "match": "(?i)^AP7335",
+   "part": "AP7335-WG-7",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AP7335-WG-7 datasheet https://www.diodes.com/assets/Datasheets/AP7335.pdf"
+  },
+  {
+   "match": "(?i)^ATmega2560",
+   "part": "ATmega2560-16AU",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip (Atmel) ATmega2560-16AU datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf"
+  },
+  {
+   "match": "(?i)^ATmega328",
+   "part": "ATmega328",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip (Atmel) ATmega328 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf"
+  },
+  {
+   "match": "(?i)^ATmega32U4",
+   "part": "ATmega32U4-MU",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip (Atmel) ATmega32U4-MU datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf"
+  },
+  {
+   "match": "(?i)^ATSAMD21G",
+   "part": "ATSAMD21G18",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip (Atmel) ATSAMD21G18 datasheet https://static.chipdip.ru/lib/830/DOC012830249.pdf"
+  },
+  {
+   "match": "(?i)^AXP209",
+   "part": "AXP209",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "X-Powers AXP209 datasheet https://store.comet.bg/download-file.php?id=6622"
+  },
+  {
+   "match": "(?i)^AZ1117[A-Z]?-?3\\.?3",
+   "part": "AZ1117-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated AZ1117-3.3 datasheet https://www.diodes.com/assets/Datasheets/AZ1117.pdf"
+  },
+  {
+   "match": "(?i)^BD90610U?EFJ",
+   "part": "BD90610EFJ-C",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "ROHM Semiconductor BD90610EFJ-C datasheet https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd906xxefj-c-e.pdf"
+  },
+  {
+   "match": "(?i)^BQ24193",
+   "part": "BQ24193",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "Texas Instruments BQ24193 datasheet https://www.ti.com/lit/ds/symlink/bq24193.pdf"
+  },
+  {
+   "match": "(?i)^CC1352R1F3",
+   "part": "CC1352R1F3RGZ",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Texas Instruments CC1352R1F3RGZ datasheet https://www.ti.com/lit/ds/symlink/cc1352r.pdf"
+  },
+  {
+   "match": "(?i)^CC6-1212DF-E",
+   "part": "CC6-1212DF-E",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "TDK-Lambda CC6-1212DF-E datasheet https://static.chipdip.ru/lib/880/DOC031880362.pdf"
+  },
+  {
+   "match": "(?i)LIF-?MD6000",
+   "part": "LIF-MD6000-6JMG80I",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Lattice Semiconductor LIF-MD6000-6JMG80I datasheet https://www.latticesemi.com/api/document/download?id=51662"
+  },
+  {
+   "match": "(?i)^ESP32\\b",
+   "part": "ESP32 (QFN48 chip variants, e.g. ESP32-D0WD-V3)",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Espressif Systems ESP32 (QFN48 chip variants, e.g. ESP32-D0WD-V3) datasheet https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+  },
+  {
+   "match": "(?i)^ETA3410",
+   "part": "ETA3410D2I-T",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "ETA Semiconductor (ETA Solutions) ETA3410D2I-T datasheet https://atta.szlcsc.com/upload/public/pdf/source/20250320/DD65C5A769E8932264B9FDB8123B501F.pdf"
+  },
+  {
+   "match": "(?i)^FAN4860",
+   "part": "FAN4860UMP5X",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "onsemi FAN4860UMP5X datasheet https://www.onsemi.com/download/data-sheet/pdf/fan4860-d.pdf"
+  },
+  {
+   "match": "(?i)^FPF2286",
+   "part": "FPF2286UCX",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "onsemi FPF2286UCX datasheet https://cdn.eicom.ru/media/PDF/1482096.pdf"
+  },
+  {
+   "match": "(?i)^HT7733A",
+   "part": "HT7733A",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Holtek Semiconductor HT7733A datasheet https://atta.szlcsc.com/upload/public/pdf/source/20170919/C131130_1505787255198976996.pdf"
+  },
+  {
+   "match": "(?i)^(MIMXRT|IMX[-_ ]?RT)1010",
+   "part": "i.MX RT1010",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "NXP i.MX RT1010 datasheet https://datasheet4u.com/pdf/1515962/IMXRT1010CEC.pdf"
+  },
+  {
+   "match": "(?i)^(LM|L|MC|UA)?7805",
+   "part": "L7805",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "STMicroelectronics L7805 datasheet https://www.st.com/resource/en/datasheet/l78.pdf"
+  },
+  {
+   "match": "(?i)^L78L18",
+   "part": "L78L18ACUTR",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "STMicroelectronics L78L18ACUTR datasheet https://static.chipdip.ru/lib/045/DOC028045411.pdf"
+  },
+  {
+   "match": "(?i)^L78L33",
+   "part": "L78L33",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "STMicroelectronics L78L33 datasheet https://www.thierry-lequeu.fr/data/78L33.pdf"
+  },
+  {
+   "match": "(?i)^LD1117S?33",
+   "part": "LD1117S33TR",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "STMicroelectronics LD1117S33TR datasheet https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20(converters)/LD1117%20-%20Linear%20Regulator%20-%20ST.pdf"
+  },
+  {
+   "match": "(?i)^(LM|NCP|AZ)?1117-?5(\\.0)?",
+   "part": "LM1117-5.0",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LM1117-5.0 datasheet https://www.ti.com/lit/ds/symlink/lm1117.pdf"
+  },
+  {
+   "match": "(?i)^LM1117",
+   "part": "LM1117DT-5.0/NOPB",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LM1117DT-5.0/NOPB datasheet https://www.ti.com/lit/ds/symlink/lm1117.pdf"
+  },
+  {
+   "match": "(?i)^LM2576",
+   "part": "LM2576TV-5G (LM2576 5.0 V fixed, TO-220 5-lead)",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "onsemi LM2576TV-5G (LM2576 5.0 V fixed, TO-220 5-lead) datasheet https://www.ti.com/lit/ds/symlink/lm2576.pdf"
+  },
+  {
+   "match": "(?i)^LM2623(?!A)",
+   "part": "LM2623",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LM2623 datasheet https://www.ti.com/lit/ds/symlink/lm2623.pdf"
+  },
+  {
+   "match": "(?i)^LM27313",
+   "part": "LM27313",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LM27313 datasheet https://www.ti.com/lit/ds/symlink/lm27313.pdf"
+  },
+  {
+   "match": "(?i)^LM2936",
+   "part": "LM2936",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LM2936 datasheet https://www.ti.com/lit/ds/symlink/lm2936.pdf"
+  },
+  {
+   "match": "(?i)^(LM|L|MC|UA)?7805([_-]?TO-?220)?",
+   "part": "LM7805",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LM7805 datasheet https://www.ti.com/lit/ds/symlink/lm340.pdf"
+  },
+  {
+   "match": "(?i)^LMR12010X",
+   "part": "LMR12010XMK",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR12010XMK datasheet https://www.ti.com/lit/ds/symlink/lmr12010.pdf"
+  },
+  {
+   "match": "(?i)^LMR14010A",
+   "part": "LMR14010A",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR14010A datasheet https://www.ti.com/lit/ds/symlink/lmr14010a.pdf"
+  },
+  {
+   "match": "(?i)^LMR16006",
+   "part": "LMR16006",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR16006 datasheet https://www.ti.com/lit/ds/symlink/lmr16006.pdf"
+  },
+  {
+   "match": "(?i)^LMR33630ADDA",
+   "part": "LMR33630ADDA",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR33630ADDA datasheet https://www.ti.com/lit/ds/symlink/lmr33630.pdf"
+  },
+  {
+   "match": "(?i)^LMR51430",
+   "part": "LMR51430YFDDCR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR51430YFDDCR datasheet https://www.ti.com/lit/ds/symlink/lmr51430.pdf"
+  },
+  {
+   "match": "(?i)^LMR54406DBV",
+   "part": "LMR54406DBVR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR54406DBVR datasheet https://www.ti.com/lit/ds/symlink/lmr54406.pdf"
+  },
+  {
+   "match": "(?i)^LMR62014",
+   "part": "LMR62014XMF/NOPB",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments LMR62014XMF/NOPB datasheet https://www.ti.com/lit/ds/symlink/lmr62014.pdf"
+  },
+  {
+   "match": "(?i)^LP2985A?-?3\\.?3",
+   "part": "LP2985-33",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LP2985-33 datasheet https://www.ti.com/lit/ds/symlink/lp2985.pdf"
+  },
+  {
+   "match": "(?i)^LP5907",
+   "part": "LP5907MFX-1.8",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LP5907MFX-1.8 datasheet https://www.ti.com/lit/ds/symlink/lp5907.pdf"
+  },
+  {
+   "match": "(?i)^LP5907(MFX|MFX/NOPB)?-?2\\.?5",
+   "part": "LP5907MFX-2.5",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments LP5907MFX-2.5 datasheet https://www.ti.com/lit/ds/symlink/lp5907.pdf"
+  },
+  {
+   "match": "(?i)^LPC175",
+   "part": "LPC175x",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "NXP Semiconductors LPC175x datasheet https://datasheet.chipsmall.com/LPC1756FBD80Y/488894.pdf"
+  },
+  {
+   "match": "(?i)^LT1763",
+   "part": "LT1763CS8#PBF",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Analog Devices (Linear Technology) LT1763CS8#PBF datasheet https://xdevs.com/doc/Linear/Datasheets/1763fg.pdf"
+  },
+  {
+   "match": "(?i)^LT1944(EMS|#|$)",
+   "part": "LT1944EMS",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Linear Technology (Analog Devices) LT1944EMS datasheet https://nonprod.docs.rs-online.com/0cbb/0900766b810ed99e.pdf"
+  },
+  {
+   "match": "(?i)^LT3066",
+   "part": "LT3066",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Analog Devices (Linear Technology) LT3066 datasheet https://cdn.eicom.ru/media/PDF/3184800.pdf"
+  },
+  {
+   "match": "(?i)^LT3754",
+   "part": "LT3754",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Linear Technology (Analog Devices) LT3754 datasheet https://static.chipdip.ru/lib/224/DOC043224457.pdf"
+  },
+  {
+   "match": "(?i)^LTC3440",
+   "part": "LTC3440EMS",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Linear Technology (Analog Devices) LTC3440EMS datasheet https://store.comet.bg/download-file.php?id=14446"
+  },
+  {
+   "match": "(?i)^LTC3525(E?SC6)?-5",
+   "part": "LTC3525-5",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Linear Technology (Analog Devices) LTC3525-5 datasheet https://static.datasheets.com/doc/4693366-analog-devices-ltc3525esc6-5-ds.pdf"
+  },
+  {
+   "match": "(?i)^LTC3783",
+   "part": "LTC3783",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Linear Technology (Analog Devices) LTC3783 datasheet https://docs.rs-online.com/0f65/0900766b812c32cf.pdf"
+  },
+  {
+   "match": "(?i)^MAX17135",
+   "part": "MAX17135",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Maxim Integrated (Analog Devices) MAX17135 datasheet https://static.chipdip.ru/lib/301/DOC043301173.pdf"
+  },
+  {
+   "match": "(?i)^MAX1771C",
+   "part": "MAX1771CSA",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Maxim Integrated (Analog Devices) MAX1771CSA datasheet https://www.futurlec.com/Datasheet/Maxim/MAX1771.pdf"
+  },
+  {
+   "match": "(?i)^MAX1771E",
+   "part": "MAX1771ESA",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Maxim Integrated (Analog Devices) MAX1771ESA datasheet https://www.futurlec.com/Datasheet/Maxim/MAX1771.pdf"
+  },
+  {
+   "match": "(?i)^MC34063AP",
+   "part": "MC34063AP",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments MC34063AP datasheet https://www.ti.com/lit/ds/symlink/mc34063a.pdf"
+  },
+  {
+   "match": "(?i)^MC3[24]PF1510",
+   "part": "MC34PF1510A6EP",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "NXP Semiconductors MC34PF1510A6EP datasheet https://www.farnell.com/datasheets/2645826.pdf"
+  },
+  {
+   "match": "(?i)^MCIMX6Y[0-9A-Z]DV[KM]",
+   "part": "MCIMX6Y7DVM09AB",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "NXP MCIMX6Y7DVM09AB datasheet https://datasheet.chipsmall.com/MCIMX6Y1DVK05AB/163495.pdf"
+  },
+  {
+   "match": "(?i)^MCP1603T?-330",
+   "part": "MCP1603T-330I/OS",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MCP1603T-330I/OS datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/22042b.pdf"
+  },
+  {
+   "match": "(?i)^MCP16251",
+   "part": "MCP16251",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MCP16251 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005173B.pdf"
+  },
+  {
+   "match": "(?i)^MCP16301(?![0-9H])",
+   "part": "MCP16301",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MCP16301 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005004D.pdf"
+  },
+  {
+   "match": "(?i)^MCP16321T?-330",
+   "part": "MCP16321T-330E/NG",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MCP16321T-330E/NG datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002285B.pdf"
+  },
+  {
+   "match": "(?i)^MCP1640[BCD]?(?![0-9])",
+   "part": "MCP1640",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MCP1640 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002234D.pdf"
+  },
+  {
+   "match": "(?i)^MCP1825S?",
+   "part": "MCP1825S",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip Technology MCP1825S datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/22056b.pdf"
+  },
+  {
+   "match": "(?i)^MCP73831",
+   "part": "MCP73831",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "Microchip Technology MCP73831 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf"
+  },
+  {
+   "match": "(?i)^MCP73871",
+   "part": "MCP73871",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "Microchip Technology MCP73871 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73871-Data-Sheet-20002090E.pdf"
+  },
+  {
+   "match": "(?i)RP2040",
+   "part": "RP2040",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Raspberry Pi RP2040 datasheet https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+  },
+  {
+   "match": "(?i)^ME2188",
+   "part": "ME2188 (ME2188A..PG, SOT89-3)",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Nanjing Micro One Electronics (Microne) ME2188 (ME2188A..PG, SOT89-3) datasheet https://datasheet.lcsc.com/datasheet/pdf/33870c76934836e2f096c29b8558affb.pdf?productCode=C236774"
+  },
+  {
+   "match": "(?i)^ME6211C33M5",
+   "part": "ME6211C33M5G-N",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Nanjing Micro One Electronics (MICRONE) ME6211C33M5G-N datasheet https://static.chipdip.ru/lib/787/DOC012787341.pdf"
+  },
+  {
+   "match": "(?i)^MIC2250-2",
+   "part": "MIC2250-2YD5",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Micrel (Microchip Technology) MIC2250-2YD5 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/mic2250.pdf"
+  },
+  {
+   "match": "(?i)^MIC2288",
+   "part": "MIC2288",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Microchip Technology MIC2288 datasheet https://www.farnell.com/datasheets/3999478.pdf"
+  },
+  {
+   "match": "(?i)^MIC29302A?W?[UD]?",
+   "part": "MIC29302AWU",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Micrel (Microchip) MIC29302AWU datasheet https://static.chipdip.ru/lib/292/DOC012292210.pdf"
+  },
+  {
+   "match": "(?i)^MIC5205",
+   "part": "MIC5205",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip Technology (Micrel) MIC5205 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005785A.pdf"
+  },
+  {
+   "match": "(?i)^MIC5219",
+   "part": "MIC5219-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip (Micrel) MIC5219-3.3 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MIC5219-500mA-Peak-Output-LDO-Regulator-DS20006021A.pdf"
+  },
+  {
+   "match": "(?i)^MIC5357",
+   "part": "MIC5357-SGYMME",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip (formerly Micrel) MIC5357-SGYMME datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/mic5357.pdf"
+  },
+  {
+   "match": "(?i)^MIC5504",
+   "part": "MIC5504-2.5YM5",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip Technology (Micrel) MIC5504-2.5YM5 datasheet https://datasheet.chipsmall.com/MIC5501-1-8YMT-TR/660024.pdf"
+  },
+  {
+   "match": "(?i)^MP1584",
+   "part": "MP1584EN",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Monolithic Power Systems MP1584EN datasheet https://docs.rs-online.com/b924/A700000013716646.pdf"
+  },
+  {
+   "match": "(?i)^MP2359",
+   "part": "MP2359DJ-LF-Z",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Monolithic Power Systems MP2359DJ-LF-Z datasheet https://docs.rs-online.com/48a6/A700000013717454.pdf"
+  },
+  {
+   "match": "(?i)^MP2459",
+   "part": "MP2459GJ-Z",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Monolithic Power Systems MP2459GJ-Z datasheet https://hobbielektronika.hu/forum/getfile.php?id=380960"
+  },
+  {
+   "match": "(?i)^MP5424",
+   "part": "MP5424GRM",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Monolithic Power Systems MP5424GRM datasheet https://www.farnell.com/datasheets/3771793.pdf"
+  },
+  {
+   "match": "(?i)^MP8869S",
+   "part": "MP8869S",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Monolithic Power Systems MP8869S datasheet https://www.monolithicpower.com/jp/mp8869s.html"
+  },
+  {
+   "match": "(?i)^MPFS250T",
+   "part": "MPFS250T-FCVG484",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip Technology MPFS250T-FCVG484 datasheet https://resources.ampheo.com/static/datasheets/microchip-technology/mpfs025t-fcvg484e.pdf"
+  },
+  {
+   "match": "(?i)^MT3608",
+   "part": "MT3608",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Aerosemi Technology MT3608 datasheet https://www.datasheetspdf.com/pdf/909246/AEROSEMI/MT3608/1"
+  },
+  {
+   "match": "(?i)^MT3608\\b",
+   "part": "MT3608",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Aerosemi Technology MT3608 datasheet https://www.olimex.com/Products/Breadboarding/BB-PWR-3608/resources/MT3608.pdf"
+  },
+  {
+   "match": "i\\.MX\\ 6UltraLite\\ \\(14x14\\ mm\\ VM\\ package\\)",
+   "part": "i.MX 6UltraLite (14x14 mm VM package)",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "NXP Semiconductors i.MX 6UltraLite (14x14 mm VM package) datasheet https://www.nxp.com/docs/en/data-sheet/IMX6ULCEC.pdf"
+  },
+  {
+   "match": "(?i)^(NCP|NCV)?1117[-_]?3[.]?3",
+   "part": "NCP1117ST33T3G",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP1117ST33T3G datasheet https://www.onsemi.com/pdf/datasheet/ncp1117-d.pdf"
+  },
+  {
+   "match": "(?i)^NCP1117",
+   "part": "NCP1117-5.0 (SOT-223)",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP1117-5.0 (SOT-223) datasheet https://static.chipdip.ru/lib/487/DOC011487346.pdf"
+  },
+  {
+   "match": "(?i)^NCP1117[-_]?5(\\.0)?\\b",
+   "part": "NCP1117-5.0 (NCP1117 5.0 V fixed, SOT-223)",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP1117-5.0 (NCP1117 5.0 V fixed, SOT-223) datasheet https://static.chipdip.ru/lib/487/DOC011487346.pdf"
+  },
+  {
+   "match": "(?i)^N(CP|CV)1117",
+   "part": "NCP1117",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP1117 datasheet https://static.chipdip.ru/lib/487/DOC011487346.pdf"
+  },
+  {
+   "match": "(?i)^N[CP]V?1117.*(ST)?.*50|^NCP1117ST50",
+   "part": "NCP1117ST50T3G",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP1117ST50T3G datasheet https://static.chipdip.ru/lib/487/DOC011487346.pdf"
+  },
+  {
+   "match": "(?i)^NCP12700",
+   "part": "NCP12700 (MSOP-10, DN suffix)",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "onsemi NCP12700 (MSOP-10, DN suffix) datasheet https://www.onsemi.com/download/data-sheet/pdf/ncp12700-d.pdf"
+  },
+  {
+   "match": "(?i)^NCP1402",
+   "part": "NCP1402",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "onsemi NCP1402 datasheet https://www.onsemi.com/download/data-sheet/pdf/ncp1402-d.pdf"
+  },
+  {
+   "match": "(?i)^NCP1529",
+   "part": "NCP1529A",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "onsemi NCP1529A datasheet https://monitor.espec.ws/download.php?id=138590"
+  },
+  {
+   "match": "(?i)^NCP163",
+   "part": "NCP163ASN330T1G",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "onsemi NCP163ASN330T1G datasheet https://www.farnell.com/datasheets/2236604.pdf"
+  },
+  {
+   "match": "(?i)^NX5P3090",
+   "part": "NX5P3090UK(Z)",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "NXP Semiconductors NX5P3090UK(Z) datasheet https://datasheet.chipsmall.com/NX5P3090UKZ/113519.pdf"
+  },
+  {
+   "match": "(?i)^PAM2301CAAB330",
+   "part": "PAM2301CAAB330",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Diodes Incorporated PAM2301CAAB330 datasheet https://www.diodes.com/assets/Datasheets/PAM2301.pdf"
+  },
+  {
+   "match": "(?i)^PIC32MX350F128",
+   "part": "PIC32MX350F128L",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Microchip PIC32MX350F128L datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/PIC32MX330350370430450470_Datasheet_DS60001185H.pdf"
+  },
+  {
+   "match": "(?i)^RP2040",
+   "part": "RP2040",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Raspberry Pi RP2040 datasheet https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+  },
+  {
+   "match": "(?i)^RP2350",
+   "part": "RP2350B",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Raspberry Pi Ltd RP2350B datasheet https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf"
+  },
+  {
+   "match": "(?i)K7805M-1000R3",
+   "part": "K7805M-1000R3",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "MORNSUN (sold under RS PRO per the board value; RS PRO relabel not verified) K7805M-1000R3 datasheet https://static.chipdip.ru/lib/386/DOC014386130.pdf"
+  },
+  {
+   "match": "(?i)^RT9013-?33",
+   "part": "RT9013-33GB",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Richtek RT9013-33GB datasheet https://www.richtek.com/m/Products/Linear Regulator/Single Output Linear Regulator/RT9013?sc_lang=en"
+  },
+  {
+   "match": "(?i)^RT9080",
+   "part": "RT9080-33GJ5",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Richtek RT9080-33GJ5 datasheet https://www.richtek.com/assets/product_file/RT9080/DS9080-09.pdf"
+  },
+  {
+   "match": "(?i)^STM32F072CB",
+   "part": "STM32F072CBU6",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "STMicroelectronics STM32F072CBU6 datasheet https://static.chipdip.ru/lib/877/DOC028877158.pdf"
+  },
+  {
+   "match": "(?i)^STM32F103R[CDE]",
+   "part": "STM32F103RET6",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "STMicroelectronics STM32F103RET6 datasheet https://pdf.direnc.net/upload/stm32f103xc-stm32f103xd-stm32f103xe-datasheet.pdf"
+  },
+  {
+   "match": "(?i)^STM32F405R",
+   "part": "STM32F405RG",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "STMicroelectronics STM32F405RG datasheet https://www.st.com/resource/en/datasheet/dm00037051.pdf"
+  },
+  {
+   "match": "(?i)^STM32F407ZG",
+   "part": "STM32F407ZGT6",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "STMicroelectronics STM32F407ZGT6 datasheet https://store.comet.bg/download-file.php?id=26391"
+  },
+  {
+   "match": "(?i)^STM32F411CE",
+   "part": "STM32F411CEU6",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "STMicroelectronics STM32F411CEU6 datasheet https://mischianti.org/wp-content/uploads/2026/09/stm32f411ce_datasheet.pdf"
+  },
+  {
+   "match": "(?i)^STMPS2151",
+   "part": "STMPS2151STR",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "STMicroelectronics STMPS2151STR datasheet https://cdn.components.ru/media/PDF/1663638.pdf"
+  },
+  {
+   "match": "(?i)^SY6280",
+   "part": "SY6280AAC",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Silergy SY6280AAC datasheet https://olimex.com/Products/Components/IC/SY6280/resources/SY6280AAC.PDF"
+  },
+  {
+   "match": "(?i)^SY7080",
+   "part": "SY7080ABC",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Silergy Corp. SY7080ABC datasheet https://datasheet.lcsc.com/datasheet/pdf/e9885d890558648530505ee39719bcdf.pdf?productCode=C271254"
+  },
+  {
+   "match": "(?i)^SY7208",
+   "part": "SY7208",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Silergy SY7208 datasheet https://monitor.espec.ws/download.php?id=203603"
+  },
+  {
+   "match": "(?i)^SY8089",
+   "part": "SY8089",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Silergy SY8089 datasheet https://dfsimg1.hqewimg.com/group1/M00/1B/FF/wKhk7WCxM76Af_NPAAy73C1sdyM461.pdf"
+  },
+  {
+   "match": "(?i)^TC1262",
+   "part": "TC1262-3.3",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Microchip Technology TC1262-3.3 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/21373C.pdf"
+  },
+  {
+   "match": "(?i)BQ25306",
+   "part": "BQ25306RTER",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "Texas Instruments BQ25306RTER datasheet https://www.ti.com/lit/pdf/SLUSDC7"
+  },
+  {
+   "match": "(?i)TPS563201",
+   "part": "TPS563201DDCR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS563201DDCR datasheet https://www.ti.com/lit/ds/symlink/tps563201.pdf"
+  },
+  {
+   "match": "(?i)TPSM5D1806",
+   "part": "TPSM5D1806RDBR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPSM5D1806RDBR datasheet https://www.ti.com/lit/gpn/TPSM5D1806"
+  },
+  {
+   "match": "(?i)^TJ9198",
+   "part": "TJ9198GSF5-3.3D",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "HTC Korea TJ9198GSF5-3.3D datasheet https://atta.szlcsc.com/upload/public/pdf/source/20240730/B4E83D38E7061DAC95751D78D7C13A63.pdf"
+  },
+  {
+   "match": "(?i)^TLV62568(?![0-9P])",
+   "part": "TLV62568",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TLV62568 datasheet https://www.ti.com/lit/ds/symlink/tlv62568.pdf"
+  },
+  {
+   "match": "(?i)^TLV62569(?![0-9P])",
+   "part": "TLV62569",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TLV62569 datasheet https://www.ti.com/lit/ds/symlink/tlv62569.pdf"
+  },
+  {
+   "match": "(?i)^TLV73318P?",
+   "part": "TLV73318PDBVT",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments TLV73318PDBVT datasheet https://www.ti.com/lit/ds/symlink/tlv733p.pdf"
+  },
+  {
+   "match": "(?i)^TP4056",
+   "part": "TP4056-42-ESOP8",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "NanJing Top Power ASIC Corp. TP4056-42-ESOP8 datasheet https://www.lcsc.com/datasheet/lcsc_datasheet_2211231001_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-EMSOP8_C21417.pdf"
+  },
+  {
+   "match": "(?i)^TP5410",
+   "part": "TP5410",
+   "subtype": "charger",
+   "library_kind": "charger",
+   "source": "Nanjing Top Power ASIC Corp. (TOPPOWER) TP5410 datasheet https://datasheet.lcsc.com/datasheet/pdf/5340625b6d374528acef751a07e940c4.pdf?productCode=C79927"
+  },
+  {
+   "match": "(?i)^TPS2066",
+   "part": "TPS2066DR",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Texas Instruments TPS2066DR datasheet https://www.ti.com/lit/ds/symlink/tps2066.pdf"
+  },
+  {
+   "match": "(?i)^TPS2117",
+   "part": "TPS2117DRLR",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Texas Instruments TPS2117DRLR datasheet https://www.ti.com/lit/ds/symlink/tps2117.pdf"
+  },
+  {
+   "match": "(?i)^TPS22919",
+   "part": "TPS22919DCKT",
+   "subtype": "load_switch",
+   "library_kind": "load_switch",
+   "source": "Texas Instruments TPS22919DCKT datasheet https://www.ti.com/lit/ds/symlink/tps22919.pdf"
+  },
+  {
+   "match": "(?i)^TPS51386(?!\\d)",
+   "part": "TPS51386",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS51386 datasheet https://www.ti.com/lit/ds/symlink/tps51386.pdf"
+  },
+  {
+   "match": "(?i)^TPS54228(?!\\d)",
+   "part": "TPS54228",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS54228 datasheet https://www.ti.com/lit/ds/symlink/tps54228.pdf"
+  },
+  {
+   "match": "(?i)^TPS5430(?!\\d)",
+   "part": "TPS5430",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS5430 datasheet https://www.ti.com/lit/ds/symlink/tps5430.pdf"
+  },
+  {
+   "match": "(?i)^TPS54331(?!\\d)",
+   "part": "TPS54331",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS54331 datasheet https://www.ti.com/lit/ds/symlink/tps54331.pdf"
+  },
+  {
+   "match": "(?i)^TPS563300",
+   "part": "TPS563300DRLR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS563300DRLR datasheet https://www.ti.com/lit/ds/symlink/tps563300.pdf"
+  },
+  {
+   "match": "(?i)^TPS56339(?!\\d)",
+   "part": "TPS56339",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS56339 datasheet https://www.ti.com/lit/ds/symlink/tps56339.pdf"
+  },
+  {
+   "match": "(?i)^TPS565208(?!\\d)",
+   "part": "TPS565208",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS565208 datasheet https://www.ti.com/lit/ds/symlink/tps565208.pdf"
+  },
+  {
+   "match": "(?i)^TPS56C230(?!\\d)",
+   "part": "TPS56C230",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS56C230 datasheet https://www.ti.com/lit/ds/symlink/tps56c230.pdf"
+  },
+  {
+   "match": "(?i)^TPS61090",
+   "part": "TPS61090RSAR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS61090RSAR datasheet https://www.ti.com/lit/ds/symlink/tps61090.pdf"
+  },
+  {
+   "match": "(?i)^TPS61158",
+   "part": "TPS61158DRVR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS61158DRVR datasheet https://www.ti.com/lit/ds/symlink/tps61158.pdf"
+  },
+  {
+   "match": "(?i)^TPS61232",
+   "part": "TPS61232DRCT",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS61232DRCT datasheet https://www.ti.com/lit/ds/symlink/tps61232.pdf"
+  },
+  {
+   "match": "(?i)^TPS61252",
+   "part": "TPS61252DSG",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS61252DSG datasheet https://www.ti.com/lit/ds/symlink/tps61252.pdf"
+  },
+  {
+   "match": "(?i)^TPS62130",
+   "part": "TPS62130",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62130 datasheet https://www.ti.com/lit/ds/symlink/tps62130.pdf"
+  },
+  {
+   "match": "(?i)^TPS62136",
+   "part": "TPS621361",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS621361 datasheet https://www.ti.com/lit/ds/symlink/tps62136.pdf"
+  },
+  {
+   "match": "(?i)^TPS62160(?!\\d)",
+   "part": "TPS62160",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62160 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf"
+  },
+  {
+   "match": "(?i)^TPS62163(?!\\d)",
+   "part": "TPS62163",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62163 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf"
+  },
+  {
+   "match": "(?i)^TPS62172",
+   "part": "TPS62172",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62172 datasheet https://www.ti.com/lit/ds/symlink/tps62172.pdf"
+  },
+  {
+   "match": "(?i)^TPS62175",
+   "part": "TPS62175DQC",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62175DQC datasheet https://www.ti.com/lit/ds/symlink/tps62175.pdf"
+  },
+  {
+   "match": "(?i)^TPS62177(?!\\d)",
+   "part": "TPS62177",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62177 datasheet https://www.ti.com/lit/ds/symlink/tps62177.pdf"
+  },
+  {
+   "match": "(?i)^TPS62203(?!\\d)",
+   "part": "TPS62203",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62203 datasheet https://www.ti.com/lit/ds/symlink/tps62203.pdf"
+  },
+  {
+   "match": "(?i)^TPS62260",
+   "part": "TPS62260",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62260 datasheet https://www.ti.com/lit/ds/symlink/tps62260.pdf"
+  },
+  {
+   "match": "(?i)^TPS62913",
+   "part": "TPS62913",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62913 datasheet https://www.ti.com/lit/ds/symlink/tps62913.pdf"
+  },
+  {
+   "match": "(?i)^TPS62933(?![0-9FOP])",
+   "part": "TPS62933",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS62933 datasheet https://www.ti.com/lit/ds/symlink/tps62933.pdf"
+  },
+  {
+   "match": "(?i)^TPS63001",
+   "part": "TPS63001DRCR",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63001DRCR datasheet https://www.ti.com/lit/ds/symlink/tps63001.pdf"
+  },
+  {
+   "match": "(?i)^TPS63020",
+   "part": "TPS63020",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63020 datasheet https://www.ti.com/lit/ds/symlink/tps63020.pdf"
+  },
+  {
+   "match": "(?i)^TPS63060",
+   "part": "TPS63060",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63060 datasheet https://www.ti.com/lit/ds/symlink/tps63060.pdf"
+  },
+  {
+   "match": "(?i)^TPS630701",
+   "part": "TPS630701",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS630701 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+  },
+  {
+   "match": "(?i)^TPS63070(?![12])",
+   "part": "TPS63070",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63070 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf"
+  },
+  {
+   "match": "(?i)^TPS631000",
+   "part": "TPS631000",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS631000 datasheet https://www.ti.com/lit/ds/symlink/tps631000.pdf"
+  },
+  {
+   "match": "(?i)^TPS63802",
+   "part": "TPS63802",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63802 datasheet https://www.ti.com/lit/ds/symlink/tps63802.pdf"
+  },
+  {
+   "match": "(?i)^TPS63900",
+   "part": "TPS63900",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS63900 datasheet https://www.ti.com/lit/ds/symlink/tps63900.pdf"
+  },
+  {
+   "match": "(?i)^TPS650861",
+   "part": "TPS65086100",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPS65086100 datasheet https://www.ti.com/lit/ds/symlink/tps650861.pdf"
+  },
+  {
+   "match": "(?i)^TPS71219",
+   "part": "TPS71219",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments TPS71219 datasheet https://www.ti.com/lit/ds/symlink/tps712.pdf"
+  },
+  {
+   "match": "(?i)^TPS7A20",
+   "part": "TPS7A2018",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments TPS7A2018 datasheet https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+  },
+  {
+   "match": "(?i)^TPS7A2633",
+   "part": "TPS7A2633DRVR",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Texas Instruments TPS7A2633DRVR datasheet https://www.ti.com/lit/ds/symlink/tps7a26.pdf"
+  },
+  {
+   "match": "(?i)^TPSM33606",
+   "part": "TPSM33606S5QRDNRQ1",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Texas Instruments TPSM33606S5QRDNRQ1 datasheet https://www.ti.com/lit/ds/symlink/tpsm33606-q1.pdf"
+  },
+  {
+   "match": "(?i)^TS5204",
+   "part": "TS5204CX33 (3.3 V option)",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Taiwan Semiconductor (TSC) TS5204CX33 (3.3 V option) datasheet https://static.datasheets.com/doc/12978480-taiwan-semiconductor-ts5204cx50-ds.pdf"
+  },
+  {
+   "match": "(?i)^TX4138",
+   "part": "TX4138",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "XDS Semiconductor (xdssemi.com) TX4138 datasheet https://datasheet.lcsc.com/datasheet/pdf/d024c4d04581d564b9ef26614fc64acf.pdf?productCode=C329267"
+  },
+  {
+   "match": "(?i)^(VIC|JH)7100",
+   "part": "VIC7100 (renamed JH7100)",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "StarFive VIC7100 (renamed JH7100) datasheet https://starfivetech.com/uploads/JH7100 Datasheet.pdf"
+  },
+  {
+   "match": "(?i)^XC6206P",
+   "part": "XC6206PxxxMR",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Torex Semiconductor XC6206PxxxMR datasheet https://static.chipdip.ru/lib/749/DOC012749163.pdf"
+  },
+  {
+   "match": "(?i)^XC6210[A-D]332",
+   "part": "XC6210B332MR-G",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Torex Semiconductor XC6210B332MR-G datasheet https://datasheet.chipsmall.com/XC6210B302MR-G/279877.pdf"
+  },
+  {
+   "match": "(?i)^XC9141",
+   "part": "XC9141 series",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "Torex Semiconductor XC9141 series datasheet https://www.farnell.com/datasheets/3118423.pdf"
+  },
+  {
+   "match": "(?i)^XL1509-3\\.3",
+   "part": "XL1509-3.3",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL1509-3.3 datasheet http://www.xlsemi.com/datasheet/XL1509-EN.pdf"
+  },
+  {
+   "match": "(?i)^XL4005",
+   "part": "XL4005",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4005 datasheet http://www.xlsemi.com/datasheet/XL4005-EN.pdf"
+  },
+  {
+   "match": "(?i)^XL4015",
+   "part": "XL4015",
+   "subtype": "regulator_switching",
+   "library_kind": "switching_regulator",
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4015 datasheet http://www.xlsemi.com/datasheet/XL4015-EN.pdf"
+  },
+  {
+   "match": "(?i)^X?MS(PM)?M0G3507",
+   "part": "MSPM0G3507SDGS28R (the X prefix marks a pre-production/prototype device)",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Texas Instruments MSPM0G3507SDGS28R (the X prefix marks a pre-production/prototype device) datasheet https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf"
+  },
+  {
+   "match": "(?i)^Z280",
+   "part": "Z80280 (Z280 MPU)",
+   "subtype": "mcu",
+   "library_kind": "mcu",
+   "source": "Zilog Z80280 (Z280 MPU) datasheet https://ftp.mirrorservice.org/sites/www.bitsavers.org/components/zilog/z80/1989_Zilog_Z80_Family_Data_Book.pdf"
+  },
+  {
+   "match": "(?i)^ZLDO1117",
+   "part": "ZLDO1117K33TC (3.3 V, TO252)",
+   "subtype": "regulator_linear",
+   "library_kind": "linear_regulator",
+   "source": "Diodes Incorporated ZLDO1117K33TC (3.3 V, TO252) datasheet https://datasheet.chipsmall.com/ZLDO1117KTC/234301.pdf"
+  }
+ ]
+}
