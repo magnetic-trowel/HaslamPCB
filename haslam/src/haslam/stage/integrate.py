@@ -131,6 +131,77 @@ def board_inside(board):
     return unary_union(board.outline).buffer(-edge)
 
 
+FIT_STEP_MM = 0.5     # pose search resolution of fit_pose (a compute bound, not a physics number)
+
+
+def _held_geometry(board, plan_, parts_only=False):
+    """Board-frame union of a module plan's held courtyards and zones (parts_only: the courtyards alone)."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from haslam.board import transform as T
+    geo = []
+    for f in board.footprints:
+        if f.uuid not in plan_["moves"]:
+            continue
+        x0, y0, r0, s0 = plan_["moves"][f.uuid]
+        for c in getattr(f, "courtyard", None) or []:
+            for piece in getattr(c, "geoms", [c]):
+                geo.append(Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]))
+    zones = [Polygon(z["outline"]).buffer(0) for z in plan_["zones"]]
+    cy = unary_union([g for g in geo if g.is_valid and not g.is_empty])
+    return cy if parts_only else unary_union([cy] + [g for g in zones if not g.is_empty])
+
+
+def fit_pose(board, module, anchor):
+    """(x, y, rot) of the anchor nearest its placed pose (translation first, then the other three quarter turns) at
+    which the held stage's parts (courtyards at the module poses) lie inside the board less its edge clearance and the
+    stage (parts and copper; its copper is clipped to the board) is off every locked part's courtyard. The other parts are placed again around it afterwards
+    (haslam.joint.stages), so only the outline and locked parts constrain it. Grid FIT_STEP_MM (a compute bound);
+    None when no pose fits."""
+    from shapely import affinity
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+    from haslam.board import transform as T
+    from haslam.module import plan
+    fps = {f.ref: f for f in board.footprints}
+    a = fps[anchor]
+    p0 = plan(board, module, anchor)
+    held = set(p0["moves"])
+    G = _held_geometry(board, p0)
+    C = _held_geometry(board, p0, parts_only=True)
+    # into the anchor's frame: board = M(placed) . local, so local = M(placed)^-1 . board
+    def mat(x, y, r):
+        o = T.to_board(0.0, 0.0, x, y, r, a.side)
+        ex, ey = T.to_board(1.0, 0.0, x, y, r, a.side), T.to_board(0.0, 1.0, x, y, r, a.side)
+        return [ex[0] - o[0], ey[0] - o[0], ex[1] - o[1], ey[1] - o[1], o[0], o[1]]
+    import numpy as np
+    m0 = mat(a.x, a.y, a.rot)
+    A = np.array([[m0[0], m0[1], m0[4]], [m0[2], m0[3], m0[5]], [0, 0, 1.0]])
+    Ai = np.linalg.inv(A)
+    inv = [Ai[0, 0], Ai[0, 1], Ai[1, 0], Ai[1, 1], Ai[0, 2], Ai[1, 2]]
+    L, LC = affinity.affine_transform(G, inv), affinity.affine_transform(C, inv)   # copper is clipped to the board
+    inside = board_inside(board)
+    ins = prep(inside) if inside is not None else None
+    locked = [c for f in board.footprints if f.locked and f.uuid not in held for c in (T.courtyard(f, which="extent") or [])]
+    obs = prep(unary_union(locked)) if locked else None
+    x0, y0, x1, y1 = (inside or G).bounds
+    n = int(max(x1 - x0, y1 - y0) / FIT_STEP_MM) + 1
+    offs = sorted(((i * FIT_STEP_MM, j * FIT_STEP_MM) for i in range(-n, n + 1) for j in range(-n, n + 1)),
+                  key=lambda d: d[0] ** 2 + d[1] ** 2)
+    for dr in (0.0, 90.0, 180.0, 270.0):
+        r = (a.rot + dr) % 360.0
+        for dx, dy in offs:
+            x, y = a.x + dx, a.y + dy
+            if not (x0 <= x <= x1 and y0 <= y <= y1):
+                continue
+            M = mat(x, y, r)
+            if ins is not None and not ins.contains(affinity.affine_transform(LC, M)):
+                continue
+            if obs is None or not obs.intersects(affinity.affine_transform(L, M)):
+                return (x, y, r)
+    return None
+
+
 def hold(src, dst, modules, log=print, overlap_ok=False):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
@@ -146,12 +217,19 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
         anchor = (m.get("anchor") or {}).get("ref")
         b = load(str(cur))
         inside = board_inside(b)
+        at = None
         try:
             p = plan(b, m, anchor, inside=inside)
+            why = conflicts(b, p)
+            if overlap_ok and not p["unmatched"] and (
+                    "a held part off the board" in why or _locked_conflict(b, p)):
+                at = fit_pose(b, m, anchor)            # parts around it are placed again: only outline and locked parts
+                if at is not None:
+                    p = plan(b, m, anchor, at=at, inside=inside)
+                    why = conflicts(b, p)
         except ValueError as e:
             rep["skipped"].append(dict(cell=cell, why=str(e)))
             continue
-        why = conflicts(b, p)
         if p["unmatched"]:
             rep["skipped"].append(dict(cell=cell, why=[f"{len(p['unmatched'])} slot(s) unmatched"] + why[:8]))
             log(f"stage {cell}: not held ({len(p['unmatched'])} slot(s) unmatched)")
@@ -167,13 +245,22 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             log(f"stage {cell}: not held (a held part would be off the board; snap {snap:.1f} mm)")
             continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
-        r = apply(str(cur), str(nxt), str(f), anchor, inside=inside)
+        r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
-                                conflicts=why[:8], snap_mm=round(snap, 2)))
+                                conflicts=why[:8], snap_mm=round(snap, 2), moved_to=at))
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
     return rep
+
+
+def _locked_conflict(board, plan_):
+    """Whether a locked part (not held) overlaps the held stage: such a part is not placed again."""
+    from haslam.board import transform as T
+    held = set(plan_["moves"])
+    G = _held_geometry(board, plan_)
+    return any(c.intersection(G).area > 1e-3 for f in board.footprints if f.locked and f.uuid not in held
+               for c in (T.courtyard(f, which="extent") or []))
 
 
 def board_conflicts(board_path, modules, cells):
