@@ -41,6 +41,7 @@ from __future__ import annotations
 import math
 
 from haslam.board import transform
+from haslam.place.legalize import ARC_ERR, arc_segs
 
 W_LOOP, W_SW, W_OTHER = 3.0, 2.0, 1.0
 # free-space search compute bounds (Scene.place), not physics: the first window's margin around the stage (mm, doubled
@@ -95,6 +96,31 @@ def _order(cell, members):
             return (3, 0)
         return (4, 0)
     return sorted(members, key=key)
+
+
+_MARGIN = {}
+
+
+def _margin_shapes(board):
+    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance: each shape with its
+    stroke (a 0.1 mm line reaches 0.05 mm past its centre line; haslam.board.kicad_file._stroked), filled shapes
+    filled; None without any. Read from the board file, cached per file."""
+    from pathlib import Path
+    from shapely.ops import unary_union
+    path = getattr(board, "path", None)
+    if not path:
+        return None
+    if path not in _MARGIN:
+        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, _stroked, parse_board, shape_pieces
+        geoms = []
+        try:
+            for g in parse_board(Path(path).read_text(encoding="utf-8")):
+                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
+                    geoms += _stroked(g, *shape_pieces(g))
+        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
+            geoms = []
+        _MARGIN[path] = unary_union(geoms) if geoms else None
+    return _MARGIN[path]
 
 
 class _RuleBook:
@@ -237,9 +263,6 @@ class Scene:
                                                            or any("*" in x for x in k.layers)):
                 courts.append(k.outline)
                 self.court_src.append(("rule-area", getattr(k, "name", "") or ""))
-        self.court_list = courts
-        self.courts = unary_union(courts) if courts else None
-        self.courts_p = prep(self.courts) if self.courts is not None else None
         # the courtyard (the part's body) stays on the board; only copper keeps the board's edge clearance (KiCad
         # tests copper and holes against Edge.Cuts, never courtyards: human stages sit closer than that)
         self.outline = unary_union(board.outline) if board.outline else None
@@ -252,7 +275,7 @@ class Scene:
         # parts that do not move, grown by the trial's `margin`), as its cut_plan keeps them (a track ending on a
         # stage-net pad outside the region, a via carrying another layer's track, stay)
         from shapely.strtree import STRtree
-        from haslam.stage.copper import margin_edges, region_of
+        from haslam.stage.copper import region_of
         nets = set(info["nets"])
         if margin is None:
             margin = SYNTH_MARGIN
@@ -292,7 +315,11 @@ class Scene:
                     add(pad_poly(fp, p, self.layer), "pad", p.net or "", it, ("pad", fp.ref, p.number),
                         mask=RB.mask_margin(p))
                 if p.drill:
-                    add(Point(p.x, p.y).buffer(p.drill / 2), "hole", p.net or "", it, ("hole", fp.ref, p.number))
+                    hole = Point(p.x, p.y).buffer(p.drill / 2, quad_segs=arc_segs(p.drill / 2))
+                    add(hole, "hole", p.net or "", it, ("hole", fp.ref, p.number))
+                    # KiCad's pth/npth_inside_courtyard: no other part's hole inside a member's courtyard
+                    courts.append(hole)
+                    self.court_src.append(("hole-in-courtyard", fp.ref, p.number))
         for t in board.tracks:
             if t.layer != self.layer:
                 continue
@@ -306,8 +333,10 @@ class Scene:
                     not any(math.dist(e, (v.x, v.y)) <= v.size / 2 + 1e-6 for e in other_ends.get(v.net, ())):
                 continue
             it = RB.item("Via", v.net)
-            add(Point(v.x, v.y).buffer(v.size / 2), "via", v.net or "", it, ("via", v.uuid))
-            add(Point(v.x, v.y).buffer(v.drill / 2), "via-hole", v.net or "", it, ("via-hole", v.uuid))
+            add(Point(v.x, v.y).buffer(v.size / 2, quad_segs=arc_segs(v.size / 2)), "via", v.net or "", it,
+                ("via", v.uuid))
+            add(Point(v.x, v.y).buffer(v.drill / 2, quad_segs=arc_segs(v.drill / 2)), "via-hole", v.net or "", it,
+                ("via-hole", v.uuid))
         for n, by_layer in (board.copper or {}).items():
             for g in (by_layer or {}).get(self.layer) or []:
                 add(g, "copper", n or "", RB.item("Graphic", n), ("copper", n))
@@ -322,10 +351,13 @@ class Scene:
             for z in board.zones:
                 if z.outline is not None and self.layer in (z.layers or []) and z.net and z.net not in nets:
                     add(z.outline, "fill", z.net, None, ("zone", z.net))
-        me = margin_edges(board, 0.0)             # Margin-layer lines count as board edges (KiCad edge clearance)
+        me = _margin_shapes(board)                # Margin-layer shapes count as board edges (KiCad edge clearance)
         if me is not None:
             add(me, "edge", None, None, ("margin-edge",))
         self.items, self.desc = items, desc
+        self.court_list = courts
+        self.courts = unary_union(courts) if courts else None
+        self.courts_p = prep(self.courts) if self.courts is not None else None
         self.item_net = [d["net"] for d in desc]
         self.item_src = [d["src"] for d in desc]
         self.tree = STRtree(items) if items else None
@@ -376,7 +408,7 @@ class Scene:
         RB = self.rules
         v = None
         if kind == "edge":
-            v = max(RB.edge(it) - 0.01, 0.0)          # (margin_edges grew the lines by 0.01 mm)
+            v = RB.edge(it)
         elif kind == "via-hole" and net and d["net"] == net:
             v = None if self.via_in_pad != "forbid" else 0.0   # a via of the pad's own net may sit in it (via-in-pad)
         elif kind in ("hole", "via-hole"):
@@ -390,6 +422,8 @@ class Scene:
                 v = max(v, mk + d["mask"] + RB.web)     # mask apertures of two nets: at least the web apart
             elif kind != "pad" and mk is not None and mk + RB.to_copper > 0:
                 v = max(v, mk + RB.to_copper)          # the aperture must not expose another net's copper
+        if v is not None and v > 0:
+            v += 2 * ARC_ERR                         # both shapes' arcs may sit ARC_ERR outside their polygons
         self._req[k] = v
         if v is not None:
             self.req_max = max(self.req_max, v)
@@ -408,13 +442,13 @@ class Scene:
             mq = RB.mask_margin(q)
             if mk is not None and mq is not None:
                 v = max(v, mk + mq + RB.web)
-            self._req[k] = v
+            self._req[k] = v + 2 * ARC_ERR
         return self._req[k]
 
     def pad_region(self, sig):
         """Where a pad of `sig` may lie: the outline less KiCad's copper-to-edge clearance for it."""
         if sig not in self._regions:
-            e = self.rules.edge(self._sigs[sig][0])
+            e = self.rules.edge(self._sigs[sig][0]) + ARC_ERR
             self._regions[sig] = self.outline.buffer(-e) if self.outline is not None else None
         return self._regions[sig]
 

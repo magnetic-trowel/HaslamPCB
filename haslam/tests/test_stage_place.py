@@ -238,14 +238,15 @@ def test_pad_clearance_follows_net_classes_and_custom_rules(tmp_path):
     j = _pad_item_index(sc, "U1", "5")                                     # the switch node pin
     base = sc.need(sc.sig(fp, gnd), j)
     classes = {n: c.clearance for n, c in b.rules.netclasses.items() if c.clearance is not None}
+    tol = 2 * P.ARC_ERR                       # (both polygons' arcs may lie ARC_ERR outside them)
     assert base == pytest.approx(max(b.rules.clearance, classes[sc.rules.netclass("GND")],
-                                     classes[sc.rules.netclass("Net-(U1-SW)")]))
+                                     classes[sc.rules.netclass("Net-(U1-SW)")]) + tol)
     dru = ('(version 1)\n(rule "gnd_sw" (constraint clearance (min 0.8mm)) '
            '(condition "A.NetName == \'GND\' && B.NetName == \'Net-(U1-SW)\'"))\n')
     b2, _c, _i, members2, sc2 = _scene(tmp_path / "dru", dru=dru)
     fp2 = _by_ref(members2, "C1")
     gnd2 = next(p for p in fp2.pads if p.net == "GND")
-    assert sc2.need(sc2.sig(fp2, gnd2), _pad_item_index(sc2, "U1", "5")) == pytest.approx(0.8)
+    assert sc2.need(sc2.sig(fp2, gnd2), _pad_item_index(sc2, "U1", "5")) == pytest.approx(0.8 + tol)
 
 
 def test_solder_mask_web_between_pads_of_two_nets(tmp_path):
@@ -254,7 +255,7 @@ def test_solder_mask_web_between_pads_of_two_nets(tmp_path):
     fp = _by_ref(members, "C1")
     gnd = next(p for p in fp.pads if p.net == "GND")
     j = _pad_item_index(sc, "U1", "5")
-    assert sc.need(sc.sig(fp, gnd), j) == pytest.approx(0.1 + 0.1 + 0.4)
+    assert sc.need(sc.sig(fp, gnd), j) == pytest.approx(0.1 + 0.1 + 0.4 + 2 * P.ARC_ERR)
 
 
 def test_member_pads_keep_clearance_from_placed_members(stage):
@@ -310,3 +311,42 @@ def test_cut_region_follows_the_margin(stage):
     for m in (0.5, 2.0):
         s2 = P.Scene(b, cell, info, members, fills={}, margin=m)
         assert s2.cut_region.equals(region_of(b, dict(info, fps=fixed), m))
+
+
+def test_margin_lines_count_with_their_stroke(tmp_path):
+    """A Margin-layer line is a board edge for KiCad's copper-to-edge clearance, measured from its stroke: a pad must
+    keep the edge clearance from the line's centre plus half its width."""
+    p = write_board(tmp_path / "b")
+    text = p.read_text()
+    i = text.rstrip().rfind(")")
+    line = ('(gr_line (start 104 101) (end 104 129) (stroke (width 0.4) (type solid)) (layer "Margin") '
+            '(uuid "00000000-0000-0000-0000-00000000beef"))\n')
+    p.write_text(text[:i] + line + text[i:])
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    info = stage_info(b, cell)
+    members = P._order(cell, P.movable(b, cell, info))
+    sc = P.Scene(b, cell, info, members, fills={})
+    fp = _by_ref(members, "C1")
+    pads = [P._pad_geom(fp, q, 0.0, 0.0, 0.0, sc.layer) for q in fp.pads]
+    left = min(g.bounds[0] for g in pads)
+    edge = float(b.rules.edge_clearance)
+    x_ok = 104 + 0.2 + edge + 0.01 - left            # pads' left side just past the stroke's edge plus the clearance
+    assert not any(x[0] == "margin-edge" for x in sc.blockers(fp, x_ok, 104.0, 0.0, []))
+    assert any(x[0] == "margin-edge" for x in sc.blockers(fp, x_ok - 0.1, 104.0, 0.0, []))
+
+
+def test_other_parts_holes_stay_out_of_member_courtyards(tmp_path):
+    """KiCad's pth_inside_courtyard: another part's plated hole inside a member's courtyard is illegal, also when that
+    part has no courtyard (test points)."""
+    b = load(write_board(tmp_path / "b"))
+    j1 = next(f for f in b.footprints if f.ref == "J1")
+    j1.courtyard = []
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    info = stage_info(b, cell)
+    members = P._order(cell, P.movable(b, cell, info))
+    sc = P.Scene(b, cell, info, members, fills={})
+    fp = _by_ref(members, "L1")
+    hole = next(q for q in j1.pads if q.drill)
+    bl = sc.blockers(fp, hole.x, hole.y, 0.0, [])
+    assert ("hole-in-courtyard", "J1", hole.number) in bl
