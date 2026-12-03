@@ -571,6 +571,87 @@ def stage_facts(board, cell, sources=None):
                 datasheet_part=(ds or {}).get("part") if ds else None, device=dev, notes=notes)
 
 
+# ------------------------------------------------------------------ thermal facts (the heat band's, haslam.excite.heat)
+
+_NUMRX = re.compile(r"(\d+(?:\.\d+)?)")
+_EP_WORDS = re.compile(r"exposed|thermal pad|power ?pad|\bEP\b|die attach pad|heat ?slug", re.I)
+
+
+def jc_bottom(v):
+    """theta_JC(bottom) (K/W) from a datasheet's theta_jc value record (ds_value's tuple), or None. Datasheets list
+    junction-to-case top and bottom in one table row; the library keeps one as the value and the other in its
+    conditions ("RthetaJC(top); RthetaJC(bot) 16.1", "Junction-to-case (top); bottom is 7.9", "junction-to-case
+    (bottom); 18.7 C/W junction-to-case (top)": the value itself is the bottom one there)."""
+    if not v:
+        return None
+    segs = [x for x in re.split(r"[;,]", v[4] or "")]
+    for k, seg in enumerate(segs):
+        if not re.search(r"bot", seg, re.I):
+            continue
+        m = _NUMRX.findall(seg.split(re.search(r"bot\w*", seg, re.I).group(0), 1)[1])
+        if m:
+            return float(m[0])
+        if k == 0:                      # the record's own value is the bottom one
+            return v[0]
+    return None
+
+
+def psi_jb(v):
+    """psi_JB (K/W) named in a datasheet's theta_jb record's conditions ("RthetaJB (psiJB 12.4)"), or None."""
+    m = re.search(r"psi\s*_?\s*JB\D{0,8}?(\d+(?:\.\d+)?)", (v or (None,) * 5)[4] or "", re.I)
+    return float(m.group(1)) if m else None
+
+
+def thermal_facts(board, cell, sources=None):
+    """{ref: haslam.intent parts.<ref> facts} for the heat band (haslam.excite.heat): each part of the cell whose datasheet
+    the library holds, its junction-to-pads resistance in heat.JUNCTION_KEYS order where the datasheet gives it
+    (theta_jc_bot_C_W: theta_JC(bottom); psi_jb_C_W: psi_JB; theta_jb_C_W: theta_JB, JEDEC JESD51-14/-12/-8) and its
+    switches' R_on temperature coefficient (R_on_tc_per_K, from the datasheet's R_DS(on) vs T_J curve, library key
+    R_on_tc_per_K). theta_JA is never used: it is the JEDEC test board's junction to air (JESD51-2/-7), mostly that
+    board's spreading and convection, which the evaluator computes for the board at hand; no theta_JC or psi is derived
+    from it. Each entry carries `why` (citations) and `exposed_pad` when the datasheet's package text names one.
+    Values without a verified datasheet record are left out: the heat band keeps its flagged class prior for them."""
+    sources = dict(sources or {})
+    brief, bd = _brief_and_board(board, sources)
+    cid = cell if isinstance(cell, str) else cell.get("id")
+    st = next((x for x in brief.get("structures") or [] if x.get("id") == cid), None)
+    if st is None:
+        raise KeyError(f"{cid}: no such commutation cell")
+    ctx = _Ctx(bd, brief)
+    lib = sources.get("datasheets")
+    lib = tuple(lib) if isinstance(lib, (list, tuple)) else library(lib or DEFAULT_LIBRARY)
+    us = [st.get("controller"), st.get("rectifier"), st.get("inductor")] + list((st.get("switches") or {}).values())
+    out = {}
+    for u in dict.fromkeys(x for x in us if x):
+        ref = ctx.ref(u)
+        ds = datasheet_for(ctx.text(u), ctx.value(u), lib) if lib and ref else None
+        if not ds:
+            continue
+        d, why = {}, []
+        jc, jb = ds_value(ds, "theta_jc_C_W"), ds_value(ds, "theta_jb_C_W")
+        bot, psi = jc_bottom(jc), psi_jb(jb)
+        if bot:
+            d["theta_jc_bot_C_W"] = bot
+            why.append(f"theta_JC(bottom) {bot:g} K/W: {jc[3]}")
+        if psi:
+            d["psi_jb_C_W"] = psi
+            why.append(f"psi_JB {psi:g} K/W: {jb[3]}")
+        if jb:
+            d["theta_jb_C_W"] = jb[0]
+            why.append(f"theta_JB {jb[0]:g} K/W: {jb[3]}")
+        tc = ds_value(ds, "R_on_tc_per_K")
+        if tc:
+            d["R_on_tc_per_K"] = [tc[1], tc[0], tc[2]] if tc[1] != tc[2] else tc[0]
+            why.append(f"R_on tempco {tc[0]:g}/K: {tc[3]}")
+        pkg = ((ds.get("values") or {}).get("package") or {})
+        if _EP_WORDS.search(f"{pkg.get('typ') or ''} {pkg.get('conditions') or ''}"):
+            d["exposed_pad"] = True
+        if d:
+            d["why"] = "stage ledger thermal facts: " + "; ".join(why)
+            out[ref] = d
+    return out
+
+
 # keys passed to the evaluator: the commutated current is left to the evaluator's own conversion (from_intent), so
 # the ledger and the evaluator cannot disagree on it
 INTENT_KEYS = ("V_V", "V_in_V", "V_out_V", "I_out_A", "eta", "f_sw_Hz", "t_i_s", "v_sw_max_V")
