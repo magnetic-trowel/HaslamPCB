@@ -3,6 +3,7 @@
 """PST13 legality contract: haslam.stage.legal (DRC comparison) and the repair machinery of haslam.stage.copper
 (stale-track trimming, satellite re-routing, keepouts, jumpers, repair moves). KiCad-free: the synthetic critical
 fixture board, zone fills given as {} (no KiCad refill)."""
+import math
 from pathlib import Path
 
 import pytest
@@ -458,3 +459,40 @@ def test_joined_copper_groups_pieces_joined_on_another_layer(tmp_path):
     groups = C.joined_copper(b, info, R, {}, grid=0.05)["VIN"]
     ga = [g for g in groups if g.contains(Point(a))]
     assert len(ga) == 1 and ga[0].contains(Point(e)) and not ga[0].contains(Point(f))
+
+
+# ----------------------------------------------------------------------------- heat: thermal vias
+def test_thermal_vias_in_pad_and_ring(tmp_path):
+    # a 3 x 3 mm GND thermal pad over a B.Cu GND plane: vias in the pad at the board's hole-to-hole pitch, inside the
+    # plane, as many as asked and fit; under "forbid", in a ring in the GND pour around the pad instead
+    from types import SimpleNamespace
+    b = load(_board(tmp_path))
+    info = C.stage_info(b, _cell(b))
+    pad = box(140.0, 100.0, 143.0, 103.0)
+    tp = [(SimpleNamespace(ref="UX"), SimpleNamespace(net="GND", number="9"), pad)]
+    fills = {"GND": {"B.Cu": [box(135.0, 95.0, 150.0, 110.0)]}}
+    size, drill, clr = 0.6, 0.3, 0.2
+    v = C.thermal_vias(b, info, fills, tp, 6, size, drill, clr, {}, mode="warn")
+    assert len(v) == 6 and all(r == "UX.9" for *_x, r in v)
+    pitch = drill + b.rules.hole_to_hole
+    pts = [(x, y) for _n, x, y, _r in v]
+    assert all(pad.buffer(-size / 2 + 1e-6).contains(Point(q)) for q in pts)
+    assert min(math.dist(a, c) for i, a in enumerate(pts) for c in pts[i + 1:]) >= pitch - 1e-9
+    assert C.thermal_vias(b, info, {}, tp, 6, size, drill, clr, {}) == []           # no plane to land in: none
+    pour = {"GND": box(137.0, 97.0, 146.0, 106.0)}
+    ring = C.thermal_vias(b, info, fills, tp, 4, size, drill, clr, pour, mode="forbid")
+    assert len(ring) == 4 and not any(pad.buffer(size / 2).contains(Point(x, y)) for _n, x, y, _r in ring)
+
+
+def test_spread_area_stays_out_of_other_copper(tmp_path):
+    # the pad net's copper beyond R within the spread distance, less another net's fill (by the clearance)
+    b = load(_board(tmp_path))
+    info = C.stage_info(b, _cell(b))
+    R = box(100.0, 100.0, 110.0, 110.0)
+    pad = box(108.0, 104.0, 110.0, 106.0)
+    foreign = box(111.0, 104.0, 112.0, 106.0)
+    g = C.spread_area(b, info, R, {"FOREIGN": {"F.Cu": [foreign]}}, {}, "GND", pad, 3.0, 0.2)
+    assert g is not None and not g.intersects(R.buffer(-1e-6))
+    assert g.distance(foreign) >= 0.2 - 1e-6
+    assert pad.buffer(3.0 + 1e-6).contains(g)
+    assert C.spread_area(b, info, R, {}, {}, "GND", pad, 0.0, 0.2) is None
