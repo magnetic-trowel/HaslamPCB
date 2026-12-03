@@ -1846,7 +1846,8 @@ def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
             and (not k.layers or L in k.layers or any("*" in y for y in k.layers))]
     cut += footprint_copper(board, L)
     if cut:
-        g = g.difference(unary_union(cut).buffer(clearance))
+        me_err = float(getattr(board.rules, "max_error", 0.0) or 0.0) if board.rules else 0.0
+        g = g.difference(unary_union(cut).buffer(clearance + me_err))     # (+ KiCad's arc error: buffers are polygons)
     me = margin_edges(board)
     if me is not None:
         g = g.difference(me)
