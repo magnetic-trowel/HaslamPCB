@@ -1115,9 +1115,14 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     L = info["layer"]
     stage = set(info["nets"])
     skip = set(skip or ())
-    cands = sorted({t.net for t in board.tracks if t.layer == L and t.net and t.net not in stage
-                    and t.net not in skip and R.intersects(_track_geom(t))})
-    res = dict(removed=[], tracks=[], nets={})
+    cands = {t.net for t in board.tracks if t.layer == L and t.net and t.net not in stage
+             and t.net not in skip and R.intersects(_track_geom(t))}
+    # satellite vias a moved part's pad now crowds (KiCad clearance on the stage layer): relocated below
+    crowded = [v for v in board.vias if dangling and v.net and v.net not in stage and v.net not in skip
+               and v.uuid not in set(stage_removed) and R.contains(Point(v.x, v.y))
+               and pads.crowds(Point(v.x, v.y).buffer(v.size / 2), v.net)]
+    cands = sorted(cands | {v.net for v in crowded})
+    res = dict(removed=[], tracks=[], nets={}, vias=[])
     added_geoms = []
     x0, y0, x1, y1 = R.bounds
     h = grid
@@ -1127,10 +1132,23 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
         ts = [t for t in board.tracks if t.net == n and t.layer == L and R.intersects(_track_geom(t))]
         trims = {t.uuid: trim_stale(board, t, R, pads, gap, stale) for t in ts}
         dang = _dangling(board, n, L, R, fills) if dangling else []
-        if all(v is None for v in trims.values()) and not dang:
+        crowd_n = [v for v in crowded if v.net == n]
+        if all(v is None for v in trims.values()) and not dang and not crowd_n:
             continue
         w, clr = _track_spec(board, n)
         rm, stubs, pieces = [], [], []
+        moved_vias, links = [], []
+        for v in crowd_n:
+            got = _relocate_via(board, info, R, fills, v, grid,
+                                removed=set(stage_removed) | set(res["removed"]) | {v.uuid},
+                                extra=list(stage_seeds) + added_geoms +
+                                [Point(x, y).buffer(sz / 2) for _m, x, y, sz, _d in res["vias"]])
+            if got is None:
+                continue
+            (vx, vy), lk = got
+            rm.append(v.uuid)
+            moved_vias.append((n, vx, vy, v.size, v.drill))
+            links += lk
         for t in ts:
             g = _track_geom(t)
             if R.contains(g) and (dangling or trims[t.uuid] is not None):
@@ -1148,7 +1166,9 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
                     pp = pad_poly(fp, p, L)
                     if pp.intersects(R):
                         pieces.append(pp)
-        pieces += [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == n and R.contains(Point(v.x, v.y))]
+        pieces += [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net == n and R.contains(Point(v.x, v.y))
+                   and v.uuid not in rm]
+        pieces += [Point(x, y).buffer(sz / 2) for _m, x, y, sz, _d in moved_vias]
         pieces += [g for g in ((fills or {}).get(n) or {}).get(L) or [] if g.intersects(R)]
         pieces = [g for g in pieces if g.intersects(R)]
         if inR is None:
@@ -1190,11 +1210,52 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
                 res["nets"][n] = dict(status="unrouted", pieces_left=len(left), dangling=len(dang))
                 continue
         res["removed"] += rm
-        res["tracks"] += stubs + new
-        added_geoms += [LineString([a, b]).buffer(ww / 2) for _n, _l, ww, a, b in stubs + new]
+        res["tracks"] += stubs + new + links
+        res["vias"] += moved_vias
+        added_geoms += [LineString([a, b]).buffer(ww / 2) for _n, lay, ww, a, b in stubs + new if lay == L]
+        added_geoms += [Point(x, y).buffer(sz / 2) for _m, x, y, sz, _d in moved_vias]
         res["nets"][n] = dict(status="rerouted", removed=len(rm), stubs=len(stubs), tracks=len(new),
-                              dangling=len(dang))
+                              dangling=len(dang), vias_moved=len(moved_vias))
     return res
+
+
+def _relocate_via(board, info, R, fills, v, grid, removed=(), extra=()):
+    """A new spot for via `v` (of a satellite net) that a moved pad crowds: the nearest raster point of R (a pitch
+    of `grid`) where a via of its size passes ViaCheck (clear of every other net on every layer, and of `extra`
+    copper the synthesis adds) and from which a track of each other layer's width reaches the old spot clear of
+    other nets there (those layers' tracks end at the old spot). Returns ((x, y), [(net, layer, width, a, b)]) or
+    None."""
+    from shapely.geometry import LineString, Point
+    L = info["layer"]
+    n = v.net
+    gone = set(removed or ())
+    _w, clr = _track_spec(board, n)
+    ends = {}
+    for t in board.tracks:
+        if t.net == n and t.layer != L and t.uuid not in gone and \
+                min(math.dist(t.start, (v.x, v.y)), math.dist(t.end, (v.x, v.y))) <= v.size / 2 + 1e-6:
+            ends[t.layer] = min(ends.get(t.layer, t.width), t.width)
+    chk = ViaCheck(board, n, v.size, v.drill, clr, removed=gone, extra=extra)
+    foes = {lay: _foes(board, dict(info, layer=lay, nets=[n]), R, fills, gone, ()) for lay in ends}
+    x0, y0, x1, y1 = R.bounds
+    xs = np.arange(x0 + grid / 2, x1, grid)
+    ys = np.arange(y0 + grid / 2, y1, grid)
+    X, Y = np.meshgrid(xs, ys)
+    d = np.hypot(X - v.x, Y - v.y).ravel()
+    for i in np.argsort(d):
+        x, y = float(X.ravel()[i]), float(Y.ravel()[i])
+        if not R.contains(Point(x, y)) or not chk.ok(x, y):
+            continue
+        links, ok = [], True
+        for lay, tw in ends.items():
+            seg = LineString([(v.x, v.y), (x, y)]).buffer(tw / 2)
+            if foes[lay] is not None and seg.distance(foes[lay]) < clr:
+                ok = False
+                break
+            links.append((n, lay, tw, (v.x, v.y), (x, y)))
+        if ok:
+            return (x, y), links
+    return None
 
 
 def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
@@ -1272,7 +1333,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap, stale=stale,
                                       drop_vias=drop_vias)
     stage_stubs = [(net, lay, w, a, bb) for net, lay, w, st in trims.values() for a, bb in st]
-    sat = dict(removed=[], tracks=[], nets={})
+    sat = dict(removed=[], tracks=[], nets={}, vias=[])
     if satellites:
         from haslam.route.critical_recheck import pad_poly
         seeds = [g for gs in kept.values() for g in gs]
@@ -1285,8 +1346,11 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         sat2 = satellite_plan(b, dict(info, layer=L2, nets=[]), R, {}, PadIndex(b, L2), grid,
                               stage_removed=rm_t + sat["removed"], gap=gap, skip=sat_skip, stale=stale, dangling=False)
         sat = dict(removed=sat["removed"] + sat2["removed"], tracks=sat["tracks"] + sat2["tracks"],
-                   nets=dict(sat["nets"], **{f"{n}@{L2}": v for n, v in sat2["nets"].items()}))
+                   nets=dict(sat["nets"], **{f"{n}@{L2}": v for n, v in sat2["nets"].items()}),
+                   vias=sat["vias"] + sat2.get("vias", []))
+    sat_vias = [(n, x, y, sz, dr) for n, x, y, sz, dr in sat["vias"]]      # relocated satellite vias
     sat_geoms = [LineString([a, bb]).buffer(w / 2) for _n, lay, w, a, bb in sat["tracks"] if lay == L]
+    sat_geoms += [Point(x, y).buffer(sz / 2) for _n, x, y, sz, _d in sat_vias]
     if sw_width is None:
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
@@ -1308,7 +1372,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         kept.setdefault(pn, []).extend(gs)
 
     def extra_for(net):
-        return [LineString([a, bb]).buffer(w / 2) for n2, _l, w, a, bb in added if n2 != net]
+        return [LineString([a, bb]).buffer(w / 2) for n2, _l, w, a, bb in added if n2 != net] + \
+            [Point(x, y).buffer(sz / 2) for n2, x, y, sz, _d in sat_vias if n2 != net]
     bans = [Point(x, y).buffer(r) for x, y, r in via_bans or ()]
     checks = {n: ViaCheck(b, n, size, drill, clr, removed=removed, extra=extra_for(n), banned=bans)
               for n in planes if n in info["nets"]}
@@ -1410,6 +1475,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     gv = ground_vias(b, info, parts.get(info["gnd"]), n_vias, size, drill, clr, check=gchk,
                      taken=[(fx, fy) for _n, fx, fy in forced + hinted + list(fixed_vias or ())], pitch=vp, grid=grid)
     vias = [(n, x, y, size, drill, new_uuid(), False) for n, x, y in forced + hinted + list(fixed_vias or ())]
+    vias += [(n, x, y, sz, dr, new_uuid(), False) for n, x, y, sz, dr in sat_vias]
     vias += [(info["gnd"], x, y, size, drill, new_uuid(), False) for x, y in gv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
     ours = {t[5] for t in tracks} | {v[5] for v in vias}

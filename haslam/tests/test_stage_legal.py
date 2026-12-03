@@ -119,7 +119,7 @@ def test_satellite_untouched_when_fine(tmp_path):
     b = load(p)
     info = C.stage_info(b, _cell(b))
     res = C.satellite_plan(b, info, C.region_of(b, info, 1.5), {}, C.PadIndex(b, "F.Cu"), 0.05)
-    assert res == dict(removed=[], tracks=[], nets={})
+    assert res == dict(removed=[], tracks=[], nets={}, vias=[])
 
 
 # ----------------------------------------------------------------------------- synthesize (no KiCad)
@@ -412,3 +412,28 @@ def test_port_route_joins_a_network_left_outside_the_region(tmp_path):
     if inside:
         q = inside[0].start
         assert C.port_route(b, info, R, {}, "VIN", q, 0.05) is None
+
+
+def test_satellite_via_a_moved_pad_crowds_is_relocated(tmp_path):
+    # a BST via 0.05 mm from C1's GND pad (as if C1 had moved beside it), with a B.Cu BST track ending on it: the
+    # via moves to the nearest legal spot, a B.Cu track joins the old spot to it, and the old via goes
+    b0 = load(_board(tmp_path / "0"))
+    c1 = [f for f in b0.footprints if f.ref == "C1"][0]
+    gp = [q for q in c1.pads if q.net == "GND"][0]
+    from haslam.route.critical_recheck import pad_poly
+    x0, y0, x1, y1 = pad_poly(c1, gp, "F.Cu").bounds
+    vx, vy = (x0 + x1) / 2, y0 - 0.05 - 0.3
+    p = _board(tmp_path, tracks=[(BST, "B.Cu", 0.25, (vx, vy), (vx, vy - 3.0))])
+    q = p.with_name("v.kicad_pcb")
+    append_items(p, q, vias=[(BST, vx, vy, 0.6, 0.3, "bst-via", False)])
+    q.replace(p)
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = C.region_of(b, info, 1.5)
+    pads = C.PadIndex(b, "F.Cu")
+    res = C.satellite_plan(b, info, R, {}, pads, 0.05)
+    assert "bst-via" in res["removed"]
+    (n, nx_, ny_, sz, _d), = res["vias"]
+    assert n == BST and not pads.crowds(Point(nx_, ny_).buffer(sz / 2), BST)
+    links = [t for t in res["tracks"] if t[1] == "B.Cu"]
+    assert links and links[0][3] == (vx, vy) and links[0][4] == (nx_, ny_)
