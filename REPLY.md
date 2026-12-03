@@ -1,71 +1,42 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Reply: corpus-combo (selective necks, land balance, physics width verdict)
+# Reply: placement-approach bench and width-gate coverage
 
-Status: 2026-12-03, 144 of 147 boards (291 runs; 3 boards still running), updated in place when they finish.
-Full tables: `tools/haslamres/experiments/corpus-combo/REPORT.md`; plan, pre-check and sizing: `PLAN.md`, `PRECHECK.md`.
+Status: 2026-12-03. Job 2 done; Job 1 (placement bench) running (50 of 120 runs), its section follows when it ends.
 
-Setup: control-w48's stored bridge outputs (288a499c, seeds 0-1), 147 boards, one job per board; each arm paired with
-its own untouched output and scored by the control's scorer (score v14). Arms: power_copper `--mode vector
---vector-out zones` with `--neck all` / `none` / `selective`, and selective then `pad_balance` (fix mode). Code: this
-branch (bf563639 chain steps, 93076726 `--measure-all` + corpus_netlist.py + pad_balance_check.py, 536d72f8 report).
+## Job 2: width-gate coverage (W11.2), 170 boards, control-w48 bridge outputs (288a499c)
 
-## Results (arm vs control, per board mean of seeds, 95 % board bootstrap)
+Run: `width_gate_coverage.py --out ... --methods 288a499c` (haslamq, 1 CPU), report
+`tools/haslamres/experiments/wgc/REPORT.md`. Breakage fixed: the board scan read every corpus board's run.json
+(~14,700 boards over NFS) and stalled before measuring; now one glob over the run folders (4610ed97).
 
-| arm | Δ share_x | cp1 / cpk | clean +/- | completion | DRC | tombstone ratio (Δ/board) | tombstone physics (Δ/board) | boards worse (physics) |
-|---|---|---|---|---|---|---|---|---|
-| control | 0.443 | 0.503 / 0.510 | - | 0.974 | - | 1,585 | 4,350 | - |
-| zones_neck (`--neck all`) | -0.133 [-0.157, -0.110] | = | +0/-0 | 0.975 | equal | 1,606 (+0.07) | 4,353 (+0.01) | 2 |
-| zones_pads (`--neck none`) | -0.140 [-0.164, -0.117] | 0.510 / 0.517 | +2/-0 | 0.975 | equal (1 fallback) | **3,201 (+5.66)** | 4,222 (-0.34) | **47** |
-| zones_selective | -0.137 [-0.161, -0.114] | = | +0/-0 | 0.975 | equal | **1,424 (-0.58)** | **3,242 (-3.83 [-5.11, -2.76])** | 0 |
-| zones_selective_bal | -0.138 [-0.162, -0.115] | = | +0/-0 | 0.975 | equal | 1,450 (-0.45) | 3,269 (-3.70) | 3 |
+Coverage (power nets with a current), before (plan only, corpus-combo) -> after (all tiers):
+- human layouts (170): 748 / 1,197 (62 %) -> 1,185 (99 %)
+- router outputs (340 runs): 1,486 / 2,378 (62 %) -> 2,354 (99 %)
 
-deficit moves by -0.001 in every arm (zones are not tracks; share_x is the measure that credits them).
+| tier | confidence | human: judged, fail, warn (rate) | outputs: judged, fail, warn (rate) |
+|---|---|---|---|
+| copper | low | 237, 0, 31 (13 %) | 461, 0, 135 (29 %) |
+| dc_plan | low | 251, 0, 115 (46 %) | 499, 0, 271 (54 %) |
+| dc_plan | medium | 467, 39, 0 (8 %) | 950, 117, 0 (12 %) |
+| part_rating | low | 111, 0, 14 (13 %) | 243, 0, 62 (26 %) |
+| part_rating | medium | 34, 1, 0 (3 %) | 66, 12, 0 (18 %) |
+| rail_return | low | 26, 0, 0 (0 %) | 54, 0, 0 (0 %) |
 
-## Verdicts
+**Medium-confidence fails by cause.** Human layouts: 40 fails; **33 drop only** (all dc_plan, currents "dc plan x 3
+(class priors)", none declared), 5 drop + heat, 1 heat (dc_plan), 1 heat (part_rating). Router outputs: 129 fails; 68
+drop only, 28 drop + heat, 6 drop + heat + current density, 8 heat, 3 current density, 4 density + heat (dc_plan);
+part_rating 6 density + heat, 3 density, 2 heat, 1 drop + heat.
 
-**(a) `--neck selective` as layout.sh's default: yes.** share_x -0.137 vs zones_pads -0.140 (within 0.003; intervals
-overlap), tombstone warnings below zones_neck's on both models (ratio 1,424 vs 1,606; physics 3,242 vs 4,353; no board
-worse), cp1, cpk, completion and every DRC type equal to zones_neck's. It beats today's default on width and tombstones.
+Human drop-only examples (all pass ipc except one, rises small): euro-rack-synth +3.3V 0.63 A est., 89 / 33 mV
+(0.2 mm, 8.5 C, ipc fail); guitarpedal +5V 0.77 A est., 103 / 50 mV (0.375 mm, 1.1 C); patchouli +3V3 1.19 A est.,
+91 / 33 mV (0.15 mm, 2.5 C); photogatev2 +3V3 1.22 A est., 33.6 / 33 mV (0.8 mm) and +5V 65 / 50 mV (0.8 mm, 4.4 C);
+heatbedmag01 GNDPWR 0.3 A est., 340 / 50 mV (0.5 mm).
 
-**(b) pad_balance in finish by default: no, not yet.** No cost (cp1, cpk, DRC, validity, share_x, width_check all equal),
-and by its own judge it helps: 190 remedies kept on 283 runs, physics warnings 3,367 -> 3,184, copper added 709.5 mm2,
-removed 2.5 mm2, 3,155 hazards left. But tombstone_check, the campaign's shared measure, does not confirm it: physics
-3,242 -> 3,269, ratio 1,424 -> 1,450 against zones_selective. Where remedies were kept, pad_balance's judge improves and
-tombstone_check gets worse (m1geo pi5-artix hat seed 0: 13 remedies, 18 mm2 added; judge 53 -> 40, tombstone_check physics
-49 -> 54, ratio 35 -> 44). Two open causes, not separated here: (1) the two judges see different copper (pad_balance
-follows tracks outward up to ~16 mm and judges the unrefilled board; tombstone_check judges the refilled board; widening
-the light land's track also trips the ratio rule by construction); (2) run-to-run variation of power_copper between the
-two arms (each runs its own selective pass; guavtek m2idi: nothing kept, yet 31 -> 33). Next: measure tombstone_check on
-pad_balance's own input (the bal arm's pass-0 board) instead of the separate selective arm, and check power_copper's
-determinism; then decide.
-
-**(c) Physics vs ipc width verdict: yes, it changes which nets fail, both ways.** Control, 1,030 judged nets on 251
-runs (corpus_netlist: the brief's power nets the DC plan gives a current, i_max = 3 x typical; 1,055 of 1,911 power nets
-judged): ipc fails 243, physics 229; 93 ipc-only, 79 physics-only; runs failing 136 (ipc) vs 127 (physics).
-- Physics-only fails are real problems ipc misses: current density over the fusing limit at short necks the ipc rule
-  exempts near pads (pocketbeagle GND 562 A/mm2, bitluni pciesandbox GND 759 A/mm2, doorman U2-VIN 429 A/mm2 and 17.5 C
-  over a 10 C limit) and rail drop (arnarg f3-backplane +3.3V 36 / 33 mV, +5V 86 / 50 mV at 0.127 mm).
-- Is anything physics passes actually bad? Of the 93 ipc-only fails, 38 are under half of every physics limit
-  (e.g. acmo0 pedalboard 7.3 A on 2 mm: 7 C, 104 A/mm2), but **11 pass within 10 % of a limit**: jacktoaster framework
-  debug probe VBUS 0.72 A on 0.09 mm, 6.1 mm long, rise 9.96 / 10 C; protolux trellis VBUS 0.97 A on 0.15 mm, 9.81 C;
-  jana-marie analog toolkit +3.3VA drop 31.9 / 33 mV; hydroponic controller +5v 47.7 / 50 mV; pocket-reform /AUD_3V3
-  30.9 / 33 mV. These are marginal, not wrong, but the physics verdict passes them with no margin while ipc flags them;
-  with i_max from class priors x 3 a real board could be over. Suggest a margin (e.g. fail physics at 0.9 of a limit, or
-  report "marginal") before it replaces ipc as the gate.
-
-## Corpus answer from the report-only judge (control)
-
-pad_balance's judge on the untouched control, 11,396 small two-terminal parts over 291 runs: physics warnings 4,597,
-ratio 1,511; would-be remedies widen 335, patch 440, combo 9, neck 0; 3,813 hazards, 3,749 of them "no neck, widening or
-patch within 3 mm brings |dT| to 0.75 x allowed in every model variant", 54 "late land solid in a pour or a through net
-and the early land has no track". At the undeclared ramp (3 K/s, J-STD-020's maximum) the judge flags ~40 % of small
-parts on human-placed, plainly routed corpus boards; that rate itself deserves a look before it drives defaults.
-
-## Notes
-
-- Sizing from the pre-check: 4 h timeout, 2 GB (peaks < 1 GB), ~17-25 CPU-h estimated, heaviest board 0.28 CPU-h per
-  board-run; no board split off. 0 failed jobs, 0 invalid, 1 fallback (zones_pads).
-- Width gate netlists: i_max = 3 x the DC plan's typical current (power_copper's current_margin); nets without a plan
-  current are not judged; 4 runs had no plan.
-- Nothing on main, no PR. Scoring unchanged.
+**Recommendation: yes, drop-only fails on estimated (non-declared) currents should be warnings.** On human layouts,
+which are mostly sound boards, drop is 33 of 39 medium dc_plan fails (85 %), all on class-prior currents x 3, mostly on
+copper that runs cool and passes ipc; the 0.9 x half-of-2 % allowance (33 mV on 3.3 V) is the binding term, and the
+current behind it is a guess. Keep drop a fail when the current is declared (intent / netlist i_max), and keep heat and
+current-density fails as fails on any tier (they are what fails a router's 0.1-0.2 mm necks). On human layouts this
+change turns 33 of 40 medium fails into warnings; on router outputs 68 of 129. The GNDPWR heatbed case (340 / 50 mV)
+shows why a warning is still worth showing: a heater's real current is far above its class prior.
