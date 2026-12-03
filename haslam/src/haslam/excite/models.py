@@ -99,6 +99,99 @@ R_CABLE = 5.0                   # damped (wire, the host capacitor's ESR, the li
 C_MODULE = 1e-6                 # a rail supplied by a module's pin: the module's own decoupling
 
 
+# An inductor's winding resistance (DCR) without a stated value: DCR = K L / a^2, a the body's side (sqrt of its length
+# x width, mm). Physics: for one core shape scaled by a, L ~ N^2 a and R ~ N^2 a / a^2 (turn length over the wire's share
+# of the window), so R / L ~ 1 / a^2 at any turn count. K (ohm mm^2 / H: 5 %, median, 95 %) fitted on the manufacturers'
+# series tables of 375 shielded SMD power inductors, 22 series, 2.2-12 mm, 0.1-330 uH (Bourns SRN2512, SRN3015,
+# SRN4018, SRN5040, SRN6045, SRN8040, SRP2510A, SRP3020TA, SRP4012TA, SRP4020TA, SRP5030T, SRP6060FA, SRP6540,
+# SRP7028A, SRP1038A, SRP1050WA, SRP1245A, SRP1265A, SRR0604, SRR1050A, SRR1260 datasheets,
+# bourns.com/docs/Product-Datasheets/<series>.pdf; Murata DFE252012F; typical DCR where the table gives one, else its
+# only DCR column; the fit: tools/research/power/inductor_dcr_fit.py). No trend with size (series medians 1.8e5 ..
+# 3.6e5 from 2.2 to 12 mm); sigma of ln K 0.39. Ferrite, powder and metal-alloy cores are all in the spread.
+DCR_K = (1.7e5, 2.9e5, 6.1e5)
+DCR_TEXT = re.compile(r"\b(?:DCR|R_?DC)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(m|u|µ)?\s*(?:Ω|ohms?|R)(?![a-z])", re.I)
+# the EIA "R" code of a power inductor's part number in uH: SRP7028A-1R8M, SRN6045-4R7M, 744383360R47 ("R" the
+# decimal point, a tolerance letter after it), when the value field holds a part number instead of a value; a bare
+# "R" with one digit (R1) is a reference designator, not a value
+L_RCODE = re.compile(r"(?<![A-Za-z0-9.])(?:[A-Z]{2,}\w*?-)?(?:(\d{1,2})R(\d{1,2})|()R(\d\d))[MNKJLY]?(?![\w.])")
+L_DEFAULT = 10e-6
+
+
+def inductance_of(value, text=""):
+    """(L in H, how it was read) of an inductor: its value field (haslam.circuit.values.inductance), else the "R" code of
+    a part number in its value or fields (SRP7028A-1R8M: 1.8 uH); (None, '') when neither reads."""
+    L = V.inductance(value)
+    if L is not None:
+        return L, "value"
+    for t in (value or "", text or ""):
+        for m in L_RCODE.finditer(t):
+            a, b = (m.group(1), m.group(2)) if m.group(2) else (m.group(3), m.group(4))
+            uh = float(f"{a or '0'}.{b}")
+            if 0 < uh <= 1000:
+                return uh * 1e-6, f"part number code '{m.group(0)}'"
+    return None, ""
+
+
+_DIM_RX = (re.compile(r"(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm", re.I),                 # L_12x12mm_H6mm
+           re.compile(r"_(\d\d)(\d\d)Metric", re.I),                                   # L_1210_3225Metric (0.1 mm)
+           re.compile(r"IND\w*?(\d\d)(\d\d)X\d+", re.I))                               # IPC-7351 INDPM7366X300 (0.1 mm)
+
+
+def body_side(lib_id, fp=None):
+    """(a, basis): an inductor's body side in mm, sqrt(length x width), from its footprint's name (KiCad's
+    L_<l>x<w>mm, <l><w>Metric, IPC-7351 IND..<l><w>X<h>), else its courtyard's box (body plus clearance and pads: an
+    upper bound, so DCR_K reads low there), else its pads' span; (None, '') with nothing."""
+    name = (lib_id or "").split(":")[-1]
+    for k, rx in enumerate(_DIM_RX):
+        m = rx.search(name)
+        if m:
+            l, w = float(m.group(1)), float(m.group(2))
+            if k:
+                l, w = l / 10, w / 10
+            if 0.5 <= l <= 40 and 0.5 <= w <= 40:
+                return math.sqrt(l * w), f"body {l:g} x {w:g} mm (footprint name)"
+    if fp is not None:
+        from shapely.ops import unary_union
+        for g, what in ((getattr(fp, "courtyard", None), "courtyard box (an upper bound on the body)"),
+                        (getattr(fp, "body", None), "fab outline box")):
+            if g:
+                x0, y0, x1, y1 = unary_union(g).bounds
+                if x1 > x0 and y1 > y0:
+                    return math.sqrt((x1 - x0) * (y1 - y0)), f"{what} {x1 - x0:.3g} x {y1 - y0:.3g} mm"
+    return None, ""
+
+
+def inductor_dcr(L, text, side=None, side_basis=""):
+    """The winding's DC resistance: dict(DCR, lo, hi, source, basis). A DCR written in the part's value or fields
+    ("DCR 30mOhm") is the board's; else DCR_K L / a^2 (a prior with its 5-95 % range); else, without a body size,
+    the prior at a 4 mm body (the series tables' most common size) with the whole tables' range around it."""
+    m = DCR_TEXT.search(text or "")
+    if m:
+        R = float(m.group(1)) * {"m": 1e-3, "u": 1e-6, "µ": 1e-6}.get((m.group(2) or "").lower(), 1.0)
+        if R > 0:
+            return dict(DCR=R, lo=R, hi=R, source="board", basis=f"DCR in its value or fields ('{m.group(0)}')")
+    k_lo, k, k_hi = DCR_K
+    if side:
+        return dict(DCR=k * L / side ** 2, lo=k_lo * L / side ** 2, hi=k_hi * L / side ** 2, source="prior",
+                    basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH and a {side:.3g} mm ({side_basis}); K {k_lo:.2g} .. "
+                          f"{k_hi:.2g} ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K); "
+                          f"state parts.<ref>.DCR_ohm")
+    return dict(DCR=k * L / 16.0, lo=k_lo * L / 144.0, hi=k_hi * L / 5.0, source="prior",
+                basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH, body size unknown (a 4 mm typical, 2.2 .. 12 mm range); "
+                      f"state parts.<ref>.DCR_ohm")
+
+
+def set_inductor_dcr(bd, ref, d):
+    """Give the circuit model's inductor `ref` the winding resistance d (inductor_dcr's dict) in place."""
+    for e in bd.circuit.elems:
+        if e.name == ref and e.kind == "L":
+            L = (bd.inductors.get(ref) or {}).get("L", L_DEFAULT)
+            e.z = _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12))
+            bd.inductors[ref] = dict(d, L=L)
+            return True
+    return False
+
+
 def _rl(R, L):
     return lambda w: R + 1j * w * L
 
@@ -137,6 +230,8 @@ class Board:
     #                                                circuitry off this board's model
     cell_refs: dict = field(default_factory=dict)  # commutation cell id -> the refs of its own hot loop (controller,
     #                                                switches, its loop's parts, hot-side caps, inductor, snubbers)
+    inductors: dict = field(default_factory=dict)  # ref -> its winding's DC resistance (inductor_dcr's dict: DCR, lo,
+    #                                                hi, source, basis, L), the circuit's R of the part
 
 
 R_SHUNT, L_SHUNT = 0.02, 5e-9   # a jumper shunt on a 2.54 mm header: contact resistance, its loop over the pins
@@ -190,6 +285,9 @@ def build(board, brief=None):
                     cell_parts[s[k]] = s
             for u, _ in s.get("loop") or []:
                 cell_parts.setdefault(u, s)
+    # inductors' body sides (body_side) from the board's own footprints: the name, else the courtyard
+    bd._sides = {fp.ref: body_side(fp.lib_id, fp) for fp in getattr(board, "footprints", []) or []
+                 if (by_ref.get(fp.ref) or {}).get("kind") == "inductor"}
     uuid_of = {p["ref"]: u for u, p in brief["parts"].items()}
     ref_of = {u: p["ref"] for u, p in brief["parts"].items()}
     for s in brief.get("structures") or []:
@@ -417,15 +515,25 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         c.z(ref, a.net, b.net, _rl(FUSE_R, 2e-9), tok(a), tok(b), "R")
         bd.assumptions.append(f"{ref}: fuse at {FUSE_R * 1e3:g} mOhm cold resistance (class prior)")
     elif kind == "inductor" and len(tw) == 2:
-        L = V.inductance(part.value)
+        text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
+        L, how = inductance_of(part.value, text)
         if L is None:
-            # a part number for a value (XAL4020-222MEC, SRN6045-4R7M) reads as nothing: the stand-in sets the cell's
-            # ripple and so its peak current and AC losses, and was assumed without a word
-            L = 10e-6
+            # a part number for a value with no "R" code (XAL4020-222MEC) reads as nothing: the stand-in sets the
+            # cell's ripple and so its peak current and AC losses, and was assumed without a word
+            L = L_DEFAULT
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 10 uH assumed")
+        elif how != "value":
+            bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
-        # an inductor is open at the edges of a switching cell: winding capacitance carries it
-        c.z(ref, a.net, b.net, _par(_rl(0.05, L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L")
+        side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
+        d = inductor_dcr(L, text, side, sbasis)
+        bd.inductors[ref] = dict(d, L=L)
+        if d["source"] == "prior":
+            bd.assumptions.append(f"{ref}: winding {d['DCR'] * 1e3:.3g} mOhm ({d['lo'] * 1e3:.3g} .. {d['hi'] * 1e3:.3g}): "
+                                  f"{d['basis']}")
+        # an inductor is open at the edges of a switching cell: winding capacitance carries it. Its winding: the 50 mOhm
+        # stand-in it replaced had no source and read 6x a 1.8 uH 7 mm part's datasheet DCR (and 1/3 of a 10 uH 4 mm one)
+        c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L")
     elif kind == "ferrite" and len(tw) == 2:
         a, b = tw
         R100 = 600.0
