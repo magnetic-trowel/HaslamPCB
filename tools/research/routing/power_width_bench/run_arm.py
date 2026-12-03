@@ -223,7 +223,7 @@ def run(arm, board, seed, time_s=120.0, results=HERE / "results", force=False, r
     t0 = time.monotonic()
     try:
         rc = subprocess.run(cmd, shell=True, cwd=out, env=env(), stdout=log, stderr=subprocess.STDOUT,
-                            timeout=3 * time_s + 300).returncode
+                            timeout=float(os.environ.get("PWB_RUN_TIMEOUT") or 3 * time_s + 300)).returncode
     except subprocess.TimeoutExpired:
         rc = "timeout"
     wall = time.monotonic() - t0
