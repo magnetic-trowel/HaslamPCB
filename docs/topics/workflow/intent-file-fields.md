@@ -101,6 +101,8 @@ The AC band's cell current is that load through the topology; the DC band scales
 | `haslam.intent advise` | `facts.question` entry `facts.load:<cell>`, needs `nets.<rail>.I_A` |
 | evaluation notes | `DC: +3V3: cell:buck:U5 at an assumed load 0.143 A = ... (state nets.+3V3.I_A)` |
 
+A processor's own supply current without a datasheet value (`dc.COMPUTE_A`, the whole part split over its rails by supply pads): MCU (≤ 144 pins, also CPLDs and small FPGAs) 19 mA (1.5 .. 244), processor or SoC (> 144 pins) 264 mA (57 .. 1220), from the datasheet library's active supply currents ([fit](../../../tools/research/power/ic_supply_prior.py)); the part table's `I_supply_A` (library MCUs and modules) wins.
+
 ## A4a. Fact values: one parser
 
 A fact's value is a number, `[lo, hi]` or `[lo, typ, hi]`. Every reader goes through `haslam.intent.facts.interval(v, what) → (typ, lo, hi)`:

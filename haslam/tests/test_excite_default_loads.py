@@ -154,3 +154,21 @@ def test_the_design_llm_is_told_the_assumed_load_its_basis_and_the_fact_to_state
     assert st[0]["id"] == "Q-load-c1" and st[0]["field"] == "nets.3V3.I_A" and "nets.3V3.I_A" in st[0]["ask"]
     adv = AD._assumed_load_advice(dict(questions=qs))
     assert adv[0]["decide"]["needs"][0]["field"] == "nets.3V3.I_A" and adv[0]["key"] == "facts.load:c1"
+
+
+def test_a_processors_class_current_is_its_whole_part_split_over_its_rails():
+    assert DC.compute_class("ic", None, 441) == "processor" and DC.compute_class("ic", "mcu", 48) == "mcu"
+    assert DC.compute_class("ic", "fpga", 256) == "processor" and DC.compute_class("ic", None, 48) is None
+    assert DC.compute_class("module", "mcu", 48) is None
+    lo, typ, hi = DC.COMPUTE_A["processor"]
+    assert lo < typ < hi < 2.0                             # not 1 A on each of its rails
+
+
+def test_an_mcu_without_a_datasheet_current_draws_the_class_value_once():
+    """test_excite_dc's LDO board: the MCU U2 on 3V3 draws COMPUTE_A['mcu'] (the library's MCUs), not a pin-count
+    transient class current."""
+    from test_excite_dc import _board_plan
+    pl = _board_plan({"nets": {"VIN": {"V_V": 5.0}}})
+    ps = {(p.subject, p.name): p for p in pl.params}
+    u2 = ps[next(ld for ld in pl.loads if ld["ref"] == "U2")["key"]]
+    assert (u2.lo, u2.typ, u2.hi) == pytest.approx(DC.COMPUTE_A["mcu"]) and u2.basis.startswith("mcu supply current")

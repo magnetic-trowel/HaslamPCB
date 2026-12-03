@@ -83,6 +83,29 @@ LOAD_KINDS = ("ic", "module", "connector", "led") + tuple(LOAD_PRIOR)
 # up to a few mA; the copper-sizing priors (haslam.route.critical_rails.IC_A, 2-10 mA) are deliberately high
 MONITOR_SUB = ("adc_dac", "sensor", "current_sense", "battery_monitor", "reference")
 MONITOR_A = (1e-6, 1e-2)
+# A processor's whole supply current (A: lo, typ, hi), split over its rails by supply pads, where the part table has
+# no datasheet value: class values from the datasheet library's verified active supply currents
+# (tools/research/power/ic_supply_prior.py, Dec 2026; typical the geometric mean, lo/hi its 5/95 % log-normal):
+# - mcu: microcontrollers, CPLDs and FPGAs of at most 144 pins (20 parts, ATmega328 5.2 mA .. ESP32 100 mA);
+# - processor: application processors, SoCs and FPGAs of more than 144 pins (6 parts: ECP5 static 77-212 mA, i.MX6UL
+#   500 mA max, Compute Module 4 / 5 0.4 / 0.9 A).
+# The pin-count prior it replaces (haslam.physics.priors.ic_current_prior, a transient-current class for copper
+# sizing: 50 mA .. 1 A) was drawn in full from EACH of a part's rails: an AllWinner A20 drew 1 A from six rails, an
+# STM32 0.3 A from 3V3 and from VDDA.
+COMPUTE_A = {"mcu": (0.0015, 0.0193, 0.244), "processor": (0.057, 0.264, 1.22)}
+COMPUTE_SUB = ("mcu", "fpga")
+COMPUTE_PINS = 144              # more pins: a processor (an unclassified IC too: ball-grid SoCs the roles do not name)
+
+
+def compute_class(kind, sub, npins):
+    """'mcu', 'processor' or None: which COMPUTE_A class an IC's supply current takes."""
+    if kind != "ic":
+        return None
+    if npins > COMPUTE_PINS and sub in COMPUTE_SUB + (None,):
+        return "processor"
+    return "mcu" if sub in COMPUTE_SUB else None
+
+
 # A connector on a fed rail with a ground pad exports the rail. Where the facts do not state its current, it draws
 # 1 % of its class rating (0.01 x: 10 mA through a 1 A header pin, 30 mA through a 3 A USB receptacle): most
 # such pins feed a sensor, a programmer or nothing on the bench, and a signal line through the same connector
@@ -730,6 +753,14 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 lo, hi = MONITOR_A
                 p = Param(f"dc:{ref}@{r}", "I_A", math.sqrt(lo * hi), lo, hi, "A", "prior",
                           f"{sub} IC supply current (sense, monitor and data-converter ICs draw uA to mA; class range)")
+            elif compute_class(kind, sub, ctx.npins(u)):
+                cc_ = compute_class(kind, sub, ctx.npins(u))
+                lo, typ, hi = (x * share for x in COMPUTE_A[cc_])
+                p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "prior",
+                          f"{cc_} supply current, class value from the datasheet library ({COMPUTE_A[cc_][1] * 1e3:.3g} mA "
+                          f"for the whole part, {COMPUTE_A[cc_][0] * 1e3:.3g}-{COMPUTE_A[cc_][2] * 1e3:.3g} mA), "
+                          f"{share:.0%} on this rail by supply pads; state parts.{ref}.I_A")
+                ld["prior"] = typ
             elif kind == "connector":
                 lo, hi = a * EXPORT_BAND[0], a * EXPORT_BAND[1]
                 p = Param(f"dc:{ref}@{r}", "I_A", a, lo, hi, "A", "prior",
@@ -778,6 +809,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if iv is not None:
             p = Param(f"dc:{ref}@{r}", "I_A", *fact_interval(iv, f"facts.parts.{ref}.I_A"), "A", "intent",
                       "the intent file (the part's own draw, from its own input)")
+        elif compute_class((parts.get(u) or {}).get("kind"), (parts.get(u) or {}).get("subtype"), ctx.npins(u)):
+            cc_ = compute_class((parts.get(u) or {}).get("kind"), (parts.get(u) or {}).get("subtype"), ctx.npins(u))
+            lo, typ, hi = COMPUTE_A[cc_]
+            p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "prior",
+                      f"{cc_} own draw, class value from the datasheet library (COMPUTE_A)")
         else:
             a = load_current(ctx, u, r, {}, draws=True)
             if a <= 0:
