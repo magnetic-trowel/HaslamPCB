@@ -1197,9 +1197,69 @@ def satellite_plan(board, info, R, fills, pads, grid, stage_removed=(), stage_se
     return res
 
 
+def port_route(board, info, R, fills, net, pos, grid, removed=(), extra=()):
+    """A track of `net` on the stage layer from its copper outside R at `pos` (the piece KiCad reports open: a pad,
+    track or zone fill there) to R, clear of every other net's copper (other stage nets included) by KiCad's
+    clearance: the stage's way back to a network of its net that the moved parts left behind. Returns
+    dict(tracks=[(net, layer, width, a, b)], seed=its part inside R) or None (the piece is not on the layer, reaches
+    R already, or no route fits)."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import unary_union
+    from haslam.route.critical_recheck import pad_poly
+    L = info["layer"]
+    w, clr = _track_spec(board, net)
+    gone = set(removed or ())
+    own = [pad_poly(fp, p, L) for fp in board.footprints for p in fp.pads if p.net == net
+           and (L in (p.layers or []) or any("*" in x for x in p.layers or []))]
+    own += [_track_geom(t) for t in board.tracks if t.net == net and t.layer == L and t.uuid not in gone]
+    own += list(((fills or {}).get(net) or {}).get(L) or []) + list(((board.copper or {}).get(net) or {}).get(L) or [])
+    if not own:
+        return None
+    u = unary_union(own)
+    pieces = list(getattr(u, "geoms", [u]))
+    at = Point(pos)
+    piece = min(pieces, key=lambda g: g.distance(at))
+    if piece.distance(at) > w or piece.intersects(R):
+        return None
+    win = unary_union([R, piece]).envelope.buffer(clr + w)
+    if board.outline:
+        edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+        win = win.intersection(unary_union(board.outline).buffer(-edge))
+    if win.is_empty:
+        return None
+    # other nets' copper; the stage nets' zone fills are not obstacles (the stage pours replace them inside R, and a
+    # staying stage pour refills around the track), their pads, tracks and vias are
+    stage = set(info["nets"])
+    fl = {n: v for n, v in (fills or {}).items() if n not in stage}
+    foes = _foes(board, dict(info, nets=[net]), win, fl, gone, extra)
+    x0, y0, x1, y1 = win.bounds
+    h = grid
+    nx, ny = max(1, int(math.ceil((x1 - x0) / h))), max(1, int(math.ceil((y1 - y0) / h)))
+    inW = _rasterize(win, x0, y0, nx, ny, h)
+    foe = _rasterize(foes, x0, y0, nx, ny, h) if foes is not None else np.zeros((ny, nx), bool)
+    src = _rasterize(piece, x0, y0, nx, ny, h)
+    foe &= ~src
+    centre_ok = inW & ~_dilate(foe, (clr + w / 2) / h + 1.0)    # (+1 pixel: the raster's quantization)
+    tgt = _rasterize(R, x0, y0, nx, ny, h) & centre_ok
+    if not src.any() or not tgt.any():
+        return None
+    pts = _route_pts(centre_ok | src, src, tgt)
+    if pts is None:
+        return None
+    xy = [(x0 + (ix + 0.5) * h, y0 + (iy + 0.5) * h) for iy, ix in pts]
+    if len(xy) < 2:
+        return None
+    cs = list(LineString(xy).simplify(h * 0.5).coords)
+    segs = [(net, L, w, tuple(a), tuple(b)) for a, b in zip(cs[:-1], cs[1:]) if math.dist(a, b) > 1e-4]
+    if not segs:
+        return None
+    seed = unary_union([LineString([a, b]).buffer(w / 2) for _n, _l, _w, a, b in segs]).intersection(R)
+    return dict(tracks=segs, seed=seed)
+
+
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
-                allow_human_copper=True):
+                allow_human_copper=True, ports=()):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -1234,6 +1294,18 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     planes = {z.net for z in b.zones if z.net and any(l != L for l in (z.layers or []))}
     removed = rm_t + rm_v + sat["removed"]
     added = stage_stubs + sat["tracks"]
+    # ports: tracks back to a stage net's network outside the region that KiCad found cut off (repair "port")
+    port_seeds, n_ports = {}, 0
+    for pn, px, py in ports or ():
+        pr = port_route(b, info, R, fills, pn, (px, py), grid, removed=removed,
+                        extra=[LineString([a, bb]).buffer(w / 2) for n2, _l, w, a, bb in added if n2 != pn])
+        if pr is not None:
+            added += pr["tracks"]
+            if not pr["seed"].is_empty:
+                port_seeds.setdefault(pn, []).append(pr["seed"])
+            n_ports += 1
+    for pn, gs in port_seeds.items():
+        kept.setdefault(pn, []).extend(gs)
 
     def extra_for(net):
         return [LineString([a, bb]).buffer(w / 2) for n2, _l, w, a, bb in added if n2 != net]
@@ -1273,6 +1345,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         # partition runs again; kept when it leaves fewer pieces unreached or jumpered
         _a, _b, _c, kept_s = cut_plan(b, info, R, fills, keep_nets, trims={}, pads=pads, gap=gap, soft=grid,
                                       stale=stale, drop_vias=drop_vias)
+        for pn, gs in port_seeds.items():
+            kept_s.setdefault(pn, []).extend(gs)
         if any(len(kept_s[n]) != len(kept[n]) or sum(g.area for g in kept_s[n]) < sum(g.area for g in kept[n]) - 1e-6
                for n in kept):
             parts_s, notes_s = partition(b, info, R, kept_s, sw_width, weights or {}, grid, clearance=clr,
@@ -1353,7 +1427,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                             grid=grid, slack=slack, route_first=list(route_first or ())),
                 area_mm2={n: round(g.area, 2) for n, g in parts.items()},
                 unreached=notes["unreached"], unreached_at=notes.get("unreached_at", []), forced_vias=len(forced),
-                hinted_vias=len(hinted), thermal_halos=n_halo,
+                hinted_vias=len(hinted), thermal_halos=n_halo, ports=n_ports,
                 through_keepout=dict(notes.get("through_keepout") or {}), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
                 satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
@@ -1621,7 +1695,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     P = dict(allow_human_copper=allow_human_copper, margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
-             fixed_vias=[])
+             fixed_vias=[], ports=[])
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
         return _public(rec)
@@ -1721,6 +1795,13 @@ def _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=None, dst=Non
                 moves.append(dict(action="via_in_island", net=n, vias=got))
                 continue
         if n in stage:
+            # an open item off the region: the moved parts left a network of the net behind; a port track joins it
+            off = [tuple(it["pos"]) for v in res["unconnected"] if v["net"] == n for it in v["items"]
+                   if it["pos"][0] is not None and not rec["_R"].contains(Point(*it["pos"]))]
+            if off and not any(q[0] == n for q in P["ports"]):
+                P["ports"] += [(n, x, y) for x, y in off]
+                moves.append(dict(action="port", net=n, at=off))
+                continue
             if n in rec["unreached"] and n not in P["route_first"]:
                 P["route_first"].append(n)
                 moves.append(dict(action="route_earlier", net=n))

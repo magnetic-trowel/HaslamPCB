@@ -174,9 +174,9 @@ def test_repair_moves_escalate(tmp_path):
     b = load(p)
     cell = _cell(b)
     info = C.stage_info(b, cell)
-    P = dict(route_first=[], slack=0.0, grid=0.05, keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
+    P = dict(route_first=[], slack=0.0, grid=0.05, ports=[], keep_nets=set(), via_hints=[], via_bans=[], sat_skip=set(), stale=set(),
              drop_vias=set(), fixed_vias=[])
-    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)], _size=(0.6, 0.3, 0.2))
+    rec = dict(unreached={"+3V3": 1}, satellites={}, _vias=[("GND", 125.0, 112.0)], _size=(0.6, 0.3, 0.2), _R=box(0, 0, 1000, 1000))
     open_ = dict(unconnected=[dict(net="+3V3", items=[dict(pos=(132.0, 109.0), description="Pad 1 [+3V3] of C2")])],
                  errors=[])
     pads = C.PadIndex(b, "F.Cu")
@@ -389,3 +389,26 @@ def test_soft_cut_seeds_a_staying_pour_only_at_the_region_edge(tmp_path):
     hz = unary_union(hard["GND"]).area
     sz = unary_union(soft["GND"]).area
     assert sz < 0.05 * R.length + 1e-6 < hz                 # a one-pixel strip along the edge, not the fill
+
+
+def test_port_route_joins_a_network_left_outside_the_region(tmp_path):
+    # a VIN track that ends 2 mm off the stage region (its old connection went through parts that moved): the port
+    # joins it to the region with a VIN track clear of other nets; a piece already in the region needs none
+    b0 = load(_board(tmp_path / "0", extra=()))
+    info0 = C.stage_info(b0, _cell(b0))
+    R0 = C.region_of(b0, info0, 1.0)
+    x0, y0, x1, y1 = R0.bounds
+    a, e = (x1 + 2.0, (y0 + y1) / 2), (x1 + 6.0, (y0 + y1) / 2)
+    p = _board(tmp_path, tracks=[("VIN", "F.Cu", 0.3, a, e)], extra=())
+    b = load(p)
+    info = C.stage_info(b, _cell(b))
+    R = C.region_of(b, info, 1.0)
+    r = C.port_route(b, info, R, {}, "VIN", e, 0.05)
+    assert r is not None and r["tracks"] and not r["seed"].is_empty
+    from shapely.ops import unary_union
+    route = unary_union([LineString([s[3], s[4]]).buffer(s[2] / 2) for s in r["tracks"]])
+    assert route.intersects(R) and route.distance(LineString([a, e])) < 0.05
+    inside = [t for t in b.tracks if t.net == "VIN" and R.intersects(LineString([t.start, t.end]))]
+    if inside:
+        q = inside[0].start
+        assert C.port_route(b, info, R, {}, "VIN", q, 0.05) is None
