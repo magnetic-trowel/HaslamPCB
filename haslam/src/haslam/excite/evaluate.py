@@ -10,8 +10,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import sys
+import tempfile
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -37,6 +40,60 @@ def _vin_net(bd, brief, st):
     nets.discard(st.get("sw"))
     nets.discard(None)
     return min(nets, default=None)          # a set: the first by name, not by hash (a coupled inductor has more)
+
+
+RULE_EXTS = (".kicad_pro", ".kicad_dru")       # the project files that carry a board's design rules
+
+
+def _rule_files(stem):
+    """The project files of board path stem `stem` (a Path without suffix) that exist."""
+    return [stem.with_suffix(e) for e in RULE_EXTS if stem.with_suffix(e).exists()]
+
+
+def project_rules(path, project=None):
+    """Where a board's design rules come from: dict(source, files, note). files: project files to put beside a copy
+    of the board (empty: use the board as it is). In order:
+    - `project` given: a .kicad_pro / .kicad_dru (its stem's pair), or a folder holding board.kicad_pro (else the one
+      .kicad_pro in it);
+    - the board's own (<stem>.kicad_pro / .kicad_dru beside it): nothing to do;
+    - the harness's task folder: one in/board.kicad_pro beside the board or one folder below it (a method's output
+      next to its task, as haslambench and restart.py lay them out; the harness scores the output with it);
+    - none: KiCad's default rules, said in a note. Zone fills (clearance, minimum width, thermal relief) and so DC
+      continuity follow these rules: on its defaults a pour the project connects can refill as islands (pst-m3's canhat
+      r0 output: +3V3 in three pieces on the defaults, one under the project's 0.15 mm clearance)."""
+    p = Path(path)
+    if project:
+        q = Path(project)
+        if q.is_dir():
+            pros = [q / "board.kicad_pro"] if (q / "board.kicad_pro").exists() else sorted(q.glob("*.kicad_pro"))
+            if len(pros) != 1:
+                raise ValueError(f"project {project}: {len(pros)} .kicad_pro files; name one")
+            q = pros[0]
+        files = _rule_files(q.with_suffix(""))
+        if not files:
+            raise ValueError(f"project {project}: no {' or '.join(RULE_EXTS)}")
+        return dict(source="given", files=files, note=f"rules: the project {q.with_suffix('')} (given)")
+    if _rule_files(p.with_suffix("")):
+        return dict(source="board", files=[], note=None)
+    cands = [c for c in [p.parent / "in" / "board.kicad_pro"] + sorted(p.parent.glob("*/in/board.kicad_pro")) if c.exists()]
+    if len(cands) == 1:
+        return dict(source="task", files=_rule_files(cands[0].with_suffix("")),
+                    note=f"rules: the task folder's project {cands[0]} (as the harness scores this output)")
+    return dict(source="defaults", files=[],
+                note="rules: KiCad's defaults: no .kicad_pro/.kicad_dru beside the board"
+                     + (f" ({len(cands)} task folders beside it: ambiguous)" if cands else "")
+                     + " and none given (evaluate(project=...), --project); zone fills and DC continuity may differ from "
+                       "the board's own rules")
+
+
+def with_rules(path, files, folder):
+    """A copy of board `path` in `folder` as board.kicad_pcb with the project files `files` beside it (board.<ext>):
+    every reader (KiCad's refill, haslam's rule reader) then sees the board's own rules. Returns the copy's path."""
+    dst = Path(folder) / "board.kicad_pcb"
+    shutil.copy2(path, dst)
+    for f in files:
+        shutil.copy2(f, dst.with_suffix(Path(f).suffix))
+    return str(dst)
 
 
 def ledger_for(bd, brief, srcs, intent=None):
@@ -166,7 +223,7 @@ def coarsen_pitch(window, pitch, n_layers, max_cells):
 
 def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=None, log=print, lumped=True,
              intent=None, n_corners=16, seed=0, dc=True, max_cells=None, cells=True, cell_pitch=None, cell_skin=True,
-             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None):
+             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None, project=None):
     """Every harm of a laid-out board, across the parameters' intervals.
 
     Each aggressor's pattern is solved in two bands: its switching fundamental (current split by the
@@ -192,6 +249,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     loops = scope == "losses"
     from .beliefs import board_facts
     intent = board_facts(intent, path)
+    # the board's own design rules (zone clearances and minimum widths decide whether a fill connects): its project
+    # files, wherever they are (with_project); without them KiCad refills on its defaults
+    rules = project_rules(path, project)
+    src_path, workdir = path, None
+    if rules["files"]:
+        workdir = tempfile.TemporaryDirectory(prefix="haslam-eval-")        # removed when evaluate returns
+        path = with_rules(path, rules["files"], workdir.name)
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
     from haslam.em import solve as ES
@@ -345,7 +409,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             del last[sn]
     if lumped:
         lcu = _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log)
-    notes = ([pitch_note] if pitch_note else []) + list(mesh_notes)
+    notes = ([pitch_note] if pitch_note else []) + list(mesh_notes) + ([rules["note"]] if rules.get("note") else [])
     if stack_text:
         notes.append(stack_text)
         bd.assumptions.append(stack_text)
@@ -364,7 +428,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             notes.append(f"{s.name}: pads outside the copper model ({', '.join(out_[:6])}): its harms are not computed")
             uncomputed.append(s.name)
     # a cell whose loop member KiCad's DRC lists as unconnected: open, whatever loop the remaining copper closes
-    drc_rep, drc_src = load_drc(path, drc)
+    drc_rep, drc_src = load_drc(src_path, drc)
     for name, where in drc_open_cells(drc_rep, brief, srcs).items():
         if name in uncomputed:
             continue
@@ -683,10 +747,11 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) fail their type, marked invalid and left unpriced (haslam.excite.quantity): "
                      + "; ".join(ob["invalid_why"] for ob in bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    return dict(board=path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
+    return dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
                 ledger=ledger.rows(), questions=_questions(ledger, dcp),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
+                rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
@@ -1498,6 +1563,9 @@ def main(argv=None):
     ap.add_argument("--no-lumped", action="store_true", help="copper only, with the circuit's ideal-copper split")
     ap.add_argument("--intent", help="operating facts (JSON: operating conditions, part facts, requirements), or a "
                     "haslam.intent/1 document that carries them")
+    ap.add_argument("--project", help="the board's project (.kicad_pro / .kicad_dru, or a folder holding them) when they are "
+                    "not beside it: its design rules decide the zone fills (default: beside the board, else the task "
+                    "folder's in/board.kicad_pro, else KiCad's defaults, said in a note)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cell-pitch", type=float, default=None,
                     help="pitch (mm) of each switching cell's window solve (default haslam.excite.hotloop.CELL_PITCH)")
@@ -1536,7 +1604,7 @@ def main(argv=None):
                  lumped=not a.no_lumped, intent=facts, seed=a.seed,
                  max_cells=int(a.max_cells) if a.max_cells else None, cells=not a.no_cells, cell_pitch=a.cell_pitch,
                  cell_skin=not a.no_cell_skin, drc=False if a.no_drc else a.drc, scope=a.scope,
-                 add_parts=a.add_part, remove_parts=a.remove_part, edits=a.edit, sources=a.sources)
+                 add_parts=a.add_part, remove_parts=a.remove_part, edits=a.edit, sources=a.sources, project=a.project)
     print_total(r["total"])
     print("assumptions:")
     for p in r["ledger"]:
