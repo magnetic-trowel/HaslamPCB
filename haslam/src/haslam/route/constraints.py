@@ -134,6 +134,8 @@ class Plan:
     copper: list
     classes: dict = field(default_factory=dict)        # name -> RoutingClass
     net_class: dict = field(default_factory=dict)      # net -> routing class name
+    current_widths: dict = field(default_factory=dict)  # net -> {layer: (class width, width)} raised by width_current_margin
+                                                        # or width_role_floor
     matrix: dict = field(default_factory=dict)         # (R, S, layer) -> mm (R <= S by name)
     pin_class: dict = field(default_factory=dict)      # (comp, pin) -> obstacle class name
     pin_exact: dict = field(default_factory=dict)      # (comp, pin) -> {(class, layer): (track, via) mm} measured
@@ -144,6 +146,7 @@ class Plan:
     net_graphics: list = field(default_factory=list)   # (net, {layer: polygon}, obstacle class, why)
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
+    class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -210,6 +213,21 @@ DEFAULTS = dict(
     escape_band_scale=1.0,         # band depth per side = scale x escapes on that side x (track + clearance)
     escape_band_max_mm=2.5,        # mm: the deepest band on one side
     escape_ring_pitch=0.5,         # mm: pad rings (QFN, QFP) at most this fine get bands
+    power_room=0,                  # placement (haslam.place.power_room): 1 prices the escape box in front of each
+                                   # small power pin (w + 2c wide, power_room_len long) as a soft annealer term
+                                   # against parts with no pad on its net (as escape_band 1); 0: off. Measured only
+                                   # as a post-placement pass so far (power_width_bench, placement arms)
+    power_room_w=1.0,              # weight of the soft power-room term (overlap / mean part area, as silk)
+    power_room_len=1.5,            # mm: escape box length beyond the pin's outer end
+    power_approach=0,              # placement (haslam.place.power_room.ApproachTerm): 1 refines the annealed
+                                   # placement with the class-width approach from each small power pin to its
+                                   # partner (P2's cost, weighted by class width as the current) as an annealer
+                                   # term, kept only when the approach drops >= 20 % and 1 mm, every hot loop stays
+                                   # within 1.1 x and the result is legal; 0: off (power_width_bench W4.5)
+    power_approach_w=1.0,          # weight: one unit = APPROACH_REF (5 mm) of the heaviest net's approach, priced
+                                   # as one physics structure at its budget
+    power_approach_moves=400,      # refinement moves per movable part
+    power_approach_t0=0.05,        # refinement start temperature, x the main anneal's rule (low: a local repair)
     place_severity="strict_then_level_c",  # placement legality: courtyards, copper-to-edge, rule areas,
                                    # clearance, shorts and hole clearance are errors whatever the project says.
                                    # "strict_then_level_c" (default) places with drawn courtyards and, only when
@@ -293,6 +311,20 @@ DEFAULTS = dict(
     thermal_vias=1,                # routing (haslam.route.thermal_vias): 1: each part dissipating heat_min_W or more
                                    # gets vias from its thermal pad and pour pads into the same net's copper on
                                    # the other face (a region sink's face, else the net's pour there); 0: off
+    width_current_margin=0.0,      # routing (plan): > 0 sizes each net the evaluator's DC plan gives a current
+                                   # (haslam.excite.dc.planned_injections at the typical point, the board's facts
+                                   # else class priors) to at least the IPC-2221 width (10 C rise, 1 oz) of this
+                                   # margin x its current, within its rule limits and power_copper's current_cap
+                                   # (3 mm): a width source other than the net class, for boards whose classes
+                                   # were never sized for current (width-beyond-class, 2026-11-29). 0: off (class
+                                   # widths as before). 3 = power_copper's current_margin.
+    width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
+                                   # roles) at least this x its class width, within its rule limits: corpus humans draw
+                                   # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
+                                   # (width-beyond-class, 2026-11-29). 0: off. Not on a layer where the net has a
+                                   # zone (the pour carries it; a widened track into a pad of that pour starves its
+                                   # thermal spokes: starved_thermal on 2 of 53 frontier boards at 71daa02).
+    width_role_floor_poured=0,     # 1: width_role_floor also on layers where the net has a zone (as at 71daa02)
     widen_min_loss_uW=1.0,         # routing (haslam.route.power_copper): a power or ground net whose routed copper
                                    # dissipates less than this (uW) under the evaluator's DC plan of the board's facts
                                    # (haslam.excite.dc.planned_injections, typical point) is not widened or grown:
@@ -390,6 +422,9 @@ DEFAULTS = dict(
                                    # elsewhere, kept per cell only when no worse and its quote 5 % better
     hotloop_clear_force=0,         # 1 keeps a cleared cell even when a ripped net finds no other way (left open)
     hotloop_budget_s=120.0,        # s: the cell stage stops starting cells after this (and after 15 % of the budget)
+    power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
+                                   # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
+                                   # experiment plx-bulk-pull (obd-solar FRICTION #54)
 )
 
 
@@ -486,9 +521,13 @@ def _width_choice(probe_w, strict, nc_width):
     mn = max(v for v in ((probe_w or [None])[0], strict.min) if v is not None) if (probe_w or strict.min) else 0.0
     mx_c = [v for v in (((probe_w or [None, None, None])[2]), strict.max) if v is not None]
     mx = min(mx_c) if mx_c else None
-    opt = (probe_w or [None, None])[1]
+    # a net KiCad reads as a diff pair (a name ending in P/N, +/-) whose class has no diff-pair width gets opt
+    # -1 nm, i.e. none, from KiCad's probe and the implicit "(diff pair)" rule (rules.py): it would route at the
+    # minimum (obd-solar /BLK/CMP_INN, CMP_INP at 0.127 mm, not their class's 0.25)
+    pos = lambda v: v if v is not None and v > 0 else None   # noqa: E731
+    opt = pos((probe_w or [None, None])[1])
     if opt is None:
-        opt = strict.opt if strict.opt is not None else nc_width
+        opt = pos(strict.opt) if pos(strict.opt) is not None else nc_width
     w = opt if opt is not None else mn
     w = max(w, mn or 0.0)
     if mx is not None and w > mx:
@@ -528,6 +567,67 @@ def _via_choice(info, rb, net):
 
 
 # ----------------------------------------------------------------------------- planning
+def current_widths(board_path, opts, copper):
+    """{net: {layer: mm}}: the IPC-2221 width of width_current_margin x each net's DC-plan current (the sum of the
+    current the plan injects into the net's pads), outer or inner copper by layer; {} when off or without a plan."""
+    margin = float(setting("width_current_margin", board_path, opts))
+    if margin <= 0 or board_path is None:
+        return {}
+    from haslam.board.kicad_file import load
+    from haslam.excite import dc as DC
+    from . import power_copper as PC
+    try:
+        board = load(board_path)
+        facts = None
+        try:
+            from haslam.excite.beliefs import board_facts
+            facts = board_facts(PC._operating(board_path), str(board_path))
+        except Exception:       # noqa: BLE001 - no facts: the plan's class priors
+            facts = None
+        inj = DC.planned_injections(board, facts) or {}
+    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+        return {}
+    net_of = {f"{f.ref}.{q.number}": q.net for f in board.footprints for q in f.pads if q.net}
+    amps = {}
+    for tok, a in inj.items():
+        if a > 0 and net_of.get(tok):
+            amps[net_of[tok]] = amps.get(net_of[tok], 0.0) + a
+    outer = {copper[0], copper[-1]} if copper else set()
+    cap = PC.DEFAULTS["current_cap"]
+    return {n: {l: min(cap, PC.ipc_width(margin * a, external=l in outer)) for l in copper} for n, a in amps.items()}
+
+
+def role_nets(board_path, opts):
+    """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
+    width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
+    if float(setting("width_role_floor", board_path, opts)) <= 0 or board_path is None:
+        return {}
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.circuit.brief import build
+        board = load(board_path)
+        brief = build(board)
+    except Exception:           # noqa: BLE001 - no brief: class widths as before
+        return {}
+    poured = {}
+    if not float(setting("width_role_floor_poured", board_path, opts)):
+        for z in board.zones:
+            if z.net:
+                poured.setdefault(z.net, set()).update(z.layers or ())
+    return {n: poured.get(n, set()) for n, r in (brief.get("nets") or {}).items()
+            if (r or {}).get("role") in ("rail", "ground", "switch_node")}
+
+
+def _current_width(w, mn, mx, need):
+    """The planned width raised to `need` (None: unchanged), kept inside [mn, mx]."""
+    if need is None or need <= w:
+        return w
+    w2 = max(need, mn or 0.0)
+    if mx is not None:
+        w2 = min(w2, mx)
+    return max(w, fit(w2, mn, mx) or w2)
+
+
 def plan(info, board_path, opts=None):
     """The routing plan for a board (see the module docstring)."""
     opts = dict(opts or {})
@@ -544,6 +644,9 @@ def plan(info, board_path, opts=None):
     custom_net_rules = [r for r in rb.rules if not r.implicit and r.text and
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
+    by_current = current_widths(board_path, opts, cu)
+    floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
+    p.current_widths = {}
     for net in nets:
         pr = info["probes"].get(net, {})
         nc_name = info["nets"][net]["netclass"]
@@ -553,6 +656,14 @@ def plan(info, board_path, opts=None):
             ti = net_item(info, net, "track", l, width=None)
             strict = R.strictest(rb, "track_width", ti, None, l)
             w, mn, mx = _width_choice((pr.get("track") or {}).get(l, {}).get("width"), strict, nc.get("track_width"))
+            need = by_current.get(net, {}).get(l)
+            if net in by_role and l not in by_role[net]:
+                need = max(need or 0.0, floor_k * w)
+            if need:
+                w2 = _current_width(w, mn, mx, need)
+                if w2 > w:
+                    p.current_widths.setdefault(net, {})[l] = (w, w2)
+                w = w2
             widths[l], wmin[l], wmax[l] = w, mn, mx
         D, d, ring = _via_choice(info, rb, net)
         dp = R.diff_base(net) is not None and R.complement_net(net) in info["nets"]
@@ -610,6 +721,9 @@ def plan(info, board_path, opts=None):
         neck = min(widths_all or [0.0])
     if neck > 0 and any(w > neck + 1e-9 for w in widths_all):
         p.neck_width = up(neck)
+    # the narrowest class width (legal for every class: each class width is >= its own minimum, and the
+    # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
+    p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)
@@ -1690,7 +1804,7 @@ def _pad_rules(info, p, board_path, opts, sev):
         lands[comp] = [(i, True, pads[i].get("net") or "",
                         p.pad_rules[i].land_w if i in p.pad_rules else PadRule(i, pads[i], p).land_w) for i in idxs]
     necks, series = PC.land_necks(lands, power, ground, net_cur, p.process, margin)
-    if not opts.get("neck", True):
+    if PC.neck_mode(opts.get("neck", True)) == "none":
         necks = {}
     for i, w in necks.items():
         if i in p.pad_rules:

@@ -1,0 +1,12 @@
+(version 1)
+
+# fab profile jlc-2layer-1oz: https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-28)
+(rule "FAB:pth_annular_width"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint annular_width (min 0.18mm)))
+(rule "FAB:pad_hole_to_hole"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+(rule "FAB:pth_hole_clearance"
+  (condition "A.Type == 'Pad' && A.isPlated()")
+  (constraint hole_clearance (min 0.28mm)))

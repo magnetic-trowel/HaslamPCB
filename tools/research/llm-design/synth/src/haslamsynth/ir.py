@@ -114,6 +114,7 @@ class Ratings:
     # a clamp (Zener): (Vz min, Vz max). It conducts at its breakdown by design, so its check is the clamp power
     # Vz max x i_through against p_max, not the net envelope against a blocking rating (lib.Zener)
     v_clamp: tuple = None
+    vz: tuple = None               # zener breakdown (min, typ, max) V: rated by power/current, not by voltage (lib.Zener)
 
 
 CATEGORIES = ("resistor", "capacitor", "capacitor_ceramic", "capacitor_electrolytic", "capacitor_film",
@@ -134,7 +135,7 @@ class PartDef:
                  value=None, prefix=None, category="ic", description="", datasheet="",
                  ratings=None, pinmap=None, lifecycle="active", generic=False, fields=None,
                  second_source=None, dnp=False, in_bom=True, on_board=True, notes="", source=None,
-                 pin_names=None, haslam=None):
+                 pin_names=None, haslam=None, i_off=None):
         if category not in CATEGORIES:
             raise DesignError(f"category {category!r} not in {CATEGORIES}")
         if symbol is None and not pins:
@@ -169,6 +170,9 @@ class PartDef:
         # operating facts for haslam (haslam.intent facts.parts: f_sw_Hz, v_sw_max_V, theta_jb_C_W, ...; a "why"):
         # written into <slug>.haslam_intent.json for every part made from this card (haslamsynth.haslam_intent)
         self.haslam = dict(haslam or {})
+        # off-state current (A, or (typ, max)) the part draws from the always-on supply it sits on: shutdown Iq,
+        # leakage. Counted by Design.standby_budget when the part has a pin on a budget net (a Part's own wins).
+        self.i_off = i_off
 
     def with_(self, **kw):
         new = copy.copy(self)
@@ -213,7 +217,7 @@ class PinRef:
 
 class Part:
     def __init__(self, block, defn, name, ref=None, value=None, p_diss=None, fields=None,
-                 dnp=None, notes="", v_across=None, i_through=None):
+                 dnp=None, notes="", v_across=None, i_through=None, i_off=None):
         self.block = block
         self.defn = defn
         self.name = name             # local name used in the design file, e.g. "Q1"
@@ -223,6 +227,7 @@ class Part:
         self.p_diss = p_diss         # expected dissipation (W) from the design's calcs
         self.v_across = v_across     # declared max voltage across a 2-terminal part (overrides net envelopes)
         self.i_through = i_through   # declared max current through the part (overrides net i_max), e.g. shunt diodes
+        self.i_off = i_off           # off-state current (A or (typ, max)) from the always-on supply; Design.standby_budget
         self.fields = dict(fields or {})
         self.dnp = defn.dnp if dnp is None else dnp
         self.notes = notes
@@ -281,7 +286,8 @@ class Part:
 
 class Net:
     def __init__(self, design, name, block=None, domain=None, v=None, kind="signal", i_max=None,
-                 i_peak=None, netclass=None, external=False, threats=(), notes="", width_mm=None, v_typ=None):
+                 i_peak=None, netclass=None, external=False, threats=(), notes="", width_mm=None, v_typ=None,
+                 frac=None, tracks=None, abs_v=None):
         if kind not in NET_KINDS:
             raise DesignError(f"net {name}: kind {kind!r} not in {NET_KINDS}")
         if not re.match(r"^[A-Za-z0-9_+\-.~]+$", name):
@@ -302,6 +308,15 @@ class Net:
         self.threats = tuple(threats)  # what can arrive on this wire from outside
         self.width_mm = width_mm      # required track width (overrides the IPC-2221 width from i_max)
         self.v_typ = v_typ            # typical operating volts, or (lo, typ, hi) (haslam facts nets.<net>; range_V else v)
+        # Correlation with other nets (checks.Checker.expand; synth README "Correlated voltages"). Without them every
+        # net's v is an independent interval and differences are interval sums, which is conservative but can be
+        # impossible (a gate divider at 0.64 x its source summed as 0..-9 V below a 0..25 V source; two bootstraps
+        # on two switch nodes summed as if one cap could be empty while the other is full).
+        if frac is not None and not isinstance(frac, (int, float)):
+            raise DesignError(f"net {name}: frac must be a number (V = frac x V(domain ref) + v)")
+        self.frac = None if frac is None else float(frac)  # V(net) = frac * V(domain ref) + v (ref from the root's 0 V)
+        self.tracks = tracks          # net name: V(net) - V(ref) = (V(tracks) - V(its domain ref)) + v (v = mismatch)
+        self.abs_v = _interval(abs_v)  # absolute envelope from the root domain's 0 V; bounds every difference
         self.notes = notes
         self.pins = []
 
@@ -359,6 +374,7 @@ class Domain:
     description: str = ""
     earthed: bool = False       # ref tied to protective earth / chassis
     v_range: tuple = None       # default (min, max) for nets in this domain that give no v
+    abs_v: tuple = None         # absolute envelope (from the root's 0 V) of this domain's nets, unless a net gives its own
     edge_clearance_mm: float = None   # copper of this domain to the board edge (and mounting holes)
     edge_source: str = ""             # standard/table the edge clearance comes from
     notes: str = ""
@@ -450,6 +466,17 @@ class Measure:
 
 
 @dataclass
+class StandbyBudget:
+    """Off-state current from always-on nets (Design.standby_budget; checks.Checker.check_standby)."""
+    limit_uA: float
+    nets: tuple                     # always-on nets (the supply and rails it keeps powered in standby)
+    v: dict = field(default_factory=dict)    # {net: volts} for the divider currents; default v_typ, else v max
+    extra: dict = field(default_factory=dict)  # {label: A or (typ, max)}: lumped leakage; refdes in a label count as covered
+    req: str = ""                   # requirement it verifies (e.g. "REQ-5")
+    state: str = ""                 # what "standby" means here (no panel light, no USB sink, MCU in stop)
+
+
+@dataclass
 class Waiver:
     check: str
     match: str                  # substring or regex matched against finding objects/message
@@ -516,6 +543,24 @@ class Block:
             net = self.design.nets.get(net) or self.nets.get(net) or self.net(net)
         return net.connect(*pins)
 
+    def find_net(self, name):
+        """The net called `name`: this block's own, else a global one; a Net passes through. Never creates one."""
+        if isinstance(name, Net):
+            return name
+        n = self.nets.get(name) or self.design.nets.get(name)
+        if n is None:
+            raise DesignError(f"block {self.name}: net {name} is not declared (blk.net(...) or d.net(...) first)")
+        return n
+
+    def wire(self, defn, ref=None, conns=None, nc=None, nc_reason="", **kw):
+        """Add a part and connect its pins: conns={pin: net name or Net}; nc=pins left open with nc_reason."""
+        p = self.add(defn, ref=ref, **kw)
+        for pin, net in (conns or {}).items():
+            self.find_net(net).connect(p[pin])
+        if nc:
+            p.nc_pins(*nc, reason=nc_reason)
+        return p
+
     def part(self, name):
         for p in self.parts:
             if p.name == name or p.ref == name:
@@ -528,7 +573,7 @@ class Block:
 
 def _update_net(n, kw):
     for k, v in kw.items():
-        if k == "v":
+        if k in ("v", "abs_v"):
             v = _interval(v)
         setattr(n, k, v)
 
@@ -557,6 +602,9 @@ class Design:
         self.waivers = []
         self.v_rels = []             # (net a, net b, lo, hi, why): V(a) - V(b) in [lo, hi] (Design.v_rel)
         self.measures = {}           # name -> Measure (Design.measure; haslamsynth check-board)
+        self.standby = []            # [StandbyBudget]
+        self.zone_connects = []      # [(part or ref, [pad numbers], mode, why)]: d.zone_connect
+        self.converters = []         # [haslamsynth.converter.Converter]: d.converter
         self.derating = dict(DEFAULT_DERATING)
         self.boards = {}             # name -> BoardSpec, in declaration order
         from .placement import Placement
@@ -595,9 +643,31 @@ class Design:
     def domain(self, name, ref, **kw):
         if name in self.domains:
             raise DesignError(f"duplicate domain {name}")
+        if kw.get("abs_v") is not None:
+            kw["abs_v"] = _interval(kw["abs_v"])
         d = Domain(name, ref, **kw)
         self.domains[name] = d
         return d
+
+    def converter(self, ref, topology, **kw):
+        """One power converter declared once: rail and cell facts, hot loops, near relations and its pickup,
+        overshoot and junction terms (haslamsynth.converter); returns the Converter whose numbers calcs use."""
+        from .converter import converter
+        return converter(self, ref, topology, **kw)
+
+    ZONE_MODES = {"solid": "solid", "thermal": "thermal_reliefs", "none": "none"}
+
+    def zone_connect(self, part, pads, mode, why):
+        """How these pads join a same-net pour, overriding the zone's default: "solid" (full copper), "thermal"
+        (spokes) or "none" (served by a track: no spokes reserve room around it). Written as a .kicad_dru
+        zone_connection rule, so KiCad's fill and DRC follow it (obd-solar FRICTION.md #46: a datasheet layout runs
+        a ground pin by a short Kelvin trace, not pour spokes). `part`: a Part or its fixed ref."""
+        if mode not in self.ZONE_MODES:
+            raise DesignError(f"zone_connect mode {mode!r}: use one of {sorted(self.ZONE_MODES)}")
+        if not why:
+            raise DesignError("zone_connect: say why (the datasheet layout page, or the reason)")
+        pads = [str(x) for x in (pads if isinstance(pads, (list, tuple, set)) else [pads])]
+        self.zone_connects.append((part, pads, mode, why))
 
     def barrier(self, a, b, **kw):
         a = a.name if isinstance(a, Domain) else a
@@ -649,6 +719,16 @@ class Design:
             raise DesignError(f"v_rel({a}, {b}): lo {lo} > hi {hi}")
         name = lambda n: n.full_name if isinstance(n, Net) else str(n)
         self.v_rels.append((name(a), name(b), float(lo), float(hi), why))
+
+    def standby_budget(self, limit_uA, nets, v=None, extra=None, req="", state=""):
+        """Off-state current budget from always-on `nets` (names). The build sums parts' i_off (A or (typ, max)),
+        resistor dividers from those nets to ground (computed from the netlist) and `extra` lumps, reports each,
+        errors when the typical sum exceeds limit_uA and warns when the maximum does; parts on those nets that
+        declare no i_off are listed (`standby.undeclared`)."""
+        b = StandbyBudget(float(limit_uA), tuple([nets] if isinstance(nets, str) else nets), dict(v or {}),
+                          dict(extra or {}), req, state)
+        self.standby.append(b)
+        return b
 
     def waive(self, check, match, reason, by="designer"):
         self.waivers.append(Waiver(check, match, reason, by))

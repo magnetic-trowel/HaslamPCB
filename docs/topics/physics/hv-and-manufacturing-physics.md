@@ -116,7 +116,7 @@ The ratio scales as 1/L², and a fillet acts within 0.1–0.6 ms (capillary time
 - **Reliefs barely matter for small pads.** Spokes (6–54 mW/K) are still 60–500× stronger than a pad's own coupling (~0.1 mW/K), so the pad follows the plane either way.
 - **What matters is what the plane is tied to:** heavy parts, shields and rails with a different time constant. The lag is about Δτ and barely changes with ramp rate. Fix it with symmetric environments, no heavy mass on a small part's plane region, or a long neck.
 - **Reliefs remain physics for hand and wave soldering** of THT pins on multilayer planes, where an iron must beat the plane's drain.
-- Replace "symmetric thermal relief" for tombstoning with a pad thermal-environment check: Δτ between the pads of 2-terminal parts.
+- Replace "symmetric thermal relief" for tombstoning with a pad thermal-environment check: Δτ between the pads of 2-terminal parts (built for tracks and pours at the land: [tombstone-land-balance](../../research/routing/tombstone-land-balance.md)).
 
 **Electrical cost of reliefs is small** [C §G]. Four 0.25 × 0.25–0.5 mm spokes on 1 oz add 0.12–0.25 mΩ and 16–47 pH (no mutual inductance). That matters only in sub-nH hot loops and for pads carrying more than a few amps. [rule-genealogy-routing-style-dfm](rule-genealogy-routing-style-dfm.md) R25 quotes 50–90 pH with mutual inductance.
 

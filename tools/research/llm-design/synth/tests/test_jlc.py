@@ -96,3 +96,28 @@ def test_apply_marks_carded_parts(tmp_path):
     jlc.apply(d, p)
     u = [x for x in d.all_parts() if x.defn.mpn == "BME280"][0]
     assert u.fields["JLC"] == "expand, stock 779 on 2026-11-26"
+
+
+def test_e24_neighbours():
+    assert jlc.e24_neighbours(31.6e3) == [30e3, 33e3]
+    assert jlc.e24_neighbours(4.7e6) == [4.3e6, 5.1e6]           # an E24 value itself is excluded
+    assert jlc.e24_neighbours(976e3) == [910e3, 1e6]
+
+
+def test_basic_alternatives_for_extended_resistor(monkeypatch):
+    """An extended 1 % resistor gets the nearest basic E24 values with their error (FRICTION #35)."""
+    stock = {"30kΩ": ("C1", "base"), "33kΩ": ("C2", "expand")}       # 33k only extended: not suggested
+    def fake_search(q, **kw):
+        v = q.split()[0]
+        if v not in stock:
+            return []
+        code, lib = stock[v]
+        return [dict(componentCode=code, componentLibraryType=lib, stockCount=5000, componentSpecificationEn="0603",
+                     describe=f"{v} ±1% 100mW", componentModelEn="X")]
+    monkeypatch.setattr(jlc, "_search", fake_search)
+    key = "R|31.6k|0603|1%"
+    cache = {key: dict(lcsc="C9", basic=False)}
+    log = []
+    jlc._basic_alternatives(cache, [key], log.append)
+    assert cache[key]["basic_alternatives"] == [dict(value="30k", lcsc="C1", err_pct=-5.06)]
+    assert "nearest basic: 30k (-5.1 %, C1)" in log[0]

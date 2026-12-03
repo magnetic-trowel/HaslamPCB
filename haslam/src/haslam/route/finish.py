@@ -28,7 +28,9 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (e) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
-`pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut).
+`pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
+necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
+after `power`.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
 (`safety_margin`: 15 s + 5 %, at most a quarter) for a gate DRC started late and the exit. Each part
@@ -64,13 +66,14 @@ DEFAULTS = dict(
     tails_opts=None,        # pad_reroute.run keyword overrides (rails, target, operating)
     taut_opts=None,         # taut.DEFAULTS overrides
     power_opts=None,        # power_copper.DEFAULTS overrides
+    balance_opts=None,      # pad_balance.DEFAULTS overrides (the `balance` part)
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
 # Seconds per part from the board's size, fitted on the 12 boards of the taut and power-copper
 # smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
 # power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
-COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005))
+COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 
 
@@ -123,7 +126,10 @@ def _pass(part, src, dst, o, wd, timeout, log):
     if part == "trim":
         from . import pad_trim
         return pad_trim.run(src, dst, workdir=wd, timeout=timeout, log=log, gate=False)
-    raise ValueError(f"unknown finish part {part!r} (known: {', '.join(PARTS + ('trim',))})")
+    if part == "balance":
+        from . import pad_balance
+        return pad_balance.run(src, dst, opts=o.get("balance_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
+    raise ValueError(f"unknown finish part {part!r} (known: {', '.join(PARTS + ('trim', 'balance'))})")
 
 
 def _summary(part, rep):

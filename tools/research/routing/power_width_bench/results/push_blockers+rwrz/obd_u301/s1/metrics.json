@@ -1,0 +1,422 @@
+{
+ "arm": "push_blockers+rwrz",
+ "board": "obd_u301",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 459.6,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/push_blockers.py rails_whole+rwr+z /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/obd_u301/s1/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/obd_u301/s1/board.kicad_pcb --seed 1 --time 120 --workdir /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+rwrz/obd_u301/s1 --rounds 4",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 14,
+  "silk_over_copper": 9,
+  "track_dangling": 2,
+  "via_dangling": 1
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.0,
+   "/USB/BB_SW2": 5.71,
+   "GND": 1.38,
+   "VBAT": 11.38,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 14.9,
+   "narrow_mm": 1.55,
+   "neck_mm": 0.0,
+   "beyond_mm": 9.69,
+   "share_neck": 0.0,
+   "deficit": 0.07712285620875775,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 12.27,
+   "narrow_mm": 12.27,
+   "neck_mm": 5.71,
+   "beyond_mm": 5.71,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857143,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 30.28,
+   "narrow_mm": 19.47,
+   "neck_mm": 1.38,
+   "beyond_mm": 1.73,
+   "share_neck": 0.7990097269618408,
+   "deficit": 0.5434642490392106,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 27.96,
+   "narrow_mm": 21.19,
+   "neck_mm": 11.9,
+   "beyond_mm": 20.66,
+   "share_neck": 0.5758853887184257,
+   "deficit": 0.6747796085820598,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 39.6,
+   "narrow_mm": 2.47,
+   "neck_mm": 0.0,
+   "beyond_mm": 25.31,
+   "share_neck": 0.0,
+   "deficit": 0.05244706553150044,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.30101767342739105,
+  "deficit": 0.39764071411138263,
+  "share_x": 0.30101767342739105
+ },
+ "neck_mm_total": 18.99,
+ "narrow_mm_total": 56.95,
+ "placement": {
+  "mode": "push_blockers",
+  "displacement_mm": 10.058,
+  "displaced": {
+   "R305": {
+    "mm": 0.7,
+    "rot": 0.0
+   },
+   "R301": {
+    "mm": 0.3,
+    "rot": 0.0
+   },
+   "C305": {
+    "mm": 4.6,
+    "rot": 0.0
+   },
+   "L301": {
+    "mm": 1.612,
+    "rot": 180.0
+   },
+   "C307": {
+    "mm": 2.846,
+    "rot": 0.0
+   },
+   "C304": {
+    "mm": 0.0,
+    "rot": 180.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 1.0,
+   "cell:boost:U301": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "kept_round": 2,
+  "rounds": [
+   {
+    "round": 0,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 33.57,
+    "blockers": [
+     {
+      "net": "/USB/BB_SW1",
+      "narrow_mm": 0.18,
+      "blockers": {
+       "track /USB/BB_BOOT1": 0.37,
+       "pad C305.2 /USB/BB_SW2": 0.18,
+       "pad C304.1 /USB/BB_BOOT1": 0.18,
+       "track /USB/BB_SW2": 0.18
+      }
+     },
+     {
+      "net": "/USB/BB_SW2",
+      "narrow_mm": 17.63,
+      "blockers": {
+       "track GND": 14.09,
+       "pad L301.1 /USB/BB_SW1": 11.43,
+       "via GND": 11.13,
+       "pad C307.2 GND": 4.89,
+       "pad U301.1 GND": 2.38,
+       "pad U301.21 GND": 2.38
+      }
+     },
+     {
+      "net": "VBAT",
+      "narrow_mm": 14.86,
+      "blockers": {
+       "pad L301.1 /USB/BB_SW1": 11.5,
+       "pad L301.2 /USB/BB_SW2": 9.29,
+       "track /USB/BB_BOOT2": 6.71,
+       "pad C305.1 /USB/BB_BOOT2": 3.19,
+       "via GND": 2.7,
+       "track /USB/BB_SW2": 1.26,
+       "pad C305.2 /USB/BB_SW2": 0.88,
+       "track GND": 0.81,
+       "via /USB/BB_SW2": 0.55
+      }
+     }
+    ],
+    "placement": null
+   },
+   {
+    "round": 1,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 31.63,
+    "blockers": [
+     {
+      "net": "/USB/BB_SW1",
+      "narrow_mm": 9.07,
+      "blockers": {
+       "track VBAT": 15.78,
+       "pad L301.2 /USB/BB_SW2": 9.07,
+       "track /USB/BB_BOOT1": 3.35,
+       "via /USB/BB_BOOT1": 3.35
+      }
+     },
+     {
+      "net": "/USB/BB_SW2",
+      "narrow_mm": 5.88,
+      "blockers": {
+       "pad U301.21 GND": 1.37,
+       "track GND": 1.37
+      }
+     },
+     {
+      "net": "VBAT",
+      "narrow_mm": 14.0,
+      "blockers": {
+       "track /USB/BB_SW1": 57.93,
+       "via GND": 11.9,
+       "pad L301.2 /USB/BB_SW2": 11.36,
+       "track /USB/BB_BOOT2": 3.98,
+       "via /USB/BB_BOOT2": 2.64,
+       "via /USB/BB_BOOT1": 0.67,
+       "track GND": 0.54
+      }
+     },
+     {
+      "net": "VBUS",
+      "narrow_mm": 0.34,
+      "blockers": {
+       "pad R305.2 /USB/BB_FB": 0.34,
+       "pad R301.1 /USB/BB_RT": 0.34
+      }
+     }
+    ],
+    "placement": {
+     "displacement_mm": 8.174,
+     "displaced": {
+      "C305": {
+       "mm": 4.6,
+       "rot": 0.0
+      },
+      "L301": {
+       "mm": 0.728,
+       "rot": 180.0
+      },
+      "C307": {
+       "mm": 2.846,
+       "rot": 0.0
+      },
+      "C304": {
+       "mm": 0.0,
+       "rot": 180.0
+      }
+     },
+     "loop_ratio": {
+      "cell:buck:U301": 1.0,
+      "cell:boost:U301": 1.0
+     },
+     "overlaps_after": [],
+     "outline_unchanged": true,
+     "extra_unresolved": [
+      {
+       "ref": "U301",
+       "reason": "fixed",
+       "areas": "push narrow 17.6 mm"
+      }
+     ]
+    }
+   },
+   {
+    "round": 2,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 18.99,
+    "blockers": [
+     {
+      "net": "/USB/BB_SW2",
+      "narrow_mm": 5.71,
+      "blockers": {
+       "pad U301.21 GND": 1.37,
+       "track GND": 1.37,
+       "via /USB/BB_BOOT1": 0.24
+      }
+     },
+     {
+      "net": "VBAT",
+      "narrow_mm": 11.9,
+      "blockers": {
+       "track /USB/BB_SW1": 25.18,
+       "track GND": 2.58,
+       "via GND": 2.58,
+       "via /USB/BB_BOOT1": 1.1,
+       "pad U301.14 /USB/BB_VCC": 0.46,
+       "pad U301.15 /USB/BB_BOOT2": 0.46,
+       "track /USB/BB_BOOT2": 0.46
+      }
+     }
+    ],
+    "placement": {
+     "displacement_mm": 10.058,
+     "displaced": {
+      "R305": {
+       "mm": 0.7,
+       "rot": 0.0
+      },
+      "R301": {
+       "mm": 0.3,
+       "rot": 0.0
+      },
+      "C305": {
+       "mm": 4.6,
+       "rot": 0.0
+      },
+      "L301": {
+       "mm": 1.612,
+       "rot": 180.0
+      },
+      "C307": {
+       "mm": 2.846,
+       "rot": 0.0
+      },
+      "C304": {
+       "mm": 0.0,
+       "rot": 180.0
+      }
+     },
+     "loop_ratio": {
+      "cell:buck:U301": 1.0,
+      "cell:boost:U301": 1.0
+     },
+     "overlaps_after": [],
+     "outline_unchanged": true,
+     "extra_unresolved": [
+      {
+       "ref": "U301",
+       "reason": "fixed",
+       "areas": "push narrow 17.6 mm, push narrow 5.9 mm"
+      }
+     ]
+    }
+   },
+   {
+    "round": 3,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 18.99,
+    "blockers": [
+     {
+      "net": "/USB/BB_SW2",
+      "narrow_mm": 5.71,
+      "blockers": {
+       "pad U301.21 GND": 1.37,
+       "track GND": 1.37,
+       "via /USB/BB_BOOT1": 0.24
+      }
+     },
+     {
+      "net": "VBAT",
+      "narrow_mm": 11.9,
+      "blockers": {
+       "track /USB/BB_SW1": 25.18,
+       "track GND": 2.58,
+       "via GND": 2.58,
+       "via /USB/BB_BOOT1": 1.1,
+       "pad U301.14 /USB/BB_VCC": 0.46,
+       "pad U301.15 /USB/BB_BOOT2": 0.46,
+       "track /USB/BB_BOOT2": 0.46
+      }
+     }
+    ],
+    "placement": {
+     "displacement_mm": 10.058,
+     "displaced": {
+      "R305": {
+       "mm": 0.7,
+       "rot": 0.0
+      },
+      "R301": {
+       "mm": 0.3,
+       "rot": 0.0
+      },
+      "C305": {
+       "mm": 4.6,
+       "rot": 0.0
+      },
+      "L301": {
+       "mm": 1.612,
+       "rot": 180.0
+      },
+      "C307": {
+       "mm": 2.846,
+       "rot": 0.0
+      },
+      "C304": {
+       "mm": 0.0,
+       "rot": 180.0
+      }
+     },
+     "loop_ratio": {
+      "cell:buck:U301": 1.0,
+      "cell:boost:U301": 1.0
+     },
+     "overlaps_after": [],
+     "outline_unchanged": true,
+     "extra_unresolved": [
+      {
+       "ref": "U301",
+       "reason": "fixed",
+       "areas": "push narrow 11.9 mm, push narrow 17.6 mm, push narrow 5.7 mm, push narrow 5.9 mm"
+      }
+     ]
+    }
+   }
+  ],
+  "extra_unresolved": [
+   {
+    "ref": "U301",
+    "reason": "fixed",
+    "areas": "push narrow 17.6 mm, push narrow 5.9 mm"
+   }
+  ]
+ },
+ "status": "ok"
+}

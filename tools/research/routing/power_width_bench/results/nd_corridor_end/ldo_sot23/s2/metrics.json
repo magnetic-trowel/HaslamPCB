@@ -1,0 +1,68 @@
+{
+ "arm": "nd_corridor_end",
+ "board": "ldo_sot23",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 10.8,
+ "command": "HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a4b02efc0ddd31539/tools/research/routing/power_width_bench/results/nd_corridor_end/ldo_sot23/s2/in/ldo_sot23.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a4b02efc0ddd31539/tools/research/routing/power_width_bench/results/nd_corridor_end/ldo_sot23/s2/board.kicad_pcb --seed 2 --time 120 --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report /home/user/haslampcb/.claude/worktrees/agent-a4b02efc0ddd31539/tools/research/routing/power_width_bench/results/nd_corridor_end/ldo_sot23/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 9,
+  "silk_over_copper": 11
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 43.55,
+   "narrow_mm": 5.74,
+   "neck_mm": 0.82,
+   "beyond_mm": 18.7,
+   "share_neck": 0.043786539662795894,
+   "deficit": 0.07078882463982795,
+   "min_width": 0.3,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 21.98,
+   "narrow_mm": 1.32,
+   "neck_mm": 0.0,
+   "beyond_mm": 10.5,
+   "share_neck": 0.0,
+   "deficit": 0.027470331807324316,
+   "min_width": 0.53,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 26.99,
+   "narrow_mm": 4.18,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.76,
+   "share_neck": 0.0,
+   "deficit": 0.059909585886126486,
+   "min_width": 0.55,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.022157126811094732,
+  "deficit": 0.05732265944383612,
+  "share_x": 0.022157126811094732
+ },
+ "neck_mm_total": 0.82,
+ "narrow_mm_total": 11.24,
+ "start_necked": null,
+ "status": "ok"
+}

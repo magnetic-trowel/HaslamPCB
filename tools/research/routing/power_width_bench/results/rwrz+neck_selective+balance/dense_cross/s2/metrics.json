@@ -1,0 +1,225 @@
+{
+ "arm": "rwrz+neck_selective+balance",
+ "board": "dense_cross",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 98.5,
+ "command": "{py} {repo}/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole {input} {output} --seed {seed} --time {time} --report {workdir}/report.json --post rewiden,zones,balance --rip --neck selective (replayed: balance_replay.py on the control's board)",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5,
+  "track_dangling": 2
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 10,
+  "warnings": 4,
+  "refs": [
+   "C5",
+   "C7",
+   "R2",
+   "R3"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 2,
+  "refs": [
+   "C7",
+   "R2"
+  ]
+ },
+ "balance": {
+  "parts": 14,
+  "ratio_warnings": 4,
+  "physics_warnings": 1,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C7"
+  ],
+  "worst_ratio": 1.857,
+  "physics_at_1": 0,
+  "physics_at_2": 1,
+  "physics_at_3": 1
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 110.3,
+   "narrow_mm": 32.83,
+   "neck_mm": 0.75,
+   "beyond_mm": 56.03,
+   "share_neck": 0.013382430198651693,
+   "deficit": 0.2393626014408631,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 15.13,
+   "narrow_mm": 5.36,
+   "neck_mm": 0.0,
+   "beyond_mm": 8.41,
+   "share_neck": 0.0,
+   "deficit": 0.29446137481579715,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 20.56,
+   "narrow_mm": 2.98,
+   "neck_mm": 0.0,
+   "beyond_mm": 7.32,
+   "share_neck": 0.0,
+   "deficit": 0.06825999897567911,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 74.48,
+   "narrow_mm": 18.59,
+   "neck_mm": 4.76,
+   "beyond_mm": 47.52,
+   "share_neck": 0.10014988478785654,
+   "deficit": 0.22564322965097916,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.046186979579255716,
+  "deficit": 0.22255090885186074,
+  "share_x": 0.046186979579255716
+ },
+ "land_entry": {
+  "lands": 20,
+  "entry_mm": 28.66,
+  "poured": 0
+ },
+ "neck_mm_total": 5.51,
+ "narrow_mm_total": 59.76,
+ "start_necked": [
+  {
+   "routed": 40,
+   "failed": 0
+  }
+ ],
+ "zones_post": {
+  "kept": true,
+  "routed_sha1": "1b3926462817",
+  "power_copper": {
+   "neck": "selective",
+   "vector_mm2": 418.4,
+   "zones_kept": 14,
+   "reverted": 0,
+   "neck_selective": {
+    "parts": 15,
+    "necked": 5,
+    "open": 10,
+    "rounds": 2
+   }
+  }
+ },
+ "status": "ok",
+ "balance_post": {
+  "before": {
+   "parts": 14,
+   "ratio_warnings": 5,
+   "physics_warnings": 3,
+   "neck": 0,
+   "widen": 0,
+   "patch": 0,
+   "combo": 2,
+   "hazard": 1
+  },
+  "after": {
+   "parts": 14,
+   "ratio_warnings": 4,
+   "physics_warnings": 1
+  },
+  "planned": 2,
+  "kept": 2,
+  "removed_mm2": 3.075,
+  "added_mm2": 4.243,
+  "drc_in": {
+   "errors": 0,
+   "unconnected": 0,
+   "by_type": {}
+  },
+  "drc_out": {
+   "errors": 0,
+   "unconnected": 0,
+   "by_type": {}
+  },
+  "remedies": [
+   {
+    "ref": "C5",
+    "size": "0603",
+    "action": "combo",
+    "dt": -1.924,
+    "dt_after": 0.927,
+    "neck": [
+     0.3,
+     0.75
+    ],
+    "widen": null,
+    "patch": [
+     "side-",
+     0.75,
+     2.0
+    ],
+    "cost_mm2": 3.5021,
+    "amps": 0.0,
+    "ramp": 3.0,
+    "ramp_from": "undeclared: J-STD-020 maximum ramp-up"
+   },
+   {
+    "ref": "C8",
+    "size": "0603",
+    "action": "combo",
+    "dt": -1.916,
+    "dt_after": 0.946,
+    "neck": [
+     0.3,
+     1.5
+    ],
+    "widen": null,
+    "patch": [
+     "toe",
+     0.5,
+     2.0
+    ],
+    "cost_mm2": 3.1732,
+    "amps": 0.0,
+    "ramp": 3.0,
+    "ramp_from": "undeclared: J-STD-020 maximum ramp-up"
+   }
+  ],
+  "hazards": [
+   "tombstone risk: C7 (0603) lands 2.44 K apart at liquidus (ramp 3 K/s), 1.28 K tolerated; no neck, widening or patch (clear of other copper) or neck with either within 3 mm brings |dT| to 0.75 x 1.28 K in every model variant (best 0.97 K, from 4.68)"
+  ],
+  "gate0": [
+   {},
+   0
+  ],
+  "gate1": [
+   {},
+   0
+  ],
+  "gate_kept": true
+ }
+}

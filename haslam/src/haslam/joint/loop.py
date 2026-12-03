@@ -57,6 +57,7 @@ DEFAULTS = dict(
     min_iter_s=60.0,       # an iteration is not started with less than this left
     iter_share=0.25,       # one window's repair gets at most this share of the budget (at least min_iter_s)
     eff_tiebreak=False,    # equal on everything else: keep a board with dominating copper (length, vias); A/B arm
+    exhaust_repeats=True,  # a re-route-only window whose try repeats its last result exactly is exhausted for the cycle
     rudy_scale=0.5,        # RUDY overflow near failures added to the history (0: off)
     finish=True,           # a finishing stage: the full bridge over the whole board, critical copper locked
     finish_share=0.20,     # time reserved for it up front: max(finish_min_s, finish_share x budget)
@@ -237,6 +238,7 @@ class JointLoop:
         best, best_card, best_fb, best_it = lay, card, fb, 0
         self._save(st, best, output, rep)
         tries = {}
+        last_sig = {}          # window key -> (unconnected, errors, physics) of its last reverted try
         max_att = int(o["max_attempts"]) if o["max_attempts"] is not None else 2 + int(time_s // 1800)
         rep["max_attempts"] = max_att
         cycles, cycle_t0, cycle_kept, idle = 0, clock_now(), 0, 0
@@ -274,6 +276,7 @@ class JointLoop:
                     break
                 if o["recycle"] and spots and clock_now() - cycle_t0 >= o["min_cycle_s"]:
                     tries = {}
+                    last_sig = {}
                     cycles += 1
                     cycle_t0, cycle_kept = clock_now(), 0
                     self.log(f"cycle {cycles}: all windows tried; again with new seeds")
@@ -327,7 +330,15 @@ class JointLoop:
                 self._save(st, best, output, rep)
                 self._geom = st.geometry(best)
                 tries = {}               # the board changed: earlier failures may now succeed
+                last_sig = {}
                 cycle_kept += 1
+            elif o["exhaust_repeats"] and not win.parts:
+                # a re-route-only window (no part may move) that gives back exactly what its last try gave cannot do
+                # better by trying again: exhaust it for this cycle (olimex-esp32-c5-evb: 7 identical 35 s tries)
+                sig = (card.unconnected, card.errors, round(card.physics, 4))
+                if last_sig.get(base0.key) == sig:
+                    tries[base0.key] = max_att
+                last_sig[base0.key] = sig
         rep["stop"] = stop
         rep["cycles"] = cycles + 1
         # ---- finishing: the full bridge (repair rounds) over the whole board with the

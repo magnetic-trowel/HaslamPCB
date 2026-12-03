@@ -1,0 +1,142 @@
+{
+ "arm": "channel_reserve+rwrz",
+ "board": "obd_u301",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 59.3,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room channel_reserve /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/placement.json --cache $HOME/.cache/haslambench/power_room && /home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/board.kicad_pcb --seed 2 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s2/report.json --post rewiden,zones --rip",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 13,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.21,
+   "/USB/BB_SW2": 8.19,
+   "GND": 3.44,
+   "VBAT": 7.51,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 6.14,
+   "narrow_mm": 6.14,
+   "neck_mm": 0.22,
+   "beyond_mm": 0.22,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857145,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 24.2,
+   "narrow_mm": 12.08,
+   "neck_mm": 8.2,
+   "beyond_mm": 15.67,
+   "share_neck": 0.5231305232866089,
+   "deficit": 0.45380953315216543,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 32.51,
+   "narrow_mm": 19.14,
+   "neck_mm": 3.45,
+   "beyond_mm": 7.07,
+   "share_neck": 0.48719430704867167,
+   "deficit": 0.5005922468653362,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 27.99,
+   "narrow_mm": 21.41,
+   "neck_mm": 7.52,
+   "beyond_mm": 19.07,
+   "share_neck": 0.3942171372135654,
+   "deficit": 0.7080356289659063,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 39.05,
+   "narrow_mm": 9.83,
+   "neck_mm": 0.51,
+   "beyond_mm": 20.19,
+   "share_neck": 0.025303318172534745,
+   "deficit": 0.21182589441242566,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.3196600931622497,
+  "deficit": 0.46906647085315145,
+  "share_x": 0.3196600931622497
+ },
+ "neck_mm_total": 19.9,
+ "narrow_mm_total": 68.6,
+ "start_necked": [
+  {
+   "routed": 45,
+   "failed": 0
+  },
+  {
+   "routed": 41,
+   "failed": 0
+  }
+ ],
+ "placement": {
+  "mode": "channel_reserve",
+  "displacement_mm": 7.987,
+  "displaced": {
+   "R301": {
+    "mm": 0.7,
+    "rot": 0.0
+   },
+   "C305": {
+    "mm": 4.7,
+    "rot": 0.0
+   },
+   "C304": {
+    "mm": 1.1,
+    "rot": 0.0
+   },
+   "C302": {
+    "mm": 1.487,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 1.0,
+   "cell:boost:U301": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true
+ },
+ "status": "ok"
+}

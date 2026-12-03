@@ -1,0 +1,124 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""One declaration per power converter: `d.converter(...)` writes its operating facts, physics terms and placement
+relations, and returns an object whose numbers the design's calcs use.
+
+Before, a converter's numbers were repeated in the haslam rail fact, its cell facts, its hot loops, its near
+relations, its feedback-pickup, overshoot and junction terms and the calcs; swapping one IC touched ~25 places and
+nothing listed the stale ones (obd-solar FRICTION.md #43). Here each number is stated once, with its source:
+
+    u = d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS",
+                    v_in=(11.5, 12.6, 24.0), v_out=(5.0, 12.0, 12.1), i_out=(0.05, 1.0, 2.0), eta=(0.85, 0.94),
+                    f_sw_Hz=1e6, fb="USB/BB_FB", v_ref=1.0, abs_max_V=45, tj_max_C=125,
+                    hot_loops=[[u3["PVIN"], c306["1"], c306["2"], u3["PGND1"]]],
+                    near=[(l301, "tight", "inductor over SW1/SW2 (DS Fig. 17)")],
+                    why="LTC3115-1 4-switch buck-boost", source="LTC3115-1 DS p.2-3, p.35")
+    c("vout_ripple", ..., f"{u.f_sw_Hz:g}")     # calcs read u.v_in, u.v_out, u.i_out, u.f_sw_Hz, u.eta
+
+What it writes (each also available by hand, for what this does not cover):
+1. rail fact on `vout` (haslam: d.haslam.net): typical V, range, source part, input rail, kind, efficiency;
+2. commutation cells (d.haslam.cell): buck: switched voltage v_in, current i_L; boost: v_out, i_L; buck_boost both;
+   half_bridge like buck; linear none. i_L defaults to i_out (the inductor current of a buck; give it for a boost);
+3. hot loops (d.place.hot_loop, which haslamsynth writes as requested tight near relations) and near relations;
+4. terms: feedback pickup (limit, `fb_pickup_pct` of v_ref, default 1 %), switch-node overshoot (hard, abs_max_V minus
+   the highest switched voltage minus 0.5 V margin), junction temperature (hard, tj_max_C). Each term is written only
+   when its inputs are given;
+5. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
+   exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior).
+Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .ir import DesignError
+
+TOPOLOGIES = {"buck": ("buck",), "boost": ("boost",), "buck_boost": ("buck", "boost"), "half_bridge": ("half_bridge",),
+              "linear": ()}
+
+
+def _triple(x, what):
+    if isinstance(x, (int, float)):
+        return (float(x),) * 3
+    x = tuple(float(v) for v in x)
+    if len(x) == 2 and x[0] <= x[1]:
+        return (x[0], (x[0] + x[1]) / 2, x[1])
+    if len(x) == 3 and x[0] <= x[1] <= x[2]:
+        return x
+    raise DesignError(f"converter {what}: give a value, (min, max) or (min, typ, max) in order, not {x!r}")
+
+
+@dataclass
+class Converter:
+    ref: str
+    topology: str
+    vin: str
+    vout: str
+    v_in: tuple
+    v_out: tuple
+    i_out: tuple
+    i_L: tuple
+    eta: tuple | None
+    f_sw_Hz: float | None
+    why: str
+    source: str
+    terms: list = field(default_factory=list)
+
+    @property
+    def p_out(self):
+        """(min, typ, max) output power, W."""
+        return tuple(v * i for v, i in zip(self.v_out, self.i_out))
+
+    @property
+    def v_switched_max(self):
+        """The highest voltage a switch node sees (V): the input for a buck stage, the output for a boost stage."""
+        return max([self.v_in[2] if c in ("buck", "half_bridge") else self.v_out[2]
+                    for c in TOPOLOGIES[self.topology]] or [self.v_in[2]])
+
+
+def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source="", eta=None, f_sw_Hz=None, i_L=None,
+              hot_loops=(), near=(), fb=None, v_ref=None, fb_pickup_pct=1.0, abs_max_V=None, tj_max_C=None,
+              fb_rate="2 mW_eq/mV", theta_jb_C_W=None):
+    if topology not in TOPOLOGIES:
+        raise DesignError(f"converter {ref}: topology {topology!r}; use one of {sorted(TOPOLOGIES)}")
+    if not why:
+        raise DesignError(f"converter {ref}: say why (the part and its operating point)")
+    vi, vo, io = _triple(v_in, f"{ref} v_in"), _triple(v_out, f"{ref} v_out"), _triple(i_out, f"{ref} i_out")
+    il = _triple(i_L, f"{ref} i_L") if i_L is not None else io
+    et = tuple(float(x) for x in eta) if eta is not None else None
+    cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source)
+    k, pl = d.haslam, d.place
+    k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
+          "switching", eta=et, why=why)
+    for cls in TOPOLOGIES[topology]:
+        k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why)
+    for pins in hot_loops:
+        pl.hot_loop(list(pins), note=f"{ref} hot loop")
+    for item in near:
+        part, how, note = (tuple(item) + ("",))[:3]
+        if isinstance(how, (int, float)):
+            pl.near(part, ref, within_mm=float(how), note=note or f"{ref}: {source}")
+        else:
+            pl.near(part, ref, how, note=note)
+    if fb and v_ref:
+        mv = round(v_ref * 1e3 * fb_pickup_pct / 100, 1)
+        cv.terms.append(f"T-FB-{ref}")
+        k.term(f"T-FB-{ref}", "limit", "pickup.peak", where={"net": fb}, max=f"{mv:g} mV", rate=fb_rate,
+               why=f"{fb_pickup_pct:g} % of the {v_ref:g} V feedback reference", source=source or why)
+    if abs_max_V and topology != "linear":
+        head = round(abs_max_V - cv.v_switched_max - 0.5, 1)
+        if head <= 0:
+            raise DesignError(f"converter {ref}: abs_max_V {abs_max_V} V leaves no overshoot room above the switched "
+                              f"{cv.v_switched_max:g} V")
+        cv.terms.append(f"T-OS-{ref}")
+        k.term(f"T-OS-{ref}", "hard", "overshoot.peak", where={"part": ref}, max=f"{head:g} V", source=source or why,
+               why=f"abs max {abs_max_V:g} V - switched {cv.v_switched_max:g} V - 0.5 V margin")
+    if theta_jb_C_W is not None:
+        # junction to board, K/W: the datasheet's theta_JB, or theta_JC to an exposed pad soldered to the board
+        k.part(ref, theta_jb_C_W=theta_jb_C_W, why=f"{ref} junction to board: {source or why}")
+    if tj_max_C:
+        cv.terms.append(f"T-TJ-{ref}")
+        k.term(f"T-TJ-{ref}", "hard", "temp.junction", where={"part": ref}, max=f"{tj_max_C:g} C",
+               source=source or why, why="junction rating")
+    d.converters.append(cv)
+    return cv

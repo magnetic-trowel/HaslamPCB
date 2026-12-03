@@ -144,8 +144,12 @@ def resolve(terms, what="an observation"):
     return out
 
 
-def load(path_or_dict):
-    """The intent (dict) from a file or a dict; checked for shape. Missing: the neutral defaults."""
+def load(path_or_dict, bad_relations="raise"):
+    """The intent (dict) from a file or a dict; checked for shape. Missing: the neutral defaults.
+
+    bad_relations="drop": a relation that fails its shape check is left out and listed in `relations_dropped`
+    ([{id, error}]) instead of failing the whole document, so one bad row does not cost the facts, terms and
+    every other relation (obd-solar FRICTION.md #58). Every other error still raises."""
     if path_or_dict is None:
         it = {}
     elif isinstance(path_or_dict, dict):
@@ -196,7 +200,23 @@ def load(path_or_dict):
     clash = sorted(seen & {r.get("id") for r in it.get("relations") or [] if isinstance(r, dict)})
     if clash:
         raise IntentError(f"ids {clash} name both a term and a relation; ids are unique across both")
-    it["relations"] = REL.check(it.get("relations"), defaults_off=it.get("defaults_off"))
+    try:
+        it["relations"] = REL.check(it.get("relations"), defaults_off=it.get("defaults_off"))
+    except IntentError:
+        if bad_relations != "drop" or not isinstance(it.get("relations"), list):
+            raise
+        REL.check([], defaults_off=it.get("defaults_off"))           # a bad defaults_off still raises
+        kept, dropped, seen = [], [], set()
+        for r in it["relations"]:
+            rid = r.get("id") if isinstance(r, dict) else None
+            try:
+                if rid in seen:
+                    raise IntentError(f"relation {rid}: every relation needs a unique 'id' (duplicate)")
+                kept += REL.check([r])
+                seen.add(rid)
+            except IntentError as e:
+                dropped.append({"id": rid, "error": str(e)})
+        it["relations"], it["relations_dropped"] = kept, dropped
     return it
 
 

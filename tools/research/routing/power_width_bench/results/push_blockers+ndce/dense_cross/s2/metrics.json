@@ -1,0 +1,127 @@
+{
+ "arm": "push_blockers+ndce",
+ "board": "dense_cross",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 33.3,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/push_blockers.py nd_corridor_end /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+ndce/dense_cross/s2/in/dense_cross.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+ndce/dense_cross/s2/board.kicad_pcb --seed 2 --time 120 --workdir /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/push_blockers+ndce/dense_cross/s2 --rounds 4",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "GND",
+   "SW",
+   "VIN"
+  ],
+  "short_mm": {
+   "GND": 0.25,
+   "SW": 1.0,
+   "VIN": 0.25,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 110.44,
+   "narrow_mm": 14.18,
+   "neck_mm": 1.96,
+   "beyond_mm": 62.49,
+   "share_neck": 0.031337919537173374,
+   "deficit": 0.08868212493414003,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 25.51,
+   "narrow_mm": 4.61,
+   "neck_mm": 1.0,
+   "beyond_mm": 17.37,
+   "share_neck": 0.0575863743905327,
+   "deficit": 0.1144140411884436,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 27.48,
+   "narrow_mm": 1.95,
+   "neck_mm": 0.25,
+   "beyond_mm": 14.63,
+   "share_neck": 0.017093499990286233,
+   "deficit": 0.047975928107977,
+   "min_width": 0.39,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 95.03,
+   "narrow_mm": 8.72,
+   "neck_mm": 2.67,
+   "beyond_mm": 71.21,
+   "share_neck": 0.03745663914472185,
+   "deficit": 0.06487054225560714,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.03546120945466506,
+  "deficit": 0.07813915489105938,
+  "share_x": 0.03546120945466506
+ },
+ "neck_mm_total": 5.88,
+ "narrow_mm_total": 29.46,
+ "placement": {
+  "mode": "push_blockers",
+  "displacement_mm": 0.0,
+  "displaced": {},
+  "outline_unchanged": true,
+  "kept_round": 0,
+  "rounds": [
+   {
+    "round": 0,
+    "unrouted": 0,
+    "n_errors": 0,
+    "neck_mm": 5.88,
+    "blockers": [
+     {
+      "net": "GND",
+      "narrow_mm": 1.95,
+      "blockers": {}
+     },
+     {
+      "net": "SW",
+      "narrow_mm": 1.0,
+      "blockers": {}
+     },
+     {
+      "net": "VIN",
+      "narrow_mm": 0.25,
+      "blockers": {}
+     },
+     {
+      "net": "VOUT",
+      "narrow_mm": 2.66,
+      "blockers": {
+       "pad U2.14 ": 2.32,
+       "pad U2.15 ": 2.32,
+       "pad U2.16 ": 2.32,
+       "track GND": 1.38
+      }
+     }
+    ],
+    "placement": null,
+    "stop": "no movable blocker left (placement unchanged)"
+   }
+  ]
+ },
+ "status": "ok"
+}

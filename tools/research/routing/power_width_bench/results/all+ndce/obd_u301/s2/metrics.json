@@ -1,0 +1,209 @@
+{
+ "arm": "all+ndce",
+ "board": "obd_u301",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 32.2,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room all /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/board.kicad_pcb --seed 2 --time 120 --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/all+ndce/obd_u301/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 21,
+  "silk_over_copper": 9
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.81,
+   "/USB/BB_SW2": 9.56,
+   "GND": 0.0,
+   "VBAT": 4.07,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 9.9,
+   "narrow_mm": 4.17,
+   "neck_mm": 0.81,
+   "beyond_mm": 2.42,
+   "share_neck": 0.33475088336604975,
+   "deficit": 0.21807588929801733,
+   "min_width": 0.5514,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 38.54,
+   "narrow_mm": 19.35,
+   "neck_mm": 10.41,
+   "beyond_mm": 24.97,
+   "share_neck": 0.41691534785881323,
+   "deficit": 0.36034350484180916,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 31.63,
+   "narrow_mm": 13.14,
+   "neck_mm": 0.99,
+   "beyond_mm": 2.16,
+   "share_neck": 0.45886751959632327,
+   "deficit": 0.3176104321511502,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 22.15,
+   "narrow_mm": 13.15,
+   "neck_mm": 4.47,
+   "beyond_mm": 11.62,
+   "share_neck": 0.3848102972472476,
+   "deficit": 0.5280926619334247,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 38.87,
+   "narrow_mm": 1.92,
+   "neck_mm": 0.0,
+   "beyond_mm": 20.32,
+   "share_neck": 0.00014061829584803313,
+   "deficit": 0.02098480813904313,
+   "min_width": 0.3514,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.2713492383999581,
+  "deficit": 0.273628749433405,
+  "share_x": 0.2713492383999581
+ },
+ "neck_mm_total": 16.68,
+ "narrow_mm_total": 51.73,
+ "start_necked": null,
+ "placement": {
+  "mode": "all",
+  "displacement_mm": 49.285,
+  "displaced": {
+   "R301": {
+    "mm": 3.087,
+    "rot": 0.0
+   },
+   "C104": {
+    "mm": 12.091,
+    "rot": 90.0
+   },
+   "C305": {
+    "mm": 2.746,
+    "rot": 90.0
+   },
+   "R303": {
+    "mm": 4.808,
+    "rot": 0.0
+   },
+   "L301": {
+    "mm": 12.957,
+    "rot": 180.0
+   },
+   "C307": {
+    "mm": 4.982,
+    "rot": 90.0
+   },
+   "C304": {
+    "mm": 0.671,
+    "rot": 0.0
+   },
+   "R311": {
+    "mm": 2.4,
+    "rot": 0.0
+   },
+   "C312": {
+    "mm": 4.111,
+    "rot": 0.0
+   },
+   "C302": {
+    "mm": 1.432,
+    "rot": 90.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 18.558,
+   "cell:boost:U301": 13.244
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 0.442,
+   "cell:boost:U301": 0.965
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "partners": [
+   {
+    "partner": "L301",
+    "pins": [
+     "U301.3",
+     "U301.18"
+    ],
+    "cost_before": 68.78,
+    "cost_after": 21.5,
+    "moved_mm": 13.31,
+    "rot": 0.0,
+    "pushed": [
+     "C307",
+     "R311",
+     "C312"
+    ]
+   },
+   {
+    "partner": "C307",
+    "pins": [
+     "U301.4"
+    ],
+    "cost_before": 4.84,
+    "cost_after": 0.62,
+    "moved_mm": 2.5,
+    "rot": 270.0,
+    "pushed": [
+     "L301",
+     "C312"
+    ]
+   },
+   {
+    "partner": "C104",
+    "pins": [
+     "U301.13",
+     "U301.17"
+    ],
+    "cost_before": 44.47,
+    "cost_after": 6.64,
+    "moved_mm": 14.2,
+    "rot": 180.0,
+    "pushed": [
+     "C305"
+    ]
+   }
+  ],
+  "escape_unresolved": [
+   {
+    "ref": "C312",
+    "reason": "no legal pose within 6.0 mm",
+    "areas": "escape U301.3, escape U301.4"
+   }
+  ]
+ },
+ "status": "ok"
+}

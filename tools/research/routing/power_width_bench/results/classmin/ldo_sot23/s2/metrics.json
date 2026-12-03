@@ -1,0 +1,72 @@
+{
+ "arm": "classmin",
+ "board": "ldo_sot23",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 9.9,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/ldo_sot23/s2/in/ldo_sot23.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/ldo_sot23/s2/board.kicad_pcb --seed 2 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/ldo_sot23/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 9,
+  "silk_over_copper": 11
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "GND",
+   "VIN",
+   "VOUT"
+  ],
+  "short_mm": {
+   "GND": 5.32,
+   "VIN": 6.1,
+   "VOUT": 3.74
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 29.98,
+   "narrow_mm": 28.69,
+   "neck_mm": 7.45,
+   "beyond_mm": 7.45,
+   "share_neck": 1.0,
+   "deficit": 0.7699093871641427,
+   "min_width": 0.127,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 18.4,
+   "narrow_mm": 17.42,
+   "neck_mm": 8.81,
+   "beyond_mm": 8.81,
+   "share_neck": 1.0,
+   "deficit": 0.7468698943368876,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 21.41,
+   "narrow_mm": 20.43,
+   "neck_mm": 3.75,
+   "beyond_mm": 3.75,
+   "share_neck": 1.0,
+   "deficit": 0.7902767365476083,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 1.0,
+  "deficit": 0.7700833658797077,
+  "share_x": 1.0
+ },
+ "neck_mm_total": 20.01,
+ "narrow_mm_total": 66.54,
+ "start_necked": null,
+ "status": "ok"
+}

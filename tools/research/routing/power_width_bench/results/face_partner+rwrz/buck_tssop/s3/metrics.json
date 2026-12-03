@@ -1,0 +1,144 @@
+{
+ "arm": "face_partner+rwrz",
+ "board": "buck_tssop",
+ "seed": 3,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 35.9,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room face_partner /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/in/buck_tssop.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/placement.json --cache $HOME/.cache/haslambench/power_room && /home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/board.kicad_pcb --seed 3 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+rwrz/buck_tssop/s3/report.json --post rewiden,zones --rip",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 18.4,
+   "narrow_mm": 1.99,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.09446777606385286,
+   "min_width": 0.127,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 16.61,
+   "narrow_mm": 3.13,
+   "neck_mm": 0.0,
+   "beyond_mm": 6.53,
+   "share_neck": 0.0,
+   "deficit": 0.1635722962919566,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 22.66,
+   "narrow_mm": 3.12,
+   "neck_mm": 0.25,
+   "beyond_mm": 8.83,
+   "share_neck": 0.02832791110318499,
+   "deficit": 0.06799316997520717,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 46.7,
+   "narrow_mm": 0,
+   "neck_mm": 0.0,
+   "beyond_mm": 35.31,
+   "share_neck": 0.0,
+   "deficit": 0.0,
+   "min_width": 2.0,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.004934396122585375,
+  "deficit": 0.057448337245502426,
+  "share_x": 0.004934396122585375
+ },
+ "neck_mm_total": 0.25,
+ "narrow_mm_total": 8.24,
+ "start_necked": [
+  {
+   "routed": 8,
+   "failed": 0
+  }
+ ],
+ "placement": {
+  "mode": "face_partner",
+  "displacement_mm": 3.521,
+  "displaced": {
+   "C2": {
+    "mm": 1.521,
+    "rot": 90.0
+   },
+   "L1": {
+    "mm": 2.0,
+    "rot": 90.0
+   }
+  },
+  "loops_before": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 23.25,
+   "decap:U1:VCC:C6": 21.319
+  },
+  "loops_after": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 19.298,
+   "decap:U1:VCC:C6": 21.319
+  },
+  "loop_ratio": {
+   "decap:U1:VIN:C1": 1.0,
+   "decap:U1:VIN:C2": 0.83,
+   "decap:U1:VCC:C6": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "partners": [
+   {
+    "partner": "L1",
+    "pins": [
+     "U1.18",
+     "U1.19",
+     "U1.20"
+    ],
+    "cost_before": 24.1,
+    "cost_after": 0.0,
+    "moved_mm": 2.0,
+    "rot": 0.0,
+    "pushed": []
+   },
+   {
+    "partner": "C2",
+    "pins": [
+     "U1.1",
+     "U1.2",
+     "U1.3"
+    ],
+    "cost_before": 8.63,
+    "cost_after": 0.0,
+    "moved_mm": 1.52,
+    "rot": 180.0,
+    "pushed": []
+   }
+  ]
+ },
+ "status": "ok"
+}
