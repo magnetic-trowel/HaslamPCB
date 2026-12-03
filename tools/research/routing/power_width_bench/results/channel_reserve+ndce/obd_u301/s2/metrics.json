@@ -1,0 +1,133 @@
+{
+ "arm": "channel_reserve+ndce",
+ "board": "obd_u301",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 28.4,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room channel_reserve /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/board.kicad_pcb --seed 2 --time 120 --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+ndce/obd_u301/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 13,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.21,
+   "/USB/BB_SW2": 8.03,
+   "GND": 0.85,
+   "VBAT": 3.66,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 6.12,
+   "narrow_mm": 5.18,
+   "neck_mm": 0.22,
+   "beyond_mm": 0.22,
+   "share_neck": 1.0,
+   "deficit": 0.5519305441894199,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 23.4,
+   "narrow_mm": 10.27,
+   "neck_mm": 8.36,
+   "beyond_mm": 16.24,
+   "share_neck": 0.5146936435562821,
+   "deficit": 0.3547463040930957,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 29.22,
+   "narrow_mm": 10.21,
+   "neck_mm": 0.85,
+   "beyond_mm": 0.93,
+   "share_neck": 0.9221195189017684,
+   "deficit": 0.2870361687401513,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 29.02,
+   "narrow_mm": 11.78,
+   "neck_mm": 4.95,
+   "beyond_mm": 19.48,
+   "share_neck": 0.2542196417331174,
+   "deficit": 0.31095182860391507,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 42.81,
+   "narrow_mm": 2.08,
+   "neck_mm": 0.0,
+   "beyond_mm": 26.54,
+   "share_neck": 0.0,
+   "deficit": 0.019335456910274225,
+   "min_width": 0.3514,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.22686681856952445,
+  "deficit": 0.2291320036079747,
+  "share_x": 0.22686681856952445
+ },
+ "neck_mm_total": 14.38,
+ "narrow_mm_total": 39.52,
+ "start_necked": null,
+ "placement": {
+  "mode": "channel_reserve",
+  "displacement_mm": 7.987,
+  "displaced": {
+   "R301": {
+    "mm": 0.7,
+    "rot": 0.0
+   },
+   "C305": {
+    "mm": 4.7,
+    "rot": 0.0
+   },
+   "C304": {
+    "mm": 1.1,
+    "rot": 0.0
+   },
+   "C302": {
+    "mm": 1.487,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 1.0,
+   "cell:boost:U301": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true
+ },
+ "status": "ok"
+}

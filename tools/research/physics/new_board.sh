@@ -11,7 +11,10 @@
 #   Then the finished board is evaluated (observations for haslam.intent) and checked by KiCad's DRC; what is
 #   left unrouted counts as unrouted.
 # Runs the code of the haslamq snapshot it is started in (cwd = repo root).
-source ~/.cache/haslambench/env.sh; export APPTAINER_BIND=${HASLAM_WORK:-/var/tmp/$USER}; ulimit -v 100000000
+source ~/.cache/haslambench/env.sh; export APPTAINER_BIND=${HASLAM_WORK:-/var/tmp/$USER}
+# KiCad keeps the host's 40 GB address limit; the evaluator gets one only from HASLAM_EVAL_VMEM_KB (a 100 GB
+# default took cell-window resolution; haslamq's memory leases are the guard)
+if [ -n "$HASLAM_EVAL_VMEM_KB" ]; then ulimit -v "$HASLAM_EVAL_VMEM_KB"; fi
 T=${HASLAMQ_CPUS:-8}; export PYTHONPATH=$PWD/haslam/src NUMBA_THREADING_LAYER=omp HASLAM_EM_THREADS=$T OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T MKL_NUM_THREADS=$T
 PY=${HASLAM_PY:-python3}             # the venv with haslam's dependencies
 set -eo pipefail
@@ -21,7 +24,7 @@ echo "code $(git rev-parse --short HEAD 2>/dev/null) method $method board $board
 copy_project() { for e in kicad_pro kicad_dru; do if [ -f "${board%.kicad_pcb}.$e" ]; then cp "${board%.kicad_pcb}.$e" "${1%.kicad_pcb}.$e"; fi; done; }
 # 1. the placed board without routing
 in=$out/input.kicad_pcb
-$HASLAM_KICAD_WRAP python3 bench/src/haslambench/kicad_scripts/pcbnew_ops.py strip-routing "$board" "$in" >/dev/null
+( ulimit -v 40000000; exec $HASLAM_KICAD_WRAP python3 bench/src/haslambench/kicad_scripts/pcbnew_ops.py strip-routing "$board" "$in" ) >/dev/null
 copy_project "$in"
 t0=$(date +%s)
 final=$out/$method.kicad_pcb
@@ -41,5 +44,5 @@ copy_project "$final"
 echo "route seconds $(( $(date +%s) - t0 ))"
 # 2. judged: the evaluator's observations and KiCad's DRC
 $PY -u -W ignore -m haslam.excite.evaluate "$final" --pitch 0.25 -o "$out/$method.ev.json" > "$out/$method.ev.txt"
-$HASLAM_KICAD_WRAP kicad-cli pcb drc --refill-zones --format json --severity-error -o "$out/$method.drc.json" "$final" >/dev/null
+( ulimit -v 40000000; exec $HASLAM_KICAD_WRAP kicad-cli pcb drc --refill-zones --format json --severity-error -o "$out/$method.drc.json" "$final" ) >/dev/null
 python3 -c "import json,collections,sys; v=json.load(open(sys.argv[1])); c=collections.Counter(x['type'] for x in v.get('violations',[])); print('drc', dict(c), 'unconnected', len(v.get('unconnected_items',[])))" "$out/$method.drc.json"

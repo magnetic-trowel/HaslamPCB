@@ -1,0 +1,76 @@
+{
+ "arm": "rewiden",
+ "board": "ldo_sot23",
+ "seed": 3,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 28.9,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a93289dcce3867d17/tools/research/routing/power_width_bench/haslam_arms.py rewiden /home/user/haslampcb/.claude/worktrees/agent-a93289dcce3867d17/tools/research/routing/power_width_bench/results/rewiden/ldo_sot23/s3/in/ldo_sot23.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a93289dcce3867d17/tools/research/routing/power_width_bench/results/rewiden/ldo_sot23/s3/board.kicad_pcb --seed 3 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a93289dcce3867d17/tools/research/routing/power_width_bench/results/rewiden/ldo_sot23/s3/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 9,
+  "silk_over_copper": 11,
+  "track_dangling": 2
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "VIN"
+  ],
+  "short_mm": {
+   "GND": 0.0,
+   "VIN": 0.44,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 38.6,
+   "narrow_mm": 15.42,
+   "neck_mm": 0.18,
+   "beyond_mm": 9.0,
+   "share_neck": 0.02040763788413587,
+   "deficit": 0.2985641376910575,
+   "min_width": 0.127,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 14.91,
+   "narrow_mm": 4.61,
+   "neck_mm": 0.45,
+   "beyond_mm": 5.18,
+   "share_neck": 0.08658940743165523,
+   "deficit": 0.21621327705068077,
+   "min_width": 0.3,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 18.07,
+   "narrow_mm": 13.25,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.23,
+   "share_neck": 0.012611580124618344,
+   "deficit": 0.5941527570245898,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.044065575838269005,
+  "deficit": 0.3560188145036848,
+  "share_x": 0.044065575838269005
+ },
+ "neck_mm_total": 0.63,
+ "narrow_mm_total": 33.28,
+ "start_necked": [
+  {
+   "routed": 23,
+   "failed": 0
+  }
+ ],
+ "status": "ok"
+}

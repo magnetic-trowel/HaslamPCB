@@ -1,0 +1,102 @@
+{
+ "arm": "neckdown",
+ "board": "obd_u301",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 40.8,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/neckdown/obd_u301/s1/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/neckdown/obd_u301/s1/board.kicad_pcb --seed 1 --time 120 --neckdown --report /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/neckdown/obd_u301/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 14,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.18,
+   "/USB/BB_SW2": 27.17,
+   "GND": 1.01,
+   "VBAT": 15.92,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 5.36,
+   "narrow_mm": 5.36,
+   "neck_mm": 0.18,
+   "beyond_mm": 0.18,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857141,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 43.33,
+   "narrow_mm": 43.33,
+   "neck_mm": 35.22,
+   "beyond_mm": 35.22,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857151,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 30.74,
+   "narrow_mm": 12.79,
+   "neck_mm": 1.01,
+   "beyond_mm": 1.08,
+   "share_neck": 0.9370746038114657,
+   "deficit": 0.3485836346324208,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 27.52,
+   "narrow_mm": 26.4,
+   "neck_mm": 20.04,
+   "beyond_mm": 20.04,
+   "share_neck": 1.0,
+   "deficit": 0.84432025371708,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 41.62,
+   "narrow_mm": 30.14,
+   "neck_mm": 13.43,
+   "beyond_mm": 20.55,
+   "share_neck": 0.6533793157095557,
+   "deficit": 0.5884767803067192,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.906688909798392,
+  "deficit": 0.6913759995088647,
+  "share_x": 0.906688909798392
+ },
+ "neck_mm_total": 69.88,
+ "narrow_mm_total": 118.02,
+ "start_necked": [
+  {
+   "routed": 79,
+   "failed": 0
+  }
+ ],
+ "status": "ok"
+}

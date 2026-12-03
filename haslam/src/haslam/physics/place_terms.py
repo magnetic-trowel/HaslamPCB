@@ -227,7 +227,14 @@ class Terms:
         self._delta(poses, moved_uuids, new_poses, out)
         return out
 
-    def _delta(self, poses, moved_uuids, new_poses, per_kind):
+    def delta_by_struct(self, poses, moved_uuids, new_poses):
+        """(delta, {structure index: change of its cost}) -- the structures whose cost the move changes; their
+        current costs are then self._scost[k] (haslam.place.power_room.WithApproach's loop barrier)."""
+        per = {}
+        d = self._delta(poses, moved_uuids, new_poses, None, per)
+        return d, per
+
+    def _delta(self, poses, moved_uuids, new_poses, per_kind, per_struct=None):
         if isinstance(new_poses, dict):
             new_poses = [new_poses[u] for u in moved_uuids]
         mv = []
@@ -324,6 +331,8 @@ class Terms:
             d += dk
             if per_kind is not None:
                 per_kind[s.kind] = per_kind.get(s.kind, 0.0) + dk
+            if per_struct is not None:
+                per_struct[k] = dk
         if self.thermal is not None:
             for i, _ in mv:
                 if i in self.th_parts:

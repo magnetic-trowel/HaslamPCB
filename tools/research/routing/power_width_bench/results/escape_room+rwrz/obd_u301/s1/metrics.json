@@ -1,0 +1,139 @@
+{
+ "arm": "escape_room+rwrz",
+ "board": "obd_u301",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 64.1,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room escape_room /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/placement.json --cache $HOME/.cache/haslambench/power_room && /home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/escape_room+rwrz/obd_u301/s1/report.json --post rewiden,zones --rip",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 14,
+  "silk_over_copper": 9
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 1.98,
+   "/USB/BB_SW2": 10.36,
+   "GND": 0.68,
+   "VBAT": 13.15,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 8.69,
+   "narrow_mm": 8.69,
+   "neck_mm": 1.98,
+   "beyond_mm": 1.98,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857141,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 27.51,
+   "narrow_mm": 17.28,
+   "neck_mm": 13.76,
+   "beyond_mm": 21.89,
+   "share_neck": 0.6285130327622273,
+   "deficit": 0.5711595322121061,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 29.78,
+   "narrow_mm": 11.43,
+   "neck_mm": 0.68,
+   "beyond_mm": 1.79,
+   "share_neck": 0.3784850989739005,
+   "deficit": 0.3296486836336969,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 29.01,
+   "narrow_mm": 23.25,
+   "neck_mm": 13.16,
+   "beyond_mm": 20.42,
+   "share_neck": 0.6443703078424066,
+   "deficit": 0.6936745287009982,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 35.3,
+   "narrow_mm": 7.42,
+   "neck_mm": 0.3,
+   "beyond_mm": 18.93,
+   "share_neck": 0.016090848061220967,
+   "deficit": 0.17524107227704092,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.45955833867430235,
+  "deficit": 0.4585154297283904,
+  "share_x": 0.45955833867430235
+ },
+ "neck_mm_total": 29.88,
+ "narrow_mm_total": 68.07,
+ "start_necked": [
+  {
+   "routed": 16,
+   "failed": 0
+  },
+  {
+   "routed": 17,
+   "failed": 0
+  }
+ ],
+ "placement": {
+  "mode": "escape_room",
+  "displacement_mm": 2.4,
+  "displaced": {
+   "C305": {
+    "mm": 1.2,
+    "rot": 0.0
+   },
+   "C304": {
+    "mm": 0.6,
+    "rot": 0.0
+   },
+   "C312": {
+    "mm": 0.6,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 14.773
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 1.0,
+   "cell:boost:U301": 1.077
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "escape_unresolved": []
+ },
+ "status": "ok"
+}

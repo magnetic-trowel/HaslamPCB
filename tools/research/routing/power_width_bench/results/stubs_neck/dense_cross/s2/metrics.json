@@ -1,0 +1,85 @@
+{
+ "arm": "stubs_neck",
+ "board": "dense_cross",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 33.4,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.pad_stubs /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/in/dense_cross.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/in/stubbed.kicad_pcb --fallback-len 4 --json /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/stubs.json && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/in/stubbed.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/board.kicad_pcb --seed 2 --time 120 --neckdown --set start_necked=false --report /home/user/haslampcb/.claude/worktrees/agent-acd66dbdd25663e47/tools/research/routing/power_width_bench/results/stubs_neck/dense_cross/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5,
+  "track_dangling": 1
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "GND",
+   "SW",
+   "VIN"
+  ],
+  "short_mm": {
+   "GND": 1.75,
+   "SW": 0.5,
+   "VIN": 0.25,
+   "VOUT": 0.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 122.16,
+   "narrow_mm": 38.43,
+   "neck_mm": 18.36,
+   "beyond_mm": 73.19,
+   "share_neck": 0.25081974010227437,
+   "deficit": 0.22448352986772355,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 17.93,
+   "narrow_mm": 4.55,
+   "neck_mm": 1.0,
+   "beyond_mm": 9.44,
+   "share_neck": 0.10588769468802306,
+   "deficit": 0.19260699672830225,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 27.24,
+   "narrow_mm": 1.97,
+   "neck_mm": 0.25,
+   "beyond_mm": 15.25,
+   "share_neck": 0.016391848525556547,
+   "deficit": 0.052492338744933406,
+   "min_width": 0.39,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 85.46,
+   "narrow_mm": 13.59,
+   "neck_mm": 4.85,
+   "beyond_mm": 63.29,
+   "share_neck": 0.07669883298395988,
+   "deficit": 0.12137125624072402,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.1517719202001002,
+  "deficit": 0.16883000174320023,
+  "share_x": 0.1517719202001002
+ },
+ "neck_mm_total": 24.46,
+ "narrow_mm_total": 58.54,
+ "start_necked": null,
+ "status": "ok"
+}

@@ -65,6 +65,13 @@ class BoardSpec:
     min_track_mm: float = None
     min_clearance_mm: float = None
     min_drill_mm: float = None         # smallest hole a library footprint may bring (layout.fab_minimums; default 0.3)
+    trace_rise_c: float = 10.0         # allowed conductor temperature rise for current-sized widths (IPC-2221)
+    fab: str = "jlc-2layer-1oz"        # fab profile (haslamsynth/fab/<name>.json): board setup and fab rules
+    # reflow ramp through liquidus (K/s) and the paste's melting range (K) the assembler declares: written to the
+    # project (HASLAM_REFLOW_RAMP / HASLAM_REFLOW_PASTY_K) for haslam.route.pad_balance's tombstone judge; None: the
+    # fab profile's "assembly" entries, else undeclared (the judge assumes J-STD-020's 3 K/s maximum, SAC305's 2 K)
+    reflow_ramp_k_s: float = None
+    reflow_pasty_k: float = None
     notes: str = ""
     quantity: int = None               # boards per order: bom.stock needs parts per board x quantity (default 5)
     # write out/board.json for sch_to_board.py (haslamsynth.boardgeom): None = when the design uses the layout
@@ -102,10 +109,12 @@ class Placement:
     def group(self, block, strength="close", note=""):
         return self._rel("group", block=block, strength=self._strength(strength), note=note)
 
-    def near(self, a, b, strength="close", note="", within_mm=None):
+    def near(self, a, b, strength="close", note="", within_mm=None, requested=False):
         """a within `strength` (or within_mm, a datasheet distance: say its source in note) of b; a pin
-        (PinRef, 'U1.7') measures from that pin."""
-        return self._rel("near", a=a, b=b, strength=self._strength(strength), note=note, within_mm=within_mm)
+        (PinRef, 'U1.7') measures from that pin. requested=True marks a relation the designer insists on: haslam keeps
+        its full weight even where a physics structure covers the parts (otherwise such relations are demoted)."""
+        return self._rel("near", a=a, b=b, strength=self._strength(strength), note=note, within_mm=within_mm,
+                         requested=bool(requested))
 
     def hot_loop(self, pins, note=""):
         if len(pins) < 2:

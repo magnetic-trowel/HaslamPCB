@@ -1,0 +1,142 @@
+{
+ "arm": "face_partner+ndce",
+ "board": "buck_tssop",
+ "seed": 3,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 16.4,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room face_partner /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/in/buck_tssop.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/placement.json --cache $HOME/.cache/haslambench/power_room && HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-06d2686-neck3/bin/freerouting /home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/board.kicad_pcb --seed 3 --time 120 --neckdown --set start_necked=false --set neck_rewiden=3 --set neck_rewiden_end=true --set neck_corridor_um=2000 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/face_partner+ndce/buck_tssop/s3/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "VIN",
+   "VOUT"
+  ],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.0,
+   "VIN": 0.25,
+   "VOUT": 1.0
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 18.09,
+   "narrow_mm": 0.71,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.031509214727595804,
+   "min_width": 0.3,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 12.85,
+   "narrow_mm": 6.31,
+   "neck_mm": 1.0,
+   "beyond_mm": 3.68,
+   "share_neck": 0.27208385648126443,
+   "deficit": 0.3336616526891048,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 27.38,
+   "narrow_mm": 3.6,
+   "neck_mm": 0.25,
+   "beyond_mm": 14.7,
+   "share_neck": 0.017004332128317715,
+   "deficit": 0.07627768981020523,
+   "min_width": 0.39,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 78.73,
+   "narrow_mm": 12.16,
+   "neck_mm": 6.03,
+   "beyond_mm": 62.36,
+   "share_neck": 0.09671238919314276,
+   "deficit": 0.06805458246294573,
+   "min_width": 0.6,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.09018075251533585,
+  "deficit": 0.08977955484834066,
+  "share_x": 0.09018075251533585
+ },
+ "neck_mm_total": 7.28,
+ "narrow_mm_total": 22.78,
+ "start_necked": null,
+ "placement": {
+  "mode": "face_partner",
+  "displacement_mm": 3.521,
+  "displaced": {
+   "C2": {
+    "mm": 1.521,
+    "rot": 90.0
+   },
+   "L1": {
+    "mm": 2.0,
+    "rot": 90.0
+   }
+  },
+  "loops_before": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 23.25,
+   "decap:U1:VCC:C6": 21.319
+  },
+  "loops_after": {
+   "decap:U1:VIN:C1": 30.552,
+   "decap:U1:VIN:C2": 19.298,
+   "decap:U1:VCC:C6": 21.319
+  },
+  "loop_ratio": {
+   "decap:U1:VIN:C1": 1.0,
+   "decap:U1:VIN:C2": 0.83,
+   "decap:U1:VCC:C6": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "partners": [
+   {
+    "partner": "L1",
+    "pins": [
+     "U1.18",
+     "U1.19",
+     "U1.20"
+    ],
+    "cost_before": 24.1,
+    "cost_after": 0.0,
+    "moved_mm": 2.0,
+    "rot": 0.0,
+    "pushed": []
+   },
+   {
+    "partner": "C2",
+    "pins": [
+     "U1.1",
+     "U1.2",
+     "U1.3"
+    ],
+    "cost_before": 8.63,
+    "cost_after": 0.0,
+    "moved_mm": 1.52,
+    "rot": 180.0,
+    "pushed": []
+   }
+  ]
+ },
+ "status": "ok"
+}

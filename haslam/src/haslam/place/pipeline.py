@@ -785,6 +785,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         if err:
             rep["relations_error"] = err
             log(f"intent file relations not applied: {err}")
+        dropped = ((brief or {}).get("relations") or {}).get("dropped")
+        if dropped:                 # rows that failed their own shape check; the rest of the intent applies
+            rep["relations_dropped"] = dropped
+            log(f"intent file: {len(dropped)} relation(s) dropped: "
+                + "; ".join(f"{d['id']}: {d['error']}" for d in dropped[:5]))
     if rel is not None:
         rel.applied, rel.struct_parts = {}, {}
         fixed |= set(rel.hold)
@@ -970,6 +975,12 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             # terms' own u_sat 10, same HPWL, buck hot loops 6.7 vs 8.0 nH (olimex, human
             # 5.9) and 1.70 vs 1.78 nH (noisecard)
             knobs = dict(u_sat=SA_U_SAT)
+            from haslam.route.constraints import setting
+            pp = str(setting("power_pull", board_path, opts)).strip().lower()
+            if pp not in ("off", "bulk", "i2r", "both"):
+                raise ValueError(f"power_pull {pp!r}: 'off', 'bulk', 'i2r' or 'both'")
+            if pp != "off":
+                knobs["power_pull"] = pp
             knobs.update(terms_knobs)
             report_terms, tsrc = make_terms(board, brief, barrier=0.0, **knobs)
         except Exception as e:
@@ -1225,6 +1236,14 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             w_band = float(setting("escape_band_w", board_path, opts))
             grids.append(EB.escape_grid(P, soft_bands, weight=w_band))
             rep["escape_term"] = dict(packages=len(soft_bands), parts=len(grids[-1]), w_band=w_band)
+        if int(setting("power_room", board_path, opts)):
+            # room for power copper in front of small power pins (haslam.place.power_room): a soft term
+            from . import power_room as PRm
+            pr_grid, rep["power_room_term"] = PRm.escape_grid(
+                P, weight=float(setting("power_room_w", board_path, opts)),
+                length=float(setting("power_room_len", board_path, opts)))
+            if pr_grid:
+                grids.append(pr_grid)
         if rel is not None and rel.keep:
             grids.append(rel.keep_grid(P))
             rep["relations_applied"]["keep_away"] = len(rel.keep)
@@ -1292,6 +1311,15 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         elif not seed_legal:
             final = cand
     st = final
+    if anneal and int(setting("power_approach", board_path, opts)) and not grid_violations(st):
+        # room for power copper at the pin (haslam.place.power_room.ApproachTerm): a gated low-temperature
+        # refinement of the annealed placement with the approach term added to its cost
+        t = clock_now()
+        try:
+            rep["power_approach"] = _power_approach(P, st, terms, kw, macros, seed, log, board, board_path, opts)
+        except Exception as e:      # noqa: BLE001 - a refinement; never lose the placement
+            rep["power_approach"] = dict(error=f"{type(e).__name__}: {e}")
+        stage("power_approach", t)
     viol = grid_violations(st)
     if viol:
         rep["legalize_escalation"] = _escalate(P, st, workers, seed, log, max(3.0, 0.1 * budget), relax_ok,
@@ -1436,6 +1464,64 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     if edge_mode >= 1:
         edge_hazards(rep, board, poses)
     return res
+
+
+def _power_approach(P, st, terms, kw, macros, seed, log, board, board_path, opts):
+    """Setting power_approach: anneal again from the legal annealed state `st` at a low start temperature
+    (power_approach_t0 x the usual rule), legality at its final weight throughout, with ApproachTerm added to the
+    physics terms; the result replaces `st` only when it is legal, the summed approach drops by >= 20 % and >= 1 mm
+    (face_partner's gate) and no hot loop (power_room.hot_loops) grows beyond LOOP_CAP x its length in `st`."""
+    from haslam.route.constraints import setting
+    from . import power_room as PRm
+    ctx = PRm.context(board)
+    poses0 = st.poses(movable_only=False)
+    obst = set()
+    if terms is not None:
+        u2r = {fp.uuid: fp.ref for fp in board.footprints}
+        obst = {u2r[u] for u in terms.parts() if u in u2r}
+    ap = PRm.ApproachTerm(board, poses0, weight=float(setting("power_approach_w", board_path, opts)),
+                          obstacles=obst, ctx=ctx)
+    out = dict(pins=[f"{a}.{b} -> {d}" for a, b, _n, d, _w in ap.pins])
+    if not ap.pins:
+        return out
+    mm0 = ap.total_mm(poses0)
+    loops0 = ctx.loop_lengths(ap._poses(poses0), ap.loops)
+    hot = ("commutation", "decap")
+
+    def phys_hot(poses):
+        if terms is None:
+            return {}
+        return {r.get("id"): float(r.get("value", 0.0)) for r in terms.breakdown(poses) if r.get("kind") in hot}
+    ph0 = phys_hot(poses0)
+    kw2 = dict(kw)
+    kw2["w_phys"] = 1.0
+    ann = make_annealer(P, st.copy(), terms=PRm.WithApproach(terms, ap, poses0), seed=seed + 7919, log=log,
+                        macros=[m for m in macros if not m.anchored], **kw2)
+    ann.lam0 = ann.lam1
+    n = max(1, len(getattr(ann, "mov", None) or getattr(ann, "active", None) or P.parts))
+    moves = int(float(setting("power_approach_moves", board_path, opts)) * n)
+    arep = ann.run(cpu_s=1e9, max_moves=moves, t0_scale=float(setting("power_approach_t0", board_path, opts)))
+    ann.write_back(use_best_legal=True)
+    cand = ann.st
+    poses1 = cand.poses(movable_only=False)
+    mm1 = ap.total_mm(poses1)
+    loops1 = ctx.loop_lengths(ap._poses(poses1), ap.loops)
+    ratio = {k: round(loops1[k] / loops0[k], 3) for k in loops1 if loops0.get(k)}
+    ph1 = phys_hot(poses1)
+    pratio = {k: round(ph1[k] / v, 3) for k, v in ph0.items() if v > 0 and k in ph1}
+    legal = not grid_violations(cand)
+    keep = legal and mm1 <= 0.8 * mm0 and mm0 - mm1 >= 1.0 and all(r <= PRm.LOOP_CAP + 1e-9 for r in ratio.values()) \
+        and all(r <= PRm.LOOP_CAP + 1e-9 for r in pratio.values())
+    out.update(approach_mm=[round(mm0, 2), round(mm1, 2)], per_pin=[[a, b, round(c, 2)] for a, b, c in
+                                                                  ap.costs(poses1)],
+               loop_ratio=ratio, physics_ratio=pratio, legal=legal, kept=keep, moves=arep.get("moves"), accept=arep.get("accept"),
+               moved=sorted(ap.u2r.get(u, u) for u in poses1 if poses1[u] != poses0.get(u)))
+    if keep:
+        st.X[:], st.Y[:], st.K[:] = cand.X, cand.Y, cand.K
+    if log:
+        log(f"power_approach: approach {mm0:.1f} -> {mm1:.1f} mm, loops {ratio}, physics {pratio}, legal {legal}: "
+            f"{'kept' if keep else 'dropped'}")
+    return out
 
 
 def _zone_summary(r):

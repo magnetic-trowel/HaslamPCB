@@ -1,0 +1,198 @@
+{
+ "arm": "hp+rwrz",
+ "board": "obd_u301",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 92.5,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a68df419c95c06485/tools/research/routing/power_width_bench/place_arm.py rails_whole+rwr+z /home/user/haslampcb/.claude/worktrees/agent-a68df419c95c06485/tools/research/routing/power_width_bench/results/hp+rwrz/obd_u301/s2/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a68df419c95c06485/tools/research/routing/power_width_bench/results/hp+rwrz/obd_u301/s2/board.kicad_pcb --seed 2 --time 120 --workdir /home/user/haslampcb/.claude/worktrees/agent-a68df419c95c06485/tools/research/routing/power_width_bench/results/hp+rwrz/obd_u301/s2",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 15,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "VBAT",
+   "VBUS"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 1.55,
+   "/USB/BB_SW2": 28.42,
+   "GND": 0.0,
+   "VBAT": 0.77,
+   "VBUS": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 13,
+  "warnings": 6,
+  "refs": [
+   "C303",
+   "C304",
+   "C312",
+   "R305",
+   "R306",
+   "R311"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 5,
+  "refs": [
+   "C304",
+   "C312",
+   "R305",
+   "R306",
+   "R311"
+  ]
+ },
+ "balance": {
+  "parts": 15,
+  "ratio_warnings": 7,
+  "physics_warnings": 4,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C304",
+   "C312",
+   "R301",
+   "R311"
+  ],
+  "worst_ratio": 2.11,
+  "physics_at_1": 0,
+  "physics_at_2": 1,
+  "physics_at_3": 4
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 15.76,
+   "narrow_mm": 5.37,
+   "neck_mm": 1.56,
+   "beyond_mm": 7.97,
+   "share_neck": 0.1954339064712136,
+   "deficit": 0.31008435229781967,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 42.13,
+   "narrow_mm": 42.13,
+   "neck_mm": 28.44,
+   "beyond_mm": 28.44,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857141,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 33.7,
+   "narrow_mm": 21.37,
+   "neck_mm": 2.7,
+   "beyond_mm": 3.99,
+   "share_neck": 0.6780348347507762,
+   "deficit": 0.5256711002171971,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 34.36,
+   "narrow_mm": 34.36,
+   "neck_mm": 8.9,
+   "beyond_mm": 24.93,
+   "share_neck": 0.3569600786746126,
+   "deficit": 0.9003418588594556,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 37.19,
+   "narrow_mm": 3.07,
+   "neck_mm": 0.0,
+   "beyond_mm": 21.03,
+   "share_neck": 0.0,
+   "deficit": 0.06949595114571681,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.4816885823382619,
+  "deficit": 0.5788427069965392,
+  "share_x": 0.4816885823382619
+ },
+ "land_entry": {
+  "lands": 26,
+  "entry_mm": 29.59,
+  "poured": 2
+ },
+ "neck_mm_total": 41.6,
+ "narrow_mm_total": 106.3,
+ "start_necked": [
+  {
+   "routed": 82,
+   "failed": 0
+  },
+  {
+   "routed": 55,
+   "failed": 0
+  }
+ ],
+ "zones_post": {
+  "kept": true,
+  "routed_sha1": "879ba3e4ae50",
+  "power_copper": {
+   "neck": "all",
+   "vector_mm2": 131.4,
+   "zones_kept": 10,
+   "reverted": 0,
+   "neck_selective": null
+  }
+ },
+ "placement": {
+  "mode": "haslam_place",
+  "displacement_mm": 300.26,
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 13.016,
+   "cell:boost:U301": 11.49
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 0.31,
+   "cell:boost:U301": 0.837
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true,
+  "placer": {
+   "settings": {},
+   "seed": 2,
+   "place_time": 60.0,
+   "legal": true,
+   "exact": [],
+   "hpwl": 104.67,
+   "scorecard": 5.2735,
+   "power_approach": null,
+   "anneal": 78000,
+   "hazards": [
+    "hot_loop_over_abs_max",
+    "placement_physics_over_budget",
+    "placement_physics_over_budget",
+    "drc_silk_over_copper",
+    "drc_silk_overlap"
+   ]
+  },
+  "placement_key": "obd_u301-s2-b67e5f1511c1335a"
+ },
+ "status": "ok"
+}

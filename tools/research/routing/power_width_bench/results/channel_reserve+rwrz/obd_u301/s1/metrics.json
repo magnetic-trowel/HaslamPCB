@@ -1,0 +1,143 @@
+{
+ "arm": "channel_reserve+rwrz",
+ "board": "obd_u301",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 59.6,
+ "command": "mkdir -p /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/placed && /home/user/haslampcb/haslam/.venv/bin/python -m haslam.place.power_room channel_reserve /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/in/obd_u301.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/placed/board.kicad_pcb --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/placement.json --cache $HOME/.cache/haslambench/power_room && /home/user/haslampcb/haslam/.venv/bin/python /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/haslam_arms.py rails_first --whole /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/placed/board.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a48101db4aafd81ef/tools/research/routing/power_width_bench/results/channel_reserve+rwrz/obd_u301/s1/report.json --post rewiden,zones --rip",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 13,
+  "silk_over_copper": 10,
+  "track_dangling": 1
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "GND",
+   "VBAT"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.21,
+   "/USB/BB_SW2": 8.19,
+   "GND": 4.18,
+   "VBAT": 13.15,
+   "VBUS": 0.0
+  }
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 5.46,
+   "narrow_mm": 5.46,
+   "neck_mm": 0.22,
+   "beyond_mm": 0.22,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857145,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 24.19,
+   "narrow_mm": 12.07,
+   "neck_mm": 8.2,
+   "beyond_mm": 15.67,
+   "share_neck": 0.5231305232866089,
+   "deficit": 0.45362502091190465,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 29.3,
+   "narrow_mm": 15.93,
+   "neck_mm": 4.19,
+   "beyond_mm": 4.99,
+   "share_neck": 0.8394487336386057,
+   "deficit": 0.49106786926358853,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 29.0,
+   "narrow_mm": 23.24,
+   "neck_mm": 13.16,
+   "beyond_mm": 20.42,
+   "share_neck": 0.6443703078424066,
+   "deficit": 0.6936345302451126,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 44.25,
+   "narrow_mm": 7.62,
+   "neck_mm": 0.44,
+   "beyond_mm": 25.87,
+   "share_neck": 0.016900381142264536,
+   "deficit": 0.14486497688649874,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.389992186786135,
+  "deficit": 0.4300487997885622,
+  "share_x": 0.389992186786135
+ },
+ "neck_mm_total": 26.21,
+ "narrow_mm_total": 64.32,
+ "start_necked": [
+  {
+   "routed": 39,
+   "failed": 0
+  },
+  {
+   "routed": 24,
+   "failed": 0
+  }
+ ],
+ "placement": {
+  "mode": "channel_reserve",
+  "displacement_mm": 7.987,
+  "displaced": {
+   "R301": {
+    "mm": 0.7,
+    "rot": 0.0
+   },
+   "C305": {
+    "mm": 4.7,
+    "rot": 0.0
+   },
+   "C304": {
+    "mm": 1.1,
+    "rot": 0.0
+   },
+   "C302": {
+    "mm": 1.487,
+    "rot": 0.0
+   }
+  },
+  "loops_before": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loops_after": {
+   "cell:buck:U301": 41.979,
+   "cell:boost:U301": 13.72
+  },
+  "loop_ratio": {
+   "cell:buck:U301": 1.0,
+   "cell:boost:U301": 1.0
+  },
+  "overlaps_after": [],
+  "outline_unchanged": true
+ },
+ "status": "ok"
+}

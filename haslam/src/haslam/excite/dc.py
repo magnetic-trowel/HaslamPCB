@@ -93,6 +93,12 @@ MONITOR_A = (1e-6, 1e-2)
 # "export_current") so the board's author states the real current or confirms it is signal-level.
 EXPORT_SHARE = 0.01
 EXPORT_BAND = (0.1, 10.0)       # lo, hi as factors of the assumed current
+# A rail whose only loads are such exports takes what its feed delivers instead (plan): "stated" only where the facts
+# state that current (cells.<id>.I_A or I_out_A, a charger's parts.<ref>.I_A), "all" also a ledger prior, "band" keeps
+# the 1 % typical and raises the band's top to the feed's (stated or prior), "off" never
+EXPORT_FROM_FEED = "band"
+CHARGE_SINKS = True             # a charger with no load charges the external source one series part away (plan)
+CHARGE_PATH = ("transistor", "diode")   # the blocking parts such a path runs through (any SERIES part for a charger IC)
 SUPPLY_PIN = re.compile(r"^(V(CC|DD|IN|BAT|BUS|S|M|PP|IO|CORE|DDA|DDIO|USB|SYS|P|\+)\w*|AVDD|DVDD|IOVDD|PVDD|PVIN|"
                         r"AVCC|DVCC|VIN\d*|PWR|POWER|\+V\w*|V\+|VREG_IN|IN)$", re.I)
 VOLT_PIN = re.compile(r"^\+?\d+V\d*$|^\+?\d+(\.\d+)?V$", re.I)     # '3V3', '5V', '+1.8V': a supply pin by its voltage
@@ -182,13 +188,20 @@ def export_questions(pl):
         f = pl.feeds.get(ex["rail"]) or {}
         if f.get("kind") == "cell":
             why.append(f"its rail is fed by {f['cell']['id']}, whose operating current follows its loads")
+        if ex.get("feed_top_A"):
+            why.append(f"its rail's only loads are exports: their band reaches the {ex['feed_top_A']:.3g} A its feed delivers")
+        if ex.get("feed_prior_A"):
+            why.append(f"its rail's only loads are exports and its feed's prior current is {ex['feed_prior_A']:.3g} A")
         ref, r, a = ex["ref"], ex["rail"], ex["assumed_A"]
+        how = (f"what its rail's feed {ex['from_feed']} delivers (its only loads are exports)" if ex.get("from_feed")
+               else f"{EXPORT_SHARE * 100:g} % of its {ex['rating_A']:g} A rating")
         out[ex["key"]] = dict(
             kind="export_current", ref=ref, rail=r, rating_A=ex["rating_A"], assumed_A=a,
-            assumed_share=EXPORT_SHARE, band_A=[ex["lo_A"], ex["hi_A"]], field=f"parts.{ref}.I_A",
+            assumed_share=None if ex.get("from_feed") else EXPORT_SHARE, from_feed=ex.get("from_feed"),
+            band_A=[ex["lo_A"], ex["hi_A"]], field=f"parts.{ref}.I_A",
             also=f"parts.{ref}.I_sustained_A", might_differ=why, priority="high" if why else "normal",
             ask=(f"{ref} exports {r} off the board and the facts do not state its current; assumed "
-                 f"{a * 1e3:.3g} mA ({EXPORT_SHARE * 100:g} % of its {ex['rating_A']:g} A rating). What does it carry? "
+                 f"{a * 1e3:.3g} mA ({how}). What does it carry? "
                  f"State parts.{ref}.I_A in A (a value or [lo, hi]; I_sustained_A for the typical draw), "
                  f"or 0 if only signals or nothing draw from it."))
     return out
@@ -738,11 +751,166 @@ def plan(board, brief, bd, P, srcs, intent=None):
         pl.notes.append(f"{r}: {ref} powers itself from off the board; its own draw heats it but flows in no carrier copper")
     for ex in pl.exports_assumed:
         ex["only_load"] = all(ld["ref"] == ex["ref"] for ld in pl.loads if ld["rail"] == ex["rail"])
-    if pl.exports_assumed:
+
+    def feed_output(r, seen=()):
+        """(typ, lo, hi, source, basis) of the current rail r's feed is stated or ledgered to deliver, None without
+        one: a cell's output from its operating current (the facts' cells.<id>.I_out_A, else its ledger I_A, the
+        commutated current, through its topology at its typical duty), a charger's from parts.<ref>.I_A (what the
+        facts compiler writes for a charger: its charge current). A rail fed through a series part (a blocking diode,
+        a fuse) from a rail that feeds nothing else and has no load of its own carries that rail's feed's current."""
+        f = pl.feeds.get(r) or {}
+        rin = f.get("rin")
+        if f.get("kind") == "linear" and rin and rin not in seen and \
+                (parts.get(uuid_of.get(f.get("ref"))) or {}).get("kind") in SERIES + ("connector",) and \
+                not any(ld["rail"] == rin or ld.get("ret") == rin for ld in pl.loads) and \
+                [r2 for r2, f2 in pl.feeds.items() if (f2["cell"]["vin"] if f2["kind"] == "cell" else f2.get("rin")) == rin] == [r]:
+            up = feed_output(rin, seen + (r,))
+            if up is not None:
+                return (*up[:4], f"{up[4]}, through {f['ref']}")
+        if f.get("kind") == "cell":
+            c = f["cell"]
+            sid = c["id"]
+            io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
+            if io is not None:
+                return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
+            ps = {getattr(p, "name", ""): p for p in (P.get(c["src"]) or {}).values()}
+            pi = ps.get("I_A")
+            if pi is None or pi.hi <= 0:
+                return None
+            D = min(max(ps["D"].typ if "D" in ps else 0.5, 0.02), 0.98)
+            if c["cls"] == "buckboost":
+                # I_L is the output current bucking, the input current boosting (as _cell_cap)
+                vo, vi = abs(volts(r) or 0.0), abs(volts(c["vin"]) or 0.0)
+                k = max(1.0, vo / (c.get("eta", 1.0) * vi)) if vo and vi else 1.0
+                vals = [x / k for x in (pi.typ, pi.lo, pi.hi)]
+            else:
+                vals = [CV.output_from_inductor(_top(c), x, D) for x in (pi.typ, pi.lo, pi.hi)]
+            return (*vals, pi.source, f"{sid}'s operating current ({pi.source}: {pi.basis})")
+        ref = f.get("ref")
+        if f.get("kind") in ("linear", "switching") and (parts.get(uuid_of.get(ref)) or {}).get("subtype") == "charger":
+            iv = (((intent or {}).get("parts") or {}).get(ref) or {}).get("I_A")
+            if iv is not None:
+                return (*fact_interval(iv, f"facts.parts.{ref}.I_A"), "intent", f"facts.parts.{ref}.I_A (its charge current)")
+        return None
+
+    # A rail whose only loads are connector exports the facts do not state carries what its feed delivers, not 1 % of
+    # the connectors' rating: a converter or charger on the board exists to power them (obd-solar's LTC3115-1 into
+    # its USB-C receptacle read 30 mA, so 0.127 mm on its 3.5 A path read 0 K). The feed's current is split over the
+    # exports by their rating (EXPORT_FROM_FEED says which feed currents count).
+    if EXPORT_FROM_FEED != "off":
+        by_key = {(p.subject, p.name): i for i, p in enumerate(pl.params)}
+        for r in sorted({ex["rail"] for ex in pl.exports_assumed}):
+            exs = [ex for ex in pl.exports_assumed if ex["rail"] == r]
+            if any(ld["rail"] == r and not any(ld["key"] == ex["key"] for ex in exs) for ld in pl.loads):
+                continue        # another load on the rail (an IC, a stated export): the 1 % prior stands
+            if any(ld.get("ret") == r for ld in pl.loads) or any(
+                    (f2["cell"]["vin"] if f2["kind"] == "cell" else f2.get("rin")) == r for f2 in pl.feeds.values()):
+                continue        # it feeds a regulator or a split-supply load returns into it: drawn otherwise
+            fo = feed_output(r)
+            if fo is not None and EXPORT_FROM_FEED == "band":
+                # the feed's current bounds the exports from above (as a cell's I_A bounds its rail's loads): the
+                # band's top rises to it, the typical stays the 1 % prior, so the copper's worst corner (drop, track
+                # heating) sees what the converter can deliver while temperatures, which take a prior export at its
+                # typical (haslam.excite.heat), are not raised by a guess
+                tot = sum(ex["rating_A"] for ex in exs) or 1.0
+                for ex in exs:
+                    k = ex["rating_A"] / tot
+                    old = pl.params[by_key[ex["key"]]]
+                    hi = max(old.hi, fo[2] * k)
+                    if hi > old.hi:
+                        pl.params[by_key[ex["key"]]] = Param(old.subject, "I_A", old.typ, old.lo, hi, "A", old.source,
+                                                             old.basis + f"; its top is what {pl.feeds[r]['ref']} delivers "
+                                                             f"({fo[2] * k:.3g} A, {fo[4]}): its rail's only loads are exports")
+                        ex.update(hi_A=hi, feed_top_A=fo[2] * k)
+                pl.notes.append(f"{r}: its only loads are unstated exports ({', '.join(ex['ref'] for ex in exs)}); their "
+                                f"band reaches what {pl.feeds[r]['ref']} delivers ({fo[2]:.3g} A; {fo[3]}), the typical stays "
+                                f"{EXPORT_SHARE * 100:g} % of their rating")
+                continue
+            if fo is not None and EXPORT_FROM_FEED == "stated" and fo[3] != "intent":
+                # the converter's current is a class prior too: the 1 % stands, and the evaluation says what to state
+                pl.notes.append(f"{r}: its only loads are unstated exports ({', '.join(ex['ref'] for ex in exs)}) and "
+                                f"{pl.feeds[r]['ref']}'s current is a {fo[3]} ({fo[0]:.3g} A): they are taken at "
+                                f"{EXPORT_SHARE * 100:g} % of their rating; state parts.<ref>.I_A or the converter's I_A")
+                for ex in exs:
+                    ex["feed_prior_A"] = fo[0]
+                continue
+            if fo is None:
+                continue
+            typ, lo, hi, src, basis = fo
+            tot = sum(ex["rating_A"] for ex in exs) or 1.0
+            for ex in exs:
+                k = ex["rating_A"] / tot
+                old = pl.params[by_key[ex["key"]]]
+                p = Param(old.subject, "I_A", typ * k, lo * k, hi * k, "A", src,
+                          f"its rail {r}'s only load{'s are' if len(exs) > 1 else ' is'} unstated export"
+                          f"{'s' if len(exs) > 1 else ''}: what {pl.feeds[r]['ref']} delivers, {basis}"
+                          + (f" ({k:.0%} of it: its share of the exports' rating)" if k < 1 else ""))
+                pl.params[by_key[ex["key"]]] = p
+                ex.update(assumed_A=p.typ, lo_A=p.lo, hi_A=p.hi, from_feed=pl.feeds[r]["ref"])
+            pl.notes.append(f"{r}: its only loads are unstated exports ({', '.join(ex['ref'] for ex in exs)}); they take "
+                            f"what {pl.feeds[r]['ref']} delivers ({typ:.3g} A, {lo:.3g} .. {hi:.3g}; {src})")
+    # A charger with nothing on its rail charges a battery off the board: a converter rail that nothing draws from,
+    # joined by one series part (a blocking FET or diode, a sense resistor) to a rail an external source feeds (the
+    # battery's connector), delivers its current through that part into the source. obd-solar's CN3767 (CHG_OUT ->
+    # Q203 -> VBAT -> F101 -> J101, the car's battery): its whole charge path carried no current. The battery takes it
+    # at its feed pads and gives it back at its ground pads; the series part passes it (lumped, as a linear feed's).
+    if CHARGE_SINKS:
+        loaded = {ld["rail"] for ld in pl.loads} | {ld.get("ret") for ld in pl.loads}
+        fed_from = {(f2["cell"]["vin"] if f2["kind"] == "cell" else f2.get("rin")) for f2 in pl.feeds.values()}
+        for r in sorted(pl.feeds):
+            f = pl.feeds[r]
+            if r in loaded or r in fed_from or f.get("flow_external"):
+                continue
+            if f["kind"] != "cell" and (parts.get(uuid_of.get(f.get("ref"))) or {}).get("subtype") != "charger":
+                continue
+            fo = feed_output(r)
+            if fo is None:
+                continue
+            own_parts = (f["cell"]["parts"] if f["kind"] == "cell" else {f["ref"]})
+            # a charge path into a battery runs through a blocking part (obd-solar's Q203, a Schottky); a resistor,
+            # jumper, bead or fuse between a converter and a connector's rail joins one rail (antmicro sdi-mipi's
+            # U7 -> R40 -> +3V3, whose J7 the brief reads as its source: read as a charge, 1.6 A into J7). A charger
+            # IC's output may reach its battery through any series part
+            is_charger = (parts.get(uuid_of.get(f.get("ref"))) or {}).get("subtype") == "charger"
+            kinds = SERIES if is_charger else CHARGE_PATH
+            cands = []
+            for ref, pp in sorted(pads.items()):
+                if ref in own_parts or (parts.get(uuid_of.get(ref)) or {}).get("kind") not in kinds:
+                    continue
+                ns = {nt for _, nt, _, _ in pp}
+                if r not in ns:
+                    continue
+                for r2 in sorted(ns - {r} - set(grounds)):
+                    b = pl.feeds.get(r2) or {}
+                    if b.get("kind") == "external" and b.get("out") and b.get("gnd") and on(ref, r2) and \
+                            (parts.get(uuid_of.get(b.get("ref"))) or {}).get("kind") in ("connector", "battery"):
+                        cands.append((-len(on(ref, r)), ref, r2))
+            if len(cands) != 1:
+                if cands:
+                    pl.notes.append(f"{r}: {f['ref']} has no load and reaches {len(cands)} external sources through series "
+                                    f"parts ({', '.join(c_[1] for c_ in cands)}); which one it charges is not known")
+                continue
+            _, ser, r2 = cands[0]
+            b = pl.feeds[r2]
+            typ, lo, hi, src, basis = fo
+            p = Param(f"dc:{b['ref']}@{r}", "I_A", typ, lo, hi, "A", src,
+                      f"{f['ref']} charges the source on {r2} ({b['ref']}) through {ser}: {basis}")
+            pl.params.append(p)
+            if ser in conducting:
+                # a part the copper model conducts through (a Schottky, a sense resistor, a fuse): the current reaches
+                # the source through it in the copper itself
+                ld = dict(sup=list(b["out"]))
+            else:
+                ld = dict(sup=on(ser, r), through=(on(ser, r2), list(b["out"])))
+            pl.loads.append(dict(ld, ref=b["ref"], rail=r, gnd=list(b["gnd"]), prior=typ, part_share=1.0,
+                                 key=(p.subject, p.name), charge=r2))
+            pl.notes.append(f"{r}: no load of its own; {f['ref']} charges the external source {b['ref']} on {r2} "
+                            f"through {ser} ({typ:.3g} A, {lo:.3g} .. {hi:.3g}; {src})")
+    share = [ex for ex in pl.exports_assumed if not ex.get("from_feed")]
+    if share:
         pl.notes.append(f"connector exports the facts do not state, assumed at {EXPORT_SHARE * 100:g} % of their rating: "
-                        + ", ".join(f"{ex['ref']}@{ex['rail']} {ex['assumed_A'] * 1e3:.3g} mA"
-                                    for ex in pl.exports_assumed[:12])
-                        + (f" (+{len(pl.exports_assumed) - 12} more)" if len(pl.exports_assumed) > 12 else ""))
+                        + ", ".join(f"{ex['ref']}@{ex['rail']} {ex['assumed_A'] * 1e3:.3g} mA" for ex in share[:12])
+                        + (f" (+{len(share) - 12} more)" if len(share) > 12 else ""))
     # a cell's rail with no load of its own still carries current when a regulator it feeds (or a split-supply load
     # returning into it) draws: deliver() walks that current back through the cell. Only a rail that nothing draws
     # from, directly or through what it feeds, leaves the cell's DC flow out of the model.
@@ -757,7 +925,8 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if f["kind"] == "cell" and not drawn(r):
             pl.notes.append(f"{r}: fed by {f['cell']['id']}, but nothing draws from it (no load with a ground pad, no "
                             f"regulator fed from it); the cell's DC flow is not modelled")
-    pl.dc_pads = {t for ld in pl.loads for t in ld["sup"] + ld["gnd"]} | {t for sl in pl.self_loads for t in sl["pads"]}
+    pl.dc_pads = {t for ld in pl.loads for t in ld["sup"] + ld["gnd"] + [x for xs in ld.get("through") or () for x in xs]} \
+        | {t for sl in pl.self_loads for t in sl["pads"]}
     for r, f in pl.feeds.items():
         # a cell carries current only when something draws from its rail; the pads only its current uses (an
         # external FET's, an unfed input's entry and return) join the DC terminals only then: a terminal no current
@@ -1145,6 +1314,11 @@ def injections(pl, cv, lost=None):
         s = _sign(pl, ld["rail"]) * x
         add(ld["sup"], -s, f"{ld['rail']}: load {ld['ref']}")
         add(ld["gnd"], s, f"{ld['rail']}: load {ld['ref']} return")
+        if ld.get("through"):
+            # a charge path (plan's charge sinks): the series part passes the current on into the source's rail, and
+            # the source (a battery) takes it at its feed pads
+            add(ld["through"][0], s, f"{ld['rail']}: charge of {ld['ref']} through its series part")
+            add(ld["through"][1], -s, f"{ld['rail']}: charge into {ld['ref']}")
         deliver(ld["rail"], s)
         if ld.get("ret"):
             deliver(ld["ret"], -s)          # a split-supply load's current, taken back out by its negative rail's feed
@@ -1176,20 +1350,105 @@ def imbalance(pl, inj, lost=()):
     return out
 
 
-def planned_injections(board, intent, brief=None, heat=None, sources=None):
+def element_terminals(pads, elems, inj):
+    """{pad: A}: injections with the current through each part the copper model conducts through at DC (DC_KINDS: a
+    fuse, an inductor, a sense resistor, a forward diode, a divider) put on its two pads, so that every net balances
+    on its own. A caller that solves one net's copper at a time (power copper's branch currents, synth's width gate)
+    then sees where a series part's current enters and leaves the net: obd-solar's CHG_OUT took the charger's current
+    from R203 and its OBD_RAW the battery's through F101, which the per-pad injections never named, so the gate fell
+    back to the net's i_max everywhere (and the design wrote width_injections.json by hand).
+
+    How: each piece of nets the elements join is solved as a lumped resistor network (one node per net, each element
+    its DC resistance |z(0)|, the nets' summed injections as sources); an element's current is its voltage over its
+    resistance. Exact for a chain of series parts; where parts join nets in parallel or in a loop (a divider beside a
+    fuse) the current splits by their conductances, as in the copper (each net taken as one node: its own copper's
+    resistance is the caller's to solve). Returns (injections, [notes])."""
+    net_at = {f"{ref}.{n}": net for ref, pp in pads.items() for n, net, _, _ in pp}
+    edges = []
+    for e in elems:
+        a, b = net_at.get(e.pa), net_at.get(e.pb)
+        if e.kind not in DC_KINDS or not a or not b or a == b:
+            continue
+        try:
+            r = abs(complex(e.z(0.0))) if callable(getattr(e, "z", None)) else 0.0
+        except (TypeError, ValueError, ZeroDivisionError):
+            r = 0.0
+        edges.append((e, a, b, max(r, 1e-6)))       # a short (0 ohm link, jumper) as 1 uOhm
+    tot = {}
+    for t, a in inj.items():
+        if t in net_at:
+            tot[net_at[t]] = tot.get(net_at[t], 0.0) + a
+    par = {}
+
+    def root(x):
+        while par.get(x, x) != x:
+            x = par[x]
+        return x
+    for _, a, b, _ in edges:
+        ra, rb = root(a), root(b)
+        if ra != rb:
+            par[max(ra, rb)] = min(ra, rb)
+    comps = {}
+    for _, a, b, _ in edges:
+        comps.setdefault(root(a), set()).update((a, b))
+    out, notes = dict(inj), []
+    for k in sorted(comps):
+        nodes = sorted(comps[k])
+        if not any(abs(tot.get(n, 0.0)) > 0 for n in nodes):
+            continue
+        ix = {n: i for i, n in enumerate(nodes)}
+        G = np.zeros((len(nodes), len(nodes)))
+        es = [x for x in edges if x[1] in ix]
+        for _, a, b, r in es:
+            g = 1.0 / r
+            G[ix[a], ix[a]] += g
+            G[ix[b], ix[b]] += g
+            G[ix[a], ix[b]] -= g
+            G[ix[b], ix[a]] -= g
+        rhs = np.array([tot.get(n, 0.0) for n in nodes])
+        big = float(np.max(np.abs(rhs)))
+        if abs(float(rhs.sum())) > 1e-6 * max(big, 1e-12):
+            # the piece's injections do not balance (current leaves through a part the copper does not conduct,
+            # off the board): its elements' currents are not determined, so nothing is added
+            notes.append(f"{nodes[0]} (+{len(nodes) - 1} nets): injections sum to {rhs.sum():+.3g} A; not split")
+            continue
+        # one node held at 0 V (the network is floating): the rest solve exactly
+        v = np.zeros(len(nodes))
+        if len(nodes) > 1:
+            v[1:] = np.linalg.solve(G[1:, 1:], rhs[1:])
+        for e, a, b, r in es:
+            i_ab = (v[ix[a]] - v[ix[b]]) / r           # through the element from a's pad to b's
+            if abs(i_ab) <= 1e-12 * max(big, 1e-12):
+                continue
+            pa, pb = (e.pa, e.pb) if net_at[e.pa] == a else (e.pb, e.pa)
+            out[pa] = out.get(pa, 0.0) - i_ab
+            out[pb] = out.get(pb, 0.0) + i_ab
+    return {t: a for t, a in out.items() if a}, notes
+
+
+def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
     """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
     physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents
     under the operating facts `intent`), positive into the copper; {} when the plan has no rail with a
     source and a load. For callers outside the evaluator (power copper's THT neck); no field solve. `sources`: a dict
     filled with {"REF.NUM": set of the sources ("intent", "part_table", "prior") of the load currents at that pad},
-    so a caller can tell a stated current from a class prior."""
+    so a caller can tell a stated current from a class prior. per_net: also the current through each series part
+    the copper model conducts through, on its pads (element_terminals), so that every net balances on its own.
+
+    The brief is built as the evaluator builds it (haslam.excite.evaluate.evaluate): from the operating facts (a
+    haslam.intent/1 document's `facts`), with inverting cells. Built from the board
+    alone, it lost the facts' rails and sources (a rail the facts give a voltage and no source part had no feed), so
+    callers (power copper's necks and quiet nets, synth's width gate) solved a different plan from the one scored."""
     from haslam.circuit import brief as B
+    from haslam.circuit.roles import cells_inverting
     from . import models as M
     from . import sources as S
     from .evaluate import ledger_for
     from haslam.board import pinfacts as PF
+    if (intent or {}).get("schema") == "haslam.intent/1":
+        intent = intent.get("facts") or {}
     PF.apply(board, (intent or {}).get("pins"))         # the schematic's pin facts, as the evaluator applies them
-    brief = brief or B.build(board)
+    brief = brief or B.build(board, facts=intent or None, inverting=cells_inverting(True))
     bd = M.build(board, brief)
     srcs = S.add_all(bd, brief, intent=intent)
     P, _ = ledger_for(bd, brief, srcs, intent)
@@ -1217,6 +1476,8 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None):
     bad = imbalance(pl, inj, lost)
     if bad:
         raise ValueError(f"the DC plan's current does not balance: {'; '.join(bad[:4])}")
+    if per_net:
+        inj, _ = element_terminals(pl.pads, bd.circuit.elems, inj)
     if sources is not None:
         src_of = {(p.subject, p.name): p.source for p in pl.params}
         for ld in pl.loads:

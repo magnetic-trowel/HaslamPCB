@@ -59,6 +59,7 @@ from shapely.ops import unary_union
 from haslam import materials as MAT
 
 from . import arcs as A
+from . import tombstone as TS
 from . import critical_write as W
 
 DEFAULTS = dict(
@@ -83,7 +84,10 @@ DEFAULTS = dict(
     into_pours=False,         # vector: may grow into other nets' zone fills (False: those fills are obstacles,
                               # so a rail never cuts a ground pour)
     neck=True,                # necks at the pads of small two-terminal parts (tombstoning; see neck_rule):
-                              # within neck_len of such a pad, grown copper is at most the neck width
+                              # within neck_len of such a pad, grown copper is at most the neck width. True or
+                              # "all": every such land; False or "none": none (nor land_cap); "selective": only the
+                              # parts whose predicted copper without necks fails the tombstone judge (vector mode;
+                              # PowerCopper.select_necks), every other land gets copper up to the pad
     neck_len=0.5,             # mm from the pad edge
     tht_loss_frac=0.002,      # the necks at THT pads of a net together add at most this share of the net's routed
                               # copper loss under the DC plan (the evaluator's noise floor is ~0.6 %); a pad whose
@@ -120,6 +124,9 @@ DEFAULTS = dict(
     stitch_pitch=2.0,
     stitch_min_area=0.3,
     drc_budget=80,            # KiCad DRC runs the gate may spend (attribution and bisection)
+    to_class=False,           # PROTOTYPE (gfix-auto-widen): also widen switch nodes and every other net drawn narrower
+                              # than its class width, up to that class width and no wider (the router's intended
+                              # width); necks at small lands as for rails. Rails and grounds keep max_width.
 )
 
 VICTIM_ROLES = ("clock", "high_speed", "analog", "rf")
@@ -261,6 +268,35 @@ def neck_rule(land_w, process, series_current_a=0.0, margin=DEFAULTS["current_ma
     return max(min(w, land_w), need)
 
 
+def neck_mode(v):
+    """The neck setting as "all", "none" or "selective" (True and None: "all"; False: "none")."""
+    if v is True or v is None:
+        return "all"
+    if v is False:
+        return "none"
+    s = str(v).strip().lower()
+    if s in ("all", "true", "on", "yes", "1"):
+        return "all"
+    if s in ("none", "false", "off", "no", "0"):
+        return "none"
+    if s == "selective":
+        return "selective"
+    raise ValueError(f"neck {v!r}: all, none or selective")
+
+
+# Spoke widths (mm, all spokes together) a thermal relief's attachment is counted at: power copper's own zones
+# (zone_sexpr: thermal_bridge_width 0.3, 2 spokes at least) and a board's existing zone (KiCad's default 0.5 mm)
+PC_SPOKES_MM, BOARD_SPOKES_MM = 0.6, 1.0
+
+
+def pair_necks(att_a, att_b, land_w):
+    """Selective necks for one two-terminal part: True when its predicted copper with no neck fails the tombstone
+    judge (haslam.route.tombstone; the rule tombstone_check applies to the finished board), so both lands keep
+    their necks; False when it passes and both lands get copper up to the pad. att_a, att_b: attachment records
+    of the two lands as power copper would leave them unnecked; land_w: the lands' smaller short side (mm)."""
+    return TS.judge(att_a, att_b, land_w) is not None
+
+
 def current_need(current_a, margin=DEFAULTS["current_margin"]):
     """Width (mm) a current asks of copper: IPC-2221 at margin x I (0 without a current)."""
     return ipc_width(margin * current_a) if current_a else 0.0
@@ -347,7 +383,7 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     lines = [LineString([t.start, t.end]) for t in mine]
     ltree = STRtree(lines) if lines else None
     # T-junctions: a track ending on another's run (not at its ends) joins it there
-    tees, of_track = {}, {}
+    tees, of_track, span = {}, {}, {}
     for t in mine:
         for xy in (t.start, t.end):
             q = Point(xy)
@@ -379,6 +415,7 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
         for (x0, n0), (x1, n1) in zip(seq, seq[1:]):
             if n0 != n1:
                 of_track[len(edges)] = ti
+                span[len(edges)] = (x0, x1)
                 edges.append((n0, n1, t.width / max(x1 - x0, 1e-3), "track"))
         for x, tok in cuts:
             edges.append((node(("p", tok)), node(("c", tok, id(t))), link, tok))
@@ -446,6 +483,16 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
         stats.setdefault("entries", {}).update(n_in)
         # each track's current (for the pads that grown copper of a loaded track would reach)
         stats["track_i"] = stats.get("track_i", []) + [(lines[ti], i) for ti, i in t_i.items() if i > 0]
+        if stats.get("want_graph"):
+            # the solved network, for a caller that needs more than currents (synth's width gate: drop to each load
+            # and a conduction model of the copper). V is in units of the sheet resistance (volts = V * rho / t);
+            # tracks: (node a, node b, track, x0, x1) per piece of a track between its nodes (x along the track, mm);
+            # links: (node a, node b, tag) for pads ("p" keys), vias ("v") and fill pieces ("f") joined at `link`.
+            stats["graph"] = dict(
+                keys=dict(nodes), V=V,
+                tracks=[(a, k, mine[of_track[e]], *span[e]) for e, (a, k, _g, tag) in enumerate(edges)
+                        if tag == "track"],
+                links=[(a, k, tag) for a, k, g, tag in edges if tag != "track"])
     return out
 
 
@@ -805,7 +852,8 @@ class PowerCopper:
         self.tht_heat = {}        # {ref: W} linear regulators' dissipation from the DC plan
         self.tht_plan = 0         # injections in the DC plan the THT currents came from (0: none)
         self._entering = None     # ids of the THT pads the track being widened enters (None: not widening a track)
-        self.necks = self._necks() if self.o.get("neck", True) else {}
+        self.neck_mode = neck_mode(self.o.get("neck", True))
+        self.necks = self._necks() if self.neck_mode != "none" else {}
         za = self.o.get("zone_above_a")
         self.zone_nets = ({n for n in self.power | self.ground if self.current.get(n, 0.0) > float(za)}
                           if za is not None else set())
@@ -871,6 +919,8 @@ class PowerCopper:
                     w = self.necks.get(id(it), self.tht_necks.get(id(it), self.caps.get(id(it))))
                     out.append((it.geom, 0.0, self.o["neck_len"], -w))
                     continue
+                if it.net == net and it.kind in ("track", "via", "pad"):
+                    continue                # own copper (a switch node's own pads are no victim of it)
                 ex = self._extra(it, l, layer)
                 if l == layer:
                     nd = self.sp.need(it, net, "track", layer)
@@ -939,10 +989,12 @@ class PowerCopper:
     # ---------------------------------------------------------------- 1. widen
     def widen(self):
         sp = self.sp
-        nets = (self.power | self.ground) - set(self.quiet_nets())
-        by_uuid ={it.uuid: it for it in sp.existing if it.kind == "track"}
+        extra = self._class_nets()
+        self.stats["class_nets"] = len(extra)
+        nets = ((self.power | self.ground) - set(self.quiet_nets())) | extra
+        by_uuid = {it.uuid: it for it in sp.existing if it.kind == "track"}
         ladder = self.o["ladder"]
-        order = sorted(self.board.tracks, key=lambda t: (-self.current.get(t.net, 0.0), t.net in self.ground))
+        order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0), t.net in self.ground))
         for t in order:
             if t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
                 continue
@@ -952,9 +1004,10 @@ class PowerCopper:
             it = by_uuid.get(t.uuid)
             if it is None:
                 continue
-            cap = sp.clamp_width(t.net, t.layer, width_cap(self.o["max_width"], self.current.get(t.net),
-                                                            self.o["current_margin"], self.o["current_cap"]))
+            cap = self._cap(t)
             steps = width_ladder(t.width, cap, ladder)
+            if extra and cap > t.width + 1e-6 and not any(abs(w - cap) < 1e-9 for w in steps):
+                steps = sorted(set(steps) | {cap}, reverse=True)      # the class width itself is a step
             if not steps:
                 continue
             L = math.dist(t.start, t.end)
@@ -1004,6 +1057,25 @@ class PowerCopper:
         self.stats["widened_mm"] = round(self.stats["widened_mm"], 2)
         self._entering = None
         return self.stats["widened"]
+
+    def _cap(self, t):
+        """Widest width a track of t.net may grow to: rails and grounds max_width (or their current's need);
+        with to_class, switch nodes and other nets their class width (opt) on the layer."""
+        if t.net in self.power or t.net in self.ground:
+            return self.sp.clamp_width(t.net, t.layer, width_cap(self.o["max_width"], self.current.get(t.net),
+                                                                  self.o["current_margin"], self.o["current_cap"]))
+        return self.sp.width_limits(t.net, t.layer)[1]
+
+    def _class_nets(self):
+        """to_class: the nets other than rails and grounds with a track narrower than its class width there."""
+        if not self.o.get("to_class"):
+            return set()
+        out = set()
+        for t in self.board.tracks:
+            if t.net and t.net not in self.power | self.ground and t.layer in self.sp.items \
+                    and t.width + 1e-6 < self.sp.width_limits(t.net, t.layer)[1]:
+                out.add(t.net)
+        return out
 
     def _entered(self, t):
         """The THT pads (main pad Items) track t ends in or runs through: the necks that apply to it."""
@@ -1058,8 +1130,7 @@ class PowerCopper:
         if got is None:
             return
         c, rad, a0, sw = got
-        cap = sp.clamp_width(t.net, t.layer, width_cap(self.o["max_width"], self.current.get(t.net),
-                                                        self.o["current_margin"], self.o["current_cap"]))
+        cap = self._cap(t)
         steps = width_ladder(t.width, cap, ladder)
         if not steps:
             return
@@ -1205,7 +1276,7 @@ class PowerCopper:
         return unary_union(shapes).buffer(VTOL) if shapes else None
 
     # ---------------------------------------------------------------- 1b. vector growth
-    def grow_vector(self, nets=None, out=None):
+    def grow_vector(self, nets=None, out=None, dry=False):
         """Vector mode: per power/ground net and layer, the free region around the net's copper
         (the layer minus every foreign item grown by its required gap, the board edge, and other
         nets' fills unless into_pours), clipped to a corridor max_width/2 around the net's tracks
@@ -1215,12 +1286,23 @@ class PowerCopper:
         d_i/I_i = d_j/I_j, so widths come out proportional to current (least sum I^2 R). Each
         connected piece that touches the net's copper and adds at least vector_min_gain mm2 is
         filled with overlapping track strips (or written as one zone: vector_out, or `out`). `nets`:
-        the nets grown (default every power and ground net)."""
+        the nets grown (default every power and ground net). dry: plan only, change nothing, and return
+        {(net, layer): [piece polygons]} (select_necks' prediction)."""
         sp = self.sp
         reach = self.o["victim_gap_max"] + self.o["antenna_gap"] + sp.max_need + 0.1
         n_strips = 0
         area = 0.0
-        self.vector_share = {}
+        pieces_out = {}
+        if not dry:
+            self.vector_share = {}
+        if (out or self.o["vector_out"]) == "zones" and _no_outline(self.board):
+            if dry:
+                return pieces_out
+            # a zone on a board without an Edge.Cuts outline is never legal (the route scorer's zone integrity:
+            # "board has no outline"; a zone needs a board to lie inside), so none is written
+            self.stats["zones_no_outline"] = True
+            self.log("[power-copper] vector zones: the board has no outline; no zones written")
+            return 0
         for layer in sp.cu:
             cand = {}
             for net in sorted(nets if nets is not None else (self.power | self.ground) - set(self.quiet_nets())):
@@ -1278,6 +1360,9 @@ class PowerCopper:
                     if gain.area < self.o["vector_min_gain"]:
                         continue
                     piece = piece.simplify(0.01)
+                    if dry:
+                        pieces_out.setdefault((net, layer), []).append(piece)
+                        continue
                     if (out or self.o["vector_out"]) == "zones":
                         gid = W.new_uuid()
                         self.zones.append((net, layer, piece, gid))
@@ -1306,6 +1391,8 @@ class PowerCopper:
                     area += gain.area
                     self.vector_share.setdefault(net, 0.0)
                     self.vector_share[net] += gain.area
+        if dry:
+            return pieces_out
         self.stats["vector_pieces"] = len(self.vector)
         self.stats["vector_strips"] = n_strips
         self.stats["vector_mm2"] = round(area, 1)
@@ -1950,7 +2037,89 @@ class PowerCopper:
                                           current_need(amps, self.o["current_margin"]), amps))
         return out
 
+    # ---------------------------------------------------------------- selective necks
+    def _neck_parts(self):
+        """[(fp, (pad, pad))]: the two-terminal SMD parts with a neck on a land (the parts select_necks decides)."""
+        out = []
+        for fp, pads in self.sp.pads_by_fp.items():
+            cu = [p for p in pads if p.kind == "pad"]
+            if len(cu) == 2 and all(p.smd for p in cu) and any(id(p) in self.necks for p in cu):
+                out.append((fp, (cu[0], cu[1])))
+        return out
+
+    def predict_attachment(self, p, pieces):
+        """The attachment record (haslam.route.tombstone) of SMD land `p` once the planned `pieces`
+        ({(net, layer): [polygon]}, grow_vector dry) are written: a piece of its net over the pad centre is a solid
+        pour (power copper's zones connect solid; thermal reliefs when hand soldered); else an existing fill of its
+        net over the centre is solid, one that only touches the pad a thermal relief; and the routed tracks of its
+        net ending in the pad. Strips (vector_out strips) over the pad count as a solid pour: heavy copper either
+        way."""
+        layer = next((l for l in self.sp.cu if l in p.layers), None)
+        pt = Point(p.pos) if p.pos else p.geom.centroid
+        rec = TS.attachment()
+        for poly in pieces.get((p.net, layer), ()):
+            if poly.covers(pt):
+                hand = self.process == "hand" and (self.o["vector_out"] == "zones")
+                rec.update(zone="thermal" if hand else "solid", zone_name=f"haslam-pc:{p.net}",
+                           spokes_w_mm=PC_SPOKES_MM if hand else 0.0)
+                break
+        if rec["zone"] != "solid":
+            for g in (self.fills.get(p.net) or {}).get(layer) or []:
+                if g.covers(pt):
+                    rec.update(zone="solid", zone_name="board zone", spokes_w_mm=0.0)
+                    break
+                if rec["zone"] is None and g.distance(p.geom) < 1e-3:
+                    rec.update(zone="thermal", zone_name="board zone", spokes_w_mm=BOARD_SPOKES_MM)
+        hit = p.geom.buffer(1e-3)
+        for it in self.sp.items.get(layer, ()):
+            if it.kind != "track" or it.net != p.net or (isinstance(it.owner, tuple) and str(it.owner[0]).startswith("pc-")):
+                continue
+            c = list(it.geom.coords)
+            if hit.contains(Point(c[0])) or hit.contains(Point(c[-1])):
+                rec["tracks"] += 1
+                rec["track_w_mm"] = round(rec["track_w_mm"] + 2 * it.r, 4)
+        return rec
+
+    def select_necks(self, rounds=3):
+        """neck="selective": keep the necks (neck_rule) only at the two-terminal parts whose copper without them
+        would fail the tombstone judge (pair_necks); every other part's lands get copper up to the pad. Each round
+        plans the vector copper (grow_vector dry) with the parts decided so far necked and the rest not, predicts
+        both lands' attachment (predict_attachment), and necks the parts that fail; it stops when no part is
+        added (a neck only takes copper away, so a later round finds few). Vector mode only: widened tracks are
+        not predicted, so in widen mode every land keeps its neck. Sets self.necks and stats["neck_selective"]."""
+        if self.o.get("mode") != "vector":
+            self.stats["neck_selective"] = dict(skipped="widen mode: every land necked")
+            return
+        full = dict(self.necks)
+        parts = self._neck_parts()
+        ids = {id(p) for _fp, ps in parts for p in ps}
+        necked, why = set(), {}
+        r = 0
+        for r in range(1, rounds + 1):
+            self.necks = {k: w for k, w in full.items() if k not in ids or k in necked}
+            pieces = self.grow_vector(dry=True)
+            new = set()
+            for fp, (pa, pb) in parts:
+                if id(pa) in necked:
+                    continue
+                a, b = self.predict_attachment(pa, pieces), self.predict_attachment(pb, pieces)
+                w = min(_short_side(pa.geom), _short_side(pb.geom))
+                if pair_necks(a, b, w):
+                    new |= {id(pa), id(pb)}
+                    why[pa.owner[0] if isinstance(pa.owner, tuple) else fp] = TS.judge(a, b, w)
+            if not new:
+                break
+            necked |= new
+        self.necks = {k: w for k, w in full.items() if k not in ids or k in necked}
+        n_necked = sum(1 for _fp, (pa, pb) in parts if id(pa) in necked)
+        self.stats["neck_selective"] = dict(parts=len(parts), necked=n_necked, open=len(parts) - n_necked, rounds=r,
+                                            why=dict(sorted(why.items())[:50]))
+        self.log(f"[power-copper] selective necks: {n_necked} of {len(parts)} two-terminal parts necked "
+                 f"({r} rounds)")
+
     def vector_or_widen(self):
+        if self.neck_mode == "selective":
+            self.select_necks()
         if self.o.get("mode") == "vector":
             return self.grow_vector()
         n = self.widen()
@@ -2012,6 +2181,15 @@ def _via_on_tracks(tracks, land, rv, neck_len, reach, step=0.05):
             if neck_len + rv - 1e-9 <= d <= reach + rv + 1e-9:
                 out.append((d, q.x, q.y))
     return sorted(out)
+
+
+def _no_outline(board):
+    """Whether the board has no closed Edge.Cuts outline (Board.outline: its polygons; none when not closed)."""
+    o = getattr(board, "outline", None)
+    if o is None:
+        return True
+    pieces = o if isinstance(o, (list, tuple)) else [o]
+    return not any(p is not None and not p.is_empty and p.area > 0 for p in pieces)
 
 
 def _any_segment(poly):
@@ -2265,7 +2443,12 @@ def main(argv=None):
     ap.add_argument("--vector-out", choices=("strips", "zones"), default=DEFAULTS["vector_out"],
                     help="vector copper as track strips (route tasks today) or KiCad zones")
     ap.add_argument("--no-share", action="store_true", help="first come, first served between power/ground nets")
-    ap.add_argument("--no-neck", action="store_true", help="no necks at small two-terminal lands")
+    ap.add_argument("--no-neck", action="store_true", help="no necks at small two-terminal lands (= --neck none)")
+    ap.add_argument("--neck", choices=("all", "none", "selective"), default=None,
+                    help="necks at small two-terminal lands: every one (default), none, or only the parts whose "
+                         "copper without them would fail the tombstone judge (vector mode)")
+    ap.add_argument("--to-class", action="store_true",
+                    help="also widen switch nodes and other nets drawn narrower than their class, up to the class width")
     ap.add_argument("--neck-via", choices=("own", "track"), default=DEFAULTS["neck_via"])
     ap.add_argument("--operating", help="operating facts JSON (default: HASLAM_OPERATING of the .kicad_pro)")
     ap.add_argument("--workdir")
@@ -2274,7 +2457,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rep = run(a.input, a.output, dict(widen=not a.no_widen, vias=not a.no_vias, stitch=not a.no_stitch,
                                       max_width=a.max_width, current_cap=a.current_cap, mode=a.mode,
-                                      into_pours=a.into_pours, neck=not a.no_neck, neck_via=a.neck_via, share=not a.no_share, vector_out=a.vector_out, operating=a.operating), workdir=a.workdir, timeout=a.timeout)
+                                      into_pours=a.into_pours, neck="none" if a.no_neck else (a.neck or "all"), to_class=a.to_class, neck_via=a.neck_via, share=not a.no_share, vector_out=a.vector_out, operating=a.operating), workdir=a.workdir, timeout=a.timeout)
     txt = json.dumps(rep, indent=1)
     if a.report:
         Path(a.report).write_text(txt)

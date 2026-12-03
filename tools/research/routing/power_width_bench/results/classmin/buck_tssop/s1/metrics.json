@@ -1,0 +1,84 @@
+{
+ "arm": "classmin",
+ "board": "buck_tssop",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 29.5,
+ "command": "/home/user/haslampcb/haslam/.venv/bin/python -m haslam.route.cli route /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/buck_tssop/s1/in/buck_tssop.kicad_pcb /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/buck_tssop/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/haslampcb/.claude/worktrees/agent-a7a53e68a38f91067/tools/research/routing/power_width_bench/results/classmin/buck_tssop/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "SW",
+   "VIN",
+   "VOUT"
+  ],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 4.66,
+   "VIN": 4.88,
+   "VOUT": 1.97
+  }
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 12.9,
+   "narrow_mm": 12.9,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.7062771746498651,
+   "min_width": 0.127,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 16.8,
+   "narrow_mm": 13.06,
+   "neck_mm": 8.32,
+   "beyond_mm": 9.35,
+   "share_neck": 0.8901945492293741,
+   "deficit": 0.5391172396276456,
+   "min_width": 0.127,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 22.68,
+   "narrow_mm": 17.99,
+   "neck_mm": 6.39,
+   "beyond_mm": 8.52,
+   "share_neck": 0.7497691073963797,
+   "deficit": 0.4281805219151631,
+   "min_width": 0.127,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 42.56,
+   "narrow_mm": 29.37,
+   "neck_mm": 17.7,
+   "beyond_mm": 27.62,
+   "share_neck": 0.6410499460244088,
+   "deficit": 0.5192479759387718,
+   "min_width": 0.127,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.7126143949219819,
+  "deficit": 0.526420657685122,
+  "share_x": 0.7126143949219819
+ },
+ "neck_mm_total": 32.41,
+ "narrow_mm_total": 73.32,
+ "start_necked": null,
+ "status": "ok"
+}

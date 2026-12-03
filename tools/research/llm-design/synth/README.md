@@ -22,12 +22,14 @@ Research behind the design: [schematic-generation-landscape](../../../../docs/to
 ## Setup and use
 
 ```bash
-bench/scripts/setup.sh --no-freerouting   # KiCad 10 + libraries; doctor's freerouting FAIL is expected then
-cd tools/research/llm-design/synth && uv venv .venv && . .venv/bin/activate && uv pip install -e '.[test]'
-#   without uv (setup.sh installs it only when python3-venv is missing): python3 -m venv .venv && .venv/bin/pip install -e '.[test]'
+bench/scripts/setup.sh --all            # from the repo root: KiCad 10 and its libraries, this venv, haslam's, env.sh
+. ~/.cache/haslambench/env.sh && cd tools/research/llm-design/synth && . .venv/bin/activate
+#   by hand instead: uv venv .venv && uv pip install -e '.[test]' (or python3 -m venv .venv && .venv/bin/pip install -e '.[test]')
+haslamsynth api                                       # every design.py call: signature + one-line doc (~3k tokens)
 haslamsynth build ../designs/<slug>/design.py -v      # checks + KiCad files + ERC + parity
 haslamsynth sym 'Relay:.*G5LE'                        # search symbols; `haslamsynth sym Lib:Name` prints pins
 haslamsynth fp 'TerminalBlock_Phoenix:.*5.08'         # search footprints; `haslamsynth fp Lib:Name` prints pads
+haslamsynth parts search 'buck-boost' --min-pitch 0.65 # JLC parts; also `datasheet`, `fp-fetch` (see Parts)
 haslamsynth jlc --search TPS63900 'buck boost' --match 'nA' --min-stock 100 [--basic]   # JLC/LCSC candidates
 haslamsynth jlc ../designs/<slug>/design.py           # LCSC numbers for generic passives, stock + basic/extended
                                                       # for every carded LCSC code -> designs/<slug>/jlc.json (dated)
@@ -39,20 +41,28 @@ pytest tests                                        # KiCad tests skip without k
 
 `ds` keeps PDFs and their `pdftotext -layout` text in `$HASLAMSYNTH_DS_CACHE` (default `~/.cache/haslamsynth/ds`);
 `--section` prints a numbered heading's body up to the next heading of its level (contents lines skipped), `--grep`
-the matching lines with page numbers. `check-board` reads the board with haslam's pure-Python loader: `haslamsynth check-board DESIGN BOARD` with
-`haslam/src` on `PYTHONPATH` (as for the rules check; shapely is a haslamsynth dependency).
+the matching lines with page numbers (`datasheet`, under Parts, saves into the design and renders pages instead).
+`check-board` reads the board with haslam's pure-Python loader (haslam/src on the path, as for the rules check;
+shapely is a haslamsynth dependency).
 
 `source $HASLAM_HOME/env.sh` (default `~/.cache/haslambench/env.sh`, written by `bench/scripts/setup.sh`) sets `KICAD10_SYMBOL_DIR` and
-`KICAD10_FOOTPRINT_DIR` (apt KiCad: `/usr/share/kicad/...`; container: the image's `usr/share/kicad/...`), and
-either `HASLAM_KICAD_WRAP` (container: `kicad-cli` and KiCad's Python run through it) or `HASLAM_KICAD_PYTHON`
-(apt: KiCad's own Python; the PATH `python3` may lack `pcbnew`). The scripts in `scripts/` that need KiCad's
-Python run as `$HASLAM_KICAD_PYTHON script.py` (else `$HASLAM_KICAD_WRAP python3 script.py`). The rules check imports `haslam.board.dru_check` (put
-`haslam/src` on `PYTHONPATH`); without it, the build runs haslamsynth's own lint only and says so.
+`KICAD10_FOOTPRINT_DIR` (apt KiCad: `/usr/share/kicad/...`; container: the image's `usr/share/kicad/...`),
+`HASLAM_KICAD_WRAP` (container: `kicad-cli` and KiCad's Python run through it; empty for a native KiCad) and, for a
+native KiCad, `HASLAM_KICAD_PYTHON` (KiCad's own Python; the PATH `python3` may lack `pcbnew`); `haslambench doctor
+--pipeline` checks them and this venv. The scripts in `scripts/` that need KiCad's Python run as
+`$HASLAM_KICAD_PYTHON script.py` (else `$HASLAM_KICAD_WRAP python3 script.py`). The rules check imports
+`haslam.board.dru_check` (setup.sh `--all` puts `haslam/src` on this venv's path with a `.pth` file; else put it on
+`PYTHONPATH`); without it, the build runs haslamsynth's own lint only and says so.
+
+Fab limits come from a profile (`src/haslamsynth/fab/<name>.json`, `d.board(fab=...)`, default `jlc-2layer-1oz`): every limit with its source, written into the board setup, the top of the `.kicad_dru` and (via `sch_to_board.py`) the board file; preflight's `board.fab` checks a board against it. Without it, a clean DRC is clean against KiCad's defaults, not the fab's.
 
 `build` exits non-zero while any unwaived error remains. Iterate until it is clean, then read
 `report.md`: warnings are things a reviewer will ask about.
 
-## Pipeline and gates
+## What `haslamsynth build` checks, in order
+
+This is stage 3 of the board pipeline; the whole pipeline (board, pre-flight, size, layout, physics, review, fab),
+run by `scripts/pipeline.py`, is the stage table in [README Part 1](../../../../README.md#part-1-design-a-pcb).
 
 1. **Brief → requirements.** `require`, `assume`, `question(blocking=...)`, `hazard(...)` records
    live in `design.py`. An unanswered blocking question marks the build "not ready for fabrication".
@@ -70,6 +80,9 @@ ERC-clean is a low bar ([evidence](../../../../docs/topics/synthesis/part-select
 the design-level checks and an independent review are what catch wrong designs.
 
 ## Writing `design.py`
+
+`haslamsynth api` prints every call below with its full signature, generated from the code (current by
+construction); read it instead of an example design. This section gives the semantics.
 
 ```python
 from haslamsynth import Design, Hole, Isolation, PinDef, Ratings, VLimit
@@ -122,6 +135,18 @@ def build():
 - `d.barrier` also works between non-root domains (functional spacing, e.g. relay contacts vs
   line); `d.place.separate(a, b)` turns it into a placement relation; the `.kicad_dru` carries it.
 
+### Adding parts with their connections (`blk.wire`, `Wiring`)
+
+- `blk.wire(defn, ref, {pin: net}, nc=[pins], nc_reason="...", **part_kw)` adds a part and connects each pin (number or
+  name) to a net given by name or as a `Net`. Names resolve to the block's own nets, then global ones; an undeclared
+  name is a `DesignError`, never a new net (a typo cannot open a net).
+- `Wiring(d, name, title, description, domain=, board=, nets=[(name, v, kind, {Net kwargs}), ...])` is a block plus
+  its local nets, with `w.add(defn, ref, {pin: net}, ...)` (= `blk.wire`), `w.R(ref, ohms, a, b, pkg=, note=, tol=)`
+  (`ohms` a number, 4700 → `4.7k`, or text) and `w.C(ref, value, v_rating, a, b, pkg=, diel=, note=)`; `w.b` is the
+  Block (for `d.place`), `w.n(name)` a net. Part arguments (`p_diss`, `v_across`, `fields`, ...) in `R`/`C`'s `**kw`
+  go to the part, the rest to the part card (`lib.R`/`lib.C`). `designs/obd-solar/design.py` uses it (`class
+  Blk(Wiring)` fixes the domain).
+
 ### Parts
 
 - **Library symbol** (`symbol="Lib:Name"`): pins come from KiCad. Prefer this for passives,
@@ -141,21 +166,24 @@ def build():
   which no derating warning fires — use it for IC supply and I/O pins; `derate=False` for nodes
   the IC drives itself, such as charge-pump, soft-start or compensation pins: hard limit only), `i_max` / `pin_i_max`,
   `p_max`, `polarity=("1", "2")`, `isolation=[...]`. Set `p_diss=` on parts from your calculations.
+- Zeners: `Zener(mpn, footprint, vz=(min, typ, max) | (min, max) | nominal (+/-5 %), p_max=, i_zm=None)` (pin 1 K),
+  not `D(kind="D_Zener", v_rrm=...)`: a zener sits at its Vz, so it is rated by power (`p_diss=`, else Vz max x
+  `i_through=`, against `p_max`) and current (`i_zm`, default p_max / Vz max), never the nets across it against Vz.
+  Without `i_through=`, `rating.power` asks for the clamp current; with nets that can exceed Vz, `rating.zener` also
+  warns that it conducts. A TVS stays `D(..., kind="D_TVS")`.
 - Generic passives (`R`, `C` without MPN) are allowed; resistors default to thick-film package
   ratings, capacitors need a voltage rating. Pass an MPN and real ratings for anything stressed.
   A resistor from a power net to a `signal`/`clock` net (a pull-up) is checked at a 50 % low time; give `p_diss=`
   for a line held low longer. Not when another resistor joins that line to ground: a divider's top leg carries
   its voltage all the time.
-- **Zener**: `Zener(mpn, footprint, vz=(lo, hi), p_max)` (pin 1 K). It clamps by design, so its check is the clamp
-  power Vz max x the instance's `i_through=` against `p_max` (and `i_through` against IZM), never the nets across it
-  against Vz. A TVS stays `D(..., kind="D_TVS")`.
 - **Reverse-polarity PMOS**: `ReversePMOS(block, fet, "VIN_RAW", "VIN_P", "GND", ref="Q1", r_gate=R(...),
   zener=Zener(...), gate="Q1_G")` wires drain to the input lead, source to the rail, gate to ground through the
   resistor and clamped to the source by the Zener (gate net in its own domain on the source, clamp current from R),
   and states V(D-S) in [-VIN, 0.7 V] so the 2 x VIN interval artifact needs no waiver.
 - **Correlated nets**: `d.v_rel(a, b, lo, hi, why=)` states V(a) - V(b) in [lo, hi] when the per-net intervals
   cannot (a FET's drain and source move together; a gate is either at its source or clamped). Every difference
-  of the two nets (ratings, spacing) uses it; `net.v_rel` lists it and errors when it lies outside the nets' ranges.
+  of the two nets (ratings, spacing) uses it, after the `frac=`/`tracks=`/`abs_v=` bounds below; `net.v_rel` lists it
+  and errors when it lies outside the nets' ranges.
 - Part cards carry JLC sourcing as `fields={"LCSC": "C92489"}` only: `haslamsynth jlc` looks every code up (stock,
   basic/extended, date) and the build writes the `JLC` field and checks stock (`bom.stock`).
 - Part cards may carry haslam facts for every part made from them, `haslam=dict(I_A=[lo, hi], I_sustained_A=typ,
@@ -164,8 +192,44 @@ def build():
   (`haslam_intent.supply_prior` names it; converter controllers with a `d.haslam.cell` are exempt). Only in a
   design that states haslam facts (a `d.haslam` declaration or a card's `haslam=`): one with placement relations
   only is not taken through haslam's physics.
+- Class II MLCCs of 1 uF and up: `rating.dc_bias` estimates the capacitance left at the worst voltage across the part
+  from its package and dielectric (`checks.mlcc_bias_factor`, haslam's field-proxy model fitted to typical vendor curves,
+  +/-15 % of nominal: [component-priors](../../../../docs/research/physics/component-priors.md#mlcc-dc-bias-and-esr)).
+  Warning above half the rating with under half left, info otherwise; a vendor figure in `fields={"Ceff": ...}` overrides.
 - Multi-unit library symbols (op-amps, relays with separate coil units) are placed unit by unit.
 - `lifecycle="active" | "nrnd" | "obsolete"`, `second_source="..."` feed the BOM checks.
+
+### Choosing parts: `parts search`, `datasheet`, `fp-fetch`
+
+```bash
+haslamsynth parts search "buck-boost" --min-pitch 0.65 --min-stock 500 [--basic] [--package 'TSSOP|SOIC'] [-n 20]
+haslamsynth datasheet TPS709B33DBVR --design ../designs/<slug> --pages auto     # or a C-number; --pages 32-35
+haslamsynth fp-fetch C580689 --design ../designs/<slug> --name LTC3115_FE20 --check-part ../designs/<slug>/parts.py:LTC3115
+```
+
+| Command | Does | Writes |
+|---|---|---|
+| `parts search KEYWORD` | JLCPCB parts search, one line per hit: LCSC, MPN, basic/ext, stock, package + pitch, maker, description, datasheet URL; filters on up to 100 results, basic first then stock | nothing |
+| `datasheet MPN\|C-number` | tries `--url`, the maker's URL pattern (TI, ADI, ST), the JLC API URL, `datasheet.lcsc.com`, each once; `--pdf FILE` takes a user-supplied copy; lists the pages naming typical application, layout, pins, abs max, package outline; `--pages` renders PNGs | `<design>/datasheets/<MPN>.{pdf,txt,source.json}`, `<MPN>-p<N>.png` (folder git-ignored: vendor copyright; cite the URL in the part card) |
+| `fp-fetch C-number` | EasyEDA land pattern via easyeda2kicad, `kicad-cli fp upgrade` to KiCad 10, renamed; `--check-part parts.py:NAME` compares pads with the card's pin numbers (missing pad: exit 1) | `<design>/footprints/custom.pretty/<name>.kicad_mod` (no overwrite without `--force`) |
+
+- Pitch in `parts search`: `P0.65` from the package name or a one-pitch family, `~P0.5` typical for that
+  QFN/DFN body, `<=P0.8` an upper bound from a square body, `P?` unknown. `--min-pitch` drops only parts
+  known to be finer; read the package drawing for the rest.
+- `fp-fetch` needs the `parts` extra: `uv pip install -e '.[parts]'` (easyeda2kicad, AGPL-3.0, used as a
+  separate library). The footprint reader also reads legacy `(module ...)` files and the build warns
+  `lib.footprint_legacy`; upgrade them with `kicad-cli fp upgrade --force <lib>.pretty`.
+- **Licence:** footprints fetched from EasyEDA/LCSC have no stated licence (obd-solar FRICTION #27). The
+  command writes the source into the footprint's `Source` property and a REUSE sidecar `<file>.kicad_mod.license`
+  (`LicenseRef-EasyEDA-land-pattern`, [LICENSING.md](../../../../LICENSING.md): kept as a record of the maker's
+  land-pattern dimensions, removed on request); commit both. Always check it against the datasheet's recommended
+  land pattern.
+- Fetching is gentle (`src/haslamsynth/fetch.py`, shared by `jlc` too): one request at a time, >= 1 s between
+  requests per host, `Retry-After` honoured, at most 3 tries and only for 429/5xx; 403s and timeouts are
+  reported, remembered for 6 h and not retried. Responses are cached under `~/.cache/haslamsynth/http`
+  (`HASLAMSYNTH_CACHE` moves it; JLC searches for a day, the rest until deleted; `--refresh` asks again).
+  From a cloud host LCSC datasheet URLs answered 403 and st.com stalled: when every source fails, find a
+  mirror (`--url`) or ask the user for the PDF (`--pdf`) instead of retrying.
 
 ### Nets
 
@@ -248,6 +312,31 @@ nets, layers, pours across the line; copper area: tracks, pads, pour outlines) a
 and exits 1 when an as-built value breaks its limit. The build checks that each measurement names a barrier or area
 the design has (`calc.measure`).
 
+### Power converters (`d.converter`)
+
+Declare each converter once; it writes the rail fact, its commutation cells, hot loops (requested tight near
+relations), near relations, and the feedback-pickup, switch-node-overshoot and junction terms, and returns an object
+whose numbers (`v_in`, `v_out`, `i_out`, `f_sw_Hz`, `eta`, `p_out`) the calcs use, so a part swap edits one call:
+
+```python
+u = d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS", v_in=(11.5, 12.6, 24), v_out=(5, 12, 12.1),
+                i_out=(0.05, 1, 2), eta=(0.85, 0.94), f_sw_Hz=1e6, fb="USB/BB_FB", v_ref=1.0, abs_max_V=45, tj_max_C=125,
+                hot_loops=[[u3["PVIN"], cin["1"], cin["2"], u3["PGND1"]]], near=[(l1, "tight", "DS Fig. 17")],
+                why="LTC3115-1 4-switch buck-boost", source="LTC3115-1 DS p.2-3, p.35")
+```
+
+Topologies: `buck`, `boost`, `buck_boost`, `half_bridge`, `linear`. Triples are (min, typ, max); `i_L` is the
+inductor current (defaults to `i_out`; give it for a boost). Terms are written only when their inputs are given; the
+docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
+and `d.place`.
+
+### Pad connection to pours (`d.zone_connect`)
+
+`d.zone_connect(part_or_ref, pads, "solid"|"thermal"|"none", why=...)` overrides the zone's pad connection for those
+pads with a `.kicad_dru` `zone_connection` rule (KiCad's fill and DRC follow it): `"none"` for a pin the datasheet
+layout serves by a short trace (a Kelvin ground pin), so no spokes claim the room around it; `"solid"` for a thermal or
+high-current pad. Small two-terminal parts with solid copper on one pad only risk tombstoning (`tombstone_check.py`).
+
 ### Several boards and harness items
 
 `d.board("main", ...)`, `d.board("batt_end", ...)` declare boards; `d.block(..., board="batt_end")`
@@ -262,7 +351,26 @@ whole design only).
 
 A bootstrap or high-side gate supply rides on a switch node: give it a domain floating on that
 net, `d.domain("BST1", ref="SW1")`, and `v=(0, 12)` relative to it. Worst-case voltages to
-everything else then follow from the switch node's own range.
+everything else then follow from the switch node's own range. Two such supplies on two switch nodes, or a gate
+held at a fraction of its source, need a correlation declaration (next section) or their worst case is the sum.
+
+### Correlated voltages (`frac=`, `tracks=`, `abs_v=`)
+
+Undeclared, every net's `v` is an independent interval and a difference is the interval sum along the domain
+chain. That is conservative, and sometimes impossible: an over-wide worst case becomes an over-strict spacing
+rule (IPC-2221B B2 steps from 0.1 to 0.6 mm at 30 V), which then fails DRC on adjacent pins or costs routing room
+(obd-solar FRICTION #19, #43, #71). Three declarations say how a net moves with others; every check, the net-class
+clearances, the `.kicad_dru` functional rules and `rules.pin_escape` use the tighter bound:
+
+| Declaration | Meaning | Example |
+|---|---|---|
+| `net(..., frac=k, v=(lo, hi))` | V(net) = k x V(domain ref) + v, V(ref) from the root's 0 V; `v` is the residual (tolerances). Floating domains only | PMOS gate divider of PV_IN: `domain="QGPV"` (ref PV_IN), `frac=8.2/12.9, v=(-0.5, 0.5)`: 24.5 V to VBAT, not 33 V |
+| `net(..., tracks="NET", v=(lo, hi))` | V(net) - V(its domain ref) = V(NET) - V(NET's domain ref) + v; `v` is the mismatch (default 0) | two bootstraps charged from one PVCC: `BOOT2` on SW2 `tracks="BOOT1"` (on SW1), `v=(-1, 1)` |
+| `net(..., abs_v=(lo, hi))`, `domain(..., abs_v=)` | absolute envelope from the root's 0 V (a domain's applies to its nets, not its ref); V(a) - V(b) is also bounded by A.lo - B.hi .. A.hi - B.lo | a gate driver that cannot leave 0..VCC: `abs_v=(0, 25)` |
+
+Each is a claim about the circuit, so give the reason (divider ratio, datasheet page, `[I]` for an inference) in a
+comment. `net.correlation` (error) flags a `frac` on a root domain, a `tracks` to an unknown net or another root,
+and an envelope the net's own ranges cannot meet. With nothing declared the results are unchanged.
 
 ### Operating intent for haslam (`<slug>.haslam_intent.json`)
 
@@ -288,6 +396,22 @@ and fails the build if the limit is violated. `d.waive(check, regex, reason, by)
 finding on the record; never waive an error you have not understood. A waiver that matches nothing
 is reported (`waiver.unused`), so stale ones get removed.
 
+### Standby current (`d.standby_budget`)
+
+`d.standby_budget(limit_uA, nets=["VBAT", "LDO_IN", "+3V3"], req="REQ-5", state="...", extra={"leakage of Q3, D1": 0.5e-6},
+v={"VBAT": 12.6})` states an off-state budget for the always-on nets (the supply and the rails it keeps powered).
+The build sums, and lists each in a `standby.budget` info finding:
+- `i_off=` (A, or `(typ, max)`) on a part (`blk.add(..., i_off=(3e-6, 10e-6))`) or its card (counted when the part has a
+  pin on a budget net): regulator shutdown or quiescent current, an MCU in stop, a FET's or ideal diode's leakage, from
+  the datasheet's EC table (FRICTION #13: a "zero Iq" ideal diode leaks 60 uA typ);
+- resistor dividers from those nets to ground, solved from the netlist at the net's `v_typ` (or `v=`): inner nodes may
+  carry only resistors, capacitors and high-impedance IC inputs; a resistor into a load (an LDO input) or another
+  budget net carries that load's current and is left out;
+- `extra` lumps (a refdes named in a label counts as declared).
+
+The typical sum over `limit_uA` is an error, the sum at every maximum a warning. A non-passive part on a budget net with
+no `i_off` is a `standby.undeclared` warning (`i_off=0` if it truly draws nothing).
+
 A relay or switch whose contacts join two parts of a circuit that can be connected (e.g. a
 converter output and the pack it charges) belongs to one root: model the worst case
 (connected), with a functional barrier across the open contacts.
@@ -298,9 +422,9 @@ converter output and the pack it charges) belongs to one root: model the worst c
 |---|---|---|
 | `conn.unconnected_pin`, `conn.single_pin_net`, `conn.nc_without_reason` | error/warn | unaccounted pins, dangling nets |
 | `erc.output_conflict` | error | two push-pull outputs on one net |
-| `net.no_domain`, `domain.ref`, `net.no_voltage` | error/warn | nets the voltage model cannot place |
+| `net.no_domain`, `domain.ref`, `net.no_voltage`, `net.correlation` | error/warn | nets the voltage model cannot place; unusable or inconsistent `frac`/`tracks`/`abs_v` |
 | `rating.voltage`, `rating.polarity` | error/warn | worst-case voltage vs `v_max`/`limits`, reverse-biased electrolytics |
-| `rating.current`, `rating.power`, `rating.dc_bias` | error/warn | net current through series parts, dissipation, MLCC DC bias |
+| `rating.current`, `rating.power`, `rating.dc_bias`, `rating.zener` | error/warn | net current through series parts, dissipation, MLCC DC bias, a zener that conducts with no declared current |
 | `domain.crossing`, `barrier.*` | error | non-isolating parts across roots; isolation grade, withstand, working voltage, package creepage |
 | `lib.*` | error/warn | missing symbols/footprints, symbol pins without pads, hidden power pins |
 | `part.no_datasheet`, `part.no_provenance`, `bom.*` | warn/error | unsourced facts, missing MPN, NRND/obsolete |
@@ -309,7 +433,9 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |
+| `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |
 | `protect.threat`, `protect.entry_fuse` | error/warn | external wires without the protector their threat needs |
+| `standby.budget`, `standby.undeclared` | error/warn/info | off-state current from always-on nets over its budget (typical: error, max: warning); parts on them with no `i_off` |
 | `calc.limit`, `hazard.*`, `intent.blocking_question`, `place.*` | error/warn/info | design calculations, hazard mitigations, open questions, relation sanity |
 | `kicad.erc.*`, `kicad.netlist_roundtrip`, `kicad.dru_parse` | error/warn | the emitted files, as KiCad reads them |
 | `rules.pin_escape`, `rules.pad_gap` | error | a pad no minimum-width track can leave past its neighbours under the generated clearances; pads of one footprint closer than their nets allow (`haslamsynth/layout.py`; necessary, not sufficient: corners and centre pads are not modelled) |

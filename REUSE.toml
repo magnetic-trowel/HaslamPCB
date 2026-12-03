@@ -56,3 +56,25 @@ path = ["bench/suites/pcbworld-d3a-test.txt", "bench/suites/pcbworld-d3b-test.tx
 precedence = "override"
 SPDX-FileCopyrightText = ["2026, LG Management Development Institute Co., Ltd. (LG AI Research)", "2026 HaslamPCB contributors"]
 SPDX-License-Identifier = "BSD-3-Clause"
+
+# A footprint derived from the official KiCad library (exposed pad enlarged to the LTC FE20 drawing).
+[[annotations]]
+path = "tools/research/llm-design/designs/obd-solar/footprints/custom.pretty/LTC_FE20_EP2.74x4.95.kicad_mod"
+precedence = "override"
+SPDX-FileCopyrightText = "KiCad Library Team and contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0 WITH KiCad-libraries-exception"
+
+# obd-solar handoff package: this project's own design files (boards, project, rules, intent, evaluations), generated
+# on branch obd-solar-e2e; the custom footprint they use carries its own annotation above.
+[[annotations]]
+path = "tools/research/llm-design/designs/obd-solar/handoff/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 HaslamPCB contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# JLC CPL rotation corrections, verbatim from bennymeg/Fabrication-Toolkit plugins/transformations.csv (Apache-2.0).
+[[annotations]]
+path = "tools/research/llm-design/synth/src/haslamsynth/fab/jlc_cpl_rotations.csv"
+precedence = "override"
+SPDX-FileCopyrightText = "Benny Megidish and Fabrication-Toolkit contributors"
+SPDX-License-Identifier = "Apache-2.0"
