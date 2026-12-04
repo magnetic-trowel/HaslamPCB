@@ -964,3 +964,12 @@ def test_physics_guard_flags_a_completion_gain_bought_with_worse_physics():
     better = next(ln for ln in out.splitlines() if ln.startswith("| better | 11 | 0 |"))
     assert "FLAG" not in better and "physics worse" not in better
     assert "| worse | b9 |" in out
+
+
+def test_p90_of_a_few_values_is_not_their_maximum():
+    """_q interpolates between order statistics: p90 of 1..10 is 9.1 (xs[int(0.9 n)] gave 10, the maximum, for
+    every n <= 10), and p50 agrees with the median."""
+    assert abs(haslamres._q(list(range(1, 11)), 0.9) - 9.1) < 1e-9
+    assert abs(haslamres._q([1.0, 2.0, 3.0, 100.0], 0.9) - (3.0 + 0.7 * 97.0)) < 1e-9
+    assert haslamres._q([4, 1, 3, 2], 0.5) == 2.5 and haslamres._q([7], 0.9) == 7 and haslamres._q([], 0.9) is None
+    assert haslamres._q([1, None, 3], 1.0) == 3
