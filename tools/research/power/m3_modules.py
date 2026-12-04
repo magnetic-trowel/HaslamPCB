@@ -2,26 +2,30 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Stage modules for the M3 pipeline (haslam.stage.integrate) from a stage search's output (search.py).
 
-    m3_modules.py SEARCH_DIR OUT_DIR [--facts FACTS_DIR] [--boards ID ...] [--objectives watts,emission]
+    m3_modules.py SEARCH_DIR OUT_DIR [--facts FACTS_DIR] [--boards ID ...] [--menu all|three] [--objectives ...]
 
-Per <board>.<cell>.pareto.json in SEARCH_DIR a small menu of stages from the search's own Pareto set
-(haslam.stage.integrate.menu_members: of the members not dominated on watts and resources, the lowest-watts one, the
-lowest-resources one and the knee at the set's own end-to-end exchange rate; fewer when the set has fewer; the
-lowest-watts member alone without a resources objective). Each member's judged board
-(<board>.<cell>.t<trial>.kicad_pcb) is exported with haslam.stage.macro.export (hot-loop copper held, soft spreading
-zone apart) to OUT_DIR/<board>/<cell>.module.json (lowest watts), <cell>.knee.module.json, <cell>.lean.module.json,
-with:
-- menu: role ("watts" | "knee" | "resources"), the member's judged watts and its resources (mm^2 of routing displaced
-  in the search's context);
+Per <board>.<cell>.pareto.json in SEARCH_DIR the cell's menu: every member of the search's own Pareto set whose
+judged board (<board>.<cell>.t<trial>.kicad_pcb) is there (--menu three: only haslam.stage.integrate.menu_members'
+lowest-watts, knee and lowest-resources members). Each is exported with haslam.stage.macro.export (hot-loop copper
+held, soft spreading zone apart) to OUT_DIR/<board>/<cell>.t<trial>.module.json (the cell's older modules there are
+removed), with:
+- menu: role ("watts" | "knee" | "resources" | None), the member's judged watts and resources (mm^2 of routing
+  displaced in the search's context), and port_class: its rect_dir/ind_dir/out_dir/cin_split/ind_flip knobs (where
+  the rectifier, the inductor and the output capacitors sit about the controller: which sides the input enters and
+  the output leaves);
+- judged (from the search's trials.jsonl): the judged terms, stage_W (the terms without the judged board's own
+  copper loss: the feed loss is an objective of the pose), limit_u per limit (CVaR20 over the corners where the
+  record has the per-corner limit_us, else its stored worst corner); integrate.variant_vector carries each as an
+  objective of its own: no member is filtered out by a limit;
+- facts: the operating facts the stage was judged with (FACTS_DIR's and the search's own), for the pipeline's judge;
 - exchange.lambda_W_per_mm2: integrate.exchange_rate on the search's own Pareto set around the lowest-watts member,
-  the same on every variant of the cell (None without a resources objective or a leaner member); the pipeline picks
-  the variant on the placed board with it (integrate.choose);
+  the same on every variant of the cell (None without a resources objective or a leaner member);
 - feeds {"REF.NUM": A}: the evaluator's DC plan of the board (haslam.physics.feeds.pad_currents: every pad's own
-  current, positive into the copper) under the search's facts (FACTS_DIR/<board>.facts.json): what the placer's
-  power-feed term (power_pull i2r) and the port prices (PST9) pull the stage toward;
+  current, positive into the copper) under the search's facts (FACTS_DIR/<board>.facts.json);
 - currents {vin, vout, gnd} (A) from the ledger at the same facts (reported; the pipeline reads feeds);
 - source.trial, objectives, values, and the trial's knobs (haslam.stage.integrate.legalize synthesizes the copper
   again from them when the stage, moved, is not legal on the placed board).
+The Pareto file holds the search's feasible members only: a member over a limit has no judged board to export.
 Modules are hardware-specific data: they stay local (never committed).
 """
 import argparse
@@ -47,6 +51,9 @@ def main(argv=None):
     ap.add_argument("out_dir")
     ap.add_argument("--facts", default=None)
     ap.add_argument("--boards", nargs="*", default=None)
+    ap.add_argument("--menu", default="all", choices=("all", "three"),
+                    help="all: every Pareto member (the menu then spans the port-direction classes the search "
+                         "found); three: the lowest-watts, knee and lowest-resources members only")
     ap.add_argument("--objectives", default=None,
                     help="comma list: the study's objective order, for Pareto files written before search.py stored it")
     a = ap.parse_args(argv)
@@ -70,13 +77,26 @@ def main(argv=None):
             rows.append(dict(board=board, cell=cell, module=None, why="no Pareto member with watts"))
             continue
         iw = objs.index("watts")
-        members = menu_members(par, objs)
-        best = members[0][1]
-        lam = exchange_rate(par, objs, best["trial"])
+        roles = {m_["trial"]: r for r, m_ in menu_members(par, objs)}
+        lam = exchange_rate(par, objs, min(par, key=lambda p_: p_["values"][iw])["trial"])
         facts = None
         if a.facts and (Path(a.facts) / f"{board}.facts.json").exists():
             facts = json.loads((Path(a.facts) / f"{board}.facts.json").read_text())
-        for role, mem in members:
+        trials = {}
+        tj = pj.parent / f"{board}.{tag}.trials.jsonl"
+        if tj.exists():
+            for line in tj.read_text().splitlines():
+                try:
+                    r_ = json.loads(line)
+                    trials[r_.get("trial")] = r_
+                except ValueError:
+                    pass
+        members = par if a.menu == "all" else [m_ for m_ in par if m_["trial"] in roles]
+        (out / board).mkdir(parents=True, exist_ok=True)
+        for old in (out / board).glob(f"{tag}*.module.json"):
+            old.unlink()                        # a rebuilt menu leaves no stale variant behind
+        for mem in members:
+            role = roles.get(mem["trial"])
             bp = pj.parent / f"{board}.{tag}.t{mem['trial']}.kicad_pcb"
             if not bp.exists():
                 rows.append(dict(board=board, cell=cell, role=role, module=None, why=f"{bp.name} missing"))
@@ -86,23 +106,49 @@ def main(argv=None):
             m = export(str(bp), st)
             m["source"].update(trial=mem["trial"], search=str(pj))
             res = mem["values"][objs.index("resources")] if "resources" in objs else None
-            m.update(objectives=objs, values=mem["values"], knobs=mem.get("knobs") or {},
-                     menu=dict(role=role, watts=mem["values"][iw], resources_mm2=res, members=len(members)),
+            kn = mem.get("knobs") or {}
+            pc = "/".join(str(kn.get(k)) for k in ("rect_dir", "ind_dir", "out_dir", "cin_split", "ind_flip") if k in kn)
+            m.update(objectives=objs, values=mem["values"], knobs=kn,
+                     menu=dict(role=role, watts=mem["values"][iw], resources_mm2=res, members=len(members),
+                               port_class=pc or None),
                      exchange=dict(lambda_W_per_mm2=lam,
                                    rule="smallest dW/dR from the lowest-watts Pareto member to one using less "
                                         "routing room"))
-            m["currents"] = currents(bp, cell, facts)
+            cur = m["currents"] = currents(bp, cell, facts)
+            tr = trials.get(mem["trial"]) or trials.get(str(mem["trial"])) or {}
+            terms = tr.get("terms") or {}
+            if terms:
+                from haslam.excite.harm import robust
+                sp_ = tr.get("split_W") or {}
+                lim, basis = dict(tr.get("limit_u") or {}), "the search's stored worst-corner u"
+                if tr.get("limit_us"):          # per-corner u of each observation: CVaR20 of the corner-wise worst
+                    for name, obs in tr["limit_us"].items():
+                        if obs and obs[0]:
+                            lim[name] = robust([max(o[c] for o in obs) for c in range(len(obs[0]))])[0]
+                    basis = "CVaR20 over the corner samples of each limit's worst observation"
+                m["judged"] = dict(
+                    cost_W=tr.get("cost_W"), terms=terms, limit_u=lim, limit_basis=basis,
+                    stage_W=sp_.get("stage_W") if sp_.get("stage_W") is not None else
+                    sum(v for k, v in terms.items() if k != "loss.copper" and v is not None),
+                    context_copper_W=terms.get("loss.copper"),
+                    basis="stage_W: the judged terms without the judged board's copper loss (the search's split_W "
+                          "where it has one)")
+            m["facts"] = dict(facts or {})      # the facts the stage was judged with: the pipeline's judge uses them
+            for k_, v_ in (d.get("facts") or {}).items():
+                if isinstance(v_, dict):
+                    m["facts"][k_] = {**(m["facts"].get(k_) or {}), **{a_: ({**((m["facts"].get(k_) or {}).get(a_) or {}), **b_}
+                                                                         if isinstance(b_, dict) else b_)
+                                                                    for a_, b_ in v_.items()}}
             try:
                 m["feeds"] = {k: round(v, 6) for k, v in pad_currents(b, facts).items()}
             except Exception as e:  # noqa: BLE001 - no DC plan: the module states no currents (reported)
                 m["feeds"], m["feeds_error"] = {}, f"{type(e).__name__}: {e}"
-            (out / board).mkdir(parents=True, exist_ok=True)
-            f = out / board / (f"{tag}.module.json" if role == "watts" else
-                               f"{tag}.{'lean' if role == 'resources' else role}.module.json")
+            f = out / board / f"{tag}.t{mem['trial']}.module.json"
             f.write_text(json.dumps(m, indent=1))
-            rows.append(dict(board=board, cell=cell, role=role, module=str(f), trial=mem["trial"],
-                             watts=mem["values"][iw], resources_mm2=res, lam=lam, feeds=len(m["feeds"]),
-                             feeds_error=m.get("feeds_error")))
+            rows.append(dict(board=board, cell=cell, role=role, module=str(f), trial=mem["trial"], port_class=pc,
+                             watts=mem["values"][iw], stage_W=(m.get("judged") or {}).get("stage_W"),
+                             limit_u=(m.get("judged") or {}).get("limit_u"), resources_mm2=res, lam=lam,
+                             feeds=len(m["feeds"]), feeds_error=m.get("feeds_error")))
     print(json.dumps(rows, indent=1))
     return 0
 

@@ -7,13 +7,12 @@ Opt-in: haslam.joint.stages calls this only when the stage_modules option names 
 Nothing here runs in the default flow.
 
 1. Placer (PST4): each cell's stage is a rigid macro of its members (haslam.stage.macro.add_module_layouts, rigid),
-   placed in its lowest-watts variant's layout. A cell may come with a menu of variants (menus: the search's
-   lowest-watts, knee and lowest-resources Pareto members). On the placed board the variant and the pose of each
-   stage are decided together (decide): judged watts + feed loss to the fixed ends of its DC path + the search's
-   exchange rate times the routing displaced there, over all variants and legal poses. Every other part is placed
-   again around the held stage, and the decision is read again on that placement (haslam.joint.stages._hold):
-   it stands when it repeats; a new choice is taken only while the total it comes to, on the placement made
-   around it, is lower. Everything after it (hold, legalize, soft copper, ports) takes the chosen variant.
+   placed in the layout of its menu's variant of least judged stage watts. On the placed board the stage's variant,
+   pose and feed copper are decided on objective vectors (front: stage watts, feed watts, each limit, copper area per
+   layer, displaced routing; only dominance prunes, only geometric legality is hard), a spread of the front is held
+   and placed around and judged by the evaluator on its own placement (shortlist, judge, haslam.joint.stages._hold),
+   and the pick on the judged front is a step of its own (pick: reference point; knee and neighbours reported).
+   Everything after it (legalize, soft copper, feed pours, ports) takes the picked candidate.
 2. Hold: after placement the module's hot-loop copper (zones and vias, not the soft spreading zone) is written at the
    placed anchor's pose (haslam.module.apply): parts snapped to the module's poses and locked, vias locked, zones named
    haslam-pst:<cell>:<role>, which the bridge treats as hard obstacles for other nets and pins of their own
@@ -87,15 +86,32 @@ def watts_of(module):
     return float(vals[objs.index("watts")]) if "watts" in objs and len(vals) > objs.index("watts") else None
 
 
+def variant_vector(module):
+    """The pose-independent objectives a variant carries, each in its own unit (no sum, no gate):
+    {"W.stage": its judged stage terms (the cell's loss.loop, loop_ac, copper_ac, swnode and its parts' temperature
+    loss; without the copper loss of the board it was judged on: the feeds are an objective of the pose),
+    "u.<name>": each limit's u as the search stored it (the worst corner; 1 is the bound, and a value over 1 is
+    a value, not a verdict)}. A module without the judged split: its "watts" objective as W.stage. (Names as haslam.stage.front.vector's.)"""
+    j = module.get("judged") or {}
+    stage = j.get("stage_W")
+    if stage is None:
+        stage = watts_of(module) or 0.0
+    out = {"W.stage": float(stage)}
+    for k, u in sorted((j.get("limit_u") or {}).items()):
+        if u is not None:
+            out[f"u.{k}"] = float(u)
+    return out
+
+
 def menus(modules):
     """{cell: [(path, module)]}: the variants of each cell (several modules naming one cell: the menu
-    tools/research/power/m3_modules.py exports from the search's Pareto set), lowest judged watts first (modules
-    without a judged cost last, in file order)."""
+    tools/research/power/m3_modules.py exports from the search's Pareto set), lowest judged stage watts first (the
+    layout the placer's macro takes; modules without a judged cost last, in file order)."""
     out = {}
     for f, m in modules:
         out.setdefault(cell_of(m), []).append((f, m))
     for vs in out.values():
-        vs.sort(key=lambda fm: (watts_of(fm[1]) is None, watts_of(fm[1]) or 0.0))
+        vs.sort(key=lambda fm: (watts_of(fm[1]) is None and not fm[1].get("judged"), variant_vector(fm[1])["W.stage"]))
     return out
 
 
@@ -235,7 +251,7 @@ def board_inside(board):
     return unary_union(board.outline).buffer(-edge)
 
 
-FIT_STEP_MM = 0.5     # pose search resolution of decide (a compute bound, not a physics number)
+FIT_STEP_MM = 0.5     # pose search resolution of front (a compute bound, not a physics number)
 
 
 def _held_geometry(board, plan_, parts_only=False):
@@ -309,7 +325,7 @@ class StagePose:
     room(pose): mm^2 of the other nets' routing the stage displaces there (haslam.stage.resources' measure on the
     board as it stands: held copper, vias and pads grown by their clearance against the RUDY demand)."""
 
-    def __init__(self, board, module, immovable=(), feeds=None, exclude=(), blocked=None):
+    def __init__(self, board, module, immovable=(), feeds=None, exclude=(), blocked=None, mirror=False):
         import numpy as np
         from shapely import affinity
         from shapely.geometry import Point, Polygon
@@ -337,6 +353,11 @@ class StagePose:
         m0 = self.mat(*self.placed)
         A = np.array([[m0[0], m0[1], m0[4]], [m0[2], m0[3], m0[5]], [0, 0, 1.0]])
         Ai = np.linalg.inv(A)
+        if mirror:
+            # measurement only (m3_effects.py): the stage mirrored in its anchor's frame, as a flip to the other side
+            # would lay it out seen from above; sides and layers are left as they are, so this is the feed and room
+            # a flip could reach, not its legality on the other side. The hold cannot write a flipped stage.
+            Ai = np.array([[-1.0, 0, 0], [0, 1.0, 0], [0, 0, 1.0]]) @ Ai
         inv = [Ai[0, 0], Ai[0, 1], Ai[1, 0], Ai[1, 1], Ai[0, 2], Ai[1, 2]]
         loc = lambda g: affinity.affine_transform(g, inv)
         uni = lambda gs: unary_union([g for g in gs if g is not None and not g.is_empty])
@@ -416,6 +437,9 @@ class StagePose:
         self._blocked = prep(blocked) if blocked is not None and not blocked.is_empty else None
         self.edge = unary_union(board.outline) if board.outline else None
         self.demand = Demand(board, exclude=nets, members=held)
+        from haslam.stage.copper import net_clearance
+        self._clr = {n: net_clearance(board, n) for n in terms}
+        self.layer = max(zones, key=lambda l: sum(g.area for g in zones[l])) if zones else cu[0]
         self.anchors = {n: v for n, v in feed_anchors(board, feeds, held, self.immovable).items() if n in self.terms}
 
     def mat(self, x, y, r):
@@ -463,72 +487,179 @@ class StagePose:
         stuck = _locked_conflict(self.board, p, self.immovable)
         return why + ([f"on a part placement will not move ({', '.join(stuck)})"] if stuck else [])
 
-    def feed(self, pose):
+    def feed_edges(self, pose):
+        """[(a, b, length mm, |I| A, class width mm, clearance mm)]: the edges of each power net's tree between the
+        stage's terminals at `pose` and the fixed ends of its DC path, each with the current through it."""
         from haslam.physics import feeds as FE
-        if not self.anchors:
-            return 0.0
         M = self.mat(*pose)
-        w = 0.0
+        out = []
         for net, (pts, amps, wc) in self.anchors.items():
             ts = self.terms[net]
-            w += FE.tree_loss([(M[0] * x + M[1] * y + M[4], M[2] * x + M[3] * y + M[5]) for x, y, _a in ts] + pts,
-                              [t[2] for t in ts] + amps, wc)
-        return w
+            P = [(M[0] * x + M[1] * y + M[4], M[2] * x + M[3] * y + M[5]) for x, y, _a in ts] + pts
+            for i, j, L, amp in FE.tree_edges(P, [t[2] for t in ts] + amps):
+                if L > 0 and amp and not (i < len(ts) and j < len(ts)):
+                    out.append((P[i], P[j], L, amp, wc, self._clr[net]))
+        return out
 
-    def room(self, pose):
+    def feed(self, pose, mode="track"):
+        """W: the I^2 R of the feed edges at the width of the feed mode (feed_width)."""
+        from haslam.physics import feeds as FE
+        return sum(amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * feed_width(mode, amp, L, wc)) * L
+                   for _a, _b, L, amp, wc, _c in self.feed_edges(pose))
+
+    def feed_area(self, pose, mode="track"):
+        """mm^2 of feed copper (strip width x length) in the feed mode."""
+        return sum(feed_width(mode, amp, L, wc) * L for _a, _b, L, amp, wc, _c in self.feed_edges(pose))
+
+    def room(self, pose, mode=None):
+        """mm^2 of the other nets' routing displaced by the stage at `pose`, and with `mode` by its feed strips
+        (each grown by its clearance, on the stage's layer)."""
+        from shapely.geometry import LineString
         mm2 = 0.0
         for g in self.taken.values():
             t = self.at(pose, g)
             mm2 += self.demand.displaced(t.intersection(self.edge) if self.edge is not None else t)
+        if mode is not None:
+            for a_, b_, L, amp, wc, clr in self.feed_edges(pose):
+                t = LineString([a_, b_]).buffer(feed_width(mode, amp, L, wc) / 2 + clr, cap_style=2)
+                mm2 += self.demand.displaced(t.intersection(self.edge) if self.edge is not None else t)
         return mm2
+
+    def window(self, pose, margin):
+        """(x0, y0, x1, y1): the stage at `pose` and the fixed ends of its feeds, grown by `margin` mm."""
+        x0, y0, x1, y1 = self.footprint(pose).bounds
+        for pts, _a, _w in self.anchors.values():
+            for x, y in pts:
+                x0, y0, x1, y1 = min(x0, x), min(y0, y), max(x1, x), max(y1, y)
+        return (x0 - margin, y0 - margin, x1 + margin, y1 + margin)
+
+    def area(self):
+        """{layer: mm^2} the stage's copper takes with its clearance (the same at every pose)."""
+        return {l: float(g.area) for l, g in self.taken.items()}
 
     def footprint(self, pose):
         return self.at(pose, self.body)
 
-    def poses(self):
+    def poses(self, rotations=True, positions=True):
         """Every pose of the search grid (FIT_STEP_MM from the placed pose over the board, four quarter turns: a
-        compute bound) as (x, y, rot, moved mm)."""
+        compute bound) as (x, y, rot, moved mm). rotations / positions False: only the placed rotation / position
+        (to measure what each freedom is worth); rotations a list: only those quarter turns from the placed one."""
         x0, y0, x1, y1 = (self.inside or self.at(self.placed, self.body)).bounds
         ax, ay, ar = self.placed
         i0, i1 = math.ceil((x0 - ax) / FIT_STEP_MM), math.floor((x1 - ax) / FIT_STEP_MM)
         j0, j1 = math.ceil((y0 - ay) / FIT_STEP_MM), math.floor((y1 - ay) / FIT_STEP_MM)
-        for dr in (0.0, 90.0, 180.0, 270.0):
+        if not positions:
+            i0 = i1 = j0 = j1 = 0
+        turns = (0.0, 90.0, 180.0, 270.0) if rotations is True else (0.0,) if not rotations else tuple(rotations)
+        for dr in turns:
             for i in range(i0, i1 + 1):
                 for j in range(j0, j1 + 1):
                     yield (ax + i * FIT_STEP_MM, ay + j * FIT_STEP_MM, (ar + dr) % 360.0,
                            math.hypot(i, j) * FIT_STEP_MM + (0.0 if dr == 0.0 else 1e-6))
 
 
-def decide(board, menu, immovable=(), feeds=None, banned=None, exclude=(), log=print):
-    """The variant and the pose of each cell's stage on this board: ([(path, module, (x, y, rot))], report).
+FEED_MODES = ("track", "need", "full")
 
-    One sum in watts over variants v and poses p together:
 
-        total(v, p) = W_v + feed(v, p) + lambda x room(v, p)
+def feed_width(mode, amp, length, w_class, pads=0.0):
+    """Width (mm) of a feed edge carrying `amp` over `length` mm in a feed mode: "track": the net class's track (what
+    the router lays); "need": the width the edge's current needs (haslam.physics.feeds.edge_width: IPC-2221 at the
+    evaluator's track heating limit, never below the class width); "full": the edge's own length plus its end pads'
+    span `pads`, beyond which a wider strip no longer lowers R (the current does not spread further)."""
+    from haslam.physics import feeds as FE
+    if mode == "track":
+        return w_class
+    need = FE.edge_width(amp, w_class)
+    return need if mode == "need" else max(need, length + pads)
 
-    W_v: the variant's judged stage cost. feed: the I^2 R between the stage's terminals at p and the fixed ends of
-    its DC path, every part at its own current (StagePose.feed). room: the routing the stage displaces at p, priced
-    at the stage search's own exchange rate lambda between watts and routing room (exchange_rate; the placer has no
-    term in watts to price room with: its congestion term is RUDY overflow against a weight). Every other part is
-    placed again around a held stage, so the stage is free to take any legal pose (StagePose.legal: the outline,
-    the parts placement will not move, fixed copper).
 
-    Search: all poses of the grid in order of W_v + feed, a lower bound of the total (room >= 0); a pose is
-    examined (legal? room?) only while its bound is below the best total found, so poses whose feed loss alone
-    exceeds the best total are never examined: the bound, not a radius, ends the search. Equal bounds: the pose
-    nearest the placed one first (without currents and without a rate the stage stays where it was placed if that
-    is legal). banned: {cell: names of variants not to take}. exclude: uuids of locked vias that are a held
-    stage's own (a board the stage is already held on). Cells are decided in the menu's order; a later cell's
-    stage keeps off the earlier ones'."""
-    from shapely.ops import unary_union
-    chosen, rep, blocked = [], [], None
+def non_dominated(cands, resolution=None):
+    """The candidates no other dominates on their objective vectors (c["obj"]; haslam.stage.front.archive: only
+    dominance prunes; resolution: {objective: the judge's spread on it}, a difference within it is none)."""
+    from haslam.stage import front as F
+    pts = [c["obj"] for c in cands]
+    return [cands[i] for i in F.archive(pts, resolution)]
+
+
+def _unit(cands):
+    """(live objectives, each candidate's objectives in the set's own ideal-to-nadir units)."""
+    from haslam.stage import front as F
+    pts = [c["obj"] for c in cands]
+    keys = F.keys_of(pts)
+    ideal, nadir = F.scales(pts, keys)
+    axes = [k for k in keys if nadir[k] > ideal[k]]
+    return axes, [[(F._v(p, k) - ideal[k]) / (nadir[k] - ideal[k]) for k in axes] for p in pts]
+
+
+def pose_front(sp, modes=("track",)):
+    """The legal poses of a StagePose no other of its poses beats on the pose's own objectives (feed loss and
+    displaced routing), per feed mode: [dict(pose, moved_mm, feed_mode, feed_W, room_mm2, feed_area_mm2)].
+    Poses are walked in order of feed loss; a pose is kept when it displaces less routing than every pose with less
+    feed loss before it, and the walk ends once a kept pose displaces nothing (no later pose can beat it on either).
+    Only the poses kept are checked by conflicts() (StagePose.exact)."""
+    out = []
+    for mode in modes:
+        best = math.inf
+        for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
+            if best <= 0.0:
+                break
+            if not sp.legal(pose):
+                continue
+            room = sp.room(pose, mode)
+            if room < best and not sp.exact(pose):
+                best = room
+                out.append(dict(pose=pose, moved_mm=moved, feed_mode=mode, feed_W=feed, room_mm2=room,
+                                feed_area_mm2=sp.feed_area(pose, mode)))
+    return out
+
+
+def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=FEED_MODES, resolution=None,
+          blocked=None, log=print):
+    """The front of (variant, pose, feed copper) of each cell's stage on this board: {cell: dict(front, considered,
+    variants)}.
+
+    What is still open when a stage is held, and what is known then (used / not, and why):
+
+    | freedom | used | how, or why not |
+    |---|---|---|
+    | variant (shape, copper, vias, spreading copper) | yes | every module of the cell's menu |
+    | port-direction class of the variant (where input enters, output leaves) | yes | the menu spans the classes the search's Pareto set holds (menu.port_class) |
+    | position | yes | every grid pose (FIT_STEP_MM, a compute bound) the outline, fixed copper and immovable parts allow |
+    | rotation | yes | four quarter turns |
+    | board side (flip) | no | the placer keeps every part on its input side and the hold refuses a slot on the other side; two-sided assembly is the board's decision, not the stage's. StagePose(mirror=True) measures what it would reach (m3_effects.py) |
+    | feed copper (width; pour or track) | yes | three modes per pose: the router's track, the width the current needs, the full strip (feed_width); realised by feed_copper |
+    | feed copper layer | no | the stage's layer only; a second layer needs vias priced in the same account |
+    | where the other movable parts go | yes | they are placed again around the held stage with the feed term (power_pull); a movable load or series part is no fixed end (feed_anchors) |
+    | FB tap and sense side | no | the search fixes them in the variant; no pose-level model |
+    | several stages together | part | cells in turn, a later stage off the earlier ones' footprints; a shared net's current is in both feeds, but the two poses are not decided jointly |
+
+    | information | used | how, or why not |
+    |---|---|---|
+    | per-pad load currents, source | yes | feeds: the evaluator's DC plan under the judged loads (feed_currents) |
+    | the variant's judged terms (stage watts, each limit's u) | yes | variant_vector, each limit its own objective |
+    | copper area per layer | yes | area.<layer>: stage copper with clearance, plus the feed strip |
+    | routing demand of the placement | yes | displaced (haslam.stage.resources.Demand); read again on the placement made around each judged candidate |
+    | immovable parts, outline, fixed copper | yes | StagePose.legal: the only hard filter |
+    | planes under the pose, victims, cables, heat neighbours | by the judge only | no fast model here agrees with the evaluator by construction; the shortlist is judged on the placed board (judge) |
+    | corners of the uncertain facts | by the judge only | the judged limits are distributions over the corners (typ, CVaR20, worst, share over 1); the menu's limits are the search's worst-corner numbers |
+
+    Objectives of a candidate, each in its own unit and lower is better (names as haslam.stage.front.vector's):
+    W.stage; W.feed (I^2 R between the stage's terminals at the pose and the fixed ends of its DC path, in the feed
+    mode); u.<limit>; area.<layer> (mm^2); displaced (mm^2 of the other nets' routing displaced by the stage and its
+    feed strips). Nothing is summed and no limit is
+    a gate: only dominance prunes (non_dominated; `resolution`: the judge's spread per objective), first among a
+    variant's poses on the pose's own objectives (pose_front), then among all candidates on all. Geometric legality
+    is the only hard filter. banned: {cell: variants not to take}; exclude: a held stage's own locked vias;
+    blocked: a geometry the stage keeps off (stages already posed)."""
+    out = {}
     for cell, vs in menu.items():
-        lam = next((x for x in ((m.get("exchange") or {}).get("lambda_W_per_mm2") for _f, m in vs) if x), None)
-        rows, best = [], None
-        for k, (f, m) in enumerate(vs):
+        cands, vrows = [], []
+        for f, m in vs:
             name = Path(f).name
-            row = dict(module=name, role=(m.get("menu") or {}).get("role"), watts=watts_of(m), fits=False)
-            rows.append(row)
+            vv = variant_vector(m)
+            row = dict(module=name, role=(m.get("menu") or {}).get("role"),
+                       port_class=(m.get("menu") or {}).get("port_class"), obj=vv, poses=0)
+            vrows.append(row)
             if name in ((banned or {}).get(cell) or ()):
                 row["why"] = "not held in an earlier try"
                 continue
@@ -536,59 +667,174 @@ def decide(board, menu, immovable=(), feeds=None, banned=None, exclude=(), log=p
             if sp.why:
                 row["why"] = sp.why
                 continue
-            w0 = row["watts"] or 0.0
-            vbest, seen, n_legal = None, 0, 0
-            for lb, moved, pose in sorted((w0 + sp.feed(q[:3]), q[3], q[:3]) for q in sp.poses()):
-                if vbest is not None and lb >= vbest[0]:
-                    break
-                seen += 1
-                if not sp.legal(pose):
-                    continue
-                n_legal += 1
-                room = sp.room(pose) if lam else 0.0
-                tot = lb + (lam or 0.0) * room
-                if (vbest is None or tot < vbest[0]) and not sp.exact(pose):
-                    vbest = (tot, pose, lb - w0, room, moved)
-            row.update(poses_examined=seen, poses_legal=n_legal)
-            # the stage where it stands (on a board it is held on: what the choice it was made by has come to)
-            if sp.legal(sp.placed) and not sp.exact(sp.placed):
-                r0 = sp.room(sp.placed) if lam else 0.0
-                row["as_placed"] = dict(total_W=w0 + sp.feed(sp.placed) + (lam or 0.0) * r0, feed_W=sp.feed(sp.placed),
-                                        room_mm2=round(r0, 4))
-            if vbest is None:
+            area = sp.area()
+            pf = pose_front(sp, modes if sp.anchors else ("track",))
+            row["poses"] = len(pf)
+            if not pf:
                 row["why"] = "no legal pose on this board (outline, parts placement will not move, fixed copper)"
                 continue
-            tot, pose, feed, room, moved = vbest
-            row.update(fits=True, pose=[round(pose[0], 4), round(pose[1], 4), pose[2]], moved_mm=round(moved, 2),
-                       feed_W=feed, room_mm2=round(room, 4), total_W=tot,
-                       anchors={n: len(v[0]) for n, v in sp.anchors.items()})
-            if best is None or tot < best[0]:
-                best = (tot, k, pose, sp)
-        if best is None:
-            rep.append(dict(cell=cell, chosen=None, why="no variant has a legal pose on this board",
-                            lambda_W_per_mm2=lam, variants=rows))
-            log(f"stage {cell}: no variant has a legal pose on this board")
+            if sp.legal(sp.placed) and not sp.exact(sp.placed):
+                row["as_placed"] = dict(feed_W=sp.feed(sp.placed, "track"), room_mm2=round(sp.room(sp.placed, "track"), 4))
+            for q in pf:
+                obj = dict(vv, **{"W.feed": q["feed_W"], "displaced": q["room_mm2"]})
+                for l, a_ in area.items():
+                    obj[f"area.{l}"] = a_ + (q["feed_area_mm2"] if l == sp.layer else 0.0)
+                cands.append(dict(cell=cell, module=name, path=str(f), port_class=row["port_class"],
+                                  pose=[round(q["pose"][0], 4), round(q["pose"][1], 4), q["pose"][2]],
+                                  moved_mm=round(q["moved_mm"], 2), feed_mode=q["feed_mode"], obj=obj, _sp=sp, _m=m))
+        fr = non_dominated(cands, resolution)
+        out[cell] = dict(front=fr, considered=len(cands), variants=vrows)
+        log(f"stage {cell}: {len(fr)} non-dominated of {len(cands)} (variant, pose, feed) candidates from "
+            f"{sum(1 for r in vrows if r['poses'])} of {len(vrows)} variants")
+    return out
+
+
+def shortlist(fr, k):
+    """k distinct candidates spread along a front (not clustered at one end): the best on each objective first (in
+    the order of the objectives' spread over the front), then, until k, the candidate furthest from those taken, in
+    the front's own ideal-to-nadir units. k <= 0 or >= len: all."""
+    if k <= 0 or len(fr) <= k:
+        return list(fr)
+    axes, U = _unit(fr)
+    if not axes:
+        return fr[:k]
+    take = []
+    for a_ in range(len(axes)):
+        i = min(range(len(fr)), key=lambda q: (U[q][a_], sum(U[q])))
+        if i not in take:
+            take.append(i)
+        if len(take) >= k:
+            break
+    while len(take) < k:
+        i = max((q for q in range(len(fr)) if q not in take),
+                key=lambda q: min(math.dist(U[q], U[t]) for t in take))
+        take.append(i)
+    return [fr[i] for i in take]
+
+
+def pick(fr, aspirations=None):
+    """The choice on a front, as a step of its own: (index, report). haslam.stage.front.pick, the reference-point
+    choice (achievement scalarizing function, augmented Chebyshev): each objective's distance past its aspiration
+    in units of the front's own ideal-to-nadir range, the largest decides. Aspirations: a limit at its bound (u = 1:
+    the rating or stated requirement the evaluator holds it to) where the front's best does not already meet it,
+    else the front's ideal for it; every loss, area and room at the front's ideal; `aspirations` ({objective: value},
+    from the intent) replace these. No weights: scales from the front, aspirations from the facts.
+    Reported beside it: the knee, per objective the pick's next-better neighbour with what every other objective
+    pays (the marginal trades), and each limit over its bound."""
+    from haslam.stage import front as F
+    if not fr:
+        return None, dict(why="empty front")
+    pts = [c["obj"] for c in fr]
+    keys = F.keys_of(pts)
+    ideal, _nadir = F.scales(pts, keys)
+    asp = {k: 1.0 for k in keys if k.startswith("u.")}
+    asp.update(aspirations or {})
+    i, det = F.pick(pts, asp, keys)
+    kn = F.knee(pts, keys)
+    rep = dict(rule="reference point (augmented Chebyshev); scales: the front's ideal-to-nadir range per objective; "
+                    "aspirations: limits at their bound, everything else at the front's ideal",
+               **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, keys),
+               over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
+    return i, rep
+
+
+def public(c):
+    """A candidate without its working objects, for the report."""
+    return {k: v for k, v in c.items() if not k.startswith("_")}
+
+
+def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambda *a: None):
+    """The real evaluator's objectives of one cell on a board, in a window: dict(obj, limits, state, notes, s,
+    peak_rss_gb).
+
+    haslam.excite.evaluate with `window` (x0, y0, x1, y1: the stage and its feed nets' ends; None: the board) and the
+    cell as the only aggressor solved (sources=): its hot loop, switch node and couplings on the copper as it stands
+    there, read by haslam.stage.terms.full_view. Not a whole-board evaluation: no DC and no heat band (on a board
+    not routed yet the DC band has no copper to solve anyway), so the feed loss and the junction temperature are
+    not judged here and stay as composed. obj: W.stage (the cell's cost terms at the typical point, plus
+    part_temp_W, the variant's own parts' temperature loss as the search judged it, when given), u.<name> (per
+    limit the CVaR20 over the corner samples of the worst of its observations: each term with its own corners).
+    limits: per limit dict(typ, cvar20, worst, over: the share of corners above the bound, value: the typical
+    physical value, n). s, peak_rss_gb: the call's time and the process's peak resident memory after it."""
+    import resource
+    import time
+    from haslam.excite.evaluate import evaluate
+    from haslam.stage import terms as T
+    t0 = time.time()
+    kw = {}
+    if facts:
+        kw["intent"] = facts
+    if window is not None:
+        kw["window"] = tuple(window)
+    ev = evaluate(str(board_path), drc=False, log=log, sources=[f"cell:{cell}"], **kw)
+    v = T.full_view(ev, cell)
+    raw = {}
+    for o in ev.get("observations") or []:
+        raw.setdefault((o.get("id"), (o.get("label") or "")[:90]), o)
+    obj = {}
+    if (v.get("cell_row") or {}).get("state") in (None, "ok"):
+        st = [n["typ"] for k, ts in v["cost_terms"].items() if k != "loss.part_temp" for n in ts]
+        if st and all(x is not None for x in st):
+            obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
+    ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
+    limits = {}
+    for name, ns in v["limits"].items():
+        if name == "temp.junction":
             continue
-        tot, k, pose, sp = best
-        fp_ = sp.footprint(pose)
-        blocked = fp_ if blocked is None else unary_union([blocked, fp_])
-        chosen.append((vs[k][0], vs[k][1], pose))
-        rep.append(dict(cell=cell, chosen=rows[k]["module"], role=rows[k]["role"], pose=rows[k]["pose"],
-                        total_W=tot, lambda_W_per_mm2=lam, variants=rows,
-                        why="least judged watts + feed loss to the fixed ends of its DC path"
-                            + (f" + {lam:.3g} W/mm^2 x displaced routing" if lam else "")
-                            + " over variants and legal poses"))
-        log(f"stage {cell}: {rows[k]['module']} at ({pose[0]:.1f}, {pose[1]:.1f}, {pose[2]:g}): "
-            f"{1e3 * tot:.3g} mW = {1e3 * (rows[k]['watts'] or 0):.3g} stage + {1e3 * rows[k]['feed_W']:.3g} feed + "
-            f"{1e3 * (lam or 0) * rows[k]['room_mm2']:.3g} room")
-    return chosen, rep
+        best = None
+        for n in ns:
+            o = raw.get((ids.get(name, name), n["label"]))
+            us = sorted(u for u in ((o or {}).get("u") or [n["u_typ"], n["u_worst"]]) if u is not None)
+            if not us:
+                continue
+            k = max(1, math.ceil(0.2 * len(us)))
+            row = dict(typ=n["u_typ"], cvar20=sum(us[-k:]) / k, worst=us[-1], over=sum(1 for u in us if u > 1.0) / len(us),
+                       value=n["typ"], label=n["label"])
+            if best is None or row["cvar20"] > best["cvar20"]:
+                best = row
+        if best is not None:
+            limits[name] = dict(best, n=len(ns))
+            obj[f"u.{name}"] = best["cvar20"]
+    return dict(obj=obj, limits=limits, state=(v.get("cell_row") or {}).get("state"),
+                notes=(ev.get("notes") or [])[:8], s=round(time.time() - t0, 1),
+                peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
+
+
+def agreement(pairs):
+    """Per objective, how the composed values of the judged candidates rank against the judged ones:
+    {axis: dict(n, spearman, composed range, judged range)} over `pairs` [(composed obj, judged obj)]."""
+    out = {}
+    axes = sorted({k for c, j in pairs for k in c if k in j})
+    for k in axes:
+        xs = [(c[k], j[k]) for c, j in pairs if k in c and k in j]
+        if len(xs) < 2:
+            continue
+        def ranks(v):
+            o = sorted(range(len(v)), key=lambda i: v[i])
+            r = [0.0] * len(v)
+            i = 0
+            while i < len(o):
+                e = i
+                while e + 1 < len(o) and v[o[e + 1]] == v[o[i]]:
+                    e += 1
+                for q in range(i, e + 1):
+                    r[o[q]] = (i + e) / 2.0
+                i = e + 1
+            return r
+        ra, rb = ranks([x[0] for x in xs]), ranks([x[1] for x in xs])
+        ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+        da, db = sum((x - ma) ** 2 for x in ra), sum((x - mb) ** 2 for x in rb)
+        rho = None if da <= 0 or db <= 0 else sum((x - ma) * (y - mb) for x, y in zip(ra, rb)) / math.sqrt(da * db)
+        out[k] = dict(n=len(xs), spearman=rho, composed=[min(x[0] for x in xs), max(x[0] for x in xs)],
+                      judged=[min(x[1] for x in xs), max(x[1] for x in xs)])
+    return out
 
 
 def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=None):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
     around it (haslam.joint.stages: the held parts are locked and the module's keep-outs keep footprints off its
-    copper). poses: {cell: (x, y, rot)} of the anchors (decide's; default where they stand). immovable: uuids
+    copper). poses: {cell: (x, y, rot)} of the anchors (the pick's; default where they stand). immovable: uuids
     of the parts placement will not move (the placer's pinned and anchored parts, beside the locked ones): a stage
     on one of them is not held. Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped: [{cell,
     why}]}."""
@@ -882,85 +1128,60 @@ def add_soft(src, dst, modules, cells=None, extra=()):
     return len(zones)
 
 
-def feed_copper(board, modules, cells, feeds):
-    """Soft feed pours for the held stages' power nets, and their prices for the grid router: (zones, items, report).
+def feed_copper(board, modules, cells, feeds, modes=None):
+    """Soft feed pours for the held stages' power nets: (zones, report).
 
     The high-current feeds between a held stage and the source and loads carry most of a converter board's layout
     loss when the router lays them at the net class's width (smoke: 3 A through 65 mm of 0.2 mm track). Per held
-    cell and power net of its DC path (ground left out: it has its pour), along every edge of the tree between the
-    stage's terminals and the net's other current-carrying parts where they now stand (haslam.physics.feeds
-    tree_edges: the edge's own current I), a pour of the net on the stage's layer, of the width at which one more
-    mm of copper saves as much I^2 R as the routing it displaces is worth at the stage search's exchange rate
-    lambda:
-
-        d/dw [ I^2 rho L / (t w) + lambda D (w + 2 c) L ] = 0   ->   w* = I sqrt(rho / (t lambda D))
-
-    D: the other nets' routing demand along the edge (haslam.stage.resources.Demand, mm^2 of routing per mm^2 of
-    board and layer), c: the net's clearance. Not below the width the edge's current needs (feeds.edge_width: the
-    class width, IPC-2221 at the evaluator's heating limit), not above the edge's length plus its end pads' span
-    (a strip wider than it is long no longer lowers R: the current does not spread further). Without a rate, or
-    where nothing else wants the room (D = 0), that upper width.
+    cell whose chosen feed mode (modes {cell: "need" | "full"}; "track": none) asks for copper, and per power net of
+    its DC path (ground left out: it has its pour): along every edge of the tree between the stage's terminals and
+    the net's other current-carrying parts where they now stand (haslam.physics.feeds.tree_edges: the edge's own
+    current), a pour of the net on the stage's layer of the mode's width (feed_width). The width is not set by a
+    rule here: the feed mode is one of the candidate's freedoms, with its loss, its copper area and the routing it
+    displaces as objectives (front), and the pick on the front chose it.
 
     The pours are soft, as the stage's heat-spreading copper: written after routing as the board's lowest-priority
-    zones (add_soft extra=), they yield to every part and every other net's copper; the grid router pays
-    I^2 rho / (t w^2) per mm^2 of them it cuts (what narrowing the strip there costs), at lambda (the items, for
-    critical_grid.stage_soft_cost). The router's own track of the net stays: the pour is in parallel with it."""
-    import numpy as np
+    zones (add_soft extra=), they yield to every part and every other net's copper. The router's own track of the
+    net stays: the pour is in parallel with it."""
     from shapely.geometry import LineString
+    from shapely.ops import unary_union
     from haslam.circuit.names import GND_RE
     from haslam.physics import feeds as FE
-    from haslam.stage.copper import STAGE_ZONE_MIN_THICKNESS, _track_spec, net_clearance, stage_info, zone_rings
-    from haslam.stage.resources import Demand
-    zones, items, rep = [], [], []
+    from haslam.stage.copper import STAGE_ZONE_MIN_THICKNESS, _track_spec, stage_info, zone_rings
+    zones, rep = [], []
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
-    from shapely.ops import unary_union
     inside = unary_union(board.outline).buffer(-edge) if board.outline else None
     allp = FE.by_net(board, feeds or {})
     for _f, m in modules:
         cell = cell_of(m)
-        st = _cell_struct(board, cell) if cell in cells else None
+        mode = (modes or {}).get(cell, "track")
+        st = _cell_struct(board, cell) if cell in cells and mode != "track" else None
         if st is None:
             continue
         info = stage_info(board, st)
         mem = {fp.ref for fp in info["fps"]}
-        lam = (m.get("exchange") or {}).get("lambda_W_per_mm2")
         for net, ds in sorted(allp.items()):
             if GND_RE.search(net.split("/")[-1] or net) or len(ds) < 2:
                 continue
             if not any(d[0] in mem for d in ds) or all(d[0] in mem for d in ds):
                 continue                        # not a net between this stage and the board
-            wc, clr = _track_spec(board, net)[0], net_clearance(board, net)
-            dem = Demand(board, exclude={net})
+            wc = _track_spec(board, net)[0]
             for i, j, L, amp in FE.tree_edges([(d[2], d[3]) for d in ds], [d[4] for d in ds]):
                 if ds[i][0] in mem and ds[j][0] in mem or L <= 0 or not amp:
                     continue                    # inside the stage: its own copper
-                line = LineString([ds[i][2:4], ds[j][2:4]])
-                w_need = FE.edge_width(amp, wc)
-                w_top = L + ds[i][5] + ds[j][5]
-                thin = line.buffer(max(wc, 1e-3) / 2 + clr)
-                D = dem.displaced(thin) / thin.area if thin.area > 0 else 0.0
-                w_star = amp * math.sqrt(FE.RHO_OHM_MM / (FE.CU_T_MM * lam * D)) if lam and D > 0 else math.inf
-                w = max(w_need, min(w_star, w_top))
-                g = line.buffer(w / 2, cap_style=2)
+                w = feed_width(mode, amp, L, wc, ds[i][5] + ds[j][5])
+                g = LineString([ds[i][2:4], ds[j][2:4]]).buffer(w / 2, cap_style=2)
                 if inside is not None:
                     g = g.intersection(inside)
                 name = f"haslam-pst:{cell}:feed:{ds[i][0]}-{ds[j][0]}{SOFT_SUFFIX}"
                 for poly in getattr(g, "geoms", [g]):
                     if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
                         zones.append((net, info["layer"], zone_rings(poly), name, 0, STAGE_ZONE_MIN_THICKNESS))
-                        if lam:
-                            x0, y0, x1, y1 = poly.bounds
-                            items.append(dict(layer=info["layer"], net=net, pitch=max(x1 - x0, y1 - y0) + 1.0,
-                                              raster=np.full((1, 1), amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * w * w)),
-                                              x0=x0 - 0.5, y0=y0 - 0.5, mask=poly, clearance=clr,
-                                              lambda_W_per_mm2=float(lam), cell=cell))
-                rep.append(dict(cell=cell, net=net, edge=[ds[i][0], ds[j][0]], I_A=round(amp, 4), length_mm=round(L, 2),
-                                width_mm=round(w, 3), w_need_mm=round(w_need, 3),
-                                w_trade_mm=None if math.isinf(w_star) else round(w_star, 3), w_top_mm=round(w_top, 3),
-                                demand=round(D, 4),
-                                W_class=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * wc) * L,
+                rep.append(dict(cell=cell, net=net, edge=[ds[i][0], ds[j][0]], mode=mode, I_A=round(amp, 4),
+                                length_mm=round(L, 2), width_mm=round(w, 3),
+                                W_track=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * wc) * L,
                                 W_pour=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * w) * L))
-    return zones, items, rep
+    return zones, rep
 
 
 def exchange_rate(pareto, objectives, chosen):

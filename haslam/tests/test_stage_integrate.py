@@ -235,27 +235,64 @@ def _variant(role, watts, half, search_mm2):
                 exchange=dict(lambda_W_per_mm2=0.002))        # (0.022 - 0.020) / (2.0 - 1.0) of the two below
 
 
-def test_a_crowded_placement_picks_the_leaner_variant_an_empty_one_the_lowest_watts():
+def _front(board, menu, **kw):
+    return SI.front(board, menu, log=lambda m: None, **kw)["cell:buck:U1"]
+
+
+def test_a_crowded_placement_keeps_the_leaner_variant_on_the_front_an_empty_one_drops_it():
+    """Objectives stay apart: where nothing else wants the room, the leaner variant (more watts, less copper area) is
+    not better on displaced routing; where the board is crowded everywhere, it displaces less, and no price is set
+    between the two: both stay on the front for the pick."""
     menu = {"cell:buck:U1": [("a.module.json", _variant("watts", 0.020, 5.0, 2.0)),
                              ("a.lean.module.json", _variant("resources", 0.022, 2.0, 1.0))]}
-    say = lambda m: None
-    chosen, rep = SI.decide(_variant_board(False), menu, log=say)
-    assert chosen[0][0] == "a.module.json" and chosen[0][2] == (18.0, 12.0, 0.0)      # nothing to gain: it stays
-    assert [v["room_mm2"] for v in rep[0]["variants"]] == [0.0, 0.0]
-    chosen, rep = SI.decide(_variant_board(True), menu, log=say)
-    big, lean = rep[0]["variants"]
-    assert big["as_placed"]["room_mm2"] - lean["as_placed"]["room_mm2"] > 1.0      # more than the search's own 1 mm^2
-    assert chosen[0][0] == "a.lean.module.json" and lean["total_W"] < big["total_W"]
-    assert lean["total_W"] <= lean["as_placed"]["total_W"]           # variant and pose are one decision
-    # no exchange rate: the lowest-watts variant where it stands, however crowded
-    for _f, m in menu["cell:buck:U1"]:
-        m["exchange"] = dict(lambda_W_per_mm2=None)
-    chosen, _rep = SI.decide(_variant_board(True), menu, log=say)
-    assert chosen[0][0] == "a.module.json" and chosen[0][2] == (18.0, 12.0, 0.0)
-    assert list(SI.menus([(f, m) for f, m in reversed(menu["cell:buck:U1"])])["cell:buck:U1"][0][:1]) == ["a.module.json"]
+    fr = _front(_variant_board(False), menu)
+    assert {c["obj"]["displaced"] for c in fr["front"]} == {0.0}
+    big = next(c for c in fr["front"] if c["module"] == "a.module.json")
+    assert big["pose"] == [18.0, 12.0, 0.0] and big["obj"]["W.stage"] == 0.020          # nothing to gain: it stays
+    fr = _front(_variant_board(True), menu)
+    rooms = {m: min(c["obj"]["displaced"] for c in fr["front"] if c["module"] == m) for m in ("a.module.json", "a.lean.module.json")}
+    assert rooms["a.module.json"] - rooms["a.lean.module.json"] > 1.0
+    assert {c["module"] for c in fr["front"]} == {"a.module.json", "a.lean.module.json"}
+    assert all(k in fr["front"][0]["obj"] for k in ("W.stage", "W.feed", "displaced", "area.F.Cu"))
     # a variant that was not held is left out
-    chosen, _rep = SI.decide(_variant_board(False), menu, banned={"cell:buck:U1": {"a.module.json"}}, log=say)
-    assert chosen[0][0] == "a.lean.module.json"
+    fr = _front(_variant_board(False), menu, banned={"cell:buck:U1": {"a.module.json"}})
+    assert {c["module"] for c in fr["front"]} == {"a.lean.module.json"}
+    assert list(SI.menus([(f, m) for f, m in reversed(menu["cell:buck:U1"])])["cell:buck:U1"][0][:1]) == ["a.module.json"]
+
+
+def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
+    """No limit is a gate: a candidate over a bound stays on the front unless another is no worse everywhere. The
+    pick takes limits at their bound as aspirations and scales every objective by the front's own range."""
+    c = lambda name, w, u, room: dict(module=name, obj={"W.stage": w, "u.overshoot": u, "displaced": room})
+    cands = [c("low-loss, over the bound", 0.010, 1.30, 2.0), c("balanced", 0.020, 0.95, 2.0),
+             c("margin, lossy", 0.060, 0.50, 2.0), c("dominated", 0.030, 0.97, 2.5)]
+    fr = SI.non_dominated(cands)
+    assert [x["module"] for x in fr] == ["low-loss, over the bound", "balanced", "margin, lossy"]
+    i, rep = SI.pick(fr)
+    assert fr[i]["module"] == "balanced" and rep["aspiration"]["u.overshoot"] == 1.0
+    assert "displaced" in rep["flat"]                                        # no range: it tells nothing apart
+    assert set(rep["neighbours"]) == {"W.stage", "u.overshoot"}
+    assert rep["neighbours"]["W.stage"]["delta"]["u.overshoot"] == pytest.approx(0.35)   # what 10 mW less costs
+    # the intent can move the aspirations: more overshoot margin wanted, 60 mW accepted for it
+    i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W.stage": 0.060})
+    assert fr[i]["module"] == "margin, lossy"
+    # the judge's resolution: a difference within it is no difference
+    near = [c("a", 0.0200, 0.95, 2.0), c("b", 0.0201, 0.95, 2.0)]
+    assert len(SI.non_dominated(near)) == 1 and len(SI.non_dominated(near, {"W.stage": 0.01})) == 2      # 1 %: a fraction
+
+
+def test_shortlist_is_spread_along_the_front():
+    c = lambda k, w, u: dict(module=str(k), obj={"W.stage": w, "u.overshoot": u})
+    fr = [c(k, 0.01 + 0.001 * k, 2.0 - 0.1 * k) for k in range(11)]
+    got = [x["module"] for x in SI.shortlist(fr, 3)]
+    assert set(got) == {"0", "10", "5"} and len(SI.shortlist(fr, 0)) == 11
+
+
+def test_agreement_ranks_composed_against_judged():
+    pairs = [({"W.stage": 1.0, "W.feed": 3.0}, {"W.stage": 10.0}), ({"W.stage": 2.0, "W.feed": 1.0}, {"W.stage": 20.0}),
+             ({"W.stage": 3.0, "W.feed": 2.0}, {"W.stage": 15.0})]
+    a = SI.agreement(pairs)
+    assert set(a) == {"W.stage"} and a["W.stage"]["n"] == 3 and a["W.stage"]["spearman"] == pytest.approx(0.5)
 
 
 def _pinned_board():
@@ -274,43 +311,50 @@ def _pinned_board():
     return b
 
 
-def test_the_stage_takes_the_pose_of_least_feed_loss_clear_of_parts_placement_will_not_move():
+def test_the_front_holds_the_pose_of_least_feed_loss_clear_of_parts_placement_will_not_move():
     """A connector the placer pins is not locked on the board: the hold looked only at locked parts, the stage
-    stayed on the connector and the cell was dropped. Given the placer's immovable parts the stage is posed clear
-    of it, and, every other part being placed again around it, at the legal pose with the least feed loss to its
-    source: turned so that its input pin faces the connector, not merely moved to the nearest free spot."""
+    stayed on the connector and the cell was dropped. Given the placer's immovable parts every pose on the front is
+    clear of it, and the front's end of least feed loss has the stage with its input pin beside the connector."""
     import math
-    from shapely.geometry import Polygon
     from haslam.board import transform as T
     from haslam.module import plan
     b = _pinned_board()
     mod = _variant("watts", 0.020, 5.0, 2.0)
     menu = {"cell:buck:U1": [("a.module.json", mod)]}
     imm = {"uuid-J1"}
-    say = lambda m: None
     assert SI._locked_conflict(b, plan(b, mod, "U1"), imm) == ["J1"] and not SI._locked_conflict(b, plan(b, mod, "U1"))
-    near = SI.decide(b, menu, immovable=imm, log=say)[0][0][2]
     feeds = {"J1.1": 1.0, "U1.1": -1.0}
-    ch, rep = SI.decide(b, menu, immovable=imm, feeds=feeds, log=say)
-    best, row = ch[0][2], rep[0]["variants"][0]
+    fr = _front(b, menu, immovable=imm, feeds=feeds, modes=("track",))
     j1 = next(f for f in b.footprints if f.ref == "J1")
-    cy = T.courtyard(j1, which="extent")[0]
     src = (j1.pads[0].x, j1.pads[0].y)
 
     def vin_pad(at):
-        p = plan(b, mod, "U1", at=at)
+        p = plan(b, mod, "U1", at=tuple(at))
         assert not SI._locked_conflict(b, p, imm)
-        assert not any(Polygon(z["outline"]).intersects(Polygon([(q.x - 0.75, q.y - 0.75), (q.x + 0.75, q.y - 0.75),
-                                                                    (q.x + 0.75, q.y + 0.75), (q.x - 0.75, q.y + 0.75)]))
-                       for z in p["zones"] for q in j1.pads)
         x, y, r, s = p["moves"]["uuid-U1"]
         return T.to_board(-1.0, 0.0, x, y, r, s)
-    assert near != (30.0, 20.0, 0.0)
-    assert math.dist(vin_pad(best), src) < math.dist(vin_pad(near), src)
-    assert row["anchors"] == {"VIN": 1} and row["feed_W"] > 0 and row["total_W"] == pytest.approx(0.020 + row["feed_W"])
-    # the bound ends the search: far fewer poses examined than the grid holds
-    assert row["poses_examined"] < 0.2 * sum(1 for _ in SI.StagePose(b, mod, imm, feeds).poses())
-    _ = cy
+    for c in fr["front"]:
+        vin_pad(c["pose"])
+    best = min(fr["front"], key=lambda c: c["obj"]["W.feed"])
+    assert "as_placed" not in fr["variants"][0]                 # where the placer put it, it is on the connector
+    assert math.dist(vin_pad(best["pose"]), src) < 6.0
+    # the feed loss falls along the front as the routing displaced rises: nothing else on it
+    seq = sorted(fr["front"], key=lambda c: c["obj"]["W.feed"])
+    assert all(a["obj"]["room_mm2"] > b_["obj"]["room_mm2"] for a, b_ in zip(seq, seq[1:]))
+
+
+def test_feed_copper_is_a_freedom_with_its_own_objectives():
+    """The feed's width is not set by a rule: each mode is a candidate with less feed loss and more copper area."""
+    b = _pinned_board()
+    menu = {"cell:buck:U1": [("a.module.json", _variant("watts", 0.020, 5.0, 2.0))]}
+    fr = _front(b, menu, immovable={"uuid-J1"}, feeds={"J1.1": 3.0, "U1.1": -3.0})
+    by = {}
+    for c in fr["front"]:
+        by.setdefault(c["feed_mode"], []).append(c)
+    assert set(by) >= {"track", "need"}
+    lo = lambda m, k: min(c["obj"][k] for c in by[m])
+    assert lo("need", "W.feed") < lo("track", "W.feed") and lo("need", "area.F.Cu") > lo("track", "area.F.Cu")
+    assert SI.feed_width("track", 3.0, 10.0, 0.2) == 0.2 < SI.feed_width("need", 3.0, 10.0, 0.2) < SI.feed_width("full", 3.0, 10.0, 0.2) == 10.0
 
 
 def test_feed_anchors_are_the_fixed_ends_of_the_dc_path():
@@ -332,40 +376,27 @@ def test_feed_anchors_are_the_fixed_ends_of_the_dc_path():
     assert set(SI.feed_anchors(b, feeds, {"uuid-U1"}, {"uuid-J1", "uuid-U5"})) == {"VIN", "VOUT"}
 
 
-def test_feed_copper_width_is_the_trade_between_i2r_and_displaced_routing():
-    """w* = I sqrt(rho / (t lambda D)) between the width the current needs and the edge's own length; the pour is
-    soft (named :spread) and priced for the router at I^2 rho / (t w^2) per mm^2."""
-    from types import SimpleNamespace as NS
-    from haslam.physics import feeds as FE
-    b = _vout_board()
-    for f in b.footprints:                      # no other net on the board at first
-        for q in f.pads:
-            if q.net == "GND":
-                q.net = ""
-    mod = dict(source=dict(cell="c"), exchange=dict(lambda_W_per_mm2=1e-3))
-    info = dict(fps=[b.footprints[0]], layer="F.Cu")
+def test_feed_pours_follow_the_picked_mode():
     import haslam.stage.copper as CP
+    b = _vout_board()
+    mod = dict(source=dict(cell="c"))
+    info = dict(fps=[b.footprints[0]], layer="F.Cu")
     old = (SI._cell_struct, CP.stage_info)
     SI._cell_struct, CP.stage_info = (lambda board, cell: {"id": cell}), (lambda board, st: info)
     try:
         feeds = {"L1.2": 2.0, "U5.1": -2.0}
-        zones, items, rep = SI.feed_copper(b, [("m", mod)], {"c"}, feeds)
-        r = rep[0]
-        assert r["net"] == "VOUT" and r["edge"] == ["L1", "U5"] and r["I_A"] == 2.0
-        assert r["width_mm"] == r["w_top_mm"] and r["w_trade_mm"] is None     # nothing else wants the room: full width
-        assert zones[0][0] == "VOUT" and zones[0][3].endswith(":spread") and r["W_pour"] < 0.05 * r["W_class"]
-        # other nets across the feed: the trade sets the width
-        from place_terms_fixtures import fp
-        for k in range(10):
-            for ref, y in ((f"A{k}", 10.0), (f"B{k}", 30.0)):
-                f = fp(ref, "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 25.0 + 2.0 * k, y)
-                f.pads[0].x, f.pads[0].y = f.x, f.y
-                b.footprints.append(f)
-        zones, items, rep = SI.feed_copper(b, [("m", mod)], {"c"}, feeds)
-        r = rep[0]
-        assert r["demand"] > 0 and r["w_need_mm"] < r["width_mm"] < r["w_top_mm"]
-        assert r["width_mm"] == pytest.approx(2.0 * (FE.RHO_OHM_MM / (FE.CU_T_MM * 1e-3 * r["demand"])) ** 0.5, rel=1e-2)
-        assert float(items[0]["raster"][0, 0]) == pytest.approx(4.0 * FE.RHO_OHM_MM / (FE.CU_T_MM * r["width_mm"] ** 2), rel=1e-2)
+        assert SI.feed_copper(b, [("m", mod)], {"c"}, feeds, {"c": "track"}) == ([], [])
+        zones, rep = SI.feed_copper(b, [("m", mod)], {"c"}, feeds, {"c": "need"})
+        assert zones[0][0] == "VOUT" and zones[0][3].endswith(":spread") and rep[0]["edge"] == ["L1", "U5"]
+        assert rep[0]["width_mm"] == pytest.approx(SI.feed_width("need", 2.0, rep[0]["length_mm"], rep[0]["width_mm"] and 0.15), rel=1e-2)
+        assert rep[0]["W_pour"] < rep[0]["W_track"]
+        _z, full = SI.feed_copper(b, [("m", mod)], {"c"}, feeds, {"c": "full"})
+        assert full[0]["width_mm"] > rep[0]["width_mm"] and full[0]["W_pour"] < rep[0]["W_pour"]
     finally:
         SI._cell_struct, CP.stage_info = old
-    _ = NS
+
+
+def test_a_variant_carries_its_objectives_apart():
+    v = SI.variant_vector(dict(judged=dict(stage_W=0.01, limit_u=dict(overshoot=1.3, pickup=0.2))))
+    assert v == {"W.stage": 0.01, "u.overshoot": 1.3, "u.pickup": 0.2}       # over a bound: a value, not a verdict
+    assert SI.variant_vector(dict(objectives=["watts"], values=[0.03])) == {"W.stage": 0.03}

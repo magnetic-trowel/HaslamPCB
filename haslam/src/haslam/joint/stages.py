@@ -86,7 +86,10 @@ STAGE_KEYS = frozenset({
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
-    "stage_feed_copper",  # 1: soft feed pours from the held stages to their source and loads (integrate.feed_copper)
+    "stage_feed_copper",  # 1: the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
+                          # soft feed pours from the held stage to its source and loads, integrate.feed_copper)
+    "stage_judge",        # K > 0: K candidates spread along the front are held, placed around and judged by the
+                          # evaluator before the pick (one cell; costs K placements and K evaluations)
     # evaluation
     "drc_timeout",
 })
@@ -246,20 +249,22 @@ class HaslamStages:
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
 
     def _hold(self, placed, mods, res, seed, time_s, opts, board, menu=None):
-        """M3: each cell's stage held on the placed board (haslam.stage.integrate): variant and pose decided together
-        (decide: judged watts + feed loss + priced routing room, over the menu's variants and all legal poses; the
-        parts placement will not move, i.e. locked, edge-pinned, anchored or pinned near in the first placement's
-        own lists, bind the pose), its hot-loop copper written there (hold), and the other parts placed again around
-        it: a second placement with the stage parts locked and the module's footprint keep-outs over its copper.
+        """M3: each cell's stage held on the placed board (haslam.stage.integrate).
 
-        The decision is read again on that placement, the one the router will see (the routing demand and the
-        parts in the way have changed). If it repeats, it stands. If it differs, the new choice is held and placed
-        around in turn, and kept only if the total it comes to on its own placement is lower than the previous
-        one's on its; otherwise the previous choice and its placement stand (reported as a flip). Totals fall
-        strictly from pass to pass, so the passes end; each costs one placement (reported). A variant that cannot
-        be held is left out and the decision made again; a cell with no variant left goes to the default flow. The
-        report's summary counts held cells and says why each other cell is not. Returns the placement result in
-        use."""
+        Per cell the front of (variant, pose, feed copper) on the placed board (front: objective vectors, only
+        dominance prunes; the parts placement will not move, i.e. locked, edge-pinned, anchored or pinned near in
+        the first placement's own lists, bind the pose). The choice on it is a step of its own (pick: reference
+        point). With stage_judge=K and one cell, K candidates spread along the front (shortlist; the composed pick
+        among them) are each held and the other parts placed again around them (a second placement with the stage
+        parts locked and the module's footprint keep-outs over its copper), each is judged by the evaluator on its
+        own placement (judge: stage watts and every limit's distribution over the corners; the displaced routing
+        read again on that placement, the one the router will see), the front is rebuilt from the judged values
+        and the pick made on it. Without it the composed pick is held (reported as not judged). A variant that
+        cannot be held is left out and the front made again; a cell with no candidate left goes to the default
+        flow. The stage report carries per cell the front, the shortlist, the judged values, the pick with its
+        knee and neighbours, how the composed values ranked against the judged ones, and the count of held cells.
+        Returns the placement result in use."""
+        from shapely.ops import unary_union
         from haslam.route import critical_write as W
         from haslam.stage import integrate as SI
         before = {r["uuid"] for r in W.routing(placed)}
@@ -272,82 +277,134 @@ class HaslamStages:
         for k in ("edge_pinned", "anchored", "near_pinned"):
             imm |= set((rep0.get(k) or {}).get("uuids") or ())
         menu = menu or SI.menus(mods)
-        feeds = SI.feed_currents(self._load(placed), placed, mods)
-        banned, passes, why_not = {}, [], {}
-        key = lambda ch: tuple((Path(f).name, round(at[0], 3), round(at[1], 3), at[2] % 360.0) for f, _m, at in ch)
-        total = lambda drep, as_placed: sum(
-            ((next((v for v in d["variants"] if v["module"] == d.get("_held")), {}).get("as_placed") or {}).get(
-                "total_W", math.inf) if as_placed else d.get("total_W") or 0.0)
-            for d in drep if not as_placed or d.get("_held"))
-        try:
-            cur, vias, state, prev = placed, set(), None, None       # state: the best pass (total, res, r, file, mods)
-            while True:
-                ch, drep = SI.decide(self._load(cur), menu, imm, feeds, banned, exclude=vias, log=lg)
-                for d in drep:
-                    if d.get("chosen") is None:
-                        why_not[d["cell"]] = [d["why"]] + [f"{v['module']}: {v.get('why')}" for v in d["variants"]]
-                if prev is not None:
-                    # what the held choice has come to on the placement made around it
-                    for d in drep:
-                        d["_held"] = prev["names"].get(d["cell"])
-                    came = total(drep, True)
-                    passes[-1]["realised_W"] = came
-                    if state is not None and came >= state[0]:
-                        passes[-1]["stop"] = ("flip: on its own placement this choice comes to no less than the "
-                                              "previous one; the previous choice and placement stand")
-                        break
-                    state = (came, prev["res"], prev["r"], prev["file"], prev["mods"])
-                    if key(ch) == prev["key"] or not ch:
-                        passes[-1]["stop"] = "the decision repeats on the placement made around it"
-                        break
-                if not ch:
-                    break
-                mods_k = [(f, m) for f, m, _at in ch]
-                poses = {SI.cell_of(m): at for _f, m, at in ch}
-                res_k, r = self._hold_once(placed, held, mods_k, res, seed, time_s, opts, imm, poses, lg)
-                lost = [s_["cell"] for s_ in r["skipped"] if s_["cell"] in poses]
-                passes.append(dict(decision=[{k: v for k, v in d.items() if not k.startswith("_")} for d in drep],
-                                   held=sorted(SI.held_cells(r)), predicted_W=total(drep, False),
-                                   replace=r.get("replace"), skipped=[s_ for s_ in r["skipped"] if s_["cell"] in lost]))
-                if lost:        # not held after all (KiCad's verdict, a part still on it): another variant, same board
-                    for s_ in r["skipped"]:
-                        if s_["cell"] in poses:
-                            name = Path(next(f for f, m in mods_k if SI.cell_of(m) == s_["cell"])).name
-                            banned.setdefault(s_["cell"], set()).add(name)
-                            why_not.setdefault(s_["cell"], []).append(
-                                f"{name}: " + "; ".join(map(str, s_["why"] if isinstance(s_["why"], list) else [s_["why"]]))[:300])
-                    passes[-1]["stop"] = "a variant was not held: decided again without it"
-                    if state is not None:
-                        break
+        b0 = self._load(placed)
+        feeds = SI.feed_currents(b0, placed, mods)
+        modes = SI.FEED_MODES if self.opts.get("stage_feed_copper") else ("track",)
+        K = int(self.opts.get("stage_judge") or 0)
+        banned, why_not, cells_rep, state = {}, {}, {}, None
+
+        def decide():
+            """The composed pick of every cell, in turn: ([candidate], {cell: front})."""
+            picks, fronts, blocked = [], {}, None
+            for cell, vs in menu.items():
+                fr = SI.front(b0, {cell: vs}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+                fronts[cell] = fr
+                if not fr["front"]:
+                    why_not[cell] = ["no candidate has a legal pose on this board"] + [
+                        f"{v['module']}: {v.get('why')}" for v in fr["variants"] if v.get("why")]
                     continue
-                keep = Path(placed).with_name(f"stage_pass{len(passes)}.kicad_pcb")
-                shutil.copy2(held, keep)
-                prev = dict(key=key(ch), names={SI.cell_of(m): Path(f).name for f, m in mods_k}, res=res_k, r=r,
-                            file=keep, mods=mods_k)
-                if not r.get("replace"):          # nothing was placed again: the decision was read on this placement
-                    state = (total(drep, False), res_k, r, keep, mods_k)
-                    passes[-1]["stop"] = "no part had to be placed again"
+                i, prep = SI.pick(fr["front"])
+                c = fr["front"][i]
+                fr["pick"] = dict(index=i, **prep)
+                picks.append(c)
+                g = c["_sp"].footprint(tuple(c["pose"]))
+                blocked = g if blocked is None else unary_union([blocked, g])
+            return picks, fronts
+
+        def hold(cands):
+            mods_k = [(c["path"], c["_m"]) for c in cands]
+            poses = {c["cell"]: tuple(c["pose"]) for c in cands}
+            res_k, r = self._hold_once(placed, held, mods_k, res, seed, time_s, opts, imm, poses, lg)
+            for s_ in r["skipped"]:
+                c = next((c for c in cands if c["cell"] == s_["cell"]), None)
+                if c is not None:
+                    banned.setdefault(c["cell"], set()).add(c["module"])
+                    why_not.setdefault(c["cell"], []).append(
+                        f"{c['module']}: " + "; ".join(map(str, s_["why"] if isinstance(s_["why"], list) else [s_["why"]]))[:300])
+            return res_k, r, mods_k
+
+        try:
+            picks, fronts = decide()
+            for cell, fr in fronts.items():
+                cells_rep[cell] = dict(considered=fr["considered"], variants=fr["variants"],
+                                       front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"), judged=None)
+            one = len(menu) == 1 and len(picks) == 1 and len(fronts[picks[0]["cell"]]["front"]) > 1
+            if K > 0 and one:
+                cell = picks[0]["cell"]
+                fr = fronts[cell]["front"]
+                short = SI.shortlist(fr, K)
+                if not any(c is picks[0] for c in short):
+                    short[-1] = picks[0]
+                facts = next((m.get("facts") for _f, m in menu[cell] if m.get("facts")), None)
+                judged, kept = [], []
+                for n, c in enumerate(short):
+                    res_k, r, mods_k = hold([c])
+                    row = dict(SI.public(c), index=fr.index(c), held=cell in SI.held_cells(r), replace=r.get("replace"))
+                    if row["held"]:
+                        keep = Path(placed).with_name(f"stage_cand{n}.kicad_pcb")
+                        shutil.copy2(held, keep)
+                        _project(self.input, keep)
+                        bk = self._load(keep)
+                        sp = SI.StagePose(bk, c["_m"], imm, feeds, exclude={u for h in r["held"] for u in h["via_uuids"]})
+                        obj = dict(c["obj"])
+                        if not sp.why:      # the routing displaced, read on the placement made around this candidate
+                            obj["displaced"] = sp.room(sp.placed, c["feed_mode"])
+                        try:
+                            # the stage and its feeds' ends, with the margin of the evaluator's own board window
+                            import inspect
+                            from haslam.excite.evaluate import board_window
+                            mrg = inspect.signature(board_window).parameters["margin"].default
+                            win = sp.window(sp.placed, mrg) if not sp.why else None
+                            pt = ((c["_m"].get("judged") or {}).get("terms") or {}).get("loss.part_temp")
+                            j = SI.judge(keep, cell, facts, window=win, part_temp_W=pt)
+                            row.update(judge_s=j["s"], judge_peak_rss_gb=j["peak_rss_gb"], judge_window=win)
+                            obj.update(j["obj"])
+                            row.update(limits=j["limits"], judged_axes=sorted(j["obj"]), notes=j["notes"],
+                                       composed_axes=sorted(k for k in obj if k not in j["obj"] and k != "displaced"))
+                        except Exception as e:  # noqa: BLE001 - reported: the candidate keeps its composed values
+                            row["judge_error"] = f"{type(e).__name__}: {e}"[:300]
+                        row["composed"] = dict(c["obj"])
+                        row["obj"] = obj
+                        kept.append((row, res_k, r, keep, mods_k, c))
+                    judged.append(row)
+                if kept:
+                    jc = [k_[0] for k_ in kept]
+                    jf = SI.non_dominated(jc)
+                    i, prep = SI.pick(jf)
+                    win = next(k_ for k_ in kept if k_[0] is jf[i])
+                    for row in jc:
+                        row["on_judged_front"] = any(row is x for x in jf)
+                    cells_rep[cell]["judged"] = dict(
+                        candidates=judged, pick=dict(index=judged.index(jf[i]), front_index=jf[i]["index"], **prep),
+                        agreement=SI.agreement([(row["composed"], row["obj"]) for row in jc]),
+                        same_as_composed_pick=win[5] is picks[0])
+                    state = (win[1], win[2], win[3], win[4], [win[5]])
+                else:
+                    cells_rep[cell]["judged"] = dict(candidates=judged, pick=None)
+            while state is None and picks:              # the composed picks, held together
+                res_k, r, mods_k = hold(picks)
+                if not [s_ for s_ in r["skipped"] if any(c["cell"] == s_["cell"] for c in picks)]:
+                    keep = Path(placed).with_name("stage_pick.kicad_pcb")
+                    shutil.copy2(held, keep)
+                    state = (res_k, r, keep, mods_k, picks)
                     break
-                cur, vias = keep, {u for h in r["held"] for u in h["via_uuids"]}
+                picks, fronts = decide()                # without the variants that were not held
+                for cell, fr in fronts.items():
+                    cells_rep[cell].update(front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"),
+                                           variants=fr["variants"], considered=fr["considered"])
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
             self.stage_report["summary"] = dict(cells=len(menu), held=0, not_held={
                 c: dict(why=[f"hold failed: {type(e).__name__}: {e}"]) for c in menu})
             self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
             return res
-        self.stage_report["passes"] = passes
+        self.stage_report["front"] = cells_rep
         if state is None:
-            self.stage_report["summary"] = dict(cells=len(menu), held=0, not_held={
+            self.stage_report["summary"] = dict(cells=len(menu), held=0, judged=bool(K), not_held={
                 c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(banned.get(c) or ())) for c in menu})
             return res
-        _tot, res, r, keep, mods = state
+        res, r, keep, mods, cands = state
         shutil.copy2(keep, placed)
         _project(self.input, placed)
         r["immovable"] = len(imm)
-        self.stage_report.update(hold=r, total_W=_tot)
+        self.stage_report.update(hold=r)
         self._stage_cells = SI.held_cells(r)
+        self._stage_feed_modes = {c["cell"]: c["feed_mode"] for c in cands if c["cell"] in self._stage_cells}
         self.stage_report["summary"] = dict(
-            cells=len(menu), held=len(self._stage_cells), placements=sum(1 for p_ in passes if p_.get("replace")),
+            cells=len(menu), held=len(self._stage_cells), judged=bool(K and cells_rep and any(
+                (v.get("judged") or {}).get("pick") for v in cells_rep.values())),
+            chosen={c["cell"]: dict(module=c["module"], pose=c["pose"], feed_mode=c["feed_mode"],
+                                    port_class=c.get("port_class")) for c in cands if c["cell"] in self._stage_cells},
             not_held={c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(banned.get(c) or ()))
                       for c in menu if c not in self._stage_cells})
         self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]
@@ -411,10 +468,10 @@ class HaslamStages:
         feeds = SI.feed_currents(self._load(lay.board), lay.board, self._stage_mods)
         if feeds:
             extra["stage_feeds"] = feeds        # the judged loads, for the plan's width_current_margin
-        if self.opts.get("stage_feed_copper"):
+        fmodes = getattr(self, "_stage_feed_modes", None) or {}
+        if any(v != "track" for v in fmodes.values()):
             try:
-                fzones, fitems, frep = SI.feed_copper(self._load(lay.board), self._stage_mods, self._stage_cells, feeds)
-                extra["stage_soft"] = list(extra.get("stage_soft") or []) + fitems
+                fzones, frep = SI.feed_copper(self._load(lay.board), self._stage_mods, self._stage_cells, feeds, fmodes)
                 self.stage_report["feed_copper"] = frep
             except Exception as e:  # noqa: BLE001 - opt-in: no feed pours, reported
                 self.stage_report["feed_copper_error"] = f"{type(e).__name__}: {e}"
