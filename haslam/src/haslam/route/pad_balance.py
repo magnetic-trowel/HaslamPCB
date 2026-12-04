@@ -40,6 +40,7 @@ the neck must carry what the track could).
     python -m haslam.route.pad_balance check BOARD.kicad_pcb [--ramp K/s]     # judge only
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 import argparse
 import json
@@ -357,7 +358,7 @@ def plan(board_path, opts=None, injections=None, operating=None):
     land, segs, widths)] (one per chain changed), rows: one per part judged (ref, size, kind, dt, allow, ratio
     warning, physics warning, action, remedy)."""
     from haslam.board.kicad_file import load
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("pad_balance", DEFAULTS, opts)
     b = load(board_path, rules=True)
     ramp, pasty, ramp_src = declared_process(board_path, operating)
     if o.get("ramp"):

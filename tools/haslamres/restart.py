@@ -873,6 +873,31 @@ def record_attempt(info):
     info["budget_ledger"] = budget_ledger(d / "log")
 
 
+def run_settings(cmd):
+    """{key: value} of the --set KEY=VALUE pairs in a command's tokens (values as JSON where they parse), the form
+    haslam.settings keeps a run's settings in (HASLAM_SET)."""
+    out, it = {}, iter(cmd or ())
+    for tok in it:
+        kv = next(it, "") if tok == "--set" else tok[len("--set="):] if tok.startswith("--set=") else None
+        if kv and "=" in kv:
+            k, _, v = kv.partition("=")
+            try:
+                out[k.strip()] = json.loads(v)
+            except ValueError:
+                out[k.strip()] = v
+    return out
+
+
+def export_run_settings(cmd):
+    """The main command's --set pairs become the run's settings for every child this wrapper starts, the attempts'
+    siblings too (diagnosis, tie-breaks, rank scores): each haslam command reads them through haslam.settings, and
+    one that takes --set itself still checks them and adds its own."""
+    run = dict(json.loads(os.environ.get("HASLAM_SET") or "{}"))
+    run.update(run_settings(cmd))
+    if run:
+        os.environ["HASLAM_SET"] = json.dumps(run, sort_keys=True)
+
+
 def _haslam_env():
     """The environment a diagnosis runs in: this checkout's haslam first on the path, counted work (its budget is work,
     whatever the run's mode, so the same board gets the same diagnosis on any host)."""
@@ -1340,6 +1365,7 @@ def main():
                          "diagnosis in summary.json; off by default (traces, ledgers and cpu_total_s are always kept)")
     ap.add_argument("command", nargs=argparse.REMAINDER)
     a = ap.parse_args()
+    export_run_settings(a.command)
     signal.signal(signal.SIGTERM, _on_term)
     if a.alt and not a.policy:
         a.policy = "completion-first"     # --alt makes completion-first the policy (completion-first verdict, 2026-11)

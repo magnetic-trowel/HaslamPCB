@@ -964,3 +964,17 @@ def test_physics_guard_flags_a_completion_gain_bought_with_worse_physics():
     better = next(ln for ln in out.splitlines() if ln.startswith("| better | 11 | 0 |"))
     assert "FLAG" not in better and "physics worse" not in better
     assert "| worse | b9 |" in out
+
+
+def test_sprint_checks_arm_settings_with_the_arms_haslam(monkeypatch):
+    """A misspelt or ambiguous --set key stops a sprint before anything is registered (haslam.settings of the arm's code)."""
+    import sys
+
+    import pytest
+    from pathlib import Path
+    repo = Path(__file__).resolve().parents[3]
+    monkeypatch.setattr(haslamres, "ensure_harness", lambda commit, haslam=False, venv=True: (repo, Path(sys.executable).parent.parent))
+    haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], ["limits.width_role_floor=1.5"]])
+    for bad in (["neckdwon=1"], ["passes=3"], ["bridge.neckdown=maybe"]):
+        with pytest.raises(SystemExit, match="refused"):
+            haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], bad])

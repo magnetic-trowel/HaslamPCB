@@ -448,11 +448,18 @@ def board_severities(board_path):
 
 
 def setting(name, board_path=None, opts=None):
-    """One of our own limits (DEFAULTS): the project's HASLAM_<NAME> text variable, else opts[name],
-    else the default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where
-    the default is one too (a word for a numeric limit is skipped)."""
+    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
+    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
+    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
+    (a word for a numeric limit is skipped)."""
+    from haslam.settings import notice, overrides
+    run = overrides("").get(name)
     tv = (_project(board_path).get("text_variables") or {}).get("HASLAM_" + name.upper()) if board_path else None
-    for v in (tv, (opts or {}).get(name)):
+    if run is not None and tv not in (None, "") and str(tv) != str(run):
+        notice("setting_overrides_kicad_project", f"--set {name}={run} is used instead of the board project's "
+               f"HASLAM_{name.upper()}={tv} (.kicad_pro text variable)", objects=[Path(board_path).name],
+               evidence=dict(setting=name, run=run, project=tv))
+    for v in (run, tv, (opts or {}).get(name)):
         if v in (None, ""):
             continue
         try:
@@ -634,6 +641,19 @@ def _current_width(w, mn, mx, need):
     return max(w, fit(w2, mn, mx) or w2)
 
 
+WIDTH_SETTINGS = ("width_current_margin", "width_role_floor")   # the limits that can draw a net wider than its class
+
+
+def _width_notice(net, layer, netclass, w, w2, board_path, opts):
+    """A net drawn wider than its KiCad net class asks: done as the settings say, and said (haslam.settings.notice)."""
+    from haslam.settings import notice
+    why = ", ".join(f"{k}={setting(k, board_path, opts):g}" for k in WIDTH_SETTINGS
+                    if setting(k, board_path, opts) != DEFAULTS[k]) or "a width setting"
+    notice("setting_overrides_kicad_net_class", f"net {net}: tracks planned {w2:.3g} mm wide on {layer}, wider than "
+           f"its KiCad net class {netclass!r} ({w:.3g} mm), by {why}", objects=[net],
+           evidence=dict(net=net, layer=layer, netclass=netclass, class_mm=w, planned_mm=w2))
+
+
 def plan(info, board_path, opts=None):
     """The routing plan for a board (see the module docstring)."""
     opts = dict(opts or {})
@@ -669,6 +689,7 @@ def plan(info, board_path, opts=None):
                 w2 = _current_width(w, mn, mx, need)
                 if w2 > w:
                     p.current_widths.setdefault(net, {})[l] = (w, w2)
+                    _width_notice(net, l, nc_name, w, w2, board_path, opts)
                 w = w2
             widths[l], wmin[l], wmax[l] = w, mn, mx
         D, d, ring = _via_choice(info, rb, net)

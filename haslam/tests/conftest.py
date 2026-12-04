@@ -17,6 +17,18 @@ def _fresh_budget_clock():
 
 
 @pytest.fixture(autouse=True)
+def _no_run_settings(monkeypatch):
+    """Each test starts and ends without a run's --set settings (haslam.settings, HASLAM_SET): a test that runs a CLI
+    in-process exports the run's settings, which every module would read in the tests after it."""
+    from haslam import settings
+    monkeypatch.delenv(settings.ENV, raising=False)
+    yield
+    import os
+    os.environ.pop(settings.ENV, None)
+    settings._NOTICES.clear()
+
+
+@pytest.fixture(autouse=True)
 def _quantity_strict(monkeypatch):
     monkeypatch.setenv("HASLAM_QUANTITY_STRICT", "1")
 

@@ -36,6 +36,7 @@ Boards without a human layout (generated designs): `--ref class` takes each net'
 The same definitions applied to the human layout against its own w_h (`human`) give the floor: humans neck too.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 import argparse
 import gzip
@@ -290,7 +291,7 @@ def pooled(rows, nets=None):
 def measure(routed_path, human_path, opts=None, human=None, ref=None):
     """The board-level result: reference nets, per-net rows of the routed layout and of the human layout, pooled shares
     over all power nets and over the role / width subsets."""
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("width_human", DEFAULTS, opts)
     if human is None:
         human = _load(human_path)
     if ref is None:
@@ -308,7 +309,7 @@ def measure(routed_path, human_path, opts=None, human=None, ref=None):
 
 def human_floor(human_path, opts=None):
     """measure() of the human layout against itself."""
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("width_human", DEFAULTS, opts)
     human = _load(human_path)
     ref = reference(human, wide=o["wide"], min_human_mm=o["min_human_mm"])
     return measure(human_path, human_path, o, human=human, ref=ref)

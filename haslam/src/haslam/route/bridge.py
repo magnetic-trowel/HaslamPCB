@@ -22,6 +22,7 @@
 The output is written as soon as a routed board exists and replaced only by better ones,
 so a run that is killed still leaves its best board. Returns a JSON-able report.
 """
+from haslam import settings as _settings
 from haslam.budget import now as clock_now
 import json
 import os
@@ -195,6 +196,16 @@ DEFAULT_OPTS = dict(
     tm_threads=8,            # with TraceMaker: its --threads (= its portfolio of variants; keep it fixed)
     tm_planes="haslam",         # with "tracemaker": the plane policy as its layer options ("haslam": plane layers cost
                              # plane_cost x, strict planes get no tracks) or "none" (TraceMaker's own)
+    # read further down with these defaults; declared here so a run's --set can name them (haslam.settings)
+    drc=True,                # without the repair loop: a closing KiCad DRC of the output for the report
+    router_share_alone=0.9,  # without the repair loop: the first routing's share of the time
+    router_grace=None,       # seconds Freerouting may run past its job timeout before it is killed (None: freerouting.GRACE_S)
+    strict_planes=None,      # inner layers routed as strict planes whatever `planes` says (a list of layer names)
+    physics_guard=None,      # soft copper the last mile may rip: None marks it from the critical stage's physics guard
+    thermal_pads=None,       # pads given thermal spokes in the repair loop: "all", a list of pad keys, None (route cli --thermal-pads)
+    region_level=False,      # repair: also the region level of rip-up (repair.LEVELS "region")
+    no_band=False,           # plan: no escape band around fine-pitch parts (constraints)
+    escape_plane_layers=False,  # escape plans: route escapes on plane layers too (escape.run)
 )
 
 
@@ -238,7 +249,7 @@ def _add_soft(opts, board_path, locked, report, log):
 def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None, log=_log):
     t0 = clock_now()
     fork = stepcache.fork_context(input_path, seed, time_s, opts)   # HASLAM_STEP_CACHE: fork points
-    opts = {**DEFAULT_OPTS, **(opts or {})}
+    opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
     input_path, output_path = Path(input_path).resolve(), Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     own_wd = workdir is None
@@ -352,7 +363,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         # one quick pass gives a partial board, and the output is never missing.
         settings = router_settings(p, opts)
         reserve = 20.0 if opts.get("repair") else 10.0
-        grace = opts.get("router_grace", freerouting.GRACE_S)
+        grace = opts.get("router_grace")
+        grace = freerouting.GRACE_S if grace is None else grace
         budget = router_budget(left(), opts)
         if first == "tracemaker":
             # TraceMaker on the escaped input (the plane escapes in place), on its own wall clock. Its
@@ -646,7 +658,7 @@ def last_mile_only(input_path, board_path, output_path, time_s=120.0, seed=0, wo
     report like route()'s."""
     from . import repair
     t0 = clock_now()
-    opts = {**DEFAULT_OPTS, **(opts or {})}
+    opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
     input_path, output_path = Path(input_path).resolve(), Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     own_wd = workdir is None

@@ -35,6 +35,7 @@ count above the input's; violations naming a changed net revert that net (and, e
 whose new copper is then too close to the restored copper), then by distance, then batch by batch.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import argparse
@@ -107,7 +108,7 @@ class Taut:
         from . import power_copper as PC
         t0 = clock_now()
         self.Item = Item
-        self.o = {**DEFAULTS, **(opts or {})}
+        self.o = _settings.merge("taut", DEFAULTS, opts)
         self.log = log
         self.path = Path(board_path).resolve()
         self.board = board if board is not None else load(self.path)
@@ -1534,7 +1535,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     rep["_entries"]."""
     from . import power_copper as PC
     t0 = clock_now()
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("taut", DEFAULTS, opts)
     inp = Path(input_path).resolve()
     wd = Path(workdir or tempfile.mkdtemp(prefix="haslam-taut-"))
     wd.mkdir(parents=True, exist_ok=True)

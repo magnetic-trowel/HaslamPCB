@@ -797,3 +797,18 @@ def test_completion_first_open_alt_phase_has_cpu_and_every_phases_attempts(tmp_p
     assert logs[2]["budget_ledger"]["charged_s"] == 12.0 and logs[2]["trace"]["open_nets"] == ["N0"]
     assert logs[2]["diagnosis"]["blocked"] == 1
     assert s["cpu_total_s"] >= s["cpu_s"] >= p2["cpu_s"]
+
+
+def test_run_settings_reach_every_child(monkeypatch):
+    """The main command's --set pairs become HASLAM_SET for every child restart.py starts (its diagnosis too), merged
+    over any inherited ones; values as haslam.settings reads them."""
+    cmd = ["python", "-m", "haslam.joint.cli", "run", "@IN@", "@OUT@", "--set", "bridge.neckdown=1",
+           "--set=width_role_floor=1.5", "--set", "operating=f.json"]
+    assert restart.run_settings(cmd) == {"bridge.neckdown": 1, "width_role_floor": 1.5, "operating": "f.json"}
+    monkeypatch.setenv("HASLAM_SET", json.dumps({"bridge.passes": 2}))
+    restart.export_run_settings(cmd)
+    assert json.loads(os.environ["HASLAM_SET"]) == {"bridge.passes": 2, "bridge.neckdown": 1, "width_role_floor": 1.5,
+                                                     "operating": "f.json"}
+    monkeypatch.delenv("HASLAM_SET")
+    restart.export_run_settings(["python", "-m", "haslam.route.cli", "route"])
+    assert "HASLAM_SET" not in os.environ
