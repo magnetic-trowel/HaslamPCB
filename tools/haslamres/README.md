@@ -305,14 +305,17 @@ Settings for every job:
 ## Step cache (A/B arms that share early steps)
 
 `$K exp create NAME --method A --method B --env HASLAM_STEP_CACHE=/var/tmp/$USER/step-cache ...` gives the
-experiment's jobs haslam's step cache (`haslam/src/haslam/route/stepcache.py`). The arms of one board run in one job,
-one after the other, so arm B replays arm A's identical Freerouting runs and kicad-cli DRCs instead of
-computing them again. The setting is in `experiment.json` (`env`), not in any method, so method ids do not
-change; only result-neutral settings are accepted there. Methods need a harness commit whose sandbox binds
-the cache directory (haslambench `Sandbox`) and whose `restart.py` charges cached time.
+experiment's jobs haslam's step cache (`haslam/src/haslam/route/stepcache.py`). The setting is in `experiment.json`
+(`env`), not in any method, so method ids do not change; only result-neutral settings are accepted there. Methods
+need a harness commit whose sandbox binds the cache directory (haslambench `Sandbox`) and whose `restart.py` charges
+cached time.
 
-- Keys are content only (input bytes, tool, settings), never experiment or run paths, so any later A/B on the
-  same input hits too. A Freerouting run that stopped by itself replays under any job timeout it fits in; one
+- Each method has its own cache: the sandbox binds a subdirectory named by the hash of its command. An entry is
+  trusted as it stands (outputs and the duration charged), so a shared one would let one arm plant a result or a
+  duration for the other. A method replays its own identical Freerouting runs and kicad-cli DRCs: other attempts,
+  repeats and runs in later experiments; arms of an A/B (different commands) no longer share them.
+- Keys are content only (input bytes, tool, settings), never experiment or run paths, so any later run of the
+  same method on the same input hits too. A Freerouting run that stopped by itself replays under any job timeout it fits in; one
   that stopped at its job timeout replays under that timeout. A DRC replays when it fits in its timeout. A
   hit costs its recorded duration: haslam's clock and `restart.py`'s budgets, holds and kills count it as if
   the step had run.

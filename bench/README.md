@@ -135,12 +135,13 @@ PCBWorld published Freerouting 2.1.0 `-mp 10` at 0.80 (D3-A) and 0.78 (D3-B) cle
 Example external router: `haslambench run --adapter myrouter --command "python my_router.py {input} {output}"`.
 The tool reads `{input}` (a `.kicad_pcb` with its project files beside it) and writes `{output}`.
 
-**Sandbox.** `--command` methods run under bubblewrap (`bwrap`):
+**Sandbox.** `--command` methods run under bubblewrap (`bwrap`, 0.5 or later):
 - no network;
-- a private `/tmp` and `/var/tmp`;
+- a private `/tmp`, `/var/tmp` and `/run` (no unix sockets to services outside: the user's systemd and D-Bus, Docker, podman); only the file `/etc/resolv.conf` points to is shown again;
 - a home directory that shows only the haslambench tool cache (`HASLAM_HOME`), the current directory and any `--sandbox-ro PATH`;
 - the workdir's tasks and results hidden, plus anything in `HASLAM_SANDBOX_HIDE` (colon-separated);
-- only the attempt's own work directory writable.
+- only the attempt's own work directory writable, plus the method's own step-cache directory: with an absolute `HASLAM_STEP_CACHE`, a subdirectory of it named by the hash of the method's command, so a method replays only its own earlier steps, never another method's (nothing authenticates an entry);
+- an environment of only the names in `METHOD_ENV` (`adapters.py`): `PATH`, `HOME`, the locale, the tool locations from `env.sh`, the job settings haslamres pins (`KICAD_CONFIG_HOME`, `JAVA_TOOL_OPTIONS`, `HASLAM_DRC_TIMEOUT`, `APPTAINER_BIND`), `HASLAMQ_CPUS`, `HASLAM_DEADLINE` and the step cache. Credentials and other settings of whoever started the harness stay out; a method's own settings go in its command. `run.json` lists the names (`adapter.sandbox.env`).
 
 A method can't read the human layout it is scored against, download it, or touch other attempts. On timeout the whole sandbox is killed. `--sandbox-net` allows network access, for LLM methods. `--no-sandbox` turns the sandbox off; the report then marks those attempts as unsandboxed.
 

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Tests that need no KiCad installation."""
+import fnmatch
 import hashlib
 import io
 import json
@@ -11,6 +12,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
 from pathlib import Path
 
 import pytest
@@ -913,6 +915,63 @@ def test_run_measured_counts_cpu_inside_the_bwrap_sandbox():
     if r.returncode != 0:
         pytest.skip(f"bwrap cannot run here: {r.stderr[-200:]}")
     assert u["cpu_s"] > 1.2, u
+
+
+def _jail_env(argv):
+    """The environment a wrapped argv gives the method: bwrap's --clearenv, then its --setenv pairs."""
+    assert "--clearenv" in argv
+    i, env = argv.index("--clearenv") + 1, {}
+    while argv[i] == "--setenv":
+        env[argv[i + 1]], i = argv[i + 2], i + 3
+    return env
+
+
+def test_sandbox_hides_run_and_its_sockets(tmp_path, monkeypatch):
+    """/run holds unix sockets to services outside the jail (the user's systemd bus, Docker): a private tmpfs, before
+    the binds, so only resolv.conf's target (often under /run) is shown again."""
+    monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
+    argv = adapters.Sandbox(network=True).wrap(["true"], tmp_path, "m")
+    i = argv.index("/run")
+    assert argv[i - 1] == "--tmpfs" and i < argv.index("--ro-bind", 2)
+    dns = str(Path("/etc/resolv.conf").resolve())
+    if Path(dns).exists():
+        assert argv[argv.index(dns) - 1] == "--ro-bind" and argv.index(dns) > i
+    assert "--unshare-net" not in argv and "--unshare-net" in adapters.Sandbox().wrap(["true"], tmp_path, "m")
+
+
+def test_sandbox_gives_the_method_only_the_allowed_environment(tmp_path, monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
+    for k, v in dict(ANTHROPIC_API_KEY="secret", GH_TOKEN="secret", HASLAM_BUDGET="work", HASLAM_SANDBOX_HIDE="",
+                     XDG_RUNTIME_DIR="/run/user/1", HASLAM_KICAD_WRAP="/k/kicad-exec apptainer /k/img",
+                     LC_ALL="C.UTF-8", HASLAM_STEP_CACHE="relative/cache").items():
+        monkeypatch.setenv(k, v)
+    env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m"))
+    assert env["HASLAM_KICAD_WRAP"] == "/k/kicad-exec apptainer /k/img" and env["LC_ALL"] == "C.UTF-8"
+    assert env["PATH"] == os.environ["PATH"] and env["HOME"] == os.environ["HOME"]
+    assert not {"ANTHROPIC_API_KEY", "GH_TOKEN", "HASLAM_BUDGET", "XDG_RUNTIME_DIR", "HASLAM_STEP_CACHE"} & set(env)
+    assert all(any(fnmatch.fnmatchcase(k, p) for p in adapters.METHOD_ENV) for k in env)
+    # an explicit env (the attempt's, with its deadline) is the one cut down
+    env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m", dict(HASLAM_DEADLINE="123", GH_TOKEN="x")))
+    assert env == dict(HASLAM_DEADLINE="123")
+    d = adapters.Sandbox().describe()["env"]
+    assert "HASLAM_DEADLINE" in d and "LC_ALL" in d and "GH_TOKEN" not in d and "secret" not in str(d)
+    assert adapters.Sandbox(enabled=False).describe()["env"] is None
+
+
+def test_command_hands_its_deadline_into_the_jail(tmp_path, monkeypatch):
+    """Command.run builds the attempt's environment (deadline included) before wrapping, so the jail sets it."""
+    monkeypatch.setenv("PYTHONPATH", str(Path(adapters.__file__).resolve().parents[1]))  # the method's log tee, run in w
+    seen = {}
+
+    def wrap(argv, workdir, method, env=None):
+        seen.update(method=method, env=env)
+        return ["true"]
+    sb = adapters.Sandbox()
+    monkeypatch.setattr(sb, "wrap", wrap)
+    (tmp_path / "in").mkdir()
+    adapters.Command("cp {input} {output}", sandbox=sb).run("route", tmp_path / "in", tmp_path / "w", 0, 100)
+    assert seen["method"] == "cp {input} {output}" and float(seen["env"]["HASLAM_DEADLINE"]) > time.time()
+    tools.usage_take()
 
 
 def test_command_keeps_restart_reports_as_artifacts(tmp_path):

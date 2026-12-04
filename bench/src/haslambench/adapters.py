@@ -7,12 +7,14 @@ Adapters get a private working copy of the task input and must write
 re-opens the output in a fresh process with the reference rules installed.
 
 External tools (`--command`) run in a sandbox (bubblewrap) by default: no network, a
-private /tmp, and a home directory that shows only the haslambench tool cache, the current
-directory and paths passed with --sandbox-ro. The haslambench workdir (tasks, references,
-other results) and any HASLAM_SANDBOX_HIDE paths are hidden; only the attempt's own work
-directory is writable. A method therefore cannot read the human layout it is scored
-against, download it, or touch other attempts.
+private /tmp and /run (no host sockets), and a home directory that shows only the haslambench
+tool cache, the current directory and paths passed with --sandbox-ro. The haslambench workdir
+(tasks, references, other results) and any HASLAM_SANDBOX_HIDE paths are hidden; only the
+attempt's own work directory is writable. The method's environment holds only METHOD_ENV's
+names (no credentials or stray settings of whoever started the harness). A method therefore
+cannot read the human layout it is scored against, download it, or touch other attempts.
 """
+import hashlib
 import json
 import os
 import shlex
@@ -21,12 +23,23 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 from . import stopping, tools
 from .deadline import deadline_env
 from .boardfiles import (board_path, clamp_dsn_widths, copy_board, fix_dsn_unsized_vias, quote_ses_net_names,
                          ses_complete, strip_ses_placement, unblock_all_power_dsn)
+
+
+# The whole environment of a sandboxed method: what runs it and finds its tools (bench/scripts/setup.sh's env.sh,
+# bench/README.md, the job settings haslamres pins in cmd_job), its deadline and the step cache (see Sandbox.wrap).
+# Nothing else of the harness's: no credentials, and no settings of whoever started it; a method's own go in its command.
+METHOD_ENV = ("PATH", "HOME", "USER", "LOGNAME", "LANG", "LANGUAGE", "LC_*", "TZ",
+              "HASLAM_HOME", "HASLAM_KICAD_WRAP", "HASLAM_KICAD_CLI", "HASLAM_KICAD_PYTHON", "HASLAM_KICAD_THREADS",
+              "HASLAMQ_CPUS", "KICAD10_SYMBOL_DIR", "KICAD10_FOOTPRINT_DIR", "KICAD10_3DMODEL_DIR", "KICAD_CONFIG_HOME",
+              "APPTAINER_BIND", "HASLAM_FREEROUTING", "JAVA_TOOL_OPTIONS", "HASLAM_DRC_TIMEOUT", "HASLAM_DEADLINE",
+              "HASLAM_STEP_CACHE", "HASLAM_STEP_CACHE_MAX_GB")
 
 
 @dataclass
@@ -40,7 +53,8 @@ class Sandbox:
 
     def describe(self):
         return dict(enabled=self.enabled, network=self.network, ro=[str(p) for p in self.ro],
-                    hide=[str(p) for p in self._hidden()])
+                    hide=[str(p) for p in self._hidden()],
+                    env=sorted({*self._env(os.environ, ""), "HASLAM_DEADLINE"}) if self.enabled else None)
 
     def _hidden(self):
         extra = [p for p in os.environ.get("HASLAM_SANDBOX_HIDE", "").split(os.pathsep) if p]
@@ -59,9 +73,24 @@ class Sandbox:
         cwd = Path.cwd().resolve()
         if Path.home().resolve() in cwd.parents:
             paths.append(cwd)  # e.g. the repo checkout holding the method's code
+        # /etc/resolv.conf is often a link into /run (systemd-resolved); the file alone, no socket beside it
+        paths.append(Path("/etc/resolv.conf").resolve())
         return [Path(p).resolve() for p in paths if Path(p).exists()]
 
-    def wrap(self, argv, workdir):
+    @staticmethod
+    def _env(base, method):
+        """The method's environment from `base`: METHOD_ENV's names. haslam's step cache trusts what is in it (outputs,
+        recorded durations; stepcache.py), so a method gets its own subdirectory of HASLAM_STEP_CACHE, by its command:
+        one method's entries never reach another's lookups (an A/B arm could plant a result for the other)."""
+        env = {k: v for k, v in base.items() if any(fnmatchcase(k, p) for p in METHOD_ENV)}
+        cache = env.pop("HASLAM_STEP_CACHE", "")
+        if os.path.isabs(cache):
+            env["HASLAM_STEP_CACHE"] = os.path.join(cache, hashlib.sha256(method.encode()).hexdigest()[:16])
+        return env
+
+    def wrap(self, argv, workdir, method, env=None):
+        """argv run in the jail with `env` (default this process's) cut to METHOD_ENV; `method` (its command
+        template) names its step cache."""
         if not self.enabled:
             return list(argv)
         bwrap = shutil.which("bwrap")
@@ -69,20 +98,21 @@ class Sandbox:
             raise tools.ToolError("bubblewrap (bwrap) not found; install it, or pass --no-sandbox "
                                   "(results are then marked unsandboxed)")
         home, work = Path.home().resolve(), Path(workdir).resolve()
+        # a private /run: its unix sockets (the user's systemd and D-Bus, Docker, podman) reach services outside the
+        # jail, with or without a network
         cmd = [bwrap, "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
-               "--tmpfs", "/tmp", "--tmpfs", "/var/tmp", "--tmpfs", str(home)]
+               "--tmpfs", "/tmp", "--tmpfs", "/var/tmp", "--tmpfs", "/run", "--tmpfs", str(home)]
         for p in self._readable():
             cmd += ["--ro-bind", str(p), str(p)]
         for p in self._hidden():
             if p.exists():
                 cmd += ["--tmpfs", str(p)]
-        cache = os.environ.get("HASLAM_STEP_CACHE")
-        if cache and os.path.isabs(cache):
-            # haslam's step cache (haslam/src/haslam/route/stepcache.py) is shared across attempts and methods
-            # on purpose: it replays identical steps and charges their time, so results do not change
-            Path(cache).mkdir(parents=True, exist_ok=True)
-            cmd += ["--bind", cache, cache]
-        cmd += ["--bind", str(work), str(work), "--chdir", str(work),
+        env = self._env(os.environ if env is None else env, method)
+        if "HASLAM_STEP_CACHE" in env:
+            Path(env["HASLAM_STEP_CACHE"]).mkdir(parents=True, exist_ok=True)
+            cmd += ["--bind", env["HASLAM_STEP_CACHE"], env["HASLAM_STEP_CACHE"]]
+        cmd += ["--bind", str(work), str(work), "--chdir", str(work), "--clearenv",
+                *(x for k, v in sorted(env.items()) for x in ("--setenv", k, v)),
                 "--unshare-pid", "--unshare-ipc", "--die-with-parent", "--new-session"]
         if not self.network:
             cmd.append("--unshare-net")
@@ -320,11 +350,11 @@ class Command(Adapter):
                                    output=shlex.quote(str(board_path(out))),
                                    workdir=shlex.quote(str(w)), kind=kind, attempt=attempt,
                                    timeout=int(timeout))
-        argv = self.sandbox.wrap(["sh", "-c", cmd], w)
+        # {timeout} stays the method's budget; the kill and the method's HASLAM_DEADLINE obey the job's deadline
+        env, limit = deadline_env(None, timeout)
+        argv = self.sandbox.wrap(["sh", "-c", cmd], w, self.template, env)
         try:
             # method.log: its output as it comes, so a killed job leaves it; restart.py's progress lines go to stdout
-            # {timeout} stays the method's budget; the kill and the method's HASLAM_DEADLINE obey the job's deadline
-            env, limit = deadline_env(None, timeout)
             r = tools.run_measured(stopping.tee_argv(argv, w / "method.log"), timeout=limit, cwd=w, env=env)
             log = r.stdout + r.stderr
         except subprocess.TimeoutExpired as e:
