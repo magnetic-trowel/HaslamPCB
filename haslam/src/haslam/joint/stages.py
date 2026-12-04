@@ -86,6 +86,7 @@ STAGE_KEYS = frozenset({
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
+    "stage_feed_copper",  # 1: soft feed pours from the held stages to their source and loads (integrate.feed_copper)
     # evaluation
     "drc_timeout",
 })
@@ -406,6 +407,17 @@ class HaslamStages:
                 self.stage_report["soft_price"] = r
             except Exception as e:  # noqa: BLE001 - opt-in: unpriced, reported
                 self.stage_report["soft_price_error"] = f"{type(e).__name__}: {e}"
+        fzones = []
+        feeds = SI.feed_currents(self._load(lay.board), lay.board, self._stage_mods)
+        if feeds:
+            extra["stage_feeds"] = feeds        # the judged loads, for the plan's width_current_margin
+        if self.opts.get("stage_feed_copper"):
+            try:
+                fzones, fitems, frep = SI.feed_copper(self._load(lay.board), self._stage_mods, self._stage_cells, feeds)
+                extra["stage_soft"] = list(extra.get("stage_soft") or []) + fitems
+                self.stage_report["feed_copper"] = frep
+            except Exception as e:  # noqa: BLE001 - opt-in: no feed pours, reported
+                self.stage_report["feed_copper_error"] = f"{type(e).__name__}: {e}"
         R = int(self.opts.get("stage_port_rounds") or 0)
         share = time_s / (1 + R)
         mode = self.opts.get("stage_rank") or "tiebreak"
@@ -441,7 +453,7 @@ class HaslamStages:
             if R:
                 rounds[-1]["stop"] = f"round bound {R} (compute bound)"
         new = best[1]
-        n = SI.add_soft(new.board, new.board, self._stage_mods)
+        n = SI.add_soft(new.board, new.board, self._stage_mods, extra=fzones)
         _project(self.input, new.board)
         self.stage_report.update(rounds=rounds, best_round=best[2], soft_zones=n)
         new.info["stage"] = self.stage_report

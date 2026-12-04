@@ -330,3 +330,42 @@ def test_feed_anchors_are_the_fixed_ends_of_the_dc_path():
     got = SI.feed_anchors(b, feeds, {"uuid-U1"}, {"uuid-J1"})
     assert set(got) == {"VIN"} and got["VIN"][0] == [(5.0, 20.0)] and got["VIN"][1] == [1.0]
     assert set(SI.feed_anchors(b, feeds, {"uuid-U1"}, {"uuid-J1", "uuid-U5"})) == {"VIN", "VOUT"}
+
+
+def test_feed_copper_width_is_the_trade_between_i2r_and_displaced_routing():
+    """w* = I sqrt(rho / (t lambda D)) between the width the current needs and the edge's own length; the pour is
+    soft (named :spread) and priced for the router at I^2 rho / (t w^2) per mm^2."""
+    from types import SimpleNamespace as NS
+    from haslam.physics import feeds as FE
+    b = _vout_board()
+    for f in b.footprints:                      # no other net on the board at first
+        for q in f.pads:
+            if q.net == "GND":
+                q.net = ""
+    mod = dict(source=dict(cell="c"), exchange=dict(lambda_W_per_mm2=1e-3))
+    info = dict(fps=[b.footprints[0]], layer="F.Cu")
+    import haslam.stage.copper as CP
+    old = (SI._cell_struct, CP.stage_info)
+    SI._cell_struct, CP.stage_info = (lambda board, cell: {"id": cell}), (lambda board, st: info)
+    try:
+        feeds = {"L1.2": 2.0, "U5.1": -2.0}
+        zones, items, rep = SI.feed_copper(b, [("m", mod)], {"c"}, feeds)
+        r = rep[0]
+        assert r["net"] == "VOUT" and r["edge"] == ["L1", "U5"] and r["I_A"] == 2.0
+        assert r["width_mm"] == r["w_top_mm"] and r["w_trade_mm"] is None     # nothing else wants the room: full width
+        assert zones[0][0] == "VOUT" and zones[0][3].endswith(":spread") and r["W_pour"] < 0.05 * r["W_class"]
+        # other nets across the feed: the trade sets the width
+        from place_terms_fixtures import fp
+        for k in range(10):
+            for ref, y in ((f"A{k}", 10.0), (f"B{k}", 30.0)):
+                f = fp(ref, "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 25.0 + 2.0 * k, y)
+                f.pads[0].x, f.pads[0].y = f.x, f.y
+                b.footprints.append(f)
+        zones, items, rep = SI.feed_copper(b, [("m", mod)], {"c"}, feeds)
+        r = rep[0]
+        assert r["demand"] > 0 and r["w_need_mm"] < r["width_mm"] < r["w_top_mm"]
+        assert r["width_mm"] == pytest.approx(2.0 * (FE.RHO_OHM_MM / (FE.CU_T_MM * 1e-3 * r["demand"])) ** 0.5, rel=1e-2)
+        assert float(items[0]["raster"][0, 0]) == pytest.approx(4.0 * FE.RHO_OHM_MM / (FE.CU_T_MM * r["width_mm"] ** 2), rel=1e-2)
+    finally:
+        SI._cell_struct, CP.stage_info = old
+    _ = NS

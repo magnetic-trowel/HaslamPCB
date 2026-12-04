@@ -863,14 +863,15 @@ def _soft_zones(board, module):
     return out
 
 
-def add_soft(src, dst, modules, cells=None):
+def add_soft(src, dst, modules, cells=None, extra=()):
     """dst = src with the held modules' soft heat-spreading zones as the board's lowest-priority pours (every other zone
-    one priority up, as haslam.stage.copper writes them). cells: only these cells (None: all). Returns the zone count."""
+    one priority up, as haslam.stage.copper writes them). cells: only these cells (None: all). extra: more soft
+    zones in _soft_zones' form (feed_copper's). Returns the zone count."""
     from haslam.board.kicad_file import load
     from haslam.stage.copper import _append_zones, _raise_zone_priorities
     b = load(str(src))
     zones = [z for _f, m in modules if cells is None or (m.get("source") or {}).get("cell") in cells
-             for z in _soft_zones(b, m)]
+             for z in _soft_zones(b, m)] + list(extra)
     if Path(src).resolve() != Path(dst).resolve():
         shutil.copy2(src, dst)
     if zones:
@@ -879,6 +880,87 @@ def add_soft(src, dst, modules, cells=None):
         _append_zones(dst, zones)
         _raise_zone_priorities(dst, keep=[z[6] for z in zones])
     return len(zones)
+
+
+def feed_copper(board, modules, cells, feeds):
+    """Soft feed pours for the held stages' power nets, and their prices for the grid router: (zones, items, report).
+
+    The high-current feeds between a held stage and the source and loads carry most of a converter board's layout
+    loss when the router lays them at the net class's width (smoke: 3 A through 65 mm of 0.2 mm track). Per held
+    cell and power net of its DC path (ground left out: it has its pour), along every edge of the tree between the
+    stage's terminals and the net's other current-carrying parts where they now stand (haslam.physics.feeds
+    tree_edges: the edge's own current I), a pour of the net on the stage's layer, of the width at which one more
+    mm of copper saves as much I^2 R as the routing it displaces is worth at the stage search's exchange rate
+    lambda:
+
+        d/dw [ I^2 rho L / (t w) + lambda D (w + 2 c) L ] = 0   ->   w* = I sqrt(rho / (t lambda D))
+
+    D: the other nets' routing demand along the edge (haslam.stage.resources.Demand, mm^2 of routing per mm^2 of
+    board and layer), c: the net's clearance. Not below the width the edge's current needs (feeds.edge_width: the
+    class width, IPC-2221 at the evaluator's heating limit), not above the edge's length plus its end pads' span
+    (a strip wider than it is long no longer lowers R: the current does not spread further). Without a rate, or
+    where nothing else wants the room (D = 0), that upper width.
+
+    The pours are soft, as the stage's heat-spreading copper: written after routing as the board's lowest-priority
+    zones (add_soft extra=), they yield to every part and every other net's copper; the grid router pays
+    I^2 rho / (t w^2) per mm^2 of them it cuts (what narrowing the strip there costs), at lambda (the items, for
+    critical_grid.stage_soft_cost). The router's own track of the net stays: the pour is in parallel with it."""
+    import numpy as np
+    from shapely.geometry import LineString
+    from haslam.circuit.names import GND_RE
+    from haslam.physics import feeds as FE
+    from haslam.stage.copper import STAGE_ZONE_MIN_THICKNESS, _track_spec, net_clearance, stage_info, zone_rings
+    from haslam.stage.resources import Demand
+    zones, items, rep = [], [], []
+    edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
+    from shapely.ops import unary_union
+    inside = unary_union(board.outline).buffer(-edge) if board.outline else None
+    allp = FE.by_net(board, feeds or {})
+    for _f, m in modules:
+        cell = cell_of(m)
+        st = _cell_struct(board, cell) if cell in cells else None
+        if st is None:
+            continue
+        info = stage_info(board, st)
+        mem = {fp.ref for fp in info["fps"]}
+        lam = (m.get("exchange") or {}).get("lambda_W_per_mm2")
+        for net, ds in sorted(allp.items()):
+            if GND_RE.search(net.split("/")[-1] or net) or len(ds) < 2:
+                continue
+            if not any(d[0] in mem for d in ds) or all(d[0] in mem for d in ds):
+                continue                        # not a net between this stage and the board
+            wc, clr = _track_spec(board, net)[0], net_clearance(board, net)
+            dem = Demand(board, exclude={net})
+            for i, j, L, amp in FE.tree_edges([(d[2], d[3]) for d in ds], [d[4] for d in ds]):
+                if ds[i][0] in mem and ds[j][0] in mem or L <= 0 or not amp:
+                    continue                    # inside the stage: its own copper
+                line = LineString([ds[i][2:4], ds[j][2:4]])
+                w_need = FE.edge_width(amp, wc)
+                w_top = L + ds[i][5] + ds[j][5]
+                thin = line.buffer(max(wc, 1e-3) / 2 + clr)
+                D = dem.displaced(thin) / thin.area if thin.area > 0 else 0.0
+                w_star = amp * math.sqrt(FE.RHO_OHM_MM / (FE.CU_T_MM * lam * D)) if lam and D > 0 else math.inf
+                w = max(w_need, min(w_star, w_top))
+                g = line.buffer(w / 2, cap_style=2)
+                if inside is not None:
+                    g = g.intersection(inside)
+                name = f"haslam-pst:{cell}:feed:{ds[i][0]}-{ds[j][0]}{SOFT_SUFFIX}"
+                for poly in getattr(g, "geoms", [g]):
+                    if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
+                        zones.append((net, info["layer"], zone_rings(poly), name, 0, STAGE_ZONE_MIN_THICKNESS))
+                        if lam:
+                            x0, y0, x1, y1 = poly.bounds
+                            items.append(dict(layer=info["layer"], net=net, pitch=max(x1 - x0, y1 - y0) + 1.0,
+                                              raster=np.full((1, 1), amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * w * w)),
+                                              x0=x0 - 0.5, y0=y0 - 0.5, mask=poly, clearance=clr,
+                                              lambda_W_per_mm2=float(lam), cell=cell))
+                rep.append(dict(cell=cell, net=net, edge=[ds[i][0], ds[j][0]], I_A=round(amp, 4), length_mm=round(L, 2),
+                                width_mm=round(w, 3), w_need_mm=round(w_need, 3),
+                                w_trade_mm=None if math.isinf(w_star) else round(w_star, 3), w_top_mm=round(w_top, 3),
+                                demand=round(D, 4),
+                                W_class=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * wc) * L,
+                                W_pour=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * w) * L))
+    return zones, items, rep
 
 
 def exchange_rate(pareto, objectives, chosen):

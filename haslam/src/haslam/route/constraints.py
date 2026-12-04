@@ -580,6 +580,9 @@ def current_widths(board_path, opts, copper):
     from . import power_copper as PC
     try:
         board = load(board_path)
+    except Exception:           # noqa: BLE001 - no board model: class widths as before, never a failed route
+        return {}
+    try:
         facts = None
         try:
             from haslam.excite.beliefs import board_facts
@@ -588,6 +591,11 @@ def current_widths(board_path, opts, copper):
             facts = None
         inj = DC.planned_injections(board, facts) or {}
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+        inj = {}
+    stated = (opts or {}).get("stage_feeds")    # held power stages state their nets' currents (haslam.stage.integrate)
+    if stated:
+        inj = dict(inj, **stated)
+    if not inj:
         return {}
     net_of = {f"{f.ref}.{q.number}": q.net for f in board.footprints for q in f.pads if q.net}
     amps = {}
