@@ -575,11 +575,12 @@ def feed_width(mode, amp, length, w_class, pads=0.0):
 
 def non_dominated(cands, resolution=None):
     """The candidates no other dominates on their objective vectors (c["obj"]; haslam.stage.front.archive: only
-    dominance prunes; resolution: {objective: the judge's spread on it as a fraction}, a difference within it is
-    none; default the measured haslam.stage.front.RESOLUTION; {} for strict dominance)."""
+    dominance prunes, on the point estimates: a difference within the judge's noise is still the better
+    guess, and is reported with its confidence, not treated as a tie. resolution: a tie threshold per objective,
+    only for a caller that wants one)."""
     from haslam.stage import front as F
     pts = [c["obj"] for c in cands]
-    return [cands[i] for i in F.archive(pts, F.RESOLUTION if resolution is None else resolution)]
+    return [cands[i] for i in F.archive(pts, resolution)]
 
 
 def _unit(cands):
