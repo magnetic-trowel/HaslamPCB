@@ -279,3 +279,15 @@ def test_cell_eta_and_output_volts_size_the_converter_loss():
     rec = {r["what"]: r for r in b["facts"]["applied"]}["heat:U1.P_W"]
     assert "cells.cell:boost:U1.eta" in rec["via"] and "cells.cell:boost:U1.V_out_V" in rec["via"]
     assert b["parts"]["u-1"]["P_W"] == pytest.approx(round((1 / 0.9 - 1) * 5.0 * 0.5, 3))
+
+
+def test_net_edge_time_replaces_the_family_default():
+    """nets.<net>.t_r_s: the stated edge replaces the driver-family default in the brief's edge entry."""
+    b = _brief()
+    b["nets"]["VOUT"]["edge"] = {"t_r_ns": 10.0, "family": "MCU", "assumed": True}
+    out = F.apply(b, {"nets": {"VOUT": {"t_r_s": 5e-10, "why": "IBIS"}}}, origin="test")
+    e = out["nets"]["VOUT"]["edge"]
+    assert e["t_r_ns"] == 0.5 and e["assumed"] is False and "t_r_s" in e["source"] and e["family"] == "MCU"
+    assert any(a["what"] == "nets.VOUT.edge.t_r_ns" and a["was"] == 10.0 for a in out["facts"]["applied"])
+    with pytest.raises(F.FactsError, match="t_r_s"):
+        F.check_facts({"nets": {"A": {"t_r_s": -1}}})
