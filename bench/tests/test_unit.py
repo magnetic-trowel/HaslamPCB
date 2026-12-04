@@ -308,22 +308,49 @@ def _v(t, *items, desc="", sev="error"):
     return dict(type=t, severity=sev, description=desc, items=[dict(description=i) for i in items])
 
 
+def _refs(*free, locked=()):
+    """score.footprint_refs of a board whose footprints carry these refs (a ref given twice: two footprints)."""
+    return score.footprint_refs(dict(placement=[dict(ref=r, locked=False, anchored=False) for r in free]
+                                     + [dict(ref=r, locked=True, anchored=True) for r in locked]))
+
+
 def test_within_footprint_reads_kicad_10_item_descriptions():
+    refs = _refs("RPI_RXD1", "J4", "RPI1", "ANT1", "IC2", "SW1", "SW2", "J37", "U10", "FID2", "U501", "J3", "U2", "C1",
+                 "J11", "J6")
     # one footprint's own items (KiCad 10 wording, as in the corpus' DRC reports)
-    assert tools.within_footprint(_v("shorting_items", "Segment [<no net>] of RPI_RXD1 on F.Cu", "Pad 2 [N$3] of RPI_RXD1 on F.Cu"))
-    assert tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"))
-    assert tools.within_footprint(_v("copper_edge_clearance", "Segment of RPI1 on Edge.Cuts", "Pad S2 [5.0V] of RPI1 on B.Cu"))
-    assert tools.within_footprint(_v("items_not_allowed", "PTH pad 1 [N$5] of ANT1", desc="Items not allowed (keepout area of ANT1)"))
-    assert tools.within_footprint(_v("malformed_courtyard", "Footprint IC2"))
+    assert tools.within_footprint(_v("shorting_items", "Segment [<no net>] of RPI_RXD1 on F.Cu", "Pad 2 [N$3] of RPI_RXD1 on F.Cu"), refs)
+    assert tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"), refs)
+    assert tools.within_footprint(_v("copper_edge_clearance", "Segment of RPI1 on Edge.Cuts", "Pad S2 [5.0V] of RPI1 on B.Cu"), refs)
+    assert tools.within_footprint(_v("items_not_allowed", "PTH pad 1 [N$5] of ANT1", desc="Items not allowed (keepout area of ANT1)"), refs)
+    assert tools.within_footprint(_v("malformed_courtyard", "Footprint IC2"), refs)
     # two footprints, or a footprint against the board
-    assert not tools.within_footprint(_v("courtyards_overlap", "Footprint SW2", "Footprint SW1"))
-    assert not tools.within_footprint(_v("shorting_items", "PTH pad 2 [Earth] of J37", "Pad 5 [+12V] of U10 on F.Cu"))
-    assert not tools.within_footprint(_v("copper_edge_clearance", "Arc on Edge.Cuts", "Pad 1 [<no net>] of FID2 on F.Cu"))
-    assert not tools.within_footprint(_v("shorting_items", "Pad 33 [GND] of U501 on F.Cu", "Rectangle [<no net>] on F.Cu"))
-    assert not tools.within_footprint(_v("items_not_allowed", "Footprint J3", desc="Items not allowed (keepout area of U2)"))
-    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 [GND] of C1 on F.Cu", desc="Items not allowed (rule area 'antenna')"))
-    assert not tools.within_footprint(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J11"))   # KiCad printed no ref
-    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint J6", "Zone [Net-(C89-Pad1)] on F.Cu, priority 0"))
+    assert not tools.within_footprint(_v("courtyards_overlap", "Footprint SW2", "Footprint SW1"), refs)
+    assert not tools.within_footprint(_v("shorting_items", "PTH pad 2 [Earth] of J37", "Pad 5 [+12V] of U10 on F.Cu"), refs)
+    assert not tools.within_footprint(_v("copper_edge_clearance", "Arc on Edge.Cuts", "Pad 1 [<no net>] of FID2 on F.Cu"), refs)
+    assert not tools.within_footprint(_v("shorting_items", "Pad 33 [GND] of U501 on F.Cu", "Rectangle [<no net>] on F.Cu"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Footprint J3", desc="Items not allowed (keepout area of U2)"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 [GND] of C1 on F.Cu", desc="Items not allowed (rule area 'antenna')"), refs)
+    assert not tools.within_footprint(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J11"), refs)   # KiCad printed no ref
+    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint J6", "Zone [Net-(C89-Pad1)] on F.Cu, priority 0"), refs)
+    # without the board's refs nothing is attributed to one footprint
+    assert not tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"), None)
+
+
+def test_a_ref_two_footprints_share_names_neither():
+    refs = _refs("REF**", "REF**", "H1", "H1", "U1", "G***", locked=("MH**", "MH**"))
+    stacked = _v("courtyards_overlap", "Footprint REF**", "Footprint REF**")
+    assert not tools.within_footprint(stacked, refs)                                  # two parts stacked: judged
+    assert tools.drc_by_scope(dict(violations=[stacked]), refs=refs) == dict(between={"courtyards_overlap": 1}, within={},
+                                                                             locked={})
+    assert not tools.within_footprint(_v("shorting_items", "Pad 1 [GND] of H1 on F.Cu", "Pad 1 [VCC] of H1 on F.Cu"), refs)
+    # even one footprint's own error is judged when its ref is shared: the report cannot say which part it is
+    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint REF**"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 of G***", desc="Items not allowed (keepout area of H1)"), refs)
+    assert tools.within_footprint(_v("clearance", "Pad 1 [A] of U1 on F.Cu", "Pad 2 [B] of U1 on F.Cu"), refs)
+    assert tools.within_footprint(_v("items_not_allowed", "Pad 1 of G***", desc="Items not allowed (keepout area of G***)"), refs)
+    # a ref every holder of which is fixed stays locked: whichever two they are, no method can move them
+    assert tools.locked_only(_v("courtyards_overlap", "Footprint MH**", "Footprint MH**"), refs)
+    assert not tools.locked_only(stacked, refs)
 
 
 def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
@@ -333,11 +360,14 @@ def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
                            _v("clearance", "Pad 1 of R1 on F.Cu", "Pad 1 of R2 on F.Cu", sev="warning"),
                            _v("lib_footprint_issues", "Footprint U2")],
                unconnected_items=[{}])
-    assert tools.drc_by_scope(rep) == dict(between={"clearance": 1, "courtyards_overlap": 1}, within={"clearance": 1},
-                                           locked={})
+    refs = _refs("U2", "C35", "U13", "SW1", "SW2", "R1", "R2")
+    assert tools.drc_by_scope(rep, refs=refs) == dict(between={"clearance": 1, "courtyards_overlap": 1},
+                                                      within={"clearance": 1}, locked={})
+    assert tools.drc_by_scope(rep) == dict(between={"clearance": 2, "courtyards_overlap": 1},
+                                           within={}, locked={})     # without the board's refs every error is judged
     assert tools.summarize_drc(rep) == dict(unconnected=1, errors=3, warnings=1,
                                             errors_by_type={"clearance": 2, "courtyards_overlap": 1})
-    d = score._summarize(rep)
+    d = score._summarize(rep, refs)
     assert {k: d[k] for k in ("unconnected", "errors", "warnings", "errors_by_type")} == tools.summarize_drc(rep)
     assert score.placement_errors(d) == {"clearance": 1, "courtyards_overlap": 1}
     assert score.library_errors(d) == {"clearance": 1}
@@ -346,15 +376,16 @@ def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
 
 
 def test_locked_only_errors_are_input_errors():
-    locked = {"J4", "J5", "U5"}
+    refs = _refs("R1", locked=("J4", "J5", "U5"))
     edge = _v("copper_edge_clearance", "Segment on Edge.Cuts", "Pad S+2 [VBAT] of J4 on F.Cu")
-    assert tools.locked_only(edge, locked)                     # a locked part against the board edge
-    assert tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint J5"), locked)
-    assert tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Zone [GND] on F.Cu, priority 0"), locked)
-    assert not tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Pad 2 [VCC] of R1 on F.Cu"), locked)
-    assert not tools.locked_only(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J4"), locked)   # unknown ref
-    assert not tools.locked_only(_v("copper_edge_clearance", "Segment on Edge.Cuts", "PCB text 'X' on B.Cu"), locked)
-    assert not tools.locked_only(edge, None) and not tools.locked_only(edge, set())
+    assert tools.locked_only(edge, refs)                       # a locked part against the board edge
+    assert tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint J5"), refs)
+    assert tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Zone [GND] on F.Cu, priority 0"), refs)
+    assert not tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Pad 2 [VCC] of R1 on F.Cu"), refs)
+    assert not tools.locked_only(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J4"), refs)   # unknown ref
+    assert not tools.locked_only(_v("copper_edge_clearance", "Segment on Edge.Cuts", "PCB text 'X' on B.Cu"), refs)
+    assert not tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint Q9"), refs)    # a ref not on the board
+    assert not tools.locked_only(edge, None) and not tools.locked_only(edge, {})
 
 
 def test_locked_only_errors_leave_legality_and_nothing_else_moves():
@@ -362,8 +393,8 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
                            _v("courtyards_overlap", "Footprint R1", "Footprint J4"),
                            _v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4")],
                unconnected_items=[])
-    plain = score._summarize(rep)
-    d = score._summarize(rep, {"J4"})
+    plain = score._summarize(rep, _refs("R1", "J4"))
+    d = score._summarize(rep, _refs("R1", locked=("J4",)))
     assert {k: d[k] for k in ("unconnected", "errors", "warnings", "errors_by_type", "errors_by_type_within")} == \
            {k: plain[k] for k in ("unconnected", "errors", "warnings", "errors_by_type", "errors_by_type_within")}
     assert score.placement_errors(plain) == {"copper_edge_clearance": 1, "courtyards_overlap": 1}
@@ -372,12 +403,12 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
     assert score.library_errors(d) == {"clearance": 1}
 
 
-def test_locked_refs_from_the_stats_placement_rows():
+def test_footprint_refs_from_the_stats_placement_rows():
     st = dict(placement=[dict(ref="J4", locked=True, anchored=True), dict(ref="SW1", locked=False, anchored=True),
                          dict(ref="R1", locked=False, anchored=False), dict(ref="J9", locked=True, anchored=True),
                          dict(ref="J9", locked=False, anchored=False)])
-    assert score.locked_refs(st) == {"J4", "SW1"}      # a ref shared with a movable footprint is left out
-    assert score.locked_refs({}) == set()
+    assert score.footprint_refs(st) == {"J4": [True], "SW1": [True], "R1": [False], "J9": [True, False]}
+    assert score.footprint_refs({}) == {}
 
 
 def test_potential_orders_clean_first():

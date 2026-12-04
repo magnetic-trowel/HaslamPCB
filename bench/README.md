@@ -164,7 +164,7 @@ A method can't read the human layout it is scored against, download it, or touch
   - `wl_ratio`: track length relative to the human layout.
   - `via_delta`: via count minus the human layout's.
 - **Place metrics.**
-  - `legal`: valid, no courtyard, clearance, edge-clearance, hole or keepout errors, and no footprint with more pad centres outside the board outline than the same footprint has in the human placement. Edge connectors may overhang as far as the designer's do.
+  - `legal`: valid, no courtyard, clearance, edge-clearance, hole or keepout errors, and no footprint with more pad centres outside the board outline than the same footprint has in the human placement. Edge connectors may overhang as far as the designer's do. Errors inside one footprint (score v13) or among locked parts only (v14) are reported (`placement_errors_library`, `placement_errors_locked`), not judged; a footprint is known by its reference only where no other footprint holds it, so errors among parts sharing one (`REF**`, logos) are judged (v15).
   - `hpwl_ratio` relative to the human placement.
   - With `--probe freerouting`, the rebuilt placement is routed by a fixed router and scored like a route result, Cypress-style. An external router can be the probe: `--probe NAME --probe-command TEMPLATE` (or `probe=NAME,probe_command=TEMPLATE` in an `--arm`, without commas), run sandboxed as a route method.
 - **Joint metrics** (`--kinds joint`: place and route in one output, from the place task's input).
