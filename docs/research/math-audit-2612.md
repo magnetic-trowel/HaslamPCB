@@ -94,7 +94,7 @@ One commit per bug on `claude/zen-johnson-6x2q6j`, each with a regression test t
 | 5 | `b0688d5` | a boost's v_in is its `vin` net's voltage | `test_place_terms.py` |
 | 6 | `c13cc98` | 500 V row + rate·(V − 500), both copies | `test_board_hazards.py` |
 | 7 | `6a21952` | verdict from `p_holm`. Reporting only: no score or p-value moves; earlier reports that quote a secondary verdict with p_holm ≥ 0.05 overstate it | `bench/tests/test_stats.py` |
-| 8 | `dca7940` | `\d{1,3},\d{1,2}` before a unit letter is a decimal point; `resistance` drops `N%`. `1,000pF` and `32,768kHz` (three digits after the comma) are left as they were | `test_circuit_values.py` |
+| 8 | `dca7940` | `\d{1,3},\d{1,2}` before a unit letter is a decimal point; `resistance` drops `N%`. Follow-up: both notations are read (decimal point with thousands comma, decimal comma with thousands point); `32,768kHz` and other groups the text or the part settles are read, and a group that reads two ways (`1,000pF`, `1.000k`) raises `value_notation_ambiguous` ([hazards](../topics/architecture/hazards.md)) instead of a guess | `test_circuit_values.py`, `test_circuit_brief.py` |
 | 9 | `303ba5e` | amplitudes stay one-sided peaks; the limits they meet are ×√2 (`criteria.PEAK_PER_RMS`: `observe.cm_v_lim`, `spectrum.cispr_b_amp`), `emission.cable_E` reports the RMS field, and the placer's cable budget follows (2.64 -> 3.73 µA) | `test_physics_criteria.py`, `test_intent.py` |
 | 10 | `d1be85b` | `rankscore` writes a `log` list; a flagged element decides at a difference of ln(1 + margin) | `tools/haslamres/tests/test_restart_rank_score.py` |
 | 11 | `33e8ea2` | AM62x row keyed to `ddr4`; LPDDR4 row at 22 mm | `test_bus.py` |

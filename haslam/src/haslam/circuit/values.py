@@ -6,6 +6,12 @@ Everything here is a pure function of one string. Parsers return None when the t
 not say; they never guess a unit (a bare "100" on a capacitor is unreadable, "0.1" is uF by
 the common convention). Callers attach the matched text as evidence.
 
+Numbers are read in both notations in use: a decimal point with a thousands comma ("4.7uF",
+"1,000,000pF") and a decimal comma with a thousands point ("4,7uF", "1.000.000pF"). A group that
+is a decimal in one and thousands in the other ("4,700pF") is settled by the part where it can be
+("32,768kHz" is the watch crystal) and otherwise reported by `ambiguity`, not guessed (the brief
+lists these; haslam.board_hazards raises value_notation_ambiguous).
+
 - `capacitance`, `resistance`, `inductance`, `frequency`: SI values from a value field
   ("100nF/50V", "4u7", "0R05", "10uH 3A", "32.768kHz").
 - `rated_voltage`: a capacitor's voltage rating ("10uF 25V") or a field ("Voltage": "16V").
@@ -41,20 +47,89 @@ _METRIC_RE = re.compile(r'(\d{4})Metric', re.I)
 # group for parsers elsewhere (current ratings, net voltages); put a lookbehind excluding '.' before it.
 NUM = r'(\d+(?:\.\d+)?|\.\d+)'
 
-# a decimal comma ('4,7uF', '0,1uF', '1,5k'): one or two digits after the comma and a unit letter next. Three
-# digits ('1,000pF') could be a thousands separator and four before it a package code ('0603,10k'): left alone.
-_DEC_COMMA = re.compile(r'(?<![\w.,])(\d{1,3}),(\d{1,2})(?=\s*[a-zA-ZΩ])')
-_TOL = re.compile(r'[±+\-]*\d+(?:\.\d+)?\s*%')      # a tolerance ('1%', '±5 %') is not the value
+# Digit separators. Value fields are written in two notations: '4.7uF' / '1,000pF' (decimal point, thousands
+# comma) and '4,7uF' / '1.000pF' (decimal comma, thousands point). What the text itself settles is settled here:
+# - both separators: the last one is the decimal mark ('1,234.5', '1.234,5');
+# - the same separator twice or more: thousands ('1,000,000', '1.000.000');
+# - a comma then one, two, or four and more digits: a decimal comma ('4,7uF', '0,47', '3,5795MHz'), when a unit
+#   letter follows (a comma between fields still separates: '10uF,25V', 'C1,10uF', '0603,10k');
+# - a zero before the comma: a decimal comma ('0,125');
+# One separator and exactly three digits after a non-zero start ('1,000pF', '4.700nF', '32,768kHz') is one of the
+# two notations and the text does not say which: _group finds it and each parser reads it both ways (_pick).
+_MIXED_US = re.compile(r'(?<![\w.,])(\d{1,3}(?:,\d{3})+)(\.\d+)')
+_MIXED_EU = re.compile(r'(?<![\w.,])(\d{1,3}(?:\.\d{3})+),(\d+)(?![\d.,])')
+_MULTI = re.compile(r'(?<![\w.,])\d{1,3}([.,])\d{3}(?:\1\d{3})+(?![\d.,])')
+_DEC_COMMA = re.compile(r'(?<![\w.,])(\d{1,3}),(\d{1,2}|\d{4,})(?=\s*[a-zA-ZΩ])')
+_ZERO_COMMA = re.compile(r'(?<![\w.,])0,(\d+)(?![\d.,])')
+_GROUP = re.compile(r'(?<![\w.,])([1-9]\d{0,2})([.,])(\d{3})(?![\d.,])')
+_TOL = re.compile(r'[±+\-]*\d+(?:[.,]\d+)?\s*%')      # a tolerance ('1%', '±5 %', '0,1%') is not the value
 
 
 def _norm(text: str | None) -> str:
-    return _DEC_COMMA.sub(r'\1.\2', (text or '').translate(_MICRO).strip())
+    v = (text or '').translate(_MICRO).strip()
+    v = _MIXED_US.sub(lambda m: m.group(1).replace(',', '') + m.group(2), v)
+    v = _MIXED_EU.sub(lambda m: m.group(1).replace('.', '') + '.' + m.group(2), v)
+    v = _MULTI.sub(lambda m: m.group(0).replace(m.group(1), ''), v)
+    v = _ZERO_COMMA.sub(r'0.\1', v)
+    return _DEC_COMMA.sub(r'\1.\2', v)
+
+
+def _group(v: str):
+    """(decimal reading, thousands reading, the group's text, its separator) of a normalised text holding a
+    digit group that could be either ('1,000pF' -> '1.000pF', '1000pF'), else None."""
+    m = _GROUP.search(v)
+    if not m:
+        return None
+    return (_GROUP.sub(r'\1.\3', v), _GROUP.sub(r'\1\3', v), m.group(0), m.group(2))
+
+
+# Frequencies a crystal or oscillator value names (Hz): the watch crystal, UART, USB, audio, video and radio
+# references, and the round MHz values. A reading that lands on one of them is the one meant.
+_STD_HZ = (32.768e3, 1.8432e6, 2.048e6, 2.4576e6, 3.2768e6, 3.579545e6, 3.6864e6, 4.096e6, 4.194304e6, 4.433619e6,
+           4.9152e6, 6.144e6, 7.3728e6, 8.192e6, 9.8304e6, 11.0592e6, 11.2896e6, 12.288e6, 13.56e6, 14.31818e6,
+           14.7456e6, 16.384e6, 16.9344e6, 18.432e6, 19.2e6, 19.6608e6, 22.1184e6, 22.5792e6, 24.576e6, 27.12e6,
+           33.333e6, 38.4e6, 49.152e6) + tuple(k * 1e6 for k in (1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 25, 26, 27, 30, 32,
+                                                                 40, 48, 50, 100, 125))
+_F_PLAUSIBLE = (1e3, 300e6)       # Hz: what a crystal or oscillator part is made for
+
+
+def _pick(kind, core, text):
+    """(value, ambiguity) of one quantity: core's reading of the text, and for a digit group the text does not
+    settle (_group) how it was read: None when both notations give the same value or the context makes one
+    obvious, else {'text', 'decimal', 'thousands', 'taken', 'why'}.
+    - a frequency: the reading that is a standard crystal frequency, else the only one a crystal can have
+      ('32,768kHz' is 32.768 kHz, '32,768Hz' is 32768 Hz, '4.096MHz' is 4.096 MHz);
+    - a point: read as a decimal point, which is how KiCad's own values and most value fields write it, and
+      reported so the author can confirm;
+    - a comma: not read (None): 1000 times apart, and neither notation is the common one."""
+    v = _norm(text)
+    g = _group(v)
+    if g is None:
+        return core(v), None
+    d, t = core(g[0]), core(g[1])
+    if d == t:                        # the group is not this quantity's number
+        return d, None
+    if kind == 'frequency' and d and t:
+        sd, st = (any(abs(x - s) <= 2e-4 * s for s in _STD_HZ) for x in (d, t))
+        pd, pt = (_F_PLAUSIBLE[0] <= x <= _F_PLAUSIBLE[1] for x in (d, t))
+        if sd != st:
+            return (d if sd else t), None
+        if not sd and pd != pt:
+            return (d if pd else t), None
+    taken = d if g[3] == '.' else None
+    why = ("read with a decimal point" if taken is not None else
+           "not read: a decimal comma and a thousands comma are both in use")
+    return taken, {'text': g[2], 'decimal': d, 'thousands': t, 'taken': taken, 'why': why}
 
 
 # ------------------------------------------------------------------ component values
 def capacitance(text: str | None) -> float | None:
-    """Farads from a capacitor value ('100nF', '0.1uF/16V', '.1uF', '4u7', '22p', '1µF', '0.1')."""
-    v = _SEP.sub(' ', _norm(text))
+    """Farads from a capacitor value ('100nF', '0.1uF/16V', '.1uF', '4u7', '22p', '1µF', '0.1', '4,7uF')."""
+    return _pick('capacitance', _capacitance, text)[0]
+
+
+def _capacitance(v: str) -> float | None:
+    v = _SEP.sub(' ', v)
     if not v:
         return None
     mult = {'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'U': 1e-6, 'N': 1e-9, 'P': 1e-12}
@@ -81,7 +156,11 @@ def resistance(text: str | None) -> float | None:
     '1% 4.7k').
 
     Package codes are removed first so '10k/0402' does not read as 0.0402 ohm."""
-    v = _norm(text).replace('Ω', 'R').replace('Ohm', 'R').replace('ohm', 'R').replace('OHM', 'R')
+    return _pick('resistance', _resistance, text)[0]
+
+
+def _resistance(v: str) -> float | None:
+    v = v.replace('Ω', 'R').replace('Ohm', 'R').replace('ohm', 'R').replace('OHM', 'R')
     v = _PKG_RE.sub(' ', _SEP.sub(' ', _TOL.sub(' ', v)))
     if not v.strip():
         return None
@@ -108,7 +187,11 @@ def resistance(text: str | None) -> float | None:
 
 def inductance(text: str | None) -> float | None:
     """Henries from an inductor value ('10uH', '4.7 uH', '2u2', '33n', 'IND_2.2UH_20%')."""
-    v = _SEP.sub(' ', _norm(text))
+    return _pick('inductance', _inductance, text)[0]
+
+
+def _inductance(v: str) -> float | None:
+    v = _SEP.sub(' ', v)
     if not v:
         return None
     mult = {'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'm': 1e-3}
@@ -125,8 +208,12 @@ def inductance(text: str | None) -> float | None:
 
 
 def frequency(text: str | None) -> float | None:
-    """Hertz from a crystal or oscillator value ('8MHz', '32.768kHz', '32768Hz', '32k768', '12M')."""
-    v = _SEP.sub(' ', _norm(text))
+    """Hertz from a crystal or oscillator value ('8MHz', '32.768kHz', '32768Hz', '32k768', '12M', '32,768kHz')."""
+    return _pick('frequency', _frequency, text)[0]
+
+
+def _frequency(v: str) -> float | None:
+    v = _SEP.sub(' ', v)
     m = re.search(r'(\d+(?:\.\d+)?|\.\d+)\s*([kKmMgG])?[hH][zZ]', v)
     if m:
         return float(m.group(1)) * {None: 1.0, 'k': 1e3, 'K': 1e3, 'm': 1e6, 'M': 1e6, 'g': 1e9, 'G': 1e9}[m.group(2)]
@@ -140,8 +227,12 @@ def frequency(text: str | None) -> float | None:
 
 
 def rated_voltage(text: str | None) -> float | None:
-    """A voltage rating from a value or field ('10uF 25V', '100n/50V', '6.3V', '16 V')."""
-    v = _SEP.sub(' ', _norm(text))
+    """A voltage rating from a value or field ('10uF 25V', '100n/50V', '6.3V', '16 V', '6,3V')."""
+    return _pick('rated_voltage', _rated_voltage, text)[0]
+
+
+def _rated_voltage(v: str) -> float | None:
+    v = _SEP.sub(' ', v)
     m = re.search(r'(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*[vV](?![a-zA-Z0-9])', v)
     if m:
         return float(m.group(1))
@@ -149,6 +240,20 @@ def rated_voltage(text: str | None) -> float | None:
     if m:
         return float(f"{m.group(1)}.{m.group(2)}")
     return None
+
+
+_KINDS = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'), 'inductance': (_inductance, 'H'),
+          'frequency': (_frequency, 'Hz'), 'rated_voltage': (_rated_voltage, 'V')}
+
+
+def ambiguity(text: str | None, kind: str) -> dict | None:
+    """How a value's digit group was read when the text does not settle its notation, for the quantity `kind`
+    (capacitance, resistance, inductance, frequency, rated_voltage): {'text': '4,700', 'decimal': 4.7e-12,
+    'thousands': 4.7e-9, 'taken': None | value, 'why', 'unit'}, else None. '4,700pF' is 4.7 pF with a decimal
+    comma and 4.7 nF with a thousands comma; 'taken' is what the parser returned (None: the value is unread)."""
+    core, unit = _KINDS[kind]
+    a = _pick(kind, core, text)[1]
+    return dict(a, unit=unit) if a else None
 
 
 # ------------------------------------------------------------------ net names
