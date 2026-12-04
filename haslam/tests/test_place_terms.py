@@ -228,6 +228,19 @@ def test_ownership_calibration_matches_reliability():
     assert all(b > a for a, b in zip(q, q[1:]))
 
 
+def test_boost_loss_split_uses_the_input_rail_not_the_switched_bus():
+    """A boost's excite V is its output bus (haslam.circuit.structures); its duty needs the input rail. With
+    the output as V_in the duty read 0.1 and the diode took 0.3 W of 0.5 W instead of 0.12 W."""
+    b, brief = buck_board(p_w=0.5)
+    brief['structures'][0].update({'class': 'boost', 'rail': 'VOUT', 'vin': '3V3', 'vout': 'VOUT',
+                                   'excite': {'V': 12.0, 'I': 1.0, 't_sw_ns': 5.0}})
+    T = _terms(b, brief)
+    th = T.thermal
+    got = {T.bv.parts[i].ref: p for i, p in zip(th.src, th.P)}
+    want = PR.converter_loss_split(0.5, 3.3, 12.0, 1.0, True, True, False)
+    assert got == pytest.approx({'U1': want['ic'], 'D2': want['diode'], 'L1': want['inductor']})
+
+
 def test_loss_split_sums_to_total():
     sp = PR.converter_loss_split(5.4, 50.0, 12.0, 3.3, has_diode=True)
     assert sum(sp.values()) == pytest.approx(5.4)
