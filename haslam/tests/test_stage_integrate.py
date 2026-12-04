@@ -56,6 +56,14 @@ def test_module_files_by_board_id(tmp_path):
     assert SI.module_files(tmp_path / "boards" / "board-b" / "x.kicad_pcb", root) == []
 
 
+def test_module_files_unreadable_root_raises(tmp_path):
+    """A module folder the run cannot see (a sandbox mounts /var/tmp empty) fails the run instead of quietly giving
+    the default flow."""
+    import pytest
+    with pytest.raises(FileNotFoundError):
+        SI.module_files(tmp_path / "boards" / "board-a" / "x.kicad_pcb", tmp_path / "missing")
+
+
 def test_stage_key_orders():
     good = dict(score=[0, 0, 0.010], cells={})
     worse = dict(score=[0, 0, 0.020], cells={})

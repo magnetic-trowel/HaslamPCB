@@ -44,8 +44,13 @@ SOFT_SUFFIX = ":spread"
 def module_files(input_path, root):
     """The stage modules for a board: `root`/*.module.json, else `root`/<name>/*.module.json for the nearest ancestor
     directory of `input_path` whose name (or its part before a last ".") is a folder in `root` (a haslamres task: the
-    board id)."""
+    board id). A `root` that is no readable folder raises: an arm whose modules cannot be seen (a path the run's
+    sandbox does not bind, e.g. under /var/tmp, which haslambench's sandbox mounts empty) must fail, not run the
+    default flow as if no cell had a module."""
     root = Path(root)
+    if not root.is_dir():
+        raise FileNotFoundError(f"stage_modules: {root} is not a folder this process can read (inside a haslambench "
+                                "sandbox only the method's code and $HASLAM_HOME are readable)")
     own = sorted(root.glob("*.module.json"))
     if own:
         return own
