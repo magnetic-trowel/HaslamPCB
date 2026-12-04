@@ -188,6 +188,54 @@ def test_jobs_jsonl_carries_per_job_resources(kq, tmp_path):
     assert (rows["y"]["mem_mb"], rows["y"]["disk_mb"]) == (1024, 1024)
 
 
+def test_submit_and_set_refuse_resources_the_daemon_cannot_add_up(kq, tmp_path):
+    import argparse
+    for bad in (dict(cpus=float("nan")), dict(cpus=float("inf")), dict(cpus=-1000.0), dict(mem="0"),
+                dict(timeout="0s"), dict(prio=10 ** 30)):
+        with pytest.raises(SystemExit):
+            submit(kq, "true", **bad)
+    f = tmp_path / "jobs.jsonl"
+    for line in ('{"cmd": "true", "cpus": -1000, "mem": "0"}', '{"cmd": "true", "cpus": NaN}',
+                 '{"cmd": "true", "cpus": Infinity}', '{"cmd": "true", "timeout": "1e999d"}', '{"cmd": "true", "cpus": null}'):
+        f.write_text('{"cmd": "true", "name": "fine"}\n' + line + "\n")
+        with pytest.raises(SystemExit):
+            submit(kq, None, command=[], jobs=str(f))
+    assert kq.db().execute("SELECT COUNT(*) FROM jobs").fetchone()[0] == 0       # nothing written, not even the good line
+    submit(kq, "true", name="q")
+    ns = dict(ids=["1"], owner=None, tag=None, timeout=None, mem=None, cpus=None, running=False)
+    for bad in (dict(cpus="nan"), dict(cpus="0x"), dict(cpus="infx"), dict(mem="0"), dict(timeout="0s")):
+        with pytest.raises(SystemExit):
+            kq.cmd_set(argparse.Namespace(**dict(ns, **bad)))
+    with pytest.raises(SystemExit):
+        kq.cmd_prio(argparse.Namespace(prio=10 ** 30, ids=["1"], owner=None, tag=None))
+    j = kq.db().execute("SELECT * FROM jobs").fetchone()
+    assert (j["cpus"], j["mem_mb"], j["timeout_s"], j["prio"]) == (1.0, 50, 60, 0)
+
+
+def test_a_job_the_daemon_cannot_start_fails_alone_and_the_queue_goes_on(kq):
+    d = kq.Daemon()
+    submit(kq, "true", name="nan")
+    submit(kq, "true", name="env")
+    submit(kq, "true", name="good")
+    # rows the CLI now refuses, as an older one wrote them: NaN cpus is stored as NULL; an env start() cannot parse
+    d.c.execute("UPDATE jobs SET cpus=NULL WHERE name='nan'")
+    d.c.execute("UPDATE jobs SET env='{' WHERE name='env'")
+    d.c.commit()
+    drive(kq, d, lambda: all(s not in kq.ACTIVE for s in states(d).values()))
+    assert states(d) == {"nan": "failed", "env": "failed", "good": "ok"}
+    notes = dict(d.c.execute("SELECT name, note FROM jobs").fetchall())
+    assert "check_limits" in notes["nan"] and "--cpus None" in notes["nan"]
+    assert "could not start" in notes["env"]
+
+
+def test_config_set_parses_booleans(kq, capsys):
+    import argparse
+    kq.cmd_config(argparse.Namespace(set=["squeeze=False", "heavy_boost=true"]))
+    assert kq.config()["squeeze"] is False and kq.config()["heavy_boost"] is True
+    with pytest.raises(SystemExit):
+        kq.cmd_config(argparse.Namespace(set=["squeeze=nope"]))
+
+
 def test_kill_reaches_children_in_their_own_session(kq, tmp_path):
     # without a scope (cgroup off) only the process group is killed; with one, the whole scope
     d = kq.Daemon()

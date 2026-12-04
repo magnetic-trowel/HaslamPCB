@@ -10,6 +10,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from .consts import CANCELLING, GB, MEM_BINS, TICK
 from .cpu import adapt_runq_q, burst_fits, quantile
 from .forecast import last_mile
@@ -17,7 +18,7 @@ from .gitsnap import drop_worktree, git, ref
 from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_alive, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
 from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, salvage_scratch, scratchdir, write_trace
-from .units import active_for, fdur, fgb, frozen_for, times
+from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
 def salvage_dir(j):
@@ -173,7 +174,7 @@ class Daemon:
             if now - tr[0] >= 10:
                 tr[0] = now
                 tr[1].append(rss)
-            self.check(j, rss, now, cfg, self.disk.get(j["id"], 0.0), lease=lease_on and j["id"] in self.cgroups)
+            self.guard(j, self.check, rss, now, cfg, self.disk.get(j["id"], 0.0), lease=lease_on and j["id"] in self.cgroups)
         self.sample_cpu(cfg, now, running, usage)
         for jid, mb in list(self.squeezed_add.items()):
             c.execute("UPDATE jobs SET squeezed_mb=squeezed_mb+? WHERE id=?", (mb, jid))
@@ -876,7 +877,8 @@ class Daemon:
         q = self.runq_q or cfg["runq_q"]
         fresh = sum(j["cpus"] for j in c.execute("SELECT cpus FROM jobs WHERE state='running' AND started>?", (now - 60,)))
         cpu_room = min(cpu_room, cfg["threads"] - cfg["reserve_cpu"] - quantile(win, q) - fresh)
-        queued = c.execute("SELECT * FROM jobs WHERE state='queued' AND not_before<=?", (now,)).fetchall()
+        queued = [j for j in c.execute("SELECT * FROM jobs WHERE state='queued' AND not_before<=?", (now,)).fetchall()
+                  if self.guard(j, check_limits)]   # a row from an older CLI or written by hand
         running = c.execute("SELECT * FROM jobs WHERE state='running'").fetchall()
         pool = len(job_cpus(cfg) or ()) or cfg["threads"] - cfg["reserve_cpu"]
         # a filler starts when CPUs are spare right now (all threads ready to run, idle priority included, below
@@ -925,7 +927,7 @@ class Daemon:
                 self.cpu_waiting = any(self.need_mb(j, cfg) <= mem_room and j["cpus"] > cpu_room for j in queued[:50])
                 break
             queued.remove(fit)
-            if self.start(fit, cfg):
+            if self.guard(fit, self.start, cfg):
                 if fit["qos"] == "batch" and self.is_filler(fit, cfg):
                     fill[0] += fit["cpus"]
                     fill[1] += fit["cpus"]            # its threads appear as it starts up
@@ -1106,6 +1108,19 @@ class Daemon:
         dlog(f"start #{j['id']} attempt {j['attempt']} pid {p.pid} mem {fgb(j['mem_mb'])} "
              f"{'timed' if timed else 'batch'} {j['name'] or j['cmd'][:60]}")
         return True
+
+    def guard(self, j, step, *args, **kw):
+        """step(j, ...) for one job. A job that makes it raise (a bad row, a bug) is stopped and failed with the error
+        as its note, and the tick goes on: one such row used to stop the daemon, and every session's jobs with it."""
+        try:
+            return step(j, *args, **kw)
+        except sqlite3.OperationalError:
+            raise                   # a busy database is no fault of the job's: run() retries the tick
+        except Exception as e:  # noqa: BLE001
+            dlog(f"#{j['id']}: {step.__name__} failed, failing the job:\n{traceback.format_exc()}")
+            if j["pid"] or j["id"] in self.popen:
+                self.kill(j, "failed")
+            self.finish_fail(j, "failed", f"haslamq could not {step.__name__} this job: {e}")
 
     def kill(self, j, reason, requeue=False, grace=None):
         """Stop a job in the background (stop_job): SIGTERM, kill_grace_s (preempt_grace_s when it is requeued) for it

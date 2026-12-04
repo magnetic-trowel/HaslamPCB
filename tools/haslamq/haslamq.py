@@ -24,7 +24,7 @@ import sys
 import time
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))   # haslamqlib sits next to this file
 from haslamqlib.consts import CANCELLING, GB, MEM_BINS, TICK  # noqa: E402
-from haslamqlib.units import parse_cpus, parse_size, parse_dur, fgb, fdur, frozen_for, active_for, times  # noqa: E402
+from haslamqlib.units import check_limits, parse_cpus, parse_size, parse_dur, fgb, fdur, frozen_for, active_for, times  # noqa: E402
 from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, pooled_headroom, max_rise, pearson, owner_correlation, warm_headroom, lease_plan, adapt_z, adapt_hold  # noqa: E402
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
@@ -113,6 +113,17 @@ def cmd_submit(a):
             print(f"haslamq: hint: this looks like it needs KiCad, but neither the command nor this shell loads its environment "
                   f"(HASLAM_KICAD_WRAP unset): it would fail at once with PcbnewError. Add --kicad to source "
                   f"{config()['kicad_env']} inside the job.", file=sys.stderr)
+    jobs = []   # every job parsed and checked before anything is written: one bad line refuses the lot
+    for i, cmd in enumerate(cmds):
+        o = dict(cmd) if isinstance(cmd, dict) else {"cmd": cmd}
+        try:
+            jobs.append(check_limits(dict(
+                cmd=f". {shlex.quote(kicad_env)} && {o['cmd']}" if kicad_env else o["cmd"], name=o.get("name") or a.name,
+                cpus=float(o.get("cpus", a.cpus)), mem_mb=int(parse_size(o.get("mem", a.mem)) / (1 << 20)),
+                disk_mb=int(parse_size(o.get("disk", a.disk)) / (1 << 20)), timeout_s=parse_dur(o.get("timeout", a.timeout)),
+                prio=int(o.get("prio", a.prio)), qos=qos(o.get("class", a.qos)))))
+        except (ValueError, TypeError, OverflowError) as e:
+            sys.exit(f"haslamq: job {i + 1}: {e}; nothing submitted")
     snap, why = (None, "--live") if a.live else snapshot_or_why(a.cwd or os.getcwd())
     if snap is None:
         snap = dict(root=None, branch=None, sha=None, rel=None)
@@ -123,18 +134,13 @@ def cmd_submit(a):
     me = current_session()
     S.register(c, me)
     c.execute("BEGIN")
-    for i, cmd in enumerate(cmds):
-        o = dict(cmd) if isinstance(cmd, dict) else {"cmd": cmd}
-        if kicad_env:
-            o["cmd"] = f". {shlex.quote(kicad_env)} && {o['cmd']}"
+    for i, o in enumerate(jobs):
         cur = c.execute(
             "INSERT INTO jobs(owner,name,tag,cmd,cwd,env,cpus,mem_mb,timeout_s,prio,state,retries_left,submitted,root,branch,sha,rel,links,disk_mb,qos,session)"
             " VALUES(?,?,?,?,?,?,?,?,?,?,'queued',?,?,?,?,?,?,?,?,?,?)",
-            (owner, o.get("name") or a.name, a.tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()),
-             json.dumps(env), float(o.get("cpus", a.cpus)), int(parse_size(o.get("mem", a.mem)) / (1 << 20)),
-             parse_dur(o.get("timeout", a.timeout)), int(o.get("prio", a.prio)), a.retries, now + i * 1e-6,
-             snap["root"], snap["branch"], snap["sha"], snap["rel"], json.dumps(a.link or []),
-             int(parse_size(o.get("disk", a.disk)) / (1 << 20)), qos(o.get("class", a.qos)), me))
+            (owner, o["name"], a.tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()), json.dumps(env), o["cpus"],
+             o["mem_mb"], o["timeout_s"], o["prio"], a.retries, now + i * 1e-6, snap["root"], snap["branch"], snap["sha"],
+             snap["rel"], json.dumps(a.link or []), o["disk_mb"], o["qos"], me))
         ids.append(cur.lastrowid)
     c.execute("COMMIT")
     c.commit()
@@ -674,6 +680,10 @@ def cmd_prio(a):
     c = db()
     if not (a.ids or a.owner or a.tag):
         sys.exit("give job ids, --owner or --tag")
+    try:
+        check_limits(dict(prio=a.prio))
+    except ValueError as e:
+        sys.exit(f"haslamq: {e}")
     n = 0
     rows = sel_jobs(c, a, ("queued",))
     leave_to_owner(c, rows, a, "reprioritise")
@@ -724,18 +734,18 @@ def cmd_set(a):
     nq = nr = 0
     rows = sel_jobs(c, a, ("queued", "running") if a.running else ("queued",))
     leave_to_owner(c, rows, a, "change")
-    for j in rows:
-        t = int(_new_value(a.timeout, j["timeout_s"], parse_dur)) if a.timeout else j["timeout_s"]
-        if t <= 0:
-            sys.exit(f"#{j['id']}: --timeout must be positive")
-        if j["state"] == "running":
-            nr += c.execute("UPDATE jobs SET timeout_s=?,deadline=started+? WHERE id=? AND state='running'",
-                            (t, t, j["id"])).rowcount
-            continue
-        m = int(_new_value(a.mem, j["mem_mb"] * (1 << 20), parse_size) / (1 << 20)) if a.mem else j["mem_mb"]
-        cp = float(_new_value(a.cpus, j["cpus"], float)) if a.cpus else j["cpus"]
-        if m <= 0 or cp <= 0:
-            sys.exit(f"#{j['id']}: --mem and --cpus must be positive")
+    for j in rows:   # nothing is committed unless every job's new limits pass check_limits
+        try:
+            t = check_limits(dict(timeout_s=int(_new_value(a.timeout, j["timeout_s"], parse_dur)) if a.timeout else j["timeout_s"]))["timeout_s"]
+            if j["state"] == "running":
+                nr += c.execute("UPDATE jobs SET timeout_s=?,deadline=started+? WHERE id=? AND state='running'",
+                                (t, t, j["id"])).rowcount
+                continue
+            m = int(_new_value(a.mem, j["mem_mb"] * (1 << 20), parse_size) / (1 << 20)) if a.mem else j["mem_mb"]
+            cp = float(_new_value(a.cpus, j["cpus"], float)) if a.cpus else j["cpus"]
+            check_limits(dict(mem_mb=m, cpus=cp))
+        except (ValueError, OverflowError) as e:
+            sys.exit(f"haslamq: #{j['id']}: {e}; nothing changed")
         nq += c.execute("UPDATE jobs SET timeout_s=?,mem_mb=?,cpus=? WHERE id=? AND state='queued'",
                         (t, m, cp, j["id"])).rowcount
     c.commit()
@@ -811,7 +821,11 @@ def cmd_config(a):
         k, _, v = kv.partition("=")
         if k not in DEFAULTS:
             sys.exit(f"unknown key {k}; keys: {', '.join(DEFAULTS)}")
-        cfg[k] = type(DEFAULTS[k])(v) if not isinstance(DEFAULTS[k], str) else v
+        d = DEFAULTS[k]
+        try:   # bool("False") is True: booleans are spelled out
+            cfg[k] = v if isinstance(d, str) else {"true": True, "false": False}[v.lower()] if isinstance(d, bool) else type(d)(v)
+        except (KeyError, ValueError):
+            sys.exit(f"haslamq: {k} takes a {type(d).__name__}, not {v!r}")
     if a.set:
         os.makedirs(HOME, exist_ok=True)
         json.dump(cfg, open(CONF, "w"), indent=1)
