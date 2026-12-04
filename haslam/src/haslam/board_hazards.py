@@ -129,7 +129,7 @@ FAB_FLOORS = dict(clearance=0.09, track_width=0.09, hole=0.15, annular=0.10, edg
                   hole_to_hole=0.127)
 
 # IPC-2221B Table 6-1, minimum conductor spacing (mm) by peak voltage between conductors:
-# B1 internal, B2 external uncoated (<= 3050 m). Rows: (upper V, B1, B2); above 500 V per volt.
+# B1 internal, B2 external uncoated (<= 3050 m). Rows: (upper V, B1, B2); above 500 V the last row plus mm per volt above 500.
 # (isolation-creepage.md; EMA reproduction of Table 6-1.) Functional spacing only, not safety.
 IPC2221B = ((15, 0.05, 0.1), (30, 0.05, 0.1), (50, 0.1, 0.6), (100, 0.1, 0.6), (150, 0.2, 0.6),
             (170, 0.2, 1.25), (250, 0.2, 1.25), (300, 0.2, 1.25), (500, 0.25, 2.5))
@@ -143,7 +143,8 @@ def ipc2221b_spacing(volts, external=True):
     for top, b1, b2 in IPC2221B:
         if v <= top:
             return b2 if external else b1
-    return v * IPC2221B_PER_V[1 if external else 0]
+    _, b1, b2 = IPC2221B[-1]              # above 500 V: the 301-500 V value plus the rate per volt above 500
+    return (b2 if external else b1) + (v - IPC2221B[-1][0]) * IPC2221B_PER_V[1 if external else 0]
 
 
 def project_severities(board_path):
