@@ -69,7 +69,7 @@ def scales(front, keys):
     return ideal, nadir
 
 
-def pick(front, aspiration=None, keys=None, disagreement=None):
+def pick(front, aspiration=None, keys=None, disagreement=None, resolution=None):
     """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive).
 
     disagreement: a vector judged the same way (the default flow's stage, a stated baseline). Given, each objective
@@ -77,12 +77,14 @@ def pick(front, aspiration=None, keys=None, disagreement=None):
     absurd trial cannot move the pick); a member worse than d on an axis is allowed (its scaled value exceeds 1 past
     the aspiration), an axis on which d is not worse than the ideal has no scale and takes no part. detail["nash"] is
     then the Nash-product pick: the member maximising prod(d_i - f_i) among those better than d on every scaled axis
-    (None if there is none)."""
+    (None if there is none). resolution (as archive's): an axis whose whole span (far - ideal) is within the judge's
+    resolution of its values carries no information the judge can tell apart and takes no part (it is "flat"):
+    scaled by its own span, a difference of noise size would count as much as a real one on another axis."""
     keys = keys or keys_of(front + ([disagreement] if disagreement else []))
     ideal, nadir = scales(front, keys)
     far = {k: _v(disagreement, k) for k in keys} if disagreement else nadir
     asp = {k: (aspiration or {}).get(k, ideal[k]) for k in keys}
-    live = [k for k in keys if far[k] > ideal[k]]
+    live = [k for k in keys if far[k] - ideal[k] > _res(resolution, k) * max(abs(far[k]), abs(ideal[k]))]
     best, detail = None, None
     for i, p in enumerate(front):
         s = {k: (_v(p, k) - asp[k]) / (far[k] - ideal[k]) for k in live}
@@ -214,7 +216,7 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     front = [vecs[i] for i in idx]
     asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
     dv = clean(vector(disagreement, k_dev, layers)) if disagreement else None
-    pi, det = pick(front, asp, keys, dv)
+    pi, det = pick(front, asp, keys, dv, resolution)
     ki = knee(front, keys)
     nb = neighbours(front, pi, keys)
     out = dict(objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),

@@ -76,3 +76,12 @@ def test_a_disagreement_point_scales_the_pick_and_gives_the_nash_pick():
     assert d1["nash"] == 1                                                          # (4-2)(4-1.5) = 5 is the largest
     assert F.pick(front, {"u": 1.0}, disagreement={"W": 0.5, "u": 0.5})[1]["nash"] is None   # nobody improves on d
     assert F.pick(front, {"u": 1.0})[1]["nash"] is None and F.pick(front, {"u": 1.0})[1]["scale"] == "front nadir"
+
+
+def test_an_axis_the_judge_cannot_resolve_takes_no_part_in_the_pick():
+    """W.rest differs by 1 % across the front (inside the judge's 2.5 %): scaled by its own span it would count like a
+    3x difference in overshoot and decide the pick."""
+    front = [{"W.rest": 1.000, "u.overshoot": 3.0}, {"W.rest": 1.010, "u.overshoot": 1.0}]
+    assert F.pick(front, {"u.overshoot": 1.0})[1]["flat"] == []
+    i, d = F.pick(front, {"u.overshoot": 1.0}, resolution={"W.rest": 0.025})
+    assert i == 1 and d["flat"] == ["W.rest"] and d["binding"] == "u.overshoot"
