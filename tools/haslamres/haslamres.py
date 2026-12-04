@@ -34,6 +34,7 @@ import math
 import os
 import re
 import resource
+import shlex
 import shutil
 import signal
 import sqlite3
@@ -724,7 +725,12 @@ def _fill(need, cost, k):
 
 
 # ------------------------------------------------------------------ experiments
+NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")   # experiment and arm names: directory names, queue owners, unit names
+
+
 def exp_dir(name):
+    if not NAME_RE.fullmatch(name):
+        raise SystemExit(f"experiment name {name!r}: letters, digits, - _ . (not starting with - _ .)")
     return STORE / "experiments" / name
 
 
@@ -1035,8 +1041,8 @@ def cmd_exp_submit(a):
             # each method with its attempt (ID@N): a job runs --attempt for bare ids, so a chunk
             # of later attempts would otherwise re-run attempt 0 (multi-attempt experiments ran
             # attempt 0 only)
-            sel = "" if len(chunks) == 1 else "".join(f" --method {m}@{att}" for m, att in ch)
-            jobs.append(dict(cmd=f"{py} {script} job --experiment {a.name} --board {bid}{sel}",
+            sel = [] if len(chunks) == 1 else [w for m, att in ch for w in ("--method", f"{m}@{att}")]
+            jobs.append(dict(cmd=shlex.join([str(py), str(script), "job", "--experiment", a.name, "--board", bid, *sel]),
                              name=f"{a.name}:{bid}" + (f":{i}" if len(chunks) > 1 else ""),
                              cpus=max([2] + [method_cpus(ms[m]) for m, _ in ch]),
                              mem=est["mem"], disk=est["disk"], timeout=est["timeout"], size_mb=est["size_mb"],
@@ -1105,7 +1111,7 @@ def parse_arm(spec):
     """'name:k=v,k=v' (or 'name:' for the commit alone) -> (name, ['k=v', ...])."""
     name, _, kvs = spec.partition(":")
     sets = [kv for kv in kvs.split(",") if kv]
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or not _ or any("=" not in kv for kv in sets):
+    if not NAME_RE.fullmatch(name) or not _ or any("=" not in kv for kv in sets):
         raise SystemExit(f"--arm {spec!r}: give NAME:KEY=VALUE[,KEY=VALUE...] (NAME: letters, digits, - _ .)")
     return name, sets
 
@@ -1247,7 +1253,7 @@ def cmd_sprint(a):
                                       cpu_cap=getattr(a, "cpu_cap", None)))
     if a.smoke:
         print(f"after the smoke, the rest: haslamres exp submit {a.name} --prio 5")
-    print(f"verdict, once the jobs are done:\n  haslamres exp report {a.name} && haslamres quality {a.name} --control '{ctl['name']}'")
+    print(f"verdict, once the jobs are done:\n  haslamres exp report {a.name}")
 
 
 # ------------------------------------------------------------------ the per-board job
@@ -2966,6 +2972,7 @@ def _haslamq_active(owner):
 
 def cmd_rephysics_timer(a):
     """Submit an experiment's physics re-evaluation hourly (new boards as the experiment finishes them)."""
+    load_exp(a.name)                     # an experiment that exists, so a name fit for a unit name and ExecStart
     repo = main_repo()
     harness, haslam = git(repo, "rev-parse", a.harness), git(repo, "rev-parse", a.haslam)
     tool = ensure_harness(harness, venv=False)[0] / "tools" / "haslamres" / "haslamres.py"  # frozen: nothing can swap it
@@ -3016,8 +3023,8 @@ def cmd_rephysics_submit(a):
         if bid not in rows or missing(e, bid) or not _rephysics_todo(bid, mids, pid):
             continue  # not finished by the experiment yet, or nothing left to measure
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{py} {cd / 'tools' / 'haslamres' / 'haslamres.py'} rephysics-job --board {bid} --harness {harness} "
-                             f"--haslam {haslam} --methods {','.join(sorted(mids))}",
+        jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rephysics-job", "--board", bid,
+                                         "--harness", harness, "--haslam", haslam, "--methods", ",".join(sorted(mids))]),
                          name=f"rephysics-{a.name}:{bid}", cpus=2, mem=f"{1.5 + 0.15 * sz:.1f}G", disk=f"{int(100 + 8 * sz)}M",
                          timeout=f"{int(min(12 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:
@@ -3156,8 +3163,8 @@ def cmd_rescore_submit(a):
         if not todo:
             continue
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{py} {cd / 'tools' / 'haslamres' / 'haslamres.py'} rescore-job --board {bid} --harness {harness} "
-                             f"--methods {','.join(sorted(mids))}",
+        jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rescore-job", "--board", bid,
+                                         "--harness", harness, "--methods", ",".join(sorted(mids))]),
                          name=f"{owner}:{bid}", cpus=2, mem=f"{1.5 + 0.12 * sz + 0.3 * heap_gb(sz):.1f}G",
                          disk=f"{int(200 + 20 * sz)}M", timeout=f"{int(min(24 * 3600, 1800 + len(todo) * (600 + 240 * sz)))}s",
                          prio=a.prio))
@@ -3312,8 +3319,9 @@ def cmd_mfg_submit(a):
         if f"mfg-{a.name}:{bid}" in pending or bid not in rows or not _mfg_todo(bid, mids, eid):
             continue
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{kv / 'bin' / 'python'} {cd / 'tools' / 'haslamres' / 'haslamres.py'} mfg-job --board {bid} --harness {harness} "
-                             f"--methods {','.join(sorted(mids))}" + (" --refill" if a.refill else ""),
+        jobs.append(dict(cmd=shlex.join([str(kv / "bin" / "python"), str(cd / "tools" / "haslamres" / "haslamres.py"), "mfg-job",
+                                         "--board", bid, "--harness", harness, "--methods", ",".join(sorted(mids)),
+                                         *(["--refill"] if a.refill else [])]),
                          name=f"mfg-{a.name}:{bid}", cpus=2, mem=f"{3 + 0.3 * sz:.1f}G", disk=f"{int(300 + 8 * sz)}M",
                          timeout=f"{int(min(4 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:

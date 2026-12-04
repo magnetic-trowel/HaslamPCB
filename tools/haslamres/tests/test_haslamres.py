@@ -925,3 +925,23 @@ def test_a_killed_or_never_run_board_counts_against_its_arm(tmp_path, monkeypatc
     line = next(ln for ln in haslamres.paired_table(rows, "a", ["a", "b"], {}) if ln.startswith("| b |"))
     assert line.startswith("| b | 4 | 1 not finished: not_run 1 / 3 not finished: killed_oom 1, not_run 2 | 1 |")
     assert "| 0.750 → 0.250 | +0 / −2 |" in line
+
+
+def test_an_experiment_name_is_a_plain_directory_name(tmp_path, monkeypatch):
+    """PoC: `exp create '../../escaped; touch PWNED #'` wrote experiment.json outside the store and queued
+    '; touch PWNED #' in every job's command line. A name is checked where it becomes a path, before anything is written."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "s")
+    for bad in ("../../escaped; touch PWNED #", "..", "-x", "a/b", "a b", "a\nb", ""):
+        try:
+            haslamres.exp_dir(bad)
+            raise AssertionError(bad)
+        except SystemExit:
+            pass
+    for ok in ("control-w48", "legality-ab-place", "hotloop-choose-smoke-1a2b3c4", "j10-joint-window2", "v1.2_x"):
+        assert haslamres.exp_dir(ok) == tmp_path / "s" / "experiments" / ok
+    try:
+        haslamres.cmd_exp_create(type("A", (), dict(name="../../escaped; touch PWNED #"))())
+        raise AssertionError("created")
+    except SystemExit:
+        pass
+    assert not list(tmp_path.rglob("experiment.json"))

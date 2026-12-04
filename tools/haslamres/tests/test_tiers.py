@@ -231,7 +231,7 @@ def test_sprint_registers_the_control_recipe_at_the_commit_and_reuses_the_stored
     boards = (suites / "sprint-frontier.txt").read_text().split() + (suites / "sprint-quality.txt").read_text().split()
     assert e.boards.split(",") == boards
     assert s.prio == 5 and s.tier is None and not s.dry_run
-    assert "haslamres exp report x && haslamres quality x --control 'control bridge'" in capsys.readouterr().out
+    assert "verdict, once the jobs are done:\n  haslamres exp report x\n" in capsys.readouterr().out
 
 
 def test_sprint_names_the_arm_code_as_the_control_template_does(monkeypatch, store):
