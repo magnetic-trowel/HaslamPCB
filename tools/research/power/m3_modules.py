@@ -46,11 +46,21 @@ def currents(board_path, cell, facts):
     return dict(vin=vo * io / (vi * eta), vout=io, gnd=io)
 
 
+def _merge(a, b):
+    """b over a, dicts merged key by key."""
+    out = dict(a)
+    for k, v in b.items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("search_dir")
     ap.add_argument("out_dir")
-    ap.add_argument("--facts", default=None)
+    ap.add_argument("--facts", action="append", default=None,
+                    help="folder of <board>.facts.json; repeat to merge several (e.g. the stated loads on the board's "
+                         "connectors and the cell's operating point)")
     ap.add_argument("--boards", nargs="*", default=None)
     ap.add_argument("--netlist", default=None,
                     help="path pattern with {board} (globbed) of a board file with the whole netlist, for the per-pad "
@@ -85,8 +95,10 @@ def main(argv=None):
         roles = {m_["trial"]: r for r, m_ in menu_members(par, objs)}
         lam = exchange_rate(par, objs, min(par, key=lambda p_: p_["values"][iw])["trial"])
         facts = None
-        if a.facts and (Path(a.facts) / f"{board}.facts.json").exists():
-            facts = json.loads((Path(a.facts) / f"{board}.facts.json").read_text())
+        for fd in a.facts or []:                # several folders: merged in order (a later one's entries over an earlier's)
+            fp_ = Path(fd) / f"{board}.facts.json"
+            if fp_.exists():
+                facts = _merge(facts or {}, json.loads(fp_.read_text()))
         trials = {}
         tj = pj.parent / f"{board}.{tag}.trials.jsonl"
         if tj.exists():
@@ -158,12 +170,7 @@ def main(argv=None):
                     dropped=[k for k in vec if k == "u.supply"], shape=(mem.get("ports") or {}).get("shape"),
                     basis="the context-free search's front vector (stage alone): W.stage and each limit's u; no "
                           "thermal terms; u.supply (the controller's own input pin) left out")
-            m["facts"] = dict(facts or {})      # the facts the stage was judged with: the pipeline's judge uses them
-            for k_, v_ in (d.get("facts") or {}).items():
-                if isinstance(v_, dict):
-                    m["facts"][k_] = {**(m["facts"].get(k_) or {}), **{a_: ({**((m["facts"].get(k_) or {}).get(a_) or {}), **b_}
-                                                                         if isinstance(b_, dict) else b_)
-                                                                    for a_, b_ in v_.items()}}
+            m["facts"] = _merge(facts or {}, {k_: v_ for k_, v_ in (d.get("facts") or {}).items() if isinstance(v_, dict)})
             try:
                 nb = b
                 if a.netlist:                   # the board whose netlist carries the loads (a stage judged alone has none)
