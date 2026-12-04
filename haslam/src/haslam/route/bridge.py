@@ -391,6 +391,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                                     settings=settings)
             log(f"freerouting: rc={run.rc} {run.seconds:.1f}s state={run.report.get('final_state')} "
                 f"score={run.report.get('router_score')}")
+            for line in fork_summaries(wd / "freerouting.log"):
+                log(f"freerouting: {line}")
         if run is None:
             pass    # TraceMaker's board is in place
         elif run.ses is None and left() > 25:
@@ -802,6 +804,25 @@ def router_settings(p, opts, repair=False):
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
     return s
+
+
+FORK_SUMMARIES = ("Narrow before ripup:", "Start necked:", "Neck rewiden")
+
+
+def fork_summaries(log_path):
+    """The HaslamPCB fork's one-line summaries in a Freerouting log (narrow_before_ripup, start_necked, neck_rewiden),
+    last of each, so a run's own log says what they did (the Freerouting log stays in the work dir only)."""
+    try:
+        text = Path(log_path).read_text(errors="replace")
+    except OSError:
+        return []
+    last = {}
+    for line in text.splitlines():
+        for key in FORK_SUMMARIES:
+            i = line.find(key)
+            if i >= 0:
+                last[key] = line[i:].strip()
+    return [last[k] for k in FORK_SUMMARIES if k in last]
 
 
 def wide_classes(p, factor):
