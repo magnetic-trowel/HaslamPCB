@@ -180,19 +180,46 @@ def test_free_context_caps_every_limit_at_one():
     assert S._limits_ok(u, {}, S.OTHER, 0.02) == pytest.approx(3.0 - 1.02) and S.margin_u(u, {}) == 3.0   # free: not
 
 
-def test_a_stage_that_cannot_meet_its_limits_is_still_returned_with_what_it_exceeds():
-    rec = lambda t, m, w, **kw: dict(dict(  # noqa: E731
-        trial=t, fidelity="full", cost_W=w, drc_excess=0, margin_u=m, limit_u={"overshoot": m}, knobs={"margin": 1.0},
-        exceeded=[dict(limit="overshoot", u=m, by=m - 1), dict(limit="supply", u=3.0, by=2.0)],
-        resources=dict(taken_mm2={"F.Cu": 10.0}), board=f"t{t}.kicad_pcb"), **kw)
-    rows = [rec(0, 2.5, 0.01), rec(1, 1.4, 0.05), rec(2, 1.4, 0.03), rec(3, 1.1, 0.02, drc_excess=4),
-            dict(trial=4, fidelity="quote", quote_W=0.001)]
-    bm = S.best_margin(rows)
-    assert bm["trial"] == 2 and bm["feasible"] is False and bm["watts"] == 0.03       # most margin, then lower watts
-    assert bm["exceeded"] == [dict(limit="overshoot", u=1.4, by=pytest.approx(0.4), constraint=True),
-                              dict(limit="supply", u=3.0, by=2.0, constraint=False)]
-    assert bm["area_mm2"] == {"F.Cu": 10.0} and bm["board"] == "t2.kicad_pcb"
-    assert S.best_margin([rows[4]]) is None
+def test_a_limit_is_a_graded_objective_not_a_gate():
+    """u = 1.05 on one limit is a little worse than 0.95, not categorically worse: the trial stays legal (only geometry
+    constrains) and its "limits" objective is the graded price."""
+    rec = lambda price, excess: dict(fidelity="full", cost_W=0.01, emission_u=0.2, limit_price=price, margin_u=1.05,  # noqa: E731
+                                     drc_excess=0, other_excess=excess, resources=dict(objective_mm2=1.0))
+    v, c, f = S.objective_values(rec(1.06, 0.03), list(S.OBJECTIVES))
+    assert v == [0.01, 0.2, 1.0, 1.06] and c == [0.0, 0.0] and f == "full"
+    assert S.objective_values(rec(1.06, 0.03), ["watts", "margin"])[1] == [0.0, 0.03]   # the parity study's reading
+    assert S.objective_values(dict(rec(1.0, 0.0), drc_excess=2), list(S.OBJECTIVES))[1] == [2.0, 0.0]   # geometry is hard
+
+
+def test_port_classes_keep_the_best_judged_member_of_each_and_name_the_empty_ones():
+    rec = lambda t, cls, w, lp, fid="full", drc=0: dict(  # noqa: E731
+        trial=t, fidelity=fid, cost_W=w if fid == "full" else None, limit_price=lp, drc_excess=drc,
+        ports=dict(port_class=cls, shape="L"), resources=dict(taken_mm2={"F.Cu": 10.0}), limit_u={"overshoot": lp})
+    rows = [rec(0, "vin-x/vout+x", 0.03, 0.5), rec(1, "vin-x/vout+x", 0.02, 0.9), rec(2, "vin-x/vout+x", 0.05, 0.4),
+            rec(3, "vin-x/vout+y", 0.04, 0.7), rec(4, "vin+y/vout+y", None, None, fid="quote"),
+            rec(5, "vin+x/vout+x", 0.001, 0.1, drc=3)]
+    pc = S.port_classes(rows)
+    assert pc["judged"] == {"vin-x/vout+x": 3, "vin-x/vout+y": 1} and pc["staged_not_judged"] == {"vin+y/vout+y": 1}
+    b = pc["best"]["vin-x/vout+x"]
+    assert b["lowest_watts"]["trial"] == 1 and b["lowest_limits"]["trial"] == 2
+    assert b["lowest_watts"]["area_mm2"] == {"F.Cu": 10.0}
+    assert len(pc["empty"]) == 14 and "vin+y/vout+y" in pc["empty"] and "vin+x/vout+x" in pc["empty"]   # not padded
+    assert pc["note"] == "3 of 4 judged trials are in one class"
+
+
+def test_port_geometry_reads_sides_and_shape_from_the_drawn_stage(tmp_path):
+    from haslam.board.kicad_file import load
+    b = load(_board(tmp_path))                       # C1 (input) at -x of U1, L1 then C2 (output) at +x
+    g = AL.port_geometry(b, CELL, margin=1.0)
+    assert g["vin"]["side"] == "-x" and g["vout"]["side"] == "+x" and g["port_class"] == "vin-x/vout+x"
+    assert g["shape"] == "straight" and g["vout"]["xy"] == [7.5, 0.0]
+    assert g["vout"]["at_boundary"][0] > 7.5 and abs(g["vout"]["at_boundary"][1]) < 1e-6    # on the region's edge
+    by = {fp.ref: fp for fp in b.footprints}
+    by["C2"].x, by["C2"].y = 50.0, 56.0             # the output capacitor moved below the controller: an L
+    for p in by["C2"].pads:
+        p.x, p.y = p.x - 8.0, p.y + 6.0
+    g = AL.port_geometry(b, CELL, margin=1.0)
+    assert g["vout"]["side"] == "+y" and g["shape"] == "L"
 
 
 def test_stage_alone_drc_reference_wants_the_stage_nets_closed_and_no_error():
@@ -216,4 +243,4 @@ def test_area_and_displaced_routing_never_share_a_name():
     assert S.study_resources(on_board) == 1.5 and S.study_resources(alone) == 180.0
     assert S.FREE_OBJECTIVE == {"resources": "area"}
     full = dict(alone, fidelity="full", cost_W=0.01, emission_u=2.0, margin_u=0.4, drc_excess=0, other_excess=0.0)
-    assert S.objective_values(full, list(S.OBJECTIVES))[0] == [0.01, 2.0, 180.0, 0.4]
+    assert S.objective_values(full, ["watts", "emission", "resources", "margin"])[0] == [0.01, 2.0, 180.0, 0.4]

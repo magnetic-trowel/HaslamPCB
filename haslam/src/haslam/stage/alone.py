@@ -151,3 +151,69 @@ def port_facts(board, cell, facts):
         d["I_A"] = [lo / len(refs), typ / len(refs), hi / len(refs)]
         d.setdefault("why", f"stage alone: the output port of {cell.get('id')} (its I_out_A over {len(refs)} output capacitors)")
     return f, refs
+
+
+SIDES = ("+x", "+y", "-x", "-y")           # of the anchor's own (library) frame; KiCad's y points down the board
+
+
+def port_geometry(board, cell, margin=1.0):
+    """Where a synthesized stage takes its input and gives its output, read from the stage as drawn (not from the
+    knobs that made it), in the anchor's library frame (haslam.stage.macro's frame: a rigid move of the stage leaves
+    it unchanged):
+
+    - vin, vout: dict(xy, side, at_boundary): the centroid of the input capacitors' pads on the input net (the
+      output capacitors' on the output net; the inductor's output pad without one), the side of the anchor it lies
+      on (SIDES, by the larger component of its direction from the anchor's centre), and where the ray from the
+      anchor's centre through it leaves the stage region (copper.region_of at `margin`): the port on the boundary;
+    - port_class "vin<side>/vout<side>" and shape: "U" (both on one side), "straight" (opposite sides), "L";
+    - region: the stage region's outline; copper: per copper layer the outline(s) of the stage's own zones and the
+      stage nets' vias' positions (anchor frame, mm).
+    None fields where the cell has no such part."""
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    from haslam.board import transform
+    from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
+    info = stage_info(board, cell)
+    by = {fp.uuid: fp for fp in board.footprints}
+    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high")) or info["fps"][0]
+    loc = lambda x, y: transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)      # noqa: E731
+    R = region_of(board, info, margin)
+
+    def port(uuids, net, fallback=None):
+        pts = [(p.x, p.y) for u in uuids if u in by for p in by[u].pads if p.net == net]
+        if not pts and fallback in by:
+            pts = [(p.x, p.y) for p in by[fallback].pads if p.net == net]
+        if not pts or not net:
+            return None
+        cx, cy = sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)
+        lx, ly = loc(cx, cy)
+        side = ("+x" if lx >= 0 else "-x") if abs(lx) >= abs(ly) else ("+y" if ly >= 0 else "-y")
+        d = math.hypot(cx - anchor.x, cy - anchor.y) or 1.0
+        far = 2.0 * math.hypot(R.bounds[2] - R.bounds[0], R.bounds[3] - R.bounds[1]) + d
+        ray = LineString([(anchor.x, anchor.y), (anchor.x + (cx - anchor.x) / d * far, anchor.y + (cy - anchor.y) / d * far)])
+        hit = ray.intersection(R.exterior)
+        q = max(getattr(hit, "geoms", [hit]), key=lambda g: g.distance(ray.boundary.geoms[0]) if not g.is_empty else -1) \
+            if not hit.is_empty else None
+        return dict(xy=[round(v, 3) for v in (lx, ly)], side=side,
+                    at_boundary=None if q is None or q.is_empty else [round(v, 3) for v in loc(q.centroid.x, q.centroid.y)])
+    vin = port(list(cell.get("caps") or []) + list(cell.get("input_caps") or []), info["vin"], cell.get("controller"))
+    vout = port(list(cell.get("output_caps") or []), info["vout"], cell.get("inductor"))
+    cls = shape = None
+    if vin and vout:
+        cls = f"vin{vin['side']}/vout{vout['side']}"
+        k = (SIDES.index(vout["side"]) - SIDES.index(vin["side"])) % 4
+        shape = {0: "U", 2: "straight"}.get(k, "L")
+    ring = lambda g: [[round(v, 3) for v in loc(x, y)] for x, y in g.exterior.coords]                # noqa: E731
+    copper = {}
+    tag = f"{STAGE_ZONE_PREFIX}{cell.get('id')}:"
+    for z in board.zones:
+        if (z.name or "").startswith(tag) and z.outline is not None:
+            for layer in z.layers or ():
+                copper.setdefault(layer, dict(zones=[], vias=[]))["zones"].append(
+                    dict(net=z.net, outline=[ring(g) for g in getattr(z.outline, "geoms", [z.outline])]))
+    nets = set(info["nets"])
+    from shapely.geometry import Point
+    vias = [[round(v, 3) for v in loc(v_.x, v_.y)] + [v_.net] for v_ in board.vias if v_.net in nets and R.contains(Point(v_.x, v_.y))]
+    hull = unary_union([R])
+    return dict(frame=f"anchor {anchor.ref} library frame, mm", vin=vin, vout=vout, port_class=cls, shape=shape,
+                region=ring(hull), copper=copper, vias=vias)

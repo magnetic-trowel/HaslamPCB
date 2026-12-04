@@ -152,7 +152,7 @@ def judge(a):
                     operating_point_now=__import__("haslam.stage.cells", fromlist=["x"])._operating_point(b, cell, facts))
         if a.only == "front":
             keep = front_without_pickup(rows, (par.get("yardstick") or {}).get("limit_u") or {},
-                                        par.get("objectives") or list(S.OBJECTIVES))
+                                        par.get("objectives") or list(BINARY))
             meta["not_rejudged"] = sorted(r["trial"] for r in rows if r["trial"] not in keep)
             rows = [r for r in rows if r["trial"] in keep]
         if a.limit:
@@ -273,9 +273,22 @@ def _human(dirs, board, cell):
     return None
 
 
-def cell_table(rows, yard, objectives, tol, k_dev=None, human_cap=True):
+BINARY = ("watts", "emission", "resources", "margin")       # the stored searches' objectives (limits as a gate)
+GRADED = ("watts", "emission", "resources", "limits")       # limits as a graded objective, no gate
+
+
+def price_worst(u):
+    """The graded price of a record that kept one worst u per limit: sum of phi(u_worst) over overshoot, pickup and
+    junction temperature (terms.graded on a compact row; exact CVaR 20 % needs u at every corner)."""
+    import search as S
+    from haslam.stage import terms as T
+    return T.graded(dict(limit_u=u or {}), S.OTHER)["_total"]["price"]
+
+
+def cell_table(rows, yard, objectives, tol, k_dev=None, human_cap=True, graded=False):
     """Feasible set, Pareto set, binding limits and the lowest feasible watts of judged trial records against the
-    yardstick view `yard` (compact scoreboard cell). human_cap False: limits capped at 1 (no yardstick term)."""
+    yardstick view `yard` (compact scoreboard cell). human_cap False: limits capped at 1 (no yardstick term).
+    graded: no limit is a gate (every DRC-clean trial is in), and the "limits" objective is price_worst."""
     import search as S
     from haslam.stage import terms as T
     ref_u = dict((yard or {}).get("limit_u") or {}) if human_cap else {}
@@ -288,11 +301,12 @@ def cell_table(rows, yard, objectives, tol, k_dev=None, human_cap=True):
         b = max(S.OTHER, key=lambda k: (u.get(k) or 0.0) / max(1.0, ref_u.get(k, 0.0)))
         r["_bind"] = b if u.get(b) else None
         bind[r["_bind"]] = bind.get(r["_bind"], 0) + 1
-        if r.get("drc_excess", 1) == 0 and r["_excess"] <= 0 and r["_watts"] is not None:
+        r["_price"] = r["limit_price"] if r.get("limit_price") is not None else price_worst(u)
+        if r.get("drc_excess", 1) == 0 and (graded or r["_excess"] <= 0) and r["_watts"] is not None:
             feas.append(r)
     pts = []
     for r in feas:
-        got = dict(watts=r["_watts"], emission=r.get("emission_u", 0.0), margin=r["_margin"],
+        got = dict(watts=r["_watts"], emission=r.get("emission_u", 0.0), margin=r["_margin"], limits=r["_price"],
                    resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"]))
         pts.append(tuple(got[o] for o in objectives))
     par = [feas[i] for i in S.nondominated(pts)]
@@ -301,6 +315,7 @@ def cell_table(rows, yard, objectives, tol, k_dev=None, human_cap=True):
     if yard:
         yw = yard.get("cost_W") if k_dev is None else T.cost_from_terms(T.compact_terms(yard), k_dev)
     return dict(judged=len(rows), feasible=len(feas), pareto=sorted(r["trial"] for r in par), binding=bind,
+                human_price=price_worst((yard or {}).get("limit_u")) if yard else None,
                 best_trial=best and best["trial"], best_W=best and best["_watts"], human_W=yw,
                 ratio=(best["_watts"] / yw) if best and yw else None,
                 infeasible_by={k: sum(1 for r in rows if r.get("drc_excess", 1) == 0 and r["_excess"] > 0
@@ -339,7 +354,7 @@ def report(a):
         new = [r for r in new if r.get("cost_W") is not None]
         pj = Path(a.search_dir) / f"{tag}.pareto.json"
         par = json.loads(pj.read_text()) if pj.exists() else {}
-        objectives = par.get("objectives") or list(S.OBJECTIVES)
+        objectives = par.get("objectives") or list(BINARY)
         y_old = _human(a.human, board, cell) or dict((par.get("yardstick") or {}))
         y_new = _human(a.human_new, board, cell)
         row = dict(board=board, cell=cell, not_rejudged=meta.get("not_rejudged") or [],
@@ -359,6 +374,45 @@ def report(a):
         same = [T.same_bus_volts(r, y_new) for r in new]
         row["bus_V"] = dict(yardstick=(y_new or {}).get("bus_V"), trials_differing=sum(1 for x in same if x is False),
                             trials_unknown=sum(1 for x in same if x is None))
+        tg = cell_table(new, y_new, list(GRADED), a.tol, k_dev=a.k_graded, graded=True)
+        tb = cell_table(new, y_new, list(BINARY), a.tol, k_dev=a.k_graded)
+        pick_b = min(tb["feasible_rows"], key=lambda r: r["_watts"]) if tb["feasible_rows"] else None
+        lw = min(tg["pareto_rows"], key=lambda r: r["_watts"]) if tg["pareto_rows"] else None
+        ll = min(tg["pareto_rows"], key=lambda r: r["_price"]) if tg["pareto_rows"] else None
+        hw, hp = tg["human_W"], tg["human_price"]
+        mem = lambda r: None if r is None else dict(trial=r["trial"], W=r["_watts"], price=r["_price"],   # noqa: E731
+                                                    limit_u=r.get("limit_u"))
+        row["graded"] = dict(
+            k_dev=a.k_graded, basis="phi(u_worst) per limit (the records kept one worst u per limit)",
+            front=tg["pareto"], legal=tg["feasible"], human=dict(W=hw, price=hp),
+            binary_pick=mem(pick_b), binary_pick_on_graded_front=bool(pick_b) and pick_b["trial"] in tg["pareto"],
+            lowest_watts=mem(lw), lowest_limits=mem(ll),
+            front_outside_binary_feasible=[r["trial"] for r in tg["pareto_rows"]
+                                           if r["trial"] not in {x["trial"] for x in tb["feasible_rows"]}],
+            better_than_human_on_both=[r["trial"] for r in tg["pareto_rows"]
+                                       if hw and hp is not None and r["_watts"] <= hw and r["_price"] <= hp])
+        from haslam.stage import front as FR
+        legal = [(f"t{r['trial']}", r) for r in new if r.get("drc_excess", 1) == 0]
+        # the yardstick as a point needs its area and displaced routing too (the stored search measured them)
+        y_pt = dict(y_new, resources=(par.get("yardstick") or {}).get("resources")) if y_new else None
+        fr = FR.summarize(legal, yard=y_pt, k_dev=a.k_graded, resolution=FR.RESOLUTION)
+        op = meta.get("operating_point_now") or {}
+
+        def fix_w(rec):          # the watts a slower edge would cost to bring the worst-corner overshoot to its bound
+            ov, u = ((rec or {}).get("cell_row") or {}).get("overshoot_V") or {}, ((rec or {}).get("limit_u") or {}).get("overshoot")
+            if not (ov.get("worst") and u and op.get("V") and op.get("I") and op.get("f") and op.get("t_i")):
+                return None
+            return T.overshoot_exchange_W(ov["worst"], ov["worst"] / u, op["V"], op["I"], op["f"], op["t_i"])
+        byname = dict(legal)
+        if fr.get("pick"):
+            fr["pick"]["overshoot_fix_W"] = fix_w(byname.get(fr["pick"]["name"]))
+        if fr.get("yardstick"):
+            fr["yardstick"]["overshoot_fix_W"] = fix_w(y_new)
+        if pick_b:
+            fr["binary_pick"] = dict(name=f"t{pick_b['trial']}", on_front=any(m["name"] == f"t{pick_b['trial']}"
+                                                                              for m in fr["members"]),
+                                     vector=FR.clean(FR.vector(pick_b, a.k_graded)))
+        row["front"] = fr
         row["k_dev"] = {}
         for k in ks:
             t = cell_table(new, y_new, objectives, a.tol, k_dev=k)
@@ -378,6 +432,36 @@ def report(a):
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {b['judged']}/{n['judged']} | "
               f"{b['feasible']}/{n['feasible']} ({r['after_cap1']['feasible']}) | {b['pareto']} -> {n['pareto']} | "
               f"{bb(b)} -> {bb(n)} | {f(b['ratio'])} -> {f(n['ratio'])} | {len(r['not_rejudged'])} |")
+    print(f"\nGraded reading (no limit is a gate; K_DEV {a.k_graded:g}; price = sum of phi(u_worst) over overshoot, "
+          f"pickup, junction temperature: a re-grade of stored worst-corner u, not CVaR 20 %):\n")
+    print("| board.cell | human W, price | binary pick: t, W, price | on graded front | graded front (n; outside the "
+          "binary-feasible set) | lowest watts: t, W, price | lowest price: t, W, price | better than human on both |")
+    print("|---|---|---|---|---|---|---|---|")
+    m_ = lambda d: "—" if not d else f"t{d['trial']}, {f(d['W'])}, {f(d['price'])}"   # noqa: E731
+    for r in res:
+        g = r["graded"]
+        print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {f(g['human']['W'])}, {f(g['human']['price'])} | "
+              f"{m_(g['binary_pick'])} | {'yes' if g['binary_pick_on_graded_front'] else 'no'} | "
+              f"{len(g['front'])}; {g['front_outside_binary_feasible']} | {m_(g['lowest_watts'])} | "
+              f"{m_(g['lowest_limits'])} | {len(g['better_than_human_on_both'])} of {len(g['front'])} |")
+    print(f"\nFull-vector fronts (front.py; K_DEV {a.k_graded:g}; every limit its own objective, u = worst corner as "
+          f"stored; strict dominance, the judge's resolution is not measured; pick = reference point with each limit at "
+          f"its bound):\n")
+    print("| board.cell | front n / judged | added per batch (last 4) | pick (binary pick; same?) | pick binds on | "
+          "pick's limits above 1 | knee | yardstick vs front (better on) | W to fix overshoot by a slower edge: pick, "
+          "yardstick |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for r in res:
+        fr = r.get("front") or {}
+        if not fr.get("pick"):
+            continue
+        bp, y = fr.get("binary_pick") or {}, fr.get("yardstick") or {}
+        ex = ", ".join(f"{k_[2:]} {v:.2g}" for k_, v in fr["pick"]["exceeds"].items()) or "none"
+        print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {len(fr['members'])} / {fr['judged']} | "
+              f"{fr['growth_per_batch'][-4:]} | {fr['pick']['name']} ({bp.get('name', '—')}; "
+              f"{'same' if bp.get('name') == fr['pick']['name'] else 'different'}) | {fr['pick']['binding']} | {ex} | "
+              f"{(fr.get('knee') or {}).get('name', '—')} | {y.get('state', '—')} ({', '.join(y.get('best_on') or []) or 'nothing'}) | "
+              f"{f(fr['pick'].get('overshoot_fix_W'))}, {f(y.get('overshoot_fix_W'))} |")
     for r in res:
         if r["bus_V"]["trials_differing"]:
             print(f"\nNOT COMPARABLE: {r['board']} {r['cell']}: {r['bus_V']['trials_differing']} trial(s) were judged at "
@@ -396,30 +480,37 @@ def report(a):
 
 
 def reprice(par, rows, k_dev):
-    """A search's Pareto file under another K_DEV, from its trials' stored terms (no evaluation): every judged
-    trial's watts re-priced (terms.cost_from_terms), the feasible set unchanged (no limit depends on K_DEV), the
-    non-dominated set taken again. Members keep the fields search.py writes. The search itself was steered by the
+    """A search's Pareto file under another K_DEV and with its limits graded, from its trials' stored terms (no
+    evaluation): every judged trial's watts re-priced (terms.cost_from_terms); no limit is a gate (the stored
+    "margin" objective becomes "limits", terms.graded; a record that kept one worst u per limit is graded at it and
+    marked); every DRC-clean judged trial is a candidate and the non-dominated set is taken again. Members keep the fields search.py writes. The search itself was steered by the
     watts of its own K_DEV: the trials it chose to judge are not re-chosen."""
     import search as S
     from haslam.stage import terms as T
-    objectives = par["objectives"]
+    free = par.get("context") == "free"
+    # limits graded, not a gate: the stored "margin" objective becomes "limits", every DRC-clean judged trial is in
+    objectives = ["limits" if o == "margin" else o for o in par["objectives"]]
     old = {m["trial"]: m for m in par.get("pareto") or []}
     full = [r for r in rows if isinstance(r.get("trial"), int) and r.get("fidelity") == "full" and r.get("terms")]
     for r in full:
         r["_w"] = T.cost_from_terms(r["terms"], k_dev)
-    feas = [r for r in full if all(c <= 0 for c in r.get("constraints") or [1])]
-    vals = [dict(watts=r["_w"], emission=r.get("emission_u", 0.0), margin=r.get("margin_u", S.UNKNOWN),
-                 resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"])) for r in feas]
-    free = par.get("context") == "free"
-    for r, v in zip(feas, vals):                     # the study's value, under the name the context gives it
-        v["resources"] = S.study_resources(r) if S.study_resources(r) is not None else S.FAILED["resources"]
-        if free:
-            res = r.get("resources") or {}
-            if res.get("area_taken_mm2") is None and res.get("objective_kind", "").startswith("area"):
-                # a file written before the two quantities had two names: its objective_mm2 holds the area
-                res["area_taken_mm2"], res["objective_mm2"], res["routing_mm2"] = res.get("objective_mm2"), None, None
-                v["resources"] = res["area_taken_mm2"]
-            v["area"] = v["resources"]
+        if r.get("limit_price") is None:          # a record with one worst u per limit: graded at that corner
+            g = T.graded(dict(limit_u=r.get("limit_u") or {}), S.OTHER)
+            r["limit_price"] = g.pop("_total")["price"]
+            r["limits_graded"] = dict(g, **{k: x for k, x in T.graded(dict(limit_u=r.get("limit_u") or {}),
+                                                                       S.EMISSION).items() if k != "_total"})
+            r["limit_price_basis"] = "phi(u_worst): re-graded from the stored worst-corner u, not CVaR 20 %"
+        res = r.get("resources") or {}
+        if free and res.get("area_taken_mm2") is None and res.get("objective_kind", "").startswith("area"):
+            # a file written before the two quantities had two names: its objective_mm2 holds the area
+            res["area_taken_mm2"], res["objective_mm2"], res["routing_mm2"] = res.get("objective_mm2"), None, None
+    feas = [r for r in full if (r.get("constraints") or [1])[0] <= 0 and r.get("drc_excess", 0) == 0]
+    vals = []
+    for r in feas:
+        v = dict(watts=r["_w"], emission=r.get("emission_u", 0.0), limits=r["limit_price"],
+                 resources=S.study_resources(r) if S.study_resources(r) is not None else S.FAILED["resources"])
+        v["area"] = v["resources"]
+        vals.append(v)
     objectives = [S.FREE_OBJECTIVE.get(o, o) if free else o for o in objectives]
     keep = S.nondominated([tuple(v[o] for o in objectives) for v in vals])
     members = []
@@ -428,7 +519,11 @@ def reprice(par, rows, k_dev):
         m = dict(old.get(r["trial"]) or {}, trial=r["trial"], values=[v[o] for o in objectives],
                  objectives={o: v[o] for o in objectives}, watts=r["_w"], resources=r.get("resources"),
                  area_mm2=(r.get("resources") or {}).get("taken_mm2"), limit_u=r.get("limit_u"), board=r.get("board"),
-                 bus_V=r.get("bus_V"))
+                 bus_V=r.get("bus_V"), limit_price=r["limit_price"], limits_graded=r.get("limits_graded"),
+                 limit_us=r.get("limit_us"), limit_price_basis=r.get("limit_price_basis", "CVaR 20 % of phi(u)"),
+                 exceeded=r.get("exceeded") if r.get("exceeded") is not None else
+                 [dict(limit=k_, u=u_, by=u_ - 1.0) for k_, u_ in (r.get("limit_u") or {}).items() if u_ > 1.0],
+                 ports=r.get("ports"))
         m.setdefault("knobs", r.get("knobs"))
         m.pop("split_W", None)
         members.append(m)
@@ -437,13 +532,18 @@ def reprice(par, rows, k_dev):
             name="area", unit="mm^2 of copper area the stage takes, summed over the copper layers (per layer in each "
                               "member's area_mm2). NOT haslam.stage.resources' displaced routing: objective_mm2 is "
                               "null and no exchange rate in that unit follows from this file"))
+    from haslam.stage import front as FR
+    par = dict(par, objectives=objectives, port_classes=S.port_classes(full), legal=len(feas),
+               front=FR.summarize([(f"t{r['trial']}", r) for r in sorted(feas, key=lambda r: r["trial"])], k_dev=k_dev),
+               limits=dict(reading="graded, not a gate: 'limits' = haslam.stage.terms.graded of overshoot, pickup, "
+                                   "temp.junction; every member lists the limits above 1 (exceeded)",
+                           graded=list(S.OTHER), emission_objective=list(S.EMISSION),
+                           not_evaluated=(par.get("limits") or {}).get("not_evaluated")))
+    par.pop("best_margin", None)
+    par.pop("feasible", None)
     out = dict(par, pareto=members, k_dev=dict(typ=k_dev, range=list(T.K_DEV_RANGE)),
                repriced=dict(from_k_dev=(par.get("k_dev") or {}).get("typ", 1.0), to_k_dev=k_dev,
                              pareto_before=sorted(old), pareto_after=sorted(m["trial"] for m in members)))
-    if out.get("best_margin"):
-        bm = next((r for r in full if r["trial"] == out["best_margin"]["trial"]), None)
-        if bm:
-            out["best_margin"] = dict(out["best_margin"], watts=bm["_w"])
     return out
 
 
@@ -458,7 +558,18 @@ def reprice_cmd(a):
         if par.get("error") or not tp.exists():
             (out / pj.name).write_text(pj.read_text())
             continue
-        new = reprice(par, [json.loads(l) for l in open(tp)], k)
+        rows = [json.loads(l) for l in open(tp)]
+        if a.ports:                                   # port geometry of stored boards that have none (geometry only)
+            from haslam.board.kicad_file import load
+            from haslam.circuit.brief import build
+            from haslam.stage import alone as AL
+            for r in rows:
+                if r.get("fidelity") == "full" and r.get("board") and not r.get("ports") and os.path.exists(r["board"]):
+                    b = load(r["board"])
+                    c = next((x for x in build(b, facts=False).get("structures") or [] if x.get("id") == par["cell"]), None)
+                    if c:
+                        r["ports"] = AL.port_geometry(b, c, (r.get("knobs") or {}).get("margin", 1.0))
+        new = reprice(par, rows, k)
         (out / pj.name).write_text(json.dumps(new, indent=1, default=str))
         for f in list(pj.parent.glob(pj.name[:-len(".pareto.json")] + ".t*.kicad_pcb")) + [tp]:
             if not (out / f.name).exists():
@@ -495,10 +606,12 @@ def main(argv=None):
     r.add_argument("--tol", type=float, default=0.02)
     r.add_argument("--k-dev", default="1,2,2.5")
     r.add_argument("--k-before", type=float, default=1.0, help="K_DEV of the before/after table (the stored search's)")
+    r.add_argument("--k-graded", type=float, default=2.0, help="K_DEV of the graded-reading table")
     rp = sub.add_parser("reprice")
     rp.add_argument("out_dir")
     rp.add_argument("search_dir")
     rp.add_argument("--k-dev", type=float, default=None, help="default: haslam.stage.terms.K_DEV")
+    rp.add_argument("--ports", action="store_true", help="read each judged board's port geometry and classes")
     a = ap.parse_args(argv)
     return dict(judge=judge, report=report, facts=facts_cmd, reprice=reprice_cmd)[a.cmd](a)
 

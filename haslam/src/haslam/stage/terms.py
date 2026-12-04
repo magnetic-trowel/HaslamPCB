@@ -34,7 +34,7 @@ def _norm(o):
     vals = [v for v in (o.get("values") or []) if v is not None]
     us = [u for u in (o.get("u") or []) if u is not None]
     return dict(id=o.get("id"), typ=vals[0] if vals else None, worst=max(vals, key=abs) if vals else None,
-                u_typ=us[0] if us else None, u_worst=max(us) if us else None,
+                u_typ=us[0] if us else None, u_worst=max(us) if us else None, us=[float(u) for u in us],
                 bound=(o.get("reference") or {}).get("value"), open=bool(o.get("open")),
                 implausible=o.get("implausible"), scope={k: (o.get("scope") or {}).get(k) for k in (
                     "kind", "observer", "source", "from_struct", "part", "nets", "by_net", "dc_other_W", "ac_W")},
@@ -297,6 +297,75 @@ def exceeded(view, tol=1e-6):
     limits is returned with."""
     out = [dict(limit=k, u=round(float(u), 4), by=round(float(u) - 1.0, 4)) for k, u in limit_u(view).items() if u > 1 + tol]
     return sorted(out, key=lambda d: -d["u"])
+
+
+def graded(view, limits=None):
+    """Each limit of the cell read as a graded cost, not a pass/fail line: {limit: dict(u_typ, u_worst, price, over,
+    excess)} and the cell's whole price under "_total".
+
+    The price is the evaluator's own (haslam.excite.harm): phi(u) = u up to the bound, u + 4 (u - 1)^2 beyond it
+    (continuous in value and slope at 1: u = 1.05 costs a little more than 0.95, not categorically more), summed over
+    the limit's observations at each operating corner, and over the corners the mean of the worst fifth
+    (harm.robust, CVaR 20 %): how much of the corner distribution lies above the bound, and by how much, is in the
+    number. over = the share of corners with any observation above 1; excess = the mean of max(u - 1, 0) over the
+    corners (worst observation per corner). "_total" is the same CVaR of the per-corner sum over all `limits`
+    (default every limit of the view): the evaluator's total restricted to this cell.
+
+    The price is in units of u, every observation weighted alike: no rate to watts exists without a board's intent
+    (haslam.intent.objective prices u only where an intent gives a rate), so it stays an objective of its own.
+    Physical costs a limit already has are in cost_W, not here: junction temperature through R_on(T) and DCR(T)
+    (loss.part_temp), the loop's energy through loss.loop. The price sums limits at equal weight per unit of u: it is
+    a reported number, never the decision (tools/research/power/front.py keeps each limit's u as its own objective;
+    u_cvar20 here is that per-limit value). A compact view (worst u per limit only) is graded at that
+    worst corner: phi(u_worst), a pessimistic stand-in, marked basis "worst corner"."""
+    from haslam.excite import harm as HA
+    out = {}
+    if "obs" not in view:                                   # compact: one worst u per limit
+        lu = {k: v for k, v in (view.get("limit_u") or {}).items() if limits is None or k in limits}
+        for k, u in lu.items():
+            out[k] = dict(u_typ=None, u_worst=u, price=HA.phi(u), over=None, excess=max(u - 1.0, 0.0),
+                          basis="worst corner")
+        out["_total"] = dict(price=sum(v["price"] for v in out.values()), basis="worst corner")
+        return out
+    per_corner = None
+    for k, ns in (view.get("limits") or {}).items():
+        if limits is not None and k not in limits:
+            continue
+        us = [n["us"] for n in ns if n.get("us")]
+        if not us:
+            continue
+        nc = min(len(u) for u in us)
+        tot = [sum(HA.phi(u[c]) for u in us) for c in range(nc)]
+        top = [max(u[c] for u in us) for c in range(nc)]
+        out[k] = dict(u_typ=top[0], u_worst=max(top), u_cvar20=HA.robust(top)[0], price=HA.robust(tot)[0],
+                      over=sum(1 for x in top if x > 1.0) / nc, excess=sum(max(x - 1.0, 0.0) for x in top) / nc,
+                      basis="CVaR 20 % of phi(u) over the corners")
+        per_corner = tot if per_corner is None else [a + b for a, b in zip(per_corner, tot)]
+    out["_total"] = dict(price=HA.robust(per_corner)[0] if per_corner else 0.0,
+                         basis="CVaR 20 % over the corners of the sum of phi(u)")
+    return out
+
+
+def overshoot_exchange_W(v_edge, bound, V, I_off, f_sw, t_i):
+    """Watts it costs to bring an edge overshoot back to its bound by the one mitigation the evaluator's own model
+    has: a slower edge. The evaluator's overshoot is V_f + L_loop I_off / t_i (haslam.excite.harm.peak: a
+    fundamental term and an L di/dt edge term; it has no ring: no C_oss, no damping). At fixed layout the edge term
+    falls as 1 / t_i, so reaching `bound` from `v_edge` needs t_i' = t_i v_edge / bound, and a hard-switched edge
+    dissipates 1/2 V I t f while voltage and current overlap:
+
+        dP = 1/2 V I_off f_sw t_i (v_edge / bound - 1)      for v_edge > bound, else 0
+
+    0 inside the bound: margin beyond a rating's derating has no physical price (how much margin is enough is a
+    policy, its own axis). Every input is the cell's own (ledger V, I, f_sw, t_i). What this is not: the price of an
+    RC snubber (about C_snub V^2 f_sw with C_snub a few C_oss), which needs the ring the evaluator does not model."""
+    if not (v_edge and bound and v_edge > bound):
+        return 0.0
+    return 0.5 * abs(V) * I_off * f_sw * t_i * (v_edge / bound - 1.0)
+
+
+def limit_price(view, limits=None):
+    """graded(view)["_total"]["price"]: the cell's limits as one graded number (u units, lower is better)."""
+    return graded(view, limits)["_total"]["price"]
 
 
 def limit_u(view):

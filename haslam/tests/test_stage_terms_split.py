@@ -96,3 +96,38 @@ def test_two_judgements_are_comparable_only_at_one_bus_voltage():
     assert T.same_bus_volts(human, trial) is False and T.same_bus_volts(trial, dict(bus_V=dict(trial["bus_V"]))) is True
     assert T.same_bus_volts(trial, dict(cost_W=1.0)) is None                 # a row from before the field: unknown
     assert T.bus_volts(dict(observations=[]), "cell:buck:U1") is None
+
+
+def test_limits_are_graded_by_the_evaluators_own_price_over_the_corners():
+    """phi(u) = u to the bound, u + 4 (u - 1)^2 beyond, the mean of the worst fifth of the corners: a stage just over a
+    limit at one corner costs a little, one far over at every corner a lot; nothing is a cliff at 1."""
+    def ev(us_ov, us_tj):
+        own = dict(source="cell:cell:buck:U1", from_struct="cell:buck:U1")
+        return dict(cells=[], observations=[
+            dict(id="overshoot.peak", values=[1.0] * len(us_ov), u=us_ov, scope=own, reference=dict(value=1.0)),
+            dict(id="temp.junction", values=[1.0] * len(us_tj), u=us_tj, scope=dict(part="U1"), reference=dict(value=1.0))])
+    g = T.graded(T.full_view(ev([0.5, 0.6, 0.7, 0.8, 0.9], [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
+    assert g["overshoot"] == dict(u_typ=0.5, u_worst=0.9, u_cvar20=pytest.approx(0.9), price=pytest.approx(0.9), over=0.0, excess=0.0,
+                                  basis="CVaR 20 % of phi(u) over the corners")
+    assert g["_total"]["price"] == pytest.approx(1.1)                        # worst corner of the sum: 0.9 + 0.2
+    a = T.limit_price(T.full_view(ev([0.95] * 5, [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
+    b = T.limit_price(T.full_view(ev([1.05] * 5, [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
+    assert b - a == pytest.approx(0.10 + 4 * 0.05 ** 2)                      # a little worse, not a category
+    over = T.graded(T.full_view(ev([0.5, 0.5, 0.5, 0.5, 2.0], [0.2] * 5), "cell:buck:U1", parts={"U1"}, nets={}))
+    assert over["overshoot"]["over"] == 0.2 and over["overshoot"]["excess"] == pytest.approx(0.2)
+    assert over["overshoot"]["price"] == pytest.approx(2.0 + 4.0)            # the one corner above the bound, in full
+    # only some limits (the search grades overshoot, pickup and junction temperature; emission is its own objective)
+    assert set(T.graded(T.full_view(ev([0.5], [0.2]), "cell:buck:U1", parts={"U1"}, nets={}), ("overshoot",))) == \
+        {"overshoot", "_total"}
+    # a compact row keeps one worst u per limit: graded there, and said so
+    c = T.graded(dict(limit_u={"overshoot": 1.39, "pickup": 0.38}))
+    assert c["overshoot"]["price"] == pytest.approx(1.39 + 4 * 0.39 ** 2) and c["_total"]["basis"] == "worst corner"
+
+
+def test_overshoot_has_a_physical_price_only_beyond_its_bound():
+    """Slowing the edge is the mitigation the evaluator's own overshoot model has (L I / t_i): twice the bound needs
+    twice the edge time, one more 1/2 V I t f of overlap loss. Inside the bound the price is 0: margin is its own axis."""
+    kw = dict(V=12.0, I_off=2.0, f_sw=1e6, t_i=3e-9)
+    assert T.overshoot_exchange_W(2.0, 1.0, **kw) == pytest.approx(0.5 * 12 * 2 * 1e6 * 3e-9)
+    assert T.overshoot_exchange_W(1.5, 1.0, **kw) == pytest.approx(0.5 * T.overshoot_exchange_W(2.0, 1.0, **kw))
+    assert T.overshoot_exchange_W(0.9, 1.0, **kw) == 0.0 and T.overshoot_exchange_W(None, 1.0, **kw) == 0.0
