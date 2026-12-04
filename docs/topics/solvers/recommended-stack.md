@@ -43,6 +43,31 @@ Licences re-assessed for GPL-3.0-or-later.
 | Geometry | Shapely 2 (batch), pyclipper (offset, Minkowski), grid hash/NumPy inner loop, jagua-rs (Rust exact) | rtree, PythonCDT, CGAL (GPLv3+) | BSD / MIT / MPL / GPL | OK; **avoid `triangle`** |
 | Verification | `kicad-cli pcb drc --format json --schematic-parity --severity-all --refill-zones --exit-code-violations` (add `--all-track-errors` in repair loops) + PCBWorld clean-pass metric + SI/practitioner checks ([skepticism](../routing/autorouter-skepticism.md)) | Freerouting `-drc` JSON | GPL | OK |
 
+## Integrated at HEAD (2026-12-03)
+
+Dependencies: `haslam/pyproject.toml` = numpy, scipy, shapely ≥ 2, ortools (optional numba); `bench/pyproject.toml` = none. External programs: KiCad (`kicad-cli`, `pcbnew`), Freerouting fork, ngspice, TraceMaker (opt-in).
+
+| Subproblem | Built in `haslam` | Recommended, not integrated |
+|---|---|---|
+| Board I/O | pure-Python `.kicad_pcb` reader/writer + SWIG `pcbnew` helper process (`haslam/src/haslam/board/`) | kicad-python IPC; KiCad 11 DSN/SES RPCs |
+| Clustering, sides, constraints | deterministic brief (`haslam.circuit`), relations and intent files (`haslam.place.relations`, `haslam.intent`); sides kept from the input board | rustworkx / NetworkX; LLM side assignment |
+| Cluster placement | CP-SAT macros (`place/clusters.py`, `place/cpsat.py`) | HiGHS/SCIP MP |
+| Global placement | quadratic seed + spreading + CP-SAT floorplan (`place/seed.py`) | Cypress-style JAX/PyTorch loss, DREAMPlace |
+| Legalization | windowed CP-SAT min-displacement + greedy grid legalizer + exact check (`place/legalize.py`, `place/exact.py`) | sparrow / jagua-rs, Tetris + Abacus |
+| Orientation/side cleanup | none | DEE + A*/ILP |
+| Detailed placement | simulated annealing in Python, numba when installed (`place/anneal.py`, `place/engine.py`); CP-SAT regional refine | Rust SA; tabu |
+| Weight tuning, diverse alternatives, self-improvement | none (QD only as the pnr-lab prototype `tools/research/qd_archive`, no merit) | Optuna, pyribs, LLM evolution |
+| Escape / fan-out | Yan–Wong tile-network LP for ball grids, SciPy `linprog` HiGHS (`route/escape.py`) | MonoSAT, CBS/ECBS |
+| Topology tier | none (taut post-pass keeps each route's homotopy class: `route/taut.py`) | CDT + SURF cut check |
+| Diff pairs / buses | detection, hazards and a report-only scorecard (`route/pairs.py`, `haslam/src/haslam/bus/`); pairs routed by Freerouting | KRT centerline A*, PNS DP placer |
+| Bulk routing | Freerouting fork as a subprocess, `-mt 1`, pinned in `bench/freerouting.ref` (`route/bridge.py`, `route/freerouting.py`); own exact grid search for the last mile and critical copper (`route/lastmile.py`, `route/critical*.py`); TraceMaker opt-in (`first_router`, default `freerouting`) | in-house Rust A*/PathFinder as bulk router, KRT, tscircuit |
+| Realization, repair, smoothing | KiCad-DRC-driven repair rounds (`route/repair.py`), taut arcs (`route/taut.py`) | KiCad PNS / PCBWorld-Engine |
+| Length tuning | none | reserved-area planning + PNS meanders |
+| Geometry | Shapely 2 (STRtree), NumPy grids | pyclipper, rtree, jagua-rs, PythonCDT (pyclipper and rtree only in `tools/research/solver-bench`) |
+| Verification | `kicad-cli pcb drc --format json --refill-zones --severity-all` (`route/drc.py`, `bench/src/haslambench/score.py`); physics evaluators `haslam.excite`, `haslam.em`; ngspice via `haslam.sim` | SI/practitioner checks as a gate |
+
+End-to-end loop: steps 3 and 5 (bulk + repair) exist; no LLM runs inside `haslam` (the commanding LLM writes intent files; `haslam.intent.session`). Steps 2, 6 and 7 are not built.
+
 ## Excluded and restricted components
 
 Gurobi (proprietary; HiePlace and Holodeck used it: substitute CP-SAT/HiGHS/SCIP); OptiMathSAT (research-only); Shewchuk Triangle (non-commercial); GPL-2.0-only components; AGPL reference-only; HiePlace text CC BY-NC-ND (reimplement from description; no code exists); DeepPCB cloud requires uploading boards (terms unreviewed). Apache-2.0 → GPLv3 compatible per the ASF; MPL-2.0 combinable per Mozilla FAQ; LGPL fine [P/I].

@@ -21,7 +21,7 @@ Not removed: the plane is still ideal and per strip, so cut planes, far-side dec
 
 ## 2. Validation [C]
 
-`haslam/tests/test_physics_exact.py` (16 tests; the two FV rows below were tested before `ThermalFV` was removed):
+`haslam/tests/test_physics_exact.py` (16 tests when measured, 19 collected at HEAD; the two FV rows below were tested before `ThermalFV` was removed):
 
 | Check | Reference | Result |
 |---|---|---|

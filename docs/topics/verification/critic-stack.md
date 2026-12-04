@@ -3,6 +3,7 @@
 Scope: three-tier critic stack (A deterministic, S semantic geometry, J judgment) encoding the review checklist; Tier-S priority; scoring and thresholds; KiCad plumbing; prior-art LLM review tools. Not here: the checklist -> [review-checklist.md](review-checklist.md); evaluation tiers T0–T3 -> [evaluation-stack.md](evaluation-stack.md); DRC repair loop -> [../kicad/drc-report-and-repair-loop.md](../kicad/drc-report-and-repair-loop.md).
 Keys: critic stack, critic, Tier A, Tier S, Tier J, Finding schema, threshold provenance, role model, severity overrides, root-cause grouping, LLM judge, kicad-happy, Adom kicad-board-audit, claude-eda, hold data
 Tags: [P] primary; [I] inference.
+Status at HEAD (2026-12-03): no critic stack keyed to the checklist exists (no checklist-ID data file, no `Finding` with `threshold_source`, no Tier J judge). Partial equivalents: hazards in every haslam report (`haslam/src/haslam/hazards.py`; `board_hazards.py` rechecks checks a project downgrades or ignores, rule 4), the `.kicad_dru` checker (`haslam/src/haslam/board/dru_check.py`), haslamsynth's design checks with waivers (`tools/research/llm-design/synth/src/haslamsynth/checks.py`), and the benchmark's `clean_strict`/`legal_strict` ([harness](harness.md)).
 
 ## Critic-stack rules
 1. Tiers: **A** KiCad DRC + generated custom rules, run continuously; **S** semantic-geometry critics driven by a role/constraint model, at stage exits; **J** LLM judge with simulation hooks, at review gates.

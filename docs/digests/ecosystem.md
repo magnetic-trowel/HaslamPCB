@@ -44,4 +44,4 @@ Keys: KiCad IPC API, KiCad 11, api-server, kipy, SWIG, kicad-cli, BoardSession, 
 
 ## What to build
 - Build: comprehension agent, verified DRC compiler, scored constraint-aware placer, engine-grounded routing orchestration, checks beyond DRC, small MCP surface, open placement benchmark. → [stages](../topics/landscape/commercial-architecture-patterns.md#staged-design-implied-for-our-system), [benchmark](../topics/landscape/measured-tool-comparisons.md#benchmark-plan-for-our-system)
-- Reuse: Freerouting, PNS via PCBWorld-Engine, KiCadRoutingTools, Cypress, kipy. → [routers](../topics/landscape/open-source-routers.md#router-choices-for-our-system)
+- Reuse: Freerouting, PNS via PCBWorld-Engine, KiCadRoutingTools, Cypress, kipy; at HEAD only Freerouting is integrated ([used](../topics/licensing/reuse-matrix.md#components-used-at-head-2026-12-03)). → [routers](../topics/landscape/open-source-routers.md#router-choices-for-our-system)

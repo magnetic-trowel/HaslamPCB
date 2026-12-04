@@ -69,6 +69,8 @@ Unbudgeted quantities show "unbudgeted" rather than invented limits (many budget
 
 ## 4. Fitting it into haslambench without touching the score
 
+Status at HEAD (2026-12-03): not built. There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
+
 Physics never enters `score.py`, `potential()` or cp1/cpk (CLAUDE.md).
 - **Separate tool first** (later `haslambench physics`, own commit): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
 - **Must refill itself:** route tasks start with zones unfilled and the scorer refills inside `kicad-cli` without saving; neither `output/` nor `score/` holds the fills ([harness](../verification/harness.md)).
