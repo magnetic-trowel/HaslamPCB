@@ -95,6 +95,39 @@ def parts_table():
     return json.loads(PARTS_FILE.read_text()).get("parts", [])
 
 
+# what a part-table match may be: a model writes it from a datasheet (tools/research/physics/build_part_table.py), so it
+# must name one part family, never every part, and match in bounded time. Every committed entry meets this
+# (test_part_table_matches_are_narrow_and_bounded); the limits leave room above the widest of them (27 characters,
+# 2 choice points, 6 letters or digits).
+MATCH_MAX, MATCH_CHOICES, MATCH_LITERALS = 48, 4, 5
+_OPTIONAL = re.compile(r"\((?:[^()]|\([^()]*\))*\)\??|\[[^\]]*\]\??|\\.\??|.\?")   # groups, classes, escapes, X?
+
+
+def match_problem(pattern):
+    """Why a part-table pattern is refused, else None. Allowed: a leading (?i); at most MATCH_MAX characters; no
+    * + {} repetition and no inline flag, so no backtracking blow-up; at most MATCH_CHOICES choice points (? and |),
+    so at most 2**MATCH_CHOICES paths from each start; and at least MATCH_LITERALS letters or digits that every
+    match contains (outside groups, classes and optional items, no | between them), so '.?' or 'TPS' names no part."""
+    p = re.sub(r"^\(\?i\)", "", pattern or "")
+    bare = re.sub(r"\\.", "", p)
+    if len(pattern or "") > MATCH_MAX:
+        return f"longer than {MATCH_MAX} characters"
+    if re.search(r"[*+{]|\(\?[A-Za-z#]", bare):
+        return "repetition (* + {}) or an inline flag"
+    if len(re.findall(r"(?<!\()[?|]", bare)) > MATCH_CHOICES:
+        return f"more than {MATCH_CHOICES} choice points (? or |)"
+    try:
+        re.compile(p)
+    except re.error as e:
+        return f"not a regex ({e})"
+    rest = _OPTIONAL.sub("", p)
+    if re.search(r"[()\[\]|?\\]", rest):
+        return "an alternative (|) or structure outside a group"
+    if len(re.findall(r"[A-Za-z0-9]", rest)) < MATCH_LITERALS:
+        return f"fewer than {MATCH_LITERALS} letters or digits every match must contain"
+    return None
+
+
 def match_rank(pattern, text, value=None):
     """How well a part-table or datasheet-library pattern names a part: None when it does not match, else a
     sortable key (it matched the value itself, the length of the match). A match must start at a word

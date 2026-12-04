@@ -466,37 +466,11 @@ _ITEM_REF = re.compile(r"(?:^Footprint | of )(\S+)")
 _KEEPOUT_OWNER = re.compile(r"keepout area of (\S+?)\)?$")
 
 
-def drc_footprints(v):
-    """The footprint references a DRC violation involves: the ref of each item (its description's
-    "... of REF ..." or "Footprint REF"), plus the footprint whose own keepout an items_not_allowed
-    names ("keepout area of REF"). None for an item that belongs to no footprint (a board edge,
-    zone, track, board graphic or text, or a board-level rule area) or whose ref KiCad prints empty."""
-    refs = set()
-    for it in v.get("items") or []:
-        m = _ITEM_REF.search(it.get("description") or "")
-        if not m or not m.group(1) or m.group(1) == "on":
-            return None
-        refs.add(m.group(1))
-    desc = v.get("description") or ""
-    if "keepout area" in desc or "rule area" in desc:
-        m = _KEEPOUT_OWNER.search(desc.strip())
-        if not m:
-            return None
-        refs.add(m.group(1))
-    return refs or None
-
-
-def within_footprint(v):
-    """A violation between items of one footprint only (its own pads, copper, holes, edge cuts or
-    keepout): the library's, the same wherever the part is placed (user decision 2026-11-22)."""
-    refs = drc_footprints(v)
-    return refs is not None and len(refs) == 1
-
-
 def drc_item_refs(v):
-    """(footprint refs, board items) of a violation's items: each item's ref ("... of REF ..." or
-    "Footprint REF"), or a board item (edge, zone, track, board text or graphic, rule area) when it
-    names none. A footprint item whose ref KiCad prints empty gives None (unknown)."""
+    """(footprint refs, board items) of a violation: each item's ref ("... of REF ..." or "Footprint REF"),
+    or a board item (edge, zone, track, board text or graphic) when it names none; plus the footprint whose
+    own keepout an items_not_allowed names ("keepout area of REF"), else a board-level rule area as a board
+    item. A footprint item whose ref KiCad prints empty gives None (unknown)."""
     refs, board = set(), 0
     for it in v.get("items") or []:
         d = it.get("description") or ""
@@ -511,29 +485,39 @@ def drc_item_refs(v):
     m = _KEEPOUT_OWNER.search(desc.strip())
     if m:
         refs.add(m.group(1))
+    elif "keepout area" in desc or "rule area" in desc:
+        board += 1
     return refs, board
 
 
-def locked_only(v, locked):
+def within_footprint(v, refs):
+    """A violation between items of one footprint only (its own pads, copper, holes, edge cuts or keepout):
+    the library's, the same wherever the part is placed (user decision 2026-11-22). `refs`: each ref on the
+    board -> the fixed flag of every footprint holding it (score.footprint_refs). A ref two footprints share
+    names neither (REF**, logos, copied mounting holes): stacking two of them is a placement error, so only
+    a ref held by one footprint can make a violation `within`; without `refs` none does."""
+    got = drc_item_refs(v) if refs else None
+    return got is not None and got[1] == 0 and len(got[0]) == 1 and len(refs.get(min(got[0]), ())) == 1
+
+
+def locked_only(v, refs):
     """A violation between items of locked parts only, or of locked parts and the board (its edge, zones,
-    keepouts): an error of the input that no method can change (user decision 2026-11-22). `locked`: the
-    refs of footprints that may not move (locked, or carrying Edge.Cuts)."""
-    got = drc_item_refs(v)
-    if got is None or not locked:
-        return False
-    refs, _ = got
-    return bool(refs) and refs <= set(locked)
+    keepouts): an error of the input that no method can change (user decision 2026-11-22). `refs` as
+    within_footprint: a ref counts as locked when every footprint holding it may not move (locked, or
+    carrying Edge.Cuts), so a shared ref is exact here."""
+    got = drc_item_refs(v) if refs else None
+    return got is not None and bool(got[0]) and all(r in refs and all(refs[r]) for r in got[0])
 
 
-def drc_by_scope(report, ignore=ENV_DEPENDENT_CHECKS, locked=None):
+def drc_by_scope(report, ignore=ENV_DEPENDENT_CHECKS, refs=None):
     """Error counts by type, split: `within` (inside one footprint, within_footprint), `locked` (else, locked
-    parts only, locked_only; empty without `locked`) and `between` (the rest: what a placement can change).
-    Severities as summarize_drc."""
+    parts only, locked_only) and `between` (the rest: what a placement can change). Without `refs` (the
+    board's footprints, score.footprint_refs) every error is `between`. Severities as summarize_drc."""
     between, within, lock = {}, {}, {}
     for v in report.get("violations", []):
         if v.get("type") in ignore or v.get("severity") != "error":
             continue
-        d = within if within_footprint(v) else lock if locked_only(v, locked) else between
+        d = within if within_footprint(v, refs) else lock if locked_only(v, refs) else between
         d[v["type"]] = d.get(v["type"], 0) + 1
     return dict(between=between, within=within, locked=lock)
 

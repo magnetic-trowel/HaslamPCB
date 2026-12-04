@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -144,8 +145,8 @@ def main(argv=None):
                outline_unchanged=True)
     spec = run_arm.arms()[a.router]
     routed = out if not a.repair else wd / "routed.kicad_pcb"
-    cmd = spec["command"].format(input=pb, output=routed, seed=a.seed, time=a.time, workdir=wd, py=sys.executable,
-                                 repo=run_arm.REPO)
+    cmd = run_arm.command(spec, input=pb, output=routed, seed=a.seed, time=a.time, workdir=wd, py=sys.executable,
+                          repo=run_arm.REPO)
     print(f"$ {cmd}", flush=True)
     rc = subprocess.run(cmd, shell=True, cwd=wd, env=run_arm.env()).returncode
     if a.repair and routed.exists():
@@ -156,8 +157,9 @@ def main(argv=None):
         src = HERE / "boards" / inp.stem
         if (src / "netlist.json").exists():
             # the physics width verdict the bench scores (width_check at the nets' i_max) as the repair's judge
-            rcmd += ["--judge", f"{sys.executable} {run_arm.WIDTH_CHECK} {{pcb}} {src / 'netlist.json'} "
-                                f"--injections {src / 'injections.json'} --json {{out}}"]
+            q = lambda f: shlex.quote(str(f))      # noqa: E731 - judge_fails fills {pcb} and {out} in quoted
+            rcmd += ["--judge", f"{q(sys.executable)} {q(run_arm.WIDTH_CHECK)} {{pcb}} {q(src / 'netlist.json')} "
+                                f"--injections {q(src / 'injections.json')} --json {{out}}"]
         print("$ " + " ".join(rcmd), flush=True)
         rc = subprocess.run(rcmd, cwd=wd, env=run_arm.env()).returncode
         if rr.exists():

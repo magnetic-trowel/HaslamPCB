@@ -31,6 +31,7 @@ from pathlib import Path
 
 from . import fetch
 from .kicadlib import read_footprint
+from .quote import one_line
 
 EASYEDA_API = "https://easyeda.com/api/products/{lcsc}/components"
 LICENCE_NOTE = ("licence: EasyEDA/LCSC footprints state none; the .license file beside it marks it "
@@ -192,7 +193,7 @@ def run(lcsc, design=None, out=None, name=None, check_part=None, force=False, re
     path.with_name(path.name + ".license").write_text(license_text(lcsc))
     pads, head = read_footprint(path)
     lib = d.name[:-len(".pretty")] if d.name.endswith(".pretty") else d.name
-    log(f"{lcsc}: EasyEDA package {ee_name} -> {path} ({head} format)")
+    log(f"{lcsc}: EasyEDA package {one_line(ee_name)} -> {path} ({head} format)")
     log(f"  use footprint=\"{lib}:{fp_name}\"; {len(pads)} pads: "
         + " ".join(check_pads(pads, {})[1]))
     log(f"  card: source={{'footprint': 'EasyEDA/LCSC {lcsc} via haslamsynth fp-fetch; checked against <datasheet "
