@@ -90,3 +90,13 @@ def test_noise_makes_no_ties_and_every_comparison_has_a_confidence():
     ps = F.p_pick_holds(front, i, [front[j] for j in range(3) if j != i], d["aspiration"], ["W.stage", "u.overshoot"],
                         d["far"], d["ideal"])
     assert all(0.5 < p <= 1.0 for p in ps)
+
+
+def test_the_pick_takes_area_as_one_axis_and_the_archive_keeps_the_layers():
+    rec = lambda t, w, f, b: (f"t{t}", dict(terms={"loss.loop": w}, limit_u={"overshoot": 0.5},  # noqa: E731
+                                            resources=dict(taken_mm2={"F.Cu": f, "B.Cu": b})))
+    s = F.summarize([rec(0, 0.010, 100.0, 5.0), rec(1, 0.010, 95.0, 20.0), rec(2, 0.020, 50.0, 5.0)], k_dev=1.0)
+    assert [m["name"] for m in s["members"]] == ["t0", "t1", "t2"]           # t1 is not dominated: less F.Cu
+    assert "area.F.Cu" in s["objectives"] and s["pick_objectives"] == ["W.total", "u.overshoot", "area"]
+    assert F.one_area({"W.total": 1.0, "area.F.Cu": 95.0, "area.B.Cu": 20.0}) == {"W.total": 1.0, "area": 115.0}
+    assert s["pick"]["vector"]["area"] in (105.0, 55.0) and s["pick"]["name"] != "t1"   # in the pick's space t0 beats t1

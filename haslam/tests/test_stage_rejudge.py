@@ -81,3 +81,13 @@ def test_reprice_gives_a_context_free_file_its_own_objective_name():
     m = {x["trial"]: x for x in out["pareto"]}
     assert set(m) == {0, 1} and m[0]["objectives"]["area"] == 100.0 and "resources" not in m[0]["objectives"]
     assert m[0]["resources"]["objective_mm2"] is None and m[0]["resources"]["area_taken_mm2"] == 100.0
+
+
+def test_the_own_pin_supply_observer_can_be_left_out_of_stored_records():
+    rec = dict(limit_u={"supply": 5.7, "overshoot": 2.9, "cable_cm": 0.3}, emission_u=5.7, limits={"supply": [
+        dict(u=5.7, label="supply:U2:Net-(D2-K) <- cell:cell:buck:U2"), dict(u=0.11, label="supply:U6:+Vin <- cell:cell:buck:U2")]})
+    RJ.drop_supply(rec, {"supply:U2:Net-(D2-K)"})
+    assert rec["limit_u"]["supply"] == 0.11 and rec["emission_u"] == 0.3 and len(rec["limits"]["supply"]) == 1
+    only = dict(limit_u={"supply": 5.7}, limits={"supply": [dict(u=5.7, label="supply:U2:Net-(D2-K) <- x")]})
+    RJ.drop_supply(only, {"supply:U2:Net-(D2-K)"})
+    assert "supply" not in only["limit_u"]

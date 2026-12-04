@@ -340,6 +340,33 @@ def exchange_rate(par_rows):
     return out
 
 
+def own_pin_observers(board_id, cell_id):
+    """The supply observers' names at the cell's own switch or controller on the cell's own bus net (corpus board)."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    br = build(load(str(CORPUS / "boards" / board_id / "board.kicad_pcb")), facts=False)
+    st = next((s for s in br.get("structures") or [] if s.get("id") == cell_id), None) or {}
+    refs = {(br.get("parts") or {}).get(u, {}).get("ref") for u in [st.get("controller")] + list((st.get("switches") or {}).values()) if u}
+    return {f"supply:{r}:{st.get('rail')}" for r in refs if r}
+
+
+def drop_supply(rec, own):
+    """rec's supply u without the observers in `own` (rec["limits"]["supply"]: label '<observer> <- <source>')."""
+    obs = (rec.get("limits") or {}).get("supply")
+    if not obs:
+        return
+    keep = [o for o in obs if o["label"].split(" <- ")[0] not in own]
+    if len(keep) == len(obs):
+        return
+    rec["limits"]["supply"] = keep
+    lu = rec.setdefault("limit_u", {})
+    if keep:
+        lu["supply"] = max(o["u"] for o in keep)
+    else:
+        lu.pop("supply", None)
+    rec["emission_u"] = max([lu.get(k, 0.0) for k in ("cable_cm", "supply")] + [0.0])
+
+
 def report(a):
     import search as S
     out = Path(a.out_dir)
@@ -352,11 +379,20 @@ def report(a):
         old = stored_trials(Path(a.search_dir) / f"{tag}.trials.jsonl")
         new = [json.loads(l) for l in open(out / f"{tag}.trials.jsonl")] if (out / f"{tag}.trials.jsonl").exists() else []
         new = [r for r in new if r.get("cost_W") is not None]
+        if a.drop_own_pin_supply:
+            # the supply observer at the cell's own switch on its own bus reads the cell's own loop voltage, which the
+            # overshoot observation judges (and exists only where the input net is read as a rail): left out of the
+            # stored records' supply u, for trials and yardstick alike
+            own = own_pin_observers(board, cell)
+            for rec_ in new:
+                drop_supply(rec_, own)
         pj = Path(a.search_dir) / f"{tag}.pareto.json"
         par = json.loads(pj.read_text()) if pj.exists() else {}
         objectives = par.get("objectives") or list(BINARY)
         y_old = _human(a.human, board, cell) or dict((par.get("yardstick") or {}))
         y_new = _human(a.human_new, board, cell)
+        if a.drop_own_pin_supply and y_new:
+            drop_supply(y_new, own_pin_observers(board, cell))
         row = dict(board=board, cell=cell, not_rejudged=meta.get("not_rejudged") or [],
                    failed=[r.get("trial") for r in (json.loads(l) for l in open(out / f"{tag}.trials.jsonl"))
                            if r.get("judge_error")] if (out / f"{tag}.trials.jsonl").exists() else [],
@@ -395,7 +431,8 @@ def report(a):
         legal = [(f"t{r['trial']}", r) for r in new if r.get("drc_excess", 1) == 0]
         # the yardstick as a point needs its area and displaced routing too (the stored search measured them)
         y_pt = dict(y_new, resources=(par.get("yardstick") or {}).get("resources")) if y_new else None
-        fr = FR.summarize(legal, yard=y_pt, k_dev=a.k_graded)
+        fr = FR.summarize(legal, yard=y_pt, k_dev=a.k_graded,
+                          disagreement=y_pt if a.disagreement == "yardstick" else None)
         op = meta.get("operating_point_now") or {}
 
         def fix_w(rec):          # the watts a slower edge would cost to bring the worst-corner overshoot to its bound
@@ -618,6 +655,11 @@ def main(argv=None):
     r.add_argument("--k-dev", default="1,2,2.5")
     r.add_argument("--k-before", type=float, default=1.0, help="K_DEV of the before/after table (the stored search's)")
     r.add_argument("--k-graded", type=float, default=2.0, help="K_DEV of the graded-reading table")
+    r.add_argument("--drop-own-pin-supply", action="store_true",
+                   help="leave the supply observer at each cell's own switch on its own bus out of the stored records")
+    r.add_argument("--disagreement", default="", choices=("", "yardstick"),
+                   help="scale the pick by a disagreement point: the yardstick (analysis only: the human layout then "
+                        "sets the pick's scale)")
     rp = sub.add_parser("reprice")
     rp.add_argument("out_dir")
     rp.add_argument("search_dir")

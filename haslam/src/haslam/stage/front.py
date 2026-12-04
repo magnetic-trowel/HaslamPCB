@@ -245,6 +245,17 @@ def clean(v):
     return {k: x for k, x in v.items() if not k.startswith("_")}
 
 
+def one_area(v):
+    """The vector with its per-layer areas as one axis, "area" = their sum: the space the default pick works in (a
+    layer's area is not a separate thing to trade until a board prices the layers differently; the records and the
+    archive keep them apart)."""
+    out = {k: x for k, x in v.items() if not k.startswith("area.")}
+    a = [x for k, x in v.items() if k.startswith("area.") and x is not None]
+    if a:
+        out["area"] = sum(a)
+    return out
+
+
 def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True, disagreement=None):  # noqa: ARG001
     """The front of judged, legal records with its pick, knee, neighbours, growth and the yardstick's relation.
     recs: [(name, record)] in judged order; yard: a record or None (a point only, never the pick's scale);
@@ -255,9 +266,12 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
         return dict(members=[], note="no judged legal trial")
     keys = keys_of(vecs + ([clean(vector(yard, k_dev, layers))] if yard else []))
     idx = archive(vecs, resolution, keys)
-    front = [vecs[i] for i in idx]
+    full_front = [vecs[i] for i in idx]
+    # dominance in the full space (every layer its own axis); the pick, the knee and the trades with area as one axis
+    front = [one_area(v) for v in full_front]
+    full_keys, keys = keys, keys_of(front + ([one_area(clean(vector(yard, k_dev, layers)))] if yard else []))
     asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
-    dv = clean(vector(disagreement, k_dev, layers)) if disagreement else None
+    dv = one_area(clean(vector(disagreement, k_dev, layers))) if disagreement else None
     pi, det = pick(front, asp, keys, dv)
     ki = knee(front, keys)
     nb = neighbours(front, pi, keys)
@@ -265,7 +279,7 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     hold = dict(zip(others, p_pick_holds(front, pi, [front[j] for j in others], det["aspiration"], keys, det["far"],
                                          det["ideal"])))
     runner = min((j for j in range(len(front)) if j != pi), default=None, key=lambda j: _ach(front[j], det, keys))
-    out = dict(objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),
+    out = dict(objectives=full_keys, pick_objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),
                members=[dict(name=names[i], vector=vecs[i]) for i in idx],
                pick=dict(name=names[idx[pi]], vector=front[pi], binding=det["binding"], value=det["value"],
                          aspiration=det["aspiration"], ideal=det["ideal"], nadir=det["nadir"], flat=det["flat"],
@@ -277,7 +291,7 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
                                    p_pick_better_per_objective=confidence(front[pi], front[v["member"]], keys),
                                    p_pick_holds=hold[v["member"]])
                            for k, v in nb.items()},
-               growth_per_batch=growth(vecs, batch, resolution, keys),
+               growth_per_batch=growth(vecs, batch, resolution, full_keys),
                noise=dict(model="independent Gaussian errors, relative standard deviation per objective",
                           sigma={k: sigma(None, k) for k in keys}, n=NOISE_N),
                dominance="strict, on the point estimates")
@@ -288,8 +302,9 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
         out["pick"]["vs_disagreement"] = dict(per_objective=confidence(front[pi], dv, keys), p_pick_holds=p_pick_holds(
             front, pi, [dv], det["aspiration"], keys, det["far"], det["ideal"])[0])
     if yard:
-        yv = clean(vector(yard, k_dev, layers))
-        rel = relation(yv, front, keys, resolution)
+        yv_full = clean(vector(yard, k_dev, layers))
+        rel = relation(yv_full, full_front, full_keys, resolution)
+        yv = one_area(yv_full)
         out["yardstick"] = dict(vector=yv, state=rel["state"], best_on=rel["best_on"], worst_on=rel["worst_on"],
                                 p_pick_better_per_objective=confidence(front[pi], yv, keys),
                                 p_pick_holds=p_pick_holds(front, pi, [yv], det["aspiration"], keys, det["far"],
