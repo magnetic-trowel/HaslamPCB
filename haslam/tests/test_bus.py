@@ -113,3 +113,6 @@ def test_limits_keyed_by_controller_and_generation():
     assert L.for_bus(dict(kind='connector_ribbon'), {}).skew_mm is None
     assert L.dram_generation('MT40A512M16LY') == 'ddr4'
     assert L.for_bus(dict(kind='pair', iface='USB3'), {}).skew_mm == 0.127
+    # via counts as the interface docs give them: PCIe at most 2 (TI AM65x), SATA 0 (TI SoC)
+    assert L.for_bus(dict(kind='pair', iface='PCIE'), {}).via_max == 2
+    assert L.for_bus(dict(kind='pair', iface='SATA'), {}).via_max == 0
