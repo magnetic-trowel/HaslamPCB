@@ -6,7 +6,7 @@ Scope: memory of `haslam.excite.hotloop`'s per-cell window solves, what holds me
 (`window_bytes`, `MAX_WINDOW_BYTES`), the out-of-memory fallback, and the accuracy of the coarser pitch it falls back
 to. Not here: the window's own convergence study -> [field-solver-accuracy](field-solver-accuracy.md); how windows are
 chosen -> [hot-loop-evaluation-runs](hot-loop-evaluation-runs.md).
-Keys: cell window memory, window_bytes, MAX_WINDOW_BYTES, HASLAM_CELL_WINDOW_GB, WindowTooLarge, window.coarsened, SuperLU out of memory, gstrf invalid arguments, splu_node_system, Operator._cache, obd-solar OOM, cell pitch 0.0625 vs 0.125
+Keys: cell window memory, evaluator memory, iterative solver, multigrid preconditioner, window_bytes, MAX_WINDOW_BYTES, HASLAM_CELL_WINDOW_GB, WindowTooLarge, window.coarsened, SuperLU out of memory, gstrf invalid arguments, splu_node_system, Operator._cache, obd-solar OOM, cell pitch 0.0625 vs 0.125
 
 ## 1. The failure
 
@@ -131,6 +131,18 @@ L_loop within 6 %, R_loop within 9 %, 4-10x faster (the `CELL_PITCH` note's "0.1
    a nested-dissection ordering (METIS) that fills less than MMD on these planar node systems.
 2. The cloud run's "~7 GB resident board solve" was not reproduced on this host; measure the cloud container's RSS at
    `cell_rows` if it recurs.
+3. If the evaluator's memory has to come down, explore an iterative solver whose memory is linear in the node count:
+   conjugate gradient (or MINRES/GMRES where the system is not SPD) with a geometric or algebraic multigrid
+   preconditioner on the raster, in place of a sparse LU of the whole node system. Direct factorization is the
+   limit at board scale, not only in cell windows: the whole-board DC and heat solves of a 4-layer corpus board
+   (darexsh, 1576 x 1086 x 4 mesh) peak at 84-88 GB on main. Reordering alone helps little: on synthetic grid Laplacians
+   (`/var/tmp/$USER/pr-evidence/mem/synth/`), a geometric nested-dissection ordering against SuperLU's MMD gave
+   +43 % fill on one 1000 x 1000 layer, -5 % fill and -37 % factor time on 4 layers of 500 x 700, and MMD alone
+   took 74 GB and 27 min at darexsh's size (4 x 1086 x 1576, 3.4 G nonzeros in the factors). What to measure:
+   peak RSS, wall time and agreement with the LU result on the large boards. The risk is speed: the circuit solver
+   reuses one factorization for many right-hand sides, where an iterative solver pays per solve; block Krylov
+   methods, or keeping LU for small systems and switching to the iterative solver only above a size the measurements
+   set, are the ways to keep it from being slower.
 
 ## Sources
 
