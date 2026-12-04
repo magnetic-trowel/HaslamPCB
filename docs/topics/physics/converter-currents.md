@@ -75,6 +75,7 @@ A hard-switched CCM cell commutates twice per period: the active switch turns of
 
 ## Open questions
 
+- 4-switch transition region: I_L = max(I_in, I_out) assumes a controller that interleaves buck and boost cycles; D and ΔI are those of both legs switching at one duty, where I_L would be I_in + I_out (2× at V_in = V_out). The two are not one operating point: the current is the interleaved scheme's, the ripple an upper bound. A controller's waveform in the band would settle I_L and ΔI together.
 - Pulse-skipping and forced-PWM light-load modes peak above the DCM triangle of § 1; which mode a controller runs is not read. The duty stays the CCM one (DCM lowers it).
 
 ## Sources
