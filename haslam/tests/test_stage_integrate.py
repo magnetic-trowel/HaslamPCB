@@ -270,12 +270,20 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     assert [x["module"] for x in fr] == ["low-loss, over the bound", "balanced", "margin, lossy"]
     i, rep = SI.pick(fr)
     assert fr[i]["module"] == "balanced" and rep["aspiration"]["u.overshoot"] == 1.0
-    assert "displaced" in rep["flat"]                                        # no range: it tells nothing apart
-    assert set(rep["neighbours"]) == {"W.stage", "u.overshoot"}
-    assert rep["neighbours"]["W.stage"]["delta"]["u.overshoot"] == pytest.approx(0.35)   # what 10 mW less costs
+    assert "displaced" in rep["flat"] and rep["scale_of"]["u.overshoot"] == "its bound"
+    assert rep["vs_lowest_watts"]["pays_W"] == pytest.approx(0.010) and rep["vs_lowest_watts"]["gains"]["u.overshoot"] == pytest.approx(0.35)
+    assert 0.5 <= rep["runner_up"]["p_pick_holds"] <= 1.0
     # the intent can move the aspirations: more overshoot margin wanted, 60 mW accepted for it
-    i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W.stage": 0.060})
+    i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W": 0.060})
     assert fr[i]["module"] == "margin, lossy"
+    # no candidate inside a limit: the shared excess is no reason to choose among them, and it is said
+    over = [c("a", 0.010, 2.4, 2.0), c("b", 0.011, 2.1, 2.0)]
+    i, rep = SI.pick(over)
+    assert rep["no_candidate_inside"] == {"u.overshoot": 2.1} and rep["aspiration"]["u.overshoot"] == 2.1
+    # a disagreement point (what the board gets without the stage) scales the watts
+    i, rep = SI.pick(fr, disagreement={"W.stage": 0.5, "u.overshoot": 5.0, "displaced": 0.0})
+    assert rep["scale"] == "disagreement point" and rep["scale_of"]["W"].startswith("disagreement")
+    assert fr[i]["module"] == "balanced" and rep["span"]["W"] == pytest.approx(0.49)
     # point estimates decide: a difference within the judge's noise is still the better guess
     near = [c("a", 0.0200, 0.95, 2.0), c("b", 0.0201, 0.95, 2.0)]
     assert [x["module"] for x in SI.non_dominated(near)] == ["a"]         # 0.5 % better is the better guess
@@ -406,7 +414,7 @@ def test_the_judge_is_needed_only_where_an_interaction_term_can_differ():
     c = lambda mod, pose, mode: dict(module=mod, pose=pose, feed_mode=mode)
     assert not SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [1.0, 2.0, 0.0], "need")])    # feed copper only
     assert SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [5.0, 2.0, 0.0], "track")])        # another pose
-    assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W.stage", "W.feed", "area", "displaced"))
+    assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W", "W.stage", "W.feed", "area", "displaced"))
 
 
 def test_soft_zones_do_not_overlap():

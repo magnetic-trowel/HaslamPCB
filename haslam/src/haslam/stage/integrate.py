@@ -721,14 +721,61 @@ def shortlist(fr, k):
     return [fr[i] for i in take]
 
 
-# Objectives that compose by arithmetic (a candidate's value is the sum of its parts' and needs no judge on the placed
-# board) against those the pose changes through its surroundings (pickup at the victims near it, the planes under the
-# stage, cables, heat neighbours): only the latter need the placed-board judge to be settled.
-MONOTONE = ("W.stage", "W.feed", "area", "displaced")
+def pick(fr, aspirations=None, disagreement=None):
+    """The choice on a front, as a step of its own: (index, report). haslam.stage.front.pick in its pick space
+    (front.pick_space: the watt terms as one axis W, here W.stage + W.feed; each limit apart; area; displaced): the
+    reference-point choice (achievement scalarizing function, augmented Chebyshev). Each limit is scaled by its
+    bound and aspired to at its bound, or at the best any candidate reaches where none is inside it
+    (front.limit_aspirations; reported as no_candidate_inside); watts, area and displaced routing are aspired to
+    at the front's ideal and scaled by the disagreement point's distance from it when one is given
+    (`disagreement`: what the board gets without the stage, the default flow's judged vector for the cell, in the
+    same names), else by the front's own range. `aspirations` ({objective: value}, from the intent) replace the
+    defaults. No weights.
+
+    Reported beside it: the knee; per objective the pick's next-better neighbour and what every other objective
+    pays; the pick against the lowest-watts candidate (what it pays in watts, what it gains elsewhere); the runner-up
+    and the probability that the pick holds against it under the judge's noise model (front.p_pick_holds: point
+    estimates decide, the probability says how sure); the limits over their bound."""
+    from haslam.stage import front as F
+    if not fr:
+        return None, dict(why="empty front")
+    pts = [F.pick_space(c["obj"]) for c in fr]
+    d = F.pick_space(disagreement) if disagreement else None
+    keys = F.keys_of(pts + ([d] if d else []))
+    asp, outside = F.limit_aspirations(pts, keys)
+    asp.update(aspirations or {})
+    i, det = F.pick(pts, asp, keys, disagreement=d)
+    kn = F.knee(pts, keys)
+    rep = dict(rule="reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
+                    "and displaced routing on " + det["scale"],
+               **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, keys),
+               no_candidate_inside=outside, interaction_axes=sorted(k for k in keys if interaction(k)),
+               over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
+    live = [k for k in keys if k in det["span"]]
+    val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
+        [(F._v(p, k) - det["aspiration"][k]) / det["span"][k] for k in live])
+    order = sorted(range(len(pts)), key=lambda q: val(pts[q]))
+    if len(order) > 1:
+        ru = order[1] if order[0] == i else order[0]
+        rep["runner_up"] = dict(index=ru, p_pick_holds=F.p_pick_holds(pts, i, [pts[ru]], det["aspiration"], keys,
+                                                                    det["span"])[0],
+                                delta={k: F._v(pts[ru], k) - F._v(pts[i], k) for k in keys})
+    if "W" in keys:
+        lw = min(range(len(pts)), key=lambda q: F._v(pts[q], "W"))
+        rep["vs_lowest_watts"] = dict(index=lw, same=lw == i,
+                                      pays_W=F._v(pts[i], "W") - F._v(pts[lw], "W"),
+                                      pays_share=(F._v(pts[i], "W") / F._v(pts[lw], "W") - 1.0) if F._v(pts[lw], "W") else None,
+                                      gains={k: F._v(pts[lw], k) - F._v(pts[i], k) for k in keys if k != "W"})
+    return i, rep
+
+
+MONOTONE = ("W", "area", "displaced")       # compose by arithmetic; every u.* is an interaction term (see needs_judge)
 
 
 def interaction(key):
-    """Whether an objective is an interaction term (see MONOTONE): every limit's u is."""
+    """Whether an objective is an interaction term: the pose changes it through its surroundings (pickup at the
+    victims near it, the planes under the stage, cables, heat neighbours), so only the placed-board judge settles
+    it. Watts, area and displaced routing compose by arithmetic."""
     return not key.startswith(MONOTONE)
 
 
@@ -736,44 +783,6 @@ def needs_judge(cands):
     """Whether candidates can differ in an interaction term: they do not when they are one variant at one pose
     (differing in feed copper only: its loss, area and displaced routing compose by arithmetic)."""
     return len({(c["module"], tuple(c["pose"])) for c in cands}) > 1
-
-
-def pick(fr, aspirations=None, disagreement=None):
-    """The choice on a front, as a step of its own: (index, report). haslam.stage.front.pick, the reference-point
-    choice (achievement scalarizing function, augmented Chebyshev): each objective's distance past its aspiration
-    in units of the front's own ideal-to-nadir range, the largest decides. Aspirations: a limit at its bound (u = 1:
-    the rating or stated requirement the evaluator holds it to) where the front's best does not already meet it,
-    else the front's ideal for it; every loss, area and room at the front's ideal; `aspirations` ({objective: value},
-    from the intent) replace these. No weights: scales from the front, aspirations from the facts.
-    disagreement: {objective: value}, what the board gets without the stage (the default flow's judged vector for
-    the cell): passed to front.pick when it takes one, so that the scales are gains over doing nothing.
-    Reported beside it: the knee, per objective the pick's next-better neighbour with what every other objective
-    pays (the marginal trades), and each limit over its bound."""
-    from haslam.stage import front as F
-    if not fr:
-        return None, dict(why="empty front")
-    pts = [c["obj"] for c in fr]
-    keys = F.keys_of(pts)
-    ideal, _nadir = F.scales(pts, keys)
-    asp = {k: 1.0 for k in keys if k.startswith("u.")}
-    asp.update(aspirations or {})
-    import inspect
-    d_note = None
-    if disagreement and "disagreement" in inspect.signature(F.pick).parameters:
-        i, det = F.pick(pts, asp, keys, disagreement=disagreement)
-        d_note = "scaled by the gain over the disagreement point (the default flow's judged vector)"
-    else:
-        i, det = F.pick(pts, asp, keys)
-        if disagreement:
-            d_note = "a disagreement point was given; haslam.stage.front.pick does not take one yet: not applied"
-    kn = F.knee(pts, keys)
-    rep = dict(rule="reference point (augmented Chebyshev); scales: the front's ideal-to-nadir range per objective; "
-                    "aspirations: limits at their bound, everything else at the front's ideal",
-               **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, keys),
-               disagreement_note=d_note,
-               interaction_axes=sorted(k for k in keys if interaction(k)),
-               over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
-    return i, rep
 
 
 def public(c):
