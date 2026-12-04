@@ -6,6 +6,7 @@ Scope: why the router's fast estimates (cells stage, cell quote, power copper) a
 Keys: quick physics, two fidelities, strip PEEC, tile PEEC, geometry-exact mesh, energy functional, minimum-energy bound, Thomson bound, nested trial spaces, bordered update, rank-k update, Schur port model, typed quantities, counted field work, raster artefacts, cap anti-resonance, pdn.peak, quickphys
 
 **Status:** design with a prototype (`tools/research/physics/quickphys/strip_peec.py`), model against model on the synthetic buck fixture only. **First published:** 2026-11-21, branch `quick-physics-design` off `default-and-fixes` (c6191e77).
+**Status at HEAD (2026-12-03):** M1 is built (#175): `haslam/src/haslam/excite/quantity.py` (typed observations) and field work charged to `haslam.budget` (`em_kernel`, `em_factor`, `em_iter`, `em_border` in `haslam/src/haslam/em/solve.py`), so RC4 of § 1 no longer holds. M2 was killed by its criteria, not reworked further ([dead-ends-2611b § 3](../dead-ends-2611b.md#3-strip-and-tile-peec-as-the-routers-cell-quote-quick-physics-m2)); `haslam/src/haslam/em/strips.py` stays in the tree as the opt-in engine `HASLAM_CELL_QUOTE=strips` (`haslam.excite.cellquote`, `haslam.route.critical_physics.Loop`), default `raster`. M3-M5 are not built.
 
 **Results**
 1. Every trap of the last weeks traces to four root causes: three estimators that are not approximations of the evaluator; observables defined as signed shares instead of energies and dissipations; the raster as the geometric primitive; field work that no budget counts (§1).

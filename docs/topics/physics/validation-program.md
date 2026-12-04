@@ -12,6 +12,8 @@ Keys: validation program, value of information, EVPI, engineer-weeks, VAL-1, IN2
 
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed by [val_voi_rank.py](../../../tools/research/physics/val_voi_rank.py), [val_board.py](../../../tools/research/physics/val_board.py), [val_floor_census.py](../../../tools/research/physics/val_floor_census.py) and the coupon scripts. VAL-1 values are design-stage: the registered numbers are recomputed from the frozen copper.
 
+Status at HEAD (2026-12-03): nothing fabricated, ordered or measured ([record](../../research/physics/validation-program.md)). Computed: the VOI ranking, VAL-1 design-stage predictions, the coupon predictions and the 4-board pilot census (the `val_*.py` scripts). Not built: VAL-1 and coupon layouts, the suite-scale census, the mutation benchmark, the router audit, `haslambench physics-report` (no such subcommand in `bench/src/haslambench/cli.py`), the measurement registry.
+
 ## 1. What is worth testing
 
 For each claim, A acts as if it holds and B does not. EVPI = n·min(p·r_A, (1−p)·r_B) over 50 future boards, in engineer-weeks (EW), from elicited inputs [I] ([lens-in](lens-in.md) E1). The ranking, not the numbers, is the result. "Robust" is P(top 3) when every input varies ×/÷3 [C].

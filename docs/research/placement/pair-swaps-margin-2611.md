@@ -11,6 +11,8 @@ Keys: pair swap, haslam.place.swaps, pair_swap, place_margin, auto_margin, polis
 
 **Branch:** `place-pair-swaps`, first commit [eb21878](https://github.com/magnetic-trowel/HaslamPCB/commit/eb21878a3f4135160b2410c912f4ce3583420064) (2026-11-08), last [4f83a2c](https://github.com/magnetic-trowel/HaslamPCB/commit/4f83a2c23fb18e1e73e8286506252df8966a4f60) (2026-11-13). The code, plans and scripts named here are at [4f83a2c](https://github.com/magnetic-trowel/HaslamPCB/tree/4f83a2c23fb18e1e73e8286506252df8966a4f60), not on main.
 
+Status at HEAD (2026-12-03): the auto margin is on main and default behind a density gate (`place_margin` −1, `place_margin_gate` 4; [margin gate](margin-gate-2611.md)); `haslam.place.swaps` was never merged (no pair-swap code in `haslam/src/haslam/place/`).
+
 ## Mechanism
 `haslam.place.swaps.polish` ends placement with greedy swaps of equal two-pad parts (same shape and value) when the placer's physics term drops; it rolls back everything if the exact legality check ends worse. Stage 1 measured the term only: over 10% better on 27 of 138 boards, over 50% on 11. `place_margin` adds room between parts (0.2 mm, or auto: about 1 mm on an empty board, 0 above 70% fill).
 

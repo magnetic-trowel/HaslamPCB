@@ -3,6 +3,8 @@
 Scope: the operators that edit layout atoms (with signed physics effects), the PEEC-like physics graph with its views and transforms, and the visual glyphs rendered from it. Not here: atoms, relations, bands, glossary -> [vocabulary](vocabulary.md); IR schema -> [physics-ir](physics-ir.md).
 Keys: operators, widen_to_pour, shrink_node, fold_loop_vertical, overlap_return, stitch, fence, bridge, kelvin_tap, split_band, exclude, orthogonalize, guard, symmetrize, shape_by_current, void, slow_edge, sensitivity card, physics graph, PEEC, Kron reduction, model-order reduction, extract, reduce, expand, back-annotate, synthesize, glyphs, VLM renders, U5
 
+Status at HEAD (2026-12-03): the operators, sensitivity cards and glyphs are vocabulary, not code (no operator name occurs in `haslam/src`). Built parts of the graph: *extract* = `haslam.em.kicad` + `haslam.em.mesh` (raster PEEC network of all copper, lumped parts, thermal conductances in `em.thermal`); *reduce* = `haslam.em.reduce` (passive reduced-order model); *expand* = `haslam.em.fields` (price fields); circuit view = `haslam.excite.circuit`, `haslam.sim` SPICE decks. Not built: *back-annotate*, *synthesize*, Touchstone export, low-rank incremental updates.
+
 ## Operators
 
 | Operator | Target | Signed physics effect | Compiles to |

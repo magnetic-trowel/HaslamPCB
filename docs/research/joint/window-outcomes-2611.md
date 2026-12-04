@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # What the joint loop's windows did before they had a budget
 
-Scope: how the windows of `haslam.joint` ended, from stored loop reports, and what that rules in or out for the window fixes (ledger J3, J4, J15, J16). Not here: the arms that test the fixes -> `tools/haslamres/experiments/loop-window-bench/`; the loop itself -> [haslam-joint-loop](haslam-joint-loop.md).
+Scope: how the windows of `haslam.joint` ended, from stored loop reports, and what that rules in or out for the window fixes (ledger J3, J4, J15, J16). Not here: the arms that test the fixes -> [`tools/kaeres/experiments/loop-window-bench/`](https://github.com/magnetic-trowel/HaslamPCB/tree/archive/loop-exp/tools/kaeres/experiments/loop-window-bench) (tag `archive/loop-exp`, pre-rename path); the loop itself -> [haslam-joint-loop](haslam-joint-loop.md).
 Keys: joint loop, windows, illegal after repair, greedy legalizer, skip_unfixable_drc, NO_MOVE_FIXES, J3, J4, J15, J16
 
 **Status:** analysis of stored runs. J3 (skip windows on these types) **did not work** in its A/B, below: it removes the futile windows, but the loop does not spend the time saved on useful ones. The other fixes are not finished.
@@ -45,7 +45,7 @@ On the first 40 boards finished in the J1 chassis experiment's joint arm (restar
 
 ## J3 A/B: `loop-j3-unfixable-v2` (2026-11-10)
 
-Plan: `tools/haslamres/experiments/loop-j3-unfixable/PLAN.md` (pre-registered). 30 merit boards that have the filtered types, one per repo family, k = 1, commit f2f4151. Arms: `w2 ctl` (filter off) and `w2 j3` (filter on). Both give the windows two budgets beyond iteration 0 and use no restart wrapper; they ran interleaved. KiCad scored every run (60 of 60).
+Plan: [`tools/kaeres/experiments/loop-j3-unfixable/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-j3-unfixable/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered). 30 merit boards that have the filtered types, one per repo family, k = 1, commit f2f4151. Arms: `w2 ctl` (filter off) and `w2 j3` (filter on). Both give the windows two budgets beyond iteration 0 and use no restart wrapper; they ran interleaved. KiCad scored every run (60 of 60).
 
 | | w2 ctl | w2 j3 |
 |---|---|---|

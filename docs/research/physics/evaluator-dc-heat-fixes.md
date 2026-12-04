@@ -4,6 +4,7 @@
 
 **Status:** scorer changes, measured; model against model, no hardware.
 **First published:** 2026-11-26 on branch `fix/evaluator-dc-heat`, against its base 2f9a56f7 (#184 signed rails + #185 facts keys).
+**Status at HEAD (2026-12-03):** merged (#190). The "Not changed" rows of § 3 were decided, most of them fixed, in [evaluator-audit-2611](evaluator-audit-2611.md) (#195, #196). Its heat row (a part's heat spread over its pads' cells) is superseded by #205: junction nodes joined to the pad cells through R_jp (`haslam/src/haslam/excite/heat.py` `junction_param`; `haslam/src/haslam/em/thermal.py` `junctions`).
 Scope: the physics evaluator's DC plan and heat band (`haslam/src/haslam/excite/dc.py`, `heat.py`), the facts' value forms (`haslam/src/haslam/intent/facts.py` and every reader), and a sweep of the same bug classes. Not here: the 1 % export rule -> [export-current-one-percent](export-current-one-percent.md); idle converters -> [heat-noload-rail](heat-noload-rail.md); the fields -> [intent-file-fields](../../topics/workflow/intent-file-fields.md#a4-facts).
 Keys: SOT-223 tab, duplicated pad, exposed pad, pin_count, facts.interval, facts.typical, [lo, typ, hi], _offboard, off-board ground, KCL at corners, J9 split supply, jumper header, series link, nets.kind external, I_A_by_rail, I_sustained_A_by_rail, duanestorey-hifi-amp-multipsu
 

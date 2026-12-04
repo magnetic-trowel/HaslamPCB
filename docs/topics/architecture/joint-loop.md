@@ -90,11 +90,12 @@ Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 C
 
 | Order | Criterion | Rule |
 |---|---|---|
-| 1 | legality: KiCad placement-type errors whose items are only pads and footprints | must not rise |
-| 2 | completion and DRC: unconnected + errors, then unconnected | neither may rise; a board that becomes clean is kept; another strict gain is kept if physics rises ≤ 10 % per item gained |
-| 3 | routed physics: Σ_modules min(u, 5), a module without a value counted as 3 | with equal completion and DRC, must fall by > 0.5 % |
+| 1 | rank: `haslam.rank.board_rank` (illegal placement, then unconnected, then new errors) | a better rank is kept and a worse one dropped, whatever the routed physics; fewer open connections win at any DRC-error cost (7 open / 4 errors -> 5 open / 14 errors is kept) |
+| 2 | routed physics on the modules both boards measured: Σ_modules min(u, 5), a module without a value counted as 5 (3 in reports) | with an equal rank, must fall by > 0.5 % |
 
-Thresholds scale by max(1, Σu); copper length and vias are reported, a tie-break only with `--set eff_tiebreak=1` ([why](../../research/joint/haslam-joint-loop.md#idea-and-how-it-works)). Otherwise the candidate is reverted (dropped). The clean rule and per-item slack are the user's decision (confirmed after the first A/B) and the default; a flat 10 % slack reverted a board-cleaning window on ch552g ([evidence](../../research/joint/haslam-joint-loop.md#results)).
+Code: `scorecard.accept` (`haslam/src/haslam/joint/scorecard.py`), the rule since the user's decision of 2026-11-17. The earlier rule (legality, then unconnected + errors with a 10 % physics slack per item gained) remains as `scorecard.physics_guard`, which the loop no longer calls.
+
+Thresholds scale by max(1, Σu); copper length and vias are reported, a tie-break only with `--set eff_tiebreak=1` ([why](../../research/joint/haslam-joint-loop.md#idea-and-how-it-works)). Otherwise the candidate is reverted (dropped). Under the earlier rule a flat 10 % slack reverted a board-cleaning window on ch552g ([evidence](../../research/joint/haslam-joint-loop.md#results)).
 
 ## Determinism and budgets
 

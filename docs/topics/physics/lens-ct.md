@@ -106,6 +106,8 @@ A netlist is H0 of the copper: which pins share a conductor. The [vocabulary](vo
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): not built, except a world reference in two evaluator quantities: `cable_cm.v` between connectors' grounds (`excite/observe.py`) and each fast net's capacitance to the world (`excite/capacitive.py`). No cycle basis, block–cut tree, cut-flux price or charge ledger in `haslam/src/haslam/` (`em/topology.py` only checks that the raster connects what the board connects); prototypes [ct_cut_topology.py](../../../tools/research/physics/ct_cut_topology.py), [rt_cut_law.py](../../../tools/research/physics/rt_cut_law.py).
+
 1. Topological layer in the board physics model (PC1), run before every metric critic: per-band conduction graph, block–cut tree, extended-graph cycle basis (tree–cotree for ground loops, Kelvin, star points, filters), b0/b1 and holes per reference, return words. Return-path continuity is a topological invariant with an exact gate (CT27, CT29).
 2. Before trusting LII, budget couplings on cycles (CT22) and add the world node (CT16).
 3. Put the cut-flux price (CT1, CT2) into the occupancy market (S2) and the optimizer's price map; add the board–world charge ledger (CT9) beside the MREMC chain.

@@ -3,6 +3,8 @@
 Scope: executive map of LLM-driven KiCad placement and routing (status 2026-10-21); conclusions only, each linking to its evidence. Not here: physics-first layout -> [Physics-first report](Physics-first%20PCB%20layout.md); full map -> [docs/INDEX.md](../docs/INDEX.md).
 Keys: intent compiler, Option A, pcb-intent, relations vs coordinates, PCBWorld D3, OmniRouting, Cypress, top-10 ideas, patents, KiCad 10 vs 11
 
+Status at HEAD (2026-12-03): built since this report: the `haslam` package (physics-aware placer, Freerouting bridge with repair and last mile, joint loop, intent files; no LLM inside, no `pcb-intent` → DRC compiler, no MCP server, no PNS) and its measured results → [research map](../docs/research/README.md); per-idea state → [original ideas](../docs/ideas/original/README.md#status-at-head-2026-12-03); engines in use → [recommended-stack](../docs/topics/solvers/recommended-stack.md#integrated-at-head-2026-12-03).
+
 Evidence caveat: many numbers are vendor-reported [V] or single-study; cross-paper scores are rarely comparable (router versions, @k, seeds, harnesses differ: [pcb-llm-benchmarks](../docs/topics/llm/pcb-llm-benchmarks.md)). Tags: [P] primary, [S] secondary, [V] vendor, [I] inference. Every architecture and original idea below is untested [I].
 
 ## Conclusions
@@ -88,7 +90,7 @@ Experiments run in the harness (pinned KiCad, re-opened saved files, no method s
 
 | # | Experiment | Baseline | Kill criterion |
 |---|---|---|---|
-| 0 | harness: PCBWorld D3 @5, Cypress protocol, placement-stripped D3 (haslambench built; D3 import and Cypress protocol to add) | published Freerouting 0.80/0.78, KRT 0.74/0.20; re-run Freerouting 2.5.0 pinned | no agent work until reproduced within [dev-eval-plan](../docs/topics/verification/dev-eval-plan.md) tolerance [I]; haslambench `cpk` = any-clean@k, never below PCBWorld best-potential CP@5 |
+| 0 | harness: PCBWorld D3 @5, Cypress protocol, placement-stripped D3 (haslambench built; D3-A/B import and PCBWorld-chain scoring built: `tools/research/pcbworld/`, [pcbworld-d3-2611](../docs/research/routing/pcbworld-d3-2611.md); Cypress protocol to add) | published Freerouting 0.80/0.78, KRT 0.74/0.20; re-run Freerouting 2.5.0 pinned | no agent work until reproduced within [dev-eval-plan](../docs/topics/verification/dev-eval-plan.md) tolerance [I]; haslambench `cpk` = any-clean@k, never below PCBWorld best-potential CP@5 |
 | 1 | relational planner + engines on D3 with SI constraints | Freerouting alone; DeepPCB | Phase-1 exit (clean pass, SI PRC pass, tokens) |
 | 2 | P6 slot stage on/off | same placer without P6 | no clean-route gain [I] |
 | 3 | N7 on 30 converters, 5 checked with FastHenry/openEMS | EVM layout; generic placer with `loop_area` | worse nH than generic placer, or L_est disagrees with extraction [I] |

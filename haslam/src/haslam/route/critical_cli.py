@@ -161,7 +161,8 @@ def main(argv=None):
             with open(a.report, "w") as f:
                 f.write(text + "\n")
         print(text, flush=True)
-        return 0 if rep.get("status") == "ok" else 2
+        from haslam.board_hazards import exit_status
+        return exit_status(rep, a, 0 if rep.get("status") == "ok" else 2)
     if a.cmd == "physics":
         from haslam.route.critical_recheck import board_physics
         brief = json.load(open(a.brief)) if a.brief else None

@@ -13,6 +13,8 @@ off by default (`zone_pull=0`) and stays as an option.
 apertures and defaults [e54a590](https://github.com/magnetic-trowel/HaslamPCB/commit/e54a590d812e9ed4fb887b58d250c31c47d1c2bc),
 recipes [0ed5d35](https://github.com/magnetic-trowel/HaslamPCB/commit/0ed5d350920d10a601d233bd49809fa3ca818966)).
 
+Status at HEAD (2026-12-03): on main, `haslam/src/haslam/place/zones.py`; defaults `zone_keepout` 1, `zone_pull` 0.
+
 ## Why
 
 In the place-fixed and joint-fixed tasks the human's copper zones stay where they were while every part

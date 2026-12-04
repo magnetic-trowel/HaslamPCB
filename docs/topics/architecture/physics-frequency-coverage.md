@@ -84,14 +84,14 @@ Script [`tools/research/physics/em_reduced_basis_check.py`](../../../tools/resea
 
 | Stage | What | Gate | Status |
 |---|---|---|---|
-| R1 | IC pin models into the copper as lumped parts on internal nodes; fixed-source patterns | the two current bands' harms reproduced within 1% | — |
+| R1 | IC pin models into the copper as lumped parts on internal nodes; fixed-source patterns | the two current bands' harms reproduced within 1% | built (`haslam.excite.circuit.lump_all`: whole circuit in the copper, internal die nodes); gate result not recorded |
 | R2 | two-sided reduced basis, DC moments, greedy by dual-weighted output estimate | reduced vs direct at 10 random frequencies, 1 kHz – 300 MHz, ≤ 1e-3 relative on every observer, on boost and a 4-layer board; model passive | boost passed (below) |
-| R3 | harms from the reduced model: waveform peaks, harmonics vs limit lines, low-frequency bands | boost ring frequency and overshoot vs a direct transient of the full system at one corner | — |
+| R3 | harms from the reduced model: waveform peaks, harmonics vs limit lines, low-frequency bands | boost ring frequency and overshoot vs a direct transient of the full system at one corner | built (`haslam.excite.wideband`, `haslam.excite.spectrum`: waveform peaks, CISPR per harmonic, AC losses); direct-transient gate not recorded |
 | R4 | router prices weighted over the spectrum; basis recycling between refreshes | predicted vs actual dL per pair within the current 0.93–1.06 band | built; holds on check geometry, and on boost where a hop carries the pair's current (below) |
 | R4b | hops priced through the ports of the connections they replace | exact for coupling 1 kHz – 300 MHz | built: [physics-hop-ports](physics-hop-ports.md) |
 | R5 | P operator (EQS) and capacitive prices | microstrip C per length vs closed form; two-trace mutual C vs FastCap | capacitive prices built, checks and smoke route in [physics-driven-build §3b](physics-driven-build.md#3b-capacitive-prices-stage-e3); FastCap comparison to run |
-| R6 | θ screen and quasi-TEM constraints for long nets | Z₀ vs closed form per layer of the stackup | — |
-| R7 | SPICE export of the reduced model; nonlinear sign-off | waveform vs the reduced model's own linear transient at small signal | — |
+| R6 | θ screen and quasi-TEM constraints for long nets | Z₀ vs closed form per layer of the stackup | not built (the evaluator stops at f_max and reports no quasi-TEM constraints) |
+| R7 | SPICE export of the reduced model; nonlinear sign-off | waveform vs the reduced model's own linear transient at small signal | not built |
 
 ### R2 on boost: passed
 

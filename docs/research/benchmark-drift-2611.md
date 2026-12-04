@@ -19,7 +19,7 @@ KiCad image and numba cache.
 | | open connections | runs fewer / more | boards better / worse / within 2 % | errors per run |
 |---|---|---|---|---|
 | first runs | 9,736 | | | 27.1 |
-| same recipe, days later | 11,090 (+13.9 %) | 21 / 54 (p < 0.001) | 6 / 22 / 19 | 29.0 |
+| same recipe, days later | 11,090 (+13.9 %) | 21 / 54 (p < 0.001 counting the 139 run pairs as independent; by board, 6 better / 22 worse, two-sided sign test p = 0.0037) | 6 / 22 / 19 | 29.0 |
 
 139 pairs on 47 boards. Small boards moved too: aifryz sensor hub 1–2 → 5–9 open, kestrel ESC 10–25 →
 39–53. In kestrel's logs the restart wrapper's first five attempts (same seeds 0–4, same 626 s budgets)

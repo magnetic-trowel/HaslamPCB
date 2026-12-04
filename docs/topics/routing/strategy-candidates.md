@@ -20,6 +20,19 @@ Order: cheap wins first (budgets with partial output, DSN fidelity, seeded diver
 
 **Order:** R1 → diagnosis → R2 → R3 → R4 → R5 → R6. R7 and R9 are gated.
 
+Status at HEAD (2026-12-03): 
+
+| ID | Built | Code |
+|---|---|---|
+| R1 | Yes, in own code: deadline inside the budget, session written after the grace period, quick-pass fallback | `haslam/src/haslam/route/freerouting.py`, `bridge.py` |
+| R2 | Yes, as a rule port instead of the fastroute pack | `haslam/src/haslam/route/` ([bridge](freerouting-constraint-bridge.md)) |
+| R3 | Item-order seeds and restart waves; odd seeds also change strict planes. Via/rip-up cost, layer-direction variation and successive halving: not built | `translate.permute`, `haslam.route.portfolio`, `tools/haslamres/restart.py` |
+| R4 | Not built (no fastroute adapter). A second engine exists as bridge opt `first_router="tracemaker"` | `haslam/src/haslam/route/tracemaker.py` |
+| R5 | Yes, in own code (KRT `repair_planes.py` not used) | `repair.py`, `pour_stitch.py`, `lastmile.py` |
+| R6 | Mixed-router portfolio only (routers cycled in listed order); no selector, bandit or oracle-portfolio tool | `haslam.route.portfolio --router` |
+| R7 | Not built | — |
+| R9 | Not built; negotiated rip-up exists only inside the last mile, and one experimental region variant is off | `lastmile.py`, `lastmile_region.py` |
+
 ## Sources
 
 - [dev-eval-plan § Sources](../verification/dev-eval-plan.md#sources); [harness](../verification/harness.md)

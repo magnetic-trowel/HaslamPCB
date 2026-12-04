@@ -4,13 +4,14 @@
 
 Scope: one helper that puts every width and via size on a grid without leaving the board rule's interval, where
 it applies, and the A/B that decides it. Not here: the bridge's other rule fixes ->
-[bridge-fixes-2611](bridge-fixes-2611.md) (branch `bridge-fixes-ab`); the bridge itself ->
+[dead-ends-2611c § 1](../dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2) (write-up `bridge-fixes-2611.md` only at tag `archive/bridge-fixes-ab`); the bridge itself ->
 [haslam-freerouting-bridge](haslam-freerouting-bridge.md).
 Keys: rule-quantize, quantize.fit, track_width, annular_width, min = max, session units, DSN resolution, nm grid
 
 **Status:** pre-registered (`tools/haslamres/experiments/rule-quantize/PLAN.md`). The mech run is decided (2026-11-16):
 Q removes every grid error, and its guards pass against main. The guard set (`rule-quantize-guard`) and the
 zero-width check (`rule-quantize-zw`) are still running; adoption waits for them.
+Status at HEAD (2026-12-03): on main (PR #121, merged 2026-11-21; [dead-ends-2611c § 1](../dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2)): `haslam/src/haslam/route/quantize.py` (`fit`), callers as listed under [The helper](#the-helper). The guard and zero-width runs named above are finished: [rule-quantize-zw](#rule-quantize-zw-2026-11-17-10-boards-chassis-m-zm--zq--zq2), [rule-quantize-guard-m6](#rule-quantize-guard-m6-2026-11-20-guard-only-46-hard-boards-k--1).
 
 ## Mechanism
 KiCad stores and judges every length in whole nm. haslam and Freerouting keep coarser grids:

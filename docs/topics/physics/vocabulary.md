@@ -151,6 +151,8 @@ Rule packs gain an `applies_if: {regime: ...}` key to pick the variant per regim
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): the four lines below are proposals [I]. Code uses neither the 12 atoms nor `pcb-intent/0.3`; its units are the brief's structures (`haslam.circuit`), the evaluator's sources and observers (`haslam.excite`) and `haslam.intent/1` terms. Regimes are not computed per structure; of the two fidelities, closed forms (`haslam.physics.place_terms`) and our PEEC (`haslam.physics.exact`, `haslam.em`) exist, FasterCap and full-wave paths do not.
+
 - Adopt the 12 atoms and 5 value types as the `physics:` block of `pcb-intent/0.3` ([physics-ir](physics-ir.md)); the LLM reasons in them, never draws copper [I].
 - Make port pairs and closed loops validation errors, not warnings: most "DRC-clean but physically wrong" layouts have an unnamed return path [I].
 - Compute regimes (f_x, skin depth, electrical length, cavity modes per structure) before selecting rules [I].

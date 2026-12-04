@@ -13,11 +13,13 @@ Keys: haslam.route, bridge, rule port, rules.py, EvalRules, effective constraint
 ### Pipeline
 
 `python -m haslam.route.cli route IN OUT --seed N --time S` ([bridge.py](../../../haslam/src/haslam/route/bridge.py)):
+0. Optional stages before the plan: hot-loop stage (`haslam.route.hotloop`, off), plane and ball-grid escapes (`lastmile.plane_escapes`, `haslam.route.escape`, on) → [routing stages](routing-stages.md#2-the-stages).
 1. Export: KiCad (SWIG, [pcbnew_bridge.py](../../../haslam/src/haslam/board/kicad_scripts/pcbnew_bridge.py)) writes the DSN plus what it leaves out (pads with real copper per layer, holes, local clearances, mask expansion, zone connection, copper graphics, mask openings, edges, rule areas); KiCad's engine is probed on a track and a via of every net on every layer.
 2. Plan: [constraints.py](../../../haslam/src/haslam/route/constraints.py) computes each requirement with the rule port ([rules.py](../../../haslam/src/haslam/route/rules.py)); [translate.py](../../../haslam/src/haslam/route/translate.py) writes it into the DSN.
 3. Route: Freerouting runs isolated, every relied-on setting passed explicitly, deadline inside the budget ([freerouting.py](../../../haslam/src/haslam/route/freerouting.py)).
 4. Import: session fixed up (placement stripped, net names quoted, via sizes restored), imported by KiCad.
 5. Repair: [repair.py](../../../haslam/src/haslam/route/repair.py) runs KiCad DRC with zones refilled, as the scorer does, and repairs what it finds → [repair loop](../../research/routing/haslam-repair-loop.md).
+6. Diagnose what stays open (`haslam.route.blocked`, on), then finish (`haslam.route.finish`; on in the CLI, off for library callers of `bridge.route`) → [routing stages § 7](routing-stages.md#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs).
 
 ### Effective constraints
 
@@ -35,7 +37,7 @@ Class = routing class: nets with the same net class, diff-pair membership, width
 
 | KiCad constraint | Into Freerouting as | After import |
 |---|---|---|
-| Track width min/opt/max (board, net class, custom rules per layer) | Class width per layer = opt clamped into [min, max]; `automatic_neckdown=false`, `fanout.enabled=false`; `neck_width_um` = largest min, or the narrowest class width if no rule sets one (only when some class is wider); `min_trace_width_um` = largest min (the fork's floor for every neck-down) | Narrower tracks widened in place when clearances allow, else ripped |
+| Track width min/opt/max (board, net class, custom rules per layer) | Class width per layer = opt clamped into [min, max]; `automatic_neckdown=false` (true with `--neckdown`, and on a board with a class ≥ 1.4× its narrowest class, opt `power_boards`, which also sets the fork's `autorouter.start_necked=false`), `fanout.enabled=false`; `neck_width_um` = largest min, or the narrowest class width if no rule sets one (only when some class is wider); `min_trace_width_um` = largest min (the fork's floor for every neck-down) | Narrower tracks widened in place when clearances allow, else ripped |
 | Copper clearance (board, net class, custom rules on both items, pad/footprint overrides) | `class_class` matrix per layer for every class pair: strictest of the representative pair, a coupled and an uncoupled member pair | Rip-up and re-route |
 | Pad clearance and pad shape | Clearance class per pin, per class and layer, read against a track or via of another net of the class, incl. the excess of real copper beyond the one DSN shape; with `pad_shapes="outside"`, polygon pins containing the pad | As above |
 | Via diameter, hole size, annular width | One via padstack per class, D ≥ d + 2·annulus, named in whole µm | — |
@@ -58,7 +60,7 @@ Plumbing [P]: KiCad names DSN layers by user names ("GND" for In1.Cu), bridged b
 
 ### Freerouting build
 
-The bridge runs the Freerouting build it is told to: `HASLAM_BRIDGE_FREEROUTING`, else the build pinned in `$HASLAM_HOME/haslam-freerouting.pin` (`tools/research/routing/install_freerouting_fork.sh REF --pin` writes it), else `HASLAM_FREEROUTING`; with none it stops with an error. It never takes the newest install: that once made experiment wrappers every run's router. Production is the magnetic-trowel fork; haslambench's `freerouting` adapter keeps upstream 2.5.0, so the human-placement baseline is unchanged. The fork adds `router.min_trace_width_um`, a floor under every neck-down (pad necks, fanout micro-neckdown, neck-width retries) [P: magnetic-trowel/freerouting#2]; older builds log it as unknown and ignore it.
+The bridge runs the Freerouting build it is told to: `HASLAM_BRIDGE_FREEROUTING`, else the build pinned in `$HASLAM_HOME/haslam-freerouting.pin` (`tools/research/routing/install_freerouting_fork.sh REF --pin` writes it), else `HASLAM_FREEROUTING`; with none it stops with an error. It never takes the newest install: that once made experiment wrappers every run's router. Production is the magnetic-trowel fork (control ref in `bench/freerouting.ref`). haslambench's `freerouting` adapter runs `HASLAM_FREEROUTING`, else the same pin (`haslambench.tools.freerouting_cmd`): there is no stock default, and upstream 2.5.0 runs only when named. The fork adds `router.min_trace_width_um`, a floor under every neck-down (pad necks, fanout micro-neckdown, neck-width retries) [P: magnetic-trowel/freerouting#2]; older builds log it as unknown and ignore it.
 
 ### Freerouting 2.5.0 behaviour the translation relies on
 

@@ -16,7 +16,21 @@ Tags as in [open-solvers](open-solvers.md). [C] from [sl_loop_peec.py](../../../
 | F3 | full-wave/FEM on slices | openEMS via gerber2ems/si-wrapper, Palace, EMerge, CalculiX/Elmer thermal | min–h on CPU, ~10× less on GPU [I] | VNA-matched "in character and order of magnitude" (Antmicro) [P] | finalists, sign-off, calibration of F1/F2 |
 | F4 | measurement and vendor data | coupons (VNA/TDR), thermal camera, near-field scan, EMC pre-scan, vendor S-parameters, EVMs | days per panel; free per part | ground truth within measurement error | bias models per stackup, fab, part family |
 
-FastHenry, the F2 loop reference, is internal calibration only (licence: [open-solvers](open-solvers.md#licence-verdicts)); shipped quasi-static engines are our PEEC, PyPEEC, FasterCap.
+FastHenry, the F2 loop reference, is internal calibration only (licence: [open-solvers](open-solvers.md#licence-verdicts)); proposed shipped quasi-static engines: our PEEC, PyPEEC, FasterCap.
+
+### Rungs in code at HEAD (2026-12-03)
+
+| Rung | In `haslam/src/haslam` | Not built |
+|---|---|---|
+| F0 | — | geometric critics (prototype `tools/research/physics/pc_refplane.py`) |
+| F1 | `physics.place_terms`, `physics._kernels`, `physics.fastloop` (placer and critical-router inner loops, [place-terms](place-terms.md)); `route.critical_physics` | cavity model, MS2 as a named evaluator |
+| S | — | every surrogate (prototype `ex_surrogate.py`) |
+| F2 | `physics.exact` (multi-filament image PEEC, opt-in `--physics-fidelity exact\|multi`, [exact-physics-in-haslam](exact-physics-in-haslam.md)); `em.solve` (raster PEEC of all copper, planes meshed), `em.strips` (strip PEEC cell quote), `em.static` (layered-dielectric electrostatics), `em.thermal` (conduction), `em.reduce` (passive reduced model), `em.skin`; driven by `excite.evaluate`, `excite.wideband`, `excite.cellquote` | 2-D cross-section solver, plane-pair cavity modes, PyPEEC and FasterCap bridges |
+| F3 | — | every full-wave path (no openEMS, Palace or Elmer bridge in the repo) |
+| F4 | — | no coupon or measurement data; vendor numbers enter as intent facts and `excite/parts.json` |
+| C1 / C2 | C1 `excite.circuit` (frequency-domain MNA at pad level), `excite.pdn`; C2 `haslam.sim` (ngspice transient on extracted copper) | vendor SPICE models, `.noise` adjoints, C3 channel statistics |
+
+§1's `evaluate(...)` contract (σ, validity, rung="auto"), §3's trust radii as code, §4's VOI escalation and §6's dirty-region cache are not implemented: each engine has its own entry point, intervals come from `excite.beliefs` (parameters, not model error), and rung choice is a CLI flag.
 
 ### Name mapping
 

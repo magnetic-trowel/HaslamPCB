@@ -1,6 +1,6 @@
 # Coverage of mechanisms and standard circuit kinds
 
-Written by `tools/haslamres/coverage.py` from the board tags, the corpus manifest and the results index; do not edit. Kinds and their tag expressions: `tools/haslamres/mechsuites.py` (`MECHANISMS`); the suites: [mech/README](mech/README.md).
+Written by `tools/haslamres/suite_coverage.py` from the board tags, the corpus manifest and the results index; do not edit. Kinds and their tag expressions: `tools/haslamres/mechsuites.py` (`MECHANISMS`); the suites: [mech/README](mech/README.md).
 
 - **usable**: can run as a route and as a place task (netlist, prepared task, closed outline, 5+ footprints). **human-clean**: usable, and the human layout is complete with no DRC error. **owners**: accounts of the repositories of the usable boards.
 - **hole**: fewer than 20 owners of usable boards, or fewer than 10 human-clean boards.

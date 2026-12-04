@@ -99,6 +99,7 @@ FanoutNet → [escape routing](escape-routing.md); no follow-up from the same te
 ## Escape pipeline for haslam
 
 [I]
+Status at HEAD (2026-12-03): step 1 is built in part (`haslam.route.escape`: network, LP/MILP with scipy HiGHS instead of OR-Tools, certificate; the plan is reported and fixed dog-bones are laid unlocked, not per-ball locked escapes); step 3 is built as the report's `escape` and `blocked.packages` sections; steps 2 (CP-SAT/MonoSAT, blind/micro via types), 4 and 5 are not built.
 1. Escape as its own deterministic stage, locked before Freerouting: Yan–Wong network from the board's own rules (§1 with c_tp, c_tt, net-class widths, real pad shapes), one copy per signal layer; outer layers as main resource (top for outer rings, bottom via dog-bone for next rings); min-cost flow (OR-Tools `SimpleMinCostFlow`, Apache-2.0); decompose into per-ball escape paths written as fixed/protected wires in the DSN; then Freerouting. Replaces the fixed-pattern dog-bone pre-pass on branch `rules-escape`; min cut is a by-product certificate → [certificates](routing-infeasibility-certificates.md).
 2. Via sites as variables for multi-layer windows: MonoSAT clause pattern (§2) in CP-SAT or MonoSAT; via types from the board's allowed types (through always; blind, buried, micro only if the stackup defines them); one assumption literal per relaxation, so UNSAT names the rules to change.
 3. Pre-route audit and per-pad escape report in the style of Allegro X AI and Altium (§6), given to the LLM before routing.

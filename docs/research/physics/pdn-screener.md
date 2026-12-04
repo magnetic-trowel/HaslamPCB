@@ -80,7 +80,7 @@ The rules changed accordingly:
 - **Open:**
   - the 0.2 µH regulator stand-in makes the 27 `supply_stand_in` rails. A datasheet output impedance (parts.json) or a stated load current would turn them into findings;
   - a "BUCK_SW" net that the brief calls a rail was screened (fujinet);
-  - capacitor values written as ".1uF" are not read by `haslam.circuit.values.capacitance`; the model then assumes 100 nF.
+  - capacitor values written as ".1uF" are not read by `haslam.circuit.values.capacitance`; the model then assumes 100 nF. Status at HEAD (2026-12-03): closed, `capacitance(".1uF")` reads 100 nF.
 
 ## Sources
 - Smith, Sandler, Bogatin, "Target Impedance Is Not Enough", [SIJ 2019](https://signalintegrityjournal.com/articles/1083-target-impedance-is-not-enough): 1.57× and 3× peaks, Q.

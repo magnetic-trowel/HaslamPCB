@@ -5,6 +5,7 @@ Keys: scorecard, verdict, merit, partial, no merit, jc, combo, beam, anneal, rep
 
 Conditions: 33 qualified A/B boards; KiCad DRC, haslam.physics fast (place terms) and routed physics; 120 CPU-s per board; "vs seq" = place by HPWL, then route. Eras (v5 mostly 1 seed, v7, xf3) → [eras](../../research/joint/README.md#eras-and-caveats).
 Verdicts: **Merit** beat its control on DRC or physics; **Partial** helps in some setting or as a component; **No merit** did not beat a simple control; **Not tested** idea only.
+Status at HEAD (2026-12-03): the verdicts below are ab33-era. On the 213-board merit suite (2026-10-29/30) `jc` / `jc2_fix` / `pjc2` reach cp1 0.225 / 0.230 / 0.230 vs haslam staged 0.291 and the haslam joint loop 0.305; the jc lead does not carry over and no pnr method is ported into `haslam` → [jc on the merit suite](../../research/joint/jc.md#jc-on-the-213-board-merit-suite-2026-10-2930). Code: `tools/research/{pnr,pnr_phys,pnr_mcts,pnr_cpsat,pnr_grad,collapse_joint,collapse_cplace,collapse_pour,xf_pour,xf_minplus,harmonic,qd_archive}`; `slime`, `llm`, `obst`, `assign`, `learn_value`, `xf_physmap` only at tag `archive/research-prototypes-2611` ([map](../../../tools/research/README.md#archived-prototypes)).
 
 ## Methods (place + route)
 
@@ -13,7 +14,7 @@ Verdicts: **Merit** beat its control on DRC or physics; **Partial** helps in som
 | — | Own grid router (halo clearance, negotiated congestion) | FPGA PathFinder | `route_only` | **Merit** (substrate) | human placements clean 0.85 (A) / 0.50 (B) vs tuned Freerouting 0.62 / 0.35 | [engine](../../research/joint/engine.md#results) |
 | 43 | Physics place terms in the objective | haslam.physics | `seq_phys`, `anneal_phys`, `combo` vs length+vias twins | **Merit** | fast physics 4.05× → 1.52× human (seq); routability unchanged | [physics-objective](../../research/joint/physics-objective.md#results) |
 | — | Full routed physics at stage gates | haslam routed recheck | `combo_full`, `jc_full` | **Partial** (promising) | jc_full routed 0.80× human (open hops flatter it); combo_full unfinished | [jc](../../research/joint/jc.md#jc), [combo](../../research/joint/combo.md#verdict) |
-| L | **Joint layer collapse by continuation**: everything lifted, one coupling β | homotopy, deterministic annealing | `jc` | **Merit (best)** | best legal and clean in v5 and v7; +70% vias vs combo (v5) | [jc](../../research/joint/jc.md#jc) |
+| L | **Joint layer collapse by continuation**: everything lifted, one coupling β | homotopy, deterministic annealing | `jc` | **Merit (best on ab33)**; behind the haslam line on merit-213 | best legal and clean in v5 and v7; +70% vias vs combo (v5) | [jc](../../research/joint/jc.md#jc) |
 | L | Same, parts frozen after the lift | ablation | `jc_frozen` | Control | joint 0.52× copper on 24/24 boards: placement and routing not separable | [jc](../../research/joint/jc.md#jc) |
 | 7 | Beam search over place-one-route-it | search | `beam` | **Merit** | completion 0.891 vs 0.868 greedy at equal CPU | [tree-search](../../research/joint/tree-search.md#results) |
 | — | combo = beam → blocker repair → physics annealing | combination | `combo` (3 seeds) | **Merit** | more legal and complete on every seed; clean within noise | [combo](../../research/joint/combo.md#results) |

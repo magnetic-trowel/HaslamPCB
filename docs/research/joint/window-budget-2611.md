@@ -6,7 +6,7 @@ Scope: what `haslam.joint`'s window stage gains as its budget grows, and the win
 Keys: joint loop, windows, window_budget_factor, budget curve, min_iter_s, route_share, first_last_mile, legal_time, revert_illegal, J2, J4, J5, J14, J15
 
 **Status:** windows work, but only with time beyond today's budget. With two budgets of window time open connections fall 16 % (27 boards better, 10 worse, p 0.033) at 2.8 times the CPU. A third and fourth budget add little. No fix to how the budget is split or to the legalizer passed. At equal compute, restarts beat windows as a replacement, but windows as polish on the board restarts kept (the last 30 % of the allowance) remove 9.6 % of the opens left (129 boards, p 0.0003; [polish](#windows-as-polish-after-restarts-loop-polish-2026-11-11)).
-**First published:** 2026-11-10, branch `loop-exp`, experiment `loop-window-bench-v2` (plan `tools/haslamres/experiments/loop-window-bench/PLAN.md`, pre-registered), commit f2f4151.
+**First published:** 2026-11-10, branch `loop-exp`, experiment `loop-window-bench-v2` (plan [`tools/kaeres/experiments/loop-window-bench/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-window-bench/PLAN.md) (tag `archive/loop-exp`, pre-rename path), pre-registered), commit f2f4151.
 
 **Branch:** `loop-exp`, first commit [20e1ed6](https://github.com/magnetic-trowel/HaslamPCB/commit/20e1ed6e95484e0020fc8b76090ebee0ea7036fe) (2026-11-08), last [62d600f](https://github.com/magnetic-trowel/HaslamPCB/commit/62d600f317e41e95a8842a5ad62c71abe10b6c1c) (2026-11-11). The code, plans and scripts named here are at [62d600f](https://github.com/magnetic-trowel/HaslamPCB/tree/62d600f317e41e95a8842a5ad62c71abe10b6c1c), not on main.
 
@@ -74,7 +74,7 @@ Same two arms (`ctl`, `j14`) on the extension's 29 boards, pooled with the first
 - Default changed in PR #54 (branch `joint-first-last-mile`).
 
 ## Compute-matched: windows against restarts (`loop-compute-matched`, 2026-11-10)
-Plan: `tools/haslamres/experiments/loop-compute-matched/PLAN.md` (pre-registered, with an addendum after the smoke). Commit f2f4151. 69 boards: the 40 above and the 29 of the extension.
+Plan: [`tools/kaeres/experiments/loop-compute-matched/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-compute-matched/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered, with an addendum after the smoke). Commit f2f4151. 69 boards: the 40 above and the 29 of the extension.
 - **W, joint plus two budgets of windows:** the bench's `w2 ctl` recipe, run again.
 - **R, staged plus restarts:** J1's staged arm under `restart.py --parallel 1`.
 - Both arms get the same timeout (3.15 B) on one process lane and ran interleaved; KiCad scored all 138 runs.
@@ -103,7 +103,7 @@ Physics cannot be judged: only 2 boards were fully routed in both arms.
 The case left for the joint loop is physics: the module stage and the windows' physics acceptance. These boards could not measure it. Window-choice work (`window-choice-proposal-2611.md`) would now have to beat restarts, not the current windows.
 
 ## Physics at equal compute on boards that route (`loop-physics-matched`, 2026-11-11)
-Plan: `tools/haslamres/experiments/loop-physics-matched/PLAN.md` (pre-registered). Same W and R as `loop-compute-matched`. 160 boards tagged `physics_inputs_ok` with easy or moderate route demand, one per repo family; KiCad and the physics evaluator scored all 320 runs.
+Plan: [`tools/kaeres/experiments/loop-physics-matched/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-physics-matched/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered). Same W and R as `loop-compute-matched`. 160 boards tagged `physics_inputs_ok` with easy or moderate route demand, one per repo family; KiCad and the physics evaluator scored all 320 runs.
 
 | | W joint + windows | R staged + restarts |
 |---|---|---|
@@ -132,7 +132,7 @@ The physics win is the joint chassis's (the module stage places and routes criti
 **What it means for the default:** the integrated loop buys physics at the price of completion, and restarts buy completion. A method that wants both needs the module stage's physics without its cost in open connections. Candidates are the module stage under the restart wrapper (J1's arm b), or modules with `finish_release` on every restart. That is a different question from the windows'.
 
 ## Windows as polish after restarts (`loop-polish`, 2026-11-11)
-Plan: `tools/haslamres/experiments/loop-polish/PLAN.md` (pre-registered, with a smoke addendum and a first-batch read). Commit f2f4151. 129 boards: `loop-compute-matched`'s 69 and the first 60 of the extension list (`loop-polish-ext1`), pooled as the plan says. Analysis: `tools/haslamres/experiments/loop-polish/analyze.py`.
+Plan: [`tools/kaeres/experiments/loop-polish/PLAN.md`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-polish/PLAN.md) (tag `archive/loop-exp`, pre-rename path) (pre-registered, with a smoke addendum and a first-batch read). Commit f2f4151. 129 boards: `loop-compute-matched`'s 69 and the first 60 of the extension list (`loop-polish-ext1`), pooled as the plan says. Analysis: [`tools/kaeres/experiments/loop-polish/analyze.py`](https://github.com/magnetic-trowel/HaslamPCB/blob/archive/loop-exp/tools/kaeres/experiments/loop-polish/analyze.py) (tag `archive/loop-exp`, pre-rename path).
 - **R, restarts alone:** `loop-compute-matched`'s R, run again in the same jobs.
 - **P-late:** R for 70 % of the allowance, then the joint loop on the kept board for the rest (`restart.py --finish`, `--no-modules`). The loop locks everything on the kept board, joins what is open, then runs windows and its finishing stage.
 - **P-half:** the same with 50 % for the loop.

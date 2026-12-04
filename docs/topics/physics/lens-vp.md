@@ -126,6 +126,8 @@ A budget's sensitivity to the piece is the energy density at its boundary: free 
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): not built: no floor stage, primal–dual bracket, term-class tags or avoidable-loss report in `haslam/src/haslam/`; prototypes [vp_floors.py](../../../tools/research/physics/vp_floors.py), [vp_edit_pricing.py](../../../tools/research/physics/vp_edit_pricing.py), [vp_rl_band.py](../../../tools/research/physics/vp_rl_band.py), [val_floor_census.py](../../../tools/research/physics/val_floor_census.py).
+
 1. Floor stage before optimization: certified floors per structure (Beckmann, convex relaxation, hull capacity, HS, empty circle) feed τ (DR17), pruning (JPR30), the stop rule (OP57), infeasibility certificates (DR41).
 2. Tag every term A, A′, B or C: optimize A jointly and convexly first, continue into B, give C worst-frequency sensitivities. Every class-A F2 evaluator returns a primal–dual bracket as σ. Price edits by polarization tensors (with CT, SY).
 3. Replace the single f_x with ℓ50(f) against victim distance; Foster eddy models for kHz returns.

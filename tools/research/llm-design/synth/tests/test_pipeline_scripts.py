@@ -205,3 +205,87 @@ def test_record_keeps_what_other_processes_recorded(tmp_path, monkeypatch):
     b.record("physics", True, "y")
     st = json.loads((tmp_path / "haslam-work" / "obd" / "pipeline" / "status.json").read_text())
     assert set(st) == {"warnings", "physics"}
+
+
+# ---------------------------------------------------------------------------------------------- physics stage
+def _status(hard=0.0, limit=0.0, cost=0.0, terms=(), complete=True):
+    return dict(tiers=dict(hard=hard, limit=limit, cost=cost), complete=complete, terms=list(terms))
+
+
+def test_physics_verdict_fails_a_hard_term_that_tested_nothing():
+    """A hard term that matched no observation (heat with no closed DC flow) used to pass the gate."""
+    pl = _load("pipeline")
+    seen = dict(id="tj", tier="hard", matched=2)
+    blind = dict(id="heat", tier="hard", matched=0, note="matched no observation on this board")
+    taken = dict(id="loose", tier="hard", matched=0, overridden_by=["tight"])
+    gap = dict(id="drop", tier="hard", matched=1, incomplete=True)
+    report = dict(id="r", tier="report", matched=0)
+    assert pl.physics_verdict(_status(terms=[seen, taken, report]))[0]
+    ok, why, _ = pl.physics_verdict(_status(terms=[seen, blind, gap]))
+    assert not ok and "['heat', 'drop']" in why[0]
+    assert not pl.physics_verdict(_status(hard=0.2, terms=[seen]))[0]
+    assert not pl.physics_verdict(_status(complete=False))[0]
+    assert not pl.physics_verdict(None)[0]
+
+
+def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path, monkeypatch):
+    """Every seed that passed DRC and width is evaluated; the kept seed is the passing one with the lowest
+    limit + cost, not the first; fab and warnings then use it."""
+    pl = _load("pipeline")
+    monkeypatch.setattr(pl, "REPO", tmp_path)
+    (tmp_path / "d" / "obd").mkdir(parents=True)
+    c = pl.Ctx(tmp_path / "d" / "obd")
+    lay = c.work / "layout"
+    verdicts = {"s1": _status(cost=5.0), "s2": _status(hard=0.1, cost=0.1), "s3": _status(cost=2.0)}
+    for name in verdicts:
+        (lay / name / "eval").mkdir(parents=True)
+    c.status["layout"] = dict(ok=True, best=str(lay / "s1"), passing=[str(lay / n) for n in verdicts])
+    c.save()
+    calls = []
+
+    def evaluate(c_, run, refresh=False):
+        calls.append(run.name)
+        return verdicts[run.name], None
+    monkeypatch.setattr(pl, "_evaluate", evaluate)
+    monkeypatch.setattr(pl, "_return_path", lambda c_, run, refresh=False: None)
+    a = type("A", (), {"fresh": False})()
+    assert pl.st_physics(c, a) == 0
+    assert calls == ["s1", "s2", "s3"]
+    st = json.loads(c.status_p.read_text())["physics"]
+    assert Path(st["best"]).name == "s3" and st["seeds"]["s2"]["ok"] is False
+    assert Path(pl._chosen(c)).name == "s3"
+    verdicts["s3"] = _status(cost=2.0, terms=[dict(id="heat", tier="hard", matched=0)])
+    verdicts["s1"] = _status(hard=1.0)
+    assert pl.st_physics(c, a) == 1                     # every seed fails: the least bad is kept, the gate fails
+    assert "route another seed" in json.loads(c.status_p.read_text())["physics"]["detail"]
+
+
+def test_return_path_gate_fails_a_warning_on_a_net_with_a_stated_edge(tmp_path, monkeypatch):
+    """--return-gate: a seed with a return-path warning on a net whose edge the intent states fails, and the next
+    best seed is kept; without the flag the finding is reported only."""
+    pl = _load("pipeline")
+    monkeypatch.setattr(pl, "REPO", tmp_path)
+    (tmp_path / "d" / "obd").mkdir(parents=True)
+    c = pl.Ctx(tmp_path / "d" / "obd")
+    lay = c.work / "layout"
+    for name in ("s1", "s2"):
+        (lay / name / "eval").mkdir(parents=True)
+        (lay / name / f"{c.slug}.haslam_intent.json").write_text(json.dumps(
+            {"schema": "haslam.intent/1", "facts": {"nets": {"USB_DP": {"t_r_s": 5e-10}, "VBUS": {"V_V": 5}}}}))
+    c.status["layout"] = dict(ok=True, best=str(lay / "s1"), passing=[str(lay / n) for n in ("s1", "s2")])
+    c.save()
+    monkeypatch.setattr(pl, "_evaluate", lambda c_, run, refresh=False:
+                        (_status(cost=1.0 if run.name == "s1" else 2.0), None))
+    warn = dict(net="USB_DP", severity="warn", kind="void", at=[1, 2], dv=0.12, t_r_ns=0.5)
+    other = dict(warn, net="LED")
+    rps = {"s1": dict(findings=[warn, other]), "s2": dict(findings=[other])}
+    monkeypatch.setattr(pl, "_return_path", lambda c_, run, refresh=False: rps[run.name])
+    assert pl.edge_critical(lay / "s1" / f"{c.slug}.haslam_intent.json") == {"USB_DP"}
+    a = type("A", (), {"fresh": False, "return_gate": False})()
+    assert pl.st_physics(c, a) == 0
+    st = json.loads(c.status_p.read_text())["physics"]
+    assert Path(st["best"]).name == "s1" and st["seeds"]["s1"]["return_path"][0].startswith("USB_DP")
+    a.return_gate = True
+    assert pl.st_physics(c, a) == 0
+    st = json.loads(c.status_p.read_text())["physics"]
+    assert Path(st["best"]).name == "s2" and st["seeds"]["s1"]["ok"] is False

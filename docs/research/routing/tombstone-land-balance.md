@@ -55,7 +55,7 @@ balance `C·r = G_h·ℓ + Σ G_j·(ℓ − ℓ_j)` (ℓ the lag in K) is linear
 `ΔT ∝ r`. Code: `haslam/src/haslam/route/tombstone.py` (physics half), plain math (runs under KiCad's Python).
 
 1. Board: `τ_b = (ρc_FR4·t_b + ρc_Cu·2t_Cu) / (2h)` = 21.9 s for 1.6 mm FR-4, 2 x 1 oz, h = 80 W/m²K (forced
-   convection 50-150; tm_solder_reflow.py uses 80). Copper adds 4 % of the board's heat per area, so copper on plain
+   convection 50-150; tm_solder_reflow.py uses 80). Copper adds 4 % of the board's heat per area per 1 oz layer (7.4 % for the two layers `tau_b` uses), so copper on plain
    board sits at the board's lag: a pour or a track does not slow the board, it ties the land to it.
 2. Land node (`land_node`): `C = ½·ρc_body·L·W·H + ρc_Cu·A·t_Cu + ρc_paste·A·t_stencil` (paste 2.0 MJ/m³K, stencil
    0.10 mm at 0201/0402, 0.12 otherwise); `G_h = h·(½·S_part + ½·A)`; to the board column under it

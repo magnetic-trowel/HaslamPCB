@@ -7,6 +7,8 @@ Keys: intent, objective, temp.rise, exchange rate, mW_eq, lexicographic tiers, �
 
 Tags: [P] primary source read, [S] secondary or search summary, [M] measured here, [I] our inference.
 
+Status at HEAD (2026-12-03): built in `haslam/src/haslam/intent/` as a CLI over files, not a server ([build](intent-driven-objectives-build.md#code-changes-in-order)). Differences from the text below: a term's scope is a `where` object (`{"obs": "drop.rail", "where": {"rail": "+1V8"}}`; keys `objective.SCOPE_KEYS`), not a bracket suffix; tiers are `hard`, `limit`, `cost`, `report`, `ignore`; `agg` is `worst`, `cvar20` or `typ` (no `joint`); `evaluate(intent)` is `python -m haslam.intent status EVAL.json --intent I.json` on a saved `haslam.excite.evaluate` evaluation. Not built: `haslam://` resources, `describe`, `what_if`, `route(intent)`/`place(intent)` as calls, `derive`, `buys`, the `out_of_model` validity field, `environment` keys other than `cables`, `coupling.band`.
+
 ## Failure of score-set priorities
 
 Today each harm is u = size / assumed bound (`observe.TOL`, `dc.LOSS_SHARE`, a 1 m cable on every connector pair), summed through φ(u) = u + 4(u−1)². Normalizing by a guessed bound *is* an exchange rate nobody chose.

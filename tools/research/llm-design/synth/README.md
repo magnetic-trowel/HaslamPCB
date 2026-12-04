@@ -252,8 +252,8 @@ mechanics, the user's requirements (`req=`), safety and board geometry.
 `separate(domA, domB)`, `keepout(obj, what, layers)`, `thermal(part, watts, sink)`,
 `array(parts, axis)`, `align(parts, axis)`, `symmetric(pairs, axis)`, `side(part, "top|bottom")`,
 `custom(kind, ...)` for anything else. Objects are parts, pins (`u["VIN"]`), blocks or domains.
-The build adds inferred relations (block groups, decoupling caps next to their IC pin, external
-connectors on an edge) marked `source: auto`.
+The build adds inferred decoupling relations (a cap next to the IC power pin it serves, `placement.infer_decaps`)
+marked `source: auto`.
 
 - `region(x, "north")` is haslam's **third** of the board on that side, not "north of my slot": when that band
   contains part of a slot the build warns (`layout.region_crosses_slot`); use `"area:NAME"`, a named rule area
@@ -383,7 +383,8 @@ haslamsynth writes it from three places, later ones winning:
   switched bus, cables, priced terms). Every fact says why; haslam's own loader checks the file at build time.
 - placement relations in haslam's vocabulary (docs/topics/placement/relations-unified.md): `d.place.near/far/group`
   (near, keep_away, group; `mag` tight/close/loose, which haslam scales to the parts), `edge` (on_edge; `any` is
-  edge:nearest), `region`, `side`, `array`/`align` (row), and the decoupling nears the circuit implies;
+  edge:nearest), `region`, `side`, `array`/`align` (row), `hot_loop` (requested tight nears to its first pin),
+  `thermal_isolate` (its regions and keep_aways), and the decoupling nears the circuit implies;
   `near(..., within_mm=, note=)` takes a datasheet distance, written as `mag: "<v> mm"` and measured pad to pad. The
   build checks each against board.json's fixed parts and the footprints as haslam measures. Other relation kinds are
   not written and come back as `haslam_intent.relation_unused` warnings with the reason. Only fields haslam reads are written
@@ -443,6 +444,8 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `layout.region_crosses_slot` | warning | a compass `region()` (haslam: the board's third on that side) that contains part of a slot: use `area:NAME` |
 | `place.unknown_requirement` | error | a relation's `req=` that is no `d.require` id |
 | `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a 10 mA class-prior core |
+| `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
+| `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
 | `haslam_intent.invalid` | error | the `<slug>.haslam_intent.json` haslam's own loader rejects, or names that are not in the design |
 | `haslam_intent.relation_infeasible`, `layout.relation` | error/warn/info | a relation for haslam that board.json's fixed parts already break, or that the footprints' courtyards (pad centres, quarter turns, both on one side) or the 0.5 mm copper-to-edge clearance make impossible (error, with the distance to loosen to), or allow only with courtyards touching (warning, above 90 %); relations whose sides are all fixed are dropped from the intent file (info) |
 | `haslam_intent.relation_unused` | warning | a `d.place` relation haslam has no reader for (each with the reason: a physics term, a board rule, `board.json`, no placer term yet) |

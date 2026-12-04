@@ -492,7 +492,7 @@ def test_close_loop_without_a_deadline_diagnoses_only_within_its_time(monkeypatc
     from haslam.place.state import State
     P = Problem.build(kicad_file.load(FIXTURE))
     st = State(P)
-    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None: dict(stuck=1, stuck_parts=list(P.mov[:3])))
+    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None, **kw: dict(stuck=1, stuck_parts=list(P.mov[:3])))
     called = []
     monkeypatch.setattr(exact, "diagnose", lambda *a, **k: called.append(1) or dict(reason="unknown"))
     rep = exact.close_loop(P, st, time_s=0.0)

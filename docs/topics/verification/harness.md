@@ -6,15 +6,15 @@ Tags: [M] measured by our harness.
 
 ## Harness invariants
 1. `bench/` holds `haslambench`, a stdlib-only Python harness: manifest → fetch at pinned commit → convert to KiCad 10 → qualify → route/place tasks → adapter × k attempts → independent `kicad-cli` scoring → @1/@k report ([bench/README.md](../../../bench/README.md)).
-2. **No method scores itself; only allowed changes count.** Score v2 rebuilds each board from the task input plus the method's tracks and vias (route) or footprint poses (place), installs the reference rules, and runs DRC in a fresh process. Any other change (rules, outline, keepouts, pads, layers, nets, locked parts) is detected and makes the result invalid.
+2. **No method scores itself; only allowed changes count.** Since score v2 (now `SCORE_VERSION` 14; versions in [bench/README](../../../bench/README.md#scoring)) the scorer rebuilds each board from the task input plus the method's tracks, vias and added zones (route) or footprint poses (place), installs the reference rules, and runs DRC in a fresh process. Any other change (rules, outline, keepouts, pads, layers, nets, locked parts) is detected and makes the result invalid.
 3. External methods run in a bubblewrap sandbox with no network and no view of reference layouts. `bench/tests/test_redteam.py` holds the cheats this must catch.
-4. Built-in adapters: `reference` (human), `noop`, `freerouting` (DSN/SES with the documented pitfalls fixed); any external tool plugs in through `--command`.
+4. Built-in adapters (`adapters.py`): `reference` (human), `noop`, `freerouting` (DSN/SES with the documented pitfalls fixed; runs the pinned fork, the control), `freerouting-stock`, `human-freerouting` (Freerouting on the human placement, the joint baseline); any external tool plugs in through `--command`.
 5. A router's own log is not a score: Freerouting claimed "0 unrouted, 1 violation" where KiCad found 2 unconnected and 2 clearance errors.
 6. Use this harness as the agent's verification loop too ([evaluation-stack](evaluation-stack.md)), but outside the agent's write scope ([trust-requirements](../workflow/trust-requirements.md)).
 
 ## Qualification yield and first baseline
 - KiCad 10.0.7 [M]: 112 of 297 manifest boards qualify. By layers: 2-layer 74/138, 4-layer 28/101, 6+ 10/54. Four boards timed out at 900 s DRC. List: `bench/suites/qualified-kicad-10.0.7.txt`.
-- First Freerouting 2.5.0 baseline [M] (k = 1, 600 s, 4-core container), clean pass on the qualified boards:
+- First Freerouting 2.5.0 baseline [M] (k = 1, 600 s, 4-core container; historical: the `freerouting` adapter now runs the pinned fork, `bench/freerouting.ref`), clean pass on the qualified boards:
 
   | Split (boards) | Stock | With adapter fixes |
   |---|---|---|
@@ -32,10 +32,10 @@ Tags: [M] measured by our harness.
 | Prepare | `LoadBoard`/`SaveBoard` to KiCad 10. **Qualified** = human layout has 0 unconnected and 0 error DRC. Split by pads: A ≤ 31, B ≤ 100, C larger (PCBWorld) | `prepare.py` |
 | Copper layers (task spec 11) | The task keeps only the copper layers the board uses: inner layers with no copper are cut from the stack, and layers still inside the even stack are forbidden by a board-wide rule area (no tracks, no pours; through vias pass). Evidence must be trusted: complete (or at most 5% open) human copper, or Eagle's 16-layer default. Stackup thickness is preserved | `kicad_scripts/layer_plan.py`, `pcbnew_ops.py restrict-layers` |
 | Route task | All tracks/vias removed, zones unfilled, placement kept | `pcbnew_ops.py strip-routing` |
-| Place task | Unlocked footprints rotated to 0° and stacked off-board; locked footprints stay (task spec 2); copper removed | `pcbnew_ops.py strip-placement` |
-| Run | Private copy per attempt, timeout, resumable, parallel `-j` | `runner.py` |
+| Place task | Unlocked footprints rotated to 0° and stacked off-board; locked footprints (task spec 2) and footprints carrying Edge.Cuts (spec 5) stay; copper removed. `place-fixed` (spec 7; classifier `kicad_scripts/mech_rules.py`, `RULES_VERSION` 5) also keeps connectors, mounting and user-facing parts at the human pose | `pcbnew_ops.py strip-placement` |
+| Run | Private copy per attempt, timeout, resumable, parallel `-j`; kinds `route`, `place`, `joint`, `place-fixed`, `joint-fixed` (joint = place and route from the place input, `score_joint_task`) | `runner.py` |
 | Score (route) | Rebuild from input + routing and added copper zones (`transplant-routing --zones`, score v10; zone rules in the `score.py` docstring and [bench/README](../../../bench/README.md#scoring)); `clean`, `completion`, error counts by type, `wl_ratio`, `via_delta`; integrity (placement, pad nets, layers, nets, no foreign changes); copy check against the human copper | `score.py`, `pcbnew_ops.py` |
-| Score (place) | Rebuild from input + poses (`transplant-placement`); `legal` (no courtyard, clearance, edge, hole or keepout errors; pads inside outline), `hpwl_ratio`, plus a probe route of the rebuilt board by a fixed router | `score.py`, `pcbnew_ops.py` |
+| Score (place) | Rebuild from input + poses (`transplant-placement`); `legal` (no courtyard, clearance, edge, hole or keepout errors between footprints; since score v13/v14 errors inside one footprint and between locked parts only are reported as `placement_errors_library` / `placement_errors_locked`, not judged; pads inside outline), `hpwl_ratio`, plus a probe route of the rebuilt board by a fixed router | `score.py`, `pcbnew_ops.py` |
 | Severities | `clean`/`legal` use each board's own `.kicad_pro` severities. Since score v11 (v12 in the integrated scorer, which also has added zones and duplicate uuids matched by content), `clean_strict`/`legal_strict` also need no shorts, clearance, hole-clearance, copper-to-edge, courtyard-overlap or rule-area errors, whatever the project says (`STRICT_CHECKS`; a second DRC runs only on boards that downgrade one of them). 184 of 2,454 qualified boards downgrade courtyards, 96 copper-to-edge, 49 clearance, 7 shorts. Results scored before v11 have no strict columns, so baselines must be re-run to compare them | `score.py` |
 | Report | @1 and best-of-k (clean, completion, errors, length) per adapter × split, with `cp1_strict`/`cpk_strict`/`legal_strict` when every result has them, and CPU-seconds per attempt; with two adapters, a paired A/B (McNemar, sign-flip, repo bootstrap, Holm, flipped boards, guardrails on boards both arms routed clean, scorer failures set aside) | `report.py`, `stats.py` |
 
@@ -45,7 +45,7 @@ Tags: [M] measured by our harness.
   - After `BOARD.Remove()`, zone and bounding-box objects come back untyped. Unfill zones and move footprints before removing tracks.
 - **Freerouting adapter:**
   - SWIG `ExportSpecctraDSN`, then the native bundle with `-mt 1 -da --gui.enabled=false`, then strip the SES `(placement …)` block, then `ImportSpecctraSES` ([specctra integration](../kicad/specctra-freerouting-integration.md)).
-  - There is no seed flag, so attempts vary `-mp` (10, 20, 30, …).
+  - There is no seed flag, so attempts vary `-mp` (`PASS_SCHEDULE`: 10, 20, 30, 15, 25, 40, 50, 60).
   - Board-rule fixes, on by default:
     - `--router.automatic_neckdown=false`;
     - the board's copper-to-edge and hole clearances passed as `--router.*_um`;
@@ -55,10 +55,10 @@ Tags: [M] measured by our harness.
 - **Environment-dependent checks** (`lib_footprint_issues`, `lib_footprint_mismatch`) are excluded, because they depend on the host's libraries, not the board.
 
 ## Next additions
-- PCBWorld D3 import (its boards come from PCBench) and the Cypress placement protocol ([benchmark-plan](benchmark-plan.md)).
-- KiCadRoutingTools and PCBWorld-Engine adapters.
-- Intent-track constraint checks ([constraint-ir](../architecture/constraint-ir.md)).
-- Per-board DSN-loss report comparing Freerouting's drc.v1 output with KiCad DRC.
+- The Cypress placement protocol ([benchmark-plan](benchmark-plan.md)). Built: PCBWorld D3 import (`haslambench prepare-dir`, [bench/README](../../../bench/README.md#reproducing-pcbworlds-routing-baseline)).
+- KiCadRoutingTools and PCBWorld-Engine adapters (not built).
+- Intent-track constraint checks ([constraint-ir](../architecture/constraint-ir.md)) (not in `haslambench`).
+- Per-board DSN-loss report comparing Freerouting's drc.v1 output with KiCad DRC (not built; haslamres records `unconnected_mismatch` bugs).
 - Run long benchmarks on a dedicated host with `-j` = core count; Freerouting runs single-threaded per attempt.
 
 ## Open questions
@@ -66,7 +66,6 @@ Tags: [M] measured by our harness.
 - The human layouts of open boards are not always clean after conversion. Qualification drops them by default; `--all` keeps them.
 - `inside` checks pad centres against the outline. Courtyard overhang at board edges is legitimate for connectors and is not penalized.
 - Freerouting's neck-down near fine-pitch pads may be configurable; it is untested.
-- The code also scores a joint place+route task (`score_joint_task` in `score.py`), undocumented here.
 
 ## Sources
 

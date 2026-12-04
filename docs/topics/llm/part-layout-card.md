@@ -24,6 +24,8 @@ Closest "part + application circuit" models: CELUS CUBOs and the PCBSchemaGen pi
 
 ## Layout card schema
 
+Status at HEAD (2026-12-03): no layout card in code. Per-part facts live in the design's `haslam_intent.json` (`facts.parts`, written by haslamsynth `d.haslam.part`) and in haslam's own tables (`haslam/src/haslam/circuit/part_kinds.json`, `haslam/src/haslam/excite/parts.json`).
+
 Superset of the sources, with **provenance per field** [I]:
 - identity: MPN, footprint, PDF hash;
 - pin -> role map (32-role ontology, extended -> [net-role-classification](net-role-classification.md#pin-semantics));

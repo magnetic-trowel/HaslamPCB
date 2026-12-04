@@ -101,7 +101,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 **Did not work** (reverted; `ROLE_WEIGHT["analog"]` stays 1.2); experiments `intent-fast-nets-adc`, `intent-fast-nets-adc-seeds2`, `intent-fast-nets-analogw`, 2026-11-22 to 2026-11-23.
 
-- **Tried:** `haslam place`, `ROLE_WEIGHT` analog 1.2 → 1.0 (`haslam/place/pipeline.py`), the analog role itself kept. Arm 345498f vs `baseline/2026-w47`, side-by-side replicate; 12 boards (45-99 footprints) with 8-26 analog nets each, none used by the other intent-fast-nets A/Bs; k = 3; 72 runs, 21.3 CPU-h. Endpoints: placement physics_total, summed HPWL of the analog nets; guards legality, KiCad placement errors, probe opens.
+- **Tried:** `haslam place`, `ROLE_WEIGHT` analog 1.2 → 1.0 (`haslam/src/haslam/place/pipeline.py`), the analog role itself kept. Arm 345498f vs `baseline/2026-w47`, side-by-side replicate; 12 boards (45-99 footprints) with 8-26 analog nets each, none used by the other intent-fast-nets A/Bs; k = 3; 72 runs, 21.3 CPU-h. Endpoints: placement physics_total, summed HPWL of the analog nets; guards legality, KiCad placement errors, probe opens.
 - **Evidence** [C] (arm − control, 95 % CI, board bootstrap): physics_total +0.23 [−0.09, +0.69] (12 better / 12 worse / 12 equal); analog-net HPWL +20.1 mm [−0.8, +37.7] (12 / 24 / 0); board HPWL −40 mm [−130, +28]; probe unconnected 0.0 [−0.4, +0.5]; placement errors −0.36 [−1.08, 0]; legal equal. Trigger: the ADC campaign (analog-named nets on MCU ADC pins made analog, weight 1.0 → 1.2), pooled 12 boards × 6 seeds: physics_total +0.52 [+0.15, +1.00] (20 better / 34 worse), those nets' HPWL +0.1 mm [−5.1, +6.1].
 - **Why dead:** dropping the weight lengthens analog nets (24 of 36 pairs) and does not lower physics_total; the ADC campaign's +0.52 is a small unexplained cost on those 9 boards, not a cost of the analog weight in general.
 - **Reopen if:** the ADC boards' +0.52 is traced to a mechanism (it sat in connector-chain modules, not near the analog nets).
@@ -111,7 +111,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 **Parked** (needs a physics re-evaluation); branch `materials-values`, 2026-11-15.
 
-- **Tried:** `haslam/materials.py`: `RHO_CU_OHM_MM = 1e3 / SIGMA_CU` (1.7241e-5 Ω·mm, IACS / IEC 60028) instead of 1.72e-5, so DC drops (em.mesh bridge gaps, the intent copper price) and the field solver use the same copper (0.24 % apart); `physics.kernels`, `sim.extract` and `physics.jit` warm-up take `MAT.EPS0_PF_MM` (CODATA 2018). Main defines `MAT.EPS0_PF_MM` but `physics/kernels.py` (8.8541878e-3) and `sim/extract.py` (8.854e-3) still carry their own; `RHO_CU_OHM_MM` is still 1.72e-5 on main and on every live branch.
+- **Tried:** `haslam/src/haslam/materials.py`: `RHO_CU_OHM_MM = 1e3 / SIGMA_CU` (1.7241e-5 Ω·mm, IACS / IEC 60028) instead of 1.72e-5, so DC drops (em.mesh bridge gaps, the intent copper price) and the field solver use the same copper (0.24 % apart); `physics.kernels`, `sim.extract` and `physics.jit` warm-up take `MAT.EPS0_PF_MM` (CODATA 2018). Main defines `MAT.EPS0_PF_MM` but `physics/kernels.py` (8.8541878e-3) and `sim/extract.py` (8.854e-3) still carry their own; `RHO_CU_OHM_MM` is still 1.72e-5 on main and on every live branch.
 - **Evidence** [C]: behaviour change only, not run: resistances +0.24 %, `sim.extract` capacitances +2e-5 relative.
 - **Why parked:** a scoring change below the noise of every A/B; needed a re-scored baseline before merging.
 - **Reopen if:** the evaluator's baseline is re-scored for another reason (fold this in then).
@@ -121,7 +121,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 **Superseded by** `dc-signed` (DC plan with real signs and an exact per-piece balance, `DC.imbalance`); branch `dc-open-rail`, 2026-11-22; handoff `origin/handoff-2611:docs/research/handoff-2026-11-24.md` (table row "Superseded by `dc-signed`").
 
-- **Tried:** `haslam/excite/dc.py`: where the DC plan balances over the board but not per DC piece and each unbalanced piece has connector ground pads, the current between pieces returns through those pads (with a note); a switching regulator with no ground pad (an inverter whose GND is its negative rail) returns its input-output difference at the connector grounds; a supply connector reached through series parts (fuse) delivers at the series part's rail pad. `excite.evaluate` takes the facts of a compiled `haslam.intent/1` passed as `--intent` and refuses one without facts. Tests `test_excite_dc_pieces.py`.
+- **Tried:** `haslam/src/haslam/excite/dc.py`: where the DC plan balances over the board but not per DC piece and each unbalanced piece has connector ground pads, the current between pieces returns through those pads (with a note); a switching regulator with no ground pad (an inverter whose GND is its negative rail) returns its input-output difference at the connector grounds; a supply connector reached through series parts (fuse) delivers at the series part's rail pad. `excite.evaluate` takes the facts of a compiled `haslam.intent/1` passed as `--intent` and refuses one without facts. Tests `test_excite_dc_pieces.py`.
 - **Evidence** [C]: two boards (duanestorey: PGND, GND, AGND, AGND_INT, RELAY_GND joined only by cables; biscay: P1 through F1) went from "copper open" (KiCad DRC 0 unconnected) to a closed DC band; boards balanced per piece unchanged.
 - **Why superseded:** `dc-signed` carries the same cases (off-board ground pieces `offboard`, series-part feeds, self-powered parts) inside the signed per-piece balance.
 - **Reopen if:** never on its own; compare with `dc-signed` if that branch is dropped.
@@ -156,7 +156,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 **Did not work**; experiment `fb-springs` (halves `fb-springs-frontier`, `fb-springs-quality`), 2026-11-26.
 
-- **Tried:** §13's springs restricted to feedback-divider resistors (`place_passive_springs=1`, `place_passive_springs_roles=feedback_divider`). Each resistor gets a spring to its regulator's FB/ADJ pin, weight ≈ 1.26. Compared with stored control-w48 staged on the 140 sprint boards, seeds 0-1.
+- **Tried:** §14's springs restricted to feedback-divider resistors (`place_passive_springs=1`, `place_passive_springs_roles=feedback_divider`). Each resistor gets a spring to its regulator's FB/ADJ pin, weight ≈ 1.26. Compared with stored control-w48 staged on the 140 sprint boards, seeds 0-1.
 - **Evidence** [C]:
   - Opens Δlog1p +0.034 [+0.003, +0.067]: +0.121 on the 32 boards with dividers, +0.008 on the rest.
   - Guards held: DRC −0.017; legal 261 → 263; physics_total −0.001; decap + cell u ×1.02; CPU ×1.06.
@@ -164,7 +164,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
   - FB pickup (place terms `victim:feedback:*`) ×1.16 [1.07, 1.27] over the control. The control was already ×0.2 the human's (1.9 vs 13.6 mV median).
 - **Why dead:** the "far" dividers are the coupling term keeping the FB node away from the switch node, not a missing pull. Closing the distance raises pickup and costs opens where dividers exist.
 - **Reopen if:** a divider pull that is also priced by pickup (FB pin side away from SW), or boards where the FB trace length itself is a stated budget.
-- **Code:** branch `passive-priors` (same code as §13; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
+- **Code:** branch `passive-priors` (same code as §14; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
 
 ## 16. Re-widening necked power traces inside the router (neck_rewiden, neck_steps)
 

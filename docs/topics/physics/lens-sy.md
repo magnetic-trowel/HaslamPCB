@@ -110,6 +110,8 @@ Per band, each body gets a symmetry passport ([lens-cd](lens-cd.md)):
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): item 2 in part: each observer is read through its adjoint pad-current pattern on the field solve (`excite/observe.py`, `excite/evaluate.py`), linear and per harmonic (`excite/spectrum.py`), and the same patterns price the router's copper (`em/t1.py`, `em/spectral.py`, `em/cprice.py`); no periodic adjoint, no rectifying-victim flag. Items 1, 3, 5 not built (no symmetry declarations, slit or bridge price law, image-lattice library); item 4: capacitive coupling is solved on the raster (`em/static.py`, `excite/capacitive.py`), not budgeted in ∫V dA. Prototypes [sy_images_symmetry.py](../../../tools/research/physics/sy_images_symmetry.py), [sy_duality_balance.py](../../../tools/research/physics/sy_duality_balance.py).
+
 1. Symmetry declarations (permutations on the physics graph) with residual critics; duality map (P2) as a rule generator. Merge Bal into Vcm ([rule-basis-set](rule-basis-set.md)) as "mode conversion" with a level index (SY13–SY15); conversion happens at changes of χ, not by accumulation along the route (FE35).
 2. Split the solver API into `adjoint(J)` (circuit, LTI or periodic) and `lead_field(port)` (field); flag rectifying and threshold victims (SY1–SY4).
 3. Replace Δψ² with the image-exact law and the cross-objective crack price; add the needle price (SY6–SY9).

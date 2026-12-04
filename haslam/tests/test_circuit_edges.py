@@ -141,3 +141,11 @@ def test_mcu_pins_take_their_reset_default_edge_and_say_so():
             p.x, p.y = (290.0, 290.0) if f.ref == 'J1' else (5.0, 5.0)
     hz = [h for h in E.long_net_hazards(build(b), b) if h['objects'][0] == 'LONG_B']
     assert hz and 'reset-default' in hz[0]['fix'], hz
+
+
+def test_interface_edge_gives_standard_lanes_an_edge_and_sidebands_none():
+    from haslam.circuit.edges import interface_edge
+    assert interface_edge('usb2', 'hs')['t_r_ns'] == 0.5 and not interface_edge('usb2', 'hs')['assumed']
+    assert interface_edge('pcie', 'gbps')['assumed'] and interface_edge('pcie', 'gbps')['t_r_ns'] == 0.1
+    assert interface_edge('pcie', 'ls') is None           # PERST, CLKREQ: their driver decides
+    assert interface_edge('i2c', 'ls') is None and interface_edge(None) is None

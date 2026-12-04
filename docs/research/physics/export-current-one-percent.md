@@ -4,6 +4,7 @@
 
 **Status:** scorer change, measured; model against model, no hardware.
 **First published:** 2026-11-25 on branch `facts/dc-loads` (code 770bb6dc, same code as 5243d589 after a docs-only rebase), against its parent c577bbaf (37dea8c0 after the rebase).
+**Status at HEAD (2026-12-03):** merged (#169). One addition since (#200, [dc-plan-defaults-2611 § 1](dc-plan-defaults-2611.md#1-dc-plan-physicsdc-plan-cells)): on a converter rail whose only loads are unstated exports, the band's top is the feed's current instead of 0.1 × rating (`EXPORT_FROM_FEED = "band"` in `haslam/src/haslam/excite/dc.py`); typical stays `EXPORT_SHARE`.
 Keys: connector export current, EXPORT_SHARE, rule B, export_current question, unstated export, DC band empty, robertpheller U401, sbarabe, qubik
 
 ## 1. The rule

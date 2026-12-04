@@ -49,6 +49,7 @@ Eremex; [product page](https://www.eremex.ru/products/delta-design/topor/) [V].
 ## Topology tier for haslam (Tier 1.5)
 
 [I]
+Status at HEAD (2026-12-03): not built: no CDT sketch representation, SURF cut test, persisted topology or PNS realization. Built: homotopy-preserving tightening of routed branches to tangents and arcs as a post-pass (`haslam.route.taut`, `taut_geom`; finish part `taut`, → [routing stages](routing-stages.md#2-the-stages)).
 - Represent each LLM-proposed critical route/bus as a homotopy class (ordered CDT edges crossed per layer + via points), not a polyline.
 - SURF cut test per layer: k wires through a gap need k·width + (k+1)·spacing ≤ cut length; reject/repair sketches and name the bottleneck before geometry. A CDT-edge-only pass is necessary, not sufficient.
 - LLM chooses side-of-obstacle, layer per group, crossing locations, inner vs outer buses; free-angle only on flex/single-layer boards.

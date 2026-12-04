@@ -28,7 +28,7 @@ Keys: physics-first, gentleness G, F1–F7, T1–T13, derivation audit, conducto
 
 ## The machine
 - Formal problem J ≈ ⟨W, Z(D)⟩, three solver tiers: feasible [I], no measured ground truth. → [feasibility](../topics/architecture/physics-driven-design.md#7-feasibility)
-- Engine (not built): one operator per band factored once per epoch; Schur windows; rank-k commits. → [engine](../topics/architecture/physics-engine-design.md#results)
+- Engine design K1–K8 (not built as designed; built solver: `haslam.em`, next line): one operator per band factored once per epoch; Schur windows; rank-k commits. → [engine](../topics/architecture/physics-engine-design.md#results)
 - One Galerkin reduced model covers DC to the quasi-static limit (R2 gate passed on boost and chaac); hop-port prices scored better on two bands, worse wideband. → [R2](../topics/architecture/physics-frequency-coverage.md#r2-on-boost-passed), [hop ports](../topics/architecture/physics-hop-ports.md#pricing-a-hop-through-the-port-of-the-connection-it-replaces-stage-r4b)
 - Intent sets the objective (lexicographic tiers, exchange rates) because assumed bounds were hidden exchange rates; intent widths beat the human on copper loss on boost; locked power routing blocks dense boards. → [objective](../topics/architecture/intent-driven-objectives.md#objective-formulation), [runs](../research/physics/field-solver-routing-and-intent.md#what-did-not-work)
 - Fast place terms rank like PEEC at ~10k moves/s; exact physics before routing changed few decisions. → [terms](../research/placement/haslam-physics-terms.md#verdict), [exact](../research/placement/haslam-exact-physics-before-routing.md#verdict)

@@ -4,6 +4,18 @@ Scope: canonical home for power/RF/analog checker design: role detectors, constr
 Keys: role detector, topology classifier, CIN_HF, RSENSE, loop-inductance estimator, L_est, shoelace area, safety-spacing engine, creepage, thermal screener, PDN screener, net classes PWR_HOT SW SENSITIVE RF50 HV, kicad_dru, intersectsArea, net tie, criticality map, Pease, marker report
 
 ## Checker design rules
+Status at HEAD (2026-12-03): | Piece | In code |
+|---|---|
+| Role detectors | `haslam.circuit.roles`, `haslam.circuit.structures`: buck, boost, inverting, half-bridge, 4-switch, decap, crystal, FB divider, Kelvin shunt, connector chain, antenna. No template for offline flyback, charger/BMS priority order, LED driver, thermocouple, bridge sensor, TIA, class-D |
+| Constraint schema (YAML below) | not built; haslam prices physics terms and takes relations (`haslam.intent`) |
+| Loop-inductance estimator | built as a loop solve: `haslam.physics.fastloop`, `haslam.excite.hotloop`; overshoot criterion `haslam.physics.criteria` |
+| Safety-spacing engine | not built. Warning `hv_clearance_below_ipc` (`haslam.board_hazards`); haslamsynth writes IPC-2221B clearance and declared-barrier `creepage` rules. No OVC/PD/CTI lookup, geodesic creepage or 3-D clearance |
+| Thermal screener | `haslam.excite.heat` (copper heat solve), not the θ network |
+| PDN screener | built: `haslam.excite.pdn` |
+| Deterministic checks | built: relation status, courtyards/DRC recheck, tombstone neck balance (`haslam.route.tombstone`, `pad_balance`), copper below IPC width, crystal ground. Not built: plane-void raster under critical tracks, coupling runs, via fence, fiducials, test-point coverage, V-score distance, the Specials list |
+| KiCad encoding | not built (no role net classes, rule areas or net ties are written) |
+| Criticality map | the brief (`haslam brief`) lists structures with confidence and evidence; no human review step |
+
 1. Highest-value automation: recognise circuit roles (CIN_HF, SW, L, COUT, FB divider, BOOT, RSENSE, crystal, RF match, ADC AGND/DGND) from netlist + pin names + datasheet text, then instantiate per-topology templates and typed constraints.
 2. Division of labour: the LLM extracts, classifies and templates; deterministic code over the KiCad board model does every check; a human confirms safety classes and the criticality map.
 3. First-class metrics: loop-inductance estimator (makes "as close as possible" numeric); safety-spacing engine (lookup + surface-geodesic creepage + 3-D clearance); thermal and PDN screeners cheap enough for the placement loop.
