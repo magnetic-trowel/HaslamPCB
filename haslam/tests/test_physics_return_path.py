@@ -93,3 +93,16 @@ def test_return_within_scales_with_edge_rate():
 def test_interface_edge_is_used_when_the_brief_has_none():
     e, unknown = R.net_edges({"nets": {"D+": {"role": "high_speed", "interface": "usb2", "speed": "hs"}}})
     assert e["D+"]["t_r_ns"] == 0.5 and not unknown
+
+
+def test_rankscore_refplane_part(monkeypatch, tmp_path):
+    import json
+    from haslam.excite import rankscore
+    res = {"clean": dict(summary=dict(score=0.0), findings=[]),
+           "slot": dict(summary=dict(score=0.31), findings=[]),
+           "nofill": dict(summary=dict(no_reference_copper=True, score=0.0), findings=[])}
+    monkeypatch.setattr(R, "analyze", lambda path, **kw: res[path])
+    assert [rankscore.refplane(k) for k in ("clean", "slot", "nofill")] == [0.0, 0.31, None]
+    out = tmp_path / "s.json"
+    assert rankscore.main(["slot", "--score-out", str(out), "--parts", "refplane"]) == 0
+    assert json.loads(out.read_text())["score"] == [0.31]

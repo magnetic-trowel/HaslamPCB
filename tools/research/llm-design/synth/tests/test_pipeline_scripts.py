@@ -247,6 +247,7 @@ def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path,
         calls.append(run.name)
         return verdicts[run.name], None
     monkeypatch.setattr(pl, "_evaluate", evaluate)
+    monkeypatch.setattr(pl, "_return_path", lambda c_, run, refresh=False: None)
     a = type("A", (), {"fresh": False})()
     assert pl.st_physics(c, a) == 0
     assert calls == ["s1", "s2", "s3"]
@@ -257,3 +258,34 @@ def test_physics_stage_evaluates_every_passing_seed_and_keeps_the_best(tmp_path,
     verdicts["s1"] = _status(hard=1.0)
     assert pl.st_physics(c, a) == 1                     # every seed fails: the least bad is kept, the gate fails
     assert "route another seed" in json.loads(c.status_p.read_text())["physics"]["detail"]
+
+
+def test_return_path_gate_fails_a_warning_on_a_net_with_a_stated_edge(tmp_path, monkeypatch):
+    """--return-gate: a seed with a return-path warning on a net whose edge the intent states fails, and the next
+    best seed is kept; without the flag the finding is reported only."""
+    pl = _load("pipeline")
+    monkeypatch.setattr(pl, "REPO", tmp_path)
+    (tmp_path / "d" / "obd").mkdir(parents=True)
+    c = pl.Ctx(tmp_path / "d" / "obd")
+    lay = c.work / "layout"
+    for name in ("s1", "s2"):
+        (lay / name / "eval").mkdir(parents=True)
+        (lay / name / f"{c.slug}.haslam_intent.json").write_text(json.dumps(
+            {"schema": "haslam.intent/1", "facts": {"nets": {"USB_DP": {"t_r_s": 5e-10}, "VBUS": {"V_V": 5}}}}))
+    c.status["layout"] = dict(ok=True, best=str(lay / "s1"), passing=[str(lay / n) for n in ("s1", "s2")])
+    c.save()
+    monkeypatch.setattr(pl, "_evaluate", lambda c_, run, refresh=False:
+                        (_status(cost=1.0 if run.name == "s1" else 2.0), None))
+    warn = dict(net="USB_DP", severity="warn", kind="void", at=[1, 2], dv=0.12, t_r_ns=0.5)
+    other = dict(warn, net="LED")
+    rps = {"s1": dict(findings=[warn, other]), "s2": dict(findings=[other])}
+    monkeypatch.setattr(pl, "_return_path", lambda c_, run, refresh=False: rps[run.name])
+    assert pl.edge_critical(lay / "s1" / f"{c.slug}.haslam_intent.json") == {"USB_DP"}
+    a = type("A", (), {"fresh": False, "return_gate": False})()
+    assert pl.st_physics(c, a) == 0
+    st = json.loads(c.status_p.read_text())["physics"]
+    assert Path(st["best"]).name == "s1" and st["seeds"]["s1"]["return_path"][0].startswith("USB_DP")
+    a.return_gate = True
+    assert pl.st_physics(c, a) == 0
+    st = json.loads(c.status_p.read_text())["physics"]
+    assert Path(st["best"]).name == "s2" and st["seeds"]["s1"]["ok"] is False

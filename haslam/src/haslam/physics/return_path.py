@@ -424,3 +424,25 @@ def hazards(result):
                                    **({"via": f["via"], "return_within_mm": f["return_within_mm"]}
                                       if f["kind"] == "return_via" else {})) for f in fs[:12]])))
     return out
+
+
+def main(argv=None):
+    """python -m haslam.physics.return_path BOARD [-o OUT.json]: the summary and findings as JSON (KiCad refills)."""
+    import argparse
+    import json
+    ap = argparse.ArgumentParser(prog="python -m haslam.physics.return_path", description=__doc__.split("\n\n")[0])
+    ap.add_argument("board")
+    ap.add_argument("-o", "--out")
+    a = ap.parse_args(argv)
+    r = analyze(a.board)
+    r["hazards"] = hazards(r)
+    text = json.dumps(r, indent=1)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(text)
+    print(json.dumps(r["summary"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
