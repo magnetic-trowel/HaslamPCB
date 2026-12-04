@@ -10,9 +10,6 @@ def test_only_dominance_prunes_and_a_limit_above_one_is_not_a_gate():
     pts = [{"W": 1.0, "u.overshoot": 1.4}, {"W": 2.0, "u.overshoot": 0.9}, {"W": 2.5, "u.overshoot": 1.0},
            {"W": 1.0, "u.overshoot": 1.4, "u.pickup": 0.2}]
     assert F.archive(pts) == [0, 1]                      # 2 is dominated by 1; 3 has a harm 0 does not (0 counts as none)
-    # within the judge's resolution a difference is no reason to drop a candidate
-    assert F.archive([{"W.stage": 1.00, "u": 0.5}, {"W.stage": 1.01, "u": 0.5}], resolution={"W": 0.05}) == [0, 1]
-    assert F.archive([{"W.stage": 1.00, "u": 0.5}, {"W.stage": 1.10, "u": 0.5}], resolution={"W": 0.05}) == [0]
 
 
 def test_reference_point_pick_reaches_a_non_convex_member_and_states_why():
@@ -78,10 +75,18 @@ def test_a_disagreement_point_scales_the_pick_and_gives_the_nash_pick():
     assert F.pick(front, {"u": 1.0})[1]["nash"] is None and F.pick(front, {"u": 1.0})[1]["scale"] == "front nadir"
 
 
-def test_an_axis_the_judge_cannot_resolve_takes_no_part_in_the_pick():
-    """W.rest differs by 1 % across the front (inside the judge's 2.5 %): scaled by its own span it would count like a
-    3x difference in overshoot and decide the pick."""
-    front = [{"W.rest": 1.000, "u.overshoot": 3.0}, {"W.rest": 1.010, "u.overshoot": 1.0}]
-    assert F.pick(front, {"u.overshoot": 1.0})[1]["flat"] == []
-    i, d = F.pick(front, {"u.overshoot": 1.0}, resolution={"W.rest": 0.025})
-    assert i == 1 and d["flat"] == ["W.rest"] and d["binding"] == "u.overshoot"
+def test_noise_makes_no_ties_and_every_comparison_has_a_confidence():
+    """A 1 % better estimate is still the better estimate: it dominates, and confidence says how sure that is (a bit
+    over one half at 5 % noise); a 3x difference is near certain."""
+    a, b = {"W.stage": 1.00, "u.overshoot": 1.0}, {"W.stage": 1.01, "u.overshoot": 3.0}
+    assert F.archive([a, b]) == [0]
+    c = F.confidence(a, b, noise={"W.stage": 0.05, "u": 0.08})
+    assert 0.5 < c["W.stage"] < 0.6 and c["u.overshoot"] > 0.999
+    assert F.confidence(a, a)["W.stage"] == 0.5 and F.confidence({"area.F": 1.0}, {"area.F": 2.0})["area.F"] == 1.0
+    with pytest.raises(NotImplementedError):
+        F.confidence(a, b, paired=True)
+    front = [{"W.stage": 1.0, "u.overshoot": 3.0}, {"W.stage": 2.0, "u.overshoot": 1.5}, {"W.stage": 3.0, "u.overshoot": 1.0}]
+    i, d = F.pick(front, {"u.overshoot": 1.0})
+    ps = F.p_pick_holds(front, i, [front[j] for j in range(3) if j != i], d["aspiration"], ["W.stage", "u.overshoot"],
+                        d["far"], d["ideal"])
+    assert all(0.5 < p <= 1.0 for p in ps)

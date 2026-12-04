@@ -5,9 +5,9 @@
 A candidate is a dict {objective: value}, every objective minimised and in its own unit (watts; each limit's u apart;
 mm^2 per layer). Nothing here weighs one objective against another:
 
-- archive(points, resolution): the non-dominated candidates. Only dominance prunes: q drops p when q is no worse on
-  every objective and better on one by more than that objective's resolution: the judge's measured noise as a
-  fraction of the value, {objective or its prefix before the first dot: fraction} (RESOLUTION; 0 where not measured). An objective a candidate does not have counts as 0 (no such harm observed on it).
+- archive(points): the non-dominated candidates, strict dominance on the point estimates. The judge's noise ties
+  nothing and protects nothing: a decision goes to the better estimate, and confidence(a, b) says how likely it is
+  right (NOISE: the measured spread per objective as a relative standard deviation; 0.5 = cannot tell). An objective a candidate does not have counts as 0 (no such harm observed on it).
 - pick(front, aspiration): the reference-point choice (achievement scalarizing function, Wierzbicki 1980, augmented
   Chebyshev form: Miettinen 1999): each objective's distance past its aspiration level, in units of the front's own
   ideal-to-nadir range, the largest of them decides, plus RHO times their sum so the choice is Pareto-optimal. The
@@ -23,12 +23,15 @@ mm^2 per layer). Nothing here weighs one objective against another:
 """
 import math
 
-# The judge's measured resolution per objective, as a fraction of the value: the largest half-range over 6 sub-pitch
-# shifts of the mesh under one unchanged stage, on 4 stage-alone cells at the evaluator's 0.25 mm pitch
-# (tools/research/power/judge_noise.py, 2026-12-04): total watts 2.0-3.1 %, stage watts (K_DEV 2) 1.6-10.6 %, DC copper
-# 1.4-2.5 %, overshoot and supply u 3.9-14.6 % (the smallest loop, 0.19 nH, moves most). Pickup, junction temperature
-# and cable CM were not on those boards: they take the measured u figure until measured. Areas are geometry: exact.
-RESOLUTION = {"W.stage": 0.106, "W.own": 0.025, "W.rest": 0.025, "W.total": 0.031, "u": 0.146}
+# The judge's noise, as a model and not a threshold: per objective the relative standard deviation of its value over
+# sub-pitch shifts of the mesh under one unchanged stage (tools/research/power/judge_noise.py, 2026-12-04: 6 shifts on
+# each of 4 stage-alone cells at the evaluator's 0.25 mm pitch, pooled as the root mean square of the cells' relative
+# standard deviations, n = 4 x 6; per cell: total watts 1.6-2.0 %, stage watts at K_DEV 2 1.5-9.6 %, DC copper
+# 1.0-2.1 %, overshoot u 3.4-13 %, supply u 4.9-13 %; the smallest loop, 0.19 nH, moves most). Pickup, junction
+# temperature and cable CM were not on those boards: they take the pooled u figure until measured. Areas are geometry.
+# Nothing is tied or kept because of it: decisions are on the point estimates, confidence() says how sure they are.
+NOISE = {"W.stage": 0.050, "W.own": 0.018, "W.rest": 0.018, "W.total": 0.018, "u": 0.082, "area": 0.0, "displaced": 0.0}
+NOISE_N = 24
 RHO = 1e-3      # the augmentation of the Chebyshev form: a tie-break that keeps the pick Pareto-optimal, not a weight
 
 
@@ -46,14 +49,48 @@ def _v(p, k):
     return 0.0 if v is None else float(v)
 
 
-def _res(resolution, k):
-    r = resolution or {}
+def sigma(noise, k):
+    """The relative standard deviation of objective k under a noise model ({objective or its prefix: fraction})."""
+    r = NOISE if noise is None else noise
     return r.get(k, r.get(k.split(".")[0], 0.0))
 
 
 def dominates(q, p, keys, resolution=None):
-    return all(_v(q, k) <= _v(p, k) for k in keys) and \
-        any(_v(q, k) < _v(p, k) * (1.0 - _res(resolution, k)) for k in keys)
+    """Strict dominance on the point estimates (`resolution` is ignored: noise makes no ties, see confidence)."""
+    return all(_v(q, k) <= _v(p, k) for k in keys) and any(_v(q, k) < _v(p, k) for k in keys)
+
+
+def confidence(a, b, keys=None, noise=None, paired=False):
+    """{objective: P(a is truly better (lower) than b)} from the point estimates under the noise model: independent
+    Gaussian errors of relative standard deviation sigma(k) on each value, P = Phi((b - a) / sqrt(s_a^2 + s_b^2)).
+    0.5 means the judge cannot tell; a decision still goes to the better estimate. paired=True: both were judged
+    under the same mesh shift and averaged over shifts, so their errors largely cancel; the correlation is not
+    measured yet, so paired is refused rather than guessed."""
+    if paired:
+        raise NotImplementedError("the correlation of two candidates' errors under one mesh shift is not measured")
+    keys = keys or keys_of([a, b])
+    out = {}
+    for k in keys:
+        x, y = _v(a, k), _v(b, k)
+        sd = math.hypot(sigma(noise, k) * x, sigma(noise, k) * y)
+        out[k] = (0.5 if x == y else float(x < y)) if sd == 0 else 0.5 * (1.0 + math.erf((y - x) / (sd * math.sqrt(2.0))))
+    return out
+
+
+def p_pick_holds(front, i, others, aspiration, keys, far, ideal, noise=None, n=4000, seed=0):
+    """[P(member i's achievement value is truly no worse than each of `others`)]: Monte Carlo over the noise model
+    (independent errors), the pick's own scales and aspirations held fixed."""
+    import random
+    rng = random.Random(seed)
+    live = [k for k in keys if far[k] > ideal[k]]
+
+    def val(p):
+        s = [((_v(p, k) * (1.0 + rng.gauss(0.0, sigma(noise, k)))) - aspiration[k]) / (far[k] - ideal[k]) for k in live]
+        return (max(s) + RHO * sum(s)) if s else 0.0
+    out = []
+    for o in others:
+        out.append(sum(1 for _ in range(n) if val(front[i]) <= val(o)) / n)
+    return out
 
 
 def archive(points, resolution=None, keys=None):
@@ -69,7 +106,7 @@ def scales(front, keys):
     return ideal, nadir
 
 
-def pick(front, aspiration=None, keys=None, disagreement=None, resolution=None):
+def pick(front, aspiration=None, keys=None, disagreement=None):
     """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive).
 
     disagreement: a vector judged the same way (the default flow's stage, a stated baseline). Given, each objective
@@ -77,14 +114,12 @@ def pick(front, aspiration=None, keys=None, disagreement=None, resolution=None):
     absurd trial cannot move the pick); a member worse than d on an axis is allowed (its scaled value exceeds 1 past
     the aspiration), an axis on which d is not worse than the ideal has no scale and takes no part. detail["nash"] is
     then the Nash-product pick: the member maximising prod(d_i - f_i) among those better than d on every scaled axis
-    (None if there is none). resolution (as archive's): an axis whose whole span (far - ideal) is within the judge's
-    resolution of its values carries no information the judge can tell apart and takes no part (it is "flat"):
-    scaled by its own span, a difference of noise size would count as much as a real one on another axis."""
+    (None if there is none). Point estimates decide; p_pick_holds gives the confidence."""
     keys = keys or keys_of(front + ([disagreement] if disagreement else []))
     ideal, nadir = scales(front, keys)
     far = {k: _v(disagreement, k) for k in keys} if disagreement else nadir
     asp = {k: (aspiration or {}).get(k, ideal[k]) for k in keys}
-    live = [k for k in keys if far[k] - ideal[k] > _res(resolution, k) * max(abs(far[k]), abs(ideal[k]))]
+    live = [k for k in keys if far[k] > ideal[k]]
     best, detail = None, None
     for i, p in enumerate(front):
         s = {k: (_v(p, k) - asp[k]) / (far[k] - ideal[k]) for k in live}
@@ -99,7 +134,14 @@ def pick(front, aspiration=None, keys=None, disagreement=None, resolution=None):
         nash = max(gains)[1] if gains else None
     return best[0], dict(detail, aspiration=asp, ideal=ideal, nadir=nadir, flat=[k for k in keys if k not in live],
                          scale="disagreement point" if disagreement else "front nadir",
-                         disagreement=far if disagreement else None, nash=nash)
+                         disagreement=far if disagreement else None, nash=nash, far=far)
+
+
+def _ach(p, det, keys):
+    """The achievement value of p under a pick's detail (its aspirations and scales)."""
+    live = [k for k in keys if det["far"][k] > det["ideal"][k]]
+    s = [(_v(p, k) - det["aspiration"][k]) / (det["far"][k] - det["ideal"][k]) for k in live]
+    return (max(s) + RHO * sum(s)) if s else 0.0
 
 
 def knee(front, keys=None):
@@ -203,7 +245,7 @@ def clean(v):
     return {k: x for k, x in v.items() if not k.startswith("_")}
 
 
-def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True, disagreement=None):
+def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True, disagreement=None):  # noqa: ARG001
     """The front of judged, legal records with its pick, knee, neighbours, growth and the yardstick's relation.
     recs: [(name, record)] in judged order; yard: a record or None (a point only, never the pick's scale);
     disagreement: a record judged the same way, passed to pick as its disagreement point."""
@@ -216,9 +258,13 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     front = [vecs[i] for i in idx]
     asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
     dv = clean(vector(disagreement, k_dev, layers)) if disagreement else None
-    pi, det = pick(front, asp, keys, dv, resolution)
+    pi, det = pick(front, asp, keys, dv)
     ki = knee(front, keys)
     nb = neighbours(front, pi, keys)
+    others = sorted({v["member"] for v in nb.values()})
+    hold = dict(zip(others, p_pick_holds(front, pi, [front[j] for j in others], det["aspiration"], keys, det["far"],
+                                         det["ideal"])))
+    runner = min((j for j in range(len(front)) if j != pi), default=None, key=lambda j: _ach(front[j], det, keys))
     out = dict(objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),
                members=[dict(name=names[i], vector=vecs[i]) for i in idx],
                pick=dict(name=names[idx[pi]], vector=front[pi], binding=det["binding"], value=det["value"],
@@ -227,14 +273,27 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
                          nash=None if det["nash"] is None else names[idx[det["nash"]]],
                          exceeds={k: front[pi][k] for k in keys if k.startswith("u.") and _v(front[pi], k) > 1.0}),
                knee=None if ki is None else dict(name=names[idx[ki]], vector=front[ki]),
-               neighbours={k: dict(name=names[idx[v["member"]]], delta=v["delta"], per_unit=v["per_unit"])
+               neighbours={k: dict(name=names[idx[v["member"]]], delta=v["delta"], per_unit=v["per_unit"],
+                                   p_pick_better_per_objective=confidence(front[pi], front[v["member"]], keys),
+                                   p_pick_holds=hold[v["member"]])
                            for k, v in nb.items()},
                growth_per_batch=growth(vecs, batch, resolution, keys),
-               resolution=resolution or "not measured: strict dominance")
+               noise=dict(model="independent Gaussian errors, relative standard deviation per objective",
+                          sigma={k: sigma(None, k) for k in keys}, n=NOISE_N),
+               dominance="strict, on the point estimates")
+    if runner is not None:
+        out["pick"]["runner_up"] = dict(name=names[idx[runner]], p_pick_holds=p_pick_holds(
+            front, pi, [front[runner]], det["aspiration"], keys, det["far"], det["ideal"])[0])
+    if dv is not None:
+        out["pick"]["vs_disagreement"] = dict(per_objective=confidence(front[pi], dv, keys), p_pick_holds=p_pick_holds(
+            front, pi, [dv], det["aspiration"], keys, det["far"], det["ideal"])[0])
     if yard:
         yv = clean(vector(yard, k_dev, layers))
         rel = relation(yv, front, keys, resolution)
         out["yardstick"] = dict(vector=yv, state=rel["state"], best_on=rel["best_on"], worst_on=rel["worst_on"],
+                                p_pick_better_per_objective=confidence(front[pi], yv, keys),
+                                p_pick_holds=p_pick_holds(front, pi, [yv], det["aspiration"], keys, det["far"],
+                                                          det["ideal"])[0],
                                 dominated_by=[names[idx[j]] for j in rel["dominated_by"]],
                                 dominates=[names[idx[j]] for j in rel["dominates"]])
     return out

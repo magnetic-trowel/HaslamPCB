@@ -142,12 +142,15 @@ def main(argv=None):
     print(f"K_DEV {k:g}. W in mW; u: ov overshoot, pi pickup, te temp.junction, su supply, ca cable_cm; area mm2 per "
           f"copper layer (top/.../bottom).\n")
     print("| cell | yardstick W (stage/own/rest) | human-context W (stage/own/rest) | free on board W (stage/own/rest) | "
-          "free/yard | free/human-ctx | u yardstick | u human-context | u free on board | free alone: ok, W, u | "
+          "free/yard (P free truly lower) | free/human-ctx (P) | u yardstick | u human-context | u free on board | free alone: ok, W, u | "
           "area human-ctx | area free on board | area free alone | max shift mm |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     mw = lambda s: "—" if not s or s.get("total") is None else (  # noqa: E731
         f"{s['total'] * 1e3:.3g} ({f(s['stage'] and s['stage'] * 1e3)}/{f(s['own'] is not None and s['own'] * 1e3 or None)}"
         f"/{f(s['rest'] is not None and s['rest'] * 1e3 or None)})")
+    from haslam.stage import front as FR
+    P = lambda x, o: "" if not (x.get("W") and o and o.get("W")) else (  # noqa: E731
+        f" (P {FR.confidence({'W.total': x['W']}, {'W.total': o['W']})['W.total']:.2f})")
     lg = dict(fy=[], fh=[], fy_stage=[], fh_stage=[])
     for r in out:
         y, h, fb, fa = r.get("yardstick"), r.get("human_context") or {}, r.get("free_on_board") or {}, r.get("free_alone") or {}
@@ -162,7 +165,8 @@ def main(argv=None):
                 lg[key].append(math.log(fb["split"]["stage"] / o["split"]["stage"]))
         print(f"| {r['board'][:22]}.{r['cell'].split(':')[-1]} | {mw((y or {}).get('split'))} | "
               f"{mw(h.get('split')) if h.get('W') else h.get('error', '—')} | "
-              f"{mw(fb.get('split')) if fb.get('W') else (fb.get('error') or '—')[:60]} | {f(ry)} | {f(rh)} | "
+              f"{mw(fb.get('split')) if fb.get('W') else (fb.get('error') or '—')[:60]} | {f(ry)}{P(fb, y)} | "
+              f"{f(rh)}{P(fb, h)} | "
               f"{fu((y or {}).get('limit_u'))} | {fu(h.get('limit_u'))} | {fu(fb.get('limit_u'))} | "
               f"{'yes' if fa.get('feasible') else 'no: ' + ', '.join(e['limit'] + ' ' + format(e['u'], '.2g') for e in fa.get('exceeded') or []) if fa else '—'}"
               f", {f(fa.get('W') and fa['W'] * 1e3)}, {fu(fa.get('limit_u'))} | {ar(h.get('area'))} | {ar(fb.get('area'))} | "

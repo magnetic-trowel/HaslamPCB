@@ -395,7 +395,7 @@ def report(a):
         legal = [(f"t{r['trial']}", r) for r in new if r.get("drc_excess", 1) == 0]
         # the yardstick as a point needs its area and displaced routing too (the stored search measured them)
         y_pt = dict(y_new, resources=(par.get("yardstick") or {}).get("resources")) if y_new else None
-        fr = FR.summarize(legal, yard=y_pt, k_dev=a.k_graded, resolution=FR.RESOLUTION)
+        fr = FR.summarize(legal, yard=y_pt, k_dev=a.k_graded)
         op = meta.get("operating_point_now") or {}
 
         def fix_w(rec):          # the watts a slower edge would cost to bring the worst-corner overshoot to its bound
@@ -423,15 +423,21 @@ def report(a):
         res.append(row)
     (out / "report.json").write_text(json.dumps(res, indent=1, default=str))
     f = lambda x, n=3: "—" if x is None else f"{x:.{n}g}"   # noqa: E731
+    from haslam.stage import front as FR_
+
+    def pb(t):      # P(the search's best is truly lower in watts than the yardstick), the judge's noise model
+        if not t.get("ratio"):
+            return "—"
+        return f"{t['ratio']:.3g} (P {FR_.confidence({'W.total': t['best_W']}, {'W.total': t['human_W']})['W.total']:.2f})"
     print("| board.cell | judged old/new | feasible old/new (new, cap 1) | Pareto old -> new | binding old -> new | "
-          "best/human old -> new | not re-judged |")
+          "best/human old -> new (P = probability the search's watts are truly lower, judge noise) | not re-judged |")
     print("|---|---|---|---|---|---|---|")
     for r in res:
         b, n = r["before"], r["after"]
         bb = lambda t: ", ".join(f"{k} {v}" for k, v in sorted(t["binding"].items(), key=lambda kv: -kv[1]))  # noqa: E731
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {b['judged']}/{n['judged']} | "
               f"{b['feasible']}/{n['feasible']} ({r['after_cap1']['feasible']}) | {b['pareto']} -> {n['pareto']} | "
-              f"{bb(b)} -> {bb(n)} | {f(b['ratio'])} -> {f(n['ratio'])} | {len(r['not_rejudged'])} |")
+              f"{bb(b)} -> {bb(n)} | {pb(b)} -> {pb(n)} | {len(r['not_rejudged'])} |")
     print(f"\nGraded reading (no limit is a gate; K_DEV {a.k_graded:g}; price = sum of phi(u_worst) over overshoot, "
           f"pickup, junction temperature: a re-grade of stored worst-corner u, not CVaR 20 %):\n")
     print("| board.cell | human W, price | binary pick: t, W, price | on graded front | graded front (n; outside the "
@@ -445,12 +451,13 @@ def report(a):
               f"{len(g['front'])}; {g['front_outside_binary_feasible']} | {m_(g['lowest_watts'])} | "
               f"{m_(g['lowest_limits'])} | {len(g['better_than_human_on_both'])} of {len(g['front'])} |")
     print(f"\nFull-vector fronts (front.py; K_DEV {a.k_graded:g}; every limit its own objective, u = worst corner as "
-          f"stored; dominance beyond the judge's measured resolution (haslam.stage.front.RESOLUTION); pick = reference point with each limit at "
+          f"stored; strict dominance on the point estimates; confidences from the judge's noise model (haslam.stage.front.NOISE); pick = reference point with each limit at "
           f"its bound):\n")
-    print("| board.cell | front n / judged | added per batch (last 4) | pick (binary pick; same?) | pick binds on | "
+    print("| board.cell | front n / judged | added per batch (last 4) | pick (binary pick; same?) | P(pick holds vs "
+          "runner-up; vs yardstick) | pick binds on | "
           "pick's limits above 1 | knee | yardstick vs front (better on) | W to fix overshoot by a slower edge: pick, "
           "yardstick |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for r in res:
         fr = r.get("front") or {}
         if not fr.get("pick"):
@@ -459,7 +466,9 @@ def report(a):
         ex = ", ".join(f"{k_[2:]} {v:.2g}" for k_, v in fr["pick"]["exceeds"].items()) or "none"
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {len(fr['members'])} / {fr['judged']} | "
               f"{fr['growth_per_batch'][-4:]} | {fr['pick']['name']} ({bp.get('name', '—')}; "
-              f"{'same' if bp.get('name') == fr['pick']['name'] else 'different'}) | {fr['pick']['binding']} | {ex} | "
+              f"{'same' if bp.get('name') == fr['pick']['name'] else 'different'}) | "
+              f"{f((fr['pick'].get('runner_up') or {}).get('p_pick_holds'), 2)} ({(fr['pick'].get('runner_up') or {}).get('name')}); "
+              f"{f(y.get('p_pick_holds'), 2)} | {fr['pick']['binding']} | {ex} | "
               f"{(fr.get('knee') or {}).get('name', '—')} | {y.get('state', '—')} ({', '.join(y.get('best_on') or []) or 'nothing'}) | "
               f"{f(fr['pick'].get('overshoot_fix_W'))}, {f(y.get('overshoot_fix_W'))} |")
     for r in res:
@@ -473,7 +482,7 @@ def report(a):
         cs = []
         for k in ks:
             t = r["k_dev"][str(k)]
-            cs.append(f"t{t['best_trial']}, {f(t['best_W'])}, {f(t['ratio'])}, {f(t['loop_share'], 2)}, "
+            cs.append(f"t{t['best_trial']}, {f(t['best_W'])}, {pb(t)}, {f(t['loop_share'], 2)}, "
                       f"{f(t['exchange_W_per_mm2'])}")
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | " + " | ".join(cs) + " |")
     return 0
@@ -534,8 +543,7 @@ def reprice(par, rows, k_dev):
                               "null and no exchange rate in that unit follows from this file"))
     from haslam.stage import front as FR
     par = dict(par, objectives=objectives, port_classes=S.port_classes(full), legal=len(feas),
-               front=FR.summarize([(f"t{r['trial']}", r) for r in sorted(feas, key=lambda r: r["trial"])], k_dev=k_dev,
-                                  resolution=FR.RESOLUTION),
+               front=FR.summarize([(f"t{r['trial']}", r) for r in sorted(feas, key=lambda r: r["trial"])], k_dev=k_dev),
                limits=dict(reading="graded, not a gate: 'limits' = haslam.stage.terms.graded of overshoot, pickup, "
                                    "temp.junction; every member lists the limits above 1 (exceeded)",
                            graded=list(S.OTHER), emission_objective=list(S.EMISSION),
