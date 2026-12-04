@@ -1100,6 +1100,71 @@ def move_clean(P, st, E, i, deadline, w_rot=4.0, limit=600, evict=True, allowed=
     return False, []
 
 
+def rigid_groups(P, rigid, allowed=None):
+    """{part: its group} for the rigid groups (physics macros: an IC with its decaps, a crystal with
+    its caps) whose every member is movable and in `allowed`, two or more members each."""
+    of = {}
+    for mem in rigid or ():
+        mem = [i for i in dict.fromkeys(mem) if P.parts[i].movable]
+        if len(mem) >= 2 and (allowed is None or all(i in allowed for i in mem)):
+            for i in mem:
+                of.setdefault(i, mem)
+    return of
+
+
+def move_block(P, st, E, mem, deadline, max_cells, limit=200, guard=None):
+    """Move the group `mem` as one block (each member keeps its rotation and its offset to the
+    others) to the nearest translation, at most `max_cells` grid cells (L1) away, where every
+    member is grid-free against the parts outside the group and exactly clean. Refused when the
+    group has a finding between its own members (a block cannot repair itself) or a move would
+    break a protection-order rule that holds. Returns whether it moved.
+
+    The exact repair otherwise moves the culprit alone to its nearest clean spot, which takes a
+    decap off its IC's pin (decap loops +14 % over 14 merit boards, docs/research/placement/
+    haslam-exact-legality.md, physics cost of the physics-blind stages)."""
+    mem = list(mem)
+    inside = set(mem)
+    for i in mem:
+        if any((set(v["parts"]) - {i}) & inside for v in E.part_findings(i)):
+            return False
+    guard = guard if guard is not None else OrderGuard(P, st)
+    base = {i: guard.count(i) for i in mem}
+    S, pad = _tables(P, st, inside)
+    nx, ny = P.ncx, P.ncy
+    a = max(mem, key=lambda i: (P.parts[i].area, -i))
+    Xa, Ya = int(st.X[a]), int(st.Y[a])
+    ok = np.ones((nx, ny), bool)          # anchor origins where every member is grid-free
+    for i in mem:
+        m = _ok_map(P, i, int(st.K[i]), S, pad)
+        dx, dy = int(st.X[i]) - Xa, int(st.Y[i]) - Ya
+        sh = np.zeros_like(ok)
+        x0, x1 = max(0, -dx), min(nx, nx - dx)
+        y0, y1 = max(0, -dy), min(ny, ny - dy)
+        if x1 > x0 and y1 > y0:
+            sh[x0:x1, y0:y1] = m[x0 + dx:x1 + dx, y0 + dy:y1 + dy]
+        ok &= sh
+        if not ok.any():
+            return False
+    xs, ys = np.nonzero(ok)
+    d = np.abs(xs - Xa) + np.abs(ys - Ya)
+    keep = (d > 0) & (d <= max_cells)
+    xs, ys, d = xs[keep], ys[keep], d[keep]
+    if not len(xs):
+        return False
+    home = {i: (int(st.X[i]), int(st.Y[i]), int(st.K[i])) for i in mem}
+    for q in np.argsort(d, kind="stable")[:limit]:
+        if deadline.passed():
+            break
+        tx, ty = int(xs[q]) - Xa, int(ys[q]) - Ya
+        for i in mem:
+            E.set_pose(i, home[i][0] + tx, home[i][1] + ty, home[i][2])
+        if all(not E.part_findings(i, max_items=1) for i in mem) and all(guard.count(i) <= base[i] for i in mem):
+            return True
+    for i in mem:
+        E.set_pose(i, *home[i])
+    return False
+
+
 PARK = -10 ** 6
 
 
@@ -1186,17 +1251,23 @@ def _crowd(P, E, base, scope, grow):
     return {q for q in E.neighbours(box) if q in set(pool)} | set(base)
 
 
-def repair(P, st, time_s=30.0, log=None, rounds=8, w_rot=4.0, allowed=None):
+def repair(P, st, time_s=30.0, log=None, rounds=8, w_rot=4.0, allowed=None, rigid=(), rigid_mm=0.0):
     """Closed loop on the exact check: findings -> culprits -> moved to exactly clean spots,
     until no finding is left or the time is up. `allowed`: part indices it may move (default
-    every movable part). Returns a report (start/end findings, parts moved, evicted, parts
-    left with their findings)."""
+    every movable part). `rigid` (groups of part indices: the physics macros) with rigid_mm > 0:
+    a culprit in a group first tries to move with its whole group, at most rigid_mm away
+    (move_block); alone only when that fails. Returns a report (start/end findings, parts moved,
+    evicted, blocks moved, parts left with their findings)."""
     deadline = Deadline(time_s, "exact")
     E = ExactModel(P, st)
     scope = None if allowed is None else set(allowed)
     found = E.check(parts=scope, max_items=100000)
     rep = dict(start=len(found), rounds=0, moved=[], evicted=[], stuck=[])
     order0 = OrderGuard(P, st).total()
+    group_of = rigid_groups(P, rigid, scope) if rigid_mm > 0 else {}
+    max_cells = int(round(rigid_mm / P.g)) if group_of else 0
+    if group_of:
+        rep["blocks"] = []
     def local_rounds(found):
         for _ in range(rounds):
             if not found or deadline.passed():
@@ -1207,6 +1278,10 @@ def repair(P, st, time_s=30.0, log=None, rounds=8, w_rot=4.0, allowed=None):
                 if deadline.passed():
                     break
                 if not E.part_findings(i, max_items=1):
+                    continue
+                if i in group_of and move_block(P, st, E, group_of[i], deadline, max_cells):
+                    progress = True
+                    rep["blocks"].append(P.parts[i].ref)
                     continue
                 ok, ev = move_clean(P, st, E, i, deadline, w_rot=w_rot, allowed=scope)
                 if ok:
@@ -1263,7 +1338,8 @@ def repair(P, st, time_s=30.0, log=None, rounds=8, w_rot=4.0, allowed=None):
     rep["seconds"] = round(deadline.elapsed(), 2)
     if log:
         log(f"exact repair: {rep['start']} -> {rep['end']} findings in {rep['rounds']} rounds, "
-            f"moved {len(rep['moved'])}, evicted {len(rep['evicted'])} ({rep['seconds']}s)")
+            f"moved {len(rep['moved'])}, evicted {len(rep['evicted'])}"
+            + (f", blocks {len(rep['blocks'])}" if "blocks" in rep else "") + f" ({rep['seconds']}s)")
     return rep
 
 
@@ -1910,7 +1986,7 @@ def diagnose(P, st, E, i, limit=400, deadline=None):
     return dict(reason="crowded", detail=f"{p.ref}: room exists (e.g. grid {clean}) but its region is full")
 
 
-def close_loop(P, st, time_s, log=None, deadline=None):
+def close_loop(P, st, time_s, log=None, deadline=None, rigid=(), rigid_mm=0.0):
     """The closed legality loop at the end of a placement: exact repair, then for whatever is
     left, why. Returns the repair report with 'diagnosis' {ref: {reason, detail}}. `deadline`
     (haslam.budget.now() seconds; default: `time_s` from the start): no part is diagnosed after it
@@ -1919,7 +1995,7 @@ def close_loop(P, st, time_s, log=None, deadline=None):
     diagnoses run unbounded: 465 s charged after a 42 s repair on the servo bonnet at --time 150."""
     if deadline is None:
         deadline = clock_now("exact") + float(time_s)
-    rep = repair(P, st, time_s=time_s, log=log)
+    rep = repair(P, st, time_s=time_s, log=log, rigid=rigid, rigid_mm=rigid_mm)
     if rep["stuck"]:
         E = ExactModel(P, st)
         rep["diagnosis"] = {}

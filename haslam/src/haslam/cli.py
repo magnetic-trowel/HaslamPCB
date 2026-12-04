@@ -281,7 +281,8 @@ def _kicad_loop(a, res, t0, write, end=None):
             break
         left = limit - clock_now()
         pre_repair = st.poses()
-        rounds[-1]["repair"] = X.repair(P, st, time_s=max(3.0, min(120.0, 0.4 * left)), log=_log)
+        rounds[-1]["repair"] = X.repair(P, st, time_s=max(3.0, min(120.0, 0.4 * left)), log=_log,
+                                        rigid=getattr(res, "rigid", ()), rigid_mm=getattr(res, "rigid_mm", 0.0))
         rounds[-1]["repair"].pop("findings", None)
         rep_r = rounds[-1]["repair"]
         if rep_r.get("start") and st.poses() == pre_repair:

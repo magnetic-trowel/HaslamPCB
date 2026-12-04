@@ -70,6 +70,8 @@ class Result:
     brief: dict | None = None    # the circuit brief placement used (haslam.hazards: net voltages)
     verified: dict | None = None  # place(verify=...): what the caller's check said of the board as written
     relations: object = None     # the compiled relations placement applied (haslam.place.relations.Bundle)
+    rigid: list = field(default_factory=list)    # physics macros the exact repairs move as blocks (place_repair_rigid)
+    rigid_mm: float = 0.0
 
 
 SA_U_SAT = 3.0   # see place(): utilization saturates beyond this in the annealer's terms
@@ -1067,6 +1069,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
     keep = float(setting_env("place_legalize_structures", board_path, opts)) > 0
     rigid = [list(m.members) for m in free_macros] if keep else []
     lphys = _phys_total(terms, P) if keep and terms is not None else None
+    rigid_mm = float(setting_env("place_repair_rigid", board_path, opts))
+    rigid_r = [list(m.members) for m in free_macros] if rigid_mm > 0 else []
     n_items = len(free_macros) + len(P.mov) - sum(len([i for i in m.members if P.parts[i].movable])
                                                    for m in free_macros)
     big = n_items > FLOORPLAN_MAX_ITEMS
@@ -1384,9 +1388,10 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         reserve = min(0.2 * float(time_s), 5.0 + 0.1 * len(P.parts))
         left = max(5.0, t0 + 0.9 * float(time_s) - 15.0 - reserve - t)
         if hard_end is None:
-            rep["closed_loop"] = exactmod.close_loop(P, st, time_s=left, log=log)
+            rep["closed_loop"] = exactmod.close_loop(P, st, time_s=left, log=log, rigid=rigid_r, rigid_mm=rigid_mm)
         else:
-            rep["closed_loop"] = exactmod.close_loop(P, st, time_s=cap(left), log=log, deadline=hard_end)
+            rep["closed_loop"] = exactmod.close_loop(P, st, time_s=cap(left), log=log, deadline=hard_end,
+                                                     rigid=rigid_r, rigid_mm=rigid_mm)
         rep["exact"] = exact_check(P, st)
         stage("closed_loop", t)
         trace("closed_loop", st)
@@ -1453,7 +1458,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         rep["crossings"] = crossing_count(P, st)       # ratsnest crossings of the placement, HPWL's blind spot
     except Exception as e:      # noqa: BLE001 - a report field; never lose the placement
         rep["crossings"] = f"error: {type(e).__name__}: {e}"
-    res = Result(poses={}, report=rep, state=st, problem=P, terms=report_terms, order=order, brief=brief)
+    res = Result(poses={}, report=rep, state=st, problem=P, terms=report_terms, order=order, brief=brief,
+                 rigid=rigid_r, rigid_mm=rigid_mm)
     final_physics(res)
     if report_terms is not None and "physics_error" not in rep:
         try:
