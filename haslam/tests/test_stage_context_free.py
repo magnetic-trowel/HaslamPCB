@@ -205,3 +205,15 @@ def test_stage_alone_drc_reference_wants_the_stage_nets_closed_and_no_error():
     from haslam.stage.legal import compare
     assert compare(dict(unconnected_items=[it("BST")]), ref)["ok"]
     assert compare(dict(unconnected_items=[it("BST"), it("GND")]), ref)["unconnected_nets"] == ["GND"]
+
+
+def test_area_and_displaced_routing_never_share_a_name():
+    """A placer multiplies its exchange rate with haslam.stage.resources' displaced routing (objective_mm2). A stage
+    alone has no board demand: its record leaves objective_mm2 empty and carries plain area under its own name, the
+    study reads whichever the context gives, and the Pareto file names the objective "area", not "resources"."""
+    on_board = dict(resources=dict(objective_mm2=1.5, area_taken_mm2=180.0))
+    alone = dict(resources=dict(objective_mm2=None, area_taken_mm2=180.0))
+    assert S.study_resources(on_board) == 1.5 and S.study_resources(alone) == 180.0
+    assert S.FREE_OBJECTIVE == {"resources": "area"}
+    full = dict(alone, fidelity="full", cost_W=0.01, emission_u=2.0, margin_u=0.4, drc_excess=0, other_excess=0.0)
+    assert S.objective_values(full, list(S.OBJECTIVES))[0] == [0.01, 2.0, 180.0, 0.4]

@@ -62,3 +62,18 @@ def test_reprice_retakes_the_front_under_another_k_dev():
     assert [m["trial"] for m in at25["pareto"]] == [1] and at25["pareto"][0]["watts"] == pytest.approx(0.015)
     assert at25["pareto"][0]["area_mm2"] == {"F.Cu": 10.0} and at25["k_dev"]["typ"] == 2.5
     assert at25["repriced"]["pareto_before"] == [0] and at1["pareto"][0]["knobs"] == {"a": 1}
+
+
+def test_reprice_gives_a_context_free_file_its_own_objective_name():
+    """A context-free Pareto file written when the area sat under objective_mm2 comes out with the area under its own
+    name, objective_mm2 empty, and the objective called "area": no exchange rate in displaced-routing units."""
+    rec = lambda t, loop, area: dict(  # noqa: E731
+        trial=t, fidelity="full", terms={"loss.loop": loop}, constraints=[0.0, 0.0], emission_u=0.0, margin_u=0.5,
+        resources=dict(objective_mm2=area, objective_kind="area taken, all copper layers", taken_mm2={"F.Cu": area}),
+        limit_u={}, knobs={}, board="b")
+    par = dict(context="free", objectives=list(S.OBJECTIVES), pareto=[])
+    out = RJ.reprice(par, [rec(0, 0.010, 100.0), rec(1, 0.020, 50.0)], 2.0)
+    assert out["objectives"] == ["watts", "emission", "area", "margin"] and out["resources_objective"]["name"] == "area"
+    m = {x["trial"]: x for x in out["pareto"]}
+    assert set(m) == {0, 1} and m[0]["objectives"]["area"] == 100.0 and "resources" not in m[0]["objectives"]
+    assert m[0]["resources"]["objective_mm2"] is None and m[0]["resources"]["area_taken_mm2"] == 100.0

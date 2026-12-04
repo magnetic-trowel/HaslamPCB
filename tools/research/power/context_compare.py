@@ -58,6 +58,7 @@ def main(argv=None):
     ap.add_argument("--k-dev", type=float, default=None)
     ap.add_argument("--tol", type=float, default=0.02)
     ap.add_argument("--json", default="")
+    ap.add_argument("--loads", required=True, help="which loads every record was judged at (printed with the table)")
     a = ap.parse_args(argv)
     import rejudge as RJ
     import search as S
@@ -104,7 +105,7 @@ def main(argv=None):
                 row["free_on_board"] = dict(
                     trial=(t.get("picked") or {}).get("trial"), W=w, split=_split(r.get("split_W"), r.get("terms"), k),
                     limit_u=r.get("limit_u"), area=(r.get("resources") or {}).get("taken_mm2"),
-                    displaced=(r.get("resources") or {}).get("displaced_routing_mm2"),
+                    displaced=(r.get("resources") or {}).get("objective_mm2"),
                     shift_mm=max((r.get("legalize_shift_mm") or {"": 0.0}).values()),
                     feasible_vs_human=S._limits_ok(r.get("limit_u") or {}, ref_u, S.OTHER, a.tol) <= 0,
                     feasible_at_1=S._limits_ok(r.get("limit_u") or {}, {}, S.OTHER, a.tol) <= 0,
@@ -137,6 +138,7 @@ def main(argv=None):
     f = lambda x, n=3: "—" if x is None else f"{x:.{n}g}"                                      # noqa: E731
     fu = lambda u: "—" if not u else " ".join(f"{k_[:2]}{v:.2g}" for k_, v in sorted(u.items()))   # noqa: E731
     ar = lambda x: "—" if not x else "/".join(f"{v:.0f}" for v in x.values())                  # noqa: E731
+    print(f"Loads: {a.loads}\n")
     print(f"K_DEV {k:g}. W in mW; u: ov overshoot, pi pickup, te temp.junction, su supply, ca cable_cm; area mm2 per "
           f"copper layer (top/.../bottom).\n")
     print("| cell | yardstick W (stage/own/rest) | human-context W (stage/own/rest) | free on board W (stage/own/rest) | "

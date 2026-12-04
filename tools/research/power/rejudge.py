@@ -410,6 +410,17 @@ def reprice(par, rows, k_dev):
     feas = [r for r in full if all(c <= 0 for c in r.get("constraints") or [1])]
     vals = [dict(watts=r["_w"], emission=r.get("emission_u", 0.0), margin=r.get("margin_u", S.UNKNOWN),
                  resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"])) for r in feas]
+    free = par.get("context") == "free"
+    for r, v in zip(feas, vals):                     # the study's value, under the name the context gives it
+        v["resources"] = S.study_resources(r) if S.study_resources(r) is not None else S.FAILED["resources"]
+        if free:
+            res = r.get("resources") or {}
+            if res.get("area_taken_mm2") is None and res.get("objective_kind", "").startswith("area"):
+                # a file written before the two quantities had two names: its objective_mm2 holds the area
+                res["area_taken_mm2"], res["objective_mm2"], res["routing_mm2"] = res.get("objective_mm2"), None, None
+                v["resources"] = res["area_taken_mm2"]
+            v["area"] = v["resources"]
+    objectives = [S.FREE_OBJECTIVE.get(o, o) if free else o for o in objectives]
     keep = S.nondominated([tuple(v[o] for o in objectives) for v in vals])
     members = []
     for i in keep:
@@ -421,6 +432,11 @@ def reprice(par, rows, k_dev):
         m.setdefault("knobs", r.get("knobs"))
         m.pop("split_W", None)
         members.append(m)
+    if free:
+        par = dict(par, objectives=objectives, resources_objective=dict(
+            name="area", unit="mm^2 of copper area the stage takes, summed over the copper layers (per layer in each "
+                              "member's area_mm2). NOT haslam.stage.resources' displaced routing: objective_mm2 is "
+                              "null and no exchange rate in that unit follows from this file"))
     out = dict(par, pareto=members, k_dev=dict(typ=k_dev, range=list(T.K_DEV_RANGE)),
                repriced=dict(from_k_dev=(par.get("k_dev") or {}).get("typ", 1.0), to_k_dev=k_dev,
                              pareto_before=sorted(old), pareto_after=sorted(m["trial"] for m in members)))

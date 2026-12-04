@@ -16,6 +16,12 @@ Per arm against the control:
     total      cost_W: that plus the rest of the board's copper loss (ground, every other net).
   --gate names the metric the pre-registered gate is stated on (PLAN.md; default total, as registered 2026-12-03);
   the other two are reported beside it, never substituted. A row scored before the split existed has only total;
+- held and not held, never averaged together: with --stage-report NAME=PATTERN (the run's report of each arm,
+  {board} and {attempt} in the pattern; its stage.summary = {cells, held, not_held: {cell: {why, variants_tried}}}) an
+  arm's cells are reported in two rows: the cells whose stage the run held, and the cells it dropped (on those the
+  arm is the default flow), each with its own count; a run with no stage report counts its cells as "unknown";
+- --loads says which loads the scores were judged at (stated-load facts, or the evaluator's class priors, which are
+  one to two orders of magnitude lower on converter boards): printed above the table, required;
 - cells open in the arm but closed in the control (and the reverse) counted apart; limit u worse than the control's
   (any limit, beyond 0) counted;
 - routing: cp1 (clean share, seed 0), cpk (any seed clean), unconnected and DRC errors summed, errors by type,
@@ -58,9 +64,36 @@ def metric_W(cell, metric):
     return None if sp.get("feed_W") is None else sp["stage_W"] + sp["feed_W"]
 
 
+def held_cells(pattern, keys):
+    """{(board, attempt): the cell ids the run did not hold} from each run's stage report (stage.summary.not_held;
+    every other cell of that run was held). A run whose report is missing or has no stage summary is left out (its
+    cells are 'unknown')."""
+    import os
+    out = {}
+    for board, at in keys:
+        p = pattern.format(board=board, attempt=at)
+        if not os.path.exists(p):
+            continue
+        sm = ((json.load(open(p)).get("stage") or {}).get("summary")) or None
+        if sm is not None:
+            out[(board, at)] = set(sm.get("not_held") or {})
+    return out
+
+
+def subset(cells_by_run, not_held, want):
+    """The cells of each run that were held (want True), not held (False), or whose run has no stage report (None)."""
+    out = {}
+    for key, cc in cells_by_run.items():
+        nh = not_held.get(key)
+        keep = {cid: v for cid, v in cc.items() if (None if nh is None else cid not in nh) is want}
+        if keep:
+            out[key] = keep
+    return out
+
+
 def watts_ratios(ctl_c, arm_c):
     """{metric: dict(geo, lo, hi, n)} of arm / control over cells closed in both, plus open and worse counts.
-    ctl_c, arm_c: {(board, attempt): {cell id: scoreboard cell}}."""
+    ctl_c, arm_c: {(board, attempt): {cell id: scoreboard cell}}; only the arm's cells are compared."""
     out, open_a, open_c, worse = {}, 0, 0, 0
     for metric in METRICS:
         lr, n = defaultdict(list), 0
@@ -69,7 +102,9 @@ def watts_ratios(ctl_c, arm_c):
             if ca is None:
                 continue
             for cid, v in cc.items():
-                w = ca.get(cid) or {}
+                if cid not in ca:
+                    continue
+                w = ca[cid]
                 wc, wa = metric_W(v, metric), metric_W(w, metric)
                 if metric == "total":
                     if wc is None and wa is not None:
@@ -105,6 +140,9 @@ def main(argv=None):
     ap.add_argument("--results", required=True)
     ap.add_argument("--control", required=True, help="method id prefix of the control")
     ap.add_argument("--arm", action="append", required=True, help="NAME=METHOD_PREFIX")
+    ap.add_argument("--stage-report", action="append", default=[], metavar="NAME=PATTERN",
+                    help="an arm's run reports, {board} and {attempt} in the path: held and dropped cells apart")
+    ap.add_argument("--loads", required=True, help="the loads the scores were judged at (printed with the table)")
     ap.add_argument("--gate", default="total", choices=METRICS,
                     help="the watts metric the pre-registered gate is stated on (PLAN.md); marked in the table")
     a = ap.parse_args(argv)
@@ -118,7 +156,9 @@ def main(argv=None):
         return {(b, at): c for (b, arm, at), c in sc.items() if arm.split(":")[0].startswith(prefix)}
 
     ctl_r, ctl_c = runs(a.control), cells(a.control)
+    print(f"Loads: {a.loads}\n")
     print(f"Watts ratios arm / control, geometric mean [95 % CI] (cells). The gate is stated on: {a.gate}.\n")
+    reports = dict(x.split("=", 1) for x in a.stage_report)
     print("| arm | " + " | ".join(f"{m}{' (GATE)' if m == a.gate else ''}" for m in METRICS) +
           " | open: arm only / control only | limits worse | "
           "cp1 | cpk | unconnected | DRC errors | d unconnected / run (CI) | d errors / run (CI) | CPU-h |")
@@ -126,7 +166,23 @@ def main(argv=None):
     for spec in [("control", a.control)] + [tuple(x.split("=", 1)) for x in a.arm]:
         name, pre = spec
         ar, ac = runs(pre), cells(pre)
-        wr = watts_ratios(ctl_c, ac)
+        groups = [("", ac)]
+        if name in reports:               # held cells and dropped cells are two populations: one row each
+            held = held_cells(reports[name], list(ac))
+            groups = [(f" held ({sum(len(v) for v in g.values())} cells)", g) for g in [subset(ac, held, True)]] + \
+                     [(f" not held = default flow ({sum(len(v) for v in g.values())} cells)", g)
+                      for g in [subset(ac, held, False)]] + \
+                     [(f" held unknown ({sum(len(v) for v in g.values())} cells)", g)
+                      for g in [subset(ac, held, None)] if g]
+        for label, g in groups[:-1]:
+            wr = watts_ratios(ctl_c, g)
+            geo = " | ".join("—" if r["geo"] is None else f"{r['geo']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}] ({r['n']})"
+                             for r in (wr["metrics"][m] for m in METRICS))
+            print(f"| {name}{label} | {geo} | {wr['open_arm']} / {wr['open_control']} | {wr['limits_worse']} "
+                  f"| | | | | | | |")
+        label, g = groups[-1]
+        name_ = name + label
+        wr = watts_ratios(ctl_c, g)
         geo = " | ".join("—" if r["geo"] is None else f"{r['geo']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}] ({r['n']})"
                          for r in (wr["metrics"][m] for m in METRICS))
         open_a, open_c, worse = wr["open_arm"], wr["open_control"], wr["limits_worse"]
@@ -143,7 +199,7 @@ def main(argv=None):
         for (b, at), r in ar.items():
             anyc[b] |= r["clean"] == "True"
         fmt = lambda t: f"{t[0]:+.2f} [{t[1]:+.2f}, {t[2]:+.2f}]" if t[0] is not None else "—"
-        print(f"| {name} | {geo} | {open_a} / {open_c} | {worse} | "
+        print(f"| {name_} | {geo} | {open_a} / {open_c} | {worse} | "
               f"{sum(clean0) / max(1, len(clean0)):.3f} | {sum(anyc.values()) / max(1, len(anyc)):.3f} | "
               f"{sum(float(r['unconnected'] or 0) for r in ar.values()):.0f} | "
               f"{sum(float(r['errors'] or 0) for r in ar.values()):.0f} | {fmt(fu)} | {fmt(fe)} | "

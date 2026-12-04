@@ -95,7 +95,7 @@ def margin_u(u, ref, keys=OTHER):
 def objective_values(rec, objectives, fit=None):
     """(values, constraints, fidelity) of a trial record for the study: full evaluation, quote only (watts from the
     space-mapping fit, resources exact, emission and margin unknown) or failed."""
-    res = (rec.get("resources") or {}).get("objective_mm2")
+    res = study_resources(rec)
     if rec.get("fidelity") == "full" and rec.get("cost_W") is not None:
         got = dict(watts=rec["cost_W"], emission=rec["emission_u"], margin=rec.get("margin_u", UNKNOWN),
                    resources=FAILED["resources"] if res is None else res)
@@ -107,6 +107,16 @@ def objective_values(rec, objectives, fit=None):
         got = dict(watts=est, emission=UNKNOWN, margin=UNKNOWN, resources=FAILED["resources"] if res is None else res)
         return [got[o] for o in objectives], [0.0, 0.0], "quote"
     return [FAILED[o] for o in objectives], [float(rec.get("drc_excess", 1.0) or 1.0), 1.0], "none"
+
+
+FREE_OBJECTIVE = {"resources": "area"}     # the Pareto file's name for the resources objective of a context-free search
+
+
+def study_resources(rec):
+    """The study's `resources` value of a trial: displaced routing (objective_mm2) where the board gives a demand, else
+    (a stage alone) the area taken on all copper layers (area_taken_mm2). Never stored back under the other's name."""
+    r = rec.get("resources") or {}
+    return r.get("objective_mm2") if r.get("objective_mm2") is not None else r.get("area_taken_mm2")
 
 
 def nondominated(points):
@@ -237,12 +247,12 @@ def trial_stage(args):
             try:                                 # geometry only: exact at every fidelity
                 rec["resources"], acc = stage_resources(dst, src, cell, fills=fills)
                 rec["resources"]["layers"] = acc["layers"]
-                rec["resources"]["area_mm2"] = round(sum(rec["resources"]["taken_mm2"].values()), 3)
-                rec["resources"]["displaced_routing_mm2"] = None if free else rec["resources"]["objective_mm2"]
-                if free:      # no board demand to weigh the area by: the objective is the area itself
-                    rec["resources"]["objective_mm2"] = rec["resources"]["area_mm2"]
-                rec["resources"]["objective_kind"] = "area taken, all copper layers" if free else \
-                    "routing displaced (area x the board's demand)"
+                # two different quantities, never under one name: objective_mm2 is haslam.stage.resources' unit (mm^2 of
+                # other nets' routing displaced, by the board's RUDY demand; what a placer multiplies its exchange rate
+                # with); area_taken_mm2 is plain copper area. A stage alone has no board demand: objective_mm2 is None
+                rec["resources"]["area_taken_mm2"] = round(sum(rec["resources"]["taken_mm2"].values()), 3)
+                if free:
+                    rec["resources"]["objective_mm2"] = rec["resources"]["routing_mm2"] = None
             except Exception as e:  # noqa: BLE001
                 rec["resources_error"] = f"{type(e).__name__}: {e}"[:300]
             rows = quote_cells(str(dst), intent=facts, drc=rec["drc_path"], log=lambda *a: None, only=[cell["id"]])
@@ -910,7 +920,8 @@ def main(argv=None):
             r = json.loads(line)
             if isinstance(r.get("trial"), int):
                 by_trial[r["trial"]] = r
-        pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(objectives, t.values)), knobs=t.params,
+        names = [FREE_OBJECTIVE.get(o, o) for o in objectives] if free else list(objectives)
+        pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(names, t.values)), knobs=t.params,
                        resources=(by_trial.get(t.number) or {}).get("resources"),
                        watts=(by_trial.get(t.number) or {}).get("cost_W"),
                        watts_range=(by_trial.get(t.number) or {}).get("cost_W_range"),
@@ -940,7 +951,7 @@ def main(argv=None):
             print(f"{tag}: no trial meets every limit; best margin: trial {fallback['trial']}, exceeded "
                   f"{fallback['exceeded']}", file=sys.stderr)
         from haslam.stage.library import context as _ctx
-        json.dump(dict(board=a.board, cell=cell["id"], objectives=objectives, context=a.context,
+        json.dump(dict(board=a.board, cell=cell["id"], objectives=names, context=a.context,
                        k_dev=dict(typ=__import__("haslam.stage.terms", fromlist=["x"]).K_DEV,
                                   range=list(__import__("haslam.stage.terms", fromlist=["x"]).K_DEV_RANGE)),
                        limits=dict(cap="1" if free else "max(1, yardstick u)", constrained=list(OTHER),
@@ -951,10 +962,15 @@ def main(argv=None):
                                                             "no output port: the facts state no output current for "
                                                             "the cell, or it has no output capacitor"}))
                                    if free else {}),
-                       resources_objective="area the stage takes, summed over copper layers (mm^2; per layer in each "
-                                           "member's area_mm2); the demand-weighted price is applied by the placer on "
-                                           "the real board" if free else
-                                           "routing displaced: area x the board's own routing demand (mm^2)",
+                       resources_objective=dict(
+                           name="area" if free else "resources",
+                           unit="mm^2 of copper area the stage takes, summed over the copper layers (per layer in each "
+                                "member's area_mm2). NOT haslam.stage.resources' displaced routing: a stage alone has no "
+                                "board demand, so objective_mm2 is null and no exchange rate in that unit follows from "
+                                "this file; the placer prices each member's per-layer area with the real board's demand"
+                           if free else
+                           "mm^2 of other nets' routing displaced (haslam.stage.resources objective_mm2: area x the "
+                           "board's RUDY demand); area_mm2 per layer beside it"),
                        alone=alone_rec, ports=ports,
                        feasible=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"
                                     and all(c <= 0 for c in r.get("constraints") or [1])),
