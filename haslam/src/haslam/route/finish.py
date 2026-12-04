@@ -30,7 +30,8 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
 
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
-after `power`.
+after `power`. `return_vias` (haslam.route.return_vias: a reference-net via next to each signal layer change that
+haslam.physics.return_path finds without one) is off by default until a sprint A/B; name it last.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
 (`safety_margin`: 15 s + 5 %, at most a quarter) for a gate DRC started late and the exit. Each part
@@ -54,6 +55,7 @@ from pathlib import Path
 from . import journal as J
 
 PARTS = ("tails", "taut", "power")
+OPTIONAL = ("trim", "balance", "return_vias")     # parts a caller names in `parts`; off by default
 DEFAULTS = dict(
     parts=PARTS,
     zone_above_a=5.0,       # A: power copper pours rails above this instead of widening their tracks
@@ -67,13 +69,15 @@ DEFAULTS = dict(
     taut_opts=None,         # taut.DEFAULTS overrides
     power_opts=None,        # power_copper.DEFAULTS overrides
     balance_opts=None,      # pad_balance.DEFAULTS overrides (the `balance` part)
+    return_vias_opts=None,  # return_vias.DEFAULTS overrides (the `return_vias` part)
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
 # Seconds per part from the board's size, fitted on the 12 boards of the taut and power-copper
 # smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
 # power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
-COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005))
+COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
+            return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 
 
@@ -129,7 +133,11 @@ def _pass(part, src, dst, o, wd, timeout, log):
     if part == "balance":
         from . import pad_balance
         return pad_balance.run(src, dst, opts=o.get("balance_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
-    raise ValueError(f"unknown finish part {part!r} (known: {', '.join(PARTS + ('trim', 'balance'))})")
+    if part == "return_vias":
+        from . import return_vias
+        return return_vias.run(src, dst, opts=o.get("return_vias_opts"), workdir=wd, timeout=timeout, log=log,
+                               gate=False)
+    raise ValueError(f"unknown finish part {part!r} (known: {', '.join(PARTS + OPTIONAL)})")
 
 
 def _summary(part, rep):
@@ -160,6 +168,9 @@ def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=N
     o["parts"] = tuple(o["parts"])
     inp = Path(input_path).resolve()
     project = Path(project).resolve() if project else inp
+    from .constraints import setting_env
+    if "return_vias" not in o["parts"] and setting_env("finish_return_vias", project, o):
+        o["parts"] += ("return_vias",)    # HASLAM_FINISH_RETURN_VIAS=1 (project text variable or env): a sprint arm
     out = Path(output_path).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     key_opts = {k: v for k, v in o.items()}
