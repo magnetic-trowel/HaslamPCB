@@ -153,6 +153,13 @@ def main(argv=None):
                 d.mkdir(parents=True, exist_ok=True)
                 p = d / "board.kicad_pcb"
                 _unzip(src, p)
+                # the board's own project rules (.kicad_pro/.kicad_dru) beside the scored copy, as search.py does for
+                # its trials: KiCad's refill (zone fills the evaluator reads) and the DRC then use the board's rules,
+                # not KiCad's defaults, so a yardstick and a search trial are judged on the same rules
+                sys.path.insert(0, str(Path(__file__).resolve().parent))
+                from p2_stage import set_project, with_project
+                set_project(a.board)
+                with_project(p)
                 drc_p = None
                 if drc:
                     drc_p = d / "drc.json"
