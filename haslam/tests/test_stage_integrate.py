@@ -249,3 +249,49 @@ def test_a_crowded_placement_picks_the_leaner_variant_an_empty_one_the_lowest_wa
         m["exchange"] = dict(lambda_W_per_mm2=None)
     assert SI.choose(_variant_board(True), menu, log=say)[0][0][0] == "a.module.json"
     assert list(SI.menus([(f, m) for f, m in reversed(menu["cell:buck:U1"])])["cell:buck:U1"][0][:1]) == ["a.module.json"]
+
+
+def _pinned_board():
+    """_variant_board with a connector J1 (the VIN source, not locked: the placer pins it to the edge) under the
+    stage's copper, and the load side free."""
+    from shapely.geometry import box as bx
+    from place_terms_fixtures import board, cap0402, fp
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 0.0, 0.0, 0.5, 0.5), ("3", "SW", 1.0, 0.0, 0.5, 0.5)],
+            30.0, 20.0)
+    j1 = fp("J1", "Conn", [("1", "VIN", 0.0, -1.0, 1.5, 1.5), ("2", "GND", 0.0, 1.0, 1.5, 1.5)], 33.0, 22.0,
+            court=bx(-2.0, -3.0, 2.0, 3.0))
+    b = board([u1, cap0402("C1", "VIN", "GND", 27.0, 20.0), j1], layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    return b
+
+
+def test_fit_pose_clears_parts_placement_will_not_move_and_takes_the_cheapest_feed():
+    """A connector the placer pins is not locked on the board: fit_pose looked only at locked parts, the stage stayed
+    on the connector, and after the second placement the cell was dropped. Given the placer's immovable parts the
+    stage moves off it; among the poses that fit it takes the one with the least feed loss to its source."""
+    from shapely.geometry import Polygon
+    from haslam.board import transform as T
+    from haslam.module import plan
+    b = _pinned_board()
+    mod = _variant("watts", 0.020, 5.0, 2.0)
+    j1 = next(f for f in b.footprints if f.ref == "J1")
+    cy = T.courtyard(j1, which="extent")[0]
+    imm = {"uuid-J1"}
+    assert SI._locked_conflict(b, plan(b, mod, "U1"), imm) == ["J1"] and not SI._locked_conflict(b, plan(b, mod, "U1"))
+    assert SI.fit_pose(b, mod, "U1") == (30.0, 20.0, 0.0)                   # nothing locked: stays, on the connector
+    near = SI.fit_pose(b, mod, "U1", immovable=imm)
+    feeds = {"J1.1": 1.0, "U1.1": -1.0}
+    best = SI.fit_pose(b, mod, "U1", immovable=imm, feeds=feeds)
+
+    def vin_pad(at):
+        p = plan(b, mod, "U1", at=at)
+        assert not any(Polygon(z["outline"]).intersects(cy) for z in p["zones"])
+        assert not SI._locked_conflict(b, p, imm)
+        x, y, r, s = p["moves"]["uuid-U1"]
+        return T.to_board(-1.0, 0.0, x, y, r, s)
+    import math
+    src = (33.0, 21.0) if abs(j1.pads[0].y - 21.0) < 1e-6 else (j1.pads[0].x, j1.pads[0].y)
+    assert math.dist(vin_pad(best), src) <= math.dist(vin_pad(near), src)
+    assert math.dist(vin_pad(best), src) < 8.5        # the VIN pin faces the connector: closer than the copper's half width + the courtyard

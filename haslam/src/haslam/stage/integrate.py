@@ -125,7 +125,7 @@ def menu_members(pareto, objectives):
     return out
 
 
-def placement_resources(board, module):
+def placement_resources(board, module, immovable=(), feeds=None):
     """What a variant held at its anchor's placed pose takes from this placement: dict(fits, why, mm2).
 
     mm2: the routing of the board's other nets it displaces, haslam.stage.resources' measure (the search's
@@ -148,10 +148,11 @@ def placement_resources(board, module):
         return dict(fits=False, why=[f"{len(p['unmatched'])} slot(s) unmatched"], mm2=None)
     def hard(p_):
         w = [x for x in conflicts(board, p_) if x == "a held part off the board" or x.startswith("fixed copper")]
-        return w + (["a locked part on the stage"] if _locked_conflict(board, p_) else [])
+        stuck = _locked_conflict(board, p_, immovable)
+        return w + ([f"on a part placement will not move ({', '.join(stuck)})"] if stuck else [])
     why, at = hard(p), None
-    if why:                                 # as the hold does: the nearest pose that fits, and the account there
-        at = fit_pose(board, module, anchor)
+    if why:                                 # as the hold does: the pose fit_pose gives, and the account there
+        at = fit_pose(board, module, anchor, immovable=immovable, feeds=feeds)
         if at is None:
             return dict(fits=False, why=why[:4], mm2=None)
         p = plan(board, module, anchor, at=at, inside=board_inside(board))
@@ -193,7 +194,7 @@ def placement_resources(board, module):
     return dict(fits=not why, why=why[:4], mm2=round(mm2, 4), moved_to=at)
 
 
-def choose(board, menu, log=print):
+def choose(board, menu, log=print, immovable=(), feeds=None):
     """The variant of each cell for this placement: ([(path, module)] one per cell, report).
 
     Per variant v: cost_v = W_v + lambda x R_v, W_v its judged stage cost (W), R_v what it displaces of this
@@ -210,7 +211,7 @@ def choose(board, menu, log=print):
         lam = next((x for x in ((m.get("exchange") or {}).get("lambda_W_per_mm2") for _f, m in vs) if x), None)
         rows = []
         for f, m in vs:
-            r = placement_resources(board, m) if len(vs) > 1 else dict(fits=True, why=[], mm2=None)
+            r = (placement_resources(board, m, immovable, feeds) if len(vs) > 1 else dict(fits=True, why=[], mm2=None))
             w = watts_of(m)
             cost = None if w is None or lam is None or r["mm2"] is None else w + lam * r["mm2"]
             rows.append(dict(module=Path(f).name, role=(m.get("menu") or {}).get("role"), watts=w,
@@ -229,8 +230,11 @@ def choose(board, menu, log=print):
                    + ("" if k else " (the lowest-watts variant: the room a leaner one frees is worth less than its "
                                    "extra watts here)"))
         chosen.append(vs[k])
+        # the order the hold tries them in: the choice, then the others that fit (by cost, else by watts), then the rest
+        rest = sorted((q for q in range(len(vs)) if q != k),
+                      key=lambda q: (not rows[q]["fits"], rows[q]["cost_W"] is None, rows[q]["cost_W"] or 0.0, q))
         rep.append(dict(cell=cell, chosen=rows[k]["module"], role=rows[k]["role"], why=why,
-                        lambda_W_per_mm2=lam, variants=rows))
+                        lambda_W_per_mm2=lam, variants=rows, order=[rows[q]["module"] for q in [k] + rest]))
         log(f"stage {cell}: variant {rows[k]['module']} ({why})")
     return chosen, rep
 
@@ -363,17 +367,56 @@ def _held_geometry(board, plan_, parts_only=False):
     return cy if parts_only else unary_union([cy] + [g for g in zones if not g.is_empty])
 
 
-def fit_pose(board, module, anchor):
-    """(x, y, rot) of the anchor nearest its placed pose (translation first, then the other three quarter turns) at
-    which the held stage's parts (courtyards at the module poses) lie inside the board less its edge clearance and the
-    stage (parts and copper; its copper is clipped to the board) is off every locked part's courtyard. The other parts are placed again around it afterwards
-    (haslam.joint.stages), so only the outline and locked parts constrain it. Grid FIT_STEP_MM (a compute bound);
-    None when no pose fits."""
+def _feed_cost(board, plan_, held, feeds):
+    """(terminals, outside) for the feed cost of a held stage as a function of its pose: terminals {net: [(x, y, A)]}
+    of the held parts at the plan's poses, outside {net: ([(x, y)], [A], class width)} of every other
+    current-carrying part where it stands; power nets with current on both sides, ground left out (in a pour the
+    loss hardly depends on the distance: haslam.physics.feeds.sheet_loss). None without currents."""
+    from haslam.board import transform as T
+    from haslam.circuit.names import GND_RE
+    from haslam.physics import feeds as FE
+    from haslam.stage.copper import _track_spec
+    if not feeds:
+        return None
+    out_ = FE.by_net(board, feeds, skip=held)
+    term = {}
+    for f in board.footprints:
+        if f.uuid not in held:
+            continue
+        x0, y0, r0, s0 = plan_["moves"][f.uuid]
+        per = {}
+        for q in f.pads:
+            a = feeds.get(f"{f.ref}.{q.number}")
+            if a and q.net:
+                per.setdefault(q.net, []).append((T.to_board(q.lx, q.ly, x0, y0, r0, s0), a))
+        for net, ps in per.items():
+            a = sum(x for _p, x in ps)
+            if a:
+                term.setdefault(net, []).append((sum(p[0] for p, _a in ps) / len(ps), sum(p[1] for p, _a in ps) / len(ps), a))
+    nets = [n for n in term if n in out_ and not GND_RE.search(n.split("/")[-1] or n)]
+    if not nets:
+        return None
+    return ({n: term[n] for n in nets},
+            {n: ([(d[2], d[3]) for d in out_[n]], [d[4] for d in out_[n]], _track_spec(board, n)[0]) for n in nets})
+
+
+def fit_pose(board, module, anchor, immovable=(), feeds=None):
+    """(x, y, rot) of the anchor at which the held stage's parts (courtyards at the module poses) lie inside the board
+    less its edge clearance and the stage (parts and copper; its copper is clipped to the board) is off every part
+    the placement around it will not move (locked, or in `immovable`: uuids the placer pinned or anchored) and off
+    the input's fixed copper. The other parts are placed again around it afterwards (haslam.joint.stages).
+
+    Among the poses that fit (grid FIT_STEP_MM, four quarter turns: a compute bound): with `feeds` ({"REF.NUM": A},
+    feed_currents) the one whose power nets dissipate least between the stage's terminals and the source and loads
+    where they stand (haslam.physics.feeds.tree_loss, every part at its own current), the nearest of equals;
+    without currents the nearest to the placed pose (translation first, then the other quarter turns). None when
+    no pose fits."""
     from shapely import affinity
     from shapely.ops import unary_union
     from shapely.prepared import prep
     from haslam.board import transform as T
     from haslam.module import plan
+    from haslam.physics import feeds as FE
     fps = {f.ref: f for f in board.footprints}
     a = fps[anchor]
     p0 = plan(board, module, anchor)
@@ -394,15 +437,29 @@ def fit_pose(board, module, anchor):
     inside = board_inside(board)
     ins = prep(inside) if inside is not None else None
     from haslam.stage.resources import clearance
-    locked = [c for f in board.footprints if f.locked and f.uuid not in held for c in (T.courtyard(f, which="extent") or [])]
+    fixed = [c for f in board.footprints if (f.locked or f.uuid in immovable) and f.uuid not in held
+             for c in (T.courtyard(f, which="extent") or [])]
     # fixed copper of any net and layer, grown by its net's clearance: conservative (the stage's own nets and the
     # other layer are not told apart here; conflicts() is exact per layer and net)
-    locked += [g.buffer(clearance(board, n)) for n, _l, g in fixed_copper(board)]
-    obs = prep(unary_union(locked)) if locked else None
+    fixed += [g.buffer(clearance(board, n)) for n, _l, g in fixed_copper(board)]
+    obs = prep(unary_union(fixed)) if fixed else None
     x0, y0, x1, y1 = (inside or G).bounds
     n = int(max(x1 - x0, y1 - y0) / FIT_STEP_MM) + 1
     offs = sorted(((i * FIT_STEP_MM, j * FIT_STEP_MM) for i in range(-n, n + 1) for j in range(-n, n + 1)),
                   key=lambda d: d[0] ** 2 + d[1] ** 2)
+    fc = _feed_cost(board, p0, held, feeds)
+    if fc is not None:                      # the stage's terminals in the anchor's frame
+        term = {net: [(Ai[0, 0] * x + Ai[0, 1] * y + Ai[0, 2], Ai[1, 0] * x + Ai[1, 1] * y + Ai[1, 2], amp)
+                      for x, y, amp in ts] for net, ts in fc[0].items()}
+
+    def cost(M):
+        w = 0.0
+        for net, ts in term.items():
+            pts, amps, wc = fc[1][net]
+            w += FE.tree_loss([(M[0] * x + M[1] * y + M[4], M[2] * x + M[3] * y + M[5]) for x, y, _a in ts] + pts,
+                              [t[2] for t in ts] + amps, wc)
+        return w
+    best = None
     for dr in (0.0, 90.0, 180.0, 270.0):
         r = (a.rot + dr) % 360.0
         for dx, dy in offs:
@@ -413,15 +470,22 @@ def fit_pose(board, module, anchor):
             if ins is not None and not ins.contains(affinity.affine_transform(LC, M)):
                 continue
             if obs is None or not obs.intersects(affinity.affine_transform(L, M)):
-                return (x, y, r)
-    return None
+                if fc is None:
+                    return (x, y, r)
+                key = (round(cost(M), 9), dr != 0.0, dx * dx + dy * dy)
+                if best is None or key < best[0]:
+                    best = (key, (x, y, r))
+    return best[1] if best else None
 
 
-def hold(src, dst, modules, log=print, overlap_ok=False):
+def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), feeds=None):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
     around it (haslam.joint.stages: the held parts are locked and the module's keep-outs keep footprints off its
-    copper). Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped: [{cell, why}]}."""
+    copper). immovable: uuids of the parts that placement will not move (the placer's pinned and anchored parts,
+    beside the locked ones): a stage on one of them is moved first (fit_pose, by `feeds` when given), and not held
+    when no pose is clear of them. Returns {held: [{cell, anchor, zones, vias, locked, conflicts}], skipped:
+    [{cell, why}]}."""
     from haslam.board.kicad_file import load
     from haslam.module import apply, plan
     cur = Path(dst).with_suffix(".hold0.kicad_pcb")
@@ -437,9 +501,10 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             p = plan(b, m, anchor, inside=inside)
             why = conflicts(b, p)
             if overlap_ok and not p["unmatched"] and (
-                    "a held part off the board" in why or _locked_conflict(b, p)
+                    "a held part off the board" in why or _locked_conflict(b, p, immovable)
                     or any(w.startswith("fixed copper") for w in why)):
-                at = fit_pose(b, m, anchor)            # parts around it are placed again: only outline and locked parts
+                # parts around it are placed again: only the outline, fixed copper and immovable parts bind
+                at = fit_pose(b, m, anchor, immovable=immovable, feeds=feeds)
                 if at is not None:
                     p = plan(b, m, anchor, at=at, inside=inside)
                     why = conflicts(b, p)
@@ -456,9 +521,11 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
             continue
         fp_at = {f.uuid: (f.x, f.y) for f in b.footprints}
         snap = max((math.dist(fp_at[u], mv[:2]) for u, mv in p["moves"].items() if u in fp_at), default=0.0)
-        if any(w == "a held part off the board" or w.startswith("fixed copper") for w in why):
+        stuck = _locked_conflict(b, p, immovable)
+        if stuck or any(w == "a held part off the board" or w.startswith("fixed copper") for w in why):
+            why = ([f"no pose clear of the parts placement will not move ({', '.join(stuck)})"] if stuck else []) + why
             rep["skipped"].append(dict(cell=cell, why=why[:8], snap_mm=round(snap, 2)))
-            log(f"stage {cell}: not held ({'; '.join(w for w in why if w.startswith(('a held', 'fixed')))[:200]}; snap {snap:.1f} mm)")
+            log(f"stage {cell}: not held ({'; '.join(w for w in why if w.startswith(('a held', 'fixed', 'no pose')))[:200]}; snap {snap:.1f} mm)")
             continue
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         from haslam.route.critical_write import routing
@@ -473,13 +540,13 @@ def hold(src, dst, modules, log=print, overlap_ok=False):
     return rep
 
 
-def _locked_conflict(board, plan_):
-    """Whether a locked part (not held) overlaps the held stage: such a part is not placed again."""
+def _locked_conflict(board, plan_, immovable=()):
+    """The parts placement will not move (locked, or in `immovable`) that overlap the held stage: [ref]."""
     from haslam.board import transform as T
     held = set(plan_["moves"])
     G = _held_geometry(board, plan_)
-    return any(c.intersection(G).area > 1e-3 for f in board.footprints if f.locked and f.uuid not in held
-               for c in (T.courtyard(f, which="extent") or []))
+    return [f.ref for f in board.footprints if (f.locked or f.uuid in immovable) and f.uuid not in held
+            and any(c.intersection(G).area > 1e-3 for c in (T.courtyard(f, which="extent") or []))]
 
 
 def board_conflicts(board_path, modules, cells, held_vias=()):

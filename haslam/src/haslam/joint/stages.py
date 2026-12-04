@@ -217,12 +217,18 @@ class HaslamStages:
         rep = res.report
         if smods:
             try:                                # the variant of each cell for this placement
-                smods, self.stage_report["variants"] = SI.choose(self._load(out), menu,
-                                                                 log=lambda m: self.log(f"stage: {m}"))
+                imm = {f.uuid for f in board.footprints if f.locked}
+                imm |= {p.uuid for p in getattr(res.problem, "parts", None) or [] if not p.movable}
+                for k in ("edge_pinned", "anchored", "near_pinned"):
+                    imm |= set(((res.report or {}).get(k) or {}).get("uuids") or ())
+                b_placed = self._load(out)
+                smods, self.stage_report["variants"] = SI.choose(
+                    b_placed, menu, log=lambda m: self.log(f"stage: {m}"), immovable=imm,
+                    feeds=SI.feed_currents(b_placed, out, smods))
             except Exception as e:  # noqa: BLE001 - opt-in: reported; the lowest-watts variants are held
                 self.stage_report["variants_error"] = f"{type(e).__name__}: {e}"
                 smods = [vs[0] for vs in menu.values()]
-            res = self._hold(out, smods, res, seed, time_s, opts, board)
+            res = self._hold(out, smods, res, seed, time_s, opts, board, menu=menu)
             rep = res.report
         for h in rep.get("hazards") or []:
             if h.get("code") == "input_locked_errors":
@@ -250,62 +256,108 @@ class HaslamStages:
             info["stage"] = self.stage_report
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
 
-    def _hold(self, placed, mods, res, seed, time_s, opts, board):
+    def _hold(self, placed, mods, res, seed, time_s, opts, board, menu=None):
         """M3: the stages' hot-loop copper written at their placed anchors (haslam.stage.integrate.hold), in place.
         Where other parts lie on a held stage, they are placed again around it: a second placement of the board with
         the stage parts locked and the module's footprint keep-outs over its copper (the placer's obstacles), at the
-        same time as the first (reported as replace_s: extra work only on boards that need it). Cells still in conflict
-        after that are not held. Returns the placement result in use."""
-        from haslam.place.pipeline import place
+        same time as the first (reported as replace_s: extra work only on boards that need it). A stage on a part
+        that placement will not move (locked, edge-pinned, anchored, pinned near: the first placement's own lists)
+        is moved off it first (integrate.fit_pose, by the feed loss to its source and loads). A cell that cannot be
+        held in its chosen variant is tried in its menu's other variants (`menu`, in integrate.choose's order)
+        before it is left to the default flow; the report's summary counts held cells and says why each other
+        cell is not. Returns the placement result in use."""
         from haslam.route import critical_write as W
         from haslam.stage import integrate as SI
         before = {r["uuid"] for r in W.routing(placed)}
         held = Path(placed).with_name("stage_held.kicad_pcb")
         lg = lambda m: self.log(f"stage: {m}")
         self.stage_report["layouts"] = res.report.get("stage_module_layouts")
+        rep0 = res.report or {}
+        imm = {f.uuid for f in board.footprints if f.locked}
+        imm |= {p.uuid for p in getattr(res.problem, "parts", None) or [] if not p.movable}
+        for k in ("edge_pinned", "anchored", "near_pinned"):
+            imm |= set((rep0.get(k) or {}).get("uuids") or ())
+        feeds = SI.feed_currents(self._load(placed), placed, mods)
+        order = {v["cell"]: v.get("order") or [] for v in self.stage_report.get("variants") or []}
+        by_name = {(c, Path(f).name): (f, m) for c, vs in (menu or {}).items() for f, m in vs}
+        cur, tried, attempts = list(mods), {SI.cell_of(m): [Path(f).name] for f, m in mods}, []
         try:
-            r = SI.hold(placed, held, mods, log=lg, overlap_ok=True)
-            cells = SI.held_cells(r)
-            clash = {h["cell"] for h in r["held"] if h.get("conflicts")}
-            if clash:
-                t0 = clock_now()
-                _project(self.input, held)
-                o2 = {k: v for k, v in opts.items() if k not in ("stage_module_dir", "stage_rigid")}
-                res2 = place(self._load(held), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"),
-                             workers=1, log=lambda m: self.log(f"place (around stages): {m}"),
-                             edge_mate=bool(self.opts.get("edge_mate")), angle_step=self.opts.get("angle_step") or None,
-                             board_path=str(held), opts=o2)
-                re_ = Path(placed).with_name("stage_replaced.kicad_pcb")
-                if res2.poses:
-                    self._write_poses(held, re_, res2.poses)
-                else:
-                    shutil.copy2(held, re_)
-                left = SI.board_conflicts(re_, mods, cells, held_vias={u for h in r["held"] for u in h["via_uuids"]})
-                r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
-                                    conflicts_after=left)
-                if left:            # still on top of a stage: hold none of the clashing cells (default flow there)
-                    keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in left]
-                    r2 = SI.hold(placed, held, keep, log=lg)
-                    r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
-                        dict(cell=c, why=["after placing again: " + w for w in left[c]]) for c in left]
-                else:
-                    shutil.copy2(re_, held)
-                    res = res2
-            SI.drop_keepouts(held, held)
-            _project(self.input, held)
-            if r["held"]:                       # KiCad's verdict on each held stage as placed; synthesized again if not
-                r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
+            while True:
+                res_k, r = self._hold_once(placed, held, cur, res, seed, time_s, opts, imm, feeds, lg)
+                attempts.append(dict(modules=[Path(f).name for f, _m in cur], held=sorted(SI.held_cells(r)),
+                                     skipped=r["skipped"]))
+                nxt = {}
+                for c in {s_["cell"] for s_ in r["skipped"]}:
+                    name = next((n for n in order.get(c, []) if n not in tried[c] and (c, n) in by_name), None)
+                    if name:
+                        nxt[c] = name
+                if not nxt:
+                    break
+                for c, name in nxt.items():
+                    tried[c].append(name)
+                    lg(f"{c}: not held as {tried[c][-2]}; trying {name}")
+                cur = [by_name[(SI.cell_of(m), nxt[SI.cell_of(m)])] if SI.cell_of(m) in nxt else (f, m) for f, m in cur]
+            res, mods = res_k, cur
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
+            self.stage_report["summary"] = dict(cells=len(mods), held=0, not_held={
+                SI.cell_of(m): [f"hold failed: {type(e).__name__}: {e}"] for _f, m in mods})
             self.log(f"stage: hold failed ({type(e).__name__}: {e}); default flow")
             return res
         shutil.copy2(held, placed)
         _project(self.input, placed)
+        r["immovable"] = len(imm)
+        if len(attempts) > 1:
+            r["attempts"] = attempts
         self.stage_report.update(hold=r)
         self._stage_cells = SI.held_cells(r)
+        why = {}
+        for s_ in r["skipped"]:
+            why.setdefault(s_["cell"], []).extend(s_["why"] if isinstance(s_["why"], list) else [s_["why"]])
+        self.stage_report["summary"] = dict(
+            cells=len(mods), held=len(self._stage_cells),
+            not_held={c: dict(why=w[:8], variants_tried=tried.get(c)) for c, w in why.items()
+                      if c not in self._stage_cells})
         self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]
         self._stage_locks = {x["uuid"] for x in W.routing(placed) if x["locked"] and x["uuid"] not in before}
         return res
+
+    def _hold_once(self, placed, held, mods, res, seed, time_s, opts, imm, feeds, lg):
+        """One hold of `mods` on the placed board into `held` (placed is not changed): (placement result, report)."""
+        from haslam.place.pipeline import place
+        from haslam.stage import integrate as SI
+        r = SI.hold(placed, held, mods, log=lg, overlap_ok=True, immovable=imm, feeds=feeds)
+        cells = SI.held_cells(r)
+        clash = {h["cell"] for h in r["held"] if h.get("conflicts")}
+        if clash:
+            t0 = clock_now()
+            _project(self.input, held)
+            o2 = {k: v for k, v in opts.items() if k not in ("stage_module_dir", "stage_rigid")}
+            res2 = place(self._load(held), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"),
+                         workers=1, log=lambda m: self.log(f"place (around stages): {m}"),
+                         edge_mate=bool(self.opts.get("edge_mate")), angle_step=self.opts.get("angle_step") or None,
+                         board_path=str(held), opts=o2)
+            re_ = Path(placed).with_name("stage_replaced.kicad_pcb")
+            if res2.poses:
+                self._write_poses(held, re_, res2.poses)
+            else:
+                shutil.copy2(held, re_)
+            left = SI.board_conflicts(re_, mods, cells, held_vias={u for h in r["held"] for u in h["via_uuids"]})
+            r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
+                                conflicts_after=left)
+            if left:            # still on top of a stage: hold none of the clashing cells (default flow there)
+                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in left]
+                r2 = SI.hold(placed, held, keep, log=lg, immovable=imm, feeds=feeds)
+                r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
+                    dict(cell=c, why=["after placing again: " + w for w in left[c]]) for c in left]
+            else:
+                shutil.copy2(re_, held)
+                res = res2
+        SI.drop_keepouts(held, held)
+        _project(self.input, held)
+        if r["held"]:                       # KiCad's verdict on each held stage as placed; synthesized again if not
+            r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
+        return res, r
 
     def _stage_route(self, lay, seed, time_s):
         """M3 route: the soft-copper price, PST9 port rounds (each with an equal share of the route's budget), the best
