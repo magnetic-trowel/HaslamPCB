@@ -6,7 +6,10 @@ The board is the unit, paired across methods (docs/topics/verification/dev-eval-
 "Evaluation protocol"): exact McNemar for a binary outcome (clean or not), a paired sign-flip
 permutation test for a fractional one (completion, cp1_mean), a 95 % bootstrap CI of the mean
 paired difference resampled by repository (boards of one repository are not independent), and
-Holm's correction when several secondaries are tested. Every function is deterministic: the
+Holm's correction when several secondaries are tested. When a repository holds several of the
+compared boards, the repository is the unit of the p-value too (sign-flip over each repository's
+summed difference): with 8 boards per repository that move together, the board-level tests
+reject a true null in about 30 % of comparisons instead of 5 %. Every function is deterministic: the
 random ones take a seed.
 
 haslamres (tools/haslamres) imports this file by path, so it must stay stdlib-only.
@@ -104,10 +107,12 @@ def paired(a, b, boards=None, missing=0.0, clusters=None, binary=False, seed=0):
     a, b: {board: value} (bool or number; None = no value). `boards`: the boards both arms were
     asked to do; a board in it that an arm lacks counts as `missing` (a failure, 0), so an arm
     that skips hard boards does not look better. Without `boards`, only boards both arms have
-    are compared. `clusters`: {board: repository} for the bootstrap.
+    are compared. `clusters`: {board: repository}; a board it lacks is its own cluster.
 
     Returns n, the arms' means, the mean difference B - A with its 95 % CI, the p-value
-    (McNemar when `binary`, else sign-flip), and for binary outcomes the flipped boards."""
+    (McNemar when `binary`, else sign-flip; "sign-flip by cluster" over each cluster's summed
+    difference when some cluster holds more than one board, so the p-value and the CI share a
+    unit), and for binary outcomes the flipped boards."""
     if boards is None:
         boards = sorted(k for k in set(a) & set(b) if a[k] is not None and b[k] is not None)
     else:
@@ -115,15 +120,23 @@ def paired(a, b, boards=None, missing=0.0, clusters=None, binary=False, seed=0):
     va = [float(missing if a.get(k) is None else a[k]) for k in boards]
     vb = [float(missing if b.get(k) is None else b[k]) for k in boards]
     diffs = [y - x for x, y in zip(va, vb)]
+    unit = [(clusters or {}).get(k) or k for k in boards]
     out = dict(n=len(boards), missing_a=sum(1 for k in boards if a.get(k) is None),
                missing_b=sum(1 for k in boards if b.get(k) is None),
                mean_a=round(sum(va) / len(va), 4) if va else None,
                mean_b=round(sum(vb) / len(vb), 4) if vb else None,
                diff=round(sum(diffs) / len(diffs), 4) if diffs else None,
-               ci=bootstrap_ci(diffs, [(clusters or {}).get(k, k) for k in boards] if clusters else None, seed=seed))
-    if binary:
-        gained = [k for k, x, y in zip(boards, va, vb) if y > x]
-        lost = [k for k, x, y in zip(boards, va, vb) if y < x]
+               ci=bootstrap_ci(diffs, unit if clusters else None, seed=seed))
+    gained = [k for k, x, y in zip(boards, va, vb) if y > x]
+    lost = [k for k, x, y in zip(boards, va, vb) if y < x]
+    sums = defaultdict(float)
+    for u, d in zip(unit, diffs):
+        sums[u] += d
+    if len(sums) < len(boards):
+        out.update(test="sign-flip by cluster", clusters=len(sums), p=round(sign_flip(list(sums.values()), seed=seed), 4))
+        if binary:
+            out.update(gained=gained, lost=lost)
+    elif binary:
         out.update(test="mcnemar", p=round(mcnemar_exact(len(lost), len(gained)), 4), gained=gained, lost=lost)
     else:
         out.update(test="sign-flip", p=round(sign_flip(diffs, seed=seed), 4))
