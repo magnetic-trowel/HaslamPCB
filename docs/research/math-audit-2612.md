@@ -94,7 +94,7 @@ One commit per bug on `claude/zen-johnson-6x2q6j`, each with a regression test t
 | 5 | `b0688d5` | a boost's v_in is its `vin` net's voltage | `test_place_terms.py` |
 | 6 | `c13cc98` | 500 V row + rate·(V − 500), both copies | `test_board_hazards.py` |
 | 7 | `6a21952` | verdict from `p_holm`. Reporting only: no score or p-value moves; earlier reports that quote a secondary verdict with p_holm ≥ 0.05 overstate it | `bench/tests/test_stats.py` |
-| 8 | `dca7940` | `\d{1,3},\d{1,2}` before a unit letter is a decimal point; `resistance` drops `N%`. Follow-up: both notations are read (decimal point with thousands comma, decimal comma with thousands point); `32,768kHz` and other groups the text or the part settles are read, and a group that reads two ways (`1,000pF`, `1.000k`) is read by a stated guess (point: decimal; comma: thousands) and raises `value_notation_ambiguous` ([hazards](../topics/architecture/hazards.md)) | `test_circuit_values.py`, `test_circuit_brief.py` |
+| 8 | `dca7940` | `\d{1,3},\d{1,2}` before a unit letter is a decimal point; `resistance` drops `N%`. Follow-up: both notations are read (decimal point with thousands comma, decimal comma with thousands point); `32,768kHz` and other groups the text or the part settles are read, and a group that reads two ways (`1,000pF`, `1.000k`) is read by a stated guess (point: decimal; comma: thousands) and raises `value_guessed` ([hazards](../topics/architecture/hazards.md)), as a bare number read by the part's convention does (`100` on a capacitor) | `test_circuit_values.py`, `test_circuit_brief.py` |
 | 9 | `303ba5e` | amplitudes stay one-sided peaks; the limits they meet are ×√2 (`criteria.PEAK_PER_RMS`: `observe.cm_v_lim`, `spectrum.cispr_b_amp`), `emission.cable_E` reports the RMS field, and the placer's cable budget follows (2.64 -> 3.73 µA) | `test_physics_criteria.py`, `test_intent.py` |
 | 10 | `d1be85b` | `rankscore` writes a `log` list; a flagged element decides at a difference of ln(1 + margin) | `tools/haslamres/tests/test_restart_rank_score.py` |
 | 11 | `33e8ea2` | AM62x row keyed to `ddr4`; LPDDR4 row at 22 mm | `test_bus.py` |
@@ -106,3 +106,23 @@ Results these fixes move, none re-measured:
 1. Placement cost: 4 (inductive coupling and cable terms for end-on conductors), 5 (boost thermal sources), 9 (cable common-mode term 1.41× lower), 12 (decap budget of ICs with a multi-pad exposed pad). The stored sprint control predates them.
 2. Evaluator: 1–3 (impedances of loop-free copper, radiated moment of loops through vias, capacitive victim gain), 9 (`cable_cm.v`, `radiated:loop` ratios 1.41× lower; `emission.cable_E` 3.01 dB lower), 13.
 3. Attempt selection and reports: 7, 10, 14 (resume share).
+
+## Suspects followed up (2026-12-04)
+
+One commit each on `claude/zen-johnson-6x2q6j`. Numbers are those of the "Suspect, not reproduced" list above.
+
+| # | Outcome | Commit | Change or reason | Test |
+|---|---|---|---|---|
+| 1 | open, assumption stated | `a23bf22` | I_L = max(I_in, I_out) is an interleaved controller's current; D and ΔI are the simultaneous scheme's. No number changed: the cell's basis and [converter-currents](../topics/physics/converter-currents.md#open-questions) say so. Needs a controller waveform | — |
+| 2 | reproduced, fixed | `8897920` | 12 → 5 V SEPIC, 0.5 A out: the helpers returned 0.731 A out for operating()'s I_sw. They take the commutated current and share it by D for a SEPIC and Ćuk as for an inverting stage. Latent | `test_physics_converter.py` |
+| 3 | reproduced, fixed | `209b0b8` | 3.3 → 12 V boost: loss prior 4.1× high. P_out = V_out · I · `converter.output_share` in `circuit.structures` and `intent.facts` | `test_circuit_structures.py`, `test_intent_facts.py` |
+| 4 | reproduced, left | — | Two priors by design: the DC flow's input draw at the class η, and the heat placed from R_on and switching loss, capped at the loss η = 0.8 allows (`excite/heat.py`). The gap (0.183 vs 0.049 W) is loss with no part to put it at (inductor core, gate drive, quiescent). Closing it either way moves every converter's heat or input current and needs an A/B on boards | — |
+| 5 | reproduced, fixed | `735773b` | DCM peak √(2·I_L·ΔI): 0.319 A where the 2·I_L cap read 0.10 A. `converter.inductor_ripple`, used by `operating`, `turnoff_current`, `ripple_amplitude` | `test_physics_converter.py`, `test_excite_negative_bus.py` |
+| 6 | reproduced, fixed | `7fc2ddb` | False positives 31 % (binary) and 37 % (fractional) at 12 repos × 8 boards (`suspect_clustered_tests.py`); 4.5 % and 4.8 % with the repository as the p-value's unit ("sign-flip by cluster") when a repository holds several boards. One board per repository: unchanged | `bench/tests/test_stats.py` |
+| 7 | reproduced, fixed | `1243a11` | `haslamres._q` interpolates between order statistics. `haslamqlib.cpu.quantile` left: the scheduler's upper value is the conservative one | `tools/haslamres/tests/test_haslamres.py` |
+| 8 | not attempted | — | A raster limit, not a wrong formula: the FFT operator's mutuals are pitch-wide by construction, and a transverse bar into a partly covered cell is full width but takes R/cov. A fix changes every board's mesh and needs the EM validation suite and an evaluator A/B | — |
+| 9 | reproduced, fixed | `e1910ca` | RGMII: 1.6 mm data skew (11 ps, TI DP83867), not keyed; LVDS 7.4 mm kept, marked an assumption, not keyed | `test_bus.py` |
+
+Results these move, none re-measured (no KiCad or board corpus where they were made):
+1. Evaluator and placement: 3 (smaller heat prior for boost and inverting controllers), 5 (higher I_pk, `loss.loop` and ripple for cells running under half their CCM ripple).
+2. Reports: 6 (larger p-values on suites with several boards per repository), 7 (p90 of short lists).

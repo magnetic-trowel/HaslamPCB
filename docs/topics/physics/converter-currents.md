@@ -22,7 +22,7 @@ Symbols: V_in, V_out (|V_out| for an inverting stage), I_out, η (efficiency), L
 
 - A static 4-switch leg holds its high side on: it carries I_L as DC and commutates nothing [P, SLVA535; TPS6300x datasheets].
 - Region band: V_in/V_out ≥ 1.1 is the buck region, ≤ 0.9 the boost region, between them both legs switch (`BAND_4SW`) [I]: controllers place the transition window by their own minimum on/off times.
-- ΔI is capped at 2·I_L, the DCM boundary.
+- DCM: where the CCM ripple ΔI exceeds 2·I_L the inductor current reaches zero each period and is a triangle from zero with `I_pk = √(2·I_L·ΔI)`, for a buck, boost and buck-boost alike (charge balance of the triangle; Erickson & Maksimović ch. 5 [P]). `haslam.physics.converter.inductor_ripple`. A 12 → 3.3 V buck at 50 mA, 4.7 µH, 500 kHz: ΔI 1.018 A, I_pk 0.319 A (a 2·I_L cap read 0.10 A) [C]. A forced-PWM synchronous stage peaks higher (I_L + ΔI/2), a pulse-skipping one at its controller's minimum peak [I].
 - Negative rails: every equation takes the rails' magnitudes. A converter between two rails of one sign (−12 V → −5 V) is the mirror image of its positive twin: same D, currents and swing. A buck-class cell between rails of opposite signs (12 V → −5 V, or −12 V → 5 V) is an inverting buck-boost [C, `topology_of`]. With the input's voltage unknown, a negative output is taken as inverting: the rails alone cannot tell that from a negative buck [I].
 - A buck's D keeps η = 1 (`V_out/V_in`): its η correction moves no current between loops; its input current comes from the power balance instead. A boost's D holds η, so D and `I_L = I_out/(1 − D)` agree with the power balance.
 - The evaluator's corners know a cell's bus and duty, not both rails: there `ΔI = V_sw·D·(1−D)/(L·f_sw)` with V_sw the switch node's swing (buck V_in, boost V_out, inverting V_in + |V_out|). It equals the buck form and, for a boost, `V_in·η·D/(L·f_sw)`: within η of SLVA372.
@@ -59,7 +59,7 @@ The brief's excitation current (`excite.I`: 0.6 × the inductor's rating, or the
 
 ## 4. Turn-off current: what the hot loop's inductance costs
 
-A hard-switched CCM cell commutates twice per period: the active switch turns off at I_pk = I_L + ΔI/2 and on at I_valley = I_L − ΔI/2 (ΔI capped at 2·I_L: in DCM I_pk = 2·I_L at the boundary and the turn-on is at zero current). `haslam.physics.converter.turnoff_current`.
+A hard-switched CCM cell commutates twice per period: the active switch turns off at I_pk = I_L + ΔI/2 and on at I_valley = I_L − ΔI/2 (in DCM, ΔI > 2·I_L, I_pk = √(2·I_L·ΔI) and the turn-on is at zero current: § 1). `haslam.physics.converter.turnoff_current`.
 
 | Event | What L_loop does | Loss charged |
 |---|---|---|
@@ -75,7 +75,8 @@ A hard-switched CCM cell commutates twice per period: the active switch turns of
 
 ## Open questions
 
-- DCM and pulse-skipping at light load change the duty and I_pk beyond the 2·I_L cap; CCM is assumed throughout.
+- 4-switch transition region: I_L = max(I_in, I_out) assumes a controller that interleaves buck and boost cycles; D and ΔI are those of both legs switching at one duty, where I_L would be I_in + I_out (2× at V_in = V_out). The two are not one operating point: the current is the interleaved scheme's, the ripple an upper bound. A controller's waveform in the band would settle I_L and ΔI together.
+- Pulse-skipping and forced-PWM light-load modes peak above the DCM triangle of § 1; which mode a controller runs is not read. The duty stays the CCM one (DCM lowers it).
 
 ## Sources
 

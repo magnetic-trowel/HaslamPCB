@@ -73,6 +73,11 @@ def test_boost_cell_closes_on_the_output_capacitor():
     assert [t[0] for t in c['loop'][1:3]] == ['D1', 'D1']
     # the controller holds the low-side switch the loop runs through (its SW and GND pads)
     assert c['switches'] == {'high': None, 'low': 'U1', 'rectifier': 'D1'}
+    # its loss prior is priced on its output power: the cell's current is the inductor's, the input's, so
+    # P_out = V_in I eta (3.3 V), not V_out I (12 V), which read 4.1x the loss
+    I = c['excite']['I']
+    assert st['P_W']['U1'][0] == round(3.3 * I * 0.88 * (1 - 0.88) / 0.88, 3)
+    assert 'reaches the output of a boost' in st['P_W']['U1'][1]
     assert [t[0] for t in c['loop'][3:5]] == ['U1', 'U1']
 
 

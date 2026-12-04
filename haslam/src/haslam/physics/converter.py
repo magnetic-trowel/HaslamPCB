@@ -20,8 +20,9 @@ CCM, steady state, efficiency eta folded into the duty cycle as the TI power-sta
 
 The evaluator's corners know a cell's bus and duty, not both rails: there dI = V_sw D (1 - D) / (L f) with V_sw
 the switch node's swing (buck V_in, boost V_out, inverting V_in + |V_out|), the same as the notes' forms for a
-buck and, for a boost or inverting stage, V_in eta D / (L f): within eta of SLVA372's V_in D / (L f). Peak I_L + dI/2, valley I_L - dI/2; dI is
-capped at 2 I_L (the DCM boundary). A buck's D keeps eta = 1: its eta correction is a conduction-loss
+buck and, for a boost or inverting stage, V_in eta D / (L f): within eta of SLVA372's V_in D / (L f). Peak I_L + dI/2, valley I_L - dI/2.
+Where that ripple exceeds 2 I_L the inductor runs dry each period (DCM): the current is a triangle from zero to
+I_pk = sqrt(2 I_L dI) (inductor_ripple), for every topology here. A buck's D keeps eta = 1: its eta correction is a conduction-loss
 refinement of a few percent that moves no current between loops, and its input current is taken from the
 power balance instead.
 
@@ -160,7 +161,12 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
         elif mode == "boost":
             IL = I_in
         else:
+            # a controller that interleaves buck and boost cycles here keeps the inductor
+            # at the larger port current; both legs at one duty (the D reported, about 0.5) would carry
+            # I_in + I_out, twice it, and that D's ripple V_in D / (L f) is the simultaneous scheme's: an upper bound
             IL = max(I_out, I_in)
+            basis.append("transition: I_L = max(I_in, I_out) assumes interleaved buck and boost cycles; both legs "
+                         "at one duty would carry I_in + I_out, and the ripple given is that scheme's (an upper bound)")
         switching = mode == "buck_boost" or leg in (None, mode)
         Isw = IL if switching else 0.0
         Vb = V_in if leg == "buck" else Vo if leg == "boost" else max(V_in, Vo)
@@ -174,46 +180,74 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
         # the inductor's volt-seconds during the on time, as each note writes them
         v_on = (V_in - Vo) if (topology in ("buck", "inverting_buck") or (topology == "buck_boost_4switch" and mode == "buck")) else V_in
         dI = max(v_on, 0.0) * D / (L * f_sw)
-        if dI is not None:
-            dI = min(dI, 2 * IL)
-            op.dI, op.I_pk, op.I_valley = dI, IL + dI / 2, IL - dI / 2
+        if dI > 2 * IL:
+            op.basis.append(f"DCM: the CCM ripple {dI:.3g} A exceeds 2 I_L, so the inductor current is a triangle from zero")
+        dI = inductor_ripple(IL, dI)
+        op.dI, op.I_pk, op.I_valley = dI, turnoff_current(IL, dI), max(IL - dI / 2, 0.0)
     return op
 
 
+def inductor_ripple(I_L, dI_ccm):
+    """The inductor's ripple (A peak to peak) at average current I_L, from the CCM ripple dI_ccm = V_on D / (L f)
+    at the CCM duty. Up to 2 I_L it is dI_ccm. Above, the current reaches zero before the period ends (DCM, a
+    diode or diode-emulating rectifier) and the triangle from zero that still averages I_L peaks at
+    sqrt(2 I_L dI_ccm): with on and off slopes m1, m2, I_L = I_pk^2 f (1/m1 + 1/m2) / 2 and
+    dI_ccm = 1 / (f (1/m1 + 1/m2)), for a buck, boost and buck-boost alike (Erickson and Maksimovic ch. 5).
+    A forced-PWM synchronous stage stays in CCM with a negative valley and peaks higher, I_L + dI_ccm / 2; a
+    pulse-skipping one peaks at its controller's own minimum. The DCM peak is the least of the three."""
+    if dI_ccm is None or dI_ccm <= 0 or I_L <= 0:
+        return 0.0
+    return dI_ccm if dI_ccm <= 2 * I_L else (2 * I_L * dI_ccm) ** 0.5
+
+
 def turnoff_current(I_L, dI):
-    """The current the switch turns off: the inductor's peak I_L + dI/2 (dI capped at 2 I_L, the DCM boundary,
-    where the peak is 2 I_L and the switch turns on at zero). The hard commutation is the turn-off: the loop's
+    """The current the switch turns off: the inductor's peak, I_L + dI/2 with dI the inductor's ripple
+    (inductor_ripple); in DCM (dI > 2 I_L) the valley is zero and the peak is dI. The hard commutation is the turn-off: the loop's
     inductance then holds 1/2 L I_pk^2, which rings out across the switch (overshoot L dI/dt at I_pk). At turn-on
     the same inductance limits the current's rise and lowers the switch's overlap loss (a turn-on snubber), so
     switching loss is insensitive to it there (Bai 2003, sec. 3.6, 4.4.3): no second 1/2 L I_valley^2 is charged."""
     if dI is None or dI <= 0:
         return I_L
-    return I_L + min(dI, 2 * I_L) / 2
+    return I_L + dI / 2 if dI <= 2 * I_L else dI
+
+
+# The four helpers below take a cell's commutated current, operating()'s I_sw, as every caller holds it (the cell's
+# I_A). It is the inductor's current except in a SEPIC or Cuk, whose switch carries both inductors' currents,
+# I_L1 + I_L2 = I_in + I_out: there the switch and rectifier share it by D as an inverting buck-boost's do.
+_SHARED = ("boost", "boost_led", "inverting_buck_boost", "sepic", "cuk")     # the output sees the current for 1 - D
 
 
 def output_from_inductor(topology, I_L, D):
-    """I_out a cell delivers at inductor current I_L and duty D (the inverse of operating's I_L)."""
-    if topology in ("boost", "boost_led", "inverting_buck_boost"):
+    """I_out a cell delivers at commutated current I_L and duty D (the inverse of operating's I_sw)."""
+    if topology in _SHARED:
         return I_L * (1 - D)
     return I_L
 
 
+def output_share(topology, V_in, V_out, eta=ETA[1]):
+    """I_out / I_sw at the rails' operating point: 1 for a buck; V_in eta / V_out for a boost, whose commutated
+    current is its input's, so its output power is V_in I_sw eta, not V_out I_sw."""
+    return output_from_inductor(topology, 1.0, duty(topology, V_in, V_out, eta))
+
+
 def inductor_from_output(topology, I_out, D):
-    """The inductor current that delivers I_out at duty D."""
-    if topology in ("boost", "boost_led", "inverting_buck_boost"):
+    """The commutated current that delivers I_out at duty D."""
+    if topology in _SHARED:
         return I_out / (1 - _clip(D))
     return I_out
 
 
 def input_from_inductor(topology, I_L, D):
-    """The average input current at inductor current I_L and duty D (the input switch conducts I_L for D)."""
+    """The average input current at commutated current I_L and duty D (the input switch conducts I_L for D; a
+    boost's inductor is in series with its input)."""
     if topology in ("boost", "boost_led"):
         return I_L
     return I_L * D
 
 
 def rectifier_current(topology, I_L, D):
-    """The rectifier's average current: I_L (1 - D) (a boost's is its output current)."""
+    """The rectifier's average current: I_L (1 - D) (a boost's, inverting stage's, SEPIC's and Cuk's is its output
+    current)."""
     return I_L * (1 - D)
 
 

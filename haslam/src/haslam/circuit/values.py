@@ -3,15 +3,16 @@
 """Parse the free-text facts a board file carries: component values, packages, net names.
 
 Everything here is a pure function of one string. Parsers return None when the text does
-not say; they never guess a unit (a bare "100" on a capacitor is unreadable, "0.1" is uF by
-the common convention). Callers attach the matched text as evidence.
+not say. A bare number is read by the convention of its kind of part ("100" on a capacitor is
+100 pF, "104" 100 nF, "0.1" 0.1 uF, "12" on a crystal 12 MHz): a guess, which `ambiguity` reports with
+the other reading unless the number settles it. Callers attach the matched text as evidence.
 
 Numbers are read in both notations in use: a decimal point with a thousands comma ("4.7uF",
 "1,000,000pF") and a decimal comma with a thousands point ("4,7uF", "1.000.000pF"). A group that
 is a decimal in one and thousands in the other ("4,700pF") is settled by the part where it can be
 ("32,768kHz" is the watch crystal); otherwise the parser takes its best guess (a point is a decimal
 point, a comma a thousands comma) and `ambiguity` reports the guess and the other reading (the brief
-lists these; haslam.board_hazards raises value_notation_ambiguous).
+lists every guess; haslam.board_hazards raises value_guessed).
 
 - `capacitance`, `resistance`, `inductance`, `frequency`: SI values from a value field
   ("100nF/50V", "4u7", "0R05", "10uH 3A", "32.768kHz").
@@ -24,6 +25,7 @@ lists these; haslam.board_hazards raises value_notation_ambiguous).
 """
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 
@@ -94,21 +96,105 @@ _STD_HZ = (32.768e3, 1.8432e6, 2.048e6, 2.4576e6, 3.2768e6, 3.579545e6, 3.6864e6
 _F_PLAUSIBLE = (1e3, 300e6)       # Hz: what a crystal or oscillator part is made for
 
 
+_E24 = frozenset((10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91))
+_E96 = frozenset(round(100 * 10 ** (k / 96)) for k in range(96))
+_BARE = re.compile(r'\s*(\d+(?:\.\d+)?|\.\d+)\s*')
+
+
+def _preferred(x: float, series) -> bool:
+    """Whether x is a preferred number of the series (E24: two digits, E96: three)."""
+    if x <= 0:
+        return False
+    e = math.floor(math.log10(x) + 1e-12)
+    m = x / 10 ** e
+    k = m * (10 if series is _E24 else 100)
+    return abs(k - round(k)) < 1e-6 and round(k) in series
+
+
+def _code(s: str, digits: int):
+    """The value a marking code names ('104' -> 10 x 10^4, '4992' -> 499 x 10^2): `digits` significant digits
+    from a preferred series and a multiplier digit 0-6; None when s is not such a code."""
+    if len(s) != digits + 1 or not s.isdigit() or s[0] == '0' or int(s[-1]) > 6:
+        return None
+    if int(s[:-1]) not in (_E24 if digits == 2 else _E96):
+        return None
+    return int(s[:-1]) * 10 ** int(s[-1])
+
+
+def _bare(kind, v):
+    """A value that is only a number ('100' on a capacitor, '12' on a crystal), read by the convention of its
+    kind of part: (value, why, other reading, why, sure) or None when this is not a bare number or the kind has
+    no convention for it. sure: the number itself settles it, nothing to report.
+    - capacitor: a three-digit code when the plain number is no preferred value ('104' is 100 nF, 104 pF is not
+      made); else a whole number is pF and a decimal uF ('100' 100 pF, '4.7' 4.7 uF; '0.1' is haslam's old
+      rule, kept unreported);
+    - inductor: a code as above in uH ('101' 100 uH), else uH;
+    - resistor: a code when the plain number is no E96 value ('103' 10 k, '4992' 49.9 k), else ohms (sure);
+    - crystal: the one of Hz, kHz and MHz that is a standard frequency ('12' 12 MHz, '32.768' 32.768 kHz,
+      '32768' 32768 Hz; sure), else Hz from 1000 up and MHz below."""
+    m = _BARE.fullmatch(_TOL.sub(' ', v))
+    if not m:
+        return None
+    s = m.group(1)
+    x = float(s)
+    if x <= 0:
+        return None
+    whole = s.isdigit()
+    if kind in ('capacitance', 'inductance'):
+        cap = kind == 'capacitance'
+        u, small, name = (1e-12, 'pF', 'uF') if cap else (1e-6, 'uH', 'nH')
+        c = _code(s, 2) if whole else None
+        if c is not None and not _preferred(x, _E24):
+            return c * u, f"a three-digit code, {s[:2]} x 10^{s[2]} {small}", x * u, f"{s} {small}", False
+        if not cap:
+            return x * 1e-6, "a bare number on an inductor is uH", x * 1e-9, "nH", False
+        if whole:
+            return x * 1e-12, "a whole number on a capacitor is pF", x * 1e-6, "uF", False
+        if x < 1:
+            return None                  # '0.1': uF, the parser's own long-standing rule
+        return x * 1e-6, "a decimal on a capacitor is uF", x * 1e-12, "pF", False
+    if kind == 'resistance':
+        c = (_code(s, 2) or _code(s, 3)) if whole else None
+        if c is not None and not _preferred(x, _E96) and not _preferred(x, _E24):
+            return float(c), f"a marking code, {s[:-1]} x 10^{s[-1]} ohm", x, f"{s} ohm", False
+        return None                      # ohms: the parser's own rule
+    if kind == 'frequency':
+        cands = [(x * k, n) for k, n in ((1.0, 'Hz'), (1e3, 'kHz'), (1e6, 'MHz'))]
+        std = [(f, n) for f, n in cands if any(abs(f - q) <= 2e-4 * q for q in _STD_HZ)]
+        if len(std) == 1:
+            return std[0][0], f"{s} {std[0][1]} is a standard frequency", None, None, True
+        if x >= 1000:
+            return x, "a bare number of 1000 or more on a crystal is Hz", x * 1e3, "kHz", False
+        return x * 1e6, "a bare number below 1000 on a crystal is MHz", x * 1e3, "kHz", False
+    return None
+
+
+def _read(kind, core, v):
+    """(value, ambiguity or None) of a normalised text without an undecided digit group."""
+    b = _bare(kind, v)
+    if b is None:
+        return core(v), None
+    val, why, other, other_why, sure = b
+    if sure:
+        return val, None
+    return val, {'text': v.strip(), 'taken': val, 'why': why, 'other': other, 'other_why': other_why, 'what': 'unit'}
+
+
 def _pick(kind, core, text):
-    """(value, ambiguity) of one quantity: core's reading of the text, and for a digit group the text does not
-    settle (_group) how it was read: None when both notations give the same value or the context makes one
-    obvious, else {'text', 'decimal', 'thousands', 'taken', 'why'}.
+    """(value, ambiguity) of one quantity. The ambiguity is None when the text says the value, or the part makes
+    it obvious; else it is how the parser guessed: {'text', 'taken', 'why', 'other', 'other_why', 'what'}, with
+    what = 'unit' for a bare number (_bare) and 'notation' for a digit group the text does not settle (_group):
     - a frequency: the reading that is a standard crystal frequency, else the only one a crystal can have
-      ('32,768kHz' is 32.768 kHz, '32,768Hz' is 32768 Hz, '4.096MHz' is 4.096 MHz);
+      ('32,768kHz' is 32.768 kHz, '32,768Hz' is 32768 Hz, '4.096MHz' is 4.096 MHz); not reported;
     - a point: read as a decimal point, which is how KiCad's own values and most value fields write it;
     - a comma: read as a thousands comma: a writer of decimal commas rarely gives three decimals ('4,7nF', not
       '4,700nF'), a writer of thousands commas always groups by three.
-    Both are guesses, 1000 times from the other reading, and are reported as such so the author can confirm."""
+    The last two are guesses, 1000 times from the other reading, reported so the author can confirm."""
     v = _norm(text)
     g = _group(v)
     if g is None:
-        return core(v), None
-    d, t = core(g[0]), core(g[1])
+        return _read(kind, core, v)
+    d, t = _read(kind, core, g[0])[0], _read(kind, core, g[1])[0]
     if d == t:                        # the group is not this quantity's number
         return d, None
     if kind == 'frequency' and d and t:
@@ -118,9 +204,11 @@ def _pick(kind, core, text):
             return (d if sd else t), None
         if not sd and pd != pt:
             return (d if pd else t), None
-    taken = d if g[3] == '.' else t
-    why = "read as a decimal point" if g[3] == '.' else "read as a thousands comma"
-    return taken, {'text': g[2], 'decimal': d, 'thousands': t, 'taken': taken, 'why': why}
+    point = g[3] == '.'
+    return (d if point else t), {'text': g[2], 'taken': d if point else t, 'other': t if point else d,
+                                 'why': "the separator is a decimal point" if point else "the separator groups thousands",
+                                 'other_why': "it groups thousands" if point else "it is a decimal comma",
+                                 'what': 'notation'}
 
 
 # ------------------------------------------------------------------ component values
@@ -248,10 +336,10 @@ _KINDS = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'),
 
 
 def ambiguity(text: str | None, kind: str) -> dict | None:
-    """How a value's digit group was read when the text does not settle its notation, for the quantity `kind`
-    (capacitance, resistance, inductance, frequency, rated_voltage): {'text': '4,700', 'decimal': 4.7e-12,
-    'thousands': 4.7e-9, 'taken': 4.7e-9, 'why', 'unit'}, else None. '4,700pF' is 4.7 pF with a decimal comma
-    and 4.7 nF with a thousands comma; 'taken' is the parser's guess (a point: decimal; a comma: thousands)."""
+    """How a value was guessed where its text does not say, for the quantity `kind` (capacitance, resistance,
+    inductance, frequency, rated_voltage), else None: {'text', 'taken', 'why', 'other', 'other_why', 'what',
+    'unit'}. what 'notation': '4,700pF' is 4.7 nF with a thousands comma (taken) and 4.7 pF with a decimal
+    comma (other). what 'unit': '100' on a capacitor is 100 pF (taken) or 100 uF (other)."""
     core, unit = _KINDS[kind]
     a = _pick(kind, core, text)[1]
     return dict(a, unit=unit) if a else None

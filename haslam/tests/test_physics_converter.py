@@ -128,9 +128,10 @@ def test_dc_input_current_of_a_boost_and_a_buck():
     assert sum(inj.values()) == pytest.approx(0.0, abs=1e-12)
 
 
-def test_turnoff_current_is_the_inductor_peak_and_dcm_caps_it():
+def test_turnoff_current_is_the_inductor_peak():
     assert CV.turnoff_current(1.5015, 0.2191) == pytest.approx(1.5015 + 0.2191 / 2)
-    assert CV.turnoff_current(0.1, 0.5) == pytest.approx(0.2)        # DCM boundary: dI capped at 2 I_L
+    assert CV.turnoff_current(0.1, 0.2) == pytest.approx(0.2)        # the DCM boundary: valley zero, peak 2 I_L
+    assert CV.turnoff_current(0.1, 0.5) == pytest.approx(0.5)        # DCM: a triangle from zero peaks at its ripple
     assert CV.turnoff_current(1.0, None) == 1.0                       # inductor unknown: the average
 
 
@@ -262,3 +263,37 @@ def test_the_provisional_brief_counts_pins_not_pads():
     board = SimpleNamespace(footprints=[dict(uuid="u1", ref="U1", value="X", lib_id="Package_DFN_QFN:QFN-28", pads=pads)])
     br = provisional_brief(board)
     assert not [s for s in br["structures"] if s.get("kind") == "heat_source"]
+
+
+def test_a_light_load_buck_peaks_at_the_dcm_triangle_not_at_twice_its_average():
+    """12 V -> 3.3 V at 50 mA, 4.7 uH, 500 kHz: the CCM ripple (1.018 A) is 20x the load, so the inductor runs
+    dry. Charge balance of the triangle: I_out = I_pk^2 L f V_in / (2 (V_in - V_out) V_out), I_pk = 0.319 A. The
+    2 I_L cap read 0.10 A, and 1/2 L I_pk^2 f a tenth of the loss."""
+    o = CV.operating("buck", 12.0, 3.3, 0.05, L=4.7e-6, f_sw=500e3)
+    pk = (2 * 0.05 * (12.0 - 3.3) * 3.3 / (12.0 * 4.7e-6 * 500e3)) ** 0.5
+    assert pk == pytest.approx(0.319, abs=1e-3)
+    assert o.I_pk == pytest.approx(pk) and o.I_valley == 0.0 and o.dI == pytest.approx(pk)
+    assert any("DCM" in b for b in o.basis)
+    # the triangle's average is the load: on time I_pk L / (V_in - V_out), off time I_pk L / V_out
+    t = pk * 4.7e-6 * (1 / (12.0 - 3.3) + 1 / 3.3)
+    assert pk / 2 * t * 500e3 == pytest.approx(0.05)
+    # continuous at the boundary, and CCM is untouched
+    for top, vi, vo in (("buck", 12.0, 3.3), ("boost", 3.3, 12.0), ("inverting_buck_boost", 12.0, -5.0)):
+        assert CV.inductor_ripple(1.0, 2.0) == pytest.approx(2.0)
+        c = CV.operating(top, vi, vo, 2.0, L=10e-6, f_sw=1e6)
+        assert c.dI < 2 * c.I_L and c.I_pk == pytest.approx(c.I_L + c.dI / 2)
+    assert CV.inductor_ripple(0.0, 1.0) == 0.0          # a static leg has no ripple of its own
+
+
+@pytest.mark.parametrize("top,vi,vo", [("buck", 12.0, 5.0), ("boost", 5.0, 12.0), ("inverting_buck_boost", 12.0, -5.0),
+                                       ("sepic", 12.0, 5.0), ("cuk", 12.0, -5.0), ("boost_led", 5.0, 20.0)])
+def test_the_helpers_invert_operating_for_every_topology(top, vi, vo):
+    """operating() and the helpers are one model: from its commutated current and duty the helpers give back the
+    output current, and from the output current the commutated one. A SEPIC's or Cuk's switch carries
+    I_in + I_out; read as an inductor current that passes straight to the output, 0.5 A out came back as 0.731 A."""
+    o = CV.operating(top, vi, vo, 0.5)
+    assert CV.output_from_inductor(top, o.I_sw, o.D) == pytest.approx(0.5)
+    assert CV.inductor_from_output(top, 0.5, o.D) == pytest.approx(o.I_sw)
+    if top != "buck":            # a buck's D keeps eta = 1: its input comes from the power balance instead
+        assert CV.input_from_inductor(top, o.I_sw, o.D) == pytest.approx(o.I_in)
+        assert CV.rectifier_current(top, o.I_sw, o.D) == pytest.approx(0.5)
