@@ -1,0 +1,363 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Re-judge a stored stage search (search.py outputs) with the evaluator this script runs from, and rebuild its
+feasible sets and Pareto fronts.
+
+    rejudge.py facts  FACTS_DIR SEARCH_DIR BOARD... [--fallback DIR]
+    rejudge.py judge  OUT_DIR SEARCH_DIR BOARD --facts FACTS_DIR/BOARD.facts.json [--cells ID] [--batch 2]
+                      [--only front|all] [--limit N]
+    rejudge.py report OUT_DIR SEARCH_DIR --human OLD_HUMAN_DIR --human-new NEW_HUMAN_DIR [--k-dev 1,2,2.5]
+
+judge: every fully judged search trial of SEARCH_DIR/<board>.<cell>.trials.jsonl whose board is still stored is
+evaluated again (KiCad DRC of the stored board with the corpus board's project rules, then haslam.excite.evaluate
+with --facts: the facts and operating point the search itself recorded, `rejudge.py facts`). One
+line per trial in OUT_DIR/<board>.<cell>.trials.jsonl: the stored record with cost_W, terms, limit_u, limits,
+cell_row replaced and the stored judgement kept under "old". Geometry-only fields (DRC excess, resources) are the
+stored ones: the evaluator does not make them. Library reference trials ("library", judged as reference only in an
+unseeded search) are not re-judged. --only front: only the trials no other trial dominated on the stored objectives
+with the pickup limit left out of the margin (a compute bound for boards whose evaluation is expensive; the report
+says which trials were not re-judged).
+
+report: pure arithmetic on the stored and re-judged records and the yardsticks (stage_scoreboard.py --arm human rows,
+old and new): per cell the feasible count, the Pareto set, the binding limit and the best feasible watts against the
+yardstick, before and after; and the same Pareto pick under each --k-dev (terms.cost_from_terms). Markdown on stdout,
+OUT_DIR/report.json beside it.
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import tempfile
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
+
+
+def stored_trials(path):
+    """The search's own fully judged trials (integer trial number, a cost, a board)."""
+    out = []
+    for line in open(path):
+        r = json.loads(line)
+        if isinstance(r.get("trial"), int) and r.get("fidelity") == "full" and r.get("cost_W") is not None \
+                and r.get("board"):
+            out.append(r)
+    return out
+
+
+def old_feasible(r):
+    return r.get("drc_excess", 1) == 0 and (r.get("other_excess") or 0.0) <= 0
+
+
+def front_without_pickup(rows, ref_u, objectives):
+    """Trial numbers no other trial dominates on the stored objectives, the margin taken without the pickup limit
+    (the limit whose criterion changed): the trials that can be feasible and non-dominated once pickup is re-read."""
+    import search as S
+    pts, keep = [], []
+    for r in rows:
+        if r.get("drc_excess", 1) != 0:
+            continue
+        u = r.get("limit_u") or {}
+        got = dict(watts=r["cost_W"], emission=r.get("emission_u", 0.0),
+                   resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"]),
+                   margin=S.margin_u(u, ref_u, keys=("overshoot", "temp.junction")))
+        pts.append(tuple(got[o] for o in objectives))
+        keep.append(r["trial"])
+    return {keep[i] for i in S.nondominated(pts)}
+
+
+def judge_one(args):
+    rec, board_id, cell_id, facts, work = args
+    from haslam.excite.evaluate import evaluate
+    from haslam.stage import terms as T
+    import search as S
+    from p2_stage import drc_counts, set_project
+    t0 = time.time()
+    out = dict(rec)
+    out["old"] = {k: rec.get(k) for k in ("cost_W", "terms", "limit_u", "cell_row", "emission_u", "other_excess",
+                                           "margin_u", "constraints", "judge_s")}
+    for k in ("cost_W", "terms", "limit_u", "cell_row", "emission_u", "other_excess", "margin_u", "constraints",
+              "judge_error"):
+        out.pop(k, None)
+    try:
+        set_project(board_id)
+        work = Path(work)
+        work.mkdir(parents=True, exist_ok=True)
+        bp = work / "cand.kicad_pcb"
+        shutil.copy2(rec["board"], bp)
+        d = drc_counts(bp, work / "cand.drc.json")
+        out["drc_now"] = dict(unconnected=d["unconnected"], errors=d["errors"])
+        ev = evaluate(str(bp), drc=str(work / "cand.drc.json"), log=lambda *a: None,
+                      **({"intent": facts} if facts else {}))
+        v = T.full_view(ev, cell_id)
+        out["cost_W"] = T.cost_W(v)
+        out["limit_u"] = T.limit_u(v)
+        out["cell_row"] = v["cell_row"]
+        out["terms"] = T.term_sums(v)
+        out["split_W"] = T.cost_split(v)
+        out["limits"] = {k: [dict(u=n["u_worst"], typ=n["typ"], label=n["label"], scope=n["scope"]) for n in ns]
+                         for k, ns in v["limits"].items()}
+        out["emission_u"] = max([out["limit_u"].get(k, 0.0) for k in S.EMISSION] + [0.0])
+        out["evaluator_notes"] = (ev.get("notes") or [])[:12]
+        out["fidelity"] = "full"
+    except Exception as e:  # noqa: BLE001 (one trial's failure is recorded, the rest go on)
+        import traceback
+        out["judge_error"] = f"{type(e).__name__}: {e}"[:300]
+        out["tb"] = traceback.format_exc()[-800:]
+    out["judge_s"] = round(time.time() - t0, 1)
+    out["rejudged"] = True
+    shutil.rmtree(work, ignore_errors=True)
+    return out
+
+
+def judge(a):
+    import search as S
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = Path(os.environ.get("HASLAMQ_SCRATCH") or tempfile.mkdtemp())
+    src = CORPUS / "boards" / a.board / "board.kicad_pcb"
+    b = load(str(src))
+    cells = [s for s in build(b, facts=False).get("structures") or [] if s.get("kind") == "commutation_cell"]
+    from haslam.intent.facts import facts_of
+    # the search's own facts and operating point (stored), plus this checkout's datasheet thermal facts for keys they
+    # do not state: the same call as stage_scoreboard.py --facts F --thermal-facts makes for the yardstick
+    facts = S.evaluator_facts(src, b, cells, base=facts_of(json.loads(Path(a.facts).read_text())))
+    want = set(a.cells.split(",")) if a.cells else None
+    for cell in cells:
+        if want and cell["id"] not in want:
+            continue
+        tag = f"{a.board}.{cell['id'].replace(':', '_')}"
+        tp = Path(a.search_dir) / f"{tag}.trials.jsonl"
+        if not tp.exists():
+            continue
+        rows = stored_trials(tp)
+        rows = [r for r in rows if os.path.exists(r["board"])]
+        pj = Path(a.search_dir) / f"{tag}.pareto.json"
+        par = json.loads(pj.read_text()) if pj.exists() else {}
+        meta = dict(board=a.board, cell=cell["id"], stored=len(rows), only=a.only,
+                    facts=a.facts, operating_point_stored=par.get("operating_point"),
+                    operating_point_now=__import__("haslam.stage.cells", fromlist=["x"])._operating_point(b, cell, facts))
+        if a.only == "front":
+            keep = front_without_pickup(rows, (par.get("yardstick") or {}).get("limit_u") or {},
+                                        par.get("objectives") or list(S.OBJECTIVES))
+            meta["not_rejudged"] = sorted(r["trial"] for r in rows if r["trial"] not in keep)
+            rows = [r for r in rows if r["trial"] in keep]
+        if a.limit:
+            meta["not_rejudged"] = sorted(set(meta.get("not_rejudged") or []) | {r["trial"] for r in rows[a.limit:]})
+            rows = rows[:a.limit]
+        op = out / f"{tag}.trials.jsonl"
+        done = set()
+        if op.exists():
+            done = {json.loads(l)["trial"] for l in open(op) if '"judge_error"' not in l}
+        (out / f"{tag}.rejudge.json").write_text(json.dumps(meta, indent=1, default=str))
+        jobs = [(r, a.board, cell["id"], facts, str(tmp / f"{tag}.t{r['trial']}")) for r in rows
+                if r["trial"] not in done]
+        with ProcessPoolExecutor(max_workers=a.batch) as pool:
+            for rec in pool.map(judge_one, jobs):
+                with open(op, "a") as fh:
+                    fh.write(json.dumps(rec, default=str) + "\n")
+    return 0
+
+
+def stored_facts(search_dir, board, fallback_dir=None):
+    """The facts a stored search judged `board` with, as one haslam.intent facts dict: the facts its Pareto files
+    record (the cells' datasheet thermal facts) plus each cell's operating point as it was resolved then
+    (cells.<id>.I_out_A, V_in_V, V_out_V, f_sw_Hz from the stored operating_point), so an evaluator whose default
+    loads differ still judges the same operating point. A board with no Pareto file (a search that did not
+    finish): fallback_dir/<board>.facts.json as it stands. (facts, source) or (None, why)."""
+    out, n = {}, 0
+    for pj in sorted(Path(search_dir).glob(f"{board}.*.pareto.json")):
+        d = json.loads(pj.read_text())
+        if d.get("board") != board:
+            continue
+        n += 1
+        for sec, items in (d.get("facts") or {}).items():
+            for k, v in items.items():
+                out.setdefault(sec, {}).setdefault(k, {}).update(v) if isinstance(v, dict) else out.setdefault(sec, {}).update({k: v})
+        op = d.get("operating_point") or {}
+        c = out.setdefault("cells", {}).setdefault(d["cell"], {})
+        for key, src in (("I_out_A", "I"), ("V_in_V", "V"), ("V_out_V", "V_out"), ("f_sw_Hz", "f")):
+            if op.get(src) is not None:
+                c.setdefault(key, op[src])
+        c.setdefault("why", "the operating point the stored search resolved (its Pareto file's operating_point)")
+    if n:
+        return out, "stored search"
+    fb = Path(fallback_dir) / f"{board}.facts.json" if fallback_dir else None
+    if fb and fb.exists():
+        d = json.loads(fb.read_text())
+        return d.get("facts", d), str(fb)
+    return None, "no Pareto file and no fallback facts"
+
+
+def facts_cmd(a):
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for board in a.boards:
+        f, src = stored_facts(a.search_dir, board, a.fallback)
+        print(board, "<-", src)
+        if f is not None:
+            (out / f"{board}.facts.json").write_text(json.dumps(f, indent=1))
+    return 0
+
+
+# ---- report (arithmetic only) ----
+
+def _human(dirs, board, cell):
+    for d in dirs if isinstance(dirs, (list, tuple)) else [dirs]:
+        p = Path(d) / f"{board}.human.jsonl"
+        if p.exists():
+            for line in open(p):
+                r = json.loads(line)
+                if r.get("arm") == "human" and "error" not in r and cell in (r.get("cells") or {}):
+                    return r["cells"][cell]
+    return None
+
+
+def cell_table(rows, yard, objectives, tol, k_dev=None, human_cap=True):
+    """Feasible set, Pareto set, binding limits and the lowest feasible watts of judged trial records against the
+    yardstick view `yard` (compact scoreboard cell). human_cap False: limits capped at 1 (no yardstick term)."""
+    import search as S
+    from haslam.stage import terms as T
+    ref_u = dict((yard or {}).get("limit_u") or {}) if human_cap else {}
+    feas, bind = [], {}
+    for r in rows:
+        u = r.get("limit_u") or {}
+        r["_watts"] = r["cost_W"] if k_dev is None else T.cost_from_terms(r.get("terms") or {}, k_dev)
+        r["_margin"] = S.margin_u(u, ref_u)
+        r["_excess"] = S._limits_ok(u, ref_u, S.OTHER, tol)
+        b = max(S.OTHER, key=lambda k: (u.get(k) or 0.0) / max(1.0, ref_u.get(k, 0.0)))
+        r["_bind"] = b if u.get(b) else None
+        bind[r["_bind"]] = bind.get(r["_bind"], 0) + 1
+        if r.get("drc_excess", 1) == 0 and r["_excess"] <= 0 and r["_watts"] is not None:
+            feas.append(r)
+    pts = []
+    for r in feas:
+        got = dict(watts=r["_watts"], emission=r.get("emission_u", 0.0), margin=r["_margin"],
+                   resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"]))
+        pts.append(tuple(got[o] for o in objectives))
+    par = [feas[i] for i in S.nondominated(pts)]
+    best = min(feas, key=lambda r: r["_watts"]) if feas else None
+    yw = None
+    if yard:
+        yw = yard.get("cost_W") if k_dev is None else T.cost_from_terms(T.compact_terms(yard), k_dev)
+    return dict(judged=len(rows), feasible=len(feas), pareto=sorted(r["trial"] for r in par), binding=bind,
+                best_trial=best and best["trial"], best_W=best and best["_watts"], human_W=yw,
+                ratio=(best["_watts"] / yw) if best and yw else None,
+                infeasible_by={k: sum(1 for r in rows if r.get("drc_excess", 1) == 0 and r["_excess"] > 0
+                                      and r["_bind"] == k) for k in S.OTHER},
+                pareto_rows=par, feasible_rows=feas)
+
+
+def exchange_rate(par_rows):
+    """Watts per mm^2 of displaced routing along the feasible Pareto set: from the lowest-watts member to the next
+    member using less routing room, the smallest dW / dR (integrate.exchange_rate's rule); None without one."""
+    if not par_rows:
+        return None
+    best = min(par_rows, key=lambda r: r["_watts"])
+    r0 = (best.get("resources") or {}).get("objective_mm2")
+    out = None
+    for r in par_rows:
+        rr = (r.get("resources") or {}).get("objective_mm2")
+        if r is best or rr is None or r0 is None or rr >= r0:
+            continue
+        lam = (r["_watts"] - best["_watts"]) / (r0 - rr)
+        out = lam if out is None else min(out, lam)
+    return out
+
+
+def report(a):
+    import search as S
+    out = Path(a.out_dir)
+    ks = [float(x) for x in a.k_dev.split(",") if x]
+    res = []
+    for mp in sorted(out.glob("*.rejudge.json")):
+        meta = json.loads(mp.read_text())
+        board, cell = meta["board"], meta["cell"]
+        tag = mp.name[:-len(".rejudge.json")]
+        old = stored_trials(Path(a.search_dir) / f"{tag}.trials.jsonl")
+        new = [json.loads(l) for l in open(out / f"{tag}.trials.jsonl")] if (out / f"{tag}.trials.jsonl").exists() else []
+        new = [r for r in new if r.get("cost_W") is not None]
+        pj = Path(a.search_dir) / f"{tag}.pareto.json"
+        par = json.loads(pj.read_text()) if pj.exists() else {}
+        objectives = par.get("objectives") or list(S.OBJECTIVES)
+        y_old = _human(a.human, board, cell) or dict((par.get("yardstick") or {}))
+        y_new = _human(a.human_new, board, cell)
+        row = dict(board=board, cell=cell, not_rejudged=meta.get("not_rejudged") or [],
+                   failed=[r.get("trial") for r in (json.loads(l) for l in open(out / f"{tag}.trials.jsonl"))
+                           if r.get("judge_error")] if (out / f"{tag}.trials.jsonl").exists() else [],
+                   operating_point=(meta.get("operating_point_stored"), meta.get("operating_point_now")),
+                   yard_old=dict(cost_W=(y_old or {}).get("cost_W"), limit_u=(y_old or {}).get("limit_u")),
+                   yard_new=dict(cost_W=(y_new or {}).get("cost_W"), limit_u=(y_new or {}).get("limit_u")))
+        strip = lambda t: {k: v for k, v in t.items() if not k.endswith("_rows")}   # noqa: E731
+        row["before"] = strip(cell_table(old, y_old, objectives, a.tol))
+        t_new = cell_table(new, y_new, objectives, a.tol)
+        row["after"] = strip(t_new)
+        row["after_cap1"] = strip(cell_table(new, y_new, objectives, a.tol, human_cap=False))
+        row["k_dev"] = {}
+        for k in ks:
+            t = cell_table(new, y_new, objectives, a.tol, k_dev=k)
+            row["k_dev"][str(k)] = dict(strip(t), exchange_W_per_mm2=exchange_rate(t["pareto_rows"]),
+                                        loop_share=(lambda r: (k * (r["terms"].get("loss.loop") or 0.0)) / r["_watts"]
+                                                    if r and r["_watts"] else None)(
+                                            min(t["feasible_rows"], key=lambda r: r["_watts"]) if t["feasible_rows"] else None))
+        res.append(row)
+    (out / "report.json").write_text(json.dumps(res, indent=1, default=str))
+    f = lambda x, n=3: "—" if x is None else f"{x:.{n}g}"   # noqa: E731
+    print("| board.cell | judged old/new | feasible old/new (new, cap 1) | Pareto old -> new | binding old -> new | "
+          "best/human old -> new | not re-judged |")
+    print("|---|---|---|---|---|---|---|")
+    for r in res:
+        b, n = r["before"], r["after"]
+        bb = lambda t: ", ".join(f"{k} {v}" for k, v in sorted(t["binding"].items(), key=lambda kv: -kv[1]))  # noqa: E731
+        print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {b['judged']}/{n['judged']} | "
+              f"{b['feasible']}/{n['feasible']} ({r['after_cap1']['feasible']}) | {b['pareto']} -> {n['pareto']} | "
+              f"{bb(b)} -> {bb(n)} | {f(b['ratio'])} -> {f(n['ratio'])} | {len(r['not_rejudged'])} |")
+    print("\nK_DEV sensitivity (re-judged trials; pick = lowest-watts feasible Pareto member):\n")
+    print("| board.cell | " + " | ".join(f"k={k:g}: pick, W, best/human, loop share, W/mm2" for k in ks) + " |")
+    print("|---|" + "---|" * len(ks))
+    for r in res:
+        cs = []
+        for k in ks:
+            t = r["k_dev"][str(k)]
+            cs.append(f"t{t['best_trial']}, {f(t['best_W'])}, {f(t['ratio'])}, {f(t['loop_share'], 2)}, "
+                      f"{f(t['exchange_W_per_mm2'])}")
+        print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | " + " | ".join(cs) + " |")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    j = sub.add_parser("judge")
+    j.add_argument("out_dir")
+    j.add_argument("search_dir")
+    j.add_argument("board")
+    j.add_argument("--cells", default="")
+    j.add_argument("--batch", type=int, default=2)
+    j.add_argument("--only", default="all", choices=("all", "front"))
+    j.add_argument("--limit", type=int, default=0)
+    j.add_argument("--facts", required=True, help="facts JSON (rejudge.py facts): the stored search's own")
+    fc = sub.add_parser("facts")
+    fc.add_argument("out_dir")
+    fc.add_argument("search_dir")
+    fc.add_argument("boards", nargs="+")
+    fc.add_argument("--fallback", default="", help="folder of <board>.facts.json for boards with no Pareto file")
+    r = sub.add_parser("report")
+    r.add_argument("out_dir")
+    r.add_argument("search_dir")
+    r.add_argument("--human", required=True)
+    r.add_argument("--human-new", required=True)
+    r.add_argument("--tol", type=float, default=0.02)
+    r.add_argument("--k-dev", default="1,2,2.5")
+    a = ap.parse_args(argv)
+    return dict(judge=judge, report=report, facts=facts_cmd)[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""tools/research/power/rejudge.py: the arithmetic that rebuilds feasible sets and Pareto fronts from re-judged trials."""
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "research", "power"))
+import rejudge as RJ  # noqa: E402
+import search as S  # noqa: E402
+
+def test_rejudge_tables_and_stored_facts(tmp_path):
+    row = lambda t, w, loop, u, res, **kw: dict(trial=t, fidelity="full", cost_W=w, board="b", drc_excess=0,  # noqa: E731
+                                                terms={"loss.loop": loop, "loss.copper": w - loop}, limit_u=u,
+                                                emission_u=0.0, resources=dict(objective_mm2=res), **kw)
+    yard = dict(cost_W=0.010, limit_u={"overshoot": 2.0, "pickup": 300.0},
+                cost_terms={"loss.loop": [0.004]}, board_terms={"loss.copper": [dict(typ=0.006)]})
+    rows = [row(0, 0.008, 0.001, {"overshoot": 1.5, "pickup": 200.0}, 5.0),
+            row(1, 0.006, 0.005, {"overshoot": 2.5, "pickup": 10.0}, 9.0),          # over the human's overshoot
+            row(2, 0.009, 0.001, {"overshoot": 0.5, "pickup": 0.5}, 2.0)]
+    t = RJ.cell_table(rows, yard, list(S.OBJECTIVES), 0.02)
+    assert (t["judged"], t["feasible"], t["best_trial"]) == (3, 2, 0) and t["pareto"] == [0, 2]
+    assert t["ratio"] == pytest.approx(0.8) and t["infeasible_by"]["overshoot"] == 1
+    assert t["binding"] == {"overshoot": 3}                                  # u / max(1, human u): pickup is far inside
+    # the same trials with every limit capped at 1 (no human term): only trial 2 stands
+    t1 = RJ.cell_table(rows, yard, list(S.OBJECTIVES), 0.02, human_cap=False)
+    assert t1["feasible"] == 1 and t1["best_trial"] == 2 and t1["binding"] == {"pickup": 2, "overshoot": 1}
+    # K_DEV re-prices loss.loop on trials and yardstick alike
+    t2 = RJ.cell_table(rows, yard, list(S.OBJECTIVES), 0.02, k_dev=2.0)
+    assert t2["best_W"] == pytest.approx(0.009) and t2["human_W"] == pytest.approx(0.014)
+    assert RJ.exchange_rate(t["pareto_rows"]) == pytest.approx((0.009 - 0.008) / (5.0 - 2.0))
+    # the trials that can be on the front once pickup is re-read: dominated ones are left out
+    rows.append(row(3, 0.02, 0.001, {"overshoot": 1.9, "pickup": 0.1}, 20.0))
+    assert RJ.front_without_pickup(rows, yard["limit_u"], list(S.OBJECTIVES)) == {0, 1, 2}
+    # the facts a stored search judged with: its Pareto files' facts and operating points, one dict per board
+    (tmp_path / "bd.cell_buck_U1.pareto.json").write_text(json.dumps(dict(
+        board="bd", cell="cell:buck:U1", facts={"parts": {"U1": {"R_on_ohm": 0.1}}},
+        operating_point=dict(I=1.2, V=12.0, V_out=5.0, f=1e6, D=0.4))))
+    f, src = RJ.stored_facts(tmp_path, "bd")
+    assert src == "stored search" and f["parts"]["U1"]["R_on_ohm"] == 0.1
+    assert {k: f["cells"]["cell:buck:U1"][k] for k in ("I_out_A", "V_in_V", "V_out_V", "f_sw_Hz")} == \
+        dict(I_out_A=1.2, V_in_V=12.0, V_out_V=5.0, f_sw_Hz=1e6)
+    assert RJ.stored_facts(tmp_path, "other")[0] is None
