@@ -52,12 +52,12 @@ def cmd_doctor(a):
         ok = ok and not line.startswith("FAIL")
     # Only --command methods need the sandbox, so a missing bwrap is a warning, not a failure.
     bwrap = shutil.which("bwrap")
-    works = bwrap and subprocess.run([bwrap, "--ro-bind", "/", "/", "--dev", "/dev", "--unshare-net", "true"],
+    works = bwrap and subprocess.run([bwrap, "--ro-bind", "/", "/", "--dev", "/dev", "--clearenv", "--unshare-net", "true"],
                                      capture_output=True, timeout=30).returncode == 0
     if works:
         print(f"ok   sandbox (bwrap): {bwrap}")
     else:
-        print("WARN sandbox (bwrap): " + ("cannot create namespaces here" if bwrap else "not installed")
+        print("WARN sandbox (bwrap): " + ("cannot create namespaces here, or older than 0.5" if bwrap else "not installed")
               + "; --command methods need it, or --no-sandbox (results then marked unsandboxed)")
     print("design pipeline" + (" (--pipeline: required)" if a.pipeline else " (warnings unless --pipeline)") + ":")
     for status, name, msg in doctor.pipeline_checks(strict=a.pipeline):

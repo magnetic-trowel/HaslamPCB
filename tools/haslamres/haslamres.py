@@ -27,7 +27,6 @@ Store (default ~/haslam-baselines, $HASLAM_RESULTS): see tools/haslamres/README.
 """
 import argparse
 import csv
-import glob
 import gzip
 import hashlib
 import json
@@ -35,9 +34,11 @@ import math
 import os
 import re
 import resource
+import shlex
 import shutil
 import signal
 import sqlite3
+import stat
 import statistics
 import subprocess
 import sys
@@ -84,20 +85,22 @@ def git(repo, *args):
     return sh(["git", "-C", repo, *args])
 
 
+_REMOTE_TIPS = {}
+
+
 def on_remote(repo, commit):
-    """Whether anyone can fetch `commit`: a remote branch contains it, or a tag pushed to origin does
-    (finished branches are kept as archive/* tags, and their commits stay linkable)."""
-    if git(repo, "branch", "-r", "--contains", commit):
-        return True
-    tags = set(git(repo, "tag", "--contains", commit).split())
-    if not tags:
-        return False
-    try:
-        remote = {l.split("refs/tags/", 1)[1] for l in git(repo, "ls-remote", "--tags", "origin").splitlines()
-                  if "refs/tags/" in l and not l.endswith("^{}")}
-    except subprocess.CalledProcessError:
-        return False
-    return bool(tags & remote)
+    """Whether anyone can fetch `commit`: a branch or tag origin has now contains it (finished branches are kept as
+    archive/* tags, and their commits stay linkable). Origin is asked once per repo and process (git ls-remote); local
+    remote-tracking refs are no proof, the branch may be deleted or rewritten since. A tip not fetched here does not count."""
+    if repo not in _REMOTE_TIPS:
+        try:
+            _REMOTE_TIPS[repo] = {l.split()[0] for l in git(repo, "ls-remote", "origin").splitlines() if "\trefs/" in l}
+        except subprocess.CalledProcessError as ex:
+            print(f"cannot ask origin of {repo} which commits it has: {ex.stderr.strip()}", file=sys.stderr)
+            _REMOTE_TIPS[repo] = set()
+    # every local ref (any namespace) whose tip contains commit, peeled tags too, against origin's tips
+    have = set(git(repo, "for-each-ref", "--contains", commit, "--format=%(objectname) %(*objectname)").split())
+    return bool(have & _REMOTE_TIPS[repo])
 
 
 def sha256_file(path):
@@ -239,8 +242,26 @@ def _snapshot(top):
     return sha
 
 
+_FROZEN = set()
+
+
 def code_dir(commit):
-    return STORE / "code" / f"{HARNESS_REPO}@{commit[:12]}"
+    """The frozen checkout of the harness repo at commit. Once it exists it is checked (once per process) to be at commit
+    with no change to a tracked file: jobs, reports and timers all find their code here, and a stray edit or `git checkout`
+    in it would change what runs under the same method id and commit link. Untracked files are left out: jobs run with
+    the checkout as their cwd and tools may drop files there; code at commit does not import them."""
+    d = STORE / "code" / f"{HARNESS_REPO}@{commit[:12]}"
+    if commit not in _FROZEN and d.exists():
+        try:
+            head, dirty = git(d, "rev-parse", "HEAD"), git(d, "status", "--porcelain", "--untracked-files=no")
+        except subprocess.CalledProcessError as ex:
+            head, dirty = None, ex.stderr
+        if not head or not head.startswith(commit) or dirty:
+            raise SystemExit(f"refused: the frozen checkout {d} is not {commit} as committed: HEAD {head}"
+                             + (f", changed:\n{dirty}" if dirty else "") + "\nDo this: find who changed it, then restore it "
+                             f"with `git -C {d} checkout --detach -f {commit}` (frozen code is never edited in place).")
+        _FROZEN.add(commit)
+    return d
 
 
 def ensure_harness(commit, haslam=False, venv=True):
@@ -308,6 +329,53 @@ def find_method(key):
     raise SystemExit(f"{key!r} names {len(hits)} methods ({', '.join(m['id'] for m in hits)}): use an id")
 
 
+FORK_RE = re.compile(r"haslam-freerouting-fork-([0-9a-f]{7,40})")   # a fork build, as install_freerouting_fork.sh names it
+_INSTALLS = {}
+
+
+def install_identity(binary):
+    """{sha256, source_commit} of the Freerouting install `binary` launches: the folder above its bin/ (else its own folder;
+    a bare jar alone). sha256 covers every file's path and content there (launcher, jars, bundled runtime, .cfg, VERSION; a
+    link by its target), so any change to what runs changes it. Jars built from one commit differ byte-wise between hosts
+    (the build date is embedded: haslambench.tools.freerouting_identity), so sha256 names this host's copy and is what a
+    job checks before it runs; source_commit (the fork's VERSION) is what compares across hosts. Once per process."""
+    b = Path(binary)
+    if str(b) not in _INSTALLS:
+        root = b.parent.parent if b.parent.name == "bin" else b.parent
+        bare = b.suffix == ".jar" and root == b.parent
+        paths = [b] if bare else sorted(Path(dp) / n for dp, ds, fs in os.walk(root) for n in ds + fs)
+        h = hashlib.sha256()
+        for p in paths:
+            if p.is_symlink():
+                h.update(f"{p.relative_to(root)}\0->{os.readlink(p)}\0".encode())
+            elif p.is_file():
+                h.update(f"{p.relative_to(root)}\0{sha256_file(p)}\0".encode())
+        v = root / "VERSION"
+        _INSTALLS[str(b)] = dict(sha256=h.hexdigest(), source_commit=(v.read_text(errors="replace").split() or [None])[0]
+                                 if v.is_file() and not bare else None)
+    return _INSTALLS[str(b)]
+
+
+def check_installs(m):
+    """Before a method runs: every Freerouting install it recorded is as it was (install_identity), so a reinstalled or
+    edited router fails the job instead of running under the same id. A method registered before whole installs were
+    hashed has only its binary's first jar recorded (binary_sha256): that is checked."""
+    bad = [p for p, want in (m.get("installs") or {}).items() if install_identity(p)["sha256"] != want["sha256"]]
+    r = m["recipe"]["runner"]
+    if r.get("binary_sha256"):
+        b = Path(m["binary"])
+        jar = next(iter(sorted((b.parent.parent if b.parent.name == "bin" else b.parent).glob("lib/**/*.jar"))), b)
+        try:
+            ok = sha256_file(jar) == r["binary_sha256"]
+        except OSError:
+            ok = False
+        bad += [] if ok else [str(jar)]
+    if bad:
+        raise SystemExit(f"refused: method {m['name']!r} {m['id']}: {', '.join(bad)} changed since it was registered.\n"
+                         "Do this: put back what was registered, or run its `haslamres method add` again to record the "
+                         "install as it is now (a --command method keeps its id; an adapter method gets a new one).")
+
+
 def cmd_method_add(a):
     comps = dict(resolve_code(s, a.allow_dirty) for s in a.code or [])
     harness = a.harness or "HEAD"
@@ -316,20 +384,29 @@ def cmd_method_add(a):
                                                  else f"harness={main_repo()}", a.allow_dirty)[1])
     kicad = kicad_version()
     params = dict(kv.split("=", 1) for kv in a.param or [])
+    installs = {}
     if a.reference:
         runner = dict(type="reference")
         kind, params = "route", {}
     elif a.command:
         runner = dict(type="command", template=a.command)
         kind = a.kind
+        # the fork builds it names (the template, or a probe command in its params) are checked before each run
+        forks = [HASLAM_HOME / f"haslam-freerouting-fork-{c}" / "bin" / "freerouting"
+                 for c in sorted(set(FORK_RE.findall(" ".join([a.command, *(a.param or [])]))))]
+        missing_ = [str(f) for f in forks if not f.is_file()]
+        if missing_:
+            raise SystemExit(f"{', '.join(missing_)}: not installed (tools/research/routing/install_freerouting_fork.sh)")
+        installs = {str(f): install_identity(f) for f in forks}
     else:
         if not a.binary:
             raise SystemExit("--binary is required for an adapter method")
         binary = Path(os.path.abspath(os.path.expanduser(a.binary)))
+        if not binary.is_file():
+            raise SystemExit(f"--binary {binary}: no such file")
         root = binary.parent.parent if binary.parent.name == "bin" else binary.parent
-        jar = next(iter(sorted(root.glob("lib/**/*.jar"))), None) or (binary if binary.suffix == ".jar" else None)
-        runner = dict(type="haslambench-adapter", adapter=a.adapter,
-                      binary_sha256=sha256_file(jar if jar else binary), binary_file=(jar or binary).name)
+        installs = {str(binary): install_identity(binary)}
+        runner = dict(type="haslambench-adapter", adapter=a.adapter, install_sha256=installs[str(binary)]["sha256"])
         kind = a.kind
         params.setdefault("timeout_s", str(a.timeout))
         params.setdefault("java_heap", "auto-v1")  # -Xmx from board size (see heap_gb)
@@ -341,11 +418,14 @@ def cmd_method_add(a):
     if path.exists():
         m = read_json(path)
         print(f"already registered: {mid} {m['name']!r}")
+        if runner["type"] == "command" and installs != (m.get("installs") or {}):   # its id does not name the builds' bytes
+            write_json(path, dict(m, installs=installs))
+            print(f"recorded its Freerouting installs as they are now: {json.dumps(installs)}")
         return mid
     m = dict(schema=SCHEMA, id=mid, name=a.name, slug=slugify(a.name), description=a.description or "",
-             created=now(), recipe=recipe, code=comps, build=a.build)
+             created=now(), recipe=recipe, code=comps, build=a.build, **({"installs": installs} if installs else {}))
     if runner["type"] == "haslambench-adapter":  # keep a copy of the exact binary, so the method can run again later
-        dest = STORE / "bins" / f"{slugify(a.name)}-{runner['binary_sha256'][:8]}"
+        dest = STORE / "bins" / f"{slugify(a.name)}-{runner['install_sha256'][:8]}"
         if not dest.exists():
             tmp = dest.with_name(dest.name + ".tmp")
             shutil.rmtree(tmp, ignore_errors=True)
@@ -357,6 +437,7 @@ def cmd_method_add(a):
             os.replace(tmp, dest)
         bare_jar = root == binary.parent and binary.suffix == ".jar"
         m["binary"] = str(dest / (binary.name if bare_jar else binary.relative_to(root)))
+        m["installs"] = {m["binary"]: installs[str(binary)]}   # the copy is what runs, and what check_installs re-hashes
         m["binary_source"] = str(binary)
         try:
             out = subprocess.run([m["binary"], "--help"], capture_output=True, text=True, timeout=120).stdout
@@ -490,8 +571,14 @@ def contents_of(bid, tid):
 
 
 def record_content(bid, tid, harness, content):
+    """Record the content of task tid as harness prepared it. From DETERMINISTIC_SPEC on a harness prepares one task
+    the same every time, so a different content is a corrupt or planted preparation: refused, never recorded over."""
     p = board_dir(bid) / "tasks" / tid / "content.json"
-    if content and p.parent.is_dir() and contents_of(bid, tid).get(harness) != content:
+    old = contents_of(bid, tid).get(harness)
+    if old and content and old != content and (harness_task_spec(harness) or 0) >= DETERMINISTIC_SPEC:
+        raise SystemExit(f"{bid}: task {tid} as {harness[:7]} prepares it has content {content}, not the {old} recorded: "
+                         "the preparation is corrupt or was tampered with")
+    if content and p.parent.is_dir() and old != content:
         write_json(p, dict(contents_of(bid, tid), **{harness: content}))
 
 
@@ -638,7 +725,12 @@ def _fill(need, cost, k):
 
 
 # ------------------------------------------------------------------ experiments
+NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")   # experiment and arm names: directory names, queue owners, unit names
+
+
 def exp_dir(name):
+    if not NAME_RE.fullmatch(name):
+        raise SystemExit(f"experiment name {name!r}: letters, digits, - _ . (not starting with - _ .)")
     return STORE / "experiments" / name
 
 
@@ -656,6 +748,22 @@ def exp_env(a):
     return env
 
 
+def session():
+    """The agent session this process acts for (a haslamq job: the session that queued it); None for a person or a timer."""
+    return os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID")
+
+
+def save_exp(a, e):
+    """Rewrite an existing experiment's experiment.json. Sessions share this host: only the session that created it may
+    change it (one session's `exp submit --tier --cpu-cap` rewrote another's), unless --override-session says so.
+    A person or a timer (no session) may."""
+    me = session()
+    if e.get("session") and me and me != e["session"] and not getattr(a, "override_session", False):
+        raise SystemExit(f"refused: experiment {a.name} belongs to session {e['session']}, not this one ({me}).\n"
+                         "Do this: leave it to that session (haslamq note it); --override-session if it must change here.")
+    write_json(exp_dir(a.name) / "experiment.json", e)
+
+
 def load_exp(name):
     e = read_json(exp_dir(name) / "experiment.json")
     if not e:
@@ -663,15 +771,30 @@ def load_exp(name):
     return e
 
 
-# Experiment tiers (docs/topics/verification/experiment-tiers.md): a sprint campaign is small and on cheap
-# boards; the other tiers lift both limits and are recorded in experiment.json.
-TIERS = {"sprint": dict(total_cpu_h=40.0, board_cpu_h=0.5), "ladder": None, "canary": None}
+# Experiment tiers (docs/topics/verification/experiment-tiers.md): a sprint campaign runs on cheap boards; the
+# other tiers lift the per-board limit, which is recorded with the session that did it (overridden). There is no
+# limit on the total: the guard prints the estimate and the session sizes the experiment.
+TIERS = {"sprint": dict(board_cpu_h=0.5), "ladder": None, "canary": None}
+
+
+def overridden(e, what, reason=None):
+    """e with one more `overrides` entry: a tier limit lifted on purpose, by whom (the session; None: a person or a
+    timer), when and why. The report header lists them."""
+    return dict(e, overrides=e.get("overrides", []) + [dict(what=what, **({"reason": reason} if reason else {}),
+                                                            session=session(), when=now())])
+
+
+def reason_arg(s):
+    """argparse type of an override's reason: a lifted limit must say why."""
+    if not s.strip():
+        raise argparse.ArgumentTypeError("needs the reason (why the question needs it), recorded in experiment.json")
+    return s
 
 
 def control_costs(method_id, boards):
     """board -> mean CPU-h per run of one method on it, from its stored runs (run.json, not the index): the
     stored control's own single-attempt runs, the cost a sprint arm of the same base recipe is priced at.
-    Boards without such a run are left out (the guard falls back to their history)."""
+    Boards without such a run are left out (board_pricer falls back to their history)."""
     out = {}
     for b in boards:
         if not board_dir(b).exists():
@@ -683,64 +806,83 @@ def control_costs(method_id, boards):
     return out
 
 
-def board_prices(boards, costs):
-    """(known, hist, est): known = board -> CPU-h per method-run from `costs` (the control's own runs) or else
-    its history in the index, for the boards that have either; hist and est as suites.history/estimator.
-    None without an index and without costs."""
+def board_pricer(costs=None):
+    """price(board) -> (CPU-h per method-run or None, source), the one pricing of the guard and --skip-over-cap: the
+    stored control's own runs (`costs`, control_costs); else the board's history in the index (suites.history); else, for
+    a board whose jobs were killed (incomplete/ records, never in the history: a board whose jobs always die would
+    otherwise look new), the longest killed attempt (its CPU, else its wall time) or its footprint band's mean if that
+    is more, None when no killed attempt recorded a time; else its footprint band's mean (suites.estimator). None
+    without an index with history. Unknown is not cheap: the guard counts a None board as over the per-board limit."""
     import suites
-    index = STORE / "index.sqlite"
-    if index.exists():
-        c = suites.open_index(index)
+    costs, hist, est = costs or {}, {}, None
+    if (STORE / "index.sqlite").exists():
+        c = suites.open_index(STORE / "index.sqlite")
         hist = suites.history(c)
-        est = suites.estimator(hist, dict(c.execute("SELECT id, footprints FROM boards")))
+        est = suites.estimator(hist, dict(c.execute("SELECT id, footprints FROM boards"))) if hist else None
         c.close()
-    elif costs:
-        hist, est = {}, (lambda b: (0.0, False))
-    else:
-        return None
-    return {b: costs.get(b, hist.get(b)) for b in boards if b in costs or b in hist}, hist, est
+
+    def price(b):
+        if b in costs:
+            return costs[b], "control"
+        if b in hist:
+            return hist[b], "history"
+        band = est(b)[0] if est else None
+        killed = [r for p in sorted((board_dir(b) / "incomplete").glob("*/run.json")) for r in [read_json(p) or {}]
+                  if str(r.get("status")).startswith("killed_")]
+        if killed:
+            ts = [t / 3600 for r in killed for t in [method_cpu_s(r) or r.get("runtime_s")] if t]
+            return (max(ts + [band or 0.0]) if ts else None), "killed"
+        return band, "size"
+    return price
 
 
-def tier_guard(tier, runs, what, costs=None, over_cap=None, arms=1):
-    """Print the CPU-hours `what` is estimated to cost and exit unless it fits its tier. runs: board ->
-    method-runs to make. A board costs `costs[board]` (CPU-h per method-run from the stored control's own
-    runs, control_costs) when given; else its mean CPU-h per method-run in the index (suites.history); one
-    with neither, the mean of its footprint band, and the per-board limit does not apply to it.
-    over_cap: the reason the per-board limit is lifted (a board the question needs is over it); recorded by
-    the caller. arms: treatment arms in the campaign; the total limit is per arm. Returns
-    dict(cpu_h, over) for the record, or None without an index."""
-    costs = costs or {}
-    priced = board_prices(runs, costs)
-    if priced is None:
-        print(f"{what}: no {STORE / 'index.sqlite'}, so no CPU estimate and no check of tier {tier}; `haslamres index` builds it")
-        return None
-    known, hist, est = priced
-    cost = lambda b: costs[b] if b in costs else est(b)[0]  # noqa: E731
-    total = sum(cost(b) * n for b, n in runs.items())
-    src = (f"{sum(b in costs for b in runs)} from the control's own runs, "
-           f"{sum(b not in costs and b in hist for b in runs)} from board history, the others by size") if costs \
-        else f"{sum(b in hist for b in runs)} with history, the others by size"
-    print(f"{what}: estimated {total:.1f} CPU-h from board history ({sum(runs.values())} method-runs on {len(runs)} boards, "
-          f"{src}); tier {tier}")
+def cost_weight(m, base):
+    """A method-run's cost in runs of `base` (the method boards are priced from): the ratio of their CPU ceilings
+    (timeout_s x parallel) when the method's is larger, e.g. an arm with --param parallel=8 over a one-thread control;
+    else 1. --set settings cannot be priced ahead. 0 for the human reference."""
+    if m["recipe"]["runner"]["type"] == "reference":
+        return 0
+
+    def ceiling(x):
+        p = x["recipe"].get("params") or {}
+        return float(p.get("timeout_s", 900)) * int(p.get("parallel", 1))
+    return max(1.0, ceiling(m) / ceiling(base)) if base else 1.0
+
+
+def tier_guard(tier, runs, what, costs=None, over_cap=None):
+    """Print the CPU-hours `what` is estimated to cost and exit if a board is over its tier's per-board limit. runs:
+    board -> method-runs to make (cost_weight: in runs of the method boards are priced from); each board priced by
+    board_pricer(costs); a board without a price counts as over the limit. over_cap: the reason the per-board limit is
+    lifted (a board the question needs is over it); recorded by the caller. Returns dict(cpu_h, over) for the record."""
+    price = board_pricer(costs)
+    p = {b: price(b) for b, n in runs.items() if n}
+    total = sum(c * runs[b] for b, (c, _) in p.items() if c is not None)
+    src = Counter(s for c, s in p.values() if c is not None)
+    unpriced = sum(c is None for c, _ in p.values())
+    print(f"{what}: estimated {total:.1f} CPU-h ({sum(runs.values()):g} method-runs on {len(p)} boards: "
+          + ", ".join(f"{src[k]} {lab}" for k, lab in (("control", "from the control's own runs"), ("history", "from board history"),
+                                                       ("killed", "from killed runs"), ("size", "by size")) if src[k])
+          + (f"{', ' if src else ''}{unpriced} unpriced" if unpriced else "") + f"); tier {tier}")
     lim = TIERS[tier]
-    over = sorted((b for b, n in runs.items() if n and known.get(b, 0) > (lim or {}).get("board_cpu_h", math.inf)),
-                  key=lambda b: (-known[b], b))
-    rec = dict(cpu_h=round(total, 1), over={b: round(known[b], 2) for b in over})
     if not lim:
-        return rec
-    cap_total = lim["total_cpu_h"] * max(1, arms)
+        print(f"{what}: tier {tier} has no limits; that it passed sprint first is not checked (the tier is recorded with "
+              "the session that set it)")
+        return dict(cpu_h=round(total, 1), over={})
+    cost = lambda b: math.inf if p[b][0] is None else p[b][0]  # noqa: E731
+    show = lambda b, nd: f"{b} {'?' if p[b][0] is None else f'{p[b][0]:.{nd}f}'}"  # noqa: E731
+    over = sorted((b for b in p if cost(b) > lim["board_cpu_h"]), key=lambda b: (-cost(b), b))
+    rec = dict(cpu_h=round(total, 1), over={b: None if p[b][0] is None else round(p[b][0], 2) for b in over})
     if over and over_cap:
         print(f"{what}: the per-board limit of {lim['board_cpu_h']:g} CPU-h is lifted for {len(over)} boards "
-              f"({', '.join(f'{b} {known[b]:.2f}' for b in over[:5])}{', ...' if len(over) > 5 else ''}): {over_cap}")
+              f"({', '.join(show(b, 2) for b in over[:5])}{', ...' if len(over) > 5 else ''}): {over_cap}")
         over = []
-    if total > cap_total or over:
-        worst = f" and {len(over)} boards are over ({', '.join(f'{b} {known[b]:.1f}' for b in over[:3])}{', ...' if len(over) > 3 else ''})"
-        per = f" ({lim['total_cpu_h']:g} per treatment arm, {arms} arms)" if arms > 1 else ""
-        raise SystemExit(f"refused: tier {tier} allows {cap_total:g} CPU-h in all{per} and {lim['board_cpu_h']:g} CPU-h per "
-                         f"method-run on a board; this is {total:.1f} CPU-h{worst if over else ''}.\n"
-                         "Do this: run it on bench/suites/sprint-frontier.txt or sprint-quality.txt (--boards @FILE) with fewer "
-                         "methods or attempts (haslamres sprint: --skip-over-cap leaves the boards over the limit out; "
-                         "--allow-over-cap \"REASON\" keeps them when the question needs them, and the reason is recorded); "
+    if over:
+        raise SystemExit(f"refused: tier {tier} allows {lim['board_cpu_h']:g} CPU-h per method-run on a board; {len(over)} "
+                         f"boards are over ({', '.join(show(b, 1) for b in over[:3])}{', ...' if len(over) > 3 else ''}).\n"
+                         "Do this: run it on bench/suites/sprint-frontier.txt or sprint-quality.txt (--boards @FILE) "
+                         "(haslamres sprint: --skip-over-cap leaves the boards over the limit out; "
+                         "--allow-over-cap \"REASON\" keeps them when the question needs them, and the reason is recorded; "
+                         "a board priced ? has no run, killed run or index estimate: `haslamres index` builds the index); "
                          "once it has passed sprint, add --tier ladder (--tier canary for the big boards).")
     return rec
 
@@ -787,8 +929,9 @@ def cmd_exp_create(a):
     # a sprint prices its boards from the stored control's own runs (cost_from) and may lift the per-board
     # limit for a stated reason (allow_over_cap); both are recorded, so exp submit applies the same guard
     cost_from, over_cap, arms = getattr(a, "cost_from", None), getattr(a, "allow_over_cap", None), getattr(a, "arms", None) or 1
-    guard = tier_guard(a.tier, {b: len(set(todo) - set(have(b))) for b in boards}, f"experiment {a.name}",
-                       costs=control_costs(cost_from, boards) if cost_from else None, over_cap=over_cap, arms=arms)
+    w = {m["id"]: cost_weight(m, next((x for x in ms if x["id"] == cost_from), None)) for m in ms}
+    guard = tier_guard(a.tier, {b: sum(w[m] for m, _ in set(todo) - set(have(b))) for b in boards}, f"experiment {a.name}",
+                       costs=control_costs(cost_from, boards) if cost_from else None, over_cap=over_cap)
     # runs made at another time are not comparable: on this shared host the same code, seeds and time
     # budget left 13.9 % more open connections a few days later (zone-keepout-ab2 against zone-ab's base
     # runs, 47 boards, p < 0.001), more than the effects the A/Bs measure; so an experiment makes all of
@@ -805,12 +948,13 @@ def cmd_exp_create(a):
             raise SystemExit("methods with runs from other experiments on these boards: "
                              + "; ".join(f"{m['name']} {m['id']} ({old_runs[m['id']]} runs)" for m in ms if m["id"] in old_runs)
                              + ". Runs made at another time are not comparable (host load moves results by ~14 %): "
-                             "register a replicate of each (method add ... --param replicate=<tag>, same recipe otherwise) "
+                             "register a replicate of each (method add '<name> <tag>' ... --param replicate=<tag>, same "
+                             "recipe otherwise; reports tell methods of one name apart by id) "
                              "so every arm runs now, side by side; or pass --reuse-runs to compare with them anyway.")
     kicad = kicad_version()
     evs = evaluators_for(harness, haslam, kicad)
     e = dict(schema=SCHEMA, name=a.name, reuse_runs=bool(a.reuse_runs), description=a.description or "", created=now(),
-             session=os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID"),  # who looks after it
+             session=session(),  # who looks after it (save_exp)
              methods=[dict(id=m["id"], name=m["name"]) for m in ms], attempts=a.attempts, tier=a.tier,
              harness=dict(commit=harness, link=github_link("https://github.com/magnetic-trowel/HaslamPCB", harness)),
              haslam=dict(commit=haslam, link=github_link("https://github.com/magnetic-trowel/HaslamPCB", haslam)),
@@ -818,8 +962,10 @@ def cmd_exp_create(a):
              boards=len(boards), **({"env": exp_env(a)} if a.env else {}),
              **({"suite": a.suite} if getattr(a, "suite", None) else {}),
              **({"cost_from": cost_from} if cost_from else {}), **({"arms": arms} if arms > 1 else {}),
-             **({"over_cap": dict(reason=over_cap, boards=(guard or {}).get("over", {}))} if over_cap else {}),
+             **({"over_cap": dict(reason=over_cap, boards=guard["over"])} if over_cap else {}),
              **(getattr(a, "record", None) or {}))
+    if a.tier != "sprint":
+        e = overridden(e, f"tier {a.tier}")
     d.mkdir(parents=True, exist_ok=True)  # it may hold the experiment's PLAN.md already
     (d / "boards.txt").write_text("\n".join(boards) + "\n")
     write_json(d / "experiment.json", e)
@@ -887,7 +1033,7 @@ def cmd_exp_submit(a):
         need = missing(e, bid)
         if not need or (prepare_failed(e, bid) and not a.redo):
             continue
-        runs[bid] = sum(ms[m]["recipe"]["runner"]["type"] != "reference" for m, _ in need)
+        runs[bid] = sum(cost_weight(ms[m], ms.get(e.get("cost_from"))) for m, _ in need)
         cost = {m: method_timeout(ms[m], rows[bid]) for m, _ in need}
         chunks = plan_chunks(need, cost, job_overhead_s(board_size_mb(rows[bid])))
         for i, ch in enumerate(chunks):
@@ -895,8 +1041,8 @@ def cmd_exp_submit(a):
             # each method with its attempt (ID@N): a job runs --attempt for bare ids, so a chunk
             # of later attempts would otherwise re-run attempt 0 (multi-attempt experiments ran
             # attempt 0 only)
-            sel = "" if len(chunks) == 1 else "".join(f" --method {m}@{att}" for m, att in ch)
-            jobs.append(dict(cmd=f"{py} {script} job --experiment {a.name} --board {bid}{sel}",
+            sel = [] if len(chunks) == 1 else [w for m, att in ch for w in ("--method", f"{m}@{att}")]
+            jobs.append(dict(cmd=shlex.join([str(py), str(script), "job", "--experiment", a.name, "--board", bid, *sel]),
                              name=f"{a.name}:{bid}" + (f":{i}" if len(chunks) > 1 else ""),
                              cpus=max([2] + [method_cpus(ms[m]) for m, _ in ch]),
                              mem=est["mem"], disk=est["disk"], timeout=est["timeout"], size_mb=est["size_mb"],
@@ -905,17 +1051,20 @@ def cmd_exp_submit(a):
             break
     tier = a.tier or e.get("tier") or "sprint"  # an experiment from before the tiers is a sprint until told otherwise
     tier_guard(tier, runs, f"submit {a.name}", costs=control_costs(e["cost_from"], runs) if e.get("cost_from") else None,
-               over_cap=(e.get("over_cap") or {}).get("reason"), arms=e.get("arms", 1))
-    if tier != e.get("tier") and not a.dry_run:
-        e = dict(e, tier=tier)
-        write_json(exp_dir(a.name) / "experiment.json", e)
-    cap = cpu_cap_of(a, e, tier)
-    if cap and not a.dry_run:
+               over_cap=(e.get("over_cap") or {}).get("reason"))
+    # the session's own budget for the watchdog: --cpu-cap, else the one recorded before; none by default
+    old = (e.get("cpu_cap") or {}).get("cpu_h")
+    cap = float(a.cpu_cap) if getattr(a, "cpu_cap", None) else old
+    if (tier != e.get("tier") or cap != old) and not a.dry_run:   # a resubmit changes nothing
         import watchdog
-        e = watchdog.record_cap(e, cap, "haslamres exp submit" + (" --cpu-cap" if getattr(a, "cpu_cap", None) else f" (tier {tier} limit)"))
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        if tier != e.get("tier", "sprint"):
+            e = overridden(e, f"tier {tier}")
+        e = dict(e, tier=tier)
+        if cap != old:
+            e = watchdog.record_cap(e, cap, "haslamres exp submit --cpu-cap")
+        save_exp(a, e)
     print(f"cost watchdog: cap {cap:g} CPU-h (haslamres exp report and haslamres exp watchdog {a.name} check it; over the cap, "
-          "the campaign's queued jobs are cancelled)" if cap else
+          f"the campaign's queued jobs are cancelled; hourly: haslamres exp install-timer {a.name})" if cap else
           "cost watchdog: no CPU cap (give --cpu-cap H to have the campaign's queued jobs cancelled past it)")
     jobs = spread_large(jobs, lambda j: j["size_mb"] > LARGE_MB)  # haslamq runs them in this order
     f = exp_dir(a.name) / f"jobs-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
@@ -925,17 +1074,6 @@ def cmd_exp_submit(a):
         # benchmark runs: methods' results depend on the time they get, so never paused (haslamq class timed)
         subprocess.run(["haslamq", "submit", "--jobs", str(f), "--owner", f"exp-{a.name}", "--tag", a.name, "--live",
                         "--class", "timed", "--cwd", str(code_dir(e["harness"]["commit"])), "--retries", "1"], check=True)
-
-
-def cpu_cap_of(a, e, tier):
-    """The campaign's CPU-h cap: --cpu-cap, else the one recorded before, else the tier's total limit per arm
-    (sprint: 40 per treatment arm); None for a tier without a limit and no --cpu-cap."""
-    if getattr(a, "cpu_cap", None):
-        return float(a.cpu_cap)
-    if (e.get("cpu_cap") or {}).get("cpu_h"):
-        return float(e["cpu_cap"]["cpu_h"])
-    lim = TIERS.get(tier)
-    return lim["total_cpu_h"] * max(1, e.get("arms", 1)) if lim else None
 
 
 def cmd_exp_watchdog(a):
@@ -973,7 +1111,7 @@ def parse_arm(spec):
     """'name:k=v,k=v' (or 'name:' for the commit alone) -> (name, ['k=v', ...])."""
     name, _, kvs = spec.partition(":")
     sets = [kv for kv in kvs.split(",") if kv]
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or not _ or any("=" not in kv for kv in sets):
+    if not NAME_RE.fullmatch(name) or not _ or any("=" not in kv for kv in sets):
         raise SystemExit(f"--arm {spec!r}: give NAME:KEY=VALUE[,KEY=VALUE...] (NAME: letters, digits, - _ .)")
     return name, sets
 
@@ -1008,6 +1146,20 @@ def cmd_sprint(a):
     ctl = sprint_control(c, a.base, getattr(a, "control_method", None))
     tag, repo = c["harness"]["commit"], main_repo()
     commit = git(repo, "rev-parse", f"{a.commit}^{{commit}}")
+    # an arm is the tag plus one change: on a commit not built on the tag, every change since the tag is in the comparison
+    off_tag = getattr(a, "allow_off_tag", None)
+    try:
+        git(repo, "merge-base", "--is-ancestor", tag, commit)
+    except subprocess.CalledProcessError:
+        if not off_tag:
+            raise SystemExit(f"refused: {commit[:7]} is not built on {tag[:7]}, the tag of the control {a.control}, so every "
+                             "change between them would count as the arm's.\n"
+                             f"Do this: rebase the one change onto {tag[:7]} and push it; --allow-off-tag \"REASON\" if the arm "
+                             "must run on this commit (the reason is recorded).")
+    else:
+        off_tag = None
+    change = dict(base=tag, commit=commit, diffstat=git(repo, "diff", "--shortstat", tag, commit) or "no change",
+                  **({"off_tag": off_tag} if off_tag else {}))
     common = list(a.set or [])
     arms = [parse_arm(s) for s in a.arm or []] or [(None, [])]
     if len({n for n, _ in arms}) < len(arms):
@@ -1029,7 +1181,8 @@ def cmd_sprint(a):
             raise SystemExit(f"refused: at {tag[:7]} without --set the arm is the control itself.\n"
                              "Do this: give --commit (the tag plus one change, pushed) or --set KEY=VALUE.")
         label = f"{a.name}{'-' + arm if arm else ''}"
-        # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it)
+        # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it;
+        # warm it with experiments/warm-numba.sh, jobs never fill it)
         own = ((ctl.get("code") or {}).get("haslam") or {}).get("commit") or tag   # the control's haslam (a stored arm's: not the tag)
         template = ctl["recipe"]["runner"]["template"].replace(f"numba-default-{own[:7]}", f"numba-default-{commit[:7]}") + sets
         fork = getattr(a, "fork", None)
@@ -1060,15 +1213,14 @@ def cmd_sprint(a):
     boards = list(dict.fromkeys(b for f in files for b in suite_boards(f)))
     suite = a.suite or "+".join(Path(f).stem for f in SPRINT_SUITES)
     cost = control_costs(ctl["id"], boards)
-    record = dict(control=dict(experiment=a.control, method=ctl["id"], name=ctl["name"]))
+    record = dict(control=dict(experiment=a.control, method=ctl["id"], name=ctl["name"]), change=change)
     if a.skip_over_cap:
-        cap = TIERS["sprint"]["board_cpu_h"]
-        known = (board_prices(boards, cost) or ({},))[0]   # the guard's prices: the control's runs, else history
-        skipped = {b: round(known[b], 2) for b in boards if known.get(b, 0) > cap}
+        cap, price = TIERS["sprint"]["board_cpu_h"], board_pricer(cost)   # the guard's prices; unpriced counts as over
+        skipped = {b: None if c is None else round(c, 2) for b in boards for c in [price(b)[0]] if c is None or c > cap}
         boards = [b for b in boards if b not in skipped]
         record["skipped_over_cap"] = skipped
-        print(f"{a.name}: left out {len(skipped)} boards whose control runs (else history) cost over {cap:g} CPU-h: "
-              + (", ".join(f"{b} {v}" for b, v in skipped.items()) or "none"))
+        print(f"{a.name}: left out {len(skipped)} boards priced over {cap:g} CPU-h or not at all: "
+              + (", ".join(f"{b} {'?' if v is None else v}" for b, v in skipped.items()) or "none"))
     # boards of the suite the control has not run on, at the seeds used: the control runs there in this campaign
     stored = {b for b in boards if board_dir(b).exists()
               and {k for _, r in board_runs(b) if r["method_id"] == ctl["id"] and not r.get("repro_of")
@@ -1078,8 +1230,6 @@ def cmd_sprint(a):
     if fill:
         print(f"{a.name}: {len(fill)} of {len(boards)} boards have no stored run of {ctl['name']!r} on seeds 0-{attempts - 1}: "
               "the control runs on them in this campaign, stored for reuse by later sprints")
-    if a.allow_over_cap is not None and not a.allow_over_cap.strip():
-        raise SystemExit("--allow-over-cap needs the reason (why the question needs the boards over the limit)")
     cmd_exp_create(argparse.Namespace(
         name=a.name, description=f"sprint on {suite}: {ctl['name']!r} against itself at {commit[:7]} ("
                                  + "; ".join(f"{n or 'arm'}:{','.join(common + s)}" for n, s in arms)
@@ -1103,7 +1253,7 @@ def cmd_sprint(a):
                                       cpu_cap=getattr(a, "cpu_cap", None)))
     if a.smoke:
         print(f"after the smoke, the rest: haslamres exp submit {a.name} --prio 5")
-    print(f"verdict, once the jobs are done:\n  haslamres exp report {a.name} && haslamres quality {a.name} --control '{ctl['name']}'")
+    print(f"verdict, once the jobs are done:\n  haslamres exp report {a.name}")
 
 
 # ------------------------------------------------------------------ the per-board job
@@ -1330,6 +1480,7 @@ def cmd_job(a):
     ms = {}
     for mid, att in todo:
         m = ms[mid] = find_method(mid)
+        check_installs(m)
         groups[(m["code"].get("harness") or {}).get("commit") or harness].append((m, att))
     if human and not find_run(bid, human["id"], 0)[0] and (human["id"], 0) not in todo:
         groups[harness].append((human, 0))  # every board gets the human layout scored, once
@@ -1339,88 +1490,12 @@ def cmd_job(a):
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
         made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness))
-    print(f"{bid}: {len(made)} {'incomplete ' if STOP else ''}run(s) written in {time.monotonic() - t0:.0f}s: "
+    print(f"{bid}: {len(made)} run(s){' and incomplete (.j<job>)' if STOP else ''} written in {time.monotonic() - t0:.0f}s: "
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
         return 143
     shutil.rmtree(ws / "w", ignore_errors=True)
     return 0
-
-
-NUMBA_CACHE_RE = re.compile(r"\$HOME/\.cache/haslambench/(numba-[A-Za-z0-9._-]+)")
-
-
-def publish_numba_cache(m, rdir, log=None):
-    """Keep the numba kernels a command method compiled in its work dirs (rdir) in the warm cache its
-    template names ($HOME/.cache/haslambench/numba-NAME, copied to $PWD/numba before haslam runs), adding
-    only kernels the cache lacks. numba compiles a kernel on its first call unless the cache has it;
-    a named cache that was never warmed (`cp -r` fails silently) made every haslam process of every job
-    compile from scratch (about 110 CPU seconds per haslam.joint.cli run). Kernels
-    are keyed by their source file's path and mtime, so one checkout's kernels never load for
-    another's. A kernel is its index (.nbi) and the data files (.N.nbc) it names, and numba loads a
-    data file by name without checking its signature, so a kernel's files must all come from one run:
-    a publisher claims the kernel (an exclusive .claim file) and skips it when another holds the claim
-    or the index is there. Data files go first and the index last, each written to a temporary name
-    and renamed, so a job copying the cache meanwhile sees a kernel whole or not at all."""
-    names = NUMBA_CACHE_RE.findall(m["recipe"]["runner"].get("template") or "")
-    if not names or not rdir.is_dir():
-        return 0
-    added = 0
-    for name in dict.fromkeys(names):
-        dst = Path.home() / ".cache" / "haslambench" / name
-        for nbi in sorted(rdir.rglob("*.nbi")):
-            to = dst / nbi.parent.name
-            if (to / nbi.name).exists():
-                continue
-            stem = nbi.name[:-len(".nbi")]
-            claim = to / f"{stem}.claim"
-            try:
-                to.mkdir(parents=True, exist_ok=True)
-                os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
-            except FileExistsError:
-                continue
-            except OSError as e:
-                if log:
-                    with open(log, "a") as fh:
-                        fh.write(f"numba cache {name}: could not add {nbi.name}: {e}\n")
-                break
-            try:
-                if (to / nbi.name).exists():   # published between the check above and the claim
-                    continue
-                for f in [*sorted(nbi.parent.glob(glob.escape(stem) + ".*.nbc")), nbi]:
-                    tmp = to / f"{f.name}.tmp{os.getpid()}"
-                    shutil.copyfile(f, tmp)
-                    os.replace(tmp, to / f.name)
-                added += 1
-            except OSError as e:
-                if log:
-                    with open(log, "a") as fh:
-                        fh.write(f"numba cache {name}: could not add {nbi.name}: {e}\n")
-                break
-            finally:
-                claim.unlink(missing_ok=True)
-    if added and log:
-        with open(log, "a") as fh:
-            fh.write(f"numba cache {', '.join(names)}: added {added} kernel(s) from {m['id']}\n")
-    return added
-
-
-def numba_keep_work(m):
-    """haslambench run flags for a method whose template names a numba cache: keep the attempts' work dirs,
-    where its haslam processes left the kernels they compiled ($PWD/numba), until finish_numba_cache has
-    read them. haslambench deletes them after scoring otherwise, and until 2026-11-21 it did so before
-    publish_numba_cache looked, so no named cache was ever filled."""
-    return ["--keep-work"] if NUMBA_CACHE_RE.search(m["recipe"]["runner"].get("template") or "") else []
-
-
-def finish_numba_cache(m, rdir, log=None):
-    """After a command method's run: publish its compiled kernels to its named numba cache, then delete
-    the attempts' work dirs that numba_keep_work kept (as haslambench would have). Returns kernels added."""
-    added = publish_numba_cache(m, rdir, log)
-    if numba_keep_work(m) and rdir.is_dir():
-        for w in rdir.glob("*/*/*/attempt-*/work"):
-            shutil.rmtree(w, ignore_errors=True)
-    return added
 
 
 def prep_harness(hc, exp_hc):
@@ -1441,31 +1516,66 @@ def _venv(hc):
 
 DETERMINISTIC_SPEC = 10   # prepare gives byte-identical task files from this task spec on (Task aliases)
 TASK_CACHE_GB = 20.0
+CACHE_STAMP = ".haslamres-sha256"   # a task cache entry's _tree_sha, written by _cache_put
+VAR_TMP = Path("/var/tmp")
+
+
+def user_tmp(name):
+    """/var/tmp/$USER/name, a directory only this user can write (made 0700 when missing). /var/tmp is shared: another
+    user could make /var/tmp/$USER, or a link there, first and own what a job later reads from it, so each level must be
+    a real directory of this user that nobody else can write. Anything else is refused."""
+    d = VAR_TMP
+    for part in (os.environ.get("USER") or str(os.getuid()), name):
+        d = d / part
+        try:
+            d.mkdir(mode=0o700)
+        except FileExistsError:
+            pass
+        st = d.lstat()
+        if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o022:
+            raise SystemExit(f"refused: {d} is a link, another user's, or writable by others, so it may hold what someone "
+                             f"else put there.\nDo this: remove it (or chown/chmod 0700 it if it is yours), then run again.")
+    return d
+
+
+def task_cache_root():
+    """The task cache: $HASLAMRES_TASK_CACHE, else user_tmp("haslamres-task-cache"); None when "off"."""
+    root = os.environ.get("HASLAMRES_TASK_CACHE")
+    return None if root in ("", "0", "off") else Path(root) if root else user_tmp("haslamres-task-cache")
 
 
 def task_cache_dir(bid, phc, inputs, src):
-    """Where a job keeps or finds the preparation of board bid by harness phc for these inputs:
-    $HASLAMRES_TASK_CACHE (default /var/tmp/$USER/haslamres-task-cache; "off" turns it off), one folder
-    per board files' content (src: the job's board folder), harness, inputs and KiCad. None when
+    """Where a job keeps or finds the preparation of board bid by harness phc for these inputs: one folder of
+    task_cache_root per board files' content (src: the job's board folder), harness, inputs and KiCad. None when
     off or when phc prepares with a task spec before DETERMINISTIC_SPEC (a copy would then not
     be what the job prepares itself)."""
-    root = os.environ.get("HASLAMRES_TASK_CACHE", str(Path("/var/tmp") / (os.environ.get("USER") or str(os.getuid()))
-                                                    / "haslamres-task-cache"))
     spec = harness_task_spec(phc)
-    if root in ("", "0", "off") or spec is None or spec < DETERMINISTIC_SPEC:
+    if spec is None or spec < DETERMINISTIC_SPEC:
+        return None
+    root = task_cache_root()
+    if root is None:
         return None
     h = hashlib.sha256(json.dumps([phc, sorted(inputs), kicad_version()]).encode())
     for f in sorted(Path(src).iterdir()):
         h.update(f"{f.name}\0{sha256_file(f)}\0".encode())
-    return Path(root) / f"{bid}.{h.hexdigest()[:20]}"
+    return root / f"{bid}.{h.hexdigest()[:20]}"
+
+
+def _tree_sha(d):
+    """sha256 of every file under d (path and content) but its CACHE_STAMP: what a task cache entry is checked against."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in Path(d).rglob("*") if p.is_file() and p != Path(d) / CACHE_STAMP):
+        h.update(f"{f.relative_to(d)}\0{sha256_file(f)}\0".encode())
+    return h.hexdigest()
 
 
 def _cache_put(task, cache):
-    """Copy a prepared task into the cache atomically, then trim the cache to $HASLAMRES_TASK_CACHE_GB
-    (default TASK_CACHE_GB), least recently used first. A failure only costs a later prepare."""
+    """Copy a prepared task into the cache atomically, stamped with its _tree_sha, then trim the cache to
+    $HASLAMRES_TASK_CACHE_GB (default TASK_CACHE_GB), least recently used first. A failure only costs a later prepare."""
     tmp = cache.with_name(f".{cache.name}.{os.getpid()}")
     try:
         shutil.copytree(task, tmp, ignore=shutil.ignore_patterns("roundtrip"))
+        (tmp / CACHE_STAMP).write_text(_tree_sha(tmp))
         os.replace(tmp, cache)
     except OSError:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1490,7 +1600,8 @@ def _cache_put(task, cache):
 def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
     """haslambench prepare-dir of the board with harness phc (once per job): (task directory or None, rc, timed out).
     A preparation another job made of the same board files, harness, inputs and KiCad is copied from the
-    task cache instead (task_cache_dir); the step then records `cached`."""
+    task cache instead (task_cache_dir) when its files still match the stamp _cache_put gave them; the step then
+    records `cached`. An entry that does not match is removed and the task prepared here."""
     _, venv = _venv(phc)
     work = ws / f"w-{phc[:8]}"
     task = work / "tasks" / bid
@@ -1503,12 +1614,19 @@ def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
                 with Step(step, steps):
                     shutil.rmtree(task, ignore_errors=True)
                     shutil.copytree(cache, task)
+                    stamp = task / CACHE_STAMP
+                    ok = stamp.is_file() and stamp.read_text() == _tree_sha(task)
+                    stamp.unlink(missing_ok=True)
+                if ok:
                     os.utime(cache)   # recently used
-                steps[step]["cached"] = str(cache)
-                print(f"{bid}: task prepared by {phc[:7]} copied from {cache}", flush=True)
-                return task, 0, False
+                    steps[step]["cached"] = str(cache)
+                    print(f"{bid}: task prepared by {phc[:7]} copied from {cache}", flush=True)
+                    return task, 0, False
+                print(f"{bid}: {cache} does not match its stamp: removed, prepared here", flush=True)
+                shutil.rmtree(cache, ignore_errors=True)
             except (OSError, shutil.Error):   # evicted by another job meanwhile: prepare it here
-                shutil.rmtree(task, ignore_errors=True)
+                pass
+            shutil.rmtree(task, ignore_errors=True)
         with Step(step, steps):
             rc, to = run_logged([venv / "bin" / "haslambench", "--workdir", work, "prepare-dir", "--dir", ws / "src",
                         "--board-glob", "board.kicad_pcb", "--only", bid, "--kinds", ",".join(inputs), "-j", "1",
@@ -1648,7 +1766,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                 probe, ro = ["--probe", p.get("probe", "cmd-probe"), "--probe-command", ptpl], list(dict.fromkeys(ro + pro))
             else:
                 probe = ["--probe", p["probe"]] if p.get("probe") else []
-            extra = [x for r_ in ro for x in ("--sandbox-ro", r_)] + probe + numba_keep_work(m)
+            extra = [x for r_ in ro for x in ("--sandbox-ro", r_)] + probe
             # the sandbox hides the corpus, and Apptainer refuses to start when a bind source is missing;
             # the method's code must be bound too (KiCad's Python runs its scripts)
             cenv = dict(genv, APPTAINER_BIND=",".join([str(ws), *map(str, ro)]))
@@ -1656,13 +1774,19 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                       "-k", str(k), "--timeout", str(method_timeout(m, row)), "--all", "--only", bid,
                                       "--name", f"cmd-{m['id']}", "-j", "1"], log, cenv,
                                 timeout=k * (method_timeout(m, row) + 1800) + 3600)
-            finish_numba_cache(m, work / "results" / f"cmd-{m['id']}", log)
     adirs = {}
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
         adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    kept = []
     if STOP:
-        return _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc)
+        # a killed job: attempts that had not finished go to incomplete/ and run again on retry; finished ones are stored
+        # as runs below, unmeasured by physics, so a retry is no second draw of them (a scorer failure while stopping may
+        # be the stop itself: retried too)
+        left = {x for x, ad in adirs.items()
+                if (read_json(ad / "attempt.json") or {}).get("status") in (None, "killed", "not_started", "score_error")}
+        kept = _store_incomplete(bid, [x for x in todo if (x[0]["id"], x[1]) in left], adirs, hc, tid, steps, a, log, phc)
+        adirs = {x: ad for x, ad in adirs.items() if x not in left}
     human_adir = adirs.get((human["id"], 0)) if human else None
     fresh = (read_json(human_adir / "attempt.json") or {}) if human_adir else {}
     fresh_types = (fresh.get("score") or {}).get("errors_by_type")
@@ -1678,7 +1802,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if sb is not None:
             boards[f"{mid}.{att}"] = sb
     phys = {}
-    if boards:
+    if boards and not STOP:
         kd, kv = code_dir(haslam), code_dir(haslam).with_name(code_dir(haslam).name + ".venv-haslam")
         pout = ws / f"physics-{hc[:8]}.json"
         with Step("physics", steps):
@@ -1689,9 +1813,8 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                  *[x for n, p in boards.items() for x in ("--board", f"{n}={p}")], "--out", pout,
                                  *_pintypes_args(pb, pt)],
                                 log, genv, timeout=int(1800 + 120 * size))
-        phys = read_json(pout) or dict(error=f"physics step {'timed out' if to else f'failed rc={rc}'}")
-        if STOP:
-            return _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc)
+        # killed while measuring: the runs are stored unmeasured (rephysics measures them), with no physics bug
+        phys = read_json(pout) or ({} if STOP else dict(error=f"physics step {'timed out' if to else f'failed rc={rc}'}"))
         if phys.get("error"):
             bugs.add("physics", "physics_error", phys["error"], signature=f"physics:board:{_normalize(phys['error'])}",
                      traceback=phys.get("traceback"))
@@ -1713,17 +1836,18 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if ph and ph.get("error"):
             rb.add("physics", "physics_error", ph["error"], signature=f"physics:{_normalize(ph['error'])}",
                    evidence=[f"evals/{evs['physics']}.json"], traceback=ph.get("traceback"))
-        name = _write_run(bid, m, att, tid(m), hc, aj, adir, ph, evs, rb.items + bugs.items, steps, a, phc)
+        name = _write_run(bid, m, att, tid(m), hc, aj, adir, ph, evs, rb.items + bugs.items, steps, a, phc, env)
         bugs.items = []  # board-level bugs go with the first run written
         if name:
             made.append(name)
-    return made
+    return kept + made
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):
-    """A killed job's attempts, as far as they got, under boards/<id>/incomplete/<run>.j<haslamq job>/ (not runs/, so
-    nothing that reads runs counts them, and the job's retry runs every method again): run.json with status
-    `killed_<reason>` (timeout, cancelled, oom, disk, preempted; an attempt that had finished keeps its own status)
+    """A killed job's unfinished attempts, as far as they got, under boards/<id>/incomplete/<run>.j<haslamq job>/ (not
+    runs/: the job's retry runs them again, and reports count them as killed_<reason>, not clean): run.json with status
+    `killed_<reason>` (timeout, cancelled, oom, disk, preempted; an attempt that had finished keeps its own status: the
+    caller stores finished ones as runs and sends here only a scorer failure while stopping)
     and `incomplete`, the adapter log or the method's live log, restart.py's summary and attempt logs (with the budget
     report and gap lines haslam prints), the board so far, and the job's log, within INCOMPLETE_MB for the whole job:
     logs first (a big one only its tail), newest first, then boards. Returns the names written."""
@@ -1829,7 +1953,22 @@ def _keep_restart_files(art, tmp):
             shutil.copy2(art / src, tmp / dst)
 
 
-def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=None):
+def _own_file(path, adir):
+    """A regular file in the attempt dir, reached without a link (as haslambench's adapters._own_file): its work
+    and probe dirs are the method's, and this runs outside the sandbox, where a link could point at another run."""
+    return path.is_file() and path.resolve() == adir.resolve() / path.relative_to(adir)
+
+
+# environment that can change a method's result (haslam settings, the JVM's heap and processors, thread counts):
+# run.json records the values the job's harness process got, whatever the queue daemon's environment held
+RESULT_ENV = ("HASLAM_", "JAVA_", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "OMP_", "MKL_", "OPENBLAS_", "NUMBA_", "PYTHONHASHSEED")
+
+
+def result_env(env):
+    return {k: v for k, v in sorted(env.items()) if k.startswith(RESULT_ENV)}
+
+
+def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc, env):
     """Archive one run (output, logs, evaluations, bugs) atomically under the board."""
     suffix = f".repro-{datetime.now().strftime('%Y%m%dT%H%M%S')}" if a.repro else ""
     dest = board_dir(bid) / "runs" / run_name(m, att, suffix)
@@ -1842,7 +1981,7 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     shutil.rmtree(tmp, ignore_errors=True)
     (tmp / "evals").mkdir(parents=True)
     out = adir / "output" / "board.kicad_pcb"
-    if out.exists():
+    if _own_file(out, adir):
         gz(out, tmp / "output.kicad_pcb.gz")
     if (adir / "adapter.log").exists():
         gz(adir / "adapter.log", tmp / "adapter.log.gz")
@@ -1854,13 +1993,14 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     if any(b["category"] not in ("drc",) for b in bugs) and art.exists():  # the router's exact input, to reproduce
         (tmp / "artifacts").mkdir()
         for p in art.iterdir():
-            if p.is_file() and p.name not in ("result.json", "board.ses", *RESTART_FILES):
+            if _own_file(p, adir) and p.name not in ("result.json", "board.ses", *RESTART_FILES):
                 gz(p, tmp / "artifacts" / (p.name + ".gz"))
     if (adir / "score_error.log").exists():
         shutil.copy2(adir / "score_error.log", tmp / "score_error.log")
     run = dict(schema=SCHEMA, run=dest.name, board=bid, method_id=m["id"], method_name=m["name"], attempt=att,
                task_id=task_id, harness_commit=hc, task_prepared_by=phc or hc, experiment=a.experiment, haslamq_job=os.environ.get("HASLAMQ_JOB"),
-               finished=now(), java_tool_options=os.environ.get("JAVA_TOOL_OPTIONS") if m["recipe"]["runner"]["type"] != "reference" else None,
+               finished=now(), java_tool_options=env.get("JAVA_TOOL_OPTIONS") if m["recipe"]["runner"]["type"] != "reference" else None,
+               env=result_env(env), installs=m.get("installs"),
                status=aj.get("status"), error=aj.get("error"), runtime_s=aj.get("runtime_s"), over_time=aj.get("over_time"),
                method_usage=aj.get("method_usage"), adapter_meta=aj.get("adapter_meta"), load_avg=[aj.get("load_avg_start"), aj.get("load_avg_end")],
                job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}))
@@ -1868,8 +2008,9 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
     _keep_restart_files(art, tmp)
     if not (tmp / "restarts.json").exists():
         for sj in adir.rglob("restarts/summary.json"):  # a place method's probe: restart.py's per-attempt log
-            shutil.copy2(sj, tmp / "restarts.json")
-            break
+            if _own_file(sj, adir):
+                shutil.copy2(sj, tmp / "restarts.json")
+                break
     if aj.get("score") is not None:
         ev = dict(schema=SCHEMA, evaluator=evs["drc"], run=dest.name, at=now(), score=aj["score"], probe=aj.get("probe"),
                   scoring_s=aj.get("scoring_s"), scoring_usage=aj.get("scoring_usage"))
@@ -2029,7 +2170,7 @@ def mfg_of(ed):
 
 def run_view(bid, d, r, evs, human_phys=None):
     """One flat row: a run with the given evaluators' results."""
-    ed = evals_of(d)
+    ed = evals_of(d) if d else {}   # no run dir: a placeholder of exp_rows for an attempt without a run
     s = (ed.get(evs.get("drc")) or {}).get("score") or {}
     pr = ((ed.get(evs.get("drc")) or {}).get("probe") or {}).get("score")
     if pr and "clean" not in s:  # a place task: the routing numbers are the probe's route of the placement
@@ -2135,7 +2276,8 @@ def cmd_rerun(a):
         print(f"  {k}: {c['repo']} @ {c['commit']}{extra}  {c.get('link') or ''}")
     print(f"  harness that ran it: {r['harness_commit']}")
     if m.get("binary"):
-        print(f"binary: {m['binary']} (sha256 {m['recipe']['runner']['binary_sha256'][:16]}..., copied from {m.get('binary_source')})")
+        r_ = m["recipe"]["runner"]
+        print(f"binary: {m['binary']} (sha256 {(r_.get('install_sha256') or r_.get('binary_sha256'))[:16]}..., copied from {m.get('binary_source')})")
     if m.get("build"):
         print(f"build: {m['build']}")
     print(f"recipe: {json.dumps(m['recipe'])}")
@@ -2212,52 +2354,80 @@ def route_input_drc(e, bid, r=None):
     return ((((t or {}).get("record") or {}).get("tasks") or {}).get("route") or {}).get("input_drc")
 
 
+def exp_arms(e):
+    """[(method, label)] of an experiment's tables (method: its id and name), the human reference first. Tables key on the
+    label: a method's name, with its id8 where two methods share the name, so replicates registered under one name are
+    never pooled (pooled, cpk was the best of the replicates)."""
+    human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
+    ms = ([dict(id=human["id"], name=human["name"])] if human else []) + [m for m in e["methods"] if not human or m["id"] != human["id"]]
+    n = Counter(m["name"] for m in ms)
+    return [(m, m["name"] if n[m["name"]] == 1 else f"{m['name']} ({m['id'][:8]})") for m in ms]
+
+
+def unfinished(r):
+    """Why a row of exp_rows is not a finished, scored attempt, else None: not_run (no run, nor a record of one killed),
+    killed_<reason> (its job was killed: boards/<id>/incomplete/), prepare_failed (the experiment's harness could not
+    build the board's task), or score_error (the scorer failed; on the method's output or on the host, which the status
+    cannot tell apart). The one rule of every table: such an attempt counts as not clean and is counted, per arm, by this
+    reason; no table leaves it out of its denominator."""
+    s = r["status"]
+    return s if s in ("not_run", "prepare_failed", "score_error") or s.startswith("killed_") else None
+
+
+def _unfinished_cell(rows):
+    """'N not finished: reason n, ...' of rows (unfinished), or '' when every one finished."""
+    c = Counter(x for x in map(unfinished, rows) if x)
+    return f"{sum(c.values())} not finished: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())) if c else ""
+
+
 def exp_rows(e):
-    """(rows, bugs, prepare failures) of an experiment: each method's runs (every attempt) on each board's task of the
-    experiment (exp_task_id; a run on another task is not comparable and is left out), viewed through
-    the experiment's evaluators (falling back to the run's newest evaluation of the same type)."""
+    """(rows, bugs, prepare failures) of an experiment: a row for every board of boards.txt, method and attempt. A run is
+    the method's run on the board's task of the experiment (exp_task_id; a run on another task is not comparable and is
+    left out), viewed through the experiment's evaluators (falling back to the run's newest evaluation of the same type);
+    an attempt without one gets a row with no scores whose status says why (unfinished), so no table can drop it."""
     boards = (exp_dir(e["name"]) / "boards.txt").read_text().split()
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
-    want = ([dict(id=human["id"], name=human["name"])] if human else []) + [m for m in e["methods"] if not human or m["id"] != human["id"]]
+    want = exp_arms(e)
     rows, bugs, fails, stale = [], [], [], 0
     apart = []                      # boards whose methods' runs were made more than APART_H hours apart
     evs = e["evaluators"]
     for bid in boards:
-        made = []
+        made, brows = [], []
         bd = board_dir(bid)
-        if not bd.exists():
-            continue
         for p in (bd / "prepare-failures").glob(f"{e['harness']['commit'][:12]}.json"):
             fails.append(read_json(p))
-        task_meta = None
+        killed = [r for p in sorted((bd / "incomplete").glob("*/run.json")) for r in [read_json(p)] if r]
+        meta = None
         route_drc = route_input_drc(e, bid)
         fixed_errors = fixed_input_placement_errors(e, bid)
         human_base = human_drc_baseline(bid, human, exp_task_id(e, bid, "route"), evs["drc"]) if human else dict(types=None, source="none", evaluator=None)
-        for m, att in ((m, att) for m in want for att in range(1 if m is want[0] and human else e.get("attempts") or 1)):
-            d, r = find_run(bid, m["id"], att, exp_task_id(e, bid, _run_kind(dict(method_id=m["id"]))))
+        for (m, label), att in ((x, att) for x in want for att in range(1 if x is want[0] and human else e.get("attempts") or 1)):
+            tid = exp_task_id(e, bid, _run_kind(dict(method_id=m["id"])))
+            d, r = find_run(bid, m["id"], att, tid)
             if d is None:
                 stale += find_run(bid, m["id"], att)[0] is not None
+                k = next((x for x in reversed(killed) if x.get("method_id") == m["id"] and x.get("attempt") == att
+                          and (tid is None or on_task(bid, x, tid))), None)
+                why = f"killed_{(k.get('incomplete') or {}).get('reason') or 'signal'}" if k else "prepare_failed" if prepare_failed(e, bid) else "not_run"
+                r, use = dict(method_name=label, method_id=m["id"], run=None, attempt=att, task_id=tid, status=why), dict(drc=None, physics=None)
+                v = run_view(bid, None, r, use)
+            else:
+                meta = meta or (task_meta(bid, r["task_id"]) or {}).get("record") or {}
+                ed = evals_of(d)
+                use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"])
+                for key, field in (("drc", "score"), ("physics", "physics")):
+                    if use[key] not in ed:
+                        other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
+                        use[key] = other[-1] if other else None
+                v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
+            inp = route_drc if route_drc is not None else route_input_drc(e, bid, d and r)
+            v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
+                     foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
+                     kind=_run_kind(r), xc=clean_net_of_input(v, inp), legal_h=legal_vs_human(v, inp),
+                     winnable=None if fixed_errors is None else not fixed_errors)
+            brows.append(v)
+            if d is None:
                 continue
-            if task_meta is None:
-                task_meta = (read_json(bd / "tasks" / r["task_id"] / "task.json") or {}).get("record") or {}
-            ed = evals_of(d)
-            use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"])
-            for key, field in (("drc", "score"), ("physics", "physics")):
-                if use[key] not in ed:
-                    other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
-                    use[key] = other[-1] if other else None
-            v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
-            v["evaluator_drc"], v["evaluator_physics"] = use["drc"], use["physics"]
-            v["foreign_evaluator"] = use["drc"] is not None and use["drc"] != evs["drc"]  # scored, but by another scorer
-            v["kind"] = _run_kind(r)
-            v["xc"] = clean_net_of_input(v, route_drc if route_drc is not None else route_input_drc(e, bid, r))
-            v["legal_h"] = legal_vs_human(v, route_drc if route_drc is not None else route_input_drc(e, bid, r))
-            v["winnable"] = None if fixed_errors is None else not fixed_errors
-            b = read_json(bd / "board.json") or {}
-            v.update(repo=task_meta.get("repo"), split=task_meta.get("split"), pads=(task_meta.get("reference") or {}).get("stats", {}).get("pads"),
-                     human_clean=task_meta.get("human_clean"), qualified=task_meta.get("qualified"),
-                     layers=b.get("layers"), footprints=b.get("footprints"), collection=b.get("collection"), license_tier=b.get("license_tier"))
-            rows.append(v)
             # a run's bugs.json keeps what its job knew; its DRC records are re-based on today's human baseline
             recs = read_json(d / "bugs.json", [])
             if use["drc"] is not None and (human is None or m["id"] != human["id"]):
@@ -2267,6 +2437,13 @@ def exp_rows(e):
             bugs += recs
             if human is None or m["id"] != human["id"]:
                 made.append(r.get("finished"))
+        meta = meta or (task_meta(bid, exp_task_id(e, bid, "route") or "") or {}).get("record") or {}
+        b = read_json(bd / "board.json") or {}
+        for v in brows:
+            v.update(repo=meta.get("repo"), split=meta.get("split"), pads=(meta.get("reference") or {}).get("stats", {}).get("pads"),
+                     human_clean=meta.get("human_clean"), qualified=meta.get("qualified"),
+                     layers=b.get("layers"), footprints=b.get("footprints"), collection=b.get("collection"), license_tier=b.get("license_tier"))
+        rows += brows
         ts = [datetime.fromisoformat(t) for t in made if t]
         if len(ts) >= 2 and (max(ts) - min(ts)).total_seconds() > APART_H * 3600:
             apart.append(bid)
@@ -2332,22 +2509,26 @@ def paired_table(rows, base, names, repos):
     for r in rows:
         by[r["method"]][r["board"]].append(r)
     out = [f"### Paired against {base}", "",
-           "Boards both methods ran (a failed run counts as not clean; boards one has not run yet are left out and counted). "
+           "Every board of the experiment. An attempt that failed or did not finish counts as not clean, and the ones that "
+           "did not finish are counted per arm by reason (not_run: no run yet; killed_<reason>: its job was killed; "
+           "prepare_failed; score_error: the scorer failed, on the method's output or on the host); none is left out. "
            "p: exact McNemar for cp1/cpk, sign-flip for completion and cp1_mean; Holm over cp1, cpk, completion; "
            "CI: 95 % bootstrap of B − A resampling repositories. Significant at p < 0.05.", "",
-           "| B | boards | not run by one | k | cp1_mean A → B (p) | cp1 A → B | cp1 +/− boards | p cp1 (Holm) | cpk A → B | p cpk (Holm) | "
+           "| B | boards | attempts not finished A / B | k | cp1_mean A → B (p) | cp1 A → B | cp1 +/− boards | p cp1 (Holm) | cpk A → B | p cpk (Holm) | "
            "completion A → B | p (Holm) | B − A cp1, 95 % CI | verdict (cp1_mean) |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     flips = []
     for n in names:
         if n == base or n not in by:
             continue
-        A, B = by[base], by[n]
-        boards = sorted(b for b in set(A) & set(B) if not any(r["status"] == "score_error" for r in A[b] + B[b]))
+        # exp_rows has a row for every board, arm and attempt; a board an arm has no row for at all is a not_run here too
+        boards = sorted(set(by[base]) | set(by[n]))
+        A, B = ({b: sorted(arm.get(b) or [dict(attempt=0, status="not_run", clean=None, completion=None)], key=lambda r: r["attempt"])
+                 for b in boards} for arm in (by[base], by[n]))
         k = max(len(v) for v in list(A.values()) + list(B.values()))
 
         def m(arm, f):
-            return {b: f(sorted(arm[b], key=lambda r: r["attempt"])) for b in boards}
+            return {b: f(arm[b]) for b in boards}
         c1 = lambda rs: 1.0 if rs[0]["attempt"] == 0 and rs[0]["clean"] else 0.0
         ck = lambda rs: 1.0 if any(r["clean"] for r in rs) else 0.0
         cm = lambda rs: sum(1.0 for r in rs if r["clean"]) / k
@@ -2358,8 +2539,8 @@ def paired_table(rows, base, names, repos):
              "completion": stats.paired(m(A, co), m(B, co), boards, clusters=cl)}
         prim = stats.paired(m(A, cm), m(B, cm), boards, clusters=cl)
         h = dict(zip(t, stats.holm([v["p"] for v in t.values()])))
-        lost = len(set(A) ^ set(B))
-        out.append(f"| {n} | {len(boards)} | {lost} | {k} | {_f(prim['mean_a'])} → {_f(prim['mean_b'])} ({_f(prim['p'], 4)}) | "
+        gone = " / ".join(_unfinished_cell([r for rs in arm.values() for r in rs]) or "0" for arm in (A, B))
+        out.append(f"| {n} | {len(boards)} | {gone} | {k} | {_f(prim['mean_a'])} → {_f(prim['mean_b'])} ({_f(prim['p'], 4)}) | "
                    f"{_f(t['cp1']['mean_a'])} → {_f(t['cp1']['mean_b'])} | +{len(t['cp1']['gained'])} / −{len(t['cp1']['lost'])} | "
                    f"{_f(t['cp1']['p'], 4)} ({_f(h['cp1'], 4)}) | {_f(t['cpk']['mean_a'])} → {_f(t['cpk']['mean_b'])} | "
                    f"{_f(t['cpk']['p'], 4)} ({_f(h['cpk'], 4)}) | {_f(t['completion']['mean_a'])} → {_f(t['completion']['mean_b'])} | "
@@ -2368,10 +2549,11 @@ def paired_table(rows, base, names, repos):
         for key, who in (("gained", n), ("lost", base)):
             for b in t["cp1"][key][:20]:
                 loser = (A if key == "gained" else B)[b][0]
-                flips.append(f"| {n} | {b} | {who} | {loser['unconnected']} | {loser['errors_by_type']} |")
+                flips.append(f"| {n} | {b} | {who} | {unfinished(loser) or loser['unconnected']} | {loser.get('errors_by_type')} |")
     if flips:
         out += ["", "cp1 flips (first 20 each way per method): the board, the method clean on it, and what the other's attempt 0 still had.", "",
-                "| B | board | clean only in | other's unconnected | other's errors by type |", "|---|---|---|---|---|"] + flips
+                "| B | board | clean only in | other's unconnected (or why it did not finish) | other's errors by type |",
+                "|---|---|---|---|---|"] + flips
     return out + [""]
 
 
@@ -2461,14 +2643,15 @@ def _xc_cell(rs):
 
 
 def method_table(rows, names, title):
-    """Per-method table. DRC errors and physics are averaged over the ok runs that have a value, which
-    differ by method (a board with no output drops out instead of counting as worst, which favours
+    """Per-method table over every board of `rows` (exp_rows: one row per board, method and attempt), an attempt that did
+    not finish counted not clean and counted in the boards column by reason (unfinished). DRC errors and physics are
+    averaged over the ok runs that have a value, which differ by method (a board with no output drops out instead of counting as worst, which favours
     methods that fail on hard boards): each is shown with its board count, and again over the boards
     on which every method has a value, the comparable number."""
     every = rows
     rows = [r for r in rows if r["attempt"] == 0]
     ce, cp = _common(rows, names, "errors"), _common(rows, names, "physics_total")
-    out = [f"### {title}", "", "| method | boards | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
+    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
            f"DRC errors / board, {len(ce)} common boards | "
            "timeouts | no output | errors | CPU s median / p90 / total h | restarts median / p90 | wall s median | "
            f"physics Σu (boards) | physics Σu, {len(cp)} common boards | Σu vs human (median) | module ratio (median) |",
@@ -2483,7 +2666,8 @@ def method_table(rows, names, title):
         errs = [r["errors"] for r in ok if r["errors"] is not None]
         phys = [r["physics_total"] for r in rs if r["physics_total"] is not None]
         out.append("| " + " | ".join([
-            n, str(len(rs)), str(len(ok)), _f(_mean([1.0 if r["clean"] else 0.0 for r in rs])), _xc_cell(rs), str(k), _f(cpk),
+            n, str(len(rs)) + (f" ({u})" if (u := _unfinished_cell(rs)) else ""), str(len(ok)),
+            _f(_mean([1.0 if r["clean"] else 0.0 for r in rs])), _xc_cell(rs), str(k), _f(cpk),
             _f(_mean([r["completion"] if r["completion"] is not None else 0.0 for r in rs])),
             str(sum(1 for r in ok if (r["unconnected"] or 0) > 0)), f"{_f(_mean(errs), 2)} ({len(errs)})",
             _f(_mean([r["errors"] for r in ok if r["board"] in ce]), 2),
@@ -2664,7 +2848,8 @@ def cmd_exp_report(a):
     for f in fails:
         bugs += f.get("bugs") or []
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
-    names = ([human["name"]] if human else []) + [m["name"] for m in e["methods"] if not human or m["id"] != human["id"]]
+    label = {m["id"]: n for m, n in exp_arms(e)}
+    names = list(label.values())
     fields = list(rows[0].keys()) if rows else ["board"]
     with open(d / "results.csv.tmp", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -2694,10 +2879,10 @@ def cmd_exp_report(a):
                   f"{', '.join(boards[:3])} | {bs[0]['detail'].splitlines()[0][:160] if bs[0]['detail'] else ''} |")
     (d / "bugs" / "BY-SIGNATURE.md").write_text("\n".join(bl) + "\n")
     total = e["boards"]
-    done = len({r["board"] for r in rows})
+    done = len({r["board"] for r in rows if r["run"]})
     ms = {m["id"]: find_method(m["id"]) for m in e["methods"]}
     rep = [f"# Experiment {a.name}", "", e.get("description") or "", "",
-           f"Generated {now()}. Boards with results: {done} / {total}; prepare failed: {len(fails)}. "
+           f"Generated {now()}. Boards with a run: {done} / {total}; prepare failed: {len(fails)}. "
            f"Harness {e['harness']['commit'][:7]} (prepare, human scoring), haslam {e['haslam']['commit'][:7]} (physics), KiCad {e['kicad']}. "
            f"Evaluators: DRC `{e['evaluators']['drc']}`, physics `{e['evaluators']['physics']}`.", "", "Methods:", ""]
     for m in ms.values():
@@ -2705,6 +2890,16 @@ def cmd_exp_report(a):
                          for k, c in m["code"].items())
         rep.append(f"- **{m['name']}** `{m['id']}` {m.get('version') or ''}: {m['recipe']['runner'].get('adapter') or m['recipe']['runner']['type']}, "
                    f"{json.dumps(m['recipe']['params'])}; {code}")
+    # what the experiment was allowed and who lifted a limit, why (tier_guard, overridden, cmd_sprint's tag check)
+    ch, cap, by = e.get("change"), (e.get("cpu_cap") or {}).get("cpu_h"), f"session {e.get('session') or 'none'}, {e.get('created', '?')}"
+    rep += ["", f"Tier {e.get('tier', 'sprint')}; CPU cap {f'{cap:g} CPU-h' if cap else 'none'}."
+            + (f" Change over the tag: {ch['base'][:7]}..{ch['commit'][:7]}, {ch['diffstat']}." if ch else "")]
+    rep += [f"- override {o['what']}{': ' + o['reason'] if o.get('reason') else ''} (session {o.get('session') or 'none'}, {o['when']})"
+            for o in e.get("overrides", [])]
+    if e.get("over_cap"):
+        rep.append(f"- override allow-over-cap for {len(e['over_cap']['boards'])} boards: {e['over_cap']['reason']} ({by})")
+    if (ch or {}).get("off_tag"):
+        rep.append(f"- override allow-off-tag, the commit is not built on the tag: {ch['off_tag']} ({by})")
     foreign = sum(1 for r in rows if r["foreign_evaluator"])
     if foreign:
         rep += ["", f"**Note:** {foreign} runs were scored by a different DRC evaluator than this experiment's (reused runs from "
@@ -2713,15 +2908,19 @@ def cmd_exp_report(a):
         rep += ["", f"**Warning:** on {len(e['_apart'])} boards the methods' runs were made more than {APART_H} h apart "
                 "(runs reused from other experiments). Host load moves results by ~14 % on this host (zone-keepout-ab2), "
                 "so differences on those boards are not reliable; register replicates and run the arms side by side."]
-    rep += ["", "Columns: cp1 = share of boards routed clean (valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the most "
-            "attempts a board has; cpk = share of boards with any clean attempt among k (equal to cp1 when k = 1). "
+    rep += ["", "Columns: boards = every board of the experiment (since 2026-12-04; before, only boards with a run): an "
+            "attempt with no finished run (not_run, killed_<reason>, prepare_failed) or whose scorer failed (score_error) "
+            "counts as not clean in every column and is counted in brackets by reason; cp1 = share of boards routed clean "
+            "(valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the experiment's attempts; cpk = share of boards with "
+            "any clean attempt among k (equal to cp1 when k = 1). A name two methods share is shown with each one's id8. "
             "xc (clean net of the input) = valid, 0 unconnected, and no DRC error type above its count in the route task's "
             "input DRC (the human placement, copper stripped): the same test restart.py stops on, report-only, `clean` "
             "unchanged. It is meant for route-only methods; a placing method (marked †) moves parts, so the input's errors are "
             "not its to inherit and its xc is not comparable. A method "
             "named *restarts* is wrapped by restart.py, so one of its runs is already the best of its internal restarts "
             "(restarts column): its cp1 is a best-of-N over seeds within one wall budget; completion = "
-            "share of initially unconnected items routed (0 for no output); not closed = boards with unconnected items left; "
+            "share of initially unconnected items routed (0 for no output or not finished); not closed = boards with "
+            "unconnected items left; "
             "timeouts = stopped at the deadline (partial); CPU s = the method's own processes (router, DSN export, SES import), "
             "not scoring; physics Σu = haslam module physics total (lower is better; modules without a value count 3); Σu vs "
             "human = per-board ratio to the human board's; module ratio = per-board median of method / human module value "
@@ -2729,8 +2928,8 @@ def cmd_exp_report(a):
     rep += method_table(rows, names, "All boards")
     rep += winnable_table(rows, names, harness_task_spec(e["harness"]["commit"]))
     rep += legal_h_table(rows, names)
-    nonhuman = [n for n in names if not human or n != human["name"]]
-    base = getattr(a, "baseline", None) or (nonhuman[0] if nonhuman else None)
+    nonhuman = [n for i, n in label.items() if not human or i != human["id"]]
+    base = label.get(getattr(a, "baseline", None), getattr(a, "baseline", None)) or (nonhuman[0] if nonhuman else None)
     if base in names and len(nonhuman) > 1:
         rep += paired_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
                             {r["board"]: r.get("repo") for r in rows})
@@ -2756,9 +2955,9 @@ def cmd_exp_report(a):
     rep += _bus_section(rows, a.name)
     rep += ["", "### Router final states", "", "| method | COMPLETED | TIMED_OUT | other | none |", "|---|---|---|---|---|"]
     for m in ms.values():
-        fs = Counter((r["final_state"] or "none") for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0)
+        fs = Counter((r["final_state"] or "none") for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0 and r["run"])
         other = sum(v for k, v in fs.items() if k not in ("COMPLETED", "TIMED_OUT", "none"))
-        rep.append(f"| {m['name']} | {fs['COMPLETED']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
+        rep.append(f"| {label[m['id']]} | {fs['COMPLETED']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
     rep += ["", "### Bugs", "", f"{len(bugs)} records, {len(groups)} signatures; top 15 (all: `bugs/BY-SIGNATURE.md`):", ""]
     head = bl.index("| signature | boards | records | count | example boards | example detail |")
     rep += bl[head:head + 2 + 15]
@@ -2852,6 +3051,7 @@ def _haslamq_active(owner):
 
 def cmd_rephysics_timer(a):
     """Submit an experiment's physics re-evaluation hourly (new boards as the experiment finishes them)."""
+    load_exp(a.name)                     # an experiment that exists, so a name fit for a unit name and ExecStart
     repo = main_repo()
     harness, haslam = git(repo, "rev-parse", a.harness), git(repo, "rev-parse", a.haslam)
     tool = ensure_harness(harness, venv=False)[0] / "tools" / "haslamres" / "haslamres.py"  # frozen: nothing can swap it
@@ -2902,8 +3102,8 @@ def cmd_rephysics_submit(a):
         if bid not in rows or missing(e, bid) or not _rephysics_todo(bid, mids, pid):
             continue  # not finished by the experiment yet, or nothing left to measure
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{py} {cd / 'tools' / 'haslamres' / 'haslamres.py'} rephysics-job --board {bid} --harness {harness} "
-                             f"--haslam {haslam} --methods {','.join(sorted(mids))}",
+        jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rephysics-job", "--board", bid,
+                                         "--harness", harness, "--haslam", haslam, "--methods", ",".join(sorted(mids))]),
                          name=f"rephysics-{a.name}:{bid}", cpus=2, mem=f"{1.5 + 0.15 * sz:.1f}G", disk=f"{int(100 + 8 * sz)}M",
                          timeout=f"{int(min(12 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:
@@ -2915,7 +3115,7 @@ def cmd_rephysics_submit(a):
             ev["physics_history"].append(pid)
         ev["physics_current"] = pid  # reports use it; runs without it yet fall back to their older evaluation
         e["evaluators"] = ev
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        save_exp(a, e)
     f = exp_dir(a.name) / f"rephysics-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(f"physics evaluator {pid} (harness {harness[:7]}, haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
@@ -3042,8 +3242,8 @@ def cmd_rescore_submit(a):
         if not todo:
             continue
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{py} {cd / 'tools' / 'haslamres' / 'haslamres.py'} rescore-job --board {bid} --harness {harness} "
-                             f"--methods {','.join(sorted(mids))}",
+        jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rescore-job", "--board", bid,
+                                         "--harness", harness, "--methods", ",".join(sorted(mids))]),
                          name=f"{owner}:{bid}", cpus=2, mem=f"{1.5 + 0.12 * sz + 0.3 * heap_gb(sz):.1f}G",
                          disk=f"{int(200 + 20 * sz)}M", timeout=f"{int(min(24 * 3600, 1800 + len(todo) * (600 + 240 * sz)))}s",
                          prio=a.prio))
@@ -3056,7 +3256,7 @@ def cmd_rescore_submit(a):
             ev["drc_history"].append(eid)
         ev["drc_current"] = eid
         e["evaluators"] = ev
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        save_exp(a, e)
     f = exp_dir(a.name) / f"rescore-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(f"DRC scorer {eid} (harness {harness[:7]}): {len(jobs)} board jobs -> {f}")
@@ -3198,8 +3398,9 @@ def cmd_mfg_submit(a):
         if f"mfg-{a.name}:{bid}" in pending or bid not in rows or not _mfg_todo(bid, mids, eid):
             continue
         sz = board_size_mb(rows[bid])
-        jobs.append(dict(cmd=f"{kv / 'bin' / 'python'} {cd / 'tools' / 'haslamres' / 'haslamres.py'} mfg-job --board {bid} --harness {harness} "
-                             f"--methods {','.join(sorted(mids))}" + (" --refill" if a.refill else ""),
+        jobs.append(dict(cmd=shlex.join([str(kv / "bin" / "python"), str(cd / "tools" / "haslamres" / "haslamres.py"), "mfg-job",
+                                         "--board", bid, "--harness", harness, "--methods", ",".join(sorted(mids)),
+                                         *(["--refill"] if a.refill else [])]),
                          name=f"mfg-{a.name}:{bid}", cpus=2, mem=f"{3 + 0.3 * sz:.1f}G", disk=f"{int(300 + 8 * sz)}M",
                          timeout=f"{int(min(4 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:
@@ -3344,8 +3545,10 @@ def main():
     s.add_argument("--boards", help="ids or @FILE (default: the whole corpus)")
     s.add_argument("--attempts", type=int, default=1)
     s.add_argument("--tier", choices=sorted(TIERS), default="sprint",
-                   help="sprint: at most 40 CPU-h, no board over 0.5 CPU-h per method-run (estimated from the index); "
-                        "ladder and canary lift the limits")
+                   help="sprint: no board over 0.5 CPU-h per method-run or unpriced (board_pricer); "
+                        "ladder and canary lift the limit (recorded with the session as an override)")
+    s.add_argument("--allow-over-cap", metavar="REASON", type=reason_arg,
+                   help="keep boards over the per-board limit (or unpriced) because the question needs them; recorded")
     s.add_argument("--harness", default="HEAD", help="revision for prepare, the human reference and physics briefs")
     s.add_argument("--haslam", default="origin/claude/vigilant-mayer-i91rrr", help="revision with the haslam package (physics)")
     s.add_argument("--env", action="append", metavar="KEY=VALUE",
@@ -3360,9 +3563,9 @@ def main():
     s.add_argument("--tier", choices=sorted(TIERS), help="change the experiment's tier (default: the one it was created with)")
     s.add_argument("--prio", type=int, help="haslamq priority of the jobs (higher runs first; sprint campaigns: 5)")
     s.add_argument("--cpu-cap", type=float, metavar="CPU_H",
-                   help="the campaign's CPU-h cap, recorded for the cost watchdog (default: the one recorded before, else "
-                        "the tier's limit, 40 per treatment arm for sprint)")
+                   help="the campaign's CPU-h cap, recorded for the cost watchdog (default: the one recorded before, else none)")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_exp_submit)
     s = ep.add_parser("watchdog", help="cost watchdog: project the campaign's CPU from its finished jobs; past its cap, "
                                        "cancel its queued jobs and write why to WATCHDOG.md (tools/haslamres/watchdog.py)")
@@ -3372,7 +3575,8 @@ def main():
         s = ep.add_parser(n)
         s.add_argument("name")
         if n == "report":
-            s.add_argument("--baseline", help="method name the others are paired against (default: the experiment's first)")
+            s.add_argument("--baseline", help="method (its name in the report, or its id) the others are paired against "
+                                              "(default: the experiment's first)")
             s.add_argument("--no-watchdog", action="store_true", help="do not run the cost watchdog after the report")
             s.add_argument("--intent", metavar="DIR", help="also report external intent evaluations from DIR/<board>/<run>.status.json (tools/research/physics/eval_intent.sh)")
         s.set_defaults(f=f)
@@ -3383,20 +3587,21 @@ def main():
     s.add_argument("--set", action="append", metavar="KEY=VALUE", help="haslam setting of every arm (repeatable)")
     s.add_argument("--arm", action="append", metavar="NAME:K=V[,K=V]",
                    help="a named treatment arm with its own settings (repeatable: several arms in one campaign; "
-                        "the total limit is per arm); without it, one arm of --set")
+                        "all arms together in one estimate); without it, one arm of --set")
     s.add_argument("--suite", help="one suite: a file in bench/suites/ or bench/suites/mech/ (default: sprint-frontier + "
-                                   "sprint-quality, when they fit the limits)")
+                                   "sprint-quality)")
     s.add_argument("--attempts", type=int, help="seeds 0..N-1 (default: all the control stores)")
     s.add_argument("--skip-over-cap", action="store_true",
                    help="leave out the suite's boards whose control runs cost over the per-board limit (recorded)")
-    s.add_argument("--allow-over-cap", metavar="REASON",
+    s.add_argument("--allow-over-cap", metavar="REASON", type=reason_arg,
                    help="keep boards over the per-board limit because the question needs them; the reason is recorded")
+    s.add_argument("--allow-off-tag", metavar="REASON", type=reason_arg,
+                   help="run an arm whose --commit is not built on the control's tag; the reason and the diffstat are recorded")
     s.add_argument("--smoke", type=int, metavar="N", help="submit only N cheap boards now; the rest with exp submit later")
     s.add_argument("--param", action="append", metavar="K=V",
                    help="method parameter of every arm over the control's (repeatable; e.g. parallel=8: the queue "
                         "reserves 8 CPUs for an arm whose router runs 8 threads)")
-    s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog "
-                   "(default: 40 per treatment arm, the sprint limit)")
+    s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog (default: none)")
     s.add_argument("--note", help="appended to every arm's method description (e.g. a stage that runs on wall clock)")
     s.add_argument("--fork", metavar="SHA", help="the arm runs this installed Freerouting fork build "
                    "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the control's; part of the arm's identity")
@@ -3432,6 +3637,7 @@ def main():
     s.add_argument("--prio", type=int, default=-1)
     s.add_argument("--after", help="submit nothing until this file exists (e.g. the pin types' pass marker)")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_rephysics_submit)
     s = rp.add_parser("install-timer", help="submit hourly as the experiment finishes boards")
     s.add_argument("name"), s.add_argument("--harness", required=True), s.add_argument("--haslam", required=True)
@@ -3444,6 +3650,7 @@ def main():
     s.add_argument("--human", action="store_true", help="also re-score the human layout's runs")
     s.add_argument("--prio", type=int, default=-1)
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_rescore_submit)
     s = sub.add_parser("rescore-job", help="one board's re-scoring (what each queued job runs)")
     s.add_argument("--board", required=True), s.add_argument("--harness", required=True)

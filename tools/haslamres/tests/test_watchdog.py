@@ -1,14 +1,12 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The cost watchdog (watchdog.py): projection from finished jobs, cancelling only the campaign's queued jobs."""
-import argparse
 import json
 import sqlite3
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import haslamres as K  # noqa: E402
 import watchdog as W  # noqa: E402
 
 
@@ -100,14 +98,6 @@ def test_dry_run_and_no_cap_change_nothing(tmp_path):
     assert rec["over"] and "would cancel 1 queued jobs" in lines[0] and not list(d.glob("watchdog*"))
     make_exp(tmp_path, "nocap")
     assert W.check("nocap", store=tmp_path, dbp=str(db), cancel=lambda ids: 1 / 0, out=lambda s: None) is None
-
-
-def test_cap_at_submit_explicit_recorded_or_the_tier_limit_per_arm():
-    ns = argparse.Namespace
-    assert K.cpu_cap_of(ns(cpu_cap=120), {}, "sprint") == 120
-    assert K.cpu_cap_of(ns(cpu_cap=None), {"cpu_cap": {"cpu_h": 90}}, "sprint") == 90
-    assert K.cpu_cap_of(ns(cpu_cap=None), {"arms": 2}, "sprint") == 80
-    assert K.cpu_cap_of(ns(cpu_cap=None), {}, "ladder") is None
 
 
 def test_haslamq_found_off_path_and_cancel_reports_a_missing_one(tmp_path, monkeypatch):

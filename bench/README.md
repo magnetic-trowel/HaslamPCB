@@ -30,7 +30,7 @@ What setup does, and its options:
 - KiCad runs from the official `kicad/kicad:10.0.7` image, unpacked into `~/.cache/haslambench` (~2.5 GB). It needs no root and no `/dev/fuse`. The image has the symbol and footprint libraries but no 3D models (`--3d` applies to apt only), so `render.sh` shows bare pads.
 - It uses an installed Apptainer or Singularity. Without one, it installs Apptainer 1.5.4 rootless into `~/.cache/haslambench/apptainer` (~160 MB) with Apptainer's own `install-unprivileged.sh`, which unpacks EL8 RPMs. Python stand-ins replace `rpm2cpio` and `cpio` if they are missing.
 - The rootless install needs x86_64 and unprivileged user namespaces. Check with `unshare -Ur true && echo ok`. Ubuntu 22.04 allows them by default; 24.04 blocks them unless an admin relaxes `kernel.apparmor_restrict_unprivileged_userns`.
-- If `python3-venv` is missing, the venv comes from `uv` (installed into `~/.local/bin` if absent); otherwise uv is not installed.
+- If `python3-venv` is missing, the venv comes from `uv` on `PATH` or in `~/.local/bin`. The script never installs uv (its installer is unpinned code): with neither, it stops and names the command to install uv yourself.
 - Freerouting, the venv and `env.sh` all live in your home directory. Set `HASLAM_HOME` to put the large files on another disk.
 - `source bench/.venv/bin/activate` picks up the KiCad wrapper. Force this route with `--kicad container`.
 - The container sees `$HOME`, `/tmp` and the current directory. For a `--workdir` elsewhere, export `APPTAINER_BIND=/that/path`.
@@ -135,12 +135,13 @@ PCBWorld published Freerouting 2.1.0 `-mp 10` at 0.80 (D3-A) and 0.78 (D3-B) cle
 Example external router: `haslambench run --adapter myrouter --command "python my_router.py {input} {output}"`.
 The tool reads `{input}` (a `.kicad_pcb` with its project files beside it) and writes `{output}`.
 
-**Sandbox.** `--command` methods run under bubblewrap (`bwrap`):
+**Sandbox.** `--command` methods run under bubblewrap (`bwrap`, 0.5 or later):
 - no network;
-- a private `/tmp` and `/var/tmp`;
+- a private `/tmp`, `/var/tmp` and `/run` (no unix sockets to services outside: the user's systemd and D-Bus, Docker, podman); only the file `/etc/resolv.conf` points to is shown again;
 - a home directory that shows only the haslambench tool cache (`HASLAM_HOME`), the current directory and any `--sandbox-ro PATH`;
 - the workdir's tasks and results hidden, plus anything in `HASLAM_SANDBOX_HIDE` (colon-separated);
-- only the attempt's own work directory writable.
+- only the attempt's own work directory writable, plus the method's own step-cache directory: with an absolute `HASLAM_STEP_CACHE`, a subdirectory of it named by the hash of the method's command, so a method replays only its own earlier steps, never another method's (nothing authenticates an entry);
+- an environment of only the names in `METHOD_ENV` (`adapters.py`): `PATH`, `HOME`, the locale, the tool locations from `env.sh`, the job settings haslamres pins (`KICAD_CONFIG_HOME`, `JAVA_TOOL_OPTIONS`, `HASLAM_DRC_TIMEOUT`, `APPTAINER_BIND`), `HASLAMQ_CPUS`, `HASLAM_DEADLINE` and the step cache. Credentials and other settings of whoever started the harness stay out; a method's own settings go in its command. `run.json` lists the names (`adapter.sandbox.env`).
 
 A method can't read the human layout it is scored against, download it, or touch other attempts. On timeout the whole sandbox is killed. `--sandbox-net` allows network access, for LLM methods. `--no-sandbox` turns the sandbox off; the report then marks those attempts as unsandboxed.
 
@@ -163,7 +164,7 @@ A method can't read the human layout it is scored against, download it, or touch
   - `wl_ratio`: track length relative to the human layout.
   - `via_delta`: via count minus the human layout's.
 - **Place metrics.**
-  - `legal`: valid, no courtyard, clearance, edge-clearance, hole or keepout errors, and no footprint with more pad centres outside the board outline than the same footprint has in the human placement. Edge connectors may overhang as far as the designer's do.
+  - `legal`: valid, no courtyard, clearance, edge-clearance, hole or keepout errors, and no footprint with more pad centres outside the board outline than the same footprint has in the human placement. Edge connectors may overhang as far as the designer's do. Errors inside one footprint (score v13) or among locked parts only (v14) are reported (`placement_errors_library`, `placement_errors_locked`), not judged; a footprint is known by its reference only where no other footprint holds it, so errors among parts sharing one (`REF**`, logos) are judged (v15).
   - `hpwl_ratio` relative to the human placement.
   - With `--probe freerouting`, the rebuilt placement is routed by a fixed router and scored like a route result, Cypress-style. An external router can be the probe: `--probe NAME --probe-command TEMPLATE` (or `probe=NAME,probe_command=TEMPLATE` in an `--arm`, without commas), run sandboxed as a route method.
 - **Joint metrics** (`--kinds joint`: place and route in one output, from the place task's input).

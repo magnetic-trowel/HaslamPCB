@@ -395,7 +395,7 @@ def test_unsandboxed_copy_is_flagged(rt):
 def test_sandbox_keeps_the_harness_python(tmp_path):
     """The harness's own interpreter (and its venv packages) works inside the sandbox, even
     when it lives under the hidden home directory; otherwise `python` silently changes."""
-    argv = adapters.Sandbox().wrap([sys.executable, "-c", "import sys, pytest; print(sys.prefix)"], tmp_path)
+    argv = adapters.Sandbox().wrap([sys.executable, "-c", "import sys, pytest; print(sys.prefix)"], tmp_path, "t")
     r = subprocess.run(argv, capture_output=True, text=True, cwd=tmp_path)
     assert r.returncode == 0 and r.stdout.strip() == sys.prefix, r.stderr
 

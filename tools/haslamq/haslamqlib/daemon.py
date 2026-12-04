@@ -10,14 +10,15 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from .consts import CANCELLING, GB, MEM_BINS, TICK
 from .cpu import adapt_runq_q, burst_fits, quantile
 from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
-from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_alive, shutil_which, stop_tree, uncompress
+from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
-from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, salvage_scratch, scratchdir, write_trace
-from .units import active_for, fdur, fgb, frozen_for, times
+from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
+from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
 def salvage_dir(j):
@@ -112,7 +113,7 @@ class Daemon:
         """Measure every job's scratch dir (and strays) every ~20 s, off the scheduling thread."""
         while True:
             try:
-                root = config()["scratch_dir"]
+                root = scratch_root(config())
                 sizes = {}
                 if os.path.isdir(root):
                     for e in os.scandir(root):
@@ -173,7 +174,7 @@ class Daemon:
             if now - tr[0] >= 10:
                 tr[0] = now
                 tr[1].append(rss)
-            self.check(j, rss, now, cfg, self.disk.get(j["id"], 0.0), lease=lease_on and j["id"] in self.cgroups)
+            self.guard(j, self.check, rss, now, cfg, self.disk.get(j["id"], 0.0), lease=lease_on and j["id"] in self.cgroups)
         self.sample_cpu(cfg, now, running, usage)
         for jid, mb in list(self.squeezed_add.items()):
             c.execute("UPDATE jobs SET squeezed_mb=squeezed_mb+? WHERE id=?", (mb, jid))
@@ -332,10 +333,7 @@ class Daemon:
             dlog(f"health check failed: {e}")
         self.sys.setdefault("health", [])
         self.sys["deployed"] = deployed()
-        tmp = f"{BEAT}.tmp{os.getpid()}"
-        with open(tmp, "w") as f:
-            json.dump({"pid": os.getpid(), "ts": now, "sys": self.sys}, f)
-        os.replace(tmp, BEAT)
+        write_beat(BEAT, ts=now, sys=self.sys)
 
     def demote_light(self, cfg, now, jobs):
         """heavy_boost: move every thread of jobs that are not memory-heavy (expected peak under keep_gb, past
@@ -876,7 +874,8 @@ class Daemon:
         q = self.runq_q or cfg["runq_q"]
         fresh = sum(j["cpus"] for j in c.execute("SELECT cpus FROM jobs WHERE state='running' AND started>?", (now - 60,)))
         cpu_room = min(cpu_room, cfg["threads"] - cfg["reserve_cpu"] - quantile(win, q) - fresh)
-        queued = c.execute("SELECT * FROM jobs WHERE state='queued' AND not_before<=?", (now,)).fetchall()
+        queued = [j for j in c.execute("SELECT * FROM jobs WHERE state='queued' AND not_before<=?", (now,)).fetchall()
+                  if self.guard(j, check_limits)]   # a row from an older CLI or written by hand
         running = c.execute("SELECT * FROM jobs WHERE state='running'").fetchall()
         pool = len(job_cpus(cfg) or ()) or cfg["threads"] - cfg["reserve_cpu"]
         # a filler starts when CPUs are spare right now (all threads ready to run, idle priority included, below
@@ -925,7 +924,7 @@ class Daemon:
                 self.cpu_waiting = any(self.need_mb(j, cfg) <= mem_room and j["cpus"] > cpu_room for j in queued[:50])
                 break
             queued.remove(fit)
-            if self.start(fit, cfg):
+            if self.guard(fit, self.start, cfg):
                 if fit["qos"] == "batch" and self.is_filler(fit, cfg):
                     fill[0] += fit["cpus"]
                     fill[1] += fit["cpus"]            # its threads appear as it starts up
@@ -1098,27 +1097,45 @@ class Daemon:
         # kept reading its first attempt's gone cgroup, so it was never leased: held at its first grant, throttled)
         for cache in (self.cgroups, self.lease_st, self.cpuj, self.trace, self.prev_ours):
             cache.pop(j["id"], None)
-        self.c.execute("UPDATE jobs SET state='running',pid=?,started=?,deadline=?,peak_mb=0,note=NULL,grant_mb=?,"
+        self.c.execute("UPDATE jobs SET state='running',pid=?,pid_start=?,started=?,deadline=?,peak_mb=0,note=NULL,grant_mb=?,"
                        "frozen_s=0,frozen_since=0,freezes=0,cpu_s=0,cpu_wait_s=0,cpu_stall_s=0,cpu_peak=0,squeezed_mb=0 WHERE id=?",
-                       (p.pid, time.time(), time.time() + j["timeout_s"], grant, j["id"]))
+                       (p.pid, proc_start(p.pid), time.time(), time.time() + j["timeout_s"], grant, j["id"]))
         if timed:
             self.last_timed_start = time.time()
         dlog(f"start #{j['id']} attempt {j['attempt']} pid {p.pid} mem {fgb(j['mem_mb'])} "
              f"{'timed' if timed else 'batch'} {j['name'] or j['cmd'][:60]}")
         return True
 
+    def guard(self, j, step, *args, **kw):
+        """step(j, ...) for one job. A job that makes it raise (a bad row, a bug) is stopped and failed with the error
+        as its note, and the tick goes on: one such row used to stop the daemon, and every session's jobs with it."""
+        try:
+            return step(j, *args, **kw)
+        except sqlite3.OperationalError:
+            raise                   # a busy database is no fault of the job's: run() retries the tick
+        except Exception as e:  # noqa: BLE001
+            dlog(f"#{j['id']}: {step.__name__} failed, failing the job:\n{traceback.format_exc()}")
+            if j["pid"] or j["id"] in self.popen:
+                self.kill(j, "failed")
+            self.finish_fail(j, "failed", f"haslamq could not {step.__name__} this job: {e}")
+
     def kill(self, j, reason, requeue=False, grace=None):
         """Stop a job in the background (stop_job): SIGTERM, kill_grace_s (preempt_grace_s when it is requeued) for it
         to save what it has, SIGKILL, then its scratch is salvaged and deleted. Its state changes at once; a requeued
         job starts again only once this is done (start)."""
         cfg = config()
-        cg = self.cgroups.get(j["id"]) or (job_cgroup(j["pid"]) if j["pid"] and pid_alive(j["pid"]) else None)
+        pid = self.own_pid(j)
+        cg = self.cgroups.get(j["id"]) or (job_cgroup(pid) if pid else None)
         mark_stop(cfg, j["id"], reason)
         grace = cfg["preempt_grace_s" if requeue else "kill_grace_s"] if grace is None else grace
-        t = threading.Thread(target=stop_job, args=(dict(j), cg, grace, reason, cfg, self.popen.pop(j["id"], None),
+        t = threading.Thread(target=stop_job, args=(dict(j, pid=pid), cg, grace, reason, cfg, self.popen.pop(j["id"], None),
                                                     requeue), name=f"stop-{j['id']}")
         t.start()
         self.dying[j["id"]] = t
+
+    def own_pid(self, j):
+        """j's pid while it is the process this queue started (its child, or the same start time), else None."""
+        return j["pid"] if j["id"] in self.popen or pid_is(j["pid"], j["pid_start"]) else None
 
     def stopping(self, jid):
         """Whether a killed job of this id is still being stopped (its scratch and worktree are stop_job's)."""
@@ -1147,10 +1164,10 @@ class Daemon:
                 rc = int(open(rcf).read().strip() or 1)
             except ValueError:
                 rc = 1
-            kill_tree(j["pid"], self.cgroups.get(j["id"]))  # stragglers, in their own sessions too
+            kill_tree(self.own_pid(j), self.cgroups.get(j["id"]))  # stragglers, in their own sessions too
             self.popen.pop(j["id"], None)
             return self.finish(j, rc, peak)
-        if not pid_alive(j["pid"]):
+        if not pid_is(j["pid"], j["pid_start"]):     # also a pid reused after a daemon restart or a reboot
             self.popen.pop(j["id"], None)
             return self.finish(j, 137, peak, lost=True)
         if active_for(j, now) > j["timeout_s"]:     # time frozen waiting for memory does not count
@@ -1279,7 +1296,7 @@ class Daemon:
             c.execute("INSERT INTO events(ts,owner,job,kind,msg) VALUES(?,?,0,'idle',?)", (now, o, msg))
 
     def run(self):
-        os.makedirs(HOME, exist_ok=True)
+        os.makedirs(HOME, 0o700, exist_ok=True)
         # running jobs from a previous daemon are adopted: check() handles alive / finished / lost
         signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
         while True:
@@ -1315,7 +1332,7 @@ def stage_snapshot(j, st):
 def take_lock():
     """The single-daemon lock (a POSIX lock: NFS enforces it across hosts and namespaces, where
     pids are not comparable). Returns the open file holding it, or None if another daemon has it."""
-    os.makedirs(HOME, exist_ok=True)
+    os.makedirs(HOME, 0o700, exist_ok=True)
     f = open(LOCK, "a+")
     try:
         fcntl.lockf(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -1328,12 +1345,7 @@ def take_lock():
 def daemon_status():
     """The daemon's heartbeat if it is alive: a fresh beat, or the lock held (never a pid check alone:
     a process in another pid namespace cannot see the daemon's pid)."""
-    b = None
-    try:
-        with open(os.path.join(HOME, f"daemon.{pinned_host() or HOST}.json")) as f:
-            b = json.load(f)
-    except (OSError, ValueError):
-        pass
+    b = read_beat(os.path.join(HOME, f"daemon.{pinned_host() or HOST}.json"))
     if b and time.time() - b.get("ts", 0) < 15:
         return b
     lk = take_lock()
@@ -1348,6 +1360,7 @@ def run_daemon(a):
     if lk is None:
         print(f"haslamq: another daemon holds {LOCK}; not starting a second one", flush=True)
         return
+    os.chmod(HOME, 0o700)   # the queue's commands, --env values and logs are this user's alone (older HOMEs were 0755)
     cfg = {}
     try:
         cfg = json.load(open(CONF))
@@ -1356,7 +1369,7 @@ def run_daemon(a):
     if (not os.environ.get("HASLAMQ_DB") and cfg.get("db") != DB) or cfg.get("host") != HOST:
         cfg["db"] = DB  # pin the database path and host for every client
         cfg["host"] = HOST
-        os.makedirs(HOME, exist_ok=True)
+        os.makedirs(HOME, 0o700, exist_ok=True)
         json.dump(cfg, open(CONF, "w"), indent=1)
     db(restore=True).close()
     dlog(f"daemon {os.getpid()} up: db {DB}")

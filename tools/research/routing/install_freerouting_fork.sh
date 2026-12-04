@@ -37,6 +37,12 @@ if [ ! -d "$SRC/.git" ]; then
 fi
 git -C "$SRC" config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'
 git -C "$SRC" fetch -q --prune origin || die "git fetch in $SRC failed (network or proxy?)"
+if [[ $REF =~ ^[0-9a-f]{7,40}$ ]]; then
+  # a commit id: git resolves a branch or tag of the same name first, which must not stand in for the commit
+  FULL=$(git -C "$SRC" rev-parse -q --verify "$REF^{commit}") && [[ $FULL == "$REF"* ]] ||
+    die "$REF names no commit with that id in $SRC (or a branch or tag of that name shadows it)"
+  REF=$FULL
+fi
 git -C "$SRC" checkout -q --detach "$REF" || die "ref $REF not found in $SRC (fetched from its origin)"
 SHA=$(git -C "$SRC" rev-parse --short=7 HEAD)
 DEST=$HASLAM_HOME/haslam-freerouting-fork-$SHA

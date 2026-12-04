@@ -54,3 +54,20 @@ def test_retry_install_and_pin(tmp_path):
                        timeout=120)
     assert r.returncode == 0 and "already installed" in r.stdout and tries.read_text().count("x") == 2
     assert (hh / "haslam-freerouting.pin").is_file()
+
+
+def test_a_commit_id_is_not_shadowed_by_a_tag_of_that_name(tmp_path):
+    """git resolves a tag or branch named like an abbreviated id before the id: a tag '<id of A>' on commit B would
+    build B as A. The installer resolves a hex ref as a commit, checks the id it got, and stops on a mismatch."""
+    up, src, hh = tmp_path / "up", tmp_path / "src", tmp_path / "hh"
+    up.mkdir()
+    _git("init", "-q", cwd=up)
+    _git("commit", "-q", "--allow-empty", "-m", "a", cwd=up)
+    a = subprocess.run(["git", "rev-parse", "HEAD"], cwd=up, capture_output=True, text=True).stdout.strip()
+    _git("commit", "-q", "--allow-empty", "-m", "b", cwd=up)
+    _git("tag", a[:7], cwd=up)                                      # on b
+    _git("clone", "-q", str(up), str(src), cwd=tmp_path)
+    env = dict(os.environ, HASLAM_HOME=str(hh), JAVA_HOME=str(tmp_path / "nojdk"), FR_RETRY_WAITS="0 0 0")
+    r = subprocess.run(["bash", str(SCRIPT), a[:7], str(src)], env=env, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 1 and "shadows" in r.stderr, r.stdout + r.stderr
+    assert not hh.exists() or not list(hh.glob("haslam-freerouting-fork-*"))

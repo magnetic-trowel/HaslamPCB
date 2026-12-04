@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Tests that need no KiCad installation."""
+import fnmatch
 import hashlib
 import io
 import json
@@ -11,6 +12,7 @@ import struct
 import subprocess
 import sys
 import tarfile
+import time
 from pathlib import Path
 
 import pytest
@@ -37,6 +39,15 @@ def test_manifest_validation(tmp_path):
                 entry(license_tier="other"), {k: v for k, v in entry().items() if k != "license"}):
         with pytest.raises(manifest.ManifestError):
             manifest.validate(bad)
+
+
+def test_ids_are_safe_directory_names():
+    # ids become cache/tasks/results/corpus folder names: ".." would make fetch rmtree the cache's parent
+    for ok in ("b1", "9v-reg_2.1", "A.b"):
+        assert manifest.validate(entry(id=ok))
+    for bad in (".", "..", ".hidden", "-rf", "_x", "a/b", ""):
+        with pytest.raises(manifest.ManifestError):
+            manifest.validate(entry(id=bad))
 
 
 def test_duplicate_ids(tmp_path):
@@ -114,38 +125,6 @@ def test_single_file_row_fetches_project_files(tmp_path, monkeypatch):
         fetch._zip_fetch(e, manifest.project_paths(e) | {"kicad_pcb": e["pcb_path"]}, tmp_path / "x")
     with pytest.raises(manifest.ManifestError):
         manifest.validate(dict(e, file_urls={"kicad_pro": {"url": "u"}}))
-
-
-def test_download_retries_rate_limit(tmp_path, monkeypatch):
-    import urllib.error
-    calls, sleeps = [], []
-
-    def fake_urlopen(req, timeout):
-        calls.append(req.full_url)
-        if len(calls) <= 2:
-            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "30"}, None)
-        return io.BytesIO(b"board")
-
-    clock = [0.0]
-    monkeypatch.setattr(fetch.urllib.request, "urlopen", fake_urlopen)
-    monkeypatch.setattr(fetch.time, "monotonic", lambda: clock[0])
-    monkeypatch.setattr(fetch.time, "sleep", lambda s: (sleeps.append(s), clock.__setitem__(0, clock[0] + s)))
-    monkeypatch.setattr(fetch, "_hold_until", {})
-    assert fetch._download("https://gitlab.example.org/a/-/raw/c/b.kicad_pcb", tmp_path / "b")
-    assert (tmp_path / "b").read_bytes() == b"board" and len(calls) == 3
-    assert len(sleeps) == 2 and all(30 <= s <= 37 for s in sleeps)  # Retry-After + jitter
-
-    # a persistent 503 is given up after RETRY_BUDGET seconds; 404 is "not found", not an error
-    def unavailable(req, timeout):
-        raise urllib.error.HTTPError(req.full_url, 503, "Service Unavailable", {}, None)
-    monkeypatch.setattr(fetch.urllib.request, "urlopen", unavailable)
-    with pytest.raises(urllib.error.HTTPError):
-        fetch._download("https://gitlab.example.org/x", tmp_path / "x")
-    assert clock[0] <= 2 * fetch.RETRY_BUDGET
-    monkeypatch.setattr(fetch.urllib.request, "urlopen",
-                        lambda req, timeout: (_ for _ in ()).throw(
-                            urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)))
-    assert fetch._download("https://gitlab.example.org/y", tmp_path / "y") is False
 
 
 def test_fetch_falls_back_to_git_when_raw_misses(tmp_path, monkeypatch):
@@ -329,22 +308,49 @@ def _v(t, *items, desc="", sev="error"):
     return dict(type=t, severity=sev, description=desc, items=[dict(description=i) for i in items])
 
 
+def _refs(*free, locked=()):
+    """score.footprint_refs of a board whose footprints carry these refs (a ref given twice: two footprints)."""
+    return score.footprint_refs(dict(placement=[dict(ref=r, locked=False, anchored=False) for r in free]
+                                     + [dict(ref=r, locked=True, anchored=True) for r in locked]))
+
+
 def test_within_footprint_reads_kicad_10_item_descriptions():
+    refs = _refs("RPI_RXD1", "J4", "RPI1", "ANT1", "IC2", "SW1", "SW2", "J37", "U10", "FID2", "U501", "J3", "U2", "C1",
+                 "J11", "J6")
     # one footprint's own items (KiCad 10 wording, as in the corpus' DRC reports)
-    assert tools.within_footprint(_v("shorting_items", "Segment [<no net>] of RPI_RXD1 on F.Cu", "Pad 2 [N$3] of RPI_RXD1 on F.Cu"))
-    assert tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"))
-    assert tools.within_footprint(_v("copper_edge_clearance", "Segment of RPI1 on Edge.Cuts", "Pad S2 [5.0V] of RPI1 on B.Cu"))
-    assert tools.within_footprint(_v("items_not_allowed", "PTH pad 1 [N$5] of ANT1", desc="Items not allowed (keepout area of ANT1)"))
-    assert tools.within_footprint(_v("malformed_courtyard", "Footprint IC2"))
+    assert tools.within_footprint(_v("shorting_items", "Segment [<no net>] of RPI_RXD1 on F.Cu", "Pad 2 [N$3] of RPI_RXD1 on F.Cu"), refs)
+    assert tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"), refs)
+    assert tools.within_footprint(_v("copper_edge_clearance", "Segment of RPI1 on Edge.Cuts", "Pad S2 [5.0V] of RPI1 on B.Cu"), refs)
+    assert tools.within_footprint(_v("items_not_allowed", "PTH pad 1 [N$5] of ANT1", desc="Items not allowed (keepout area of ANT1)"), refs)
+    assert tools.within_footprint(_v("malformed_courtyard", "Footprint IC2"), refs)
     # two footprints, or a footprint against the board
-    assert not tools.within_footprint(_v("courtyards_overlap", "Footprint SW2", "Footprint SW1"))
-    assert not tools.within_footprint(_v("shorting_items", "PTH pad 2 [Earth] of J37", "Pad 5 [+12V] of U10 on F.Cu"))
-    assert not tools.within_footprint(_v("copper_edge_clearance", "Arc on Edge.Cuts", "Pad 1 [<no net>] of FID2 on F.Cu"))
-    assert not tools.within_footprint(_v("shorting_items", "Pad 33 [GND] of U501 on F.Cu", "Rectangle [<no net>] on F.Cu"))
-    assert not tools.within_footprint(_v("items_not_allowed", "Footprint J3", desc="Items not allowed (keepout area of U2)"))
-    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 [GND] of C1 on F.Cu", desc="Items not allowed (rule area 'antenna')"))
-    assert not tools.within_footprint(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J11"))   # KiCad printed no ref
-    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint J6", "Zone [Net-(C89-Pad1)] on F.Cu, priority 0"))
+    assert not tools.within_footprint(_v("courtyards_overlap", "Footprint SW2", "Footprint SW1"), refs)
+    assert not tools.within_footprint(_v("shorting_items", "PTH pad 2 [Earth] of J37", "Pad 5 [+12V] of U10 on F.Cu"), refs)
+    assert not tools.within_footprint(_v("copper_edge_clearance", "Arc on Edge.Cuts", "Pad 1 [<no net>] of FID2 on F.Cu"), refs)
+    assert not tools.within_footprint(_v("shorting_items", "Pad 33 [GND] of U501 on F.Cu", "Rectangle [<no net>] on F.Cu"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Footprint J3", desc="Items not allowed (keepout area of U2)"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 [GND] of C1 on F.Cu", desc="Items not allowed (rule area 'antenna')"), refs)
+    assert not tools.within_footprint(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J11"), refs)   # KiCad printed no ref
+    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint J6", "Zone [Net-(C89-Pad1)] on F.Cu, priority 0"), refs)
+    # without the board's refs nothing is attributed to one footprint
+    assert not tools.within_footprint(_v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4"), None)
+
+
+def test_a_ref_two_footprints_share_names_neither():
+    refs = _refs("REF**", "REF**", "H1", "H1", "U1", "G***", locked=("MH**", "MH**"))
+    stacked = _v("courtyards_overlap", "Footprint REF**", "Footprint REF**")
+    assert not tools.within_footprint(stacked, refs)                                  # two parts stacked: judged
+    assert tools.drc_by_scope(dict(violations=[stacked]), refs=refs) == dict(between={"courtyards_overlap": 1}, within={},
+                                                                             locked={})
+    assert not tools.within_footprint(_v("shorting_items", "Pad 1 [GND] of H1 on F.Cu", "Pad 1 [VCC] of H1 on F.Cu"), refs)
+    # even one footprint's own error is judged when its ref is shared: the report cannot say which part it is
+    assert not tools.within_footprint(_v("malformed_courtyard", "Footprint REF**"), refs)
+    assert not tools.within_footprint(_v("items_not_allowed", "Pad 1 of G***", desc="Items not allowed (keepout area of H1)"), refs)
+    assert tools.within_footprint(_v("clearance", "Pad 1 [A] of U1 on F.Cu", "Pad 2 [B] of U1 on F.Cu"), refs)
+    assert tools.within_footprint(_v("items_not_allowed", "Pad 1 of G***", desc="Items not allowed (keepout area of G***)"), refs)
+    # a ref every holder of which is fixed stays locked: whichever two they are, no method can move them
+    assert tools.locked_only(_v("courtyards_overlap", "Footprint MH**", "Footprint MH**"), refs)
+    assert not tools.locked_only(stacked, refs)
 
 
 def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
@@ -354,11 +360,14 @@ def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
                            _v("clearance", "Pad 1 of R1 on F.Cu", "Pad 1 of R2 on F.Cu", sev="warning"),
                            _v("lib_footprint_issues", "Footprint U2")],
                unconnected_items=[{}])
-    assert tools.drc_by_scope(rep) == dict(between={"clearance": 1, "courtyards_overlap": 1}, within={"clearance": 1},
-                                           locked={})
+    refs = _refs("U2", "C35", "U13", "SW1", "SW2", "R1", "R2")
+    assert tools.drc_by_scope(rep, refs=refs) == dict(between={"clearance": 1, "courtyards_overlap": 1},
+                                                      within={"clearance": 1}, locked={})
+    assert tools.drc_by_scope(rep) == dict(between={"clearance": 2, "courtyards_overlap": 1},
+                                           within={}, locked={})     # without the board's refs every error is judged
     assert tools.summarize_drc(rep) == dict(unconnected=1, errors=3, warnings=1,
                                             errors_by_type={"clearance": 2, "courtyards_overlap": 1})
-    d = score._summarize(rep)
+    d = score._summarize(rep, refs)
     assert {k: d[k] for k in ("unconnected", "errors", "warnings", "errors_by_type")} == tools.summarize_drc(rep)
     assert score.placement_errors(d) == {"clearance": 1, "courtyards_overlap": 1}
     assert score.library_errors(d) == {"clearance": 1}
@@ -367,15 +376,16 @@ def test_drc_by_scope_splits_errors_and_keeps_summarize_drc_unchanged():
 
 
 def test_locked_only_errors_are_input_errors():
-    locked = {"J4", "J5", "U5"}
+    refs = _refs("R1", locked=("J4", "J5", "U5"))
     edge = _v("copper_edge_clearance", "Segment on Edge.Cuts", "Pad S+2 [VBAT] of J4 on F.Cu")
-    assert tools.locked_only(edge, locked)                     # a locked part against the board edge
-    assert tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint J5"), locked)
-    assert tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Zone [GND] on F.Cu, priority 0"), locked)
-    assert not tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Pad 2 [VCC] of R1 on F.Cu"), locked)
-    assert not tools.locked_only(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J4"), locked)   # unknown ref
-    assert not tools.locked_only(_v("copper_edge_clearance", "Segment on Edge.Cuts", "PCB text 'X' on B.Cu"), locked)
-    assert not tools.locked_only(edge, None) and not tools.locked_only(edge, set())
+    assert tools.locked_only(edge, refs)                       # a locked part against the board edge
+    assert tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint J5"), refs)
+    assert tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Zone [GND] on F.Cu, priority 0"), refs)
+    assert not tools.locked_only(_v("clearance", "Pad 1 [GND] of U5 on F.Cu", "Pad 2 [VCC] of R1 on F.Cu"), refs)
+    assert not tools.locked_only(_v("npth_inside_courtyard", "NPTH pad of ", "Footprint J4"), refs)   # unknown ref
+    assert not tools.locked_only(_v("copper_edge_clearance", "Segment on Edge.Cuts", "PCB text 'X' on B.Cu"), refs)
+    assert not tools.locked_only(_v("courtyards_overlap", "Footprint J4", "Footprint Q9"), refs)    # a ref not on the board
+    assert not tools.locked_only(edge, None) and not tools.locked_only(edge, {})
 
 
 def test_locked_only_errors_leave_legality_and_nothing_else_moves():
@@ -383,8 +393,8 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
                            _v("courtyards_overlap", "Footprint R1", "Footprint J4"),
                            _v("clearance", "NPTH pad of J4", "PTH pad S2 [GND] of J4")],
                unconnected_items=[])
-    plain = score._summarize(rep)
-    d = score._summarize(rep, {"J4"})
+    plain = score._summarize(rep, _refs("R1", "J4"))
+    d = score._summarize(rep, _refs("R1", locked=("J4",)))
     assert {k: d[k] for k in ("unconnected", "errors", "warnings", "errors_by_type", "errors_by_type_within")} == \
            {k: plain[k] for k in ("unconnected", "errors", "warnings", "errors_by_type", "errors_by_type_within")}
     assert score.placement_errors(plain) == {"copper_edge_clearance": 1, "courtyards_overlap": 1}
@@ -393,12 +403,12 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
     assert score.library_errors(d) == {"clearance": 1}
 
 
-def test_locked_refs_from_the_stats_placement_rows():
+def test_footprint_refs_from_the_stats_placement_rows():
     st = dict(placement=[dict(ref="J4", locked=True, anchored=True), dict(ref="SW1", locked=False, anchored=True),
                          dict(ref="R1", locked=False, anchored=False), dict(ref="J9", locked=True, anchored=True),
                          dict(ref="J9", locked=False, anchored=False)])
-    assert score.locked_refs(st) == {"J4", "SW1"}      # a ref shared with a movable footprint is left out
-    assert score.locked_refs({}) == set()
+    assert score.footprint_refs(st) == {"J4": [True], "SW1": [True], "R1": [False], "J9": [True, False]}
+    assert score.footprint_refs({}) == {}
 
 
 def test_potential_orders_clean_first():
@@ -906,6 +916,63 @@ def test_run_measured_counts_cpu_inside_the_bwrap_sandbox():
     assert u["cpu_s"] > 1.2, u
 
 
+def _jail_env(argv):
+    """The environment a wrapped argv gives the method: bwrap's --clearenv, then its --setenv pairs."""
+    assert "--clearenv" in argv
+    i, env = argv.index("--clearenv") + 1, {}
+    while argv[i] == "--setenv":
+        env[argv[i + 1]], i = argv[i + 2], i + 3
+    return env
+
+
+def test_sandbox_hides_run_and_its_sockets(tmp_path, monkeypatch):
+    """/run holds unix sockets to services outside the jail (the user's systemd bus, Docker): a private tmpfs, before
+    the binds, so only resolv.conf's target (often under /run) is shown again."""
+    monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
+    argv = adapters.Sandbox(network=True).wrap(["true"], tmp_path, "m")
+    i = argv.index("/run")
+    assert argv[i - 1] == "--tmpfs" and i < argv.index("--ro-bind", 2)
+    dns = str(Path("/etc/resolv.conf").resolve())
+    if Path(dns).exists():
+        assert argv[argv.index(dns) - 1] == "--ro-bind" and argv.index(dns) > i
+    assert "--unshare-net" not in argv and "--unshare-net" in adapters.Sandbox().wrap(["true"], tmp_path, "m")
+
+
+def test_sandbox_gives_the_method_only_the_allowed_environment(tmp_path, monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
+    for k, v in dict(ANTHROPIC_API_KEY="secret", GH_TOKEN="secret", HASLAM_BUDGET="work", HASLAM_SANDBOX_HIDE="",
+                     XDG_RUNTIME_DIR="/run/user/1", HASLAM_KICAD_WRAP="/k/kicad-exec apptainer /k/img",
+                     LC_ALL="C.UTF-8", HASLAM_STEP_CACHE="relative/cache").items():
+        monkeypatch.setenv(k, v)
+    env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m"))
+    assert env["HASLAM_KICAD_WRAP"] == "/k/kicad-exec apptainer /k/img" and env["LC_ALL"] == "C.UTF-8"
+    assert env["PATH"] == os.environ["PATH"] and env["HOME"] == os.environ["HOME"]
+    assert not {"ANTHROPIC_API_KEY", "GH_TOKEN", "HASLAM_BUDGET", "XDG_RUNTIME_DIR", "HASLAM_STEP_CACHE"} & set(env)
+    assert all(any(fnmatch.fnmatchcase(k, p) for p in adapters.METHOD_ENV) for k in env)
+    # an explicit env (the attempt's, with its deadline) is the one cut down
+    env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m", dict(HASLAM_DEADLINE="123", GH_TOKEN="x")))
+    assert env == dict(HASLAM_DEADLINE="123")
+    d = adapters.Sandbox().describe()["env"]
+    assert "HASLAM_DEADLINE" in d and "LC_ALL" in d and "GH_TOKEN" not in d and "secret" not in str(d)
+    assert adapters.Sandbox(enabled=False).describe()["env"] is None
+
+
+def test_command_hands_its_deadline_into_the_jail(tmp_path, monkeypatch):
+    """Command.run builds the attempt's environment (deadline included) before wrapping, so the jail sets it."""
+    monkeypatch.setenv("PYTHONPATH", str(Path(adapters.__file__).resolve().parents[1]))  # the method's log tee, run in w
+    seen = {}
+
+    def wrap(argv, workdir, method, env=None):
+        seen.update(method=method, env=env)
+        return ["true"]
+    sb = adapters.Sandbox()
+    monkeypatch.setattr(sb, "wrap", wrap)
+    (tmp_path / "in").mkdir()
+    adapters.Command("cp {input} {output}", sandbox=sb).run("route", tmp_path / "in", tmp_path / "w", 0, 100)
+    assert seen["method"] == "cp {input} {output}" and float(seen["env"]["HASLAM_DEADLINE"]) > time.time()
+    tools.usage_take()
+
+
 def test_command_keeps_restart_reports_as_artifacts(tmp_path):
     """restart.py's reports sit in the work directory, which the runner deletes after the attempt;
     a link is not copied (the runner reads it outside the sandbox)."""
@@ -918,6 +985,26 @@ def test_command_keeps_restart_reports_as_artifacts(tmp_path):
     (tmp_path / "elsewhere").write_text("secret")
     assert sorted(p.name for p in adapters._restart_reports(w)) == ["report.json", "summary.json"]
     assert adapters._restart_reports(tmp_path / "empty") == []
+
+
+def test_command_output_or_report_through_a_link_is_not_the_methods(tmp_path, monkeypatch):
+    """The harness reads a method's files outside the sandbox: a link to a file outside the work dir (another run's
+    output, the human layout), or through a linked directory, is no output and no artifact."""
+    monkeypatch.setenv("PYTHONPATH", str(Path(adapters.__file__).resolve().parents[1]))  # the method's log tee, run in w
+    inp, other = tmp_path / "in", tmp_path / "other-run"
+    for d in (inp, other):
+        d.mkdir()
+        (d / "board.kicad_pcb").write_text("(kicad_pcb)")
+    (other / "summary.json").write_text("{}")
+    sandbox = adapters.Sandbox(enabled=False)
+    for cmd in (f"ln -s {other / 'board.kicad_pcb'} {{output}} && ln -s {other} restarts",
+                f"rmdir output && ln -s {other} output"):
+        res = adapters.Command(cmd, sandbox=sandbox).run("route", inp, tmp_path / "w", 0, 30)
+        assert res.output is None and res.meta["artifacts"] == [], (cmd, res.log)
+        shutil.rmtree(tmp_path / "w")
+    res = adapters.Command("cp {input} {output}", sandbox=sandbox).run("route", inp, tmp_path / "w", 0, 30)
+    assert res.output == (tmp_path / "w").resolve() / "output" / "board.kicad_pcb", res.log
+    tools.usage_take()  # the processes run here are not another test's
 
 
 

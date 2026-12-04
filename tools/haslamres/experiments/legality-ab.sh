@@ -40,10 +40,11 @@ arm "haslam place legality old" board auto
 arm "haslam place legality strict" strict off
 arm "haslam place legality level-c" level_c off
 arm "haslam place legality escalate" level_c escalate
+B=$(mktemp); trap 'rm -f "$B"' EXIT
 cat tools/haslamres/experiments/legality-ab.boards.txt tools/haslamres/experiments/legality-ab-relax.boards.txt \
-    tools/haslamres/experiments/legality-ab-control.boards.txt | sort -u > /tmp/legality-ab.$$.txt
+    tools/haslamres/experiments/legality-ab-control.boards.txt | sort -u > "$B"
 for kind in place place-fixed; do
-  $K exp create legality-ab-$kind --boards @/tmp/legality-ab.$$.txt --attempts 2 \
+  $K exp create legality-ab-$kind --boards "@$B" --attempts 2 \
     --method "haslam place legality old ($kind)" --method "haslam place legality strict ($kind)" \
     --method "haslam place legality level-c ($kind)" --method "haslam place legality escalate ($kind)" \
     --description "P2/P3 legality A/B ($kind): severities board/strict/level_c, relax_bodies auto/off/escalate"
