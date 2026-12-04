@@ -369,6 +369,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         'switch_nodes': sorted(roles.switch_nodes), 'sheets_used': use_sheets and any(p.sheet for p in nl.parts.values()),
         'power_pins_without_caps': [{'ic': nl.parts[u['ic']].refdes, 'rail': u['rail'], 'pins': u['pins']} for u in st['uncovered']],
         'caps_over_rating': caps_over_rating(nl, roles, ids),
+        'ambiguous_values': ambiguous_values(nl, roles, ids),
         'converters_without_cell': [dict(u, ic=nl.parts[u['ic']].refdes, ic_value=nl.parts[u['ic']].value,
                                          inductors=[nl.parts[x].refdes for x in u['inductors']])
                                     for u in st.get('converters_without_cell') or []],
@@ -426,6 +427,35 @@ def caps_over_rating(nl, roles, ids) -> list:
                         'rated_source': "field 'Voltage'" if V.rated_voltage(fld) else 'value',
                         'rail': net, 'ground': gnd, 'rail_V': v, 'rail_V_source': src,
                         'rail_V_interval': vb.get('interval'), 'confident': not doubts, 'doubts': doubts})
+    return out
+
+
+_VALUE_KINDS = {'capacitor': ('capacitance', 'rated_voltage'), 'resistor': ('resistance',), 'inductor': ('inductance',),
+                'ferrite': ('inductance',), 'crystal': ('frequency',), 'oscillator': ('frequency',),
+                'resonator': ('frequency',)}
+
+
+def ambiguous_values(nl, roles, ids) -> list:
+    """Parts whose value has a digit group the text does not settle: '4,700pF' is 4.7 pF with a decimal comma
+    and 4.7 nF with a thousands comma, '1.000k' 1 k or 1 M (haslam.circuit.values.ambiguity; what the context
+    makes obvious, '32,768kHz', is not listed). One row per part and quantity with both readings and the one
+    taken (None: the value is not read, so every model that needs it skips the part), for
+    haslam.board_hazards' value_notation_ambiguous."""
+    from . import values as V
+    out = []
+    for ref, part in sorted(nl.parts.items()):
+        pr = roles.parts.get(ref)
+        for kind in _VALUE_KINDS.get(getattr(pr, 'kind', None), ()):
+            texts = [('value', part.value)]
+            if kind == 'rated_voltage':
+                texts.insert(0, ("field 'Voltage'", str(part.fields.get('Voltage') or '')))
+            for where, text in texts:
+                a = V.ambiguity(text, kind)
+                if a:
+                    out.append({'ref': part.refdes, 'part': ids(ref), 'value': text, 'where': where, 'quantity': kind,
+                                'group': a['text'], 'decimal': a['decimal'], 'thousands': a['thousands'],
+                                'taken': a['taken'], 'unit': a['unit']})
+                    break
     return out
 
 
