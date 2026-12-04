@@ -156,7 +156,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
 
 **Did not work**; experiment `fb-springs` (halves `fb-springs-frontier`, `fb-springs-quality`), 2026-11-26.
 
-- **Tried:** §13's springs restricted to feedback-divider resistors (`place_passive_springs=1`, `place_passive_springs_roles=feedback_divider`). Each resistor gets a spring to its regulator's FB/ADJ pin, weight ≈ 1.26. Compared with stored control-w48 staged on the 140 sprint boards, seeds 0-1.
+- **Tried:** §14's springs restricted to feedback-divider resistors (`place_passive_springs=1`, `place_passive_springs_roles=feedback_divider`). Each resistor gets a spring to its regulator's FB/ADJ pin, weight ≈ 1.26. Compared with stored control-w48 staged on the 140 sprint boards, seeds 0-1.
 - **Evidence** [C]:
   - Opens Δlog1p +0.034 [+0.003, +0.067]: +0.121 on the 32 boards with dividers, +0.008 on the rest.
   - Guards held: DRC −0.017; legal 261 → 263; physics_total −0.001; decap + cell u ×1.02; CPU ×1.06.
@@ -164,7 +164,7 @@ Keys: dead ends 2611d, neck_rewiden, neck_steps, priority_wide, neck_floor, neck
   - FB pickup (place terms `victim:feedback:*`) ×1.16 [1.07, 1.27] over the control. The control was already ×0.2 the human's (1.9 vs 13.6 mV median).
 - **Why dead:** the "far" dividers are the coupling term keeping the FB node away from the switch node, not a missing pull. Closing the distance raises pickup and costs opens where dividers exist.
 - **Reopen if:** a divider pull that is also priced by pickup (FB pin side away from SW), or boards where the FB trace length itself is a stated budget.
-- **Code:** branch `passive-priors` (same code as §13; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
+- **Code:** branch `passive-priors` (same code as §14; `tools/research/layout-data/fb_pickup.py`); data `~/haslam-baselines/experiments/fb-springs/`.
 
 ## 16. Re-widening necked power traces inside the router (neck_rewiden, neck_steps)
 
