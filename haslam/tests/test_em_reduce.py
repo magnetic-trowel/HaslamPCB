@@ -172,3 +172,27 @@ def test_vertical_loop_moment_is_current_times_area(order):
     assert abs(mom[1]) == pytest.approx(area, rel=0.1)
     assert abs(mom[0]) < 1e-3 * area and abs(mom[2]) < 1e-3 * area
     assert (net.vseg[:, 4] < net.vseg[:, 5]).all()
+
+
+def test_calibration_never_scales_the_estimate_down():
+    """Started from DC alone, the first calibration sample (true error 1.0 where the estimate said 180) used to
+    scale every later estimate by 0.0055: the build stopped claiming 1.3e-4 with a true error of 1.3e-2."""
+    from haslam.em.mesh import Network
+    m = Mesh.over(0, -2, 8, 2, 0.25, [Layer("T", 0.235, 0.035, 2), Layer("G", 0, 0.035, 2)])
+    m.rect(1, "GND", 0, -2, 8, 2)
+    m.rect(0, "S", 1, -0.25, 7, 0.25)
+    X, Y = m.centres()
+    near = (X < 1.25) & (X > 1) & (abs(Y) < 0.25)
+    far = (X > 6.75) & (X < 7) & (abs(Y) < 0.25)
+    for name, layer, mask in (("s", 0, near), ("g", 1, near), ("se", 0, far), ("ge", 1, far)):
+        m.terminal(name, layer, mask=mask)
+    m.part("se", "ge", R=0.05, L=2e-9, C=100e-9)
+    net = Network(m)
+    op = ES.Operator(net)
+    red = RD.Reduced(op, [{"s": 1.0, "g": -1.0}], log=lambda s: None)
+    red.build(3e8, fmin=1e3, tol=1e-3)
+    assert red.converged
+    for f in (4e7, 3e8):
+        out, _ = ES.potentials(m, {"s": 1.0, "g": -1.0}, f, net=net, op=op, tol=1e-9)
+        Zf = out["s"] - out["g"]
+        assert abs(red.Z(f)[0, 0] - Zf) < 1e-3 * abs(Zf)

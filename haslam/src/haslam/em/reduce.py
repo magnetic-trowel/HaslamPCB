@@ -341,8 +341,9 @@ class Reduced:
 
         Each greedy snapshot is a full solve exactly where the model was judged worst, so the model's
         true error there (before the snapshot joins it) calibrates the estimate: the stopping test uses
-        the estimate times the largest ratio of true to estimated error seen so far (the estimator's
-        dual error is one preconditioner application, typically pessimistic). snap_tol: the snapshots' solver
+        the estimate times the largest ratio of true to estimated error seen so far, at least 1 (the
+        estimator's dual error is one preconditioner application, typically pessimistic; its pessimism at one
+        point is not credited to the others). snap_tol: the snapshots' solver
         tolerance; keep_factors: see below.
 
         Sets self.converged: False when the build stopped at max_snapshots with the calibrated estimate still
@@ -418,7 +419,9 @@ class Reduced:
             est = float(np.max(E_est / den))
             ratio = true / est if est > 0 else 1.0
             self.calibration.append((fw, true, est))
-            cal = max(cal or 0.0, ratio)
+            # never below 1: a sample taken where the estimate was wildly pessimistic (a DC-only basis: true
+            # 1.0 against an estimate of 180) would scale every later estimate down and stop the build early
+            cal = max(cal or 1.0, ratio, 1.0)
             self.log(f"reduce: snapshot {fw / 1e6:.4g} MHz ({int(np.max(its))} iterations): the model's true error "
                      f"there was {true:.1e} (estimated {est:.1e})")
         self._sys = self.last_sys = None
