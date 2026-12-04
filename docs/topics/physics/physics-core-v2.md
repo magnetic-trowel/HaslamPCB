@@ -5,6 +5,8 @@ Keys: physics core v2, Piece, World conductor, Passport, Job, Belief, exactness 
 
 Design rule: one factorization per (operator, band, topology epoch) serves solves, adjoints, lead fields, passports and exact edit prices. Build data model, topology, sheet and response first (§9).
 
+Status at HEAD (2026-12-03): the core is not built as specified. `haslam/src` has no Piece, Passport, Job, `PhysicsCore`, edit-spectrum quote or kernels K1, K5, K6, K7, K8; they exist only in the research scripts each row of §3 names. Built instead ([physics-engine-design](../architecture/physics-engine-design.md), [physics-driven-build](../architecture/physics-driven-build.md)): `haslam.em` (raster PEEC `em.solve`, conduction `em.thermal`, electrostatics `em.static`, reduced model `em.reduce`, adjoint price fields `em.fields`, `em.t1`, `em.spectral`, `em.cprice`; closest to K2–K4 without Woodbury or Thevenin edit quotes, a raster-vs-board connectivity check in `em.topology`) and `haslam.excite` (sources, observers, bands). Beliefs: `haslam.physics.priors.Belief` (value, unit, basis, class E0–E5) and `haslam.excite.beliefs.Param` (interval + source). §9: no step is complete in this form.
+
 Tags: [C] [pc2_core_skeleton.py](../../../tools/research/physics/pc2_core_skeleton.py) on a 30 × 20 mm PWR/GND plane pair (2,384 cells, slot, two loads, Kelvin taps, six decaps; DC and telegrapher bands; uncalibrated) unless a script is named; [I] inference; [S] secondary.
 
 Lens map: [CD](lens-cd.md) pieces and counterfactuals; [CT](lens-ct.md) world and topology; [SY](lens-sy.md) loop budgets and lead fields; [VP](lens-vp.md) floors and classes; [LS](lens-ls.md) operator and dispatcher; [TH](lens-th.md) Q ledger; [IN](lens-in.md) beliefs.

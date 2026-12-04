@@ -1,5 +1,7 @@
 # Merge-ready w48: branches on current main, tested, with merge commands (2026-11-24)
 
+Status at HEAD (2026-12-03): PRs #154-#162 (the nine branches below) were merged to main on 2026-11-25 (`bed8db8`); the text below is the pre-merge record.
+
 Companion to MERGE-CANDIDATES-w48.md. Nothing is merged and no PR is open: opening PRs was refused by the session's
 permission check (no `gh` on the host; the GitHub API call was denied), so each PR below has its title and a body
 file ready. Main had moved 213 commits past the tag (c2dd008a -> bc53829f, among them #111: routing default,

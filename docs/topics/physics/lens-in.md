@@ -165,6 +165,8 @@ Explanations curb over-reliance only if they make verifying cheaper ([Vasconcelo
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): item 1 in part: every circuit parameter is an interval with its source, evaluated at sampled corners (`excite/beliefs.py`), and parts running on class priors are listed (`excite/prior_parts.py`). Not built: EVPPI ranking, level/shape error split, P(LII ≤ 1), proxy calibration on contenders, prediction registry, variance term; prototypes [in_decision_quality.py](../../../tools/research/physics/in_decision_quality.py), [in_emi_voi.py](../../../tools/research/physics/in_emi_voi.py).
+
 1. Keep an epistemic ledger: each quantity carries belief, lineage, validity, a level/shape error split and links to its decisions; rank actions by EVPPI per cost, *robustify* included.
 2. Rankings may use calibrated proxies; compliance needs level calibration or F2/F3, reported as a probability P(LII ≤ 1), not a point.
 3. Calibrate proxies (and references) on contenders: check gradient alignment, measure each nugget, escalate as population spread nears it.

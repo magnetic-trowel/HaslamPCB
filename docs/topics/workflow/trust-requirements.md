@@ -70,7 +70,7 @@ Cases with evidence held here:
 ## Design implications
 
 1. Placement is the product; routers are instruments. Seed deterministically: fixed/mechanical parts → functional clusters and reference "nuggets" → sequential packing or annealing for the rest. Iterate with a fast routability probe; the LLM reads failure clusters and proposes geometric fixes [I].
-2. Write intent down before geometry, as a reviewable `intent.yaml` ([../architecture/constraint-ir.md](../architecture/constraint-ir.md)); ask about never-delegate items, don't guess ([delegation-and-expert-review.md](delegation-and-expert-review.md)) [I].
+2. Write intent down before geometry, as a reviewable intent file (built: `design.py` → `<board>.haslam_intent.json`, [intent-file-fields](intent-file-fields.md); the `intent.yaml` of [../architecture/constraint-ir.md](../architecture/constraint-ir.md) is retired); ask about never-delegate items, don't guess ([delegation-and-expert-review.md](delegation-and-expert-review.md)) [I].
 3. Extend checks so passing means more: return path, hot loop, decap loop, connector orientation, footprint vs datasheet, width vs current, keepouts, HV creepage, reference similarity ([../verification/critic-stack.md](../verification/critic-stack.md)) [I].
 4. Every step bounded, diffable, reversible: default unit "this block" or "these nets"; before/after render with physical rationale ("moved C12 2.1 mm closer to U3 pin 7; loop L 1.8→0.9 nH est."); commit/undo; honour KiCad locks; never edit outside scope [I].
 5. Anticipate, then verify; never self-grade: LLM states expected DRC/routability/PDN outcome first (Bogatin #9); scoring harness immutable to the agent; "100% routed" never terminal on its own [I].

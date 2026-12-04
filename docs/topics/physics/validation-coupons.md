@@ -11,6 +11,8 @@ Keys: validation coupons, LM return band, ℓ_m(f), f_x(h), FP stitching cut-off
 
 Tags: [P] primary, [S] secondary, [I] inference, [C] computed by `val_*.py` in [`tools/research/physics/`](../../../tools/research/physics/): [val_lm_coupon.py](../../../tools/research/physics/val_lm_coupon.py), [val_fp_coupon.py](../../../tools/research/physics/val_fp_coupon.py), [val_coupling_coupon.py](../../../tools/research/physics/val_coupling_coupon.py), [val_slot_coupon.py](../../../tools/research/physics/val_slot_coupon.py), [val_cm_coupon.py](../../../tools/research/physics/val_cm_coupon.py), [val_voi_rank.py](../../../tools/research/physics/val_voi_rank.py). Program and first board: [validation-program](validation-program.md).
 
+Status at HEAD (2026-12-03): no coupon is laid out in KiCad, ordered or measured; every prediction is a `val_*.py` output ([record](../../research/physics/validation-program.md)).
+
 ## 1. Common setup
 
 | Item | Choice |

@@ -4,6 +4,7 @@
 
 **Status:** partial. Three audit items were decided and built. Everything here is model against model (closed forms, finer solves, the evaluator on corpus boards); nothing was measured on physical hardware.
 **First published:** 2026-11-03 on branch `decide-em` (off `audit-fixes-2611`).
+**Status at HEAD (2026-12-03):** § 4's "left out: parts' own temperature coefficients" is superseded by #205: `etc_solve` in `haslam/src/haslam/excite/heat.py` closes the copper TCR loop together with R_on(T) of the switches and DCR(T) of inductor windings at their junction nodes (`tcr_solve` is its form without junction heat); a non-converging loop is still hazard `thermal_runaway_copper`, now naming the hottest parts.
 
 The 2026-11 audit raised three accuracy questions about `haslam.em` and the two evaluators (`haslam.excite.evaluate`, the fast one, and `haslam.excite.wideband`):
 - **E5.** How much skin effect do two filaments through the copper miss?

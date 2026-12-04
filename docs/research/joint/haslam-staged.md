@@ -6,7 +6,7 @@
 Scope: the sequential haslam baseline: [`haslam place`](../placement/haslam-placer.md) with physics, then the [haslam Freerouting bridge](../routing/haslam-freerouting-bridge.md) with [last mile](../routing/haslam-last-mile.md); no module stage, windows or finishing stage. Not here: staged arms of the joint A/B runs (4814e11, 0465818, last-mile local) -> [haslam-joint-loop.md](haslam-joint-loop.md#results); fixed-interface tasks (`place-fixed`, `joint-fixed`) -> [haslam-fixed-interface](../placement/haslam-fixed-interface.md).
 Keys: haslam staged, staged pipeline, haslam staged (restarts), `--max-iters 0 --no-modules`, place task, bridge probe, last mile, split C, connectors moved
 
-Merit method **"haslam staged (restarts)"**: `haslam.joint.cli run --max-iters 0 --no-modules`, `joint-fixed`, 900 s, code at `1650f8e`, 4-way restart wrapper (`tools/haslamres/experiments/merit-restart.sh`); 500-board comparison (experiments merit-500r3 / merit-500r3k) running, results pending.
+Merit method **"haslam staged (restarts)"**: `haslam.joint.cli run --max-iters 0 --no-modules`, `joint-fixed`, 900 s, code at `1650f8e`, 4-way restart wrapper (`tools/haslamres/experiments/merit-restart.sh`); 500-board comparison (experiments merit-500r3 / merit-500r3k) running, results pending. Status at HEAD (2026-12-03): no page in the repo reports a 500-board result or that the runs ended; the results published from `merit-500r3` / `merit-500r3k` are on the 213 merit boards ([jc § jc on the 213-board merit suite](jc.md#jc-on-the-213-board-merit-suite-2026-10-2930)), and later comparisons use the stored experiment `s2-merit213` ([audit-2611b](../audit-2611b.md#corrected-beliefs)).
 
 ## Idea and how it works
 

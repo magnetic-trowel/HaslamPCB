@@ -24,6 +24,10 @@ numbers, and whether it worked. The production placer and router live in the
 | `llm-design/` | haslamsynth: typed circuit description to checked KiCad schematic, plus four LLM-made designs | [haslamsynth](../../docs/research/llm-design/haslamsynth.md) |
 | `board-sourcing/` | open-board corpus: licence audit, dedup, import | [board corpus](../../docs/research/data/board-corpus.md) |
 | `kicad-io/` | load/save round trip of corpus boards through KiCad's writer; re-import of real SES sessions with haslam's checks | [haslam board model: writing boards](../../docs/research/placement/haslam-board-model.md#writing-boards) |
+| `budget/` | counted-work budgets: rate calibration (`calibrate.py`), Freerouting pass-time fit (`fr_fit.py`), ledger sums, load-independence acceptance test | [counted budgets](../../docs/research/counted-budgets-2611.md), [host-load drift](../../docs/research/benchmark-drift-2611.md) |
+| `pcbworld/` | PCBWorld's evaluation chain applied to our runs (report-only) | [pcbworld/README.md](pcbworld/README.md), [PCBWorld D3](../../docs/research/routing/pcbworld-d3-2611.md) |
+| `placement/` | plans, scripts and results of placement experiments (`chan-room`, `crowded-ab4`, `exact-repack`) | [crowded headers](../../docs/research/placement/crowded-headers-2611.md) |
+| `data/` | `drc_consistency.py`: consistency scan of a corpus's stored DRC reports | [data](../../docs/research/data/README.md) |
 | `solver-bench/`, `layout-data/` | survey micro-benchmarks and board measurements (below) | below |
 
 ## Archived prototypes

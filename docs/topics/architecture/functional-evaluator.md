@@ -5,7 +5,7 @@ Keys: haslam.sim, testbench.tb.cir, autotb, extract.py, signal profile, power pr
 
 Tags: [M] measured here, [I] design choice.
 
-Status: 8 modules, 19 unit tests (analytic track R and L, I × R drop end to end through ngspice, coupling sign, format round trip), corpus runs in §7; no existing module, score or evaluator changed [M]. The simulator never sees a KiCad name; a missing measurement is a failure, never a silent pass.
+Status: 10 modules and 27 unit tests at HEAD (2026-12-03; 8 and 19 when written) (analytic track R and L, I × R drop end to end through ngspice, coupling sign, format round trip), corpus runs in §7; no existing module, score or evaluator changed [M]. The simulator never sees a KiCad name; a missing measurement is a failure, never a silent pass.
 
 ## 1. Modules
 
@@ -19,6 +19,7 @@ Status: 8 modules, 19 unit tests (analytic track R and L, I × R drop end to end
 | [`names.py`](../../../haslam/src/haslam/sim/names.py) | generates every node and element name: safe, case-proof, dot-free, kept both ways; unresolvable names rejected |
 | [`ngspice.py`](../../../haslam/src/haslam/sim/ngspice.py) | batch runs (PATH or the KiCad container); reads `.meas`; keeps warnings and errors |
 | [`evaluate.py`](../../../haslam/src/haslam/sim/evaluate.py) | decks per test, mode, corner; parallel runs; verdicts, capability, questions |
+| [`budget.py`](../../../haslam/src/haslam/sim/budget.py) | per-structure budgets from the testbench (§5a) |
 | [`cli.py`](../../../haslam/src/haslam/sim/cli.py) | `testbench`, `evaluate`, `questions`, `budgets` |
 
 ## 2. Data flow
@@ -85,9 +86,13 @@ Verdict rules (pass / fail / marginal per requirement per mode; test status `unk
 ```
 python -m haslam.sim.cli testbench BOARD.kicad_pcb [--pintypes F] [--schematic ROOT.kicad_sch] -o board.tb.cir
 python -m haslam.sim.cli evaluate  BOARD.kicad_pcb --testbench board.tb.cir [--pintypes F] [--schematic ROOT]
-                                [--input TASK_INPUT.kicad_pcb] [-j 8] [--only ID ...] --workdir DIR -o eval.json
+                                [--input TASK_INPUT.kicad_pcb] [--ideal-only] [-j 8] [--only ID ...] --workdir DIR -o eval.json
+python -m haslam.sim.cli budgets   BOARD.kicad_pcb --testbench board.tb.cir [--pintypes F] [--schematic ROOT]
+                                [--input TASK_INPUT.kicad_pcb] [-j 8] --workdir DIR -o board.budgets.json
 python -m haslam.sim.cli questions eval.json
 ```
+
+`--workdir` defaults: `haslam-sim` (`evaluate`), `haslam-sim-budget` (`budgets`). `--ideal-only` skips the routed decks. `evaluate` ends its report with `hazards` and `hazard_summary` (`sim_fail`, `sim_incomplete`, `sim_marginal`; [hazards](hazards.md)).
 
 `--input` builds the brief from the task's input board, so two layouts of one task share their tests.
 

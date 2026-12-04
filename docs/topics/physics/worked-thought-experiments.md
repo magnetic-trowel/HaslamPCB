@@ -99,6 +99,8 @@ The ranking, DC gradient ≫ thermal > magnetic ≈ electric (only in alias band
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): item 1 not built (no benchmark boards from the four cases). Item 2 in the package: DC flow in copper (`excite/dc.py`), loop inductance with plane images (`physics/kernels.py` `loop_L`, `physics/fastloop.py`), trapezoid envelope and fin model (`physics/kernels.py` `trapezoid_envelope`, `fin_point`). Item 3 in part: the advisor proposes circuit edits (add, remove, series, value, move; `intent/advise.py`); prepreg, plane roles and f_sw are not decision variables.
+
 1. Turn the four cases into synthetic benchmark boards with the reasoning layer's expected hand-off as a golden file; score whether the system finds the binding output ([benchmark-plan](../verification/benchmark-plan.md)) [I].
 2. Ship oracles for plane DC flow, loop mutual inductance with images, K-factor capacitance, trapezoid envelopes and fin-model gradients as T0 spend models [C demo].
 3. Make discrete non-geometric levers (prepreg, plane roles, bond node, capacitor return node, slew, f_sw) first-class decision variables in the hand-off [I].

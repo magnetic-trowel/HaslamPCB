@@ -139,6 +139,7 @@ Source: [pcbexpr_functions.cpp @10.0](https://gitlab.com/kicad/code/kicad/-/blob
 
 ## Compiler rules
 [I, from VK]
+Status at HEAD (2026-12-03): haslam has no constraint compiler and writes no `.kicad_dru`; it reads one (`haslam.route.rules`, `haslam.board.dru_cond`) and reports rules it cannot model (hazards `rules_not_modelled`, `rule_errors`). The one emitter is haslamsynth's `dru_text` (`tools/research/llm-design/synth/src/haslamsynth/emit/project.py`): clearance, creepage and edge-clearance rules between voltage domains, named `IR:<kind>.<object>`, linted with `dru_check` (rule 5). Rules 7 (clamp to fab floor), 8 (tuning profiles, ps), 9 (placement intent as DRC) and 11 (KiCad 11 emitter): not built.
 1. All predicates in one `condition` with explicit parentheses.
 2. One constraint type per rule.
 3. General rules first, specific last.

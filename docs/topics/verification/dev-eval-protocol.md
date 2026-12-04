@@ -3,6 +3,7 @@
 Scope: metrics, statistics, resolving power and attempt policy for the development plan; compute caps, Freerouting/KiCad resource settings, concurrency and cost on the shared benchmark host (status 2026-10-21). Not here: the phased plan and harness defects -> [dev-eval-plan.md](dev-eval-plan.md); metric definitions -> [quality-metrics.md](quality-metrics.md).
 Keys: evaluation protocol, valid, cp1_mean, cp1, cpk, cp@5, completion, guardrails, wl_ratio, via delta, legal, probe, McNemar, sign-flip permutation, clustered bootstrap, Holm, MDE, A/A flip rate, resolving power, systemd-run, AllowedCPUs, MemoryMax, JAVA_TOOL_OPTIONS, MaximumThreads, KICAD_CONFIG_HOME, APPTAINER_BIND, concurrency, core-hours
 Tags: [P] primary, [I] inference, [M] measured in this repo.
+Status at HEAD (2026-12-03): the protocol below is the 2026-10-21 text. As built: resource caps and concurrency come from the `haslamq` queue (cgroup per job, [tools/haslamq/README.md](../../../tools/haslamq/README.md)), not `systemd-run` leases; KiCad's threads are capped by `bench/scripts/kicad-exec` (`HASLAM_KICAD_THREADS`), not `MaximumThreads`; deterministic budgets are counted work (`HASLAM_BUDGET=work`, `haslam/src/haslam/budget.py`); the report's primary is `cp1_mean` with `cp1`, `cpk` and completion as Holm-corrected secondaries (`report.py`); unbiased cp@5 and per-net clean rate are not computed; the dev/val/test splits were not built ([experiment tiers](experiment-tiers.md) replaced them).
 
 ## Evaluation protocol
 

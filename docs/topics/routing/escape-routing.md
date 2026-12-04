@@ -65,6 +65,7 @@ Average trace length slightly longer (21.6 vs 20.0 mm). Licence MIT, but links G
 ## Escape in haslam
 
 [I]
+Status at HEAD (2026-12-03): built in `haslam.route.escape` (on, `ball_escapes`): Yan–Wong tile network on every signal layer solved as LP/MILP (scipy HiGHS), via sites as variables, and the infeasibility certificate with relaxations ([certificates](routing-infeasibility-certificates.md#in-haslam-the-ball-grid-certificate-haslamrouteescapecertificate)). The plan is reported, not laid: the bridge lays fixed dog-bones (`escape.dog_bones`), unlocked. Not built: MonoSAT/CP-SAT model, blind/buried/micro via types, DP same-layer constraints, pin/bank/bit swap with ECO, bus order (`plan_grid(order=None)` takes none), SAT/ZDD windows.
 - Escape is a solver call that may return "impossible": flow with correct diagonal capacity for single layer; MonoSAT (`-DGPL=OFF`) or CP-SAT/flow MILP (HiGHS/SCIP) for multi-layer with via-type choices and DP same-layer constraints; return a solution or a proof that N layers / this via technology is insufficient.
 - LLM chooses via technology, layer budget, DP and bus groupings and swappable pins (FPGA banks, MCU alternate functions, DDR DQ bits within a byte lane, connector pins, resistor arrays) from datasheets; an exact pin-assignment + escape solver optimizes within groups; ECO written back to the schematic.
 - Untangle twisted buses near escape → [length matching](length-matching-and-buses.md); lock escape results before bulk routing.

@@ -4,7 +4,7 @@
 
 Scope: the experiment `power-width` (2026-11-27..29): how the Freerouting bridge drew current-carrying nets at the board
 minimum, the arms tried on obd-solar, a corpus testbed and the sprint suites, and the adopted bridge option
-`power_boards`. Not here: the obd-solar run that found it (branch `obd-solar-e2e`, `power-net-track-width.md` there);
+`power_boards`. Not here: the obd-solar run that found it -> [power-net-track-width](power-net-track-width.md);
 the arms that did not work -> [dead-ends-2611d](../dead-ends-2611d.md) §16-§20; the tools ->
 [power_width/README](../../../tools/research/routing/power_width/README.md).
 Keys: power_boards, start_necked, automatic_neckdown, neckdown, pin-local neck, necked retry, neckedRouteNets, pin ties, current-sized net class, wide class, power-net width, human-width classes, power-width testbed, sn-pboard

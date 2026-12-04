@@ -7,6 +7,8 @@ Tags: [M] measured in this repo; [I] inference.
 
 ## 1. The current evaluator [M]
 
+Status at HEAD (2026-12-03): three evaluators exist. (1) The module total below (`tools/haslamres/physics_board.py`), still what haslamres stores per run. (2) `haslam.sim` (§3; `python -m haslam.sim.cli testbench|evaluate|questions`), ngspice testbenches on extracted copper. (3) `haslam.excite.evaluate` (+ `haslam.excite.wideband`), a field solve of the board's copper (`haslam.em`) with every aggressor injected and every observer read by its adjoint pattern, priced by `haslam.intent` ([physics-driven-build](../architecture/physics-driven-build.md), [physics-frequency-coverage](../architecture/physics-frequency-coverage.md), [hot-loop-evaluation](hot-loop-evaluation.md)); haslamres does not store its results. The findings table is the 2026-10-27 record of evaluator (1).
+
 `tools/haslamres/physics_board.py` runs `haslam.route.critical_recheck.board_physics` and sums `min(u, 5)` per module (`haslam.joint.scorecard.physics_total`), counting an unmeasured module as 3. It cannot say whether a board works. Evaluator `c3e877f84ac4`, 2026-10-27:
 
 | Finding | Number |
@@ -35,18 +37,20 @@ Tags: [M] measured in this repo; [I] inference.
 | | `rail_step` | logic loads stepping in T_STEP with the board's decoupling (ESR, ESL); droop vs 5% (prior) | built |
 | | `cell` | buck, boost, half-bridge, motor-driver phases: generic switch pair (or switch + rectifier) with body diodes and C_oss, inductor/winding as current source, off-board feeds behind 1 µH. Switch-node peak vs 85% of the next rating above 1.25 V_bus (prior); dissipation per corner, routed − ideal = layout loss | built |
 | | `loop` | hot-loop inductance from the switch's bus pin through bus caps (shorted to ESR, ESL) to its ground pin; no switch model or bus voltage needed | built |
-| | current capacity of necks and vias; flyback, buck-boost, charge pump, LDO, load-switch dissipation | IPC-2152-style limits; stand-ins per topology | planned |
+| | current capacity of necks and vias; flyback, buck-boost, charge pump, LDO, load-switch dissipation | IPC-2152-style limits; stand-ins per topology | not in `haslam.sim`; in `haslam.excite`: `heat.track` (IPC-2221 rise per track, `excite.dc.track_currents`), `loss.part` (LDO, load switch, inverting, 4-switch, SEPIC cells via `haslam.physics.converter`); flyback and charge-pump stand-ins: not built |
 | Signal | `i2c` | pull-up (or probe), pin capacitance, routed copper; 30–70% rise vs 1000/300/120 ns; with off-board pull-ups: bus capacitance and largest pull-up per mode | built |
 | | `pair` | 50 Ω driver into each half; delay to every pin and skew | built |
-| | crosstalk | aggressors from the excitation inventory into victims (sense, feedback, ADC inputs) through coupling C and mutual L; noise vs victim margin | planned |
-| | return path | voids, reference changes, plane slots under nets with edges ([physics-critics-catalog](physics-critics-catalog.md) RET-*, PLANE-PERF) | planned (geometric) |
-| Leakage, safety | leakage, creepage | high-impedance exposure vs surface resistivity; creepage and clearance vs working voltage | planned |
-| EMI, RF | source to radiator; antenna feed | §4; feed loss and mismatch from the extracted line | planned |
-| Thermal | hot spots, victims | dissipation from simulated currents ([thermal-physics](thermal-physics.md)) | planned |
+| | crosstalk | aggressors from the excitation inventory into victims (sense, feedback, ADC inputs) through coupling C and mutual L; noise vs victim margin | not in `haslam.sim`; in `haslam.excite`: `pickup.peak`, `supply.peak` (inductive and common-impedance, `excite.observe`; capacitive, `excite.capacitive`) for switching cells, clocks and IC cores into feedback, analog, crystal, reset and RF pins; signal-to-signal crosstalk (NEXT/FEXT between data nets): not built |
+| | return path | voids, reference changes, plane slots under nets with edges ([physics-critics-catalog](physics-critics-catalog.md) RET-*, PLANE-PERF) | not built (prototype `tools/research/physics/pc_refplane.py`) |
+| Leakage, safety | leakage, creepage | high-impedance exposure vs surface resistivity; creepage and clearance vs working voltage | leakage: not built; creepage: only KiCad's own creepage DRC check, re-run as a hazard (`haslam.board_hazards`) |
+| EMI, RF | source to radiator; antenna feed | §4; feed loss and mismatch from the extracted line | cables only, in `haslam.excite`: `cable_cm.v` between connector grounds and `emission.cable_E` (Ott 12-7) for declared cables; slot, cavity, trace and stub radiators and the antenna feed: not built |
+| Thermal | hot spots, victims | dissipation from simulated currents ([thermal-physics](thermal-physics.md)) | built in `haslam.excite.heat` on `haslam.em.thermal`: `temp.junction`, `temp.rise` per dissipating part, copper TCR and R_on(T) in the loop; a victim's bound is an intent term (`where: part`) |
 
-Build order for planned checks: current capacity (converter loss and hot loops are built) → crosstalk victims → return path → leakage and creepage → inventories and source-to-radiator → antenna feed → thermal.
+Build order proposed 2026-10 for the then-planned checks (superseded by the `haslam.excite` rows above): current capacity (converter loss and hot loops are built) → crosstalk victims → return path → leakage and creepage → inventories and source-to-radiator → antenna feed → thermal.
 
 ## 4. Excitations and radiators (planned)
+
+Status at HEAD (2026-12-03): the source side is built in `haslam.excite.sources` and `excite.params` (commutation cells, clock drivers, IC core currents, radio modules, each a trapezoid with sourced intervals; `excite.spectrum` sums harmonics). No ringing peak f_ring, no ESD or surge source, no radiator inventory other than declared cables.
 
 Every source gets a trapezoid spectrum ([fields-emi-budget §1](fields-emi-budget.md#1-the-chain)). Switching cells add a ringing peak f_ring = 1/(2π√(L_loop·C_oss)), L_loop from routed copper.
 
@@ -78,7 +82,7 @@ Radiators: traces and stubs (λ/4 ≈ 14 cm at 300 MHz on FR-4); plane slots (ha
 - **LLM subset:** 10–30 stratified boards where an agent replaces priors with cited facts (cached per part number); measures the automatic testbench's errors, checks cheap verdicts, allows absolute pass/fail there. Pilot on one board, measure cost, then size the subset.
 - **Robust conclusions only:** a method ranking is reported only if it holds across the prior ranges.
 
-Deployment: add `haslam.sim` to haslamres as a new evaluator beside the legacy total, never inside cp1, cpk or `score.py` (CLAUDE.md); re-run routed-physics baselines under the new copper connectivity.
+Deployment (not done at HEAD: `tools/haslamres` does not call `haslam.sim`): add `haslam.sim` to haslamres as a new evaluator beside the legacy total, never inside cp1, cpk or `score.py` (CLAUDE.md); re-run routed-physics baselines under the new copper connectivity.
 
 ## Open questions
 

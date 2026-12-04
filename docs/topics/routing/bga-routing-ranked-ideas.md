@@ -4,6 +4,7 @@ Scope: ranked plan for closing open connections in BGA ball fields and proving i
 Keys: BGA, dense region, open connections, ring cut, gap cut, C0, C2, C3, C4, C5, Yan–Wong escape planner, MAPF-LNS2 window repair, convergence kit, floating terminals, duality bound, via sites as variables, TritonRoute clips, pair-aware escape, pseudo-pins, rules-escape, work item (1), work item (2)
 
 **Status:** literature and internet survey, 2026-10-31. Nothing implemented or measured; every gain is a hypothesis [I].
+Status at HEAD (2026-12-03): ideas 1 and 2 are built in `haslam.route.escape` (planner on the Yan–Wong network as LP/MILP with scipy HiGHS, `certificate`, `ring_certificate`, relaxations with fab classes; measured → [certificates § In haslam](routing-infeasibility-certificates.md#in-haslam-the-ball-grid-certificate-haslamrouteescapecertificate)); the plan is reported, the bridge lays fixed dog-bones. Idea 7's via sites are LP variables there, without CP-SAT or assumption literals. Ideas 3–6, 8, 9, 10: not built (idea 3's base, a non-standard region negotiation, is `haslam/src/haslam/route/lastmile_region.py`, off).
 
 Problem: our remaining open connections cluster in the main BGA's ball field and escape ring. Human layouts on the same boards escape ~2× as many balls, use the bottom layer more, route less inside the ball field. Question: which methods close these connections, and when the board's own rules make routing impossible, how to prove it and compute the fixing relaxation.
 

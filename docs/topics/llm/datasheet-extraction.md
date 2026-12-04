@@ -59,6 +59,8 @@ Overall leaders: TeleOCR 96.91, OvisOCR2 96.47, PaddleOCR-VL-1.6 96.34. Docling 
 
 ## Extraction pipeline for our system
 
+Status at HEAD (2026-12-03): not built. haslamsynth fetches a datasheet once and hands text and page images to the commanding LLM (`haslamsynth datasheet`, `ds`; `tools/research/llm-design/synth/src/haslamsynth/datasheet.py`); the LLM writes the facts into `design.py` with `why`/`source`, checked for presence only (`checks.check_provenance`). No parser stage, knowledge graph, predicate mapping, tool-call audit, consensus or PDF-hash pinning.
+
 [I]
 1. Retrieve and score (DRCY critic weights) -> parse (MinerU2.5-Pro or a VLM for tables; `pdftotext -layout` fallback for prose) -> extract by chunks into a KG with provenance and **applicability conditions** -> map layout statements to the **closed predicate vocabulary** shared with the relation API -> generate or attach a checker per predicate (DRC-Coder / weak-verifier pattern) -> multi-run consensus for safety-critical rules.
 2. Reliability controls, each backed by a cited failure: page and sentence evidence on every value; tool-call audit rejecting runs that never read the source; chunked multi-pass extraction; deterministic computation of derived numbers; consensus for critical checks; PDF-hash + revision pinning.

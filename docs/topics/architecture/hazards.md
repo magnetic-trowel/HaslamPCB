@@ -43,7 +43,7 @@ Keys: hazards, `hazard_summary`, `blocked`, block hazard, warn, info, `--recheck
 | `haslam.route.critical_cli physics` | `physics_over_budget` (u > 1), `physics_unmeasured`; `pdn_*` with the routed decap loops (`_pdn`); static |
 | `haslam.joint.cli run` | static; recheck; everything nested in iterations; `check_not_run` and `physics_over_budget` of the final card; KiCad's writer checks of every pose write, once per code (`kicad_format_upgraded`, ...) |
 | `haslam brief` | static project hazards with the brief's net voltages (route and joint reports have no brief at hand, so `hv_clearance_below_ipc` and `capacitor_over_voltage` come from `haslam brief` and `haslam place`) |
-| `haslam.excite.evaluate -o`, `haslam.sim evaluate` | harms over their limit (`physics_over_budget`); failed or incomplete simulated requirements (`sim_fail`, `sim_incomplete`) |
+| `haslam.excite.evaluate -o`, `haslam.sim evaluate` | harms over their limit (`physics_over_budget`); failed or incomplete simulated requirements (`sim_fail`, `sim_incomplete`: warn), marginal ones (`sim_marginal`: info) |
 
 ### The recheck (`haslam/src/haslam/board_hazards.py`)
 

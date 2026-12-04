@@ -4,11 +4,12 @@
 
 2026-11-24, branch `physics-advisor` (advisor v2 + `haslam.intent.session`). Status: **prototype, trialled once**
 (solar-small L3b, [trial log](physics-advisor-trial-solar-small.md)).
+Status at HEAD (2026-12-03): merged; code `haslam/src/haslam/intent/session.py` (`python -m haslam.intent.session open|show|solve|decide|answer|verify`). No stage of `tools/research/llm-design/synth/scripts/pipeline.py` opens a session.
 
 Scope: the loop in which haslam proposes physics changes, the commanding LLM decides, and haslam verifies, and how a
 decision becomes intent (relations, facts, design edits) that the next layout run uses. Not here: what the advisor
 estimates and how well -> [physics-advisor](physics-advisor.md); relations as placer input ->
-`docs/topics/llm/llm-relations-input.md` (branch `relations-input`); the intent's terms and status ->
+[llm-relations-input](../topics/placement/llm-relations-input.md); the intent's terms and status ->
 [intent-driven-objectives](../topics/architecture/intent-driven-objectives.md).
 Keys: advice protocol, haslam.intent.session, propose decide verify, decisions, decision record, advice key,
 options, form, design edit, relation, fact answer, needs, datasheet field, solve budget, verify, round,
@@ -41,7 +42,7 @@ One JSON object per entry (`haslam.intent.advise.advise`), text form for the LLM
 | Field | Meaning |
 |---|---|
 | `id`, `key` | `A3` is round-local; `coupling_c.series_r:C117` is stable across rounds (declines and adoptions match on it) |
-| `kind` | the remedy class ([physics-advisor](physics-advisor.md#advice-kinds-v2)) |
+| `kind` | the remedy class ([physics-advisor](physics-advisor.md#advice-taxonomy-victim-kind--coupling-path--remedy-class)) |
 | `mechanism`, `remedy` | why the harm happens (the coupling path) and the change, in part and pad names |
 | `edit` | the change as circuit edits (`add:C:PA:PB:1nF`, `remove:REF`, `series:REF:249k`, `value:REF:8.2pF`, `move:REF:PA:PB`), the grammar `haslam.excite.evaluate --edit` runs |
 | `estimate` | terms moved (value, met, cost before/after), status total before/after, `delta`; `unpriced`: flagged observations it moves |

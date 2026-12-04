@@ -48,6 +48,7 @@ Meander SI side-effect: Tseng, Li, Ho, Schlichtmann ICCAD'13: dense meanders cau
 ## Length matching in haslam
 
 [I]
+Status at HEAD (2026-12-03): no meander, tuning or area reservation is built, and `length`/`skew` rules are not translated ([bridge](freerouting-constraint-bridge.md#constraint-coverage)). Built, report-only: bus detection from netlist and placement (`haslam.bus.detect`), the bus scorecard (skew, vias per lane, coupled share: `haslam.bus.scorecard`) and class-keyed limits (`haslam.bus.limits`); they feed no score, cost or router. No relation API for `match_group` / `route_matched`.
 - Convert DDR/bus constraints (LLM-read from datasheets) into per-net extension budgets and keep-out meander regions allocated before bulk routing (BSG/LP-style area assignment).
 - Route buses with reserved area, then tune with KiCad PNS meanders (point-to-point; check chain-level fields) or KRT trombones.
 - Meander rules as explicit LLM-set constraints from the interface rule pack: DDR centre-to-centre ≥5W including serpentines ([DDR](../rules/interfaces/ddr.md)); USB2 meander gap ≥5X with X = max(W, H) ([USB2](../rules/interfaces/usb2.md)); PCIe serpentine segments ≥ max(3W, 3H) ([PCIe](../rules/interfaces/pcie.md)); TopoR's pitch ≥3w only as generic fallback; min corner radius ≥ half width; avoid tight meanders (Tseng); verify by a length-group spread / skew check.

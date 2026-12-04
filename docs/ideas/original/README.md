@@ -5,6 +5,28 @@ Keys: original ideas, I1-I7, N1-N9, P1-P10, R1-R8, S1-S6, V1-V5, L1-L6, U1-U7, t
 
 Tags: **new** (not in the corpus), **combo** (novel combination), **sharp** (existing idea made buildable). Theme files give idea, mechanism, evidence, builds-on, test, effort/risk. All [I] until tested.
 
+## Status at HEAD (2026-12-03)
+
+No original idea was run under its own test protocol; per-idea test status: [research/ideas](../../research/ideas.md#original-ideas-58). Ideas with code or a closest test (every other idea: nothing in `haslam/`, `bench/` or `tools/research/`):
+
+| Id | State | Code / page |
+|---|---|---|
+| I1, I2 | partly built: intent terms hold typed quantities (`"27 mV"`), limits, tiers, exchange rates, `source` and `why`; no ledger that objects spend | `haslam/src/haslam/intent/{units,objective}.py` |
+| I4 | related: the advisor prices what-if changes (cost delta per edit), not constraints | `haslam/src/haslam/intent/advise.py` |
+| I7 | not built: intent is a sidecar `<stem>.haslam_intent.json`, not KiCad-native objects | `haslam/src/haslam/intent/facts.py` |
+| N7 | built in another form: commutation cells are CP-SAT micro-placed macros priced by the fast loop-inductance term; N7's 30-converter test not run | `haslam/src/haslam/place/clusters.py`, `haslam/src/haslam/physics/fastloop.py`, [haslam-physics-terms](../../research/placement/haslam-physics-terms.md) |
+| N8 | partly built: the brief pairs caps with pins (`pin_caps`, ownership 74.7%) and CP-SAT picks among pin clusters; no L_mount assignment | `haslam/src/haslam/place/clusters.py`, [comprehension brief](../../research/placement/haslam-comprehension-brief.md) |
+| N9 | partly built: `connector_chain` structures become placement macros | `haslam/src/haslam/circuit/structures.py`, `haslam/src/haslam/place/clusters.py` |
+| P1 | partial (discrete form) | [research/ideas](../../research/ideas.md#original-ideas-58) |
+| P4 | closest test undecided: sides by rule vs the human's sides (not a graph cut); code only at tag `archive/place-side-force-front` | [side-front-ab-verdict-2611](../../research/placement/side-front-ab-verdict-2611.md) |
+| P6 | closest tests did not work: pair swaps of equal two-pad parts; Hungarian assignment on HPWL (no gain); code on branch `place-pair-swaps`, not on main | [pair-swaps-margin-2611](../../research/placement/pair-swaps-margin-2611.md) |
+| P7 | related term built: ratsnest crossings `w_xing` (default 0), undecided; no rubber-band sketch objective | `haslam/src/haslam/place/crossings.py`, [placement-routability-2611](../../research/placement/placement-routability-2611.md) |
+| P9 | parked, undecided: pin and gate swaps as a search variable | [dead-ends-2611 § 5](../../research/dead-ends-2611.md#5-pin-and-gate-swaps-as-a-search-variable) |
+| R5 | fixed restart portfolio built; no bandit | `haslam/src/haslam/route/portfolio.py` |
+| S4 | partly built: each advice decision stores haslam's prediction and its verification; no surprise-triggered replanning | `haslam/src/haslam/intent/session.py` |
+| S6 | partial (best-of-N by in-loop DRC) | [research/ideas](../../research/ideas.md#original-ideas-58) |
+| V2 | partial: fixed red-team suite, no adversarial agent | `bench/tests/redteam_cheats.py` |
+
 ## Intent and the "why" — [intent-and-why.md](intent-and-why.md)
 - **I1 Physics budget ledger** (combo): dB/ps/nH/mV budgets the LLM allocates and objects spend.
 - **I2 Dimensioned constraint types** (new): typed, symbolic values (3h, t_r/6) with derivation traces.

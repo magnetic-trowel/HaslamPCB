@@ -6,6 +6,7 @@
 not merged. Branches: `physics/dc-plan-cells` (DC plan, heat, from main), `physics/cell-window-memory` (window memory,
 from main), `synth/dc-defaults` (synth width gate and default terms, from `obd-solar-e2e` with the DC-plan commits
 ported), `physics/neutral-heat-rating` (a `neutral/1` proposal, from main).
+**Status at HEAD (2026-12-03):** § 1 (DC plan) and § 2 (window memory) are merged (#200): `haslam/src/haslam/excite/dc.py` (`EXPORT_FROM_FEED = "band"`, `CHARGE_SINKS`, `CHARGE_PATH`, `planned_injections(per_net=True)`), `haslam/src/haslam/excite/hotloop.py` (`window_budget`, `HASLAM_CELL_WINDOW_GB`, `HASLAM_CELL_MAX_CELLS`), [cell-window-memory](cell-window-memory.md). § 1 row 5 is superseded by #205: `heat.switch_parts` (no `_switch_parts`) splits conduction by duty and puts the switching loss at the main switch. § 3 is not in the tree: no `D-HEAT` / `dc_terms` in haslamsynth, no `D-laminate` / `LAMINATE_MOT_C` in `haslam.intent`. Open question 3: `tools/research/llm-design/synth/scripts/{layout.sh,pipeline.py}` still default to `--cell-pitch 0.125` (`HASLAM_CELL_PITCH`).
 Scope: the three evaluator gaps obd-solar met (FRICTION.md #52, #56, #57, #62, #65, #66 on branch `obd-solar-e2e`):
 a DC plan with no load where only a converter is stated, per-cell window solves that ran out of memory, and no DC terms
 unless a design writes them. Not here: the router's widths -> [power-net-track-width](../routing/power-net-track-width.md)

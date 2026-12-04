@@ -6,6 +6,7 @@ Scope: hot-loop (commutation-cell) copper: expert practice, haslam's shortfall, 
 Keys: hot loop, commutation cell, loss.loop, loss.loop_ac, loss.swnode, R_loop, L_loop, open cell, cells-first, hot-loop pour, return-via array, reference keep-out, trim_tol, mesh bias, lumped cap body, PowerSynth, hotloop-ab
 
 **Status:** design; R1–R5 built behind settings `hotloop_*` (off) in [`haslam.route.hotloop`](../../../haslam/src/haslam/route/hotloop.py), branch `hotloop-route`, A/B pending. **First published:** 2026-11-14, branch `hotloop-research` (off `power-copper-tht` 4392518).
+Status at HEAD (2026-12-03): `haslam.route.hotloop` is on main as the bridge's first stage (`bridge.route`, before the plan and Freerouting); settings `hotloop_keepout` (R5), `hotloop_cells` (R1 + R2), `hotloop_vias` (R4), `hotloop_pours` (R3), `hotloop_clear` (approach D) in `constraints.DEFAULTS`, all 0, env `HASLAM_HOTLOOP_*`. Runs: hotloop-ab arm K (keep-out) helped some cells, hurt others and cost completion 0.950 → 0.930 ([hotloop-choose PLAN](../../../tools/haslamres/experiments/hotloop-choose/PLAN.md)); the hotloop-sw round reports are not on main (Sources). No option moved a default.
 
 **Results**
 1. The default router (bridge + finish) has no hot-loop stage. The gap (loss.loop_ac ≈ 1.8×, loss.loop 1.1–1.3× human) comes from class-width tracks, return detours, layer changes, open hops and foreign tracks on the return layer, not from mesh bias [C].

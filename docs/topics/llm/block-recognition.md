@@ -5,6 +5,8 @@ Keys: block recognition, subgraph isomorphism, VF2, ALIGN, GANA, PCBSchemaGen L3
 
 ## Recognition order
 
+Status at HEAD (2026-12-03): step 1 only, as hand-written rules over part and pin roles: `haslam.circuit.structures` (commutation cells for buck, boost, inverting, half-bridge and 4-switch buck-boost; decap sets; crystal; oscillator; connector chain; victims; heat sources; antenna). No VF2 or other subgraph matching, no GNN, no LLM-written detectors, no graph query tools for an LLM.
+
 [I]
 1. Rules and templates first: VF2 on **normalized pin-role edges** with PCBSchemaGen relaxations, plus Quilter/kicad-happy-style heuristics (near-perfect on known topologies [P]).
 2. LLM-written detector for the long tail (GENIE-ASI pattern), unit-tested on 1–6 examples, accepted only if it explains all of the block's pins.

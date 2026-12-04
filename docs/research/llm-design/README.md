@@ -10,4 +10,4 @@ Keys: haslamsynth, typed circuit IR, LLM circuit design, schematic generation, i
 | solar-small: brief -> schematic -> board -> haslam place/route -> physics scoring, end to end | partial | routed clean at 27 % density with the default recipe; board intent file built; gaps listed | [brief-to-board](../../topics/workflow/brief-to-board.md) | `tools/research/llm-design/designs/solar-small/` |
 | Survey: schematic generation and part selection (others' work) | survey | code/typed IR beats raw `.kicad_sch` generation; ERC is a low bar | [schematic-generation-landscape](../../topics/synthesis/schematic-generation-landscape.md), [part-selection-and-verification](../../topics/synthesis/part-selection-and-verification.md) | — |
 
-Related: [placement](../placement/README.md) (intent files are meant to feed a placer; not done yet), [research index](../README.md).
+Related: [placement](../placement/README.md) (the intent file's relations and facts feed haslam's placer: `haslam/src/haslam/place/relations.py`, [intent-file-fields](../../topics/workflow/intent-file-fields.md)), [research index](../README.md).
