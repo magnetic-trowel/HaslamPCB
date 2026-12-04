@@ -765,9 +765,10 @@ def load_exp(name):
     return e
 
 
-# Experiment tiers (docs/topics/verification/experiment-tiers.md): a sprint campaign is small and on cheap
-# boards; the other tiers lift both limits, which is recorded with the session that did it (overridden).
-TIERS = {"sprint": dict(total_cpu_h=40.0, board_cpu_h=0.5), "ladder": None, "canary": None}
+# Experiment tiers (docs/topics/verification/experiment-tiers.md): a sprint campaign runs on cheap boards; the
+# other tiers lift the per-board limit, which is recorded with the session that did it (overridden). There is no
+# limit on the total: the guard prints the estimate and the session sizes the experiment.
+TIERS = {"sprint": dict(board_cpu_h=0.5), "ladder": None, "canary": None}
 
 
 def overridden(e, what, reason=None):
@@ -832,7 +833,7 @@ def board_pricer(costs=None):
 def cost_weight(m, base):
     """A method-run's cost in runs of `base` (the method boards are priced from): the ratio of their CPU ceilings
     (timeout_s x parallel) when the method's is larger, e.g. an arm with --param parallel=8 over a one-thread control;
-    else 1. --set settings cannot be priced ahead: the watchdog's cap catches those. 0 for the human reference."""
+    else 1. --set settings cannot be priced ahead. 0 for the human reference."""
     if m["recipe"]["runner"]["type"] == "reference":
         return 0
 
@@ -843,11 +844,10 @@ def cost_weight(m, base):
 
 
 def tier_guard(tier, runs, what, costs=None, over_cap=None):
-    """Print the CPU-hours `what` is estimated to cost and exit unless it fits its tier. runs: board -> method-runs to
-    make (cost_weight: in runs of the method boards are priced from); each board priced by board_pricer(costs). The
-    total limit is the experiment's, all its arms and control runs together; a board without a price counts as over the
-    per-board limit. over_cap: the reason the per-board limit is lifted (a board the question needs is over it);
-    recorded by the caller. Returns dict(cpu_h, over) for the record."""
+    """Print the CPU-hours `what` is estimated to cost and exit if a board is over its tier's per-board limit. runs:
+    board -> method-runs to make (cost_weight: in runs of the method boards are priced from); each board priced by
+    board_pricer(costs); a board without a price counts as over the limit. over_cap: the reason the per-board limit is
+    lifted (a board the question needs is over it); recorded by the caller. Returns dict(cpu_h, over) for the record."""
     price = board_pricer(costs)
     p = {b: price(b) for b, n in runs.items() if n}
     total = sum(c * runs[b] for b, (c, _) in p.items() if c is not None)
@@ -870,12 +870,11 @@ def tier_guard(tier, runs, what, costs=None, over_cap=None):
         print(f"{what}: the per-board limit of {lim['board_cpu_h']:g} CPU-h is lifted for {len(over)} boards "
               f"({', '.join(show(b, 2) for b in over[:5])}{', ...' if len(over) > 5 else ''}): {over_cap}")
         over = []
-    if total > lim["total_cpu_h"] or over:
-        worst = f" and {len(over)} boards are over ({', '.join(show(b, 1) for b in over[:3])}{', ...' if len(over) > 3 else ''})"
-        raise SystemExit(f"refused: tier {tier} allows {lim['total_cpu_h']:g} CPU-h in all and "
-                         f"{lim['board_cpu_h']:g} CPU-h per method-run on a board; this is {total:.1f} CPU-h{worst if over else ''}.\n"
-                         "Do this: run it on bench/suites/sprint-frontier.txt or sprint-quality.txt (--boards @FILE) with fewer "
-                         "arms, methods or attempts (haslamres sprint: --skip-over-cap leaves the boards over the limit out; "
+    if over:
+        raise SystemExit(f"refused: tier {tier} allows {lim['board_cpu_h']:g} CPU-h per method-run on a board; {len(over)} "
+                         f"boards are over ({', '.join(show(b, 1) for b in over[:3])}{', ...' if len(over) > 3 else ''}).\n"
+                         "Do this: run it on bench/suites/sprint-frontier.txt or sprint-quality.txt (--boards @FILE) "
+                         "(haslamres sprint: --skip-over-cap leaves the boards over the limit out; "
                          "--allow-over-cap \"REASON\" keeps them when the question needs them, and the reason is recorded; "
                          "a board priced ? has no run, killed run or index estimate: `haslamres index` builds the index); "
                          "once it has passed sprint, add --tier ladder (--tier canary for the big boards).")
@@ -1047,16 +1046,16 @@ def cmd_exp_submit(a):
     tier = a.tier or e.get("tier") or "sprint"  # an experiment from before the tiers is a sprint until told otherwise
     tier_guard(tier, runs, f"submit {a.name}", costs=control_costs(e["cost_from"], runs) if e.get("cost_from") else None,
                over_cap=(e.get("over_cap") or {}).get("reason"))
-    cap = cpu_cap_of(a, e, tier)
-    if (tier != e.get("tier") or cap != (e.get("cpu_cap") or {}).get("cpu_h")) and not a.dry_run:   # a resubmit changes nothing
+    # the session's own budget for the watchdog: --cpu-cap, else the one recorded before; none by default
+    old = (e.get("cpu_cap") or {}).get("cpu_h")
+    cap = float(a.cpu_cap) if getattr(a, "cpu_cap", None) else old
+    if (tier != e.get("tier") or cap != old) and not a.dry_run:   # a resubmit changes nothing
         import watchdog
         if tier != e.get("tier", "sprint"):
             e = overridden(e, f"tier {tier}")
-        if cap and cap > (TIERS[tier] or {}).get("total_cpu_h", math.inf):
-            e = overridden(e, f"cpu-cap {cap:g}")
         e = dict(e, tier=tier)
-        if cap:
-            e = watchdog.record_cap(e, cap, "haslamres exp submit" + (" --cpu-cap" if getattr(a, "cpu_cap", None) else f" (tier {tier} limit)"))
+        if cap != old:
+            e = watchdog.record_cap(e, cap, "haslamres exp submit --cpu-cap")
         save_exp(a, e)
     print(f"cost watchdog: cap {cap:g} CPU-h (haslamres exp report and haslamres exp watchdog {a.name} check it; over the cap, "
           f"the campaign's queued jobs are cancelled; hourly: haslamres exp install-timer {a.name})" if cap else
@@ -1069,17 +1068,6 @@ def cmd_exp_submit(a):
         # benchmark runs: methods' results depend on the time they get, so never paused (haslamq class timed)
         subprocess.run(["haslamq", "submit", "--jobs", str(f), "--owner", f"exp-{a.name}", "--tag", a.name, "--live",
                         "--class", "timed", "--cwd", str(code_dir(e["harness"]["commit"])), "--retries", "1"], check=True)
-
-
-def cpu_cap_of(a, e, tier):
-    """The campaign's CPU-h cap: --cpu-cap, else the one recorded before, else the tier's total limit (sprint: 40,
-    the experiment's in all); None for a tier without a limit and no --cpu-cap."""
-    if getattr(a, "cpu_cap", None):
-        return float(a.cpu_cap)
-    if (e.get("cpu_cap") or {}).get("cpu_h"):
-        return float(e["cpu_cap"]["cpu_h"])
-    lim = TIERS.get(tier)
-    return lim["total_cpu_h"] if lim else None
 
 
 def cmd_exp_watchdog(a):
@@ -3470,8 +3458,8 @@ def main():
     s.add_argument("--boards", help="ids or @FILE (default: the whole corpus)")
     s.add_argument("--attempts", type=int, default=1)
     s.add_argument("--tier", choices=sorted(TIERS), default="sprint",
-                   help="sprint: at most 40 CPU-h, no board over 0.5 CPU-h per method-run or unpriced (board_pricer); "
-                        "ladder and canary lift the limits (recorded with the session as an override)")
+                   help="sprint: no board over 0.5 CPU-h per method-run or unpriced (board_pricer); "
+                        "ladder and canary lift the limit (recorded with the session as an override)")
     s.add_argument("--allow-over-cap", metavar="REASON", type=reason_arg,
                    help="keep boards over the per-board limit (or unpriced) because the question needs them; recorded")
     s.add_argument("--harness", default="HEAD", help="revision for prepare, the human reference and physics briefs")
@@ -3488,8 +3476,7 @@ def main():
     s.add_argument("--tier", choices=sorted(TIERS), help="change the experiment's tier (default: the one it was created with)")
     s.add_argument("--prio", type=int, help="haslamq priority of the jobs (higher runs first; sprint campaigns: 5)")
     s.add_argument("--cpu-cap", type=float, metavar="CPU_H",
-                   help="the campaign's CPU-h cap, recorded for the cost watchdog (default: the one recorded before, else "
-                        "the tier's limit, 40 for sprint; a cap over it is recorded as an override)")
+                   help="the campaign's CPU-h cap, recorded for the cost watchdog (default: the one recorded before, else none)")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_exp_submit)
@@ -3513,9 +3500,9 @@ def main():
     s.add_argument("--set", action="append", metavar="KEY=VALUE", help="haslam setting of every arm (repeatable)")
     s.add_argument("--arm", action="append", metavar="NAME:K=V[,K=V]",
                    help="a named treatment arm with its own settings (repeatable: several arms in one campaign; "
-                        "the total limit is the experiment's, all arms together); without it, one arm of --set")
+                        "all arms together in one estimate); without it, one arm of --set")
     s.add_argument("--suite", help="one suite: a file in bench/suites/ or bench/suites/mech/ (default: sprint-frontier + "
-                                   "sprint-quality, when they fit the limits)")
+                                   "sprint-quality)")
     s.add_argument("--attempts", type=int, help="seeds 0..N-1 (default: all the control stores)")
     s.add_argument("--skip-over-cap", action="store_true",
                    help="leave out the suite's boards whose control runs cost over the per-board limit (recorded)")
@@ -3527,8 +3514,7 @@ def main():
     s.add_argument("--param", action="append", metavar="K=V",
                    help="method parameter of every arm over the control's (repeatable; e.g. parallel=8: the queue "
                         "reserves 8 CPUs for an arm whose router runs 8 threads)")
-    s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog "
-                   "(default: 40, the sprint limit; over it is recorded as an override)")
+    s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog (default: none)")
     s.add_argument("--note", help="appended to every arm's method description (e.g. a stage that runs on wall clock)")
     s.add_argument("--fork", metavar="SHA", help="the arm runs this installed Freerouting fork build "
                    "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the control's; part of the arm's identity")

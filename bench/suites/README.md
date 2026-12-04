@@ -11,10 +11,10 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
    a file in `bench/suites/` or `bench/suites/mech/`; default `sprint-frontier.txt` + `sprint-quality.txt`) with seeds 0
    and 1, tier sprint, and queues your arm at priority 5: the control's runs are the stored ones of `control-w48` and do
    not run again; on boards it has not run on, the control runs in the same campaign and is stored for later sprints.
-   Cost and the 0.5 CPU-h board limit come from the control's own runs. It refuses a campaign over the sprint limits
-   (40 CPU-h for the whole experiment, all arms together), or whose `--commit` is not built on the tag (`--allow-off-tag
-   "REASON"` if it must be), and says what to do: `--skip-over-cap` drops the boards over the limit, `--allow-over-cap "REASON"`
-   keeps them when the question needs them (the plan says so). Two settings: `--arm A:K=V --arm B:K=V`, one campaign.
+   Cost and the 0.5 CPU-h board limit come from the control's own runs. It prints the estimated CPU-hours (no total
+   limit: size the campaign by it, large enough for a result without bogging down the shared host). It refuses a board
+   over the limit, or a `--commit` not built on the tag (`--allow-off-tag "REASON"` if it must be), and says what to
+   do: `--skip-over-cap` drops the boards over the limit, `--allow-over-cap "REASON"` keeps them when the question needs them (the plan says so). Two settings: `--arm A:K=V --arm B:K=V`, one campaign.
    `--smoke 2` queues two boards first; then `haslamres exp submit NAME --prio 5`. `--param parallel=8` reserves 8 CPUs per
    job for an arm whose router runs 8 threads; `--note TEXT` goes into each arm's method description.
 4. Stop. When the queue reports the end: `haslamres exp report NAME && haslamres quality NAME --control '<control name>'`

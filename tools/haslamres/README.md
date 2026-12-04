@@ -105,8 +105,10 @@ nothing in that experiment.
 
 ## Tiers
 
-`exp create` and `exp submit` print the experiment's estimated CPU-hours and refuse it unless it fits its tier
-([experiment tiers](../../docs/topics/verification/experiment-tiers.md)).
+`exp create` and `exp submit` print the experiment's estimated CPU-hours and refuse a board over its tier's per-board
+limit ([experiment tiers](../../docs/topics/verification/experiment-tiers.md)). There is no total CPU-hour limit: the
+session sizes the experiment by the estimate. `--cpu-cap H` (`exp submit`, `sprint`) is the session's own budget for the
+cost watchdog; without it there is no cap.
 
 - **Estimate.** Method-runs to make (boards × methods × attempts at `create`; the runs still missing at `submit`; the
   human reference not counted) times each board's price (`board_pricer`, the one pricing of the guard and
@@ -120,16 +122,15 @@ nothing in that experiment.
   5. none (no index, or one without history): unpriced.
 - **Cost weight.** A method whose CPU ceiling (`timeout_s` × `parallel`) is above that of the method its boards are priced
   from counts as that many runs (`--param parallel=8` over a one-thread control: 8). `--set` settings are not priced
-  ahead; the cost watchdog's cap catches them.
-- **`sprint`** (default): at most 40 CPU-h for the whole experiment (every arm and control run together, not per arm), and
-  no board over 0.5 CPU-h per method-run. An unpriced board counts as over. Without `index.sqlite` only boards with
-  stored control runs can be priced: the rest are refused until `haslamres index` has built it.
-- **`--tier ladder`, `--tier canary`**: no limits. The tier is recorded in `experiment.json`; `exp submit NAME --tier T`
+  ahead.
+- **`sprint`** (default): no board over 0.5 CPU-h per method-run. An unpriced board counts as over. Without
+  `index.sqlite` only boards with stored control runs can be priced: the rest are refused until `haslamres index` has
+  built it.
+- **`--tier ladder`, `--tier canary`**: no per-board limit. The tier is recorded in `experiment.json`; `exp submit NAME --tier T`
   changes it. An experiment created before the tiers counts as `sprint` when it is submitted again. Nothing checks that
   a ladder experiment passed sprint first; the guard says so.
-- **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) and a `--cpu-cap` over the tier's limit
-  go to `overrides` in `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to
-  `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
+- **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) goes to `overrides` in
+  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
   header lists them all, with the tier, the cap and the arm's diffstat over the tag.
 - **`sprint NAME --base bridge|staged --commit SHA [--set K=V ...] [--arm NAME:K=V,K=V ...] [--suite S]`** is the one-command path
   ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; registers the arm as the stored
@@ -138,7 +139,7 @@ nothing in that experiment.
   seeds and `--reuse-runs`, so only the new arm runs; submits at haslamq priority 5 (`exp submit --prio`); prints the
   verdict command. With `--reuse-runs`, `exp create` estimates only the runs still to make.
   - `--suite S`: one suite, a file in `bench/suites/` or `bench/suites/mech/` (recorded as `suite`). Default: both
-    sprint suites, refused when they do not fit the limits.
+    sprint suites.
   - `--arm NAME:K=V,...` (repeatable): several treatment arms in one campaign; `--set` applies to all of them.
   - Boards of the suite with no stored control run on the seeds used get the control run in the same campaign; they are
     listed as `control_fill` and in `experiments/<control>/control-fill.jsonl`, and later sprints reuse those runs.
