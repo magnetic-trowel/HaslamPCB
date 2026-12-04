@@ -251,7 +251,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     for c, d in enumerate(rad_amp):
         best, fb = 0.0, None
         for key, e in d.items():
-            rr = e / float(SP.cispr_b(key * 1e3))
+            rr = e / float(SP.cispr_b_amp(key * 1e3))
             if rr > best:
                 best, fb = rr, key * 1e3
         us.append(best)

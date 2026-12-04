@@ -230,7 +230,8 @@ def _emission(ob, cables):
     if not lens:
         return None
     l = max(lens)
-    vals = [U.to_log(CR.cable_e(f, v / CR.Z_CM, l), "dBuV/m") if f else -300.0
+    # v is the harmonic's peak amplitude; a receiver reads its field as the RMS, 3 dB lower
+    vals = [U.to_log(CR.cable_e(f, v / CR.Z_CM, l) / CR.PEAK_PER_RMS, "dBuV/m") if f else -300.0
             for v, f in zip(ob["values"], ob.get("f_Hz") or [0.0] * len(ob["values"]))]
     sc = dict(ob["scope"])
     sc["cable_m"] = l

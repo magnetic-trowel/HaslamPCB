@@ -23,6 +23,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from haslam.physics import criteria as CR
+
 
 ETA0 = 376.730313668
 R_TEST = 10.0           # m, the CISPR 32 class B measuring distance
@@ -38,6 +40,11 @@ def radiated_E(m, f, r=R_TEST):
 def cispr_b(f):
     """CISPR 32 class B radiated limit at 10 m (V/m, quasi-peak): 30 dBuV/m to 230 MHz, 37 above."""
     return 10 ** (np.where(np.asarray(f) <= 230e6, 30.0, 37.0) / 20) * 1e-6
+
+
+def cispr_b_amp(f):
+    """cispr_b as a limit on a harmonic's peak amplitude: the receiver reads amplitude a as a / sqrt(2)."""
+    return cispr_b(f) * CR.PEAK_PER_RMS
 
 
 def trapezoid(I, D, t_r, f_sw, n):

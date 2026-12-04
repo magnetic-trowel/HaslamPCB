@@ -14,11 +14,23 @@ from haslam.physics import priors as PR
 # ----------------------------------------------------------------------------- cable common mode
 def test_cable_limit_follows_ott_below_the_knee_and_the_resonant_cap_above():
     for f in (30e6, 60e6, 90e6):
-        assert O.cm_v_lim(f) == pytest.approx(3.77e4 / f, rel=0.01)       # the old 3.8e4 / f line
+        assert CR.cable_v_lim(f) == pytest.approx(3.77e4 / f, rel=0.01)       # the old 3.8e4 / f line
     knee = CR.E_CAP_K / CR.OTT_K
     assert knee == pytest.approx(95.5e6, rel=0.01)
-    assert O.cm_v_lim(150e6) == pytest.approx(O.cm_v_lim(230e6))          # flat past the knee
-    assert 3.8e4 / 230e6 / O.cm_v_lim(230e6) == pytest.approx(1 / 2.4, rel=0.03)   # 7.6 dB looser at 230 MHz
+    assert CR.cable_v_lim(150e6) == pytest.approx(CR.cable_v_lim(230e6))          # flat past the knee
+    assert 3.8e4 / 230e6 / CR.cable_v_lim(230e6) == pytest.approx(1 / 2.4, rel=0.03)   # 7.6 dB looser at 230 MHz
+
+
+def test_harmonic_amplitudes_are_held_to_the_limit_as_a_receiver_reads_them():
+    """An EMI receiver reads a harmonic of peak amplitude a as a / sqrt(2), so the limit on a one-sided peak
+    amplitude is sqrt(2) x the limit line (the amplitudes used to be compared with the line itself, 3 dB high)."""
+    from haslam.excite import spectrum as SP
+    for f in (30e6, 100e6, 230e6):
+        assert O.cm_v_lim(f) == pytest.approx(math.sqrt(2) * CR.cable_v_lim(f))
+        assert float(SP.cispr_b_amp(f)) == pytest.approx(math.sqrt(2) * float(SP.cispr_b(f)))
+    # a harmonic whose RMS field is exactly the limit has ratio 1
+    i_rms = CR.cable_i_lim(1e8)
+    assert math.sqrt(2) * i_rms * CR.Z_CM / O.cm_v_lim(1e8) == pytest.approx(1.0)
 
 
 def test_cm_worst_harmonic_moves_from_230_mhz_to_the_knee_for_fast_edges():
@@ -31,8 +43,8 @@ def test_cm_worst_harmonic_moves_from_230_mhz_to_the_knee_for_fast_edges():
 
 
 def test_placer_cm_budget_is_the_evaluators_line():
-    assert PR.WORLD["i_cm_budget_uA"] == pytest.approx(CR.cable_i_lim(1e8) * 1e6, rel=1e-3)
-    assert 2.5 < PR.WORLD["i_cm_budget_uA"] < 2.8
+    assert PR.WORLD["i_cm_budget_uA"] == pytest.approx(O.cm_v_lim(1e8) / CR.Z_CM * 1e6, rel=1e-3)
+    assert 3.6 < PR.WORLD["i_cm_budget_uA"] < 3.9        # 2.64 uA as the receiver reads it, x sqrt(2) as an amplitude
 
 
 # ----------------------------------------------------------------------------- overshoot
