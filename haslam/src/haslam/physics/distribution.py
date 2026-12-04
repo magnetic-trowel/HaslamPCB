@@ -15,11 +15,16 @@ over its sources s and loads l (one source: E = sum_l I_l D_l^2), D the expected
 
 Allocation. Heat alone sets a width w_f (IPC-2221 for the rail's current, at least the net class's width) that
 the router draws without being asked. The rail fits its budget at that width out to the crossover length
-l* = w_f dV / (R_s I_tot); the allocation is that copper, w_f l*. Utilisation is then u = E / (I_tot l*^2) =
-(rms routed distance / l*)^2: under 1 the free width already holds the drop and the term is a weak quadratic
-spring toward the source; over 1 the rail needs more copper than routing gives it unasked, and phi's barrier
-grows. Stiff rails (low V, high I: a 1 V 5 A rail has l* ~ 23 mm) get a strong pull, while a 12 V 0.5 A rail
-(l* ~ 0.7 m) is left out: a rail whose u cannot reach U_MIN anywhere on the board is not built at all.
+l* = w_f dV / (R_s I_tot). The term's spend is the rms routed length D_rms = sqrt(E / I_tot) against l*:
+
+    u = D_rms / l* = (drop the rail would have at its free width) / (its drop budget)
+
+the evaluator's drop utilisation of a free-width rail (drop.rail). Under 1 the free width already holds the drop;
+over 1 the rail needs u^2 times the free width's copper (A = w_f l* u^2), which phi's barrier prices. Linear in
+distance, the pull stays steady however far over budget a placement starts (a quadratic u sent stiff rails deep
+into the annealer's log tail, where the term went flat: pdist-pd1, tinyllama). Stiff rails (low V, high I: a
+1 V 5 A rail has l* ~ 23 mm) are pulled hard, while a 12 V 0.5 A rail (l* ~ 0.7 m) is left out: a rail whose u
+cannot reach U_MIN anywhere on the board is not built at all.
 
 Inputs, from the evaluator's own DC plan so placement prices the flows that the physics score judges
 (haslam.excite.dc.planned_injections, per net, typical point, the board's operating facts): each rail net's
@@ -33,22 +38,20 @@ from __future__ import annotations
 
 import math
 
-import numpy as np
-
 from . import priors as PR
 from .structures import txy
 
 R_S = 1.72e-5 / 0.035          # ohm per square: 1 oz (35 um) copper at 20 C (build.CU_RHO_OHM_MM / CU_T_MM)
-U_MIN = 0.01                   # a rail whose u stays below this over the whole board is not priced
+U_MIN = 0.1                    # a rail whose u stays below this over the whole board is not priced
 CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
 GROUND_SHARE = {True: 0.8, False: 0.5}   # the rail's part of the rail + ground drop budget, by ground zone present
 
 
 class TransportComp:
-    """E = sum over source-to-load paths of f (sum of the path's hop lengths D)^2 (A mm^2). A path runs from a rail's
-    source through any series parts (ferrite, fuse, pass FET) to a load; f is the current it carries (each net's
-    loads share its sources' current in proportion), D = d (1 + c sqrt d) the routed length estimate of a hop.
-    One source and one net: E = sum_l I_l D_l^2."""
+    """The rail's rms routed length D_rms = sqrt(E / I) (mm), E = sum over source-to-load paths of f (sum of the path's
+    hop lengths D)^2. A path runs from a rail's source through any series parts (ferrite, fuse, pass FET) to a load;
+    f is the current it carries (each net's loads share its sources' current in proportion, so sum f = I), and
+    D = d (1 + c sqrt d) is the routed length estimate of a hop. One source and one net: E = sum_l I_l D_l^2."""
 
     kern = None
 
@@ -56,9 +59,14 @@ class TransportComp:
         self.hops = list(hops)          # [(Term, Term)]
         self.paths = [(float(f), tuple(ix)) for f, ix in paths]   # [(A, hop indices)]
         self.c = float(c_detour)
+        self.i_tot = sum(f for f, _ in self.paths)
         self.parts = tuple(sorted({t.i for h in self.hops for t in h}))
 
     def value(self, st):
+        return math.sqrt(self.energy(st) / self.i_tot) if self.i_tot > 0 else 0.0
+
+    def energy(self, st):
+        """E (A mm^2)."""
         c = self.c
         D = []
         for ta, tb in self.hops:
@@ -226,17 +234,17 @@ def build(ctx, Struct):
         dv = p_drop * v * GROUND_SHARE[gnd_zone]
         w_f = max(ipc_width_mm(i_tot, dT), _class_width(board, net), float(bv.track_min or 0.0))
         l_star = w_f * dv / (R_S * i_tot)
-        if (d_max * max(len(ix) for _, ix in ch['paths']) / l_star) ** 2 < U_MIN:
+        if d_max * max(len(ix) for _, ix in ch['paths']) / l_star < U_MIN:
             continue
         comp = TransportComp(ch['hops'], ch['paths'], c)
         alloc_mm2 = w_f * l_star
         via = f" via {', '.join(ch['nets'][1:])}" if len(ch['nets']) > 1 else ''
         out.append(Struct(
             id=f'dist:{net}', kind='distribution', conf=CONF,
-            alloc=PR.Belief(i_tot * l_star ** 2, 'A mm2',
+            alloc=PR.Belief(l_star, 'mm',
                             f'{net}{via}: {i_tot:.3g} A, drop {dv * 1e3:.3g} mV ({p_drop:.1%} of {v:g} V, rail share '
                             f'{GROUND_SHARE[gnd_zone]:g}); free width {w_f:.2f} mm holds it to l* = {l_star:.0f} mm '
-                            f'(copper {alloc_mm2:.0f} mm2)'),
+                            f'(copper {alloc_mm2:.0f} mm2); spend: the rms routed source-to-load length'),
             comps=[comp], reduce='single', labels=[net],
             info=dict(net=net, nets=ch['nets'], I_A=i_tot, dV=dv, w_f_mm=w_f, l_star_mm=l_star)))
     return out
