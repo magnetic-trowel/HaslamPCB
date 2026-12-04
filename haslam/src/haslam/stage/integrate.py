@@ -1154,6 +1154,27 @@ def _soft_zones(board, module):
     return out
 
 
+def _apart(board, zones):
+    """Soft zones of one priority must not overlap where their nets differ (KiCad: zones_intersect): each zone, in
+    order, less the earlier zones of other nets on its layer grown by the larger of the two nets' clearances; pieces
+    too thin to fill are dropped. The stage's own spreading copper comes first, the feed pours after it."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from haslam.stage.copper import STAGE_ZONE_MIN_THICKNESS, net_clearance, zone_rings
+    out, done = [], []
+    for net, layer, rings, name, prio, thick in zones:
+        g = Polygon(rings[0], rings[1:]).buffer(0)
+        others = [q.buffer(max(net_clearance(board, net), net_clearance(board, n))) for n, l, q in done
+                  if l == layer and n != net]
+        if others:
+            g = g.difference(unary_union(others))
+        for poly in getattr(g, "geoms", [g]):
+            if poly.geom_type == "Polygon" and not poly.buffer(-thick / 2).is_empty and thick >= STAGE_ZONE_MIN_THICKNESS / 2:
+                out.append((net, layer, zone_rings(poly), name, prio, thick))
+                done.append((net, layer, poly))
+    return out
+
+
 def add_soft(src, dst, modules, cells=None, extra=()):
     """dst = src with the held modules' soft heat-spreading zones as the board's lowest-priority pours (every other zone
     one priority up, as haslam.stage.copper writes them). cells: only these cells (None: all). extra: more soft
@@ -1163,6 +1184,7 @@ def add_soft(src, dst, modules, cells=None, extra=()):
     b = load(str(src))
     zones = [z for _f, m in modules if cells is None or (m.get("source") or {}).get("cell") in cells
              for z in _soft_zones(b, m)] + list(extra)
+    zones = _apart(b, zones)
     if Path(src).resolve() != Path(dst).resolve():
         shutil.copy2(src, dst)
     if zones:

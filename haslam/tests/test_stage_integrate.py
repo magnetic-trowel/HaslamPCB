@@ -407,3 +407,18 @@ def test_the_judge_is_needed_only_where_an_interaction_term_can_differ():
     assert not SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [1.0, 2.0, 0.0], "need")])    # feed copper only
     assert SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [5.0, 2.0, 0.0], "track")])        # another pose
     assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W.stage", "W.feed", "area", "displaced"))
+
+
+def test_soft_zones_of_different_nets_are_kept_apart():
+    """Two feed pours crossing each other at one priority were a KiCad zones_intersect error (smoke): the later one
+    is cut back from the earlier one by the clearance."""
+    from shapely.geometry import Polygon
+    b = _vout_board()
+    ring = lambda x0, y0, x1, y1: [[(x0, y0), (x1, y0), (x1, y1), (x0, y1)]]
+    zs = SI._apart(b, [("VOUT", "F.Cu", ring(0, 4, 20, 6), "a:spread", 0, 0.15), ("VIN", "F.Cu", ring(9, 0, 11, 10), "b:spread", 0, 0.15),
+                       ("VOUT", "F.Cu", ring(0, 8, 20, 9), "c:spread", 0, 0.15), ("VIN", "B.Cu", ring(9, 0, 11, 10), "d:spread", 0, 0.15)])
+    P = [(n, l, Polygon(r[0], r[1:])) for n, l, r, *_ in zs]
+    vin_f = [g for n, l, g in P if n == "VIN" and l == "F.Cu"]
+    assert len(vin_f) == 2 and all(g.distance(P[0][2]) >= 0.15 - 1e-9 for g in vin_f)      # cut in two around the first
+    assert any(n == "VIN" and l == "B.Cu" and g.area == pytest.approx(20.0) for n, l, g in P)   # another layer: whole
+    assert sum(1 for n, l, g in P if n == "VOUT") >= 2
