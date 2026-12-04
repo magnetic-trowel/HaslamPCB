@@ -67,6 +67,10 @@ class TransportComp:
 
     def energy(self, st):
         """E (A mm^2)."""
+        return sum(f * L * L for (f, _), L in zip(self.paths, self.lengths(st)))
+
+    def lengths(self, st):
+        """Each path's routed length estimate (mm), in self.paths order."""
         c = self.c
         D = []
         for ta, tb in self.hops:
@@ -74,13 +78,15 @@ class TransportComp:
             xb, yb = txy(st, tb)
             d = math.hypot(xa - xb, ya - yb)
             D.append(d * (1.0 + c * math.sqrt(d)))
-        e = 0.0
+        return [sum(D[k] for k in ix) for _, ix in self.paths]
+
+    def net_currents(self):
+        """{net: A} the rail carries in each of its nets (the paths whose hops run in it)."""
+        out = {}
         for f, ix in self.paths:
-            L = 0.0
-            for k in ix:
-                L += D[k]
-            e += f * L * L
-        return e
+            for n in {self.hops[k][1].net for k in ix}:
+                out[n] = out.get(n, 0.0) + f
+        return out
 
 
 def ipc_width_mm(i_a, dT, t_mm=0.035):
@@ -246,5 +252,30 @@ def build(ctx, Struct):
                             f'{GROUND_SHARE[gnd_zone]:g}); free width {w_f:.2f} mm holds it to l* = {l_star:.0f} mm '
                             f'(copper {alloc_mm2:.0f} mm2); spend: the rms routed source-to-load length'),
             comps=[comp], reduce='single', labels=[net],
-            info=dict(net=net, nets=ch['nets'], I_A=i_tot, dV=dv, w_f_mm=w_f, l_star_mm=l_star)))
+            info=dict(net=net, nets=ch['nets'], I_A=i_tot, dV=dv, dT=dT, w_f_mm=w_f, l_star_mm=l_star)))
+    return out
+
+
+def rail_widths(terms, poses):
+    """{net: mm}: the track width each priced rail's nets need on this placement (the routing plan's drop width).
+
+    Least copper for a rail whose every load holds the drop budget dV, when the router draws one width per net:
+    the same current density J in every net, J = dV / (R_s L_max), L_max the longest source-to-load path's routed
+    length estimate. It spends the budget evenly along the longest path, which is the area optimum for loads at
+    equal distance and within a few % otherwise (docs/ideas/physics-first/power-distribution.md §1.2; Boyd,
+    Vandenberghe, El Gamal 2001: equal current density at the optimum). A net needs I_net / J, at least the heat width
+    of its current. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
+    terms.total(poses)                       # the term state at these poses
+    out = {}
+    for s in terms.structs:
+        if s.kind != 'distribution':
+            continue
+        comp, inf = s.comps[0], s.info
+        L = max(comp.lengths(terms.st) or [0.0])
+        if L <= 0:
+            continue
+        J = inf['dV'] / (R_S * L)            # A per mm of width
+        for net, a in comp.net_currents().items():
+            w = max(a / J, ipc_width_mm(a, inf['dT']))
+            out[net] = max(out.get(net, 0.0), w)
     return out

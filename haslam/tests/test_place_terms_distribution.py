@@ -160,3 +160,26 @@ def test_loads_share_sources_in_proportion():
     (ch,) = DI.chains(ctx, {'A': {'J1.1': 1.0, 'J2.1': 3.0, 'U1.1': -4.0}}, skip=set())
     comp = DI.TransportComp(ch['hops'], ch['paths'], 0.0)
     assert comp.energy(_state(ctx)) == pytest.approx(1.0 * 100.0 + 3.0 * 900.0)
+
+
+def test_rail_widths_one_current_density(monkeypatch):
+    # one current density J = dV / (R_s L_max) in every net of the rail: w = I_net / J, at least the heat width
+    T = _terms(monkeypatch, {'VIN': {'J1.1': 3.0, 'U1.1': -2.0, 'C1.1': -1.0}}, hop_detour=0.0)
+    (s,) = _dist(T)
+    p = T.bv.pose0()
+    L = max(s.comps[0].lengths(T.st))
+    w = DI.rail_widths(T, p)
+    J = s.info['dV'] / (DI.R_S * L)
+    assert w['VIN'] == pytest.approx(max(3.0 / J, DI.ipc_width_mm(3.0, s.info['dT'])))
+    # the source 40 mm further: the drop width grows with the longest path; heat sets a floor that does not
+    x, y, r, sd = p['uuid-J1']
+    q = {**p, 'uuid-J1': (x - 40.0, y, r, sd)}
+    far = DI.rail_widths(T, q)['VIN']
+    L2 = max(s.comps[0].lengths(T.st))
+    assert L2 > L
+    assert far == pytest.approx(max(3.0 * DI.R_S * L2 / s.info['dV'], DI.ipc_width_mm(3.0, s.info['dT'])))
+
+
+def txy_(T, ref):
+    i = next(p.i for p in T.bv.parts if p.ref == ref)
+    return T.st.X[i], T.st.Y[i]
