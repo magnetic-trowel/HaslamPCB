@@ -177,19 +177,30 @@ def st_layout(c, a):
 
 
 def _provisional_rank(run):
-    """Sort key for a seed that failed a gate: KiCad DRC errors + unconnected, then the too-narrow length summed over
-    nets (width.json short_mm), then the seed's name. A missing report ranks last."""
+    """Sort key for a seed that failed a gate: KiCad DRC errors + unconnected; then the nets the width gate fails (its
+    own verdict: physics by default); then how far past their limits they are (sum over failing nets of the worst of
+    rise / limit, drop / allowed, J / J limit; 0 under the IPC verdict); then too-narrow mm; then the seed's name.
+    A missing report ranks last. (#82 ranked by IPC mm alone; with the physics verdict two seeds that fail the same
+    nets differ in how badly, obd-solar FRICTION.md #95.)"""
+    inf = float("inf")
     try:
         d = json.loads((run / "eval" / "drc.json").read_text())
         drc = sum(v.get("severity") == "error" for v in d.get("violations", [])) + len(d.get("unconnected_items", []))
     except (OSError, ValueError):
-        drc = float("inf")
+        drc = inf
     try:
-        nets = json.loads((run / "eval" / "width.json").read_text()).get("nets", {})
+        w = json.loads((run / "eval" / "width.json").read_text())
+        nets, fail = w.get("nets", {}), w.get("fail", [])
         narrow = sum(n.get("short_mm", 0.0) for n in nets.values() if n.get("verdict") == "fail")
+
+        def excess(n):
+            ratios = [(n.get(a) or 0.0) / n[b] for a, b in (("hot_rise_c", "rise_limit_c"), ("drop_mv", "drop_allow_mv"),
+                                                            ("j_a_mm2", "j_limit_a_mm2")) if n.get(b)]
+            return max(ratios, default=0.0)
+        severity = sum(excess(nets.get(f, {})) for f in fail)
     except (OSError, ValueError):
-        narrow = float("inf")
-    return (drc, narrow, run.name)
+        fail, severity, narrow = [None] * 10 ** 6, inf, inf
+    return (drc, len(fail), round(severity, 3), narrow, run.name)
 
 
 def _best(c):

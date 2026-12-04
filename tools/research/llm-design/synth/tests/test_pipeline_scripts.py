@@ -205,3 +205,17 @@ def test_record_keeps_what_other_processes_recorded(tmp_path, monkeypatch):
     b.record("physics", True, "y")
     st = json.loads((tmp_path / "haslam-work" / "obd" / "pipeline" / "status.json").read_text())
     assert set(st) == {"warnings", "physics"}
+
+
+def test_provisional_rank_follows_the_physics_verdict(tmp_path):
+    """Same DRC and the same failing nets: the seed whose nets are less far past their physics limits ranks first."""
+    pl = _load("pipeline")
+    for name, rise in (("s1", 80.0), ("s2", 20.0)):
+        e = tmp_path / name / "eval"
+        e.mkdir(parents=True)
+        (e / "drc.json").write_text(json.dumps({"violations": [], "unconnected_items": []}))
+        (e / "width.json").write_text(json.dumps({"fail": ["A"], "nets": {"A": {
+            "verdict": "fail", "short_mm": 1.0 if name == "s2" else 9.0, "hot_rise_c": rise, "rise_limit_c": 10.0,
+            "drop_mv": 5.0, "drop_allow_mv": 100.0, "j_a_mm2": 100.0, "j_limit_a_mm2": 280.0}}}))
+    ranked = sorted((tmp_path / n for n in ("s1", "s2")), key=pl._provisional_rank)
+    assert [r.name for r in ranked] == ["s2", "s1"] and pl._provisional_rank(ranked[0])[2] == 2.0
