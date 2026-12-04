@@ -7,9 +7,17 @@
 --scores: stage_scoreboard.py lines (one evaluator, the stated-load facts) of the control's and the arms' runs;
 --results: haslamres exp report's results.csv (routing: clean, unconnected, errors, errors_by_type, cpu_s).
 Per arm against the control:
-- stage watts: per (board, seed, cell) closed in both, log(arm cost_W / control cost_W); geometric mean ratio with a
-  95 % bootstrap CI over boards (cells and seeds of a board resampled together); cells open in the arm but closed in
-  the control (and the reverse) counted apart; limit u worse than the control's (any limit, beyond 0) counted;
+- watts, on three metrics (haslam.stage.terms.cost_split, the scoreboard rows' split_W), each per (board, seed, cell)
+  closed in both as log(arm / control), geometric mean ratio with a 95 % bootstrap CI over boards (cells and seeds of
+  a board resampled together):
+    stage      the cell's own loss terms + its parts' temperature loss: what the stage's layout sets;
+    stage+own  that plus the board's DC copper loss in copper of the cell's own nets (input, output, switch node):
+               the stage and the paths that feed it and carry its output, which the router lays;
+    total      cost_W: that plus the rest of the board's copper loss (ground, every other net).
+  --gate names the metric the pre-registered gate is stated on (PLAN.md; default total, as registered 2026-12-03);
+  the other two are reported beside it, never substituted. A row scored before the split existed has only total;
+- cells open in the arm but closed in the control (and the reverse) counted apart; limit u worse than the control's
+  (any limit, beyond 0) counted;
 - routing: cp1 (clean share, seed 0), cpk (any seed clean), unconnected and DRC errors summed, errors by type,
   CPU-h; paired differences per board and seed with a 95 % bootstrap CI over boards.
 Prints a markdown table; the gate is applied by the reader against PLAN.md (no thresholds here).
@@ -35,6 +43,51 @@ def boot(per_board, n=2000, seed=0):
     return m, bs[int(0.025 * n)], bs[int(0.975 * n) - 1]
 
 
+METRICS = ("stage", "stage+own", "total")
+
+
+def metric_W(cell, metric):
+    """A scoreboard cell's watts on `metric` (METRICS); None when the cell is open or the row has no split."""
+    if metric == "total":
+        return cell.get("cost_W")
+    sp = cell.get("split_W") or {}
+    if sp.get("stage_W") is None:
+        return None
+    if metric == "stage":
+        return sp["stage_W"]
+    return None if sp.get("feed_W") is None else sp["stage_W"] + sp["feed_W"]
+
+
+def watts_ratios(ctl_c, arm_c):
+    """{metric: dict(geo, lo, hi, n)} of arm / control over cells closed in both, plus open and worse counts.
+    ctl_c, arm_c: {(board, attempt): {cell id: scoreboard cell}}."""
+    out, open_a, open_c, worse = {}, 0, 0, 0
+    for metric in METRICS:
+        lr, n = defaultdict(list), 0
+        for key, cc in ctl_c.items():
+            ca = arm_c.get(key)
+            if ca is None:
+                continue
+            for cid, v in cc.items():
+                w = ca.get(cid) or {}
+                wc, wa = metric_W(v, metric), metric_W(w, metric)
+                if metric == "total":
+                    if wc is None and wa is not None:
+                        open_c += 1
+                    elif wa is None and wc is not None:
+                        open_a += 1
+                    elif wa and wc:
+                        lu, lc = w.get("limit_u") or {}, v.get("limit_u") or {}
+                        worse += any(lu.get(k, 0) > lc.get(k, 0) for k in lc)
+                if wa and wc:
+                    lr[key[0]].append(math.log(wa / wc))
+                    n += 1
+        m, lo, hi = boot({b: sum(x) / len(x) for b, x in lr.items()})
+        out[metric] = dict(geo=None if m is None else math.exp(m), lo=None if m is None else math.exp(lo),
+                           hi=None if m is None else math.exp(hi), n=n)
+    return dict(metrics=out, open_arm=open_a, open_control=open_c, limits_worse=worse)
+
+
 def load_scores(pattern):
     out = {}
     for f in glob.glob(pattern):
@@ -52,6 +105,8 @@ def main(argv=None):
     ap.add_argument("--results", required=True)
     ap.add_argument("--control", required=True, help="method id prefix of the control")
     ap.add_argument("--arm", action="append", required=True, help="NAME=METHOD_PREFIX")
+    ap.add_argument("--gate", default="total", choices=METRICS,
+                    help="the watts metric the pre-registered gate is stated on (PLAN.md); marked in the table")
     a = ap.parse_args(argv)
     sc = load_scores(a.scores)
     rows = list(csv.DictReader(open(a.results)))
@@ -63,31 +118,18 @@ def main(argv=None):
         return {(b, at): c for (b, arm, at), c in sc.items() if arm.split(":")[0].startswith(prefix)}
 
     ctl_r, ctl_c = runs(a.control), cells(a.control)
-    print("| arm | stage watts ratio (geo mean, 95 % CI) | cells | open: arm only / control only | limits worse | "
+    print(f"Watts ratios arm / control, geometric mean [95 % CI] (cells). The gate is stated on: {a.gate}.\n")
+    print("| arm | " + " | ".join(f"{m}{' (GATE)' if m == a.gate else ''}" for m in METRICS) +
+          " | open: arm only / control only | limits worse | "
           "cp1 | cpk | unconnected | DRC errors | d unconnected / run (CI) | d errors / run (CI) | CPU-h |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for spec in [("control", a.control)] + [tuple(x.split("=", 1)) for x in a.arm]:
         name, pre = spec
         ar, ac = runs(pre), cells(pre)
-        lr, n, open_a, open_c, worse = defaultdict(list), 0, 0, 0, 0
-        for key, cc in ctl_c.items():
-            ca = ac.get(key)
-            if ca is None:
-                continue
-            for cid, v in cc.items():
-                w = ca.get(cid) or {}
-                wc, wa = v.get("cost_W"), w.get("cost_W")
-                if wc is None and wa is not None:
-                    open_c += 1
-                elif wa is None and wc is not None:
-                    open_a += 1
-                elif wa and wc:
-                    lr[key[0]].append(math.log(wa / wc))
-                    n += 1
-                    lu, lc = w.get("limit_u") or {}, v.get("limit_u") or {}
-                    worse += any(lu.get(k, 0) > lc.get(k, 0) for k in lc)
-        m, lo, hi = boot({b: sum(x) / len(x) for b, x in lr.items()})
-        geo = f"{math.exp(m):.3f} [{math.exp(lo):.3f}, {math.exp(hi):.3f}]" if m is not None else "—"
+        wr = watts_ratios(ctl_c, ac)
+        geo = " | ".join("—" if r["geo"] is None else f"{r['geo']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}] ({r['n']})"
+                         for r in (wr["metrics"][m] for m in METRICS))
+        open_a, open_c, worse = wr["open_arm"], wr["open_control"], wr["limits_worse"]
         du, de = defaultdict(list), defaultdict(list)
         for key, r in ar.items():
             c = ctl_r.get(key)
@@ -101,7 +143,7 @@ def main(argv=None):
         for (b, at), r in ar.items():
             anyc[b] |= r["clean"] == "True"
         fmt = lambda t: f"{t[0]:+.2f} [{t[1]:+.2f}, {t[2]:+.2f}]" if t[0] is not None else "—"
-        print(f"| {name} | {geo} | {n} | {open_a} / {open_c} | {worse} | "
+        print(f"| {name} | {geo} | {open_a} / {open_c} | {worse} | "
               f"{sum(clean0) / max(1, len(clean0)):.3f} | {sum(anyc.values()) / max(1, len(anyc)):.3f} | "
               f"{sum(float(r['unconnected'] or 0) for r in ar.values()):.0f} | "
               f"{sum(float(r['errors'] or 0) for r in ar.values()):.0f} | {fmt(fu)} | {fmt(fe)} | "
