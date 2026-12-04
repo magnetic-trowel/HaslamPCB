@@ -21,7 +21,7 @@ with β = 4, u_sat = 10 and c_s = confidence × calibrated ownership; φ is C¹.
 | (c) coupling | noise (mV) = 1e3·M·dI/dt + ΔV·C_m/(C_m + C_v + t_sw/Z_v) | feedback 10, sense 1, analog 1 mV |
 | (d) crystal | pulling (ppm) = S·C′·ℓ/4, S = C1/(2(C0 + C_L)²); C_L 12.5 / 12 pF (32 kHz / MHz), or the board's (`HASLAM_CRYSTAL_CL=board`, [A/B undecided](../../research/physics/component-priors.md#crystal-load-capacitance)) | 5 ppm |
 | (e) thermal | rise above the board mean (K) | sources 20 K; victims by class |
-| (f) world | cable CM (µA); ESD surge path (nH); feed loss (dB) | 2.6 µA (the evaluator's line at 100 MHz); 5.3 nH; 0.5 dB |
+| (f) world | cable CM (µA); ESD surge path (nH); feed loss (dB) | 3.7 µA peak amplitude (the evaluator's line at 100 MHz, 2.6 µA as a receiver reads it); 5.3 nH; 0.5 dB |
 
 The (a) allocation's V_abs is a prior, the smallest standard rating ≥ 1.25 × the bus's nominal V_in: half the research case's budget ([schematic-to-physics](schematic-to-physics.md), 0.78 vs 1.36 nH at 12 V). A rating the board's facts state (`v_sw_max_V`) always replaces it; `HASLAM_SHARED_OVERSHOOT=1` uses a part-table rating too (kept off: its A/B grew the loops 1.4× with no gain elsewhere, [component-priors](../../research/physics/component-priors.md#overshoot)); a loop that lets the ring pass V_abs is always a hazard. A cell without an input voltage takes 24 V (above 90% of named inputs), capped at V_abs / 1.25 when the switch's rating is known: a 20 V part on 24 V would sit past its own rating, its budget at the floor and every loop a block hazard; with a prior V_in the hazard is a warning. A power path (load switch, eFuse, ideal diode) is priced like a cell, each stage's elements in parallel; it does not commutate, so its budget comes from a full-load step, L·I/t ≤ 5% of V at t = 100 ns. Ownership is recalibrated, logit q = 0.67 + 0.515·logit p, to haslam.circuit's measured reliability.
 
@@ -98,7 +98,7 @@ C′(w, h, εr) times the XIN and XOUT nets' half-perimeters, stretched by 1 + 0
 
 ## 7. World node (f)
 
-- *Cable CM.* ωMI/Z_cm + ωC_mV at 100 MHz (Z_cm 150 Ω), against 2.6 µA, the evaluator's line (`criteria.cable_i_lim`: CISPR 32 B from 1 m of cable, capped at resonance); Ott's 5 µA, the budget until 2026-11, is 6 dB over it ([fields-emi-budget](fields-emi-budget.md#4-consistency-checks)). Windowed by the copper gap between aggressor and connector: 1 to 15 mm, 0 beyond 30 mm, a cubic step between (past 15 mm, < 10⁻³ of the budget). Human boards sit 3–4 orders below.
+- *Cable CM.* ωMI/Z_cm + ωC_mV at 100 MHz (Z_cm 150 Ω), against 3.7 µA, the evaluator's line as a peak amplitude (`criteria.cable_i_lim` × √2: CISPR 32 B from 1 m of cable, capped at resonance; a receiver reads a harmonic of peak amplitude a as a/√2); Ott's 5 µA, the budget until 2026-11, is 6 dB over it ([fields-emi-budget](fields-emi-budget.md#4-consistency-checks)). Windowed by the copper gap between aggressor and connector: 1 to 15 mm, 0 beyond 30 mm, a cubic step between (past 15 mm, < 10⁻³ of the budget). Human boards sit 3–4 orders below.
 - *ESD surge path.* L′·ℓ·(1 + 0.11√ℓ) (connector → protector) + L_via; distance past the protected pin counts twice, a lateral offset is free. An adjacent trace picks up k·L·dI/dt (k ≈ 0.2); ≤ 40 V at 37.5 A/ns (IEC 61000-4-2 level 4) gives 5.3 nH.
 - *Antenna feed.* 0.015 dB/mm × the feed terminals' minimum spanning tree.
 

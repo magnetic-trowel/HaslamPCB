@@ -9,8 +9,8 @@ L_e (split by ESL). A switching aggressor is a trapezoid of height I, duty D, ed
   peak quantities (overshoot, supply bounce, victim pickup):
       V = |Z_f| c_1 I  +  |L_e| I / t_i          c_1 = (2/pi) |sin(pi D)| (the fundamental's share)
   emissions (cable common mode): per harmonic n, |c_n| <= (2 I / (n pi)) min(1, 1 / (n pi f_sw t_i)),
-      V_n = 2 pi n f_sw |L_e| |c_n|, against the CISPR 32 class B limit V_lim(f) = observe.cm_v_lim(f)
-      over 30-230 MHz; the worst harmonic counts.
+      V_n = 2 pi n f_sw |L_e| |c_n| (a peak amplitude), against the CISPR 32 class B limit as a peak amplitude,
+      V_lim(f) = observe.cm_v_lim(f) = sqrt(2) x the receiver's limit, over 30-230 MHz; the worst harmonic counts.
 
 Both bands are reported, so a result says which one sets it: at slow edges the fundamental, at fast
 edges the edge term.

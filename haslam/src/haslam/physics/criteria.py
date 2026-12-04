@@ -100,7 +100,11 @@ def overshoot_hazard(cell, objects, v_bus, overshoot, v_abs=None, derate=OVERSHO
 # ----------------------------------------------------------------------------- cable common mode
 OTT_K = 1.257e-6                # V/m per (Hz m A / m): mu0 f l I / r x 2 (ground reflection)
 E_CAP_K = 2 * 60.0              # V/m per (A / m): a resonant cable's field, ground reflection included
-CISPR32_B_10M = 10 ** (30.0 / 20) * 1e-6     # V/m, 30-230 MHz at 10 m
+CISPR32_B_10M = 10 ** (30.0 / 20) * 1e-6     # V/m, 30-230 MHz at 10 m: the receiver's reading (RMS-calibrated)
+# An EMI receiver reads a narrowband harmonic of peak amplitude a as a / sqrt(2) (its detectors are calibrated
+# in the RMS of a sinusoid). The spectra here are one-sided peak amplitudes (2 |c_n|), so a limit on such an
+# amplitude is the limit line times this; the functions below are in receiver terms, like the limit itself.
+PEAK_PER_RMS = math.sqrt(2.0)
 F_CM = (30e6, 230e6)
 R_CM = 10.0                     # m, the CISPR 32 class B distance
 L_CABLE_M = 1.0
