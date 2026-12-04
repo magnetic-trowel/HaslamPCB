@@ -782,6 +782,8 @@ class Network:
                 na, nb = int(node[ca]), int(node[cb])
                 if na == nb:
                     continue
+                if za > zb:           # every via branch runs +z (a below b): the mutuals between via segments
+                    na, nb = nb, na   # and their magnetic moments (reduce) take that direction, whatever the landing order
                 h = abs(za - zb)
                 r = v.drill / 2 * MM
                 R = h / (m.sigma * MAT.barrel_area_mm2(v.drill, v.plating / MM) * MM * MM)   # pi (d + t) t
