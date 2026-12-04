@@ -116,3 +116,7 @@ def test_limits_keyed_by_controller_and_generation():
     # via counts as the interface docs give them: PCIe at most 2 (TI AM65x), SATA 0 (TI SoC)
     assert L.for_bus(dict(kind='pair', iface='PCIE'), {}).via_max == 2
     assert L.for_bus(dict(kind='pair', iface='SATA'), {}).via_max == 0
+    # RGMII: the PHY's board budget (DP83867: 11 ps), not the spec's 500 ps transmitter skew (74 mm)
+    rg = L.for_bus(dict(kind='eth_mii', names=['RGMII_TXD0', 'RGMII_TXD1']), {})
+    assert rg.skew_mm == pytest.approx(11 / L.PS_PER_MM, abs=0.05) and not rg.keyed
+    assert not L.for_bus(dict(kind='pair', iface='LVDS'), {}).keyed        # an unsourced figure is not keyed
