@@ -501,6 +501,9 @@ def report(a):
             continue
         bp, y = fr.get("binary_pick") or {}, fr.get("yardstick") or {}
         ex = ", ".join(f"{k_[2:]} {v:.2g}" for k_, v in fr["pick"]["exceeds"].items()) or "none"
+        if fr["pick"].get("no_candidate_inside"):
+            ex += "; NO CANDIDATE INSIDE: " + ", ".join(f"{k_[2:]} (best u {v:.2g})"
+                                                         for k_, v in fr["pick"]["no_candidate_inside"].items())
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {len(fr['members'])} / {fr['judged']} | "
               f"{fr['growth_per_batch'][-4:]} | {fr['pick']['name']} ({bp.get('name', '—')}; "
               f"{'same' if bp.get('name') == fr['pick']['name'] else 'different'}) | "

@@ -123,6 +123,22 @@ def spans(front, keys, disagreement=None):
     return {k: v for k, v in sp.items() if v > 0}, why
 
 
+def limit_aspirations(front, keys):
+    """({u axis: aspiration}, {u axis: best u any member reaches}) for a front: a limit's aspiration is its bound
+    (u = 1) where a member reaches it, else the best value any member reaches. An excess every member shares cannot be
+    a reason to choose among them: it is sunk for the choice (and listed in the second dict, to be said loudly: no
+    candidate is inside that limit), and only what a member adds beyond the best reachable counts, on the bound's
+    scale."""
+    asp, un = {}, {}
+    for k in keys:
+        if k.startswith("u."):
+            best = min(_v(p, k) for p in front)
+            asp[k] = max(1.0, best)
+            if best > 1.0:
+                un[k] = best
+    return asp, un
+
+
 def pick(front, aspiration=None, keys=None, disagreement=None):
     """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive in the
     pick's space: pick_space).
@@ -302,7 +318,7 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     # dominance in the full space (every layer its own axis); the pick, the knee and the trades with area as one axis
     front = [pick_space(v) for v in full_front]
     full_keys, keys = keys, keys_of(front + ([pick_space(clean(vector(yard, k_dev, layers)))] if yard else []))
-    asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
+    asp, unreachable = limit_aspirations(front, keys)
     dv = pick_space(clean(vector(disagreement, k_dev, layers))) if disagreement else None
     pi, det = pick(front, asp, keys, dv)
     ki = knee(front, keys)
@@ -317,7 +333,8 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
                          scale=det["scale"], scale_of=det["scale_of"], scaled=det["scaled"],
                          disagreement=det["disagreement"],
                          nash=None if det["nash"] is None else names[idx[det["nash"]]],
-                         exceeds={k: front[pi][k] for k in keys if k.startswith("u.") and _v(front[pi], k) > 1.0}),
+                         exceeds={k: front[pi][k] for k in keys if k.startswith("u.") and _v(front[pi], k) > 1.0},
+                         no_candidate_inside=unreachable),
                knee=None if ki is None else dict(name=names[idx[ki]], vector=front[ki]),
                neighbours={k: dict(name=names[idx[v["member"]]], delta=v["delta"], per_unit=v["per_unit"],
                                    p_pick_better_per_objective=confidence(front[pi], front[v["member"]], keys),

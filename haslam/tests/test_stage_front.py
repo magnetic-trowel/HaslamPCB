@@ -122,3 +122,17 @@ def test_commensurable_things_are_one_axis_and_a_limit_is_scaled_by_its_bound():
     assert d["scaled"]["u.overshoot"] == pytest.approx(0.1 if i == 0 else 0.9) and i in (0, 1)
     dis = dict(pa, W=2 * pa["W"])
     assert F.pick([pa, pb], {"u.overshoot": 1.0, "u.temp.junction": 1.0}, disagreement=dis)[0] == 0
+
+
+def test_an_excess_every_member_shares_is_no_reason_to_choose_among_them():
+    """Every member is far over its junction limit (2.55-2.65): with the aspiration at the bound that limit was the
+    largest term for all and its 0.1 decided, at the price of overshoot 1.9 instead of 1.1. The aspiration is the best
+    any member reaches; the shared excess is reported, not weighed."""
+    front = [{"W": 0.212, "u.overshoot": 1.1, "u.temp.junction": 2.65}, {"W": 0.212, "u.overshoot": 1.9, "u.temp.junction": 2.55}]
+    asp, un = F.limit_aspirations(front, ["W", "u.overshoot", "u.temp.junction"])
+    assert asp == {"u.overshoot": 1.1, "u.temp.junction": 2.55} and un == asp
+    assert F.pick(front, {"u.overshoot": 1.0, "u.temp.junction": 1.0})[0] == 1          # at the bound: T_j decides
+    i, d = F.pick(front, asp)
+    assert i == 0 and d["scaled"]["u.temp.junction"] == pytest.approx(0.10)             # 0.10 of a bound against 0.8
+    inside = [{"W": 1.0, "u.overshoot": 0.4}, {"W": 2.0, "u.overshoot": 0.9}]
+    assert F.limit_aspirations(inside, ["W", "u.overshoot"]) == ({"u.overshoot": 1.0}, {})
