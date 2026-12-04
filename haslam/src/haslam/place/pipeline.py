@@ -981,6 +981,19 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                 raise ValueError(f"power_pull {pp!r}: 'off', 'bulk', 'i2r' or 'both'")
             if pp != "off":
                 knobs["power_pull"] = pp
+            if pp in ("i2r", "both"):
+                # every pad's own current: the evaluator's DC plan under the board's facts (operating facts, else its
+                # intent file, else class priors); a held stage's module states its nets' currents (stage_feeds)
+                from haslam.excite.beliefs import board_facts
+                from haslam.physics import feeds as FE
+                try:
+                    inj = FE.pad_currents(board, board_facts(heatmod.operating(board_path, opts) or None,
+                                                             str(board_path) if board_path else None) or None)
+                except Exception as e:      # noqa: BLE001 - no plan: only the stated currents, reported
+                    inj = {}
+                    log(f"power_pull: no DC plan ({type(e).__name__}: {e})")
+                inj.update((opts or {}).get("stage_feeds") or {})
+                knobs["power_feeds"] = inj
             knobs.update(terms_knobs)
             report_terms, tsrc = make_terms(board, brief, barrier=0.0, **knobs)
         except Exception as e:

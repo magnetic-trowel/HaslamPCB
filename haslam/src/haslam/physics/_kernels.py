@@ -1082,3 +1082,54 @@ def mst_len(X, Y, C, S, G, ti, lx, ly, px, py, best, used):
                 if d < best[j]:
                     best[j] = d
     return ln
+
+
+@jit
+def tree_loss(X, Y, C, S, G, ti, lx, ly, amps, wc, kipc, rsq, px, py, best, used, par, order, sub):
+    """I^2 R (mW) of the Euclidean minimum spanning tree of terminals (part ti[k], library point lx[k], ly[k]) at
+    the poses X, Y, C, S, G, each injecting amps[k] (A): every edge carries the sum of the injections on its far
+    side (the smaller side's where they do not balance) through a track of width max(wc, kipc I^(1 / 0.725)) mm on
+    copper of rsq ohm per square (haslam.physics.feeds). px, py, best, sub (float), used (bool), par, order (int64):
+    scratch arrays of length n."""
+    n = ti.shape[0]
+    if n < 2:
+        return 0.0
+    tot = 0.0
+    for k in range(n):
+        i = ti[k]
+        q = ly[k] * G[i]
+        px[k] = X[i] + lx[k] * C[i] + q * S[i]
+        py[k] = Y[i] - lx[k] * S[i] + q * C[i]
+        best[k] = INF
+        used[k] = False
+        par[k] = -1
+        sub[k] = amps[k]
+        tot += amps[k]
+    best[0] = 0.0
+    for m in range(n):
+        k = -1
+        for j in range(n):
+            if not used[j] and (k < 0 or best[j] < best[k]):
+                k = j
+        used[k] = True
+        order[m] = k
+        for j in range(n):
+            if not used[j]:
+                d = math.hypot(px[j] - px[k], py[j] - py[k])
+                if d < best[j]:
+                    best[j] = d
+                    par[j] = k
+    out = 0.0
+    for m in range(n - 1, 0, -1):
+        k = order[m]
+        a = abs(sub[k])
+        b = abs(tot - sub[k])
+        if b < a:
+            a = b
+        sub[par[k]] += sub[k]
+        if a > 0.0:
+            w = kipc * a ** (1.0 / 0.725)
+            if w < wc:
+                w = wc
+            out += a * a * rsq / w * best[k]
+    return out * 1e3

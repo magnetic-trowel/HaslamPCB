@@ -75,7 +75,10 @@ class Knobs:
     #                               (50 boards) 0.15 fits better (42 of 58 closer; PP7, place-terms.md)
     jit: str = 'auto'             # 'auto' (numba when installed), 'on', 'off' (pure Python)
     power_pull: str = 'off'       # converter power terms (physics.build): 'bulk' (bulk caps to their converter), 'i2r'
-    #                               (I^2 R of the converter's DC hops), 'both', 'off'; obd-solar FRICTION #54
+    #                               (I^2 R of the converter's DC feeds, each pad at its own current), 'both', 'off';
+    #                               obd-solar FRICTION #54
+    power_feeds: object = None    # {"REF.NUM": A into the net's copper} for 'i2r'; None: the evaluator's DC plan of
+    #                               the board under its own facts (haslam.physics.feeds.pad_currents)
 
     def detour(self, kind):
         """c of a structure kind's expected hop detour 1 + c sqrt(l) (see HOP_DETOUR)."""

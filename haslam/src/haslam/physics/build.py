@@ -35,6 +35,7 @@ import numpy as np
 from haslam import materials as MAT
 from haslam.excite import quantity as QT
 
+from . import feeds as FE
 from . import priors as PR
 from .kernels import fin_params
 from .structures import (
@@ -52,6 +53,7 @@ from .structures import (
     NodeShape,
     Term,
     ThermalField,
+    TreeLossComp,
     _Coupled,
 )
 from haslam.circuit.values import NUM
@@ -288,19 +290,20 @@ def build_structures(terms):
     pull = ctx.t.knobs.power_pull
     if pull in ('bulk', 'i2r', 'both'):
         # one structure per (cap, net) and per net: a buck-boost's two cells share both nets and caps
-        bulk, hops = {}, {}
+        bulk = {}
         for st, s in cells:
             try:
                 if pull in ('bulk', 'both'):
                     for x in _bulk_caps(ctx, s, st, Struct):
                         bulk.setdefault(x.labels[0], x)
-                if pull in ('i2r', 'both'):
-                    for x in _power_hops(ctx, s, st, Struct):
-                        y = hops.get(x.info['net'])
-                        if y is None or x.info['I_A'] > y.info['I_A']:
-                            hops[x.info['net']] = x
             except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
                 terms.warnings.append(f"{s.get('id')}: power_pull: {type(e).__name__}: {e}")
+        hops = {}
+        if pull in ('i2r', 'both'):
+            try:
+                hops = _power_feeds(ctx, cells, Struct)
+            except Exception as e:      # noqa: BLE001 - no DC plan: no feed term, reported
+                terms.warnings.append(f"power_pull i2r: {type(e).__name__}: {e}")
         S.extend(bulk.values())
         S.extend(hops.values())
     try:
@@ -394,25 +397,16 @@ def _commutation(ctx, s, Struct):
 # converter's terminal, ground pad to the converter's ground pin) against BULK_MM.
 BULK_MM = 10.0                 # mm, both hops together: about 5 mm each
 BULK_MIN_F = 1e-6              # a converter cap of at least 1 uF (or no readable value) is bulk
-# The DC power hops of a converter (its input net and its output net, the parts that carry the current: not the
-# capacitors) are priced as I^2 R of their copper: R' = rho / (w t) of a 1 oz track of the IPC-2221 width for the
-# current (external, 10 K rise), at least HOP_W_MIN, along the hops' minimum spanning tree; against 1 % of the rail's
-# power V I. Nets with more than HOP_MAX_PADS such pads are distribution rails (many loads, each a share of I): left out.
-HOP_LOSS_SHARE = 0.01
-HOP_W_MIN = 0.25               # mm
-HOP_MAX_PADS = 12
-CU_RHO_OHM_MM = 1.72e-5        # copper at 20 C
-CU_T_MM = 0.035                # 1 oz
-
+# The DC feeds of a converter (its input and output nets and the nets in series with them up to the board's source
+# and down to its loads) are priced as the I^2 R of their copper under the evaluator's DC plan (haslam.physics.feeds:
+# every pad its own current, every tree edge the current through it), against the evaluator's own loss requirement:
+# haslam.excite.dc.LOSS_SHARE of the power the net delivers.
+CU_RHO_OHM_MM = FE.RHO_OHM_MM  # copper at 20 C
+CU_T_MM = FE.CU_T_MM           # 1 oz
 
 def _ipc_width_mm(i_a, rise_k=10.0, t_mm=CU_T_MM):
     """IPC-2221 external track width (mm) for I (A) at a rise (K): I = 0.048 dT^0.44 A^0.725, A in mil^2."""
-    if not (i_a > 0):
-        return HOP_W_MIN
-    area_mil2 = (i_a / (0.048 * rise_k ** 0.44)) ** (1.0 / 0.725)
-    w_mil = area_mil2 / (t_mm / 0.0254)
-    return max(HOP_W_MIN, w_mil * 0.0254)
-
+    return FE.ipc_k(t_mm, rise_k) * i_a ** (1.0 / FE.IPC_EXP) if i_a > 0 else 0.0
 
 def _pad_on(ctx, i, net):
     """A Term for part i's pads on `net` (all of them), or None."""
@@ -486,50 +480,100 @@ def _bulk_caps(ctx, s, st, Struct):
     return out
 
 
-def _power_hops(ctx, s, st, Struct):
-    """power_pull 'i2r': the cell's input and output nets, each priced as I^2 R' times the MST length of the pads
-    that carry the DC current (every part on the net but capacitors), in mW against HOP_LOSS_SHARE of V I."""
-    bv = ctx.bv
-    vin, vout, _, _, _ = _cell_ends(ctx, s, st)
-    ex = s.get('excite') or {}
-    il = float(ex.get('I') or 0.0)
-    v_in = ctx.net_volts(vin) if vin else None
-    v_out = ctx.net_volts(vout) if vout else None
-    if not (il > 0):
-        return []
-    cls = s.get('class') or ''
-    eta = 0.9
-    if cls == 'boost':
-        i_in, i_out = il, (il * v_in / v_out * eta if v_in and v_out else None)
-    else:                               # buck and the rest: the inductor carries the output current
-        i_in, i_out = (il * v_out / v_in / eta if v_in and v_out else None), il
-    out = []
-    for net, i_a, v, side in ((vin, i_in, v_in, 'in'), (vout, i_out, v_out, 'out')):
-        if not net or not i_a or not v or net in ctx.gnd:
+def _class_width(ctx, net):
+    """The net's class track width (mm) on the board, else the board's minimum track."""
+    b = ctx.t.board
+    r = getattr(b, 'rules', None) if b is not None else None
+    n = (getattr(b, 'nets', None) or {}).get(net) if b is not None else None
+    nc = (getattr(r, 'netclasses', None) or {}).get(getattr(n, 'netclass', None)) if r is not None else None
+    w = getattr(nc, 'track_width', None) if nc is not None else None
+    return float(w or max(ctx.bv.track_min, 0.15))
+
+
+def _pad_amps(ctx):
+    """{(part index, net): A into the net's copper}: Knobs.power_feeds ({"REF.NUM": A}) when given, else the
+    evaluator's DC plan of the board under its own facts (haslam.physics.feeds.pad_currents)."""
+    inj = ctx.t.knobs.power_feeds
+    if inj is None:
+        if ctx.t.board is None:
+            raise ValueError('no board to plan the DC flow on (Terms built from a BoardView): give Knobs.power_feeds')
+        from haslam.excite.beliefs import board_facts
+        inj = FE.pad_currents(ctx.t.board, board_facts(None, getattr(ctx.t.board, 'path', None)) or None)
+    out = {}
+    for p in ctx.bv.parts:
+        for num, net in zip(p.pad_num, p.pad_net):
+            a = inj.get(f'{p.ref}.{num}')
+            if a and net:
+                out[(p.i, net)] = out.get((p.i, net), 0.0) + float(a)
+    return {k: a for k, a in out.items() if a}
+
+
+def _power_feeds(ctx, cells, Struct):
+    """power_pull 'i2r': {net: structure}, one per power net on the cells' DC path: each cell's input and output net
+    and every net in series with them (through a part that carries current on two nets: a fuse, a diode, the
+    inductor, the converter itself), ground left out (its return spreads in a pour; a track's R' does not describe
+    it). Value: the net's feed loss in mW (TreeLossComp), each part at its own current; budget:
+    haslam.excite.dc.LOSS_SHARE of V x the current the net delivers."""
+    from haslam.excite.dc import LOSS_SHARE
+    amps = _pad_amps(ctx)
+    if not amps:
+        ctx.t.warnings.append("power_pull i2r: the DC plan gives no pad a current (no rail with a source and a load); "
+                              "no feed priced")
+    by_net, by_part = {}, {}
+    for (i, net), a in amps.items():
+        if net not in ctx.gnd:
+            by_net.setdefault(net, {})[i] = a
+            by_part.setdefault(i, set()).add(net)
+    volts, conf, seeds = {}, {}, []
+    for st, s in cells:
+        vin, vout, lnet, _, _ = _cell_ends(ctx, s, st)
+        v_loop = float((s.get('excite') or {}).get('V') or 0.0) or None
+        v = {n: ctx.net_volts(n) or (v_loop if n == lnet else None) for n in (vin, vout) if n}
+        ia = {n: sum(a for a in (by_net.get(n) or {}).values() if a > 0) for n in v}
+        for n, o in ((vin, vout), (vout, vin)):
+            if n and o and not v.get(n) and v.get(o) and ia.get(n) and ia.get(o):
+                v[n] = v[o] * ia[o] / ia[n]         # the cell's power balance, at the plan's own currents
+        for n in v:
+            if n in by_net:
+                seeds.append(n)
+                conf[n] = max(conf.get(n, 0.0), st.conf)
+                if v[n]:
+                    volts.setdefault(n, v[n])
+    out, todo, seen = {}, list(dict.fromkeys(seeds)), set()
+    while todo:
+        net = todo.pop(0)
+        if net in seen:
             continue
-        T = []
-        for p in bv.parts:
-            if not any(n == net for n in p.pad_net):
-                continue
-            kind = (ctx.parts.get(p.uuid) or {}).get('kind')
-            if kind == 'capacitor' or (kind is None and re.fullmatch(r'C\d+\w*', p.ref or '')):
-                continue                    # capacitors are shunts: no DC through them
-            t = _pad_on(ctx, p.i, net)
+        seen.add(net)
+        for i in by_net[net]:
+            for other in by_part[i] - seen:
+                # a part in series (two pads) passes its net's voltage on, less its own drop; a converter does not
+                conf.setdefault(other, conf[net])
+                if other not in volts and volts.get(net) and len(ctx.bv.parts[i].pad_num) == 2:
+                    volts[other] = volts[net]
+                todo.append(other)
+        T, A = [], []
+        for i, a in sorted(by_net[net].items()):
+            t = _pad_on(ctx, i, net)
             if t is not None:
                 T.append(t)
-        if len(T) < 2 or len(T) > HOP_MAX_PADS:
+                A.append(a)
+        i_net = sum(a for a in A if a > 0)
+        v = volts.get(net) or ctx.net_volts(net)
+        if len(T) < 2 or not i_net:
             continue
-        w = _ipc_width_mm(i_a)
-        rp = CU_RHO_OHM_MM / (w * CU_T_MM)              # ohm per mm
-        alpha = i_a * i_a * rp * 1e3                    # mW per mm
-        budget = HOP_LOSS_SHARE * abs(v) * i_a * 1e3    # mW
-        out.append(Struct(id=f"hop:{s.get('id')}:{side}", kind='power_hop', conf=st.conf,
-                          alloc=PR.Belief(budget, 'mW', f'{HOP_LOSS_SHARE:.0%} of {abs(v):g} V x {i_a:.3g} A on {net} '
-                                          f'(I^2 R of {w:.2f} mm 1 oz copper, IPC-2221 10 K)'),
-                          comps=[FeedComp(T, alpha)], reduce='single', labels=[net],
-                          info=dict(side=side, cell=s.get('id'), net=net, I_A=i_a, w_mm=w)))
+        if not v:
+            ctx.t.warnings.append(f'power_pull i2r: {net}: no voltage known for its loss budget; not priced')
+            continue
+        w = _class_width(ctx, net)
+        budget = LOSS_SHARE * abs(v) * i_net * 1e3    # mW
+        out[net] = Struct(id=f'feed:{net}', kind='power_hop', conf=conf[net],
+                          alloc=PR.Belief(budget, 'mW', f'{LOSS_SHARE:.0%} of {abs(v):g} V x {i_net:.3g} A delivered '
+                                          f'through {net} (haslam.excite.dc.LOSS_SHARE)'),
+                          comps=[TreeLossComp(T, A, w)], reduce='single', labels=[net],
+                          info=dict(net=net, I_A=i_net, w_class_mm=w,
+                                    amps={ctx.bv.parts[t.i].ref: round(a, 6) for t, a in zip(T, A)}))
     return out
-
 
 def _power_path(ctx, s, Struct):
     """Loop of a power path (load switch, eFuse, ideal diode, reverse-polarity or discrete
