@@ -876,7 +876,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
     # A rail whose only loads are connector exports the facts do not state carries what its feed delivers, not 1 % of
     # the connectors' rating: a converter or charger on the board exists to power them (obd-solar's LTC3115-1 into
     # its USB-C receptacle read 30 mA, so 0.127 mm on its 3.5 A path read 0 K). The feed's current is split over the
-    # exports by their rating (EXPORT_FROM_FEED says which feed currents count).
+    # exports by their rating (EXPORT_FROM_FEED says which feed currents count). A converter stage the facts state
+    # no load for is not here: default_loads (above) already ran its rail at the stage's assumed load (its power
+    # connector carries it, or its exports share it by their priors, i.e. their ratings) and took those exports out of
+    # exports_assumed, so a stage's unstated export has one value, one note and one question (kind assumed_load). What
+    # remains here: a stated cell current (cells.<id>.I_A / I_out_A), a charger's, a rail fed through a series part.
     if EXPORT_FROM_FEED != "off":
         by_key = {(p.subject, p.name): i for i, p in enumerate(pl.params)}
         for r in sorted({ex["rail"] for ex in pl.exports_assumed}):
