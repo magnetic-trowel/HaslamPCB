@@ -45,6 +45,7 @@ import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from haslam.route.drc import kicad_cli  # KiCad's CLI, also through HASLAM_KICAD_WRAP (a container KiCad)
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
@@ -242,7 +243,7 @@ def score(out, src, board, m, log):
         shutil.copy(src / f"{board}.{ext}", out / f"board.{ext}")
     for stray in out.glob("board.kicad_prl"):
         stray.unlink()
-    r = subprocess.run(["kicad-cli", "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
+    r = subprocess.run([*kicad_cli(), "pcb", "drc", "--format", "json", "--severity-all", "--refill-zones",
                         "--save-board", "-o", str(out / "drc.json"), str(pcb)], capture_output=True, text=True)
     log.write(f"\n$ kicad-cli pcb drc ... (rc {r.returncode})\n{r.stdout[-2000:]}{r.stderr[-2000:]}\n")
     m.update(drc_summary(json.loads((out / "drc.json").read_text())))
