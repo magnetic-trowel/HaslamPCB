@@ -109,6 +109,8 @@ flag: parasitic, protect  # no spec, yet load-bearing for two couplings
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): not built. No Piece, Passport or Job record, removal or addition oracle, or `ledger.json` in `haslam/src/haslam/`; prototype [cd_conductor_passport.py](../../../tools/research/physics/cd_conductor_passport.py).
+
 1. Put Piece, Passport and Job in `ledger.json` (code-written, per band, sparse). The 12 [vocabulary](vocabulary.md#atoms) atoms stay for intent (Body = net × layer, top-down roles); Piece/Passport/Job serve observation; derive loops, references, cells, exclusions as share-matrix queries; mark designed/parasitic per (piece, job). Classify copper per piece and band, not per net: one SW pour is a heat spreader at one end and an antenna at the other (§4).
 2. Removal/addition oracle in the physics core (SIM46): factor once per band; y_bb by selected inversion or sketch; Woodbury for sets, Thevenin for additions, Foster sum as self-test. Exact removal prices replace first-order ones (SIM24); adjoints stay for shape gradients (one adjoint + polarization tensor prices small edits; one extra solve per piece prices finite ones exactly).
 3. Critics: share-qualified reference (CD7: return-path continuity as the HF return share on high-leverage pieces and removal values of reference pieces), series-path returns, counterfactual coupling maps (CD9), incidental shields (CD20), batch-removal guard (CD25).

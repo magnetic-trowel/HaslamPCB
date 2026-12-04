@@ -11,6 +11,8 @@ power-copper post-pass's own design -> [haslam-power-copper](haslam-power-copper
 [obd-solar FRICTION.md](../../../tools/research/llm-design/designs/obd-solar/FRICTION.md).
 Keys: track width, power net width, neck, neck-down, neck_width_um, start_necked, neckedRouteNets, retryConnectionNecked, pin ties, tie_pins, class width, current-sized net class, width_check, branch current, power_copper, to_class, zones into pads, vector zones, trunk vs stubs, power_approach, power_repair, move-and-repair, obd-solar, gfix-route-width, gfix-auto-widen, physics verdict, width gate verdict, fin model, neck heat, decay length, drop allowance, fusing current density, Onderdonk, --verdict ipc, selective neck, neck selective, tombstone judge, net_current, i_max estimate, i_max_src, estimate tier, gate coverage, part rating, fuse hold current, copper tier, low-confidence warn, width_gate_coverage
 
+Status at HEAD (2026-12-03): the branches named below (`obd-solar-e2e`, `width/metric-human`, `width/beyond-class-2611`, `width/selective-neck`, `width/pad-balance`, `width/physics-verdict`, `width/gate-coverage`, `width/placement-room`, `width/placement-approach`, the bridge options of `width/router-fork-neck`) are on main (#198, #200). Defaults in code: `bridge.DEFAULT_OPTS` `power_boards=1.4` (the adopted form of W7's `gfix-route-width` row: `start_necked` stays true and is sent false only on boards with a wide class, [power-net-necking-2611](power-net-necking-2611.md)), `neck_floor="min"`, `neck_rewiden=0`, `neck_corridor_um=0`, `fat_pins=False`; `constraints.DEFAULTS` `width_current_margin=0`, `width_role_floor=0`, `power_room=0`, `power_approach=0`; `power_copper.DEFAULTS` `neck=True` (all), `to_class=False`; `haslam.route.power_repair` and finish part `balance` run only when called. The design recipe `synth/scripts/layout.sh` runs `power_copper --mode vector --vector-out zones --neck selective`; `width_check.py` defaults to `--verdict physics --margin 0.9`. The fork patch `0001-neck-rewiden-corridor.patch` is not in the pinned build (`bench/freerouting.ref` 37b1a8b). `circuit.structures.OUT_SW_PIN` matches PVOUT (W7's `gfix-pvout-cell` row).
+
 ## W1. Symptom (obd-solar, 2-layer, 96 x 66 mm, 25 % courtyard density, 94 footprints)
 
 | Net | i_max (A) | Class width (mm) | IPC-2221 need at 10 C (mm) | Drawn | Source |
@@ -216,7 +218,7 @@ scored by the control's scorer, no routing noise); planned widths as sprints. Wr
    seeds, same routed boards): tombstone warnings all 63 / none 55 / selective 51 (0 from pours; the rest are
    class-width router tracks into one land); land entry width 29.7 / 42.1 / 38.7 mm per board (73 % of the neck's cost
    recovered); DRC and completion unchanged. Table: [power_width_bench README](../../../tools/research/routing/power_width_bench/README.md#selective-necks-branch-widthselective-neck-seeds-1-3---time-120).
-   Corpus check pending (postpass_job.py arms `postpass_neck_arms.json`).
+   Corpus check (corpus-combo, 147 boards, `tools/haslamres/experiments/corpus-combo/REPORT.md`; arms `power_width_bench/postpass_neck_arms.json`): selective is the design recipe's default in `layout.sh`; the module default stays `all`.
 4. **Land balance** (branch `width/pad-balance`): a physics tombstone judge (reflow lag of each land, tracks as fins)
    and a post-pass that necks the heavy land's track (within the physics width verdict), widens or patches the light land,
    least copper first, at the declared reflow ramp: [tombstone-land-balance](tombstone-land-balance.md).
@@ -284,7 +286,7 @@ net on what its copper does at `i_max`, in the same resistive solve (currents sc
 ### W11.1 Corpus check and margin (corpus-combo, 2026-12-03)
 
 147 boards, control-w48 outputs, i_max = 3 x the DC plan's typical current (1,055 of 1,911 power nets judged;
-`tools/haslamres/experiments/corpus-combo/REPLY.md`): ipc fails 243 nets, physics 229; 93 ipc-only, 79 physics-only.
+`tools/haslamres/experiments/corpus-combo/REPORT.md`): ipc fails 243 nets, physics 229; 93 ipc-only, 79 physics-only.
 
 | Disagreement | Count | Reading |
 |---|---|---|

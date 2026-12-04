@@ -5,6 +5,8 @@
 Scope: the state of the solar-small charger design and of every haslam change it produced, and how a new agent should proceed.
 Keys: handoff, solar-small, merge candidates, integrate-w48, physics advisor, intent relations, facts everywhere
 
+Status at HEAD (2026-12-03): merged since: the board intent file and its facts (`haslam/src/haslam/intent/facts.py`), `intent-wiring` and `facts-everywhere` (`intent/uses.py`, `facts.interval`), unified relations (`intent/relations.py`, `place/relations.py`), the advisor and session (`intent/advise.py`, `session.py`). Of step 3's ignored-facts gaps, the critical router's `T_amb_C` is read (`route/critical.py:intent_opts`); the rest: [intent-file-fields A7](../topics/workflow/intent-file-fields.md#a7-wiring-fixes-haslam-branch-intent-wiring).
+
 ## Goal and priorities (user)
 
 Take a design from brief to manufacturing files through haslam, and use the experience to improve haslam. **Improving haslam

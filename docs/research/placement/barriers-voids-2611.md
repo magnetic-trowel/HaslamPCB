@@ -9,6 +9,8 @@ Keys: barrier split, fit_split, barrier-fit-ab, region capacity, true region spl
 
 **Branch:** `place-barrier-moves`, first commit [db300d4](https://github.com/magnetic-trowel/HaslamPCB/commit/db300d480027797c7209c9e781056136ab2006dc) (2026-11-08), last [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/commit/8c30deedd782474dcda32cc20dcfc0a8cd020405) (2026-11-14). The code, plans and scripts named here are at [8c30dee](https://github.com/magnetic-trowel/HaslamPCB/tree/8c30deedd782474dcda32cc20dcfc0a8cd020405), not on main.
 
+Status at HEAD (2026-12-03): `barrier_split` 2 (fit probe, `fit_split`) is the default on main (`haslam/src/haslam/place/barriers.py`, `haslam.route.constraints.DEFAULTS`): barrier-fit2-ab-m6 cut per-attempt opens 28 % [−42, −13] on 46 split boards with every guard holding ([RESULT-m6.md](../../../tools/haslamres/experiments/barrier-fit-ab/RESULT-m6.md)). `barrier_net_weight` stays 1.
+
 ## Mechanism
 `haslam.place.barriers.true_split` takes the outline less board-level rule areas that forbid tracks on every copper layer, drops pieces under 2% of the board, and when several regions remain assigns each part: anchored parts by their pads, movable parts by label propagation over signal nets, then power nets, then by area. Each region is then placed on its own with its own outline and only its parts, so a part cannot land across a split. `barrier_net_weight` multiplies the weight of nets whose seed MST edges cross a void or all-copper keepout on one-region boards.
 

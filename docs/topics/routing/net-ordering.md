@@ -45,6 +45,7 @@ Keys: net ordering, net order, priority tiers, Abel 1972, easiest first, pairwis
 ## Ordering in haslam
 
 [I]
+Status at HEAD (2026-12-03): not built. The only order control is the seed: `translate.permute` permutes component, placement and net order in the DSN (`--seed`), and restarts try several ([last mile and restarts](last-mile-and-restarts.md#soft-tier-and-mixed-portfolio)). Critical copper has a fixed module priority ([critical routing](critical-net-routing.md#what-is-routed)). No tiers from an LLM, pairwise conflict scores, learned order or `order`/`net_order` relation.
 - LLM sets priority tiers (power, high-speed, critical analog first) and the first nets explicitly; negotiation protects aggregate completion.
 - Compute toporouter-style pairwise scores (O(n²) single-net routes; cheap at ~10² nets) and MPS crossings for critical/medium nets; give the LLM a quantified conflict graph ("A forces B to detour x mm").
 - Learn or LLM-propose order + cost schedules for Freerouting/KRT/in-house PathFinder offline (DreamerV3+FR, Ranking Cost, CQL pattern); the engine keeps legality.

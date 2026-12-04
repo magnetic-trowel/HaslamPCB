@@ -33,8 +33,8 @@ Effect on solar-small: the design's `d.place.near` relations and the inferred de
 | `knobs` | `route.Policy` reads `route.area_cost`, `route.width.min_mm/max_mm` (PNR); `route.width.*` also narrow the critical router's per-net width limits (R, `intent/uses.py:width_knobs` in `critical_space.width_limits`; the board's rules win) | written only when the design sets one (solar-small: none). `route.area_cost` is PNR-only: the critical router sizes by IPC-2221 and the drop budget, with no area price |
 | `sections` | `objective.evaluate`, `pnr.__init__` via `sections.apply` | not written by haslamsynth |
 | `relations` (new) | `circuit/brief.py:build` (`intent/relations.py:for_brief`) → `place/relations.py:from_brief` → `Bundle.rules` → `place/anneal.py`, `place/engine.py` (P, joint windows `joint/replace.py`); oracle `Bundle.status` (`python -m haslam.intent relations`) | **wired** ([relations-unified](../placement/relations-unified.md)) |
-| `relations[].category` | `place/relations.py:Bundle.full_weight` (`safety` keeps full weight against physics), `Bundle.hazards` (`safety` blocks unmet) | kept; haslamsynth writes none |
-| `relations[].requested` (bool) | `place/relations.py:Bundle.full_weight`: an explicit request of the user's keeps full weight against physics, label-term pulls included ([rule](../placement/llm-relations.md#physics-against-relations-who-keeps-full-weight)) | new; write it only for a relation the user asked for specifically; haslamsynth writes none |
+| `relations[].category` | `place/relations.py:Bundle.full_weight` (`safety` keeps full weight against physics), `Bundle.hazards` (`safety` blocks unmet) | kept; haslamsynth writes it for `region`/`keep_away` given `category=` and for `thermal_isolate` (A5) |
+| `relations[].requested` (bool) | `place/relations.py:Bundle.full_weight`: an explicit request of the user's keeps full weight against physics, label-term pulls included ([rule](../placement/llm-relations.md#physics-against-relations-who-keeps-full-weight)) | new; write it only for a relation the user asked for specifically; haslamsynth writes it for `requested=True` / `req=` relations and hot-loop nears (A5) |
 
 ## A3. Terms
 
@@ -61,7 +61,7 @@ A stated `requirements.dT_max_K` / `drop_share` still applies where it is the ti
 |---|---|---|
 | `nets.V_V` | `facts.apply` → brief `volts` (P `physics/build.py`, R `critical_modules`, E `excite/params.py`); `excite/dc.py:plan`; a cell's (and power path's) switched voltage `excite.V` on that bus, over a name- or divider-read value (`facts._cell_bus_volts`, the replaced value in `brief.facts.applied`) | kept; **fixed**: a name-read cell V used to win |
 | `nets.range_V` | `facts.apply` → `volts_belief.interval` → `excite/params.py:cell` (E, PNR) | kept |
-| `nets.source` | `facts.apply` (role rail; P `_net_roles`, R `critical_rails`, `critical_recheck`), `dc.plan` | kept |
+| `nets.source` | `facts.apply` (role rail; P `place/pipeline.py:_net_roles`, R `critical_rails`, `critical_recheck`), `dc.plan` | kept |
 | `nets.from`, `nets.kind`, `nets.eta` | `excite/dc.py:plan` (E, PNR) | kept; `kind` is `linear`, `switching` or `external` (a connector that brings the rail in: a connector with no ground pad between the rail and another one an on-board converter feeds is otherwise a series link from that rail, [evaluator-dc-heat-fixes](../../research/physics/evaluator-dc-heat-fixes.md)) |
 | `nets.I_A` | `facts.apply` → a linear regulator's pass current for its loss (P, branch `facts-everywhere`); nothing else | **removed** from haslamsynth's `d.haslam.net` |
 | `nets.why` | `facts.apply` → `volts_belief.lineage` and the applied record | kept |
@@ -95,7 +95,7 @@ A fact's value is a number, `[lo, hi]` or `[lo, typ, hi]`. Every reader goes thr
 | `[a, b]` | √(lo·hi); (lo + hi)/2 when lo ≤ 0 | sorted a, b |
 | `[lo, typ, hi]` | the stated typ (lo ≤ typ ≤ hi, else FactsError) | lo, hi |
 
-Anything else (a bool, a string, NaN, another length) raises `FactsError` naming the field; `check_facts` lets a part's boolean flags (`cff_required`, `core`) through. Readers: `excite/beliefs.intent_value`, `physics/converter._iv`, `excite/dc` (`parts.I_A`, `nets.eta`), `excite/heat` (`I_sustained_A`, heat-sink values), `intent/advise` (`f_c_Hz`, `cout_min_eff_F`). Fixed (bme280-array F35, F40): `converter._iv` read `[lo, typ, hi]` as `[lo, hi]` (a stated 60 µA cell current scored 0.354 mA) and `dc.plan` raised ValueError on a 3-element `parts.<ref>.I_A`. Open: `route/critical_modules.py:_op` still reads an interval's ends.
+Anything else (a bool, a string, NaN, another length) raises `FactsError` naming the field; `check_facts` lets a part's boolean flags (`cff_required`, `core`) through. Readers: `excite/beliefs.intent_value`, `physics/converter._iv`, `excite/dc` (`parts.I_A`, `nets.eta`), `excite/heat` (`I_sustained_A`, heat-sink values), `intent/advise` (`f_c_Hz`, `cout_min_eff_F`). Fixed (bme280-array F35, F40): `converter._iv` read `[lo, typ, hi]` as `[lo, hi]` (a stated 60 µA cell current scored 0.354 mA) and `dc.plan` raised ValueError on a 3-element `parts.<ref>.I_A`. `route/critical_modules.py` reads a cell's typical value through `facts.typical` and sizes copper for the stated interval's top (`excite.interval.I`).
 
 ## A4b. Core sources: `parts.<ref>.core*`
 
@@ -130,19 +130,20 @@ The same evaluation reads the cells' stated `I_A` [10 µA, 60 µA, 12.5 mA] at 6
 | `far(a, b, strength)` | `keep_away` (`mag`) | same |
 | `group(block, strength)` | `group` of the block's parts on the board | fewer than two parts on the board |
 | `edge(part, side)` | `on_edge`, `edge:north/south/east/west`, `any` as `edge:nearest`; no strength, so haslam pins the part, facing out | a pin rather than a part |
-| `region(block or members, where)` | `region`: a side as that edge's band, a corner as its cell, centre as `region:c` | another `where` |
+| `region(block or members, where)` | `region`: a side as that edge's band, a corner as its cell, centre as `region:c`, `area:NAME` (a named rule area of `d.board`) as given | another `where` |
 | `side(part, side)` | `side` | — |
 | `array`, `align` (`axis` x or y) | `row` (`array`'s pitch `equal` / `any` kept) | fewer than two parts, or no axis |
 | inferred decoupling (`placement.infer_decaps`) | `near` tight, `source: auto` | an explicit relation on the same pair wins |
 | inferred block groups (`source: auto`) | — | **dropped**: a schematic sheet is not a placement want |
-| `hot_loop` | — | a physical want: haslam finds the cell and prices its loop inductance |
+| `hot_loop(pins)` | one `near` per other part of the loop to the first (IC) pin, `mag: tight`, `requested: true` (obd-solar FRICTION.md #54) | fewer than two members on the board |
+| `thermal_isolate(sources, victims, ...)` | the `region` and `keep_away` rows it stands for (`haslam_intent.expand_thermal`), `category: thermal` | — |
 | `separate` | — | in the `.kicad_dru` barrier rules |
 | `keepout`, `keepout_around` | — | board rule areas (`board.json`), obstacles to haslam |
 | `fixed` | — | positions come from `board.json` `fixed` |
 | `thermal` | — | a fact (`d.haslam.part`), not a relation |
 | `orient`, `pins_toward`, `symmetric`, `custom` | — | no haslam spelling or placer term yet (`haslam_intent.UNUSED` gives each reason) |
 
-Every written relation carries `why` (the design's note) and `source` (`design` or `auto`); haslamsynth writes no `category` or `requested`, so where the place terms price a relation's parts it weighs as weak ([who keeps full weight](../placement/llm-relations.md#physics-against-relations-who-keeps-full-weight)). Relations are checked at build as haslam measures them (`layout.check_relations`): a row whose sides are all fixed is dropped (an error when the fixed parts break it); a datasheet distance the footprints cannot meet is `haslam_intent.relation_infeasible` (error).
+Every written relation carries `why` (the design's note) and `source` (`design` or `auto`). `region` and `keep_away` rows carry the design's `level=` as `strength`, `requested=True` and `category=`; `near(..., requested=True)` and hot-loop nears carry `requested`. A row without `requested` or a `safety` category weighs as weak where the place terms price its parts ([who keeps full weight](../placement/llm-relations.md#physics-against-relations-who-keeps-full-weight)). Relations are checked at build as haslam measures them (`layout.check_relations`): a row whose sides are all fixed is dropped (an error when the fixed parts break it); a datasheet distance the footprints cannot meet is `haslam_intent.relation_infeasible` (error).
 
 Every relation not written comes back as a build finding `haslam_intent.relation_unused` (warning) with its reason. Over the four other LLM-authored designs (leadacid-balancer, liion-balancer, prius-solar-mppt, rpi-mains-relay) haslamsynth now writes near 555 (most inferred decoupling), keep_away 39, group 32, edge 25; the largest unwritten groups are separate 90, hot_loop 80, thermal 80, region 61, pins_toward 52, keepout 44, and 50 custom kinds (204 rows) [M, haslamsynth build 2026-11-24].
 
@@ -161,6 +162,6 @@ Every relation not written comes back as a build finding `haslam_intent.relation
 
 Boards without an intent file run none of this: their briefs, router options and evaluations are unchanged.
 
-Branch `facts-everywhere` (off `intent-wiring`): a stated `v_sw_max_V` always sets the hot-loop budgets; converter and regulator losses (brief `P_W`, heat sources) are re-sized after `facts.apply` from the applied cell V/I, the output rail's `V_V` and `eta`, a linear's rails and `nets.<vout>.I_A` (the law in the brief's `parts.<uuid>.P_W_model`, the basis and replaced value in `brief.facts.applied`); `parts.I_A` stays the part's own draw. Open, found by the same survey: `nets.range_V` without `V_V` sets no volts; a cell's `t_sw_ns` class default is not re-derived when the facts change its bus V; rails that inherit volts through a series part keep the pre-facts reading; the critical router ignores `parts.I_A`, `nets.eta` and `requirements.thermal.T_amb_C` (its `T_AMB_MAX_C` is 50 C); `place/heat.py`, `route/power_copper.py` and `thermal_vias.py` read `HASLAM_OPERATING`, not the intent file; overshoot budgets price the typical V and t_sw, not the interval's worst corner.
+Branch `facts-everywhere` (off `intent-wiring`): a stated `v_sw_max_V` always sets the hot-loop budgets; converter and regulator losses (brief `P_W`, heat sources) are re-sized after `facts.apply` from the applied cell V/I, the output rail's `V_V` and `eta`, a linear's rails and `nets.<vout>.I_A` (the law in the brief's `parts.<uuid>.P_W_model`, the basis and replaced value in `brief.facts.applied`); `parts.I_A` stays the part's own draw. Open, found by the same survey: `nets.range_V` without `V_V` sets no volts; a cell's `t_sw_ns` class default is not re-derived when the facts change its bus V; rails that inherit volts through a series part keep the pre-facts reading; the critical router ignores `parts.I_A` and `nets.eta` (it reads `requirements.thermal.T_amb_C` through `critical.intent_opts` at HEAD, else `critical_physics.T_AMB_MAX_C` 50 C); `place/heat.py` and `route/power_copper.py` read `HASLAM_OPERATING` (`power_copper` falls back to the board's intent file for losses); overshoot budgets price the typical V and t_sw, not the interval's worst corner.
 
 Resolved: the relations of `haslam.intent/1` existed twice (main's `haslam place --intent` with `mag`, and `intent-relations`' with `within_mm` and `edge`); [relations-unified](../placement/relations-unified.md) keeps one vocabulary and reads the other spelling for a transition.

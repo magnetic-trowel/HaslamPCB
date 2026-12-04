@@ -4,6 +4,7 @@
 
 **Status:** partial. 12 boards: DRC never worse, copper −2.7 %, corners −56 %; physics better on 9 of 11 boards with taut alone; the power-copper interaction is mixed. Not the default anywhere.
 **First published:** 2026-11-04, branch `arc-taut` (off `pad-edge-entry`).
+Status at HEAD (2026-12-03): default as the `taut` part of the finish stage, before power copper (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power; on in `haslam.route.cli route`, `haslam.route.portfolio`, `restart.py --finish`); corner style by `arc_policy` (`constraints.DEFAULTS`, default `arcs`; `keep45`; env `HASLAM_ARC_POLICY`). "Not the default anywhere" below is the 2026-11-04 state.
 
 ## Design note (written before the code)
 

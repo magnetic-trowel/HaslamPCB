@@ -36,7 +36,7 @@ Numbers = catalog ids.
 | 21 | Homotopy continuation of clearance | start with zero clearance and shrunken footprints, grow both while re-solving |
 | 23 | Perturbed-optimizer gradients | average the routed solution under random cost noise for a smoothed differentiable router (Berthet et al. 2020) |
 | 24 | Tutte embedding seed | barycentric embedding of the part graph with connectors pinned; crossing-free for planar sub-netlists, so a low-via seed |
-| 25 | Crossing-number objective | minimize straight-line ratsnest crossings instead of HPWL (tested only as a proxy term, no merit: [layer-collapse-analysis.md](layer-collapse-analysis.md#collapse-quantities-as-placement-terms-collapse_cplace)) |
+| 25 | Crossing-number objective | minimize straight-line ratsnest crossings instead of HPWL (tested only as a proxy term, no merit: [layer-collapse-analysis.md](layer-collapse-analysis.md#collapse-quantities-as-placement-terms-collapse_cplace); status at HEAD (2026-12-03): a ratsnest-crossing term added to weighted HPWL is on by default in the haslam placer, `place_w_xing` 2: [placement-routability-2611](../placement/placement-routability-2611.md)) |
 | 27 | Planar sub-netlist layering | split the netlist into two planar layers up front, place so both stay planar |
 | 28 | Multigrid V-cycle | place and route on 1 mm, refine to 0.5 and 0.1 mm, re-solving locally |
 | 29 | Channel reservation | reserve a corridor per bundle before parts are final; parts may not invade |

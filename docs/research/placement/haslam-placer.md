@@ -6,6 +6,8 @@ Keys: haslam place, quadratic seed, clique model, partition_spread, physics macr
 **Status:** worked.
 **First published:** 2026-10-22, commit [64a6858](https://github.com/magnetic-trowel/HaslamPCB/commit/64a6858cca92b72ead01cdf56e3b5667a71cb2bc) on branch `claude/vigilant-mayer-i91rrr`.
 
+Status at HEAD (2026-12-03): the pipeline below still holds; later defaults (ratsnest-crossing and gated channel terms in the annealer, barrier split, zone keep-out, tight parts fixed first, density-gated margin, intent relations, RUDY weight 0) are listed on the [hub](../../topics/placement/haslam-place.md#defaults-decided-in-2026-11). The routing margin was ablated later (margin-ab, margin-gate-m6: [margin gate](margin-gate-2611.md)).
+
 `haslam place` places a KiCad board from its netlist: a quadratic seed, physics macros micro-placed by CP-SAT, a CP-SAT floorplan, a numba simulated annealer pricing wirelength, congestion, legality and the [fast physics terms](haslam-physics-terms.md), then grid and exact legalization closed by KiCad's own DRC. On split C (79 boards of the qualified suite) it is legal on 72/72 tasks in a median of about 2 minutes, and its physics score is 1,410 against 35,380 without the physics terms and 4,392 for the human layouts (haslam's own uncalibrated estimate). Routing our placements is a different story: see [haslam-staged](../joint/haslam-staged.md).
 
 ## Idea and how it works

@@ -5,6 +5,8 @@
 Scope: built pieces of [physics-driven-design](physics-driven-design.md) on branch `physics-functional-eval` (`haslam.em` tier-2 field solver; `haslam.excite` circuit and prices W; `haslam.em.t1`/`haslam.em.pnr` router prices and router), their checks, first routing A/Bs. Not here: problem, tiers, gates G1–G5 (still the acceptance criteria) -> [physics-driven-design](physics-driven-design.md); spectral prices -> [physics-frequency-coverage](physics-frequency-coverage.md); later results -> [field-solver-routing-and-intent](../../research/physics/field-solver-routing-and-intent.md).
 Keys: haslam.em, haslam.excite, haslam.em.t1, haslam.em.pnr, haslam.em.cprice, em.solve, FastHenry, Hoer–Love, COCG, flux term, crossing term, transfer term, capacitive prices E3, boost board, acarpm-chesslab-powerboard, MT3608, Σφ(u), lump_into, `--verify`, `--no-capacitive`
 
+Status at HEAD (2026-12-03): record of the branch state; the code is on `main` under `haslam/src/haslam/{em,excite}`. Built since, contradicting §6: the DC band (IR drop, copper loss, `haslam.excite.dc`), heat (`haslam.excite.heat`, `haslam.em.thermal`), hop widths chosen from a ladder (`pnr._dc_width`; with an intent `haslam.intent.route`), capacitive coupling in the evaluator's circuit (`haslam.excite.capacitive`, `haslam.em.static`), the whole-spectrum evaluator (`haslam.excite.wideband`). Still not built: placement on W (the placer prices `haslam.physics.place_terms` on priors), a two-level preconditioner. `haslam.em.pnr` stays a separate research router (`python -m haslam.em.pnr BOARD OUT`): `haslam place`, `haslam.route.cli` and `haslam.joint.cli` do not call it.
+
 All numbers model against model [C]. All A/Bs re-route priced nets inside the human layout (other nets' human copper kept): re-routing, not routing a board ([validity caveat](../../research/physics/field-solver-routing-and-intent.md)).
 
 ## 1. What each piece does
@@ -151,6 +153,6 @@ Shorts are between untouched nets (the human board's own). Plain router (same ne
 
 - **Speed**: refresh of 11 patterns ~6–7 min at 0.25 mm, loaded host; iterations 60–240, growing with refinement; local preconditioner. Next: two-level coarse correction; mesh only the priced nets' windows.
 - **Self cost**: closed form over local reference height, with coplanar return to a same-layer ground pour in parallel; a hop's own gap detour only local.
-- **Widths** fixed per hop (class width; 0.8 mm for commutation currents); width search (wider lowers L′) not built.
+- **Widths** fixed per hop (class width; 0.8 mm for commutation currents); width search (wider lowers L′) not built. (HEAD: DC-priced width ladder built, see Status.)
 - **Capacitive prices** (§3b): first order in the new piece; C′ fitted to the raster; thin tracks priced at one pitch; the evaluator's circuit does not drive the switch node's voltage edge.
-- Not modelled yet: DC IR drop (resistive patterns); placement on W.
+- Not modelled yet (branch state): DC IR drop (resistive patterns; built since as `haslam.excite.dc`); placement on W (still not built).

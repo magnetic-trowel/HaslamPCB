@@ -39,6 +39,7 @@ unconnected_items, shorting_items, items_not_allowed, text_on_edge_cuts, clearan
 
 ## Parser and loop requirements
 [I]
+Status at HEAD (2026-12-03): built: `haslam.drc_items` (errors by `type`, unconnected count past `kicad-cli`'s 499-item list cap, the nets and reference of an item; `haslambench` keeps equal copies) and `haslam.route.drc.run` (`kicad-cli pcb drc --format json --refill-zones --severity-all --units mm`). Not built: a reader of Freerouting's drc.v1, schematic parity in haslam's DRC (haslam reads no schematic), live-board synchronization, mapping a violation back to an IR rule (haslamsynth names its rules `IR:<kind>.<object>`, `emit/project.py`; nothing parses them out of `description`).
 - One tolerant parser for KiCad and Freerouting drc.v1: accept the trailing comma and extra keys; keep `unconnected_items`, `schematic_parity`, each item's position, the rule key. Parity not run → `null`, not `0`.
 - Referee: the command in [kicad-cli.md](kicad-cli.md#referee-command), on a saved copy; lint `.kicad_dru` on a scratch copy first.
 - On a live board, synchronize (save, compare, refill) before trusting DRC.

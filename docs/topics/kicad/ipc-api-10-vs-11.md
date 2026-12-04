@@ -64,6 +64,7 @@ Sources: [proto @10.0](https://gitlab.com/kicad/code/kicad/-/tree/10.0/api/proto
 
 ## 10.x backend recipe
 [I, from VK]
+Status at HEAD (2026-12-03): haslam has no IPC code (no `kipy`, no `BoardSession`, no commit groups). In use: step 4 (`haslam.route.drc`, `kicad-cli pcb drc`) and step 5 (`pcbnew_bridge.py` `export-dsn`/`import-ses`, SWIG in a subprocess). Step 3: only haslamsynth writes a `.kicad_dru` (`tools/research/llm-design/synth/src/haslamsynth/emit/project.py`); haslam reads it.
 1. IPC commit groups for item CRUD. Net classes (project commands) and variants (variant commands) are not board-item edits, so commit groups do not cover them; kipy 0.8.x lacks `set_net_classes` and variant wrappers → send `SetNetClasses` and variant commands as raw protobuf (vendored `.proto`). Tuning profiles: write in `.kicad_pro` [P].
 2. Library footprints via `ParseAndCreateItemsFromString` from `.kicad_mod` text, then an `UpdateItems` pass for pad nets: undoable placement a full version before `PlaceFootprintFromLibrary`.
 3. `.kicad_dru` written directly.

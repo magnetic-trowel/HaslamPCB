@@ -2,6 +2,7 @@
 
 **Status:** not finished (smoke test on 10 boards, physics better on all; no A/B through the router yet).
 **First published:** 2026-11-02, branch `power-copper` (off `thermal-heatsinks-merge`).
+Status at HEAD (2026-12-03): runs by default as the `power` part of the finish stage (`haslam/src/haslam/route/finish.py`, `PARTS` = tails, taut, power; on in `haslam.route.cli route`, `haslam.route.portfolio` and `tools/haslamres/restart.py --finish`; A/Bs: [route-finish-ab](../../../bench/results/2026-11-11-route-finish-ab.md), [confirm-default-ab](../../../bench/results/2026-11-13-confirm-default-ab.md)). Finish passes `zone_above_a` = 5 A (rails above it as pours). Options added since, in `power_copper.DEFAULTS`: `neck` all | none | selective (default all), `to_class` (prototype, off); `widen_min_loss_uW` and `minimal_copper` in `constraints.DEFAULTS`.
 
 The bridge routes every net at its net-class width and only ever narrows. Over 99 boards of a routing A/B (human layout vs `haslam-bridge-main-final`, same placement) the median power-track width was 0.39 mm for the human boards and 0.20 mm for haslam, and none of haslam's track length was 0.4 mm or wider (human: a median 13.5%). Copper loss was 1.69x, and haslam dropped most ground vias (2651 vs 715 over 107 boards). `haslam.route.power_copper` is a post-pass on a routed board that changes routing only, on power and ground nets only, and keeps a change only where KiCad's DRC is no worse.
 
@@ -15,7 +16,7 @@ The bridge routes every net at its net-class width and only ever narrows. Over 9
 - **No new pours**: si-fundamentals says ground fill is never a default, and a separate investigation found the task keeps every human zone (refilled ground area 1.003x the human's).
 - **DRC gate.** KiCad DRC (zones refilled) on the written board must have no error type and no unconnected count above the input's. A new violation naming an added item reverts it; one that names none reverts changes within 1 mm of its positions; what is left is bisected (16 DRC runs at most). Then the input is kept.
 
-Hook: bridge option `power_copper=True` (off by default) runs it after the repair rounds.
+Hook: bridge option `power_copper=True` (off by default) runs it after the repair rounds, through `haslam.route.finish` with parts `["power"]` (`bridge.finish_parts`).
 
 ## Results
 
@@ -162,4 +163,4 @@ Not finished. Every board's physics total fell and DRC was never worse, but this
 
 ## Code
 
-`haslam/src/haslam/route/power_copper.py` (`PowerCopper.widen`, `ground_vias`, `stitch`, `run`, `hook`; CLI `python -m haslam.route.power_copper IN OUT [--operating F]`), tests `haslam/tests/test_route_power_copper.py`, `haslam/tests/test_route_power_copper_tht.py`, bridge option `power_copper`.
+`haslam/src/haslam/route/power_copper.py` (`PowerCopper.widen`, `ground_vias`, `stitch`, `run`, `hook`; CLI `python -m haslam.route.power_copper IN OUT [--operating F]`), tests `haslam/tests/test_route_power_copper.py`, `haslam/tests/test_route_power_copper_tht.py`, `test_route_power_copper_neck.py`, `test_route_power_copper_quiet.py`, `test_route_power_copper_keepout.py`, bridge option `power_copper`, finish part `power`.

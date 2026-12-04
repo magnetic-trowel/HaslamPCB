@@ -32,6 +32,16 @@ Pad positions always come from pcbnew, never from our own rotation maths ([trans
 | P6 | Own analytical global placer (weighted-average WL, pairwise overlap, outline SDF, orientation relaxation) | torch / jax | 8–12 d | Cypress ablation: crossings 0.31 → 0.27 with orientation [P] | Gate: P3 can't finish > 300-part boards in 15 min |
 | P7 | Weight tuning (MOTPE) on a 40-board train set, evaluated on val | Optuna (MIT) | 3–4 d | Cypress was tuned this way [P] | Held-out gain < 2 points of probe completion |
 
+Status at HEAD (2026-12-03):
+
+| ID | State | Where |
+|---|---|---|
+| P0, P1, P3 | built as `haslam place` (crossing term on by default; no Hungarian slot step) | `haslam/src/haslam/place/`, [haslam-place](haslam-place.md) |
+| P2 | slot swaps tested as pair swaps and as the untangle pass: did not work, not merged / off; decap rings are physics macros | [pair swaps](../../research/placement/pair-swaps-margin-2611.md), [placement routability](../../research/placement/placement-routability-2611.md) |
+| P4 | built with Freerouting and KiCad's unrouted report instead of KRT | `haslam/src/haslam/joint/`, [haslam-joint-loop](../../research/joint/haslam-joint-loop.md) |
+| P5, P6, P7 | not built (no Cypress adapter, analytical placer or weight tuner in `haslam/` or `tools/`) | — |
+| `--keep-anchors` | built as `haslam place --fix-class` and the `*-fixed` tasks | [fixed interface](../../research/placement/haslam-fixed-interface.md) |
+
 **Placement-specific prerequisites** (Phase 0/1 additions):
 - **Mechanical anchors:** `--keep-anchors` for mounting holes and edge connectors, or an `anchor_displacement` metric. Otherwise a routability probe rewards moving connectors to the centre.
 - **Signal-only HPWL**, never used for ranking.

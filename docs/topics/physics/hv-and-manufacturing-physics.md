@@ -160,6 +160,8 @@ Curves pay where physics does: HV convex corners (r ≥ g/2), flex bends (strain
 
 ## Encoding manufacturing physics
 
+Status at HEAD (2026-12-03): in `haslam/src/haslam/`: a functional-spacing creepage hazard (`board_hazards.py`, not a safety check) and a reflow land-balance judge for tombstoning (`route/tombstone.py`, `route/pad_balance.py`). No inception-margin, Paschen or altitude, warp, strain, vibration or yield (σ-margin, critical area) cost; prototypes [`tm_*.py`](../../../tools/research/physics/).
+
 | Constraint class | Examples | Encoding |
 |---|---|---|
 | Legal | Creepage/clearance tables, reinforced ×2, altitude | Hard; physics may tighten, never relax; human sign-off |

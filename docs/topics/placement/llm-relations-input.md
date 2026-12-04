@@ -167,7 +167,7 @@ Rules [I]:
 
 ## R6. Evaluation
 
-**Synthetic asks**, generated from corpus boards with fixed seeds by `tools/research/place/relasks.py` (to write) [I]:
+**Synthetic asks**, generated from corpus boards with fixed seeds by `tools/research/place/relasks.py` (not written at HEAD 2026-12-03) [I]:
 
 | Family | Generator | Tests |
 |---|---|---|
@@ -212,6 +212,15 @@ Judge B on obeying cheaply, not routing better: coarse hints barely move routing
 | 2. Pairwise terms | order-rule kinds for `near`, `group`, `row`; required `region` and `keep_away`; `RelationGuard`; CP-SAT cores; relaxation ladder; joint windows; arms A–E on 112 boards | 3–4 weeks |
 | 3. Rest | `side` flips, `pins_toward`, `symmetric`, `copy_layout`, price tags; rooms and orientations as `.kicad_dru` assertions (`enclosedByArea`, checked by `haslam dru-check`) | 3–4 weeks |
 | 4. LLM loop | MCP `place(intent)` tool, haslamsynth converter, LLM study: plain-language asks → bundle → status → revision, against hand placement + `--fix` (RAC on real boards) | 2 weeks |
+
+Status at HEAD (2026-12-03), from `haslam/src/haslam/place/relations.py` ([what is built](llm-relations.md#compiler-relation---hook)):
+
+| Phase | Built | Not built |
+|---|---|---|
+| 1 | all of it except the generator; A/B run as `relations-p1-ab3` on six hand-written fixtures | `tools/research/place/relasks.py` (synthetic asks, arm D) |
+| 2 | `near` and `group` between movable parts (one direct relation term, `Bundle.rules`, not order-rule kinds); required `region` (hard keep-in); required `near` to fixed pins (`_pin_near`); relaxation ladder (predicted in status rows); joint windows | `row` (measured only); required `keep_away` (soft at the required weight); `RelationGuard`; CP-SAT cores, `relation_unproven`; arms A–E on 112 boards |
+| 3 | `orient pins_toward` and `region exclusive` are read and measured only | `side` flips, `symmetric`, `copy_layout`, `hold` `as: relative` (refused at load), price tags, rooms as `.kicad_dru` assertions |
+| 4 | haslamsynth converter (`haslamsynth/haslam_intent.py`) | MCP `place(intent)` tool, LLM study |
 
 ## Open questions
 

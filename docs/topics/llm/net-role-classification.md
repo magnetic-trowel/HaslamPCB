@@ -5,6 +5,8 @@ Keys: net role, net class, diff pair suffix, +/-, P/N, A/B, t/c, implicit net cl
 
 ## Layered classifier
 
+Status at HEAD (2026-12-03): the classifier in code is `haslam.circuit.roles` (deterministic; evidence and confidence per decision, `haslam.circuit.evidence`). It reads only the `.kicad_pcb`: net names, net classes, part kinds, pad pin functions and types, values, connectivity (layers 1, 3, 4). Not built: IBIS (layer 2), datasheet pin-role ontology, LLM adjudication (layer 5; no model runs inside haslam), rename proposals, pin-mux from vendor exports, a user confirmation screen. Edge rate: [Fast nets (built)](#fast-nets-built).
+
 Four signals exist: power symbols and names, suffix/keyword rules, pin names/roles on connected IC pins, designer-assigned net classes. Quilter and Flux key off native net classes first [V]. Classify in layers, recording evidence per layer, higher overriding lower [I]:
 
 1. Explicit intent: net classes, directive labels, "Power" or diff-pair classes.

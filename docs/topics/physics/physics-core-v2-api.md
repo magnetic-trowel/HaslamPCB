@@ -5,6 +5,8 @@ Keys: PhysicsCore facade, Belief, Exactness, Piece, WorldConductor, Band, Regime
 
 Layers: types; eight kernel protocols over one `Operator`/`Factorization` protocol (anything exposing incidence, branch admittances and a solve is priced by K4: sheets, PEEC in mesh form, thermal networks, MNA, harmonic-balance conversion matrices); a `PhysicsCore` facade with read-only queries for LLM and humans and an edit interface for the optimizer. The skeleton [pc2_core_skeleton.py](../../../tools/research/physics/pc2_core_skeleton.py) implements a subset (operator, quotes, attribution, leverage, events, passport, `why_here`, `what_if`, `explain`, `where_add`); identities match re-factorization to ≤ 4×10⁻¹¹ [C].
 
+Status at HEAD (2026-12-03): specification only. No type, protocol or facade method below exists in `haslam/src` (`PhysicsCore`, `why_here`, `what_if`, `where_add`, `Passport`, `Quote`, `TopoEvent` occur only in the skeleton); `haslam.physics.priors.Belief` is a smaller type (value, unit, basis, cls). pcb-intent 0.4 (§6) is not implemented: the shipped format is `haslam.intent/1` ([intent-driven-objectives](../architecture/intent-driven-objectives.md)).
+
 Tags: [C] skeleton on the 30 × 20 mm plane pair of [physics-core-v2](physics-core-v2.md); [I] inference.
 
 ## 1. Rules the API enforces

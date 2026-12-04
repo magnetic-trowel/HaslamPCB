@@ -12,6 +12,7 @@ place_edge_slot, place_edge_header_pairs, place_edge_pose_clear, place_fine_grid
 control left it. It cuts part-to-part shorts on the failing boards, but the pooled CI includes 0. Off by default,
 branch `crowded-pinclear`. Not proposed for default.
 **First published:** 2026-11-22, branch `crowded-pinclear`.
+Status at HEAD (2026-12-03): the code is on main (`haslam/src/haslam/place/crowded.py`), every setting still off (`place_edge_headers`, `place_edge_slot`, `place_edge_header_pairs`, `place_edge_pose_clear` 0, `place_fine_grid_util` 0). Its header detector feeds the channel term's default header gate (`pipeline.header_gate`).
 
 ## How this was found
 In the chan-gated-m6 A/B, the channel term (`place_w_chan` 3) added shorting_items and clearance errors on three

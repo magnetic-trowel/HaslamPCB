@@ -5,6 +5,8 @@ Keys: Exactness E0–E5, Belief, EpochKey, ModelScope, DirtyRegion, Piece, World
 
 Tags as in [physics-engine-design](physics-engine-design.md).
 
+Status at HEAD (2026-12-03): not built; no `haslam.units`, `PhysicsSession` or `schemas/` exists, and no step E0–E5 was run ([physics-engine-design](physics-engine-design.md), Status line).
+
 ## Types
 
 Freeze these as schema v0 in M0, with the `.npz` passport layout documented in `schemas/`. Belief and Exactness live in `haslam.units`, the rest in `haslam.physics`: frozen dataclasses for epochs, scopes, pieces, edits, quotes, events; arrays for discretizations, operators, windows; `.npz` tables for passports.

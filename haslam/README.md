@@ -10,6 +10,34 @@ haslam/.venv/bin/pip install -e 'haslam[dev]'
 haslam/.venv/bin/pytest haslam/tests          # KiCad tests skip without pcbnew
 ```
 
+Dependencies: numpy, scipy, shapely >= 2, ortools; the `fast` extra adds numba (`bench/scripts/setup.sh --all`
+installs `haslam[dev,fast]`). Python >= 3.11.
+
+## Package map (`haslam/src/haslam/`)
+
+| Package | Does | Entry point |
+|---|---|---|
+| `board` | board model (Contract 1), `.kicad_pcb`/`.kicad_pro`/`.kicad_dru` reader, transforms, pcbnew bridge, `.kicad_dru` checker (`dru_check`), structural diff | `haslam dru-check FILE` |
+| `circuit` | comprehension: the physics brief (Contract 2) from names, values, footprints and pin types, never positions: net roles, part roles, structures (commutation cells, decoupling, crystals, chains, victims, heat) | `haslam brief BOARD`; `circuit.brief.build(board)` |
+| `intent` | the `haslam.intent/1` file beside a board (`<stem>.haslam_intent.json`): facts applied to the brief (`facts`), terms and tiers scored on an evaluation (`objective`), placement relations (`relations`), sections, units, the physics advisor (`advise`) and its session protocol (`session`) | `python -m haslam.intent catalog\|status\|compare\|relations\|priors`; `python -m haslam.intent.session` |
+| `physics` | fast incremental placement terms (`place_terms.Terms`), their kernels and class priors | used by `place` |
+| `place` | placement: problem model, clusters, seed, annealer, legalizer, DRC-driven repair, writer (`place.pipeline.place`) | `haslam place IN OUT [--seed N] [--time S] [--intent FILE]` |
+| `route` | the KiCad -> Freerouting -> KiCad bridge and its repair, last mile and finish stages; the critical-net (module) router (`critical*`); power copper (`power_copper`); `blocked` diagnosis; effective rules | `python -m haslam.route.cli route\|lastmile\|clear\|finish`; `python -m haslam.route.critical_cli route\|physics`; `python -m haslam.route.power_copper` |
+| `joint` | the loop that integrates placement and routing: place, module stage, bridge, DRC and routed-physics recheck, feedback, local re-place and rip-up | `python -m haslam.joint.cli run IN OUT --time S --seed N` |
+| `em` | field solver on a raster of the board's copper: mesh, quasi-static Z(f) with partial inductance, capacitance, steady heat conduction (`thermal`), physics-priced path search (`route`, `pnr`) | `python -m haslam.em.pnr` (research router, not in the default recipe) |
+| `excite` | the functional evaluator: aggressors (commutation cells, IC supply currents) as sources, DC band (`dc`), heat (`heat`), PDN screen (`pdn`), observers; hot-loop quote (`cellquote`) and ranking score (`rankscore`) | `python -m haslam.excite.evaluate BOARD [--intent FILE] -o EVAL.json`; `python -m haslam.excite.cellquote`; `python -m haslam.excite.rankscore` |
+| `sim` | functional evaluation by circuit simulation (ngspice): testbench from the board, ideal vs extracted-copper runs | `python -m haslam.sim.cli testbench\|evaluate\|budgets\|questions` |
+| `bus` | bus detection from the netlist and a report-only scorecard of routed buses | library |
+
+Top-level modules: `cli` (the `haslam` command: `place`, `brief`, `dru-check`), `budget` (budgets in counted work,
+`HASLAM_BUDGET=work`), `proc` (every external process, under the run's deadline), `drc_items` and `rank` (how a KiCad
+DRC report is read and how routed boards are ranked), `hazards` and `board_hazards` (what a returned board would not
+do or could not be built with, flagged to the caller), `materials` (shared board material constants).
+
+The default place-and-route recipe is not one haslam command: `tools/haslamres/restart.py` runs `haslam.joint.cli run`
+and `haslam.route.cli route|lastmile` attempts in parallel and keeps the best by KiCad DRC
+(`tools/research/llm-design/synth/scripts/layout.sh` is the reference invocation).
+
 ## `haslam.board`
 
 - `model`: the board model (Contract 1), dataclasses with `to_dict`/`from_dict`.

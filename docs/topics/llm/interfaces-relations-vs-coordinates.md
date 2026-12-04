@@ -52,6 +52,8 @@ Imperative vs bundled: PSDL's sequential programs beat declarative solvers on sc
 
 ## Relation vocabulary
 
+Status at HEAD (2026-12-03): built vocabulary (`haslam/src/haslam/intent/relations.py`, `KINDS`): `near`, `group`, `region`, `on_edge`, `keep_away`, `row`, `order`, `orient`, `side`, `hold`; strengths `required|strong|medium|weak`; magnitudes `tight|close|loose` or a length (marked `assumed` when it has no `source`). Placement only. Not built: `align` and `symmetric` as kinds (`row` covers alignment), `keepout`, and every routing relation below (`route_matched`, `layer_pref`, `via_limit`, `net_order`, `route_priority`, `plane`, `kelvin`); routing intent is given as priced terms and facts instead (`haslam.intent.objective`, `haslam.intent.route`).
+
 Typed relation bundle = the only LLM write API [I]. Verification note's vocabulary:
 - `group`, `region(group, rule_area)`, `side(part, top|bottom)`;
 - `near(part, part.pin, tight|close|loose)`, `align(parts, axis)`, `symmetric(a, b, axis)`;

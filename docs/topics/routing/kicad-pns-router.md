@@ -59,6 +59,7 @@ Keys: PNS, push-and-shove, PNS::ROUTER, ROUTER_IFACE, NODE, Branch, line placer,
 ## PNS in haslam
 
 [I]
+Status at HEAD (2026-12-03): not built: no PNS binding, vendored engine or search over PNS exists in the code; realization, repair and smoothing are Freerouting plus haslam's grid router, last mile and taut ([routing stages](routing-stages.md#2-the-stages)).
 - PNS (PCBWorld-Engine-style binding, vendored under GPL-3.0-or-later) as realizer + repair + smoothing: planner supplies waypoints, layer switches, order; then `optimize_all_lines`.
 - Search over PNS: beam search or MCTS over (waypoint candidate, walk/shove mode, layer switch) for the hardest residual connections; reward = ΔDRC + Δunrouted − λ·Δlength; uses checkpoint/restore and deterministic loops.
 - DPs via the gateway placer from planner-chosen waypoints (LLM gives corridor and side-of-obstacle relations, never coordinates); tuning via the meander engine after area was reserved; check chain-level fields.
