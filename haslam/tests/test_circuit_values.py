@@ -72,3 +72,18 @@ def test_package():
     assert V.package('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm').polarized
     assert V.package('Capacitor_SMD:CP_Elec_6.3x5.4').polarized
     assert not V.package('Capacitor_SMD:C_0805_2012Metric').polarized
+
+
+@pytest.mark.parametrize("fn,text,want", [
+    (V.capacitance, "4,7uF", 4.7e-6), (V.capacitance, "0,1uF", 0.1e-6), (V.capacitance, "10uF,25V", 10e-6),
+    (V.capacitance, "C1,10uF", 10e-6), (V.resistance, "1,5k", 1500.0), (V.resistance, "0603,10k", 10e3),
+    (V.inductance, "2,2uH", 2.2e-6), (V.rated_voltage, "10uF 6,3V", 6.3),
+])
+def test_decimal_comma_is_a_decimal_point_before_a_unit(fn, text, want):
+    """'4,7uF' is 4.7 uF (it read as 7 uF: the comma was a separator); a comma between fields still separates."""
+    assert fn(text) == pytest.approx(want)
+
+
+@pytest.mark.parametrize("text", ["1% 4.7k", "4.7k 1%", "±1% 4.7k", "4.7k/0.1 %"])
+def test_resistance_skips_the_tolerance(text):
+    assert V.resistance(text) == pytest.approx(4700.0)
