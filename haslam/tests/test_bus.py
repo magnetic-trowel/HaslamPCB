@@ -105,8 +105,11 @@ def test_limits_keyed_by_controller_and_generation():
     part = {'U1': fpd('MT41K256M16TW', 'dram'), 'U2': fpd('XC7A100T', 'fpga')}
     lim = L.for_bus(row, part)
     assert lim.skew_mm == 0.5 and not lim.keyed
-    part['U2'] = fpd('AM625x', 'mcu')
+    # an AM62x is keyed by the memory's generation: DDR4 2 ps within byte, LPDDR4 150 ps (per-bit deskew)
+    part = {'U1': fpd('MT40A512M16LY', 'dram'), 'U2': fpd('AM625x', 'mcu')}
     assert L.for_bus(row, part).keyed and L.for_bus(row, part).skew_mm == 0.3
+    part['U1'] = fpd('MT53E256M32D2 LPDDR4', 'dram')
+    assert L.for_bus(row, part).keyed and L.for_bus(row, part).skew_mm == 22.0
     assert L.for_bus(dict(kind='connector_ribbon'), {}).skew_mm is None
     assert L.dram_generation('MT40A512M16LY') == 'ddr4'
     assert L.for_bus(dict(kind='pair', iface='USB3'), {}).skew_mm == 0.127

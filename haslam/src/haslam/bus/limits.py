@@ -38,7 +38,8 @@ _DRAM_GEN = [(r"LPDDR5", "lpddr5"), (r"LPDDR4|^MT53[DEB]|^K4F[A-Z]|^H9HC", "lpdd
 
 # Controller keys for DDR data skew: (regex on the controller's value/MPN, generation or None, limit)
 _CTRL_DDR = [
-    (r"AM62|AM64|AM6[0-9]", None, Limit(0.3, 2, 0, True, "TI AM62x DDR4: 2 ps within byte")),
+    (r"AM62|AM64|AM6[0-9]", "ddr4", Limit(0.3, 2, 0, True, "TI AM62x DDR4: 2 ps within byte")),
+    (r"AM62|AM64|AM6[0-9]", "lpddr4", Limit(22.0, 2, 0, True, "TI AM62x LPDDR4: DQS-to-byte 150 ps with per-bit deskew")),
     (r"TMS320C66|66AK2|TCI66", "ddr3", Limit(0.254, 2, 0, True, "TI KeyStone DDR3: 10 mil byte nets")),
     (r"A5E|AGILEX", None, Limit(0.51, 2, 0, True, "Intel Agilex 5: 3.5 ps within byte")),
     (r"EP[2-4]|5C[EGS]|10M\d\d|CYCLONE|ARRIA|STRATIX", "ddr3", Limit(1.47, 2, 0, True, "Intel DDR3: 10 ps within byte")),
