@@ -1033,8 +1033,13 @@ def _cell_losses(ctx, specs):
         diode = rect is not None and rect != ctrl and \
             (ctx.parts.get(sw.get('rectifier')) or {}).get('kind') == 'diode'
         ext = hi is not None and hi != ctrl and not diode
-        out[ctrl] = dict(v_in=ex.get('V') or ctx.net_volts(s.get('vin') or s.get('rail')),
-                         v_out=ctx.net_volts(s.get('vout')), i_out=ex.get('I'), boost=s.get('class') == 'boost',
+        boost = s.get('class') == 'boost'
+        # the cell's excite V is its switched bus: a buck's input, but a boost's output, so a boost's input
+        # voltage comes from its vin net only (unknown gives the split's default duty)
+        v_in = (ctx.net_volts(s['vin']) if s.get('vin') else None) if boost else \
+            ex.get('V') or ctx.net_volts(s.get('vin') or s.get('rail'))
+        out[ctrl] = dict(v_in=v_in,
+                         v_out=ctx.net_volts(s.get('vout')), i_out=ex.get('I'), boost=boost,
                          diode=rect if diode else None, inductor=ind, high=hi if ext else None,
                          low=lo if ext and lo != hi else None)
     return out
