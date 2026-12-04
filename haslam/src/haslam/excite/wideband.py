@@ -36,6 +36,7 @@ from . import harm as HA
 from . import heat as HT
 from . import models as M
 from . import observe as O
+from . import receivers as RX
 from . import sources as S
 from . import spectrum as SP
 
@@ -101,6 +102,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     obs = O.observers(bd, brief, srcs)
     P, ledger = ledger_for(bd, brief, srcs, intent)
     O.rate_overshoot(obs, P)
+    obs = O.rate_victims(obs, P, ledger, bd, brief, srcs, intent)
     dcp = DC.plan(b, brief, bd, P, srcs, intent)
     for p in dcp.params:
         ledger.add(p)
@@ -222,7 +224,14 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
                         d[key] = d.get(key, 0.0) + v             # unknown phases: amplitudes add
                     continue
                 bound = HA.overshoot_bound(val, o.bound) if o.kind == "overshoot" else o.bound
-                u = float(r["peak"][k]) / bound if bound else 0.0
+                pk = float(r["peak"][k])
+                rxv = O.rx_at(o, s.name, cps[s.name][c])
+                if rxv is not None:
+                    # what the victim pin responds to (haslam.excite.receivers): the waveform through its pole
+                    bound, f_rx = rxv
+                    if f_rx:
+                        pk = RX.filtered_peak(r["V"][k], r["f"], f_rx, r["wave"].shape[1])
+                u = pk / bound if bound else 0.0
                 U.setdefault((o.name, s.name), [0.0] * ncp)[c] = u
                 if o.kind == "overshoot":
                     ring.setdefault(s.name, [None] * ncp)[c] = (val, float(r["peak"][k]))
