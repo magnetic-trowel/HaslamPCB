@@ -448,6 +448,15 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
         k = 1.0 if vo else 0.5
         v, (vlo, vhi) = (abs(vo), vr or vint(vo_net)) if vo else (abs(ex["V"]), tuple((ex.get("interval") or {}).get("V") or
                                                                                   [abs(ex["V"])] * 2))
+        # excite.I is the commutated current: the share of it that reaches the output (1 for a buck; a boost's is
+        # V_in eta / V_out, haslam.physics.converter.output_share), as haslam.circuit.structures sizes the prior
+        vi, share = volts(c.get("vin")), 1.0
+        if vo and vi and c.get("class") != "buck":
+            from haslam.physics import converter as CV
+            top = CV.topology_of(c.get("class"), c, vo, vi)[0]
+            if top:
+                share = CV.output_share(top, vi, vo, _interval(eta, eta_at)[0] if eta is not None else CONVERTER_ETA)
+        k *= share
         pout = v * I * k
         if eta is not None:
             et, elo, ehi = _interval(eta, eta_at)
@@ -458,7 +467,8 @@ def _loss(m, ref, cells, nets, fn, fp, touched, fc=None):
             P = (1 / CONVERTER_ETA - 1) * pout
             lo, hi = P / 3, P * 3
             how = f"conversion loss at {CONVERTER_ETA:.0%} efficiency (none stated)"
-        return P, lo, hi, f"{how} of P_out {pout:.3g} W = {v:g} V x {I:g} A" + ("" if vo else " x 0.5"), used
+        return P, lo, hi, f"{how} of P_out {pout:.3g} W = {v:g} V x {I:g} A" + ("" if vo else " x 0.5") + \
+            (f" x {share:.3g} (the output's share of the commutated current)" if share != 1.0 else ""), used
     if law == "linear":
         # the pass current is its output rail's: nets.<vout>.I_A when stated (not parts.<ref>.I_A, which
         # haslam.excite.dc reads as the regulator's own supply draw, its quiescent current)

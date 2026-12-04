@@ -219,6 +219,12 @@ def output_from_inductor(topology, I_L, D):
     return I_L
 
 
+def output_share(topology, V_in, V_out, eta=ETA[1]):
+    """I_out / I_sw at the rails' operating point: 1 for a buck; V_in eta / V_out for a boost, whose commutated
+    current is its input's, so its output power is V_in I_sw eta, not V_out I_sw."""
+    return output_from_inductor(topology, 1.0, duty(topology, V_in, V_out, eta))
+
+
 def inductor_from_output(topology, I_out, D):
     """The commutated current that delivers I_out at duty D."""
     if topology in _SHARED:

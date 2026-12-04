@@ -2450,9 +2450,18 @@ def heat(b: _B, cells, heat_models=None) -> tuple[list, dict]:
             ex = c['excite']
             vout = b.volts(c.get('vout') or '') if c.get('vout') else None
             if ex.get('I') and (vout or ex.get('V')):
-                pout = abs(vout or ex['V']) * ex['I'] * (1 if vout else 0.5)
+                # excite.I is the commutated current: a buck's output current, but a boost's input current and an
+                # inverting stage's I_in + I_out. Priced as output current, a 5 V -> 12 V boost read 2.7x its loss
+                vin = b.volts(c.get('vin') or '') if c.get('vin') else None
+                share, top = 1.0, None
+                if vout and vin and c['class'] != 'buck':
+                    from haslam.physics import converter as CV
+                    top = CV.topology_of(c['class'], c, vout, vin)[0]
+                    share = CV.output_share(top, vin, vout, CONVERTER_ETA) if top else 1.0
+                pout = abs(vout or ex['V']) * ex['I'] * share * (1 if vout else 0.5)
                 P = round(pout * (1 - CONVERTER_ETA) / CONVERTER_ETA, 3)
-                basis = f"conversion loss at 88% efficiency of {pout:.2f} W (I from {ex['basis'][0] if ex['basis'] else '?'})"
+                basis = f"conversion loss at 88% efficiency of {pout:.2f} W (I from {ex['basis'][0] if ex['basis'] else '?'}" + \
+                    (f"; {share:.2f} of it reaches the output of a {top}" if share != 1.0 else "") + ")"
             model = {'law': 'converter', 'cell': c['id']}
         elif ref in cell_by_ctrl and cell_by_ctrl[ref]['class'] == 'half_bridge':
             ex = cell_by_ctrl[ref]['excite']

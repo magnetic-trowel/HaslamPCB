@@ -278,7 +278,9 @@ def test_cell_eta_and_output_volts_size_the_converter_loss():
     b = F.apply(b, {"cells": {"cell:boost:U1": {"I_switch_A": 0.5, "V_out_V": 5.0, "eta": 0.9}}})
     rec = {r["what"]: r for r in b["facts"]["applied"]}["heat:U1.P_W"]
     assert "cells.cell:boost:U1.eta" in rec["via"] and "cells.cell:boost:U1.V_out_V" in rec["via"]
-    assert b["parts"]["u-1"]["P_W"] == pytest.approx(round((1 / 0.9 - 1) * 5.0 * 0.5, 3))
+    # I_switch_A is a boost's input current: the loss is (1 - eta) of P_in = V_in x I_sw, not (1/eta - 1) x 5 V x 0.5 A
+    vin = b["nets"][b["structures"][0]["vin"]]["volts"]
+    assert b["parts"]["u-1"]["P_W"] == pytest.approx(round((1 - 0.9) * vin * 0.5, 3))
 
 
 def test_net_edge_time_replaces_the_family_default():
@@ -291,3 +293,21 @@ def test_net_edge_time_replaces_the_family_default():
     assert any(a["what"] == "nets.VOUT.edge.t_r_ns" and a["was"] == 10.0 for a in out["facts"]["applied"])
     with pytest.raises(F.FactsError, match="t_r_s"):
         F.check_facts({"nets": {"A": {"t_r_s": -1}}})
+
+
+def test_a_boost_converters_heat_is_priced_on_its_output_power():
+    """The cell's current is the commutated one: a boost's input current. At 5 V -> 12 V, 1 A in the inductor and
+    eta 0.9, P_out = 5 V x 1 A x 0.9 = 4.5 W and the loss 0.5 W; priced as 12 V x 1 A it read 1.33 W."""
+    b = {"nets": {"VIN": {"role": "rail", "volts": None}, "VOUT": {"role": "rail", "volts": None}, "SW": {"role": "switch_node"}},
+         "parts": {"u-1": {"ref": "U1", "P_W": 1.6, "P_W_model": {"law": "converter", "cell": "cell:boost:U1"}}},
+         "structures": [{"id": "cell:boost:U1", "kind": "commutation_cell", "class": "boost", "rail": "VOUT",
+                         "controller": "u-1", "vin": "VIN", "vout": "VOUT",
+                         "excite": {"V": None, "I": 1.2, "f_sw_Hz": 1e6, "basis": []}},
+                        {"id": "heat:U1", "kind": "heat_source", "confidence": 0.6, "part": "u-1", "P_W": 1.6,
+                         "P_W_belief": {"value": 1.6, "basis": "conversion loss at 88% efficiency"}}]}
+    facts = {"nets": {"VIN": {"V_V": 5.0}, "VOUT": {"V_V": 12.0, "eta": 0.9}},
+             "cells": {"cell:boost:U1": {"I_A": 1.0, "why": "load"}}}
+    out = F.apply(b, facts, origin="test")
+    assert out["parts"]["u-1"]["P_W"] == pytest.approx((1 / 0.9 - 1) * 5.0 * 1.0 * 0.9, abs=1e-3)
+    hs = next(s for s in out["structures"] if s["kind"] == "heat_source")
+    assert "share of the commutated current" in hs["P_W_belief"]["basis"]
