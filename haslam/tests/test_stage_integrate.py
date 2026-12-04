@@ -281,7 +281,7 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     i, rep = SI.pick(over)
     assert rep["no_candidate_inside"] == {"u.overshoot": 2.1} and rep["aspiration"]["u.overshoot"] == 2.1
     # a disagreement point (what the board gets without the stage) scales the watts
-    i, rep = SI.pick(fr, disagreement={"W.stage": 0.5, "u.overshoot": 5.0, "displaced": 0.0})
+    i, rep = SI.pick(fr, disagreement={"W.stage": 0.5, "u.overshoot": 5.0, "displaced": 0.0, "_state": "ok"})
     assert rep["scale"] == "disagreement point" and rep["scale_of"]["W"].startswith("disagreement")
     assert fr[i]["module"] == "balanced" and rep["span"]["W"] == pytest.approx(0.49)
     # point estimates decide: a difference within the judge's noise is still the better guess

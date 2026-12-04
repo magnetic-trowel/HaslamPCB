@@ -740,7 +740,10 @@ def pick(fr, aspirations=None, disagreement=None):
     if not fr:
         return None, dict(why="empty front")
     pts = [F.pick_space(c["obj"]) for c in fr]
-    d = F.pick_space(disagreement) if disagreement else None
+    d = None
+    if disagreement:        # its numbers only (a record may carry notes beside them)
+        d = F.pick_space({k: float(v) for k, v in disagreement.items()
+                          if not k.startswith("_") and isinstance(v, (int, float)) and not isinstance(v, bool)})
     keys = F.keys_of(pts + ([d] if d else []))
     asp, outside = F.limit_aspirations(pts, keys)
     asp.update(aspirations or {})
