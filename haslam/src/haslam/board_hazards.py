@@ -578,6 +578,26 @@ def add_arguments(ap):
     ap.add_argument("--recheck", default="auto", choices=("auto", "on", "off"),
                     help="independent KiCad DRC of the output with the safety checks forced on; findings go to "
                          "the report's hazards (auto: when kicad-cli is found and time is left)")
+    ap.add_argument("--fail-on", default="none", choices=("none", "block", "warn"),
+                    help="exit 4 when the command would otherwise exit 0 but the report's hazards hold one at this "
+                         "severity or worse (block: the board would not work or not be buildable); default none: "
+                         "hazards are reported only")
+
+
+HAZARD_EXIT = 4
+
+
+def exit_status(report, a, code):
+    """`code`, or HAZARD_EXIT when it is 0 and the report's hazard_summary holds a hazard at or above
+    a.fail_on (none|block|warn). Before, hazards changed no exit status: a caller that read only the
+    status shipped a board its own report blocked (docs/research/physics-coverage-2612.md)."""
+    level = getattr(a, "fail_on", "none")
+    s = (report or {}).get("hazard_summary") or {}
+    if code != 0 or level == "none":
+        return code
+    if s.get("block", 0) > 0 or (level == "warn" and s.get("warn", 0) > 0):
+        return HAZARD_EXIT
+    return code
 
 
 def finish(report, output=None, project_board=None, kind="route", mode="auto", deadline=None, brief=None,

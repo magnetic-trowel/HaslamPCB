@@ -3,7 +3,7 @@
 # Hazards: what haslam tells the commanding LLM about the board it hands back
 
 Scope: the `hazards` / `hazard_summary` contract of every haslam JSON report: codes, severities (block, warn, info), the forced-safety DRC recheck, static project hazards and the size caps. Not here: placement severity ladder -> [haslam-exact-legality](../../research/placement/haslam-exact-legality.md); the tool envelope -> [mcp-tool-surface-spec](../kicad/mcp-tool-surface-spec.md).
-Keys: hazards, `hazard_summary`, `blocked`, block hazard, warn, info, `--recheck`, forced-safety recheck, `ignored_checks`, severity downgrade, `dru_rejected`, fab minimums, IPC-2221B clearance, `body_overlap`, `body_relaxed`, `severity_fallback`, `connector_off_edge`, `relation_conflict`, `relation_unmet`, `haslam.route.blocked`
+Keys: hazards, `hazard_summary`, `blocked`, `--fail-on`, exit 4, `exit_status`, block hazard, warn, info, `--recheck`, forced-safety recheck, `ignored_checks`, severity downgrade, `dru_rejected`, fab minimums, IPC-2221B clearance, `body_overlap`, `body_relaxed`, `severity_fallback`, `connector_off_edge`, `relation_conflict`, `relation_unmet`, `haslam.route.blocked`
 
 **Results**
 - **Every JSON report the LLM reads ends with `hazards` and `hazard_summary`** (`haslam place`, `haslam.route.cli`, `haslam.route.critical_cli`, `haslam.joint.cli`, `haslam brief`, `haslam.excite.evaluate`, `haslam.sim`). `hazard_summary.blocked` is true when the board would not work or cannot be built as drawn [M].
@@ -54,6 +54,8 @@ Keys: hazards, `hazard_summary`, `blocked`, block hazard, warn, info, `--recheck
 - **How.** One `kicad-cli pcb drc` (haslam's wrapper `haslam.route.drc.run`, as the scorer runs it: zones refilled, all severities, uncapped opens) on a scratch copy whose `.kicad_pro` has each check below raised to at least its required severity. Every violation of those checks becomes one hazard per check type, with count, objects (refs and nets parsed from the item descriptions), up to 3 locations, and `hidden_by_project` when the project's severity would have hidden it [M].
 - **When.** `--recheck auto` (default) runs it if kicad-cli is found and at least 20 s of the command's `--time` is left; it never takes routing time. If skipped, `recheck_skipped` says so: `warn` when the project downgrades a safety check, `info` otherwise (haslam's own final DRC then ran at the right severities, and its counts become hazards). `--recheck on` runs it regardless of time; `off` never. `haslam place --drc off` implies off [I].
 - **Cost.** One extra DRC of the output, the same as haslam's own DRC of it: 1.7, 2.7 and 28.7 s against 2.2, 2.7 and 26.6 s for the plain DRC, on Freerouting outputs at the median, 90th and 99th percentile of the scorer's time per board (8.9, 16.5 and 81 s over 14,541 boards; the slowest board took 1,091 s to score) [M]. Within `--time` this fits on most boards; on the biggest ones `auto` usually skips it, so ordering a big board calls for `--recheck on`.
+
+- **Exit status** (`--fail-on none|block|warn`, every command that takes `--recheck`; `board_hazards.exit_status`). Default `none`: hazards are reported only and change no exit status. `block`: a command that would exit 0 exits 4 when `hazard_summary.block` > 0; `warn`: also when `warn` > 0. A non-zero code (place 3, route 2) is kept. For callers that read only the status (scripts, a pipeline stage) [I].
 
 ### The check classes (`DRC_CHECKS`)
 
