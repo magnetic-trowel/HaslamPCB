@@ -55,7 +55,9 @@ _DRAM_ANY = Limit(None, 2, 0, False, "DRAM generation not recognised; via rule o
 _DDR_ADDR = Limit(None, 3, 1, False, "fly-by address: skew is per device, not whole-copper; via rule only")
 _SD = Limit(6.0, None, 0, False, "SD at 100 MHz (Qualcomm 6 mm); bus speed unknown, HS400 would be 1.27 mm")
 _EMMC = Limit(6.0, None, 0, False, "eMMC speed unknown; HS400 would be 1.27 mm (Micron)")
-_RGMII = Limit(74.0, None, None, False, "RGMII v2.0 +/-500 ps; TI PHYs ask 1.5 mm")
+# RGMII v2.0's +/-500 ps is the transmitter's clock-to-data skew at its pins, not a board budget; the board's
+# share is the PHY vendor's: DP83867 asks TXD[3:0] and RXD[3:0] within 11 ps (rules/interfaces/ethernet.md)
+_RGMII = Limit(1.6, None, None, False, "RGMII data skew 11 ps (TI DP83867); other PHYs differ")
 _QSPI = Limit(None, None, None, False, "QSPI: report only without a clock above 100 MHz")
 _PAIR = {"pcie": Limit(0.127, 2, None, True, "PCIe intra-pair 5 mil; at most 2 vias (TI AM65x; AM57xx/KeyStone 0)"),
          "usb2": Limit(1.27, 4, None, True, "USB2 intra-pair 50 mil (TI SPRAAR7J)"),
@@ -63,7 +65,8 @@ _PAIR = {"pcie": Limit(0.127, 2, None, True, "PCIe intra-pair 5 mil; at most 2 v
          "usb3": Limit(0.127, 2, None, True, "USB3 intra-pair 5 mil (TI)"),
          "hdmi": Limit(3.7, 2, None, True, "HDMI intra-pair 0.15 Tbit, about 25 ps"),
          "mipi": Limit(0.7, 2, None, True, "MIPI D-PHY intra-pair (Qualcomm 0.7 mm)"),
-         "lvds": Limit(7.4, None, None, True, "LVDS intra-pair about 50 ps (RSKM part-dependent)"),
+         "lvds": Limit(7.4, None, None, False, "LVDS intra-pair about 50 ps: an assumption, no vendor figure in "
+                                               "the rule docs (the receiver's RSKM sets it)"),
          "sata": Limit(0.127, 0, None, True, "SATA intra-pair 5 mil; 0 vias (TI SoC, SPRAAR7J)")}
 
 
