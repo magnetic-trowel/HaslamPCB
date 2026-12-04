@@ -60,6 +60,9 @@ def test_ipc2221b_table():
     assert B.ipc2221b_spacing(48) == 0.6
     assert B.ipc2221b_spacing(400) == 2.5 and B.ipc2221b_spacing(400, external=False) == 0.25
     assert B.ipc2221b_spacing(1000) == pytest.approx(5.0)
+    # above 500 V: the 301-500 V value plus the rate times (V - 500) (IPC-2221B 6.3: B1 at 600 V = 0.50 mm)
+    assert B.ipc2221b_spacing(600, external=False) == pytest.approx(0.5)
+    assert B.ipc2221b_spacing(600) == pytest.approx(3.0)
 
 
 def test_voltage_and_fab_floor_hazards():

@@ -9,7 +9,7 @@ from ..ir import GRADES
 
 # IPC-2221B Table 6-1, minimum conductor spacing (mm). Columns: B1 internal, B2 external
 # uncoated <=3050 m, B4 external with permanent polymer coating, A6 external component lead
-# uncoated. Rows: upper bound of peak/DC voltage between conductors. Above 500 V: mm per volt.
+# uncoated. Rows: upper bound of peak/DC voltage between conductors. Above 500 V: the last row plus mm per volt above 500.
 # B4/A6 >500 V use the corrected 0.00305 mm/V (docs/topics/rules/isolation-creepage.md).
 IPC2221B = [
     (15, {"B1": 0.05, "B2": 0.1, "B4": 0.05, "A6": 0.13}),
@@ -30,7 +30,8 @@ def ipc2221b_spacing(volts, column="B2"):
     for vmax, row in IPC2221B:
         if v <= vmax:
             return row[column]
-    return round(IPC2221B_PER_V[column] * v, 3)
+    vmax, row = IPC2221B[-1]              # above 500 V: the 301-500 V value plus the rate per volt above 500
+    return round(row[column] + IPC2221B_PER_V[column] * (v - vmax), 3)
 
 
 def ipc2221_width_mm(amps, rise_c=10.0, oz=1.0, external=True):
