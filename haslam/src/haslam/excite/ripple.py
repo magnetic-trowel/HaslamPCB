@@ -58,15 +58,16 @@ def p1(net, sol_I, f, nsub):
 
 
 def ripple_amplitude(val, L):
-    """dI (A peak to peak) at one corner's values."""
-    from haslam.physics.converter import ripple_pp
+    """dI (A peak to peak) at one corner's values: the CCM ripple, or in DCM the triangle from zero that averages
+    the corner's current (haslam.physics.converter.inductor_ripple)."""
+    from haslam.physics.converter import inductor_ripple, ripple_pp
     # dI = |V| D (1 - D) / (L f_sw): the inductor sees the bus's magnitude, so a -12 V cell ripples as a +12 V one
-    # (the signed bus gave a negative dI that escaped the 2 I bound and that turnoff_current dropped)
+    # (the signed bus gave a negative dI that escaped the DCM bound and that turnoff_current dropped)
     dI = ripple_pp(abs(val.get("V_V", 0.0)), val.get("D", 0.5), L, val.get("f_sw_Hz", 0.0))
     if dI is None:
         return 0.0
     I = val.get("I_A")
-    return min(dI, 2 * I) if I is not None else dI         # a static leg (I = 0) carries no ripple of its own
+    return inductor_ripple(I, dI) if I is not None else dI   # a static leg (I = 0) carries no ripple of its own
 
 
 def p1_of_f(fs, ps):

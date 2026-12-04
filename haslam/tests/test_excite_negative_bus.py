@@ -40,7 +40,7 @@ def test_a_negative_bus_ripple_is_the_positive_ones(I):
     neg = RP.ripple_amplitude({**val, "V_V": -12.0}, 10e-6)
     assert pos > 0 and neg == pytest.approx(pos)
     if I == 0.01:
-        assert neg == pytest.approx(2 * I)        # the DCM bound holds on either sign
+        assert neg == pytest.approx((2 * I * 12.0 * 0.3 * 0.7 / 10) ** 0.5)        # DCM, on either sign
 
 
 def test_a_negative_bus_swings_as_far_as_the_positive_one():
