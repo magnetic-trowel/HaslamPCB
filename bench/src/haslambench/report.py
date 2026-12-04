@@ -252,8 +252,8 @@ def compare(rows, a, b, seed=0):
     for m, p in zip(sec, stats.holm([tests[m]["p"] for m in sec])):
         tests[m]["p_holm"] = round(p, 4)
     tests["cp1_mean"]["p_holm"] = tests["cp1_mean"]["p"]
-    for t in tests.values():
-        t["verdict"] = stats.verdict(t)
+    for t in tests.values():              # the verdict is read off the corrected p (the primary's is its own)
+        t["verdict"] = stats.verdict(dict(t, p=t["p_holm"]))
     res["tests"] = tests
     both = [bd for bd in boards if ma[bd]["best"].get("clean") and mb[bd]["best"].get("clean")]
     wl = [mb[bd]["best"]["track_length_mm"] / ma[bd]["best"]["track_length_mm"] for bd in both
