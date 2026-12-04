@@ -161,7 +161,12 @@ def operating(topology, V_in, V_out, I_out, eta=ETA[1], L=None, f_sw=None, leg=N
         elif mode == "boost":
             IL = I_in
         else:
+            # a controller that interleaves buck and boost cycles here keeps the inductor
+            # at the larger port current; both legs at one duty (the D reported, about 0.5) would carry
+            # I_in + I_out, twice it, and that D's ripple V_in D / (L f) is the simultaneous scheme's: an upper bound
             IL = max(I_out, I_in)
+            basis.append("transition: I_L = max(I_in, I_out) assumes interleaved buck and boost cycles; both legs "
+                         "at one duty would carry I_in + I_out, and the ripple given is that scheme's (an upper bound)")
         switching = mode == "buck_boost" or leg in (None, mode)
         Isw = IL if switching else 0.0
         Vb = V_in if leg == "buck" else Vo if leg == "boost" else max(V_in, Vo)
