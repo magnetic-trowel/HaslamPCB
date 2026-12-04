@@ -324,3 +324,50 @@ def test_hot_loop_budget_matches_its_docstring_examples():
     a = (0.85 * 20.0 - 13.2) / 13.2                       # the research case's rating and input
     s = 1.5 / 2.563
     assert s * s / (2 * 0.12 * math.log(1 / (a * math.exp(math.pi / 16)))) == pytest.approx(1.36, abs=0.01)
+
+
+def _neumann_over_plane(a, v, ca, cv, n=120):
+    """|M| (nH) of two polylines (mm, z above a plane at 0) with A's image: direct Gauss quadrature of dl.dl'/r."""
+    x, w = np.polynomial.legendre.leggauss(n)
+    t, w = 0.5 * (x + 1), 0.5 * w
+
+    def gp(pl, closed):
+        pts = np.asarray(pl, float)
+        if closed:
+            pts = np.vstack([pts, pts[:1]])
+        a0, d = pts[:-1], pts[1:] - pts[:-1]
+        return (a0[:, None] + t[None, :, None] * d[:, None]).reshape(-1, 3), (w[None, :, None] * d[:, None]).reshape(-1, 3)
+    Pa, da = gp(a, ca)
+    Pv, dv = gp(v, cv)
+    m = ((da @ dv.T) / np.linalg.norm(Pa[:, None] - Pv[None], axis=-1)).sum()
+    Pi, di = Pa * np.array([1, 1, -1.]), da * np.array([-1, -1, 1.])
+    m += ((di @ dv.T) / np.linalg.norm(Pi[:, None] - Pv[None], axis=-1)).sum()
+    return abs(0.1 * m)
+
+
+def _on_plane(P, closed, z):
+    P = [(x, y, z) for x, y in P]
+    return P if closed else [(P[0][0], P[0][1], 0.0)] + P + [(P[-1][0], P[-1][1], 0.0)]
+
+
+_SQ = np.array([[0, 0], [2, 0], [2, 1.5], [0, 1.5]], float)
+_LN = np.array([[0, 0], [5, 0.]])
+
+
+@pytest.mark.parametrize("ca,PA,cv,PV,off", [
+    (True, _SQ, False, np.array([[0, 0], [2.1, 0.35]]), (3, 0.4)),   # loop and an end-on trace
+    (True, _SQ, True, _SQ * 0.8, (3, 0.4)),                          # two loops 1 mm apart
+    (False, _LN, False, _LN, (6, 0.0)),                              # collinear traces, 1 mm end gap
+    (False, _LN, False, _LN, (5.5, 0.2)),                            # end on, 0.2 mm off the axis
+    (False, _LN, False, _LN, (0, 1.0)),                              # broadside, 1 mm apart
+])
+def test_near_field_mutual_floor_is_on_the_distance_to_the_segment(ca, PA, cv, PV, off):
+    """Conductors further apart than the 0.3 mm floor, 0.2 mm over a plane, give the Neumann integral with the
+    image. The floor used to act on the distance to the other filament's infinite line; the direct and image
+    terms cancel to ~1 %, so the residual was 0.15 to 1.6 times the truth for anything end-on."""
+    from haslam.physics.jit import GAUSS, PY
+    h = 0.2
+    PV = PV + np.array(off)
+    sc = [np.zeros((512, 3)) for _ in range(4)]
+    got = PY.loop_mutual_core(PA, ca, h, PV, cv, h, h, *GAUSS, *sc)
+    assert got == pytest.approx(_neumann_over_plane(_on_plane(PA, ca, h), _on_plane(PV, cv, h), ca, cv), rel=0.01)

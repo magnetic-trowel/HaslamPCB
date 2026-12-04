@@ -585,8 +585,10 @@ def dip_field(xa, ya, za, mx, my, mz, xv, yv, zv, vx, vy, vz):
 def seg_mut(ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, a2, ng, gt, gw):
     """Neumann integral (mm; times mu0/4pi gives nH) of two straight filaments A = a->b and
     V = c->d: inner integral along V in closed form (asinh), outer along A by ng-point
-    Gauss-Legendre. The squared distance to V's line is floored at a2 (conductors of
-    finite section cannot coincide), which keeps crossing filaments finite."""
+    Gauss-Legendre. The squared distance to the segment V is floored at a2 (conductors of
+    finite section cannot coincide), which keeps crossing filaments finite. The floor is on the distance
+    to the segment, not to its line: a point e past V's end keeps its radial distance down to a2 - e^2,
+    so collinear and end-on filaments are not pushed sideways off each other's axis."""
     ux = bx - ax
     uy = by - ay
     uz = bz - az
@@ -610,8 +612,12 @@ def seg_mut(ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, a2, ng, gt, gw):
         pz = az + gt[q] * uz - cz
         t0 = px * wx + py * wy + pz * wz
         rho2 = px * px + py * py + pz * pz - t0 * t0
-        if rho2 < a2:
-            rho2 = a2
+        e = -t0 if t0 < 0.0 else (t0 - lv if t0 > lv else 0.0)     # axial overshoot past V's ends
+        fl = a2 - e * e
+        if fl < 1e-18:
+            fl = 1e-18
+        if rho2 < fl:
+            rho2 = fl
         rho = math.sqrt(rho2)
         acc += gw[q] * (math.asinh((lv - t0) / rho) + math.asinh(t0 / rho))
     return cs * la * acc
