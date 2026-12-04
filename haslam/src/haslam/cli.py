@@ -25,7 +25,8 @@ what would make the board not work, not buildable or risky, including a recheck 
 with the safety checks forced on whatever the project's severities say (--recheck;
 haslam.board_hazards). `haslam brief` ends with the project's static hazards. Exit status: 0 when the placement passed the exact check and KiCad
 (when it ran), 3 when an output was written but violations remain (listed in the report,
-with the closed loop's diagnosis per part), 2 on errors.
+with the closed loop's diagnosis per part), 2 on errors; with --fail-on block|warn, 4 instead of 0 when the
+report's hazards hold one at that severity.
 
 The place terms run numba kernels when numba is installed. A read-only NUMBA_CACHE_DIR
 (e.g. a cache pre-warmed beside a frozen snapshot, used inside the benchmark sandbox) is
@@ -198,7 +199,8 @@ def cmd_place(a):
         Path(a.report).write_text(json.dumps(res.report, indent=1, default=str))
     _log(f"wrote {a.output} with {(res.report.get('writer') or {}).get('writer')} in {res.report['total_s']}s; "
          f"legal={legal}, severity {res.report.get('severity_used')}")
-    return 0 if legal else 3
+    from haslam.board_hazards import exit_status
+    return exit_status(res.report, a, 0 if legal else 3)
 
 
 DRC_RETRIES = 2                      # kicad-cli runs again after dying on a signal

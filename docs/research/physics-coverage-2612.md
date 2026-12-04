@@ -77,7 +77,7 @@ Measured consequences: 88 % of the opens Freerouting does not see are pours cut 
 | Attempt winner (`restart.py`, `rank.py`) | kept attempt | benchmark: **none**; `layout.sh`: tie-break by `excite.rankscore` | 80 boards: worst rail −10.3 mΩ for +12 % CPU, tie-break only |
 | Field-priced routing (`em/pnr.py`, `em/route.py`) | A* with coupling and loss prices | yes | called by nothing: CLI only |
 | `--physics-fidelity` | PEEC for quotes | default `fast` | suite A/B never run |
-| Hazards (`hazards.py`, `board_hazards.py`) | nothing | report only | change no ranking, acceptance or exit status |
+| Hazards (`hazards.py`, `board_hazards.py`) | nothing by default | report only; `--fail-on block\|warn` (2026-12-04) turns them into exit 4 | change no ranking or acceptance |
 | Budget | time per stage | — | on the clock the module stage silently skips lower-priority modules, then rails, then tighten |
 | Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC | a change that worsens loops or return paths can be adopted on cp1/cpk; `physics_total` is stored beside the score, and the stored control runs without operating facts |
 
