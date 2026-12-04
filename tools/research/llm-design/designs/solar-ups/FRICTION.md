@@ -35,7 +35,7 @@ from setup.sh.
    - The LM5175's external FETs are recognised only behind an env flag (F22).
    - `power_copper` receives no operating currents in the synth pipeline (F23).
    With those out of the way, the router still lays converter feeds at the minimum (F24, F25). This is the open
-   problem of [power-net-track-width](../../../../docs/research/routing/power-net-track-width.md), which obd-solar
+   problem of [power-net-track-width](../../../../../docs/research/routing/power-net-track-width.md), which obd-solar
    also shipped without solving.
 
 ## Log
