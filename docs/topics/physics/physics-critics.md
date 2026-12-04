@@ -1,7 +1,7 @@
 # Physics critics: measuring "physically right" next to DRC
 
 Scope: what DRC cannot see, the critic suite architecture, the physics scorecard, how it sits beside haslambench without touching the score, the DRC-clean mutation benchmark and router audit, prototype results on four boards. Not here: the 41 critic definitions -> [physics-critics-catalog](physics-critics-catalog.md); calibration and gaming guards -> [physics-critics-validation](physics-critics-validation.md); functional (circuit) tests -> [functional-evaluation](functional-evaluation.md).
-Keys: physics critics, physics scorecard, board physics model BPM, critic contract, markers drc.v1, budget rows, I1 ledger, coverage, mutation benchmark, M-SLOT, M-TRACE-IN-PLANE, M-DEL-RETURN-VIA, M-SWAP-REF, benign twins, router audit, router-induced findings, plane perforation, PC44, cpk-phys, pc_refplane.py, DRC-clean but physically wrong
+Keys: haslam.physics.return_path, return_path_void, return_via_missing, return_reference_change, return_within_mm, physics critics, physics scorecard, board physics model BPM, critic contract, markers drc.v1, budget rows, I1 ledger, coverage, mutation benchmark, M-SLOT, M-TRACE-IN-PLANE, M-DEL-RETURN-VIA, M-SWAP-REF, benign twins, router audit, router-induced findings, plane perforation, PC44, cpk-phys, pc_refplane.py, DRC-clean but physically wrong
 
 **Results:**
 - DRC checks copper against typed numbers; it cannot see unintended physics (return over a void, a decap via adding nanohenries, a necked pour). Critics measure that realization against budgets in physical units, as **a separate scorecard that never feeds cp1, cpk or DRC**.
@@ -69,7 +69,7 @@ Unbudgeted quantities show "unbudgeted" rather than invented limits (many budget
 
 ## 4. Fitting it into haslambench without touching the score
 
-Status at HEAD (2026-12-03): not built. There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
+Status at HEAD (2026-12-03): not built (since 2026-12-04 one critic is: §7). There is no critic suite, BPM, `ledger.json`, `scorecard.json`, `haslambench physics`, `physics-report` or mutation benchmark (§5) in `haslam/src`, `bench/src` or `tools/haslamres`; the code is the prototype `pc_refplane.py` and the suite runner `suite_physics.py` under `tools/research/physics/`. Physics beside the score is reported by `tools/haslamres/physics_board.py` (routed module total) and, outside haslamres, `haslam.excite.evaluate` + `haslam.intent` ([functional-evaluation](functional-evaluation.md#1-the-current-evaluator-m)). Critic-by-critic status: [catalog](physics-critics-catalog.md).
 
 Physics never enters `score.py`, `potential()` or cp1/cpk (CLAUDE.md).
 - **Separate tool first** (later `haslambench physics`, own commit): walks `haslam-work/results/<run>/<adapter>/<kind>/<id>/attempt-N/`, reads `attempt.json` (skipping invalid attempts) and `output/board.kicad_pcb`; copies the board with the reference `.kicad_pro`/`.kicad_dru` into `attempt-N/physics/`, refills and saves zones there, runs critics, writes `ledger.json` (observed values, spend, markers) and `scorecard.json` (critic version, BPM hash, coverage).
@@ -122,6 +122,45 @@ Self-test with fast-net roles: M-SLOT 12/12, M-TRACE-IN-PLANE 12/12, M-DEL-RETUR
 - via reference tests fail inside the via's own antipad.
 
 Next: productionize pc_refplane.py into a small package under `tools/` with tests on synthetic unit boards; build the BPM, refill contract and the six cheap critics (RET-COV, RET-VIA, PLANE-PERF, PWR-TRACE, DECAP-L, HOTLOOP-L); calibrate F1 proxies (FastHenry, openEMS slices, `sl_loop_peec.py`, `pw_peec.py`, `fe_peec_plane.py`, `fe_cavity.py`, [validation coupons](validation-coupons.md)) and record a trust range before any reward use.
+
+## 7. Package critic: haslam.physics.return_path
+
+`haslam/src/haslam/physics/return_path.py` ports RET-COV/HOP, RET-VIA and RET-REFNET from the prototype (§6); PLANE-PERF,
+PWR-TRACE and CAVITY stay in the prototype. It runs in `board_hazards.finish` on every routed board that has a zone with
+a net (hazards below; the summary and up to 40 findings go to the report's `return_path`).
+
+Inputs, none guessed from net names:
+
+| Input | Source | Prototype (§6) |
+|---|---|---|
+| reference copper | KiCad's own zone refill (`route.critical_recheck.fills_of`), ground and rail nets only | saved fills; planes inferred from fill share |
+| reference nets | brief roles `ground`, `rail` (`haslam.circuit.roles`) | name regex |
+| judged nets | every net with an edge: intent `nets.<net>.t_r_s` > driver family (`circuit.edges.net_edge`) > interface (`circuit.edges.interface_edge`); others counted in `summary.unjudged` | "fast" name regex (USB, CAN, SWD, PCIe) |
+
+Severity: the step a return detour puts on the signal, as a share of its swing,
+
+    dV/V = L_x / (Z0 t_r),   Z0 = 50 ohm,   info at dV/V >= 0.01, warn at >= 0.05 (uncalibrated)
+
+| Kind | Hazard code | L_x |
+|---|---|---|
+| void: no reference copper w/2 + h inside the trace edge on the nearest layer | `return_path_void` | L'(w,h) len + slot-line stubs to the void's ends (100 ohm; one stub when the void is open on one side); open on both sides: (L'(w, sqrt(h^2+d^2)) - L'(w,h)) len, d to the nearest copper |
+| hop: the void is backed by copper on another layer | `return_path_void` | (L'(w,h2) - L'(w,h1)) len |
+| return_via: both references the same net, no via or through pad of it spanning them nearby | `return_via_missing` | mu0 t / pi ln(d/r), plane-pair spreading from the via (radius r) to the nearest return d |
+| ref_change: references of different nets | `return_reference_change` | plane pair to the nearest two-pad part between them + 1 nH mounting |
+
+A `return_via` finding carries `return_within_mm`: the d that gives dV/V = 0.01, clamped to 0.3–10 mm; the finish
+part `return_vias` uses it (§8).
+
+Calibration on the three prepared human boards (2026-12-04; thresholds unchanged):
+
+| Board | Findings | Reading |
+|---|---|---|
+| can485 (4-layer, GND/VCC/GND inner) | 14 void + 5 ref_change, all info (dV/V ≤ 0.021); 218 below info | a careful 4-layer board: no warning |
+| TFT bonnet (2-layer, GND pours both sides) | MOSI, SCLK warn (dV/V 0.13-0.15 at an assumed 2 ns SPI edge): both cross the slot the 40-pin header row cuts in the B.Cu pour | real for a 2-layer board; the edge is assumed |
+| ubertooth-one | not judged: its zones carry no net (`summary.no_reference_copper`) | the summary says so instead of a clean pass |
+
+Three boards fix no threshold. Before any of this gates or steers a method, record finding counts on the sprint
+suites' reference boards and a routed run, and check the warn line against them.
 
 ## Open questions
 
