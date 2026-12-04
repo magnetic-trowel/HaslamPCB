@@ -30,7 +30,7 @@ What setup does, and its options:
 - KiCad runs from the official `kicad/kicad:10.0.7` image, unpacked into `~/.cache/haslambench` (~2.5 GB). It needs no root and no `/dev/fuse`. The image has the symbol and footprint libraries but no 3D models (`--3d` applies to apt only), so `render.sh` shows bare pads.
 - It uses an installed Apptainer or Singularity. Without one, it installs Apptainer 1.5.4 rootless into `~/.cache/haslambench/apptainer` (~160 MB) with Apptainer's own `install-unprivileged.sh`, which unpacks EL8 RPMs. Python stand-ins replace `rpm2cpio` and `cpio` if they are missing.
 - The rootless install needs x86_64 and unprivileged user namespaces. Check with `unshare -Ur true && echo ok`. Ubuntu 22.04 allows them by default; 24.04 blocks them unless an admin relaxes `kernel.apparmor_restrict_unprivileged_userns`.
-- If `python3-venv` is missing, the venv comes from `uv` (installed into `~/.local/bin` if absent); otherwise uv is not installed.
+- If `python3-venv` is missing, the venv comes from `uv` on `PATH` or in `~/.local/bin`. The script never installs uv (its installer is unpinned code): with neither, it stops and names the command to install uv yourself.
 - Freerouting, the venv and `env.sh` all live in your home directory. Set `HASLAM_HOME` to put the large files on another disk.
 - `source bench/.venv/bin/activate` picks up the KiCad wrapper. Force this route with `--kicad container`.
 - The container sees `$HOME`, `/tmp` and the current directory. For a `--workdir` elsewhere, export `APPTAINER_BIND=/that/path`.
