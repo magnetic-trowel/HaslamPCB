@@ -162,22 +162,26 @@ def test_loads_share_sources_in_proportion():
     assert comp.energy(_state(ctx)) == pytest.approx(1.0 * 100.0 + 3.0 * 900.0)
 
 
-def test_rail_widths_one_current_density(monkeypatch):
-    # one current density J = dV / (R_s L_max) in every net of the rail: w = I_net / J, at least the heat width
+def test_rail_widths_floor_and_target(monkeypatch):
+    # one current density J = dV / (R_s L_max) sets the floor (w = I_net / J, at least the heat width); the target is
+    # the feed width (the pads the rail feeds), but no wider than the width that spends GOOD_SHARE of the budget
     T = _terms(monkeypatch, {'VIN': {'J1.1': 3.0, 'U1.1': -2.0, 'C1.1': -1.0}}, hop_detour=0.0)
     (s,) = _dist(T)
+    comp = s.comps[0]
+
+    def expect(poses):
+        DI.rail_widths(T, poses)
+        L = max(comp.lengths(T.st))
+        w_drop = 3.0 * DI.R_S * L / s.info['dV']
+        feed = max(min(DI._feed_mm(T, a), DI._feed_mm(T, b)) for a, b in comp.hops)
+        return max(w_drop, DI.ipc_width_mm(3.0, s.info['dT']), min(feed, w_drop / DI.GOOD_SHARE))
+
     p = T.bv.pose0()
-    L = max(s.comps[0].lengths(T.st))
-    w = DI.rail_widths(T, p)
-    J = s.info['dV'] / (DI.R_S * L)
-    assert w['VIN'] == pytest.approx(max(3.0 / J, DI.ipc_width_mm(3.0, s.info['dT'])))
-    # the source 40 mm further: the drop width grows with the longest path; heat sets a floor that does not
+    assert DI.rail_widths(T, p)['VIN'] == pytest.approx(expect(p))
     x, y, r, sd = p['uuid-J1']
     q = {**p, 'uuid-J1': (x - 40.0, y, r, sd)}
-    far = DI.rail_widths(T, q)['VIN']
-    L2 = max(s.comps[0].lengths(T.st))
-    assert L2 > L
-    assert far == pytest.approx(max(3.0 * DI.R_S * L2 / s.info['dV'], DI.ipc_width_mm(3.0, s.info['dT'])))
+    assert DI.rail_widths(T, q)['VIN'] == pytest.approx(expect(q))
+    assert DI.rail_widths(T, q)['VIN'] >= DI.rail_widths(T, p)['VIN']
 
 
 def txy_(T, ref):

@@ -45,6 +45,8 @@ R_S = 1.72e-5 / 0.035          # ohm per square: 1 oz (35 um) copper at 20 C (bu
 U_MIN = 0.1                    # a rail whose u stays below this over the whole board is not priced
 CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
 GROUND_SHARE = {True: 0.8, False: 0.5}   # the rail's part of the rail + ground drop budget, by ground zone present
+GOOD_SHARE = 0.25              # rail_widths: a rail is widened toward its feed width until it spends this share of its
+#                                drop budget (4x its drop-floor width at most): the rest of the budget is margin
 
 
 class TransportComp:
@@ -256,15 +258,29 @@ def build(ctx, Struct):
     return out
 
 
-def rail_widths(terms, poses):
-    """{net: mm}: the track width each priced rail's nets need on this placement (the routing plan's drop width).
+def _feed_mm(terms, t):
+    """The width a terminal feeds: the widest of its pads' narrow sides (a pad's copper across the track's way in)."""
+    p = terms.bv.parts[t.i]
+    return max((min(float(p.pad_sx[k]), float(p.pad_sy[k])) for k in t.ks), default=0.0)
 
-    Least copper for a rail whose every load holds the drop budget dV, when the router draws one width per net:
-    the same current density J in every net, J = dV / (R_s L_max), L_max the longest source-to-load path's routed
-    length estimate. It spends the budget evenly along the longest path, which is the area optimum for loads at
-    equal distance and within a few % otherwise (docs/ideas/physics-first/power-distribution.md §1.2; Boyd,
-    Vandenberghe, El Gamal 2001: equal current density at the optimum). A net needs I_net / J, at least the heat width
-    of its current. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
+
+def rail_widths(terms, poses):
+    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target).
+
+    The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
+    with one width per net: the same current density J in every net, J = dV / (R_s L_max), L_max the longest
+    source-to-load path's routed length estimate (the budget spent evenly along the longest path: the area optimum for
+    loads at equal distance and within a few % otherwise; docs/ideas/physics-first/power-distribution.md §1.2; Boyd,
+    Vandenberghe, El Gamal 2001). A net needs I_net / J, and at least the heat width of its current.
+
+    Where there is room, a current-carrying rail is better wider: its resistance falls, and its capacitance to the
+    return plane is decoupling, not a cost. The target is the feed width, the width of the pads it feeds (the
+    narrower end of its widest hop): copper carries the most current per mm2 there (power-copper.md §3, the R x area
+    table), and a track much wider than its terminals pays a spreading toll at both ends. A net is widened only while
+    it buys drop: at most to the width where it spends GOOD_SHARE of its budget. The router necks a track
+    only where the target does not fit (the power-board neck policy); finish's power copper grows rails further into
+    free space. Switch nodes (in their converter modules) and quiet or sensitive nets are not rails and keep their
+    class width. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
     terms.total(poses)                       # the term state at these poses
     out = {}
     for s in terms.structs:
@@ -275,7 +291,14 @@ def rail_widths(terms, poses):
         if L <= 0:
             continue
         J = inf['dV'] / (R_S * L)            # A per mm of width
+        feed = {}
+        for ta, tb in comp.hops:
+            n = tb.net
+            feed[n] = max(feed.get(n, 0.0), min(_feed_mm(terms, ta), _feed_mm(terms, tb)))
         for net, a in comp.net_currents().items():
-            w = max(a / J, ipc_width_mm(a, inf['dT']))
+            w_drop = a / J                    # spends the whole budget along the longest path
+            # better where there is room: toward the feed width, but no wider than where the net spends GOOD_SHARE of
+            # its budget (beyond it, copper buys little drop and costs routing room: a 60 mA rail stays narrow)
+            w = max(w_drop, ipc_width_mm(a, inf['dT']), min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
             out[net] = max(out.get(net, 0.0), w)
     return out
