@@ -20,7 +20,7 @@ No original idea was run under its own test protocol; per-idea test status: [res
 | P1 | partial (discrete form) | [research/ideas](../../research/ideas.md#original-ideas-58) |
 | P4 | closest test undecided: sides by rule vs the human's sides (not a graph cut); code only at tag `archive/place-side-force-front` | [side-front-ab-verdict-2611](../../research/placement/side-front-ab-verdict-2611.md) |
 | P6 | closest tests did not work: pair swaps of equal two-pad parts; Hungarian assignment on HPWL (no gain); code on branch `place-pair-swaps`, not on main | [pair-swaps-margin-2611](../../research/placement/pair-swaps-margin-2611.md) |
-| P7 | related term built: ratsnest crossings `w_xing` (default 0), undecided; no rubber-band sketch objective | `haslam/src/haslam/place/crossings.py`, [placement-routability-2611](../../research/placement/placement-routability-2611.md) |
+| P7 | related term built: ratsnest crossings `place_w_xing` (on by default, weight 2; effect on opens undecided); no rubber-band sketch objective | `haslam/src/haslam/place/crossings.py`, [placement-routability-2611](../../research/placement/placement-routability-2611.md) |
 | P9 | parked, undecided: pin and gate swaps as a search variable | [dead-ends-2611 § 5](../../research/dead-ends-2611.md#5-pin-and-gate-swaps-as-a-search-variable) |
 | R5 | fixed restart portfolio built; no bandit | `haslam/src/haslam/route/portfolio.py` |
 | S4 | partly built: each advice decision stores haslam's prediction and its verification; no surprise-triggered replanning | `haslam/src/haslam/intent/session.py` |
