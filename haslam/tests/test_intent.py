@@ -355,6 +355,7 @@ def test_the_unit_modules_own_examples_parse():
     assert U.quantity("27 mV") == pytest.approx((0.027, "V"))
     assert U.rate("2 mW_eq/mV", "mW_eq") == pytest.approx((2000.0, "V"))
     assert U.rate("20 mW_eq/dB", "mW_eq") == (20.0, "dB")
+    assert U.rate("1 mW_eq/dBuV/m", "mW_eq") == (1.0, "dB")      # a log unit with a '/' of its own
 
 
 # ---------------------------------------------------------------- hard terms are a tier, never bought (CI7)
