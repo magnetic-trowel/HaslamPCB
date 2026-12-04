@@ -3,9 +3,8 @@
 """Fetch manifest boards at their pinned commit into a local cache."""
 import email.utils
 import hashlib
-import itertools
 import json
-import random
+import re
 import shutil
 import subprocess
 import tarfile
@@ -19,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 from . import boardfiles, tools
-from .manifest import import_format, project_paths
+from .manifest import check_url, import_format, project_paths
 
 
 def _raw_url(repo, commit, path):
@@ -35,65 +34,98 @@ def _raw_url(repo, commit, path):
     return None
 
 
-# Rate limiting: GitLab instances (gitlab.fabcloud.org allows 60 unauthenticated raw GETs a
-# minute) answer 429 when many worker threads fetch at once. A 429/5xx makes every thread hold
-# off that host until the Retry-After time, then retry; a file is given up after RETRY_BUDGET s.
+# Gentle with hosts (CLAUDE.md): one connection per host at a time (GitLab instances such as gitlab.fabcloud.org allow
+# 60 unauthenticated raw GETs a minute and answer 429 to many worker threads), at most TRIES tries, and a 429/5xx waits
+# the host's Retry-After in full; a file whose wait would pass RETRY_BUDGET s is given up instead.
 RETRY_CODES = {429, 502, 503, 504}
+TRIES = 3
 RETRY_BUDGET = 600
-_hold_lock = threading.Lock()
-_hold_until = {}  # host -> time.monotonic() before which no request is sent
+MAX_BYTES = 1 << 30  # any one download or archive member; boards and vendor archives stay far below
+_host_locks = {}  # host -> Lock held for the whole download, its retries and waits
 
 
 def _retry_after(headers, attempt):
-    """Seconds to wait: the Retry-After header (seconds or HTTP date), else 2**attempt; capped."""
+    """Seconds to wait: the Retry-After header (seconds or HTTP date), else 2, 4 s."""
     v = (headers or {}).get("Retry-After")
-    delay = None
     if v:
         try:
-            delay = float(v)
+            return max(float(v), 1)
         except ValueError:
             try:
-                delay = email.utils.parsedate_to_datetime(v).timestamp() - time.time()
+                return max(email.utils.parsedate_to_datetime(v).timestamp() - time.time(), 1)
             except (TypeError, ValueError):
                 pass
-    if delay is None:
-        delay = 2 ** attempt
-    return min(max(delay, 1), 120) + random.uniform(0, 5)
+    return 2 ** (attempt + 1)
+
+
+class _CheckedRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_url(newurl, "redirect")  # every hop meets the rule the first URL met
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_opener = urllib.request.build_opener(_CheckedRedirect)
+
+
+def _copy(src, out):
+    """Stream src into the file out, at most MAX_BYTES (else ValueError); a failed copy leaves no file."""
+    try:
+        n = 0
+        with open(out, "wb") as f:
+            while chunk := src.read(1 << 20):
+                n += len(chunk)
+                if n > MAX_BYTES:
+                    raise ValueError(f"{Path(out).name}: larger than {MAX_BYTES >> 20} MiB")
+                f.write(chunk)
+    except BaseException:
+        Path(out).unlink(missing_ok=True)
+        raise
+
+
+def _verify(path, want, what):
+    """sha256 of path; a file that does not match its pinned hash (want) is deleted, and the error names neither its
+    digest nor its content (a row's URL must not make a hash oracle for whatever it points at)."""
+    digest = sha256(path)
+    if want and digest != want:
+        Path(path).unlink()
+        raise ValueError(f"{what} sha256 mismatch (manifest {want[:12]})")
+    return digest
 
 
 def _download(url, dest, timeout=120):
-    host = urllib.parse.urlparse(url).netloc
-    req = urllib.request.Request(url, headers={"User-Agent": "haslambench"})
-    deadline = time.monotonic() + RETRY_BUDGET
-    for attempt in itertools.count():
-        with _hold_lock:
-            wait = _hold_until.get(host, 0) - time.monotonic()
-        if wait > 0:
-            time.sleep(wait + random.uniform(0, 2))  # jitter so held threads don't return at once
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r, open(dest, "wb") as f:
-                shutil.copyfileobj(r, f)
-            return True
-        except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return False
-            if e.code not in RETRY_CODES or time.monotonic() >= deadline:
-                raise
-            delay = min(_retry_after(e.headers, attempt), max(deadline - time.monotonic(), 0))
-            with _hold_lock:
-                _hold_until[host] = max(_hold_until.get(host, 0), time.monotonic() + delay)
+    """Fetch url into dest; False on 404."""
+    check_url(url)
+    with _host_locks.setdefault(urllib.parse.urlsplit(url).hostname, threading.Lock()):
+        deadline = time.monotonic() + RETRY_BUDGET
+        req = urllib.request.Request(url, headers={"User-Agent": "haslambench"})
+        for attempt in range(TRIES):
+            try:
+                with _opener.open(req, timeout=timeout) as r:
+                    _copy(r, dest)
+                return True
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    return False
+                delay = _retry_after(e.headers, attempt)
+                if e.code not in RETRY_CODES or attempt + 1 == TRIES or time.monotonic() + delay > deadline:
+                    raise
+                time.sleep(delay)
 
 
 def _git_fetch(repo, commit, paths, dest_dir):
     """Fallback for hosts without raw URLs: shallow fetch of one commit."""
+    check_url(repo)
+    if not re.fullmatch(r"[0-9a-f]{40}", commit or ""):
+        raise ValueError(f"commit must be a full 40-hex SHA, not {commit!r}")
     got = {}
     with tempfile.TemporaryDirectory() as tmp:
         run = lambda *a: subprocess.run(["git", "-C", tmp, *a], check=True, capture_output=True, timeout=600)
         run("init", "-q")
-        run("remote", "add", "origin", repo)
-        run("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit)
+        run("remote", "add", "--end-of-options", "origin", repo)
+        run("fetch", "-q", "--depth", "1", "--filter=blob:none", "--end-of-options", "origin", commit)
         for key, p in paths.items():
-            r = subprocess.run(["git", "-C", tmp, "show", f"{commit}:{p}"], capture_output=True, timeout=300)
+            r = subprocess.run(["git", "-C", tmp, "show", "--end-of-options", f"{commit}:{p}"], capture_output=True,
+                               timeout=300)
             if r.returncode == 0:
                 out = dest_dir / Path(p).name
                 out.write_bytes(r.stdout)
@@ -111,10 +143,7 @@ def _zip_fetch(entry, paths, dest_dir):
     archive = dest_dir / "archive.zip"
     if not _download(entry["repo"], archive):
         raise FileNotFoundError(f"{entry['id']}: archive {entry['repo']} not found")
-    digest = sha256(archive)
-    if digest != entry["archive_sha256"]:
-        raise ValueError(f"{entry['id']}: archive sha256 mismatch "
-                         f"(manifest {entry['archive_sha256'][:12]}, fetched {digest[:12]})")
+    _verify(archive, entry["archive_sha256"], f"{entry['id']}: archive")
     got = {}
     if not zipfile.is_zipfile(archive) and tarfile.is_tarfile(archive):
         with tarfile.open(archive) as t:
@@ -122,8 +151,8 @@ def _zip_fetch(entry, paths, dest_dir):
                 key = next((k for k, p in paths.items() if p == m.name), None)
                 if key and m.isfile():
                     out = dest_dir / Path(m.name).name
-                    with t.extractfile(m) as f, open(out, "wb") as o:
-                        shutil.copyfileobj(f, o)
+                    with t.extractfile(m) as f:
+                        _copy(f, out)
                     got[key] = out
         archive.unlink()
         return got
@@ -135,16 +164,18 @@ def _zip_fetch(entry, paths, dest_dir):
             if key in paths and key != "kicad_pcb":
                 out = dest_dir / Path(paths[key]).name
                 if _download(f["url"], out):
-                    if sha256(out) != f["sha256"]:
-                        raise ValueError(f"{entry['id']}: {key} sha256 mismatch")
+                    _verify(out, f["sha256"], f"{entry['id']}: {key}")
                     got[key] = out
         return got
     with zipfile.ZipFile(archive) as z:
         names = set(z.namelist())
         for key, p in paths.items():
             if p in names:
+                if z.getinfo(p).file_size > MAX_BYTES:
+                    raise ValueError(f"{entry['id']}: {p} is larger than {MAX_BYTES >> 20} MiB")
                 out = dest_dir / Path(p).name
-                out.write_bytes(z.read(p))
+                with z.open(p) as f:
+                    _copy(f, out)  # the declared size is the zip's say-so; _copy enforces the actual one
                 got[key] = out
     archive.unlink()
     return got
@@ -240,10 +271,7 @@ def fetch(entry, cache_dir, force=False):
         got = _git_fetch(entry["repo"], entry["commit"], paths, dest)
     if "kicad_pcb" not in got:
         raise FileNotFoundError(f"{entry['id']}: {entry['pcb_path']} not found at {entry['commit']}")
-    digest = sha256(got["kicad_pcb"])
-    want = entry.get("pcb_sha256")
-    if want and want != digest:
-        raise ValueError(f"{entry['id']}: sha256 mismatch (manifest {want[:12]}, fetched {digest[:12]})")
+    digest = _verify(got["kicad_pcb"], entry.get("pcb_sha256"), entry["id"])
     fmt = import_format(entry["pcb_path"])
     if fmt:
         got["source_pcb"] = got["kicad_pcb"]

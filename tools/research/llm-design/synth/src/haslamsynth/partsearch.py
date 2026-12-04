@@ -25,6 +25,7 @@ import re
 from dataclasses import dataclass
 
 from . import jlc
+from .quote import one_line
 
 # (family regex on the upper-cased package, pin-count condition or None, pitch mm)
 FAMILY = [
@@ -123,10 +124,10 @@ class Hit:
     raw: dict
 
     def line(self, width=70):
-        d = re.sub(r"\s+", " ", self.description or "").strip()
-        d = d if len(d) <= width else d[:width - 1] + "…"
-        return " | ".join([self.lcsc, self.mpn, "basic" if self.basic else "ext", f"stk {self.stock}",
-                           f"{self.package} {self.pitch}", self.maker or "?", d, self.datasheet or "-"])
+        """One row of haslamsynth's table: every field is the parts API's text, so each is collapsed to one line."""
+        return " | ".join([one_line(self.lcsc), one_line(self.mpn), "basic" if self.basic else "ext",
+                           f"stk {self.stock}", f"{one_line(self.package)} {self.pitch}", one_line(self.maker) or "?",
+                           one_line(self.description, width), one_line(self.datasheet) or "-"])
 
 
 def hit_of(c):

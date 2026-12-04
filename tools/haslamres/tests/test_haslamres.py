@@ -63,10 +63,10 @@ def test_paired_table_tests_cp1_and_cpk_and_lists_flips():
         rows += [_r("base", f"b{i}", 0, False), _r("new", f"b{i}", 0, True)]
     rows += [_r("base", "x", 0, True), _r("new", "x", 0, False, unconnected=7), _r("base", "pending", 0, True)]
     out = "\n".join(haslamres.paired_table(rows, "base", ["base", "new"], {}))
-    line = next(ln for ln in out.splitlines() if ln.startswith("| new | 9 |"))
-    assert "| 1 |" in line                                    # one board not run by new yet
-    assert "+8 / −1" in line and "B better" in line
-    assert "| new | x | base | 7 |" in out
+    line = next(ln for ln in out.splitlines() if ln.startswith("| new | 10 |"))
+    assert "| 0 / 1 not finished: not_run 1 |" in line      # the board new has not run counts against it, and is counted
+    assert "+8 / −2" in line and "no significant difference" in line   # left out, it read +8 / −1, B better
+    assert "| new | x | base | 7 |" in out and "| new | pending | base | not_run |" in out
 
 
 def test_method_cpu_s_ignores_cpu_lost_in_the_sandbox():
@@ -703,33 +703,80 @@ def test_no_task_cache_before_deterministic_preparation(tmp_path, monkeypatch):
     assert len(runs2) == 2
 
 
-def test_publish_numba_cache_adds_missing_kernels_only(tmp_path, monkeypatch):
-    """The kernels a method compiled in its work dirs fill the warm cache its template names; kernels
-    the cache already has are left as they are, and a template without one publishes nothing."""
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    cache = tmp_path / "home" / ".cache" / "haslambench" / "numba-x-1234567"
-    sub = "place_0123abcd"
-    run = tmp_path / "results" / "cmd-m1"
-    for d in (run / "attempt-0" / "numba", run / "attempt-0" / "restarts" / "k1" / "numba"):
-        (d / sub).mkdir(parents=True)
-        for f in ("engine.step-40.py312.nbi", "engine.step-40.py312.1.nbc", "engine.step-40.py312.2.nbc",
-                  "engine.cost-[a]-9.py312.nbi", "engine.cost-[a]-9.py312.1.nbc"):
-            (d / sub / f).write_text(f + str(d))
-    (cache / sub).mkdir(parents=True)
-    (cache / sub / "engine.cost-[a]-9.py312.nbi").write_text("old")
-    m = dict(id="m1", recipe=dict(runner=dict(template="cp -r $HOME/.cache/haslambench/numba-x-1234567 numba 2>/dev/null; "
-                                                     "env NUMBA_CACHE_DIR=$PWD/numba {py:haslam} -m haslam.joint.cli run")))
-    assert haslamres.publish_numba_cache(m, run) == 1
-    assert sorted(p.name for p in (cache / sub).iterdir()) == [
-        "engine.cost-[a]-9.py312.nbi", "engine.step-40.py312.1.nbc", "engine.step-40.py312.2.nbc", "engine.step-40.py312.nbi"]
-    assert (cache / sub / "engine.cost-[a]-9.py312.nbi").read_text() == "old"
-    assert haslamres.publish_numba_cache(m, run) == 0
-    # a kernel another job is publishing (its claim is there) is left to that job
-    (cache / sub / "engine.step-40.py312.nbi").unlink()
-    (cache / sub / "engine.step-40.py312.claim").touch()
-    assert haslamres.publish_numba_cache(m, run) == 0
-    assert not (cache / sub / "engine.step-40.py312.nbi").exists()
-    assert haslamres.publish_numba_cache(dict(id="m2", recipe=dict(runner=dict(template="haslam route"))), run) == 0
+def test_a_task_cache_entry_that_does_not_match_its_stamp_is_not_used(tmp_path, monkeypatch):
+    """A cached task was copied whenever its folder had a task.json: a planted or altered entry (another input
+    board) was used as it stood, the step shown as `cached`."""
+    call, runs = _fake_prepare(tmp_path, monkeypatch)
+    call("job1")
+    entry = next((tmp_path / "cache").iterdir())
+    (entry / "route" / "input" / "board.kicad_pcb").write_text("(kicad_pcb planted)")
+    t2, s2 = call("job2")
+    assert len(runs) == 2 and "cached" not in s2["prepare"]
+    assert (t2 / "route" / "input" / "board.kicad_pcb").read_text() == "(kicad_pcb)\n"
+    (entry / haslamres.CACHE_STAMP).unlink()       # an entry nobody stamped
+    t3, s3 = call("job3")
+    assert len(runs) == 3 and "cached" not in s3["prepare"]
+    t4, s4 = call("job4")                          # prepared afresh, stamped again: copied
+    assert len(runs) == 3 and s4["prepare"]["cached"] and not (t4 / haslamres.CACHE_STAMP).exists()
+
+
+def test_a_different_content_for_a_recorded_task_fails_instead_of_overwriting(tmp_path, monkeypatch):
+    import json
+    import pytest
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    (tmp_path / "boards" / "b1" / "tasks" / "t1").mkdir(parents=True)
+    monkeypatch.setattr(haslamres, "harness_task_spec", lambda hc: 11)
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:aaa")
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:aaa")
+    with pytest.raises(SystemExit, match="tampered"):
+        haslamres.record_content("b1", "t1", "h" * 40, "v1:bbb")
+    assert json.loads((tmp_path / "boards" / "b1" / "tasks" / "t1" / "content.json").read_text()) == {"h" * 40: "v1:aaa"}
+    monkeypatch.setattr(haslamres, "harness_task_spec", lambda hc: 9)   # random uuids: a new preparation differs
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:bbb")
+    assert haslamres.contents_of("b1", "t1") == {"h" * 40: "v1:bbb"}
+
+
+def test_user_tmp_is_refused_unless_this_users_own_private_directory(tmp_path, monkeypatch):
+    """/var/tmp is shared: another user could make /var/tmp/$USER (or a link there) first and own the task cache."""
+    import os
+    import pytest
+    monkeypatch.setattr(haslamres, "VAR_TMP", tmp_path)
+    monkeypatch.setenv("USER", "u")
+    monkeypatch.delenv("HASLAMRES_TASK_CACHE", raising=False)
+    d = haslamres.task_cache_root()
+    assert d == tmp_path / "u" / "haslamres-task-cache"
+    assert all(p.stat().st_mode & 0o777 == 0o700 for p in (d, d.parent))
+    assert haslamres.user_tmp("haslamres-task-cache") == d     # again: as it is
+    d.chmod(0o755)                                             # readable by others: harmless
+    assert haslamres.user_tmp("haslamres-task-cache") == d
+    d.chmod(0o777)
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("haslamres-task-cache")
+    d.rmdir()
+    (tmp_path / "elsewhere").mkdir(mode=0o700)
+    d.symlink_to(tmp_path / "elsewhere")
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("haslamres-task-cache")
+    monkeypatch.setenv("USER", "v")
+    (tmp_path / "v").symlink_to(tmp_path / "elsewhere")       # another user's link at /var/tmp/$USER
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("x")
+    if os.getuid() == 0:                                       # made by another user first
+        monkeypatch.setenv("USER", "w")
+        (tmp_path / "w").mkdir(mode=0o700)
+        os.chown(tmp_path / "w", 12345, 12345)
+        with pytest.raises(SystemExit, match="refused"):
+            haslamres.user_tmp("x")
+    monkeypatch.setenv("HASLAMRES_TASK_CACHE", "off")
+    assert haslamres.task_cache_root() is None
+
+
+def test_jobs_never_fill_a_numba_cache_from_method_output():
+    """haslamres copied the numba kernels (.nbi/.nbc: pickles plus native code) a sandboxed method left in its kept work
+    dirs into the shared cache its template named, which later jobs of other methods load outside the sandbox. Caches
+    come from experiments/warm-numba.sh only; jobs neither keep work dirs nor read kernels from them."""
+    src = Path(haslamres.__file__).read_text()
+    assert ".nbi" not in src and ".nbc" not in src and "--keep-work" not in src
 
 
 def test_plan_chunks_fits_each_job_in_the_queues_timeout():
@@ -746,59 +793,6 @@ def test_plan_chunks_fits_each_job_in_the_queues_timeout():
     # small boards keep the 2-5 jobs of before
     small = {f"m{i}": 900 for i in range(6)}
     assert len(K.plan_chunks(need, small, 3600)) == K.CHUNKS_MIN
-
-
-def _numba_python():
-    """A Python with numba: this one, or $HASLAM_TEST_NUMBA_PYTHON (e.g. a haslam venv's)."""
-    import os
-    import subprocess
-    for py in (sys.executable, os.environ.get("HASLAM_TEST_NUMBA_PYTHON")):
-        if py and subprocess.run([py, "-c", "import numba"], capture_output=True).returncode == 0:
-            return py
-    return None
-
-
-def test_second_job_loads_kernels_the_first_compiled(tmp_path, monkeypatch):
-    """Two jobs of one method, laid out as haslambench leaves a command run with --keep-work: the first
-    compiles into its work dir's numba copy, finish_numba_cache publishes the kernels to the named cache
-    and deletes the work dirs, and the second job's copy of that cache loads the kernel instead of
-    compiling it. Before 2026-11-21 haslambench deleted the work dirs before haslamres looked, so the named
-    cache was never made and every job compiled."""
-    import os
-    import shutil
-    import subprocess
-    import pytest
-    py = _numba_python()
-    if py is None:
-        pytest.skip("no Python with numba (set HASLAM_TEST_NUMBA_PYTHON)")
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    code = tmp_path / "code"
-    code.mkdir()
-    (code / "kern.py").write_text("import numba\n\n@numba.njit(cache=True)\ndef f(x):\n    return x * 2 + 1\n")
-    tpl = ("cp -r $HOME/.cache/haslambench/numba-t-1234567 numba 2>/dev/null; "
-           "env NUMBA_CACHE_DIR=$PWD/numba {py:haslam} -m haslam.joint.cli run")
-    m = dict(id="m1", recipe=dict(runner=dict(template=tpl)))
-    assert haslamres.numba_keep_work(m) == ["--keep-work"]
-    assert haslamres.numba_keep_work(dict(id="m2", recipe=dict(runner=dict(template="haslam route")))) == []
-    named = tmp_path / "home" / ".cache" / "haslambench" / "numba-t-1234567"
-
-    def job(n):
-        rdir = tmp_path / f"job{n}" / "results" / "cmd-m1"
-        work = rdir / "mm1" / "joint-fixed" / "board" / "attempt-0" / "work"
-        work.mkdir(parents=True)
-        if named.is_dir():
-            shutil.copytree(named, work / "numba")
-        out = subprocess.run([py, "-c", "import kern; kern.f(3); s = kern.f.stats; print(len(s.cache_hits), len(s.cache_misses))"],
-                             cwd=code, env=dict(os.environ, NUMBA_CACHE_DIR=str(work / "numba"), PYTHONPATH=str(code)),
-                             capture_output=True, text=True, check=True).stdout.split()
-        added = haslamres.finish_numba_cache(m, rdir)
-        assert not work.exists()
-        return [int(x) for x in out], added
-
-    (hits, misses), added = job(1)
-    assert (hits, misses, added) == (0, 1, 1)
-    (hits, misses), added = job(2)
-    assert (hits, misses, added) == (1, 0, 0)
 
 
 def test_keep_drc_reports_keeps_placement_and_routing_reports_and_never_overwrites(tmp_path):
@@ -860,6 +854,97 @@ def test_work_reads_the_last_work_line_under_the_new_and_the_pre_rename_tag(tmp_
     assert haslamres._work(tmp_path) == {"attempts": 2}
     log.write_text("HASLAM_WORK {not json\n")
     assert haslamres._work(tmp_path) is None
+
+
+# ------------------------------------------------------------------ honest denominators: nothing an arm did not finish is dropped
+def test_paired_table_counts_scorer_errors_against_the_arm():
+    """PoC: A clean on 6 of 10 boards; B clean on 2 and its scorer failed on the 4 others where A is clean. Leaving those 4
+    out read 6 boards, 0.333 → 0.333, +0 / −0: B lost exactly its worst boards."""
+    rows = [_r("a", f"b{i}", 0, i < 6) for i in range(10)]
+    rows += [_r("b", f"b{i}", 0, i < 2) for i in range(2)] + [_r("b", f"b{i}", 0, False, status="score_error") for i in range(2, 6)]
+    rows += [_r("b", f"b{i}", 0, False) for i in range(6, 10)]
+    line = next(ln for ln in haslamres.paired_table(rows, "a", ["a", "b"], {}) if ln.startswith("| b |"))
+    assert line.startswith("| b | 10 | 0 / 4 not finished: score_error 4 | 1 |")
+    assert "| 0.600 → 0.200 | +0 / −4 |" in line
+    cells = haslamres.method_table(rows, ["a", "b"], "t")[5].split(" | ")
+    assert cells[1:4] == ["10 (4 not finished: score_error 4)", "6", "0.200"]   # boards, ok, cp1
+
+
+def _exp_store(tmp_path, monkeypatch, ms, boards, runs, killed=()):
+    """An experiment over `boards` with methods `ms` ({id: name}, no human) and stored runs {(board, method id): clean},
+    each a scored attempt 0 on task t; `killed`: (board, method id) whose job was killed (an incomplete/ record)."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "s")
+    reg = {i: dict(id=i, name=n, recipe=dict(kind="route", runner=dict(type="command"))) for i, n in ms.items()}
+    monkeypatch.setattr(haslamres, "methods", lambda: reg)
+    monkeypatch.setattr(haslamres, "_KINDS", {})
+    monkeypatch.setattr(haslamres, "exp_task_id", lambda *a: "t")
+    e = dict(name="x", harness=dict(commit="c" * 40), evaluators=dict(drc="exp", physics="p"), attempts=1,
+             methods=[dict(id=i, name=n) for i, n in ms.items()])
+    haslamres.exp_dir("x").mkdir(parents=True)
+    (haslamres.exp_dir("x") / "boards.txt").write_text("\n".join(boards) + "\n")
+    for (b, i), clean in runs.items():
+        d = haslamres.board_dir(b) / "runs" / f"{i}.a0"
+        haslamres.write_json(d / "run.json", dict(run=d.name, board=b, method_id=i, method_name=ms[i], attempt=0, task_id="t", status="ok"))
+        haslamres.write_json(d / "evals" / "exp.json", dict(score=dict(valid=True, clean=clean, completion=1.0, unconnected=0 if clean else 2,
+                                                                       errors=0, errors_by_type={})))
+    for b, i in killed:
+        haslamres.write_json(haslamres.board_dir(b) / "incomplete" / f"{i}.a0.j7" / "run.json",
+                             dict(board=b, method_id=i, attempt=0, task_id="t", status="killed_oom", incomplete=dict(reason="oom")))
+    return e
+
+
+def test_replicates_that_share_a_name_are_not_pooled(tmp_path, monkeypatch):
+    """PoC: two replicates both named "new", each clean on one board of two, pooled by name read k = 2 and cpk 1.000 (the
+    best of the replicates) against the control's 0.500."""
+    ms = {"ctl00000aa": "ctl", "rep1aaaaaa": "new", "rep2bbbbbb": "new"}
+    e = _exp_store(tmp_path, monkeypatch, ms, ["b0", "b1"], {("b0", "ctl00000aa"): True, ("b1", "ctl00000aa"): False,
+                   ("b0", "rep1aaaaaa"): True, ("b1", "rep1aaaaaa"): False, ("b0", "rep2bbbbbb"): False, ("b1", "rep2bbbbbb"): True})
+    names = [n for _, n in haslamres.exp_arms(e)]
+    assert names == ["ctl", "new (rep1aaaa)", "new (rep2bbbb)"]
+    rows, _, _ = haslamres.exp_rows(e)
+    out = haslamres.method_table(rows, names, "t")
+    for ln in out[5:7]:
+        assert ln.split(" | ")[1:7] == ["2", "2", "0.500", "—", "1", "0.500"]   # boards, ok, cp1, xc, k, cpk
+    paired = [ln for ln in haslamres.paired_table(rows, "ctl", names, {}) if ln.split(" | ")[1:3] == ["2", "0 / 0"]]
+    assert [ln.split(" | ")[0] for ln in paired] == ["| new (rep1aaaa)", "| new (rep2bbbb)"]
+
+
+def test_a_killed_or_never_run_board_counts_against_its_arm(tmp_path, monkeypatch):
+    """A killed job leaves no run, only boards/<id>/incomplete/: its board stays in every table's denominator as not
+    clean (killed_<reason>), as does a board an arm never ran (not_run); the paired table keeps every board."""
+    ms = {"aaaaaaaa00": "a", "bbbbbbbb00": "b"}
+    runs = {(b, i): True for b in ("b0", "b1", "b2") for i in ms}
+    del runs[("b1", "bbbbbbbb00")], runs[("b2", "bbbbbbbb00")]
+    e = _exp_store(tmp_path, monkeypatch, ms, ["b0", "b1", "b2", "b3"], runs, killed=[("b1", "bbbbbbbb00")])
+    rows, _, _ = haslamres.exp_rows(e)
+    assert {(r["board"], r["method"]): r["status"] for r in rows if r["status"] != "ok"} == {
+        ("b1", "b"): "killed_oom", ("b2", "b"): "not_run", ("b3", "a"): "not_run", ("b3", "b"): "not_run"}
+    out = haslamres.method_table(rows, ["a", "b"], "t")
+    assert out[4].split(" | ")[1:4] == ["4 (1 not finished: not_run 1)", "3", "0.750"]
+    assert out[5].split(" | ")[1:4] == ["4 (3 not finished: killed_oom 1, not_run 2)", "1", "0.250"]
+    line = next(ln for ln in haslamres.paired_table(rows, "a", ["a", "b"], {}) if ln.startswith("| b |"))
+    assert line.startswith("| b | 4 | 1 not finished: not_run 1 / 3 not finished: killed_oom 1, not_run 2 | 1 |")
+    assert "| 0.750 → 0.250 | +0 / −2 |" in line
+
+
+def test_an_experiment_name_is_a_plain_directory_name(tmp_path, monkeypatch):
+    """PoC: `exp create '../../escaped; touch PWNED #'` wrote experiment.json outside the store and queued
+    '; touch PWNED #' in every job's command line. A name is checked where it becomes a path, before anything is written."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "s")
+    for bad in ("../../escaped; touch PWNED #", "..", "-x", "a/b", "a b", "a\nb", ""):
+        try:
+            haslamres.exp_dir(bad)
+            raise AssertionError(bad)
+        except SystemExit:
+            pass
+    for ok in ("control-w48", "legality-ab-place", "hotloop-choose-smoke-1a2b3c4", "j10-joint-window2", "v1.2_x"):
+        assert haslamres.exp_dir(ok) == tmp_path / "s" / "experiments" / ok
+    try:
+        haslamres.cmd_exp_create(type("A", (), dict(name="../../escaped; touch PWNED #"))())
+        raise AssertionError("created")
+    except SystemExit:
+        pass
+    assert not list(tmp_path.rglob("experiment.json"))
 
 
 def test_physics_guard_flags_a_completion_gain_bought_with_worse_physics():

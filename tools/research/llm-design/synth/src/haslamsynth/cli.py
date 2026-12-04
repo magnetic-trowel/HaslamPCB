@@ -7,6 +7,7 @@ import signal
 import sys
 
 from .kicadlib import FootprintLibs, SymbolLibs
+from .quote import QUOTED, one_line, quoted
 
 
 def cmd_build(a):
@@ -38,8 +39,9 @@ def cmd_jlc(a):
             print(f"{q}: {len(rows)} candidate(s)" + (" (basic only)" if a.basic else "")
                   + (f", stock >= {a.min_stock}" if a.min_stock else "") + (f", matching /{a.match}/" if a.match else ""))
             for r in rows:
-                print(f"  {r['lcsc']:>9} {'basic' if r['basic'] else 'pref ' if r['preferred'] else 'ext  '} "
-                      f"stock {r['stock']:>9} {str(r['model'])[:24]:24s} {str(r['spec'])[:18]:18s} {r['describe'][:90]}")
+                print(f"  {one_line(r['lcsc']):>9} {'basic' if r['basic'] else 'pref ' if r['preferred'] else 'ext  '} "
+                      f"stock {r['stock']:>9} {one_line(r['model'], 24):24s} {one_line(r['spec'], 18):18s} "
+                      f"{one_line(r['describe'], 90)}")
         if not a.design:
             return 0
     if not a.design:
@@ -66,7 +68,7 @@ def cmd_ds(a):
     pdf, txt, note = ds.fetch(a.source, design)
     text = txt.read_text(errors="replace")
     npages = text.count("\f") + 1
-    print(f"{a.source}: {note}\n  {pdf} ({npages} pages), text {txt}")
+    print(f"{a.source}: {one_line(note)}\n  {pdf} ({npages} pages), text {txt}")
     blocks = []
     if a.section:
         blocks += ds.section(text, a.section, max_lines=a.lines)
@@ -76,9 +78,11 @@ def cmd_ds(a):
         blocks += ds.grep(text, a.grep, context=a.context)
         if not blocks:
             print(f"  no line matches /{a.grep}/")
+    if blocks:
+        print(QUOTED)
     for pg, lines in blocks[:a.max_blocks]:
         print(f"--- page {pg}")
-        print("\n".join(ln.rstrip() for ln in lines))
+        print(quoted("\n".join(lines)))
     if len(blocks) > a.max_blocks:
         print(f"... {len(blocks) - a.max_blocks} more blocks (--max-blocks)")
     return 0
@@ -119,7 +123,7 @@ def cmd_parts_search(a):
         hits, seen = partsearch.search(a.keyword, n=a.n, min_stock=a.min_stock, basic=a.basic, package=a.package,
                                        min_pitch=a.min_pitch, refresh=a.refresh)
     except fetch.FetchError as e:
-        print(f"parts search failed: {e}", file=sys.stderr)
+        print(f"parts search failed: {one_line(e)}", file=sys.stderr)
         return 2
     filt = [f for f, on in ((f"stock >= {a.min_stock}", a.min_stock), ("basic", a.basic),
                             (f"package ~ /{a.package}/", a.package), (f"pitch >= {a.min_pitch} mm", a.min_pitch)) if on]
