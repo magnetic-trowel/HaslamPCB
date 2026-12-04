@@ -19,3 +19,15 @@ def _fresh_budget_clock():
 @pytest.fixture(autouse=True)
 def _quantity_strict(monkeypatch):
     monkeypatch.setenv("HASLAM_QUANTITY_STRICT", "1")
+
+
+@pytest.fixture
+def work_budget(monkeypatch):
+    """Counted-work budgets for the test (HASLAM_BUDGET=work: CP-SAT bounded by its deterministic time on one worker),
+    so a time-bounded stage such as haslam.place.legalize ends at the same placement on an idle or a loaded host. In
+    wall-clock mode a 30 s legalize could end elsewhere under load (a rotated U1 failed the mask-bridge test once).
+    Test files whose assertions depend on where legalize ends use it: pytestmark = pytest.mark.usefixtures(...)."""
+    from haslam import budget
+    monkeypatch.setenv("HASLAM_BUDGET", "work")
+    budget._clock = None
+    yield

@@ -22,6 +22,9 @@ SOLAR = ("(A.NetName == '/CHG/SW1' && (B.NetName == '/PV/PV_G' || B.NetName == '
          "(B.NetName == '/CHG/SW1' && (A.NetName == '/PV/PV_G' || A.NetName == 'PV_IN'))")
 
 
+pytestmark = pytest.mark.usefixtures("work_budget")   # legalize ends at the same placement under any load
+
+
 def test_solar_small_condition_matches_the_net_pair_in_either_order():
     ast = parse(SOLAR)
     assert ast is not None and dru_cond.kinds(ast) == {"net"}

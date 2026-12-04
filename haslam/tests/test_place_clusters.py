@@ -4,6 +4,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from haslam.board.kicad_file import load
 from haslam.place import clusters
@@ -13,6 +14,9 @@ from haslam.place.problem import Problem
 from haslam.place.state import State, grid_violations
 
 FIXTURE = Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb"
+
+
+pytestmark = pytest.mark.usefixtures("work_budget")   # legalize ends at the same placement under any load
 
 
 def _problem():
