@@ -92,3 +92,41 @@ def test_secondary_verdict_uses_the_holm_corrected_p():
     assert t["cp1"]["p"] < 0.05 < t["cp1"]["p_holm"]
     assert t["cp1"]["verdict"] == "no significant difference"
     assert t["cp1_mean"]["p_holm"] == t["cp1_mean"]["p"]
+
+
+def _null_trial(rng, repos, per):
+    """No method effect: each repository moves all of its boards the same way, B up or down at random."""
+    a, b, cl = {}, {}, {}
+    for r in range(repos):
+        s = rng.choice((1, -1))
+        for k in range(per):
+            bd = f"r{r}b{k}"
+            cl[bd] = f"r{r}"
+            moved = rng.random() < 0.5
+            a[bd], b[bd] = (not moved or s < 0), (not moved or s > 0)
+    return a, b, cl
+
+
+def test_boards_of_one_repository_do_not_count_as_independent():
+    import random
+    rng = random.Random(1)
+    n = 300
+    by_repo = by_board = 0
+    for t in range(n):
+        a, b, cl = _null_trial(rng, 12, 8)
+        r = stats.paired(a, b, clusters=cl, binary=True, seed=t)
+        assert r["test"] == "sign-flip by cluster" and r["clusters"] == 12
+        by_repo += r["p"] < 0.05
+        by_board += stats.paired(a, b, binary=True, seed=t)["p"] < 0.05
+    assert by_board / n > 0.2          # the board-level test rejects a true null far too often
+    assert by_repo / n < 0.08          # the repository-level one holds its 5 %
+
+
+def test_one_board_per_repository_keeps_the_board_level_tests():
+    a = {f"b{i}": i < 3 for i in range(10)}
+    b = {f"b{i}": i < 9 for i in range(10)}
+    cl = {k: "repo-" + k for k in a}
+    r = stats.paired(a, b, clusters=cl, binary=True)
+    assert r["test"] == "mcnemar" and r["p"] == stats.paired(a, b, binary=True)["p"]
+    assert stats.paired({k: float(v) for k, v in a.items()}, {k: float(v) for k, v in b.items()},
+                        clusters=cl)["test"] == "sign-flip"
