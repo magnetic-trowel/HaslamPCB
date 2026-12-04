@@ -1715,11 +1715,15 @@ class FastAnnealer:
             if v < 0.7 or len(m.layouts) < 2:
                 q = rng.choice((1, 2, 3))
                 out = []
+                PX, PY = AX, AY
+                if i in self.rigid:     # about the middle of its members (see anneal.Annealer._macro_move)
+                    PX = int(round(sum(int(E.X[j]) for j in mem) / len(mem)))
+                    PY = int(round(sum(int(E.Y[j]) for j in mem) / len(mem)))
                 for j in mem:
-                    dx, dy = int(E.X[j]) - AX, int(E.Y[j]) - AY
+                    dx, dy = int(E.X[j]) - PX, int(E.Y[j]) - PY
                     for _ in range(q):
                         dx, dy = dy, -dx
-                    out.append((AX + dx, AY + dy, self.P.parts[j].turn[int(E.K[j])][q]))
+                    out.append((PX + dx, PY + dy, self.P.parts[j].turn[int(E.K[j])][q]))
                 return mem, out, "macro_rotate"
             lay = m.layouts[rng.randrange(len(m.layouts))]
             q = quarter_turns(self.P.parts[A], int(E.K[A]), lay.offsets[A][2])

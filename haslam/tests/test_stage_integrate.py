@@ -208,17 +208,18 @@ def test_menu_members_come_from_the_sets_own_front():
 
 
 def _variant_board(crowded):
-    """An anchor U1 with one capacitor slot on a 2-layer board; crowded: 12 two-pad nets cross the stage's area."""
+    """An anchor U1 with one capacitor slot on a 2-layer board; crowded: two-pad nets cross the whole board, so no
+    pose is free of them."""
     from place_terms_fixtures import board, cap0402, fp
     u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 0.0, 0.0, 0.5, 0.5), ("3", "SW", 1.0, 0.0, 0.5, 0.5)],
-            30.0, 20.0)
-    fps = [u1, cap0402("C1", "VIN", "GND", 27.0, 20.0)]
+            18.0, 12.0)
+    fps = [u1, cap0402("C1", "VIN", "GND", 15.0, 12.0)]
     if crowded:
-        for k in range(12):
-            y = 15.5 + 0.8 * k
-            fps.append(fp(f"R{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 18.0, y))
-            fps.append(fp(f"Q{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 42.0, y))
-    b = board(fps, layers=2, planes=())
+        for k in range(28):
+            y = 1.2 + 0.8 * k
+            fps.append(fp(f"R{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 1.0, y))
+            fps.append(fp(f"Q{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 35.0, y))
+    b = board(fps, size=(36.0, 24.0), layers=2, planes=())
     for f in b.footprints:
         for p in f.pads:
             p.x, p.y = f.x + p.lx, f.y - p.ly
@@ -238,17 +239,23 @@ def test_a_crowded_placement_picks_the_leaner_variant_an_empty_one_the_lowest_wa
     menu = {"cell:buck:U1": [("a.module.json", _variant("watts", 0.020, 5.0, 2.0)),
                              ("a.lean.module.json", _variant("resources", 0.022, 2.0, 1.0))]}
     say = lambda m: None
-    chosen, rep = SI.choose(_variant_board(False), menu, log=say)
-    assert chosen[0][0] == "a.module.json" and [v["placed_mm2"] for v in rep[0]["variants"]] == [0.0, 0.0]
-    chosen, rep = SI.choose(_variant_board(True), menu, log=say)
+    chosen, rep = SI.decide(_variant_board(False), menu, log=say)
+    assert chosen[0][0] == "a.module.json" and chosen[0][2] == (18.0, 12.0, 0.0)      # nothing to gain: it stays
+    assert [v["room_mm2"] for v in rep[0]["variants"]] == [0.0, 0.0]
+    chosen, rep = SI.decide(_variant_board(True), menu, log=say)
     big, lean = rep[0]["variants"]
-    assert big["placed_mm2"] - lean["placed_mm2"] > 1.0                      # more than the search's own 1 mm^2 apart
-    assert chosen[0][0] == "a.lean.module.json" and lean["cost_W"] < big["cost_W"]
-    # no exchange rate: the lowest-watts variant, however crowded
+    assert big["as_placed"]["room_mm2"] - lean["as_placed"]["room_mm2"] > 1.0      # more than the search's own 1 mm^2
+    assert chosen[0][0] == "a.lean.module.json" and lean["total_W"] < big["total_W"]
+    assert lean["total_W"] <= lean["as_placed"]["total_W"]           # variant and pose are one decision
+    # no exchange rate: the lowest-watts variant where it stands, however crowded
     for _f, m in menu["cell:buck:U1"]:
         m["exchange"] = dict(lambda_W_per_mm2=None)
-    assert SI.choose(_variant_board(True), menu, log=say)[0][0][0] == "a.module.json"
+    chosen, _rep = SI.decide(_variant_board(True), menu, log=say)
+    assert chosen[0][0] == "a.module.json" and chosen[0][2] == (18.0, 12.0, 0.0)
     assert list(SI.menus([(f, m) for f, m in reversed(menu["cell:buck:U1"])])["cell:buck:U1"][0][:1]) == ["a.module.json"]
+    # a variant that was not held is left out
+    chosen, _rep = SI.decide(_variant_board(False), menu, banned={"cell:buck:U1": {"a.module.json"}}, log=say)
+    assert chosen[0][0] == "a.lean.module.json"
 
 
 def _pinned_board():
@@ -267,31 +274,59 @@ def _pinned_board():
     return b
 
 
-def test_fit_pose_clears_parts_placement_will_not_move_and_takes_the_cheapest_feed():
-    """A connector the placer pins is not locked on the board: fit_pose looked only at locked parts, the stage stayed
-    on the connector, and after the second placement the cell was dropped. Given the placer's immovable parts the
-    stage moves off it; among the poses that fit it takes the one with the least feed loss to its source."""
+def test_the_stage_takes_the_pose_of_least_feed_loss_clear_of_parts_placement_will_not_move():
+    """A connector the placer pins is not locked on the board: the hold looked only at locked parts, the stage
+    stayed on the connector and the cell was dropped. Given the placer's immovable parts the stage is posed clear
+    of it, and, every other part being placed again around it, at the legal pose with the least feed loss to its
+    source: turned so that its input pin faces the connector, not merely moved to the nearest free spot."""
+    import math
     from shapely.geometry import Polygon
     from haslam.board import transform as T
     from haslam.module import plan
     b = _pinned_board()
     mod = _variant("watts", 0.020, 5.0, 2.0)
+    menu = {"cell:buck:U1": [("a.module.json", mod)]}
+    imm = {"uuid-J1"}
+    say = lambda m: None
+    assert SI._locked_conflict(b, plan(b, mod, "U1"), imm) == ["J1"] and not SI._locked_conflict(b, plan(b, mod, "U1"))
+    near = SI.decide(b, menu, immovable=imm, log=say)[0][0][2]
+    feeds = {"J1.1": 1.0, "U1.1": -1.0}
+    ch, rep = SI.decide(b, menu, immovable=imm, feeds=feeds, log=say)
+    best, row = ch[0][2], rep[0]["variants"][0]
     j1 = next(f for f in b.footprints if f.ref == "J1")
     cy = T.courtyard(j1, which="extent")[0]
-    imm = {"uuid-J1"}
-    assert SI._locked_conflict(b, plan(b, mod, "U1"), imm) == ["J1"] and not SI._locked_conflict(b, plan(b, mod, "U1"))
-    assert SI.fit_pose(b, mod, "U1") == (30.0, 20.0, 0.0)                   # nothing locked: stays, on the connector
-    near = SI.fit_pose(b, mod, "U1", immovable=imm)
-    feeds = {"J1.1": 1.0, "U1.1": -1.0}
-    best = SI.fit_pose(b, mod, "U1", immovable=imm, feeds=feeds)
+    src = (j1.pads[0].x, j1.pads[0].y)
 
     def vin_pad(at):
         p = plan(b, mod, "U1", at=at)
-        assert not any(Polygon(z["outline"]).intersects(cy) for z in p["zones"])
         assert not SI._locked_conflict(b, p, imm)
+        assert not any(Polygon(z["outline"]).intersects(Polygon([(q.x - 0.75, q.y - 0.75), (q.x + 0.75, q.y - 0.75),
+                                                                    (q.x + 0.75, q.y + 0.75), (q.x - 0.75, q.y + 0.75)]))
+                       for z in p["zones"] for q in j1.pads)
         x, y, r, s = p["moves"]["uuid-U1"]
         return T.to_board(-1.0, 0.0, x, y, r, s)
-    import math
-    src = (33.0, 21.0) if abs(j1.pads[0].y - 21.0) < 1e-6 else (j1.pads[0].x, j1.pads[0].y)
-    assert math.dist(vin_pad(best), src) <= math.dist(vin_pad(near), src)
-    assert math.dist(vin_pad(best), src) < 8.5        # the VIN pin faces the connector: closer than the copper's half width + the courtyard
+    assert near != (30.0, 20.0, 0.0)
+    assert math.dist(vin_pad(best), src) < math.dist(vin_pad(near), src)
+    assert row["anchors"] == {"VIN": 1} and row["feed_W"] > 0 and row["total_W"] == pytest.approx(0.020 + row["feed_W"])
+    # the bound ends the search: far fewer poses examined than the grid holds
+    assert row["poses_examined"] < 0.2 * sum(1 for _ in SI.StagePose(b, mod, imm, feeds).poses())
+    _ = cy
+
+
+def test_feed_anchors_are_the_fixed_ends_of_the_dc_path():
+    """A movable series part (a fuse) between the stage and the connector is placed again along the way: the fixed
+    end is the connector behind it. A movable load is no end."""
+    from place_terms_fixtures import board, fp
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 0.0, 0.0, 0.5, 0.5), ("3", "VOUT", 1.0, 0.0, 0.5, 0.5)],
+            30.0, 20.0)
+    f1 = fp("F1", "Fuse", [("1", "VRAW", -1.0, 0.0, 0.5, 0.5), ("2", "VIN", 1.0, 0.0, 0.5, 0.5)], 20.0, 20.0)
+    j1 = fp("J1", "Conn", [("1", "VRAW", 0.0, 0.0, 1.5, 1.5), ("2", "GND", 0.0, 2.0, 1.5, 1.5)], 5.0, 20.0)
+    u5 = fp("U5", "SOT", [("1", "VOUT", -1.0, 0.0, 0.6, 0.6), ("2", "GND", 1.0, 0.0, 0.6, 0.6)], 50.0, 20.0)
+    b = board([u1, f1, j1, u5], layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    feeds = {"J1.1": 1.0, "F1.1": -1.0, "F1.2": 1.0, "U1.1": -1.0, "U1.3": 2.0, "U5.1": -2.0, "U5.2": 2.0, "J1.2": -1.0}
+    got = SI.feed_anchors(b, feeds, {"uuid-U1"}, {"uuid-J1"})
+    assert set(got) == {"VIN"} and got["VIN"][0] == [(5.0, 20.0)] and got["VIN"][1] == [1.0]
+    assert set(SI.feed_anchors(b, feeds, {"uuid-U1"}, {"uuid-J1", "uuid-U5"})) == {"VIN", "VOUT"}

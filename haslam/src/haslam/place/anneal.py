@@ -705,11 +705,17 @@ class Annealer:
         if u < 0.7 or len(m.layouts) < 2:
             q = rng.choice((1, 2, 3))
             out = []
+            PX, PY = AX, AY
+            if getattr(m, "rigid", False):
+                # a rigid macro (a held power stage) turns about the middle of its members, so it stays where it is
+                # and swings into its neighbours as little as a turn can; about the anchor a turn is almost never
+                # accepted (0.2 % on split B: the members land on the parts beside the macro)
+                PX, PY = int(round(sum(self.X[i] for i in mem) / len(mem))), int(round(sum(self.Y[i] for i in mem) / len(mem)))
             for i in mem:
-                dx, dy = self.X[i] - AX, self.Y[i] - AY
+                dx, dy = self.X[i] - PX, self.Y[i] - PY
                 for _ in range(q):
                     dx, dy = dy, -dx      # KiCad +90 degrees, y down
-                out.append((AX + dx, AY + dy, self.P.parts[i].turn[self.K[i]][q]))
+                out.append((PX + dx, PY + dy, self.P.parts[i].turn[self.K[i]][q]))
             return tuple(mem), out, "macro_rotate"
         lay = m.layouts[rng.randrange(len(m.layouts))]
         # the macro's current turn: the anchor's rotation relative to the layout's
