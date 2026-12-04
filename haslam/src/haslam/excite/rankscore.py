@@ -4,8 +4,9 @@
 
     python -m haslam.excite.rankscore BOARD.kicad_pcb --score-out OUT.json [--parts rail,cell]
 
-Writes {"score": [..], "parts": {..}}, lower better, compared element by element (restart.py: the first element that
-differs by more than the margin decides):
+Writes {"score": [..], "log": [..], "parts": {..}}, lower better, compared element by element (restart.py: the
+first element that differs by more than the margin decides; "log" flags the elements that are sums of logarithms,
+whose difference is compared with ln(1 + margin) instead of their ratio with the margin):
 - rail: the worst rail resistance in mOhm of the routed copper (haslam.route.critical_recheck.board_physics "_rails",
   the joint scorecard's worst_rail_mohm): power copper drawn narrow or long reads high (obd-solar FRICTION #55, W4);
 - cell: haslam.excite.cellquote's score (sum over the cells of ln L + ln R of the hot-loop window);
@@ -45,6 +46,7 @@ def refplane(path):
 
 
 PARTS = dict(rail=rail_mohm, cell=cell_score, refplane=refplane)
+LOG_PARTS = {"cell"}          # sums of logarithms: restart.py compares their difference, not their ratio
 
 
 def main(argv=None):
@@ -64,7 +66,7 @@ def main(argv=None):
         except Exception as e:  # noqa: BLE001 - an unmeasured part is null, never a crash of the portfolio
             parts[n] = None
             parts[f"{n}_error"] = f"{type(e).__name__}: {e}"[:300]
-    out = dict(score=[parts.get(n) for n in names], parts=parts)
+    out = dict(score=[parts.get(n) for n in names], log=[n in LOG_PARTS for n in names], parts=parts)
     with open(a.score_out, "w") as f:
         json.dump(out, f)
     print(json.dumps(out))
