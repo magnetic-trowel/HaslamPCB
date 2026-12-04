@@ -3,7 +3,7 @@
 """Candidate fix for seg_mut's floor: floor the distance to the SEGMENT (rho^2 >= a2 - e^2, e = axial overshoot), compare on the t6 cases."""
 import math, numpy as np
 from haslam.physics.jit import PY, GAUSS
-import t6_floor as T   # prints the baseline table again
+import bug_seg_mut_floor as T   # prints the baseline table again
 def seg_mut_fix(ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, a2, ng, gt, gw):
     ux,uy,uz=bx-ax,by-ay,bz-az; la=math.sqrt(ux*ux+uy*uy+uz*uz)
     wx,wy,wz=dx-cx,dy-cy,dz-cz; lv=math.sqrt(wx*wx+wy*wy+wz*wz)
