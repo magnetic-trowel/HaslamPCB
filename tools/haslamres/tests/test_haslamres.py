@@ -703,33 +703,80 @@ def test_no_task_cache_before_deterministic_preparation(tmp_path, monkeypatch):
     assert len(runs2) == 2
 
 
-def test_publish_numba_cache_adds_missing_kernels_only(tmp_path, monkeypatch):
-    """The kernels a method compiled in its work dirs fill the warm cache its template names; kernels
-    the cache already has are left as they are, and a template without one publishes nothing."""
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    cache = tmp_path / "home" / ".cache" / "haslambench" / "numba-x-1234567"
-    sub = "place_0123abcd"
-    run = tmp_path / "results" / "cmd-m1"
-    for d in (run / "attempt-0" / "numba", run / "attempt-0" / "restarts" / "k1" / "numba"):
-        (d / sub).mkdir(parents=True)
-        for f in ("engine.step-40.py312.nbi", "engine.step-40.py312.1.nbc", "engine.step-40.py312.2.nbc",
-                  "engine.cost-[a]-9.py312.nbi", "engine.cost-[a]-9.py312.1.nbc"):
-            (d / sub / f).write_text(f + str(d))
-    (cache / sub).mkdir(parents=True)
-    (cache / sub / "engine.cost-[a]-9.py312.nbi").write_text("old")
-    m = dict(id="m1", recipe=dict(runner=dict(template="cp -r $HOME/.cache/haslambench/numba-x-1234567 numba 2>/dev/null; "
-                                                     "env NUMBA_CACHE_DIR=$PWD/numba {py:haslam} -m haslam.joint.cli run")))
-    assert haslamres.publish_numba_cache(m, run) == 1
-    assert sorted(p.name for p in (cache / sub).iterdir()) == [
-        "engine.cost-[a]-9.py312.nbi", "engine.step-40.py312.1.nbc", "engine.step-40.py312.2.nbc", "engine.step-40.py312.nbi"]
-    assert (cache / sub / "engine.cost-[a]-9.py312.nbi").read_text() == "old"
-    assert haslamres.publish_numba_cache(m, run) == 0
-    # a kernel another job is publishing (its claim is there) is left to that job
-    (cache / sub / "engine.step-40.py312.nbi").unlink()
-    (cache / sub / "engine.step-40.py312.claim").touch()
-    assert haslamres.publish_numba_cache(m, run) == 0
-    assert not (cache / sub / "engine.step-40.py312.nbi").exists()
-    assert haslamres.publish_numba_cache(dict(id="m2", recipe=dict(runner=dict(template="haslam route"))), run) == 0
+def test_a_task_cache_entry_that_does_not_match_its_stamp_is_not_used(tmp_path, monkeypatch):
+    """A cached task was copied whenever its folder had a task.json: a planted or altered entry (another input
+    board) was used as it stood, the step shown as `cached`."""
+    call, runs = _fake_prepare(tmp_path, monkeypatch)
+    call("job1")
+    entry = next((tmp_path / "cache").iterdir())
+    (entry / "route" / "input" / "board.kicad_pcb").write_text("(kicad_pcb planted)")
+    t2, s2 = call("job2")
+    assert len(runs) == 2 and "cached" not in s2["prepare"]
+    assert (t2 / "route" / "input" / "board.kicad_pcb").read_text() == "(kicad_pcb)\n"
+    (entry / haslamres.CACHE_STAMP).unlink()       # an entry nobody stamped
+    t3, s3 = call("job3")
+    assert len(runs) == 3 and "cached" not in s3["prepare"]
+    t4, s4 = call("job4")                          # prepared afresh, stamped again: copied
+    assert len(runs) == 3 and s4["prepare"]["cached"] and not (t4 / haslamres.CACHE_STAMP).exists()
+
+
+def test_a_different_content_for_a_recorded_task_fails_instead_of_overwriting(tmp_path, monkeypatch):
+    import json
+    import pytest
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    (tmp_path / "boards" / "b1" / "tasks" / "t1").mkdir(parents=True)
+    monkeypatch.setattr(haslamres, "harness_task_spec", lambda hc: 11)
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:aaa")
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:aaa")
+    with pytest.raises(SystemExit, match="tampered"):
+        haslamres.record_content("b1", "t1", "h" * 40, "v1:bbb")
+    assert json.loads((tmp_path / "boards" / "b1" / "tasks" / "t1" / "content.json").read_text()) == {"h" * 40: "v1:aaa"}
+    monkeypatch.setattr(haslamres, "harness_task_spec", lambda hc: 9)   # random uuids: a new preparation differs
+    haslamres.record_content("b1", "t1", "h" * 40, "v1:bbb")
+    assert haslamres.contents_of("b1", "t1") == {"h" * 40: "v1:bbb"}
+
+
+def test_user_tmp_is_refused_unless_this_users_own_private_directory(tmp_path, monkeypatch):
+    """/var/tmp is shared: another user could make /var/tmp/$USER (or a link there) first and own the task cache."""
+    import os
+    import pytest
+    monkeypatch.setattr(haslamres, "VAR_TMP", tmp_path)
+    monkeypatch.setenv("USER", "u")
+    monkeypatch.delenv("HASLAMRES_TASK_CACHE", raising=False)
+    d = haslamres.task_cache_root()
+    assert d == tmp_path / "u" / "haslamres-task-cache"
+    assert all(p.stat().st_mode & 0o777 == 0o700 for p in (d, d.parent))
+    assert haslamres.user_tmp("haslamres-task-cache") == d     # again: as it is
+    d.chmod(0o755)                                             # readable by others: harmless
+    assert haslamres.user_tmp("haslamres-task-cache") == d
+    d.chmod(0o777)
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("haslamres-task-cache")
+    d.rmdir()
+    (tmp_path / "elsewhere").mkdir(mode=0o700)
+    d.symlink_to(tmp_path / "elsewhere")
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("haslamres-task-cache")
+    monkeypatch.setenv("USER", "v")
+    (tmp_path / "v").symlink_to(tmp_path / "elsewhere")       # another user's link at /var/tmp/$USER
+    with pytest.raises(SystemExit, match="refused"):
+        haslamres.user_tmp("x")
+    if os.getuid() == 0:                                       # made by another user first
+        monkeypatch.setenv("USER", "w")
+        (tmp_path / "w").mkdir(mode=0o700)
+        os.chown(tmp_path / "w", 12345, 12345)
+        with pytest.raises(SystemExit, match="refused"):
+            haslamres.user_tmp("x")
+    monkeypatch.setenv("HASLAMRES_TASK_CACHE", "off")
+    assert haslamres.task_cache_root() is None
+
+
+def test_jobs_never_fill_a_numba_cache_from_method_output():
+    """haslamres copied the numba kernels (.nbi/.nbc: pickles plus native code) a sandboxed method left in its kept work
+    dirs into the shared cache its template named, which later jobs of other methods load outside the sandbox. Caches
+    come from experiments/warm-numba.sh only; jobs neither keep work dirs nor read kernels from them."""
+    src = Path(haslamres.__file__).read_text()
+    assert ".nbi" not in src and ".nbc" not in src and "--keep-work" not in src
 
 
 def test_plan_chunks_fits_each_job_in_the_queues_timeout():
@@ -746,59 +793,6 @@ def test_plan_chunks_fits_each_job_in_the_queues_timeout():
     # small boards keep the 2-5 jobs of before
     small = {f"m{i}": 900 for i in range(6)}
     assert len(K.plan_chunks(need, small, 3600)) == K.CHUNKS_MIN
-
-
-def _numba_python():
-    """A Python with numba: this one, or $HASLAM_TEST_NUMBA_PYTHON (e.g. a haslam venv's)."""
-    import os
-    import subprocess
-    for py in (sys.executable, os.environ.get("HASLAM_TEST_NUMBA_PYTHON")):
-        if py and subprocess.run([py, "-c", "import numba"], capture_output=True).returncode == 0:
-            return py
-    return None
-
-
-def test_second_job_loads_kernels_the_first_compiled(tmp_path, monkeypatch):
-    """Two jobs of one method, laid out as haslambench leaves a command run with --keep-work: the first
-    compiles into its work dir's numba copy, finish_numba_cache publishes the kernels to the named cache
-    and deletes the work dirs, and the second job's copy of that cache loads the kernel instead of
-    compiling it. Before 2026-11-21 haslambench deleted the work dirs before haslamres looked, so the named
-    cache was never made and every job compiled."""
-    import os
-    import shutil
-    import subprocess
-    import pytest
-    py = _numba_python()
-    if py is None:
-        pytest.skip("no Python with numba (set HASLAM_TEST_NUMBA_PYTHON)")
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    code = tmp_path / "code"
-    code.mkdir()
-    (code / "kern.py").write_text("import numba\n\n@numba.njit(cache=True)\ndef f(x):\n    return x * 2 + 1\n")
-    tpl = ("cp -r $HOME/.cache/haslambench/numba-t-1234567 numba 2>/dev/null; "
-           "env NUMBA_CACHE_DIR=$PWD/numba {py:haslam} -m haslam.joint.cli run")
-    m = dict(id="m1", recipe=dict(runner=dict(template=tpl)))
-    assert haslamres.numba_keep_work(m) == ["--keep-work"]
-    assert haslamres.numba_keep_work(dict(id="m2", recipe=dict(runner=dict(template="haslam route")))) == []
-    named = tmp_path / "home" / ".cache" / "haslambench" / "numba-t-1234567"
-
-    def job(n):
-        rdir = tmp_path / f"job{n}" / "results" / "cmd-m1"
-        work = rdir / "mm1" / "joint-fixed" / "board" / "attempt-0" / "work"
-        work.mkdir(parents=True)
-        if named.is_dir():
-            shutil.copytree(named, work / "numba")
-        out = subprocess.run([py, "-c", "import kern; kern.f(3); s = kern.f.stats; print(len(s.cache_hits), len(s.cache_misses))"],
-                             cwd=code, env=dict(os.environ, NUMBA_CACHE_DIR=str(work / "numba"), PYTHONPATH=str(code)),
-                             capture_output=True, text=True, check=True).stdout.split()
-        added = haslamres.finish_numba_cache(m, rdir)
-        assert not work.exists()
-        return [int(x) for x in out], added
-
-    (hits, misses), added = job(1)
-    assert (hits, misses, added) == (0, 1, 1)
-    (hits, misses), added = job(2)
-    assert (hits, misses, added) == (1, 0, 0)
 
 
 def test_keep_drc_reports_keeps_placement_and_routing_reports_and_never_overwrites(tmp_path):

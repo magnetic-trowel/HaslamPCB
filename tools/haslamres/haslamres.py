@@ -27,7 +27,6 @@ Store (default ~/haslam-baselines, $HASLAM_RESULTS): see tools/haslamres/README.
 """
 import argparse
 import csv
-import glob
 import gzip
 import hashlib
 import json
@@ -38,6 +37,7 @@ import resource
 import shutil
 import signal
 import sqlite3
+import stat
 import statistics
 import subprocess
 import sys
@@ -490,8 +490,14 @@ def contents_of(bid, tid):
 
 
 def record_content(bid, tid, harness, content):
+    """Record the content of task tid as harness prepared it. From DETERMINISTIC_SPEC on a harness prepares one task
+    the same every time, so a different content is a corrupt or planted preparation: refused, never recorded over."""
     p = board_dir(bid) / "tasks" / tid / "content.json"
-    if content and p.parent.is_dir() and contents_of(bid, tid).get(harness) != content:
+    old = contents_of(bid, tid).get(harness)
+    if old and content and old != content and (harness_task_spec(harness) or 0) >= DETERMINISTIC_SPEC:
+        raise SystemExit(f"{bid}: task {tid} as {harness[:7]} prepares it has content {content}, not the {old} recorded: "
+                         "the preparation is corrupt or was tampered with")
+    if content and p.parent.is_dir() and old != content:
         write_json(p, dict(contents_of(bid, tid), **{harness: content}))
 
 
@@ -1029,7 +1035,8 @@ def cmd_sprint(a):
             raise SystemExit(f"refused: at {tag[:7]} without --set the arm is the control itself.\n"
                              "Do this: give --commit (the tag plus one change, pushed) or --set KEY=VALUE.")
         label = f"{a.name}{'-' + arm if arm else ''}"
-        # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it)
+        # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it;
+        # warm it with experiments/warm-numba.sh, jobs never fill it)
         own = ((ctl.get("code") or {}).get("haslam") or {}).get("commit") or tag   # the control's haslam (a stored arm's: not the tag)
         template = ctl["recipe"]["runner"]["template"].replace(f"numba-default-{own[:7]}", f"numba-default-{commit[:7]}") + sets
         fork = getattr(a, "fork", None)
@@ -1347,82 +1354,6 @@ def cmd_job(a):
     return 0
 
 
-NUMBA_CACHE_RE = re.compile(r"\$HOME/\.cache/haslambench/(numba-[A-Za-z0-9._-]+)")
-
-
-def publish_numba_cache(m, rdir, log=None):
-    """Keep the numba kernels a command method compiled in its work dirs (rdir) in the warm cache its
-    template names ($HOME/.cache/haslambench/numba-NAME, copied to $PWD/numba before haslam runs), adding
-    only kernels the cache lacks. numba compiles a kernel on its first call unless the cache has it;
-    a named cache that was never warmed (`cp -r` fails silently) made every haslam process of every job
-    compile from scratch (about 110 CPU seconds per haslam.joint.cli run). Kernels
-    are keyed by their source file's path and mtime, so one checkout's kernels never load for
-    another's. A kernel is its index (.nbi) and the data files (.N.nbc) it names, and numba loads a
-    data file by name without checking its signature, so a kernel's files must all come from one run:
-    a publisher claims the kernel (an exclusive .claim file) and skips it when another holds the claim
-    or the index is there. Data files go first and the index last, each written to a temporary name
-    and renamed, so a job copying the cache meanwhile sees a kernel whole or not at all."""
-    names = NUMBA_CACHE_RE.findall(m["recipe"]["runner"].get("template") or "")
-    if not names or not rdir.is_dir():
-        return 0
-    added = 0
-    for name in dict.fromkeys(names):
-        dst = Path.home() / ".cache" / "haslambench" / name
-        for nbi in sorted(rdir.rglob("*.nbi")):
-            to = dst / nbi.parent.name
-            if (to / nbi.name).exists():
-                continue
-            stem = nbi.name[:-len(".nbi")]
-            claim = to / f"{stem}.claim"
-            try:
-                to.mkdir(parents=True, exist_ok=True)
-                os.close(os.open(claim, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
-            except FileExistsError:
-                continue
-            except OSError as e:
-                if log:
-                    with open(log, "a") as fh:
-                        fh.write(f"numba cache {name}: could not add {nbi.name}: {e}\n")
-                break
-            try:
-                if (to / nbi.name).exists():   # published between the check above and the claim
-                    continue
-                for f in [*sorted(nbi.parent.glob(glob.escape(stem) + ".*.nbc")), nbi]:
-                    tmp = to / f"{f.name}.tmp{os.getpid()}"
-                    shutil.copyfile(f, tmp)
-                    os.replace(tmp, to / f.name)
-                added += 1
-            except OSError as e:
-                if log:
-                    with open(log, "a") as fh:
-                        fh.write(f"numba cache {name}: could not add {nbi.name}: {e}\n")
-                break
-            finally:
-                claim.unlink(missing_ok=True)
-    if added and log:
-        with open(log, "a") as fh:
-            fh.write(f"numba cache {', '.join(names)}: added {added} kernel(s) from {m['id']}\n")
-    return added
-
-
-def numba_keep_work(m):
-    """haslambench run flags for a method whose template names a numba cache: keep the attempts' work dirs,
-    where its haslam processes left the kernels they compiled ($PWD/numba), until finish_numba_cache has
-    read them. haslambench deletes them after scoring otherwise, and until 2026-11-21 it did so before
-    publish_numba_cache looked, so no named cache was ever filled."""
-    return ["--keep-work"] if NUMBA_CACHE_RE.search(m["recipe"]["runner"].get("template") or "") else []
-
-
-def finish_numba_cache(m, rdir, log=None):
-    """After a command method's run: publish its compiled kernels to its named numba cache, then delete
-    the attempts' work dirs that numba_keep_work kept (as haslambench would have). Returns kernels added."""
-    added = publish_numba_cache(m, rdir, log)
-    if numba_keep_work(m) and rdir.is_dir():
-        for w in rdir.glob("*/*/*/attempt-*/work"):
-            shutil.rmtree(w, ignore_errors=True)
-    return added
-
-
 def prep_harness(hc, exp_hc):
     """The harness that prepares the tasks a method of harness hc runs on in an experiment of harness
     exp_hc: its own, unless its task spec is older than the experiment's and the experiment's is 10 or
@@ -1441,31 +1372,66 @@ def _venv(hc):
 
 DETERMINISTIC_SPEC = 10   # prepare gives byte-identical task files from this task spec on (Task aliases)
 TASK_CACHE_GB = 20.0
+CACHE_STAMP = ".haslamres-sha256"   # a task cache entry's _tree_sha, written by _cache_put
+VAR_TMP = Path("/var/tmp")
+
+
+def user_tmp(name):
+    """/var/tmp/$USER/name, a directory only this user can write (made 0700 when missing). /var/tmp is shared: another
+    user could make /var/tmp/$USER, or a link there, first and own what a job later reads from it, so each level must be
+    a real directory of this user that nobody else can write. Anything else is refused."""
+    d = VAR_TMP
+    for part in (os.environ.get("USER") or str(os.getuid()), name):
+        d = d / part
+        try:
+            d.mkdir(mode=0o700)
+        except FileExistsError:
+            pass
+        st = d.lstat()
+        if not stat.S_ISDIR(st.st_mode) or st.st_uid != os.getuid() or st.st_mode & 0o022:
+            raise SystemExit(f"refused: {d} is a link, another user's, or writable by others, so it may hold what someone "
+                             f"else put there.\nDo this: remove it (or chown/chmod 0700 it if it is yours), then run again.")
+    return d
+
+
+def task_cache_root():
+    """The task cache: $HASLAMRES_TASK_CACHE, else user_tmp("haslamres-task-cache"); None when "off"."""
+    root = os.environ.get("HASLAMRES_TASK_CACHE")
+    return None if root in ("", "0", "off") else Path(root) if root else user_tmp("haslamres-task-cache")
 
 
 def task_cache_dir(bid, phc, inputs, src):
-    """Where a job keeps or finds the preparation of board bid by harness phc for these inputs:
-    $HASLAMRES_TASK_CACHE (default /var/tmp/$USER/haslamres-task-cache; "off" turns it off), one folder
-    per board files' content (src: the job's board folder), harness, inputs and KiCad. None when
+    """Where a job keeps or finds the preparation of board bid by harness phc for these inputs: one folder of
+    task_cache_root per board files' content (src: the job's board folder), harness, inputs and KiCad. None when
     off or when phc prepares with a task spec before DETERMINISTIC_SPEC (a copy would then not
     be what the job prepares itself)."""
-    root = os.environ.get("HASLAMRES_TASK_CACHE", str(Path("/var/tmp") / (os.environ.get("USER") or str(os.getuid()))
-                                                    / "haslamres-task-cache"))
     spec = harness_task_spec(phc)
-    if root in ("", "0", "off") or spec is None or spec < DETERMINISTIC_SPEC:
+    if spec is None or spec < DETERMINISTIC_SPEC:
+        return None
+    root = task_cache_root()
+    if root is None:
         return None
     h = hashlib.sha256(json.dumps([phc, sorted(inputs), kicad_version()]).encode())
     for f in sorted(Path(src).iterdir()):
         h.update(f"{f.name}\0{sha256_file(f)}\0".encode())
-    return Path(root) / f"{bid}.{h.hexdigest()[:20]}"
+    return root / f"{bid}.{h.hexdigest()[:20]}"
+
+
+def _tree_sha(d):
+    """sha256 of every file under d (path and content) but its CACHE_STAMP: what a task cache entry is checked against."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in Path(d).rglob("*") if p.is_file() and p != Path(d) / CACHE_STAMP):
+        h.update(f"{f.relative_to(d)}\0{sha256_file(f)}\0".encode())
+    return h.hexdigest()
 
 
 def _cache_put(task, cache):
-    """Copy a prepared task into the cache atomically, then trim the cache to $HASLAMRES_TASK_CACHE_GB
-    (default TASK_CACHE_GB), least recently used first. A failure only costs a later prepare."""
+    """Copy a prepared task into the cache atomically, stamped with its _tree_sha, then trim the cache to
+    $HASLAMRES_TASK_CACHE_GB (default TASK_CACHE_GB), least recently used first. A failure only costs a later prepare."""
     tmp = cache.with_name(f".{cache.name}.{os.getpid()}")
     try:
         shutil.copytree(task, tmp, ignore=shutil.ignore_patterns("roundtrip"))
+        (tmp / CACHE_STAMP).write_text(_tree_sha(tmp))
         os.replace(tmp, cache)
     except OSError:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1490,7 +1456,8 @@ def _cache_put(task, cache):
 def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
     """haslambench prepare-dir of the board with harness phc (once per job): (task directory or None, rc, timed out).
     A preparation another job made of the same board files, harness, inputs and KiCad is copied from the
-    task cache instead (task_cache_dir); the step then records `cached`."""
+    task cache instead (task_cache_dir) when its files still match the stamp _cache_put gave them; the step then
+    records `cached`. An entry that does not match is removed and the task prepared here."""
     _, venv = _venv(phc)
     work = ws / f"w-{phc[:8]}"
     task = work / "tasks" / bid
@@ -1503,12 +1470,19 @@ def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
                 with Step(step, steps):
                     shutil.rmtree(task, ignore_errors=True)
                     shutil.copytree(cache, task)
+                    stamp = task / CACHE_STAMP
+                    ok = stamp.is_file() and stamp.read_text() == _tree_sha(task)
+                    stamp.unlink(missing_ok=True)
+                if ok:
                     os.utime(cache)   # recently used
-                steps[step]["cached"] = str(cache)
-                print(f"{bid}: task prepared by {phc[:7]} copied from {cache}", flush=True)
-                return task, 0, False
+                    steps[step]["cached"] = str(cache)
+                    print(f"{bid}: task prepared by {phc[:7]} copied from {cache}", flush=True)
+                    return task, 0, False
+                print(f"{bid}: {cache} does not match its stamp: removed, prepared here", flush=True)
+                shutil.rmtree(cache, ignore_errors=True)
             except (OSError, shutil.Error):   # evicted by another job meanwhile: prepare it here
-                shutil.rmtree(task, ignore_errors=True)
+                pass
+            shutil.rmtree(task, ignore_errors=True)
         with Step(step, steps):
             rc, to = run_logged([venv / "bin" / "haslambench", "--workdir", work, "prepare-dir", "--dir", ws / "src",
                         "--board-glob", "board.kicad_pcb", "--only", bid, "--kinds", ",".join(inputs), "-j", "1",
@@ -1648,7 +1622,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                 probe, ro = ["--probe", p.get("probe", "cmd-probe"), "--probe-command", ptpl], list(dict.fromkeys(ro + pro))
             else:
                 probe = ["--probe", p["probe"]] if p.get("probe") else []
-            extra = [x for r_ in ro for x in ("--sandbox-ro", r_)] + probe + numba_keep_work(m)
+            extra = [x for r_ in ro for x in ("--sandbox-ro", r_)] + probe
             # the sandbox hides the corpus, and Apptainer refuses to start when a bind source is missing;
             # the method's code must be bound too (KiCad's Python runs its scripts)
             cenv = dict(genv, APPTAINER_BIND=",".join([str(ws), *map(str, ro)]))
@@ -1656,7 +1630,6 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                       "-k", str(k), "--timeout", str(method_timeout(m, row)), "--all", "--only", bid,
                                       "--name", f"cmd-{m['id']}", "-j", "1"], log, cenv,
                                 timeout=k * (method_timeout(m, row) + 1800) + 3600)
-            finish_numba_cache(m, work / "results" / f"cmd-{m['id']}", log)
     adirs = {}
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"

@@ -286,7 +286,7 @@ methods that are queued. Size the job's `--cpus` and `--mem` from the smoke's me
 ## Per board job
 
 1. **Preflight.** KiCad's Python must import pcbnew. If it can't, the job exits 75 and haslamq retries it; this is an infrastructure failure, not a board result.
-2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`.
+2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
 3. **Run.** Every missing method runs in one `haslambench run` (built-in adapters, interleaved) or one run per `--command` method. The human layout (the `reference` method) is scored once per board. The haslambench score becomes the run's DRC evaluation.
 4. **Physics.** `physics_board.py` runs haslam's routed module physics on each new run's scored board. The brief is built from the task input, so module ids pair with the human run.
 5. **Archive.** Run folders are written atomically, with bug records. If another experiment's job wrote the same run meanwhile, the first one is kept.
@@ -296,11 +296,12 @@ Settings for every job:
 - Freerouting gets `-Xmx` sized to the board (`java_heap=auto-v1`) and `-XX:ActiveProcessorCount=2`.
 - The harness tree has a 40 GB address-space cap.
 - Numba caches: a template that copies a warm cache before haslam runs (`cp -r $HOME/.cache/haslambench/numba-NAME
-  numba 2>/dev/null; env NUMBA_CACHE_DIR=$PWD/numba ...`) gets it filled by the job: after each method runs,
-  the kernels it compiled in its work dirs that the named cache lacks are added (`publish_numba_cache`). The
-  first jobs of a new checkout compile; later ones load. Kernels are keyed by source path and mtime, so a
-  cache serves only the checkout that made it. Without this, a cache nobody warmed made every haslam process
-  compile from scratch, about 110 CPU s per `haslam.joint.cli` run.
+  numba 2>/dev/null; env NUMBA_CACHE_DIR=$PWD/numba ...`) only reads it. Warm it before submitting, for the commit the
+  template runs (a sprint arm's is `numba-default-<commit7>`): `experiments/warm-numba.sh SHA NAME ROUTE_INPUT
+  JOINT_INPUT WORKDIR`. Kernels are keyed by source path and mtime, so a cache serves only the checkout that made it.
+  A cache nobody warmed makes every haslam process compile, about 110 CPU s per `haslam.joint.cli` run, inside its
+  time budget. Jobs never fill a cache from what a method left in its work dir: a cache index is a pickle plus native
+  code, so a method could plant code there that every later method naming the cache would load outside the sandbox.
 
 ## Step cache (A/B arms that share early steps)
 
