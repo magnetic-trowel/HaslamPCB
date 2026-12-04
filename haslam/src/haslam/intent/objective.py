@@ -71,7 +71,9 @@ KINDS = {
     "heat.track": ("K", "Temperature rise of the hottest track (IPC-2221) at each corner; scope names it."),
     "pickup.peak": ("V", "Peak noise the layout's copper couples from one aggressor (a switching cell, a clock, "
                     "an IC's core current) into one victim pin (feedback, analog, reset), switching fundamental "
-                    "plus edge: the layout's share only (routed minus ideal copper)."),
+                    "plus edge: the layout's share only (routed minus ideal copper). Its u is the pickup through "
+                    "what the pin responds to (haslam.excite.receivers: a loop's crossover, a threshold's margin); "
+                    "its reference the pin peak that receiver tolerates."),
     "supply.peak": ("V", "Peak noise on one IC's supply pin from one aggressor through the layout's copper."),
     "overshoot.peak": ("V", "Peak ring voltage of a switching cell's own loop (its copper inductance times di/dt "
                        "plus the fundamental): compare with the switch's voltage rating."),

@@ -403,6 +403,13 @@ Unrouted connections and timeouts are outcomes, not bugs: they are in `results.c
   ("not run by one"): finish both before concluding. Runs whose scorer failed (`score_error`)
   are left out too; rescore them. The code is `bench/src/haslambench/stats.py`, shared with
   `haslambench report`.
+- **Physics guard against the baseline** (report-only; `physics_guard_table`). The score has no physics term, so an
+  arm can gain cp1 or completion with worse loops. On attempt 0, over the boards where both arms have a valued physics
+  total (`physics_valued_total`) over the same number of measured modules: valued Σu A → B, B − A with a 95 % bootstrap
+  CI over repositories, a sign-flip p, the mean ratio B/A, boards ≥ 10 % worse / better, and the worst boards. The flag
+  fires when physics is worse (p < 0.05 or mean ratio > 1.10) while cp1, cpk or completion is better. Read it before
+  adopting a change; it changes no score or verdict. The stored control runs without operating facts, so the guard sees
+  what the evaluator measures from the board alone.
 - **CPU.** The method's own report (`restart.py`'s `work.cpu_s`) when it has one, else haslambench's
   rusage. Before the haslambench launcher became a subreaper, rusage lost everything inside the
   bwrap sandbox (bwrap exits without reaping its pid 1), so every `--command` run made with an

@@ -567,6 +567,28 @@ def summary_hazards(report, skip=()):
     return out
 
 
+def return_path_hazards(board, brief=None, deadline=None):
+    """haslam.physics.return_path on a routed board: voids under a net, layer changes without a return via or
+    across reference nets, judged at each net's edge rate. Returns (hazards, summary or None). Skipped (and said
+    so) when the board has no zone with a net, or less than MIN_RECHECK_S is left (KiCad refills the zones)."""
+    try:
+        if not any(getattr(z, "net", "") for z in board.zones):
+            return [], dict(skipped="no zone with a net: no reference plane to judge")
+        left = None if deadline is None else budget.clock().left(deadline)
+        if left is not None and left < MIN_RECHECK_S:
+            return ([H.make("return_path_skipped", "info", "data", f"Return paths not checked: {left:.0f} s left")],
+                    dict(skipped="time"))
+        from haslam.physics import return_path as RP
+        if not brief or not any(isinstance(d, dict) and 'edge' in d for d in (brief.get("nets") or {}).values()):
+            from haslam.circuit.brief import build
+            brief = build(board)
+        res = RP.analyze(board, brief=brief)
+        return RP.hazards(res), dict(res["summary"], findings=res["findings"][:40])
+    except Exception as e:      # noqa: BLE001 - a report is always written
+        return ([H.make("return_path_failed", "info", "data", f"Return paths not checked: {e}"[:200])],
+                dict(error=f"{type(e).__name__}: {e}"[:200]))
+
+
 # kinds of output: what the recheck leaves out. A placement is not routed: its opens and the
 # stubs of moved parts are the router's job, not a hazard of the placement.
 SKIP_BY_KIND = dict(place=("unconnected_items", "track_dangling", "via_dangling"))
@@ -578,6 +600,26 @@ def add_arguments(ap):
     ap.add_argument("--recheck", default="auto", choices=("auto", "on", "off"),
                     help="independent KiCad DRC of the output with the safety checks forced on; findings go to "
                          "the report's hazards (auto: when kicad-cli is found and time is left)")
+    ap.add_argument("--fail-on", default="none", choices=("none", "block", "warn"),
+                    help="exit 4 when the command would otherwise exit 0 but the report's hazards hold one at this "
+                         "severity or worse (block: the board would not work or not be buildable); default none: "
+                         "hazards are reported only")
+
+
+HAZARD_EXIT = 4
+
+
+def exit_status(report, a, code):
+    """`code`, or HAZARD_EXIT when it is 0 and the report's hazard_summary holds a hazard at or above
+    a.fail_on (none|block|warn). Before, hazards changed no exit status: a caller that read only the
+    status shipped a board its own report blocked (docs/research/physics-coverage-2612.md)."""
+    level = getattr(a, "fail_on", "none")
+    s = (report or {}).get("hazard_summary") or {}
+    if code != 0 or level == "none":
+        return code
+    if s.get("block", 0) > 0 or (level == "warn" and s.get("warn", 0) > 0):
+        return HAZARD_EXIT
+    return code
 
 
 def finish(report, output=None, project_board=None, kind="route", mode="auto", deadline=None, brief=None,
@@ -637,5 +679,9 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
             extra.append(H.make("pair_check_failed", "info", "data", f"Pair coupling not checked: {e}"[:200]))
     if out_board is not None:
         extra += edge_hazards(out_board, brief)
+    if kind == "route" and out_board is not None:
+        hz, rp = return_path_hazards(out_board, brief, deadline)
+        extra += hz
+        report["return_path"] = rp
     report["recheck"] = meta
     return H.finalize(report, extra=extra)

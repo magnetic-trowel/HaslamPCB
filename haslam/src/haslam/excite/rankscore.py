@@ -8,7 +8,11 @@ Writes {"score": [..], "parts": {..}}, lower better, compared element by element
 differs by more than the margin decides):
 - rail: the worst rail resistance in mOhm of the routed copper (haslam.route.critical_recheck.board_physics "_rails",
   the joint scorecard's worst_rail_mohm): power copper drawn narrow or long reads high (obd-solar FRICTION #55, W4);
-- cell: haslam.excite.cellquote's score (sum over the cells of ln L + ln R of the hot-loop window).
+- cell: haslam.excite.cellquote's score (sum over the cells of ln L + ln R of the hot-loop window);
+- refplane: haslam.physics.return_path's score, the sum of dV/V = L_x / (Z0 t_r) over the return-path findings (voids
+  under a net, layer changes without a return via or across reference nets, each at the net's edge rate); null when
+  the board has no reference fill to judge. Not in the default parts: name it (--parts rail,cell,refplane) for a
+  sprint arm until an A/B shows it picks better boards.
 A part that cannot be measured is null; restart.py then keeps the incumbent (no decision from a missing value)."""
 from __future__ import annotations
 
@@ -34,14 +38,20 @@ def cell_score(path):
     return score(quote_cells(path, log=lambda *a: None))
 
 
-PARTS = dict(rail=rail_mohm, cell=cell_score)
+def refplane(path):
+    from haslam.physics import return_path
+    r = return_path.analyze(path)
+    return None if r["summary"].get("no_reference_copper") else r["summary"]["score"]
+
+
+PARTS = dict(rail=rail_mohm, cell=cell_score, refplane=refplane)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m haslam.excite.rankscore", description=__doc__.split("\n\n")[0])
     ap.add_argument("board")
     ap.add_argument("--score-out", required=True)
-    ap.add_argument("--parts", default="rail,cell", help="comma-separated, in order: rail, cell")
+    ap.add_argument("--parts", default="rail,cell", help="comma-separated, in order: rail, cell, refplane")
     a = ap.parse_args(argv)
     names = [p.strip() for p in a.parts.split(",") if p.strip()]
     bad = [p for p in names if p not in PARTS]

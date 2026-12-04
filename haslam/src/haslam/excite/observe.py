@@ -128,7 +128,7 @@ def observers(bd, brief, sources):
                     vref = (st.get("divider") or {}).get("vref_V") or 1.0
                     bound = frac * vref if cls == "feedback" else frac * (3.3 if cls == "reset" else 1.0)
                     out.append(Observer(f"victim:{cls}:{tok}", "victim", bd.ic_nodes[ref]["g"], net, None, tok,
-                                        bound, why, "prior", dict(net=net, cls=cls)))
+                                        bound, why, "prior", dict(net=net, cls=cls, divider=st.get("divider"))))
     conn_gnd = connector_grounds(bd)
     refs = sorted(conn_gnd)
     for i in range(len(refs)):
@@ -232,6 +232,52 @@ def _ref(tok):
     return tok.rsplit(".", 1)[0] if tok and "." in tok else None
 
 
+def rate_victims(obs, P, L, bd, brief, srcs, intent=None):
+    """Each victim observer judged by what its pin responds to (haslam.excite.receivers): its Receiver in
+    o.meta["rx"], its parameters in the ledger L and in every source's parameters P (sampled at their corners).
+    A victim pad that is no receiver (a ground, supply or output pin) is dropped. Returns the kept observers."""
+    from . import receivers as RX
+    uuid = {u: p["ref"] for u, p in (brief.get("parts") or {}).items()}
+    cell_src = {}
+    for st in brief.get("structures") or []:
+        if st.get("kind") == "commutation_cell" and uuid.get(st.get("controller")):
+            name = f"cell:{st['id']}"
+            if any(s.name == name for s in srcs):
+                cell_src.setdefault(uuid[st["controller"]], name)
+
+    def cell_of(ref):
+        return cell_src.get(ref)
+
+    def f_sw_of(ref):
+        n = cell_src.get(ref)
+        return (P.get(n) or {}).get("f_sw") if n else None
+    out = []
+    for o in obs:
+        if o.kind != "victim":
+            out.append(o)
+            continue
+        st = dict(divider=o.meta.get("divider"), **{"class": o.meta.get("cls")})
+        rx = RX.build(L, o, bd, brief, st, intent, f_sw_of, cell_of)
+        if rx is None:
+            continue
+        o.meta["rx"] = rx
+        o.meta["bound_legacy"] = o.bound
+        o.bound = rx.budget.typ
+        o.basis = rx.basis
+        o.src_class = rx.budget.source
+        for s in srcs:
+            for p in rx.params:
+                P.setdefault(s.name, {})[("rx", p.subject, p.name)] = p
+        out.append(o)
+    return out
+
+
+def rx_at(o, s_name=None, pt=None):
+    """(B, f_rx) of a victim's receiver for aggressor s_name at corner point pt, or None (no receiver)."""
+    rx = o.meta.get("rx") if o.kind == "victim" else None
+    return rx.at(s_name, pt) if rx is not None else None
+
+
 def rate_overshoot(obs, P):
     """Each cell's overshoot observer re-based on the switch rating the facts state (the ledger P's V_max with
     source "intent": cells.<id> or parts.<controller>.v_sw_max_V): its reference bound, basis and source class
@@ -252,7 +298,7 @@ def rate_overshoot(obs, P):
     return obs
 
 
-def observation(bd, o, s, values, us, fs=()):
+def observation(bd, o, s, values, us, fs=(), ref_value=None):
     """One (observer, aggressor) pair as a haslam.intent observation: its physical value at every corner
     (V peak; for cm the common-mode voltage between the two connectors' grounds at its worst harmonic,
     whose frequency per corner is f_Hz), the old ratio u per corner (the legacy score), its scope (the
@@ -269,7 +315,8 @@ def observation(bd, o, s, values, us, fs=()):
     out = dict(id=OBS_ID.get(o.kind, o.kind), unit="V", values=list(values), u=list(us),
                scope=dict(kind=o.kind, observer=o.name, source=s.name, source_kind=s.kind, from_struct=m.get("cell"),
                           from_parts=from_parts, from_nets=from_nets, to_parts=to_parts, to_nets=to_nets),
-               reference=dict(value=(o.bound or None), basis=o.basis, src_class=o.src_class),
+               reference=dict(value=(ref_value if ref_value is not None else o.bound) or None, basis=o.basis,
+                              src_class=o.src_class),
                label=f"{o.name} <- {s.name}")
     why = implausible(o, values)
     if why:

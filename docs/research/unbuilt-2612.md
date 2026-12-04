@@ -54,5 +54,5 @@ Method: every doc area was read against the source on 2026-12-03/04; each "not i
 ## Open questions
 
 - `merit-500r3`/`merit-500r3k`: pages still say "pending"; the repo holds only 213-board results and the results store is not in the repo.
-- Experiments behind two current defaults (channel term `b798c5b`, custom-pad copper `d6cface`) have no research page; their numbers live in comments in `haslam/src/haslam/route/constraints.py`.
+- Experiments behind two current defaults (channel term `b798c5b`, custom-pad copper `d6cface`): written up 2026-12-04 in [channel-term-and-custom-pads-2611](placement/channel-term-and-custom-pads-2611.md) from the commit messages; plans and verdicts stay host-only.
 - `evaudit-escape`, `evaudit-pins` (placer and router changes from the evaluator audit): no result in the docs.

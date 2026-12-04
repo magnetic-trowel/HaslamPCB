@@ -41,7 +41,9 @@ from pathlib import Path
 
 INTENT_EXT = ".haslam_intent.json"
 SCHEMA = "haslam.intent/1"
-NET_KEYS = ("V_V", "range_V", "source", "from", "kind", "eta", "I_A", "why")
+# t_r_s: the net's fastest edge (10-90 %, s), as its driver's datasheet or IBIS model gives it; it replaces the driver-family
+# default of haslam.circuit.edges in the brief's nets.<net>.edge (the return-path critic, haslam.physics.return_path)
+NET_KEYS = ("V_V", "range_V", "source", "from", "kind", "eta", "I_A", "t_r_s", "why")
 # a cell's converter operating point, as the facts compiler (tools/research/physics/intent_from_spec.py) writes it
 # and haslam.physics.converter.from_intent reads it: I_out_A at V_in_V -> V_out_V and eta gives the commutated
 # current by the cell's topology; I_switch_A, stated, overrides (docs/topics/physics/converter-currents.md)
@@ -186,6 +188,8 @@ def check_facts(f):
                 _interval(d[k], f"facts.nets.{net}.{k}")
         if d.get("kind") not in (None, "linear", "switching", "external"):
             raise FactsError(f"facts.nets.{net}.kind: 'linear', 'switching' or 'external' (a connector that brings the rail in)")
+        if "t_r_s" in d and (isinstance(d["t_r_s"], bool) or not isinstance(d["t_r_s"], (int, float)) or d["t_r_s"] <= 0):
+            raise FactsError(f"facts.nets.{net}.t_r_s: the edge time in seconds, one positive number (e.g. 5e-10)")
     for cid, d in (f.get("cells") or {}).items():
         bad = [k for k in d if k not in CELL_KEYS and k not in DEPRECATED_CELL_KEYS]
         if bad:
@@ -246,6 +250,12 @@ def apply(brief, facts, origin="intent"):
             n["volts"] = v
             n["volts_belief"] = {"value": v, "unit": "V", "exactness": "E4", "relative_to": f"{origin}: nets.{name}",
                                  "interval": [lo, hi], "lineage": [d.get("why") or "the commander's intent"]}
+        if "t_r_s" in d:
+            was = (n.get("edge") or {}).get("t_r_ns")
+            n["edge"] = dict(n.get("edge") or {}, t_r_ns=round(float(d["t_r_s"]) * 1e9, 6), assumed=False,
+                             source=f"{origin}: nets.{name}.t_r_s" + (f" ({d['why']})" if d.get("why") else ""))
+            n["edge"].pop("judged_by", None)
+            rec["applied"].append(dict(what=f"nets.{name}.edge.t_r_ns", value=n["edge"]["t_r_ns"], was=was))
         if d.get("source"):
             if n.get("role") not in ("rail", "ground"):
                 rec["applied"].append(dict(what=f"nets.{name}.role", value="rail", was=n.get("role")))

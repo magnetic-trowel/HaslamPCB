@@ -21,8 +21,8 @@ Method: code read on 2026-12-04, call order taken from `place/pipeline.py`, `rou
 | board (`sch_to_board.py`) | stackup, pours | **none**: `SetCopperLayerCount(2)`, one fab profile, pours copied from `board.json` | layer count, copper weight and dielectric height are never chosen from edge rates, impedance targets or current; every board gets a 1.5 mm reference distance |
 | preflight | tools, rules, 3-minute probe | **none** | no check that the copper can carry the stated currents or shed the stated watts at this outline; class-prior use only warns |
 | size (`size_search.py`) | smallest outline | partial: DRC + `width_check`, one seed, evaluator off | no junction-temperature, heat-density or loop criterion; the physics stage cannot send the size back |
-| layout: seed choice | which seed continues | **none**: `best = passing[0]` | the first seed passing DRC and width wins; other seeds are never compared on physics, and a failed gate does not try them |
-| physics gate | pass/fail | partial: fails on `hard` terms and on open copper | `limit` and `cost` tiers are numbers nobody thresholds; a `hard` term that matches no observation passes (heat with no closed DC flow returns no temperatures); a design with no hard terms passes on anything |
+| layout: seed choice | which seed continues | yes since 2026-12-04: the physics stage evaluates every passing seed and keeps the best rank (failing last, hard, limit + cost); was `best = passing[0]` | a gate that fails on every seed still needs another `layout` call |
+| physics gate | pass/fail | partial: fails on `hard` terms, on open copper and (since 2026-12-04) on a `hard` term that matched no observation | `limit` and `cost` tiers are numbers nobody thresholds; a design with no hard terms passes on anything |
 | warnings, review, fab | reasons, Gerbers | **none** beyond DRC 0/0 | no thermal-relief check on high-current pads, no copper balance; tombstone risk needs only a written reason |
 
 ## Placement (`place/pipeline.py`)
@@ -77,9 +77,9 @@ Measured consequences: 88 % of the opens Freerouting does not see are pours cut 
 | Attempt winner (`restart.py`, `rank.py`) | kept attempt | benchmark: **none**; `layout.sh`: tie-break by `excite.rankscore` | 80 boards: worst rail −10.3 mΩ for +12 % CPU, tie-break only |
 | Field-priced routing (`em/pnr.py`, `em/route.py`) | A* with coupling and loss prices | yes | called by nothing: CLI only |
 | `--physics-fidelity` | PEEC for quotes | default `fast` | suite A/B never run |
-| Hazards (`hazards.py`, `board_hazards.py`) | nothing | report only | change no ranking, acceptance or exit status |
+| Hazards (`hazards.py`, `board_hazards.py`) | nothing by default | report only; `--fail-on block\|warn` (2026-12-04) turns them into exit 4 | change no ranking or acceptance |
 | Budget | time per stage | — | on the clock the module stage silently skips lower-priority modules, then rails, then tighten |
-| Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC | a change that worsens loops or return paths can be adopted on cp1/cpk; `physics_total` is stored beside the score, and the stored control runs without operating facts |
+| Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC; since 2026-12-04 `haslamres exp report` adds a report-only physics guard (valued Σu, paired, flagged when physics is worse while cp1/cpk/completion is better) | the guard is read, not enforced; the stored control runs without operating facts |
 
 ## What no evaluator computes
 
@@ -89,7 +89,7 @@ A stage cannot price what nothing computes. Checked by search of `excite/`, `em/
 |---|---|
 | Crosstalk between signal nets, characteristic impedance, reflections, stubs | not computed; `haslam.sim` (neighbour mutual L and C, pair delay) is called by no pipeline stage |
 | Pair skew, mode conversion | skew in `bus/scorecard.py`, report-only; mode conversion nowhere |
-| Return-path continuity: split crossing, plane perforation, layer change without a return via | not computed; prototype `tools/research/physics/pc_refplane.py`; `sim/extract.py` assumes an ideal plane |
+| Return-path continuity: split crossing, plane perforation, layer change without a return via | hazards since 2026-12-04 (`haslam.physics.return_path`, [physics-critics §7](../topics/physics/physics-critics.md#7-package-critic-haslamphysicsreturn_path)): voids, missing return vias, reference changes at each net's edge rate; opt-in fix (finish part `return_vias`), rank part (`rankscore` `refplane`) and design-pipeline gate (`--return-gate`); plane perforation still only in the prototype `tools/research/physics/pc_refplane.py`; `sim/extract.py` assumes an ideal plane |
 | Radiation from loops, slots, plane edges | not computed; cable common mode only (`cable_cm.v`, `emission.cable_E`), and only with declared cables or two connectors |
 | Capacitive pickup into victims (switch node to feedback) | only in `excite/wideband.py`, which emits no observations for the gate |
 | PDN impedance per rail | lumped, ideal copper, prior current, report-only; no plane resonance |
@@ -104,9 +104,9 @@ A stage cannot price what nothing computes. Checked by search of `excite/`, `em/
 2. Protect the return pour on outer layers and measure plane cuts inside the route step.
 3. Plan widths and vias from current (`width_current_margin`, `width_role_floor`, per-branch current, an under-width verdict) instead of class width plus widening into leftover room.
 4. Run the module or hot-loop stage on boards with opens, and keep its guard zones through resumes and the last mile.
-5. Rank attempts, phases and seeds on physics at equal completion, and let the pipeline try the next seed when the gate fails.
+5. Rank attempts and phases on physics at equal completion (the design pipeline's seeds: done 2026-12-04).
 6. Net order by role: decaps, crystals, feedback and loop nets first.
 7. Feed the evaluator back: board size and stackup chosen with thermal, current and impedance criteria; a failing gate names the stage to redo.
-8. Put a physics guard in the benchmark verdict so an experiment cannot buy completion with worse loops unnoticed.
+8. Put a physics guard in the benchmark verdict so an experiment cannot buy completion with worse loops unnoticed (report-only guard in `haslamres exp report`: 2026-12-04).
 9. Price what exists but is unused: `em/pnr` coupling prices for victims, `excite.pdn` in placement, watts pricing for cells, side choice for decaps.
 10. Compute the missing effects (plane continuity first; then crosstalk, impedance, via ampacity) so later stages have something to price.
