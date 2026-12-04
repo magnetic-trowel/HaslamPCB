@@ -13,7 +13,7 @@ There are three kinds of record. Each is identified by a hash of what defines it
 
 | Record | Defined by (hashed) | Also stores |
 |---|---|---|
-| **method** | kind, runner (haslambench adapter + binary sha256, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, the build note, patches for uncommitted code |
+| **method** | kind, runner (haslambench adapter + the sha256 of its whole Freerouting install, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, `installs` (each Freerouting install it runs: sha256, source commit), the build note, patches for uncommitted code |
 | **run** | method id + board + attempt (+ task) | output board, logs, CPU and memory, the router's own report, the harness commit that ran it, the experiment that asked for it |
 | **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics) + KiCad version | the score of one run |
 
@@ -22,7 +22,9 @@ Consequences:
 - A harness commit that does not touch scoring keeps the same DRC evaluator, so its scores stay comparable. A scoring change makes a new evaluator, and runs gain a new evaluation beside the old one. Runs are never redone for that.
 - An **experiment** is a view: methods × boards, plus reports. A run that already exists for a method on a board is reused. Comparing a new router against the baseline only runs the new router.
 - A task spec bump gives every board a new task id, but a run still counts on the new task when the task it ran on had the same content (see [Task aliases](#task-aliases)). Only boards whose prepared input changed are run again.
-- Code must be pushed when it is registered, so every link works. `--allow-dirty` freezes uncommitted work as a local snapshot commit and saves its patch next to the method.
+- Code must be pushed when it is registered, so every link works (origin is asked, not the local tracking refs). `--allow-dirty` freezes uncommitted work as a local snapshot commit and saves its patch next to the method.
+- What is recorded is checked. A job refuses a frozen checkout not at its commit or with a changed tracked file, and a method whose recorded Freerouting install (adapter: its copy under `bins/`; `--command`: each `haslam-freerouting-fork-<sha>` its template names) no longer hashes the same: launcher, jars, runtime and config all count. A fork rebuilt from the same commit differs byte-wise (build date), so it fails too; `method add` with the same arguments records it again (a `--command` method keeps its id). `run.json` records the installs and `env`, the `HASLAM_*`, `JAVA_*`, `OMP_*` and thread settings the job's harness got.
+- Only the session that created an experiment rewrites its `experiment.json` (`exp submit` changing tier or cap, `rescore submit`, `rephysics submit`); another session needs `--override-session`.
 
 ## Layout
 

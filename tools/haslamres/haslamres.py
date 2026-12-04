@@ -84,20 +84,22 @@ def git(repo, *args):
     return sh(["git", "-C", repo, *args])
 
 
+_REMOTE_TIPS = {}
+
+
 def on_remote(repo, commit):
-    """Whether anyone can fetch `commit`: a remote branch contains it, or a tag pushed to origin does
-    (finished branches are kept as archive/* tags, and their commits stay linkable)."""
-    if git(repo, "branch", "-r", "--contains", commit):
-        return True
-    tags = set(git(repo, "tag", "--contains", commit).split())
-    if not tags:
-        return False
-    try:
-        remote = {l.split("refs/tags/", 1)[1] for l in git(repo, "ls-remote", "--tags", "origin").splitlines()
-                  if "refs/tags/" in l and not l.endswith("^{}")}
-    except subprocess.CalledProcessError:
-        return False
-    return bool(tags & remote)
+    """Whether anyone can fetch `commit`: a branch or tag origin has now contains it (finished branches are kept as
+    archive/* tags, and their commits stay linkable). Origin is asked once per repo and process (git ls-remote); local
+    remote-tracking refs are no proof, the branch may be deleted or rewritten since. A tip not fetched here does not count."""
+    if repo not in _REMOTE_TIPS:
+        try:
+            _REMOTE_TIPS[repo] = {l.split()[0] for l in git(repo, "ls-remote", "origin").splitlines() if "\trefs/" in l}
+        except subprocess.CalledProcessError as ex:
+            print(f"cannot ask origin of {repo} which commits it has: {ex.stderr.strip()}", file=sys.stderr)
+            _REMOTE_TIPS[repo] = set()
+    # every local ref (any namespace) whose tip contains commit, peeled tags too, against origin's tips
+    have = set(git(repo, "for-each-ref", "--contains", commit, "--format=%(objectname) %(*objectname)").split())
+    return bool(have & _REMOTE_TIPS[repo])
 
 
 def sha256_file(path):
@@ -239,8 +241,26 @@ def _snapshot(top):
     return sha
 
 
+_FROZEN = set()
+
+
 def code_dir(commit):
-    return STORE / "code" / f"{HARNESS_REPO}@{commit[:12]}"
+    """The frozen checkout of the harness repo at commit. Once it exists it is checked (once per process) to be at commit
+    with no change to a tracked file: jobs, reports and timers all find their code here, and a stray edit or `git checkout`
+    in it would change what runs under the same method id and commit link. Untracked files are left out: jobs run with
+    the checkout as their cwd and tools may drop files there; code at commit does not import them."""
+    d = STORE / "code" / f"{HARNESS_REPO}@{commit[:12]}"
+    if commit not in _FROZEN and d.exists():
+        try:
+            head, dirty = git(d, "rev-parse", "HEAD"), git(d, "status", "--porcelain", "--untracked-files=no")
+        except subprocess.CalledProcessError as ex:
+            head, dirty = None, ex.stderr
+        if not head or not head.startswith(commit) or dirty:
+            raise SystemExit(f"refused: the frozen checkout {d} is not {commit} as committed: HEAD {head}"
+                             + (f", changed:\n{dirty}" if dirty else "") + "\nDo this: find who changed it, then restore it "
+                             f"with `git -C {d} checkout --detach -f {commit}` (frozen code is never edited in place).")
+        _FROZEN.add(commit)
+    return d
 
 
 def ensure_harness(commit, haslam=False, venv=True):
@@ -308,6 +328,53 @@ def find_method(key):
     raise SystemExit(f"{key!r} names {len(hits)} methods ({', '.join(m['id'] for m in hits)}): use an id")
 
 
+FORK_RE = re.compile(r"haslam-freerouting-fork-([0-9a-f]{7,40})")   # a fork build, as install_freerouting_fork.sh names it
+_INSTALLS = {}
+
+
+def install_identity(binary):
+    """{sha256, source_commit} of the Freerouting install `binary` launches: the folder above its bin/ (else its own folder;
+    a bare jar alone). sha256 covers every file's path and content there (launcher, jars, bundled runtime, .cfg, VERSION; a
+    link by its target), so any change to what runs changes it. Jars built from one commit differ byte-wise between hosts
+    (the build date is embedded: haslambench.tools.freerouting_identity), so sha256 names this host's copy and is what a
+    job checks before it runs; source_commit (the fork's VERSION) is what compares across hosts. Once per process."""
+    b = Path(binary)
+    if str(b) not in _INSTALLS:
+        root = b.parent.parent if b.parent.name == "bin" else b.parent
+        bare = b.suffix == ".jar" and root == b.parent
+        paths = [b] if bare else sorted(Path(dp) / n for dp, ds, fs in os.walk(root) for n in ds + fs)
+        h = hashlib.sha256()
+        for p in paths:
+            if p.is_symlink():
+                h.update(f"{p.relative_to(root)}\0->{os.readlink(p)}\0".encode())
+            elif p.is_file():
+                h.update(f"{p.relative_to(root)}\0{sha256_file(p)}\0".encode())
+        v = root / "VERSION"
+        _INSTALLS[str(b)] = dict(sha256=h.hexdigest(), source_commit=(v.read_text(errors="replace").split() or [None])[0]
+                                 if v.is_file() and not bare else None)
+    return _INSTALLS[str(b)]
+
+
+def check_installs(m):
+    """Before a method runs: every Freerouting install it recorded is as it was (install_identity), so a reinstalled or
+    edited router fails the job instead of running under the same id. A method registered before whole installs were
+    hashed has only its binary's first jar recorded (binary_sha256): that is checked."""
+    bad = [p for p, want in (m.get("installs") or {}).items() if install_identity(p)["sha256"] != want["sha256"]]
+    r = m["recipe"]["runner"]
+    if r.get("binary_sha256"):
+        b = Path(m["binary"])
+        jar = next(iter(sorted((b.parent.parent if b.parent.name == "bin" else b.parent).glob("lib/**/*.jar"))), b)
+        try:
+            ok = sha256_file(jar) == r["binary_sha256"]
+        except OSError:
+            ok = False
+        bad += [] if ok else [str(jar)]
+    if bad:
+        raise SystemExit(f"refused: method {m['name']!r} {m['id']}: {', '.join(bad)} changed since it was registered.\n"
+                         "Do this: put back what was registered, or run its `haslamres method add` again to record the "
+                         "install as it is now (a --command method keeps its id; an adapter method gets a new one).")
+
+
 def cmd_method_add(a):
     comps = dict(resolve_code(s, a.allow_dirty) for s in a.code or [])
     harness = a.harness or "HEAD"
@@ -316,20 +383,29 @@ def cmd_method_add(a):
                                                  else f"harness={main_repo()}", a.allow_dirty)[1])
     kicad = kicad_version()
     params = dict(kv.split("=", 1) for kv in a.param or [])
+    installs = {}
     if a.reference:
         runner = dict(type="reference")
         kind, params = "route", {}
     elif a.command:
         runner = dict(type="command", template=a.command)
         kind = a.kind
+        # the fork builds it names (the template, or a probe command in its params) are checked before each run
+        forks = [HASLAM_HOME / f"haslam-freerouting-fork-{c}" / "bin" / "freerouting"
+                 for c in sorted(set(FORK_RE.findall(" ".join([a.command, *(a.param or [])]))))]
+        missing_ = [str(f) for f in forks if not f.is_file()]
+        if missing_:
+            raise SystemExit(f"{', '.join(missing_)}: not installed (tools/research/routing/install_freerouting_fork.sh)")
+        installs = {str(f): install_identity(f) for f in forks}
     else:
         if not a.binary:
             raise SystemExit("--binary is required for an adapter method")
         binary = Path(os.path.abspath(os.path.expanduser(a.binary)))
+        if not binary.is_file():
+            raise SystemExit(f"--binary {binary}: no such file")
         root = binary.parent.parent if binary.parent.name == "bin" else binary.parent
-        jar = next(iter(sorted(root.glob("lib/**/*.jar"))), None) or (binary if binary.suffix == ".jar" else None)
-        runner = dict(type="haslambench-adapter", adapter=a.adapter,
-                      binary_sha256=sha256_file(jar if jar else binary), binary_file=(jar or binary).name)
+        installs = {str(binary): install_identity(binary)}
+        runner = dict(type="haslambench-adapter", adapter=a.adapter, install_sha256=installs[str(binary)]["sha256"])
         kind = a.kind
         params.setdefault("timeout_s", str(a.timeout))
         params.setdefault("java_heap", "auto-v1")  # -Xmx from board size (see heap_gb)
@@ -341,11 +417,14 @@ def cmd_method_add(a):
     if path.exists():
         m = read_json(path)
         print(f"already registered: {mid} {m['name']!r}")
+        if runner["type"] == "command" and installs != (m.get("installs") or {}):   # its id does not name the builds' bytes
+            write_json(path, dict(m, installs=installs))
+            print(f"recorded its Freerouting installs as they are now: {json.dumps(installs)}")
         return mid
     m = dict(schema=SCHEMA, id=mid, name=a.name, slug=slugify(a.name), description=a.description or "",
-             created=now(), recipe=recipe, code=comps, build=a.build)
+             created=now(), recipe=recipe, code=comps, build=a.build, **({"installs": installs} if installs else {}))
     if runner["type"] == "haslambench-adapter":  # keep a copy of the exact binary, so the method can run again later
-        dest = STORE / "bins" / f"{slugify(a.name)}-{runner['binary_sha256'][:8]}"
+        dest = STORE / "bins" / f"{slugify(a.name)}-{runner['install_sha256'][:8]}"
         if not dest.exists():
             tmp = dest.with_name(dest.name + ".tmp")
             shutil.rmtree(tmp, ignore_errors=True)
@@ -357,6 +436,7 @@ def cmd_method_add(a):
             os.replace(tmp, dest)
         bare_jar = root == binary.parent and binary.suffix == ".jar"
         m["binary"] = str(dest / (binary.name if bare_jar else binary.relative_to(root)))
+        m["installs"] = {m["binary"]: installs[str(binary)]}   # the copy is what runs, and what check_installs re-hashes
         m["binary_source"] = str(binary)
         try:
             out = subprocess.run([m["binary"], "--help"], capture_output=True, text=True, timeout=120).stdout
@@ -662,6 +742,22 @@ def exp_env(a):
     return env
 
 
+def session():
+    """The agent session this process acts for (a haslamq job: the session that queued it); None for a person or a timer."""
+    return os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID")
+
+
+def save_exp(a, e):
+    """Rewrite an existing experiment's experiment.json. Sessions share this host: only the session that created it may
+    change it (one session's `exp submit --tier --cpu-cap` rewrote another's), unless --override-session says so.
+    A person or a timer (no session) may."""
+    me = session()
+    if e.get("session") and me and me != e["session"] and not getattr(a, "override_session", False):
+        raise SystemExit(f"refused: experiment {a.name} belongs to session {e['session']}, not this one ({me}).\n"
+                         "Do this: leave it to that session (haslamq note it); --override-session if it must change here.")
+    write_json(exp_dir(a.name) / "experiment.json", e)
+
+
 def load_exp(name):
     e = read_json(exp_dir(name) / "experiment.json")
     if not e:
@@ -817,7 +913,7 @@ def cmd_exp_create(a):
     kicad = kicad_version()
     evs = evaluators_for(harness, haslam, kicad)
     e = dict(schema=SCHEMA, name=a.name, reuse_runs=bool(a.reuse_runs), description=a.description or "", created=now(),
-             session=os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID"),  # who looks after it
+             session=session(),  # who looks after it (save_exp)
              methods=[dict(id=m["id"], name=m["name"]) for m in ms], attempts=a.attempts, tier=a.tier,
              harness=dict(commit=harness, link=github_link("https://github.com/magnetic-trowel/HaslamPCB", harness)),
              haslam=dict(commit=haslam, link=github_link("https://github.com/magnetic-trowel/HaslamPCB", haslam)),
@@ -913,14 +1009,13 @@ def cmd_exp_submit(a):
     tier = a.tier or e.get("tier") or "sprint"  # an experiment from before the tiers is a sprint until told otherwise
     tier_guard(tier, runs, f"submit {a.name}", costs=control_costs(e["cost_from"], runs) if e.get("cost_from") else None,
                over_cap=(e.get("over_cap") or {}).get("reason"), arms=e.get("arms", 1))
-    if tier != e.get("tier") and not a.dry_run:
-        e = dict(e, tier=tier)
-        write_json(exp_dir(a.name) / "experiment.json", e)
     cap = cpu_cap_of(a, e, tier)
-    if cap and not a.dry_run:
+    if (tier != e.get("tier") or cap != (e.get("cpu_cap") or {}).get("cpu_h")) and not a.dry_run:   # a resubmit changes nothing
         import watchdog
-        e = watchdog.record_cap(e, cap, "haslamres exp submit" + (" --cpu-cap" if getattr(a, "cpu_cap", None) else f" (tier {tier} limit)"))
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        e = dict(e, tier=tier)
+        if cap:
+            e = watchdog.record_cap(e, cap, "haslamres exp submit" + (" --cpu-cap" if getattr(a, "cpu_cap", None) else f" (tier {tier} limit)"))
+        save_exp(a, e)
     print(f"cost watchdog: cap {cap:g} CPU-h (haslamres exp report and haslamres exp watchdog {a.name} check it; over the cap, "
           "the campaign's queued jobs are cancelled)" if cap else
           "cost watchdog: no CPU cap (give --cpu-cap H to have the campaign's queued jobs cancelled past it)")
@@ -1338,6 +1433,7 @@ def cmd_job(a):
     ms = {}
     for mid, att in todo:
         m = ms[mid] = find_method(mid)
+        check_installs(m)
         groups[(m["code"].get("harness") or {}).get("commit") or harness].append((m, att))
     if human and not find_run(bid, human["id"], 0)[0] and (human["id"], 0) not in todo:
         groups[harness].append((human, 0))  # every board gets the human layout scored, once
@@ -1693,7 +1789,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if ph and ph.get("error"):
             rb.add("physics", "physics_error", ph["error"], signature=f"physics:{_normalize(ph['error'])}",
                    evidence=[f"evals/{evs['physics']}.json"], traceback=ph.get("traceback"))
-        name = _write_run(bid, m, att, tid(m), hc, aj, adir, ph, evs, rb.items + bugs.items, steps, a, phc)
+        name = _write_run(bid, m, att, tid(m), hc, aj, adir, ph, evs, rb.items + bugs.items, steps, a, phc, env)
         bugs.items = []  # board-level bugs go with the first run written
         if name:
             made.append(name)
@@ -1816,7 +1912,16 @@ def _own_file(path, adir):
     return path.is_file() and path.resolve() == adir.resolve() / path.relative_to(adir)
 
 
-def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=None):
+# environment that can change a method's result (haslam settings, the JVM's heap and processors, thread counts):
+# run.json records the values the job's harness process got, whatever the queue daemon's environment held
+RESULT_ENV = ("HASLAM_", "JAVA_", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "OMP_", "MKL_", "OPENBLAS_", "NUMBA_", "PYTHONHASHSEED")
+
+
+def result_env(env):
+    return {k: v for k, v in sorted(env.items()) if k.startswith(RESULT_ENV)}
+
+
+def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc, env):
     """Archive one run (output, logs, evaluations, bugs) atomically under the board."""
     suffix = f".repro-{datetime.now().strftime('%Y%m%dT%H%M%S')}" if a.repro else ""
     dest = board_dir(bid) / "runs" / run_name(m, att, suffix)
@@ -1847,7 +1952,8 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc=
         shutil.copy2(adir / "score_error.log", tmp / "score_error.log")
     run = dict(schema=SCHEMA, run=dest.name, board=bid, method_id=m["id"], method_name=m["name"], attempt=att,
                task_id=task_id, harness_commit=hc, task_prepared_by=phc or hc, experiment=a.experiment, haslamq_job=os.environ.get("HASLAMQ_JOB"),
-               finished=now(), java_tool_options=os.environ.get("JAVA_TOOL_OPTIONS") if m["recipe"]["runner"]["type"] != "reference" else None,
+               finished=now(), java_tool_options=env.get("JAVA_TOOL_OPTIONS") if m["recipe"]["runner"]["type"] != "reference" else None,
+               env=result_env(env), installs=m.get("installs"),
                status=aj.get("status"), error=aj.get("error"), runtime_s=aj.get("runtime_s"), over_time=aj.get("over_time"),
                method_usage=aj.get("method_usage"), adapter_meta=aj.get("adapter_meta"), load_avg=[aj.get("load_avg_start"), aj.get("load_avg_end")],
                job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}))
@@ -2123,7 +2229,8 @@ def cmd_rerun(a):
         print(f"  {k}: {c['repo']} @ {c['commit']}{extra}  {c.get('link') or ''}")
     print(f"  harness that ran it: {r['harness_commit']}")
     if m.get("binary"):
-        print(f"binary: {m['binary']} (sha256 {m['recipe']['runner']['binary_sha256'][:16]}..., copied from {m.get('binary_source')})")
+        r_ = m["recipe"]["runner"]
+        print(f"binary: {m['binary']} (sha256 {(r_.get('install_sha256') or r_.get('binary_sha256'))[:16]}..., copied from {m.get('binary_source')})")
     if m.get("build"):
         print(f"build: {m['build']}")
     print(f"recipe: {json.dumps(m['recipe'])}")
@@ -2871,7 +2978,7 @@ def cmd_rephysics_submit(a):
             ev["physics_history"].append(pid)
         ev["physics_current"] = pid  # reports use it; runs without it yet fall back to their older evaluation
         e["evaluators"] = ev
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        save_exp(a, e)
     f = exp_dir(a.name) / f"rephysics-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(f"physics evaluator {pid} (harness {harness[:7]}, haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
@@ -3012,7 +3119,7 @@ def cmd_rescore_submit(a):
             ev["drc_history"].append(eid)
         ev["drc_current"] = eid
         e["evaluators"] = ev
-        write_json(exp_dir(a.name) / "experiment.json", e)
+        save_exp(a, e)
     f = exp_dir(a.name) / f"rescore-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
     print(f"DRC scorer {eid} (harness {harness[:7]}): {len(jobs)} board jobs -> {f}")
@@ -3319,6 +3426,7 @@ def main():
                    help="the campaign's CPU-h cap, recorded for the cost watchdog (default: the one recorded before, else "
                         "the tier's limit, 40 per treatment arm for sprint)")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_exp_submit)
     s = ep.add_parser("watchdog", help="cost watchdog: project the campaign's CPU from its finished jobs; past its cap, "
                                        "cancel its queued jobs and write why to WATCHDOG.md (tools/haslamres/watchdog.py)")
@@ -3389,6 +3497,7 @@ def main():
     s.add_argument("--prio", type=int, default=-1)
     s.add_argument("--after", help="submit nothing until this file exists (e.g. the pin types' pass marker)")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_rephysics_submit)
     s = rp.add_parser("install-timer", help="submit hourly as the experiment finishes boards")
     s.add_argument("name"), s.add_argument("--harness", required=True), s.add_argument("--haslam", required=True)
@@ -3401,6 +3510,7 @@ def main():
     s.add_argument("--human", action="store_true", help="also re-score the human layout's runs")
     s.add_argument("--prio", type=int, default=-1)
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--override-session", action="store_true", help="change an experiment another session created (save_exp)")
     s.set_defaults(f=cmd_rescore_submit)
     s = sub.add_parser("rescore-job", help="one board's re-scoring (what each queued job runs)")
     s.add_argument("--board", required=True), s.add_argument("--harness", required=True)

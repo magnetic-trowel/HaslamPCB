@@ -116,6 +116,28 @@ def test_exp_submit_checks_what_is_left_to_run_and_can_change_the_tier(monkeypat
     assert jobs and jobs[-1]["prio"] == 5
 
 
+def test_exp_submit_from_another_session_changes_nothing_without_override(monkeypatch, store):
+    monkeypatch.delenv("HASLAMQ_SESSION", raising=False)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session_A")
+    _create(monkeypatch, store, tier="ladder", boards="cheap")
+    monkeypatch.setattr(K, "find_method", lambda k: dict(id=k, name=k, recipe=dict(runner=dict(type="command"), params={})))
+    monkeypatch.setattr(K, "corpus_rows", lambda: dict(cheap=dict(path="p")))
+    monkeypatch.setattr(K, "missing", lambda e, bid: [("m" * 12, 0)])
+    monkeypatch.setattr(K, "prepare_failed", lambda e, bid: False)
+    monkeypatch.setattr(K, "code_dir", lambda c: store / "code")
+    monkeypatch.setattr(K.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session_B")
+    a = dict(name="x", only=None, limit=None, redo=False, dry_run=False, tier=None)
+    K.cmd_exp_submit(type("A", (), a))                                       # resuming it as it is: allowed
+    with pytest.raises(SystemExit, match="belongs to session session_A"):
+        K.cmd_exp_submit(type("A", (), dict(a, tier="canary", cpu_cap=1e9)))
+    e = K.load_exp("x")
+    assert e["tier"] == "ladder" and "cpu_cap" not in e
+    K.cmd_exp_submit(type("A", (), dict(a, tier="canary", cpu_cap=1e9, override_session=True)))
+    e = K.load_exp("x")
+    assert e["tier"] == "canary" and e["cpu_cap"]["cpu_h"] == 1e9
+
+
 def test_exp_create_with_reuse_runs_counts_only_the_runs_to_make(monkeypatch, store, capsys):
     stored = [(None, dict(method_id="m" * 12, attempt=0)), (None, dict(method_id="other", attempt=1))]
     monkeypatch.setattr(K, "board_runs", lambda b: stored)
