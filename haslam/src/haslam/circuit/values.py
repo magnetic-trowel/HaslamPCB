@@ -9,7 +9,8 @@ the common convention). Callers attach the matched text as evidence.
 Numbers are read in both notations in use: a decimal point with a thousands comma ("4.7uF",
 "1,000,000pF") and a decimal comma with a thousands point ("4,7uF", "1.000.000pF"). A group that
 is a decimal in one and thousands in the other ("4,700pF") is settled by the part where it can be
-("32,768kHz" is the watch crystal) and otherwise reported by `ambiguity`, not guessed (the brief
+("32,768kHz" is the watch crystal); otherwise the parser takes its best guess (a point is a decimal
+point, a comma a thousands comma) and `ambiguity` reports the guess and the other reading (the brief
 lists these; haslam.board_hazards raises value_notation_ambiguous).
 
 - `capacitance`, `resistance`, `inductance`, `frequency`: SI values from a value field
@@ -99,9 +100,10 @@ def _pick(kind, core, text):
     obvious, else {'text', 'decimal', 'thousands', 'taken', 'why'}.
     - a frequency: the reading that is a standard crystal frequency, else the only one a crystal can have
       ('32,768kHz' is 32.768 kHz, '32,768Hz' is 32768 Hz, '4.096MHz' is 4.096 MHz);
-    - a point: read as a decimal point, which is how KiCad's own values and most value fields write it, and
-      reported so the author can confirm;
-    - a comma: not read (None): 1000 times apart, and neither notation is the common one."""
+    - a point: read as a decimal point, which is how KiCad's own values and most value fields write it;
+    - a comma: read as a thousands comma: a writer of decimal commas rarely gives three decimals ('4,7nF', not
+      '4,700nF'), a writer of thousands commas always groups by three.
+    Both are guesses, 1000 times from the other reading, and are reported as such so the author can confirm."""
     v = _norm(text)
     g = _group(v)
     if g is None:
@@ -116,9 +118,8 @@ def _pick(kind, core, text):
             return (d if sd else t), None
         if not sd and pd != pt:
             return (d if pd else t), None
-    taken = d if g[3] == '.' else None
-    why = ("read with a decimal point" if taken is not None else
-           "not read: a decimal comma and a thousands comma are both in use")
+    taken = d if g[3] == '.' else t
+    why = "read as a decimal point" if g[3] == '.' else "read as a thousands comma"
     return taken, {'text': g[2], 'decimal': d, 'thousands': t, 'taken': taken, 'why': why}
 
 
@@ -249,8 +250,8 @@ _KINDS = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'),
 def ambiguity(text: str | None, kind: str) -> dict | None:
     """How a value's digit group was read when the text does not settle its notation, for the quantity `kind`
     (capacitance, resistance, inductance, frequency, rated_voltage): {'text': '4,700', 'decimal': 4.7e-12,
-    'thousands': 4.7e-9, 'taken': None | value, 'why', 'unit'}, else None. '4,700pF' is 4.7 pF with a decimal
-    comma and 4.7 nF with a thousands comma; 'taken' is what the parser returned (None: the value is unread)."""
+    'thousands': 4.7e-9, 'taken': 4.7e-9, 'why', 'unit'}, else None. '4,700pF' is 4.7 pF with a decimal comma
+    and 4.7 nF with a thousands comma; 'taken' is the parser's guess (a point: decimal; a comma: thousands)."""
     core, unit = _KINDS[kind]
     a = _pick(kind, core, text)[1]
     return dict(a, unit=unit) if a else None

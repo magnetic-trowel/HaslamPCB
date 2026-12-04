@@ -323,30 +323,29 @@ def converter_without_cell_hazards(brief):
 
 
 def value_notation_hazards(brief):
-    """value_notation_ambiguous: a part value whose digit group reads two ways, 1000 times apart, because the
-    text does not say whether its separator is a decimal mark or a thousands mark (the brief's
+    """value_notation_ambiguous (warn): a part value whose digit group reads two ways, 1000 times apart, because
+    the text does not say whether its separator is a decimal mark or a thousands mark (the brief's
     summary.ambiguous_values): '4,700pF' is 4.7 pF to a reader who writes a decimal comma and 4.7 nF to one who
-    writes a thousands comma. warn when the value was left unread (a comma: every model that needs the value
-    skips the part); info when it was read with a decimal point (a point: KiCad's own notation) and the other
-    reading is possible."""
+    writes a thousands comma. The value is read by the parser's guess (a point: decimal; a comma: thousands);
+    the hazard says which, and what the other reading is, so the author can confirm or rewrite it."""
     from haslam.circuit.values import si
     out = []
     for r in (((brief or {}).get("summary") or {}).get("ambiguous_values")) or []:
         u = r["unit"]
         d, t = si(r["decimal"], u), si(r["thousands"], u)
-        unread = r.get("taken") is None
+        took, other = (d, t) if r["taken"] == r["decimal"] else (t, d)
+        how = "decimal mark" if r["taken"] == r["decimal"] else "thousands separator"
         out.append(H.make(
-            "value_notation_ambiguous", "warn" if unread else "info", "data",
-            f"{r['ref']} {r['where']} '{r['value']}': '{r['group']}' is {d} if its separator is a decimal mark and "
-            f"{t} if it groups thousands. "
-            + (f"It was not read: models that need {r['ref']}'s {r['quantity'].replace('_', ' ')} leave the part out."
-               if unread else f"It was read as {si(r['taken'], u)}."),
+            "value_notation_ambiguous", "warn", "data",
+            f"{r['ref']} {r['where']} '{r['value']}' was read as {took}, taking the separator in '{r['group']}' as a "
+            f"{how}; in the other notation it is {other}. This is a guess: every model that uses {r['ref']}'s "
+            f"{r['quantity'].replace('_', ' ')} is 1000 times off if it is wrong.",
             objects=[r["ref"]],
             evidence=dict(text=r["value"], quantity=r["quantity"], decimal=r["decimal"], thousands=r["thousands"],
-                          taken=r.get("taken"), unit=u, source="haslam.circuit.values.ambiguity"),
-            fix=f"Rewrite the value so it reads one way: the SI prefix as the decimal mark ('4n7', '4k99', '32k768'), "
-                f"a plain number of the next unit down ('4700pF', '4990'), or a decimal with other than three "
-                f"digits after the separator ('4.7nF', '4,7nF'). Here: {d} or {t}?"))
+                          taken=r["taken"], unit=u, source="haslam.circuit.values.ambiguity"),
+            fix=f"Confirm {took}, or rewrite the value so it reads one way: the SI prefix as the decimal mark ('4n7', "
+                f"'4k99', '32k768'), a plain number of the next unit down ('4700pF', '4990'), or a decimal with "
+                f"other than three digits after the separator ('4.7nF', '4,7nF')."))
     return out
 
 

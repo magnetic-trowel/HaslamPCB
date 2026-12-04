@@ -189,8 +189,8 @@ def test_capacitor_below_its_rail_voltage_is_a_hazard():
 
 
 def test_a_value_that_reads_two_ways_is_a_hazard_and_an_obvious_one_is_not():
-    """'4,700pF' is 4.7 pF with a decimal comma and 4.7 nF with a thousands comma: it is not read, and the hazard
-    gives both readings and how to write it. A point is read as a decimal point and reported (info). What the
+    """'4,700pF' is 4.7 pF with a decimal comma and 4.7 nF with a thousands comma: it is read as 4.7 nF and the
+    hazard says so, with the other reading and how to write it. A point is read as a decimal point. What the
     text or the part settles is read and not reported: a decimal comma with two digits, a watch crystal."""
     from haslam.board_hazards import value_notation_hazards
     ic = IC('U1', 'STM32F103', 'Package_QFP:LQFP-48', [('1', 'VDD', '+3V3', 'power_in'), ('2', 'VSS', 'GND', 'power_in'),
@@ -202,9 +202,10 @@ def test_a_value_that_reads_two_ways_is_a_hazard_and_an_obvious_one_is_not():
     rows = {(r['ref'], r['quantity']): r for r in b['summary']['ambiguous_values']}
     assert set(rows) == {('C1', 'capacitance'), ('C3', 'rated_voltage'), ('R1', 'resistance')}
     c1 = rows[('C1', 'capacitance')]
-    assert c1['taken'] is None and c1['decimal'] == pytest.approx(4.7e-12) and c1['thousands'] == pytest.approx(4.7e-9)
+    assert c1['taken'] == pytest.approx(4.7e-9) and c1['decimal'] == pytest.approx(4.7e-12) and c1['thousands'] == pytest.approx(4.7e-9)
     assert rows[('R1', 'resistance')]['taken'] == pytest.approx(4990.0)
     hz = {h['objects'][0]: h for h in value_notation_hazards(b)}
     assert hz['C1']['code'] == 'value_notation_ambiguous' and hz['C1']['severity'] == 'warn'
-    assert '4.7 pF' in hz['C1']['message'] and '4.7 nF' in hz['C1']['message'] and "'4n7'" in hz['C1']['fix']
-    assert hz['R1']['severity'] == 'info' and 'read as 4.99 k' in hz['R1']['message']
+    assert 'read as 4.7 nF' in hz['C1']['message'] and 'it is 4.7 pF' in hz['C1']['message']
+    assert "'4n7'" in hz['C1']['fix'] and 'thousands separator' in hz['C1']['message']
+    assert hz['R1']['severity'] == 'warn' and 'read as 4.99 k' in hz['R1']['message'] and 'decimal mark' in hz['R1']['message']

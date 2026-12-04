@@ -106,16 +106,14 @@ def test_digit_groups_the_text_or_the_part_settles(fn, text, want):
 
 
 @pytest.mark.parametrize("kind,text,dec,thou,taken", [
-    ("capacitance", "1,000pF", 1e-12, 1e-9, None), ("capacitance", "4,700 pF", 4.7e-12, 4.7e-9, None),
-    ("resistance", "4,990", 4.99, 4990.0, None), ("inductance", "1,000uH", 1e-6, 1e-3, None),
-    ("rated_voltage", "100nF 1,000V", 1.0, 1000.0, None), ("frequency", "2,400 kHz", 2400.0, 2.4e6, None),
+    ("capacitance", "1,000pF", 1e-12, 1e-9, 1e-9), ("capacitance", "4,700 pF", 4.7e-12, 4.7e-9, 4.7e-9),
+    ("resistance", "4,990", 4.99, 4990.0, 4990.0), ("inductance", "1,000uH", 1e-6, 1e-3, 1e-3),
+    ("rated_voltage", "100nF 1,000V", 1.0, 1000.0, 1000.0), ("frequency", "2,400 kHz", 2400.0, 2.4e6, 2.4e6),
     ("capacitance", "4.700nF", 4.7e-9, 4.7e-6, 4.7e-9), ("resistance", "4.990k", 4990.0, 4.99e6, 4990.0),
 ])
-def test_a_group_that_reads_two_ways_is_reported_not_guessed(kind, text, dec, thou, taken):
+def test_a_group_that_reads_two_ways_is_guessed_and_reported(kind, text, dec, thou, taken):
     """One separator and exactly three digits is a decimal in one notation and thousands in the other, 1000 times
-    apart. A comma is left unread; a point is read as a decimal point; both are reported with the two readings."""
+    apart. A comma is read as thousands, a point as a decimal point; both are reported with the two readings."""
     a = V.ambiguity(text, kind)
     assert a["decimal"] == pytest.approx(dec) and a["thousands"] == pytest.approx(thou)
-    got = getattr(V, kind)(text)
-    assert (got is None and taken is None) or got == pytest.approx(taken)
-    assert (a["taken"] is None) == (taken is None)
+    assert getattr(V, kind)(text) == pytest.approx(taken) and a["taken"] == pytest.approx(taken)
