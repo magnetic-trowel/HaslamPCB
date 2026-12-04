@@ -140,7 +140,7 @@ Reported per arm: cp1 and cpk, completion, errors by type, `clean_strict`, obliq
 | One attempt runs finish when time is left | `haslam.route.cli route` runs it by default (`--no-finish` off); it reuses the repair loop's DRC of the board; `power_copper` and `pad_trim` run through finish. `bridge.route`'s library default stays off (joint stages, placement probes) | The portfolio finishes once on the kept board (P6): its attempts get `HASLAM_FINISH_KEPT=1` and defer |
 | Stage 8 on the finished board; a retweak re-runs stage 7 on its region | Not built: `critical_recheck.retweak_loop` runs in `haslam.route.critical` (`--rounds`, default 0) on the routed board, and `critical_cli` does not finish | — |
 | Stage 9 on the finished board | `bridge.route` runs `blocked` after the repair rounds and thermal vias, before finish, on the routed board | Its time (`blocked_s`) is kept from the repair rounds |
-| Finish parts (a)–(c) | `finish.PARTS` = tails, taut, power; opt-in parts `trim` (`pad_trim`) and `balance` (`haslam.route.pad_balance`, off until measured), after power | — |
+| Finish parts (a)–(c) | `finish.PARTS` = tails, taut, power; opt-in parts `trim` (`pad_trim`) and `balance` (`haslam.route.pad_balance`, off until measured), after power; `return_vias` (`haslam.route.return_vias`, setting `finish_return_vias`, off until its sprint; [physics-critics §8](../physics/physics-critics.md#8-fix-return-vias-in-finish)), last | — |
 | Arm D on "each import" | In `repair.loop` rounds only (opts `import_tails`); the first import's copper is finished by stage 7 | The first import has no round DRC of its own to judge the tails against |
 
 ### 7.1 Finish runs in the time left

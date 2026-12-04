@@ -134,7 +134,7 @@ def main(argv=None):
     f.add_argument("board")
     f.add_argument("output")
     f.add_argument("--time", type=float, default=600.0)
-    f.add_argument("--parts", default="tails,taut,power", help="comma list of tails, taut, power, trim")
+    f.add_argument("--parts", default="tails,taut,power", help="comma list of tails, taut, power, trim, balance, return_vias")
     f.add_argument("--input-drc", help="KiCad DRC JSON of BOARD with INPUT's rules (the gate reuses it)")
     f.add_argument("--drc-s", type=float, help="seconds one DRC of BOARD takes (for the estimates)")
     f.add_argument("--workdir")

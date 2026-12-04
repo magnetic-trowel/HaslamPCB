@@ -1,7 +1,7 @@
 # Physics critics: measuring "physically right" next to DRC
 
 Scope: what DRC cannot see, the critic suite architecture, the physics scorecard, how it sits beside haslambench without touching the score, the DRC-clean mutation benchmark and router audit, prototype results on four boards. Not here: the 41 critic definitions -> [physics-critics-catalog](physics-critics-catalog.md); calibration and gaming guards -> [physics-critics-validation](physics-critics-validation.md); functional (circuit) tests -> [functional-evaluation](functional-evaluation.md).
-Keys: haslam.physics.return_path, return_path_void, return_via_missing, return_reference_change, return_within_mm, physics critics, physics scorecard, board physics model BPM, critic contract, markers drc.v1, budget rows, I1 ledger, coverage, mutation benchmark, M-SLOT, M-TRACE-IN-PLANE, M-DEL-RETURN-VIA, M-SWAP-REF, benign twins, router audit, router-induced findings, plane perforation, PC44, cpk-phys, pc_refplane.py, DRC-clean but physically wrong
+Keys: haslam.physics.return_path, haslam.route.return_vias, finish_return_vias, return_path_void, return_via_missing, return_reference_change, return_within_mm, physics critics, physics scorecard, board physics model BPM, critic contract, markers drc.v1, budget rows, I1 ledger, coverage, mutation benchmark, M-SLOT, M-TRACE-IN-PLANE, M-DEL-RETURN-VIA, M-SWAP-REF, benign twins, router audit, router-induced findings, plane perforation, PC44, cpk-phys, pc_refplane.py, DRC-clean but physically wrong
 
 **Results:**
 - DRC checks copper against typed numbers; it cannot see unintended physics (return over a void, a decap via adding nanohenries, a necked pour). Critics measure that realization against budgets in physical units, as **a separate scorecard that never feeds cp1, cpk or DRC**.
@@ -161,6 +161,22 @@ Calibration on the three prepared human boards (2026-12-04; thresholds unchanged
 
 Three boards fix no threshold. Before any of this gates or steers a method, record finding counts on the sprint
 suites' reference boards and a routed run, and check the warn line against them.
+
+## 8. Fix: return vias in finish
+
+`haslam.route.return_vias` acts on §7's `return_via` findings: one via of the reference net per signal via, at the
+nearest spot within `return_within_mm` that `critical_space.Space` finds legal and where the reference fill already
+covers half the via's land on both reference layers (so the refill joins it). A finding with no such spot is reported
+`unfixed`.
+
+1. Finish part `return_vias`, last; gate=False, one journal entry per signal via, so finish's DRC gate reverts single
+   vias. Standalone (`python -m haslam.route.return_vias IN OUT`) it gates itself, all or nothing.
+2. Off by default: setting `finish_return_vias` (HASLAM_FINISH_RETURN_VIAS=1 as a project text variable or in the
+   environment), or `return_vias` in finish's `parts`. Adopt only after a sprint A/B on completion, DRC and the §7 score.
+3. Check on can485 (2026-12-04), the GND via 0.88 mm from a 485A layer change deleted, both RS-485 lines given an
+   intent edge of 0.8 ns: the pass put a GND via back 0.85 mm from the signal via; the 485B change, in the crowded
+   transceiver corner, had no legal spot within 2.0 mm (`unfixed`). The standalone gate dropped the via: rejoining
+   the ground net kept a fill island that added one `solder_mask_bridge` at Y1, a side effect of the deletion.
 
 ## Open questions
 
