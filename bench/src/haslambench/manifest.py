@@ -4,8 +4,11 @@
 
 Boards are never redistributed; the harness fetches them at a pinned commit.
 """
+import ipaddress
 import json
 import re
+import socket
+import urllib.parse
 from pathlib import Path
 
 REQUIRED = ("id", "repo", "pcb_path", "license")
@@ -29,6 +32,32 @@ class ManifestError(ValueError):
     pass
 
 
+TEST_HOSTS = set()  # loopback hosts the tests serve from (over http too); nothing else adds to it
+
+
+def check_url(url, where="url"):
+    """url, if it is https:// to a public host name or a global IP literal; else ManifestError.
+
+    Every URL fetched (manifest rows, redirect hops, git remotes) meets this rule: no file://, http://, loopback,
+    private or link-local hosts. Only the literal host is checked: a public name that resolves to a private address
+    (DNS rebinding) is out of scope."""
+    u = urllib.parse.urlsplit(url)
+    host = (u.hostname or "").rstrip(".")
+    if host in TEST_HOSTS:
+        return url
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        try:  # 127.1, 0x7f.1 and 2130706433 reach an IPv4 address too
+            ip = ipaddress.ip_address(socket.inet_aton(host))
+        except OSError:
+            ip = None
+    public = ip.is_global and not ip.is_multicast if ip else "." in host and not host.endswith(".localhost")
+    if u.scheme != "https" or not public:
+        raise ManifestError(f"{where}: {url!r} is not an https:// URL on a public host")
+    return url
+
+
 def validate(entry, lineno=0):
     where = f"line {lineno} ({entry.get('id', '?')})"
     missing = [k for k in REQUIRED if not entry.get(k)]
@@ -48,6 +77,8 @@ def validate(entry, lineno=0):
         if not entry.get("archive_sha256") or not isinstance(f, dict) or not f.get("url") \
                 or not re.fullmatch(r"[0-9a-f]{64}", f.get("sha256") or ""):
             raise ManifestError(f"{where}: file_urls[{key}] needs url and 64-hex sha256 on an archive row")
+        check_url(f["url"], f"{where}: file_urls[{key}]")
+    check_url(entry["repo"], where)
     if not entry["pcb_path"].endswith(".kicad_pcb") and not import_format(entry["pcb_path"]):
         raise ManifestError(f"{where}: pcb_path must be a .kicad_pcb file or one of {sorted(IMPORT_FORMATS)}")
     tier = entry.get("license_tier")

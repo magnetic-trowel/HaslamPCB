@@ -4,17 +4,19 @@
 """probe.py REPO_URL [REF] -> JSON: pinned commit, board/schematic files, licence texts.
 Partial clone (blob:none) into $HASLAM_SOURCING_CACHE/clones; fetches only licence/readme blobs."""
 import json, os, re, subprocess, sys, hashlib
+from haslambench.manifest import check_url  # bench venv (README); the URL comes from found records
 S = os.environ.get('HASLAM_SOURCING_CACHE', os.path.expanduser('~/.cache/haslam-sourcing'))
-url = sys.argv[1].rstrip('/')
+url = check_url(sys.argv[1].rstrip('/'))
 ref = sys.argv[2] if len(sys.argv) > 2 else None
-name = re.sub(r'[^A-Za-z0-9]+', '_', url.split('://')[-1])
+# the URL's hash keeps foo-bar/baz and foo/bar-baz apart
+name = re.sub(r'[^A-Za-z0-9]+', '_', url.split('://')[-1]) + '_' + hashlib.sha256(url.encode()).hexdigest()[:8]
 d = os.path.join(S, 'clones', name)
 def git(*a, check=True):
     return subprocess.run(['git', '-C', d, *a], capture_output=True, check=check, timeout=600).stdout.decode('utf-8', 'replace')
 env = dict(os.environ, GIT_TERMINAL_PROMPT='0')
 if not os.path.isdir(d):
     r = subprocess.run(['git', 'clone', '-q', '--filter=blob:none', '--no-checkout', '--depth', '1'] +
-                       (['--branch', ref] if ref else []) + [url, d], capture_output=True, text=True, env=env, timeout=900)
+                       (['--branch', ref] if ref else []) + ['--', url, d], capture_output=True, text=True, env=env, timeout=900)
     if r.returncode:
         print(json.dumps({'repo': url, 'error': r.stderr.strip()[-400:]})); sys.exit(1)
 commit = git('rev-parse', 'HEAD').strip()

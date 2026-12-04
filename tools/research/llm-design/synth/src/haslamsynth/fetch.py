@@ -5,14 +5,18 @@
 
 Rules, in the order a request meets them:
 
+0. Only `https://` URLs to a public host (url_problem); redirects are followed here, not by urllib, so every hop
+   meets this rule, the dead-host list and the throttle (at most MAX_HOPS). A body over MAX_BYTES is not read.
 1. Cache: every successful response is stored under `~/.cache/haslamsynth/http/` (`HASLAMSYNTH_CACHE`
    moves the root), keyed by sha256(method, URL, body). A hit is returned without touching the network,
    unless it is older than the caller's `max_age` (seconds; None = keep for ever).
 2. Refusals are remembered too (`<key>.fail.json`, kept FAIL_TTL seconds): a host that answered 403/404 or
-   timed out is not asked the same thing again by the next command; `refresh=True` asks anyway.
-   Within one process, a host that timed out or refused the connection is not contacted again at all.
+   timed out is not asked the same thing again by the next command; `refresh=True` asks anyway. A `Retry-After`
+   above MAX_WAIT is remembered for as long as it asks.
+   Within one process, a host that timed out, refused the connection or asked for a long wait is not contacted
+   again at all.
 3. Throttle: at least MIN_INTERVAL seconds between requests to one host, across processes (a stamp file per
-   host under the cache root).
+   host under the cache root, read and rewritten under a file lock).
 4. Retries: at most TRIES attempts in all, only for 429/500/502/503/504 and dropped connections; the wait is
    the server's `Retry-After` (seconds or HTTP date) or 2, 4 s; a `Retry-After` above MAX_WAIT ends the
    attempt instead of sleeping. 403/404/other statuses and timeouts are not retried.
@@ -22,7 +26,9 @@ The User-Agent names the tool, no personal data. Failures raise FetchError with 
 from __future__ import annotations
 
 import email.utils
+import fcntl
 import hashlib
+import ipaddress
 import json
 import os
 import socket
@@ -41,15 +47,40 @@ TRIES = 3
 MAX_WAIT = 120.0
 FAIL_TTL = 6 * 3600
 RETRY_STATUS = {429, 500, 502, 503, 504}
+REDIRECT_STATUS = {301, 302, 303, 307, 308}
+MAX_HOPS = 5
+MAX_BYTES = 50 << 20  # one response: datasheet PDFs (the largest reference manuals stay below), API JSON
+ALLOW_HOSTS = set()  # loopback hosts the tests serve from (over http too); nothing else adds to it
 
 
 def cache_root():
     return Path(os.environ.get("HASLAMSYNTH_CACHE") or Path.home() / ".cache" / "haslamsynth")
 
 
+def url_problem(url):
+    """Why url may not be fetched, or None: it must be https:// to a public host name or a global IP literal.
+
+    Only the literal host is checked: a public name that resolves to a private address (DNS rebinding) is out of
+    scope. The same rule as haslambench.manifest.check_url; the two packages install apart, so each has it."""
+    u = urllib.parse.urlsplit(url)
+    host = (u.hostname or "").rstrip(".")
+    if host in ALLOW_HOSTS:
+        return None
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        try:  # 127.1, 0x7f.1 and 2130706433 reach an IPv4 address too
+            ip = ipaddress.ip_address(socket.inet_aton(host))
+        except OSError:
+            ip = None
+    public = ip.is_global and not ip.is_multicast if ip else "." in host and not host.endswith(".localhost")
+    return None if u.scheme == "https" and public else "only https:// URLs to a public host are fetched"
+
+
 class FetchError(RuntimeError):
-    def __init__(self, url, status=None, reason="", cached=False):
-        self.url, self.status, self.reason, self.cached = url, status, reason, cached
+    """ttl: seconds the failure is remembered for this URL (None: not remembered)."""
+    def __init__(self, url, status=None, reason="", cached=False, ttl=None):
+        self.url, self.status, self.reason, self.cached, self.ttl = url, status, reason, cached, ttl
         s = f"HTTP {status}" if status else "no response"
         super().__init__(f"{url}: {s} ({reason})" + (" [remembered from an earlier try; --refresh asks again]"
                                                       if cached else ""))
@@ -72,14 +103,26 @@ class Response:
         return (self.headers.get("content-type") or "").split(";")[0].strip().lower()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a):
+        return None  # a 3xx comes back as an HTTPError; Client.request follows it
+
+
+_opener = urllib.request.build_opener(_NoRedirect)
+
+
 def _urllib_transport(method, url, headers, body, timeout):
-    """(status, headers, body); raises urllib/socket errors. Tests replace Client.transport."""
+    """(status, headers, body) of one exchange, redirects not followed; raises urllib/socket errors and FetchError
+    for a body over MAX_BYTES. Tests replace Client.transport."""
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:      # noqa: S310 - http(s) only, checked below
-            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read()
+        with _opener.open(req, timeout=timeout) as r:
+            status, rh, data = r.status, r.headers, r.read(MAX_BYTES + 1)
     except urllib.error.HTTPError as e:
-        return e.code, {k.lower(): v for k, v in (e.headers or {}).items()}, e.read() or b""
+        status, rh, data = e.code, e.headers or {}, e.read(MAX_BYTES + 1) or b""
+    if len(data) > MAX_BYTES:
+        raise FetchError(url, status, f"body larger than {MAX_BYTES >> 20} MiB; not read further")
+    return status, {k.lower(): v for k, v in rh.items()}, data
 
 
 def retry_after(value, now=None):
@@ -144,14 +187,14 @@ class Client:
     def _remember_failure(self, method, url, body, err):
         _, _, fp = self._paths(method, url, body)
         fp.parent.mkdir(parents=True, exist_ok=True)
-        fp.write_text(json.dumps(dict(url=url, status=err.status, reason=err.reason, at=self.clock())))
+        fp.write_text(json.dumps(dict(url=url, status=err.status, reason=err.reason, at=self.clock(), ttl=err.ttl)))
 
     def _remembered_failure(self, method, url, body):
         _, _, fp = self._paths(method, url, body)
         if not fp.exists():
             return None
         f = json.loads(fp.read_text())
-        if self.clock() - f.get("at", 0) > FAIL_TTL:
+        if self.clock() - f.get("at", 0) > (f.get("ttl") or FAIL_TTL):
             return None
         return FetchError(url, f.get("status"), f.get("reason", ""), cached=True)
 
@@ -159,22 +202,25 @@ class Client:
     def _throttle(self, host):
         stamp = self.root / "throttle" / host
         stamp.parent.mkdir(parents=True, exist_ok=True)
-        if stamp.exists():
+        with open(stamp, "a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)  # held through the wait: another process reads the stamp only after ours
+            f.seek(0)
             try:
-                last = float(stamp.read_text() or 0)
+                last = float(f.read() or 0)
             except ValueError:
                 last = 0.0
             wait = last + self.min_interval - self.clock()
             if wait > 0:
                 self.sleep(wait)
-        stamp.write_text(repr(self.clock()))
+            f.seek(0)
+            f.truncate()
+            f.write(repr(self.clock()))
 
     # -- requests ------------------------------------------------------------------------------------
     def request(self, method, url, body=None, headers=None, max_age=None, cache=True, refresh=False, timeout=None):
-        u = urllib.parse.urlsplit(url)
-        if u.scheme not in ("http", "https") or not u.hostname:
-            raise FetchError(url, None, "only http(s) URLs")
-        host = u.hostname.lower()
+        problem = url_problem(url)
+        if problem:
+            raise FetchError(url, None, problem)
         if cache and not refresh:
             hit = self.cached(method, url, body, max_age)
             if hit is not None:
@@ -182,25 +228,53 @@ class Client:
             prev = self._remembered_failure(method, url, body)
             if prev is not None:
                 raise prev
+        hdrs = {"User-Agent": USER_AGENT, "Accept": "*/*", **(headers or {})}
+        try:
+            cur, m, b = url, method, body
+            for _ in range(MAX_HOPS + 1):
+                status, rh, data = self._send(m, cur, hdrs, b, timeout or self.timeout)
+                if status not in REDIRECT_STATUS:
+                    break
+                nxt = urllib.parse.urljoin(cur, rh.get("location") or "")
+                problem = url_problem(nxt) if nxt != cur else "redirect without a new Location"
+                if problem:
+                    raise FetchError(url, status, f"redirected to {nxt}: {problem}")
+                if status not in (307, 308):
+                    m, b = "GET", None  # as browsers and urllib do
+                cur = nxt
+            else:
+                raise FetchError(url, status, f"more than {MAX_HOPS} redirects")
+        except FetchError as err:
+            if cache and err.ttl:
+                self._remember_failure(method, url, body, err)
+            raise
+        resp = Response(url, status, rh, data, False, self.clock())
+        if cache:
+            self._store(method, url, body, resp)
+        return resp
+
+    def _send(self, method, url, hdrs, body, timeout):
+        """(status, headers, body) of a 2xx or redirect answer to one URL, with the dead-host list, throttle and
+        retries; else FetchError."""
+        host = urllib.parse.urlsplit(url).hostname.lower()
         if host in self.dead_hosts:
             raise FetchError(url, None, f"{host} already failed in this run: {self.dead_hosts[host]}; not asked again")
-        hdrs = {"User-Agent": USER_AGENT, "Accept": "*/*", **(headers or {})}
         err = None
         for attempt in range(self.tries):
             self._throttle(host)
             self.requests += 1
             self.log(f"  GET {url}" if method == "GET" else f"  {method} {url}")
             try:
-                status, rh, data = self.transport(method, url, hdrs, body, timeout or self.timeout)
+                status, rh, data = self.transport(method, url, hdrs, body, timeout)
             except (socket.timeout, TimeoutError) as e:
-                err = FetchError(url, None, f"timed out after {timeout or self.timeout:g} s ({e}); a stalled host "
-                                            "is not retried")
+                err = FetchError(url, None, f"timed out after {timeout:g} s ({e}); a stalled host is not retried",
+                                 ttl=FAIL_TTL)
                 self.dead_hosts[host] = "timed out"
                 break
             except (urllib.error.URLError, ConnectionError, OSError) as e:
                 reason = getattr(e, "reason", e)
                 if isinstance(reason, (socket.timeout, TimeoutError)):
-                    err = FetchError(url, None, f"timed out ({reason}); a stalled host is not retried")
+                    err = FetchError(url, None, f"timed out ({reason}); a stalled host is not retried", ttl=FAIL_TTL)
                     self.dead_hosts[host] = "timed out"
                     break
                 err = FetchError(url, None, f"connection failed: {reason}")
@@ -209,24 +283,22 @@ class Client:
                     break
                 wait = 2.0 * 2 ** attempt
             else:
-                if 200 <= status < 300:
-                    resp = Response(url, status, rh, data, False, self.clock())
-                    if cache:
-                        self._store(method, url, body, resp)
-                    return resp
-                err = FetchError(url, status, _status_reason(status, rh, data))
+                if 200 <= status < 300 or status in REDIRECT_STATUS:
+                    return status, rh, data
+                err = FetchError(url, status, _status_reason(status, rh, data),
+                                 ttl=FAIL_TTL if status in (403, 404, 410, 451) else None)
                 if status not in RETRY_STATUS:
                     break
                 ra = retry_after(rh.get("retry-after"), self.clock())
                 if ra is not None and ra > MAX_WAIT:
-                    err = FetchError(url, status, f"server asks to wait {ra:.0f} s (> {MAX_WAIT:.0f} s); try later")
+                    err = FetchError(url, status, f"server asks to wait {ra:.0f} s (> {MAX_WAIT:.0f} s); try later",
+                                     ttl=ra)
+                    self.dead_hosts[host] = f"asked to wait {ra:.0f} s"
                     break
                 wait = max(ra or 0.0, 2.0 * 2 ** attempt)
             if attempt + 1 < self.tries:
                 self.log(f"  {err}; waiting {wait:.0f} s (try {attempt + 2} of {self.tries})")
                 self.sleep(wait)
-        if cache and (err.status in (403, 404, 410, 451) or (err.status is None and "timed out" in err.reason)):
-            self._remember_failure(method, url, body, err)
         raise err
 
     def get(self, url, **kw):

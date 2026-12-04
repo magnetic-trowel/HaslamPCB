@@ -2,15 +2,19 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """atcommit.py REPO COMMIT -> JSON with licence files + README licence lines + kicad files at that exact commit."""
-import json, os, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
+from haslambench.manifest import check_url  # bench venv (README); the URL and the SHA come from found records
 S = os.environ.get('HASLAM_SOURCING_CACHE', os.path.expanduser('~/.cache/haslam-sourcing'))
-url, sha = sys.argv[1].rstrip('/'), sys.argv[2]
-d = os.path.join(S, 'clones_at', re.sub(r'[^A-Za-z0-9]+', '_', url.split('://')[-1]) + '_' + sha[:10])
+url, sha = check_url(sys.argv[1].rstrip('/')), sys.argv[2]
+if not re.fullmatch(r'[0-9a-f]{40}', sha):
+    sys.exit(f'commit must be a full 40-hex SHA, not {sha!r}')
+# the URL's hash keeps foo-bar/baz and foo/bar-baz apart
+d = os.path.join(S, 'clones_at', re.sub(r'[^A-Za-z0-9]+', '_', url.split('://')[-1]) + '_' + hashlib.sha256(url.encode()).hexdigest()[:8] + '_' + sha[:10])
 def g(*a, check=True):
     return subprocess.run(['git', '-C', d, *a], capture_output=True, check=check, timeout=900).stdout.decode('utf-8', 'replace')
 if not os.path.isdir(d):
-    os.makedirs(d); g('init', '-q'); g('remote', 'add', 'origin', url)
-    r = subprocess.run(['git', '-C', d, 'fetch', '-q', '--depth', '1', '--filter=blob:none', 'origin', sha], capture_output=True, env=dict(os.environ, GIT_TERMINAL_PROMPT='0'), timeout=900)
+    os.makedirs(d); g('init', '-q'); g('remote', 'add', '--end-of-options', 'origin', url)
+    r = subprocess.run(['git', '-C', d, 'fetch', '-q', '--depth', '1', '--filter=blob:none', '--end-of-options', 'origin', sha], capture_output=True, env=dict(os.environ, GIT_TERMINAL_PROMPT='0'), timeout=900)
     if r.returncode:
         print(json.dumps({'repo': url, 'commit': sha, 'error': r.stderr.decode()[-300:]})); sys.exit(1)
 files = g('ls-tree', '-r', '--name-only', sha).splitlines()

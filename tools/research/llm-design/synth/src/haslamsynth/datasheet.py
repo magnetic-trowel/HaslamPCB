@@ -56,7 +56,8 @@ def is_lcsc_code(s):
 
 
 def safe_stem(s):
-    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_") or "part"
+    """A file stem from an MPN or URL: never starts with "-" (an option to poppler) or "." (hidden)."""
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).lstrip("-._").rstrip("_") or "part"
 
 
 def lookup(query, client=None):
@@ -172,12 +173,23 @@ def fetch_pdf(cands, client=None, log=print, refresh=False):
     return None, None, None
 
 
+POPPLER_TIMEOUT = 120  # s per poppler call: a hostile or broken PDF must not hang the command
+
+
 def pdftotext(pdf, txt):
+    """None, or why the text could not be extracted (then no partial text is left to be taken for the whole)."""
     exe = shutil.which("pdftotext")
     if not exe:
         return "pdftotext not found (apt install poppler-utils)"
-    p = subprocess.run([exe, "-layout", str(pdf), str(txt)], capture_output=True, text=True)
-    return None if p.returncode == 0 else f"pdftotext failed: {p.stderr.strip()[:200]}"
+    try:
+        p = subprocess.run([exe, "-layout", str(pdf), str(txt)], capture_output=True, text=True,
+                           timeout=POPPLER_TIMEOUT)
+        err = None if p.returncode == 0 else f"pdftotext failed: {p.stderr.strip()[:200]}"
+    except subprocess.TimeoutExpired:
+        err = f"pdftotext took over {POPPLER_TIMEOUT} s"
+    if err:
+        Path(txt).unlink(missing_ok=True)
+    return err
 
 
 def section_pages(text, limit=6):
@@ -225,8 +237,11 @@ def render(pdf, pages, out_dir, stem, dpi=110):
     made = []
     for n in pages:
         prefix = Path(out_dir) / f"{stem}-p{n}"
-        p = subprocess.run([exe, "-r", str(dpi), "-png", "-f", str(n), "-l", str(n), "-singlefile", str(pdf),
-                            str(prefix)], capture_output=True, text=True)
+        try:
+            p = subprocess.run([exe, "-r", str(dpi), "-png", "-f", str(n), "-l", str(n), "-singlefile", str(pdf),
+                                str(prefix)], capture_output=True, text=True, timeout=POPPLER_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            return made, f"pdftoppm page {n} took over {POPPLER_TIMEOUT} s"
         if p.returncode != 0:
             return made, f"pdftoppm page {n}: {p.stderr.strip()[:200]}"
         made.append(prefix.with_suffix(".png"))

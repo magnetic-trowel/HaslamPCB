@@ -123,3 +123,16 @@ def test_local_pdf_text_sections_and_render(tmp_path):
     text = "\n".join(log)
     assert "typical application: p. 2" in text and "layout: p. 3" in text and "absolute maximum: p. 1" in text
     assert (d / "LTC3115-1-p2.png").exists() and (d / "LTC3115-1-p3.png").exists()
+
+
+def test_stem_is_never_an_option_and_poppler_has_a_timeout(tmp_path, monkeypatch):
+    assert datasheet.safe_stem("--output=/x") == "output_x" and datasheet.safe_stem("-.-") == "part"
+    import subprocess
+
+    def hang(cmd, **kw):
+        assert kw["timeout"] == datasheet.POPPLER_TIMEOUT
+        raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+    monkeypatch.setattr(datasheet.shutil, "which", lambda exe: "/usr/bin/" + exe)
+    monkeypatch.setattr(datasheet.subprocess, "run", hang)
+    assert "took over" in datasheet.pdftotext(tmp_path / "a.pdf", tmp_path / "a.txt")
+    assert "took over" in datasheet.render(tmp_path / "a.pdf", [1], tmp_path, "a")[1]

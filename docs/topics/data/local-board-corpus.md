@@ -16,7 +16,8 @@ Facts: never committed (third-party licences); git holds only manifests pinning 
 Build = fetch each board at its pinned commit (or sha256 for downloads) → convert Eagle, Altium, Allegro, PADS with `kicad-cli pcb import` → load fixes ([Fidelity](#fidelity-what-differs-from-upstream)) → DRC. Cost: several hours, ≈28 GB corpus + a similar amount in `WORKDIR` (fetch cache, deletable afterwards).
 
 Host etiquette in the fetcher ([fetch.py](../../../bench/src/haslambench/fetch.py)):
-- retries HTTP 429/5xx using Retry-After, holding off the whole host;
+- one connection per host at a time; at most 3 tries for HTTP 429/5xx, each waiting the full Retry-After (a file whose wait passes 600 s is given up);
+- only `https://` URLs to public hosts, every redirect hop too (`manifest.check_url`, also enforced on manifest rows); downloads capped at 1 GiB;
 - `J` stays modest: do not raise it against GitHub or GitLab to go faster;
 - rows tagged `host-robots-restricted` never fetched ([below](#hosts-and-robotstxt));
 - nothing fetched from gitlab.fabcloud.org (robots.txt disallows raw files); its Fab Academy boards come from fabacademy.org.

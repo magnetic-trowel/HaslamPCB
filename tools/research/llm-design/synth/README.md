@@ -226,7 +226,9 @@ haslamsynth fp-fetch C580689 --design ../designs/<slug> --name LTC3115_FE20 --ch
   land pattern.
 - Fetching is gentle (`src/haslamsynth/fetch.py`, shared by `jlc` too): one request at a time, >= 1 s between
   requests per host, `Retry-After` honoured, at most 3 tries and only for 429/5xx; 403s and timeouts are
-  reported, remembered for 6 h and not retried. Responses are cached under `~/.cache/haslamsynth/http`
+  reported, remembered for 6 h and not retried (a `Retry-After` over 120 s: for as long as it asks). Only
+  `https://` URLs to public hosts, each redirect hop checked and throttled too; bodies over 50 MiB are refused;
+  `ds` uses the same client. Responses are cached under `~/.cache/haslamsynth/http`
   (`HASLAMSYNTH_CACHE` moves it; JLC searches for a day, the rest until deleted; `--refresh` asks again).
   From a cloud host LCSC datasheet URLs answered 403 and st.com stalled: when every source fails, find a
   mirror (`--url`) or ask the user for the PDF (`--pdf`) instead of retrying.
