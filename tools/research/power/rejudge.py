@@ -99,6 +99,7 @@ def judge_one(args):
         out["cell_row"] = v["cell_row"]
         out["terms"] = T.term_sums(v)
         out["split_W"] = T.cost_split(v)
+        out["bus_V"] = v.get("bus_V")
         out["limits"] = {k: [dict(u=n["u_worst"], typ=n["typ"], label=n["label"], scope=n["scope"]) for n in ns]
                          for k, ns in v["limits"].items()}
         out["emission_u"] = max([out["limit_u"].get(k, 0.0) for k in S.EMISSION] + [0.0])
@@ -195,11 +196,58 @@ def stored_facts(search_dir, board, fallback_dir=None):
     return None, "no Pareto file and no fallback facts"
 
 
+def bus_volt_facts(board_path, facts):
+    """`facts` plus each commutation cell's bus voltage as its rail's volts (nets.<bus>.V_V, range_V), where the
+    evaluator resolves one on the board as given (its ledger's V_V from the board's rails, names and dividers; not a
+    prior) and the facts do not state it. A trial board or a stage cut out of the board (haslam.stage.alone) keeps
+    the same circuit but not always the evidence the voltage was read from (the source rail's parts are gone; a
+    net's role follows how its copper is drawn), and the overshoot bound and the losses scale with it: stated, every
+    layout of the circuit is judged at one voltage. Returns (facts, {cell id: (net, typ, lo, hi) or why not})."""
+    import copy
+    from haslam.board.kicad_file import load
+    from haslam.circuit import brief as B
+    from haslam.excite import models as M
+    from haslam.excite import sources as SR
+    from haslam.excite.beliefs import board_facts
+    from haslam.excite.evaluate import ledger_for
+    f = copy.deepcopy(facts or {})
+    b = load(str(board_path))
+    intent = board_facts(f, str(board_path))
+    br = B.build(b, facts=intent or None)
+    bd = M.build(b, br)
+    srcs = SR.add_all(bd, br, intent=intent)
+    P, _ = ledger_for(bd, br, srcs, intent)
+    st = {s["id"]: s for s in br.get("structures") or [] if s.get("kind") == "commutation_cell"}
+    said = {}
+    for s in srcs:
+        cid = s.meta.get("cell") if s.kind == "cell" else None
+        if cid not in st:
+            continue
+        c = st[cid]
+        bus = c.get("rail") if c.get("class") in ("buck", "half_bridge") else c.get("vout") or c.get("rail")
+        v = P[s.name].get("V")
+        if v is None or v.source == "prior" or not bus:
+            said[cid] = "no voltage resolved on the board (a prior)"
+            continue
+        d = f.setdefault("nets", {}).setdefault(bus, {})
+        if "V_V" in d:
+            said[cid] = "stated already"
+            continue
+        d.update(V_V=v.typ, range_V=[v.lo, v.hi])
+        d.setdefault("why", f"bus of {cid}: the voltage the evaluator resolves on the board as given ({v.basis}), "
+                            f"stated so every layout of this circuit is judged at it")
+        said[cid] = (bus, v.typ, v.lo, v.hi)
+    return f, said
+
+
 def facts_cmd(a):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for board in a.boards:
         f, src = stored_facts(a.search_dir, board, a.fallback)
+        if f is not None and a.bus_volts:
+            f, said = bus_volt_facts(CORPUS / "boards" / board / "board.kicad_pcb", f)
+            src = f"{src}; bus volts {said}"
         print(board, "<-", src)
         if f is not None:
             (out / f"{board}.facts.json").write_text(json.dumps(f, indent=1))
@@ -299,6 +347,10 @@ def report(a):
         t_new = cell_table(new, y_new, objectives, a.tol)
         row["after"] = strip(t_new)
         row["after_cap1"] = strip(cell_table(new, y_new, objectives, a.tol, human_cap=False))
+        from haslam.stage import terms as T
+        same = [T.same_bus_volts(r, y_new) for r in new]
+        row["bus_V"] = dict(yardstick=(y_new or {}).get("bus_V"), trials_differing=sum(1 for x in same if x is False),
+                            trials_unknown=sum(1 for x in same if x is None))
         row["k_dev"] = {}
         for k in ks:
             t = cell_table(new, y_new, objectives, a.tol, k_dev=k)
@@ -318,6 +370,10 @@ def report(a):
         print(f"| {r['board'][:28]}.{r['cell'].split(':')[-1]} | {b['judged']}/{n['judged']} | "
               f"{b['feasible']}/{n['feasible']} ({r['after_cap1']['feasible']}) | {b['pareto']} -> {n['pareto']} | "
               f"{bb(b)} -> {bb(n)} | {f(b['ratio'])} -> {f(n['ratio'])} | {len(r['not_rejudged'])} |")
+    for r in res:
+        if r["bus_V"]["trials_differing"]:
+            print(f"\nNOT COMPARABLE: {r['board']} {r['cell']}: {r['bus_V']['trials_differing']} trial(s) were judged at "
+                  f"another bus voltage than the yardstick ({r['bus_V']['yardstick']}); state it in the facts")
     print("\nK_DEV sensitivity (re-judged trials; pick = lowest-watts feasible Pareto member):\n")
     print("| board.cell | " + " | ".join(f"k={k:g}: pick, W, best/human, loop share, W/mm2" for k in ks) + " |")
     print("|---|" + "---|" * len(ks))
@@ -348,6 +404,8 @@ def main(argv=None):
     fc.add_argument("search_dir")
     fc.add_argument("boards", nargs="+")
     fc.add_argument("--fallback", default="", help="folder of <board>.facts.json for boards with no Pareto file")
+    fc.add_argument("--bus-volts", action="store_true",
+                    help="also state each cell's bus voltage as the evaluator resolves it on the board as given")
     r = sub.add_parser("report")
     r.add_argument("out_dir")
     r.add_argument("search_dir")

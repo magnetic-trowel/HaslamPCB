@@ -83,6 +83,26 @@ def _parts_of(path, cell_id):
     return _cell_of(path, cell_id)[0]
 
 
+def bus_volts(ev, cell_id):
+    """The switched voltage the evaluation judged the cell at: dict(typ, lo, hi, source) of its ledger's V_V, None when
+    the result carries no ledger. Two layouts of one circuit are comparable only at the same one: the overshoot bound
+    and every loss scale with it (same_bus_volts)."""
+    for p in ev.get("ledger") or []:
+        if isinstance(p, dict) and p.get("name") in ("V_V", "V") and _is_cell(str(p.get("subject", "")), cell_id):
+            return {k: p.get(k) for k in ("typ", "lo", "hi", "source")}
+    return None
+
+
+def same_bus_volts(a, b, rel=1e-6):
+    """True when two views (full or compact) were judged at the same switched voltage interval; None when either
+    does not say."""
+    x, y = (a or {}).get("bus_V"), (b or {}).get("bus_V")
+    if not x or not y:
+        return None
+    return all(abs((x[k] or 0.0) - (y[k] or 0.0)) <= rel * max(abs(x[k] or 0.0), abs(y[k] or 0.0), 1e-12)
+               for k in ("typ", "lo", "hi"))
+
+
 def full_view(ev, cell_id, parts=None, nets=None):
     """The cell's terms from a full-scope haslam.excite.evaluate result. `nets`: the cell's own nets (own_nets; default
     read from the evaluated board), for cost_split.
@@ -98,7 +118,7 @@ def full_view(ev, cell_id, parts=None, nets=None):
             pass
     row = next((r for r in ev.get("cells") or [] if _is_cell(r.get("source"), cell_id)), None) or {}
     v = dict(cell_row={k: row.get(k) for k in ("state", "why", "L_loop_nH", "R_loop_mohm", "overshoot_V")},
-             cost_terms={}, limits={}, board={}, obs=[], nets=nets)
+             cost_terms={}, limits={}, board={}, obs=[], nets=nets, bus_V=bus_volts(ev, cell_id))
     for o in ev.get("observations") or []:
         n = _norm(o)
         sc = n["scope"]

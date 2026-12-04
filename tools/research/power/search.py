@@ -505,6 +505,7 @@ def trial_judge(args):
         rec["cell_row"] = v["cell_row"]
         rec["terms"] = T.term_sums(v)                    # W per cost term
         rec["split_W"] = T.cost_split(v)
+        rec["bus_V"] = v.get("bus_V")                    # the switched voltage it was judged at (terms.same_bus_volts)
         rec["emission_u"] = max([rec["limit_u"].get(k, 0.0) for k in EMISSION] + [0.0])
         rec["other_excess"] = _limits_ok(rec["limit_u"], ref_u, OTHER, tol)
         rec["margin_u"] = margin_u(rec["limit_u"], ref_u)
@@ -911,6 +912,7 @@ def main(argv=None):
                        resources=(by_trial.get(t.number) or {}).get("resources"),
                        watts=(by_trial.get(t.number) or {}).get("cost_W"),
                        split_W=(by_trial.get(t.number) or {}).get("split_W"),
+                       bus_V=(by_trial.get(t.number) or {}).get("bus_V"),
                        area_mm2=((by_trial.get(t.number) or {}).get("resources") or {}).get("taken_mm2"),
                        limit_u=(by_trial.get(t.number) or {}).get("limit_u"),
                        board=(by_trial.get(t.number) or {}).get("board"))

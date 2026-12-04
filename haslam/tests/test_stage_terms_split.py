@@ -64,3 +64,19 @@ def test_a_stage_alone_is_not_judged_on_what_only_a_board_decides():
     assert T.cost_W(v) == pytest.approx(0.123)                               # the board's view is untouched
     assert T.exceeded(a) == [dict(limit="supply", u=2.5, by=1.5)]
     assert [e["limit"] for e in T.exceeded(v)] == ["supply", "temp.junction"]
+
+
+def test_two_judgements_are_comparable_only_at_one_bus_voltage():
+    """The overshoot bound and the losses scale with the cell's switched voltage, which the evaluator reads from the
+    board: a net drawn as a pour can read as a rail where the same net in tracks reads as a signal with no voltage
+    (the prior). Each view says the voltage it was judged at so a yardstick and a candidate that differ are caught."""
+    led = lambda typ, lo, hi, src: dict(ledger=[dict(subject="cell:cell:buck:U1", name="V_V", typ=typ, lo=lo, hi=hi,  # noqa: E731
+                                                     source=src),
+                                                dict(subject="cell:cell:buck:U9", name="V_V", typ=1.0, lo=1.0, hi=1.0,
+                                                     source="board")], cells=[], observations=[])
+    human = T.full_view(led(12.0, 3.3, 48.0, "prior"), "cell:buck:U1", parts=set(), nets={})
+    trial = T.full_view(led(4.6, 4.14, 5.5, "board"), "cell:buck:U1", parts=set(), nets={})
+    assert human["bus_V"] == dict(typ=12.0, lo=3.3, hi=48.0, source="prior")
+    assert T.same_bus_volts(human, trial) is False and T.same_bus_volts(trial, dict(bus_V=dict(trial["bus_V"]))) is True
+    assert T.same_bus_volts(trial, dict(cost_W=1.0)) is None                 # a row from before the field: unknown
+    assert T.bus_volts(dict(observations=[]), "cell:buck:U1") is None
