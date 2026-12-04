@@ -96,6 +96,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [physics-critics-catalog](physics-critics-catalog.md) | 41 critic definitions | RET-COV, HOTLOOP-L, CM-V … |
 | [physics-critics-validation](physics-critics-validation.md) | calibration, planted faults, gaming guards per critic | equivalent mutant, Ott slot fit |
 | [hot-loop-evaluation](hot-loop-evaluation.md) | how the evaluator measures a switching cell's hot loop: open cells at their caps, the per-cell window solve (L_loop, R_loop, overshoot), cap bodies left out | open cell, L_loop, R_loop, CELL_PITCH |
+| [victim-pickup](victim-pickup.md) | the pickup criterion: each victim pin as a receiver (logic, enable, loop, comparator, amplifier) with its pole and budget, priors from the datasheet library | pickup.peak, receiver, loop crossover, LEB |
 | [converter-currents](converter-currents.md) | a converter's switch, inductor, input and ripple currents and duty by topology (buck, boost, inverting, 4-switch by region, SEPIC), with sources; where haslam uses each | I_sw, I_in, D, ΔI, haslam.physics.converter |
 | [physics-set-coverage](physics-set-coverage.md) | what `haslam.excite.evaluate` can score on the 213-board physics set, evaluator fixes, raster-shift noise, boards with nothing | coverage, pintypes, shifted raster |
 | [functional-evaluation](functional-evaluation.md) | whether a board works: ideal vs routed testbenches (`haslam.sim`) | capability, verdicts, rail_dc |
