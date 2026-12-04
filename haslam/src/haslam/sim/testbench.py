@@ -32,7 +32,8 @@
 - A test may end in a `.control` block (`run`, then `let`, `meas` and `print` on the result vectors) for
   quantities computed from the converged waveforms, such as v * i products: as a B-source probe a
   product is a circuit node that the solver must also converge, and it can stall a run whose circuit
-  converges. In it, ground is `0`, not `v(0)` (the evaluator rewrites it).
+  converges. In it, ground is `0`, not `v(0)` (the evaluator rewrites it). ngspice's control language
+  can run host commands (`shell`), so a testbench file is code, not data: run only one you would run as a script.
 - `haslam_pdiss`, in the `.control` block after `run`, is the power the board's own resistances (copper,
   resistors, capacitor ESR, inductor DCR) dissipate at each instant; the evaluator computes it for any
   test that names it.

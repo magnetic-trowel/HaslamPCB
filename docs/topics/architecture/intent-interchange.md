@@ -77,6 +77,7 @@ our program: deterministic fixes (value suffixes, stand-ins for unmodelled ICs, 
 ```
 
 - The LLM never sees escaped names: the program maps KiCad names to safe nodes and translates results back.
+- A testbench is code, not data: a `.control` block is ngspice's control language, whose `shell` command runs host commands ([ngspice 44 manual](https://ngspice.sourceforge.io/docs/ngspice-44-manual.pdf), "Shell"). Evaluate only a testbench you would run as a script.
 - Facts about one part → KiCad symbol fields (they stay with the part). Facts about operation → the testbench, a separate file because the exported design changes with every schematic edit.
 - Design from scratch: the LLM writes one deck with circuit + testbench; the program turns the circuit into the KiCad project and keeps the rest as the testbench; then the same flow.
 - Corpus: code writes a default testbench for every board (no LLM); an LLM researches only the questions, on a small subset ([trusting the evaluator](../physics/functional-evaluation.md#6-trusting-the-evaluator)). Cache LLM-researched facts per part number, so cost per board falls as the cache fills.
