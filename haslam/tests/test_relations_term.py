@@ -24,6 +24,9 @@ from haslam.place.stubs import make_brief
 FIXTURE = Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb"
 
 
+pytestmark = pytest.mark.usefixtures("work_budget")   # legalize ends at the same placement under any load
+
+
 def _intent(*rels):
     return dict(schema="haslam.intent/1", relations=list(rels))
 

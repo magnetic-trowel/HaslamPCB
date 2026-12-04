@@ -6,6 +6,8 @@ from types import SimpleNamespace
 
 import shapely
 
+import pytest
+
 from haslam.board.kicad_file import load
 from haslam.place import labels
 from haslam.place.anneal import Annealer, make_annealer
@@ -14,6 +16,9 @@ from haslam.place.problem import Problem
 from haslam.place.state import State
 
 FIXTURE = Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb"
+
+
+pytestmark = pytest.mark.usefixtures("work_budget")   # legalize ends at the same placement under any load
 
 
 def test_tokens_normalize_kicad_markup_and_net_names():

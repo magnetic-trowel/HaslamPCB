@@ -21,6 +21,9 @@ if not engine.HAVE_NUMBA:
 FIXTURE = Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb"
 
 
+pytestmark = pytest.mark.usefixtures("work_budget")   # legalize ends at the same placement under any load
+
+
 def _legal_state(seed=0):
     b = load(FIXTURE)
     P = Problem.build(b)
