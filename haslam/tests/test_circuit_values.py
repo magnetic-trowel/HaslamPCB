@@ -8,7 +8,7 @@ from haslam.circuit import values as V
 
 @pytest.mark.parametrize('text,farads', [
     ('100nF', 100e-9), ('0.1uF/16V', 0.1e-6), ('4u7', 4.7e-6), ('22p', 22e-12), ('1µF', 1e-6), ('0.1', 0.1e-6),
-    ('10uF 25V X5R', 10e-6), ('CC0402_100NF_50V_10%_X7R', 100e-9), ('470µF', 470e-6), ('', None), ('100', None),
+    ('10uF 25V X5R', 10e-6), ('CC0402_100NF_50V_10%_X7R', 100e-9), ('470µF', 470e-6), ('', None), ('100', 100e-12),
     ('.1uF', 0.1e-6), ('.01u', 0.01e-6), ('.1uF/50V', 0.1e-6), ('1.5uF', 1.5e-6),
 ])
 def test_capacitance(text, farads):
@@ -105,15 +105,42 @@ def test_digit_groups_the_text_or_the_part_settles(fn, text, want):
     assert V.ambiguity(text, fn.__name__) is None
 
 
-@pytest.mark.parametrize("kind,text,dec,thou,taken", [
-    ("capacitance", "1,000pF", 1e-12, 1e-9, 1e-9), ("capacitance", "4,700 pF", 4.7e-12, 4.7e-9, 4.7e-9),
-    ("resistance", "4,990", 4.99, 4990.0, 4990.0), ("inductance", "1,000uH", 1e-6, 1e-3, 1e-3),
-    ("rated_voltage", "100nF 1,000V", 1.0, 1000.0, 1000.0), ("frequency", "2,400 kHz", 2400.0, 2.4e6, 2.4e6),
-    ("capacitance", "4.700nF", 4.7e-9, 4.7e-6, 4.7e-9), ("resistance", "4.990k", 4990.0, 4.99e6, 4990.0),
+@pytest.mark.parametrize("kind,text,taken,other", [
+    ("capacitance", "1,000pF", 1e-9, 1e-12), ("capacitance", "4,700 pF", 4.7e-9, 4.7e-12),
+    ("resistance", "4,990", 4990.0, 4.99), ("inductance", "1,000uH", 1e-3, 1e-6),
+    ("rated_voltage", "100nF 1,000V", 1000.0, 1.0), ("frequency", "2,400 kHz", 2.4e6, 2400.0),
+    ("capacitance", "4.700nF", 4.7e-9, 4.7e-6), ("resistance", "4.990k", 4990.0, 4.99e6),
 ])
-def test_a_group_that_reads_two_ways_is_guessed_and_reported(kind, text, dec, thou, taken):
+def test_a_group_that_reads_two_ways_is_guessed_and_reported(kind, text, taken, other):
     """One separator and exactly three digits is a decimal in one notation and thousands in the other, 1000 times
-    apart. A comma is read as thousands, a point as a decimal point; both are reported with the two readings."""
+    apart. A comma is read as thousands, a point as a decimal point; both are reported with the other reading."""
     a = V.ambiguity(text, kind)
-    assert a["decimal"] == pytest.approx(dec) and a["thousands"] == pytest.approx(thou)
+    assert a["what"] == "notation" and a["other"] == pytest.approx(other)
     assert getattr(V, kind)(text) == pytest.approx(taken) and a["taken"] == pytest.approx(taken)
+
+
+@pytest.mark.parametrize("kind,text,taken,other", [
+    ("capacitance", "100", 100e-12, 100e-6), ("capacitance", "10", 10e-12, 10e-6), ("capacitance", "4.7", 4.7e-6, 4.7e-12),
+    ("capacitance", "104", 100e-9, 104e-12), ("capacitance", "473", 47e-9, 473e-12),
+    ("inductance", "10", 10e-6, 10e-9), ("inductance", "101", 100e-6, 101e-6),
+    ("resistance", "103", 10e3, 103.0), ("resistance", "4992", 49.9e3, 4992.0),
+    ("frequency", "13", 13e6, 13e3),
+])
+def test_a_bare_number_is_read_by_the_parts_convention_and_reported(kind, text, taken, other):
+    """A value with no unit: whole numbers on a capacitor are pF and decimals uF, an inductor's are uH, a crystal's
+    MHz below 1000; a marking code where the plain number is no preferred value ('104' 100 nF, '103' 10 k)."""
+    a = V.ambiguity(text, kind)
+    assert a["what"] == "unit" and a["other"] == pytest.approx(other)
+    assert getattr(V, kind)(text) == pytest.approx(taken) and a["taken"] == pytest.approx(taken)
+
+
+@pytest.mark.parametrize("kind,text,want", [
+    ("capacitance", "0.1", 0.1e-6), ("resistance", "100", 100.0), ("resistance", "4990", 4990.0),
+    ("resistance", "250", 250.0), ("resistance", "0", 0.0), ("frequency", "12", 12e6), ("frequency", "32.768", 32768.0),
+    ("frequency", "32768", 32768.0), ("frequency", "12.000", 12e6), ("capacitance", "DNP", None),
+    ("capacitance", "GRM155R71C104KA88D", None),
+])
+def test_a_bare_number_the_part_settles_is_not_reported(kind, text, want):
+    got = getattr(V, kind)(text)
+    assert (got is None and want is None) or got == pytest.approx(want)
+    assert V.ambiguity(text, kind) is None

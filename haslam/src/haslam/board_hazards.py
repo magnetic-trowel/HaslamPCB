@@ -198,7 +198,7 @@ def static_hazards(board_path, brief=None, board=None):
     if dru.exists():
         out += _dru_hazards(dru, board_path)
     out += capacitor_voltage_hazards(brief)
-    out += value_notation_hazards(brief)
+    out += value_guess_hazards(brief)
     out += converter_without_cell_hazards(brief)
     rules = getattr(board, "rules", None) if board is not None else None
     if rules is None:
@@ -322,30 +322,34 @@ def converter_without_cell_hazards(brief):
     return out
 
 
-def value_notation_hazards(brief):
-    """value_notation_ambiguous (warn): a part value whose digit group reads two ways, 1000 times apart, because
-    the text does not say whether its separator is a decimal mark or a thousands mark (the brief's
-    summary.ambiguous_values): '4,700pF' is 4.7 pF to a reader who writes a decimal comma and 4.7 nF to one who
-    writes a thousands comma. The value is read by the parser's guess (a point: decimal; a comma: thousands);
-    the hazard says which, and what the other reading is, so the author can confirm or rewrite it."""
+def value_guess_hazards(brief):
+    """value_guessed (warn): a part value the text does not settle, read by a guess (the brief's
+    summary.ambiguous_values). Two kinds: a digit group that is a decimal in one notation and thousands in the
+    other ('4,700pF': 4.7 nF with a thousands comma, 4.7 pF with a decimal comma), and a bare number read by the
+    part's convention ('100' on a capacitor: 100 pF, or 100 uF). The hazard states the reading taken, why, and
+    the other reading, so the author can confirm it or write the value out."""
     from haslam.circuit.values import si
     out = []
     for r in (((brief or {}).get("summary") or {}).get("ambiguous_values")) or []:
         u = r["unit"]
-        d, t = si(r["decimal"], u), si(r["thousands"], u)
-        took, other = (d, t) if r["taken"] == r["decimal"] else (t, d)
-        how = "decimal mark" if r["taken"] == r["decimal"] else "thousands separator"
+        took, other = si(r["taken"], u), si(r["other"], u)
+        ratio = max(r["taken"], r["other"]) / min(r["taken"], r["other"])
+        if r["what"] == "notation":
+            how = (f"'{r['group']}' is ambiguous: {r['why']} gives {took} (taken), {r['other_why']} gives {other}")
+            fix = (f"Confirm {took}, or rewrite the value so it reads one way: the SI prefix as the decimal mark "
+                   f"('4n7', '4k99', '32k768'), a plain number of the next unit down ('4700pF', '4990'), or a "
+                   f"decimal with other than three digits after the separator ('4.7nF', '4,7nF').")
+        else:
+            how = (f"it has no unit: {r['why']}, so it was read as {took}; it could be {other} ({r['other_why']})")
+            fix = f"Confirm {took}, or write the value with its unit ('{took.replace(' ', '')}')."
         out.append(H.make(
-            "value_notation_ambiguous", "warn", "data",
-            f"{r['ref']} {r['where']} '{r['value']}' was read as {took}, taking the separator in '{r['group']}' as a "
-            f"{how}; in the other notation it is {other}. This is a guess: every model that uses {r['ref']}'s "
-            f"{r['quantity'].replace('_', ' ')} is 1000 times off if it is wrong.",
+            "value_guessed", "warn", "data",
+            f"{r['ref']} {r['where']} '{r['value']}': {how}. This is a guess: every model that uses {r['ref']}'s "
+            f"{r['quantity'].replace('_', ' ')} is {ratio:.4g} times off if it is wrong.",
             objects=[r["ref"]],
-            evidence=dict(text=r["value"], quantity=r["quantity"], decimal=r["decimal"], thousands=r["thousands"],
-                          taken=r["taken"], unit=u, source="haslam.circuit.values.ambiguity"),
-            fix=f"Confirm {took}, or rewrite the value so it reads one way: the SI prefix as the decimal mark ('4n7', "
-                f"'4k99', '32k768'), a plain number of the next unit down ('4700pF', '4990'), or a decimal with "
-                f"other than three digits after the separator ('4.7nF', '4,7nF')."))
+            evidence=dict(text=r["value"], quantity=r["quantity"], what=r["what"], taken=r["taken"], other=r["other"],
+                          unit=u, source="haslam.circuit.values.ambiguity"),
+            fix=fix))
     return out
 
 
