@@ -41,8 +41,14 @@ _METRIC_RE = re.compile(r'(\d{4})Metric', re.I)
 # group for parsers elsewhere (current ratings, net voltages); put a lookbehind excluding '.' before it.
 NUM = r'(\d+(?:\.\d+)?|\.\d+)'
 
+# a decimal comma ('4,7uF', '0,1uF', '1,5k'): one or two digits after the comma and a unit letter next. Three
+# digits ('1,000pF') could be a thousands separator and four before it a package code ('0603,10k'): left alone.
+_DEC_COMMA = re.compile(r'(?<![\w.,])(\d{1,3}),(\d{1,2})(?=\s*[a-zA-ZΩ])')
+_TOL = re.compile(r'[±+\-]*\d+(?:\.\d+)?\s*%')      # a tolerance ('1%', '±5 %') is not the value
+
+
 def _norm(text: str | None) -> str:
-    return (text or '').translate(_MICRO).strip()
+    return _DEC_COMMA.sub(r'\1.\2', (text or '').translate(_MICRO).strip())
 
 
 # ------------------------------------------------------------------ component values
@@ -71,11 +77,12 @@ def capacitance(text: str | None) -> float | None:
 
 
 def resistance(text: str | None) -> float | None:
-    """Ohms from a resistor value ('10k', '4K7', '0R05', 'R010', '50m', '2.2 kOhm', '0', '1M').
+    """Ohms from a resistor value ('10k', '4K7', '0R05', 'R010', '50m', '2.2 kOhm', '0', '1M', '1,5k',
+    '1% 4.7k').
 
     Package codes are removed first so '10k/0402' does not read as 0.0402 ohm."""
     v = _norm(text).replace('Ω', 'R').replace('Ohm', 'R').replace('ohm', 'R').replace('OHM', 'R')
-    v = _PKG_RE.sub(' ', _SEP.sub(' ', v))
+    v = _PKG_RE.sub(' ', _SEP.sub(' ', _TOL.sub(' ', v)))
     if not v.strip():
         return None
     m = re.search(r'(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*m(?:R)?(?![\w])', v)                # 50m, 50mR
