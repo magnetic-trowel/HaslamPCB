@@ -6,7 +6,11 @@ Opt-in: haslam.joint.stages calls this only when the stage_modules option names 
 (haslam.stage.macro.export, "haslam.module/1"; tools/research/power/m3_modules.py builds them from a stage search).
 Nothing here runs in the default flow.
 
-1. Placer (PST4): each module is a rigid macro of its members (haslam.stage.macro.add_module_layouts, rigid).
+1. Placer (PST4): each cell's stage is a rigid macro of its members (haslam.stage.macro.add_module_layouts, rigid),
+   placed in its lowest-watts variant's layout. A cell may come with a menu of variants (menus: the search's
+   lowest-watts, knee and lowest-resources Pareto members); on the placed board the variant is chosen per cell
+   (choose): judged watts plus the search's exchange rate times the routing the variant displaces at this placement.
+   Everything after it (hold, legalize, soft copper, ports) takes the chosen variant.
 2. Hold: after placement the module's hot-loop copper (zones and vias, not the soft spreading zone) is written at the
    placed anchor's pose (haslam.module.apply): parts snapped to the module's poses and locked, vias locked, zones named
    haslam-pst:<cell>:<role>, which the bridge treats as hard obstacles for other nets and pins of their own
@@ -21,11 +25,14 @@ Nothing here runs in the default flow.
    has per-layer costs only), so its main pass does not see this price.
 4. Ports (PST9, port_round): where VIN / VOUT / GND feeds reach the stage. Each round picks per role the boundary
    position minimising internal price (haslam.stage.ports.menu: I^2 R through the stage pour) plus the damped
-   external price, the feed's I^2 R to the nearest outside pad of its net at the net's class width, scaled by the
-   detour the router made for that feed in the previous round (routed feed length / straight length: the router's
-   congestion as it shows in watts). The choice is realised as the zone's attach window (constraints stage_ports).
-   Rounds stop when the choice repeats (converged) or at the round bound (a compute bound, labelled as such); the
-   delivered board is the best by stage_key.
+   external price: the I^2 R of the net's copper outside the stage with the port there (feed_price), to the net's
+   current-carrying parts under the evaluator's DC plan (feed_currents; the modules state the judged loads): the
+   source on the input, the loads on the output, each at its own current along the tree from the port
+   (haslam.physics.feeds.tree_loss), scaled by the detour the router made for that feed in the previous round
+   (routed length / tree length: the router's congestion as it shows in watts). Ground with a pour is priced as a
+   sheet between the port and the source's and loads' return pads (sheet_loss). The choice is realised as the
+   zone's attach window (constraints stage_ports). Rounds stop when the choice repeats (converged) or at the round
+   bound (a compute bound, labelled as such); the delivered board is the best by stage_key.
 5. Rank (PST5): stage_key, the board rank with the stages' physics (haslam.stage.rankstage) either as a tie-break of
    equal KiCad rank ("tiebreak", restart.py --rank-score's order on branch plx/rank-physics) or in
    haslam.rank.physics_board_rank's order ("pst5": hard physics before clean).
@@ -67,8 +74,162 @@ def load_modules(files):
     return [(Path(f), load(f)) for f in files]
 
 
+def cell_of(module):
+    return (module.get("source") or {}).get("cell")
+
+
+def watts_of(module):
+    """The judged stage cost (W) a module carries (its "watts" objective), or None."""
+    objs, vals = module.get("objectives") or [], module.get("values") or []
+    return float(vals[objs.index("watts")]) if "watts" in objs and len(vals) > objs.index("watts") else None
+
+
+def menus(modules):
+    """{cell: [(path, module)]}: the variants of each cell (several modules naming one cell: the menu
+    tools/research/power/m3_modules.py exports from the search's Pareto set), lowest judged watts first (modules
+    without a judged cost last, in file order)."""
+    out = {}
+    for f, m in modules:
+        out.setdefault(cell_of(m), []).append((f, m))
+    for vs in out.values():
+        vs.sort(key=lambda fm: (watts_of(fm[1]) is None, watts_of(fm[1]) or 0.0))
+    return out
+
+
+def menu_members(pareto, objectives):
+    """[(role, member)] of a stage search's Pareto set for the placer's menu, from the set's own numbers (no weights):
+    the members not dominated on (watts, resources); of those "watts" (the lowest stage cost), "resources" (the least
+    routing displaced; a different member only when it exists) and "knee": the member furthest below the chord
+    between those two, i.e. minimising W + k R at the set's own end-to-end rate k = (W_lean - W_best) /
+    (R_best - R_lean), when one lies below it. Without a resources objective: the lowest-watts member alone."""
+    par = [p for p in pareto or [] if p.get("values")]
+    if not par or "watts" not in objectives:
+        return []
+    iw = objectives.index("watts")
+    best = min(par, key=lambda p: p["values"][iw])
+    if "resources" not in objectives:
+        return [("watts", best)]
+    ir = objectives.index("resources")
+    W, R = (lambda p: p["values"][iw]), (lambda p: p["values"][ir])
+    front = [p for p in par if not any((W(q) <= W(p) and R(q) <= R(p)) and (W(q) < W(p) or R(q) < R(p)) for q in par)]
+    best = min(front, key=lambda p: (W(p), R(p)))
+    lean = min(front, key=lambda p: (R(p), W(p)))
+    out = [("watts", best)]
+    if lean is not best:
+        k = (W(lean) - W(best)) / (R(best) - R(lean))
+        mid = [p for p in front if p is not best and p is not lean]
+        knee = min(mid, key=lambda p: W(p) + k * R(p)) if mid else None
+        if knee is not None and W(knee) + k * R(knee) < W(best) + k * R(best):
+            out.append(("knee", knee))
+        out.append(("resources", lean))
+    return out
+
+
+def placement_resources(board, module):
+    """What a variant held at its anchor's placed pose takes from this placement: dict(fits, why, mm2).
+
+    mm2: the routing of the board's other nets it displaces, haslam.stage.resources' measure (the search's
+    "resources" objective) on the board as placed: per copper layer the held copper (zones; vias on every layer),
+    and the held parts' pads at the variant's poses, each grown by its clearance, against the Demand of the nets the
+    stage does not hold (RUDY over their pads as placed). fits False: a slot has no part, or the stage as placed
+    would leave the board or meet fixed copper or a locked part (the hold then looks for another pose)."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    from haslam.board import transform as T
+    from haslam.module import plan
+    from haslam.stage.resources import Demand, clearance, copper_layers
+    anchor = (module.get("anchor") or {}).get("ref")
+    try:
+        p = plan(board, module, anchor, inside=board_inside(board))
+    except ValueError as e:
+        return dict(fits=False, why=[str(e)], mm2=None)
+    if p["unmatched"]:
+        return dict(fits=False, why=[f"{len(p['unmatched'])} slot(s) unmatched"], mm2=None)
+    why = [w for w in conflicts(board, p) if w == "a held part off the board" or w.startswith("fixed copper")]
+    if _locked_conflict(board, p):
+        why.append("a locked part on the stage")
+    cu = copper_layers(board)
+    hole_clr = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
+    per = {l: [] for l in cu}
+    nets = set()
+    for z in p["zones"]:
+        nets.add(z["net"])
+        if z["layer"] in per:
+            per[z["layer"]].append(Polygon(z["outline"], z.get("holes") or []).buffer(0).buffer(clearance(board, z["net"])))
+    for v in p["vias"]:
+        nets.add(v["net"])
+        c = max(clearance(board, v["net"]), v["drill"] / 2 + hole_clr - v["size"] / 2)
+        g = Point(v["x"], v["y"]).buffer(v["size"] / 2 + c)
+        for l in cu:
+            per[l].append(g)
+    for f in board.footprints:
+        if f.uuid not in p["moves"]:
+            continue
+        x0, y0, r0, s0 = p["moves"][f.uuid]
+        for q in f.pads:
+            w, h = q.size
+            pts = []
+            for u, v in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)):
+                u, v = T.rotate(u, v, q.lrot or 0.0)
+                pts.append(T.to_board(q.lx + u, q.ly + v, x0, y0, r0, s0))
+            g = Polygon(pts).buffer(clearance(board, q.net))
+            for l in _poly_layers(q, cu):
+                per[l].append(g)
+    demand = Demand(board, exclude=nets, members=set(p["moves"]))
+    edge = unary_union(board.outline) if board.outline else None
+    mm2 = 0.0
+    for l in cu:
+        if per[l]:
+            taken = unary_union(per[l])
+            mm2 += demand.displaced(taken.intersection(edge) if edge is not None else taken)
+    return dict(fits=not why, why=why[:4], mm2=round(mm2, 4))
+
+
+def choose(board, menu, log=print):
+    """The variant of each cell for this placement: ([(path, module)] one per cell, report).
+
+    Per variant v: cost_v = W_v + lambda x R_v, W_v its judged stage cost (W), R_v what it displaces of this
+    placement's routing (placement_resources, mm^2), lambda the stage search's own exchange rate between the two
+    around its lowest-watts member (exchange_rate, W per mm^2, carried by the modules). The placer has no term in
+    watts to price room with (its congestion term is RUDY overflow against a weight), so the rate is the search's:
+    the least watts the stage itself gives up per mm^2 of routing it frees. Where the placement leaves the stage's
+    area free of other nets' demand, R_v is 0 for every variant and the lowest-watts one is held; where it is
+    crowded, a leaner variant wins once the room it frees is worth more than its extra watts. Without a rate (one
+    variant, no resources objective, or no leaner member) the lowest-watts variant is held. Variants that do not
+    fit as placed are left out unless none fits (then the lowest-watts one: the hold looks for a pose)."""
+    chosen, rep = [], []
+    for cell, vs in menu.items():
+        lam = next((x for x in ((m.get("exchange") or {}).get("lambda_W_per_mm2") for _f, m in vs) if x), None)
+        rows = []
+        for f, m in vs:
+            r = placement_resources(board, m) if len(vs) > 1 else dict(fits=True, why=[], mm2=None)
+            w = watts_of(m)
+            cost = None if w is None or lam is None or r["mm2"] is None else w + lam * r["mm2"]
+            rows.append(dict(module=Path(f).name, role=(m.get("menu") or {}).get("role"), watts=w,
+                             search_mm2=(m.get("menu") or {}).get("resources_mm2"), placed_mm2=r["mm2"],
+                             fits=r["fits"], why=r["why"], cost_W=cost))
+        ok = [k for k, r in enumerate(rows) if r["fits"]]
+        if len(vs) == 1:
+            k, why = 0, "one variant"
+        elif not ok:
+            k, why = 0, "no variant fits as placed: the lowest-watts one, moved by the hold"
+        elif lam is None or any(rows[q]["cost_W"] is None for q in ok):
+            k, why = ok[0], "no exchange rate between watts and routing room: the lowest-watts variant that fits"
+        else:
+            k = min(ok, key=lambda q: (rows[q]["cost_W"], q))
+            why = (f"lowest watts + {lam:.3g} W/mm^2 x displaced routing at this placement"
+                   + ("" if k else " (the lowest-watts variant: the room a leaner one frees is worth less than its "
+                                   "extra watts here)"))
+        chosen.append(vs[k])
+        rep.append(dict(cell=cell, chosen=rows[k]["module"], role=rows[k]["role"], why=why,
+                        lambda_W_per_mm2=lam, variants=rows))
+        log(f"stage {cell}: variant {rows[k]['module']} ({why})")
+    return chosen, rep
+
+
 def placer_dir(files, workdir):
-    """A folder holding exactly these modules, for the placer (haslam.place.pipeline stage_module_dir)."""
+    """A folder holding exactly these modules, for the placer (haslam.place.pipeline stage_module_dir): one per cell
+    (its rigid macro's layout; of a menu, the lowest-watts variant)."""
     d = Path(workdir) / "stage_modules"
     d.mkdir(parents=True, exist_ok=True)
     for f in files:
@@ -608,9 +769,26 @@ def _cell_struct(board, cell):
     return next((s for s in build(board, facts=False).get("structures") or [] if s.get("id") == cell), None)
 
 
-def _outside_pads(board, info, net):
-    members = {fp.uuid for fp in info["fps"]}
-    return [(p.x, p.y) for fp in board.footprints if fp.uuid not in members for p in fp.pads if p.net == net]
+def stage_feeds(modules):
+    """{"REF.NUM": A} stated by the modules (their "feeds": the evaluator's DC plan of the board under the facts the
+    stages were judged with, tools/research/power/m3_modules.py); {} when none carries any."""
+    out = {}
+    for _f, m in modules:
+        out.update(m.get("feeds") or {})
+    return out
+
+
+def feed_currents(board, board_path, modules):
+    """{"REF.NUM": A into the net's copper}: the evaluator's DC plan of the board under its own facts
+    (haslam.physics.feeds.pad_currents; class priors without facts), with the modules' stated currents over it."""
+    from haslam.excite.beliefs import board_facts
+    from haslam.physics import feeds as FE
+    try:
+        inj = FE.pad_currents(board, board_facts(None, str(board_path)) or None)
+    except Exception:  # noqa: BLE001 - no plan of this board: the stated currents alone
+        inj = {}
+    inj.update(stage_feeds(modules))
+    return inj
 
 
 def _rprime(board, net):
@@ -621,57 +799,85 @@ def _rprime(board, net):
     return RHO_CU / (CU_T_MM * 1e-3) / max(w, 1e-3), w
 
 
-def routed_detour(board, region, net, port_xy, dest):
-    """Routed length of `net`'s tracks outside the stage region over the straight port-to-destination length (>= 1)."""
+def routed_detour(board, region, net, straight_mm):
+    """Routed length of `net`'s tracks outside the stage region over the straight length of its feed tree (>= 1)."""
     from shapely.geometry import LineString
-    if port_xy is None or dest is None:
-        return 1.0
-    d0 = math.dist(port_xy, dest)
-    if d0 < 1e-6:
+    if not straight_mm or straight_mm < 1e-6:
         return 1.0
     L = sum(LineString([t.start, t.end]).difference(region).length for t in board.tracks if t.net == net)
-    return max(1.0, L / d0) if L > 0 else 1.0
+    return max(1.0, L / straight_mm) if L > 0 else 1.0
 
 
-def port_round(board_path, modules, cells, state, margin=1.0):
+def feed_price(role, dests, w_class, poured=False, detour=1.0):
+    """(I_port A, price): what the stage exchanges with a net's copper outside it, and the callable (x, y) -> W the
+    copper outside the stage dissipates with the port at (x, y) (haslam.physics.feeds).
+
+    dests: [(ref, pads, x, y, A, r)] the net's current-carrying parts outside the stage (FE.by_net), each at its own
+    current: on the input net the source (A > 0), on the output net the loads (A < 0), on ground the loads' and the
+    source's return pads. The port carries what balances them. A track net is priced along the tree from the port
+    to them (tree_loss: every edge at the current through it, times the router's last detour); a poured net (ground
+    with a pour: `poured`) as contacts on a sheet (sheet_loss), where the price depends on the port's distances to
+    the source's and the loads' return pads only through their logarithms, weighted by their currents."""
+    from haslam.physics import feeds as FE
+    pts = [(d[2], d[3]) for d in dests]
+    amps = [d[4] for d in dests]
+    i_port = -sum(amps)
+    if poured:
+        radii = [d[5] for d in dests]
+        return i_port, (lambda x, y: FE.sheet_loss([(x, y)] + pts, [i_port] + amps, [w_class / 2] + radii))
+    return i_port, (lambda x, y: FE.tree_loss([(x, y)] + pts, [i_port] + amps, w_class, detour=detour))
+
+
+def port_round(board_path, modules, cells, state, margin=1.0, feeds=None):
     """One PST9 round on the placed (or last routed) board: {zone name: window polygon} for constraints' stage_ports,
     and this round's report. `state` (kept by the caller across rounds): per cell and role the PathFinder history, the
-    last choice and the detour the router made for it."""
+    last choice and the detour the router made for it. feeds: {"REF.NUM": A} (default feed_currents: the evaluator's
+    DC plan with the modules' stated currents). Each role's port carries what the net's parts outside the stage
+    draw or deliver, and is priced to them, each at its own current (feed_price): a decoupling capacitor carries no
+    DC and is no destination. A role with no current-carrying part outside the stage is not negotiated."""
     from shapely.geometry import Point
     from haslam.board.kicad_file import load
+    from haslam.physics import feeds as FE
     from haslam.stage import ports as PT
     from haslam.stage.copper import region_of, stage_info
     b = load(str(board_path))
+    inj = feeds if feeds is not None else feed_currents(b, board_path, modules)
     windows, rep = {}, []
     zones = {z.name: z for z in b.zones if z.name}
     for _f, m in modules:
         cell = (m.get("source") or {}).get("cell")
-        cur = m.get("currents") or {}
         st = _cell_struct(b, cell) if cell in cells else None
-        if st is None or not cur:
+        if st is None:
             if cell in cells:
-                rep.append(dict(cell=cell, why="no stated currents in the module" if st else "cell not found"))
+                rep.append(dict(cell=cell, why="cell not found"))
             continue
         info = stage_info(b, st)
         R = region_of(b, info, margin)
+        outside = FE.by_net(b, inj, skip={fp.uuid for fp in info["fps"]})
         widths = {r: _rprime(b, info[r])[1] for r in ("vin", "vout", "gnd") if info.get(r)}
-        curves = PT.menu(b, st, info, R, cur, widths)
         cs = state.setdefault(cell, dict(history={}, choice={}, detour={}))
-        ext = {}
-        for role in curves:
+        ext, cur, dest_rep = {}, {}, {}
+        for role in widths:
             net = info[role]
-            dests = _outside_pads(b, info, net)
+            dests = outside.get(net) or []
             if not dests:
                 continue
-            rp, _w = _rprime(b, net)
+            # ground with a pour of its own on the board (not the stage's): the return spreads in a sheet
+            poured = role == "gnd" and any(z.net == net and not (z.name or "").startswith("haslam-pst:")
+                                           for z in b.zones)
             last = cs["choice"].get(role)
-            if last is not None:                      # the router's detour for last round's choice, on this board
-                dest = min(dests, key=lambda q: math.dist(q, last[1:3]))
-                cs["detour"][role] = routed_detour(b, R, net, last[1:3], dest)
-            k = cs["detour"].get(role, 1.0)
-            I = float(cur.get(role, 0.0))
-            ext[role] = (lambda x, y, I=I, rp=rp, k=k, dests=dests:
-                         I * I * rp * k * min(math.dist((x, y), q) for q in dests))
+            if last is not None and not poured:       # the router's detour for last round's choice, on this board
+                cs["detour"][role] = routed_detour(b, R, net, FE.tree_length([tuple(last[1:3])] +
+                                                                              [(d[2], d[3]) for d in dests]))
+            cur[role], ext[role] = feed_price(role, dests, widths[role], poured=poured,
+                                              detour=1.0 if poured else cs["detour"].get(role, 1.0))
+            cur[role] = abs(cur[role])
+            dest_rep[role] = dict(I_port_A=round(cur[role], 4), model="sheet" if poured else "tree",
+                                  dests={d[0]: round(d[4], 4) for d in dests})
+        if not ext:
+            rep.append(dict(cell=cell, why="no current-carrying part outside the stage on its nets"))
+            continue
+        curves = {r: c for r, c in PT.menu(b, st, info, R, cur, widths).items() if r in ext}
         choice = PT.negotiate(curves, ext, history=cs["history"])
         conv = PT.converged(cs["choice"], choice)
         cs["choice"] = choice
@@ -682,9 +888,10 @@ def port_round(board_path, modules, cells, state, margin=1.0):
                 continue
             pt = Point(ch[1], ch[2])
             windows[z.name] = pt.buffer(z.outline.distance(pt) + widths.get(role, 0.2))
-        rep.append(dict(cell=cell, converged=conv, choice={r: dict(s=round(c[0], 2), W_int=c[3], W_ext=c[4])
-                                                              for r, c in choice.items()},
-                        detour={r: round(v, 3) for r, v in cs["detour"].items()}))
+        rep.append(dict(cell=cell, converged=conv,
+                        choice={r: dict(s=round(c[0], 2), x=round(c[1], 3), y=round(c[2], 3), W_int=c[3], W_ext=c[4])
+                                for r, c in choice.items()},
+                        feeds=dest_rep, detour={r: round(v, 3) for r, v in cs["detour"].items()}))
     return windows, rep
 
 

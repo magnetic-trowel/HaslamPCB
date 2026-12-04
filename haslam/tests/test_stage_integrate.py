@@ -136,3 +136,116 @@ def test_fixed_copper_reads_graphics_and_locked_routing():
                                                                                   y=1, size=0.6)])
     got = SI.fixed_copper(b, exclude={"v2"})
     assert sorted((n, l) for n, l, _g in got) == [("/SW", "F.Cu"), ("A", "B.Cu"), ("GND", "B.Cu"), ("GND", "F.Cu")]
+
+
+# ---------------------------------------------------------------------------- feeds, ports (PST9), variants (PST4)
+def _vout_board():
+    """A stage's output net with a decoupling capacitor 2 mm west of the stage and the load 30 mm east."""
+    from place_terms_fixtures import board, cap0402, fp
+    l1 = fp("L1", "L", [("1", "SW", -1.0, 0.0, 1.0, 1.0), ("2", "VOUT", 1.0, 0.0, 1.0, 1.0)], 20.0, 20.0)
+    c9 = cap0402("C9", "VOUT", "GND", 13.0, 20.0)
+    u5 = fp("U5", "SOT", [("1", "VOUT", -1.0, 0.0, 0.6, 0.6), ("2", "GND", 1.0, 0.0, 0.6, 0.6)], 50.0, 20.0)
+    b = board([l1, c9, u5], layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    return b
+
+
+def test_port_price_follows_the_load_not_the_nearest_capacitor():
+    """The nearest outside VOUT pad is the capacitor (west); the DC plan gives it no current, the load (east) 2 A:
+    the port goes east. Priced to the nearest pad of the net, it went west."""
+    from haslam.physics import feeds as FE
+    from haslam.stage import ports as PT
+    b = _vout_board()
+    inj = {"L1.2": 2.0, "U5.1": -2.0, "U5.2": 2.0}
+    dests = FE.by_net(b, inj, skip={"uuid-L1"})["VOUT"]
+    assert [d[0] for d in dests] == ["U5"] and dests[0][4] == -2.0          # the capacitor is no destination
+    i_port, ext = SI.feed_price("vout", dests, 0.5)
+    assert i_port == pytest.approx(2.0)
+    west, east = (17.0, 20.0), (23.0, 20.0)                                  # ports on the stage region's two sides
+    assert ext(*east) < ext(*west)
+    assert ext(*east) == pytest.approx(FE.tree_loss([east, (49.0, 20.0)], [2.0, -2.0], 0.5))
+    ch = PT.negotiate({"vout": [(0.0, *west, 0.0), (6.0, *east, 0.0)]}, {"vout": ext}, history={})
+    assert ch["vout"][1:3] == east
+
+
+def test_tree_edges_carry_their_own_current():
+    from haslam.physics import feeds as FE
+    # source at 0, a 3 A load at 10 mm, a 10 mA load 20 mm beyond it: the last edge carries 10 mA
+    e = FE.tree_edges([(0, 0), (10, 0), (30, 0)], [3.01, -3.0, -0.01])
+    assert sorted((round(d), round(i, 2)) for _a, _b, d, i in e) == [(10, 3.01), (20, 0.01)]
+    w = 0.5
+    full = sum(3.01 ** 2 * FE.RHO_OHM_MM / (FE.edge_width(3.01, w) * FE.CU_T_MM) * d for _a, _b, d, _i in e)
+    assert FE.tree_loss([(0, 0), (10, 0), (30, 0)], [3.01, -3.0, -0.01], w) < 0.34 * full
+    assert FE.edge_width(0.01, w) == w and FE.edge_width(3.0, w) > w       # a heavy edge is as wide as IPC-2221 asks
+
+
+def test_sheet_loss_is_the_two_contact_spreading_resistance():
+    import math
+    from haslam.physics import feeds as FE
+    rs = FE.RHO_OHM_MM / FE.CU_T_MM
+    p = FE.sheet_loss([(0, 0), (20, 0)], [1.0, -1.0], [0.5, 0.5])
+    assert p == pytest.approx(rs / math.pi * math.log(20 / 0.5))            # R = (R_s / pi) ln(d / r), I = 1 A
+    # the ground port between the source's and the load's return pads costs less than one beyond them
+    pads, amps = [(0, 0), (40, 0)], [-1.0, 3.0]                             # source takes 1 A back, load returns 3 A
+    cost = lambda x: FE.sheet_loss([(x, 0)] + pads, [-2.0] + amps, [0.5, 0.5, 0.5])
+    assert cost(30.0) < cost(60.0) and cost(30.0) < cost(-20.0)
+    _i, ext = SI.feed_price("gnd", [("J1", ["2"], 0.0, 0.0, -1.0, 0.5), ("U5", ["2"], 40.0, 0.0, 3.0, 0.5)], 1.0,
+                            poured=True)
+    assert _i == pytest.approx(-2.0) and ext(30.0, 0.0) == pytest.approx(cost(30.0))
+
+
+def test_menu_members_come_from_the_sets_own_front():
+    objs = ["watts", "emission", "resources"]
+    par = [dict(trial=1, values=[1.0, 0, 10.0]), dict(trial=2, values=[1.1, 0, 5.0]), dict(trial=3, values=[3.0, 0, 4.0]),
+           dict(trial=4, values=[2.0, 0, 12.0]), dict(trial=5, values=[2.5, 9, 6.0])]
+    got = SI.menu_members(par, objs)
+    assert [(r, m["trial"]) for r, m in got] == [("watts", 1), ("knee", 2), ("resources", 3)]
+    assert [(r, m["trial"]) for r, m in SI.menu_members(par[:1], objs)] == [("watts", 1)]
+    assert [(r, m["trial"]) for r, m in SI.menu_members([par[0], par[2]], objs)] == [("watts", 1), ("resources", 3)]
+    assert [(r, m["trial"]) for r, m in SI.menu_members(par, ["watts", "emission"])] == [("watts", 1)]
+
+
+def _variant_board(crowded):
+    """An anchor U1 with one capacitor slot on a 2-layer board; crowded: 12 two-pad nets cross the stage's area."""
+    from place_terms_fixtures import board, cap0402, fp
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 0.0, 0.0, 0.5, 0.5), ("3", "SW", 1.0, 0.0, 0.5, 0.5)],
+            30.0, 20.0)
+    fps = [u1, cap0402("C1", "VIN", "GND", 27.0, 20.0)]
+    if crowded:
+        for k in range(12):
+            y = 15.5 + 0.8 * k
+            fps.append(fp(f"R{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 18.0, y))
+            fps.append(fp(f"Q{k}", "R", [("1", f"S{k}", 0.0, 0.0, 0.5, 0.5)], 42.0, y))
+    b = board(fps, layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    return b
+
+
+def _variant(role, watts, half, search_mm2):
+    return dict(schema="haslam.module/1", source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1", pins={"1": "vin", "2": "gnd", "3": "sw"}),
+                slots=[dict(ref="C1", pads=[dict(net="vin", x=-3.5, y=0.0), dict(net="gnd", x=-2.5, y=0.0)])],
+                copper=[dict(layer="F.Cu", net="vin", outline=[[-half, -half], [half, -half], [half, half], [-half, half]])],
+                vias=[], objectives=["watts", "resources"], values=[watts, search_mm2],
+                menu=dict(role=role, watts=watts, resources_mm2=search_mm2),
+                exchange=dict(lambda_W_per_mm2=0.002))        # (0.022 - 0.020) / (2.0 - 1.0) of the two below
+
+
+def test_a_crowded_placement_picks_the_leaner_variant_an_empty_one_the_lowest_watts():
+    menu = {"cell:buck:U1": [("a.module.json", _variant("watts", 0.020, 5.0, 2.0)),
+                             ("a.lean.module.json", _variant("resources", 0.022, 2.0, 1.0))]}
+    say = lambda m: None
+    chosen, rep = SI.choose(_variant_board(False), menu, log=say)
+    assert chosen[0][0] == "a.module.json" and [v["placed_mm2"] for v in rep[0]["variants"]] == [0.0, 0.0]
+    chosen, rep = SI.choose(_variant_board(True), menu, log=say)
+    big, lean = rep[0]["variants"]
+    assert big["placed_mm2"] - lean["placed_mm2"] > 1.0                      # more than the search's own 1 mm^2 apart
+    assert chosen[0][0] == "a.lean.module.json" and lean["cost_W"] < big["cost_W"]
+    # no exchange rate: the lowest-watts variant, however crowded
+    for _f, m in menu["cell:buck:U1"]:
+        m["exchange"] = dict(lambda_W_per_mm2=None)
+    assert SI.choose(_variant_board(True), menu, log=say)[0][0][0] == "a.module.json"
+    assert list(SI.menus([(f, m) for f, m in reversed(menu["cell:buck:U1"])])["cell:buck:U1"][0][:1]) == ["a.module.json"]

@@ -199,7 +199,12 @@ class HaslamStages:
             self.stage_report = dict(modules=[f.name for f in files])
             if files:
                 smods = SI.load_modules(files)
-                opts.update(stage_module_dir=str(SI.placer_dir(files, self.wd)), stage_rigid=True)
+                menu = SI.menus(smods)          # per cell its variants; the placer's macro is the lowest-watts one's
+                opts.update(stage_module_dir=str(SI.placer_dir([vs[0][0] for vs in menu.values()], self.wd)),
+                            stage_rigid=True)
+                feeds = SI.stage_feeds(smods)   # the judged loads' per-pad currents, for power_pull's feed term
+                if feeds:
+                    opts["stage_feeds"] = feeds
         res = place(board, seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
                     log=lambda m: self.log(f"place: {m}"), edge_mate=bool(self.opts.get("edge_mate")),
                     angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
@@ -211,6 +216,12 @@ class HaslamStages:
             _project(self.input, out)
         rep = res.report
         if smods:
+            try:                                # the variant of each cell for this placement
+                smods, self.stage_report["variants"] = SI.choose(self._load(out), menu,
+                                                                 log=lambda m: self.log(f"stage: {m}"))
+            except Exception as e:  # noqa: BLE001 - opt-in: reported; the lowest-watts variants are held
+                self.stage_report["variants_error"] = f"{type(e).__name__}: {e}"
+                smods = [vs[0] for vs in menu.values()]
             res = self._hold(out, smods, res, seed, time_s, opts, board)
             rep = res.report
         for h in rep.get("hazards") or []:
