@@ -1762,6 +1762,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - evaluator audit: [research/physics/evaluator-audit-2611](research/physics/evaluator-audit-2611.md)
 - evaluator c3e877f84ac4: [physics/functional-evaluation](topics/physics/functional-evaluation.md)
 - evaluator contract: [ideas/physics-first/simulation#a-evaluator-contract-and-infrastructure](ideas/physics-first/simulation.md#a-evaluator-contract-and-infrastructure); [physics/solver-ladder#1-one-evaluator-contract](topics/physics/solver-ladder.md#1-one-evaluator-contract)
+- evaluator memory: [research/physics/cell-window-memory](research/physics/cell-window-memory.md)
 - evict_push: [research/placement/haslam-exact-legality#results](research/placement/haslam-exact-legality.md#results)
 - evidence model: [research/placement/haslam-comprehension-brief#idea-and-how-it-works](research/placement/haslam-comprehension-brief.md#idea-and-how-it-works)
 - EVM copy: [workflow/sub-workflows-power-bga-ddr](topics/workflow/sub-workflows-power-bga-ddr.md)
@@ -2779,6 +2780,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Issue 558: [routing/freerouting#nightly-benchmark](topics/routing/freerouting.md#nightly-benchmark)
 - item_order_seed: [research/routing/haslam-restart-portfolio#idea-and-how-it-works](research/routing/haslam-restart-portfolio.md#idea-and-how-it-works)
 - ItemSelectionStrategy: [routing/freerouting#internals](topics/routing/freerouting.md#internals); [routing/net-ordering#ordering-inside-routers](topics/routing/net-ordering.md#ordering-inside-routers)
+- iterative solver: [research/physics/cell-window-memory#open-questions](research/physics/cell-window-memory.md#open-questions)
 - ItsyBitsy: [research/placement/crowded-headers-2611#how-this-was-found](research/placement/crowded-headers-2611.md#how-this-was-found)
 - I²t: [ideas/physics-first/cross-domain#e-flow-networks-murray-kelvin-transport-networks-plumbing-power-grids](ideas/physics-first/cross-domain.md#e-flow-networks-murray-kelvin-transport-networks-plumbing-power-grids); [physics/cross-domain-lessons#l7-power-grid-engineering--load-flow-n-1-fast-what-ifs-protection-step-voltage](topics/physics/cross-domain-lessons.md#l7-power-grid-engineering--load-flow-n-1-fast-what-ifs-protection-step-voltage)
 
@@ -3595,6 +3597,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - multi-tab feeding: [ideas/physics-first/cross-domain-fields-and-computation#o-electrochemistry-batteries-solar](ideas/physics-first/cross-domain-fields-and-computation.md#o-electrochemistry-batteries-solar)
 - multichannel: [workflow/layout-reuse#kicad-reuse-primitives](topics/workflow/layout-reuse.md#kicad-reuse-primitives); [kicad/built-in-automation-features#release-features-relevant-to-automation](topics/kicad/built-in-automation-features.md#release-features-relevant-to-automation)
 - multigrid: [ideas/original/joint-pnr#d-continuous-and-physics-models](ideas/original/joint-pnr.md#d-continuous-and-physics-models); [ideas/physics-first/simulation#g-spending-compute](ideas/physics-first/simulation.md#g-spending-compute); [research/joint/untested-ideas#catalog-ideas-without-a-test-from-the-42-idea-catalog](research/joint/untested-ideas.md#catalog-ideas-without-a-test-from-the-42-idea-catalog)
+- multigrid preconditioner: [research/physics/cell-window-memory](research/physics/cell-window-memory.md)
 - multiplier: [physics/joint-place-route#fixed-constraints-as-boundary-conditions](topics/physics/joint-place-route.md#fixed-constraints-as-boundary-conditions)
 - multipole: [physics/cross-workstream-synthesis#1-the-nine-mathematical-objects-underneath-everything](topics/physics/cross-workstream-synthesis.md#1-the-nine-mathematical-objects-underneath-everything)
 - multipole buffer: [ideas/physics-first/cross-domain-fields-and-computation](ideas/physics-first/cross-domain-fields-and-computation.md)
