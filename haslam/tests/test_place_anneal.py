@@ -93,10 +93,10 @@ def test_make_annealer_keeps_congestion_with_a_blockage_beta():
 
 
 def test_channel_term_setting_is_reachable_from_joint_set():
-    from haslam.joint.cli import _known_key
+    from haslam import settings
     from haslam.route.constraints import DEFAULTS
     assert DEFAULTS["place_w_chan"] == 3.0
-    assert _known_key("place_w_chan")
+    assert settings.qualify("place_w_chan") == "place_w_chan"      # a limit: --set place_w_chan=... is accepted
 
 
 def test_escape_demand_is_per_pin_not_per_pad():

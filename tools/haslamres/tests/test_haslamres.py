@@ -973,3 +973,17 @@ def test_p90_of_a_few_values_is_not_their_maximum():
     assert abs(haslamres._q([1.0, 2.0, 3.0, 100.0], 0.9) - (3.0 + 0.7 * 97.0)) < 1e-9
     assert haslamres._q([4, 1, 3, 2], 0.5) == 2.5 and haslamres._q([7], 0.9) == 7 and haslamres._q([], 0.9) is None
     assert haslamres._q([1, None, 3], 1.0) == 3
+
+
+def test_sprint_checks_arm_settings_with_the_arms_haslam(monkeypatch):
+    """A misspelt or ambiguous --set key stops a sprint before anything is registered (haslam.settings of the arm's code)."""
+    import sys
+
+    import pytest
+    from pathlib import Path
+    repo = Path(__file__).resolve().parents[3]
+    monkeypatch.setattr(haslamres, "ensure_harness", lambda commit, haslam=False, venv=True: (repo, Path(sys.executable).parent.parent))
+    haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], ["limits.width_role_floor=1.5"]])
+    for bad in (["neckdwon=1"], ["passes=3"], ["bridge.neckdown=maybe"]):
+        with pytest.raises(SystemExit, match="refused"):
+            haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], bad])

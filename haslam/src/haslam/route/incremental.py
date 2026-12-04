@@ -26,6 +26,7 @@ translate.apply, the bridge's router settings); what differs is how hard Freerou
 A run that writes no session leaves OUTPUT = INPUT (status no_session).
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import shutil
@@ -62,7 +63,9 @@ def route_open(input_path, output_path, seed=0, time_s=30.0, workdir=None, opts=
     seconds by step)."""
     from . import bridge as BR
     t0 = clock_now()
-    o = {**BR.DEFAULT_OPTS, **DEFAULTS, **(opts or {})}
+    # the bridge's options with this module's on top; the run's bridge.* overrides reach a window route too
+    o = _settings.merge("incremental", {**BR.DEFAULT_OPTS, **DEFAULTS}, opts)
+    o.update({k: v for k, v in _settings.overrides("bridge").items() if k not in DEFAULTS})
     o["repair"] = False
     input_path, output_path = Path(input_path).resolve(), Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)

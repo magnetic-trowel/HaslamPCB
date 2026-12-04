@@ -35,6 +35,8 @@ when KiCad's DRC on the re-opened board is better.
 """
 from __future__ import annotations
 
+from haslam import settings as _settings
+
 from haslam.budget import charge
 from haslam.budget import now as clock_now
 import numpy as np
@@ -635,7 +637,7 @@ def ground_vias(sp, board, plan, fp, brief=None, log=print):
     pads = PC.ground_via_pads(sp, brief, ground)
     rules = getattr(plan, "pad_rules", None) or {}
     necks = {id(it): rules[it.idx].neck for it in pads if it.idx in rules and rules[it.idx].neck is not None}
-    n = sum(1 for _ in PC.lay_ground_vias(sp, pads, fp, necks, dict(PC.DEFAULTS), owner="escape-gvia"))
+    n = sum(1 for _ in PC.lay_ground_vias(sp, pads, fp, necks, _settings.merge("power_copper", PC.DEFAULTS), owner="escape-gvia"))
     for it in sp.routed:
         if not it.uuid:
             it.uuid = W.new_uuid()

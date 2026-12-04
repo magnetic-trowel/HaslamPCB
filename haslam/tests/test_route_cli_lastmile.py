@@ -17,7 +17,9 @@ def test_lastmile_command_passes_board_input_and_options(monkeypatch, capsys, tm
                    "--set", "last_mile_free_first=false", "--report", str(tmp_path / "r.json")])
     assert rc == 0
     assert seen["input"] == "in.kicad_pcb" and seen["board"] == "best.kicad_pcb" and seen["output"] == "out.kicad_pcb"
-    assert seen["time"] == 90.0 and seen["seed"] == 7 and seen["opts"]["last_mile_free_first"] is False
+    from haslam import settings
+    # a --set is the run's setting (haslam.settings): the bridge reads it whatever dict reaches it
+    assert seen["time"] == 90.0 and seen["seed"] == 7 and settings.overrides("bridge")["last_mile_free_first"] is False
     assert json.loads((tmp_path / "r.json").read_text())["status"] == "repaired"
 
 
