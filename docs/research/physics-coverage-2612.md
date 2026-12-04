@@ -79,7 +79,7 @@ Measured consequences: 88 % of the opens Freerouting does not see are pours cut 
 | `--physics-fidelity` | PEEC for quotes | default `fast` | suite A/B never run |
 | Hazards (`hazards.py`, `board_hazards.py`) | nothing by default | report only; `--fail-on block\|warn` (2026-12-04) turns them into exit 4 | change no ranking or acceptance |
 | Budget | time per stage | — | on the clock the module stage silently skips lower-priority modules, then rails, then tighten |
-| Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC | a change that worsens loops or return paths can be adopted on cp1/cpk; `physics_total` is stored beside the score, and the stored control runs without operating facts |
+| Benchmark score (`bench/src/haslambench/score.py`) | experiment verdicts | **none**: validity, connectivity, DRC; since 2026-12-04 `haslamres exp report` adds a report-only physics guard (valued Σu, paired, flagged when physics is worse while cp1/cpk/completion is better) | the guard is read, not enforced; the stored control runs without operating facts |
 
 ## What no evaluator computes
 
@@ -107,6 +107,6 @@ A stage cannot price what nothing computes. Checked by search of `excite/`, `em/
 5. Rank attempts and phases on physics at equal completion (the design pipeline's seeds: done 2026-12-04).
 6. Net order by role: decaps, crystals, feedback and loop nets first.
 7. Feed the evaluator back: board size and stackup chosen with thermal, current and impedance criteria; a failing gate names the stage to redo.
-8. Put a physics guard in the benchmark verdict so an experiment cannot buy completion with worse loops unnoticed.
+8. Put a physics guard in the benchmark verdict so an experiment cannot buy completion with worse loops unnoticed (report-only guard in `haslamres exp report`: 2026-12-04).
 9. Price what exists but is unused: `em/pnr` coupling prices for victims, `excite.pdn` in placement, watts pricing for cells, side choice for decaps.
 10. Compute the missing effects (plane continuity first; then crosstalk, impedance, via ampacity) so later stages have something to price.

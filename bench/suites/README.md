@@ -18,7 +18,8 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
    job for an arm whose router runs 8 threads; `--note TEXT` goes into each arm's method description.
 4. Stop. When the queue reports the end: `haslamres exp report NAME && haslamres quality NAME --control '<control name>'`
    (step 3 prints it). `haslamres quality` is on branch `quality-report`, not merged yet: run it from a checkout of that branch.
-5. Verdict: better, worse or undecided, paired per board and seed; write it into the experiment folder. Only a change that
+5. Verdict: better, worse or undecided, paired per board and seed; write it into the experiment folder, with the report's
+   physics guard (a flagged arm bought completion with worse physics: say why that is acceptable, or it is not better). Only a change that
    is better goes on to `ladder.txt` (`haslamres exp create ... --tier ladder`); `canary.txt` runs weekly, not per experiment.
 
 Stored control `control-w48` (at the tag; one attempt per seed, no restart wrapper, no operating facts, counted-work

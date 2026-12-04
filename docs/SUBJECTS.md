@@ -4894,7 +4894,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - replicate: [research/benchmark-drift-2611#the-measurement](research/benchmark-drift-2611.md#the-measurement)
 - ReplicateLayout: [kicad/built-in-automation-features#multichannel-repeat-layout-100-docs](topics/kicad/built-in-automation-features.md#multichannel-repeat-layout-100-docs)
 - RepoRecon: [landscape/kicad-ai-tools-and-mcp-servers#scale](topics/landscape/kicad-ai-tools-and-mcp-servers.md#scale)
-- report-only physics: [research/physics-coverage-2612](research/physics-coverage-2612.md)
+- report-only physics: [research/physics-coverage-2612#physics-route-path-joint-loop-selection](research/physics-coverage-2612.md#physics-route-path-joint-loop-selection)
 - representatives: [research/routing/haslam-freerouting-bridge#dsn-translation-constraintspy-translatepy-specctrapy](research/routing/haslam-freerouting-bridge.md#dsn-translation-constraintspy-translatepy-specctrapy); [routing/freerouting-constraint-bridge#representatives-whose-rules-a-class-pair-reads](topics/routing/freerouting-constraint-bridge.md#representatives-whose-rules-a-class-pair-reads)
 - reproducibility: [research/benchmark-drift-2611](research/benchmark-drift-2611.md)
 - requested: [workflow/intent-file-fields#a2-top-level-and-environment](topics/workflow/intent-file-fields.md#a2-top-level-and-environment); [placement/llm-relations#physics-against-relations-who-keeps-full-weight](topics/placement/llm-relations.md#physics-against-relations-who-keeps-full-weight); [workflow/layout-intent-from-datasheets#3-when-a-relation-is-the-right-tool](topics/workflow/layout-intent-from-datasheets.md#3-when-a-relation-is-the-right-tool)
