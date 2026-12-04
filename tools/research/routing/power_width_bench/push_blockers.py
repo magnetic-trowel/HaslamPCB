@@ -143,8 +143,8 @@ def main(argv=None):
         rd = wd / f"round{k}"
         rd.mkdir(parents=True, exist_ok=True)
         routed = rd / "board.kicad_pcb"
-        cmd = spec["command"].format(input=placed, output=routed, seed=a.seed, time=a.time, workdir=rd, py=py,
-                                     repo=run_arm.REPO)
+        cmd = run_arm.command(spec, input=placed, output=routed, seed=a.seed, time=a.time, workdir=rd, py=py,
+                              repo=run_arm.REPO)
         with open(rd / "log.txt", "w") as log:
             subprocess.run(cmd, shell=True, cwd=rd, env=run_arm.env(), stdout=log, stderr=subprocess.STDOUT,
                            timeout=3 * a.time + 300)

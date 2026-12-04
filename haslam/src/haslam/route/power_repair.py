@@ -82,13 +82,16 @@ def loops(board, decaps=True):
 
 
 def judge_fails(cmd, pcb, workdir):
-    """The width verdict's failing nets: `cmd` is a shell template with {pcb} and {out} that writes JSON with a
-    `fail` list (e.g. width_check.py's physics verdict at the nets' i_max); None without a judge or on an error."""
+    """The width verdict's failing nets: `cmd` is a shell template with {pcb} and {out} (filled in quoted) that
+    writes JSON with a `fail` list (e.g. width_check.py's physics verdict at the nets' i_max); None without a
+    judge or on an error."""
+    import shlex
     import subprocess
     if not cmd:
         return None
     out = Path(workdir) / "judge.json"
-    subprocess.run(cmd.format(pcb=pcb, out=out), shell=True, capture_output=True, text=True)
+    subprocess.run(cmd.format(pcb=shlex.quote(str(pcb)), out=shlex.quote(str(out))), shell=True,
+                   capture_output=True, text=True)
     try:
         f = json.loads(out.read_text()).get("fail")
         return sorted(f) if isinstance(f, list) else f

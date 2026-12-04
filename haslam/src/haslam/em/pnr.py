@@ -21,7 +21,6 @@ whole circuit per refresh, weights from the evaluator's harmonic harms (haslam.e
 from __future__ import annotations
 
 import argparse
-import os
 import math
 import tempfile
 import time
@@ -867,17 +866,11 @@ class PhysRouter:
     def _check_connectivity(self):
         """The LVS of the routed copper: KiCad's DRC (refilled) against the router's own islands. A pad one
         calls joined and the other open is logged, both ways."""
-        import json
-        import subprocess
         self._refill()                               # the router's islands of the finished copper
         self.torn = sorted(n for n in self.nets if len([g for g in self.islands.get(n, []) if g]) > 1)
         p = self._state_board()
-        out = p.with_suffix(".drc.json")
-        wrap = os.environ.get("HASLAM_KICAD_WRAP", "")
         try:
-            subprocess.run(f"{wrap} kicad-cli pcb drc --refill-zones --format json --severity-error -o {out} {p}",
-                           shell=True, check=True, capture_output=True, timeout=1800)
-            drc = json.loads(out.read_text())
+            drc = _drc_errors(p, p.with_suffix(".drc.json"))
         except Exception as e:                       # noqa: BLE001 - a missing check is logged, never fatal
             self.log(f"pnr: connectivity check: DRC did not run ({type(e).__name__})")
             return
@@ -1359,17 +1352,21 @@ class PhysRouter:
         return None
 
 
+def _drc_errors(board, out):
+    """KiCad's DRC of `board` (zones refilled, errors only), its JSON report written to `out` and returned."""
+    import json
+    from haslam import proc
+    from haslam.route.drc import kicad_cli
+    proc.run("kicad-drc", [*kicad_cli(), "pcb", "drc", "--refill-zones", "--format", "json", "--severity-error",
+                           "-o", str(out), str(board)], check=True, capture_output=True, timeout=1800)
+    return json.loads(Path(out).read_text())
+
+
 def open_nets(path, log=print):
     """Nets KiCad's DRC (refilled) reports unconnected on a board: what the input itself leaves open."""
-    import json
     import re
-    import subprocess
-    out = Path(tempfile.mkdtemp(prefix="haslam-open-")) / "drc.json"
-    wrap = os.environ.get("HASLAM_KICAD_WRAP", "")
     try:
-        subprocess.run(f"{wrap} kicad-cli pcb drc --refill-zones --format json --severity-error -o {out} {path}",
-                       shell=True, check=True, capture_output=True, timeout=1800)
-        drc = json.loads(out.read_text())
+        drc = _drc_errors(path, Path(tempfile.mkdtemp(prefix="haslam-open-")) / "drc.json")
     except Exception as e:                           # noqa: BLE001 - without it every torn net counts as ours
         log(f"pnr: the input's DRC did not run ({type(e).__name__}); its open nets are unknown")
         return set()
