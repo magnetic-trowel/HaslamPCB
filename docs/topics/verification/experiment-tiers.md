@@ -1,7 +1,7 @@
 # Experiment tiers
 
 Scope: the four experiment tiers, their board suites and CPU limits, the weekly baseline tag, the rules. Not here: how the suites are built -> [bench/README](../../../bench/README.md#experiment-tier-suites); the guard's estimate -> [haslamres](../../../tools/haslamres/README.md#tiers).
-Keys: experiment tiers, tier, puzzles, sprint, ladder, canary, sprint-frontier, sprint-quality, tier guard, --tier, weekly tag, baseline tag, baseline/2026-w48, baseline/2026-w47, stored control, control-w48, control-w47, undecided, near-miss closure, signal per CPU-hour
+Keys: tier overrides, allow-off-tag, unpriced board, experiment tiers, tier, puzzles, sprint, ladder, canary, sprint-frontier, sprint-quality, tier guard, --tier, weekly tag, baseline tag, baseline/2026-w48, baseline/2026-w47, stored control, control-w48, control-w47, undecided, near-miss closure, signal per CPU-hour
 
 ## Why tiers
 
@@ -16,8 +16,8 @@ Measured on 45 two-arm A/Bs (5,087 board pairs):
 | Tier | Boards | Limits | Used for |
 |---|---|---|---|
 | **puzzles** | windows cut from human-clean boards, the human routing as known solution (not built yet) | seconds each | does the mechanism work at all; every change |
-| **sprint** | `sprint-frontier.txt` (60: cheap boards that responded in past A/Bs, a fifth random) and `sprint-quality.txt` (80: small human-clean boards with a converter, rich decoupling or a crystal) | 40 CPU-h per treatment arm; no board over 0.5 CPU-h per method-run (priced from the stored control's own runs), unless the plan states why the question needs it (`--allow-over-cap`); queue priority 5 or higher | every experiment |
-| **ladder** | `ladder.txt` (300 human-clean boards by footprints and layers, up to 400 footprints) | `--tier ladder`; needs a sprint result | confirming what passed sprint |
+| **sprint** | `sprint-frontier.txt` (60: cheap boards that responded in past A/Bs, a fifth random) and `sprint-quality.txt` (80: small human-clean boards with a converter, rich decoupling or a crystal) | 40 CPU-h per experiment, all arms and control runs together; no board over 0.5 CPU-h per method-run (priced from the stored control's own runs, else history, else killed runs or size; unpriced counts as over), unless the plan states why the question needs it (`--allow-over-cap`); arm commit built on the tag (`--allow-off-tag`); queue priority 5 or higher | every experiment |
+| **ladder** | `ladder.txt` (300 human-clean boards by footprints and layers, up to 400 footprints) | `--tier ladder`; needs a sprint result (not checked by the tool; the tier is recorded with the session) | confirming what passed sprint |
 | **canary** | `canary.txt` (28: merit boards over 1,000 pads, human-clean boards over 400 footprints) | `--tier canary`; weekly, one deep run per board | scaling regressions, router-engine work |
 
 Suites: `bench/suites/`. `merit-213.txt` is an archived regression set, not a tier.
@@ -36,7 +36,7 @@ Mechanism suites: an experiment on one mechanism (BGA escape, differential pairs
 ## Rules
 
 1. Sprint first. Big boards run only in the canary.
-2. `haslamres exp create` and `exp submit` print the estimated CPU-hours and refuse what does not fit the tier (default `sprint`); the refusal's second line says what to do.
+2. `haslamres exp create` and `exp submit` print the estimated CPU-hours and refuse what does not fit the tier (default `sprint`), and what they cannot price; the refusal's second line says what to do. Every lifted limit (tier, cap, over-cap boards, off-tag commit) is recorded with its session and reason and shown in the report header ([overrides](../../../tools/haslamres/README.md#tiers)).
 3. Verdicts: worked, did not work, or **undecided** ([status legend](../../research/README.md#status-legend)). Report near-miss closure (boards within 5 open connections of clean) and big-board open connections separately, paired per board and seed.
 4. A trimmed or waiting experiment still gets a verdict from its kept boards.
 5. State lives in the experiment's folder. No session-to-session messages; `haslamq note` only when a job's owner must act.

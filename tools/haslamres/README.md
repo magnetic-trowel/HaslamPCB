@@ -109,15 +109,28 @@ nothing in that experiment.
 ([experiment tiers](../../docs/topics/verification/experiment-tiers.md)).
 
 - **Estimate.** Method-runs to make (boards × methods × attempts at `create`; the runs still missing at `submit`; the
-  human reference not counted) times each board's mean CPU-h per method-run in `index.sqlite` (`suites.history`:
-  runs an experiment asked for, corpus sweeps left out). A board without history costs the mean of its footprint
-  band. The history mixes methods, so a restart-wrapped haslam method costs several times the estimate.
-- **`sprint`** (default): at most 40 CPU-h per treatment arm, and no board over 0.5 CPU-h per method-run. A sprint prices
-  a board from the stored control's own runs of the same base recipe (`cost_from` in `experiment.json`), and from the
-  index's history only when the control has not run on it: the history mixes restart-wrapped runs and moves while the
-  index rebuilds.
+  human reference not counted) times each board's price (`board_pricer`, the one pricing of the guard and
+  `--skip-over-cap`), CPU-h per method-run, the first that exists:
+  1. the stored control's own runs of the same base recipe (a sprint: `cost_from` in `experiment.json`);
+  2. the board's mean in `index.sqlite` (`suites.history`: runs an experiment asked for, corpus sweeps left out; it
+     mixes methods, so a restart-wrapped haslam method costs several times the estimate);
+  3. killed jobs (`boards/<id>/incomplete/`, never in the history): the longest killed attempt's CPU, else its wall
+     time, or the footprint band's mean if more; none recorded a time: unpriced;
+  4. the mean of its footprint band in the index;
+  5. none (no index, or one without history): unpriced.
+- **Cost weight.** A method whose CPU ceiling (`timeout_s` × `parallel`) is above that of the method its boards are priced
+  from counts as that many runs (`--param parallel=8` over a one-thread control: 8). `--set` settings are not priced
+  ahead; the cost watchdog's cap catches them.
+- **`sprint`** (default): at most 40 CPU-h for the whole experiment (every arm and control run together, not per arm), and
+  no board over 0.5 CPU-h per method-run. An unpriced board counts as over. Without `index.sqlite` only boards with
+  stored control runs can be priced: the rest are refused until `haslamres index` has built it.
 - **`--tier ladder`, `--tier canary`**: no limits. The tier is recorded in `experiment.json`; `exp submit NAME --tier T`
-  changes it. An experiment created before the tiers counts as `sprint` when it is submitted again.
+  changes it. An experiment created before the tiers counts as `sprint` when it is submitted again. Nothing checks that
+  a ladder experiment passed sprint first; the guard says so.
+- **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) and a `--cpu-cap` over the tier's limit
+  go to `overrides` in `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to
+  `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
+  header lists them all, with the tier, the cap and the arm's diffstat over the tag.
 - **`sprint NAME --base bridge|staged --commit SHA [--set K=V ...] [--arm NAME:K=V,K=V ...] [--suite S]`** is the one-command path
   ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; registers the arm as the stored
   control's recipe of that base (`--control`, default `control-w48`) with `haslam` at SHA and the settings appended, the
@@ -129,11 +142,16 @@ nothing in that experiment.
   - `--arm NAME:K=V,...` (repeatable): several treatment arms in one campaign; `--set` applies to all of them.
   - Boards of the suite with no stored control run on the seeds used get the control run in the same campaign; they are
     listed as `control_fill` and in `experiments/<control>/control-fill.jsonl`, and later sprints reuse those runs.
-  - `--skip-over-cap` leaves out the boards over the per-board limit (`skipped_over_cap`). `--allow-over-cap "REASON"`
-    keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
+  - `--skip-over-cap` leaves out the boards over the per-board limit or unpriced (`skipped_over_cap`). `--allow-over-cap
+    "REASON"` keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
+  - `--commit` must have the control's tag as an ancestor (`git merge-base --is-ancestor`): an arm on a later main
+    would count every change since the tag as its own. `--allow-off-tag "REASON"` runs it anyway, recorded. Either way
+    `change` records `git diff --shortstat TAG COMMIT`, how big the one change is.
+  - The cost watchdog runs when someone runs `exp report` or `exp watchdog`; `haslamres exp install-timer NAME` runs the
+    report hourly (submit prints it). It cancels queued jobs only; running ones finish.
   - `--attempts N`: seeds 0..N-1 only. `--smoke N`: queue N cheap boards (one needing the control if any does); the
     rest later with `exp submit NAME --prio 5`.
-- Without `index.sqlite` nothing is estimated or checked. `tools/haslamres/suites.py` builds the tiers' board lists.
+- `tools/haslamres/suites.py` builds the tiers' board lists.
 
 ## Running an experiment without wasting it
 

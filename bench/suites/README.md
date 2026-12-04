@@ -12,7 +12,8 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
    and 1, tier sprint, and queues your arm at priority 5: the control's runs are the stored ones of `control-w48` and do
    not run again; on boards it has not run on, the control runs in the same campaign and is stored for later sprints.
    Cost and the 0.5 CPU-h board limit come from the control's own runs. It refuses a campaign over the sprint limits
-   (40 CPU-h per arm) and says what to do: `--skip-over-cap` drops the boards over the limit, `--allow-over-cap "REASON"`
+   (40 CPU-h for the whole experiment, all arms together), or whose `--commit` is not built on the tag (`--allow-off-tag
+   "REASON"` if it must be), and says what to do: `--skip-over-cap` drops the boards over the limit, `--allow-over-cap "REASON"`
    keeps them when the question needs them (the plan says so). Two settings: `--arm A:K=V --arm B:K=V`, one campaign.
    `--smoke 2` queues two boards first; then `haslamres exp submit NAME --prio 5`. `--param parallel=8` reserves 8 CPUs per
    job for an arm whose router runs 8 threads; `--note TEXT` goes into each arm's method description.
@@ -52,6 +53,6 @@ TraceMaker hybrid, not the bridge: on `mech/bga-pitch-0.4` it left 15.2 fewer op
 - The stored runs exist for `mech/bga-pitch-0.4` only. On another BGA suite the hybrid runs in your campaign as the
   control fill and is stored for the next experiment.
 
-Every campaign records a CPU-h cap at submit (`--cpu-cap`, default 40 per arm). `haslamres exp report` and
+Every campaign records a CPU-h cap at submit (`--cpu-cap`, default 40; over it is recorded as an override). `haslamres exp report` and
 `haslamres exp watchdog NAME` project the total from finished jobs and cancel the queued jobs past the cap. The
-reason goes to `WATCHDOG.md` in the experiment folder.
+reason goes to `WATCHDOG.md` in the experiment folder. To have it checked hourly: `haslamres exp install-timer NAME`.

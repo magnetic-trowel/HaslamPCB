@@ -102,11 +102,11 @@ def test_dry_run_and_no_cap_change_nothing(tmp_path):
     assert W.check("nocap", store=tmp_path, dbp=str(db), cancel=lambda ids: 1 / 0, out=lambda s: None) is None
 
 
-def test_cap_at_submit_explicit_recorded_or_the_tier_limit_per_arm():
+def test_cap_at_submit_explicit_recorded_or_the_tier_limit_of_the_whole_experiment():
     ns = argparse.Namespace
     assert K.cpu_cap_of(ns(cpu_cap=120), {}, "sprint") == 120
     assert K.cpu_cap_of(ns(cpu_cap=None), {"cpu_cap": {"cpu_h": 90}}, "sprint") == 90
-    assert K.cpu_cap_of(ns(cpu_cap=None), {"arms": 2}, "sprint") == 80
+    assert K.cpu_cap_of(ns(cpu_cap=None), {"arms": 2}, "sprint") == 40          # not per arm
     assert K.cpu_cap_of(ns(cpu_cap=None), {}, "ladder") is None
 
 
