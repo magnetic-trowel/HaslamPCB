@@ -162,6 +162,12 @@ Calibration on the three prepared human boards (2026-12-04; thresholds unchanged
 Three boards fix no threshold. Before any of this gates or steers a method, record finding counts on the sprint
 suites' reference boards and a routed run, and check the warn line against them.
 
+Decision inputs, each off until a sprint (or, for the pipeline, a calibration) says otherwise:
+- ranking at equal KiCad rank: `haslam.excite.rankscore` part `refplane` (the summed dV/V; `--rank-score
+  "python -m haslam.excite.rankscore @BOARD@ --score-out @OUT@ --parts refplane"` in `tools/haslamres/restart.py`);
+- the design pipeline: `pipeline.py physics --return-gate` fails a seed with a warning on a net the intent states an
+  edge for (`nets.<net>.t_r_s`); without the flag those findings are printed and recorded per seed.
+
 ## 8. Fix: return vias in finish
 
 `haslam.route.return_vias` acts on §7's `return_via` findings: one via of the reference net per signal via, at the

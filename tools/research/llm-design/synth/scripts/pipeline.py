@@ -21,7 +21,7 @@ passed everything.
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
 | size | size_search.py (resumable; may need several calls) | a passing outline exists |
 | layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0) and width_check |
-| physics | haslam.excite.evaluate + haslam.intent status on every passing seed; keeps the best physics rank | that seed: evaluation complete, no hard term violated or untested |
+| physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; keeps the best physics rank | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
 | warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
 | review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py |
 | fab | fab_outputs.py (no --allow-open) | fab-report gate pass; no blocking question open in report.md |
@@ -265,6 +265,42 @@ def _evaluate(c, run, refresh=False):
     return json.loads(sp.read_text()), None
 
 
+def edge_critical(intent):
+    """Nets the intent states an edge for (facts nets.<net>.t_r_s): the designer said their edges matter."""
+    try:
+        doc = json.loads(Path(intent).read_text())
+    except (OSError, ValueError):
+        return set()
+    facts = doc.get("facts") or {} if doc.get("schema") else doc
+    return {n for n, d in (facts.get("nets") or {}).items() if isinstance(d, dict) and "t_r_s" in d}
+
+
+def _return_path(c, run, refresh=False):
+    """haslam.physics.return_path of one routed seed (eval/return_path.json, reused while newer than the board and
+    intent). Returns the result dict, or None when it did not run (the log says why)."""
+    board = run / f"{c.slug}.kicad_pcb"
+    intent = run / f"{c.slug}.haslam_intent.json"
+    out = run / "eval/return_path.json"
+    if refresh or not _fresh(out, board, intent):
+        env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
+        sh([str(REPO / "haslam/.venv/bin/python"), "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
+            str(board), "-o", str(out)], c.work / f"return-path-{run.name}.log", env=env)
+    return json.loads(out.read_text()) if out.exists() else None
+
+
+def return_verdict(rp, critical):
+    """Reasons a seed fails the return-path gate: warn-level findings (dV/V >= 0.05, haslam.physics.return_path) on a
+    net the intent states an edge for. Other nets' findings are left to the warnings and review stages."""
+    if rp is None:
+        return ["return-path check did not run (see return-path-*.log)"] if critical else []
+    bad = {}
+    for f in rp.get("findings") or []:
+        if f["net"] in critical and f["severity"] == "warn":
+            bad.setdefault(f["net"], []).append(f)
+    return [f"{n}: {len(fs)} return-path warning(s), worst {fs[0]['kind']} at {fs[0]['at']} "
+            f"(dV/V {fs[0]['dv']:.3f} at t_r {fs[0]['t_r_ns']:g} ns)" for n, fs in sorted(bad.items())]
+
+
 def st_physics(c, a):
     """Evaluate every seed that passed DRC and width (not only the first) and keep the one with the best physics
     rank; the gate passes when that seed's evaluation is complete, has no hard violation and no untested hard term.
@@ -277,18 +313,25 @@ def st_physics(c, a):
     if not passing:
         return c.record("physics", False, "no passing seed")
     seeds, stats, keys = {}, {}, {}
+    gate_rp = getattr(a, "return_gate", False)
     for b in passing:
         run = Path(b)
         st, err = _evaluate(c, run, refresh=a.fresh)
         if err:
             return c.record("physics", False, f"{run.name}: {err}")
         ok, why, key = physics_verdict(st)
+        rwhy = return_verdict(_return_path(c, run, refresh=a.fresh),
+                              edge_critical(run / f"{c.slug}.haslam_intent.json"))
+        if rwhy and gate_rp:        # off by default: the thresholds are uncalibrated (physics-critics.md §7)
+            why = why + rwhy
+            ok, key = False, (1,) + tuple(key[1:])
         stats[run.name], keys[run.name] = st or {}, key
         tiers = (st or {}).get("tiers")
-        seeds[run.name] = dict(ok=ok, why=why,
+        seeds[run.name] = dict(ok=ok, why=why, return_path=rwhy,
                                priced=round(tiers["limit"] + tiers["cost"], 4) if tiers else None)
         print(f"  {run.name}: {'pass' if ok else 'FAIL'}"
-              + (f"  limits + costs {seeds[run.name]['priced']:.4g}" if tiers else "") + "".join(f"; {w}" for w in why))
+              + (f"  limits + costs {seeds[run.name]['priced']:.4g}" if tiers else "") + "".join(f"; {w}" for w in why)
+              + ("".join(f"; (report only) {w}" for w in rwhy) if rwhy and not gate_rp else ""))
     pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name))
     v = seeds[Path(pick).name]
     st = stats[Path(pick).name]
@@ -403,6 +446,9 @@ def main(argv=None):
     ap.add_argument("--time", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=2, help="size stage: attempts per call")
     ap.add_argument("--collect", action="store_true", help="layout: judge the seeds already routed, route none")
+    ap.add_argument("--return-gate", action="store_true",
+                    help="physics: fail a seed with a return-path warning (haslam.physics.return_path, dV/V >= 0.05) "
+                         "on a net the intent states an edge for (nets.<net>.t_r_s); default: reported only")
     ap.add_argument("--fresh", action="store_true",
                     help="physics: re-evaluate every seed (default: reuse eval/ outputs newer than board and intent)")
     ap.add_argument("--provisional", action="store_true",
