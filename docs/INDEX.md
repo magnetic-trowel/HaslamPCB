@@ -43,6 +43,7 @@ Executive reports: [LLM-driven placement and routing](../reports/LLM%20driven%20
 | Checking that a one-design fix leaves other boards unchanged | [neutrality A/B](topics/verification/neutrality-ab.md#method) |
 | Planning placer/router development and evaluation | [dev-eval plan](topics/verification/dev-eval-plan.md#plan-summary), [protocol](topics/verification/dev-eval-protocol.md#evaluation-protocol), [routing](topics/routing/strategy-candidates.md#strategy-table) and [placement](topics/placement/strategy-candidates.md#strategy-table) candidates |
 | Choosing what to build next (research the code does not implement) | [unbuilt research (2026-12-04)](research/unbuilt-2612.md#major-areas-most-important-first) |
+| Checking a formula, constant or statistic in the code | [math audit (2026-12-04)](research/math-audit-2612.md#confirmed-bugs-in-code) |
 | Finding the steps that ignore physics | [physics coverage by stage (2026-12-04)](research/physics-coverage-2612.md#pattern) |
 | Seeing what we tried and how it went | [research map](research/README.md#areas), [scorecard](ideas/original/scorecard.md), [bench/results](../bench/results/) |
 | Building on haslam's router | [constraint bridge](topics/routing/freerouting-constraint-bridge.md#pipeline), [last mile](topics/routing/last-mile-and-restarts.md#last-mile-in-brief), [critical nets](topics/routing/critical-net-routing.md#what-is-routed), [routing research](research/routing/README.md#paths) |

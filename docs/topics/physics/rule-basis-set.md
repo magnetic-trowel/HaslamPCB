@@ -13,7 +13,7 @@ Keys: basis set, basis quantities, L, M, Cm, R, Z, Bal, Vcm, Res, Ins, Th, Mech,
 
 | Code | Quantity | Unit | Governing relation (examples) | Where the budget lives | Cheapest adequate solver | Rules |
 |---|---|---|---|---|---|---|
-| L | Loop and partial self-inductance of a current path (incl. via, mounting, ESL) | nH, pH | V=L·di/dt; L′≈µ0h/w (w≫h); via 0.2h(ln(4h/d)+1) nH; cavity (µ0d/π)ln(s/a) | overshoot, ground bounce, PDN HF floor, ESD clamp, efficiency | CF → PEEC | 40 |
+| L | Loop and partial self-inductance of a current path (incl. via, mounting, ESL) | nH, pH | V=L·di/dt; L′≈µ0h/w (w≫h); via 0.2h(ln(4h/d)+1) nH (Johnson; 2–6× the partial L); cavity (µ0d/π)ln(s/a) | overshoot, ground bounce, PDN HF floor, ESD clamp, efficiency | CF → PEEC | 40 |
 | M | Mutual inductance and shared-branch impedance between loops | nH, mΩ | V=M·di/dt; V=Z_shared·I | crosstalk, FB noise, ground noise in LSB | PEEC | 27 |
 | Cm | Capacitance of high-dv/dt or high-Z nodes to victims, to the world, or as load | pF, fF | i=C·dv/dt; C′=√εe/(c·Z0) | injected current, crystal ppm, op-amp peaking, bus t_r | 2D → 3-D electrostatic | 29 |
 | R | Resistance and current density (DC, skin, crowding) | mΩ, A/mm² | R=ρl/(wt); δ=√(ρ/πfµ0); corner 0.56 □ | IR drop, I²R, Kelvin error, fusing | CF → 2D sheet solve | 17 |
