@@ -102,7 +102,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
   bands, `fine-pitch`, `diffpairs`, `buck`, `pours`, `usb`, ...), for experiments on that mechanism:
   [suites/mech/README.md](suites/mech/README.md). Built by `python3 tools/haslamres/mechsuites.py --tags DIR`.
 - [suites/COVERAGE.md](suites/COVERAGE.md): per kind, the usable boards, human-clean boards and owners in the corpus and
-  the kind's boards in each suite, by size and layer count; the holes. Built by `python3 tools/haslamres/coverage.py --tags DIR`,
+  the kind's boards in each suite, by size and layer count; the holes. Built by `python3 tools/haslamres/suite_coverage.py --tags DIR`,
   which also writes `sprint-quality-additions.txt` and `ladder-additions.txt`: boards of kinds the two suites held
   too few of. They are separate lists; the original suites are unchanged.
 
