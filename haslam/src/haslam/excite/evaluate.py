@@ -373,6 +373,12 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         uncomputed.append(name)
         open_cells[name] = f"DRC unconnected: {where}"
     pairs = []
+    ref_of_ = {u: p.get("ref") for u, p in (brief.get("parts") or {}).items()}
+    cell_parts = {}
+    for st_ in brief.get("structures") or []:
+        if st_.get("kind") == "commutation_cell":
+            us = [st_.get("controller")] + list((st_.get("switches") or {}).values())
+            cell_parts[st_["id"]] = {ref_of_.get(u) for u in us if u} - {None}
     for s in srcs:
         if s.name in uncomputed or (loops and s.kind != "cell"):
             continue
@@ -399,6 +405,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             if o.kind == "overshoot" and o.meta.get("source") != s.name:
                 continue
             if loops and o.kind != "overshoot":
+                continue
+            if own_input_pin(o, s, cell_parts):
                 continue
             z, tr = {}, {}
             for band, (f, v) in res.items():
@@ -697,6 +705,18 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps)), pins=(intent or {}).get("pins") or None)
 
+
+
+def own_input_pin(o, s, cell_parts):
+    """True for the pair (a supply observer at a cell's own switch or controller on that cell's bus net, that cell as
+    the aggressor). The voltage there is the cell's own hot-loop voltage, L_loop di/dt between its input pin and its
+    ground pin: the quantity the cell's overshoot observation judges against the switch's rating. A converter's input
+    pin has no logic noise margin for the 5 %-of-rail supply criterion to protect; read as a supply victim too, one
+    effect was counted twice, and only on boards where the input net is a recognised rail. Another aggressor's noise at
+    that pin is still observed."""
+    if o.kind != "supply" or s.kind != "cell":
+        return False
+    return o.meta.get("rail") == s.meta.get("bus") and o.meta.get("ref") in (cell_parts.get(s.meta.get("cell")) or ())
 
 
 def _questions(ledger, dcp):

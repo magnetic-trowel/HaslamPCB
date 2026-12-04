@@ -71,8 +71,22 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
     # an inverting buck-boost's switch swings V_in + |V_out|; an inverting buck's (its flying capacitor) V_in
     vneg = volts(st.get("vout")) if cls == "inverting" and st.get("vout") and st.get("topology") != "inverting_buck" \
         else None
+    # the cell's stated operating point names its switched voltage too: a buck's or half bridge's V_in_V, a boost's
+    # V_out_V (its bus: haslam.intent.facts._cell_bus_volts), an inverting buck-boost's V_in_V + |V_out_V|. Stated, it
+    # is what the cell is judged at; it was used for the current only, and the voltage read from the board (or a
+    # prior) beside it
+    vi_s, vo_s = intent_value(fi, "cells", sid, "V_in_V"), intent_value(fi, "cells", sid, "V_out_V")
+    if cls == "inverting" and st.get("topology") != "inverting_buck":
+        ov = tuple(abs(a_) + abs(b_) for a_, b_ in zip(vi_s, vo_s)) if vi_s and vo_s else None
+        ok = "V_in_V + |V_out_V|"
+    elif cls == "boost":
+        ov, ok = vo_s, "V_out_V"
+    else:
+        ov, ok = vi_s, "V_in_V"
     if iv:
         out["V"] = _p(L, sid, "V_V", *iv, "V", "intent", "the intent file")
+    elif ov:
+        out["V"] = _p(L, sid, "V_V", *(abs(x) for x in ov), "V", "intent", f"the intent file's operating point ({ok})")
     elif vb and vneg:
         # an inverting buck-boost's switch swings from its input to its negative output: V_in + |V_out|
         vi_m, vo_m = _mag(vb), _mag(vneg)

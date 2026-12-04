@@ -311,8 +311,9 @@ def apply(brief, facts, origin="intent"):
             basis.append(f"{field} = {typ * scale:g} [{lo * scale:g}, {hi * scale:g}] from the {origin}")
         if "I_A" not in merged and ("I_switch_A" in merged or "I_out_A" in merged):
             _cell_current(s, merged, nets, facts.get("nets") or {}, brief.get("structures") or [], rec, origin)
-        if "V_V" not in merged:                  # the cell's own V_V stands; else the volts of its bus
-            _cell_bus_volts(s, nets, stated, rec, origin)
+        if "V_V" not in merged:                  # the cell's own V_V stands; else its operating point's; else its bus's
+            if not _cell_operating_volts(s, merged, rec, origin):
+                _cell_bus_volts(s, nets, stated, rec, origin)
     _heat(brief, facts, rec, origin)
     brief["facts"] = rec
     return brief
@@ -505,6 +506,35 @@ def _path_volts(p, nets, stated, before, rec, origin):
     ex["V"] = abs(v)
     ex.setdefault("basis", []).append(f"V = {abs(v):g} V, the volts of {hit} from the {origin}"
                                       + (f" (replaces {was:g} V)" if was is not None else ""))
+
+
+def _cell_operating_volts(s, merged, rec, origin):
+    """A cell's switched voltage (excite V) from its stated operating point: a buck's or half bridge's V_in_V, a
+    boost's V_out_V, an inverting buck-boost's V_in_V + |V_out_V| (as haslam.excite.params.cell reads it). True when
+    the facts state it: a stated value wins over the bus net's reading."""
+    cls = s.get("class") or ""
+    try:
+        vi = interval(merged["V_in_V"], f"{s['id']}.V_in_V") if "V_in_V" in merged else None
+        vo = interval(merged["V_out_V"], f"{s['id']}.V_out_V") if "V_out_V" in merged else None
+    except (FactsError, TypeError, ValueError):
+        return False
+    if cls == "inverting" and s.get("topology") != "inverting_buck":
+        v = tuple(abs(a) + abs(b) for a, b in zip(vi, vo)) if vi and vo else None
+    else:
+        v = vo if cls == "boost" else vi
+    if not v:
+        return False
+    typ, lo, hi = (abs(x) for x in v)
+    ex = s.setdefault("excite", {})
+    was = ex.get("V")
+    rec["applied"].append(dict(what=f"{s['id']}.excite.V", value=typ, was=was, interval=[lo, hi]))
+    basis = ex.setdefault("basis", [])
+    basis[:] = [x for x in basis if not x.startswith("V ")]
+    ex["V"] = typ
+    ex.setdefault("interval", {})["V"] = [lo, hi]
+    basis.append(f"V = {typ:g} [{lo:g}, {hi:g}] from the {origin}'s operating point"
+                 + (f" (replaces {was:g} V)" if was is not None else ""))
+    return True
 
 
 def _cell_bus_volts(s, nets, stated, rec, origin):
