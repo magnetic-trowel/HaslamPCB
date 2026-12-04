@@ -97,14 +97,24 @@ def overshoot_hazard(cell, objects, vals, volts, where=""):
     return worst
 
 
-def pair_u(kind, bound, Zf, Le, val):
+def pair_u(kind, bound, Zf, Le, val, rx=None):
     """u (size / bound) of one (observer, aggressor) pair at one point `val` ({param name: value}) of the
-    aggressor's intervals, and its parts: dict(volts, bound, vf, ve) or dict(f_worst)."""
+    aggressor's intervals, and its parts: dict(volts, bound, vf, ve) or dict(f_worst).
+    rx: a victim's receiver at this point, (B, f_rx) (haslam.excite.receivers): the pickup's two terms through its
+    single pole at f_rx (None: none), the fundamental at f_sw and the edge as a pulse of t_i, against B. bound is
+    then the pin peak the receiver tolerates from this waveform (V / u), and effect what passes it."""
     I, ti = val["I_A"], val["t_i_s"]
     if kind == "cm":
         u, fw = cm(Le, I, val["f_sw_Hz"], ti)
         return u, dict(f_worst=fw)
     V, vf, ve = peak(Zf, Le, I, val.get("D", 0.5), ti, val.get("I_pk_A"))
+    if rx is not None and kind == "victim":
+        from .receivers import gains
+        B, f_rx = rx
+        gf, ge = gains(f_rx, val.get("f_sw_Hz"), ti)
+        eff = gf * vf + ge * ve
+        u = eff / B if B else 0.0
+        return u, dict(volts=V, bound=(V / u if u > 0 else math.inf), vf=vf, ve=ve, effect=eff, budget=B)
     if kind == "overshoot":
         bound = overshoot_bound(val, bound)
     return (V / bound if bound else 0.0), dict(volts=V, bound=bound, vf=vf, ve=ve)

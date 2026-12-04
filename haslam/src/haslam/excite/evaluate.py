@@ -215,6 +215,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     obs = O.observers(bd, brief, srcs)
     P, ledger = ledger_for(bd, brief, srcs, intent)
     O.rate_overshoot(obs, P)
+    obs = O.rate_victims(obs, P, ledger, bd, brief, srcs, intent)
     if sources is not None:
         unknown = set(sources) - {s.name for s in srcs}
         if unknown:
@@ -450,7 +451,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         if not prs:
             return None
         return lambda pt: sum(HA.phi(HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"],
-                                               {k[1]: v for k, v in pt.items()})[0]) for pr in prs)
+                                               {k[1]: v for k, v in pt.items()},
+                                               O.rx_at(pr["o"], name, pt))[0]) for pr in prs)
     cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, score=src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
     ncp = n_points(n_corners)
@@ -463,10 +465,16 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         us, parts_, vals, fs = [], None, [], []
         for c in range(ncp):
             val = {k[1]: v for k, v in cps[s.name][c].items()}
-            u, d = HA.pair_u(o.kind, o.bound, pr["Zf"], pr["Le"], val)
+            u, d = HA.pair_u(o.kind, o.bound, pr["Zf"], pr["Le"], val, O.rx_at(o, s.name, cps[s.name][c]))
             if c == 0:
                 parts_ = (dict(f_worst_MHz=round(d["f_worst"] / 1e6, 1) if d["f_worst"] else None) if o.kind == "cm" else
-                          dict(volts=d["volts"], bound=d["bound"], edge_share=round(d["ve"] / d["volts"], 3) if d["volts"] else None))
+                          dict(volts=d["volts"], bound=d["bound"] if math.isfinite(d["bound"]) else None,
+                               edge_share=round(d["ve"] / d["volts"], 3) if d["volts"] else None))
+                if "effect" in d:
+                    # the receiver's view (haslam.excite.receivers) and the old DC-budget ratio beside it
+                    bl = o.meta.get("bound_legacy")
+                    parts_.update(effect=d["effect"], budget=d["budget"], receiver=o.meta["rx"].kind,
+                                  u_legacy=(d["volts"] / bl) if bl else None)
             if o.kind == "cm":
                 fs.append(d["f_worst"])
                 vals.append(u * O.cm_v_lim(d["f_worst"]) if d["f_worst"] else 0.0)
@@ -474,7 +482,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 vals.append(d["volts"])
             us.append(u)
             tot[c] += HA.phi(u)
-        observations.append(O.observation(bd, o, s, vals, us, fs))
+        observations.append(O.observation(bd, o, s, vals, us, fs,
+                                          ref_value=(parts_ or {}).get("bound") if o.meta.get("rx") else None))
         if pr.get("transfer"):
             observations[-1]["transfer"] = pr["transfer"]
         if o.kind == "overshoot":
