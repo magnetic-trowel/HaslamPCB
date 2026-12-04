@@ -1410,7 +1410,7 @@ def main():
             b = min(a.first_s * a.growth ** (k // a.parallel), left())
             src_best = (arm_best.get("B" if k % 2 else "A") or best) if alt else best
             frm = src_best if (a.resume > 0 and k >= a.parallel and src_best is not None and src_best["rank"] is not None
-                               and k % a.parallel < round(a.resume * a.parallel)) else None
+                               and k % a.parallel < int(a.resume * a.parallel + 0.5)) else None
         if b < 20 or (a.max_attempts and k >= a.max_attempts) or no_new[0] or TERM:
             return False
         arm = (frm.get("arm") if frm is not None else ("B" if k % 2 else "A")) if alt else None
