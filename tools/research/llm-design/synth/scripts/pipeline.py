@@ -21,8 +21,8 @@ passed everything.
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
 | size | size_search.py (resumable; may need several calls) | a passing outline exists |
 | layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0) and width_check |
-| physics | haslam.excite.evaluate + haslam.intent status on the best seed | evaluation complete, no hard term violated |
-| warnings | DRC warnings of the best seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
+| physics | haslam.excite.evaluate + haslam.intent status on every passing seed; keeps the best physics rank | that seed: evaluation complete, no hard term violated or untested |
+| warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
 | review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py |
 | fab | fab_outputs.py (no --allow-open) | fab-report gate pass; no blocking question open in report.md |
 """
@@ -169,11 +169,11 @@ def st_layout(c, a):
     runs = _seed_runs(c)
     res = {r.name: {k: v[1] for k, v in _gates(r).items()} for r in runs}
     passing = [r for r in runs if all(ok for ok, _ in _gates(r).values())]
-    best = passing[0] if passing else None
+    best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
     ok = len(runs) >= SEEDS and best is not None
     return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC and width"
                     + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)"),
-                    seeds=res, best=str(best) if best else None)
+                    seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing])
 
 
 def _provisional_rank(run):
@@ -204,44 +204,110 @@ def _best(c):
     return best
 
 
-def st_physics(c, a):
-    best = _best(c)
-    if not best:
-        return c.record("physics", False, "no passing seed")
-    run = Path(best)
-    board = run / f"{c.slug}.kicad_pcb"
-    intent = run / f"{c.slug}.haslam_intent.json"
-    env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
-    py = str(REPO / "haslam/.venv/bin/python")
-    # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop (FRICTION #52)
-    rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.excite.evaluate", str(board), "--intent", str(intent),
-                "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(run / "eval/excite.json")],
-               c.work / "excite.log", env=env)
-    if rc != 0:
-        # a negative code is a signal: -9 is SIGKILL, which on a container is usually the OOM killer (the obd-solar
-        # evaluation was killed at 13 GB resident on a 15 GB host, FRICTION.md #52)
-        why = f"killed by signal {-rc} (SIGKILL: check `dmesg` for the OOM killer)" if rc < 0 else f"exit {rc}"
-        return c.record("physics", False, f"haslam.excite.evaluate {why}; see {c.work / 'excite.log'}")
-    sh([py, "-u", "-W", "ignore", "-m", "haslam.intent", "status", str(run / "eval/excite.json"), "--intent",
-        str(intent), "--detailed", "-o", str(run / "eval/status.json")], c.work / "status.log", env=env)
-    sp = run / "eval/status.json"
-    if not sp.exists():
-        return c.record("physics", False, "no eval/status.json (see excite.log)")
-    st = json.loads(sp.read_text())
-    # haslam.intent status: tiers None when nothing could be scored (why_incomplete); not_computed lists copper the
-    # solver could not compute (its terms are reported, not priced); tiers.hard counts hard violations
+def _hard_unwitnessed(st):
+    """Hard terms of a haslam.intent status that nothing tested: matched no observation (and no more specific term
+    took its observations), or rested on sources the solver could not compute. Before, such a term passed the gate
+    (heat with no closed DC flow returns no temperatures; docs/research/physics-coverage-2612.md)."""
+    return [r["id"] for r in st.get("terms") or [] if r.get("tier") == "hard"
+            and (r.get("incomplete") or (not r.get("matched") and not r.get("overridden_by")))]
+
+
+def physics_verdict(st):
+    """(ok, reasons, rank key) of one seed's haslam.intent status. Fails on: no score, an incomplete evaluation, a hard
+    violation, a hard term nothing tested. Key: failing seeds last, then hard violation, then limit + cost
+    (haslam.intent.objective.key)."""
+    if st is None:
+        return False, ["no eval/status.json (see excite.log)"], (1, float("inf"), float("inf"), float("inf"))
     tiers = st.get("tiers")
     complete = st.get("complete", tiers is not None and not st.get("not_computed"))
     hard = (tiers or {}).get("hard", 0)
-    return c.record("physics", bool(complete) and not hard,
-                    f"complete {bool(complete)}"
-                    + (f", why_incomplete {st.get('why_incomplete') or st.get('not_computed')}" if not complete else "")
-                    + (f", {hard:g} hard violation(s)" if hard else "")
-                    + (f", limits {tiers['limit']:.4g} + costs {tiers['cost']:.4g} {st.get('currency', '')}" if tiers else ""))
+    blind = _hard_unwitnessed(st)
+    why = []
+    if not complete:
+        why.append(f"incomplete: {st.get('why_incomplete') or st.get('not_computed')}")
+    if hard:
+        why.append(f"{hard:g} hard violation(s)")
+    if blind:
+        why.append(f"hard term(s) {blind} tested nothing (matched no observation or rest on uncomputed sources): "
+                   "fix the term's obs/where, or make it 'report' if the board cannot show it")
+    priced = (tiers["limit"] + tiers["cost"]) if tiers else float("inf")
+    return not why, why, (int(bool(why)), len(blind), hard if tiers else float("inf"), priced)
+
+
+def _fresh(out, *inputs):
+    return out.exists() and all(out.stat().st_mtime >= p.stat().st_mtime for p in inputs if p.exists())
+
+
+def _evaluate(c, run, refresh=False):
+    """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs newer than its board and
+    intent unless refresh. Returns (status dict or None, error text or None)."""
+    board = run / f"{c.slug}.kicad_pcb"
+    intent = run / f"{c.slug}.haslam_intent.json"
+    ex, sp = run / "eval/excite.json", run / "eval/status.json"
+    env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
+    py = str(REPO / "haslam/.venv/bin/python")
+    if refresh or not _fresh(ex, board, intent):
+        # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop
+        # (FRICTION #52)
+        rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.excite.evaluate", str(board), "--intent", str(intent),
+                    "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(ex)],
+                   c.work / f"excite-{run.name}.log", env=env)
+        if rc != 0:
+            # a negative code is a signal: -9 is SIGKILL, which on a container is usually the OOM killer (the
+            # obd-solar evaluation was killed at 13 GB resident on a 15 GB host, FRICTION.md #52)
+            why = f"killed by signal {-rc} (SIGKILL: check `dmesg` for the OOM killer)" if rc < 0 else f"exit {rc}"
+            return None, f"haslam.excite.evaluate {why}; see {c.work / f'excite-{run.name}.log'}"
+    if refresh or not _fresh(sp, ex, intent):
+        sh([py, "-u", "-W", "ignore", "-m", "haslam.intent", "status", str(ex), "--intent", str(intent),
+            "--detailed", "-o", str(sp)], c.work / f"status-{run.name}.log", env=env)
+    if not sp.exists():
+        return None, None
+    return json.loads(sp.read_text()), None
+
+
+def st_physics(c, a):
+    """Evaluate every seed that passed DRC and width (not only the first) and keep the one with the best physics
+    rank; the gate passes when that seed's evaluation is complete, has no hard violation and no untested hard term.
+    Before, the first passing seed was the only one evaluated, and a failed gate never tried the others."""
+    lay = c.status.get("layout", {})
+    passing = lay.get("passing") or ([lay["best"]] if lay.get("best") else [])
+    if not passing:
+        best = _best(c)                                     # provisional: the least bad routed seed
+        passing = [best] if best else []
+    if not passing:
+        return c.record("physics", False, "no passing seed")
+    seeds, stats, keys = {}, {}, {}
+    for b in passing:
+        run = Path(b)
+        st, err = _evaluate(c, run, refresh=a.fresh)
+        if err:
+            return c.record("physics", False, f"{run.name}: {err}")
+        ok, why, key = physics_verdict(st)
+        stats[run.name], keys[run.name] = st or {}, key
+        tiers = (st or {}).get("tiers")
+        seeds[run.name] = dict(ok=ok, why=why,
+                               priced=round(tiers["limit"] + tiers["cost"], 4) if tiers else None)
+        print(f"  {run.name}: {'pass' if ok else 'FAIL'}"
+              + (f"  limits + costs {seeds[run.name]['priced']:.4g}" if tiers else "") + "".join(f"; {w}" for w in why))
+    pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name))
+    v = seeds[Path(pick).name]
+    st = stats[Path(pick).name]
+    tiers = st.get("tiers")
+    n_ok = sum(s["ok"] for s in seeds.values())
+    detail = (f"{Path(pick).name} of {len(seeds)} evaluated ({n_ok} passing)"
+              + (f", limits {tiers['limit']:.4g} + costs {tiers['cost']:.4g} {st.get('currency', '')}" if tiers else "")
+              + "".join(f"; {w}" for w in v["why"])
+              + ("" if v["ok"] else "; route another seed (`layout`) and run `physics` again, or fix the design"))
+    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds)
+
+
+def _chosen(c):
+    """The seed later stages work on: the physics stage's pick, else the layout stage's (provisional) best."""
+    return c.status.get("physics", {}).get("best") or _best(c)
 
 
 def st_warnings(c, a):
-    best = _best(c)
+    best = _chosen(c)
     if not best:
         return c.record("warnings", False, "no passing seed")
     d = json.loads((Path(best) / "eval/drc.json").read_text())
@@ -315,7 +381,7 @@ def st_review(c, a):
 def st_fab(c, a):
     rep = (c.out / "report.md").read_text() if (c.out / "report.md").exists() else ""
     blocking = "BLOCKING" in rep and "not ready for fabrication" in rep.lower()
-    best = Path(c.status["layout"]["best"])
+    best = Path(c.status["physics"]["best"])
     fab = c.work / "fab"
     if fab.exists():
         shutil.rmtree(fab)
@@ -337,6 +403,8 @@ def main(argv=None):
     ap.add_argument("--time", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=2, help="size stage: attempts per call")
     ap.add_argument("--collect", action="store_true", help="layout: judge the seeds already routed, route none")
+    ap.add_argument("--fresh", action="store_true",
+                    help="physics: re-evaluate every seed (default: reuse eval/ outputs newer than board and intent)")
     ap.add_argument("--provisional", action="store_true",
                     help="run past unmet gates to explore later stages; results are marked provisional, never count "
                          "as passed, and fab refuses to run on them")

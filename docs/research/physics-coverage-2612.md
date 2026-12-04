@@ -21,8 +21,8 @@ Method: code read on 2026-12-04, call order taken from `place/pipeline.py`, `rou
 | board (`sch_to_board.py`) | stackup, pours | **none**: `SetCopperLayerCount(2)`, one fab profile, pours copied from `board.json` | layer count, copper weight and dielectric height are never chosen from edge rates, impedance targets or current; every board gets a 1.5 mm reference distance |
 | preflight | tools, rules, 3-minute probe | **none** | no check that the copper can carry the stated currents or shed the stated watts at this outline; class-prior use only warns |
 | size (`size_search.py`) | smallest outline | partial: DRC + `width_check`, one seed, evaluator off | no junction-temperature, heat-density or loop criterion; the physics stage cannot send the size back |
-| layout: seed choice | which seed continues | **none**: `best = passing[0]` | the first seed passing DRC and width wins; other seeds are never compared on physics, and a failed gate does not try them |
-| physics gate | pass/fail | partial: fails on `hard` terms and on open copper | `limit` and `cost` tiers are numbers nobody thresholds; a `hard` term that matches no observation passes (heat with no closed DC flow returns no temperatures); a design with no hard terms passes on anything |
+| layout: seed choice | which seed continues | yes since 2026-12-04: the physics stage evaluates every passing seed and keeps the best rank (failing last, hard, limit + cost); was `best = passing[0]` | a gate that fails on every seed still needs another `layout` call |
+| physics gate | pass/fail | partial: fails on `hard` terms, on open copper and (since 2026-12-04) on a `hard` term that matched no observation | `limit` and `cost` tiers are numbers nobody thresholds; a design with no hard terms passes on anything |
 | warnings, review, fab | reasons, Gerbers | **none** beyond DRC 0/0 | no thermal-relief check on high-current pads, no copper balance; tombstone risk needs only a written reason |
 
 ## Placement (`place/pipeline.py`)
@@ -104,7 +104,7 @@ A stage cannot price what nothing computes. Checked by search of `excite/`, `em/
 2. Protect the return pour on outer layers and measure plane cuts inside the route step.
 3. Plan widths and vias from current (`width_current_margin`, `width_role_floor`, per-branch current, an under-width verdict) instead of class width plus widening into leftover room.
 4. Run the module or hot-loop stage on boards with opens, and keep its guard zones through resumes and the last mile.
-5. Rank attempts, phases and seeds on physics at equal completion, and let the pipeline try the next seed when the gate fails.
+5. Rank attempts and phases on physics at equal completion (the design pipeline's seeds: done 2026-12-04).
 6. Net order by role: decaps, crystals, feedback and loop nets first.
 7. Feed the evaluator back: board size and stackup chosen with thermal, current and impedance criteria; a failing gate names the stage to redo.
 8. Put a physics guard in the benchmark verdict so an experiment cannot buy completion with worse loops unnoticed.
