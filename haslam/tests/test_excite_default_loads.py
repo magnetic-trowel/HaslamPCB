@@ -174,12 +174,19 @@ def test_an_mcu_without_a_datasheet_current_draws_the_class_value_once():
     assert (u2.lo, u2.typ, u2.hi) == pytest.approx(DC.COMPUTE_A["mcu"]) and u2.basis.startswith("mcu supply current")
 
 
-def test_a_controller_without_a_rating_caps_the_stage_at_its_class_rating():
-    """No table knows the controller: its class rating (a boost 0.5 A) joins the min, so the inductor alone (2 A in
-    its value, 1.33 A out of a 3.7 -> 5 V boost) does not set the stage's load."""
+def test_a_controller_without_a_rating_takes_the_librarys_class_prior_as_an_interval():
+    """No table knows the controller: its rating is the datasheet library's boost converters' I_out max (median 0.75 A,
+    10-90 % 0.2-1.3 A, 19 parts; CLASS_A), so the inductor alone (2 A, 1.33 A out of a 3.7 -> 5 V boost) does not set
+    the load. The band carries the interval: 0.1 x 0.2 / 3 .. min(3 x 0.1 x 1.3, 1.3), and the question says the
+    controller's rating is a class prior. In a SOT-23-6 the prior is the small-package one (0.65 A, 15 parts)."""
     st, brief, bd = _stage(ctrl="X", ind="4.7uH 2A", top="boost")
     d = LD.stage_default("c1", st, brief, bd, {}, "X", "boost", 3.7, 5.0)
-    assert d["R"] == pytest.approx(0.5) and d["R_basis"].startswith("controller U1 0.5 A (class)")
+    assert d["R"] == pytest.approx(0.75) and d["R_basis"].startswith("controller U1 0.75 A (class prior 0.2-1.3)")
+    assert d["I_out"] == pytest.approx((0.075, 0.1 * 0.2 / 3, 0.39))
+    assert d["unrated_controller"] and "U1's rating is not known: a class prior 0.75 A" in d["ask"]
+    brief["parts"]["uU1"]["lib_id"] = "Package_TO_SOT_SMD:SOT-23-6"
+    assert LD.stage_default("c1", st, brief, bd, {}, "X", "boost", 3.7, 5.0)["R"] == pytest.approx(0.65)
+    assert LD.package_pins("Package_DFN_QFN:QFN-16-1EP_3x3mm") == ">6" and LD.package_pins("Inductor") is None
 
 
 def test_a_cell_around_a_load_switch_is_no_stage():
