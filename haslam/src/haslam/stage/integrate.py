@@ -813,7 +813,14 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_suppl
     for o in ev.get("observations") or []:
         raw.setdefault((o.get("id"), (o.get("label") or "")[:90]), o)
     obj = {}
-    if (v.get("cell_row") or {}).get("state") in (None, "ok"):
+    state = (v.get("cell_row") or {}).get("state")
+    if state not in (None, "ok"):
+        # the evaluator's copper model finds the hot loop open here (KiCad may find it connected: a raster split):
+        # its harms are then priced at their caps, which is no judgement of this candidate
+        return dict(obj={}, limits={}, state=state, dropped_observers=[], notes=(ev.get("notes") or [])[:8],
+                    s=round(time.time() - t0, 1),
+                    peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
+    if True:
         st = [n["typ"] for k, ts in v["cost_terms"].items() if k != "loss.part_temp" for n in ts]
         if st and all(x is not None for x in st):
             obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
@@ -1155,22 +1162,27 @@ def _soft_zones(board, module):
 
 
 def _apart(board, zones):
-    """Soft zones of one priority must not overlap where their nets differ (KiCad: zones_intersect): each zone, in
-    order, less the earlier zones of other nets on its layer grown by the larger of the two nets' clearances; pieces
-    too thin to fill are dropped. The stage's own spreading copper comes first, the feed pours after it."""
+    """Soft zones of one priority must not overlap (KiCad: zones_intersect, whatever their nets): zones of one net
+    on one layer that touch are made one (the first one's name); each net's zones, in order, less the earlier
+    nets' on its layer grown by the larger of the two nets' clearances; pieces too thin to fill are dropped. The
+    stage's own spreading copper comes first, the feed pours after it."""
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
-    from haslam.stage.copper import STAGE_ZONE_MIN_THICKNESS, net_clearance, zone_rings
-    out, done = [], []
+    from haslam.stage.copper import net_clearance, zone_rings
+    groups = {}
     for net, layer, rings, name, prio, thick in zones:
-        g = Polygon(rings[0], rings[1:]).buffer(0)
+        g = groups.setdefault((net, layer), dict(geoms=[], name=name, prio=prio, thick=thick))
+        g["geoms"].append(Polygon(rings[0], rings[1:]).buffer(0))
+    out, done = [], []
+    for (net, layer), g in groups.items():
+        u = unary_union(g["geoms"])
         others = [q.buffer(max(net_clearance(board, net), net_clearance(board, n))) for n, l, q in done
                   if l == layer and n != net]
         if others:
-            g = g.difference(unary_union(others))
-        for poly in getattr(g, "geoms", [g]):
-            if poly.geom_type == "Polygon" and not poly.buffer(-thick / 2).is_empty and thick >= STAGE_ZONE_MIN_THICKNESS / 2:
-                out.append((net, layer, zone_rings(poly), name, prio, thick))
+            u = u.difference(unary_union(others))
+        for poly in getattr(u, "geoms", [u]):
+            if poly.geom_type == "Polygon" and not poly.buffer(-g["thick"] / 2).is_empty:
+                out.append((net, layer, zone_rings(poly), g["name"], g["prio"], g["thick"]))
                 done.append((net, layer, poly))
     return out
 
@@ -1237,6 +1249,8 @@ def feed_copper(board, modules, cells, feeds, modes=None):
                 if ds[i][0] in mem and ds[j][0] in mem or L <= 0 or not amp:
                     continue                    # inside the stage: its own copper
                 w = feed_width(mode, amp, L, wc, ds[i][5] + ds[j][5])
+                if w <= wc:
+                    continue                    # the router's track is already as wide: no pour (a divider's microamps)
                 g = LineString([ds[i][2:4], ds[j][2:4]]).buffer(w / 2, cap_style=2)
                 if inside is not None:
                     g = g.intersection(inside)

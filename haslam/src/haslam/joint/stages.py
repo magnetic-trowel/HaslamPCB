@@ -371,6 +371,7 @@ class HaslamStages:
                             row.update(judge_s=j["s"], judge_peak_rss_gb=j["peak_rss_gb"], judge_window=win)
                             obj.update(j["obj"])
                             row.update(limits=j["limits"], judged_axes=sorted(j["obj"]), notes=j["notes"],
+                                       judge_state=j["state"],
                                        composed_axes=sorted(k for k in obj if k not in j["obj"] and k != "displaced"))
                         except Exception as e:  # noqa: BLE001 - reported: the candidate keeps its composed values
                             row["judge_error"] = f"{type(e).__name__}: {e}"[:300]
@@ -378,6 +379,11 @@ class HaslamStages:
                         row["obj"] = obj
                         kept.append((row, res_k, r, keep, mods_k, c))
                     judged.append(row)
+                # a candidate the evaluator could not judge (its copper model reads the loop open) has no judged
+                # vector: the front is rebuilt from the judged ones, or, if none was judged, from all as composed
+                ok = [k_ for k_ in kept if k_[0].get("judged_axes")]
+                if ok:
+                    kept = ok
                 if kept:
                     jc = [k_[0] for k_ in kept]
                     jf = SI.non_dominated(jc)
