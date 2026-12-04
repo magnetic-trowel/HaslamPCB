@@ -37,7 +37,7 @@ Consequences:
     tasks/<task-id>/task.json         prepared task (board sha256, task spec, KiCad); human DRC
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
-    incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's attempt, for diagnosis only (see Killed jobs)
+    incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
     runs/<slug>.<method-id8>.a<attempt>/
       run.json                        method, task, harness commit, timing, CPU, router outcome
       output.kicad_pcb.gz             the method's output board
@@ -65,12 +65,14 @@ A haslamq job that is killed (its `--timeout`, `haslamq cancel`, a memory or scr
 SIGTERM and 30 s) and records it as `killed` with its log and its board so far, unscored, and starts no more;
 `restart.py` stops its attempts (10 s), judges none, and writes `summary.json` and `HASLAM_WORK` with `killed`; haslam exits
 through `SystemExit(143)`, so its `finally` blocks and the budget report (`[haslam.budget]`; with `HASLAM_BUDGET_GAP`, the
-gap lines in each attempt's log) still come out. Then every method's attempt goes to
+gap lines in each attempt's log) still come out. Attempts that had finished are stored as runs (without physics if the
+kill came first; `rephysics` measures them), so a retry is no second draw of them. Every other attempt (and one whose
+scorer failed while stopping, which may be the stop itself) goes to
 `boards/<id>/incomplete/<run>.j<job>/`: `run.json` (status `killed_<reason>`: timeout, cancelled, oom, disk,
 preempted; `incomplete` says how far it got), the adapter log or the method's live `method.log`, `restarts.json` and
 each attempt's log, `output.kicad_pcb.gz` (the board so far), `drc.json` if it was scored, and the job's log, within
-20 MB per job (logs first, a big one only its tail). They are not runs: nothing that reads `runs/` (reports, `exp
-status`, `missing`) sees them, so a retry runs every method again; `haslamres board ID` lists them. A SIGKILL leaves
+20 MB per job (logs first, a big one only its tail). They are not runs: `exp status` and `missing` do not see them, so
+a retry runs them again; `exp report` counts the attempt as `killed_<reason>`, not clean; `haslamres board ID` lists them. A SIGKILL leaves
 no store entry, but the job's haslamq log has each step and attempt as it started (`[start] ...`, restart.py's
 `[restart ...]` lines) and haslamq salvages the scratch's logs (`~/.haslamq/jobs/<id>/salvage/`).
 
@@ -144,8 +146,9 @@ Lessons from experiments that ran and measured nothing (2026-11):
   13.9 % more open connections a few days later (zone-keepout-ab2's fresh base against zone-ab's,
   47 boards, p < 0.001): more than any effect the recent A/Bs measured. A run reused from another
   experiment was made at another time, so `exp create` refuses methods that already have runs on the
-  experiment's boards. Register a replicate instead (`method add` with the same recipe plus
-  `--param replicate=<tag>`), so each board's job runs every arm side by side; `--reuse-runs` overrides,
+  experiment's boards. Register a replicate instead (`method add '<name> <tag>'` with the same recipe plus
+  `--param replicate=<tag>`), so each board's job runs every arm side by side (a report shows methods that share a
+  name with their id8, and never pools them); `--reuse-runs` overrides,
   and the report then warns about boards whose arms ran more than 12 h apart.
 - **Smoke first.** One or two boards, 1 attempt, `exp submit` on that experiment, then read the runs
   (status, scores, bug records) before submitting the full one.
@@ -400,13 +403,21 @@ Unrouted connections and timeouts are outcomes, not bugs: they are in `results.c
   that a bare router's cp1 is not. Compare such methods with each other, or give the bare router
   the same CPU (the CPU column).
 - **Paired against a baseline.** For each method against `--baseline` (default: the experiment's
-  first method), on the boards both have run: exact McNemar for cp1 and cpk, a sign-flip test
+  first method), on every board of the experiment: exact McNemar for cp1 and cpk, a sign-flip test
   for completion and for cp1_mean (the clean share over all attempts, the primary), Holm over the
-  secondaries, a 95 % bootstrap CI that resamples repositories, and the boards that flipped. A
-  failed run counts as not clean. A board only one method has run yet is left out and counted
-  ("not run by one"): finish both before concluding. Runs whose scorer failed (`score_error`)
-  are left out too; rescore them. The code is `bench/src/haslambench/stats.py`, shared with
-  `haslambench report`.
+  secondaries, a 95 % bootstrap CI that resamples repositories, and the boards that flipped. The
+  code is `bench/src/haslambench/stats.py`, shared with `haslambench report` (which still leaves
+  out `score_error` boards, and lists them).
+- **Denominators** (since 2026-12-04). Every table runs over every board of the experiment's
+  `boards.txt`, per arm. A failed run counts as not clean, and so does an attempt that did not
+  finish: `not_run` (no run yet), `killed_<reason>` (its job was killed, `incomplete/`),
+  `prepare_failed`, `score_error` (the scorer failed, on the method's output or on the host: the
+  status cannot tell which). They are counted by reason in the `boards` cell of the method tables
+  and in the paired table's "attempts not finished A / B"; none is left out, and `results.csv`
+  has a row for each, with that status and no scores. Before, the paired table left out boards
+  one arm had not run and boards with a `score_error`, and the method tables counted only boards
+  with a run, so an arm that crashed the scorer, timed out or ran out of memory on its hardest
+  boards looked better. Finish or rescore before concluding.
 - **CPU.** The method's own report (`restart.py`'s `work.cpu_s`) when it has one, else haslambench's
   rusage. Before the haslambench launcher became a subreaper, rusage lost everything inside the
   bwrap sandbox (bwrap exits without reaping its pid 1), so every `--command` run made with an

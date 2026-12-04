@@ -63,10 +63,10 @@ def test_paired_table_tests_cp1_and_cpk_and_lists_flips():
         rows += [_r("base", f"b{i}", 0, False), _r("new", f"b{i}", 0, True)]
     rows += [_r("base", "x", 0, True), _r("new", "x", 0, False, unconnected=7), _r("base", "pending", 0, True)]
     out = "\n".join(haslamres.paired_table(rows, "base", ["base", "new"], {}))
-    line = next(ln for ln in out.splitlines() if ln.startswith("| new | 9 |"))
-    assert "| 1 |" in line                                    # one board not run by new yet
-    assert "+8 / −1" in line and "B better" in line
-    assert "| new | x | base | 7 |" in out
+    line = next(ln for ln in out.splitlines() if ln.startswith("| new | 10 |"))
+    assert "| 0 / 1 not finished: not_run 1 |" in line      # the board new has not run counts against it, and is counted
+    assert "+8 / −2" in line and "no significant difference" in line   # left out, it read +8 / −1, B better
+    assert "| new | x | base | 7 |" in out and "| new | pending | base | not_run |" in out
 
 
 def test_method_cpu_s_ignores_cpu_lost_in_the_sandbox():
@@ -854,3 +854,74 @@ def test_work_reads_the_last_work_line_under_the_new_and_the_pre_rename_tag(tmp_
     assert haslamres._work(tmp_path) == {"attempts": 2}
     log.write_text("HASLAM_WORK {not json\n")
     assert haslamres._work(tmp_path) is None
+
+
+# ------------------------------------------------------------------ honest denominators: nothing an arm did not finish is dropped
+def test_paired_table_counts_scorer_errors_against_the_arm():
+    """PoC: A clean on 6 of 10 boards; B clean on 2 and its scorer failed on the 4 others where A is clean. Leaving those 4
+    out read 6 boards, 0.333 → 0.333, +0 / −0: B lost exactly its worst boards."""
+    rows = [_r("a", f"b{i}", 0, i < 6) for i in range(10)]
+    rows += [_r("b", f"b{i}", 0, i < 2) for i in range(2)] + [_r("b", f"b{i}", 0, False, status="score_error") for i in range(2, 6)]
+    rows += [_r("b", f"b{i}", 0, False) for i in range(6, 10)]
+    line = next(ln for ln in haslamres.paired_table(rows, "a", ["a", "b"], {}) if ln.startswith("| b |"))
+    assert line.startswith("| b | 10 | 0 / 4 not finished: score_error 4 | 1 |")
+    assert "| 0.600 → 0.200 | +0 / −4 |" in line
+    cells = haslamres.method_table(rows, ["a", "b"], "t")[5].split(" | ")
+    assert cells[1:4] == ["10 (4 not finished: score_error 4)", "6", "0.200"]   # boards, ok, cp1
+
+
+def _exp_store(tmp_path, monkeypatch, ms, boards, runs, killed=()):
+    """An experiment over `boards` with methods `ms` ({id: name}, no human) and stored runs {(board, method id): clean},
+    each a scored attempt 0 on task t; `killed`: (board, method id) whose job was killed (an incomplete/ record)."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "s")
+    reg = {i: dict(id=i, name=n, recipe=dict(kind="route", runner=dict(type="command"))) for i, n in ms.items()}
+    monkeypatch.setattr(haslamres, "methods", lambda: reg)
+    monkeypatch.setattr(haslamres, "_KINDS", {})
+    monkeypatch.setattr(haslamres, "exp_task_id", lambda *a: "t")
+    e = dict(name="x", harness=dict(commit="c" * 40), evaluators=dict(drc="exp", physics="p"), attempts=1,
+             methods=[dict(id=i, name=n) for i, n in ms.items()])
+    haslamres.exp_dir("x").mkdir(parents=True)
+    (haslamres.exp_dir("x") / "boards.txt").write_text("\n".join(boards) + "\n")
+    for (b, i), clean in runs.items():
+        d = haslamres.board_dir(b) / "runs" / f"{i}.a0"
+        haslamres.write_json(d / "run.json", dict(run=d.name, board=b, method_id=i, method_name=ms[i], attempt=0, task_id="t", status="ok"))
+        haslamres.write_json(d / "evals" / "exp.json", dict(score=dict(valid=True, clean=clean, completion=1.0, unconnected=0 if clean else 2,
+                                                                       errors=0, errors_by_type={})))
+    for b, i in killed:
+        haslamres.write_json(haslamres.board_dir(b) / "incomplete" / f"{i}.a0.j7" / "run.json",
+                             dict(board=b, method_id=i, attempt=0, task_id="t", status="killed_oom", incomplete=dict(reason="oom")))
+    return e
+
+
+def test_replicates_that_share_a_name_are_not_pooled(tmp_path, monkeypatch):
+    """PoC: two replicates both named "new", each clean on one board of two, pooled by name read k = 2 and cpk 1.000 (the
+    best of the replicates) against the control's 0.500."""
+    ms = {"ctl00000aa": "ctl", "rep1aaaaaa": "new", "rep2bbbbbb": "new"}
+    e = _exp_store(tmp_path, monkeypatch, ms, ["b0", "b1"], {("b0", "ctl00000aa"): True, ("b1", "ctl00000aa"): False,
+                   ("b0", "rep1aaaaaa"): True, ("b1", "rep1aaaaaa"): False, ("b0", "rep2bbbbbb"): False, ("b1", "rep2bbbbbb"): True})
+    names = [n for _, n in haslamres.exp_arms(e)]
+    assert names == ["ctl", "new (rep1aaaa)", "new (rep2bbbb)"]
+    rows, _, _ = haslamres.exp_rows(e)
+    out = haslamres.method_table(rows, names, "t")
+    for ln in out[5:7]:
+        assert ln.split(" | ")[1:7] == ["2", "2", "0.500", "—", "1", "0.500"]   # boards, ok, cp1, xc, k, cpk
+    paired = [ln for ln in haslamres.paired_table(rows, "ctl", names, {}) if ln.split(" | ")[1:3] == ["2", "0 / 0"]]
+    assert [ln.split(" | ")[0] for ln in paired] == ["| new (rep1aaaa)", "| new (rep2bbbb)"]
+
+
+def test_a_killed_or_never_run_board_counts_against_its_arm(tmp_path, monkeypatch):
+    """A killed job leaves no run, only boards/<id>/incomplete/: its board stays in every table's denominator as not
+    clean (killed_<reason>), as does a board an arm never ran (not_run); the paired table keeps every board."""
+    ms = {"aaaaaaaa00": "a", "bbbbbbbb00": "b"}
+    runs = {(b, i): True for b in ("b0", "b1", "b2") for i in ms}
+    del runs[("b1", "bbbbbbbb00")], runs[("b2", "bbbbbbbb00")]
+    e = _exp_store(tmp_path, monkeypatch, ms, ["b0", "b1", "b2", "b3"], runs, killed=[("b1", "bbbbbbbb00")])
+    rows, _, _ = haslamres.exp_rows(e)
+    assert {(r["board"], r["method"]): r["status"] for r in rows if r["status"] != "ok"} == {
+        ("b1", "b"): "killed_oom", ("b2", "b"): "not_run", ("b3", "a"): "not_run", ("b3", "b"): "not_run"}
+    out = haslamres.method_table(rows, ["a", "b"], "t")
+    assert out[4].split(" | ")[1:4] == ["4 (1 not finished: not_run 1)", "3", "0.750"]
+    assert out[5].split(" | ")[1:4] == ["4 (3 not finished: killed_oom 1, not_run 2)", "1", "0.250"]
+    line = next(ln for ln in haslamres.paired_table(rows, "a", ["a", "b"], {}) if ln.startswith("| b |"))
+    assert line.startswith("| b | 4 | 1 not finished: not_run 1 / 3 not finished: killed_oom 1, not_run 2 | 1 |")
+    assert "| 0.750 → 0.250 | +0 / −2 |" in line

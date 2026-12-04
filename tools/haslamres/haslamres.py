@@ -811,7 +811,8 @@ def cmd_exp_create(a):
             raise SystemExit("methods with runs from other experiments on these boards: "
                              + "; ".join(f"{m['name']} {m['id']} ({old_runs[m['id']]} runs)" for m in ms if m["id"] in old_runs)
                              + ". Runs made at another time are not comparable (host load moves results by ~14 %): "
-                             "register a replicate of each (method add ... --param replicate=<tag>, same recipe otherwise) "
+                             "register a replicate of each (method add '<name> <tag>' ... --param replicate=<tag>, same "
+                             "recipe otherwise; reports tell methods of one name apart by id) "
                              "so every arm runs now, side by side; or pass --reuse-runs to compare with them anyway.")
     kicad = kicad_version()
     evs = evaluators_for(harness, haslam, kicad)
@@ -1346,7 +1347,7 @@ def cmd_job(a):
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
         made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness))
-    print(f"{bid}: {len(made)} {'incomplete ' if STOP else ''}run(s) written in {time.monotonic() - t0:.0f}s: "
+    print(f"{bid}: {len(made)} run(s){' and incomplete (.j<job>)' if STOP else ''} written in {time.monotonic() - t0:.0f}s: "
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
         return 143
@@ -1634,8 +1635,15 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
         adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    kept = []
     if STOP:
-        return _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc)
+        # a killed job: attempts that had not finished go to incomplete/ and run again on retry; finished ones are stored
+        # as runs below, unmeasured by physics, so a retry is no second draw of them (a scorer failure while stopping may
+        # be the stop itself: retried too)
+        left = {x for x, ad in adirs.items()
+                if (read_json(ad / "attempt.json") or {}).get("status") in (None, "killed", "not_started", "score_error")}
+        kept = _store_incomplete(bid, [x for x in todo if (x[0]["id"], x[1]) in left], adirs, hc, tid, steps, a, log, phc)
+        adirs = {x: ad for x, ad in adirs.items() if x not in left}
     human_adir = adirs.get((human["id"], 0)) if human else None
     fresh = (read_json(human_adir / "attempt.json") or {}) if human_adir else {}
     fresh_types = (fresh.get("score") or {}).get("errors_by_type")
@@ -1651,7 +1659,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if sb is not None:
             boards[f"{mid}.{att}"] = sb
     phys = {}
-    if boards:
+    if boards and not STOP:
         kd, kv = code_dir(haslam), code_dir(haslam).with_name(code_dir(haslam).name + ".venv-haslam")
         pout = ws / f"physics-{hc[:8]}.json"
         with Step("physics", steps):
@@ -1662,9 +1670,8 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                  *[x for n, p in boards.items() for x in ("--board", f"{n}={p}")], "--out", pout,
                                  *_pintypes_args(pb, pt)],
                                 log, genv, timeout=int(1800 + 120 * size))
-        phys = read_json(pout) or dict(error=f"physics step {'timed out' if to else f'failed rc={rc}'}")
-        if STOP:
-            return _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc)
+        # killed while measuring: the runs are stored unmeasured (rephysics measures them), with no physics bug
+        phys = read_json(pout) or ({} if STOP else dict(error=f"physics step {'timed out' if to else f'failed rc={rc}'}"))
         if phys.get("error"):
             bugs.add("physics", "physics_error", phys["error"], signature=f"physics:board:{_normalize(phys['error'])}",
                      traceback=phys.get("traceback"))
@@ -1690,13 +1697,14 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         bugs.items = []  # board-level bugs go with the first run written
         if name:
             made.append(name)
-    return made
+    return kept + made
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):
-    """A killed job's attempts, as far as they got, under boards/<id>/incomplete/<run>.j<haslamq job>/ (not runs/, so
-    nothing that reads runs counts them, and the job's retry runs every method again): run.json with status
-    `killed_<reason>` (timeout, cancelled, oom, disk, preempted; an attempt that had finished keeps its own status)
+    """A killed job's unfinished attempts, as far as they got, under boards/<id>/incomplete/<run>.j<haslamq job>/ (not
+    runs/: the job's retry runs them again, and reports count them as killed_<reason>, not clean): run.json with status
+    `killed_<reason>` (timeout, cancelled, oom, disk, preempted; an attempt that had finished keeps its own status: the
+    caller stores finished ones as runs and sends here only a scorer failure while stopping)
     and `incomplete`, the adapter log or the method's live log, restart.py's summary and attempt logs (with the budget
     report and gap lines haslam prints), the board so far, and the job's log, within INCOMPLETE_MB for the whole job:
     logs first (a big one only its tail), newest first, then boards. Returns the names written."""
@@ -2009,7 +2017,7 @@ def mfg_of(ed):
 
 def run_view(bid, d, r, evs, human_phys=None):
     """One flat row: a run with the given evaluators' results."""
-    ed = evals_of(d)
+    ed = evals_of(d) if d else {}   # no run dir: a placeholder of exp_rows for an attempt without a run
     s = (ed.get(evs.get("drc")) or {}).get("score") or {}
     pr = ((ed.get(evs.get("drc")) or {}).get("probe") or {}).get("score")
     if pr and "clean" not in s:  # a place task: the routing numbers are the probe's route of the placement
@@ -2192,52 +2200,80 @@ def route_input_drc(e, bid, r=None):
     return ((((t or {}).get("record") or {}).get("tasks") or {}).get("route") or {}).get("input_drc")
 
 
+def exp_arms(e):
+    """[(method, label)] of an experiment's tables (method: its id and name), the human reference first. Tables key on the
+    label: a method's name, with its id8 where two methods share the name, so replicates registered under one name are
+    never pooled (pooled, cpk was the best of the replicates)."""
+    human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
+    ms = ([dict(id=human["id"], name=human["name"])] if human else []) + [m for m in e["methods"] if not human or m["id"] != human["id"]]
+    n = Counter(m["name"] for m in ms)
+    return [(m, m["name"] if n[m["name"]] == 1 else f"{m['name']} ({m['id'][:8]})") for m in ms]
+
+
+def unfinished(r):
+    """Why a row of exp_rows is not a finished, scored attempt, else None: not_run (no run, nor a record of one killed),
+    killed_<reason> (its job was killed: boards/<id>/incomplete/), prepare_failed (the experiment's harness could not
+    build the board's task), or score_error (the scorer failed; on the method's output or on the host, which the status
+    cannot tell apart). The one rule of every table: such an attempt counts as not clean and is counted, per arm, by this
+    reason; no table leaves it out of its denominator."""
+    s = r["status"]
+    return s if s in ("not_run", "prepare_failed", "score_error") or s.startswith("killed_") else None
+
+
+def _unfinished_cell(rows):
+    """'N not finished: reason n, ...' of rows (unfinished), or '' when every one finished."""
+    c = Counter(x for x in map(unfinished, rows) if x)
+    return f"{sum(c.values())} not finished: " + ", ".join(f"{k} {n}" for k, n in sorted(c.items())) if c else ""
+
+
 def exp_rows(e):
-    """(rows, bugs, prepare failures) of an experiment: each method's runs (every attempt) on each board's task of the
-    experiment (exp_task_id; a run on another task is not comparable and is left out), viewed through
-    the experiment's evaluators (falling back to the run's newest evaluation of the same type)."""
+    """(rows, bugs, prepare failures) of an experiment: a row for every board of boards.txt, method and attempt. A run is
+    the method's run on the board's task of the experiment (exp_task_id; a run on another task is not comparable and is
+    left out), viewed through the experiment's evaluators (falling back to the run's newest evaluation of the same type);
+    an attempt without one gets a row with no scores whose status says why (unfinished), so no table can drop it."""
     boards = (exp_dir(e["name"]) / "boards.txt").read_text().split()
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
-    want = ([dict(id=human["id"], name=human["name"])] if human else []) + [m for m in e["methods"] if not human or m["id"] != human["id"]]
+    want = exp_arms(e)
     rows, bugs, fails, stale = [], [], [], 0
     apart = []                      # boards whose methods' runs were made more than APART_H hours apart
     evs = e["evaluators"]
     for bid in boards:
-        made = []
+        made, brows = [], []
         bd = board_dir(bid)
-        if not bd.exists():
-            continue
         for p in (bd / "prepare-failures").glob(f"{e['harness']['commit'][:12]}.json"):
             fails.append(read_json(p))
-        task_meta = None
+        killed = [r for p in sorted((bd / "incomplete").glob("*/run.json")) for r in [read_json(p)] if r]
+        meta = None
         route_drc = route_input_drc(e, bid)
         fixed_errors = fixed_input_placement_errors(e, bid)
         human_base = human_drc_baseline(bid, human, exp_task_id(e, bid, "route"), evs["drc"]) if human else dict(types=None, source="none", evaluator=None)
-        for m, att in ((m, att) for m in want for att in range(1 if m is want[0] and human else e.get("attempts") or 1)):
-            d, r = find_run(bid, m["id"], att, exp_task_id(e, bid, _run_kind(dict(method_id=m["id"]))))
+        for (m, label), att in ((x, att) for x in want for att in range(1 if x is want[0] and human else e.get("attempts") or 1)):
+            tid = exp_task_id(e, bid, _run_kind(dict(method_id=m["id"])))
+            d, r = find_run(bid, m["id"], att, tid)
             if d is None:
                 stale += find_run(bid, m["id"], att)[0] is not None
+                k = next((x for x in reversed(killed) if x.get("method_id") == m["id"] and x.get("attempt") == att
+                          and (tid is None or on_task(bid, x, tid))), None)
+                why = f"killed_{(k.get('incomplete') or {}).get('reason') or 'signal'}" if k else "prepare_failed" if prepare_failed(e, bid) else "not_run"
+                r, use = dict(method_name=label, method_id=m["id"], run=None, attempt=att, task_id=tid, status=why), dict(drc=None, physics=None)
+                v = run_view(bid, None, r, use)
+            else:
+                meta = meta or (task_meta(bid, r["task_id"]) or {}).get("record") or {}
+                ed = evals_of(d)
+                use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"])
+                for key, field in (("drc", "score"), ("physics", "physics")):
+                    if use[key] not in ed:
+                        other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
+                        use[key] = other[-1] if other else None
+                v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
+            inp = route_drc if route_drc is not None else route_input_drc(e, bid, d and r)
+            v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
+                     foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
+                     kind=_run_kind(r), xc=clean_net_of_input(v, inp), legal_h=legal_vs_human(v, inp),
+                     winnable=None if fixed_errors is None else not fixed_errors)
+            brows.append(v)
+            if d is None:
                 continue
-            if task_meta is None:
-                task_meta = (read_json(bd / "tasks" / r["task_id"] / "task.json") or {}).get("record") or {}
-            ed = evals_of(d)
-            use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"])
-            for key, field in (("drc", "score"), ("physics", "physics")):
-                if use[key] not in ed:
-                    other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
-                    use[key] = other[-1] if other else None
-            v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
-            v["evaluator_drc"], v["evaluator_physics"] = use["drc"], use["physics"]
-            v["foreign_evaluator"] = use["drc"] is not None and use["drc"] != evs["drc"]  # scored, but by another scorer
-            v["kind"] = _run_kind(r)
-            v["xc"] = clean_net_of_input(v, route_drc if route_drc is not None else route_input_drc(e, bid, r))
-            v["legal_h"] = legal_vs_human(v, route_drc if route_drc is not None else route_input_drc(e, bid, r))
-            v["winnable"] = None if fixed_errors is None else not fixed_errors
-            b = read_json(bd / "board.json") or {}
-            v.update(repo=task_meta.get("repo"), split=task_meta.get("split"), pads=(task_meta.get("reference") or {}).get("stats", {}).get("pads"),
-                     human_clean=task_meta.get("human_clean"), qualified=task_meta.get("qualified"),
-                     layers=b.get("layers"), footprints=b.get("footprints"), collection=b.get("collection"), license_tier=b.get("license_tier"))
-            rows.append(v)
             # a run's bugs.json keeps what its job knew; its DRC records are re-based on today's human baseline
             recs = read_json(d / "bugs.json", [])
             if use["drc"] is not None and (human is None or m["id"] != human["id"]):
@@ -2247,6 +2283,13 @@ def exp_rows(e):
             bugs += recs
             if human is None or m["id"] != human["id"]:
                 made.append(r.get("finished"))
+        meta = meta or (task_meta(bid, exp_task_id(e, bid, "route") or "") or {}).get("record") or {}
+        b = read_json(bd / "board.json") or {}
+        for v in brows:
+            v.update(repo=meta.get("repo"), split=meta.get("split"), pads=(meta.get("reference") or {}).get("stats", {}).get("pads"),
+                     human_clean=meta.get("human_clean"), qualified=meta.get("qualified"),
+                     layers=b.get("layers"), footprints=b.get("footprints"), collection=b.get("collection"), license_tier=b.get("license_tier"))
+        rows += brows
         ts = [datetime.fromisoformat(t) for t in made if t]
         if len(ts) >= 2 and (max(ts) - min(ts)).total_seconds() > APART_H * 3600:
             apart.append(bid)
@@ -2312,22 +2355,26 @@ def paired_table(rows, base, names, repos):
     for r in rows:
         by[r["method"]][r["board"]].append(r)
     out = [f"### Paired against {base}", "",
-           "Boards both methods ran (a failed run counts as not clean; boards one has not run yet are left out and counted). "
+           "Every board of the experiment. An attempt that failed or did not finish counts as not clean, and the ones that "
+           "did not finish are counted per arm by reason (not_run: no run yet; killed_<reason>: its job was killed; "
+           "prepare_failed; score_error: the scorer failed, on the method's output or on the host); none is left out. "
            "p: exact McNemar for cp1/cpk, sign-flip for completion and cp1_mean; Holm over cp1, cpk, completion; "
            "CI: 95 % bootstrap of B − A resampling repositories. Significant at p < 0.05.", "",
-           "| B | boards | not run by one | k | cp1_mean A → B (p) | cp1 A → B | cp1 +/− boards | p cp1 (Holm) | cpk A → B | p cpk (Holm) | "
+           "| B | boards | attempts not finished A / B | k | cp1_mean A → B (p) | cp1 A → B | cp1 +/− boards | p cp1 (Holm) | cpk A → B | p cpk (Holm) | "
            "completion A → B | p (Holm) | B − A cp1, 95 % CI | verdict (cp1_mean) |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     flips = []
     for n in names:
         if n == base or n not in by:
             continue
-        A, B = by[base], by[n]
-        boards = sorted(b for b in set(A) & set(B) if not any(r["status"] == "score_error" for r in A[b] + B[b]))
+        # exp_rows has a row for every board, arm and attempt; a board an arm has no row for at all is a not_run here too
+        boards = sorted(set(by[base]) | set(by[n]))
+        A, B = ({b: sorted(arm.get(b) or [dict(attempt=0, status="not_run", clean=None, completion=None)], key=lambda r: r["attempt"])
+                 for b in boards} for arm in (by[base], by[n]))
         k = max(len(v) for v in list(A.values()) + list(B.values()))
 
         def m(arm, f):
-            return {b: f(sorted(arm[b], key=lambda r: r["attempt"])) for b in boards}
+            return {b: f(arm[b]) for b in boards}
         c1 = lambda rs: 1.0 if rs[0]["attempt"] == 0 and rs[0]["clean"] else 0.0
         ck = lambda rs: 1.0 if any(r["clean"] for r in rs) else 0.0
         cm = lambda rs: sum(1.0 for r in rs if r["clean"]) / k
@@ -2338,8 +2385,8 @@ def paired_table(rows, base, names, repos):
              "completion": stats.paired(m(A, co), m(B, co), boards, clusters=cl)}
         prim = stats.paired(m(A, cm), m(B, cm), boards, clusters=cl)
         h = dict(zip(t, stats.holm([v["p"] for v in t.values()])))
-        lost = len(set(A) ^ set(B))
-        out.append(f"| {n} | {len(boards)} | {lost} | {k} | {_f(prim['mean_a'])} → {_f(prim['mean_b'])} ({_f(prim['p'], 4)}) | "
+        gone = " / ".join(_unfinished_cell([r for rs in arm.values() for r in rs]) or "0" for arm in (A, B))
+        out.append(f"| {n} | {len(boards)} | {gone} | {k} | {_f(prim['mean_a'])} → {_f(prim['mean_b'])} ({_f(prim['p'], 4)}) | "
                    f"{_f(t['cp1']['mean_a'])} → {_f(t['cp1']['mean_b'])} | +{len(t['cp1']['gained'])} / −{len(t['cp1']['lost'])} | "
                    f"{_f(t['cp1']['p'], 4)} ({_f(h['cp1'], 4)}) | {_f(t['cpk']['mean_a'])} → {_f(t['cpk']['mean_b'])} | "
                    f"{_f(t['cpk']['p'], 4)} ({_f(h['cpk'], 4)}) | {_f(t['completion']['mean_a'])} → {_f(t['completion']['mean_b'])} | "
@@ -2348,10 +2395,11 @@ def paired_table(rows, base, names, repos):
         for key, who in (("gained", n), ("lost", base)):
             for b in t["cp1"][key][:20]:
                 loser = (A if key == "gained" else B)[b][0]
-                flips.append(f"| {n} | {b} | {who} | {loser['unconnected']} | {loser['errors_by_type']} |")
+                flips.append(f"| {n} | {b} | {who} | {unfinished(loser) or loser['unconnected']} | {loser.get('errors_by_type')} |")
     if flips:
         out += ["", "cp1 flips (first 20 each way per method): the board, the method clean on it, and what the other's attempt 0 still had.", "",
-                "| B | board | clean only in | other's unconnected | other's errors by type |", "|---|---|---|---|---|"] + flips
+                "| B | board | clean only in | other's unconnected (or why it did not finish) | other's errors by type |",
+                "|---|---|---|---|---|"] + flips
     return out + [""]
 
 
@@ -2364,14 +2412,15 @@ def _xc_cell(rs):
 
 
 def method_table(rows, names, title):
-    """Per-method table. DRC errors and physics are averaged over the ok runs that have a value, which
-    differ by method (a board with no output drops out instead of counting as worst, which favours
+    """Per-method table over every board of `rows` (exp_rows: one row per board, method and attempt), an attempt that did
+    not finish counted not clean and counted in the boards column by reason (unfinished). DRC errors and physics are
+    averaged over the ok runs that have a value, which differ by method (a board with no output drops out instead of counting as worst, which favours
     methods that fail on hard boards): each is shown with its board count, and again over the boards
     on which every method has a value, the comparable number."""
     every = rows
     rows = [r for r in rows if r["attempt"] == 0]
     ce, cp = _common(rows, names, "errors"), _common(rows, names, "physics_total")
-    out = [f"### {title}", "", "| method | boards | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
+    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
            f"DRC errors / board, {len(ce)} common boards | "
            "timeouts | no output | errors | CPU s median / p90 / total h | restarts median / p90 | wall s median | "
            f"physics Σu (boards) | physics Σu, {len(cp)} common boards | Σu vs human (median) | module ratio (median) |",
@@ -2386,7 +2435,8 @@ def method_table(rows, names, title):
         errs = [r["errors"] for r in ok if r["errors"] is not None]
         phys = [r["physics_total"] for r in rs if r["physics_total"] is not None]
         out.append("| " + " | ".join([
-            n, str(len(rs)), str(len(ok)), _f(_mean([1.0 if r["clean"] else 0.0 for r in rs])), _xc_cell(rs), str(k), _f(cpk),
+            n, str(len(rs)) + (f" ({u})" if (u := _unfinished_cell(rs)) else ""), str(len(ok)),
+            _f(_mean([1.0 if r["clean"] else 0.0 for r in rs])), _xc_cell(rs), str(k), _f(cpk),
             _f(_mean([r["completion"] if r["completion"] is not None else 0.0 for r in rs])),
             str(sum(1 for r in ok if (r["unconnected"] or 0) > 0)), f"{_f(_mean(errs), 2)} ({len(errs)})",
             _f(_mean([r["errors"] for r in ok if r["board"] in ce]), 2),
@@ -2567,7 +2617,8 @@ def cmd_exp_report(a):
     for f in fails:
         bugs += f.get("bugs") or []
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
-    names = ([human["name"]] if human else []) + [m["name"] for m in e["methods"] if not human or m["id"] != human["id"]]
+    label = {m["id"]: n for m, n in exp_arms(e)}
+    names = list(label.values())
     fields = list(rows[0].keys()) if rows else ["board"]
     with open(d / "results.csv.tmp", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -2597,10 +2648,10 @@ def cmd_exp_report(a):
                   f"{', '.join(boards[:3])} | {bs[0]['detail'].splitlines()[0][:160] if bs[0]['detail'] else ''} |")
     (d / "bugs" / "BY-SIGNATURE.md").write_text("\n".join(bl) + "\n")
     total = e["boards"]
-    done = len({r["board"] for r in rows})
+    done = len({r["board"] for r in rows if r["run"]})
     ms = {m["id"]: find_method(m["id"]) for m in e["methods"]}
     rep = [f"# Experiment {a.name}", "", e.get("description") or "", "",
-           f"Generated {now()}. Boards with results: {done} / {total}; prepare failed: {len(fails)}. "
+           f"Generated {now()}. Boards with a run: {done} / {total}; prepare failed: {len(fails)}. "
            f"Harness {e['harness']['commit'][:7]} (prepare, human scoring), haslam {e['haslam']['commit'][:7]} (physics), KiCad {e['kicad']}. "
            f"Evaluators: DRC `{e['evaluators']['drc']}`, physics `{e['evaluators']['physics']}`.", "", "Methods:", ""]
     for m in ms.values():
@@ -2616,15 +2667,19 @@ def cmd_exp_report(a):
         rep += ["", f"**Warning:** on {len(e['_apart'])} boards the methods' runs were made more than {APART_H} h apart "
                 "(runs reused from other experiments). Host load moves results by ~14 % on this host (zone-keepout-ab2), "
                 "so differences on those boards are not reliable; register replicates and run the arms side by side."]
-    rep += ["", "Columns: cp1 = share of boards routed clean (valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the most "
-            "attempts a board has; cpk = share of boards with any clean attempt among k (equal to cp1 when k = 1). "
+    rep += ["", "Columns: boards = every board of the experiment (since 2026-12-04; before, only boards with a run): an "
+            "attempt with no finished run (not_run, killed_<reason>, prepare_failed) or whose scorer failed (score_error) "
+            "counts as not clean in every column and is counted in brackets by reason; cp1 = share of boards routed clean "
+            "(valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the experiment's attempts; cpk = share of boards with "
+            "any clean attempt among k (equal to cp1 when k = 1). A name two methods share is shown with each one's id8. "
             "xc (clean net of the input) = valid, 0 unconnected, and no DRC error type above its count in the route task's "
             "input DRC (the human placement, copper stripped): the same test restart.py stops on, report-only, `clean` "
             "unchanged. It is meant for route-only methods; a placing method (marked †) moves parts, so the input's errors are "
             "not its to inherit and its xc is not comparable. A method "
             "named *restarts* is wrapped by restart.py, so one of its runs is already the best of its internal restarts "
             "(restarts column): its cp1 is a best-of-N over seeds within one wall budget; completion = "
-            "share of initially unconnected items routed (0 for no output); not closed = boards with unconnected items left; "
+            "share of initially unconnected items routed (0 for no output or not finished); not closed = boards with "
+            "unconnected items left; "
             "timeouts = stopped at the deadline (partial); CPU s = the method's own processes (router, DSN export, SES import), "
             "not scoring; physics Σu = haslam module physics total (lower is better; modules without a value count 3); Σu vs "
             "human = per-board ratio to the human board's; module ratio = per-board median of method / human module value "
@@ -2632,8 +2687,8 @@ def cmd_exp_report(a):
     rep += method_table(rows, names, "All boards")
     rep += winnable_table(rows, names, harness_task_spec(e["harness"]["commit"]))
     rep += legal_h_table(rows, names)
-    nonhuman = [n for n in names if not human or n != human["name"]]
-    base = getattr(a, "baseline", None) or (nonhuman[0] if nonhuman else None)
+    nonhuman = [n for i, n in label.items() if not human or i != human["id"]]
+    base = label.get(getattr(a, "baseline", None), getattr(a, "baseline", None)) or (nonhuman[0] if nonhuman else None)
     if base in names and len(nonhuman) > 1:
         rep += paired_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
                             {r["board"]: r.get("repo") for r in rows})
@@ -2657,9 +2712,9 @@ def cmd_exp_report(a):
     rep += _bus_section(rows, a.name)
     rep += ["", "### Router final states", "", "| method | COMPLETED | TIMED_OUT | other | none |", "|---|---|---|---|---|"]
     for m in ms.values():
-        fs = Counter((r["final_state"] or "none") for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0)
+        fs = Counter((r["final_state"] or "none") for r in rows if r["method_id"] == m["id"] and r["attempt"] == 0 and r["run"])
         other = sum(v for k, v in fs.items() if k not in ("COMPLETED", "TIMED_OUT", "none"))
-        rep.append(f"| {m['name']} | {fs['COMPLETED']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
+        rep.append(f"| {label[m['id']]} | {fs['COMPLETED']} | {fs['TIMED_OUT']} | {other} | {fs['none']} |")
     rep += ["", "### Bugs", "", f"{len(bugs)} records, {len(groups)} signatures; top 15 (all: `bugs/BY-SIGNATURE.md`):", ""]
     head = bl.index("| signature | boards | records | count | example boards | example detail |")
     rep += bl[head:head + 2 + 15]
@@ -3273,7 +3328,8 @@ def main():
         s = ep.add_parser(n)
         s.add_argument("name")
         if n == "report":
-            s.add_argument("--baseline", help="method name the others are paired against (default: the experiment's first)")
+            s.add_argument("--baseline", help="method (its name in the report, or its id) the others are paired against "
+                                              "(default: the experiment's first)")
             s.add_argument("--no-watchdog", action="store_true", help="do not run the cost watchdog after the report")
             s.add_argument("--intent", metavar="DIR", help="also report external intent evaluations from DIR/<board>/<run>.status.json (tools/research/physics/eval_intent.sh)")
         s.set_defaults(f=f)
