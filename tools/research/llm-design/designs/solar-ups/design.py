@@ -533,22 +533,24 @@ def operating(d):
 
 
 def board(d):
+    # every position is anchored to an edge (FRICTION.md F18), so a size search moves it with the outline
     W, H = 130, 100
     d.board("main", width_mm=W, height_mm=H, layers=2, thickness_mm=1.6, copper_oz=1.0, quantity=5,
-            holes=[Hole(3.5, 3.5, 3.2), Hole(W - 3.5, 3.5, 3.2), Hole(3.5, H - 3.5, 3.2), Hole(W - 66, H - 3.5, 3.2)],
+            holes=[Hole(None, None, 3.2, edge=e, along_mm=a, inset=3.5)
+                   for e, a in (("north", 3.5), ("north", -3.5), ("south", 3.5), ("south", -66))],
             min_track_mm=0.127, min_clearance_mm=0.15, max_component_height_mm=15,
             zones=[{"net": "GND", "layer": "B.Cu", "name": "GND_B"}, {"net": "GND", "layer": "F.Cu", "name": "GND_F"}],
-            keepouts=[{"rect": [W - 60, H - 26.9, W - 56, H - 1.5], "layers": ["F.Cu", "B.Cu"], "no": ["pours"],
-                       "name": "FireBeetle antenna end (Q-6, assumed): no pour under it"}],
+            keepouts=[{"edge": "south", "depth": 26.9, "from_mm": -60, "to_mm": -56, "layers": ["F.Cu", "B.Cu"],
+                       "no": ["pours"], "name": "FireBeetle antenna end (Q-6, assumed): no pour under it"}],
             notes="2-layer, both layers poured with GND. Panel and battery on the west edge, wall wart and loads on "
                   "the east edge, FireBeetle along the south edge with its USB-C at the east edge.")
     fx = d.place.fixed
-    fx("J1", 5.2, 20.0, rotation=90, source="panel terminal, wire entry facing the west edge")
-    fx("J2", 5.2, 50.0, rotation=90, source="battery terminal, wire entry facing the west edge")
-    fx("J4", W - 14.0, 12.0, rotation=90, source="wall-wart barrel jack, opening at the east edge")
-    fx("J3", W - 5.2, 34.0, rotation=270, source="load terminal, wire entry facing the east edge")
-    fx("J5", W - 14.0, 50.0, rotation=90, source="load barrel jack, opening at the east edge")
-    fx("M1", W - 60 + 5.21, H - 26.9 + 1.27, rotation=0,
+    fx("J1", edge="west", along_mm=20.0, inset=5.2, rotation=90, source="panel terminal, wire entry facing the west edge")
+    fx("J2", edge="west", along=0.5, inset=5.2, rotation=90, source="battery terminal, wire entry facing the west edge")
+    fx("J4", edge="east", along_mm=12.0, inset=14.0, rotation=90, source="wall-wart barrel jack, opening at the east edge")
+    fx("J3", edge="east", along_mm=34.0, inset=5.2, rotation=270, source="load terminal, wire entry facing the east edge")
+    fx("J5", edge="east", along_mm=50.0, inset=14.0, rotation=90, source="load barrel jack, opening at the east edge")
+    fx("M1", edge="south", along_mm=-60 + 5.21, inset=26.9 - 1.27, rotation=0,
        source="FireBeetle socket along the south edge (1.5 mm in), USB-C at the east edge (solar-small geometry)")
 
 
