@@ -303,7 +303,7 @@ def build(L, o, bd, brief, st, intent, f_sw_of, cell_of):
         if "V_ref_V" in facts:
             vr = _fact(L, S, "rx_V_ref_V", facts, "V_ref_V", "V", VREF_PRIOR, "")
             vrt, vrl, vrh, src, why = vr.typ, vr.lo, vr.hi, "intent", "the facts' V_ref"
-        elif div.get("vref_V") and fn and re.match(r"^V?FB", fn):
+        elif div.get("vref_V") and fn and re.match(r"^(V?FB|ADJ)", fn):   # the divider's tap: a switcher's FB, an LDO's ADJ
             vrt = vrl = vrh = float(div["vref_V"])
             src, why = "board", f"the divider's V_ref {vrt:g} V ({div.get('vref_source') or 'table'})"
         else:

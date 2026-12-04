@@ -125,6 +125,19 @@ def test_loop_pin_crossover_from_its_converters_switching_frequency():
     assert rx.at(None, pt)[1] == 2e5
 
 
+def test_ldo_adj_budget_from_its_dividers_reference():
+    """An LDO's ADJ pin is its divider's tap: 1 % of the divider's V_ref (1.25 V), as main's feedback budget, not
+    the 1 V converter prior; a linear loop gets no pole."""
+    bd = _bd("ADJ", "regulator_linear", "ADJ")
+    st = {"class": "feedback", "divider": {"vref_V": 1.25, "vref_source": "table"}}
+    rx = RX.build(Ledger(), _obs("ADJ", "feedback", 0.0125), bd, {"nets": {}}, st, None, lambda r: None,
+                  lambda r: None)
+    B, f = rx.at()
+    assert B == pytest.approx(0.0125)
+    assert rx.budget.lo == pytest.approx(0.0125) and rx.budget.hi == pytest.approx(0.0125)
+    assert f is None
+
+
 def test_comparator_blanks_only_its_own_converters_edges():
     bd = _bd("CS", "regulator_switching", "CSNODE")
     rx = RX.build(Ledger(), _obs("CSNODE", "sense"), bd, {"nets": {}}, {"class": "sense"}, None,
