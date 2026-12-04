@@ -7,6 +7,7 @@ import shutil
 import pytest
 
 from haslamsynth import datasheet, fetch
+from haslamsynth.quote import FILE_NOTE
 
 POPPLER = shutil.which("pdftotext") and shutil.which("pdftoppm")
 
@@ -119,7 +120,8 @@ def test_local_pdf_text_sections_and_render(tmp_path):
     assert datasheet.run("LTC3115-1", design=design, pdf=src, pages="auto", log=log.append) == 0
     d = design / "datasheets"
     assert (d / ".gitignore").read_text().strip().endswith("*")
-    assert "Typical Application" in (d / "LTC3115-1.txt").read_text()
+    txt = (d / "LTC3115-1.txt").read_text()
+    assert txt.startswith(FILE_NOTE + "\n") and "Typical Application" in txt     # first line: the rest is data
     text = "\n".join(log)
     assert "typical application: p. 2" in text and "layout: p. 3" in text and "absolute maximum: p. 1" in text
     assert (d / "LTC3115-1-p2.png").exists() and (d / "LTC3115-1-p3.png").exists()

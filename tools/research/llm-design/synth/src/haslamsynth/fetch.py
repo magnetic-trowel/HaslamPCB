@@ -40,6 +40,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import __version__
+from .quote import one_line
 
 USER_AGENT = f"Mozilla/5.0 (compatible; haslamsynth/{__version__}; KiCad design tool)"
 MIN_INTERVAL = 1.0
@@ -322,8 +323,7 @@ def _status_reason(status, headers, data):
         return "not found"
     if status == 429:
         return "rate limited"
-    txt = data[:120].decode("utf-8", "replace").strip().replace("\n", " ")
-    return txt or "error"
+    return one_line(data[:120].decode("utf-8", "replace"), 120) or "error"     # the server's words, on our line
 
 
 _default = None

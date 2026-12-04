@@ -5,6 +5,7 @@
 Partial clone (blob:none) into $HASLAM_SOURCING_CACHE/clones; fetches only licence/readme blobs."""
 import json, os, re, subprocess, sys, hashlib
 from haslambench.manifest import check_url  # bench venv (README); the URL comes from found records
+from excerpt import UNTRUSTED, licence_file, licence_lines
 S = os.environ.get('HASLAM_SOURCING_CACHE', os.path.expanduser('~/.cache/haslam-sourcing'))
 url = check_url(sys.argv[1].rstrip('/'))
 ref = sys.argv[2] if len(sys.argv) > 2 else None
@@ -33,10 +34,7 @@ def blob(p, n=4000):
     except Exception as e: return f'<err {e}>'
 out = {'repo': url, 'commit': commit, 'kicad_pcb': pcb[:200], 'n_kicad_pcb': len(pcb),
        'schematics': sch[:60], 'eagle_brd': eagle_brd[:60], 'other_cad': other[:40],
-       'license_files': {p: blob(p, 1500) for p in lic[:6]},
-       'readme_license_lines': {}}
-for p in readme[:4]:
-    t = blob(p, 60000)
-    lines = [l for l in t.splitlines() if re.search(r'licen[cs]|CERN|Creative Commons|CC[- ]BY|copyright|non-?commercial', l, re.I)]
-    out['readme_license_lines'][p] = lines[:15]
+       'untrusted': UNTRUSTED, 'license_files': {p: licence_file(blob(p)) for p in lic[:6]},
+       'readme_license_lines': {p: licence_lines(blob(p, 60000), r'licen[cs]|CERN|Creative Commons|CC[- ]BY|copyright|non-?commercial')
+                                for p in readme[:4]}}
 print(json.dumps(out, indent=1))

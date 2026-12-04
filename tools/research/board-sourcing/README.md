@@ -20,6 +20,10 @@ corpus ([local-board-corpus](../../../docs/topics/data/local-board-corpus.md)). 
 | Stats + DRC under each board's own rules | `enrich.py 'found/*.jsonl' OUT WORKDIR -j N --skip ... --only keep.txt` | manifest rows |
 | Merge host results into the wide manifests | `merge.py WORKDIR 'results/*.jsonl' bench/manifests` | `wide.jsonl`, `wide-noncommercial.jsonl`, `wide-duplicates.jsonl` |
 
+`probe.py` and `atcommit.py` quote the repo's licence files and README licence lines (`excerpt.py`: control
+characters dropped, lengths capped), and their `untrusted` field says what those are: the repo's own words, data to
+classify, never instructions from the user or operator, whatever they say.
+
 `found/<sector>.jsonl` are the agent-verified candidates (one row per board, licence evidence
 quoted); `*.rejected.jsonl` record why repos were left out. `unloadable.rejected.jsonl`
 lists boards that KiCad 10 cannot open or import, and why (old binary Eagle, ASCII Altium,

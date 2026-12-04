@@ -24,6 +24,7 @@ from pathlib import Path
 
 from . import datasheet
 from .fetch import client as http_client
+from .quote import one_line
 _HEAD = re.compile(r"^\s{0,6}(\d+(?:\.\d+){0,3})\.?\s+[A-Z][A-Za-z]")
 _TOC = re.compile(r"(\.\s?){4,}|\s{3,}\d{1,3}\s*$")
 
@@ -62,7 +63,7 @@ def _lcsc_pdf(query):
     rows = [r for r in jlc.search(query) if r.get("datasheet")]
     exact = [r for r in rows if query in (r["lcsc"], r["model"])]
     pick = (exact or rows or [None])[0]
-    return (pick["datasheet"], f"{pick['lcsc']} {pick['model']}") if pick else (None, None)
+    return (pick["datasheet"], one_line(f"{pick['lcsc']} {pick['model']}")) if pick else (None, None)
 
 
 def resolve_source(source, design=None):
