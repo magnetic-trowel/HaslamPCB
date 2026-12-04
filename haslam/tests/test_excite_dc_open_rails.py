@@ -75,3 +75,11 @@ def test_a_board_with_one_unrouted_export_keeps_its_other_rails_dc_band(tmp_path
     f_d = drop.get("copper_temp_factor") or 1.0
     assert drop["dV_mV"] / f_d == pytest.approx(1.0 * (_R(39.0, 0.5) + _R(39.0, 2.0)) * 1e3, rel=0.03)
     assert "dc:drop:J3@VIN" not in rows
+
+
+def test_a_ground_piece_with_a_source_pad_leaves_its_returning_loads_out():
+    """cmnybo chip-lcd-dip: after +3V3's cut-off loads, GND stayed open in pieces that each hold a connector's ground
+    pad: the loads returning into them are left out, not the whole band."""
+    dcp, net_of = _plan()
+    out, _ = EV.open_loads(dcp, _isl(["J1.2", "U3.1", "U1.2"]), net_of)
+    assert {ld["ref"] for ld in out} == {"U3", "U1"}

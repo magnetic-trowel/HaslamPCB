@@ -1059,7 +1059,9 @@ def open_loads(dcp, info, net_of):
         bad = {n for n in nets if n in dcp.feeds or any(ld["rail"] == n for ld in dcp.loads)}
         for ld in dcp.loads:
             chain = set(DC._chain(dcp, ld["rail"])) | {ld["rail"]} | ({ld["ret"]} if ld.get("ret") else set())
-            if chain & bad:
+            # a ground piece that holds a source's ground pad too (a connector's return split from its loads'):
+            # the loads returning into it
+            if chain & bad or terms & set(ld.get("gnd") or []):
                 out.append(ld)
     return out, sorted({ld["rail"] for ld in out})
 
