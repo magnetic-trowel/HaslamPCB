@@ -130,11 +130,10 @@ def test_snapshot_isolates_code_from_later_checkouts(kq, tmp_path):
     d = kq.Daemon()
     submit(kq, "cat f.txt; echo; cat ../data/big", name="j", cwd=str(repo / "sub"), link=["data"])
     (repo / "sub" / "f.txt").write_text("v2-after-submit")  # later edit/checkout must not leak in
-    drive(kq, d, lambda: all(s not in kq.ACTIVE for s in states(d).values()))
-    assert states(d) == {"j": "ok"}
+    drive(kq, d, lambda: all(s not in kq.ACTIVE for s in states(d).values()) and not (tmp_path / "jobs" / "1" / "src").exists())
+    assert states(d) == {"j": "ok"}     # (its worktree is removed in the background)
     log = joblog(tmp_path / "jobs" / "1" / "log")
     assert log.split() == ["v1-dirty", "ignored-input"]
-    assert not (tmp_path / "jobs" / "1" / "src").exists()
 
 
 def test_scratch_dir_per_job_is_removed(kq, tmp_path):
@@ -1724,3 +1723,100 @@ def test_a_nearly_finished_campaign_finishes_ahead_of_higher_priorities(kq):
     d.tick()                                  # one start per tick: the last job of "almost" goes first
     assert states(d)["last"] == "running" and states(d)["urgent"] == "queued"
     assert "almost" in d.sys["last_mile"]
+
+
+def git_repo(repo):
+    repo.mkdir()
+    run = lambda *a: subprocess.run(["git", "-C", str(repo), *a], check=True, capture_output=True, text=True).stdout
+    run("init", "-q"), run("config", "user.email", "t@t"), run("config", "user.name", "t")
+    (repo / "f.txt").write_text("v1"), run("add", "-A"), run("commit", "-qm", "c")
+    return run
+
+
+def test_staging_runs_no_hook_or_filter_of_the_repo_and_the_snapshot_ref_goes_with_the_job(kq, tmp_path):
+    run, ran = git_repo(tmp_path / "repo"), tmp_path / "ran"
+    hook = tmp_path / "repo" / ".git" / "hooks" / "post-checkout"
+    hook.write_text(f"#!/bin/sh\necho hook >> {ran}\n")
+    hook.chmod(0o755)
+    run("config", "filter.x.smudge", f"echo smudge >> {ran}; cat"), run("config", "filter.x.clean", f"echo clean >> {ran}; tr v w")
+    (tmp_path / "repo" / ".gitattributes").write_text("*.txt filter=x\n")
+    (tmp_path / "repo" / "f.txt").write_text("v2")
+    d = kq.Daemon()
+    submit(kq, "cat f.txt", name="j", cwd=str(tmp_path / "repo"))
+    assert run("for-each-ref", "refs/haslamq")
+    drive(kq, d, lambda: states(d)["j"] not in kq.ACTIVE and not run("for-each-ref", "refs/haslamq"))
+    assert states(d) == {"j": "ok"} and joblog(tmp_path / "jobs" / "1" / "log").split() == ["v2"]   # the tree's bytes
+    assert not ran.exists()
+
+
+def test_a_hanging_git_fails_the_staging_job_and_frees_its_slot(kq, tmp_path, monkeypatch):
+    from haslamqlib import gitsnap
+    git_repo(tmp_path / "repo")
+    submit(kq, "true", name="j", cwd=str(tmp_path / "repo"))
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "bin" / "git").write_text("#!/bin/sh\nexec sleep 30\n")
+    (tmp_path / "bin" / "git").chmod(0o755)
+    monkeypatch.setenv("PATH", f"{tmp_path / 'bin'}:{os.environ['PATH']}")
+    monkeypatch.setattr(gitsnap, "GIT_TIMEOUT_S", 0.3)
+    d = kq.Daemon()
+    drive(kq, d, lambda: states(d)["j"] == "failed")
+    assert "timed out" in d.c.execute("SELECT note FROM jobs").fetchone()[0] and not d.staging
+
+
+def test_submit_refuses_a_link_outside_the_repo(kq, tmp_path):
+    for bad in ("../x", "a/../../x", str(tmp_path)):
+        with pytest.raises(SystemExit):
+            submit(kq, "true", link=["ok", bad], live=True)
+    assert kq.db().execute("SELECT COUNT(*) FROM jobs").fetchone()[0] == 0
+
+
+def test_private_tmp_dirs_refuse_a_link_or_a_dir_others_can_write(kq, tmp_path, monkeypatch):
+    from haslamqlib import store
+    (tmp_path / "vt").mkdir()
+    monkeypatch.setattr(store, "VAR_TMP", str(tmp_path / "vt"))
+    d = store.user_tmp("q")
+    assert d == str(tmp_path / "vt" / store.USER / "q") and os.stat(d).st_mode & 0o777 == 0o700
+    os.chmod(d, 0o755)
+    assert store.user_tmp("q") == d and os.stat(d).st_mode & 0o777 == 0o700     # ours, readable: made private
+    assert store.scratchdir(dict(scratch_dir=""), 5) == str(tmp_path / "vt" / store.USER / "haslamq-scratch" / "5")
+    os.chmod(d, 0o777)
+    with pytest.raises(SystemExit):
+        store.user_tmp("q")
+    os.rmdir(d)
+    os.symlink(tmp_path, d)
+    with pytest.raises(SystemExit):
+        store.user_tmp("q")
+
+
+def test_a_stored_pid_that_is_another_process_now_is_never_signalled(kq):
+    from haslamqlib.host import pid_is, proc_start
+    d = kq.Daemon()
+    submit(kq, "true", name="j", live=True)
+    other = subprocess.Popen(["sleep", "30"], start_new_session=True)
+    try:
+        assert pid_is(other.pid, proc_start(other.pid)) and not pid_is(-1, None) and not pid_is(0, None)
+        d.c.execute("UPDATE jobs SET state='running',pid=?,pid_start=?,started=?,timeout_s=0 WHERE id=1",
+                    (other.pid, proc_start(other.pid) - 1, time.time() - 10))    # a pid reused after a reboot
+        row = d.c.execute("SELECT * FROM jobs WHERE id=1").fetchone()
+        d.kill(row, "cancelled")
+        d.dying[1].join(5)
+        d.check(row, 0, time.time(), kq.config())
+        assert other.poll() is None and states(d) == {"j": "lost"}
+    finally:
+        other.kill()
+
+
+def test_down_signals_only_the_daemon_its_heartbeat_names(kq, monkeypatch):
+    from haslamqlib.host import proc_start
+    sent = []
+    monkeypatch.setattr(os, "kill", lambda pid, sig: sent.append(pid))
+    for pid, start in ((-1, None), (0, None), (os.getpid(), proc_start(os.getpid()) - 1)):
+        with open(kq.BEAT, "w") as f:
+            json.dump({"pid": pid, "start": start, "ts": time.time()}, f)
+        with pytest.raises(SystemExit):
+            kq.cmd_down(None)
+    assert not sent
+    with open(kq.BEAT, "w") as f:
+        json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": time.time()}, f)
+    kq.cmd_down(None)
+    assert sent == [os.getpid()]

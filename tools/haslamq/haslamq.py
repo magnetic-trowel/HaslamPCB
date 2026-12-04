@@ -28,8 +28,8 @@ from haslamqlib.units import check_limits, parse_cpus, parse_size, parse_dur, fg
 from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, pooled_headroom, max_rise, pearson, owner_correlation, warm_headroom, lease_plan, adapt_z, adapt_hold  # noqa: E402
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
-from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
-from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, pinned_host, quoted, rc_path, scratchdir, trace_path, write_trace  # noqa: E402,F401
+from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, pid_is, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
+from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pinned_host, quoted, rc_path, scratch_root, scratchdir, trace_path, write_trace  # noqa: E402,F401
 from haslamqlib.gitsnap import drop_worktree, git, git_snapshot, ref, snapshot_or_why  # noqa: E402,F401
 from haslamqlib.daemon import Daemon, daemon_status, run_daemon, take_lock  # noqa: E402,F401
 from haslamqlib import sessions as S  # noqa: E402
@@ -58,7 +58,7 @@ def default_owner():
 def ensure_daemon():
     if daemon_status():
         return
-    os.makedirs(HOME, exist_ok=True)
+    os.makedirs(HOME, 0o700, exist_ok=True)
     with open(os.path.join(HOME, "daemon.log"), "ab") as log:
         subprocess.Popen([sys.executable, os.path.abspath(__file__), "daemon"], stdin=subprocess.DEVNULL,
                          stdout=log, stderr=log, start_new_session=True)
@@ -124,6 +124,9 @@ def cmd_submit(a):
                 prio=int(o.get("prio", a.prio)), qos=qos(o.get("class", a.qos)))))
         except (ValueError, TypeError, OverflowError) as e:
             sys.exit(f"haslamq: job {i + 1}: {e}; nothing submitted")
+    links = [os.path.normpath(p) for p in a.link or []]   # symlinked into the job's worktree from the repo: both stay inside
+    if any(os.path.isabs(p) or p.split(os.sep)[0] == ".." for p in links):
+        sys.exit(f"haslamq: --link {' '.join(a.link)}: give paths inside the repository, relative to its root; nothing submitted")
     snap, why = (None, "--live") if a.live else snapshot_or_why(a.cwd or os.getcwd())
     if snap is None:
         snap = dict(root=None, branch=None, sha=None, rel=None)
@@ -140,7 +143,7 @@ def cmd_submit(a):
             " VALUES(?,?,?,?,?,?,?,?,?,?,'queued',?,?,?,?,?,?,?,?,?,?)",
             (owner, o["name"], tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()), json.dumps(env), o["cpus"],
              o["mem_mb"], o["timeout_s"], o["prio"], a.retries, now + i * 1e-6, snap["root"], snap["branch"], snap["sha"],
-             snap["rel"], json.dumps(a.link or []), o["disk_mb"], o["qos"], me))
+             snap["rel"], json.dumps(links), o["disk_mb"], o["qos"], me))
         ids.append(cur.lastrowid)
     c.execute("COMMIT")
     c.commit()
@@ -822,7 +825,7 @@ def cmd_config(a):
         except (KeyError, ValueError):
             sys.exit(f"haslamq: {k} takes a {type(d).__name__}, not {v!r}")
     if a.set:
-        os.makedirs(HOME, exist_ok=True)
+        os.makedirs(HOME, 0o700, exist_ok=True)
         json.dump(cfg, open(CONF, "w"), indent=1)
     print(json.dumps({**DEFAULTS, **cfg}, indent=1))
 
@@ -854,7 +857,7 @@ def cmd_doctor(a):
     print(f"{ok(daemon_status() is not None)}daemon running (auto-starts on submit)")
     pinned = job_cpus(cfg)
     print(f"{ok(bool(pinned))}CPU affinity: jobs pinned to {len(pinned) if pinned else 'all'} of {os.cpu_count()} cpus (hard cap)")
-    print(f"ok  scratch: {cfg['scratch_dir']} budget {cfg['scratch_gb']}G | database: {DB}" + (f" (backed up to {DB_BACKUP})" if DB != os.path.join(HOME, "queue.db") else ""))
+    print(f"ok  scratch: {scratch_root(cfg)} budget {cfg['scratch_gb']}G | database: {DB}" + (f" (backed up to {DB_BACKUP})" if DB != os.path.join(HOME, "queue.db") else ""))
     print(f"threads={cfg['threads']} reserve_cpu={cfg['reserve_cpu']} | mem {meminfo()['MemTotal'] // 1024}G reserve {cfg['reserve_mem_gb']}G")
 
 
@@ -877,12 +880,15 @@ def cmd_install_service(a):
 
 
 def cmd_down(a):
+    on_daemon_host()
     d = daemon_status()
-    if d:
+    if not d:
+        print("daemon not running")
+    elif not pid_is(d["pid"], d.get("start")):   # a stale or edited heartbeat: its pid is some other process
+        sys.exit(f"haslamq: the daemon's heartbeat names pid {d['pid']}, which is not the daemon; not signalling it")
+    else:
         os.kill(d["pid"], signal.SIGTERM)
         print("daemon stopped (running jobs keep running and are adopted on restart)")
-    else:
-        print("daemon not running")
 
 
 def main(argv=None):
@@ -915,7 +921,7 @@ def main(argv=None):
     s.add_argument("--batch", metavar="FILE", help="'-' for stdin")
     s.add_argument("--jobs", metavar="FILE", help="JSONL, one job per line: {cmd, name, cpus, mem, disk, timeout, prio, class}; '-' for stdin")
     s.add_argument("--live", action="store_true", help="run in the directory as-is when the job starts (default: frozen git snapshot taken now)")
-    s.add_argument("--link", action="append", metavar="PATH", help="git-ignored repo path to symlink into the snapshot (e.g. haslam-work); repeatable")
+    s.add_argument("--link", action="append", metavar="PATH", help="git-ignored path, relative to the repo root, to symlink into the snapshot (e.g. haslam-work); repeatable")
     s.add_argument("--kicad", action="store_true", help="source the KiCad environment (config kicad_env, default "
                    "~/.cache/haslambench/env.sh: sets HASLAM_KICAD_WRAP) in the job before its command")
     s.add_argument("command", nargs=argparse.REMAINDER)
