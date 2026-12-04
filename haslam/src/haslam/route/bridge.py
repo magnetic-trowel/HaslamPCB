@@ -195,6 +195,10 @@ DEFAULT_OPTS = dict(
     tm_threads=8,            # with TraceMaker: its --threads (= its portfolio of variants; keep it fixed)
     tm_planes="haslam",         # with "tracemaker": the plane policy as its layer options ("haslam": plane layers cost
                              # plane_cost x, strict planes get no tracks) or "none" (TraceMaker's own)
+    narrow_before_ripup=False,  # the fork's autorouter.narrow_before_ripup: a wider trace in a connection's way is narrowed
+                             # along its own path (toward the neck width) instead of ripped, and re-widened where the new
+                             # connection leaves room; ripped only where narrowing is not enough
+    narrow_cost=None,        # the fork's autorouter.narrow_cost: rip-up cost share of the width beyond the neck (None: 0.25)
 )
 
 
@@ -783,6 +787,12 @@ def router_settings(p, opts, repair=False):
         if opts.get("neck_rewiden_end"):
             s["autorouter.neck_rewiden_end"] = "true"
             s["autorouter.neck_rewiden_keepout_um"] = specctra.fmt(float(opts.get("neck_rewiden_keepout_um") or 0))
+    if opts.get("narrow_before_ripup"):
+        # the fork's narrow_before_ripup (HaslamPCB patch; older builds ignore it): a wider trace in the way of a
+        # connection gives up width along its path instead of being ripped (docs/ideas/physics-first/power-distribution.md)
+        s["autorouter.narrow_before_ripup"] = "true"
+        if opts.get("narrow_cost") is not None:
+            s["autorouter.narrow_cost"] = specctra.fmt(float(opts["narrow_cost"]))
     if float(opts.get("neck_corridor_um") or 0) > 0:
         s["autorouter.neck_corridor_um"] = specctra.fmt(float(opts["neck_corridor_um"]))
     if p.min_width:
