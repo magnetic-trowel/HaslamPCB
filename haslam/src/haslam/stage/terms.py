@@ -162,16 +162,26 @@ def wideband_view(res, cell_id):
     return out
 
 
-K_DEV = 1.0   # PST2: layout switching loss = K_DEV x loss.loop (1/2 L I^2 f); EPC WP009/WP010 measured ~2x (0.4 W/nH
-#               at 20 A, 1 MHz), prior 2.0 [1.0, 2.5] per device class; 1.0 keeps the evaluator's own number (default)
+# PST2: layout switching loss = K_DEV x loss.loop (the evaluator's 1/2 L_loop I_pk^2 f_sw, the loop's energy lost once per
+# cycle). Measured, the loss per nH of loop inductance is about twice that (EPC WP009/WP010: 0.4 W/nH at 20 A and 1 MHz
+# against 0.2 W/nH from the formula): the loop rings at both edges and its voltage adds to the switch's overlap loss.
+# The design's sourced prior is 2.0 [1.0, 2.5] per device class (docs/topics/architecture/power-stage-synthesis.md);
+# 1.0, the evaluator's own number, is the low end of that interval and no source's value. One GaN slope at 20 A stands
+# behind it: K_DEV_RANGE is carried (cost_range) so a choice that turns on it is seen, and M4's measurements replace it.
+K_DEV = 2.0
+K_DEV_RANGE = (1.0, 2.5)
 
 
 def cost_W(view, k_dev=None):
-    """Layout watts at the typical point; None when the cell is open or a term is missing. A compact view (as
-    stored by the scoreboard, with cost_W and limit_u already computed) is read as stored."""
-    if "cost_terms" in view and isinstance(next(iter(view["cost_terms"].values()), None), list) and \
-            "limit_u" in view and "obs" not in view:
-        return view.get("cost_W")
+    """Layout watts at the typical point under `k_dev` (default K_DEV); None when the cell is open or a term is
+    missing. A compact view (as stored by the scoreboard) is priced from its stored terms; one without terms, or of
+    an open cell, as stored."""
+    if "limit_u" in view and "obs" not in view:      # a compact view
+        if view.get("cost_W") is None or not view.get("cost_terms"):
+            return view.get("cost_W")
+        # its stored terms priced under the K_DEV asked (a row stored under another K_DEV is not read as stored: the
+        # yardstick and every candidate are priced alike)
+        return cost_from_terms(compact_terms(view), k_dev)
     if (view.get("cell_row") or {}).get("state") not in (None, "ok"):
         return None
     k_dev = K_DEV if k_dev is None else k_dev
@@ -185,6 +195,11 @@ def cost_W(view, k_dev=None):
         if n["typ"] is not None:
             tot += n["typ"]
     return tot
+
+
+def cost_range(view):
+    """dict(lo, typ, hi): cost_W at the ends of K_DEV_RANGE and at K_DEV (None each when the cell is open)."""
+    return dict(lo=cost_W(view, K_DEV_RANGE[0]), typ=cost_W(view, K_DEV), hi=cost_W(view, K_DEV_RANGE[1]))
 
 
 def term_sums(view):

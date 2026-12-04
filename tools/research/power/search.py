@@ -130,7 +130,8 @@ def dominates(vals, ref, objectives, tol=0.0):
 def yardstick_values(ref, resources=None):
     """The human stage's objective values from its scoreboard row (and its resource account, if made)."""
     u = ref.get("limit_u") or {}
-    return dict(watts=ref.get("cost_W"),
+    from haslam.stage import terms as T
+    return dict(watts=T.cost_W(ref) if ref else None,           # its stored terms under the current K_DEV
                 emission=max([u[k] for k in EMISSION if u.get(k) is not None] + [0.0]) if u else None,
                 margin=margin_u(u, u) if u else None,
                 resources=None if resources is None else resources.get("objective_mm2"))
@@ -500,6 +501,7 @@ def trial_judge(args):
             v = T.alone_view(v)
             rec["not_evaluated"] = sorted(v["not_evaluated"])
         rec["cost_W"] = T.cost_W(v)
+        rec["k_dev"], rec["cost_W_range"] = T.K_DEV, T.cost_range(v)
         rec["limit_u"] = {k: float(x) for k, x in T.limit_u(v).items()}
         rec["exceeded"] = T.exceeded(v) if free else T.eligible(v, dict(limit_u=ref_u))[1]
         rec["cell_row"] = v["cell_row"]
@@ -911,6 +913,7 @@ def main(argv=None):
         pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(objectives, t.values)), knobs=t.params,
                        resources=(by_trial.get(t.number) or {}).get("resources"),
                        watts=(by_trial.get(t.number) or {}).get("cost_W"),
+                       watts_range=(by_trial.get(t.number) or {}).get("cost_W_range"),
                        split_W=(by_trial.get(t.number) or {}).get("split_W"),
                        bus_V=(by_trial.get(t.number) or {}).get("bus_V"),
                        area_mm2=((by_trial.get(t.number) or {}).get("resources") or {}).get("taken_mm2"),
@@ -938,6 +941,8 @@ def main(argv=None):
                   f"{fallback['exceeded']}", file=sys.stderr)
         from haslam.stage.library import context as _ctx
         json.dump(dict(board=a.board, cell=cell["id"], objectives=objectives, context=a.context,
+                       k_dev=dict(typ=__import__("haslam.stage.terms", fromlist=["x"]).K_DEV,
+                                  range=list(__import__("haslam.stage.terms", fromlist=["x"]).K_DEV_RANGE)),
                        limits=dict(cap="1" if free else "max(1, yardstick u)", constrained=list(OTHER),
                                    objective_only=list(EMISSION),
                                    not_evaluated=dict(
@@ -955,7 +960,7 @@ def main(argv=None):
                                     and all(c <= 0 for c in r.get("constraints") or [1])),
                        judged=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"),
                        best_margin=fallback,
-                       yardstick=dict(cost_W=ref.get("cost_W"), limit_u=ref.get("limit_u") or {}, resources=human_res,
+                       yardstick=dict(cost_W=yard.get("watts"), limit_u=ref.get("limit_u") or {}, resources=human_res,
                                       objectives=yard, role="feasibility cap and reference" if not free else
                                       "reference only (not an input, not a cap)"),
                        target_context=_ctx(board_b, cell), options=dict(library_seed=a.library_seed,

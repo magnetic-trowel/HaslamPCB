@@ -25,7 +25,8 @@ NETS = dict(vin="VIN", vout="VOUT", sw="SW")
 def test_cost_split_is_stage_own_net_copper_and_the_rest():
     v = T.full_view(_ev(), "cell:buck:U1", parts={"U1"}, nets=NETS)
     s = T.cost_split(v)
-    assert s["total_W"] == pytest.approx(T.cost_W(v)) == pytest.approx(0.010 + 0.002 + 0.001 + 0.05 + 0.060)
+    s = T.cost_split(v, k_dev=1.0)
+    assert s["total_W"] == pytest.approx(T.cost_W(v, k_dev=1.0)) == pytest.approx(0.010 + 0.002 + 0.001 + 0.05 + 0.060)
     assert s["stage_W"] == pytest.approx(0.013 + 0.05)                       # the cell's terms + its parts' temperature loss
     # the observed copper loss (0.060, after the temperature correction) split by the evaluator's shares (sum 0.030)
     assert s["feed_by_net"] == pytest.approx(dict(vin=0.008, vout=0.012, sw=0.004))
@@ -34,11 +35,26 @@ def test_cost_split_is_stage_own_net_copper_and_the_rest():
     # an evaluation that gave no breakdown by net: the parts it cannot tell are None, not zero
     ev = _ev()
     ev["observations"][3]["scope"] = dict(kind="dc_loss")
-    s = T.cost_split(T.full_view(ev, "cell:buck:U1", parts={"U1"}, nets=NETS))
+    s = T.cost_split(T.full_view(ev, "cell:buck:U1", parts={"U1"}, nets=NETS), k_dev=1.0)
     assert s["feed_W"] is None and s["rest_W"] is None and s["stage_W"] == pytest.approx(0.063)
     # an open cell has no cost and no split
     ev["cells"][0]["state"] = "open"
     assert T.cost_split(T.full_view(ev, "cell:buck:U1", parts={"U1"}, nets=NETS))["total_W"] is None
+
+
+def test_k_dev_is_the_sourced_prior_and_its_range_is_carried():
+    """Layout switching loss = K_DEV x loss.loop with the design's sourced prior, 2.0 [1.0, 2.5] (EPC WP009/WP010), not
+    the low end of its interval. cost_range gives the watts at both ends, and a compact row stored under another
+    K_DEV is priced from its terms like everything else, so a yardstick is never read at a different K_DEV."""
+    assert (T.K_DEV, T.K_DEV_RANGE) == (2.0, (1.0, 2.5))
+    v = T.full_view(_ev(), "cell:buck:U1", parts={"U1"}, nets=NETS)
+    assert T.cost_W(v) == pytest.approx(2 * 0.010 + 0.002 + 0.001 + 0.05 + 0.060)
+    r = T.cost_range(v)
+    assert r["typ"] == T.cost_W(v) and r["hi"] - r["lo"] == pytest.approx(1.5 * 0.010)
+    stored_at_1 = dict(cost_W=0.071, limit_u={"overshoot": 0.5}, cost_terms={"loss.loop": [0.010], "loss.swnode": [0.001]},
+                       board_terms={"loss.copper": [dict(typ=0.060, u=0.5)]})
+    assert T.cost_W(stored_at_1) == pytest.approx(0.081) and T.cost_W(stored_at_1, k_dev=1.0) == pytest.approx(0.071)
+    assert T.cost_W(dict(stored_at_1, cost_W=None)) is None                 # an open cell stays open
 
 
 def test_stored_terms_reprice_under_another_k_dev_exactly():
@@ -59,9 +75,9 @@ def test_a_stage_alone_is_not_judged_on_what_only_a_board_decides():
     assert "temp.junction" in T.limit_u(v) and "temp.junction" not in T.limit_u(a)
     assert T.limit_u(a)["overshoot"] == 0.7
     # watts: the cell's terms + the stage's DC copper loss at ambient (0.030: the split's sum), no part temperature loss
-    assert T.cost_W(a) == pytest.approx(0.013 + 0.030)
+    assert T.cost_W(a, k_dev=1.0) == pytest.approx(0.013 + 0.030)
     assert {"temp.junction", "loss.part_temp"} <= set(a["not_evaluated"])
-    assert T.cost_W(v) == pytest.approx(0.123)                               # the board's view is untouched
+    assert T.cost_W(v, k_dev=1.0) == pytest.approx(0.123)                    # the board's view is untouched
     assert T.exceeded(a) == [dict(limit="supply", u=2.5, by=1.5)]
     assert [e["limit"] for e in T.exceeded(v)] == ["supply", "temp.junction"]
 

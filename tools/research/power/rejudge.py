@@ -7,6 +7,7 @@ feasible sets and Pareto fronts.
     rejudge.py judge  OUT_DIR SEARCH_DIR BOARD --facts FACTS_DIR/BOARD.facts.json [--cells ID] [--batch 2]
                       [--only front|all] [--limit N]
     rejudge.py report OUT_DIR SEARCH_DIR --human OLD_HUMAN_DIR --human-new NEW_HUMAN_DIR [--k-dev 1,2,2.5]
+                      [--k-before 1.0]
 
 judge: every fully judged search trial of SEARCH_DIR/<board>.<cell>.trials.jsonl whose board is still stored is
 evaluated again (KiCad DRC of the stored board with the corpus board's project rules, then haslam.excite.evaluate
@@ -20,8 +21,13 @@ says which trials were not re-judged).
 
 report: pure arithmetic on the stored and re-judged records and the yardsticks (stage_scoreboard.py --arm human rows,
 old and new): per cell the feasible count, the Pareto set, the binding limit and the best feasible watts against the
-yardstick, before and after; and the same Pareto pick under each --k-dev (terms.cost_from_terms). Markdown on stdout,
-OUT_DIR/report.json beside it.
+yardstick, before and after (both at --k-before); and the same Pareto pick under each --k-dev
+(terms.cost_from_terms). Markdown on stdout, OUT_DIR/report.json beside it.
+
+    rejudge.py reprice OUT_DIR SEARCH_DIR [--k-dev K]
+
+reprice: a search's Pareto files under another K_DEV (default the current haslam.stage.terms.K_DEV), from the
+trials' stored terms; trial boards are linked beside them so the output is a search directory.
 """
 import argparse
 import json
@@ -343,10 +349,12 @@ def report(a):
                    yard_old=dict(cost_W=(y_old or {}).get("cost_W"), limit_u=(y_old or {}).get("limit_u")),
                    yard_new=dict(cost_W=(y_new or {}).get("cost_W"), limit_u=(y_new or {}).get("limit_u")))
         strip = lambda t: {k: v for k, v in t.items() if not k.endswith("_rows")}   # noqa: E731
-        row["before"] = strip(cell_table(old, y_old, objectives, a.tol))
-        t_new = cell_table(new, y_new, objectives, a.tol)
+        # before and after both at the K_DEV the stored search was judged under, so the table shows the evaluator's
+        # change alone; the K_DEV table below re-prices the re-judged trials
+        row["before"] = strip(cell_table(old, y_old, objectives, a.tol, k_dev=a.k_before))
+        t_new = cell_table(new, y_new, objectives, a.tol, k_dev=a.k_before)
         row["after"] = strip(t_new)
-        row["after_cap1"] = strip(cell_table(new, y_new, objectives, a.tol, human_cap=False))
+        row["after_cap1"] = strip(cell_table(new, y_new, objectives, a.tol, k_dev=a.k_before, human_cap=False))
         from haslam.stage import terms as T
         same = [T.same_bus_volts(r, y_new) for r in new]
         row["bus_V"] = dict(yardstick=(y_new or {}).get("bus_V"), trials_differing=sum(1 for x in same if x is False),
@@ -387,6 +395,63 @@ def report(a):
     return 0
 
 
+def reprice(par, rows, k_dev):
+    """A search's Pareto file under another K_DEV, from its trials' stored terms (no evaluation): every judged
+    trial's watts re-priced (terms.cost_from_terms), the feasible set unchanged (no limit depends on K_DEV), the
+    non-dominated set taken again. Members keep the fields search.py writes. The search itself was steered by the
+    watts of its own K_DEV: the trials it chose to judge are not re-chosen."""
+    import search as S
+    from haslam.stage import terms as T
+    objectives = par["objectives"]
+    old = {m["trial"]: m for m in par.get("pareto") or []}
+    full = [r for r in rows if isinstance(r.get("trial"), int) and r.get("fidelity") == "full" and r.get("terms")]
+    for r in full:
+        r["_w"] = T.cost_from_terms(r["terms"], k_dev)
+    feas = [r for r in full if all(c <= 0 for c in r.get("constraints") or [1])]
+    vals = [dict(watts=r["_w"], emission=r.get("emission_u", 0.0), margin=r.get("margin_u", S.UNKNOWN),
+                 resources=(r.get("resources") or {}).get("objective_mm2", S.FAILED["resources"])) for r in feas]
+    keep = S.nondominated([tuple(v[o] for o in objectives) for v in vals])
+    members = []
+    for i in keep:
+        r, v = feas[i], vals[i]
+        m = dict(old.get(r["trial"]) or {}, trial=r["trial"], values=[v[o] for o in objectives],
+                 objectives={o: v[o] for o in objectives}, watts=r["_w"], resources=r.get("resources"),
+                 area_mm2=(r.get("resources") or {}).get("taken_mm2"), limit_u=r.get("limit_u"), board=r.get("board"),
+                 bus_V=r.get("bus_V"))
+        m.setdefault("knobs", r.get("knobs"))
+        m.pop("split_W", None)
+        members.append(m)
+    out = dict(par, pareto=members, k_dev=dict(typ=k_dev, range=list(T.K_DEV_RANGE)),
+               repriced=dict(from_k_dev=(par.get("k_dev") or {}).get("typ", 1.0), to_k_dev=k_dev,
+                             pareto_before=sorted(old), pareto_after=sorted(m["trial"] for m in members)))
+    if out.get("best_margin"):
+        bm = next((r for r in full if r["trial"] == out["best_margin"]["trial"]), None)
+        if bm:
+            out["best_margin"] = dict(out["best_margin"], watts=bm["_w"])
+    return out
+
+
+def reprice_cmd(a):
+    from haslam.stage import terms as T
+    k = T.K_DEV if a.k_dev is None else a.k_dev
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    for pj in sorted(Path(a.search_dir).glob("*.pareto.json")):
+        par = json.loads(pj.read_text())
+        tp = pj.with_name(pj.name[:-len(".pareto.json")] + ".trials.jsonl")
+        if par.get("error") or not tp.exists():
+            (out / pj.name).write_text(pj.read_text())
+            continue
+        new = reprice(par, [json.loads(l) for l in open(tp)], k)
+        (out / pj.name).write_text(json.dumps(new, indent=1, default=str))
+        for f in list(pj.parent.glob(pj.name[:-len(".pareto.json")] + ".t*.kicad_pcb")) + [tp]:
+            if not (out / f.name).exists():
+                os.symlink(f, out / f.name)
+        print(pj.name[:-len(".pareto.json")], "pareto", new["repriced"]["pareto_before"], "->",
+              new["repriced"]["pareto_after"])
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -413,8 +478,13 @@ def main(argv=None):
     r.add_argument("--human-new", required=True)
     r.add_argument("--tol", type=float, default=0.02)
     r.add_argument("--k-dev", default="1,2,2.5")
+    r.add_argument("--k-before", type=float, default=1.0, help="K_DEV of the before/after table (the stored search's)")
+    rp = sub.add_parser("reprice")
+    rp.add_argument("out_dir")
+    rp.add_argument("search_dir")
+    rp.add_argument("--k-dev", type=float, default=None, help="default: haslam.stage.terms.K_DEV")
     a = ap.parse_args(argv)
-    return dict(judge=judge, report=report, facts=facts_cmd)[a.cmd](a)
+    return dict(judge=judge, report=report, facts=facts_cmd, reprice=reprice_cmd)[a.cmd](a)
 
 
 if __name__ == "__main__":

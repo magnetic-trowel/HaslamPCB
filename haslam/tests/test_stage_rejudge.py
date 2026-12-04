@@ -43,3 +43,22 @@ def test_rejudge_tables_and_stored_facts(tmp_path):
     assert {k: f["cells"]["cell:buck:U1"][k] for k in ("I_out_A", "V_in_V", "V_out_V", "f_sw_Hz")} == \
         dict(I_out_A=1.2, V_in_V=12.0, V_out_V=5.0, f_sw_Hz=1e6)
     assert RJ.stored_facts(tmp_path, "other")[0] is None
+
+
+def test_reprice_retakes_the_front_under_another_k_dev():
+    """Trial 0 has the lower watts at K_DEV 1 on a large loop loss; at 2.5 trial 1 overtakes it and, using less area
+    too, dominates it. Feasibility does not move."""
+    rec = lambda t, loop, cu, res, cons=(0.0, 0.0): dict(  # noqa: E731
+        trial=t, fidelity="full", terms={"loss.loop": loop, "loss.copper": cu}, constraints=list(cons), emission_u=0.0,
+        margin_u=0.5, resources=dict(objective_mm2=res, taken_mm2={"F.Cu": res}), limit_u={"overshoot": 0.5},
+        knobs={"margin": 1.0}, board=f"t{t}.kicad_pcb")
+    rows = [rec(0, 0.010, 0.000, 12.0), rec(1, 0.002, 0.010, 10.0), rec(2, 0.0, 0.001, 1.0, cons=(0.0, 0.3)),
+            dict(trial=3, fidelity="quote")]
+    par = dict(objectives=list(S.OBJECTIVES), pareto=[dict(trial=0, knobs={"a": 1}, dominates_library=None)],
+               best_margin=None)
+    at1 = RJ.reprice(par, [dict(r) for r in rows], 1.0)
+    assert [m["trial"] for m in at1["pareto"]] == [0, 1] and at1["pareto"][0]["watts"] == pytest.approx(0.010)
+    at25 = RJ.reprice(par, [dict(r) for r in rows], 2.5)
+    assert [m["trial"] for m in at25["pareto"]] == [1] and at25["pareto"][0]["watts"] == pytest.approx(0.015)
+    assert at25["pareto"][0]["area_mm2"] == {"F.Cu": 10.0} and at25["k_dev"]["typ"] == 2.5
+    assert at25["repriced"]["pareto_before"] == [0] and at1["pareto"][0]["knobs"] == {"a": 1}
