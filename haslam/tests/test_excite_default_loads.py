@@ -82,9 +82,9 @@ def test_a_signal_header_supply_pin_is_no_power_output():
 
 def test_a_boost_inductor_rating_counts_as_the_output_current_it_allows():
     """A 3.7 -> 5 V boost: the inductor carries I_out / (1 - D), D = 1 - 3.7 x 0.9 / 5 (class efficiency 0.9), so a 2 A
-    inductor allows 1.33 A out."""
-    st, brief, bd = _stage(ctrl="X", ind="4.7uH 2A", top="boost")
-    d = LD.stage_default("c1", st, brief, bd, {}, "X", "boost", 3.7, 5.0)
+    inductor allows 1.33 A out (an MT3608 controller: its table rating 2 A, above it)."""
+    st, brief, bd = _stage(ctrl="MT3608", ind="4.7uH 2A", top="boost")
+    d = LD.stage_default("c1", st, brief, bd, {}, "MT3608", "boost", 3.7, 5.0)
     assert d["R"] == pytest.approx(2.0 * 3.7 * 0.9 / 5.0)
 
 
@@ -172,3 +172,17 @@ def test_an_mcu_without_a_datasheet_current_draws_the_class_value_once():
     ps = {(p.subject, p.name): p for p in pl.params}
     u2 = ps[next(ld for ld in pl.loads if ld["ref"] == "U2")["key"]]
     assert (u2.lo, u2.typ, u2.hi) == pytest.approx(DC.COMPUTE_A["mcu"]) and u2.basis.startswith("mcu supply current")
+
+
+def test_a_controller_without_a_rating_caps_the_stage_at_its_class_rating():
+    """No table knows the controller: its class rating (a boost 0.5 A) joins the min, so the inductor alone (2 A in
+    its value, 1.33 A out of a 3.7 -> 5 V boost) does not set the stage's load."""
+    st, brief, bd = _stage(ctrl="X", ind="4.7uH 2A", top="boost")
+    d = LD.stage_default("c1", st, brief, bd, {}, "X", "boost", 3.7, 5.0)
+    assert d["R"] == pytest.approx(0.5) and d["R_basis"].startswith("controller U1 0.5 A (class)")
+
+
+def test_a_cell_around_a_load_switch_is_no_stage():
+    st, brief, bd = _stage()
+    brief["parts"]["uU1"]["subtype"] = "load_switch"
+    assert LD.stage_default("c1", st, brief, bd, {}, "TPS22918", "buck", 5.0, 5.0) is None

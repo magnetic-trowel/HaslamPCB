@@ -11,12 +11,14 @@ only its controller's 3 A capped it). Without a stated load the evaluator now as
 
 The ratings (each converted to the output current it allows, haslam.physics.converter, at the typical duty):
 1. the controller's I_out max: the part table (parts.json, the datasheet library), else the switcher table
-   (haslam.circuit.structures.SWITCHER_TABLE);
+   (haslam.circuit.structures.SWITCHER_TABLE), else its class rating;
 2. the inductor's current rating: an "<x> A" in its value, else estimated from its self-heating (inductor_rating);
 3. its external switches' I_D max and its rectifier's I_F max (part table), the rectifier carrying I_L (1 - D);
 4. the output connector's class rating (haslam.route.critical_rails.CONNECTOR_A, by name, else by drill), when the
    output leaves the board through it.
-Without any, the brief's class rating (1 A buck, 0.5 A boost).
+A controller with no datasheet or table rating takes its class rating (1 A buck, 0.5 A boost: the brief's class
+default), so an unknown controller never leaves the inductor alone to cap the stage. A cell whose controller is no
+converter (a load switch, a motor driver: the brief read a switch as a cell) gets no stage load.
 
 The role (role_of), from the circuit: a stage whose output rail has a power connector on it (the brief's power or
 USB connector: a named power connector, or one with 60 % or more of its pins on rails and ground) is a power-
@@ -44,6 +46,14 @@ import re
 from haslam.physics import converter as CV
 
 FRACTION = {"power": 0.6, "onboard": 0.1}
+# a controller's class rating (A) where no datasheet or table gives one: the brief's class default (structures._excite)
+CLASS_A = {"buck": 1.0, "inverting_buck": 1.0, "boost": 0.5, "boost_led": 0.5, "inverting_buck_boost": 0.5,
+           "buck_boost_4switch": 1.0}
+# controller subtypes that convert no power: a cell the brief found around one (a load switch feeding a toroid, a motor
+# driver's half bridge) is no converter stage, and gets no stage load
+# (not an MCU or radio: RP2350, nRF52 and STM32U5 carry a buck of their own for their core)
+NOT_CONVERTERS = ("load_switch", "regulator_linear", "memory", "logic", "sensor", "interface", "opamp", "audio_amp",
+                  "motor_driver", "esd_array", "phy", "adc_dac", "reference", "current_sense")
 BAND = 3.0                       # the assumed load's interval: x/3 .. x3 (never above the rating)
 POWER_CONNECTORS = ("power", "usb")       # brief connector subtypes through which a stage's output leaves as power
 T_RISE_K = 40.0                  # K: the I_rms rating definition (Bourns, Coilcraft, Murata)
@@ -126,6 +136,9 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     from .beliefs import lookup
     if top not in DCDC or bd is None:
         return None
+    sub = ((brief.get("parts") or {}).get(st.get("controller")) or {}).get("subtype")
+    if sub in NOT_CONVERTERS:
+        return None              # the brief read a switch (a load switch into a toroid) as a cell: no stage to load
     vout = st.get("vout")
     parts = brief.get("parts") or {}
     ref = lambda u: (parts.get(u) or {}).get("ref")
@@ -153,6 +166,12 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         if vals and len(vals) > 1 and vals[1]:
             add(float(vals[1]), float(vals[1]), f"controller {c} {vals[1]:g} A",
                 f"rated output in haslam.circuit.structures.SWITCHER_TABLE ({pat})")
+        elif st.get("controller"):
+            # a controller no table knows still carries the stage's current (an integrated switch): its class rating
+            # stands for its own, as the cell's ledger current took it before
+            v = CLASS_A.get(top, 1.0)
+            add(v, v, f"controller {c} {v:g} A (class)", "no datasheet or table rating: the class rating (haslam.circuit."
+                "structures._excite's default)")
     L = ref(st.get("inductor"))
     ind = inductor_rating(L, (parts.get(st.get("inductor")) or {}).get("value") or "", bd) if L else None
     if ind:
