@@ -436,11 +436,11 @@ _VALUE_KINDS = {'capacitor': ('capacitance', 'rated_voltage'), 'resistor': ('res
 
 
 def ambiguous_values(nl, roles, ids) -> list:
-    """Parts whose value has a digit group the text does not settle: '4,700pF' is 4.7 pF with a decimal comma
-    and 4.7 nF with a thousands comma, '1.000k' 1 k or 1 M (haslam.circuit.values.ambiguity; what the context
-    makes obvious, '32,768kHz', is not listed). One row per part and quantity with both readings and the one
-    guessed (a point: decimal; a comma: thousands), for
-    haslam.board_hazards' value_notation_ambiguous."""
+    """Parts whose value the parser had to guess (haslam.circuit.values.ambiguity): a digit group the text does
+    not settle ('4,700pF' is 4.7 nF with a thousands comma, 4.7 pF with a decimal comma; '1.000k' 1 k or 1 M),
+    or a bare number read by the part's convention ('100' on a capacitor: 100 pF, or 100 uF). What the text or
+    the part makes obvious ('32,768kHz', '12' on a crystal, '100' on a resistor) is not listed. One row per part
+    and quantity with the reading taken, why, and the other reading, for haslam.board_hazards' value_guessed."""
     from . import values as V
     out = []
     for ref, part in sorted(nl.parts.items()):
@@ -453,8 +453,8 @@ def ambiguous_values(nl, roles, ids) -> list:
                 a = V.ambiguity(text, kind)
                 if a:
                     out.append({'ref': part.refdes, 'part': ids(ref), 'value': text, 'where': where, 'quantity': kind,
-                                'group': a['text'], 'decimal': a['decimal'], 'thousands': a['thousands'],
-                                'taken': a['taken'], 'unit': a['unit']})
+                                'what': a['what'], 'group': a['text'], 'taken': a['taken'], 'why': a['why'],
+                                'other': a['other'], 'other_why': a['other_why'], 'unit': a['unit']})
                     break
     return out
 
