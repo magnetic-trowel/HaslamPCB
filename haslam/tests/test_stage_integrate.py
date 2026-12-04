@@ -266,7 +266,7 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     c = lambda name, w, u, room: dict(module=name, obj={"W.stage": w, "u.overshoot": u, "displaced": room})
     cands = [c("low-loss, over the bound", 0.010, 1.30, 2.0), c("balanced", 0.020, 0.95, 2.0),
              c("margin, lossy", 0.060, 0.50, 2.0), c("dominated", 0.030, 0.97, 2.5)]
-    fr = SI.non_dominated(cands)
+    fr = SI.non_dominated(cands, {})
     assert [x["module"] for x in fr] == ["low-loss, over the bound", "balanced", "margin, lossy"]
     i, rep = SI.pick(fr)
     assert fr[i]["module"] == "balanced" and rep["aspiration"]["u.overshoot"] == 1.0
@@ -278,7 +278,7 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     assert fr[i]["module"] == "margin, lossy"
     # the judge's resolution: a difference within it is no difference
     near = [c("a", 0.0200, 0.95, 2.0), c("b", 0.0201, 0.95, 2.0)]
-    assert len(SI.non_dominated(near)) == 1 and len(SI.non_dominated(near, {"W.stage": 0.01})) == 2      # 1 %: a fraction
+    assert len(SI.non_dominated(near, {})) == 1 and len(SI.non_dominated(near, {"W.stage": 0.01})) == 2      # 1 %: a fraction
 
 
 def test_shortlist_is_spread_along_the_front():

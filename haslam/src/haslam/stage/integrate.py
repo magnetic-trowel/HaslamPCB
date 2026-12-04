@@ -575,10 +575,11 @@ def feed_width(mode, amp, length, w_class, pads=0.0):
 
 def non_dominated(cands, resolution=None):
     """The candidates no other dominates on their objective vectors (c["obj"]; haslam.stage.front.archive: only
-    dominance prunes; resolution: {objective: the judge's spread on it}, a difference within it is none)."""
+    dominance prunes; resolution: {objective: the judge's spread on it as a fraction}, a difference within it is
+    none; default the measured haslam.stage.front.RESOLUTION; {} for strict dominance)."""
     from haslam.stage import front as F
     pts = [c["obj"] for c in cands]
-    return [cands[i] for i in F.archive(pts, resolution)]
+    return [cands[i] for i in F.archive(pts, F.RESOLUTION if resolution is None else resolution)]
 
 
 def _unit(cands):
@@ -761,7 +762,7 @@ def pick(fr, aspirations=None, disagreement=None):
     rep = dict(rule="reference point (augmented Chebyshev); scales: the front's ideal-to-nadir range per objective; "
                     "aspirations: limits at their bound, everything else at the front's ideal",
                **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, keys),
-               disagreement=disagreement, disagreement_note=d_note,
+               disagreement_note=d_note,
                interaction_axes=sorted(k for k in keys if interaction(k)),
                over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
     return i, rep
