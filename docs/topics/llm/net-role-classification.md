@@ -26,6 +26,7 @@ Rules [I]:
 `haslam.circuit.edges` answers "is this net fast?" with the computation above, not with names.
 
 - **t_r** is the fastest driver on the net: an IC, module or oscillator pin typed output, bidirectional, tri-state or open-drain (untyped pins count). Each family row names its source and is marked `assumed`: it is a family default, not this part's datasheet or IBIS `[Ramp]`. Values are 10–90 %. Logic and FPGA rows are the family's fastest edge; MCU rows are the pin's reset default, since the netlist cannot show what slew firmware sets (user decision, 2026-11): the brief's `edge.slew` and every edge hazard's fix say that a pin set to a fast slew or higher drive needs review.
+- **A receiver is required** (`edges.receivers`, 2026-12-04): another IC, module or connector pin, or a two-terminal part leading on to another signal net (series resistor, LED). Not receivers: the driver's own other pins, a test point, a cap or resistor to ground or a rail (a shunt). A net with only shunts beside its driver has `t_r_ns` None, `judged_by` "no receiver". Before, an untyped pin counted as a driver everywhere, so an MCU's AREF with its cap was judged at the chip's fastest edge; on the three prepared boards this drops can485 AREF, ubertooth's CC2400 bias resistor net and two tied LPC1756 pins.
 
   | Family | t_r | Source |
   |---|---|---|

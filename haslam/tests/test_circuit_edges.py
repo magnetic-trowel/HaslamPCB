@@ -149,3 +149,26 @@ def test_interface_edge_gives_standard_lanes_an_edge_and_sidebands_none():
     assert interface_edge('pcie', 'gbps')['assumed'] and interface_edge('pcie', 'gbps')['t_r_ns'] == 0.1
     assert interface_edge('pcie', 'ls') is None           # PERST, CLKREQ: their driver decides
     assert interface_edge('i2c', 'ls') is None and interface_edge(None) is None
+
+
+def test_a_net_with_only_shunts_beside_its_driver_has_no_edge():
+    """Untyped pins (KiCad 5, imported boards) all count as drivers: an MCU's AREF with only its cap to ground was judged
+    at the chip's fastest edge (can485). A net needs a receiver: another IC or connector pin, or a series part on to
+    another signal net. A cap or a pull resistor to ground or a rail is a shunt; a test point is no load."""
+    mcu = IC('U1', 'ATmega328P-AU', 'Package_QFP:TQFP-32_7x7mm_P0.8mm',
+             [('20', '', 'AREF', ''), ('9', '', 'UNUSED', ''), ('10', '', 'LED_R', ''), ('11', '', 'TO_HDR', ''),
+              ('12', '', 'PROBE', ''), ('4', '', '+5V', ''), ('5', '', 'GND', '')])
+    j = fp('J1', 'Conn', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical',
+           [('1', 'TO_HDR', '', ''), ('2', 'GND', '', '')])
+    tp = fp('TP1', 'TestPoint', 'TestPoint:TestPoint_Pad_D1.0mm', [('1', 'PROBE', '', '')])
+    parts = [mcu, j, tp, C('C1', '100nF', 'AREF', 'GND'), R('R1', '10k', 'UNUSED', '+5V'),
+             R('R2', '330', 'LED_R', 'LED_A'), fp('D1', 'LED', 'LED_SMD:LED_0603_1608Metric',
+                                                [('1', 'GND', '', 'passive'), ('2', 'LED_A', '', 'passive')]),
+             C('C2', '100nF', '+5V', 'GND')]
+    nl = Netlist.from_board(board(parts))
+    r = infer_roles(nl)
+    edge = {n: E.net_edge(nl, r, n) for n in ('AREF', 'UNUSED', 'PROBE', 'LED_R', 'TO_HDR')}
+    for n in ('AREF', 'UNUSED', 'PROBE'):
+        assert edge[n]['t_r_ns'] is None and 'no receiver' in edge[n]['judged_by'], (n, edge[n])
+    for n in ('LED_R', 'TO_HDR'):
+        assert edge[n]['t_r_ns'], (n, edge[n])
