@@ -7,6 +7,7 @@ Keys: place_margin, place_margin_gate, place_margin_regions, auto_margin, haslam
 
 **Status:** experiment `margin-gate` registered and queued; no result yet. Plan, boards and decision rule:
 [PLAN.md](../../../tools/haslamres/experiments/margin-gate/PLAN.md). Branch `margin-gate`, not on main.
+Status at HEAD (2026-12-03): result in [RESULT-m6.md](../../../tools/haslamres/experiments/margin-gate/RESULT-m6.md) (44 dense boards: per-attempt opens −14.0 % [−23.4, −4.4], guards held; region caps untested). On main and default: `place_margin` −1 (auto), `place_margin_gate` 4, `place_margin_regions` 1 (`haslam/src/haslam/place/margin_gate.py`, `haslam.route.constraints.DEFAULTS`).
 
 ## Mechanism
 The auto margin (`Problem.auto_margin`: 2 × (0.7 − utilization), 0..1 mm) grows every movable part's

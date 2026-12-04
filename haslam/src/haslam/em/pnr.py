@@ -104,6 +104,7 @@ class PhysRouter:
         from haslam.excite.evaluate import ledger_for
         self.P, self.ledger = ledger_for(bd, self.brief, self.srcs, intent)
         O.rate_overshoot(self.obs, self.P)
+        self.obs = O.rate_victims(self.obs, self.P, self.ledger, bd, self.brief, self.srcs, intent)
         self.cval = {s.name: [{k[1]: v for k, v in c.items()} for c in corners(self.P[s.name].values(), n=n_corners, seed=seed)]
                      for s in self.srcs}
         for s in self.srcs:
@@ -384,6 +385,7 @@ class PhysRouter:
         solves one band, so the fundamental's layout share is its inductive part (j w_sw L_ks); the
         resistive part is the DC band's."""
         from haslam.excite import harm as HA
+        from haslam.excite import observe as O
         self.wts, self.harm, self.Lks, self.u_c = {}, {}, {}, {}
         self.noise_capped, caps = {}, {}            # pairs priced at the evaluator's implausibility cap
         ncp = len(next(iter(self.cval.values()), [None]))
@@ -405,24 +407,31 @@ class PhysRouter:
                 L = r.imag / self.w
                 self.Lks[(o.name, s.name)] = L
                 # both terms are proportional to |L| here, so u = g |L| with g per corner
-                g = np.array([HA.pair_u(o.kind, o.bound, 2j * math.pi * v["f_sw_Hz"] * 1e-9, 1e-9, v)[0] / 1e-9
-                              for v in self.cval[s.name]])
+                # a victim's receiver at its typical values (haslam.excite.receivers): the router's corners carry the
+                # aggressors' parameters by name only
+                rxv = O.rx_at(o, s.name)
+                gd = [HA.pair_u(o.kind, o.bound, 2j * math.pi * v["f_sw_Hz"] * 1e-9, 1e-9, v, rxv)
+                      for v in self.cval[s.name]]
+                g = np.array([u / 1e-9 for u, _ in gd])
                 us = g * abs(L)
+                # the pin's peak volts (the intent's terms are in volts at the pin), not u times the receiver's budget
+                gv = np.array([d.get("volts", 0.0) / 1e-9 for _, d in gd]) if rxv is not None else g * o.bound
+                volts = gv * abs(L)
                 self.u_c[(o.name, s.name)] = us
                 self.harm[(o.name, s.name)] = float(us[0])
                 if self.pair_terms is not None:      # the intent's cost, in its currency
                     terms, inst = self.pair_terms[(o.name, s.name)], f"{o.name} <- {s.name}"
-                    nc = self.policy.noise_cap(o, us * o.bound)
+                    nc = self.policy.noise_cap(o, volts)
                     cap = caps[(o.name, s.name)] = nc["cap_V"] if nc else None
                     if nc:
                         self.noise_capped[inst] = (nc, terms)
-                    tot += self.policy.pair_cost(terms, us * o.bound, cap)
+                    tot += self.policy.pair_cost(terms, volts, cap)
                     hard_rows += [(t, inst, w, lim, v) for t, w, lim, v in
-                                  self.policy.pair_hard(terms, us * o.bound, cap)]
+                                  self.policy.pair_hard(terms, volts, cap)]
                 else:
                     tot += np.where(us <= 1, us, us + 4 * (us - 1) ** 2)
                 if o.kind not in UNPRICED or self.pair_terms is not None:
-                    slope[(kk, ks)] = (g, np.sign(L or 1.0), (o.name, s.name), o.bound)
+                    slope[(kk, ks)] = (g, np.sign(L or 1.0), (o.name, s.name), gv)
         for c, ob in enumerate(self.dc_obs or []):
             if self.policy is not None:
                 tot[c] += self.policy.dc_cost(ob)
@@ -439,13 +448,13 @@ class PhysRouter:
         if self.cap:
             self.cap.set_weights(self.capf, idx, phi_prime)
             self.log(f"cap: {self.cap.report(self.capf)}")
-        for key, (g, sg, pk, bound) in slope.items():
+        for key, (g, sg, pk, gv) in slope.items():
             us = self.u_c[pk]
             if self.pair_terms is not None:
-                # the intent's cost per volt of the pair's peak (V = u x bound), per henry of L_ks
-                V = us * bound
+                # the intent's cost per volt of the pair's peak (V = gv |L|, gv the pin volts per henry), per henry of L_ks
+                V = gv * abs(self.Lks[pk])
                 d = self.policy.dC_dV(self.pair_terms[pk], V, caps.get(pk))
-                self.wts[key] = sg * float(np.mean([d[c] * g[c] * bound for c in idx]))
+                self.wts[key] = sg * float(np.mean([d[c] * gv[c] for c in idx]))
             else:
                 self.wts[key] = sg * float(np.mean([phi_prime(us[c]) * g[c] for c in idx]))
 

@@ -183,3 +183,20 @@ def test_finish_reads_the_deadline_on_the_budget_clock(monkeypatch, tmp_path, mo
         assert rep["recheck"]["skipped"].startswith("time")
     finally:
         budget.set_mode("time")
+
+
+def test_fail_on_turns_a_blocking_hazard_into_exit_4():
+    """--fail-on: a command that would exit 0 exits 4 when its own report's hazards hold one at the
+    level asked for; other exit codes and the default (none) are left as they are."""
+    import argparse
+    from haslam.board_hazards import HAZARD_EXIT, add_arguments, exit_status
+    ap = argparse.ArgumentParser()
+    add_arguments(ap)
+    rep = {"hazard_summary": {"block": 1, "warn": 2, "info": 0, "blocked": True}}
+    warn_only = {"hazard_summary": {"block": 0, "warn": 2, "info": 0, "blocked": False}}
+    assert exit_status(rep, ap.parse_args([]), 0) == 0                      # default: report only
+    assert exit_status(rep, ap.parse_args(["--fail-on", "block"]), 0) == HAZARD_EXIT
+    assert exit_status(rep, ap.parse_args(["--fail-on", "block"]), 3) == 3  # a worse code stands
+    assert exit_status(warn_only, ap.parse_args(["--fail-on", "block"]), 0) == 0
+    assert exit_status(warn_only, ap.parse_args(["--fail-on", "warn"]), 0) == HAZARD_EXIT
+    assert exit_status({}, argparse.Namespace(), 0) == 0                    # callers without the flag

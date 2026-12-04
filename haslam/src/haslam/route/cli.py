@@ -45,7 +45,8 @@ drc_budget, ...); --input-drc a DRC report of BOARD to reuse.
 
 The report ends with "hazards" and "hazard_summary" (haslam.hazards): among them a recheck of
 OUTPUT with the safety checks forced on whatever the project's severities say (--recheck,
-haslam.board_hazards). Exit status: 0 when a routed board was written, 2 otherwise.
+haslam.board_hazards). Exit status: 0 when a routed board was written, 2 otherwise; with --fail-on block|warn,
+4 instead of 0 when the report's hazards hold one at that severity.
 """
 from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
@@ -133,7 +134,7 @@ def main(argv=None):
     f.add_argument("board")
     f.add_argument("output")
     f.add_argument("--time", type=float, default=600.0)
-    f.add_argument("--parts", default="tails,taut,power", help="comma list of tails, taut, power, trim")
+    f.add_argument("--parts", default="tails,taut,power", help="comma list of tails, taut, power, trim, balance, return_vias")
     f.add_argument("--input-drc", help="KiCad DRC JSON of BOARD with INPUT's rules (the gate reuses it)")
     f.add_argument("--drc-s", type=float, help="seconds one DRC of BOARD takes (for the estimates)")
     f.add_argument("--workdir")
@@ -216,7 +217,8 @@ def _finish(a, run, opts):
         with open(a.report, "w") as f:
             f.write(text + "\n")
     print(text, flush=True)
-    return 0 if rep.get("status") in ("routed", "repaired", "finished") else 2
+    from haslam.board_hazards import exit_status
+    return exit_status(rep, a, 0 if rep.get("status") in ("routed", "repaired", "finished") else 2)
 
 
 if __name__ == "__main__":

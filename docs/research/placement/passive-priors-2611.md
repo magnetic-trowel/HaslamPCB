@@ -115,9 +115,9 @@ Held-out accuracy (`eval-permissive.md`), MAE of log d, board-averaged, with 95 
   - Gaps closed: feedback_divider +0.69 → +0.05, ferrite +0.28 → +0.03, bulk +0.18 → +0.10.
   - Unchanged: inductors (+0.31; they sit in cell macros).
   - Overshot past the human: pull_up → −0.17, pull_down → −0.28, filter_to_ground → −0.26, divider → −0.35.
-- See [dead-ends-2611d §13](../dead-ends-2611d.md#14-passive_passive_springs).
+- See [dead-ends-2611d § 14](../dead-ends-2611d.md#14-served-pin-springs-for-2-pad-passives-from-corpus-priors-place_passive_springs). Code: tag `archive/passive-priors` (`haslam.place.springs` and `tools/research/layout-data/passive_*.py` are not on main).
 
 ## Open questions
 
 - The tier-interaction share of pose-transplant (about 40 %) is not explained by served distance, side or orientation. The placer matches the human on all three. What the human poses carry beyond them is still unmeasured: which side of the IC, and whether escape channels are left clear.
-- A divider-only spring would close the one large gap (feedback dividers) without touching decaps or bulk caps. It is untested.
+- A divider-only spring would close the one large gap (feedback dividers) without touching decaps or bulk caps. Tested 2026-11-26 (`fb-springs`): opens worse, FB pickup ×1.16 ([dead-ends-2611d § 15](../dead-ends-2611d.md#15-served-pin-springs-for-feedback-dividers-only-fb-springs)).

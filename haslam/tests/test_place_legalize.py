@@ -343,7 +343,7 @@ def test_kicad_round_that_moves_parts_refreshes_order_and_physics(monkeypatch):
     monkeypatch.setattr(kdrc, "run", lambda staged, path, timeout: {})
     monkeypatch.setattr(exact, "kicad_feedback", lambda P, st, rep: dict(errors=next(errors), by_type={}, fixed_only=0))
 
-    def repair(P, st, time_s, log=None):
+    def repair(P, st, time_s, log=None, **kw):
         st.X[i7], st.Y[i7], st.K[i7] = bad
         return dict(moved=["U7"], findings=[])
     monkeypatch.setattr(exact, "repair", repair)
@@ -501,7 +501,7 @@ def test_kicad_loop_writes_the_best_judged_placement_back(monkeypatch):
         monkeypatch.setattr(exact, "kicad_feedback", lambda P, st, rep: dict(errors=rep["n"], by_type={}, fixed_only=0))
         moves = iter(spots)
 
-        def repair(P, st, time_s, log=None):
+        def repair(P, st, time_s, log=None, **kw):
             st.X[i7], st.Y[i7], st.K[i7] = next(moves)
             return dict(moved=["U7"], findings=[])
         monkeypatch.setattr(exact, "repair", repair)
@@ -524,7 +524,7 @@ def test_kicad_loop_writes_the_best_judged_placement_back(monkeypatch):
     assert clean and res.report["kicad_written_round"] == 1
     st.X[i7], st.Y[i7], st.K[i7] = start
     calls = []
-    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None: calls.append(1) or dict(start=2, moved=[], findings=[]))
+    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None, **kw: calls.append(1) or dict(start=2, moved=[], findings=[]))
     monkeypatch.setattr(kdrc, "run", lambda staged, path, timeout: calls.append("drc") or {"n": 3})
     res = Result(poses=st.poses(), report={}, state=st, problem=P)
     a = SimpleNamespace(drc="on", drc_rounds=6, time=600.0, output="o", input="i", writer="sexpr")
@@ -533,7 +533,7 @@ def test_kicad_loop_writes_the_best_judged_placement_back(monkeypatch):
     assert calls == ["drc", 1] and res.report["kicad_drc"][0]["repair"]["unchanged"]
     assert res.report["kicad_written_round"] == 0 and len(written) == n_written
     calls.clear()                                     # no findings for the exact model: the rounds go on
-    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None: calls.append(1) or dict(start=0, moved=[], findings=[]))
+    monkeypatch.setattr(exact, "repair", lambda P, st, time_s, log=None, **kw: calls.append(1) or dict(start=0, moved=[], findings=[]))
     cli._kicad_loop(a, Result(poses=st.poses(), report={}, state=st, problem=P), time.monotonic(), write)
     assert calls.count("drc") == 7
     res, (clean, _) = run_loop([1, 1, 1], 2)          # no repair helped: the least-moved round 0 back
@@ -1120,3 +1120,27 @@ def test_evict_push_is_the_shortest_straight_push():
         assert int(_evict_push(r, X, Y, 0, ev)[0]) == want, ev
         E, E0, _ = FL.evict_arrays([ev])
         assert FL.evict_push(0, 0, 0, 0, ks_own, own_n, opp, opp_n, E, E0, 0) == want, ev
+
+
+def test_repair_moves_a_rigid_group_as_one_block():
+    """place_repair_rigid: a culprit in a physics macro moves with its whole group at the group's
+    offsets (a decap stays on its IC's pin); without the group it moves alone."""
+    from haslam.place import exact
+    for rigid_mm in (0.0, 8.0):
+        P, st = _pile()
+        legalize(P, st, time_s=30.0, workers=2, seed=0)
+        parts = {p.ref: p.i for p in P.parts}
+        r, y, j = parts["R1"], parts["Y1"], parts["J1"]
+        st.X[y], st.Y[y] = st.X[r] + 40, st.Y[r]                   # the group: R1 4 mm beside Y1
+        exact.repair(P, st, time_s=30.0, allowed={y})                # Y1 somewhere clean
+        off = (int(st.X[y] - st.X[r]), int(st.Y[y] - st.Y[r]))
+        assert exact_check(P, st) == []
+        st.X[j], st.Y[j], st.K[j] = st.X[r], st.Y[r], st.K[r]      # J1 (bigger) onto R1
+        st.X[j] += 1
+        rep = exact.repair(P, st, time_s=30.0, allowed=set(P.mov) - {j}, rigid=[[r, y]], rigid_mm=rigid_mm)
+        assert rep["end"] == 0 and exact_check(P, st) == []
+        kept = (int(st.X[y] - st.X[r]), int(st.Y[y] - st.Y[r])) == off
+        if rigid_mm:
+            assert rep["blocks"] and kept
+        else:
+            assert "blocks" not in rep and not kept

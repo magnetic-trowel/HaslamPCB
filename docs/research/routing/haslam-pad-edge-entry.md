@@ -4,6 +4,7 @@
 
 **Status:** partial. Rule D (`pad_reroute --target centreline`, the default) fixed 419 of 636 oblique, sliver-prone or overhanging entries on 12 boards (acute 107 → 44, oblique 581 → 241), every end on the pad's long centre line or as near as the land allows, no copper past the land; DRC never worse. The edge rule fixed 397. The end-only post-pass (`haslam.route.pad_trim`) cut 4 % of track but barely changed angles. The in-router option gained nothing on a 2-board A/B. All three are off by default.
 **First published:** 2026-11-03, branch `pad-edge-entry` (off `power-copper`).
+Status at HEAD (2026-12-03): rule D tails (`pad_reroute`) run by default as the `tails` part of the finish stage (`haslam/src/haslam/route/finish.py`); `pad_trim` runs only as the opt-in finish part `trim` (bridge option `pad_trim`). `pad_entry` (`constraints.DEFAULTS`) is `centreline` (default) or `centre`; `edge` reads as `centreline` (`critical_grid.GridRouter.__init__`), and `GridRouter._edge_end` no longer exists (pad ends: `pad_entry.centreline_targets`).
 
 Every routing stage aimed at a pad's centre. A connection only needs to reach the pad's copper; the run to the centre is copper inside the land (or a bulge beside it), and the snap to the centre adds a last piece at whatever angle the centre lies.
 
@@ -116,4 +117,4 @@ On the same 12 boards, rule D before and after (per board in the [results](../..
 - **In-router option (`pad_entry=edge`): keep off.** The grid router rarely ends a track, Freerouting then needs a DSN pin tie, and the one paired BGA run was worse (106 vs 67 open; noisy).
 - **Freerouting cannot be told to end at an edge.** Its pin connection is the pin centre by construction. Any edge entry for its copper has to be a post-pass.
 
-Code: `haslam/src/haslam/route/{pad_reroute,pad_entry,pad_trim}.py`, `critical_grid.GridRouter._edge_end`, `translate.tie_pins`; tests `haslam/tests/test_route_pad_entry.py`; scripts `tools/research/routing/pad_edge_{smoke,ab}.sh`, `pad_edge_summary.py`, `pad_entry_compare.py`, `pad_wide_summary.py`; per-board results in the [results](../../../bench/results/2026-11-04-pad-edge-entry-59caa02.md).
+Code: `haslam/src/haslam/route/{pad_reroute,pad_entry,pad_trim}.py`, `critical_grid.GridRouter` (pad ends by `pad_entry.centreline_targets`; `_edge_end` removed with the edge rule), `translate.tie_pins`; tests `haslam/tests/test_route_pad_entry.py`; scripts `tools/research/routing/pad_edge_{smoke,ab}.sh`, `pad_edge_summary.py`, `pad_entry_compare.py`, `pad_wide_summary.py`; per-board results in the [results](../../../bench/results/2026-11-04-pad-edge-entry-59caa02.md).

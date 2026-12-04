@@ -34,6 +34,7 @@ Three: (1) median-point / centerline routing (one virtual wire between P/N merge
 ## Diff-pair pipeline for haslam
 
 [I]
+Status at HEAD (2026-12-03): none of steps 1–5 is built. Built: pair detection and report-only hazards `pair_uncoupled`, `pair_skew` (`haslam.route.pairs`, measured by `haslam.bus.scorecard`); the diff-pair gap minimum as the pair's track-track clearance in the DSN ([bridge](freerouting-constraint-bridge.md#constraint-coverage)); taut leaves diff-pair nets fixed (`haslam.route.taut`). Freerouting routes a pair as two nets.
 1. Median-point detection (pair pins, compute P/N merge points).
 2. Coupled centerline routing in the planner (KRT-style pose-space A*).
 3. Realization with KiCad's gateway DP placer from planner-chosen waypoints (LLM supplies corridor and side-of-obstacle relations, never coordinates).

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""mechsuites.py and coverage.py: tag expressions, a mechanism suite's choice of boards, coverage holes
+"""mechsuites.py and suite_coverage.py: tag expressions, a mechanism suite's choice of boards, coverage holes
 and the additions to the tier suites (stdlib only)."""
 import json
 import random
@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import coverage as C  # noqa: E402
+import suite_coverage as C  # noqa: E402
 import mechsuites as M  # noqa: E402
 import suites as S  # noqa: E402
 
@@ -244,3 +244,16 @@ def test_committed_additions_add_and_never_repeat():
         ids = S.read_ids(d / f"{n}-additions.txt")
         assert len(ids) == len(set(ids)) and not set(ids) & seen, n
         seen |= set(ids)
+
+
+def test_no_script_here_shadows_a_package_the_tests_import():
+    """The haslamres tests put tools/haslamres first on sys.path: a script named like the stdlib or an installed
+    package (coverage.py did) replaces it for every test in the same pytest run (numba then failed to import)."""
+    from importlib.machinery import PathFinder
+    here = Path(__file__).resolve().parent.parent
+    elsewhere = [d for d in sys.path if d and Path(d).resolve() != here]
+    optional = {"coverage", "numba", "numpy", "scipy", "shapely", "pytest", "matplotlib", "pandas"}  # imported only if
+    # present (numba: `import coverage` inside try), so not found on sys.path when they are missing
+    clash = [p.name for p in here.glob("*.py") if p.stem in sys.stdlib_module_names or p.stem in optional
+             or PathFinder.find_spec(p.stem, elsewhere) is not None]
+    assert not clash, f"rename {clash}: they shadow modules of the same name"

@@ -62,6 +62,7 @@ Shared core: `java -jar <jar> -de <dsn> -do <ses> -mp <passes>`.
 - **KMS:** Java or Docker; best-of-N with `attempts`, `targetNets`, `passSchedule`.
 
 ## Wrapper tool: route_with_freerouting
+Status at HEAD (2026-12-03): no such tool and no REST or MCP call; haslam runs the Freerouting CLI from `haslam.route.bridge.route` (`python -m haslam.route.cli route`). Built: DSN export and SES import through SWIG (`pcbnew_bridge.py` `export-dsn`, `import-ses`); `-mt 1`, `-da`, `--gui.enabled=false`, a private `--user_data_path` and no `FREEROUTING__*` environment (`haslam.route.freerouting`); a named build, never the newest found (`HASLAM_BRIDGE_FREEROUTING`, else the pin file, else `HASLAM_FREEROUTING`; the benchmark control is the magnetic-trowel fork at `bench/freerouting.ref`, not stock 2.5.0); SES placement block removed (`haslam.route.translate`); nets restored and compared after import (step 4); several seeded attempts with the best kept (`haslam.route.portfolio`); KiCad DRC of the result (`haslam.route.drc`). Not built: step 3's REST path, reading Freerouting's own drc.v1, the KiCad-vs-Freerouting DRC diff of step 5, the `normalized_score`/`optimizer_score` return of step 6.
 Expose one tool, `route_with_freerouting(board, nets_subset?, timeout)`, returning scores and a compact DRC summary, never geometry [I, from VK]:
 1. Lock every track and via to keep (critical nets, earlier routes) before export.
 2. Export DSN: SWIG helper on 10.x; `kicad-cli pcb export specctra` or IPC on 11.

@@ -54,7 +54,7 @@ v7, joint tasks, engine v6.3, 3 seeds, **partial** (jc 88, jc_lv 94 of 99 attemp
 
 xf3 jc baselines (fixed engine 4c4330a, all 33 boards, 3 seeds): rows "base jc" in [pour-models.md](pour-models.md#pour-damage-maps-in-jc-t4) and [jc-extensions.md](jc-extensions.md#min-plus-best-response-maps-t1).
 
-**Verdict: worked (best family).** Best legality and clean rate in both eras, best fast physics in v5. Caveats: v5 is one seed; v7 clean gains over `combo` within seed noise and the jc runs incomplete; more vias than combo (+70% v5, +50% v7); weaker on large B boards; `RoutedPhys` time (`jc_full`) outside the CPU clock. Bugs found later are fixed in jc2. Merit arms: `jc`, `jc_lv`, `jc_full`; merit-suite result → [below](#jc-on-the-213-board-merit-suite-2026-102930).
+**Verdict: worked (best family).** Best legality and clean rate in both eras, best fast physics in v5. Caveats: v5 is one seed; v7 clean gains over `combo` within seed noise and the jc runs incomplete; more vias than combo (+70% v5, +50% v7); weaker on large B boards; `RoutedPhys` time (`jc_full`) outside the CPU clock. Bugs found later are fixed in jc2. Merit arms: `jc`, `jc_lv`, `jc_full`; merit-suite result → [below](#jc-on-the-213-board-merit-suite-2026-10-2930).
 
 ## jc2: jc hardened
 

@@ -108,6 +108,14 @@ def edge_gain(V, t_v, R, C):
     return V / t_v * R * -math.expm1(-t_v / (R * C)) if math.isfinite(C) and C > 0 else 0.0
 
 
+def rx_gain(f_rx, t_v, tau):
+    """What of the victim's spike passes its receiver (haslam.excite.receivers): the spike lasts the edge plus the
+    node's own decay R C_node, through the receiver's single pole at f_rx (None: all of it)."""
+    if not f_rx:
+        return 1.0
+    return -math.expm1(-2 * math.pi * f_rx * (t_v + (tau if math.isfinite(tau) else 0.0)))
+
+
 def strip_C_per_mm(w, h, er, surface):
     """C' (F/mm) of a zero-thickness strip of width w at height h (mm) over a plane: c^-2 eps_eff / L'
     with the air inductance of haslam.em.pnr (Hammerstad-Jensen) and eps_eff of the microstrip (surface)
@@ -196,7 +204,9 @@ class CapPrices:
                 V0 = float(s.meta.get("V") or 3.3)
                 t_e = float(np.median([swing(v, V0)[1] for v in cval[s.name]]))
                 R, C = victim_rc(bd.circuit, o, t_e)
-                self.pairs.append(dict(obs=o.name, src=s.name, a=a, n=n, bound=o.bound, R=R, Cc=C, V0=V0))
+                rx = o.meta.get("rx")
+                B, f_rx = rx.at(s.name) if rx is not None else (o.bound, None)
+                self.pairs.append(dict(obs=o.name, src=s.name, a=a, n=n, bound=B, f_rx=f_rx, R=R, Cc=C, V0=V0))
                 log(f"cap: pair {o.name} <- {a} ({s.name}): victim node R {R / 1e3:.3g} kOhm, circuit C "
                     f"{C * 1e12:.3g} pF at the {t_e * 1e9:.2g} ns edge, bound {o.bound * 1e3:.3g} mV")
         self.nets = sorted({p["a"] for p in self.pairs} | {p["n"] for p in self.pairs})
@@ -287,7 +297,8 @@ class CapPrices:
                 [-F.col[a][F.nets.index(n)], -F.col[n][F.nets.index(a)]]
             F.Cm[key] = max(float(np.mean(cols)), 0.0)
             Cn = p["Cc"] + F.Cself[n]
-            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn) / p["bound"] for v in self.cval[p["src"]]])
+            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn) * rx_gain(p.get("f_rx"), swing(v, p["V0"])[1], p["R"] * Cn)
+                                 / p["bound"] for v in self.cval[p["src"]]])
             F.u[key] = F.g[key] * F.Cm[key]
 
     # ------------------------------------------------------------------ objective

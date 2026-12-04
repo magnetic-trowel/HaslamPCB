@@ -3,6 +3,8 @@
 Scope: executive map of physics-first placement and routing (status 2026-10-22): foundations, rule derivation, conductor passports, physics core, joint P&R, validation; conclusions only. Extends the [first report](LLM%20driven%20PCB%20placement%20and%20routing.md): the LLM still authors intent, never copper; what changes is the currency of intent, the solver state and what counts as evidence. Not here: philosophy -> [physics README](../docs/topics/physics/README.md); short version -> [digest](../docs/digests/physics-first.md); ideas -> [catalog](../docs/ideas/physics-first/README.md); build -> [physics-driven-design](../docs/topics/architecture/physics-driven-design.md).
 Keys: physics-first, gentleness G, three states, derivation audit, conductor passports, edit spectrum, self vs interaction terms, kernels K1-K8, VAL-1, ℓ_m coupon
 
+Status at HEAD (2026-12-03): built since this report: fast place terms (`haslam.physics`), a raster PEEC solver with a reduced model (`haslam.em`), circuit-driven evaluators (`haslam.excite`), intent-priced objectives and the advisor (`haslam.intent`), ngspice comparison (`haslam.sim`); the eight-kernel core, conductor passports as a product, the joint topology-carrying optimizer and every measurement (coupon, VAL-1) are not built or run → [research/physics](../docs/research/physics/README.md).
+
 Evidence caveat: every [C] number comes from our quasi-static models, checked against closed forms, independent re-derivations and FastHenry (four loops), **never against measurement**. The architecture is untested [I].
 
 ## Conclusions

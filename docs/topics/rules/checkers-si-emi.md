@@ -36,6 +36,7 @@ Tags: [P] primary/code read, [S] snippet, [V] unverified project claim, [I] infe
   - The SWIG bindings do not expose the stackup, so it has to be parsed from `.kicad_pcb`.
 
 ## Custom checker specifications
+Status at HEAD (2026-12-03): checkers A–I are not built as specified and nothing reads IPC data. Partial counterparts: B/C for differential pairs only (`haslam.route.pairs.reference_stats`: length with no plane on an adjacent layer, reference-net changes, from zone outlines, not fills; report and hazard only); D by a loop-inductance solve for commutation cells and decap loops (`haslam.physics.fastloop`, `haslam.excite`), not loop area; F's consequence metric only (cable common-mode field against CISPR 32 class B, `haslam.physics.criteria`; no connector clustering or between-ness test); skew, coupled share and vias per lane in the report-only bus scorecard (`haslam.bus.scorecard`); edge rate vs length (I, in part) as `edge_ringing_risk`/`edge_si_review` (`haslam.circuit.edges`). No code for A as a map from zone fills, E crosstalk, G stitching/fence pitch, H via stubs, I protection topology.
 [HS] §11 synthesis [I]; physics in [si-fundamentals.md](si-fundamentals.md) / [emc-placement.md](emc-placement.md).
 
 | ID | Checker | Algorithm |

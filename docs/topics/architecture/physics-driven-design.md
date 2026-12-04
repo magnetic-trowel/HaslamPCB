@@ -7,6 +7,8 @@ Keys: price matrix W, Z(D), ⟨W, Z⟩, J(D), φ margin price, R1–R5 tractabil
 
 Tags: [C] computed (model against model); [I] inference. Theory: [foundations](../physics/foundations.md), [lens-ls](../physics/lens-ls.md), [lens-vp](../physics/lens-vp.md), [schematic-to-physics](../physics/schematic-to-physics.md), [solver-ladder](../physics/solver-ladder.md).
 
+Status at HEAD (2026-12-03), against §8: M1 T2 solver built (`haslam.em.mesh`, `em.solve`, `em.static`; uniform raster, FFT products, COCG), M2 T1 fields built (`haslam.em.t1`, `em.fields`, `em.cprice`), M3 W built from the board netlist with class-prior excitations (`haslam.excite`; no schematic SPICE, no gentleness test), M4 built as the separate router `haslam.em.pnr` (re-routes priced nets inside an existing layout; no cost-map hook in the bulk router, not called by `haslam place`, `haslam.route` or `haslam.joint`), M5 placement on W not built, M6 evaluators built (`haslam.excite.evaluate`, `haslam.excite.wideband`, `haslam.sim`) without the 60-board comparison. Gates G1–G5: none recorded as passed on its registered suite; partial checks in [physics-driven-build](physics-driven-build.md). §6 column "Today" and §9 "none imported by haslam" describe the code before this build.
+
 **Verdict: feasible** [I]: every component is established physics with a known method at a cost fitting its tier (§7). Open risks: router integration, excitations for unmodelled parts, no measured ground truth.
 
 ## 1. The problem, formally

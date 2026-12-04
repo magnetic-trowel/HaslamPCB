@@ -3,6 +3,8 @@
 Scope: the first-month plan (status 2026-10-22) for `haslam` to place and route real boards end to end from the haslambench place task (fixed parts locked, the rest off-board); it replaces milestones M1–M6 of [system-design-build-plan](system-design-build-plan.md) for month 1, and the physics engine ([physics-engine-design](physics-engine-design.md)) supplies the judges and, from week 3, exact quotes. Not here: what was built and measured -> [status-2026-10-25](status-2026-10-25.md); the loop as built -> [joint-loop](joint-loop.md).
 Keys: month plan, day-30 goal, physics-first placer, self vs interaction terms, `haslam.board.model`, `pad_xy`, physics brief, `haslam.physics.place_terms`, module, re-tweak, physics-off ablation, `--min-movable 1`
 
+Status at HEAD (2026-12-03): dated plan. Differences in the code: commands are `haslam place|brief|dru-check`, `python -m haslam.route.cli route|lastmile|clear|finish`, `python -m haslam.route.critical_cli route|physics`, `python -m haslam.joint.cli run` (no `haslam route|joint|score`); the judges are `haslam.route.critical_recheck`, `haslam.physics.exact`, `haslam.excite` and `haslam.sim`, not wrappers of `tools/research/physics`; packages added since: `haslam.joint`, `haslam.em`, `haslam.excite`, `haslam.sim`, `haslam.intent`, `haslam.bus`. Week 4's copper priced by exact quotes: not built as planned (pour stitching, thermal vias and power copper are rule- and closed-form-driven in `haslam.route`).
+
 ## Day-30 goal and pipeline
 
 The placer is physics-first: it reads what each circuit structure does, places the physically decisive structures at their optimum, and trades the rest against routability; routing runs inside the same loop.

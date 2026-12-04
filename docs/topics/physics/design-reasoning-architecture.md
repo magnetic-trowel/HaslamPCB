@@ -26,6 +26,8 @@ Hubing's first common error is "blindly following guidelines"; a board meeting 9
 
 ## The reasoning pipeline
 
+Status at HEAD (2026-12-03): code under `haslam/src/haslam/`. Built: R1 (`circuit/brief.py`, `circuit/roles.py`, `circuit/structures.py`); R2 in part (testbench simulation of the board's circuit, `sim/autotb.py`, `sim/evaluate.py`; small-signal circuit with adjoint observers, `excite/circuit.py`, `excite/observe.py`; roles still come from names and topology); R5 in part (allocations from closed-form priors, `physics/priors.py`, or from a testbench sweep, `sim/budget.py`); R7 (`excite/evaluate.py`, `excite/wideband.py`, `intent/objective.py`, advice loop `intent/advise.py`, `intent/session.py`). Not built: R6 plans (DC flow field as a plan, plane roles, stackup choice, τ ranking), infeasibility certificates in physics units, discrete alternatives (stackup, edge rate, part swap) as optimizer variables.
+
 ```
  schematic + datasheets + partial layout (outline, connectors, heatsink, antenna,
  keep-outs) + stackup options + fab profile + enclosure + spec

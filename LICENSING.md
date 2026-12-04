@@ -19,7 +19,7 @@ None of this is legal advice.
 | PCBWorld D3 suites (`bench/suites/pcbworld-d3*-test.txt`), derived from LGAI-Research/PCBWorld `configs/datasets/d3.json` @ 1989a93 | BSD 3-Clause, © 2026 LG Management Development Institute Co., Ltd. (LG AI Research) | `BSD-3-Clause` |
 | Trained model weights we release | Apache License 2.0 | `Apache-2.0` |
 | JLC CPL rotation table (`tools/research/llm-design/synth/src/haslamsynth/fab/jlc_cpl_rotations.csv`), verbatim from bennymeg/Fabrication-Toolkit `plugins/transformations.csv` | Apache License 2.0, © Benny Megidish and Fabrication-Toolkit contributors | `Apache-2.0` |
-| KiCad library content we reuse (one footprint in `tools/research/llm-design/designs/`, library symbols embedded in generated schematics) | CC BY-SA 4.0 with the KiCad libraries exception | `CC-BY-SA-4.0 WITH KiCad-libraries-exception` |
+| KiCad library content we reuse (footprints copied or derived from the KiCad library in `tools/research/llm-design/designs/{liion-balancer,solar-small,obd-solar}/`, library symbols embedded in generated schematics) | CC BY-SA 4.0 with the KiCad libraries exception | `CC-BY-SA-4.0 WITH KiCad-libraries-exception` |
 | Footprints fetched from EasyEDA/LCSC (`haslamsynth fp-fetch`), each with a `<file>.license` beside it | no licence stated by the source; kept as a record of the maker's land-pattern dimensions, removed on request ([text](LICENSES/LicenseRef-EasyEDA-land-pattern.txt)) | `LicenseRef-EasyEDA-land-pattern` |
 
 The root [`LICENSE`](LICENSE) is the GPL v3 text. Per-file licensing is
@@ -82,8 +82,9 @@ New source files should start with:
 | Program | Version used | License (from its source tree) | How |
 |---|---|---|---|
 | [TraceMaker](https://github.com/DingoOz/TraceMaker) | v0.12.1, commit `db5950f4b8710d322ecaea3599077688a158ebfb` | GPL-3.0-or-later, with a GPLv3 §7 permission to link NVIDIA's CUDA runtime (our build has no CUDA) | Built from upstream by `tools/research/routing/tracemaker/install_tracemaker.sh` outside this repository; run as a subprocess by `haslam.route.tracemaker` (bridge option `first_router`, default off; board files in and out). No TraceMaker source or binary is in this repository; `tools/research/routing/tracemaker/patches/thread-cpu-clock.patch` is a small patch to its source and keeps its copyright line |
+| [Freerouting fork](https://github.com/magnetic-trowel/freerouting) | ref pinned in `bench/freerouting.ref` | GPL-3.0 | Built from the fork by `tools/research/routing/install_freerouting_fork.sh` outside this repository; run as a subprocess by `haslam.route.freerouting`. No Freerouting source or binary is in this repository; `tools/research/routing/freerouting-patches/` holds one patch to its source |
 
-The user approved this integration on 2026-11-25: both projects are GPL-3.0-or-later.
+The user approved the TraceMaker integration on 2026-11-25: both projects are GPL-3.0-or-later.
 
 Porting its code (e.g. its pin-first search) into haslam keeps our files GPL-3.0-or-later. Porting it into the
 Freerouting fork makes that combination GPL-3.0 only, as the fork already is. Either way, ported files keep

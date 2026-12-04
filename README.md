@@ -56,8 +56,8 @@ $P build           # then board, preflight, size, layout (once per seed), physic
 ```
 
 `pipeline.py` records each gate in `haslam-work/<slug>/pipeline/status.json`, refuses a stage while an earlier gate is
-unmet or older than `design.py`/`parts.py`/`board.json`, and writes fabrication files only for a board that passed
-every gate. Script paths below are relative to `tools/research/llm-design/synth/scripts/`.
+unmet or older than `design.py`/`parts.py`/`board.json`/`footprints/`, and writes fabrication files only for a board that passed
+every gate (`--provisional` runs a stage past an unmet gate to explore; its result never counts and `fab` refuses it). Script paths below are relative to `tools/research/llm-design/synth/scripts/`.
 
 | # | Stage | `pipeline.py` stage: what it runs | Gate |
 |---|---|---|---|
@@ -67,9 +67,9 @@ every gate. Script paths below are relative to `tools/research/llm-design/synth/
 | 4 | Unplaced board | `board`: `sch_to_board.py out out/board.json` (the build writes it from `d.board`; else the hand `board.json`) at the `size` stage's best outline, else `board.json`'s | board written |
 | 5 | Pre-flight | `preflight`: `preflight.py <board> --probe` (KiCad and Freerouting reachable, rules parse, schematic parity, fixed parts legal, fab profile, intent, parts on class priors (`intent.priors`), a 3-minute place-and-route probe) | 0 FAIL; read each WARN and `blocked:` line. This is the unplaced board's gate: a plain DRC lists every unplaced part |
 | 6 | Board size | `size`: `size_search.py` (start at 25 % courtyard density, shrink while DRC and `width_check.py` pass; resumable) | a passing outline |
-| 7 | Layout | `layout --seed N`: `layout.sh <board> <run> <seed>` (place, route, DRC, `width_check.py`; minutes to hours) | ≥ 3 seeds routed; the best has 0 DRC errors, 0 unconnected and passes `width_check` |
-| 8 | Physics | `physics`: `haslam.excite.evaluate` + `haslam.intent status` on the best seed | evaluation complete; no `hard` term violated |
-| 9 | DRC warnings | `warnings`: the best seed's DRC warnings by type | each type listed in `designs/<slug>/drc_warnings.json` with a reason |
+| 7 | Layout | `layout --seed N`: `layout.sh <board> <run> <seed>` (place, route, power copper, board finishing, DRC, `width_check.py`, `tombstone_check.py`; no physics, `HASLAM_EVAL=0`; minutes to hours) | ≥ 3 seeds routed (`HASLAM_PIPELINE_SEEDS`); the best has 0 DRC errors, 0 unconnected and passes `width_check` |
+| 8 | Physics | `physics`: `haslam.excite.evaluate` + `haslam.intent status` on every passing seed (outputs reused unless `--fresh`); keeps the seed with the best physics rank (failing last, then hard, then limit + cost) | that seed: evaluation complete; no `hard` term violated; no `hard` term that matched no observation or rests on uncomputed sources |
+| 9 | DRC warnings | `warnings`: the physics stage's seed's DRC warnings by type, plus `tombstone_risk` (`tombstone_check.py`) | each type listed in `designs/<slug>/drc_warnings.json` with a reason |
 | 10 | Review | `review`: an independent review | `designs/<slug>/REVIEW.md` newer than `design.py` and `parts.py` |
 | 11 | Fabrication | `fab`: `fab_outputs.py` (silkscreen references, zone refill, review images, DRC, Gerbers, drill, CPL, BOM, renders) | fab-report gate passes; no blocking question open in `report.md`; `fab-report.json` lists extended parts (each a JLC setup fee) |
 
@@ -104,8 +104,9 @@ connections, every physics term): `compare_ab.py <rundir> --md table.md`.
 - **Layout.** haslam places the parts (an annealer with legality checks, priced by wire length, physics terms
   and routability), routes them (Freerouting plus haslam's repair and last-mile router, which respect pad-entry,
   thermal-spoke and clearance rules), and restarts with new seeds while connections stay open, on a budget of counted
-  work rather than wall time. KiCad's DRC and the width check (IPC-2221 width against each net's current) judge the
-  routed board.
+  work rather than wall time. Power copper is then widened into the space the routing left and router stubs and silkscreen references are
+  cleaned up. KiCad's DRC and the width check (each current-carrying net's DC drop, temperature rise and current
+  density at its `i_max`; the IPC-2221 width is reported beside it) judge the routed board.
 - **Physics.** haslam's evaluator solves the copper (layered, with 3D inductance and the stackup's capacitance) with
   every converter as a noise source and reports pickup, overshoot, emissions, losses and temperatures against the
   intent's terms. An incomplete evaluation (`why_incomplete`) prices nothing it could not compute.

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # rule-quantize: rule-aware quantization of widths and vias (pre-registered plan)
 
-Written 2026-11-15, before any full run. Context: [bridge-fixes-2611](../../../../docs/research/routing/bridge-fixes-2611.md)
+Written 2026-11-15, before any full run. Context: `docs/research/routing/bridge-fixes-2611.md` at tag `archive/bridge-fixes-ab` ([dead-ends-2611c § 1](../../../../docs/research/dead-ends-2611c.md#1-session-widths-given-back-after-freerouting-bridge-ses-width-w--w2))
 (branch `bridge-fixes-ab`), whose mech run found a third width bug: thunderscope rev5-3 gets about 184 track_width
 errors per run because haslam rounds its 0.19079 mm (min = opt = max) PCIe width up to 0.1 um, past the max.
 

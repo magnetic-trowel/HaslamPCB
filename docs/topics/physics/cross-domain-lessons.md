@@ -140,6 +140,8 @@ Keys: stream function ψ, slit cost (π/4)R_s(Δψ/I)², bfieldtools, REGCOIL, M
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): no L1–L12 mechanism is built as listed: no stream-function, Murray-law, transfer-length or screening-length code in `haslam/src/haslam/`. Nearest code: return-via arrays at commutation cells (`route/hotloop.py`, `hotloop_vias`, off by default), thermal vias (`route/thermal_vias.py`), DC current per copper bar (`excite/dc.py`). Prototypes: [`xd_*.py`](../../../tools/research/physics/).
+
 - **Critics** ([physics-critics-catalog](physics-critics-catalog.md)): Δψ² slit cost; per-via share; N-1 via and neck; I²t coordination; step voltage; paralleled-layer AC share; decap within λ_pdn; multipole buffer distance; dipole orientation.
 - **IR fields** ([physics-ir](physics-ir.md)): `sizing: loss | worst_drop | heating`; `feed: reverse_return | h_tree | comb`; zones where "no noisy streamline crosses"; `mirror_loops`; per-net `fill: maximize | minimize` from dV/dt.
 - **Generators:** via rows sized by L_T, mirrored hot loops, laminated busbars, coaxial via cages, Poisson-disk stitching, arc-only curves, elastic-rod polish.

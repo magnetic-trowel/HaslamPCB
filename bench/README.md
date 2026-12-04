@@ -102,7 +102,7 @@ the same lists. Rebuild monthly, with a new seed for the random part.
   bands, `fine-pitch`, `diffpairs`, `buck`, `pours`, `usb`, ...), for experiments on that mechanism:
   [suites/mech/README.md](suites/mech/README.md). Built by `python3 tools/haslamres/mechsuites.py --tags DIR`.
 - [suites/COVERAGE.md](suites/COVERAGE.md): per kind, the usable boards, human-clean boards and owners in the corpus and
-  the kind's boards in each suite, by size and layer count; the holes. Built by `python3 tools/haslamres/coverage.py --tags DIR`,
+  the kind's boards in each suite, by size and layer count; the holes. Built by `python3 tools/haslamres/suite_coverage.py --tags DIR`,
   which also writes `sprint-quality-additions.txt` and `ladder-additions.txt`: boards of kinds the two suites held
   too few of. They are separate lists; the original suites are unchanged.
 
@@ -182,7 +182,14 @@ A method can't read the human layout it is scored against, download it, or touch
 - **Degenerate place tasks.** Each place task records `movable`, the number of footprints a placer may move. A board whose parts are nearly all locked is trivially legal. `run --min-movable N` skips place, joint, place-fixed and joint-fixed tasks with fewer than N movable footprints (default 0: none are skipped).
 - **Best-of-k** picks the attempt by clean, then completion, errors, track length (PCBWorld's best-potential @k). The report shows `cp1` (attempt 0) and `cpk`.
 - **Rescoring.** After a scoring fix, `haslambench rescore RUN_DIR -j N` scores a run's saved outputs (and saved probe routes) again with the current scorer, without re-running the method. Each attempt records the version it was rescored from.
-- **Versions.** Every attempt records `score_version` (now 10; v10 lets route and joint methods add zones and set pads' zone connection, and scores outputs without either exactly as v9). Tasks need task spec 5: locked footprints and footprints carrying Edge.Cuts stay in place, teardrops are stripped, repeated footprint uuids are made unique, and the human layout must pass the round trip. Place-fixed and joint-fixed need task spec 8 (classifier rules 4). From task spec 11 every task is limited to the copper layers the board uses (`kicad_scripts/layer_plan.py`); tasks of older specs must be prepared again. Re-run `prepare --force` on older task folders.
+- **Versions.** Every attempt records `score_version` (`SCORE_VERSION` in `score.py`, now 14):
+  - v10: route and joint methods may add zones and set pads' zone connection; outputs without either score exactly as v9.
+  - v11: `clean_strict` / `legal_strict` / `errors_strict`: also no violation of `STRICT_CHECKS` (shorts, clearance, hole clearance, copper-to-edge, courtyard overlap, rule-area items) whatever the board's project says; equal to `clean` / `legal` unless the project downgrades one.
+  - v12: v10 and v11 together; duplicate uuids matched by content on both sides.
+  - v13: placement errors (so `legal`, `legal_strict`) count only violations between footprints; those inside one footprint are reported as `placement_errors_library`.
+  - v14: violations of locked parts only (with each other, the board edge, zones, keepouts) are input errors, reported as `placement_errors_locked`.
+
+  Every task kind needs task spec 11 (`TASK_SPEC`, `MIN_TASK_SPEC` in `prepare.py`; the per-spec changes are listed there): tasks are limited to the copper layers the board uses (`kicad_scripts/layer_plan.py`). Earlier specs: 5 (locked footprints and footprints carrying Edge.Cuts stay in place, teardrops are stripped, repeated footprint uuids are made unique, the human layout must pass the round trip), 7-9 (place-fixed and joint-fixed; classifier `RULES_VERSION` 5 since spec 9), 10 (deterministic preparation). `run` and `rescore` stop with an error on tasks of an older spec: re-run `prepare --force` on those task folders.
 - **Red-team tests.** `bench/tests/test_redteam.py` runs cheating methods (move parts, delete a keepout, grow the outline, add a layer, shrink pads, swap nets, ship own rules, read or overwrite the reference, use the network) and requires each to be invalid, blocked or ineffective. Add a case for every new cheat found.
 
 ## Manifests

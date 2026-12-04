@@ -2557,6 +2557,83 @@ def paired_table(rows, base, names, repos):
     return out + [""]
 
 
+# mean B/A valued Σu past which the guard flags an arm even when p is not below 0.05. Uncalibrated: 1.10 was chosen
+# by hand (2026-12-04), not fitted to any stored experiment. Check how often it fires on the first real exp reports
+# (and against A/A runs, where it should not fire) and tune it from that; the 10 % per-board cut in the table is the
+# same guess.
+PHYSICS_GUARD_RATIO = 1.10
+
+
+def physics_guard_table(rows, base, names, repos):
+    """Report-only physics guard of each method against `base`: attempt-0 physics on the boards where both arms have a
+    valued total over the same number of measured modules (`physics_valued_total`, `physics_observations`: the flat 3
+    physics_total counts for an unmeasured module would make open copper look like a physics change). Sign-flip on
+    B - A (lower is better), bootstrap CI over repositories, boards 10 % worse / better. The guard flags an arm whose
+    physics is worse (p < 0.05, or mean ratio over PHYSICS_GUARD_RATIO) while cp1, cpk or completion is better: a
+    completion gain bought with worse loops. It changes no score (docs/research/physics-coverage-2612.md)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bench" / "src"))
+    from haslambench import stats
+    by = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        by[r["method"]][r["board"]].append(r)
+
+    def first(arm, b):
+        rs = [r for r in arm.get(b, []) if r["attempt"] == 0]
+        return rs[0] if rs else None
+    out = [f"### Physics guard against {base}", "",
+           "Report-only: the benchmark score has no physics term, so an arm can gain cp1 or completion with worse loops "
+           "and return paths. Attempt 0, boards where both arms have a valued physics total (modules with a value, "
+           "each min(u, 5)) over the same number of measured modules. Lower is better. p: sign-flip on B − A; "
+           f"CI: 95 % bootstrap over repositories. Flag: physics worse (p < 0.05 or mean ratio > {PHYSICS_GUARD_RATIO}) "
+           "while cp1, cpk or completion is better.", "",
+           "| B | boards compared | left out (unmeasured or module count differs) | valued Σu A → B | B − A, 95 % CI | p | "
+           "mean ratio B/A | boards ≥ 10 % worse / better | flag |", "|---|---|---|---|---|---|---|---|---|"]
+    worst = []
+    for n in names:
+        if n == base or n not in by:
+            continue
+        A, B = by[base], by[n]
+        both = sorted(set(A) & set(B))
+        va, vb, ratios, left = {}, {}, {}, 0
+        for b in both:
+            ra, rb = first(A, b), first(B, b)
+            ok = ra and rb and all(r["status"] == "ok" and r.get("physics_valued_total") is not None for r in (ra, rb)) \
+                and ra.get("physics_observations") == rb.get("physics_observations")
+            if not ok:
+                left += 1
+                continue
+            va[b], vb[b] = ra["physics_valued_total"], rb["physics_valued_total"]
+            if va[b] > 0:
+                ratios[b] = vb[b] / va[b]
+        if not va:
+            out.append(f"| {n} | 0 | {left} | — | — | — | — | — | no data |")
+            continue
+        t = stats.paired(va, vb, clusters={b: repos.get(b) or b for b in va})
+        ratio = _mean(list(ratios.values()))
+        # per-board 10 % cut: as uncalibrated as PHYSICS_GUARD_RATIO
+        worse = sorted((b for b, x in ratios.items() if x >= 1.10), key=lambda b: -ratios[b])
+        better = [b for b, x in ratios.items() if x <= 1 / 1.10]
+        phys_worse = (t["diff"] or 0) > 0 and (t["p"] < 0.05 or (ratio or 0) > PHYSICS_GUARD_RATIO)
+
+        def gain(f):
+            ga = {b: f(A[b]) for b in both}
+            gb = {b: f(B[b]) for b in both}
+            return (_mean(list(gb.values())) or 0) > (_mean(list(ga.values())) or 0)
+        att0 = lambda rs: next((r for r in rs if r["attempt"] == 0), None)
+        gained = [k for k, f in (("cp1", lambda rs: 1.0 if (att0(rs) or {}).get("clean") else 0.0),
+                                 ("cpk", lambda rs: 1.0 if any(r["clean"] for r in rs) else 0.0),
+                                 ("completion", lambda rs: (att0(rs) or {}).get("completion") or 0.0)) if gain(f)]
+        flag = ("**FLAG: physics worse while " + ", ".join(gained) + " better**") if phys_worse and gained else \
+            ("physics worse" if phys_worse else "—")
+        out.append(f"| {n} | {len(va)} | {left} | {_f(t['mean_a'])} → {_f(t['mean_b'])} | {_f(t['diff'])} "
+                   f"[{_f(t['ci'][0])}, {_f(t['ci'][1])}] | {_f(t['p'], 4)} | {_f(ratio)} | {len(worse)} / {len(better)} | {flag} |")
+        worst += [f"| {n} | {b} | {_f(va[b])} | {_f(vb[b])} | {_f(ratios[b])} |" for b in worse[:10]]
+    if worst:
+        out += ["", "Boards with physics ≥ 10 % worse (first 10 per method, worst first):", "",
+                "| B | board | valued Σu A | valued Σu B | ratio |", "|---|---|---|---|---|"] + worst
+    return out + [""]
+
+
 def _xc_cell(rs):
     """xc share of a method's attempt-0 rows (not counted where the input's DRC is unknown), † for a placing method."""
     known = [r.get("xc") for r in rs if r.get("xc") is not None]
@@ -2856,6 +2933,8 @@ def cmd_exp_report(a):
     if base in names and len(nonhuman) > 1:
         rep += paired_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
                             {r["board"]: r.get("repo") for r in rows})
+        rep += physics_guard_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
+                                   {r["board"]: r.get("repo") for r in rows})
     rep += method_table([r for r in rows if r["human_clean"]], names, "Boards whose human layout is DRC-clean")
     for sp in ("A", "B", "C"):
         rep += method_table([r for r in rows if r["split"] == sp], names,

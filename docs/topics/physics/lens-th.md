@@ -129,6 +129,8 @@ The conductor record ([lens-cd](lens-cd.md)) gains six fields per piece b:
 
 ## Use in haslam
 
+Status at HEAD (2026-12-03): items 1, 2, 5 not built (no modal Q ledger, damper synthesis or life ledger). Item 3 in part: copper and switch losses are solved to a steady state with their temperature coefficients (`excite/heat.py`); temperatures are not written into SPICE (`sim/`) and no noise elements are back-annotated. Item 4: no thermoelectric, electromigration or CAF critic. Prototypes [th_damping_ledger.py](../../../tools/research/physics/th_damping_ledger.py), [th_dissipation_noise.py](../../../tools/research/physics/th_dissipation_noise.py), [th_electrothermal.py](../../../tools/research/physics/th_electrothermal.py).
+
 1. Modal Q ledger in `ledger.json`: per mode f, Q, channel shares, ring-band emission; flag modes whose designed share is < 50% while excitation × Q exceeds budget.
 2. Synthesize dampers as (R, C, L_mount, position) by mode shape: tuning condition, ±2× C_oss check, watt price. Count PDN damping in stackup synthesis: d·Q(d), hybrid laminates.
 3. Back-annotate losses as noisy elements and temperatures as instance TEMP, so LII covers drift and layout noise.

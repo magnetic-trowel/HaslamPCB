@@ -3,6 +3,18 @@
 Scope: twelve-month plan for the [system-design](system-design.md) architecture: seven milestones (M0–M6) with acceptance tests, kill criteria, dependencies, staffing, weeks 1–6, risks. Thresholds are proposals [I] unless a doc is cited. Not here: the architecture -> [system-design](system-design.md); the first-month plan that replaced M1–M6 for month 1 -> [month-plan](month-plan.md).
 Keys: M0–M6, milestones, acceptance tests, kill criterion, critic gate, sign test, VAL-1, LM coupon, N7, N8, `haslam review`, `haslam refine`, mutation benchmark v1, router audit, critical path, KiCad 11, staffing
 
+Status at HEAD (2026-12-03): the plan was replaced after M0's start by the [month plan](month-plan.md) and later work; no milestone was run to its acceptance test.
+
+| M | Built at HEAD | Not built |
+|---|---|---|
+| M0 | `haslam/` package, board file model, pad transforms verified against pcbnew ([haslam-board-model](../../research/placement/haslam-board-model.md#results)) | `units`, K1, K4, schemas v0, import linter, CI |
+| M1 | hazards and forced-safety recheck ([hazards](hazards.md)); routed-module recheck `haslam.route.critical_recheck`; field evaluators `haslam.excite.evaluate`, `haslam.excite.wideband` | `haslam review`, `haslam eval physics`, passports, floors, ten-critic suite, fix menus, mutation benchmark, router audit |
+| M2 | brief from the board netlist (`haslam.circuit.brief`), ngspice testbenches (`haslam.sim`), adjoint observers (`haslam.excite.observe`), file-based advice loop (`haslam.intent.session`) | schematic-to-budget (√(k·s)), τ floors, world model and VOI, `pcb-intent` 0.4 compiler, K3, session server, plugin, MCP server, LLM contracts |
+| M3 | harness `joint` and `joint-fixed` kinds; critical copper, thermal vias, pour stitching, power copper (`haslam.route`); legality inside the joint loop | `haslam refine`, N7 and N8 micro-solvers as specified, priced copper-move quotes, F2 re-solve agreement test |
+| M4 | window loop with partial rip-up and re-route ([joint-loop](joint-loop.md)), restart portfolio | Rust crate, LPA* repair, successive halving, the 20-board sign test |
+| M5 | coupon and VAL-1 scripts in `tools/research/physics/val_*.py` | fabrication, measurement, `validation/registry/`, readout |
+| M6 | `haslam.joint.cli run` from a place task (fixed parts locked) | loop (ii) from a schematic, 2–4 alternatives, human gates, held-out test |
+
 ## Plan summary
 
 - 7 milestones, 12 months, ≈ 4.5 people. Order: substrate (M0) → copper doctor (M1, M2) → brief builder (M2) → refiner (M3) → joint search (M4) → design from schematic (M6); validation readout (M5) runs beside them. Each milestone reuses the previous one's evaluators.

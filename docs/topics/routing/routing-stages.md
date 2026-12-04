@@ -10,7 +10,7 @@ Keys: pipeline, stage order, pad entry, taut arcs, power copper, necks, DRC gate
 - **Born right where haslam draws copper; finished once where it does not.** haslam's grid router (critical copper, escapes, repair joins, last mile) draws rule D entries, necks and an overhang-free final piece directly. Freerouting cannot (its pin connection is the pin centre by construction), so its copper is finished in one new stage on the kept board [M: [pad-edge entry](../../research/routing/haslam-pad-edge-entry.md)].
 - **Rules live in the plan, not in the passes.** The entry rule, the neck per land and the width a current needs are computed once (`constraints.plan`), and every producer and checker reads that one copy [I].
 - **Shape before lock.** Copper that later stages treat as fixed gets its final shape before it is fixed. The taut pass could not touch 861 branches on 12 boards because they were locked critical copper and joins [M: [taut arcs](../../research/routing/haslam-taut-arcs.md)].
-- **One gate per stage boundary.** Inside a stage every change is checked exactly (`Space`); KiCad's DRC runs once at the end of the stage, on a journal of changes tagged by stage, net and dependency, so a revert is surgical. Today the three post-passes run three DRC gates on the same board [M].
+- **One gate per stage boundary.** Inside a stage every change is checked exactly (`Space`); KiCad's DRC runs once at the end of the stage, on a journal of changes tagged by stage, net and dependency, so a revert is surgical. Before `haslam.route.finish` the three post-passes ran three DRC gates on the same board [M].
 - **Spend once on the kept board** what does not change which attempt wins. Finishing an attempt the portfolio throws away is wasted.
 
 ## 1. Principles
@@ -41,6 +41,8 @@ Keys: pipeline, stage order, pad entry, taut arcs, power copper, necks, DRC gate
 | 7 **Finish** (new, `haslam.route.finish`) | Final shape and fill on the kept board | Three post-passes with three gates, power copper off by default, rule D and taut not wired in | (a) rule D tails on Freerouting copper → (b) taut and arcs on all unlocked copper → (c) power copper (widening, zones above 5 A, sharing, necks, stitching) → (d) one journaled DRC gate → (e) hazards |
 | 8 Recheck / retweak (`critical_recheck`) | Modules that got worse | On the routed board | On the finished board; a retweak re-runs stage 7 only on the region it ripped |
 | 9 Diagnose (`blocked`) and report | Why opens are open; hazards | Unchanged | Unchanged, on the finished board |
+
+Status at HEAD (2026-12-03): column `Today` is the state before this design; the built state is in [As built](#as-built-stages-1-2-3-5-6-branch-rf-plan) and [§ 7](#7-as-built-haslamroutefinish-haslamroutejournal-where-the-code-differs). Order in one attempt (`bridge.route`): hot-loop stage (`haslam.route.hotloop`, returns nothing unless a `hotloop_*` setting is on) → stage 1 → stage 3 → stage 4 → stage 5 with pour stitching (`repair.stitch_pours`, on) before and after stage 6 → hot-loop escape round → thermal vias (`haslam.route.thermal_vias`, only with operating facts naming a hot part) → stage 9 (`blocked`) → hot-loop clear (`hotloop_clear`, off) → stage 7. Stage 2 is not part of `bridge.route`: `haslam.route.critical` runs it, then calls the bridge (`critical_cli`, unless `--no-bridge`). Stage 4's router is the bridge opt `first_router`: "freerouting" (default), "tracemaker" or "tracemaker-only" (`haslam.route.tracemaker`, an external program).
 
 **Stage 4 with native entries (optional, off by default).** The fork can make rule D ends itself from a table haslam writes (`haslam.route.fr_entry`, `HASLAM_FR_PIN_ENTRIES`; fork setting `router.haslam_pin_entries`) [I]:
 - **One copy of the rule.** For each pin and layer, the DSN scope `haslam_pin_entries` lists `pad_entry.centreline_targets`' candidates from every side of the land: approach point, end on the long centre line, width, neck. Freerouting reads them and derives nothing; stock builds skip the scope.
@@ -103,7 +105,7 @@ Where the code differs from the table above, and why [I]:
 
 ## 5. Efficiency
 
-- **KiCad DRC runs.** Today, power copper, `pad_trim` and the taut pass (when added) each run a DRC in and out plus ddmin rounds. Finish runs one DRC of its input (reused from the final pass's judgement, which already has it) and one of its output, plus ddmin only when the output is worse.
+- **KiCad DRC runs.** Run on their own, power copper, `pad_trim` and the taut pass each run a DRC in and out plus ddmin rounds. Finish runs one DRC of its input (reused from the final pass's judgement, which already has it) and one of its output, plus ddmin only when the output is worse.
 - **Incremental.** Taut and rule D work per branch; a retweak or an in-loop arm passes the changed nets only.
 - **Cache.** Stage 7's output is a deterministic function of the input board, code and options; it goes into the step cache like Freerouting's sessions. A/B arms that differ only after stage 6 share everything before it.
 - **Budget.** Nothing is reserved for finish ([§ 7.1](#71-finish-runs-in-the-time-left)). Its parts cost about one DRC plus taut's measured 6–150 s plus power copper's 6–341 s on the 12 boards; a part whose estimate does not fit is skipped and reported (`finish_part_skipped`).
@@ -136,6 +138,9 @@ Reported per arm: cp1 and cpk, completion, errors by type, `clean_strict`, obliq
 | Zones above 5 A | Power copper's vector mode written as zones, only for nets whose operating current (operating facts) exceeds `zone_above_a`; their tracks stay | Without operating facts no net has a current, so no board gets a zone |
 | Final pass: last mile then finish | `restart.py --final` (last mile, kept when better) then `--finish` (kept when no worse, clean boards too); only the last mile is reserved; the finish's `@DRC@` is the judge's report of the kept board | Finishing does not aim to change the rank, so "better" would never keep it; a clean board still gets its shapes |
 | One attempt runs finish when time is left | `haslam.route.cli route` runs it by default (`--no-finish` off); it reuses the repair loop's DRC of the board; `power_copper` and `pad_trim` run through finish. `bridge.route`'s library default stays off (joint stages, placement probes) | The portfolio finishes once on the kept board (P6): its attempts get `HASLAM_FINISH_KEPT=1` and defer |
+| Stage 8 on the finished board; a retweak re-runs stage 7 on its region | Not built: `critical_recheck.retweak_loop` runs in `haslam.route.critical` (`--rounds`, default 0) on the routed board, and `critical_cli` does not finish | — |
+| Stage 9 on the finished board | `bridge.route` runs `blocked` after the repair rounds and thermal vias, before finish, on the routed board | Its time (`blocked_s`) is kept from the repair rounds |
+| Finish parts (a)–(c) | `finish.PARTS` = tails, taut, power; opt-in parts `trim` (`pad_trim`) and `balance` (`haslam.route.pad_balance`, off until measured), after power; `return_vias` (`haslam.route.return_vias`, setting `finish_return_vias`, off until its sprint; [physics-critics §8](../physics/physics-critics.md#8-fix-return-vias-in-finish)), last | — |
 | Arm D on "each import" | In `repair.loop` rounds only (opts `import_tails`); the first import's copper is finished by stage 7 | The first import has no round DRC of its own to judge the tails against |
 
 ### 7.1 Finish runs in the time left
@@ -166,6 +171,6 @@ The finish result is cached (`stepcache.board_key`: input board and project file
 
 ## 8. Open choices
 
-- **Arcs on 45/90 boards.** `rule-genealogy-routing-style-dfm` R02/R03 keeps 45° for editability. That is an editing reason, not physics or fab. Default: arcs. A plan setting (`arc_policy=keep45`) lets the commanding LLM keep the board's style. Taut has no segment-only mode, so with keep45 stage 2 does not tighten at all and says so in its report. Until the plan carries the setting, it is a `haslam.route.critical` option.
+- **Arcs on 45/90 boards.** `rule-genealogy-routing-style-dfm` R02/R03 keeps 45° for editability. That is an editing reason, not physics or fab. Default: arcs. A plan setting (`arc_policy=keep45`) lets the commanding LLM keep the board's style. Taut has no segment-only mode, so with keep45 stage 2 does not tighten at all and says so in its report. The plan carries the setting (`plan.arc_policy`, from `constraints.arc_policy`: project text variable or env `HASLAM_ARC_POLICY`), but no stage reads it from the plan: stage 2 reads the `haslam.route.critical` option `arc_policy`, and stage 7's taut always draws arcs.
 - **Via sliding** in taut is not built; vias stay where the router put them.
 - **Coupled diff pairs** are tightened as a pair only when the input pair is coupled; Freerouting's are not, so a pair-aware stage 4 is a separate question ([diff pairs](diff-pair-routing.md)).

@@ -272,6 +272,12 @@ DEFAULTS = dict(
                                    # IC with its decaps, crystal, switching cell) moves as one block at its annealed
                                    # offsets (single parts when that window fails), and equal-displacement optima are
                                    # told apart by placement physics (haslam.place.legalize); 0 displacement only
+    place_repair_rigid=0.0,        # placement: mm a physics macro (an IC with its decaps, a crystal with its caps) may
+                                   # move as one block in the exact repair and the KiCad repair loop, tried before
+                                   # its culprit moves alone (haslam.place.exact.move_block); 0 off until its A/B
+    finish_return_vias=0.0,        # route finish: 1 adds the `return_vias` part (haslam.route.return_vias: a reference-
+                                   # net via next to each signal layer change haslam.physics.return_path finds without
+                                   # one); 0 off until its sprint A/B
     place_untangle_x_mm=2.0,       # placement: mm of weighted HPWL one removed crossing may cost in untangle
     place_margin=-1.0,             # placement: routing room between movable parts, mm (Problem.set_margin);
                                    # negative = auto (Problem.auto_margin: 2 x (0.7 - utilization), 0..1 mm).

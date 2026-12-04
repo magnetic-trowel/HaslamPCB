@@ -945,3 +945,22 @@ def test_an_experiment_name_is_a_plain_directory_name(tmp_path, monkeypatch):
     except SystemExit:
         pass
     assert not list(tmp_path.rglob("experiment.json"))
+
+
+def test_physics_guard_flags_a_completion_gain_bought_with_worse_physics():
+    """The physics guard compares valued Σu on boards with the same measured-module count, and flags an arm
+    that is better on cp1/completion but worse on physics; an arm better on both is not flagged."""
+    def ph(r, v, obs=3):
+        return dict(r, physics_valued_total=v, physics_observations=obs)
+    rows = []
+    for i in range(10):
+        rows += [ph(_r("base", f"b{i}", 0, False), 1.0), ph(_r("worse", f"b{i}", 0, True), 1.5 + 0.01 * i),
+                 ph(_r("better", f"b{i}", 0, True), 0.8)]
+    rows += [ph(_r("base", "m", 0, False), 1.0, obs=2), ph(_r("worse", "m", 0, True), 9.0, obs=3),
+             ph(_r("better", "m", 0, True), 0.8, obs=2)]
+    out = "\n".join(haslamres.physics_guard_table(rows, "base", ["base", "worse", "better"], {}))
+    worse = next(ln for ln in out.splitlines() if ln.startswith("| worse | 10 | 1 |"))   # m: module counts differ
+    assert "FLAG" in worse and "cp1" in worse and "10 / 0" in worse
+    better = next(ln for ln in out.splitlines() if ln.startswith("| better | 11 | 0 |"))
+    assert "FLAG" not in better and "physics worse" not in better
+    assert "| worse | b9 |" in out

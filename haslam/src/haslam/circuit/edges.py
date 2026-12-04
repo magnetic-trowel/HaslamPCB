@@ -93,6 +93,41 @@ MCU_MODULE = re.compile(r'ESP32|ESP8266|ESP-\d|WROOM|WROVER|RP2040|RP2350|\bPico
 SUBTYPE_TR = {'mcu': (MCU_DEFAULT_TR, _MCU), 'fpga': (0.5, _FPGA), 'oscillator': (1.3, _SIT)}
 
 
+# Interfaces whose standards fix the edge: (interface, speed or None for any) -> (t_r ns 10-90 %, source, assumed).
+# net_edge leaves these nets to interface rules (t_r None); interface_edge gives the edge a physics check needs to
+# turn an inductance into a voltage (haslam.physics.return_path). As in the family tables, the value is the fastest
+# plausible edge, so a check errs towards a finding; `assumed` marks a value that is not the standard's own number.
+_USB2 = 'USB 2.0 spec 7.1.2: high-speed driver rise and fall >= 500 ps (10-90 %)'
+_USB2_FS = 'USB 2.0 spec 7.1.2: full-speed rise and fall 4-20 ns'
+_GBPS = ('assumed: a multi-gigabit lane (USB 3, PCIe, SATA, HDMI/DP, MIPI, SerDes, DDR) has edges near a third of its unit '
+         'interval; 100 ps is a 3 Gb/s lane, faster than the slowest of these and slower than the fastest')
+_LVDS = 'assumed: TIA/EIA-644 drivers switch in 0.26-1.5 ns (common datasheet range); 0.3 ns taken'
+_MDI = 'assumed: 100BASE-TX (ANSI X3.263 TP-PMD) rise 3-5 ns; a gigabit PHY is faster, 1 ns taken'
+_RGMII = 'assumed: RGMII v2.0 rise/fall 0.75 ns max at 20-80 % (about 1.1 ns 10-90 %); 0.75 ns taken'
+_SLOWBUS = 'assumed: slope-controlled transceivers (CAN ISO 11898-2, RS-485) switch in tens of ns; 10 ns taken'
+_MEDIUM = 'assumed: SPI/QSPI/SDIO/I2S at tens of MHz from MCU or memory pads; 2 ns taken'
+INTERFACE_TR = {
+    ('usb2', 'hs'): (0.5, _USB2, False), ('usb2', 'fs'): (4.0, _USB2_FS, False), ('usb2', None): (0.5, _USB2, True),
+    ('usb3', None): (0.1, _GBPS, True), ('pcie', None): (0.1, _GBPS, True), ('sata', None): (0.1, _GBPS, True),
+    ('hdmi', None): (0.1, _GBPS, True), ('displayport', None): (0.1, _GBPS, True), ('mipi', None): (0.1, _GBPS, True),
+    ('serdes', None): (0.1, _GBPS, True), ('ddr', None): (0.1, _GBPS, True), ('lvds', None): (0.3, _LVDS, True),
+    ('ethernet_mdi', None): (1.0, _MDI, True), ('rgmii', None): (0.75, _RGMII, True),
+    ('can', None): (10.0, _SLOWBUS, True), ('rs485', None): (10.0, _SLOWBUS, True),
+    ('emmc_sd', None): (2.0, _MEDIUM, True), ('qspi', None): (2.0, _MEDIUM, True), ('spi', None): (2.0, _MEDIUM, True),
+    ('i2s', None): (2.0, _MEDIUM, True),
+}
+
+
+def interface_edge(interface, speed=None) -> dict | None:
+    """{'t_r_ns', 'source', 'assumed', 'interface'} of a standard interface's edge (INTERFACE_TR), or None. A sideband
+    (speed 'ls': HPD, PERST, CC) is not the interface's fast lane and gets None: its driver decides (net_edge)."""
+    if not interface or speed == 'ls':
+        return None
+    row = INTERFACE_TR.get((interface, speed)) or INTERFACE_TR.get((interface, None))
+    if row is None:
+        return None
+    return {'t_r_ns': row[0], 'source': row[1], 'assumed': row[2], 'interface': interface}
+
 @dataclass
 class Edge:
     t_r_ns: float
