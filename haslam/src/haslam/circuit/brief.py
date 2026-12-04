@@ -439,7 +439,7 @@ def ambiguous_values(nl, roles, ids) -> list:
     """Parts whose value has a digit group the text does not settle: '4,700pF' is 4.7 pF with a decimal comma
     and 4.7 nF with a thousands comma, '1.000k' 1 k or 1 M (haslam.circuit.values.ambiguity; what the context
     makes obvious, '32,768kHz', is not listed). One row per part and quantity with both readings and the one
-    taken (None: the value is not read, so every model that needs it skips the part), for
+    guessed (a point: decimal; a comma: thousands), for
     haslam.board_hazards' value_notation_ambiguous."""
     from . import values as V
     out = []
