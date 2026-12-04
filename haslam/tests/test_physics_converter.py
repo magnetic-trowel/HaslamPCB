@@ -283,3 +283,17 @@ def test_a_light_load_buck_peaks_at_the_dcm_triangle_not_at_twice_its_average():
         c = CV.operating(top, vi, vo, 2.0, L=10e-6, f_sw=1e6)
         assert c.dI < 2 * c.I_L and c.I_pk == pytest.approx(c.I_L + c.dI / 2)
     assert CV.inductor_ripple(0.0, 1.0) == 0.0          # a static leg has no ripple of its own
+
+
+@pytest.mark.parametrize("top,vi,vo", [("buck", 12.0, 5.0), ("boost", 5.0, 12.0), ("inverting_buck_boost", 12.0, -5.0),
+                                       ("sepic", 12.0, 5.0), ("cuk", 12.0, -5.0), ("boost_led", 5.0, 20.0)])
+def test_the_helpers_invert_operating_for_every_topology(top, vi, vo):
+    """operating() and the helpers are one model: from its commutated current and duty the helpers give back the
+    output current, and from the output current the commutated one. A SEPIC's or Cuk's switch carries
+    I_in + I_out; read as an inductor current that passes straight to the output, 0.5 A out came back as 0.731 A."""
+    o = CV.operating(top, vi, vo, 0.5)
+    assert CV.output_from_inductor(top, o.I_sw, o.D) == pytest.approx(0.5)
+    assert CV.inductor_from_output(top, 0.5, o.D) == pytest.approx(o.I_sw)
+    if top != "buck":            # a buck's D keeps eta = 1: its input comes from the power balance instead
+        assert CV.input_from_inductor(top, o.I_sw, o.D) == pytest.approx(o.I_in)
+        assert CV.rectifier_current(top, o.I_sw, o.D) == pytest.approx(0.5)

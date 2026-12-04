@@ -206,29 +206,37 @@ def turnoff_current(I_L, dI):
     return I_L + dI / 2 if dI <= 2 * I_L else dI
 
 
+# The four helpers below take a cell's commutated current, operating()'s I_sw, as every caller holds it (the cell's
+# I_A). It is the inductor's current except in a SEPIC or Cuk, whose switch carries both inductors' currents,
+# I_L1 + I_L2 = I_in + I_out: there the switch and rectifier share it by D as an inverting buck-boost's do.
+_SHARED = ("boost", "boost_led", "inverting_buck_boost", "sepic", "cuk")     # the output sees the current for 1 - D
+
+
 def output_from_inductor(topology, I_L, D):
-    """I_out a cell delivers at inductor current I_L and duty D (the inverse of operating's I_L)."""
-    if topology in ("boost", "boost_led", "inverting_buck_boost"):
+    """I_out a cell delivers at commutated current I_L and duty D (the inverse of operating's I_sw)."""
+    if topology in _SHARED:
         return I_L * (1 - D)
     return I_L
 
 
 def inductor_from_output(topology, I_out, D):
-    """The inductor current that delivers I_out at duty D."""
-    if topology in ("boost", "boost_led", "inverting_buck_boost"):
+    """The commutated current that delivers I_out at duty D."""
+    if topology in _SHARED:
         return I_out / (1 - _clip(D))
     return I_out
 
 
 def input_from_inductor(topology, I_L, D):
-    """The average input current at inductor current I_L and duty D (the input switch conducts I_L for D)."""
+    """The average input current at commutated current I_L and duty D (the input switch conducts I_L for D; a
+    boost's inductor is in series with its input)."""
     if topology in ("boost", "boost_led"):
         return I_L
     return I_L * D
 
 
 def rectifier_current(topology, I_L, D):
-    """The rectifier's average current: I_L (1 - D) (a boost's is its output current)."""
+    """The rectifier's average current: I_L (1 - D) (a boost's, inverting stage's, SEPIC's and Cuk's is its output
+    current)."""
     return I_L * (1 - D)
 
 
