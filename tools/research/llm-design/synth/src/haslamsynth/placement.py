@@ -21,12 +21,14 @@ STRENGTHS = ("tight", "close", "loose")
 EDGES = ("north", "south", "east", "west", "any")
 MAGNITUDES_MM = {"tight": 3.0, "close": 8.0, "loose": 20.0}
 # relation fields that hold free text, never object references
-TEXT_KEYS = {"within_mm", "level", "requested", "category", "req", "area", "victim_area", "kind", "note", "text", "what", "where", "why", "source", "source_doc", "layers", "side", "axis", "facing",
+TEXT_KEYS = {"within_mm", "edge", "level", "requested", "category", "req", "area", "victim_area", "kind", "note", "text", "what", "where", "why", "source", "source_doc", "layers", "side", "axis", "facing",
              "strength", "sink", "pitch", "relative", "covers", "walls", "region", "basis", "label"}
 
 
 @dataclass
 class Hole:
+    """A mounting hole at x, y, or anchored to an edge (`edge`, `along` or `along_mm`, `inset`: board_spec.py's
+    anchor, so a size search's outline moves it; x, y may then be None)."""
     x: float
     y: float
     drill_mm: float
@@ -34,6 +36,10 @@ class Hole:
     plated: bool = False
     net: str = None
     note: str = ""
+    edge: str = None
+    along: float = None
+    along_mm: float = None
+    inset: float = None
 
 
 @dataclass
@@ -203,13 +209,25 @@ class Placement:
                          where=where, note=note, level=level, requested=requested or bool(req), category=category,
                          req=req)
 
-    def fixed(self, obj, x_mm, y_mm, rotation=0, side="top", source="", note=""):
+    def fixed(self, obj, x_mm=None, y_mm=None, rotation=0, side="top", source="", note="", edge=None, along=None,
+              along_mm=None, inset=None):
         """A position set by the mechanics (enclosure holes, mating connector, panel cut-out):
-        the only place a coordinate belongs in the intent. `source` must name the drawing."""
+        the only place a coordinate belongs in the intent. `source` must name the drawing.
+
+        Either x_mm, y_mm, or an edge anchor that follows the outline (a size search changes it): `edge`
+        north/south/east/west, `along` (fraction of that edge from its first corner: north/south from x = 0,
+        east/west from y = 0) or `along_mm` (mm; negative counts from the edge's far end), `inset` (mm from the edge
+        to the footprint origin). synth/scripts/board_spec.py resolves it."""
         if not source:
             raise DesignError("fixed(): give source= (the mechanical drawing or calculation the position comes from)")
+        if edge is None and (x_mm is None or y_mm is None):
+            raise DesignError("fixed(): give x_mm and y_mm, or an edge anchor (edge=, along= or along_mm=, inset=)")
+        if edge is not None and edge not in ("north", "south", "east", "west"):
+            raise DesignError(f"fixed(): edge {edge!r}; use north, south, east or west")
+        anchor = {k: v for k, v in (("edge", edge), ("along", along), ("along_mm", along_mm), ("inset", inset))
+                  if v is not None}
         return self._rel("fixed", obj=obj, x_mm=x_mm, y_mm=y_mm, rotation=rotation, side=side,
-                         source_doc=source, note=note)
+                         source_doc=source, note=note, **anchor)
 
     def keepout_around(self, obj, radius_mm, what="all", layers="all", note=""):
         """Keep `what` at least `radius_mm` from a part or pin (e.g. an antenna end, a terminal screw)."""

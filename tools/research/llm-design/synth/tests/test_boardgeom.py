@@ -53,6 +53,25 @@ def test_board_json_from_the_design():
     assert g["seed_area"] == [3, 6, 47, 76]
 
 
+def test_board_json_keeps_edge_anchors():
+    # d.place.fixed / Hole / keep-outs by edge: resolved for the declared outline and kept anchored, so a size
+    # search's outline moves them (solar-ups FRICTION.md F18)
+    d = _design()
+    d.board_spec.holes.append(Hole(None, None, 3.2, edge="south", along_mm=-10, inset=3.5))
+    d.board_spec.keepouts.append({"edge": "east", "depth": 5, "from_mm": 10, "to_mm": 20, "layers": ["F.Cu"],
+                                  "no": ["pours"], "name": "ANT"})
+    d.place.fixed("U1", edge="east", along_mm=-8, inset=4, rotation=90, source="test")
+    g, problems = boardgeom.board_json(d)
+    assert not problems
+    assert g["holes"][-1] == {"edge": "south", "along_mm": -10, "inset": 3.5, "x": 40.0, "y": 74.5}
+    f = g["fixed"]["U1"]
+    assert (f["edge"], f["along_mm"], f["inset"], f["x"], f["y"], f["rot"]) == ("east", -8, 4, 46.0, 70.0, 90)
+    ant = next(k for k in g["keepouts"] if k.get("name") == "ANT")
+    assert [round(v, 6) for v in ant["rect"]] == [45.0, 10.0, 50.0, 20.0] and ant["edge"] == "east"
+    with pytest.raises(Exception):
+        d.place.fixed("U107", source="no position")
+
+
 def test_hand_board_json_must_agree(tmp_path):
     d = _design()
     (tmp_path / "board.json").write_text(json.dumps({"outline": [50, 80], "fixed": {"U101": {"x": 7.5, "y": 35},

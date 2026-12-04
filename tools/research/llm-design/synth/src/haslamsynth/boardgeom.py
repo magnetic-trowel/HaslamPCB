@@ -130,8 +130,22 @@ def board_json(design, board=None, notes=None):
         return {}, problems
     W, H = float(spec.width_mm), float(spec.height_mm)
     out = {"outline": [W, H]}
+    from .layout import _board_spec
+    BS = _board_spec()
+
+    def at(a):
+        """(x, y) of an edge anchor on this outline (board_spec.py's rule)."""
+        return BS._place(a["edge"], a.get("along", 0.5), a.get("inset", 0.0), W, H, a.get("along_mm"))
     if spec.holes:
-        out["holes"] = [[h.x, h.y] for h in spec.holes]
+        hs = []
+        for h in spec.holes:
+            a = {k: getattr(h, k) for k in ("edge", "along", "along_mm", "inset") if getattr(h, k) is not None}
+            if a:
+                x, y = at(a)
+                hs.append({**a, "x": x, "y": y})       # anchored: board_spec.resolve recomputes x, y per outline
+            else:
+                hs.append([h.x, h.y])
+        out["holes"] = hs
         odd = [h for h in spec.holes if abs(h.drill_mm - 3.2) > 1e-6]
         if odd:
             notes.append(f"sch_to_board places M3 holes (3.2 mm) only; holes {[(h.x, h.y) for h in odd]} ask for "
@@ -139,6 +153,8 @@ def board_json(design, board=None, notes=None):
     slots = [list(s) for s in (spec.slots or [])]
     keepouts = []
     for k in spec.keepouts or []:
+        if "edge" in k and "rect" not in k:
+            k = BS.resolve({"outline": [W, H], "keepouts": [dict(k)]})["keepouts"][0]
         if rule_area(k):
             keepouts.append(dict(k))
         else:
@@ -163,7 +179,9 @@ def board_json(design, board=None, notes=None):
             continue
         if board and part.block.board_name != board:
             continue
-        f = {"x": r["x_mm"], "y": r["y_mm"], "rot": r.get("rotation", 0)}
+        a = {k: r[k] for k in ("edge", "along", "along_mm", "inset") if r.get(k) is not None}
+        x, y = at(a) if a else (r["x_mm"], r["y_mm"])
+        f = {**a, "x": x, "y": y, "rot": r.get("rotation", 0)}
         if r.get("side", "top") != "top":
             f["side"] = r["side"]
         f["note"] = r.get("source_doc", "") + (f"; {r['note']}" if r.get("note") else "")

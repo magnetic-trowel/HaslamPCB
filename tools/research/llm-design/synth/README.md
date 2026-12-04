@@ -289,6 +289,14 @@ d.board(width_mm=50, height_mm=78, quantity=5,                 # quantity: board
 d.place.fixed("J1", 18.65, 3.5, rotation=90, source="host header on the north edge")
 ```
 
+Edge anchors keep mechanical items on their edge when the size stage changes the outline (`size_search.py` starts
+at its own density, so absolute coordinates left edge connectors inside the board: solar-ups FRICTION.md F18):
+`d.place.fixed(ref, edge="east", along=0.4 | along_mm=-20, inset=5.2, rotation=, source=)`,
+`Hole(None, None, 3.2, edge="south", along_mm=-66, inset=3.5)` and keep-outs `{"edge": "south", "depth": 26.9,
+"from_mm": -60, "to_mm": -56, "layers": [...], "no": [...]}`. A negative `along_mm`/`from_mm`/`to_mm` counts from
+the edge's far end (east end of north/south, south end of east/west). out/board.json carries each anchor with its
+x/y (or rect) at the declared outline; `synth/scripts/board_spec.py` recomputes them for any other outline.
+
 A `SlotBarrier` is a milled break declared once: slots from `edge_mm` off the outline to each bridge, copper
 keep-outs on the edge strips beyond the slot ends (copper crosses only at the bridges), and named rule areas on
 both sides (`sides`), 0.5 mm off the outline and the slot. A hand-written `designs/<slug>/board.json` still works:

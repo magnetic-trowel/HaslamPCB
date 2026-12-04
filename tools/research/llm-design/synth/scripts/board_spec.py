@@ -9,14 +9,20 @@ size search (size_search.py) relies on. Absolute entries still work unchanged.
   "outline": [W, H]
   "holes": {"inset": 3.5}                                   # one hole per corner, 3.5 mm in from both edges
            or [[x, y], ...] / [{"corner": "nw", "inset": 3.5}, ...]
+           / [{"edge": "south", "along_mm": -66, "inset": 3.5}, ...] (as a fixed part's anchor)
   "fixed": {"J1": {"edge": "west", "along": 0.3, "inset": 5.2, "rot": 90}}
            edge north|south|east|west; along: fraction of that edge (0 = its first corner: north/south from x = 0,
-           east/west from y = 0) or "along_mm"; inset: mm from the edge to the footprint origin; or absolute x/y.
+           east/west from y = 0) or "along_mm" (negative: from the edge's far end, so a part held to the east end
+           of the south edge stays there when the outline grows); inset: mm from the edge to the footprint origin;
+           or absolute x/y. An anchored entry's x/y, when also given, are its position at "outline" and are
+           recomputed for any other outline.
            "face": "west" instead of "rot": the way the connector's mating face / wire entry points; sch_to_board.py
            computes rot from the footprint (face_from_gaps; "face_at_rot0" states it when the footprint does not
            show it) and refuses when it cannot tell (obd-solar FRICTION.md #23)
   "seed_area": {"margin": 8}                                # or [x0, y0, x1, y1]
   "keepouts": [{"edge": "east", "depth": 6, "from": 0.4, "to": 0.6, ...}] or [{"rect": [...]}]
+              ("from_mm"/"to_mm" instead of the fractions: mm along the edge, negative from its far end; an
+              anchored keep-out's rect is recomputed from the anchor)
 Lengths in mm, y down, origin at the outline's top-left corner.
 """
 from __future__ import annotations
@@ -26,12 +32,17 @@ import copy
 CORNERS = {"nw": (0, 0), "ne": (1, 0), "sw": (0, 1), "se": (1, 1)}
 
 
+def _along(v, L):
+    """mm along an edge of length L: v from its first corner, or from its far end when negative."""
+    return L + v if v < 0 else v
+
+
 def _place(edge, along, inset, W, H, along_mm=None):
     if edge in ("north", "south"):
-        x = along_mm if along_mm is not None else along * W
+        x = _along(along_mm, W) if along_mm is not None else along * W
         y = inset if edge == "north" else H - inset
     elif edge in ("west", "east"):
-        y = along_mm if along_mm is not None else along * H
+        y = _along(along_mm, H) if along_mm is not None else along * H
         x = inset if edge == "west" else W - inset
     else:
         raise ValueError(f"edge must be north/south/east/west, not {edge!r}")
@@ -49,10 +60,14 @@ def resolve(spec, outline=None):
         holes = [{"corner": c, "inset": holes["inset"]} for c in ("nw", "ne", "sw", "se")]
     out = []
     for h in holes:
-        if isinstance(h, dict):
+        if isinstance(h, dict) and "corner" in h:
             fx, fy = CORNERS[h["corner"]]
             i = h["inset"]
             out.append([round(W - i if fx else i, 4), round(H - i if fy else i, 4)])
+        elif isinstance(h, dict) and "edge" in h:
+            out.append(list(_place(h["edge"], h.get("along", 0.5), h.get("inset", 0.0), W, H, h.get("along_mm"))))
+        elif isinstance(h, dict):
+            out.append([h["x"], h["y"]])
         else:
             out.append(list(h))
     s["holes"] = out
@@ -64,8 +79,11 @@ def resolve(spec, outline=None):
         m = sa.get("margin", 2)
         s["seed_area"] = [m, m, W - m, H - m]
     for k in s.get("keepouts", []):
-        if "edge" in k and "rect" not in k:
-            e, d, a, b = k["edge"], k["depth"], k.get("from", 0.0), k.get("to", 1.0)
+        if "edge" in k:
+            e, d = k["edge"], k["depth"]
+            L = W if e in ("north", "south") else H
+            a = _along(k["from_mm"], L) / L if "from_mm" in k else k.get("from", 0.0)
+            b = _along(k["to_mm"], L) / L if "to_mm" in k else k.get("to", 1.0)
             k["rect"] = {"north": [a * W, 0, b * W, d], "south": [a * W, H - d, b * W, H],
                          "west": [0, a * H, d, b * H], "east": [W - d, a * H, W, b * H]}[e]
     return s
