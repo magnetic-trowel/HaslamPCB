@@ -131,8 +131,9 @@ def placement_resources(board, module):
     mm2: the routing of the board's other nets it displaces, haslam.stage.resources' measure (the search's
     "resources" objective) on the board as placed: per copper layer the held copper (zones; vias on every layer),
     and the held parts' pads at the variant's poses, each grown by its clearance, against the Demand of the nets the
-    stage does not hold (RUDY over their pads as placed). fits False: a slot has no part, or the stage as placed
-    would leave the board or meet fixed copper or a locked part (the hold then looks for another pose)."""
+    stage does not hold (RUDY over their pads as placed). A stage that as placed would leave the board or meet fixed
+    copper or a locked part is accounted at the pose the hold will move it to (fit_pose; moved_to). fits False: a
+    slot has no part, or no pose fits."""
     from shapely.geometry import Point, Polygon
     from shapely.ops import unary_union
     from haslam.board import transform as T
@@ -145,9 +146,16 @@ def placement_resources(board, module):
         return dict(fits=False, why=[str(e)], mm2=None)
     if p["unmatched"]:
         return dict(fits=False, why=[f"{len(p['unmatched'])} slot(s) unmatched"], mm2=None)
-    why = [w for w in conflicts(board, p) if w == "a held part off the board" or w.startswith("fixed copper")]
-    if _locked_conflict(board, p):
-        why.append("a locked part on the stage")
+    def hard(p_):
+        w = [x for x in conflicts(board, p_) if x == "a held part off the board" or x.startswith("fixed copper")]
+        return w + (["a locked part on the stage"] if _locked_conflict(board, p_) else [])
+    why, at = hard(p), None
+    if why:                                 # as the hold does: the nearest pose that fits, and the account there
+        at = fit_pose(board, module, anchor)
+        if at is None:
+            return dict(fits=False, why=why[:4], mm2=None)
+        p = plan(board, module, anchor, at=at, inside=board_inside(board))
+        why = hard(p)
     cu = copper_layers(board)
     hole_clr = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     per = {l: [] for l in cu}
@@ -182,7 +190,7 @@ def placement_resources(board, module):
         if per[l]:
             taken = unary_union(per[l])
             mm2 += demand.displaced(taken.intersection(edge) if edge is not None else taken)
-    return dict(fits=not why, why=why[:4], mm2=round(mm2, 4))
+    return dict(fits=not why, why=why[:4], mm2=round(mm2, 4), moved_to=at)
 
 
 def choose(board, menu, log=print):
@@ -195,8 +203,8 @@ def choose(board, menu, log=print):
     the least watts the stage itself gives up per mm^2 of routing it frees. Where the placement leaves the stage's
     area free of other nets' demand, R_v is 0 for every variant and the lowest-watts one is held; where it is
     crowded, a leaner variant wins once the room it frees is worth more than its extra watts. Without a rate (one
-    variant, no resources objective, or no leaner member) the lowest-watts variant is held. Variants that do not
-    fit as placed are left out unless none fits (then the lowest-watts one: the hold looks for a pose)."""
+    variant, no resources objective, or no leaner member) the lowest-watts variant is held. Variants that fit this
+    placement at no pose are left out."""
     chosen, rep = [], []
     for cell, vs in menu.items():
         lam = next((x for x in ((m.get("exchange") or {}).get("lambda_W_per_mm2") for _f, m in vs) if x), None)
@@ -207,12 +215,12 @@ def choose(board, menu, log=print):
             cost = None if w is None or lam is None or r["mm2"] is None else w + lam * r["mm2"]
             rows.append(dict(module=Path(f).name, role=(m.get("menu") or {}).get("role"), watts=w,
                              search_mm2=(m.get("menu") or {}).get("resources_mm2"), placed_mm2=r["mm2"],
-                             fits=r["fits"], why=r["why"], cost_W=cost))
+                             fits=r["fits"], why=r["why"], moved_to=r.get("moved_to"), cost_W=cost))
         ok = [k for k, r in enumerate(rows) if r["fits"]]
         if len(vs) == 1:
             k, why = 0, "one variant"
         elif not ok:
-            k, why = 0, "no variant fits as placed: the lowest-watts one, moved by the hold"
+            k, why = 0, "no variant fits this placement at any pose: the lowest-watts one (the hold reports it)"
         elif lam is None or any(rows[q]["cost_W"] is None for q in ok):
             k, why = ok[0], "no exchange rate between watts and routing room: the lowest-watts variant that fits"
         else:
