@@ -9,7 +9,7 @@ import sqlite3
 import stat
 import sys
 import time
-from .host import meminfo
+from .host import meminfo, proc_start
 
 
 HOME = os.path.expanduser(os.environ.get("HASLAMQ_HOME", "~/.haslamq"))
@@ -89,6 +89,23 @@ LOCK = os.path.join(HOME, "daemon.lock")
 
 
 BEAT = os.path.join(HOME, f"daemon.{HOST}.json")
+
+
+def write_beat(path, **kw):
+    """A heartbeat: this process's pid and start time and the time now (plus `kw`), replaced whole so no reader sees
+    half of it. A long-running process proves it is alive by writing one often."""
+    tmp = f"{path}.tmp{os.getpid()}"
+    with open(tmp, "w") as f:
+        json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": time.time(), **kw}, f)
+    os.replace(tmp, path)
+
+
+def read_beat(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 
 
 ACTIVE = ("queued", "running")
@@ -294,6 +311,9 @@ DEFAULTS = {
                              # none when free memory is below the emergency floor
     "salvage_mb": 20,        # a killed job's scratch: logs and small results copied to jobs/<id>/salvage/ up to this
 }
+# what every session's jobs run with (sourced into --kicad jobs, deleted after each job, their scope): `config --set`
+# of these acts on other sessions' jobs and needs --force, like the job commands
+SHARED_KEYS = ("kicad_env", "scratch_dir", "slice")
 
 
 SCHEMA = """

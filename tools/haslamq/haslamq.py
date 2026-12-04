@@ -29,7 +29,7 @@ from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, 
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
 from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, pid_is, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
-from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pinned_host, quoted, rc_path, scratch_root, scratchdir, trace_path, write_trace  # noqa: E402,F401
+from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, SHARED_KEYS, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pinned_host, quoted, rc_path, read_beat, scratch_root, scratchdir, trace_path, write_beat, write_trace  # noqa: E402,F401
 from haslamqlib.gitsnap import drop_worktree, git, git_snapshot, ref, snapshot_or_why  # noqa: E402,F401
 from haslamqlib.daemon import Daemon, daemon_status, run_daemon, take_lock  # noqa: E402,F401
 from haslamqlib import sessions as S  # noqa: E402
@@ -248,6 +248,8 @@ def pending_many(c, keys, kinds=None, mark=True):
 def cmd_inbox(a):
     c = db()
     me = current_session()
+    if a.owner:   # printing them marks them delivered: the owner's own wait would never see them
+        leave_to_owner(c, sel_jobs(c, a), a, "take the events of")
     keys = [a.owner] if a.owner else (session_owners(c, me) + [S.NOTE_PREFIX + me]) if me else [default_owner()]
     rows = pending_many(c, keys)
     print("\n".join([QUOTED] + event_lines(rows, 8)) if rows else "inbox empty")
@@ -399,20 +401,14 @@ QUARTER_CHECK = (
     "the early results show a setting or budget that would make the rest cheaper or more informative, change it "
     "now (`haslamq set`, or cancel and resubmit). Then stop; you will be messaged again when it finishes.")
 
-DISPATCH_LOCK = os.path.join(HOME, "dispatch.lock")
+DISPATCH_LOCK, DISPATCH_BEAT = os.path.join(HOME, "dispatch.lock"), os.path.join(HOME, "dispatch.json")
 
 
 def dispatcher_running():
-    """Whether a `haslamq dispatch` holds its lock: then it tells sessions about their jobs, and they need not wait."""
-    try:
-        with open(DISPATCH_LOCK, "a") as f:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            fcntl.flock(f, fcntl.LOCK_UN)
-            return False
-    except BlockingIOError:
-        return True
-    except OSError:
-        return False
+    """Whether a `haslamq dispatch` is alive, by its heartbeat (any stuck or stray process may hold its lock): then it
+    tells sessions about their jobs, and they need not wait."""
+    b = read_beat(DISPATCH_BEAT) or {}
+    return time.time() - b.get("ts", 0) < b.get("interval", 0) + 30
 
 
 def cmd_dispatch(a):
@@ -426,7 +422,10 @@ def cmd_dispatch(a):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             sys.exit("haslamq: another `haslamq dispatch` is running")
-        dispatch_loop(a)
+        try:
+            dispatch_loop(a)
+        finally:   # gone: sessions wait on their own (a killed one's beat goes stale instead)
+            os.unlink(DISPATCH_BEAT)
 
 
 def dispatch_loop(a):
@@ -436,6 +435,7 @@ def dispatch_loop(a):
     busy = {r[0] for r in c.execute("SELECT DISTINCT session FROM jobs WHERE session IS NOT NULL "
                                    "AND state IN ('queued','running')")}   # sessions with something running now
     while True:
+        write_beat(DISPATCH_BEAT, interval=a.interval)
         c = db()
         now = time.time()
         sids = [r[0] for r in c.execute("SELECT DISTINCT session FROM jobs WHERE session IS NOT NULL AND "
@@ -486,13 +486,9 @@ def cmd_wait(a):
     me = current_session()
     c = db()
     if a.owner or not me:
-        owner = a.owner or default_owner()
-        theirs = c.execute("SELECT session FROM jobs WHERE owner=? AND session IS NOT NULL AND session!=? "
-                           "ORDER BY id DESC LIMIT 1", (owner, me or "")).fetchone()
-        if theirs and me and not getattr(a, "force", False):
-            sys.exit(f"haslamq: {owner} belongs to session {S.label(c, theirs[0])}, which waits on its own jobs. "
-                     f"Leave it to that session (`haslamq note {owner} \"...\"` if it should know something); --force to listen anyway")
-        fixed = [owner]
+        if a.owner:
+            leave_to_owner(c, sel_jobs(c, a), a, "listen to")
+        fixed = [a.owner or default_owner()]
     else:
         S.register(c, me)
         fixed = None
@@ -819,6 +815,8 @@ def cmd_config(a):
         k, _, v = kv.partition("=")
         if k not in DEFAULTS:
             sys.exit(f"unknown key {k}; keys: {', '.join(DEFAULTS)}")
+        if k in SHARED_KEYS and not getattr(a, "force", False):
+            sys.exit(f"haslamq: {k} is what every session's jobs run with: changing it acts on theirs too; --force to set it anyway")
         d = DEFAULTS[k]
         try:   # bool("False") is True: booleans are spelled out
             cfg[k] = v if isinstance(d, str) else {"true": True, "false": False}[v.lower()] if isinstance(d, bool) else type(d)(v)
@@ -958,8 +956,8 @@ def main(argv=None):
     s = sub.add_parser("session-name", help="name this session in haslamq (default: its Claude Code title)")
     s.add_argument("name"), s.set_defaults(f=cmd_session_name)
 
-    s = sub.add_parser("inbox", help="print undelivered events without blocking")
-    owner_opt(s)
+    s = sub.add_parser("inbox", help="print undelivered events without blocking (and mark them delivered)")
+    owner_opt(s), s.add_argument("--force", action="store_true", help="take another session's owner's events anyway")
     s.set_defaults(f=cmd_inbox)
 
     s = sub.add_parser("result", help="digest of job(s): state, error lines, log tail")
@@ -1002,6 +1000,7 @@ def main(argv=None):
 
     s = sub.add_parser("config", help="show / set limits: --set reserve_cpu=24 --set reserve_mem_gb=48")
     s.add_argument("--set", action="append")
+    s.add_argument("--force", action="store_true", help=f"set {', '.join(SHARED_KEYS)}, which every session's jobs run with")
     s.set_defaults(f=cmd_config)
 
     for name, f, h in (("doctor", cmd_doctor, "check isolation features"), ("down", cmd_down, "stop daemon"),

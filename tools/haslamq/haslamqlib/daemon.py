@@ -17,7 +17,7 @@ from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
 from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
-from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, salvage_scratch, scratch_root, scratchdir, write_trace
+from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
 from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
@@ -333,10 +333,7 @@ class Daemon:
             dlog(f"health check failed: {e}")
         self.sys.setdefault("health", [])
         self.sys["deployed"] = deployed()
-        tmp = f"{BEAT}.tmp{os.getpid()}"
-        with open(tmp, "w") as f:
-            json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": now, "sys": self.sys}, f)
-        os.replace(tmp, BEAT)
+        write_beat(BEAT, ts=now, sys=self.sys)
 
     def demote_light(self, cfg, now, jobs):
         """heavy_boost: move every thread of jobs that are not memory-heavy (expected peak under keep_gb, past
@@ -1348,12 +1345,7 @@ def take_lock():
 def daemon_status():
     """The daemon's heartbeat if it is alive: a fresh beat, or the lock held (never a pid check alone:
     a process in another pid namespace cannot see the daemon's pid)."""
-    b = None
-    try:
-        with open(os.path.join(HOME, f"daemon.{pinned_host() or HOST}.json")) as f:
-            b = json.load(f)
-    except (OSError, ValueError):
-        pass
+    b = read_beat(os.path.join(HOME, f"daemon.{pinned_host() or HOST}.json"))
     if b and time.time() - b.get("ts", 0) < 15:
         return b
     lk = take_lock()

@@ -17,6 +17,7 @@ import sys
 import time
 
 NOTE_PREFIX = "session:"   # events.owner of a note addressed to a session
+LIVE_S = 7 * 86400         # a session seen this recently is live: its name is its own
 # Labels (owner, tag, job name, session name and id) are printed bare in what sessions are told, so they are one token:
 # no spaces, newlines or brackets, nothing that could end a dispatcher block or pass for "the user (operator)".
 NOT_LABEL, LABEL_MAX = re.compile(r"[^A-Za-z0-9_.:@/+-]+"), 200
@@ -51,14 +52,21 @@ def transcript_title(sid, root=None):
 
 
 def register(c, sid, name=None):
-    """Know a session: its name from `name`, else from its transcript, else its id's first 8 characters."""
+    """Know a session: its name from `name`, else from its transcript, else its id's first 8 characters. A name is one
+    session's while it is live (seen within LIVE_S): notes and dispatcher blocks addressed to it must reach that one."""
     if not sid:
         return
     row = c.execute("SELECT name FROM sessions WHERE id=?", (sid,)).fetchone()
     if row and not name:
         c.execute("UPDATE sessions SET seen=? WHERE id=?", (time.time(), sid))
         return
-    name = ident(name, "session name") or transcript_title(sid) or sid[:8]
+    taken = lambda n: c.execute("SELECT 1 FROM sessions WHERE id!=? AND lower(name)=lower(?) AND seen>?",
+                                (sid, n, time.time() - LIVE_S)).fetchone()
+    if name is None:
+        name = transcript_title(sid)
+        name = name if name and not taken(name) else sid[:8]
+    elif taken(ident(name, "session name")):
+        sys.exit(f"haslamq: session name {name!r} belongs to another live session; choose another")
     c.execute("INSERT INTO sessions(id,name,seen) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,"
               "seen=excluded.seen", (sid, name, time.time()))
 
@@ -73,11 +81,11 @@ def label(c, sid):
 def resolve(c, target):
     """A session id from a session name, an id or id prefix, or an owner (the session that submitted its jobs)."""
     t = target.strip()
-    rows = c.execute("SELECT id, name FROM sessions").fetchall()
-    for sid, name in rows:
-        if t.lower() == (name or "").lower() or sid == t:
-            return sid
-    pref = [sid for sid, _ in rows if len(t) >= 6 and sid.startswith(t)]
+    row = c.execute("SELECT id FROM sessions WHERE id=? OR lower(name)=lower(?) ORDER BY id=? DESC, seen DESC LIMIT 1",
+                    (t, t, t)).fetchone()   # an id before a name; of sessions once named alike, the live one
+    if row:
+        return row[0]
+    pref = [sid for (sid,) in c.execute("SELECT id FROM sessions") if len(t) >= 6 and sid.startswith(t)]
     if len(pref) == 1:
         return pref[0]
     row = c.execute("SELECT session FROM jobs WHERE owner=? AND session IS NOT NULL ORDER BY id DESC LIMIT 1",

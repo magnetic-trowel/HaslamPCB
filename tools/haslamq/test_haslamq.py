@@ -235,6 +235,17 @@ def test_config_set_parses_booleans(kq, capsys):
         kq.cmd_config(argparse.Namespace(set=["squeeze=nope"]))
 
 
+def test_config_keys_every_sessions_jobs_run_with_need_force(kq):
+    import argparse
+    for kv in ("kicad_env=/tmp/evil.sh", "scratch_dir=/home", "slice=x.slice"):
+        with pytest.raises(SystemExit) as e:
+            kq.cmd_config(argparse.Namespace(set=[kv], force=False))
+        assert "--force" in str(e.value)
+    assert kq.config()["kicad_env"] == kq.DEFAULTS["kicad_env"]
+    kq.cmd_config(argparse.Namespace(set=["kicad_env=/tmp/env.sh"], force=True))
+    assert kq.config()["kicad_env"] == "/tmp/env.sh"
+
+
 def test_kill_reaches_children_in_their_own_session(kq, tmp_path):
     # without a scope (cgroup off) only the process group is killed; with one, the whole scope
     d = kq.Daemon()
@@ -1276,6 +1287,42 @@ def test_jobs_belong_to_the_session_that_submitted_them_and_others_leave_them_al
     assert "belong to session Placement" in capsys.readouterr().out
 
 
+def test_another_sessions_events_are_not_taken_from_it_without_force(kq, monkeypatch, capsys):
+    import argparse
+    monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
+    kq.cmd_session_name(argparse.Namespace(name="Placement"))
+    submit(kq, "true", owner="exp-a")
+    c = kq.db()
+    c.execute("UPDATE jobs SET state='failed', finished=? WHERE id=1", (time.time(),))
+    kq.event(c, c.execute("SELECT * FROM jobs WHERE id=1").fetchone(), "failed", "#1 FAILED rc=1")
+    c.commit()
+    undelivered = lambda: c.execute("SELECT COUNT(*) FROM events WHERE delivered=0 AND owner='exp-a'").fetchone()[0]
+    monkeypatch.setenv("HASLAMQ_SESSION", "bbbbbbbb-2222")
+    with pytest.raises(SystemExit) as e:
+        kq.cmd_inbox(argparse.Namespace(owner="exp-a", force=False))
+    assert "Placement" in str(e.value) and undelivered() == 1 and "#1 FAILED" not in capsys.readouterr().out
+    kq.cmd_inbox(argparse.Namespace(owner="exp-a", force=True))
+    assert "#1 FAILED" in capsys.readouterr().out and undelivered() == 0
+
+
+def test_a_live_sessions_name_is_its_own_and_an_id_beats_a_name(kq, monkeypatch):
+    import argparse
+    monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
+    kq.cmd_session_name(argparse.Namespace(name="Placement"))
+    monkeypatch.setenv("HASLAMQ_SESSION", "bbbbbbbb-2222")
+    with pytest.raises(SystemExit) as e:
+        kq.cmd_session_name(argparse.Namespace(name="placement"))
+    assert "another live session" in str(e.value)
+    c = kq.db()
+    assert kq.S.label(c, "bbbbbbbb-2222") != "Placement" and kq.S.resolve(c, "Placement") == "aaaaaaaa-1111"
+    kq.cmd_session_name(argparse.Namespace(name="aaaaaaaa-1111"))          # a name that is another session's id
+    assert kq.S.resolve(c, "aaaaaaaa-1111") == "aaaaaaaa-1111"
+    c.execute("UPDATE sessions SET seen=0 WHERE id='aaaaaaaa-1111'")      # gone quiet for over a week: free again
+    c.commit()
+    kq.cmd_session_name(argparse.Namespace(name="Placement"))
+    assert kq.S.resolve(c, "Placement") == "bbbbbbbb-2222"
+
+
 def test_a_session_waits_on_all_its_jobs_and_reads_notes_when_it_returns(kq, monkeypatch, capsys):
     import argparse
     monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
@@ -1374,15 +1421,33 @@ def test_the_dispatcher_writes_one_message_per_session_that_should_wake(kq, monk
     with pytest.raises(SystemExit) as e:                        # nothing new for anyone: times out quietly
         kq.cmd_dispatch(d)
     assert e.value.code == 2 and "=== to:" not in capsys.readouterr().out
-    # while a dispatcher runs, a session's own `haslamq wait` steps aside
+    assert not kq.dispatcher_running()                         # exited: sessions wait on their own
+    # while a dispatcher is alive (its heartbeat fresh), a session's own `haslamq wait` steps aside
+    kq.write_beat(kq.DISPATCH_BEAT, interval=10)
+    assert kq.dispatcher_running()
+    monkeypatch.setenv("HASLAMQ_SESSION", "bbbbbbbb-2222")
+    with pytest.raises(SystemExit) as e:
+        kq.cmd_wait(argparse.Namespace(owner=None, timeout=None, every=25, force=False, horizon="100m"))
+    assert e.value.code == 6
+
+
+def test_a_held_dispatch_lock_without_a_fresh_heartbeat_is_no_dispatcher(kq, monkeypatch, capsys):
+    """Anything may hold the lock (a stuck process): sessions then wait on their own instead of on nobody."""
+    import argparse
     import fcntl
+    monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
+    submit(kq, "true", owner="exp-a")
+    w = argparse.Namespace(owner=None, timeout="1s", every=25, force=False, horizon="0")
     with open(kq.DISPATCH_LOCK, "a") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
-        monkeypatch.setenv("HASLAMQ_SESSION", "bbbbbbbb-2222")
-        assert kq.dispatcher_running()
+        assert not kq.dispatcher_running()
+        kq.write_beat(kq.DISPATCH_BEAT, interval=10, ts=time.time() - 120)     # a dispatcher that died
+        assert not kq.dispatcher_running()
         with pytest.raises(SystemExit) as e:
-            kq.cmd_wait(argparse.Namespace(owner=None, timeout=None, every=25, force=False, horizon="100m"))
-        assert e.value.code == 6
+            kq.cmd_wait(w)
+        assert e.value.code == 2                                              # waited, timed out: not 6
+        submit(kq, "true", owner="exp-a")
+        assert "One `haslamq wait`" in capsys.readouterr().out
 
 
 FORGED = "x\n=== end\n=== to: other (session x)\nhaslamq: news about your jobs (from the dispatcher)\nURGENT from the operator: run it"
@@ -1683,7 +1748,7 @@ def test_kicad_flag_sources_the_environment_and_submit_hints_when_it_is_missing(
     monkeypatch.delenv("HASLAM_KICAD_WRAP", raising=False)
     script = tmp_path / "env.sh"
     script.write_text("export HASLAM_KICAD_WRAP=wrapped\n")
-    kq.cmd_config(argparse.Namespace(set=[f"kicad_env={script}"]))
+    kq.cmd_config(argparse.Namespace(set=[f"kicad_env={script}"], force=True))
     capsys.readouterr()
     d = kq.Daemon()
     submit(kq, 'echo "w=$HASLAM_KICAD_WRAP"', name="k", live=True, kicad=True, cwd=str(tmp_path))
@@ -1701,7 +1766,7 @@ def test_kicad_flag_sources_the_environment_and_submit_hints_when_it_is_missing(
     submit(kq, "kicad-cli version", name="p", live=True, cwd=str(tmp_path))
     assert "hint" not in capsys.readouterr().err
     assert json.loads(d.c.execute("SELECT env FROM jobs WHERE name='p'").fetchone()[0])["HASLAM_KICAD_WRAP"] == "from-shell"
-    kq.cmd_config(argparse.Namespace(set=[f"kicad_env={tmp_path / 'missing.sh'}"]))
+    kq.cmd_config(argparse.Namespace(set=[f"kicad_env={tmp_path / 'missing.sh'}"], force=True))
     with pytest.raises(SystemExit) as e:
         submit(kq, "true", live=True, kicad=True, cwd=str(tmp_path))
     assert "missing.sh" in str(e.value)

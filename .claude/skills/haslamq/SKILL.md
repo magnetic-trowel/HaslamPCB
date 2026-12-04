@@ -30,7 +30,8 @@ haslamq sessions                  # who owns which campaigns, how far along, who
 Usually a relay session runs `haslamq dispatch`, which watches every session's jobs. Then `haslamq submit` says so, and
 the dispatcher **messages you** at a campaign's first failure, its 25% mark and its end (plus urgent notes). Just
 stop after submitting: don't wait, poll or schedule anything. When its message arrives, act on it and stop again.
-`haslamq wait` exits 6 at once while a dispatcher runs.
+`haslamq wait` exits 6 at once while a dispatcher runs. Never run `haslamq dispatch` yourself: only the relay does
+(`tools/haslamq/relay.md`); it takes every session's news.
 
 Without a dispatcher, after submitting, start `haslamq wait` in the background (Bash `run_in_background: true`, `timeout: 7200000`). It
 covers every job this session submitted, under any owner. It wakes you only for a campaign's first result, its first
@@ -56,8 +57,8 @@ your whole context; `haslamq wait` tells you when there is something to see.
 ## Your jobs only; notes instead of messages
 
 - Look after your own session's jobs and experiments only: don't wait on, retry, cancel, re-prioritise, analyse
-  or report on another session's. haslamq refuses the changing commands on them (`--force` only if the user asks), and
-  `haslamq result` says whose they are. Reading another session's finished `REPORT.md` is fine; watching its run is not.
+  or report on another session's. haslamq refuses the changing commands on them, and `wait`/`inbox --owner` on their owners (those use
+  up their news); `--force` only if the user asks. `haslamq result` says whose they are. Reading another session's finished `REPORT.md` is fine; watching its run is not.
 - To tell another session something about its jobs or code: `haslamq note <session-or-owner> "..."`. It reads the note
   the next time its `haslamq wait` returns, when it is looking at its jobs anyway. Use `--urgent` only if the problem is
   breaking its running work now.
