@@ -2375,7 +2375,11 @@ def paired_table(rows, base, names, repos):
     return out + [""]
 
 
-PHYSICS_GUARD_RATIO = 1.10   # mean B/A valued Σu past which the guard flags an arm even when p is not below 0.05
+# mean B/A valued Σu past which the guard flags an arm even when p is not below 0.05. Uncalibrated: 1.10 was chosen
+# by hand (2026-12-04), not fitted to any stored experiment. Check how often it fires on the first real exp reports
+# (and against A/A runs, where it should not fire) and tune it from that; the 10 % per-board cut in the table is the
+# same guess.
+PHYSICS_GUARD_RATIO = 1.10
 
 
 def physics_guard_table(rows, base, names, repos):
@@ -2424,6 +2428,7 @@ def physics_guard_table(rows, base, names, repos):
             continue
         t = stats.paired(va, vb, clusters={b: repos.get(b) or b for b in va})
         ratio = _mean(list(ratios.values()))
+        # per-board 10 % cut: as uncalibrated as PHYSICS_GUARD_RATIO
         worse = sorted((b for b, x in ratios.items() if x >= 1.10), key=lambda b: -ratios[b])
         better = [b for b, x in ratios.items() if x <= 1 / 1.10]
         phys_worse = (t["diff"] or 0) > 0 and (t["p"] < 0.05 or (ratio or 0) > PHYSICS_GUARD_RATIO)
