@@ -141,12 +141,14 @@ class _Ctx:
         return None
 
     def ic_power_pins(self, i):
-        """Number of a part's pads on supply rails (brief role 'rail'), every rail."""
+        """Number of a part's pins on supply rails (brief role 'rail'), every rail: distinct pad numbers, so an
+        exposed pad drawn as several pads is one pin (as n_pins)."""
         P = self.bv.parts[i]
         rails = self.__dict__.get('_rails')
         if rails is None:
             rails = self._rails = {n for n, r in self.nets.items() if (r or {}).get('role') == 'rail'}
-        return sum(1 for n in P.pad_net if n in rails)
+        on = [(num or k) for k, (num, n) in enumerate(zip(P.pad_num, P.pad_net)) if n in rails]
+        return len(set(on))
 
     def is_module(self, i):
         p = self.parts.get(self.bv.parts[i].uuid) or {}
@@ -157,7 +159,7 @@ class _Ctx:
         b = self.budget(s, 'L_nH')
         per_pin = s.get('function') not in PR.STABILITY_FUNCTIONS and not self.is_module(ic)
         if b is None:
-            b = PR.decap_budget(vr, len(self.bv.parts[ic].pad_num), len(pp), function=s.get('function'),
+            b = PR.decap_budget(vr, n_pins(self.bv.parts[ic]), len(pp), function=s.get('function'),
                                 n_ic_power_pins=self.ic_power_pins(ic), module=self.is_module(ic))
         return b, per_pin
 

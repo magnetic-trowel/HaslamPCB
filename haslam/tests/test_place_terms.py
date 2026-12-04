@@ -358,3 +358,30 @@ def test_pour_decap_spreading_radius_is_a_knob():
         vals[r] = dl.value(st)
         assert dl.mode == "pour"
     assert vals[0.15] - vals[0.3] == pytest.approx(0.2 * 0.1 * 2 * math.log(2), rel=1e-9)
+
+
+@pytest.mark.parametrize("ep_pads", [1, 9])
+def test_decap_budget_counts_pins_not_pads(ep_pads):
+    """A QFN-28 whose exposed pad is drawn as 9 pads (37 pads) is still a 29-pin part: its supply-current prior
+    is the <= 32-pin class's 50 mA (counted per pad it took 150 mA and a third of the target impedance)."""
+    from shapely.geometry import box
+    from place_terms_fixtures import NETS, board, cap0402, fp
+    pads, n = [], 0
+    for side in range(4):
+        for k in range(7):
+            n += 1
+            t = -1.5 + 0.5 * k
+            x, y = [(-2.5, t), (t, 2.5), (2.5, -t), (-t, -2.5)][side]
+            pads.append((str(n), '3V3' if n == 1 else 'GND' if n == 2 else f'S{n}', x, y, 0.3, 0.3))
+    m = int(math.sqrt(ep_pads))
+    for a in range(m):
+        for c in range(m):
+            pads.append(("29", "GND", -1 + 2 * a / (m - 1) if m > 1 else 0, -1 + 2 * c / (m - 1) if m > 1 else 0,
+                         3.0 / m, 3.0 / m))
+    u = fp('U1', 'Package_DFN_QFN:QFN-32-1EP_5x5mm', pads, 20, 20, court=box(-3, -3, 3, 3))
+    b = board([u, cap0402('C1', '3V3', 'GND', 16.0, 18.25)])
+    brief = dict(nets=NETS, parts={}, structures=[dict(
+        id='d', kind='decap', confidence=0.9, ic='uuid-U1', power_pins=['1'], ground_pins=['2'], rail='3V3',
+        ground='GND', caps=['uuid-C1'], hf_caps=['uuid-C1'], caps_p={'uuid-C1': 0.95}, function='load')])
+    T = _terms(b, brief)
+    assert 'at 50 mA' in T.structs[0].alloc.basis
