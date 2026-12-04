@@ -362,7 +362,12 @@ class HaslamStages:
                             mrg = inspect.signature(board_window).parameters["margin"].default
                             win = sp.window(sp.placed, mrg) if not sp.why else None
                             pt = ((c["_m"].get("judged") or {}).get("terms") or {}).get("loss.part_temp")
-                            j = SI.judge(keep, cell, facts, window=win, part_temp_W=pt)
+                            own = None
+                            if not sp.why:      # the controller's own input pin is no victim of its own cell
+                                vin = (c["_m"].get("nets") or {}).get("vin")
+                                own = f"supply:{sp.anchor}:{vin}" if vin else None
+                            j = SI.judge(keep, cell, facts, window=win, part_temp_W=pt, own_supply=own)
+                            row["dropped_observers"] = j.get("dropped_observers")
                             row.update(judge_s=j["s"], judge_peak_rss_gb=j["peak_rss_gb"], judge_window=win)
                             obj.update(j["obj"])
                             row.update(limits=j["limits"], judged_axes=sorted(j["obj"]), notes=j["notes"],
@@ -420,7 +425,10 @@ class HaslamStages:
             cells=len(menu), held=len(self._stage_cells), judged=bool(K and cells_rep and any(
                 (v.get("judged") or {}).get("pick") for v in cells_rep.values())),
             chosen={c["cell"]: dict(module=c["module"], pose=c["pose"], feed_mode=c["feed_mode"],
-                                    port_class=c.get("port_class")) for c in cands if c["cell"] in self._stage_cells},
+                                    port_class=c.get("port_class"), moved_mm=c.get("moved_mm"),
+                                    snap_mm=next((h.get("snap_mm") for h in r["held"] if h["cell"] == c["cell"]), None),
+                                    legal=(r.get("legal") or {}).get(c["cell"]))
+                    for c in cands if c["cell"] in self._stage_cells},
             not_held={c: dict(why=why_not.get(c) or ["not held"], variants_tried=sorted(banned.get(c) or ()))
                       for c in menu if c not in self._stage_cells})
         self._stage_mods = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") in self._stage_cells]

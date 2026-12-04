@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Stage modules for the M3 pipeline (haslam.stage.integrate) from a stage search's output (search.py).
 
-    m3_modules.py SEARCH_DIR OUT_DIR [--facts FACTS_DIR] [--boards ID ...] [--menu all|three] [--objectives ...]
+    m3_modules.py SEARCH_DIR OUT_DIR [--facts FACTS_DIR] [--netlist PATTERN] [--boards ID ...] [--menu all|three]
 
 Per <board>.<cell>.pareto.json in SEARCH_DIR the cell's menu: every member of the search's own Pareto set whose
 judged board (<board>.<cell>.t<trial>.kicad_pcb) is there (--menu three: only haslam.stage.integrate.menu_members'
@@ -25,7 +25,8 @@ removed), with:
 - currents {vin, vout, gnd} (A) from the ledger at the same facts (reported; the pipeline reads feeds);
 - source.trial, objectives, values, and the trial's knobs (haslam.stage.integrate.legalize synthesizes the copper
   again from them when the stage, moved, is not legal on the placed board).
-The Pareto file holds the search's feasible members only: a member over a limit has no judged board to export.
+A context-free search's file (its "front": per member the full objective vector, no gates; boards named by each
+member's "board") is read from that front; an older file holds the search's feasible members only.
 Modules are hardware-specific data: they stay local (never committed).
 """
 import argparse
@@ -51,6 +52,10 @@ def main(argv=None):
     ap.add_argument("out_dir")
     ap.add_argument("--facts", default=None)
     ap.add_argument("--boards", nargs="*", default=None)
+    ap.add_argument("--netlist", default=None,
+                    help="path pattern with {board} (globbed) of a board file with the whole netlist, for the per-pad "
+                         "currents (feeds) when the judged boards hold the stage alone: only its parts, nets and the "
+                         "facts are read, never its layout")
     ap.add_argument("--menu", default="all", choices=("all", "three"),
                     help="all: every Pareto member (the menu then spans the port-direction classes the search "
                          "found); three: the lowest-watts, knee and lowest-resources members only")
@@ -92,12 +97,19 @@ def main(argv=None):
                 except ValueError:
                     pass
         members = par if a.menu == "all" else [m_ for m_ in par if m_["trial"] in roles]
+        fvec = {}                               # a context-free search's own front: {trial: vector}
+        if (d.get("front") or {}).get("members"):
+            fvec = {str(x["name"]).lstrip("t"): x["vector"] for x in d["front"]["members"]}
+            if a.menu == "all":
+                members = [m_ for m_ in par if str(m_["trial"]) in fvec]
         (out / board).mkdir(parents=True, exist_ok=True)
         for old in (out / board).glob(f"{tag}*.module.json"):
             old.unlink()                        # a rebuilt menu leaves no stale variant behind
         for mem in members:
             role = roles.get(mem["trial"])
             bp = pj.parent / f"{board}.{tag}.t{mem['trial']}.kicad_pcb"
+            if not bp.exists() and mem.get("board") and Path(mem["board"]).exists():
+                bp = Path(mem["board"])
             if not bp.exists():
                 rows.append(dict(board=board, cell=cell, role=role, module=None, why=f"{bp.name} missing"))
                 continue
@@ -107,7 +119,8 @@ def main(argv=None):
             m["source"].update(trial=mem["trial"], search=str(pj))
             res = mem["values"][objs.index("resources")] if "resources" in objs else None
             kn = mem.get("knobs") or {}
-            pc = "/".join(str(kn.get(k)) for k in ("rect_dir", "ind_dir", "out_dir", "cin_split", "ind_flip") if k in kn)
+            pc = (mem.get("ports") or {}).get("port_class") or "/".join(
+                str(kn.get(k)) for k in ("rect_dir", "ind_dir", "out_dir", "cin_split", "ind_flip") if k in kn)
             m.update(objectives=objs, values=mem["values"], knobs=kn,
                      menu=dict(role=role, watts=mem["values"][iw], resources_mm2=res, members=len(members),
                                port_class=pc or None),
@@ -133,6 +146,18 @@ def main(argv=None):
                     context_copper_W=terms.get("loss.copper"),
                     basis="stage_W: the judged terms without the judged board's copper loss (the search's split_W "
                           "where it has one)")
+            vec = fvec.get(str(mem["trial"]))
+            if vec:
+                # a stage judged alone: its own stage watts and its limits, each apart. No thermal judgement there
+                # (its own copper is its only heat sink). u.supply is left out: alone, the only supply victim is
+                # the controller's own input pin, read as a victim of its own cell (an evaluator artifact).
+                m["judged"] = dict(
+                    stage_W=vec.get("W.stage"), limit_u={k[2:]: v for k, v in vec.items()
+                                                         if k.startswith("u.") and k != "u.supply"},
+                    limit_basis=((d.get("front") or {}).get("basis") or {}).get("u"), vector=vec,
+                    dropped=[k for k in vec if k == "u.supply"], shape=(mem.get("ports") or {}).get("shape"),
+                    basis="the context-free search's front vector (stage alone): W.stage and each limit's u; no "
+                          "thermal terms; u.supply (the controller's own input pin) left out")
             m["facts"] = dict(facts or {})      # the facts the stage was judged with: the pipeline's judge uses them
             for k_, v_ in (d.get("facts") or {}).items():
                 if isinstance(v_, dict):
@@ -140,7 +165,14 @@ def main(argv=None):
                                                                          if isinstance(b_, dict) else b_)
                                                                     for a_, b_ in v_.items()}}
             try:
-                m["feeds"] = {k: round(v, 6) for k, v in pad_currents(b, facts).items()}
+                nb = b
+                if a.netlist:                   # the board whose netlist carries the loads (a stage judged alone has none)
+                    import glob as _glob
+                    hits = sorted(_glob.glob(a.netlist.format(board=board)))
+                    if not hits:
+                        raise FileNotFoundError(f"--netlist: no file matches {a.netlist.format(board=board)}")
+                    nb = load(hits[-1])
+                m["feeds"] = {k: round(v, 6) for k, v in pad_currents(nb, facts).items()}
             except Exception as e:  # noqa: BLE001 - no DC plan: the module states no currents (reported)
                 m["feeds"], m["feeds_error"] = {}, f"{type(e).__name__}: {e}"
             f = out / board / f"{tag}.t{mem['trial']}.module.json"

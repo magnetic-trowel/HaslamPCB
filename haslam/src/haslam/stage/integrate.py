@@ -336,6 +336,7 @@ class StagePose:
         from haslam.route.critical_recheck import pad_poly
         from haslam.stage.resources import Demand, clearance, copper_layers
         self.board, self.module, self.exclude = board, module, set(exclude)
+        self._legal = {}
         self.anchor = (module.get("anchor") or {}).get("ref")
         self.immovable = set(immovable)
         self.a = a = next((f for f in board.footprints if f.ref == self.anchor), None)
@@ -453,6 +454,12 @@ class StagePose:
         return affinity.affine_transform(g, self.mat(*pose))
 
     def legal(self, pose):
+        key = (round(pose[0], 4), round(pose[1], 4), pose[2] % 360.0)
+        if key not in self._legal:
+            self._legal[key] = self._legal_at(pose)
+        return self._legal[key]
+
+    def _legal_at(self, pose):
         M = self.mat(*pose)
         from shapely import affinity
         tr = lambda g: affinity.affine_transform(g, M)
@@ -639,16 +646,17 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
     |---|---|---|
     | per-pad load currents, source | yes | feeds: the evaluator's DC plan under the judged loads (feed_currents) |
     | the variant's judged terms (stage watts, each limit's u) | yes | variant_vector, each limit its own objective |
-    | copper area per layer | yes | area.<layer>: stage copper with clearance, plus the feed strip |
+    | copper area | yes | area: the stage's copper with clearance over all layers, plus the feed strip (one objective: per-layer axes pulled the pick) |
     | routing demand of the placement | yes | displaced (haslam.stage.resources.Demand); read again on the placement made around each judged candidate |
     | immovable parts, outline, fixed copper | yes | StagePose.legal: the only hard filter |
+    | junction temperature, the parts' temperature loss | not at the decision | a stage judged alone has no thermal judgement (its own copper is its only heat sink), and the placed-board judge runs before routing, without the DC and heat bands: thermal is read on the delivered board only (the scoreboard), and the heat knobs (thermal vias, spreading copper) are whatever the variant carries |
     | planes under the pose, victims, cables, heat neighbours | by the judge only | no fast model here agrees with the evaluator by construction; the shortlist is judged on the placed board (judge) |
     | corners of the uncertain facts | by the judge only | the judged limits are distributions over the corners (typ, CVaR20, worst, share over 1); the menu's limits are the search's worst-corner numbers |
 
     Objectives of a candidate, each in its own unit and lower is better (names as haslam.stage.front.vector's):
     W.stage; W.feed (I^2 R between the stage's terminals at the pose and the fixed ends of its DC path, in the feed
-    mode); u.<limit>; area.<layer> (mm^2); displaced (mm^2 of the other nets' routing displaced by the stage and its
-    feed strips). Nothing is summed and no limit is
+    mode); u.<limit>; area (mm^2 of copper with clearance, all layers); displaced (mm^2 of the other nets' routing
+    displaced by the stage and its feed strips). Nothing is summed and no limit is
     a gate: only dominance prunes (non_dominated; `resolution`: the judge's spread per objective), first among a
     variant's poses on the pose's own objectives (pose_front), then among all candidates on all. Geometric legality
     is the only hard filter. banned: {cell: variants not to take}; exclude: a held stage's own locked vias;
@@ -678,9 +686,8 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             if sp.legal(sp.placed) and not sp.exact(sp.placed):
                 row["as_placed"] = dict(feed_W=sp.feed(sp.placed, "track"), room_mm2=round(sp.room(sp.placed, "track"), 4))
             for q in pf:
-                obj = dict(vv, **{"W.feed": q["feed_W"], "displaced": q["room_mm2"]})
-                for l, a_ in area.items():
-                    obj[f"area.{l}"] = a_ + (q["feed_area_mm2"] if l == sp.layer else 0.0)
+                obj = dict(vv, **{"W.feed": q["feed_W"], "displaced": q["room_mm2"],
+                                  "area": sum(area.values()) + q["feed_area_mm2"]})
                 cands.append(dict(cell=cell, module=name, path=str(f), port_class=row["port_class"],
                                   pose=[round(q["pose"][0], 4), round(q["pose"][1], 4), q["pose"][2]],
                                   moved_mm=round(q["moved_mm"], 2), feed_mode=q["feed_mode"], obj=obj, _sp=sp, _m=m))
@@ -717,7 +724,7 @@ def shortlist(fr, k):
 # Objectives that compose by arithmetic (a candidate's value is the sum of its parts' and needs no judge on the placed
 # board) against those the pose changes through its surroundings (pickup at the victims near it, the planes under the
 # stage, cables, heat neighbours): only the latter need the placed-board judge to be settled.
-MONOTONE = ("W.stage", "W.feed", "area.", "displaced")
+MONOTONE = ("W.stage", "W.feed", "area", "displaced")
 
 
 def interaction(key):
@@ -774,7 +781,7 @@ def public(c):
     return {k: v for k, v in c.items() if not k.startswith("_")}
 
 
-def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambda *a: None):
+def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_supply=None, log=lambda *a: None):
     """The real evaluator's objectives of one cell on a board, in a window: dict(obj, limits, state, notes, s,
     peak_rss_gb).
 
@@ -786,7 +793,10 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambd
     part_temp_W, the variant's own parts' temperature loss as the search judged it, when given), u.<name> (per
     limit the CVaR20 over the corner samples of the worst of its observations: each term with its own corners).
     limits: per limit dict(typ, cvar20, worst, over: the share of corners above the bound, value: the typical
-    physical value, n). s, peak_rss_gb: the call's time and the process's peak resident memory after it."""
+    physical value, n). own_supply: a label prefix ("supply:<controller>:<input net>"): supply observations of the
+    cell's own controller on its own input net are left out (the same volts as the overshoot, read a second time as
+    a victim of its own cell: an evaluator artifact, reported in dropped_observers until it is fixed there).
+    s, peak_rss_gb: the call's time and the process's peak resident memory after it."""
     import resource
     import time
     from haslam.excite.evaluate import evaluate
@@ -809,11 +819,15 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambd
             obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
     ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
     limits = {}
+    dropped = []
     for name, ns in v["limits"].items():
         if name == "temp.junction":
             continue
         best = None
         for n in ns:
+            if name == "supply" and own_supply and n["label"].startswith(own_supply):
+                dropped.append(n["label"])          # the controller's own input pin as a victim of its own cell
+                continue
             o = raw.get((ids.get(name, name), n["label"]))
             us = sorted(u for u in ((o or {}).get("u") or [n["u_typ"], n["u_worst"]]) if u is not None)
             if not us:
@@ -826,7 +840,7 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambd
         if best is not None:
             limits[name] = dict(best, n=len(ns))
             obj[f"u.{name}"] = best["cvar20"]
-    return dict(obj=obj, limits=limits, state=(v.get("cell_row") or {}).get("state"),
+    return dict(obj=obj, limits=limits, state=(v.get("cell_row") or {}).get("state"), dropped_observers=dropped,
                 notes=(ev.get("notes") or [])[:8], s=round(time.time() - t0, 1),
                 peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
 

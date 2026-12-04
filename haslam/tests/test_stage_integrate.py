@@ -253,7 +253,7 @@ def test_a_crowded_placement_keeps_the_leaner_variant_on_the_front_an_empty_one_
     rooms = {m: min(c["obj"]["displaced"] for c in fr["front"] if c["module"] == m) for m in ("a.module.json", "a.lean.module.json")}
     assert rooms["a.module.json"] - rooms["a.lean.module.json"] > 1.0
     assert {c["module"] for c in fr["front"]} == {"a.module.json", "a.lean.module.json"}
-    assert all(k in fr["front"][0]["obj"] for k in ("W.stage", "W.feed", "displaced", "area.F.Cu"))
+    assert all(k in fr["front"][0]["obj"] for k in ("W.stage", "W.feed", "displaced", "area"))
     # a variant that was not held is left out
     fr = _front(_variant_board(False), menu, banned={"cell:buck:U1": {"a.module.json"}})
     assert {c["module"] for c in fr["front"]} == {"a.lean.module.json"}
@@ -276,9 +276,9 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     # the intent can move the aspirations: more overshoot margin wanted, 60 mW accepted for it
     i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W.stage": 0.060})
     assert fr[i]["module"] == "margin, lossy"
-    # point estimates decide; a tie threshold only when a caller asks for one
+    # point estimates decide: a difference within the judge's noise is still the better guess
     near = [c("a", 0.0200, 0.95, 2.0), c("b", 0.0201, 0.95, 2.0)]
-    assert len(SI.non_dominated(near)) == 1 and len(SI.non_dominated(near, {"W.stage": 0.01})) == 2      # 1 %: a fraction
+    assert [x["module"] for x in SI.non_dominated(near)] == ["a"]         # 0.5 % better is the better guess
 
 
 def test_shortlist_is_spread_along_the_front():
@@ -353,7 +353,7 @@ def test_feed_copper_is_a_freedom_with_its_own_objectives():
         by.setdefault(c["feed_mode"], []).append(c)
     assert set(by) >= {"track", "need"}
     lo = lambda m, k: min(c["obj"][k] for c in by[m])
-    assert lo("need", "W.feed") < lo("track", "W.feed") and lo("need", "area.F.Cu") > lo("track", "area.F.Cu")
+    assert lo("need", "W.feed") < lo("track", "W.feed") and lo("need", "area") > lo("track", "area")
     assert SI.feed_width("track", 3.0, 10.0, 0.2) == 0.2 < SI.feed_width("need", 3.0, 10.0, 0.2) < SI.feed_width("full", 3.0, 10.0, 0.2) == 10.0
 
 
@@ -406,4 +406,4 @@ def test_the_judge_is_needed_only_where_an_interaction_term_can_differ():
     c = lambda mod, pose, mode: dict(module=mod, pose=pose, feed_mode=mode)
     assert not SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [1.0, 2.0, 0.0], "need")])    # feed copper only
     assert SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [5.0, 2.0, 0.0], "track")])        # another pose
-    assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W.stage", "W.feed", "area.F.Cu", "displaced"))
+    assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W.stage", "W.feed", "area", "displaced"))
