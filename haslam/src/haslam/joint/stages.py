@@ -88,6 +88,7 @@ STAGE_KEYS = frozenset({
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
     "stage_feed_copper",  # 1: the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
                           # soft feed pours from the held stage to its source and loads, integrate.feed_copper)
+    "stage_disagreement", # JSON file {cell: {objective: value}}: the default flow's judged vector (the pick's scales)
     "stage_judge",        # K > 0: K candidates spread along the front are held, placed around and judged by the
                           # evaluator before the pick (one cell; costs K placements and K evaluations)
     # evaluation
@@ -282,6 +283,13 @@ class HaslamStages:
         modes = SI.FEED_MODES if self.opts.get("stage_feed_copper") else ("track",)
         K = int(self.opts.get("stage_judge") or 0)
         banned, why_not, cells_rep, state = {}, {}, {}, None
+        dis = None                              # {cell: objective vector} of the default flow, for the pick's scales
+        if self.opts.get("stage_disagreement"):
+            import json
+            try:
+                dis = json.loads(Path(str(self.opts["stage_disagreement"])).read_text())
+            except (OSError, ValueError) as e:
+                self.stage_report["disagreement_error"] = f"{type(e).__name__}: {e}"
 
         def decide():
             """The composed pick of every cell, in turn: ([candidate], {cell: front})."""
@@ -293,7 +301,7 @@ class HaslamStages:
                     why_not[cell] = ["no candidate has a legal pose on this board"] + [
                         f"{v['module']}: {v.get('why')}" for v in fr["variants"] if v.get("why")]
                     continue
-                i, prep = SI.pick(fr["front"])
+                i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell))
                 c = fr["front"][i]
                 fr["pick"] = dict(index=i, **prep)
                 picks.append(c)
@@ -319,12 +327,20 @@ class HaslamStages:
                 cells_rep[cell] = dict(considered=fr["considered"], variants=fr["variants"],
                                        front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"), judged=None)
             one = len(menu) == 1 and len(picks) == 1 and len(fronts[picks[0]["cell"]]["front"]) > 1
+            short = []
             if K > 0 and one:
                 cell = picks[0]["cell"]
                 fr = fronts[cell]["front"]
                 short = SI.shortlist(fr, K)
                 if not any(c is picks[0] for c in short):
                     short[-1] = picks[0]
+                if not SI.needs_judge(short):
+                    cells_rep[cell]["judged"] = dict(
+                        candidates=[], pick=None,
+                        skipped="the shortlist is one variant at one pose (feed copper only): nothing the placed "
+                                "board could change; the composed pick stands")
+                    short = []
+            if short:
                 facts = next((m.get("facts") for _f, m in menu[cell] if m.get("facts")), None)
                 judged, kept = [], []
                 for n, c in enumerate(short):
@@ -360,7 +376,7 @@ class HaslamStages:
                 if kept:
                     jc = [k_[0] for k_ in kept]
                     jf = SI.non_dominated(jc)
-                    i, prep = SI.pick(jf)
+                    i, prep = SI.pick(jf, disagreement=(dis or {}).get(cell))
                     win = next(k_ for k_ in kept if k_[0] is jf[i])
                     for row in jc:
                         row["on_judged_front"] = any(row is x for x in jf)

@@ -400,3 +400,10 @@ def test_a_variant_carries_its_objectives_apart():
     v = SI.variant_vector(dict(judged=dict(stage_W=0.01, limit_u=dict(overshoot=1.3, pickup=0.2))))
     assert v == {"W.stage": 0.01, "u.overshoot": 1.3, "u.pickup": 0.2}       # over a bound: a value, not a verdict
     assert SI.variant_vector(dict(objectives=["watts"], values=[0.03])) == {"W.stage": 0.03}
+
+
+def test_the_judge_is_needed_only_where_an_interaction_term_can_differ():
+    c = lambda mod, pose, mode: dict(module=mod, pose=pose, feed_mode=mode)
+    assert not SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [1.0, 2.0, 0.0], "need")])    # feed copper only
+    assert SI.needs_judge([c("a", [1.0, 2.0, 0.0], "track"), c("a", [5.0, 2.0, 0.0], "track")])        # another pose
+    assert SI.interaction("u.pickup") and not any(SI.interaction(k) for k in ("W.stage", "W.feed", "area.F.Cu", "displaced"))
