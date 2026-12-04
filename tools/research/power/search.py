@@ -996,7 +996,7 @@ def main(argv=None):
         from haslam.stage import front as FR
         legal = [(f"t{r['trial']}", r) for r in sorted(by_trial.values(), key=lambda r: r["trial"])
                  if r.get("fidelity") == "full" and r.get("cost_W") is not None and r.get("drc_excess", 1) == 0]
-        full_front = FR.summarize(legal, yard=None if free or not ref else ref, batch=a.batch)
+        full_front = FR.summarize(legal, yard=None if free or not ref else ref, batch=a.batch, resolution=FR.RESOLUTION)
         from haslam.stage.library import context as _ctx
         json.dump(dict(board=a.board, cell=cell["id"], objectives=names, context=a.context,
                        k_dev=dict(typ=__import__("haslam.stage.terms", fromlist=["x"]).K_DEV,

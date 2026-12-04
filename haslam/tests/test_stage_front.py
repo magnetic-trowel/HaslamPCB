@@ -60,3 +60,19 @@ def test_vector_keeps_every_limit_apart_and_says_its_basis():
                     yard=dict(rec, limit_us=dict(rec["limit_us"], overshoot=[[2.0] * 5])), k_dev=2.0)
     assert [m["name"] for m in s["members"]] == ["t0", "t1"] and s["yardstick"]["state"] == "dominated"
     assert s["pick"]["name"] in ("t0", "t1") and s["growth_per_batch"] == [2]
+
+
+def test_a_disagreement_point_scales_the_pick_and_gives_the_nash_pick():
+    """Scaled by the sampled nadir, one absurd trial (W 100) flattens the W axis and moves the pick; scaled by a
+    disagreement point (the default flow's stage) it cannot. A member worse than d on an axis stays a candidate."""
+    front = [{"W": 1.0, "u": 3.0}, {"W": 2.0, "u": 1.5}, {"W": 3.0, "u": 1.0}]
+    d = {"W": 4.0, "u": 4.0}
+    i0, d0 = F.pick(front, {"u": 1.0}, disagreement=d)
+    wild = front + [{"W": 100.0, "u": 0.9}]
+    assert F.pick(wild, {"u": 1.0})[0] != F.pick(front, {"u": 1.0})[0]              # the sampled nadir moved it
+    i1, d1 = F.pick(wild, {"u": 1.0}, disagreement=d)
+    assert i1 == i0 == 1 and d1["scale"] == "disagreement point"
+    assert d1["scaled"]["W"] == pytest.approx((2.0 - 1.0) / (4.0 - 1.0))            # (f - aspiration) / (d - ideal)
+    assert d1["nash"] == 1                                                          # (4-2)(4-1.5) = 5 is the largest
+    assert F.pick(front, {"u": 1.0}, disagreement={"W": 0.5, "u": 0.5})[1]["nash"] is None   # nobody improves on d
+    assert F.pick(front, {"u": 1.0})[1]["nash"] is None and F.pick(front, {"u": 1.0})[1]["scale"] == "front nadir"

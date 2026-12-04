@@ -445,7 +445,7 @@ def report(a):
               f"{len(g['front'])}; {g['front_outside_binary_feasible']} | {m_(g['lowest_watts'])} | "
               f"{m_(g['lowest_limits'])} | {len(g['better_than_human_on_both'])} of {len(g['front'])} |")
     print(f"\nFull-vector fronts (front.py; K_DEV {a.k_graded:g}; every limit its own objective, u = worst corner as "
-          f"stored; strict dominance, the judge's resolution is not measured; pick = reference point with each limit at "
+          f"stored; dominance beyond the judge's measured resolution (haslam.stage.front.RESOLUTION); pick = reference point with each limit at "
           f"its bound):\n")
     print("| board.cell | front n / judged | added per batch (last 4) | pick (binary pick; same?) | pick binds on | "
           "pick's limits above 1 | knee | yardstick vs front (better on) | W to fix overshoot by a slower edge: pick, "
@@ -534,7 +534,8 @@ def reprice(par, rows, k_dev):
                               "null and no exchange rate in that unit follows from this file"))
     from haslam.stage import front as FR
     par = dict(par, objectives=objectives, port_classes=S.port_classes(full), legal=len(feas),
-               front=FR.summarize([(f"t{r['trial']}", r) for r in sorted(feas, key=lambda r: r["trial"])], k_dev=k_dev),
+               front=FR.summarize([(f"t{r['trial']}", r) for r in sorted(feas, key=lambda r: r["trial"])], k_dev=k_dev,
+                                  resolution=FR.RESOLUTION),
                limits=dict(reading="graded, not a gate: 'limits' = haslam.stage.terms.graded of overshoot, pickup, "
                                    "temp.junction; every member lists the limits above 1 (exceeded)",
                            graded=list(S.OTHER), emission_objective=list(S.EMISSION),
@@ -559,6 +560,8 @@ def reprice_cmd(a):
             (out / pj.name).write_text(pj.read_text())
             continue
         rows = [json.loads(l) for l in open(tp)]
+        last = {r["trial"]: r for r in rows if isinstance(r.get("trial"), int)}     # a restarted job logs a trial twice
+        rows = [r for r in rows if not isinstance(r.get("trial"), int)] + [last[t] for t in sorted(last)]
         if a.ports:                                   # port geometry of stored boards that have none (geometry only)
             from haslam.board.kicad_file import load
             from haslam.circuit.brief import build

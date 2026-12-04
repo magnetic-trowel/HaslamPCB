@@ -23,7 +23,12 @@ mm^2 per layer). Nothing here weighs one objective against another:
 """
 import math
 
-RESOLUTION = {}  # measured judge noise per objective, as fractions (tools/research/power/judge_noise.py); {} = strict
+# The judge's measured resolution per objective, as a fraction of the value: the largest half-range over 6 sub-pitch
+# shifts of the mesh under one unchanged stage, on 4 stage-alone cells at the evaluator's 0.25 mm pitch
+# (tools/research/power/judge_noise.py, 2026-12-04): total watts 2.0-3.1 %, stage watts (K_DEV 2) 1.6-10.6 %, DC copper
+# 1.4-2.5 %, overshoot and supply u 3.9-14.6 % (the smallest loop, 0.19 nH, moves most). Pickup, junction temperature
+# and cable CM were not on those boards: they take the measured u figure until measured. Areas are geometry: exact.
+RESOLUTION = {"W.stage": 0.106, "W.own": 0.025, "W.rest": 0.025, "W.total": 0.031, "u": 0.146}
 RHO = 1e-3      # the augmentation of the Chebyshev form: a tie-break that keeps the pick Pareto-optimal, not a weight
 
 
@@ -64,20 +69,35 @@ def scales(front, keys):
     return ideal, nadir
 
 
-def pick(front, aspiration=None, keys=None):
-    """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive)."""
-    keys = keys or keys_of(front)
+def pick(front, aspiration=None, keys=None, disagreement=None):
+    """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive).
+
+    disagreement: a vector judged the same way (the default flow's stage, a stated baseline). Given, each objective
+    is scaled by (d_i - ideal_i) instead of the front's sampled (nadir_i - ideal_i) (Kalai-Smorodinsky form: one
+    absurd trial cannot move the pick); a member worse than d on an axis is allowed (its scaled value exceeds 1 past
+    the aspiration), an axis on which d is not worse than the ideal has no scale and takes no part. detail["nash"] is
+    then the Nash-product pick: the member maximising prod(d_i - f_i) among those better than d on every scaled axis
+    (None if there is none)."""
+    keys = keys or keys_of(front + ([disagreement] if disagreement else []))
     ideal, nadir = scales(front, keys)
+    far = {k: _v(disagreement, k) for k in keys} if disagreement else nadir
     asp = {k: (aspiration or {}).get(k, ideal[k]) for k in keys}
+    live = [k for k in keys if far[k] > ideal[k]]
     best, detail = None, None
     for i, p in enumerate(front):
-        s = {k: (_v(p, k) - asp[k]) / (nadir[k] - ideal[k]) for k in keys if nadir[k] > ideal[k]}
+        s = {k: (_v(p, k) - asp[k]) / (far[k] - ideal[k]) for k in live}
         val = (max(s.values()) + RHO * sum(s.values())) if s else 0.0
         if best is None or val < best[1]:
             best = (i, val)
             detail = dict(value=val, binding=max(s, key=s.get) if s else None, scaled=s)
-    return best[0], dict(detail, aspiration=asp, ideal=ideal, nadir=nadir,
-                         flat=[k for k in keys if nadir[k] <= ideal[k]])
+    nash = None
+    if disagreement and live:
+        gains = [(math.prod(far[k] - _v(p, k) for k in live), i) for i, p in enumerate(front)
+                 if all(_v(p, k) < far[k] for k in live)]
+        nash = max(gains)[1] if gains else None
+    return best[0], dict(detail, aspiration=asp, ideal=ideal, nadir=nadir, flat=[k for k in keys if k not in live],
+                         scale="disagreement point" if disagreement else "front nadir",
+                         disagreement=far if disagreement else None, nash=nash)
 
 
 def knee(front, keys=None):
@@ -181,9 +201,10 @@ def clean(v):
     return {k: x for k, x in v.items() if not k.startswith("_")}
 
 
-def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True):
+def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True, disagreement=None):
     """The front of judged, legal records with its pick, knee, neighbours, growth and the yardstick's relation.
-    recs: [(name, record)] in judged order; yard: a record or None."""
+    recs: [(name, record)] in judged order; yard: a record or None (a point only, never the pick's scale);
+    disagreement: a record judged the same way, passed to pick as its disagreement point."""
     names = [n for n, _ in recs]
     vecs = [clean(vector(r, k_dev, layers)) for _, r in recs]
     if not vecs:
@@ -192,13 +213,16 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     idx = archive(vecs, resolution, keys)
     front = [vecs[i] for i in idx]
     asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
-    pi, det = pick(front, asp, keys)
+    dv = clean(vector(disagreement, k_dev, layers)) if disagreement else None
+    pi, det = pick(front, asp, keys, dv)
     ki = knee(front, keys)
     nb = neighbours(front, pi, keys)
     out = dict(objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),
                members=[dict(name=names[i], vector=vecs[i]) for i in idx],
                pick=dict(name=names[idx[pi]], vector=front[pi], binding=det["binding"], value=det["value"],
                          aspiration=det["aspiration"], ideal=det["ideal"], nadir=det["nadir"], flat=det["flat"],
+                         scale=det["scale"], disagreement=det["disagreement"],
+                         nash=None if det["nash"] is None else names[idx[det["nash"]]],
                          exceeds={k: front[pi][k] for k in keys if k.startswith("u.") and _v(front[pi], k) > 1.0}),
                knee=None if ki is None else dict(name=names[idx[ki]], vector=front[ki]),
                neighbours={k: dict(name=names[idx[v["member"]]], delta=v["delta"], per_unit=v["per_unit"])
