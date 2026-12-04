@@ -2472,8 +2472,14 @@ def _med(xs):
 
 
 def _q(xs, p):
+    """The p-quantile by linear interpolation between order statistics (as statistics.median at p = 0.5 and
+    numpy's default). xs[int(p n)] returned the maximum as p90 for every n <= 10."""
     xs = sorted(x for x in xs if x is not None)
-    return xs[min(len(xs) - 1, int(p * len(xs)))] if xs else None
+    if not xs:
+        return None
+    h = p * (len(xs) - 1)
+    i = int(h)
+    return xs[i] if i + 1 >= len(xs) else xs[i] + (h - i) * (xs[i + 1] - xs[i])
 
 
 def _f(x, nd=3):
