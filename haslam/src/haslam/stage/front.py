@@ -77,15 +77,15 @@ def confidence(a, b, keys=None, noise=None, paired=False):
     return out
 
 
-def p_pick_holds(front, i, others, aspiration, keys, far, ideal, noise=None, n=4000, seed=0):
+def p_pick_holds(front, i, others, aspiration, keys, span, noise=None, n=4000, seed=0):
     """[P(member i's achievement value is truly no worse than each of `others`)]: Monte Carlo over the noise model
     (independent errors), the pick's own scales and aspirations held fixed."""
     import random
     rng = random.Random(seed)
-    live = [k for k in keys if far[k] > ideal[k]]
+    live = [k for k in keys if k in span]
 
     def val(p):
-        s = [((_v(p, k) * (1.0 + rng.gauss(0.0, sigma(noise, k)))) - aspiration[k]) / (far[k] - ideal[k]) for k in live]
+        s = [((_v(p, k) * (1.0 + rng.gauss(0.0, sigma(noise, k)))) - aspiration[k]) / span[k] for k in live]
         return (max(s) + RHO * sum(s)) if s else 0.0
     out = []
     for o in others:
@@ -106,41 +106,61 @@ def scales(front, keys):
     return ideal, nadir
 
 
-def pick(front, aspiration=None, keys=None, disagreement=None):
-    """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive).
+def spans(front, keys, disagreement=None):
+    """({axis: span}, {axis: which scale}) the pick divides each axis by. A limit ratio u.<limit> has a physical scale
+    of its own, its bound: span 1 (one whole bound), whatever the front's spread of it. An axis without one relative
+    to the others (watts, area, displaced routing) takes the disagreement point's distance from the front's ideal when
+    one is given, else the front's own ideal-to-nadir range; an axis with no span takes no part."""
+    ideal, nadir = scales(front, keys)
+    sp, why = {}, {}
+    for k in keys:
+        if k.startswith("u."):
+            sp[k], why[k] = 1.0, "its bound"
+        elif disagreement is not None:
+            sp[k], why[k] = _v(disagreement, k) - ideal[k], "disagreement point - front ideal"
+        else:
+            sp[k], why[k] = nadir[k] - ideal[k], "front nadir - front ideal"
+    return {k: v for k, v in sp.items() if v > 0}, why
 
-    disagreement: a vector judged the same way (the default flow's stage, a stated baseline). Given, each objective
-    is scaled by (d_i - ideal_i) instead of the front's sampled (nadir_i - ideal_i) (Kalai-Smorodinsky form: one
-    absurd trial cannot move the pick); a member worse than d on an axis is allowed (its scaled value exceeds 1 past
-    the aspiration), an axis on which d is not worse than the ideal has no scale and takes no part. detail["nash"] is
-    then the Nash-product pick: the member maximising prod(d_i - f_i) among those better than d on every scaled axis
-    (None if there is none). Point estimates decide; p_pick_holds gives the confidence."""
+
+def pick(front, aspiration=None, keys=None, disagreement=None):
+    """(index, detail) of the reference-point pick among `front` (a list of vectors, normally an archive in the
+    pick's space: pick_space).
+
+    s_i = (f_i - a_i) / span_i, value = max s + RHO sum s (augmented Chebyshev). Aspirations: a limit at its bound
+    (u = 1) or what `aspiration` gives, everything else at the front's ideal. Spans: spans() (a limit's bound; else
+    the disagreement point's distance, Kalai-Smorodinsky form, or the front's range). disagreement: a vector judged
+    the same way (the default flow's stage, a stated baseline); a member worse than it on an axis is allowed.
+    detail["nash"] is then the Nash-product pick: the member maximising prod(d_i - f_i) among those better than d on
+    every axis d is worse than the ideal on (None if there is none). Point estimates decide; p_pick_holds gives the
+    confidence. detail["scale_of"] says which scale each axis used."""
     keys = keys or keys_of(front + ([disagreement] if disagreement else []))
     ideal, nadir = scales(front, keys)
-    far = {k: _v(disagreement, k) for k in keys} if disagreement else nadir
+    sp, why = spans(front, keys, disagreement)
     asp = {k: (aspiration or {}).get(k, ideal[k]) for k in keys}
-    live = [k for k in keys if far[k] > ideal[k]]
+    live = [k for k in keys if k in sp]
     best, detail = None, None
     for i, p in enumerate(front):
-        s = {k: (_v(p, k) - asp[k]) / (far[k] - ideal[k]) for k in live}
+        s = {k: (_v(p, k) - asp[k]) / sp[k] for k in live}
         val = (max(s.values()) + RHO * sum(s.values())) if s else 0.0
         if best is None or val < best[1]:
             best = (i, val)
             detail = dict(value=val, binding=max(s, key=s.get) if s else None, scaled=s)
     nash = None
-    if disagreement and live:
-        gains = [(math.prod(far[k] - _v(p, k) for k in live), i) for i, p in enumerate(front)
-                 if all(_v(p, k) < far[k] for k in live)]
+    if disagreement:
+        dk = [k for k in keys if _v(disagreement, k) > ideal[k]]
+        gains = [(math.prod(_v(disagreement, k) - _v(p, k) for k in dk), i) for i, p in enumerate(front)
+                 if all(_v(p, k) < _v(disagreement, k) for k in dk)] if dk else []
         nash = max(gains)[1] if gains else None
     return best[0], dict(detail, aspiration=asp, ideal=ideal, nadir=nadir, flat=[k for k in keys if k not in live],
+                         span=sp, scale_of={k: why[k] for k in live},
                          scale="disagreement point" if disagreement else "front nadir",
-                         disagreement=far if disagreement else None, nash=nash, far=far)
+                         disagreement={k: _v(disagreement, k) for k in keys} if disagreement else None, nash=nash)
 
 
 def _ach(p, det, keys):
     """The achievement value of p under a pick's detail (its aspirations and scales)."""
-    live = [k for k in keys if det["far"][k] > det["ideal"][k]]
-    s = [(_v(p, k) - det["aspiration"][k]) / (det["far"][k] - det["ideal"][k]) for k in live]
+    s = [(_v(p, k) - det["aspiration"][k]) / det["span"][k] for k in keys if k in det["span"]]
     return (max(s) + RHO * sum(s)) if s else 0.0
 
 
@@ -256,6 +276,18 @@ def one_area(v):
     return out
 
 
+def pick_space(v):
+    """The vector the default pick works in: what physics already makes commensurable is one axis. Watts are watts:
+    W.stage + W.own + W.rest (or W.total) enter as "W" (a microwatt span on one part can then never decide); the
+    layers' areas as "area" (one_area). Limits stay apart, each on its own bound. Records and archives keep the full
+    vector."""
+    out = one_area({k: x for k, x in v.items() if not k.startswith("W.")})
+    w = [x for k, x in v.items() if k.startswith("W.") and x is not None]
+    if w:
+        out = dict(W=sum(w), **out)
+    return out
+
+
 def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True, disagreement=None):  # noqa: ARG001
     """The front of judged, legal records with its pick, knee, neighbours, growth and the yardstick's relation.
     recs: [(name, record)] in judged order; yard: a record or None (a point only, never the pick's scale);
@@ -268,22 +300,22 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
     idx = archive(vecs, resolution, keys)
     full_front = [vecs[i] for i in idx]
     # dominance in the full space (every layer its own axis); the pick, the knee and the trades with area as one axis
-    front = [one_area(v) for v in full_front]
-    full_keys, keys = keys, keys_of(front + ([one_area(clean(vector(yard, k_dev, layers)))] if yard else []))
+    front = [pick_space(v) for v in full_front]
+    full_keys, keys = keys, keys_of(front + ([pick_space(clean(vector(yard, k_dev, layers)))] if yard else []))
     asp = {k: 1.0 for k in keys if k.startswith("u.")}                      # each limit at its bound
-    dv = one_area(clean(vector(disagreement, k_dev, layers))) if disagreement else None
+    dv = pick_space(clean(vector(disagreement, k_dev, layers))) if disagreement else None
     pi, det = pick(front, asp, keys, dv)
     ki = knee(front, keys)
     nb = neighbours(front, pi, keys)
     others = sorted({v["member"] for v in nb.values()})
-    hold = dict(zip(others, p_pick_holds(front, pi, [front[j] for j in others], det["aspiration"], keys, det["far"],
-                                         det["ideal"])))
+    hold = dict(zip(others, p_pick_holds(front, pi, [front[j] for j in others], det["aspiration"], keys, det["span"])))
     runner = min((j for j in range(len(front)) if j != pi), default=None, key=lambda j: _ach(front[j], det, keys))
     out = dict(objectives=full_keys, pick_objectives=keys, basis=vector(recs[0][1], k_dev)["_basis"], judged=len(vecs),
                members=[dict(name=names[i], vector=vecs[i]) for i in idx],
                pick=dict(name=names[idx[pi]], vector=front[pi], binding=det["binding"], value=det["value"],
                          aspiration=det["aspiration"], ideal=det["ideal"], nadir=det["nadir"], flat=det["flat"],
-                         scale=det["scale"], disagreement=det["disagreement"],
+                         scale=det["scale"], scale_of=det["scale_of"], scaled=det["scaled"],
+                         disagreement=det["disagreement"],
                          nash=None if det["nash"] is None else names[idx[det["nash"]]],
                          exceeds={k: front[pi][k] for k in keys if k.startswith("u.") and _v(front[pi], k) > 1.0}),
                knee=None if ki is None else dict(name=names[idx[ki]], vector=front[ki]),
@@ -297,18 +329,17 @@ def summarize(recs, yard=None, k_dev=None, batch=2, resolution=None, layers=True
                dominance="strict, on the point estimates")
     if runner is not None:
         out["pick"]["runner_up"] = dict(name=names[idx[runner]], p_pick_holds=p_pick_holds(
-            front, pi, [front[runner]], det["aspiration"], keys, det["far"], det["ideal"])[0])
+            front, pi, [front[runner]], det["aspiration"], keys, det["span"])[0])
     if dv is not None:
         out["pick"]["vs_disagreement"] = dict(per_objective=confidence(front[pi], dv, keys), p_pick_holds=p_pick_holds(
-            front, pi, [dv], det["aspiration"], keys, det["far"], det["ideal"])[0])
+            front, pi, [dv], det["aspiration"], keys, det["span"])[0])
     if yard:
         yv_full = clean(vector(yard, k_dev, layers))
         rel = relation(yv_full, full_front, full_keys, resolution)
-        yv = one_area(yv_full)
+        yv = pick_space(yv_full)
         out["yardstick"] = dict(vector=yv, state=rel["state"], best_on=rel["best_on"], worst_on=rel["worst_on"],
                                 p_pick_better_per_objective=confidence(front[pi], yv, keys),
-                                p_pick_holds=p_pick_holds(front, pi, [yv], det["aspiration"], keys, det["far"],
-                                                          det["ideal"])[0],
+                                p_pick_holds=p_pick_holds(front, pi, [yv], det["aspiration"], keys, det["span"])[0],
                                 dominated_by=[names[idx[j]] for j in rel["dominated_by"]],
                                 dominates=[names[idx[j]] for j in rel["dominates"]])
     return out

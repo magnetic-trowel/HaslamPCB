@@ -15,12 +15,15 @@ def test_only_dominance_prunes_and_a_limit_above_one_is_not_a_gate():
 def test_reference_point_pick_reaches_a_non_convex_member_and_states_why():
     # a concave front: a weighted sum of W and u would only ever pick an end; the middle member is closest to the
     # aspiration (u at its bound, W at the front's ideal) in the front's own scale
-    front = [{"W": 1.0, "u.overshoot": 3.0}, {"W": 2.2, "u.overshoot": 2.2}, {"W": 3.0, "u.overshoot": 1.0}]
+    front = [{"W": 1.0, "u.overshoot": 2.0}, {"W": 1.6, "u.overshoot": 1.75}, {"W": 3.0, "u.overshoot": 1.0}]
     for w in (0.01, 0.5, 0.99):
         assert min(range(3), key=lambda i: w * front[i]["W"] / 2 + (1 - w) * front[i]["u.overshoot"] / 2) in (0, 2)
     i, d = F.pick(front, {"u.overshoot": 1.0})
     assert i == 1 and d["aspiration"] == {"W": 1.0, "u.overshoot": 1.0}
-    assert d["ideal"]["W"] == 1.0 and d["nadir"]["u.overshoot"] == 3.0 and d["binding"] in ("W", "u.overshoot")
+    assert d["ideal"]["W"] == 1.0 and d["nadir"]["u.overshoot"] == 2.0 and d["binding"] in ("W", "u.overshoot")
+    # a limit is scaled by its bound (one whole bound = 1), watts by the front's range: each says which
+    assert d["span"] == {"W": 2.0, "u.overshoot": 1.0}
+    assert d["scale_of"] == {"W": "front nadir - front ideal", "u.overshoot": "its bound"}
     # an aspiration the intent moves (more margin matters here) moves the pick; no weight was stated
     assert F.pick(front, {"u.overshoot": 0.2, "W": 3.0})[0] == 2
     # an objective on which the front is flat has no scale and takes no part
@@ -70,6 +73,7 @@ def test_a_disagreement_point_scales_the_pick_and_gives_the_nash_pick():
     i1, d1 = F.pick(wild, {"u": 1.0}, disagreement=d)
     assert i1 == i0 == 1 and d1["scale"] == "disagreement point"
     assert d1["scaled"]["W"] == pytest.approx((2.0 - 1.0) / (4.0 - 1.0))            # (f - aspiration) / (d - ideal)
+    assert d1["scale_of"]["W"] == "disagreement point - front ideal"
     assert d1["nash"] == 1                                                          # (4-2)(4-1.5) = 5 is the largest
     assert F.pick(front, {"u": 1.0}, disagreement={"W": 0.5, "u": 0.5})[1]["nash"] is None   # nobody improves on d
     assert F.pick(front, {"u": 1.0})[1]["nash"] is None and F.pick(front, {"u": 1.0})[1]["scale"] == "front nadir"
@@ -88,7 +92,7 @@ def test_noise_makes_no_ties_and_every_comparison_has_a_confidence():
     front = [{"W.stage": 1.0, "u.overshoot": 3.0}, {"W.stage": 2.0, "u.overshoot": 1.5}, {"W.stage": 3.0, "u.overshoot": 1.0}]
     i, d = F.pick(front, {"u.overshoot": 1.0})
     ps = F.p_pick_holds(front, i, [front[j] for j in range(3) if j != i], d["aspiration"], ["W.stage", "u.overshoot"],
-                        d["far"], d["ideal"])
+                        d["span"])
     assert all(0.5 < p <= 1.0 for p in ps)
 
 
@@ -97,6 +101,24 @@ def test_the_pick_takes_area_as_one_axis_and_the_archive_keeps_the_layers():
                                             resources=dict(taken_mm2={"F.Cu": f, "B.Cu": b})))
     s = F.summarize([rec(0, 0.010, 100.0, 5.0), rec(1, 0.010, 95.0, 20.0), rec(2, 0.020, 50.0, 5.0)], k_dev=1.0)
     assert [m["name"] for m in s["members"]] == ["t0", "t1", "t2"]           # t1 is not dominated: less F.Cu
-    assert "area.F.Cu" in s["objectives"] and s["pick_objectives"] == ["W.total", "u.overshoot", "area"]
+    assert "area.F.Cu" in s["objectives"] and s["pick_objectives"] == ["W", "u.overshoot", "area"]
     assert F.one_area({"W.total": 1.0, "area.F.Cu": 95.0, "area.B.Cu": 20.0}) == {"W.total": 1.0, "area": 115.0}
     assert s["pick"]["vector"]["area"] in (105.0, 55.0) and s["pick"]["name"] != "t1"   # in the pick's space t0 beats t1
+
+
+def test_commensurable_things_are_one_axis_and_a_limit_is_scaled_by_its_bound():
+    """Watts are watts: a microwatt spread of W.rest cannot decide a pick. A limit's scale is its bound: T_j 0.55 vs
+    0.65 is a tenth of a bound, overshoot 1.9 vs 1.1 eight tenths, whatever the front's spread of either."""
+    a = {"W.stage": 8.0e-3, "W.rest": 2.9e-7, "u.overshoot": 1.1, "u.temp.junction": 0.65, "area.F.Cu": 90.0, "area.B.Cu": 5.0}
+    b = {"W.stage": 8.0e-3, "W.rest": 1.5e-7, "u.overshoot": 1.9, "u.temp.junction": 0.55, "area.F.Cu": 90.0, "area.B.Cu": 5.0}
+    pa, pb = F.pick_space(a), F.pick_space(b)
+    assert set(pa) == {"W", "u.overshoot", "u.temp.junction", "area"} and pa["W"] == pytest.approx(8.00029e-3)
+    i, d = F.pick([pa, pb], {"u.overshoot": 1.0, "u.temp.junction": 1.0})
+    assert d["flat"] == ["area"] and d["span"]["u.overshoot"] == 1.0 and d["span"]["u.temp.junction"] == 1.0
+    # in the full space W.rest (b better by 0.14 uW) and T_j (b better by 0.1) outvote overshoot under range scaling:
+    # b. In the pick's space overshoot is 0.8 of a bound against 0.1 of one and W is one axis. W's own span here is
+    # that same 0.14 uW (the front has nothing else), so it still counts as a whole range: the weakness that remains
+    # without a disagreement point, on fronts whose watts hardly differ
+    assert d["scaled"]["u.overshoot"] == pytest.approx(0.1 if i == 0 else 0.9) and i in (0, 1)
+    dis = dict(pa, W=2 * pa["W"])
+    assert F.pick([pa, pb], {"u.overshoot": 1.0, "u.temp.junction": 1.0}, disagreement=dis)[0] == 0
