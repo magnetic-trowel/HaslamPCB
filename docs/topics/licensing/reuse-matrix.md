@@ -97,6 +97,22 @@ Licences verified from LICENSE files by the licensing survey, 2026-10-20 [P].
 | ELK / elkjs | EPL-2.0 OR GPL-3.0-or-later | IN (take it under GPL) |
 | azonenberg/pcb-checklist | BSD-3 | IN (quote with notice) |
 
+## Components used at HEAD (2026-12-03)
+
+| Component | How | Where |
+|---|---|---|
+| OR-Tools (CP-SAT), NumPy, SciPy (incl. its HiGHS `linprog`), Shapely 2 / GEOS | DEP | `haslam/pyproject.toml` |
+| numba | DEP, optional extra `fast` | `haslam/pyproject.toml` |
+| kicad-cli; SWIG `pcbnew` | PROC | `haslam/src/haslam/route/drc.py`, `haslam/src/haslam/board/pcbnew_io.py`, `bench/src/haslambench/tools.py` |
+| Freerouting: fork magnetic-trowel/freerouting (pin `bench/freerouting.ref`) for haslam's bridge, upstream release for the `freerouting` adapter | PROC, built outside the repository; one unmerged patch in `tools/research/routing/freerouting-patches/` | `haslam/src/haslam/route/freerouting.py`, `tools/research/routing/install_freerouting_fork.sh` |
+| TraceMaker | PROC, opt-in | [TraceMaker](#tracemaker) |
+| ngspice | PROC | `haslam/src/haslam/sim/ngspice.py` |
+| FastHenry | PROC, reference oracle in research scripts only | `tools/research/physics/ref_fasthenry.py` |
+| PCBWorld evaluation chain, PCBWorld-Engine (KiCad 9.0.8) | PROC, report-only scoring | `tools/research/pcbworld/` |
+| pyclipper, rtree | research micro-benchmarks only | `tools/research/solver-bench/geom_bench.py` |
+
+Every other row of this matrix (kipy, PNS bindings, KRT, Cypress, DREAMPlace, HiGHS/SCIP as direct dependencies, MonoSAT, Optuna, pyribs, PyTorch/JAX, NetworkX/rustworkx, PythonCDT, jagua-rs/sparrow, openEMS, Elmer, PySpice, scikit-rf, MCP SDKs): not used by any code in the repository.
+
 ## TraceMaker
 
 Read from its source tree at v0.12.1 = `db5950f4b8710d322ecaea3599077688a158ebfb` (2026-10-29), on 2026-11-21 [P]:

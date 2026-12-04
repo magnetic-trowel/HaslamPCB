@@ -6,7 +6,7 @@ Keys: REUSE 3.3, reuse lint, REUSE.toml, LICENSES/, SPDX header, cargo-deny, pip
 ## REUSE layout and headers
 
 - REUSE 3.3 rules [P] ([spec](https://reuse.software/spec-3.3/)): "Each License File MUST be placed in the LICENSES/ directory … named [by] the SPDX License Identifier"; "A Project MUST NOT include License Files for licenses under which none of the files in the Project are licensed"; "Each Covered File MUST have Licensing Information". `reuse` tool at 6.2.0. Topola = working REUSE example in this domain.
-- `LICENSES/` now: GPL-3.0-or-later, CC-BY-4.0, CDLA-Permissive-2.0, BSD-3-Clause (PCBWorld-derived suites). Add CC0-1.0 with the first rule pack and Apache-2.0 with the first weights (REUSE forbids unused licence files) [P/I].
+- `LICENSES/` now: GPL-3.0-or-later, CC-BY-4.0, CDLA-Permissive-2.0, BSD-3-Clause (PCBWorld-derived suites), Apache-2.0 (JLC CPL rotation table), CC-BY-SA-4.0 and KiCad-libraries-exception (KiCad library footprints and symbols), LicenseRef-EasyEDA-land-pattern. Add CC0-1.0 with the first rule pack (REUSE forbids unused licence files) [P/I]. No CI runs `reuse lint` and no `THIRD_PARTY_NOTICES.md` exists at HEAD (2026-12-03).
 - Every file gets SPDX headers or a `REUSE.toml` annotation; run `reuse lint` in CI [I].
 - Header for new source files: [LICENSING.md](../../../LICENSING.md#what-applies-to-what).
 - `REUSE.toml` (current state; the last matching table wins) [I]:

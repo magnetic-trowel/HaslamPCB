@@ -97,6 +97,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 | [physics-critics-validation](physics-critics-validation.md) | calibration, planted faults, gaming guards per critic | equivalent mutant, Ott slot fit |
 | [hot-loop-evaluation](hot-loop-evaluation.md) | how the evaluator measures a switching cell's hot loop: open cells at their caps, the per-cell window solve (L_loop, R_loop, overshoot), cap bodies left out | open cell, L_loop, R_loop, CELL_PITCH |
 | [converter-currents](converter-currents.md) | a converter's switch, inductor, input and ripple currents and duty by topology (buck, boost, inverting, 4-switch by region, SEPIC), with sources; where haslam uses each | I_sw, I_in, D, ΔI, haslam.physics.converter |
+| [physics-set-coverage](physics-set-coverage.md) | what `haslam.excite.evaluate` can score on the 213-board physics set, evaluator fixes, raster-shift noise, boards with nothing | coverage, pintypes, shifted raster |
 | [functional-evaluation](functional-evaluation.md) | whether a board works: ideal vs routed testbenches (`haslam.sim`) | capability, verdicts, rail_dc |
 | [verification-and-limits](verification-and-limits.md) | claims checked by independent methods, scopes, steelman of rules, falsification | PEECN filaments, steelman |
 | [validation-program](validation-program.md) | VOI-ranked measurement plan, VAL-1, floor census, kill criteria | VAL-1, EVPI, kill criteria |
@@ -108,6 +109,18 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 |---|---|---|
 | [cross-workstream-synthesis](cross-workstream-synthesis.md) | nine shared mathematical objects, convergences, synergies S1–S11, transfers | chained adjoints, ψ cut pricing |
 | [research-gaps](research-gaps.md) | ranked open problems, limits of the thesis | gap 1 ground truth, gap 2 slotted planes |
+
+## In code at HEAD (2026-12-03)
+
+| Package | Doc here | Research-only in this area (no code in `haslam/src`) |
+|---|---|---|
+| `haslam.physics.place_terms`, `_kernels`, `fastloop`, `priors`, `criteria` | [place-terms](place-terms.md) | |
+| `haslam.physics.exact` | [exact-physics-in-haslam](exact-physics-in-haslam.md) | placement-time FV thermal (removed 2026-11) |
+| `haslam.physics.converter` | [converter-currents](converter-currents.md) | |
+| `haslam.circuit` | [comprehension](comprehension.md) | schematic simulation, adjoint susceptibility ([schematic-to-physics](schematic-to-physics.md)) |
+| `haslam.em`, `haslam.excite`, `haslam.intent` | [hot-loop-evaluation](hot-loop-evaluation.md), [physics-set-coverage](physics-set-coverage.md); design in [architecture](../architecture/physics-engine-design.md) | physics core v2 and its API, passports, pcb-intent 0.3/0.4, operators and glyphs |
+| `haslam.sim` | [functional-evaluation](functional-evaluation.md) | |
+| — | | critic suite and mutation benchmark ([physics-critics](physics-critics.md)); rungs S, F3, F4 and the evaluator contract ([solver-ladder](solver-ladder.md#rungs-in-code-at-head-2026-12-03)) |
 
 ## Answers to the questions that started this
 
@@ -124,7 +137,7 @@ Thesis in one line: a circuit is Maxwell at zeroth order; layout adds correction
 ## Next steps (owned elsewhere)
 
 1. Measure first: LM coupon and both VAL-1 arms ([validation-program](validation-program.md#6-schedule), [validation-coupons](validation-coupons.md#9-ordering-and-use)).
-2. Build K1, K2, K4 on one real 4-layer board with the mutation benchmark (PC29) ([physics-core-v2](physics-core-v2.md#9-build-order-and-acceptance-tests)).
+2. Build K1, K2, K4 on one real 4-layer board with the mutation benchmark (PC29) ([physics-core-v2](physics-core-v2.md#9-build-order-and-acceptance-tests)). Not done in that form: `haslam.em` solves whole boards without K1, edit quotes or the mutation benchmark.
 3. Turn [derivation-audit-table](derivation-audit-table.md) rows into rule-pack records with board-computed regime predicates.
 4. Floor and G census on the qualified bench suite, as a separate report that never touches cp1/cpk.
 
