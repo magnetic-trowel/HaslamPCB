@@ -497,6 +497,39 @@ def test_a_board_whose_vias_have_their_default_drill_solves_at_dc(tmp_path):
     assert got["loss.copper"]["values"][0] > 0
 
 
+def test_copper_loss_is_split_by_the_net_of_the_copper(tmp_path):
+    """loss.copper's scope says where the DC loss is: W per net of the copper it flows in, the rest (via barrels) apart;
+    together they are the observation's typical value. A stage's own nets can then be read apart from the board's."""
+    from haslam.em import solve as ES
+    from haslam.em.kicad import BoardMesh
+    from haslam.excite import evaluate as E
+    from haslam.excite.beliefs import Param
+    b = _default_drill_board(tmp_path)
+    bm = BoardMesh(None, (5.0, 5.0, 25.0, 15.0), 0.25, b=b, fills={})
+    for t in ("J1.1", "J1.2", "U2.1", "U2.2"):
+        bm.pad(t)
+    net = ES.Network(bm.m)
+    op = ES.Operator(net)
+    pl = DC.Plan()
+    pl.grounds = {"GND"}
+    pl.pads = {"J1": [("1", "VBUS", "", ""), ("2", "GND", "", "")],
+               "U2": [("1", "VBUS", "power_in", "VDD"), ("2", "GND", "", "GND")]}
+    pl.volts = {"VBUS": 5.0}
+    pl.loss_share, pl.drop_share, pl.dT_max = DC.LOSS_SHARE, DC.DROP_SHARE, DC.DT_MAX
+    pl.feeds = {"VBUS": dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"], rating=3.0)}
+    pl.loads = [dict(ref="U2", rail="VBUS", sup=["U2.1"], gnd=["U2.2"], key=("dc:U2", "I_A"))]
+    pl.params = [Param("dc:U2", "I_A", 1.0, 0.5, 2.0, "A", "test", "test")]
+    notes, obs = [], []
+    E._dc_harms(pl, bm, b, net, op, {}, [], 1, 0, [0.0] * n_points(1), notes, lambda *a: None, obs_out=obs,
+                system={"sys": ES.System(op, 0.0)})
+    cu = next(o for o in obs if o["id"] == "loss.copper")
+    by = cu["scope"]["by_net"]
+    assert set(by) == {"VBUS", "GND"} and all(v > 0 for v in by.values())
+    assert cu["scope"]["dc_other_W"] > 0                                   # the four via barrels
+    assert sum(by.values()) + cu["scope"]["dc_other_W"] + cu["scope"]["ac_W"] == pytest.approx(cu["values"][0], rel=1e-9)
+    assert sum(by.values()) > 0.5 * cu["values"][0]                        # most of it is in the two tracks
+
+
 def _buckboost_plan(eta=None, fed=True):
     """PV (J1) -> PV_IN; a 4-switch buck-boost (controller U1, inductor L1 between SW1 and SW2) PV_IN -> SYS
     with load U2 (the LTC3130 of solar-small)."""
