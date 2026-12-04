@@ -1286,16 +1286,25 @@ def injections(pl, cv, lost=None):
                         add(on(ctrl, r), x * m, f"{r}: {c['id']} rectifier")
                     ins = []                                        # the input feeds the inductor (lumped)
                 else:
-                    hs_sw = sw
-                    if not hs_sw and c.get("high") and c["high"] != ctrl:
+                    hs_sw, ls_sw, ls_ret = sw, sw, gs
+                    ext = c.get("high") and c["high"] != ctrl
+                    if ext and not hs_sw:
                         # an external high-side FET: the input current enters it at its drain, D I_out leaves its source
                         ins, hs_sw = on(c["high"], rin), on(c["high"], c["sw"])
+                    elif ext and not ins and on(c["high"], rin) and on(c["high"], c["sw"]):
+                        # the same where the controller has a pin on the switch node but none on its input rail (a
+                        # BQ24650's PH: the bootstrap reference, no power current): its input current had no pad
+                        # and the whole DC plan failed (solar-ups FRICTION.md F21). Its external low-side FET then
+                        # carries the rest of I_out from ground (or the sense resistor) to the switch node
+                        ins, hs_sw = on(c["high"], rin), on(c["high"], c["sw"])
+                        if c.get("low") and c["low"] not in (ctrl, c["high"]) and on(c["low"], c["sw"]):
+                            ls_sw, ls_ret = on(c["low"], c["sw"]), _fet_source(pl.pads, c["low"], c["sw"])
                     add(ins, -s_in, f"{r}: {c['id']} input")                    # the input: D I_out / eta (the power balance)
                     add(hs_sw, D * x * m, f"{r}: {c['id']} high side")          # the high side: D I_out into the switch node
                     add(gs, (xin - D * x) * m, f"{r}: {c['id']} losses")        # the cell's own losses, back through its ground
                     if not c["rect"]:
-                        add(gs, -(1 - D) * x * m, f"{r}: {c['id']} low side")   # the low side: the rest of I_out from ground
-                        add(sw, (1 - D) * x * m, f"{r}: {c['id']} low side")
+                        add(ls_ret, -(1 - D) * x * m, f"{r}: {c['id']} low side")   # the low side: the rest of I_out from ground
+                        add(ls_sw, (1 - D) * x * m, f"{r}: {c['id']} low side")
             if f.get("flow_external") or rin in pl.feeds:
                 # the input current from its rail's feed, or, where that rail has none (flow_external), entering at
                 # the cell's input (plan's mark_unfed: an external-FET leg's high side, a boost's inductor, else the

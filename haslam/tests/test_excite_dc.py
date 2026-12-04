@@ -578,6 +578,30 @@ def test_a_buck_whose_input_has_no_feed_enters_at_its_controller():
     assert all(abs(v) < 1e-12 for v in _net_sums(pl, inj, [{"SW", "3V3"}]).values())
 
 
+def test_a_buck_whose_controller_has_a_switch_pin_but_no_input_pin_feeds_through_its_external_fets():
+    """solar-ups' BQ24650 (FRICTION.md F21): the controller's PH pin is on the switch node (the bootstrap reference)
+    but it has no pin on its input rail, the external high-side FET Q1 takes the input and the low-side Q2 the rest of
+    I_out from ground. Its input current had no pad, so the whole DC plan failed."""
+    pl = DC.Plan()
+    pl.grounds = {"GND"}
+    pl.pads = {"J1": [("1", "PV", "", ""), ("2", "GND", "", "")],
+               "U1": [("1", "SW", "", "PH"), ("2", "GND", "", "GND")],
+               "Q1": [("1", "SW", "", "S"), ("4", "HI", "", "G"), ("5", "PV", "", "D")],
+               "Q2": [("1", "GND", "", "S"), ("4", "LO", "", "G"), ("5", "SW", "", "D")],
+               "U2": [("1", "BAT", "power_in", "VDD"), ("2", "GND", "", "GND")]}
+    pl.volts = {"PV": 18.0, "BAT": 13.5}
+    cell = dict(id="c", cls="buck", src="cell:c", vin="PV", vout="BAT", sw="SW", ctrl="U1", rect=None, high="Q1",
+                low="Q2", parts={"Q1", "Q2"})
+    pl.feeds = {"BAT": dict(kind="cell", cell=cell, ref="U1"),
+                "PV": dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"], rating=3.0)}
+    pl.loads = [dict(ref="U2", rail="BAT", sup=["U2.1"], gnd=["U2.2"], key=("dc:U2", "I_A"))]
+    inj = DC.injections(pl, {("dc:U2", "I_A"): 4.0, "cell:c": {"I_A": 4.0, "D": 0.75}})
+    assert all(abs(v) < 1e-12 for v in _net_sums(pl, inj, [{"SW", "BAT"}]).values())
+    assert inj["Q1.5"] == pytest.approx(-3.0) and inj["Q1.1"] == pytest.approx(3.0)        # D I_out through Q1
+    assert inj["Q2.1"] == pytest.approx(-1.0) and inj["Q2.5"] == pytest.approx(1.0)        # (1 - D) I_out through Q2
+    assert abs(inj.get("U1.1", 0.0)) < 1e-12                                                 # nothing at PH
+
+
 def test_switching_loss_charges_the_switch_node_at_the_current_the_cell_carries():
     """The t_v interval spans C_sw V / I over the whole current range; a corner's light-load t_v (microseconds)
     times a rail's sustained current read watts in a small buck (1573 C). The switch node's charge is C_sw V^2 f
