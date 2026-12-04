@@ -207,6 +207,35 @@ def driver_edge(nl, roles, net: str) -> Edge | None:
     return best
 
 
+SHUNT_KINDS = ('capacitor', 'resistor', 'inductor', 'ferrite', 'diode')   # two-terminal parts a net can end in
+REFERENCE_ROLES = ('ground', 'rail')
+
+
+def receivers(nl, roles, net: str, driver_ref: str) -> list:
+    """The pins on `net` that take the driver's edge somewhere: another IC, module or connector pin, or a two-terminal
+    part leading on to another signal net (a series resistor, an LED). Left out: the driver's own other pins, a part
+    on this net alone (a test point), and a two-terminal part whose other side is a ground or rail (a bypass cap, a
+    pull resistor: a shunt, not a load the edge travels to). An MCU pin with only shunts beside it (AREF and its cap,
+    an unused pin and its pull-up) has no receiver, so no edge on it matters; with untyped pins (KiCad 5, imported
+    boards) every IC pin counts as a driver, and before this such nets were judged at the chip's fastest edge."""
+    nv = nl.nets.get(net)
+    out = []
+    for p in (nv.pins if nv is not None else ()):
+        if p.ref == driver_ref or p.nc:
+            continue
+        part = nl.parts.get(p.ref)
+        pr = roles.parts.get(p.ref)
+        others = set(part.nets) - {net} if part is not None else set()
+        if part is not None and not others:
+            continue                                    # a test point or a part on this net alone
+        if pr is not None and pr.kind in SHUNT_KINDS and len(others) == 1:
+            o = roles.nets.get(next(iter(others)))
+            if o is not None and o.role in REFERENCE_ROLES:
+                continue
+        out.append(p)
+    return out
+
+
 def board_t_pd(nl) -> tuple[float, str, bool]:
     """(t_pd ps/mm, basis, assumed) for routes on this board: the slowest layer kind it has (stripline on a
     board with inner layers, microstrip on a two-layer one), at the stackup's highest stated er."""
@@ -229,6 +258,8 @@ def net_edge(nl, roles, net: str, t_pd=None) -> dict:
     e = driver_edge(nl, roles, net)
     if e is None:
         return {'t_r_ns': None, 'judged_by': 'no driver with a known edge family'}
+    if not receivers(nl, roles, net, e.ref):
+        return {'t_r_ns': None, 'judged_by': f"no receiver: {e.driver} has only shunts to ground or a rail beside it"}
     t_pd, basis, assumed = t_pd or board_t_pd(nl)
     rev, term = critical_mm(e.t_r_ns, t_pd)
     d = e.to_json()
