@@ -66,7 +66,7 @@ Source: [research_notes/transformations/transformations.md](../../research_notes
 Built and run: T1 min-plus best-response maps ([minplus-maps](joint/jc-extensions.md)); T2 exact Green's-function physics maps ([exact-physics-maps](joint/jc-extensions.md)); T4 pour-damage maps ([pour-damage-maps](joint/pour-models.md)).
 
 Untested:
-- **T3 Coupling as an additive A\* edge cost.** Aggressors' vector potential over a plane A = G ⊛ J, kernel (μ0/4π)·ln(1 + (2h/s)²). |A·dl| along a candidate path bounds the mutual inductance, so coupling becomes an edge cost. Ranked 4th of the transformations.
+- **T3 Coupling as an additive A\* edge cost.** Aggressors' vector potential over a plane A = G ⊛ J, kernel (μ0/4π)·ln(1 + (2h/s)²). |A·dl| along a candidate path bounds the mutual inductance, so coupling becomes an edge cost. Ranked 4th of the transformations. Status at HEAD (2026-12-03): a signed coupling term of this kind is a move cost in `haslam/src/haslam/em/route.py` (used by the standalone `haslam.em.pnr`); the bridge, last mile and joint loop do not call it, and no benchmark run tests it.
 - **T5 Satellite assignment.** Decaps and pull-ups to tiled slots around each IC by exact Hungarian matching on a separable Σ1/L_i cost; Frank–Wolfe steps across groups.
 - **T6 Homotopy class in the A\* state.** Carry the H-signature (a free-group word) in the A\* state to get per-class route alternatives.
 - **T7 Legalization as optimal transport**, minimizing total displacement.
