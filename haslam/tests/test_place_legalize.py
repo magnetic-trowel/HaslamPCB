@@ -154,9 +154,11 @@ def test_mask_openings_of_different_nets_bridge():
     did not check them, so KiCad's DRC found bridges on 'legal' placements."""
     from haslam.place.legalize import exact_check
     P, st = _pile()
-    legalize(P, st, time_s=30.0, workers=2, seed=0)
     parts = {p.ref: p.i for p in P.parts}
     a, b = P.parts[parts["U1"]], P.parts[parts["U2"]]      # both on the front
+    # U1 unrotated, U2 placed beside it below; the rest of the pile is not a pair this test checks. Before, U1's pose
+    # came from a 30 s wall-clock legalize, and a rotated U1 (K 1 or 3, chosen under load) put U2's other pads on it
+    st.K[a.i] = 0
     pa, pb = a.fp.pads[0], b.fp.pads[0]
     for pd in (pa, pb):
         pd.layers = ["F.Cu", "F.Mask"]
