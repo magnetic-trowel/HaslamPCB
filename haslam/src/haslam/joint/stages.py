@@ -86,15 +86,18 @@ STAGE_KEYS = frozenset({
 
 class HaslamStages:
     """The real stages (see the module docstring). `opts`: the keys in STAGE_KEYS, any
-    haslam.route.constraints limit (the placer reads them) and bridge.KEY (any haslam.route.bridge
-    option for every bridge call). The window re-placement margin is replace_margin (0.3 mm);
+    haslam.route.constraints limit (written into the project of the stages' working input, so every stage
+    reads it through constraints.setting(): placer, routing plan, last mile, finish) and bridge.KEY (any
+    haslam.route.bridge option for every bridge call). The window re-placement margin is replace_margin (0.3 mm);
     the loop's window margin is the loop's own `margin` (loop.DEFAULTS)."""
 
     def __init__(self, input_path, workdir, opts=None, log=_log):
         self.input = Path(input_path).resolve()
+        self.source = self.input              # the caller's board (self.input may become its working copy)
         self.wd = Path(workdir)
         self.wd.mkdir(parents=True, exist_ok=True)
         self.opts = dict(opts or {})
+        self.settings = self._carry_settings()
         self.log = log
         self.brief = None
         self.brief_error = None          # why the brief failed (physics then not checked)
@@ -127,6 +130,22 @@ class HaslamStages:
         d.mkdir(parents=True, exist_ok=True)
         return d / f"{name}.kicad_pcb"
 
+    def _carry_settings(self):
+        """The placement and routing limits among opts (haslam.route.constraints.DEFAULTS keys) go into the project of a
+        working copy of the input, and every stage starts from that copy: each consumer reads them through
+        constraints.setting() from the board it is handed, so none depends on which options dict reaches it. Returns
+        the HASLAM_<NAME> text variables written ({} without limits: the input is used as it is)."""
+        from haslam.route.constraints import DEFAULTS, write_settings
+        lim = {k: v for k, v in self.opts.items() if k in DEFAULTS}
+        if not lim:
+            return {}
+        dst = (self.wd / f"input{self.input.suffix}").resolve()
+        shutil.copy2(self.input, dst)
+        _project(self.input, dst)
+        tv = write_settings(dst, lim)
+        self.input = dst
+        return tv
+
     def _load(self, path):
         from haslam.board.kicad_file import load
         return load(path)
@@ -154,7 +173,7 @@ class HaslamStages:
         for h in self.writer_hz:
             code = h.get("code")
             if code not in out:
-                out[code] = dict(h, objects=[str(self.input.name)],
+                out[code] = dict(h, objects=[str(self.source.name)],
                                  evidence=dict(h.get("evidence") or {}, writes=0))
                 out[code]["evidence"].pop("op", None)
             out[code]["evidence"]["writes"] += 1

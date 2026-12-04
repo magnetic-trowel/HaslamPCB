@@ -442,6 +442,24 @@ def _project(board_path):
         return {}
 
 
+def write_settings(board_path, opts):
+    """Record every haslam limit in `opts` (a DEFAULTS key) as the HASLAM_<NAME> text variable of the board's project,
+    creating the project if there is none; returns the variables written. setting() reads the project first, so every
+    stage that is handed this board reads the same value, whatever options dict reaches it (haslam.joint passes its
+    --set limits this way: a key handed only to the placer once never reached the routing plan, pdist-pd2). Values are
+    written as setting() reads them back: numbers as numbers, words as words."""
+    tv = {f"HASLAM_{k.upper()}": (json.dumps(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else
+                                  str(int(v)) if isinstance(v, bool) else str(v))
+          for k, v in (opts or {}).items() if k in DEFAULTS}
+    if not tv:
+        return {}
+    pro = Path(board_path).with_suffix(".kicad_pro")
+    data = _project(board_path)
+    data.setdefault("text_variables", {}).update(tv)
+    pro.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return tv
+
+
 def board_severities(board_path):
     """DRC rule severities from the board's project file (as KiCad's DRC reads them)."""
     return ((_project(board_path).get("board") or {}).get("design_settings") or {}).get("rule_severities") or {}

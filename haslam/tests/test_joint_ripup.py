@@ -269,4 +269,7 @@ def test_stages_repair_passes_board_and_opts_to_replace_window(tmp_path, monkeyp
     win = Window(rect=(0.0, 0.0, 60.0, 40.0), parts=(), refs=())
     with pytest.raises(_Captured):
         st.repair(Layout(board=str(inp)), win, None, 0, 0, 30.0)
-    assert got["board_path"] == str(inp.resolve()) and got["opts"]["zone_keepout"] == 0
+    # the stages' working input, whose project carries the limits: setting() reads them from the board alone
+    from haslam.route.constraints import setting
+    assert got["board_path"] == str(st.input) and got["opts"]["zone_keepout"] == 0
+    assert setting("zone_keepout", got["board_path"], {}) == 0
