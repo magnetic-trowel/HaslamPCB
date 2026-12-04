@@ -7,7 +7,7 @@ import os
 import random
 
 import pytest
-from circuit_fixtures import C, IC, board, buck_board, fp, mcu_parts
+from circuit_fixtures import C, IC, R, board, buck_board, fp, mcu_parts
 
 from haslam.circuit.brief import build
 
@@ -186,3 +186,26 @@ def test_capacitor_below_its_rail_voltage_is_a_hazard():
     ev = hz['C1']['evidence']
     assert ev['rated_V'] == 6.3 and ev['rail_V'] == 12.0 and 'net name' in ev['rail_V_source']
     assert hz['C4']['severity'] == 'warn'
+
+
+def test_a_value_that_reads_two_ways_is_a_hazard_and_an_obvious_one_is_not():
+    """'4,700pF' is 4.7 pF with a decimal comma and 4.7 nF with a thousands comma: it is read as 4.7 nF and the
+    hazard says so, with the other reading and how to write it. A point is read as a decimal point. What the
+    text or the part settles is read and not reported: a decimal comma with two digits, a watch crystal."""
+    from haslam.board_hazards import value_notation_hazards
+    ic = IC('U1', 'STM32F103', 'Package_QFP:LQFP-48', [('1', 'VDD', '+3V3', 'power_in'), ('2', 'VSS', 'GND', 'power_in'),
+                                                         ('3', 'OSC32_IN', 'X1', 'input'), ('4', 'OSC32_OUT', 'X2', 'output')])
+    xtal = fp('Y1', '32,768kHz', 'Crystal:Crystal_SMD_3215-2Pin', [('1', 'X1', '', 'passive'), ('2', 'X2', '', 'passive')])
+    b = build(board([ic, xtal, C('C1', '4,700pF', '+3V3', 'GND'), C('C2', '4,7uF', '+3V3', 'GND'),
+                     C('C3', '100nF 1,000V', '+3V3', 'GND'), R('R1', '4.990k', '+3V3', 'X1'),
+                     R('R2', '4k99', '+3V3', 'X2')]))
+    rows = {(r['ref'], r['quantity']): r for r in b['summary']['ambiguous_values']}
+    assert set(rows) == {('C1', 'capacitance'), ('C3', 'rated_voltage'), ('R1', 'resistance')}
+    c1 = rows[('C1', 'capacitance')]
+    assert c1['taken'] == pytest.approx(4.7e-9) and c1['decimal'] == pytest.approx(4.7e-12) and c1['thousands'] == pytest.approx(4.7e-9)
+    assert rows[('R1', 'resistance')]['taken'] == pytest.approx(4990.0)
+    hz = {h['objects'][0]: h for h in value_notation_hazards(b)}
+    assert hz['C1']['code'] == 'value_notation_ambiguous' and hz['C1']['severity'] == 'warn'
+    assert 'read as 4.7 nF' in hz['C1']['message'] and 'it is 4.7 pF' in hz['C1']['message']
+    assert "'4n7'" in hz['C1']['fix'] and 'thousands separator' in hz['C1']['message']
+    assert hz['R1']['severity'] == 'warn' and 'read as 4.99 k' in hz['R1']['message'] and 'decimal mark' in hz['R1']['message']

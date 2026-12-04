@@ -84,7 +84,7 @@ TI SLLA284G (digital isolator design guide, [PDF](https://www.ti.com/lit/pdf/sll
 | 301–500 V | 0.25 mm | 2.5 mm | 12.5 mm | 0.8 mm |
 | >500 V: add to the 301–500 V row, per volt above 500 V | 0.0025 | 0.005 | 0.025 | **0.00305** mm/V |
 
-  Above 500 V the spacing is the 301–500 V value plus the rate times (V − 500): B1 at 600 V = 0.25 + 100 × 0.0025 = 0.50 mm (IPC-2221B § 6.3 example). `ipc2221b_spacing` in `haslam/src/haslam/board_hazards.py` and in haslamsynth `emit/project.py` multiplies the whole voltage instead (B1 at 600 V -> 1.5 mm; B2 unaffected because 2.5 = 0.005 × 500): [math audit § 2](../../research/math-audit-2612.md#confirmed-bugs-in-code).
+  Above 500 V the spacing is the 301–500 V value plus the rate times (V − 500): B1 at 600 V = 0.25 + 100 × 0.0025 = 0.50 mm (IPC-2221B § 6.3 example). Code: `ipc2221b_spacing` in `haslam/src/haslam/board_hazards.py` and in haslamsynth `emit/project.py`.
 
 - Solder mask is **not** a B4 coating. Altitude derating applies.
 - JLCPCB's blog table disagrees with these and is treated as an outlier.

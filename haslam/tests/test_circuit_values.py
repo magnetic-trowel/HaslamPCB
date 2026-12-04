@@ -72,3 +72,48 @@ def test_package():
     assert V.package('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm').polarized
     assert V.package('Capacitor_SMD:CP_Elec_6.3x5.4').polarized
     assert not V.package('Capacitor_SMD:C_0805_2012Metric').polarized
+
+
+@pytest.mark.parametrize("fn,text,want", [
+    (V.capacitance, "4,7uF", 4.7e-6), (V.capacitance, "0,1uF", 0.1e-6), (V.capacitance, "10uF,25V", 10e-6),
+    (V.capacitance, "C1,10uF", 10e-6), (V.resistance, "1,5k", 1500.0), (V.resistance, "0603,10k", 10e3),
+    (V.inductance, "2,2uH", 2.2e-6), (V.rated_voltage, "10uF 6,3V", 6.3),
+])
+def test_decimal_comma_is_a_decimal_point_before_a_unit(fn, text, want):
+    """'4,7uF' is 4.7 uF (it read as 7 uF: the comma was a separator); a comma between fields still separates."""
+    assert fn(text) == pytest.approx(want)
+
+
+@pytest.mark.parametrize("text", ["1% 4.7k", "4.7k 1%", "±1% 4.7k", "4.7k/0.1 %"])
+def test_resistance_skips_the_tolerance(text):
+    assert V.resistance(text) == pytest.approx(4700.0)
+
+
+@pytest.mark.parametrize("fn,text,want", [
+    (V.frequency, "32,768kHz", 32768.0), (V.frequency, "32.768kHz", 32768.0), (V.frequency, "32,768Hz", 32768.0),
+    (V.frequency, "32.768 Hz", 32768.0), (V.frequency, "4,096MHz", 4.096e6), (V.frequency, "11,059MHz", 11.059e6),
+    (V.frequency, "25,000MHz", 25e6), (V.frequency, "3,5795MHz", 3.5795e6),
+    (V.capacitance, "0,001uF", 1e-9), (V.capacitance, "1,000,000pF", 1e-6), (V.capacitance, "1.000.000pF", 1e-6),
+    (V.resistance, "1,234.5", 1234.5), (V.resistance, "1.234,5", 1234.5), (V.resistance, "10k 0,1%", 10e3),
+    (V.capacitance, "100nF 1,000V", 100e-9),
+])
+def test_digit_groups_the_text_or_the_part_settles(fn, text, want):
+    """Both notations (decimal point with thousands comma, decimal comma with thousands point) read alike where
+    only one reading is possible: a standard crystal frequency, a zero before the separator, two separators,
+    repeated groups, a group that belongs to another field."""
+    assert fn(text) == pytest.approx(want)
+    assert V.ambiguity(text, fn.__name__) is None
+
+
+@pytest.mark.parametrize("kind,text,dec,thou,taken", [
+    ("capacitance", "1,000pF", 1e-12, 1e-9, 1e-9), ("capacitance", "4,700 pF", 4.7e-12, 4.7e-9, 4.7e-9),
+    ("resistance", "4,990", 4.99, 4990.0, 4990.0), ("inductance", "1,000uH", 1e-6, 1e-3, 1e-3),
+    ("rated_voltage", "100nF 1,000V", 1.0, 1000.0, 1000.0), ("frequency", "2,400 kHz", 2400.0, 2.4e6, 2.4e6),
+    ("capacitance", "4.700nF", 4.7e-9, 4.7e-6, 4.7e-9), ("resistance", "4.990k", 4990.0, 4.99e6, 4990.0),
+])
+def test_a_group_that_reads_two_ways_is_guessed_and_reported(kind, text, dec, thou, taken):
+    """One separator and exactly three digits is a decimal in one notation and thousands in the other, 1000 times
+    apart. A comma is read as thousands, a point as a decimal point; both are reported with the two readings."""
+    a = V.ambiguity(text, kind)
+    assert a["decimal"] == pytest.approx(dec) and a["thousands"] == pytest.approx(thou)
+    assert getattr(V, kind)(text) == pytest.approx(taken) and a["taken"] == pytest.approx(taken)

@@ -171,3 +171,14 @@ def test_derived_ground_still_fails_a_thin_return():
     inj, _src, absolute, _n = wc.ground_injections("GND", 4.0, {}, _PLAN, _RAILS, _PINS)
     r = _judge_gnd(tracks, pads, inj, absolute)
     assert "heat" in r["physics_fail"] and "current_density" in r["physics_fail"]
+
+
+def test_ipc_rise_inverts_the_ampacity_law():
+    """The printed IPC rise at current I is the rise whose ampacity is I: under IPC-2221 (I ~ dT^0.44) twice the
+    ampacity for 10 C is 48.3 C, not the 40 C an I^2 law gives; IPC-2152's fit is I^2."""
+    w, t = 0.5, 0.035
+    for law in ("ipc2221", "ipc2152"):
+        i = 2 * wc.ampacity(w, t, 10.0, True, law)
+        assert wc.ampacity(w, t, wc.ipc_rise(i, w, t, 10.0, True, law), True, law) == pytest.approx(i, rel=1e-9)
+    assert wc.ipc_rise(2 * wc.ampacity(w, t, 10.0), w, t, 10.0) == pytest.approx(10 * 2 ** (1 / 0.44))
+    assert wc.ipc_rise(2 * wc.ampacity(w, t, 10.0, True, "ipc2152"), w, t, 10.0, True, "ipc2152") == pytest.approx(40.0)

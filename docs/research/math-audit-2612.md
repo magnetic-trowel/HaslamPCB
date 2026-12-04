@@ -3,7 +3,7 @@
 Scope: bugs in formulas, constants, unit conversions and statistics, traced along the chain `research_notes/` -> `docs/` -> code at HEAD (`b668bdf`); for each: where it entered, a reproduction, the size of the error, who consumes the value, the correct expression. Also what was verified correct and what was not checked. Not here: stages that ignore physics -> [physics-coverage-2612](physics-coverage-2612.md); earlier bug audit -> [audit-2611](audit-2611.md).
 Keys: math audit, formula bugs, COCG false convergence, tree network, via dipole moment sign, victim_rc, series vs parallel capacitance, seg_mut floor, A2_NEAR, IPC-2221B above 500 V, boost loss split, peak vs RMS, CISPR 3 dB, Holm verdict, rank-score margin, decimal comma, AM62x LPDDR4 skew, decap pad count, Reduced.build calibration
 
-Method: six domains, each formula called through the real function and compared with an independent computation (closed form, quadrature, finite differences, brute-force simulation, `scipy`/`mpmath`). A bug is listed only with a reproduced wrong number. Every reproduction was re-run on 2026-12-04; scripts in `tools/research/math-audit-2612/` (run with haslam installed; `numba` absent, so the pure-Python kernels were tested). **No code was changed**: each fix changes results and needs its own commit and re-score or A/B ([rules](../../CLAUDE.md)). Paths are under `haslam/src/haslam/` unless they start with `tools/` or `bench/`.
+Method: six domains, each formula called through the real function and compared with an independent computation (closed form, quadrature, finite differences, brute-force simulation, `scipy`/`mpmath`). A bug is listed only with a reproduced wrong number. Every reproduction was re-run on 2026-12-04; scripts in `tools/research/math-audit-2612/` (run with haslam installed; `numba` absent, so the pure-Python kernels were tested). The audit itself changed no code; the bugs were then fixed one commit each ([Fixes](#fixes-2026-12-04)), without a re-score or board A/B ([rules](../../CLAUDE.md)): none can be run where the fixes were made. Paths are under `haslam/src/haslam/` unless they start with `tools/` or `bench/`.
 
 ## Confirmed bugs in code
 
@@ -37,7 +37,7 @@ Method: six domains, each formula called through the real function and compared 
 
 | Doc | Was | Now |
 |---|---|---|
-| [isolation-creepage](../topics/rules/isolation-creepage.md#ipc-2221b-table-6-1) | ">500 V, per V" | added to the 301–500 V row per volt above 500 V, with the 600 V example and the code defect |
+| [isolation-creepage](../topics/rules/isolation-creepage.md#ipc-2221b-table-6-1) | ">500 V, per V" | added to the 301–500 V row per volt above 500 V, with the 600 V example (the note on the code defect went with fix 6) |
 | [joint-loop § Acceptance](../topics/architecture/joint-loop.md#acceptance) | the old rule: unconnected + errors may not rise, 10 % physics slack, missing module = 3 | the rule the loop runs (`scorecard.accept`): rank first, then physics on an equal rank, missing module = 5 |
 | [derivation-audit-table](../topics/physics/derivation-audit-table.md) P03, [rule-basis-set](../topics/physics/rule-basis-set.md) | via 1.3 nH through 1.6 mm, no caveat | Johnson's form is 2–6× the partial L (thin tube: 0.70 nH; code `m_self` 0.689) |
 | [benchmark-drift-2611](benchmark-drift-2611.md) | "21 / 54 (p < 0.001)" | that p counts 139 run pairs as independent; by board p = 0.0037 |
@@ -81,9 +81,28 @@ Left as found: docstrings in code (`ThermalField` "disk-averaged" is the disk-ce
 
 `numba` kernels (`physics/jit.py`); `em/strips.py` system, `em/t1.py` and `cprice` prices against a re-solve; `em/pnr.py`, `topology.py`; `dc.plan()` topology inference and 4-switch injections; haslamsynth rating and MLCC dc-bias tables; `place/exact.py` polygon clearance; `haslamres quality` (not in this checkout); `score.py` end to end with KiCad; buried-layer statics; research notes for the solver domain line by line.
 
-## Order of repair
+## Fixes (2026-12-04)
 
-1. Bugs 1 and 2 (solver results silently wrong; radiated estimate 21 dB low), then 3 and 4 (coupling prices the placer and router use).
-2. Bugs 5, 6, 12 (inputs to placement and generated rules), 8 (parser).
-3. Bug 9 is a convention: decide peak or RMS once and re-derive the `cable_i_lim` budget with it.
-4. Bugs 7 and 10 touch reporting and attempt selection: separate commits that say why, per the closed-loop rules.
+One commit per bug on `claude/zen-johnson-6x2q6j`, each with a regression test that fails on the old code (the resume rounding has none). The table above describes the code before these commits.
+
+| # | Commit | Change | Test |
+|---|---|---|---|
+| 1 | `f6d3cf9`, `251d856` | COCG stops a column whose p·Ap is below 1e-13·\|p\|·\|Ap\|, takes one preconditioned step on the true residual, and judges convergence on b − Ax (within 2·tol, or within 1e-11 of the size of its own terms: a DC port behind a capacitor has potentials of 1e15) | `haslam/tests/test_em_solve_tree.py` |
+| 2 | `ccfa1d3` | `Network` orients every via branch from the lower landing to the upper one; the fix is in `em/mesh.py`, so `_via_matrix`'s mutuals are right for mixed landing orders too | `test_em_reduce.py` |
+| 3 | `918fc6f` | C = Im(1/Z)/ω | `test_em_cprice.py` |
+| 4 | `699589f` | ρ² = max(ρ², a² − e²). Conductors whose ends are closer than the 0.3 mm floor still read low (0.19–0.58× in the script's three such cases) | `test_physics_exact.py` |
+| 5 | `b0688d5` | a boost's v_in is its `vin` net's voltage | `test_place_terms.py` |
+| 6 | `c13cc98` | 500 V row + rate·(V − 500), both copies | `test_board_hazards.py` |
+| 7 | `6a21952` | verdict from `p_holm`. Reporting only: no score or p-value moves; earlier reports that quote a secondary verdict with p_holm ≥ 0.05 overstate it | `bench/tests/test_stats.py` |
+| 8 | `dca7940` | `\d{1,3},\d{1,2}` before a unit letter is a decimal point; `resistance` drops `N%`. Follow-up: both notations are read (decimal point with thousands comma, decimal comma with thousands point); `32,768kHz` and other groups the text or the part settles are read, and a group that reads two ways (`1,000pF`, `1.000k`) is read by a stated guess (point: decimal; comma: thousands) and raises `value_notation_ambiguous` ([hazards](../topics/architecture/hazards.md)) | `test_circuit_values.py`, `test_circuit_brief.py` |
+| 9 | `303ba5e` | amplitudes stay one-sided peaks; the limits they meet are ×√2 (`criteria.PEAK_PER_RMS`: `observe.cm_v_lim`, `spectrum.cispr_b_amp`), `emission.cable_E` reports the RMS field, and the placer's cable budget follows (2.64 -> 3.73 µA) | `test_physics_criteria.py`, `test_intent.py` |
+| 10 | `d1be85b` | `rankscore` writes a `log` list; a flagged element decides at a difference of ln(1 + margin) | `tools/haslamres/tests/test_restart_rank_score.py` |
+| 11 | `33e8ea2` | AM62x row keyed to `ddr4`; LPDDR4 row at 22 mm | `test_bus.py` |
+| 12 | `bc63f5b` | distinct pad numbers in `decap_alloc` and `ic_power_pins` | `test_place_terms.py` |
+| 13 | `79fd9ab` | calibration factor ≥ 1 | `test_em_reduce.py` |
+| 14 | `3ea2d7c`, `3cf4de2`, `db41ddc`, `4a96a1c` | `ipc_rise` inverts the ampacity law; resume share rounds half up (`--parallel 1 --resume 0.5` now resumes every attempt after the first, where it resumed none); PCIe 2 vias, SATA 0; `rate` splits at the first `/` | `test_width_physics.py`, `test_bus.py`, `test_intent.py` |
+
+Results these fixes move, none re-measured:
+1. Placement cost: 4 (inductive coupling and cable terms for end-on conductors), 5 (boost thermal sources), 9 (cable common-mode term 1.41× lower), 12 (decap budget of ICs with a multi-pad exposed pad). The stored sprint control predates them.
+2. Evaluator: 1–3 (impedances of loop-free copper, radiated moment of loops through vias, capacitive victim gain), 9 (`cable_cm.v`, `radiated:loop` ratios 1.41× lower; `emission.cable_E` 3.01 dB lower), 13.
+3. Attempt selection and reports: 7, 10, 14 (resume share).

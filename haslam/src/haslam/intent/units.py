@@ -58,7 +58,8 @@ def quantity(text):
 
 def rate(text, currency):
     """'2 mW_eq/mV' -> currency units per SI unit of V (here 2000 mW_eq per V); per a log unit: per dB."""
-    m = re.fullmatch(r"\s*" + _NUM + r"\s*(\S+)/(\S+)\s*", str(text))
+    # the currency has no '/', so a unit with one ('dBuV/m', 'dBm/Hz') stays whole in the denominator
+    m = re.fullmatch(r"\s*" + _NUM + r"\s*([^\s/]+)/(\S+)\s*", str(text))
     if not m:
         raise UnitError(f"'{text}' is not a rate: write e.g. '2 mW_eq/mV' (the intent's currency per unit of the "
                         f"quantity)")

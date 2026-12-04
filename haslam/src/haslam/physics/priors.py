@@ -498,7 +498,9 @@ WORLD = dict(f_ref_ghz=0.1,          # 100 MHz: cables of ~1 m radiate efficient
              # the evaluator's own line (haslam.physics.criteria.cable_i_lim): CISPR 32 class B at 10 m from
              # 1 m of cable, Ott 12-7 capped at the resonant cable's 2 x 60 I / r: 2.64 uA at 100 MHz.
              # Ott's "5 uA" already exceeds class B by about 6 dB (fields-emi-budget.md section 4)
-             i_cm_budget_uA=round(CR.cable_i_lim(1e8) * 1e6, 3),
+             # The placer's current is a harmonic's peak amplitude, which a receiver reads as its RMS: the budget
+             # on it is the line x sqrt(2), 3.73 uA (as haslam.excite.observe.cm_v_lim)
+             i_cm_budget_uA=round(CR.cable_i_lim(1e8) * CR.PEAK_PER_RMS * 1e6, 3),
              period_ns=1000.0,       # 1 MHz switching
              esd_didt=37.5,          # A/ns: IEC 61000-4-2 level 4 contact, 30 A in 0.8 ns
              esd_dv=40.0,            # V a neighbouring (protected) pin's clamp absorbs on top of V_clamp
@@ -506,7 +508,7 @@ WORLD = dict(f_ref_ghz=0.1,          # 100 MHz: cables of ~1 m radiate efficient
              feed_alpha_db_mm=0.015, # 2.4 GHz FR-4 50-ohm microstrip, conductor + dielectric loss
              feed_budget_db=0.5,
              # cable pickup decays as the cube of distance: beyond 15 mm of gap between the
-             # aggressor's and the connector's copper it is < 2e-3 of the 2.6 uA budget on the
+             # aggressor's and the connector's copper it is < 2e-3 of the budget on the
              # corpus; a smooth window to zero at 30 mm keeps the term local (E5)
              cm_r0_mm=15.0,
              cm_r1_mm=30.0)
@@ -527,7 +529,8 @@ def esd_budget():
 
 def cm_budget():
     return Belief(WORLD['i_cm_budget_uA'], 'uA', 'cable common-mode current at 100 MHz: CISPR 32 class B at 10 m '
-                                                  'from 1 m of cable (haslam.physics.criteria.cable_i_lim)')
+                                                  'from 1 m of cable (haslam.physics.criteria.cable_i_lim), x sqrt(2): the '
+                                                  'limit on a harmonic\'s peak amplitude')
 
 
 def feed_budget():

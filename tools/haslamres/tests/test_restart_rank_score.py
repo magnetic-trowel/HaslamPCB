@@ -29,6 +29,18 @@ def test_score_decides():
     assert restart.score_decides(None, [1.0], 0.05) == (False, False)
 
 
+def test_log_element_decides_on_its_difference():
+    """cellquote's score is a sum of ln L + ln R: four cells each 15 % better must decide and one cell 0.1 %
+    better must not, whatever the sum's magnitude (a relative margin decided the other way round)."""
+    import math
+    s0 = 4 * (math.log(5) + math.log(10))
+    assert restart.score_decides([s0], [s0 + 4 * math.log(0.85)], 0.05, [True]) == (True, True)
+    assert restart.score_decides([s0], [s0 + 4 * math.log(0.85)], 0.05) == (False, False)        # unflagged: as before
+    s1 = math.log(1.0) + math.log(1.02)
+    assert restart.score_decides([s1], [math.log(1.019)], 0.05, [True]) == (False, False)
+    assert restart.score_decides([50.0, s1], [50.0, s1 + 0.2], 0.05, [False, True]) == (True, False)
+
+
 def test_equal_rank_goes_to_the_score(monkeypatch):
     scores = {0: [120.0, 5.0], 1: [60.0, 5.0], 2: None}
     monkeypatch.setattr(restart, "rank_score", lambda a, info, cache: scores[info["k"]])

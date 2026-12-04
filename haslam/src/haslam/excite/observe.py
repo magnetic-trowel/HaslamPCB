@@ -42,7 +42,8 @@ TOL = {
     "cm": (None, "CISPR 32 class B (30 dBuV/m at 10 m, 30-230 MHz) radiated by 1 m of cable, E = 1.26e-6 f l I / r "
                  "(Ott, EMC Engineering, eq. 12-7) capped at the resonant cable's 2 x 60 I / r, cable common-mode "
                  "impedance 150 ohm: V_lim(f) = 3.8e4 / f V per harmonic to 95 MHz, 0.40 mV above "
-                 "(haslam.physics.criteria.cable_v_lim)"),
+                 "(haslam.physics.criteria.cable_v_lim), as the receiver reads it; a harmonic's peak amplitude "
+                 "is held to sqrt(2) times that"),
     "overshoot": (None, "switch-node peak <= 0.85 x the switch's absolute maximum (haslam.physics.criteria)"),
 }
 
@@ -326,7 +327,7 @@ def observation(bd, o, s, values, us, fs=(), ref_value=None):
         out["f_Hz"] = list(fs)
         out["scope"]["connectors"] = to_parts
         out["reference"] = dict(value=None, basis=o.basis + " (the limit as a voltage at f: "
-                                "cable_v_lim(f), for 1 m of cable)", src_class=o.src_class)
+                                "cable_v_lim(f), for 1 m of cable; values are peak amplitudes)", src_class=o.src_class)
     return QT.check(out)
 
 
@@ -361,8 +362,9 @@ F_KNEE = CR.E_CAP_K / (CR.OTT_K * CR.L_CABLE_M)     # 95 MHz: above it the 1 m c
 
 
 def cm_v_lim(f):
-    """The cable common-mode voltage limit at f (V per harmonic), see TOL["cm"]."""
-    return CR.cable_v_lim(f)
+    """The cable common-mode voltage limit at f on a harmonic's peak amplitude (V), see TOL["cm"]: the receiver's
+    limit times sqrt(2), since it reads a harmonic of peak amplitude a as a / sqrt(2)."""
+    return CR.cable_v_lim(f) * CR.PEAK_PER_RMS
 
 
 def size(o, s, L):

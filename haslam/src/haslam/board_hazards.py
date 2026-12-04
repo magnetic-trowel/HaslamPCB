@@ -129,7 +129,7 @@ FAB_FLOORS = dict(clearance=0.09, track_width=0.09, hole=0.15, annular=0.10, edg
                   hole_to_hole=0.127)
 
 # IPC-2221B Table 6-1, minimum conductor spacing (mm) by peak voltage between conductors:
-# B1 internal, B2 external uncoated (<= 3050 m). Rows: (upper V, B1, B2); above 500 V per volt.
+# B1 internal, B2 external uncoated (<= 3050 m). Rows: (upper V, B1, B2); above 500 V the last row plus mm per volt above 500.
 # (isolation-creepage.md; EMA reproduction of Table 6-1.) Functional spacing only, not safety.
 IPC2221B = ((15, 0.05, 0.1), (30, 0.05, 0.1), (50, 0.1, 0.6), (100, 0.1, 0.6), (150, 0.2, 0.6),
             (170, 0.2, 1.25), (250, 0.2, 1.25), (300, 0.2, 1.25), (500, 0.25, 2.5))
@@ -143,7 +143,8 @@ def ipc2221b_spacing(volts, external=True):
     for top, b1, b2 in IPC2221B:
         if v <= top:
             return b2 if external else b1
-    return v * IPC2221B_PER_V[1 if external else 0]
+    _, b1, b2 = IPC2221B[-1]              # above 500 V: the 301-500 V value plus the rate per volt above 500
+    return (b2 if external else b1) + (v - IPC2221B[-1][0]) * IPC2221B_PER_V[1 if external else 0]
 
 
 def project_severities(board_path):
@@ -197,6 +198,7 @@ def static_hazards(board_path, brief=None, board=None):
     if dru.exists():
         out += _dru_hazards(dru, board_path)
     out += capacitor_voltage_hazards(brief)
+    out += value_notation_hazards(brief)
     out += converter_without_cell_hazards(brief)
     rules = getattr(board, "rules", None) if board is not None else None
     if rules is None:
@@ -317,6 +319,33 @@ def converter_without_cell_hazards(brief):
             evidence=dict(pins=r.get("pins"), source="haslam.circuit brief"),
             fix="Check the IC's pin names (input/output/ground patterns in haslam.circuit.roles), or state the cell in "
                 "the intent file."))
+    return out
+
+
+def value_notation_hazards(brief):
+    """value_notation_ambiguous (warn): a part value whose digit group reads two ways, 1000 times apart, because
+    the text does not say whether its separator is a decimal mark or a thousands mark (the brief's
+    summary.ambiguous_values): '4,700pF' is 4.7 pF to a reader who writes a decimal comma and 4.7 nF to one who
+    writes a thousands comma. The value is read by the parser's guess (a point: decimal; a comma: thousands);
+    the hazard says which, and what the other reading is, so the author can confirm or rewrite it."""
+    from haslam.circuit.values import si
+    out = []
+    for r in (((brief or {}).get("summary") or {}).get("ambiguous_values")) or []:
+        u = r["unit"]
+        d, t = si(r["decimal"], u), si(r["thousands"], u)
+        took, other = (d, t) if r["taken"] == r["decimal"] else (t, d)
+        how = "decimal mark" if r["taken"] == r["decimal"] else "thousands separator"
+        out.append(H.make(
+            "value_notation_ambiguous", "warn", "data",
+            f"{r['ref']} {r['where']} '{r['value']}' was read as {took}, taking the separator in '{r['group']}' as a "
+            f"{how}; in the other notation it is {other}. This is a guess: every model that uses {r['ref']}'s "
+            f"{r['quantity'].replace('_', ' ')} is 1000 times off if it is wrong.",
+            objects=[r["ref"]],
+            evidence=dict(text=r["value"], quantity=r["quantity"], decimal=r["decimal"], thousands=r["thousands"],
+                          taken=r["taken"], unit=u, source="haslam.circuit.values.ambiguity"),
+            fix=f"Confirm {took}, or rewrite the value so it reads one way: the SI prefix as the decimal mark ('4n7', "
+                f"'4k99', '32k768'), a plain number of the next unit down ('4700pF', '4990'), or a decimal with "
+                f"other than three digits after the separator ('4.7nF', '4,7nF')."))
     return out
 
 

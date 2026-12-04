@@ -103,7 +103,8 @@ def test_declared_cables_turn_common_mode_into_a_field_at_10_m():
     e1 = next(r for r in st["terms"] if r["id"] == "E1")
     # 1.5 m at 100 MHz is past the cable's resonance (knee 120 / (1.257e-6 x 1.5) = 64 MHz): the half-wave
     # dipole's 2 x 60 I / r, not Ott's short-cable 1.26e-6 f l I / r (which would read 42.0 dBuV/m)
-    E = U.to_log(2 * 60 * (1e-3 / 150) / 10, "dBuV/m")
+    # the 1 mV is the harmonic's peak amplitude: the receiver reads its field 3 dB lower (RMS)
+    E = U.to_log(2 * 60 * (1e-3 / 150) / 10 / 2 ** 0.5, "dBuV/m")
     assert e1["value"].startswith(f"{E:.4g}") and e1["met"] == (E <= 30)
     assert not any(q["id"] == "Q-cables" for q in st["questions"])
 
@@ -355,6 +356,7 @@ def test_the_unit_modules_own_examples_parse():
     assert U.quantity("27 mV") == pytest.approx((0.027, "V"))
     assert U.rate("2 mW_eq/mV", "mW_eq") == pytest.approx((2000.0, "V"))
     assert U.rate("20 mW_eq/dB", "mW_eq") == (20.0, "dB")
+    assert U.rate("1 mW_eq/dBuV/m", "mW_eq") == (1.0, "dB")      # a log unit with a '/' of its own
 
 
 # ---------------------------------------------------------------- hard terms are a tier, never bought (CI7)

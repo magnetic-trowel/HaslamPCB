@@ -81,7 +81,9 @@ CLEAR = 0.2             # mm: the clearance a refill opens around a track when n
 
 def victim_rc(circuit, o, t_e):
     """(R ohm, C F) of victim observer o's node, from the circuit: R the real part of its driving-point
-    impedance at F_LO, C from its reactance at the edge band 1 / (2 pi t_e) (inf if that is inductive)."""
+    impedance at F_LO, C the shunt capacitance Im(1 / Z) / w at the edge band 1 / (2 pi t_e) (inf if the node is
+    inductive there). The node is R parallel C, so C comes from the admittance: the series reading -1 / (w X)
+    is C (1 + 1 / (w R C)^2), far too large wherever w R C is not >> 1."""
     s = circuit.src(f"cap:{o.name}", o.a, o.b, o.pa, o.pb, kind="adjoint")
     circuit.sources.remove(s)
 
@@ -90,8 +92,9 @@ def victim_rc(circuit, o, t_e):
         return complex(V.get(o.b, 0) - V.get(o.a, 0))
     R = max(z(F_LO).real, 0.0)
     fe = 1 / (2 * math.pi * t_e)
-    x = z(fe).imag
-    return R, (-1 / (2 * math.pi * fe * x) if x < 0 else math.inf)
+    ze = z(fe)
+    b = (1 / ze).imag if ze != 0 else 0.0
+    return R, (b / (2 * math.pi * fe) if b > 0 else math.inf)
 
 
 def swing(v, V0):

@@ -147,3 +147,52 @@ def test_a_rings_magnetic_moment_is_its_current_times_its_area():
     mz = md.moment(md.solve(0.0))[:, 0]
     assert abs(mz[2]) == pytest.approx(81e-6, rel=0.05)
     assert abs(mz[0]) + abs(mz[1]) < 1e-3 * abs(mz[2])
+
+
+@pytest.mark.parametrize("order", [[0, 1], [1, 0]])
+def test_vertical_loop_moment_is_current_times_area(order):
+    """Top-layer track, two vias, bottom-layer return: |m_y| = I * (span * height) whichever layer a via lists
+    first (a via branch used to take the landing order as its direction and +dz as its moment)."""
+    from haslam.em.mesh import Network
+    m = Mesh.over(0, 0, 10, 2, 0.25, [Layer("T", 1.535, 0.035, 1), Layer("B", 0, 0.035, 1)])
+    m.rect(0, "A", 1, 0.5, 4.75, 1.5)
+    m.rect(0, "A", 5.25, 0.5, 9, 1.5)
+    m.rect(1, "A", 1, 0.5, 9, 1.5)
+    m.via(1.625, 1.125, order, "A", drill=0.3)
+    m.via(8.375, 1.125, order, "A", drill=0.3)
+    X, _ = m.centres()
+    m.terminal("p", 0, mask=(X > 4.5) & (X < 4.75) & (m.lab[0] >= 0))
+    m.terminal("n", 0, mask=(X > 5.25) & (X < 5.5) & (m.lab[0] >= 0))
+    net = Network(m)
+    op = ES.Operator(net)
+    _, info = ES.potentials(m, {"p": 1.0, "n": -1.0}, 1e3, net=net, op=op, tol=1e-9)
+    red = RD.Reduced(op, [{"p": 1.0, "n": -1.0}], log=lambda s: None)
+    mom = (red._element_moments().T @ info["I"]).real
+    area = 6.75e-3 * 1.535e-3
+    assert abs(mom[1]) == pytest.approx(area, rel=0.1)
+    assert abs(mom[0]) < 1e-3 * area and abs(mom[2]) < 1e-3 * area
+    assert (net.vseg[:, 4] < net.vseg[:, 5]).all()
+
+
+def test_calibration_never_scales_the_estimate_down():
+    """Started from DC alone, the first calibration sample (true error 1.0 where the estimate said 180) used to
+    scale every later estimate by 0.0055: the build stopped claiming 1.3e-4 with a true error of 1.3e-2."""
+    from haslam.em.mesh import Network
+    m = Mesh.over(0, -2, 8, 2, 0.25, [Layer("T", 0.235, 0.035, 2), Layer("G", 0, 0.035, 2)])
+    m.rect(1, "GND", 0, -2, 8, 2)
+    m.rect(0, "S", 1, -0.25, 7, 0.25)
+    X, Y = m.centres()
+    near = (X < 1.25) & (X > 1) & (abs(Y) < 0.25)
+    far = (X > 6.75) & (X < 7) & (abs(Y) < 0.25)
+    for name, layer, mask in (("s", 0, near), ("g", 1, near), ("se", 0, far), ("ge", 1, far)):
+        m.terminal(name, layer, mask=mask)
+    m.part("se", "ge", R=0.05, L=2e-9, C=100e-9)
+    net = Network(m)
+    op = ES.Operator(net)
+    red = RD.Reduced(op, [{"s": 1.0, "g": -1.0}], log=lambda s: None)
+    red.build(3e8, fmin=1e3, tol=1e-3)
+    assert red.converged
+    for f in (4e7, 3e8):
+        out, _ = ES.potentials(m, {"s": 1.0, "g": -1.0}, f, net=net, op=op, tol=1e-9)
+        Zf = out["s"] - out["g"]
+        assert abs(red.Z(f)[0, 0] - Zf) < 1e-3 * abs(Zf)

@@ -68,3 +68,16 @@ def test_strip_capacitance_closed_form_against_raster():
     k = CP.raster_kappa(0.5, 1.51, 4.5, 0.25, True)
     assert 0.85 < k < 1.05                          # the raster's 2-cell strip within its pitch error
     assert np.all(np.diff(CP.strip_C_per_mm(np.array([0.25, 0.5, 1.0]), 1.51, 4.5, True)) > 0)
+
+
+@pytest.mark.parametrize("R,C,te", [(29e3, 6e-12, 1e-9), (1e3, 5e-12, 50e-9), (100.0, 10e-12, 5e-9), (50.0, 3e-12, 1e-9)])
+def test_victim_rc_reads_the_shunt_capacitance(R, C, te):
+    """A node that is R parallel C gives back that R and C at any w R C (the series reading -1 / (w X) gave
+    C (1 + 1 / (w R C)^2): 100 times too large at w R C = 0.1)."""
+    from types import SimpleNamespace
+    from haslam.excite.circuit import Circuit
+    c = Circuit("GND")
+    c.z("R", "N", "GND", lambda w: R)
+    c.z("C", "N", "GND", lambda w: 1 / (1j * w * C))
+    Rv, Cv = CP.victim_rc(c, SimpleNamespace(name="o", a="GND", b="N", pa=None, pb=None), te)
+    assert Rv == pytest.approx(R, rel=1e-3) and Cv == pytest.approx(C, rel=1e-6)

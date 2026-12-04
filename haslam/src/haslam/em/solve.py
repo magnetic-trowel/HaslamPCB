@@ -108,6 +108,12 @@ def spmm(M, X):
 # relative residual of the iterative solves: port quantities are variational (their error is second
 # order), so 1e-5 gives them to ~3e-7 in about two thirds of the iterations 1e-8 takes
 TOL = float(os.environ.get("HASLAM_EM_TOL", "1e-5"))   # COCG relative residual (HASLAM_EM_TOL overrides)
+BREAKDOWN = 1e-13     # COCG: |p^T A p| at or below this share of |p| |A p| is rounding noise, not a step length
+TRUE_SLACK = 2.0      # a solve is converged when its true residual b - A x is within this factor of tol (the
+                      # recurrence's residual, which stops the iteration, differs from it by rounding)
+ROUND_FLOOR = 1e-11   # ... or within this share of the size of its own terms |A [I; 0]| + |A [0; phi]|: a source driven
+                      # into an open circuit (a port behind a capacitor at DC) has potentials of 1e15, and b - A x
+                      # cannot be smaller than their rounding
 BATCH = 8               # right-hand sides solved together (memory: FFT arrays per batch)
 PATCH = 2               # preconditioner blocks: all filaments of one orientation in PATCH x PATCH cells
 
@@ -435,6 +441,15 @@ class System:
         pot[occ] = vals
         return dict(fil=fil, pot=pot)
 
+    def _at_floor(self, x, rt):
+        """Per column (or the scalar for a vector): whether the true residual rt is at the rounding level of the
+        terms of A x (ROUND_FLOOR), i.e. no iteration could reduce it."""
+        xi = x.copy()
+        xi[self.net.n_br:] = 0
+        ti = self.matvec(xi)
+        tp = (self.matvec(x)) - ti
+        return np.linalg.norm(rt, axis=0) <= ROUND_FLOOR * (np.linalg.norm(ti, axis=0) + np.linalg.norm(tp, axis=0))
+
     def solve_many(self, S_, tol=1e-8, maxiter=1000, X0=None, E=None, with_converged=False):
         """COCG on P right-hand sides in lockstep (columns of S_, (nfree, P)): every iteration shares one
         batched FFT pass and one factor solve. E (n_br, P): series EMFs (V) in the branches as well, the
@@ -463,10 +478,26 @@ class System:
         z = self.psolve(r)
         p = z.copy()
         rz = np.einsum("ij,ij->j", r, z)
+        done = np.zeros(P, bool)        # columns closed by the breakdown step below, with their true residual in r
+        extra = 0                       # operator passes beyond the iterations (breakdown steps, the final check)
         for it in range(1, maxiter + 1):
             # every column steps together (no gathers); a converged column is frozen by a zero step
             q = self.matvec(p)
             pq = np.einsum("ij,ij->j", p, q)
+            # breakdown: p^T A p at rounding level. Where KCL alone fixes the currents (an island without a
+            # loop), the preconditioned residual has no current part, so r^T z and p^T A p are both rounding
+            # noise and the step rz/pq is 0/0; the preconditioner's step on the true residual is the exact
+            # potential correction there
+            bd = act & ~(np.abs(pq) > BREAKDOWN * np.linalg.norm(p, axis=0) * np.linalg.norm(q, axis=0))
+            if bd.any():
+                x[:, bd] += self.psolve(rhs - self.matvec(x))[:, bd]
+                r[:, bd] = (rhs - self.matvec(x))[:, bd]
+                extra += 2
+                its[bd] = it
+                done |= bd
+                act &= ~bd
+                if not act.any():
+                    break
             a = np.where(act, rz / np.where(act, pq, 1.0), 0.0)
             x += a * p
             r -= a * q
@@ -479,9 +510,24 @@ class System:
             beta = np.where(act, rzn / np.where(act, rz, 1.0), 0.0)
             p = z + beta * p
             rz = np.where(act, rzn, rz)
-        # units: unknown-iterations (the iterations run, the start and a warm start's correction; P columns x unknowns)
-        budget.charge("em_iter", (int(its.max()) + 1 + warm) * P * n_unk)
-        return (x, its, ~act) if with_converged else (x, its)
+        # convergence is judged on the true residual: the recurrence's r drifts from b - A x once a step was
+        # taken at rounding level, and a column that read converged could carry a wrong solution
+        ok = ~act
+        rt = rhs - self.matvec(x)
+        extra += 1
+        bad = ok & ~(np.linalg.norm(rt, axis=0) <= TRUE_SLACK * tol * bn)
+        if bad.any():
+            x[:, bad] += self.psolve(rt)[:, bad]
+            rt = rhs - self.matvec(x)
+            extra += 2
+            good = np.linalg.norm(rt, axis=0) <= TRUE_SLACK * tol * bn
+            if not good[bad].all():
+                good |= self._at_floor(x, rt)
+                extra += 2
+            ok &= good
+        # units: unknown-iterations (the iterations run, the start, a warm start's correction, the passes above)
+        budget.charge("em_iter", (int(its.max()) + 1 + warm + extra) * P * n_unk)
+        return (x, its, ok) if with_converged else (x, its)
 
     def solve(self, s, tol=1e-8, maxiter=1000):
         """Preconditioned COCG (conjugate orthogonal CG) for the complex-symmetric saddle system
@@ -499,20 +545,40 @@ class System:
         z = self.psolve(r)
         p = z.copy()
         rz = r @ z
+        it = 0
+        extra = 0                       # operator passes beyond the iterations (see solve_many)
+        ok = False
         for it in range(1, maxiter + 1):
             q = self.matvec(p)
-            a = rz / (p @ q)
+            pq = p @ q
+            if not abs(pq) > BREAKDOWN * np.linalg.norm(p) * np.linalg.norm(q):
+                # breakdown (see solve_many): the preconditioner's step on the true residual
+                x += self.psolve(rhs - self.matvec(x))
+                extra += 1
+                break
+            a = rz / pq
             x += a * p
             r -= a * q
             if np.linalg.norm(r) <= tol * bn:
-                budget.charge("em_iter", (it + 1) * n_unk)      # units: unknown-iterations (iterations and the start)
-                return x, 0, it
+                break
             z = self.psolve(r)
             rz_new = r @ z
             p = z + (rz_new / rz) * p
             rz = rz_new
-        budget.charge("em_iter", (maxiter + 1) * n_unk)         # units: unknown-iterations (iterations and the start)
-        return x, 1, maxiter
+        # judged on the true residual, not the recurrence's (see solve_many)
+        rt = rhs - self.matvec(x)
+        extra += 1
+        ok = np.linalg.norm(rt) <= TRUE_SLACK * tol * bn
+        if not ok and it < maxiter:
+            x += self.psolve(rt)
+            extra += 2
+            rt = rhs - self.matvec(x)
+            ok = np.linalg.norm(rt) <= TRUE_SLACK * tol * bn
+            if not ok:
+                ok = bool(self._at_floor(x, rt))
+                extra += 2
+        budget.charge("em_iter", (it + 1 + extra) * n_unk)      # units: unknown-iterations (iterations, the start, the passes above)
+        return x, (0 if ok else 1), it
 
     def injection(self, plus, minus):
         s = np.zeros(self.nfree)

@@ -91,6 +91,7 @@ import importlib.util
 import io
 import resource
 import json
+import math
 import os
 import re
 import shlex
@@ -1197,23 +1198,31 @@ def rank_score(a, info, cache):
         with open(Path(info["out"]).with_name("rankscore.log"), "w") as f:
             rc = run_group(["sh", "-c", c], min(float(a.rank_score_s), wall_left()), cwd=Path(info["out"]).parent,
                            stdout=f, stderr=subprocess.STDOUT, env=dict(os.environ, **(info.get("env") or {})))
-        score = json.loads(o.read_text()).get("score") if rc != "timeout" else None
-    except (OSError, ValueError):
-        score = None
+        d = json.loads(o.read_text()) if rc != "timeout" else {}
+        score, logs = d.get("score"), d.get("log")
+    except (OSError, ValueError, AttributeError):
+        score, logs = None, None
     if score is not None and not isinstance(score, list):
         score = [score]
     cache[key] = score
+    cache[key + ":log"] = logs if isinstance(logs, list) else None
     log(f"rank score of #{info['k']}: {score} ({time.monotonic() - t:.0f}s)")
     return score
 
 
-def score_decides(sb, sn, margin):
+def score_decides(sb, sn, margin, logs=None):
     """(decided, new wins) of two --rank-score lists: the first element both measured that differs by more than
-    `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False)."""
-    for b, n in zip(sb or (), sn or ()):
+    `margin` of the larger magnitude (at least 1e-9) decides; a null element is skipped; none decides: (False, False).
+    An element flagged in `logs` (the score file's "log" list) is a sum of logarithms, so its difference is already
+    a log ratio and decides when it exceeds ln(1 + margin): a relative margin on a log would depend on the units
+    and on how many terms are summed."""
+    for i, (b, n) in enumerate(zip(sb or (), sn or ())):
         if b is None or n is None:
             continue
-        if abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
+        if logs and i < len(logs) and logs[i]:
+            if abs(n - b) > math.log1p(margin):
+                return True, n < b
+        elif abs(n - b) > margin * max(abs(b), abs(n), 1e-9):
             return True, n < b
     return False, False
 
@@ -1229,7 +1238,8 @@ def better(a, new, best, cache, ties):
         return True
     if getattr(a, "rank_score", "") and not a.alt_env and tuple(new["rank"]) == tuple(best["rank"]):
         sb, sn = rank_score(a, best, cache), rank_score(a, new, cache)
-        decided, win = score_decides(sb, sn, a.rank_score_margin)
+        logs = cache.get(f"rank:{new['out']}:log") or cache.get(f"rank:{best['out']}:log")
+        decided, win = score_decides(sb, sn, a.rank_score_margin, logs)
         ties.append(dict(rank=list(new["rank"]), kept=best["k"], kept_score=sb, other=new["k"], other_score=sn,
                          switched=bool(decided and win), by="rank_score"))
         return bool(decided and win)
@@ -1315,7 +1325,8 @@ def main():
                          "of equal KiCad rank are ranked by it (for haslam `python -m haslam.excite.rankscore @BOARD@ "
                          "--score-out @OUT@`: worst rail mOhm, then the hot loops' quote); not with --alt-env")
     ap.add_argument("--rank-score-margin", type=float, default=0.05,
-                    help="relative difference of a --rank-score element that decides")
+                    help="relative difference of a --rank-score element that decides (an element the score file flags "
+                         "in 'log' is a sum of logs: it decides at a difference of ln(1 + margin))")
     ap.add_argument("--rank-score-s", type=float, default=600.0, help="time limit of one --rank-score command")
     ap.add_argument("--rank-wait", action="store_true",
                     help="a clean board does not end the run at once: attempts already running finish (no new ones "
@@ -1399,7 +1410,7 @@ def main():
             b = min(a.first_s * a.growth ** (k // a.parallel), left())
             src_best = (arm_best.get("B" if k % 2 else "A") or best) if alt else best
             frm = src_best if (a.resume > 0 and k >= a.parallel and src_best is not None and src_best["rank"] is not None
-                               and k % a.parallel < round(a.resume * a.parallel)) else None
+                               and k % a.parallel < int(a.resume * a.parallel + 0.5)) else None
         if b < 20 or (a.max_attempts and k >= a.max_attempts) or no_new[0] or TERM:
             return False
         arm = (frm.get("arm") if frm is not None else ("B" if k % 2 else "A")) if alt else None

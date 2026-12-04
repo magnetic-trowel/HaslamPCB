@@ -77,3 +77,18 @@ def test_compare_cp1_mean_and_cpk_over_attempts():
     assert (t["cp1"]["mean_a"], t["cp1"]["mean_b"]) == (0.0, 1.0)
     assert (t["cpk"]["mean_a"], t["cpk"]["mean_b"]) == (1.0, 1.0)
     assert (t["cp1_mean"]["mean_a"], t["cp1_mean"]["mean_b"]) == (0.5, 1.0)
+
+
+def test_secondary_verdict_uses_the_holm_corrected_p():
+    """B loses 1 board and gains 8 of 40: cp1's raw McNemar p is 0.039, 0.117 after Holm over the three
+    secondaries, so its verdict is 'no significant difference' (it used to be read off the raw p)."""
+    rows = []
+    for i in range(40):
+        for ad, clean in (("A", i < 10), ("B", i < 9 or 10 <= i < 18)):
+            rows.append(dict(adapter=ad, kind="route", id=f"b{i}", split="A", attempt=0, status="ok", repo=f"b{i}",
+                             score=dict(valid=True, clean=clean, completion=1.0 if clean else 0.8,
+                                        errors=0 if clean else 1, track_length_mm=10, vias=1, start_unconnected=5)))
+    t = report.compare(rows, "A", "B")["tests"]
+    assert t["cp1"]["p"] < 0.05 < t["cp1"]["p_holm"]
+    assert t["cp1"]["verdict"] == "no significant difference"
+    assert t["cp1_mean"]["p_holm"] == t["cp1_mean"]["p"]

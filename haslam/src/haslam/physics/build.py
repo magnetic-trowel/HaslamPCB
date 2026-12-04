@@ -141,12 +141,14 @@ class _Ctx:
         return None
 
     def ic_power_pins(self, i):
-        """Number of a part's pads on supply rails (brief role 'rail'), every rail."""
+        """Number of a part's pins on supply rails (brief role 'rail'), every rail: distinct pad numbers, so an
+        exposed pad drawn as several pads is one pin (as n_pins)."""
         P = self.bv.parts[i]
         rails = self.__dict__.get('_rails')
         if rails is None:
             rails = self._rails = {n for n, r in self.nets.items() if (r or {}).get('role') == 'rail'}
-        return sum(1 for n in P.pad_net if n in rails)
+        on = [(num or k) for k, (num, n) in enumerate(zip(P.pad_num, P.pad_net)) if n in rails]
+        return len(set(on))
 
     def is_module(self, i):
         p = self.parts.get(self.bv.parts[i].uuid) or {}
@@ -157,7 +159,7 @@ class _Ctx:
         b = self.budget(s, 'L_nH')
         per_pin = s.get('function') not in PR.STABILITY_FUNCTIONS and not self.is_module(ic)
         if b is None:
-            b = PR.decap_budget(vr, len(self.bv.parts[ic].pad_num), len(pp), function=s.get('function'),
+            b = PR.decap_budget(vr, n_pins(self.bv.parts[ic]), len(pp), function=s.get('function'),
                                 n_ic_power_pins=self.ic_power_pins(ic), module=self.is_module(ic))
         return b, per_pin
 
@@ -1033,8 +1035,13 @@ def _cell_losses(ctx, specs):
         diode = rect is not None and rect != ctrl and \
             (ctx.parts.get(sw.get('rectifier')) or {}).get('kind') == 'diode'
         ext = hi is not None and hi != ctrl and not diode
-        out[ctrl] = dict(v_in=ex.get('V') or ctx.net_volts(s.get('vin') or s.get('rail')),
-                         v_out=ctx.net_volts(s.get('vout')), i_out=ex.get('I'), boost=s.get('class') == 'boost',
+        boost = s.get('class') == 'boost'
+        # the cell's excite V is its switched bus: a buck's input, but a boost's output, so a boost's input
+        # voltage comes from its vin net only (unknown gives the split's default duty)
+        v_in = (ctx.net_volts(s['vin']) if s.get('vin') else None) if boost else \
+            ex.get('V') or ctx.net_volts(s.get('vin') or s.get('rail'))
+        out[ctrl] = dict(v_in=v_in,
+                         v_out=ctx.net_volts(s.get('vout')), i_out=ex.get('I'), boost=boost,
                          diode=rect if diode else None, inductor=ind, high=hi if ext else None,
                          low=lo if ext and lo != hi else None)
     return out
