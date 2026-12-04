@@ -1027,6 +1027,59 @@ DC_OPEN_RAILS = "DC: copper open on"
 OPEN_PASSES = 8          # solves at most: each pass leaves out the loads of the open pieces it found
 
 
+def _source_pads(dcp, net_of):
+    """{pad: net} of the feeds' pads where current enters or leaves a rail from its source: outputs, entries and
+    grounds."""
+    out = {}
+    for r, f in dcp.feeds.items():
+        for t in (f.get("out") or []) + (f.get("entry") or []) + (f.get("gnd") or []):
+            if net_of.get(t):
+                out[t] = net_of[t]
+    return out
+
+
+def joined_pieces(dcp, info, net_of, injs):
+    """Groups of open copper pieces that a source joins off the board: [[(piece terms, its source pads), ...]].
+    A group is the open pieces of one net that each hold source pads of that net (a connector's or module's pins on
+    one rail or ground, each pin in its own piece of the board's copper) when their imbalances cancel at every
+    corner: the source's current is right, only its split over its pads (equal, by pad) is not. cmnybo chip-lcd-dip:
+    its CHIP module's +3V3 pins P1.5 and P1.49 each reach one half of the board's +3V3, its ground pins P1.12 and P1.39
+    a piece of ground of their own; the DC band was void as copper open."""
+    src = _source_pads(dcp, net_of)
+    by = {}
+    for isl in info.get("open_islands") or []:
+        nets = frozenset(net_of.get(t) for t in isl["terms"])
+        S = [t for t in isl["terms"] if src.get(t) in nets]
+        if S and len(nets) == 1:
+            by.setdefault(nets, []).append((tuple(isl["terms"]), tuple(S)))
+    out = []
+    for g in by.values():
+        if len(g) < 2:
+            continue
+        ok = True
+        for inj in injs:
+            tot = sum(inj.get(t, 0.0) for terms, _ in g for t in terms)
+            big = max((abs(v) for v in inj.values()), default=1.0) or 1.0
+            ok &= abs(tot) <= 1e-6 * big
+        if ok:
+            out.append(g)
+    return out
+
+
+def rejoin(inj, joined):
+    """inj with each joined piece's source pads carrying that piece's own net demand (joined_pieces): the source's
+    total is unchanged (the group's imbalances cancel)."""
+    if not joined:
+        return inj
+    inj = dict(inj)
+    for g in joined:
+        for terms, S in g:
+            d = -sum(inj.get(t, 0.0) for t in terms)
+            for t in S:
+                inj[t] = inj.get(t, 0.0) + d / len(S)
+    return inj
+
+
 def open_loads(dcp, info, net_of):
     """(loads, rails) an open DC solve leaves out. An open piece of copper that holds none of its rail's source pads
     (the feed's output, or for a ground piece the feeds' ground pads) is cut off its source: the loads with a pad in
@@ -1087,6 +1140,7 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
     m = bm.m
     net_of = {f"{fp.ref}.{p.number}": p.net for fp in b.footprints for p in fp.pads}
     dcp.open_rails = {}
+    dcp.joined = []           # groups of copper pieces joined only inside their source part (joined_pieces)
     for _ in range(OPEN_PASSES):
         raw, bad = [], []
         for cv in cvs:
@@ -1102,7 +1156,7 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         out_ = sorted({p for inj in raw for p in inj if p not in m.terminals})
         if out_ and not dcp.open_rails:
             notes.append(f"DC: pads outside the copper model ({', '.join(out_[:6])}): their currents are left out")
-        injs = [{p: a for p, a in inj.items() if p in m.terminals} for inj in raw]
+        injs = [rejoin(inj, dcp.joined) for inj in ({p: a for p, a in inj.items() if p in m.terminals} for inj in raw)]
         if not any(injs):
             notes.append("DC: no rail with a source and a load" + (" left (every rail is open)" if dcp.open_rails else "")
                          + "; the DC band is empty")
@@ -1114,6 +1168,19 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         info = next((i for V, i in res if V is None), None)
         if info is None:
             break
+        # a source whose pads on one net lie in separate pieces of copper (a connector's or module's pins joined only
+        # inside it, off the board): each piece takes its own loads' current from its pads; solved again
+        new = joined_pieces(dcp, info, net_of, injs)
+        if new:
+            dcp.joined += new
+            for g in new:
+                pads = [t for _, S in g for t in S]
+                notes.append(f"DC: {'/'.join(sorted({net_of.get(t, '?') for t in pads}))} reaches the board in "
+                             f"{len(g)} pieces of copper at the source pads {', '.join(pads[:6])}"
+                             f"{', ...' if len(pads) > 6 else ''}, joined only inside "
+                             f"{', '.join(sorted({t.rsplit('.', 1)[0] for t in pads}))} (off the board): each piece "
+                             f"takes its own loads' current from its pads")
+            continue
         # copper open on some rails (an unrouted connection, a fill island): the loads whose current has no way
         # through it are left out and the rest of the board is solved again; one open rail no longer voids the DC
         # and heat bands of every other rail (the total stays incomplete: the open rail's harms are missing)

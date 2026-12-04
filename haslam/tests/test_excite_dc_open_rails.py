@@ -83,3 +83,30 @@ def test_a_ground_piece_with_a_source_pad_leaves_its_returning_loads_out():
     dcp, net_of = _plan()
     out, _ = EV.open_loads(dcp, _isl(["J1.2", "U3.1", "U1.2"]), net_of)
     assert {ld["ref"] for ld in out} == {"U3", "U1"}
+
+
+def test_a_sources_pins_in_separate_pieces_each_feed_their_own_loads(tmp_path):
+    """cmnybo chip-lcd-dip: a plug-in module's two +3V3 pins each reach one half of the board's +3V3, joined only
+    inside the module. J1 brings VIN in on two pins: pin 1 to J2 (a stated 1 A) over a 0.5 mm track, pin 3 to J3
+    (0.5 A) over another; one 2 mm ground track. The source split its current equally by pad (0.75 A each) and
+    the solve was open; now each pin carries its own piece's load: J2's drop is 1 A through its own track."""
+    from test_evaluator_ground_truth import HDR, _R, _board, _evaluate, _fp, _pad, _seg
+    nets = ["VIN", "GND"]
+    fps = [_fp("J1", "Conn_01x03", HDR, 10, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive"),
+                                                 _pad("3", 0, 6, 1, "VIN", pt="passive")], 1),
+           _fp("J2", "Conn_01x02", HDR, 50, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive")], 2),
+           _fp("J3", "Conn_01x02", HDR, 50, 16, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, -3, 2, "GND", pt="passive")], 3)]
+    segs = [_seg((10, 10), (50, 10), 0.5, 1), _seg((10, 13), (50, 13), 2.0, 2), _seg((10, 16), (50, 16), 0.5, 1)]
+    p = _board(tmp_path, nets, fps, segs)
+    r = _evaluate(p, {"nets": {"VIN": {"V_V": 5.0, "source": "J1", "kind": "external"}},
+                      "parts": {"J2": {"I_A": 1.0}, "J3": {"I_A": 0.5}}, "requirements": {"thermal": {"T_amb_C": 20}}})
+    assert r["total"]["complete"] and not r["dc_open_rails"]
+    assert any("reaches the board in 2 pieces of copper" in n and "J1" in n for n in r["notes"])
+    rows = {h["observer"]: h for h in r["harms"]}
+    f_d = rows["dc:drop:J3@VIN"].get("copper_temp_factor") or 1.0
+    # J3: 0.5 A through its own 0.5 mm track (40 mm) and the shared 2 mm ground track (1.5 A over its last 0 mm: the
+    # ground from J1 to the J2/J3 end carries both): its rail drop is the 0.5 A one
+    assert rows["dc:drop:J3@VIN"]["dV_mV"] / f_d > 0.5 * _R(39.0, 0.5) * 1e3 * 0.97
