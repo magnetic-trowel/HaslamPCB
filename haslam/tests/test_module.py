@@ -106,3 +106,14 @@ def test_keepouts_cover_the_modules_copper_but_not_the_held_parts():
     # C1's VIN pad at (7, 22) lies on the VIN copper but is held: outside every keep-out; the copper's far corner is in
     assert not any(k.contains(Point(7.0, 22.0)) for k in kos)
     assert any(k.contains(Point(6.1, 21.1)) for k in kos)
+
+
+def test_a_slot_takes_the_part_it_names_before_another_that_fits():
+    """Two capacitors of one package on the same nets fit a slot equally; the slot's own reference decides (they need
+    not be the same value). Without it the first on the board won."""
+    u = ic()
+    mod = dict(MOD, slots=[dict(MOD["slots"][0], ref="C7")])
+    p = M.plan(board(u, cap("C1", "VIN_NET", "GND"), cap("C7", "VIN_NET", "GND")), mod, "U1")
+    assert [s["ref"] for s in p["slots"]] == ["C7"]
+    p = M.plan(board(u, cap("C1", "VIN_NET", "GND"), cap("C7", "VIN_NET", "GND")), MOD, "U1")
+    assert [s["ref"] for s in p["slots"]] == ["C1"]                     # no name: as before

@@ -125,12 +125,15 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                         taken.add(p.number)
                         break
             pose, err = _fit(f, targets)
-            if err <= fit_tol and (best is None or err < best[0]):
-                best = (err, f, pose)
+            # the part the slot names (haslam.stage.macro: its own board's reference) before any other that fits:
+            # two capacitors of one package on the same nets fit equally, and need not be the same value
+            named = s.get("ref") is not None and f.ref == s.get("ref")
+            if err <= fit_tol and (best is None or (named, -err) > (best[3], -best[0])):
+                best = (err, f, pose, named)
         if best is None:
             unmatched.append(dict(slot=i, nets=want, why=f"no part with these nets whose pads fit within {fit_tol} mm"))
             continue
-        err, f, pose = best
+        err, f, pose, _named = best
         ref = f.ref
         moves[f.uuid] = (*pose, f.side)
         used.add(ref)

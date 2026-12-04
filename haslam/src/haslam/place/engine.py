@@ -1562,7 +1562,10 @@ class FastAnnealer:
         in_mac = set(a.macro_of)
         # compiled moves for every part no physics term touches (macro members included: their
         # single-part moves); Python moves for physics parts and for whole-macro moves
-        self.fast = np.array([i for i in self.mov if i not in tp], np.int64)
+        # members of a rigid macro (a held power stage, haslam.stage.macro.stage_macro; none by default) move only
+        # with their macro: no compiled single-part move, never a swap partner
+        rig = self.rigid = a._rigid_parts
+        self.fast = np.array([i for i in self.mov if i not in tp and i not in rig], np.int64)
         self.slow = [i for i in self.mov if i in tp]
         self.mac_np = [i for i in self.mov if i in in_mac and i not in tp]
         # equal-footprint swap classes among the fast parts
@@ -1698,7 +1701,7 @@ class FastAnnealer:
         E = self.E
         mi = a.macro_of.get(i)
         u = 0.0 if macro else rng.random()
-        if mi is not None and u < 0.25:
+        if mi is not None and (u < 0.25 or i in self.rigid):
             m = a.macros[mi]
             mem = [j for j in m.members if j in a.movset]
             if not mem:
@@ -1742,7 +1745,7 @@ class FastAnnealer:
             X, Y = _clamp(E, i, int(E.X[i]) + (cx0 - cx1) // 2, int(E.Y[i]) + (cy0 - cy1) // 2, k1)
             return [i], [(int(X), int(Y), k1)], kind
         j = self.mov[rng.randrange(len(self.mov))]
-        if j == i or a.side[j] != a.side[i]:
+        if j == i or a.side[j] != a.side[i] or j in self.rigid:
             X = int(E.X[i]) + rng.randint(-r, r)
             Y = int(E.Y[i]) + rng.randint(-r, r)
             X, Y = _clamp(E, i, X, Y, int(E.K[i]))

@@ -120,6 +120,29 @@ def test_engine_macro_moves_stay_exact():
     assert int(fa.E.tot[engine.T_LEG]) == fresh.total_leg()
 
 
+def test_engine_rigid_macro_moves_only_whole():
+    """A rigid macro (a held power stage) keeps its layout through the compiled annealer: its members take no
+    single-part move there, as in the reference annealer. Without the flag the compiled loop moved them singly
+    and the members ended apart (M3 smoke: a stage capacitor 45 mm from its controller)."""
+    from haslam.place import clusters
+    b, P, st = _legal_state(seed=6)
+    ref = {p.ref: p.i for p in P.parts}
+    a, c = ref["U1"], ref["U2"]
+    lay = clusters._layout(P, {a: (0, 0, 0), c: (40, 0, 0)}, 0.0)
+    mac = clusters.Macro(members=[a, c], anchor=a, layouts=[lay], structs=[], rigid=True)
+    fa = engine.FastAnnealer(P, st.copy(), terms=None, macros=[mac], seed=3, w_phys=0.0)
+    assert a in fa.mac_np and not {a, c} & set(fa.fast.tolist())
+    d0 = (int(fa.E.X[c]) - int(fa.E.X[a]), int(fa.E.Y[c]) - int(fa.E.Y[a]))
+    k0 = (int(fa.E.K[a]), int(fa.E.K[c]))
+    rep = fa.run(cpu_s=60.0, max_moves=20000)
+    assert rep["by_move"]["macro_shift"]["accepted"] > 0              # it did move
+    d1 = (int(fa.E.X[c]) - int(fa.E.X[a]), int(fa.E.Y[c]) - int(fa.E.Y[a]))
+    if (int(fa.E.K[a]), int(fa.E.K[c])) == k0:
+        assert d1 == d0
+    else:                                                                 # turned whole: the offset turned with it
+        assert d1[0] ** 2 + d1[1] ** 2 == d0[0] ** 2 + d0[1] ** 2
+
+
 def test_engine_rebuild_keeps_totals_exact():
     """Regression (joint loop): after a hash-overflow rebuild the engine's running totals
     went stale (wirelength 65.76 vs 18.77, Dp off by 6): build() took them from the Python
