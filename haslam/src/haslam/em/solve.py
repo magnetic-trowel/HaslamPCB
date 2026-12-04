@@ -111,6 +111,9 @@ TOL = float(os.environ.get("HASLAM_EM_TOL", "1e-5"))   # COCG relative residual 
 BREAKDOWN = 1e-13     # COCG: |p^T A p| at or below this share of |p| |A p| is rounding noise, not a step length
 TRUE_SLACK = 2.0      # a solve is converged when its true residual b - A x is within this factor of tol (the
                       # recurrence's residual, which stops the iteration, differs from it by rounding)
+ROUND_FLOOR = 1e-11   # ... or within this share of the size of its own terms |A [I; 0]| + |A [0; phi]|: a source driven
+                      # into an open circuit (a port behind a capacitor at DC) has potentials of 1e15, and b - A x
+                      # cannot be smaller than their rounding
 BATCH = 8               # right-hand sides solved together (memory: FFT arrays per batch)
 PATCH = 2               # preconditioner blocks: all filaments of one orientation in PATCH x PATCH cells
 
@@ -438,6 +441,15 @@ class System:
         pot[occ] = vals
         return dict(fil=fil, pot=pot)
 
+    def _at_floor(self, x, rt):
+        """Per column (or the scalar for a vector): whether the true residual rt is at the rounding level of the
+        terms of A x (ROUND_FLOOR), i.e. no iteration could reduce it."""
+        xi = x.copy()
+        xi[self.net.n_br:] = 0
+        ti = self.matvec(xi)
+        tp = (self.matvec(x)) - ti
+        return np.linalg.norm(rt, axis=0) <= ROUND_FLOOR * (np.linalg.norm(ti, axis=0) + np.linalg.norm(tp, axis=0))
+
     def solve_many(self, S_, tol=1e-8, maxiter=1000, X0=None, E=None, with_converged=False):
         """COCG on P right-hand sides in lockstep (columns of S_, (nfree, P)): every iteration shares one
         batched FFT pass and one factor solve. E (n_br, P): series EMFs (V) in the branches as well, the
@@ -508,7 +520,11 @@ class System:
             x[:, bad] += self.psolve(rt)[:, bad]
             rt = rhs - self.matvec(x)
             extra += 2
-            ok &= np.linalg.norm(rt, axis=0) <= TRUE_SLACK * tol * bn
+            good = np.linalg.norm(rt, axis=0) <= TRUE_SLACK * tol * bn
+            if not good[bad].all():
+                good |= self._at_floor(x, rt)
+                extra += 2
+            ok &= good
         # units: unknown-iterations (the iterations run, the start, a warm start's correction, the passes above)
         budget.charge("em_iter", (int(its.max()) + 1 + warm + extra) * P * n_unk)
         return (x, its, ok) if with_converged else (x, its)
@@ -556,7 +572,11 @@ class System:
         if not ok and it < maxiter:
             x += self.psolve(rt)
             extra += 2
-            ok = np.linalg.norm(rhs - self.matvec(x)) <= TRUE_SLACK * tol * bn
+            rt = rhs - self.matvec(x)
+            ok = np.linalg.norm(rt) <= TRUE_SLACK * tol * bn
+            if not ok:
+                ok = bool(self._at_floor(x, rt))
+                extra += 2
         budget.charge("em_iter", (it + 1 + extra) * n_unk)      # units: unknown-iterations (iterations, the start, the passes above)
         return x, (0 if ok else 1), it
 
