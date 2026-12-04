@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""haslamres.py's tier guard: the CPU estimate from board history and the sprint tier's limits (stdlib only)."""
+"""haslamres.py's tier guard: the CPU estimate from board history and the sprint tier's per-board limit (stdlib only)."""
 import json
 import sqlite3
 import sys
@@ -29,22 +29,23 @@ def store(tmp_path, monkeypatch):
 
 def test_sprint_passes_a_small_campaign_and_prints_its_estimate(store, capsys):
     K.tier_guard("sprint", dict(cheap=8), "experiment x")
-    assert "experiment x: estimated 0.8 CPU-h from board history (8 method-runs on 1 boards, 1 with history" in capsys.readouterr().out
+    assert "experiment x: estimated 0.8 CPU-h (8 method-runs on 1 boards: 1 from board history); tier sprint" in capsys.readouterr().out
 
 
-def test_sprint_refuses_over_40_cpu_h_in_two_lines(store):
+def test_sprint_has_no_total_limit_only_the_estimate(store, capsys):
+    assert K.tier_guard("sprint", dict(cheap=4001), "experiment x")["cpu_h"] == 400.1
+    assert "estimated 400.1 CPU-h" in capsys.readouterr().out
+
+
+def test_sprint_refuses_a_board_whose_history_is_over_half_a_cpu_hour_in_two_lines(store):
     with pytest.raises(SystemExit) as r:
-        K.tier_guard("sprint", dict(cheap=401), "experiment x")
-    msg = str(r.value).split("\n")
-    assert len(msg) == 2 and "this is 40.1 CPU-h." in msg[0] and "boards are over" not in msg[0]
-    assert msg[1].startswith("Do this: ") and "sprint-frontier.txt" in msg[1] and "--tier ladder" in msg[1]
-
-
-def test_sprint_refuses_a_board_whose_history_is_over_half_a_cpu_hour(store):
-    with pytest.raises(SystemExit, match=r"this is 2.1 CPU-h and 1 boards are over \(dear 2.0\)"):
         K.tier_guard("sprint", dict(cheap=1, dear=1), "experiment x")
+    msg = str(r.value).split("\n")
+    assert len(msg) == 2 and "1 boards are over (dear 2.0)" in msg[0]
+    assert msg[1].startswith("Do this: ") and "sprint-frontier.txt" in msg[1] and "--tier ladder" in msg[1]
     K.tier_guard("sprint", dict(cheap=1, dear=0), "submit x")   # nothing left to run on it
-    K.tier_guard("sprint", dict(new=1), "experiment x")         # priced by its size (2 CPU-h), but it has no history to be over
+    with pytest.raises(SystemExit, match=r"1 boards are over \(new 2.0\)"):   # no history: priced by its size, and limited by it
+        K.tier_guard("sprint", dict(new=1), "experiment x")
 
 
 def test_ladder_and_canary_lift_the_limits(store, capsys):
@@ -53,10 +54,29 @@ def test_ladder_and_canary_lift_the_limits(store, capsys):
     assert "estimated 200.0 CPU-h" in capsys.readouterr().out
 
 
-def test_no_index_no_check(tmp_path, monkeypatch, capsys):
+def test_no_index_refuses_what_it_cannot_price(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(K, "STORE", tmp_path)
-    K.tier_guard("sprint", dict(dear=100), "experiment x")
-    assert "no CPU estimate" in capsys.readouterr().out
+    with pytest.raises(SystemExit) as r:
+        K.tier_guard("sprint", dict(dear=100), "experiment x")
+    assert "1 boards are over (dear ?)" in str(r.value) and "`haslamres index` builds the index" in str(r.value)
+    assert "(100 method-runs on 1 boards: 1 unpriced)" in capsys.readouterr().out
+    K.tier_guard("sprint", dict(dear=1), "experiment x", costs=dict(dear=0.2))    # the control's own runs need no index
+    K.tier_guard("ladder", dict(dear=100), "experiment x")                        # no limits to check
+
+
+def test_a_board_whose_jobs_were_killed_is_priced_by_them_not_exempt(store, monkeypatch):
+    def killed(b, **run):
+        d = store / "boards" / b / "incomplete" / "m.a0.j1"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "run.json").write_text(json.dumps(dict(status="killed_timeout", **run)))
+    killed("gone", runtime_s=3600)                                          # no CPU recorded: its wall time
+    with pytest.raises(SystemExit, match=r"1 boards are over \(gone 1.0\)"):
+        K.tier_guard("sprint", dict(gone=1), "experiment x")
+    killed("quiet")                                                         # no time at all: unknown counts as over
+    with pytest.raises(SystemExit, match=r"1 boards are over \(quiet \?\)"):
+        K.tier_guard("sprint", dict(quiet=1), "experiment x")
+    killed("short", work=dict(cpu_s=36))                                     # preempted early: at least its size's estimate
+    assert K.board_pricer()("short") == (pytest.approx(0.1), "killed")        # the band of cheap (no footprints known)
 
 
 def _create(monkeypatch, store, **kw):
@@ -74,6 +94,7 @@ def _create(monkeypatch, store, **kw):
     recipe = lambda t: dict(runner=dict(type=t))  # noqa: E731
     meth = dict(m=dict(id="m" * 12, name="m", code={}, recipe=recipe("command")),
                 human=dict(id="h" * 12, name="human", code={}, recipe=recipe("reference")))
+    meth.update(kw.pop("meth", {}))
     monkeypatch.setattr(K, "find_method", lambda k: meth[k])
     a = dict(name="x", method=["m", "human"], harness="h", haslam="h", boards="cheap,dear", attempts=2, description="",
              reuse_runs=False, env=None, tier="sprint")
@@ -83,9 +104,9 @@ def _create(monkeypatch, store, **kw):
 
 
 def test_exp_create_checks_the_tier_and_records_it(monkeypatch, store, capsys):
-    with pytest.raises(SystemExit, match="refused: tier sprint allows 40 CPU-h in all and 0.5 CPU-h per method-run"):
+    with pytest.raises(SystemExit, match="refused: tier sprint allows 0.5 CPU-h per method-run"):
         _create(monkeypatch, store)
-    assert "estimated 4.2 CPU-h from board history (4 method-runs on 2 boards" in capsys.readouterr().out   # the human reference is not counted
+    assert "estimated 4.2 CPU-h (4 method-runs on 2 boards: 2 from board history)" in capsys.readouterr().out   # the human reference is not counted
     assert not (store / "experiments").exists()
     assert _create(monkeypatch, store, boards="cheap")["tier"] == "sprint"
     assert _create(monkeypatch, store, name="y", tier="ladder")["tier"] == "ladder"
@@ -116,6 +137,28 @@ def test_exp_submit_checks_what_is_left_to_run_and_can_change_the_tier(monkeypat
     assert jobs and jobs[-1]["prio"] == 5
 
 
+def test_exp_submit_from_another_session_changes_nothing_without_override(monkeypatch, store):
+    monkeypatch.delenv("HASLAMQ_SESSION", raising=False)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session_A")
+    _create(monkeypatch, store, tier="ladder", boards="cheap")
+    monkeypatch.setattr(K, "find_method", lambda k: dict(id=k, name=k, recipe=dict(runner=dict(type="command"), params={})))
+    monkeypatch.setattr(K, "corpus_rows", lambda: dict(cheap=dict(path="p")))
+    monkeypatch.setattr(K, "missing", lambda e, bid: [("m" * 12, 0)])
+    monkeypatch.setattr(K, "prepare_failed", lambda e, bid: False)
+    monkeypatch.setattr(K, "code_dir", lambda c: store / "code")
+    monkeypatch.setattr(K.subprocess, "run", lambda *a, **k: None)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session_B")
+    a = dict(name="x", only=None, limit=None, redo=False, dry_run=False, tier=None)
+    K.cmd_exp_submit(type("A", (), a))                                       # resuming it as it is: allowed
+    with pytest.raises(SystemExit, match="belongs to session session_A"):
+        K.cmd_exp_submit(type("A", (), dict(a, tier="canary", cpu_cap=1e9)))
+    e = K.load_exp("x")
+    assert e["tier"] == "ladder" and "cpu_cap" not in e
+    K.cmd_exp_submit(type("A", (), dict(a, tier="canary", cpu_cap=1e9, override_session=True)))
+    e = K.load_exp("x")
+    assert e["tier"] == "canary" and e["cpu_cap"]["cpu_h"] == 1e9
+
+
 def test_exp_create_with_reuse_runs_counts_only_the_runs_to_make(monkeypatch, store, capsys):
     stored = [(None, dict(method_id="m" * 12, attempt=0)), (None, dict(method_id="other", attempt=1))]
     monkeypatch.setattr(K, "board_runs", lambda b: stored)
@@ -143,7 +186,13 @@ def _sprint(monkeypatch, store, plan=True, **kw):
                                                       methods=[dict(id="br"), dict(id="st"), dict(id="hy")]))
     monkeypatch.setattr(K, "find_method", lambda k: ctl[k])
     monkeypatch.setattr(K, "main_repo", lambda: "/repo")
-    monkeypatch.setattr(K, "git", lambda repo, *a: tag if a[-1].startswith("TAG") else "c" * 40)
+    on_tag = kw.pop("on_tag", True)
+
+    def git(repo, *a):
+        if a[0] == "merge-base" and not on_tag:
+            raise K.subprocess.CalledProcessError(1, "git merge-base")
+        return "2 files changed, 9 insertions(+), 1 deletion(-)" if a[0] == "diff" else tag if a[-1].startswith("TAG") else "c" * 40
+    monkeypatch.setattr(K, "git", git)
     monkeypatch.setattr(K, "cmd_method_add", kw.pop("method_add", lambda a: calls.setdefault("method", a) and "new"))
     monkeypatch.setattr(K, "cmd_exp_create", lambda a: calls.setdefault("create", a))
     monkeypatch.setattr(K, "cmd_exp_submit", lambda a: calls.setdefault("submit", a))
@@ -182,7 +231,7 @@ def test_sprint_registers_the_control_recipe_at_the_commit_and_reuses_the_stored
     boards = (suites / "sprint-frontier.txt").read_text().split() + (suites / "sprint-quality.txt").read_text().split()
     assert e.boards.split(",") == boards
     assert s.prio == 5 and s.tier is None and not s.dry_run
-    assert "haslamres exp report x && haslamres quality x --control 'control bridge'" in capsys.readouterr().out
+    assert "verdict, once the jobs are done:\n  haslamres exp report x\n" in capsys.readouterr().out
 
 
 def test_sprint_names_the_arm_code_as_the_control_template_does(monkeypatch, store):
@@ -220,10 +269,10 @@ def test_control_costs_come_from_the_control_method_own_runs_only(monkeypatch, s
 
 def test_guard_prices_from_the_control_and_falls_back_to_history(store, capsys):
     # dear's history (2 CPU-h, mixed restart runs) is over the limit; its control runs cost 0.2: it passes
-    rec = K.tier_guard("sprint", dict(cheap=1, dear=1, new=1), "experiment x", costs=dict(dear=0.2))
+    rec = K.tier_guard("sprint", dict(cheap=1, dear=1, new=1), "experiment x", costs=dict(dear=0.2), over_cap="new is the question")
     out = capsys.readouterr().out
-    assert "1 from the control's own runs, 1 from board history, the others by size" in out
-    assert rec["over"] == {} and rec["cpu_h"] == round(0.1 + 0.2 + 2.0, 1)
+    assert "1 from the control's own runs, 1 from board history, 1 by size" in out
+    assert rec["over"] == {"new": 2.0} and rec["cpu_h"] == round(0.1 + 0.2 + 2.0, 1)
     with pytest.raises(SystemExit, match=r"1 boards are over \(cheap 0.9\)"):   # the control's cost wins over history
         K.tier_guard("sprint", dict(cheap=1), "experiment x", costs=dict(cheap=0.9))
 
@@ -234,14 +283,15 @@ def test_guard_names_allow_over_cap_and_lifts_the_board_limit_with_a_reason(stor
     assert '--allow-over-cap "REASON"' in str(r.value) and "--skip-over-cap" in str(r.value)
     rec = K.tier_guard("sprint", dict(dear=1), "experiment x", over_cap="the coupling boards are the question")
     assert rec["over"] == {"dear": 2.0} and "lifted for 1 boards (dear 2.00): the coupling boards" in capsys.readouterr().out
-    with pytest.raises(SystemExit, match="allows 40 CPU-h in all"):          # the total limit stays
-        K.tier_guard("sprint", dict(dear=30), "experiment x", over_cap="needed")
 
 
-def test_guard_total_limit_is_per_treatment_arm(store):
-    K.tier_guard("sprint", dict(cheap=700), "experiment x", arms=2)             # 70 CPU-h, two arms
-    with pytest.raises(SystemExit, match=r"allows 80 CPU-h in all \(40 per treatment arm, 2 arms\)"):
-        K.tier_guard("sprint", dict(cheap=801), "experiment x", arms=2)
+def test_an_arm_with_more_threads_than_the_control_is_priced_by_its_cpu_ceiling(monkeypatch, store, capsys):
+    rc = lambda **p: dict(runner=dict(type="command"), params=p)  # noqa: E731
+    meth = dict(ctl=dict(id="ctl", name="ctl", code={}, recipe=rc(timeout_s="3600")),
+                arm=dict(id="arm", name="arm", code={}, recipe=rc(timeout_s="3600", parallel="8")))
+    monkeypatch.setattr(K, "control_costs", lambda mid, boards: {"cheap": 0.1})
+    _create(monkeypatch, store, method=["ctl", "arm"], boards="cheap", attempts=1, cost_from="ctl", meth=meth)
+    assert "estimated 0.9 CPU-h (9 method-runs on 1 boards: 1 from the control's own runs)" in capsys.readouterr().out
 
 
 def test_exp_create_records_the_suite_cost_source_and_over_cap_reason(monkeypatch, store):
@@ -297,8 +347,8 @@ def test_sprint_skips_boards_over_the_cap_or_records_why_they_stay(monkeypatch, 
     assert boards[0] not in e.boards.split(",") and e.record["skipped_over_cap"] == {boards[0]: 1.0}
     e = _sprint(monkeypatch, store, suite="sprint-quality", runs=runs, allow_over_cap="needed")["create"]
     assert boards[0] in e.boards.split(",") and e.allow_over_cap == "needed"
-    with pytest.raises(SystemExit, match="needs the reason"):
-        _sprint(monkeypatch, store, suite="sprint-quality", runs=runs, allow_over_cap=" ")
+    with pytest.raises(K.argparse.ArgumentTypeError, match="needs the reason"):
+        K.reason_arg(" ")
 
 
 def test_sprint_smoke_submits_two_cheap_boards_one_of_them_a_control_fill(monkeypatch, store, capsys):
@@ -319,6 +369,39 @@ def test_sprint_control_method_takes_a_stored_arm_as_the_control(monkeypatch, st
         _sprint(monkeypatch, store, base="staged", set=["k=v"], control_method="hy")
     with pytest.raises(SystemExit, match="0 of control-w47's methods match"):
         _sprint(monkeypatch, store, set=["k=v"], control_method="zz")
+
+
+def test_sprint_refuses_an_arm_not_built_on_the_tag_unless_told_why(monkeypatch, store):
+    with pytest.raises(SystemExit, match=r"refused: c{7} is not built on t{7}, the tag of the control control-w47.*\nDo this: rebase"):
+        _sprint(monkeypatch, store, set=["k=v"], on_tag=False)
+    ch = _sprint(monkeypatch, store, set=["k=v"], on_tag=False, allow_off_tag="needs the fix of PR 200")["create"].record["change"]
+    assert ch == dict(base="t" * 40, commit="c" * 40, diffstat="2 files changed, 9 insertions(+), 1 deletion(-)",
+                      off_tag="needs the fix of PR 200")
+    assert "off_tag" not in _sprint(monkeypatch, store, set=["k=v"])["create"].record["change"]   # on the tag: the diffstat only
+
+
+def test_lifted_tiers_are_recorded_with_the_session_and_a_cap_is_the_session_s_own(monkeypatch, store, capsys):
+    monkeypatch.delenv("HASLAMQ_SESSION", raising=False)
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session_A")
+    e = _create(monkeypatch, store, tier="ladder")
+    assert [(o["what"], o["session"]) for o in e["overrides"]] == [("tier ladder", "session_A")]
+    assert "that it passed sprint first is not checked" in capsys.readouterr().out
+    e = _create(monkeypatch, store, name="y", boards="cheap")
+    assert "overrides" not in e
+    monkeypatch.setattr(K, "find_method", lambda k: dict(id=k, name=k, recipe=dict(runner=dict(type="command"), params={})))
+    monkeypatch.setattr(K, "corpus_rows", lambda: dict(cheap=dict(path="p")))
+    monkeypatch.setattr(K, "missing", lambda e, bid: [("m" * 12, 0)])
+    monkeypatch.setattr(K, "prepare_failed", lambda e, bid: False)
+    monkeypatch.setattr(K, "code_dir", lambda c: store / "code")
+    monkeypatch.setattr(K.subprocess, "run", lambda *a, **k: None)
+    a = dict(name="y", only=None, limit=None, redo=False, dry_run=False, tier=None)
+    K.cmd_exp_submit(type("A", (), a))
+    assert "cpu_cap" not in K.load_exp("y")                                  # no cap unless the session gives one
+    K.cmd_exp_submit(type("A", (), dict(a, cpu_cap=100)))                    # the session's own budget: no override
+    assert "overrides" not in K.load_exp("y") and K.load_exp("y")["cpu_cap"]["cpu_h"] == 100
+    K.cmd_exp_submit(type("A", (), dict(a, tier="canary")))
+    e = K.load_exp("y")
+    assert [(o["what"], o["session"]) for o in e["overrides"]] == [("tier canary", "session_A")] and e["cpu_cap"]["cpu_h"] == 100
 
 
 def test_method_add_on_the_command_line_exits_0(tmp_path, monkeypatch):

@@ -4,14 +4,34 @@
 import os
 import queue
 import shutil
+import sqlite3
 import subprocess
 import threading
 import time
-from .store import jobdir
+from contextlib import closing
+from urllib.parse import quote
+from .store import DB, jobdir
+
+
+GIT_TIMEOUT_S = 600   # longer is stuck (a hung mount): the command fails rather than hold its caller (a staging slot) for good
+
+
+def _git(root, args, env):
+    try:
+        return subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, env=env, timeout=GIT_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"git timed out after {GIT_TIMEOUT_S:g}s in {root}") from None
 
 
 def git(root, *args, env=None):
-    r = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, env=env)
+    """git in root, running nothing the repository configures: no hooks, no fsmonitor, no filter drivers (smudge, clean,
+    process: e.g. git-lfs). The daemon checks snapshots out, and a post-checkout hook or smudge filter of the submitter's
+    repo ran inside it, outside every job limit. Without filters a snapshot stores the working tree's bytes and checks
+    them out unchanged (a file kept as an LFS pointer in HEAD is stored in full: correct, but bigger)."""
+    drivers = {k[7:].rpartition(".")[0] for k in _git(root, ["config", "--name-only", "--get-regexp", r"^filter\."], env).stdout.splitlines()}
+    off = ["core.hooksPath=/dev/null", "core.fsmonitor=false"] + [f"filter.{d}.{k}=" for d in drivers for k in ("smudge", "clean", "process")] \
+        + [f"filter.{d}.required=false" for d in drivers]
+    r = _git(root, [x for o in off for x in ("-c", o)] + list(args), env)
     if r.returncode:
         raise RuntimeError(r.stderr.strip() or "git failed")
     return r.stdout.strip()
@@ -61,20 +81,40 @@ _thread = None
 _pruned = [0.0]
 
 
+def _quiet(root, *args):
+    try:
+        git(root, *args)
+    except (RuntimeError, OSError):
+        pass
+
+
 def _remove(root, src):
-    subprocess.run(["git", "-C", root, "worktree", "remove", "--force", src], capture_output=True)
+    _quiet(root, "worktree", "remove", "--force", src)
     if os.path.lexists(src):         # no longer (or never) a registered worktree: just delete the files
         shutil.rmtree(src, ignore_errors=True)
     if time.time() - _pruned[0] > 3600:   # stale entries of worktrees deleted by other means; hourly is plenty
         _pruned[0] = time.time()
-        subprocess.run(["git", "-C", root, "worktree", "prune"], capture_output=True)
+        _quiet(root, "worktree", "prune")
+
+
+def _unref(root, sha):
+    """Delete a snapshot's ref once no queued or running job uses it: a snapshot holds every untracked file (a .env too),
+    and the ref kept it for good. git collects it once unreferenced (gc.pruneExpire, two weeks); a retry snapshots anew."""
+    try:
+        with closing(sqlite3.connect(f"file:{quote(DB)}?mode=ro", uri=True, timeout=30)) as c:
+            if c.execute("SELECT 1 FROM jobs WHERE sha=? AND state IN ('queued','running')", (sha,)).fetchone():
+                return
+    except sqlite3.Error:
+        return
+    _quiet(root, "update-ref", "-d", f"refs/haslamq/{sha}")
 
 
 def _worker():
     while True:
-        root, src = _work.get()
+        root, src, sha = _work.get()
         try:
             _remove(root, src)
+            _unref(root, sha)
         finally:
             with _lock:
                 ev = _pending.pop(src, None)
@@ -83,9 +123,9 @@ def _worker():
 
 
 def drop_worktree(j, wait=True):
-    """Remove a job's snapshot worktree. wait=False queues it for a background thread: the daemon's tick must not
-    wait for it. Deleting a source tree on a network home took 20-40 s a job, and the daemon then started jobs
-    once every 20-40 s. With wait=True (a start reusing the path, `haslamq cancel`), a queued removal of the same path
+    """Remove a job's snapshot worktree, and its snapshot's ref once unused. wait=False queues it for a background
+    thread: the daemon's tick must not wait for it. Deleting a source tree on a network home took 20-40 s a job, and
+    the daemon then started jobs once every 20-40 s. With wait=True (a start reusing the path, `haslamq cancel`), a queued removal of the same path
     finishes first."""
     global _thread
     if not (j["sha"] and j["root"]):
@@ -97,6 +137,7 @@ def drop_worktree(j, wait=True):
         if ev:
             ev.wait()
         _remove(j["root"], src)
+        _unref(j["root"], j["sha"])
         return
     with _lock:
         if src in _pending:
@@ -105,7 +146,7 @@ def drop_worktree(j, wait=True):
         if _thread is None or not _thread.is_alive():
             _thread = threading.Thread(target=_worker, name="haslamq-worktrees", daemon=True)
             _thread.start()
-    _work.put((j["root"], src))
+    _work.put((j["root"], src, j["sha"]))
 
 
 def ref(j):

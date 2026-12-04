@@ -24,12 +24,12 @@ import sys
 import time
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))   # haslamqlib sits next to this file
 from haslamqlib.consts import CANCELLING, GB, MEM_BINS, TICK  # noqa: E402
-from haslamqlib.units import parse_cpus, parse_size, parse_dur, fgb, fdur, frozen_for, active_for, times  # noqa: E402
+from haslamqlib.units import check_limits, parse_cpus, parse_size, parse_dur, fgb, fdur, frozen_for, active_for, times  # noqa: E402
 from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, pooled_headroom, max_rise, pearson, owner_correlation, warm_headroom, lease_plan, adapt_z, adapt_hold  # noqa: E402
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
-from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
-from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, pinned_host, rc_path, scratchdir, trace_path, write_trace  # noqa: E402,F401
+from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, pid_is, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
+from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, SHARED_KEYS, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pinned_host, quoted, rc_path, read_beat, scratch_root, scratchdir, trace_path, write_beat, write_trace  # noqa: E402,F401
 from haslamqlib.gitsnap import drop_worktree, git, git_snapshot, ref, snapshot_or_why  # noqa: E402,F401
 from haslamqlib.daemon import Daemon, daemon_status, run_daemon, take_lock  # noqa: E402,F401
 from haslamqlib import sessions as S  # noqa: E402
@@ -58,7 +58,7 @@ def default_owner():
 def ensure_daemon():
     if daemon_status():
         return
-    os.makedirs(HOME, exist_ok=True)
+    os.makedirs(HOME, 0o700, exist_ok=True)
     with open(os.path.join(HOME, "daemon.log"), "ab") as log:
         subprocess.Popen([sys.executable, os.path.abspath(__file__), "daemon"], stdin=subprocess.DEVNULL,
                          stdout=log, stderr=log, start_new_session=True)
@@ -100,7 +100,7 @@ def cmd_submit(a):
     for kv in a.env or []:
         k, _, v = kv.partition("=")
         env[k] = v
-    owner = a.owner or default_owner()
+    owner, tag = S.ident(a.owner or default_owner(), "--owner"), S.ident(a.tag, "--tag")
     kicad_env = None
     if getattr(a, "kicad", False):
         kicad_env = os.path.expanduser(config()["kicad_env"])
@@ -113,6 +113,20 @@ def cmd_submit(a):
             print(f"haslamq: hint: this looks like it needs KiCad, but neither the command nor this shell loads its environment "
                   f"(HASLAM_KICAD_WRAP unset): it would fail at once with PcbnewError. Add --kicad to source "
                   f"{config()['kicad_env']} inside the job.", file=sys.stderr)
+    jobs = []   # every job parsed and checked before anything is written: one bad line refuses the lot
+    for i, cmd in enumerate(cmds):
+        o = dict(cmd) if isinstance(cmd, dict) else {"cmd": cmd}
+        try:
+            jobs.append(check_limits(dict(
+                cmd=f". {shlex.quote(kicad_env)} && {o['cmd']}" if kicad_env else o["cmd"], name=S.ident(o.get("name") or a.name, "name"),
+                cpus=float(o.get("cpus", a.cpus)), mem_mb=int(parse_size(o.get("mem", a.mem)) / (1 << 20)),
+                disk_mb=int(parse_size(o.get("disk", a.disk)) / (1 << 20)), timeout_s=parse_dur(o.get("timeout", a.timeout)),
+                prio=int(o.get("prio", a.prio)), qos=qos(o.get("class", a.qos)))))
+        except (ValueError, TypeError, OverflowError) as e:
+            sys.exit(f"haslamq: job {i + 1}: {e}; nothing submitted")
+    links = [os.path.normpath(p) for p in a.link or []]   # symlinked into the job's worktree from the repo: both stay inside
+    if any(os.path.isabs(p) or p.split(os.sep)[0] == ".." for p in links):
+        sys.exit(f"haslamq: --link {' '.join(a.link)}: give paths inside the repository, relative to its root; nothing submitted")
     snap, why = (None, "--live") if a.live else snapshot_or_why(a.cwd or os.getcwd())
     if snap is None:
         snap = dict(root=None, branch=None, sha=None, rel=None)
@@ -123,18 +137,13 @@ def cmd_submit(a):
     me = current_session()
     S.register(c, me)
     c.execute("BEGIN")
-    for i, cmd in enumerate(cmds):
-        o = dict(cmd) if isinstance(cmd, dict) else {"cmd": cmd}
-        if kicad_env:
-            o["cmd"] = f". {shlex.quote(kicad_env)} && {o['cmd']}"
+    for i, o in enumerate(jobs):
         cur = c.execute(
             "INSERT INTO jobs(owner,name,tag,cmd,cwd,env,cpus,mem_mb,timeout_s,prio,state,retries_left,submitted,root,branch,sha,rel,links,disk_mb,qos,session)"
             " VALUES(?,?,?,?,?,?,?,?,?,?,'queued',?,?,?,?,?,?,?,?,?,?)",
-            (owner, o.get("name") or a.name, a.tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()),
-             json.dumps(env), float(o.get("cpus", a.cpus)), int(parse_size(o.get("mem", a.mem)) / (1 << 20)),
-             parse_dur(o.get("timeout", a.timeout)), int(o.get("prio", a.prio)), a.retries, now + i * 1e-6,
-             snap["root"], snap["branch"], snap["sha"], snap["rel"], json.dumps(a.link or []),
-             int(parse_size(o.get("disk", a.disk)) / (1 << 20)), qos(o.get("class", a.qos)), me))
+            (owner, o["name"], tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()), json.dumps(env), o["cpus"],
+             o["mem_mb"], o["timeout_s"], o["prio"], a.retries, now + i * 1e-6, snap["root"], snap["branch"], snap["sha"],
+             snap["rel"], json.dumps(links), o["disk_mb"], o["qos"], me))
         ids.append(cur.lastrowid)
     c.execute("COMMIT")
     c.commit()
@@ -228,13 +237,6 @@ def pending(c, owner, mark=True, kinds=None):
     return rows
 
 
-def print_events(rows, cap=8):
-    for r in rows[:cap]:
-        print(r["msg"])
-    if len(rows) > cap:
-        print(f"(+{len(rows) - cap} more problem events; `haslamq status --owner ...` / `haslamq inbox`)")
-
-
 def pending_many(c, keys, kinds=None, mark=True):
     rows = [r for k in keys for r in pending(c, k, mark=False, kinds=kinds)]
     if mark and rows:
@@ -246,9 +248,11 @@ def pending_many(c, keys, kinds=None, mark=True):
 def cmd_inbox(a):
     c = db()
     me = current_session()
+    if a.owner:   # printing them marks them delivered: the owner's own wait would never see them
+        leave_to_owner(c, sel_jobs(c, a), a, "take the events of")
     keys = [a.owner] if a.owner else (session_owners(c, me) + [S.NOTE_PREFIX + me]) if me else [default_owner()]
     rows = pending_many(c, keys)
-    print_events(rows) if rows else print("inbox empty")
+    print("\n".join([QUOTED] + event_lines(rows, 8)) if rows else "inbox empty")
 
 
 def session_owners(c, me, days=7):
@@ -361,9 +365,10 @@ def next_news(c, owners, every, now):
     return best
 
 
-def event_lines(rows, cap):
-    out = [r["msg"] for r in rows[:cap]]
-    if len(rows) > cap:
+def event_lines(rows, cap=None):
+    """Events and notes as a session is shown them: quoted, as they carry job output and other sessions' words."""
+    out = [quoted(r["msg"]) for r in rows[:cap]]
+    if cap is not None and len(rows) > cap:
         out.append(f"(+{len(rows) - cap} more; `haslamq status` / `haslamq result ID`)")
     return out
 
@@ -372,8 +377,9 @@ def report_lines(c, owners, notes, news, urgent):
     """What a session is told when it is woken: failures and other events held since the last wake-up, campaign news,
     notes, and each campaign's progress. Marks what it prints as delivered."""
     rows = pending_many(c, owners)
-    out = event_lines([r for r in rows if r["kind"] in PROBLEM], 8) + event_lines([r for r in rows if r["kind"] not in PROBLEM], 4)
-    out += news + [n["msg"] for n in urgent + pending_many(c, notes)]
+    ev = event_lines([r for r in rows if r["kind"] in PROBLEM], 8) + event_lines([r for r in rows if r["kind"] not in PROBLEM], 4)
+    told = event_lines(urgent + pending_many(c, notes))
+    out = ([QUOTED] if ev or told else []) + ev + news + told
     if any("% done (" in h for h in news):
         out.append(QUARTER_CHECK)
     shown = []
@@ -395,20 +401,14 @@ QUARTER_CHECK = (
     "the early results show a setting or budget that would make the rest cheaper or more informative, change it "
     "now (`haslamq set`, or cancel and resubmit). Then stop; you will be messaged again when it finishes.")
 
-DISPATCH_LOCK = os.path.join(HOME, "dispatch.lock")
+DISPATCH_LOCK, DISPATCH_BEAT = os.path.join(HOME, "dispatch.lock"), os.path.join(HOME, "dispatch.json")
 
 
 def dispatcher_running():
-    """Whether a `haslamq dispatch` holds its lock: then it tells sessions about their jobs, and they need not wait."""
-    try:
-        with open(DISPATCH_LOCK, "a") as f:
-            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            fcntl.flock(f, fcntl.LOCK_UN)
-            return False
-    except BlockingIOError:
-        return True
-    except OSError:
-        return False
+    """Whether a `haslamq dispatch` is alive, by its heartbeat (any stuck or stray process may hold its lock): then it
+    tells sessions about their jobs, and they need not wait."""
+    b = read_beat(DISPATCH_BEAT) or {}
+    return time.time() - b.get("ts", 0) < b.get("interval", 0) + 30
 
 
 def cmd_dispatch(a):
@@ -422,7 +422,10 @@ def cmd_dispatch(a):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             sys.exit("haslamq: another `haslamq dispatch` is running")
-        dispatch_loop(a)
+        try:
+            dispatch_loop(a)
+        finally:   # gone: sessions wait on their own (a killed one's beat goes stale instead)
+            os.unlink(DISPATCH_BEAT)
 
 
 def dispatch_loop(a):
@@ -432,6 +435,7 @@ def dispatch_loop(a):
     busy = {r[0] for r in c.execute("SELECT DISTINCT session FROM jobs WHERE session IS NOT NULL "
                                    "AND state IN ('queued','running')")}   # sessions with something running now
     while True:
+        write_beat(DISPATCH_BEAT, interval=a.interval)
         c = db()
         now = time.time()
         sids = [r[0] for r in c.execute("SELECT DISTINCT session FROM jobs WHERE session IS NOT NULL AND "
@@ -482,13 +486,9 @@ def cmd_wait(a):
     me = current_session()
     c = db()
     if a.owner or not me:
-        owner = a.owner or default_owner()
-        theirs = c.execute("SELECT session FROM jobs WHERE owner=? AND session IS NOT NULL AND session!=? "
-                           "ORDER BY id DESC LIMIT 1", (owner, me or "")).fetchone()
-        if theirs and me and not getattr(a, "force", False):
-            sys.exit(f"haslamq: {owner} belongs to session {S.label(c, theirs[0])}, which waits on its own jobs. "
-                     f"Leave it to that session (`haslamq note {owner} \"...\"` if it should know something); --force to listen anyway")
-        fixed = [owner]
+        if a.owner:
+            leave_to_owner(c, sel_jobs(c, a), a, "listen to")
+        fixed = [a.owner or default_owner()]
     else:
         S.register(c, me)
         fixed = None
@@ -547,8 +547,8 @@ def cmd_result(a):
               f"that session's job)")
     for j in rows:
         print(f"#{j['id']} {j['state'].upper()} rc={j['rc']} {times(j)} peak {fgb(j['peak_mb'])}/{fgb(j['mem_mb'])} {j['cpus']:g}c attempt {j['attempt']} owner={j['owner']} code={ref(j)}")
-        print(f"  cmd: {j['cmd'][:300]}\n  cwd: {j['cwd']}" + (f"\n  note: {j['note']}" if j["note"] else ""))
-        print("\n".join(digest(j["id"], tail=a.tail)) + f"\n  log: {os.path.join(jobdir(j['id']), 'log')}")
+        print(quoted("\n".join([f"  cmd: {j['cmd'][:300]}", f"  cwd: {j['cwd']}"] + ([f"  note: {j['note']}"] if j["note"] else [])
+                                + digest(j["id"], tail=a.tail))) + f"\n  log: {os.path.join(jobdir(j['id']), 'log')}")
 
 
 def cmd_usage(a):
@@ -674,6 +674,10 @@ def cmd_prio(a):
     c = db()
     if not (a.ids or a.owner or a.tag):
         sys.exit("give job ids, --owner or --tag")
+    try:
+        check_limits(dict(prio=a.prio))
+    except ValueError as e:
+        sys.exit(f"haslamq: {e}")
     n = 0
     rows = sel_jobs(c, a, ("queued",))
     leave_to_owner(c, rows, a, "reprioritise")
@@ -724,18 +728,18 @@ def cmd_set(a):
     nq = nr = 0
     rows = sel_jobs(c, a, ("queued", "running") if a.running else ("queued",))
     leave_to_owner(c, rows, a, "change")
-    for j in rows:
-        t = int(_new_value(a.timeout, j["timeout_s"], parse_dur)) if a.timeout else j["timeout_s"]
-        if t <= 0:
-            sys.exit(f"#{j['id']}: --timeout must be positive")
-        if j["state"] == "running":
-            nr += c.execute("UPDATE jobs SET timeout_s=?,deadline=started+? WHERE id=? AND state='running'",
-                            (t, t, j["id"])).rowcount
-            continue
-        m = int(_new_value(a.mem, j["mem_mb"] * (1 << 20), parse_size) / (1 << 20)) if a.mem else j["mem_mb"]
-        cp = float(_new_value(a.cpus, j["cpus"], float)) if a.cpus else j["cpus"]
-        if m <= 0 or cp <= 0:
-            sys.exit(f"#{j['id']}: --mem and --cpus must be positive")
+    for j in rows:   # nothing is committed unless every job's new limits pass check_limits
+        try:
+            t = check_limits(dict(timeout_s=int(_new_value(a.timeout, j["timeout_s"], parse_dur)) if a.timeout else j["timeout_s"]))["timeout_s"]
+            if j["state"] == "running":
+                nr += c.execute("UPDATE jobs SET timeout_s=?,deadline=started+? WHERE id=? AND state='running'",
+                                (t, t, j["id"])).rowcount
+                continue
+            m = int(_new_value(a.mem, j["mem_mb"] * (1 << 20), parse_size) / (1 << 20)) if a.mem else j["mem_mb"]
+            cp = float(_new_value(a.cpus, j["cpus"], float)) if a.cpus else j["cpus"]
+            check_limits(dict(mem_mb=m, cpus=cp))
+        except (ValueError, OverflowError) as e:
+            sys.exit(f"haslamq: #{j['id']}: {e}; nothing changed")
         nq += c.execute("UPDATE jobs SET timeout_s=?,mem_mb=?,cpus=? WHERE id=? AND state='queued'",
                         (t, m, cp, j["id"])).rowcount
     c.commit()
@@ -753,9 +757,9 @@ def cmd_note(a):
         sys.exit(f"haslamq: no session known as {a.target!r}; `haslamq sessions` lists them")
     me = current_session()
     S.register(c, me)
+    frm = f"session {S.label(c, me)} ({me})" if me else f"user {os.environ.get('USER', '?')} (no session)"
     c.execute("INSERT INTO events(ts,owner,job,kind,msg) VALUES(?,?,NULL,?,?)",
-              (time.time(), S.NOTE_PREFIX + sid, "urgent" if a.urgent else "note",
-               f"note from {S.label(c, me) if me else os.environ.get('USER', '?')}: {' '.join(a.text)}"))
+              (time.time(), S.NOTE_PREFIX + sid, "urgent" if a.urgent else "note", f"note from {frm}: {' '.join(a.text)}"))
     c.commit()
     print(f"note left for session {S.label(c, sid)}: " + ("its `haslamq wait` returns with it now" if a.urgent else
                                                          "it reads it when its `haslamq wait` next returns"))
@@ -811,9 +815,15 @@ def cmd_config(a):
         k, _, v = kv.partition("=")
         if k not in DEFAULTS:
             sys.exit(f"unknown key {k}; keys: {', '.join(DEFAULTS)}")
-        cfg[k] = type(DEFAULTS[k])(v) if not isinstance(DEFAULTS[k], str) else v
+        if k in SHARED_KEYS and not getattr(a, "force", False):
+            sys.exit(f"haslamq: {k} is what every session's jobs run with: changing it acts on theirs too; --force to set it anyway")
+        d = DEFAULTS[k]
+        try:   # bool("False") is True: booleans are spelled out
+            cfg[k] = v if isinstance(d, str) else {"true": True, "false": False}[v.lower()] if isinstance(d, bool) else type(d)(v)
+        except (KeyError, ValueError):
+            sys.exit(f"haslamq: {k} takes a {type(d).__name__}, not {v!r}")
     if a.set:
-        os.makedirs(HOME, exist_ok=True)
+        os.makedirs(HOME, 0o700, exist_ok=True)
         json.dump(cfg, open(CONF, "w"), indent=1)
     print(json.dumps({**DEFAULTS, **cfg}, indent=1))
 
@@ -845,7 +855,7 @@ def cmd_doctor(a):
     print(f"{ok(daemon_status() is not None)}daemon running (auto-starts on submit)")
     pinned = job_cpus(cfg)
     print(f"{ok(bool(pinned))}CPU affinity: jobs pinned to {len(pinned) if pinned else 'all'} of {os.cpu_count()} cpus (hard cap)")
-    print(f"ok  scratch: {cfg['scratch_dir']} budget {cfg['scratch_gb']}G | database: {DB}" + (f" (backed up to {DB_BACKUP})" if DB != os.path.join(HOME, "queue.db") else ""))
+    print(f"ok  scratch: {scratch_root(cfg)} budget {cfg['scratch_gb']}G | database: {DB}" + (f" (backed up to {DB_BACKUP})" if DB != os.path.join(HOME, "queue.db") else ""))
     print(f"threads={cfg['threads']} reserve_cpu={cfg['reserve_cpu']} | mem {meminfo()['MemTotal'] // 1024}G reserve {cfg['reserve_mem_gb']}G")
 
 
@@ -868,12 +878,15 @@ def cmd_install_service(a):
 
 
 def cmd_down(a):
+    on_daemon_host()
     d = daemon_status()
-    if d:
+    if not d:
+        print("daemon not running")
+    elif not pid_is(d["pid"], d.get("start")):   # a stale or edited heartbeat: its pid is some other process
+        sys.exit(f"haslamq: the daemon's heartbeat names pid {d['pid']}, which is not the daemon; not signalling it")
+    else:
         os.kill(d["pid"], signal.SIGTERM)
         print("daemon stopped (running jobs keep running and are adopted on restart)")
-    else:
-        print("daemon not running")
 
 
 def main(argv=None):
@@ -906,7 +919,7 @@ def main(argv=None):
     s.add_argument("--batch", metavar="FILE", help="'-' for stdin")
     s.add_argument("--jobs", metavar="FILE", help="JSONL, one job per line: {cmd, name, cpus, mem, disk, timeout, prio, class}; '-' for stdin")
     s.add_argument("--live", action="store_true", help="run in the directory as-is when the job starts (default: frozen git snapshot taken now)")
-    s.add_argument("--link", action="append", metavar="PATH", help="git-ignored repo path to symlink into the snapshot (e.g. haslam-work); repeatable")
+    s.add_argument("--link", action="append", metavar="PATH", help="git-ignored path, relative to the repo root, to symlink into the snapshot (e.g. haslam-work); repeatable")
     s.add_argument("--kicad", action="store_true", help="source the KiCad environment (config kicad_env, default "
                    "~/.cache/haslambench/env.sh: sets HASLAM_KICAD_WRAP) in the job before its command")
     s.add_argument("command", nargs=argparse.REMAINDER)
@@ -943,8 +956,8 @@ def main(argv=None):
     s = sub.add_parser("session-name", help="name this session in haslamq (default: its Claude Code title)")
     s.add_argument("name"), s.set_defaults(f=cmd_session_name)
 
-    s = sub.add_parser("inbox", help="print undelivered events without blocking")
-    owner_opt(s)
+    s = sub.add_parser("inbox", help="print undelivered events without blocking (and mark them delivered)")
+    owner_opt(s), s.add_argument("--force", action="store_true", help="take another session's owner's events anyway")
     s.set_defaults(f=cmd_inbox)
 
     s = sub.add_parser("result", help="digest of job(s): state, error lines, log tail")
@@ -987,6 +1000,7 @@ def main(argv=None):
 
     s = sub.add_parser("config", help="show / set limits: --set reserve_cpu=24 --set reserve_mem_gb=48")
     s.add_argument("--set", action="append")
+    s.add_argument("--force", action="store_true", help=f"set {', '.join(SHARED_KEYS)}, which every session's jobs run with")
     s.set_defaults(f=cmd_config)
 
     for name, f, h in (("doctor", cmd_doctor, "check isolation features"), ("down", cmd_down, "stop daemon"),

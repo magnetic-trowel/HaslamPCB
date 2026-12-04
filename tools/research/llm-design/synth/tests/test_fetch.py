@@ -121,3 +121,78 @@ def test_jlc_error_body_not_cached(tmp_path):
     with pytest.raises(fetch.FetchError, match="busy"):
         jlc.search_raw("x", client=c)
     assert jlc.search_raw("x", client=c) == [] and len(calls) == 2
+
+
+@pytest.mark.parametrize("url", ["file:///etc/hostname", "http://www.ti.com/a.pdf", "ftp://ftp.example.org/a",
+                                 "https://127.0.0.1/a", "https://localhost/a", "https://169.254.169.254/latest",
+                                 "https://10.0.0.1/a", "https://[::1]/a", "https://0x7f.1/a"])
+def test_only_https_to_public_hosts(tmp_path, url):
+    c, clk, calls = mk(tmp_path, [])
+    with pytest.raises(fetch.FetchError, match="only https"):
+        c.get(url)
+    assert calls == []
+
+
+def test_every_redirect_hop_meets_the_rule_throttle_and_dead_hosts(tmp_path):
+    c, clk, calls = mk(tmp_path, [(302, {"location": "https://10.1.2.3/secret"}, b"")])
+    with pytest.raises(fetch.FetchError, match="redirected to https://10.1.2.3/secret: only https"):
+        c.get("https://a.example/x")
+    assert len(calls) == 1
+    c, clk, calls = mk(tmp_path / "2", [(301, {"location": "/y"}, b""), (302, {"location": "https://b.example/z"}, b""),
+                                        (200, {}, b"ok")])
+    assert c.get("https://a.example/x").body == b"ok"
+    assert [u for _, u, _, _ in calls] == ["https://a.example/x", "https://a.example/y", "https://b.example/z"]
+    assert clk.slept == [1.0]                                # the second hop to a.example was throttled
+    assert c.get("https://a.example/x").from_cache          # cached under the URL asked for
+    c, clk, calls = mk(tmp_path / "3", [(302, {"location": "https://b.example/z"}, b"")])
+    c.dead_hosts["b.example"] = "timed out"
+    with pytest.raises(fetch.FetchError, match="not asked again"):
+        c.get("https://a.example/x")
+    assert len(calls) == 1
+
+
+def test_long_retry_after_is_remembered_for_as_long_as_asked(tmp_path):
+    c, clk, calls = mk(tmp_path, [(429, {"retry-after": "3600"}, b""), (200, {}, b"ok")])
+    with pytest.raises(fetch.FetchError, match="wait 3600"):
+        c.get("https://a.example/x")
+    c.dead_hosts.clear()                                     # as the next command would start
+    with pytest.raises(fetch.FetchError, match="remembered"):
+        c.get("https://a.example/x")
+    clk.t += 3601
+    assert c.get("https://a.example/x").body == b"ok" and len(calls) == 2
+
+
+@pytest.fixture
+def loopback(monkeypatch):
+    import http.server
+    import threading
+    monkeypatch.setattr(fetch, "ALLOW_HOSTS", {"127.0.0.1"})
+    routes = {"/big": (200, {}, b"x" * 4096), "/r": (302, {"Location": "https://10.0.0.1/x"}, b"")}
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            status, headers, body = routes[self.path]
+            self.send_response(status)
+            for k, v in headers.items():
+                self.send_header(k, v)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{s.server_address[1]}"
+    s.shutdown()
+    s.server_close()
+
+
+def test_real_transport_caps_the_body_and_does_not_follow_redirects(tmp_path, loopback, monkeypatch):
+    monkeypatch.setattr(fetch, "MAX_BYTES", 1000)
+    c = fetch.Client(root=tmp_path, sleep=lambda s: None)
+    with pytest.raises(fetch.FetchError, match="larger than"):
+        c.get(loopback + "/big")
+    with pytest.raises(fetch.FetchError, match="redirected to https://10.0.0.1/x"):
+        c.get(loopback + "/r")
+    assert c.requests == 2

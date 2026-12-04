@@ -29,6 +29,7 @@ import time
 from pathlib import Path
 
 from . import fetch
+from .quote import one_line
 from .units import fmt_si, parse_value
 
 E24 = (1.0, 1.1, 1.2, 1.3, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.3, 4.7, 5.1, 5.6, 6.2, 6.8, 7.5,
@@ -282,7 +283,7 @@ def refresh_carded(design, cache, log=print):
             log(f"  {code}: not found at JLC")
             continue
         cache[f"LCSC|{code}"] = dict(r, query=code, at=at)
-        log(f"  {code}: {r['model']} {'basic' if r['basic'] else 'extended'}, stock {r['stock']}")
+        log(f"  {code}: {one_line(r['model'])} {'basic' if r['basic'] else 'extended'}, stock {r['stock']}")
     return cache
 
 
@@ -322,7 +323,7 @@ def stock_findings(design, cache_path, add):
         if r is None or r.get("stock") is None:
             unknown.append(code)
             continue
-        stock, at, what = r["stock"], r.get("at", "?"), r.get("model") or who
+        stock, at, what = r["stock"], r.get("at", "?"), one_line(r.get("model")) or who
         per = f"{len(refs[code])} per board x quantity, {who}"
         if stock <= 0:
             add("bom.stock", "error", f"{code} ({what}): JLC stock 0 on {at}; {need[code]} needed ({per}): pick "

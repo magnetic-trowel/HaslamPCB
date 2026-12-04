@@ -97,14 +97,18 @@ def test_experiment_env_takes_only_result_neutral_settings():
         haslamres.exp_env(argparse.Namespace(env=["HASLAM_BUDGET=work"]))   # would change results: a recipe's job
 
 
-def test_the_sandbox_binds_the_step_cache(tmp_path, monkeypatch):
+def test_the_sandbox_binds_each_methods_own_step_cache(tmp_path, monkeypatch):
+    """Read-write, but one directory per method (command): an arm's entries never reach another arm's lookups."""
     sys.path.insert(0, str(RESTART.parents[2] / "bench" / "src"))
     import shutil
     from haslambench import adapters
     monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
     monkeypatch.setenv("HASLAM_STEP_CACHE", str(tmp_path / "cache"))
-    argv = adapters.Sandbox().wrap(["true"], tmp_path)
-    i = argv.index(str(tmp_path / "cache"))
-    assert argv[i - 1] == "--bind" and argv.index("--tmpfs") < i and (tmp_path / "cache").is_dir()
+    a, b = (adapters.Sandbox().wrap(["true"], tmp_path, m) for m in ("arm A {input}", "arm B {input}"))
+    da = a[a.index("--bind") + 1]
+    assert Path(da).parent == tmp_path / "cache" and Path(da).is_dir() and a.index("--tmpfs") < a.index(da)
+    assert a[a.index("--bind") + 2] == da and a[a.index("HASLAM_STEP_CACHE") + 1] == da
+    assert da not in b and str(tmp_path / "cache") not in a + b
+    assert da in adapters.Sandbox().wrap(["true"], tmp_path / "w2", "arm A {input}")   # the same method again
     monkeypatch.delenv("HASLAM_STEP_CACHE")
-    assert str(tmp_path / "cache") not in adapters.Sandbox().wrap(["true"], tmp_path)
+    assert "HASLAM_STEP_CACHE" not in adapters.Sandbox().wrap(["true"], tmp_path, "arm A {input}")

@@ -13,7 +13,7 @@ There are three kinds of record. Each is identified by a hash of what defines it
 
 | Record | Defined by (hashed) | Also stores |
 |---|---|---|
-| **method** | kind, runner (haslambench adapter + binary sha256, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, the build note, patches for uncommitted code |
+| **method** | kind, runner (haslambench adapter + the sha256 of its whole Freerouting install, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, `installs` (each Freerouting install it runs: sha256, source commit), the build note, patches for uncommitted code |
 | **run** | method id + board + attempt (+ task) | output board, logs, CPU and memory, the router's own report, the harness commit that ran it, the experiment that asked for it |
 | **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics) + KiCad version | the score of one run |
 
@@ -22,7 +22,9 @@ Consequences:
 - A harness commit that does not touch scoring keeps the same DRC evaluator, so its scores stay comparable. A scoring change makes a new evaluator, and runs gain a new evaluation beside the old one. Runs are never redone for that.
 - An **experiment** is a view: methods × boards, plus reports. A run that already exists for a method on a board is reused. Comparing a new router against the baseline only runs the new router.
 - A task spec bump gives every board a new task id, but a run still counts on the new task when the task it ran on had the same content (see [Task aliases](#task-aliases)). Only boards whose prepared input changed are run again.
-- Code must be pushed when it is registered, so every link works. `--allow-dirty` freezes uncommitted work as a local snapshot commit and saves its patch next to the method.
+- Code must be pushed when it is registered, so every link works (origin is asked, not the local tracking refs). `--allow-dirty` freezes uncommitted work as a local snapshot commit and saves its patch next to the method.
+- What is recorded is checked. A job refuses a frozen checkout not at its commit or with a changed tracked file, and a method whose recorded Freerouting install (adapter: its copy under `bins/`; `--command`: each `haslam-freerouting-fork-<sha>` its template names) no longer hashes the same: launcher, jars, runtime and config all count. A fork rebuilt from the same commit differs byte-wise (build date), so it fails too; `method add` with the same arguments records it again (a `--command` method keeps its id). `run.json` records the installs and `env`, the `HASLAM_*`, `JAVA_*`, `OMP_*` and thread settings the job's harness got.
+- Only the session that created an experiment rewrites its `experiment.json` (`exp submit` changing tier or cap, `rescore submit`, `rephysics submit`); another session needs `--override-session`.
 
 ## Layout
 
@@ -37,7 +39,7 @@ Consequences:
     tasks/<task-id>/task.json         prepared task (board sha256, task spec, KiCad); human DRC
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
-    incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's attempt, for diagnosis only (see Killed jobs)
+    incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
     runs/<slug>.<method-id8>.a<attempt>/
       run.json                        method, task, harness commit, timing, CPU, router outcome
       output.kicad_pcb.gz             the method's output board
@@ -65,12 +67,14 @@ A haslamq job that is killed (its `--timeout`, `haslamq cancel`, a memory or scr
 SIGTERM and 30 s) and records it as `killed` with its log and its board so far, unscored, and starts no more;
 `restart.py` stops its attempts (10 s), judges none, and writes `summary.json` and `HASLAM_WORK` with `killed`; haslam exits
 through `SystemExit(143)`, so its `finally` blocks and the budget report (`[haslam.budget]`; with `HASLAM_BUDGET_GAP`, the
-gap lines in each attempt's log) still come out. Then every method's attempt goes to
+gap lines in each attempt's log) still come out. Attempts that had finished are stored as runs (without physics if the
+kill came first; `rephysics` measures them), so a retry is no second draw of them. Every other attempt (and one whose
+scorer failed while stopping, which may be the stop itself) goes to
 `boards/<id>/incomplete/<run>.j<job>/`: `run.json` (status `killed_<reason>`: timeout, cancelled, oom, disk,
 preempted; `incomplete` says how far it got), the adapter log or the method's live `method.log`, `restarts.json` and
 each attempt's log, `output.kicad_pcb.gz` (the board so far), `drc.json` if it was scored, and the job's log, within
-20 MB per job (logs first, a big one only its tail). They are not runs: nothing that reads `runs/` (reports, `exp
-status`, `missing`) sees them, so a retry runs every method again; `haslamres board ID` lists them. A SIGKILL leaves
+20 MB per job (logs first, a big one only its tail). They are not runs: `exp status` and `missing` do not see them, so
+a retry runs them again; `exp report` counts the attempt as `killed_<reason>`, not clean; `haslamres board ID` lists them. A SIGKILL leaves
 no store entry, but the job's haslamq log has each step and attempt as it started (`[start] ...`, restart.py's
 `[restart ...]` lines) and haslamq salvages the scratch's logs (`~/.haslamq/jobs/<id>/salvage/`).
 
@@ -101,19 +105,33 @@ nothing in that experiment.
 
 ## Tiers
 
-`exp create` and `exp submit` print the experiment's estimated CPU-hours and refuse it unless it fits its tier
-([experiment tiers](../../docs/topics/verification/experiment-tiers.md)).
+`exp create` and `exp submit` print the experiment's estimated CPU-hours and refuse a board over its tier's per-board
+limit ([experiment tiers](../../docs/topics/verification/experiment-tiers.md)). There is no total CPU-hour limit: the
+session sizes the experiment by the estimate. `--cpu-cap H` (`exp submit`, `sprint`) is the session's own budget for the
+cost watchdog; without it there is no cap.
 
 - **Estimate.** Method-runs to make (boards × methods × attempts at `create`; the runs still missing at `submit`; the
-  human reference not counted) times each board's mean CPU-h per method-run in `index.sqlite` (`suites.history`:
-  runs an experiment asked for, corpus sweeps left out). A board without history costs the mean of its footprint
-  band. The history mixes methods, so a restart-wrapped haslam method costs several times the estimate.
-- **`sprint`** (default): at most 40 CPU-h per treatment arm, and no board over 0.5 CPU-h per method-run. A sprint prices
-  a board from the stored control's own runs of the same base recipe (`cost_from` in `experiment.json`), and from the
-  index's history only when the control has not run on it: the history mixes restart-wrapped runs and moves while the
-  index rebuilds.
-- **`--tier ladder`, `--tier canary`**: no limits. The tier is recorded in `experiment.json`; `exp submit NAME --tier T`
-  changes it. An experiment created before the tiers counts as `sprint` when it is submitted again.
+  human reference not counted) times each board's price (`board_pricer`, the one pricing of the guard and
+  `--skip-over-cap`), CPU-h per method-run, the first that exists:
+  1. the stored control's own runs of the same base recipe (a sprint: `cost_from` in `experiment.json`);
+  2. the board's mean in `index.sqlite` (`suites.history`: runs an experiment asked for, corpus sweeps left out; it
+     mixes methods, so a restart-wrapped haslam method costs several times the estimate);
+  3. killed jobs (`boards/<id>/incomplete/`, never in the history): the longest killed attempt's CPU, else its wall
+     time, or the footprint band's mean if more; none recorded a time: unpriced;
+  4. the mean of its footprint band in the index;
+  5. none (no index, or one without history): unpriced.
+- **Cost weight.** A method whose CPU ceiling (`timeout_s` × `parallel`) is above that of the method its boards are priced
+  from counts as that many runs (`--param parallel=8` over a one-thread control: 8). `--set` settings are not priced
+  ahead.
+- **`sprint`** (default): no board over 0.5 CPU-h per method-run. An unpriced board counts as over. Without
+  `index.sqlite` only boards with stored control runs can be priced: the rest are refused until `haslamres index` has
+  built it.
+- **`--tier ladder`, `--tier canary`**: no per-board limit. The tier is recorded in `experiment.json`; `exp submit NAME --tier T`
+  changes it. An experiment created before the tiers counts as `sprint` when it is submitted again. Nothing checks that
+  a ladder experiment passed sprint first; the guard says so.
+- **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) goes to `overrides` in
+  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
+  header lists them all, with the tier, the cap and the arm's diffstat over the tag.
 - **`sprint NAME --base bridge|staged --commit SHA [--set K=V ...] [--arm NAME:K=V,K=V ...] [--suite S]`** is the one-command path
   ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; registers the arm as the stored
   control's recipe of that base (`--control`, default `control-w48`) with `haslam` at SHA and the settings appended, the
@@ -121,15 +139,20 @@ nothing in that experiment.
   seeds and `--reuse-runs`, so only the new arm runs; submits at haslamq priority 5 (`exp submit --prio`); prints the
   verdict command. With `--reuse-runs`, `exp create` estimates only the runs still to make.
   - `--suite S`: one suite, a file in `bench/suites/` or `bench/suites/mech/` (recorded as `suite`). Default: both
-    sprint suites, refused when they do not fit the limits.
+    sprint suites.
   - `--arm NAME:K=V,...` (repeatable): several treatment arms in one campaign; `--set` applies to all of them.
   - Boards of the suite with no stored control run on the seeds used get the control run in the same campaign; they are
     listed as `control_fill` and in `experiments/<control>/control-fill.jsonl`, and later sprints reuse those runs.
-  - `--skip-over-cap` leaves out the boards over the per-board limit (`skipped_over_cap`). `--allow-over-cap "REASON"`
-    keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
+  - `--skip-over-cap` leaves out the boards over the per-board limit or unpriced (`skipped_over_cap`). `--allow-over-cap
+    "REASON"` keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
+  - `--commit` must have the control's tag as an ancestor (`git merge-base --is-ancestor`): an arm on a later main
+    would count every change since the tag as its own. `--allow-off-tag "REASON"` runs it anyway, recorded. Either way
+    `change` records `git diff --shortstat TAG COMMIT`, how big the one change is.
+  - The cost watchdog runs when someone runs `exp report` or `exp watchdog`; `haslamres exp install-timer NAME` runs the
+    report hourly (submit prints it). It cancels queued jobs only; running ones finish.
   - `--attempts N`: seeds 0..N-1 only. `--smoke N`: queue N cheap boards (one needing the control if any does); the
     rest later with `exp submit NAME --prio 5`.
-- Without `index.sqlite` nothing is estimated or checked. `tools/haslamres/suites.py` builds the tiers' board lists.
+- `tools/haslamres/suites.py` builds the tiers' board lists.
 
 ## Running an experiment without wasting it
 
@@ -144,8 +167,9 @@ Lessons from experiments that ran and measured nothing (2026-11):
   13.9 % more open connections a few days later (zone-keepout-ab2's fresh base against zone-ab's,
   47 boards, p < 0.001): more than any effect the recent A/Bs measured. A run reused from another
   experiment was made at another time, so `exp create` refuses methods that already have runs on the
-  experiment's boards. Register a replicate instead (`method add` with the same recipe plus
-  `--param replicate=<tag>`), so each board's job runs every arm side by side; `--reuse-runs` overrides,
+  experiment's boards. Register a replicate instead (`method add '<name> <tag>'` with the same recipe plus
+  `--param replicate=<tag>`), so each board's job runs every arm side by side (a report shows methods that share a
+  name with their id8, and never pools them); `--reuse-runs` overrides,
   and the report then warns about boards whose arms ran more than 12 h apart.
 - **Smoke first.** One or two boards, 1 attempt, `exp submit` on that experiment, then read the runs
   (status, scores, bug records) before submitting the full one.
@@ -286,7 +310,7 @@ methods that are queued. Size the job's `--cpus` and `--mem` from the smoke's me
 ## Per board job
 
 1. **Preflight.** KiCad's Python must import pcbnew. If it can't, the job exits 75 and haslamq retries it; this is an infrastructure failure, not a board result.
-2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`.
+2. **Prepare.** `haslambench prepare-dir` builds the route task once per harness commit. Its task id is the hash of the board file sha256, task spec and KiCad version. The job records the task's content hash, and that of the older tasks the methods' runs were made on (see [Task aliases](#task-aliases)). From task spec 10 (deterministic preparation) a job copies the task folder another job prepared from the same board files, harness, inputs and KiCad, from a local cache (`$HASLAMRES_TASK_CACHE`, default `/var/tmp/$USER/haslamres-task-cache`, 20 GB or `$HASLAMRES_TASK_CACHE_GB`, least recently used first; `off` turns it off). The prepare step then records `cached`. The default is refused unless `/var/tmp/$USER` and the cache are real directories of the user that nobody else can write (made 0700). An entry is used only when its files match the checksum stored with it, else removed and prepared again; a content hash that differs from the one recorded for the same task and harness fails the job instead of replacing it.
 3. **Run.** Every missing method runs in one `haslambench run` (built-in adapters, interleaved) or one run per `--command` method. The human layout (the `reference` method) is scored once per board. The haslambench score becomes the run's DRC evaluation.
 4. **Physics.** `physics_board.py` runs haslam's routed module physics on each new run's scored board. The brief is built from the task input, so module ids pair with the human run.
 5. **Archive.** Run folders are written atomically, with bug records. If another experiment's job wrote the same run meanwhile, the first one is kept.
@@ -296,23 +320,27 @@ Settings for every job:
 - Freerouting gets `-Xmx` sized to the board (`java_heap=auto-v1`) and `-XX:ActiveProcessorCount=2`.
 - The harness tree has a 40 GB address-space cap.
 - Numba caches: a template that copies a warm cache before haslam runs (`cp -r $HOME/.cache/haslambench/numba-NAME
-  numba 2>/dev/null; env NUMBA_CACHE_DIR=$PWD/numba ...`) gets it filled by the job: after each method runs,
-  the kernels it compiled in its work dirs that the named cache lacks are added (`publish_numba_cache`). The
-  first jobs of a new checkout compile; later ones load. Kernels are keyed by source path and mtime, so a
-  cache serves only the checkout that made it. Without this, a cache nobody warmed made every haslam process
-  compile from scratch, about 110 CPU s per `haslam.joint.cli` run.
+  numba 2>/dev/null; env NUMBA_CACHE_DIR=$PWD/numba ...`) only reads it. Warm it before submitting, for the commit the
+  template runs (a sprint arm's is `numba-default-<commit7>`): `experiments/warm-numba.sh SHA NAME ROUTE_INPUT
+  JOINT_INPUT WORKDIR`. Kernels are keyed by source path and mtime, so a cache serves only the checkout that made it.
+  A cache nobody warmed makes every haslam process compile, about 110 CPU s per `haslam.joint.cli` run, inside its
+  time budget. Jobs never fill a cache from what a method left in its work dir: a cache index is a pickle plus native
+  code, so a method could plant code there that every later method naming the cache would load outside the sandbox.
 
 ## Step cache (A/B arms that share early steps)
 
 `$K exp create NAME --method A --method B --env HASLAM_STEP_CACHE=/var/tmp/$USER/step-cache ...` gives the
-experiment's jobs haslam's step cache (`haslam/src/haslam/route/stepcache.py`). The arms of one board run in one job,
-one after the other, so arm B replays arm A's identical Freerouting runs and kicad-cli DRCs instead of
-computing them again. The setting is in `experiment.json` (`env`), not in any method, so method ids do not
-change; only result-neutral settings are accepted there. Methods need a harness commit whose sandbox binds
-the cache directory (haslambench `Sandbox`) and whose `restart.py` charges cached time.
+experiment's jobs haslam's step cache (`haslam/src/haslam/route/stepcache.py`). The setting is in `experiment.json`
+(`env`), not in any method, so method ids do not change; only result-neutral settings are accepted there. Methods
+need a harness commit whose sandbox binds the cache directory (haslambench `Sandbox`) and whose `restart.py` charges
+cached time.
 
-- Keys are content only (input bytes, tool, settings), never experiment or run paths, so any later A/B on the
-  same input hits too. A Freerouting run that stopped by itself replays under any job timeout it fits in; one
+- Each method has its own cache: the sandbox binds a subdirectory named by the hash of its command. An entry is
+  trusted as it stands (outputs and the duration charged), so a shared one would let one arm plant a result or a
+  duration for the other. A method replays its own identical Freerouting runs and kicad-cli DRCs: other attempts,
+  repeats and runs in later experiments; arms of an A/B (different commands) no longer share them.
+- Keys are content only (input bytes, tool, settings), never experiment or run paths, so any later run of the
+  same method on the same input hits too. A Freerouting run that stopped by itself replays under any job timeout it fits in; one
   that stopped at its job timeout replays under that timeout. A DRC replays when it fits in its timeout. A
   hit costs its recorded duration: haslam's clock and `restart.py`'s budgets, holds and kills count it as if
   the step had run.
@@ -396,13 +424,21 @@ Unrouted connections and timeouts are outcomes, not bugs: they are in `results.c
   that a bare router's cp1 is not. Compare such methods with each other, or give the bare router
   the same CPU (the CPU column).
 - **Paired against a baseline.** For each method against `--baseline` (default: the experiment's
-  first method), on the boards both have run: exact McNemar for cp1 and cpk, a sign-flip test
+  first method), on every board of the experiment: exact McNemar for cp1 and cpk, a sign-flip test
   for completion and for cp1_mean (the clean share over all attempts, the primary), Holm over the
-  secondaries, a 95 % bootstrap CI that resamples repositories, and the boards that flipped. A
-  failed run counts as not clean. A board only one method has run yet is left out and counted
-  ("not run by one"): finish both before concluding. Runs whose scorer failed (`score_error`)
-  are left out too; rescore them. The code is `bench/src/haslambench/stats.py`, shared with
-  `haslambench report`.
+  secondaries, a 95 % bootstrap CI that resamples repositories, and the boards that flipped. The
+  code is `bench/src/haslambench/stats.py`, shared with `haslambench report` (which still leaves
+  out `score_error` boards, and lists them).
+- **Denominators** (since 2026-12-04). Every table runs over every board of the experiment's
+  `boards.txt`, per arm. A failed run counts as not clean, and so does an attempt that did not
+  finish: `not_run` (no run yet), `killed_<reason>` (its job was killed, `incomplete/`),
+  `prepare_failed`, `score_error` (the scorer failed, on the method's output or on the host: the
+  status cannot tell which). They are counted by reason in the `boards` cell of the method tables
+  and in the paired table's "attempts not finished A / B"; none is left out, and `results.csv`
+  has a row for each, with that status and no scores. Before, the paired table left out boards
+  one arm had not run and boards with a `score_error`, and the method tables counted only boards
+  with a run, so an arm that crashed the scorer, timed out or ran out of memory on its hardest
+  boards looked better. Finish or rescore before concluding.
 - **Physics guard against the baseline** (report-only; `physics_guard_table`). The score has no physics term, so an
   arm can gain cp1 or completion with worse loops. On attempt 0, over the boards where both arms have a valued physics
   total (`physics_valued_total`) over the same number of measured modules: valued Σu A → B, B − A with a 95 % bootstrap

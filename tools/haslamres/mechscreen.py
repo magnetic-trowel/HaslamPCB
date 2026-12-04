@@ -13,7 +13,7 @@ Output: one JSON line per board and screen, {board, screen, count, examples, sou
 act there, the pair would come out identical). A board that fails gives {board, screen, error}.
 
 Input board, in order: the route task's input in the local task cache
-($HASLAMRES_TASK_CACHE, default /var/tmp/$USER/haslamres-task-cache, `<id>.*/route/input/`), else a
+($HASLAMRES_TASK_CACHE, default /var/tmp/$USER/haslamres-task-cache, `<id>.*/route/input/`; not when `off`), else a
 copy of the corpus board (`$HASLAM_BOARDS`, default ~/haslam-boards/boards/<id>/, read-only). The
 board's routing does not enter any screen here. KiCad is read once per board
 (haslam.board.pcbnew_io.export_dsn, without probes); `--info-cache DIR` keeps that export
@@ -50,20 +50,16 @@ def screen(name, doc):
 
 
 # ----------------------------------------------------------------------------- inputs
-def task_cache_root():
-    return Path(os.environ.get("HASLAMRES_TASK_CACHE") or
-                Path("/var/tmp") / (os.environ.get("USER") or str(os.getuid())) / "haslamres-task-cache")
-
-
 def corpus_root():
     return Path(os.environ.get("HASLAM_BOARDS") or Path.home() / "haslam-boards" / "boards")
 
 
 def find_input(bid):
     """(board folder, source): the newest cached route input of board `bid`, else its corpus folder."""
+    from haslamres import task_cache_root   # checks that the /var/tmp default is this user's own
     root = task_cache_root()
     best = None
-    if root.is_dir():
+    if root is not None and root.is_dir():
         for d in root.glob(f"{bid}.*"):
             if d.name.rsplit(".", 1)[0] != bid:
                 continue

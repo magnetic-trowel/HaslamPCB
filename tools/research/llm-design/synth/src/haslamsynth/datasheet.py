@@ -36,6 +36,7 @@ import urllib.parse
 from pathlib import Path
 
 from . import fetch, jlc
+from .quote import FILE_NOTE, one_line
 
 SECTIONS = {
     "typical application": r"typical\s+application|application\s+circuit|reference\s+design",
@@ -56,7 +57,8 @@ def is_lcsc_code(s):
 
 
 def safe_stem(s):
-    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_") or "part"
+    """A file stem from an MPN or URL: never starts with "-" (an option to poppler) or "." (hidden)."""
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).lstrip("-._").rstrip("_") or "part"
 
 
 def lookup(query, client=None):
@@ -160,24 +162,35 @@ def fetch_pdf(cands, client=None, log=print, refresh=False):
         try:
             r = c.get(url, timeout=40, refresh=refresh, headers={"Accept": "application/pdf,*/*"})
         except fetch.FetchError as e:
-            log(f"  {label}: FAILED {e}")
+            log(f"  {label}: FAILED {one_line(e)}")
             continue
         if not r.body.startswith(b"%PDF"):
             c.forget("GET", url)
-            log(f"  {label}: {url}: not a PDF ({r.content_type or 'no content-type'}, {len(r.body)} bytes; "
+            log(f"  {label}: {one_line(url)}: not a PDF ({r.content_type or 'no content-type'}, {len(r.body)} bytes; "
                 "probably a landing or login page)")
             continue
-        log(f"  {label}: {url}: PDF, {len(r.body) // 1024} kB" + (" (cached)" if r.from_cache else ""))
+        log(f"  {label}: {one_line(url)}: PDF, {len(r.body) // 1024} kB" + (" (cached)" if r.from_cache else ""))
         return label, url, r.body
     return None, None, None
 
 
+POPPLER_TIMEOUT = 120  # s per poppler call: a hostile or broken PDF must not hang the command
+
+
 def pdftotext(pdf, txt):
+    """None, or why the text could not be extracted (then no partial text is left to be taken for the whole)."""
     exe = shutil.which("pdftotext")
     if not exe:
         return "pdftotext not found (apt install poppler-utils)"
-    p = subprocess.run([exe, "-layout", str(pdf), str(txt)], capture_output=True, text=True)
-    return None if p.returncode == 0 else f"pdftotext failed: {p.stderr.strip()[:200]}"
+    try:
+        p = subprocess.run([exe, "-layout", str(pdf), str(txt)], capture_output=True, text=True,
+                           timeout=POPPLER_TIMEOUT)
+        err = None if p.returncode == 0 else f"pdftotext failed: {p.stderr.strip()[:200]}"
+    except subprocess.TimeoutExpired:
+        err = f"pdftotext took over {POPPLER_TIMEOUT} s"
+    if err:
+        Path(txt).unlink(missing_ok=True)
+    return err
 
 
 def section_pages(text, limit=6):
@@ -225,8 +238,11 @@ def render(pdf, pages, out_dir, stem, dpi=110):
     made = []
     for n in pages:
         prefix = Path(out_dir) / f"{stem}-p{n}"
-        p = subprocess.run([exe, "-r", str(dpi), "-png", "-f", str(n), "-l", str(n), "-singlefile", str(pdf),
-                            str(prefix)], capture_output=True, text=True)
+        try:
+            p = subprocess.run([exe, "-r", str(dpi), "-png", "-f", str(n), "-l", str(n), "-singlefile", str(pdf),
+                                str(prefix)], capture_output=True, text=True, timeout=POPPLER_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            return made, f"pdftoppm page {n} took over {POPPLER_TIMEOUT} s"
         if p.returncode != 0:
             return made, f"pdftoppm page {n}: {p.stderr.strip()[:200]}"
         made.append(prefix.with_suffix(".png"))
@@ -291,7 +307,7 @@ def run(query, design=None, out=None, pages=None, url=None, pdf=None, refresh=Fa
                 log(f"{query}: already have {d / (stem + '.pdf')}")
         if not have:
             cands = candidates(info, url)
-            log(f"{query}: {info.get('mpn') or '?'} {info.get('lcsc') or ''} {info.get('maker') or ''}".rstrip()
+            log(f"{query}: " + one_line(f"{info.get('mpn') or '?'} {info.get('lcsc') or ''} {info.get('maker') or ''}")
                 + f"; trying {len(cands)} source(s)")
             if not cands:
                 log("  no candidate URL (maker unknown and no JLC datasheet URL): find one and pass --url URL, "
@@ -309,6 +325,8 @@ def run(query, design=None, out=None, pages=None, url=None, pdf=None, refresh=Fa
     txt_path = d / f"{stem}.txt"
     err = pdftotext(pdf_path, txt_path)
     text = txt_path.read_text(errors="replace") if txt_path.exists() else ""
+    if text:        # the agent is told to read this file: say on its first line whose words follow (pages unchanged)
+        txt_path.write_text(f"{FILE_NOTE}\n{text}")
     secs = section_pages(text) if text else {}
     npages = text.count("\f") or None
     meta = dict(query=query, mpn=info.get("mpn"), lcsc=info.get("lcsc"), maker=info.get("maker"),
@@ -318,7 +336,7 @@ def run(query, design=None, out=None, pages=None, url=None, pdf=None, refresh=Fa
     log(f"  pdf  {pdf_path}" + (f" ({npages} pages)" if npages else ""))
     log(f"  text {txt_path}" if not err else f"  text: {err}")
     if meta["url"]:
-        log(f"  cite {meta['url']}")
+        log(f"  cite {one_line(meta['url'])}")
     for s, pp in secs.items():
         log(f"  {s}: p. {', '.join(map(str, pp))}")
     if pages:

@@ -6,7 +6,7 @@
 # Freerouting 2.5.0 (explicit use only) and the pinned Freerouting fork (the control, bench/freerouting.ref), venv.
 # Works without sudo: KiCad then runs from the official kicad/kicad image via
 # Apptainer/Singularity (installed rootless into HASLAM_HOME if absent; needs unprivileged
-# user namespaces), and the venv comes from uv if python3-venv is missing.
+# user namespaces), and the venv comes from an installed uv if python3-venv is missing.
 #
 #   bench/scripts/setup.sh [--all] [--kicad auto|apt|container|none] [--3d] [--no-freerouting] [--no-fork]
 #                          [--venv DIR] [--dry-run]
@@ -293,8 +293,9 @@ if [ "$DO_FR" = 1 ]; then
   fi
 fi
 
-# make_venv DIR PYTHON_MIN PIP_ARGS...: a venv from python3 -m venv, else python3-venv via apt, else uv; one
-# connection at a time to the package index (CLAUDE.md: be gentle with external hosts)
+# make_venv DIR PYTHON_MIN PIP_ARGS...: a venv from python3 -m venv, else python3-venv via apt, else an installed uv
+# (never installed here: its installer is unpinned code); one connection at a time to the package index (CLAUDE.md:
+# be gentle with external hosts)
 make_venv() {
   local dir="$1" pymin="$2"; shift 2
   if python3 -c "import ensurepip, venv, sys; sys.exit(sys.version_info < tuple(map(int, '$pymin'.split('.'))))" 2>/dev/null; then
@@ -307,9 +308,11 @@ make_venv() {
     run "$dir/bin/pip" install -q --upgrade pip
     run "$dir/bin/pip" install -q "$@"
   else
-    echo "python3-venv (Python >= $pymin) is missing and cannot be installed: using uv for $dir"
-    command -v uv >/dev/null || [ -x "$HOME/.local/bin/uv" ] || run sh -c "curl -LsSf https://astral.sh/uv/install.sh | sh"
     local uv; uv="$(command -v uv || echo "$HOME/.local/bin/uv")"
+    [ -x "$uv" ] || { echo "python3-venv (Python >= $pymin) is missing and cannot be installed, and there is no uv." \
+      "Install uv yourself (https://docs.astral.sh/uv/, e.g. curl -LsSf https://astral.sh/uv/install.sh | sh) and re-run." >&2
+      exit 1; }
+    echo "python3-venv (Python >= $pymin) is missing and cannot be installed: using uv for $dir"
     run "$uv" venv -q --python 3.12 "$dir"
     run env UV_CONCURRENT_DOWNLOADS=1 "$uv" pip install -q --python "$dir/bin/python" "$@"
   fi

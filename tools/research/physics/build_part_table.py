@@ -3,7 +3,9 @@
 """haslam's part table (haslam/src/haslam/excite/parts.json) from the datasheet library (datasheet_prompt.md):
 for regulators, converters and power switches, the values the evaluator's cell model reads, each with
 its datasheet and page. Only values datasheet_check.py verified on their cited page are used; entries
-written by hand (without "from_library") are kept as they are.
+written by hand (without "from_library") are kept as they are. A facts file's `match` regex is a model's work from
+a datasheet, so one outside haslam.excite.beliefs.match_problem's limits (too broad, unbounded) is refused and the
+part number used instead.
 
     python build_part_table.py [LIBRARY] [--table haslam/src/haslam/excite/parts.json]
 """
@@ -13,6 +15,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "haslam", "src"))
+from haslam.excite.beliefs import match_problem  # noqa: E402  the rule the committed table is tested against
 
 # library value name -> part table name (the names haslam.excite.params reads)
 FIELDS = {"f_sw_Hz": "f_sw_Hz", "R_on_high_ohm": "r_on_ohm", "R_ds_on_ohm": "r_on_ohm", "V_sw_max_V": "v_sw_max_V",
@@ -24,15 +29,15 @@ def entry(f):
     """A part table entry for one facts file, or None (nothing verified that the cell model reads)."""
     if not f.get("identified") or f.get("kind") not in KINDS:
         return None
-    pat = f.get("match") or re.escape(f.get("part") or "")
-    try:
-        if not pat or not re.search(pat, f.get("query") or "", re.I):
-            pat = re.escape(f.get("part") or f.get("query") or "")
-            if not pat:
-                return None
-    except re.error:
-        return None
+    q, pat = f.get("query") or "", f.get("match") or ""
+    why = pat and match_problem(pat)        # checked before it runs: a model wrote it from a datasheet
+    if why:
+        print(f"{f.get('part') or q}: match {pat!r} refused ({why}); using the part number", file=sys.stderr)
+    if not pat or why or not re.search(pat, q, re.I):
+        pat = re.escape(f.get("part") or q)     # no regex, a refused one or one that misses its own query
     pat = re.sub(r"\$$", r"\\b", pat)       # haslam matches "value lib_id": the value is not the whole text
+    if not pat or match_problem(pat):       # a part number too short to name one part
+        return None
     ds = f.get("datasheet") or {}
     data, cites = {}, []
     for k, name in FIELDS.items():

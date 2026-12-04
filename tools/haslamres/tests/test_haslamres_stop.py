@@ -78,3 +78,37 @@ def test_killed_attempts_are_stored_as_incomplete_runs(tmp_path, monkeypatch):
     assert gzip.open(d / "output.kicad_pcb.gz").read() == b"(kicad_pcb)"
     assert (d / "job.log.gz").exists() and (d / "restarts.json.gz").exists()
     assert haslamres.board_runs("brd") == []      # nothing that reads runs/ sees it
+
+
+def test_a_killed_job_keeps_its_finished_attempts_as_runs(tmp_path, monkeypatch):
+    """Attempt 0 had finished when the job was killed during attempt 1: attempt 0 is a run (its retry is no second draw)
+    and only attempt 1 goes to incomplete/, to run again."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    monkeypatch.setattr(haslamres, "STOP", {})
+    monkeypatch.setenv("HASLAMQ_JOB", "9")
+    m = dict(id="abcdef0123456789", name="haslam x", slug="haslam-x", code={},
+             recipe=dict(kind="route", runner=dict(type="command", template="t"), params={}))
+    monkeypatch.setattr(haslamres, "find_method", lambda i: m)
+    task = tmp_path / "task"
+    task.mkdir()
+    (task / "task.json").write_text(json.dumps(dict(pcb_sha256="x", task_spec=10)))
+    for f, v in (("_venv", lambda hc: (tmp_path, tmp_path)), ("_prepare", lambda *a, **k: (task, 0, False)),
+                 ("record_content", lambda *a: None), ("task_content", lambda *a: None), ("fill_old_contents", lambda *a: None),
+                 ("evaluators_for", lambda *a: dict(drc="e1", physics="p1")), ("command_template", lambda m, t=None: ("t", []))):
+        monkeypatch.setattr(haslamres, f, v)
+    res = tmp_path / "ws" / "w-hhhhhhhh" / "results" / f"cmd-{m['id']}" / f"m{m['id']}" / "route" / "brd"
+
+    def run(cmd, log, env, timeout):
+        haslamres.write_json(res / "attempt-0" / "attempt.json", dict(status="ok", runtime_s=1.0, score=dict(clean=True, errors_by_type={})))
+        haslamres.write_json(res / "attempt-1" / "attempt.json", dict(status="killed", stopped_status="no_output", runtime_s=1.0))
+        haslamres.STOP.update(reason="timeout", when="now")
+        return 143, False
+    monkeypatch.setattr(haslamres, "run_logged", run)
+    log = tmp_path / "job.log"
+    log.write_text("log\n")
+    a = SimpleNamespace(method=None, experiment="e", repro=False, content_only=False)
+    made = haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0), (m, 1)], None, tmp_path / "ws", {}, log, "9", a, 1.0)
+    assert sorted(made) == ["haslam-x.abcdef01.a0", "haslam-x.abcdef01.a1.j9"]
+    assert [(r["attempt"], r["status"]) for _, r in haslamres.board_runs("brd")] == [(0, "ok")]
+    inc = json.loads((tmp_path / "store" / "boards" / "brd" / "incomplete" / "haslam-x.abcdef01.a1.j9" / "run.json").read_text())
+    assert inc["status"] == "killed_timeout"

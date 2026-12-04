@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -58,6 +59,11 @@ REACH, TOL, WIDE = 1.0, 0.05, 1.2
 
 def arms():
     return json.loads((HERE / "arms.json").read_text())
+
+
+def command(spec, **values):
+    """The arm's shell command with `values` filled in, each quoted for the shell."""
+    return spec["command"].format(**{k: shlex.quote(str(v)) for k, v in values.items()})
 
 
 def env():
@@ -215,8 +221,8 @@ def run(arm, board, seed, time_s=120.0, results=HERE / "results", force=False, r
     if spec.get("classes") == "min":
         class_min(out / "in" / f"{board}.kicad_pro")
     pcb = out / "board.kicad_pcb"
-    cmd = spec["command"].format(input=out / "in" / f"{board}.kicad_pcb", output=pcb, seed=seed, time=int(time_s),
-                                 workdir=out, py=sys.executable, repo=REPO)
+    cmd = command(spec, input=out / "in" / f"{board}.kicad_pcb", output=pcb, seed=seed, time=int(time_s),
+                  workdir=out, py=sys.executable, repo=REPO)
     log = open(out / "log.txt", "w")
     log.write(f"$ {cmd}\n")
     log.flush()

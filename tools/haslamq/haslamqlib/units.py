@@ -32,6 +32,20 @@ def parse_dur(s):
     return int(float(m.group(1)) * {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400}[m.group(2)])
 
 
+# What a job may declare (column: lowest, highest). The daemon adds these up every tick, so a NaN (stored as NULL),
+# an infinite or a negative value broke admission, or the daemon itself, for every session: they are refused where
+# jobs are written (submit, set, prio), and a row that slips through anyway fails alone (Daemon.guard).
+LIMITS = dict(cpus=(0.01, 4096), mem_mb=(1, 1 << 30), disk_mb=(0, 1 << 30), timeout_s=(1, 366 * 86400), prio=(-1000, 1000))
+
+
+def check_limits(job):
+    """job (a dict or a jobs row), unchanged, if every limit it has is a number within LIMITS; else ValueError."""
+    for k, (lo, hi) in LIMITS.items():
+        if k in job.keys() and not (isinstance(job[k], (int, float)) and lo <= job[k] <= hi):
+            raise ValueError(f"--{k.split('_')[0]} {job[k]!r} ({k}) is not within [{lo}, {hi}]")
+    return job
+
+
 def fgb(mb):
     return f"{mb / 1024:.1f}G"
 

@@ -30,6 +30,23 @@ def pid_alive(pid):
         return True
 
 
+def proc_start(pid):
+    """When process pid started (clock ticks after boot, field 22 of /proc/<pid>/stat), or None if there is none."""
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            return int(f.read().rpartition(")")[2].split()[19])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def pid_is(pid, start):
+    """Whether pid is still the process that started at `start` (proc_start, recorded with the pid): a stored pid is
+    another process's after the job exits, a daemon restart or a reboot, and signalling it hits that one. Never a pid
+    below 1 (kill(0) and kill(-1) signal a whole group, or every process of the user). start None (stored before
+    haslamq recorded it): any live process."""
+    return isinstance(pid, int) and pid > 0 and (proc_start(pid) == start if start is not None else pid_alive(pid))
+
+
 def meminfo():
     d = {}
     with open("/proc/meminfo") as f:

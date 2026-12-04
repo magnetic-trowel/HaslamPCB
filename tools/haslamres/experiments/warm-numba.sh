@@ -13,7 +13,7 @@ export HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-for
 export NUMBA_CACHE_DIR=$HOME/.cache/haslambench/$name; mkdir -p "$NUMBA_CACHE_DIR"
 ulimit -v 40000000
 PY=$C/HaslamPCB@${sha:0:12}.venv-haslam/bin/python
-rm -rf "$o"; mkdir -p "$o"; cd "$o"
+rm -rf "$o" && mkdir -p "$o" && cd "$o" || exit 1
 $PY -m haslam.joint.cli run "$jin" "$o/joint.kicad_pcb" --seed 0 --time 300 > joint.log 2>&1
 $PY -m haslam.route.cli route "$rin" "$o/route.kicad_pcb" --seed 0 --time 200 > route.log 2>&1
 $PY -m haslam.route.cli lastmile "$rin" "$o/route.kicad_pcb" "$o/lm.kicad_pcb" --seed 0 --time 60 > lastmile.log 2>&1

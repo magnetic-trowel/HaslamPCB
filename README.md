@@ -133,8 +133,9 @@ directory, results in `$HASLAM_RESULTS` (default `~/haslam-baselines`, `tools/ha
 1. Branch off the weekly baseline tag (`baseline/<year>-w<week>`), make one change, add tests, push.
 2. Write `$HASLAM_RESULTS/experiments/<name>/PLAN.md`: the question, the change, the suite, the primary endpoint, guards.
 3. Choose the boards. A change that acts on every board runs on the sprint suites; a change to one mechanism (BGA escape,
-   pours, converters, …) runs on `bench/suites/mech/<mechanism>.txt`. Limits: at most 40 CPU-h per campaign, no board
-   over 0.5 CPU-h per run; larger tiers (ladder, canary) only after a sprint result.
+   pours, converters, …) runs on `bench/suites/mech/<mechanism>.txt`. No board over 0.5 CPU-h per run; no total
+   limit: size the campaign by its printed estimate, large enough for a result without bogging down the host. Larger
+   tiers (ladder, canary) only after a sprint result.
 4. Run: `python3 tools/haslamres/haslamres.py sprint <name> --base bridge|staged --commit <sha>` runs your arm against the
    stored control's runs. Smoke one or two boards first and read their runs.
 5. Verdict, paired per board and seed: better, worse or undecided, with an interval, in `VERDICT.md`. Mixed results
