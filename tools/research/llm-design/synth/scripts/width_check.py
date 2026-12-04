@@ -152,6 +152,15 @@ def ampacity(w_mm, t_mm, rise, outer=True, law="ipc2221"):
     return i52 if law == "ipc2152" else min(i21, i52)
 
 
+def ipc_rise(i, w_mm, t_mm, rise, outer=True, law="ipc2221"):
+    """Temperature rise (C) an infinitely long track reaches at current i under the law whose ampacity at `rise`
+    is ampacity(): IPC-2221's I ~ dT^0.44 gives dT = rise (I / I_amp)^(1 / 0.44); IPC-2152's fit is dT ~ I^2
+    ('hotter': whichever law set the ampacity)."""
+    i21 = ampacity(w_mm, t_mm, rise, outer, "ipc2221")
+    amp = ampacity(w_mm, t_mm, rise, outer, law)
+    return rise * (i / amp) ** (1 / 0.44 if amp == i21 else 2.0)
+
+
 def film_g(w_mm, t_mm, rise, outer=True, law="ipc2221"):
     """W/(m K): the heat a track loses to the board and the air per metre and kelvin, fitted so that an infinitely
     long track at its IPC ampacity for `rise` rises exactly `rise` (I^2 R' = G' rise). A long track then fails the
@@ -404,7 +413,7 @@ def physics_net(net, tracks, vias, pads, fills, inj, i_net, rise, *, outer=None,
         r["hot_rise_c"] = round(hot[j][0], 2)
         r["hot_at"] = dict(x=round(pt[0], 3), y=round(pt[1], 3), layer=t.layer, width_mm=round(w, 3),
                            stretch_mm=round(sum(elems[e][2] for e in seen) * 1e3, 2), amps=round(i, 3),
-                           ipc_rise_c=round((i / ampacity(w, tm, rise, ext(t.layer), law)) ** 2 * rise, 1))
+                           ipc_rise_c=round(ipc_rise(i, w, tm, rise, ext(t.layer), law), 1))
     # current density: a track piece outside its pads above j_max (A/mm^2) would melt within FUSE_S if its conduction
     # failed, so no conduction credit lets it pass (pieces with less than `sliver` mm bare are ignored)
     jw, jat = 0.0, None
