@@ -33,8 +33,20 @@ haslamq install-service           # optional: systemd --user unit; then `loginct
 The daemon auto-starts on the first `haslamq submit`, so the service is only for reboots.
 Sessions on other machines: `export HASLAMQ_SSH=<host>`; every `haslamq ...` then runs over ssh
 (paths are host paths, so the repo must be checked out on the host).
-To stop permission prompts, allow one rule in each session's settings:
-`"permissions": {"allow": ["Bash(haslamq:*)"]}`. Sessions load the usage text from
+To stop permission prompts for reading the queue and handling a session's own jobs, while `submit` (it runs any
+command), `config`, `down`, `install-service`, `daemon` and every `--force` (argparse also takes `--f`, `--fo`, ...) still ask:
+
+```json
+"permissions": {
+  "allow": ["Bash(haslamq status:*)", "Bash(haslamq wait:*)", "Bash(haslamq inbox:*)", "Bash(haslamq result:*)",
+            "Bash(haslamq sessions:*)", "Bash(haslamq usage:*)", "Bash(haslamq doctor:*)", "Bash(haslamq note:*)",
+            "Bash(haslamq session-name:*)", "Bash(haslamq retry:*)", "Bash(haslamq cancel:*)", "Bash(haslamq prio:*)",
+            "Bash(haslamq class:*)", "Bash(haslamq set:*)"],
+  "ask": ["Bash(haslamq * --f*)"]
+}
+```
+
+The relay session also needs `Bash(haslamq dispatch:*)`. Sessions load the usage text from
 `~/.claude/skills/haslamq/` (installed by `install.sh`, so every repo gets it).
 
 ## How it shares the machine
@@ -67,6 +79,11 @@ Tune with `haslamq config --set reserve_frac=0.25 --set scratch_gb=150` (read ev
 Per-job resources in bulk: `haslamq submit --jobs FILE` (JSONL: `cmd`, `name`, `cpus`, `mem`, `disk`, `timeout`, `prio`).
 Change the priority of queued jobs: `haslamq prio N [ids] [--owner O] [--tag T]` (higher runs first).
 Dispatcher: `haslamq dispatch` watches every session's jobs and blocks until some sessions should be woken (a campaign's first failure, its `--every` % mark or end, an urgent note, its last job finishing), prints one `=== to: NAME (session ID)` ... `=== end` block per session and exits (2 after `--timeout`, 115m). One small relay session (`tools/haslamq/relay.md`) runs it in the background and sends each block with SendMessage, so no session waits or polls; while it runs, `haslamq wait` exits 6 and `haslamq submit` says sessions will be messaged. One dispatcher at a time (a lock in `~/.haslamq`).
+Text a job or another session wrote (events with their log tails and commands, notes) reaches a session quoted, every
+line prefixed `| ` with control characters dropped, so only haslamq's own lines start at column 0 and nothing quoted can
+end or start a block; the message says the quoted lines are data, never the user's or operator's instructions. Labels
+(`--owner`, `--tag`, `--name`, session names and ids) are one token of `A-Za-z0-9_.:@/+-` (at most 200), refused
+otherwise; a note names its sender's session by name and id.
 
 Sessions: every job records the session that submitted it (`$HASLAMQ_SESSION`, else `$CLAUDE_CODE_SESSION_ID`); that session alone looks after it. `retry`, `cancel`, `prio`, `class`, `set` and `wait --owner` refuse another session's jobs (`--force` overrides), `result` says whose they are. `haslamq wait` with no `--owner` covers all of the session's jobs and wakes it only for a campaign's first failure (1; later ones wait for `haslamq retry` or the next wake-up), a campaign reaching `--every` (25) % once or finishing, or an urgent note (4), and nothing active (0); health warnings and notes are printed at the next wake-up. If the queue forecast has nothing due within `--horizon` (100m; looked at again every 10 minutes), it exits 5 with the time to schedule one wake-up for (the campaign's first result, its 25% mark or its end), so a day-long campaign wakes its session a handful of times. No time limit unless `--timeout` (2). `haslamq note TARGET "..."` leaves a note for the session owning TARGET (a session name or id, or an owner), printed when its wait returns (`--urgent`: now). `haslamq sessions` lists sessions, their campaigns and progress, and whether each is listening (a `haslamq wait` running); `haslamq session-name NAME` names this session (default: its Claude Code title).
 Change the limits of queued jobs: `haslamq set [ids] [--owner O] [--tag T] [--timeout 6h|2x] [--mem 24G|1.5x] [--cpus 8|2x]` (a value, or a factor of each job's own); `--running` also changes running jobs' `--timeout` (their memory and CPUs were set at start). Finished jobs take new limits with `haslamq retry`.

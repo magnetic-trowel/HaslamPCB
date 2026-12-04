@@ -13,18 +13,29 @@ import glob
 import os
 import re
 import subprocess
+import sys
 import time
 
 NOTE_PREFIX = "session:"   # events.owner of a note addressed to a session
+# Labels (owner, tag, job name, session name and id) are printed bare in what sessions are told, so they are one token:
+# no spaces, newlines or brackets, nothing that could end a dispatcher block or pass for "the user (operator)".
+NOT_LABEL, LABEL_MAX = re.compile(r"[^A-Za-z0-9_.:@/+-]+"), 200
+
+
+def ident(s, what):
+    """`s` if it is a valid label, else exit naming the rule. Called where labels are written."""
+    if s is not None and (not s or len(s) > LABEL_MAX or NOT_LABEL.search(s)):
+        sys.exit(f"haslamq: {what} {s!r}: use only letters, digits and _ . : @ / + - (at most {LABEL_MAX})")
+    return s
 
 
 def current_session():
     """The session running this command, or None outside Claude Code (then jobs are owned by --owner only)."""
-    return os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID") or None
+    return ident(os.environ.get("HASLAMQ_SESSION") or os.environ.get("CLAUDE_CODE_SESSION_ID") or None, "session id")
 
 
 def transcript_title(sid, root=None):
-    """A session's display name from its Claude Code transcript (its custom title or agent name), or None."""
+    """A session's display name from its Claude Code transcript (its custom title or agent name) made a label, or None."""
     root = root or os.path.expanduser("~/.claude/projects")
     for p in glob.glob(os.path.join(root, "*", f"{sid}.jsonl")):
         try:
@@ -33,8 +44,9 @@ def transcript_title(sid, root=None):
         except (OSError, subprocess.TimeoutExpired):
             continue
         names = [re.sub(r'^"\w+":"|"$', "", x) for x in out if x]
-        if names:
-            return names[-1]
+        name = NOT_LABEL.sub("-", names[-1])[:LABEL_MAX].strip("-") if names else ""
+        if name:
+            return name
     return None
 
 
@@ -46,7 +58,7 @@ def register(c, sid, name=None):
     if row and not name:
         c.execute("UPDATE sessions SET seen=? WHERE id=?", (time.time(), sid))
         return
-    name = name or transcript_title(sid) or sid[:8]
+    name = ident(name, "session name") or transcript_title(sid) or sid[:8]
     c.execute("INSERT INTO sessions(id,name,seen) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,"
               "seen=excluded.seen", (sid, name, time.time()))
 

@@ -29,7 +29,7 @@ from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, 
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
 from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
-from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, pinned_host, rc_path, scratchdir, trace_path, write_trace  # noqa: E402,F401
+from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, pinned_host, quoted, rc_path, scratchdir, trace_path, write_trace  # noqa: E402,F401
 from haslamqlib.gitsnap import drop_worktree, git, git_snapshot, ref, snapshot_or_why  # noqa: E402,F401
 from haslamqlib.daemon import Daemon, daemon_status, run_daemon, take_lock  # noqa: E402,F401
 from haslamqlib import sessions as S  # noqa: E402
@@ -100,7 +100,7 @@ def cmd_submit(a):
     for kv in a.env or []:
         k, _, v = kv.partition("=")
         env[k] = v
-    owner = a.owner or default_owner()
+    owner, tag = S.ident(a.owner or default_owner(), "--owner"), S.ident(a.tag, "--tag")
     kicad_env = None
     if getattr(a, "kicad", False):
         kicad_env = os.path.expanduser(config()["kicad_env"])
@@ -118,7 +118,7 @@ def cmd_submit(a):
         o = dict(cmd) if isinstance(cmd, dict) else {"cmd": cmd}
         try:
             jobs.append(check_limits(dict(
-                cmd=f". {shlex.quote(kicad_env)} && {o['cmd']}" if kicad_env else o["cmd"], name=o.get("name") or a.name,
+                cmd=f". {shlex.quote(kicad_env)} && {o['cmd']}" if kicad_env else o["cmd"], name=S.ident(o.get("name") or a.name, "name"),
                 cpus=float(o.get("cpus", a.cpus)), mem_mb=int(parse_size(o.get("mem", a.mem)) / (1 << 20)),
                 disk_mb=int(parse_size(o.get("disk", a.disk)) / (1 << 20)), timeout_s=parse_dur(o.get("timeout", a.timeout)),
                 prio=int(o.get("prio", a.prio)), qos=qos(o.get("class", a.qos)))))
@@ -138,7 +138,7 @@ def cmd_submit(a):
         cur = c.execute(
             "INSERT INTO jobs(owner,name,tag,cmd,cwd,env,cpus,mem_mb,timeout_s,prio,state,retries_left,submitted,root,branch,sha,rel,links,disk_mb,qos,session)"
             " VALUES(?,?,?,?,?,?,?,?,?,?,'queued',?,?,?,?,?,?,?,?,?,?)",
-            (owner, o["name"], a.tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()), json.dumps(env), o["cpus"],
+            (owner, o["name"], tag, o["cmd"], os.path.abspath(a.cwd or os.getcwd()), json.dumps(env), o["cpus"],
              o["mem_mb"], o["timeout_s"], o["prio"], a.retries, now + i * 1e-6, snap["root"], snap["branch"], snap["sha"],
              snap["rel"], json.dumps(a.link or []), o["disk_mb"], o["qos"], me))
         ids.append(cur.lastrowid)
@@ -234,13 +234,6 @@ def pending(c, owner, mark=True, kinds=None):
     return rows
 
 
-def print_events(rows, cap=8):
-    for r in rows[:cap]:
-        print(r["msg"])
-    if len(rows) > cap:
-        print(f"(+{len(rows) - cap} more problem events; `haslamq status --owner ...` / `haslamq inbox`)")
-
-
 def pending_many(c, keys, kinds=None, mark=True):
     rows = [r for k in keys for r in pending(c, k, mark=False, kinds=kinds)]
     if mark and rows:
@@ -254,7 +247,7 @@ def cmd_inbox(a):
     me = current_session()
     keys = [a.owner] if a.owner else (session_owners(c, me) + [S.NOTE_PREFIX + me]) if me else [default_owner()]
     rows = pending_many(c, keys)
-    print_events(rows) if rows else print("inbox empty")
+    print("\n".join([QUOTED] + event_lines(rows, 8)) if rows else "inbox empty")
 
 
 def session_owners(c, me, days=7):
@@ -367,9 +360,10 @@ def next_news(c, owners, every, now):
     return best
 
 
-def event_lines(rows, cap):
-    out = [r["msg"] for r in rows[:cap]]
-    if len(rows) > cap:
+def event_lines(rows, cap=None):
+    """Events and notes as a session is shown them: quoted, as they carry job output and other sessions' words."""
+    out = [quoted(r["msg"]) for r in rows[:cap]]
+    if cap is not None and len(rows) > cap:
         out.append(f"(+{len(rows) - cap} more; `haslamq status` / `haslamq result ID`)")
     return out
 
@@ -378,8 +372,9 @@ def report_lines(c, owners, notes, news, urgent):
     """What a session is told when it is woken: failures and other events held since the last wake-up, campaign news,
     notes, and each campaign's progress. Marks what it prints as delivered."""
     rows = pending_many(c, owners)
-    out = event_lines([r for r in rows if r["kind"] in PROBLEM], 8) + event_lines([r for r in rows if r["kind"] not in PROBLEM], 4)
-    out += news + [n["msg"] for n in urgent + pending_many(c, notes)]
+    ev = event_lines([r for r in rows if r["kind"] in PROBLEM], 8) + event_lines([r for r in rows if r["kind"] not in PROBLEM], 4)
+    told = event_lines(urgent + pending_many(c, notes))
+    out = ([QUOTED] if ev or told else []) + ev + news + told
     if any("% done (" in h for h in news):
         out.append(QUARTER_CHECK)
     shown = []
@@ -553,8 +548,8 @@ def cmd_result(a):
               f"that session's job)")
     for j in rows:
         print(f"#{j['id']} {j['state'].upper()} rc={j['rc']} {times(j)} peak {fgb(j['peak_mb'])}/{fgb(j['mem_mb'])} {j['cpus']:g}c attempt {j['attempt']} owner={j['owner']} code={ref(j)}")
-        print(f"  cmd: {j['cmd'][:300]}\n  cwd: {j['cwd']}" + (f"\n  note: {j['note']}" if j["note"] else ""))
-        print("\n".join(digest(j["id"], tail=a.tail)) + f"\n  log: {os.path.join(jobdir(j['id']), 'log')}")
+        print(quoted("\n".join([f"  cmd: {j['cmd'][:300]}", f"  cwd: {j['cwd']}"] + ([f"  note: {j['note']}"] if j["note"] else [])
+                                + digest(j["id"], tail=a.tail))) + f"\n  log: {os.path.join(jobdir(j['id']), 'log')}")
 
 
 def cmd_usage(a):
@@ -763,9 +758,9 @@ def cmd_note(a):
         sys.exit(f"haslamq: no session known as {a.target!r}; `haslamq sessions` lists them")
     me = current_session()
     S.register(c, me)
+    frm = f"session {S.label(c, me)} ({me})" if me else f"user {os.environ.get('USER', '?')} (no session)"
     c.execute("INSERT INTO events(ts,owner,job,kind,msg) VALUES(?,?,NULL,?,?)",
-              (time.time(), S.NOTE_PREFIX + sid, "urgent" if a.urgent else "note",
-               f"note from {S.label(c, me) if me else os.environ.get('USER', '?')}: {' '.join(a.text)}"))
+              (time.time(), S.NOTE_PREFIX + sid, "urgent" if a.urgent else "note", f"note from {frm}: {' '.join(a.text)}"))
     c.commit()
     print(f"note left for session {S.label(c, sid)}: " + ("its `haslamq wait` returns with it now" if a.urgent else
                                                          "it reads it when its `haslamq wait` next returns"))
