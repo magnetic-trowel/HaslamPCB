@@ -44,14 +44,15 @@ def test_one_source_one_load_is_I_D2(monkeypatch):
     (s,) = _dist(T)
     (xa, ya), (xb, yb) = _pad_xy(T, 'J1', '1'), _pad_xy(T, 'U1', '1')
     d = math.hypot(xa - xb, ya - yb)
-    assert s.comps[0].value(T.st) == pytest.approx(3.0 * d * d)
+    assert s.comps[0].value(T.st) == pytest.approx(d)
+    assert s.comps[0].energy(T.st) == pytest.approx(3.0 * d * d)
     # allocation: I l*^2, l* = w_f dV / (R_s I); the buck board has ground planes: rail share 0.8 of 2 % of V
     v = float(T.brief['nets']['VIN']['volts'])
     dv = 0.02 * v * DI.GROUND_SHARE[True]
     assert s.info['dV'] == pytest.approx(dv)
     l_star = s.info['w_f_mm'] * dv / (DI.R_S * 3.0)
     assert s.info['l_star_mm'] == pytest.approx(l_star)
-    assert s.alloc.value == pytest.approx(3.0 * l_star ** 2)
+    assert s.alloc.value == pytest.approx(l_star)
 
 
 def test_stiff_rail_priced_weak_rail_not(monkeypatch):
@@ -64,17 +65,20 @@ def test_ground_and_switch_nodes_are_not_rails(monkeypatch):
     assert not _dist(T)
 
 
-def test_moving_the_load_away_costs_quadratically(monkeypatch):
+def test_u_is_drop_at_free_width_over_budget(monkeypatch):
+    # u = routed distance / l*: the evaluator's drop utilisation of a rail drawn at its free width
     T = _terms(monkeypatch, {'VIN': {'J1.1': 3.0, 'U1.1': -3.0}}, hop_detour=0.0)
+    (s,) = _dist(T)
     p = T.bv.pose0()
-    base = T.total(p)
     x, y, r, sd = p['uuid-J1']
-    gains = []
-    for dx in (5.0, 10.0):
-        q = dict(p)
-        q['uuid-J1'] = (x - dx, y, r, sd)
-        gains.append(T.total(q) - base)
-    assert gains[1] > 2.0 * gains[0]           # convex in distance (quadratic spring)
+    q = dict(p)
+    q['uuid-J1'] = (x - 10.0, y, r, sd)
+    row = next(r for r in T.breakdown(q) if r['kind'] == 'distribution')
+    (xa, ya), (xb, yb) = _pad_xy(T, 'J1', '1'), _pad_xy(T, 'U1', '1')
+    d = math.hypot(xa - xb, ya - yb)
+    assert row['util'] == pytest.approx(d / s.info['l_star_mm'])
+    drop = DI.R_S * 3.0 * d / s.info['w_f_mm']                     # volts, at the free width
+    assert row['util'] == pytest.approx(drop / s.info['dV'])
 
 
 @pytest.mark.parametrize('jit', ['off', 'on'])
@@ -138,7 +142,8 @@ def test_series_part_joins_one_path_one_budget():
     (ch,) = DI.chains(ctx, flows, skip=set())
     assert ch['root'] == 'A' and ch['nets'] == ['A', 'B'] and ch['I_A'] == pytest.approx(2.0)
     comp = DI.TransportComp(ch['hops'], ch['paths'], 0.0)
-    assert comp.value(_state(ctx)) == pytest.approx(2.0 * 30.0 ** 2)
+    assert comp.energy(_state(ctx)) == pytest.approx(2.0 * 30.0 ** 2)
+    assert comp.value(_state(ctx)) == pytest.approx(30.0)
 
 
 def test_regulator_starts_its_own_rail():
@@ -154,4 +159,4 @@ def test_loads_share_sources_in_proportion():
     ctx = _Ctx({'J1': 0.0, 'J2': 40.0, 'U1': 10.0}, {'J1': 'connector', 'J2': 'connector'})
     (ch,) = DI.chains(ctx, {'A': {'J1.1': 1.0, 'J2.1': 3.0, 'U1.1': -4.0}}, skip=set())
     comp = DI.TransportComp(ch['hops'], ch['paths'], 0.0)
-    assert comp.value(_state(ctx)) == pytest.approx(1.0 * 100.0 + 3.0 * 900.0)
+    assert comp.energy(_state(ctx)) == pytest.approx(1.0 * 100.0 + 3.0 * 900.0)
