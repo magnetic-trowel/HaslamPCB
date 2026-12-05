@@ -95,6 +95,10 @@ def run(a):
         loop = JointLoop(stages, opts={k: v for k, v in lopts.items() if k in _loop_keys()}, log=_log)
         rep = loop.run(out, time_s=a.time, seed=a.seed, start=a.start)
         rep["status"] = "ok" if out.exists() else "no_output"
+        if getattr(stages, "stage_report", None):
+            # the M3 stage report at the report's top level (tools/research/power/m3_compare.py --stage-report reads
+            # stage.summary: held and dropped cells); it is also in the placement's info
+            rep["stage"] = stages.stage_report
         if out.exists():
             _relations(rep, stages, out)
         from haslam.route.constraints import setting
