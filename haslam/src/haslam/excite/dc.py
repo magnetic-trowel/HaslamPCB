@@ -1187,7 +1187,7 @@ def _cell_in(c, x, D):
     (D = V_out / V_in)."""
     top = _top(c)
     IL = CV.inductor_from_output(top, x, D)
-    if top in ("boost", "boost_led", "inverting_buck_boost"):
+    if top in CV._SHARED:           # their D holds eta (a SEPIC's and Cuk's too: dividing again counted it twice)
         return CV.input_from_inductor(top, IL, D)
     return CV.input_from_inductor(top, IL, D) / c.get("eta", 1.0)
 

@@ -145,3 +145,11 @@ def test_an_integrated_4_switch_buck_boost_is_one_cell_with_its_inductor_current
     IL = io * max(1.0, vout / (0.9 * vin))
     assert inj["U1.2"] == pytest.approx(IL) and inj["U1.3"] == pytest.approx(-IL)
     assert inj["J1.1"] * vin == pytest.approx(io * vout / 0.9)
+
+
+def test_a_sepic_cells_input_counts_its_efficiency_once():
+    """12 V -> 5 V at eta 0.9: the input is 5 / (12 x 0.9) = 0.463 A per ampere. Its D holds eta already; divided
+    by eta again it read 0.514 A."""
+    from haslam.physics import converter as CV
+    D = CV.duty("sepic", 12.0, 5.0, 0.9)
+    assert DC._cell_in({"cls": "sepic", "top": "sepic", "eta": 0.9}, 1.0, D) == pytest.approx(5.0 / (12.0 * 0.9))
