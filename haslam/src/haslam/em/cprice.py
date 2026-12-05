@@ -36,7 +36,7 @@ and by Green's reciprocity a piece of a's copper at x adds C' phi_n(x) dl, phi_n
 of net X costs, per mm, C' Phi_X with Phi_X the sum over X's pairs of W phi_(the other net):
 non-negative, additive along the path, added to the A* self term. C' is a closed form over the
 cell's nearest copper above and below (microstrip, Hammerstad-Jensen, with its effective
-permittivity; capacitances to both sides add) and beside it on the layer (coplanar, one side), at the
+permittivity; capacitances to both sides add (between two planes, as the two halves of a stripline)) and beside it on the layer (coplanar, one side), at the
 width the static raster carries (a chain one pitch wide below three pitches, haslam.em.mesh): the solve
 that refreshes the prices sees that width.
 
@@ -127,6 +127,16 @@ def strip_C_per_mm(w, h, er, surface):
     w, h = np.maximum(w, 1e-3), np.maximum(h, 1e-3)
     ee = (er + 1) / 2 + (er - 1) / 2 / np.sqrt(1 + 12 * h / w) if surface else er
     return ee / (C0 ** 2 * strip_L_per_mm(w, h, t=1e-6) * 1e6)
+
+
+def stripline_half_C_per_mm(w, h, er):
+    """C' (F/mm) of a zero-thickness strip to one of two planes it lies between, h (mm) away: half the symmetric
+    stripline of plane spacing 2 h (Cohn: 4 eps K(k') / K(k), k = sech(pi w / 4 h)). The two sides' halves add to
+    the offset stripline: exact when centred, 2 % low at 1:3. A whole microstrip per side, which this replaces,
+    counted each fringe field twice: 1.3-1.7x."""
+    from scipy.special import ellipk
+    k = np.clip(1 / np.cosh(np.pi * np.maximum(w, 1e-3) / (4 * np.maximum(h, 1e-3))), 1e-150, 1 - 1e-12)
+    return 2 * EPS0 * er * ellipk(1 - k * k) / ellipk(k * k) * 1e-3
 
 
 def coplanar_C_per_mm(w, g, er, surface):
@@ -369,7 +379,7 @@ class CapPrices:
         nl = len(F.layers)
         surface = L in (0, nl - 1)
         C = np.zeros((m.ny, m.nx))
-        hs = []
+        hs, ers = [], []
         for ref in (up, dn):
             # heights between the solver's sheets (the dielectric gaps, copper thickness folded out)
             er, h = np.ones((m.ny, m.nx)), np.full((m.ny, m.nx), np.inf)
@@ -377,7 +387,12 @@ class CapPrices:
                 er[ref == k] = self._eps_between(es.stack, zL, es.z[int(k)])
                 h[ref == k] = abs(es.z[int(k)] - zL) * 1e3
             hs.append(h)
-            C += np.where(np.isfinite(h), strip_C_per_mm(wq, np.where(np.isfinite(h), h, 1.0), er, surface), 0.0)
+            ers.append(er)
+        both = np.isfinite(hs[0]) & np.isfinite(hs[1])       # between two planes: half a stripline to each
+        for h, er in zip(hs, ers):
+            hh = np.where(np.isfinite(h), h, 1.0)
+            C += np.where(both, stripline_half_C_per_mm(wq, hh, er),
+                          np.where(np.isfinite(h), strip_C_per_mm(wq, hh, er, surface), 0.0))
         hmin = np.minimum(*hs)
         if np.isfinite(hmin).any():
             h0 = float(np.median(hmin[np.isfinite(hmin)]))
