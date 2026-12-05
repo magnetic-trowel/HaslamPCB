@@ -966,6 +966,17 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
+    if rep["held"]:
+        # the held copper above every zone the board came with: a stage zone that ties in priority with a board zone
+        # it overlaps is an integrity fault (the fill would depend on uuid order), and the board's own zones must
+        # stay as given. Only zones named haslam-pst: are changed.
+        from haslam.stage.copper import _raise_zone_priorities
+        b = load(str(dst))
+        own = lambda z: (z.name or "").startswith("haslam-pst:")
+        base = max([int(z.priority or 0) for z in b.zones if not own(z)] or [-1]) + 1
+        mine = [int(z.priority or 0) for z in b.zones if own(z)]
+        if mine and min(mine) < base:
+            _raise_zone_priorities(dst, name_prefix="haslam-pst:", by=base - min(mine))
     return rep
 
 
