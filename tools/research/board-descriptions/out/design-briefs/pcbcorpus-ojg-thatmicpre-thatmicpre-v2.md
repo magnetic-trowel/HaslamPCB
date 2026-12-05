@@ -29,7 +29,7 @@ accuracy, bandwidth, output level) are met at every gain step [S].
 | Id | Requirement | Value | Tag |
 |---|---|---|---|
 | REQ-1 | Gains | 0, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60 dB | [S] |
-| REQ-2 | Gain accuracy | ±0.5 dB from nominal (E12-series resistors) | [S] |
+| REQ-2 | Gain accuracy | ±0.5 dB from nominal with standard-series resistors (source writes "R12-series", likely E12) | [S] |
 | REQ-3 | Bandwidth | 0/-3 dB, 10 Hz to 100 kHz at all gains | [S] |
 | REQ-4 | Input impedance | 2.0 kΩ differential at 1 kHz | [S] |
 | REQ-5 | Output | impedance-balanced, 200 Ω at 1 kHz | [S] |
