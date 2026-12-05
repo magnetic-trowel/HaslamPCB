@@ -14,7 +14,8 @@ tracker (`Tracker`) keeps, for the designs referenced since the lane's last refi
 
 - the fast/precise ratio as r = ln(fast / precise). Under the noise model r has mean 0 and variance s_fast^2 +
   se_precise^2 (judge: s_fast the judge's relative standard deviation over mesh positions; quote: the residual of
-  the search's own quote-to-judge fit). Every suffix of the sequence (the last m designs, every m) is tested,
+  the search's own quote-to-judge fit; p from Student's t with the degrees of freedom s_fast was measured with).
+  Every suffix of the sequence (the last m designs, every m) is tested,
   z_m = sum r / sqrt(sum var): a change that began anywhere is seen at its own length, with no window size;
 - the pairwise ranking agreement (concordance) of fast and precise over the same suffixes, against its distribution
   under the noise model (Monte Carlo: the precise means as truth, fast drawn around them), and each pair's own
@@ -23,10 +24,10 @@ tracker (`Tracker`) keeps, for the designs referenced since the lane's last refi
 The noise model is measured, not chosen: haslam.stage.front.NOISE (mesh positions on 4 cells) pooled by degrees of
 freedom with the lane's own shift samples of this cell (`pooled_noise`); the lane re-measures it on every design.
 
-Divergence (the signals `Tracker.add` returns): a suffix whose ratio or concordance has p below
-1 / ((dof + 1) x tests) (`Tracker.level`): the smallest tail the noise model's own sample can attest, over all the
-tests the lane has made so far. The level follows from how well the noise is measured and how long the lane has
-run; no alpha is chosen. It is a report, never a gate: the search's decisions do not wait for it. On a signal the lane refits that
+Divergence (the signals `Tracker.add` returns): a suffix whose ratio or concordance has p below FALSE_SIGNALS /
+tests (`Tracker.level`): the deviation is measured in the noise model's units, the level is a stated false-signal
+budget for the whole run (the one policy number of the lane; every p is in the log, so it can be re-read at another).
+It is a report, never a gate: the search's decisions do not wait for it. On a signal the lane refits that
 objective's correction over the flagged suffix, ln(precise) = a + b ln(fast) (the search's own space-mapping fit,
 handed in as `fit`), says so, and restarts that objective's sequence under the new correction.
 
@@ -42,6 +43,11 @@ from . import front as FR
 R2 = 1.32471795724474602596      # the plastic number: x^3 = x + 1 (Roberts 2018, the R2 low-discrepancy sequence)
 CYCLE = ("pick", "quote_rejected", "dominated", "quote_rejected")
 LANES = ("quote", "judge")
+# The one number here that is a policy and not a measurement: how many false divergence signals a whole lane run may
+# be expected to raise when fast and precise agree within the noise model. The deviation itself is always in units of
+# the measured noise (z, p); this only says how small p must be before the lane says "diverged" and refits. Every
+# state and report carries p, so another level can be read off the log without a new run.
+FALSE_SIGNALS = 0.05
 
 
 def shifts(n, pitch):
@@ -216,6 +222,14 @@ def _phi(z):
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
+def _p_two_sided(z, dof):
+    """Two-sided p of z under Student's t with `dof` degrees of freedom: the standard deviation z was scaled by is
+    itself measured with that many (a fit residual on four pairs has two; the normal tail would call its ordinary
+    scatter a divergence)."""
+    from scipy.special import stdtr
+    return float(2.0 * stdtr(max(dof, 1), -abs(z)))
+
+
 def fit_residual(pairs, ab):
     """Standard deviation of ln(target) - (a + b ln(coarse)) over the pairs a fit was made on (n - 2 degrees of
     freedom); None with fewer than 3 usable pairs."""
@@ -294,13 +308,14 @@ class Tracker:
     {objective: relative sd}} (the quote lane's fit residuals at the time; the judge lane's come from the noise
     model)). Returns the signals this design raised (and refits on them when `fit` is given)."""
 
-    def __init__(self, fit=None, n_draw=2000, seed=0, prior=None, prior_dof=None):
+    def __init__(self, fit=None, n_draw=2000, seed=0, prior=None, prior_dof=None, false_signals=None):
         self.designs = []
         self.corr = {}                 # (lane, objective) -> (a, b): ln(precise) ~ a + b ln(fast)
         self.since = {}                # (lane, objective) -> index of the first design under the present correction
         self.tests = 0
         self.fit, self.n_draw, self.seed = fit, n_draw, seed
         self.prior, self.prior_dof = prior, prior_dof
+        self.false_signals = FALSE_SIGNALS if false_signals is None else false_signals
         self.events = []
 
     def corrected(self, lane, k, x):
@@ -312,7 +327,7 @@ class Tracker:
 
     def series(self, lane, k, start=None):
         """[(design index, ln(corrected fast / precise), its variance under the noise model, corrected fast,
-        precise mean, relative sd of fast)] of the designs since the (lane, objective)'s last refit."""
+        precise mean, relative sd of fast, degrees of freedom of that sd)] of the designs since the (lane, objective)'s last refit."""
         nz = self.noise()
         out = []
         for i, d in enumerate(self.designs):
@@ -326,8 +341,9 @@ class Tracker:
             s_fast = s_one if lane == "judge" else ((d.get("sd_fast") or {}).get(lane) or {}).get(k)
             if s_fast is None:
                 continue
+            dof = nz[k][1] if lane == "judge" else (((d.get("dof_fast") or {}).get(lane) or {}).get(k) or nz[k][1])
             f = self.corrected(lane, k, x)
-            out.append((i, math.log(f / mu), s_fast ** 2 + s_one ** 2 / n, f, mu, s_fast))
+            out.append((i, math.log(f / mu), s_fast ** 2 + s_one ** 2 / n, f, mu, s_fast, dof))
         return out
 
     def state(self, lane, k):
@@ -339,12 +355,13 @@ class Tracker:
         out = dict(n=len(s), correction=list(self.corr.get((lane, k), (0.0, 1.0))))
         r, v = [x[1] for x in s], [x[2] for x in s]
         z = sum(r) / math.sqrt(sum(v)) if sum(v) > 0 else 0.0
-        out["ratio"] = dict(geomean=math.exp(sum(r) / len(r)), z=z, p=2 * (1 - _phi(abs(z))))
+        dofs = [x[6] for x in s]
+        out["ratio"] = dict(geomean=math.exp(sum(r) / len(r)), z=z, p=_p_two_sided(z, min(dofs)))
         best = None
         for m in range(1, len(s) + 1):
             vm = sum(v[-m:])
             zm = sum(r[-m:]) / math.sqrt(vm) if vm > 0 else 0.0
-            pm = 2 * (1 - _phi(abs(zm)))
+            pm = _p_two_sided(zm, min(dofs[-m:]))        # the least-measured sd in the suffix decides the tail
             if best is None or pm < best["p"]:
                 best = dict(last=m, geomean=math.exp(sum(r[-m:]) / m), z=zm, p=pm)
         out["ratio_scan"], out["ratio_tests"] = best, len(s)
@@ -382,7 +399,7 @@ class Tracker:
                 if st is None:
                     continue
                 self.tests += st["ratio_tests"] + st.get("concordance_tests", 0)
-                level = self.level(lane, k, design)
+                level = self.level()
                 why = []
                 if st["ratio_scan"]["p"] < level:
                     why.append("ratio")
@@ -399,16 +416,11 @@ class Tracker:
         self.events += raised
         return raised
 
-    def level(self, lane, k, design):
-        """The p below which a deviation is outside what the noise model allows: 1 / ((dof + 1) x tests). 1 / (dof + 1)
-        is the smallest tail a noise model measured with `dof` degrees of freedom can attest (a value beyond every
-        one of its dof + 1 samples); divided by the tests the lane has made so far (every suffix of every objective
-        at every design), so the whole run is held to it, not each look. Judge lane: the pooled mesh noise's degrees
-        of freedom; quote lane: those of the search's fit residual at the time."""
-        dof = ((design.get("dof_fast") or {}).get(lane) or {}).get(k) if lane != "judge" else None
-        if dof is None:
-            dof = self.noise()[k][1]
-        return 1.0 / ((dof + 1) * max(1, self.tests))
+    def level(self):
+        """The p below which a deviation is called a divergence: false_signals / tests, tests being every test the
+        lane has made so far (every suffix of every objective at every design), so the whole run is held to
+        `false_signals` expected false signals under the noise model, not each look."""
+        return self.false_signals / max(1, self.tests)
 
     def refit(self, lane, k, last=None):
         """ln(precise) = a + b ln(fast) by `fit` (the search's space-mapping fit) over the last `last` designs of

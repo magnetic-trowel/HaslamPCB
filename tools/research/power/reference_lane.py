@@ -7,6 +7,7 @@ stored one, takes the newest design, judges it precisely, records it, and says w
     reference_lane.py replay SEARCH_DIR TAG OUT_DIR [--n N] [--max-designs K] # over a stored search, on its own clock
     reference_lane.py report OUT_DIR [--md FILE]                              # the logs' agreement tables
     reference_lane.py plant OUT_DIR --objective L_loop --factor 1.5 --where n_vias<=4 [--lane judge] [--md FILE]
+    reference_lane.py standin SEARCH_DIR OUT_DIR      # the quote lane against the search's own judge calls, no new run
     reference_lane.py precise OUT.jsonl BOARD FACTS.json [--n N] [--pitch MM] [--cell-pitch MM]   # one board
 
 TAG is <board>.<cell id with ':' as '_'>, the stem of the search's <TAG>.trials.jsonl. The search never waits: the
@@ -430,19 +431,57 @@ def plant(a):
                         f"{r['flagged_after_planted'] or 'not flagged'} | {r['flagged_after_designs'] or '-'} | "
                         f"{'+'.join(r['signal']['why']) if r['signal'] else '-'} | {c('before')} | {c('planted')} | "
                         f"{c('refit_loo')} | {c('refit_property_loo')} |")
-    text.append("\n## By factor\n\n| factor | cells with a planted design | flagged | median planted designs to the flag | "
-                "false flags at factor 1 |\n|---|---|---|---|---|")
+    # a cell the lane flags on this objective with nothing planted (factor 1) has a divergence of its own: it is
+    # counted apart, the detection figures are over the cells quiet without a plant
+    own = {r["tag"] for r in rows if r["factor"] == 1 and r["signal"]}
+    text.append(f"\n## By factor ({len(own)} cells flag this objective with nothing planted; left out below)\n\n"
+                "| factor | quiet cells with a planted design | flagged | planted designs to the flag: median (range) | "
+                "concordance before | planted | refit a,b (LOO) | refit with the property (LOO) |\n|---|---|---|---|---|---|---|---|")
     for f in factors:
-        rs = [r for r in rows if r["factor"] == f and r["planted_designs"]]
+        rs = [r for r in rows if r["factor"] == f and r["planted_designs"] and r["tag"] not in own]
         fl = sorted(r["flagged_after_planted"] for r in rs if r["flagged_after_planted"])
-        text.append(f"| {f:g} | {len(rs)} | {len(fl)} | {fl[len(fl) // 2] if fl else '-'} | "
-                    f"{len(fl) if f == 1 else '-'} |")
+
+        def mean(k):
+            v = [(r["agreement"].get(k) or {}).get("concordance") for r in rs]
+            v = [x for x in v if x is not None]
+            return _fmt(sum(v) / len(v) if v else None)
+        med = (fl[(len(fl) - 1) // 2] + fl[len(fl) // 2]) / 2 if fl else None
+        text.append(f"| {f:g} | {len(rs)} | {len(fl)} | {'-' if med is None else f'{med:g} ({fl[0]}-{fl[-1]})'} | "
+                    f"{mean('before')} | {mean('planted')} | {mean('refit_loo')} | {mean('refit_property_loo')} |")
     s = "\n".join(text) + "\n"
     if a.md:
         Path(a.md).write_text(s)
     if a.json:
         Path(a.json).write_text(json.dumps(rows, indent=1, default=float))
     print(s)
+    return 0
+
+
+def standin(a):
+    """Lane logs with the search's own judge call standing in for the precise evaluation (no new evaluation): every
+    judged trial of each stored search in log order, its quote through the fits of the rounds before its own (so no
+    design is in its own fit). Only the quote lane can be read from these: OUT_DIR/<tag>.reference.jsonl with
+    reference "single judge call" and n = 1."""
+    from haslam.stage import reference as RF
+    out = Path(a.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    n = a.batch * a.oversample
+    for tp in sorted(Path(a.search_dir).glob("*.trials.jsonl")):
+        rows = load_trials(tp)
+        with open(out / (tp.name[:-len(".trials.jsonl")] + ".reference.jsonl"), "w") as fh:
+            for i, r in enumerate(rows):
+                if r.get("fidelity") != "full" or r.get("cost_W") is None or r.get("drc_excess", 1) != 0:
+                    continue
+                before = rows[:(i // n) * n]
+                fits = quote_fits(before)
+                fast, sd_fast, dof_fast = fast_of(dict(r, fidelity="quote"), fits)
+                if not fast:
+                    continue
+                v = RF.judged_vector(r)
+                fh.write(json.dumps(dict(trial=r["trial"], knobs=r.get("knobs"), cls="judged", fast=fast,
+                                         sd_fast=sd_fast, dof_fast=dof_fast, quote_fit=fits, seconds=0.0,
+                                         visible_trials=len(before), reference="single judge call",
+                                         precise=dict(mean=v, sd={}, se={}, n=1)), default=float) + "\n")
     return 0
 
 
@@ -489,6 +528,11 @@ def main(argv=None):
         s.add_argument("--batch", type=int, default=2, help="replay: the stored search's --batch (its clock)")
         s.add_argument("--oversample", type=int, default=3, help="replay: the stored search's --oversample")
         s.add_argument("--poll-s", type=float, default=30.0, help="follow: seconds between looks when nothing is new")
+    s = sp.add_parser("standin")
+    s.add_argument("search_dir")
+    s.add_argument("out_dir")
+    s.add_argument("--batch", type=int, default=2)
+    s.add_argument("--oversample", type=int, default=3)
     s = sp.add_parser("report")
     s.add_argument("out_dir")
     s.add_argument("--md", default="")
@@ -511,7 +555,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.cmd in ("follow", "replay"):
         return lane(a, live=a.cmd == "follow")
-    return dict(report=report, plant=plant, precise=precise_one)[a.cmd](a)
+    return dict(report=report, plant=plant, precise=precise_one, standin=standin)[a.cmd](a)
 
 
 if __name__ == "__main__":
