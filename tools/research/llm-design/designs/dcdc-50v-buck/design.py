@@ -201,13 +201,22 @@ def waivers(d):
 
 def operating(d):
     """Operating facts and priced terms for haslam (written as dcdc-50v-buck.haslam_intent.json)."""
-    u = d.converter("U1", "buck", vin="VIN", vout="+5V", v_in=(V_IN[0], V_IN[1], V_IN_TRANSIENT), v_out=V_OUT,
-                    i_out=I_OUT, eta=(0.80, 0.90), f_sw_Hz=F_SW, fb="BUCK/FB", v_ref=1.0, abs_max_V=85,
+    # the cell's switched bus is the steady range 7.4-50 V: the 60 V transient is a short event (its ring margin is
+    # reviewed by hand against 24.5 V), not an operating corner. Round 3 put 60 V / 1.5 A in the thermal corners (0.97 W in U1)
+    u = d.converter("U1", "buck", vin="VIN", vout="+5V", v_in=V_IN, v_out=V_OUT,
+                    i_out=I_OUT, eta=(0.84, 0.89), f_sw_Hz=F_SW, fb="BUCK/FB", v_ref=1.0, abs_max_V=85,
                     tj_max_C=150, theta_jb_C_W=13.6,
                     why="LMR38020 synchronous buck, 388 kHz, 7.4-60 V in (8-50 V after D1, 60 V transients), "
-                        "5 V / 0.05-1.5 A; efficiency 80-90 % (estimate from RDS(on) and 20 ns edges)",
+                        "5 V / 0.05-1.5 A; efficiency 84-89 % at 0.3-1.5 A (DS front page, VOUT 5 V 400 kHz: ~89 % at 24 V, "
+                        "~85 % at 48 V, 1.5 A; my RDS(on) estimate, 0.64 W, was low)",
                     source="LMR38020 DS ZHCSOE3C s.7.1 (85 V), s.7.3 (RthJB 13.6 K/W), s.7.4 (VREF 1.0 V), Table 8-1")
     k = d.haslam
+    # d.converter keeps f_sw_Hz for calcs but does not write it into the intent (FRICTION.md F22): without this haslam
+    # took a 1 MHz class value for every corner
+    k.part("U1", f_sw_Hz=F_SW, why="RT 68 k: 388 kHz (LMR38020 DS eq. 2; PFM below ~0.5 A peak, DS s.7.4)")
+    # a second hard overshoot term for the 60 V transient (85 - 60 - 0.5 = 24.5 V) is refused by haslam.intent (two
+    # hard terms of equal specificity on one cell, FRICTION.md F23); the converter's 34.5 V bound stays, and the
+    # review compares the evaluated ring with 24.5 V by hand
     k.part("J3", I_A=list(I_OUT), I_sustained_A=I_OUT[1],
            why="the module's load (OLinuXino) on the output terminal: up to REQ-2's 1.5 A, typically 0.8 A")
     k.part("J4", I_A=[0.0, 0.0, 1.5], I_sustained_A=0.0, why="second output: either connector may carry the load")
@@ -222,6 +231,15 @@ def board(d):
             holes=[Hole(h, h, 3.2), Hole(BOARD_W - h, h, 3.2), Hole(h, BOARD_H - h, 3.2),
                    Hole(BOARD_W - h, BOARD_H - h, 3.2)],
             max_component_height_mm=15, board_json=True,
+            # every net at >= 0.55 mm: haslam's router necks whole power nets to the board minimum (obd-solar
+            # FRICTION #47/#59); 0.2 mm left 1.5 A nets (+5V, SW) failing the width gate on 3 of 3 seeds. 0.55 mm is
+            # the IPC-2221 width for 1.5 A at 10 C rise (width_check) and still enters the 1.27 mm-pitch U1 pins
+            min_track_mm=0.55,
+            # GND pours on both layers: the U1 exposed pad's heat spreader and the return plane under the hot loop
+            # and FB. Without them (round 2) haslam.excite put U1 at 195-209 C (hard limit 150 C) and FB pickup at
+            # 89-1327 mV (limit 10 mV) on all three seeds: GND was routed as tracks
+            zones=[{"net": "GND", "layer": "B.Cu", "name": "GND_B", "rect": [0, 0, BOARD_W, BOARD_H]},
+                   {"net": "GND", "layer": "F.Cu", "name": "GND_F", "rect": [0, 0, BOARD_W, BOARD_H]}],
             notes="REQ-4 module 50 x 35 x 15 mm. Inputs on the west edge, outputs on the east edge (A-3); "
                   "2-layer, bottom mostly GND for the U1 exposed pad's heat")
     # connectors fixed by the mechanics: wire entries / plug opening on the board edge (A-3)

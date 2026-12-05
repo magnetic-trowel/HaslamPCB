@@ -8,20 +8,41 @@ what happened, cost, suggested fix. Not here: the design itself -> DESIGN.md.
 Keys: friction log, end-to-end test, brief to board, description-only, dcdc-50v-buck, 50 V buck, pipeline.py
 
 Environment: cloud container (4 CPU, 15 GB) shared with one other design agent; native KiCad 10.0.8; no haslamq;
-no Agent tool (stage 10 reviewed by the designer, F-REVIEW below).
+no Agent tool (stage 10 reviewed by the designer, F27).
 
 ## Summary (ranked by what it cost or would have cost)
 
-(filled in at the end)
+Total wall time ~4.4 h (13:05-17:35 UTC), of which ~3.3 h were four build..physics rounds; three of the four rounds were
+spent on problems that no stage before physics reported.
+
+1. **F20** No ground pour on a 2-layer converter board, and nothing before physics said so: Tj 195-209 C, FB pickup to 1.3 V; ~1 h round.
+2. **F18** Width gate 3/3 FAIL from router necking (obd-solar #47/#59 still open); `min_track_mm=0.55` workaround; ~50 min round.
+3. **F22** `d.converter(f_sw_Hz=)` is not written to the intent; haslam evaluated a 388 kHz part at a 1 MHz prior; one round read on wrong facts.
+4. **F23/F24** `v_in` doubles as transient bound and thermal corner; `eta` (a guess) sets the IC loss; a second hard term refused only by `haslam.intent status`.
+5. **F26** Final physics FAIL by 1.4 C (Tj 151.4 C), a real thermal margin problem; the design's own calc said 107 C (F28).
+6. **F15/F17** The size stage cannot hold a required outline; its single-seed pass predicted nothing.
+7. **F3/F2** `ds` returned a certificate for the inductor and the Chinese TI edition for the IC; inductor facts rest on [S].
+8. **F27** No Agent tool: stage 10 was reviewed by the designer, not independently.
+9. **F12/F13/F14** board.json traceback; preflight PASS with 0/5 relations met; "conflicts" undefined.
+10. **F1/F5** Brief gaps: transient standard and level unstated; no stocked barrel jack is rated for 50 V.
 
 ## Stage wall times
 
-| Stage | Wall time | Result |
+| Stage | Wall time | Result (final round) |
 |---|---|---|
-| 1-2 requirements, parts, design.py | ~10 min of tool time (datasheets, JLC), most of it reading | — |
-| 3 build | 51 s first run (JLC lookups), 20 s after | PASS after 2 rounds |
-| 4 board | 2 s | PASS after F11 |
-| 5 preflight | 2 min 35 s | PASS 13/13 |
+| 1-2 requirements, parts, design.py | ~45 min (datasheets, JLC, footprints, F1-F9) | — |
+| 3 build | 51 s first run (JLC lookups), ~20 s after; 4 rounds | PASS |
+| 4 board | ~2 s | PASS (after F12) |
+| 5 preflight | 1.5-2.6 min | PASS, 1 WARN (probe routed 44/46, F19) |
+| S6b placement smoke | 53 s (once) | 3/5 relations met (F14) |
+| 6 size (one attempt at 50 x 35) | 9.6-18 min | PASS [50, 35] |
+| 7 layout (3 seeds, sequential) | 10.5-27 min per seed; 50 min round 4 (16:35-17:25) | PASS 3/3: 0 DRC errors, 0 unconnected, width pass |
+| 8 physics (3 seeds) | 2.5-6.5 min | **FAIL**: T-TJ-U1 151.4 C (s2, best) vs 150 C |
+| 9 warnings | ~20 s + writing drc_warnings.json (5 min) | PASS [provisional]: 8 silk warnings, each with a reason |
+| 10 review | ~25 min writing REVIEW.md (designer, F27) | PASS [provisional] |
+| 11 fab | 1 s (refused); review copy via `fab_outputs.py --allow-open` 9 s | refused: physics gate (F29) |
+
+Rounds (build..physics): r1 13:15-14:03, r2 14:04-14:59, r3 14:59-16:07, r4 16:13-17:31.
 
 ## Log
 
@@ -43,3 +64,17 @@ no Agent tool (stage 10 reviewed by the designer, F-REVIEW below).
 | F14 | S6b smoke | `haslam.cli place --time 180` (53 s wall): `relations: 3 of 5 met; unmet [near-C3-U1.3, near-C4-U1.3]; conflicts [near-C4-U1.3]`. Both unmet are the build's **auto** decap nears (three caps all `tight` to one VIN pin, which cannot all fit); my two FB relations were met. No doc says whether an unmet auto relation matters or what "conflicts" means | 5 min reading | auto decap nears for several caps on one pin: one `tight`, the rest `close`; define "conflicts" in the log line |
 | F15 | 6 size | **The size stage cannot keep a required outline.** REQ-4 fixes 50 x 35 mm (46 % courtyard density); `size_search.py` starts at 25 % density (~68 x 48 mm), shrinks by 0.85 in area and stops at `--max-density 0.45`, so it can never try 50 x 35, and `pipeline.py size` passes none of its options. It also moves outlines while my `d.place.fixed` connectors are absolute coordinates (east-edge J3/J4 would sit inside a larger board: board_spec.py edge anchoring is not reachable from `d.place.fixed`). Worked around by running `size_search.py ... --start-density 0.45545 --max-density 0.46 --max-attempts 1` into the pipeline's `size/` folder (0.4554 rounds H up to 36 mm), so the stage's state holds one attempt at 50 x 35 | 15 min reading size_search.py | `d.board(..., outline_fixed=True)` (or a brief requirement) that makes `size` a single attempt at that outline; pass `--start-density/--max-density` through pipeline.py; edge-anchored `d.place.fixed(..., edge="east")` |
 | F16 | 3 build | The intent file's `parts.U1.why` says "U1 junction to board: ..." for `v_sw_max_V` too: `d.converter(theta_jb_C_W=)` overwrote the part card's `why` (the 85 V source) with its own | cosmetic; a reviewer reading `why` gets the wrong source | keep one `why` per value (or join them) |
+| F17 | 6 size | The size attempt at 50 x 35 passed (0 DRC errors, 0 unconnected, width pass) in 9 min 35 s, so the gate said the outline was fine; the three layout seeds that followed on the same outline and the same code all failed the width gate (F18). The size gate's single seed is a sample of one: a width pass there is luck | 3 x ~12 min layout runs before the problem showed | size_search could judge 2 seeds, or the layout stage report "size passed on seed 1, failed on N" prominently |
+| F18 | 7 layout | **Width gate failed on 3 of 3 seeds** (13:24-14:03, 11-14 min each) with 0 DRC errors / 0 unconnected: +5V (s1, s3) or SW (s2) at 0.200 mm over 1.2-14 mm stretches at 1.5 A (16-30 C rise vs 10 C limit; IPC need 0.53 mm). This is obd-solar FRICTION #47/#59 (Freerouting necks a whole net to the board minimum once any pad entry needs it), still open. Nothing in README Part 1 or brief-to-board says how a design gets past it; the net's `width_mm=` and net-class widths are ignored by the necking. Workaround in design.py: `d.board(min_track_mm=0.55)` (every track at >= the 1.5 A IPC width; fits this board's 1.27 mm-pitch pins). Changing design.py made build..size stale: one full rebuild round | 3 seeds x 12 min + a second size + layout round (~50 min) | fix #59 in the router (neck only pin-entry segments); until then brief-to-board should name `min_track_mm` as the workaround for small power boards; a pre-layout check that the board minimum is below a net's `i_max` width |
+| F19 | 5 preflight | With `min_track_mm=0.55` preflight's probe WARNs `routed 44/46 connections; blocked: 1 connections the rules block, 1 congestion` (it routed 46/46 at 0.2 mm), yet the full layout then routed 3 of 3 seeds clean. The WARN does not name the blocked connection in the summary line, and the stage gate passes with it | 1 min reading | name the blocked pair in the WARN line |
+| F20 | 8 physics | **Physics failed on 3 of 3 seeds** (2 min 33 s): `T-TJ-U1` 195-209 C (hard 150 C; my hand calc 107 C for the same 0.68 W that haslam also computed) and `T-FB-U1` pickup 89 mV-1.33 V (limit 10 mV). Cause: the board had **no ground pour** at all; GND was routed as 0.55 mm tracks and U1's exposed pad spread its heat into nothing. Nothing earlier said so: README Part 1 mentions "pours" only for board.json, the build, preflight (13 PASS), the size and layout gates all passed a 2-layer switching-converter board with no plane. The fix (GND pours on both layers in `d.board(zones=...)`) restarted build..physics a third time | ~1 h of runs (round 2) + a third round | build or preflight WARN: "a converter cell / an exposed pad on GND and no GND zone"; or `d.board` defaults a GND pour on the bottom layer of a 2-layer board, as solar-small and bme280-array both added by hand |
+| F21 | 8 physics | Reading why physics failed meant digging through `eval/excite.json` (`part_power_W`, observations with 21-corner value arrays) and `eval/status.json`; the stage line says only "0.298061 hard violation(s)". `status.json`'s terms have `value` but `max`/`violation` were null in what I read | 10 min | print each failing term (id, value, limit, worst corner) in the physics stage line |
+| F22 | 8 physics | **`d.converter(f_sw_Hz=...)` never writes the switching frequency into the intent** (`converter.py` keeps it on the returned object for calcs only; neither the cell nor `parts.U1` got `f_sw_Hz`). haslam then evaluated every corner at a **1 MHz class value** for a 388 kHz part, and preflight's `intent.cells` still said "all with V, I and f_sw". Found only by reading `excite.json` corners. Workaround: `d.haslam.part("U1", f_sw_Hz=F_SW)` beside the converter | a physics round read on wrong facts | write `parts.<ref>.f_sw_Hz` from `d.converter`; preflight WARN when a cell's f_sw basis is a prior |
+| F23 | 8 physics | The cell's `v_in` range doubles as the overshoot bound's bus and the thermal corners: giving `v_in` max = 60 V (the transient, so the overshoot term is conservative) made haslam score U1 at a steady 60 V / 1.5 A corner (0.97 W). Splitting them by adding a second hard `overshoot.peak` term for the 60 V transient was refused by `haslam.intent status` ("two hard terms of equal specificity both match overshoot:cell:buck:U1") — found only by running status by hand, since the build accepted the term | 2 evaluations (6 min) | `d.converter(v_in=..., v_transient=...)`: corners from the steady range, overshoot margin from the transient; the build should run haslam's term-conflict check |
+| F24 | 8 physics | haslam prices the converter's loss from the stated `eta`, not from the part's RDS(on): my guess `eta=(0.80, 0.90)` put 0.97 W in U1 and Tj 170 C. The datasheet's 5 V / 400 kHz efficiency curve (front page, a figure, not in the text) says ~85 % at 48 V, 1.5 A; citing it gives 0.73 W and Tj **150.1 C** against the 150 C hard limit at the worst corner (85 C ambient, 50 V, 1.5 A) on round 3's seed 1. The board's real thermal margin is ~0 at that corner, which the brief predicted ("IC dissipates ~1 W, needs copper heat spreading") | evaluator re-runs, 3 min each | say in README/synth that `eta` drives the loss and hence the junction term (read it off the datasheet curve at the worst corner) |
+| F25 | 9 warnings | The warnings stage needs a hand-written `drc_warnings.json` with a reason per warning type; for silk on edge connectors (J1/J2/J3 bodies overhang the edge by design) and silk overlap at D2/J2 the reasons are boilerplate. Easy, but the file format had to be found in pipeline.py | 5 min | accept `silk_edge_clearance` on parts placed with `d.place.fixed` at the edge without a reason |
+| F26 | 8 physics | **Final physics FAIL by 1.4 C** after 4 rounds (U1 151.4/151.5/152.6 C on s2/s1/s3, 0.73 W, 85 C ambient, 50 V, 1.5 A). A real design issue (REVIEW B-1), not a tool fault. Stopped iterating: the fixes (derate, EP copper, lower f_sw with a re-derived loss) each need another ~1.2 h round, and a lower f_sw has no cited efficiency to give `eta` | — | physics could print "needs X K/W less or Y mW less" for a near miss, so the designer can pick the fix without another round |
+| F27 | 10 review | No Agent tool in this session, so the stage-10 "independent" review is the designer reviewing their own design (REVIEW.md says so at the top). The gate only checks that REVIEW.md is newer than design.py/parts.py, so it passes either way | an unknown number of missed findings | the pipeline could record who wrote REVIEW.md (session id) and refuse one written by the designer's session |
+| F28 | 3 build / 10 review | The build's calc `tj_u1_max` (107 C, 35 K/W assumed) and haslam's physics (151 C, ~91 K/W effective on this layout) disagree by 44 C and nothing compares them; the build PASSes REQ-3 on the calc. Found only while reviewing | would have shipped a wrong REQ-3 verification | after physics, compare each calc that names a part's Tj with haslam's `temp.junction` and flag a gap > 10 K |
+| F29 | 11 fab | `pipeline.py fab --provisional` refuses outright ("fab never runs provisionally"); the refusal names `fab_outputs.py --allow-open`, which made a review copy in 9 s. That copy's BOM shows **LED1 with no LCSC number** (the generic `LED_G` card had none, and neither build nor jlc flagged it) and 5 polarised parts without a CPL rotation entry (D1, D2, J2, LED1, U1) | 1 min; the LED would have been unplaced at JLC | the build's JLC check should fail a part with no `lcsc` unless marked `dnp`/hand-fit |
+| F30 | 8 physics | haslam's unclaimed `supply.peak` on U1.VIN is 7.85 V against a "5 % of the rail, CMOS noise margin" reference: a logic-rail basis applied to a 50 V converter's power pin. Unclear whether it is an edge spike worth acting on (REVIEW M-1) | 10 min | give power-pin supply peaks a basis from the pin's abs max (headroom), not JESD8 |
