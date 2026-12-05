@@ -2324,9 +2324,10 @@ def spread_zone_outline(board, info, pad, spread):
     return None if g.is_empty else g
 
 
-def _raise_zone_priorities(path, keep=()):
-    """Every zone in the board file one priority up, except the zones whose uuid is in `keep` (left at their
-    priority): those become the lowest on the board, the others keep their order."""
+def _raise_zone_priorities(path, keep=(), name_prefix=None, by=1):
+    """Every zone in the board file `by` priorities up, except the zones whose uuid is in `keep` (left at their
+    priority): those become the lowest on the board, the others keep their order. name_prefix: only the zones whose
+    name starts with it (a board's own zones are then left exactly as given)."""
     import re
     from haslam.route.critical_write import _blocks, _uuid_of
     keep = set(keep)
@@ -2334,13 +2335,13 @@ def _raise_zone_priorities(path, keep=()):
     out, pos = [], 0
     for _head, a, b in _blocks(text, ("zone",)):
         blk = text[a:b]
-        if _uuid_of(blk) not in keep:
+        if _uuid_of(blk) not in keep and (name_prefix is None or f'(name "{name_prefix}' in blk):
             m = re.search(r"\(priority\s+(\d+)\)", blk)
             if m:
-                blk = blk[:m.start()] + f"(priority {int(m.group(1)) + 1})" + blk[m.end():]
-            else:                                    # no priority: 0, now 1
+                blk = blk[:m.start()] + f"(priority {int(m.group(1)) + by})" + blk[m.end():]
+            else:                                    # no priority: 0
                 i = blk.index("\n") + 1
-                blk = blk[:i] + "\t\t(priority 1)\n" + blk[i:]
+                blk = blk[:i] + f"\t\t(priority {by})\n" + blk[i:]
         out.append(text[pos:a])
         out.append(blk)
         pos = b

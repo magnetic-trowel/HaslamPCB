@@ -1200,9 +1200,9 @@ def _apart(board, zones):
 
 
 def add_soft(src, dst, modules, cells=None, extra=()):
-    """dst = src with the held modules' soft heat-spreading zones as the board's lowest-priority pours (every other zone
-    one priority up, as haslam.stage.copper writes them). cells: only these cells (None: all). extra: more soft
-    zones in _soft_zones' form (feed_copper's). Returns the zone count."""
+    """dst = src with the held modules' soft heat-spreading zones (and `extra`: more soft zones in _soft_zones' form,
+    feed_copper's) one priority above the board's own zones, which are not changed, and below the held stage copper.
+    cells: only these cells (None: all). Returns the zone count."""
     from haslam.board.kicad_file import load
     from haslam.stage.copper import _append_zones, _raise_zone_priorities
     b = load(str(src))
@@ -1213,9 +1213,17 @@ def add_soft(src, dst, modules, cells=None, extra=()):
         shutil.copy2(src, dst)
     if zones:
         import uuid
-        zones = [(*z, str(uuid.uuid4())) for z in zones]
+        # The board's own zones stay exactly as given (the benchmark holds an edit of one, its priority included,
+        # to be a foreign change): the soft zones go one priority above the highest of them, so where they overlap
+        # one of the board's pours they, not it, are filled (every zone still clears other nets' tracks and pads),
+        # and the held stage copper is raised above the soft zones where it is not already.
+        own = lambda z: (z.name or "").startswith("haslam-pst:")
+        base = max([int(z.priority or 0) for z in b.zones if not own(z)] or [-1]) + 1
+        held = [int(z.priority or 0) for z in b.zones if own(z)]
+        zones = [(n, l, r, name, base, t, str(uuid.uuid4())) for n, l, r, name, _p, t in zones]
+        if held and min(held) <= base:
+            _raise_zone_priorities(dst, name_prefix="haslam-pst:", by=base + 1 - min(held))
         _append_zones(dst, zones)
-        _raise_zone_priorities(dst, keep=[z[6] for z in zones])
     return len(zones)
 
 
