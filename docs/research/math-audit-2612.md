@@ -126,3 +126,62 @@ One commit each on `claude/zen-johnson-6x2q6j`. Numbers are those of the "Suspec
 Results these move, none re-measured (no KiCad or board corpus where they were made):
 1. Evaluator and placement: 3 (smaller heat prior for boost and inverting controllers), 5 (higher I_pk, `loss.loop` and ripple for cells running under half their CCM ripple).
 2. Reports: 6 (larger p-values on suites with several boards per repository), 7 (p90 of short lists).
+
+## Not-checked list audited (2026-12-05)
+
+The areas of "Not checked" above, each against an independent calculation; scripts `tools/research/math-audit-2612/nc_*.py` (a script of a fixed bug shows the bug on the commit before its fix). One commit per fix on `claude/zen-johnson-6x2q6j`.
+
+### Fixed
+
+| Area | Commit | Wrong -> right | Test |
+|---|---|---|---|
+| `haslamsynth.units.parse_value` | `4f4cc27` | `"10 uF"` read 10, `"4.7 k"` 4.7 (a 5 mW resistor failed the power check at 5.3 W); `"100Ω"`, Greek µ -> None; `"4.7k5"` raised | `synth/tests/test_core.py` |
+| `place/exact.py` reach | `7e57207` | silk clearance not in the neighbour reach: at 3 mm, 25 of 121 poses inside the rule unreported. Latent at real settings (≤ 0.2 mm) | `test_place_legalize.py` |
+| `excite/dc.py` `_chain` | `638b4fe` | a load behind a `flow_external` feed counted on its input rail: 0.9 + 0.2 A scaled by 1/1.1 at a 1 A connector | `test_excite_dc_audit.py` |
+| `excite/dc.py` `_ratio`, `deliver` | `ce79f68` | switching feed with one rail voltage unknown priced as 1 V: 0.098 or 5.9 A in per A out -> 1/η | same |
+| `excite/dc.py` feeds | `b8ebb88` | rail fed by two cells capped at the first cell's range: 2 A of 3 A -> the cells' ranges summed. The flow still goes through the first cell alone (noted in the plan) | same |
+| `excite/dc.py` `part_share` | `9a9c3d0` | an MCU's stated 0.1 A split with a rail it only senses: 0.05 A drawn, 0.05 A in no load -> 0.1 A | same |
+| `excite/dc.py` cells | `817e57c` | integrated 4-switch buck-boost legs carry no `vin`/`vout`, never merged: no DC at SW1/SW2 (right: I_L, 1.54 A at 3.6 -> 5 V, 1 A), η 0.85 for the cell's 0.9. Merged cell's range from its switching leg | same |
+| `excite/dc.py` `_cell_in` | `536dc92` | SEPIC/Ćuk η counted twice (0.514 vs 0.463 A per A). Latent | same |
+| `em/pnr.py` `_cut_costs` | `c6d59f9` | cut of a return pour beside its trace clamped to zero: 0.92 pH vs exact 6.24 -> 5.98 | `test_em_pnr_audit.py` |
+| `em/pnr.py` self term, `em/cprice.py` `cprime` | `3c24718` | track between two planes as two microstrips: L′ 0.60–0.84 of a 2-D MoM solve, C′ 1.3–1.7× Cohn -> within 3 % and 0.95 of the re-solve | `test_em_pnr_audit.py` |
+| `em/cprice.py` `predict` | `ae11dd9` | wide hop counted once per raster row: 3.9× (1 mm), 8.1× (2 mm) -> 0.97–1.01. Log lines only | `test_em_cprice.py` |
+| `em/cprice.py` `after_hop` | `bc3ca76` | narrow hop through another net's pour painted no cell: 0 fF predicted and solved vs 2.4–8 fF | `test_em_cprice.py` |
+| `em/topology.py` `_bridge` | `147b6ab` | track cut in ≥ 2 places stayed open ("not bridged, 5.5 mm" for two 0.5 mm gaps) -> bridged through the item-less pieces | `test_em_topology.py` |
+| `em/strips.py` `well` | `1bfa467` | landing between grid nodes: 0.71–0.82 of the method-of-images resistance -> 1.01 | `test_em_strips.py` |
+
+### Found, not fixed
+
+1. `em/pnr.py` coplanar-pour term (lines 53–58, 615–621): "one side only doubles it" is false (2·CPW is 1.41–1.72× the one-sided closed form `µ0/2 · K(k1)/K(k1′)`, `k1 = √(g/(g+w))`), and combining it with the plane in parallel gives a relief that does not vanish with distance (17 % at g = 2 mm where the true relief is about 0). No tested replacement; `nc_pnr_line_inductance.py` § 3.
+2. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
+3. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
+4. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells; `feed_output` reads a 4-switch cell's buck leg only.
+5. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
+6. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
+7. `excite/params.py`: a 4-switch buck leg in the boost region gets D = V_out/V_in > 1 as its typical (dc.py clamps it).
+8. haslamsynth: `check_dc_bias` skips capacitors under 1 µF and reads `Dielectric` from the part definition only; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor; `_rate` compares floats without tolerance (a 3.3 A fuse at exactly 75 % warns).
+9. `physics/_kernels.py` `lookup`/`h_at` round with `int(t + 0.5)`: a point up to 1.5 cells below the raster's low edge reads cell 0 (0.5 cell on the high side). `loop_mutual_core`'s 512-row scratch has no bounds check under numba (a loop of more than 254 terminals).
+
+### Verified correct
+
+| Domain | Agreement measured |
+|---|---|
+| 44 numba kernels vs the same source as plain Python, ~300,000 calls incl. degenerate inputs; `Terms` jit on vs off on four fixtures | ≤ 4e-15 (≤ 2e-12 for `patches_*`); 1.1e-13 over 2,100 rows |
+| `k0`, `k1` vs scipy; `med5`; `mst_len` vs Kruskal | 1.7e-7; exact on 16,807 tuples; 1.4e-14 |
+| Buried-layer statics: `Stack.spectral` vs admittance recursion; `smooth_green` vs image series and Hankel quadrature; raster stripline C′; plane charge split | 2.7e-15; 1.5e-4 to 3.7e-4; 0.95–0.99 of exact from below; 1e-3 |
+| Strips: `pair_mutual` vs 24-point quadrature; `mutuals()` on 387 bars; MNA vs nodal analysis; energy and dissipation vs port impedance | 1.2e-9; 3.3e-9; ≤ 1e-12; 12 digits |
+| `t1.price`/`path_price` vs two-port solves (2- and 4-layer, solid and slotted planes); reciprocity | 0.98–1.07; 1.0001–1.0002 |
+| `cprice.edge_gain` vs ODE; `strip_C_per_mm` vs Hammerstad-Jensen; narrow-hop prediction vs re-solve | 3e-14; 0.985–1.001; 0.91–0.99 |
+| `pnr`: `strip_L_per_mm` vs 2-D MoM; `_weights` vs central differences; spanning-tree `beyond`; `_dc_per_ohm` | 0.26 %; 6e-12; 0 of 775 differ; exact |
+| `topology.reference` vs brute-force partition, 40 random boards, permuted inputs | 0 differ |
+| `dc.py` cells (buck, boost, inverting, inverting buck, 4-switch in three regions, either sign): KCL and P_in·η = P_out | 1.1e-16 A; 3.3e-16 |
+| `place/exact.py` clearance, hole and mask findings vs exhaustive brute force, 3,000 random placements | 93,379 agree, 0 model-only; 31 brute-only, all within the stated 2 µm polygon error |
+| haslamsynth: MLCC bias model vs the doc's eight points and the haslam copy; voltage interval arithmetic on 800 random designs; divider solver vs numpy | 2 decimals, identical; 0 unsafe, 0 loose; 8e-12 |
+
+### Still not checked
+
+`score.py` end to end and anything against KiCad itself (courtyard deflation, rule semantics); `haslamres quality`; the router end to end on a board (`PhysRouter`, `--spectral`); `from_board`/`build_cell` on real boards; `route/critical_kernels.py`; datasheet-derived numbers (bias-fit points, package ratings, derating fractions); research notes for the solver domain.
+
+Results the fixes move, none re-measured (no KiCad or board corpus where they were made):
+1. Evaluator: DC flow, drops and heat of boards with an integrated 4-switch converter, a multi-cell rail, a switching feed with one unknown rail voltage, or an IC sensing a second rail; every field solve where a thin track loses cells twice (topology); `R_loop` of strips quotes with landings between grid nodes.
+2. Router prices (no score defined on them): inner-layer self inductance and capacitive price on boards of ≥ 4 layers; the cut-pour term on layers with a return pour.
