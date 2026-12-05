@@ -67,3 +67,58 @@ def test_theta_jb_reaches_facts_and_missing_one_warns():
     d2, u2, c2 = design()
     d2.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x")
     assert [w[0] for w in d2.haslam.thermal_priors(d2.haslam.parts)] == ["haslam_intent.thermal_prior"]
+
+
+def test_f_sw_reaches_the_cells_and_a_missing_one_warns():
+    """f_sw_Hz is written on every cell haslam reads (dcdc-50v-buck FRICTION.md F22); without one, a warning."""
+    d, u, c = design()
+    d.converter("U1", "buck_boost", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, f_sw_Hz=388e3,
+                why="x", theta_jb_C_W=10)
+    doc, problems = d.haslam.document()
+    assert not problems
+    cells = doc["facts"]["cells"]
+    assert cells["cell:buck:U1"]["f_sw_Hz"] == 388e3 and cells["cell:boost:U1"]["f_sw_Hz"] == 388e3
+    assert not d.haslam.fsw_priors(d.haslam.parts)
+    d2, u2, c2 = design()
+    d2.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x")
+    assert [w[0] for w in d2.haslam.fsw_priors(d2.haslam.parts)] == ["haslam_intent.fsw_prior"]
+    d2.haslam.part("U1", f_sw_Hz=5e5, why="RT")                        # the part fact covers its cells
+    assert not d2.haslam.fsw_priors(d2.haslam.parts)
+
+
+def test_part_facts_keep_one_reason_per_source():
+    """d.converter(theta_jb_C_W=) does not overwrite the reason of the design's other U1 facts (F16)."""
+    d, u, c = design()
+    d.haslam.part("U1", v_sw_max_V=85, why="DS s.7.1: 85 V")
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x", source="DS s.7.3",
+                theta_jb_C_W=13.6)
+    why = d.haslam.document()[0]["facts"]["parts"]["U1"]["why"]
+    assert "v_sw_max_V: DS s.7.1: 85 V" in why and "theta_jb_C_W: U1 junction to board: DS s.7.3" in why
+    d.haslam.part("U1", v_sw_max_V=80, why="derated")                  # a restated value replaces its reason
+    why = d.haslam.document()[0]["facts"]["parts"]["U1"]["why"]
+    assert "85 V" not in why and "v_sw_max_V: derated" in why
+
+
+def test_part_card_reason_kept_beside_a_converter_fact():
+    """The card's why (haslam= facts) stays for the facts it sets when d.converter adds theta_jb_C_W (F16)."""
+    d, u, c = design()
+    u.defn.haslam = dict(v_sw_max_V=85.0, why="card: SW abs max 85 V")
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x", source="DS 7.3",
+                theta_jb_C_W=13.6)
+    why = d.haslam.document()[0]["facts"]["parts"]["U1"]["why"]
+    assert why == "v_sw_max_V: card: SW abs max 85 V; theta_jb_C_W: U1 junction to board: DS 7.3"
+
+
+def test_v_in_transient_sets_the_overshoot_room_not_the_corners():
+    """v_in stays the operating range (cell V_V); the overshoot bound leaves room above the transient (F23)."""
+    d, u, c = design()
+    cv = d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(7.4, 24, 50), v_out=5, i_out=1, why="x",
+                     abs_max_V=85, v_in_transient=60)
+    assert d.haslam.cells["cell:buck:U1"]["V_V"] == (7.4, 24, 50)
+    terms = {t["id"]: t for t in d.haslam.terms}
+    assert terms["T-OS-U1"]["max"] == "24.5 V" and "transient peak 60" in terms["T-OS-U1"]["why"]
+    assert len([t for t in d.haslam.terms if t["obs"] == "overshoot.peak"]) == 1
+    assert cv.v_switched_max == 50 and cv.v_switched_peak == 60
+    with pytest.raises(DesignError):
+        d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(7.4, 50), v_out=5, i_out=1, why="x",
+                    v_in_transient=40)
