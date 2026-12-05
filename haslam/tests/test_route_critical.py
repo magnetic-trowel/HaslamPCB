@@ -1228,12 +1228,15 @@ def test_rail_branches_never_go_below_their_ipc_width(tmp_path, monkeypatch):
     """Rail branches stepped down to the class width when the IPC width did not fit; now the
     ladder stops at IPC-2221 and a branch that cannot fit there is left to the general router
     with a note. A board with no room anywhere: route_hop routes nothing and records what it was
-    offered."""
+    offered. width_drop off: it raises the class width to the rail's drop width, which carries
+    these branches (left to the general router at that width), not the ladder under test."""
     from haslam.route import critical_rails as CR
     from haslam.route.critical_physics import ipc2221_width
     monkeypatch.setattr(CR, "load_current", lambda ctx, u, net, cells, draws=None: 2.0)
     offered = []
     monkeypatch.setattr(CR, "route_hop", lambda ctx, m, tag, net, s, t, widths, *a, **k: offered.append(widths))
+    from haslam.route import constraints as CN
+    monkeypatch.setitem(CN.DEFAULTS, "width_drop", 0)
     s = F.session(tmp_path, kinds=(), rails="all")
     s.route()
     br = [b for r in s.rails for b in (r.get("branches") or []) if "current_A" in b and "via" not in b]
