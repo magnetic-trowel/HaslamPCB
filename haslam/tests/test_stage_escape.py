@@ -178,3 +178,15 @@ def test_search_counts_only_held_parts_as_internal(tmp_path):
     assert rec["pads"] == ["U1.6"] and rec["exit"] and rec["status"] == "reserved"
     full = E.channels(b, _info, _R, {}, 0.05)["nets"][0]
     assert full["pads"] == ["U1.6", "C6.1"] and rec["length_mm"] < full["length_mm"]
+
+
+def test_the_module_carries_the_stages_own_tracks(tmp_path):
+    """A piece of stage copper a channel cuts off is joined by a jumper (via, back-layer track, via): the module must
+    hold the track too, or the piece is open on the board the stage is held on."""
+    from haslam.stage import macro
+    p, _b, cell, _info, _R = _setup(tmp_path, tracks=[("GND", "B.Cu", 0.25, (118.0, 108.0), (120.0, 108.0)),
+                                                       ("GND", "B.Cu", 0.25, (118.0, 108.0), (90.0, 108.0))])
+    m = macro.export(str(p), cell, margin=1.5)
+    (t,) = m["tracks"]                                    # the one wholly inside the stage region
+    assert t["net"] == "gnd" and t["layer"] == "B.Cu" and t["width"] == 0.25
+    assert (t["a"][0] - t["b"][0]) ** 2 + (t["a"][1] - t["b"][1]) ** 2 == __import__("pytest").approx(4.0)

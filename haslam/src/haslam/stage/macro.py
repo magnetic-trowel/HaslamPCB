@@ -14,6 +14,7 @@ the placer can move and turn the whole stage as one body (its internal physics d
 - soft: the stage's soft heat-spreading zones (name suffix haslam.stage.resources.SOFT_ZONE_SUFFIX), kept apart: they
   are not held, but written at the end as the board's lowest-priority pour (haslam.stage.integrate);
 - vias: the stage nets' vias inside the stage region;
+- tracks: the stage nets' tracks wholly inside the stage region (the synthesis' jumpers and links);
 - ports (PST9): where stage-net copper of this board crosses the stage region's edge, with its net role, layer and width;
 - applies: copper layer count and the stackup the stage was judged with.
 
@@ -85,6 +86,13 @@ def export(board_path, cell, margin=1.0):
         if v.net in nets and R.contains(Point(v.x, v.y)):
             x, y = _local(anchor, v.x, v.y)
             m["vias"].append(dict(x=x, y=y, net=role(v.net), size=v.size, drill=v.drill))
+    # the stage nets' tracks wholly inside the region: the synthesis' own links (a jumper under a piece its layer cuts
+    # off, a route across a pour-only rule area); held with the copper, or the piece they join is open on the board
+    m["tracks"] = []
+    for t in b.tracks:
+        if t.net in nets and R.contains(LineString([t.start, t.end])):
+            m["tracks"].append(dict(net=role(t.net), layer=t.layer, width=t.width,
+                                    a=list(_local(anchor, *t.start)), b=list(_local(anchor, *t.end))))
     edge = R.exterior
     for t in b.tracks:
         if t.net in nets:

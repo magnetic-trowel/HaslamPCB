@@ -117,3 +117,22 @@ def test_a_slot_takes_the_part_it_names_before_another_that_fits():
     assert [s["ref"] for s in p["slots"]] == ["C7"]
     p = M.plan(board(u, cap("C1", "VIN_NET", "GND"), cap("C7", "VIN_NET", "GND")), MOD, "U1")
     assert [s["ref"] for s in p["slots"]] == ["C1"]                     # no name: as before
+
+
+def test_tracks_follow_the_anchor_and_keep_the_via_they_end_on():
+    # a jumper of the reference layout: a ground via off the module's ground copper, joined by a back-layer track
+    mod = dict(MOD, tracks=[dict(net="PGND", layer="B.Cu", width=0.25, a=[3.0, 3.0], b=[5.0, 3.0]),
+                            dict(net="NOPE", layer="B.Cu", width=0.25, a=[0.0, 0.0], b=[1.0, 0.0])])
+    p = M.plan(board(ic(), cap("C1", "VIN_NET", "GND")), mod, "U1")
+    (t,) = p["tracks"]                                   # a role with no net on this board writes nothing
+    assert t["net"] == "GND" and t["layer"] == "B.Cu" and t["width"] == 0.25
+    assert t["a"] == pytest.approx([13.0, 23.0]) and t["b"] == pytest.approx([15.0, 23.0])
+    # the via at (3, 3) is on no ground copper of the module, but the track ends on it: kept (without the track it is
+    # dropped: test_by_default_a_via_off_the_modules_copper_of_its_net_is_dropped)
+    assert (13.0, 23.0) in [(round(v["x"], 3), round(v["y"], 3)) for v in p["vias"]]
+    assert M.plan(board(ic(), cap("C1", "VIN_NET", "GND")), MOD, "U1")["tracks"] == []
+    # on the back side the layers swap with the anchor; a track off the board is not written
+    pb = M.plan(board(ic(side="B"), cap("C1", "VIN_NET", "GND")), mod, "U1")
+    assert pb["tracks"][0]["layer"] == "F.Cu"
+    from shapely.geometry import box
+    assert M.plan(board(ic(), cap("C1", "VIN_NET", "GND")), mod, "U1", inside=box(0, 0, 14, 40))["tracks"] == []

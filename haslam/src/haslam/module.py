@@ -16,6 +16,9 @@ A module file (schema "haslam.module/1", JSON) is drawn in the anchor footprint'
   ([[x, y], ...] each: the zone's own holes, e.g. around another net's via).
 - vias: [{"x", "y", "net": role, "size", "drill"}], written locked; by default only those on the module's own copper
   of their net (the rest stitch the reference board's planes), and none on or near a held part's pad of another net.
+- tracks (optional): [{"net": role, "layer", "width", "a": [x, y], "b": [x, y]}], written locked: the reference
+  layout's own short links (a jumper under a piece of copper its layer cuts off); a via a track ends on is kept
+  like one on the module's copper.
 - every copper piece, less the held parts' courtyards, also becomes a rule area that keeps
   other footprints off it (tracks and vias may cross).
 - applies: what the reference layout assumed (layers, copper weight, plane under it); recorded, not enforced.
@@ -175,6 +178,17 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 u, v = T.rotate(u, v, p.lrot or 0.0)
                 pts.append(T.to_board(p.lx + u, p.ly + v, x0, y0, r0, s0))
             held_pads.append((p.net, Polygon(pts)))
+    tracks = []
+    for t in module.get("tracks") or []:
+        n = role_net.get(t["net"])
+        if n is None:
+            continue
+        a_, b_ = B(*t["a"]), B(*t["b"])
+        if inside is not None:
+            from shapely.geometry import LineString
+            if not inside.contains(LineString([a_, b_]).buffer(t["width"] / 2)):
+                continue            # off the board (less its edge clearance)
+        tracks.append(dict(net=n, layer=flip(t["layer"]), width=t["width"], a=list(a_), b=list(b_)))
     vias, dropped = [], 0
     for v in module.get("vias") or []:
         n = role_net.get(v["net"])
@@ -185,7 +199,10 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         if inside is not None and not inside.contains(Point(x, y).buffer(v.get("size", 0.6) / 2)):
             dropped += 1        # off the board (less its edge clearance)
             continue
-        if vias_on_copper and not any(z["net"] == n and Polygon(z["outline"]).contains(Point(x, y)) for z in zones):
+        on_track = any(t["net"] == n and min(math.dist(t["a"], (x, y)), math.dist(t["b"], (x, y))) <= v.get("size", 0.6) / 2
+                       for t in tracks)
+        if vias_on_copper and not on_track and \
+                not any(z["net"] == n and Polygon(z["outline"]).contains(Point(x, y)) for z in zones):
             dropped += 1        # off the module's own copper: the reference board's plane stitching, not the module's
             continue
         if any(net != n and poly.intersects(disk) for net, poly in held_pads):
@@ -225,7 +242,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             if piece.area > 0.2:
                 keepouts.append(dict(layer=z["layer"], outline=[list(c) for c in piece.exterior.coords][:-1]))
     return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, keepouts=keepouts,
-                slots=out_slots, unmatched=unmatched)
+                tracks=tracks, slots=out_slots, unmatched=unmatched)
 
 
 def _simple(g):
@@ -301,8 +318,18 @@ for v in s["vias"]:
     via.SetNetCode(b.FindNet(v["net"]).GetNetCode())
     via.SetLocked(True)
     b.Add(via)
+for t in s.get("tracks", []):
+    tr = pcbnew.PCB_TRACK(b)
+    tr.SetStart(pcbnew.VECTOR2I(mm(t["a"][0]), mm(t["a"][1])))
+    tr.SetEnd(pcbnew.VECTOR2I(mm(t["b"][0]), mm(t["b"][1])))
+    tr.SetWidth(mm(t["width"]))
+    tr.SetLayer(lay[t["layer"]])
+    tr.SetNetCode(b.FindNet(t["net"]).GetNetCode())
+    tr.SetLocked(True)
+    b.Add(tr)
 io.Save(io.KICAD_SEXP, dst, b)
-print(json.dumps({"locked": len(s["refs"]), "zones": len(s["zones"]), "vias": len(s["vias"])}))
+print(json.dumps({"locked": len(s["refs"]), "zones": len(s["zones"]), "vias": len(s["vias"]),
+                  "tracks": len(s.get("tracks", []))}))
 '''
 
 
@@ -316,7 +343,7 @@ def apply(src, dst, module_path, anchor, at=None, priority=10, report=None, insi
         pcbnew_io.write_poses(src, moved, {u: dict(x=x, y=y, rot=r, side=sd) for u, (x, y, r, sd) in p["moves"].items()})
         spec = Path(d) / "spec.json"
         spec.write_text(json.dumps(dict(refs=p["refs"], zones=p["zones"], vias=p["vias"], keepouts=p["keepouts"],
-                                        priority=priority)))
+                                        tracks=p["tracks"], priority=priority)))
         script = Path(d) / "module_apply.py"
         script.write_text(_PCBNEW)
         r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(moved), str(spec), str(Path(dst).resolve())],
@@ -324,7 +351,8 @@ def apply(src, dst, module_path, anchor, at=None, priority=10, report=None, insi
         if r.returncode:
             raise RuntimeError(f"module apply failed: {r.stderr[-2000:]}")
     rep = dict(module=m.get("name"), anchor=anchor, at=at, slots=p["slots"], unmatched=p["unmatched"],
-               zones=len(p["zones"]), vias=len(p["vias"]), vias_dropped=p["vias_dropped"], locked=p["refs"], applies=m.get("applies"))
+               zones=len(p["zones"]), vias=len(p["vias"]), tracks=len(p["tracks"]), vias_dropped=p["vias_dropped"],
+               locked=p["refs"], applies=m.get("applies"))
     if report:
         Path(report).write_text(json.dumps(rep, indent=1))
     return rep
