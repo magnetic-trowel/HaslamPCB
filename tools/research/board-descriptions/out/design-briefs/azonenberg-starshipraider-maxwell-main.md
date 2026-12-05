@@ -18,8 +18,8 @@ triggers and reference clocks work, and data streams to the host [I].
 | 1 GbE | bidirectional | fallback management network | 1000BASE-T | RJ45 with magnetics (Bel 0826) | [S/B] |
 | Reference in/out | in/out | 10 MHz reference clock in, reference out | sine/square, level TBD | edge SMA | [S/B] |
 | Trigger in/out, PPS in, external triggers | in/out | trigger and timing signals; inputs attenuated then sliced by fast comparators | ns-scale edges | edge SMA | [S/B] |
-| Display | out | front-panel status display with touch | 40-pin 0.5 mm FFC | FFC connector | [B] |
-| Fans | out | cooling | 12 V PWM fans | 4 × 4-pin KK headers | [B] |
+| Display | out | front-panel status TFT LCD with touch (MOP-TFT480116-38G module, footprint on the board) | 40-pin 0.5 mm FFC | FFC connector | [B] |
+| Fans | out | cooling: four 40 mm 12 V fans (Delta EFB0412 class, mounted on the board) | 12 V PWM fans | 4 × 4-pin KK headers | [B] |
 | JTAG | in | FPGA and MCU programming | 3.3 V | Xilinx JTAG headers, STM32 JTAG | [B] |
 | DC power | in | main supply | 48 V DC on the platform [S]; this board uses 12 V input (12V0 net) [B] | Mini-Fit Jr header | [S/B] |
 
@@ -67,7 +67,7 @@ triggers and reference clocks work, and data streams to the host [I].
   (platform-level) [S].
 - Used by the reference board (free to change): XC7K160T-2FFG676C, OKL-T/3-W12 modules (6), INA233 (24), NCP45525
   (12), SY56017R clock buffers, ADCMP582, LMH7322, RT9088A, AT30TS74 temperature sensors, S25FL128L flash, Si565
-  100 MHz oscillator, SFF-8087 connectors (12), TE QSFP+ cage, Amphenol edge SMA (7) [B].
+  100 MHz oscillator, SFF-8087 connectors (12), TE QSFP+ cage, Amphenol edge SMA (7), MOP-TFT480116-38G touch TFT LCD, 4× Delta EFB0412VHD 40 mm fans [B].
 
 ## 8. Open questions and assumptions
 - This board's purpose is inferred; the upstream README does not describe MAXWELL [A].

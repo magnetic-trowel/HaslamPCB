@@ -26,7 +26,8 @@ results [S/I].
 
 ## 3. Power
 - Sources: 7-12 V DC barrel jack, or PoE++ via a powered-device front end (classification nets CLSA/CLSB, MPS, PoE
-  active indication) feeding the same 12 V class input rail (12P0V) [S/B].
+  active indication) and a CUI PDQE30-Q48 isolated 30 W DC-DC module (18-75 V in) feeding the same 12 V class
+  input rail (12P0V) [S/B].
 - Bucks: TPS54561-Q1 (up to 60 V in, 5 A, adjustable f_sw) on the input side, four AP62301 synchronous bucks
   (~3 A each) generating 1V0_SYS (FPGA VCCINT), 1V8_SYS (VCCAUX), 3V3_SYS and 5V0_SYS [B/I]. Confirm f_sw from
   datasheets (AP62301 class ~0.5-2 MHz) [I].
@@ -64,8 +65,9 @@ results [S/I].
    sources; keep their switch nodes away from the DDR, clock oscillators (12, 25, 100 MHz) and the shunt sense
    lines [I].
 5. Power-measurement accuracy: shunt sense pairs into the PAC1954 are low-millivolt Kelvin signals [I].
-6. PoE isolation: the PoE front end and the Ethernet line side (Bob Smith termination, magnetics) need isolation
-   spacing to the board ground per 802.3 (1500 V rms test) [I].
+6. PoE isolation: the PoE front end, the input side of the isolated PDQE30 converter and the Ethernet line side (Bob
+   Smith termination, magnetics) need isolation spacing to the board ground per 802.3 (1500 V rms test); no copper
+   crosses the converter's barrier [B/I].
 7. Hot-swap of the DIMM: inrush limiting and sequencing of VPP/VDDQ/VTT so a module can be inserted live [S/I].
 
 ## 6. Constraints
@@ -78,11 +80,12 @@ results [S/I].
   DDR4 RDIMM connector, HDMI connector, FMC HPC connector [S].
 - Used by the reference board (free to change): KSZ9031RNX PHY, TPS54561-Q1, 4× AP62301, TPS65295 DDR4 power, LM3881
   sequencer, 2× PAC1954, TPD8S009 HDMI ESD, 12/25/100 MHz oscillators, Würth HDMI/microSD/RJ45, GCT USB4105 USB-C,
-  Samtec ASP-134486-01 FMC [B].
+  Samtec ASP-134486-01 FMC, CUI PDQE30-Q48-S12 isolated DC-DC (PoE to 12 V) [B].
 
 ## 8. Open questions and assumptions
 - Target DDR4 data rate for this FPGA speed grade (Kintex-7 HP banks max ~1600-1866 MT/s) [A].
-- PoE++ power class and the PD controller part (not identified in the parts list) [A].
+- PoE++ power class and the PD interface controller part (the isolated converter is identified, the controller is
+  not); a 30 W converter caps the PoE input well below the 802.3bt maximum [A].
 - Total power budget and current per FPGA rail [A].
 - Whether the FMC is populated by default ("optional") [S].
 

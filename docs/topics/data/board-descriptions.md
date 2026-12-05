@@ -3,7 +3,7 @@
 # Board descriptions (upstream text for every corpus board)
 
 Scope: the per-board descriptions collected from each corpus board's own sources (README, project page, product page, OSHWA certification), their coverage, grades and licence handling, for description-to-board tests of the full flow. Not here: the boards themselves -> [local-board-corpus](local-board-corpus.md); the brief-to-board pipeline -> [brief-to-board](../workflow/brief-to-board.md); licence tiers -> [licensing-tiers-and-contamination](licensing-tiers-and-contamination.md).
-Keys: board descriptions, board-descriptions, description-to-board, README text, product page, OSHWA certification, fetch_links.py, fetch_deep.py, brief.py, parts.py, grade rich/moderate/brief/none, board_specific, permissive.jsonl.gz, descriptions index
+Keys: design briefs, normalised design brief, design-brief-template, check_briefs.py, evidence rich/partial/thin, board descriptions, board-descriptions, description-to-board, README text, product page, OSHWA certification, fetch_links.py, fetch_deep.py, brief.py, parts.py, grade rich/moderate/brief/none, board_specific, permissive.jsonl.gz, descriptions index
 
 ## Coverage (2026-12-05, 14,615 manifest rows)
 
@@ -63,6 +63,23 @@ GitHub's REST API (repo description, topics, homepage) is closed to this cloud s
 2. `parts.py --corpus ~/haslam-boards PARTS.jsonl` on the corpus host adds the board's ICs, modules, connectors, crystals, title block and silkscreen text (no network).
 3. `brief.py DESC.jsonl OUT --parts PARTS.jsonl --grade rich` writes one Markdown brief per board: upstream description, then a "Measured from the board" section (layers, outline, parts) to withhold for a description-only test or give for a description-plus-constraints test.
 4. Compare the generated board with the original (same corpus id) on the benchmark's scoring.
+
+## Normalised design briefs (benchmark set, 297 boards)
+
+A design brief restates a board as a design request: goal, inputs and outputs, power, requirements, the physical concerns in priority order with the facts a placer and router need (V, I, f_sw, interface speed and impedance, accuracy, heat sources and victims, isolation), constraints, parts, open questions, and the reference board's measured facts in a last section to withhold. Template and rules: [design-brief-template.md](../../../tools/research/board-descriptions/design-brief-template.md); files: `tools/research/board-descriptions/out/design-briefs/<id>.md` (our wording, CC-BY-4.0).
+
+| Fact | Value |
+|---|---|
+| Boards | all 297 of `candidates.jsonl` [M] |
+| Evidence grade (purpose and specs stated / purpose stated, specs inferred / purpose inferred from parts and nets) | rich 100, partial 115, thin 82 [M] |
+| Fact tags | `[S]` upstream source, `[B]` original board file, `[I]` writer's inference, `[A]` assumption to confirm |
+| Inputs | upstream text (this page's records) + `parts.py` summary of the original board (parts, named nets, title block, silk text); boards outside GitHub read from the KiCad GitHub mirror (13 KiCad demos); 8 MNT Reform boards and Sangaboard had text only |
+| Written by | 10 parallel LLM writers (~30 boards each) from one calibrated example (`libresolar-bms-c1-bms-c1.md`); a revision pass on 36 boards after `parts.py` began listing parts with non-standard references (CM5 modules, nRF52 modules, relays, isolated DC-DC) [M] |
+| Check | `python3 tools/research/board-descriptions/check_briefs.py out/design-briefs`: sections, grade, tags, no distance prescriptions in sections 1-8 |
+
+Unsuitable for a description-only test (the brief says so in section 8): the 10 `cypress-small-*` boards (anonymised `NET_n` nets, no outline, no part functions). Thin briefs to treat with care: MNT Reform/Pocket Reform boards (no parts or nets reached), PCBench `d3*` boards (upstream text describes the dataset, not the board), KiCad demos.
+
+Upstream disagreements recorded by the writers (section 8 of each brief): stated vs measured outline (VGA2HDMI, BrickPico, THAT mic preamp rack version), stated vs measured layers (TuxKeychain 4 vs 6), README describes another revision (Thelio Io: ATmega32U4 SATA backplane vs RP2040 fan/power controller), product page of another board (Tigard → DC27 badge; NoiseCard → ESP32 sound meter), licence on silk differs from the manifest (kitspace temp breakout, hum-temp-sensor, NoiseCard, Ferris).
 
 ## Sources
 

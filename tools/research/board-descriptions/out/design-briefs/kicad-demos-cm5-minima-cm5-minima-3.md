@@ -11,7 +11,7 @@ MIPI camera/display lanes sets, a display FFC, and I2C/SPI/fan connectors, with 
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| CM5 module | bidirectional | all module I/O, 5 V in | 2x 100-pin board-to-board | CM5 connectors [A] | [B/I] |
+| CM5 module | bidirectional | all module I/O, 5 V in | 2x 100-pin board-to-board: GPIO connector and high-speed (HSS) connector | CM5 module connectors | [B] |
 | USB-C (power) | power in | 5 V (up to 5 A for CM5 [I]), USB 2.0 data | — | USB-C receptacle | [B] |
 | USB 3 | bidirectional | two ports with SuperSpeed TX/RX and USB 2.0 | 5 Gb/s | USB-C receptacles [A] | [B] |
 | HDMI | out | TMDS clock + 3 data pairs, DDC, CEC, HPD | up to ~6 Gb/s per lane (HDMI 2.0) [I] | HDMI receptacle | [B] |
@@ -45,7 +45,7 @@ MIPI camera/display lanes sets, a display FFC, and I2C/SPI/fan connectors, with 
 - Compact carrier around the CM5 footprint [B/I].
 
 ## 7. Parts
-- Used by the reference board: AP3441 buck, STMPS2151, AP22653, 2x TPD4EUSB30, SN74LVC1G14, LIS3DH accelerometer,
+- Used by the reference board: CM5 GPIO and high-speed board-to-board connectors, AP3441 buck, STMPS2151, AP22653, 2x TPD4EUSB30, SN74LVC1G14, LIS3DH accelerometer,
   32.768 kHz crystal, M.2 socket, HDMI receptacle, RJ45 with magnetics, USB-C receptacles [B].
 
 ## 8. Open questions and assumptions

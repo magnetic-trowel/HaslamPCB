@@ -37,7 +37,7 @@ host serial/parallel-port lines [B/I]. Success: correct VPP/VDD timing to progra
 3. Through-hole, hand-assembled demo board; no high-speed concerns [S/I].
 
 ## 6. Constraints
-- Through-hole demo board, generous 160 × 99 mm outline, DIP sockets [B].
+- Through-hole construction with DIP sockets [B]; board size free (hand-assembly friendly spacing) [I].
 
 ## 7. Parts
 - Used by the reference board (free to change): PIC 8/18-pin sockets, 24Cxx EEPROM socket, LT1373 boost regulator,

@@ -39,7 +39,7 @@ modes (EGA high-res and CGA artefact colours are not supported) [S].
 
 ## 6. Constraints
 - Mounts on the EGA feature connector of an ISA video card [S].
-- Silk states 2 layers, 44.3 × 47.5 mm, 1.6 mm thick [B].
+- 2 layers, 1.6 mm thick (stated in the board silk) [B].
 - Silk note: CGA monitor mode must be enabled on the card [B].
 
 ## 7. Parts

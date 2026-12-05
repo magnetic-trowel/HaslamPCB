@@ -12,7 +12,7 @@ and it stays cool and powered from one USB-C supply [S/I].
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| CM5 module | bidirectional | SoM | 2× 100-pin board-to-board | Hirose DF40 pair (module footprint) | [S/I] |
+| CM5 module | bidirectional | SoM | 2× 100-pin board-to-board: GPIO connector and high-speed (HSS) connector | Hirose DF40 pair (module footprint) | [S/B] |
 | USB-C PD (power) | in | power negotiation, 5 V (CM5 needs ~5 V 5 A) | CC1/CC2 | USB-C | [S/B] |
 | USB-C data / USB 2.0 | bidirectional | peripherals; USB3 pairs on CM5 also routed | USB 2.0 HS 90 Ω; USB 3 5 Gb/s 90 Ω [B] | USB-C receptacles (×2) | [S/B] |
 | Gigabit Ethernet | bidirectional | from CM5 PHY | 4 × 100 Ω MDI pairs | low-profile cutout magjack | [S/B] |
@@ -59,7 +59,7 @@ and it stays cool and powered from one USB-C supply [S/I].
 
 ## 7. Parts
 - Required or named by the source: Raspberry Pi CM5, SHTC3, cutout magjack, M.2 M-key socket [S].
-- Used by the reference board (free to change): AP3441 buck, AP22653, STMPS2151, 2× TPD4EUSB30, SN74LVC1G14,
+- Used by the reference board (free to change): CM5 GPIO and high-speed board-to-board connectors, AP3441 buck, AP22653, STMPS2151, 2× TPD4EUSB30, SN74LVC1G14,
   32.768 kHz oscillator, 2× USB-C (TYPEC-305), GT-HD001B HDMI, Hirose FH12-22 FPC, JST SH/SUR connectors [B].
 
 ## 8. Open questions and assumptions
