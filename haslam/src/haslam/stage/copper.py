@@ -1940,7 +1940,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         key = (id(b), R.wkb, grid, tuple(sorted(gone_)), tuple(sorted(eo.get("internal") or ())),
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
-               tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())),
+               tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())), bool(eo.get("soft_off")),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
@@ -1948,7 +1948,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                                           held=eo.get("held"), removed=gone_, extra=ex_,
                                                           currents=eo.get("currents"), victims=eo.get("victims"),
                                                           price_nets=eo.get("price_nets") or (),
-                                                          soft=eo.get("soft") or ()))
+                                                          soft=eo.get("soft") or (),
+                                                          skip=eo.get("soft") if eo.get("soft_off") else ()))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
@@ -2086,6 +2087,19 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
             zones.append((n, L, zone_rings(poly, held), f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{n}", prio,
                           STAGE_ZONE_MIN_THICKNESS))
             prio += 1
+    # another cell's zones that stay (cut_plan held_zones) are cut by this stage's lanes too, or KiCad fills them
+    # over the lanes: written again at their own name and priority with the lanes' band out of their outline
+    recut = []
+    if lane_band is not None and held_z:
+        for z in b.zones:
+            if z.uuid not in set(held_z) or z.outline is None or not z.outline.intersects(lane_band):
+                continue
+            recut.append(z.uuid)
+            g2 = z.outline.difference(lane_band)
+            for poly in getattr(g2, "geoms", [g2]):
+                if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
+                    zones.append((z.net, z.layers[0], zone_rings(poly, lane_band), z.name, int(z.priority or 0),
+                                  STAGE_ZONE_MIN_THICKNESS))
     if spread_zone is not None:
         for poly in getattr(spread_zone[1], "geoms", [spread_zone[1]]):
             if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
@@ -2144,7 +2158,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     ours = {t[5] for t in tracks} | {v[5] for v in vias}
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
-    _remove_zones(tmp, tmp, [u for u in rm_z if u not in set(held_z)])     # another cell's zones stay (cut_plan)
+    _remove_zones(tmp, tmp, [u for u in rm_z if u not in set(held_z) or u in set(recut)])   # (cut_plan held_zones)
     append_items(tmp, dst, tracks=tracks)
     _append_vias(dst, vias)
     _append_zones(dst, zones)
@@ -2537,9 +2551,19 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
         # again; kept when fewer pieces stay unreached
         eo = dict(escapes) if isinstance(escapes, dict) else {}
         eo["price_nets"] = sorted(set(eo.get("price_nets") or ()) | {n for n, v in rec["unreached"].items() if v})
-        rec2 = _synth_once(b, src, dst, cell, fills, **dict(P, escapes=eo))
-        if sum(rec2["unreached"].values()) < sum(rec["unreached"].values()):
-            rec, P["escapes"], escapes = rec2, eo, eo
+        tries = [eo]
+        if eo.get("soft"):                    # and without the soft lanes (another cell's nets: that cell draws them)
+            tries.append(dict(eo, soft_off=True))
+        best_ = None
+        for e_ in tries:
+            r_ = _synth_once(b, src, dst, cell, fills, **dict(P, escapes=e_))
+            if sum(r_["unreached"].values()) < sum((best_ or rec)["unreached"].values()):
+                best_, eb = r_, e_
+            if best_ is not None and not any(best_["unreached"].values()):
+                break
+        if best_ is not None:
+            P["escapes"] = escapes = eb
+            rec = best_ if best_ is r_ else _synth_once(b, src, dst, cell, fills, **P)
         else:
             rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
