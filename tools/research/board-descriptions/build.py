@@ -50,18 +50,20 @@ def clean_markdown(s: str) -> str:
     s = re.sub(r"<(script|style|svg)\b.*?</\1>", "", s, flags=re.S | re.I)
     s = re.sub(r"\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)", "", s)                # linked badges
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)                             # images
+    s = re.sub(r"\[!\[[^\]]*\](\[[^\]]*\])?\]\[[^\]]*\]", "", s)          # linked ref-style images
     s = re.sub(r"!\[[^\]]*\]\[[^\]]*\]", "", s)
+    s = re.sub(r"!\[[^\]]*\](?!\()", "", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)                         # links -> text
     s = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", s)
-    s = re.sub(r"^\s*\[[^\]]+\]:\s*\S+.*$", "", s, flags=re.M)              # link refs
+    s = re.sub(r"^[ \t]*\[[^\]]+\]:[ \t]*\S+.*$", "", s, flags=re.M)          # link refs
     s = re.sub(r"<h([1-6])[^>]*>(.*?)</h\1>", lambda m: "\n" + "#" * int(m.group(1)) + " " + m.group(2) + "\n",
                s, flags=re.S | re.I)
     s = re.sub(r"<br\s*/?>|</p>|</li>|</div>", "\n", s, flags=re.I)
     s = re.sub(r"<li[^>]*>", "\n- ", s, flags=re.I)
     s = re.sub(r"<[^>\n]+>", "", s)                                        # other tags
     s = html.unescape(s)
-    s = re.sub(r"^\s*\|?\s*:?-{3,}.*$", "", s, flags=re.M)                  # table rules
-    s = re.sub(r"^\s*\|(.*)\|\s*$", lambda m: " | ".join(c.strip() for c in m.group(1).split("|")), s, flags=re.M)
+    s = re.sub(r"^[ \t]*\|?[ \t]*:?-{3,}[-:| \t]*(\n|$)", "", s, flags=re.M)  # table rules
+    s = re.sub(r"^[ \t]*\|(.*)\|[ \t]*$", lambda m: " | ".join(c.strip() for c in m.group(1).split("|")), s, flags=re.M)
     s = re.sub(r"(\*\*|__)(.+?)\1", r"\2", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)([^*\n]+?)\*(?![\w*])", r"\1", s)
     s = re.sub(r"`([^`\n]+)`", r"\1", s)
@@ -70,6 +72,7 @@ def clean_markdown(s: str) -> str:
     s = re.sub(r"^(.+)\n=+\s*$", r"# \1", s, flags=re.M)
     s = re.sub(r"^(.+)\n-+\s*$", r"## \1", s, flags=re.M)
     s = re.sub(r"[ \t]+", " ", s)
+    s = "\n".join(l for l in s.split("\n") if not l.strip() or re.search(r"\w", l))
     s = re.sub(r"\n\s*\n\s*\n+", "\n\n", s)
     return s.strip()
 
