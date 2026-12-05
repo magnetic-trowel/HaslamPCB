@@ -206,7 +206,8 @@ def trial_stage(args):
         else:
             poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
                                    via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
-                                   bootstrap=bool(knobs.get("_escapes")))    # --escapes: the bootstrap cap by role
+                                   bootstrap=bool(knobs.get("_escapes")),    # --escapes: the bootstrap cap by role
+                                   driven=bool(knobs.get("_driven")))   # switches a controller drives: at its pins
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -678,18 +679,31 @@ def stage_reference_drc(rep, cell):
                                                          if v.get("severity") != "error"])
 
 
-def internal_nets(b, cell):
+def internal_nets(b, cell, members="slots", driven=False, cells=(), facts=None, physics=True):
     """haslam.stage.copper.synthesize's `escapes` for the cell's stage on board `b` (the whole board):
-    dict(held=[uuid], internal=[net]). held: the parts a module of this stage holds in place (its anchor and slots:
-    haslam.stage.poses.movable, the bootstrap capacitor with them); only their signal pads get a channel: any other
-    member is placed again by the board's placer. internal: the nets every pad of which is on a held part: joined inside the
-    stage, no way out needed."""
+    dict(held=[uuid], internal=[net], currents={net: A}, victims=[net]).
+    held: the parts a module of this stage holds in place. members="slots": its anchor and slots
+    (haslam.stage.poses.movable, the bootstrap capacitor and, with `driven`, the switches the controller drives, with
+    them; haslam.stage.macro's module): any other member is placed again by the board's placer. members="all": every
+    member of the cell and of `cells` (the other cells of the same converter): a module that holds the whole stage
+    rigid (haslam.elastic). Only the held parts' signal pads get a channel.
+    internal: the nets every pad of which is on a held part: joined inside the stage, no way out needed.
+    currents (physics=True): each signal net's current into its copper at the DC plan's typical point
+    (haslam.physics.feeds.pad_currents under `facts`), the lane is sized for it; victims: the signal nets the circuit
+    brief names sensitive (haslam.route.power_copper.classify), whose lanes keep away from the switch node and the
+    inductor."""
     from haslam.stage.copper import stage_info
     from haslam.stage.escape import signal_pads
     from haslam.stage.poses import movable
     info = stage_info(b, cell)
-    held = {fp.uuid for fp in movable(b, cell, info, bootstrap=True)} | \
-        {cell.get("controller") or (cell.get("switches") or {}).get("high")}
+    anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
+    if members == "all":
+        held = {fp.uuid for fp in info["fps"]}
+        for c2 in cells or ():
+            held |= {fp.uuid for fp in stage_info(b, c2)["fps"]}
+        info = dict(info, fps=[fp for fp in b.footprints if fp.uuid in held])
+    else:
+        held = {fp.uuid for fp in movable(b, cell, info, bootstrap=True, driven=driven)} | {anchor}
     held.discard(None)
     sig = signal_pads(b, info, held)
     count = {}
@@ -697,8 +711,28 @@ def internal_nets(b, cell):
         for p in fp.pads:
             if p.net in sig:
                 count[p.net] = count.get(p.net, 0) + 1
-    return dict(held=sorted(held),
-                internal=sorted(n for n, pads in sig.items() if count.get(n, 0) == len(pads) and len(pads) > 1))
+    out = dict(held=sorted(held),
+               internal=sorted(n for n, pads in sig.items() if count.get(n, 0) == len(pads) and len(pads) > 1),
+               currents={}, victims=[])
+    if not physics or not sig:
+        return out
+    try:
+        from haslam.physics.feeds import pad_currents
+        inj = pad_currents(b, facts)
+        for n, pads in sig.items():
+            a = max([abs(inj.get(f"{fp.ref}.{p.number}") or 0.0) for fp, p in pads] or [0.0])
+            if a > 0:
+                out["currents"][n] = round(a, 6)
+    except Exception as e:  # noqa: BLE001 - no DC plan: lanes at their class width
+        out["currents_error"] = f"{type(e).__name__}: {e}"[:200]
+    try:
+        from haslam.circuit.brief import build
+        from haslam.route.power_copper import classify
+        _p, _g, _s, vic = classify(build(b, facts=False), b.nets)
+        out["victims"] = sorted(n for n in sig if n in vic)
+    except Exception as e:  # noqa: BLE001 - no brief: no net is treated as sensitive
+        out["victims_error"] = f"{type(e).__name__}: {e}"[:200]
+    return out
 
 
 def alone_board(src, b, cell, work, a):
@@ -879,7 +913,9 @@ def main(argv=None):
         log_path = out / f"{tag}.trials.jsonl"
         src, b, ref_drc, ref_path, facts, alone_rec, ports = board_src, board_b, board_ref_drc, board_ref_path, \
             board_facts, None, []
-        esc = {"_escapes": internal_nets(board_b if free else b, cell)} if a.escapes else {}
+        esc = {"_escapes": internal_nets(board_b if free else b, cell, driven=free, facts=facts)} if a.escapes else {}
+        if free:
+            esc["_driven"] = True       # the module's slots then include the switches the controller drives
         if free:
             try:
                 src, b, cell, ref_drc, ref_path, alone_rec = alone_board(board_src, board_b, cell, tmp / tag, a)

@@ -238,3 +238,89 @@ def test_a_channel_the_stage_copper_closes_is_reported(tmp_path):
                                                       new_uuid(), False)])
     (bad,) = E.honoured(load(q), ch, clr)
     assert bad["net"] == BST and bad["gap_mm"] == 0.0 and bad["clearance_mm"] == clr(BST)
+
+
+def test_a_lane_is_sized_for_its_current_and_records_its_port(tmp_path):
+    from haslam.route.critical_modules import DT_MAX_K
+    from haslam.route.critical_physics import track_width
+    _p, b, _cell, info, R = _setup(tmp_path)
+    w0 = E._spec(b, BST)[0]
+    (r0,) = E.channels(b, info, R, {}, 0.05)["nets"]
+    assert r0["w_mm"] == round(w0, 4) and r0["current_A"] is None
+    port = r0["port"]
+    assert not R.contains(Point(port["x"], port["y"])) and port["layer"] in ("F.Cu", "B.Cu")
+    I = 2.0                                      # a current the class width cannot carry at the heating limit
+    want = track_width(I, dT=DT_MAX_K, t_mm=b.stackup.cu_thickness[0])
+    assert want > w0
+    ch = E.channels(b, info, R, {}, 0.05, currents={BST: I})
+    (r1,) = ch["nets"]
+    assert math.isclose(r1["w_mm"], round(want, 4), abs_tol=1e-4) and r1["port"]["current_A"] == I
+    assert all(math.isclose(w, want) for _n, _l, w, _a, _b in ch["tracks"])
+
+
+def test_a_sensitive_lane_keeps_away_from_the_switch_node_and_the_inductor_where_it_can(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    V = E.victim_area(b, info, R, 0.05)
+    l1 = next(fp for fp in b.footprints if fp.ref == "L1")
+    assert all(V.contains(Point(q.x, q.y)) for fp in info["fps"] for q in fp.pads if q.net == SW)
+    assert V.contains(Point(l1.x, l1.y))
+    plain = E.channels(b, info, R, {}, 0.05)["nets"][0]
+    vic = E.channels(b, info, R, {}, 0.05, victims=[BST])["nets"][0]
+    assert vic["victim"] and vic["status"] == "reserved" and "victim_mm" in vic and "victim_mm" not in plain
+    # its pads sit inside the area (beside the SW pin): the length there is no more than the plain lane's
+    centre = unary_union([LineString([a, bb]) for _n, _l, _w, a, bb in
+                          E.channels(b, info, R, {}, 0.05)["tracks"]])
+    assert vic["victim_mm"] <= centre.intersection(V).length + 0.1
+
+
+def test_the_module_reports_its_ports_and_lanes(tmp_path):
+    from haslam.stage import macro
+    p, b, cell, _info, _R = _setup(tmp_path)
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, margin=1.5, escapes=True)
+    m = macro.export(str(tmp_path / "s.kicad_pcb"), cell, margin=1.5, synth=r, currents={"vin": 0.5, "vout": 1.0})
+    lane = [q for q in m["ports"] if q["kind"] == "lane"]
+    assert [q["net"] for q in lane] == [BST] and lane[0]["w_mm"] > 0
+    assert m["lanes"]["tracks"] and all(t["net"] == BST for t in m["lanes"]["tracks"])
+    edge = {q["net"]: q for q in m["ports"] if q["kind"] == "edge"}
+    # the stage nets with pads off the stage: each has copper on the module's outer boundary
+    assert edge and all(q["exposed"] and q["segments"] for q in edge.values())
+    if "vout" in edge:
+        assert edge["vout"]["current_A"] == 1.0
+
+
+def test_another_cells_stage_copper_is_held_not_cut(tmp_path):
+    p, b, cell, _info, _R = _setup(tmp_path)
+    C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, margin=1.5)
+    text = (tmp_path / "s.kicad_pcb").read_text()
+    tag = f"{C.STAGE_ZONE_PREFIX}{cell['id']}:"
+    assert tag in text
+    q = tmp_path / "o.kicad_pcb"
+    q.write_text(text.replace(tag, f"{C.STAGE_ZONE_PREFIX}cell:other:"))       # as a first cell's copper
+    for path, cut in ((tmp_path / "s.kicad_pcb", True), (q, False)):
+        bb = load(path)
+        info = C.stage_info(bb, cell)
+        _t, _v, rm_z, kept = C.cut_plan(bb, info, C.region_of(bb, info, 1.5), {})
+        ours = [z.uuid for z in bb.zones if (z.name or "").startswith(C.STAGE_ZONE_PREFIX) and z.net in info["nets"]]
+        assert bool(set(ours) & set(rm_z)) is cut
+        if not cut:
+            assert any(kept[n] for n in info["nets"])
+
+
+def test_fit_bounds_holds_everything_already_on_the_board(tmp_path):
+    from haslam.stage import alone as AL
+    p, b, cell, _info, _R = _setup(tmp_path, tracks=[("GND", "F.Cu", 0.25, (150.0, 140.0), (151.0, 140.0))])
+    x0, y0, x1, y1 = AL.fit_bounds(load(p), cell, 1.0)
+    assert x1 >= 151.0 and y1 >= 140.0
+
+
+def test_a_switch_the_controller_drives_is_movable_when_asked(tmp_path):
+    from haslam.stage.poses import is_driven, movable
+    _p, b, cell, info, _R = _setup(tmp_path)
+    c6 = next(fp for fp in b.footprints if fp.ref == "C6")
+    # a part on a switch role with one pad on the stage's switch node and one on a net of the controller's
+    cell2 = dict(cell, switches=dict(cell.get("switches") or {}, high=c6.uuid), controller=cell["controller"])
+    info2 = dict(info, fps=list(info["fps"]) + ([c6] if c6 not in info["fps"] else []))
+    assert is_driven(b, cell2, info2, c6)
+    assert c6 not in movable(b, cell2, info2) and c6 in movable(b, cell2, info2, driven=True)
+    l1 = next(fp for fp in b.footprints if fp.ref == "L1")
+    assert not is_driven(b, cell2, info2, l1)                                  # not a switch

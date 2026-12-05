@@ -56,9 +56,11 @@ def reach(board, cell, info=None, margin_max=0.0, spread_max=0.0):
     return total + len(info["fps"]) * gap + float(margin_max) + float(spread_max) + edge
 
 
-def alone(src, dst, cell, margin_max=0.0, spread_max=0.0, board=None):
+def alone(src, dst, cell, margin_max=0.0, spread_max=0.0, board=None, also=()):
     """Write `dst` = the stage of `cell` alone on a blank outline (module docstring). `src` must be a KiCad 8+
-    file (resave it first: haslam.board.pcbnew_io.resave). Returns dict(members, removed, outline, reach_mm)."""
+    file (resave it first: haslam.board.pcbnew_io.resave). `also`: the other cells of the same converter (sharing
+    a member with `cell`: a buck-boost's second cell): their members stay too and the outline's half side is the sum
+    of every cell's reach (their members laid end to end). Returns dict(members, removed, outline, reach_mm)."""
     from haslam.board.kicad_file import load
     from haslam.route.critical_write import _blocks, _eat_newline, _uuid_of
     from haslam.stage.copper import stage_info
@@ -68,6 +70,13 @@ def alone(src, dst, cell, margin_max=0.0, spread_max=0.0, board=None):
     by = {fp.uuid: fp for fp in b.footprints}
     anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high")) or info["fps"][0]
     r = reach(b, cell, info, margin_max, spread_max)
+    members = list(info["fps"])
+    for c2 in also or ():
+        i2 = stage_info(b, c2)
+        new = [fp for fp in i2["fps"] if fp.uuid not in keep]
+        keep |= {fp.uuid for fp in new}
+        members += new
+        r += reach(b, c2, i2, margin_max, spread_max)
     text = Path(src).read_text(encoding="utf-8")
     out, pos, removed, kept = [], 0, {}, []
     for head, a, e in _blocks(text, ("footprint",) + LAYOUT_HEADS):
@@ -91,7 +100,7 @@ def alone(src, dst, cell, margin_max=0.0, spread_max=0.0, board=None):
         raise ValueError(f"{src}: no closing parenthesis")
     text = text[:m.start() + 1] + rect + text[m.start() + 1:]
     Path(dst).write_text(text, encoding="utf-8")
-    return dict(cell=cell.get("id"), members=sorted(fp.ref for fp in info["fps"]), removed=removed,
+    return dict(cell=cell.get("id"), members=sorted(fp.ref for fp in members), removed=removed,
                 outline=[round(v, 4) for v in (x0, y0, x1, y1)], reach_mm=round(r, 3))
 
 
@@ -125,9 +134,34 @@ def fit_bounds(board, cell, margin, spread=0.0, snap=1.0):
         x0, y0, x1, y1 = region_of(board, info, 0.0).bounds
     finally:
         board.outline = outline
+    # everything else already on the blank board stays inside too: the other members of a converter of several cells
+    # (alone(..., also=...): a buck-boost's other cell), and copper an earlier cell's synthesis drew
+    for b_ in _held_bounds(board, {fp.uuid for fp in info["fps"]}):
+        x0, y0, x1, y1 = min(x0, b_[0]), min(y0, b_[1]), max(x1, b_[2]), max(y1, b_[3])
     lo = lambda v, c: c - math.ceil((c - (v - pad)) / snap) * snap      # noqa: E731
     hi = lambda v, c: c + math.ceil(((v + pad) - c) / snap) * snap      # noqa: E731
     return lo(x0, anchor.x), lo(y0, anchor.y), hi(x1, anchor.x), hi(y1, anchor.y)
+
+
+def _held_bounds(board, skip=()):
+    """Bounds of every footprint (not in `skip`), zone, track and via on the board."""
+    from haslam.board import transform
+    from shapely.ops import unary_union
+    out = []
+    for fp in board.footprints:
+        if fp.uuid in skip:
+            continue
+        c = transform.courtyard(fp, which="extent")
+        if c:
+            out.append(unary_union(list(c)).bounds)
+        elif fp.pads:
+            out.append((min(p.x for p in fp.pads), min(p.y for p in fp.pads), max(p.x for p in fp.pads),
+                        max(p.y for p in fp.pads)))
+    out += [z.outline.bounds for z in board.zones if z.outline is not None and not z.outline.is_empty]
+    out += [(min(t.start[0], t.end[0]) - t.width / 2, min(t.start[1], t.end[1]) - t.width / 2,
+             max(t.start[0], t.end[0]) + t.width / 2, max(t.start[1], t.end[1]) + t.width / 2) for t in board.tracks]
+    out += [(v.x - v.size / 2, v.y - v.size / 2, v.x + v.size / 2, v.y + v.size / 2) for v in board.vias]
+    return out
 
 
 def port_facts(board, cell, facts):

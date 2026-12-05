@@ -131,7 +131,11 @@ def main(argv=None):
             # sampled knobs only) holds its bootstrap capacitor as a slot (haslam.stage.cells "bootstrap"), and its
             # escape setting goes with the module's knobs: the pipeline synthesizes the stage again from them
             esc = ((trials.get(mem["trial"]) or {}).get("knobs") or {}).get("_escapes")
-            m = export(str(bp), st, bootstrap=bool(esc))
+            tr0 = trials.get(mem["trial"]) or trials.get(str(mem["trial"])) or {}
+            # the module's ways in: its stage nets' edges and its signal lanes (macro.module_ports)
+            m = export(str(bp), st, bootstrap=bool(esc), synth=tr0.get("synth") if esc else None,
+                       currents=currents(bp, cell, facts) if esc else None,
+                       driven=(tr0.get("knobs") or {}).get("_driven", False))
             m["source"].update(trial=mem["trial"], search=str(pj))
             res = mem["values"][objs.index("resources")] if "resources" in objs else None
             kn = dict(mem.get("knobs") or {}, **({"_escapes": esc} if esc else {}))

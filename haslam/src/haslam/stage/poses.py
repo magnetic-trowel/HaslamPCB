@@ -65,22 +65,44 @@ def _court(fp, x, y, rot):
     return unary_union(list(c)) if c else None
 
 
-def movable(board, cell, info, bootstrap=False):
+def movable(board, cell, info, bootstrap=False, driven=False):
     """Stage members that may move: every pad on a stage net or none, not the anchor, not locked. bootstrap=True:
     also the cell's bootstrap capacitor when it sits directly between the switch node and a pin of the anchor (no
     series resistor): its loop carries the high-side gate charge, and its place is at those two pins
-    (haslam.stage.cells role "bootstrap")."""
+    (haslam.stage.cells role "bootstrap"). driven=True: also a switch the anchor drives (is_driven: a controller with
+    external switches), whose place is at the anchor's drive pins (role "driven")."""
     nets = set(info["nets"]) | {""}
     anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
     out = []
     for fp in info["fps"]:
-        if fp.uuid == anchor or fp.locked or len(fp.pads) > 6:
+        if fp.uuid == anchor or fp.locked:
+            continue
+        if driven and is_driven(board, cell, info, fp):
+            out.append(fp)
+            continue
+        if len(fp.pads) > 6:
             continue
         if all((p.net or "") in nets for p in fp.pads):
             out.append(fp)
         elif bootstrap and is_bootstrap(board, cell, info, fp):
             out.append(fp)
     return out
+
+
+def is_driven(board, cell, info, fp):
+    """`fp` is a switch of the cell (cell "switches") other than the anchor, and every pad of it off the stage's nets
+    is on a net of the anchor's (its gate, a Kelvin source: the anchor drives it). The anchor is then a controller
+    outside the hot loop and this part is where the loop's switch-node and input pins are."""
+    sw = cell.get("switches") or {}
+    anchor = cell.get("controller") or sw.get("high")
+    if fp.uuid == anchor or fp.uuid not in set(v for v in sw.values() if v):
+        return False
+    a = next((f for f in board.footprints if f.uuid == anchor), None)
+    if a is None:
+        return False
+    own = {p.net for p in a.pads if p.net}
+    other = {p.net for p in fp.pads if p.net and p.net not in set(info["nets"])}
+    return bool(other) and other <= own
 
 
 def is_bootstrap(board, cell, info, fp):

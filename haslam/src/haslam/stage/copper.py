@@ -78,7 +78,8 @@ def stage_info(board, cell):
             if p.number in pins:
                 terms.append((fp, p))
     return dict(fps=fps, layer=layer, nets=list(dict.fromkeys(nets)), gnd=cell.get("gnd"), sw=cell.get("sw"),
-                vin=cell.get("vin") or cell.get("rail"), vout=cell.get("vout"), terms=terms, loop=loop)
+                vin=cell.get("vin") or cell.get("rail"), vout=cell.get("vout"), terms=terms, loop=loop,
+                cell_id=cell.get("id"), inductor=cell.get("inductor"))
 
 
 def region_of(board, info, margin):
@@ -270,8 +271,19 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
             rm_v.append(v.uuid)
         else:
             kept[v.net].append(p.buffer(v.size / 2))
+    own_tag = f"{STAGE_ZONE_PREFIX}{info.get('cell_id')}:" if info.get("cell_id") else None
     for z in board.zones:
         if z.net not in nets or list(z.layers) != [L] or z.outline is None or z.outline.area <= 0:
+            continue
+        # another cell's stage copper (a buck-boost's first cell, synthesized before this one): held copper of its
+        # net, never cut; this stage's pours of the net join it
+        other_stage = (z.name or "").startswith(STAGE_ZONE_PREFIX) and own_tag is not None and \
+            not z.name.startswith(own_tag)
+        if other_stage:
+            fill = [g for g in ((fills or {}).get(z.net) or {}).get(L) or [] if g.intersects(z.outline)]
+            for g in (fill or [z.outline]):
+                if g.intersects(R):
+                    kept[z.net].append(g.intersection(R))
             continue
         serves_outside = any(pp.intersects(z.outline) for pp in outer.get(z.net, ()))
         if z.outline.intersection(R).area / z.outline.area > 0.5 and not serves_outside and z.net not in keep_nets:
@@ -1924,11 +1936,13 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         # serves the repair rounds of one synthesis
         key = (id(b), R.wkb, grid, tuple(sorted(gone_)), tuple(sorted(eo.get("internal") or ())),
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
+               tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
             _CHAN.update(key=key, board=b, value=channels(b, info, R, fills, grid, internal=eo.get("internal") or (),
-                                                          held=eo.get("held"), removed=gone_, extra=ex_))
+                                                          held=eo.get("held"), removed=gone_, extra=ex_,
+                                                          currents=eo.get("currents"), victims=eo.get("victims")))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
@@ -2461,7 +2475,8 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
                      spread_mm=0.0, ep_connect=None, escapes=None):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
-    escapes (default off): True or dict(internal=[net, ...], held=[footprint uuid, ...]) reserves an escape channel for every signal pad of the
+    escapes (default off): True or dict(internal=[net, ...], held=[footprint uuid, ...], currents={net: A},
+    victims=[net, ...]) (tools/research/power/search.py internal_nets) reserves an escape channel for every signal pad of the
     stage's members (bootstrap, feedback, VCC, enable, ...) before the pours are drawn (haslam.stage.escape.channels):
     the stage's copper keeps off them, so those pads can still be connected once the stage is held. The record's
     `escapes` lists each net's channel (status, length, vias, the length taken under the hot loop or over the switch

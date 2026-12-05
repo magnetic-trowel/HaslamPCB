@@ -15,7 +15,15 @@ the placer can move and turn the whole stage as one body (its internal physics d
   are not held, but written at the end as the board's lowest-priority pour (haslam.stage.integrate);
 - vias: the stage nets' vias inside the stage region;
 - tracks: the stage nets' tracks wholly inside the stage region (the synthesis' jumpers and links);
-- ports (PST9): where stage-net copper of this board crosses the stage region's edge, with its net role, layer and width;
+- ports (PST9): where stage-net copper of this board crosses the stage region's edge, with its net role, layer and width
+  (kind "track"); with `synth` (the synthesis record), also every way into the module explicitly (module_ports):
+  kind "edge": per external stage net (vin, vout, gnd with pads outside the stage) the segments of the module's outer
+  boundary its copper forms (a band of the net lands anywhere on them), and kind "lane": per signal net with pads
+  outside the stage the outer end of its escape lane (haslam.stage.escape.channels), each with its layer, net and
+  current (A; `currents` {role: A} for the stage nets, the lane's own for signals);
+- lanes (with `synth`): the escape lanes as tracks and vias of their nets (net names, not roles: a signal net is not a
+  stage role), pin to port, at the width the synthesis reserved (haslam.stage.escape.lane_width); the stage's copper
+  keeps the net's clearance from them, so drawing them is always legal against the module's own copper;
 - applies: copper layer count and the stackup the stage was judged with.
 
 Several exports of one cell (Pareto members of haslam.stage search) are the macro's alternative layouts for the placer
@@ -36,7 +44,7 @@ def _local(anchor, x, y):
     return transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)
 
 
-def export(board_path, cell, margin=1.0, bootstrap=False):
+def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=None, driven=False):
     from shapely.geometry import LineString, Point
     from haslam.board.kicad_file import load
     from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
@@ -57,7 +65,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False):
 
     def role(net, pad=None):
         return roles.get(net) or (f"n{pad}" if pad is not None else (pin_role.get(net) or net or ""))
-    members = movable(b, cell, info, bootstrap=bootstrap)   # bootstrap: the bootstrap capacitor is a slot too
+    members = movable(b, cell, info, bootstrap=bootstrap, driven=driven)   # bootstrap: the bootstrap capacitor too
 
     m = dict(schema=SCHEMA, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
              anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id,
@@ -107,8 +115,90 @@ def export(board_path, cell, margin=1.0, bootstrap=False):
             for q in [hit] if hit.geom_type == "Point" else list(getattr(hit, "geoms", [])):
                 if hasattr(q, "x"):
                     x, y = _local(anchor, q.x, q.y)
-                    m["ports"].append(dict(net=role(t.net), layer=t.layer, width=t.width, x=x, y=y))
+                    m["ports"].append(dict(net=role(t.net), layer=t.layer, width=t.width, x=x, y=y, kind="track"))
+    if synth is not None:
+        ports, lanes = module_ports(b, cell, info, anchor, synth, currents)
+        m["ports"] += [dict(p, net=role(p["net"]) if p["kind"] == "edge" else p["net"]) for p in ports]
+        m["lanes"] = lanes
     return m
+
+
+def module_ports(b, cell, info, anchor, synth, currents=None, outside=None):
+    """([port], lanes) of a synthesized stage (module docstring), in the anchor's frame.
+
+    edge ports: the outer boundary of everything the stage puts on its layer (its zones as KiCad fills them, else their
+    outlines; its members' pads) and, per external stage net, the parts of that boundary its own copper forms:
+    dict(kind="edge", net, layer, segments=[[[x, y], ...]], x, y (the longest segment's midpoint), length_mm,
+    current_A). A net with no copper on the boundary gets the point of its copper nearest it (exposed False).
+    lane ports: dict(kind="lane", net, layer, x, y, w_mm, current_A, pads) from the synthesis' escapes.
+    `outside`: {net: pads outside the stage} (default: the board's own pads off the stage's members)."""
+    from shapely.geometry import LineString, Point, Polygon
+    from shapely.ops import unary_union
+    from haslam.route.critical_recheck import pad_poly
+    from haslam.stage.copper import STAGE_ZONE_PREFIX
+    L = info["layer"]
+    loc = lambda x, y: [round(v, 4) for v in _local(anchor, x, y)]      # noqa: E731
+    roles = _roles(info)
+    mem = {fp.uuid for fp in info["fps"]}
+    if outside is None:
+        outside = {}
+        for fp in b.footprints:
+            if fp.uuid not in mem:
+                for p in fp.pads:
+                    if p.net:
+                        outside[p.net] = outside.get(p.net, 0) + 1
+    tag = f"{STAGE_ZONE_PREFIX}{cell.get('id')}:"
+    try:
+        from haslam.route.critical_recheck import fills_of
+        fills = fills_of(str(b.path)) if getattr(b, "path", None) else {}
+    except Exception:  # noqa: BLE001 - no KiCad fill: the zone outlines
+        fills = {}
+    by_net = {}
+    for z in b.zones:
+        if (z.name or "").startswith(tag) and z.outline is not None and L in (z.layers or []):
+            f = [g for g in ((fills.get(z.net) or {}).get(L) or []) if g.intersects(z.outline)]
+            by_net.setdefault(z.net, []).extend(f or [z.outline])
+    for fp in info["fps"]:
+        for p in fp.pads:
+            if p.net and (L in (p.layers or []) or any("*" in x for x in p.layers or [])):
+                by_net.setdefault(p.net, []).append(pad_poly(fp, p, L))
+    body = unary_union([g for gs in by_net.values() for g in gs])
+    outer = unary_union([Polygon(g.exterior) for g in getattr(body, "geoms", [body]) if hasattr(g, "exterior")])
+    edge = outer.boundary
+    eps = 0.02
+    ports = []
+    for net in [n for n in (info["vin"], info["vout"], info["gnd"]) if n]:
+        if not outside.get(net) or any(p["net"] == net for p in ports):
+            continue
+        cu = unary_union(by_net.get(net) or [])
+        if cu.is_empty:
+            continue
+        on = cu.boundary.intersection(edge.buffer(eps))
+        segs = [g for g in getattr(on, "geoms", [on]) if g.geom_type == "LineString" and g.length > eps]
+        cur = (currents or {}).get(roles.get(net))
+        rec = dict(kind="edge", net=net, layer=L, current_A=cur)
+        if segs:
+            segs.sort(key=lambda g: -g.length)
+            mid = segs[0].interpolate(0.5, normalized=True)
+            rec.update(segments=[[loc(x, y) for x, y in g.coords] for g in segs], length_mm=round(sum(g.length for g in segs), 3),
+                       x=loc(mid.x, mid.y)[0], y=loc(mid.x, mid.y)[1], exposed=True)
+        else:
+            from shapely.ops import nearest_points
+            q = nearest_points(cu.boundary, edge)[0]
+            rec.update(segments=[], length_mm=0.0, x=loc(q.x, q.y)[0], y=loc(q.x, q.y)[1], exposed=False)
+        ports.append(rec)
+    for e in (synth or {}).get("escapes") or []:
+        pt = e.get("port")
+        if not pt:
+            continue
+        ports.append(dict(kind="lane", net=e["net"], layer=pt["layer"], x=loc(pt["x"], pt["y"])[0],
+                          y=loc(pt["x"], pt["y"])[1], w_mm=pt.get("w_mm"), current_A=pt.get("current_A"),
+                          pads=e.get("pads"), victim=bool(e.get("victim"))))
+    ch = (synth or {}).get("channels") or {}
+    lanes = dict(tracks=[dict(net=n, layer=lay, width=w, a=loc(*a), b=loc(*bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
+                 vias=[dict(net=n, x=loc(x, y)[0], y=loc(x, y)[1], size=sz, drill=dr)
+                       for n, x, y, sz, dr in ch.get("vias") or []])
+    return ports, lanes
 
 
 def placer_layout(P, mac, module):

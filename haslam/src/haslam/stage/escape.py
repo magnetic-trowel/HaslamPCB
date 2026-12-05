@@ -367,7 +367,56 @@ def _grid3(ok_t, ok_v, cost, via_cost):
     return G, offs, idxs, flats
 
 
-def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None):
+def layer_height(board, layer):
+    """Dielectric height (mm) from `layer` to the nearest other copper layer (its reference); the board's thickness
+    on a one-layer board."""
+    st = board.stackup
+    if st is None or not st.copper or layer not in st.copper or len(st.copper) < 2:
+        return float(getattr(st, "thickness", None) or 1.6)
+    i = st.copper.index(layer)
+    gs = [st.gaps[j] for j in (i - 1, i) if 0 <= j < len(st.gaps)]
+    return float(min(gs)) if gs else float(st.thickness)
+
+
+def lane_width(board, net, current_a=None):
+    """Width (mm) of a net's escape lane: its class width, or the width its current needs at the heating limit
+    critical copper is sized for (haslam.route.critical_physics.track_width, IPC-2152, at
+    haslam.route.critical_modules.DT_MAX_K over the outer layer's copper thickness), whichever is wider."""
+    w = _spec(board, net)[0]
+    if current_a:
+        from haslam.route.critical_modules import DT_MAX_K
+        from haslam.route.critical_physics import track_width
+        st = board.stackup
+        t = float(st.cu_thickness[0]) if st is not None and st.cu_thickness else 0.035
+        w = max(w, float(track_width(abs(float(current_a)), dT=DT_MAX_K, t_mm=t)))
+    return w
+
+
+def victim_area(board, info, R=None, grid=0.05):
+    """Where a sensitive net's lane (a victim: feedback, sense, compensation, analog; haslam.route.power_copper
+    classify) runs only when it has no other way: within the crosstalk distance of the switch node's copper and of
+    the inductor (the stage's dv/dt and di/dt aggressors), on every layer. The distance is haslam.route.power_copper's
+    victim_gap of the stage layer's dielectric height (its crosstalk budget K = 1 / (1 + (D/h)^2) solved for D)."""
+    from shapely.ops import unary_union
+    from haslam.route.critical_recheck import pad_poly
+    from haslam.route.power_copper import victim_gap
+    from haslam.board import transform
+    L = info["layer"]
+    d = victim_gap(layer_height(board, L))
+    gs = [pad_poly(fp, p, L) for fp in info["fps"] for p in fp.pads if p.net == info.get("sw")]
+    ind = next((fp for fp in info["fps"] if fp.uuid == info.get("inductor")), None)
+    if ind is not None:
+        c = transform.courtyard(ind, which="extent")
+        gs += list(c) if c else [pad_poly(ind, p, L) for p in ind.pads]
+    sw = priced_area(board, dict(info, loop=[], terms=[]), R, grid)      # the switch node's tree between its pads
+    if sw is not None:
+        gs.append(sw)
+    gs = [g for g in gs if g is not None and not g.is_empty]
+    return unary_union(gs).buffer(d) if gs else None
+
+
+def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
+             victims=()):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -387,6 +436,12 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     the stage; the record says how far each channel runs there (priced_mm on the stage layer, priced_other_mm under
     or over; no exchange rate between that length and copper is known, and the pose search is what avoids it).
 
+    Lane width: lane_width (the net's class width, or what its current needs, `currents` {net: A}); the stage keeps
+    the net's clearance from it on each side. A sensitive net (`victims`, names) also keeps out of victim_area (the
+    switch node's copper and the inductor, grown by the crosstalk distance) on every layer where it has another way:
+    that length is minimised after the stage-layer priced length and before copper (victim_mm in the record).
+    Each net with an exit records its port: where the lane leaves the stage (x, y, layer, w_mm, current_A).
+
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
     other copper the synthesis adds first (None: every layer).
@@ -404,13 +459,19 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     if not sig:
         return out
     cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
-    spec = {n: _spec(board, n) + (net_clearance(board, n),) for n in sig}
+    currents = currents or {}
+    victims = set(victims or ())
+    spec = {n: (lane_width(board, n, currents.get(n)),) + _spec(board, n)[1:] + (net_clearance(board, n),) for n in sig}
     m = max(c + max(w, vs) for w, vs, _vd, c in spec.values()) + 4 * grid
     window = R.buffer(m, join_style=2).envelope
     Rr = Raster(window, grid)
     bounds = inside(board, window)
     F = priced_area(board, info, R, grid)
     Fm = Rr.mask(F) if F is not None else np.zeros((Rr.ny, Rr.nx), bool)
+    Vm = None
+    if victims & set(sig):
+        V = victim_area(board, info, R, grid)
+        Vm = Rr.mask(V) if V is not None else None
     fills_ = {n: v for n, v in (fills or {}).items() if n not in stage}   # the stage's pours are drawn afterwards
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     edge = R.exterior if hasattr(R, "exterior") else R.convex_hull.exterior
@@ -421,7 +482,12 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         w, vs, vd, clr = spec[net]
         pads = sig[net]
         rec = dict(net=net, pads=[f"{fp.ref}.{p.number}" for fp, p in pads], status="reserved",
-                   exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, priced_other_mm=0.0, walled=[])
+                   exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, priced_other_mm=0.0, walled=[],
+                   w_mm=round(w, 4), clearance_mm=round(clr, 4), current_A=currents.get(net),
+                   victim=net in victims)
+        vic = Vm is not None and net in victims
+        if vic:
+            rec["victim_mm"] = 0.0
         if any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks) or \
                 any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias):
             rec["status"] = "routed"
@@ -450,7 +516,11 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         # before everything. Under or over it on another layer nothing is cut: there the channel costs its copper
         # like anywhere (a signal that must cross the switch node dives under it rather than go round the stage),
         # and the length is reported (priced_other_mm)
-        cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm for l in cu}
+        # a sensitive net near the aggressors: after the priced length, before copper (one tier below K)
+        if vic:
+            Kv = K
+            K = Kv * (n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0)
+        cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm + (Kv * Vm if vic else 0.0) for l in cu}
         G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
@@ -487,11 +557,15 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             if best is None:
                 break
             _key, gi, k = best
-            goals.pop(gi)
+            gname = goals.pop(gi)[0]
             path = []
             while k >= 0:
                 path.append(where(int(k)))
                 k = pred[k]
+            if gname == "exit":                 # path[0]: the lane's outer end, beyond the stage
+                i0, iy0, ix0 = path[0]
+                rec["port"] = dict(x=round(Rr.x0 + (ix0 + 0.5) * grid, 4), y=round(Rr.y0 + (iy0 + 0.5) * grid, 4),
+                                   layer=cu[i0], w_mm=round(w, 4), current_A=currents.get(net))
             tree = np.unique(np.concatenate([tree, np.array([offs[i] + idxs[i][iy, ix] for i, iy, ix in path])]))
             run = []
             for q, (i, iy, ix) in enumerate(path):
@@ -507,12 +581,15 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                     rec["length_mm"] += step
                     if Fm[iy, ix] and Fm[path[q - 1][1], path[q - 1][2]] and not _in_start(start, cu[i], xy):
                         rec["priced_mm" if cu[i] == info["layer"] else "priced_other_mm"] += step
+                    if vic and Vm[iy, ix] and Vm[path[q - 1][1], path[q - 1][2]] and not _in_start(start, cu[i], xy):
+                        rec["victim_mm"] += step
             _emit(run, net, cu, w, grid, tracks)
         rec["walled"] = [name for name, _tg in goals]
         if rec["walled"]:
             rec["status"] = "walled"
-        for kk in ("length_mm", "priced_mm", "priced_other_mm"):
-            rec[kk] = round(rec[kk], 3)
+        for kk in ("length_mm", "priced_mm", "priced_other_mm", "victim_mm"):
+            if kk in rec:
+                rec[kk] = round(rec[kk], 3)
         return rec, tracks, vias
 
     def run_all(seq):

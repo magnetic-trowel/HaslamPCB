@@ -159,7 +159,7 @@ def _pads_on(fp, net):
 
 
 def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
-          aim="nearest", margin=None, bootstrap=False):
+          aim="nearest", margin=None, bootstrap=False, driven=False):
     """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
 
     aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
@@ -172,7 +172,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     """
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
-    members = _order(cell, movable(board, cell, info, bootstrap=bootstrap))
+    members = _order(cell, movable(board, cell, info, bootstrap=bootstrap, driven=driven))
     notes = dict(unplaced=[], roles={})
     if not members:
         return {}, notes
@@ -189,9 +189,39 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     ac = _court(anchor, anchor.x, anchor.y, anchor.rot) if anchor else None
     if ac is not None and ac.geom_type == "MultiPolygon":
         ac = ac.convex_hull
-    a_vin = _pads_on(anchor, vin) if anchor else []
-    a_gnd = _pads_on(anchor, gnd) if anchor else []
-    a_sw = _pads_on(anchor, sw) if anchor else []
+    a_ctl = anchor                         # the controller: its own pins (bootstrap, drive) stay its own
+    ac_ctl = ac
+    # the part whose pins the loop's members are posed at: the anchor, or, for a controller outside the hot loop (no
+    # switch-node pin: it drives external switches), the high-side switch, at its pose once posed (role "driven")
+    hi = by.get((cell.get("switches") or {}).get("high"))
+    pin_part = anchor
+    if anchor is not None and not _pads_on(anchor, sw) and hi is not None and hi is not anchor and _pads_on(hi, sw):
+        pin_part = hi
+    pin_moves = pin_part is not anchor and pin_part in members
+
+    class _P:                             # a pad of the pin part at its posed place
+        def __init__(self, p, xy):
+            self.number, self.net, self.x, self.y, self.lx, self.ly = p.number, p.net, xy[0], xy[1], p.lx, p.ly
+
+    class _C:
+        def __init__(self, x, y):
+            self.x, self.y = x, y
+
+    def pins(st):
+        """(centre, courtyard, vin pads, gnd pads, sw pads) of the pin part as it stands in state `st`."""
+        if pin_part is None:
+            return None, None, [], [], []
+        if pin_part is anchor or not pin_moves or pin_part.uuid not in st["out"] or pin_part.uuid in st["kept"]:
+            c = _court(pin_part, pin_part.x, pin_part.y, pin_part.rot)
+            c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
+            return pin_part, c, _pads_on(pin_part, vin), _pads_on(pin_part, gnd), _pads_on(pin_part, sw)
+        x, y, r, side = st["out"][pin_part.uuid]
+        c = _court(pin_part, x, y, r)
+        c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
+        pp = {n: [_P(p, transform.pad_xy(pin_part, p, x, y, r, side)) for p in pin_part.pads if p.net == n]
+              for n in (vin, gnd, sw)}
+        return _C(x, y), c, pp[vin], pp[gnd], pp[sw]
+    has_sw = bool(pin_part is not None and _pads_on(pin_part, sw))
     inc = set(cell.get("caps") or []) | set(cell.get("input_caps") or [])
     rect = {v for kk, v in (cell.get("switches") or {}).items() if kk in ("low", "rectifier") and v}
     outc = set(cell.get("output_caps") or [])
@@ -201,8 +231,25 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     notes["operating_point"] = op
 
     # each member's targets from the state of the members placed before it: fn(st) -> (role, targets, ray) or None
+    def f_drv(fp):
+        def fn(st):
+            # a switch the controller drives: its drive pad (gate) at the controller's drive pin, pushed out along
+            # the pin's normal, its stage-net pads beyond it (the gate loop as short as the pinout allows); the
+            # loop's other members are then posed at its pins
+            gp = [p for p in fp.pads if p.net and p.net not in set(info["nets"]) and _pads_on(a_ctl, p.net)]
+            sp = [p for p in fp.pads if p.net in (vin, sw)]
+            if not (gp and sp and a_ctl is not None):
+                return None
+            ap = _pads_on(a_ctl, gp[0].net)[0]
+            nx, ny = _outward(a_ctl, ap)
+            tg = _exit(ac_ctl, ap.x, ap.y, nx, ny, cu_clear + 0.5 * _pad_w(gp[0])[1])
+            span = math.dist((gp[0].lx, gp[0].ly), (sp[0].lx, sp[0].ly))
+            return "driven", {gp[0].number: tg, sp[0].number: (tg[0] + nx * span, tg[1] + ny * span)}, (nx, ny)
+        return fn
+
     def f_rect(fp):
         def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
             ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
             if not (ps and pg and a_sw):
                 return None
@@ -224,12 +271,23 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
 
     def f_cin(fp):
         def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
             out = st["out"]
             i = st["n_cin"]
             st["n_cin"] += 1
             pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
-            if not (pv and pg and a_vin and a_gnd):
+            rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+                  and u not in st["kept"] for p in by[u].pads if p.net == gnd]
+            if not (pv and pg and a_vin and (a_gnd or rg)):
                 return None
+            if not a_gnd:
+                # the pin part has no ground pin (an external high-side switch): the loop closes on the rectifier's
+                # ground pad
+                av = a_vin[0]
+                nx, ny = _outward(anchor, av)
+                g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+                tv = _exit(ac, av.x, av.y, nx, ny, g)
+                return "input_cap", {pv[0].number: tv, pg[0].number: min(rg, key=lambda q: math.dist(q, tv))}, (nx, ny)
             # the controller's VIN/PGND pin pairs, closest first (a cap bridges a pair; on a QFN they can sit on
             # different sides, and only a close pair is reachable by one cap); with cin_split, cap i takes the i-th
             # closest pair
@@ -266,6 +324,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
 
     def f_ind(ind):
         def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
             ps, po = _pads_on(ind, sw), [p for p in ind.pads if p.net and p.net != sw]
             if not (ps and po and a_sw):
                 return None
@@ -323,7 +382,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
                 return None
             nx, ny = _outward(anchor, ab[0])
             tb = _exit(ac, ab[0].x, ab[0].y, nx, ny, cu_clear + 0.5 * _pad_w(pb[0])[1])
-            near = [(q.x, q.y) for q in a_sw] + list(st["placed_pads"].get(sw) or [])
+            near = [(q.x, q.y) for q in pins(st)[4]] + list(st["placed_pads"].get(sw) or [])
             span = math.dist((ps[0].lx, ps[0].ly), (pb[0].lx, pb[0].ly))
             if near:
                 q = min(near, key=lambda c: math.dist(c, tb))
@@ -335,10 +394,11 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             return "bootstrap", {pb[0].number: tb, ps[0].number: ts}, (nx, ny)
         return fn
 
-    plan = [(fp, f_rect(fp)) for fp in members if fp.uuid in rect]
+    plan = [(pin_part, f_drv(pin_part))] if pin_moves else []
+    plan += [(fp, f_rect(fp)) for fp in members if fp.uuid in rect]
     plan += [(fp, f_cin(fp)) for fp in members if fp.uuid in inc]
     ind = by.get(cell.get("inductor"))
-    if ind is not None and ind in members and a_sw:
+    if ind is not None and ind in members and has_sw:
         plan.append((ind, f_ind(ind)))
     plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
     plan += [(fp, f_boot(fp)) for fp in members if fp.uuid == cell.get("bootstrap_cap")]     # after the power parts
