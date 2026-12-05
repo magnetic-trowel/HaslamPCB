@@ -23,7 +23,7 @@ from fetch import load_rows  # noqa: E402
 
 MAX_CHARS = 4000
 DROP = re.compile(
-    r"licen[cs]|install|build(ing)? (the )?(firmware|software|code)|compil|flash(ing)?\b|firmware|software|"
+    r"\b(?:licen[cs]|install|build(ing)? (the )?(firmware|software|code)|compil|flash(ing)?\b|firmware|software|"
     r"contribut|changelog|change log|history|credits?|acknowledg|thanks|support|donat|sponsor|patreon|"
     r"where to buy|\bbuy\b|purchase|order(ing)?\b|shop|\bstore\b|jlcpcb|pcbway|gerber|fabricat|manufactur|"
     r"assembl|solder|bom\b|bill of materials|getting started|setup|set up|usage|how to use|programming|upload|"
@@ -32,12 +32,12 @@ DROP = re.compile(
     r"video|press|media|social|community|discord|license|copyright|repository (structure|layout|contents)|"
     r"folder|directory|files?\b|structure|table of contents|contents|toc\b|release|download|version|revision history|"
     r"case|enclosure|3d print|keymap|qmk|zmk|vial|via\b|test(ing)?\b|debug|troubleshoot|example|code|library|"
-    r"api\b|dependencies|requirements|prerequisites|tools?\b|kicad|footprints?|symbols?|libraries",
+    r"api\b|dependencies|requirements|prerequisites|tools?\b|kicad|footprints?|symbols?|libraries)\b",
     re.I)
-KEEP = re.compile(r"about|overview|description|introduction|intro\b|summary|features?|specs?|specification|"
+KEEP = re.compile(r"\b(?:about|overview|description|introduction|intro\b|summary|features?|specs?|specification|"
                   r"hardware|circuit|schematic|design|board|pcb|what is|what it|purpose|function|"
                   r"how it works|theory|principle|block diagram|architecture|details|technical|electrical|"
-                  r"power|interface|pinout|connectors?|components|parts", re.I)
+                  r"power|interface|pinout|connectors?|components|parts)\b", re.I)
 
 
 # ---------------------------------------------------------------------------
@@ -100,9 +100,16 @@ def sections(text: str) -> list[tuple[int, str, str]]:
     return out
 
 
+CJK = r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"
+
+
+def nwords(text: str) -> int:
+    """Latin/Cyrillic/Greek words plus CJK characters / 2 (about one word per two characters)."""
+    return len(re.findall(r"[^\W\d_]{2,}", re.sub(CJK, " ", text))) + len(re.findall(CJK, text)) // 2
+
+
 def useful(body: str) -> bool:
-    words = re.findall(r"[A-Za-z]{2,}", body)
-    return len(words) >= 4
+    return nwords(body) >= 4
 
 
 def describe(text: str, board_hint: str | None = None, max_chars: int = MAX_CHARS) -> tuple[str, str | None]:
@@ -120,7 +127,7 @@ def describe(text: str, board_hint: str | None = None, max_chars: int = MAX_CHAR
             dropping_level = None
         if dropping_level is not None:
             continue
-        if lvl and DROP.search(h) and not KEEP.search(h):
+        if lvl > 1 and DROP.search(h) and not KEEP.search(h):
             dropping_level = lvl
             continue
         if not useful(body):
@@ -163,6 +170,8 @@ def page_text(kind: str, raw: str, link_kind: str | None = None) -> tuple[str, s
         m = soup.find("meta", attrs=sel)
         if m and m.get("content"):
             meta = html.unescape(m["content"]).strip()
+            if re.fullmatch(r"(GitLab( Community| Enterprise)? Edition|Gitea.*|Forgejo.*|Codeberg.*)", meta, re.I):
+                meta = None
             break
     t = soup.find("meta", attrs={"property": "og:title"})
     title = t["content"].strip() if t and t.get("content") else (soup.title.string.strip() if soup.title and soup.title.string else None)
@@ -227,7 +236,7 @@ def page_text(kind: str, raw: str, link_kind: str | None = None) -> tuple[str, s
 # ---------------------------------------------------------------------------
 
 def grade(text: str, specific: bool) -> str:
-    w = len(re.findall(r"[A-Za-z]{2,}", text))
+    w = nwords(text)
     if w >= 120 and specific:
         return "rich"
     if w >= 60:
@@ -338,6 +347,24 @@ def main() -> None:
                                     rec["board_text"] = m
                         rec["board_specific"] = pcbs_per_repo[r["repo"]] == 1 or bool(rec["board_text"])
                         rec["sources"].append(pg["url"])
+            if r["source"] == "github":
+                o, n = urlparse(r["repo"]).path.strip("/").split("/")[:2]
+                dp = work / "deep" / o / f"{n.removesuffix('.git')}@{(r['commit'] or 'HEAD')[:12]}.json"
+                if dp.exists():
+                    dd = json.loads(dp.read_text())
+                    chunks = []
+                    for path in dd["docs"].get(r["pcb_path"], []):
+                        fi = dd["files"].get(path, {})
+                        raw = read_cache(fi.get("cache"))
+                        if not raw:
+                            continue
+                        clean = clean_rst(raw) if path.lower().endswith(".rst") else clean_markdown(raw)
+                        txt, _ = describe(clean, stem, 2000)
+                        if nwords(txt) >= 8:
+                            chunks.append(f"[{path}]\n{txt}")
+                            rec["sources"].append(fi["url"])
+                    if chunks:
+                        rec["other_docs_text"] = "\n\n".join(chunks)[:MAX_CHARS]
             lp = work / "links" / f"{r['id']}.json"
             if lp.exists():
                 lk = json.loads(lp.read_text())
@@ -350,11 +377,11 @@ def main() -> None:
                         rec["sources"].append(lk["url"])
                         if not rec["title"] or rec["title"].lower() in ("readme", stem.lower()):
                             rec["title"] = ltitle
-            all_text = " ".join(x for x in (rec["summary"], rec["board_text"], rec["repo_text"],
+            all_text = " ".join(x for x in (rec["summary"], rec["board_text"], rec["repo_text"], rec.get("other_docs_text"),
                                             (rec.get("product_page") or {}).get("text")) if x)
             if rec.get("product_page") and pcbs_per_repo[r["repo"]] == 1:
                 rec["board_specific"] = True
-            rec["words"] = len(re.findall(r"[A-Za-z]{2,}", all_text))
+            rec["words"] = nwords(all_text)
             rec["grade"] = grade(all_text, rec["board_specific"])
             stats[rec["grade"]] = stats.get(rec["grade"], 0) + 1
             fo.write(json.dumps(rec, ensure_ascii=False) + "\n")

@@ -30,7 +30,7 @@ GITEA = {"codeberg.org", "hub.allspice.io", "git.frzn.dev", "gitea.osmocom.org",
          "git.defproc.co.uk"}
 GITLAB = {"gitlab.com", "gitlab.cern.ch", "gitlab.cba.mit.edu", "source.mnt.re", "source.puri.sm",
           "openbeagle.org", "gitlab.kit.edu", "gitlab.awi.de", "gitlab.postmarketos.org"}
-SKIP_HOSTS = {"git.sr.ht"}  # robots.txt policy: nothing used to feed a machine-learning model
+SKIP_HOSTS = {"git.sr.ht", "openbeagle.org"}  # sr.ht robots.txt: no ML datasets; openbeagle: Anubis anti-AI-scraper wall
 DELAY = {"zenodo.org": 10.0}
 
 
@@ -61,6 +61,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
     ap.add_argument("manifests", nargs="+")
+    ap.add_argument("--skip-host", action="append", default=[], help="host that refused us (429): leave it for a later run")
     a = ap.parse_args()
     work = Path(a.work)
     f = Fetcher(work)
@@ -103,7 +104,7 @@ def main() -> None:
         print(f"{h}: {len(by_host[h])} rows done", flush=True)
 
     with ThreadPoolExecutor(6) as ex:  # different hosts in parallel; each host serialised
-        list(ex.map(do_host, sorted(by_host)))
+        list(ex.map(do_host, sorted(h for h in by_host if h not in a.skip_host)))
 
 
 if __name__ == "__main__":
