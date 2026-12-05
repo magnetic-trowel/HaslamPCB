@@ -1159,8 +1159,6 @@ def _grounds(nl: Netlist, roles: Roles):
             evs.append(ev('netclass', f"net class '{nv.netclass}' names ground", STRONG))
         elif 'GND' in cls:
             evs.append(ev('netclass', f"net class '{nv.netclass}'", MODERATE))
-        if nl.zone_layers.get(net):
-            evs.append(ev('zone', f"pour on {nl.zone_layers[net]} layer(s)", 0.5))
         if PWR_NET.search(s) and not GND_ANY.search(s):
             evs.append(ev('name', f"name '{s}' matches a rail pattern", -STRONG))
         elif not GND_ANY.search(s) and V.net_voltage(net):
@@ -1653,7 +1651,7 @@ def _rails(nl: Netlist, roles: Roles):
             sfx = None
         # ... unless the net carries bulk evidence a signal never has (TYPE_C_UART_5V: 5 caps, a pour)
         if sfx and (CTRL_NET.search(sfx.group(1)) or name_iface(sfx.group(1))[0] or CLOCK_NET.search(sfx.group(1))) \
-                and not (len(roles.caps_to.get(net, [])) >= 2 or nl.zone_layers.get(net)):
+                and not len(roles.caps_to.get(net, [])) >= 2:
             name = False
         sfx = sfx and LOGIC_SUFFIX.search(s)
         weak = bool(PWR_WEAK.search(s)) and not sigw
@@ -1711,16 +1709,37 @@ def _rails(nl: Netlist, roles: Roles):
             if o and (roles.caps_to.get(o) or PWR_NET.search(nl.nets[o].short)):
                 evs.append(ev('topology', f"supply input: feeds '{nl.nets[o].short}' through {roles.parts[feed[0].ref].kind} {feed[0].ref}", MODERATE))
                 fed_rail = True
+        elif feed and (p_in or name_pin_in) and caps:
+            # an unnamed net (Net-(D2-K)) that carries a part's supply pin and a capacitor to ground, behind a series
+            # diode, fuse or bead: the supply path of that part (a converter's input behind its reverse or OR-ing
+            # diode or its fuse). The circuit says so; whether its copper is tracks or a pour says nothing
+            o = nl.other_net(nl.parts[feed[0].ref], net)
+            if o and o not in g:
+                evs.append(ev('topology', f"supply pin {(p_in or name_pin_in)[0].label} fed from '{nl.nets[o].short}' through "
+                                          f"{roles.parts[feed[0].ref].kind} {feed[0].ref}", MODERATE))
+                fed_rail = True
         ind_out = [d for d in roles.switch_nodes.values() if d.get('kind') == 'inductor' and any(
             net in nl.parts[i].nets for i in d['inductors'])]
         if ind_out:
             evs.append(ev('topology', f"output side of power inductor {ind_out[0]['inductors'][0]}", STRONG))
-        if nl.zone_layers.get(net):
-            evs.append(ev('zone', f"pour on {nl.zone_layers[net]} layer(s)", 1.0))
+        # the other way a converter delivers: through its rectifier. A diode from a recognised switch node to a net
+        # with a capacitor to ground is a boost's, flyback's or inverter's output (a buck's catch diode goes to ground,
+        # a bootstrap diode to a capacitor on the switch node: neither is this). The net is a converter cell's own
+        # power net by the circuit, named or not
+        rect_out = [p for p in pins if roles.parts[p.ref].kind == 'diode' and roles.parts[p.ref].subtype not in
+                    ('tvs', 'esd_array', 'zener', 'led') and len(nl.parts[p.ref].nets) == 2
+                    and nl.other_net(nl.parts[p.ref], net) in roles.switch_nodes] if caps else []
+        if rect_out:
+            evs.append(ev('topology', f"rectified output of switch node "
+                                      f"'{nl.nets[nl.other_net(nl.parts[rect_out[0].ref], net)].short}' through diode "
+                                      f"{rect_out[0].ref}", STRONG))
+        # no evidence from how the net's copper is drawn (a pour): a net's role is the circuit's, and two layouts of
+        # one circuit must read alike. A pour on a converter's input net made it a rail at its source's voltage where
+        # the same net in tracks was a signal with none: one cell judged on two bus voltages (3.6x in overshoot bound)
         conns = [p for p in pins if roles.parts[p.ref].kind in ('connector', 'battery')]
         if conns and (name or weak):
             evs.append(ev('topology', f"on connector {conns[0].ref}", 0.5))
-        powered = bool(p_out or reg_out or p_in or ind_out or name_pin_in or fed_rail)
+        powered = bool(p_out or reg_out or p_in or ind_out or rect_out or name_pin_in or fed_rail)
         own_supply_pins = [p for p in p_in + name_pin_in if p.fn]      # named so by the part, not by this net
         if sigw and not (p_out or reg_out or ind_out or own_supply_pins):
             evs.append(ev('name', f"signal word '{sigw}' in name '{s}' and no supply source or supply pin "
@@ -1739,12 +1758,21 @@ def _rails(nl: Netlist, roles: Roles):
                    and not CTRL_SUFFIX.search(p.fn)]
         if con_sup:
             evs.append(ev('pinfunction', f"connector supply pin {con_sup[0].label}", MODERATE))
+            # a power entry: a connector's or battery's supply pin whose net goes on through a series protection part
+            # (a reverse or OR-ing diode, a fuse, a bead; a battery's reverse-polarity transistor). The circuit makes
+            # it a supply net; a pour on it was what recognised these before
+            ser = feed or [p for p in pins if roles.parts[p.ref].kind == 'transistor'
+                           and roles.parts[con_sup[0].ref].kind == 'battery']
+            if ser and not fed_rail:
+                evs.append(ev('topology', f"power entry: {con_sup[0].label} through series "
+                                          f"{roles.parts[ser[0].ref].kind} {ser[0].ref}", MODERATE))
+                fed_rail = powered = True
         # a supply pin wired straight to a connector pin: the supply enters there (a module's VDDPA or VDDE on a
         # breakout board's header)
         con_fed = bool(conns) and bool(p_in or name_pin_in) and not (p_out or reg_out) and not CTRL_NET.search(s)
         if con_fed:
             evs.append(ev('topology', f"supply pin {(p_in or name_pin_in)[0].label} fed from connector {conns[0].ref}", MODERATE))
-        if len(pins) <= 2 and not nl.zone_layers.get(net) and not (p_out or reg_out) and not ((powered_pins(pins) or name or con_sup) and caps) \
+        if len(pins) <= 2 and not fed_rail and not (p_out or reg_out) and not ((powered_pins(pins) or name or con_sup) and caps) \
                 and not (feed and (name or weak)) and not con_fed:
             evs.append(ev('count', f"only {len(pins)} pin(s)", -1.5))
         if SENSE_NAME.search(s) and not (p_out or reg_out or ind_out):
@@ -1760,7 +1788,7 @@ def _rails(nl: Netlist, roles: Roles):
                 evs.append(ev('topology', f"{roles.parts[filt[0].ref].kind} {filt[0].ref} from '{nl.nets[o].short}' with capacitors on both "
                                           f"sides (filtered supply branch)", MODERATE))
                 powered = True
-        strong = name or powered or len(caps) >= 2 or bool(nl.zone_layers.get(net)) or (vname is not None and len(caps) >= 1)
+        strong = name or powered or len(caps) >= 2 or (vname is not None and len(caps) >= 1)
         if SENSE_NAME.search(s) and not (p_out or reg_out or ind_out):
             strong = False
         if rail_cls:
