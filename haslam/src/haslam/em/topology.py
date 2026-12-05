@@ -188,7 +188,8 @@ def check(bm, repair=True, log=None):
             joins.append(dict(net=net_of.get(by_cluster[min(cls)][0], "?"), piece=pc, items=groups))
     bridged, not_bridged = [], []
     if repair and splits:
-        bridged, not_bridged = _bridge(m, comp, splits)
+        with_items = {int(comp[c]) for cs in cells.values() for c in cs}
+        bridged, not_bridged = _bridge(m, comp, splits, with_items)
     for s in splits:
         s.pop("cluster", None)
     nets = {net_of.get(its[0]) for its in by_cluster.values()}
@@ -204,16 +205,24 @@ def _name(it):
     return it[1] if it[0] == "pad" else f"via#{it[1]}"
 
 
-def _bridge(m, comp, splits):
+def _bridge(m, comp, splits, with_items=()):
     """Join each split cluster's raster pieces, nearest first (a spanning tree), by lumped bridges between the
-    pieces' nearest cells."""
+    pieces' nearest cells, none longer than the limit. The net's raster pieces that hold no pad or via
+    (`with_items`: the pieces that do) are stepping stones: a track that lost cells in two places is three
+    pieces, the middle one without an item, and its ends, each a short gap from the middle, are far from each
+    other. A bridge is kept only if it lies on a path between two of the cluster's own pieces."""
     from scipy.spatial import cKDTree
     from .mesh import Mesh
     p = m.pitch
+    lim = MAX_BRIDGE_MM + 2 * p
     zc = np.array([l.z + l.t / 2 for l in m.layers])
     done, refused = [], []
     for s in splits:
-        pcs = s["pieces"]
+        own = list(s["pieces"])
+        stones = []
+        if s["net"] in m.nets:
+            stones = sorted({int(c) for c in np.unique(comp[m.lab == m.nets.index(s["net"])])} - set(with_items) - set(own))
+        pcs = own + stones
         pts, idx = {}, {}
         for pc in pcs:
             ll, jj, ii = np.nonzero(comp == pc)
@@ -221,26 +230,48 @@ def _bridge(m, comp, splits):
             # in-plane distance first; a layer change counts only to break ties toward the same layer
             pts[pc] = np.c_[m.x0 + (ii + 0.5) * p, m.y0 + (jj + 0.5) * p, Z_TIE * zc[ll]]
         trees = {pc: cKDTree(pts[pc]) for pc in pcs}
-        edges = []
+        edges, far = [], {}
         for a in range(len(pcs)):
             for c in range(a + 1, len(pcs)):
                 pa, pb = pcs[a], pcs[c]
                 small, big = (pa, pb) if len(pts[pa]) <= len(pts[pb]) else (pb, pa)
                 d, k = trees[big].query(pts[small])
                 q = int(np.argmin(d))
-                edges.append((float(d[q]), small, q, big, int(k[q])))
-        dsu = _DSU()
-        for d, a, qa, c, qc in sorted(edges):
-            if dsu.find(a) == dsu.find(c):
-                continue
-            dsu.union(a, c)
+                dxy = float(np.hypot(*(pts[small][q][:2] - pts[big][int(k[q])][:2])))
+                if dxy <= lim:
+                    edges.append((float(d[q]), small, q, big, int(k[q])))
+                elif a < len(own) and c < len(own):
+                    far[(pa, pb)] = (dxy, small, q)
+        dsu, tree = _DSU(), []
+        for e in sorted(edges):
+            if dsu.find(e[1]) != dsu.find(e[3]):
+                dsu.union(e[1], e[3])
+                tree.append(e)
+        while True:                                   # drop the bridges that only reach a stepping stone
+            deg = {}
+            for e in tree:
+                deg[e[1]] = deg.get(e[1], 0) + 1
+                deg[e[3]] = deg.get(e[3], 0) + 1
+            keep = [e for e in tree if not any(deg[x] == 1 and x not in own for x in (e[1], e[3]))]
+            if len(keep) == len(tree):
+                break
+            tree = keep
+        # the cluster's pieces no chain of short bridges joins: one report per group left apart, at its nearest gap
+        groups = {}
+        for pc in own:
+            groups.setdefault(dsu.find(pc), []).append(pc)
+        roots = sorted(groups)
+        for g in roots[1:]:
+            gaps = [v for (pa, pb), v in far.items() if (dsu.find(pa) == g) != (dsu.find(pb) == g)]
+            if gaps:
+                dxy, small, q = min(gaps, key=lambda v: v[0])
+                refused.append(dict(net=s["net"], gap_mm=round(dxy, 3), at=_xy(m, tuple(int(x[q]) for x in idx[small])),
+                                    items=s["items"][:6]))
+        for _, a, qa, c, qc in tree:
             ca = tuple(int(x[qa]) for x in idx[a])
             cb = tuple(int(x[qc]) for x in idx[c])
             d = float(np.hypot(*(pts[a][qa][:2] - pts[c][qc][:2])))
             dz = abs(zc[ca[0]] - zc[cb[0]])
-            if d > MAX_BRIDGE_MM + 2 * p:
-                refused.append(dict(net=s["net"], gap_mm=round(d, 3), at=_xy(m, ca), items=s["items"][:6]))
-                continue
             n = len(m.terminals)
             ta = _cell_terminal(m, f"topo:{n}:a", ca)
             tb = _cell_terminal(m, f"topo:{n}:b", cb)
