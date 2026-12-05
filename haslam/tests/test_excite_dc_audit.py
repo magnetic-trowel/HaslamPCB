@@ -96,3 +96,22 @@ def test_a_rail_fed_by_two_cells_is_capped_at_both_cells_range():
     cv = corner(pl, P, D={"cell:c1": 1 / 12, "cell:c2": 1 / 12})
     assert DC.load_currents(pl, cv)[0] == pytest.approx(3.0)
     assert injections(pl, cv)["J1.1"] == pytest.approx(3.0 / (12 * 0.9))
+
+
+def test_a_parts_stated_current_is_not_shared_with_a_rail_it_only_senses():
+    """An MCU with VDD on 3V3 and a VBUS-detect input on 5V is no load on 5V, yet 5V took half its stated 0.1 A:
+    the 3V3 load carried 0.05 A and the rest was in no load."""
+    pads = {"J1": [("1", "5V", "passive", ""), ("2", "GND", "passive", "")],
+            "U1": [("1", "5V", "power_in", "VIN"), ("2", "3V3", "power_out", "VOUT"), ("3", "GND", "power_in", "GND")],
+            "U2": [("1", "3V3", "power_in", "VDD"), ("2", "GND", "power_in", "VSS"), ("3", "5V", "input", "PA9")]}
+    kind = {"J1": ("connector", "power"), "U1": ("ic", "regulator_linear"), "U2": ("ic", "mcu")}
+    nets = {"5V": dict(role="rail", volts=5.0, source={"part": "uJ1"}),
+            "3V3": dict(role="rail", volts=3.3, source={"part": "uU1"}), "GND": GND}
+    pl, P = build(pads, kind, nets, facts={"parts": {"U2": {"I_A": 0.1}}})
+    inj = injections(pl, corner(pl, P))
+    assert [(l["rail"], l["part_share"]) for l in pl.loads if l["ref"] == "U2"] == [("3V3", 1.0)]
+    assert -inj["U2.1"] == pytest.approx(0.1) and inj["J1.1"] == pytest.approx(0.1)
+    # a part with supply pins on two rails still shares by pads
+    pads["U2"] = [("1", "3V3", "power_in", "VDD"), ("2", "GND", "power_in", "VSS"), ("3", "5V", "power_in", "VDDA")]
+    pl, P = build(pads, kind, nets, facts={"parts": {"U2": {"I_A": 0.1}}})
+    assert sorted((l["rail"], l["part_share"]) for l in pl.loads if l["ref"] == "U2") == [("3V3", 0.5), ("5V", 0.5)]
