@@ -324,6 +324,12 @@ DEFAULTS = dict(
                                    # (3 mm): a width source other than the net class, for boards whose classes
                                    # were never sized for current (width-beyond-class, 2026-11-29). 0: off (class
                                    # widths as before). 3 = power_copper's current_margin.
+    width_drop=1,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
+                                   # (haslam.physics.distribution.rail_widths: the evaluator's DC plan, rail chains
+                                   # through series parts) for its drop budget on this placement: one current density
+                                   # dV / (R_s L_max) in all its nets, at least the heat width; within its rule limits
+                                   # and power_copper's current_cap. 0: off. On by default since pdist-pd4 (routed
+                                   # rail drop x0.35, failing rail nets 53 -> 19 on 71 boards).
     width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
                                    # roles) at least this x its class width, within its rule limits: corpus humans draw
                                    # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
@@ -431,6 +437,9 @@ DEFAULTS = dict(
     power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
                                    # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
                                    # experiment plx-bulk-pull (obd-solar FRICTION #54)
+    distribution=1,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
+                                   # the drop budget, sum of I d^2 against the free width's reach (PD1). On by
+                                   # default since pdist-pd4; 0: off.
 )
 
 
@@ -603,6 +612,26 @@ def current_widths(board_path, opts, copper):
     return {n: {l: min(cap, PC.ipc_width(margin * a, external=l in outer)) for l in copper} for n, a in amps.items()}
 
 
+def drop_widths(board_path, opts, copper):
+    """{net: {layer: mm}}: the drop width of each rail the distribution term prices (width_drop), {} when off."""
+    if not float(setting("width_drop", board_path, opts)) or board_path is None:
+        return {}
+    from . import power_copper as PC
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.circuit.brief import build
+        from haslam.physics.distribution import rail_widths
+        from haslam.physics.place_terms import Terms
+        from haslam.physics.priors import Knobs
+        board = load(board_path)
+        T = Terms(board, build(board), knobs=Knobs(distribution=True, jit='off'))
+        need = rail_widths(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
+    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+        return {}
+    cap = PC.DEFAULTS["current_cap"]
+    return {n: {l: min(cap, w) for l in copper} for n, w in need.items()}
+
+
 def role_nets(board_path, opts):
     """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
     width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
@@ -651,6 +680,8 @@ def plan(info, board_path, opts=None):
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
+    for n, ws in drop_widths(board_path, opts, cu).items():
+        by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
     for net in nets:
