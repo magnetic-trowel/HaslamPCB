@@ -78,3 +78,18 @@ path = "tools/research/llm-design/synth/src/haslamsynth/fab/jlc_cpl_rotations.cs
 precedence = "override"
 SPDX-FileCopyrightText = "Benny Megidish and Fabrication-Toolkit contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+# Board-description index we generate (no upstream text): CDLA-Permissive-2.0.
+[[annotations]]
+path = "tools/research/board-descriptions/out/index.jsonl"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 HaslamPCB contributors"
+SPDX-License-Identifier = "CDLA-Permissive-2.0"
+
+# Upstream README/product-page text of permissive-tier boards: each record keeps its own licence,
+# repo, commit and source URLs (see LICENSES/LicenseRef-Upstream-Per-Record.txt).
+[[annotations]]
+path = ["tools/research/board-descriptions/out/permissive.jsonl.gz", "tools/research/board-descriptions/out/candidate-briefs/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of each upstream repository named in the record"
+SPDX-License-Identifier = "LicenseRef-Upstream-Per-Record"
