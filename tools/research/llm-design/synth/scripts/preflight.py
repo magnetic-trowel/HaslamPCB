@@ -24,7 +24,9 @@ Checks, each PASS / FAIL / WARN with the fix:
   SKIP when this haslam has no such command)
 - probe (--probe): `haslam place` for 60 s (its "relations: N of M met" line) and `haslam.route.cli route` for
   120 s on a copy, so a rule that blocks routing shows up as `blocked:` lines in minutes, not after a campaign;
-  probe.route prints how many connections the probe routed and how many KiCad still finds open
+  probe.route prints how many connections the probe routed and names each blocked one (pads, net, why);
+  probe.place names each unmet relation by origin (requested, design, auto) and WARNs when a requested or design
+  relation is unmet; "conflicts" are relations haslam proved cannot all hold, or traded for physics terms
 Exit status 0 when nothing FAILs (SKIP and WARN do not fail).
 """
 from __future__ import annotations
@@ -257,7 +259,11 @@ def probe(board):
             return
         rel = next((ln.split("relations:", 1)[1].strip() for ln in (r.stdout + r.stderr).splitlines()
                     if "relations:" in ln), None)
-        rec("probe.place", "PASS", "placed in 60 s" + (f"; relations: {rel[:200]}" if rel else ""))
+        side = _load(Path(str(placed) + ".haslam.json"))
+        status, msg = relations_verdict(rel, _load(board.with_suffix(".haslam_intent.json")), side)
+        rec("probe.place", status, "placed in 60 s" + (f"; {msg}" if msg else ""),
+            "a relation that restates a requirement and stays unmet in a 60 s probe needs room or a different "
+            "relation: read the conflicts above, then `haslam place` for longer (S6b smoke) before the campaign")
         total = open_connections(placed)
         t0 = time.monotonic()
         r = run([sys.executable, "-m", "haslam.route.cli", "route", str(placed), str(routed), "--time", "120"],
@@ -268,7 +274,8 @@ def probe(board):
         summ = next((ln for ln in lines if "connections the rules block" in ln), None)
         left = open_connections(routed) if routed.exists() else None
         rec("probe.route", "PASS" if not rules else "WARN",
-            probe_line(total, left, secs, summ.split("blocked:", 1)[-1].strip()[:160] if summ else None)
+            probe_line(total, left, secs, summ.split("blocked:", 1)[-1].strip()[:160] if summ else None,
+                       blocked_names(lines))
             + ("".join("\n     " + ln.split("blocked:", 1)[-1].strip()[:180] for ln in rules[:8])),
             "a rule-blocked connection is a rule to fix before the campaign")
     finally:
@@ -309,15 +316,82 @@ def check_priors(board):
         "state their supply current (part-card haslam=, or d.haslam.part(REF, I_A=...)) so physics prices facts")
 
 
-def probe_line(total, left, secs, blocked):
-    """'routed N/M connections in T s; blocked: ...' (FRICTION.md #25: the old line printed the diagnosis's own
-    seconds, which read like the probe's time, and no routed count). M is KiCad's unconnected count of the placed
-    board, N what routing removed from it."""
+def probe_line(total, left, secs, blocked, names=None):
+    """'routed N/M connections in T s; blocked: ...: <pads> <net> (rule), ...' (FRICTION.md #25: the old line printed
+    the diagnosis's own seconds, which read like the probe's time, and no routed count; dcdc-50v-buck F19: it named no
+    blocked connection). M is KiCad's unconnected count of the placed board, N what routing removed from it."""
     if total is None or left is None:
         head = f"route ran {secs:.0f} s (connection counts unavailable: DRC did not run or no routed board)"
     else:
         head = f"routed {max(total - left, 0)}/{total} connections in {secs:.0f} s"
-    return head + f"; blocked: {blocked or 'nothing (no connection left open, or no diagnosis line)'}"
+    shown = ", ".join(names[:6]) + (f", +{len(names) - 6} more" if len(names) > 6 else "") if names else ""
+    return (head + f"; blocked: {blocked or 'nothing (no connection left open, or no diagnosis line)'}"
+            + (f": {shown}" if shown else ""))
+
+
+def blocked_names(lines):
+    """'<pads> <net> (rule|congestion|...)' of each per-connection line of haslam.route.blocked ('blocked: U1.2
+    /BUCK/EN: clearance to pad ...'), in order; the count line is skipped."""
+    out = []
+    for ln in lines:
+        body = ln.split("blocked:", 1)[-1].strip()
+        if "connections the rules block" in body or body.startswith("diagnosis failed") or ": " not in body:
+            continue
+        who, what = body.split(": ", 1)
+        kind = ("congestion" if what.startswith("congestion") else "fixed copper" if "input's own copper" in what
+                else "geometry" if what.startswith("no path") else "rule")
+        out.append(f"{who} ({kind})")
+    return out
+
+
+def _load(p):
+    try:
+        return json.loads(Path(p).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+CONFLICTS = ("conflicts = relations haslam proved cannot all hold on this board (before placing: e.g. more parts "
+             "asked `tight` to one pin than fit around it) or traded away for the physics place terms "
+             "(relations_vs_physics)")
+
+
+def relations_verdict(rel, intent, report=None):
+    """(PASS|WARN, message) of the probe placement's relations line ('4 of 5 met; unmet [...]; conflicts [...]').
+    Each unmet relation is named with where it came from in the intent: requested (restates a requirement), design
+    (the designer's), auto (the build's decoupling nears). WARN when a requested or design relation is unmet
+    (dcdc-50v-buck F13: PASS with 0 of 5 met). Conflicts are explained, with haslam's reason from the placement
+    report's relation_conflict hazards when it wrote one (F14)."""
+    if not rel:
+        return "PASS", ""
+    unmet = _ids(rel, "unmet")
+    conflicts = _ids(rel, "conflicts")
+    by = {r.get("id"): r for r in (intent or {}).get("relations") or [] if isinstance(r, dict)}
+
+    def origin(i):
+        r = by.get(i) or {}
+        return "requested" if r.get("requested") else (r.get("source") or "unknown")
+    groups = {}
+    for i in unmet:
+        groups.setdefault(origin(i), []).append(i)
+    head = rel.split(";", 1)[0].strip()
+    msg = f"relations: {head}" + "".join(f"; unmet {k} {v}" for k, v in sorted(groups.items()))
+    if conflicts:
+        why = {}
+        for h in (report or {}).get("hazards") or []:
+            if h.get("code") == "relation_conflict":
+                m = re.match(r"relation (\S+) \([^)]*\) conflicts: (.*)", h.get("message", ""))
+                if m:
+                    why[m.group(1)] = m.group(2)
+        msg += f"; conflicts {conflicts} ({CONFLICTS})" + "".join(
+            f"\n     {i}: {why[i][:200]}" for i in conflicts if i in why)
+    bad = [i for i in unmet if origin(i) in ("requested", "design")]
+    return ("WARN" if bad else "PASS"), msg
+
+
+def _ids(line, key):
+    m = re.search(key + r" \[([^\]]*)\]", line)
+    return re.findall(r"'([^']+)'", m.group(1)) if m else []
 
 
 def main(argv=None):
