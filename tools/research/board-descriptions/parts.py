@@ -82,7 +82,21 @@ def summarize(path: Path) -> dict:
             key = name if c in ("ic", "module", "crystal", "relay", "antenna") else f"{name} [{short_fp}]"
             notable[c][key] += 1
     return {"counts": dict(counts), "notable": {k: dict(v.most_common(25)) for k, v in notable.items()},
-            **board_words(text)}
+            "nets": named_nets(text), **board_words(text)}
+
+
+def named_nets(text: str, limit: int = 200) -> list[str]:
+    """Designer-named nets (interfaces, rails, buses); KiCad's automatic Net-(...)/unconnected-(...) names dropped."""
+    names = set(re.findall(r'^\s*\(net \d+ "((?:[^"\\]|\\.)*)"\)', text, re.M))
+    names |= set(re.findall(r'^\s*\(net \d+ ([^\s"()]+)\)', text, re.M))
+    keep = sorted(n for n in names if n and not re.match(r"^(Net-|unconnected-|N\$|N-\d|/?N\d+$)", n, re.I))
+    # hierarchical sheet paths: keep the leaf name, de-duplicated
+    leaf = []
+    for n in keep:
+        short = n.rsplit("/", 1)[-1] if "/" in n else n
+        if short and short not in leaf:
+            leaf.append(short)
+    return leaf[:limit]
 
 
 def board_words(text: str) -> dict:

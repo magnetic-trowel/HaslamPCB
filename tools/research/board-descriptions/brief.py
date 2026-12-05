@@ -52,6 +52,8 @@ def render(r: dict, parts: dict | None) -> str:
         tb = parts.get("title_block") or {}
         if tb:
             out.append("- Title block: " + "; ".join(f"{k}: {v}" for k, v in tb.items()) + ".")
+        if parts.get("nets"):
+            out.append(f"- Named nets ({len(parts['nets'])} shown): " + ", ".join(parts["nets"][:200]) + ".")
         if parts.get("board_text"):
             out.append("- Text on the board: " + " / ".join(parts["board_text"][:10]) + ".")
     out.append("")
