@@ -147,6 +147,32 @@ def test_an_integrated_4_switch_buck_boost_is_one_cell_with_its_inductor_current
     assert inj["J1.1"] * vin == pytest.approx(io * vout / 0.9)
 
 
+
+def test_a_4_switch_cell_in_its_boost_region_delivers_its_boost_legs_current():
+    """feed_output read the buck leg's ledger I_A only, (0, 0, 0) in the boost region: the feed had no output, so an
+    unstated export on its rail kept the 1 % prior's top (0.1 A). Its top is now the boost leg's I_L / k,
+    k = V_out / (eta V_in) = 1.543 at 3.6 V -> 5 V: 4 A / 1.543 = 2.59 A."""
+    vin, vout = 3.6, 5.0
+    pads = {"J1": CONN, "J2": [("1", "VOUT", "passive", ""), ("2", "GND", "passive", "")],
+            "U1": [("1", "VIN", "power_in", "VIN"), ("2", "SW1", "passive", "L1"), ("3", "SW2", "passive", "L2"),
+                   ("4", "VOUT", "power_out", "VOUT"), ("5", "GND", "power_in", "PGND")],
+            "L1": [("1", "SW1", "passive", ""), ("2", "SW2", "passive", "")]}
+    kind = {"J1": ("connector", "power"), "J2": ("connector", "power"), "U1": ("ic", "regulator_switching"),
+            "L1": ("inductor", None)}
+    nets = {"VIN": dict(role="rail", volts=vin, source={"part": "uJ1"}),
+            "VOUT": dict(role="rail", volts=vout, source={"part": "uU1"}), "GND": GND, "SW1": {}, "SW2": {}}
+    legs = [dict(id="buck:U1", **{"class": "buck"}, topology="buck_boost_4switch", controller="uU1", inductor="uL1",
+                 rail="VIN", sw="SW1"),
+            dict(id="boost:U1", **{"class": "boost"}, topology="buck_boost_4switch", controller="uU1", inductor="uL1",
+                 rail="VOUT", sw="SW2")]
+    pl, P = build(pads, kind, nets, legs, cellI={"buck:U1": (0.0, 0.0, 0.0), "boost:U1": (2.0, 0.2, 4.0)},
+                  facts={"nets": {"VIN": {"source": "J1", "V_V": vin}, "VOUT": {"V_V": vout}}},
+                  elems=[NS(name="L1:L", kind="L", pa="L1.1", pb="L1.2")])
+    assert pl.feeds["VOUT"]["cell"]["cls"] == "buckboost"
+    ex = next(ex for ex in pl.exports_assumed if ex["ref"] == "J2")
+    assert ex["feed_top_A"] == pytest.approx(4.0 / (vout / (0.9 * vin)))
+    assert next(p for p in pl.params if p.subject == "dc:J2@VOUT").hi == pytest.approx(ex["feed_top_A"])
+
 def test_a_sepic_cells_input_counts_its_efficiency_once():
     """12 V -> 5 V at eta 0.9: the input is 5 / (12 x 0.9) = 0.463 A per ampere. Its D holds eta already; divided
     by eta again it read 0.514 A."""

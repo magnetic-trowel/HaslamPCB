@@ -806,7 +806,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
             io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
             if io is not None:
                 return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
-            ps = {getattr(p, "name", ""): p for p in (P.get(c["src"]) or {}).values()}
+            # a 4-switch cell's current is its switching leg's (as its cap above): the buck leg's ledger I_A is 0 in
+            # the boost region, where it alone gave the feed no output
+            src = max((s2 for s2 in (c["src"], c.get("src2")) if s2),
+                      key=lambda s2: max((p.hi for p in (P.get(s2) or {}).values() if getattr(p, "name", "") == "I_A"),
+                                         default=-1.0))
+            ps = {getattr(p, "name", ""): p for p in (P.get(src) or {}).values()}
             pi = ps.get("I_A")
             if pi is None or pi.hi <= 0:
                 return None
