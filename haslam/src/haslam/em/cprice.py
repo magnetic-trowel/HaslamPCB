@@ -456,7 +456,9 @@ class CapPrices:
             for L in range(len(F.layers)):
                 e = new[L] & empty[L]
                 if e.any():
-                    d += float((self.cprime(F, L, w, net)[e] * F.pot[other][L][e]).sum()) * F.pitch
+                    # C' is per length of the whole track: a track painted wq / pitch cells across holds it once,
+                    # not once per raster row (a 1 mm hop at pitch 0.25 was predicted 3.9x its re-solved change)
+                    d += float((self.cprime(F, L, w, net)[e] * F.pot[other][L][e]).sum()) * F.pitch * F.pitch / self.wq(w, F.pitch)
             q = np.maximum(-F.Q[other], 0.0)
             d += float(q[new & ~empty].sum()) + 0.5 * float(q[band].sum())
             out[(o, a, n)] = d

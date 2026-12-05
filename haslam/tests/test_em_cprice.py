@@ -81,3 +81,35 @@ def test_victim_rc_reads_the_shunt_capacitance(R, C, te):
     c.z("C", "N", "GND", lambda w: 1 / (1j * w * C))
     Rv, Cv = CP.victim_rc(c, SimpleNamespace(name="o", a="GND", b="N", pa=None, pb=None), te)
     assert Rv == pytest.approx(R, rel=1e-3) and Cv == pytest.approx(C, rel=1e-6)
+
+
+def _aggressor_over_plane(pour=False, h=0.2, er=4.5, pitch=0.25):
+    from haslam.em import cprice as CP
+    from haslam.em import static as ST
+    from haslam.em.mesh import Layer, Mesh
+    m = Mesh.over(0, 0, 20, 12, pitch, [Layer("F", h, 0.035, 1), Layer("B", 0, 0.035, 1)])
+    m.rect(1, "GND", 0, 0, 20, 12)
+    m.rect(0, "A", 3, 5.5, 17, 6.5)
+    m.rect(0, "V", 18, 1, 19, 2)
+    if pour:
+        m.rect(0, "GND", 2, 6.9, 18, 11)
+    es = ST.Electrostatic(m, ST.Stack([0.0, h * 1e-3], [er]), [h * 1e-3, 0.0])
+    cp = CP.CapPrices.bare([dict(obs="k", src="s", a="A", n="V", bound=1e-3, R=3e4, Cc=5e-12, V0=5.0)],
+                           {"s": [{"V_V": 5.0, "t_v_s": 1e-9}]}, es, ["F", "B"], tol=1e-7)
+    if pour:
+        cp.pours = {"GND"}
+    F = CP.Fields(m)
+    cp._drive(es, F, ["A", "V"] + (["GND"] if pour else []))
+    cp._pairs(F)
+    return cp, F
+
+
+@pytest.mark.parametrize("w", [0.25, 1.0, 2.0])
+def test_a_wide_hops_predicted_capacitance_is_not_counted_once_per_raster_row(w):
+    """An 8 mm victim hop 0.5 mm beside the aggressor: the prediction is the re-solved change within 5 %. Summed
+    over every painted cell, C' (per length of the whole track) was counted w / pitch times: 3.9x at 1 mm, 8x at 2."""
+    cp, F = _aggressor_over_plane()
+    y = 6.5 + 0.5 + w / 2
+    _, r = cp.after_hop(F, "V", [("F", (6.0, y), (14.0, y))], [], w, 0.6, ["F", "B"])
+    p, s = r[("k", "A", "V")]
+    assert p == pytest.approx(s, rel=0.05)
