@@ -201,8 +201,10 @@ def pair_mut(ax, ay, bx, by, cx, cy, dx, dy, dz, zi, adjacent, cos_min, dmin, ds
 
 @jit
 def lookup(H, x0, y0, res, x, y):
-    i = int((x - x0) / res + 0.5)
-    j = int((y - y0) / res + 0.5)
+    # floor, not int(): int() truncates toward zero, so a point up to 1.5 cells below the
+    # low edge would read cell 0 while the high edge allows only half a cell
+    i = int(math.floor((x - x0) / res + 0.5))
+    j = int(math.floor((y - y0) / res + 0.5))
     if i < 0 or j < 0 or j >= H.shape[0] or i >= H.shape[1]:
         return -1
     return j * H.shape[1] + i
