@@ -206,3 +206,28 @@ def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
         J1 = J(th2)[0]
         assert (J1 - J0) / dg == pytest.approx(grad[c], rel=2e-3), c
 
+
+
+def test_four_layers_factor_in_nested_dissection_and_agree_with_minimum_degree(monkeypatch):
+    """From ND_LAYERS layers the network is factored in the geometric nested-dissection order (haslam.em.ordering):
+    the same rises as SuperLU's MMD_AT_PLUS_A, to rounding, with a junction, a sink and a variant's CG."""
+    layers = [Layer(n, z, 0.035, 1) for n, z in (("F", 1.6), ("In1", 1.2), ("In2", 0.4), ("B", 0.0))]
+    m = Mesh.over(0, 0, 60, 40, 0.5, layers)
+    m.rect(0, "A", 5, 5, 30, 20)
+    m.rect(1, "G", 0, 0, 60, 40)
+    m.rect(2, "P", 10, 10, 50, 30)
+    m.rect(3, "B", 20, 5, 55, 35)
+    cells = [(0, *m.cell(x, y)) for x in (10.0, 10.5, 11.0) for y in (10.0, 10.5)]
+    sink = [(3, np.where(np.arange(m.nx)[None, :] > m.nx // 2, 0.01, 0.0) * np.ones((m.ny, 1)))]
+    args = ([0.4, 0.8, 0.4],)
+    kw = dict(h=10.0, sinks=sink, junctions=[(cells, 1 / 8.0, 0.0)])
+    Q = np.zeros(m.lab.shape)
+    Q[0, m.cell(40.0, 15.0)[0], m.cell(40.0, 15.0)[1]] = 0.3
+    nd = TH.Thermal(m, *args, **kw)
+    assert nd.perm is not None
+    monkeypatch.setattr(TH, "ND_LAYERS", 99)
+    mmd = TH.Thermal(m, *args, **kw)
+    assert mmd.perm is None
+    for a, b in ((nd, mmd), (nd.variant(h=14.0, junctions=[(1 / 4.0, 0.01)]), mmd.variant(h=14.0, junctions=[(1 / 4.0, 0.01)]))):
+        (Ta, Ja), (Tb, Jb) = a.solve_j(Q, [1.0]), b.solve_j(Q, [1.0])
+        assert np.abs(Ta - Tb).max() < 1e-9 * np.abs(Tb).max() and Ja[0] == pytest.approx(Jb[0], rel=1e-9)
