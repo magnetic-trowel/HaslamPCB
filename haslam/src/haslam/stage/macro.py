@@ -44,7 +44,9 @@ def _local(anchor, x, y):
     return transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)
 
 
-def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=None, driven=False):
+def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=None, driven=False, outside=None):
+    """The module of `cell`'s stage on `board_path` (module docstring). `outside`: {net: pads off the stage} for the
+    ports (module_ports; a stage-alone board has none of its own: pass the whole board's)."""
     from shapely.geometry import LineString, Point
     from haslam.board.kicad_file import load
     from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
@@ -117,7 +119,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
                     x, y = _local(anchor, q.x, q.y)
                     m["ports"].append(dict(net=role(t.net), layer=t.layer, width=t.width, x=x, y=y, kind="track"))
     if synth is not None:
-        ports, lanes = module_ports(b, cell, info, anchor, synth, currents)
+        ports, lanes = module_ports(b, cell, info, anchor, synth, currents, outside=outside)
         m["ports"] += [dict(p, net=role(p["net"]) if p["kind"] == "edge" else p["net"]) for p in ports]
         m["lanes"] = lanes
     return m
