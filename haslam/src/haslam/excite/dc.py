@@ -1053,6 +1053,8 @@ def _chain(pl, r):
     while r is not None and r not in out and r in pl.feeds:
         out.append(r)
         f = pl.feeds[r]
+        if f.get("flow_external"):      # it passes nothing to its input rail (injections): its loads are not that rail's
+            break
         r = f["cell"]["vin"] if f["kind"] == "cell" else f.get("rin")
     return out
 
