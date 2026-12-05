@@ -352,7 +352,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
         sw = st.get("switches") or {}
         src_ = next((x for x in srcs if x.name == sname), None)
         eta = (src_.meta.get("eta") if src_ is not None else None) or CV.ETA[1]      # typical (haslam.excite.params)
-        c = dict(id=st["id"], cls=st["class"], src=sname, vin=st.get("vin"), vout=st.get("vout"), sw=st.get("sw"),
+        vin_, vout_ = st.get("vin"), st.get("vout")
+        if st.get("topology") == "buck_boost_4switch" and not (vin_ and vout_):
+            # an integrated 4-switch buck-boost: haslam.circuit emits its two legs with their own rail only. The
+            # converter's input is the buck leg's rail and its output the boost leg's; without them the legs never
+            # merged into the one buckboost cell and the rail fell back to a generic switching feed (no current
+            # in the inductor's copper, the class eta 0.85 for the cell's)
+            sib = next((x for x in brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
+                        and x.get("id") != st["id"] and x.get("controller") == st.get("controller")), None)
+            if sib is not None:
+                vin_, vout_ = (st.get("rail"), sib.get("rail")) if st["class"] == "buck" else (sib.get("rail"), st.get("rail"))
+        c = dict(id=st["id"], cls=st["class"], src=sname, vin=vin_, vout=vout_, sw=st.get("sw"),
                  ind=ref_of.get(st.get("inductor")),
                  top=cell_topology(st, nets), eta=float(eta),
                  ctrl=ref_of.get(st.get("controller")), rect=ref_of.get(sw.get("rectifier")),
@@ -393,15 +403,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
             pl.feeds[r] = dict(kind="cell", cell=cell, ref=cell["ctrl"])
             # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
             # what its loads can draw through it), not a current its loads must take
-            pi = next((p for p in (P.get(cell["src"]) or {}).values() if getattr(p, "name", "") == "I_A"), None)
+            # (a 4-switch cell's range is its switching leg's: the buck leg's ledger current is 0 in the boost region)
+            pi = max((p for s2 in (cell["src"], cell.get("src2")) for p in (P.get(s2) or {}).values()
+                      if getattr(p, "name", "") == "I_A"), key=lambda p: p.hi, default=None)
             # a rail several cells feed (phases, ORed converters): its cap is the cells' ranges together (the
             # first cell's alone delivered 2 A of a stated 3 A from two 2 A phases); the flow itself is still
             # taken through the first cell
             others = [c2 for c2 in cells.values() if c2["vout"] == r and c2 is not cell]
-            tops = [p.hi for c2 in [cell] + others for p in (P.get(c2["src"]) or {}).values()
+            tops = [p.hi for c2 in others for p in (P.get(c2["src"]) or {}).values()
                     if getattr(p, "name", "") == "I_A" and p.hi > 0]
             if pi is not None and pi.hi > 0:
-                pl.feeds[r]["I_hi"] = float(sum(tops))
+                pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
             if others:
                 pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the

@@ -115,3 +115,33 @@ def test_a_parts_stated_current_is_not_shared_with_a_rail_it_only_senses():
     pads["U2"] = [("1", "3V3", "power_in", "VDD"), ("2", "GND", "power_in", "VSS"), ("3", "5V", "power_in", "VDDA")]
     pl, P = build(pads, kind, nets, facts={"parts": {"U2": {"I_A": 0.1}}})
     assert sorted((l["rail"], l["part_share"]) for l in pl.loads if l["ref"] == "U2") == [("3V3", 0.5), ("5V", 0.5)]
+
+
+@pytest.mark.parametrize("vin,vout", [(12.0, 5.0), (5.0, 5.0), (3.6, 5.0)])
+def test_an_integrated_4_switch_buck_boost_is_one_cell_with_its_inductor_current(vin, vout):
+    """haslam.circuit emits the two legs with `rail` only (no vin, no vout): they never merged into the buckboost
+    cell, the output fell back to a generic switching feed, and SW1 / SW2 carried no DC. The inductor current
+    max(I_out, I_in) leaves at SW1 and returns at SW2, and P_in = P_out / eta at the cell's eta."""
+    pads = {"J1": CONN, "J2": [("1", "VOUT", "passive", ""), ("2", "GND", "passive", "")],
+            "U1": [("1", "VIN", "power_in", "VIN"), ("2", "SW1", "passive", "L1"), ("3", "SW2", "passive", "L2"),
+                   ("4", "VOUT", "power_out", "VOUT"), ("5", "GND", "power_in", "PGND")],
+            "L1": [("1", "SW1", "passive", ""), ("2", "SW2", "passive", "")]}
+    kind = {"J1": ("connector", "power"), "J2": ("connector", "power"), "U1": ("ic", "regulator_switching"),
+            "L1": ("inductor", None)}
+    nets = {"VIN": dict(role="rail", volts=vin, source={"part": "uJ1"}),
+            "VOUT": dict(role="rail", volts=vout, source={"part": "uU1"}), "GND": GND, "SW1": {}, "SW2": {}}
+    legs = [dict(id="buck:U1", **{"class": "buck"}, topology="buck_boost_4switch", controller="uU1", inductor="uL1",
+                 rail="VIN", sw="SW1"),
+            dict(id="boost:U1", **{"class": "boost"}, topology="buck_boost_4switch", controller="uU1", inductor="uL1",
+                 rail="VOUT", sw="SW2")]
+    pl, P = build(pads, kind, nets, legs, cellI={"buck:U1": (2.0, 0.2, 4.0), "boost:U1": (2.0, 0.2, 4.0)},
+                  facts={"nets": {"VIN": {"source": "J1", "V_V": vin}, "VOUT": {"V_V": vout}},
+                         "parts": {"J2": {"I_A": [1.0, 1.0]}}},
+                  elems=[NS(name="L1:L", kind="L", pa="L1.1", pb="L1.2")])
+    f = pl.feeds["VOUT"]
+    assert f["kind"] == "cell" and f["cell"]["cls"] == "buckboost" and (f["cell"]["vin"], f["cell"]["vout"]) == ("VIN", "VOUT")
+    inj = injections(pl, corner(pl, P))
+    io = -inj["J2.1"]
+    IL = io * max(1.0, vout / (0.9 * vin))
+    assert inj["U1.2"] == pytest.approx(IL) and inj["U1.3"] == pytest.approx(-IL)
+    assert inj["J1.1"] * vin == pytest.approx(io * vout / 0.9)
