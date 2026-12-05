@@ -1066,7 +1066,7 @@ def synth_kwargs(board, cell, knobs, reference_drc):
                 board=board, keepouts=ko, n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
                 spread_mm=float(knobs.get("spread_mm", 0.0)), ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                 repair=True, reference_drc=reference_drc, via_in_pad=knobs.get("_via_in_pad"),
-                allow_human_copper=False)
+                escapes=knobs.get("_escapes"), allow_human_copper=False)
 
 
 def strip_cell(src, dst, cell, via_uuids):

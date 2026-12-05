@@ -246,12 +246,17 @@ def trial_stage(args):
                                   ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
                                   via_in_pad=knobs.get("_via_in_pad"),
+                                  escapes=knobs.get("_escapes"),      # --escapes: room kept for the signal pads
                                   allow_human_copper=False)  # a new design has no human copper to fall back on
         d = drc_counts(dst, work / "cand.drc.json")
         new_err = {t: v - ref_drc["errors"].get(t, 0) for t, v in d["errors"].items() if v > ref_drc["errors"].get(t, 0)}
         rec["drc"] = dict(unconnected=d["unconnected"], new_errors=new_err)
         rec["warnings"] = (rec["synth"] or {}).get("warnings") or []
         rec["drc_excess"] = max(0, d["unconnected"] - ref_drc["unconnected"]) + sum(new_err.values())
+        if knobs.get("_escapes"):                # a signal pad that can no longer be connected: geometry, not a price
+            rec["walled"] = (rec["synth"] or {}).get("walled") or []
+            rec["escapes"] = (rec["synth"] or {}).get("escapes") or []
+            rec["drc_excess"] += sum(len(x["missing"]) for x in rec["walled"])
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
@@ -672,6 +677,28 @@ def stage_reference_drc(rep, cell):
                                                          if v.get("severity") != "error"])
 
 
+def internal_nets(b, cell):
+    """haslam.stage.copper.synthesize's `escapes` for the cell's stage on board `b` (the whole board):
+    dict(held=[uuid], internal=[net]). held: the parts a module of this stage holds in place (its anchor and slots:
+    haslam.stage.poses.movable); only their signal pads get a channel: any other member (a bootstrap capacitor) is
+    placed again by the board's placer. internal: the nets every pad of which is on a held part: joined inside the
+    stage, no way out needed."""
+    from haslam.stage.copper import stage_info
+    from haslam.stage.escape import signal_pads
+    from haslam.stage.poses import movable
+    info = stage_info(b, cell)
+    held = {fp.uuid for fp in movable(b, cell, info)} | {cell.get("controller") or (cell.get("switches") or {}).get("high")}
+    held.discard(None)
+    sig = signal_pads(b, info, held)
+    count = {}
+    for fp in b.footprints:
+        for p in fp.pads:
+            if p.net in sig:
+                count[p.net] = count.get(p.net, 0) + 1
+    return dict(held=sorted(held),
+                internal=sorted(n for n, pads in sig.items() if count.get(n, 0) == len(pads) and len(pads) > 1))
+
+
 def alone_board(src, b, cell, work, a):
     """The stage of `cell` alone (haslam.stage.alone) from the resaved board `src`: (path, board, the cell on it, DRC
     reference counts, DRC reference path, record)."""
@@ -778,6 +805,9 @@ def main(argv=None):
                          "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
     ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
                     help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
+    ap.add_argument("--escapes", action="store_true",
+                    help="reserve an escape channel for every signal pad of the stage's members before its pours are "
+                         "drawn (haslam.stage.escape); a trial with a pad still walled in is not legal")
     ap.add_argument("--thermal-facts", action="store_true",
                     help="add each cell's datasheet thermal facts (ledger.thermal_facts) to the evaluator's facts; the "
                          "yardstick must be judged the same way (stage_scoreboard.py --thermal-facts)")
@@ -847,6 +877,7 @@ def main(argv=None):
         log_path = out / f"{tag}.trials.jsonl"
         src, b, ref_drc, ref_path, facts, alone_rec, ports = board_src, board_b, board_ref_drc, board_ref_path, \
             board_facts, None, []
+        esc = {"_escapes": internal_nets(board_b if free else b, cell)} if a.escapes else {}
         if free:
             try:
                 src, b, cell, ref_drc, ref_path, alone_rec = alone_board(board_src, board_b, cell, tmp / tag, a)
@@ -887,7 +918,7 @@ def main(argv=None):
                 jobs = []
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in COPPER_KNOBS if cp.get(kk) is not None})
-                    jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode), str(tmp / f"{tag}.lib{i}"), ref_drc,
+                    jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.lib{i}"), ref_drc,
                                  poses, str(ref_path), facts, free))
                 staged = list(pool.map(trial_stage, jobs))
                 # the target decides: every template quoted on this board, the best `--library` judged
@@ -929,7 +960,7 @@ def main(argv=None):
                     if a.library_seed and layouts:
                         k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
                     trials.append(t)
-                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode), str(tmp / f"{tag}.w{done + i}"), ref_drc,
+                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.w{done + i}"), ref_drc,
                                  layouts.get(k.get("layout")), str(ref_path), facts, free))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)

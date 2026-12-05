@@ -1,0 +1,180 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Escape channels of a stage's signal pads (haslam.stage.escape; PST4 through-nets): a held stage must leave every
+controller pin a way to be connected. KiCad-free: the synthetic critical fixture board, zone fills given."""
+import math
+
+from shapely.geometry import LineString, Point, box
+from shapely.ops import unary_union
+
+from critical_fixtures import write_board
+
+from haslam.board.kicad_file import load
+from haslam.circuit.brief import build
+from haslam.route.critical_write import append_items, new_uuid
+from haslam.stage import copper as C
+from haslam.stage import escape as E
+
+BST = "Net-(U1-BST)"
+SW = "Net-(U1-SW)"
+# a bootstrap cap beside U1 (BST pad at 123.02, 106.8; SW pad at 123.98, 106.8); U1.6 (BST) is at 122.31, 109.05
+CBOOT = ("C6", "100nF", "Capacitor_SMD:C_0402_1005Metric", 123.5, 106.8, 0.0,
+         [("1", BST, -0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive"),
+          ("2", SW, 0.48, 0.0, 0.56, 0.62, "smd", 0.0, "", "passive")], (0.95, 0.5))
+U16 = Point(122.31, 109.05)
+
+
+def _setup(tmp_path, tracks=()):
+    p = write_board(tmp_path / "b", extra=(CBOOT,))
+    if tracks:
+        q = p.with_name("t.kicad_pcb")
+        append_items(p, q, tracks=[(n, lay, w, a, b, new_uuid(), False) for n, lay, w, a, b in tracks])
+        q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    info = C.stage_info(b, cell)
+    return p, b, cell, info, C.region_of(b, info, 1.5)
+
+
+def _stage_fills(path):
+    fl = {}
+    for z in load(path).zones:
+        if (z.name or "").startswith(C.STAGE_ZONE_PREFIX):
+            fl.setdefault(z.net, {}).setdefault(z.layers[0], []).append(z.outline)
+    return fl
+
+
+def _ring(gap=0.0):
+    """A pour of another net on both layers around the stage's signal pads (U1.6 and C6.1), with a slot `gap` wide
+    through it on the front."""
+    hole = box(121.6, 106.2, 123.45, 109.55)
+    ring = hole.buffer(1.2, join_style=2).difference(hole.buffer(0.25, join_style=2))
+    front = ring.difference(box(122.3 - gap / 2, 100.0, 122.3 + gap / 2, 106.2)) if gap else ring
+    return {"VIN": {"F.Cu": [front], "B.Cu": [ring]}}
+
+
+def test_a_pad_ringed_by_a_pour_is_walled_and_a_slot_of_track_width_plus_clearances_frees_it(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    w, _vs, _vd = E._spec(b, BST)
+    clr = C.net_clearance(b, BST)
+    assert E.walled(b, {}, info, R, internal=[BST]) == []                       # nothing in the way: U1.6 reaches C6.1
+    shut = E.walled(b, _ring(), info, R)
+    assert shut == [dict(net=BST, pad="U1.6", missing=["exit"])]               # the pads join, but neither gets out
+    assert E.walled(b, _ring(), info, R, internal=[BST]) == []                 # a net that needs no way out is fine
+    assert E.walled(b, _ring(gap=w + 2 * clr - 0.1), info, R, grid=0.025) == shut   # a slot too narrow for the track
+    assert E.walled(b, _ring(gap=w + 2 * clr + 0.1), info, R, grid=0.025) == []     # one that fits it
+
+
+def test_a_via_gets_out_where_the_layer_is_shut(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    fills = _ring()
+    front_only = {"VIN": {"F.Cu": fills["VIN"]["F.Cu"]}}
+    win = R.buffer(2.0).envelope
+    cu = list(b.stackup.copper)
+    u1 = next(fp for fp in b.footprints if fp.ref == "U1")
+    pad = next(p for p in u1.pads if p.number == "6")
+    w, vs, vd = E._spec(b, BST)
+    obst = E.obstacles(b, front_only, BST, win)
+    beyond = win.difference(R)
+    res = E.reach(obst, E.pad_start(u1, pad, cu), w, win, via=(vs, vd))
+    assert E.reaches(res, beyond, on_layer=True) == [] and "B.Cu" in E.reaches(res, beyond)   # down, and out
+    res = E.reach(obst, E.pad_start(u1, pad, cu), w, win, via=None)
+    assert E.reaches(res, beyond) == []
+    # attribution: without the pour the pad gets out on its own layer
+    res = E.reach(obst, E.pad_start(u1, pad, cu), w, win, via=None, drop=lambda k, o, l: k == "fill")
+    assert E.reaches(res, beyond) == ["F.Cu"]
+
+
+def test_stage_pours_wall_the_bootstrap_pin_unless_channels_are_reserved(tmp_path):
+    p, b, cell, _info, _R = _setup(tmp_path)
+    r0 = C.synthesize(p, tmp_path / "s0.kicad_pcb", cell, board=b, fills={}, margin=1.5)
+    assert "walled" not in r0 and r0["escapes"] == []                           # off by default
+    b0 = load(tmp_path / "s0.kicad_pcb")
+    i0 = C.stage_info(b0, cell)
+    before = E.walled(b0, _stage_fills(tmp_path / "s0.kicad_pcb"), i0, C.region_of(b0, i0, 1.5), grid=0.025)
+    assert before and before[0]["net"] == BST                                   # the diagnosis: the held pour walls it
+    r1 = C.synthesize(p, tmp_path / "s1.kicad_pcb", cell, board=b, fills={}, margin=1.5, escapes=True)
+    assert r1["walled"] == []
+    (e,) = r1["escapes"]
+    assert e["net"] == BST and e["status"] == "reserved" and e["exit"] and e["pads"] == ["U1.6", "C6.1"]
+    assert e["priced_mm"] == 0.0 and e["vias"] == 0
+    assert not r1["unreached"]                                                  # the stage's own nets still close
+    # nothing is written for a channel: the same tracks and vias as without, only the pours differ
+    b1 = load(tmp_path / "s1.kicad_pcb")
+    assert not [t for t in b1.tracks if t.net == BST] and len(b1.vias) <= len(b0.vias) + 1
+    # the stage's copper keeps its clearance from the channel's line, as from a track of the net
+    clr = C.net_clearance(b, BST)
+    lines = [LineString([a, bb]).buffer(w / 2) for _n, lay, w, a, bb in r1["channels"]["tracks"] if lay == "F.Cu"]
+    stage = unary_union([z.outline for z in b1.zones if (z.name or "").startswith(C.STAGE_ZONE_PREFIX)
+                         and "F.Cu" in z.layers])
+    assert unary_union(lines).distance(stage) >= clr
+
+
+def test_channel_keeps_clearance_from_pads_and_stays_off_the_switch_node_and_the_hot_loop(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    ch = E.channels(b, info, R, {}, 0.05)
+    (rec,) = ch["nets"]
+    assert rec["status"] == "reserved" and rec["priced_mm"] == 0.0
+    clr = C.net_clearance(b, BST)
+    from haslam.route.critical_recheck import pad_poly
+    others = unary_union([pad_poly(fp, q, "F.Cu") for fp in b.footprints for q in fp.pads
+                          if q.net != BST and "F.Cu" in q.layers])
+    lines = unary_union([LineString([a, bb]).buffer(w / 2) for _n, _l, w, a, bb in ch["tracks"]])
+    assert lines.distance(others) >= clr - 1e-6
+    own = unary_union([pad_poly(fp, q, "F.Cu") for fp in b.footprints for q in fp.pads if q.net == BST])
+    F = E.priced_area(b, info)
+    sw_pads = [Point(q.x, q.y) for fp in info["fps"] for q in fp.pads if q.net == SW]
+    assert all(F.buffer(1e-6).contains(pt) for pt in sw_pads)                  # the switch node's tree is priced
+    assert lines.difference(own.buffer(0.3)).intersection(F).area < 1e-3
+    # it ends beyond the region (the exit) and passes both pads
+    ends = [Point(a) for _n, _l, _w, a, _b in ch["tracks"]] + [Point(bb) for _n, _l, _w, _a, bb in ch["tracks"]]
+    assert any(not R.contains(pt) for pt in ends)
+    assert lines.intersects(own.geoms[0]) and lines.intersects(own.geoms[1])
+    # the slack the stage keeps beyond the line is the raster's resolution
+    assert ch["slack"] == E.SLACK_PX * 0.05
+    g = unary_union(E.channel_geoms(ch, "F.Cu"))
+    assert g.area > lines.area and g.contains(lines.buffer(-1e-6))
+
+
+def test_an_internal_net_is_joined_and_given_no_exit(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    full = E.channels(b, info, R, {}, 0.05)["nets"][0]
+    ch = E.channels(b, info, R, {}, 0.05, internal=[BST])
+    (rec,) = ch["nets"]
+    assert rec["exit"] is False and rec["status"] == "reserved" and rec["length_mm"] < full["length_mm"]
+    assert all(R.contains(Point(a)) and R.contains(Point(bb)) for _n, _l, _w, a, bb in ch["tracks"])
+
+
+def test_a_net_that_is_routed_already_gets_no_channel(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path, tracks=[(BST, "F.Cu", 0.25, (122.31, 109.05), (123.02, 106.8))])
+    ch = E.channels(b, info, R, {}, 0.05)
+    assert [r["status"] for r in ch["nets"]] == ["routed"] and not ch["tracks"]
+
+
+def test_a_pad_no_channel_reaches_is_reported_walled(tmp_path):
+    _p, b, _cell, info, R = _setup(tmp_path)
+    # a pour of a net the stage does not carry all round, on both layers (the stage's own pours are drawn after the
+    # channels and never count)
+    assert E.channels(b, info, R, _ring(), 0.05)["nets"][0]["status"] == "reserved"
+    ch = E.channels(b, info, R, {"OTHER": _ring()["VIN"]}, 0.05)
+    (rec,) = ch["nets"]
+    assert rec["status"] == "walled" and rec["walled"] == ["exit"]             # the pads still join inside the ring
+    assert math.isclose(rec["priced_mm"], 0.0)
+
+
+def test_search_counts_only_held_parts_as_internal(tmp_path):
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "research", "power"))
+    import search as S
+    _p, b, cell, _info, _R = _setup(tmp_path)
+    # the bootstrap capacitor is a member the module does not hold (no slot): no channel to where it stands, and its
+    # net must stay reachable from outside
+    esc = S.internal_nets(b, cell)
+    refs = {fp.uuid: fp.ref for fp in b.footprints}
+    assert sorted(refs[u] for u in esc["held"]) == ["C1", "C2", "L1", "U1"] and esc["internal"] == []
+    ch = E.channels(b, _info, _R, {}, 0.05, held=esc["held"])
+    (rec,) = ch["nets"]
+    assert rec["pads"] == ["U1.6"] and rec["exit"] and rec["status"] == "reserved"
+    full = E.channels(b, _info, _R, {}, 0.05)["nets"][0]
+    assert full["pads"] == ["U1.6", "C6.1"] and rec["length_mm"] < full["length_mm"]

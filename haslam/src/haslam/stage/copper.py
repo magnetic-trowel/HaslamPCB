@@ -1856,7 +1856,7 @@ def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
 
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
-                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None):
+                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None, escapes=None):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -1907,6 +1907,18 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         kept.setdefault(v.net, []).append(Point(vx, vy).buffer(v.size / 2))
     sat_geoms = [LineString([a, bb]).buffer(w / 2) for _n, lay, w, a, bb in sat["tracks"] if lay == L]
     sat_geoms += [Point(x, y).buffer(sz / 2) for n_, x, y, sz, _d in sat_vias if n_ not in info["nets"]]
+    # escape channels (PST4 through-nets, haslam.stage.escape): room reserved for the members' signal pads before the
+    # pours take the region; nothing is written for them, the stage's copper keeps off them as off a track
+    chan = dict(tracks=[], vias=[], nets=[])
+    if escapes:
+        from haslam.stage.escape import channel_geoms, channels
+        eo = escapes if isinstance(escapes, dict) else {}
+        chan = channels(b, info, R, fills, grid, internal=eo.get("internal") or (), held=eo.get("held"),
+                        removed=set(rm_t) | set(rm_v) | set(sat["removed"]),
+                        extra=[(lay, LineString([a, bb]).buffer(w / 2)) for _n, lay, w, a, bb in stage_stubs + sat["tracks"]]
+                        + [(None, Point(x, y).buffer(sz / 2)) for _n, x, y, sz, _d in sat_vias])
+        sat_geoms += channel_geoms(chan, L)
+    chan_all = channel_geoms(chan) if escapes else []
     if sw_width is None:
         sw_pads = _net_pads(b, info, info["sw"], R)
         sw_width = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads]
@@ -1929,7 +1941,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
 
     def extra_for(net):
         return [LineString([a, bb]).buffer(w / 2) for n2, _l, w, a, bb in added if n2 != net] + \
-            [Point(x, y).buffer(sz / 2) for n2, x, y, sz, _d in sat_vias if n2 != net]
+            [Point(x, y).buffer(sz / 2) for n2, x, y, sz, _d in sat_vias if n2 != net] + chan_all
     bans = [Point(x, y).buffer(r) for x, y, r in via_bans or ()]
     checks = {n: ViaCheck(b, n, size, drill, clr, removed=removed, extra=extra_for(n), banned=bans)
               for n in planes if n in info["nets"]}
@@ -2114,7 +2126,10 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                 hinted_vias=len(hinted), thermal_halos=n_halo, ports=n_ports,
                 negotiated=int(notes.get("negotiated") or 0),
                 through_keepout=dict(notes.get("through_keepout") or {}), soft_pours=bool(notes.get("soft_pours")), jumpers=len(notes.get("jumpers") or []), kept_human_nets=sorted(keep_nets or ()), trimmed=len(trims),
-                satellites=sat["nets"], _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
+                satellites=sat["nets"], escapes=chan["nets"],
+                channels=dict(tracks=[[n, lay, w, list(a), list(bb)] for n, lay, w, a, bb in chan["tracks"]],
+                              vias=[list(v) for v in chan["vias"]]),
+                _vias=[(n, x, y) for n, x, y, *_r in vias], _ours=ours, _info=info,
                 _removed=set(removed), _added=list(added), _R=R, _size=(size, drill, clr), _bans=bans)
 
 
@@ -2418,8 +2433,15 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
 def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
                      fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
                      satellites=True, route_first=(), slack=0.0, allow_human_copper=True, n_thermal_vias=0,
-                     spread_mm=0.0, ep_connect=None):
+                     spread_mm=0.0, ep_connect=None, escapes=None):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
+
+    escapes (default off): True or dict(internal=[net, ...], held=[footprint uuid, ...]) reserves an escape channel for every signal pad of the
+    stage's members (bootstrap, feedback, VCC, enable, ...) before the pours are drawn (haslam.stage.escape.channels):
+    the stage's copper keeps off them, so those pads can still be connected once the stage is held. The record's
+    `escapes` lists each net's channel (status, length, vias, the length taken under the hot loop or over the switch
+    node) and `channels` their lines; `walled` (with repair: from KiCad's fill of the written board) the pads that
+    still cannot be connected.
 
     keepouts: {net or "*": {layer: [Polygon]}}: regions where that net's stage copper (any stage net for "*") must
     not go (pours, routes, forced and ground vias); the net's own pads stay. satellites: re-route stale satellite
@@ -2456,10 +2478,11 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     P = dict(allow_human_copper=allow_human_copper, margin=margin, sw_width=sw_width, n_vias=n_vias, weights=weights, grid=grid,
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
-             fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm, ep_connect=ep_connect)
+             fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm, ep_connect=ep_connect,
+             escapes=escapes)
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
-        return _public(rec)
+        return _walled(_public(rec), dst, cell, margin, escapes, fills)
     if reference_drc is None:
         raise ValueError("synthesize(repair=True) needs reference_drc (the reference board's DRC report)")
     import json
@@ -2499,6 +2522,29 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     out = _public(rec)
     out["repairs"] = repairs
     out["legal"] = {k: v for k, v in res.items() if k in ("ok", "unconnected_nets", "new_errors", "stage_nets_open")}
+    return _walled(out, dst, cell, margin, escapes, fills)
+
+
+def _walled(out, dst, cell, margin, escapes, fills=None):
+    """With escapes on: the record's `walled` = the members' signal pads that cannot be connected on the written board
+    (haslam.stage.escape.walled). The stage's zones count by their outlines (KiCad's fill of a zone lies inside its
+    outline, so a pad that gets out past the outlines gets out past the fill), other nets' zones by `fills`."""
+    if not escapes:
+        return out
+    from haslam.board.kicad_file import load
+    from haslam.stage.escape import walled
+    b2 = load(str(dst))
+    info2 = stage_info(b2, cell)
+    fl = {n: {l: list(gs) for l, gs in (by or {}).items()} for n, by in (fills or {}).items()
+          if n not in set(info2["nets"])}
+    for z in b2.zones:
+        if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None and z.net:
+            for l in z.layers or []:
+                fl.setdefault(z.net, {}).setdefault(l, []).append(z.outline)
+    out["walled"] = walled(b2, fl, info2, region_of(b2, info2, margin),
+                           internal=(escapes.get("internal") if isinstance(escapes, dict) else ()),
+                           held=(escapes.get("held") if isinstance(escapes, dict) else None),
+                           grid=(out.get("params") or {}).get("grid", 0.05) / 2)
     return out
 
 
