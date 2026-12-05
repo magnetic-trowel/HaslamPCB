@@ -789,8 +789,10 @@ def own_input_pin(o, s, cell_parts):
 
 def _questions(ledger, dcp):
     """The ledger's priors (what the commander could supply); a connector export the DC plan assumed at 1 % of
-    its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask)."""
+    its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask), and so
+    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field)."""
     ex = DC.export_questions(dcp) if dcp else {}
+    ex.update(DC.assumed_load_questions(dcp) if dcp else {})
     return [dict(dict(subject=p.subject, name=p.name, lo=p.lo, hi=p.hi, unit=p.unit, basis=p.basis),
                  **ex.get((p.subject, p.name), {})) for p in ledger.flagged()]
 

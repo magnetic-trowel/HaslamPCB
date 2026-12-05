@@ -84,6 +84,25 @@ Connector exports (a connector with a pad on a fed rail and a ground pad; E, `ex
 
 Non-blocking: tiers and completeness are the same whether a question is answered. The answer goes into the intent file as `parts.<ref>.I_A` (0 when only signals or nothing draw from it). Measured: [rule B'](../../research/physics/export-current-one-percent.md).
 
+Converter stage loads (a commutation cell, buck / boost / inverting / 4-switch; E, `excite/loads.py`). State the stage's load as `nets.<rail>.I_A` (the output rail's whole current) or per load (`parts.<ref>.I_A`, `I_A_by_rail.<rail>`). Unstated (no `cells.<id>.I_out_A`, `I_A` or `I_switch_A`, no stated load on the rail or below it), the evaluator assumes I_out = f × R:
+
+| | Value | Source |
+|---|---|---|
+| R | min over the stage's current-carrying parts, each as the output current it allows: controller I_out max (part table, else `SWITCHER_TABLE`), inductor rating ("x A" in its value, else sqrt(40 K / (R_th DCR)), R_th = 176 K/W × a^-0.577), external switch I_D, rectifier I_F, output power connector's class rating | datasheet library; [inductor rating fit](../../../tools/research/power/inductor_rating_fit.py) |
+| f | 0.6 when the output rail has a power or USB connector on it (the output leaves the board), else 0.1 (on-board MCU and peripherals) | `loads.FRACTION`, role from the brief's connector subtypes |
+| band | f R / 3 .. min(3 f R, R) | |
+
+The AC band's cell current is that load through the topology; the DC band scales the rail's unstated loads (and those of the rails it feeds) to it, or puts it through the power connector. The evaluation says so:
+
+| Where | What |
+|---|---|
+| `evaluate` → `questions[]`, `kind: "assumed_load"` (`dc.assumed_load_questions`) | `cell`, `rail`, `role`, `role_basis`, `assumed_A`, `band_A`, `fraction`, `rating_A`, `ratings[]`, `basis` (e.g. `0.6 x min(inductor L1 1.04 A est. from DCR and size, controller U1 3 A, connector J2 3 A); output +3.3V leaves the board through J2 (power connector)`), `field` (`nets.<rail>.I_A`), `also`, `loads[]`, `ask` |
+| `haslam.intent status` → `questions[]` | `Q-load-<cell>`, first |
+| `haslam.intent advise` | `facts.question` entry `facts.load:<cell>`, needs `nets.<rail>.I_A` |
+| evaluation notes | `DC: +3V3: cell:buck:U5 at an assumed load 0.143 A = ... (state nets.+3V3.I_A)` |
+
+A processor's own supply current without a datasheet value (`dc.COMPUTE_A`, the whole part split over its rails by supply pads): MCU (≤ 144 pins, also CPLDs and small FPGAs) 19 mA (1.5 .. 244), processor or SoC (> 144 pins) 264 mA (57 .. 1220), from the datasheet library's active supply currents ([fit](../../../tools/research/power/ic_supply_prior.py)); the part table's `I_supply_A` (library MCUs and modules) wins.
+
 ## A4a. Fact values: one parser
 
 A fact's value is a number, `[lo, hi]` or `[lo, typ, hi]`. Every reader goes through `haslam.intent.facts.interval(v, what) → (typ, lo, hi)`:
