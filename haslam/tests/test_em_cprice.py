@@ -113,3 +113,17 @@ def test_a_wide_hops_predicted_capacitance_is_not_counted_once_per_raster_row(w)
     _, r = cp.after_hop(F, "V", [("F", (6.0, y), (14.0, y))], [], w, 0.6, ["F", "B"])
     p, s = r[("k", "A", "V")]
     assert p == pytest.approx(s, rel=0.05)
+
+
+def test_a_narrow_hop_through_another_nets_pour_is_painted():
+    """A 0.25 mm hop through a ground pour beside the aggressor: Mesh.paint_line takes no cell another net owns,
+    so nothing was painted and the hop's change read 0 predicted, 0 solved. The pour gives way to the track."""
+    cp, F = _aggressor_over_plane(pour=True)
+    kV = F.nets.index("V")
+    G, r = cp.after_hop(F, "V", [("F", (6.0, 7.125), (14.0, 7.125))], [], 0.25, 0.6, ["F", "B"])
+    p, s = r[("k", "A", "V")]
+    assert int(((G.lab == kV) & (F.lab != kV)).sum()) >= 30
+    assert s > 1e-15 and 0.5 < p / s < 2.5
+    # the pour is where it was except under the hop and its clearance band
+    kG = F.nets.index("GND")
+    assert (G.lab[0] == kG).sum() > 0.9 * (F.lab[0] == kG).sum()
