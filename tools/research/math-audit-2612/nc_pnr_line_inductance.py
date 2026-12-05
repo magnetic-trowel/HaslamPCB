@@ -8,18 +8,22 @@ L' = mu0 eps0 / C').
 2. The track between two planes (PhysRouter.phys / _path_harm): 1 / (1/L(hu) + 1/L(hd)), "a stripline's
    capacitances add". Compared with the exact stripline (MoM with the two-plane Green's function, and the
    zero-thickness closed form Z0 = 30 pi K(k)/K(k'), k = sech(pi w / 2b)).
-3. cpw_L_per_mm (two-sided, zero thickness) and "one side only doubles it": compared with the conformal
+3. cpw_L_per_mm (two-sided, zero thickness) and the former "one side only doubles it": compared with the conformal
    closed form of a strip beside ONE coplanar half plane, L' = mu0/2 K(k1)/K(k1'), k1 = sqrt(g/(g+w)),
-   and with a free-space MoM of the strip beside a wide plate.
+   and with a free-space MoM of the strip beside a wide plate. With the plane under it: the relief the pour gives
+   (1 - L / L_plane) from the MoM against the former Lp || 2 cpw and pour_L_per_mm, which replaced it
+   (fitted on this grid and one more of 72 cases; within 2.1 pp on those and on 99 cases not used in the fit,
+   w 0.15-3, h 0.1-1.6, g 0.05-3 mm).
 
 Run: PYTHONPATH=haslam/src python tools/research/math-audit-2612/nc_pnr_line_inductance.py
 """
+import itertools
 import math
 
 import numpy as np
 from scipy.special import ellipk
 
-from haslam.em.pnr import cpw_L_per_mm, strip_L_per_mm
+from haslam.em.pnr import cpw_L_per_mm, pour_L_per_mm, strip_L_per_mm
 
 EPS0 = 8.8541878128e-12
 MU0 = 4e-7 * math.pi
@@ -112,6 +116,17 @@ def stripline_fix(w, hu, hd, t=0.035):
     return np.minimum(L, np.minimum(strip_L_per_mm(w, hu, t), strip_L_per_mm(w, hd, t)))
 
 
+def pour_mom(w, h, g, t):
+    """L' (H/mm) of a strip (width w, thickness t, lower face h over one plane) with a grounded pour of the same
+    thickness on its own level at edge gap g on one side."""
+    Wp = max(20 * h, 10 * g, 5.0)
+    ps = panels_rect(-w / 2, h, w, t, 100)
+    pg = panels_rect(-w / 2 - g - Wp, h, Wp, t, 300)
+    P, ln = mom(ps + pg, one_plane)
+    q = np.linalg.solve(P, np.r_[np.ones(len(ps)), np.zeros(len(pg))])
+    return L_of_C(float(q[:len(ps)] @ ln[:len(ps)]))
+
+
 def L_of_C(C):
     return MU0 * EPS0 / C * 1e-3                         # H/mm
 
@@ -151,21 +166,27 @@ def main():
         two = float(cpw_L_per_mm(w, g))
         k1 = math.sqrt(g / (g + w))
         one = MU0 / 2 * ellipk(k1 * k1) / ellipk(1 - k1 * k1) * 1e-3
-        print(f"   w {w:4.2f} g {g:4.2f}: two-sided {two * 1e9:6.4f}; one-sided: code 2 x two-sided {2 * two * 1e9:6.4f}, "
-              f"exact {one * 1e9:6.4f}, code/exact {2 * two / one:.3f}")
-    print("   with the plane under it (t = 0.035): code Lp || 2 Lcpw vs MoM of strip + plane + one pour beside it")
-    for w, h, g in ((0.25, 0.2, 0.1), (0.25, 0.2, 0.5), (0.25, 0.2, 2.0), (0.25, 1.5, 0.2), (0.25, 1.5, 2.0), (0.8, 0.2, 0.2)):
-        Wp = max(20 * h, 10 * g, 5.0)
-        ps = panels_rect(-w / 2, h, w, t, 100)
-        pg = panels_rect(-w / 2 - g - Wp, h, Wp, t, 300)
-        P, ln = mom(ps + pg, one_plane)
-        q = np.linalg.solve(P, np.r_[np.ones(len(ps)), np.zeros(len(pg))])
-        Le = L_of_C(float(q[:len(ps)] @ ln[:len(ps)]))
-        Lp, Lc = float(strip_L_per_mm(w, h)), 2 * float(cpw_L_per_mm(w, g))
-        code = Lp * Lc / (Lp + Lc)
-        print(f"   w {w:4.2f} h {h:4.2f} g {g:4.2f}: plane only {Lp * 1e9:6.4f}; code {code * 1e9:6.4f}, exact {Le * 1e9:6.4f}, "
-              f"code/exact {code / Le:.3f}; the pour's true relief {100 * (1 - Le / Lp):4.1f} %, the code's "
-              f"{100 * (1 - code / Lp):4.1f} %")
+        print(f"   w {w:4.2f} g {g:4.2f}: two-sided {two * 1e9:6.4f}; one-sided: former 2 x two-sided {2 * two * 1e9:6.4f}, "
+              f"exact {one * 1e9:6.4f}, former/exact {2 * two / one:.3f}")
+    print("   with the plane under it (t = 0.035): relief 1 - L/L_plane of the pour, MoM of strip + plane + one pour")
+    print("   beside it vs the former Lp || 2 Lcpw and pour_L_per_mm (Lp || L_br); Lp = strip_L_per_mm in both")
+    worst, worst_far, n = (0.0, None), 0.0, 0
+    for w, h, g in itertools.product((0.15, 0.25, 0.5, 1.0), (0.1, 0.2, 0.5, 1.0, 1.5), (0.1, 0.2, 0.5, 1.0, 2.0, 3.0)):
+        Le = pour_mom(w, h, g, t)
+        Lm = L_of_C(cap_grounded(panels_rect(-w / 2, h, w, t, 100), one_plane))
+        Lp = float(strip_L_per_mm(w, h))
+        Lc, Lb = 2 * float(cpw_L_per_mm(w, g)), float(pour_L_per_mm(w, g, h))
+        true, old, new = (100 * (1 - Le / Lm), 100 * Lp / (Lp + Lc), 100 * Lp / (Lp + Lb))
+        n += 1
+        if abs(new - true) > worst[0]:
+            worst = (abs(new - true), (w, h, g, true, new))
+        if g >= 3 * h:
+            worst_far = max(worst_far, new)
+        print(f"   w {w:4.2f} h {h:4.2f} g {g:4.2f}: true relief {true:5.1f} %; former {old:5.1f} %; "
+              f"pour_L_per_mm {new:5.1f} % ({new - true:+5.1f} pp)")
+    w, h, g, tr, nw = worst[1]
+    print(f"   {n} cases: pour_L_per_mm's largest error {worst[0]:.2f} pp (w {w} h {h} g {g}: true {tr:.1f} %, "
+          f"{nw:.1f} %); its largest relief at g >= 3 h {worst_far:.2f} %")
     # MoM of the one-sided case: strip (0, w) and a plate (-g - W, -g), free space, zero net charge
     w, g, W = 0.25, 0.2, 400.0
     ps = panels_rect(0.0, 0.0, w, 0.0, 80)
@@ -183,7 +204,7 @@ def main():
     k1 = math.sqrt(g / (g + w))
     print(f"   MoM check, strip beside one {W:g} mm plate (w 0.25, g 0.2): {L_of_C(C) * 1e9:.4f} nH/mm "
           f"(half-plane closed form {MU0 / 2 * ellipk(k1 * k1) / ellipk(1 - k1 * k1) * 1e6:.4f}, "
-          f"code {2 * float(cpw_L_per_mm(w, g)) * 1e9:.4f})")
+          f"former 2 x cpw {2 * float(cpw_L_per_mm(w, g)) * 1e9:.4f})")
 
 
 if __name__ == "__main__":

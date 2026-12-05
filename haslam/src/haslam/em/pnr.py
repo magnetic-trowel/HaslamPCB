@@ -71,11 +71,35 @@ def strip_L_per_mm(w, h, t=MAT.CU_1OZ_MM):
 
 
 def cpw_L_per_mm(w, g):
-    """Coplanar return: a strip of width w with ground copper at gap g on its own layer, both sides
-    (quasi-static, L' = mu0/4 K(k')/K(k), k = w/(w + 2g)); one side only doubles it (H/mm)."""
+    """Coplanar return: a strip of width w with ground copper at gap g on its own layer, both sides, no plane
+    (quasi-static, L' = mu0/4 K(k')/K(k), k = w/(w + 2g)) (H/mm). One side is not twice it: see pour_L_per_mm."""
     from scipy.special import ellipk
     k = np.clip(w / (w + 2 * np.maximum(g, 1e-3)), 1e-6, 1 - 1e-9)
     return MU0 / 4 * ellipk(1 - k * k) / ellipk(k * k) * 1e-3
+
+
+# the pour branch's fit to a 2-D method of moments (tools/research/math-audit-2612/nc_pnr_line_inductance.py, section 3)
+POUR_FIT = (0.4, 0.9, 2.7, 4.0)      # S = a / (1 + b g/h)^q; sidewall coefficient c
+
+
+def pour_L_per_mm(w, g, h, t=MAT.CU_1OZ_MM):
+    """Branch (H/mm) to put in parallel with a track's loop over its reference plane at height h for a ground pour
+    on the track's own layer at edge gap g on ONE side: L_br = 1 / (S (1/L1 + c t / (mu0 g))), the pour's own
+    coplanar capacitance (one-sided, zero thickness: L1 = mu0/2 K(k1)/K(k1'), k1^2 = g/(g + w), the exact
+    conformal value; plus a sidewall term) shared with the plane by S = a / (1 + b g/h)^q (POUR_FIT). The relief
+    1 - (L_p || L_br) / L_p is within 2.1 percentage points of the method of moments on 311 cases, 99 of them not
+    used in the fit (w 0.15-3 mm, h 0.1-1.6 mm, g 0.05-3 mm, 1 oz; relief 0-46 %), and vanishes as g >> h
+    (0.8 % at most at g = 3 h, true 0.4 %). The former 2 x cpw_L_per_mm was 1.41-1.72x the one-sided L1 and,
+    taken in parallel with the plane, kept a relief that did not fall with distance (17 % at g = 2 mm, h = 0.2 mm,
+    where the true relief is about 0). Fitted over one plane; between two planes h is the nearer one's (not
+    checked)."""
+    from scipy.special import ellipk
+    a, b, q, c = POUR_FIT
+    w = np.maximum(w, 1e-3)
+    g = np.maximum(g, 1e-3)
+    m = g / (g + w)
+    inv = 1 / (MU0 / 2 * ellipk(m) / ellipk(1 - m) * 1e-3) + c * t / (MU0 * 1e-3 * g)
+    return 1 / (a / (1 + b * g / np.maximum(h, 1e-3)) ** q * inv)
 
 
 # the router's prices use the barrier's slope only up to this: past it, one observer whose bound is a
@@ -634,12 +658,13 @@ class PhysRouter:
                 Lp = np.where(both, stripline_L_per_mm(width, np.where(both, hu[sel], 1.0), np.where(both, hd[sel], 1.0)),
                               np.minimum(Lu, Ld))
                 Lp = np.where(np.isfinite(Lp), Lp, strip_L_per_mm(width, 1.6))
-                # a ground pour on the routing layer beside the track also carries return current:
-                # in parallel with the reference below (one side: twice the two-sided coplanar value)
+                # a ground pour on the routing layer beside the track also carries return current: a branch in
+                # parallel with the reference, sharing its field (pour_L_per_mm; h the nearer plane's, 1.6 without)
                 gm = self._gnd_gap(L)
                 if gm is not None:
                     g = np.maximum(gm[sel] - width / 2, 0.05)
-                    Lc = 2 * cpw_L_per_mm(width, g)
+                    h = np.fmin(hu[sel], hd[sel])
+                    Lc = pour_L_per_mm(width, g, np.where(np.isfinite(h), h, 1.6))
                     Lp = Lp * Lc / (Lp + Lc)
                 wself = 0.0
                 for (kk, ks), wt in self.wts.items():
