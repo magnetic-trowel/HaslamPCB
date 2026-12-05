@@ -20,6 +20,8 @@
 #   HASLAM_EVAL_INTENT=F  score under intent file F (one file for every arm of an A/B), not the board's own
 #   EVAL=0                place and route only (with power copper and finishing; no DRC, gates or physics)
 #   HASLAM_EVAL=0         DRC and the gates but no physics evaluation (size_search.py and pipeline.py's layout stage)
+#   HASLAM_FORK=PATH      the Freerouting launcher every route uses (default: $HASLAM_HOME/haslam-freerouting.pin);
+#                         HASLAM_BRIDGE_FREEROUTING in the caller's environment is overridden by it
 #   HASLAM_LAYOUT_SET, HASLAM_POWER_COPPER(_ARGS), HASLAM_FINISH_BOARD, HASLAM_SILK_REF/_VALUE, HASLAM_REVIEW,
 #   HASLAM_CELL_PITCH, HASLAM_LAYOUT_FREEZE: see the stage they belong to below.
 # KiCad comes from $HASLAM_HOME/env.sh (HASLAM_KICAD_WRAP, or HASLAM_KICAD_PYTHON/HASLAM_KICAD_CLI for a native KiCad).
