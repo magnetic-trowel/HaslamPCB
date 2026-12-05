@@ -27,7 +27,8 @@ CLASS = [
     (r"^(BT|BAT)\d", "battery"), (r"^(TP)\d", "testpoint"), (r"^(H|MH|MK|FID|FD|REF|G|LOGO)\d*", "mechanical"),
     (r"^(JP|SJ)\d", "jumper"), (r"^(ANT|AE)\d", "antenna"), (r"^(LS|BZ|SP)\d", "audio"),
 ]
-NOTABLE = ("ic", "module", "connector", "crystal", "relay", "antenna", "audio", "battery", "transistor", "inductor", "switch")
+NOTABLE = ("ic", "module", "connector", "crystal", "relay", "antenna", "audio", "battery", "transistor", "inductor", "switch",
+           "other")
 
 
 def classify(ref: str, fp: str, value: str) -> str:
@@ -74,6 +75,10 @@ def summarize(path: Path) -> dict:
         if ref.startswith("#") or ref in ("", "?", "REF**"):
             counts["unreferenced"] += 1
             continue
+        if re.search(r"logo|fiducial|mountinghole|testpoint|tooling|symbol|graphic|label|silk|kibuzzard|^MP_Pad", fp.split(":")[-1], re.I) \
+                or val.startswith(("Val*", "G***")):
+            counts["mechanical"] += 1
+            continue
         c = classify(ref, fp, val)
         counts[c] += 1
         if c in NOTABLE:
@@ -104,7 +109,8 @@ def board_words(text: str) -> dict:
     tb = {}
     m = re.search(r"\(title_block(.*?)\n  \)", text, re.S)
     if m:
-        for k, v in re.findall(r'\((title|rev|company|comment \d+)\s+"((?:[^"\\]|\\.)*)"', m.group(1)):
+        for k, q, u in re.findall(r'\((title|rev|company|comment \d+)\s+(?:"((?:[^"\\]|\\.)*)"|([^\s")][^)]*))\)', m.group(1)):
+            v = q or u
             if v.strip():
                 tb[k] = v.strip()
     words = []
@@ -142,6 +148,7 @@ def sentence(s: dict) -> str:
     lst("relay", "relays")
     lst("antenna", "antennas")
     lst("switch", "switches", 6)
+    lst("other", "other parts", 10)
     c = s["counts"]
     passives = ", ".join(f"{c[k]} {k}s" for k in ("resistor", "capacitor", "inductor", "diode", "led", "transistor") if c.get(k))
     if passives:
