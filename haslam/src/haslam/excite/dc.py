@@ -628,8 +628,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
         """Rail r's share of part ref's supply pads over the fed rails it draws from (not one it feeds, nor `skip`,
         nor one whose current the facts state on its own: parts.<ref>.I_A_by_rail)."""
         own = set(by_rail(ref))
+        pp_ = pads.get(ref, [])
+        # an IC's or module's rails are those it draws from (draws_from): supply() falls back to every pad on a rail
+        # without a supply-named one, so an MCU's VBUS-detect input on 5V took half the current its 3V3 pins carry
+        ic_ = (parts.get(uuid_of.get(ref)) or {}).get("kind") in ("ic", "module")
         n = {r2: len(supply(ref, r2)) for r2 in pl.feeds if pl.feeds[r2].get("ref") != ref and r2 != skip
-             and r2 not in own and any(net == r2 for _, net, _, _ in pads.get(ref, []))}
+             and r2 not in own and any(net == r2 for _, net, _, _ in pp_)
+             and (not ic_ or r2 == r or draws_from(pp_, r2, rails))}
         return n.get(r, 0) / sum(n.values()) if sum(n.values()) else 1.0
     # loads: parts that draw from a rail and return at their own ground
     # an export through a connector without a ground pad of its own returns through the board's other connectors'
