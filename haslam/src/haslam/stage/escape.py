@@ -662,11 +662,13 @@ def channel_geoms(ch, layer=None):
     return gs + [Point(x, y).buffer(sz / 2 + s) for _n, x, y, sz, _d in ch.get("vias") or []]
 
 
-def honoured(board, ch, clearance_of, prefix=None):
+def honoured(board, ch, clearance_of, prefix=None, fills=None):
     """The reserved channels `ch` the board's stage copper does not keep clear of: [dict(net, layer, gap_mm,
     clearance_mm)]. Exact (no raster): each channel line at its own width must be at least the net's clearance from
     every stage-net zone outline (zones named `prefix`..., or every zone of another net), track and via on its
-    layer. A channel that is kept clear is a way the router can take; one that is not has been closed."""
+    layer. A channel that is kept clear is a way the router can take; one that is not has been closed.
+    `fills` (KiCad's fill of `board`, haslam.route.critical_recheck.fills_of): a zone counts by its fill inside its
+    outline (an outline is larger than its copper: KiCad keeps the clearance from other nets' pads in the fill)."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     from .copper import _track_geom
@@ -678,10 +680,23 @@ def honoured(board, ch, clearance_of, prefix=None):
     for n, x, y, sz, _d in ch.get("vias") or []:
         for lay in cu:
             by.setdefault((n, lay), []).append(Point(x, y).buffer(sz / 2))
+    from haslam.route.critical_recheck import pad_poly
     for (n, lay), gs in sorted(by.items()):
+        # the lane's end inside its own pads is the pad (the raster starts it at the pad's edge pixel, which on a fine
+        # pitch reaches into the neighbour's clearance; a track leaves the pad along its own axis)
+        own = [pad_poly(fp, p, lay) for fp in board.footprints for p in fp.pads if p.net == n and _on(p, lay)]
         g = unary_union(gs)
-        foes = [z.outline for z in board.zones if z.net and z.net != n and z.outline is not None and lay in (z.layers or [])
-                and (prefix is None or (z.name or "").startswith(prefix))]
+        if own:
+            g = g.difference(unary_union(own).buffer(clearance_of(n)))
+            if g.is_empty:
+                continue
+        zs = [z for z in board.zones if z.net and z.net != n and z.outline is not None and lay in (z.layers or [])
+              and (prefix is None or (z.name or "").startswith(prefix))]
+        if fills is not None:
+            foes = [f.intersection(z.outline) for z in zs for f in ((fills.get(z.net) or {}).get(lay) or [])
+                    if f.intersects(z.outline)]
+        else:
+            foes = [z.outline for z in zs]
         foes += [_track_geom(t) for t in board.tracks if t.net != n and t.layer == lay]
         foes += [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net != n]
         foes = [f for f in foes if f.distance(g) < 5.0]

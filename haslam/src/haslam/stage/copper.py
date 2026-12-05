@@ -2025,6 +2025,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          via_pitch=vp, plane_joins=pj, zone_joins=zj)
             if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
+    lane_band = None
     if chan["tracks"] or chan["vias"]:
         # the pours' edges come off the raster (a pixel or so inside their clearance band): each stage pour is cut
         # back exactly to the channel's line at its width plus the net's clearance, so the room kept is the room a
@@ -2037,6 +2038,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         if band:
             band = _uu(band)
             parts = {n: (g.difference(band) if g is not None and not g.is_empty else g) for n, g in parts.items()}
+            lane_band = band
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     added += list(notes.get("ko_tracks") or [])          # routes across pour-only rule areas
@@ -2074,6 +2076,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     for n in [x for x in order if x in parts] + [x for x in parts if x not in order]:
         g = parts[n]
         held = _held_copper(b, info, R, fills, parts, n)
+        if lane_band is not None:        # a lane's room inside a pour is a hole of the zone (nothing is drawn there)
+            held = lane_band if held is None else held.union(lane_band)
         for poly in getattr(g, "geoms", [g]):
             # KiCad's fill keeps no piece narrower than the zone's minimum thickness
             if poly.geom_type != "Polygon" or poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
@@ -2593,11 +2597,16 @@ def _walled(out, dst, cell, margin, escapes, fills=None):
     from haslam.stage.escape import honoured
     b2 = load(str(dst))
     ch = out.get("channels") or {}
+    try:                                  # the pours' copper as KiCad fills them, not their outlines
+        from haslam.route.critical_recheck import fills_of
+        f2 = fills_of(str(dst)) if (ch.get("tracks") or ch.get("vias")) else None
+    except Exception:  # noqa: BLE001 - no KiCad: the outlines (stricter)
+        f2 = None
     bad = [dict(net=e["net"], pad=(e.get("pads") or [""])[0], missing=list(e["walled"]))
            for e in out.get("escapes") or [] if e.get("status") == "walled"]
     closed = honoured(b2, dict(tracks=[(n, lay, w, tuple(a), tuple(bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
                                vias=[tuple(v) for v in ch.get("vias") or []]),
-                      lambda n: net_clearance(b2, n), prefix=STAGE_ZONE_PREFIX)   # the stage's own pours: KiCad
+                      lambda n: net_clearance(b2, n), prefix=STAGE_ZONE_PREFIX, fills=f2)   # the stage's own pours: KiCad
     #                     refills the board's other zones around a track laid through them
     for c in closed:
         bad.append(dict(net=c["net"], pad="", missing=["closed"], closed=c))
