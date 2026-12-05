@@ -35,3 +35,28 @@ def test_an_unknown_bus_stays_under_a_stated_rating():
 def test_an_unknown_bus_without_a_rating_keeps_the_class_prior():
     V = _bus()["V"]
     assert (V.typ, V.lo, V.hi) == (12.0, 3.3, 48.0)
+
+
+@pytest.mark.parametrize("four_switch", [False, True])
+@pytest.mark.parametrize("vi, vo", [(5.0, 6.25), (5.0, 5.0), (5.0, 12.0)])
+def test_a_buck_whose_output_reads_above_its_input_has_its_typical_duty_clipped(four_switch, vi, vo):
+    # a 4-switch buck leg in its boost region (or rails that read V_out >= V_in): D = V_out / V_in is clipped
+    # to [0.02, 0.98] at its typical as at its ends (the typical read 1.25 against lo 0.98 at 5 V -> 6.25 V)
+    st = {"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT"}
+    sts = [st]
+    if four_switch:
+        st.update(topology="buck_boost_4switch", controller="U1")
+        sts.append({"id": "c2", "class": "boost", "rail": "OUT", "topology": "buck_boost_4switch", "controller": "U1"})
+    brief = {"structures": sts, "nets": {"BUS": {"volts": vi}, "OUT": {"volts": vo}}}
+    s = SimpleNamespace(meta={"cell": "c1", "cls": "buck", "bus": "BUS"}, name="c1")
+    D = PA.cell(Ledger(), s, brief, None, None, "")["D"]
+    assert 0.02 <= D.lo <= D.typ <= D.hi <= 0.98
+    assert D.typ == pytest.approx(0.98)
+
+
+def test_a_buck_below_its_input_keeps_its_duty():
+    brief = {"structures": [{"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT"}],
+             "nets": {"BUS": {"volts": 12.0}, "OUT": {"volts": 5.0}}}
+    s = SimpleNamespace(meta={"cell": "c1", "cls": "buck", "bus": "BUS"}, name="c1")
+    D = PA.cell(Ledger(), s, brief, None, None, "")["D"]
+    assert (D.typ, D.lo, D.hi) == pytest.approx((5 / 12,) * 3)
