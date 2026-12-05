@@ -1992,6 +1992,18 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          via_pitch=vp, plane_joins=pj, zone_joins=zj)
             if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
+    if chan["tracks"] or chan["vias"]:
+        # the pours' edges come off the raster (a pixel or so inside their clearance band): each stage pour is cut
+        # back exactly to the channel's line at its width plus the net's clearance, so the room kept is the room a
+        # track of that net needs, no less
+        from shapely.ops import unary_union as _uu
+        # (+ ARC_LOW_DEF / 2: a buffer's arcs are chords inside the true arc, and the zone file rounds coordinates)
+        band = [LineString([a, bb]).buffer(w / 2 + net_clearance(b, n) + ARC_LOW_DEF / 2, 32)
+                for n, lay, w, a, bb in chan["tracks"] if lay == L]
+        band += [Point(x, y).buffer(sz / 2 + net_clearance(b, n) + ARC_LOW_DEF / 2, 32) for n, x, y, sz, _d in chan["vias"]]
+        if band:
+            band = _uu(band)
+            parts = {n: (g.difference(band) if g is not None and not g.is_empty else g) for n, g in parts.items()}
     for j in notes.get("jumpers") or []:
         added += [(j["net"], j["layer"], j["width"], a, bb) for a, bb in j["segs"]]
     added += list(notes.get("ko_tracks") or [])          # routes across pour-only rule areas
@@ -2526,25 +2538,24 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
 
 
 def _walled(out, dst, cell, margin, escapes, fills=None):
-    """With escapes on: the record's `walled` = the members' signal pads that cannot be connected on the written board
-    (haslam.stage.escape.walled). The stage's zones count by their outlines (KiCad's fill of a zone lies inside its
-    outline, so a pad that gets out past the outlines gets out past the fill), other nets' zones by `fills`."""
+    """With escapes on: the record's `walled` = the members' signal pads that cannot be connected on the written
+    board: [dict(net, missing | closed)]: a net no channel could be reserved for (missing: the pads or "exit" not
+    reached, haslam.stage.escape.channels), and a reserved channel the written stage copper does not keep its
+    clearance from (closed: haslam.stage.escape.honoured, exact geometry: a route laid through it afterwards)."""
     if not escapes:
         return out
     from haslam.board.kicad_file import load
-    from haslam.stage.escape import walled
+    from haslam.stage.escape import honoured
     b2 = load(str(dst))
-    info2 = stage_info(b2, cell)
-    fl = {n: {l: list(gs) for l, gs in (by or {}).items()} for n, by in (fills or {}).items()
-          if n not in set(info2["nets"])}
-    for z in b2.zones:
-        if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None and z.net:
-            for l in z.layers or []:
-                fl.setdefault(z.net, {}).setdefault(l, []).append(z.outline)
-    out["walled"] = walled(b2, fl, info2, region_of(b2, info2, margin),
-                           internal=(escapes.get("internal") if isinstance(escapes, dict) else ()),
-                           held=(escapes.get("held") if isinstance(escapes, dict) else None),
-                           grid=(out.get("params") or {}).get("grid", 0.05) / 2)
+    ch = out.get("channels") or {}
+    bad = [dict(net=e["net"], pad=(e.get("pads") or [""])[0], missing=list(e["walled"]))
+           for e in out.get("escapes") or [] if e.get("status") == "walled"]
+    closed = honoured(b2, dict(tracks=[(n, lay, w, tuple(a), tuple(bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
+                               vias=[tuple(v) for v in ch.get("vias") or []]),
+                      lambda n: net_clearance(b2, n), prefix=None)
+    for c in closed:
+        bad.append(dict(net=c["net"], pad="", missing=["closed"], closed=c))
+    out["walled"] = bad
     return out
 
 

@@ -220,3 +220,20 @@ def test_the_module_carries_the_stages_own_tracks(tmp_path):
     (t,) = m["tracks"]                                    # the one wholly inside the stage region
     assert t["net"] == "gnd" and t["layer"] == "B.Cu" and t["width"] == 0.25
     assert (t["a"][0] - t["b"][0]) ** 2 + (t["a"][1] - t["b"][1]) ** 2 == __import__("pytest").approx(4.0)
+
+
+def test_a_channel_the_stage_copper_closes_is_reported(tmp_path):
+    p, b, cell, _info, _R = _setup(tmp_path)
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, margin=1.5, escapes=True)
+    ch = dict(tracks=[(n, lay, w, tuple(a), tuple(bb)) for n, lay, w, a, bb in r["channels"]["tracks"]], vias=[])
+    out = load(tmp_path / "s.kicad_pcb")
+    clr = lambda n: C.net_clearance(out, n)  # noqa: E731
+    assert E.honoured(out, ch, clr) == []
+    # a stage-net track laid across the channel afterwards (a route through a keep-out) closes it
+    _n, lay, _w, a, bb = r["channels"]["tracks"][-1]
+    mid = ((a[0] + bb[0]) / 2, (a[1] + bb[1]) / 2)
+    q = tmp_path / "x.kicad_pcb"
+    append_items(tmp_path / "s.kicad_pcb", q, tracks=[("GND", lay, 0.25, (mid[0] - 1, mid[1] - 1), (mid[0] + 1, mid[1] + 1),
+                                                      new_uuid(), False)])
+    (bad,) = E.honoured(load(q), ch, clr)
+    assert bad["net"] == BST and bad["gap_mm"] == 0.0 and bad["clearance_mm"] == clr(BST)

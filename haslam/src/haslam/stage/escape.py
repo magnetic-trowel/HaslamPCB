@@ -248,8 +248,8 @@ def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None
 
 
 # ----------------------------------------------------------------------------- channels (PST4 through-nets)
-SLACK_PX = 1.5       # raster pixels a reserved channel is widened by on each side (resolution, not a rule): half a
-#                      pixel for the pours' raster edge, 0.71 + 0.5 x 1/2 for the check's raster at half the grid
+SLACK_PX = 0.5       # raster pixels a reserved channel is widened by on each side (resolution, not a rule): the
+#                      pours' edges are drawn on the raster and can lie half a pixel inside their clearance band
 def signal_pads(board, info, held=None):
     """{net: [(footprint, pad)]}: the stage members' pads on nets the stage does not carry (bootstrap, feedback,
     VCC, enable, gate, ...). A pad KiCad names unconnected (a net of one pad) is not one. `held` (footprint uuids):
@@ -514,12 +514,45 @@ def _emit(run, net, cu, w, grid, tracks):
 
 def channel_geoms(ch, layer=None):
     """The reserved channels as the copper the stage keeps clear of: the tracks on `layer` (None: every layer) and
-    every via's disc, each grown by the channels' `slack` (SLACK_PX raster pixels: the pours' edges and the check
-    are both rasters; a channel drawn to the exact width would be open on one and shut on the other)."""
+    every via's disc, each grown by the channels' `slack` (SLACK_PX raster pixels: the pours' raster edge; more
+    would close the room between two channels of neighbouring pins, where a stage net's own pin must still be
+    reached)."""
     from shapely.geometry import LineString, Point
     s = float(ch.get("slack") or 0.0)
     gs = [LineString([a, b]).buffer(w / 2 + s) for _n, lay, w, a, b in ch.get("tracks") or [] if layer in (None, lay)]
     return gs + [Point(x, y).buffer(sz / 2 + s) for _n, x, y, sz, _d in ch.get("vias") or []]
+
+
+def honoured(board, ch, clearance_of, prefix=None):
+    """The reserved channels `ch` the board's stage copper does not keep clear of: [dict(net, layer, gap_mm,
+    clearance_mm)]. Exact (no raster): each channel line at its own width must be at least the net's clearance from
+    every stage-net zone outline (zones named `prefix`..., or every zone of another net), track and via on its
+    layer. A channel that is kept clear is a way the router can take; one that is not has been closed."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import unary_union
+    from .copper import _track_geom
+    out = []
+    by = {}
+    for n, lay, w, a, b in ch.get("tracks") or []:
+        by.setdefault((n, lay), []).append(LineString([a, b]).buffer(w / 2))
+    cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
+    for n, x, y, sz, _d in ch.get("vias") or []:
+        for lay in cu:
+            by.setdefault((n, lay), []).append(Point(x, y).buffer(sz / 2))
+    for (n, lay), gs in sorted(by.items()):
+        g = unary_union(gs)
+        foes = [z.outline for z in board.zones if z.net and z.net != n and z.outline is not None and lay in (z.layers or [])
+                and (prefix is None or (z.name or "").startswith(prefix))]
+        foes += [_track_geom(t) for t in board.tracks if t.net != n and t.layer == lay]
+        foes += [Point(v.x, v.y).buffer(v.size / 2) for v in board.vias if v.net != n]
+        foes = [f for f in foes if f.distance(g) < 5.0]
+        if not foes:
+            continue
+        gap = unary_union(foes).distance(g)
+        c = clearance_of(n)
+        if gap < c - 1e-3:
+            out.append(dict(net=n, layer=lay, gap_mm=round(gap, 4), clearance_mm=c))
+    return out
 
 
 def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
