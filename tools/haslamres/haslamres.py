@@ -296,6 +296,23 @@ def command_template(m, tpl=None):
     return tpl, list(dict.fromkeys(ro))
 
 
+def check_arm_settings(commit, arm_sets):
+    """Every arm's --set pairs checked by the arm's own haslam (haslam.settings at `commit`, in its frozen checkout) before
+    anything is registered or queued: a misspelt or ambiguous key stops the sprint here, not as failed jobs."""
+    if not any(arm_sets):
+        return
+    d, venv = ensure_harness(commit, haslam=True)
+    if not (d / "haslam" / "src" / "haslam" / "settings.py").exists():
+        print(f"note: haslam at {commit[:7]} predates haslam.settings: --set keys are checked by the jobs only")
+        return
+    for pairs in arm_sets:
+        r = subprocess.run([str(venv / "bin" / "python"), "-m", "haslam.settings", *pairs], capture_output=True, text=True,
+                           cwd=d, env=dict(os.environ, PYTHONPATH=str(d / "haslam" / "src")))
+        if r.returncode:
+            raise SystemExit(f"refused: {r.stderr.strip() or r.stdout.strip()}\n"
+                             "Do this: fix the --set key (haslam.settings names the module options and limits).")
+
+
 def ensure_method_code(m):
     """Frozen checkouts (and haslam venvs where the template asks for one) of a --command method's code."""
     if m["recipe"]["runner"]["type"] != "command":
@@ -1164,6 +1181,7 @@ def cmd_sprint(a):
     arms = [parse_arm(s) for s in a.arm or []] or [(None, [])]
     if len({n for n, _ in arms}) < len(arms):
         raise SystemExit("--arm: two arms with one name")
+    check_arm_settings(commit, [common + own for _, own in arms])
     attempts = a.attempts or c["attempts"]
     if not 1 <= attempts <= c["attempts"]:
         raise SystemExit(f"--attempts {attempts}: the control {a.control} stores seeds 0-{c['attempts'] - 1}")

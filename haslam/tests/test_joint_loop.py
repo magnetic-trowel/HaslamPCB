@@ -298,11 +298,13 @@ def test_cli_first_route_keeps_the_last_mile_unless_set_off(tmp_path, monkeypatc
     import haslam.joint.cli as cli
     import haslam.joint.loop as L
     import haslam.joint.stages as S
+    from haslam import settings
+    monkeypatch.delenv(settings.ENV, raising=False)
     seen = {}
 
-    class Stub:
+    class Stub:     # resolves its options as the real stages do: the caller's, the run's on top
         def __init__(self, inp, wd, opts=None, log=None):
-            seen["sopts"] = dict(opts)
+            seen["sopts"] = settings.merge("stages", {}, opts)
 
     class Loop:
         def __init__(self, stages, opts=None, log=None):

@@ -34,6 +34,7 @@ the same path (others).
 It is deterministic (no seeds) and bounded by `deadline`. Lengths are mm.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import math
@@ -602,7 +603,7 @@ def main(argv=None):
         else:
             rep = drc.run(staged, wd / "drc.json")
         info = pcbnew_io.export_dsn(a.input, wd / "k.dsn")
-        opts = dict(bridge.DEFAULT_OPTS, severities=bridge.severities(a.input))
+        opts = _settings.merge("bridge", bridge.DEFAULT_OPTS, dict(severities=bridge.severities(a.input)))
         plan = constraints_plan(info, a.input, opts)
         fills = pcbnew_io.zone_fills(staged)["zones"]
         inb = load(a.input)

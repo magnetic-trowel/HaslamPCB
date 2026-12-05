@@ -38,6 +38,7 @@ unconnected count above the input's; violations naming an added item revert that
 the board is still worse the pass falls back stage by stage to the input.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import argparse
@@ -810,7 +811,7 @@ class PowerCopper:
         from .bridge import severities
         t0 = clock_now()
         self.path = Path(board_path).resolve()
-        self.o = {**DEFAULTS, **(opts or {})}
+        self.o = _settings.merge("power_copper", DEFAULTS, opts)
         self.log = log
         self.board = load(self.path)
         if brief is None:
@@ -2284,7 +2285,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     haslam.route.journal entries in rep["_entries"] (one per group: a widened track, a via with its
     track, a strip, a zone)."""
     t0 = clock_now()
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("power_copper", DEFAULTS, opts)
     inp = Path(input_path).resolve()
     wd = Path(workdir or tempfile.mkdtemp(prefix="haslam-pc-"))
     wd.mkdir(parents=True, exist_ok=True)

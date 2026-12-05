@@ -24,7 +24,6 @@ Stage by stage:
 """
 from __future__ import annotations
 
-from haslam.budget import now as clock_now
 import json
 import math
 import os
@@ -33,6 +32,9 @@ import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from haslam import settings as _settings
+from haslam.budget import now as clock_now
 
 from .feedback import PartGeom
 from .scorecard import PLACEMENT_TYPES, Scorecard
@@ -63,8 +65,8 @@ def _project(src_board, dst_board):
             shutil.copy2(s, t)
 
 
-# Every `opts` key the stages read (haslam.joint.cli rejects a --set key that neither these, the
-# loop's DEFAULTS, the placer's limits (haslam.route.constraints.DEFAULTS) nor bridge.KEY name).
+# Every `opts` key the stages read. haslam.joint.cli keeps these with the stages; any other --set key is a setting of
+# the run (haslam.settings), which each module reads itself (the loop's, the limits, bridge.KEY, finish.KEY, ...).
 STAGE_KEYS = frozenset({
     "module_clock",       # the module stage keeps its clock (haslam.route.critical_joint.optimize_modules clock=True)
     # set by haslam.joint.cli from its flags
@@ -85,16 +87,15 @@ STAGE_KEYS = frozenset({
 
 
 class HaslamStages:
-    """The real stages (see the module docstring). `opts`: the keys in STAGE_KEYS, any
-    haslam.route.constraints limit (the placer reads them) and bridge.KEY (any haslam.route.bridge
-    option for every bridge call). The window re-placement margin is replace_margin (0.3 mm);
-    the loop's window margin is the loop's own `margin` (loop.DEFAULTS)."""
+    """The real stages (see the module docstring). `opts`: the keys in STAGE_KEYS. Every other setting of a run
+    (the limits, bridge.KEY, finish.KEY, ...) is read by the module it belongs to through haslam.settings. The window
+    re-placement margin is replace_margin (0.3 mm); the loop's window margin is the loop's own `margin` (loop.DEFAULTS)."""
 
     def __init__(self, input_path, workdir, opts=None, log=_log):
         self.input = Path(input_path).resolve()
         self.wd = Path(workdir)
         self.wd.mkdir(parents=True, exist_ok=True)
-        self.opts = dict(opts or {})
+        self.opts = _settings.merge("stages", {}, opts)
         self.log = log
         self.brief = None
         self.brief_error = None          # why the brief failed (physics then not checked)
@@ -539,9 +540,6 @@ class HaslamStages:
             return self._route_portfolio(lay, it, seed, time_s, t0)
         else:
             bopts = dict(keep=bool(self.opts.get("keep")))
-            # --set bridge.KEY=VALUE: any haslam.route.bridge option (pad_shapes, neckdown, one of
-            # haslam's own defaults such as ignored_clearance_floor) for every bridge call
-            bopts.update({k[len("bridge."):]: v for k, v in self.opts.items() if k.startswith("bridge.")})
             if it > 0 and not finish:
                 # window_router=bridge: the loop's own last mile on the window's nets follows
                 # (and the final board gets the "blocked" diagnosis, not each window)

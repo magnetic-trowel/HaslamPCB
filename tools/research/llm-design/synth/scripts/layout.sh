@@ -85,17 +85,19 @@ T0=$(date +%s); : > "$OUTD/eval/timing.tsv"
 stage() { local n=$(( $(date +%s) - T0 )); echo "[layout] +${n}s $1"; printf '%s\t%s\n' "$1" "$n" >> "$OUTD/eval/timing.tsv"; }
 echo "[layout] $STEM, $NFP footprints, seed $SEED; place-and-route budget ${T} s of counted work (restart.py, 4 attempts in parallel) -> $OUT"
 E="env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING=$FORK PYTHONPATH=$SRC/haslam/src NUMBA_CACHE_DIR=$OUTD/numba $PY"
-# HASLAM_LAYOUT_SET="k=v k=v": extra --set options for every haslam command this script runs (e.g. bridge.neckdown=1
-# for a recipe variant), so a variant needs no edit of this script. joint.cli takes them as given; the route.cli
-# commands (the resumed attempts and restart.py's --final last mile) take the bridge.KEY ones as KEY, and the
-# joint-only keys (loop, stage and placer options) do not apply to them. Before, only the joint runs got them: on the
-# obd-solar smoke B run the resumed attempts ran with Freerouting's automatic_neckdown off (FRICTION.md #72).
-JS= RS=; for kv in ${HASLAM_LAYOUT_SET:-}; do
-  JS="$JS --set $kv"; case $kv in bridge.?*) RS="$RS --set ${kv#bridge.}";; esac
-done
-python3 -c 'import json, sys; print(json.dumps(dict(HASLAM_LAYOUT_SET=sys.argv[1], joint_cli=sys.argv[2].split(), route_cli=sys.argv[3].split()), indent=1))' \
-  "${HASLAM_LAYOUT_SET:-}" "$JS" "$RS" > "$OUTD/eval/layout_set.json"
-RES="if [ \"\$HASLAM_RESUME\" = 1 ]; then $E -m haslam.route.cli route @BEST@ @OUT@ --seed @SEED@ --time @TIME@$RS; else"
+# HASLAM_LAYOUT_SET="k=v k=v": settings for every haslam command this script runs (e.g. bridge.neckdown=1 for a recipe
+# variant), so a variant needs no edit of this script: checked once by haslam.settings and exported as HASLAM_SET, which
+# every command and its children read (the joint runs, the resumed route attempts, restart.py's --final last mile, the
+# diagnosis). Before, each command got a hand-picked subset: the resumed attempts ran with Freerouting's
+# automatic_neckdown off (FRICTION.md #72), and no route.cli command got the placement and routing limits.
+if [ -n "${HASLAM_LAYOUT_SET:-}" ]; then
+  # shellcheck disable=SC2086 # one KEY=VALUE per word
+  HASLAM_SET=$(PYTHONPATH=$SRC/haslam/src "$PY" -m haslam.settings $HASLAM_LAYOUT_SET) || fail 1 "layout: HASLAM_LAYOUT_SET: see above"
+  export HASLAM_SET
+fi
+python3 -c 'import json, sys; print(json.dumps(dict(HASLAM_LAYOUT_SET=sys.argv[1], HASLAM_SET=json.loads(sys.argv[2] or "{}")), indent=1))' \
+  "${HASLAM_LAYOUT_SET:-}" "${HASLAM_SET:-}" > "$OUTD/eval/layout_set.json"
+RES="if [ \"\$HASLAM_RESUME\" = 1 ]; then $E -m haslam.route.cli route @BEST@ @OUT@ --seed @SEED@ --time @TIME@; else"
 INP=$IN
 if [ "${HASLAM_NO_INTENT:-0}" = 1 ]; then   # the input without its intent file beside it
   mkdir -p "$OUTD/in"
@@ -115,10 +117,10 @@ rc=0
 (cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \
   --time "$T" --seed "$SEED" --parallel 4 --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement \
   --rank-score "$E -m haslam.excite.rankscore @BOARD@ --score-out @OUT@" --rank-wait \
-  --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@$RS" \
-  --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0$JS; fi" \
-  --open-alt "$E -m haslam.joint.cli run @IN@ @OUT@ --start @BEST@ --seed @SEED@ --time @TIME@ --no-modules --report @REPORT@$JS" \
-  -- "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules$JS; fi") || rc=$?
+  --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@" \
+  --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0; fi" \
+  --open-alt "$E -m haslam.joint.cli run @IN@ @OUT@ --start @BEST@ --seed @SEED@ --time @TIME@ --no-modules --report @REPORT@" \
+  -- "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules; fi") || rc=$?
 [ -s "$OUT" ] || fail 1 "layout: restart.py exit $rc wrote no board (see $OUTD/work/restarts/)"
 [ "$rc" = 0 ] || echo "layout.sh: restart.py exit $rc, but it wrote a board: scoring it" >&2
 # the board as scored: the input's rules beside it, not what a method left there
