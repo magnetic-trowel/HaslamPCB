@@ -804,3 +804,14 @@ def test_zone_connect_writes_a_checked_dru_rule(tmp_path):
     f.write_text(text)
     dc = pytest.importorskip("haslam.board.dru_check")
     assert dc.main([str(f)]) == 0                       # haslam dru-check accepts the file
+
+
+def test_a_value_with_a_space_before_its_unit_is_not_the_bare_number():
+    """'10 uF' read as 10 (farads) and '4.7 k' as 4.7 (ohms): the power check then saw 5.3 W in a 5 mW resistor."""
+    from haslamsynth.units import parse_value as pv
+    import pytest
+    for text, want in (("10 uF", 1e-5), ("4.7 k", 4700.0), ("2.2 nF", 2.2e-9), ("1 M", 1e6), ("100 Ohm", 100.0),
+                       ("100Ω", 100.0), ("1μF", 1e-6), ("1µF", 1e-6),
+                       ("100n 50V", 1e-7), ("470R 1%", 470.0), ("4k7", 4700.0), ("0R1", 0.1), ("10 X7R", 10.0)):
+        assert pv(text) == pytest.approx(want), text
+    assert pv("4.7k5") is None and pv("10 5%") == 10.0
