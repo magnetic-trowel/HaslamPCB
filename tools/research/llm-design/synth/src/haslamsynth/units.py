@@ -5,6 +5,8 @@ import re
 
 PREFIX = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "m": 1e-3, "k": 1e3, "K": 1e3,
           "M": 1e6, "G": 1e9, "R": 1.0, "": 1.0}
+_NUM = re.compile(r"^[0-9]*\.?[0-9]+$")
+_UNIT = re.compile(r"^(?=.)[pnuµmkKMGR]?(F|H|[Oo]hms?|Ω|Hz|V|A|W)?$")
 _RE = re.compile(r"^\s*([0-9]*\.?[0-9]+)\s*([pnuµmkKMGR]?)([0-9]*)\s*([A-Za-zΩ]*)\s*$")
 
 
@@ -14,12 +16,20 @@ def parse_value(s):
         return None
     if isinstance(s, (int, float)):
         return float(s)
-    m = _RE.match(str(s).split()[0] if str(s).split() else "")
+    toks = str(s).replace("μ", "µ").split()      # Greek mu reads as the micro sign
+    head = toks[0] if toks else ""
+    # the first token is the value ("100n 50V", "470R 1%"), unless it is a bare number and the next is its unit:
+    # "10 uF" read as 10 F and "4.7 k" as 4.7 ohm
+    if len(toks) > 1 and _NUM.match(head) and _UNIT.match(toks[1]):
+        head += toks[1]
+    m = _RE.match(head)
     if not m:
         return None
     num, pre, frac, unit = m.groups()
-    if unit and unit.lower() not in ("f", "h", "ohm", "ohms", "Ω", "r", "v", "a", "w", "hz"):
+    if unit and unit.lower() not in ("f", "h", "ohm", "ohms", "ω", "r", "v", "a", "w", "hz"):   # "Ω".lower() is "ω"
         return None
+    if frac and "." in num:
+        return None                                  # "4.7k5": two decimal points
     if pre == "m" and unit == "" and frac == "":
         pass  # "10m" = milli
     val = float(num + ("." + frac if frac else ""))
