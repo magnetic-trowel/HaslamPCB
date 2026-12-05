@@ -1265,15 +1265,20 @@ def feed_copper(board, modules, cells, feeds, modes=None):
     The high-current feeds between a held stage and the source and loads carry most of a converter board's layout
     loss when the router lays them at the net class's width (smoke: 3 A through 65 mm of 0.2 mm track). Per held
     cell whose chosen feed mode (modes {cell: "need" | "full"}; "track": none) asks for copper, and per power net of
-    its DC path (ground left out: it has its pour): along every edge of the tree between the stage's terminals and
-    the net's other current-carrying parts where they now stand (haslam.physics.feeds.tree_edges: the edge's own
-    current), a pour of the net on the stage's layer of the mode's width (feed_width). The width is not set by a
-    rule here: the feed mode is one of the candidate's freedoms, with its loss, its copper area and the routing it
-    displaces as objectives (front), and the pick on the front chose it.
+    its DC path (ground left out: it has its pour): the width is the mode's (feed_width) for the largest current any
+    edge of the net's tree carries between the stage's terminals and the net's other current-carrying parts
+    (haslam.physics.feeds.tree_edges), and the pour lies
 
-    The pours are soft, as the stage's heat-spreading copper: written after routing as the board's lowest-priority
-    zones (add_soft extra=), they yield to every part and every other net's copper. The router's own track of the
-    net stays: the pour is in parallel with it."""
+    - along the net's own routed tracks, on each track's layer, where the board is routed: the router has shown
+      that path to be free of other nets' copper on that layer, so the pour is there along its whole length (a
+      straight strip between the pads was cut by whatever lay across it: smoke, a 1 A input feed needed 0.29 mm
+      and reached 0);
+    - along the straight line between the edge's ends on the stage's layer, where the net has no track yet.
+
+    The width is not set by a rule here: the feed mode is one of the candidate's freedoms, with its loss, its copper
+    area and the routing it displaces as objectives (front), and the pick chose it. The pours are soft, as the
+    stage's heat-spreading copper: written after routing (add_soft extra=), they yield to every part and every
+    other net's copper. The router's own track stays: the pour is in parallel with it."""
     from shapely.geometry import LineString
     from shapely.ops import unary_union
     from haslam.circuit.names import GND_RE
@@ -1283,6 +1288,13 @@ def feed_copper(board, modules, cells, feeds, modes=None):
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
     inside = unary_union(board.outline).buffer(-edge) if board.outline else None
     allp = FE.by_net(board, feeds or {})
+
+    def put(net, layer, g, name):
+        if inside is not None:
+            g = g.intersection(inside)
+        for poly in getattr(g, "geoms", [g]):
+            if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
+                zones.append((net, layer, zone_rings(poly), name, 0, STAGE_ZONE_MIN_THICKNESS))
     for _f, m in modules:
         cell = cell_of(m)
         mode = (modes or {}).get(cell, "track")
@@ -1297,23 +1309,32 @@ def feed_copper(board, modules, cells, feeds, modes=None):
             if not any(d[0] in mem for d in ds) or all(d[0] in mem for d in ds):
                 continue                        # not a net between this stage and the board
             wc = _track_spec(board, net)[0]
+            edges = []
             for i, j, L, amp in FE.tree_edges([(d[2], d[3]) for d in ds], [d[4] for d in ds]):
                 if ds[i][0] in mem and ds[j][0] in mem or L <= 0 or not amp:
                     continue                    # inside the stage: its own copper
                 w = feed_width(mode, amp, L, wc, ds[i][5] + ds[j][5])
-                if w <= wc:
-                    continue                    # the router's track is already as wide: no pour (a divider's microamps)
-                g = LineString([ds[i][2:4], ds[j][2:4]]).buffer(w / 2, cap_style=2)
-                if inside is not None:
-                    g = g.intersection(inside)
-                name = f"haslam-pst:{cell}:feed:{ds[i][0]}-{ds[j][0]}{SOFT_SUFFIX}"
-                for poly in getattr(g, "geoms", [g]):
-                    if poly.geom_type == "Polygon" and not poly.buffer(-STAGE_ZONE_MIN_THICKNESS / 2).is_empty:
-                        zones.append((net, info["layer"], zone_rings(poly), name, 0, STAGE_ZONE_MIN_THICKNESS))
+                if w > wc:                      # else the router's track is already as wide (a divider's microamps)
+                    edges.append((i, j, L, amp, w))
+            if not edges:
+                continue
+            w_net = max(e[4] for e in edges)
+            routed = {}
+            for t in board.tracks:
+                if t.net == net:
+                    routed.setdefault(t.layer, []).append(LineString([t.start, t.end]).buffer(w_net / 2))
+            for layer, gs in sorted(routed.items()):
+                put(net, layer, unary_union(gs), f"haslam-pst:{cell}:feed:{net}:{layer}{SOFT_SUFFIX}")
+            for i, j, L, amp, w in edges:
+                if not routed:
+                    put(net, info["layer"], LineString([ds[i][2:4], ds[j][2:4]]).buffer(w / 2, cap_style=2),
+                        f"haslam-pst:{cell}:feed:{ds[i][0]}-{ds[j][0]}{SOFT_SUFFIX}")
                 rep.append(dict(cell=cell, net=net, edge=[ds[i][0], ds[j][0]], mode=mode, I_A=round(amp, 4),
-                                length_mm=round(L, 2), width_mm=round(w, 3),
+                                length_mm=round(L, 2), width_mm=round(w_net if routed else w, 3),
+                                along="the net's routed tracks" if routed else "the straight line (no track)",
+                                layers=sorted(routed) or [info["layer"]],
                                 W_track=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * wc) * L,
-                                W_pour=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * w) * L))
+                                W_pour=amp * amp * FE.RHO_OHM_MM / (FE.CU_T_MM * (w_net if routed else w)) * L))
     return zones, rep
 
 

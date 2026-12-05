@@ -90,6 +90,8 @@ def run(a):
     t0 = clock_now()
     pre = _mtime(out)
     loop = stages = None
+    fallback = None
+    from .stages import DeliverDefault
     try:
         stages = HaslamStages(a.input, wd, opts=sopts, log=_log)
         loop = JointLoop(stages, opts={k: v for k, v in lopts.items() if k in _loop_keys()}, log=_log)
@@ -104,6 +106,9 @@ def run(a):
         from haslam.route.constraints import setting
         if out.exists() and int(setting("connector_edge", a.input, opts)) >= 1:
             _edge_hazards(rep, a.input, out)
+    except DeliverDefault as e:
+        fallback = dict(why=e.why, stage=e.stage_report)
+        rep = dict(status="error")
     except Exception as e:
         import traceback
         traceback.print_exc()
@@ -125,6 +130,36 @@ def run(a):
             shutil.rmtree(wd, ignore_errors=True)
         else:
             rep["workdir"] = str(wd)
+    stage = fallback["stage"] if fallback else rep.get("stage")
+    if stage is not None:
+        # M3: a stage run is never delivered worse than the default flow where that can be known. No stage held, or
+        # a held stage open after routing: the default flow's own result. A held board KiCad does not find clean
+        # (any unconnected item or error, on whatever net: an open net the default flow routes is the hold's
+        # failure): the default flow is run too and delivered if KiCad finds it cleaner.
+        held_chk = ((rep.get("finish") or {}).get("stage_check") or {}) if not fallback else None
+        dirty = held_chk is not None and (held_chk.get("unconnected") or held_chk.get("errors") or held_chk.get("error"))
+        if fallback or dirty:
+            alt = _default_flow(a, out, wd)
+            take = bool(fallback)
+            if alt.get("ok") and not fallback:
+                take = cleaner(alt["check"], held_chk)
+            stage["default_flow"] = dict(why=(fallback or {}).get("why") or "the held board is not clean",
+                                         held_check=held_chk, default_check=alt.get("check"), error=alt.get("error"),
+                                         delivered="default flow" if take and alt.get("ok") else "held")
+            if take and alt.get("ok"):
+                shutil.copy2(alt["output"], out)
+                sm = dict(stage.get("summary") or {})
+                if sm.get("held"):
+                    sm["not_held"] = dict(sm.get("not_held") or {}, **{
+                        c: dict(why=["held, but the default flow's board is cleaner"]) for c in (sm.get("chosen") or {})})
+                sm.update(held=0, delivered="default flow")
+                stage["summary"] = sm
+                rep = dict(alt["report"], stage=stage)
+                _log(f"stage: {stage['default_flow']['why']}: the default flow's own result is delivered")
+            elif fallback:
+                rep.update(status="error", error=f"stage fallback: the default flow did not run: {alt.get('error')}", stage=stage)
+            for f in (out.with_name(out.stem + ".default" + out.suffix), out.with_name(out.stem + ".default.report.json")):
+                f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
@@ -134,6 +169,86 @@ def run(a):
         Path(a.report).write_text(text + "\n")
     print(text, flush=True)
     return 0 if rep.get("status") in ("ok", "partial") else 2
+
+
+def _default_flow(a, out, wd):
+    """This run again as the default flow: the same command without any stage or pull setting, in a process of its own
+    (its own full budget, its own work directory), written beside the output. dict(ok, output, report, check: KiCad's
+    verdict on it as on a stage run's delivered board, error). The default flow is deterministic, so this is the board
+    the run would have delivered had no stage setting been given."""
+    import subprocess
+    import sys
+    alt_out = out.with_name(out.stem + ".default" + out.suffix)
+    alt_rep = out.with_name(out.stem + ".default.report.json")
+    alt_wd = Path(wd) / "default_flow"
+    args = default_argv(list(getattr(a, "argv", None) or []), a.output, alt_out, alt_rep, alt_wd)
+    if args is None:
+        return dict(ok=False, error="the output path was not found among the run's arguments")
+    try:
+        r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True)
+        rep = json.loads(alt_rep.read_text())
+    except Exception as e:  # noqa: BLE001 - reported by the caller
+        return dict(ok=False, error=f"{type(e).__name__}: {e}")
+    if not alt_out.exists():
+        return dict(ok=False, error=f"no output (exit {r.returncode}): {(r.stderr or '')[-300:]}", report=rep)
+    return dict(ok=True, output=str(alt_out), report=rep, check=kicad_check(alt_out, a.input, alt_wd / "check"))
+
+
+def default_argv(argv, output, alt_out, alt_rep, alt_wd):
+    """The run's own arguments as the default flow's: every --set of a stage_ option or of power_pull left out, the
+    output, report and work directory replaced. None when `output` is not among them."""
+    args, i, seen_out = [], 0, False
+    while i < len(argv):
+        t = argv[i]
+        if t == "--set" and i + 1 < len(argv):
+            k = argv[i + 1].split("=", 1)[0].strip()
+            if not (k.startswith("stage_") or k == "power_pull"):
+                args += [t, argv[i + 1]]
+            i += 2
+            continue
+        if t in ("--report", "--workdir") and i + 1 < len(argv):
+            i += 2
+            continue
+        if t == "--keep":
+            i += 1
+            continue
+        if not seen_out and t == output:
+            args.append(str(alt_out))
+            seen_out = True
+        else:
+            args.append(t)
+        i += 1
+    if not seen_out:
+        return None
+    return args + ["--report", str(alt_rep), "--workdir", str(alt_wd), "--keep"]
+
+
+def cleaner(default_check, held_check):
+    """Whether KiCad finds the default flow's board cleaner than the held one: fewer unconnected items, then fewer
+    errors (a check that failed counts as the worst)."""
+    key = lambda c: (c.get("unconnected", 1 << 30), c.get("errors", 1 << 30)) if not c.get("error") else (1 << 30, 1 << 30)
+    return key(default_check or {"error": "none"}) < key(held_check or {"error": "none"})
+
+
+def kicad_check(board, input_path, workdir):
+    """KiCad's verdict on a board as the benchmark judges it (kicad-cli DRC with zone refill, the input's project rules
+    beside a copy): dict(unconnected, errors, errors_by_type), or dict(error)."""
+    from haslam.route import drc as D
+    from .stages import _project
+    d = Path(workdir)
+    d.mkdir(parents=True, exist_ok=True)
+    b = d / "delivered.kicad_pcb"
+    shutil.copy2(board, b)
+    _project(input_path, b)
+    try:
+        rep = D.run(str(b), str(d / "drc.json"), cache=False)
+    except Exception as e:  # noqa: BLE001 - a check: reported
+        return dict(error=f"{type(e).__name__}: {e}")
+    errs = {}
+    for v in rep.get("violations") or []:
+        if v.get("severity") == "error":
+            errs[v["type"]] = errs.get(v["type"], 0) + 1
+    return dict(unconnected=len(rep.get("unconnected_items") or []), errors=sum(errs.values()), errors_by_type=errs)
 
 
 def _relations(rep, stages, out):
@@ -226,6 +341,8 @@ def main(argv=None):
     from haslam.physics import exact as EX
     EX.add_cli_args(r)                      # --physics-fidelity fast | exact | multi, --physics-k
     a = ap.parse_args(argv)
+    import sys as _sys
+    a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
     if getattr(a, "time", None):
         _start_run(float(a.time))
     EX.configure(a.physics_fidelity, a.physics_k)

@@ -438,3 +438,35 @@ def test_soft_zones_do_not_overlap():
     vin_f = [g for n, l, g in P if n == "VIN" and l == "F.Cu"]
     assert len(vin_f) == 2 and all(g.distance(vout[0]) >= 0.15 - 1e-9 for g in vin_f)      # cut in two around it
     assert any(n == "VIN" and l == "B.Cu" and g.area == pytest.approx(20.0) for n, l, g in P)   # another layer: whole
+
+
+def test_feed_pours_follow_the_routed_tracks():
+    """A straight strip between the pads is cut by whatever lies across it (smoke: a 1 A input feed needed 0.29 mm
+    and reached 0). Where the net is routed the pour lies along its tracks, on each track's layer."""
+    import haslam.stage.copper as CP
+    from shapely.geometry import LineString, Point, Polygon
+    from haslam.board.model import Track
+    b = _vout_board()
+    mod = dict(source=dict(cell="c"))
+    info = dict(fps=[b.footprints[0]], layer="F.Cu")
+    # the router went around: up, across on the back, down
+    b.tracks = [Track(uuid="t1", net="VOUT", layer="F.Cu", width=0.15, start=(21.0, 20.0), end=(21.0, 30.0)),
+                Track(uuid="t2", net="VOUT", layer="B.Cu", width=0.15, start=(21.0, 30.0), end=(49.0, 30.0)),
+                Track(uuid="t3", net="VOUT", layer="F.Cu", width=0.15, start=(49.0, 30.0), end=(49.0, 20.0)),
+                Track(uuid="t4", net="GND", layer="F.Cu", width=0.15, start=(30.0, 10.0), end=(30.0, 25.0))]
+    old = (SI._cell_struct, CP.stage_info)
+    SI._cell_struct, CP.stage_info = (lambda board, cell: {"id": cell}), (lambda board, st: info)
+    try:
+        zones, rep = SI.feed_copper(b, [("m", mod)], {"c"}, {"L1.2": 2.0, "U5.1": -2.0}, {"c": "need"})
+    finally:
+        SI._cell_struct, CP.stage_info = old
+    by = {}
+    for net, layer, rings, name, _p, _t in zones:
+        assert net == "VOUT" and name.endswith(":spread")
+        by.setdefault(layer, []).append(Polygon(rings[0], rings[1:]))
+    assert set(by) == {"F.Cu", "B.Cu"} and rep[0]["along"] == "the net's routed tracks"
+    w = rep[0]["width_mm"]
+    assert any(g.contains(Point(35.0, 30.0)) for g in by["B.Cu"])                    # along the back-side track
+    assert all(g.distance(Point(35.0, 20.0)) > 5.0 for gs in by.values() for g in gs)   # not on the straight line
+    back = by["B.Cu"][0]
+    assert back.intersection(LineString([(35.0, 25.0), (35.0, 35.0)])).length == pytest.approx(w, rel=1e-2)

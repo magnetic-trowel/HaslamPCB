@@ -98,6 +98,16 @@ STAGE_KEYS = frozenset({
 })
 
 
+class DeliverDefault(Exception):
+    """A stage run that must deliver the default flow's own result instead (no stage is held, or a held stage's own
+    net is open after routing): haslam.joint.cli then runs the default flow afresh, with its full budget, so the
+    delivered board is exactly what the run would have produced without any stage setting."""
+
+    def __init__(self, why, stage_report):
+        super().__init__(why)
+        self.why, self.stage_report = why, stage_report
+
+
 class HaslamStages:
     """The real stages (see the module docstring). `opts`: the keys in STAGE_KEYS, any
     haslam.route.constraints limit (the placer reads them) and bridge.KEY (any haslam.route.bridge
@@ -225,8 +235,8 @@ class HaslamStages:
         self._place_args = (seed, time_s)
         if smods:
             res = self._hold(out, smods, res, seed, time_s, opts, board, menu=menu)
-            if not self._stage_cells:           # no stage held: the default flow's own placement, not a perturbed one
-                res = self._default_placement(seed, time_s, out, "no stage is held")
+            if not self._stage_cells:           # no stage held: the default flow's own result, not a perturbed one
+                raise DeliverDefault("no stage is held", self.stage_report)
             rep = res.report
         for h in rep.get("hazards") or []:
             if h.get("code") == "input_locked_errors":
@@ -253,29 +263,6 @@ class HaslamStages:
         if self.stage_report:                 # opt-in (M3): what the stage integration did at placement
             info["stage"] = self.stage_report
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
-
-    def _default_placement(self, seed, time_s, out, why):
-        """The placement the default flow makes of this input (no stage macro, no stated feed currents, no power
-        pull: exactly what the run would have placed without any stage setting), written to `out`. A run whose
-        stages are all dropped must not deliver a board placed around a stage that is not there (smoke: 485-647 mW
-        where the default flow gives 336-375)."""
-        from haslam.place.pipeline import place
-        opts = {k: v for k, v in self.opts.items() if not k.startswith("stage_") and k != "power_pull"}
-        if self.opts.get("budget_s") and "next_stage_s" not in opts:
-            opts["next_stage_s"] = max(0.0, float(self.opts["budget_s"]) - float(time_s))
-        t0 = clock_now()
-        res = place(self._load(self.input), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
-                    log=lambda m: self.log(f"place (default flow): {m}"), edge_mate=bool(self.opts.get("edge_mate")),
-                    angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
-        if res.poses:
-            self._write_poses(self.input, out, res.poses)
-        else:
-            shutil.copy2(self.input, out)
-            _project(self.input, out)
-        self._stage_cells, self._stage_mods, self._stage_locks, self._stage_feed_modes = set(), [], set(), {}
-        self.stage_report["fallback"] = dict(why=why, placement="the default flow's own", seconds=round(clock_now() - t0, 1))
-        self.log(f"stage: {why}: the default flow's own placement")
-        return res
 
     def _hold(self, placed, mods, res, seed, time_s, opts, board, menu=None):
         """M3: each cell's stage held on the placed board (haslam.stage.integrate).
@@ -545,12 +532,6 @@ class HaslamStages:
         if feeds:
             extra["stage_feeds"] = feeds        # the judged loads, for the plan's width_current_margin
         fmodes = getattr(self, "_stage_feed_modes", None) or {}
-        if any(v != "track" for v in fmodes.values()):
-            try:
-                fzones, frep = SI.feed_copper(self._load(lay.board), self._stage_mods, self._stage_cells, feeds, fmodes)
-                self.stage_report["feed_copper"] = frep
-            except Exception as e:  # noqa: BLE001 - opt-in: no feed pours, reported
-                self.stage_report["feed_copper_error"] = f"{type(e).__name__}: {e}"
         R = int(self.opts.get("stage_port_rounds") or 0)
         share = time_s / (1 + R)
         mode = self.opts.get("stage_rank") or "tiebreak"
@@ -586,6 +567,12 @@ class HaslamStages:
             if R:
                 rounds[-1]["stop"] = f"round bound {R} (compute bound)"
         new = best[1]
+        if any(v != "track" for v in fmodes.values()):      # the feed pours, along the tracks the router laid
+            try:
+                fzones, frep = SI.feed_copper(self._load(new.board), self._stage_mods, self._stage_cells, feeds, fmodes)
+                self.stage_report["feed_copper"] = frep
+            except Exception as e:  # noqa: BLE001 - opt-in: no feed pours, reported
+                self.stage_report["feed_copper_error"] = f"{type(e).__name__}: {e}"
         n = SI.add_soft(new.board, new.board, self._stage_mods, extra=fzones)
         _project(self.input, new.board)
         opened = self._stage_open(new.board)
@@ -594,14 +581,8 @@ class HaslamStages:
             self.stage_report["summary"] = dict(self.stage_report.get("summary") or {}, held=0, delivered="default flow",
                                                 not_held={c: dict(why=[f"held, but open after routing: {', '.join(n_)}"])
                                                           for c, n_ in opened.items()})
-            seed0, t_place = getattr(self, "_place_args", (seed, time_s))
-            out = self._path(0, "placed")
-            self._default_placement(seed0, t_place, out, "a held stage is open after routing")
-            b = self._load(out)
-            lay0 = Layout(board=str(out), poses=self._all_poses(b), info=dict(lay.info))
-            new = self.route(lay0, 0, seed, time_s)
-            new.info["stage"] = self.stage_report
-            return new
+            raise DeliverDefault("a held stage is open after routing: " + "; ".join(
+                f"{c}: {', '.join(n_)}" for c, n_ in opened.items()), self.stage_report)
         self.stage_report.update(rounds=rounds, best_round=best[2], soft_zones=n)
         new.info["stage"] = self.stage_report
         return new
