@@ -67,17 +67,18 @@ def stage_info(board, cell):
     anchor = by.get(cell.get("controller")) or by.get(sw.get("high")) or fps[0]
     layer = _layer_of(anchor, len(board.stackup.copper) if board.stackup else 2)
     nets = [n for n in (cell.get("vin") or cell.get("rail"), cell.get("sw"), cell.get("gnd"), cell.get("vout")) if n]
-    terms = []
+    terms, loop = [], []
     for u, pins in cell.get("loop") or []:
         fp = by.get(u)
         if fp is None:
             continue
         pins = [pins] if isinstance(pins, str) else list(pins)
+        loop.append((fp, [p for p in fp.pads if p.number in pins]))      # the loop's terminals, in the loop's order
         for p in fp.pads:
             if p.number in pins:
                 terms.append((fp, p))
     return dict(fps=fps, layer=layer, nets=list(dict.fromkeys(nets)), gnd=cell.get("gnd"), sw=cell.get("sw"),
-                vin=cell.get("vin") or cell.get("rail"), vout=cell.get("vout"), terms=terms)
+                vin=cell.get("vin") or cell.get("rail"), vout=cell.get("vout"), terms=terms, loop=loop)
 
 
 def region_of(board, info, margin):
@@ -1854,6 +1855,9 @@ def spread_area(board, info, R, fills, parts, net, pad, spread, clearance):
     return None if g.is_empty else g
 
 
+_CHAN = {}        # the last synthesis' escape channels (key, the board it holds alive, value)
+
+
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
                 allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None, escapes=None):
@@ -1913,10 +1917,19 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     if escapes:
         from haslam.stage.escape import channel_geoms, channels
         eo = escapes if isinstance(escapes, dict) else {}
-        chan = channels(b, info, R, fills, grid, internal=eo.get("internal") or (), held=eo.get("held"),
-                        removed=set(rm_t) | set(rm_v) | set(sat["removed"]),
-                        extra=[(lay, LineString([a, bb]).buffer(w / 2)) for _n, lay, w, a, bb in stage_stubs + sat["tracks"]]
-                        + [(None, Point(x, y).buffer(sz / 2)) for _n, x, y, sz, _d in sat_vias])
+        ex_ = [(lay, LineString([a, bb]).buffer(w / 2)) for _n, lay, w, a, bb in stage_stubs + sat["tracks"]] + \
+            [(None, Point(x, y).buffer(sz / 2)) for _n, x, y, sz, _d in sat_vias]
+        gone_ = set(rm_t) | set(rm_v) | set(sat["removed"])
+        # the channels depend on the board, the region and what the cut removes, not on the pours: one computation
+        # serves the repair rounds of one synthesis
+        key = (id(b), R.wkb, grid, tuple(sorted(gone_)), tuple(sorted(eo.get("internal") or ())),
+               tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
+               tuple((lay, g.wkb) for lay, g in ex_))
+        if _CHAN.get("key") != key:
+            _CHAN.clear()
+            _CHAN.update(key=key, board=b, value=channels(b, info, R, fills, grid, internal=eo.get("internal") or (),
+                                                          held=eo.get("held"), removed=gone_, extra=ex_))
+        chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
     if sw_width is None:

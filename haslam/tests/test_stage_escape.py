@@ -122,10 +122,11 @@ def test_channel_keeps_clearance_from_pads_and_stays_off_the_switch_node_and_the
     lines = unary_union([LineString([a, bb]).buffer(w / 2) for _n, _l, w, a, bb in ch["tracks"]])
     assert lines.distance(others) >= clr - 1e-6
     own = unary_union([pad_poly(fp, q, "F.Cu") for fp in b.footprints for q in fp.pads if q.net == BST])
-    F = E.priced_area(b, info)
     sw_pads = [Point(q.x, q.y) for fp in info["fps"] for q in fp.pads if q.net == SW]
-    assert all(F.buffer(1e-6).contains(pt) for pt in sw_pads)                  # the switch node's tree is priced
-    assert lines.difference(own.buffer(0.3)).intersection(F).area < 1e-3
+    for F in (E.priced_area(b, info), E.priced_area(b, info, R, 0.05)):        # straight tree, and the routed one
+        assert all(F.buffer(1e-6).contains(pt) for pt in sw_pads)              # the switch node's tree is priced
+    centre = unary_union([LineString([a, bb]) for _n, _l, _w, a, bb in ch["tracks"]])
+    assert centre.difference(own).intersection(F).length < 0.05                # the centre line stays out of it
     # it ends beyond the region (the exit) and passes both pads
     ends = [Point(a) for _n, _l, _w, a, _b in ch["tracks"]] + [Point(bb) for _n, _l, _w, _a, bb in ch["tracks"]]
     assert any(not R.contains(pt) for pt in ends)

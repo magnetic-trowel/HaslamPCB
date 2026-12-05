@@ -266,30 +266,69 @@ def signal_pads(board, info, held=None):
     return out
 
 
-def priced_area(board, info):
+def priced_area(board, info, R=None, grid=0.05):
     """Where a channel is taken only when no other way exists (PST4: never on the reference layer under the hot loop,
-    never over the switch node), on every layer: the hull of the commutation loop's terminals (the input capacitors'
-    pads and the switches' loop pins), and the straight tree between the switch node's pads at the width of its
-    narrowest pad (where the switch-node copper is drawn)."""
+    never over the switch node), on every layer: the copper the commutation current takes between two parts of the
+    loop (for each two consecutive terminals of the loop on different parts, the hull of their pads: input capacitor
+    to the switch's input pins, its ground pins back to the capacitor; inside a part the current is in the part),
+    and the tree between the switch node's pads at the width of its narrowest pad (where the switch-node copper is
+    drawn): with the stage region `R`, the shortest tree that keeps the net's clearance from the other nets' pads
+    (a pin under the body leaves at its end, not through its neighbours); without, straight lines."""
     from shapely.geometry import LineString, MultiPoint
     from shapely.ops import unary_union
     from haslam.route.critical_recheck import pad_poly
     L = info["layer"]
     gs = []
-    hot = [pad_poly(fp, p, L) for fp, p in info.get("terms") or [] if _on(p, L)]
-    if hot:
-        gs.append(unary_union(hot).convex_hull)
+    loop = [(fp, [p for p in ps if _on(p, L)]) for fp, ps in info.get("loop") or []]
+    loop = [(fp, ps) for fp, ps in loop if ps]
+    for i, (fa, pa) in enumerate(loop):
+        fb, pb = loop[(i + 1) % len(loop)]
+        if fa is fb or len(loop) < 2:
+            continue
+        gs.append(unary_union([pad_poly(fa, p, L) for p in pa] + [pad_poly(fb, p, L) for p in pb]).convex_hull)
+    if not loop:                                   # no loop order known: the hull of every terminal
+        hot = [pad_poly(fp, p, L) for fp, p in info.get("terms") or [] if _on(p, L)]
+        if hot:
+            gs.append(unary_union(hot).convex_hull)
     sw = [(fp, p) for fp in info["fps"] for p in fp.pads if p.net == info.get("sw") and _on(p, L)]
     if len(sw) > 1:
         polys = [pad_poly(fp, p, L) for fp, p in sw]
         wd = min(min(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) for g in polys)
         pts = [g.centroid for g in polys]
-        tree, left = [0], list(range(1, len(pts)))
-        while left:                                   # Prim: the shortest tree of the pads' centres
-            i, j = min(((i, j) for i in tree for j in left), key=lambda ij: pts[ij[0]].distance(pts[ij[1]]))
-            gs.append(LineString([pts[i], pts[j]]).buffer(wd / 2))
-            tree.append(j)
-            left.remove(j)
+        routed = False
+        if R is not None:
+            from .copper import _route, net_clearance
+            win = R.buffer(wd, join_style=2).envelope
+            Rr = Raster(win, grid)
+            clr = net_clearance(board, info.get("sw"))
+            foes = [pad_poly(fp, p, L) for fp in board.footprints for p in fp.pads if p.net != info.get("sw") and _on(p, L)]
+            foes = [g for g in foes if g.intersects(win)]
+            allowed = ~Rr.near(foes, clr + wd / 2)
+            masks = [Rr.mask(g) for g in polys]
+            tree, left, path_all = masks[0].copy(), list(range(1, len(masks))), np.zeros_like(masks[0])
+            routed = True
+            while left:
+                got = [(k, _route(allowed, tree, masks[k])) for k in left]
+                got = [(k, pth) for k, pth in got if pth is not None]
+                if not got:
+                    routed = False
+                    break
+                k, pth = min(got, key=lambda t: int(t[1].sum()))
+                path_all |= pth
+                tree |= pth | masks[k]
+                left.remove(k)
+            if routed and path_all.any():
+                from .copper import _dilate
+                g = Rr.polys(_dilate(path_all, wd / 2 / grid))
+                if g is not None:
+                    gs.append(g)
+        if not routed:
+            tree, left = [0], list(range(1, len(pts)))
+            while left:                                   # Prim: the shortest tree of the pads' centres
+                i, j = min(((i, j) for i in tree for j in left), key=lambda ij: pts[ij[0]].distance(pts[ij[1]]))
+                gs.append(LineString([pts[i], pts[j]]).buffer(wd / 2))
+                tree.append(j)
+                left.remove(j)
         gs += polys
     elif sw:
         gs.append(MultiPoint([pad_poly(*sw[0], L).centroid]).buffer(0))
@@ -342,10 +381,11 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
 
     Which way: the one that takes the least copper from the stage, in mm^2: a track takes (w + 2 clearance) x its
     length on its layer, a via the disc of its size plus clearance on every copper layer. Before that, the length
-    inside priced_area is minimised, on the stage's own layer first (there a channel cuts the hot loop's or the switch
-    node's copper), then on the other layers (under the loop, over the switch node): it is crossed only when the pad
-    has no other way, and the record says how far (priced_mm on the stage layer, priced_other_mm; the evaluator
-    prices what it costs).
+    inside priced_area on the stage's own layer is minimised (there a channel cuts the hot loop's or the switch
+    node's copper): it is crossed only when the pad has no other way. On the other layers the priced area costs its
+    copper like anywhere, so a signal that has to cross the switch node changes layer for it instead of going round
+    the stage; the record says how far each channel runs there (priced_mm on the stage layer, priced_other_mm under
+    or over; no exchange rate between that length and copper is known, and the pose search is what avoids it).
 
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
@@ -369,7 +409,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     window = R.buffer(m, join_style=2).envelope
     Rr = Raster(window, grid)
     bounds = inside(board, window)
-    F = priced_area(board, info)
+    F = priced_area(board, info, R, grid)
     Fm = Rr.mask(F) if F is not None else np.zeros((Rr.ny, Rr.nx), bool)
     fills_ = {n: v for n, v in (fills or {}).items() if n not in stage}   # the stage's pours are drawn afterwards
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
@@ -405,10 +445,12 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         n_nodes = sum(int(mk.sum()) for mk in ok_t.values())
         via_px = len(cu) * math.pi * (vs / 2 + clr) ** 2 / ((w + 2 * clr) * grid)   # a via's copper, in track pixels
         K = n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0     # above any path's cost outside the priced area
-        # in the priced area: first the least length on the stage's own layer (there the channel cuts the hot loop's
-        # or the switch node's copper, and power current would have to change layer for a signal's sake), then the
-        # least length under or over it on the other layers, then the least copper
-        cost = {l: 1.0 + (K * K if l == info["layer"] else K) * Fm for l in cu}
+        # in the priced area on the stage's own layer the channel would cut the hot loop's or the switch node's
+        # copper, and power current would have to change layer for a signal's sake: the least length there comes
+        # before everything. Under or over it on another layer nothing is cut: there the channel costs its copper
+        # like anywhere (a signal that must cross the switch node dives under it rather than go round the stage),
+        # and the length is reported (priced_other_mm)
+        cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm for l in cu}
         G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
