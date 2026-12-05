@@ -92,3 +92,38 @@ def test_an_unread_inductor_value_is_said(tmp_path):
     next(p for p in br["parts"].values() if p["ref"] == "L1")["kind"] = "inductor"
     bd = M.build(b, br)
     assert any(a.startswith("L1: value 'XAL4020-222MEC' unread; 10 uH assumed") for a in bd.assumptions)
+
+
+def test_inductor_value_from_a_part_numbers_r_code():
+    from haslam.excite.models import inductance_of
+    assert inductance_of("SRP7028A-1R8M")[0] == pytest.approx(1.8e-6)
+    assert inductance_of("SRP4020TA-R47M")[0] == pytest.approx(0.47e-6)
+    assert inductance_of("2R2")[0] == pytest.approx(2.2e-6)
+    assert inductance_of("4.7uH")[0] == pytest.approx(4.7e-6)
+    for t in ("R1", "LED_R1", "0R0", "XAL4020-222MEC", "10R"):      # references, a jumper, an nH code: not read
+        assert inductance_of(t)[0] is None, t
+
+
+def test_inductor_body_side_from_the_footprint_name():
+    from haslam.excite.models import body_side
+    assert body_side("KiCad:INDPM7366X300N")[0] == pytest.approx((7.3 * 6.6) ** 0.5)
+    assert body_side("Inductor_SMD:L_12x12mm_H6mm")[0] == 12.0
+    assert body_side("Inductor_SMD:L_1210_3225Metric")[0] == pytest.approx((3.2 * 2.5) ** 0.5)
+    assert body_side("Inductor_SMD:L_Wuerth_MAPI-4020") == (None, "")
+
+
+def test_inductor_dcr_prior_brackets_datasheet_parts():
+    """DCR = K L / a^2 (the series tables' fit): its 5-95 % range holds the fit's parts (Bourns SRP7028A-1R8M: 1.8 uH,
+    7 mm, 14 mOhm typ; Bourns SRN3015-4R7M: 4.7 uH, 3 mm, 136 mOhm; Murata's
+    metal-alloy DFE252012F-1R0M, 33 mOhm at 2.5 x 2.0 mm, sits at the fit's low edge); a DCR written on the part wins."""
+    from haslam.excite.models import inductor_dcr
+    d = inductor_dcr(1.8e-6, "SRP7028A-1R8M", 7.0)
+    assert d["source"] == "prior" and d["lo"] < 0.014 < d["hi"]
+    d = inductor_dcr(4.7e-6, "SRN3015-4R7M", 3.0)
+    assert d["lo"] < 0.136 < d["hi"]
+    d = inductor_dcr(1e-6, "DFE252012F-1R0M", (2.5 * 2.0) ** 0.5)
+    assert 0.9 * d["lo"] < 0.033 < d["DCR"]
+    d = inductor_dcr(1e-6, "1uH DCR=30mOhm", 7.0)
+    assert d["source"] == "board" and d["DCR"] == pytest.approx(0.03)
+    d = inductor_dcr(10e-6, "10uH", None)               # no size: a wide range around a 4 mm part
+    assert d["lo"] < d["DCR"] < d["hi"] and d["hi"] / d["lo"] > 50

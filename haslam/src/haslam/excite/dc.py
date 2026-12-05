@@ -83,6 +83,29 @@ LOAD_KINDS = ("ic", "module", "connector", "led") + tuple(LOAD_PRIOR)
 # up to a few mA; the copper-sizing priors (haslam.route.critical_rails.IC_A, 2-10 mA) are deliberately high
 MONITOR_SUB = ("adc_dac", "sensor", "current_sense", "battery_monitor", "reference")
 MONITOR_A = (1e-6, 1e-2)
+# A processor's whole supply current (A: lo, typ, hi), split over its rails by supply pads, where the part table has
+# no datasheet value: class values from the datasheet library's verified active supply currents
+# (tools/research/power/ic_supply_prior.py, Dec 2026; typical the geometric mean, lo/hi its 5/95 % log-normal):
+# - mcu: microcontrollers, CPLDs and FPGAs of at most 144 pins (20 parts, ATmega328 5.2 mA .. ESP32 100 mA);
+# - processor: application processors, SoCs and FPGAs of more than 144 pins (6 parts: ECP5 static 77-212 mA, i.MX6UL
+#   500 mA max, Compute Module 4 / 5 0.4 / 0.9 A).
+# The pin-count prior it replaces (haslam.physics.priors.ic_current_prior, a transient-current class for copper
+# sizing: 50 mA .. 1 A) was drawn in full from EACH of a part's rails: an AllWinner A20 drew 1 A from six rails, an
+# STM32 0.3 A from 3V3 and from VDDA.
+COMPUTE_A = {"mcu": (0.0015, 0.0193, 0.244), "processor": (0.057, 0.264, 1.22)}
+COMPUTE_SUB = ("mcu", "fpga")
+COMPUTE_PINS = 144              # more pins: a processor (an unclassified IC too: ball-grid SoCs the roles do not name)
+
+
+def compute_class(kind, sub, npins):
+    """'mcu', 'processor' or None: which COMPUTE_A class an IC's supply current takes."""
+    if kind != "ic":
+        return None
+    if npins > COMPUTE_PINS and sub in COMPUTE_SUB + (None,):
+        return "processor"
+    return "mcu" if sub in COMPUTE_SUB else None
+
+
 # A connector on a fed rail with a ground pad exports the rail. Where the facts do not state its current, it draws
 # 1 % of its class rating (0.01 x: 10 mA through a 1 A header pin, 30 mA through a 3 A USB receptacle): most
 # such pins feed a sensor, a programmer or nothing on the bench, and a signal line through the same connector
@@ -738,6 +761,14 @@ def plan(board, brief, bd, P, srcs, intent=None):
                 lo, hi = MONITOR_A
                 p = Param(f"dc:{ref}@{r}", "I_A", math.sqrt(lo * hi), lo, hi, "A", "prior",
                           f"{sub} IC supply current (sense, monitor and data-converter ICs draw uA to mA; class range)")
+            elif compute_class(kind, sub, ctx.npins(u)):
+                cc_ = compute_class(kind, sub, ctx.npins(u))
+                lo, typ, hi = (x * share for x in COMPUTE_A[cc_])
+                p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "prior",
+                          f"{cc_} supply current, class value from the datasheet library ({COMPUTE_A[cc_][1] * 1e3:.3g} mA "
+                          f"for the whole part, {COMPUTE_A[cc_][0] * 1e3:.3g}-{COMPUTE_A[cc_][2] * 1e3:.3g} mA), "
+                          f"{share:.0%} on this rail by supply pads; state parts.{ref}.I_A")
+                ld["prior"] = typ
             elif kind == "connector":
                 lo, hi = a * EXPORT_BAND[0], a * EXPORT_BAND[1]
                 p = Param(f"dc:{ref}@{r}", "I_A", a, lo, hi, "A", "prior",
@@ -751,6 +782,20 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if kind == "connector" and p.source == "prior":
                 pl.exports_assumed.append(dict(ref=ref, rail=r, key=ld["key"], rating_A=rating, assumed_A=a,
                                                lo_A=p.lo, hi_A=p.hi))
+    # the converter stages' loads where the facts state none (haslam.excite.loads): their outputs' loads are scaled
+    # to the stage's default (or stated nets.<rail>.I_A) current, or its power connector carries it
+    def export_load(ref, r):
+        """A load for connector ref exporting rail r (its return at its ground pads, else the other connectors')."""
+        g = gnd_pads(ref) or [t for t in conn_g_all if not t.startswith(ref + ".")]
+        sup = supply(ref, r)
+        if not g or not sup:
+            return None
+        ld = dict(ref=ref, rail=r, sup=sup, gnd=g, prior=0.0, part_share=1.0)
+        pl.loads.append(ld)
+        return ld
+    pl.volts = {r: volts(r) for r in rails}            # the stages' ratios read them (set again below, unchanged)
+    pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
+    default_loads(pl, srcs, P, export_load)
     # a regulator's own stated draw (parts.<ref>.I_A on a part that feeds a rail and is no consumer) has no place in
     # this plan: its ground current is not modelled, and the facts compiler also writes a charger's charge current
     # there, so it cannot be read as a quiescent current. It was dropped without a word; now it is said
@@ -772,6 +817,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
         if iv is not None:
             p = Param(f"dc:{ref}@{r}", "I_A", *fact_interval(iv, f"facts.parts.{ref}.I_A"), "A", "intent",
                       "the intent file (the part's own draw, from its own input)")
+        elif compute_class((parts.get(u) or {}).get("kind"), (parts.get(u) or {}).get("subtype"), ctx.npins(u)):
+            cc_ = compute_class((parts.get(u) or {}).get("kind"), (parts.get(u) or {}).get("subtype"), ctx.npins(u))
+            lo, typ, hi = COMPUTE_A[cc_]
+            p = Param(f"dc:{ref}@{r}", "I_A", typ, lo, hi, "A", "prior",
+                      f"{cc_} own draw, class value from the datasheet library (COMPUTE_A)")
         else:
             a = load_current(ctx, u, r, {}, draws=True)
             if a <= 0:
@@ -834,7 +884,11 @@ def plan(board, brief, bd, P, srcs, intent=None):
     # A rail whose only loads are connector exports the facts do not state carries what its feed delivers, not 1 % of
     # the connectors' rating: a converter or charger on the board exists to power them (obd-solar's LTC3115-1 into
     # its USB-C receptacle read 30 mA, so 0.127 mm on its 3.5 A path read 0 K). The feed's current is split over the
-    # exports by their rating (EXPORT_FROM_FEED says which feed currents count).
+    # exports by their rating (EXPORT_FROM_FEED says which feed currents count). A converter stage the facts state
+    # no load for is not here: default_loads (above) already ran its rail at the stage's assumed load (its power
+    # connector carries it, or its exports share it by their priors, i.e. their ratings) and took those exports out of
+    # exports_assumed, so a stage's unstated export has one value, one note and one question (kind assumed_load). What
+    # remains here: a stated cell current (cells.<id>.I_A / I_out_A), a charger's, a rail fed through a series part.
     if EXPORT_FROM_FEED != "off":
         by_key = {(p.subject, p.name): i for i, p in enumerate(pl.params)}
         for r in sorted({ex["rail"] for ex in pl.exports_assumed}):
@@ -994,6 +1048,118 @@ def plan(board, brief, bd, P, srcs, intent=None):
     pl.volts.update({n: volts(n) or pl.volts.get(r) for n, r in extra_v.items()})
     _offboard(pl, bd, P, cells, {ref for ref in pads if (parts.get(uuid_of.get(ref)) or {}).get("kind") == "connector"})
     return pl
+
+
+def _typical(pl, srcs, P):
+    """{key: typical} of the plan's own parameters plus each cell source's {param: typical}: one corner for _ratio."""
+    cv = {(p.subject, p.name): p.typ for p in pl.params}
+    for s_ in srcs:
+        if s_.kind == "cell":
+            cv[s_.name] = {k: getattr(v, "typ", v) for k, v in (P.get(s_.name) or {}).items()}
+    return cv
+
+
+def _up_to(pl, r0, r, cv):
+    """Rail r's current per ampere drawn from rail r0 (r0 on r's chain, or r itself), at corner cv; None when r0 is
+    not fed from r."""
+    k = 1.0
+    for x in _chain(pl, r0):
+        if x == r:
+            return k
+        k *= _ratio(pl, x, cv)
+    return None
+
+
+def default_loads(pl, srcs, P, export_load):
+    """Give each converter cell's output the stage's operating load (the cell source's meta default_load,
+    haslam.excite.loads.stage_default) where no load on its rail, or below it, is stated by the facts:
+    - power role: its power connector exports the load (its existing export, else a new one, export_load);
+    - onboard role: the unstated loads on the rail and on the rails it feeds are scaled together so that the rail
+      delivers it at the typical point (their relative currents stay their own priors'). A downstream cell's load
+      counts as given; a stage whose rail nothing draws from stays idle.
+    Records pl.assumed_loads (one per stage, with the loads it set) and notes; drops the connector-export assumption
+    of an export it now sets."""
+    pl.assumed_loads = []
+    by = {s_.name: s_ for s_ in srcs}
+    cells = [(r, f) for r, f in pl.feeds.items() if f["kind"] == "cell" and
+             (by.get(f["cell"]["src"]) is not None and (by[f["cell"]["src"]].meta or {}).get("default_load"))]
+    if not cells:
+        return
+    cv = _typical(pl, srcs, P)
+    params = {(p.subject, p.name): p for p in pl.params}
+    done = set()                       # load keys a stage's default set (downstream first)
+    for r, f in sorted(cells, key=lambda x: (-len(_chain(pl, x[0])), x[0])):
+        d = by[f["cell"]["src"]].meta["default_load"]
+        typ, lo, hi = d["I_out"]
+        sub = [ld for ld in pl.loads if ld.get("key") and _up_to(pl, ld["rail"], r, cv) is not None]
+        stated = sorted({ld["ref"] for ld in sub if params[ld["key"]].source == "intent"})
+        if stated and d["source"] != "intent":
+            pl.notes.append(f"{r}: {f['cell']['id']}'s load is its loads' (the facts state {', '.join(stated)}); "
+                            f"no default load assumed")
+            continue
+        rec = dict(d, loads=[])
+        if d["role"] == "power" and d["connectors"]:
+            c = d["connectors"][0]
+            ld = next((x for x in pl.loads if x["ref"] == c and x["rail"] == r), None) or export_load(c, r)
+            if ld is None:
+                pl.notes.append(f"{r}: {c} has no supply or return pad for {f['cell']['id']}'s default load; not assumed")
+                continue
+            p = Param(f"dc:{c}@{r}", "I_A", typ, lo, hi, "A", d["source"],
+                      f"{'stated rail current' if d['source'] == 'intent' else 'assumed stage load'} through {c}: "
+                      f"{d['basis']}; state {d['field']} or parts.{c}.I_A_by_rail.{r}")
+            if ld.get("key") in params:
+                pl.params[pl.params.index(params[ld["key"]])] = p
+            else:
+                pl.params.append(p)
+            ld["key"] = (p.subject, p.name)
+            ld["part_share"] = 1.0
+            ld["by_rail"] = True
+            params[ld["key"]] = p
+            done.add(ld["key"])
+            rec["loads"].append(dict(ref=c, rail=r, A=typ))
+        else:
+            given = sum(cv.get(ld["key"], 0.0) * _up_to(pl, ld["rail"], r, cv) for ld in sub if ld["key"] in done)
+            free = [ld for ld in sub if ld["key"] not in done and params[ld["key"]].source != "intent"]
+            F = sum(params[ld["key"]].typ * _up_to(pl, ld["rail"], r, cv) for ld in free)
+            if not free or F <= 0:
+                pl.notes.append(f"{r}: nothing on it draws {f['cell']['id']}'s default load; the stage idles")
+                continue
+            rest = typ - given
+            if rest <= 0:
+                pl.notes.append(f"{r}: the stages below {f['cell']['id']} already draw {given:.3g} A, its default "
+                                f"{typ:.3g} A or more; its other loads keep their own currents")
+                continue
+            k = rest / F
+            for ld in free:
+                q = params[ld["key"]]
+                p = Param(q.subject, q.name, q.typ * k, q.lo * k, q.hi * k, q.unit,
+                          d["source"] if d["source"] == "intent" else "prior",
+                          f"{q.typ * k * 1e3:.3g} mA: its share ({q.basis[:60]}) of {f['cell']['id']}'s "
+                          f"{'stated' if d['source'] == 'intent' else 'assumed'} load {typ:.3g} A: {d['basis']}")
+                pl.params[pl.params.index(q)] = p
+                params[ld["key"]] = p
+                done.add(ld["key"])
+                rec["loads"].append(dict(ref=ld["ref"], rail=ld["rail"], A=p.typ))
+        pl.assumed_loads.append(rec)
+        # an export the stage's load now sets is no 1 %-of-rating assumption any more (its question is the stage's)
+        pl.exports_assumed = [x for x in pl.exports_assumed if x["key"] not in done]
+        if d["source"] != "intent":
+            pl.notes.append(f"{r}: {f['cell']['id']} at an assumed load {typ:.3g} A = {d['basis']} (state {d['field']})")
+
+
+def assumed_load_questions(pl):
+    """{(subject, name): fields} of each stage the plan assumed a load for: the push-back to the design LLM
+    (haslam.excite.evaluate adds them to `questions`, haslam.intent status lists them first)."""
+    out = {}
+    for a in getattr(pl, "assumed_loads", None) or []:
+        if a.get("source") != "prior":
+            continue
+        out[(a["cell"], "I_A")] = dict(
+            kind="assumed_load", cell=a["cell"], rail=a["rail"], role=a["role"], role_basis=a["role_basis"],
+            assumed_A=round(a["I_out"][0], 4), band_A=[round(a["I_out"][1], 4), round(a["I_out"][2], 4)],
+            fraction=a["fraction"], rating_A=round(a["R"], 4), rating_from=a["R_basis"], ratings=a["ratings"],
+            basis=a["basis"], field=a["field"], also=a["also"], loads=a["loads"], priority="high", ask=a["ask"])
+    return out
 
 
 def _pieces(pads, elems):

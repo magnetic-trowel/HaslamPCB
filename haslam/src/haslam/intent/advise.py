@@ -465,6 +465,7 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
         out += _move_advice(pr, cir, obs, by_obs, related)
         out += _cout_check(cir, intent)
     out += _facts_advice(pr, ev, obs, ok, corners)
+    out += _assumed_load_advice(ev)
     if cir is not None:
         out += _capacitive(ev, cir, [cir.obs[n] for n in related if n in cir.obs])
     out = _dedupe(out)
@@ -1067,6 +1068,24 @@ def _edge_share(ob, cs):
     c = cs[0]
     V, _, ve = HA.peak(_cx(tr["fund"]["z"]), Le, c["I_A"], c.get("D", 0.5), c["t_i_s"])
     return ve / V if V else 0.0
+
+
+def _assumed_load_advice(ev):
+    """One entry per converter stage the evaluation ran at an assumed load (haslam.excite.dc.assumed_load_questions):
+    not priced (the stage's every term moves with its load); the value, its basis and the fact that replaces it."""
+    out = []
+    for q in ev.get("questions") or []:
+        if q.get("kind") != "assumed_load":
+            continue
+        out.append(dict(kind="facts.question", key=f"facts.load:{q['cell']}", source=q["cell"],
+                        mechanism=f"{q['cell']} runs at an assumed {q['assumed_A']:.3g} A ({q['basis']})",
+                        remedy=f"state {q['field']} (or each load's {q['also']}): its loss, temperature and noise "
+                               f"terms follow the stated load",
+                        confidence=dict(level="unpriced", basis="every term of the stage moves with its load"),
+                        decide=dict(by="llm", question=q["ask"], needs=[_need(q["field"], f"{q['rail']}'s whole current",
+                                                                               "A", known=q["assumed_A"])]),
+                        applies="facts (intent)"))
+    return out
 
 
 def _facts_advice(pr, ev, obs, ok, corners):

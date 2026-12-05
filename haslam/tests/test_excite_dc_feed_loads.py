@@ -80,13 +80,36 @@ def test_an_export_alone_on_a_cell_rail_takes_the_cells_stated_current(stated):
     assert q["from_feed"] == "U1" and "U1 delivers" in q["ask"] and q["assumed_share"] is None
 
 
-def test_an_unstated_cell_current_leaves_the_one_percent_prior(stated):
+def test_an_unstated_cell_runs_its_export_at_the_stages_assumed_load(stated):
+    """No facts: the cell's current is no longer a class prior the export is kept from (1 % of the connector's rating,
+    "U1's current is a prior" and a high-priority export question). The stage runs at its assumed load
+    (haslam.excite.loads: 0.6 x min(connector J2 1.5 A, controller 2 A, inductor 2 A), the USB-A receptacle its power
+    output), which J2 carries: one source of truth for the cell and its export, one note and one question (kind
+    assumed_load, on the cell), none on the export."""
     pl, P, srcs = _plan(_buck() + [_usb()], None)
     p = _param(pl, "dc:J2@+3V3")
-    assert p.source == "prior" and p.typ == pytest.approx(DC.EXPORT_SHARE * 1.5)
-    assert any("U1's current is a prior" in n for n in pl.notes)            # said, and asked with high priority
-    q = DC.export_questions(pl)[("dc:J2@+3V3", "I_A")]
-    assert q["priority"] == "high" and any("prior current" in w for w in q["might_differ"])
+    assert p.source == "prior" and (p.typ, p.lo, p.hi) == (pytest.approx(0.9), pytest.approx(0.3), pytest.approx(1.5))
+    assert "assumed stage load through J2" in p.basis
+    assert not any("current is a prior" in n for n in pl.notes)
+    assert sum("at an assumed load" in n for n in pl.notes) == 1
+    assert DC.export_questions(pl) == {}
+    q = DC.assumed_load_questions(pl)[(CELL, "I_A")]
+    assert q["priority"] == "high" and q["field"] == "nets.+3V3.I_A" and q["assumed_A"] == pytest.approx(0.9)
+    _balanced(pl, P, srcs)
+
+
+def test_an_unstated_cells_header_exports_share_its_onboard_load_by_rating(stated):
+    """Pin headers are no power output: the stage's on-board load (0.1 x min(controller 2 A, inductor 2 A)) is shared
+    by the rail's exports in proportion to their own priors, i.e. their ratings, as #205 splits a feed's current."""
+    hdr = lambda ref: fp(ref, "Conn_01x04", "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+                         [("1", "+3V3", "", "passive"), ("2", "SDA", "", ""), ("3", "SCL", "", ""), ("4", "GND", "", "passive")])
+    jst = fp("J4", "JST_SH", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+             [("1", "+3V3", "", "passive"), ("2", "SDA", "", ""), ("3", "SCL", "", ""), ("4", "GND", "", "passive")])
+    pl, P, srcs = _plan(_buck() + [hdr("J3"), jst], None)
+    a, b = _param(pl, "dc:J3@+3V3"), _param(pl, "dc:J4@+3V3")
+    assert pl.assumed_loads[0]["role"] == "onboard"
+    assert a.typ + b.typ == pytest.approx(0.1 * 2.0) and a.typ / b.typ == pytest.approx(3.0 / 1.0)
+    assert DC.export_questions(pl) == {} and list(DC.assumed_load_questions(pl)) == [(CELL, "I_A")]
     _balanced(pl, P, srcs)
 
 
@@ -237,23 +260,24 @@ def test_an_external_switch_fet_takes_the_switch_loss_not_the_controller(stated)
     assert heat.get("U1", 0.0) == 0.0
 
 
-def test_band_mode_keeps_the_typical_and_raises_the_top_to_the_feeds():
-    """EXPORT_FROM_FEED "band" (the default): the cell's current bounds the export from above (temperatures stay at the 1 % typical,
-    the copper's worst corner sees what the converter delivers), for a stated and for a prior cell current."""
+def test_band_mode_keeps_the_typical_and_raises_the_top_to_a_stated_feed():
+    """EXPORT_FROM_FEED "band" (the default): a stated cell current bounds the export from above (temperatures stay at
+    the 1 % typical, the copper's worst corner sees what the converter delivers). An unstated cell's export is the
+    stage's assumed load in every mode, with its own band f R / 3 .. min(3 f R, R) (haslam.excite.loads), not a 1 %
+    typical under a prior top: the assumption is the stage's realistic load, said once (kind assumed_load)."""
     old = DC.EXPORT_FROM_FEED
     DC.EXPORT_FROM_FEED = "band"
     try:
-        for intent, hi in (({"cells": {CELL: {"I_A": [0.5, 1.0, 1.5]}}}, 1.5), (None, None)):
-            pl, P, srcs = _plan(_buck() + [_usb()], intent)
-            p = _param(pl, "dc:J2@+3V3")
-            assert p.typ == pytest.approx(DC.EXPORT_SHARE * 1.5) and p.source == "prior"
-            if hi:
-                assert p.hi == pytest.approx(hi)
-            else:
-                assert p.hi >= DC.EXPORT_SHARE * 1.5 * DC.EXPORT_BAND[1]       # the prior cell's top, or the old band
-            q = DC.export_questions(pl)[("dc:J2@+3V3", "I_A")]
-            assert q["priority"] == "high"
-            _balanced(pl, P, srcs)
+        pl, P, srcs = _plan(_buck() + [_usb()], {"cells": {CELL: {"I_A": [0.5, 1.0, 1.5]}}})
+        p = _param(pl, "dc:J2@+3V3")
+        assert p.typ == pytest.approx(DC.EXPORT_SHARE * 1.5) and p.source == "prior" and p.hi == pytest.approx(1.5)
+        assert DC.export_questions(pl)[("dc:J2@+3V3", "I_A")]["priority"] == "high"
+        _balanced(pl, P, srcs)
+        pl, P, srcs = _plan(_buck() + [_usb()], None)
+        p = _param(pl, "dc:J2@+3V3")
+        assert (p.lo, p.typ, p.hi) == (pytest.approx(0.3), pytest.approx(0.9), pytest.approx(1.5))
+        assert DC.export_questions(pl) == {} and (CELL, "I_A") in DC.assumed_load_questions(pl)
+        _balanced(pl, P, srcs)
     finally:
         DC.EXPORT_FROM_FEED = old
 
