@@ -54,6 +54,7 @@ class Host:
             self.s.headers.update(headers)
         self.count = 0
         self.blocked_until = 0.0
+        self.max_wait = 3700.0  # a longer Retry-After than this gives up on the request
 
     def get(self, url: str, **kw) -> requests.Response | None:
         with self.lock:
@@ -82,7 +83,7 @@ class Host:
                     else:
                         delay = 10 * 2 ** attempt
                     print(f"[{self.name}] {r.status_code}, waiting {delay:.0f}s", file=sys.stderr)
-                    if delay > 3700:
+                    if delay > self.max_wait:
                         return r
                     self.blocked_until = time.time() + delay
                     continue

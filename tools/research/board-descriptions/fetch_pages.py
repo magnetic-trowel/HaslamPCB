@@ -31,7 +31,8 @@ GITEA = {"codeberg.org", "hub.allspice.io", "git.frzn.dev", "gitea.osmocom.org",
 GITLAB = {"gitlab.com", "gitlab.cern.ch", "gitlab.cba.mit.edu", "source.mnt.re", "source.puri.sm",
           "openbeagle.org", "gitlab.kit.edu", "gitlab.awi.de", "gitlab.postmarketos.org"}
 SKIP_HOSTS = {"git.sr.ht", "openbeagle.org"}  # sr.ht robots.txt: no ML datasets; openbeagle: Anubis anti-AI-scraper wall
-DELAY = {"zenodo.org": 10.0}
+DELAY = {"zenodo.org": 10.0, "gitlab.com": 15.0}
+GIVE_UP_ON_429 = {"gitlab.com"}  # refused us twice for ~1 h: stop at its first 429
 
 
 def landing(r: dict) -> tuple[str | None, str]:
@@ -95,7 +96,12 @@ def main() -> None:
             elif url:
                 host = f.host(urlparse(url).netloc)
                 host.min_gap = DELAY.get(urlparse(url).netloc, 1.0)
+                if urlparse(url).netloc in GIVE_UP_ON_429:
+                    host.max_wait = 0
                 st, _ = f.cached_get(host, url)
+                if st == 429:
+                    print(f"{h}: 429, stopping this host", flush=True)
+                    return
                 res["status"] = st
                 if st == 200:
                     res["cache"] = str(f.file_path(url).relative_to(work))
