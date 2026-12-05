@@ -3,11 +3,13 @@
 """Board geometry from one source (F9, F10, F32), compass regions vs slots (F22), relations tied to requirements
 (F23), thermal_isolate (F14), library footprint holes (F15)."""
 import json
+import shutil
 
 import pytest
 
 from haslamsynth import Design, Hole, PartDef, PinDef, SlotBarrier, boardgeom
 from haslamsynth.checks import Checker
+from haslamsynth.lib import MountingHole
 
 BAR = SlotBarrier("y", 20.25, width_mm=1.5, bridges=[(20, 30)], edge_mm=2.5, sides=("POWER", "SENSE"))
 
@@ -134,26 +136,55 @@ def test_footprint_holes_below_the_fab_minimum(tmp_path):
     assert not out
 
 
-def test_no_board_json_for_a_design_without_layout_geometry(tmp_path):
-    """Older designs (leadacid-balancer, liion-balancer, rpi-mains-relay, prius-solar-mppt) give d.board an outline,
-    holes and descriptive keep-outs in a lower-left, y-up frame: the build must not write a board.json that
-    sch_to_board would read mirrored, nor fail them on holes it cannot drill. Their d.place.fixed stay unused."""
+def _old_design():
     d = Design("old")
     d.net("GND", v=0, kind="ground")
     d.domain("LV", ref="GND")
-    u = d.block("b").add(PartDef(mpn="X", category="ic", footprint="Package_TO_SOT_SMD:SOT-23",
-                                 pins=[PinDef("1", "G")]), ref="U1")
+    blk = d.block("b")
+    u = blk.add(PartDef(mpn="X", category="ic", footprint="Package_TO_SOT_SMD:SOT-23", pins=[PinDef("1", "G")]),
+                ref="U1")
+    blk.add(MountingHole("MountingHole:MountingHole_4.3mm_M4"), ref="H1")
     d.nets["GND"].connect(u["G"])
     d.board(width_mm=100, height_mm=80, holes=[Hole(5, 5, 4.3)],
             keepouts=[{"relative": "3 mm ring around each hole", "what": "copper", "layers": "all"}])
-    d.place.fixed("U1", 50, 40, source="enclosure")
+    return d
+
+
+def test_no_board_json_for_a_design_without_layout_geometry(tmp_path):
+    """Older designs (leadacid-balancer, liion-balancer, rpi-mains-relay, prius-solar-mppt) give d.board an outline,
+    holes and descriptive keep-outs in a lower-left, y-up frame: the build must not write a board.json that
+    sch_to_board would read mirrored, nor fail them on holes it cannot drill. A fixed mounting hole (prius) is what
+    holes= says already: it does not write one either; an info finding says how to opt in."""
+    d = _old_design()
+    d.place.fixed("H1", 5, 5, source="enclosure")
     d.finalize()
     out = []
     assert boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m))) == {}
-    assert not out and not (tmp_path / "out" / "board.json").exists()
+    assert [(c, s) for c, s, m in out] == [("board.no_board_json", "info")] and "board_json=True" in out[0][2]
+    assert not (tmp_path / "out" / "board.json").exists()
     assert [r["kind"] for r, _ in d.haslam.relations({})[1]] == ["fixed"]
     # opted in: written, the M4 hole and the descriptive keep-out are warnings, not errors, and left out
+    out.clear()
     d.board_spec.board_json = True
     g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
-    assert g["holes"] == [[5, 5]] and "keepouts" not in g and g["fixed"]["U1"]["x"] == 50
+    assert g["holes"] == [[5, 5]] and "keepouts" not in g and g["fixed"]["H1"]["x"] == 5
     assert sorted(s for c, s, m in out) == ["warning", "warning"] and all(c == "board.geometry" for c, s, m in out)
+    d.board_spec.board_json = False                   # opted out: neither the file nor the info
+    out.clear()
+    shutil.rmtree(tmp_path / "out")
+    assert boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m))) == {}
+    assert not out and not (tmp_path / "out" / "board.json").exists()
+
+
+def test_fixed_parts_write_board_json(tmp_path):
+    """dcdc-50v-buck FRICTION.md F12: holes and fixed connectors, no zones: `pipeline.py board` found no board.json.
+    A d.place.fixed part other than a mounting hole only reaches the board through board.json: it is written."""
+    d = _old_design()
+    d.board_spec.keepouts = []
+    d.place.fixed("U1", 50, 40, source="connector on the edge")
+    d.finalize()
+    out = []
+    g = boardgeom.write(d, tmp_path, tmp_path / "out", lambda c, s, m, o=(): out.append((c, s, m)))
+    assert g["fixed"]["U1"] == {"x": 50, "y": 40, "rot": 0, "note": "connector on the edge"}
+    assert json.loads((tmp_path / "out" / "board.json").read_text())["holes"] == [[5, 5]]
+    assert [c for c, s, m in out] == ["board.geometry"]             # the M4 hole sch_to_board cannot drill
