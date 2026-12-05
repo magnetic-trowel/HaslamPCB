@@ -65,3 +65,19 @@ routing (size search, layout and physics).
 | F22 | 9 | Physics took 31 min wall (17:29-18:01) and picked s3 (limits 22.1 + costs 12.1 mW_eq; s1 470, s2 141). s3 is the one seed with a `track_dangling`: a **locked** 0.41 mm GND stub that `finish_board.py` will not delete because it skips locked items. The warnings gate then FAILed on it. I acknowledged it in drc_warnings.json (GND inside the pour, harmless) rather than hand-edit the routed board. | 10 min | whatever locks pre-route copper should not leave open ends, or finish_board should delete a locked stub whose removal keeps unconnected at 0 |
 | F23 | 11 | `fab` PASSed in 49 s (gerbers, BOM 43 lines all with LCSC numbers, CPL, 3 renders; independent `kicad-cli pcb drc --refill-zones` on fab/doorman-bus-gw.kicad_pcb: 0 errors, 0 unconnected, 16 warnings). The status detail is `txt[-300:]`, so it starts mid-word ("rman-bus-gw-bom.csv"). CPL: 14 polarised parts (all diodes, J1, J2, SW1/SW2, ...) have no rotation-table entry and must be checked by hand in JLC's preview. 17 of 43 unique parts are extended (module, SSR, buck, transistors, TVSs, connectors, inductor, bulk cap, LEDs). | 5 min | trim the detail at a word or line boundary; add DO-214/SMA, SOD-123, KF2EDGR and HRO Type-C entries to jlc_cpl_rotations.csv |
 | F24 | result | The finished board is 83 x 86 mm for 66 parts, with the right third and the left middle almost empty (fab/doorman-bus-gw-top.png). The brief asked for "small" and the 70 x 72 mm and 76 x 79 mm attempts were nearly clean (F17). A person would ship the 70 x 72 board after a zone refill and one reroute. | the main miss of this test | as F17; also a "shrink to the courtyard bounding box + margin" pass after a passing layout |
+
+## Status after the fix pass (2026-12-05)
+
+| Entry | Status | Where |
+|---|---|---|
+| F7 | fixed: `lib.PNP` | `haslamsynth/lib.py` |
+| F9 | fixed: `layout.density` counts a part's body when its courtyard is > 2.5x the body and reaches > 3 mm past it (KiCad's ESP32-S3-WROOM-1: 1978 → 517 mm²); `size_search.py` reads the corrected figure from report.md | `haslamsynth/layout.py` |
+| F10 | fixed: `rules.pin_escape`/`rules.pad_gap` name the net pair and voltage ranges that set the clearance and advise working, not transient, voltages; README Domains note | `emit/project.py`, `dru.py`, `layout.py`, synth README |
+| F16 | fixed: `pipeline.py size` passes `--start-density`, `--max-density`, `--shrink`, `--local-retries`, `--no-local` | `synth/scripts/pipeline.py` |
+| F17, F24 | fixed: size attempts are classed pass / local (0 unconnected, width ok, only starved_thermal + ≤ 3 clearance) / width / size; a local failure no longer grows the board. On this run's saved attempts the search picks 70 × 72 mm (was 83 × 86) and tries 65 × 67 next. After a passing layout the stage reports how far the outline could shrink (s2: ~70 × 86 mm, −17 %) | `synth/scripts/size_search.py`, `pipeline.py` |
+| F20 | fixed: physics writes each seed's outputs atomically and reports progress per seed; README: one long stage per background command | `synth/scripts/pipeline.py`, README Part 1 |
+| F21 | fixed: review gate requires `Independent: yes`; this design's review is marked `Independent: no`, so the gate now FAILs until an independent review exists | `synth/scripts/pipeline.py` |
+| F22 | fixed: `finish_board.py` deletes a locked dangling track segment when its removal opens no connection (checked on s3: track_dangling 1 → 0, DRC and unconnected unchanged) | `synth/scripts/finish_board.py` |
+| F23 | partly fixed: the fab detail is trimmed at a word boundary; one cited CPL rotation added (HRO TYPE-C-31-M-12); diode and other package rotations stay flagged because JLC's zero orientation follows each part's tape | `pipeline.py`, `fab_outputs.py`, `jlc_cpl_rotations_extra.csv` |
+| F18, F19 | open: ~30 min per routing attempt on 4 CPUs | — |
+| F2, F3, F8 | open | — |

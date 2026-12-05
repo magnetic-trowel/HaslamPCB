@@ -5,6 +5,8 @@
 Scope: schematic and stated-fact review of `design.py`/`parts.py` (5 V / 1.5 A build) against
 [design-review-checklist](../../../../../docs/topics/workflow/design-review-checklist.md), plus the round-4 layout's physics (seed s2).
 Keys: LMR38020SDDAR, review, PFM variant, input capacitor, junction temperature, fuse, TVS, DC jack
+Reviewer: the designer agent of the 2026-12-05 end-to-end test (self-review; no sub-agent tool was available)
+Independent: no
 
 **Not independent.** No Agent tool was available, so the designer wrote this review (FRICTION.md F27).
 Read a second time with that bias in mind; every BLOCKING/MAJOR item below needs a second reader.

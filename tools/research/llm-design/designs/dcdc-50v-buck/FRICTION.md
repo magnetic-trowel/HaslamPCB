@@ -78,3 +78,22 @@ Rounds (build..physics): r1 13:15-14:03, r2 14:04-14:59, r3 14:59-16:07, r4 16:1
 | F28 | 3 build / 10 review | The build's calc `tj_u1_max` (107 C, 35 K/W assumed) and haslam's physics (151 C, ~91 K/W effective on this layout) disagree by 44 C and nothing compares them; the build PASSes REQ-3 on the calc. Found only while reviewing | would have shipped a wrong REQ-3 verification | after physics, compare each calc that names a part's Tj with haslam's `temp.junction` and flag a gap > 10 K |
 | F29 | 11 fab | `pipeline.py fab --provisional` refuses outright ("fab never runs provisionally"); the refusal names `fab_outputs.py --allow-open`, which made a review copy in 9 s. That copy's BOM shows **LED1 with no LCSC number** (the generic `LED_G` card had none, and neither build nor jlc flagged it) and 5 polarised parts without a CPL rotation entry (D1, D2, J2, LED1, U1) | 1 min; the LED would have been unplaced at JLC | the build's JLC check should fail a part with no `lcsc` unless marked `dnp`/hand-fit |
 | F30 | 8 physics | haslam's unclaimed `supply.peak` on U1.VIN is 7.85 V against a "5 % of the rail, CMOS noise margin" reference: a logic-rail basis applied to a 50 V converter's power pin. Unclear whether it is an edge spike worth acting on (REVIEW M-1) | 10 min | give power-pin supply peaks a basis from the pin's abs max (headroom), not JESD8 |
+
+## Status after the fix pass (2026-12-05)
+
+| Entry | Status | Where |
+|---|---|---|
+| F12 | fixed: board.json is written when `d.place.fixed` pins a part other than a mounting hole; holes alone give a `board.no_board_json` info | `haslamsynth/boardgeom.py` |
+| F13, F14, F19 | fixed: preflight `probe.place` names unmet relations by origin (requested, design, auto) and WARNs on requested/design ones; explains "conflicts"; `probe.route` names each blocked connection | `synth/scripts/preflight.py` |
+| F15 | fixed: `d.board(outline_required=...)` → board.json `outline_required`; `pipeline.py size` then tries only that outline; density options pass through | `placement.py`, `boardgeom.py`, `pipeline.py`, `size_search.py` |
+| F16 | fixed: one reason per fact source in a part's `why` | `haslamsynth/haslam_intent.py` |
+| F18 | open: router necking whole nets to the board minimum is a haslam router change (benchmark-affecting; needs its own A/B experiment) | `haslam/src/haslam/route` |
+| F20 | fixed: build error `layout.no_ground_pour` for a board with a converter cell or a ≥ 0.5 A switch node and no ground zone | `haslamsynth/boardgeom.py`, `build.py` |
+| F21, F26 | fixed: physics prints each failing hard term (value, limit, margin, worst source) and says "design issue" when every seed fails the same term | `synth/scripts/pipeline.py` |
+| F22 | fixed: `d.converter(f_sw_Hz=)` writes `cells.<id>.f_sw_Hz`; build warning `haslam_intent.fsw_prior` for a cell with none; preflight `intent.cells` now flags part-number guesses ("f_sw = 1 MHz for LMR…") too | `converter.py`, `haslam_intent.py`, `preflight.py` |
+| F23 | fixed: `d.converter(v_in_transient=)` sets the overshoot term only; `v_in` stays the operating (thermal) range | `haslamsynth/converter.py` |
+| F24 | open: haslam prices converter loss from the stated `eta`; cite the datasheet efficiency curve | design practice |
+| F27 | fixed: REVIEW.md needs `Reviewer:` and `Independent: yes`; this design's review is marked `Independent: no` and the gate now FAILs until an independent review exists | `synth/scripts/pipeline.py` |
+| F28 | fixed: physics compares calcs named `tj_<ref>…` with haslam's junction temperature (WARN over 15 K): flags tj_u1_max +44 K, tj_d1_max −18 K | `synth/scripts/pipeline.py` |
+| F29 | fixed: `bom.no_lcsc` warns for every in-BOM part without an LCSC number (LED1 now flagged at build) | `haslamsynth/build.py` |
+| F2, F3, F6, F30 | open | — |

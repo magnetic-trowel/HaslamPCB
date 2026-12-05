@@ -231,6 +231,7 @@ def board(d):
             holes=[Hole(h, h, 3.2), Hole(BOARD_W - h, h, 3.2), Hole(h, BOARD_H - h, 3.2),
                    Hole(BOARD_W - h, BOARD_H - h, 3.2)],
             max_component_height_mm=15, board_json=True,
+            outline_required="REQ-4: module size 50 x 35 mm",
             # every net at >= 0.55 mm: haslam's router necks whole power nets to the board minimum (obd-solar
             # FRICTION #47/#59); 0.2 mm left 1.5 A nets (+5V, SW) failing the width gate on 3 of 3 seeds. 0.55 mm is
             # the IPC-2221 width for 1.5 A at 10 C rise (width_check) and still enters the 1.27 mm-pitch U1 pins

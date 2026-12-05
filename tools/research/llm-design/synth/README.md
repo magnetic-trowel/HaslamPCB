@@ -310,6 +310,9 @@ d.board(width_mm=50, height_mm=78, quantity=5,                 # quantity: board
 d.place.fixed("J1", 18.65, 3.5, rotation=90, source="host header on the north edge")
 ```
 
+When the brief fixes the outline (an enclosure, a module size), say so: `d.board(..., outline_required="REQ-4: 50 x 35 mm module")`
+writes board.json `outline_required`, and `pipeline.py size` then tries only that outline instead of searching.
+
 A `SlotBarrier` is a milled break declared once: slots from `edge_mm` off the outline to each bridge, copper
 keep-outs on the edge strips beyond the slot ends (copper crosses only at the bridges), and named rule areas on
 both sides (`sides`), 0.5 mm off the outline and the slot. A hand-written `designs/<slug>/board.json` still works:
@@ -418,7 +421,9 @@ haslamsynth writes it from three places, later ones winning:
 ### Calculations and waivers
 
 `d.calc(name, value, unit, expr=, note=, limit=, op="<=")` records a calculation in the report
-and fails the build if the limit is violated. `d.waive(check, regex, reason, by)` accepts a
+and fails the build if the limit is violated. Name a junction-temperature calc `tj_<ref>` or `tj_<ref>_<suffix>`
+(unit C): the pipeline's physics stage compares it with haslam's junction temperature for that part and warns on a gap over
+15 K (dcdc-50v-buck F28: the calc said 107 C, physics 151 C). `d.waive(check, regex, reason, by)` accepts a
 finding on the record; never waive an error you have not understood. A waiver that matches nothing
 is reported (`waiver.unused`), so stale ones get removed.
 

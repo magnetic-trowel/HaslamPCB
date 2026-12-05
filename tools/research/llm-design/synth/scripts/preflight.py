@@ -46,6 +46,18 @@ from pathlib import Path
 RESULTS = []
 
 
+
+def _guessed_cell_facts(basis):
+    """The basis lines of a cell's V, I and f_sw that no intent fact overrides: haslam's own guesses (class
+    defaults, part-number rules such as "f_sw = 1 MHz for LMR\\d{5}", name parsing). t_sw stays a class value."""
+    keys = {"V": ("V ",), "I": ("I ",), "f_sw": ("f_sw ", "f_sw_Hz ")}
+    out = []
+    for k, prefixes in keys.items():
+        lines = [b for b in basis if b.startswith(prefixes)]
+        if lines and not any("from the intent file" in b for b in lines):
+            out.extend(b for b in lines if "unknown" not in b)
+    return out
+
 def rec(check, status, msg, fix=""):
     RESULTS.append(dict(check=check, status=status, message=msg, fix=fix))
     print(f"{status:4s} {check}: {msg}" + (f"\n     fix: {fix}" if fix and status != "PASS" else ""), flush=True)
@@ -214,7 +226,7 @@ def check_intent(board):
             continue
         ex = s.get("excite") or {}
         miss = [k for k in ("V", "I", "f_sw_Hz") if not ex.get(k)]
-        guessed = [b_ for b_ in ex.get("basis") or [] if "class default" in b_ and "t_sw" not in b_]
+        guessed = _guessed_cell_facts(ex.get("basis") or [])
         if miss or guessed:
             weak.append(f"{s['id']}: {'missing ' + ','.join(miss) if miss else ''} {'; '.join(guessed)}".strip())
     rec("intent.cells", "PASS" if not weak else "WARN",

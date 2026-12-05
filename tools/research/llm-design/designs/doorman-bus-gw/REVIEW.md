@@ -6,6 +6,8 @@ Scope: checklist review of the doorman-bus-gw schematic (`design.py`, `parts.py`
 [design-review-checklist](../../../../../docs/topics/workflow/design-review-checklist.md). Not here: layout review
 (routed-board DRC and physics are in the pipeline's status); tool issues -> [FRICTION.md](FRICTION.md).
 Keys: doorman-bus-gw review, REVIEW.md, pin review, TPS62933, ESP32-S3-WROOM-1, GAQY252G3S, TLV7031
+Reviewer: the designer agent of the 2026-12-05 end-to-end test (self-review; no sub-agent tool was available)
+Independent: no
 
 **Not independent.** The designer wrote this review: the session had no way to start a fresh reviewer (no sub-agent
 tool; a remote session would not see the uncommitted design). It follows the checklist item by item, but a second
