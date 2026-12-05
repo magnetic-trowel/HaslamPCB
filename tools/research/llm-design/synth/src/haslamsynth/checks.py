@@ -847,9 +847,10 @@ class Checker:
         worst voltage across the part. fields={'Ceff': ...} (a vendor curve) overrides the estimate."""
         for p in self.d.all_parts():
             defn = p.defn
-            if defn.category != "capacitor_ceramic" or len(p.conn) != 2 or "Ceff" in {**defn.fields, **p.fields}:
+            fields = {**defn.fields, **p.fields}      # the instance's fields win, for Ceff and the dielectric alike
+            if defn.category != "capacitor_ceramic" or len(p.conn) != 2 or "Ceff" in fields:
                 continue
-            diel = str(defn.fields.get("Dielectric", "X7R")).upper()
+            diel = str(fields.get("Dielectric", "X7R")).upper()
             if diel in ("C0G", "NP0", "COG", "NPO"):
                 continue
             farads = parse_value(p.value)
