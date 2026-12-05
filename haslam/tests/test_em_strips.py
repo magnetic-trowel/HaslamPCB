@@ -263,3 +263,31 @@ def test_a_cells_loop_takes_r_at_its_switching_frequency(monkeypatch):
     (L1, R1), (L2, R2) = out[3e5], out[3e6]
     assert L1 == L2                                  # L_loop at the edge band, whatever f_sw
     assert R2 > R1 * 1.01                            # the return crowds under the strip as f_sw rises
+
+
+@pytest.mark.parametrize("p1,p2,P", [((3.0, 4.0), (9.0, 4.0), 1.0), ((3.0, 4.0), (9.0, 4.0), 0.5),
+                                     ((3.5, 4.5), (8.5, 4.5), 1.0), ((3.13, 4.21), (8.87, 3.67), 0.5)])
+def test_two_landings_on_a_sheet_have_the_method_of_images_resistance(p1, p2, P):
+    """DC resistance between two 0.15 mm landings on a 12 x 8 mm 1 oz sheet. Peaceman's radius is a well on one
+    node; a landing between nodes is spread over four, which widens the well. Without the lattice's own
+    resistance between those nodes, landings at cell corners read 0.71 (P 1) and 0.82 (P 0.5) of the analytic value."""
+    import math as _m
+    from shapely.geometry import box
+    from haslam.em import strips as SX
+    from haslam.em.mesh import Layer as _Layer
+    t, r, W, H = 0.035, 0.15, 12.0, 8.0
+    Rs = 1 / (SX.SIGMA * t * 1e-3)
+    mm_ = np.arange(-40, 41)
+    M, N = np.meshgrid(mm_, mm_)
+
+    def phi(x, y):
+        return sum(np.sum(-q * Rs / (4 * _m.pi) * np.log((x - 2 * M * W - sx * px) ** 2 + (y - 2 * N * H - sy * py) ** 2))
+                   for sx in (1, -1) for sy in (1, -1) for (px, py), q in ((p1, 1), (p2, -1)))
+    exact = phi(p1[0] + r, p1[1]) - phi(p2[0] - r, p2[1])
+    net = SX.Network([_Layer("B", 0, t)], origin=(0, 0), pitch=P)
+    net.plane(box(0, 0, W, H), "B", "gnd", P)
+    a, b = net.node("a"), net.node("b")
+    for n, p in ((a, p1), (b, p2)):
+        net.well(n, *p, "B", "gnd", r=r)
+    Sy = SX.System(net, np.zeros((net.n_bars, net.n_bars)), 0.0)
+    assert Sy.dissipation_R(Sy.solve(inj={a: 1.0, b: -1.0})) == pytest.approx(exact, rel=0.03)
