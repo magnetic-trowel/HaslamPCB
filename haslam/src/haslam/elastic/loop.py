@@ -1,0 +1,285 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The elastic loop: seed, then plan <-> relax in small steps until the plan fits, then draw <-> relax.
+
+Seed phase (global): connectivity placement and a full relax; then one fresh plan.
+
+Plan phase (local, many small rounds). Each round relaxes the bodies by at most `trust` mm under only the forces
+the current plan justifies: its bands' tension as routed, the standing gaps, overlap and containment (no global
+re-optimisation, no discrete moves), then re-plans warm (`plan(prev=...)`), which keeps every band whose route
+still threads. The trust radius follows the planner's own report: when more than CHURN_HI of the bands had to be
+searched again (dirty + rerouted) the step was too long for the plan to follow and trust shrinks; when almost none
+were, it grows.
+
+Pressure has a memory that rides with the bodies (`relax.Gaps`): every loaded gap of every plan becomes a standing
+minimum separation between the two features around it (need = span - usable width + load), so a gap that had to
+open stays open and tension cannot squeeze it shut again. Pushes (crossings, drawer failures) join the same store.
+
+Draw phase: once overflow is under DRAW_FLOOR and crossings at most DRAW_CROSSINGS (or the plan phase's share of
+the budget is spent, or it stalls), the drawer runs each round; its failures come back as pushes and the same
+small-step rule moves the bodies before the next warm plan and drawing.
+
+Ground: `ground` is a SPEC of haslam.elastic.grounds ('none': no scheme, 'auto': chosen per board), applied to the
+design before the seed; its hooks act inside the planner, relax, drawer and writer, and `ground_finish` runs once on
+the final drawing. The report carries `ground` (what was chosen and why, each scheme's read-out).
+
+Budget: `budget` seconds (default SECONDS_PER_PART per part), PLAN_SHARE of what is left after the seed for the
+plan phase, the rest for drawing. Early exit when solved. The best state seen is always returned.
+"""
+from __future__ import annotations
+
+import time
+
+from . import plan as planner
+from . import realise as drawer
+from . import relax
+
+SECONDS_PER_PART = 3.0   # default budget: 5 minutes per 100 parts
+PLAN_SHARE = 0.6         # of the budget left after the seed
+TRUST0 = 0.25            # mm per round: a warm plan keeps ~90 % of bands at this step (obd-solar)
+TRUST_MIN, TRUST_MAX = 0.03, 2.0
+CHURN_HI = 0.10          # share of bands searched again above which the step was too long
+CHURN_LO = 0.03          # below which it could be longer
+DRAW_FLOOR = 0.5         # mm of overflow under which the drawer gets its turn
+DRAW_CROSSINGS = 2
+PATIENCE = 10            # small rounds without a new best before the plan phase gives up
+DRAW_PATIENCE = 4
+
+
+def poses(design):
+    return [(b.x, b.y, b.theta, b.side) for b in design.bodies]
+
+
+def restore(design, snap):
+    for b, (x, y, t, s) in zip(design.bodies, snap):
+        b.x, b.y, b.theta, b.side = x, y, t, s
+
+
+def illegal(design):
+    """Placement violations that a move could fix: those involving at least one movable body. A fixed part that
+    overhangs the edge (a connector, a mounting hole on the outline) is the design's choice, not ours."""
+    out = []
+    for item in relax.legal(design):
+        a, b = item[1], item[2]
+        if not design.bodies[a].fixed or (b >= 0 and not design.bodies[b].fixed):
+            out.append(item)
+    return out
+
+
+def _pitch(design):
+    """Room one same-layer crossing costs to undo: a via and its clearance (mean over nets)."""
+    nets = list(design.nets.values())
+    return sum(n.via_size + n.clearance for n in nets) / len(nets) if nets else 1.0
+
+
+def _plan_key(s, legal, pitch):
+    """Lower is better: illegal, unrouted bands, driven overflow (gaps a move should open, `relax.portal_kinds`)
+    plus crossings priced as via pitches (mm), then length."""
+    bad = s.get("driven", 0.0) + pitch * s.get("crossings", 0)
+    return (not legal, s.get("unrouted", 0), round(bad, 3), round(s.get("length", 0.0), 1))
+
+
+def _fits(s, legal):
+    return legal and s.get("driven", 0.0) <= 1e-6 and not s.get("crossings", 0) and not s.get("unrouted", 0)
+
+
+def _churn(s):
+    """Share of bands the planner had to search again (a re-pulled band kept its topology: not churn)."""
+    n = max(1, s.get("bands", 0))
+    return (s.get("dirty", 0) + s.get("rerouted", 0)) / n
+
+
+def _summarise(design, plan):
+    """planner.summary plus the overflow split by gap kind; `driven` is what the loop drives on."""
+    s = planner.summary(plan)
+    kinds = relax.portal_kinds(plan)
+    split = {}
+    for i, k in kinds.items():
+        split[k] = split.get(k, 0.0) + plan.portals[i].over
+    s["split"] = {k: round(v, 2) for k, v in sorted(split.items())}
+    s["driven"] = relax.driven_overflow(plan, kinds)
+    return s
+
+
+def _crossing_pushes(design, plan):
+    """planner.pressure without the pushes for overfull portals (`Gaps.from_plan` reads those with their kind)."""
+    ends = {(tuple(map(float, p.a)), tuple(map(float, p.b))) for p in plan.portals if p.over > 1e-9}
+    return [q for q in planner.pressure(design, plan)
+            if (tuple(map(float, q.pa)), tuple(map(float, q.pb))) not in ends]
+
+
+def _adapt(trust, churn):
+    if churn > CHURN_HI:
+        return max(TRUST_MIN, trust * 0.6)
+    if churn < CHURN_LO:
+        return min(TRUST_MAX, trust * 1.3)
+    return trust
+
+
+def _name(design, i):
+    if i == -2:
+        return "via"
+    if i == -3:
+        return "open"          # mesh.OPEN: a grid vertex in open space, part of a longer gap
+    if i < 0:
+        return "edge/keep-out"
+    b = design.bodies[i]
+    return b.name + ("(fixed)" if b.fixed else "")
+
+
+def floor_report(design, plan, n=8):
+    """The largest overfull gaps a move should open (kinds in `relax.DRIVEN`), one row per pair of owners and layer:
+    [(over mm, layer, kind, owners, (x, y), portals)]. A fixed owner on both sides means no move can open it."""
+    rows = {}
+    for i, k in relax.portal_kinds(plan).items():
+        if k not in relax.DRIVEN:
+            continue
+        p = plan.portals[i]
+        a, b = int(p.owner_a), int(p.owner_b)
+        key = (p.layer, min(a, b), max(a, b))
+        r = rows.get(key)
+        if r is None:
+            rows[key] = [float(p.over), p, 1, k]
+        else:
+            r[2] += 1
+            if p.over > r[0]:
+                r[0], r[1] = float(p.over), p
+    out = []
+    for (layer, a, b), (over, p, cnt, k) in sorted(rows.items(), key=lambda kv: -kv[1][0])[:n]:
+        fa = a == -1 or (a >= 0 and design.bodies[a].fixed)
+        fb = b == -1 or (b >= 0 and design.bodies[b].fixed)
+        mid = ((p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2)
+        out.append((round(over, 2), layer, k + (" (both ends fixed)" if fa and fb else ""),
+                    f"{_name(design, a)}|{_name(design, b)}", (round(mid[0], 1), round(mid[1], 1)), cnt))
+    return out
+
+
+def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
+        decay=0.95, ground=None, **_ignored):
+    """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none')."""
+    t0 = time.time()
+    if ground is not None:
+        from . import grounds
+        grounds.apply(design, ground, log=log)
+    parts = sum(len(b.refs) for b in design.bodies) or len(design.bodies)
+    if budget is None:
+        budget = SECONDS_PER_PART * max(parts, 10)
+    end = t0 + budget
+    if deadline:
+        end = min(end, deadline)
+    rep = dict(rounds=[], draws=[], budget=budget)
+    relax.seed(design, seed=seed)
+    relax.relax(design, seed=seed, final=True)
+    plan_end = time.time() + PLAN_SHARE * max(0.0, end - time.time())
+    log(f"seed: legal {not illegal(design)}, {time.time() - t0:.1f}s, budget {budget:.0f}s "
+        f"(plan phase until {plan_end - t0:.0f}s)")
+    pitch = _pitch(design)
+    gaps = relax.Gaps(decay=decay)
+    trust = TRUST0
+    best = None            # (key, poses, plan, summary)
+    stall = 0
+    plan = None
+    t_rel = 0.0
+    for it in range(plan_rounds):
+        tp = time.time()
+        plan = planner.plan(design, prev=plan, seed=seed)
+        s = _summarise(design, plan)
+        tp = time.time() - tp
+        s["legal"] = not illegal(design)
+        key = _plan_key(s, s["legal"], pitch)
+        better = best is None or key < best[0]
+        if better:
+            best = (key, poses(design), plan, s)
+            stall = 0
+        else:
+            stall += 1
+        churn = _churn(s) if it else 0.0
+        if it:
+            trust = _adapt(trust, churn)
+        gaps.begin()
+        gaps.from_plan(design, plan)
+        gaps.from_pushes(design, _crossing_pushes(design, plan))
+        gaps.end()
+        s.update(best=better, trust=trust, gaps=len(gaps), plan_s=tp, relax_s=t_rel, t=time.time() - t0)
+        rep["rounds"].append({k: v for k, v in s.items() if k not in ("per_layer", "dirty_why")})
+        log(f"plan {it}: driven overflow {s['driven']:.2f} mm (all {s.get('overflow', 0):.1f}: "
+            + " ".join(f"{k} {v:.1f}" for k, v in s["split"].items()) + f"), crossings "
+            f"{s.get('crossings', 0)}, unrouted {s.get('unrouted', 0)}, kept/repulled/rerouted/dirty "
+            f"{s.get('kept', '-')}/{s.get('repulled', '-')}/{s.get('rerouted', '-')}/{s.get('dirty', '-')} of "
+            f"{s.get('bands', 0)}, length {s.get('length', 0):.0f}"
+            f" mm, legal {s['legal']}{', best' if better else ''}, trust {trust:.2f} mm, gaps {len(gaps)}, "
+            f"plan {tp:.1f}s relax {t_rel:.1f}s, t {time.time() - t0:.0f}s")
+        bs = best[3]
+        if _fits(bs, not best[0][0]):
+            break
+        if not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS \
+                and not bs.get("unrouted", 0):
+            break
+        if stall >= PATIENCE or time.time() > plan_end:
+            break
+        tr = time.time()
+        short0 = gaps.short(design)
+        relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + it + 1, iters=step_iters, final=True)
+        t_rel = time.time() - tr
+        short1 = gaps.short(design)
+        log(f"  relax: gaps short {short0[0]} ({short0[1]:.1f} mm) -> {short1[0]} ({short1[1]:.1f} mm)")
+    bs = best[3]
+    log(f"plan phase: best driven overflow {bs['driven']:.2f} mm (all {bs.get('overflow', 0):.1f}), crossings "
+        f"{bs.get('crossings', 0)}, "
+        f"unrouted {bs.get('unrouted', 0)}, {len(rep['rounds'])} rounds, {time.time() - t0:.0f}s")
+    if bs["driven"] > 1e-6:
+        for row in floor_report(design, best[2]):
+            log(f"  overfull {row[0]:.2f} mm {row[1]} {row[2]} {row[3]} at {row[4]} ({row[5]} portals)")
+    rep["floor"] = floor_report(design, best[2])
+    # the draw phase continues from the best plan, at its poses
+    restore(design, best[1])
+    plan = best[2]
+    bestd = None
+    stall = 0
+    t_rel = 0.0
+    for it in range(draw_rounds):
+        td = time.time()
+        drawn = drawer.realise(design, plan)
+        st = drawer.stats(drawn, plan)
+        bad = drawer.check(design, drawn)
+        td = time.time() - td
+        st["violations"] = len(bad)
+        legal = not illegal(design)
+        key = (not legal, len(drawn.failed), len(bad), round(plan.overflow(), 3))
+        better = bestd is None or key < bestd[0]
+        if better:
+            bestd = (key, poses(design), plan, drawn)
+            stall = 0
+        else:
+            stall += 1
+        st.update(best=better, trust=trust, overflow=plan.overflow(), draw_s=td, relax_s=t_rel,
+                  t=time.time() - t0)
+        rep["draws"].append(st)
+        log(f"draw {it}: drawn {st.get('drawn')}, failed {st.get('failed')}, own-check violations {len(bad)}, "
+            f"plan overflow {plan.overflow():.2f} mm, legal {legal}{', best' if better else ''}, trust {trust:.2f} mm,"
+            f" draw {td:.1f}s, t {time.time() - t0:.0f}s")
+        if not bestd[3].failed or stall >= DRAW_PATIENCE or time.time() > end or it == draw_rounds - 1:
+            break
+        gaps.begin()
+        gaps.from_plan(design, plan)
+        gaps.from_pushes(design, list(drawn.pushes) + _crossing_pushes(design, plan))
+        gaps.end()
+        tr = time.time()
+        relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + 1000 + it, iters=step_iters, final=True)
+        t_rel = time.time() - tr
+        plan = planner.plan(design, prev=plan, seed=seed)
+        trust = _adapt(trust, _churn(planner.summary(plan)))
+    restore(design, bestd[1])
+    plan, drawn = bestd[2], bestd[3]
+    fin = getattr(design, "ground_finish", None)        # ground hook: once, on the final drawing
+    if fin is not None:
+        rep["ground_finish"] = fin(design, drawn)
+    if getattr(design, "ground_schemes", None) is not None:
+        from . import grounds
+        rep["ground"] = grounds.report(design)
+        rep["ground"]["drawn"] = getattr(drawn, "ground", None)
+    rep["seconds"] = time.time() - t0
+    rep["final"] = dict(failed=len(drawn.failed), bands=len(plan.bands), overflow=plan.overflow())
+    log(f"done: failed {len(drawn.failed)} of {len(plan.bands)} bands, plan overflow {plan.overflow():.2f} mm, "
+        f"{rep['seconds']:.0f}s")
+    return plan, drawn, rep
