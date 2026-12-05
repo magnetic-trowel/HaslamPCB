@@ -478,7 +478,14 @@ class CapPrices:
                 continue
             L = layer_names.index(l)
             if w < 3 * F.pitch:
+                # paint_line never takes a cell another net owns: over a pour the hop painted nothing, so the
+                # fields the next hops are priced on did not hold it. The pour gives way to the track (the refill)
+                pid = [mm.nets.index(x) for x in self.pours if x in mm.nets and x != net]
+                was = mm.lab[L].copy()
+                mm.lab[L][np.isin(was, pid)] = -1
                 mm.paint_line(L, net, [p0, p1], w)
+                back = (mm.lab[L] < 0) & np.isin(was, pid)
+                mm.lab[L][back] = was[back]
             else:
                 mm.paint(L, net, geom=LineString([p0, p1]).buffer(w / 2, quad_segs=8))
         for (x, y) in vias:
