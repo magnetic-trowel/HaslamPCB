@@ -149,6 +149,7 @@ DEFAULT_OPTS = dict(
                              # laid at the neck (neck_rewiden widens it); else the plain neck. 0 off (arm nd_corridor)
     fat_pins=False,          # DSN only: each small power pad's pin polygon grows by a breakout corridor to where its
                              # class width fits (haslam.route.pad_stubs.fatten_dsn; power_width_bench arm fatpads)
+    fr_extra="",             # Freerouting settings verbatim, "key=value;key=value" (bridge.fr_extra; also env HASLAM_FR_EXTRA)
     neck_floor="min",        # neck_width_um: "min" (the largest legal minimum, as before) or "class" (at least the
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
     power_boards=1.4,        # > 0: on a board with a routing class at least this factor wider than its narrowest
@@ -791,7 +792,22 @@ def router_settings(p, opts, repair=False):
     cost = ripup_cost(p, opts)
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
+    s.update(fr_extra(opts))
     return s
+
+
+def fr_extra(opts):
+    """Freerouting settings given verbatim: opts `fr_extra` and env HASLAM_FR_EXTRA, each "key=value;key=value"
+    with keys as under `--router.` (autorouter.width_sweep=2), the env's last. For settings of a fork build the
+    bridge has no option for (an experiment's build); every Freerouting run of the job gets them (route, repair,
+    incremental, last mile)."""
+    out = {}
+    for src in (opts.get("fr_extra"), os.environ.get("HASLAM_FR_EXTRA")):
+        for kv in str(src or "").split(";"):
+            k, sep, v = kv.strip().partition("=")
+            if sep and k.strip():
+                out[k.strip()] = v.strip()
+    return out
 
 
 def wide_classes(p, factor):

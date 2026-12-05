@@ -1,0 +1,138 @@
+{
+ "arm": "cor",
+ "board": "obd_u301",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 41.3,
+ "command": "env HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-lab-ws/bin/freerouting HASLAM_FR_EXTRA=\"autorouter.neck_corridor_um=2000\" /home/user/HaslamPCB/haslam/.venv/bin/python -m haslam.route.cli route /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor/obd_u301/s1/in/obd_u301.kicad_pcb /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor/obd_u301/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor/obd_u301/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 14,
+  "silk_over_copper": 10
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [
+   "/USB/BB_SW1",
+   "/USB/BB_SW2",
+   "VBAT",
+   "VBUS"
+  ],
+  "short_mm": {
+   "/USB/BB_SW1": 0.18,
+   "/USB/BB_SW2": 18.0,
+   "GND": 0.84,
+   "VBAT": 12.84,
+   "VBUS": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 13,
+  "warnings": 7,
+  "refs": [
+   "C303",
+   "C304",
+   "C309",
+   "R301",
+   "R305",
+   "R306",
+   "R311"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 2,
+  "refs": [
+   "C304",
+   "R311"
+  ]
+ },
+ "balance": {
+  "parts": 15,
+  "ratio_warnings": 9,
+  "physics_warnings": 3,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C303",
+   "C304",
+   "C309"
+  ],
+  "worst_ratio": 1.351,
+  "physics_at_1": 0,
+  "physics_at_2": 0,
+  "physics_at_3": 3
+ },
+ "nets": {
+  "/USB/BB_SW1": {
+   "w_class": 1.4,
+   "routed_mm": 5.48,
+   "narrow_mm": 3.06,
+   "neck_mm": 0.18,
+   "beyond_mm": 0.18,
+   "share_neck": 1.0,
+   "deficit": 0.5084539918884566,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "/USB/BB_SW2": {
+   "w_class": 1.4,
+   "routed_mm": 35.82,
+   "narrow_mm": 35.82,
+   "neck_mm": 26.35,
+   "beyond_mm": 26.35,
+   "share_neck": 1.0,
+   "deficit": 0.9092857142857143,
+   "min_width": 0.127,
+   "pads": 3
+  },
+  "GND": {
+   "w_class": 2.05,
+   "routed_mm": 36.23,
+   "narrow_mm": 15.14,
+   "neck_mm": 0.85,
+   "beyond_mm": 2.06,
+   "share_neck": 0.4108898623981831,
+   "deficit": 0.33119918159615347,
+   "min_width": 0.127,
+   "pads": 18
+  },
+  "VBAT": {
+   "w_class": 2.05,
+   "routed_mm": 27.44,
+   "narrow_mm": 18.75,
+   "neck_mm": 13.72,
+   "beyond_mm": 19.37,
+   "share_neck": 0.708416783537107,
+   "deficit": 0.6126128752359365,
+   "min_width": 0.127,
+   "pads": 4
+  },
+  "VBUS": {
+   "w_class": 0.8,
+   "routed_mm": 53.64,
+   "narrow_mm": 2.8,
+   "neck_mm": 0.0,
+   "beyond_mm": 36.18,
+   "share_neck": 0.0,
+   "deficit": 0.0438821228571576,
+   "min_width": 0.127,
+   "pads": 7
+  }
+ },
+ "pooled": {
+  "share_neck": 0.4884691250415254,
+  "deficit": 0.4193922033001593,
+  "share_x": 0.4884691250415254
+ },
+ "land_entry": {
+  "lands": 26,
+  "entry_mm": 37.05,
+  "poured": 2
+ },
+ "neck_mm_total": 41.1,
+ "narrow_mm_total": 75.57,
+ "start_necked": null,
+ "status": "ok"
+}

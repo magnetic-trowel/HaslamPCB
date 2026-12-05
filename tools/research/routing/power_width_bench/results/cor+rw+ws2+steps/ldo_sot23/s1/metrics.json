@@ -1,0 +1,98 @@
+{
+ "arm": "cor+rw+ws2+steps",
+ "board": "ldo_sot23",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 59.5,
+ "command": "env HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-lab-ws2/bin/freerouting HASLAM_FR_EXTRA=\"autorouter.neck_corridor_um=2000;autorouter.neck_rewiden=true;autorouter.width_sweep=2;autorouter.neck_steps=0.75,0.5\" /home/user/HaslamPCB/haslam/.venv/bin/python -m haslam.route.cli route /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor+rw+ws2+steps/ldo_sot23/s1/in/ldo_sot23.kicad_pcb /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor+rw+ws2+steps/ldo_sot23/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/cor+rw+ws2+steps/ldo_sot23/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 9,
+  "silk_over_copper": 11
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "VIN": 0.0,
+   "VOUT": 0.0
+  }
+ },
+ "tombstone": {
+  "checked": 9,
+  "warnings": 0,
+  "refs": []
+ },
+ "tombstone_physics": {
+  "warnings": 1,
+  "refs": [
+   "R1"
+  ]
+ },
+ "balance": {
+  "parts": 9,
+  "ratio_warnings": 0,
+  "physics_warnings": 1,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "R1"
+  ],
+  "worst_ratio": 1.565,
+  "physics_at_1": 0,
+  "physics_at_2": 1,
+  "physics_at_3": 1
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.0,
+   "routed_mm": 29.58,
+   "narrow_mm": 12.23,
+   "neck_mm": 2.0,
+   "beyond_mm": 4.43,
+   "share_neck": 0.4520436213721128,
+   "deficit": 0.121117924660848,
+   "min_width": 0.55,
+   "pads": 11
+  },
+  "VIN": {
+   "w_class": 1.0,
+   "routed_mm": 27.53,
+   "narrow_mm": 1.4,
+   "neck_mm": 0.0,
+   "beyond_mm": 17.66,
+   "share_neck": 0.0,
+   "deficit": 0.02352484970274101,
+   "min_width": 0.53,
+   "pads": 4
+  },
+  "VOUT": {
+   "w_class": 1.0,
+   "routed_mm": 43.03,
+   "narrow_mm": 4.44,
+   "neck_mm": 0.0,
+   "beyond_mm": 22.9,
+   "share_neck": 0.0,
+   "deficit": 0.04564314311710611,
+   "min_width": 0.55,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.04453766706180124,
+  "deficit": 0.06185561066369081,
+  "share_x": 0.04453766706180124
+ },
+ "land_entry": {
+  "lands": 18,
+  "entry_mm": 35.02,
+  "poured": 0
+ },
+ "neck_mm_total": 2.0,
+ "narrow_mm_total": 18.07,
+ "start_necked": null,
+ "status": "ok"
+}

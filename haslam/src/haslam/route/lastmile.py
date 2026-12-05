@@ -35,6 +35,8 @@ when KiCad's DRC on the re-opened board is better.
 """
 from __future__ import annotations
 
+import os
+
 from haslam.budget import charge
 from haslam.budget import now as clock_now
 import numpy as np
@@ -267,13 +269,30 @@ def _width_ok(sp, net, layer, w):
     return w >= (mn or 0.0) - 1e-6 and (mx is None or w <= mx + 1e-6)
 
 
+def width_steps():
+    """Fractions of the class width (opt) a join tries between opt and min, widest first: env
+    HASLAM_LM_WIDTH_STEPS, e.g. "0.75,0.5" (default none: opt, then min). A connection whose class
+    width does not fit then keeps the widest of them that does, instead of going all the way to min."""
+    out = []
+    for s in (os.environ.get("HASLAM_LM_WIDTH_STEPS") or "").replace(";", ",").split(","):
+        try:
+            f = float(s)
+        except ValueError:
+            continue
+        if 0 < f < 1:
+            out.append(f)
+    return sorted(set(out), reverse=True)
+
+
 def widths_of(sp, net, layers=None):
     """The track widths to try for `net`, widest first: each layer's opt and min (of `layers`,
-    default all), in whole nm inside that layer's [min, max]."""
+    default all), and width_steps() of opt above min, in whole nm inside that layer's [min, max]."""
     ws = set()
+    steps = width_steps()
     for l in layers or sp.cu:
         mn, opt, mx = sp.width_limits(net, l)
-        ws.update(fit(w, mn, mx) or w for w in (opt, mn) if w and w > 0)
+        cand = [opt, mn] + [f * opt for f in steps if opt and f * opt > (mn or 0) + 1e-6]
+        ws.update(fit(w, mn, mx) or w for w in cand if w and w > 0)
     return sorted(ws, reverse=True) or [0.2]
 
 

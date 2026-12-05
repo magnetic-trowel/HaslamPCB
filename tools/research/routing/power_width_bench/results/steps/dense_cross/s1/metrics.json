@@ -1,0 +1,128 @@
+{
+ "arm": "steps",
+ "board": "dense_cross",
+ "seed": 1,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 26.1,
+ "command": "env HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-lab-ws/bin/freerouting HASLAM_FR_EXTRA=\"autorouter.neck_steps=0.75,0.5\" /home/user/HaslamPCB/haslam/.venv/bin/python -m haslam.route.cli route /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/steps/dense_cross/s1/in/dense_cross.kicad_pcb /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/steps/dense_cross/s1/board.kicad_pcb --seed 1 --time 120 --report /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/steps/dense_cross/s1/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 2.8,
+   "SW": 0.5,
+   "VIN": 0.75,
+   "VOUT": 0.5
+  }
+ },
+ "tombstone": {
+  "checked": 10,
+  "warnings": 7,
+  "refs": [
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "R1",
+   "R2",
+   "R3"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 7,
+  "refs": [
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "R1",
+   "R2",
+   "R3"
+  ]
+ },
+ "balance": {
+  "parts": 14,
+  "ratio_warnings": 7,
+  "physics_warnings": 5,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C6",
+   "C7",
+   "C8",
+   "R2",
+   "R3"
+  ],
+  "worst_ratio": 1.783,
+  "physics_at_1": 0,
+  "physics_at_2": 1,
+  "physics_at_3": 5
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 115.03,
+   "narrow_mm": 24.58,
+   "neck_mm": 3.62,
+   "beyond_mm": 70.05,
+   "share_neck": 0.05160999414869244,
+   "deficit": 0.14085382970435784,
+   "min_width": 0.127,
+   "pads": 22
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 17.9,
+   "narrow_mm": 6.82,
+   "neck_mm": 1.5,
+   "beyond_mm": 9.54,
+   "share_neck": 0.15720645964368563,
+   "deficit": 0.2761824266732265,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 28.4,
+   "narrow_mm": 5.25,
+   "neck_mm": 0.75,
+   "beyond_mm": 15.23,
+   "share_neck": 0.04923460046400597,
+   "deficit": 0.1049554299896593,
+   "min_width": 0.39,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 82.38,
+   "narrow_mm": 23.36,
+   "neck_mm": 11.35,
+   "beyond_mm": 47.78,
+   "share_neck": 0.23763332183816663,
+   "deficit": 0.16158043397648214,
+   "min_width": 0.127,
+   "pads": 9
+  }
+ },
+ "pooled": {
+  "share_neck": 0.1207490506314233,
+  "deficit": 0.15361362427603975,
+  "share_x": 0.1207490506314233
+ },
+ "land_entry": {
+  "lands": 20,
+  "entry_mm": 27.24,
+  "poured": 1
+ },
+ "neck_mm_total": 17.22,
+ "narrow_mm_total": 60.01,
+ "start_necked": null,
+ "status": "ok"
+}

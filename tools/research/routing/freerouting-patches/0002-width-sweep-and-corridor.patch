@@ -1,0 +1,2153 @@
+From bc68f2acf4f1b2fa6c8d210c6d4ed6bb75d31f84 Mon Sep 17 00:00:00 2001
+From: magnetic-trowel <20070554+magnetic-trowel@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 22:43:35 -0800
+Subject: [PATCH 1/3] Add opt-in neck_rewiden and neck_steps for necked
+ connections
+
+router.autorouter.neck_rewiden (default false): right after a necked
+retry (or a start_necked route) inserts a connection, its narrow traces
+are widened back to the class width wherever that fits, else to 3/4 or
+1/2 of it, and stay at the neck only where they must. Each segment is
+checked with checkPolylineTrace; a segment that does not fit as a whole
+is cut by bisection where its wide start and end parts end. Runs of
+equal width are joined again. A replacement with a clearance violation
+or that loses a connection is undone. The job log gets one line:
+neck_rewiden: traces=N widened=K length_um_widened=L length_um_class_width=C.
+
+router.autorouter.neck_steps (default empty): comma-separated fractions
+of the class width tried as necked retries, in order, before the neck
+width (never narrower than the neck), so a connection necks only as far
+as it must. retryConnectionNecked takes the fraction as a parameter;
+with strict_drc each further step starts from the board before the
+failed one.
+
+Both off: behaviour unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/settings.md                              |  14 +
+ fixtures/Neck-rewiden-channel.dsn             |  24 +
+ .../pipeline/AutorouteBatchLoop.java          |  12 +
+ .../pipeline/AutorouteConnectionRouter.java   | 131 +++++-
+ .../autoroute/pipeline/BatchAutorouter.java   |  42 ++
+ .../autoroute/pipeline/NeckRewidener.java     | 421 ++++++++++++++++++
+ .../settings/AutorouterSettings.java          |  24 +
+ .../freerouting/settings/RouterSettings.java  |  66 +++
+ .../settings/sources/DefaultSettings.java     |   2 +
+ .../autoroute/pipeline/NeckRewidenTest.java   | 261 +++++++++++
+ .../fixtures/NeckRewidenRoutingTest.java      |  85 ++++
+ .../settings/NeckRewidenSettingsTest.java     |  61 +++
+ 12 files changed, 1130 insertions(+), 13 deletions(-)
+ create mode 100644 fixtures/Neck-rewiden-channel.dsn
+ create mode 100644 src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
+ create mode 100644 src/test/java/app/freerouting/autoroute/pipeline/NeckRewidenTest.java
+ create mode 100644 src/test/java/app/freerouting/fixtures/NeckRewidenRoutingTest.java
+ create mode 100644 src/test/java/app/freerouting/settings/NeckRewidenSettingsTest.java
+
+diff --git a/docs/settings.md b/docs/settings.md
+index d0fb843a..5f12ddce 100644
+--- a/docs/settings.md
++++ b/docs/settings.md
+@@ -170,6 +170,20 @@ Like every other section, these values come from `freerouting.json`, `FREEROUTIN
+       is `false`. CLI: `--router.autorouter.plane_as_priority=true`.
+     - **`plane_share_gap_um`**: With `plane_as_priority`, two plane pads at most this far apart
+       edge to edge (no room for a via between them) may share one via. Default is `500`.
++    - **`neck_rewiden`**: After a connection routes only necked (the `neck_width_um` retry or
++      `start_necked`), widen its traces back to the class width wherever that width fits without a
++      clearance violation (else to 3/4 or 1/2 of it), right after the connection is inserted, so
++      that later connections route around the wide copper; the trace stays narrow only where it
++      must. A segment that does not fit as a whole is cut where its wide part ends. A replacement
++      that would violate clearance or break the connection is undone. Polyline traces only; vias
++      keep their padstack. Default is `false`. The job log reports
++      `neck_rewiden: traces=N widened=K length_um_widened=L length_um_class_width=C`.
++      CLI: `--router.autorouter.neck_rewiden=true`.
++    - **`neck_steps`**: Comma-separated fractions of the class width (each above 0 and below 1),
++      tried in order as necked retries before the neck width when a connection fails at its class
++      width, so that it necks only as far as it must. A step is never narrower than the neck
++      (`neck_width_um` or the automatic neck); invalid entries are ignored with a warning. Default
++      is empty (retry at the neck width only). CLI: `--router.autorouter.neck_steps=0.75,0.5`.
+     - **`max_threads`**: Stage-specific autorouter worker-thread limit. Canonical CLI is
+       `--router.autorouter.max_threads`. Bounded by the global `--router.max_threads` ceiling.
+       The autorouter stage currently runs single-threaded; this setting is reserved for future multi-threaded passes.
+diff --git a/fixtures/Neck-rewiden-channel.dsn b/fixtures/Neck-rewiden-channel.dsn
+new file mode 100644
+index 00000000..1aca74be
+--- /dev/null
++++ b/fixtures/Neck-rewiden-channel.dsn
+@@ -0,0 +1,24 @@
++(pcb neck-rewiden-channel
++  (resolution um 1)
++  (unit um)
++  (structure
++    (layer top (type signal))
++    (boundary (rect pcb 0 0 20000 10000))
++    (via V)
++    (rule (width 1000) (clearance 200))
++  )
++  (placement
++    (component PAD (place A 3000 5000 front 0) (place B 17000 5000 front 0))
++    (component WALL (place W 0 0 front 0))
++  )
++  (library
++    (image PAD (pin PP 1 0 0))
++    (image WALL (pin PU 1 10000 7600) (pin PL 2 10000 2400))
++    (padstack PP (shape (circle top 1200)) (attach off))
++    (padstack PU (shape (rect top -200 -2100 200 2100)) (attach off))
++    (padstack PL (shape (rect top -200 -2100 200 2100)) (attach off))
++    (padstack V (shape (circle top 600)) (attach off))
++  )
++  (network (net PWR (pins A-1 B-1)))
++  (wiring)
++)
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteBatchLoop.java b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteBatchLoop.java
+index 91680caa..265ce998 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteBatchLoop.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteBatchLoop.java
+@@ -782,6 +782,18 @@ final class AutorouteBatchLoop {
+               + " did not route.");
+     }
+ 
++    if (router.settings.isNeckRewiden()) {
++      job.logInfo(
++          "neck_rewiden: traces="
++              + router.getNeckRewidenTraces()
++              + " widened="
++              + router.getNeckRewidenWidened()
++              + " length_um_widened="
++              + Math.round(router.getNeckRewidenLengthUm())
++              + " length_um_class_width="
++              + Math.round(router.getNeckRewidenClassWidthLengthUm()));
++    }
++
+     // Print all profiling results at the end of session
+     PerformanceProfiler.printResults();
+     PerformanceProfiler.reset();
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
+index 5b4b209d..3f081e6f 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
+@@ -307,7 +307,7 @@ final class AutorouteConnectionRouter {
+           && router.neckedRouteNets.contains(routeNetNo)) {
+         int beforeStart = router.board.communication.idGenerator.maxGeneratedId();
+         AutorouteAttemptResult started =
+-            retryConnectionNecked(
++            retryConnectionNeckedSteps(
+                 routeNetNo,
+                 autorouteControl,
+                 currentViaCosts,
+@@ -317,6 +317,7 @@ final class AutorouteConnectionRouter {
+                 ripupCosts,
+                 ripupPassNo,
+                 timeLimit,
++                attempt,
+                 /* planned= */ true,
+                 /* quiet= */ true);
+         if (started != null) {
+@@ -400,7 +401,7 @@ final class AutorouteConnectionRouter {
+           maxItemIdBeforeRoute = router.board.communication.idGenerator.maxGeneratedId();
+         }
+         AutorouteAttemptResult neckedResult =
+-            retryConnectionNecked(
++            retryConnectionNeckedSteps(
+                 routeNetNo,
+                 autorouteControl,
+                 currentViaCosts,
+@@ -410,6 +411,7 @@ final class AutorouteConnectionRouter {
+                 ripupCosts,
+                 ripupPassNo,
+                 timeLimit,
++                attempt,
+                 /* planned= */ false,
+                 /* quiet= */ false);
+         if (neckedResult != null) {
+@@ -437,7 +439,15 @@ final class AutorouteConnectionRouter {
+     }
+   }
+ 
+-  private AutorouteAttemptResult retryConnectionNecked(
++  /**
++   * The necked retries of a connection that did not route at its class width (or, {@code planned},
++   * of a net that needed the neck before): first at each fraction of the class width of {@code
++   * neck_steps}, in order, then at the neck width, so that a connection necks only as far as it
++   * must. Without {@code neck_steps} this is the single retry at the neck width. With {@code
++   * router.strict_drc} each further try starts from the board before the failed one. Returns the
++   * first routed result; otherwise the last failed result if {@code planned}, else null.
++   */
++  private AutorouteAttemptResult retryConnectionNeckedSteps(
+       int routeNetNo,
+       AutorouteControl originalControl,
+       int viaCosts,
+@@ -447,22 +457,99 @@ final class AutorouteConnectionRouter {
+       Map<Item, Integer> ripupCosts,
+       int ripupPassNo,
+       TimeLimit timeLimit,
++      Attempt attempt,
+       boolean planned,
+       boolean quiet) {
+-    int neckHalfWidth = AutorouteControl.retryNeckHalfWidth(router.board, router.settings);
+-    if (neckHalfWidth <= 0) {
+-      return null;
++    double[] steps = router.settings.getNeckStepFractions();
++    AutorouteAttemptResult lastFailure = null;
++    boolean searched = false;
++    for (int k = 0; k <= steps.length; k++) {
++      // 0: the neck width itself, always tried last.
++      double fraction = k < steps.length ? steps[k] : 0;
++      if (searched && attempt.rollsBack) {
++        attempt.rollbackForRetry();
++      }
++      neckSearchRan = false;
++      AutorouteAttemptResult result =
++          retryConnectionNecked(
++              routeNetNo,
++              originalControl,
++              viaCosts,
++              routeStartSet,
++              routeDestSet,
++              rippedItemList,
++              ripupCosts,
++              ripupPassNo,
++              timeLimit,
++              fraction,
++              planned,
++              quiet);
++      searched |= neckSearchRan;
++      if (result == null) {
++        continue;
++      }
++      if (result.state == AutorouteAttemptState.ROUTED) {
++        return result;
++      }
++      lastFailure = result;
+     }
++    return lastFailure;
++  }
++
++  /** Set by {@link #retryConnectionNecked} when it ran a maze search. */
++  private boolean neckSearchRan;
++
++  /**
++   * The half widths, per layer, of a necked retry at {@code fraction} of the class width ({@code
++   * neck_steps}), never below the neck width; {@code fraction} 0 is the neck width itself. Null if
++   * the retry is not narrower than the class width on any active layer, or if a step is not wider
++   * than the neck on any active layer (the neck retry that follows covers it).
++   */
++  private static int[] neckHalfWidths(
++      AutorouteControl originalControl, int neckHalfWidth, double fraction) {
++    int[] result = new int[originalControl.layerCount];
+     boolean narrowerSomewhere = false;
++    boolean widerThanNeckSomewhere = false;
+     for (int i = 0; i < originalControl.layerCount; i++) {
+-      if (originalControl.layerActive[i] && originalControl.traceHalfWidth[i] > neckHalfWidth) {
+-        narrowerSomewhere = true;
+-        break;
++      int classHalfWidth = originalControl.traceHalfWidth[i];
++      int halfWidth =
++          fraction > 0
++              ? Math.max((int) Math.round(fraction * classHalfWidth), neckHalfWidth)
++              : neckHalfWidth;
++      result[i] = Math.min(classHalfWidth, halfWidth);
++      if (originalControl.layerActive[i]) {
++        narrowerSomewhere |= classHalfWidth > result[i];
++        widerThanNeckSomewhere |= result[i] > Math.min(classHalfWidth, neckHalfWidth);
+       }
+     }
+-    if (!narrowerSomewhere) {
++    if (!narrowerSomewhere || (fraction > 0 && !widerThanNeckSomewhere)) {
++      return null;
++    }
++    return result;
++  }
++
++  private AutorouteAttemptResult retryConnectionNecked(
++      int routeNetNo,
++      AutorouteControl originalControl,
++      int viaCosts,
++      Set<Item> routeStartSet,
++      Set<Item> routeDestSet,
++      SortedSet<Item> rippedItemList,
++      Map<Item, Integer> ripupCosts,
++      int ripupPassNo,
++      TimeLimit timeLimit,
++      double fraction,
++      boolean planned,
++      boolean quiet) {
++    int neckHalfWidth = AutorouteControl.retryNeckHalfWidth(router.board, router.settings);
++    if (neckHalfWidth <= 0) {
++      return null;
++    }
++    int[] retryHalfWidths = neckHalfWidths(originalControl, neckHalfWidth, fraction);
++    if (retryHalfWidths == null) {
+       return null;
+     }
++    int maxItemIdBeforeRetry = router.board.communication.idGenerator.maxGeneratedId();
+ 
+     AutorouteControl neckControl =
+         new AutorouteControl(
+@@ -473,7 +560,7 @@ final class AutorouteConnectionRouter {
+     neckControl.removeUnconnectedVias = router.isRemoveUnconnectedVias();
+     for (int i = 0; i < neckControl.layerCount; i++) {
+       int compensation = neckControl.compensatedTraceHalfWidth[i] - neckControl.traceHalfWidth[i];
+-      neckControl.traceHalfWidth[i] = Math.min(neckControl.traceHalfWidth[i], neckHalfWidth);
++      neckControl.traceHalfWidth[i] = Math.min(neckControl.traceHalfWidth[i], retryHalfWidths[i]);
+       neckControl.compensatedTraceHalfWidth[i] = neckControl.traceHalfWidth[i] + compensation;
+       neckControl.updateTraceClearanceOffset(i, router.board);
+     }
+@@ -486,6 +573,7 @@ final class AutorouteConnectionRouter {
+             timeLimit,
+             router.isRetainAutorouteDatabase());
+     long neckMazeSearchStart = BatchAutorouter.isBenchmarkProfileEnabled() ? System.nanoTime() : 0;
++    neckSearchRan = true;
+     AutorouteAttemptResult neckResult =
+         neckEngine.autorouteConnection(
+             routeStartSet, routeDestSet, neckControl, rippedItemList, ripupCosts);
+@@ -508,18 +596,35 @@ final class AutorouteConnectionRouter {
+     if (BatchAutorouter.isBenchmarkProfileEnabled()) {
+       router.addProfileOptChangedAreaNanos(System.nanoTime() - neckPullTightStart);
+     }
++    if (router.settings.isNeckRewiden()) {
++      NeckRewidener.Result rewidened =
++          NeckRewidener.rewiden(
++              router.board, routeNetNo, originalControl.traceHalfWidth, maxItemIdBeforeRetry);
++      router.addNeckRewiden(rewidened);
++    }
+     if (!quiet) {
+       Net routeNet = router.board.rules.nets.get(routeNetNo);
++      int loggedHalfWidth = fraction > 0 ? firstActiveHalfWidth(neckControl) : neckHalfWidth;
+       FRLogger.info(
+           (planned ? "Retry plan routed net '" : "Necked retry routed net '")
+               + (routeNet != null ? routeNet.name : "#" + routeNetNo)
+               + "' at "
+-              + Math.round(2 * neckHalfWidth * router.board.communication.boardUnitSize(Unit.UM))
+-              + " um trace width.");
++              + Math.round(2 * loggedHalfWidth * router.board.communication.boardUnitSize(Unit.UM))
++              + " um trace width"
++              + (fraction > 0 ? " (neck step " + fraction + " of the class width)." : "."));
+     }
+     return neckResult;
+   }
+ 
++  private static int firstActiveHalfWidth(AutorouteControl control) {
++    for (int i = 0; i < control.layerCount; i++) {
++      if (control.layerActive[i]) {
++        return control.traceHalfWidth[i];
++      }
++    }
++    return control.traceHalfWidth.length > 0 ? control.traceHalfWidth[0] : 0;
++  }
++
+   /**
+    * Returns a rejection if {@code router.strict_drc} is enabled and the new copper of the
+    * connection violates clearance, or null if the connection may be kept. The caller's attempt
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/BatchAutorouter.java b/src/main/java/app/freerouting/autoroute/pipeline/BatchAutorouter.java
+index ca2347d1..e2c1c647 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/BatchAutorouter.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/BatchAutorouter.java
+@@ -11,6 +11,7 @@ import app.freerouting.board.model.items.Item;
+ import app.freerouting.board.model.items.Pin;
+ import app.freerouting.board.model.items.Trace;
+ import app.freerouting.board.model.items.Via;
++import app.freerouting.board.model.structure.Unit;
+ import app.freerouting.core.RoutingJob;
+ import app.freerouting.core.StoppableThread;
+ import app.freerouting.core.results.RoutingResultManifest;
+@@ -160,6 +161,18 @@ public final class BatchAutorouter extends NamedAlgorithm {
+   public int startNeckedRouted;
+   public int startNeckedFailed;
+ 
++  /** router.autorouter.neck_rewiden: narrow traces of necked connections looked at. */
++  int neckRewidenTraces;
++
++  /** router.autorouter.neck_rewiden: traces widened at least in part. */
++  int neckRewidenWidened;
++
++  /** router.autorouter.neck_rewiden: trace length now wider than the neck, in board units. */
++  double neckRewidenLength;
++
++  /** router.autorouter.neck_rewiden: trace length now at the class width, in board units. */
++  double neckRewidenClassWidthLength;
++
+   private BallEscapeOrder ballEscapeOrder;
+   private boolean ballEscapeOrderFound;
+ 
+@@ -981,4 +994,33 @@ public final class BatchAutorouter extends NamedAlgorithm {
+   public int getStartNeckedFailed() {
+     return startNeckedFailed;
+   }
++
++  void addNeckRewiden(NeckRewidener.Result result) {
++    neckRewidenTraces += result.traces();
++    neckRewidenWidened += result.widened();
++    neckRewidenLength += result.widenedLength();
++    neckRewidenClassWidthLength += result.classWidthLength();
++  }
++
++  /** Narrow traces of necked connections that neck_rewiden looked at. */
++  public int getNeckRewidenTraces() {
++    return neckRewidenTraces;
++  }
++
++  /** Traces that neck_rewiden widened at least in part. */
++  public int getNeckRewidenWidened() {
++    return neckRewidenWidened;
++  }
++
++  /** Trace length, in micrometres, that neck_rewiden widened beyond the neck. */
++  public double getNeckRewidenLengthUm() {
++    return board == null ? 0 : neckRewidenLength * board.communication.boardUnitSize(Unit.UM);
++  }
++
++  /** Trace length, in micrometres, that neck_rewiden set back to the full class width. */
++  public double getNeckRewidenClassWidthLengthUm() {
++    return board == null
++        ? 0
++        : neckRewidenClassWidthLength * board.communication.boardUnitSize(Unit.UM);
++  }
+ }
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java b/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
+new file mode 100644
+index 00000000..7b881bb0
+--- /dev/null
++++ b/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
+@@ -0,0 +1,421 @@
++package app.freerouting.autoroute.pipeline;
++
++import app.freerouting.board.facade.RoutingBoard;
++import app.freerouting.board.model.items.ConductionArea;
++import app.freerouting.board.model.items.Item;
++import app.freerouting.board.model.items.Pin;
++import app.freerouting.board.model.items.Trace;
++import app.freerouting.board.model.items.Via;
++import app.freerouting.board.model.structure.FixedState;
++import app.freerouting.board.trace.PolylineTrace;
++import app.freerouting.geometry.planar.FloatPoint;
++import app.freerouting.geometry.planar.IntPoint;
++import app.freerouting.geometry.planar.Line;
++import app.freerouting.geometry.planar.Polyline;
++import java.util.ArrayList;
++import java.util.Comparator;
++import java.util.HashSet;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Set;
++
++/**
++ * {@code router.autorouter.neck_rewiden}: widens the traces of a connection that routed only at a
++ * neck width back to the class width wherever that width fits, right after the connection is
++ * inserted, so that the connections routed after it lay themselves around the wide copper.
++ *
++ * <p>Each narrow trace of the connection is cut into its segments, and a segment that does not fit
++ * at the class width as a whole is cut once more where the wide part ends: its longest wide start
++ * and its longest wide end are found by bisection. A part that does not fit at the class width is
++ * tried at 3/4 and then 1/2 of it; what fits at none of them keeps the neck width. Parts of equal
++ * width are joined to one trace again. Every wide part is checked with {@link
++ * RoutingBoard#checkPolylineTrace} before it is inserted, the new traces are checked with the
++ * board's clearance check after, and a trace whose replacement has a clearance violation or does
++ * not connect what the trace connected is put back as it was. Arcs and vias are not touched: a via
++ * of the connection keeps its padstack, and only polyline traces of the connection's single net are
++ * widened.
++ */
++final class NeckRewidener {
++
++  /** Fractions of the class half width tried, widest first, before the neck stays. */
++  private static final double[] WIDTH_FRACTIONS = {1.0, 0.75, 0.5};
++
++  /** Bisection steps when looking for the end of the wide part of a segment. */
++  private static final int BISECTION_STEPS = 16;
++
++  /**
++   * What one call widened: the narrow traces looked at, those widened at least in part, and the
++   * length (board units) now wider than the neck and now at the full class width.
++   */
++  record Result(int traces, int widened, double widenedLength, double classWidthLength) {}
++
++  private final RoutingBoard board;
++  private final int netNo;
++
++  private NeckRewidener(RoutingBoard board, int netNo) {
++    this.board = board;
++    this.netNo = netNo;
++  }
++
++  /**
++   * Widens the traces of net {@code netNo} with an id above {@code maxItemIdBefore} that are
++   * narrower than {@code classHalfWidth} on their layer.
++   *
++   * @return what was widened
++   */
++  static Result rewiden(RoutingBoard board, int netNo, int[] classHalfWidth, int maxItemIdBefore) {
++    return new NeckRewidener(board, netNo).run(classHalfWidth, maxItemIdBefore);
++  }
++
++  private Result run(int[] classHalfWidth, int maxItemIdBefore) {
++    List<PolylineTrace> narrow = new ArrayList<>();
++    for (Trace trace : board.getTraces()) {
++      if (trace instanceof PolylineTrace polylineTrace
++          && trace.getId() > maxItemIdBefore
++          && trace.isOnTheBoard()
++          && trace.netCount() == 1
++          && trace.containsNet(netNo)
++          && trace.getLayer() < classHalfWidth.length
++          && trace.getHalfWidth() < classHalfWidth[trace.getLayer()]
++          && !trace.isUserFixed()
++          && !trace.isDeletionForbidden()) {
++        narrow.add(polylineTrace);
++      }
++    }
++    narrow.sort(Comparator.comparingInt(Item::getId));
++    int widened = 0;
++    double widenedLength = 0;
++    double classWidthLength = 0;
++    for (PolylineTrace trace : narrow) {
++      int layerClassHalfWidth = classHalfWidth[trace.getLayer()];
++      List<PolylineTrace> pieces = rewidenTrace(trace, layerClassHalfWidth);
++      if (pieces.isEmpty()) {
++        continue;
++      }
++      widened++;
++      for (PolylineTrace piece : pieces) {
++        if (piece.getHalfWidth() > trace.getHalfWidth()) {
++          widenedLength += piece.getLength();
++        }
++        if (piece.getHalfWidth() >= layerClassHalfWidth) {
++          classWidthLength += piece.getLength();
++        }
++      }
++    }
++    if (widened > 0) {
++      board.combineTraces(netNo);
++      board.normalizeTraces(netNo);
++    }
++    return new Result(narrow.size(), widened, widenedLength, classWidthLength);
++  }
++
++  /** One segment of a trace: the line it lies on, the lines that end it, and its half width. */
++  private record Span(Line start, Line middle, Line end, int halfWidth) {
++
++    Span withHalfWidth(int newHalfWidth) {
++      return new Span(start, middle, end, newHalfWidth);
++    }
++
++    Polyline polyline() {
++      return new Polyline(new Line[] {start, middle, end});
++    }
++
++    FloatPoint from() {
++      return start.intersectionApprox(middle);
++    }
++
++    FloatPoint to() {
++      return middle.intersectionApprox(end);
++    }
++
++    double length() {
++      return from().distance(to());
++    }
++  }
++
++  /**
++   * Replaces {@code trace} by pieces as wide as fits. Returns the pieces, or an empty list if the
++   * trace is unchanged.
++   */
++  private List<PolylineTrace> rewidenTrace(PolylineTrace trace, int classHalfWidth) {
++    if (!trace.clearanceViolations().isEmpty()) {
++      // A trace that already violates clearance is left alone: its pieces would inherit the
++      // violation and could not be told apart from new ones.
++      return List.of();
++    }
++    int neckHalfWidth = trace.getHalfWidth();
++    Line[] lines = trace.polyline().lines;
++    if (lines.length < 3) {
++      return List.of();
++    }
++    List<Span> spans = new ArrayList<>();
++    for (int i = 0; i + 2 < lines.length; i++) {
++      spans.add(new Span(lines[i], lines[i + 1], lines[i + 2], neckHalfWidth));
++    }
++    LinkedHashSet<Integer> candidates = new LinkedHashSet<>();
++    for (double fraction : WIDTH_FRACTIONS) {
++      int halfWidth = (int) Math.round(fraction * classHalfWidth);
++      if (halfWidth > neckHalfWidth) {
++        candidates.add(halfWidth);
++      }
++    }
++    for (int candidate : candidates) {
++      spans = widenSpans(trace, spans, candidate);
++    }
++    if (spans.stream().allMatch(span -> span.halfWidth() == neckHalfWidth)) {
++      return List.of();
++    }
++    List<Piece> pieces = pieces(trace, spans, neckHalfWidth);
++    if (pieces == null) {
++      return List.of();
++    }
++    return replace(trace, pieces);
++  }
++
++  /** Sets the spans narrower than {@code halfWidth} to it where they fit, in part or whole. */
++  private List<Span> widenSpans(PolylineTrace trace, List<Span> spans, int halfWidth) {
++    List<Span> result = new ArrayList<>();
++    for (Span span : spans) {
++      if (span.halfWidth() >= halfWidth) {
++        result.add(span);
++        continue;
++      }
++      if (fits(trace, span, halfWidth)) {
++        result.add(span.withHalfWidth(halfWidth));
++        continue;
++      }
++      // A wide part shorter than its own width is not worth a junction.
++      double minPartLength = 2.0 * halfWidth;
++      if (span.length() < 2 * minPartLength) {
++        result.add(span);
++        continue;
++      }
++      Span rest = span;
++      Span head = null;
++      Line headCut = longestWidePart(trace, rest, halfWidth, minPartLength, true);
++      if (headCut != null) {
++        head = new Span(rest.start(), rest.middle(), headCut, halfWidth);
++        rest = new Span(headCut, rest.middle(), rest.end(), rest.halfWidth());
++      }
++      Span tail = null;
++      if (rest.length() >= 2 * minPartLength) {
++        Line tailCut = longestWidePart(trace, rest, halfWidth, minPartLength, false);
++        if (tailCut != null) {
++          tail = new Span(tailCut, rest.middle(), rest.end(), halfWidth);
++          rest = new Span(rest.start(), rest.middle(), tailCut, rest.halfWidth());
++        }
++      }
++      if (head != null) {
++        result.add(head);
++      }
++      result.add(rest);
++      if (tail != null) {
++        result.add(tail);
++      }
++    }
++    return result;
++  }
++
++  /**
++   * The line that ends the longest part of {@code span} at its start ({@code atStart}) or at its
++   * end that fits at {@code halfWidth}, at least {@code minPartLength} long and leaving at least
++   * that much of the span; null if there is none.
++   */
++  private Line longestWidePart(
++      PolylineTrace trace, Span span, int halfWidth, double minPartLength, boolean atStart) {
++    FloatPoint from = span.from();
++    FloatPoint to = span.to();
++    double length = from.distance(to);
++    if (length <= 0) {
++      return null;
++    }
++    double minT = minPartLength / length;
++    double maxT = 1 - minPartLength / length;
++    if (minT >= maxT) {
++      return null;
++    }
++    // t is the length of the wide part as a fraction of the span.
++    Line best = null;
++    double lo = minT;
++    double hi = maxT;
++    Line cut = cutLine(span, atStart ? lo : 1 - lo);
++    if (cut == null || !fits(trace, part(span, cut, halfWidth, atStart), halfWidth)) {
++      return null;
++    }
++    best = cut;
++    Line atMax = cutLine(span, atStart ? hi : 1 - hi);
++    if (atMax != null && fits(trace, part(span, atMax, halfWidth, atStart), halfWidth)) {
++      return atMax;
++    }
++    for (int i = 0; i < BISECTION_STEPS && (hi - lo) * length > 1; i++) {
++      double mid = 0.5 * (lo + hi);
++      Line midCut = cutLine(span, atStart ? mid : 1 - mid);
++      if (midCut != null && fits(trace, part(span, midCut, halfWidth, atStart), halfWidth)) {
++        lo = mid;
++        best = midCut;
++      } else {
++        hi = mid;
++      }
++    }
++    return best;
++  }
++
++  private static Span part(Span span, Line cut, int halfWidth, boolean atStart) {
++    return atStart
++        ? new Span(span.start(), span.middle(), cut, halfWidth)
++        : new Span(cut, span.middle(), span.end(), halfWidth);
++  }
++
++  /**
++   * A line across {@code span} at {@code t} (0 its start, 1 its end), perpendicular to it; null if
++   * its crossing with the span is not strictly inside the span.
++   */
++  private static Line cutLine(Span span, double t) {
++    FloatPoint from = span.from();
++    FloatPoint to = span.to();
++    IntPoint at =
++        new IntPoint(
++            (int) Math.round(from.x + t * (to.x - from.x)),
++            (int) Math.round(from.y + t * (to.y - from.y)));
++    Line cut = new Line(at, span.middle().direction().turn45Degree(2));
++    FloatPoint crossing = span.middle().intersectionApprox(cut);
++    double length = from.distance(to);
++    double along =
++        ((crossing.x - from.x) * (to.x - from.x) + (crossing.y - from.y) * (to.y - from.y))
++            / length;
++    if (!(along > 1 && along < length - 1)) {
++      return null;
++    }
++    return cut;
++  }
++
++  /** Whether {@code span} at {@code halfWidth} can be inserted without clearance violation. */
++  private boolean fits(PolylineTrace trace, Span span, int halfWidth) {
++    Polyline polyline = span.polyline();
++    if (polyline.lines.length != 3) {
++      return false;
++    }
++    return board.checkPolylineTrace(
++        polyline, trace.getLayer(), halfWidth, trace.netNumbers, trace.clearanceClassIndex());
++  }
++
++  /** A trace to insert: its polyline and its half width. */
++  private record Piece(Polyline polyline, int halfWidth) {}
++
++  /**
++   * Joins runs of spans of equal width to one piece each. A wide run whose joined trace does not
++   * pass the check is inserted span by span (each span was checked on its own). Returns null if a
++   * piece cannot be built.
++   */
++  private List<Piece> pieces(PolylineTrace trace, List<Span> spans, int neckHalfWidth) {
++    List<Piece> result = new ArrayList<>();
++    int i = 0;
++    while (i < spans.size()) {
++      int j = i;
++      while (j + 1 < spans.size() && spans.get(j + 1).halfWidth() == spans.get(i).halfWidth()) {
++        j++;
++      }
++      List<Span> run = spans.subList(i, j + 1);
++      int halfWidth = spans.get(i).halfWidth();
++      Polyline joined = join(run);
++      boolean joinedOk =
++          joined != null
++              && joined.lines.length >= 3
++              && joined.firstCorner().equals(run.get(0).polyline().firstCorner())
++              && joined.lastCorner().equals(run.get(run.size() - 1).polyline().lastCorner());
++      if (joinedOk
++          && halfWidth > neckHalfWidth
++          && !board.checkPolylineTrace(
++              joined, trace.getLayer(), halfWidth, trace.netNumbers, trace.clearanceClassIndex())) {
++        joinedOk = false;
++      }
++      if (joinedOk) {
++        result.add(new Piece(joined, halfWidth));
++      } else {
++        for (Span span : run) {
++          Polyline single = span.polyline();
++          if (single.lines.length != 3) {
++            return null;
++          }
++          result.add(new Piece(single, halfWidth));
++        }
++      }
++      i = j + 1;
++    }
++    return result;
++  }
++
++  private static Polyline join(List<Span> run) {
++    List<Line> lines = new ArrayList<>();
++    lines.add(run.get(0).start());
++    lines.add(run.get(0).middle());
++    for (int k = 1; k < run.size(); k++) {
++      if (run.get(k).middle() != run.get(k - 1).middle()) {
++        lines.add(run.get(k).middle());
++      }
++    }
++    lines.add(run.get(run.size() - 1).end());
++    return new Polyline(lines.toArray(new Line[0]));
++  }
++
++  /**
++   * Replaces {@code trace} by {@code pieces}. Keeps them only if none of them violates clearance
++   * and they connect everything the trace connected; otherwise puts the trace back. Returns the
++   * inserted traces, or an empty list if the trace was put back.
++   */
++  private List<PolylineTrace> replace(PolylineTrace trace, List<Piece> pieces) {
++    Set<Item> anchors = anchors(trace.getConnectedSet(netNo));
++    Polyline original = trace.polyline();
++    int layer = trace.getLayer();
++    int[] nets = trace.netNumbers.clone();
++    int clearanceClass = trace.clearanceClassIndex();
++    FixedState fixedState = trace.getFixedState();
++    int neckHalfWidth = trace.getHalfWidth();
++
++    board.removeItem(trace);
++    List<PolylineTrace> inserted = new ArrayList<>();
++    boolean ok = true;
++    for (Piece piece : pieces) {
++      PolylineTrace newTrace =
++          board.insertTraceWithoutCleaning(
++              piece.polyline(), layer, piece.halfWidth(), nets, clearanceClass, fixedState);
++      if (newTrace == null) {
++        ok = false;
++        break;
++      }
++      inserted.add(newTrace);
++    }
++    if (ok) {
++      for (PolylineTrace newTrace : inserted) {
++        if (!newTrace.clearanceViolations().isEmpty()) {
++          ok = false;
++          break;
++        }
++      }
++    }
++    if (ok) {
++      Set<Item> connected = inserted.get(0).getConnectedSet(netNo);
++      ok = connected.containsAll(inserted) && anchors(connected).containsAll(anchors);
++    }
++    if (ok) {
++      return inserted;
++    }
++    for (PolylineTrace newTrace : inserted) {
++      board.removeItem(newTrace);
++    }
++    board.insertTraceWithoutCleaning(
++        original, layer, neckHalfWidth, nets, clearanceClass, fixedState);
++    return List.of();
++  }
++
++  /** The pins, vias and conduction areas of a connected set. */
++  private static Set<Item> anchors(Set<Item> connected) {
++    Set<Item> result = new HashSet<>();
++    for (Item item : connected) {
++      if (item instanceof Pin || item instanceof Via || item instanceof ConductionArea) {
++        result.add(item);
++      }
++    }
++    return result;
++  }
++}
+diff --git a/src/main/java/app/freerouting/settings/AutorouterSettings.java b/src/main/java/app/freerouting/settings/AutorouterSettings.java
+index 6fd202a5..a2c57c80 100644
+--- a/src/main/java/app/freerouting/settings/AutorouterSettings.java
++++ b/src/main/java/app/freerouting/settings/AutorouterSettings.java
+@@ -132,6 +132,30 @@ public class AutorouterSettings implements Serializable, Cloneable {
+   @Schema(description = "Whether nets requiring necking route at neck width directly")
+   public Boolean startNecked;
+ 
++  /**
++   * Whether a connection that routed only at a neck width (the necked retry, or {@code
++   * start_necked}) is widened again right after it is inserted: each of its narrow traces is set
++   * back to the class width wherever that width fits without a clearance violation (else to 3/4 or
++   * 1/2 of it), and stays narrow only where it must, so that later connections route around the
++   * wide copper. Unset or false: the connection keeps the neck width over its whole length.
++   */
++  @SerializedName("neck_rewiden")
++  @Schema(description = "Widen a necked connection back to class width wherever it fits")
++  public Boolean neckRewiden;
++
++  /**
++   * Comma-separated fractions of the class width (each greater than 0 and less than 1, for example
++   * {@code "0.5"} or {@code "0.75,0.5"}) at which a connection that failed at its class width is
++   * retried, in order, before the neck width ({@code neck_width_um}); a step is never narrower than
++   * the neck. Unset or empty: the connection is retried at the neck width only.
++   */
++  @SerializedName("neck_steps")
++  @Schema(
++      description =
++          "Comma-separated class-width fractions tried before the neck width (empty: neck only)",
++      example = "0.75,0.5")
++  public String neckSteps;
++
+   /**
+    * Erik Gavriluk (freerouting.net): comma-separated routing fallback strategies, tried in order
+    * when the pass loop gives up with unrouted connections or new clearance violations.
+diff --git a/src/main/java/app/freerouting/settings/RouterSettings.java b/src/main/java/app/freerouting/settings/RouterSettings.java
+index b9263562..e549f731 100644
+--- a/src/main/java/app/freerouting/settings/RouterSettings.java
++++ b/src/main/java/app/freerouting/settings/RouterSettings.java
+@@ -643,6 +643,59 @@ public class RouterSettings implements Serializable, Cloneable {
+     }
+   }
+ 
++  /** Whether necked connections are widened back to class width where it fits (neck_rewiden). */
++  public boolean isNeckRewiden() {
++    return autorouter != null && Boolean.TRUE.equals(autorouter.neckRewiden);
++  }
++
++  /**
++   * The fractions of the class width of {@code neck_steps}, in the order given; empty when unset.
++   * Entries that are not numbers greater than 0 and less than 1 are left out (see {@link
++   * #parseNeckSteps}).
++   */
++  public double[] getNeckStepFractions() {
++    return parseNeckSteps(autorouter != null ? autorouter.neckSteps : null, null);
++  }
++
++  /**
++   * Parses a {@code neck_steps} list: comma-separated fractions of the class width, each greater
++   * than 0 and less than 1. Blank entries and repeats are skipped.
++   *
++   * @param invalid receives the entries that are not such fractions; may be {@code null}
++   */
++  public static double[] parseNeckSteps(String spec, List<String> invalid) {
++    if (spec == null || spec.isBlank()) {
++      return new double[0];
++    }
++    List<Double> fractions = new ArrayList<>();
++    for (String token : spec.split(",")) {
++      String trimmed = token.trim();
++      if (trimmed.isEmpty()) {
++        continue;
++      }
++      double value;
++      try {
++        value = Double.parseDouble(trimmed);
++      } catch (NumberFormatException e) {
++        value = Double.NaN;
++      }
++      if (!(value > 0 && value < 1)) {
++        if (invalid != null) {
++          invalid.add(trimmed);
++        }
++        continue;
++      }
++      if (!fractions.contains(value)) {
++        fractions.add(value);
++      }
++    }
++    double[] result = new double[fractions.size()];
++    for (int i = 0; i < result.length; i++) {
++      result[i] = fractions.get(i);
++    }
++    return result;
++  }
++
+   /** The via costs of a net of a priority net class. */
+   public int getPriorityViaCosts() {
+     return autorouter != null && autorouter.priorityViaCosts != null
+@@ -1437,6 +1490,19 @@ public class RouterSettings implements Serializable, Cloneable {
+       }
+     }
+ 
++    if (this.autorouter != null && this.autorouter.neckSteps != null) {
++      List<String> invalid = new ArrayList<>();
++      parseNeckSteps(this.autorouter.neckSteps, invalid);
++      for (String entry : invalid) {
++        String warning =
++            "neck_steps entry '"
++                + entry
++                + "' ignored: each step is a fraction of the class width above 0 and below 1";
++        FRLogger.warn(warning);
++        this.validationWarnings.add(warning);
++      }
++    }
++
+     // Validate ignoreNetClasses against board
+     if (board != null
+         && board.rules != null
+diff --git a/src/main/java/app/freerouting/settings/sources/DefaultSettings.java b/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
+index 0746ce3e..462ff714 100644
+--- a/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
++++ b/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
+@@ -209,6 +209,8 @@ public class DefaultSettings implements SettingsSource {
+     settings.automaticNeckdown = true;
+     settings.autorouter.ignoreNetClasses = new String[0];
+     settings.autorouter.startNecked = true;
++    settings.autorouter.neckRewiden = false;
++    settings.autorouter.neckSteps = "";
+     settings.autorouter.fallbackStrategies = DEFAULT_FALLBACK_STRATEGIES;
+     settings.autorouter.fallbackSearchBudgetPercent = DEFAULT_FALLBACK_SEARCH_BUDGET_PERCENT;
+     settings.autorouter.exploreFallbackStrategies = DEFAULT_EXPLORE_FALLBACK_STRATEGIES;
+diff --git a/src/test/java/app/freerouting/autoroute/pipeline/NeckRewidenTest.java b/src/test/java/app/freerouting/autoroute/pipeline/NeckRewidenTest.java
+new file mode 100644
+index 00000000..7b3cf0df
+--- /dev/null
++++ b/src/test/java/app/freerouting/autoroute/pipeline/NeckRewidenTest.java
+@@ -0,0 +1,261 @@
++package app.freerouting.autoroute.pipeline;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertInstanceOf;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import app.freerouting.autoroute.AutorouteAttemptResult;
++import app.freerouting.autoroute.AutorouteAttemptState;
++import app.freerouting.board.facade.RoutingBoard;
++import app.freerouting.board.model.items.Item;
++import app.freerouting.board.model.items.Pin;
++import app.freerouting.board.model.items.Trace;
++import app.freerouting.core.StoppableThread;
++import app.freerouting.drc.DesignRulesChecker;
++import app.freerouting.io.BoardReadResult;
++import app.freerouting.io.specctra.DsnReader;
++import app.freerouting.settings.RouterSettings;
++import app.freerouting.settings.SettingsMerger;
++import app.freerouting.settings.sources.DefaultSettings;
++import java.io.ByteArrayInputStream;
++import java.nio.charset.StandardCharsets;
++import java.util.HashMap;
++import java.util.List;
++import java.util.SortedSet;
++import java.util.TreeSet;
++import org.junit.jupiter.api.Test;
++
++/**
++ * Tests of router.autorouter.neck_rewiden and neck_steps on one connection. Net X (class width 1000
++ * um) runs from a 400 um pad A at the closed end of a 4.2 mm channel to a large pad B 14 mm away.
++ * The channel is 1000 um wide between no-net copper, so with 200 um clearance a trace of at most
++ * 600 um fits in it: the class-width connection cannot be inserted, and the necked retry routes the
++ * whole connection at the 300 um neck.
++ */
++class NeckRewidenTest {
++
++  private static final String DSN =
++      """
++      (pcb neckrewiden (resolution um 1)
++        (structure (layer top (type signal))
++          (boundary (rect pcb 0 0 20000 10000))
++          (via V) (rule (width 1000) (clearance 200)))
++        (placement
++          (component SMALL (place A 3000 5000 front 0))
++          (component BIG (place B 17000 5000 front 0))
++          (component OBST (place W 0 0 front 0)))
++        (library
++          (image SMALL (pin PA 1 0 0))
++          (image BIG (pin PB 1 0 0))
++          (image OBST (pin PW 1 2300 5000) (pin PF 2 4900 5700) (pin PF 3 4900 4300))
++          (padstack PA (shape (rect top -200 -200 200 200)) (attach off))
++          (padstack PB (shape (circle top 1200)) (attach off))
++          (padstack PW (shape (rect top -200 -900 200 900)) (attach off))
++          (padstack PF (shape (rect top -2100 -200 2100 200)) (attach off))
++          (padstack V (shape (circle top 600)) (attach off)))
++        (network (net X (pins A-1 B-1))))
++      """;
++
++  private static final int CLASS_HALF_WIDTH = 500;
++  private static final int NECK_HALF_WIDTH = 150;
++
++  private record Setup(RoutingBoard board, BatchAutorouter router, Pin a, int x) {}
++
++  /**
++   * {@code strictDrc} runs the necked retry on the board from before the failed class-width
++   * attempt. Without it, on this board the class-width maze search finds a way that cannot be
++   * inserted, and the necked retry after it then fails to insert too (the board is left as it was
++   * before, yet the same retry routes once that attempt is undone); a net that necked before
++   * ({@code start_necked}) skips that attempt and routes without strict DRC.
++   */
++  private static Setup prepare(boolean rewiden, String steps) {
++    return prepare(rewiden, steps, true);
++  }
++
++  private static Setup prepare(boolean rewiden, String steps, boolean strictDrc) {
++    return prepare(DSN, rewiden, steps, strictDrc);
++  }
++
++  private static Setup prepare(String dsn, boolean rewiden, String steps, boolean strictDrc) {
++    BoardReadResult result =
++        DsnReader.readBoard(
++            new ByteArrayInputStream(dsn.getBytes(StandardCharsets.UTF_8)),
++            null,
++            null,
++            "neckrewiden");
++    assertInstanceOf(BoardReadResult.Success.class, result);
++    RoutingBoard board = (RoutingBoard) ((BoardReadResult.Success) result).board();
++    int x = board.rules.nets.get("X").iterator().next().netNumber;
++    assertEquals(CLASS_HALF_WIDTH, board.rules.getTraceHalfWidth(x, 0));
++
++    RouterSettings settings = new SettingsMerger(new DefaultSettings()).merge();
++    settings.neckWidthUm = 2.0 * NECK_HALF_WIDTH;
++    settings.setLayerCount(board.getLayerCount());
++    settings.applyBoardSpecificOptimizations(board);
++    settings.autorouter.neckRewiden = rewiden;
++    settings.autorouter.neckSteps = steps;
++    settings.strictDrc = strictDrc;
++
++    BatchAutorouter router =
++        new BatchAutorouter(
++            new StoppableThread() {
++              @Override
++              protected void threadAction() {}
++            },
++            board,
++            settings,
++            true,
++            true,
++            settings.getStartRipupCosts(),
++            500);
++    Pin pinA =
++        board.getPins().stream()
++            .filter(p -> "A".equals(board.components.get(p.getComponentId()).name))
++            .findFirst()
++            .orElseThrow();
++    return new Setup(board, router, pinA, x);
++  }
++
++  private static void route(Setup s) {
++    SortedSet<Item> ripped = new TreeSet<>();
++    AutorouteAttemptResult result =
++        new AutorouteConnectionRouter(s.router()).route(s.a(), s.x(), ripped, new HashMap<>(), 1);
++    assertEquals(AutorouteAttemptState.ROUTED, result.state, result.details);
++    assertEquals(0, incomplete(s.board(), s.x()));
++    assertTrue(
++        new DesignRulesChecker(s.board(), null).getAllClearanceViolations().isEmpty(),
++        "no clearance violations");
++    assertTrue(s.router().getNeckedRouteNets().contains(s.x()), "the net is recorded as necked");
++  }
++
++  private static List<Trace> xTraces(Setup s) {
++    return s.board().getTraces().stream().filter(t -> t.containsNet(s.x())).toList();
++  }
++
++  private static double lengthAt(Setup s, int halfWidth) {
++    return xTraces(s).stream()
++        .filter(t -> t.getHalfWidth() == halfWidth)
++        .mapToDouble(Trace::getLength)
++        .sum();
++  }
++
++  private static double totalLength(Setup s) {
++    return xTraces(s).stream().mapToDouble(Trace::getLength).sum();
++  }
++
++  @Test
++  void withoutRewidenTheWholeConnectionStaysAtTheNeck() {
++    Setup s = prepare(false, "");
++    route(s);
++    assertFalse(xTraces(s).isEmpty());
++    for (Trace t : xTraces(s)) {
++      assertEquals(NECK_HALF_WIDTH, t.getHalfWidth());
++    }
++    assertEquals(0, s.router().getNeckRewidenTraces());
++  }
++
++  @Test
++  void rewidenSetsMostOfTheLengthBackToClassWidth() {
++    Setup s = prepare(true, "");
++    route(s);
++    double total = totalLength(s);
++    double wide = lengthAt(s, CLASS_HALF_WIDTH);
++    assertTrue(
++        wide / total > 0.6, "class-width share of the routed length: " + wide + " / " + total);
++    // The channel admits at most a 600 um trace: the connection stays narrower than the class
++    // there.
++    assertTrue(
++        xTraces(s).stream().anyMatch(t -> t.getHalfWidth() < CLASS_HALF_WIDTH),
++        "the trace stays narrow in the channel");
++    for (Trace t : xTraces(s)) {
++      assertTrue(t.getHalfWidth() >= NECK_HALF_WIDTH && t.getHalfWidth() <= CLASS_HALF_WIDTH);
++    }
++    assertTrue(s.router().getNeckRewidenWidened() > 0);
++    assertTrue(s.router().getNeckRewidenLengthUm() > 0.6 * total);
++  }
++
++  @Test
++  void rewidenKeepsABentConnectionConnectedAndClean() {
++    // B moved up and to the side: the connection leaves the channel and turns towards B.
++    Setup s = prepare(DSN.replace("place B 17000 5000", "place B 15000 8500"), true, "", true);
++    route(s);
++    double share = lengthAt(s, CLASS_HALF_WIDTH) / totalLength(s);
++    assertTrue(share > 0.5, "class-width share of the routed length: " + share);
++  }
++
++  @Test
++  void rewidenAlsoWidensAPlannedNeckRoute() {
++    Setup s = prepare(true, "", false);
++    s.router().getNeckedRouteNets().add(s.x());
++    route(s);
++    assertEquals(1, s.router().getStartNeckedRouted());
++    assertTrue(lengthAt(s, CLASS_HALF_WIDTH) / totalLength(s) > 0.6);
++  }
++
++  @Test
++  void withoutRewidenAPlannedNeckRouteStaysAtTheNeck() {
++    Setup s = prepare(false, "", false);
++    s.router().getNeckedRouteNets().add(s.x());
++    route(s);
++    assertEquals(1, s.router().getStartNeckedRouted());
++    for (Trace t : xTraces(s)) {
++      assertEquals(NECK_HALF_WIDTH, t.getHalfWidth());
++    }
++  }
++
++  @Test
++  void neckStepsAlsoApplyToAPlannedNeckRoute() {
++    Setup s = prepare(false, "0.5", false);
++    s.router().getNeckedRouteNets().add(s.x());
++    route(s);
++    for (Trace t : xTraces(s)) {
++      assertEquals(CLASS_HALF_WIDTH / 2, t.getHalfWidth());
++    }
++  }
++
++  @Test
++  void neckStepsAndRewidenTogether() {
++    Setup s = prepare(true, "0.5");
++    route(s);
++    assertTrue(lengthAt(s, CLASS_HALF_WIDTH) / totalLength(s) > 0.6);
++    for (Trace t : xTraces(s)) {
++      assertTrue(t.getHalfWidth() >= CLASS_HALF_WIDTH / 2, "never below the step width");
++    }
++  }
++
++  @Test
++  void neckStepRoutesAtHalfTheClassWidthWhereTheNeckIsNotNeeded() {
++    Setup s = prepare(false, "0.5");
++    route(s);
++    for (Trace t : xTraces(s)) {
++      assertEquals(CLASS_HALF_WIDTH / 2, t.getHalfWidth());
++    }
++  }
++
++  @Test
++  void neckStepsAreTriedInOrder() {
++    // 3/4 of the class width (750 um) does not fit the channel; 1/2 (500 um) does.
++    Setup s = prepare(false, "0.75,0.5");
++    route(s);
++    for (Trace t : xTraces(s)) {
++      assertEquals(CLASS_HALF_WIDTH / 2, t.getHalfWidth());
++    }
++  }
++
++  @Test
++  void neckStepNarrowerThanTheNeckFallsBackToTheNeck() {
++    // 0.1 x 500 = 50 is below the neck half width 150: the step is the neck itself.
++    Setup s = prepare(false, "0.1");
++    route(s);
++    for (Trace t : xTraces(s)) {
++      assertEquals(NECK_HALF_WIDTH, t.getHalfWidth());
++    }
++  }
++
++  private static int incomplete(RoutingBoard board, int net) {
++    DesignRulesChecker drc = new DesignRulesChecker(board, null);
++    drc.calculateAllIncompletes();
++    return drc.getIncompleteCount(net);
++  }
++}
+diff --git a/src/test/java/app/freerouting/fixtures/NeckRewidenRoutingTest.java b/src/test/java/app/freerouting/fixtures/NeckRewidenRoutingTest.java
+new file mode 100644
+index 00000000..dd0391e0
+--- /dev/null
++++ b/src/test/java/app/freerouting/fixtures/NeckRewidenRoutingTest.java
+@@ -0,0 +1,85 @@
++package app.freerouting.fixtures;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import app.freerouting.board.facade.RoutingBoard;
++import app.freerouting.board.model.items.Trace;
++import app.freerouting.core.RoutingJob;
++import app.freerouting.rules.Net;
++import app.freerouting.settings.sources.TestingSettings;
++import java.util.List;
++import org.junit.jupiter.api.Test;
++
++/**
++ * {@code Neck-rewiden-channel.dsn}: net PWR (class width 1000 um) joins two 1.2 mm pads 14 mm apart
++ * through a wall of no-net copper across the board, with a 400 um long, 1000 um wide slot in the
++ * middle. With 200 um clearance at most a 600 um trace fits the slot, and no pin is near it to neck
++ * down to, so the connection routes only by the necked retry (at {@code neck_width_um} = 300 um).
++ * Without {@code router.autorouter.neck_rewiden} it keeps 300 um over its whole length; with it, it
++ * is widened back to 1000 um outside the slot.
++ */
++class NeckRewidenRoutingTest extends RoutingFixtureTest {
++
++  private static final String BOARD = "Neck-rewiden-channel.dsn";
++
++  /** Routes with the default (non-strict) DRC, so the necked retry runs as in a plain job. */
++  private RoutingJob route(boolean rewiden, String steps) {
++    TestingSettings settings = new TestingSettings();
++    settings.setOptimizerEnabled(false);
++    settings.setFanoutEnabled(false);
++    settings.setNeckWidthUm(300);
++    RoutingJob job = getRoutingJob(BOARD, settings);
++    job.routerSettings.autorouter.neckRewiden = rewiden;
++    job.routerSettings.autorouter.neckSteps = steps;
++    runRoutingJob(job);
++    return job;
++  }
++
++  private static List<Trace> pwrTraces(RoutingBoard board) {
++    Net net = board.rules.nets.get("PWR", 1);
++    return board.getTraces().stream().filter(t -> t.containsNet(net.netNumber)).toList();
++  }
++
++  private static double share(RoutingBoard board, double minWidthUm) {
++    double total = 0;
++    double wide = 0;
++    for (Trace t : pwrTraces(board)) {
++      total += t.getLength();
++      if (2 * t.getHalfWidth() >= minWidthUm) {
++        wide += t.getLength();
++      }
++    }
++    return wide / total;
++  }
++
++  @Test
++  void withoutRewidenTheConnectionKeepsTheNeck() {
++    RoutingJob job = route(false, "");
++    assertRoutingResult(job, BOARD).maxIncompleteConnections(0).exactClearanceViolations(0).check();
++    for (Trace t : pwrTraces(job.board)) {
++      assertEquals(150, t.getHalfWidth());
++    }
++  }
++
++  @Test
++  void rewidenPutsMostOfTheLengthAtClassWidth() {
++    RoutingJob job = route(true, "");
++    assertRoutingResult(job, BOARD).maxIncompleteConnections(0).exactClearanceViolations(0).check();
++    // 12.6 of the 14 mm are at 1000 um; the 1.4 mm through the slot at 500 um (half the class).
++    double share = share(job.board, 1000);
++    assertTrue(share > 0.85, "class-width share of the PWR length: " + share);
++    for (Trace t : pwrTraces(job.board)) {
++      assertTrue(t.getHalfWidth() >= 250, "the slot takes half the class width, not the neck");
++    }
++  }
++
++  @Test
++  void neckStepKeepsTheChannelAtHalfTheClassWidth() {
++    RoutingJob job = route(false, "0.5");
++    assertRoutingResult(job, BOARD).maxIncompleteConnections(0).exactClearanceViolations(0).check();
++    for (Trace t : pwrTraces(job.board)) {
++      assertEquals(250, t.getHalfWidth());
++    }
++  }
++}
+diff --git a/src/test/java/app/freerouting/settings/NeckRewidenSettingsTest.java b/src/test/java/app/freerouting/settings/NeckRewidenSettingsTest.java
+new file mode 100644
+index 00000000..26c7571b
+--- /dev/null
++++ b/src/test/java/app/freerouting/settings/NeckRewidenSettingsTest.java
+@@ -0,0 +1,61 @@
++package app.freerouting.settings;
++
++import static org.junit.jupiter.api.Assertions.assertArrayEquals;
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import app.freerouting.settings.sources.CliSettings;
++import app.freerouting.settings.sources.DefaultSettings;
++import java.util.ArrayList;
++import java.util.List;
++import org.junit.jupiter.api.Test;
++
++/** CLI plumbing, defaults and parsing of router.autorouter.neck_rewiden and neck_steps. */
++class NeckRewidenSettingsTest {
++
++  @Test
++  void cliFlagsReachRouterSettings() {
++    CliSettings cli =
++        new CliSettings(
++            new String[] {
++              "--router.autorouter.neck_rewiden=true", "--router.autorouter.neck_steps=0.75,0.5"
++            });
++    RouterSettings settings = cli.getSettings();
++    assertTrue(settings.isNeckRewiden());
++    assertArrayEquals(new double[] {0.75, 0.5}, settings.getNeckStepFractions(), 1e-12);
++  }
++
++  @Test
++  void defaultsAreOff() {
++    RouterSettings defaults = new SettingsMerger(new DefaultSettings()).merge();
++    assertFalse(defaults.isNeckRewiden());
++    assertEquals(0, defaults.getNeckStepFractions().length);
++    assertFalse(new RouterSettings().isNeckRewiden());
++    assertEquals(0, new RouterSettings().getNeckStepFractions().length);
++  }
++
++  @Test
++  void cloneCarriesTheFields() {
++    RouterSettings settings = new RouterSettings();
++    settings.autorouter.neckRewiden = true;
++    settings.autorouter.neckSteps = "0.5";
++    RouterSettings copy = settings.clone();
++    assertTrue(copy.isNeckRewiden());
++    assertArrayEquals(new double[] {0.5}, copy.getNeckStepFractions(), 1e-12);
++  }
++
++  @Test
++  void invalidStepsAreSkippedAndReported() {
++    List<String> invalid = new ArrayList<>();
++    double[] steps = RouterSettings.parseNeckSteps(" 0.5, ,abc,1.0,0,-0.2,0.5,0.25 ", invalid);
++    assertArrayEquals(new double[] {0.5, 0.25}, steps, 1e-12);
++    assertEquals(List.of("abc", "1.0", "0", "-0.2"), invalid);
++
++    RouterSettings settings = new RouterSettings();
++    settings.autorouter.neckSteps = "0.5,2";
++    settings.validate();
++    assertTrue(
++        settings.validationWarnings.stream().anyMatch(w -> w.contains("neck_steps entry '2'")));
++  }
++}
+-- 
+2.43.0
+
+
+From c30436dc2315d82891c8252ee2bdf6795f402629 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 01:56:19 +0000
+Subject: [PATCH 2/3] HaslamPCB lab: end-of-job width sweep (in place, with
+ shove) and the neck corridor
+
+---
+ .../autoroute/maze/AutorouteControl.java      |  26 ++
+ .../autoroute/maze/MazeSearchEngine.java      |   6 +
+ .../pipeline/AutorouteConnectionRouter.java   |  77 ++++-
+ .../autoroute/pipeline/NeckRewidener.java     |  23 +-
+ .../autoroute/pipeline/RoutingPipeline.java   |  21 ++
+ .../autoroute/pipeline/WidthSweep.java        | 310 ++++++++++++++++++
+ .../settings/AutorouterSettings.java          |  29 ++
+ .../settings/sources/DefaultSettings.java     |   4 +
+ 8 files changed, 480 insertions(+), 16 deletions(-)
+ create mode 100644 src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
+
+diff --git a/src/main/java/app/freerouting/autoroute/maze/AutorouteControl.java b/src/main/java/app/freerouting/autoroute/maze/AutorouteControl.java
+index e5a8b4be..51c905f9 100644
+--- a/src/main/java/app/freerouting/autoroute/maze/AutorouteControl.java
++++ b/src/main/java/app/freerouting/autoroute/maze/AutorouteControl.java
+@@ -52,6 +52,32 @@ public class AutorouteControl {
+    */
+   public final int[] compensatedTraceHalfWidth;
+ 
++  /**
++   * HaslamPCB neck corridor: when set, the maze search expands only through doors and rooms wide
++   * enough for these (compensated) half widths, except within {@link #corridorFreeRadius} of
++   * {@link #corridorFreeCenters}, while the path is laid out at {@link #traceHalfWidth}. A necked
++   * retry then follows a route the class width fits beyond the pins (null: off).
++   */
++  public int[] corridorHalfWidth;
++
++  public app.freerouting.geometry.planar.FloatPoint[] corridorFreeCenters;
++  public double corridorFreeRadius;
++
++  /** Whether the corridor width applies at point p (outside every corridor-free circle). */
++  public boolean corridorAppliesAt(app.freerouting.geometry.planar.FloatPoint p) {
++    if (corridorHalfWidth == null) {
++      return false;
++    }
++    if (corridorFreeCenters != null) {
++      for (app.freerouting.geometry.planar.FloatPoint c : corridorFreeCenters) {
++        if (c.distance(p) < corridorFreeRadius) {
++          return false;
++        }
++      }
++    }
++    return true;
++  }
++
+   /**
+    * The clearance offset for traces in free-space expansion rooms on each layer. This accounts for
+    * compensated trace half-width, search tolerance, and the insertion clearance safety margin so
+diff --git a/src/main/java/app/freerouting/autoroute/maze/MazeSearchEngine.java b/src/main/java/app/freerouting/autoroute/maze/MazeSearchEngine.java
+index a9321933..471bd626 100644
+--- a/src/main/java/app/freerouting/autoroute/maze/MazeSearchEngine.java
++++ b/src/main/java/app/freerouting/autoroute/maze/MazeSearchEngine.java
+@@ -468,6 +468,12 @@ public class MazeSearchEngine {
+     }
+ 
+     double halfWidth = ctrl.compensatedTraceHalfWidth[layerIndex];
++    if (ctrl.corridorHalfWidth != null
++        && !(listElement.door instanceof TargetItemExpansionDoor)
++        && ctrl.corridorAppliesAt(listElement.shapeEntry.a.middlePoint(listElement.shapeEntry.b))) {
++      // HaslamPCB neck corridor: away from the pins the route must leave room for the class width
++      halfWidth = Math.max(halfWidth, ctrl.corridorHalfWidth[layerIndex]);
++    }
+     boolean currentDoorIsSmall = false;
+     if (listElement.door instanceof ExpansionDoor currentDoor) {
+       double halfWidthAdd = halfWidth + AutorouteEngine.TRACE_WIDTH_TOLERANCE;
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
+index 3f081e6f..a3d740a2 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/AutorouteConnectionRouter.java
+@@ -565,20 +565,33 @@ final class AutorouteConnectionRouter {
+       neckControl.updateTraceClearanceOffset(i, router.board);
+     }
+ 
+-    AutorouteEngine neckEngine =
+-        router.board.initAutoroute(
+-            routeNetNo,
+-            neckControl.traceClearanceClassIndex,
+-            router.thread,
+-            timeLimit,
+-            router.isRetainAutorouteDatabase());
+-    long neckMazeSearchStart = BatchAutorouter.isBenchmarkProfileEnabled() ? System.nanoTime() : 0;
+     neckSearchRan = true;
+-    AutorouteAttemptResult neckResult =
+-        neckEngine.autorouteConnection(
+-            routeStartSet, routeDestSet, neckControl, rippedItemList, ripupCosts);
+-    if (BatchAutorouter.isBenchmarkProfileEnabled()) {
+-      router.addProfileMazeSearchNanos(System.nanoTime() - neckMazeSearchStart);
++    AutorouteAttemptResult neckResult = null;
++    Double corridorUm =
++        router.settings.autorouter != null ? router.settings.autorouter.neckCorridorUm : null;
++    if (corridorUm != null && corridorUm > 0) {
++      // HaslamPCB neck corridor: first a necked route that leaves room for the class width beyond
++      // neck_corridor_um of the connection's pins (laid at the neck; neck_rewiden or the width
++      // sweep widens it), else the plain necked search
++      neckControl.corridorHalfWidth = originalControl.compensatedTraceHalfWidth.clone();
++      neckControl.corridorFreeCenters = pinCenters(routeStartSet, routeDestSet);
++      neckControl.corridorFreeRadius =
++          router.board.communication.physicalToBoard(
++              corridorUm, app.freerouting.board.model.structure.Unit.UM);
++      neckResult =
++          neckMaze(
++              routeNetNo, neckControl, routeStartSet, routeDestSet, rippedItemList, ripupCosts,
++              timeLimit);
++      neckControl.corridorHalfWidth = null;
++      if (neckResult.state != AutorouteAttemptState.ROUTED) {
++        neckResult = null;
++      }
++    }
++    if (neckResult == null) {
++      neckResult =
++          neckMaze(
++              routeNetNo, neckControl, routeStartSet, routeDestSet, rippedItemList, ripupCosts,
++              timeLimit);
+     }
+     if (neckResult.state != AutorouteAttemptState.ROUTED) {
+       return planned ? neckResult : null;
+@@ -616,6 +629,44 @@ final class AutorouteConnectionRouter {
+     return neckResult;
+   }
+ 
++  private AutorouteAttemptResult neckMaze(
++      int routeNetNo,
++      AutorouteControl neckControl,
++      Set<Item> routeStartSet,
++      Set<Item> routeDestSet,
++      SortedSet<Item> rippedItemList,
++      Map<Item, Integer> ripupCosts,
++      TimeLimit timeLimit) {
++    AutorouteEngine neckEngine =
++        router.board.initAutoroute(
++            routeNetNo,
++            neckControl.traceClearanceClassIndex,
++            router.thread,
++            timeLimit,
++            router.isRetainAutorouteDatabase());
++    long neckMazeSearchStart = BatchAutorouter.isBenchmarkProfileEnabled() ? System.nanoTime() : 0;
++    AutorouteAttemptResult neckResult =
++        neckEngine.autorouteConnection(
++            routeStartSet, routeDestSet, neckControl, rippedItemList, ripupCosts);
++    if (BatchAutorouter.isBenchmarkProfileEnabled()) {
++      router.addProfileMazeSearchNanos(System.nanoTime() - neckMazeSearchStart);
++    }
++    return neckResult;
++  }
++
++  private static app.freerouting.geometry.planar.FloatPoint[] pinCenters(
++      Set<Item> startSet, Set<Item> destSet) {
++    java.util.List<app.freerouting.geometry.planar.FloatPoint> centers = new java.util.ArrayList<>();
++    for (Set<Item> set : java.util.List.of(startSet, destSet)) {
++      for (Item item : set) {
++        if (item instanceof app.freerouting.board.model.items.Pin pin) {
++          centers.add(pin.getCenter().toFloat());
++        }
++      }
++    }
++    return centers.toArray(new app.freerouting.geometry.planar.FloatPoint[0]);
++  }
++
+   private static int firstActiveHalfWidth(AutorouteControl control) {
+     for (int i = 0; i < control.layerCount; i++) {
+       if (control.layerActive[i]) {
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java b/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
+index 7b881bb0..1884a3e7 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/NeckRewidener.java
+@@ -64,10 +64,26 @@ final class NeckRewidener {
+    * @return what was widened
+    */
+   static Result rewiden(RoutingBoard board, int netNo, int[] classHalfWidth, int maxItemIdBefore) {
+-    return new NeckRewidener(board, netNo).run(classHalfWidth, maxItemIdBefore);
++    return new NeckRewidener(board, netNo).run(classHalfWidth, maxItemIdBefore, null);
+   }
+ 
+-  private Result run(int[] classHalfWidth, int maxItemIdBefore) {
++  /**
++   * As {@link #rewiden(RoutingBoard, int, int[], int)}, leaving out the traces {@code skip} accepts
++   * (HaslamPCB width sweep: the traces near a connection still open).
++   */
++  static Result rewiden(
++      RoutingBoard board,
++      int netNo,
++      int[] classHalfWidth,
++      int maxItemIdBefore,
++      java.util.function.Predicate<PolylineTrace> skip) {
++    return new NeckRewidener(board, netNo).run(classHalfWidth, maxItemIdBefore, skip);
++  }
++
++  private Result run(
++      int[] classHalfWidth,
++      int maxItemIdBefore,
++      java.util.function.Predicate<PolylineTrace> skip) {
+     List<PolylineTrace> narrow = new ArrayList<>();
+     for (Trace trace : board.getTraces()) {
+       if (trace instanceof PolylineTrace polylineTrace
+@@ -78,7 +94,8 @@ final class NeckRewidener {
+           && trace.getLayer() < classHalfWidth.length
+           && trace.getHalfWidth() < classHalfWidth[trace.getLayer()]
+           && !trace.isUserFixed()
+-          && !trace.isDeletionForbidden()) {
++          && !trace.isDeletionForbidden()
++          && (skip == null || !skip.test(polylineTrace))) {
+         narrow.add(polylineTrace);
+       }
+     }
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java b/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
+index d38f74de..b98349fd 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
+@@ -98,6 +98,7 @@ public final class RoutingPipeline {
+     }
+     runRoutingStage();
+     runOptimizationStage();
++    runWidthSweep();
+     releaseExitStubs();
+     removeDanglingCopper();
+     connectPlaneFillCutOffs();
+@@ -233,6 +234,26 @@ public final class RoutingPipeline {
+     }
+   }
+ 
++  /** HaslamPCB: the end-of-job width sweep (router.autorouter.width_sweep; {@link WidthSweep}). */
++  private void runWidthSweep() {
++    var a = this.job.routerSettings.autorouter;
++    if (this.job.board == null
++        || this.job.thread.isStopRequested()
++        || a == null
++        || a.widthSweep == null
++        || a.widthSweep <= 0) {
++      return;
++    }
++    long t0 = System.nanoTime();
++    String line =
++        WidthSweep.run(
++            this.job.board,
++            a.widthSweep,
++            a.widthSweepKeepoutUm != null ? a.widthSweepKeepoutUm : 2000.0,
++            a.widthSweepMinClassUm != null ? a.widthSweepMinClassUm : 0.0);
++    this.job.logInfo(line + " seconds=" + Math.round((System.nanoTime() - t0) / 1e9));
++  }
++
+   private void runOptimizationStage() {
+     if (this.optimizer == null || this.job.thread.isStopRequested()) {
+       return;
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java b/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
+new file mode 100644
+index 00000000..59839a17
+--- /dev/null
++++ b/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
+@@ -0,0 +1,310 @@
++package app.freerouting.autoroute.pipeline;
++
++import app.freerouting.board.facade.RoutingBoard;
++import app.freerouting.board.model.items.Item;
++import app.freerouting.board.model.items.Trace;
++import app.freerouting.board.model.structure.FixedState;
++import app.freerouting.board.trace.PolylineTrace;
++import app.freerouting.board.model.structure.Unit;
++import app.freerouting.board.searchtree.SearchTreeObject;
++import app.freerouting.drc.AirLine;
++import app.freerouting.drc.NetIncompletes;
++import app.freerouting.geometry.planar.FloatPoint;
++import app.freerouting.geometry.planar.IntBox;
++import app.freerouting.geometry.planar.Point;
++import app.freerouting.geometry.planar.Polyline;
++import java.util.ArrayList;
++import java.util.Comparator;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.TreeMap;
++
++/**
++ * HaslamPCB width sweep: once routing (and optimization) is done, sets the traces drawn narrower
++ * than their net class back towards the class width, where the board leaves room for it.
++ *
++ * <p>Mode 1 re-widens each narrow trace in place ({@link NeckRewidener}): every piece of it gets the
++ * widest of class, 3/4 and 1/2 class width that clears as the board stands. Mode 2 then tries each
++ * trace still narrower than its class again with the interactive router's push-and-shove: the
++ * whole trace is re-inserted at class width (then 3/4, 1/2), pushing other nets' traces and vias
++ * aside. A shove is kept only if no connection of a net near the trace opens and no item near it
++ * gains a clearance violation; otherwise the board is put back.
++ *
++ * <p>Traces within {@code keepoutUm} of a connection still open are left as they are, so the wide
++ * copper takes no room that a later repair or last-mile pass needs. Only nets whose class is at
++ * least {@code minClassUm} wide are swept (0: every net).
++ */
++final class WidthSweep {
++
++  private static final double[] FRACTIONS = {1.0, 0.75, 0.5};
++
++  /** Shoves are checked for side effects within this distance (um) of the trace. */
++  private static final double CHECK_MARGIN_UM = 3000;
++
++  private final RoutingBoard board;
++  private final double umPerUnit;
++  private final double keepout;
++  private final double minClassHalfWidth;
++  private final List<double[]> openAirlines = new ArrayList<>();
++
++  private int plainTraces;
++  private int plainWidened;
++  private double plainLengthUm;
++  private int shoveTried;
++  private int shoveKept;
++  private double shoveLengthUm;
++  private int keptOut;
++
++  private WidthSweep(RoutingBoard board, double keepoutUm, double minClassUm) {
++    this.board = board;
++    this.umPerUnit = board.communication.boardUnitSize(Unit.UM);
++    this.keepout = keepoutUm / umPerUnit;
++    this.minClassHalfWidth = minClassUm / umPerUnit / 2;
++  }
++
++  /** Runs the sweep in {@code mode} (1 in place, 2 also with shove); returns the log line. */
++  static String run(RoutingBoard board, int mode, double keepoutUm, double minClassUm) {
++    WidthSweep sweep = new WidthSweep(board, keepoutUm, minClassUm);
++    sweep.collectOpenAirlines();
++    sweep.plain();
++    if (mode >= 2) {
++      sweep.shove();
++    }
++    return sweep.summary(mode);
++  }
++
++  private String summary(int mode) {
++    return "width_sweep: mode="
++        + mode
++        + " narrow_traces="
++        + plainTraces
++        + " widened="
++        + plainWidened
++        + " length_um_widened="
++        + Math.round(plainLengthUm)
++        + " shove_tried="
++        + shoveTried
++        + " shove_kept="
++        + shoveKept
++        + " shove_length_um="
++        + Math.round(shoveLengthUm)
++        + " kept_out_near_open="
++        + keptOut
++        + " open_airlines="
++        + openAirlines.size();
++  }
++
++  private int[] classHalfWidths(int netNo) {
++    int[] result = new int[board.getLayerCount()];
++    for (int layer = 0; layer < result.length; layer++) {
++      result[layer] = board.rules.getTraceHalfWidth(netNo, layer);
++    }
++    return result;
++  }
++
++  private boolean sweptNet(int netNo) {
++    if (minClassHalfWidth <= 0) {
++      return true;
++    }
++    for (int hw : classHalfWidths(netNo)) {
++      if (hw >= minClassHalfWidth) {
++        return true;
++      }
++    }
++    return false;
++  }
++
++  /** Nets with a trace narrower than its class, in net order. */
++  private Map<Integer, List<PolylineTrace>> narrowTraces() {
++    Map<Integer, List<PolylineTrace>> byNet = new TreeMap<>();
++    for (Trace trace : board.getTraces()) {
++      if (!(trace instanceof PolylineTrace polylineTrace)
++          || !trace.isOnTheBoard()
++          || trace.netCount() != 1
++          || trace.isUserFixed()
++          || trace.isDeletionForbidden()) {
++        continue;
++      }
++      int netNo = trace.getNetNumber(0);
++      int layer = trace.getLayer();
++      if (layer >= board.getLayerCount()
++          || trace.getHalfWidth() >= board.rules.getTraceHalfWidth(netNo, layer)
++          || !sweptNet(netNo)) {
++        continue;
++      }
++      byNet.computeIfAbsent(netNo, k -> new ArrayList<>()).add(polylineTrace);
++    }
++    return byNet;
++  }
++
++  private void collectOpenAirlines() {
++    for (int netNo = 1; netNo <= board.rules.nets.maxNetNumber(); netNo++) {
++      Set<Item> items = new HashSet<>(board.getConnectableItems(netNo));
++      if (items.size() < 2) {
++        continue;
++      }
++      for (AirLine line : new NetIncompletes(netNo, items, board).getIncompletes()) {
++        openAirlines.add(
++            new double[] {line.fromCorner.x, line.fromCorner.y, line.toCorner.x, line.toCorner.y});
++      }
++    }
++  }
++
++  /** Whether the trace's box comes within the keep-out of a connection still open. */
++  private boolean nearOpen(Trace trace) {
++    if (openAirlines.isEmpty() || keepout <= 0) {
++      return false;
++    }
++    IntBox box = trace.boundingBox();
++    for (double[] a : openAirlines) {
++      if (segmentBoxDistance(a, box) < keepout) {
++        return true;
++      }
++    }
++    return false;
++  }
++
++  private static double segmentBoxDistance(double[] a, IntBox box) {
++    // sampled: an airline is short against the keep-out scale, so 32 samples are plenty
++    double best = Double.MAX_VALUE;
++    for (int i = 0; i <= 32; i++) {
++      double t = i / 32.0;
++      double x = a[0] + t * (a[2] - a[0]);
++      double y = a[1] + t * (a[3] - a[1]);
++      double dx = Math.max(Math.max(box.ll.x - x, 0), x - box.ur.x);
++      double dy = Math.max(Math.max(box.ll.y - y, 0), y - box.ur.y);
++      best = Math.min(best, Math.hypot(dx, dy));
++    }
++    return best;
++  }
++
++  private void plain() {
++    Map<Integer, List<PolylineTrace>> byNet = narrowTraces();
++    for (Map.Entry<Integer, List<PolylineTrace>> e : byNet.entrySet()) {
++      for (PolylineTrace t : e.getValue()) {
++        if (nearOpen(t)) {
++          keptOut++;
++        }
++      }
++      NeckRewidener.Result r =
++          NeckRewidener.rewiden(board, e.getKey(), classHalfWidths(e.getKey()), -1, this::nearOpen);
++      plainTraces += r.traces();
++      plainWidened += r.widened();
++      plainLengthUm += r.widenedLength() * umPerUnit;
++    }
++  }
++
++  private void shove() {
++    Map<Integer, List<PolylineTrace>> byNet = narrowTraces();
++    for (Map.Entry<Integer, List<PolylineTrace>> e : byNet.entrySet()) {
++      int netNo = e.getKey();
++      List<PolylineTrace> traces = new ArrayList<>(e.getValue());
++      traces.sort(Comparator.comparingDouble(t -> -t.getLength()));
++      for (PolylineTrace trace : traces) {
++        if (!trace.isOnTheBoard() || nearOpen(trace)) {
++          continue;
++        }
++        int classHw = board.rules.getTraceHalfWidth(netNo, trace.getLayer());
++        for (double f : FRACTIONS) {
++          int hw = (int) Math.round(f * classHw);
++          if (hw <= trace.getHalfWidth()) {
++            break;
++          }
++          shoveTried++;
++          if (shoveOne(trace, hw)) {
++            shoveKept++;
++            shoveLengthUm += trace.getLength() * umPerUnit;
++            break;
++          }
++        }
++      }
++      board.combineTraces(netNo);
++      board.normalizeTraces(netNo);
++    }
++  }
++
++  /** Re-inserts {@code trace} at {@code halfWidth} with shove; keeps it only if nothing got worse. */
++  private boolean shoveOne(PolylineTrace trace, int halfWidth) {
++    IntBox region = trace.boundingBox().offset(CHECK_MARGIN_UM / umPerUnit + halfWidth);
++    Set<Integer> nets = netsIn(region);
++    nets.add(trace.getNetNumber(0));
++    int openBefore = open(nets);
++    int violationsBefore = violations(region);
++
++    Polyline polyline = trace.polyline();
++    int layer = trace.getLayer();
++    int[] netNumbers = trace.netNumbers.clone();
++    int clearanceClass = trace.clearanceClassIndex();
++    FixedState fixedState = trace.getFixedState();
++
++    board.generateSnapshot();
++    boolean ok;
++    try {
++      board.removeItem(trace);
++      Point last = polyline.lastCorner();
++      Point reached =
++          board.insertForcedTracePolyline(
++              polyline, halfWidth, layer, netNumbers, clearanceClass, 20, 8, 8, Integer.MAX_VALUE,
++              500, true, null);
++      ok = reached != null && reached.equals(last);
++      if (ok) {
++        ok = open(nets) <= openBefore && violations(region) <= violationsBefore;
++      }
++    } catch (RuntimeException ex) {
++      ok = false;
++    }
++    if (!ok) {
++      board.undo(null);
++      return false;
++    }
++    return true;
++  }
++
++  private Set<Integer> netsIn(IntBox region) {
++    Set<Integer> nets = new HashSet<>();
++    for (Item item : itemsIn(region)) {
++      for (int i = 0; i < item.netCount(); i++) {
++        nets.add(item.getNetNumber(i));
++      }
++    }
++    return nets;
++  }
++
++  private Set<Item> itemsIn(IntBox region) {
++    Set<Item> items = new HashSet<>();
++    for (int layer = 0; layer < board.getLayerCount(); layer++) {
++      for (SearchTreeObject o : board.overlappingObjects(region, layer)) {
++        if (o instanceof Item item) {
++          items.add(item);
++        }
++      }
++    }
++    return items;
++  }
++
++  private int open(Set<Integer> nets) {
++    int count = 0;
++    for (int netNo : nets) {
++      if (netNo <= 0) {
++        continue;
++      }
++      count += new NetIncompletes(netNo, board.getConnectableItems(netNo), board).count();
++    }
++    return count;
++  }
++
++  private int violations(IntBox region) {
++    int count = 0;
++    for (Item item : itemsIn(region)) {
++      count += item.clearanceViolationCount();
++    }
++    return count;
++  }
++
++  @SuppressWarnings("unused")
++  private static FloatPoint mid(FloatPoint a, FloatPoint b) {
++    return a.middlePoint(b);
++  }
++}
+diff --git a/src/main/java/app/freerouting/settings/AutorouterSettings.java b/src/main/java/app/freerouting/settings/AutorouterSettings.java
+index a2c57c80..99775038 100644
+--- a/src/main/java/app/freerouting/settings/AutorouterSettings.java
++++ b/src/main/java/app/freerouting/settings/AutorouterSettings.java
+@@ -156,6 +156,35 @@ public class AutorouterSettings implements Serializable, Cloneable {
+       example = "0.75,0.5")
+   public String neckSteps;
+ 
++  /**
++   * HaslamPCB neck corridor (um, 0 or unset off): a necked retry first searches a route with room
++   * for the class width everywhere beyond this distance of the connection's pins, laid at the neck
++   * width; only if that fails the plain necked search.
++   */
++  @SerializedName("neck_corridor_um")
++  @Schema(description = "Necked retry: first a route with class-width room beyond this radius of the pins, um")
++  public Double neckCorridorUm;
++
++  /**
++   * HaslamPCB width sweep, once routing and optimization are done: 0 or unset off; 1 re-widens each
++   * trace narrower than its class in place, piece by piece, to the widest of class, 3/4 and 1/2 class
++   * width that clears; 2 then re-inserts each trace still narrow with push-and-shove, kept only if
++   * no connection opens and no clearance violation appears near it.
++   */
++  @SerializedName("width_sweep")
++  @Schema(description = "End-of-job re-widening of narrow traces: 0 off, 1 in place, 2 also with shove")
++  public Integer widthSweep;
++
++  /** Width sweep: traces within this distance (um) of a connection still open are left as routed. */
++  @SerializedName("width_sweep_keepout_um")
++  @Schema(description = "Width sweep keep-out around open connections, um")
++  public Double widthSweepKeepoutUm;
++
++  /** Width sweep: only nets whose class is at least this wide (um) are swept; 0 every net. */
++  @SerializedName("width_sweep_min_class_um")
++  @Schema(description = "Width sweep: smallest class width swept, um (0: every net)")
++  public Double widthSweepMinClassUm;
++
+   /**
+    * Erik Gavriluk (freerouting.net): comma-separated routing fallback strategies, tried in order
+    * when the pass loop gives up with unrouted connections or new clearance violations.
+diff --git a/src/main/java/app/freerouting/settings/sources/DefaultSettings.java b/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
+index 462ff714..a53cc184 100644
+--- a/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
++++ b/src/main/java/app/freerouting/settings/sources/DefaultSettings.java
+@@ -211,6 +211,10 @@ public class DefaultSettings implements SettingsSource {
+     settings.autorouter.startNecked = true;
+     settings.autorouter.neckRewiden = false;
+     settings.autorouter.neckSteps = "";
++    settings.autorouter.widthSweep = 0;
++    settings.autorouter.neckCorridorUm = 0.0;
++    settings.autorouter.widthSweepKeepoutUm = 2000.0;
++    settings.autorouter.widthSweepMinClassUm = 0.0;
+     settings.autorouter.fallbackStrategies = DEFAULT_FALLBACK_STRATEGIES;
+     settings.autorouter.fallbackSearchBudgetPercent = DEFAULT_FALLBACK_SEARCH_BUDGET_PERCENT;
+     settings.autorouter.exploreFallbackStrategies = DEFAULT_EXPLORE_FALLBACK_STRATEGIES;
+-- 
+2.43.0
+
+
+From 6c4a68544835d21c91bc382e389bb30ab969577b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 02:43:40 +0000
+Subject: [PATCH 3/3] HaslamPCB lab: width sweep also after a job timeout (15 s
+ cap in the grace period), 120 s cap otherwise
+
+---
+ .../autoroute/pipeline/RoutingPipeline.java   | 12 +++----
+ .../autoroute/pipeline/WidthSweep.java        | 35 +++++++++++++------
+ 2 files changed, 31 insertions(+), 16 deletions(-)
+
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java b/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
+index b98349fd..cf45bc3f 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/RoutingPipeline.java
+@@ -237,20 +237,20 @@ public final class RoutingPipeline {
+   /** HaslamPCB: the end-of-job width sweep (router.autorouter.width_sweep; {@link WidthSweep}). */
+   private void runWidthSweep() {
+     var a = this.job.routerSettings.autorouter;
+-    if (this.job.board == null
+-        || this.job.thread.isStopRequested()
+-        || a == null
+-        || a.widthSweep == null
+-        || a.widthSweep <= 0) {
++    if (this.job.board == null || a == null || a.widthSweep == null || a.widthSweep <= 0) {
+       return;
+     }
++    // A job stopped by its timeout still gets the sweep, within the scheduler's grace period: the
++    // widths are part of the result, and the sweep only re-shapes copper already laid.
++    boolean stopped = this.job.thread.isStopRequested();
+     long t0 = System.nanoTime();
+     String line =
+         WidthSweep.run(
+             this.job.board,
+             a.widthSweep,
+             a.widthSweepKeepoutUm != null ? a.widthSweepKeepoutUm : 2000.0,
+-            a.widthSweepMinClassUm != null ? a.widthSweepMinClassUm : 0.0);
++            a.widthSweepMinClassUm != null ? a.widthSweepMinClassUm : 0.0,
++            stopped ? 15.0 : 120.0);
+     this.job.logInfo(line + " seconds=" + Math.round((System.nanoTime() - t0) / 1e9));
+   }
+ 
+diff --git a/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java b/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
+index 59839a17..db2e95e0 100644
+--- a/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
++++ b/src/main/java/app/freerouting/autoroute/pipeline/WidthSweep.java
+@@ -9,7 +9,6 @@ import app.freerouting.board.model.structure.Unit;
+ import app.freerouting.board.searchtree.SearchTreeObject;
+ import app.freerouting.drc.AirLine;
+ import app.freerouting.drc.NetIncompletes;
+-import app.freerouting.geometry.planar.FloatPoint;
+ import app.freerouting.geometry.planar.IntBox;
+ import app.freerouting.geometry.planar.Point;
+ import app.freerouting.geometry.planar.Polyline;
+@@ -56,17 +55,23 @@ final class WidthSweep {
+   private int shoveKept;
+   private double shoveLengthUm;
+   private int keptOut;
++  private final long deadline;
++  private boolean outOfTime;
+ 
+-  private WidthSweep(RoutingBoard board, double keepoutUm, double minClassUm) {
++  private WidthSweep(RoutingBoard board, double keepoutUm, double minClassUm, double maxSeconds) {
+     this.board = board;
++    this.deadline = System.nanoTime() + (long) (maxSeconds * 1e9);
+     this.umPerUnit = board.communication.boardUnitSize(Unit.UM);
+     this.keepout = keepoutUm / umPerUnit;
+     this.minClassHalfWidth = minClassUm / umPerUnit / 2;
+   }
+ 
+-  /** Runs the sweep in {@code mode} (1 in place, 2 also with shove); returns the log line. */
+-  static String run(RoutingBoard board, int mode, double keepoutUm, double minClassUm) {
+-    WidthSweep sweep = new WidthSweep(board, keepoutUm, minClassUm);
++  /**
++   * Runs the sweep in {@code mode} (1 in place, 2 also with shove) for at most {@code maxSeconds}
++   * (the nets and traces not reached keep their widths); returns the log line.
++   */
++  static String run(RoutingBoard board, int mode, double keepoutUm, double minClassUm, double maxSeconds) {
++    WidthSweep sweep = new WidthSweep(board, keepoutUm, minClassUm, maxSeconds);
+     sweep.collectOpenAirlines();
+     sweep.plain();
+     if (mode >= 2) {
+@@ -93,7 +98,8 @@ final class WidthSweep {
+         + " kept_out_near_open="
+         + keptOut
+         + " open_airlines="
+-        + openAirlines.size();
++        + openAirlines.size()
++        + (outOfTime ? " stopped=time" : "");
+   }
+ 
+   private int[] classHalfWidths(int netNo) {
+@@ -180,9 +186,19 @@ final class WidthSweep {
+     return best;
+   }
+ 
++  private boolean timeUp() {
++    if (!outOfTime && System.nanoTime() > deadline) {
++      outOfTime = true;
++    }
++    return outOfTime;
++  }
++
+   private void plain() {
+     Map<Integer, List<PolylineTrace>> byNet = narrowTraces();
+     for (Map.Entry<Integer, List<PolylineTrace>> e : byNet.entrySet()) {
++      if (timeUp()) {
++        return;
++      }
+       for (PolylineTrace t : e.getValue()) {
+         if (nearOpen(t)) {
+           keptOut++;
+@@ -203,6 +219,9 @@ final class WidthSweep {
+       List<PolylineTrace> traces = new ArrayList<>(e.getValue());
+       traces.sort(Comparator.comparingDouble(t -> -t.getLength()));
+       for (PolylineTrace trace : traces) {
++        if (timeUp()) {
++          break;
++        }
+         if (!trace.isOnTheBoard() || nearOpen(trace)) {
+           continue;
+         }
+@@ -303,8 +322,4 @@ final class WidthSweep {
+     return count;
+   }
+ 
+-  @SuppressWarnings("unused")
+-  private static FloatPoint mid(FloatPoint a, FloatPoint b) {
+-    return a.middlePoint(b);
+-  }
+ }
+-- 
+2.43.0
+

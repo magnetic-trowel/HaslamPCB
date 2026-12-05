@@ -1,0 +1,125 @@
+{
+ "arm": "rw",
+ "board": "buck_tssop",
+ "seed": 2,
+ "time_s": 120.0,
+ "rc": 0,
+ "wall_s": 18.7,
+ "command": "env HASLAM_BRIDGE_FREEROUTING=$HOME/.cache/haslambench/haslam-freerouting-fork-lab-ws/bin/freerouting HASLAM_FR_EXTRA=\"autorouter.neck_rewiden=true\" /home/user/HaslamPCB/haslam/.venv/bin/python -m haslam.route.cli route /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/rw/buck_tssop/s2/in/buck_tssop.kicad_pcb /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/rw/buck_tssop/s2/board.kicad_pcb --seed 2 --time 120 --report /home/user/HaslamPCB/tools/research/routing/power_width_bench/results/rw/buck_tssop/s2/report.json",
+ "unrouted": 0,
+ "errors": {},
+ "warnings": {
+  "silk_overlap": 3,
+  "silk_over_copper": 5
+ },
+ "n_errors": 0,
+ "width_check": {
+  "fail": [],
+  "short_mm": {
+   "GND": 0.0,
+   "SW": 0.5,
+   "VIN": 0.25,
+   "VOUT": 0.5
+  }
+ },
+ "tombstone": {
+  "checked": 8,
+  "warnings": 6,
+  "refs": [
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "R1",
+   "R2"
+  ]
+ },
+ "tombstone_physics": {
+  "warnings": 6,
+  "refs": [
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "R1",
+   "R2"
+  ]
+ },
+ "balance": {
+  "parts": 12,
+  "ratio_warnings": 7,
+  "physics_warnings": 4,
+  "ramp": 3.0,
+  "ramp_from": "undeclared: J-STD-020 maximum ramp-up",
+  "physics_refs": [
+   "C5",
+   "C6",
+   "C8",
+   "R3"
+  ],
+  "worst_ratio": 1.473,
+  "physics_at_1": 0,
+  "physics_at_2": 0,
+  "physics_at_3": 4
+ },
+ "nets": {
+  "GND": {
+   "w_class": 1.5,
+   "routed_mm": 19.59,
+   "narrow_mm": 1.0,
+   "neck_mm": 0.0,
+   "beyond_mm": 0.0,
+   "share_neck": null,
+   "deficit": 0.037609219662755156,
+   "min_width": 0.3998,
+   "pads": 17
+  },
+  "SW": {
+   "w_class": 2.0,
+   "routed_mm": 16.94,
+   "narrow_mm": 4.84,
+   "neck_mm": 1.0,
+   "beyond_mm": 8.23,
+   "share_neck": 0.12157063977856702,
+   "deficit": 0.2277053580175572,
+   "min_width": 0.39,
+   "pads": 5
+  },
+  "VIN": {
+   "w_class": 1.5,
+   "routed_mm": 21.89,
+   "narrow_mm": 3.6,
+   "neck_mm": 0.5,
+   "beyond_mm": 8.5,
+   "share_neck": 0.058818071709746435,
+   "deficit": 0.10102949332447637,
+   "min_width": 0.39,
+   "pads": 7
+  },
+  "VOUT": {
+   "w_class": 2.0,
+   "routed_mm": 49.17,
+   "narrow_mm": 11.12,
+   "neck_mm": 7.32,
+   "beyond_mm": 34.47,
+   "share_neck": 0.2124192136681404,
+   "deficit": 0.1685487034595155,
+   "min_width": 0.127,
+   "pads": 5
+  }
+ },
+ "pooled": {
+  "share_neck": 0.17231764842981434,
+  "deficit": 0.14027732008280003,
+  "share_x": 0.17231764842981434
+ },
+ "land_entry": {
+  "lands": 16,
+  "entry_mm": 24.37,
+  "poured": 2
+ },
+ "neck_mm_total": 8.82,
+ "narrow_mm_total": 20.56,
+ "start_necked": null,
+ "status": "ok"
+}
