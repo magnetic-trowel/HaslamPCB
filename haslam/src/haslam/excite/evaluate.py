@@ -10,8 +10,11 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
 import sys
+import tempfile
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -37,6 +40,60 @@ def _vin_net(bd, brief, st):
     nets.discard(st.get("sw"))
     nets.discard(None)
     return min(nets, default=None)          # a set: the first by name, not by hash (a coupled inductor has more)
+
+
+RULE_EXTS = (".kicad_pro", ".kicad_dru")       # the project files that carry a board's design rules
+
+
+def _rule_files(stem):
+    """The project files of board path stem `stem` (a Path without suffix) that exist."""
+    return [stem.with_suffix(e) for e in RULE_EXTS if stem.with_suffix(e).exists()]
+
+
+def project_rules(path, project=None):
+    """Where a board's design rules come from: dict(source, files, note). files: project files to put beside a copy
+    of the board (empty: use the board as it is). In order:
+    - `project` given: a .kicad_pro / .kicad_dru (its stem's pair), or a folder holding board.kicad_pro (else the one
+      .kicad_pro in it);
+    - the board's own (<stem>.kicad_pro / .kicad_dru beside it): nothing to do;
+    - the harness's task folder: one in/board.kicad_pro beside the board or one folder below it (a method's output
+      next to its task, as haslambench and restart.py lay them out; the harness scores the output with it);
+    - none: KiCad's default rules, said in a note. Zone fills (clearance, minimum width, thermal relief) and so DC
+      continuity follow these rules: on its defaults a pour the project connects can refill as islands (pst-m3's canhat
+      r0 output: +3V3 in three pieces on the defaults, one under the project's 0.15 mm clearance)."""
+    p = Path(path)
+    if project:
+        q = Path(project)
+        if q.is_dir():
+            pros = [q / "board.kicad_pro"] if (q / "board.kicad_pro").exists() else sorted(q.glob("*.kicad_pro"))
+            if len(pros) != 1:
+                raise ValueError(f"project {project}: {len(pros)} .kicad_pro files; name one")
+            q = pros[0]
+        files = _rule_files(q.with_suffix(""))
+        if not files:
+            raise ValueError(f"project {project}: no {' or '.join(RULE_EXTS)}")
+        return dict(source="given", files=files, note=f"rules: the project {q.with_suffix('')} (given)")
+    if _rule_files(p.with_suffix("")):
+        return dict(source="board", files=[], note=None)
+    cands = [c for c in [p.parent / "in" / "board.kicad_pro"] + sorted(p.parent.glob("*/in/board.kicad_pro")) if c.exists()]
+    if len(cands) == 1:
+        return dict(source="task", files=_rule_files(cands[0].with_suffix("")),
+                    note=f"rules: the task folder's project {cands[0]} (as the harness scores this output)")
+    return dict(source="defaults", files=[],
+                note="rules: KiCad's defaults: no .kicad_pro/.kicad_dru beside the board"
+                     + (f" ({len(cands)} task folders beside it: ambiguous)" if cands else "")
+                     + " and none given (evaluate(project=...), --project); zone fills and DC continuity may differ from "
+                       "the board's own rules")
+
+
+def with_rules(path, files, folder):
+    """A copy of board `path` in `folder` as board.kicad_pcb with the project files `files` beside it (board.<ext>):
+    every reader (KiCad's refill, haslam's rule reader) then sees the board's own rules. Returns the copy's path."""
+    dst = Path(folder) / "board.kicad_pcb"
+    shutil.copy2(path, dst)
+    for f in files:
+        shutil.copy2(f, dst.with_suffix(Path(f).suffix))
+    return str(dst)
 
 
 def ledger_for(bd, brief, srcs, intent=None):
@@ -166,7 +223,7 @@ def coarsen_pitch(window, pitch, n_layers, max_cells):
 
 def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=None, log=print, lumped=True,
              intent=None, n_corners=16, seed=0, dc=True, max_cells=None, cells=True, cell_pitch=None, cell_skin=True,
-             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None):
+             drc=None, scope=None, add_parts=(), remove_parts=(), edits=(), sources=None, project=None):
     """Every harm of a laid-out board, across the parameters' intervals.
 
     Each aggressor's pattern is solved in two bands: its switching fundamental (current split by the
@@ -192,6 +249,13 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     loops = scope == "losses"
     from .beliefs import board_facts
     intent = board_facts(intent, path)
+    # the board's own design rules (zone clearances and minimum widths decide whether a fill connects): its project
+    # files, wherever they are (with_project); without them KiCad refills on its defaults
+    rules = project_rules(path, project)
+    src_path, workdir = path, None
+    if rules["files"]:
+        workdir = tempfile.TemporaryDirectory(prefix="haslam-eval-")        # removed when evaluate returns
+        path = with_rules(path, rules["files"], workdir.name)
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
     from haslam.em import solve as ES
@@ -345,7 +409,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             del last[sn]
     if lumped:
         lcu = _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log)
-    notes = ([pitch_note] if pitch_note else []) + list(mesh_notes)
+    notes = ([pitch_note] if pitch_note else []) + list(mesh_notes) + ([rules["note"]] if rules.get("note") else [])
     if stack_text:
         notes.append(stack_text)
         bd.assumptions.append(stack_text)
@@ -364,7 +428,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             notes.append(f"{s.name}: pads outside the copper model ({', '.join(out_[:6])}): its harms are not computed")
             uncomputed.append(s.name)
     # a cell whose loop member KiCad's DRC lists as unconnected: open, whatever loop the remaining copper closes
-    drc_rep, drc_src = load_drc(path, drc)
+    drc_rep, drc_src = load_drc(src_path, drc)
     for name, where in drc_open_cells(drc_rep, brief, srcs).items():
         if name in uncomputed:
             continue
@@ -578,7 +642,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         sys_dc = {}                          # built by the first solve that needs it (_dc_system)
         harms += _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, log, obs_out=observations,
                            system=sys_dc)
-        if (dcp.loads or dcp.self_loads) and not any(n.startswith(("DC: copper open", DC_UNBALANCED)) for n in notes):
+        # the heat band runs on the rails the DC band computed (an open rail's loads left out, DC_OPEN_RAILS)
+        if (dcp.loads or dcp.self_loads) and not any(n.startswith(("DC: copper open", DC_UNBALANCED))
+                                                     and not n.startswith(DC_OPEN_RAILS) for n in notes):
             # part temperatures from the board's own heat flow, and each part's loss (haslam.excite.heat)
             from . import heat as HT
             harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, [0.0] * ncp, notes,
@@ -681,9 +747,11 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if bad:
         notes.append(f"{len(bad)} observation(s) fail their type, marked invalid and left unpriced (haslam.excite.quantity): "
                      + "; ".join(ob["invalid_why"] for ob in bad[:8]) + (" ..." if len(bad) > 8 else ""))
-    return dict(board=path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
+    return dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
                 ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
+                rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,
                 open_cells=[dict(source=k, why=v) for k, v in sorted(open_cells.items())], cells=cell_rows, drc=drc_src,
                 scope=scope,
@@ -953,6 +1021,102 @@ def print_total(t):
 # the DC band's notes that void the score: an open flow, or load/source currents left out of the copper
 DC_UNBALANCED = "DC: the plan's current does not balance"
 DC_VOID = ("DC: copper open", "DC: pads outside the copper model", DC_UNBALANCED)
+# copper open on some rails only: their loads are left out and the other rails computed (the note starts with
+# "DC: copper open", so the total stays incomplete); the band is dropped whole only when no load is left
+DC_OPEN_RAILS = "DC: copper open on"
+OPEN_PASSES = 8          # solves at most: each pass leaves out the loads of the open pieces it found
+
+
+def _source_pads(dcp, net_of):
+    """{pad: net} of the feeds' pads where current enters or leaves a rail from its source: outputs, entries and
+    grounds."""
+    out = {}
+    for r, f in dcp.feeds.items():
+        for t in (f.get("out") or []) + (f.get("entry") or []) + (f.get("gnd") or []):
+            if net_of.get(t):
+                out[t] = net_of[t]
+    return out
+
+
+def joined_pieces(dcp, info, net_of, injs):
+    """Groups of open copper pieces that a source joins off the board: [[(piece terms, its source pads), ...]].
+    A group is the open pieces of one net that each hold source pads of that net (a connector's or module's pins on
+    one rail or ground, each pin in its own piece of the board's copper) when their imbalances cancel at every
+    corner: the source's current is right, only its split over its pads (equal, by pad) is not. cmnybo chip-lcd-dip:
+    its CHIP module's +3V3 pins P1.5 and P1.49 each reach one half of the board's +3V3, its ground pins P1.12 and P1.39
+    a piece of ground of their own; the DC band was void as copper open."""
+    src = _source_pads(dcp, net_of)
+    by = {}
+    for isl in info.get("open_islands") or []:
+        nets = frozenset(net_of.get(t) for t in isl["terms"])
+        S = [t for t in isl["terms"] if src.get(t) in nets]
+        if S and len(nets) == 1:
+            by.setdefault(nets, []).append((tuple(isl["terms"]), tuple(S)))
+    out = []
+    for g in by.values():
+        if len(g) < 2:
+            continue
+        ok = True
+        for inj in injs:
+            tot = sum(inj.get(t, 0.0) for terms, _ in g for t in terms)
+            big = max((abs(v) for v in inj.values()), default=1.0) or 1.0
+            ok &= abs(tot) <= 1e-6 * big
+        if ok:
+            out.append(g)
+    return out
+
+
+def rejoin(inj, joined):
+    """inj with each joined piece's source pads carrying that piece's own net demand (joined_pieces): the source's
+    total is unchanged (the group's imbalances cancel)."""
+    if not joined:
+        return inj
+    inj = dict(inj)
+    for g in joined:
+        for terms, S in g:
+            d = -sum(inj.get(t, 0.0) for t in terms)
+            for t in S:
+                inj[t] = inj.get(t, 0.0) + d / len(S)
+    return inj
+
+
+def open_loads(dcp, info, net_of):
+    """(loads, rails) an open DC solve leaves out. An open piece of copper that holds none of its rail's source pads
+    (the feed's output, or for a ground piece the feeds' ground pads) is cut off its source: the loads with a pad in
+    it are left out, and so are the loads on rails fed from it (a regulator whose input pad lies in it). The loads
+    in the source's own piece stay (their current then balances there). Without such a piece, every load on the
+    open pieces' rails (on them, fed from them or returning into them) is left out. ([], []) when none: the band
+    is then not computed."""
+    src = {}                                    # pad -> rails it sources (feed outputs; feed grounds for grounds)
+    for r, f in dcp.feeds.items():
+        for t in (f.get("out") or []) + (f.get("entry") or []):
+            src.setdefault(t, set()).add(r)
+        for t in f.get("gnd") or []:
+            src.setdefault(t, set()).add(net_of.get(t))
+    cut, fed_from = set(), set()                # pads in pieces cut off their source; rails whose feed input is cut
+    for isl in info.get("open_islands") or []:
+        ts = set(isl["terms"])
+        if any(src.get(t, set()) & {net_of.get(t)} for t in ts):
+            continue
+        cut |= ts
+        fed_from |= {r for r, f in dcp.feeds.items() if ts & set(f.get("inp") or [])}
+    out = []
+    if cut or fed_from:
+        for ld in dcp.loads:
+            chain = set(DC._chain(dcp, ld["rail"]))
+            if cut & (set(ld.get("sup") or []) | set(ld.get("gnd") or [])) or chain & fed_from:
+                out.append(ld)
+    if not out:
+        terms = {t for isl in info.get("open_islands") or [] for t in isl["terms"]}
+        nets = {net_of.get(t) for t in terms} - {None} - set(dcp.grounds)
+        bad = {n for n in nets if n in dcp.feeds or any(ld["rail"] == n for ld in dcp.loads)}
+        for ld in dcp.loads:
+            chain = set(DC._chain(dcp, ld["rail"])) | {ld["rail"]} | ({ld["ret"]} if ld.get("ret") else set())
+            # a ground piece that holds a source's ground pad too (a connector's return split from its loads'):
+            # the loads returning into it
+            if chain & bad or terms & set(ld.get("gnd") or []):
+                out.append(ld)
+    return out, sorted({ld["rail"] for ld in out})
 
 
 def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, log, ac_copper=None, obs_out=None,
@@ -974,35 +1138,72 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
                 cv[s.name] = {k[1]: v for k, v in cps[s.name][c].items()}
         cvs.append(cv)
     m = bm.m
-    raw, bad = [], []
-    for cv in cvs:
-        lost = []
-        raw.append(DC.injections(dcp, cv, lost))
-        bad += [x for x in DC.imbalance(dcp, raw[-1], lost) if x not in bad]
-    if bad:
-        # a plan whose current does not balance is no power flow: the solve would call it open copper (or absorb a
-        # small error as a cut-off pad). Said as what it is, and the band is not computed
-        notes.append(f"{DC_UNBALANCED}: {'; '.join(bad[:4])}{'; ...' if len(bad) > 4 else ''}: the DC band is not computed")
-        return []
-    out_ = sorted({p for inj in raw for p in inj if p not in m.terminals})
-    if out_:
-        notes.append(f"DC: pads outside the copper model ({', '.join(out_[:6])}): their currents are left out")
-    injs = [{p: a for p, a in inj.items() if p in m.terminals} for inj in raw]
     net_of = {f"{fp.ref}.{p.number}": p.net for fp in b.footprints for p in fp.pads}
-    if not any(injs):
-        notes.append("DC: no rail with a source and a load; the DC band is empty")
-        return []
-    t_band = time.time()
-    res = ES.potentials_many(m, injs, 0.0, net=net_dc, op=op_dc, light=True,
-                             system=_dc_system(system, op_dc) if isinstance(system, dict) else system)
-    log("solver: " + _solver_line(_solver_row(0.0, res, time.time() - t_band, band="dc")))
-    trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
-    loss, drops, heat = [], {}, []
-    for c, (V, info) in enumerate(res):
-        if V is None:
+    dcp.open_rails = {}
+    dcp.joined = []           # groups of copper pieces joined only inside their source part (joined_pieces)
+    for _ in range(OPEN_PASSES):
+        raw, bad = [], []
+        for cv in cvs:
+            lost = []
+            raw.append(DC.injections(dcp, cv, lost))
+            bad += [x for x in DC.imbalance(dcp, raw[-1], lost) if x not in bad]
+        if bad:
+            # a plan whose current does not balance is no power flow: the solve would call it open copper (or absorb a
+            # small error as a cut-off pad). Said as what it is, and the band is not computed
+            notes.append(f"{DC_UNBALANCED}: {'; '.join(bad[:4])}{'; ...' if len(bad) > 4 else ''}: the DC band is not "
+                         f"computed")
+            return []
+        out_ = sorted({p for inj in raw for p in inj if p not in m.terminals})
+        if out_ and not dcp.open_rails:
+            notes.append(f"DC: pads outside the copper model ({', '.join(out_[:6])}): their currents are left out")
+        injs = [rejoin(inj, dcp.joined) for inj in ({p: a for p, a in inj.items() if p in m.terminals} for inj in raw)]
+        if not any(injs):
+            notes.append("DC: no rail with a source and a load" + (" left (every rail is open)" if dcp.open_rails else "")
+                         + "; the DC band is empty")
+            return []
+        t_band = time.time()
+        res = ES.potentials_many(m, injs, 0.0, net=net_dc, op=op_dc, light=True,
+                                 system=_dc_system(system, op_dc) if isinstance(system, dict) else system)
+        log("solver: " + _solver_line(_solver_row(0.0, res, time.time() - t_band, band="dc")))
+        info = next((i for V, i in res if V is None), None)
+        if info is None:
+            break
+        # a source whose pads on one net lie in separate pieces of copper (a connector's or module's pins joined only
+        # inside it, off the board): each piece takes its own loads' current from its pads; solved again
+        new = joined_pieces(dcp, info, net_of, injs)
+        if new:
+            dcp.joined += new
+            for g in new:
+                pads = [t for _, S in g for t in S]
+                notes.append(f"DC: {'/'.join(sorted({net_of.get(t, '?') for t in pads}))} reaches the board in "
+                             f"{len(g)} pieces of copper at the source pads {', '.join(pads[:6])}"
+                             f"{', ...' if len(pads) > 6 else ''}, joined only inside "
+                             f"{', '.join(sorted({t.rsplit('.', 1)[0] for t in pads}))} (off the board): each piece "
+                             f"takes its own loads' current from its pads")
+            continue
+        # copper open on some rails (an unrouted connection, a fill island): the loads whose current has no way
+        # through it are left out and the rest of the board is solved again; one open rail no longer voids the DC
+        # and heat bands of every other rail (the total stays incomplete: the open rail's harms are missing)
+        drop, rails = open_loads(dcp, info, net_of)
+        if not drop:
             notes.append(f"DC: copper open: {open_note(info, net_of)} (unrouted, or a path "
                          f"only through a part that is open at DC): the DC band is not computed")
             return []
+        for r in rails:
+            dcp.open_rails.setdefault(r, dict(note=open_note(info, net_of), loads=[]))
+        for ld in drop:
+            dcp.open_rails.setdefault(ld["rail"], dict(note=open_note(info, net_of), loads=[]))["loads"].append(
+                f"{ld['ref']}@{ld['rail']}")
+        dcp.loads = [ld for ld in dcp.loads if not any(ld is x for x in drop)]
+        notes.append(f"{DC_OPEN_RAILS} {', '.join(rails)}: {open_note(info, net_of)} (unrouted, or a path only through a "
+                     f"part that is open at DC): {', '.join(sorted({ld['ref'] + '@' + ld['rail'] for ld in drop}))} "
+                     f"left out of the DC and heat bands; the other rails are computed")
+    else:
+        notes.append(f"DC: copper open after {OPEN_PASSES} passes: the DC band is not computed")
+        return []
+    trk = DC.track_currents(bm, b.tracks, net_dc, nets=set(dcp.feeds) | set(dcp.grounds))
+    loss, drops, heat = [], {}, []
+    for c, (V, info) in enumerate(res):
         ob = DC.observe(dcp, cvs[c], V, info, tracks=trk)
         if ac_copper is not None:
             u_, P_, bud = ob["loss"]
@@ -1442,6 +1643,9 @@ def main(argv=None):
     ap.add_argument("--no-lumped", action="store_true", help="copper only, with the circuit's ideal-copper split")
     ap.add_argument("--intent", help="operating facts (JSON: operating conditions, part facts, requirements), or a "
                     "haslam.intent/1 document that carries them")
+    ap.add_argument("--project", help="the board's project (.kicad_pro / .kicad_dru, or a folder holding them) when they are "
+                    "not beside it: its design rules decide the zone fills (default: beside the board, else the task "
+                    "folder's in/board.kicad_pro, else KiCad's defaults, said in a note)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--cell-pitch", type=float, default=None,
                     help="pitch (mm) of each switching cell's window solve (default haslam.excite.hotloop.CELL_PITCH)")
@@ -1480,7 +1684,7 @@ def main(argv=None):
                  lumped=not a.no_lumped, intent=facts, seed=a.seed,
                  max_cells=int(a.max_cells) if a.max_cells else None, cells=not a.no_cells, cell_pitch=a.cell_pitch,
                  cell_skin=not a.no_cell_skin, drc=False if a.no_drc else a.drc, scope=a.scope,
-                 add_parts=a.add_part, remove_parts=a.remove_part, edits=a.edit, sources=a.sources)
+                 add_parts=a.add_part, remove_parts=a.remove_part, edits=a.edit, sources=a.sources, project=a.project)
     print_total(r["total"])
     print("assumptions:")
     for p in r["ledger"]:
