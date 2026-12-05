@@ -268,20 +268,26 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
              c("margin, lossy", 0.060, 0.50, 2.0), c("dominated", 0.030, 0.97, 2.5)]
     fr = SI.non_dominated(cands)
     assert [x["module"] for x in fr] == ["low-loss, over the bound", "balanced", "margin, lossy"]
+    # the pick as built decides on watts alone and says so; the other objectives are reported, not decided on
     i, rep = SI.pick(fr)
+    assert fr[i]["module"] == "low-loss, over the bound" and rep["pick_axes"] == ["W"]
+    assert "u.overshoot" in rep["reported_axes"] and rep["over_bound"] == {"u.overshoot": 1.3}
+    assert rep["runner_up"]["delta"]["W"] == pytest.approx(0.010) and 0.5 <= rep["runner_up"]["p_pick_holds"] <= 1.0
+    # every objective (axes=None): the reference-point choice
+    i, rep = SI.pick(fr, axes=None)
     assert fr[i]["module"] == "balanced" and rep["aspiration"]["u.overshoot"] == 1.0
     assert "displaced" in rep["flat"] and rep["scale_of"]["u.overshoot"] == "its bound"
     assert rep["vs_lowest_watts"]["pays_W"] == pytest.approx(0.010) and rep["vs_lowest_watts"]["gains"]["u.overshoot"] == pytest.approx(0.35)
     assert 0.5 <= rep["runner_up"]["p_pick_holds"] <= 1.0
     # the intent can move the aspirations: more overshoot margin wanted, 60 mW accepted for it
-    i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W": 0.060})
+    i, rep = SI.pick(fr, {"u.overshoot": 0.5, "W": 0.060}, axes=None)
     assert fr[i]["module"] == "margin, lossy"
     # no candidate inside a limit: the shared excess is no reason to choose among them, and it is said
     over = [c("a", 0.010, 2.4, 2.0), c("b", 0.011, 2.1, 2.0)]
-    i, rep = SI.pick(over)
+    i, rep = SI.pick(over, axes=None)
     assert rep["no_candidate_inside"] == {"u.overshoot": 2.1} and rep["aspiration"]["u.overshoot"] == 2.1
     # a disagreement point (what the board gets without the stage) scales the watts
-    i, rep = SI.pick(fr, disagreement={"W.stage": 0.5, "u.overshoot": 5.0, "displaced": 0.0, "_state": "ok"})
+    i, rep = SI.pick(fr, disagreement={"W.stage": 0.5, "u.overshoot": 5.0, "displaced": 0.0, "_state": "ok"}, axes=None)
     assert rep["scale"] == "disagreement point" and rep["scale_of"]["W"].startswith("disagreement")
     assert fr[i]["module"] == "balanced" and rep["span"]["W"] == pytest.approx(0.49)
     # point estimates decide: a difference within the judge's noise is still the better guess
@@ -359,7 +365,7 @@ def test_feed_copper_is_a_freedom_with_its_own_objectives():
     by = {}
     for c in fr["front"]:
         by.setdefault(c["feed_mode"], []).append(c)
-    assert set(by) >= {"track", "need"}
+    assert set(by) >= {"track", "need"} and SI.FEED_BUILT == ("need",)
     lo = lambda m, k: min(c["obj"][k] for c in by[m])
     assert lo("need", "W.feed") < lo("track", "W.feed") and lo("need", "area") > lo("track", "area")
     assert SI.feed_width("track", 3.0, 10.0, 0.2) == 0.2 < SI.feed_width("need", 3.0, 10.0, 0.2) < SI.feed_width("full", 3.0, 10.0, 0.2) == 10.0

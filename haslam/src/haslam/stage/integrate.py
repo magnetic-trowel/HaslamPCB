@@ -565,7 +565,10 @@ class StagePose:
                            math.hypot(i, j) * FIT_STEP_MM + (0.0 if dr == 0.0 else 1e-6))
 
 
-FEED_MODES = ("track", "need", "full")
+FEED_MODES = ("track", "need", "full")   # what feed_width knows (m3_effects.py measures all three)
+FEED_BUILT = ("need",)                   # what the pipeline lays with stage_feed_copper: the width the current needs
+#                                          (the evaluator's own track heating limit); a wider strip is a trade of
+#                                          watts against copper area whose price is not measured, and is not built
 
 
 def feed_width(mode, amp, length, w_class, pads=0.0):
@@ -721,8 +724,22 @@ def shortlist(fr, k):
     return [fr[i] for i in take]
 
 
-def pick(fr, aspirations=None, disagreement=None):
-    """The choice on a front, as a step of its own: (index, report). haslam.stage.front.pick in its pick space
+PICK_AXES = ("W",)       # what the pick decides on today: watts (stage + feed). See pick.
+
+
+def pick(fr, aspirations=None, disagreement=None, axes=PICK_AXES):
+    """The choice on a front, as a step of its own: (index, report).
+
+    Today the pick decides on watts alone (axes = PICK_AXES: W = W.stage + W.feed, the stage's judged watts and
+    the feed loss at the pose): the candidate of least watts. Every limit's u, the copper area and the displaced
+    routing are carried on each candidate and reported with the front, but they are not pick axes: the price of
+    area and displaced routing is not measured yet (and with them as axes the pick gave up 18-79 mW of feed loss
+    for area on one smoke board), and no variant-level limit differed enough to be decided on a board not yet
+    routed. So the pick is no more than "least stage + feed watts among the legal candidates"; the report shows
+    what that leaves on the table (each limit over its bound, the neighbours' trades). axes=None: every objective,
+    the full reference-point choice described next.
+
+    haslam.stage.front.pick in its pick space
     (front.pick_space: the watt terms as one axis W, here W.stage + W.feed; each limit apart; area; displaced): the
     reference-point choice (achievement scalarizing function, augmented Chebyshev). Each limit is scaled by its
     bound and aspired to at its bound, or at the best any candidate reaches where none is inside it
@@ -744,15 +761,19 @@ def pick(fr, aspirations=None, disagreement=None):
     if disagreement:        # its numbers only (a record may carry notes beside them)
         d = F.pick_space({k: float(v) for k, v in disagreement.items()
                           if not k.startswith("_") and isinstance(v, (int, float)) and not isinstance(v, bool)})
-    keys = F.keys_of(pts + ([d] if d else []))
-    asp, outside = F.limit_aspirations(pts, keys)
-    asp.update(aspirations or {})
+    all_keys = F.keys_of(pts + ([d] if d else []))
+    keys = [k for k in all_keys if axes is None or k in axes] or all_keys
+    asp, outside = F.limit_aspirations(pts, all_keys)
+    asp = {k: v for k, v in asp.items() if k in keys}
+    asp.update({k: v for k, v in (aspirations or {}).items() if k in keys})
     i, det = F.pick(pts, asp, keys, disagreement=d)
-    kn = F.knee(pts, keys)
-    rep = dict(rule="reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
-                    "and displaced routing on " + det["scale"],
-               **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, keys),
-               no_candidate_inside=outside, interaction_axes=sorted(k for k in keys if interaction(k)),
+    kn = F.knee(pts, all_keys)
+    rep = dict(rule=("least watts (stage + feed) among the legal candidates; limits, area and displaced routing are "
+                     "reported per candidate, not decided on (the area price is not measured)") if axes is not None else
+               ("reference point (augmented Chebyshev) in front.pick_space; limits on their bounds; watts, area "
+                "and displaced routing on " + det["scale"]), pick_axes=keys, reported_axes=[k for k in all_keys if k not in keys],
+               **det, knee=kn, knee_same_as_pick=kn == i, neighbours=F.neighbours(pts, i, all_keys),
+               no_candidate_inside=outside, interaction_axes=sorted(k for k in all_keys if interaction(k)),
                over_bound={k: v for k, v in pts[i].items() if k.startswith("u.") and v is not None and v > 1.0})
     live = [k for k in keys if k in det["span"]]
     val = lambda p: (lambda s_: (max(s_) + F.RHO * sum(s_)) if s_ else 0.0)(
@@ -762,13 +783,13 @@ def pick(fr, aspirations=None, disagreement=None):
         ru = order[1] if order[0] == i else order[0]
         rep["runner_up"] = dict(index=ru, p_pick_holds=F.p_pick_holds(pts, i, [pts[ru]], det["aspiration"], keys,
                                                                     det["span"])[0],
-                                delta={k: F._v(pts[ru], k) - F._v(pts[i], k) for k in keys})
-    if "W" in keys:
+                                delta={k: F._v(pts[ru], k) - F._v(pts[i], k) for k in all_keys})
+    if "W" in all_keys:
         lw = min(range(len(pts)), key=lambda q: F._v(pts[q], "W"))
         rep["vs_lowest_watts"] = dict(index=lw, same=lw == i,
                                       pays_W=F._v(pts[i], "W") - F._v(pts[lw], "W"),
                                       pays_share=(F._v(pts[i], "W") / F._v(pts[lw], "W") - 1.0) if F._v(pts[lw], "W") else None,
-                                      gains={k: F._v(pts[lw], k) - F._v(pts[i], k) for k in keys if k != "W"})
+                                      gains={k: F._v(pts[lw], k) - F._v(pts[i], k) for k in all_keys if k != "W"})
     return i, rep
 
 

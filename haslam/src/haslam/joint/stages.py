@@ -89,6 +89,8 @@ STAGE_KEYS = frozenset({
     "stage_feed_copper",  # 1: the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
                           # soft feed pours from the held stage to its source and loads, integrate.feed_copper)
     "stage_disagreement", # JSON file {cell: {objective: value}}: the default flow's judged vector (the pick's scales)
+    "stage_modules_fallback",  # a second folder of stage modules: a cell none of whose stage_modules variants can be
+                          # held on the placed board takes these instead (reported: which menu, how many had a legal pose)
     "stage_judge",        # K > 0: K candidates spread along the front are held, placed around and judged by the
                           # evaluator before the pick (one cell; costs K placements and K evaluations)
     # evaluation
@@ -220,8 +222,11 @@ class HaslamStages:
             shutil.copy2(self.input, out)
             _project(self.input, out)
         rep = res.report
+        self._place_args = (seed, time_s)
         if smods:
             res = self._hold(out, smods, res, seed, time_s, opts, board, menu=menu)
+            if not self._stage_cells:           # no stage held: the default flow's own placement, not a perturbed one
+                res = self._default_placement(seed, time_s, out, "no stage is held")
             rep = res.report
         for h in rep.get("hazards") or []:
             if h.get("code") == "input_locked_errors":
@@ -248,6 +253,29 @@ class HaslamStages:
         if self.stage_report:                 # opt-in (M3): what the stage integration did at placement
             info["stage"] = self.stage_report
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
+
+    def _default_placement(self, seed, time_s, out, why):
+        """The placement the default flow makes of this input (no stage macro, no stated feed currents, no power
+        pull: exactly what the run would have placed without any stage setting), written to `out`. A run whose
+        stages are all dropped must not deliver a board placed around a stage that is not there (smoke: 485-647 mW
+        where the default flow gives 336-375)."""
+        from haslam.place.pipeline import place
+        opts = {k: v for k, v in self.opts.items() if not k.startswith("stage_") and k != "power_pull"}
+        if self.opts.get("budget_s") and "next_stage_s" not in opts:
+            opts["next_stage_s"] = max(0.0, float(self.opts["budget_s"]) - float(time_s))
+        t0 = clock_now()
+        res = place(self._load(self.input), seed=seed, time_s=time_s, physics=not self.opts.get("no_physics"), workers=1,
+                    log=lambda m: self.log(f"place (default flow): {m}"), edge_mate=bool(self.opts.get("edge_mate")),
+                    angle_step=self.opts.get("angle_step") or None, board_path=str(self.input), opts=opts)
+        if res.poses:
+            self._write_poses(self.input, out, res.poses)
+        else:
+            shutil.copy2(self.input, out)
+            _project(self.input, out)
+        self._stage_cells, self._stage_mods, self._stage_locks, self._stage_feed_modes = set(), [], set(), {}
+        self.stage_report["fallback"] = dict(why=why, placement="the default flow's own", seconds=round(clock_now() - t0, 1))
+        self.log(f"stage: {why}: the default flow's own placement")
+        return res
 
     def _hold(self, placed, mods, res, seed, time_s, opts, board, menu=None):
         """M3: each cell's stage held on the placed board (haslam.stage.integrate).
@@ -280,7 +308,7 @@ class HaslamStages:
         menu = menu or SI.menus(mods)
         b0 = self._load(placed)
         feeds = SI.feed_currents(b0, placed, mods)
-        modes = SI.FEED_MODES if self.opts.get("stage_feed_copper") else ("track",)
+        modes = SI.FEED_BUILT if self.opts.get("stage_feed_copper") else ("track",)
         K = int(self.opts.get("stage_judge") or 0)
         banned, why_not, cells_rep, state = {}, {}, {}, None
         dis = None                              # {cell: objective vector} of the default flow, for the pick's scales
@@ -291,11 +319,29 @@ class HaslamStages:
             except (OSError, ValueError) as e:
                 self.stage_report["disagreement_error"] = f"{type(e).__name__}: {e}"
 
+        fb_menu, menu_used = {}, {c: "stage_modules" for c in menu}
+        if self.opts.get("stage_modules_fallback"):
+            try:
+                fb_menu = SI.menus(SI.load_modules(SI.module_files(self.input, self.opts["stage_modules_fallback"])))
+            except Exception as e:  # noqa: BLE001 - reported: no fallback menu
+                self.stage_report["fallback_menu_error"] = f"{type(e).__name__}: {e}"
+        self.stage_report["menu"] = menu_used
+
         def decide():
-            """The composed pick of every cell, in turn: ([candidate], {cell: front})."""
+            """The composed pick of every cell, in turn: ([candidate], {cell: front}). A cell none of whose
+            variants has a legal pose here (or could be held) takes the fallback menu's variants instead."""
             picks, fronts, blocked = [], {}, None
-            for cell, vs in menu.items():
-                fr = SI.front(b0, {cell: vs}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+            for cell in list(menu):
+                fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+                if not fr["front"] and menu_used[cell] == "stage_modules" and fb_menu.get(cell):
+                    self.stage_report.setdefault("menu_legal", {})[cell] = dict(
+                        stage_modules=dict(variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]),
+                                           not_held=sorted(banned.get(cell) or ())))
+                    menu[cell], menu_used[cell] = fb_menu[cell], "stage_modules_fallback"
+                    lg(f"{cell}: no variant of the menu can be held here; the fallback menu ({len(fb_menu[cell])} variants)")
+                    fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+                self.stage_report.setdefault("menu_legal", {}).setdefault(cell, {})[menu_used[cell]] = dict(
+                    variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]))
                 fronts[cell] = fr
                 if not fr["front"]:
                     why_not[cell] = ["no candidate has a legal pose on this board"] + [
@@ -407,7 +453,7 @@ class HaslamStages:
                     break
                 picks, fronts = decide()                # without the variants that were not held
                 for cell, fr in fronts.items():
-                    cells_rep[cell].update(front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"),
+                    cells_rep.setdefault(cell, {}).update(front=[SI.public(c) for c in fr["front"]], pick=fr.get("pick"),
                                            variants=fr["variants"], considered=fr["considered"])
         except Exception as e:  # noqa: BLE001 - opt-in: a failed hold leaves the placed board as the default flow has it
             self.stage_report["hold_error"] = f"{type(e).__name__}: {e}"
@@ -542,9 +588,43 @@ class HaslamStages:
         new = best[1]
         n = SI.add_soft(new.board, new.board, self._stage_mods, extra=fzones)
         _project(self.input, new.board)
+        opened = self._stage_open(new.board)
+        if opened:              # a held stage whose own net KiCad finds open is not delivered as held
+            self.stage_report.update(rounds=rounds, open_after_routing=opened)
+            self.stage_report["summary"] = dict(self.stage_report.get("summary") or {}, held=0, delivered="default flow",
+                                                not_held={c: dict(why=[f"held, but open after routing: {', '.join(n_)}"])
+                                                          for c, n_ in opened.items()})
+            seed0, t_place = getattr(self, "_place_args", (seed, time_s))
+            out = self._path(0, "placed")
+            self._default_placement(seed0, t_place, out, "a held stage is open after routing")
+            b = self._load(out)
+            lay0 = Layout(board=str(out), poses=self._all_poses(b), info=dict(lay.info))
+            new = self.route(lay0, 0, seed, time_s)
+            new.info["stage"] = self.stage_report
+            return new
         self.stage_report.update(rounds=rounds, best_round=best[2], soft_zones=n)
         new.info["stage"] = self.stage_report
         return new
+
+    def _stage_open(self, board_path):
+        """{cell: [net]}: held cells whose own input, switch or output net KiCad's DRC (zone refill) finds unconnected
+        on the routed board (ground is left out: an open ground item elsewhere on the board is not the stage's)."""
+        from haslam.route import drc
+        from haslam.stage.legal import summarize
+        try:
+            d = self.wd / "it00" / "stage" / "open_check"
+            d.mkdir(parents=True, exist_ok=True)
+            _by_type, by_net, _u, _e = summarize(drc.run(str(board_path), str(d / "drc.json")))
+        except Exception as e:  # noqa: BLE001 - reported; without KiCad's verdict the board is delivered as routed
+            self.stage_report["open_check_error"] = f"{type(e).__name__}: {e}"
+            return {}
+        out = {}
+        for _f, m in self._stage_mods:
+            nets = [(m.get("nets") or {}).get(r) for r in ("vin", "sw", "vout")]
+            bad = sorted(n for n in nets if n and by_net.get(n))
+            if bad:
+                out[(m.get("source") or {}).get("cell")] = bad
+        return out
 
     def layout_from(self, board_path):
         """A Layout from a placed board (no loop placement: e.g. the human placement)."""
