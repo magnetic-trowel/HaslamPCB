@@ -1242,8 +1242,11 @@ class PhysRouter:
         for (kk, ks), wt in self.wts.items():
             if kk not in self.K or ks not in self.K:
                 continue
-            Kkx, Kky = self.K[kk][L]
-            Ksx, Ksy = self.K[ks][L]
+            # the pour's own current only: the layer's sheet current also holds the traces on it, and next to the
+            # trace whose return the pour carries the window took the trace's sign, the product with the pour's
+            # opposite return went negative and the cost was clamped to zero where a cut costs most
+            Kkx, Kky = (np.where(pour, a, 0.0) for a in self.K[kk][L])
+            Ksx, Ksy = (np.where(pour, a, 0.0) for a in self.K[ks][L])
             # an x move cuts the y-bars (current crossing it); its window runs along x
             wy_k = ndimage.uniform_filter1d(Kky, 2 * n0 + 1, axis=1) * (2 * n0 + 1)
             wy_s = ndimage.uniform_filter1d(Ksy, 2 * n0 + 1, axis=1) * (2 * n0 + 1)
