@@ -195,6 +195,9 @@ done
 if [ -f "$NL" ]; then
   PYTHONPATH=$SRC/haslam/src "$PY" "$SCRIPTS/width_check.py" "$OUT" "$NL" \
     ${WI:+--injections "$WI"} --json "$OUTD/eval/width.json" > "$OUTD/eval/width.txt" 2>&1 || true
+else
+  # say so: a board scored outside its build folder (EVAL_ONLY on a copy) silently had no width gate (FRICTION #99)
+  echo "width_check not run: no $NL (netlist.json must sit beside the input board)" | tee "$OUTD/eval/width.txt" >&2
 fi
 export PYTHONPATH=$SRC/haslam/src
 # HASLAM_EVAL=0 skips the physics evaluation (tens of minutes): size_search.py judges each size on DRC and width
