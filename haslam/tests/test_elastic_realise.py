@@ -306,7 +306,7 @@ def test_toy_is_legal_and_deterministic():
     assert check(d, dr1) == []
     s = stats(dr1, p)
     assert s["drawn"] + s["failed"] == len(p.bands) and s["drawn"] > 0
-    assert len(dr1.pushes) <= s["failed"]
+    assert len([q for q in dr1.pushes if not getattr(q, "borrowed", False)]) <= s["failed"]
     for i in dr1.failed:
         assert band_tracks(dr1, i) == []
 
@@ -363,9 +363,13 @@ def test_unplaceable_via_fails_its_band():
     wall = part("W", 10.0, 5.0, [(0, 0, 4.0, 4.0, "C", TH)])       # through copper: no via anywhere near
     d = design([a, b, wall], {"A": 0.25, "C": 0.25})
     v = ViaSite("A", 10.0, 5.0, 0.6, 0.3)
-    dr = realise(d, plan(band(d, "A", (0, 0), (1, 0), [("F.Cu", [(10.0, 5.0)]), ("B.Cu", [(10.0, 5.0)])], vias=[v])))
+    p = plan(band(d, "A", (0, 0), (1, 0), [("F.Cu", [(10.0, 5.0)]), ("B.Cu", [(10.0, 5.0)])], vias=[v]))
+    dr = realise(d, p, fallback=False)
     assert dr.failed == [0] and dr.tracks == [] and dr.vias == []
     assert len(dr.pushes) == 1 and dr.pushes[0].mm >= 0.05
+    assert (dr.pushes[0].a, dr.pushes[0].b) != (-1, -1)          # it names the wall that leaves no via room
+    dr = realise(d, p)                     # a hop finds a via spot off the wall
+    assert dr.failed == [] and check(d, dr) == [] and dr.stages[0] == "hopped"
 
 
 def test_gap_fits_one_fallback_goes_around():
@@ -386,9 +390,11 @@ def test_crossing_band_hops_over_drawn_copper():
     p = plan(band(d, "A", (0, 0), (1, 0), [("F.Cu", [])]), band(d, "B", (2, 0), (3, 0), [("F.Cu", [])]))
     dr = realise(d, p)
     assert dr.failed == [] and check(d, dr) == []
-    assert dr.stages == {0: "corridor", 1: "hopped"}
-    assert len(dr.vias) == 2 and dr.via_bands == [1, 1] and dr.via_origin == ["hop", "hop"]
-    assert {t["layer"] for t in band_tracks(dr, 1)} == {"F.Cu", "B.Cu"}
+    # one of the two crosses over by a hop (two new vias); with the other's lane kept, nothing is borrowed
+    hop = [i for i, st in dr.stages.items() if st == "hopped"]
+    assert len(hop) == 1 and dr.borrowed == []
+    assert len(dr.vias) == 2 and dr.via_bands == hop * 2 and dr.via_origin == ["hop", "hop"]
+    assert {t["layer"] for t in band_tracks(dr, hop[0])} == {"F.Cu", "B.Cu"}
     assert stats(dr, p)["added_vias"] == 2
     # without fallbacks the second band fails and leaves nothing
     dr2 = realise(d, p, fallback=False)
@@ -450,20 +456,23 @@ def test_thermal_spokes_stay_free():
     assert "starved" in {k[0] for k in check(d, straight)}
 
 
-def test_ripup_lets_a_failed_band_take_a_drawn_bands_place():
-    """One layer. A gap at y=8 fits one band; a far channel at the bottom only band A can reach. A is drawn first
-    through the gap; B fails; rip-up removes A, draws B through the gap, and A again by the channel."""
+def test_fallback_leaves_the_gap_to_the_band_that_needs_it():
+    """One layer. A gap at y=8 fits one band, both are planned through it; a far channel at the bottom only band A
+    can reach. Whichever comes first, the gap goes to B and A goes round by the channel: a fallback leaves an
+    undrawn band's lane alone while it has another way (no rip-up needed), and takes it only as the last resort."""
     top = part("T", 10.0, 3.825, [(0, 0, 2.0, 7.65, "W", SMD)])
     mid = part("M", 10.0, 12.925, [(0, 0, 2.0, 9.15, "W", SMD)])
     pads = [part("A1", 2.0, 12.0, [(0, 0, 0.6, 0.6, "A", SMD)]), part("A2", 18.0, 12.0, [(0, 0, 0.6, 0.6, "A", SMD)]),
             part("B1", 2.0, 4.0, [(0, 0, 0.6, 0.6, "B", SMD)]), part("B2", 18.0, 4.0, [(0, 0, 0.6, 0.6, "B", SMD)])]
     d = design(pads + [top, mid], {"A": 0.2, "B": 0.2, "W": 0.2}, H=20.0, layers=("F.Cu",))
     p = plan(band(d, "A", (0, 0), (1, 0), [("F.Cu", [(10.0, 8.0)])]), band(d, "B", (2, 0), (3, 0), [("F.Cu", [(10.0, 8.0)])]))
-    dr = realise(d, p, order=[0, 1])
-    assert dr.failed == [] and check(d, dr) == []
-    assert dr.ripped == 1 and dr.stages[1] == "ripped"
-    assert max(max(t["a"][1], t["b"][1]) for t in band_tracks(dr, 0)) > 17.0     # A went round by the channel
-    assert dr.pushes == []
+    for order in ([0, 1], [1, 0]):
+        dr = realise(d, p, order=order)
+        assert dr.failed == [] and check(d, dr) == []
+        assert dr.ripped == 0 and dr.stages[0] in ("widened", "hopped")
+        assert max(max(t["a"][1], t["b"][1]) for t in band_tracks(dr, 0)) > 17.0     # A went round by the channel
+        assert max(max(t["a"][1], t["b"][1]) for t in band_tracks(dr, 1)) < 9.0      # B through the gap
+    assert stats(dr, p)["borrowed"] >= 0
 
 
 def test_pour_island_is_stitched():
@@ -486,3 +495,115 @@ def test_pour_island_is_stitched():
     assert check(d, dr) == [] or {k[0] for k in check(d, dr)} <= {"starved"}
     from haslam.elastic.realise import pour_report
     assert pour_report(d, dr)["GND"]["island_pads"] == []
+
+
+# ---- the plan's sketch as room: order independence, lanes, vias, named pushes --------------------------------
+
+def _copper(dr):
+    return sorted((t["net"], t["layer"], tuple(round(v, 6) for v in t["a"] + t["b"]), t["width"])
+                  for t in dr.tracks)
+
+
+def test_two_bands_through_one_gap_same_copper_in_either_order():
+    """Two bands planned side by side through one gap (and round one corner of its wall) are drawn the same,
+    whichever is drawn first: each stays in its own room of the sketch, so neither takes the other's."""
+    d, _p = gap_design(1.2)
+    a = band(d, "A", (0, 0), (1, 0), [("F.Cu", [(10.0, 4.8)])])
+    b = band(d, "B", (2, 0), (3, 0), [("F.Cu", [(10.0, 5.2)])])
+    p = plan(a, b)
+    d1 = realise(d, p, order=[0, 1])
+    d2 = realise(d, p, order=[1, 0])
+    assert d1.failed == [] and d2.failed == [] and check(d, d1) == [] and check(d, d2) == []
+    assert _copper(d1) == _copper(d2)
+    assert d1.stages == {0: "corridor", 1: "corridor"}
+
+
+def test_corner_wrap_same_copper_in_either_order():
+    """Two nets round one corner of a wall, planned in lanes (inner, outer): whichever comes first, both are drawn
+    in their own corridors, the inner hugs the corner and the outer stays outside it at its planned distance (the
+    taut lines may differ by a little where the two drafts meet, which redraws the later one)."""
+    wall = part("W", 10.0, 3.0, [(0, 0, 4.0, 6.0, "W", SMD)])      # wall from y=0 to y=6, x 8..12
+    pads = [part("A1", 6.0, 4.0, [(0, 0, 0.6, 0.6, "A", SMD)]), part("A2", 14.0, 4.0, [(0, 0, 0.6, 0.6, "A", SMD)]),
+            part("B1", 4.0, 4.0, [(0, 0, 0.6, 0.6, "B", SMD)]), part("B2", 16.0, 4.0, [(0, 0, 0.6, 0.6, "B", SMD)])]
+    d = design(pads + [wall], {"A": 0.2, "B": 0.2, "W": 0.2}, H=12.0)
+    # inner A just below the wall (clearance 0.2 + half width 0.1), outer B one lane (0.4) and some slack further out
+    a = band(d, "A", (0, 0), (1, 0), [("F.Cu", [(8.0 - 0.3, 6.3), (12.0 + 0.3, 6.3)])])
+    b = band(d, "B", (2, 0), (3, 0), [("F.Cu", [(8.0 - 0.65, 6.75), (12.0 + 0.65, 6.75)])])
+    p = plan(a, b)
+    d1, d2 = realise(d, p, order=[0, 1]), realise(d, p, order=[1, 0])
+    assert d1.failed == [] and d2.failed == [] and check(d, d1) == [] and check(d, d2) == []
+    for dr in (d1, d2):
+        assert dr.stages == {0: "corridor", 1: "corridor"}
+        lowest_a = max(max(t["a"][1], t["b"][1]) for t in band_tracks(dr, 0))
+        assert lowest_a < 6.0 + 0.3 + 0.05                   # the inner band hugs the wall
+        lowest_b = max(max(t["a"][1], t["b"][1]) for t in band_tracks(dr, 1))
+        assert 6.7 - 1e-6 < lowest_b < 6.8                   # the outer one at its lane
+
+
+def test_fallback_never_enters_an_undrawn_bands_lane():
+    """A and B run side by side; a tall stray pad of net X stands on each one's path (a plan that is wrong there),
+    so both miss their corridors and fall back, A first. A's short way round X1 would cross B's planned copper; while
+    B is still to be drawn, A takes the long way over the top instead, and B then goes round X2 below: nothing is
+    borrowed."""
+    d, _p = gap_design(1.2)
+    xs = [part("X1", 6.0, 3.0, [(0, 0, 0.5, 3.7, "X", SMD)]), part("X2", 14.0, 7.0, [(0, 0, 0.5, 3.7, "X", SMD)])]
+    d = design(list(d.bodies) + xs, {"A": 0.2, "B": 0.2, "W": 0.2, "X": 0.2}, H=14.0)
+    a = band(d, "A", (0, 0), (1, 0), [("F.Cu", [(4.0, 4.8), (16.0, 4.8)])])
+    b = band(d, "B", (2, 0), (3, 0), [("F.Cu", [(4.0, 5.2), (16.0, 5.2)])])
+    p = plan(a, b)
+    dr = realise(d, p, order=[0, 1])
+    assert dr.failed == [] and check(d, dr) == []
+    assert dr.stages[0] != "corridor" and dr.stages[1] != "corridor"
+    assert dr.borrowed == []
+    near_x1 = [t for t in band_tracks(dr, 0) if min(t["a"][0], t["b"][0]) < 6.3 and max(t["a"][0], t["b"][0]) > 5.7]
+    assert near_x1 and all(max(t["a"][1], t["b"][1]) < 1.2 for t in near_x1)       # A went over X1, not under
+
+
+def test_failed_band_leaves_no_vias_and_pushes_name_the_blocker():
+    """One layer, two nets planned across each other between two walls: no way round, no via (one layer). The
+    first drawn takes the crossing (borrowing the other's lane, recorded); the second fails, leaves no copper and
+    no via, and its push names the band in its way and the two walls of the gap."""
+    pads = [part("L", 0.9, 5.0, [(0, 0, 0.8, 0.8, "A", SMD)]), part("R", 19.1, 5.0, [(0, 0, 0.8, 0.8, "A", SMD)]),
+            part("T", 10.0, 0.9, [(0, 0, 0.8, 0.8, "B", SMD)]), part("U", 10.0, 9.1, [(0, 0, 0.8, 0.8, "B", SMD)])]
+    d = design(pads, {"A": 0.4, "B": 0.25}, layers=("F.Cu",))
+    p = plan(band(d, "A", (0, 0), (1, 0), [("F.Cu", [])]), band(d, "B", (2, 0), (3, 0), [("F.Cu", [])]))
+    dr = realise(d, p, order=[0, 1])
+    assert dr.failed == [1] and band_tracks(dr, 1) == [] and dr.vias == [] and check(d, dr) == []
+    assert [e["lane_of"] for e in dr.borrowed] == [1]
+    q = [q for q in dr.pushes if getattr(q, "band", None) == 1]
+    assert len(q) == 1 and q[0].blockers == [0] and q[0].blocker_nets == ["A"]
+    assert q[0].source == "realise" and q[0].layer == "F.Cu" and q[0].mm > 0.05
+    assert (q[0].a, q[0].b, q[0].pa) != (-1, -1, q[0].pb)       # not the blind default choke
+
+
+def test_failed_band_via_is_taken_back():
+    """A band whose via fits but whose leg does not leaves no via: a band of another net planned past that via
+    site draws in its own room."""
+    a = part("P1", 3.0, 5.0, [(0, 0, 1.0, 1.0, "A", SMD)])
+    box_ = [part(f"K{k}", 17.0 + dx, 5.0 + dy, [(0, 0, w, h, "K", TH)])
+            for k, (dx, dy, w, h) in enumerate([(0, -1.0, 2.2, 0.4), (0, 1.0, 2.2, 0.4), (-1.0, 0, 0.4, 2.2),
+                                               (1.0, 0, 0.4, 2.2)])]
+    b = part("P2", 17.0, 5.0, [(0, 0, 0.6, 0.6, "A", ("B.Cu",))])      # boxed in by through copper: no way in
+    s1, s2 = part("S1", 10.5, 1.0, [(0, 0, 0.6, 0.6, "S", SMD)]), part("S2", 10.5, 9.0, [(0, 0, 0.6, 0.6, "S", SMD)])
+    d = design([a, b, s1, s2] + box_, {"A": 0.25, "S": 0.25, "K": 0.25})
+    v = ViaSite("A", 10.0, 5.0, 0.6, 0.3)
+    fa = band(d, "A", (0, 0), (1, 0), [("F.Cu", [(10.0, 5.0)]), ("B.Cu", [(10.0, 5.0)])], vias=[v])
+    sb = band(d, "S", (2, 0), (3, 0), [("F.Cu", [])])
+    dr = realise(d, plan(fa, sb), order=[0, 1])
+    assert dr.failed == [0] and dr.vias == [] and band_tracks(dr, 0) == []
+    assert 1 not in dr.failed and check(d, dr) == []
+
+
+def test_neck_keeps_the_current_width():
+    """A rail with a known current necks into a fine pad no narrower than its current needs."""
+    from haslam.route.power_copper import current_need
+    ic = fine_ic(15.0, 5.0)
+    src = part("S", 3.0, 5.0, [(0, 0, 2.0, 2.0, "P", SMD)])
+    d = design([src, ic], {"P": 0.6, "Q0": 0.2, "Q1": 0.2, "Q3": 0.2, "Q4": 0.2})
+    d.nets["P"].neck = 0.15
+    d.nets["P"].current = 0.25
+    need = current_need(0.25)
+    p = plan(band(d, "P", (0, 0), (1, 2), [("F.Cu", [])]))
+    dr = realise(d, p)
+    assert dr.failed == [] and check(d, dr) == []
+    assert min(t["width"] for t in dr.tracks) >= min(0.6, max(0.15, need)) - 1e-9

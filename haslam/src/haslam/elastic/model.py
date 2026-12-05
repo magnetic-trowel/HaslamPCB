@@ -29,6 +29,8 @@ class PadShape:
     shape: Polygon           # copper outline, local frame
     layers: tuple            # layer names with the body on the front, or (ALL,) for a through-hole pad
     drill: float = 0.0       # hole diameter, 0 without a hole (a hole without copper has an empty net and blocks ALL)
+    port: str = ""           # a module's port (where an external net leaves its copper): its role, e.g. 'vin'; not a
+                             # footprint pad (ref is the module's name), never written; '' for a real pad
 
     @property
     def through(self):
@@ -42,6 +44,10 @@ class Copper:
     net: str
     shape: Polygon
     layers: tuple            # layer names (front side up) or (ALL,) for a via
+    priority: int | None = None   # a stage's zone: its fill priority among the module's zones (holes kept when
+                                  # written); None: plain module copper, written as before
+    track: bool = False           # a module's track (a stage's escape, haslam.elastic.escape): written as the
+                                  # body's `module_tracks`, not as a zone
 
 
 @dataclass

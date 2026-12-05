@@ -58,7 +58,7 @@ def test_none_reproduces_the_engine_without_grounds(plane):
     assert runs[0] == runs[1]
 
 
-@pytest.mark.parametrize("spec", ["vias", "vias,plane=30", "plane=10:iso=1:merge=5:relief=1:ret=3",
+@pytest.mark.parametrize("spec", ["vias", "vias,plane=30", "plane=10:iso=1:merge=5:relief=1:ret=3", "vias,plane=phys,retvias",
                                   "local:oneport:keep,retvias", "skeleton", "skeleton=rfs+ring",
                                   "grid=6:dir=1.5:link=0.25", "sheet", "auto"])
 def test_each_scheme_runs(spec):
@@ -136,3 +136,20 @@ def test_auto_chooses_by_pour():
     assert grounds.choose(full)[0] == grounds.AUTO_PLANE
     part = _poured(toy(n_passives=8, n_ics=2, seed=3, plane=True), share=0.25)
     assert grounds.choose(part)[0] == grounds.AUTO_NOPLANE
+
+
+def test_phys_plane_price_follows_the_returns():
+    """plane=phys: near the floor where nothing returns, higher under the other nets' paths (tension-weighted),
+    the drawer's hop price in between, ground itself free."""
+    d = _poured(toy(n_passives=8, n_ics=2, seed=3, plane=True))
+    grounds.apply(d, "plane=phys:rs=2:floor=0.5:dc=0")
+    pl = [s for s in d.ground_schemes if s.name == "plane"][0]
+    d.ground_update(d, None)
+    x0, y0, x1, y1 = d.outline.bounds
+    corner = d.ground_field(pl.layer, [x0 + 0.5], [y0 + 0.5])[0]
+    seg = pl.shadow.segs[0]
+    mid = d.ground_field(pl.layer, [0.5 * (seg[0] + seg[2])], [0.5 * (seg[1] + seg[3])])[0]
+    assert abs(corner - 0.5) < 1e-6
+    assert mid >= 0.5 + 2.0 * min(pl.shadow.w) - 1e-9
+    assert d.ground_field("F.Cu", [0.5 * (seg[0] + seg[2])], [0.5 * (seg[1] + seg[3])])[0] == 0.0
+    assert 1.5 <= d.ground_draw_cost("SIG", pl.layer) and d.ground_draw_cost(pl.G, pl.layer) == 1.0

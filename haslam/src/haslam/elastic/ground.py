@@ -1001,7 +1001,29 @@ def _necks(design, st, pad_node, is_pad):
         st.bridges.append(dict(net=n, kind="neck", layer=st.fills[fi].layer, width=width, fill=fi, tris=tris,
                                at=(float(at[0]), float(at[1])), pads_behind=len(keys), names=_names(design, keys)))
         bw = st.bridge_w.setdefault(fi, np.zeros(len(st.fills[fi].tris)))
+        # price the whole narrow stretch, not only the triangles of the minimum cut: a band crossing the neck
+        # anywhere along it cuts it just the same, and where the cut lands depends on the mesh
+        tris = _neck_stretch(st.fills[fi], tris)
         bw[tris] = np.maximum(bw[tris], K_BRIDGE * min(len(keys), PAD_CAP))
+
+
+def _neck_stretch(F, cut_tris):
+    """Triangles of fill F in the narrow stretch (local width under NECK_MAX) that contains the cut's triangles."""
+    if not len(cut_tris) or F.zone is None or F.zone.is_empty:
+        return list(cut_tris)
+    width = 2.0 * shapely.distance(shapely.points(F.centroid), F.zone.boundary)
+    narrow = np.nonzero(width < NECK_MAX)[0]
+    if not len(narrow):
+        return list(cut_tris)
+    from shapely.ops import unary_union
+    region = unary_union([F.polys[k].buffer(1e-6) for k in narrow])
+    seeds = unary_union([F.polys[k] for k in cut_tris])
+    parts = [p for p in getattr(region, "geoms", [region]) if p.intersects(seeds)]
+    if not parts:
+        return list(cut_tris)
+    keep = unary_union(parts)
+    inside = shapely.contains_xy(keep, F.centroid[narrow, 0], F.centroid[narrow, 1])
+    return sorted(set(cut_tris) | set(narrow[inside].tolist()))
 
 
 # ------------------------------------------------------------------------------------------------ HF

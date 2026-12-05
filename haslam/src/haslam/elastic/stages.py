@@ -1,0 +1,532 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Converter power stages as rigid modules: haslam.stage's synthesis on one side, a module file on the other.
+
+    specs, rep = stages.synthesize("board.kicad_pcb")       # subprocess into the stage checkout, cached
+    specs = stages.load_specs("stages.json")                 # pre-made (hand-designed, library) stages
+    design = io.load("board.kicad_pcb", modules=specs)       # each spec one rigid Body (io._module_body -> attach)
+    python -m haslam.elastic IN OUT --stages auto|none|FILE
+
+Boundary. The synthesis (haslam.stage: member poses from knobs, stage copper, KiCad DRC, the copper-aware cell quote)
+lives in another checkout (env HASLAM_STAGE_SRC: a checkout whose haslam/src holds haslam.stage). It runs there as a
+subprocess (tools/research/elastic/stage_synth.py of this checkout, with that checkout's haslam/src first on
+PYTHONPATH) and writes the module file; nothing of it is imported here, so the two `haslam` packages never meet.
+Results are cached under HASLAM_STAGE_CACHE (default /var/tmp/$USER/elastic/stages) by a hash of the board, its
+project and intent files, the stage checkout's commit and the arguments.
+
+Module spec (JSON; "haslam.module/1" fields where they fit, plus ext "haslam.elastic.stage/1"). Frame: the anchor
+footprint's library frame, front side up (the anchor at (0, 0), rotation 0), mm, y down:
+
+    name        "stage:U201"
+    anchor      {ref, lib_id}
+    cells       [commutation cell ids of the circuit brief] (one module per controller / high-side switch: a
+                buck-boost's two cells share the IC and the inductor)
+    parts       {ref: [x, y, rot, side]} every member's pose ('F' = the anchor's side)
+    copper      [{net, layers: [layer], outline: [[x, y]...], holes: [[[x, y]...]...], priority, kind}] the stage's
+                copper as KiCad filled it ("fill") and its tracks ("track"); written as zones of that outline
+                (io.write: priority MODULE_ZONE_PRIORITY + priority, holes kept). `priority` present marks stage copper
+    vias        [{net, x, y, size, drill}]
+    keep        [{cell, layers, outline, nets, why}] areas only `nets` may use on `layers` (the return path under each
+                hot loop on the layers the loop is not on); they move with the body (grounds/stage.py)
+    ports       [{net, role, cell, layer, x, y, dir: [dx, dy], current_A, width?}] where an external stage net leaves
+                its copper: vin at the input capacitors, vout at the output capacitors (or the inductor's output pad),
+                gnd at the input capacitors' ground. A band of that net ends on the port, nowhere else in the module
+    internal_nets   stage nets with no pad outside the module
+    angles      null (any rotation), or the allowed rotations
+    quotes      {cell: {L_nH, R_mohm, state, quote_W, knobs, area_mm2, trial}}: haslam.stage's cell quote
+    alternatives    [{parts, copper, vias, keep, ports, quotes}] other DRC-clean layouts of the same members
+
+Loading (attach, from io._module_body). Each port becomes a pad of the body (PadShape.port = role, ref = module name,
+never written): on the port's layer a square of the port width just inside the net's copper; for a ground port, a
+through pad on the module's ground via nearest the port (the stage's join to the ground pour: a through pad over a pour
+is served by it, on a board without one a band ends there). The module's real pads of a net with a port that its own
+copper joins to the port are not pins of the net (`body.port_closed`): the planner then plans that net's band to the
+port only, and plans nothing inside the module (plan._bonded_groups joins pads the module's copper joins anyway).
+`body.stage` keeps the spec's cells, ports and quotes; `body.keep_areas` [(layers, local polygon, nets)].
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from shapely.geometry import Point, Polygon, box
+from shapely.ops import unary_union
+
+from .model import ALL, PadShape
+
+EXT = "haslam.elastic.stage/1"      # the spec extension stage_synth.py writes
+PORT_W_MIN, PORT_W_MAX = 0.3, 1.0
+ESCAPE_TRIES = 4      # orders of the escapes tried at most (each puts the nets left without a way first)
+PORT_OVERLAP = 0.05   # mm: a port pad overlaps its copper by this (touching edges are no connection after a turn)     # mm: a port pad's side (the net's band necks to it anyway)
+SYNTH = Path(__file__).resolve().parents[4] / "tools" / "research" / "elastic" / "stage_synth.py"
+
+
+def cache_dir():
+    return Path(os.environ.get("HASLAM_STAGE_CACHE") or f"/var/tmp/{os.environ.get('USER', 'haslam')}/elastic/stages")
+
+
+def stage_src():
+    s = os.environ.get("HASLAM_STAGE_SRC")
+    if not s:
+        raise RuntimeError("HASLAM_STAGE_SRC is not set: the checkout whose haslam/src holds haslam.stage")
+    p = Path(s).expanduser()
+    if not (p / "haslam" / "src" / "haslam" / "stage").is_dir():
+        raise RuntimeError(f"HASLAM_STAGE_SRC={s}: no haslam/src/haslam/stage there")
+    return p
+
+
+def _key(board, args, src):
+    h = hashlib.sha256()
+    b = Path(board)
+    for f in (b, b.with_suffix(".kicad_pro"), b.with_suffix(".kicad_dru"), b.with_suffix(".haslam_intent.json")):
+        if f.exists():
+            h.update(f.name.encode())
+            h.update(f.read_bytes())
+    try:
+        head = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              timeout=30).stdout.strip()
+    except Exception:  # noqa: BLE001 - no git: the files' content only
+        head = ""
+    h.update(head.encode())
+    h.update(hashlib.sha256(SYNTH.read_bytes()).digest())
+    h.update(json.dumps(args, sort_keys=True).encode())
+    return h.hexdigest()[:20]
+
+
+def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=3600, log=print, python=None):
+    """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
+    ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
+    src = stage_src()
+    args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants))
+    d = cache_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / f"{Path(board_path).stem}.{_key(board_path, args, src)}.json"
+    t0 = time.time()
+    cached = out.exists()
+    if not cached:
+        cmd = [python or sys.executable, str(SYNTH), str(board_path), str(out), "--trials", str(trials),
+               "--variants", str(variants), "--jobs", str(jobs)]
+        if cells:
+            cmd += ["--cells", ",".join(cells)]
+        env = dict(os.environ, PYTHONPATH=str(src / "haslam" / "src"))
+        log(f"stages: synthesizing with {src} ({' '.join(cmd[2:])})")
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout)
+        if r.returncode != 0 or not out.exists():
+            raise RuntimeError(f"stage synthesis failed ({r.returncode}): {(r.stderr or r.stdout)[-2000:]}")
+    res = json.loads(out.read_text())
+    specs = [compact(m) for m in res.get("modules") or []]
+    rep = dict(file=str(out), cached=cached, seconds=round(time.time() - t0, 1), synth_seconds=res.get("seconds"),
+               modules=[dict(name=m["name"], cells=m["cells"], parts=sorted(m["parts"]), dropped=m.get("dropped_parts"),
+                             quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W", "area_mm2")}
+                                     for c, q in (m.get("quotes") or {}).items()}) for m in specs],
+               failed=[dict(cells=f.get("cells"), error=f.get("error")) for f in res.get("failed") or []])
+    took = "cached" if cached else f"{rep['seconds']}s"
+    log(f"stages: {len(specs)} modules ({', '.join(m['name'] for m in specs) or '-'}), {len(rep['failed'])} failed, "
+        f"{took}")
+    return specs, rep
+
+
+SW_REACH = 3.0       # mm: a member this close to the switch node's copper is a switch-node part (inductor, rectifier)
+COMPACT_MM = 3.0      # mm: a member whose pose lies farther than this from every hot loop's keep area leaves the module
+COMPACT_GROW = 2.5    # mm: the module's copper is clipped to the kept members' poses and the keep areas grown by this
+
+
+def compact(spec, reach=COMPACT_MM, grow=COMPACT_GROW):
+    """`spec` with the members far from its hot loops left out (a copy). The synthesis poses every member of the
+    cells; a bulk capacitor the knobs could not fit beside the controller lands far away, and the stage's pours
+    then flood the hull of everything (solar-small U101: a 15 x 26 mm block, its controller's signal pins buried).
+    Here the module keeps the members within `reach` of a keep area (the hull of a hot loop's terminals), its copper
+    clipped to those members' poses and the keep areas grown by `grow`, its vias inside that region; the rest are
+    ordinary parts for the engine. Ports are kept (attach moves each to the nearest clear spot of its net's copper).
+    A spec without keep areas is returned as it is."""
+    from shapely.geometry import MultiPoint
+    loops = [Polygon(k["outline"]) for k in spec.get("keep") or [] if len(k.get("outline") or []) >= 3]
+    if not loops:
+        return spec
+    hot = unary_union([g if g.is_valid else g.buffer(0) for g in loops])
+    # the switch node's copper holds the inductor and the rectifier: a part on it stays whatever its distance
+    sw = {n for n, r in (spec.get("roles") or {}).items() if str(r).startswith("sw")}
+    swcu = unary_union([Polygon(c["outline"]) for c in spec.get("copper") or [] if c.get("net") in sw
+                        and len(c.get("outline") or []) >= 3]) if sw else Polygon()
+    keep = {r: p for r, p in (spec.get("parts") or {}).items()
+            if Point(p[0], p[1]).distance(hot) <= reach or (not swcu.is_empty and Point(p[0], p[1]).distance(swcu) <= SW_REACH)}
+    anchor = (spec.get("anchor") or {}).get("ref")
+    if anchor in (spec.get("parts") or {}):
+        keep[anchor] = spec["parts"][anchor]
+    dropped = sorted(set(spec.get("parts") or {}) - set(keep))
+    if not dropped:
+        return spec
+    region = unary_union([hot, MultiPoint([(p[0], p[1]) for p in keep.values()]).convex_hull]).convex_hull.buffer(grow)
+    out = dict(spec, parts=keep, dropped_parts=dropped)
+    cu = []
+    for c in spec.get("copper") or []:
+        g = Polygon(c["outline"], [h for h in c.get("holes") or [] if len(h) >= 3])
+        g = (g if g.is_valid else g.buffer(0)).intersection(region)
+        for piece in getattr(g, "geoms", [g]):
+            if isinstance(piece, Polygon) and piece.area > 1e-3:
+                cu.append(dict(c, outline=[list(xy) for xy in piece.exterior.coords[:-1]],
+                               holes=[[list(xy) for xy in h.coords[:-1]] for h in piece.interiors]))
+    out["copper"] = cu
+    out["vias"] = [v for v in spec.get("vias") or [] if region.contains(Point(v["x"], v["y"]))]
+    return out
+
+
+def load_specs(path):
+    """Module specs from a file: a list, {"modules": [...]} (stage_synth.py's output) or one spec."""
+    d = json.loads(Path(path).read_text())
+    if isinstance(d, dict):
+        return list(d["modules"]) if "modules" in d else [d]
+    return list(d)
+
+
+def variant(spec, k):
+    """Spec `spec` with its k-th alternative layout in place of its own (k = 0: the spec itself)."""
+    if k <= 0:
+        return spec
+    alt = (spec.get("alternatives") or [])[k - 1]
+    out = dict(spec)
+    out.update(alt)
+    out["variant"] = k
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- loading
+def _connected(items):
+    """Union-find over [(shape, layer set)]: items touch on a shared layer ('*' = every layer)."""
+    n = len(items)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i in range(n):
+        for j in range(i + 1, n):
+            li, lj = items[i][1], items[j][1]
+            if (ALL in li or ALL in lj or li & lj) and items[i][0].intersects(items[j][0]):
+                parent[find(i)] = find(j)
+    return find
+
+
+COPPER_TOL = 0.02     # mm: a stage's filled copper is simplified this much (KiCad's fill has thousands of vertices
+                      # per zone; every one becomes collision pieces in relax and walls in the mesh)
+OUTLINE_GROW = 0.05   # mm: the body outline is grown, then simplified by the same, so it never shrinks
+
+
+def attach(body, spec, copper_names, notes, net_refs=None):
+    """Ports, keep areas and stage facts of a stage spec on its module body (module docstring)."""
+    from shapely.geometry import MultiPolygon
+    name = body.name
+    _merge_copper(body)
+    if body.outline is not None:
+        g = body.outline.buffer(OUTLINE_GROW, join_style=2).simplify(OUTLINE_GROW, preserve_topology=True)
+        if isinstance(g, MultiPolygon):
+            g = g.convex_hull
+        if isinstance(g, Polygon) and not g.is_empty:
+            body.outline = Polygon(g.exterior)         # no holes: nothing else is placed inside a stage
+    body.stage = dict(name=name, cells=list(spec.get("cells") or []), internal_nets=list(spec.get("internal_nets") or []),
+                      quotes=spec.get("quotes") or {}, ports=[], variant=spec.get("variant", 0),
+                      alternatives=len(spec.get("alternatives") or []))
+    body.keep_areas = []
+    for k in spec.get("keep") or []:
+        g = Polygon(k["outline"])
+        g = g if g.is_valid else g.buffer(0)
+        lays = tuple(L for L in k.get("layers") or () if L in copper_names)
+        if not g.is_empty and lays:
+            body.keep_areas.append((lays, g, tuple(k.get("nets") or ())))
+    closed = set(getattr(body, "port_closed", None) or ())
+    vias = getattr(body, "module_vias", None) or []
+    for p in spec.get("ports") or []:
+        net, role = p.get("net"), p.get("role") or "port"
+        if not net:
+            continue
+        w = float(p.get("width") or 0.0) or 0.5
+        w = min(PORT_W_MAX, max(PORT_W_MIN, w))
+        x, y = float(p["x"]), float(p["y"])
+        mine = [v for v in vias if v.net == net]
+        if role == "gnd" and mine:
+            v = min(mine, key=lambda v: (v.x - x) ** 2 + (v.y - y) ** 2)
+            shape, lays = Point(v.x, v.y).buffer(v.size / 2, quad_segs=8), (ALL,)
+        else:
+            layer = p.get("layer") or copper_names[0]
+            shape = _port_square(body, net, layer, x, y, (p.get("dir") or (0.0, 0.0))[:2], w)
+            if shape is None:
+                notes.append(f"stage {name}: port {role} of {net}: no clear side of its copper; skipped")
+                continue
+            lays = (layer,)
+        pad = PadShape(name, f"port:{role}", net, shape, lays, port=role)
+        body.pads.append(pad)
+        if body.outline is not None and not body.outline.contains(shape):
+            g = unary_union([body.outline, shape.buffer(0.05, join_style=2)])
+            body.outline = Polygon(g.exterior) if isinstance(g, Polygon) else Polygon(g.convex_hull.exterior)
+        pi = len(body.pads) - 1
+        # the real pads of the net that the module's copper joins to this port: reached through it only
+        items = [(pad.shape, set(pad.layers))]
+        idx = [pi]
+        for k, q in enumerate(body.pads[:-1]):
+            if q.net == net and not q.port:
+                items.append((q.shape, set(q.layers)))
+                idx.append(k)
+        n_pads = len(items)
+        items += [(c.shape, set(c.layers)) for c in body.copper if c.net == net]
+        find = _connected(items)
+        joined = [idx[i] for i in range(1, n_pads) if find(i) == find(0)]
+        closed |= set(joined)
+        body.stage["ports"].append(dict(net=net, role=role, pad=pi, joined=len(joined), left=n_pads - 1 - len(joined),
+                                        current_A=p.get("current_A")))
+    body.port_closed = closed
+    # the rest of the interface: every pin the board must reach leaves the module by copper of its own
+    # (haslam.elastic.escape)
+    if net_refs is not None:
+        from . import escape
+        refs = set(body.refs)
+        external = {n for n, rs in net_refs.items() if set(rs) - refs}
+        # escapes drawn earlier are walls for later ones: when some pin finds no way, start again with its net first
+        # (ESCAPE_TRIES orders; the one with the fewest pins left is kept)
+        snap = (list(body.copper), list(body.pads), body.outline, list(getattr(body, "module_tracks", [])),
+                set(body.port_closed), list(body.stage["ports"]))
+        net_of = {f"{p.ref}.{p.number}": p.net for p in body.pads}
+        first, best = [], None
+        for _try in range(ESCAPE_TRIES):
+            (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed,
+             body.stage["ports"]) = (list(snap[0]), list(snap[1]), snap[2], list(snap[3]), set(snap[4]), list(snap[5]))
+            er = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
+                                first=first)
+            if er["failed"]:      # again, for the pins left, with the pins' walls a raster cell thinner
+                e2 = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
+                                    tight=True, first=first)
+                er = dict(escaped=er["escaped"] + e2["escaped"], failed=e2["failed"], tight=e2["escaped"],
+                          joined=(er.get("joined") or []) + (e2.get("joined") or []),
+                          cut_mm2=round(er["cut_mm2"] + e2["cut_mm2"], 3))
+            state = (list(body.copper), list(body.pads), body.outline, list(body.module_tracks), set(body.port_closed),
+                     list(body.stage["ports"]))
+            if best is None or len(er["failed"]) < len(best[0]["failed"]):
+                best = (er, state)
+            if not er["failed"]:
+                break
+            first = list(dict.fromkeys([net_of.get(x) for x in er["failed"] if net_of.get(x)] + first))
+        er, state = best
+        (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed, body.stage["ports"]) = (
+            state[0], state[1], state[2], state[3], state[4], state[5])
+        er["tries"] = _try + 1
+        body.stage["escape"] = er
+        if er["failed"]:
+            notes.append(f"stage {name}: no escape for {len(er['failed'])} pins ({', '.join(er['failed'][:6])})")
+    return body
+
+
+CLEAR = 0.2          # mm: clearance a band or a port needs from the module's other copper (no rules at attach time)
+DIRS = 16
+
+
+def _merge_copper(body):
+    """Stage copper as one polygon per connected piece of each (net, layers, priority), simplified (COPPER_TOL):
+    KiCad's fill comes as many overlapping pieces and thousands of vertices, and overlapping zones of one net at
+    one priority are a zones_intersect error."""
+    from .model import Copper
+    keep, groups = [], {}
+    for c in body.copper:
+        if c.priority is None or ALL in c.layers or c.track:
+            keep.append(c)
+        else:
+            groups.setdefault((c.net, tuple(c.layers)), []).append(c)
+    for (net, lays), cs in groups.items():
+        # simplified first, then united: the pieces of a union are disjoint, pieces simplified after it can overlap
+        # (zones_intersect on obd-solar)
+        u = unary_union([c.shape.simplify(COPPER_TOL, preserve_topology=True).buffer(0) for c in cs])
+        prio = max(c.priority for c in cs)
+        for g in getattr(u, "geoms", [u]):
+            if isinstance(g, Polygon) and not g.is_empty and g.area > 1e-4:
+                keep.append(Copper(net, g if g.is_valid else g.buffer(0), lays, priority=prio))
+    body.copper[:] = keep
+
+
+def _port_square(body, net, layer, x, y, hint, w, step=0.1):
+    """A w x w port pad touching the net's copper from outside, clear of the module's other-net copper and pads by
+    CLEAR (a pad buried in its own copper has no free side for a band to leave from): the clear spot along the
+    copper's outline nearest (x, y), facing `hint` where it can. None when the outline has no clear spot."""
+    import shapely
+    own = unary_union([c.shape for c in body.copper if c.net == net and layer in c.layers])
+    if own.is_empty:
+        return None
+    foe = unary_union([c.shape for c in body.copper if c.net != net and (layer in c.layers or ALL in c.layers)]
+                      + [q.shape for q in body.pads if q.net != net and (layer in q.layers or ALL in q.layers)])
+    if not foe.is_empty:
+        shapely.prepare(foe)
+    shapely.prepare(own)
+    hx, hy = hint if hint and math.hypot(*hint) > 1e-9 else (0.0, 0.0)
+    best = None
+    for g in getattr(own, "geoms", [own]):
+        ring = g.exterior
+        n = max(8, int(ring.length / step))
+        for k in range(n):
+            q = ring.interpolate(k / n, normalized=True)
+            if not foe.is_empty and q.distance(foe) < CLEAR:
+                continue
+            far = math.hypot(q.x - x, q.y - y)
+            if best is not None and far >= best[0] + 1.0:
+                continue
+            for j in range(DIRS):
+                a = 2 * math.pi * j / DIRS
+                dx, dy = math.cos(a), math.sin(a)
+                cx, cy = q.x + dx * (w / 2 - PORT_OVERLAP), q.y + dy * (w / 2 - PORT_OVERLAP)
+                sq = box(cx - w / 2, cy - w / 2, cx + w / 2, cy + w / 2)
+                if not sq.intersects(own) or (not foe.is_empty and sq.distance(foe) < CLEAR):
+                    continue
+                inside = sq.intersection(own).area / (w * w)
+                if inside > 0.75:
+                    continue                     # buried: no free side
+                score = far + inside - 0.5 * (dx * hx + dy * hy)
+                if best is None or score < best[0]:
+                    best = (score, sq)
+    return best[1] if best else None
+
+
+def stage_bodies(design):
+    """Indices of the stage module bodies."""
+    return [i for i, b in enumerate(design.bodies) if getattr(b, "stage", None) is not None]
+
+
+def keep_board(design):
+    """[(layer, board polygon, nets)] of every stage's keep areas at the current poses (a flipped body's layers too)."""
+    out = []
+    for b in design.bodies:
+        for lays, g, nets in getattr(b, "keep_areas", None) or ():
+            pg = b.place(g)
+            for L in lays:
+                out.append((design.flip_layer(L) if b.side == "B" else L, pg, nets))
+    return out
+
+
+def report(design):
+    """What the stages are on this design (for the run report)."""
+    out = []
+    for i in stage_bodies(design):
+        b = design.bodies[i]
+        s = b.stage
+        out.append(dict(name=b.name, cells=s["cells"], parts=list(b.refs), pose=[round(b.x, 3), round(b.y, 3),
+                                                                                  round(b.theta, 2), b.side],
+                        ports=s["ports"], variant=s["variant"],
+                        quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W")} for c, q in s["quotes"].items()}))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- choice at seed time
+def _port_score(design):
+    """Per stage body: (summed length of the straight port -> nearest outside pin lines of every port of the body,
+    crossings among those lines), at the current poses. The seed's own picture of the bands the ports will get."""
+    from shapely.geometry import LineString
+    out = {}
+    for bi in stage_bodies(design):
+        b = design.bodies[bi]
+        lines = []
+        for pi, p in enumerate(b.pads):
+            if not p.port:
+                continue
+            spec = design.nets.get(p.net)
+            if spec is None:
+                continue
+            a = design.pad_point(bi, pi)
+            others = [design.pad_point(bj, pj) for bj, pj in spec.pins if bj != bi]
+            if not others:
+                continue
+            q = min(others, key=lambda o: math.dist(a, o))
+            lines.append((p.net, LineString([a, q])))
+        length = sum(g.length for _n, g in lines)
+        cross = sum(1 for i in range(len(lines)) for j in range(i + 1, len(lines))
+                    if lines[i][0] != lines[j][0] and lines[i][1].crosses(lines[j][1]))
+        out[b.name] = (length, cross, len(((b.stage or {}).get("escape") or {}).get("failed") or ()))
+    return out
+
+
+def _hints(design):
+    """{stage name: {net: (dx, dy)}}: for each net of a stage's ports, the direction (module frame) from the module's
+    centre to the mean of the net's pins outside it, at the current poses."""
+    out = {}
+    for bi in stage_bodies(design):
+        b = design.bodies[bi]
+        c = b.outline.centroid if b.outline is not None else Point(0, 0)
+        (cx, cy), = b.to_board([(c.x, c.y)])
+        t = math.radians(b.theta)
+        h = {}
+        for net in {p.net for p in b.pads if p.net}:
+            spec = design.nets.get(net)
+            if spec is None:
+                continue
+            pts = [design.pad_point(bj, pj) for bj, pj in spec.pins if bj != bi]
+            if not pts:
+                continue
+            mx, my = sum(p[0] for p in pts) / len(pts) - cx, sum(p[1] for p in pts) / len(pts) - cy
+            # board direction -> body frame: the inverse of Body.to_board's rotation (and mirror)
+            lx = math.cos(t) * mx - math.sin(t) * my
+            ly = math.sin(t) * mx + math.cos(t) * my
+            if b.side == "B":
+                ly = -ly
+            n = math.hypot(lx, ly)
+            if n > 1e-9:
+                h[net] = (lx / n, ly / n)
+        out[b.name] = h
+    return out
+
+
+FAILED_MM = 200.0     # mm a layout pays per pin left without an escape (stages.pick)
+
+
+def pick(board, specs, seed=0, log=print, cross_mm=5.0):
+    """Specs with each stage's layout chosen among its exported alternatives, and its escapes aimed, at seed time.
+
+    For each stage in turn (the others at their current choice), every alternative is loaded and seeded
+    (relax.seed: connectivity placement, its own best of four angles per body); the one with the least port length
+    plus `cross_mm` per crossing between port lines of different nets plus FAILED_MM per pin left without an escape
+    wins (_port_score). Then the escape hints
+    (direction of each net's outside pins, module frame, from the winner's seed) go into the specs, so the final load
+    draws each escape toward its net (escape.EXIT_COST). Returns (specs, report)."""
+    from . import io as _io
+    from . import relax
+    specs = [dict(s) for s in specs]
+    rep = []
+    stage_ix = [i for i, s in enumerate(specs) if s.get("ext") == EXT or s.get("ports")]
+
+    def trial(cur):
+        d = _io.load(board, modules=cur)
+        relax.seed(d, seed=seed)
+        return d, _port_score(d)
+    for i in stage_ix:
+        n_alt = len(specs[i].get("alternatives") or [])
+        if not n_alt:
+            continue
+        scores = []
+        for k in range(n_alt + 1):
+            cur = list(specs)
+            cur[i] = variant(specs[i], k)
+            try:
+                _d, sc = trial(cur)
+            except Exception as e:  # noqa: BLE001 - a layout that does not load is not chosen
+                scores.append((math.inf, k, str(e)[:100]))
+                continue
+            length, cross, failed = sc.get(specs[i].get("name"), (math.inf, 0, 0))
+            # a pin without an escape is a band the planner cannot route: worse than any length
+            scores.append((length + cross_mm * cross + FAILED_MM * failed, k,
+                           dict(length=round(length, 1), cross=cross, no_escape=failed)))
+        best = min(scores, key=lambda t: t[0])
+        specs[i] = variant(specs[i], best[1])
+        rep.append(dict(stage=specs[i].get("name"), chosen=best[1], scores=[(k, v) for _s, k, v in scores]))
+        log(f"stages: {specs[i].get('name')} layout {best[1]} of {n_alt + 1} "
+            f"({', '.join(f'{k}: {v}' for _s, k, v in scores)})")
+    try:
+        d, _sc = trial(specs)
+        hints = _hints(d)
+        for i in stage_ix:
+            h = hints.get(specs[i].get("name"))
+            if h:
+                specs[i] = dict(specs[i], escape_hint=h)
+    except Exception as e:  # noqa: BLE001 - no hints: escapes aim away from the loops only
+        rep.append(dict(hints_error=str(e)[:200]))
+    return specs, rep

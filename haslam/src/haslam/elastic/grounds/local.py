@@ -12,6 +12,7 @@ placed:
            the IC's own frame). Port: the IC's ground pin.
   crystal  load-capacitor grounds with the oscillator IC's ground pin.
 Groups that share a pad merge (a converter IC's power ground serves its cell and its bypass capacitor).
+A cell whose loop a stage module holds (haslam.elastic.stages) is no group: the stage's copper is its ground.
 
 Hooks (haslam.elastic.grounds):
   ground_conns       a group's pads are joined by ground bands of their own (a spanning tree over the group at the
@@ -174,6 +175,9 @@ def _cell_group(design, s):
             loop_pads += ps
             if net == gnd:
                 pads += ps
+    stage_b = {bp[0] for bp in loop_pads}
+    if len(stage_b) == 1 and getattr(design.bodies[next(iter(stage_b))], "stage", None) is not None:
+        return None             # a stage module holds this loop with its own copper and vias (grounds/stage.py)
     # the port: the loop's last ground terminal (the input capacitor's return), else the first ground pad
     for ref, pins in reversed(loop):
         ps = _pads_on(design, ref, gnd, set(pins))

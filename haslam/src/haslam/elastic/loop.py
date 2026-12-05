@@ -155,8 +155,10 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, **_ignored):
-    """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none')."""
+        decay=0.95, ground=None, finish=None, **_ignored):
+    """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
+    `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
+    not here; the bridge is __main__'s, on the written board)."""
     t0 = time.time()
     if ground is not None:
         from . import grounds
@@ -271,6 +273,15 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         trust = _adapt(trust, _churn(planner.summary(plan)))
     restore(design, bestd[1])
     plan, drawn = bestd[2], bestd[3]
+    # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
+    if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)
+        from . import negotiate
+        fb = max(end - time.time(), negotiate.FINISH_SHARE * budget)
+        if deadline:
+            fb = min(fb, deadline - time.time())
+        drawn = negotiate.finish(design, plan, drawn, fb, log=log)
+        rep["finish"] = getattr(drawn, "finish", None)
+    # ---- end finish hook
     fin = getattr(design, "ground_finish", None)        # ground hook: once, on the final drawing
     if fin is not None:
         rep["ground_finish"] = fin(design, drawn)

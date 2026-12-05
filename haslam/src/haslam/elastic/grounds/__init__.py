@@ -25,6 +25,9 @@ as without this package; 'auto' picks a list per board (`choose`). Schemes (each
     skeleton[=VARIANT]   ground planned as real bands (default hyb+thin+guard); the pour is bonus copper.
     grid[=PITCH]         EXPERIMENTAL: a ground lattice (strips one way per layer, stitched) as pads of a ghost body.
     sheet                EXPERIMENTAL: the conducting-sheet model's price field (ground.solve) re-solved every plan.
+    stage                converter stage modules (haslam.elastic.stages): their keep areas close the return layer under
+                         each hot loop to other nets, their ground pads are served by their own copper. Added by itself
+                         to any SPEC (also 'none') when the design holds a stage module; never chosen otherwise.
 
 Hooks. A scheme is an object with any of the methods below; `install` composes the schemes' methods into attributes
 on the Design, which the engine reads (an attribute that no scheme provides is not set, and the engine then does
@@ -64,8 +67,9 @@ SCHEMES = {          # name -> module (each defines make(design, value, opts) ->
     "skeleton": "skeleton",
     "grid": "grid",
     "sheet": "sheet",
+    "stage": "stage",
 }
-ORDER = ("vias", "plane", "local", "retvias", "skeleton", "grid", "sheet")   # install order (served: first answer)
+ORDER = ("stage", "vias", "plane", "local", "retvias", "skeleton", "grid", "sheet")   # install order (served: first answer)
 HOOKS = ("field", "keep", "via_cost", "served", "tree", "conns", "band", "links", "seed_links", "update", "dirty",
          "draw_cost", "dir", "drawn", "finish", "zones", "post_write")
 
@@ -207,6 +211,8 @@ def apply(design, spec="none", log=None):
     if any(t[0] == "auto" for t in terms):
         auto, why = choose(design)
         terms = [t for t in terms if t[0] != "auto"] + parse(auto)
+    if any(getattr(b, "stage", None) is not None for b in design.bodies) and not any(t[0] == "stage" for t in terms):
+        terms.append(("stage", None, {}))       # a stage module's keep areas and ground: whatever else is asked
     rep = dict(spec=fmt(terms), asked=str(spec), why=why, facts=facts(design) if terms or why else None, schemes={})
     design.ground_terms = list(terms)
     schemes = make(design, terms)

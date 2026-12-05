@@ -308,7 +308,8 @@ def test_gaps_from_plan_portals():
     assert len(g) == 1 and abs(g.arrays(2)[4][0] - (2.4 - 2.0 + 3.0)) < 1e-9
 
 
-def test_trust_region_limits_moves():
+def test_trust_region_limits_moves(monkeypatch):
+    monkeypatch.setattr(R, "SEED_SPREAD", "board")    # room around bodies 1 and 2 for the push to act in
     d = toy(n_passives=20, n_ics=2, seed=5)
     R.seed(d)
     R.relax(d, final=True)
@@ -333,3 +334,207 @@ def test_open_ended_portal_held_between_its_walls():
     assert (a[0], b[0]) == (0, 1)
     span = 43.2 - 40.8                         # R2's pad 1 starts at 43.2
     assert abs(need[0] - (span - 2.0 + 3.0)) < 1e-6
+
+
+# ---- physics hooks (design.physics; haslam.elastic.physics builds the real one) --------------------------------
+
+class _FakePhysics:
+    """Duck-typed design.physics: keep-aways, order rules, tension multipliers and a drive score given by hand."""
+
+    def __init__(self, keep=(), order=(), mult=None, score=None, fd=()):
+        self.on = dict(escapes=True, keep=True, tension=True, order=True, fd=bool(fd))
+        self.keep, self.order = list(keep), list(order)
+        self.mult = mult or {}
+        self.score = score            # f(X) -> drive cost
+        self.fd = list(fd)
+        self.weight = 1.0
+        self.refreshes = 0
+        self.bodies = list(range(10))
+        self.body_set = set(self.bodies)
+
+    def refresh(self, design, tension_len=None, keep=True):
+        self.refreshes += 1
+
+    def tension_of(self, net, a, b, base):
+        return self.mult.get(net, base)
+
+    def fd_bodies(self):
+        return self.fd
+
+    def jump_bodies(self):
+        return []
+
+    def gradient(self, design, X, bodies, radius):
+        G = np.zeros((len(bodies), 3))
+        for r, bi in enumerate(bodies):
+            for c in range(2):
+                Y = X.copy()
+                Y[bi, c] += 0.1
+                hi = self.score(Y)
+                Y[bi, c] -= 0.2
+                G[r, c] = (hi - self.score(Y)) / 0.2
+        return G
+
+    def delta(self, design, X, moved, Y):
+        return 0.0 if self.score is None else self.score(Y) - self.score(X)
+
+    def drive_total(self, design, X=None):
+        if self.score is None:
+            return 0.0
+        X = np.array([(b.x, b.y, math.radians(b.theta)) for b in design.bodies] + [(0.0, 0.0, 0.0)])
+        return self.score(X)
+
+
+def test_keep_away_holds_victim_off_aggressor():
+    a = _part("A", [(-0.5, 0), (0.5, 0)], x=50, y=50)
+    v = _part("V", [(-0.5, 0), (0.5, 0)], x=53, y=50)
+    d = _design([a, v], nets=[("N", [(0, 1), (1, 0)], 3.0)])
+    d.physics = _FakePhysics(keep=[(1, np.zeros(2), 0, np.zeros(2), 8.0)])
+    R.relax(d, seed=0, final=True)
+    assert math.dist((a.x, a.y), (v.x, v.y)) > 7.0         # tension 3 alone would close the gap to ~2 mm
+    d.physics = None
+    R.relax(d, seed=0, final=True)
+    assert math.dist((a.x, a.y), (v.x, v.y)) < 4.0
+
+
+def test_protection_order_puts_protector_between():
+    c = _part("J", [(0, 0)], x=10, y=50, fixed=True)
+    p = _part("D", [(0, 0)], x=40, y=50)
+    t = _part("U", [(0, 0)], x=20, y=50)
+    d = _design([c, p, t], nets=[("A", [(0, 0), (1, 0), (2, 0)])])
+    rule = ((0, np.zeros(2)), (1, np.zeros(2)), (2, np.zeros(2)))
+    d.physics = _FakePhysics(order=[rule])
+    R.relax(d, seed=0, final=True)
+    dcp = math.dist((c.x, c.y), (p.x, p.y))
+    assert dcp + 0.4 < min(math.dist((t.x, t.y), (c.x, c.y)), math.dist((t.x, t.y), (p.x, p.y)))
+    assert (c.x, c.y) == (10, 50)                          # fixed stays
+
+
+def test_tension_multiplier_shortens_its_connection():
+    a = _part("A", [(-0.5, 0), (0.5, 0)], x=20, y=50)
+    b = _part("B", [(-0.5, 0), (0.5, 0)], x=50, y=50)
+    m = _part("M", [(-0.5, 0), (0.5, 0)], x=80, y=50, fixed=True)
+    k = _part("K", [(-0.5, 0), (0.5, 0)], x=20, y=50, fixed=True)
+    d = _design([a, b, m, k], nets=[("H", [(0, 1), (1, 0)]), ("S", [(1, 1), (2, 0)]), ("T", [(0, 0), (3, 1)])])
+    d.physics = _FakePhysics(mult={"H": 6.0})
+    R.relax(d, seed=0, final=True)
+    assert math.dist((a.x, a.y), (b.x, b.y)) < 0.4 * math.dist((b.x, b.y), (m.x, m.y))
+
+
+def test_escape_turn_priced_by_physics():
+    a = _part("A", [(-1.0, 0), (1.0, 0)], x=50, y=50)
+    k = _part("K", [(0, 0)], x=50, y=40, fixed=True)
+    d = _design([a, k], nets=[("N", [(0, 0), (1, 0)], 0.01)])
+    # the physics wants A upright (theta 90 deg): cost 30 per radian off
+    score = lambda X: 30.0 * abs(((X[0, 2] - math.pi / 2) + math.pi) % (2 * math.pi) - math.pi)  # noqa: E731
+    d.physics = _FakePhysics(score=score)
+    a.theta = 0.0
+    m = R._Model(d, None, (), 0.25)
+    m.set_wires(m.X0)
+    X, acc = R._escapes(m, m.X0.copy(), 2.0, 5.0, np.random.default_rng(0))
+    assert acc >= 1 and abs(math.degrees(X[0, 2]) % 180 - 90) < 1e-6
+
+
+def test_fd_forces_move_toward_lower_physics():
+    a = _part("A", [(0, 0)], x=30, y=50)
+    d = _design([a])
+    score = lambda X: 0.5 * math.hypot(X[0, 0] - 60, X[0, 1] - 50)   # noqa: E731
+    d.physics = _FakePhysics(score=score, fd=[0])
+    R.relax(d, seed=0, final=True)
+    assert a.x > 45
+
+
+def test_region_keep_in_pulls_members_inside():
+    a = _part("A", [(-0.5, 0), (0.5, 0)], x=80, y=80)
+    k = _part("K", [(0, 0)], x=90, y=90, fixed=True)
+    d = _design([a, k], nets=[("N", [(0, 0), (1, 0)], 3.0)])
+    fp = _FakePhysics()
+    fp.on["relations"] = True
+    fp.regions = [(box(10, 10, 30, 30), [0], 10.0, "region-X")]
+    d.physics = fp
+    R.relax(d, seed=0, final=True)
+    assert box(10, 10, 30, 30).buffer(0.05).contains(a.place(a.outline))
+
+
+def test_jump_escape_leaves_a_local_minimum():
+    a = _part("A", [(0, 0)], x=50, y=50)
+    d = _design([a])
+    fp = _FakePhysics(score=lambda X: 0.0 if X[0, 0] > 55 else 40.0)   # a step: no gradient, only a jump finds it
+    fp.jump_bodies = lambda: [0]
+    d.physics = fp
+    m = R._Model(d, None, (), 0.25)
+    m.set_wires(m.X0)
+    X, acc = R._escapes(m, m.X0.copy(), 2.0, 5.0, np.random.default_rng(0))
+    assert acc >= 1 and X[0, 0] > 55
+
+
+def _hull_share(d):
+    from shapely.geometry import MultiPoint
+    pts = [(b.x, b.y) for b in d.bodies if not b.fixed]
+    return MultiPoint(pts).convex_hull.area / d.outline.area
+
+
+def test_compact_seed_leaves_free_board_free():
+    """A sparse board (fill 0.05): the compact seed keeps the parts near the target density, the old spread fills
+    the board."""
+    out = {}
+    for mode in ("compact", "board"):
+        d = toy(n_passives=30, n_ics=3, seed=1, fill=0.05)
+        old = R.SEED_SPREAD
+        R.SEED_SPREAD = mode
+        try:
+            R.seed(d, seed=0)
+        finally:
+            R.SEED_SPREAD = old
+        out[mode] = _hull_share(d)
+    assert out["compact"] < 0.4 and out["board"] > 0.6
+    assert out["compact"] < 0.5 * out["board"]
+
+
+def test_diffusion_moves_only_where_over_target():
+    """Bodies already under the target density stay put; a stack is spread to about the target and no further."""
+    d = toy(n_passives=20, n_ics=0, seed=2, fill=0.05)
+    mi = np.array([i for i, b in enumerate(d.bodies) if not b.fixed])
+    fi = np.array([i for i, b in enumerate(d.bodies) if b.fixed], int)
+    area = np.array([d.bodies[i].outline.area for i in mi])
+    region = R._region(d, 0.5)
+    x0, y0, x1, y1 = region.bounds
+    # sparse grid: nothing moves
+    g = int(math.ceil(math.sqrt(len(mi))))
+    xs = np.array([x0 + (k % g + 0.5) * (x1 - x0) / g for k in range(len(mi))])
+    ys = np.array([y0 + (k // g + 0.5) * (y1 - y0) / g for k in range(len(mi))])
+    x2, y2 = R._diffuse(d, region, mi, fi, xs.copy(), ys.copy(), area, 0.5)
+    assert np.allclose(x2, xs) and np.allclose(y2, ys)
+    # a tight cluster in the middle (small offsets): it opens, but stays far smaller than the board
+    rng = np.random.default_rng(0)
+    cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+    xs, ys = cx + rng.normal(0, 0.5, len(mi)), cy + rng.normal(0, 0.5, len(mi))
+    x2, y2 = R._diffuse(d, region, mi, fi, xs, ys, area, 0.5)
+    spread = float(np.hypot(x2 - x2.mean(), y2 - y2.mean()).max())
+    assert spread > 2.0
+    from shapely.geometry import MultiPoint
+    assert MultiPoint(np.stack([x2, y2], 1)).convex_hull.area < 0.3 * d.outline.area
+
+
+def test_ratsnest_counts_a_crossing_and_untangle_removes_it():
+    """Two 2-pad parts joined by two nets: straight they do not cross; one part turned by 180 they do, and the
+    seed-phase untangle turns it back."""
+    a = _part("A", [(-0.6, -0.5), (-0.6, 0.5)], x=40.0, y=50.0)
+    b = _part("B", [(0.6, -0.5), (0.6, 0.5)], x=60.0, y=50.0)
+    d = _design([a, b], nets=[("N1", [(0, 0), (1, 0)]), ("N2", [(0, 1), (1, 1)])])
+    m = R._Model(d, None, (), 0.25)
+    assert R._Ratsnest(m).score(m.X0)[0] == 0
+    d.bodies[1].theta = 180.0
+    m = R._Model(d, None, (), 0.25)
+    rat = R._Ratsnest(m)
+    assert rat.score(m.X0)[0] == 1
+    X, rep = R._untangle(m, m.X0.copy(), np.random.default_rng(0), R.W_STEP, 2 * R.W_STEP)
+    assert rep["before"] == 1 and rep["after"] == 0 and rat.score(X)[0] == 0
+
+
+def test_seed_phase_untangle_keeps_legal():
+    d = toy(n_passives=30, n_ics=3, seed=1)
+    R.seed(d, seed=0)
+    r = R.relax(d, final=True)
+    assert r["legal"] and r["untangle"] is not None
+    assert r["untangle"]["after"] <= r["untangle"]["before"]

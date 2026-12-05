@@ -17,6 +17,20 @@ Terms
                  outlines of bodies sharing a side, and through copper against every other body's copper.
     containment  weight x distance^2 of outline corners outside the outline (shrunk by edge_clearance); cut-outs and
                  footprint keep-outs are fixed convex pieces in the overlap term.
+    physics      only with `design.physics` (haslam.elastic.physics.attach): place_terms structures as
+                 - tension: a structure's connections pull with a weight from its utilisation u (replaces x3);
+                 - keep-aways: Huber hinges (K_KEEP) holding coupling victims off their aggressor's terminals;
+                 - protection order: hinge connector -> protector -> protected part (K_ORDER);
+                 - intent near / keep_away relations: hinges weighted by the relation's strength (K_REL);
+                 - forces: the drive terms' finite-difference gradient on the bodies of over-budget structures,
+                   refreshed every PHYS_EVERY steps, capped at PHYS_FMAX per body;
+                 - escapes and the seed's best-of-angles priced with Terms.delta (mm per unit cost: physics.weight).
+                 Every physics force stays below the standing gaps' constant force, and small-step rounds scale them
+                 by PHYS_STEP: the plan's room wins over physics pulls.
+
+Seed: the quadratic placement is spread by local density (target SEED_DENSITY of part outline area per local area,
+ePlace-style overflow stop), not over the whole board: free board area stays free, and the plan's gaps open what the
+routing needs. Legality repair jumps (`_relocate`) sample spots within RELOCATE_MM of the body, not anywhere, for the same reason.
 
 Approximations: convex pieces are conservative hulls (a non-convex outline is split into convex parts); the overlap
 gradient ignores the turn of the separating axis; containment tests corners and edge midpoints only (a body edge can
@@ -50,6 +64,44 @@ EPS_LEN = 0.05     # mm, smooths |d| so a zero-length connection still has a gra
 SLACK = 0.01       # mm kept from walls so the penalty's residual depth stays legal
 MAX_V = 16         # vertices per convex piece
 SUPPORT_TOL = 0.02  # mm: vertices this close to the extreme form the contact feature
+# physics (design.physics, haslam.elastic.physics): soft terms, all below the standing gaps' constant force
+K_KEEP = 20.0      # coupling keep-away stiffness per mm^2 short
+KEEP_HUBER = 0.5   # mm: beyond this a keep-away pushes with a constant force 2 K_KEEP KEEP_HUBER = 20 (gaps: 100)
+K_ORDER = 20.0     # protection-order hinge stiffness
+ORDER_HUBER = 0.5
+ORDER_MARGIN = 0.5  # mm, as the old annealer's protection-order margin
+K_REL = 20.0       # intent near / keep_away stiffness per unit of the relation's weight (rel_w_<strength>)
+REL_HUBER = 0.5
+K_REGION = 500.0   # intent region keep-in: per mm^2 outside, per unit of the relation weight (required 10): as hard as overlap
+PHYS_FMAX = 20.0   # cap of a body's finite-difference physics force (energy per mm)
+PHYS_EVERY = 10    # FIRE iterations between finite-difference refreshes
+JUMP_MM = (2.0, 5.0, 10.0)   # seed-phase escape jumps of the worst structures' bodies
+JUMP_WL = float("inf")      # tension-weighted mm a jump may add to the wire (inf: no bound)
+PHYS_STEP = 0.5    # physics scale in small-step rounds (trust): the plan's room comes first
+# seed spread (seed): 'compact' spreads only as far as the target local density asks; 'board' fills the whole board
+SEED_SPREAD = "compact"
+SEED_DENSITY = 0.5   # target share of local area covered by part outlines (courtyards)
+SEED_ESCAPE_MM = 10.0  # mm of track each connected pad's net needs to leave it (`_pin_room`): a 0.25 / 0.15 mm
+                       # signal asks for 4 mm^2, a 2 mm power net for 21 mm^2, a via-served ground pad ~0.6 mm^2
+SEED_PIN_AREA = None   # flat mm^2 per pad instead (round 1 measured 0 / 2 / 4: bme280-array signal opens 23 / 20 / 8)
+SEED_TAU = 0.1       # density overflow at which the spreading stops (share of the movable area)
+SEED_PLAN_TRIES = 1   # seed-phase tries (perturbed seed + full relax) scored by a fresh plan (`relax`); 1 = off.
+                      # Measured 4 tries (3 boards x 3 seeds): the unperturbed first try won 8 of 9 (bme280-array plan
+                      # crossings 34/45/31 first, perturbed tries 33-92) at 2-4x the seed time: off
+SEED_TRY_PHYS = 0.1   # a try may raise the physics drive by at most this share over the first
+SEED_TRIES = 1        # seed tries scored by the ratsnest before relaxing (seed); 1 = the plain seed. Measured 6
+                      # tries: bme280-array first-plan crossings 79/50/42 against 34/45/31 without: the pre-relax
+                      # ratsnest does not predict the plan's crossings; off
+SEED_TRY_SIGMA = 1.0  # perturbation of the quadratic solution in later tries, x the median part size
+SEED_TRY_MM = 5.0     # ratsnest score: mm per crossing
+RAT_MAX_PINS = 12     # nets counted by the ratsnest crossings (haslam.place.crossings.MAX_PINS)
+UNTANGLE = True       # seed phase: the untangle pass after the legal relaxation (`_untangle`). Measured: bme280-array
+                      # first-plan crossings 52/43/64 -> 34/45/31; with it its KiCad signal opens 0/0/0 (3 seeds)
+UNTANGLE_MM = 2.0     # tension-weighted ratsnest mm one removed crossing may cost (haslam.place.crossings' x_mm)
+UNTANGLE_S = 15.0     # seconds
+UNTANGLE_SWEEPS = 6
+RELOCATE_LOCAL = True          # _relocate tries spots near the stuck body (else anywhere on the board)
+RELOCATE_MM = (1.0, 2.0, 4.0, 8.0, 16.0, 32.0)
 
 
 # ---- geometry helpers ------------------------------------------------------------------------------------
@@ -358,6 +410,130 @@ class _Model:
         self.seg = None
         self.tension_scale = 1.0
         self.trust = None
+        self._phys_init(design)
+
+    # -- physics (haslam.elastic.physics): keep-aways, protection order, finite-difference forces --
+    def _phys_init(self, design):
+        ph = getattr(design, "physics", None)
+        self.ph = ph
+        self.phys_scale = 1.0
+        self.phys_every = PHYS_EVERY
+        self.keep = self.order = self.lin = self.rel = None
+        self.lin_off = False
+        self._lin_it = -10 ** 9
+        if ph is None:
+            return
+        N = self.N
+        if ph.on["keep"] and ph.keep:
+            ks = [k for k in ph.keep if not (self.fixed[k[0]] and self.fixed[k[2]])]
+            if ks:
+                self.keep = (np.array([k[0] for k in ks], int), np.array([k[1] for k in ks], float).reshape(-1, 2),
+                             np.array([k[2] for k in ks], int), np.array([k[3] for k in ks], float).reshape(-1, 2),
+                             np.array([k[4] for k in ks], float))
+        if ph.on["order"] and ph.order:
+            rs = ph.order
+            self.order = tuple(np.array([r[j][0] for r in rs], int) for j in range(3)) + \
+                tuple(np.array([r[j][1] for r in rs], float).reshape(-1, 2) for j in range(3))
+        rl = [r for r in (getattr(ph, "rel", None) or []) if not (self.fixed[r[0]] and self.fixed[r[2]])]
+        if ph.on.get("relations") and rl:
+            self.rel = (np.array([r[0] for r in rl], int), np.array([r[1] for r in rl], float).reshape(-1, 2),
+                        np.array([r[2] for r in rl], int), np.array([r[3] for r in rl], float).reshape(-1, 2),
+                        np.array([r[4] for r in rl], float), np.array([r[5] for r in rl], float),
+                        np.array([r[6] for r in rl], float))
+        self.regs = []
+        if ph.on.get("relations"):
+            for g, bs, w, _id in getattr(ph, "regions", None) or []:
+                sel = np.isin(self.O.body, bs)
+                if not sel.any():
+                    continue
+                V, M = self.O.V[sel], self.O.valid[sel]
+                pts = V[M]
+                bis = np.repeat(self.O.body[sel], M.sum(1))
+                ext = g.buffer(-0.05) if g.buffer(-0.05).area > 0 else g.buffer(0)   # a hair inside: rounding
+                shapely.prepare(ext)
+                self.regs.append((ext, ext.boundary, pts, bis.astype(int), float(w)))
+        if ph.on["fd"] and ph.weight:
+            fb = [b for b in ph.fd_bodies() if b < N and not self.fixed[b]]
+            self.lin_bodies = np.array(fb, int)
+            if len(fb):
+                self.lin = True
+
+    def phys_lin(self, X):
+        """Refresh the finite-difference physics forces at X (a linear term about X)."""
+        if self.lin is None:
+            return
+        G = self.ph.gradient(self.d, X, list(self.lin_bodies), self.radius) * self.ph.weight
+        f = np.linalg.norm(G[:, :2], axis=1)
+        sc = np.minimum(1.0, PHYS_FMAX / np.maximum(f, 1e-12))
+        G[:, :2] *= sc[:, None]
+        R = self.radius[self.lin_bodies]
+        G[:, 2] = np.clip(G[:, 2], -PHYS_FMAX * R, PHYS_FMAX * R)
+        self.lin_g, self.lin_x = G, X[self.lin_bodies].copy()
+        self._lin_it = getattr(self, "nit", 0)
+
+    def _phys_eval(self, X, G, E):
+        s = self.phys_scale
+        e = 0.0
+        if self.keep is not None:
+            ab, al, bb, bl, need = self.keep
+            Pa, Pb = _tf(X, ab, al), _tf(X, bb, bl)
+            dv = Pb - Pa
+            dist = np.sqrt((dv * dv).sum(1) + 1e-12)
+            de = np.maximum(0.0, need - dist)
+            h = KEEP_HUBER
+            e += s * K_KEEP * float(np.where(de < h, de ** 2, h * (2 * de - h)).sum())
+            if G is not None and de.any():
+                g = (s * 2 * K_KEEP * np.minimum(de, h) / dist)[:, None] * dv
+                _acc(G, X, bb, Pb, -g)
+                _acc(G, X, ab, Pa, g)
+        if self.order is not None:
+            cb, pb, tb, cl, pl, tl = self.order
+            C, P, T = _tf(X, cb, cl), _tf(X, pb, pl), _tf(X, tb, tl)
+            vcp, vtc, vtp = P - C, T - C, T - P
+            dcp = np.sqrt((vcp * vcp).sum(1) + 1e-12)
+            dtc = np.sqrt((vtc * vtc).sum(1) + 1e-12)
+            dtp = np.sqrt((vtp * vtp).sum(1) + 1e-12)
+            use_c = dtc <= dtp
+            over = np.maximum(0.0, dcp + ORDER_MARGIN - np.minimum(dtc, dtp))
+            h = ORDER_HUBER
+            e += s * K_ORDER * float(np.where(over < h, over ** 2, h * (2 * over - h)).sum())
+            if G is not None and over.any():
+                k = s * 2 * K_ORDER * np.minimum(over, h)
+                gcp = (k / dcp)[:, None] * vcp           # d dcp / d P; the connector end takes the opposite
+                _acc(G, X, pb, P, gcp)
+                _acc(G, X, cb, C, -gcp)
+                # - min(dtc, dtp): the active pair
+                gm = (k / np.where(use_c, dtc, dtp))[:, None] * np.where(use_c[:, None], vtc, vtp)
+                _acc(G, X, tb, T, -gm)
+                _acc(G, X, np.where(use_c, cb, pb), np.where(use_c[:, None], C, P), gm)
+        if self.rel is not None:
+            ab, al, bb, bl, t, sg, w = self.rel
+            Pa, Pb = _tf(X, ab, al), _tf(X, bb, bl)
+            dv = Pb - Pa
+            dist = np.sqrt((dv * dv).sum(1) + 1e-12)
+            over = np.maximum(0.0, sg * (dist - t))         # near: too far; keep_away: too close
+            h = REL_HUBER
+            e += s * K_REL * float((w * np.where(over < h, over ** 2, h * (2 * over - h))).sum())
+            if G is not None and over.any():
+                g = (s * 2 * K_REL * w * np.minimum(over, h) * sg / dist)[:, None] * dv
+                _acc(G, X, bb, Pb, g)
+                _acc(G, X, ab, Pa, -g)
+        for ext, bnd, pts, bis, w in getattr(self, "regs", ()):
+            P = _tf(X, bis, pts)
+            out = ~shapely.contains_xy(ext, P[:, 0], P[:, 1])
+            if out.any():
+                Po = P[out]
+                Q = shapely.get_coordinates(shapely.shortest_line(shapely.points(Po), bnd)).reshape(-1, 2, 2)[:, 1]
+                v = Q - Po
+                e += K_REGION * w * float((v * v).sum())       # a keep-in is not scaled down: the user's floor
+                if G is not None:
+                    _acc(G, X, bis[out], Po, -2 * K_REGION * w * v)
+        if self.lin is not None and not self.lin_off and hasattr(self, "lin_g"):
+            dX = X[self.lin_bodies] - self.lin_x
+            e += s * float((self.lin_g * dX).sum())
+            if G is not None:
+                G[self.lin_bodies] += s * self.lin_g
+        E["physics"] = e
 
     def _to_local(self, bi, p):
         if bi == self.W:
@@ -399,6 +575,8 @@ class _Model:
                     continue
                 spec = d.nets.get(band.net)
                 ten = band.tension if band.tension is not None else spec.tension if spec is not None else 1.0
+                if self.ph is not None and band.tension is None:
+                    ten = self.ph.tension_of(band.net, band.a[0], band.b[0], ten)
                 wt = ten * _width_factor(band.width or (spec.width if spec else 0.2))
                 pts = []
                 for _, leg in band.path or ():
@@ -437,8 +615,12 @@ class _Model:
                     edges = list(zip(T.row, T.col))
                 g = group(name)
                 for i, j in edges:
+                    wij = wt
+                    if self.ph is not None:
+                        wij = self.ph.tension_of(name, pins[i][0], pins[j][0], spec.tension) * \
+                            _width_factor(spec.width) * (PLANE_W if spec.plane else 1.0)
                     ea_b.append(pins[i][0]); ea_l.append(loc[i]); eb_b.append(pins[j][0]); eb_l.append(loc[j])
-                    w.append(wt); grp.append(g)
+                    w.append(wij); grp.append(g)
             links = getattr(d, "ground_links", None)      # ground hook: local ground groups pull before a plan
             for a, b, ten, wd in (links() if links is not None else []):
                 la, lb = self._pin(*a), self._pin(*b)
@@ -455,7 +637,8 @@ class _Model:
     # -- energy and gradient --
     def eval(self, X, wo, wc, grad=True):
         G = np.zeros_like(X) if grad else None
-        E = {"tension": 0.0, "length": 0.0, "pressure": 0.0, "gaps": 0.0, "overlap": 0.0, "containment": 0.0}
+        E = {"tension": 0.0, "length": 0.0, "pressure": 0.0, "gaps": 0.0, "overlap": 0.0, "containment": 0.0,
+             "physics": 0.0}
         # tension
         if self.seg is not None and len(self.seg[0]):
             ab, al, bb, bl, w, grp = self.seg
@@ -530,7 +713,10 @@ class _Model:
                 E["containment"] += float((v * v).sum())
                 if grad:
                     _acc(G, X, bi[out], Po, -2 * wc * v)
-        E["total"] = E["tension"] + E["pressure"] + E["gaps"] + wo * E["overlap"] + wc * E["containment"]
+        if self.ph is not None:
+            self._phys_eval(X, G, E)
+        E["total"] = E["tension"] + E["pressure"] + E["gaps"] + E["physics"] + wo * E["overlap"] + \
+            wc * E["containment"]
         if grad:
             G[self.fixed] = 0.0
         return E, G
@@ -623,6 +809,9 @@ def _minimize(m, X, wo, wc, maxiter, free=None, max_step=0.25):
     alpha, npos = 0.1, 0
     best_e, best_x = math.inf, X.copy()
     for _ in range(int(maxiter)):
+        if m.lin is not None and (m.nit - m._lin_it >= m.phys_every or not hasattr(m, "lin_g")):
+            m.phys_lin(X)
+            best_e = math.inf          # the linear term moved its origin: energies before are not comparable
         E, G = m.total(X, wo, wc)
         m.nit += 1
         e = E["total"]
@@ -688,7 +877,10 @@ def _escapes(m, X, wo, wc, rng, budget=24):
     mov = [i for i in range(m.N) if not B[i].fixed]
     if not mov:
         return X, 0
-    E0 = m.total(X, wo, wc, grad=False)[0]["total"]
+    ph = m.ph if (m.ph is not None and m.ph.on["escapes"] and m.ph.weight) else None
+    m.lin_off = ph is not None         # the physics is priced exactly below, not by its linear forces
+    E0d = m.total(X, wo, wc, grad=False)[0]
+    E0, T0 = E0d["total"], E0d["tension"]
     acc = 0
     cands = []
     for i in rng.permutation(mov)[:budget]:
@@ -708,10 +900,21 @@ def _escapes(m, X, wo, wc, rng, budget=24):
     if pairs:
         for k in rng.permutation(len(pairs))[:budget]:
             cands.append(("swap",) + pairs[int(k)])
+    if ph is not None:
+        # jumps: the bodies of the worst structures leave a local minimum (a victim behind its aggressor)
+        for i in ph.jump_bodies():
+            if 0 <= i < m.N and not B[i].fixed:
+                for r in JUMP_MM:
+                    for k in range(8):
+                        a = k * math.pi / 4 + rng.uniform(0, math.pi / 4)
+                        cands.append(("jump", i, r * math.cos(a), r * math.sin(a)))
     for c in cands:
         Y = X.copy()
         if c[0] == "turn":
             Y[c[1], 2] += c[2]
+        elif c[0] == "jump":
+            Y[c[1], 0] += c[2]
+            Y[c[1], 1] += c[3]
         elif c[0] == "turn_to":
             if abs((Y[c[1], 2] - c[2] + math.pi) % (2 * math.pi) - math.pi) < 1e-9:
                 continue
@@ -719,10 +922,19 @@ def _escapes(m, X, wo, wc, rng, budget=24):
         else:
             a, b = c[1], c[2]
             Y[[a, b]] = X[[b, a]]
-        E = m.total(Y, wo, wc, grad=False)[0]["total"]
+        Ed = m.total(Y, wo, wc, grad=False)[0]
+        E = Ed["total"]
+        if c[0] == "jump" and Ed["tension"] - T0 > JUMP_WL:
+            continue           # a physics jump may not buy its structure with more than JUMP_WL of wire
+        if ph is not None and E < E0 + 50.0 * ph.weight:
+            moved = [c[1]] if c[0] != "swap" else [c[1], c[2]]
+            E += m.phys_scale * ph.weight * ph.delta(m.d, X, moved, Y)
         if E < E0 - 1e-9:
-            X, E0 = Y, E
+            X = Y
+            E0d = m.total(X, wo, wc, grad=False)[0]
+            E0, T0 = E0d["total"], E0d["tension"]
             acc += 1
+    m.lin_off = False
     return X, acc
 
 
@@ -747,6 +959,14 @@ def _relocate(m, X, bodies, wo, wc, rng, n=48):
                 # inside the trust region: keep the angle, jump within the radius
                 a, r = rng.uniform(0, 2 * math.pi), m.trust * math.sqrt(rng.uniform())
                 Y[i, 0], Y[i, 1] = m.Xref[i, 0] + r * math.cos(a), m.Xref[i, 1] + r * math.sin(a)
+            elif RELOCATE_LOCAL:
+                # near the body first, farther only when the near spots are taken: a jump to the board's empty
+                # far side would always be legal and would undo the compaction (radii RELOCATE_MM, cycled)
+                r = RELOCATE_MM[_ % len(RELOCATE_MM)] * math.sqrt(rng.uniform())
+                a = rng.uniform(0, 2 * math.pi)
+                Y[i, 0] = min(max(X[i, 0] + r * math.cos(a), x0), x1)
+                Y[i, 1] = min(max(X[i, 1] + r * math.sin(a), y0), y1)
+                Y[i, 2] = angs[int(rng.integers(len(angs)))]
             else:
                 Y[i, 0], Y[i, 1] = rng.uniform(x0, x1), rng.uniform(y0, y1)
                 Y[i, 2] = angs[int(rng.integers(len(angs)))]
@@ -757,6 +977,128 @@ def _relocate(m, X, bodies, wo, wc, rng, n=48):
             E0, X = best
             acc += 1
     return X, acc
+
+
+class _Ratsnest:
+    """Ratsnest crossings without a plan (haslam.place.crossings' measure on the elastic bodies): every net that is
+    planned as bands with 2..RAT_MAX_PINS pins is its minimum spanning tree over its pads; two segments of different
+    nets that cross properly count one. A crossing is an obligation the planner can only meet with a via or a
+    detour, and the plan phase's small steps cannot undo it (bme280-array: the first plan's crossings stay)."""
+
+    def __init__(self, m):
+        d = m.d
+        self.nets = []
+        for name, spec in d.nets.items():
+            if spec.plane:
+                continue
+            pins = [(bi, pi) for bi, pi in spec.pins if m._pin(bi, pi) is not None]
+            if 2 <= len(pins) <= RAT_MAX_PINS:
+                self.nets.append((np.array([p[0] for p in pins], int), np.array([m._pin(*p) for p in pins], float),
+                                  spec.tension * _width_factor(spec.width)))
+
+    def segments(self, X):
+        S, net, w = [], [], []
+        for k, (bi, loc, t) in enumerate(self.nets):
+            P = _tf(X, bi, loc)
+            if len(P) == 2:
+                e = [(0, 1)]
+            else:
+                D = np.linalg.norm(P[:, None] - P[None], axis=2) + 1e-9
+                T = minimum_spanning_tree(D).tocoo()
+                e = list(zip(T.row, T.col))
+            for i, j in e:
+                S.append((*P[i], *P[j]))
+                net.append(k)
+                w.append(t)
+        return np.asarray(S, float).reshape(-1, 4), np.asarray(net, int), np.asarray(w, float)
+
+    def score(self, X):
+        """(crossings, tension-weighted ratsnest length)."""
+        S, net, w = self.segments(X)
+        if len(S) < 2:
+            return 0, 0.0
+        L = float((w * np.hypot(S[:, 2] - S[:, 0], S[:, 3] - S[:, 1])).sum())
+        A, B = S[:, None, :2], S[:, None, 2:]
+        C, D = S[None, :, :2], S[None, :, 2:]
+
+        def orient(p, q, r):
+            return (q[..., 0] - p[..., 0]) * (r[..., 1] - p[..., 1]) - (q[..., 1] - p[..., 1]) * (r[..., 0] - p[..., 0])
+        o1, o2 = orient(A, B, C), orient(A, B, D)
+        o3, o4 = orient(C, D, A), orient(C, D, B)
+        eps = 1e-9
+        x = (o1 * o2 < -eps) & (o3 * o4 < -eps) & (net[:, None] != net[None, :])
+        return int(np.triu(x, 1).sum()), L
+
+
+def _untangle(m, X, rng, wo, wc, time_s=None):
+    """Seed-phase pass on legal poses: swaps of bodies of one outline and turns by 180 (and 90 where allowed) that
+    remove ratsnest crossings (`_Ratsnest`), each kept only when it costs at most UNTANGLE_MM of tension-weighted
+    ratsnest length per crossing removed, does not add overlap or wall depth, and does not worsen the physics
+    (`Physics.delta`). The old placer's untangle (haslam.place.crossings, 2 mm per crossing) on the elastic bodies."""
+    B = m.d.bodies
+    t_end = time.time() + (UNTANGLE_S if time_s is None else time_s)
+    rat = _Ratsnest(m)
+    if not rat.nets:
+        return X, dict(before=0, after=0, moves=0)
+    ph = m.ph if (m.ph is not None and m.ph.weight) else None
+    m.lin_off = True
+
+    def bad(Y):
+        E = m.total(Y, wo, wc, grad=False)[0]
+        return E["overlap"] + E["containment"]
+
+    c0, L0 = rat.score(X)
+    b0 = bad(X)
+    start = c0
+    mov = [i for i in range(m.N) if not B[i].fixed]
+    groups = {}
+    for i in mov:
+        k = _shape_key(B[i])
+        if k is not None:
+            groups.setdefault(k, []).append(i)
+    moves = 0
+    for _sweep in range(UNTANGLE_SWEEPS):
+        if c0 == 0 or time.time() > t_end:
+            break
+        cands = [("swap", a, b) for g in groups.values() if len(g) > 1 for ai, a in enumerate(g) for b in g[ai + 1:]]
+        for i in mov:
+            if B[i].angles:
+                cands += [("to", i, math.radians(float(a))) for a in B[i].angles]
+            else:
+                cands += [("turn", i, math.pi), ("turn", i, math.pi / 2), ("turn", i, -math.pi / 2)]
+        improved = False
+        for k in rng.permutation(len(cands)):
+            if time.time() > t_end or c0 == 0:
+                break
+            c = cands[int(k)]
+            Y = X.copy()
+            if c[0] == "swap":
+                Y[[c[1], c[2]]] = X[[c[2], c[1]]]
+                moved = [c[1], c[2]]
+            elif c[0] == "turn":
+                Y[c[1], 2] += c[2]
+                moved = [c[1]]
+            else:
+                if abs((Y[c[1], 2] - c[2] + math.pi) % (2 * math.pi) - math.pi) < 1e-9:
+                    continue
+                Y[c[1], 2] = c[2]
+                moved = [c[1]]
+            c1, L1 = rat.score(Y)
+            if c1 >= c0 or L1 - L0 > UNTANGLE_MM * (c0 - c1):
+                continue
+            b1 = bad(Y)
+            if b1 > b0 + 1e-9:
+                continue
+            if ph is not None and ph.on["escapes"] and any(i in ph.body_set for i in moved):
+                if ph.delta(m.d, X, moved, Y) > 1e-9:
+                    continue
+            X, c0, L0, b0 = Y, c1, L1, b1
+            moves += 1
+            improved = True
+        if not improved:
+            break
+    m.lin_off = False
+    return X, dict(before=start, after=c0, moves=moves)
 
 
 def _movable_items(design):
@@ -981,8 +1323,198 @@ def energy(design: Design, plan: Plan | None = None, pushes=(), margin: float = 
     return m.total(m.X0, W_REF, W_REF, grad=False)[0]
 
 
+def _pin_room(design, mi):
+    """Routing room (mm^2) each movable body asks for beyond its outline, summed over its connected pads (cell
+    inflation, RePlAce-style routability): a pad whose net is planned as bands needs the track that leaves it,
+    (width + clearance) x SEED_ESCAPE_MM, so wide power nets ask for more than signals and a pin-dense part for more
+    than a passive; a pour-net pad a ground scheme serves by a via (`ground_served`) needs only that via's square.
+    SEED_PIN_AREA (mm^2 per pad), when set, replaces the per-pad estimate with a flat figure."""
+    B = design.bodies
+    served = getattr(design, "ground_served", None)
+    out = np.zeros(len(mi))
+    for k, i in enumerate(mi):
+        for pi, p in enumerate(B[i].pads):
+            if not p.net:
+                continue
+            if SEED_PIN_AREA is not None:
+                out[k] += SEED_PIN_AREA
+                continue
+            ns = design.nets.get(p.net)
+            if ns is None:
+                continue
+            h = served(i, pi) if (served is not None and ns.plane) else None
+            if ns.plane and h is not None and h != "skip":
+                out[k] += (ns.via_size + ns.clearance) ** 2
+            elif h == "skip":
+                continue
+            else:
+                out[k] += (ns.width + ns.clearance) * SEED_ESCAPE_MM
+    return out
+
+
+def _clamp_in(region, xs, ys):
+    inside = shapely.contains_xy(region, xs, ys)
+    for k in np.nonzero(~inside)[0]:
+        p = nearest_points(region, Point(xs[k], ys[k]))[0]
+        xs[k], ys[k] = p.x, p.y
+    return xs, ys
+
+
+def _spread_board(region, xq, yq, area):
+    """The old seed spread (SEED_SPREAD 'board'): rank by quadratic coordinate, place at area quantiles of the
+    region's whole box, blend with the scaled solution. Fills the board whatever the connectivity."""
+    x0, y0, x1, y1 = region.bounds
+
+    def spread(q, lo, hi):
+        o = np.argsort(q, kind="stable")
+        cum = (np.cumsum(area[o]) - 0.5 * area[o]) / area.sum()
+        r = np.empty_like(q)
+        r[o] = lo + cum * (hi - lo)
+        s = q.std()
+        sc = (q - q.mean()) / s * (hi - lo) / math.sqrt(12) + 0.5 * (lo + hi) if s > 1e-9 else \
+            np.full_like(q, 0.5 * (lo + hi))
+        return 0.7 * r + 0.3 * np.clip(sc, lo, hi)
+
+    return _clamp_in(region, spread(xq, x0, x1), spread(yq, y0, y1))
+
+
+def _spread_compact(design, region, mi, fi, xq, yq, area):
+    """Compact seed spread (SEED_SPREAD 'compact'): the quadratic solution is ranked into a box of area
+    sum(area) / SEED_DENSITY (the board's aspect, centred on the solution's area-weighted centre, kept inside the
+    region's box), blended half and half with the solution itself, then spread by density diffusion only where the
+    local density is over SEED_DENSITY (`_diffuse`). Free board area outside stays free."""
+    rho = float(SEED_DENSITY)
+    x0, y0, x1, y1 = region.bounds
+    W, H = max(x1 - x0, 1e-3), max(y1 - y0, 1e-3)
+    Ab = min(float(area.sum()) / max(rho, 1e-3), W * H)
+    bw = min(W, math.sqrt(Ab * W / H))
+    bh = min(H, Ab / bw)
+    bw = min(W, Ab / bh)
+    cx = float((xq * area).sum() / area.sum())
+    cy = float((yq * area).sum() / area.sum())
+    cx = min(max(cx, x0 + bw / 2), x1 - bw / 2)
+    cy = min(max(cy, y0 + bh / 2), y1 - bh / 2)
+
+    def rank(q, lo, hi):
+        o = np.argsort(q, kind="stable")
+        cum = (np.cumsum(area[o]) - 0.5 * area[o]) / area.sum()
+        r = np.empty_like(q)
+        r[o] = lo + cum * (hi - lo)
+        return 0.5 * r + 0.5 * np.clip(q, lo, hi)
+
+    xs = rank(xq, cx - bw / 2, cx + bw / 2)
+    ys = rank(yq, cy - bh / 2, cy + bh / 2)
+    xs, ys = _clamp_in(region, xs, ys)
+    return _diffuse(design, region, mi, fi, xs, ys, area, rho)
+
+
+def _diffuse(design, region, mi, fi, xs, ys, area, rho, iters=400):
+    """Density-driven spreading in the spirit of diffusion-based placement migration (Ren et al., DAC 2005) with
+    ePlace's target density and overflow stop (Lu et al., TODAES 2015; RePlAce stops at overflow 0.1): bodies are
+    squares of their outline area on a bin grid, fixed bodies their board boxes; a body larger than a bin counts
+    at the target density over its box (ePlace-MS's macro scaling), so its own size is not overflow. Each step
+    moves bodies down the gradient of the excess density max(0, D - rho) (zero flux at the outline), so bins at or
+    under the target do not push. Stops when the overflow sum(max(0, D - rho)) x bin area / movable area is under
+    SEED_TAU."""
+    B = design.bodies
+    n = len(mi)
+    if n == 0:
+        return xs, ys
+    side = np.sqrt(area)
+    bs = float(np.clip(1.5 * np.median(side), 1.0, 8.0))
+    x0, y0, x1, y1 = region.bounds
+    nx, ny = max(2, int(math.ceil((x1 - x0) / bs))), max(2, int(math.ceil((y1 - y0) / bs)))
+    ex, ey = x0 + bs * np.arange(nx + 1), y0 + bs * np.arange(ny + 1)
+    cxs, cys = 0.5 * (ex[:-1] + ex[1:]), 0.5 * (ey[:-1] + ey[1:])
+    GX, GY = np.meshgrid(cxs, cys, indexing="ij")
+    mask = shapely.contains_xy(region, GX.ravel(), GY.ravel()).reshape(nx, ny)
+    if not mask.any():
+        return xs, ys
+    binA = bs * bs
+
+    def ov1(lo, hi, e):
+        return np.clip(np.minimum(hi[:, None], e[None, 1:]) - np.maximum(lo[:, None], e[None, :-1]), 0, None)
+
+    def raster(lx, hx, ly, hy, c):
+        return np.einsum("i,ix,iy->xy", c, ov1(lx, hx, ex), ov1(ly, hy, ey)) / binA
+
+    # fixed bodies: their board boxes at their poses, at the target density when larger than a bin
+    Df = np.zeros((nx, ny))
+    fb = []
+    for i in fi:
+        o = B[i].outline
+        if o is None or o.is_empty:
+            continue
+        fb.append(B[i].place(o).bounds)
+    if fb:
+        fb = np.asarray(fb, float)
+        fa = (fb[:, 2] - fb[:, 0]) * (fb[:, 3] - fb[:, 1])
+        Df = raster(fb[:, 0], fb[:, 2], fb[:, 1], fb[:, 3], np.where(fa > binA, rho, 1.0))
+    cm = np.where(area > binA, rho, 1.0)
+    h = side / 2
+    tot = float(area.sum())
+    xs, ys = xs.copy(), ys.copy()
+    dt = 0.2 * binA
+    for _ in range(iters):
+        D = Df + raster(xs - h, xs + h, ys - h, ys + h, cm)
+        D = np.where(mask, D, 0.0)
+        Ex = np.where(mask, np.maximum(D - rho, 0.0), 0.0)
+        if float(Ex.sum()) * binA / tot <= SEED_TAU:
+            break
+        # gradient with zero flux across the outline: an outside neighbour reads as the bin itself
+        P = np.pad(Ex, 1)
+        Pm = np.pad(mask, 1)
+        P = np.where(Pm, P, 0.0)
+        c = P[1:-1, 1:-1]
+        r = np.where(Pm[2:, 1:-1], P[2:, 1:-1], c)
+        l = np.where(Pm[:-2, 1:-1], P[:-2, 1:-1], c)
+        u = np.where(Pm[1:-1, 2:], P[1:-1, 2:], c)
+        d = np.where(Pm[1:-1, :-2], P[1:-1, :-2], c)
+        vx = -(r - l) / (2 * bs) / np.maximum(D, rho)
+        vy = -(u - d) / (2 * bs) / np.maximum(D, rho)
+        # bilinear interpolation at the bodies' centres
+        fx = np.clip((xs - cxs[0]) / bs, 0, nx - 1 - 1e-9)
+        fy = np.clip((ys - cys[0]) / bs, 0, ny - 1 - 1e-9)
+        ix, iy = np.minimum(fx.astype(int), nx - 2), np.minimum(fy.astype(int), ny - 2)
+        tx, ty = fx - ix, fy - iy
+
+        def interp(V):
+            return ((1 - tx) * (1 - ty) * V[ix, iy] + tx * (1 - ty) * V[ix + 1, iy] + (1 - tx) * ty * V[ix, iy + 1]
+                    + tx * ty * V[ix + 1, iy + 1])
+
+        dx, dy = dt * interp(vx), dt * interp(vy)
+        st = np.hypot(dx, dy)
+        sc = np.minimum(1.0, 0.5 * bs / np.maximum(st, 1e-12))
+        xs, ys = _clamp_in(region, xs + dx * sc, ys + dy * sc)
+    return xs, ys
+
+
 def seed(design: Design, seed: int = 0) -> None:
-    """First poses of the movable bodies from connectivity alone (quadratic placement, spread into the outline)."""
+    """First poses of the movable bodies from connectivity alone: quadratic placement, then spread only as far as
+    the target local density SEED_DENSITY asks (`_spread_compact`; SEED_SPREAD 'board': the old spread over the
+    whole outline), then the best angle of each. With SEED_TRIES > 1 the later tries perturb the quadratic solution
+    (SEED_TRY_SIGMA x the median part size) and the try with the lowest ratsnest score is kept: tension-weighted
+    length + SEED_TRY_MM per crossing (`_Ratsnest`) + the physics drive at its weight."""
+    tries = max(1, int(SEED_TRIES))
+    if tries == 1:
+        _seed_once(design, seed, 0.0)
+        return
+    best = None
+    ph = getattr(design, "physics", None)
+    for k in range(tries):
+        _seed_once(design, seed * 7919 + k, 0.0 if k == 0 else SEED_TRY_SIGMA)
+        m = _Model(design, None, (), 0.25)
+        c, L = _Ratsnest(m).score(m.X0)
+        sc = L + SEED_TRY_MM * c
+        if ph is not None and ph.weight:
+            sc += ph.weight * ph.drive_total(design)
+        if best is None or sc < best[0]:
+            best = (sc, [(b.x, b.y, b.theta) for b in design.bodies])
+    for b, (x, y, t) in zip(design.bodies, best[1]):
+        b.x, b.y, b.theta = x, y, t
+
+
+def _seed_once(design, seed, jitter):
     B = design.bodies
     N = len(B)
     mov = np.array([not b.fixed for b in B], bool)
@@ -1030,26 +1562,14 @@ def seed(design: Design, seed: int = 0) -> None:
             raise ValueError
     except Exception:
         xq, yq = np.full(len(mi), cx), np.full(len(mi), cy)
-    xq = xq + rng.normal(0, 1e-3, len(mi))
-    yq = yq + rng.normal(0, 1e-3, len(mi))
-    # spread: rank by quadratic coordinate, place at area quantiles of the region's box, blend with the scaled solution
-    x0, y0, x1, y1 = region.bounds
     area = np.array([max(B[i].outline.area if B[i].outline is not None else 1.0, 0.1) for i in mi])
-
-    def spread(q, lo, hi):
-        o = np.argsort(q, kind="stable")
-        cum = (np.cumsum(area[o]) - 0.5 * area[o]) / area.sum()
-        r = np.empty_like(q)
-        r[o] = lo + cum * (hi - lo)
-        s = q.std()
-        sc = (q - q.mean()) / s * (hi - lo) / math.sqrt(12) + 0.5 * (lo + hi) if s > 1e-9 else np.full_like(q, 0.5 * (lo + hi))
-        return 0.7 * r + 0.3 * np.clip(sc, lo, hi)
-
-    xs, ys = spread(xq, x0, x1), spread(yq, y0, y1)
-    inside = shapely.contains_xy(region, xs, ys)
-    for k in np.nonzero(~inside)[0]:
-        p = nearest_points(region, Point(xs[k], ys[k]))[0]
-        xs[k], ys[k] = p.x, p.y
+    sig = 1e-3 + jitter * float(np.median(np.sqrt(area)))
+    xq = xq + rng.normal(0, sig, len(mi))
+    yq = yq + rng.normal(0, sig, len(mi))
+    if SEED_SPREAD == "board":
+        xs, ys = _spread_board(region, xq, yq, area)
+    else:
+        xs, ys = _spread_compact(design, region, mi, fi, xq, yq, area + _pin_room(design, mi))
     for k, i in enumerate(mi):
         B[i].x, B[i].y = float(xs[k]), float(ys[k])
     # angles: best of 4 (or of the allowed set) by distance of each pad to the other pins of its net
@@ -1058,13 +1578,28 @@ def seed(design: Design, seed: int = 0) -> None:
         for bi, pi in spec.pins:
             if 0 <= bi < N and 0 <= pi < len(B[bi].pads):
                 pin_net.setdefault(bi, []).append((pi, spec))
+    ph = getattr(design, "physics", None)
+    if ph is not None and ph.on["escapes"]:
+        if ph.weight is None:
+            m = _Model(design, None, (), 0.25)
+            m.set_wires(m.X0)
+            ph.refresh(design, tension_len=m.total(m.X0, W_REF, W_REF, grad=False)[0]["tension"], keep=False)
+        else:
+            ph.refresh(design, keep=False)
     for i in mi:
         b = B[i]
         opts = list(b.angles) if b.angles else [0.0, 90.0, 180.0, 270.0]
         best, bt = None, opts[0]
+        X0 = Y = None
+        if ph is not None and ph.on["escapes"] and i in ph.body_set:
+            X0 = np.array([(q.x, q.y, math.radians(q.theta)) for q in B] + [(0.0, 0.0, 0.0)])
         for t in opts:
             b.theta = float(t) % 360.0
             c = 0.0
+            if X0 is not None:
+                Y = X0.copy()
+                Y[i, 2] = math.radians(b.theta)
+                c += ph.weight * ph.delta(design, X0, [i], Y)
             for pi, spec in pin_net.get(i, ()):
                 others = [design.pad_point(bj, pj) for bj, pj in spec.pins if bj != i and 0 <= bj < N
                           and 0 <= pj < len(B[bj].pads)]
@@ -1078,8 +1613,21 @@ def seed(design: Design, seed: int = 0) -> None:
         b.theta = bt
 
 
+def _plan_score(design, seed):
+    """A fresh plan's (illegal, unrouted, driven overflow + via pitch x crossings) at the present poses: what the
+    loop's plan phase starts from (loop._plan_key without the length)."""
+    from . import plan as planner
+    p = planner.plan(design, seed=seed)
+    s = planner.summary(p)
+    nets = list(design.nets.values())
+    pitch = sum(n.via_size + n.clearance for n in nets) / len(nets) if nets else 1.0
+    ill = bool(_movable_items(design))
+    return (ill, s.get("unrouted", 0), driven_overflow(p) + pitch * s.get("crossings", 0)), s.get("crossings", 0)
+
+
 def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400, seed: int = 0, margin: float = 0.25,
-          final: bool = False, gaps: Gaps | None = None, trust: float | None = None, tension: float = 1.0) -> dict:
+          final: bool = False, gaps: Gaps | None = None, trust: float | None = None, tension: float = 1.0,
+          _tries: bool = True) -> dict:
     """Minimise the energy over the movable bodies' poses, in place. See the module docstring.
 
     gaps: standing minimum separations (`Gaps`) the loop carries between rounds. trust: mm; when given, no body
@@ -1093,6 +1641,16 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
     if trust is not None:
         m.trust, m.Xref = float(trust), X.copy()
     m.tension_scale = float(tension)
+    ph = getattr(design, "physics", None)
+    if ph is not None:
+        if ph.weight is None:
+            m.set_wires(X)
+            ph.refresh(design, tension_len=m.total(X, W_REF, W_REF, grad=False)[0]["tension"])
+        else:
+            ph.refresh(design, keep=trust is None or ph.refreshes % 5 == 0)
+        m._phys_init(design)
+        m.phys_scale = PHYS_STEP if trust is not None else 1.0
+        m.phys_every = PHYS_EVERY if trust is None else 3 * PHYS_EVERY   # small steps: the forces change little
     snapped = {}
     for i in _restricted(design):
         snapped[i] = _snap(B[i].theta, B[i].angles)
@@ -1113,6 +1671,11 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
     accepted = 0
     for k, wo in enumerate(ws):
         wc = max(5.0, 2.0 * wo)     # walls win a squeeze against bodies: they cannot give way
+        if ph is not None and trust is None and k:
+            # the seed phase moves far: utilisations, multipliers and keep-aways follow each stage
+            _write(design, X, snapped)
+            ph.refresh(design)
+            m._phys_init(design)
         m.set_wires(X)
         X = _minimize(m, X, wo, wc, per)
         if k < len(ws) - 2 and trust is None:
@@ -1137,6 +1700,7 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
                 m.trust *= 2.0          # legality beats staying near the plan
             wo *= 2.5
             m.tension_scale = 0.2 * tension   # legality first; tension only steers where the room is taken
+            m.phys_scale = 0.2 * (PHYS_STEP if trust is not None else 1.0)
             if t % 2 == 1:
                 X, a = _relocate(m, X, sorted(involved), wo, 4 * wo, rng)
                 accepted += a
@@ -1148,15 +1712,60 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
             if not items:
                 break
         m.tension_scale = float(tension)
+        m.phys_scale = PHYS_STEP if trust is not None else 1.0
         if items:
             X = best[1]
             _write(design, X, snapped)
             items = _movable_items(design)
             note = "board too full or blocked: returned the least illegal poses found"
+    unt = None
+    if UNTANGLE and final and plan is None and trust is None and not items:
+        X0u, s0u = X.copy(), dict(snapped)
+        X, unt = _untangle(m, X, rng, W_STEP, 2 * W_STEP)
+        if unt["moves"]:
+            for i in snapped:
+                snapped[i] = _snap(math.degrees(X[i, 2]), B[i].angles)
+                X[i, 2] = math.radians(snapped[i])
+            _write(design, X, snapped)
+            items = _movable_items(design)
+            if items:                     # the exact check disagrees with the convex pieces: keep the legal poses
+                X, snapped = X0u, s0u
+                _write(design, X, snapped)
+                items = _movable_items(design)
+                unt["reverted"] = True
+    tries = None
+    if _tries and SEED_PLAN_TRIES > 1 and final and plan is None and trust is None:
+        # seed tries scored by a fresh plan: the plan phase's small steps keep the first plan's crossings, so the
+        # seed is the place to choose them; a try must not raise the physics drive by more than SEED_TRY_PHYS
+        ph_ = getattr(design, "physics", None)
+        snap0 = [(b.x, b.y, b.theta) for b in B]
+        k0, c0 = _plan_score(design, seed)
+        d0 = ph_.drive_total(design) if ph_ is not None else 0.0
+        best_t = (k0, snap0, 0)
+        tries = [dict(key=[bool(k0[0]), k0[1], round(k0[2], 2)], crossings=c0, drive=round(d0, 2))]
+        for t in range(1, int(SEED_PLAN_TRIES)):
+            for b, (x, y, th) in zip(B, snap0):
+                b.x, b.y, b.theta = x, y, th
+            _seed_once(design, seed * 7919 + t, SEED_TRY_SIGMA)
+            relax(design, seed=seed + t, final=True, iters=iters, margin=margin, _tries=False)
+            k, c = _plan_score(design, seed)
+            dd = ph_.drive_total(design) if ph_ is not None else 0.0
+            tries.append(dict(key=[bool(k[0]), k[1], round(k[2], 2)], crossings=c, drive=round(dd, 2)))
+            if k < best_t[0] and dd <= d0 * (1 + SEED_TRY_PHYS) + 1e-9:
+                best_t = (k, [(b.x, b.y, b.theta) for b in B], t)
+        for b, (x, y, th) in zip(B, best_t[1]):
+            b.x, b.y, b.theta = x, y, th
+        X = np.array([(b.x, b.y, math.radians(b.theta)) for b in B] + [(0.0, 0.0, 0.0)])
+        items = _movable_items(design)
+        tries = dict(tries=tries, chosen=best_t[2])
     m.set_wires(X)
     after = m.total(X, W_REF, W_REF, grad=False)[0]
-    return {"before": before, "after": after, "moves": accepted, "iterations": m.nit, "legal": not items,
-            "violations": len(items), "note": note, "seconds": time.time() - t0}
+    out = {"before": before, "after": after, "moves": accepted, "untangle": unt, "tries": tries, "iterations": m.nit, "legal": not items,
+           "violations": len(items), "note": note, "seconds": time.time() - t0}
+    if ph is not None:
+        out["physics"] = dict(drive=round(ph.drive_total(design), 2), keep=len(ph.keep), order=len(ph.order),
+                              fd_bodies=int(len(m.lin_bodies)) if m.lin is not None else 0)
+    return out
 
 
 def legal(design: Design, margin: float = 0.0) -> list:

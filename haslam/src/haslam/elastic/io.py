@@ -247,7 +247,7 @@ def _load_modules(modules):
     return list(modules)
 
 
-def _module_body(m, parts, copper_names, notes):
+def _module_body(m, parts, copper_names, notes, net_refs=None):
     """One Body from a module spec and the plain bodies of its parts (library frame, keyed by ref)."""
     n = len(copper_names)
     name = m.get("name") or "module"
@@ -270,9 +270,12 @@ def _module_body(m, parts, copper_names, notes):
         both = both or pb.both_sides
     cu = []
     for c in m.get("copper") or []:
-        g = _poly(Polygon(c["outline"]))
+        # a stage's copper keeps its holes and its zone priority (haslam.elastic.stages); plain module copper as before
+        staged = c.get("priority") is not None
+        g = _poly(Polygon(c["outline"], [h for h in c.get("holes") or [] if len(h) >= 3] if staged else None))
         if g is not None:
-            cu.append(Copper(c.get("net", ""), g, tuple(c.get("layers") or ())))
+            cu.append(Copper(c.get("net", ""), g, tuple(c.get("layers") or ()),
+                             priority=int(c["priority"]) if staged else None))
     vias = []
     for v in m.get("vias") or []:
         cu.append(Copper(v.get("net", ""), Point(v["x"], v["y"]).buffer(float(v["size"]) / 2, quad_segs=16), (ALL,)))
@@ -283,6 +286,9 @@ def _module_body(m, parts, copper_names, notes):
     b = Body(name, tuple(poses), pads, outline, copper=cu, part_poses=poses,
              angles=tuple(float(a) for a in ang) if ang else None, both_sides=both)
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
+    if m.get("ports") or m.get("keep") or m.get("cells"):
+        from . import stages
+        stages.attach(b, m, copper_names, notes, net_refs=net_refs)
     return b
 
 
@@ -333,9 +339,16 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
 
     bodies = []
     taken = set()
-    for m in _load_modules(modules):
+    specs = _load_modules(modules)
+    net_refs = {}                 # net -> the parts with a pad on it (a stage module's interface: haslam.elastic.stages)
+    if specs:
+        for r, pb in plain.items():
+            for p in pb.pads:
+                if p.net:
+                    net_refs.setdefault(p.net, set()).add(r)
+    for m in specs:
         avail = {r: plain[r] for r in (m.get("parts") or {}) if r in plain and r not in taken}
-        mb = _module_body(m, avail, copper, notes)
+        mb = _module_body(m, avail, copper, notes, net_refs=net_refs)
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
             continue
@@ -356,8 +369,11 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
     zone_nets = {z.net for z in board.zones if z.net and not z.footprint}
     pins = {}
     for bi, b in enumerate(bodies):
+        # a stage module's nets with a port, or joined to their pour by its own vias, are reached at the port only: its
+        # other pads of the net are joined by its copper already (haslam.elastic.stages)
+        closed = getattr(b, "port_closed", None) or ()
         for pi, p in enumerate(b.pads):
-            if p.net:
+            if p.net and pi not in closed:
                 pins.setdefault(p.net, []).append((bi, pi))
     from haslam.route.power_copper import current_need
     nets = {}
@@ -1004,7 +1020,12 @@ def write(design, drawn, dst, src=None) -> dict:
                 tracks.append((t["net"], t["layer"], float(t["width"]), tuple(t["a"]), tuple(t["b"]), W.new_uuid(),
                                False))
                 n_straps += 1
-        skip = _slot_copper(b)
+        skip = _slot_copper(b) | {k for k, c in enumerate(b.copper) if c.track}
+        for net, layer, w, a, bb in getattr(b, "module_tracks", None) or ():    # a stage's escapes
+            (ax, ay), (bx, by) = b.to_board([a, bb])
+            L = design.flip_layer(layer) if b.side == "B" else layer
+            if net in known and L in copper:
+                tracks.append((net, L, float(w), (float(ax), float(ay)), (float(bx), float(by)), W.new_uuid(), False))
         if len(b.copper) > len(skip):
             all_vias += _module_vias(design, b)
             for k, c in enumerate(b.copper):
@@ -1016,6 +1037,11 @@ def write(design, drawn, dst, src=None) -> dict:
                         skipped.append(f"module {b.name} copper on net {c.net!r}: not on the board")
                         continue
                     rings = [list(g.exterior.coords)[:-1]]
+                    if c.priority is not None:       # a stage's zone: its holes and its own order among its zones
+                        rings += [list(h.coords)[:-1] for h in g.interiors]
+                        zones.append((c.net, layer, rings, f"elastic:{b.name}:{k}", MODULE_ZONE_PRIORITY + c.priority,
+                                      min(0.1, design.min_width), {"connect": "solid"}))
+                        continue
                     zones.append((c.net, layer, rings, f"elastic:{b.name}:{k}", MODULE_ZONE_PRIORITY,
                                   min(0.1, design.min_width), {"connect": "solid"}))
                     if len(g.interiors):

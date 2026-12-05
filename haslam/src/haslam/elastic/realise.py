@@ -5,15 +5,31 @@
 Per band and leg: region = buffer(planned path) & board inset & not (other nets' copper inflated by clearance +
 width/2, holes by hole clearance, thermal spokes a pour still needs), then the shortest centre line in that region:
 constrained Delaunay triangles + Dijkstra + funnel, with a visibility graph over the region's reflex vertices as
-fallback. Ends that the full width cannot reach use extra "neck" stages (region at `NetSpec.neck` width near the pad
-only, length priced up), so a path is full width until it must neck.
+fallback. Ends that the full width cannot reach use extra "neck" stages (region at the neck width near the pad only,
+length priced up), so a path is full width until it must neck. The neck is `NetSpec.neck` raised to what the net's
+current needs (haslam.route.power_copper.current_need), capped at the land the band enters.
 
-Two passes. Pass 1 draws every band that fits its own corridor (pads of bands still to come keep an escape ring
-free). Pass 2 takes the rest, in order: the same legs in a 3x wider corridor; then a hop: the whole band over every
-layer inside a widened region, with via candidates where a via is legal on all layers (a lattice, rings next to the
-pads, points along the planned path, a fine lattice inside a pad's own pocket), priced HOP_VIA_COST per via and
-OFF_LAYER per mm off the planned layers. Nothing drawn is ripped up: a band that still does not fit fails and its
-choke becomes a `Push`.
+The plan's sketch is the room (`_Sketch`). Each band's lane is its taut planned path buffered by half its width plus
+half its clearance (+ LANE_TOL; the neck width near its pads) plus its planned vias; a weighted Voronoi diagram of the
+planned copper outlines splits each layer into net cells, and a net's room is its cell shrunk by half width + half
+clearance, so where planned paths run closer than their widths allow each band keeps its side of the midline. While a
+band is undrawn its lane, minus the drawing band's own room, is an obstacle for every other band: what is drawn early
+cannot take the room the plan gave to what is drawn later (the rubber-band sketch's planned order and spacing, without
+re-deriving spoke radii: the planned taut paths already run in their lanes in that order).
+
+Pass 1, the band's own corridor: a draft of every band against fixed copper and every other band's lane only (no draft
+depends on another, so not on the order), then in order each draft clear of what is committed is committed as is; a
+draft that meets another (both took the same free room off every lane) is drawn again against the copper and the
+lanes still undrawn. Planned vias are placed when their band is drawn and taken back when it fails (a failed band
+leaves no copper and no via); same-net vias at one planned site are shared. Pass 2 takes the rest, in order:
+fallbacks may use only room no undrawn band's lane needs (hard: corridor, 3x wider corridor, hop; then without the
+lanes of bands already failed); only then with the lanes priced at SOFT_PRICE per mm (soft), where the room taken is
+recorded in `drawn.borrowed` with a Push when the walls there leave no room for both. A hop re-routes the whole band
+over every layer inside a widened region, with via candidates where a via is legal on all layers (a lattice, rings
+next to the pads, points along the planned path, a fine lattice inside a pad's own pocket), priced HOP_VIA_COST per
+via and OFF_LAYER per mm off the planned layers. Then a limited rip-up of this call's own copper, and one more try for
+bands that failed before copper was taken away. Every failed band's Push names what blocks it: the drawn bands in its
+way (`blockers`, `blocker_nets`), and the plan's overfull gap there or the fixed walls across its path.
 
 Clearances: `design.pair_clearance(a, b)` (KiCad's net classes and custom rules, attached by io.load) when present,
 else the larger class clearance; `design.hole_rules` for copper to holes and hole to hole. Inflated obstacles are
@@ -24,6 +40,7 @@ KiCad finds no clearance error either (pad arcs here are inscribed polygons, KiC
 from __future__ import annotations
 
 import math
+import time
 
 import numpy as np
 import shapely
@@ -55,10 +72,17 @@ POCKET_AREA = 30.0    # mm2: a pad's free piece smaller than this gets its own f
 STITCH_REACH = 6.0    # how far from an island pad a stitch may reach to the main group, mm
 RIP_HOP = (3.0,)      # hop regions the failed band may still use inside a rip-up trial
 RIP_MAX = 40          # failed bands given a rip-up try per call (bounds the time on hopeless plans)
-RIP_CANDIDATES = 3    # rip-up: drawn bands considered per failed band (singles, then pairs)
+RIP_CANDIDATES = 2    # rip-up: drawn bands considered per failed band (singles, then pairs)
 HOP_REACH = 5.0       # longest graph edge between inner nodes of a hop search, mm (paths are string-pulled after)
 SAMPLE = 0.25         # spacing of choke probes along a failed path, mm
 COS8 = math.cos(math.pi / 8)   # quad_segs=2 circles: radius / COS8 circumscribes the true circle
+SITE_STEP = 0.12      # spacing of the sketch's Voronoi sites along planned copper outlines, mm
+LANE_TOL = 0.02       # a lane is the planned copper + half clearance + this: room to move off the taut line a little
+                      # (the planner keeps exact clearances, the drawer adds MARGIN), mm
+CELL_SIMPLIFY = 0.01  # tolerance of the sketch's cell outlines, mm
+SOFT_STEP = 0.25      # sampling of edges for the soft price, mm
+SOFT_PRICE = 10.0     # soft fallback: extra cost per mm of centre line inside an undrawn band's lane
+RETRY_MAX = 40        # failed bands given one more try after copper was removed (rip-up, released vias)
 
 
 # ---- small geometry helpers ---------------------------------------------------------------------------------
@@ -188,11 +212,12 @@ class _Dyn:
     """Copper drawn in this call: track segments of one layer, or vias (all layers)."""
 
     def __init__(self):
-        self.geom, self.hw, self.net, self.seg, self.drill = [], [], [], [], []
+        self.geom, self.hw, self.net, self.seg, self.drill, self.band = [], [], [], [], [], []
         self._b = np.zeros((0, 4))
         self.cache = {}
 
-    def add(self, geom, hw, net, seg=None, drill=0.0):
+    def add(self, geom, hw, net, seg=None, drill=0.0, band=-1):
+        self.band.append(band)
         self.drill.append(drill)
         self.geom.append(geom)
         self.hw.append(hw)
@@ -202,6 +227,9 @@ class _Dyn:
 
     def remove(self, i):
         self._b[i] = np.nan      # never matches a bounds query again
+
+    def alive(self, i):
+        return not np.isnan(self._b[i, 0])
 
     def near(self, bounds, d):
         if not self.geom:
@@ -249,6 +277,218 @@ class _Holes:
         return sorted(self.tree.query_ball_point(c, rad))
 
 
+def _ring_points(geom, step):
+    """Points every `step` mm along every ring of a polygon geometry, (n, 2)."""
+    out = []
+    for poly in _polys(geom):
+        for ring in [poly.exterior, *poly.interiors]:
+            L = ring.length
+            if L <= 0:
+                continue
+            n = max(4, int(math.ceil(L / step)))
+            out.append(shapely.get_coordinates(shapely.line_interpolate_point(ring, np.linspace(0, L, n,
+                                                                                               endpoint=False))))
+    return np.vstack(out) if out else np.zeros((0, 2))
+
+
+def _line_points(pts, step):
+    line = LineString(pts)
+    L = line.length
+    if L <= 0:
+        return np.asarray(pts, float)[:1]
+    n = max(2, int(math.ceil(L / step)) + 1)
+    return shapely.get_coordinates(shapely.line_interpolate_point(line, np.linspace(0, L, n)))
+
+
+class _Sketch:
+    """The plan's sketch as room: per layer, each net's cell of the free space (rubber-band sketch with the room
+    split between neighbours) and each band's lane.
+
+    Sites of a weighted Voronoi diagram per layer: points along the outline of every band's planned copper (its taut
+    path buffered by half its width; points inside another net's planned copper dropped), the outlines of the pads
+    the bands end on and the discs of the planned vias (every layer). The cell of a net is the union of its sites'
+    cells, so its boundary with a neighbour runs midway between their planned copper. A band of half width hw drawn
+    inside its net's cell shrunk by hw + clearance/2 (+ MARGIN/2) keeps the clearance to every neighbour that does
+    the same, whichever is drawn first: the room each band gets is the room the plan's lanes gave it (planned order
+    and spacing included), not what a greedy shortest path drawn earlier left over. Where the plan's lanes overlap
+    (an overfull gap, a crossing) the cells pinch and the band does not fit: that is the plan's choke, not the
+    drawing order's. Lanes: a band's planned path buffered by its width + clearance, clipped to its net's cell, plus
+    its planned vias' discs (every layer) - the room fallback copper of other bands must leave to it."""
+
+    def __init__(self, ctx, design, bands, width_of, skip=()):
+        self.ctx, self.d, self.bands, self.width_of = ctx, design, bands, width_of
+        self.cells = {}          # layer -> {net: Polygon}
+        self._room, self._lane, self._trees, self.grown = {}, {}, {}, {}
+        self.skip = set(skip)
+        env = ctx.outline.buffer(2.0)
+        self.env = env
+        nets = sorted({b.net for b in bands})
+        nid = {n: k for k, n in enumerate(nets)}
+        via_xy, via_lab = [], []
+        for i, b in enumerate(bands):
+            if i in skip or not b.routed:
+                continue
+            for v in b.vias:
+                p = _ring_points(Point(v.x, v.y).buffer(v.size / 2, quad_segs=4), SITE_STEP)
+                via_xy.append(np.vstack([p, [[v.x, v.y]]]))
+                via_lab.append(np.full(len(p) + 1, nid[b.net]))
+        for ly in design.layers:
+            xy, lab, cop, cop_net = [], [], [], []
+            ends = set()
+            for i, b in enumerate(bands):
+                if i in skip or not b.routed:
+                    continue
+                hw = width_of(b) / 2
+                for L, pts in b.path:
+                    if L != ly or len(pts) < 1:
+                        continue
+                    g = LineString(pts).buffer(hw, quad_segs=4) if len(pts) > 1 else Point(pts[0]).buffer(hw, 4)
+                    cop.append(g)
+                    cop_net.append(nid[b.net])
+                    c = _line_points(pts, SITE_STEP) if len(pts) > 1 else np.asarray(pts, float)
+                    xy.append(c)
+                    lab.append(np.full(len(c), nid[b.net]))
+                    if pts:
+                        ends.add((b.a, nid[b.net]))
+                        if b.a != b.b:
+                            ends.add((b.b, nid[b.net]))
+            if not cop:
+                continue
+            # outline points of planned copper, minus those inside another net's planned copper (overlaps)
+            tree = shapely.STRtree(cop)
+            for g, n in zip(cop, cop_net):
+                p = _ring_points(g, SITE_STEP)
+                if not len(p):
+                    continue
+                pi, gi = tree.query(shapely.points(p), predicate="within")
+                bad = np.zeros(len(p), bool)
+                other = np.asarray(cop_net)[gi] != n
+                bad[pi[other]] = True
+                p = p[~bad]
+                xy.append(p)
+                lab.append(np.full(len(p), n))
+            for (bi, pi_), n in sorted(ends):
+                body = design.bodies[bi]
+                pad = body.pads[pi_]
+                if ly not in design.pad_layers(body, pad):
+                    continue
+                g = body.place(pad.shape)
+                p = _ring_points(g if g.is_valid else g.buffer(0), SITE_STEP)
+                xy.append(p)
+                lab.append(np.full(len(p), n))
+            xy += via_xy
+            lab += via_lab
+            P = np.vstack(xy)
+            Lb = np.concatenate(lab)
+            keep = shapely.covers(env, shapely.points(P))
+            P, Lb = P[keep], Lb[keep]
+            _, first = np.unique(np.round(P, 6), axis=0, return_index=True)
+            first.sort()
+            P, Lb = P[first], Lb[first]
+            # a frame of unlabelled sites bounds every cell, and a fixed tiny jitter keeps GEOS off exactly
+            # collinear runs of sites (both make its diagram invalid otherwise)
+            P = P + np.random.default_rng(len(P)).uniform(-1e-5, 1e-5, P.shape)
+            x0, y0, x1, y1 = env.bounds
+            D = 2.0 * math.hypot(x1 - x0, y1 - y0)      # far enough that no frame cell reaches the board
+            frame = _ring_points(env.envelope.buffer(D, join_style="mitre"), D / 8)
+            P = np.vstack([P, frame])
+            Lb = np.concatenate([Lb, np.full(len(frame), -1)])
+            out = {}
+            present = np.unique(Lb[Lb >= 0])
+            if len(present) == 1:
+                out[nets[int(present[0])]] = env
+            elif len(P) >= 3:
+                try:
+                    parts = shapely.get_parts(shapely.voronoi_polygons(shapely.multipoints(P), ordered=True))
+                except Exception:   # a degenerate site set: no cells on this layer (drawing as before)
+                    parts = None
+                if parts is not None and len(parts) == len(P):
+                    for n in present:
+                        g = shapely.coverage_union_all(parts[Lb == n])
+                        if not g.is_valid:
+                            g = shapely.make_valid(g)
+                        try:
+                            g = g.intersection(env)
+                        except shapely.errors.GEOSException:   # a coverage GEOS cannot union: the robust way
+                            g = shapely.union_all(parts[Lb == n]).intersection(env)
+                        # the diagram's boundary is a fine chain of bisector pieces: fewer vertices, same room
+                        # (within CELL_SIMPLIFY; exact clearance is the obstacles' job)
+                        out[nets[int(n)]] = _area(g.simplify(CELL_SIMPLIFY))
+            self.cells[ly] = out
+
+    def cell(self, layer, net):
+        return self.cells.get(layer, {}).get(net)
+
+    def room(self, layer, net, hw, c):
+        """Where the centre line of half width hw of `net` may run on `layer`: its cell shrunk by hw + c/2 +
+        MARGIN/2; None when the layer has no cell for the net (no restriction)."""
+        cell = self.cell(layer, net)
+        if cell is None:
+            return None
+        key = (layer, net, round(hw + c / 2, 5))
+        g = self._room.get(key)
+        if g is None:
+            g = cell.buffer(-(hw + c / 2 + MARGIN / 2), quad_segs=2)
+            g = self._room[key] = _area(g.simplify(CELL_SIMPLIFY))
+        return g
+
+    def lane_tree(self, layer):
+        """(STRtree, band of each, lane polygon of each) over every routed band's lane on `layer`."""
+        t = self._trees.get(layer)
+        if t is None:
+            js, gs = [], []
+            for j, b in enumerate(self.bands):
+                if j in self.skip or not b.routed:
+                    continue
+                g = self.lane(j).get(layer)
+                if g is not None and not g.is_empty:
+                    js.append(j)
+                    gs.append(g)
+            t = self._trees[layer] = (shapely.STRtree(gs) if gs else None, js, gs)
+        return t
+
+    def lane(self, j):
+        """{layer: Polygon} the room band j's planned copper takes: its taut path buffered by half its width plus
+        half its clearance (half its neck within NECK_REACH of its pads, where the plan counts it necked), plus its
+        planned vias' discs on every layer."""
+        out = self._lane.get(j)
+        if out is not None:
+            return out
+        b = self.bands[j]
+        d = self.d
+        w = self.width_of(b)
+        c = self.ctx.clr(b.net)
+        neck = _neck_of(d, d.nets.get(b.net), w, b)
+        out = {}
+        if b.routed:
+            for k, (L, pts) in enumerate(b.path):
+                if L not in self.ctx.fixed or len(pts) < 2:
+                    continue
+                line = LineString(pts)
+                # bevelled joins tangent to the round offset: never inside the true lane at a bend
+                g = line.buffer(w / 2 + c / 2 + LANE_TOL, quad_segs=2, join_style="mitre", mitre_limit=1.0)
+                if neck < w - 1e-9:
+                    ends = ([b.a] if k == 0 else []) + ([b.b] if k == len(b.path) - 1 and b.a != b.b else [])
+                    zones = []
+                    for bi, pi in ends:
+                        body = d.bodies[bi]
+                        pad = body.pads[pi]
+                        if L in d.pad_layers(body, pad):
+                            zones.append(body.place(pad.shape).buffer(NECK_REACH, quad_segs=2))
+                    if zones:
+                        z = shapely.union_all(zones)
+                        thin = line.buffer(neck / 2 + c / 2 + LANE_TOL, quad_segs=2, join_style="mitre", mitre_limit=1.0)
+                        g = _area(g.difference(z).union(thin.intersection(z)))
+                out[L] = _area(out[L].union(g)) if L in out else g
+            discs = [_disc(v.x, v.y, v.size / 2 + c / 2) for v in b.vias]
+            if discs:
+                dv = shapely.union_all(discs)
+                for L in d.layers:
+                    out[L] = _area(out[L].union(dv)) if L in out else dv
+        self._lane[j] = out
+        return out
+
+
 def _hole_rules(design):
     hr = getattr(design, "hole_rules", None) or {}
     base = float(getattr(design, "hole_clearance", 0.0) or 0.0)
@@ -272,9 +512,13 @@ def _spokes(design):
     if not served:
         return out
     for ly in design.layers:
+        nopour = [k[0] for k in getattr(design, "keepouts", None) or []
+                  if len(k) == 3 and "pours" in k[2] and (ly in k[1] or "*" in k[1])]
         for g, net, bi, pi in design.copper_on(ly):
             if pi < 0 or (net, ly) not in served or g.is_empty or getattr(design.bodies[bi], "ghost", False):
                 continue
+            if any(g.within(kp) for kp in nopour):
+                continue                        # inside a no-pour rule area: no pour reaches it
             mode = str((rules.get((net, ly)) or {}).get("connect") or "thermal").lower()
             if "solid" in mode or "full" in mode or "yes" in mode:
                 continue                        # a solid connection has no spokes to keep clear
@@ -293,7 +537,7 @@ def _spokes(design):
                                                                                     cap_style="flat"))
             clr = float((rules.get((net, ly)) or {}).get("clearance", 0.0) or 0.0)
             out[ly].append(dict(net=net, centre=(float(c[0]), float(c[1])), rects=rects, clr=clr, blocked=set(),
-                                keep=set(range(4))))
+                                keep=set(range(4)), pad=(bi, pi)))
     return out
 
 
@@ -378,6 +622,63 @@ class _Ctx(_Rules):
         for ly, sp in self.spokes.items():
             rects = [r for e in sp for r in e["rects"]]
             self.spoke_tree[ly] = (shapely.STRtree(rects), [(e, k) for e in sp for k in range(4)]) if rects else None
+        # the plan's sketch (realise sets it): cells bound pass 1; lanes of undrawn bands bound the fallbacks
+        self.sketch = None
+        self.lanes_on = False     # undrawn bands' lanes are hard obstacles
+        self.soft_on = False      # undrawn bands' lanes are priced (SOFT_PRICE per mm inside)
+        self.active = set()       # bands whose lanes are reserved (undrawn)
+
+    def lane_items(self, layer, net, bounds, reach):
+        """[(lane polygon, its net, band)] of reserved bands of other nets near `bounds` on `layer`."""
+        if self.sketch is None or not self.active:
+            return []
+        tree, js, gs = self.sketch.lane_tree(layer)
+        if tree is None:
+            return []
+        x0, y0, x1, y1 = bounds
+        out = []
+        for k in sorted(tree.query(shapely.box(x0 - reach, y0 - reach, x1 + reach, y1 + reach))):
+            j = js[k]
+            nj = self.sketch.bands[j].net
+            if j in self.active and nj != net:
+                out.append((gs[k], nj, j))
+        return out
+
+    def lane_parts(self, layer, net, r, area):
+        """Reserved lanes of other nets grown so that copper of half width r of `net` stays clear of them, minus the
+        net's own room in the sketch (where planned paths run closer than their widths allow, each keeps its side of
+        the midline): [] or [one polygon]."""
+        out = []
+        x0, y0, x1, y1 = area.bounds
+        e = 0.5
+        for g, nj, j in self.lane_items(layer, net, area.bounds, r + self.maxclr + MARGIN):
+            d = r + self.pair(net, nj) / 2 + MARGIN / 2
+            key = (j, layer, round(d, 5))
+            gg = self.sketch.grown.get(key)
+            if gg is None:
+                gg = self.sketch.grown[key] = _grow(g, d)
+            # lanes run the length of their bands: only the piece over the area matters
+            gg = shapely.clip_by_rect(gg, x0 - e, y0 - e, x1 + e, y1 + e)
+            if not gg.is_empty:
+                out.append(gg)
+        if not out:
+            return out
+        u = shapely.union_all(out)
+        room = self.sketch.room(layer, net, r, self.clr(net))
+        if room is not None and not room.is_empty:
+            x0, y0, x1, y1 = u.bounds
+            u = u.difference(room.intersection(shapely.box(x0 - 1, y0 - 1, x1 + 1, y1 + 1)))
+        return [u] if not u.is_empty else []
+
+    def soft_area(self, layers, net, r, area):
+        """Union of reserved lanes (as lane_parts) on `layers` near `area`, for soft pricing; None if empty."""
+        parts = []
+        for ly in layers:
+            parts += self.lane_parts(ly, net, r, area)
+        if not parts:
+            return None
+        g = _area(shapely.union_all(parts).intersection(area.buffer(r + 1.0)))
+        return None if g.is_empty else g
 
     def hole_parts(self, net, r, area, drill=0.0):
         """Discs a copper centre of radius r (track half width or via radius) must avoid: other nets' holes by
@@ -403,10 +704,16 @@ class _Ctx(_Rules):
                 parts.append(_disc(g.x, g.y, hr_ + self.hr["h2h_via"] + drill / 2 + MARGIN))
         return parts
 
-    def keep_spokes(self, bands):
+    def keep_spokes(self, bands, chosen=None):
         """Pick, per pour-served pad, two spokes that fixed copper leaves free and the fewest planned paths of other
         nets pass (KiCad wants at least two). They stay free of every other net from the start: a single band can
-        take two sides at once, so counting blocked sides as bands are drawn is not enough."""
+        take two sides at once, so counting blocked sides as bands are drawn is not enough. `chosen` (the plan's
+        `Plan.spokes`, {layer: [(body, pad, k)]}): the spokes the planner walled in its mesh; a pad listed there keeps
+        exactly those, so the drawer keeps the room the plan left for them."""
+        picked = {}
+        for ly, rows in (chosen or {}).items():
+            for bi, pi, k in rows:
+                picked.setdefault((ly, int(bi), int(pi)), set()).add(int(k))
         lines = {}
         for bd in bands:
             for ly, pts in bd.path:
@@ -416,6 +723,10 @@ class _Ctx(_Rules):
             ls = lines.get(ly, [])
             tree = shapely.STRtree([g for _, g, _ in ls]) if ls else None
             for e in entries:
+                mine = picked.get((ly,) + tuple(e.get("pad", (-1, -1))))
+                if mine:
+                    e["keep"] = set(mine)
+                    continue
                 free = [k for k in range(4) if k not in e["blocked"]]
                 score = {}
                 for k in free:
@@ -455,6 +766,10 @@ class _Ctx(_Rules):
                                                       mitre_limit=1.0)
         return g
 
+    @property
+    def pour_nets(self):
+        return {n for n, _ly, _g in getattr(self.d, "pours", None) or []}
+
     def keepouts(self, layer, what):
         for k in self.d.keepouts:
             try:
@@ -485,6 +800,8 @@ class _Ctx(_Rules):
             parts.append(_grow(poly, hw + MARGIN))
         parts += self.hole_parts(net, hw, area)
         parts += self.spoke_parts(layer, net, hw, area)
+        if self.lanes_on:
+            parts += self.lane_parts(layer, net, hw, area)
         return shapely.union_all(parts) if parts else Polygon()
 
     def free(self, layer, net, c, hw, area):
@@ -529,6 +846,34 @@ class _Stage:
             nan = np.full_like(extra, np.nan)
             P, A, B = np.vstack([P, extra]), np.vstack([A, nan]), np.vstack([B, nan])
         self.P, self.A, self.B = P, A, B
+        self.soft = None
+
+    def soften(self, soft):
+        """Price length inside `soft` (reserved lanes) at SOFT_PRICE per mm; its corners become free nodes."""
+        if soft is None or soft.is_empty:
+            return
+        self.soft = soft
+        shapely.prepare(soft)
+        pts = np.vstack([np.asarray(r.coords)[:-1, :2] for p in _polys(soft) for r in [p.exterior, *p.interiors]]
+                        or [np.zeros((0, 2))])
+        if len(pts):
+            pts = pts[self.covers(pts)]
+            if len(pts):
+                self.add(pts)
+
+    def weight(self, i, j, d):
+        """Edge costs of node pairs (i, j) of length d."""
+        w = d * self.cost
+        if self.soft is not None and len(i):
+            # length inside the lanes, sampled every SOFT_STEP along each edge (an exact overlay costs too much)
+            k = np.maximum(1, np.ceil(d / SOFT_STEP)).astype(int)
+            rep = np.repeat(np.arange(len(i)), k)
+            t = (np.arange(len(rep)) - np.repeat(np.cumsum(k) - k, k) + 0.5) / np.repeat(k, k)
+            pts = self.P[i][rep] + (self.P[j][rep] - self.P[i][rep]) * t[:, None]
+            inside = shapely.contains_xy(self.soft, pts[:, 0], pts[:, 1])
+            frac = np.bincount(rep, weights=inside, minlength=len(i)) / k
+            w = w + SOFT_PRICE * frac * d
+        return w
 
     def covers(self, pts):
         if not len(pts):
@@ -620,9 +965,10 @@ def _shortest_once(stages, s, t, prune):
         if n < 2:
             continue
         i, j, d = _visible(st, prune)
+        w = st.weight(i, j, d)
         rows += [i + offs[k], j + offs[k]]
         cols += [j + offs[k], i + offs[k]]
-        wts += [d * st.cost, d * st.cost]
+        wts += [w, w]
     for k, a, b in trans:
         rows.append(np.array([a + offs[k]]))
         cols.append(np.array([b + offs[k + 1]]))
@@ -684,9 +1030,11 @@ def _funnel(portals):
     return path
 
 
-def _cdt_path(region, test, s, t):
+def _cdt_path(region, test, s, t, soft=None):
     """Shortest-ish centre line by constrained Delaunay triangles, Dijkstra over triangle adjacency and the funnel.
-    Returns (points or None, connected): connected False means s and t lie in different pieces (no path at all)."""
+    Returns (points or None, connected): connected False means s and t lie in different pieces (no path at all).
+    `soft`: steps between triangles whose centroids lie in it cost SOFT_PRICE times more (the funnel then pulls the
+    line taut inside the chosen chain of triangles)."""
     ps, pt = Point(s), Point(t)
     poly = None
     for p in _polys(region):
@@ -721,6 +1069,9 @@ def _cdt_path(region, test, s, t):
     ta, tb = owner[ea], owner[eb]
     cen = C.mean(1)
     wgt = np.hypot(*(cen[ta] - cen[tb]).T) + 1e-9
+    if soft is not None:
+        inside = shapely.contains_xy(soft, cen[:, 0], cen[:, 1]).astype(float)
+        wgt = wgt * (1.0 + SOFT_PRICE * (inside[ta] + inside[tb]) / 2)
 
     def locate(p):
         hit = np.nonzero(shapely.intersects_xy(tris, p[0], p[1]))[0]
@@ -932,7 +1283,13 @@ def _via_region(ctx, net, c, r, area, drill=0.0):
                 parts.append(tr.grown(i, tr.hw[i] + ctx.pair(net, tr.net[i]) + r + MARGIN))
         for poly in ctx.keepouts(ly, "vias"):
             parts.append(_grow(poly, r + MARGIN))
+        if net in ctx.pour_nets:
+            # a pour net's via (ground via, stitch, stub) inside a no-pour rule area joins no fill: keep it out
+            for poly in ctx.keepouts(ly, "pours"):
+                parts.append(_grow(poly, r + MARGIN))
         parts += ctx.spoke_parts(ly, net, r, reg)
+        if ctx.lanes_on:
+            parts += ctx.lane_parts(ly, net, r, reg)
     for i in ctx.vias.near(bounds, reach):
         if ctx.vias.net[i] != net:
             parts.append(ctx.vias.grown(i, ctx.vias.hw[i] + ctx.pair(net, ctx.vias.net[i]) + r + MARGIN))
@@ -1028,21 +1385,30 @@ def _leg(ctx, net, c, w, neck, layer, path, start, end, half):
                                   LineString([ca, path[0]]).buffer(w, quad_segs=2),
                                   LineString([path[-1], cb]).buffer(w, quad_segs=2)])
     full = ctx.free(layer, net, c, w / 2, corridor)
+    soft = ctx.soft_area([layer], net, w / 2, corridor) if ctx.soft_on else None
+
+    def stage(reg, cost, extra=None):
+        st = _Stage(reg, cost, extra)
+        st.soften(soft)
+        return st
     s, t = _endpoint(full, Ta, ca), _endpoint(full, Tb, cb)
     if s is not None and t is not None:
-        # triangles + funnel first: near-linear in the region's size; the visibility graph only as a fallback
+        # triangles + funnel first (lanes priced per triangle when soft): near-linear in the region's size; the
+        # visibility graph only as a fallback
         test = full.buffer(EPS, quad_segs=1)
         shapely.prepare(test)
-        r, connected = _cdt_path(full, test, s, t)
+        if soft is not None:
+            shapely.prepare(soft)
+        r, connected = _cdt_path(full, test, s, t, soft)
         if r is not None:
             return [(r, w)]
         if connected:
-            r = _shortest([_Stage(full, 1.0)], s, t)
+            r = _shortest([stage(full, 1.0)], s, t)
             if r is not None:
                 return [([(x, y) for x, y, _ in r], w)]
     if neck < w - 1e-9:
         stages = []
-        full_st = _Stage(full, 1.0)
+        full_st = stage(full, 1.0)
         fP = np.vstack([np.asarray(p.exterior.coords)[:-1, :2] for p in _polys(full)] or [np.zeros((0, 2))])
         nreg = ctx.free(layer, net, c, neck / 2, corridor)
         zone_a = _area(nreg.intersection(Ta.buffer(NECK_REACH, quad_segs=2)))
@@ -1229,6 +1595,8 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
         cost = ((dc(net, ly) if dc is not None else d.plane_cost if ly in d.plane_layers else 1.0)
                 * (1.0 if ly in planned or not planned else OFF_LAYER))
         st = _Stage(reg, cost)
+        if ctx.soft_on:
+            st.soften(ctx.soft_area([ly], net, w / 2, area))
         st.layer = ly
         m = st.covers(cands) if len(cands) else np.zeros(0, bool)
         ids = np.nonzero(m)[0]
@@ -1252,10 +1620,17 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
         lat = np.ones(len(st.P), bool)
         lat[[n for kk, n in s_nodes + t_nodes if kk == k]] = False
         i, j, dd = _visible(st, True, lat, HOP_REACH)
+        ww = st.weight(i, j, dd)
         rows += [i + offs[k], j + offs[k]]
         cols += [j + offs[k], i + offs[k]]
-        wts += [dd * st.cost, dd * st.cost]
-    # a via joins the same candidate on every pair of layers (through via)
+        wts += [ww, ww]
+    # a via joins the same candidate on every pair of layers (through via); in a reserved lane it is priced as
+    # that much centre line inside it
+    vcost = np.full(len(cands), HOP_VIA_COST)
+    if ctx.soft_on and len(cands):
+        vs = ctx.soft_area(d.layers, net, r, area)
+        if vs is not None:
+            vcost[shapely.intersects(vs, shapely.points(cands))] += SOFT_PRICE * 2 * r
     for g in range(len(cands)):
         on = [(k, cn[g]) for k, cn in enumerate(cand_nodes) if g in cn]
         for x in range(len(on)):
@@ -1263,7 +1638,7 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
                 if x != y:
                     rows.append(np.array([on[x][1] + offs[on[x][0]]]))
                     cols.append(np.array([on[y][1] + offs[on[y][0]]]))
-                    wts.append(np.array([HOP_VIA_COST]))
+                    wts.append(np.array([vcost[g]]))
     for k, n in s_nodes:
         rows.append(np.array([S]))
         cols.append(np.array([n + offs[k]]))
@@ -1321,13 +1696,44 @@ def _band_len(band):
     return sum(_plen(p) for _, p in band.path)
 
 
+def _land_width(design, end):
+    """Short side of a pad's copper (its minimum rotated rectangle), mm."""
+    bi, pi = end
+    g = design.bodies[bi].pads[pi].shape
+    r = np.asarray(g.minimum_rotated_rectangle.exterior.coords)
+    return float(min(np.hypot(*(r[1] - r[0])), np.hypot(*(r[2] - r[1]))))
+
+
+def _neck_of(design, ns, w, band=None):
+    """Narrowest width near a pad: the net's neck, raised to what its current needs (IPC-2221 at the repo's margin,
+    haslam.route.power_copper.current_need) but never above the land the band enters (the repo's neck rule:
+    copper beside a land no wider than the land; a current needing more than the land is a land hazard there, not a
+    reason to leave the pad unconnected)."""
+    if ns is None or not ns.neck or ns.neck <= 0:
+        return w
+    need = 0.0
+    if getattr(ns, "current", 0.0) and ns.current > 0:
+        try:
+            from haslam.route.power_copper import current_need
+            need = float(current_need(ns.current))
+        except Exception:   # the rule module unavailable: the net's own neck stands
+            need = 0.0
+        if band is not None and need > ns.neck:
+            try:
+                need = min([need] + [_land_width(design, e) for e in {tuple(band.a), tuple(band.b)}])
+            except Exception:
+                pass
+    return min(w, max(ns.neck, need))
+
+
 def realise(design, plan, order=None, corridor=None, fallback=True):
-    """Draw every band of `plan` inside its own corridor. See the module docstring. `fallback=False` keeps every
-    band to its own corridor (no widening, no hopping)."""
+    """Draw every band of `plan` (see the module docstring). `fallback=False` keeps every band to its own room in
+    the sketch (no widening, no hopping, no rip-up)."""
+    t_start = time.time()
     ctx = _Ctx(design)
     drawn = Drawn()
     bands = list(plan.bands)
-    ctx.keep_spokes(bands)
+    ctx.keep_spokes(bands, getattr(plan, "spokes", None))
 
     def width_of(bd):
         ns = design.nets.get(bd.net)
@@ -1342,78 +1748,37 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
         order = sorted(range(len(bands)), key=key)
     else:
         order = [i for i in order if 0 <= i < len(bands)]
-    failed, pushes = set(), []
+    rank = {i: k for k, i in enumerate(order)}
+    failed = {i for i in order if not bands[i].routed}
+    try:
+        ctx.sketch = _Sketch(ctx, design, bands, width_of, skip=failed)
+    except Exception as e:      # no sketch: every band draws as before (corridor, fallbacks), never lose the drawing
+        ctx.sketch = None
+        drawn.sketch_error = f"{type(e).__name__}: {e}"
+    t_sketch = time.time() - t_start
 
-    # vias first: their sites are the planner's decisions and they block every layer
-    placed = {}        # (net, x, y) key of the site -> [ViaSite, set of band indices]
-    band_vias = {}
-    for i in order:
-        bd = bands[i]
-        if not bd.routed:
-            failed.add(i)
-            continue
-        c = ctx.clr(bd.net)
-        vs = []
-        try:
-            for v in bd.vias:
-                k = (bd.net, round(v.x, 4), round(v.y, 4))
-                if k in placed:
-                    placed[k][1].add(i)
-                    vs.append(placed[k][0])
-                    continue
-                q = _place_via(ctx, v, bd.net, c)
-                if q is None:
-                    failed.add(i)
-                    pushes.append((i, _via_push(ctx, v, bd.net, c)))
-                    break
-                site = ViaSite(bd.net, q[0], q[1], v.size, v.drill)
-                idx = len(ctx.vias.geom)
-                ctx.vias.add(Point(q), v.size / 2, bd.net, drill=v.drill)
-                ctx.maxhw = max(ctx.maxhw, v.size / 2)
-                placed[k] = [site, {i}, idx, "plan"]
-                vs.append(site)
-        except Exception:
-            failed.add(i)
-        band_vias[i] = vs
+    placed = {}        # via key -> [ViaSite, set of band indices using it, index in ctx.vias, origin]
+    stages = {}        # band -> stage it was drawn in
+    band_copper = {}   # band -> dict(tracks=[(layer, index in ctx.tracks)], vias=[placed keys of its hop vias])
+    borrowed = []      # dict(band, net, lane_of, lane_net, layer, at, normal, width)
+    why = {}           # band -> ('via', ViaSite) when a planned via found no room
+    clock = [0]        # removals of copper so far (a failed band is tried again when this moved on)
+    fail_at = {}
 
-    stages = {}
-    # escape rings: a pad whose bands are still to come keeps one track width free around it, so that copper
-    # drawn earlier does not box it in (dropped for a band that fits no other way)
+    # escape rings (pass 2 only): a pad whose bands are still to come keeps room free around it against fallback
+    # copper; pass 1 needs none (each net's cell holds its pads)
     pending = {}
-    for i in order:
-        if i in failed:
-            continue
-        for end in {tuple(bands[i].a), tuple(bands[i].b)}:
-            pending.setdefault(end, []).append(i)
-
-    ring_phase = [1]
+    ring_on = [False]
 
     def update_ring(end):
         left = [width_of(bands[j]) for j in pending.get(end, ())]
-        if left:
-            # pass 1 keeps a track's width free; pass 2 (free-form detours and hops) room for a via as well
+        if left and ring_on[0]:
             nsj = design.nets.get(bands[pending[end][0]].net)
             via = (nsj.via_size if nsj else 0.6) + ctx.clr(bands[pending[end][0]].net)
-            ctx.reserve[end] = max(left) * RING1 if ring_phase[0] == 1 else max(max(left) * RING1, via * RING2)
+            ctx.reserve[end] = max(max(left) * RING1, via * RING2)
             ctx.maxreserve = max(ctx.maxreserve, ctx.reserve[end])
         else:
             ctx.reserve.pop(end, None)
-
-    for end in pending:
-        update_ring(end)
-
-    deferred = []
-
-    def schedule():
-        # pass 1: every band in its own corridor only; pass 2: the rest with the fallbacks. Detours and hops then
-        # come after everything that follows the plan, so they cannot block bands that would have fit.
-        for i in order:
-            yield i, 1
-        ring_phase[0] = 2
-        for end in list(ctx.reserve):
-            update_ring(end)
-        for i in list(deferred):
-            yield i, 2
 
     def settle(i):
         bd = bands[i]
@@ -1422,69 +1787,158 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
                 pending[end].remove(i)
             update_ring(end)
 
-    band_copper = {}      # band -> dict(tracks=[(layer, index in ctx.tracks)], vias=[placed keys of its hop vias])
-    released = set()      # bands whose planned vias were given up (they hopped)
-
     def prep(i):
-        """The band's drawing parameters, or raise _Fail (with a Push when one can be made)."""
+        """The band's drawing parameters, or raise _Fail."""
         bd = bands[i]
         ns = design.nets.get(bd.net)
         w = width_of(bd)
         c = ctx.clr(bd.net)
-        P = dict(i=i, bd=bd, net=bd.net, ns=ns, w=w, c=c,
-                 neck=min(w, ns.neck) if ns and ns.neck > 0 else w,
-                 half=corridor if corridor is not None else max(1.5, 4 * (w + c)))
-        P["legs"] = _legs(bd, band_vias.get(i, []), design)
-        for layer, _p, _s, _e in P["legs"]:
+        # a band whose plan cannot be drawn as given (legs and vias disagree, a layer or pad that does not exist)
+        # fails here, before any fallback could draw something else for it
+        for end in {tuple(bd.a), tuple(bd.b)}:
+            design.bodies[end[0]].pads[end[1]]
+        for layer, _p, _s, _e in _legs(bd, bd.vias, design):
             if layer not in ctx.fixed:
                 raise _Fail()
-        return P
+        return dict(i=i, bd=bd, net=bd.net, ns=ns, w=w, c=c, neck=_neck_of(design, ns, w, bd),
+                    half=corridor if corridor is not None else max(1.5, 4 * (w + c)))
 
-    def cascade(P, tries, grows):
-        """1 own corridor, 2 the same legs in a wider corridor, 3 a hop over drawn copper across layers."""
-        bd, net, c, w = P["bd"], P["net"], P["c"], P["w"]
-        if P["i"] not in released:
-            for st_name, hw_ in tries:
+    def place_vias(i):
+        """Place band i's planned vias (shared with a drawn same-net band where one stands); raise _Fail after
+        taking back what it placed when one finds no room."""
+        bd = bands[i]
+        c = ctx.clr(bd.net)
+        vs = []
+        for v in bd.vias:
+            k = (bd.net, round(v.x, 4), round(v.y, 4))
+            if k in placed:
+                placed[k][1].add(i)
+                vs.append(placed[k][0])
+                continue
+            q = _place_via(ctx, v, bd.net, c)
+            if q is None:
+                drop_vias(i, count=False)
+                why[i] = ("via", v)
+                raise _Fail()
+            site = ViaSite(bd.net, q[0], q[1], v.size, v.drill)
+            idx = len(ctx.vias.geom)
+            ctx.vias.add(Point(q), v.size / 2, bd.net, drill=v.drill, band=i)
+            ctx.maxhw = max(ctx.maxhw, v.size / 2)
+            placed[k] = [site, {i}, idx, "plan"]
+            vs.append(site)
+        why.pop(i, None)
+        return vs
+
+    def drop_vias(i, count=True):
+        """Take band i off its planned vias; a via no drawn band uses any more is removed."""
+        for k, val in list(placed.items()):
+            if val[3] == "plan" and i in val[1]:
+                val[1].discard(i)
+                if not val[1]:
+                    ctx.vias.remove(val[2])
+                    del placed[k]
+                    if count:
+                        clock[0] += 1
+
+    def attempt(P, tries, grows):
+        """Planned vias, then the legs in each corridor of `tries`; else (planned vias taken back) a hop in each
+        region of `grows`. (pieces, new vias, stage) or None."""
+        i, bd, net, c, w = P["i"], P["bd"], P["net"], P["c"], P["w"]
+        if tries:
+            try:
+                vias = place_vias(i)
+            except _Fail:
+                vias = None
+            except Exception:
+                drop_vias(i, count=False)
+                vias = None
+            if vias is not None:
                 try:
-                    return ([(ly, _leg(ctx, net, c, w, P["neck"], ly, p_, s_, e_, hw_)) for ly, p_, s_, e_ in P["legs"]],
-                            [], st_name)
+                    legs = _legs(bd, vias, design)
+                    if all(ly in ctx.fixed for ly, _p, _s, _e in legs):
+                        for st_name, hw_ in tries:
+                            t0 = time.time()
+                            try:
+                                out = ([(ly, _leg(ctx, net, c, w, P["neck"], ly, p_, s_, e_, hw_))
+                                        for ly, p_, s_, e_ in legs], [], st_name)
+                                tally(st_name, t0, True)
+                                return out
+                            except Exception:
+                                tally(st_name, t0, False)
                 except Exception:
                     pass
+                drop_vias(i, count=False)
         if bd.a != bd.b:
             for grow in grows:
+                t0 = time.time()
                 try:
                     pcs, vs = _hop(ctx, net, c, w, P["ns"], tuple(bd.a), tuple(bd.b),
                                    [p for _, pts in bd.path for p in pts], P["half"] * grow,
                                    planned={ly for ly, _ in bd.path})
+                    tally(f"hop{grow:g}", t0, True)
                     return pcs, vs, "hopped"
                 except Exception:
-                    pass
-        return None, [], None
+                    tally(f"hop{grow:g}", t0, False)
+        return None
 
-    def full_cascade(P):
-        h = P["half"]
-        return cascade(P, (("corridor", h), ("widened", h * WIDEN)), HOP_GROW)
+    tries_log = {}      # 'mode/try' -> [attempts, successes, seconds]: where the drawing time goes
+
+    def tally(name, t0, ok):
+        mode = "soft" if ctx.soft_on else "hard" if ctx.lanes_on else "free"
+        e = tries_log.setdefault(f"{mode}/{name}", [0, 0, 0.0])
+        e[0] += 1
+        e[1] += int(ok)
+        e[2] += time.time() - t0
+
+    def undrawn(i, also=()):
+        return {j for j in range(len(bands)) if j != i and j not in band_copper and bands[j].routed} | set(also)
+
+    def fallback_cascade(P, active=None, rip=False):
+        """The fallbacks: its corridor, a widened corridor, then a hop over drawn copper, first with every undrawn
+        band's lane a hard obstacle (vias too), then (not inside a rip-up trial) with the lanes priced (SOFT_PRICE
+        per mm). (result, borrowed) or (None, [])."""
+        i, h = P["i"], P["half"]
+        full = undrawn(i) if active is None else set(active)
+        ctx.active = set(full)
+        out, took = None, []
+        try:
+            # hard: the band's corridor, a widened one, hops (escape rings kept)
+            ctx.lanes_on = True
+            out = attempt(P, (("corridor", h), ("widened", h * WIDEN)), RIP_HOP if rip else HOP_GROW)
+            if out is None and not rip:
+                # then only the lanes of bands still to be drawn this call are kept (those of failed bands given up)
+                pend = {j for j in full if j not in failed}
+                if pend != full:
+                    ctx.active = pend
+                    out = attempt(P, (("corridor", h), ("widened", h * WIDEN)), ())
+                    ctx.active = set(full)
+            ctx.lanes_on = False
+            if out is None and not rip:
+                # soft: lanes priced, rings dropped; then hops in both regions
+                ctx.soft_on = True
+                saved, ctx.reserving = ctx.reserving, False
+                out = attempt(P, (("widened", h * WIDEN),), HOP_GROW)
+                if out is not None and out[2] == "widened" and _within(out[0], P["bd"], h):
+                    out = (out[0], out[1], "corridor")
+                ctx.reserving = saved
+                ctx.soft_on = False
+            if out is not None:
+                took = _took(ctx, P, out, placed)
+        finally:
+            ctx.lanes_on = ctx.soft_on = False
+            ctx.active = set()
+        return out, took
 
     def commit(P, pieces, new_vias, stage):
         i, net, ns = P["i"], P["net"], P["ns"]
         stages[i] = stage
         rec = band_copper[i] = dict(tracks=[], vias=[])
-        if stage == "hopped" and i not in released:
-            # the planned vias of this band are not used: release them
-            released.add(i)
-            for site in band_vias.get(i, []):
-                for key, val in list(placed.items()):
-                    if val[0] is site:
-                        val[1].discard(i)
-                        if not val[1]:
-                            ctx.vias.remove(val[2])
-                            del placed[key]
         r = (ns.via_size if ns else 0.6) / 2
         for x, y in new_vias:
             site = ViaSite(net, x, y, 2 * r, ns.via_drill if ns else 0.3)
             k = (net, round(x, 4), round(y, 4), "hop", i)
             placed[k] = [site, {i}, len(ctx.vias.geom), "hop"]
-            ctx.vias.add(Point(x, y), r, net, drill=site.drill)
+            ctx.vias.add(Point(x, y), r, net, drill=site.drill, band=i)
             ctx.maxhw = max(ctx.maxhw, r)
             rec["vias"].append(k)
         for layer, parts in pieces:
@@ -1494,7 +1948,7 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
                     drawn.tracks.append({"net": net, "layer": layer, "a": [a[0], a[1]], "b": [b[0], b[1]],
                                          "width": wd, "band": i})
                     rec["tracks"].append((layer, len(ctx.tracks[layer].geom)))
-                    ctx.tracks[layer].add(LineString([a, b]), wd / 2, net, (a, b))
+                    ctx.tracks[layer].add(LineString([a, b]), wd / 2, net, (a, b), band=i)
                     ctx.maxhw = max(ctx.maxhw, wd / 2)
 
     def uncommit(j):
@@ -1506,62 +1960,122 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
             val = placed.pop(key, None)
             if val is not None:
                 ctx.vias.remove(val[2])
+        drop_vias(j, count=False)
+        clock[0] += 1
         stages.pop(j, None)
 
-    for i, phase in schedule():
+    def fail(i):
+        failed.add(i)
+        fail_at[i] = clock[0]
+
+    # 1 every band in its own corridor. 1a: a draft of each band against fixed copper and every OTHER band's lane
+    # (its planned copper, + half clearance, and its planned vias), except on its own side of the sketch's midlines
+    # where planned paths run too close: no draft depends on another, so none depends on the drawing order. 1b: in
+    # order, a draft clear of the copper committed so far is committed as it is; one that is not (two drafts took the
+    # same free room off every lane) is drawn again against what is drawn and the lanes of what is not.
+    deferred = []
+    drafts = {}
+    if ctx.sketch is not None:
+        everyone = {j for j in order if j not in failed}
+        for i in order:
+            if i in failed:
+                continue
+            try:
+                P = prep(i)
+            except Exception:
+                fail(i)
+                continue
+            ctx.active = everyone - {i}
+            ctx.lanes_on = True
+            out = attempt(P, (("corridor", P["half"]),), ())
+            ctx.lanes_on = False
+            ctx.active = set()
+            sites = [(k, val[0]) for k, val in placed.items() if val[3] == "plan" and i in val[1]]
+            drop_vias(i, count=False)
+            drafts[i] = (P, out, sites)
+    for i in order:
         if i in failed:
             continue
-        bd = bands[i]
-        if phase == 2 or not fallback:
-            settle(i)
-        try:
-            P = prep(i)
-        except _Fail as f:
-            failed.add(i)
-            if f.push is not None:
-                pushes.append((i, f.push))
-            continue
-        except Exception:
-            failed.add(i)
-            continue
-        half = P["half"]
-        if fallback and phase == 1:
-            # its own pads are its own net: no ring needed against itself while it draws
-            saved = {e: ctx.reserve.pop(e) for e in {tuple(bd.a), tuple(bd.b)} if e in ctx.reserve}
-            ctx.reserving = True
-            pieces, new_vias, stage = cascade(P, (("corridor", half),), ())
-            ctx.reserving = False
-            ctx.reserve.update(saved)
-            if pieces is None:
-                deferred.append(i)
+        if i in drafts:
+            P, out, sites = drafts[i]
+            if out is not None and _clear_of_drawn(ctx, P, out, sites, placed):
+                for k, site in sites:
+                    if k in placed:
+                        placed[k][1].add(i)
+                    else:
+                        placed[k] = [site, {i}, len(ctx.vias.geom), "plan"]
+                        ctx.vias.add(Point(site.x, site.y), site.size / 2, site.net, drill=site.drill, band=i)
+                        ctx.maxhw = max(ctx.maxhw, site.size / 2)
+                commit(P, *out)
                 continue
-            settle(i)
-        elif fallback:
-            ctx.reserving = True
-            pieces, new_vias, stage = full_cascade(P)
-            ctx.reserving = False
-            if pieces is None and _rings_near(ctx, design, bd, half * HOP_GROW[-1]):
-                # the escape rings may be what blocks it: once more without them
-                pieces, new_vias, stage = cascade(P, (("widened", half * WIDEN),), HOP_GROW[-1:])
         else:
-            pieces, new_vias, stage = cascade(P, (("corridor", half),), ())
-        if pieces is None:
-            failed.add(i)
             try:
-                push = _first_choke(ctx, P["legs"], P["net"], P["c"], P["w"], half)
+                P = prep(i)
             except Exception:
-                push = None
-            if push is not None:
-                pushes.append((i, push))
+                fail(i)
+                continue
+        ctx.active = undrawn(i) if ctx.sketch is not None else set()
+        ctx.lanes_on = bool(ctx.active)
+        out = attempt(P, (("corridor", P["half"]),), ())
+        ctx.lanes_on = False
+        ctx.active = set()
+        if out is None:
+            deferred.append(i)
             continue
-        commit(P, pieces, new_vias, stage)
+        commit(P, *out)
+    t_pass1 = time.time() - t_start
 
-    # 4 limited rip-up of this call's own copper: a band that still fails may take the place of one or two drawn
+    # 2 the rest with the fallbacks, in order; they may use only room no undrawn band's lane needs (soft last)
+    if fallback:
+        for i in deferred:
+            for end in {tuple(bands[i].a), tuple(bands[i].b)}:
+                pending.setdefault(end, []).append(i)
+        ring_on[0] = True
+        for end in list(pending):
+            update_ring(end)
+        for i in deferred:
+            settle(i)
+            try:
+                P = prep(i)
+            except Exception:
+                fail(i)
+                continue
+            ctx.reserving = True
+            out, took = fallback_cascade(P)
+            ctx.reserving = False
+            if out is None:
+                fail(i)
+                continue
+            commit(P, *out)
+            borrowed.extend(took)
+        ring_on[0] = False
+        ctx.reserve.clear()
+    else:
+        # own corridors only: a band that missed its room may still take what an undrawn band's lane leaves, priced
+        for i in deferred:
+            try:
+                P = prep(i)
+            except Exception:
+                fail(i)
+                continue
+            ctx.active = undrawn(i)
+            ctx.soft_on = True
+            out = attempt(P, (("corridor", P["half"]),), ())
+            took = _took(ctx, P, out, placed) if out is not None else []
+            ctx.soft_on = False
+            ctx.active = set()
+            if out is None:
+                fail(i)
+                continue
+            commit(P, *out)
+            borrowed.extend(took)
+
+    # 3 limited rip-up of this call's own copper: a band that still fails may take the place of one or two drawn
     # bands whose copper lies in its corridor, if all of them can then be drawn again; else nothing changes
     drawn.ripped = 0
     if fallback:
         tried = 0
-        for i in sorted(failed, key=order.index if len(order) == len(bands) else (lambda x: x)):
+        for i in sorted(failed, key=lambda x: rank.get(x, x)):
             if i in band_copper or not bands[i].routed or tried >= RIP_MAX:
                 continue
             tried += 1
@@ -1573,31 +2087,82 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
             trials = [(j,) for j in cands[:RIP_CANDIDATES]]
             trials += [(j, k) for x, j in enumerate(cands[:RIP_CANDIDATES]) for k in cands[x + 1:RIP_CANDIDATES]]
             for S in trials:
-                snap = _snapshot(ctx, drawn, placed, stages, band_copper, released)
+                snap = _snapshot(ctx, drawn, placed, stages, band_copper, borrowed)
                 for j in S:
                     uncommit(j)
                 ok = False
-                # the failed band gets the freed room in its own (widened) corridor; hops were tried already
-                h = P["half"]
-                pieces, new_vias, stage = cascade(P, (("corridor", h), ("widened", h * WIDEN)), RIP_HOP)
-                if pieces is not None:
-                    commit(P, pieces, new_vias, "ripped")
+                # the failed band gets the freed room (the ripped bands' lanes are not reserved against it)
+                out, took = fallback_cascade(P, active=undrawn(i) - set(S), rip=True)
+                if out is not None:
+                    commit(P, out[0], out[1], "ripped")
+                    borrowed.extend(took)
                     ok = True
                     for j in S:
-                        Pj = prep(j)
-                        pj, vj, sj = full_cascade(Pj)
-                        if pj is None:
+                        try:
+                            Pj = prep(j)
+                        except Exception:
                             ok = False
                             break
-                        commit(Pj, pj, vj, sj)
+                        oj, tj = fallback_cascade(Pj)
+                        if oj is None:
+                            ok = False
+                            break
+                        commit(Pj, *oj)
+                        borrowed.extend(tj)
                 if ok:
                     failed.discard(i)
                     drawn.ripped += 1
                     break
-                _restore(snap, ctx, drawn, placed, stages, band_copper, released)
-    pushes = [p for i, p in pushes if i in failed]      # a band recovered by rip-up has no choke
+                _restore(snap, ctx, drawn, placed, stages, band_copper, borrowed)
 
-    # a failed band's vias blocked others while drawing (conservative) but are not emitted: no partial copper
+    # 4 a band that failed before copper was taken away (a ripped band, released vias) is tried once more
+    drawn.retried = 0
+    if fallback:
+        n = 0
+        for i in sorted(failed, key=lambda x: rank.get(x, x)):
+            if i in band_copper or not bands[i].routed or fail_at.get(i, clock[0]) >= clock[0] or n >= RETRY_MAX:
+                continue
+            n += 1
+            try:
+                P = prep(i)
+            except Exception:
+                continue
+            out, took = fallback_cascade(P)
+            if out is not None:
+                commit(P, *out)
+                borrowed.extend(took)
+                failed.discard(i)
+                drawn.retried += 1
+    ctx.lanes_on = ctx.soft_on = False
+    ctx.active = set()
+    ctx.reserving = False
+
+    # pushes: every failed band names what is in its way; every borrowing with no room for both names its gap
+    over = []
+    try:
+        over = plan.overfull() if callable(getattr(plan, "overfull", None)) else []
+    except Exception:
+        over = []
+    pushes = []
+    for i in sorted(failed):
+        if not bands[i].routed:
+            continue
+        try:
+            P = prep(i)
+            push = _fail_push(ctx, design, bands, P, over, why.get(i))
+        except Exception:
+            push = None
+        if push is not None:
+            pushes.append(push)
+    for e in borrowed:
+        try:
+            push = _borrow_push(ctx, bands, e)
+        except Exception:
+            push = None
+        if push is not None:
+            pushes.append(push)
+
+    # a failed band leaves no vias (they were taken back when it failed)
     drawn.via_bands, drawn.via_origin = [], []
     for val in placed.values():
         users = sorted(val[1] - failed)
@@ -1608,6 +2173,9 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
     drawn.failed = sorted(failed)
     drawn.pushes = pushes
     drawn.stages = stages
+    drawn.borrowed = borrowed
+    drawn.timing = dict(sketch=t_sketch, pass1=t_pass1, total=None,
+                        tries={k: [v[0], v[1], round(v[2], 2)] for k, v in sorted(tries_log.items())})
     drawn.stitch = None
     drawn.ground = None
     hook = getattr(design, "ground_drawn", None)       # ground hook: return vias beside hot vias
@@ -1621,7 +2189,221 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
             drawn.stitch = _stitch(ctx, design, drawn)
         except Exception as e:      # stitching is a repair: never lose the drawing over it
             drawn.stitch = dict(error=f"{type(e).__name__}: {e}")
+    drawn.timing["total"] = time.time() - t_start
     return drawn
+
+
+def _clear_of_drawn(ctx, P, out, sites, placed):
+    """True when a draft (pieces, its planned via sites) keeps every clearance to the copper drawn so far (tracks and
+    vias of other nets, via holes), with MARGIN; and its shared vias stand where the draft put them."""
+    net = P["net"]
+    pieces = out[0]
+    for k, site in sites:
+        if k in placed and (abs(placed[k][0].x - site.x) > 1e-9 or abs(placed[k][0].y - site.y) > 1e-9):
+            return False
+    if out[1]:
+        return False          # a draft has no hop vias (corridor only); be safe
+    hr = ctx.hr
+
+    def clear(layer, g, hw, drill):
+        reach = hw + ctx.maxclr + ctx.maxhw + MARGIN + max(hr["via"], hr["h2h_via"]) + 1.0
+        if layer is None:
+            lays = ctx.d.layers
+        else:
+            lays = [layer]
+        for ly in lays:
+            tr = ctx.tracks[ly]
+            for k in tr.near(g.bounds, reach):
+                if tr.net[k] == net:
+                    continue
+                dist = g.distance(tr.geom[k])
+                need = hw + tr.hw[k] + ctx.pair(net, tr.net[k]) + MARGIN
+                if drill > 0 and hr["via"] > 0:
+                    need = max(need, drill / 2 + tr.hw[k] + hr["via"] + MARGIN)
+                if dist < need:
+                    return False
+        vs = ctx.vias
+        for k in vs.near(g.bounds, reach):
+            dist = g.distance(vs.geom[k])
+            if vs.net[k] != net:
+                need = hw + vs.hw[k] + ctx.pair(net, vs.net[k]) + MARGIN
+                if hr["via"] > 0 and vs.drill[k] > 0:
+                    need = max(need, hw + vs.drill[k] / 2 + hr["via"] + MARGIN)
+                if dist < need:
+                    return False
+            if drill > 0 and hr["h2h_via"] > 0 and vs.drill[k] > 0 and dist > 1e-9 and \
+                    dist < drill / 2 + vs.drill[k] / 2 + hr["h2h_via"] + MARGIN:
+                return False
+        return True
+    for layer, parts in pieces:
+        for pts, wd in parts:
+            for a, b in zip(pts[:-1], pts[1:]):
+                if not clear(layer, LineString([a, b]) if a != b else Point(a), wd / 2, 0.0):
+                    return False
+    for k, site in sites:
+        if k in placed:
+            continue
+        if not clear(None, Point(site.x, site.y), site.size / 2, site.drill):
+            return False
+    return True
+
+
+def _within(pieces, bd, half):
+    """True when drawn pieces stay inside the band's own corridor (its planned path buffered by `half`)."""
+    lines = {}
+    for L, pts in bd.path:
+        if len(pts) > 1:
+            lines.setdefault(L, []).append(LineString(pts))
+    for L, parts in pieces:
+        if L not in lines:
+            return False
+        area = shapely.union_all(lines[L]).buffer(half + 1e-6, quad_segs=2)
+        for pts, _w in parts:
+            if len(pts) > 1 and not area.covers(LineString(pts)):
+                return False
+    return True
+
+
+def _took(ctx, P, out, placed):
+    """Lanes of reserved bands that a (soft) drawing enters: [dict(band, net, lane_of, lane_net, layer, at, normal,
+    width)], one per lane and layer."""
+    i, net = P["i"], P["net"]
+    pieces, new_vias, _st = out
+    rows, seen = [], set()
+
+    def add(j, nj, layer, at, nrm, wd):
+        if (j, layer) in seen:
+            return
+        seen.add((j, layer))
+        rows.append(dict(band=i, net=net, lane_of=j, lane_net=nj, layer=layer, at=tuple(map(float, at)),
+                         normal=tuple(map(float, nrm)), width=float(wd)))
+    for layer, parts in pieces:
+        for pts, wd in parts:
+            for a, b in zip(pts[:-1], pts[1:]):
+                seg = LineString([a, b])
+                if seg.length <= 0:
+                    continue
+                for g, nj, j in ctx.lane_items(layer, net, seg.bounds, wd / 2 + ctx.maxclr):
+                    if seg.distance(g) < wd / 2 + ctx.pair(net, nj) / 2:
+                        q = nearest_points(seg, g)[0]
+                        dx, dy = b[0] - a[0], b[1] - a[1]
+                        ln = math.hypot(dx, dy)
+                        add(j, nj, layer, (q.x, q.y), (-dy / ln, dx / ln), wd)
+    vias = [(x, y) for x, y in new_vias]
+    vias += [(v[0].x, v[0].y) for v in placed.values() if v[3] == "plan" and i in v[1]]
+    r = (P["ns"].via_size if P["ns"] else 0.6) / 2
+    for x, y in vias:
+        pt = Point(x, y)
+        for layer in ctx.d.layers:
+            for g, nj, j in ctx.lane_items(layer, net, pt.bounds, r + ctx.maxclr):
+                if pt.distance(g) < r + ctx.pair(net, nj) / 2:
+                    add(j, nj, layer, (x, y), (1.0, 0.0), 2 * r)
+    return rows
+
+
+def _owner(o):
+    return int(o) if o is not None and int(o) >= 0 else -1
+
+
+def _gap_push(g, mm, **attrs):
+    (a, pa), (b, pb) = g["a"], g["b"]
+    p = Push(_owner(a), _owner(b), tuple(map(float, pa)), tuple(map(float, pb)), float(max(mm, 0.05)), g["layer"],
+             "realise")
+    for k, v in attrs.items():
+        setattr(p, k, v)
+    return p
+
+
+def _fail_push(ctx, design, bands, P, over, why):
+    """The Push of a failed band: what is in its way. Blockers are drawn copper of other bands within clearance of its
+    planned path (or its planned vias); the gap is the overfull gap of the plan there when the band passes one, else
+    the cross-section of the fixed walls around the worst blocking point. `blockers` (band indices, worst first) and
+    `blocker_nets` ride on the Push; `band` is the failed band."""
+    bd, i, net, c, w, half = P["bd"], P["i"], P["net"], P["c"], P["w"], P["half"]
+    hits = {}     # band -> (shortfall mm, layer, point on the planned path, line)
+
+    def hit(j, short, layer, q, line):
+        if j not in hits or short > hits[j][0]:
+            hits[j] = (short, layer, q, line)
+    for L, pts in bd.path:
+        if len(pts) < 2 or L not in ctx.tracks:
+            continue
+        line = LineString(pts)
+        tr = ctx.tracks[L]
+        for k in tr.near(line.bounds, w / 2 + ctx.maxclr + ctx.maxhw):
+            if tr.net[k] == net:
+                continue
+            need = w / 2 + tr.hw[k] + ctx.pair(net, tr.net[k])
+            dist = tr.geom[k].distance(line)
+            if dist < need - 1e-6:
+                hit(tr.band[k], need - dist, L, nearest_points(line, tr.geom[k])[0], line)
+        for k in ctx.vias.near(line.bounds, w / 2 + ctx.maxclr + ctx.maxhw):
+            if ctx.vias.net[k] == net:
+                continue
+            need = w / 2 + ctx.vias.hw[k] + ctx.pair(net, ctx.vias.net[k])
+            dist = ctx.vias.geom[k].distance(line)
+            if dist < need - 1e-6:
+                hit(ctx.vias.band[k], need - dist, L, nearest_points(line, ctx.vias.geom[k])[0], line)
+    gaps = [g for g in over if i in (g.get("bands") or ())]
+    blockers = sorted((j for j in hits if j >= 0), key=lambda j: (-hits[j][0], j))
+    attrs = dict(band=i, blockers=blockers, blocker_nets=[bands[j].net for j in blockers])
+    if hits:
+        j0 = max(hits, key=lambda j: (hits[j][0], -j))
+        short, L, q, line = hits[j0]
+        # an overfull gap of the plan right there is the choke the loop must open
+        near = [g for g in gaps if g["layer"] == L and
+                LineString([g["a"][1], g["b"][1]]).distance(q) <= w + c + 1.0]
+        if near:
+            g = max(near, key=lambda g: g["over"])
+            return _gap_push(g, g["over"], gap="overfull", **attrs)
+        s = line.project(q)
+        a_ = line.interpolate(max(0.0, s - 0.05))
+        b_ = line.interpolate(min(line.length, s + 0.05))
+        dx, dy = b_.x - a_.x, b_.y - a_.y
+        ln = math.hypot(dx, dy) or 1.0
+        deficit, oa, ob, pa, pb = _cast(ctx, [L], net, c, w, (q.x, q.y), (-dy / ln, dx / ln),
+                                        max(4 * half, 10.0))
+        if not (_owner(oa) == -1 and _owner(ob) == -1 and tuple(pa) == tuple(pb)):
+            p = Push(_owner(oa), _owner(ob), tuple(map(float, pa)), tuple(map(float, pb)),
+                     float(max(deficit, short, 0.05)), L, "realise")
+            for k, v in attrs.items():
+                setattr(p, k, v)
+            p.gap = "drawn"
+            return p
+        # no fixed wall across the path there (open space): the plan's overfull gap, else the fixed choke below
+    if gaps:
+        g = max(gaps, key=lambda g: g["over"])
+        if not blockers:
+            others = [j for j in g.get("bands") or () if j != i and bands[j].net != net]
+            attrs.update(blockers=others, blocker_nets=[bands[j].net for j in others])
+        return _gap_push(g, g["over"], gap="overfull", **attrs)
+    if why is not None and why[0] == "via":
+        p = _via_push(ctx, why[1], net, c)
+    else:
+        legs = [(L, pts, None, None) for L, pts in bd.path]
+        p = _first_choke(ctx, legs, net, c, w, half) if legs else None
+    if p is not None:
+        for k, v in attrs.items():
+            setattr(p, k, v)
+        p.gap = "fixed"
+    return p
+
+
+def _borrow_push(ctx, bands, e):
+    """Push for room a fallback took from another band's lane where the fixed walls leave no room for both: the
+    cross-section there (fixed walls only) should grow by what both bands need minus what it has."""
+    j = e["lane_of"]
+    wj = float(bands[j].width) if bands[j].width else ctx.d.min_width
+    c = ctx.pair(e["net"], e["lane_net"])
+    need = e["width"] + wj + c
+    half = max(1.5, 4 * need)
+    deficit, oa, ob, pa, pb = _cast(ctx, [e["layer"]], e["net"], c, need, e["at"], e["normal"], half, use_drawn=False)
+    if deficit <= 0.01 or (oa == -1 and ob == -1 and pa == pb):
+        return None
+    p = Push(_owner(oa), _owner(ob), tuple(map(float, pa)), tuple(map(float, pb)), float(deficit), e["layer"],
+             "realise")
+    p.band, p.blockers, p.blocker_nets, p.borrowed, p.gap = e["band"], [j], [e["lane_net"]], True, "borrowed"
+    return p
 
 
 def _blockers(ctx, bands, band_copper, P, design):
@@ -1647,19 +2429,20 @@ def _blockers(ctx, bands, band_copper, P, design):
     return sorted(score, key=lambda j: (-score[j], j))
 
 
-def _snapshot(ctx, drawn, placed, stages, band_copper, released):
+def _snapshot(ctx, drawn, placed, stages, band_copper, borrowed):
     def dyn(d):
-        return (list(d.geom), list(d.hw), list(d.net), list(d.seg), list(d.drill), d._b.copy(), dict(d.cache))
+        return (list(d.geom), list(d.hw), list(d.net), list(d.seg), list(d.drill), list(d.band), d._b.copy(),
+                dict(d.cache))
     return dict(tracks={ly: dyn(d) for ly, d in ctx.tracks.items()}, vias=dyn(ctx.vias), maxhw=ctx.maxhw,
                 drawn=list(drawn.tracks), placed={k: [v[0], set(v[1]), v[2], v[3]] for k, v in placed.items()},
                 stages=dict(stages), copper={k: dict(tracks=list(v["tracks"]), vias=list(v["vias"]))
-                                             for k, v in band_copper.items()}, released=set(released))
+                                             for k, v in band_copper.items()}, borrowed=list(borrowed))
 
 
-def _restore(snap, ctx, drawn, placed, stages, band_copper, released):
+def _restore(snap, ctx, drawn, placed, stages, band_copper, borrowed):
     def dyn(d, t):
-        d.geom, d.hw, d.net, d.seg, d.drill, d._b, d.cache = list(t[0]), list(t[1]), list(t[2]), list(t[3]), \
-            list(t[4]), t[5].copy(), dict(t[6])
+        d.geom, d.hw, d.net, d.seg, d.drill, d.band, d._b, d.cache = list(t[0]), list(t[1]), list(t[2]), \
+            list(t[3]), list(t[4]), list(t[5]), t[6].copy(), dict(t[7])
     for ly, t in snap["tracks"].items():
         dyn(ctx.tracks[ly], t)
     dyn(ctx.vias, snap["vias"])
@@ -1671,23 +2454,7 @@ def _restore(snap, ctx, drawn, placed, stages, band_copper, released):
     stages.update(snap["stages"])
     band_copper.clear()
     band_copper.update({k: dict(tracks=list(v["tracks"]), vias=list(v["vias"])) for k, v in snap["copper"].items()})
-    released.clear()
-    released.update(snap["released"])
-
-
-def _rings_near(ctx, design, bd, reach):
-    """True when an escape ring lies within reach of the band's planned path (else dropping rings cannot help)."""
-    pts = [p for _, ps in bd.path for p in ps]
-    if not ctx.reserve or len(pts) < 2:
-        return bool(ctx.reserve)
-    line = LineString(pts)
-    for (bi, pi) in ctx.reserve:
-        try:
-            if line.distance(Point(design.pad_point(bi, pi))) <= reach:
-                return True
-        except Exception:
-            return True
-    return False
+    borrowed[:] = snap["borrowed"]
 
 
 def _first_choke(ctx, legs, net, c, w, half):
@@ -1904,6 +2671,13 @@ def _pour_fill(design, rules, net, layer, poly, tracks, vias, holes, hr):
         if holes.net[k] != net or not holes.net[k]:
             x, y = holes.xy[k]
             parts.append(_disc(x, y, holes.r[k] + max(pc, hr["pth"] if holes.net[k] else hr["npth"])))
+    for k in getattr(design, "keepouts", None) or []:
+        try:
+            kp, klays, kinds = k
+        except (TypeError, ValueError):
+            continue
+        if "pours" in kinds and (layer in klays or "*" in klays):
+            parts.append(kp)               # a no-pour rule area: KiCad pours nothing there
     fill = area.difference(shapely.union_all(parts)) if parts else area
     if mt > 0:
         fill = fill.buffer(-mt / 2 + 1e-6, join_style="mitre", mitre_limit=1.0).buffer(mt / 2 - 1e-6,
@@ -2242,14 +3016,21 @@ def stats(drawn, plan):
                 necked += L
     planned = sum(_band_len(bands[i]) for i in per_band if 0 <= i < len(bands))
     drawn_len = sum(per_band.values())
-    stage_counts = {"corridor": 0, "widened": 0, "hopped": 0, "failed": len(failed)}
+    stage_counts = {"corridor": 0, "widened": 0, "hopped": 0, "ripped": 0, "failed": len(failed)}
     for st in getattr(drawn, "stages", {}).values():
         stage_counts[st] = stage_counts.get(st, 0) + 1
     added = sum(1 for o in getattr(drawn, "via_origin", []) if o == "hop")
     stitch_vias = sum(1 for o in getattr(drawn, "via_origin", []) if o == "stitch")
+    bor = list(getattr(drawn, "borrowed", []) or [])
+    pushes = list(drawn.pushes)
     return {"bands": len(bands), "drawn": len(bands) - len(failed), "failed": len(failed),
             "stages": stage_counts, "added_vias": added, "stitch_vias": stitch_vias,
-            "ripped": getattr(drawn, "ripped", 0), "stitch": getattr(drawn, "stitch", None),
+            "ripped": getattr(drawn, "ripped", 0), "retried": getattr(drawn, "retried", 0),
+            "stitch": getattr(drawn, "stitch", None),
+            "borrowed": len(bor), "borrowers": len({e["band"] for e in bor}),
+            "borrowed_from_failed": sum(1 for e in bor if e["lane_of"] in failed),
             "length": per_layer, "total_length": float(sum(per_layer.values())), "vias": len(drawn.vias),
             "necked_length": necked, "detour": (drawn_len / planned) if planned > 0 else None,
-            "pushes": len(drawn.pushes)}
+            "pushes": len(pushes), "pushes_named": sum(1 for q in pushes if getattr(q, "blockers", None)),
+            "pushes_blind": sum(1 for q in pushes if q.a == -1 and q.b == -1),
+            "timing": getattr(drawn, "timing", None)}
