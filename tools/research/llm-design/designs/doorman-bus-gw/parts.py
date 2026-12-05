@@ -17,7 +17,7 @@ DS = {
     "BCP56": "https://www.onsemi.com/pdf/datasheet/bcp56-d.pdf",
     "BCP53": "https://www.lcsc.com/datasheet/C148109.pdf",
     "MMBT3906": "https://www.lcsc.com/datasheet/C2143.pdf",
-    "SS34": "https://www.lcsc.com/datasheet/C8678.pdf",
+    "SS210": "https://www.lcsc.com/datasheet/C14996.pdf",
     "SMAJ": "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-smaj-datasheet",
     "USBLC6": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
     "HRO": "https://www.lcsc.com/datasheet/C165948.pdf",
@@ -64,17 +64,25 @@ TPS62933 = IC(
 _S3_NC_OK = "unused GPIO (ESP32-S3-WROOM-1 DS v1.8 Table 3-1 p.11)"
 ESP32S3 = IC(
     "ESP32-S3-WROOM-1-N8R2", manufacturer="Espressif", datasheet=DS["ESP32S3W1"], category="module",
-    symbol="RF_Module:ESP32-S3-WROOM-1", footprint="RF_Module:ESP32-S3-WROOM-1", pins=None,
+    symbol="RF_Module:ESP32-S3-WROOM-1", footprint="custom:ESP32-S3-WROOM-1_EdgeAntenna", pins=None,
     description="ESP32-S3 module, 8 MB flash, 2 MB quad PSRAM, PCB antenna, -40..85 C",
     ratings=Ratings(limits=[VLimit(("3V3",), ("GND",), 3.6, v_rec=3.6)]),
     source={"pins": "KiCad RF_Module:ESP32-S3-WROOM-1 = DS v1.8 Fig. 3-1 / Table 3-1 p.10-11",
+            "footprint": "KiCad RF_Module:ESP32-S3-WROOM-1 copied: courtyard cut to the module body (KiCad's includes "
+                         "the 48 x 21 mm antenna clearance, 15 mm past the module on three sides); keep-out kept as the "
+                         "board-wide strip beside the on-board antenna (module top to 6 mm below it); pad-41 vias "
+                         "0.2 -> 0.3 mm drill (JLC standard 2-layer)",
             "ratings": "DS v1.8 Table 6-1 p.27: VDD33 3.6 V abs max; Table 6-2: 3.0-3.6 V, supply >= 0.5 A; "
                        "N8R2 is an 85 C variant (Table 1-1 p.3; R8 octal variants are 65 C only); Table 6-4 p.28: "
                        "Wi-Fi TX peak 355 mA (802.11b 20.5 dBm), RX 95 mA; EN RC 10 k / 1 uF (p.41); strapping "
                        "GPIO0, 3, 45, 46 (Table 4-1 p.13)"},
     fields=_lcsc("C2913204", "expand, stock 5663 on 2026-12-05"),
     haslam=dict(I_A=[0.02, 0.1, 0.355], I_sustained_A=0.1,
-                why="ESP32-S3-WROOM-1 DS v1.8 Table 6-4: TX peak 355 mA, RX 95 mA; ~20 mA modem sleep [S]"))
+                core_I_A=[0.05, 0.25, 0.3], core_t_s=[1e-6, 2e-6, 1e-5], core_f_Hz=[10, 1000, 10000],
+                why="ESP32-S3-WROOM-1 DS v1.8 Table 6-4: TX peak 355 mA, RX 95 mA; ~20 mA modem sleep [S]. Core "
+                    "source: the module decouples its 240 MHz core inside the can (DS Fig. 8-1 schematic), so the "
+                    "board sees the radio's PA burst: a 0.25 A step (RX 95 -> TX 355 mA) with a us-scale ramp, "
+                    "repeating at packet rate (10 Hz beacons .. 10 kHz traffic) [I]"))
 
 GAQY252 = IC(
     "GAQY252G3S", manufacturer="SUPSiC (GJSEMI)", datasheet=DS["GAQY252"], category="relay",
@@ -85,7 +93,7 @@ GAQY252 = IC(
                             VLimit(("LED_K",), ("LED_A",), 5, note="LED reverse")],
                     pin_i_max={"OUT_A": 2.5, "OUT_B": 2.5, "LED_A": 0.05},
                     isolation=[Isolation(("LED_A", "LED_K"), ("OUT_A", "OUT_B"), v_iso_rms=3750, grade="functional",
-                                         v_work_dc=40, standard="GAQY252G3S DS p.2 VI/O 3750 Vrms 1 min")]),
+                                         v_work_dc=60, standard="GAQY252G3S DS p.2 VI/O 3750 Vrms 1 min")]),
     source={"pins": "DS Rev 1.2 p.3 application figure (1 LED anode, 2 cathode, 3/4 load) and p.5 outline (4.3 x 4.4 "
                     "body, 2.54 mm pitch; recommended pads 0.8 x 1.2 on 6.0 mm rows; KiCad SOP-4 3.8x4.1 P2.54 has "
                     "0.55 x 1.45 pads on 5.5 mm rows: overlaps the recommended pad, narrower)",
@@ -136,15 +144,16 @@ MMBT3906 = NPN("MMBT3906", "Package_TO_SOT_SMD:SOT-23", vce=40, i_c=0.2, p_max=0
                fields=_lcsc("C2143", "expand, stock 285211 on 2026-12-05"),
                source={"pinmap": "SOT-23: 1 B, 2 E, 3 C [S]", "ratings": "LCSC listing [S]: PNP 40 V, 200 mA, 200 mW"})
 
-SS34 = D("SS34", "Diode_SMD:D_SMA", v_rrm=40, i_f=3, kind="D_Schottky", manufacturer="MDD",
-         fields=_lcsc("C8678", "base"), datasheet=DS["SS34"],
-         source={"ratings": "LCSC listing [S]: 40 V 3 A, 0.55 V @ 3 A, 500 uA @ 40 V (card from obd-solar)"})
-SMAJ30CA = TVS_bi("SMAJ30CA", "Diode_SMD:D_SMA", v_rwm=30, manufacturer="Littelfuse", datasheet=DS["SMAJ"],
-                  fields=_lcsc("C908828", "expand, stock 159149 on 2026-12-05"),
-                  source={"ratings": "LCSC listing [S]: bidirectional, VRWM 30 V, VBR 33.3 V min, VC 48.4 V @ 8.3 A"})
-SMAJ26A = D("SMAJ26A", "Diode_SMD:D_SMA", v_rrm=26, i_f=9.5, kind="D_TVS", manufacturer="Littelfuse",
-            datasheet=DS["SMAJ"], fields=_lcsc("C148225", "expand"),
-            source={"ratings": "SMAJ26A: VRWM 26 V, VBR 28.9 V min, VC 42.1 V @ 9.5 A (card from solar-small)"})
+SS210 = D("SS210", "Diode_SMD:D_SMA", v_rrm=100, i_f=2, kind="D_Schottky", manufacturer="MDD",
+          fields=_lcsc("C14996", "base"), datasheet=DS["SS210"],
+          source={"ratings": "LCSC listing [S]: 100 V 2 A, 0.85 V @ 2 A, 500 uA @ 100 V. 100 V, not the 40 V SS34: a "
+                             "reversed 28 V external supply with the bus at 28 V puts 56 V across D5"})
+SMAJ28CA = TVS_bi("SMAJ28CA", "Diode_SMD:D_SMA", v_rwm=28, manufacturer="Littelfuse", datasheet=DS["SMAJ"],
+                  fields=_lcsc("C908827", "expand, stock 170179 on 2026-12-05"),
+                  source={"ratings": "LCSC listing [S]: bidirectional, VRWM 28 V, VBR 31.1 V min, VC 45.4 V @ 8.8 A"})
+SMAJ28A = D("SMAJ28A", "Diode_SMD:D_SMA", v_rrm=28, i_f=8.8, kind="D_TVS", manufacturer="Littelfuse",
+            datasheet=DS["SMAJ"], fields=_lcsc("C908775", "expand, stock 93046 on 2026-12-05"),
+            source={"ratings": "LCSC listing [S]: VRWM 28 V, VBR 31.1 V min, VC 45.4 V @ 8.8 A"})
 
 L_3V3 = L("4.7uH", "Inductor_SMD:L_Sunlord_SWPA4030S", i_max=2.0, i_sat=3.2, mpn="SWPA4030S4R7MT",
           manufacturer="Sunlord", datasheet=DS["SWPA"], fields=_lcsc("C57269", "expand"),
@@ -182,6 +191,9 @@ USB_C = Conn(16, "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", i_max=3, v
                      "ratings": "LCSC listing [S]: 20 V 5 A"})
 
 TERM9 = Conn(9, "Connector_Phoenix_MC:PhoenixContact_MC_1,5_9-G-3.5_1x09_P3.50mm_Horizontal", i_max=8, v_max=300,
+             ratings=Ratings(v_max=300, i_max=8, isolation=[Isolation(("3", "4"), ("1", "2", "5", "6", "7", "8", "9"),
+                             v_iso_rms=300, grade="functional", v_work_dc=300, creepage_mm=1.9,
+                             standard="KF2EDGR 300 V rating [S]; 3.5 mm pitch, 1.6 mm pads: 1.9 mm creepage")]),
              mpn="KF2EDGR-3.5-9P", manufacturer="Cixi Kefa", datasheet=DS["KF2EDGR"],
              fields=_lcsc("C441178", "expand, stock 1484 on 2026-12-05"),
              source={"pins": "KF2EDGR 3.5 mm right-angle pluggable header: same 3.5 mm pitch as Phoenix MC 1,5/9-G-3.5 "
