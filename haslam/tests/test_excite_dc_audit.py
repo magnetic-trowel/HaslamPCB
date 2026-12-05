@@ -13,7 +13,7 @@ GND = dict(role="ground")
 CONN = [("1", "VIN", "passive", ""), ("2", "GND", "passive", "")]
 
 
-def build(pads, kind, nets, structures=(), cellI=None, facts=None, eta=0.9):
+def build(pads, kind, nets, structures=(), cellI=None, facts=None, eta=0.9, elems=()):
     """(plan, ledger) of pads {ref: [(number, net, pintype, pinfunction)]}, kind {ref: (kind, subtype)}, the brief's
     nets and commutation cells, through the real dc.plan(); cellI {cell id: (typ, lo, hi)} is a cell's ledger I_A."""
     fps = [NS(ref=r, uuid=f"u{r}", attrs=[], value="X", lib_id="", fields={},
@@ -24,7 +24,7 @@ def build(pads, kind, nets, structures=(), cellI=None, facts=None, eta=0.9):
     srcs = [NS(name=f"cell:{s['id']}", kind="cell", meta={"cell": s["id"], "eta": eta}) for s in sts]
     P = {f"cell:{s['id']}": {"I": Param(f"cell:{s['id']}", "I_A", *(cellI or {}).get(s["id"], (1.0, 0.1, 2.0)), "A",
                                         "prior", "test")} for s in sts}
-    bd = NS(grounds={n for n, d in nets.items() if d.get("role") == "ground"}, circuit=NS(elems=[]))
+    bd = NS(grounds={n for n, d in nets.items() if d.get("role") == "ground"}, circuit=NS(elems=list(elems)))
     return DC.plan(NS(footprints=fps), dict(parts=parts, nets=nets, structures=sts), bd, P, srcs, facts or {}), P
 
 
@@ -74,3 +74,25 @@ def test_a_switching_regulator_on_a_rail_of_unknown_voltage_is_not_priced_as_a_1
     want = (vo / vi if vo and vi else 1.0) / DC.ETA[1]
     assert injections(pl, cv)["J1.1"] / 0.1 == pytest.approx(want)
     assert DC._ratio(pl, "VO", cv) == pytest.approx(want)
+
+
+def test_a_rail_fed_by_two_cells_is_capped_at_both_cells_range():
+    """A two-phase buck, 2 A top each, 3 A stated: the first cell's range alone capped the rail at 2 A."""
+    sw = lambda net: [("1", "VIN", "power_in", "VIN"), ("2", net, "power_out", "SW"), ("3", "GND", "power_in", "GND")]
+    pads = {"J1": CONN, "U1": sw("SWA"), "U3": sw("SWB"),
+            "L1": [("1", "SWA", "passive", ""), ("2", "1V0", "passive", "")],
+            "L2": [("1", "SWB", "passive", ""), ("2", "1V0", "passive", "")],
+            "U2": [("1", "1V0", "power_in", "VDD"), ("2", "GND", "power_in", "GND")]}
+    kind = {"J1": ("connector", "power"), "U1": ("ic", "regulator_switching"), "U3": ("ic", "regulator_switching"),
+            "L1": ("inductor", None), "L2": ("inductor", None), "U2": ("ic", "fpga")}
+    nets = {"VIN": dict(role="rail", volts=12.0, source={"part": "uJ1"}), "1V0": dict(role="rail", volts=1.0),
+            "GND": GND, "SWA": {}, "SWB": {}}
+    cells = [dict(id="c1", **{"class": "buck"}, controller="uU1", inductor="uL1", vin="VIN", vout="1V0", sw="SWA"),
+             dict(id="c2", **{"class": "buck"}, controller="uU3", inductor="uL2", vin="VIN", vout="1V0", sw="SWB")]
+    pl, P = build(pads, kind, nets, cells, cellI={"c1": (1.5, 0.3, 2.0), "c2": (1.5, 0.3, 2.0)},
+                  facts={"nets": {"VIN": {"V_V": 12.0}}, "parts": {"U2": {"I_A": 3.0}}},
+                  elems=[NS(name=f"{r}:L", kind="L", pa=f"{r}.1", pb=f"{r}.2") for r in ("L1", "L2")])
+    assert pl.feeds["1V0"]["I_hi"] == 4.0 and any("fed by 2 cells" in n for n in pl.notes)
+    cv = corner(pl, P, D={"cell:c1": 1 / 12, "cell:c2": 1 / 12})
+    assert DC.load_currents(pl, cv)[0] == pytest.approx(3.0)
+    assert injections(pl, cv)["J1.1"] == pytest.approx(3.0 / (12 * 0.9))
