@@ -684,7 +684,7 @@ def test_mlcc_bias_model_matches_vendor_points():
     assert mlcc_bias_factor(10e-6, 3.3, "9999") is None
 
 
-def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None):
+def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None, part_fields=None):
     from haslamsynth.lib import C
     c = C(value, v_rating, pkg=pkg, dielectric="X5R", fields=fields or {})
     c = c.with_(symbol=None, pins=[PinDef(1, "1"), PinDef(2, "2")])
@@ -693,7 +693,7 @@ def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None
     d.net("GND", domain="LV", v=0, kind="ground")
     d.net("RAIL", domain="LV", v=rail, kind="power")
     b = d.block("x")
-    part = b.add(c, "C1")
+    part = b.add(c, "C1", fields=part_fields)
     d.nets["RAIL"].connect(part[1])
     d.nets["GND"].connect(part[2])
     r = b.add(two_pin("R", v_max=100))
@@ -712,6 +712,13 @@ def test_dc_bias_reports_an_estimate():
     # a vendor figure overrides
     assert not [x for x in run(mlcc_design(fields={"Ceff": "4.1 uF at 24 V (vendor curve)"})) if x.check == "rating.dc_bias"]
 
+
+
+def test_dc_bias_reads_the_instances_dielectric():
+    """An instance field Dielectric=C0G (a part placed from an X5R definition) has no DC-bias loss: the dielectric was
+    read from the definition only, while Ceff was read from both."""
+    assert not [x for x in run(mlcc_design(part_fields={"Dielectric": "C0G"})) if x.check == "rating.dc_bias"]
+    assert [x for x in run(mlcc_design(part_fields={"Dielectric": "X5R"})) if x.check == "rating.dc_bias"]
 
 def standby_design(limit=15, u_off=(3e-6, 10e-6)):
     """FRICTION #13: a battery with two 10M/1M dividers, a sense divider into an IC input, a regulator fed through a
