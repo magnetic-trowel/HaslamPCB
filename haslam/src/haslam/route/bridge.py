@@ -206,6 +206,8 @@ DEFAULT_OPTS = dict(
     region_level=False,      # repair: also the region level of rip-up (repair.LEVELS "region")
     no_band=False,           # plan: no escape band around fine-pitch parts (constraints)
     escape_plane_layers=False,  # escape plans: route escapes on plane layers too (escape.run)
+    escape_via_in_pad=False,  # escape plans: vias in the balls' pads (filled and capped) where the fab allows (escape.run)
+    escape_plan=None,        # False: skip the whole-package escape plan and its certificate (lastmile)
 )
 
 

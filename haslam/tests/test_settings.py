@@ -180,6 +180,22 @@ def test_no_module_merges_its_defaults_by_hand():
     assert not hits, "merge options with haslam.settings.merge, not by hand:\n" + "\n".join(hits)
 
 
+def test_a_key_declared_none_has_no_hidden_fallback():
+    """A merged options dict always holds every declared key, so `opts.get("k", fallback)` never reaches its fallback
+    when k is declared None: it gets None (repair's router_grace did, then crashed on None + seconds). Read such a
+    key as `opts.get("k")` and resolve None where it is used."""
+    none_keys = {k for ns in S.REGISTRY if isinstance(S.declared(ns), dict)
+                 for k, v in S.declared(ns).items() if v is None}
+    get = re.compile(r'\.get\(\s*"(\w+)"\s*,\s*([^)]+)\)')
+    hits = []
+    for f in sorted(SRC.rglob("*.py")):
+        for i, line in enumerate(f.read_text().splitlines(), 1):
+            for m in get.finditer(line):
+                if m.group(1) in none_keys and m.group(2).strip() != "None" and "opts" in line[:m.start()][-12:]:
+                    hits.append(f"{f.relative_to(SRC)}:{i}: {line.strip()}")
+    assert not hits, "these fallbacks never apply (the key is declared None):\n" + "\n".join(hits)
+
+
 def test_every_options_defaults_dict_is_registered():
     """A module whose defaults dict meets an options dict is in settings.REGISTRY under its own name, and every
     namespace a merge names is registered (merge raises otherwise; this finds it before a run does). Modules whose

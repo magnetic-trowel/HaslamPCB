@@ -120,8 +120,8 @@ def route_limit(opts, key, net):
 def width_knobs(opts, net, mn, opt, mx):
     """(min, opt, max) of a net narrowed by the intent's width knobs: a knob's minimum raises min and opt, its
     maximum lowers max and opt, never below the board's minimum (the board's rules win)."""
-    lo = (opts or {}).get("width_min_mm", {}).get(net)
-    hi = (opts or {}).get("width_max_mm", {}).get(net)
+    lo = ((opts or {}).get("width_min_mm") or {}).get(net)
+    hi = ((opts or {}).get("width_max_mm") or {}).get(net)
     if lo is not None and lo > mn:
         mn = min(lo, mx) if mx else lo
         opt = max(opt, mn)
