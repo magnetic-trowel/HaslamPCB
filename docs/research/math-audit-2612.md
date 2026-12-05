@@ -149,18 +149,22 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 | `em/cprice.py` `after_hop` | `bc3ca76` | narrow hop through another net's pour painted no cell: 0 fF predicted and solved vs 2.4–8 fF | `test_em_cprice.py` |
 | `em/topology.py` `_bridge` | `147b6ab` | track cut in ≥ 2 places stayed open ("not bridged, 5.5 mm" for two 0.5 mm gaps) -> bridged through the item-less pieces | `test_em_topology.py` |
 | `em/strips.py` `well` | `1bfa467` | landing between grid nodes: 0.71–0.82 of the method-of-images resistance -> 1.01 | `test_em_strips.py` |
+| `physics/_kernels.py` `lookup`, `boardview.py` `h_ref`, `plane_net`, `zone_piece`, `covers` | `9618b22` | `int(t + 0.5)` truncates toward zero: a point up to 1.5 cells below the low edge read cell 0 (0.5 on the high side) -> `floor`: 0.5 on both | `test_physics_raster_lookup.py` |
+| `excite/params.py` buck D | `c3aa5ad` | V_out ≥ V_in (4-switch buck leg boosting): typ 1.25, lo 0.98, hi 1.25 at 5 -> 6.25 V -> every corner in [0.02, 0.98] | `test_excite_bus_prior.py` |
+| `excite/dc.py` `feed_output` | `1b8f195` | 4-switch cell read its buck leg's I_A, 0 in the boost region: no feed output, an unstated export's top 0.1 A -> the larger leg's: 2.59 A (3.6 -> 5 V, 4 A) | `test_excite_dc_audit.py` |
+| haslamsynth `_rate` | `312aa62` | no tolerance: 2.475 A / 3.3 A fuse = 0.7500000000000001 warned at 75 % -> 1e-9 relative | `synth/tests/test_core.py` |
+| haslamsynth `check_dc_bias` | `8d96396` | `Dielectric` from the definition only: an instance's C0G read X5R (warning, Ceff ~2.42 µF of 10) -> merged fields | same |
+| `em/pnr.py` coplanar pour | `4785467` | Lp ∥ 2·CPW: relief 17 % at g = 2 mm, h = 0.2 (true 0.02 %), 44 % for 32 % at h = 1.5 -> `pour_L_per_mm` = 1 / (S (1/L1 + 4t/(µ0 g))), S = 0.4/(1 + 0.9 g/h)^2.7, L1 the one-sided conformal value: within 2.1 pp of a 2-D MoM on 311 cases, 99 not used in the fit (w 0.15–3, h 0.1–1.6, g 0.05–3 mm); two-plane case not checked | `test_em_pnr_pour.py` |
 
 ### Found, not fixed
 
-1. `em/pnr.py` coplanar-pour term (lines 53–58, 615–621): "one side only doubles it" is false (2·CPW is 1.41–1.72× the one-sided closed form `µ0/2 · K(k1)/K(k1′)`, `k1 = √(g/(g+w))`), and combining it with the plane in parallel gives a relief that does not vanish with distance (17 % at g = 2 mm where the true relief is about 0). No tested replacement; `nc_pnr_line_inductance.py` § 3.
-2. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
-3. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
-4. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells; `feed_output` reads a 4-switch cell's buck leg only.
-5. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
-6. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
-7. `excite/params.py`: a 4-switch buck leg in the boost region gets D = V_out/V_in > 1 as its typical (dc.py clamps it).
-8. haslamsynth: `check_dc_bias` skips capacitors under 1 µF and reads `Dielectric` from the part definition only; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor; `_rate` compares floats without tolerance (a 3.3 A fuse at exactly 75 % warns).
-9. `physics/_kernels.py` `lookup`/`h_at` round with `int(t + 0.5)`: a point up to 1.5 cells below the raster's low edge reads cell 0 (0.5 cell on the high side). `loop_mutual_core`'s 512-row scratch has no bounds check under numba (a loop of more than 254 terminals).
+1. `em/pnr.py` `_cut_costs` at h = 1.5 mm: 2–4× high after the window fix (no saturation with cut length).
+2. `em/pnr.py` `_update_fields`: a new hop's return is one bar under it (half the true far field) and the unrouted connection's spread return is not removed until the next refresh (price beside a new hop 1.4–3× the re-solved one). Bounded by `refresh`; `nc_pnr_update_fields.py`.
+3. `excite/dc.py`: the flow of a multi-cell rail is not split between its cells.
+4. `place/exact.py:196` deflates courtyards by the board's `max_error`; `board/transform.py` says KiCad deflates by a fixed 5 µm. They agree only at the default 0.005. Needs KiCad to settle (`nc_exact_courtyard_deflate.py`).
+5. `converter.operating("buck_boost_4switch")` steps at V_in/V_out = 1.1 when η < 1/1.1 (I_L 1.136 -> 1.000 A at η 0.8); `dc.py`'s `max(I_out, I_in)` does not. Controller-dependent, as suspect 1.
+6. haslamsynth: `check_dc_bias` skips capacitors under 1 µF; a directional `VLimit` derates the positive side only; `rating.polarity` allows 1 V reverse on every polarized capacitor.
+7. `physics/_kernels.py` `loop_mutual_core`'s 512-row scratch has no bounds check under numba (a loop of more than 254 terminals).
 
 ### Verified correct
 
@@ -183,5 +187,6 @@ The areas of "Not checked" above, each against an independent calculation; scrip
 `score.py` end to end and anything against KiCad itself (courtyard deflation, rule semantics); `haslamres quality`; the router end to end on a board (`PhysRouter`, `--spectral`); `from_board`/`build_cell` on real boards; `route/critical_kernels.py`; datasheet-derived numbers (bias-fit points, package ratings, derating fractions); research notes for the solver domain.
 
 Results the fixes move, none re-measured (no KiCad or board corpus where they were made):
-1. Evaluator: DC flow, drops and heat of boards with an integrated 4-switch converter, a multi-cell rail, a switching feed with one unknown rail voltage, or an IC sensing a second rail; every field solve where a thin track loses cells twice (topology); `R_loop` of strips quotes with landings between grid nodes.
-2. Router prices (no score defined on them): inner-layer self inductance and capacitive price on boards of ≥ 4 layers; the cut-pour term on layers with a return pour.
+1. Evaluator: DC flow, drops and heat of boards with an integrated 4-switch converter, a multi-cell rail, a switching feed with one unknown rail voltage, or an IC sensing a second rail; every field solve where a thin track loses cells twice (topology); `R_loop` of strips quotes with landings between grid nodes; the duty of buck cells whose rails read V_out near or above V_in; the export band on a 4-switch rail in the boost region.
+2. Router prices (no score defined on them): inner-layer self inductance and capacitive price on boards of ≥ 4 layers; the cut-pour term on layers with a return pour; the self-inductance price of tracks with ground pour on their own layer.
+3. Placer terms and board-view reads (plane height, plane net, zone piece, cover) of points 0.5–1.5 cells outside a raster's low x or y edge: now off the raster.
