@@ -394,8 +394,16 @@ def plan(board, brief, bd, P, srcs, intent=None):
             # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
             # what its loads can draw through it), not a current its loads must take
             pi = next((p for p in (P.get(cell["src"]) or {}).values() if getattr(p, "name", "") == "I_A"), None)
+            # a rail several cells feed (phases, ORed converters): its cap is the cells' ranges together (the
+            # first cell's alone delivered 2 A of a stated 3 A from two 2 A phases); the flow itself is still
+            # taken through the first cell
+            others = [c2 for c2 in cells.values() if c2["vout"] == r and c2 is not cell]
+            tops = [p.hi for c2 in [cell] + others for p in (P.get(c2["src"]) or {}).values()
+                    if getattr(p, "name", "") == "I_A" and p.hi > 0]
             if pi is not None and pi.hi > 0:
-                pl.feeds[r]["I_hi"] = float(pi.hi)
+                pl.feeds[r]["I_hi"] = float(sum(tops))
+            if others:
+                pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
             # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
             # current held it at every corner and its heat ignored it (class R_on and C_sw priors instead)
