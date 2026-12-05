@@ -266,31 +266,17 @@ def signal_pads(board, info, held=None):
     return out
 
 
-def priced_area(board, info, R=None, grid=0.05):
-    """Where a channel is taken only when no other way exists (PST4: never on the reference layer under the hot loop,
-    never over the switch node), on every layer: the copper the commutation current takes between two parts of the
-    loop (for each two consecutive terminals of the loop on different parts, the hull of their pads: input capacitor
-    to the switch's input pins, its ground pins back to the capacitor; inside a part the current is in the part),
-    and the tree between the switch node's pads at the width of its narrowest pad (where the switch-node copper is
-    drawn): with the stage region `R`, the shortest tree that keeps the net's clearance from the other nets' pads
-    (a pin under the body leaves at its end, not through its neighbours); without, straight lines."""
+def net_tree(board, info, net, R=None, grid=0.05):
+    """The copper a stage net needs between its members' pads on the stage layer, at the width of its narrowest pad:
+    with the stage region `R`, the shortest tree that keeps the net's clearance from the other nets' pads (a pin under
+    the body leaves at its end, not through its neighbours); without, straight lines between the pads' centres
+    (Prim). With the pads themselves; None for a net with no pad there."""
     from shapely.geometry import LineString, MultiPoint
     from shapely.ops import unary_union
     from haslam.route.critical_recheck import pad_poly
     L = info["layer"]
     gs = []
-    loop = [(fp, [p for p in ps if _on(p, L)]) for fp, ps in info.get("loop") or []]
-    loop = [(fp, ps) for fp, ps in loop if ps]
-    for i, (fa, pa) in enumerate(loop):
-        fb, pb = loop[(i + 1) % len(loop)]
-        if fa is fb or len(loop) < 2:
-            continue
-        gs.append(unary_union([pad_poly(fa, p, L) for p in pa] + [pad_poly(fb, p, L) for p in pb]).convex_hull)
-    if not loop:                                   # no loop order known: the hull of every terminal
-        hot = [pad_poly(fp, p, L) for fp, p in info.get("terms") or [] if _on(p, L)]
-        if hot:
-            gs.append(unary_union(hot).convex_hull)
-    sw = [(fp, p) for fp in info["fps"] for p in fp.pads if p.net == info.get("sw") and _on(p, L)]
+    sw = [(fp, p) for fp in info["fps"] for p in fp.pads if p.net == net and net and _on(p, L)]
     if len(sw) > 1:
         polys = [pad_poly(fp, p, L) for fp, p in sw]
         wd = min(min(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) for g in polys)
@@ -300,8 +286,8 @@ def priced_area(board, info, R=None, grid=0.05):
             from .copper import _route, net_clearance
             win = R.buffer(wd, join_style=2).envelope
             Rr = Raster(win, grid)
-            clr = net_clearance(board, info.get("sw"))
-            foes = [pad_poly(fp, p, L) for fp in board.footprints for p in fp.pads if p.net != info.get("sw") and _on(p, L)]
+            clr = net_clearance(board, net)
+            foes = [pad_poly(fp, p, L) for fp in board.footprints for p in fp.pads if p.net != net and _on(p, L)]
             foes = [g for g in foes if g.intersects(win)]
             allowed = ~Rr.near(foes, clr + wd / 2)
             masks = [Rr.mask(g) for g in polys]
@@ -332,6 +318,37 @@ def priced_area(board, info, R=None, grid=0.05):
         gs += polys
     elif sw:
         gs.append(MultiPoint([pad_poly(*sw[0], L).centroid]).buffer(0))
+    gs = [g for g in gs if not g.is_empty]
+    return unary_union(gs) if gs else None
+
+
+def priced_area(board, info, R=None, grid=0.05, nets=None):
+    """Where a channel is taken only when no other way exists (PST4: never on the reference layer under the hot loop,
+    never over the switch node, never between the pads a stage net must join), on the stage's layer: the copper the
+    commutation current takes between two parts of the loop (for each two consecutive terminals of the loop on
+    different parts, the hull of their pads: input capacitor to the switch's input pins, its ground pins back to the
+    capacitor; inside a part the current is in the part), the switch node's tree between its pads and, for each stage
+    net in `nets`, its tree too (net_tree: a channel across it splits that net's pour; the synthesis names the nets
+    a first try left split, haslam.stage.copper.synthesize_stage)."""
+    from shapely.ops import unary_union
+    from haslam.route.critical_recheck import pad_poly
+    L = info["layer"]
+    gs = []
+    loop = [(fp, [p for p in ps if _on(p, L)]) for fp, ps in info.get("loop") or []]
+    loop = [(fp, ps) for fp, ps in loop if ps]
+    for i, (fa, pa) in enumerate(loop):
+        fb, pb = loop[(i + 1) % len(loop)]
+        if fa is fb or len(loop) < 2:
+            continue
+        gs.append(unary_union([pad_poly(fa, p, L) for p in pa] + [pad_poly(fb, p, L) for p in pb]).convex_hull)
+    if not loop:                                   # no loop order known: the hull of every terminal
+        hot = [pad_poly(fp, p, L) for fp, p in info.get("terms") or [] if _on(p, L)]
+        if hot:
+            gs.append(unary_union(hot).convex_hull)
+    for n in dict.fromkeys([info.get("sw")] + list(nets or ())):
+        t = net_tree(board, info, n, R, grid)
+        if t is not None:
+            gs.append(t)
     gs = [g for g in gs if not g.is_empty]
     return unary_union(gs) if gs else None
 
@@ -408,7 +425,7 @@ def victim_area(board, info, R=None, grid=0.05):
     if ind is not None:
         c = transform.courtyard(ind, which="extent")
         gs += list(c) if c else [pad_poly(ind, p, L) for p in ind.pads]
-    sw = priced_area(board, dict(info, loop=[], terms=[]), R, grid)      # the switch node's tree between its pads
+    sw = net_tree(board, info, info.get("sw"), R, grid)      # the switch node's tree between its pads
     if sw is not None:
         gs.append(sw)
     gs = [g for g in gs if g is not None and not g.is_empty]
@@ -416,7 +433,7 @@ def victim_area(board, info, R=None, grid=0.05):
 
 
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
-             victims=()):
+             victims=(), price_nets=()):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -442,6 +459,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     that length is minimised after the stage-layer priced length and before copper (victim_mm in the record).
     Each net with an exit records its port: where the lane leaves the stage (x, y, layer, w_mm, current_A).
 
+    `price_nets`: stage nets whose own tree is priced like the switch node's (priced_area).
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
     other copper the synthesis adds first (None: every layer).
@@ -466,7 +484,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     window = R.buffer(m, join_style=2).envelope
     Rr = Raster(window, grid)
     bounds = inside(board, window)
-    F = priced_area(board, info, R, grid)
+    F = priced_area(board, info, R, grid, nets=price_nets)
     Fm = Rr.mask(F) if F is not None else np.zeros((Rr.ny, Rr.nx), bool)
     Vm = None
     if victims & set(sig):

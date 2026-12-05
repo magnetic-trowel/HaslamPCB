@@ -193,7 +193,7 @@ def trim_stale(board, t, R, pads, gap, stale=()):
 
 
 def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, gap=0.1, soft=0.0, stale=(),
-             drop_vias=()):
+             drop_vias=(), held_zones=None):
     """uuids of tracks / vias / zones to remove, and the kept stage-net copper inside R per net (seeds).
 
     With `trims` (a dict, filled here) and `pads` (PadIndex of the layer): a stage-net track that would stay (a port
@@ -204,7 +204,10 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     soft > 0: a staying stage-net pour (one that also feeds pads outside the stage) is lower-priority copper: a seed
     only where it crosses R's edge (the strip `soft` wide inside it: the synthesis passes one raster pixel), where
     the stage pour of its net must join it; inside, its space is free for the stage pours, which outrank it and
-    which it refills around (used when its full fill walls a piece of another net in)."""
+    which it refills around (used when its full fill walls a piece of another net in).
+
+    held_zones (a list, filled here): another cell's stage zones (STAGE_ZONE_PREFIX, another cell id) of a stage net
+    reaching into R: listed with the removed zones for planning, and here too: the caller keeps them in the file."""
     from shapely.geometry import LineString, Point
     L = info["layer"]
     nets = set(info["nets"])
@@ -275,15 +278,14 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     for z in board.zones:
         if z.net not in nets or list(z.layers) != [L] or z.outline is None or z.outline.area <= 0:
             continue
-        # another cell's stage copper (a buck-boost's first cell, synthesized before this one): held copper of its
-        # net, never cut; this stage's pours of the net join it
-        other_stage = (z.name or "").startswith(STAGE_ZONE_PREFIX) and own_tag is not None and \
-            not z.name.startswith(own_tag)
-        if other_stage:
-            fill = [g for g in ((fills or {}).get(z.net) or {}).get(L) or [] if g.intersects(z.outline)]
-            for g in (fill or [z.outline]):
-                if g.intersects(R):
-                    kept[z.net].append(g.intersection(R))
+        # another cell's stage copper (a buck-boost's first cell, synthesized before this one): planned around as a
+        # removed zone (this stage draws its net's copper in the region itself; the zone's fill there is not to be
+        # counted on), but kept in the file (held_zones): below this stage's pours it fills around them and merges
+        # with its own net's
+        if held_zones is not None and own_tag is not None and (z.name or "").startswith(STAGE_ZONE_PREFIX) and \
+                not z.name.startswith(own_tag) and z.outline.intersects(R):
+            rm_z.append(z.uuid)
+            held_zones.append(z.uuid)
             continue
         serves_outside = any(pp.intersects(z.outline) for pp in outer.get(z.net, ()))
         if z.outline.intersection(R).area / z.outline.area > 0.5 and not serves_outside and z.net not in keep_nets:
@@ -1882,8 +1884,9 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     pads = PadIndex(b, L)
     gap = 0.0            # PadIndex.crowds: KiCad's clearance between the track's net and each pad
     trims = {}
+    held_z = []
     rm_t, rm_v, rm_z, kept = cut_plan(b, info, R, fills, keep_nets, trims=trims, pads=pads, gap=gap, stale=stale,
-                                      drop_vias=drop_vias)
+                                      drop_vias=drop_vias, held_zones=held_z)
     stage_stubs = [(net, lay, w, a, bb) for net, lay, w, st in trims.values() for a, bb in st]
     sat = dict(removed=[], tracks=[], nets={}, vias=[])
     if satellites:
@@ -1937,12 +1940,14 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         key = (id(b), R.wkb, grid, tuple(sorted(gone_)), tuple(sorted(eo.get("internal") or ())),
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
+               tuple(sorted(eo.get("price_nets") or ())),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
             _CHAN.update(key=key, board=b, value=channels(b, info, R, fills, grid, internal=eo.get("internal") or (),
                                                           held=eo.get("held"), removed=gone_, extra=ex_,
-                                                          currents=eo.get("currents"), victims=eo.get("victims")))
+                                                          currents=eo.get("currents"), victims=eo.get("victims"),
+                                                          price_nets=eo.get("price_nets") or ()))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
@@ -2134,7 +2139,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     ours = {t[5] for t in tracks} | {v[5] for v in vias}
     tmp = Path(str(dst) + ".cut.kicad_pcb")
     edit(src, tmp, remove=removed)
-    _remove_zones(tmp, tmp, rm_z)
+    _remove_zones(tmp, tmp, [u for u in rm_z if u not in set(held_z)])     # another cell's zones stay (cut_plan)
     append_items(tmp, dst, tracks=tracks)
     _append_vias(dst, vias)
     _append_zones(dst, zones)
@@ -2521,6 +2526,17 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
              fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm, ep_connect=ep_connect,
              escapes=escapes)
     rec = _synth_once(b, src, dst, cell, fills, **P)
+    if escapes and any((rec.get("unreached") or {}).values()):
+        # a stage net left in pieces with the lanes in place: its own tree between its pads is priced for the lanes
+        # too (they cross it only where they have no other way, or under it on another layer), and the stage drawn
+        # again; kept when fewer pieces stay unreached
+        eo = dict(escapes) if isinstance(escapes, dict) else {}
+        eo["price_nets"] = sorted(set(eo.get("price_nets") or ()) | {n for n, v in rec["unreached"].items() if v})
+        rec2 = _synth_once(b, src, dst, cell, fills, **dict(P, escapes=eo))
+        if sum(rec2["unreached"].values()) < sum(rec["unreached"].values()):
+            rec, P["escapes"], escapes = rec2, eo, eo
+        else:
+            rec = _synth_once(b, src, dst, cell, fills, **P)
     if not repair:
         return _walled(_public(rec), dst, cell, margin, escapes, fills)
     if reference_drc is None:
@@ -2580,7 +2596,8 @@ def _walled(out, dst, cell, margin, escapes, fills=None):
            for e in out.get("escapes") or [] if e.get("status") == "walled"]
     closed = honoured(b2, dict(tracks=[(n, lay, w, tuple(a), tuple(bb)) for n, lay, w, a, bb in ch.get("tracks") or []],
                                vias=[tuple(v) for v in ch.get("vias") or []]),
-                      lambda n: net_clearance(b2, n), prefix=None)
+                      lambda n: net_clearance(b2, n), prefix=STAGE_ZONE_PREFIX)   # the stage's own pours: KiCad
+    #                     refills the board's other zones around a track laid through them
     for c in closed:
         bad.append(dict(net=c["net"], pad="", missing=["closed"], closed=c))
     out["walled"] = bad

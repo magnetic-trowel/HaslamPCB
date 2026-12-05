@@ -282,13 +282,16 @@ def test_the_module_reports_its_ports_and_lanes(tmp_path):
     assert [q["net"] for q in lane] == [BST] and lane[0]["w_mm"] > 0
     assert m["lanes"]["tracks"] and all(t["net"] == BST for t in m["lanes"]["tracks"])
     edge = {q["net"]: q for q in m["ports"] if q["kind"] == "edge"}
-    # the stage nets with pads off the stage: each has copper on the module's outer boundary
-    assert edge and all(q["exposed"] and q["segments"] for q in edge.values())
+    # every stage net with pads off the stage has a port: the segments of the module's outer boundary its copper forms,
+    # or, when other copper encloses it (exposed False), the point of its copper nearest that boundary
+    assert set(edge) == {"vin", "vout", "gnd"}
+    assert all(bool(q["segments"]) == q["exposed"] and (q["length_mm"] > 0) == q["exposed"] for q in edge.values())
+    assert any(q["exposed"] for q in edge.values())
     if "vout" in edge:
         assert edge["vout"]["current_A"] == 1.0
 
 
-def test_another_cells_stage_copper_is_held_not_cut(tmp_path):
+def test_another_cells_stage_copper_is_planned_around_but_kept(tmp_path):
     p, b, cell, _info, _R = _setup(tmp_path)
     C.synthesize(p, tmp_path / "s.kicad_pcb", cell, board=b, fills={}, margin=1.5)
     text = (tmp_path / "s.kicad_pcb").read_text()
@@ -296,14 +299,17 @@ def test_another_cells_stage_copper_is_held_not_cut(tmp_path):
     assert tag in text
     q = tmp_path / "o.kicad_pcb"
     q.write_text(text.replace(tag, f"{C.STAGE_ZONE_PREFIX}cell:other:"))       # as a first cell's copper
-    for path, cut in ((tmp_path / "s.kicad_pcb", True), (q, False)):
+    for path, other in ((tmp_path / "s.kicad_pcb", False), (q, True)):
         bb = load(path)
         info = C.stage_info(bb, cell)
-        _t, _v, rm_z, kept = C.cut_plan(bb, info, C.region_of(bb, info, 1.5), {})
-        ours = [z.uuid for z in bb.zones if (z.name or "").startswith(C.STAGE_ZONE_PREFIX) and z.net in info["nets"]]
-        assert bool(set(ours) & set(rm_z)) is cut
-        if not cut:
-            assert any(kept[n] for n in info["nets"])
+        held = []
+        _t, _v, rm_z, _k = C.cut_plan(bb, info, C.region_of(bb, info, 1.5), {}, held_zones=held)
+        ours = {z.uuid for z in bb.zones if (z.name or "").startswith(C.STAGE_ZONE_PREFIX) and z.net in info["nets"]}
+        assert ours and ours <= set(rm_z)                    # planned around either way
+        assert (set(held) == ours) if other else not held     # only another cell's are kept in the file
+    C.synthesize(q, tmp_path / "s2.kicad_pcb", cell, board=load(q), fills={}, margin=1.5)
+    names = [z.name or "" for z in load(tmp_path / "s2.kicad_pcb").zones]
+    assert any(n.startswith(f"{C.STAGE_ZONE_PREFIX}cell:other:") for n in names) and any(n.startswith(tag) for n in names)
 
 
 def test_fit_bounds_holds_everything_already_on_the_board(tmp_path):
