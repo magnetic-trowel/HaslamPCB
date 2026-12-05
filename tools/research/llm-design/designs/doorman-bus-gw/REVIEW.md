@@ -9,7 +9,7 @@ Keys: doorman-bus-gw review, REVIEW.md, pin review, TPS62933, ESP32-S3-WROOM-1, 
 
 **Not independent.** The designer wrote this review: the session had no way to start a fresh reviewer (no sub-agent
 tool; a remote session would not see the uncommitted design). It follows the checklist item by item, but a second
-reader must still review before an order (FRICTION.md F17).
+reader must still review before an order (FRICTION.md F21).
 
 Read: TPS62933 DS SLUSEA4D (TI, English, p.3-6, p.21, p.28-32); ESP32-S3-WROOM-1 DS v1.8 (p.3, 10-14, 27-28, 41);
 GAQY252G3S DS Rev 1.2 (p.1-5); XL-1615RGBC-RF DS p.3, p.8. Not read (ratings from LCSC listings, `[S]`): BCP53/BCP56,
