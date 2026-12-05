@@ -127,7 +127,8 @@ def main(argv=None):
                 continue
             b = load(str(bp))
             st = next((s for s in build(b, facts=False).get("structures") or [] if s.get("id") == cell), None)
-            m = export(str(bp), st)
+            # a stage searched with --escapes holds its bootstrap capacitor as a slot (haslam.stage.cells "bootstrap")
+            m = export(str(bp), st, bootstrap=bool((mem.get("knobs") or {}).get("_escapes")))
             m["source"].update(trial=mem["trial"], search=str(pj))
             res = mem["values"][objs.index("resources")] if "resources" in objs else None
             kn = mem.get("knobs") or {}

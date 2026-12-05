@@ -205,7 +205,8 @@ def trial_stage(args):
             poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
         else:
             poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
-                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"))
+                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
+                                   bootstrap=bool(knobs.get("_escapes")))    # --escapes: the bootstrap cap by role
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -680,14 +681,15 @@ def stage_reference_drc(rep, cell):
 def internal_nets(b, cell):
     """haslam.stage.copper.synthesize's `escapes` for the cell's stage on board `b` (the whole board):
     dict(held=[uuid], internal=[net]). held: the parts a module of this stage holds in place (its anchor and slots:
-    haslam.stage.poses.movable); only their signal pads get a channel: any other member (a bootstrap capacitor) is
-    placed again by the board's placer. internal: the nets every pad of which is on a held part: joined inside the
+    haslam.stage.poses.movable, the bootstrap capacitor with them); only their signal pads get a channel: any other
+    member is placed again by the board's placer. internal: the nets every pad of which is on a held part: joined inside the
     stage, no way out needed."""
     from haslam.stage.copper import stage_info
     from haslam.stage.escape import signal_pads
     from haslam.stage.poses import movable
     info = stage_info(b, cell)
-    held = {fp.uuid for fp in movable(b, cell, info)} | {cell.get("controller") or (cell.get("switches") or {}).get("high")}
+    held = {fp.uuid for fp in movable(b, cell, info, bootstrap=True)} | \
+        {cell.get("controller") or (cell.get("switches") or {}).get("high")}
     held.discard(None)
     sig = signal_pads(b, info, held)
     count = {}

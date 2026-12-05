@@ -36,7 +36,7 @@ def _local(anchor, x, y):
     return transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)
 
 
-def export(board_path, cell, margin=1.0):
+def export(board_path, cell, margin=1.0, bootstrap=False):
     from shapely.geometry import LineString, Point
     from haslam.board.kicad_file import load
     from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
@@ -50,8 +50,14 @@ def export(board_path, cell, margin=1.0):
         raise ValueError(f"{cell.get('id')}: no anchor part")
     roles = _roles(info)
 
+    pin_role = {}                       # a net no stage role names, by the anchor pin that carries it ("n<pad>")
+    for p in anchor.pads:
+        if p.net and p.net not in roles:
+            pin_role.setdefault(p.net, f"n{p.number}")
+
     def role(net, pad=None):
-        return roles.get(net) or (f"n{pad}" if pad is not None else (net or ""))
+        return roles.get(net) or (f"n{pad}" if pad is not None else (pin_role.get(net) or net or ""))
+    members = movable(b, cell, info, bootstrap=bootstrap)   # bootstrap: the bootstrap capacitor is a slot too
 
     m = dict(schema=SCHEMA, source=dict(board=str(board_path), cell=cell.get("id"), anchor=anchor.ref),
              anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id,
@@ -59,7 +65,7 @@ def export(board_path, cell, margin=1.0):
              slots=[], copper=[], vias=[], ports=[],
              applies=dict(copper_layers=len(b.stackup.copper) if b.stackup else 2,
                           stackup=b.stackup.to_dict() if b.stackup else None))
-    for fp in movable(b, cell, info):
+    for fp in members:
         lx, ly = _local(anchor, fp.x, fp.y)
         rel = (fp.rot - anchor.rot) % 360.0 if fp.side == anchor.side else None
         m["slots"].append(dict(ref=fp.ref, lib_id=fp.lib_id, pose=dict(x=lx, y=ly, rot=rel, side_flip=fp.side != anchor.side),
@@ -67,7 +73,7 @@ def export(board_path, cell, margin=1.0):
             dict(number=p.number, net=role(p.net), x=_local(anchor, p.x, p.y)[0], y=_local(anchor, p.x, p.y)[1])
             for p in fp.pads if p.net]))
     m["nets"] = {}
-    for fp in [anchor] + list(movable(b, cell, info)):
+    for fp in [anchor] + list(members):
         for p in fp.pads:
             if p.net:
                 m["nets"].setdefault(role(p.net, p.number) if fp is anchor else role(p.net), p.net)

@@ -11,6 +11,7 @@ is placed by its role from knobs, never by a free grid search:
 | rectifier / low side | switch-node pad at the SW pin, ground pad at the nearest input-cap ground pad | `rect_dir` (0-7, 45-degree steps) |
 | inductor (switch-node cell) | switch-node pad beside the SW pin in direction `ind_dir`, the other pad beyond it | `ind_dir` (0-7), `ind_gap` (mm), `ind_flip` (which pad faces SW: start winding) |
 | output caps | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground | `out_dir` (0-7), `out_gap` (mm) |
+| bootstrap cap (`bootstrap=True` only) | pin pad at the controller's bootstrap pin, along the pin's outward normal, switch-node pad toward the nearest switch-node pad | none (the pinout decides) |
 
 A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
 When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes
@@ -158,7 +159,7 @@ def _pads_on(fp, net):
 
 
 def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
-          aim="nearest", margin=None):
+          aim="nearest", margin=None, bootstrap=False):
     """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
 
     aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
@@ -171,7 +172,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     """
     from haslam.stage.poses import Scene, _court, _order, movable
     k = dict(DEFAULT, **(knobs or {}))
-    members = _order(cell, movable(board, cell, info))
+    members = _order(cell, movable(board, cell, info, bootstrap=bootstrap))
     notes = dict(unplaced=[], roles={})
     if not members:
         return {}, notes
@@ -309,12 +310,38 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             return "output_cap", t, d
         return fn
 
+    def f_boot(fp):
+        def fn(st):
+            # the bootstrap capacitor (bootstrap=True): its pin pad at the anchor's bootstrap pin, pushed out along
+            # the pin's normal like an input cap, its switch-node pad turned toward the nearest switch-node pad
+            # placed so far (the anchor's SW pin, the inductor): the gate-charge loop pin - capacitor - SW is as
+            # short as the pinout allows. No knob: the pinout decides.
+            ps = _pads_on(fp, sw)
+            pb = [p for p in fp.pads if p.net and p.net != sw]
+            ab = _pads_on(anchor, pb[0].net) if (anchor and pb) else []
+            if not (ps and pb and ab):
+                return None
+            nx, ny = _outward(anchor, ab[0])
+            tb = _exit(ac, ab[0].x, ab[0].y, nx, ny, cu_clear + 0.5 * _pad_w(pb[0])[1])
+            near = [(q.x, q.y) for q in a_sw] + list(st["placed_pads"].get(sw) or [])
+            span = math.dist((ps[0].lx, ps[0].ly), (pb[0].lx, pb[0].ly))
+            if near:
+                q = min(near, key=lambda c: math.dist(c, tb))
+                vx, vy = q[0] - tb[0], q[1] - tb[1]
+                n = math.hypot(vx, vy) or 1.0
+                ts = (tb[0] + vx / n * span, tb[1] + vy / n * span)
+            else:
+                ts = (tb[0] + nx * span, tb[1] + ny * span)
+            return "bootstrap", {pb[0].number: tb, ps[0].number: ts}, (nx, ny)
+        return fn
+
     plan = [(fp, f_rect(fp)) for fp in members if fp.uuid in rect]
     plan += [(fp, f_cin(fp)) for fp in members if fp.uuid in inc]
     ind = by.get(cell.get("inductor"))
     if ind is not None and ind in members and a_sw:
         plan.append((ind, f_ind(ind)))
     plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
+    plan += [(fp, f_boot(fp)) for fp in members if fp.uuid == cell.get("bootstrap_cap")]     # after the power parts
 
     best, order = _place_plan(sc, plan, members, aim)
     notes["roles"] = best["roles"]

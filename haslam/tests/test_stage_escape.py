@@ -162,22 +162,52 @@ def test_a_pad_no_channel_reaches_is_reported_walled(tmp_path):
     assert math.isclose(rec["priced_mm"], 0.0)
 
 
-def test_search_counts_only_held_parts_as_internal(tmp_path):
+def test_search_holds_the_bootstrap_capacitor_and_its_net_needs_no_exit(tmp_path):
     import os
     import sys
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "research", "power"))
     import search as S
-    _p, b, cell, _info, _R = _setup(tmp_path)
-    # the bootstrap capacitor is a member the module does not hold (no slot): no channel to where it stands, and its
-    # net must stay reachable from outside
+    from haslam.stage.poses import movable
+    _p, b, cell, info, R = _setup(tmp_path)
+    assert "C6" not in [fp.ref for fp in movable(b, cell, info)]               # as before, unless asked
     esc = S.internal_nets(b, cell)
     refs = {fp.uuid: fp.ref for fp in b.footprints}
-    assert sorted(refs[u] for u in esc["held"]) == ["C1", "C2", "L1", "U1"] and esc["internal"] == []
-    ch = E.channels(b, _info, _R, {}, 0.05, held=esc["held"])
+    assert sorted(refs[u] for u in esc["held"]) == ["C1", "C2", "C6", "L1", "U1"] and esc["internal"] == [BST]
+    ch = E.channels(b, info, R, {}, 0.05, held=esc["held"], internal=esc["internal"])
     (rec,) = ch["nets"]
-    assert rec["pads"] == ["U1.6"] and rec["exit"] and rec["status"] == "reserved"
-    full = E.channels(b, _info, _R, {}, 0.05)["nets"][0]
-    assert full["pads"] == ["U1.6", "C6.1"] and rec["length_mm"] < full["length_mm"]
+    assert rec["pads"] == ["U1.6", "C6.1"] and not rec["exit"] and rec["status"] == "reserved"
+    # a member the module does not hold gets no channel to where it stands, and its net must stay reachable
+    held = [u for u in esc["held"] if refs[u] != "C6"]
+    (rec,) = E.channels(b, info, R, {}, 0.05, held=held)["nets"]
+    assert rec["pads"] == ["U1.6"] and rec["exit"]
+
+
+def test_bootstrap_capacitor_is_posed_at_its_pin_and_exported_as_a_slot(tmp_path):
+    from haslam.board import transform
+    from haslam.stage import cells, macro
+    from haslam import module as M
+    p, b, cell, info, _R = _setup(tmp_path)
+    c6 = next(fp for fp in b.footprints if fp.ref == "C6")
+    u1 = next(fp for fp in b.footprints if fp.ref == "U1")
+    out0, _n = cells.poses(b, cell, info)
+    assert c6.uuid not in out0                                                  # not a member that moves by default
+    out, notes = cells.poses(b, cell, info, bootstrap=True)
+    assert notes["roles"]["C6"] == "bootstrap" and "C6" not in notes["unplaced"]
+    x, y, r, side = out[c6.uuid]
+    pad = {q.net: transform.pad_xy(c6, q, x, y, r, side) for q in c6.pads}
+    # its pin pad nearer the bootstrap pin than where the part stood (the legal pose nearest the pin's outward exit;
+    # the inductor is in the way of a closer one), its other pad turned toward the switch-node pin
+    stood = next(q for q in c6.pads if q.net == BST)
+    assert math.dist(pad[BST], (U16.x, U16.y)) < math.dist((stood.x, stood.y), (U16.x, U16.y)) - 0.3
+    sw_pin = next((q.x, q.y) for q in u1.pads if q.net == SW)
+    assert math.dist(pad[SW], sw_pin) < math.dist(pad[BST], sw_pin) + 0.96
+    m0 = macro.export(str(p), cell, margin=1.5)
+    assert "C6" not in [s["ref"] for s in m0["slots"]]
+    m = macro.export(str(p), cell, margin=1.5, bootstrap=True)
+    slot = next(s for s in m["slots"] if s["ref"] == "C6")
+    assert sorted(q["net"] for q in slot["pads"]) == ["n6", "sw"]                # the anchor pin's role, not a net name
+    plan = M.plan(b, m, "U1")
+    assert "C6" in plan["refs"] and not plan["unmatched"]
 
 
 def test_the_module_carries_the_stages_own_tracks(tmp_path):

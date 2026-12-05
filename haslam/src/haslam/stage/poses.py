@@ -65,8 +65,11 @@ def _court(fp, x, y, rot):
     return unary_union(list(c)) if c else None
 
 
-def movable(board, cell, info):
-    """Stage members that may move: every pad on a stage net or none, not the anchor, not locked."""
+def movable(board, cell, info, bootstrap=False):
+    """Stage members that may move: every pad on a stage net or none, not the anchor, not locked. bootstrap=True:
+    also the cell's bootstrap capacitor when it sits directly between the switch node and a pin of the anchor (no
+    series resistor): its loop carries the high-side gate charge, and its place is at those two pins
+    (haslam.stage.cells role "bootstrap")."""
     nets = set(info["nets"]) | {""}
     anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
     out = []
@@ -75,7 +78,23 @@ def movable(board, cell, info):
             continue
         if all((p.net or "") in nets for p in fp.pads):
             out.append(fp)
+        elif bootstrap and is_bootstrap(board, cell, info, fp):
+            out.append(fp)
     return out
+
+
+def is_bootstrap(board, cell, info, fp):
+    """`fp` is the cell's bootstrap capacitor, two pads, one on the switch node and the other on a net of the anchor's
+    (the circuit says so: haslam.circuit.structures bootstrap_cap; no part numbers)."""
+    if fp.uuid != cell.get("bootstrap_cap") or cell.get("bootstrap_r") or len(fp.pads) != 2:
+        return False
+    anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
+    a = next((f for f in board.footprints if f.uuid == anchor), None)
+    if a is None:
+        return False
+    on_sw = [p for p in fp.pads if p.net == info["sw"]]
+    other = [p for p in fp.pads if p.net and p.net not in set(info["nets"])]
+    return len(on_sw) == 1 and len(other) == 1 and any(q.net == other[0].net for q in a.pads)
 
 
 def _order(cell, members):

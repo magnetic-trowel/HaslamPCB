@@ -298,15 +298,15 @@ def priced_area(board, info):
 
 
 def _grid3(ok_t, ok_v, cost, via_cost):
-    """Graph over (layer, pixel): 8-connected within a layer (an edge weighs its length times the mean `cost` of its
-    pixels), layers joined at via sites (weight via_cost times the pixel's cost). Returns (csr, offsets, idx per
+    """Graph over (layer, pixel): 8-connected within a layer (an edge weighs its length times the mean of `cost`
+    [layer] over its pixels), layers joined at via sites (weight via_cost times the pixel's larger cost). Returns (csr, offsets, idx per
     layer, flat per layer)."""
     from scipy.sparse import bmat, coo_matrix
     from .copper import _graph
     layers = list(ok_t)
     Gs, idxs, flats, offs = [], [], [], [0]
     for l in layers:
-        G, flat, idx = _graph(ok_t[l], cost)
+        G, flat, idx = _graph(ok_t[l], cost[l])
         Gs.append(G)
         idxs.append(idx)
         flats.append(flat)
@@ -320,7 +320,7 @@ def _grid3(ok_t, ok_v, cost, via_cost):
             for j in range(i + 1, len(layers)):
                 m = ok_v & (idxs[i] >= 0) & (idxs[j] >= 0)
                 a, b = idxs[i][m] + offs[i], idxs[j][m] + offs[j]
-                wv = via_cost * cost[m]
+                wv = via_cost * np.maximum(cost[layers[i]][m], cost[layers[j]][m])
                 rows += [a, b]
                 cols += [b, a]
                 ws += [wv, wv]
@@ -342,8 +342,10 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
 
     Which way: the one that takes the least copper from the stage, in mm^2: a track takes (w + 2 clearance) x its
     length on its layer, a via the disc of its size plus clearance on every copper layer. Before that, the length
-    inside priced_area (under the hot loop, over the switch node) is minimised: it is crossed only when the pad has no
-    other way, and the record says how far (priced_mm; the evaluator prices what it costs).
+    inside priced_area is minimised, on the stage's own layer first (there a channel cuts the hot loop's or the switch
+    node's copper), then on the other layers (under the loop, over the switch node): it is crossed only when the pad
+    has no other way, and the record says how far (priced_mm on the stage layer, priced_other_mm; the evaluator
+    prices what it costs).
 
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
@@ -379,7 +381,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         w, vs, vd, clr = spec[net]
         pads = sig[net]
         rec = dict(net=net, pads=[f"{fp.ref}.{p.number}" for fp, p in pads], status="reserved",
-                   exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, walled=[])
+                   exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, priced_other_mm=0.0, walled=[])
         if any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks) or \
                 any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias):
             rec["status"] = "routed"
@@ -403,7 +405,10 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         n_nodes = sum(int(mk.sum()) for mk in ok_t.values())
         via_px = len(cu) * math.pi * (vs / 2 + clr) ** 2 / ((w + 2 * clr) * grid)   # a via's copper, in track pixels
         K = n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0     # above any path's cost outside the priced area
-        cost = 1.0 + K * Fm
+        # in the priced area: first the least length on the stage's own layer (there the channel cuts the hot loop's
+        # or the switch node's copper, and power current would have to change layer for a signal's sake), then the
+        # least length under or over it on the other layers, then the least copper
+        cost = {l: 1.0 + (K * K if l == info["layer"] else K) * Fm for l in cu}
         G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
@@ -459,12 +464,13 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                     step = math.dist(xy, (Rr.x0 + (path[q - 1][2] + 0.5) * grid, Rr.y0 + (path[q - 1][1] + 0.5) * grid))
                     rec["length_mm"] += step
                     if Fm[iy, ix] and Fm[path[q - 1][1], path[q - 1][2]] and not _in_start(start, cu[i], xy):
-                        rec["priced_mm"] += step
+                        rec["priced_mm" if cu[i] == info["layer"] else "priced_other_mm"] += step
             _emit(run, net, cu, w, grid, tracks)
         rec["walled"] = [name for name, _tg in goals]
         if rec["walled"]:
             rec["status"] = "walled"
-        rec["length_mm"], rec["priced_mm"] = round(rec["length_mm"], 3), round(rec["priced_mm"], 3)
+        for kk in ("length_mm", "priced_mm", "priced_other_mm"):
+            rec[kk] = round(rec[kk], 3)
         return rec, tracks, vias
 
     def run_all(seq):
