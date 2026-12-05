@@ -29,7 +29,8 @@ side programming port [I].
 
 ## 5. What we care about (in priority order)
 1. Mechanics: cartridge outline, edge-contact positions and board thickness must match the Game Boy slot [S/I].
-2. Level translation: 16 address, 8 data and control lines through a 5 V-tolerant translator (DIR on data) [B].
+2. Level translation: 16 address, 8 data and control lines through two 16-bit 5 V-tolerant translators (DIR on
+   data) [B].
 3. FPGA supplies: 1.2 V core and PLL rail decoupled and filtered [I].
 4. Clocking: 20 MHz oscillator to the FPGA; Game Boy CLK input kept clean [B/I].
 5. Two-layer routing of ~30 bus lines between edge, translator and FPGA (QFN48) [B/I].
@@ -39,7 +40,7 @@ side programming port [I].
 
 ## 7. Parts
 - Required or named by the source: iCE40UP5K [S].
-- Used by the reference board (free to change): ICE40UP5K-SG48I, TC74LCXR163245 translator, 2× TPS79901, W25Q80
+- Used by the reference board (free to change): ICE40UP5K-SG48I, 2× TC74LCXR163245 translators, 2× TPS79901, W25Q80
   flash, SG-210STF 20 MHz oscillator, 3 transistors (RGB LED or level), 4 LEDs [B].
 
 ## 8. Open questions and assumptions

@@ -13,8 +13,8 @@ Success: reliable wireless control of the relays from 8-50 V DC power with good 
 |---|---|---|---|---|---|
 | DC input | in | main supply | 8-50 V DC | screw terminal | [B] |
 | USB-C | bidirectional | power (5 V) and USB serial/JTAG (ESP32-C6 native USB) | USB 2.0 FS, 90 Ω | USB-C receptacle (CC1/CC2) | [B] |
-| Relays REL1-REL4 | out | dry contacts | mains-capable relay contacts [A] | 3-pole 5.0 mm screw terminals | [B] |
-| Inputs In1-In4 | in | digital inputs, optocoupled [A] | wide voltage [A] | screw terminals | [B/I] |
+| Relays REL1-REL4 | out | dry contacts (NO/COM/NC), high-voltage warning symbol at each | Sunhold RAS-05-15 class, ~10-15 A 250 V AC contacts [I] | 3-pole 5.0 mm screw terminals | [B] |
+| Inputs In1-In4 | in | digital inputs through PC817 optocouplers | wide voltage [A] | 2-pole 5.0 mm screw terminals | [B] |
 | UEXT-style / GPIO | bidirectional | UART, LP UART, LP I2C, SPI/SDIO | 3.3 V | header | [B] |
 | Button, LED | in/out | BUT1, USER_LED1, reset/boot | — | on board | [B] |
 | Antenna | RF | 2.4 GHz | PCB antenna of the module | WROOM module | [B] |
@@ -23,7 +23,7 @@ Success: reliable wireless control of the relays from 8-50 V DC power with good 
 - 8-50 V DC → TX4138 step-down to +5V_EXT (≈1-2 A class, confirm input max and f_sw from datasheet) [B/I].
 - +5V from either +5V_EXT or +5V_USB through diode-OR [B/I].
 - +5V → SY8089 synchronous buck (≈1.5 MHz, up to 2 A) to +3.3 V for the module (Wi-Fi peaks ~350-500 mA) [B/I].
-- Relay coils at 5 V, driven by 4 transistors with flyback diodes [B/I].
+- Relay coils at 5 V (RAS-0515, ~70-80 mA each [I]), driven by 4 transistors with flyback diodes [B/I].
 - ILIM net: current limit on the USB / 5 V path [B].
 
 ## 4. Requirements
@@ -37,11 +37,13 @@ Success: reliable wireless control of the relays from 8-50 V DC power with good 
 | REQ-6 | Enclosure | fits a 3D-printed case | [S] |
 
 ## 5. What we care about (in priority order)
-1. Relay contact isolation: if contacts switch mains, creepage/clearance between the contact terminals and the
-   low-voltage logic must meet reinforced/basic insulation for 250 V AC (several mm) [A/I].
+1. Relay contact isolation: the board marks each relay output with a high-voltage symbol, so treat the contacts as
+   mains (250 V AC); creepage/clearance between contact copper and the coil/logic side must meet reinforced
+   insulation (several mm, slots under the relay if needed), and contact traces carry up to ~10 A [B/I].
 2. RF: module antenna at the board edge with copper keep-out under and around it [I].
 3. Input buck from up to 50 V: hot loop and switch node noise; input surge [I].
-4. Isolated inputs: optocoupler barrier between field wiring and logic [A].
+4. Isolated inputs: PC817 optocoupler barrier between field wiring and logic; keep field-side copper apart from
+   logic copper across each optocoupler [B/I].
 5. Relay coil drive: flyback diodes at each coil; coil current return separate from the radio supply [I].
 6. USB 2.0 FS pair (90 Ω) from USB-C to the module [B].
 
@@ -51,12 +53,13 @@ Success: reliable wireless control of the relays from 8-50 V DC power with good 
 
 ## 7. Parts
 - Required or named by the source: ESP32-C6 [S].
-- Used by the reference board (free to change): ESP32-C6-WROOM-1-N4, TX4138 buck, SY8089 buck, 4 relays with
-  transistor drivers, DG306 5.0 mm terminals ×4, USB-C [B].
+- Used by the reference board (free to change): ESP32-C6-WROOM-1-N4, TX4138 buck, SY8089 buck, 4× Sunhold RAS-0515
+  relays with transistor drivers, 4× PC817 optocouplers, DG306 5.0 mm terminals (3-pole ×4, 2-pole ×4-5), 2-mm DC
+  jack, USB-C [B].
 
 ## 8. Open questions and assumptions
-- Relay contact rating and whether mains is permitted [A].
-- Input voltage range and isolation of In1-In4 [A].
+- Exact relay contact rating and the certified mains use (the board marks the outputs as high voltage) [A].
+- Input voltage range of In1-In4 [A].
 - TX4138 maximum input voltage versus the 8-50 V silk marking [A].
 
 ## 9. Reference board (withhold for a description-only test)

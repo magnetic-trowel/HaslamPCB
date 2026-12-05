@@ -11,7 +11,7 @@ fallback on USB 2.0 hosts [S].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | USB plug | bidirectional / in | USB 3.0 SuperSpeed TX/RX + USB 2.0 D±, VBUS | 5 Gbit/s, 90 Ω diff; 5 V ≤ 900 mA | USB 3.0 Type-A male | [S/B] |
-| Ethernet MDI (M0-M3) | bidirectional | 1000BASE-T four pairs | 100 Ω diff | to RJ45 / magnetics on an attached part [A] | [B] |
+| Ethernet MDI (M0-M3) | bidirectional | 1000BASE-T four pairs | 100 Ω diff | RJ45 with integrated gigabit magnetics (TM211Q01FM22 / LPJG16402AQNL) | [B] |
 | LEDs | out | link/activity | — | LED0-2 nets | [B] |
 
 ## 3. Power
@@ -29,7 +29,7 @@ fallback on USB 2.0 hosts [S].
 ## 5. What we care about (in priority order)
 1. USB 3.0 SuperSpeed pairs: 5 Gbit/s, 90 Ω differential, AC coupling caps on TX, short and matched from plug to the
    RTL8153 [B/I].
-2. Gigabit MDI pairs: 4 × 100 Ω differential to the magnetics/RJ45 [B/I].
+2. Gigabit MDI pairs: 4 × 100 Ω differential to the magjack [B/I].
 3. USB 2.0 D± 90 Ω [B].
 4. Buck converter switch node away from the SuperSpeed pairs and the 25 MHz crystal [I].
 5. Mechanical strength of the USB plug (board enlarged for this) [S].
@@ -39,10 +39,11 @@ fallback on USB 2.0 hosts [S].
 
 ## 7. Parts
 - Required or named by the source: none by part number [S].
-- Used by the reference board (free to change): Realtek RTL8153, SY8089 buck, 93LC46 EEPROM, 25 MHz crystal, USB 3.0 A plug [B].
+- Used by the reference board (free to change): Realtek RTL8153, SY8089 buck, 93LC46 EEPROM, 25 MHz crystal, USB 3.0 A plug,
+  TM211Q01FM22 (LPJG16402AQNL) RJ45 magjack [B].
 
 ## 8. Open questions and assumptions
-- Where the RJ45 and magnetics sit (not in the parts list; possibly a magjack outside the measured parts) [A].
+- None beyond confirming the magjack fits the plastic case outline [A].
 
 ## 9. Reference board (withhold for a description-only test)
 4 copper layers, 51.5 × 19.0 mm, 59 footprints, 51 nets; 15 resistors, 25 capacitors, 1 inductor [B].

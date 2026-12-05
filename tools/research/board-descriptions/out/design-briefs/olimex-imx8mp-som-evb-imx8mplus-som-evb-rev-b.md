@@ -13,15 +13,15 @@ selectable, and the board runs from a single 5 V input [S/B].
 |---|---|---|---|---|---|
 | +5 V input | in | board power ("+5V only" on silk) | 5 V, ~2-4 A [A] | DC jack [A] | [B] |
 | SOM connectors | bidirectional | all SOM signals | high-density | board-to-board connectors [A] | [S/I] |
-| Ethernet ×2 | bidirectional | 1000BASE-T via KSZ9031 PHYs (RGMII from SOC) | 100 Ω MDI pairs | RJ45 magjacks | [S/B] |
+| Ethernet ×2 | bidirectional | 1000BASE-T via KSZ9031 PHYs (RGMII from SOC) | 100 Ω MDI pairs | 2× RJ45 gigabit magjacks (TM211Q01FM22) | [S/B] |
 | PCIe | bidirectional | PCIe x1 + 100 MHz REFCLK | Gen3, 85 Ω | M.2 M-key slot | [S/B] |
-| CAN FD ×2 | bidirectional | CAN1, CAN2 via MCP2562 | up to 5-8 Mbit/s FD, 120 Ω | headers [A] | [S/B] |
+| CAN FD ×2 | bidirectional | CAN1, CAN2 via MCP2562 | up to 5-8 Mbit/s FD, 120 Ω | 2× 3-pin 3.5 mm terminal blocks [I] | [S/B] |
 | HDMI | out | TMDS + DDC, CEC, HPD, eARC | 100 Ω pairs, 5 V DDC/HPD | HDMI type A [A] | [S/B] |
 | USB 3 ×2 | bidirectional | SuperSpeed + USB 2.0 | 5 Gbit/s, 90 Ω | USB 3.0 Type-A | [S/B] |
 | SD card | bidirectional | SDIO | up to 200 MHz SDR104 [I] | microSD [A] | [S] |
 | Audio | in/out | ES8388 codec (line/headphone/mic) | analog audio | 3.5 mm jacks [A] | [S/B] |
 | Flash module | bidirectional | NAND / eMMC / QSPI boot module | — | connector | [S/B] |
-| Camera/LVDS, UEXT-like headers, JTAG, boot switches | — | expansion and debug | 3.3 V | headers | [B] |
+| Camera/LVDS, UEXT-like headers, JTAG, boot switches | — | expansion and debug | 3.3 V | headers incl. a 40-pin and a 26-pin 2.54 mm header | [B] |
 
 ## 3. Power
 - Single +5 V input [B]; SOM generates its own core rails (PMIC on SOM) [I].
@@ -53,7 +53,8 @@ selectable, and the board runs from a single 5 V input [S/B].
 ## 7. Parts
 - Required or named by the source: i.MX 8M Plus SOM [S].
 - Used by the reference board (free to change): 2× KSZ9031RNX, 2× MCP2562, ES8388 codec, DSC557 PCIe clock generator,
-  2× SY6280, SN74LVC2T45, RCLAMP0524P, ESD5304D, 2× 25 MHz crystals, USB3 Type-A, M.2 M-key socket [B].
+  2× SY6280, SN74LVC2T45, RCLAMP0524P, ESD5304D, 2× 25 MHz crystals, USB3 Type-A, M.2 M-key socket, 2× TM211Q01FM22 RJ45 magjacks, 14× BSS138 level-shift MOSFETs,
+  ESDS314 ESD, 2× 3.5 mm 3-pin terminal blocks [B].
 
 ## 8. Open questions and assumptions
 - Input current budget and the converter list [A].

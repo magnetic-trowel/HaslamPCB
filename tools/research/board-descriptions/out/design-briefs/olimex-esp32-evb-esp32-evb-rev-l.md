@@ -13,14 +13,14 @@ reliable start-up, and USB programming through the on-board serial bridge [S/I].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | USB | bidirectional | power and serial programming/console via CH340X | 5 V; 12 Mbit/s USB full speed | micro USB | [S/B] |
-| External 5 V | in | board supply | 5 V | barrel or header (+5V_EXT net) | [B/A] |
+| External 5 V | in | board supply | 5 V | 2 mm DC jack (+5V_EXT net) | [B] |
 | Li-Po battery | in | backup supply, charged on board | 3.7-4.2 V | battery connector | [S/B] |
 | Ethernet | bidirectional | 100BASE-TX via RMII PHY | 100 Ω differential pairs, 50 MHz RMII | RJ45 with magnetics | [S/B] |
-| Relays (2) | out | dry-contact outputs (COM/NO/NC) | contact rating per relay part (mains-class relays typical, confirm) | 2 × 3-pin 5.0 mm screw terminals | [S/B/A] |
+| Relays (2) | out | dry-contact outputs (COM/NO/NC) | Sunhold RAS-0515: 5 V coil, ~10-15 A 250 V AC class contacts [B/I] | 2 × 3-pin 5.0 mm screw terminals | [S/B] |
 | CAN | bidirectional | CAN_H/CAN_L | CAN up to 1 Mbit/s | connector with silk labels | [S/B] |
 | IR | in/out | IR receiver (VS1838B, 38 kHz) and IR LED transmit | — | on board | [S/B] |
-| microSD | bidirectional | SD card | 3.3 V | microSD socket | [S] |
-| UEXT / GPIO | bidirectional | I2C, SPI, UART, GPIO | 3.3 V | headers | [S/B] |
+| microSD | bidirectional | SD card | 3.3 V | microSD socket (TFC-WXCP11-08) | [S/B] |
+| UEXT / GPIO | bidirectional | I2C, SPI, UART, GPIO | 3.3 V | UEXT 2x5 and optional 2x20 header | [S/B] |
 | Buttons | in | user button, reset | — | — | [B] |
 | Antenna | RF | Wi-Fi/BLE 2.4 GHz | module PCB antenna or u.FL | ESP32 module | [S] |
 
@@ -45,8 +45,9 @@ reliable start-up, and USB programming through the on-board serial bridge [S/I].
 
 ## 5. What we care about (in priority order)
 1. Relay switching vs Ethernet: relay coil and contact transients have upset the Ethernet PHY in earlier revisions;
-   relay coils need flyback diodes, relay contact wiring must be isolated from logic (creepage per the switched
-   voltage), and PHY supply filtering matters [S/I].
+   relay coils need flyback diodes, relay contact copper (rated for 250 V AC mains) needs reinforced-insulation
+   creepage/clearance to logic and the Ethernet side, contact traces carry up to ~10 A, and PHY supply filtering
+   matters [S/B/I].
 2. Ethernet: RMII at 50 MHz between ESP32 and LAN8710A (short, matched-ish), PHY TX/RX pairs at 100 Ω to the magnetics,
    PHY powered after its clock starts [S/I].
 3. Wi-Fi antenna: module PCB antenna at a board edge with copper keep-out under and around it [I].
@@ -63,11 +64,13 @@ reliable start-up, and USB programming through the on-board serial bridge [S/I].
 - Required or named by the source: ESP32-WROOM-32E/-32UE, LAN8710A, 50 MHz oscillator, CH340 USB-serial, Li-Po
   charger, CAN transceiver, two relays, IR receiver [S].
 - Used by the reference board (free to change): TPS62A02 buck, TP4054 charger, SIT1050T CAN transceiver, CH340X,
-  VS1838B IR receiver, NCP303 supervisor, BAT54C diodes, DG306 5 mm screw terminals [B].
+  VS1838B IR receiver, NCP303 supervisor, BAT54C diodes, 2× Sunhold RAS-0515 relays, 3× WPM2015 P-MOSFETs, DG306 5 mm
+  screw terminals, UEXT connector, TFC-WXCP11 microSD socket, 2 mm DC jack [B].
 
 ## 8. Open questions and assumptions
-- Relay type, coil voltage and contact rating (relays are not in the measured parts list) [A].
-- External supply connector type and current limit [A].
+- Contact rating to design for: the RAS-0515 family spans 10-15 A at 250 V AC; which load the board is meant to
+  switch is not stated [A].
+- External supply current limit [A].
 - Revision L changes are not in the provided changelog excerpt [A].
 
 ## 9. Reference board (withhold for a description-only test)

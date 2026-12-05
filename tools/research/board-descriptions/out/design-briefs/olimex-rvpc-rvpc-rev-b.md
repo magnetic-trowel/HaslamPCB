@@ -11,10 +11,10 @@ simple sound out, all from a 5 V supply with a minimal part count [S/I].
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| VGA | out | video (single-colour), HSync, VSync | video 0-0.7 V into 75 Ω via resistor divider; sync TTL; ~31.5 kHz H, 60 Hz V | VGA DE-15 [A] | [B/I] |
-| PS/2 keyboard | in | KBD_CLK, KBD_DAT | 5 V open-collector | PS/2 mini-DIN [A] | [B] |
-| Audio | out | PWM audio from a timer | line/ear level | jack or pads [A] | [B] |
-| Power | in | 5 V DC only | tens of mA | connector [A] | [B] |
+| VGA | out | video (single-colour), HSync, VSync | video 0-0.7 V into 75 Ω via resistor divider; sync TTL; ~31.5 kHz H, 60 Hz V | VGA DE-15 female, through-hole | [B/I] |
+| PS/2 keyboard | in | KBD_CLK, KBD_DAT | 5 V open-collector | PS/2 6-pin mini-DIN | [B] |
+| Audio | out | PWM audio from a timer | drives a small on-board magnetic buzzer (QMB-09B-03, 2.7 kHz) | buzzer on board | [B] |
+| Power | in | 5 V DC only | tens of mA | 2 mm DC jack | [B] |
 | SWIO | bidirectional | programming (shared with KBD_CLK) | single-wire debug | — | [B] |
 
 ## 3. Power
@@ -42,12 +42,11 @@ polarity or keyboard protection [B/I].
 
 ## 7. Parts
 - Required or named by the source: RISC-V MCU [S].
-- Used by the reference board (free to change): WCH CH32V003J4M6 (SOP-8), 8 resistors, 1 capacitor, 1 diode,
-  1 transistor [B].
+- Used by the reference board (free to change): WCH CH32V003J4M6 (SOP-8), VGA DE-15 connector, PS/2 mini-DIN,
+  2 mm DC jack, QMB-09B-03 buzzer, 5 mm power LED, 8 resistors, 1 capacitor, 1 diode, 1 transistor [B].
 
 ## 8. Open questions and assumptions
-- Connector types (VGA, PS/2, audio, power) are not in the parts list; may be pads or off-board [A].
-- Role of the transistor (audio driver or keyboard level) [A].
+- Role of the transistor (buzzer driver likely [I], or keyboard level) [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 31.0 × 50.0 mm, 38 footprints, 33 nets; title RVPC rev B, OLIMEX LTD.; silk "Curtis Whitley",

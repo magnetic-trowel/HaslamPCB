@@ -12,9 +12,9 @@ host reads fan tachometers and sets fan PWM over USB, and the power button keeps
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| Power in | in | 12 V from PSU | +12V, a few A for fans [A] | 4-pin (Molex-type) | [S/B] |
+| Power in | in | 12 V from PSU | +12V, a few A for fans [A] | 4-pin floppy-style (Berg) power header, TE 171825-4 | [S/B] |
 | USB header | bidirectional | host control, firmware update (DFU/UF2) | USB 2.0 FS 90 Ω | male motherboard USB header | [S/B] |
-| Fan outputs ×4 | out | 4-pin PWM fans (PWM0-3, TACH0-3) | 12 V, 25 kHz PWM, open-drain tach | 4-pin fan headers | [S/B] |
+| Fan outputs ×4 | out | 4-pin PWM fans (PWM0-3, TACH0-3) | 12 V, 25 kHz PWM, open-drain tach | 4-pin fan headers (Molex 47053, five in all incl. the motherboard input) | [S/B] |
 | CPU fan input from motherboard | in | PWMIN, TACH0_MB | 25 kHz PWM | 4-pin | [S/B] |
 | Motherboard power button in | in | PB from motherboard | — | 4-pin | [S] |
 | Front-panel power button out | out | power button switch, LED (PLED) | — | 4-pin | [S/B] |
@@ -45,7 +45,8 @@ host reads fan tachometers and sets fan PWM over USB, and the power button keeps
 ## 7. Parts
 - Required or named by the source: ATmega32U4 is named, but the board uses RP2040 [S/B].
 - Used by the reference board (free to change): RP2040, W25Q16JV, LP5907-3.3, 12 MHz crystal, Omron G6K-2F-Y relay,
-  Molex SL 4-pin connectors [B].
+  Molex SL 4-pin connectors, 5× Molex 47053 fan headers, 2× Molex 22-28-4040 4-pin headers (power button), TE
+  171825-4 floppy power header [B].
 
 ## 8. Open questions and assumptions
 - Upstream text describes an older SATA-backplane revision; drive connectors are absent here [B/A].

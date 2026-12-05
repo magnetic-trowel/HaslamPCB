@@ -19,7 +19,8 @@ ADC [S]. Users are rhythm-game hobbyists building drums for consoles and PCs. Su
 
 ## 3. Power
 - 5 V from the RP2040-Zero's USB [I].
-- A charge-pump/inverting stage makes ±12 V for the TL074 conditioning amplifiers (nets +12V, -12V) [B/I].
+- A CRV1D0512SC 1 W DC-DC module (5 V in, ±12 V out, isolated type used as a bipolar supply [I]) makes ±12 V for the
+  TL074 conditioning amplifiers (nets +12V, -12V) [B].
 - MCP1541 4.096 V reference for the MCP3204 ADC [B].
 
 ## 4. Requirements
@@ -35,7 +36,8 @@ ADC [S]. Users are rhythm-game hobbyists building drums for consoles and PCs. Su
    quiet and isolated from its neighbours and from digital edges; analog ground separate from the MCU's [S/I].
 2. ADC accuracy: 4.096 V reference decoupled at the ADC; SPI to the MCU through a TXB0104 translator kept away from the
    analog front end [B/I].
-3. Supply: ±12 V generator ripple must not reach the amplifier inputs [I].
+3. Supply: the ±12 V DC-DC module's switching ripple must not reach the amplifier inputs; filter the rails at the
+   op-amps [I].
 
 ## 6. Constraints
 - RP2040-Zero module socketed or soldered on the board [S].
@@ -44,10 +46,11 @@ ADC [S]. Users are rhythm-game hobbyists building drums for consoles and PCs. Su
 ## 7. Parts
 - Required or named by the source: Waveshare RP2040-Zero/RP2350-Zero; Sensatec GSS-4SA/4SC piezo sensors (off board)
   [S].
-- Used by the reference board (free to change): 2x TL074, MCP3204, MCP1541 reference, TXB0104, JST PH connectors [B].
+- Used by the reference board (free to change): 2x TL074, MCP3204, MCP1541 reference, TXB0104, CRV1D0512SC
+  ±12 V DC-DC module, JST PH connectors [B].
 
 ## 8. Open questions and assumptions
-- How ±12 V is generated (parts list shows no dedicated converter IC; diodes may form a charge pump) [A].
+- Whether the DC-DC module's output common is tied to the logic ground (likely, as a bipolar supply) [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 54.0 × 64.0 mm, 96 footprints, 87 nets; 33 resistors, 20 capacitors, 24 diodes [B].

@@ -9,7 +9,7 @@ drives a standard HDMI monitor [S]. Success: 1080p at 60 Hz, 8-bit HDMI 1.4 outp
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| MIPI DSI | in | 1 clock + 1-4 data lanes (2 data lanes on the 15-pin FPC [B/I]), I2C, 3.3 V | D-PHY 1.1, 80 Mbit/s-1.5 Gbit/s per lane, 100 Ω diff, continuous clock | 15-pin FPC, RPi/ESP32-P4 pinout | [S/B] |
+| MIPI DSI | in | 1 clock + 1-4 data lanes (2 data lanes on the 15-pin FPC [B/I]), I2C, 3.3 V | D-PHY 1.1, 80 Mbit/s-1.5 Gbit/s per lane, 100 Ω diff, continuous clock | 15-pin 1 mm right-angle FPC (AFA07-S15FCC), RPi/ESP32-P4 pinout | [S/B] |
 | HDMI out | out | TMDS 3 data + clock, DDC (HSCL/HSDA), HPD, +5V_HDMI | up to 1.485 Gbit/s per TMDS lane at 1080p60 [I]; 100 Ω diff | HDMI connector | [S/B] |
 | Power | in | +3.3 V via FPC; 5 V for HDMI | — | FPC / connector | [B/I] |
 
@@ -39,7 +39,7 @@ drives a standard HDMI monitor [S]. Success: 1080p at 60 Hz, 8-bit HDMI 1.4 outp
 ## 7. Parts
 - Required or named by the source: none by part number; a DSI-to-HDMI 1.4 bridge [S].
 - Used by the reference board (free to change): Lontium LT8912B, 3 × RCLAMP0524P, ME2188C50 5 V regulator,
-  25 MHz crystal [B].
+  25 MHz crystal, AFA07-S15FCC 15-pin FPC connector, 4× BSS138 (DDC/HPD level shifting [I]) [B].
 
 ## 8. Open questions and assumptions
 - Source of the 1.8 V rail and current draw [A].

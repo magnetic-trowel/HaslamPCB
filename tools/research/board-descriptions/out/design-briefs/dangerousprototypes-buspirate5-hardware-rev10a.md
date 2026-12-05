@@ -17,7 +17,7 @@ correctly [S].
 | I/O pins BPIO0-7 | bidirectional | protocol signals, analog voltage measurement, optional 10 kΩ pull-ups | 1.2-5 V, MHz-class serial | 1x10 header (8 I/O + VOUT + GND) | [S/B] |
 | Programmable supply VOUT | out | target power | 1-5 V, 0-500 mA limit, current sensed, resettable fuse | on the I/O header | [S/B] |
 | Auxiliary connector | bidirectional | secondary I/O / expansion | — | JST SH 9-pin | [B] |
-| LCD | out | 240 × 320 IPS colour display, SPI | 3.3 V SPI | display connector | [S/B] |
+| LCD | out | 240 × 320 IPS colour display, SPI | 3.3 V SPI | 2.0 in TFT module (QT200H1201) on board | [S/B] |
 | RGB LEDs | out | 16-18 SK6812 addressable LEDs | 5 V/3.3 V serial | on board | [S] |
 | Button | in | single user button | — | tactile switch | [S] |
 
@@ -61,7 +61,7 @@ correctly [S].
 ## 7. Parts
 - Required or named by the source: RP2040; 128 Mbit flash; 1 Gbit NAND; 240 × 320 IPS LCD; SK6812 LEDs [S].
 - Used by the reference board (free to change): W25Q128JV flash, 8x 74LVC1T45, 74HCT245, 2x 74HC595, CD4067, 3x LMV321,
-  2x LMV324, LMV331, AP2127 LDO, ME6211 LDO, 12 MHz crystal, HRO USB-C [B].
+  2x LMV324, LMV331, AP2127 LDO, ME6211 LDO, 12 MHz crystal, HRO USB-C, QT200H1201 2.0 in TFT [B].
 
 ## 8. Open questions and assumptions
 - How the NAND flash attaches (SPI with SD_CS) [A].

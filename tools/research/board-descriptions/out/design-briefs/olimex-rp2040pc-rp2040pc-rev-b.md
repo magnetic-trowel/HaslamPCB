@@ -11,9 +11,9 @@ emulator and retro-game fans [I]. Success: stable HDMI video and USB host operat
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | HDMI | out | DVI-compatible video from RP2040 PIO | 3 TMDS pairs + clock, ~250 Mbit/s [I], 100 Ω | HDMI type A | [S/B] |
-| USB host ×4 | bidirectional | keyboards, gamepads, flash drives via hub | USB 2.0 FS devices, 90 Ω | USB-A ×4 [A] | [S/B] |
-| USB device / power | in | 5 V power and programming | USB 2.0 FS | USB connector [A] | [B/I] |
-| Audio | out | stereo line/headphone from PWM (AUDIO-L/R) | filtered PWM | 3.5 mm jack [A] | [S/B] |
+| USB host ×4 | bidirectional | keyboards, gamepads, flash drives via hub | USB 2.0 FS devices, 90 Ω | 2× dual-stacked USB-A (4 ports) | [S/B] |
+| USB device / power | in | 5 V power and programming | USB 2.0 FS | 2× USB-C receptacles (role of the second to confirm [A]) | [B] |
+| Audio | out | stereo line/headphone from PWM (AUDIO-L/R) | filtered PWM; also two small on-board speakers (QMB-09B-03 class) | 5-pole 3.5 mm jack (PJ-3.5-365) | [S/B] |
 | Battery | in | LiPo cell | 3.7 V nominal, charged to 4.2 V | 2-pin [A] | [B] |
 | UEXT | bidirectional | I2C, SPI, UART | 3.3 V | UEXT 2×5 | [S/B] |
 | Buttons, LEDs | in/out | BOOTSEL, RUN, power switch, 2 LEDs | — | — | [B] |
@@ -51,10 +51,10 @@ emulator and retro-game fans [I]. Success: stable HDMI video and USB host operat
 ## 7. Parts
 - Required or named by the source: RP2040 [S].
 - Used by the reference board (free to change): W25Q128JVSIQ, FE1.1s hub, TPS62A02, MT3608, BL4054B-42, CH217K,
-  12 MHz crystals ×2 [B].
+  12 MHz crystals ×2, 2× dual USB-A, 2× USB-C, PJ-3.5-365 audio jack, 2× QMB-09B-03 speakers [B].
 
 ## 8. Open questions and assumptions
-- Battery capacity and charge current [A]. Connector types for USB host ports and audio [A].
+- Battery capacity and charge current [A]. Battery connector type [A].
 
 ## 9. Reference board (withhold for a description-only test)
 4 copper layers, 80.0 × 65.0 mm, 174 footprints, 136 nets; title "RP2040pc" rev B, OLIMEX LTD; silk "4 Layers PCB

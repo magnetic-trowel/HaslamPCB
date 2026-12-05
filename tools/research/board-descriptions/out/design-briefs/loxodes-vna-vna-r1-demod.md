@@ -40,7 +40,8 @@ the ratio measurement is accurate [I].
 
 ## 7. Parts
 - Used by the reference board (free to change): LTC5548 (2), SKY65013-70LF amplifiers (2), power splitter, PAT0510S
-  attenuators (2), resistive bridges (2), ADP7158, LD39100, 74HC244, SMA connectors (5), 2x5 IDC header [B].
+  attenuators (2), resistive bridges (2), HMC657LP2E (2 × 2 mm DFN-6 RF part, role to confirm [A]), ADP7158, LD39100, 74HC244, SMA
+  connectors (5), 2x5 IDC header [B].
 
 ## 8. Open questions and assumptions
 - Frequency range and IF frequency [A]; role of the resistive bridges (likely reflectometer bridges) [A].

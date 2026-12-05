@@ -13,9 +13,9 @@ case [S/I].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | Key switches ×28 (footprints; one half) | in | key matrix rows/columns via diodes | 3.3-5 V logic | Choc v1/v2 footprints | [B] |
-| Controller | — | Pro Micro pin set (P0-P21, RAW, VCC, RST) | 5 V or 3.3 V | controller footprint | [B] |
+| Controller | — | Pro Micro pin set (P0-P21, RAW, VCC, RST) | 5 V or 3.3 V | Pro Micro footprint | [B] |
 | RGB LED chain | out | per-key addressable LEDs (di_/do_ nets) | ~800 kbit/s single-wire data, up to ~60 mA per LED at full white [I] | SMD LEDs | [S/B] |
-| Split link | bidirectional | to the other half | — | TRRS jack [A] | [A] |
+| Split link | bidirectional | to the other half | — | TRRS jack (PJ-320A, reversible dual footprint) | [B] |
 
 ## 3. Power
 - USB 5 V through the controller (RAW/VCC) [B]; LED chain current can reach hundreds of mA at full brightness [I].
@@ -40,11 +40,11 @@ case [S/I].
 
 ## 7. Parts
 - Used by the reference board (free to change): 28 Choc v1/v2 switch footprints, 56 diodes (key diodes and LED
-  footprints counted as diodes [I]), Pro Micro-class controller [B].
+  footprints counted as diodes [I]), Pro Micro-class controller, PJ-320A TRRS jack, side-actuated
+  SMD reset switch [B].
 
 ## 8. Open questions and assumptions
 - LED part (SK6812 mini-E class assumed) [A].
-- Split-link connector not in the parts list [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 151.85 × 149.12 mm, 87 footprints, 78 nets; 28 switch footprints, 56 diodes [B].

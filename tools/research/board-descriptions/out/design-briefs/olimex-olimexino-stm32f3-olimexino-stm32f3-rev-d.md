@@ -14,8 +14,9 @@ modules [S/I].
 |---|---|---|---|---|---|
 | DC jack | in | external supply VIN_PWR | ~9-30 V [A, confirm regulator limit] | barrel jack | [B] |
 | USB | both | USB 2.0 FS device + 5 V | 12 Mbit/s, 90 Ω | micro-USB | [B] |
-| LiPo battery | both | single cell +BATT, charged | 3.0-4.2 V | 2-pin JST-type [A] | [B] |
-| CAN | both | CAN bus | up to 1 Mbit/s, 120 Ω, optional terminator (R4 120 Ω) | 3-pin terminal (CAN1) | [S/B] |
+| LiPo battery | both | single cell +BATT, charged | 3.0-4.2 V | 2-pin DW02R battery connector | [B] |
+| Coin cell | in | backup cell (CR2016/CR2032 holder), likely for the MCU RTC/VBAT domain [I] | 3 V | through-hole coin-cell holder | [B] |
+| CAN | both | CAN bus | up to 1 Mbit/s, 120 Ω, optional terminator (R4 120 Ω) | 3-pin 3.5 mm terminal (CAN1) | [S/B] |
 | Arduino headers | both | D0-D37, A0-A5, SPI, I2C, UART | 3.3 V I/O | Arduino shield headers + extension | [B] |
 | UEXT | both | UART, I2C, SPI, 3.3 V | 3.3 V | 2x5 box header | [B] |
 | microSD | both | storage via SPI (D25_MMCCS) | 3.3 V | microSD socket | [S/B] |
@@ -55,7 +56,8 @@ modules [S/I].
 ## 7. Parts
 - Required or named by the source: STM32F303RCT6 or GD32F303RCT6 [S].
 - Used by the reference board (free to change): SIT1050T CAN transceiver, BL9342 buck, ME6210 LDO, BL4054B-42
-  charger, 8 MHz crystal, micro-USB, UEXT box header, TFC-09 microSD socket [B/S].
+  charger, 8 MHz crystal, micro-USB, UEXT box header, TFC-09 microSD socket, DW02R LiPo connector, CR2032 coin-cell
+  holder, 3× WPM2015 P-MOSFETs, 3.5 mm CAN terminal block, barrel jack [B/S].
 
 ## 8. Open questions and assumptions
 - Maximum DC jack input voltage and charger current [A].

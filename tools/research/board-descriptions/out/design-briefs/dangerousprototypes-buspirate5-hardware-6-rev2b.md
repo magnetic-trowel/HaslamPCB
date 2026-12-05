@@ -13,7 +13,7 @@ survives faults, and the voltage readings are accurate [S/I].
 |---|---|---|---|---|---|
 | USB-C | bidirectional | power and USB CDC/MSC | USB 2.0 FS, 90 Ω, 5 V | HRO TYPE-C-31-M-12 | [S/B] |
 | I/O header (BPIO0-7 + VOUT + GND) | bidirectional | 8 buffered I/O, programmable supply output | 1.2-5 V logic; VOUT 1-5 V, 0-500 mA | 1x10 2.54 mm and 1x9 JST SH | [S/B] |
-| LCD | out | 240×320 IPS colour display | SPI | display on board | [S] |
+| LCD | out | 240×320 IPS colour display | SPI | 2.0 in TFT module (QT200H1201) on board | [S/B] |
 | RGB LEDs | out | 16-18 SK6812 | 5 V serial LED | on board | [S] |
 | Button | in | single user button | — | — | [S] |
 
@@ -48,7 +48,7 @@ survives faults, and the voltage readings are accurate [S/I].
 ## 7. Parts
 - Required or named by the source: RP2040, 128 Mbit flash, 1 Gbit NAND, 240×320 IPS LCD, SK6812 LEDs [S].
 - Used by the reference board (free to change): 8× 74LVC1T45, 74LVC8T245, 74HCT245, CD4067, LMV321, GS324/GS321/
-  GSV331 op-amps, AP2127, ME6211, W25Q128JV, MT29F1G01 SPI NAND, 12 MHz crystal [B].
+  GSV331 op-amps, AP2127, ME6211, W25Q128JV, MT29F1G01 SPI NAND, 12 MHz crystal, QT200H1201 2.0 in TFT [B].
 
 ## 8. Open questions and assumptions
 - Accuracy target of voltage and current readings [A].

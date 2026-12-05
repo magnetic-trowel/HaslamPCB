@@ -11,10 +11,10 @@ a Li-ion battery option with low deep-sleep current (< 100 µA) [S/B/I]. Success
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| Ethernet with PoE | bidirectional / in | 10/100BASE-TX (TD±, RD±) and PoE power | 100 Ω diff; PoE 37-57 V, class ≤ ~13 W | RJ45 with magnetics [I] | [S/B] |
-| USB | in | 5 V power, serial programming (CH340) | USB 2.0 FS, 90 Ω diff | USB connector [I] | [B] |
+| Ethernet with PoE | bidirectional / in | 10/100BASE-TX (TD±, RD±) and PoE power | 100 Ω diff; PoE 37-57 V, class ≤ ~13 W | RJ45 with integrated magnetics (LPJ4112CNL class) | [S/B] |
+| USB | in | 5 V power, serial programming (CH340) | USB 2.0 FS, 90 Ω diff | micro-USB | [B] |
 | Battery | in/out | Li-ion cell, charged at 4.2 V | single cell [I] | battery connector [I] | [B/I] |
-| GPIO headers | bidirectional | ESP32 GPIO, I2C (GPIO13/16), UART, SD (HS2) | 3.3 V | pin headers [I] | [B] |
+| GPIO headers | bidirectional | ESP32 GPIO, I2C (GPIO13/16), UART, SD (HS2) | 3.3 V | 2× 1x10 headers (optional) and a 10-pin UEXT | [B] |
 | Button | in | user (GPI34) | — | — | [B] |
 | Wi-Fi/BLE | RF | 2.4 GHz | — | ESP32-WROOM-32E module antenna | [B] |
 
@@ -52,7 +52,8 @@ a Li-ion battery option with low deep-sleep current (< 100 µA) [S/B/I]. Success
 ## 7. Parts
 - Required or named by the source: ESP32, Si3402-B PoE (as stated) [S].
 - Used by the reference board (free to change): ESP32-WROOM-32E-N4, LAN8710A, TPS2378 PD, TX4138 converter,
-  TPS62A02 buck, TP4054 charger, CH340X USB-serial [B].
+  TPS62A02 buck, TP4054 charger, CH340X USB-serial, RJP-003TC1 (LPJ4112CNL) RJ45 magjack, 2× IT1185AU2 magnetic
+  parts (role to confirm [A]), 3× WPM2015 P-MOSFETs, micro-USB, UEXT header [B].
 
 ## 8. Open questions and assumptions
 - The text names Si3402-B but the board has TPS2378 + TX4138; revision M2 changed the PoE chipset [A].

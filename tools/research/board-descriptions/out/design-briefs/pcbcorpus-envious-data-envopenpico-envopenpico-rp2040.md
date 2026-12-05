@@ -43,11 +43,11 @@ test pads stay where the Pico has them [S]. Success: pin- and footprint-compatib
 
 ## 7. Parts
 - Required or named by the source: RP2040, linear regulator, USB-C [S].
-- Used by the reference board (free to change): SOT-23-5 3.3 V 500 mA LDO, 12 MHz 3225 crystal, HRO TYPE-C-31-M-12,
-  Alps SKRK button [B].
+- Used by the reference board (free to change): W25Q16JVUXIQ 16 Mbit QSPI flash (USON-8), SOT-23-5 3.3 V 500 mA LDO,
+  12 MHz 3225 crystal, HRO TYPE-C-31-M-12, Alps SKRK buttons [B].
 
 ## 8. Open questions and assumptions
-- Flash part and size [A].
+- Whether the edge pads are castellated like the Pico [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 21.0 × 51.0 mm, 58 footprints, 67 nets [B].

@@ -14,7 +14,7 @@ charging, all subsystems validated (Rev A bring-up complete) [S/I].
 | USB-C | bidirectional | charging and USB CDC to RP2350 | USB 2.0 FS 90 Ω; 5 V input, charger up to ~1-2 A [I] | USB-C (GCT USB4105) | [S/B] |
 | LoRa antenna | RF | SX1262 sub-GHz (868/915 MHz) | up to +22 dBm, 50 Ω | chip antenna + U.FL | [S/B] |
 | GNSS antenna | RF in | Teseo-LIV3FL L1 | 1575 MHz, 50 Ω | chip antenna + U.FL | [S/B] |
-| Display | out | ST7789VI 2.4" TFT, 8-bit 8080 bus (DB8-15), backlight | 3.3 V | FPC connector | [S/B] |
+| Display | out | ST7789VI 2.4" 240×320 IPS TFT module (Newhaven NHD-2.4-240320AF-CSXP), 8-bit 8080 bus (DB8-15), backlight | 3.3 V | FPC connector | [S/B] |
 | Keyboard | in | 6×6 matrix, 36 keys + extra (38 switches), key backlight | 3.3 V | on-board switches | [S/B] |
 | Battery | in/out | Li-ion cell, BSI thermistor | 3.0-4.2 V | 3-pin JST SH / board connector | [S/B] |
 | Audio / mic | out/in | NAU8315 class-D amp, IM69D130 PDM mic | — | speaker pads | [S/B] |
@@ -62,7 +62,9 @@ charging, all subsystems validated (Rev A bring-up complete) [S/I].
 - Required or named by the source: RP2350B, SX1262, Teseo-LIV3FL, ST7789VI TFT, BQ25622, BQ27441, LM27965, W25Q128JW,
   APS6404L, LIS2MDL, LSM6DSV16X, LPS22HH, NAU8315, IM69D130 [S].
 - Used by the reference board (free to change): TPS62840 buck, TPS7A2033 LDO, 32 MHz TCXO/crystal for LoRa, 12 MHz
-  crystal, M830120 and M620720 chip antennas, 2× U.FL, GCT USB-C, Molex 54132 FPC, 38 SWT0105 key switches [B].
+  crystal, M830120 and M620720 chip antennas, 2× U.FL, GCT USB-C, Molex 54132 FPC, 38 SWT0105 key switches,
+  Newhaven NHD-2.4-240320AF-CSXP display module, PUI HD-EMB1104 audio transducer (speaker or buzzer, to confirm [A])
+  [B].
 
 ## 8. Open questions and assumptions
 - LoRa band (868 vs 915 MHz) and matching network values [A].

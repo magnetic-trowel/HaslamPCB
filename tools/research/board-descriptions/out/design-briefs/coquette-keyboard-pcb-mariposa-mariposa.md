@@ -4,7 +4,7 @@ Corpus id: `coquette-keyboard-pcb-mariposa-mariposa` · Source: https://github.c
 
 ## 1. Goal
 The controller board of the coquette keyboard; the keyboard's switch "shields" plug into it [S]. From the parts and
-nets it is a wireless (nRF-class, BLE) keyboard controller with USB-C, a single-cell battery charger, a low-power
+nets it is a wireless BLE keyboard controller built on a Raytac MDBT53 module (nRF5340-based [I]) [B] with USB-C, a single-cell battery charger, a low-power
 display, addressable RGB output and flat-cable connectors to the key shields [I]. Success: long battery life, reliable
 USB and BLE, all key channels scanned [I]. The authors state the design is untested [S].
 
@@ -35,7 +35,8 @@ USB and BLE, all key channels scanned [I]. The authors state the design is untes
 | REQ-3 | Key channels | 24 | [B/I] |
 
 ## 5. What we care about (in priority order)
-1. BLE radio antenna (if the nRF module/chip antenna is on board): copper keep-out and board-edge position [I/A].
+1. BLE radio: the MDBT53 module's integrated antenna needs a copper keep-out under and around it and a board-edge
+   position, per the module datasheet [B/I].
 2. Low quiescent current: leakage paths and always-on parts matter more than speed [I].
 3. Buck converter (TPS62842, MHz-class) switch loop compact, away from the 32.768 kHz crystal and antenna [I].
 4. USB 2.0 pair (90 Ω) from USB-C to MCU [I].
@@ -47,11 +48,10 @@ USB and BLE, all key channels scanned [I]. The authors state the design is untes
 
 ## 7. Parts
 - Required or named by the source: none [S].
-- Used by the reference board (free to change): BQ25170 charger, TPS62842 buck, TPS22917 load switch, 2 × LM66100,
+- Used by the reference board (free to change): Raytac MDBT53 BLE module, BQ25170 charger, TPS62842 buck, TPS22917 load switch, 2 × LM66100,
   SN74LV1T125 buffer, 32.768 kHz crystal, GCT USB4105 USB-C, Hirose FH12 FPC connectors, JST SH connectors [B].
 
 ## 8. Open questions and assumptions
-- The microcontroller (nets name nrf; no MCU listed in the parts) may be a module with a custom footprint [A].
 - Display type (nets suggest a Sharp memory LCD) [A].
 
 ## 9. Reference board (withhold for a description-only test)

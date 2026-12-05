@@ -18,7 +18,7 @@ and clean CM5 power across the input range [S/I].
 | Ethernet | bidirectional | 1 GbE from CM5 | 1000BASE-T, 4 pairs 100 Ω | RJ45 with integrated magnetics (JXK0-0190NL) | [S/B] |
 | USB | bidirectional | USB 2.0 (DP/DN) | 90 Ω diff | USB connector (1-1734775-1, micro-USB) [A] | [B] |
 | Fan | out | CM5 cooling fan PWM and tacho | 5 V | header [A] | [B] |
-| CM5 | — | compute module | — | 2 × 100-pin Hirose board-to-board [I] | [S] |
+| CM5 | — | compute module | — | 2 × 100-pin Hirose board-to-board (CM5 module footprint) | [S/B] |
 
 ## 3. Power
 - Input 5-36 V battery [S]; LM64460 synchronous buck (automotive, 6 A class, 2.1 MHz class [I, confirm]) makes +5V for
@@ -50,8 +50,9 @@ and clean CM5 power across the input range [S/I].
 
 ## 7. Parts
 - Required or named by the source: Raspberry Pi CM5, CAN controller and transceiver, 9-axis IMU [S].
-- Used by the reference board (free to change): MCP2515, TJA1051, BNO055, TXB0106, NC7WZ241, LM64460, JXK0-0190NL
-  RJ45, Molex 22-03-5035 [B].
+- Used by the reference board (free to change): CM5 module footprint, MCP2515, TJA1051, BNO055, TXB0106, NC7WZ241,
+  LM64460, JXK0-0190NL RJ45, Molex 22-03-5035, 3× Molex 39531-5002 two-way connectors (likely battery and power
+  terminals [A]) [B].
 
 ## 8. Open questions and assumptions
 - Maximum servo and motor-bus current [A].

@@ -13,7 +13,7 @@ USB devices [I].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | HDMI | out | DVI-compatible video from RP2040 PIO | 3 TMDS pairs + clock, ~250 Mbit/s per lane [I], 100 Ω | HDMI type A or cable (silk "HDMI Cable") | [S/B] |
-| USB host ports | bidirectional | keyboard, mouse, gamepads, flash drive via 4-port hub | USB 2.0 full speed through a HS hub, 90 Ω | USB-A/other [A] | [S/B] |
+| USB host ports | bidirectional | keyboard, mouse, gamepads, flash drive via 4-port hub | USB 2.0 full speed through a HS hub, 90 Ω | 4× SMT USB-A receptacles | [S/B] |
 | USB device / power | in | 5 V power and RP2040 programming | USB 2.0 FS | USB connector [A] | [B/I] |
 | UEXT | bidirectional | I2C, SPI, UART expansion | 3.3 V | UEXT 2×5 | [B] |
 | 6502 bus header | bidirectional | address, data, control (IRQB, NMIB, RDY, PHI2) for expansion | 3.3 V CMOS | pin header [A] | [B] |
@@ -48,7 +48,7 @@ USB devices [I].
 ## 7. Parts
 - Required or named by the source: real 6502 processor [S].
 - Used by the reference board (free to change): W65C02S6TQG-14 (TQFP44), RP2040, ZD25Q16 SPI flash, CH334S USB hub,
-  CH217K power switch, 74LVC245 ×3, 12 MHz crystals ×2 [B].
+  CH217K power switch, 74LVC245 ×3, 12 MHz crystals ×2, 4× SMT USB-A receptacles [B].
 
 ## 8. Open questions and assumptions
 - 6502 clock frequency (likely several MHz) [A]. How the board connects to the LCD/battery base board [A].

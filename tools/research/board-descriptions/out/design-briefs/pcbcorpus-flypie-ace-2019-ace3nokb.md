@@ -29,7 +29,7 @@ composite video, audio/tape in and out, and serial/parallel I/O [I].
 | REQ-1 | CPU | Z84C015 or clone | [S] |
 | REQ-2 | Keyboard | PS/2 instead of the built-in keyboard | [S] |
 | REQ-3 | Video | colour video card | [S] |
-| REQ-4 | Memory map | ROM, screen RAM, font RAM/ROM, upper ROM select, 2 × 32 K RAM | [B] |
+| REQ-4 | Memory map | ROM (128 KB flash), screen RAM, font RAM/ROM, upper ROM select, 2 × 32 K RAM, 2 × 2 K video RAM | [B] |
 
 ## 5. What we care about (in priority order)
 1. Video timing: pixel shift register, character/font addressing and sync generation from a 6.5536 MHz clock;
@@ -44,10 +44,15 @@ composite video, audio/tape in and out, and serial/parallel I/O [I].
 
 ## 7. Parts
 - Required or named by the source: Z84C015 or clone [S].
-- Used by the reference board (free to change): LM7805 (TO-220), 6.5536 MHz crystal, logic ICs, pin headers [B].
+- Used by the reference board (free to change): Z80 CPU in a PLCC-44 socket, SST39SF010A 128 KB flash (PLCC-32
+  socket), 2× IS62C256AL 32 K SRAM, 2× IDT6116 2 K SRAM (video/font), 5× 74LS367 buffers, 74ALS166 shift register,
+  2× 74HCT4040 counters, 74ACT11/74AHCT32/74AHCT1G02 glue logic, LM7805 (TO-220), 6.5536 MHz crystal, pin headers
+  [B].
 
 ## 8. Open questions and assumptions
-- Logic and memory part numbers are not in the packet [A]. Video standard (PAL) inferred from the 50 Hz sync net [I].
+- The CPU footprint is a PLCC-44 socket labelled Z80CPU, while the nets carry Z84C015 CTC/SIO/PIO signals and the
+  Z84C015 has no PLCC-44 package; which CPU (or adapter) fits is unclear [A]. Video standard (PAL) inferred from the
+  50 Hz sync net [I].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 165.1 × 114.3 mm, 148 footprints, 307 nets; 43 resistors, 22 capacitors, 14 diodes [B].

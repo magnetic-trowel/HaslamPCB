@@ -17,7 +17,9 @@ is detected reliably with consistent sensitivity per pad and low noise, without 
 | GPIO / ADC, I2C | bidirectional | expansion, external I2C GPIO | 3.3 V | 2x4 header | [S/B] |
 
 ## 3. Power
-- +5 V from the XIAO's USB; ±12 V for the op-amps (generated on board or supplied; nets +12V/-12V exist) [B/A].
+- +5 V from the XIAO's USB; ±12 V for the op-amps from an A0512S-1WR3 1 W DC-DC module (5 V in, ±12 V out, isolated
+  type used as a bipolar supply; ~42 mA per rail [I]) [B]. The module switches at ~100 kHz class [I]: keep its
+  output ripple and switching noise away from the piezo inputs and filter the rails at each op-amp [I].
 - 3.3 V for the ADC and level shifter; MCP1541 4.096 V voltage reference for the MCP3204 ADC [B/I].
 
 ## 4. Requirements
@@ -34,7 +36,8 @@ is detected reliably with consistent sensitivity per pad and low noise, without 
    high-gain inputs must stay away from the SPI clock, the XIAO and supply ripple; per-channel decoupling [S/I].
 2. Crosstalk between the four channels: separate routing and shared ground return carefully [I].
 3. Input protection: piezo peaks are clamped by diodes before the op-amps [B/I].
-4. ADC reference and level shifting: 4.096 V reference quiet, TXB0104 between the 5 V ADC side and 3.3 V MCU [B/I].
+4. ±12 V module: its switching ripple must not reach the amplifier inputs [I].
+5. ADC reference and level shifting: 4.096 V reference quiet, TXB0104 between the 5 V ADC side and 3.3 V MCU [B/I].
 
 ## 6. Constraints
 - Mostly through-hole parts on purpose (authenticity) [S]; the board is deprecated upstream in favour of an SMD
@@ -43,11 +46,11 @@ is detected reliably with consistent sensitivity per pad and low noise, without 
 
 ## 7. Parts
 - Required or named by the source: Seeed XIAO RP2040; external ADC and level shifter (optional) [S].
-- Used by the reference board (free to change): 4× TL072, MCP3204, MCP1541 4.096 V reference, TXB0104, JST PH
-  connectors, 24 diodes [B].
+- Used by the reference board (free to change): 4× TL072, MCP3204, MCP1541 4.096 V reference, TXB0104, A0512S-1WR3
+  ±12 V DC-DC module, JST PH connectors, 24 diodes [B].
 
 ## 8. Open questions and assumptions
-- Source of ±12 V (no regulator part listed in the packet) [A]. Sample rate needed (≥ 1 kHz per channel) [A].
+- Sample rate needed (≥ 1 kHz per channel) [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 130.81 × 58.42 mm, 106 footprints, 65 nets; 33 resistors, 26 capacitors, 24 diodes; title

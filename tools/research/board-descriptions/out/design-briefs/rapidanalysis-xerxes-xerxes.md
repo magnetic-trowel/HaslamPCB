@@ -11,7 +11,7 @@ external input or PoE+, with working NVMe and Gigabit Ethernet [S/I].
 ## 2. Inputs and outputs
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
-| CM4/CM5 | bidirectional | module | — | 2× Hirose 100-pin 0.5 mm (DF40) | [S] |
+| CM4/CM5 | bidirectional | module: GPIO rail and high-speed rail | — | 2× Hirose 100-pin 0.4 mm (DF40C-100DS) | [S/B] |
 | USB-C | bidirectional | 5 V power and USB 2.0 data | 480 Mbit/s, 90 Ω | USB-C (USB 2.0) | [S/B] |
 | Ethernet | bidirectional | 1000BASE-T + PoE+ (802.3at) | 100 Ω MDI pairs, up to 25.5 W PD | MagJack RJ45 | [S/B] |
 | External power | in | 5 V [A] | — | connector | [S] |
@@ -50,7 +50,8 @@ external input or PoE+, with working NVMe and Gigabit Ethernet [S/I].
 
 ## 7. Parts
 - Required or named by the source: Hirose 100-pin connectors, PoE+ module, M.2 M-key, microSD, Qwiic [S].
-- Used by the reference board (free to change): DP5405, AP3441, RT9742, 74LVC1G07, CDDFN10-3324P, MagJack, GCT
+- Used by the reference board (free to change): CM5 module footprint with 2× Hirose DF40C-100DS (GPIO and high-speed
+  rails), DP5405, AP3441, RT9742, 74LVC1G07, CDDFN10-3324P, MagJack, GCT
   USB4205 USB-C, Molex 503398 microSD, JST SH connectors [B].
 
 ## 8. Open questions and assumptions

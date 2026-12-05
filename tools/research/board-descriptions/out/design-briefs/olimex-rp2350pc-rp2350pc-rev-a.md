@@ -13,9 +13,9 @@ working USB host ports, clean stereo audio, battery operation option [S/I].
 |---|---|---|---|---|---|
 | Power USB-C | in | 5 V supply (CC pull-downs) | 5 V, ~1-2 A [A] | USB-C | [B] |
 | USB device (RP2350) | bidirectional | programming / device | USB 2.0 FS, 90 Ω | USB-C | [B/I] |
-| USB host ×4 | bidirectional | keyboard, mouse, storage via FE1.1s hub | USB 2.0 FS/HS through hub, 90 Ω; 5 V switched with over-current flag | 4× USB-A [I] | [S/B] |
+| USB host ×4 | bidirectional | keyboard, mouse, storage via FE1.1s hub | USB 2.0 FS/HS through hub, 90 Ω; 5 V switched with over-current flag | 2× dual-stacked USB-A (4 ports) | [S/B] |
 | DVI/HDMI | out | TMDS D0-D2 + CK, plus HPD, CEC, DDC I2C, 5 V HDMI power | DVI ~252-370 Mb/s per lane [I], 100 Ω | HDMI-A | [S/B] |
-| Audio | out | ES8311 codec headphone out (with detect) and PAM8003 stereo speaker amp | line/headphone; ~2-3 W speaker at 5 V [I] | 3.5 mm jack, speaker headers | [S/B] |
+| Audio | out | ES8311 codec headphone out (with detect) and PAM8003 stereo speaker amp | line/headphone; ~2-3 W speaker at 5 V [I] | 3.5 mm jack, 2× PH2.0 2-pin speaker connectors | [S/B] |
 | microSD | bidirectional | storage, SPI1 | 3.3 V | microSD slot | [B] |
 | UEXT | bidirectional | UART, I2C, SPI | 3.3 V | 2x5 UEXT | [S] |
 | Battery | in/out | Li-ion cell, charged by TP4054 | 4.2 V, ~500 mA charge | JST connector [I] | [B] |
@@ -56,7 +56,8 @@ working USB host ports, clean stereo audio, battery operation option [S/I].
 ## 7. Parts
 - Required or named by the source: RP2350B, 16 MB flash, 8 MB PSRAM, audio codec and amplifier, UEXT [S].
 - Used by the reference board (free to change): W25Q128JV flash, APS6404L PSRAM, FE1.1s USB hub, ES8311 codec,
-  PAM8003 amp, TPS62A02 buck, MT3608 boost, TP4054 charger, CH217K power switch, 2× 12 MHz crystals [B].
+  PAM8003 amp, TPS62A02 buck, MT3608 boost, TP4054 charger, CH217K power switch, 2× 12 MHz crystals, 2× dual USB-A, 2× USB-C, 2× PH2.0 speaker
+  connectors, 2× 10-pin headers (UEXT and similar) [B].
 
 ## 8. Open questions and assumptions
 - Battery capacity and runtime target [A]. Speaker power target [A].

@@ -12,8 +12,9 @@ a pitch that fits a breadboard or carrier [S/I].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | USB-C | bidirectional / power in | USB device (boot, CDC), 5 V VBUS | USB 2.0 full speed | USB-C receptacle (CC pull-downs) | [B] |
-| EXT1, EXT2 headers | bidirectional | 48 GPIO, ADC inputs, power (VSYS, 3.3 V, GND), RUN | 3.3 V logic | two rows, 900 mil centre to centre | [S/B] |
+| EXT1, EXT2 headers | bidirectional | 48 GPIO, ADC inputs, power (VSYS, 3.3 V, GND), RUN | 3.3 V logic | two rows, 900 mil centre to centre (2x20 header footprints, not fitted by default) | [S/B] |
 | SWD | in | debug | 3.3 V | pads/header | [B] |
+| JST SH 10-pin and 4-pin | bidirectional | expansion (SPI/UART and I2C class [A]) | 3.3 V | JST SH 1.0 mm vertical | [B] |
 | microSD | bidirectional | SD card in SPI mode (1-bit SD option) | 3.3 V | microSD socket | [S/B] |
 | BOOTSEL and reset buttons, user LED | in/out | — | — | tactile switches, LED | [S/B] |
 
@@ -47,7 +48,8 @@ a pitch that fits a breadboard or carrier [S/I].
 ## 7. Parts
 - Required or named by the source: RP2350B; 1.0 µH / 4.2 A inductor (L2016 size) for the buck [S].
 - Used by the reference board (free to change): TPS62A02A buck, W25Q128JV flash (second footprint not fitted),
-  APS6404L PSRAM, 12 MHz crystal, microSD socket, USB-C receptacle [B].
+  APS6404L PSRAM, 12 MHz crystal, microSD socket, USB-C receptacle, JST SH 10-pin and 4-pin
+  connectors, 2 tactile buttons [B].
 
 ## 8. Open questions and assumptions
 - VSYS input range and current budget for header loads [A].

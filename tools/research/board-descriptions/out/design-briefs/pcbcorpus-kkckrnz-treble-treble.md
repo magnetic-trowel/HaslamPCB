@@ -12,9 +12,9 @@ wireless (battery) or wired controller, and it sits flat on any surface [S/I].
 | Port | Direction | What | Level / rate / current | Connector or form | Tag |
 |---|---|---|---|---|---|
 | Key matrix | in | 42 Choc switches, diode each | low speed | Choc v1/v2 footprints | [S/B] |
-| Controller | — | Pro Micro-compatible (e.g. nice!nano) | USB / BLE | socketed module | [S] |
-| Battery | in | BAT_P, RAW, power switch [I] | 3.7 V Li-po | pads | [B/I] |
-| Reset | in | RST | — | button [I] | [B] |
+| Controller | — | Pro Micro-compatible (e.g. nice!nano) | USB / BLE | socketed module (nice!nano footprint) | [S/B] |
+| Battery | in | BAT_P, RAW through a side-actuated SMD power switch | 3.7 V Li-po | JST PH 2-pin | [B] |
+| Reset | in | RST | — | side-actuated SMD button | [B] |
 
 ## 3. Power
 - From the controller's USB or a Li-po battery for wireless use; no regulators on the board [B/I].
@@ -39,10 +39,11 @@ wireless (battery) or wired controller, and it sits flat on any surface [S/I].
 
 ## 7. Parts
 - Required or named by the source: Choc v1 switches, Pro Micro-compatible controller [S].
-- Used by the reference board (free to change): 42 diodes, 8 mounting holes [B].
+- Used by the reference board (free to change): 42 diodes, nice!nano footprint, JST PH 2-pin battery connector,
+  side-actuated SMD power and reset switches, 8 mounting holes [B].
 
 ## 8. Open questions and assumptions
-- Battery capacity and switch type [A].
+- Battery capacity [A].
 
 ## 9. Reference board (withhold for a description-only test)
 2 copper layers, 252.0 × 97.75 mm, 141 footprints, 73 nets; silk "TREBLE v1.0 by Ken Choi" [B].
