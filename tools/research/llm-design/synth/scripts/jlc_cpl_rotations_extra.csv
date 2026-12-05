@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# JLC CPL rotation corrections that haslamsynth/fab/jlc_cpl_rotations.csv (verbatim Fabrication-Toolkit) lacks; read
+# by fab_outputs.py before that table (first match wins). A row needs a cited source: JLC's zero orientation is the
+# part's tape-and-reel orientation and "even for the same package from the same manufacturer" it can differ
+# (jlcpcb.com/help/article/pcb-assembly-faqs-part-2), so a package-wide row from the footprint's pin 1 alone is a
+# guess. Not here for that reason (left flagged for JLC's placement preview): D_SMA/SMB/SMC, SOD-123, SOD-323 (no
+# entry in either plugin table: no correction known), LED_0603, SOT-583, the Phoenix MC and XKB TS-1187A footprints
+# met in doorman-bus-gw and dcdc-50v-buck (FRICTION.md F23, F29).
+# Columns as the upstream table: regex on the footprint name, rotation, delta X, delta Y, then the source.
+"Regex To Match","Rotation","Delta X","Delta Y","Source"
+"^USB_C_Receptacle_HRO_TYPE-C-31-M-12",180,0,0,"matthewlai/JLCKicadTools cpl_rotations_db.csv (master, retrieved 2026-12-05)"
