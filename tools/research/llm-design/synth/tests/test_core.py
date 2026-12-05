@@ -434,6 +434,26 @@ def _cur_errors(fl, part):
     return [x for x in fl if x.check == "rating.current" and part.ref in x.objects and x.severity == "error"]
 
 
+
+def _fuse_at(i):
+    from haslamsynth.lib import Fuse
+    d = Design("fz")
+    d.domain("D", ref="GND")
+    d.net("GND", domain="D", v=0, kind="ground", i_max=i)
+    raw = d.net("RAW", domain="D", v=(0, 5), kind="power", i_max=i)
+    rail = d.net("RAIL", domain="D", v=(0, 5), kind="power", i_max=i)
+    f = d.block("x").add(Fuse(3.3, 32, "Fuse:Fuse_1206_3216Metric", mpn="F").with_(
+        symbol=None, pins=[PinDef(1, "1"), PinDef(2, "2")]))
+    raw.connect(f[1]); rail.connect(f[2])
+    return sorted({x.severity for x in run(d) if x.check == "rating.current" and f.ref in x.objects})
+
+
+def test_a_stress_exactly_at_the_derating_limit_is_not_over_it():
+    """2.475 A through a 3.3 A fuse is its 75 % derating exactly (the ratio reads 0.7500000000000001): no warning."""
+    assert _fuse_at(2.475) == []
+    assert _fuse_at(2.48) == ["warning"]
+    assert _fuse_at(3.3) == ["warning"] and _fuse_at(3.31) == ["error"]
+
 def test_current_ground_net_total_is_not_charged_to_branches():
     d, j, f, z, s, q = _current_design()
     fl = run(d)
