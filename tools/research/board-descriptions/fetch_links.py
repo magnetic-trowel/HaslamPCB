@@ -59,6 +59,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
     ap.add_argument("manifests", nargs="+")
+    ap.add_argument("--only-host", action="append", default=[])
     a = ap.parse_args()
     work = Path(a.work)
     f = Fetcher(work)
@@ -82,6 +83,14 @@ def main() -> None:
                 continue
             for bid in ids_of.get((d["owner"].lower(), d["repo"].lower(), d["commit"], pcb), []):
                 jobs.setdefault(urlparse(hit[1]).netloc, []).append((bid, pcb, hit[0], hit[1]))
+    # OSHWA certification pages named in the manifest notes (any host), kept beside the README link
+    for r in load_rows(a.manifests):
+        m = re.search(r"OSHWA ([A-Z]{2}\d{6})", r.get("notes") or "")
+        if m:
+            jobs.setdefault("certification.oshwa.org", []).append(
+                (r["id"] + ".oshwa", r["pcb_path"], "oshwa", f"https://certification.oshwa.org/{m.group(1).lower()}.html"))
+    if a.only_host:
+        jobs = {h: v for h, v in jobs.items() if h in a.only_host}
     print({h: len(v) for h, v in jobs.items()}, flush=True)
     robots: dict[str, urllib.robotparser.RobotFileParser] = {}
 

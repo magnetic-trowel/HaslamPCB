@@ -32,11 +32,13 @@ def render(r: dict, parts: dict | None) -> str:
         out += [r["board_text"], ""]
     if r.get("product_page"):
         out += [f"Product page ({r['product_page']['url']}):", "", r["product_page"]["text"], ""]
+    if r.get("oshwa"):
+        out += [f"OSHWA certification ({r['oshwa']['url']}):", "", r["oshwa"]["text"], ""]
     if r.get("other_docs_text"):
         out += ["Other documents in the repository:", "", r["other_docs_text"], ""]
     if r.get("repo_text") and r.get("repo_text") != r.get("board_text"):
         out += ["Project context (repository README):", "", r["repo_text"], ""]
-    if not any(r.get(k) for k in ("summary", "board_text", "product_page", "repo_text", "other_docs_text")):
+    if not any(r.get(k) for k in ("summary", "board_text", "product_page", "repo_text", "other_docs_text", "oshwa")):
         out += [r.get("manifest_note") or "(no upstream description found)", ""]
     out.append("## Measured from the board (withhold for a description-only test)")
     out.append("")

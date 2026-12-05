@@ -377,7 +377,24 @@ def main() -> None:
                         rec["sources"].append(lk["url"])
                         if not rec["title"] or rec["title"].lower() in ("readme", stem.lower()):
                             rec["title"] = ltitle
+            op = work / "links" / f"{r['id']}.oshwa.json"
+            if op.exists():
+                lk = json.loads(op.read_text())
+                raw = read_cache(lk.get("cache"))
+                if raw:
+                    from bs4 import BeautifulSoup
+                    soup = BeautifulSoup(raw, "html.parser")
+                    t = soup.get_text("\n", strip=True)
+                    m = re.search(r"\nCountry\n[^\n]*\n(.*?)\nVersion\n", t, re.S)
+                    kw = re.search(r"\nKeywords\n([^\n]*)", t)
+                    h1 = soup.find("h1")
+                    if m and nwords(m.group(1)) >= 5:
+                        rec["oshwa"] = {"url": lk["url"], "title": h1.get_text(" ", strip=True) if h1 else None,
+                                        "text": m.group(1).strip()[:3000], "keywords": kw.group(1) if kw else None}
+                        rec["sources"].append(lk["url"])
+                        rec["title"] = rec["title"] or rec["oshwa"]["title"]
             all_text = " ".join(x for x in (rec["summary"], rec["board_text"], rec["repo_text"], rec.get("other_docs_text"),
+                                            (rec.get("oshwa") or {}).get("text"),
                                             (rec.get("product_page") or {}).get("text")) if x)
             if rec.get("product_page") and pcbs_per_repo[r["repo"]] == 1:
                 rec["board_specific"] = True
