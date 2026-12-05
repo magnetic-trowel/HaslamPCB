@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Bug (latent): ExactModel's neighbour envelope leaves out the silkscreen clearance.
+"""Bug (latent, fixed: the model now holds the silk clearance in its reach, so both columns print 0): ExactModel's neighbour envelope leaves out the silkscreen clearance.
 
 `ExactModel.reach` (exact.py, __init__) is the largest of the copper, edge, hole, pad-local, mask and
 feedback distances + 0.05 mm; `silk_findings` finds the other parts through `neighbours(A["env"])` and then
