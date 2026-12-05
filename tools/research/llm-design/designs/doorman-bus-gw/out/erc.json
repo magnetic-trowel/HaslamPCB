@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.kicad.org/erc.v1.json",
+  "coordinate_units": "mm",
+  "ignored_checks": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ],
+  "included_severities": [
+    "error",
+    "warning",
+    "exclusion"
+  ],
+  "kicad_version": "10.0.8",
+  "sheets": [
+    {
+      "path": "/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535",
+      "violations": []
+    },
+    {
+      "path": "/IN/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535/6ff6da2e-32d8-5c70-8ede-10698002bcb5",
+      "violations": []
+    },
+    {
+      "path": "/BUS/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535/86bc71bc-1453-5fba-b4ae-a8ff01c2ae18",
+      "violations": []
+    },
+    {
+      "path": "/PWR/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535/6f34ec66-03fc-5c31-a677-d88ac8d0607d",
+      "violations": []
+    },
+    {
+      "path": "/MCU/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535/3ee1aa5b-6b6f-5a91-a486-95f0a0fa2617",
+      "violations": []
+    },
+    {
+      "path": "/IO/",
+      "uuid_path": "/d66d217e-be8c-5e51-a650-bd399fd13535/8b3467a5-6988-5898-bdbc-1a36ee059b25",
+      "violations": []
+    }
+  ],
+  "source": "doorman-bus-gw.kicad_sch"
+}
