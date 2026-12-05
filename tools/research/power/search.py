@@ -561,6 +561,43 @@ def _fit(pairs):
     return float(a), float(b)
 
 
+def reference_fit(out, tag, objective="W.total"):
+    """The reference lane's correction of the quote lane's `objective` (tools/research/power/reference_lane.py writes
+    OUT_DIR/<tag>.reference.json after every design; its "corrections" hold "quote:<objective>": [a, b] once the lane
+    has refitted on a divergence): ln(precise) = a + b ln(the search's estimate). None when the lane has made none
+    (or does not run): the search's own fit stands."""
+    try:
+        ab = (json.loads((Path(out) / f"{tag}.reference.json").read_text()).get("corrections") or {}).get(
+            f"quote:{objective}")
+    except (OSError, ValueError):
+        return None
+    return (float(ab[0]), float(ab[1])) if ab else None
+
+
+def with_reference(fit, ref):
+    """The search's quote fit (a, b) with the reference lane's correction (a', b') applied on top of it:
+    ln(est) = a' + b' (a + b ln(quote)). Either may be None."""
+    if fit is None or ref is None:
+        return fit
+    return ref[0] + ref[1] * fit[0], ref[1] * fit[1]
+
+
+def spool_staged(out, tag, staged, numbers):
+    """--reference-spool: the round's staged, legal, not judged candidates kept for the reference lane (their boards
+    live in the worker's scratch and are gone at the next round): OUT_DIR/<tag>.spool/, replaced every round (bounded:
+    one round's boards). Each kept record gets "spool", the board's path there."""
+    d = Path(out) / f"{tag}.spool"
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir(parents=True, exist_ok=True)
+    for rec, n in zip(staged, numbers):
+        if rec.get("fidelity") == "full" or rec.get("drc_excess") != 0 or not rec.get("board") \
+                or not os.path.exists(rec["board"]):
+            continue
+        dst = d / f"t{n}.kicad_pcb"
+        shutil.copy2(rec["board"], dst)
+        rec["spool"] = str(dst)
+
+
 def rerank(a, objectives):
     """--rerank-from: the judged, feasible trials of a stored search, ranked under watts + emission and under
     `objectives` (resource account on each stored board, margin from its limit u against the stored yardstick)."""
@@ -791,6 +828,11 @@ def main(argv=None):
     ap.add_argument("--rerank-from", default="",
                     help="no search: re-rank the judged trials stored in this directory (resource account on the "
                          "stored boards, margin from their limit u) and write OUT_DIR/<board>.<cell>.rerank.json")
+    ap.add_argument("--reference-spool", action="store_true",
+                    help="for the reference lane (reference_lane.py follow): write OUT_DIR/<tag>.judge.json (the facts "
+                         "this search judges with) and keep each round's quote-rejected boards in OUT_DIR/<tag>.spool/; "
+                         "a correction the lane has refitted (OUT_DIR/<tag>.reference.json) is applied to the quote's "
+                         "watts estimate. The search never waits for the lane")
     ap.add_argument("--set-value", action="append", default=[], metavar="REF=VALUE",
                     help="a part's value on the searched copy of the board (e.g. the inductor a ripple requirement "
                          "sizes, L1=2.2uH); the evaluator and the pose targets read part values from the board")
@@ -857,6 +899,9 @@ def main(argv=None):
                 continue
             from haslam.stage import alone as AL
             facts, ports = AL.port_facts(b, cell, board_facts)
+        if a.reference_spool:
+            json.dump(dict(board=a.board, cell=cell["id"], context=a.context, facts=facts, set_values=a.set_value,
+                           batch=a.batch, oversample=a.oversample), open(out / f"{tag}.judge.json", "w"), default=str)
 
         def constraints(t):
             return t.user_attrs.get("constraints", [1.0, 1.0])
@@ -942,6 +987,9 @@ def main(argv=None):
                     if r.get("cost_W"):
                         pairs.append((r["quote_W"], r["cost_W"]))
                 fit = _fit(pairs)
+                if a.reference_spool:
+                    fit = with_reference(fit, reference_fit(out, tag))
+                    spool_staged(out, tag, staged, [t.number for t in trials])
                 for t, rec in zip(trials, staged):
                     vals, cons, fid = objective_values(rec, objectives, fit)
                     full = fid == "full"
