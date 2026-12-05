@@ -814,7 +814,7 @@ def public(c):
     return {k: v for k, v in c.items() if not k.startswith("_")}
 
 
-def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_supply=None, log=lambda *a: None):
+def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambda *a: None):
     """The real evaluator's objectives of one cell on a board, in a window: dict(obj, limits, state, notes, s,
     peak_rss_gb).
 
@@ -826,9 +826,7 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_suppl
     part_temp_W, the variant's own parts' temperature loss as the search judged it, when given), u.<name> (per
     limit the CVaR20 over the corner samples of the worst of its observations: each term with its own corners).
     limits: per limit dict(typ, cvar20, worst, over: the share of corners above the bound, value: the typical
-    physical value, n). own_supply: a label prefix ("supply:<controller>:<input net>"): supply observations of the
-    cell's own controller on its own input net are left out (the same volts as the overshoot, read a second time as
-    a victim of its own cell: an evaluator artifact, reported in dropped_observers until it is fixed there).
+    physical value, n).
     s, peak_rss_gb: the call's time and the process's peak resident memory after it."""
     import resource
     import time
@@ -850,7 +848,7 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_suppl
     if state not in (None, "ok"):
         # the evaluator's copper model finds the hot loop open here (KiCad may find it connected: a raster split):
         # its harms are then priced at their caps, which is no judgement of this candidate
-        return dict(obj={}, limits={}, state=state, dropped_observers=[], notes=(ev.get("notes") or [])[:8],
+        return dict(obj={}, limits={}, state=state, notes=(ev.get("notes") or [])[:8],
                     s=round(time.time() - t0, 1),
                     peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
     if True:
@@ -859,15 +857,11 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_suppl
             obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
     ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
     limits = {}
-    dropped = []
     for name, ns in v["limits"].items():
         if name == "temp.junction":
             continue
         best = None
         for n in ns:
-            if name == "supply" and own_supply and n["label"].startswith(own_supply):
-                dropped.append(n["label"])          # the controller's own input pin as a victim of its own cell
-                continue
             o = raw.get((ids.get(name, name), n["label"]))
             us = sorted(u for u in ((o or {}).get("u") or [n["u_typ"], n["u_worst"]]) if u is not None)
             if not us:
@@ -880,7 +874,7 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, own_suppl
         if best is not None:
             limits[name] = dict(best, n=len(ns))
             obj[f"u.{name}"] = best["cvar20"]
-    return dict(obj=obj, limits=limits, state=(v.get("cell_row") or {}).get("state"), dropped_observers=dropped,
+    return dict(obj=obj, limits=limits, state=(v.get("cell_row") or {}).get("state"),
                 notes=(ev.get("notes") or [])[:8], s=round(time.time() - t0, 1),
                 peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576, 2))
 

@@ -161,15 +161,13 @@ def main(argv=None):
             vec = fvec.get(str(mem["trial"]))
             if vec:
                 # a stage judged alone: its own stage watts and its limits, each apart. No thermal judgement there
-                # (its own copper is its only heat sink). u.supply is left out: alone, the only supply victim is
-                # the controller's own input pin, read as a victim of its own cell (an evaluator artifact).
+                # (its own copper is its only heat sink).
                 m["judged"] = dict(
-                    stage_W=vec.get("W.stage"), limit_u={k[2:]: v for k, v in vec.items()
-                                                         if k.startswith("u.") and k != "u.supply"},
+                    stage_W=vec.get("W.stage"), limit_u={k[2:]: v for k, v in vec.items() if k.startswith("u.")},
                     limit_basis=((d.get("front") or {}).get("basis") or {}).get("u"), vector=vec,
-                    dropped=[k for k in vec if k == "u.supply"], shape=(mem.get("ports") or {}).get("shape"),
+                    shape=(mem.get("ports") or {}).get("shape"),
                     basis="the context-free search's front vector (stage alone): W.stage and each limit's u; no "
-                          "thermal terms; u.supply (the controller's own input pin) left out")
+                          "thermal terms")
             m["facts"] = _merge(facts or {}, {k_: v_ for k_, v_ in (d.get("facts") or {}).items() if isinstance(v_, dict)})
             try:
                 nb = b

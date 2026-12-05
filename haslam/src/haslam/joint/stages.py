@@ -395,12 +395,7 @@ class HaslamStages:
                             mrg = inspect.signature(board_window).parameters["margin"].default
                             win = sp.window(sp.placed, mrg) if not sp.why else None
                             pt = ((c["_m"].get("judged") or {}).get("terms") or {}).get("loss.part_temp")
-                            own = None
-                            if not sp.why:      # the controller's own input pin is no victim of its own cell
-                                vin = (c["_m"].get("nets") or {}).get("vin")
-                                own = f"supply:{sp.anchor}:{vin}" if vin else None
-                            j = SI.judge(keep, cell, facts, window=win, part_temp_W=pt, own_supply=own)
-                            row["dropped_observers"] = j.get("dropped_observers")
+                            j = SI.judge(keep, cell, facts, window=win, part_temp_W=pt)
                             row.update(judge_s=j["s"], judge_peak_rss_gb=j["peak_rss_gb"], judge_window=win)
                             obj.update(j["obj"])
                             row.update(limits=j["limits"], judged_axes=sorted(j["obj"]), notes=j["notes"],
