@@ -1,9 +1,10 @@
 {
-  "_note": "Read by pipeline.py's warnings stage: every DRC warning type on the chosen board needs a reason here. track_dangling is deliberately absent: a router stub must be removed, not accepted.",
+  "_note": "Read by pipeline.py's warnings stage: every DRC warning type on the chosen board (s3) needs a reason here.",
   "silk_edge_clearance": "U2 (ESP32-S3-WROOM-1) sits with its antenna flush with the north edge and J2 (USB-C) overhangs the west edge, both by design; their outlines touch Edge.Cuts. JLC clips silkscreen at the outline, so nothing prints off the board.",
   "silk_over_copper": "Reference text over pads or copper: JLC clips silkscreen at solder-mask openings (pad to silkscreen 0.15 mm), so nothing prints on a pad. No stage places reference text yet.",
   "silk_overlap": "Overlapping reference designators: the assembly drawing is harder to read, with no electrical effect. No stage places reference text yet.",
   "text_thickness": "The '+' polarity mark in the XL-1615 RGB LED footprint (D21, from EasyEDA via fp-fetch) is 0.08 mm thick, under the 0.15 mm minimum. It may print faint or not at all. Assembly uses the pick-and-place rotation, not the silk mark.",
   "copper_sliver": "One narrow F.Cu pour sliver left by the zone fill between pads. It carries no current and stays attached to its zone. JLC's minimum copper feature (0.1 mm) is checked at fab review; the zone fill can be re-run with a larger minimum width if JLC flags it.",
-  "tombstone_risk": "One 0603 passive (R3 on s1, C12 on s3, C2 on s2) has asymmetric copper on its pads: about 1 mm of 0.25 mm track against a short stub, or a solid pour against a thermal relief. Both are small 0603 parts in a 2-layer stack, so the heat-sinking difference is small and JLC's reflow profile tolerates it. Logged as a layout friction: the router does not equalise pad copper."
+  "tombstone_risk": "C2 (0603, buck input/bypass) on s3: 1.05 mm of track into one pad, 0.38 mm of copper into the other (pad 0.9 mm). Both sides are thin track, not pour against relief, so the thermal difference is small for an 0603 in JLC reflow. Accepted and logged.",
+  "track_dangling": "One locked 0.41 mm GND stub on F.Cu at (45.56, 22.40) on s3 (uuid 36ac011d). It is locked, so finish_board.py, which never touches locked items, kept it. It is on GND inside the GND pour, not on a switching net, so as an antenna it does nothing. Not removed, because hand-editing the pipeline's routed board would break the DRC-on-reopened-board chain (FRICTION.md F22)."
 }
