@@ -127,11 +127,14 @@ def main(argv=None):
                 continue
             b = load(str(bp))
             st = next((s for s in build(b, facts=False).get("structures") or [] if s.get("id") == cell), None)
-            # a stage searched with --escapes holds its bootstrap capacitor as a slot (haslam.stage.cells "bootstrap")
-            m = export(str(bp), st, bootstrap=bool((mem.get("knobs") or {}).get("_escapes")))
+            # a stage searched with --escapes (the trial record's own knobs say so; the Pareto member lists the
+            # sampled knobs only) holds its bootstrap capacitor as a slot (haslam.stage.cells "bootstrap"), and its
+            # escape setting goes with the module's knobs: the pipeline synthesizes the stage again from them
+            esc = ((trials.get(mem["trial"]) or {}).get("knobs") or {}).get("_escapes")
+            m = export(str(bp), st, bootstrap=bool(esc))
             m["source"].update(trial=mem["trial"], search=str(pj))
             res = mem["values"][objs.index("resources")] if "resources" in objs else None
-            kn = mem.get("knobs") or {}
+            kn = dict(mem.get("knobs") or {}, **({"_escapes": esc} if esc else {}))
             pc = (mem.get("ports") or {}).get("port_class") or "/".join(
                 str(kn.get(k)) for k in ("rect_dir", "ind_dir", "out_dir", "cin_split", "ind_flip") if k in kn)
             m.update(objectives=objs, values=mem["values"], knobs=kn,
