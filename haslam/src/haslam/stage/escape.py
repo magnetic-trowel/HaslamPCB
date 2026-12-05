@@ -433,7 +433,7 @@ def victim_area(board, info, R=None, grid=0.05):
 
 
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
-             victims=(), price_nets=()):
+             victims=(), price_nets=(), soft=()):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -459,6 +459,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     that length is minimised after the stage-layer priced length and before copper (victim_mm in the record).
     Each net with an exit records its port: where the lane leaves the stage (x, y, layer, w_mm, current_A).
 
+    `soft`: nets laid last (another cell's stage nets: that cell's synthesis draws them).
     `price_nets`: stage nets whose own tree is priced like the switch node's (priced_area).
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
@@ -493,7 +494,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     fills_ = {n: v for n, v in (fills or {}).items() if n not in stage}   # the stage's pours are drawn afterwards
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     edge = R.exterior if hasattr(R, "exterior") else R.convex_hull.exterior
-    order = sorted(sig, key=lambda n: (min(edge.distance(Point(p.x, p.y)) for _f, p in sig[n]), n))
+    soft = set(soft or ())          # another cell's stage nets: after every other net (that cell pours them)
+    order = sorted(sig, key=lambda n: (n in soft, min(edge.distance(Point(p.x, p.y)) for _f, p in sig[n]), n))
     laid = []                                 # (net, layer or None, geometry) of the channels reserved so far
 
     def route(net):

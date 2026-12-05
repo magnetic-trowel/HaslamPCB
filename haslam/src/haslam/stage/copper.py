@@ -1940,14 +1940,15 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         key = (id(b), R.wkb, grid, tuple(sorted(gone_)), tuple(sorted(eo.get("internal") or ())),
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
-               tuple(sorted(eo.get("price_nets") or ())),
+               tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
             _CHAN.update(key=key, board=b, value=channels(b, info, R, fills, grid, internal=eo.get("internal") or (),
                                                           held=eo.get("held"), removed=gone_, extra=ex_,
                                                           currents=eo.get("currents"), victims=eo.get("victims"),
-                                                          price_nets=eo.get("price_nets") or ()))
+                                                          price_nets=eo.get("price_nets") or (),
+                                                          soft=eo.get("soft") or ()))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []

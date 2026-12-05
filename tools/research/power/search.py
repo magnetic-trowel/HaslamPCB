@@ -258,7 +258,8 @@ def trial_stage(args):
         if knobs.get("_escapes"):                # a signal pad that can no longer be connected: geometry, not a price
             rec["walled"] = (rec["synth"] or {}).get("walled") or []
             rec["escapes"] = (rec["synth"] or {}).get("escapes") or []
-            rec["drc_excess"] += sum(len(x["missing"]) for x in rec["walled"])
+            soft_ = set((knobs.get("_escapes") or {}).get("soft") or ()) if isinstance(knobs.get("_escapes"), dict) else set()
+            rec["drc_excess"] += sum(len(x["missing"]) for x in rec["walled"] if x["net"] not in soft_)
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
@@ -686,7 +687,9 @@ def internal_nets(b, cell, members="slots", driven=False, cells=(), facts=None, 
     (haslam.stage.poses.movable, the bootstrap capacitor and, with `driven`, the switches the controller drives, with
     them; haslam.stage.macro's module): any other member is placed again by the board's placer. members="all": every
     member of the cell and of `cells` (the other cells of the same converter): a module that holds the whole stage
-    rigid (haslam.elastic). Only the held parts' signal pads get a channel.
+    rigid (haslam.elastic). Only the held parts' signal pads get a channel. soft: the other cells' stage nets among
+    them (their own synthesis draws their copper; a lane is reserved where one fits, but one that does not fit does
+    not make this cell's trial illegal).
     internal: the nets every pad of which is on a held part: joined inside the stage, no way out needed.
     currents (physics=True): each signal net's current into its copper at the DC plan's typical point
     (haslam.physics.feeds.pad_currents under `facts`), the lane is sized for it; victims: the signal nets the circuit
@@ -697,10 +700,13 @@ def internal_nets(b, cell, members="slots", driven=False, cells=(), facts=None, 
     from haslam.stage.poses import movable
     info = stage_info(b, cell)
     anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
+    soft = set()
     if members == "all":
         held = {fp.uuid for fp in info["fps"]}
         for c2 in cells or ():
-            held |= {fp.uuid for fp in stage_info(b, c2)["fps"]}
+            i2 = stage_info(b, c2)
+            held |= {fp.uuid for fp in i2["fps"]}
+            soft |= set(i2["nets"]) - set(info["nets"])
         info = dict(info, fps=[fp for fp in b.footprints if fp.uuid in held])
     else:
         held = {fp.uuid for fp in movable(b, cell, info, bootstrap=True, driven=driven)} | {anchor}
@@ -713,7 +719,7 @@ def internal_nets(b, cell, members="slots", driven=False, cells=(), facts=None, 
                 count[p.net] = count.get(p.net, 0) + 1
     out = dict(held=sorted(held),
                internal=sorted(n for n, pads in sig.items() if count.get(n, 0) == len(pads) and len(pads) > 1),
-               currents={}, victims=[])
+               currents={}, victims=[], soft=sorted(n for n in soft if n in sig))
     if not physics or not sig:
         return out
     try:
