@@ -383,8 +383,8 @@ class BoardView:
         outer copper of `side` at (x, y); inf when no zone covers the point (off the board,
         in a notch of the outline, the nearest on-board cell's)."""
         x0, y0, res, H, _ = self._hraster[1 if side > 0 else -1]
-        i = int((x - x0) / res + 0.5)
-        j = int((y - y0) / res + 0.5)
+        i = int(math.floor((x - x0) / res + 0.5))
+        j = int(math.floor((y - y0) / res + 0.5))
         ny, nx = H.shape
         if i < 0 or j < 0 or i >= nx or j >= ny:
             return INF
@@ -392,8 +392,8 @@ class BoardView:
 
     def plane_net(self, side, x, y):
         x0, y0, res, _, N = self._hraster[1 if side > 0 else -1]
-        i = int((x - x0) / res + 0.5)
-        j = int((y - y0) / res + 0.5)
+        i = int(math.floor((x - x0) / res + 0.5))
+        j = int(math.floor((y - y0) / res + 0.5))
         ny, nx = N.shape
         if i < 0 or j < 0 or i >= nx or j >= ny or N[j, i] < 0:
             return None
@@ -457,8 +457,8 @@ class BoardView:
         if L is None:
             return -1
         x0, y0, res, nx, ny = self.cover_grid
-        i = int((x - x0) / res + 0.5)
-        j = int((y - y0) / res + 0.5)
+        i = int(math.floor((x - x0) / res + 0.5))
+        j = int(math.floor((y - y0) / res + 0.5))
         if i < 0 or j < 0 or i >= nx or j >= ny:
             return -1
         return int(L[j, i])
@@ -468,8 +468,8 @@ class BoardView:
         if C is None or net not in self._plane_nets:
             return False
         x0, y0, res, nx, ny = self.cover_grid
-        i = int((x - x0) / res + 0.5)
-        j = int((y - y0) / res + 0.5)
+        i = int(math.floor((x - x0) / res + 0.5))
+        j = int(math.floor((y - y0) / res + 0.5))
         if i < 0 or j < 0 or i >= nx or j >= ny:
             return False
         return C[j, i] == self._plane_nets.index(net)

@@ -434,6 +434,26 @@ def _cur_errors(fl, part):
     return [x for x in fl if x.check == "rating.current" and part.ref in x.objects and x.severity == "error"]
 
 
+
+def _fuse_at(i):
+    from haslamsynth.lib import Fuse
+    d = Design("fz")
+    d.domain("D", ref="GND")
+    d.net("GND", domain="D", v=0, kind="ground", i_max=i)
+    raw = d.net("RAW", domain="D", v=(0, 5), kind="power", i_max=i)
+    rail = d.net("RAIL", domain="D", v=(0, 5), kind="power", i_max=i)
+    f = d.block("x").add(Fuse(3.3, 32, "Fuse:Fuse_1206_3216Metric", mpn="F").with_(
+        symbol=None, pins=[PinDef(1, "1"), PinDef(2, "2")]))
+    raw.connect(f[1]); rail.connect(f[2])
+    return sorted({x.severity for x in run(d) if x.check == "rating.current" and f.ref in x.objects})
+
+
+def test_a_stress_exactly_at_the_derating_limit_is_not_over_it():
+    """2.475 A through a 3.3 A fuse is its 75 % derating exactly (the ratio reads 0.7500000000000001): no warning."""
+    assert _fuse_at(2.475) == []
+    assert _fuse_at(2.48) == ["warning"]
+    assert _fuse_at(3.3) == ["warning"] and _fuse_at(3.31) == ["error"]
+
 def test_current_ground_net_total_is_not_charged_to_branches():
     d, j, f, z, s, q = _current_design()
     fl = run(d)
@@ -664,7 +684,7 @@ def test_mlcc_bias_model_matches_vendor_points():
     assert mlcc_bias_factor(10e-6, 3.3, "9999") is None
 
 
-def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None):
+def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None, part_fields=None):
     from haslamsynth.lib import C
     c = C(value, v_rating, pkg=pkg, dielectric="X5R", fields=fields or {})
     c = c.with_(symbol=None, pins=[PinDef(1, "1"), PinDef(2, "2")])
@@ -673,7 +693,7 @@ def mlcc_design(value="10uF", v_rating=25, pkg="1206", rail=(0, 24), fields=None
     d.net("GND", domain="LV", v=0, kind="ground")
     d.net("RAIL", domain="LV", v=rail, kind="power")
     b = d.block("x")
-    part = b.add(c, "C1")
+    part = b.add(c, "C1", fields=part_fields)
     d.nets["RAIL"].connect(part[1])
     d.nets["GND"].connect(part[2])
     r = b.add(two_pin("R", v_max=100))
@@ -692,6 +712,13 @@ def test_dc_bias_reports_an_estimate():
     # a vendor figure overrides
     assert not [x for x in run(mlcc_design(fields={"Ceff": "4.1 uF at 24 V (vendor curve)"})) if x.check == "rating.dc_bias"]
 
+
+
+def test_dc_bias_reads_the_instances_dielectric():
+    """An instance field Dielectric=C0G (a part placed from an X5R definition) has no DC-bias loss: the dielectric was
+    read from the definition only, while Ceff was read from both."""
+    assert not [x for x in run(mlcc_design(part_fields={"Dielectric": "C0G"})) if x.check == "rating.dc_bias"]
+    assert [x for x in run(mlcc_design(part_fields={"Dielectric": "X5R"})) if x.check == "rating.dc_bias"]
 
 def standby_design(limit=15, u_off=(3e-6, 10e-6)):
     """FRICTION #13: a battery with two 10M/1M dividers, a sense divider into an IC input, a regulator fed through a
@@ -804,3 +831,14 @@ def test_zone_connect_writes_a_checked_dru_rule(tmp_path):
     f.write_text(text)
     dc = pytest.importorskip("haslam.board.dru_check")
     assert dc.main([str(f)]) == 0                       # haslam dru-check accepts the file
+
+
+def test_a_value_with_a_space_before_its_unit_is_not_the_bare_number():
+    """'10 uF' read as 10 (farads) and '4.7 k' as 4.7 (ohms): the power check then saw 5.3 W in a 5 mW resistor."""
+    from haslamsynth.units import parse_value as pv
+    import pytest
+    for text, want in (("10 uF", 1e-5), ("4.7 k", 4700.0), ("2.2 nF", 2.2e-9), ("1 M", 1e6), ("100 Ohm", 100.0),
+                       ("100Ω", 100.0), ("1μF", 1e-6), ("1µF", 1e-6),
+                       ("100n 50V", 1e-7), ("470R 1%", 470.0), ("4k7", 4700.0), ("0R1", 0.1), ("10 X7R", 10.0)):
+        assert pv(text) == pytest.approx(want), text
+    assert pv("4.7k5") is None and pv("10 5%") == 10.0

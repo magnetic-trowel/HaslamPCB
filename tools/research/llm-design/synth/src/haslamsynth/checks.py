@@ -449,9 +449,11 @@ class Checker:
         lim = self._derate("voltage" if check == "rating.voltage" else
                            "current" if check == "rating.current" else "power", part.defn.category)
         msg = f"{part.ref} ({part.value}): {what} {stress:.3g} vs rating {rating:.3g} ({ratio:.0%}){extra}"
-        if ratio > 1.0:
+        # a stress exactly at the limit is not over it: 2.475 A / 3.3 A reads 0.7500000000000001
+        tol = 1.0 + 1e-9
+        if ratio > tol:
             self.add(check, "error", msg + " — exceeds rating", [part.ref])
-        elif ratio > lim:
+        elif ratio > lim * tol:
             self.add(check, "warning", msg + f" — above {lim:.0%} derating", [part.ref])
 
     def check_voltage(self):
@@ -845,9 +847,10 @@ class Checker:
         worst voltage across the part. fields={'Ceff': ...} (a vendor curve) overrides the estimate."""
         for p in self.d.all_parts():
             defn = p.defn
-            if defn.category != "capacitor_ceramic" or len(p.conn) != 2 or "Ceff" in {**defn.fields, **p.fields}:
+            fields = {**defn.fields, **p.fields}      # the instance's fields win, for Ceff and the dielectric alike
+            if defn.category != "capacitor_ceramic" or len(p.conn) != 2 or "Ceff" in fields:
                 continue
-            diel = str(defn.fields.get("Dielectric", "X7R")).upper()
+            diel = str(fields.get("Dielectric", "X7R")).upper()
             if diel in ("C0G", "NP0", "COG", "NPO"):
                 continue
             farads = parse_value(p.value)

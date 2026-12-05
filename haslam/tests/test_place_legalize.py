@@ -1150,3 +1150,34 @@ def test_repair_moves_a_rigid_group_as_one_block():
             assert rep["blocks"] and kept
         else:
             assert "blocks" not in rep and not kept
+
+
+def test_a_silk_gap_under_a_large_silk_clearance_is_found_beyond_the_copper_reach():
+    """silk_findings pairs parts through their envelopes: with the silk clearance left out of the reach, parts
+    further apart than twice the copper reach were never compared, and silk 2 mm apart passed a 3 mm rule."""
+    from pathlib import Path
+    from haslam.board.kicad_file import load
+    from haslam.place import exact
+    from haslam.place.problem import Problem
+    from haslam.place.state import State
+    B = load(Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb")
+    P = Problem.build(B)
+    P.severity = dict(P.severity or {}, silk_overlap="error", silk_over_copper="error")
+    B.rules.silk_clearance = 3.0
+    E = exact.ExactModel(P, State(P))
+    assert E.reach >= 3.0
+    for q in P.parts:
+        E.sh[q.i] = E._shapes(q.i, (1000 + 50 * q.i, 1000, 0.0, q.side))
+        E.env[q.i] = E.sh[q.i]["env"]
+    A = E._shapes(0, (0, 0, 0.0, "F"))
+    E.sh[0], E.env[0] = A, A["env"]
+    sa = E._silk_targets(0, A, 0)["silk"]
+    seen = 0
+    for dx in (x * 0.25 for x in range(48)):
+        Bs = E._shapes(1, (dx, 0, 0.0, "F"))
+        E.sh[1], E.env[1] = Bs, Bs["env"]
+        d = sa.distance(E._silk_targets(1, Bs, 0)["silk"])
+        if 1.5 < d < 2.9:
+            seen += 1
+            assert any(v["type"] == "silk_overlap" and 1 in v["parts"] for v in E.silk_findings(0)), d
+    assert seen

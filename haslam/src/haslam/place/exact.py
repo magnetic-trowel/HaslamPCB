@@ -212,8 +212,16 @@ class ExactModel:
         self._net_rule_of = {}
         self._net_rule_by_part = any(r[4] for r in self.net_rules)
         self.clr_reach = max([P.clr_max] + [r[-1] for r in self.rules_clr])
-        self.reach = max([self.clr_reach, P.edge_clearance] + holes + loc + [m + web for m in mm] +
-                         list(fbs.values())) + 0.05
+        # silkscreen (a soft check, not legality: fix_silk): only where the project makes it an
+        # error (KiCad's default for both is a warning)
+        rules_ = getattr(P.board, "rules", None)
+        sev = getattr(P, "severity", None) or {}
+        self.silk_on = {k: sev.get(k, "warning") == "error" for k in ("silk_overlap", "silk_over_copper")}
+        self.silk_clr = max(0.0, float(getattr(rules_, "silk_clearance", 0.0) or 0.0)) if rules_ is not None else 0.0
+        # the silk clearance is in the reach where silk is checked: silk_findings pairs parts through their
+        # envelopes, so a silk clearance over twice the reach left gaps under it unreported
+        self.reach = max([self.clr_reach, P.edge_clearance, self.silk_clr if any(self.silk_on.values()) else 0.0] +
+                         holes + loc + [m + web for m in mm] + list(fbs.values())) + 0.05
         self._copper_sides = _copper_sides
         owner_of = {p.uuid: p.i for p in P.parts}
         self.ko_board, self.ko_owned = [], {}
@@ -277,11 +285,6 @@ class ExactModel:
         self.zone_clr = {}
         for net, _, _, zc in self.zones:
             self.zone_clr[net] = max(self.zone_clr.get(net, 0.0), zc)
-        # silkscreen (a soft check, not legality: fix_silk): only where the project makes it an
-        # error (KiCad's default for both is a warning)
-        sev = getattr(P, "severity", None) or {}
-        self.silk_on = {k: sev.get(k, "warning") == "error" for k in ("silk_overlap", "silk_over_copper")}
-        self.silk_clr = max(0.0, float(getattr(rules_, "silk_clearance", 0.0) or 0.0)) if rules_ is not None else 0.0
         bg = getattr(P.board, "graphics", None) or {}
         self.board_silk = {0: list(bg.get("F.SilkS", ())) + list(bg.get("F.SilkS:text", ())),
                            1: list(bg.get("B.SilkS", ())) + list(bg.get("B.SilkS:text", ()))} \

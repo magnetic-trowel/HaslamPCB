@@ -662,7 +662,8 @@ class Network:
         ax, ay = fx - i, fy - j
         cand = [((i, j), (1 - ax) * (1 - ay)), ((i + 1, j), ax * (1 - ay)), ((i, j + 1), (1 - ax) * ay),
                 ((i + 1, j + 1), ax * ay)]
-        have = [(pl["nodes"][k], w) for k, w in cand if k in pl["nodes"] and w > 1e-9 and pl["nodes"][k] != node]
+        bil = [(k, w) for k, w in cand if k in pl["nodes"] and w > 1e-9 and pl["nodes"][k] != node]
+        have = [(pl["nodes"][k], w) for k, w in bil]
         if r:
             # a landing wider than the grid: every tile node under it, one equipotential (the raster's landing disk)
             m = int(math.ceil(r / P)) + 1
@@ -670,7 +671,7 @@ class Network:
                     if (ii, jj) in pl["nodes"] and pl["nodes"][(ii, jj)] != node
                     and math.hypot(x0 + (ii + 0.5) * P - x, y0 + (jj + 0.5) * P - y) <= r]
             if len(set(disk)) >= 4:              # fewer: the bilinear well places it better than a snap
-                have = [(n, 1.0) for n in sorted(set(disk))]
+                have, bil = [(n, 1.0) for n in sorted(set(disk))], []
         if not have:
             best = None
             for (ii, jj), n in pl["nodes"].items():
@@ -681,7 +682,13 @@ class Network:
                 return 0
             have = [(best[1], 1.0)]
         tot = sum(w for _, w in have)
-        Rw = well_resistance(pl["Rb"], P, r)
+        # Peaceman's radius is that of a well on one node. An injection spread over the nodes around the point is
+        # a wider well on the grid (0.72 P at a cell's corner), which the lattice's own resistance between those
+        # nodes accounts for: G(0) - G(1, 0) = R_s / 4, G(0) - G(1, 1) = R_s / pi. Without it a landing at a cell
+        # corner read 0.71-0.82 of the method-of-images resistance between two landings
+        extra = pl["Rb"] * sum(wa / tot * wb / tot * (0.25 if abs(ka[0] - kb[0]) + abs(ka[1] - kb[1]) == 1 else 1 / math.pi)
+                               for ka, wa in bil for kb, wb in bil if ka != kb)
+        Rw = well_resistance(pl["Rb"], P, r, extra)
         k = 0
         for n, w in have:
             if n != node:
@@ -804,14 +811,16 @@ WELL = "peaceman"               # or "bilinear": 0.5 R_sq per landing whatever t
 WELL_FLOOR = 0.05               # x R_sq / 2 pi: a well's least resistance (a grid finer than the landing)
 
 
-def well_resistance(Rs, P, r):
+def well_resistance(Rs, P, r, extra=0.0):
     """A well's resistance (ohm) from a landing of radius r (mm) to its grid nodes at pitch P: Peaceman's
     (R_s / 2 pi) ln(r_e / r), r_e = 0.198 P (a 5-point grid's equivalent radius), at least WELL_FLOOR of R_s / 2 pi
-    (a grid finer than the via: its nodes are nearly one equipotential, as the raster's landing disk)."""
+    (a grid finer than the via: its nodes are nearly one equipotential, as the raster's landing disk). `extra`
+    (ohm): the lattice's own resistance between the nodes a spread injection uses (Network.well), which widens
+    the grid's equivalent radius."""
     if WELL == "bilinear":
         return 0.5 * Rs
     r = r if r else 0.15
-    return Rs / (2 * math.pi) * max(WELL_FLOOR, math.log(0.198 * P / r))
+    return max(Rs / (2 * math.pi) * math.log(0.198 * P / r) + extra, WELL_FLOOR * Rs / (2 * math.pi))
 
 
 def _const(v):

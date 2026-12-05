@@ -352,7 +352,17 @@ def plan(board, brief, bd, P, srcs, intent=None):
         sw = st.get("switches") or {}
         src_ = next((x for x in srcs if x.name == sname), None)
         eta = (src_.meta.get("eta") if src_ is not None else None) or CV.ETA[1]      # typical (haslam.excite.params)
-        c = dict(id=st["id"], cls=st["class"], src=sname, vin=st.get("vin"), vout=st.get("vout"), sw=st.get("sw"),
+        vin_, vout_ = st.get("vin"), st.get("vout")
+        if st.get("topology") == "buck_boost_4switch" and not (vin_ and vout_):
+            # an integrated 4-switch buck-boost: haslam.circuit emits its two legs with their own rail only. The
+            # converter's input is the buck leg's rail and its output the boost leg's; without them the legs never
+            # merged into the one buckboost cell and the rail fell back to a generic switching feed (no current
+            # in the inductor's copper, the class eta 0.85 for the cell's)
+            sib = next((x for x in brief.get("structures") or [] if x.get("topology") == "buck_boost_4switch"
+                        and x.get("id") != st["id"] and x.get("controller") == st.get("controller")), None)
+            if sib is not None:
+                vin_, vout_ = (st.get("rail"), sib.get("rail")) if st["class"] == "buck" else (sib.get("rail"), st.get("rail"))
+        c = dict(id=st["id"], cls=st["class"], src=sname, vin=vin_, vout=vout_, sw=st.get("sw"),
                  ind=ref_of.get(st.get("inductor")),
                  top=cell_topology(st, nets), eta=float(eta),
                  ctrl=ref_of.get(st.get("controller")), rect=ref_of.get(sw.get("rectifier")),
@@ -393,9 +403,19 @@ def plan(board, brief, bd, P, srcs, intent=None):
             pl.feeds[r] = dict(kind="cell", cell=cell, ref=cell["ctrl"])
             # the cell's stated or prior current is its operating range: the most it carries (an upper bound on
             # what its loads can draw through it), not a current its loads must take
-            pi = next((p for p in (P.get(cell["src"]) or {}).values() if getattr(p, "name", "") == "I_A"), None)
+            # (a 4-switch cell's range is its switching leg's: the buck leg's ledger current is 0 in the boost region)
+            pi = max((p for s2 in (cell["src"], cell.get("src2")) for p in (P.get(s2) or {}).values()
+                      if getattr(p, "name", "") == "I_A"), key=lambda p: p.hi, default=None)
+            # a rail several cells feed (phases, ORed converters): its cap is the cells' ranges together (the
+            # first cell's alone delivered 2 A of a stated 3 A from two 2 A phases); the flow itself is still
+            # taken through the first cell
+            others = [c2 for c2 in cells.values() if c2["vout"] == r and c2 is not cell]
+            tops = [p.hi for c2 in others for p in (P.get(c2["src"]) or {}).values()
+                    if getattr(p, "name", "") == "I_A" and p.hi > 0]
             if pi is not None and pi.hi > 0:
-                pl.feeds[r]["I_hi"] = float(pi.hi)
+                pl.feeds[r]["I_hi"] = float(pi.hi + sum(tops))
+            if others:
+                pl.notes.append(f"{r}: fed by {len(others) + 1} cells; its DC flow is taken through {cell['id']} alone")
             # the facts' efficiency: the rail's (nets.<rail>.eta), else the cell's own (cells.<id>.eta, which the
             # facts compiler writes). The cell's own was read only as its typical (the ledger's D), so a buck's input
             # current held it at every corner and its heat ignored it (class R_on and C_sw priors instead)
@@ -620,8 +640,13 @@ def plan(board, brief, bd, P, srcs, intent=None):
         """Rail r's share of part ref's supply pads over the fed rails it draws from (not one it feeds, nor `skip`,
         nor one whose current the facts state on its own: parts.<ref>.I_A_by_rail)."""
         own = set(by_rail(ref))
+        pp_ = pads.get(ref, [])
+        # an IC's or module's rails are those it draws from (draws_from): supply() falls back to every pad on a rail
+        # without a supply-named one, so an MCU's VBUS-detect input on 5V took half the current its 3V3 pins carry
+        ic_ = (parts.get(uuid_of.get(ref)) or {}).get("kind") in ("ic", "module")
         n = {r2: len(supply(ref, r2)) for r2 in pl.feeds if pl.feeds[r2].get("ref") != ref and r2 != skip
-             and r2 not in own and any(net == r2 for _, net, _, _ in pads.get(ref, []))}
+             and r2 not in own and any(net == r2 for _, net, _, _ in pp_)
+             and (not ic_ or r2 == r or draws_from(pp_, r2, rails))}
         return n.get(r, 0) / sum(n.values()) if sum(n.values()) else 1.0
     # loads: parts that draw from a rail and return at their own ground
     # an export through a connector without a ground pad of its own returns through the board's other connectors'
@@ -773,7 +798,12 @@ def plan(board, brief, bd, P, srcs, intent=None):
             io = (((intent or {}).get("cells") or {}).get(sid) or {}).get("I_out_A")
             if io is not None:
                 return (*fact_interval(io, f"facts.cells.{sid}.I_out_A"), "intent", f"facts.cells.{sid}.I_out_A")
-            ps = {getattr(p, "name", ""): p for p in (P.get(c["src"]) or {}).values()}
+            # a 4-switch cell's current is its switching leg's (as its cap above): the buck leg's ledger I_A is 0 in
+            # the boost region, where it alone gave the feed no output
+            src = max((s2 for s2 in (c["src"], c.get("src2")) if s2),
+                      key=lambda s2: max((p.hi for p in (P.get(s2) or {}).values() if getattr(p, "name", "") == "I_A"),
+                                         default=-1.0))
+            ps = {getattr(p, "name", ""): p for p in (P.get(src) or {}).values()}
             pi = ps.get("I_A")
             if pi is None or pi.hi <= 0:
                 return None
@@ -1053,6 +1083,8 @@ def _chain(pl, r):
     while r is not None and r not in out and r in pl.feeds:
         out.append(r)
         f = pl.feeds[r]
+        if f.get("flow_external"):      # it passes nothing to its input rail (injections): its loads are not that rail's
+            break
         r = f["cell"]["vin"] if f["kind"] == "cell" else f.get("rin")
     return out
 
@@ -1123,11 +1155,19 @@ def _sign(pl, r):
     return -1.0 if v is not None and v < 0 else 1.0
 
 
+def _vratio(pl, r, rin):
+    """|V_out| / |V_in| of a converter between rails rin and r; 1 when either voltage is unknown (the power
+    balance then gives the input 1 / eta of the output, as an unknown pair does: read as 1 V, an unknown rail made
+    12 V -> unknown draw 0.098 A per ampere and unknown -> 5 V draw 5.9 A)."""
+    vo, vi = _mag(pl, r, None), _mag(pl, rin, None)
+    return vo / vi if vo and vi else 1.0
+
+
 def _ratio(pl, r, cv):
     """Input current per output current of rail r's feed (magnitudes)."""
     f = pl.feeds[r]
     if f["kind"] == "switching":
-        return _mag(pl, r) / (cv.get((f["eta"].subject, "eta"), ETA[1]) * _mag(pl, f["rin"]))
+        return _vratio(pl, r, f["rin"]) / cv.get((f["eta"].subject, "eta"), ETA[1])
     if f["kind"] == "cell":
         c = f["cell"]
         vo, vi = _mag(pl, r, None), _mag(pl, c["vin"], None)          # magnitudes: P_in = P_out / eta either sign
@@ -1152,7 +1192,7 @@ def _cell_in(c, x, D):
     (D = V_out / V_in)."""
     top = _top(c)
     IL = CV.inductor_from_output(top, x, D)
-    if top in ("boost", "boost_led", "inverting_buck_boost"):
+    if top in CV._SHARED:           # their D holds eta (a SEPIC's and Cuk's too: dividing again counted it twice)
         return CV.input_from_inductor(top, IL, D)
     return CV.input_from_inductor(top, IL, D) / c.get("eta", 1.0)
 
@@ -1213,7 +1253,7 @@ def injections(pl, cv, lost=None):
             deliver(f["rin"], s, depth + 1)
         elif k == "switching":
             # the power balance in magnitudes: |V_in| x_in eta = |V_out| |s|; the input current carries its rail's sign
-            xin = abs(s) * _mag(pl, r) / (cv.get((f["eta"].subject, "eta"), ETA[1]) * _mag(pl, f["rin"]))
+            xin = abs(s) * _vratio(pl, r, f["rin"]) / cv.get((f["eta"].subject, "eta"), ETA[1])
             s_in = _sign(pl, f["rin"]) * xin
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["inp"], -s_in, f"{r}: {f['ref']} input")
@@ -1244,7 +1284,7 @@ def injections(pl, cv, lost=None):
                 # P_out / eta, at the facts' eta when they state it
                 e = c["ext"]
                 eta = cv.get((f["eta"].subject, "eta"), f["eta"].typ) if f.get("eta") else c.get("eta", 1.0)
-                xin = x * _mag(pl, r) / (eta * _mag(pl, rin))
+                xin = x * _vratio(pl, r, rin) / eta
                 s_in = _sign(pl, rin) * xin
                 ins, boost = on(e["in_high"], rin), False
                 gs = (gnd(e["shunt"]) if e.get("shunt") else []) or gnd(e["in_low"]) or gnd(e["out_low"])

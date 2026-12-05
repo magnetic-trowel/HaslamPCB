@@ -218,7 +218,9 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # a buck's bus (V) is its input; its output is the structure's vout. In the rails' magnitudes: a -12 V ->
         # -5 V buck is the mirror image of a 12 V -> 5 V one, and an inverting buck's D is |V_out| / V_in
         vo, Vm = _mag(volts(st.get("vout"))), _mag((V.typ, V.lo, V.hi))
-        D = (max(0.02, vo[1] / Vm[2]), vo[0] / Vm[0], min(0.98, vo[2] / Vm[1]) if Vm[1] > 0 else 0.98)
+        # every corner in [0.02, 0.98]: a 4-switch buck leg in its boost region (or rails that read V_out >= V_in)
+        # gave typ V_out/V_in = 1.25 and a low corner of 1.25 at 5 V -> 6.25 V, against a high corner of 0.98
+        D = tuple(min(0.98, max(0.02, a / b)) if b > 0 else 0.98 for a, b in ((vo[1], Vm[2]), (vo[0], Vm[0]), (vo[2], Vm[1])))
         clip = " (clipped: Vout >= Vin as the rails read, their voltages are suspect)" if vo[0] >= Vm[0] else ""
         out["D"] = _p(L, sid, "D", D[1], min(D), max(D), "", "physics",
                       f"buck D = Vout/Vin with Vout from {st.get('vout')}{clip}")

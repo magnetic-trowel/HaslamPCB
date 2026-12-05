@@ -40,6 +40,26 @@ from .kicad import BoardMesh
 MU0 = 4e-7 * math.pi
 
 
+def stripline_L_per_mm(w, hu, hd, t=MAT.CU_1OZ_MM):
+    """Air inductance per mm (H/mm) of a track hu below one plane and hd above another (an offset stripline):
+    two half striplines in parallel, each half the symmetric thick stripline of plane spacing 2 h + t (Wheeler's
+    effective width, the exact K ratio), never above the nearer plane's microstrip value. Within 3 % of a 2-D
+    method-of-moments solve. Two microstrips in parallel, which this replaces, read 0.60-0.84 of it: each
+    microstrip counts a fringe field into the half space the other plane closes off."""
+    from scipy.special import ellipk
+
+    def half(h):
+        h = np.maximum(h, 1e-3)
+        b = 2 * h + t
+        x = t / b
+        m = 2 / (1 + 2 * x / (3 * (1 - x)))
+        we = w + t / np.pi * (1 - 0.5 * np.log((x / (2 - x)) ** 2 + (0.0796 * x / (w / b + 1.1 * x)) ** m))
+        k = np.clip(1 / np.cosh(np.pi * we / (2 * (b - t))), 1e-150, 1 - 1e-12)
+        return MU0 / 2 * ellipk(k * k) / ellipk(1 - k * k) * 1e-3
+    w = np.maximum(w, 1e-3)
+    return np.minimum(1 / (1 / half(hu) + 1 / half(hd)), np.minimum(strip_L_per_mm(w, hu, t), strip_L_per_mm(w, hd, t)))
+
+
 def strip_L_per_mm(w, h, t=MAT.CU_1OZ_MM):
     """Air microstrip inductance per mm (H/mm), Hammerstad-Jensen with the thickness correction."""
     w = np.maximum(w, 1e-3)
@@ -51,11 +71,35 @@ def strip_L_per_mm(w, h, t=MAT.CU_1OZ_MM):
 
 
 def cpw_L_per_mm(w, g):
-    """Coplanar return: a strip of width w with ground copper at gap g on its own layer, both sides
-    (quasi-static, L' = mu0/4 K(k')/K(k), k = w/(w + 2g)); one side only doubles it (H/mm)."""
+    """Coplanar return: a strip of width w with ground copper at gap g on its own layer, both sides, no plane
+    (quasi-static, L' = mu0/4 K(k')/K(k), k = w/(w + 2g)) (H/mm). One side is not twice it: see pour_L_per_mm."""
     from scipy.special import ellipk
     k = np.clip(w / (w + 2 * np.maximum(g, 1e-3)), 1e-6, 1 - 1e-9)
     return MU0 / 4 * ellipk(1 - k * k) / ellipk(k * k) * 1e-3
+
+
+# the pour branch's fit to a 2-D method of moments (tools/research/math-audit-2612/nc_pnr_line_inductance.py, section 3)
+POUR_FIT = (0.4, 0.9, 2.7, 4.0)      # S = a / (1 + b g/h)^q; sidewall coefficient c
+
+
+def pour_L_per_mm(w, g, h, t=MAT.CU_1OZ_MM):
+    """Branch (H/mm) to put in parallel with a track's loop over its reference plane at height h for a ground pour
+    on the track's own layer at edge gap g on ONE side: L_br = 1 / (S (1/L1 + c t / (mu0 g))), the pour's own
+    coplanar capacitance (one-sided, zero thickness: L1 = mu0/2 K(k1)/K(k1'), k1^2 = g/(g + w), the exact
+    conformal value; plus a sidewall term) shared with the plane by S = a / (1 + b g/h)^q (POUR_FIT). The relief
+    1 - (L_p || L_br) / L_p is within 2.1 percentage points of the method of moments on 311 cases, 99 of them not
+    used in the fit (w 0.15-3 mm, h 0.1-1.6 mm, g 0.05-3 mm, 1 oz; relief 0-46 %), and vanishes as g >> h
+    (0.8 % at most at g = 3 h, true 0.4 %). The former 2 x cpw_L_per_mm was 1.41-1.72x the one-sided L1 and,
+    taken in parallel with the plane, kept a relief that did not fall with distance (17 % at g = 2 mm, h = 0.2 mm,
+    where the true relief is about 0). Fitted over one plane; between two planes h is the nearer one's (not
+    checked)."""
+    from scipy.special import ellipk
+    a, b, q, c = POUR_FIT
+    w = np.maximum(w, 1e-3)
+    g = np.maximum(g, 1e-3)
+    m = g / (g + w)
+    inv = 1 / (MU0 / 2 * ellipk(m) / ellipk(1 - m) * 1e-3) + c * t / (MU0 * 1e-3 * g)
+    return 1 / (a / (1 + b * g / np.maximum(h, 1e-3)) ** q * inv)
 
 
 # the router's prices use the barrier's slope only up to this: past it, one observer whose bound is a
@@ -606,18 +650,21 @@ class PhysRouter:
                 if L is None:
                     continue
                 up, dn, hu, hd, a_up, a_dn = T1.references(m, L, self.ref_ids)
-                # the track's own loop over both return planes: the two returns in parallel (a
-                # stripline's capacitances add, so its inductances combine in parallel in air)
+                # the track's own loop over its return plane; between two planes, the offset stripline
+                # (stripline_L_per_mm: two microstrips in parallel read 0.60-0.84 of it)
                 Lu = np.where(np.isfinite(hu[sel]), strip_L_per_mm(width, np.where(np.isfinite(hu), hu, 1.0)[sel]), np.inf)
                 Ld = np.where(np.isfinite(hd[sel]), strip_L_per_mm(width, np.where(np.isfinite(hd), hd, 1.0)[sel]), np.inf)
-                Lp = 1.0 / (1.0 / Lu + 1.0 / Ld)
+                both = np.isfinite(hu[sel]) & np.isfinite(hd[sel])
+                Lp = np.where(both, stripline_L_per_mm(width, np.where(both, hu[sel], 1.0), np.where(both, hd[sel], 1.0)),
+                              np.minimum(Lu, Ld))
                 Lp = np.where(np.isfinite(Lp), Lp, strip_L_per_mm(width, 1.6))
-                # a ground pour on the routing layer beside the track also carries return current:
-                # in parallel with the reference below (one side: twice the two-sided coplanar value)
+                # a ground pour on the routing layer beside the track also carries return current: a branch in
+                # parallel with the reference, sharing its field (pour_L_per_mm; h the nearer plane's, 1.6 without)
                 gm = self._gnd_gap(L)
                 if gm is not None:
                     g = np.maximum(gm[sel] - width / 2, 0.05)
-                    Lc = 2 * cpw_L_per_mm(width, g)
+                    h = np.fmin(hu[sel], hd[sel])
+                    Lc = pour_L_per_mm(width, g, np.where(np.isfinite(h), h, 1.6))
                     Lp = Lp * Lc / (Lp + Lc)
                 wself = 0.0
                 for (kk, ks), wt in self.wts.items():
@@ -1184,8 +1231,10 @@ class PhysRouter:
             j, i = cells[len(cells) // 2]
             Lu = strip_L_per_mm(width, hu[j, i]) if np.isfinite(hu[j, i]) else np.inf
             Ld = strip_L_per_mm(width, hd[j, i]) if np.isfinite(hd[j, i]) else np.inf
-            g = (0.0 if not np.isfinite(Lu) else 1.0 / float(Lu)) + (0.0 if not np.isfinite(Ld) else 1.0 / float(Ld))
-            Lp = 1.0 / g if g > 0 else float(strip_L_per_mm(width, 1.6))
+            if np.isfinite(Lu) and np.isfinite(Ld):
+                Lp = float(stripline_L_per_mm(width, hu[j, i], hd[j, i]))
+            else:
+                Lp = float(min(Lu, Ld)) if np.isfinite(min(Lu, Ld)) else float(strip_L_per_mm(width, 1.6))
             for (kk, ks), wt in self.wts.items():
                 ik, is_ = cur.get(kk, 0.0), cur.get(ks, 0.0)
                 if ik == 0 and is_ == 0:
@@ -1242,8 +1291,11 @@ class PhysRouter:
         for (kk, ks), wt in self.wts.items():
             if kk not in self.K or ks not in self.K:
                 continue
-            Kkx, Kky = self.K[kk][L]
-            Ksx, Ksy = self.K[ks][L]
+            # the pour's own current only: the layer's sheet current also holds the traces on it, and next to the
+            # trace whose return the pour carries the window took the trace's sign, the product with the pour's
+            # opposite return went negative and the cost was clamped to zero where a cut costs most
+            Kkx, Kky = (np.where(pour, a, 0.0) for a in self.K[kk][L])
+            Ksx, Ksy = (np.where(pour, a, 0.0) for a in self.K[ks][L])
             # an x move cuts the y-bars (current crossing it); its window runs along x
             wy_k = ndimage.uniform_filter1d(Kky, 2 * n0 + 1, axis=1) * (2 * n0 + 1)
             wy_s = ndimage.uniform_filter1d(Ksy, 2 * n0 + 1, axis=1) * (2 * n0 + 1)
