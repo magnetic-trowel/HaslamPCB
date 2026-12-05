@@ -12,7 +12,8 @@ each switch; the switch node's copper capacitance to ground. The high switch tur
 (haslam.sim.autotb's switch: its resistance sweeps log-linearly between R_on and off). From the layout, per trial:
 L = L_loop and R = R_loop of the judged record (the field solve's copper share), C_sw copper = 2 loss.swnode /
 (V^2 f_sw). From the device, as intervals (no vendor model): t_i (haslam.excite.params.T_I by class), C_oss = FOM /
-R_on (params.FOM_RC; R_on from the trial's facts, else the 30-1000 pF class range), package inductance in series
+R_on (params.FOM_RC; R_on from the trial's facts, else
+haslam.excite.heat.R_ON, the evaluator's integrated-switch prior), package inductance in series
 (haslam.stage.ledger's L_pkg_H class intervals; the package class is not in a trial record, so the corners span
 flip-chip/QFN low to leaded high). Device corners: every interval at its low end (the hardest edge on the smallest
 C and L), at its geometric mean, at its high end, each with a low-side diode without reverse recovery; and the
@@ -71,11 +72,14 @@ def simulate(work, **kw):
 
 
 def corners(t_i_typ, r_on):
+    """r_on: (typ, lo, hi) of the facts' R_on (haslam.intent.facts.interval), else of haslam.excite.heat.R_ON.
+    C_oss = FOM / R_on over both ranges: the lowest FOM on the highest R_on is the smallest C_oss, the highest FOM
+    on the lowest R_on the largest."""
     from haslam.excite.params import FOM_RC, T_I
     from haslam.stage.ledger import PRIORS
     klass = min(T_I, key=lambda k: abs(math.log(math.sqrt(T_I[k][0] * T_I[k][1]) / t_i_typ)))
     ti = T_I[klass]
-    co = (FOM_RC[0] / r_on * 1e-12, FOM_RC[1] / r_on * 1e-12) if r_on else (30e-12, 1000e-12)
+    co = (FOM_RC[0] / r_on[2] * 1e-12, FOM_RC[1] / r_on[1] * 1e-12)
     lp = PRIORS["L_pkg_H"]
     pk = (min(v[0] for v in lp.values()), max(v[1] for v in lp.values()))
     g = lambda iv: math.sqrt(iv[0] * iv[1])     # noqa: E731
@@ -97,13 +101,16 @@ def run(a):
             continue
         V, f, I_off = abs(op["V"]), op["f"], op["I"] + 0.5 * (op.get("dI") or 0.0)
         parts = (d.get("facts") or {}).get("parts") or {}
-        r_on = next((p.get("R_on_ohm") for p in parts.values() if p.get("R_on_ohm")), None)
+        from haslam.intent.facts import interval
+        from haslam.excite.heat import R_ON
+        r_on = next((interval(p["R_on_ohm"], "R_on_ohm") for p in parts.values() if p.get("R_on_ohm")),
+                    (R_ON[1], R_ON[0], R_ON[2]))     # without a facts value: the evaluator's own integrated-switch prior
         klass, cs = corners(op["t_i"], r_on)
         rows = [json.loads(x) for x in open(pj.with_name(tag + ".trials.jsonl"))]
         rows = [r for r in rows if isinstance(r.get("trial"), int) and r.get("fidelity") == "full"
                 and (r.get("cell_row") or {}).get("L_loop_nH") and r.get("drc_excess") == 0]
         for cname, c in cs.items():
-            dev = dict(V=V, I=I_off, c_oss=c["c_oss"], r_on=r_on or 0.05, t_i=c["t_i"], tt=c.get("tt", 0.0))
+            dev = dict(V=V, I=I_off, c_oss=c["c_oss"], r_on=r_on[0], t_i=c["t_i"], tt=c.get("tt", 0.0))
             base = {}
             for r in rows:
                 c_sw = 2 * (r["terms"].get("loss.swnode") or 0.0) / (V * V * f)
