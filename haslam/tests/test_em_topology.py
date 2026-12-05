@@ -211,3 +211,30 @@ def test_pads_sharing_a_number_are_separate_items_and_a_track_over_a_pad_centre_
     assert ref[("pad", "U1.x")] == ref[("pad", "U1.y")] == ref[("pad", "U1.z")]
     bm = BoardMesh(None, (-1, -1, 7, 3), P, b=b, fills={})
     assert bm.topology["splits"] == [] and bm.topology["joins"] == [] and bm.topology["clusters"] == 3
+
+
+@pytest.mark.parametrize("cols", [(20, 40), (20, 40, 60), (12, 30, 47, 70)])
+def test_a_track_cut_in_several_places_is_bridged_piece_by_piece(cols):
+    """A 20 mm track that lost a cell in two or more places: the middle pieces hold no pad, so the split listed
+    only the two end pieces, 5 mm or more apart, and nothing was bridged. Each gap is two cells."""
+    b = _board([_pad("a", "S", 0.0, 0.0, 0.6, 0.6), _pad("b", "S", 20.0, 0.0, 0.6, 0.6)],
+               [_track("S", (0.0, 0.0), (20.0, 0.0))])
+    bm = BoardMesh(None, (-1, -1, 21, 1), P, b=b, fills={}, topology=None)
+    j = bm.m.cell(2.0, 0.0)[0]
+    for i in cols:
+        bm.m.lab[0, j, i] = -1
+    rep = T.check(bm)
+    assert len(rep["bridged"]) == len(cols) and rep["not_bridged"] == []
+    assert all(x["gap_mm"] == pytest.approx(2 * P) for x in rep["bridged"])
+    ca, cb = _comps(bm, "U1.a", "U1.b")
+    assert ca == cb
+
+
+def test_pieces_too_far_apart_with_no_copper_between_are_still_reported():
+    b = _board([_pad("a", "S", 0.0, 0.0, 0.6, 0.6), _pad("b", "S", 20.0, 0.0, 0.6, 0.6)],
+               [_track("S", (0.0, 0.0), (20.0, 0.0))])
+    bm = BoardMesh(None, (-1, -1, 21, 1), P, b=b, fills={}, topology=None)
+    j = bm.m.cell(2.0, 0.0)[0]
+    bm.m.lab[0, j, 30:50] = -1                           # 5 mm of the track gone
+    rep = T.check(bm)
+    assert rep["bridged"] == [] and len(rep["not_bridged"]) == 1 and rep["not_bridged"][0]["gap_mm"] > 4.5
