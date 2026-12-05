@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "research", "power"))
 import search as S  # noqa: E402
 
-OBJ = list(S.OBJECTIVES)
+OBJ = ["watts", "emission", "resources", "margin"]      # the parity study's objectives
 
 
 def test_margin_is_the_binding_limit_against_the_yardstick():

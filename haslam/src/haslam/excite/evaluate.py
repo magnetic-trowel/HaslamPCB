@@ -1009,6 +1009,13 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
             P_ += float(ac_copper[c])
             ob["loss"] = (P_ / bud if bud > 0 else 0.0, P_, bud)
         loss.append(ob["loss"])
+        if c == 0:                     # the typical point's DC copper loss by net (the switching harmonics' apart)
+            try:
+                by_net = {k: round(v, 12) for k, v in DC.copper_loss_by_net(bm, info).items()}
+            except Exception as e:  # noqa: BLE001 (a breakdown the mesh cannot give is said, the loss itself stands)
+                by_net = None
+                notes.append(f"DC: copper loss by net not available ({type(e).__name__}: {e})")
+            dc_typ = ob["loss"][1] - (float(ac_copper[c]) if ac_copper is not None else 0.0)
         for (ref, rail, u, dv, bnd), (_, _, sdv) in zip(ob["drops"], ob["drops_signed"]):
             drops.setdefault((ref, rail), [None] * ncp)[c] = (u, dv, bnd, sdv)
         heat.append(max(ob["heat"], key=lambda h: h[1]) if ob["heat"] else None)
@@ -1023,7 +1030,11 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
         tot[c] += HA.phi(us[c])
     obs = [] if obs_out is None else obs_out
     obs.append(dict(id="loss.copper", unit="W", values=[x[1] for x in loss], u=us,
-                    scope=dict(kind="dc_loss", nets=sorted(set(dcp.feeds) | set(dcp.grounds))),
+                    scope=dict(kind="dc_loss", nets=sorted(set(dcp.feeds) | set(dcp.grounds)),
+                               # W at the typical point: DC dissipation by the net of the copper it is in; the rest
+                               # of the DC loss (via barrels, bridges, well links) and the switching harmonics apart
+                               by_net=by_net, dc_other_W=None if by_net is None else dc_typ - sum(by_net.values()),
+                               ac_W=float(ac_copper[0]) if ac_copper is not None else 0.0),
                     reference=dict(value=loss[0][2], basis=f"{dcp.loss_share:.0%} of the delivered power"),
                     label="copper dissipation" + (" (DC and switching harmonics)" if ac_copper is not None else " (DC)")))
     QT.check(obs[-1])
