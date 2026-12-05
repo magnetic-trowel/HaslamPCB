@@ -13,7 +13,8 @@ nd_rwend, BB_SW2 blockers, rails_first, rewiden, corridor, haslam_arms, rails_wh
 power_room, escape_room, face_partner, channel_reserve, push_blockers, selective neck, neck selective, rwrz+neck_selective,
 tombstone_check, land_entry, balance, pad_balance, balance_replay, tombstone_physics, rwrz+neck_selective+balance,
 place_arm, haslam-placed arms, hp+rwrz, hp+ndce, hpa+rwrz, power_approach, ApproachTerm, WithApproach, power_repair,
-move-and-repair, +rep, buck_tssop, ldo_sot23, dense_cross, obd_u301
+move-and-repair, +rep, width_sweep, WidthSweep, cor+ws2+steps, HASLAM_FR_EXTRA, fr_extra,
+HASLAM_LM_WIDTH_STEPS, Freerouting slot, solar_ups, buck_tssop, ldo_sot23, dense_cross, obd_u301
 
 Made 2026-12-02 on branch `width/router-harness` (from `integrate/2611`), KiCad 10.0.8, Freerouting fork 06d2686.
 
@@ -643,6 +644,48 @@ Probes (obd_u301, `--time 120`; the bench rows need the queue, see 3):
    --arms hp+rwrz,hp+ndce,hpa+rwrz,hpa+ndce,hp+rwrz+rep,hp+ndce+rep,hpa+rwrz+rep`). This host's haslamq preempts every
    job at once ("free memory 14.5G < 28.0G": `emergency_floor_gb` 28 on a 16 GB machine), and heavy jobs may not run
    outside the queue.
+
+## Width sweep arms on the newest fork (branch `claude/peaceful-albattani-335h28`, seeds 1-3, `--time 120`)
+
+Fork 37b1a8b (the pinned build) + [`freerouting-patches/0002-width-sweep-and-corridor.patch`](../freerouting-patches/README.md)
+(the fork's `width/neck-rewiden` branch, the 0001 corridor ported, and an end-of-job width sweep), built as
+`haslam-freerouting-fork-lab-ws2`. Settings reach Freerouting through `HASLAM_FR_EXTRA` (bridge `fr_extra`), on the
+production bridge defaults (`prod`: power_boards gate, so start_necked off and the pin neck on). `lab0` (the patched build,
+every new setting off) routes byte-for-byte as `prod` on all 4 boards (d 0.0). Report: `report.py --base prod`.
+
+| arm | settings | d neck mm vs prod | d share_neck | d unrouted | d DRC errors | better/worse | wall s |
+|---|---|---|---|---|---|---|---|
+| ws1 | `width_sweep=1`: after routing and optimisation, every trace narrower than its class re-widened in place (NeckRewidener: per 0.1 mm piece the widest of class, 3/4, 1/2 that clears), except within 2 mm of an open connection's airline | -3.0 | -0.046 | 0 | 0 | 6/1 | 27 |
+| ws2 | `width_sweep=2`: ws1, then each still-narrow trace (longest first) re-inserted at class, 3/4, 1/2 width with push-and-shove; undone if a nearby net gains an open connection or a 3 mm region gains a clearance violation | -3.1 | -0.046 | 0 | 0 | 6/0 | 28 |
+| rw | `neck_rewiden=true`: the fork's per-connection re-widen | -8.1 | -0.097 | **+1** | 0 | 8/1 | 29 |
+| steps | `neck_steps=0.75,0.5`: the necked retry tries 3/4 and 1/2 class before the neck | -0.6 | -0.015 | 0 | 0 | 2/3 | 33 |
+| ws2+steps | | -2.7 | -0.049 | 0 | 0 | 6/3 | 32 |
+| cor | `neck_corridor_um=2000`: the necked retry first searches with the class width beyond 2 mm of the pins | -2.8 | -0.049 | **+1** | 0 | 6/1 | 29 |
+| cor+ws2 | | -4.2 | -0.056 | **+1** | 0 | 7/1 | 27 |
+| **cor+ws2+steps** | all three | **-7.8** | -0.099 | 0 | 0 | **12/0** | 34 |
+| cor+rw+ws2+steps | + rw | -7.7 | -0.112 | **+2** | 0 | 8/1 | 55 |
+| cor+ws2+steps+lm | + `HASLAM_LM_WIDTH_STEPS=0.75,0.5` (haslam's last mile tries 3/4, 1/2 class before the minimum) | -5.2 | -0.081 | 0 | 0 | 9/3 | 35 |
+
+1. Sums over 12 board-seeds (unrouted, DRC errors) and means (neck mm, share_neck); better/worse: |d neck| > 0.5 mm.
+   No arm adds a DRC error. The per-connection re-widen (`rw`, and in `cor+rw+ws2+steps`) again costs completion on
+   obd_u301 (dead-ends-2611d.md s16); the corridor alone does too (as `nd_corridor` above).
+2. `cor+ws2+steps` is the only arm better on every board-seed at no completion cost: the steps and the corridor give the
+   necked retry a wider route, the sweep widens what is left once nothing else needs the room. obd_u301 BB_SW2 is
+   still 21.7 mm below class (prod 26.6): the blockers named in "Fork neck arms" item 4 stand.
+3. The shove (ws2 over ws1) keeps little: by the end the narrow traces sit between other nets' copper and pads.
+4. The sweep now also runs when the job times out (15 s cap inside the scheduler's 30 s grace, else 120 s); before
+   that fix (build `-lab-ws`, used for the rows without `+rw` / `+lm`, whose jobs all completed) a timed-out job kept
+   its necks.
+5. `-j 2` and the bridge's Freerouting slot: this host has one slot (HASLAM_FR_SLOTS from RAM), so two runs at once
+   wait for each other (up to 22 s here, every job still completed). On `solar_ups` the wait took 313 s of a 360 s
+   router share (5 s Freerouting job, 207 unrouted): run big boards with `-j 1`.
+
+`solar_ups` (this session's design, 123 parts, 285 connections, 142 x 109 mm, the haslam placement of size attempt 2 with
+its routing stripped): Freerouting times out in every arm with ~110 connections open and the last mile joins most of
+the rest, so neck mm follows completion (more joins, more necks), not the router's width settings. Single runs, two of
+them overlapped with other runs (CPU contention): inconclusive, the full-layout A/B in the design's FRICTION.md F26
+is the test on that board. The last-mile steps (`+lm`) left 81 open against 36 there: on a board the last mile
+finishes, a join tried at three widths costs time the other joins need.
 
 ## Sources
 

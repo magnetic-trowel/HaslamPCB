@@ -8,7 +8,7 @@ yet, as patches against the pinned build, and how to build one beside the pinned
 `haslam/src/haslam/route/bridge.py` (DEFAULT_OPTS `neck_rewiden`, `neck_rewiden_end`, `neck_rewiden_keepout_um`,
 `neck_corridor_um`).
 Keys: freerouting patch, neck_rewiden, NeckRewidener, neck_corridor_um, neck corridor, neck_rewiden_end, end sweep,
-06d2686-neck3
+06d2686-neck3, width_sweep, WidthSweep, neck_steps, 0002, lab-ws2
 
 ## `0001-neck-rewiden-corridor.patch` (against 06d2686)
 
@@ -29,6 +29,24 @@ connections' surroundings narrow).
 Tests: `NeckRewidenerTest` and `StartNeckedTest` pass (11/11), run against the built jar with a minimal JUnit stand-in
 because Maven Central answered 429 for the fork's test dependencies (JUnit, Mockito, ArchUnit are not in the offline
 Gradle cache here); run `./gradlew test --tests 'app.freerouting.autoroute.pipeline.*'` on a host with them.
+
+## `0002-width-sweep-and-corridor.patch` (against 37b1a8b, the pinned build)
+
+Three commits: the fork's own `width/neck-rewiden` branch (bc68f2a: `autorouter.neck_rewiden` bool, `neck_steps`),
+then HaslamPCB's. Settings under `autorouter`, all off by default (`lab0` in the bench routes as 37b1a8b):
+
+| Setting | Type | What it does |
+|---|---|---|
+| `neck_steps` | list, empty | (fork) the necked retry tries these fractions of the class width before the neck width. |
+| `neck_corridor_um` | double, 0 | 0001's corridor, on the newest fork: the necked retry first searches with the class width except within this radius of the connection's pin centres (`AutorouteControl.corridorAppliesAt`, `MazeSearchEngine`), lays the path at the neck width, else the plain necked search. |
+| `width_sweep` | int, 0 | `WidthSweep`, run by `RoutingPipeline` after the optimiser (also after a timeout, within the grace period): 1 re-widens every trace narrower than its class in place (`NeckRewidener`, class, 3/4, 1/2 per 0.1 mm piece); 2 then re-inserts each still-narrow trace at class, 3/4, 1/2 width with the interactive router's push-and-shove (`insertForcedTracePolyline`), undone (`board.undo`) if a net near it gains an open connection or the region gains a clearance violation. Traces within `width_sweep_keepout_um` (2000) of an open connection's airline keep their width; nets with a class below `width_sweep_min_class_um` (0) are skipped. Logs `width_sweep: mode= narrow_traces= widened= ... shove_kept= ...`. |
+
+Measured in [power_width_bench](../power_width_bench/README.md) ("Width sweep arms"): `cor+ws2+steps` (all three) is
+-7.8 mm too-narrow length per board-seed, better on 12/12, no completion or DRC cost. Not merged into the fork (no push
+access from the session that wrote it); no unit test for `WidthSweep` yet (the fork's test dependencies were not in the
+offline Gradle cache). Build as above from the pinned checkout at 37b1a8b with `git am`, install as
+`haslam-freerouting-fork-lab-ws2`, and route with
+`HASLAM_FR_EXTRA="autorouter.neck_corridor_um=2000;autorouter.width_sweep=2;autorouter.neck_steps=0.75,0.5"`.
 
 ## Build beside the pinned jar
 
