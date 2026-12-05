@@ -34,3 +34,27 @@ def test_a_cut_of_the_return_pour_next_to_its_trace_costs_what_the_calibration_s
     Xc = R.K[key][0][0][rows, col].sum()
     want = R.CUT_C * 0.2 ** R.CUT_B * Xc ** 2
     assert cy[rows, col].sum() == pytest.approx(want, rel=0.25)
+
+
+@pytest.mark.parametrize("w,hu,hd,exact", [(0.25, 0.2, 0.2, 0.2661), (0.15, 0.2, 0.2, 0.3390), (0.25, 0.5, 0.5, 0.4285),
+                                           (0.25, 0.1, 1.2, 0.2370), (2.0, 0.2, 0.2, 0.0565)])
+def test_a_track_between_two_planes_has_the_stripline_inductance(w, hu, hd, exact):
+    """exact: nH/mm of a 2-D method-of-moments solve with the two-plane Green's function, t = 0.035 mm
+    (tools/research/math-audit-2612/nc_pnr_line_inductance.py). Two microstrips in parallel read 0.60-0.84 of it."""
+    from haslam.em.pnr import strip_L_per_mm, stripline_L_per_mm
+    L = float(stripline_L_per_mm(w, hu, hd, 0.035)) * 1e9
+    assert L == pytest.approx(exact, rel=0.03)
+    old = 1 / (1 / strip_L_per_mm(w, hu, 0.035) + 1 / strip_L_per_mm(w, hd, 0.035)) * 1e9
+    assert old < 0.85 * exact
+
+
+def test_the_stripline_capacitance_and_inductance_are_one_line():
+    """A centred zero-thickness strip in air: L' C' = mu0 eps0, and C' is Cohn's 169.7 pF/m at eps_r 4.5,
+    w 0.25, h 0.2 (a whole microstrip per side read 263.5)."""
+    from haslam.em import cprice as CP
+    from haslam.em.pnr import MU0, stripline_L_per_mm
+    C = 2 * float(CP.stripline_half_C_per_mm(0.25, 0.2, 4.5))
+    assert C * 1e15 == pytest.approx(169.7, rel=1e-3)
+    C_air = 2 * float(CP.stripline_half_C_per_mm(0.25, 0.2, 1.0))
+    L = float(stripline_L_per_mm(0.25, 0.2, 0.2, 1e-6))
+    assert L * C_air == pytest.approx(MU0 * CP.EPS0 * 1e-6, rel=0.01)
