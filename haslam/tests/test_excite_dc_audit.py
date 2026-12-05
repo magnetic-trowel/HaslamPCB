@@ -57,3 +57,20 @@ def test_a_load_behind_a_feed_that_passes_nothing_upstream_is_not_counted_on_its
     cv = corner(pl, P)
     assert DC.load_currents(pl, cv) == pytest.approx([0.9, 0.2])
     assert injections(pl, cv)["J1.1"] == pytest.approx(0.9)
+
+
+@pytest.mark.parametrize("vi,vo", [(12.0, 5.0), (12.0, None), (None, 5.0), (None, None)])
+def test_a_switching_regulator_on_a_rail_of_unknown_voltage_is_not_priced_as_a_1_V_rail(vi, vo):
+    """P_in eta = P_out. With one voltage unknown the ratio is unknown: the input takes 1 / eta of the output, as
+    with both unknown. Read as 1 V, 12 V -> unknown drew 0.098 A per ampere and unknown -> 5 V 5.9 A."""
+    pads = {"J1": CONN, "U1": [("1", "VIN", "power_in", "VIN"), ("2", "VO", "power_out", "VOUT"), ("3", "GND", "power_in", "GND")],
+            "U2": [("1", "VO", "power_in", "VDD"), ("2", "GND", "power_in", "GND")]}
+    kind = {"J1": ("connector", "power"), "U1": ("ic", "regulator_switching"), "U2": ("ic", "mcu")}
+    nets = {"VIN": dict(role="rail", volts=vi, source={"part": "uJ1"}),
+            "VO": dict(role="rail", volts=vo, source={"part": "uU1"}), "GND": GND}
+    pl, P = build(pads, kind, nets, facts={"parts": {"U2": {"I_A": 0.1}}})
+    assert pl.feeds["VO"]["kind"] == "switching"
+    cv = corner(pl, P)
+    want = (vo / vi if vo and vi else 1.0) / DC.ETA[1]
+    assert injections(pl, cv)["J1.1"] / 0.1 == pytest.approx(want)
+    assert DC._ratio(pl, "VO", cv) == pytest.approx(want)

@@ -1125,11 +1125,19 @@ def _sign(pl, r):
     return -1.0 if v is not None and v < 0 else 1.0
 
 
+def _vratio(pl, r, rin):
+    """|V_out| / |V_in| of a converter between rails rin and r; 1 when either voltage is unknown (the power
+    balance then gives the input 1 / eta of the output, as an unknown pair does: read as 1 V, an unknown rail made
+    12 V -> unknown draw 0.098 A per ampere and unknown -> 5 V draw 5.9 A)."""
+    vo, vi = _mag(pl, r, None), _mag(pl, rin, None)
+    return vo / vi if vo and vi else 1.0
+
+
 def _ratio(pl, r, cv):
     """Input current per output current of rail r's feed (magnitudes)."""
     f = pl.feeds[r]
     if f["kind"] == "switching":
-        return _mag(pl, r) / (cv.get((f["eta"].subject, "eta"), ETA[1]) * _mag(pl, f["rin"]))
+        return _vratio(pl, r, f["rin"]) / cv.get((f["eta"].subject, "eta"), ETA[1])
     if f["kind"] == "cell":
         c = f["cell"]
         vo, vi = _mag(pl, r, None), _mag(pl, c["vin"], None)          # magnitudes: P_in = P_out / eta either sign
@@ -1215,7 +1223,7 @@ def injections(pl, cv, lost=None):
             deliver(f["rin"], s, depth + 1)
         elif k == "switching":
             # the power balance in magnitudes: |V_in| x_in eta = |V_out| |s|; the input current carries its rail's sign
-            xin = abs(s) * _mag(pl, r) / (cv.get((f["eta"].subject, "eta"), ETA[1]) * _mag(pl, f["rin"]))
+            xin = abs(s) * _vratio(pl, r, f["rin"]) / cv.get((f["eta"].subject, "eta"), ETA[1])
             s_in = _sign(pl, f["rin"]) * xin
             add(f["out"], s, f"{r}: {f['ref']} output")
             add(f["inp"], -s_in, f"{r}: {f['ref']} input")
@@ -1246,7 +1254,7 @@ def injections(pl, cv, lost=None):
                 # P_out / eta, at the facts' eta when they state it
                 e = c["ext"]
                 eta = cv.get((f["eta"].subject, "eta"), f["eta"].typ) if f.get("eta") else c.get("eta", 1.0)
-                xin = x * _mag(pl, r) / (eta * _mag(pl, rin))
+                xin = x * _vratio(pl, r, rin) / eta
                 s_in = _sign(pl, rin) * xin
                 ins, boost = on(e["in_high"], rin), False
                 gs = (gnd(e["shunt"]) if e.get("shunt") else []) or gnd(e["in_low"]) or gnd(e["out_low"])
