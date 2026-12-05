@@ -324,11 +324,12 @@ DEFAULTS = dict(
                                    # (3 mm): a width source other than the net class, for boards whose classes
                                    # were never sized for current (width-beyond-class, 2026-11-29). 0: off (class
                                    # widths as before). 3 = power_copper's current_margin.
-    width_drop=0,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
+    width_drop=1,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
                                    # (haslam.physics.distribution.rail_widths: the evaluator's DC plan, rail chains
                                    # through series parts) for its drop budget on this placement: one current density
                                    # dV / (R_s L_max) in all its nets, at least the heat width; within its rule limits
-                                   # and power_copper's current_cap. 0: off.
+                                   # and power_copper's current_cap. 0: off. On by default since pdist-pd4 (routed
+                                   # rail drop x0.35, failing rail nets 53 -> 19 on 71 boards).
     width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
                                    # roles) at least this x its class width, within its rule limits: corpus humans draw
                                    # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
@@ -436,8 +437,9 @@ DEFAULTS = dict(
     power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
                                    # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
                                    # experiment plx-bulk-pull (obd-solar FRICTION #54)
-    distribution=0,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
-                                   # the drop budget, sum of I d^2 against the free width's reach (PD1)
+    distribution=1,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
+                                   # the drop budget, sum of I d^2 against the free width's reach (PD1). On by
+                                   # default since pdist-pd4; 0: off.
 )
 
 
