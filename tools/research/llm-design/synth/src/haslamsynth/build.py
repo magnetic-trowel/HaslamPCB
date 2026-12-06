@@ -217,6 +217,19 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
             findings.append(Finding("bom.no_lcsc", "warning",
                                     f"{len(left)} generic parts without an LCSC number (run `haslamsynth jlc`): "
                                     + ", ".join(r for r, _ in left[:12]) + (" ..." if len(left) > 12 else "")))
+        # every other assembled part without one too: a generic LED card passed build and jlc and was found only in
+        # the fab BOM, where JLC would have left it unplaced (the dcdc-50v-buck test, 2026-12-05)
+        generic = {r for r, _ in left}
+        by_card = {}
+        for p in d.all_parts():
+            if p.on_board and p.defn.in_bom and not p.dnp and p.ref and p.ref not in generic and not jlc.lcsc_of(p):
+                by_card.setdefault(p.defn.mpn or p.value or p.defn.footprint or "?", []).append(p.ref)
+        for card, refs in sorted(by_card.items()):
+            findings.append(Finding("bom.no_lcsc", "warning",
+                                    f"{', '.join(refs[:8])}{' ...' if len(refs) > 8 else ''} ({card}): in the BOM with no "
+                                    f"LCSC number, so JLC assembly leaves it unplaced; put LCSC= on the part card "
+                                    f"(`haslamsynth jlc --search`), mark it dnp=True, or waive it as hand-fitted",
+                                    refs))
         # stock vs parts per board x quantity, and setup fees, from the same cache (FRICTION F6, F44)
         jlc.stock_findings(d, Path(design_path).resolve().parent / "jlc.json",
                            lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs))))
@@ -247,7 +260,8 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
     dru_body = dru_text(d, netclasses, dru_info)
     if fplibs:
         LY.check(d, fplibs, netclasses, dru_info.get("pair_mm", {}), set(dru_info.get("bridging", [])),
-                 lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs))))
+                 lambda chk, sev, msg, objs=(): findings.append(Finding(chk, sev, msg, list(objs))),
+                 pair_v=dru_info.get("pair_v"))
         checker.findings = findings
         checker.apply_waivers()
         findings = checker.findings
@@ -300,6 +314,7 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
     design_dir = Path(design_path).resolve().parent if not isinstance(design_path, Design) else None
     geometry = boardgeom.write(d, design_dir, outdir, add)
     boardgeom.check_regions(d, geometry, add)
+    boardgeom.check_ground_pour(d, geometry, add)
     from .boardcheck import check_measures
     check_measures(d, geometry, add)
     if fplibs:

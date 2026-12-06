@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Find the smallest outline that passes the layout gates: start roomy, shrink while every gate passes.
+"""Find the smallest outline that passes the layout gates: start roomy, shrink while the board still fits.
 
     size_search.py DESIGN_OUT BOARD_JSON WORKDIR [--start-density 0.25] [--shrink 0.85] [--max-density 0.45]
-                   [--seed 1] [--time S] [--max-attempts N]
+                   [--seed 1] [--time S] [--max-attempts N] [--outline W H] [--local-retries 1] [--no-local]
 
 Run from the repo root (layout.sh's working directory), in the haslam venv, with the job environment
 (~/.cache/haslambench/env.sh). DESIGN_OUT is `haslamsynth build`'s out/ folder; BOARD_JSON should anchor its fixed
@@ -14,12 +14,25 @@ parts and holes to edges (board_spec.py) so it serves every outline.
 2. Each attempt: a copy of DESIGN_OUT in WORKDIR/<W>x<H>/out, sch_to_board.py --outline, preflight.py, then layout.sh
    with HASLAM_EVAL=0 (physics is scored once, at the chosen size) and HASLAM_TIME=--time when given.
 3. Gates: KiCad DRC on the routed board 0 errors and 0 unconnected (eval/drc.json), width_check.py passes
-   (eval/width.json). A pass shrinks the area by --shrink; a fail at the first size grows it by 1/--shrink; the
-   search stops at the first fail after a pass, at --max-density, after --max-attempts this call, or when a board
-   that routed every connection fails only on track width (more room would not change the router's widths).
+   (eval/width.json). Each attempt is classified (classify()):
+   | class | meaning | search |
+   |---|---|---|
+   | pass | every gate passes | fits: shrink |
+   | local | 0 unconnected, width passes, the only DRC errors are starved_thermal (a zone-fill spoke count) and at most MAX_SLIPS clearance / hole_clearance errors (router slips at one or two spots) | fits: shrink (more room would not change them); the layout stage must still pass its seeds |
+   | width | 0 unconnected and only local DRC errors, but tracks too narrow | stop before any fit: the router's widths do not depend on room (obd-solar FRICTION.md #47) |
+   | size | anything else: open connections, other DRC errors, more slips, a failed preflight | grow (before a fit) or stop (after one) |
+   Before the first fit the outline grows by 1/--shrink in area; after it, the next outline is the smallest fit
+   shrunk by --shrink; the search stops at the first non-fit after a fit, at --max-density, or after --max-attempts
+   this call. When the smallest fit only failed locally, it is routed again with the next seed (--local-retries
+   times, default 1): a slip at one spot is usually seed-specific. --no-local makes local failures count as size
+   failures (the search before the doorman-bus-gw test, 2026-12-05: 70 x 72 mm with 1 starved_thermal and 2 router
+   clearance errors grew the board to 83 x 86 mm).
+   --outline W H (a required outline, board.json "outline_required"): only that outline is tried (and retried with
+   the next seed after a local failure); the search never grows or shrinks it.
 4. WORKDIR/state.json records every attempt, so the search resumes where it stopped (calls can be short enough for a
-   runner's time limit). `best` is the smallest passing outline.
-Exit 0 when a passing outline exists.
+   runner's time limit). `best` is the smallest fit (`best_class` pass or local, `best_local` the local errors the
+   layout stage must clear); `best_pass` the smallest outline that passed every gate.
+Exit 0 when a fitting outline exists.
 """
 from __future__ import annotations
 
@@ -70,6 +83,151 @@ def gates(run):
     return g
 
 
+# DRC error types that say nothing about room. starved_thermal: a pad joins its zone with fewer spokes than the zone
+# asks (KiCad's fill on the finished copper; a refill or a zone-connect change clears it). clearance / hole_clearance
+# at 0 unconnected: Freerouting leaves a connection open rather than break a rule it knows, so a clearance error on a
+# board with every connection routed comes from a step after it (power copper, finishing, a functional rule the
+# router was not given) at one spot, not from crowding (doorman-bus-gw 70 x 72 mm: 2 errors, one via and its track
+# against one VIN track). MAX_SLIPS = 3 allows one or two such spots (a via and its track give 2 items); a crowded
+# board shows unconnected items first, and dozens of clearance errors when it does not.
+LOCAL_TYPES = ("starved_thermal",)
+SLIP_TYPES = ("clearance", "hole_clearance")
+MAX_SLIPS = 3
+FIT = ("pass", "local")
+
+
+def classify(run, allow_local=True):
+    """(class, [reasons]) of one routed attempt: 'pass', 'local', 'width' or 'size' (module docstring, step 3).
+    Reasons name what failed: each local DRC error for 'local', the gate details otherwise."""
+    g = gates(run)
+    if all(ok for ok, _ in g.values()):
+        return "pass", []
+    drc = run / "eval" / "drc.json"
+    if not drc.exists() or not (run / "eval" / "width.json").exists():
+        return "size", [d for ok, d in g.values() if not ok]
+    d = json.loads(drc.read_text())
+    unc = len(d.get("unconnected_items") or [])
+    errs = [v for v in d.get("violations") or [] if v.get("severity") == "error"]
+    minor = [v for v in errs if v.get("type") in LOCAL_TYPES]
+    slips = [v for v in errs if v.get("type") in SLIP_TYPES]
+    other = [v for v in errs if v.get("type") not in LOCAL_TYPES + SLIP_TYPES]
+    local_drc = unc == 0 and not other and len(slips) <= MAX_SLIPS
+    if local_drc and not g["width"][0]:
+        return "width", [g["width"][1]]
+    if local_drc and allow_local:
+        return "local", [_describe(v) for v in minor + slips]
+    why = [g["drc"][1]] + ([] if g["width"][0] else [g["width"][1]])
+    if unc == 0 and not other and slips:
+        why.append(f"{len(slips)} clearance errors (more than {MAX_SLIPS}: not a local slip)"
+                   if len(slips) > MAX_SLIPS else "local errors only, counted as a failure (--no-local)")
+    return "size", why
+
+
+def _describe(v):
+    """'starved_thermal: Pad 2 [GND] of U3 on F.Cu', 'clearance: Via [ADC_IN] vs Track [VIN] on F.Cu' (short)."""
+    items = [it.get("description", "") for it in v.get("items") or []]
+    if v.get("type") == "starved_thermal":
+        items = [i for i in items if not i.startswith("Zone ")] or items
+    items = [re.sub(r", length [0-9.]+ mm", "", i).replace(" on F.Cu - B.Cu", "") for i in items]
+    return f"{v.get('type')}: {' vs '.join(items)}"[:160]
+
+
+def attempt_class(x, allow_local=True):
+    """An attempt record's class: from its routed run while that still exists (so a state written before classify()
+    is judged the same way), else what the record says."""
+    if x.get("stage") == "gates" and x.get("run") and (Path(x["run"]) / "eval").exists():
+        return classify(Path(x["run"]), allow_local)[0]
+    c = x.get("class") or ("pass" if x.get("ok") else "width" if x.get("not_size") else "size")
+    return "size" if c == "local" and not allow_local else c
+
+
+def attempt_seed(x, default=1):
+    if x.get("seed"):
+        return int(x["seed"])
+    m = re.search(r"/s(\d+)$", x.get("run") or "")
+    return int(m.group(1)) if m else default
+
+
+def next_step(attempts, aspect, area, a):
+    """(outline, seed, why) of the next attempt, or (None, None, why) to stop. Pure: from the attempt records alone,
+    so a resumed search takes the same step. `a`: the parsed options."""
+    allow = not a.no_local
+    cls = [attempt_class(x, allow) for x in attempts]
+    tried = {tuple(x["outline"]) for x in attempts}
+
+    def at(ol):
+        return [(x, c) for x, c in zip(attempts, cls) if tuple(x["outline"]) == tuple(ol)]
+
+    def retry(ol, why):
+        """Route the smallest fit again with the next seed while it only failed locally."""
+        runs = at(ol)
+        if any(c == "pass" for _, c in runs):
+            return None, None, why
+        if len(runs) > a.local_retries:
+            return None, None, (f"{why}; {ol[0]} x {ol[1]} failed only locally on {len(runs)} seed(s): the layout "
+                                "stage must clear those errors (another seed, a refill, a reroute)")
+        seed = max(attempt_seed(x, a.seed) for x, _ in runs) + 1
+        return tuple(ol), seed, f"{why}; {ol[0]} x {ol[1]} failed only locally: route it again with seed {seed}"
+
+    if a.outline:
+        ol = tuple(a.outline)
+        if not at(ol):
+            return ol, a.seed, "the required outline"
+        if any(c == "local" for _, c in at(ol)):
+            return retry(ol, "the required outline")
+        return None, None, "the required outline " + ("passed" if any(c == "pass" for _, c in at(ol)) else
+                                                      "failed (not only locally): fix the design or the outline")
+    if not attempts:
+        return outline_for(area, aspect, a.start_density), a.seed, "start"
+    fits = [x for x, c in zip(attempts, cls) if c in FIT]
+    if not fits:
+        if cls[-1] == "width":
+            return None, None, ("every connection routed but tracks are too narrow; a larger board will not fix the "
+                                "router's widths (obd-solar FRICTION.md #47)")
+        last = attempts[-1]["outline"]
+        f = math.sqrt(1 / a.shrink)
+        return (math.ceil(last[0] * f), math.ceil(last[1] * f)), a.seed, "grow: no outline fits yet"
+    first = next(i for i, c in enumerate(cls) if c in FIT)
+    small = min(fits, key=lambda x: x["outline"][0] * x["outline"][1])["outline"]
+    if any(c not in FIT and tuple(attempts[i]["outline"]) != tuple(small) for i, c in enumerate(cls) if i > first):
+        return retry(small, "shrunk past the smallest fitting outline")
+    f = math.sqrt(a.shrink)
+    ol = (math.ceil(small[0] * f), math.ceil(small[1] * f))
+    if ol in tried:
+        return retry(small, f"the next outline {ol[0]} x {ol[1]} was tried")
+    if area / (ol[0] * ol[1]) > a.max_density:
+        return retry(small, f"the next outline {ol[0]} x {ol[1]} is above --max-density {a.max_density:.0%}")
+    return ol, a.seed, f"shrink from {small[0]} x {small[1]}"
+
+
+def summarize(st, allow_local=True, only=None):
+    """Set st's best (the smallest fitting outline), best_class ('pass' when a seed passed there, else 'local'),
+    best_local (the local errors the layout stage must clear there) and best_pass (the smallest passing outline).
+    only: a required outline; attempts at other outlines do not count."""
+    recs = [(x, attempt_class(x, allow_local)) for x in st["attempts"]
+            if only is None or list(x["outline"]) == list(only)]
+    area = lambda x: x["outline"][0] * x["outline"][1]
+    bp = min((x for x, c in recs if c == "pass"), key=area, default=None)
+    bf = min((x for x, c in recs if c in FIT), key=area, default=None)
+    st["best_pass"] = bp["outline"] if bp else None
+    st["best"] = bf["outline"] if bf else None
+    st["best_class"], st["best_local"] = None, []
+    if bf is not None:
+        same = [(x, c) for x, c in recs if x["outline"] == bf["outline"]]
+        if any(c == "pass" for _, c in same):
+            st["best_class"] = "pass"
+        else:
+            st["best_class"] = "local"
+            st["best_local"] = sorted({w for x, c in same if c == "local" for w in _local_of(x)})
+    return st
+
+
+def _local_of(x):
+    if x.get("run") and (Path(x["run"]) / "eval").exists():
+        return classify(Path(x["run"]))[1]
+    return x.get("local") or []
+
+
 def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     W, H = outline
     d = wd / f"{W}x{H}"
@@ -88,28 +246,32 @@ def attempt(design_out, board_json, wd, outline, seed, time_s, env):
     r = subprocess.run(kpy + [str(HERE / "sch_to_board.py"), str(out), str(board_json), "--outline", str(W), str(H)],
                        capture_output=True, text=True, env=env)
     if r.returncode != 0:
-        return {"outline": [W, H], "ok": False, "stage": "sch_to_board", "detail": (r.stderr or r.stdout)[-400:]}
+        return {"outline": [W, H], "seed": seed, "ok": False, "class": "size", "stage": "sch_to_board",
+                "detail": (r.stderr or r.stdout)[-400:]}
     board = next(out.glob("*.kicad_pcb"))
     r = subprocess.run([sys.executable, str(HERE / "preflight.py"), str(board)], capture_output=True, text=True, env=env)
     if r.returncode != 0:
         fails = [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL")]
-        return {"outline": [W, H], "ok": False, "stage": "preflight", "detail": fails[:6]}
+        return {"outline": [W, H], "seed": seed, "ok": False, "class": "size", "stage": "preflight",
+                "detail": fails[:6]}
     run = d / f"s{seed}"
     lenv = dict(env, HASLAM_EVAL="0", **({"HASLAM_TIME": str(time_s)} if time_s else {}))
     with open(d / f"s{seed}.log", "w") as log:
         subprocess.run(["bash", str(HERE / "layout.sh"), str(board), str(run), str(seed)], stdout=log,
                        stderr=subprocess.STDOUT, env=lenv)
     g = gates(run)
-    # a board that routed every connection without clearance errors but fails only the width gate is not short of
-    # room: growing it does not change the widths the router draws (obd-solar 96 x 66 mm at 25 % density)
-    not_size = not g["width"][0] and g["drc"][1].endswith(" 0 unconnected") and _only_minor_drc(run)
-    return {"outline": [W, H], "ok": all(ok for ok, _ in g.values()), "stage": "gates",
-            "detail": {k: v[1] for k, v in g.items()}, "run": str(run), "not_size": not_size}
+    cls, why = classify(run)
+    # not_size (kept for older readers): a board that routed every connection with only local DRC errors but fails
+    # the width gate is not short of room: growing it does not change the widths the router draws (obd-solar 96 x 66)
+    return {"outline": [W, H], "seed": seed, "ok": all(ok for ok, _ in g.values()), "stage": "gates",
+            "detail": {k: v[1] for k, v in g.items()}, "run": str(run), "class": cls, "not_size": cls == "width",
+            **({"local": why} if cls == "local" else {})}
 
 
-def _only_minor_drc(run, minor=("starved_thermal",)):
-    d = json.loads((run / "eval" / "drc.json").read_text())
-    return all(v.get("type") in minor for v in d.get("violations", []) if v.get("severity") == "error")
+def _mm(v):
+    """A length in mm: an int when whole (the attempt folders are named <W>x<H>)."""
+    f = float(v)
+    return int(f) if f == int(f) else f
 
 
 def main(argv=None):
@@ -118,11 +280,17 @@ def main(argv=None):
     ap.add_argument("board_json")
     ap.add_argument("workdir")
     ap.add_argument("--start-density", type=float, default=0.25)
-    ap.add_argument("--shrink", type=float, default=0.85, help="area factor per step after a pass")
+    ap.add_argument("--shrink", type=float, default=0.85, help="area factor per step after a fit")
     ap.add_argument("--max-density", type=float, default=0.45)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--time", type=int, default=0, help="layout.sh budget per attempt, s (0: its default)")
     ap.add_argument("--max-attempts", type=int, default=3, help="attempts in this call (the search resumes)")
+    ap.add_argument("--outline", type=_mm, nargs=2, metavar=("W", "H"),
+                    help="a required outline: try only this one (board.json outline_required)")
+    ap.add_argument("--local-retries", type=int, default=1,
+                    help="seeds tried again at the smallest outline that failed only locally (default 1)")
+    ap.add_argument("--no-local", action="store_true",
+                    help="count local failures (starved_thermal, a few router clearance slips) as too small")
     a = ap.parse_args(argv)
     wd = Path(a.workdir).resolve()
     wd.mkdir(parents=True, exist_ok=True)
@@ -131,31 +299,30 @@ def main(argv=None):
     W0, H0 = json.loads(Path(a.board_json).read_text())["outline"]
     st = json.loads(state_p.read_text()) if state_p.exists() else {"area_mm2": area, "aspect": W0 / H0, "attempts": []}
     env = dict(os.environ)
+    ol, seed, why = next_step(st["attempts"], st["aspect"], area, a)
     for _ in range(a.max_attempts):
-        done = st["attempts"]
-        passed = [x for x in done if x["ok"]]
-        if done and passed and not done[-1]["ok"]:
-            break                                              # shrunk past the smallest passing size
-        if done and not passed and done[-1].get("not_size"):
-            print("size_search: stop: every connection routed but tracks are too narrow; a larger board will not fix "
-                  "the router's widths (obd-solar FRICTION.md #47)")
+        if ol is None:
             break
-        if not done:
-            ol = outline_for(area, st["aspect"], a.start_density)
-        else:
-            last = done[-1]["outline"]
-            f = math.sqrt(a.shrink if done[-1]["ok"] else 1 / a.shrink)
-            ol = (math.ceil(last[0] * f), math.ceil(last[1] * f))
-        if area / (ol[0] * ol[1]) > a.max_density:
-            break
-        print(f"size_search: {ol[0]} x {ol[1]} mm ({area / (ol[0] * ol[1]):.0%} courtyard density)", flush=True)
-        res = attempt(Path(a.design_out).resolve(), Path(a.board_json).resolve(), wd, ol, a.seed, a.time, env)
-        print(f"size_search: {'PASS' if res['ok'] else 'FAIL'} {res['stage']}: {res['detail']}", flush=True)
+        print(f"size_search: {ol[0]} x {ol[1]} mm ({area / (ol[0] * ol[1]):.0%} courtyard density), seed {seed}: "
+              f"{why}", flush=True)
+        res = attempt(Path(a.design_out).resolve(), Path(a.board_json).resolve(), wd, ol, seed, a.time, env)
+        print(f"size_search: {'PASS' if res['ok'] else 'FAIL'} ({res['class']}) {res['stage']}: {res['detail']}"
+              + "".join(f"\n  local: {w}" for w in res.get("local", [])), flush=True)
         st["attempts"].append(res)
-        best = min((x for x in st["attempts"] if x["ok"]), key=lambda x: x["outline"][0] * x["outline"][1], default=None)
-        st["best"] = best["outline"] if best else None
+        summarize(st, not a.no_local, a.outline)
         state_p.write_text(json.dumps(st, indent=1))
-    print(f"size_search: best {st.get('best')} after {len(st['attempts'])} attempt(s) ({state_p})")
+        ol, seed, why = next_step(st["attempts"], st["aspect"], area, a)
+    summarize(st, not a.no_local, a.outline)
+    st["finished"] = ol is None
+    st["stop"] = why if ol is None else None
+    st["required_outline"] = list(a.outline) if a.outline else None
+    state_p.write_text(json.dumps(st, indent=1))
+    if ol is None:
+        print(f"size_search: stop: {why}")
+    else:
+        print(f"size_search: not finished: next {ol[0]} x {ol[1]} seed {seed} ({why}); run again")
+    print(f"size_search: best {st.get('best')} ({st.get('best_class')}) after {len(st['attempts'])} attempt(s)"
+          + "".join(f"\n  local at best: {w}" for w in st.get("best_local") or []) + f" ({state_p})")
     return 0 if st.get("best") else 1
 
 

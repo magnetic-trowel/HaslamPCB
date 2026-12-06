@@ -19,18 +19,20 @@ passed everything.
 | build | haslamsynth jlc + build | exit 0 (0 unwaived errors, ERC, parity) |
 | board | sch_to_board.py at the chosen outline (size stage's best, else board.json) | board written |
 | preflight | preflight.py --probe | 0 FAIL (incl. board.fab: the fab profile) |
-| size | size_search.py (resumable; may need several calls) | a passing outline exists |
+| size | size_search.py (resumable; may need several calls; density options pass through; board.json "outline_required" tries only that outline) | a fitting outline exists: one that passed, or failed only locally (starved_thermal, <= 3 router clearance slips, 0 unconnected) |
 | layout | layout.sh, HASLAM_EVAL=0, one seed per call | >= SEEDS seeds routed; best passes DRC (0/0) and width_check |
-| physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; keeps the best physics rank | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
+| physics | haslam.excite.evaluate + haslam.intent status + haslam.physics.return_path on every passing seed; saves each seed as it finishes and keeps the best physics rank; compares tj_<ref> design calcs with haslam's junction temperatures | that seed: evaluation complete, no hard term violated or untested (--return-gate: no return-path warning on a net the intent states t_r_s for) |
 | warnings | DRC warnings of the physics stage's seed by type, plus tombstone_risk (tombstone_check.py) | every type listed in DESIGN_DIR/drc_warnings.json with a reason |
-| review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py |
+| review | an independent review | DESIGN_DIR/REVIEW.md newer than design.py and parts.py, with header lines `Reviewer: <who>` and `Independent: yes` |
 | fab | fab_outputs.py (no --allow-open) | fab-report gate pass; no blocking question open in report.md |
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -58,7 +60,7 @@ class Ctx:
 
     provisional = False
 
-    def record(self, stage, ok, detail, **extra):
+    def record(self, stage, ok, detail, quiet=False, **extra):
         # re-read first: stages run as separate (queued) processes, and writing back the copy read at start erased
         # what other stages recorded meanwhile (obd-solar FRICTION.md #86: a 10-min physics job wiped warnings/review)
         if self.status_p.exists():
@@ -68,7 +70,8 @@ class Ctx:
             self.status[stage]["provisional"] = True
             detail = f"[provisional] {detail}"
         self.save()
-        print(f"{stage}: {'PASS' if ok else 'FAIL'} {detail}")
+        if not quiet:
+            print(f"{stage}: {'PASS' if ok else 'FAIL'} {detail}")
         return 0 if ok else 1
 
     def sources_mtime(self):
@@ -87,6 +90,20 @@ def sh(cmd, log=None, env=None, cwd=None):
         r = subprocess.run(cmd, stdout=f if log else subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                            env=env or os.environ, cwd=cwd or REPO)
     return r.returncode, (Path(log).read_text() if log else r.stdout)
+
+
+def tail_text(txt, n=300):
+    """The end of a log, at most about n characters, starting at a line boundary (else a word boundary), so a stage
+    detail never starts mid-word (the doorman-bus-gw test, 2026-12-05: "rman-bus-gw-bom.csv")."""
+    txt = txt.strip()
+    if len(txt) <= n:
+        return txt
+    cut = txt[-n:]
+    nl = cut.find("\n")
+    if 0 <= nl < len(cut) - 1:
+        return "... " + cut[nl + 1:].strip()
+    sp = cut.find(" ")
+    return "... " + (cut[sp + 1:] if 0 <= sp < len(cut) - 1 else cut)
 
 
 def kpy():
@@ -122,7 +139,7 @@ def st_board(c, a):
     W, H = outline(c)
     rc, txt = sh(kpy() + [str(HERE / "sch_to_board.py"), str(c.out), str(board_json(c)), "--outline", str(W), str(H)],
                  c.work / "board.log")
-    return c.record("board", rc == 0, f"{W} x {H} mm" if rc == 0 else txt[-300:], outline=[W, H])
+    return c.record("board", rc == 0, f"{W} x {H} mm" if rc == 0 else tail_text(txt), outline=[W, H])
 
 
 def st_preflight(c, a):
@@ -132,19 +149,64 @@ def st_preflight(c, a):
     return c.record("preflight", rc == 0, txt.strip().splitlines()[-1] if txt.strip() else "", lines=fails)
 
 
-def st_size(c, a):
-    cmd = [sys.executable, str(HERE / "size_search.py"), str(c.out), str(board_json(c)), str(c.work / "size"),
-           "--max-attempts", str(a.attempts)] + (["--time", str(a.time)] if a.time else [])
-    rc, txt = sh(cmd, c.work / "size.log")
-    st = json.loads((c.work / "size" / "state.json").read_text()) if (c.work / "size" / "state.json").exists() else {}
+def required_outline(bj):
+    """[W, H] when board.json says the outline is a requirement (key "outline_required": true, or a non-empty
+    string giving the reason, e.g. "REQ-4: fits the 50 x 35 mm enclosure"), else None. The size stage then tries
+    only that outline (the dcdc-50v-buck test, 2026-12-05)."""
+    try:
+        d = json.loads(Path(bj).read_text())
+    except (OSError, ValueError):
+        return None
+    req = d.get("outline_required")
+    return [d["outline"][0], d["outline"][1]] if req and d.get("outline") else None
+
+
+def size_args(a, req=None):
+    """size_search.py options from the pipeline's: the density and shrink options pass through when given (the
+    search's own defaults otherwise), a required outline becomes --outline."""
+    out = ["--max-attempts", str(a.attempts)] + (["--time", str(a.time)] if a.time else [])
+    for opt in ("start_density", "max_density", "shrink", "local_retries"):
+        v = getattr(a, opt, None)
+        if v is not None:
+            out += [f"--{opt.replace('_', '-')}", f"{v:g}"]
+    if getattr(a, "no_local", False):
+        out.append("--no-local")
+    if req:
+        out += ["--outline", f"{req[0]:g}", f"{req[1]:g}"]
+    return out
+
+
+def size_detail(st, req=None):
+    """(ok, detail) of the size stage from size_search's state.json."""
     done = st.get("attempts", [])
-    finished = bool(done) and any(x["ok"] for x in done) and not done[-1]["ok"]
-    not_size = bool(done) and done[-1].get("not_size")
-    ok = bool(st.get("best"))
-    why = (" (stopped: every connection routed but tracks too narrow; not a board-size problem, see width gate)"
-           if not_size and not ok else "" if finished or ok else " (search not finished: run `size` again)")
-    return c.record("size", ok, f"best {st.get('best')} after {len(done)} attempt(s){why}",
-                    best=st.get("best"), finished=finished, not_size=not_size)
+    best, cls = st.get("best"), st.get("best_class")
+    ok = bool(best)
+    if not done:
+        return False, "no attempt yet: run `size`"
+    head = (f"required outline {req[0]:g} x {req[1]:g} mm: " if req else "") + f"best {best}"
+    if ok and cls == "local":
+        head += (" (failed only locally there: " + "; ".join(st.get("best_local") or [])[:300]
+                 + "; the layout seeds must clear them, or `layout` another seed)")
+    elif ok and st.get("best_pass") and st["best_pass"] != best:
+        head += f" (smallest outline that passed every gate: {st['best_pass']})"
+    tail = f" after {len(done)} attempt(s)"
+    if not st.get("finished", True):
+        tail += " (search not finished: run `size` again)"
+    elif st.get("stop") and not ok:
+        tail += f" (stopped: {st['stop']})"
+    return ok, head + tail
+
+
+def st_size(c, a):
+    req = required_outline(board_json(c))
+    cmd = [sys.executable, str(HERE / "size_search.py"), str(c.out), str(board_json(c)), str(c.work / "size")]
+    rc, txt = sh(cmd + size_args(a, req), c.work / "size.log")
+    st = json.loads((c.work / "size" / "state.json").read_text()) if (c.work / "size" / "state.json").exists() else {}
+    ok, detail = size_detail(st, req)
+    done = st.get("attempts", [])
+    return c.record("size", ok, detail, best=st.get("best"), best_class=st.get("best_class"),
+                    best_local=st.get("best_local"), finished=st.get("finished"), required=req,
+                    not_size=bool(done) and done[-1].get("class", "") == "width")
 
 
 def _seed_runs(c):
@@ -171,9 +233,62 @@ def st_layout(c, a):
     passing = [r for r in runs if all(ok for ok, _ in _gates(r).values())]
     best = passing[0] if passing else None          # the physics stage evaluates every passing seed and picks
     ok = len(runs) >= SEEDS and best is not None
+    hint = shrink_hint(extent(best / f"{c.slug}.kicad_pcb")) if best else None
+    if hint:
+        print(f"  {hint}")
     return c.record("layout", ok, f"{len(runs)}/{SEEDS} seeds, {len(passing)} passing DRC and width"
-                    + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)"),
-                    seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing])
+                    + ("" if len(runs) >= SEEDS else f": run `layout` {SEEDS - len(runs)} more time(s)")
+                    + (f"; {hint}" if hint else ""),
+                    seeds=res, best=str(best) if best else None, passing=[str(r) for r in passing], shrink_hint=hint)
+
+
+EXTENT = r'''
+import json, sys, pcbnew
+b = pcbnew.LoadBoard(sys.argv[1])
+e = b.GetBoardEdgesBoundingBox()
+mm = lambda r: [pcbnew.ToMM(v) for v in (r.GetLeft(), r.GetTop(), r.GetRight(), r.GetBottom())]
+parts = []
+for fp in b.GetFootprints():
+    cy = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
+    parts.append(mm(cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)))
+print("EXTENT " + json.dumps(dict(edge=mm(e), parts=[min(p[0] for p in parts), min(p[1] for p in parts),
+                                                     max(p[2] for p in parts), max(p[3] for p in parts)])))
+'''
+
+
+def extent(board):
+    """{edge, parts}: the board outline's and the parts' courtyards' bounding boxes [x0, y0, x1, y1] in mm (KiCad's
+    Python), or None when KiCad cannot read the board."""
+    if not Path(board).exists():
+        return None
+    try:
+        r = subprocess.run(kpy() + ["-c", EXTENT, str(board)], capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    line = next((ln for ln in r.stdout.splitlines() if ln.startswith("EXTENT ")), None)
+    return json.loads(line[7:]) if line else None
+
+
+SHRINK_MARGIN_MM = 1.0          # per side beyond the courtyards: edge clearance (JLC 0.3 mm) plus a pour border
+SHRINK_REPORT = 0.10            # report when the outline could lose at least this share of its area
+
+
+def shrink_hint(ext, margin=SHRINK_MARGIN_MM):
+    """'parts span ... : the outline could shrink to W x H mm (-N % area)' when the routed parts' courtyards plus
+    `margin` per side leave at least SHRINK_REPORT of the outline empty (the doorman-bus-gw test, 2026-12-05: 83 x 86 mm
+    with its right third empty), else None. A hint: edge-anchored parts move with the outline, so the size stage
+    must route that outline (`size --start-density`, or a required outline) before it counts."""
+    if not ext:
+        return None
+    e, p = ext["edge"], ext["parts"]
+    W, H = e[2] - e[0], e[3] - e[1]
+    w, h = min(W, p[2] - p[0] + 2 * margin), min(H, p[3] - p[1] + 2 * margin)
+    if W <= 0 or H <= 0 or 1 - (w * h) / (W * H) < SHRINK_REPORT:
+        return None
+    side = lambda v, full: math.ceil(v) if v < full - 0.5 else round(full)     # the edge box includes its line
+    return (f"parts' courtyards span {p[2] - p[0]:.1f} x {p[3] - p[1]:.1f} mm of the {W:.0f} x {H:.0f} mm outline: "
+            f"it could shrink to about {side(w, W)} x {side(h, H)} mm (-{1 - w * h / (W * H):.0%} area, "
+            f"{margin:g} mm margin) if the brief wants it small; route that outline in the size stage first")
 
 
 def _provisional_rank(run):
@@ -212,9 +327,68 @@ def _hard_unwitnessed(st):
             and (r.get("incomplete") or (not r.get("matched") and not r.get("overridden_by")))]
 
 
+def failing_terms(st):
+    """The hard terms a haslam.intent status says are violated: [{id, obs, value, limit, margin, dominant}] (the
+    status's own strings; dominant names the source and condition that set the worst value)."""
+    return [dict(id=r["id"], obs=r.get("obs"), value=r.get("value"), limit=r.get("limit"), margin=r.get("margin"),
+                 dominant=r.get("dominant"), **({"f_MHz": r["f_MHz"]} if r.get("f_MHz") else {}))
+            for r in (st or {}).get("terms") or [] if r.get("tier") == "hard" and r.get("met") is False]
+
+
+def term_line(t):
+    """'T-TJ-U1 151.4 C (max 150 C, margin -1.434 C; worst: junction temperature of U1)'."""
+    return (f"{t['id']} {t.get('value')} ({t.get('limit')}"
+            + (f", margin {t['margin']}" if t.get("margin") else "")
+            + (f"; worst: {t['dominant']}" + (f" at {t['f_MHz']} MHz" if t.get("f_MHz") else "")
+               if t.get("dominant") else "") + ")")
+
+
+SI = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "m": 1e-3, "k": 1e3, "M": 1e6, "G": 1e9}
+
+
+def quantity(text):
+    """(value, unit) of a status string such as '151.4 C', '1.256 mV', 'max 150 C', '889 µV'; None when it is not one.
+    A prefix is folded into the value when a unit follows it ('mV' -> V; 'm' alone stays metres)."""
+    m = re.search(r"(-?[0-9.]+(?:e[-+]?[0-9]+)?)\s*(\S*)\s*$", str(text or ""))
+    if not m:
+        return None
+    v, unit = float(m.group(1)), m.group(2)
+    if len(unit) > 1 and unit[0] in SI:
+        return v * SI[unit[0]], unit[1:]
+    return v, unit
+
+
+SAME_SPREAD = 0.10      # every seed's value within 10 % of the limit of each other: the layout is not the lever
+
+
+def same_hard_failure(seeds):
+    """When every evaluated seed fails the same hard term(s) with similar values (their spread at most SAME_SPREAD of
+    the limit), a line saying so, since another seed will not fix it (the dcdc-50v-buck test, 2026-12-05: three seeds at
+    151.4-152.6 C against 150 C, and the stage still said to route another seed). None otherwise."""
+    if len(seeds) < 2 or any(v["ok"] or not v.get("terms") for v in seeds.values()):
+        return None
+    common = frozenset.intersection(*[frozenset(t["id"] for t in v["terms"]) for v in seeds.values()])
+    if not common:
+        return None
+    out = []
+    for tid in sorted(common):
+        ts = [t for v in seeds.values() for t in v["terms"] if t["id"] == tid]
+        vals, lim = [quantity(t.get("value")) for t in ts], quantity(ts[0].get("limit"))
+        if any(q is None for q in vals) or lim is None or len({q[1] for q in vals}) != 1:
+            return None
+        nums = [q[0] for q in vals]
+        if max(nums) - min(nums) > SAME_SPREAD * max(abs(lim[0]), 1e-30):
+            return None
+        out.append(f"{tid} {min(nums):.4g}-{max(nums):.4g} {vals[0][1]} against {lim[0]:.4g} {lim[1]}")
+    return (f"design issue: all {len(seeds)} seeds fail the same hard term(s) with similar values ("
+            + "; ".join(out) + "): another seed will not fix it; change the design (the part, its copper, its "
+            "operating point or the stated facts), rebuild and route again")
+
+
 def physics_verdict(st):
     """(ok, reasons, rank key) of one seed's haslam.intent status. Fails on: no score, an incomplete evaluation, a hard
-    violation, a hard term nothing tested. Key: failing seeds last, then hard violation, then limit + cost
+    violation (each violated term named with its value, limit and worst case: the dcdc-50v-buck test, 2026-12-05), a hard
+    term nothing tested. Key: failing seeds last, then hard violation, then limit + cost
     (haslam.intent.objective.key)."""
     if st is None:
         return False, ["no eval/status.json (see excite.log)"], (1, float("inf"), float("inf"), float("inf"))
@@ -226,7 +400,9 @@ def physics_verdict(st):
     if not complete:
         why.append(f"incomplete: {st.get('why_incomplete') or st.get('not_computed')}")
     if hard:
-        why.append(f"{hard:g} hard violation(s)")
+        terms = failing_terms(st)
+        why.append(f"hard violation {hard:g}: " + "; ".join(term_line(t) for t in terms) if terms
+                   else f"{hard:g} hard violation(s)")
     if blind:
         why.append(f"hard term(s) {blind} tested nothing (matched no observation or rest on uncomputed sources): "
                    "fix the term's obs/where, or make it 'report' if the board cannot show it")
@@ -238,31 +414,52 @@ def _fresh(out, *inputs):
     return out.exists() and all(out.stat().st_mtime >= p.stat().st_mtime for p in inputs if p.exists())
 
 
+def _load_json(p):
+    try:
+        return json.loads(Path(p).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _saved(out, *inputs):
+    """out exists, is newer than every input, and parses: a seed's saved result can be reused."""
+    return _fresh(out, *inputs) and _load_json(out) is not None
+
+
 def _evaluate(c, run, refresh=False):
     """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs newer than its board and
-    intent unless refresh. Returns (status dict or None, error text or None)."""
+    intent unless refresh. Each output is written under a temporary name and renamed when complete, so a stage killed
+    mid-seed (the doorman-bus-gw test, 2026-12-05: the 2 h job limit) keeps every finished seed and leaves no half-written
+    file that a rerun would take for a result. Returns (status dict or None, error text or None)."""
     board = run / f"{c.slug}.kicad_pcb"
     intent = run / f"{c.slug}.haslam_intent.json"
     ex, sp = run / "eval/excite.json", run / "eval/status.json"
     env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
     py = str(REPO / "haslam/.venv/bin/python")
-    if refresh or not _fresh(ex, board, intent):
+    if refresh or not _saved(ex, board, intent):
         # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop
         # (FRICTION #52)
+        part = ex.with_name("excite.part.json")
         rc, _ = sh([py, "-u", "-W", "ignore", "-m", "haslam.excite.evaluate", str(board), "--intent", str(intent),
-                    "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(ex)],
+                    "--cell-pitch", os.environ.get("HASLAM_CELL_PITCH", "0.125"), "-o", str(part)],
                    c.work / f"excite-{run.name}.log", env=env)
         if rc != 0:
             # a negative code is a signal: -9 is SIGKILL, which on a container is usually the OOM killer (the
             # obd-solar evaluation was killed at 13 GB resident on a 15 GB host, FRICTION.md #52)
             why = f"killed by signal {-rc} (SIGKILL: check `dmesg` for the OOM killer)" if rc < 0 else f"exit {rc}"
             return None, f"haslam.excite.evaluate {why}; see {c.work / f'excite-{run.name}.log'}"
-    if refresh or not _fresh(sp, ex, intent):
+        if part.exists():
+            os.replace(part, ex)
+    else:
+        print(f"  {run.name}: reusing the saved evaluation (eval/excite.json is newer than its board and intent)")
+    if refresh or not _saved(sp, ex, intent):
+        part = sp.with_name("status.part.json")
         sh([py, "-u", "-W", "ignore", "-m", "haslam.intent", "status", str(ex), "--intent", str(intent),
-            "--detailed", "-o", str(sp)], c.work / f"status-{run.name}.log", env=env)
-    if not sp.exists():
-        return None, None
-    return json.loads(sp.read_text()), None
+            "--detailed", "-o", str(part)], c.work / f"status-{run.name}.log", env=env)
+        if not part.exists():
+            return None, None                   # a stale status.json is no verdict on the new evaluation
+        os.replace(part, sp)
+    return _load_json(sp), None
 
 
 def edge_critical(intent):
@@ -327,21 +524,101 @@ def st_physics(c, a):
             ok, key = False, (1,) + tuple(key[1:])
         stats[run.name], keys[run.name] = st or {}, key
         tiers = (st or {}).get("tiers")
-        seeds[run.name] = dict(ok=ok, why=why, return_path=rwhy,
+        seeds[run.name] = dict(ok=ok, why=why, return_path=rwhy, terms=failing_terms(st),
                                priced=round(tiers["limit"] + tiers["cost"], 4) if tiers else None)
         print(f"  {run.name}: {'pass' if ok else 'FAIL'}"
               + (f"  limits + costs {seeds[run.name]['priced']:.4g}" if tiers else "") + "".join(f"; {w}" for w in why)
-              + ("".join(f"; (report only) {w}" for w in rwhy) if rwhy and not gate_rp else ""))
+              + ("".join(f"; (report only) {w}" for w in rwhy) if rwhy and not gate_rp else ""), flush=True)
+        # progress in status.json after each seed (not a verdict: ok False, in_progress), so a killed stage shows what
+        # it finished; the seed's own eval/ files are what a rerun reuses
+        c.record("physics", False, f"in progress: {len(seeds)} of {len(passing)} seeds evaluated",
+                 quiet=True, in_progress=True, seeds=seeds)
     pick = min(passing, key=lambda b: (keys[Path(b).name], Path(b).name))
     v = seeds[Path(pick).name]
     st = stats[Path(pick).name]
     tiers = st.get("tiers")
     n_ok = sum(s["ok"] for s in seeds.values())
+    same = same_hard_failure(seeds)
+    tj = tj_disagreements(calcs_of(c.out / "report.md"), junction_temps(Path(pick) / "eval/excite.json", st))
+    for w in tj:
+        print(f"  WARN {w}")
+    if same:
+        print(f"  {same}")
     detail = (f"{Path(pick).name} of {len(seeds)} evaluated ({n_ok} passing)"
               + (f", limits {tiers['limit']:.4g} + costs {tiers['cost']:.4g} {st.get('currency', '')}" if tiers else "")
               + "".join(f"; {w}" for w in v["why"])
-              + ("" if v["ok"] else "; route another seed (`layout`) and run `physics` again, or fix the design"))
-    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds)
+              + ("" if v["ok"] else f"; {same}" if same else
+                 "; route another seed (`layout`) and run `physics` again, or fix the design")
+              + "".join(f"; WARN {w}" for w in tj))
+    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same, tj_warnings=tj)
+
+
+# ------------------------------------------------------------------------------------- design calcs vs physics
+TJ_CALC = re.compile(r"^tj_([a-z]+[0-9]+)(?:_|$)", re.I)
+# A hand calc on a datasheet R_thJA against the board's own heat network: 10-30 K/W apart at ~0.5 W is 5-15 K;
+# beyond 15 K one of them rests on a wrong assumption (2026-12-05 tests: 44 K)
+TJ_TOLERANCE_C = 15.0
+
+
+def calcs_of(report):
+    """{name: (value, unit)} of the build's calculations (out/report.md, '## Calculations' table: | Name | Value |
+    Limit | Expression | Note |)."""
+    try:
+        text = Path(report).read_text()
+    except OSError:
+        return {}
+    out, on = {}, False
+    for ln in text.splitlines():
+        if ln.startswith("## "):
+            on = ln.strip() == "## Calculations"
+            continue
+        cells = [x.strip() for x in ln.strip().strip("|").split("|")] if on and ln.startswith("|") else []
+        if len(cells) >= 2 and cells[0] not in ("Name", "") and not set(cells[0]) <= set("-: "):
+            q = quantity(cells[1])
+            if q:
+                out[cells[0]] = q
+    return out
+
+
+def junction_temps(excite, status=None):
+    """{ref: worst junction temperature in C} from haslam's evaluation: excite.json temp.junction observations (worst
+    over corners), else the status's terms and unclaimed rows labelled 'junction temperature of <ref>'."""
+    out = {}
+    ev = _load_json(excite) or {}
+    for o in ev.get("observations") or []:
+        part = (o.get("scope") or {}).get("part")
+        if o.get("id") == "temp.junction" and part and o.get("values"):
+            out[part] = max(out.get(part, float("-inf")), max(o["values"]))
+    if out:
+        return out
+    for r in ((status or {}).get("terms") or []) + ((status or {}).get("unclaimed") or []):
+        m = re.match(r"junction temperature of (\S+)", str(r.get("dominant") or r.get("label") or ""))
+        q = quantity(r.get("value") or r.get("worst"))
+        if m and q and q[1] == "C" and (r.get("obs") == "temp.junction"):
+            out[m.group(1)] = max(out.get(m.group(1), float("-inf")), q[0])
+    return out
+
+
+def tj_disagreements(calcs, tj, tol=TJ_TOLERANCE_C):
+    """Lines for each design calc named tj_<ref>[_...] in C whose value differs from haslam's junction temperature
+    of that part by more than tol (the dcdc-50v-buck test, 2026-12-05: calc tj_u1_max 107 C, haslam 151 C, and nothing
+    compared them). A calc whose part haslam did not observe is named too: its claim is unchecked."""
+    out = []
+    refs = {r.upper(): r for r in tj}
+    for name, (v, unit) in sorted(calcs.items()):
+        m = TJ_CALC.match(name)
+        if not m or unit != "C":
+            continue
+        ref = refs.get(m.group(1).upper())
+        if ref is None:
+            out.append(f"calc {name} {v:.4g} C: haslam reports no junction temperature for {m.group(1).upper()}, "
+                       "so nothing checked it")
+        elif abs(tj[ref] - v) > tol:
+            out.append(f"calc {name} {v:.4g} C but haslam's worst junction temperature of {ref} is {tj[ref]:.4g} C "
+                       f"({tj[ref] - v:+.0f} K, tolerance {tol:g} K; the calc is "
+                       + ("optimistic" if tj[ref] > v else "conservative") + "): one of them rests on a wrong "
+                       "assumption (R_thJA against this board's copper, the loss, the ambient); reconcile them")
+    return out
 
 
 def _chosen(c):
@@ -413,12 +690,44 @@ def edit_time(p):
     return p.stat().st_mtime
 
 
+def review_header(text):
+    """{reviewer, independent} from REVIEW.md's header lines (before the first '## ' section): `Reviewer: <who>` and
+    `Independent: yes|no`, any case, markdown emphasis allowed (**Reviewer:** x). Missing keys are None."""
+    out = dict(reviewer=None, independent=None)
+    for ln in text.splitlines():
+        if ln.startswith("## "):
+            break
+        m = re.match(r"^[\s>*_-]*(reviewer|independent)[*_\s]*:[*_\s]*(.*?)[*_\s]*$", ln, re.I)
+        if m:
+            out[m.group(1).lower()] = m.group(2).strip() or None
+    return out
+
+
+REVIEW_HOW = ("an independent review is one written by a reader who did not write the design: a fresh session or "
+              "sub-agent given only design.py, parts.py, out/report.md and docs/topics/workflow/"
+              "design-review-checklist.md, or a person; it puts `Reviewer: <who>` and `Independent: yes` at the top "
+              "of REVIEW.md")
+
+
+def review_verdict(rv, sources):
+    """(ok, detail) of the review gate: REVIEW.md exists, is newer than every source, and its header says
+    `Independent: yes` with a `Reviewer:` (2026-12-05 tests: a self-review passed the gate)."""
+    if not rv.exists():
+        return False, f"write REVIEW.md following docs/topics/workflow/design-review-checklist.md; {REVIEW_HOW}"
+    if edit_time(rv) < max(edit_time(s) for s in sources):
+        return False, "REVIEW.md is older than design.py/parts.py: review the current design again"
+    h = review_header(rv.read_text())
+    ind = (h["independent"] or "").lower()
+    if not h["reviewer"] or ind not in ("yes", "no"):
+        return False, ("REVIEW.md has no `Reviewer: <who>` and `Independent: yes|no` header lines; " + REVIEW_HOW)
+    if ind != "yes":
+        return False, f"REVIEW.md is a self-review (Reviewer: {h['reviewer']}, Independent: no); {REVIEW_HOW}"
+    return True, f"REVIEW.md is current, independent (Reviewer: {h['reviewer']})"
+
+
 def st_review(c, a):
-    rv = c.dd / "REVIEW.md"
-    ok = rv.exists() and edit_time(rv) >= max(edit_time(c.dd / f) for f in ("design.py", "parts.py"))
-    return c.record("review", ok, "REVIEW.md is current" if ok else
-                    "write REVIEW.md: an independent review of design.py/parts.py (newer than both), following "
-                    "docs/topics/workflow/design-review-checklist.md")
+    ok, detail = review_verdict(c.dd / "REVIEW.md", [c.dd / f for f in ("design.py", "parts.py")])
+    return c.record("review", ok, detail)
 
 
 def st_fab(c, a):
@@ -431,7 +740,7 @@ def st_fab(c, a):
     rc, txt = sh([sys.executable, str(HERE / "fab_outputs.py"), str(best / f"{c.slug}.kicad_pcb"), str(fab)],
                  c.work / "fab.log")
     ok = rc == 0 and (fab / "fab-report.json").exists() and not blocking
-    return c.record("fab", ok, ("blocking questions open in report.md; " if blocking else "") + txt.strip()[-300:])
+    return c.record("fab", ok, ("blocking questions open in report.md; " if blocking else "") + tail_text(txt))
 
 
 RUN = {"build": st_build, "board": st_board, "preflight": st_preflight, "size": st_size, "layout": st_layout,
@@ -445,6 +754,12 @@ def main(argv=None):
     ap.add_argument("--seed", type=int)
     ap.add_argument("--time", type=int, default=0)
     ap.add_argument("--attempts", type=int, default=2, help="size stage: attempts per call")
+    ap.add_argument("--start-density", type=float, help="size: first outline's courtyard density (size_search.py)")
+    ap.add_argument("--max-density", type=float, help="size: densest outline tried (size_search.py)")
+    ap.add_argument("--shrink", type=float, help="size: area factor per step (size_search.py)")
+    ap.add_argument("--local-retries", type=int, help="size: seeds tried again at an outline that failed only locally")
+    ap.add_argument("--no-local", action="store_true",
+                    help="size: count local failures (starved_thermal, a few router clearance slips) as too small")
     ap.add_argument("--collect", action="store_true", help="layout: judge the seeds already routed, route none")
     ap.add_argument("--return-gate", action="store_true",
                     help="physics: fail a seed with a return-path warning (haslam.physics.return_path, dV/V >= 0.05) "

@@ -84,13 +84,18 @@ class HaslamIntent:
         self.d = design
         self.nets, self.parts, self.cells, self.cables, self.terms = {}, {}, {}, [], []
         self.knobs = {}
+        self._part_whys = {}            # ref -> [(fact keys, why)]: one reason per value
 
     # -- facts ------------------------------------------------------------------------------
     def net(self, net, V_V, range_V=None, source=None, from_=None, kind=None, eta=None, why=""):
         self.nets[net] = dict(V_V=V_V, range_V=range_V, source=source, from_=from_, kind=kind, eta=eta, why=why)
 
     def part(self, ref, why="", **params):
-        self.parts.setdefault(ref, {}).update(params, why=why)
+        """Part facts. Several calls on one part (d.converter's theta_jb_C_W, the design's f_sw_Hz) each keep their
+        own reason: `why` becomes "keys: why; keys: why" when more than one source states its facts."""
+        self.parts.setdefault(ref, {}).update(params)
+        self._part_whys.setdefault(ref, []).append((tuple(params), why))
+        self.parts[ref]["why"] = join_whys(self._part_whys[ref])
 
     def cell(self, controller, cls, why="", vin=None, vout=None, **params):
         if cls not in CELL_CLASSES:
@@ -139,6 +144,35 @@ class HaslamIntent:
                                 f"V_bus,max less a margin, or drop it", [ref]))
         out += self.supply_priors(parts)
         out += self.thermal_priors(parts)
+        out += self.fsw_priors(parts)
+        return out
+
+    def fsw_priors(self, parts):
+        """`haslam_intent.fsw_prior` (warning): a commutation cell whose switching frequency neither the cell, its
+        controller's part facts nor haslam's curated part table (haslam.excite.parts.json) states, so haslam.excite
+        evaluates it at a 1 MHz class prior (0.3-3 MHz): dcdc-50v-buck's 388 kHz LMR38020 was scored at 1 MHz
+       . State it: d.converter(..., f_sw_Hz=...) or d.haslam.part(ref, f_sw_Hz=...)."""
+        try:
+            from haslam.excite.beliefs import lookup
+        except Exception:
+            lookup = None
+        cards = {p.ref: p.defn for p in self.d.all_parts() if p.ref}
+        out = []
+        for cid, c in sorted(self.cells.items()):
+            ref = cid.split(":")[-1]
+            if c.get("f_sw_Hz") is not None or parts.get(ref, {}).get("f_sw_Hz") is not None:
+                continue
+            dfn = cards.get(ref)
+            if lookup is not None and dfn is not None:
+                try:
+                    if "f_sw_Hz" in (lookup(f"{dfn.value or ''} {dfn.mpn or ''} {dfn.footprint or ''}") or {}):
+                        continue
+                except Exception:
+                    pass
+            out.append(("haslam_intent.fsw_prior",
+                        f"{cid}: no switching frequency stated, so haslam evaluates it at a 1 MHz class prior "
+                        f"(0.3-3 MHz); state the design's: d.converter(..., f_sw_Hz=...) or "
+                        f"d.haslam.part({ref!r}, f_sw_Hz=...)", [ref]))
         return out
 
     def thermal_priors(self, parts):
@@ -346,7 +380,11 @@ class HaslamIntent:
             if k not in self.nets:
                 self.nets[k] = v
         for k, v in dp.items():
-            self.parts[k] = {**v, **self.parts.get(k, {})}
+            merged = {**v, **self.parts.get(k, {})}
+            if k in self._part_whys:      # the card's reason for the facts it still sets, beside the explicit ones
+                merged["why"] = join_whys([(tuple(x for x in v if x != "why"), v.get("why", ""))]
+                                          + self._part_whys[k])
+            self.parts[k] = merged
         nets = {}
         for name, f in self.nets.items():
             kn = self._net(name, problems, f"haslam.net {name}")
@@ -423,6 +461,24 @@ class HaslamIntent:
             doc["knobs"] = dict(self.knobs)
         problems += haslam_check(doc)
         return doc, problems
+
+
+def join_whys(entries):
+    """One `why` from [(fact keys, why)] in the order stated: a later entry's keys replace an earlier one's, an
+    entry left with no keys drops out; one reason left is written as is, several as "keys: why; keys: why"."""
+    live = []
+    for i, (keys, why) in enumerate(entries):
+        later = {k for ks, _ in entries[i + 1:] for k in ks}
+        left = [k for k in keys if k not in later]
+        if (left or not keys) and why:
+            live.append((left, why))
+    merged = {}
+    for keys, why in live:                 # the same reason for several calls: one entry
+        ks = merged.setdefault(why, [])
+        ks.extend(k for k in keys if k not in ks)
+    if len(merged) <= 1:
+        return next(iter(merged), "")
+    return "; ".join(f"{', '.join(keys)}: {why}" if keys else why for why, keys in merged.items())
 
 
 HOT_CATEGORIES = ("ic", "module", "inductor", "transformer", "mosfet", "bjt", "diode")
