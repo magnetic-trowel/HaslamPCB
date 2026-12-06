@@ -112,7 +112,7 @@ LAYOUT_KEYS = ("cuts", "slots", "zones", "areas", "seed_area")
 def wants_board_json(spec, hand, design=None):
     """Whether the build writes board.json for this board spec (BoardSpec.board_json; None: a hand board.json, the
     layout geometry only boardgeom reads, or d.place.fixed parts, which only board.json carries to sch_to_board:
-    dcdc-50v-buck's fixed connectors and holes got no board.json and `pipeline.py board` failed, FRICTION.md F12)."""
+    dcdc-50v-buck's fixed connectors and holes got no board.json and `pipeline.py board` failed, 2026-12-05 test)."""
     if spec is None:
         return bool(hand)
     if spec.board_json is not None:
@@ -323,7 +323,7 @@ def switching_sources(design):
 def check_ground_pour(design, geometry, add):
     """`layout.no_ground_pour` (error, waivable): a board with a switching converter and no copper zone on a ground
     net, neither in d.board(zones=...) nor in board.json. sch_to_board pours only the zones it is given, so GND is
-    routed as tracks: dcdc-50v-buck (FRICTION.md F20) got to physics with its regulator's exposed pad spreading heat
+    routed as tracks: dcdc-50v-buck (2026-12-05 test) got to physics with its regulator's exposed pad spreading heat
     into nothing (Tj 195-209 C against 150 C) and 1.3 V of feedback pickup with no return plane, and no stage before
     physics said so."""
     if not design.boards:

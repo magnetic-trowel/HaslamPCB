@@ -158,7 +158,7 @@ def placed_area(path):
     """(area mm2, how) a part takes on the board for density: its courtyard, or its body plus BODY_MARGIN_MM when
     the courtyard is over BODY_RATIO times that and reaches over BODY_OVERHANG_MM past the body on some side.
     KiCad's RF_Module:ESP32-S3-WROOM-1 courtyard holds Espressif's antenna clearance, 48 x 41 mm (15 mm past the
-    module on three sides) around an 18 x 25.5 mm module: 99 % density on doorman-bus-gw (FRICTION.md F9). That
+    module on three sides) around an 18 x 25.5 mm module: 99 % density on doorman-bus-gw (2026-12-05 test). That
     clearance overhangs the board edge or lies under other parts' keep-outs, so it is not area the parts compete
     for. An ordinary courtyard is the body plus IPC-7351's 0.1-0.5 mm excess; a mounting hole's (the screw head,
     1.6-2.4 mm past the hole, 3.4-3.6x its area) and a solder jumper's (1 mm, 3x) are real occupied area and stay
@@ -327,7 +327,7 @@ def check(design, fplibs, netclasses, pair_mm, bridging, add, pair_v=None):
 
     def because(na, nb, c):
         """What set clearance c between KiCad nets na and nb: the functional rule's own pair or the net class's
-        worst in-domain pair, with their voltage ranges (doorman-bus-gw FRICTION.md F10: 102 errors named no
+        worst in-domain pair, with their voltage ranges (the doorman-bus-gw test, 2026-12-05: 102 errors named no
         pair, and a 30.7 V switch node had widened a whole class past the IPC-2221B 30 V step)."""
         key = frozenset((na, nb))
         if pair_mm.get(key, 0.0) >= c - 1e-9 and c > min_clear:

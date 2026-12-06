@@ -100,7 +100,7 @@ class NetClasses:
             c = self.classes.setdefault(cls, {"name": cls, "clearance": floor, "track_width": 0.25,
                                               "domain": dom.name if dom else None, "nets": []})
             if clr > c["clearance"] and n in self.worst_with:
-                # the pair behind the class clearance (layout's rules.pin_escape / pad_gap name it: doorman FRICTION F10)
+                # the pair behind the class clearance (layout's rules.pin_escape / pad_gap name it: doorman-bus-gw test
                 c["set_by"] = (n, *self.worst_with[n])
             c["clearance"] = max(c["clearance"], clr)
             if width:

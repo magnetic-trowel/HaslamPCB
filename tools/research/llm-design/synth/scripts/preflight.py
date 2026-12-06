@@ -330,7 +330,7 @@ def check_priors(board):
 
 def probe_line(total, left, secs, blocked, names=None):
     """'routed N/M connections in T s; blocked: ...: <pads> <net> (rule), ...' (FRICTION.md #25: the old line printed
-    the diagnosis's own seconds, which read like the probe's time, and no routed count; dcdc-50v-buck F19: it named no
+    the diagnosis's own seconds, which read like the probe's time, and no routed count; the dcdc-50v-buck test: it named no
     blocked connection). M is KiCad's unconnected count of the placed board, N what routing removed from it."""
     if total is None or left is None:
         head = f"route ran {secs:.0f} s (connection counts unavailable: DRC did not run or no routed board)"
@@ -372,8 +372,8 @@ def relations_verdict(rel, intent, report=None):
     """(PASS|WARN, message) of the probe placement's relations line ('4 of 5 met; unmet [...]; conflicts [...]').
     Each unmet relation is named with where it came from in the intent: requested (restates a requirement), design
     (the designer's), auto (the build's decoupling nears). WARN when a requested or design relation is unmet
-    (dcdc-50v-buck F13: PASS with 0 of 5 met). Conflicts are explained, with haslam's reason from the placement
-    report's relation_conflict hazards when it wrote one (F14)."""
+    (2026-12-05 tests: PASS with 0 of 5 met). Conflicts are explained, with haslam's reason from the placement
+    report's relation_conflict hazards when it wrote one."""
     if not rel:
         return "PASS", ""
     unmet = _ids(rel, "unmet")

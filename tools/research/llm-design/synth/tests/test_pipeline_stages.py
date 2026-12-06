@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""pipeline.py's stage helpers on inputs shaped like the dcdc-50v-buck and doorman-bus-gw runs (FRICTION.md of each);
+"""pipeline.py's stage helpers on inputs shaped like the dcdc-50v-buck and doorman-bus-gw runs (2026-12-05);
 no KiCad, no haslam evaluation."""
 import argparse
 import importlib.util
@@ -78,7 +78,7 @@ def test_physics_names_each_failing_term():
 
 def test_same_hard_failure_on_every_seed_is_a_design_issue():
     seeds = {f"s{i}": dict(ok=False, terms=P.failing_terms(_status(v, "x"))) for i, v in
-             enumerate(("151.5 C", "151.4 C", "152.6 C"), 1)}          # dcdc-50v-buck FRICTION.md F26
+             enumerate(("151.5 C", "151.4 C", "152.6 C"), 1)}          # the dcdc-50v-buck test, 2026-12-05
     line = P.same_hard_failure(seeds)
     assert line.startswith("design issue: all 3 seeds") and "T-TJ-U1 151.4-152.6 C against 150 C" in line
     spread = dict(seeds, s3=dict(ok=False, terms=P.failing_terms(_status("195 C", "x"))))
@@ -143,7 +143,7 @@ def test_tj_calcs_against_haslam_junction_temperatures(tmp_path):
 
 def test_evaluate_reuses_saved_seed_and_ignores_half_written(tmp_path, monkeypatch):
     """A seed whose eval/ files are newer than its board and intent is not evaluated again (a rerun after a killed
-    stage, doorman-bus-gw FRICTION.md F20); a half-written excite.json is."""
+    stage, the doorman-bus-gw test, 2026-12-05); a half-written excite.json is."""
     run = tmp_path / "layout" / "s1"
     (run / "eval").mkdir(parents=True)
     for f in ("x.kicad_pcb", "x.haslam_intent.json"):
@@ -223,7 +223,7 @@ def test_cpl_extra_rotation_rows_come_first_and_cite_a_source():
 
 # ------------------------------------------------------------------------------------------------- finish_board
 def test_finish_board_deletes_locked_track_segments_not_vias(monkeypatch):
-    """doorman-bus-gw FRICTION.md F22: a locked 0.41 mm GND stub was skipped. Locked track segments are candidates
+    """the doorman-bus-gw test, 2026-12-05: a locked 0.41 mm GND stub was skipped. Locked track segments are candidates
     now (the connectivity trial still keeps one whose removal opens a connection); locked vias are not."""
     import sys
     import types
@@ -279,7 +279,7 @@ def test_preflight_probe_line_names_blocked_connections():
 
 
 def test_preflight_cells_flag_part_number_guesses():
-    """dcdc-50v-buck FRICTION.md F22: haslam guessed f_sw = 1 MHz from the LMR part-number rule and preflight said
+    """the dcdc-50v-buck test, 2026-12-05: haslam guessed f_sw = 1 MHz from the LMR part-number rule and preflight said
     "all with V, I and f_sw", because only "class default" lines counted as guesses."""
     F = _load("preflight")
     basis = ["I = 0.6 x the 2.6 A rating in L1's value", "f_sw = 1 MHz for LMR\\d{5}",

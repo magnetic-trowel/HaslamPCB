@@ -84,7 +84,7 @@ class HaslamIntent:
         self.d = design
         self.nets, self.parts, self.cells, self.cables, self.terms = {}, {}, {}, [], []
         self.knobs = {}
-        self._part_whys = {}            # ref -> [(fact keys, why)]: one reason per value (FRICTION F16)
+        self._part_whys = {}            # ref -> [(fact keys, why)]: one reason per value
 
     # -- facts ------------------------------------------------------------------------------
     def net(self, net, V_V, range_V=None, source=None, from_=None, kind=None, eta=None, why=""):
@@ -151,7 +151,7 @@ class HaslamIntent:
         """`haslam_intent.fsw_prior` (warning): a commutation cell whose switching frequency neither the cell, its
         controller's part facts nor haslam's curated part table (haslam.excite.parts.json) states, so haslam.excite
         evaluates it at a 1 MHz class prior (0.3-3 MHz): dcdc-50v-buck's 388 kHz LMR38020 was scored at 1 MHz
-        (FRICTION F22). State it: d.converter(..., f_sw_Hz=...) or d.haslam.part(ref, f_sw_Hz=...)."""
+       . State it: d.converter(..., f_sw_Hz=...) or d.haslam.part(ref, f_sw_Hz=...)."""
         try:
             from haslam.excite.beliefs import lookup
         except Exception:

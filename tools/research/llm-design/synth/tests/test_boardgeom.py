@@ -177,7 +177,7 @@ def test_no_board_json_for_a_design_without_layout_geometry(tmp_path):
 
 
 def test_fixed_parts_write_board_json(tmp_path):
-    """dcdc-50v-buck FRICTION.md F12: holes and fixed connectors, no zones: `pipeline.py board` found no board.json.
+    """the dcdc-50v-buck test, 2026-12-05: holes and fixed connectors, no zones: `pipeline.py board` found no board.json.
     A d.place.fixed part other than a mounting hole only reaches the board through board.json: it is written."""
     d = _old_design()
     d.board_spec.keepouts = []
@@ -191,7 +191,7 @@ def test_fixed_parts_write_board_json(tmp_path):
 
 
 def test_outline_required_reaches_board_json(tmp_path):
-    """dcdc-50v-buck FRICTION.md F15: a required outline is stated once in d.board and reaches board.json, where
+    """the dcdc-50v-buck test, 2026-12-05: a required outline is stated once in d.board and reaches board.json, where
     `pipeline.py size` reads it and tries only that outline."""
     d = _old_design()
     d.board_spec.keepouts = []

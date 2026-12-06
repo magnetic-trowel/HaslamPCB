@@ -24,12 +24,12 @@ What it writes (each also available by hand, for what this does not cover):
    the highest switched voltage minus 0.5 V margin), junction temperature (hard, tj_max_C). Each term is written only
    when its inputs are given. `v_in_transient` (V): the input's short transient peak (a load dump, a surge the
    TVS clamps), above the operating `v_in`: the overshoot bound leaves room above it, while the cell's switched
-   voltage and haslam's operating (thermal) corners stay `v_in` (dcdc-50v-buck FRICTION.md F23: a 60 V transient
+   voltage and haslam's operating (thermal) corners stay `v_in` (the dcdc-50v-buck test, 2026-12-05: a 60 V transient
    given as `v_in` max made haslam score a steady 60 V / 1.5 A corner);
 5. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
    exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior);
 6. the switching frequency `f_sw_Hz` on every cell (haslam reads cells.<id>.f_sw_Hz; without it haslam takes a 1 MHz
-   class prior: dcdc-50v-buck FRICTION.md F22 evaluated a 388 kHz part at 1 MHz).
+   class prior: the dcdc-50v-buck test, 2026-12-05 evaluated a 388 kHz part at 1 MHz).
 Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
 """
 from __future__ import annotations
@@ -113,7 +113,7 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
           "switching", eta=et, why=why)
     for cls in TOPOLOGIES[topology]:
         # f_sw_Hz on the cell: haslam's every reader (excite params, facts.apply, the router's critical modules)
-        # takes cells.<id>.f_sw_Hz, else a 1 MHz class prior (FRICTION F22)
+        # takes cells.<id>.f_sw_Hz, else a 1 MHz class prior
         k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why,
                **({"f_sw_Hz": float(f_sw_Hz)} if f_sw_Hz else {}))
     for pins in hot_loops:
@@ -131,7 +131,7 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
                why=f"{fb_pickup_pct:g} % of the {v_ref:g} V feedback reference", source=source or why)
     if abs_max_V and topology != "linear":
         # one hard term (haslam refuses two of equal specificity on one cell): with a transient, its room is what is
-        # left above the transient peak, the tighter of the two (FRICTION F23)
+        # left above the transient peak, the tighter of the two
         vsw = cv.v_switched_peak
         head = round(abs_max_V - vsw - 0.5, 1)
         what = "transient peak" if vsw != cv.v_switched_max else "switched"

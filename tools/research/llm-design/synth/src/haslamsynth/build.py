@@ -218,7 +218,7 @@ def build(design_path, outdir=None, use_kicad=True, date=None):
                                     f"{len(left)} generic parts without an LCSC number (run `haslamsynth jlc`): "
                                     + ", ".join(r for r, _ in left[:12]) + (" ..." if len(left) > 12 else "")))
         # every other assembled part without one too: a generic LED card passed build and jlc and was found only in
-        # the fab BOM, where JLC would have left it unplaced (dcdc-50v-buck FRICTION.md F29)
+        # the fab BOM, where JLC would have left it unplaced (the dcdc-50v-buck test, 2026-12-05)
         generic = {r for r, _ in left}
         by_card = {}
         for p in d.all_parts():

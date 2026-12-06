@@ -215,7 +215,7 @@ def NPN(mpn, footprint, vce, i_c, pinmap=None, manufacturer=None, p_max=None, **
 
 
 def PNP(mpn, footprint, vce, i_c, pinmap=None, manufacturer=None, p_max=None, **kw):
-    # doorman-bus-gw FRICTION.md F7; vce is the |V_CE| rating (|V(C) - V(E)| <= vce), as NPN's
+    # the doorman-bus-gw test, 2026-12-05; vce is the |V_CE| rating (|V(C) - V(E)| <= vce), as NPN's
     return _mk(**_merge(dict(symbol="Device:Q_PNP", footprint=footprint, mpn=mpn, manufacturer=manufacturer,
                    category="bjt", value=mpn, pinmap=_need_pinmap(mpn, pinmap),
                    description=f"PNP {vce}V {i_c}A",

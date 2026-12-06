@@ -70,7 +70,7 @@ def test_theta_jb_reaches_facts_and_missing_one_warns():
 
 
 def test_f_sw_reaches_the_cells_and_a_missing_one_warns():
-    """f_sw_Hz is written on every cell haslam reads (dcdc-50v-buck FRICTION.md F22); without one, a warning."""
+    """f_sw_Hz is written on every cell haslam reads (the dcdc-50v-buck test, 2026-12-05); without one, a warning."""
     d, u, c = design()
     d.converter("U1", "buck_boost", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, f_sw_Hz=388e3,
                 why="x", theta_jb_C_W=10)
@@ -87,7 +87,7 @@ def test_f_sw_reaches_the_cells_and_a_missing_one_warns():
 
 
 def test_part_facts_keep_one_reason_per_source():
-    """d.converter(theta_jb_C_W=) does not overwrite the reason of the design's other U1 facts (F16)."""
+    """d.converter(theta_jb_C_W=) does not overwrite the reason of the design's other U1 facts."""
     d, u, c = design()
     d.haslam.part("U1", v_sw_max_V=85, why="DS s.7.1: 85 V")
     d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x", source="DS s.7.3",
@@ -100,7 +100,7 @@ def test_part_facts_keep_one_reason_per_source():
 
 
 def test_part_card_reason_kept_beside_a_converter_fact():
-    """The card's why (haslam= facts) stays for the facts it sets when d.converter adds theta_jb_C_W (F16)."""
+    """The card's why (haslam= facts) stays for the facts it sets when d.converter adds theta_jb_C_W."""
     d, u, c = design()
     u.defn.haslam = dict(v_sw_max_V=85.0, why="card: SW abs max 85 V")
     d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(10, 24), v_out=5, i_out=1, why="x", source="DS 7.3",
@@ -110,7 +110,7 @@ def test_part_card_reason_kept_beside_a_converter_fact():
 
 
 def test_v_in_transient_sets_the_overshoot_room_not_the_corners():
-    """v_in stays the operating range (cell V_V); the overshoot bound leaves room above the transient (F23)."""
+    """v_in stays the operating range (cell V_V); the overshoot bound leaves room above the transient."""
     d, u, c = design()
     cv = d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(7.4, 24, 50), v_out=5, i_out=1, why="x",
                      abs_max_V=85, v_in_transient=60)

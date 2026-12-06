@@ -14,7 +14,7 @@ OUT keeps IN's stem rules: the .kicad_pro/.kicad_dru beside IN are copied beside
    via_dangling; pcbnew's Python has no TRACKS_CLEANER) are deleted, round after round, as deleting one stub can leave
    the next segment of the stub dangling. An item is kept when deleting it would raise KiCad's unconnected count
    (a stub that still joins something). Locked vias are never touched; a locked track segment is deleted on the same
-   test and logged (the pre-route copper locks its stubs too: doorman-bus-gw FRICTION.md F22), unless --keep-locked.
+   test and logged (the pre-route copper locks its stubs too: the doorman-bus-gw test, 2026-12-05), unless --keep-locked.
 2. Reference text (--silk-ref; default place): every silkscreen reference KiCad's DRC flags (silk_overlap,
    silk_over_copper, silk_edge_clearance) moves to the nearest spot around its footprint's courtyard where its box
    clears every pad (by the board's silk clearance plus the pad's mask margin), every other silkscreen item and the
@@ -75,7 +75,7 @@ def flagged_refs(d):
 def deletable(t, keep_locked=False):
     """A dangling candidate: any unlocked track or via; a locked track segment too unless keep_locked (a locked via
     is a stitching or thermal via someone placed on purpose, and stays). The pre-route copper locks its stubs as well,
-    and a locked 0.41 mm GND stub failed doorman-bus-gw's warnings gate (FRICTION.md F22); the trial in
+    and a locked 0.41 mm GND stub failed doorman-bus-gw's warnings gate (2026-12-05 test); the trial in
     remove_dangling still keeps any item whose removal would open a connection."""
     if not t.IsLocked():
         return True

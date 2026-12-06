@@ -25,7 +25,7 @@ parts and holes to edges (board_spec.py) so it serves every outline.
    shrunk by --shrink; the search stops at the first non-fit after a fit, at --max-density, or after --max-attempts
    this call. When the smallest fit only failed locally, it is routed again with the next seed (--local-retries
    times, default 1): a slip at one spot is usually seed-specific. --no-local makes local failures count as size
-   failures (the search before doorman-bus-gw FRICTION.md F17: 70 x 72 mm with 1 starved_thermal and 2 router
+   failures (the search before the doorman-bus-gw test, 2026-12-05: 70 x 72 mm with 1 starved_thermal and 2 router
    clearance errors grew the board to 83 x 86 mm).
    --outline W H (a required outline, board.json "outline_required"): only that outline is tried (and retried with
    the next seed after a local failure); the search never grows or shrinks it.

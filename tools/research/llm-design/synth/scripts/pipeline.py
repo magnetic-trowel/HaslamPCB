@@ -94,7 +94,7 @@ def sh(cmd, log=None, env=None, cwd=None):
 
 def tail_text(txt, n=300):
     """The end of a log, at most about n characters, starting at a line boundary (else a word boundary), so a stage
-    detail never starts mid-word (doorman-bus-gw FRICTION.md F23: "rman-bus-gw-bom.csv")."""
+    detail never starts mid-word (the doorman-bus-gw test, 2026-12-05: "rman-bus-gw-bom.csv")."""
     txt = txt.strip()
     if len(txt) <= n:
         return txt
@@ -152,7 +152,7 @@ def st_preflight(c, a):
 def required_outline(bj):
     """[W, H] when board.json says the outline is a requirement (key "outline_required": true, or a non-empty
     string giving the reason, e.g. "REQ-4: fits the 50 x 35 mm enclosure"), else None. The size stage then tries
-    only that outline (dcdc-50v-buck FRICTION.md F15)."""
+    only that outline (the dcdc-50v-buck test, 2026-12-05)."""
     try:
         d = json.loads(Path(bj).read_text())
     except (OSError, ValueError):
@@ -275,7 +275,7 @@ SHRINK_REPORT = 0.10            # report when the outline could lose at least th
 
 def shrink_hint(ext, margin=SHRINK_MARGIN_MM):
     """'parts span ... : the outline could shrink to W x H mm (-N % area)' when the routed parts' courtyards plus
-    `margin` per side leave at least SHRINK_REPORT of the outline empty (doorman-bus-gw FRICTION.md F24: 83 x 86 mm
+    `margin` per side leave at least SHRINK_REPORT of the outline empty (the doorman-bus-gw test, 2026-12-05: 83 x 86 mm
     with its right third empty), else None. A hint: edge-anchored parts move with the outline, so the size stage
     must route that outline (`size --start-density`, or a required outline) before it counts."""
     if not ext:
@@ -363,7 +363,7 @@ SAME_SPREAD = 0.10      # every seed's value within 10 % of the limit of each ot
 
 def same_hard_failure(seeds):
     """When every evaluated seed fails the same hard term(s) with similar values (their spread at most SAME_SPREAD of
-    the limit), a line saying so, since another seed will not fix it (dcdc-50v-buck FRICTION.md F26: three seeds at
+    the limit), a line saying so, since another seed will not fix it (the dcdc-50v-buck test, 2026-12-05: three seeds at
     151.4-152.6 C against 150 C, and the stage still said to route another seed). None otherwise."""
     if len(seeds) < 2 or any(v["ok"] or not v.get("terms") for v in seeds.values()):
         return None
@@ -387,7 +387,7 @@ def same_hard_failure(seeds):
 
 def physics_verdict(st):
     """(ok, reasons, rank key) of one seed's haslam.intent status. Fails on: no score, an incomplete evaluation, a hard
-    violation (each violated term named with its value, limit and worst case: dcdc-50v-buck FRICTION.md F21), a hard
+    violation (each violated term named with its value, limit and worst case: the dcdc-50v-buck test, 2026-12-05), a hard
     term nothing tested. Key: failing seeds last, then hard violation, then limit + cost
     (haslam.intent.objective.key)."""
     if st is None:
@@ -429,7 +429,7 @@ def _saved(out, *inputs):
 def _evaluate(c, run, refresh=False):
     """haslam.excite.evaluate + haslam.intent status of one routed seed, reusing outputs newer than its board and
     intent unless refresh. Each output is written under a temporary name and renamed when complete, so a stage killed
-    mid-seed (doorman-bus-gw FRICTION.md F20: the 2 h job limit) keeps every finished seed and leaves no half-written
+    mid-seed (the doorman-bus-gw test, 2026-12-05: the 2 h job limit) keeps every finished seed and leaves no half-written
     file that a rerun would take for a result. Returns (status dict or None, error text or None)."""
     board = run / f"{c.slug}.kicad_pcb"
     intent = run / f"{c.slug}.haslam_intent.json"
@@ -556,7 +556,7 @@ def st_physics(c, a):
 # ------------------------------------------------------------------------------------- design calcs vs physics
 TJ_CALC = re.compile(r"^tj_([a-z]+[0-9]+)(?:_|$)", re.I)
 # A hand calc on a datasheet R_thJA against the board's own heat network: 10-30 K/W apart at ~0.5 W is 5-15 K;
-# beyond 15 K one of them rests on a wrong assumption (dcdc-50v-buck F28: 44 K)
+# beyond 15 K one of them rests on a wrong assumption (2026-12-05 tests: 44 K)
 TJ_TOLERANCE_C = 15.0
 
 
@@ -601,7 +601,7 @@ def junction_temps(excite, status=None):
 
 def tj_disagreements(calcs, tj, tol=TJ_TOLERANCE_C):
     """Lines for each design calc named tj_<ref>[_...] in C whose value differs from haslam's junction temperature
-    of that part by more than tol (dcdc-50v-buck FRICTION.md F28: calc tj_u1_max 107 C, haslam 151 C, and nothing
+    of that part by more than tol (the dcdc-50v-buck test, 2026-12-05: calc tj_u1_max 107 C, haslam 151 C, and nothing
     compared them). A calc whose part haslam did not observe is named too: its claim is unchecked."""
     out = []
     refs = {r.upper(): r for r in tj}
@@ -711,7 +711,7 @@ REVIEW_HOW = ("an independent review is one written by a reader who did not writ
 
 def review_verdict(rv, sources):
     """(ok, detail) of the review gate: REVIEW.md exists, is newer than every source, and its header says
-    `Independent: yes` with a `Reviewer:` (dcdc-50v-buck F27, doorman-bus-gw F21: a self-review passed the gate)."""
+    `Independent: yes` with a `Reviewer:` (2026-12-05 tests: a self-review passed the gate)."""
     if not rv.exists():
         return False, f"write REVIEW.md following docs/topics/workflow/design-review-checklist.md; {REVIEW_HOW}"
     if edit_time(rv) < max(edit_time(s) for s in sources):

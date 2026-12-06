@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """size_search.py's attempt classes and search steps, on DRC reports shaped like doorman-bus-gw's size attempts
-(FRICTION.md F17: 70 x 72 mm with 1 starved_thermal and 2 router clearance errors, 0 unconnected, grew the board to
+(2026-12-05 test: 70 x 72 mm with 1 starved_thermal and 2 router clearance errors, 0 unconnected, grew the board to
 83 x 86 mm); no KiCad needed."""
 import argparse
 import importlib.util

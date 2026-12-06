@@ -141,7 +141,7 @@ def build():
 - **Working, not transient, voltages set spacing.** IPC-2221B Table 6-1 spaces conductors by the voltage between
   them in operation, and the external uncoated column (B2) steps from 0.1 mm to 0.6 mm above 30 V: one switch node
   at 30.7 V widened a whole net class to 0.6 mm and gave doorman-bus-gw 102 `rules.pin_escape`/`rules.pad_gap`
-  errors on 0.5-1.27 mm pitch parts (FRICTION.md F10). Give `v=` the working range (a 24 V bus: its supply
+  errors on 0.5-1.27 mm pitch parts (2026-12-05 test). Give `v=` the working range (a 24 V bus: its supply
   tolerance and the converter's ripple) and leave short surges to the TVS or clamp that exists for them, recorded
   in an assumption; the clamp's own rating check still sees its stress. Those findings name the net pair (and
   their ranges) that set the clearance, so the net to narrow is the one named.
@@ -423,7 +423,7 @@ haslamsynth writes it from three places, later ones winning:
 `d.calc(name, value, unit, expr=, note=, limit=, op="<=")` records a calculation in the report
 and fails the build if the limit is violated. Name a junction-temperature calc `tj_<ref>` or `tj_<ref>_<suffix>`
 (unit C): the pipeline's physics stage compares it with haslam's junction temperature for that part and warns on a gap over
-15 K (dcdc-50v-buck F28: the calc said 107 C, physics 151 C). `d.waive(check, regex, reason, by)` accepts a
+15 K (2026-12-05 tests: the calc said 107 C, physics 151 C). `d.waive(check, regex, reason, by)` accepts a
 finding on the record; never waive an error you have not understood. A waiver that matches nothing
 is reported (`waiver.unused`), so stale ones get removed.
 

@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build checks from the dcdc-50v-buck and doorman-bus-gw brief-to-board runs (their FRICTION.md): a switching board
-without a ground pour (dcdc F20), the pair behind a widened clearance (doorman F10), density by body for a courtyard
-holding an antenna clearance (doorman F9), every assembled part without an LCSC number (dcdc F29), lib.PNP (doorman F7).
+"""Build checks from the dcdc-50v-buck and doorman-bus-gw brief-to-board runs (2026-12-05): a switching board
+without a ground pour (dcdc-50v-buck test), the pair behind a widened clearance (doorman-bus-gw test), density by body for a courtyard
+holding an antenna clearance (doorman-bus-gw test), every assembled part without an LCSC number (dcdc-50v-buck test), lib.PNP (doorman-bus-gw test).
 """
 import textwrap
 
@@ -35,7 +35,7 @@ def _pour_findings(d, geometry=None):
 
 
 def test_switching_board_without_a_ground_pour_is_an_error():
-    """dcdc F20: a converter cell on a 2-layer board with no GND zone got to physics (Tj 200 C, FB pickup 1.3 V)."""
+    """dcdc-50v-buck test: a converter cell on a 2-layer board with no GND zone got to physics (Tj 200 C, FB pickup 1.3 V)."""
     d = _buck()
     d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(8, 24), v_out=5, i_out=1, why="x")
     d.finalize()
@@ -73,7 +73,7 @@ def test_no_ground_pour_is_waivable(tmp_path):
 
 @pytest.mark.skipif(not HAVE_LIBS, reason="needs KiCad footprint libraries")
 def test_pin_escape_names_the_pair_that_set_the_class_clearance(tmp_path):
-    """doorman F10: a 30.7 V switch node put the whole class at 0.6 mm (IPC-2221B's step at 30 V), and 102 errors on
+    """doorman-bus-gw test: a 30.7 V switch node put the whole class at 0.6 mm (IPC-2221B's step at 30 V), and 102 errors on
     0.5 mm-pitch pins named no net pair. The finding names the pair and their ranges, and says working voltage."""
     d = Design("step")
     d.net("GND", v=0, kind="ground")
@@ -96,7 +96,7 @@ def test_pin_escape_names_the_pair_that_set_the_class_clearance(tmp_path):
 
 @pytest.mark.skipif(not HAVE_LIBS, reason="needs KiCad footprint libraries")
 def test_density_counts_a_module_body_not_its_antenna_clearance():
-    """doorman F9: RF_Module:ESP32-S3-WROOM-1's courtyard is 48 x 41 mm (Espressif's antenna clearance) around an
+    """doorman-bus-gw test: RF_Module:ESP32-S3-WROOM-1's courtyard is 48 x 41 mm (Espressif's antenna clearance) around an
     18 x 25.5 mm module. Density counts the body; mounting holes and solder jumpers keep their courtyards."""
     from haslamsynth import layout as LY
     from haslamsynth.kicadlib import FootprintLibs, footprint_dir
@@ -123,7 +123,7 @@ def test_density_counts_a_module_body_not_its_antenna_clearance():
 
 
 def test_every_assembled_part_without_lcsc_warns(tmp_path):
-    """dcdc F29: a generic LED card (no LCSC) passed build and jlc and was found only in the fab BOM."""
+    """dcdc-50v-buck test: a generic LED card (no LCSC) passed build and jlc and was found only in the fab BOM."""
     (tmp_path / "design.py").write_text(textwrap.dedent('''
         from haslamsynth import Design
         from haslamsynth.lib import LED, MountingHole, IC, PinDef
@@ -151,7 +151,7 @@ def test_every_assembled_part_without_lcsc_warns(tmp_path):
 
 
 def test_lib_pnp():
-    """doorman F7: lib.PNP beside lib.NPN."""
+    """doorman-bus-gw test: lib.PNP beside lib.NPN."""
     from haslamsynth.lib import PINMAP_SOT23_BJT, PNP
     q = PNP("MMBT3906", "Package_TO_SOT_SMD:SOT-23", vce=40, i_c=0.2, pinmap=PINMAP_SOT23_BJT)
     assert q.symbol == "Device:Q_PNP" and q.category == "bjt" and q.description == "PNP 40V 0.2A"
