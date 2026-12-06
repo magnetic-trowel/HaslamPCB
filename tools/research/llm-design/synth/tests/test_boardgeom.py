@@ -188,3 +188,15 @@ def test_fixed_parts_write_board_json(tmp_path):
     assert g["fixed"]["U1"] == {"x": 50, "y": 40, "rot": 0, "note": "connector on the edge"}
     assert json.loads((tmp_path / "out" / "board.json").read_text())["holes"] == [[5, 5]]
     assert [c for c, s, m in out] == ["board.geometry"]             # the M4 hole sch_to_board cannot drill
+
+
+def test_outline_required_reaches_board_json(tmp_path):
+    """dcdc-50v-buck FRICTION.md F15: a required outline is stated once in d.board and reaches board.json, where
+    `pipeline.py size` reads it and tries only that outline."""
+    d = _old_design()
+    d.board_spec.keepouts = []
+    d.board_spec.outline_required = "REQ-4: module size"
+    d.place.fixed("U1", 50, 40, source="connector on the edge")
+    d.finalize()
+    boardgeom.write(d, tmp_path, tmp_path / "out", lambda *a: None)
+    assert json.loads((tmp_path / "out" / "board.json").read_text())["outline_required"] == "REQ-4: module size"

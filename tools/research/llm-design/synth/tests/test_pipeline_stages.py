@@ -276,3 +276,16 @@ def test_preflight_probe_line_names_blocked_connections():
     assert line == ("routed 44/46 connections in 79 s; blocked: 1 connections the rules block, 1 congestion, 0 not "
                     "diagnosed (0.9 s): U1.2 /BUCK/EN (rule), C4.1 VIN (congestion)")
     assert F.probe_line(5, 0, 10, None).endswith("blocked: nothing (no connection left open, or no diagnosis line)")
+
+
+def test_preflight_cells_flag_part_number_guesses():
+    """dcdc-50v-buck FRICTION.md F22: haslam guessed f_sw = 1 MHz from the LMR part-number rule and preflight said
+    "all with V, I and f_sw", because only "class default" lines counted as guesses."""
+    F = _load("preflight")
+    basis = ["I = 0.6 x the 2.6 A rating in L1's value", "f_sw = 1 MHz for LMR\\d{5}",
+             "t_sw = 2 ns, class default for an integrated converter at ? V",
+             "V unknown: the rail has no voltage in its name or part numbers",
+             "V = 24 [7.4, 50] from the intent file x.haslam_intent.json",
+             "I = 0.8 [0.05, 1.5] from the intent file x.haslam_intent.json"]
+    assert F._guessed_cell_facts(basis) == ["f_sw = 1 MHz for LMR\\d{5}"]
+    assert F._guessed_cell_facts(basis + ["f_sw_Hz = 388000 [388000, 388000] from the intent file x"]) == []

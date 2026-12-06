@@ -194,6 +194,8 @@ def board_json(design, board=None, notes=None):
         out["zones"] = zones
     if spec.seed_area:
         out["seed_area"] = list(spec.seed_area)
+    if spec.outline_required:
+        out["outline_required"] = spec.outline_required
     if keepouts:
         out["keepouts"] = keepouts
     st = {}
