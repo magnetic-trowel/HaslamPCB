@@ -303,6 +303,9 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
     return rep
 
 
+SEPARATE = 0.01      # mm: two pieces of one stage zone closer than this are shrunk apart by it (_tidy)
+
+
 def _tidy(body, tol=0.02):
     """After the cuts: each (net, layers, priority) of the stage's copper as disjoint, simplified pieces again (cut
     pieces that touch at a point are two zones that intersect for KiCad; a cut's ragged edge is many collision pieces
@@ -316,9 +319,19 @@ def _tidy(body, tol=0.02):
     for (net, lays, prio), gs in groups.items():
         u = unary_union([g.buffer(tol / 2, join_style="mitre") for g in gs]).buffer(-tol / 2, join_style="mitre")
         u = u.simplify(tol, preserve_topology=True)
-        for g in getattr(u, "geoms", [u]):
-            if isinstance(g, Polygon) and g.area > 1e-3:
-                keep.append(Copper(net, g if g.is_valid else g.buffer(0), lays, priority=prio))
+        pieces = [g if g.is_valid else g.buffer(0) for g in getattr(u, "geoms", [u])
+                  if isinstance(g, Polygon) and g.area > 1e-3]
+        # pieces still touching (at a point, or along an edge after the simplification) are two zones of one net and
+        # priority that intersect for KiCad (solar-small: a lane cutting a pour on the other layer): those pieces are
+        # shrunk apart by SEPARATE (they were joined at a point at most: no copper that carried current is lost)
+        out = []
+        for i, g in enumerate(pieces):
+            if any(j != i and g.distance(h) < SEPARATE for j, h in enumerate(pieces)):
+                g = g.buffer(-SEPARATE, join_style="mitre")
+            out += list(getattr(g, "geoms", [g]))
+        for g in out:
+            if isinstance(g, Polygon) and not g.is_empty and g.area > 1e-3:
+                keep.append(Copper(net, g, lays, priority=prio))
     body.copper[:] = keep
     g = body.outline.buffer(0.05, join_style="mitre").simplify(0.05, preserve_topology=True)
     if isinstance(g, Polygon):

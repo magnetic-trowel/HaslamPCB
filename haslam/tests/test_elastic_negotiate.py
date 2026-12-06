@@ -116,3 +116,11 @@ def test_rank_key_orders_opens_errors_then_physics():
     a = negotiate.rank_key(j0, {"hot_loop_nH_max": 5.0, "track_mm": 900})
     b = negotiate.rank_key(j0, {"hot_loop_nH_max": 6.0, "track_mm": 100})
     assert a < b
+
+
+def test_rank_key_with_plane_audit_counts_spend_and_loops():
+    j0 = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={})
+    m = {"hot_loop_nH": {"a": 2.0, "b": 3.0}, "track_mm": 100}
+    cheap = negotiate.rank_key(j0, m, dict(spend_mm=10.0, mm_per_nH=2.0))      # 10 + 2 x 5
+    dear = negotiate.rank_key(j0, m, dict(spend_mm=500.0, mm_per_nH=2.0))
+    assert cheap[2] == 20.0 and cheap < dear

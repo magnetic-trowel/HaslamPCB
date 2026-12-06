@@ -127,3 +127,23 @@ def test_attach_failure_is_off(buck):
     d.source = "nowhere.kicad_pcb"
     assert PH.attach(d, log=lambda s: None) is None          # the board does not load: physics off, run goes on
     assert d.physics is None
+
+
+def test_local_keep_moves_only_small_victims(buck):
+    """KEEP_MODE local: every keep-away's victim is a small part, needs stop at KEEP_LOCAL beyond the present
+    distance, and far needs list the victim for turns and swaps."""
+    b, brief = buck
+    d = _design(b)
+    l1 = d.bodies[[q.name for q in d.bodies].index("L1")]
+    for name in ("R1", "R2"):
+        q = d.bodies[[x.name for x in d.bodies].index(name)]
+        q.x, q.y = l1.x - 4.9, l1.y + 3.0 + (0 if name == "R1" else 1.5)
+    ph = PH.Physics(d, brief=brief, board=b)
+    ph.on["keep"] = True
+    ph.refresh(d, tension_len=100.0)
+    assert PH.KEEP_MODE == "local"
+    for a, la, bb, lb, need, sid, _u in ph.keep:
+        assert len(d.bodies[a].pads) <= PH.KEEP_VICTIM_PADS
+        pa, pb = d.bodies[a].to_board([la])[0], d.bodies[bb].to_board([lb])[0]
+        assert need <= float(np.hypot(*(pa - pb))) + PH.KEEP_LOCAL + 1e-6
+    assert ph.keep or ph.keep_victims

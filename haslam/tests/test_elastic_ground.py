@@ -231,3 +231,24 @@ def test_with_the_planner_deterministic_and_attached():
     assert np.array_equal(d.ground_field("B.Cu", xs, ys), st.field("B.Cu", xs, ys))
     assert d.ground_field("B.Cu", xs, ys).min() >= G.BASE_REF - 1e-9      # B.Cu is all GND in the toy
     P.plan(d, seed=0)          # the planner reads the field and keep without complaint
+
+
+def test_neck_cut_across_two_fills_is_one_neck_per_fill():
+    """Regression (2026-12-05): GND necked on both layers at once, the far pad through-hole (on both): the minimum
+    cut crosses both fills. Each fill gets its own neck with its own triangles; the old code took every cut
+    triangle as the first fill's (an IndexError when the other fill had more triangles, a wrong neck otherwise)."""
+    d = neck_design(1.0)
+    th = PadShape("PB", "1", "GND", Point(0, 0).buffer(0.6, quad_segs=4), ("*",), drill=0.4)
+    d.bodies[1] = Body("PB", ("PB",), [th], box(-0.8, -0.8, 0.8, 0.8), x=26.0, y=6.0,
+                       part_poses={"PB": (0.0, 0.0, 0.0, "F")})
+    pour_b = d.pours[0][2]
+    # the top layer's pour: the same neck, finer lobes (more triangles than the bottom's, so a cross-index overflows)
+    pour_f = shapely.union_all([pour_b, box(0, 0, 12, 12).difference(box(2, 2, 10, 10)).buffer(0)])
+    d.pours = [("GND", "B.Cu", pour_b), ("GND", "F.Cu", pour_f.intersection(pour_b))]
+    d.pour_rules[("GND", "F.Cu")] = dict(d.pour_rules[("GND", "B.Cu")])
+    st = G.solve(d, plan_of())
+    necks = [b for b in st.bridges if b["kind"] == "neck"]
+    assert {b["layer"] for b in necks} == {"F.Cu", "B.Cu"}
+    for b in necks:
+        assert max(b["tris"]) < len(st.fills[b["fill"]].tris)
+        assert st.fills[b["fill"]].layer == b["layer"]

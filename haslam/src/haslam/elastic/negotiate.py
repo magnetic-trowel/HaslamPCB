@@ -45,6 +45,27 @@ per layer at the band's width, plus a neck stage per layer near the pads the ful
 REACH, NECK_COST), so wide nets stay wide except a neck at fine pins. Dijkstra from a super source on the first piece
 to a super sink on the second; runs string-pulled inside the region minus the zones.
 
+Speed: prices are read from a RASTER grid of the zones (grown by RASTER_GROW, so a graze is priced too: without
+it obd-solar seed 1 kept a 0.04 mm clearance shortfall at U301 pin 19 for 25 rounds); a band's free regions, its
+stage's static nodes and their visible pairs are cached across rounds (only zone corners and terminals change); a
+band without a path is not searched again until the rippable or last-resort set changes; bands with disjoint search
+areas are searched in forked workers. Last resort: a band without a path at the largest radius, or still in
+conflict at PRES_LAST, may use pad-edge vias (LAST_VIA) and the plane layer at its price; otherwise a plane layer is
+open to a band only where the drawer already put its copper. A pair still in conflict at PRES_MAX is routed one
+after the other, the second against the first as a hard obstacle, in both orders (_settle_pair).
+
+Ground price. With a published price field (`design.ground_field`, grounds/plane.py; plane=phys under 'auto') a
+band of a net that is not a ground net pays, on every layer, its length x field / `design.ground_worth(band)` (the
+planner's rule, plan.py), every via `design.ground_via_cost`, and every layer is open to it (the field, not a rule,
+keeps it off the plane). Without a field the drawer's flat factor (`ground_draw_cost`) and the plane-layer rule above
+apply. `plane_audit` measures a delivered board in the same currency (spend, slots, victims' dL and u, EMI) and
+flags a slot that costs a victim more than its budget (u > 1); `rank_key` ranks boards by opens, errors, then plane
+spend plus the hot loops at the scheme's mm per nH.
+
+The bridge (`bridge`, `--finish bridge` / `negotiate+bridge` in __main__): the engine's placement with its plane
+stubs, cell bands, hot bands and every band a commutation cell's or decoupling pair's loop carries (_keep, from
+grounds.local.find_groups) written locked, the rest routed by haslam.route.cli as the design pipeline does.
+
 Every round ends with a legal state: the bands still in conflict, greedily the one with the most conflicts first, are
 dropped (open); the best legal state (fewest open, then length) is kept. The result is checked with realise.check; a
 band whose copper takes part in a new violation is dropped, so the finish never adds a clearance error. Pour islands
@@ -84,6 +105,7 @@ RADII = (2.0, 5.0, 10.0)   # rippable: bands within this many mm of the open con
 GROW_AFTER = 2
 WORKERS_MAX = 8         # forked search workers at most (HASLAM_NEGOTIATE_WORKERS overrides)
 LAST_VIA = 50.0         # a pad-edge via of a last-resort band, as mm of track
+FIELD_RES = 0.25        # grid of the ground price field (design.ground_field), mm
 RASTER = 0.1            # cell of the price raster (zones' coefficients summed per cell), mm
 RASTER_GROW = 0.75 * RASTER   # zones are grown by this before rasterising (a cell's half diagonal is 0.71 cells)
 SAMPLE_TERM = 0.4       # spacing of terminal points along a piece's tracks, mm
@@ -118,6 +140,7 @@ class _Store:
         self.nopath_seen = set()                       # _find keys that found no path (see there)
         self.region_cache = {}                         # _search: free regions per band, area and rippable set
         self.vis_cache = {}                            # _search: static stage nodes and their visible pairs
+        self._fgrid = {}                               # layer -> the ground price field on a grid (field_grid)
         self.orig_layers = {}                          # band -> layers the drawer gave it
         for t in drawn.tracks:
             if t.get("band", -1) is not None and t.get("band", -1) >= 0:
@@ -240,6 +263,70 @@ class _Store:
         """Track k on ly exists (hidden or not)."""
         b = self._saved[ly] if self._saved is not None else self.ctx.tracks[ly]._b
         return not np.isnan(b[k, 0])
+
+    # -- the ground scheme's price (grounds/plane.py; plan.py reads it the same way) ---------------------------
+    def priced(self, net):
+        """True-ish when the design publishes a price field and `net` pays it (not a ground net), else None."""
+        if getattr(self.d, "ground_field", None) is None:
+            return None
+        gn = getattr(self.d, "ground_nets", None)
+        if gn is None:
+            gn = set(self.d.plane_layers.values()) | {n for n, s in self.d.nets.items() if s.plane}
+        return None if net in gn else True
+
+    def via_cost(self, net):
+        """A via's price as mm: ground_via_cost for a net that pays the plane price (plan.py), else the drawer's."""
+        v = getattr(self.d, "ground_via_cost", None)
+        return float(v) if v and self.priced(net) else R.HOP_VIA_COST
+
+    def field_grid(self, ly):
+        """design.ground_field on a FIELD_RES grid over the board, per layer: (x0, y0, grid) or None (all zero)."""
+        if ly in self._fgrid:
+            return self._fgrid[ly]
+        out = None
+        f = getattr(self.d, "ground_field", None)
+        if f is not None:
+            x0, y0, x1, y1 = self.d.outline.bounds
+            xs = np.arange(x0, x1 + FIELD_RES, FIELD_RES) + FIELD_RES / 2
+            ys = np.arange(y0, y1 + FIELD_RES, FIELD_RES) + FIELD_RES / 2
+            X, Y = np.meshgrid(xs, ys)
+            try:
+                v = f(ly, X.ravel(), Y.ravel())
+                v = None if v is None else np.maximum(np.nan_to_num(np.asarray(v, float)), 0.0).reshape(X.shape)
+            except Exception:       # a price, never a failure
+                v = None
+            if v is not None and v.max() > 0:
+                out = (x0, y0, v)
+        self._fgrid[ly] = out
+        return out
+
+    def field_cost(self, ly, j):
+        """Edge price of band j on ly: length x the field / the band's worth (plan.py: tfac = 1 + field / w)."""
+        g = self.field_grid(ly)
+        if g is None:
+            return None
+        x0, y0, grid = g
+        wf = getattr(self.d, "ground_worth", None)
+        w = 1.0
+        if wf is not None:
+            try:
+                w = max(1.0, float(wf(self.bands[j])))
+            except Exception:
+                w = 1.0
+
+        def cost(P, i, jj, dd):
+            if not len(i):
+                return np.zeros(0)
+            a, b = P[i], P[jj]
+            k = np.maximum(1, np.ceil(dd / FIELD_RES)).astype(np.int64)
+            rep = np.repeat(np.arange(len(i)), k)
+            t = (np.arange(len(rep)) - np.repeat(np.cumsum(k) - k, k) + 0.5) / np.repeat(k, k)
+            pts = a[rep] + (b[rep] - a[rep]) * t[:, None]
+            ix = np.clip(((pts[:, 0] - x0) / FIELD_RES).astype(np.int64), 0, grid.shape[1] - 1)
+            iy = np.clip(((pts[:, 1] - y0) / FIELD_RES).astype(np.int64), 0, grid.shape[0] - 1)
+            mean = np.bincount(rep, weights=grid[iy, ix], minlength=len(i)) / k
+            return mean * dd / w
+        return cost
 
     def near_t(self, ly, bounds, d):
         """Indices of live tracks on ly (hidden or not) whose bounds come within d of `bounds`."""
@@ -520,7 +607,11 @@ class _PStage(R._Stage):
         self.layer, self.hw, self.price = layer, hw, price
 
     def weight(self, i, j, d):
-        return d * self.cost + self.price.edge_cost(self.layer, self.hw, self.P, i, j)
+        w = d * self.cost + self.price.edge_cost(self.layer, self.hw, self.P, i, j)
+        f = getattr(self, "field", None)
+        if f is not None:
+            w = w + f(self.P, i, j, d)
+        return w
 
 
 # ---- the search -------------------------------------------------------------------------------------------------
@@ -702,12 +793,16 @@ def _search(st, j, pa, pb, half, price):
     stages, s_nodes, t_nodes, cand_nodes, links = [], [], [], [], []
     planned = {ly for ly, _ in bd.path}
     dc = getattr(d, "ground_draw_cost", None)
+    phys = st.priced(net)      # the ground scheme's physical price field (grounds/plane.py), as the planner reads it
     for ly in d.layers:
-        if ly in d.plane_layers and not last and ly not in st.orig_layers.get(j, ()):
-            continue       # a plane layer only where the drawer already used it, or as a last resort
+        if phys is None and ly in d.plane_layers and not last and ly not in st.orig_layers.get(j, ()):
+            continue       # no price field: a plane layer only where the drawer already used it, or as a last resort
         full = free(ly, w / 2)
-        cost = ((dc(net, ly) if dc is not None else d.plane_cost if ly in d.plane_layers else 1.0)
-                * (1.0 if ly in planned or not planned else R.OFF_LAYER))
+        if phys is not None:
+            cost = 1.0     # the field prices the plane layer per point (field / worth per mm, plan.py's rule)
+        else:
+            cost = ((dc(net, ly) if dc is not None else d.plane_cost if ly in d.plane_layers else 1.0)
+                    * (1.0 if ly in planned or not planned else R.OFF_LAYER))
         specs = []
         if not full.is_empty:
             specs.append((full, w, cost))
@@ -741,6 +836,7 @@ def _search(st, j, pa, pb, half, price):
                 ids, base = hit["ids"], hit["base"]
             stg.width = wd
             stg.static = (len(hit["P"]), hit)
+            stg.field = st.field_cost(ly, j) if phys is not None else None
             cand_nodes.append({int(g): base + k for k, g in enumerate(ids)})
             cn = price.corners(ly, wd / 2)
             if len(cn):
@@ -799,7 +895,7 @@ def _search(st, j, pa, pb, half, price):
                 if x != y and stages[kx].layer != stages[ky].layer:
                     rows.append(np.array([on[x][1] + offs[kx]]))
                     cols.append(np.array([on[y][1] + offs[ky]]))
-                    base_v = R.HOP_VIA_COST if g < n_plain else LAST_VIA
+                    base_v = (st.via_cost(net) if g < n_plain else LAST_VIA)
                     wts.append(np.array([base_v + sum(float(vcost[kk][g]) for kk in (kx, ky)) / 2]))
     for ka, a, kb, b in links:
         rows += [np.array([a + offs[ka]]), np.array([b + offs[kb]])]
@@ -1208,6 +1304,8 @@ def _negotiate(st, opens, end, rounds, rep, log, t0, radii=RADII, cand=None):
     bands, design = st.bands, st.d
     workers = _workers()
     rep["workers"] = workers
+    for ly in design.layers:
+        st.field_grid(ly)          # once, before any worker is forked
     ri = 0
     stuck = 0
     st.local = _local(st, opens, radii[0]) if radii else None
@@ -1592,11 +1690,108 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     return rep
 
 
-def rank_key(judge, metrics=None):
-    """Lower is better: KiCad opens (signal + plane), KiCad errors, worst hot-loop nH, track length."""
+def _plane_scheme(design):
+    """The plane scheme with a physical price (grounds/plane.py, its `shadow`), or None."""
+    for sc in getattr(design, "ground_schemes", None) or []:
+        if getattr(sc, "shadow", None) is not None and getattr(sc, "layer", None):
+            return sc
+    return None
+
+
+def plane_audit(design, board_path):
+    """The ground scheme's price on a delivered board, in its own currency (mm of a plain band):
+    spend_mm   the field integrated over other nets' tracks on the plane layer plus ground_via_cost per via of
+               another net (the quantity the planner minimises; field, via cost as published at the end of the run);
+    slots      other nets' plane copper grown by the pour clearance + half its minimum width and merged (KiCad drops
+               fill narrower than that, metrics' rule): per slot its length l and width g, the victims (other nets'
+               tracks off the plane crossing it), each victim's dL = slot_dl(l, g) and, where the victim has a
+               return-inductance budget (the scheme's stakes: allocation a, utilisation u0), u = u0 + dL / a;
+    dl_nH      sum of the victims' dL; emi_mm the common-mode term: per slot and victim W_E dL_slot(l) l |J_ab| mean
+               (the scheme's _Phys: WE per net, _je the cable pairs' flow) - 0 without cable pairs;
+    hazards    one per slot with a victim at u > 1: the cut costs more than the victim's budget.
+    Returns {} without a physical plane price."""
+    from haslam.board.kicad_file import load as load_board
+    from .grounds import plane as GP
+    sc = _plane_scheme(design)
+    if sc is None:
+        return {}
+    ph, L, G = sc.shadow, sc.layer, sc.G
+    bd = load_board(str(board_path), rules=False)
+    f = getattr(design, "ground_field", None)
+    vcost = float(getattr(design, "ground_via_cost", None) or 0.0)
+    gn = set(getattr(design, "ground_nets", None) or ()) | {G}
+    grow = ph.pc + ph.mt / 2.0
+    plane = sc.area
+    on, off = [], []
+    for t in bd.tracks:
+        if not t.net or t.net in gn:
+            continue
+        g = LineString([tuple(t.start), tuple(t.end)])
+        if g.length <= 0:
+            continue
+        (on if t.layer == L else off).append((t.net, g, float(t.width)))
+    spend = 0.0
+    if f is not None:
+        for _n, g, _w in on:
+            k = max(2, int(math.ceil(g.length / FIELD_RES)))
+            pts = shapely.get_coordinates(shapely.line_interpolate_point(g, np.linspace(0, g.length, k)))
+            v = f(L, pts[:, 0], pts[:, 1])
+            if v is not None:
+                spend += float(np.mean(np.maximum(np.nan_to_num(np.asarray(v, float)), 0.0))) * g.length
+    vias = [v for v in bd.vias if v.net and v.net not in gn]
+    spend += vcost * len(vias)
+    pieces = [g.buffer(w / 2 + grow, quad_segs=2) for _n, g, w in on if g.intersects(plane)]
+    pieces += [Point(v.x, v.y).buffer(float(v.size) / 2 + grow, quad_segs=2) for v in vias
+               if plane.covers(Point(v.x, v.y))]
+    slots = []
+    if pieces:
+        u = shapely.union_all(pieces)
+        polys = [q for q in getattr(u, "geoms", [u]) if q.area > 0]
+        tree = shapely.STRtree([g for _n, g, _w in off]) if off else None
+        for q in polys:
+            c = np.asarray(q.minimum_rotated_rectangle.exterior.coords)
+            lq = float(np.hypot(*np.diff(c, axis=0).T).max())
+            l = max(lq - 2 * grow, 1e-3)
+            gw = max(q.area / max(lq, 1e-9) - ph.mt, ph.g)
+            dl = float(GP.slot_dl(l, gw))
+            jbar = 0.0
+            if ph.JE:
+                xy = np.asarray(shapely.get_coordinates(q.exterior.segmentize(1.0)))
+                jbar = float(np.mean(ph._je(xy[:, 0], xy[:, 1])))
+            vict = sorted({off[int(i)][0] for i in (tree.query(q, predicate="intersects") if tree is not None else [])})
+            rows = []
+            for n in vict:
+                st_ = [s_ for s_ in ph.stake.get(n, ()) if s_[0] > 0]
+                uu = max((s_[1] + dl / s_[0] for s_ in st_), default=None)
+                rows.append(dict(net=n, dL_nH=round(dl, 3), u=None if uu is None else round(uu, 3),
+                                 emi_mm=round(ph.WE.get(n, 0.0) * dl * l * jbar, 3)))
+            cx, cy = q.centroid.coords[0]
+            slots.append(dict(at=[round(cx, 2), round(cy, 2)], l_mm=round(l, 2), g_mm=round(gw, 3), victims=rows))
+    hz = [dict(code="plane_cut_over_budget", severity="warn", slot=s_["at"], l_mm=s_["l_mm"],
+               victims=[r for r in s_["victims"] if r["u"] is not None and r["u"] > 1.0],
+               message=f"a slot of {s_['l_mm']} mm in the plane at {s_['at']} costs more than the return budget of "
+                       + ", ".join(r["net"] for r in s_["victims"] if r["u"] is not None and r["u"] > 1.0))
+          for s_ in slots if any(r["u"] is not None and r["u"] > 1.0 for r in s_["victims"])]
+    return dict(spend_mm=round(spend, 1), cut_mm=round(sum(g.intersection(plane).length for _n, g, _w in on), 1),
+                longest_slot_mm=round(max((s_["l_mm"] for s_ in slots), default=0.0), 2),
+                dl_nH=round(sum(r["dL_nH"] for s_ in slots for r in s_["victims"]), 3),
+                emi_mm=round(sum(r["emi_mm"] for s_ in slots for r in s_["victims"]), 3),
+                mm_per_nH=round(1.0 / GP.lprime(ph.w_typ, ph.h), 3), slots=slots, hazards=hz)
+
+
+def rank_key(judge, metrics=None, audit=None):
+    """Lower is better: KiCad opens (signal + plane), KiCad errors, then the physics in one currency (mm of a plain
+    band, the plane price's): the plane price's spend on the delivered copper plus the hot loops' nH (all cells)
+    at the scheme's mm per nH (1 / L' of a typical trace); without a price field the worst hot-loop nH; then track
+    length."""
     s = (judge or {}).get("summary") or {}
     opens = s.get("signal_unconnected", 0) + s.get("plane_unconnected", 0)
     errors = sum((judge or {}).get("counts", {}).values())
     m = metrics or {}
-    nh = m.get("hot_loop_nH_max")
-    return (opens, errors, float(nh) if nh is not None else 0.0, float(m.get("track_mm") or 0.0))
+    if audit:
+        nh = sum((m.get("hot_loop_nH") or {}).values())
+        phys = float(audit.get("spend_mm") or 0.0) + float(audit.get("mm_per_nH") or 0.0) * nh
+    else:
+        nh = m.get("hot_loop_nH_max")
+        phys = float(nh) if nh is not None else 0.0
+    return (opens, errors, round(phys, 2), float(m.get("track_mm") or 0.0))

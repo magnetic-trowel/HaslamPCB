@@ -538,3 +538,28 @@ def test_seed_phase_untangle_keeps_legal():
     r = R.relax(d, final=True)
     assert r["legal"] and r["untangle"] is not None
     assert r["untangle"]["after"] <= r["untangle"]["before"]
+
+
+def test_angle_grid_holds_from_seed_to_end(monkeypatch):
+    monkeypatch.setattr(R, "ANGLE_GRID", 30.0)
+    d = toy(n_passives=15, n_ics=2, seed=4)
+    R.seed(d, seed=0)
+    R.relax(d, final=True)
+    for b in d.bodies:
+        if not b.fixed:
+            assert b.angles and min(b.theta % 30.0, 30.0 - b.theta % 30.0) < 1e-6
+
+
+def test_inline_part_lines_up_with_its_far_pins(monkeypatch):
+    """A series part between two far parts, turned 40 degrees and off the line: the inline term puts both pads on
+    the line through the far pins."""
+    a = _part("A", [(0.0, 0.0)], half=(0.5, 0.5), x=30.0, y=50.0, fixed=True)
+    c = _part("C", [(0.0, 0.0)], half=(0.5, 0.5), x=70.0, y=50.0, fixed=True)
+    r = _part("R", [(-0.5, 0.0), (0.5, 0.0)], half=(0.8, 0.4), x=50.0, y=52.0)
+    r.theta = 40.0
+    d = _design([a, c, r], nets=[("N1", [(0, 0), (2, 0)]), ("N2", [(1, 0), (2, 1)])])
+    assert R.inline_parts(d) is not None
+    monkeypatch.setattr(R, "INLINE", True)
+    R.relax(d, final=True)
+    for pi in (0, 1):
+        assert abs(d.pad_point(2, pi)[1] - 50.0) < 0.02

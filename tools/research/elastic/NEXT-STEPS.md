@@ -1,0 +1,78 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# haslam.elastic: state and next steps (2026-12-05)
+
+Scope: where the elastic place-and-route line stands on branch `room-plan`, what was measured, and the ranked next
+steps. Line still active: no verdict. Not here: the engine's design (package docstring `haslam/src/haslam/elastic/__init__.py`).
+
+## State
+
+- Input: an unplaced board built from a schematic (`tools/research/elastic/make_inputs.sh`; 4-layer variants via
+  `/var/tmp/$USER/elastic/designs/<slug>/variant.json`). Run: `python -m haslam.elastic IN OUT --report R.json --metrics`.
+- Defaults: compact seed (density-controlled, routing room per pad) + seed untangle; placement physics from
+  `haslam.physics.place_terms`; inline two-pad parts on; keep-aways off; free angles (`relax.ANGLE_GRID` opt-in);
+  ground `auto` (part-owned ground vias, physics-priced plane `plane=phys` with marginal slot and EMI terms, return
+  vias; skeleton on boards without a full plane; inner plane on 4 layers); finish `negotiate+bridge` (bridge only when
+  opens remain; boards ranked by opens, errors, then the plane price's spend and hot loops); `--outline auto`
+  (the intent's `board.outline: shrink` allows shrinking); `--stages none` (stage modules opt-in).
+- Measured (KiCad, 3 seeds each): obd-solar, solar-small, bme280-array 0 signal opens on all nine runs with the
+  default finish (placement round 3); obd-solar-4l 0 opens on all 3 seeds without the bridge, plane cut ~10x lower and
+  physics totals 15-109 against 382-479 on 2 layers. With the physics plane price obd-solar keeps 1 open on 2 of 3
+  seeds (the EMI term makes slots between cable connectors near-walls). Runs vary by seed; differences under ~5
+  opens over six runs are noise.
+- Results and drawings: `/var/tmp/$USER/elastic-*` (renders, compact, planephys, finish, outline, 4l, stages);
+  review page published privately for the user.
+
+## Next steps, most important first
+
+1. **One price at every stage.** The user's rule: accurate, physical pricing at all stages, no magic numbers. Seed,
+   plan, drawer, negotiate, bridge choice and board selection must all spend in one currency (the place-terms
+   utilisation of each net's own budgets). Still not consistent: band tension weights (x3 for hot nets in the plan's
+   congestion), the via cost of 3 mm in the planner outside the plane scheme, the drawer's soft price for borrowed
+   lanes (10/mm), `SEED_ESCAPE_MM`, the negotiate schedule constants, the plane audit's u > 1 hazard (fires on almost
+   every board because edge-only budgets are tiny: decide which budgets count, or count only the cut a stage adds).
+   The second inner plane on 4 layers still has a flat price (`grounds._more_planes`).
+2. **Edge priors** (`grounds/plane.py _edge_priors`, done): only nets with a switching driver get a spectrum;
+   current by C_load·dV/dt on short lines, V/Z0 only on electrically long ones. Measured (3 seeds): obd-solar final
+   opens 2,0,1 with 1 clearance error on one seed, bridge board kept on all 3 seeds (plane cut 360 mm, longest slot
+   57 mm: mostly the bridge's copper); solar-small best physics score of all arms (43 vs flat 30's 49), but ~1.8x
+   flat 30's plane cut. An earlier "plane intact" obd-solar result came from non-physical 2 ns priors on analog nets.
+   Next: re-measure with the finish's plane-priced negotiate (item 3), then look at why the planner's own drawing
+   leaves 2-3 opens on obd-solar under the EMI term.
+3. **The bridge does not see the plane price.** On obd-solar seed 2 the kept bridge board doubled the plane cut and
+   raised EMI ~8x to close one open. Options: export the price as layer costs per region if Freerouting allows, or
+   finish those opens with negotiate plus a priced plane hop, or accept the open and report it.
+4. **Stage modules with synthesis-time lanes** (power-stage session, `power/m3-satellites` bc4cde57; A/B in
+   `/var/tmp/$USER/elastic/stages/ab7/`, 3 seeds, corrected cell_value from the stage checkout). Every cell held as a
+   module has a much lower, steadier loop than free placement: bme280 U1 boost 37 -> 1.3 nH, buck 4.2 -> 2.3, U2 19 ->
+   0.54; obd-solar U201 31 -> 5.7; solar-small U101 buck 4.8 -> 3.9, U301 8.9 -> 1.1. No clearance errors; opens too
+   few to rank arms. Cells that fall back to free placement (obd-solar U301, solar-small U101 boost, all of
+   obd-solar-4l) come out worse than without stages, and obd-solar's physics score doubles (sense term on R203 next to
+   CHG_CS; suspected escape fallback, unchecked). Port the stage session's `critical_recheck.cell_value` fix so
+   `grounds/metrics.py` reports it. Remaining from that side: bulk/output caps outside modules;
+   every external stage net reaching the module edge (obd-solar PV_IN, CHG_CS); obd-solar U301 buck finds no clean
+   layout with lanes; solar-small U101 boost (RUN walled). The placer's own commutation term
+   (`physics/build._commutation`) has the same parallel-cap error the stage session fixed in `critical_recheck`.
+5. **Coupling victims.** Physics-limited keep-aways (`physics.KEEP_MODE="local"`) do not yet fix obd-solar's worst
+   coupling (u ~11): its victim has more than 4 pads or needs a turn the escapes do not find. Price the victim's
+   trace in the planner instead (the HF-shadow machinery of the plane price applies).
+6. **Large boards.** liion-balancer-4l (1056 bands): 114 bands undrawn before the finish, negotiate ~500 s per round
+   and ~35 GB. Needs: a ground scheme for a layer of islands at different potentials (its In1), faster negotiate
+   (visibility between zone corners), memory.
+7. **Benchmark.** Register the engine as a method (`haslamres method add --kind joint-fixed --command "{py:haslam}
+   -m haslam.elastic {input} {output} --seed {attempt}"`) and run the sprint suites against `control-w48`'s staged
+   arm, plus an equal-CPU restart portfolio as the control the joint-loop docs require. Move the engine to counted
+   work (`haslam.budget`) first: its wall-clock budget makes results host-load dependent.
+8. **Looks.** 15° angle grid is the cheapest grid (+12-26 % vias on 2 layers, none on 4; distinct angles 85 -> 22);
+   opt-in until a decision. Inline parts: most candidates stay off-line because far pins are not opposite.
+9. **Board shrink** works but does not improve hot loops; its size choice is noisy (score sizes on the routed result
+   or with more seeds if it matters).
+10. **Planner speed** (warm round ~3.3 s on obd-solar): batch carried-band commits per portal; skip `finish` for
+    unchanged lanes. Mesh variants that keep pads apart or remove the cell grid were measured worse (documented in
+    `mesh.py`).
+
+## Still running at wrap-up (owner labels on the queue)
+
+- `elastic-4l`: liion-balancer-4l seeds 0 and 1 -> `/var/tmp/$USER/elastic-4l/runs/r1/` (`compare.py`, `jobs/draw.sh`).
+- `elastic-stage2`: stage modules with lanes, stages none vs auto -> `/var/tmp/$USER/elastic/stages/ab7/`.
+- `elastic-planephys`: edge-prior correction re-measure -> `/var/tmp/$USER/elastic-planephys/`.

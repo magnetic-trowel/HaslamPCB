@@ -57,7 +57,7 @@ when they touch on a layer, vias and through pads join layers)
                   effective DC resistance from each load's ground pad to the source pad, median and max over the
                   loads reached, mOhm: raster solve on 0.25 mm cells of the main copper (each layer's copper grown
                   by 0.0875 mm, thin copper to at least MIN_RASTER_W), 0.49 mOhm/sq (35 um), a via or through
-                  pad = its barrel rho*T/(pi*drill*25 um)
+                  pad = its barrel rho*T/(pi*drill*25 um); per layer the stackup's copper (`sheet_ohm`)
                   between adjacent layers. Loads: ground pads with a DC injection (design.pad_currents, |I| > 0),
                   else every ground pad the DC plan lists, else IC ground pads. `r_loads`, `r_unreached`
   spof_pads       ground pads behind a shared single point of failure: a track or via whose loss cuts two or more
@@ -308,6 +308,17 @@ def _board_mm(bd):
         return 1.6
 
 
+def sheet_ohm(bd, layer):
+    """Sheet resistance of `layer`, ohm per square: RS_OHM scaled from 35 um to the stackup's copper thickness there
+    (a 4-layer JLC board's inner layers are 15.2 um: 2.3x RS_OHM); RS_OHM without a stackup. 4-layer support."""
+    st = getattr(bd, "stackup", None)
+    try:
+        t = float(st.cu_thickness[list(st.copper).index(layer)])
+    except Exception:       # noqa: BLE001 - no stackup or layer: 35 um
+        return RS_OHM
+    return RS_OHM * 0.035 / t if t > 0 else RS_OHM
+
+
 def _items(d, bd, gnd, fd, grow_pads):
     """[(key, layer, geometry)] of the ground net's copper. Keys: ('pad', bi, pi), ('track', k), ('via', k, drill),
     ('fill', layer, i). One key on several layers is one conductor (via, through pad)."""
@@ -464,7 +475,7 @@ def _resistance(d, bd, its, main_keys, src, loads):
             m = (a >= 0) & (b >= 0)
             ra.append(a[m])
             rb.append(b[m])
-            gv.append(np.full(int(m.sum()), 1.0 / RS_OHM))
+            gv.append(np.full(int(m.sum()), 1.0 / sheet_ohm(bd, L)))
 
     def cell(x, y):
         return int((y - miny) / CELL_MM), int((x - minx) / CELL_MM)

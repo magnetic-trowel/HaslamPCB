@@ -13,8 +13,9 @@ as without this package; 'auto' picks a list per board (`choose`). Schemes (each
                          ground pad, copper of the part, moving with it; a pad counts as served only while its via
                          lands in its net's pour on another layer (else it joins the net like any pin). Default
                          value 'plane': every such pad off the plane layer (with `plane`), else 'auto'.
-    plane[=K]            the reference layer (the poured layer opposite most pads) is ground: another net pays K per
-                         mm inside its pour (default 30), `hop` per via (default 10); the drawer pays K too; pour
+    plane[=K|phys]       the reference layer (the poured layer opposite most pads) is ground: another net pays K per
+                         mm inside its pour (default 30), `hop` per via (default 10); the drawer pays K too. 'phys'
+                         (what 'auto' uses): the price of a cut from physics only (grounds/plane.py docstring); pour
                          connection on the routing layer made solid (no spokes to starve); through ground pads' spokes
                          on the plane kept clear. Options :hop=, :iso=1 (cuts that isolate ground pieces are searched
                          again and priced out), :merge= (price near another net's hop), :relief=1 (the price falls
@@ -132,15 +133,40 @@ def ground_net(design):
 
 
 def plane_layer(design):
-    """The outer copper layer opposite most surface-mount pads (ties: the last layer)."""
+    """The ground plane layer: on 4+ layers the inner layer its ground net pours over PLANE_SHARE of the board
+    (`inner_planes`), the one nearest the side with most surface-mount pads; else the outer copper layer opposite
+    most surface-mount pads (ties: the last layer)."""
     count = {L: 0 for L in design.layers}
     for b in design.bodies:
         for p in b.pads:
             if not p.through:
                 for L in design.pad_layers(b, p):
                     count[L] = count.get(L, 0) + 1
+    # 4-layer support (2026-12): an inner ground plane is the plane (signals on both outer layers reference it)
+    inner = inner_planes(design)
+    if inner:
+        top = count.get(design.layers[0], 0) >= count.get(design.layers[-1], 0)
+        return min(inner, key=lambda L: design.layers.index(L) if top else -design.layers.index(L))
     outer = [design.layers[0], design.layers[-1]]
     return min(outer, key=lambda L: (count.get(L, 0), -design.layers.index(L)))
+
+
+def inner_planes(design, net=None):
+    """Inner layers (4+ copper layers) that the ground net (`net`, default ground_net) pours over PLANE_SHARE of
+    the board, top to bottom. 4-layer support (2026-12)."""
+    if len(design.layers) < 4:
+        return []
+    G = net or ground_net(design)
+    if G is None:
+        return []
+    import shapely
+    area = max(design.outline.area, 1e-9)
+    out = []
+    for L in design.layers[1:-1]:
+        gs = [g for n, LL, g in getattr(design, "pours", None) or [] if n == G and LL == L]
+        if gs and shapely.union_all(gs).intersection(design.outline).area / area >= PLANE_SHARE:
+            out.append(L)
+    return out
 
 
 def facts(design):
@@ -173,11 +199,18 @@ def choose(design):
       solar-small over 4 seeds) and did not lower the hot-loop inductance;
     - ground only partly poured or not at all (no plane to lean on): ground planned as bands (skeleton) with local
       groups (there they cut the hot-loop inductance 2-3x and signal opens 40 -> 16 over 4 seeds);
+    - 4+ layers with an inner layer poured with ground over PLANE_SHARE: that layer is the plane, as above (parts
+      on either side reach it by a via); a second such inner layer is priced too (`_more_planes`);
     - no ground net: nothing."""
     f = facts(design)
     if f["net"] is None or f["layers"] < 2:
         return "none", "no ground net or a single layer"
     ps = f["pour_share"].get(f["plane_layer"], 0.0)
+    # 4-layer support (2026-12): an inner ground plane is a plane whatever side the parts are on (vias reach it
+    # from both outer layers); the same schemes as a 2-layer plane, on that layer
+    if f["layers"] >= 4 and f["plane_layer"] in inner_planes(design, f["net"]):
+        return (AUTO_PLANE, f"{f['plane_layer']} is {ps:.0%} {f['net']} pour, an inner layer of {f['layers']}: "
+                            f"an inner plane")
     if f["layers"] == 2 and f["one_side"] >= ONE_SIDE and ps >= PLANE_SHARE:
         return (AUTO_PLANE, f"{f['plane_layer']} is {ps:.0%} {f['net']} pour, {f['one_side']:.0%} of the pads on the "
                             f"other side: a plane layer")
@@ -185,7 +218,7 @@ def choose(design):
                           f"both sides: ground planned as bands")
 
 
-AUTO_PLANE = "vias,plane=30,retvias"
+AUTO_PLANE = "vias,plane=phys,retvias"   # plane=phys: the cut price from physics only (grounds/plane.py)
 AUTO_NOPLANE = "skeleton=hyb+thin+guard,local"
 
 
@@ -220,10 +253,51 @@ def apply(design, spec="none", log=None):
         r = s.setup(design) if hasattr(s, "setup") else None
         rep["schemes"][s.name] = r or {}
     install(design, schemes)
+    _more_planes(design, rep)
     design.ground_report = rep
     if log is not None:
         log(f"ground: {rep['spec']}" + (f" ({why})" if why else ""))
     return rep
+
+
+def _more_planes(design, rep):
+    """4-layer support (2026-12): inner ground planes besides the `plane` scheme's own layer (SIG / GND / GND / SIG)
+    are planes too. The plane scheme prices one layer and turns the ground net's other pours into routing-layer
+    fill; an inner layer poured whole is no routing layer, so another net pays design.plane_cost per mm inside its
+    pour there (`ground_field`, which replaces the flat plane price on every layer) and in the drawer's hop search
+    (`ground_draw_cost`). Nothing changes on 2 layers or without a plane scheme."""
+    plane = (rep.get("schemes") or {}).get("plane") or {}
+    P, G = plane.get("layer"), plane.get("net")
+    if P is None or G is None:
+        return
+    more = [L for L in inner_planes(design, G) if L != P]
+    if not more:
+        return
+    import numpy as np
+    import shapely
+    areas = {}
+    for L in more:
+        u = shapely.union_all([g for n, LL, g in design.pours if n == G and LL == L])
+        shapely.prepare(u)
+        areas[L] = u
+        design.plane_layers[L] = G
+    k = float(design.plane_cost)
+    base = getattr(design, "ground_field", None)
+
+    def field(layer, xs, ys, _base=base):
+        v = _base(layer, xs, ys) if _base is not None else None
+        xs = np.asarray(xs, float).reshape(-1)
+        out = np.zeros(len(xs)) if v is None else np.asarray(v, float).reshape(-1)
+        if layer in areas:
+            out = out + np.where(shapely.contains_xy(areas[layer], xs, np.asarray(ys, float).reshape(-1)), k - 1, 0.0)
+        return out
+    if base is not None:
+        design.ground_field = field
+    dc = getattr(design, "ground_draw_cost", None)
+    if dc is not None:
+        design.ground_draw_cost = lambda net, layer, _dc=dc: max(_dc(net, layer), k) if (
+            layer in areas and net != G) else _dc(net, layer)
+    rep["inner_planes"] = dict(plane=P, priced=more, k=k)
 
 
 def _has(schemes, hook):

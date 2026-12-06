@@ -49,6 +49,10 @@ U_LO = 0.7            # structures under this utilisation pull with tension 1
 MULT_K = 2.0          # tension per unit of u above U_LO
 MULT_MAX = 8.0
 MULT_SMOOTH = 0.5     # new multiplier = (1 - s) target + s old
+KEEP_MODE = "local"   # 'local' (physics-limited, victim only) or 'radial' (the first form: either end, up to KEEP_MAX)
+KEEP_VICTIM_PADS = 4  # local: victims that may be moved (passives, small transistors)
+KEEP_REACH = 8.0      # local: mm searched for the distance where u reaches KEEP_U
+KEEP_LOCAL = 3.0      # local: mm a victim is pulled at most; farther needs go to turns and swaps
 KEEP_U = 1.0          # victims move away until the coupling structure's u drops to this
 KEEP_STEPS = (0.5, 1.0, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0)   # mm tried, in order
 KEEP_MAX = 12.0       # mm: never ask for more than this beyond the present distance
@@ -98,6 +102,7 @@ class Physics:
         self.net_mult = {}
         self.struct_nets = set()
         self.keep = []                           # [(body a, local a, body b, local b, need)]
+        self.keep_victims = set()                # local keep-aways: victims for turn / swap escapes
         self.order = self.order_rules(design)
         self.bundle, self.rel_error = self._bundle(design)
         self.rel = []                            # [(a, la, b, lb, target mm, +1 near / -1 keep_away, weight, id)]
@@ -258,6 +263,13 @@ class Physics:
         return np.asarray(txy(self.T.st, t), float).reshape(2)
 
     def _keep(self, design, bd):
+        """Coupling keep-aways for over-budget coupling structures (u > KEEP_U): victim terminal -> nearest aggressor
+        terminal hinges, need = present distance + the distance the victims must move radially until u <= KEEP_U.
+        KEEP_MODE 'local': only victims with at most KEEP_VICTIM_PADS pads, the rest distance found by bisection
+        (beyond it the force is zero), searched only to KEEP_REACH; a victim that needs more than KEEP_LOCAL (or
+        cannot get there) is pulled at most KEEP_LOCAL and listed in `keep_victims` for turn and swap escapes; relax
+        applies the force to the victim only."""
+        self.keep_victims = set()
         T = self.T
         P = self.poses(design)
         T.total(P)          # brings T.st in step with P
@@ -285,6 +297,11 @@ class Physics:
             A = np.array([self._term_xy(t) for t in aT])
             ac = A.mean(0)
             dirs = {}
+            if KEEP_MODE == "local":
+                # only small victims move (a passive, not the IC its cluster hangs on); the aggressor never does
+                vic = {bi: ts for bi, ts in vic.items() if len(design.bodies[bi].pads) <= KEEP_VICTIM_PADS}
+                if not vic:
+                    continue
             for bi in vic:
                 v = X[bi, :2] - ac
                 n = float(np.linalg.norm(v))
@@ -292,19 +309,42 @@ class Physics:
             # line search: how far must the victims move away until u <= KEEP_U
             u0 = self.util[s.id]
             alloc = s.alloc.value
-            need = KEEP_MAX
-            for d in KEEP_STEPS:
-                if d > KEEP_MAX:
-                    break
+
+            def u_at(d):
                 Y = X.copy()
                 for bi, dv in dirs.items():
                     Y[bi, :2] += d * dv
                 _dd, per = T.delta_by_struct(P, *self._moved(design, list(vic), Y))
-                dk = per.get(k, 0.0)
-                v = self._value_after(k, dk)
-                if v is not None and alloc > 0 and v / alloc <= KEEP_U:
-                    need = d
+                v = self._value_after(k, per.get(k, 0.0))
+                return None if v is None or alloc <= 0 else v / alloc
+
+            need = KEEP_MAX
+            reach = KEEP_REACH if KEEP_MODE == "local" else KEEP_MAX
+            prev, found = 0.0, False
+            for d in KEEP_STEPS:
+                if d > reach:
                     break
+                u = u_at(d)
+                if u is not None and u <= KEEP_U:
+                    need, found = d, True
+                    break
+                prev = d
+            if KEEP_MODE == "local":
+                if not found:
+                    self.keep_victims |= set(vic)   # translation within reach cannot do it: turns and swaps may
+                    continue
+                lo, hi = prev, need                 # the hinge's rest distance: where u reaches 1 (bisection)
+                for _ in range(4):
+                    mid = 0.5 * (lo + hi)
+                    u = u_at(mid)
+                    if u is not None and u <= KEEP_U:
+                        hi = mid
+                    else:
+                        lo = mid
+                need = hi
+                if need > KEEP_LOCAL:
+                    self.keep_victims |= set(vic)   # far: prefer a turn or a swap in the cluster
+                    need = KEEP_LOCAL
             for bi, ts in vic.items():
                 V = np.array([self._term_xy(t) for t in ts]).mean(0)
                 j = int(np.argmin(np.linalg.norm(A - V, axis=1)))

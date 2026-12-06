@@ -1367,6 +1367,13 @@ class _Planner:
                 guide[kmask] = -1.0
                 vpadnet = np.where(ksites, -2, vpadnet)
         tfac = g.tfac if band.net not in g.ground_nets else g.tfac_ground
+        # [ground hook, plane=phys] the field is in mm of a plain band; a band whose own mm is worth w (its copper
+        # plus its own budget spend, grounds/plane.py) pays field / w per mm in its own unit
+        worth = getattr(d, "ground_worth", None)
+        if worth is not None and band.net not in g.ground_nets:
+            w = float(worth(band))
+            if w > 1.0 + 1e-9:
+                tfac = 1.0 + (tfac - 1.0) / w
         vcost = g.via_cost_other if band.net not in g.ground_nets else VIA_COST
         pa = np.array(d.pad_point(*band.a))
         stub = band.a == band.b

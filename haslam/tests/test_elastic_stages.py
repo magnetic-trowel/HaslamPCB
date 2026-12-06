@@ -192,3 +192,30 @@ def test_walled_pin_escapes_to_a_port():
     # no other-net copper of the module touches the escape
     esc = unary_union([c.shape for c in b.copper if c.track and c.net == "SIG1"])
     assert all(c.shape.distance(esc) > 0.15 for c in b.copper if c.net != "SIG1" and ALL not in c.layers)
+
+
+def test_synthesis_lanes_and_edge_ports():
+    """A stage synthesized with lanes (stage_synth.py, haslam.stage.macro.module_ports): the lane is module copper (a
+    track, a via, a track on the other layer), its outer end the net's only pin of the module, and the engine's own
+    escape is not run for it. A stage net whose edge port is not exposed falls back to the escape (reported)."""
+    spec = dict(STAGE)
+    spec["lanes"] = {"tracks": [{"net": "SIG1", "layer": "F.Cu", "width": 0.2, "a": [-1.5, -0.8], "b": [-1.5, -1.6]},
+                                {"net": "SIG1", "layer": "B.Cu", "width": 0.2, "a": [-1.5, -1.6], "b": [-3.2, -1.6]}],
+                     "vias": [{"net": "SIG1", "x": -1.5, "y": -1.6, "size": 0.6, "drill": 0.3}]}
+    spec["ports"] = [dict(STAGE["ports"][0], kind="edge", exposed=False), dict(STAGE["ports"][1], kind="edge"),
+                     {"kind": "lane", "net": "SIG1", "role": "lane", "layer": "B.Cu", "x": -3.2, "y": -1.6,
+                      "w_mm": 0.2, "current_A": 0.001, "pads": ["U1.1"]}]
+    d = io.load(FIXTURE, modules=[spec])
+    b = _stage_body(d)
+    bi = d.bodies.index(b)
+    lane = [i for i, p in enumerate(b.pads) if p.port == "lane"]
+    assert len(lane) == 1 and b.pads[lane[0]].layers == ("B.Cu",) and b.pads[lane[0]].net == "SIG1"
+    assert _pad(b, "U1", "1") in b.port_closed
+    assert [pi for bj, pi in d.nets["SIG1"].pins if bj == bi] == lane
+    assert b.stage["lanes"] == 2 and len([t for t in b.module_tracks if t[0] == "SIG1"]) == 2
+    assert any(v.net == "SIG1" for v in b.module_vias)
+    fb = b.stage["fallback"]
+    assert "U1.1" not in fb["escaped"] and "SIG1" not in fb["nets"]
+    # VCC: no exposed edge, so no edge port; its pads leave by the engine's escape instead
+    assert fb["no_edge"] == ["VCC"] and not any(p.port == "vin" for p in b.pads)
+    assert "VCC" in fb["nets"] or any(p.net == "VCC" and p.port == "esc" for p in b.pads)

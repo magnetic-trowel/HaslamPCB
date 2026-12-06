@@ -404,6 +404,9 @@ class GroundState:
 
 
 # ------------------------------------------------------------------------------------------------ solve
+INNER_PLANE_SHARE = 0.6   # an inner pour of one net over this share of the board is the reference plane (grounds)
+
+
 def _ref_layer(design, pours):
     """The reference plane: the poured layer opposite most of the parts (the only poured one if just one)."""
     layers = sorted({L for _, L, _ in pours}, key=design.layers.index)
@@ -413,6 +416,14 @@ def _ref_layer(design, pours):
         return layers[0]
     front = sum(b.outline.area for b in design.bodies if b.side == "F" and b.outline is not None)
     back = sum(b.outline.area for b in design.bodies if b.side == "B" and b.outline is not None)
+    # 4-layer support (2026-12): an inner layer poured over most of the board by one net is the reference plane
+    # (the one nearest the parts), not the far outer layer
+    inner = [L for L in layers if L not in (design.layers[0], design.layers[-1])
+             and max((shapely.union_all([g for n2, L2, g in pours if n2 == n and L2 == L]).area
+                      for n in {n for n, L2, _ in pours if L2 == L}), default=0.0)
+             >= INNER_PLANE_SHARE * design.outline.area]
+    if inner:
+        return inner[0] if front >= back else inner[-1]
     return layers[-1] if front >= back else layers[0]
 
 
@@ -605,6 +616,7 @@ def solve(design, plan) -> GroundState:
             st.main[n] = int(np.argmax(ca))
         else:
             st.main[n] = None
+    st.A, st.pad_node = A, dict(pad_node)
     _islands(design, st, pad_node, tracks, pair)
     _dc(design, st, pad_node, A)
     _bridges(design, st, pad_node, A, area)
@@ -612,6 +624,59 @@ def solve(design, plan) -> GroundState:
     _field_values(st)
     st.seconds = time.time() - t0
     return st
+
+
+def pair_flow(st, net, a_pads, b_pads):
+    """{fill index: |J| per triangle, A/mm} of 1 A driven through `net`'s copper (every layer, its vias) from the pads
+    `a_pads` to `b_pads` ([(body, pad)], the current shared equally), with the same |J| per triangle as the DC solve
+    (half the current through its links per mm of each link's width). The resistive (quasi-static) flow between
+    two attachment points; {} when the two sides share no piece of copper."""
+    pn = getattr(st, "pad_node", None) or {}
+    A = getattr(st, "A", None)
+    if A is None:
+        return {}
+    ka = [pn[k] for k in a_pads if k in pn]
+    m = int(st.comp[ka[0]]) if ka else None          # the copper a's ground pads sit on (its main piece, normally)
+    ka = [k for k in ka if st.comp[k] == m]
+    kb = [pn[k] for k in b_pads if k in pn and st.comp[pn[k]] == m]
+    if not ka or not kb or set(ka) & set(kb):
+        return {}
+    ids = np.nonzero(st.comp == m)[0]
+    pos = {int(k): x for x, k in enumerate(ids)}
+    b = np.zeros(len(ids))
+    for k in ka:
+        b[pos[k]] += 1.0 / len(ka)
+    for k in kb:
+        b[pos[k]] -= 1.0 / len(kb)
+    Lp = csgraph.laplacian(A[ids][:, ids].tocsr()).tocsr()
+    ref = pos[kb[0]]
+    keep = np.arange(len(ids)) != ref
+    x = np.zeros(len(ids))
+    x[keep] = spsolve(Lp[keep][:, keep].tocsc(), b[keep])
+    V = np.zeros(len(st.node_xy))
+    V[ids] = x
+    E = st.edges
+    mask = np.isin(E[:, 0].astype(np.int64), ids)
+    Ein = E[mask]
+    i, j, g = Ein[:, 0].astype(np.int64), Ein[:, 1].astype(np.int64), Ein[:, 2]
+    I = g * (V[i] - V[j])
+    out = {}
+    for fi, F in enumerate(st.fills):
+        if F.net != net or not len(F.tris):
+            continue
+        J = np.zeros(len(F.tris))
+        sel_i = (i >= F.off) & (i < F.off + len(F.tris))
+        sel_j = (j >= F.off) & (j < F.off + len(F.tris))
+        width = np.ones(len(I))
+        tt = sel_i & sel_j
+        width[tt] = g[tt] * SHEET_OHM * Ein[tt, 3]
+        other_w = np.sqrt(np.maximum(F.area, 1e-6))
+        np.add.at(J, i[sel_i] - F.off, 0.5 * np.abs(I[sel_i]) / np.where(tt[sel_i], width[sel_i],
+                                                                          other_w[i[sel_i] - F.off]))
+        np.add.at(J, j[sel_j] - F.off, 0.5 * np.abs(I[sel_j]) / np.where(tt[sel_j], width[sel_j],
+                                                                          other_w[j[sel_j] - F.off]))
+        out[fi] = J
+    return out
 
 
 def _adjacency(N, E):
@@ -989,22 +1054,31 @@ def _necks(design, st, pad_node, is_pad):
         cut = [e for e, (x, y) in zip(np.nonzero(sel)[0], zip(a, b)) if src[x] != src[y] and tt[e]]
         if not cut:
             continue
-        tris = sorted({st.node_ref[int(x)][1] for e in cut for x in (i[e], j[e])})
-        fi = st.node_ref[int(i[cut[0]])][0]
-        key = (fi, tuple(tris))
         behind = [ball[x] for x in np.nonzero(src[:S])[0] if is_pad[ball[x]]]
-        if key in done:
-            continue
-        done[key] = True
         keys = [st.node_ref[x] for x in behind]
-        at = st.node_xy[np.concatenate([i[cut], j[cut]])].mean(axis=0)
-        st.bridges.append(dict(net=n, kind="neck", layer=st.fills[fi].layer, width=width, fill=fi, tris=tris,
-                               at=(float(at[0]), float(at[1])), pads_behind=len(keys), names=_names(design, keys)))
-        bw = st.bridge_w.setdefault(fi, np.zeros(len(st.fills[fi].tris)))
-        # price the whole narrow stretch, not only the triangles of the minimum cut: a band crossing the neck
-        # anywhere along it cuts it just the same, and where the cut lands depends on the mesh
-        tris = _neck_stretch(st.fills[fi], tris)
-        bw[tris] = np.maximum(bw[tris], K_BRIDGE * min(len(keys), PAD_CAP))
+        # a cut may cross several fills (a neck on two layers at once): one neck per fill, its own triangles
+        # (taking every cut triangle as the first edge's fill's indexed past that fill: IndexError, 2026-12-05)
+        by_fill = {}
+        for e in cut:
+            for x in (i[e], j[e]):
+                fx, tx = st.node_ref[int(x)]
+                by_fill.setdefault(fx, set()).add(tx)
+        for fi, ts in sorted(by_fill.items()):
+            tris = sorted(ts)
+            key = (fi, tuple(tris))
+            if key in done:
+                continue
+            done[key] = True
+            ce = [e for e in cut if st.node_ref[int(i[e])][0] == fi]
+            at = st.node_xy[np.concatenate([i[ce], j[ce]])].mean(axis=0)
+            st.bridges.append(dict(net=n, kind="neck", layer=st.fills[fi].layer, width=width, fill=fi, tris=tris,
+                                   at=(float(at[0]), float(at[1])), pads_behind=len(keys),
+                                   names=_names(design, keys)))
+            bw = st.bridge_w.setdefault(fi, np.zeros(len(st.fills[fi].tris)))
+            # price the whole narrow stretch, not only the triangles of the minimum cut: a band crossing the neck
+            # anywhere along it cuts it just the same, and where the cut lands depends on the mesh
+            tris = _neck_stretch(st.fills[fi], tris)
+            bw[tris] = np.maximum(bw[tris], K_BRIDGE * min(len(keys), PAD_CAP))
 
 
 def _neck_stretch(F, cut_tris):

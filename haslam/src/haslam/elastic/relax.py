@@ -32,6 +32,11 @@ Seed: the quadratic placement is spread by local density (target SEED_DENSITY of
 ePlace-style overflow stop), not over the whole board: free board area stays free, and the plan's gaps open what the
 routing needs. Legality repair jumps (`_relocate`) sample spots within RELOCATE_MM of the body, not anywhere, for the same reason.
 
+Looks. ANGLE_GRID (opt-in): free single parts turn only to multiples of the grid (Body.angles, from the seed on).
+INLINE (on): two-pad series parts (`inline_parts`) are pulled onto the line through their two far pins (K_INLINE, in the
+second half of the seed stages and in small steps) and then put exactly on it where that adds no overlap and no
+physics cost (`_inline_snap`).
+
 Approximations: convex pieces are conservative hulls (a non-convex outline is split into convex parts); the overlap
 gradient ignores the turn of the separating axis; containment tests corners and edge midpoints only (a body edge can
 clip a reflex corner of the board); `legal` is the exact check.
@@ -85,6 +90,15 @@ SEED_ESCAPE_MM = 10.0  # mm of track each connected pad's net needs to leave it 
                        # signal asks for 4 mm^2, a 2 mm power net for 21 mm^2, a via-served ground pad ~0.6 mm^2
 SEED_PIN_AREA = None   # flat mm^2 per pad instead (round 1 measured 0 / 2 / 4: bme280-array signal opens 23 / 20 / 8)
 SEED_TAU = 0.1       # density overflow at which the spreading stops (share of the movable area)
+INLINE = True         # two-pad series parts pulled in line with their two far pins (`inline_parts`), after physics.
+                      # Measured (4 boards x 3 seeds, 2026-12-05, against the same snapshot): collinear (<= 3 deg,
+                      # <= 0.3 mm) 1 -> 10 of ~50 candidates; opens 2 -> 2; track +7 / +1 / -8 / +2 %, score level
+K_INLINE = 5.0        # energy per mm^2 of a pad's distance to the line through the two far pins
+INLINE_SNAP_MM = 2.0  # seed phase: an inline part may jump at most this far onto its line (`_inline_snap`)
+INLINE_MAX_PINS = 3   # pins of each of its nets (a pull-up or test point beside the series part allowed)
+INLINE_MIN_MM = 3.0   # far pins at least this far from the part (a long connection)
+INLINE_OPP = 120.0    # degrees: the far pins roughly opposite
+ANGLE_GRID = None     # degrees: free single parts turn only to multiples of it (e.g. 15, 22.5, 30, 45, 90); None free
 SEED_PLAN_TRIES = 1   # seed-phase tries (perturbed seed + full relax) scored by a fresh plan (`relax`); 1 = off.
                       # Measured 4 tries (3 boards x 3 seeds): the unperturbed first try won 8 of 9 (bme280-array plan
                       # crossings 34/45/31 first, perturbed tries 33-92) at 2-4x the seed time: off
@@ -407,6 +421,8 @@ class _Model:
             self.pu = np.array([p[4] for p in self.push])
             self.pwant = np.array([p[5] for p in self.push])
         self.gap = gaps.arrays(N) if gaps is not None and len(gaps) else None
+        self.inline = None
+        self.inline_on = False
         self.seg = None
         self.tension_scale = 1.0
         self.trust = None
@@ -484,7 +500,8 @@ class _Model:
             e += s * K_KEEP * float(np.where(de < h, de ** 2, h * (2 * de - h)).sum())
             if G is not None and de.any():
                 g = (s * 2 * K_KEEP * np.minimum(de, h) / dist)[:, None] * dv
-                _acc(G, X, bb, Pb, -g)
+                if _keep_mode() != "local":
+                    _acc(G, X, bb, Pb, -g)      # the first form pushed the aggressor's end too
                 _acc(G, X, ab, Pa, g)
         if self.order is not None:
             cb, pb, tb, cl, pl, tl = self.order
@@ -633,6 +650,7 @@ class _Model:
         self.g_const = np.array(g_const)
         self.g_target = np.array(g_target)
         self.g_ten = np.array(g_ten)
+        self.inline = inline_parts(self.d, X, self) if self.inline_on else None
 
     # -- energy and gradient --
     def eval(self, X, wo, wc, grad=True):
@@ -713,9 +731,22 @@ class _Model:
                 E["containment"] += float((v * v).sum())
                 if grad:
                     _acc(G, X, bi[out], Po, -2 * wc * v)
+        E["inline"] = 0.0
+        if self.inline is not None and len(self.inline[0]):
+            bi, la, lb, fa, fla, fb, flb = self.inline
+            F1, F2 = _tf(X, fa, fla), _tf(X, fb, flb)
+            u = F2 - F1
+            u = u / (np.linalg.norm(u, axis=1)[:, None] + 1e-12)
+            n = np.stack([-u[:, 1], u[:, 0]], axis=1)
+            for loc in (la, lb):
+                P = _tf(X, bi, loc)
+                dd = ((P - F1) * n).sum(1)
+                E["inline"] += K_INLINE * float((dd * dd).sum())
+                if grad:
+                    _acc(G, X, bi, P, (2 * K_INLINE * dd)[:, None] * n)   # the part only: its neighbours stay
         if self.ph is not None:
             self._phys_eval(X, G, E)
-        E["total"] = E["tension"] + E["pressure"] + E["gaps"] + E["physics"] + wo * E["overlap"] + \
+        E["total"] = E["tension"] + E["pressure"] + E["gaps"] + E["physics"] + E["inline"] + wo * E["overlap"] + \
             wc * E["containment"]
         if grad:
             G[self.fixed] = 0.0
@@ -766,6 +797,84 @@ class _Model:
     def total(self, X, wo, wc, grad=True):
         self._wo, self._wc = wo, wc
         return self.eval(X, wo, wc, grad)
+
+
+def inline_parts(design, X=None, m=None):
+    """Two-pad parts in series on a long connection (a series resistor, ferrite, fuse): a single part with exactly two
+    pads, each on a net of at most INLINE_MAX_PINS pins whose farthest other pin is on another body at least
+    INLINE_MIN_MM from the part, the two far pins roughly opposite (the angle at the part over INLINE_OPP degrees). Returns arrays (part, pad a local,
+    pad b local, far body a, far local a, far body b, far local b) in relax's effective frames, or None."""
+    if m is None:
+        m = _Model(design, None, (), 0.25)
+    if X is None:
+        X = m.X0
+    B = design.bodies
+    pin_of = {}
+    for name, spec in design.nets.items():
+        pin_of[name] = list(spec.pins)
+    rows = []
+    for i, b in enumerate(B):
+        if b.fixed or len(b.refs) != 1 or len(b.pads) != 2 or any(not p.net for p in b.pads):
+            continue
+        far = []
+        for pi, p in enumerate(b.pads):
+            spec = design.nets.get(p.net)
+            others = [(bj, pj) for bj, pj in pin_of.get(p.net, ()) if bj != i]
+            if spec is None or spec.plane or not others or len(pin_of.get(p.net, ())) > INLINE_MAX_PINS:
+                break
+            # the net leads mainly to one far pin: the farthest of its other pins
+            P = np.array([_tf(X, np.array([bj]), m._pin(bj, pj)[None])[0] for bj, pj in others])
+            far.append(others[int(np.argmax(np.linalg.norm(P - X[i, :2], axis=1)))])
+        if len(far) != 2 or far[0][0] == far[1][0]:
+            continue
+        c = X[i, :2]
+        F = [_tf(X, np.array([bj]), m._pin(bj, pj)[None])[0] for bj, pj in far]
+        va, vb = F[0] - c, F[1] - c
+        na, nb = float(np.linalg.norm(va)), float(np.linalg.norm(vb))
+        if min(na, nb) < INLINE_MIN_MM:
+            continue
+        if float(va @ vb) / (na * nb) > math.cos(math.radians(INLINE_OPP)):
+            continue
+        rows.append((i, m._pin(i, 0), m._pin(i, 1), far[0][0], m._pin(*far[0]), far[1][0], m._pin(*far[1])))
+    if not rows:
+        return None
+    return (np.array([r[0] for r in rows], int), np.array([r[1] for r in rows], float),
+            np.array([r[2] for r in rows], float), np.array([r[3] for r in rows], int),
+            np.array([r[4] for r in rows], float), np.array([r[5] for r in rows], int),
+            np.array([r[6] for r in rows], float))
+
+
+def _apply_grid(design):
+    """ANGLE_GRID: free single parts may turn only to multiples of it (Body.angles), from the seed on. Fixed bodies,
+    modules and parts that already carry their own angles keep their rules."""
+    g = ANGLE_GRID
+    if not g:
+        return
+    n = int(round(360.0 / float(g)))
+    grid = tuple(round(k * 360.0 / n, 6) for k in range(n))
+    for b in design.bodies:
+        if b.fixed or b.angles or len(b.refs) != 1 or getattr(b, "stage", None) is not None:
+            continue
+        b.angles = grid
+
+
+def _turn_options(b, theta_rad):
+    """Allowed angles to try from the present one (radians): all of them when few, else the neighbours on the grid
+    (+-1, +-2 steps) and the quarter turns."""
+    a = list(b.angles)
+    if len(a) <= 8:
+        return [math.radians(float(x)) for x in a]
+    step = 360.0 / len(a)
+    t = math.degrees(theta_rad)
+    out = []
+    for dd in (-2 * step, -step, step, 2 * step, 90.0, 180.0, 270.0):
+        out.append(math.radians(_snap(t + dd, a)))
+    return out
+
+
+def _keep_mode():
+    from . import physics
+    return physics.KEEP_MODE
 
 
 def _restricted(design):
@@ -883,11 +992,13 @@ def _escapes(m, X, wo, wc, rng, budget=24):
     E0, T0 = E0d["total"], E0d["tension"]
     acc = 0
     cands = []
-    for i in rng.permutation(mov)[:budget]:
+    vict = [i for i in sorted(getattr(m.ph, "keep_victims", None) or ()) if 0 <= i < m.N and not B[i].fixed] \
+        if m.ph is not None and m.ph.on["keep"] else []
+    for i in list(rng.permutation(mov)[:budget]) + vict:
         i = int(i)
         if B[i].angles:
-            for a in B[i].angles:
-                cands.append(("turn_to", i, math.radians(float(a))))
+            for a in _turn_options(B[i], X[i, 2]):
+                cands.append(("turn_to", i, a))
         else:
             for dt in (90.0, 180.0, 270.0):
                 cands.append(("turn", i, math.radians(dt)))
@@ -900,6 +1011,8 @@ def _escapes(m, X, wo, wc, rng, budget=24):
     if pairs:
         for k in rng.permutation(len(pairs))[:budget]:
             cands.append(("swap",) + pairs[int(k)])
+        vs = set(vict)
+        cands += [("swap",) + pr for pr in pairs if pr[0] in vs or pr[1] in vs]
     if ph is not None:
         # jumps: the bodies of the worst structures leave a local minimum (a victim behind its aggressor)
         for i in ph.jump_bodies():
@@ -1030,6 +1143,56 @@ class _Ratsnest:
         return int(np.triu(x, 1).sum()), L
 
 
+def _inline_snap(m, X, wo, wc):
+    """Put each inline part (`inline_parts`) exactly on the line through its two far pins: centre projected onto it,
+    axis along it (the pad order that faces its own far pin; the nearest allowed angle for a restricted body). Kept
+    per part only when it adds no overlap or wall depth, moves the part at most INLINE_SNAP_MM (the trust radius in
+    small steps), and does not worsen the physics."""
+    B = m.d.bodies
+    bi, la, lb, fa, fla, fb, flb = m.inline
+    ph = m.ph if (m.ph is not None and m.ph.weight) else None
+    m.lin_off = True
+
+    def bad(Y):
+        E = m.total(Y, wo, wc, grad=False)[0]
+        return E["overlap"] + E["containment"]
+    b0 = bad(X)
+    reach = m.trust if m.trust is not None else INLINE_SNAP_MM
+    for k in range(len(bi)):
+        i = int(bi[k])
+        F1 = _tf(X, fa[k:k + 1], fla[k:k + 1])[0]
+        F2 = _tf(X, fb[k:k + 1], flb[k:k + 1])[0]
+        u = F2 - F1
+        L = float(np.linalg.norm(u))
+        if L < 1e-6:
+            continue
+        u = u / L
+        # local pad axis a -> b; its board direction at angle t is R(t) (la -> lb), wanted along +u (pad a faces F1)
+        dl = lb[k] - la[k]
+        ang_l = math.atan2(dl[1], dl[0])
+        # board direction of a local vector at theta: (c lx + s ly, -s lx + c ly) -> angle(local) - theta
+        t = ang_l - math.atan2(u[1], u[0])
+        if B[i].angles:
+            t = math.radians(_snap(math.degrees(t), B[i].angles))
+        Y = X.copy()
+        Y[i, 2] = t
+        Pa = _tf(Y, np.array([i]), la[k:k + 1])[0]
+        Pb = _tf(Y, np.array([i]), lb[k:k + 1])[0]
+        c = 0.5 * (Pa + Pb)
+        proj = F1 + float((c - F1) @ u) * u
+        Y[i, :2] += proj - c
+        if float(np.hypot(*(Y[i, :2] - X[i, :2]))) > reach:
+            continue
+        b1 = bad(Y)
+        if b1 > b0 + 1e-9:
+            continue
+        if ph is not None and i in ph.body_set and ph.delta(m.d, X, [i], Y) > 1e-9:
+            continue
+        X, b0 = Y, b1
+    m.lin_off = False
+    return X
+
+
 def _untangle(m, X, rng, wo, wc, time_s=None):
     """Seed-phase pass on legal poses: swaps of bodies of one outline and turns by 180 (and 90 where allowed) that
     remove ratsnest crossings (`_Ratsnest`), each kept only when it costs at most UNTANGLE_MM of tension-weighted
@@ -1063,7 +1226,7 @@ def _untangle(m, X, rng, wo, wc, time_s=None):
         cands = [("swap", a, b) for g in groups.values() if len(g) > 1 for ai, a in enumerate(g) for b in g[ai + 1:]]
         for i in mov:
             if B[i].angles:
-                cands += [("to", i, math.radians(float(a))) for a in B[i].angles]
+                cands += [("to", i, a) for a in _turn_options(B[i], X[i, 2])]
             else:
                 cands += [("turn", i, math.pi), ("turn", i, math.pi / 2), ("turn", i, -math.pi / 2)]
         improved = False
@@ -1495,6 +1658,7 @@ def seed(design: Design, seed: int = 0) -> None:
     whole outline), then the best angle of each. With SEED_TRIES > 1 the later tries perturb the quadratic solution
     (SEED_TRY_SIGMA x the median part size) and the try with the lowest ratsnest score is kept: tension-weighted
     length + SEED_TRY_MM per crossing (`_Ratsnest`) + the physics drive at its weight."""
+    _apply_grid(design)
     tries = max(1, int(SEED_TRIES))
     if tries == 1:
         _seed_once(design, seed, 0.0)
@@ -1669,8 +1833,11 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
         # a small step from legal poses: no ramp (bodies must not pass through each other), one stage
         ws, per = [W_STEP], max(4, iters)
     accepted = 0
+    m.inline_on = INLINE and trust is not None    # small steps: after the physics settled in the seed phase
     for k, wo in enumerate(ws):
         wc = max(5.0, 2.0 * wo)     # walls win a squeeze against bodies: they cannot give way
+        if INLINE and trust is None:
+            m.inline_on = k >= len(ws) // 2
         if ph is not None and trust is None and k:
             # the seed phase moves far: utilisations, multipliers and keep-aways follow each stage
             _write(design, X, snapped)
@@ -1681,6 +1848,8 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
         if k < len(ws) - 2 and trust is None:
             X, a = _escapes(m, X, wo, wc, rng)
             accepted += a
+    if INLINE and m.inline is not None:
+        X = _inline_snap(m, X, ws[-1], max(5.0, 2.0 * ws[-1]))
     for i in snapped:
         snapped[i] = _snap(math.degrees(X[i, 2]), B[i].angles)
         X[i, 2] = math.radians(snapped[i])

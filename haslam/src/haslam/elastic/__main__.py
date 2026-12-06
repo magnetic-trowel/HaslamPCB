@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """python -m haslam.elastic IN.kicad_pcb OUT.kicad_pcb [--seed N] [--modules FILE] [--report R.json] [--no-judge]
     [--ground SPEC] [--time S] [--budget-x F] [--metrics] [--stages auto|none|FILE] [--finish negotiate|none]
+    [--outline fixed|shrink|auto]
 
 IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in it are not read, except locked parts.
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
@@ -12,6 +13,9 @@ commutation cell haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached); FILE p
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then bridges only when KiCad still finds opens, keeping the better board by KiCad
 (opens, errors) and then the physics (worst hot-loop nH, track length); 'none' leaves the draw phase's drawing.
+--outline: 'fixed' (default) keeps the board outline; 'shrink' may shrink it toward the parts when that shortens the
+physics (haslam.elastic.outline: tried sizes, scored by physics and routability); 'auto' follows the intent's
+`board.outline`. A shrunk board is written beside OUT (OUT_STEM.outline/WxH/) and becomes the run's input.
 """
 from __future__ import annotations
 
@@ -22,7 +26,7 @@ import time
 
 from . import io, loop, physics
 
-DEFAULT_FINISH = "negotiate"   # haslam.elastic.negotiate (finish hook): never worse (keeps the drawing it got)
+DEFAULT_FINISH = "negotiate+bridge"   # haslam.elastic.negotiate (finish hook): negotiate, the bridge only when opens remain
 DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified against none on 3 boards x 4 seeds)
 
 
@@ -48,10 +52,25 @@ def main(argv=None):
     ap.add_argument("--no-stage-pick", dest="stage_pick", action="store_false",
                     help="take each stage's first layout and aim its escapes away from its loops only "
                          "(default: choose among its alternatives and aim the escapes by a seed)")
+    ap.add_argument("--outline", default="auto", choices=("fixed", "shrink", "auto"),
+                    help="board outline: keep it, shrink it, or as the intent's board.outline says (haslam.elastic."
+                         "outline); default %(default)s")
     a = ap.parse_args(argv)
     t_syn = time.time()
     modules, stage_rep = stage_modules(a)
     t_syn = time.time() - t_syn
+    # ---- outline hook (haslam.elastic.outline): a shrunk board becomes the input of everything below ----------
+    outline_rep = None
+    if a.outline != "fixed":
+        from pathlib import Path
+        from . import outline
+        mode, opts = outline.policy(a.board, cli=a.outline)
+        if mode == "shrink":
+            a.board, outline_rep = outline.choose(a.board, opts, Path(a.out).with_suffix(".outline"), seed=a.seed,
+                                                  ground=a.ground, modules=modules)
+        else:
+            outline_rep = dict(mode="fixed", source=opts["source"])
+    # ---- end outline hook
     design = io.load(a.board, modules=modules)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
@@ -64,6 +83,8 @@ def main(argv=None):
                                 deadline=time.time() + a.time if a.time else None, ground=a.ground,
                                 finish=a.finish)
     rep["run_s"] = time.time() - t0
+    if outline_rep is not None:                       # outline hook
+        rep["outline"] = outline_rep
     rep["fill"] = round(sum(b.outline.area for b in design.bodies if b.outline is not None)
                         / max(design.outline.area, 1e-9), 4)      # room: body outlines / board area
     if stage_rep is not None:
@@ -83,6 +104,9 @@ def main(argv=None):
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
         j = bridge_finish(a, design, plan, drawn, modules, rep, j)
+    if a.finish != "none":
+        from . import negotiate
+        rep["plane_audit"] = _brief(_audit(negotiate, design, a.out))     # the delivered board, plane price
     # ---- end finish hook
     if a.metrics:
         from .grounds import metrics
@@ -111,22 +135,46 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     if not br.get("board"):
         return j
     jb = io.judge(br["board"], design=design)
-    if a.finish == "bridge":
-        keep = True
-    else:
-        mine = negotiate.rank_key(j, gm.measure(io.load(a.board, modules=modules), a.out, judge=j))
-        theirs = negotiate.rank_key(jb, gm.measure(io.load(a.board, modules=modules), br["board"], judge=jb))
-        keep = theirs < mine
-        br["rank"] = dict(engine=mine, bridge=theirs)
+    # the physics of both boards in the plane price's currency (negotiate.plane_audit, rank_key)
+    au_e, au_b = _audit(negotiate, design, a.out), _audit(negotiate, design, br["board"])
+    m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
+    m_b = gm.measure(io.load(a.board, modules=modules), br["board"], judge=jb)
+    mine, theirs = negotiate.rank_key(j, m_e, au_e), negotiate.rank_key(jb, m_b, au_b)
+    keep = True if a.finish == "bridge" else theirs < mine
+    br["rank"] = dict(engine=mine, bridge=theirs, key="opens, errors, plane spend + hot loops (mm), track mm")
+    br["audit"] = dict(engine=_brief(au_e), bridge=_brief(au_b))
+    if keep and au_b.get("hazards"):
+        # kept, but its cuts cost more than a victim's return budget: said, not hidden
+        br["hazards"] = au_b["hazards"]
+        rep.setdefault("hazards", []).extend(au_b["hazards"])
+        print(f"bridge: HAZARD: {len(au_b['hazards'])} slot(s) in the plane over a victim's budget: "
+              + "; ".join(h["message"] for h in au_b["hazards"][:3]))
     br["kept"] = "bridge" if keep else "engine"
     br["seconds_total"] = round(time.time() - t, 1)
     print(f"bridge: kept the {br['kept']} board; KiCad on the bridge board: {len(jb['unconnected'])} unconnected, "
           f"errors {jb['counts']}")
     if keep:
+        eng = a.out[:-len(".kicad_pcb")] + ".engine.kicad_pcb" if a.out.endswith(".kicad_pcb") else a.out + ".engine"
+        shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
+        br["engine_board"] = eng
         shutil.copy2(br["board"], a.out)
         rep["judge"] = dict(unconnected=len(jb["unconnected"]), counts=jb["counts"])
         return jb
     return j
+
+
+def _audit(negotiate, design, path):
+    try:
+        return negotiate.plane_audit(design, path)
+    except Exception as e:      # an audit, never a failure
+        return dict(error=f"{type(e).__name__}: {e}")
+
+
+def _brief(au):
+    """An audit without its full slot list (the five longest slots kept)."""
+    out = {k: v for k, v in au.items() if k != "slots"}
+    out["slots"] = sorted(au.get("slots") or [], key=lambda s_: -s_["l_mm"])[:5]
+    return out
 
 
 def stage_modules(a):
