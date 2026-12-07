@@ -653,17 +653,21 @@ class StagePose:
             return 0.0
         return float(np.float64(C[n[1], n[0]]))
 
-    def _room_floor(self, rot):
+    def _rho(self):
+        """(rho, u0, v0, h): the least routing demand (mm^2 per mm^2, all layers) over each raster cell (the nets'
+        boxes that cover the whole cell), zero for a cell not wholly inside the board; cell (u, v) has its centre at
+        the placed anchor + (u, v) h. Built once: room_floor and feed_floor read it."""
+        if getattr(self, "_rho_c", None) is not None:
+            return self._rho_c
         import numpy as np
-        from scipy.signal import fftconvolve
         from shapely import contains_xy
         k = ROOM_LB_SUB
         h = FIT_STEP_MM / k
         ax, ay, _r = self.placed
         nets = self.demand.nets
-        area = self.edge if self.edge is not None else None
-        if not nets or not self.taken:
-            return None, (0, 0), k
+        if not nets:
+            self._rho_c = (None, 0, 0, h)
+            return self._rho_c
         bx = np.array([n_[1].bounds for n_ in nets])
         x0, y0 = bx[:, 0].min(), bx[:, 1].min()
         x1, y1 = bx[:, 2].max(), bx[:, 3].max()
@@ -679,9 +683,61 @@ class StagePose:
                 rho[vb + 1, ua] -= n_[2]
                 rho[vb + 1, ub + 1] += n_[2]
         rho = rho.cumsum(0).cumsum(1)[:H, :W]
-        X, Y = np.meshgrid(ax + (u0 + np.arange(W)) * h, ay + (v0 + np.arange(H)) * h)
-        if area is not None:                             # a cell wholly inside the board: its centre 0.75 h inside
-            rho = rho * contains_xy(area.buffer(-0.75 * h), X, Y)
+        if self.edge is not None:                        # a cell wholly inside the board: its centre 0.75 h inside
+            X, Y = np.meshgrid(ax + (u0 + np.arange(W)) * h, ay + (v0 + np.arange(H)) * h)
+            rho = rho * contains_xy(self.edge.buffer(-0.75 * h), X, Y)
+        self._rho_c = (rho, u0, v0, h)
+        return self._rho_c
+
+    def feed_floor(self, pose, mode):
+        """A lower bound of the feed strips' share of room(pose, mode) (mm^2): each strip (the edge's length by its
+        width plus clearance on each side) cut into square slabs of its own width, each slab at the least demand
+        within the disk around its centre that holds it (a min-filter of _rho over the cells that disk can touch);
+        the remainder shorter than a slab counts nothing. Never above the strips' room(): every slab lies in its
+        strip, the slabs do not overlap, and the demand anywhere in a slab is at least that minimum."""
+        import numpy as np
+        rho, u0, v0, h = self._rho()
+        if rho is None:
+            return 0.0
+        ax, ay, _r = self.placed
+        tot = 0.0
+        for a_, b_, L, amp, wc, clr in self.feed_edges(pose):
+            wd = feed_width(mode, amp, L, wc) + 2 * clr
+            n = int(L // wd) if wd > 0 else 0
+            if n <= 0:
+                continue
+            mf = self._minfilter(wd)
+            t_ = (np.arange(n) + 0.5) * (wd / L)
+            u = np.rint((a_[0] + t_ * (b_[0] - a_[0]) - ax) / h).astype(np.int64) - u0
+            v = np.rint((a_[1] + t_ * (b_[1] - a_[1]) - ay) / h).astype(np.int64) - v0
+            ok = (u >= 0) & (v >= 0) & (u < mf.shape[1]) & (v < mf.shape[0])
+            tot += float(mf[v[ok], u[ok]].sum()) * wd * wd
+        return tot * (1.0 - 1e-9) / max(1, self.demand.n_layers)
+
+    def _minfilter(self, wd):
+        """_rho's least value over the cells within reach of a square slab of side wd centred in a cell: the slab's
+        half-diagonal plus the centre's offset in its cell (half a cell's diagonal) plus a cell's half-diagonal."""
+        import numpy as np
+        from scipy.ndimage import minimum_filter
+        rho, _u0, _v0, h = self._rho()
+        r_cells = math.ceil((wd * math.sqrt(0.5) + h * math.sqrt(2.0)) / h)
+        c = self.__dict__.setdefault("_mf", {})
+        if r_cells not in c:
+            yy, xx = np.mgrid[-r_cells:r_cells + 1, -r_cells:r_cells + 1]
+            c[r_cells] = minimum_filter(rho, footprint=(xx * xx + yy * yy) <= r_cells * r_cells, mode="constant",
+                                        cval=0.0)
+        return c[r_cells]
+
+    def _room_floor(self, rot):
+        import numpy as np
+        from scipy.signal import fftconvolve
+        from shapely import contains_xy
+        k = ROOM_LB_SUB
+        h = FIT_STEP_MM / k
+        ax, ay, _r = self.placed
+        if not self.demand.nets or not self.taken:
+            return None, (0, 0), k
+        rho, u0, v0, _h = self._rho()
         M = None
         for g in self.taken.values():
             gr = self.at((ax, ay, rot), g).buffer(-0.75 * h)
@@ -801,7 +857,8 @@ def pose_front(sp, modes=("track",), stop=None):
         for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
             if best <= 0.0:
                 break
-            if sp.room_floor(pose) >= best:     # room() >= its floor >= best: this pose cannot be kept
+            # room() >= the floor of the stage's own copper + the floor of its feed strips >= best: not kept
+            if sp.room_floor(pose) + (sp.feed_floor(pose, mode) if best < math.inf else 0.0) >= best:
                 continue
             if not sp.legal(pose):
                 continue

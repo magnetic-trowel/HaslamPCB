@@ -318,10 +318,13 @@ def test_the_room_floor_never_exceeds_room_and_changes_no_kept_pose(monkeypatch)
         for q in qs[::7]:
             assert sp.room_floor(q[:3]) <= sp.room(q[:3]) + 1e-9
             assert sp.room_floor(q[:3]) <= sp.room(q[:3], "track") + 1e-9
+            for mode in ("track", "need", "full"):        # the feed strips' floor never above their share of room()
+                assert sp.feed_floor(q[:3], mode) <= sp.room(q[:3], mode) - sp.room(q[:3]) + 1e-9
         if crowded:
             assert max(sp.room_floor(q[:3]) for q in qs) > 0.0         # the bound prunes something there
         got = SI.pose_front(SI.StagePose(b, m), ("track",))
         monkeypatch.setattr(SI.StagePose, "room_floor", lambda self, pose: 0.0)
+        monkeypatch.setattr(SI.StagePose, "feed_floor", lambda self, pose, mode: 0.0)
         ref = SI.pose_front(SI.StagePose(b, m), ("track",))
         monkeypatch.undo()
         assert [(r["pose"], r["room_mm2"]) for r in got] == [(r["pose"], r["room_mm2"]) for r in ref]
