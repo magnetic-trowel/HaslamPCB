@@ -36,6 +36,7 @@ call (structures.CouplingEngine).
 """
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass, field
 
@@ -62,6 +63,40 @@ class Struct:
     info: dict = field(default_factory=dict)
 
 
+def loop_network(vals):
+    """Inductance (nH) of N loops that share a path and part in N parallel branches (a commutation cell's loops
+    through each of its input capacitors). vals: the N loops' own inductances L_i, then for each pair i < j (in
+    itertools.combinations order) the inductance L_ij of the loop the two branches close between themselves. In loop
+    currents the inductance matrix is M_ii = L_i, M_ij = (L_i + L_j - L_ij) / 2 (the shared path and every mutual
+    inductance included); the current splits to minimise the energy at a fixed total, L = 1 / (1^T M^-1 1). Combining
+    the loops as uncoupled parallel inductors (1 / sum(1 / L_i)) instead divides the shared path by N. A matrix that
+    is not positive definite (the surrogate's stretched hops) gives the best single branch, min L_i: the current
+    could at least take that one."""
+    n = 0
+    while n + n * (n - 1) // 2 < len(vals):
+        n += 1
+    L = [float(v) for v in vals[:n]]
+    if n == 1:
+        return L[0]
+    if any(not math.isfinite(v) or v <= 1e-12 for v in L):
+        ok = [v for v in L if math.isfinite(v) and v > 1e-12]
+        return min(ok) if ok else INF
+    M = np.empty((n, n))
+    pairs = iter(vals[n:])
+    for i in range(n):
+        M[i, i] = L[i]
+    for i, j in itertools.combinations(range(n), 2):
+        lij = float(next(pairs))
+        M[i, j] = M[j, i] = 0.5 * (L[i] + L[j] - lij) if math.isfinite(lij) else 0.0
+    try:
+        np.linalg.cholesky(M)
+        y = np.linalg.solve(M, np.ones(n))
+    except np.linalg.LinAlgError:
+        return min(L)
+    s = float(y.sum())
+    return min(1.0 / s, min(L)) if s > 0 else min(L)
+
+
 def _red(kind, vals, weights=None):
     if kind == 'sum':
         return sum(vals)
@@ -72,6 +107,8 @@ def _red(kind, vals, weights=None):
         # expected admittance over alternatives present with probability w
         inv = sum(w / v for v, w in zip(vals, weights) if v > 1e-12)
         return 1.0 / inv if inv > 0 else INF
+    if kind == 'loopnet':
+        return loop_network(vals)
     if kind == 'max':
         return max(vals) if vals else 0.0
     return vals[0] if vals else 0.0
