@@ -352,3 +352,24 @@ def test_module_apply_reads_a_board_with_an_embedded_image(tmp_path):
                        text=True)
     assert r.returncode == 0, r.stderr[-1000:]
     assert "(image" in out.read_text()
+
+
+def test_module_apply_names_layers_canonically_on_a_board_with_user_layer_names(tmp_path):
+    """A board whose copper layers carry user names ((0 "F.Cu" signal "Top")): the module's zones name F.Cu."""
+    import re
+    import subprocess
+    from haslam import module as MD
+    text = re.sub(r'\(0 "F\.Cu" signal\)', '(0 "F.Cu" signal "Signal.Top")', FIXTURE.read_text(), count=1)
+    assert "Signal.Top" in text
+    p = _copy(tmp_path, text=text)
+    zone = dict(layer="F.Cu", net="GND", outline=[[0, 0], [2, 0], [2, 2], [0, 2]], priority=10)
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps(dict(refs=[], zones=[zone], vias=[], keepouts=[], tracks=[], priority=10)))
+    script = tmp_path / "module_apply.py"
+    script.write_text(MD._PCBNEW)
+    out = tmp_path / "out.kicad_pcb"
+    r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(p), str(spec), str(out)], capture_output=True,
+                       text=True)
+    assert r.returncode == 0, r.stderr[-1000:]
+    zones = out.read_text().split("(zone")[1:]
+    assert any('(name "module")' in z and '(layer "F.Cu")' in z for z in zones)

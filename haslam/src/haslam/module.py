@@ -283,7 +283,9 @@ mm = pcbnew.FromMM
 for f in b.GetFootprints():
     if f.GetReference() in set(s["refs"]):
         f.SetLocked(True)
+# the module names layers canonically (F.Cu); a board with user layer names returns those from GetLayerName
 lay = {b.GetLayerName(i): i for i in range(pcbnew.PCB_LAYER_ID_COUNT)}
+lay.update({b.GetStandardLayerName(i): i for i in range(pcbnew.PCB_LAYER_ID_COUNT)})
 for z in s["zones"]:
     zone = pcbnew.ZONE(b)
     zone.SetLayer(lay[z["layer"]])
