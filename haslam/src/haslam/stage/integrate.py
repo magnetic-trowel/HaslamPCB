@@ -740,12 +740,14 @@ def pose_front(sp, modes=("track",), stop=None):
     Only the poses kept are checked by conflicts() (StagePose.exact)."""
     out = []
     for mode in modes:
+        # once per variant and feed mode, not per pose: in counted-work mode every check is charged (budget "poll"),
+        # and a per-pose check charged the walk ~0.1 s per thousand poses it did not do
+        if stop is not None and stop():
+            raise OutOfTime("the stage's pose search reached the run's deadline")
         best = math.inf
         for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
             if best <= 0.0:
                 break
-            if stop is not None and stop():
-                raise OutOfTime("the stage's pose search reached the run's deadline")
             if sp.room_floor(pose) >= best:     # room() >= its floor >= best: this pose cannot be kept
                 continue
             if not sp.legal(pose):
