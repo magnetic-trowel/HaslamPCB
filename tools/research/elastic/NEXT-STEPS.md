@@ -87,7 +87,25 @@ steps. Line still active: no verdict. Not here: the engine's design (package doc
     unchanged lanes. Mesh variants that keep pads apart or remove the cell grid were measured worse (documented in
     `mesh.py`).
 
-## Still running at wrap-up (owner labels on the queue)
+## Measured: one price (2026-12-06, room-plan 9c81e480 against dc0f476a)
+
+Defaults, 3 seeds, KiCad judge; hot loops re-measured with the base metric code for every arm; files
+`/var/tmp/$USER/elastic-price/` (`agg.py`, `runs/<arm>/`). Opens summed over the 3 seeds; other columns median.
+
+| board | opens base -> now | physics total | plane cut mm | worst hot loop nH | vias | wall s |
+|---|---|---|---|---|---|---|
+| obd-solar | 4 -> 1 | 466 -> 398 | 359 -> 213 | 9.8 -> 8.8 | 144 -> 168 | 1225 -> 1763 |
+| obd-solar-4l | 1 -> 1 | 15.3 -> 15.6 | 7.2 -> 10.9 | 5.7 -> 3.1 | 154 -> 146 | 1420 -> 446 |
+| bme280-array | 1 -> 1 | 14.8 -> 15.9 | 26 -> 35 | 7.0 -> 10.4 | 210 -> 177 | 482 -> 1295 |
+| solar-small | 0 -> 0 (2 errors each) | 43.0 -> 43.5 | 308 -> 397 | 6.4 -> 7.4 | 161 -> 196 | 136 -> 237 |
+
+obd-solar gains clearly; obd-solar-4l's loops drop (physics on In2); solar-small and bme280 spend more plane cut and
+vias at equal opens (the physical via is 1.2 mm on these boards, against 3: the planner now hops more on 2 layers).
+Next: check whether solar-small's extra cut is priced as cheap as the field says (the audit's hazards rose 12 ->
+15) or whether the hop count needs the via's own slot in the price (a via on the routing side cuts the plane too).
+rpi-mains-relay is not a usable input (auto outline, ~80 opens and ~200 errors in every arm).
+
+## Still running at the 2026-12-05 wrap-up (finished since)
 
 - `elastic-4l`: liion-balancer-4l seeds 0 and 1 -> `/var/tmp/$USER/elastic-4l/runs/r1/` (`compare.py`, `jobs/draw.sh`).
 - `elastic-stage2`: stage modules with lanes, stages none vs auto -> `/var/tmp/$USER/elastic/stages/ab7/`.
