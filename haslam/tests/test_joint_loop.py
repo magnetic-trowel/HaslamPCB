@@ -435,3 +435,80 @@ def test_a_reroute_only_window_that_repeats_its_result_is_exhausted():
     on, off = _repairs_per_window(True), _repairs_per_window(False)
     assert on and len(on) == 2
     assert len(off) == 6
+
+
+class SizedStages(FakeStages):
+    """FakeStages on a real board file (for split "need"), recording each stage's time_s."""
+
+    def __init__(self, path, **kw):
+        super().__init__(**kw)
+        self.input = str(path)
+        self.times = []
+
+    def place(self, seed, time_s):
+        self.times.append(("place", time_s))
+        return super().place(seed, time_s)
+
+    def route(self, lay, it, seed, time_s, finish=False):
+        self.times.append(("route", time_s, finish))
+        return super().route(lay, it, seed, time_s, finish=finish)
+
+
+def _board(tmp_path, pads, fps):
+    p = tmp_path / "b.kicad_pcb"
+    fp = '(footprint "x"\n' + '(pad "1" smd)\n' * (pads // fps) + ')\n'
+    p.write_text('(kicad_pcb\n' + fp * fps + ')\n')
+    return p
+
+
+def test_need_budgets_come_from_the_board_not_from_what_is_left(tmp_path):
+    """Split "need" (the default): the placer, the first route and each finishing try get their own fitted budgets
+    (haslam.budget.stage_need); the router's share of a route follows the router's and repair rounds' needs; an
+    earlier stage that overran does not shrink a later one, and the run's time grows to the sum."""
+    from haslam import budget as B
+    from haslam.joint.loop import need_plan
+    p = _board(tmp_path, 400, 40)
+    size = B.board_size(p)
+    assert size == dict(pads=400, footprints=40)
+    plan = need_plan(p)
+    assert plan["place_s"] == pytest.approx(B.stage_need("place", size))
+    assert plan["route_s"] == pytest.approx(B.stage_need("router", size) + B.stage_need("repair", size))
+    assert plan["total_s"] == pytest.approx(plan["place_s"] + 3 * plan["route_s"])
+    st = SizedStages(p, finisher=False)
+    st.releasable = True
+    import haslam.joint.loop as L
+    t = [0.0]
+    orig = L.clock_now
+    L.clock_now = lambda: t[0]
+    real_place = st.place
+
+    def slow_place(seed, time_s):            # the placer overruns its budget tenfold (matgla's 50 min stage hold)
+        t[0] += 10 * time_s
+        return real_place(seed, time_s)
+    st.place = slow_place
+    try:
+        rep = JointLoop(st, opts=dict(max_iters=0, finish=True)).run("out.kicad_pcb", time_s=60.0, seed=5)
+    finally:
+        L.clock_now = orig
+    routes = [x for x in st.times if x[0] == "route"]
+    assert routes[0][1] == pytest.approx(plan["route_s"])                      # not 0.6 of what the placer left
+    assert all(r[1] == pytest.approx(plan["route_s"]) for r in routes[1:]) and any(r[2] for r in routes[1:])
+    assert st.router_share == pytest.approx(B.stage_need("router", size) / plan["route_s"])
+    assert rep["time_s"] == pytest.approx(plan["total_s"]) and rep["need_plan"]["size"] == size
+
+
+def test_share_split_keeps_the_old_behaviour(tmp_path):
+    st = SizedStages(_board(tmp_path, 400, 40))
+    JointLoop(st, opts=dict(max_iters=0, finish=False, split="share", reserve=0.0)).run("out.kicad_pcb", time_s=1000.0, seed=5)
+    assert st.times[0] == ("place", pytest.approx(300.0)) and not getattr(st, "router_share", None)
+
+
+def test_stage_need_grows_with_the_board_and_takes_registered_stages():
+    from haslam import budget as B
+    small, big = B.stage_need("router", dict(pads=100)), B.stage_need("router", dict(pads=1000))
+    assert big / small == pytest.approx(10 ** B.NEEDS["router"][2])
+    B.register_need("elastic_test", 2.0, "pads", 1.0, 1.5)
+    try:
+        assert B.stage_need("elastic_test", dict(pads=10)) == pytest.approx(30.0)
+    finally:
+        B.NEEDS.pop("elastic_test")

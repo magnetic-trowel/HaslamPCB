@@ -983,6 +983,10 @@ class HaslamStages:
                 # the bridge's diagnosis of what stays open (haslam.route.blocked) is read for the
                 # final board only: when a finishing stage follows, iteration 0 does not spend it
                 bopts.update(blocked=bool(self.opts["first_blocked"]))
+            if getattr(self, "router_share", None):
+                # the loop's split "need": the router's share of a route from the router's and the repair rounds' fitted
+                # needs (haslam.budget.NEEDS), not the bridge's fixed 0.6
+                bopts.update(router_share=float(self.router_share))
             if finish:
                 # the finishing stage: repair rounds until they stop improving, then the last
                 # mile (haslam.route.lastmile: grid joins with negotiated rip-up)

@@ -657,3 +657,46 @@ def work_mode():
     return clock().mode == "work"
 
 
+
+
+# ---------------------------------------------------------------- stage needs
+# Each stage's budget comes from the board's size, not from what the stages before it left. Under the old split a
+# stage got a share of what was left (the first route 0.6 of what the placer left, of a total growing as
+# sqrt(footprints)), so an overrun upstream starved it (matgla: a stage hold ran 50 min inside placement and the router
+# then got 0.1-0.4 of its usual work, 140 open connections against 22), and on large boards the total itself fell short:
+# the router's natural need grows as pads^1.88. Over control-w48's sprint suites, the runs whose router or repair rounds
+# stopped on their budget (16 %, median 486 pads) left 8.6 open connections per run [4.8, 12.9] more than the same
+# board and seed at four times the budget; the rest 0.4 (budget-alloc-a2, docs/research/budget-allocation-2612.md).
+#
+# NEEDS[stage] = (coef, feature, exponent, q): the stage's natural need, the nominal seconds it took when it stopped by
+# itself (not on its budget), fitted as coef * size[feature] ** exponent over the runs at four times the staged budget;
+# q is the 95th percentile of need / fit there, so the budget covers what 95 % of boards of that size needed and a
+# stage that has converged stops early (tools/research/budget/need_fit.py prints these rows from
+# stage_profile.py's table). A stage of another line (elastic, the power-stage step) registers its own fit with
+# register_need(); stage_need() then serves it the same way.
+NEEDS = {
+    "place": (9.175, "footprints", 0.609, 11.298),    # the placer (it stops on its own planned moves); n 151, R2 0.22
+    "router": (0.009213, "pads", 1.878, 4.013),       # Freerouting's first routing; n 151, R2 0.65
+    "repair": (0.01135, "pads", 1.870, 4.742),        # the bridge's repair rounds and last mile; n 127, R2 0.46
+}
+
+
+def register_need(stage, coef, feature, exponent, q):
+    """Add or replace a stage's fitted need (see NEEDS)."""
+    NEEDS[stage] = (float(coef), str(feature), float(exponent), float(q))
+
+
+def board_size(path):
+    """The size measures NEEDS is fitted on, counted in the .kicad_pcb's text (no KiCad): pads and footprints (the
+    benchmark's own counts on the same boards, budget-alloc-a2: equal on all 84 boards checked)."""
+    import re
+    text = open(path, errors="replace").read()
+    return dict(pads=len(re.findall(r"\(pad\s", text)), footprints=len(re.findall(r"\(footprint\s", text)))
+
+
+def stage_need(stage, size):
+    """Nominal seconds of `stage` for a board of `size` (board_size's dict, or any dict with the stage's feature): the
+    fitted need at its 95th percentile. A stage that converges sooner stops sooner; none is given what another left."""
+    coef, feat, exp_, q = NEEDS[stage]
+    n = max(1.0, float(size.get(feat) or 0.0))
+    return coef * n ** exp_ * q
