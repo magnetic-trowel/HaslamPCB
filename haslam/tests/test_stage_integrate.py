@@ -343,6 +343,17 @@ def test_a_rule_area_that_keeps_pours_out_is_no_place_for_the_stages_copper():
             assert "its copper in a rule area that keeps pours out" in sp.fail_counts()
 
 
+def test_a_held_part_drawn_without_a_courtyard_takes_its_pads_hull():
+    """Footprints without a courtyard left the stage's courtyard union empty, and an empty geometry is never inside
+    the board: every pose read 'off the board' (olimex's boost had no legal pose in any search trial)."""
+    b = _variant_board(False)
+    for f in b.footprints:
+        f.courtyard = []
+    sp = SI.StagePose(b, _variant("watts", 0.020, 5.0, 2.0))
+    assert not sp.cy_all.is_empty
+    assert any(sp.legal(q[:3]) for q in sp.poses())
+
+
 def test_shortlist_is_spread_along_the_front():
     c = lambda k, w, u: dict(module=str(k), obj={"W.stage": w, "u.overshoot": u})
     fr = [c(k, 0.01 + 0.001 * k, 2.0 - 0.1 * k) for k in range(11)]

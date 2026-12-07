@@ -335,7 +335,7 @@ def fits_target(stage_path, cell_id, target, knobs, synth=None):
     sp = SI.StagePose(tb, m, imm)
     if sp.why:
         return dict(fits=True, why=f"not checked: {sp.why}")
-    if sp.inside is not None:
+    if sp.inside is not None and not sp.cy_all.is_empty:
         x0, y0, x1, y1 = sp.inside.bounds
         a0, b0, a1, b1 = sp.cy_all.bounds
         w, h = a1 - a0, b1 - b0

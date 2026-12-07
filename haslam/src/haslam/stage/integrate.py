@@ -373,10 +373,13 @@ class StagePose:
             if f.uuid not in held:
                 continue
             x0, y0, r0, s0 = p0["moves"][f.uuid]
+            n_cy = 0
             for c in getattr(f, "courtyard", None) or []:
                 for piece in getattr(c, "geoms", [c]):
                     cy.setdefault(s0, []).append(Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords]))
+                    n_cy += 1
             per = {}
+            own_pads = []
             for q in f.pads:
                 w, h = q.size
                 pts = []
@@ -384,6 +387,7 @@ class StagePose:
                     u, v = T.rotate(u, v, q.lrot or 0.0)
                     pts.append(T.to_board(q.lx + u, q.ly + v, x0, y0, r0, s0))
                 g = Polygon(pts)
+                own_pads.append(g)
                 for l in _poly_layers(q, cu):
                     if q.net:
                         pads.setdefault((q.net, l), []).append(g)
@@ -391,6 +395,8 @@ class StagePose:
                 amp = (feeds or {}).get(f"{f.ref}.{q.number}")
                 if amp and q.net:
                     per.setdefault(q.net, []).append((T.to_board(q.lx, q.ly, x0, y0, r0, s0), amp))
+            if not n_cy and own_pads:   # a footprint drawn without a courtyard: its pads' hull is what it takes
+                cy.setdefault(s0, []).append(unary_union(own_pads).convex_hull)
             for net, ps in per.items():
                 amp = sum(x for _p, x in ps)
                 if amp:
