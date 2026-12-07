@@ -150,7 +150,8 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             continue
         z = dict(net=n, layer=flip(c["layer"]), outline=[B(x, y) for x, y in c["outline"]],
                  holes=[[B(x, y) for x, y in h] for h in c.get("holes") or []])
-        for k in ("name", "priority"):          # optional: the zone's own name and fill priority (haslam.stage.macro)
+        # optional: the zone's own name, fill priority and fill settings (haslam.stage.macro)
+        for k in ("name", "priority", "min_thickness", "clearance", "connect"):
             if c.get(k) is not None:
                 z[k] = c[k]
         if inside is not None:
@@ -291,7 +292,13 @@ for z in s["zones"]:
     zone.SetLayer(lay[z["layer"]])
     zone.SetNetCode(b.FindNet(z["net"]).GetNetCode())
     zone.SetAssignedPriority(int(z.get("priority", s.get("priority", 10))))
-    zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    zone.SetPadConnection({"thermal": pcbnew.ZONE_CONNECTION_THERMAL, "none": pcbnew.ZONE_CONNECTION_NONE,
+                           "thru_hole_only": pcbnew.ZONE_CONNECTION_THT_THERMAL}.get(z.get("connect"),
+                                                                                    pcbnew.ZONE_CONNECTION_FULL))
+    # the fill settings the module was drawn and judged with; a module without them was drawn by haslam.stage.copper
+    # (clearance 0: the net classes' and rules', min width STAGE_ZONE_MIN_THICKNESS), not at pcbnew's zone defaults
+    zone.SetLocalClearance(mm(float(z.get("clearance") or 0.0)))
+    zone.SetMinThickness(mm(float(z.get("min_thickness") or s["min_thickness"])))
     zone.SetIsRuleArea(False)
     ol = zone.Outline()
     oi = ol.NewOutline()
@@ -352,8 +359,9 @@ def apply(src, dst, module_path, anchor, at=None, priority=10, report=None, insi
         moved = Path(d) / "moved.kicad_pcb"
         pcbnew_io.write_poses(src, moved, {u: dict(x=x, y=y, rot=r, side=sd) for u, (x, y, r, sd) in p["moves"].items()})
         spec = Path(d) / "spec.json"
+        from .stage.copper import STAGE_ZONE_MIN_THICKNESS    # what a module drawn without the setting used
         spec.write_text(json.dumps(dict(refs=p["refs"], zones=p["zones"], vias=p["vias"], keepouts=p["keepouts"],
-                                        tracks=p["tracks"], priority=priority)))
+                                        tracks=p["tracks"], priority=priority, min_thickness=STAGE_ZONE_MIN_THICKNESS)))
         script = Path(d) / "module_apply.py"
         script.write_text(_PCBNEW)
         r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(moved), str(spec), str(Path(dst).resolve())],

@@ -306,6 +306,43 @@ def test_the_front_ends_at_the_runs_deadline():
     assert not sp.legal((-500.0, -500.0, 0.0)) and sp.fail_counts() == {"off the board": 1}
 
 
+def test_the_room_floor_never_exceeds_room_and_changes_no_kept_pose(monkeypatch):
+    """room_floor is a lower bound of room() at every pose and quarter turn; pose_front skips only the poses it
+    proves cannot be kept, so the kept poses are the same as with every room() computed."""
+    for crowded in (False, True):
+        b = _variant_board(crowded)
+        m = _variant("watts", 0.020, 5.0, 2.0)
+        sp = SI.StagePose(b, m)
+        qs = list(sp.poses())
+        assert qs
+        for q in qs[::7]:
+            assert sp.room_floor(q[:3]) <= sp.room(q[:3]) + 1e-9
+            assert sp.room_floor(q[:3]) <= sp.room(q[:3], "track") + 1e-9
+        if crowded:
+            assert max(sp.room_floor(q[:3]) for q in qs) > 0.0         # the bound prunes something there
+        got = SI.pose_front(SI.StagePose(b, m), ("track",))
+        monkeypatch.setattr(SI.StagePose, "room_floor", lambda self, pose: 0.0)
+        ref = SI.pose_front(SI.StagePose(b, m), ("track",))
+        monkeypatch.undo()
+        assert [(r["pose"], r["room_mm2"]) for r in got] == [(r["pose"], r["room_mm2"]) for r in ref]
+
+
+def test_a_rule_area_that_keeps_pours_out_is_no_place_for_the_stages_copper():
+    """KiCad drops a pour inside a rule area that keeps pours out: the held stage's copper came apart after routing
+    (open on its own switch node). A pose with stage copper in such an area is not legal; one on another layer is."""
+    from shapely.geometry import box
+    from haslam.board.model import Keepout
+    m = _variant("watts", 0.020, 5.0, 2.0)
+    for layer, legal in (("F.Cu", False), ("B.Cu", True)):
+        b = _variant_board(False)
+        x0, y0, x1, y1 = b.outline[0].bounds if isinstance(b.outline, list) else b.outline.bounds
+        b.keepouts.append(Keepout(uuid="k1", name="", layers=[layer], outline=box(x0, y0, x1, y1), copperpour=True))
+        sp = SI.StagePose(b, m)
+        assert any(sp.legal(q[:3]) for q in sp.poses()) is legal
+        if not legal:
+            assert "its copper in a rule area that keeps pours out" in sp.fail_counts()
+
+
 def test_shortlist_is_spread_along_the_front():
     c = lambda k, w, u: dict(module=str(k), obj={"W.stage": w, "u.overshoot": u})
     fr = [c(k, 0.01 + 0.001 * k, 2.0 - 0.1 * k) for k in range(11)]

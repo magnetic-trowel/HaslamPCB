@@ -252,6 +252,8 @@ def board_inside(board):
 
 
 FIT_STEP_MM = 0.5     # pose search resolution of front (a compute bound, not a physics number)
+ROOM_LB_SUB = 4       # raster cells per pose step of room_floor (resolution of a lower bound: decides only how many
+#                       exact room() calls are skipped, never which poses are kept)
 
 
 def _held_geometry(board, plan_, parts_only=False):
@@ -320,7 +322,8 @@ class StagePose:
     every other part is placed again around the stage): the held parts' courtyards inside the board less its edge
     clearance and off the courtyards of the immovable parts on their side; no immovable part's pad on the stage's
     copper on its layer; no fixed copper (the input's drawn copper, locked routing) of another net within clearance
-    of a held pad on its layers or of a held via; clear of `blocked` (stages already posed).
+    of a held pad on its layers or of a held via; clear of `blocked` (stages already posed); none of its pours, pads,
+    vias or parts in a rule area of the board that keeps them out (a part's own rule areas move with it).
     feed(pose): W, the tree loss from the stage's terminals to the fixed ends of its DC path (feed_anchors).
     room(pose): mm^2 of the other nets' routing the stage displaces there (haslam.stage.resources' measure on the
     board as it stands: held copper, vias and pads grown by their clearance against the RUDY demand)."""
@@ -337,6 +340,7 @@ class StagePose:
         from haslam.stage.resources import Demand, clearance, copper_layers
         self.board, self.module, self.exclude = board, module, set(exclude)
         self._legal = {}
+        self._floor = {}
         self.fails = {}
         self.anchor = (module.get("anchor") or {}).get("ref")
         self.immovable = set(immovable)
@@ -436,6 +440,30 @@ class StagePose:
                 gs = [g.buffer(clearance(board, n)) for n, fl, g in fc if fl == l and n != net]
                 self._fixed[(net, l)] = prep(uni(gs)) if gs else None
         self._cu = cu
+        # the board's rule areas (KiCad drops a pour, refuses a via, a pad or a part inside one that keeps them out;
+        # the synthesis cuts its copper at them too, haslam.stage.copper): a part's own areas move with it
+        rk = lambda: {l: [] for l in cu}
+        ko_pour, ko_pad, ko_via, ko_fp = rk(), rk(), [], {}
+        for k in board.keepouts:
+            if k.outline is None or k.outline.is_empty or (k.footprint and k.footprint in held):
+                continue
+            ls = [l for l in cu if not k.layers or l in k.layers or any("*" in x for x in k.layers)
+                  or (l in (cu[0], cu[-1]) and "F&B.Cu" in k.layers)]
+            for l in ls:
+                if k.copperpour or k.tracks:
+                    ko_pour[l].append(k.outline)
+                if k.pads:
+                    ko_pad[l].append(k.outline)
+            if k.vias:
+                ko_via.append(k.outline)
+            if k.footprints:
+                for s_ in ("F", "B"):
+                    if not k.layers or any(x.startswith(s_ + ".") or "*" in x or "&" in x for x in k.layers):
+                        ko_fp.setdefault(s_, []).append(k.outline)
+        self._ko_pour = {l: prep(uni(gs)) for l, gs in ko_pour.items() if gs}
+        self._ko_pad = {l: prep(uni(gs)) for l, gs in ko_pad.items() if gs}
+        self._ko_via = prep(uni(ko_via)) if ko_via else None
+        self._ko_fp = {s_: prep(uni(gs)) for s_, gs in ko_fp.items()}
         self._blocked = prep(blocked) if blocked is not None and not blocked.is_empty else None
         self.edge = unary_union(board.outline) if board.outline else None
         self.demand = Demand(board, exclude=nets, members=held)
@@ -479,6 +507,20 @@ class StagePose:
             o = self._ipad.get(l)
             if o is not None and o.intersects(tr(g)):
                 return no("its copper on an immovable part's pad")
+        for l, g in self.zones.items():
+            o = self._ko_pour.get(l)
+            if o is not None and o.intersects(tr(g)) and o.context.intersection(tr(g)).area > 1e-3:
+                return no("its copper in a rule area that keeps pours out")
+        for s_, g in self.cy.items():
+            o = self._ko_fp.get(s_)
+            if o is not None and o.intersects(tr(g)) and o.context.intersection(tr(g)).area > 1e-3:
+                return no("a held part in a rule area that keeps parts out")
+        for (net, l), g in self.pads.items():
+            o = self._ko_pad.get(l)
+            if o is not None and o.intersects(tr(g)):
+                return no("a pad in a rule area that keeps pads out")
+        if self._ko_via is not None and any(self._ko_via.intersects(tr(g)) for g in self.vias.values()):
+            return no("a via in a rule area that keeps vias out")
         for (net, l), g in self.pads.items():
             o = self._fixed.get((net, l))
             if o is not None and o.intersects(tr(g)):
@@ -539,6 +581,81 @@ class StagePose:
                 t = LineString([a_, b_]).buffer(feed_width(mode, amp, L, wc) / 2 + clr, cap_style=2)
                 mm2 += self.demand.displaced(t.intersection(self.edge) if self.edge is not None else t)
         return mm2
+
+    def room_floor(self, pose):
+        """A lower bound of room(pose, mode) for any mode (mm^2), for every pose of a quarter turn at once: the raster
+        cells (ROOM_LB_SUB per pose step) wholly inside the stage's taken copper and wholly inside the board, each at
+        the least demand over it (the nets' boxes that cover the whole cell), one FFT correlation per turn. Never above
+        room(): the copper outside those cells, the demand above the cell's least and the feed strips only add."""
+        import numpy as np
+        rot = pose[2] % 360.0
+        if rot not in self._floor:
+            self._floor[rot] = self._room_floor(rot)
+        C, off, k = self._floor[rot]
+        if C is None:
+            return 0.0
+        ax, ay, _r = self.placed
+        n = (int(round((pose[0] - ax) / FIT_STEP_MM)) * k + off[0], int(round((pose[1] - ay) / FIT_STEP_MM)) * k + off[1])
+        if not (0 <= n[1] < C.shape[0] and 0 <= n[0] < C.shape[1]):
+            return 0.0
+        return float(np.float64(C[n[1], n[0]]))
+
+    def _room_floor(self, rot):
+        import numpy as np
+        from scipy.signal import fftconvolve
+        from shapely import contains_xy
+        k = ROOM_LB_SUB
+        h = FIT_STEP_MM / k
+        ax, ay, _r = self.placed
+        nets = self.demand.nets
+        area = self.edge if self.edge is not None else None
+        if not nets or not self.taken:
+            return None, (0, 0), k
+        bx = np.array([n_[1].bounds for n_ in nets])
+        x0, y0 = bx[:, 0].min(), bx[:, 1].min()
+        x1, y1 = bx[:, 2].max(), bx[:, 3].max()
+        u0, v0 = math.floor((x0 - ax) / h) - 1, math.floor((y0 - ay) / h) - 1
+        W, H = math.ceil((x1 - ax) / h) + 2 - u0, math.ceil((y1 - ay) / h) + 2 - v0
+        rho = np.zeros((H + 1, W + 1))
+        for (a0, b0, a1, b1), n_ in zip(bx, nets):      # cells wholly inside the box: centres h/2 inside its edges
+            ua, ub = math.ceil((a0 + h / 2 - ax) / h) - u0, math.floor((a1 - h / 2 - ax) / h) - u0
+            va, vb = math.ceil((b0 + h / 2 - ay) / h) - v0, math.floor((b1 - h / 2 - ay) / h) - v0
+            if ua <= ub and va <= vb:
+                rho[va, ua] += n_[2]
+                rho[va, ub + 1] -= n_[2]
+                rho[vb + 1, ua] -= n_[2]
+                rho[vb + 1, ub + 1] += n_[2]
+        rho = rho.cumsum(0).cumsum(1)[:H, :W]
+        X, Y = np.meshgrid(ax + (u0 + np.arange(W)) * h, ay + (v0 + np.arange(H)) * h)
+        if area is not None:                             # a cell wholly inside the board: its centre 0.75 h inside
+            rho = rho * contains_xy(area.buffer(-0.75 * h), X, Y)
+        M = None
+        for g in self.taken.values():
+            gr = self.at((ax, ay, rot), g).buffer(-0.75 * h)
+            if gr.is_empty:
+                continue
+            gx0, gy0, gx1, gy1 = gr.bounds
+            mu0, mv0 = math.floor((gx0 - ax) / h), math.floor((gy0 - ay) / h)
+            mw, mh = math.ceil((gx1 - ax) / h) + 1 - mu0, math.ceil((gy1 - ay) / h) + 1 - mv0
+            if M is None:
+                M, mo = np.zeros((mh, mw)), (mu0, mv0)
+            elif (mu0, mv0) != mo or (mh, mw) != M.shape:          # one frame for all layers
+                nu0, nv0 = min(mu0, mo[0]), min(mv0, mo[1])
+                nw = max(mu0 + mw, mo[0] + M.shape[1]) - nu0
+                nh = max(mv0 + mh, mo[1] + M.shape[0]) - nv0
+                M2 = np.zeros((nh, nw))
+                M2[mo[1] - nv0:mo[1] - nv0 + M.shape[0], mo[0] - nu0:mo[0] - nu0 + M.shape[1]] = M
+                M, mo = M2, (nu0, nv0)
+            mh_, mw_ = M.shape
+            GX, GY = np.meshgrid(ax + (mo[0] + np.arange(mw_)) * h, ay + (mo[1] + np.arange(mh_)) * h)
+            M += contains_xy(gr, GX, GY)
+        if M is None or not M.any():
+            return None, (0, 0), k
+        # C[n] = sum_m M[m] rho[m + du], du = (pose offset in cells); full convolution with M reversed
+        C = fftconvolve(rho, M[::-1, ::-1], mode="full") * (h * h / max(1, self.demand.n_layers))
+        C = np.maximum(0.0, C * (1.0 - 1e-9) - 1e-12)      # FFT round-off never lifts the bound above room()
+        off = (-u0 + mo[0] + M.shape[1] - 1, -v0 + mo[1] + M.shape[0] - 1)
+        return C, off, k
 
     def window(self, pose, margin):
         """(x0, y0, x1, y1): the stage at `pose` and the fixed ends of its feeds, grown by `margin` mm."""
@@ -629,6 +746,8 @@ def pose_front(sp, modes=("track",), stop=None):
                 break
             if stop is not None and stop():
                 raise OutOfTime("the stage's pose search reached the run's deadline")
+            if sp.room_floor(pose) >= best:     # room() >= its floor >= best: this pose cannot be kept
+                continue
             if not sp.legal(pose):
                 continue
             room = sp.room(pose, mode)

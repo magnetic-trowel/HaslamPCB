@@ -364,7 +364,8 @@ def test_module_apply_names_layers_canonically_on_a_board_with_user_layer_names(
     p = _copy(tmp_path, text=text)
     zone = dict(layer="F.Cu", net="GND", outline=[[0, 0], [2, 0], [2, 2], [0, 2]], priority=10)
     spec = tmp_path / "spec.json"
-    spec.write_text(json.dumps(dict(refs=[], zones=[zone], vias=[], keepouts=[], tracks=[], priority=10)))
+    spec.write_text(json.dumps(dict(refs=[], zones=[zone], vias=[], keepouts=[], tracks=[], priority=10,
+                                    min_thickness=0.15)))
     script = tmp_path / "module_apply.py"
     script.write_text(MD._PCBNEW)
     out = tmp_path / "out.kicad_pcb"

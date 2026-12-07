@@ -91,7 +91,10 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
     for z in b.zones:
         if (z.name or "").startswith(STAGE_ZONE_PREFIX) and z.outline is not None:
             soft = z.name.endswith(SOFT_ZONE_SUFFIX)
-            item = dict(layer=z.layers[0], net=role(z.net), priority=z.priority,
+            # the fill settings it was judged with (KiCad's fill reads them: a default 0.5 mm clearance or 0.25 mm
+            # minimum width drops most of a small stage's pour on the board it is held on)
+            item = dict(layer=z.layers[0], net=role(z.net), priority=z.priority, min_thickness=z.min_thickness,
+                        clearance=z.clearance, connect=z.connect,
                         name=z.name if soft else f"{STAGE_ZONE_PREFIX}{cell.get('id')}:{role(z.net)}",
                         outline=[list(_local(anchor, x, y)) for x, y in z.outline.exterior.coords],
                         holes=[[list(_local(anchor, x, y)) for x, y in h.coords] for h in z.outline.interiors])
