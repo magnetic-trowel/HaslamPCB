@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """tools/research/power/m3_compare.py: the M3 gate's watts on the stage, the stage with its own nets' copper, and the
 whole board, reported side by side."""
+import json
 import os
 import sys
 
@@ -59,3 +60,62 @@ def test_held_and_dropped_cells_are_two_populations(tmp_path):
     assert MC.watts_ratios(ctl, n)["metrics"]["total"]["geo"] == pytest.approx(1.0)
     assert MC.watts_ratios(ctl, n)["metrics"]["total"]["n"] == 1 and list(u) == [("b2", "0")]
     assert MC.watts_ratios(ctl, u)["metrics"]["total"]["geo"] == pytest.approx(2.0)
+
+
+def _row(board, method, attempt, status="ok", unconnected="0", errors="0", clean="True", cpu="100"):
+    return dict(board=board, method_id=method, attempt=attempt, status=status, unconnected=unconnected, errors=errors,
+                clean=clean, cpu_s=cpu, errors_by_type="{}")
+
+
+def _write_exp(tmp_path, rows):
+    import csv as _csv
+    exp = tmp_path / "experiments" / "e1"
+    exp.mkdir(parents=True)
+    (exp / "boards.txt").write_text("\n".join(sorted({r["board"] for r in rows})) + "\n")
+    with open(exp / "results.csv", "w", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return exp / "results.csv"
+
+
+def test_a_run_without_a_board_is_a_guard_failure_not_a_clean_board(tmp_path, capsys):
+    """pst-m3-r2: r0 delivered no board on 4 runs where the control did. Their empty unconnected read as 0, a clean
+    board, and the pairing dropped their cells; the table showed the arm with fewer unconnected than def."""
+    rows = [_row("b1", "ctl", "0", unconnected="2", clean="False"), _row("b1", "arm", "0", status="no_output",
+                                                                         unconnected="", errors="", clean="")]
+    rows += [_row("b2", "ctl", "0", unconnected="1", clean="False"), _row("b2", "arm", "0", unconnected="3",
+                                                                        clean="False")]
+    res = _write_exp(tmp_path, rows)
+    assert MC.no_board({(r["board"], r["attempt"]): r for r in rows if r["method_id"] == "ctl"},
+                       {(r["board"], r["attempt"]): r for r in rows if r["method_id"] == "arm"}) == ([("b1", "0")], [])
+    sc = tmp_path / "s.jsonl"
+    sc.write_text("\n".join(json.dumps(dict(board=b, arm=m, attempt="0", cells={"c": _cell(0.01, 0.0, 0.0)}))
+                            for b, m in (("b1", "ctl"), ("b2", "ctl"), ("b2", "arm"))) + "\n")
+    MC.main(["--scores", str(sc), "--results", str(res), "--control", "ctl", "--arm", "a=arm", "--loads", "x"])
+    out = capsys.readouterr().out
+    line = next(ln for ln in out.splitlines() if ln.startswith("| a |"))
+    cols = [c.strip() for c in line.split("|")[1:-1]]
+    assert cols[4] == "1 / 0"           # the control's cell on b1 is open in the arm
+    assert cols[6] == "1 / 0"           # no board: arm only / control only
+    assert cols[11].startswith("+2.00")  # d unconnected over b2 alone (+2), not (0 - 2 + 3 - 1) / 2 = 0
+    assert "a: no board on 1 runs where the control delivered one** (b1 a0)" in out
+
+
+def test_a_results_csv_older_than_the_runs_is_refused(tmp_path):
+    rows = [_row("b1", "ctl", "0"), _row("b1", "arm", "0")]
+    res = _write_exp(tmp_path, rows)
+    assert MC.stale_reasons(res) == []
+    rd = tmp_path / "boards" / "b1" / "runs" / "r1"
+    rd.mkdir(parents=True)
+    (rd / "run.json").write_text(json.dumps(dict(experiment="e1")))
+    os.utime(rd / "run.json", (res.stat().st_mtime + 60,) * 2)
+    assert MC.stale_reasons(res) == ["1 runs of the experiment finished after it was written"]
+    (res.parent / "results.state.json").write_text(json.dumps(dict(campaign=dict(pending=4))))
+    assert MC.stale_reasons(res)[0] == "written while 4 of the campaign's jobs were queued or running"
+    sc = tmp_path / "s.jsonl"
+    sc.write_text("")
+    args = ["--scores", str(sc), "--results", str(res), "--control", "ctl", "--arm", "a=arm", "--loads", "x"]
+    with pytest.raises(SystemExit, match="may lack runs"):
+        MC.main(args)
+    MC.main(args + ["--allow-stale"])
