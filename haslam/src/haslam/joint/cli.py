@@ -48,6 +48,28 @@ def _log(msg):
     print(f"[haslam.joint {time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
+def _need_time(a):
+    """--time, raised to the sum of the stages' needs under the loop's split "need" (haslam.joint.loop.need_plan), so the
+    run's wall limits cover them: a run takes longer on a board that needs it rather than starving a stage."""
+    from haslam import settings as S
+    from .loop import need_plan
+    try:
+        lo = S.merge("loop", {}, dict(finish=not a.no_finish))
+    except Exception:  # noqa: BLE001 - a bad --set is reported by run()
+        return float(a.time)
+    if a.start or lo.get("split", "need") != "need":
+        return float(a.time)
+    try:
+        S.use(a.set)
+        lo = S.merge("loop", {}, dict(finish=not a.no_finish))
+        if lo.get("split", "need") != "need":
+            return float(a.time)
+        return max(float(a.time), need_plan(a.input, finish=bool(lo.get("finish", True)),
+                                             release=bool(lo.get("finish_release", True)))["total_s"])
+    except Exception:  # noqa: BLE001 - run() reports a bad --set or an unreadable board
+        return float(a.time)
+
+
 def run(a):
     from .loop import JointLoop
     from .stages import HaslamStages
@@ -217,6 +239,7 @@ def main(argv=None):
     EX.add_cli_args(r)                      # --physics-fidelity fast | exact | multi, --physics-k
     a = ap.parse_args(argv)
     if getattr(a, "time", None):
+        a.time = _need_time(a)
         _start_run(float(a.time))
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
