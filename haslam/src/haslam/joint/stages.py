@@ -235,7 +235,11 @@ class HaslamStages:
         rep = res.report
         self._place_args = (seed, time_s)
         if smods:
+            t_hold = clock_now()
             res = self._hold(out, smods, res, seed, time_s, opts, board, menu=menu)
+            # the hold's own time (front, placements around the stage) is not taken from the router: the loop
+            # routes with what it would have had without it (JointLoop, as for the module stage)
+            self.stage_hold_s = clock_now() - t_hold
             if not self._stage_cells:           # no stage held: the default flow's own result, not a perturbed one
                 raise DeliverDefault("no stage is held", self.stage_report)
             rep = res.report

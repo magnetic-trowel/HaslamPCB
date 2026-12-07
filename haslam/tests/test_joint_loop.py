@@ -435,3 +435,29 @@ def test_a_reroute_only_window_that_repeats_its_result_is_exhausted():
     on, off = _repairs_per_window(True), _repairs_per_window(False)
     assert on and len(on) == 2
     assert len(off) == 6
+
+
+def test_a_stage_holds_time_is_not_taken_from_the_first_route():
+    """An M3 hold runs inside the placement; the first route gets what it would after a placement without it (matgla:
+    the held run's router had 0.1-0.4x the default flow's work budget and stopped in its first pass)."""
+    import time as _t
+
+    class Held(FakeStages):
+        def __init__(self, hold_s, **kw):
+            super().__init__(**kw)
+            self.hold_s, self.route_s = hold_s, None
+
+        def place(self, seed, time_s):
+            _t.sleep(self.hold_s)
+            self.stage_hold_s = self.hold_s
+            return super().place(seed, time_s)
+
+        def route(self, lay, it, seed, time_s, finish=False):
+            if it == 0 and not finish:
+                self.route_s = time_s
+            return super().route(lay, it, seed, time_s, finish)
+    opts = dict(min_iter_s=0.0, reserve=0.0, finish=False, max_iters=0, place_share=0.3, route_share=0.6)
+    plain, held = Held(0.0), Held(0.3)
+    JointLoop(plain, opts=dict(opts)).run("out.kicad_pcb", time_s=100.0, seed=1)
+    JointLoop(held, opts=dict(opts)).run("out.kicad_pcb", time_s=100.0, seed=1)
+    assert held.route_s == pytest.approx(plain.route_s, abs=0.1)
