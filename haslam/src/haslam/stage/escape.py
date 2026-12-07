@@ -498,8 +498,33 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     order = sorted(sig, key=lambda n: (n in soft, min(edge.distance(Point(p.x, p.y)) for _f, p in sig[n]), n))
     laid = []                                 # (net, layer or None, geometry) of the channels reserved so far
 
+    def neck(net):
+        """The narrowest a lane of `net` may run where its class width does not fit (a fine-pitch pin): the board's
+        legal minimum track, and never below what its current needs; the router necks at pins the same way
+        (haslam.route.bridge router_settings: a class width is KiCad's default, not a limit)."""
+        r = board.rules
+        wmin = float(getattr(r, "track_min", 0.0) or 0.0) if r is not None else 0.0
+        need = 0.0
+        if currents.get(net):
+            from haslam.route.critical_modules import DT_MAX_K
+            from haslam.route.critical_physics import track_width
+            st = board.stackup
+            t = float(st.cu_thickness[0]) if st is not None and st.cu_thickness else 0.035
+            need = float(track_width(abs(float(currents[net])), dT=DT_MAX_K, t_mm=t))
+        return max(wmin, need)
+
     def route(net):
-        w, vs, vd, clr = spec[net]
+        rec, t, v = route_w(net, spec[net][0])
+        wn = neck(net)
+        if rec["status"] == "walled" and wn < spec[net][0] - 1e-9:
+            rec2, t2, v2 = route_w(net, wn)
+            if len(rec2["walled"]) < len(rec["walled"]):
+                rec2["necked_mm"] = round(wn, 4)
+                return rec2, t2, v2
+        return rec, t, v
+
+    def route_w(net, w):
+        _w0, vs, vd, clr = spec[net]
         pads = sig[net]
         rec = dict(net=net, pads=[f"{fp.ref}.{p.number}" for fp, p in pads], status="reserved",
                    exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, priced_other_mm=0.0, walled=[],
@@ -721,19 +746,25 @@ def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
     out = []
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     for net, pads in sorted(sig.items()):
-        w, vs, vd = _spec(board, net)
+        w0, vs, vd = _spec(board, net)
         clr = net_clearance(board, net)
-        window = R.buffer(clr + max(w, vs) + 4 * grid, join_style=2).envelope
+        window = R.buffer(clr + max(w0, vs) + 4 * grid, join_style=2).envelope
         obst = obstacles(board, fills, net, window)
         start = pad_start(*pads[0], cu)
-        res = reach(obst, start, w, window, via=(vs, vd), grid=grid, bounds=inside(board, window), hole_clearance=hc)
-        missing = []
-        for fp, p in pads[1:]:
-            if not reaches(res, pad_start(fp, p, cu)):
-                missing.append(f"{fp.ref}.{p.number}")
-        if net not in set(internal or ()):
-            if not reaches(res, window.difference(R.buffer(clr + w / 2, join_style=2))):
-                missing.append("exit")
+        # at its class width, else necked to the board's legal minimum (as the lanes and the router neck at pins)
+        wmin = float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0
+        missing = None
+        for w in [w0] + ([wmin] if 0.0 < wmin < w0 - 1e-9 else []):
+            res = reach(obst, start, w, window, via=(vs, vd), grid=grid, bounds=inside(board, window),
+                        hole_clearance=hc)
+            miss = [f"{fp.ref}.{p.number}" for fp, p in pads[1:] if not reaches(res, pad_start(fp, p, cu))]
+            if net not in set(internal or ()) and \
+                    not reaches(res, window.difference(R.buffer(clr + w / 2, join_style=2))):
+                miss.append("exit")
+            if missing is None or len(miss) < len(missing):
+                missing = miss
+            if not missing:
+                break
         if missing:
             out.append(dict(net=net, pad=f"{pads[0][0].ref}.{pads[0][1].number}", missing=missing))
     return out

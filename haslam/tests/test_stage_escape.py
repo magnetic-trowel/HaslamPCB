@@ -330,3 +330,16 @@ def test_a_switch_the_controller_drives_is_movable_when_asked(tmp_path):
     assert c6 not in movable(b, cell2, info2) and c6 in movable(b, cell2, info2, driven=True)
     l1 = next(fp for fp in b.footprints if fp.ref == "L1")
     assert not is_driven(b, cell2, info2, l1)                                  # not a switch
+
+
+def test_a_lane_necks_to_the_legal_minimum_where_its_class_width_does_not_fit(tmp_path):
+    """A fine-pitch pin of a wide net class (aravind's VREG_5V: 0.5 mm class, 0.5 mm pitch) was walled in every
+    trial: the class width is KiCad's default, not a limit, and the router necks at pins. A lane that cannot leave
+    at its class width leaves at the board's legal minimum (never below what its current needs)."""
+    _p, b, _cell, info, R = _setup(tmp_path)
+    nc = b.rules.netclasses[b.nets[BST].netclass]
+    nc.track_width = 0.6
+    b.rules.track_min = 0.15
+    clr = C.net_clearance(b, BST)
+    assert E.walled(b, _ring(gap=0.15 + 2 * clr + 0.1), info, R, grid=0.025) == []        # necked, it fits
+    assert E.walled(b, _ring(gap=0.15 + 2 * clr - 0.1), info, R, grid=0.025) != []        # narrower than the neck
