@@ -47,16 +47,19 @@ from collections import defaultdict
 RATES = {
     # a child process's own charged seconds (it ran on its own clock: haslam.elastic's bridge runs route.cli)
     "child_s": 1.0,
-    # haslam.elastic (2026-12): units each stage counts; rates calibrated with tools/research/budget/calibrate.py
-    "el_pop": 0.0,              # one heap pop of the planner's A* (plan._astar)
-    "el_mesh_tri": 0.0,         # one triangle of a layer's free-space mesh (plan._Planner)
-    "el_relax_eval": 0.0,       # one relax energy evaluation, per tension segment, push and body (relax._Model.eval)
-    "el_phys_delta": 0.0,       # one place-terms delta (elastic.physics)
-    "el_region": 0.0,           # one drawer free-space region (realise._Ctx.free)
-    "el_vis_node": 0.0,         # one node of a visibility stage (realise._visible) ...
-    "el_vis_pair": 0.0,         # ... and per visible pair kept
-    "el_dijk_edge": 0.0,        # one graph edge of a drawer / finish shortest-path search
-    "el_sheet": 0.0,            # one ground sheet solve (elastic.ground.solve)
+    # haslam.elastic (2026-12): units each stage counts. Pooled rates (sum of attributed wall / sum of units) from
+    # tools/research/budget/calibrate.py's profiles of 7 runs (4 elastic dev boards, 3 sprint boards, 28-140 bands,
+    # 2026-12-07, a loaded host at timed class): a run's counted seconds are 0.50-1.13x its wall (median 0.88).
+    # Medians per kind fitted worse (0.6-2.4x): the A* pop's cost per pop falls 10x from small to large boards
+    "el_pop": 7.17e-06,              # one heap pop of the planner's A* (plan._astar)
+    "el_mesh_tri": 0.000483,         # one triangle of a layer's free-space mesh (plan._Planner)
+    "el_relax_eval": 4.14e-05,       # one relax energy evaluation, per tension segment, push and body (relax._Model.eval)
+    "el_phys_delta": 0.00148,       # one place-terms delta (elastic.physics)
+    "el_region": 0.019,           # one drawer free-space region (realise._Ctx.free)
+    "el_vis_node": 9.08e-05,         # one node of a visibility stage (realise._visible) ...
+    "el_vis_pair": 3.1e-05,         # ... and per visible pair kept
+    "el_dijk_edge": 5.69e-06,        # one graph edge of a drawer / finish shortest-path search
+    "el_sheet": 0.04,            # one ground sheet solve (elastic.ground.solve)
     # calibrated with tools/research/budget/calibrate.py on three boards (65-328 pins; quiet host, 2026-11-08)
     "poll": 1e-3,               # one deadline check; a loop that only polls still ends after a counted number
                                 # of checks. Kept below its measured 19 ms, which is mostly fixed overhead
