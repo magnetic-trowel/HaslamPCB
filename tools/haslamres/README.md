@@ -94,6 +94,7 @@ $K exp create NAME --method "freerouting 2.5.0" --method "fr-fork master" [--boa
 $K exp submit NAME [--limit 20]       # one haslamq job per board that lacks a run; re-submitting resumes
 $K sprint NAME --base bridge|staged --commit SHA [--set K=V]   # a sprint experiment in one command (below)
 $K exp status NAME; $K exp report NAME [--baseline METHOD]; $K exp install-timer NAME   # report + index hourly
+$K exp fresh NAME                     # exit 1 when results.csv may lack runs (jobs pending, runs newer); check before using it
 $K board BOARD_ID                     # every method's run of this board, with its scores
 $K rerun ~/haslam-baselines/boards/ID/runs/RUN [--submit]   # the code, binary and command; queue a reproduction
 $K index                              # then e.g. sqlite3 ~/haslam-baselines/index.sqlite 'select ...'
