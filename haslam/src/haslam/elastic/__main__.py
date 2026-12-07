@@ -11,10 +11,10 @@ IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in 
 commutation cell haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached); FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
-'negotiate+bridge' negotiates, then, only when KiCad still finds opens or the plane audit a cut that breaks a return
-budget, first closes the opens with the engine's whole drawing locked ('close' bridge) and only if that still falls
-short re-routes the non-critical copper (full bridge), keeping the best board by negotiate.rank_key (opens + hazards,
-errors, then the plane price's physics, track length); 'none' leaves the draw phase's drawing.
+'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
+whole drawing locked ('close' bridge) and only if that still falls short re-routes the non-critical copper (full
+bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
+'none' leaves the draw phase's drawing.
 --outline: 'fixed' (default) keeps the board outline; 'shrink' may shrink it toward the parts when that shortens the
 physics (haslam.elastic.outline: tried sizes, scored by physics and routability); 'auto' follows the intent's
 `board.outline`. A shrunk board is written beside OUT (OUT_STEM.outline/WxH/) and becomes the run's input.
@@ -122,11 +122,11 @@ def main(argv=None):
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
     """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out.
 
-    negotiate+bridge: when KiCad still finds opens or the plane audit hazards, first the 'close' bridge (the engine's
+    negotiate+bridge: when KiCad still finds opens, first the 'close' bridge (the engine's
     whole drawing locked: the router only closes what is open, so the plane pays only for the closures), then, if
     that still fails the specification, the full bridge (critical copper locked, the rest routed again, without the
-    plane price). The board kept is the best by negotiate.rank_key: specification (opens + hazards), errors, then the
-    physics in the plane price's currency."""
+    plane price). The board kept is the best by negotiate.rank_key: opens, errors, then the physics in the plane
+    price's currency; the kept board's audit hazards are reported."""
     import shutil
     from . import negotiate
     from .grounds import metrics as gm
@@ -136,7 +136,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
     mine = negotiate.rank_key(j, m_e, au_e)
     if a.finish == "negotiate+bridge" and not mine[0]:
-        rep["bridge"] = dict(skipped="no opens or hazards")
+        rep["bridge"] = dict(skipped="no opens")
         return j
     t = time.time()
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
@@ -160,7 +160,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
             break                       # meets the specification: the full re-route is not needed
     best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
-               key="opens + hazards, errors, plane spend + hot loops (mm), track mm",
+               key="opens, errors, plane spend + hot loops (mm), track mm",
                seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)
     out["audit"] = {c["name"]: _brief(c["audit"]) for c in cands}
     rep["bridge"] = out

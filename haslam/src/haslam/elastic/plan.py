@@ -3217,6 +3217,10 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
         k = min(k * K_GROW, K_MAX)
     for i in range(len(bands)):
         pl.finish(i)
+    # one category per band (a band can reach two by separate paths, e.g. repulled for a hurt crossing and also left
+    # dirty): searched freely wins over re-pulled, re-pulled over kept
+    repulled -= rerouted
+    kept -= rerouted | repulled
     # the memory's overflow per band is the plan's own (before path shortfalls, which follow the drawing's geometry
     # and would let a carried band's overflow ratchet up round by round)
     mem_out = pl.memory(order)

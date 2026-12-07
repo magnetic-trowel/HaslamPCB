@@ -1808,13 +1808,14 @@ def plane_audit(design, board_path):
 
 
 def rank_key(judge, metrics=None, audit=None):
-    """Lower is better: what the board fails of its specification (KiCad opens, signal + plane, and the plane
-    audit's hazards: cuts that break a victim's return budget at its owner's severity: either leaves a board that is
-    not what was asked), KiCad errors, then the physics in one currency (mm of a plain band, the plane price's): the
-    plane price's spend on the delivered copper plus the hot loops' nH (all cells) at the scheme's mm per nH (1 / L'
-    of a typical trace); without a price field the worst hot-loop nH; then track length."""
+    """Lower is better: KiCad opens (signal + plane), KiCad errors, then the physics in one currency (mm of a plain
+    band, the plane price's): the plane price's spend on the delivered copper plus the hot loops' nH (all cells)
+    at the scheme's mm per nH (1 / L' of a typical trace); without a price field the worst hot-loop nH; then track
+    length. The audit's hazards are reported, not ranked: counted with the opens (2026-12-06, tag
+    dead-end/elastic-hazards-in-rank) they let the full bridge, which does not see the plane price, win on
+    solar-small with 2-3x the plane cut (its slots break fewer budgets only because fewer victims cross them)."""
     s = (judge or {}).get("summary") or {}
-    opens = s.get("signal_unconnected", 0) + s.get("plane_unconnected", 0) + len((audit or {}).get("hazards") or [])
+    opens = s.get("signal_unconnected", 0) + s.get("plane_unconnected", 0)
     errors = sum((judge or {}).get("counts", {}).values())
     m = metrics or {}
     if audit:

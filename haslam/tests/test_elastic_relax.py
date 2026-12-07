@@ -7,7 +7,6 @@ import math
 import random
 
 import numpy as np
-import pytest
 from shapely.geometry import Point, box
 
 from haslam.elastic import relax as R
@@ -175,8 +174,6 @@ def test_through_copper_off_back_pads():
     assert r["legal"], R.legal(d)
 
 
-@pytest.mark.xfail(strict=False, reason="relax(final=True) leaves a body up to 0.2 mm outside on 1-2 of 8 toy seeds "
-                   "(seeds 0 and 7 before the RUDY seed room, seed 3 after it): a relax defect, not the seed's")
 def test_keepout_and_containment():
     d = toy(n_passives=20, n_ics=2, seed=3)
     x0, y0, x1, y1 = d.outline.bounds
