@@ -120,7 +120,9 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
         for f in board.footprints:
             if f.ref in used:
                 continue
-            if sorted(p.net for p in f.pads if p.net) != want or len(f.pads) != len(s["pads"]):
+            # a slot lists the pads on a net (haslam.stage.macro); a footprint's netless pads (mounting or thermal
+            # tabs without a number) are not counted, or an inductor with two mechanical pads never fills its slot
+            if sorted(p.net for p in f.pads if p.net) != want or sum(1 for p in f.pads if p.net) != len(s["pads"]):
                 continue
             # each slot pad -> the part's pad on that net (two pads on one net: in order); the fit is rigid in the
             # anchor's frame: found once with the anchor at the origin, then carried to the anchor's pose (the same

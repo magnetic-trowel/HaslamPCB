@@ -150,3 +150,12 @@ def test_an_internal_nets_lane_is_held_with_the_stage_and_an_exit_lane_is_not():
     p = M.plan(board(u, c), mod, "U1")
     assert [(t["net"], t["width"]) for t in p["tracks"]] == [("BOOT", 0.2)]
     assert p["tracks"][0]["a"] == list(T.to_board(0.0, 1.0, 10, 20, 0, "F"))
+
+
+def test_a_part_with_netless_mechanical_pads_still_fills_its_slot():
+    """An inductor footprint with two unnumbered mechanical pads (olimex L1) has four pads against its slot's two
+    netted ones: the slot counts only pads on a net, so the part fills it."""
+    u, c = ic(), cap("C1", "VIN_NET", "GND")
+    c.pads += [pad("", "", -1.0, 1.0), pad("", "", 1.0, 1.0)]
+    p = M.plan(board(u, c), MOD, "U1")
+    assert [s["ref"] for s in p["slots"]] == ["C1"] and not p["unmatched"]

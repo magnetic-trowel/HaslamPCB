@@ -900,6 +900,9 @@ def main(argv=None):
     ap.add_argument("--escapes", action="store_true",
                     help="reserve an escape channel for every signal pad of the stage's members before its pours are "
                          "drawn (haslam.stage.escape); a trial with a pad still walled in is not legal")
+    ap.add_argument("--target", default="",
+                    help="free context: the board the stage will be held on (its outline and the parts it fixes, e.g. "
+                         "a task input's locked connectors), for the fit check; default the corpus board")
     ap.add_argument("--thermal-facts", action="store_true",
                     help="add each cell's datasheet thermal facts (ledger.thermal_facts) to the evaluator's facts; the "
                          "yardstick must be judged the same way (stage_scoreboard.py --thermal-facts)")
@@ -1013,7 +1016,7 @@ def main(argv=None):
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in COPPER_KNOBS if cp.get(kk) is not None})
                     jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.lib{i}"), ref_drc,
-                                 poses, str(ref_path), facts, free, str(board_src) if free else None))
+                                 poses, str(ref_path), facts, free, (a.target or str(board_src)) if free else None))
                 staged = list(pool.map(trial_stage, jobs))
                 # the target decides: every template quoted on this board, the best `--library` judged
                 quoted = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
@@ -1056,7 +1059,7 @@ def main(argv=None):
                     trials.append(t)
                     jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.w{done + i}"), ref_drc,
                                  layouts.get(k.get("layout")), str(ref_path), facts, free,
-                                 str(board_src) if free else None))
+                                 (a.target or str(board_src)) if free else None))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
