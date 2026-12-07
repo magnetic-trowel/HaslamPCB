@@ -70,7 +70,24 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    split="need",          # "need": each stage's budget from the board's size (haslam.budget.stage_need: the placer,
+                           # the first route, each finishing try), never from what an earlier stage left; the run's
+                           # total grows to their sum. "share": the old split of time_s (place_share, route_share,
+                           # the finishing tries' shares of what is left)
 )
+
+
+def need_plan(input_path, finish=True, release=True):
+    """The stage budgets of split "need" for the board at input_path (haslam.budget.stage_need), and their sum: the
+    placer, the first route (the router's need plus the repair rounds', the router's share of it from the two fits),
+    and each finishing try (a full bridge over the board, so the route's need again)."""
+    from haslam import budget as B
+    size = B.board_size(input_path)
+    router, repair = B.stage_need("router", size), B.stage_need("repair", size)
+    plan = dict(size=size, place_s=B.stage_need("place", size), route_s=router + repair,
+                router_share=router / (router + repair), finish_tries=(2 if release else 1) if finish else 0)
+    plan["total_s"] = plan["place_s"] + plan["route_s"] * (1 + plan["finish_tries"])
+    return plan
 
 
 def share_cap(parts, o):
@@ -197,6 +214,11 @@ class JointLoop:
         """start: an already placed board path (skip the placer), else the stages place."""
         o = self.opts
         t0 = clock_now()
+        plan = None
+        if o.get("split", "need") == "need" and start is None and getattr(self.stages, "input", None):
+            plan = need_plan(self.stages.input, finish=bool(o["finish"]), release=bool(o.get("finish_release", True)))
+            time_s = max(float(time_s), plan["total_s"])   # the run grows to its stages' needs; a longer time_s is kept
+            self.stages.router_share = plan["router_share"]
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
 
@@ -210,7 +232,8 @@ class JointLoop:
 
         st = self.stages
         rows = []
-        rep = dict(seed=seed, time_s=time_s, opts={k: v for k, v in o.items()}, iterations=rows)
+        rep = dict(seed=seed, time_s=time_s, opts={k: v for k, v in o.items()}, iterations=rows,
+                   **({"need_plan": {k: (round(v, 1) if isinstance(v, float) else v) for k, v in plan.items()}} if plan else {}))
         self.rep = rep            # what the run got done so far, if a later stage raises (cli: "partial")
         # ---- iteration 0: the staged pipeline
         t = clock_now()
@@ -226,6 +249,8 @@ class JointLoop:
         if o.get("module_clock"):
             # what it would get without the module stage, but never more than 90 % of what is left
             route_s = max(30.0, min(o["route_share"] * left0, 0.9 * left()))
+        if plan:
+            route_s = plan["route_s"]
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
         card, fb = st.evaluate(lay, 0)
         t_iter0 = clock_now() - t
@@ -351,8 +376,8 @@ class JointLoop:
         tries_fin = [None, "release"] if release else [None]
         finished = False          # a finishing try ran on the kept board (it ends in the last mile)
         for mode in tries_fin if o["finish"] else []:
-            if best_card.clean or left() <= 60.0:
-                break
+            if best_card.clean or (not plan and left() <= 60.0):
+                break           # split "need": a finishing try has its own budget, whatever the stages before it took
             base, released = best, []
             if mode == "release":
                 try:
@@ -369,7 +394,8 @@ class JointLoop:
             try:
                 # the first try leaves time for the second one
                 share = 0.6 if (mode is None and len(tries_fin) > 1) else 0.85
-                cand = st.route(base, it, seed=derive_seed(seed, it), time_s=max(60.0, share * left()), finish=True)
+                fin_s = plan["route_s"] if plan else max(60.0, share * left())
+                cand = st.route(base, it, seed=derive_seed(seed, it), time_s=fin_s, finish=True)
                 card, fb = st.evaluate(cand, it)
                 keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
             except Exception as e:  # noqa: BLE001 - the incumbent stands

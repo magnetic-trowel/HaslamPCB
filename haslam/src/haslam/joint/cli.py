@@ -16,7 +16,8 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
     haslambench run --kinds joint --adapter haslam-joint \\
       --command "<venv>/bin/python -m haslam.joint.cli run {input} {output} --seed {attempt} --time {timeout}"
 
-`--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge);
+`--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
+time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
 `--start PLACED` starts from a placed board instead of running the placer.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
@@ -47,6 +48,28 @@ def _log(msg):
     print(f"[haslam.joint {time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
+def _need_time(a):
+    """--time, raised to the sum of the stages' needs under the loop's split "need" (haslam.joint.loop.need_plan), so the
+    run's wall limits cover them: a run takes longer on a board that needs it rather than starving a stage."""
+    from haslam import settings as S
+    from .loop import need_plan
+    try:
+        lo = S.merge("loop", {}, dict(finish=not a.no_finish))
+    except Exception:  # noqa: BLE001 - a bad --set is reported by run()
+        return float(a.time)
+    if a.start or lo.get("split", "need") != "need":
+        return float(a.time)
+    try:
+        S.use(a.set)
+        lo = S.merge("loop", {}, dict(finish=not a.no_finish))
+        if lo.get("split", "need") != "need":
+            return float(a.time)
+        return max(float(a.time), need_plan(a.input, finish=bool(lo.get("finish", True)),
+                                             release=bool(lo.get("finish_release", True)))["total_s"])
+    except Exception:  # noqa: BLE001 - run() reports a bad --set or an unreadable board
+        return float(a.time)
+
+
 def run(a):
     from .loop import JointLoop
     from .stages import HaslamStages
@@ -70,9 +93,12 @@ def run(a):
         return 2
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
-    # the finishing stage belongs to the loop: the staged baseline (--max-iters 0) has none
+    # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
+    # route at a median 0.57 of its budget (control-w48, 280 runs), and of the stages measured with more budget
+    # (budget-alloc-a2, 77 boards x 2 seeds against the run without it) the finish bought the most per CPU-hour:
+    # -0.85 open connections per run [-1.24, -0.49] for +0.05 CPU-h, against -1.20 for +0.13 from twice the budget.
     lopts = dict(opts, max_iters=a.max_iters, modules=not a.no_modules)
-    lopts.setdefault("finish", (a.max_iters is None or a.max_iters > 0) and not a.no_finish)
+    lopts.setdefault("finish", not a.no_finish)
     lopts = S.merge("loop", {}, lopts)        # what the loop will read (a --set finish=... included)
     # The first route keeps the bridge's last mile (on since c9c49d6), loop or not. It used to be off
     # when a finishing stage followed, to leave time for windows; loop-window-bench (J14, 69 boards,
@@ -213,6 +239,7 @@ def main(argv=None):
     EX.add_cli_args(r)                      # --physics-fidelity fast | exact | multi, --physics-k
     a = ap.parse_args(argv)
     if getattr(a, "time", None):
+        a.time = _need_time(a)
         _start_run(float(a.time))
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
