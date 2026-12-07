@@ -337,6 +337,7 @@ class StagePose:
         from haslam.stage.resources import Demand, clearance, copper_layers
         self.board, self.module, self.exclude = board, module, set(exclude)
         self._legal = {}
+        self.fails = {}
         self.anchor = (module.get("anchor") or {}).get("ref")
         self.immovable = set(immovable)
         self.a = a = next((f for f in board.footprints if f.ref == self.anchor), None)
@@ -463,27 +464,34 @@ class StagePose:
         M = self.mat(*pose)
         from shapely import affinity
         tr = lambda g: affinity.affine_transform(g, M)
+        def no(why):
+            self.fails[why] = self.fails.get(why, 0) + 1
+            return False
         if self._ins is not None and not self._ins.contains(tr(self.cy_all)):
-            return False
+            return no("off the board")
         if self._blocked is not None and self._blocked.intersects(tr(self.body)):
-            return False
+            return no("on a stage posed earlier")
         for s_, g in self.cy.items():
             o = self._icy.get(s_)
             if o is not None and o.intersects(tr(g)) and o.context.intersection(tr(g)).area > 1e-3:
-                return False
+                return no("on an immovable part's courtyard")
         for l, g in self.zones.items():
             o = self._ipad.get(l)
             if o is not None and o.intersects(tr(g)):
-                return False
+                return no("its copper on an immovable part's pad")
         for (net, l), g in self.pads.items():
             o = self._fixed.get((net, l))
             if o is not None and o.intersects(tr(g)):
-                return False
+                return no("a pad on fixed copper")
         for net, g in self.vias.items():
             gg = tr(g)
             if any(self._fixed.get((net, l)) is not None and self._fixed[(net, l)].intersects(gg) for l in self._cu):
-                return False
+                return no("a via on fixed copper")
         return True
+
+    def fail_counts(self):
+        """{why: poses} of the poses legal() refused, by the first check each failed."""
+        return dict(sorted(self.fails.items(), key=lambda kv: -kv[1]))
 
     def exact(self, pose):
         """conflicts() of the stage planned at `pose` that placing the other parts again cannot clear: [why]."""
@@ -684,7 +692,11 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
             pf = pose_front(sp, modes if sp.anchors else ("track",))
             row["poses"] = len(pf)
             if not pf:
-                row["why"] = "no legal pose on this board (outline, parts placement will not move, fixed copper)"
+                fc = sp.fail_counts()
+                row["why"] = "no legal pose on this board" + (
+                    " (" + ", ".join(f"{k} {v}" for k, v in fc.items()) + " poses)" if fc else
+                    " (every legal pose conflicts with what placement will not move)")
+                row["refused"] = fc
                 continue
             if sp.legal(sp.placed) and not sp.exact(sp.placed):
                 row["as_placed"] = dict(feed_W=sp.feed(sp.placed, "track"), room_mm2=round(sp.room(sp.placed, "track"), 4))

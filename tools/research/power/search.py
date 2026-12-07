@@ -188,6 +188,7 @@ def trial_stage(args):
     ref_drc_path = args[6] if len(args) > 6 else None
     facts = args[7] if len(args) > 7 else None      # --facts: the operating facts the evaluator is given, or None
     free = bool(args[8]) if len(args) > 8 else False   # --context free: `src` is the stage alone (haslam.stage.alone)
+    target = args[9] if len(args) > 9 else None       # free: the board the stage is for (its outline, its locked parts)
     from haslam.board import pcbnew_io
     from haslam.board.kicad_file import load
     from haslam.excite.cellquote import quote_cells
@@ -260,6 +261,14 @@ def trial_stage(args):
             rec["escapes"] = (rec["synth"] or {}).get("escapes") or []
             soft_ = set((knobs.get("_escapes") or {}).get("soft") or ()) if isinstance(knobs.get("_escapes"), dict) else set()
             rec["drc_excess"] += sum(len(x["missing"]) for x in rec["walled"] if x["net"] not in soft_)
+        if free and target and rec["drc_excess"] == 0:
+            # a stage that has no legal pose on the board it is for cannot be held there: geometry, as DRC
+            try:
+                rec["fit"] = fits_target(dst, cell["id"], target, knobs, rec.get("synth"))
+                if not rec["fit"]["fits"]:
+                    rec["drc_excess"] += 1
+            except Exception as e:  # noqa: BLE001 - reported; the trial is not judged on it
+                rec["fit_error"] = f"{type(e).__name__}: {e}"[:300]
         rec["board"] = str(dst)
         rec["drc_path"] = str(work / "cand.drc.json")
         if rec["drc_excess"] == 0:
@@ -298,6 +307,47 @@ def trial_stage(args):
 
 
 _FILLS = {}
+_TARGETS = {}
+
+
+def fits_target(stage_path, cell_id, target, knobs, synth=None):
+    """Whether a stage drawn alone has a legal pose on the board it is for: its module (haslam.stage.macro.export, as
+    m3_modules exports it) posed on `target` by haslam.stage.integrate.StagePose with the target's locked parts as
+    immovable (the hold also binds the parts its placement pins; those are not known before placement). The test is
+    the hold's own legal(): courtyards inside the board less its edge clearance, off the immovable parts, no fixed
+    copper. Cheap first: when no quarter turn of the stage's extent fits the board's usable extent, no pose can.
+    dict(fits, poses tried, refused by check)."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.stage import integrate as SI
+    from haslam.stage.macro import export
+    if target not in _TARGETS:
+        tb = load(target)
+        _TARGETS[target] = (tb, {f.uuid for f in tb.footprints if f.locked})
+    tb, imm = _TARGETS[target]
+    b = load(str(stage_path))
+    st = next((s for s in build(b, facts=False).get("structures") or [] if s.get("id") == cell_id), None)
+    if st is None:
+        return dict(fits=True, why="cell not found on the stage board: not checked")
+    esc = knobs.get("_escapes")
+    m = export(str(stage_path), st, bootstrap=bool(esc), synth=synth if esc else None,
+               driven=knobs.get("_driven", False))
+    sp = SI.StagePose(tb, m, imm)
+    if sp.why:
+        return dict(fits=True, why=f"not checked: {sp.why}")
+    if sp.inside is not None:
+        x0, y0, x1, y1 = sp.inside.bounds
+        a0, b0, a1, b1 = sp.cy_all.bounds
+        w, h = a1 - a0, b1 - b0
+        if not ((w <= x1 - x0 and h <= y1 - y0) or (h <= x1 - x0 and w <= y1 - y0)):
+            return dict(fits=False, poses=0, refused={"wider than the board": 1},
+                        stage_mm=[round(w, 2), round(h, 2)], board_mm=[round(x1 - x0, 2), round(y1 - y0, 2)])
+    n = 0
+    for q in sp.poses():
+        n += 1
+        if sp.legal(q[:3]):
+            return dict(fits=True, poses=n)
+    return dict(fits=False, poses=n, refused=sp.fail_counts())
 
 
 def _fills(src):
@@ -963,7 +1013,7 @@ def main(argv=None):
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in COPPER_KNOBS if cp.get(kk) is not None})
                     jobs.append((str(src), cell, dict(kn, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.lib{i}"), ref_drc,
-                                 poses, str(ref_path), facts, free))
+                                 poses, str(ref_path), facts, free, str(board_src) if free else None))
                 staged = list(pool.map(trial_stage, jobs))
                 # the target decides: every template quoted on this board, the best `--library` judged
                 quoted = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
@@ -1005,7 +1055,8 @@ def main(argv=None):
                         k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
                     trials.append(t)
                     jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.w{done + i}"), ref_drc,
-                                 layouts.get(k.get("layout")), str(ref_path), facts, free))
+                                 layouts.get(k.get("layout")), str(ref_path), facts, free,
+                                 str(board_src) if free else None))
                 staged = list(pool.map(trial_stage, jobs))
                 # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
                 order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
