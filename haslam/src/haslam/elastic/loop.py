@@ -196,7 +196,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
     c_plan = clock.now()
     log(f"seed: legal {not illegal(design)}, {time.time() - t0:.1f}s, budget {budget:.0f}s "
-        f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})")
+        + (f"(needs {rep['needs']})" if needs else
+           f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})"))
     pitch = _pitch(design)
     gaps = relax.Gaps(decay=decay)
     trust = TRUST0
