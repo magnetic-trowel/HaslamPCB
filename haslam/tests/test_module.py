@@ -136,3 +136,17 @@ def test_tracks_follow_the_anchor_and_keep_the_via_they_end_on():
     assert pb["tracks"][0]["layer"] == "F.Cu"
     from shapely.geometry import box
     assert M.plan(board(ic(), cap("C1", "VIN_NET", "GND")), mod, "U1", inside=box(0, 0, 14, 40))["tracks"] == []
+
+
+def test_an_internal_nets_lane_is_held_with_the_stage_and_an_exit_lane_is_not():
+    """A bootstrap net joined inside the stage (escapes.internal) was reserved as a lane and left to the router,
+    which left it open; it is laid with the held copper. A lane of a net that leaves the stage stays a reservation."""
+    u = fp("U1", [pad("1", "VIN_NET", -1, 0), pad("2", "GND", 0, 0), pad("3", "OUT_NET", 1, 0), pad("4", "BOOT", 0, 1)],
+           10, 20, 0)
+    c = cap("C1", "VIN_NET", "GND")
+    mod = dict(MOD, knobs={"_escapes": {"internal": ["BOOT"]}},
+               lanes={"tracks": [dict(net="BOOT", layer="F.Cu", width=0.2, a=[0.0, 1.0], b=[0.0, 2.0]),
+                                 dict(net="OUT_NET", layer="F.Cu", width=0.2, a=[1.0, 0.0], b=[2.0, 0.0])]})
+    p = M.plan(board(u, c), mod, "U1")
+    assert [(t["net"], t["width"]) for t in p["tracks"]] == [("BOOT", 0.2)]
+    assert p["tracks"][0]["a"] == list(T.to_board(0.0, 1.0, 10, 20, 0, "F"))

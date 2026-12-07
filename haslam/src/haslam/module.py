@@ -195,8 +195,16 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 pts.append(T.to_board(p.lx + u, p.ly + v, x0, y0, r0, s0))
             held_pads.append((p.net, Polygon(pts)))
     tracks = []
-    for t in module.get("tracks") or []:
-        n = role_net.get(t["net"])
+    # the lanes of the stage's internal nets (haslam.stage.escape: both ends on held members, e.g. a bootstrap
+    # capacitor's) are its own links: the synthesis kept its copper clear of them and judged the stage joined, so
+    # they are held with it (an internal lane left to the router stayed open on the board). Lane tracks name their
+    # board nets, not roles.
+    internal = set(((module.get("knobs") or {}).get("_escapes") or {}).get("internal") or ()) \
+        if isinstance((module.get("knobs") or {}).get("_escapes"), dict) else set()
+    lane_tracks = [dict(t, _board_net=True) for t in ((module.get("lanes") or {}).get("tracks") or [])
+                   if t.get("net") in internal]
+    for t in list(module.get("tracks") or []) + lane_tracks:
+        n = (t["net"] if t["net"] in names else None) if t.get("_board_net") else role_net.get(t["net"])
         if n is None:
             continue
         a_, b_ = B(*t["a"]), B(*t["b"])
