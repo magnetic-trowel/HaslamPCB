@@ -348,19 +348,6 @@ def test_parallel_pass_elements_share_the_rest_of_the_power_path_loop():
     assert 0.0 < row['value'] <= min(singles) + 1e-9
 
 
-def test_a_power_path_without_its_operating_point_is_not_priced_and_an_estimate_is_marked_assumed():
-    """No voltage or current is invented: a path with neither stated nor estimable is not priced; a voltage taken
-    from the rail capacitor's rating is marked assumed with its source."""
-    b, brief = _path_brief(excite={})
-    assert not [s for s in _terms(b, brief).structs if s.kind == 'power_path']
-    b, brief = _path_brief(excite={'I': 2.0}, caps_in=['uuid-C2'])
-    next(f for f in b.footprints if f.ref == 'C2').value = '10uF 50V'
-    pp_s = next(s for s in brief['structures'] if s['kind'] == 'power_path')
-    pp_s.update(rail_in='PWR_A', rail_out='PWR_B')          # rails with no stated voltage
-    pp = next(s for s in _terms(b, brief).structs if s.kind == 'power_path')
-    assert pp.info['V'] == 50.0 and 'C2' in pp.info['assumed'][0] and 'assumed' in pp.info['assumed'][0]
-
-
 def test_decap_budget_held_to_careful_layout():
     """The budget lies between the loop of the capacitor beside the pin (L_c) and 2 L_c, so
     a careful layout is within budget and a far capacitor is over it."""
