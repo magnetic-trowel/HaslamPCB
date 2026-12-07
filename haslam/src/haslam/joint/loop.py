@@ -70,6 +70,9 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    fresh_attempts=False,  # time the windows leave (before the finishing stage's reserve) goes to fresh attempts of
+                           # iteration 0 (place under a new seed, route), each judged against the kept board by the
+                           # same rule; one starts only while the time left covers the longest attempt so far
 )
 
 
@@ -214,8 +217,9 @@ class JointLoop:
         self.rep = rep            # what the run got done so far, if a later stage raises (cli: "partial")
         # ---- iteration 0: the staged pipeline
         t = clock_now()
+        place_s = max(20.0, o["place_share"] * time_s)
         if start is None:
-            lay = st.place(derive_seed(seed, 0), time_s=max(20.0, o["place_share"] * time_s))
+            lay = st.place(derive_seed(seed, 0), time_s=place_s)
         else:
             lay = st.layout_from(start)
         t_place = clock_now() - t
@@ -342,6 +346,37 @@ class JointLoop:
                 last_sig[base0.key] = sig
         rep["stop"] = stop
         rep["cycles"] = cycles + 1
+        if o["fresh_attempts"] and start is None:
+            # ---- fresh attempts: iteration 0 again under new seeds, in the time nothing else would use (a staged run
+            # stops after iteration 0 with a third or more of its budget left: budget-alloc-a2). Each gets iteration 0's
+            # budgets; one starts only while the time left covers the longest attempt so far, measured, not assumed
+            longest, k = t_iter0, 0
+            while not best_card.clean and left_win() >= longest:
+                k += 1
+                it += 1
+                t = clock_now()
+                try:
+                    cand = st.place(derive_seed(seed, 0, k), time_s=place_s)
+                    if o.get("modules", True):
+                        cand = st.modules(cand, it)
+                    cand = st.route(cand, it, seed=derive_seed(seed, it), time_s=route_s)
+                    card, fb = st.evaluate(cand, it)
+                    keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
+                except Exception as e:  # noqa: BLE001 - the incumbent stands
+                    cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+                dt = clock_now() - t
+                longest = max(longest, dt)
+                row = dict(iter=it, fresh=k, accepted=keep, why=why, seconds=round(dt, 1))
+                if card is not None:
+                    row = self._row(it, card, fresh=k, accepted=keep, why=why, seconds=round(dt, 1),
+                                    stages=dict(cand.info))
+                rows.append(row)
+                self.log(f"fresh attempt {k}: {getattr(card, 'unconnected', '?')} unconnected, "
+                         f"{getattr(card, 'errors', '?')} errors -> {'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
+                if keep:
+                    best, best_card, best_fb, best_it = cand, card, fb, it
+                    self._save(st, best, output, rep)
+            rep["fresh_attempts"] = k
         # ---- finishing: the full bridge (repair rounds) over the whole board with the
         # critical copper locked, in the time reserved for it; judged by the same rule. If
         # connections stay open, a second try releases the critical copper of the modules on
