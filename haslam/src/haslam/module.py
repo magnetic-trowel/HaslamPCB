@@ -269,6 +269,14 @@ _PCBNEW = r'''
 import json, sys, pcbnew
 src, spec, dst = sys.argv[1:4]
 s = json.load(open(spec))
+import os, shutil, tempfile
+# pcbnew.LoadBoard sets up the wx image handlers KiCad's reader needs: without it the plain reader aborts the process
+# on a board with an embedded image ("Failed to read image data"; as pcbnew_bridge._warm_up)
+_d = tempfile.mkdtemp(prefix="haslam-warm-")
+with open(os.path.join(_d, "warm.kicad_pcb"), "w") as _f:
+    _f.write('(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0"))\n')
+pcbnew.LoadBoard(os.path.join(_d, "warm.kicad_pcb"))
+shutil.rmtree(_d, ignore_errors=True)
 io = pcbnew.PCB_IO_MGR
 b = io.Load(io.KICAD_SEXP, src)
 mm = pcbnew.FromMM
