@@ -58,8 +58,13 @@ steps. Line still active: no verdict. Not here: the engine's design (package doc
    0.54; obd-solar U201 31 -> 5.7; solar-small U101 buck 4.8 -> 3.9, U301 8.9 -> 1.1. No clearance errors; opens too
    few to rank arms. Cells that fall back to free placement (obd-solar U301, solar-small U101 boost, all of
    obd-solar-4l) come out worse than without stages, and obd-solar's physics score doubles (sense term on R203 next to
-   CHG_CS; suspected escape fallback, unchecked). The stage session's `critical_recheck.cell_value` fix is ported
-   (9baff9cd), so `grounds/metrics.py` hot loops are the coupled network's. Remaining from that side: bulk/output caps outside modules;
+   CHG_CS; suspected escape fallback, unchecked). The stage session's `critical_recheck.cell_value` coupled-network
+   fix (e3c7dce6) was ported (9baff9cd) and reverted: on elastic boards it reads a parallel split far ABOVE its best
+   single branch, which an energy-minimising split cannot do (obd-solar-4l seed 0, base board: U301 buck single
+   loops 10.3 / 11.5 / 11.1 / 8.8 / 13.9 nH, coupled 91.4; U301 boost 12.1 / 10.0 / 11.5 / 11.5 -> 73.1; U201
+   9.0 / 15.3 -> 38.0; the old 1/sum(1/L) gives 2.2 / 2.8 / 5.7). Suspect: Loop.value's mutual terms from
+   0.25 (_P(Hi + Hj) + _P(Hj + Hi)) - (Li + Lj) / 2 on open branch elements. Until fixed there, metrics keep the
+   old combination (which reads low: below each single loop). Remaining from that side: bulk/output caps outside modules;
    every external stage net reaching the module edge (obd-solar PV_IN, CHG_CS); obd-solar U301 buck finds no clean
    layout with lanes; solar-small U101 boost (RUN walled). The placer's own commutation term
    (`physics/build._commutation`) has the same parallel-cap error the stage session fixed in `critical_recheck`.
