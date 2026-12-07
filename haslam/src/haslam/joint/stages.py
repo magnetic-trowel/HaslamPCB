@@ -514,6 +514,24 @@ class HaslamStages:
         _project(self.input, held)
         if r["held"]:                       # KiCad's verdict on each held stage as placed; synthesized again if not
             r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
+        if r["held"]:
+            # a stage that splits another net's pads (its vias and pours cutting that net's pour) is not held: the
+            # router joins pads through pours and would leave the cut-off ones open
+            try:
+                cuts = SI.foreign_cuts(held, r, self.wd / "it00" / "stage_foreign")
+            except Exception as e:  # noqa: BLE001 - reported; the hold stands unchecked
+                cuts, r["foreign_error"] = {}, f"{type(e).__name__}: {e}"[:300]
+            if cuts:
+                r["foreign_cuts"] = {c: {n: list(v) for n, v in d.items()} for c, d in cuts.items()}
+                keep = [(f, m) for f, m in mods if (m.get("source") or {}).get("cell") not in cuts]
+                r2 = SI.hold(placed, held, keep, log=lg, immovable=imm, poses=poses)
+                r["held"], r["skipped"] = r2["held"], r["skipped"] + r2["skipped"] + [
+                    dict(cell=c, why=[f"splits {n}'s pads into {a} pieces (without the stage {b})"
+                                      for n, (a, b) in sorted(d.items())]) for c, d in cuts.items()]
+                SI.drop_keepouts(held, held)
+                _project(self.input, held)
+                if r["held"]:
+                    r["legal"] = SI.legalize(held, mods, r, self.wd / "it00" / "stage_legal", log=lg)
         return res, r
 
     def _stage_route(self, lay, seed, time_s):

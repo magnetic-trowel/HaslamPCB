@@ -1209,6 +1209,46 @@ def synth_kwargs(board, cell, knobs, reference_drc):
                 escapes=knobs.get("_escapes"), allow_human_copper=False)
 
 
+def foreign_cuts(board_path, rep, wd):
+    """{cell: {net: (pieces with the stage, pieces without)}}: the nets other than a held stage's own whose pads its
+    copper splits into more pieces. KiCad's connectivity with the zones refilled (pcbnew_io.copper_items clusters)
+    on the held board against the same board without that cell's held copper (strip_cell): a stage's vias and pours
+    cut other nets' pours on every layer they pass (a buck's ground vias through a VBUS pour on B.Cu left the USB
+    connector's VBUS pad on an island), and the router, which joins pads through pours, then leaves them open."""
+    from haslam.board import pcbnew_io
+    from haslam.board.kicad_file import load
+    from haslam.stage.copper import STAGE_ZONE_PREFIX
+
+    def pieces(path):
+        out = {}
+        for it in pcbnew_io.copper_items(str(path), clusters=True).get("items") or []:
+            if it.get("kind") == "pad" and it.get("net"):
+                out.setdefault(it["net"], set()).add(it.get("cluster"))
+        return {n: len(c) for n, c in out.items()}
+    wd = Path(wd)
+    wd.mkdir(parents=True, exist_ok=True)
+    held = rep.get("held") or []
+    if not held:
+        return {}
+    b = load(str(board_path))
+    base = pieces(board_path)
+    out = {}
+    for i, h in enumerate(held):
+        tag = f"{STAGE_ZONE_PREFIX}{h['cell']}:"
+        own = {z.net for z in b.zones if (z.name or "").startswith(tag)}
+        own |= {v.net for v in b.vias if v.uuid in set(h.get("via_uuids") or ())}
+        dst = wd / f"without{i}.kicad_pcb"
+        strip_cell(board_path, dst, h["cell"], h.get("via_uuids") or ())
+        for ext in (".kicad_pro", ".kicad_dru"):         # the same rules for both refills
+            if Path(board_path).with_suffix(ext).exists():
+                shutil.copy2(Path(board_path).with_suffix(ext), dst.with_suffix(ext))
+        wo = pieces(dst)
+        cut = {n: (k, wo[n]) for n, k in base.items() if n not in own and n in wo and k > wo[n]}
+        if cut:
+            out[h["cell"]] = cut
+    return out
+
+
 def strip_cell(src, dst, cell, via_uuids):
     """dst = src without a held cell's copper (its haslam-pst:<cell>: zones, soft ones included, and its vias)."""
     from haslam.route.critical_write import _blocks, _eat_newline, edit

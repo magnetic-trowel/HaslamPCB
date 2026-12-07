@@ -518,3 +518,32 @@ def test_feed_pours_follow_the_routed_tracks():
     assert all(g.distance(Point(35.0, 20.0)) > 5.0 for gs in by.values() for g in gs)   # not on the straight line
     back = by["B.Cu"][0]
     assert back.intersection(LineString([(35.0, 25.0), (35.0, 35.0)])).length == pytest.approx(w, rel=1e-2)
+
+
+@pytest.mark.kicad
+def test_a_held_stage_that_cuts_another_nets_pour_is_found(tmp_path):
+    """foreign_cuts: a stage's vias that ring a connector's ground pin cut the ground pour around it; KiCad's
+    refilled connectivity then has the ground pads in two pieces where the board without the stage has one."""
+    import math
+    from haslam.board import pcbnew_io
+    from haslam.route.critical_write import via_sexpr
+    import critical_fixtures as CF
+    if not pcbnew_io.available():
+        pytest.skip("no Python with pcbnew")
+    j9 = ("J9", "Conn", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", 133.0, 123.0, 0.0,
+          [("1", "VIN", 0.0, -1.0, 1.4, 1.4, "thru_hole", 0.8, "Pin_1", "passive"),
+           ("2", "GND", 0.0, 1.0, 1.4, 1.4, "thru_hole", 0.8, "Pin_2", "passive")], (1.6, 2.4))
+    p = CF.write_board(tmp_path, extra=[j9])
+    ring, uids = [], []
+    for k in range(40):
+        a = 2 * math.pi * k / 40
+        u = f"00000000-0000-4000-8000-{k:012d}"
+        uids.append(u)
+        ring.append(via_sexpr("VIN", 133.0 + 3.0 * math.cos(a), 124.0 + 3.0 * math.sin(a), 0.6, 0.3, uid=u))
+    text = p.read_text().rstrip()
+    p.write_text(text[:-1] + "".join(ring) + ")\n")
+    rep = dict(held=[dict(cell="cell:test", via_uuids=uids)])
+    cuts = SI.foreign_cuts(p, rep, tmp_path / "wd")
+    assert "GND" in cuts.get("cell:test", {})
+    a, b = cuts["cell:test"]["GND"]
+    assert a > b
