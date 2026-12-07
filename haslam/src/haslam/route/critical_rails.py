@@ -51,6 +51,7 @@ import math
 import re
 
 from haslam.budget import now as clock_now
+from haslam.circuit.resolve import need
 from haslam.circuit.values import NUM
 from haslam.circuit.names import SUPPLY_PIN
 
@@ -137,15 +138,15 @@ def load_current(ctx, u, net, cells, draws=None):
     if kind in ("ic", "module") and not (u in cells and cells[u].get("rail") == net) and \
             not (_supply_pins(ctx, u, net) if draws is None else draws):
         return 0.0
-    v = ctx.volts(net) or 3.3
+    v = ctx.rail_volts(net, "rail current")
     from haslam.physics import converter as CV
     if u in cells:                            # a buck's input: its output power / (eta V_in) (haslam.physics.converter)
         c = cells[u]
         ex = c.get("excite") or {}
-        vin = abs(ex.get("V") or v)        # a -12 V -> -5 V buck draws what a +12 V -> +5 V one does
-        vout = ctx.volts(c.get("vout")) or 0.5 * vin
-        i_out = float(ex.get("I") or 1.0)
+        vin = abs(float(need(ex, "V", c.get("id"))))   # a -12 V -> -5 V buck draws what a +12 V -> +5 V one does
+        i_out = float(need(ex, "I", c.get("id")))
         if c.get("rail") == net and c.get("class") in ("buck", None):
+            vout = ctx.rail_volts(need(c, "vout", c.get("id")), c.get("id"))
             return CV.input_current("buck", max(vin, 0.5), vout, i_out)
         if c.get("rail") == net and c.get("class") == "inverting":
             # its input: |V_out| I_out / (V_in eta) (TI SLVA721). Its excitation V is the switch's swing, so V_in is
@@ -165,7 +166,7 @@ def load_current(ctx, u, net, cells, draws=None):
         for c in cells.values():
             if c.get("inductor") == u and c.get("class") == "boost" and c.get("vin") == net and \
                     c.get("topology") != "buck_boost_4switch":
-                return float((c.get("excite") or {}).get("I") or 1.0)
+                return float(need(c.get("excite"), "I", c.get("id")))
         return 0.0
     if kind == "ic":
         if sub == "mcu":
@@ -206,7 +207,7 @@ def source_rating(ctx, u, net, cells):
     kind, sub = p.get("kind"), p.get("subtype")
     for c in cells.values():
         if c.get("vout") == net and (c.get("controller") == u or c.get("inductor") == u):
-            return float((c.get("excite") or {}).get("I") or 1.0)
+            return float(need(c.get("excite"), "I", c.get("id")))
     if kind == "connector":
         return connector_rating(ctx, u)
     if kind == "ic" and sub == "regulator_linear":
@@ -439,7 +440,7 @@ def _branch_widths(ctx, m, tag, b, cur, w_ipc, w_drop, w_feed, opt, n=4):
 
 def _route_rail(ctx, rl, mode, gnd_pour):
     net, src = rl["net"], rl["src"]
-    v = ctx.volts(net) or 3.3
+    v = ctx.rail_volts(net, f"rail:{net}")
     dv_rail = drop_share(ctx, net, v) * v * (0.8 if gnd_pour else 0.5)
     design = rl["design"]
     nominal = _nominal(rl)

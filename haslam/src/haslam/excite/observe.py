@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from haslam.physics import criteria as CR
 
 from . import quantity as QT
+from .models import rail_v
 
 # priors for what each observer tolerates from the copper (V, peak), used when nothing better is known
 TOL = {
@@ -80,7 +81,7 @@ def observers(bd, brief, sources):
                 continue
             analog = sub in ("opamp", "adc_dac", "reference")
             frac, why = TOL["supply_analog" if analog else "supply_digital"]
-            V = bd.rails.get(rail) or 3.3
+            V = rail_v(bd, rail, ref)
             out.append(Observer(f"supply:{ref}:{rail}", "supply", v, nodes["g"], bound=QT.Magnitude.bound(frac * V),
                                 basis=f"{why}; {rail} = {V:g} V", meta=dict(ref=ref, rail=rail, V=V)))
     # a module (a board of its own: haslam.excite.models' ports) sees the carrier's noise between its supply pin and
@@ -94,7 +95,7 @@ def observers(bd, brief, sources):
                 continue
             seen.add(ref)
             frac, why = TOL["supply_digital"]
-            V = bd.rails.get(net) or 3.3
+            V = rail_v(bd, net, ref)
             mn = (getattr(bd, "module_nodes", None) or {}).get(ref) or {}
             if net in mn:          # a clocked module's inside (haslam.excite.sources): what its MCU sees
                 out.append(Observer(f"supply:{ref}:{net}", "supply", mn[net], mn["g"], bound=QT.Magnitude.bound(frac * V),

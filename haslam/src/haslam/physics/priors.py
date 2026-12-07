@@ -161,11 +161,13 @@ def cell_bus(spec, volts, default=None):
     return abs(v) if v else default
 
 
-def cell_bus_v_in(spec, volts):
-    """(V, whether V is a prior) a cell is priced at: cell_bus's magnitude (an inverting cell's V_in + |V_out|), else
-    cell_v_in's prior, capped by the switch's rating."""
-    v = cell_bus(spec, volts)
-    return (v, False) if v else cell_v_in(spec.get('excite'), None)
+def cell_bus_v_in(spec, volts=None):
+    """(V, whether V is assumed) a cell is priced at: the brief's excite V (an inverting cell's V_in + |V_out|), which
+    haslam.circuit.resolve guarantees; assumed when the brief marks it so (the board states no bus voltage). `volts`
+    is unused (kept for callers)."""
+    from haslam.circuit.resolve import need
+    ex = spec.get('excite') or {}
+    return abs(float(need(ex, 'V', spec.get('id') or 'cell'))), 'V' in (ex.get('assumed') or {})
 
 
 def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, derate=CR.OVERSHOOT_DERATE, q=None,

@@ -20,13 +20,12 @@ the Terms structure of the same id when one is given).
 from __future__ import annotations
 
 import math
-import re
 from dataclasses import dataclass, field
 
 import numpy as np
 from shapely.geometry import Point
 
-from haslam.circuit.values import NUM
+from haslam.circuit.resolve import MissingValue, need
 from haslam.circuit.names import GND_RE
 from haslam.excite import quantity as QT
 from haslam.physics import exact as EX
@@ -168,16 +167,17 @@ class Ctx:
         return pin_count(f) if f is not None else 2
 
     def volts(self, net):
+        """A net's magnitude from the brief (None for a net without volts: not a rail)."""
         r = self.nets.get(net) or {}
         v = r.get("volts")
-        if v:
-            return QT.Magnitude.bound(float(v))
-        s = (net or "").split("/")[-1].upper().replace("_", "")
-        m = re.search(r"(\d+)V(\d+)", s)
-        if m:
-            return float(f"{m.group(1)}.{m.group(2)}")
-        m = re.search(r"(?<![\d.])" + NUM + "V", s)
-        return float(m.group(1)) if m else None
+        return QT.Magnitude.bound(float(v)) if v is not None else None
+
+    def rail_volts(self, net, what=""):
+        """A rail's magnitude, which the brief guarantees for every rail a structure names (haslam.circuit.resolve)."""
+        v = self.volts(net)
+        if v is None:
+            raise MissingValue(f"{what or 'router'}: no volts for rail {net} in the brief (a brief bug)")
+        return v
 
     # ---- planes
     def plane(self, layer, x, y, gnd=True, nets=None):
@@ -585,7 +585,7 @@ def _excite_current(s):
     iv = (ex.get("interval") or {}).get("I") or (ex.get("I_belief") or {}).get("interval") or []
     if len(iv) == 2 and max(iv):
         return float(max(iv))
-    return float(ex.get("I") or 1.0)
+    return float(need(ex, "I", m.spec.get("id")))
 
 
 def _intent_cell(ctx, m):
@@ -836,7 +836,7 @@ def _return_vias(ctx, m, T, side, max_pairs=None):
     h, pl, pn = ctx.plane(layer, cx, cy, gnd=True, nets=R)
     if pl is None or pn != net:
         return
-    I = _intent_current(ctx, m) or float((m.spec.get("excite") or {}).get("I") or 1.0)
+    I = _intent_current(ctx, m) or float(need(m.spec.get("excite"), "I", m.spec.get("id")))
     n_max = max_pairs or int(min(4, max(2, math.ceil(I))))
     ca = via_candidates(ctx, ta, layer, net, pl, toward=(tb.x, tb.y), in_pad=_is_thermal_pad(ta))
     cb = via_candidates(ctx, tb, layer, net, pl, toward=(ta.x, ta.y), in_pad=_is_thermal_pad(tb))
@@ -1123,7 +1123,8 @@ def cell_operating(ctx, m):
     """(I in A, f_sw in Hz, D) a cell's watts are priced at, with their basis, as the evaluator's
     parameters read them (haslam.excite.params.cell, typical values): the intent's cells.<id> values
     (opts intent, a haslam.intent/1 document or its facts) where it states them, else I from the brief's
-    excitation (0.6 x the rating), f_sw from the brief's switcher table or 1 MHz, D = Vout/Vin (buck),
+    excitation (haslam.circuit.resolve: from its parts' ratings), f_sw from the brief (the part or switcher table, else its
+    class prior, as resolved), D = Vout/Vin (buck),
     1 - Vin/V (boost), else 0.5."""
     got = m.spec.get("_op")
     if got is not None:
@@ -1140,15 +1141,15 @@ def cell_operating(ctx, m):
     basis = []
     cc = _intent_converter(ctx, m)
     if cc is None:
-        I = float(ex.get("I") or 1.0)
+        I = float(need(ex, "I", s.get("id")))
         basis.append("I: brief excitation")
     else:
         I = float(cc.I[0])
         basis.append(f"I: intent ({cc.basis})" if cc.source == "physics" else "I: intent")
     f = iv("f_sw_Hz")
     if f is None:
-        f = float(ex.get("f_sw_Hz") or 1e6)
-        basis.append("f_sw: brief" if ex.get("f_sw_Hz") else "f_sw: 1 MHz prior")
+        f = float(need(ex, "f_sw_Hz", s.get("id")))
+        basis.append("f_sw: brief" + (" (assumed)" if "f_sw_Hz" in (ex.get("assumed") or {}) else ""))
     else:
         basis.append("f_sw: intent")
     D = iv("D")
@@ -1241,7 +1242,7 @@ def _cell_value(ctx, m):
     if m.kind == "cell":
         from .critical_physics import ac_loss
         I, f, D, _basis = cell_operating(ctx, m)
-        t_r = float((m.spec.get("excite") or {}).get("t_sw_ns") or 2.0) * 1e-9
+        t_r = float(need(m.spec.get("excite"), "t_sw_ns", m.spec.get("id"))) * 1e-9
         hh = h if h != INF else 1.5
         w_l = 0.5 * val * 1e-9 * I * I * f          # loss.loop: 1/2 L I^2 f_sw
         # loss.loop_ac at f_sw and its harmonics, skin and proximity included (critical_physics.ac_loss;
@@ -1274,7 +1275,7 @@ def _swnode_watts(ctx, m, h, f):
         return 0.0
     er = (ctx.sp.er[0] if getattr(ctx.sp, "er", None) else 4.5)
     C = 8.854e-15 * er * area / h                       # F (mm units)
-    V = ctx.volts(m.spec.get("rail") or "") or 5.0
+    V = ctx.rail_volts(m.spec.get("rail"), m.spec.get("id"))
     return 0.5 * C * V * V * f
 
 
@@ -1315,14 +1316,15 @@ def allocation(ctx, m):
         # the bus's magnitude (excite V is the rail's signed voltage): a -12 V cell's budget is a +12 V one's; an
         # inverting cell's is V_in + |V_out| (PR.cell_bus)
         vin, _ = PR.cell_bus_v_in(s, ctx.volts)
-        return PR.hot_loop_budget(s.get("class") or "unknown", vin, t_sw_ns=ex.get("t_sw_ns"), v_abs=PR.budget_v_abs(ex))
+        return PR.hot_loop_budget(s.get("class") or "unknown", vin, t_sw_ns=need(ex, "t_sw_ns", s.get("id")),
+                                  v_abs=PR.budget_v_abs(ex))
     if m.kind == "path":
         ex = s.get("excite") or {}
         # L dI/dt against a share of the rail's magnitude: a -12 V path is budgeted as a +12 V one
-        v = abs(ex.get("V") or ctx.volts(s.get("rail_in")) or ctx.volts(s.get("rail_out")) or 5.0)
-        return PR.power_path_budget(v, ex.get("I") or 1.0)
+        v = abs(float(need(ex, "V", s.get("id"))))
+        return PR.power_path_budget(v, need(ex, "I", s.get("id")))
     if m.kind == "decap":
-        v = ctx.volts(s.get("rail")) or 3.3
+        v = ctx.rail_volts(s.get("rail"), s.get("id"))
         pins = s.get("power_pins") or []
         return PR.decap_budget(v, ctx.npins(s.get("ic")), max(1, len(pins)), function=s.get("function"))
     if m.kind == "crystal":

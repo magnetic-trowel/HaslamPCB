@@ -280,10 +280,10 @@ def switching_loss(V, IL, v):
     # the switch commutes the bus's magnitude, so a -12 V cell heats its controller as a +12 V one does (the
     # signed bus made it a negative loss)
     V = abs(V)
-    f = v.get("f_sw_Hz", 1e6)
+    f = v["f_sw_Hz"]                 # every cell's ledger carries f_sw, t_i and C_sw or t_v (haslam.excite.params)
     C = v.get("C_sw_F")
-    edge = C * V * V if C is not None else V * IL * v.get("t_v_s", 1e-9)
-    return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
+    edge = C * V * V if C is not None else V * IL * v["t_v_s"]
+    return V * IL * v["t_i_s"] * f + edge * f
 
 
 def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
@@ -302,16 +302,15 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
         if pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
-            # a rail of unknown voltage at the DC band's 3.3 V (haslam.excite.dc.observe): at 0 V its loads made no heat
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat
-        add(sl["ref"], cv.get(sl["key"], 0.0) * (abs(dcp.volts.get(sl["rail"]) or 0.0) or 3.3), loss=False)
+        add(sl["ref"], cv.get(sl["key"], 0.0) * DC.rail_mag(dcp, sl["rail"]), loss=False)
     for r, f in dcp.feeds.items():
         if f["kind"] == "cell":
             c = f["cell"]
             v = cv.get(c["src"]) or {}
-            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", dcp.volts.get(r) or 5.0)
+            IL, D, V = v["I_A"], min(max(v["D"], 0.02), 0.98), v["V_V"]     # the cell's ledger (haslam.excite.params)
             if "I_q_A" in v:
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)
