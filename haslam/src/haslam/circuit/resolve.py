@@ -213,7 +213,9 @@ def resolve(brief, nl=None, roles=None):
         # I: a cell's from its parts' ratings; a power path's from its pass elements (structures._path_current)
         if f"{sid}.excite.I" not in stated:
             if kind == 'commutation_cell':
+                s['_ctrl_sub'] = (parts.get(ctrl) or {}).get('subtype')
                 I, lo, hi, src, why = _cell_current(s, ex, tab, text, ref)
+                s.pop('_ctrl_sub')
                 fact = f"cells.{sid}.I_A"
             else:
                 I = float(ex.get('I') or 0.0)
@@ -277,8 +279,12 @@ def _cell_current(s, ex, tab, text, ref):
         return typ * r, lo_f * r, hi_f * r, 'part_table', (f"{typ:g} x the controller's {r:g} A I_out max "
                                                           f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
     ctrl = s.get('controller')
-    if ctrl:
-        top = s.get('topology') or s.get('class') or 'buck'
+    # a converter's controller with no rating: the datasheet library's prior for its class and package. Not for a
+    # cell that converts no power (a motor driver's or a discrete half bridge's): the library has converters only
+    # (haslam.excite.loads' own rule), and the brief's class default for its kind stands
+    from haslam.excite.loads import DCDC, NOT_CONVERTERS
+    top = s.get('topology') or s.get('class')
+    if ctrl and top in DCDC and s.get('_ctrl_sub') not in NOT_CONVERTERS:
         rl, r, rh, n, why = controller_prior(top, text(ctrl))
         return typ * r, lo_f * rl, hi_f * rh, 'prior', (f"{typ:g} x {ref(ctrl)}'s rating, a class prior {r:g} A "
                                                         f"({rl:g}-{rh:g}: {why}, haslam.excite.loads.CLASS_A)")
