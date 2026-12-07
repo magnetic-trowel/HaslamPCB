@@ -23,10 +23,11 @@ draft that meets another (both took the same free room off every lane) is drawn 
 lanes still undrawn. Planned vias are placed when their band is drawn and taken back when it fails (a failed band
 leaves no copper and no via); same-net vias at one planned site are shared. Pass 2 takes the rest, in order:
 fallbacks may use only room no undrawn band's lane needs (hard: corridor, 3x wider corridor, hop; then without the
-lanes of bands already failed); only then with the lanes priced at SOFT_PRICE per mm (soft), where the room taken is
+lanes of bands already failed); only then with the lanes priced (soft: the displaced owner's worth per mm, price.py),
+where the room taken is
 recorded in `drawn.borrowed` with a Push when the walls there leave no room for both. A hop re-routes the whole band
 over every layer inside a widened region, with via candidates where a via is legal on all layers (a lattice, rings
-next to the pads, points along the planned path, a fine lattice inside a pad's own pocket), priced HOP_VIA_COST per
+next to the pads, points along the planned path, a fine lattice inside a pad's own pocket), priced via_mm(net) per
 via and OFF_LAYER per mm off the planned layers. Then a limited rip-up of this call's own copper, and one more try for
 bands that failed before copper was taken away. Every failed band's Push names what blocks it: the drawn bands in its
 way (`blockers`, `blocker_nets`), and the plan's overfull gap there or the fixed walls across its path.
@@ -51,6 +52,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points
 
+from . import price
 from .model import Drawn, Push, ViaSite
 
 EPS = 1e-6            # visibility tolerance: region is grown by this before segment tests
@@ -64,7 +66,6 @@ TANGENT_TOL = 1e-3   # mm
 WIDEN = 3.0           # fallback corridor: this many times the first one
 HOP_GROW = (3.0, 6.0)  # hop regions: these many times the first corridor's half width, tried in turn
 OFF_LAYER = 2.0       # length factor on layers the plan did not give the band (hops)
-HOP_VIA_COST = 3.0    # a via as a length equivalent when hopping over drawn copper, mm
 HOP_CANDIDATES = 120  # via candidates per hop search
 RING1 = 1.0           # escape ring around pads still to be drawn, pass 1: this many track widths
 RING2 = 1.0           # pass 2: at least this many (via size + clearance)
@@ -81,7 +82,6 @@ LANE_TOL = 0.02       # a lane is the planned copper + half clearance + this: ro
                       # (the planner keeps exact clearances, the drawer adds MARGIN), mm
 CELL_SIMPLIFY = 0.01  # tolerance of the sketch's cell outlines, mm
 SOFT_STEP = 0.25      # sampling of edges for the soft price, mm
-SOFT_PRICE = 10.0     # soft fallback: extra cost per mm of centre line inside an undrawn band's lane
 RETRY_MAX = 40        # failed bands given one more try after copper was removed (rip-up, released vias)
 
 
@@ -625,7 +625,8 @@ class _Ctx(_Rules):
         # the plan's sketch (realise sets it): cells bound pass 1; lanes of undrawn bands bound the fallbacks
         self.sketch = None
         self.lanes_on = False     # undrawn bands' lanes are hard obstacles
-        self.soft_on = False      # undrawn bands' lanes are priced (SOFT_PRICE per mm inside)
+        self.soft_on = False      # undrawn bands' lanes are priced (soft_price per mm inside, soft_area)
+        self.soft_price = 1.0
         self.active = set()       # bands whose lanes are reserved (undrawn)
 
     def lane_items(self, layer, net, bounds, reach):
@@ -653,6 +654,8 @@ class _Ctx(_Rules):
         e = 0.5
         for g, nj, j in self.lane_items(layer, net, area.bounds, r + self.maxclr + MARGIN):
             d = r + self.pair(net, nj) / 2 + MARGIN / 2
+            if getattr(self, "_owners", None) is not None:
+                self._owners.add(j)
             key = (j, layer, round(d, 5))
             gg = self.sketch.grown.get(key)
             if gg is None:
@@ -671,12 +674,22 @@ class _Ctx(_Rules):
         return [u] if not u.is_empty else []
 
     def soft_area(self, layers, net, r, area):
-        """Union of reserved lanes (as lane_parts) on `layers` near `area`, for soft pricing; None if empty."""
+        """Union of reserved lanes (as lane_parts) on `layers` near `area`, for soft pricing; None if empty. Sets
+        `soft_price`: the extra price per mm of `net`'s centre line inside them, in its own mm (price.py): the
+        lane's owner is displaced by that length, worth w_owner plain mm each (the dearest owner nearby), over the
+        borrowing band's own worth."""
         parts = []
-        for ly in layers:
-            parts += self.lane_parts(ly, net, r, area)
+        self._owners = set()
+        try:
+            for ly in layers:
+                parts += self.lane_parts(ly, net, r, area)
+        finally:
+            owners, self._owners = self._owners, None
         if not parts:
             return None
+        pr = price.of(self.d)
+        bands = self.sketch.bands
+        self.soft_price = max((pr.worth(bands[j]) for j in owners), default=1.0) / pr.worth_net(net)
         g = _area(shapely.union_all(parts).intersection(area.buffer(r + 1.0)))
         return None if g.is_empty else g
 
@@ -848,11 +861,12 @@ class _Stage:
         self.P, self.A, self.B = P, A, B
         self.soft = None
 
-    def soften(self, soft):
-        """Price length inside `soft` (reserved lanes) at SOFT_PRICE per mm; its corners become free nodes."""
+    def soften(self, soft, price_mm=1.0):
+        """Price length inside `soft` (reserved lanes) at price_mm extra per mm; its corners become free nodes."""
         if soft is None or soft.is_empty:
             return
         self.soft = soft
+        self.soft_price = float(price_mm)
         shapely.prepare(soft)
         pts = np.vstack([np.asarray(r.coords)[:-1, :2] for p in _polys(soft) for r in [p.exterior, *p.interiors]]
                         or [np.zeros((0, 2))])
@@ -872,7 +886,7 @@ class _Stage:
             pts = self.P[i][rep] + (self.P[j][rep] - self.P[i][rep]) * t[:, None]
             inside = shapely.contains_xy(self.soft, pts[:, 0], pts[:, 1])
             frac = np.bincount(rep, weights=inside, minlength=len(i)) / k
-            w = w + SOFT_PRICE * frac * d
+            w = w + self.soft_price * frac * d
         return w
 
     def covers(self, pts):
@@ -1030,11 +1044,11 @@ def _funnel(portals):
     return path
 
 
-def _cdt_path(region, test, s, t, soft=None):
+def _cdt_path(region, test, s, t, soft=None, soft_price=1.0):
     """Shortest-ish centre line by constrained Delaunay triangles, Dijkstra over triangle adjacency and the funnel.
     Returns (points or None, connected): connected False means s and t lie in different pieces (no path at all).
-    `soft`: steps between triangles whose centroids lie in it cost SOFT_PRICE times more (the funnel then pulls the
-    line taut inside the chosen chain of triangles)."""
+    `soft`: steps between triangles whose centroids lie in it cost 1 + soft_price times as much (the funnel
+    then pulls the line taut inside the chosen chain of triangles)."""
     ps, pt = Point(s), Point(t)
     poly = None
     for p in _polys(region):
@@ -1071,7 +1085,7 @@ def _cdt_path(region, test, s, t, soft=None):
     wgt = np.hypot(*(cen[ta] - cen[tb]).T) + 1e-9
     if soft is not None:
         inside = shapely.contains_xy(soft, cen[:, 0], cen[:, 1]).astype(float)
-        wgt = wgt * (1.0 + SOFT_PRICE * (inside[ta] + inside[tb]) / 2)
+        wgt = wgt * (1.0 + soft_price * (inside[ta] + inside[tb]) / 2)
 
     def locate(p):
         hit = np.nonzero(shapely.intersects_xy(tris, p[0], p[1]))[0]
@@ -1389,7 +1403,7 @@ def _leg(ctx, net, c, w, neck, layer, path, start, end, half):
 
     def stage(reg, cost, extra=None):
         st = _Stage(reg, cost, extra)
-        st.soften(soft)
+        st.soften(soft, ctx.soft_price)
         return st
     s, t = _endpoint(full, Ta, ca), _endpoint(full, Tb, cb)
     if s is not None and t is not None:
@@ -1399,7 +1413,7 @@ def _leg(ctx, net, c, w, neck, layer, path, start, end, half):
         shapely.prepare(test)
         if soft is not None:
             shapely.prepare(soft)
-        r, connected = _cdt_path(full, test, s, t, soft)
+        r, connected = _cdt_path(full, test, s, t, soft, ctx.soft_price)
         if r is not None:
             return [(r, w)]
         if connected:
@@ -1596,7 +1610,8 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
                 * (1.0 if ly in planned or not planned else OFF_LAYER))
         st = _Stage(reg, cost)
         if ctx.soft_on:
-            st.soften(ctx.soft_area([ly], net, w / 2, area))
+            sa = ctx.soft_area([ly], net, w / 2, area)
+            st.soften(sa, ctx.soft_price)
         st.layer = ly
         m = st.covers(cands) if len(cands) else np.zeros(0, bool)
         ids = np.nonzero(m)[0]
@@ -1626,11 +1641,11 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
         wts += [ww, ww]
     # a via joins the same candidate on every pair of layers (through via); in a reserved lane it is priced as
     # that much centre line inside it
-    vcost = np.full(len(cands), HOP_VIA_COST)
+    vcost = np.full(len(cands), price.of(d).via_mm(net))
     if ctx.soft_on and len(cands):
         vs = ctx.soft_area(d.layers, net, r, area)
         if vs is not None:
-            vcost[shapely.intersects(vs, shapely.points(cands))] += SOFT_PRICE * 2 * r
+            vcost[shapely.intersects(vs, shapely.points(cands))] += ctx.soft_price * 2 * r
     for g in range(len(cands)):
         on = [(k, cn[g]) for k, cn in enumerate(cand_nodes) if g in cn]
         for x in range(len(on)):
@@ -1743,8 +1758,7 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
         def key(i):
             bd = bands[i]
             ns = design.nets.get(bd.net)
-            ten = bd.tension if bd.tension is not None else ns.tension if ns else 1.0
-            return (bd.rank, -width_of(bd), -ten, _band_len(bd), i)
+            return (bd.rank, -width_of(bd), -price.of(design).worth(bd), _band_len(bd), i)
         order = sorted(range(len(bands)), key=key)
     else:
         order = [i for i in order if 0 <= i < len(bands)]
@@ -1895,7 +1909,7 @@ def realise(design, plan, order=None, corridor=None, fallback=True):
 
     def fallback_cascade(P, active=None, rip=False):
         """The fallbacks: its corridor, a widened corridor, then a hop over drawn copper, first with every undrawn
-        band's lane a hard obstacle (vias too), then (not inside a rip-up trial) with the lanes priced (SOFT_PRICE
+        band's lane a hard obstacle (vias too), then (not inside a rip-up trial) with the lanes priced (soft_price
         per mm). (result, borrowed) or (None, [])."""
         i, h = P["i"], P["half"]
         full = undrawn(i) if active is None else set(active)
@@ -2935,7 +2949,8 @@ def _stitch(ctx, design, drawn, rounds=3):
                         vr = _via_region(ctx, net, c, r, over, drill)
                         pts = _lattice(vr, 40, 0.15)
                         for x, y in pts:
-                            cand.append((math.hypot(x - pc[0], y - pc[1]) + HOP_VIA_COST, float(x), float(y), l2))
+                            cand.append((math.hypot(x - pc[0], y - pc[1]) + price.of(design).via_mm(net), float(x),
+                                         float(y), l2))
                     cand.sort()
                     for _, x, y, via_layer in cand[:6]:
                         end = ("via", x, y, 2 * r if via_layer else 0.02)
@@ -2951,7 +2966,7 @@ def _stitch(ctx, design, drawn, rounds=3):
                                 pass
                         if pieces_ is None:
                             continue
-                        L = sum(_plen(p) for p, _ in pieces_) + (HOP_VIA_COST if via_layer else 0.0)
+                        L = sum(_plen(p) for p, _ in pieces_) + (price.of(design).via_mm(net) if via_layer else 0.0)
                         if best is None or L < best[0]:
                             best = (L, ly, pieces_, (x, y) if via_layer else None)
                         break

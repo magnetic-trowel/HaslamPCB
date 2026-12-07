@@ -260,9 +260,9 @@ class LoopBuilder:
             h = self.h(l, a, c)
             self.lp.strip(a, c, w, h, el)
 
-    def body(self, ta, tb, zb, w):
+    def body(self, ta, tb, zb, w, el="A"):
         h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
-        self.lp.body((ta["x"], ta["y"]), (tb["x"], tb["y"]), h, zb, w)
+        self.lp.body((ta["x"], ta["y"]), (tb["x"], tb["y"]), h, zb, w, el)
 
 
 def cell_ret(rb, s):
@@ -321,9 +321,14 @@ class _T(dict):
 
 
 def cell_value(rb, s):
-    """Hot-loop inductance (nH) of a commutation cell on the board's copper: the brief loop in
-    parallel with the loops through the cell's other owned input capacitors, as the place
-    terms price it (critical_modules.cell_variants); plane cover is the brief loop's."""
+    """Hot-loop inductance (nH) of a commutation cell on the board's copper: the brief loop and the
+    loops through the cell's other owned input capacitors (critical_modules.cell_variants) as one
+    network: the path they share (the switches' terminals and bodies) in series with the capacitors'
+    branches (each capacitor's body and its hops to the shared terminals) in parallel, the current
+    split that minimises the energy, mutual inductance included (critical_physics.Loop kcl). (Whole
+    loops combined as uncoupled parallel inductors, 1 / sum(1 / L), divided the shared path by the
+    number of capacitors and read below the parts' own floor, cell_body_floor.) Plane cover is the
+    brief loop's."""
     from .critical_modules import cell_variants
     T = [rb.terminal(m[0], m[1]) for m in s.get("loop") or []]
     if len(T) < 3 or any(t is None for t in T):
@@ -335,21 +340,18 @@ def cell_value(rb, s):
         num = next((p.number for p in f.pads if p.net == net), None) if f is not None else None
         t = rb.terminal(c, [num]) if num is not None else None
         return _T(t) if t is not None else None
-    out = None
-    vals = []
     R = cell_ret(rb, s)
-    for Tv, _cap in cell_variants(s, T, term_of):
-        v, extra = _cell_loop(rb, Tv, R)
-        if out is None:
-            out = extra
-        if v is not None and math.isfinite(v) and v > 1e-9:
-            vals.append(v)
-    if not vals:
+    vs = [Tv for Tv, _cap in cell_variants(s, T, term_of)]
+    v, out = _cell_loop(rb, vs[0], R, variants=vs[1:])
+    if v is None or not math.isfinite(v) or v <= 1e-9:
         return None, out or {}
-    return 1.0 / sum(1.0 / v for v in vals), dict(out, variants=len(vals))
+    return v, dict(out, variants=len(vs))
 
 
-def _cell_loop(rb, T, nets=None):
+def _cell_loop(rb, T, nets=None, variants=()):
+    """(nH, extra) of the loop through terminals T; `variants`: the same loop through other input
+    capacitors (their first and last terminals differ from T's): T's first, second-last and last
+    segments and each variant's are parallel branches (kcl), the rest is shared."""
     n = len(T)
     side = rb.fp[T[0]["fp"]].side
     layer = rb.cu[0] if side == "F" else rb.cu[-1]
@@ -359,15 +361,30 @@ def _cell_loop(rb, T, nets=None):
     # (a cut plane is still the loop's reference, and its cover shows the cut)
     gl = _gnd_layer(rb, layer, cx, cy, nets=nets) or _gnd_layer(rb, layer, cx, cy, outlines=True, nets=nets)
     lb = LoopBuilder(rb, layer, gl)
-    for k in range(n):
-        ta, tb = T[k], T[(k + 1) % n]
+    branches = [T] + [list(Tv) for Tv in variants if len(Tv) == n]
+
+    def seg(Tl, k, el):
+        ta, tb = Tl[k], Tl[(k + 1) % n]
         if ta["fp"] == tb["fp"]:
             f = rb.fp[ta["fp"]]
             w = 0.3 if len(f.pads) > 4 else max(min(ta["width"], tb["width"]), 0.2)
-            lb.body(ta, tb, body_z(f.lib_id, f.value), w)
-            continue
-        lb.hop(hop_pieces(rb, ta["net"], ta, tb), ta, tb)
-    pts = [(t["x"], t["y"]) for t in T] + [p for H, _ in lb.lp.el.values() for h in H for p in (h[:2], h[2:4])]
+            lb.body(ta, tb, body_z(f.lib_id, f.value), w, el)
+            return
+        lb.hop(hop_pieces(rb, ta["net"], ta, tb), ta, tb, el)
+    if len(branches) == 1:
+        for k in range(n):
+            seg(T, k, "A")
+    else:
+        own = (0, n - 2, n - 1)                # capacitor -> first switch terminal, last -> capacitor, its body
+        for k in range(n):
+            if k not in own:
+                seg(T, k, "A")
+        for i, Tl in enumerate(branches):
+            for k in own:
+                seg(Tl, k, f"c{i}")
+        lb.lp.kcl({f"c{i}": 1.0 for i in range(len(branches))})
+    pts = [(t["x"], t["y"]) for Tl in branches for t in Tl] + \
+        [p for H, _ in lb.lp.el.values() for h in H for p in (h[:2], h[2:4])]
     region = shapely.MultiPoint(pts).convex_hull.buffer(0.5)
     cover = plane_cover(rb, gl, region, nets)
     return lb.lp.value(), dict(open_hops=lb.open, gnd_layer=gl,

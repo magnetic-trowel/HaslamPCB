@@ -265,13 +265,21 @@ def _more_planes(design, rep):
     are planes too. The plane scheme prices one layer and turns the ground net's other pours into routing-layer
     fill; an inner layer poured whole is no routing layer, so another net pays design.plane_cost per mm inside its
     pour there (`ground_field`, which replaces the flat plane price on every layer) and in the drawer's hop search
-    (`ground_draw_cost`). Nothing changes on 2 layers or without a plane scheme."""
+    (`ground_draw_cost`). With plane=phys the scheme prices them in physics itself (each plane with the routing layers
+    whose return it carries) and only the layers are marked here. Nothing changes on 2 layers or without a plane
+    scheme."""
     plane = (rep.get("schemes") or {}).get("plane") or {}
     P, G = plane.get("layer"), plane.get("net")
     if P is None or G is None:
         return
     more = [L for L in inner_planes(design, G) if L != P]
     if not more:
+        return
+    if plane.get("more_planes"):
+        # plane=phys prices them itself, in physics (plane.Plane._more_planes); they are plane layers all the same
+        for L in more:
+            design.plane_layers[L] = G
+        rep["inner_planes"] = dict(plane=P, priced=more, price="phys", refs=plane["more_planes"])
         return
     import numpy as np
     import shapely

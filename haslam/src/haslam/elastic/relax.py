@@ -86,8 +86,9 @@ PHYS_STEP = 0.5    # physics scale in small-step rounds (trust): the plan's room
 # seed spread (seed): 'compact' spreads only as far as the target local density asks; 'board' fills the whole board
 SEED_SPREAD = "compact"
 SEED_DENSITY = 0.5   # target share of local area covered by part outlines (courtyards)
-SEED_ESCAPE_MM = 10.0  # mm of track each connected pad's net needs to leave it (`_pin_room`): a 0.25 / 0.15 mm
-                       # signal asks for 4 mm^2, a 2 mm power net for 21 mm^2, a via-served ground pad ~0.6 mm^2
+SEED_ROOM_ITERS = 6    # passes of the routing-room fixed point (`_pin_room`): room from the nets' length at the last
+                       # spread, spread again; stops earlier when the total room moves by under SEED_ROOM_TOL
+SEED_ROOM_TOL = 0.02
 SEED_PIN_AREA = None   # flat mm^2 per pad instead (round 1 measured 0 / 2 / 4: bme280-array signal opens 23 / 20 / 8)
 SEED_TAU = 0.1       # density overflow at which the spreading stops (share of the movable area)
 INLINE = True         # two-pad series parts pulled in line with their two far pins (`inline_parts`), after physics.
@@ -1486,14 +1487,53 @@ def energy(design: Design, plan: Plan | None = None, pushes=(), margin: float = 
     return m.total(m.X0, W_REF, W_REF, grad=False)[0]
 
 
-def _pin_room(design, mi):
+def _net_lengths(design, xs=None, ys=None, mi=None):
+    """{net: mm} the minimum spanning tree over each band-planned net's pads at the given poses of bodies `mi` (the
+    others where they are): the length its copper needs at least."""
+    from scipy.sparse.csgraph import minimum_spanning_tree
+    B = design.bodies
+    old = None
+    if xs is not None:
+        old = [(B[i].x, B[i].y) for i in mi]
+        for k, i in enumerate(mi):
+            B[i].x, B[i].y = float(xs[k]), float(ys[k])
+    served = getattr(design, "ground_served", None)
+    out = {}
+    try:
+        for name, ns in design.nets.items():
+            pts = []
+            for bi, pi in ns.pins:
+                if not (0 <= bi < len(B) and 0 <= pi < len(B[bi].pads)):
+                    continue
+                if ns.plane and served is not None and served(bi, pi) not in (None, "skip"):
+                    continue
+                pts.append(design.pad_point(bi, pi))
+            if len(pts) < 2:
+                continue
+            P = np.asarray(pts, float)
+            D = np.hypot(P[:, None, 0] - P[None, :, 0], P[:, None, 1] - P[None, :, 1])
+            out[name] = float(minimum_spanning_tree(D + 1e-9).sum())
+    finally:
+        if old is not None:
+            for (x, y), i in zip(old, mi):
+                B[i].x, B[i].y = x, y
+    return out
+
+
+def _pin_room(design, mi, lengths=None):
     """Routing room (mm^2) each movable body asks for beyond its outline, summed over its connected pads (cell
-    inflation, RePlAce-style routability): a pad whose net is planned as bands needs the track that leaves it,
-    (width + clearance) x SEED_ESCAPE_MM, so wide power nets ask for more than signals and a pin-dense part for more
-    than a passive; a pour-net pad a ground scheme serves by a via (`ground_served`) needs only that via's square.
-    SEED_PIN_AREA (mm^2 per pad), when set, replaces the per-pad estimate with a flat figure."""
+    inflation, RePlAce-style routability with RUDY's demand): a net planned as bands needs (width + clearance) x its
+    length, shared by its pads, so wide power nets and long nets ask for more and a pin-dense part for more than a
+    passive; `lengths` {net: mm} (the spanning tree at the last spread, `_net_lengths`; none: no band room). A
+    pour-net pad a ground scheme serves by a via (`ground_served`) needs only that via's square. SEED_PIN_AREA (mm^2
+    per pad), when set, replaces the per-pad estimate with a flat figure."""
     B = design.bodies
     served = getattr(design, "ground_served", None)
+    lengths = lengths or {}
+    npads = {}
+    for name, ns in design.nets.items():
+        npads[name] = max(1, sum(1 for bi, pi in ns.pins
+                                 if not (ns.plane and served is not None and served(bi, pi) not in (None, "skip"))))
     out = np.zeros(len(mi))
     for k, i in enumerate(mi):
         for pi, p in enumerate(B[i].pads):
@@ -1511,7 +1551,7 @@ def _pin_room(design, mi):
             elif h == "skip":
                 continue
             else:
-                out[k] += (ns.width + ns.clearance) * SEED_ESCAPE_MM
+                out[k] += (ns.width + ns.clearance) * lengths.get(p.net, 0.0) / npads[p.net]
     return out
 
 
@@ -1733,7 +1773,18 @@ def _seed_once(design, seed, jitter):
     if SEED_SPREAD == "board":
         xs, ys = _spread_board(region, xq, yq, area)
     else:
-        xs, ys = _spread_compact(design, region, mi, fi, xq, yq, area + _pin_room(design, mi))
+        # routing room at a fixed point: spread, measure the nets' length there, give each body its pads' share of
+        # the copper that length needs, spread again from the same quadratic solution
+        room = _pin_room(design, mi)
+        for _it in range(SEED_ROOM_ITERS):
+            xs, ys = _spread_compact(design, region, mi, fi, xq, yq, area + room)
+            if SEED_PIN_AREA is not None:
+                break
+            new = _pin_room(design, mi, _net_lengths(design, xs, ys, mi))
+            moved = abs(float(new.sum()) - float(room.sum())) / max(float(new.sum()), 1e-9)
+            room = new
+            if moved < SEED_ROOM_TOL:
+                break
     for k, i in enumerate(mi):
         B[i].x, B[i].y = float(xs[k]), float(ys[k])
     # angles: best of 4 (or of the allowed set) by distance of each pad to the other pins of its net

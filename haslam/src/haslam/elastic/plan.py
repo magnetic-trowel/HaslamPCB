@@ -20,7 +20,8 @@ on one body or on fixed walls: no move can widen it) costs the same.
 
 Prices. Entering a portal costs the step length times the layer factor (plane_cost on a plane layer) times
 (1 + history) * (1 + k * overuse-if-added / capacity) * (1 + KFIT * overfit / capacity); a via adds
-VIA_COST * (1 + the overuse its keep-out disc adds to the used portals around it). Capacity is per group: a
+via_mm(net) (price.py) * (1 + the overuse its keep-out disc adds to the used portals around it). Capacity is per
+group: a
 portal, or a chain of collinear portals joined at open (cell-grid) vertices, which together span one wall-to-wall
 gap. A via site is exclusive: it blocks the sites within one via pitch.
 
@@ -114,10 +115,10 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString
 
 from . import mesh as meshmod
+from . import price
 from .mesh import _seg_dist
 from .model import Band, Plan, Portal, Push, ViaSite
 
-VIA_COST = 3.0      # via as a length equivalent, mm
 CLOSED_GAP = 0.05   # mm: a portal with less usable length than this, or than the thinnest band's necked footprint,
                     # is closed (no band fits a gap that narrow)
 DRAW_MARGIN = 0.005  # mirrors realise.MARGIN: the drawer keeps this over every clearance (lanes and capacity too)
@@ -266,8 +267,6 @@ class _Graph:
             nets = set(design.plane_layers.values()) | {n for n, s in design.nets.items() if s.plane}
         self.ground_nets = set(nets)
         self.tfac_ground = np.ones(self.T)
-        # via price of other nets' bands (a hop onto a plane layer is two of them)
-        self.via_cost_other = float(getattr(design, "ground_via_cost", None) or VIA_COST)
         field = getattr(design, "ground_field", None)
         if field is None or not self.T:
             return
@@ -1156,8 +1155,8 @@ def _add_conns(conns, extra):
 
 
 def _tension(design, band):
-    """A band's tension: its own (a ground scheme's band) or its net's."""
-    return design.nets[band.net].tension if band.tension is None else band.tension
+    """A band's worth (price.py): one mm of its copper in mm of a plain band; orders the bands after rank and width."""
+    return price.of(design).worth(band)
 
 
 def _before(a, b):
@@ -1336,7 +1335,8 @@ class _Planner:
         band = self.bands[bi]
         net = d.nets[band.net]
         vsize, vdrill, need, _pitch = _via_dims(d, net)
-        ten = max(0.25, net.tension if band.tension is None else band.tension)
+        pr = price.of(d)
+        ten = pr.worth(band)          # one mm of this band in mm of a plain band (price.py): its congestion is k / w
         vpadnet = self.vpadnet
         if band.a == band.b and bi in self.stub_goal:
             # a stub must land its via in the pour: every other site is closed to it
@@ -1374,7 +1374,7 @@ class _Planner:
             w = float(worth(band))
             if w > 1.0 + 1e-9:
                 tfac = 1.0 + (tfac - 1.0) / w
-        vcost = g.via_cost_other if band.net not in g.ground_nets else VIA_COST
+        vcost = pr.via_mm(band.net)   # a via's own inductance in the net's own mm (price.py)
         pa = np.array(d.pad_point(*band.a))
         stub = band.a == band.b
         starts = self.ends(band.a)
@@ -2750,7 +2750,8 @@ class _Planner:
             if any(new is not old for _L, old, new, *_x in rows):
                 band.path = [(L, new) for L, _old, new, *_x in rows]
                 band.length = sum(float(np.sum(np.hypot(*np.diff(np.asarray(p_), axis=0).T)))
-                                  for _L, p_ in band.path if len(p_) > 1) + VIA_COST * len(band.vias)
+                                  for _L, p_ in band.path if len(p_) > 1) + \
+                    price.of(self.d).via_mm(band.net) * len(band.vias)
         return round(total, 3)
 
     def _room(self, ctx, band, L, pts):
@@ -2813,7 +2814,7 @@ class _Planner:
             pts[0], pts[-1] = tuple(map(float, p0)), tuple(map(float, pn_))
             band.path.append((g.layers[li], pts))
             length += float(np.sum(np.hypot(*np.diff(np.asarray(pts), axis=0).T)))
-        band.length = length + VIA_COST * len(vias)
+        band.length = length + price.of(self.d).via_mm(band.net) * len(vias)
 
 
 def _reduce(cross):
@@ -2972,6 +2973,9 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     upd = getattr(design, "ground_update", None)        # ground hook: prices and keep-outs at these poses
     if upd is not None:
         upd(design, prev)
+    pr = price.of(design)
+    if getattr(pr, "own", False):                       # the plane scheme updates its own (ground_update)
+        pr.update(prev)
     conns, stubs, served, sig = _plan_nets(design)
     if mem is not None:
         # nets whose needs did not change keep their previous connections (the spanning tree would otherwise
