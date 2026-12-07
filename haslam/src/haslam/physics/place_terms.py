@@ -63,7 +63,7 @@ class Struct:
     info: dict = field(default_factory=dict)
 
 
-def loop_network(vals):
+def loop_network(vals, shares=False):
     """Inductance (nH) of N loops that share a path and part in N parallel branches (a commutation cell's loops
     through each of its input capacitors). vals: the N loops' own inductances L_i, then for each pair i < j (in
     itertools.combinations order) the inductance L_ij of the loop the two branches close between themselves. In loop
@@ -71,16 +71,25 @@ def loop_network(vals):
     inductance included); the current splits to minimise the energy at a fixed total, L = 1 / (1^T M^-1 1). Combining
     the loops as uncoupled parallel inductors (1 / sum(1 / L_i)) instead divides the shared path by N. A matrix that
     is not positive definite (the surrogate's stretched hops) gives the best single branch, min L_i: the current
-    could at least take that one."""
+    could at least take that one. shares=True: (L, [current share of each branch], summing to 1)."""
+    L, x = _loop_network(vals)
+    return (L, x) if shares else L
+
+
+def _loop_network(vals):
     n = 0
     while n + n * (n - 1) // 2 < len(vals):
         n += 1
     L = [float(v) for v in vals[:n]]
+    one = lambda k: [1.0 if q == k else 0.0 for q in range(n)]
     if n == 1:
-        return L[0]
+        return L[0], [1.0]
     if any(not math.isfinite(v) or v <= 1e-12 for v in L):
         ok = [v for v in L if math.isfinite(v) and v > 1e-12]
-        return min(ok) if ok else INF
+        if not ok:
+            return INF, [1.0 / n] * n
+        k = min(range(n), key=lambda q: L[q] if math.isfinite(L[q]) and L[q] > 1e-12 else INF)
+        return L[k], one(k)
     M = np.empty((n, n))
     pairs = iter(vals[n:])
     for i in range(n):
@@ -92,9 +101,13 @@ def loop_network(vals):
         np.linalg.cholesky(M)
         y = np.linalg.solve(M, np.ones(n))
     except np.linalg.LinAlgError:
-        return min(L)
+        k = min(range(n), key=lambda q: L[q])
+        return L[k], one(k)
     s = float(y.sum())
-    return min(1.0 / s, min(L)) if s > 0 else min(L)
+    k = min(range(n), key=lambda q: L[q])
+    if s <= 0 or 1.0 / s > L[k]:
+        return L[k], one(k)
+    return 1.0 / s, [float(v) / s for v in y]
 
 
 def _red(kind, vals, weights=None):
@@ -425,6 +438,8 @@ class Terms:
                 continue
             best = INF
             for c in s.comps:
+                if not hasattr(c, 'T') and not isinstance(c, NearestLoopComp):
+                    continue                    # a pair loop of the network (DecapPairLoop): its loops are listed
                 for lp in (c.loops if isinstance(c, NearestLoopComp) else [c]):
                     tp, tr = lp.T[0], lp.T[1]
                     i, j = tr.i, tp.i
