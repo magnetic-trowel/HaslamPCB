@@ -132,8 +132,8 @@ def run(a):
             rep["workdir"] = str(wd)
     stage = fallback["stage"] if fallback else rep.get("stage")
     if stage is not None:
-        # M3: a stage run is never delivered worse than the default flow where that can be known. No stage held, or
-        # a held stage open after routing: the default flow's own result. A held board KiCad does not find clean
+        # M3: a stage run is never delivered worse than the default flow where that can be known. No stage held: the
+        # default flow's own result. A held board KiCad does not find clean
         # (any unconnected item or error, on whatever net: an open net the default flow routes is the hold's
         # failure): the default flow is run too and delivered if KiCad finds it cleaner.
         held_chk = ((rep.get("finish") or {}).get("stage_check") or {}) if not fallback else None

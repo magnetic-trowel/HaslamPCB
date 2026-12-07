@@ -99,9 +99,9 @@ STAGE_KEYS = frozenset({
 
 
 class DeliverDefault(Exception):
-    """A stage run that must deliver the default flow's own result instead (no stage is held, or a held stage's own
-    net is open after routing): haslam.joint.cli then runs the default flow afresh, with its full budget, so the
-    delivered board is exactly what the run would have produced without any stage setting."""
+    """A stage run that must deliver the default flow's own result instead (no stage is held): haslam.joint.cli then
+    runs the default flow afresh, with its full budget, so the delivered board is exactly what the run would have
+    produced without any stage setting."""
 
     def __init__(self, why, stage_report):
         super().__init__(why)
@@ -598,13 +598,12 @@ class HaslamStages:
         n = SI.add_soft(new.board, new.board, self._stage_mods, extra=fzones)
         _project(self.input, new.board)
         opened = self._stage_open(new.board)
-        if opened:              # a held stage whose own net KiCad finds open is not delivered as held
-            self.stage_report.update(rounds=rounds, open_after_routing=opened)
-            self.stage_report["summary"] = dict(self.stage_report.get("summary") or {}, held=0, delivered="default flow",
-                                                not_held={c: dict(why=[f"held, but open after routing: {', '.join(n_)}"])
-                                                          for c, n_ in opened.items()})
-            raise DeliverDefault("a held stage is open after routing: " + "; ".join(
-                f"{c}: {', '.join(n_)}" for c, n_ in opened.items()), self.stage_report)
+        if opened:
+            # a stage net the router left open (most often far from the stage: a test point, a connector pin) is an
+            # unconnected item like any other: the board is not clean, so cli runs the default flow and delivers
+            # the board KiCad finds cleaner (cli.cleaner). It no longer forces the default flow by itself: on boards
+            # the default flow does not finish either, that dropped every hold (round 5: 5 boards).
+            self.stage_report["open_after_routing"] = opened
         self.stage_report.update(rounds=rounds, best_round=best[2], soft_zones=n)
         new.info["stage"] = self.stage_report
         return new
