@@ -160,13 +160,17 @@ def test_hot_loop_through_two_caps_keeps_the_shared_switch_path():
     assert par < row['value'] <= min(loops.values()) + 1e-9
 
 
-def test_null_input_voltage_uses_high_prior():
+def test_null_input_voltage_uses_the_briefs_prior():
+    """A bus of unknown voltage: the brief assumes the converter-input prior (haslam.circuit.resolve) and the placer
+    prices the cell at it, flagged as a prior."""
+    from haslam.circuit.resolve import V_IN_TYP, resolve
     b, brief = buck_board()
-    brief['structures'][0]['excite'] = {'V': None, 'I': 3.3, 't_sw_ns': 5.0}
+    brief['structures'][0]['excite'] = {'V': None, 'I': 3.3, 't_sw_ns': 5.0, 'f_sw_Hz': 1e6}
     brief['nets'] = dict(brief['nets'], VIN={'role': 'rail'})
+    resolve(brief)
     T = _terms(b, brief)
     st = [s for s in T.structs if s.id == 'cell:buck:U1'][0]
-    assert st.info['V_in'] == PR.V_IN_UNKNOWN.value
+    assert st.info['V_in'] == V_IN_TYP and st.info['V_in_prior']
     assert st.alloc.value > 0
 
 
