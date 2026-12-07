@@ -36,6 +36,7 @@ call (structures.CouplingEngine).
 """
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass, field
 
@@ -62,6 +63,53 @@ class Struct:
     info: dict = field(default_factory=dict)
 
 
+def loop_network(vals, shares=False):
+    """Inductance (nH) of N loops that share a path and part in N parallel branches (a commutation cell's loops
+    through each of its input capacitors). vals: the N loops' own inductances L_i, then for each pair i < j (in
+    itertools.combinations order) the inductance L_ij of the loop the two branches close between themselves. In loop
+    currents the inductance matrix is M_ii = L_i, M_ij = (L_i + L_j - L_ij) / 2 (the shared path and every mutual
+    inductance included); the current splits to minimise the energy at a fixed total, L = 1 / (1^T M^-1 1). Combining
+    the loops as uncoupled parallel inductors (1 / sum(1 / L_i)) instead divides the shared path by N. A matrix that
+    is not positive definite (the surrogate's stretched hops) gives the best single branch, min L_i: the current
+    could at least take that one. shares=True: (L, [current share of each branch], summing to 1)."""
+    L, x = _loop_network(vals)
+    return (L, x) if shares else L
+
+
+def _loop_network(vals):
+    n = 0
+    while n + n * (n - 1) // 2 < len(vals):
+        n += 1
+    L = [float(v) for v in vals[:n]]
+    one = lambda k: [1.0 if q == k else 0.0 for q in range(n)]
+    if n == 1:
+        return L[0], [1.0]
+    if any(not math.isfinite(v) or v <= 1e-12 for v in L):
+        ok = [v for v in L if math.isfinite(v) and v > 1e-12]
+        if not ok:
+            return INF, [1.0 / n] * n
+        k = min(range(n), key=lambda q: L[q] if math.isfinite(L[q]) and L[q] > 1e-12 else INF)
+        return L[k], one(k)
+    M = np.empty((n, n))
+    pairs = iter(vals[n:])
+    for i in range(n):
+        M[i, i] = L[i]
+    for i, j in itertools.combinations(range(n), 2):
+        lij = float(next(pairs))
+        M[i, j] = M[j, i] = 0.5 * (L[i] + L[j] - lij) if math.isfinite(lij) else 0.0
+    try:
+        np.linalg.cholesky(M)
+        y = np.linalg.solve(M, np.ones(n))
+    except np.linalg.LinAlgError:
+        k = min(range(n), key=lambda q: L[q])
+        return L[k], one(k)
+    s = float(y.sum())
+    k = min(range(n), key=lambda q: L[q])
+    if s <= 0 or 1.0 / s > L[k]:
+        return L[k], one(k)
+    return 1.0 / s, [float(v) / s for v in y]
+
+
 def _red(kind, vals, weights=None):
     if kind == 'sum':
         return sum(vals)
@@ -72,6 +120,8 @@ def _red(kind, vals, weights=None):
         # expected admittance over alternatives present with probability w
         inv = sum(w / v for v, w in zip(vals, weights) if v > 1e-12)
         return 1.0 / inv if inv > 0 else INF
+    if kind == 'loopnet':
+        return loop_network(vals)
     if kind == 'max':
         return max(vals) if vals else 0.0
     return vals[0] if vals else 0.0
@@ -388,6 +438,8 @@ class Terms:
                 continue
             best = INF
             for c in s.comps:
+                if not hasattr(c, 'T') and not isinstance(c, NearestLoopComp):
+                    continue                    # a pair loop of the network (DecapPairLoop): its loops are listed
                 for lp in (c.loops if isinstance(c, NearestLoopComp) else [c]):
                     tp, tr = lp.T[0], lp.T[1]
                     i, j = tr.i, tp.i

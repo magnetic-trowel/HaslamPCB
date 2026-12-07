@@ -24,7 +24,8 @@ When connections stay open, the report's "blocked" section says why, per connect
 (a path exists without our other copper), the input's own copper, or the board rule that makes
 it impossible, with the value required and the value available, where, and the rule's source
 (.kicad_pro net class or board setup, .kicad_dru rule, footprint, rule area) or the haslam default
-and its override (HASLAM_<NAME> text variable, --set). The router never relaxes a rule itself;
+and its override (HASLAM_<NAME> text variable, --set: haslam.settings, checked, and reported where it overrides
+a KiCad value). The router never relaxes a rule itself;
 "blocked" is for the caller to decide (change the rule, move a part, or accept). The same
 lines go to the log as "blocked: ...". `python -m haslam.route.blocked ROUTED INPUT` runs the
 diagnosis alone on any routed board.
@@ -195,18 +196,26 @@ def finish_default(flag):
 
 def _finish(a, run, opts):
     t0 = clock_now()
-    for kv in a.set:
-        k, _, v = kv.partition("=")
-        try:
-            opts[k] = json.loads(v)
-        except ValueError:
-            opts[k] = v
+    # --set: the run's settings (haslam.settings), checked against the modules that declare them and read by each of
+    # them whatever options dict reaches it; a key no module declares is an error, not a silent no-op
+    from haslam import settings as S
+    try:
+        S.use(a.set)
+    except S.SettingError as e:
+        rep = dict(status="error", error=str(e))
+        print(json.dumps(rep), flush=True)
+        if a.report:
+            with open(a.report, "w") as f:
+                f.write(json.dumps(rep) + "\n")
+        return 2
     try:
         rep = run(opts)
     except Exception as e:  # report and fail cleanly; haslambench records the log
         import traceback
         traceback.print_exc()
         rep = dict(status="error", error=f"{type(e).__name__}: {e}")
+    # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
+    rep.setdefault("hazards", []).extend(S.notices())
     from haslam.board_hazards import finish
     finish(rep, a.output, a.input, kind="route", mode=a.recheck, deadline=t0 + float(a.time) + RECHECK_GRACE_S,
            log=lambda m: print(f"[haslam.route] {m}", file=sys.stderr, flush=True))

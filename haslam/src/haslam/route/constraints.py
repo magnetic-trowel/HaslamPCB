@@ -324,6 +324,12 @@ DEFAULTS = dict(
                                    # (3 mm): a width source other than the net class, for boards whose classes
                                    # were never sized for current (width-beyond-class, 2026-11-29). 0: off (class
                                    # widths as before). 3 = power_copper's current_margin.
+    width_drop=1,                  # routing (plan): 1 sizes each rail the placer's distribution term prices
+                                   # (haslam.physics.distribution.rail_widths: the evaluator's DC plan, rail chains
+                                   # through series parts) for its drop budget on this placement: one current density
+                                   # dV / (R_s L_max) in all its nets, at least the heat width; within its rule limits
+                                   # and power_copper's current_cap. 0: off. On by default since pdist-pd4 (routed
+                                   # rail drop x0.35, failing rail nets 53 -> 19 on 71 boards).
     width_role_floor=0.0,          # routing (plan): > 0 plans every rail, ground and switch node (haslam.circuit.brief
                                    # roles) at least this x its class width, within its rule limits: corpus humans draw
                                    # power nets at a median 1.5x (quartiles 1.0, 2.5) their class width
@@ -431,6 +437,9 @@ DEFAULTS = dict(
     power_pull="off",              # the placer's converter power terms (haslam.physics.priors.Knobs.power_pull): "bulk"
                                    # (bulk caps to their converter), "i2r" (I^2 R of its DC hops), "both", "off";
                                    # experiment plx-bulk-pull (obd-solar FRICTION #54)
+    distribution=1,                # 1: the placer's distribution term (haslam.physics.distribution): rail copper for
+                                   # the drop budget, sum of I d^2 against the free width's reach (PD1). On by
+                                   # default since pdist-pd4; 0: off.
 )
 
 
@@ -448,11 +457,18 @@ def board_severities(board_path):
 
 
 def setting(name, board_path=None, opts=None):
-    """One of our own limits (DEFAULTS): the project's HASLAM_<NAME> text variable, else opts[name],
-    else the default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where
-    the default is one too (a word for a numeric limit is skipped)."""
+    """One of our own limits (DEFAULTS): the run's override (haslam.settings: --set on the command line, whichever
+    options dict reached this caller), else the project's HASLAM_<NAME> text variable, else opts[name], else the
+    default. Numbers come back as floats; a word (plane_strict_share "odd") as it is, where the default is one too
+    (a word for a numeric limit is skipped)."""
+    from haslam.settings import notice, overrides
+    run = overrides("").get(name)
     tv = (_project(board_path).get("text_variables") or {}).get("HASLAM_" + name.upper()) if board_path else None
-    for v in (tv, (opts or {}).get(name)):
+    if run is not None and tv not in (None, "") and str(tv) != str(run):
+        notice("setting_overrides_kicad_project", f"--set {name}={run} is used instead of the board project's "
+               f"HASLAM_{name.upper()}={tv} (.kicad_pro text variable)", objects=[Path(board_path).name],
+               evidence=dict(setting=name, run=run, project=tv))
+    for v in (run, tv, (opts or {}).get(name)):
         if v in (None, ""):
             continue
         try:
@@ -603,6 +619,26 @@ def current_widths(board_path, opts, copper):
     return {n: {l: min(cap, PC.ipc_width(margin * a, external=l in outer)) for l in copper} for n, a in amps.items()}
 
 
+def drop_widths(board_path, opts, copper):
+    """{net: {layer: mm}}: the drop width of each rail the distribution term prices (width_drop), {} when off."""
+    if not float(setting("width_drop", board_path, opts)) or board_path is None:
+        return {}
+    from . import power_copper as PC
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.circuit.brief import build
+        from haslam.physics.distribution import rail_widths
+        from haslam.physics.place_terms import Terms
+        from haslam.physics.priors import Knobs
+        board = load(board_path)
+        T = Terms(board, build(board), knobs=Knobs(distribution=True, jit='off'))
+        need = rail_widths(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
+    except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+        return {}
+    cap = PC.DEFAULTS["current_cap"]
+    return {n: {l: min(cap, w) for l in copper} for n, w in need.items()}
+
+
 def role_nets(board_path, opts):
     """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
     width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
@@ -634,6 +670,19 @@ def _current_width(w, mn, mx, need):
     return max(w, fit(w2, mn, mx) or w2)
 
 
+WIDTH_SETTINGS = ("width_current_margin", "width_role_floor")   # the limits that can draw a net wider than its class
+
+
+def _width_notice(net, layer, netclass, w, w2, board_path, opts):
+    """A net drawn wider than its KiCad net class asks: done as the settings say, and said (haslam.settings.notice)."""
+    from haslam.settings import notice
+    why = ", ".join(f"{k}={setting(k, board_path, opts):g}" for k in WIDTH_SETTINGS
+                    if setting(k, board_path, opts) != DEFAULTS[k]) or "a width setting"
+    notice("setting_overrides_kicad_net_class", f"net {net}: tracks planned {w2:.3g} mm wide on {layer}, wider than "
+           f"its KiCad net class {netclass!r} ({w:.3g} mm), by {why}", objects=[net],
+           evidence=dict(net=net, layer=layer, netclass=netclass, class_mm=w, planned_mm=w2))
+
+
 def plan(info, board_path, opts=None):
     """The routing plan for a board (see the module docstring)."""
     opts = dict(opts or {})
@@ -651,6 +700,8 @@ def plan(info, board_path, opts=None):
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
+    for n, ws in drop_widths(board_path, opts, cu).items():
+        by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
     for net in nets:
@@ -669,6 +720,7 @@ def plan(info, board_path, opts=None):
                 w2 = _current_width(w, mn, mx, need)
                 if w2 > w:
                     p.current_widths.setdefault(net, {})[l] = (w, w2)
+                    _width_notice(net, l, nc_name, w, w2, board_path, opts)
                 w = w2
             widths[l], wmin[l], wmax[l] = w, mn, mx
         D, d, ring = _via_choice(info, rb, net)

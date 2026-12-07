@@ -3,7 +3,7 @@
 """Board finishing after routing, before DRC and fabrication (KiCad's Python): dangling copper and reference text.
 
     $HASLAM_KICAD_WRAP python3 finish_board.py IN.kicad_pcb OUT.kicad_pcb [--silk-ref place|fab|hide|keep]
-        [--silk-value keep|fab|hide] [--keep-dangling] [--report FILE]
+        [--silk-value keep|fab|hide] [--keep-dangling] [--keep-locked] [--report FILE]
 
 The routers leave stubs (track_dangling; on switching nets they are antennas) and nothing placed reference text, so
 the obd-solar board had 12 dangling tracks, 115 silk_overlap and 47 silk_over_copper warnings (FRICTION.md #49).
@@ -13,7 +13,8 @@ OUT keeps IN's stem rules: the .kicad_pro/.kicad_dru beside IN are copied beside
    (CONNECTIVITY_DATA.TestTrackEndpointDangling(item, True), the same test KiCad's DRC reports as track_dangling /
    via_dangling; pcbnew's Python has no TRACKS_CLEANER) are deleted, round after round, as deleting one stub can leave
    the next segment of the stub dangling. An item is kept when deleting it would raise KiCad's unconnected count
-   (a stub that still joins something), and locked items are never touched.
+   (a stub that still joins something). Locked vias are never touched; a locked track segment is deleted on the same
+   test and logged (the pre-route copper locks its stubs too: the doorman-bus-gw test, 2026-12-05), unless --keep-locked.
 2. Reference text (--silk-ref; default place): every silkscreen reference KiCad's DRC flags (silk_overlap,
    silk_over_copper, silk_edge_clearance) moves to the nearest spot around its footprint's courtyard where its box
    clears every pad (by the board's silk clearance plus the pad's mask margin), every other silkscreen item and the
@@ -71,14 +72,24 @@ def flagged_refs(d):
 
 
 # ------------------------------------------------------------------------------------------------ dangling copper
-def remove_dangling(board, log):
+def deletable(t, keep_locked=False):
+    """A dangling candidate: any unlocked track or via; a locked track segment too unless keep_locked (a locked via
+    is a stitching or thermal via someone placed on purpose, and stays). The pre-route copper locks its stubs as well,
+    and a locked 0.41 mm GND stub failed doorman-bus-gw's warnings gate (2026-12-05 test); the trial in
+    remove_dangling still keeps any item whose removal would open a connection."""
+    if not t.IsLocked():
+        return True
+    return not keep_locked and t.GetClass() in ("PCB_TRACK", "PCB_ARC")
+
+
+def remove_dangling(board, log, keep_locked=False):
     """Delete what KiCad's connectivity calls dangling, round by round; returns the deleted items' records and the
     flagged ones kept because deleting them would split their net."""
     removed, kept = [], set()
     for _ in range(50):
         board.BuildConnectivity()
         conn = board.GetConnectivity()
-        cands = [t for t in board.GetTracks() if t.m_Uuid.AsString() not in kept and not t.IsLocked()
+        cands = [t for t in board.GetTracks() if t.m_Uuid.AsString() not in kept and deletable(t, keep_locked)
                  and conn.TestTrackEndpointDangling(t, True)][:AWAY_SLOTS]
         if not cands:
             break
@@ -87,7 +98,8 @@ def remove_dangling(board, log):
             rec = dict(uuid=t.m_Uuid.AsString(), kind="via" if t.GetClass() == "PCB_VIA" else "track",
                        net=t.GetNetname(), layer=t.GetLayerName(),
                        length_mm=round(pcbnew.ToMM(t.GetLength()), 4) if t.GetClass() != "PCB_VIA" else 0.0,
-                       at=[round(pcbnew.ToMM(t.GetStart().x), 4), round(pcbnew.ToMM(t.GetStart().y), 4)])
+                       at=[round(pcbnew.ToMM(t.GetStart().x), 4), round(pcbnew.ToMM(t.GetStart().y), 4)],
+                       locked=bool(t.IsLocked()))
             # a trial without deleting (re-adding a removed item breaks pcbnew's Python wrappers, and an item on no
             # net gets its net back from what it touches): the item moved off the board, apart from every other
             # one moved, touches nothing. KiCad's unconnected count then rises by 1 for the item alone out there,
@@ -105,6 +117,9 @@ def remove_dangling(board, log):
             else:                                  # stays away for the next trials of this round
                 gone.append(t)
                 removed.append(rec)
+                if rec["locked"]:
+                    log(f"dangling: deleted locked {rec['kind']} {rec['uuid']} [{rec['net']}] {rec['layer']} "
+                        f"{rec['length_mm']} mm at {rec['at']} (its removal opens no connection)")
         for t in gone:
             board.Delete(t)
     return removed, sorted(kept)
@@ -218,6 +233,9 @@ def main(argv=None):
     ap.add_argument("--silk-ref", default="place", choices=("place", "fab", "hide", "keep"))
     ap.add_argument("--silk-value", default="keep", choices=("keep", "fab", "hide"))
     ap.add_argument("--keep-dangling", action="store_true", help="do not delete dangling tracks and vias")
+    ap.add_argument("--keep-locked", action="store_true",
+                    help="never delete a locked track (default: a locked dangling track segment whose removal opens "
+                         "no connection is deleted and logged; locked vias always stay)")
     ap.add_argument("--report")
     a = ap.parse_args(argv)
     src, out = Path(a.input).resolve(), Path(a.output).resolve()
@@ -244,7 +262,7 @@ def main(argv=None):
         board = pcbnew.LoadBoard(str(ref_in))
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())   # connectivity through pours, as DRC sees it
         if not a.keep_dangling:
-            removed, kept = remove_dangling(board, log)
+            removed, kept = remove_dangling(board, log, keep_locked=a.keep_locked)
             rep["dangling_removed"], rep["dangling_kept"] = removed, kept
             flagged0 = {i["uuid"] for v in d0.get("violations") or [] if v["type"] in ("track_dangling", "via_dangling")
                         for i in v["items"]}

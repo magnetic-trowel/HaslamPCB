@@ -109,14 +109,24 @@ def rule_area(k):
 LAYOUT_KEYS = ("cuts", "slots", "zones", "areas", "seed_area")
 
 
-def wants_board_json(spec, hand):
-    """Whether the build writes board.json for this board spec (BoardSpec.board_json; None: a hand board.json, or
-    the layout geometry only boardgeom reads)."""
+def wants_board_json(spec, hand, design=None):
+    """Whether the build writes board.json for this board spec (BoardSpec.board_json; None: a hand board.json, the
+    layout geometry only boardgeom reads, or d.place.fixed parts, which only board.json carries to sch_to_board:
+    dcdc-50v-buck's fixed connectors and holes got no board.json and `pipeline.py board` failed, 2026-12-05 test)."""
     if spec is None:
         return bool(hand)
     if spec.board_json is not None:
         return bool(spec.board_json)
-    return bool(hand) or any(getattr(spec, k) for k in LAYOUT_KEYS)
+    return bool(hand) or any(getattr(spec, k) for k in LAYOUT_KEYS) or bool(design is not None and fixed_refs(design))
+
+
+def fixed_refs(design):
+    """Refs of the parts d.place.fixed pins that only board.json can carry: not mounting holes, which `holes=` states
+    (prius-solar-mppt, written in the older y-up frame, fixes its mounting-hole parts; that alone must not write a
+    board.json sch_to_board would read mirrored)."""
+    parts = {p.ref: p for p in design.all_parts() if p.ref}
+    return [r["obj"] for r in design.place.resolve() if r["kind"] == "fixed"
+            and getattr(parts.get(r["obj"]), "defn", None) is not None and parts[r["obj"]].defn.category != "mechanical"]
 
 
 def board_json(design, board=None, notes=None):
@@ -184,6 +194,8 @@ def board_json(design, board=None, notes=None):
         out["zones"] = zones
     if spec.seed_area:
         out["seed_area"] = list(spec.seed_area)
+    if spec.outline_required:
+        out["outline_required"] = spec.outline_required
     if keepouts:
         out["keepouts"] = keepouts
     st = {}
@@ -257,7 +269,15 @@ def write(design, design_dir, outdir, add):
     hand = json.loads(hand_path.read_text()) if hand_path and hand_path.exists() else {}
     names = design.board_names() or ([design.board_spec.name] if design.board_spec else [])
     first = {}
-    if names and not wants_board_json(design.boards.get(names[0]) or design.board_spec, hand):
+    spec0 = design.boards.get(names[0]) or design.board_spec if names else None
+    if names and not wants_board_json(spec0, hand, design):
+        if spec0 is not None and spec0.holes and spec0.board_json is None:
+            # holes alone: designs written before boardgeom gave them y up, which board.json would mirror
+            add("board.no_board_json", "info",
+                f"out/board.json not written: the board declares only an outline and holes (no zones, cuts, areas, "
+                f"seed_area, or d.place.fixed of a part other than a mounting hole), which older designs gave y up. sch_to_board.py (`pipeline.py board`) "
+                f"needs it: set d.board(..., board_json=True) once the holes are in KiCad's frame (origin top-left, y "
+                f"down), or board_json=False to silence this", [])
         return first          # older designs: their frame may be y-up (BoardSpec.board_json)
     for i, name in enumerate(names):
         notes = []
@@ -285,6 +305,49 @@ def write(design, design_dir, outdir, add):
         if i == 0:
             first = merged
     return first
+
+
+# ------------------------------------------------------------------------------- ground pour on a switching board
+POWER_SWITCH_A = 0.5     # a "switching" net carrying at least this (A) is a power switch node, not a relay coil
+
+
+def switching_sources(design):
+    """What makes the board a switching-power board: converter cells (d.converter / d.haslam.cell) and power
+    switch nets (kind "switching", i_max >= POWER_SWITCH_A). [names]"""
+    out = sorted({cid.split(":")[-1] for cid in design.haslam.cells})
+    out += sorted(n.name for n in design.all_nets() if n.pins and n.kind == "switching"
+                  and (n.i_max or 0) >= POWER_SWITCH_A and n.name not in out)
+    return out
+
+
+def check_ground_pour(design, geometry, add):
+    """`layout.no_ground_pour` (error, waivable): a board with a switching converter and no copper zone on a ground
+    net, neither in d.board(zones=...) nor in board.json. sch_to_board pours only the zones it is given, so GND is
+    routed as tracks: dcdc-50v-buck (2026-12-05 test) got to physics with its regulator's exposed pad spreading heat
+    into nothing (Tj 195-209 C against 150 C) and 1.3 V of feedback pickup with no return plane, and no stage before
+    physics said so."""
+    if not design.boards:
+        return
+    src = switching_sources(design)
+    if not src:
+        return
+    from .emit.project import kicad_net_name
+    grounds = [n for n in design.all_nets() if n.pins and n.kind == "ground"]
+    names = {x for n in grounds for x in (n.name, kicad_net_name(n), kicad_net_name(n).lstrip("/"))} or {"GND"}
+    zones = [z for spec in design.boards.values() for z in (spec.zones or [])] + list((geometry or {}).get("zones") or [])
+    if any(str(z.get("net", "")) in names for z in zones):
+        return
+    gnd = sorted({n.name for n in grounds})[:3] or ["GND"]
+    spec = design.board_spec
+    layer = "B.Cu" if (spec.layers or 2) <= 2 else "In1.Cu"
+    add("layout.no_ground_pour", "error",
+        f"switching converter ({', '.join(src[:4])}{' ...' if len(src) > 4 else ''}) on a {spec.layers or 2}-layer "
+        f"board with no ground pour: no zone on {'/'.join(gnd)} in d.board(zones=...) or board.json, so the board gets "
+        f"ground as tracks: no heat spreading for an exposed pad, no return plane under the hot loop and feedback "
+        f"node (dcdc-50v-buck reached Tj 200 C and 1.3 V of FB pickup in physics). Declare one, e.g. "
+        f"d.board(..., zones=[{{\"net\": \"{gnd[0]}\", \"layer\": \"{layer}\", \"name\": \"{gnd[0]}_POUR\"}}]) "
+        f"(whole board; \"rect\" or \"area\" for part of it), or d.waive('layout.no_ground_pour', ...) with the reason",
+        gnd)
 
 
 # ------------------------------------------------------------------------------- F22: compass bands vs cut-outs

@@ -26,6 +26,7 @@ Joint use (the month plan's joint loop):
   returns the modules to re-tweak.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import json
@@ -97,6 +98,15 @@ DEFAULTS = dict(
     tighten_gate=True,     # KiCad's DRC on the tightened copper; errors naming it restore it (Session.tighten_gate)
     tighten_pours="hold",  # other nets' fills (KiCad's refill with the critical copper) when known: "hold"
                            # (obstacles; copper stays in its knockout) or "refill" (ignored, as the grid router)
+    # read further down with these defaults; declared so a run's --set can name them (haslam.settings)
+    rails_joint="auto",      # the joint loop's rail routing mode (critical_rails.route_rails mode; "none": no rails)
+    rail_complete_mm=None,   # rails: join the net's other pads within this reach (None: complete_mm)
+    keep_escapes=True,       # module hops keep the escape boxes of dense parts free
+    dense_ic_pins=10 ** 6,   # an IC with this many pins or more is dense (module hop routing)
+    no_corridors=False,      # the grid space builds no corridors
+    pour_links=False,        # the grid space links pour pieces
+    width_min_mm=None,       # module copper width bounds (None: the rules')
+    width_max_mm=None,
 )
 
 
@@ -137,14 +147,14 @@ class Session:
     def __init__(self, board_path, brief=None, info=None, opts=None, log=_log, board=None, terms=None):
         t0 = clock_now()
         self.path = Path(board_path).resolve()
-        self.opts = {**DEFAULTS, **(opts or {})}
+        self.opts = _settings.merge("critical", DEFAULTS, opts)
         if "intent_source" not in self.opts:
             # the board's own intent file, as critical_cli reads it: every caller (the joint loop's module
             # stage too) sizes copper by the same stated requirements, bounds and knobs; given opts win
             from haslam.intent.facts import for_board
             doc = for_board(self.path)[0]
             if doc:
-                self.opts = {**DEFAULTS, **intent_opts(doc), **(opts or {}), "intent_source": "board"}
+                self.opts = {**_settings.merge("critical", DEFAULTS, opts, intent_opts(doc)), "intent_source": "board"}
         self.log = log
         self.board = board or load(self.path)
         if brief is None:

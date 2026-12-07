@@ -11,7 +11,8 @@ only after hours in the queue:
   axis, so a side neighbour sits `|offset| - w/2 - its half width` from the track's edge.
 - `rules.pad_gap` (error): two pads of one footprint closer than their nets' clearance, unless the part is
   one that bridges spaced domains (the .kicad_dru exempts its own pads: its package sets that spacing).
-- `layout.density` (warning above DENSITY_WARN on two layers): courtyard area against board area.
+- `layout.density` (warning above DENSITY_WARN on two layers): courtyard area against board area; a courtyard
+  over BODY_RATIO times the part's body holds a clearance (an antenna keep-out) and the body counts instead.
 - `check_relations`: every placement relation written for haslam against board.json's fixed parts and the
   footprints' courtyards and pads, measured as haslam measures (pad to pad for a pin or a decap, else the
   courtyard gap; on_edge: courtyard to edge). A relation whose sides are all fixed is dropped (already
@@ -107,6 +108,75 @@ def footprint_geometry(path, unnamed=False):
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         bbox = (min(xs), min(ys), max(xs), max(ys))
     return pads, bbox
+
+
+BODY_MARGIN_MM = 0.25   # IPC-7351 courtyard excess (nominal density level) around a body and its pads
+BODY_RATIO = 2.5        # a courtyard larger than this times the body (+ margin) ...
+BODY_OVERHANG_MM = 3.0  # ... and reaching this far past it on some side holds a clearance, not the part
+
+
+@functools.lru_cache(maxsize=None)
+def footprint_body(path):
+    """The part's own extent: the bounding box of its F.Fab outline and copper pads, (x0, y0, x1, y1) or None."""
+    node = sexpr.loads(open(path).read())
+    pts = []
+    for it in node:
+        if not isinstance(it, list) or not it:
+            continue
+        if it[0] == "pad":
+            layers = sexpr.find(it, "layers") or []
+            if not any(str(x).endswith(".Cu") for x in layers[1:]):
+                continue
+            at = sexpr.find(it, "at") or ["at", 0, 0]
+            size = sexpr.find(it, "size") or ["size", 0, 0]
+            rot = _num(at[3]) if len(at) > 3 else 0.0
+            hx, hy = Pad("", 0, 0, _num(size[1]), _num(size[2]), rot, True).extents()
+            pts += [(_num(at[1]) - hx, _num(at[2]) - hy), (_num(at[1]) + hx, _num(at[2]) + hy)]
+        elif it[0] in ("fp_line", "fp_rect", "fp_poly", "fp_circle", "fp_arc"):
+            layer = sexpr.find(it, "layer")
+            if not layer or str(layer[1]) != "F.Fab":
+                continue
+            for key in ("start", "end", "mid"):
+                p = sexpr.find(it, key)
+                if p:
+                    pts.append((_num(p[1]), _num(p[2])))
+            poly = sexpr.find(it, "pts")
+            if poly:
+                pts += [(_num(x[1]), _num(x[2])) for x in poly[1:] if isinstance(x, list) and x[0] == "xy"]
+            if it[0] == "fp_circle":
+                c, e = sexpr.find(it, "center"), sexpr.find(it, "end")
+                if c and e:
+                    r = math.hypot(_num(e[1]) - _num(c[1]), _num(e[2]) - _num(c[2]))
+                    pts += [(_num(c[1]) - r, _num(c[2]) - r), (_num(c[1]) + r, _num(c[2]) + r)]
+    if not pts:
+        return None
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def placed_area(path):
+    """(area mm2, how) a part takes on the board for density: its courtyard, or its body plus BODY_MARGIN_MM when
+    the courtyard is over BODY_RATIO times that and reaches over BODY_OVERHANG_MM past the body on some side.
+    KiCad's RF_Module:ESP32-S3-WROOM-1 courtyard holds Espressif's antenna clearance, 48 x 41 mm (15 mm past the
+    module on three sides) around an 18 x 25.5 mm module: 99 % density on doorman-bus-gw (2026-12-05 test). That
+    clearance overhangs the board edge or lies under other parts' keep-outs, so it is not area the parts compete
+    for. An ordinary courtyard is the body plus IPC-7351's 0.1-0.5 mm excess; a mounting hole's (the screw head,
+    1.6-2.4 mm past the hole, 3.4-3.6x its area) and a solder jumper's (1 mm, 3x) are real occupied area and stay
+    counted, which is why both conditions are needed. how: "courtyard", "body" (with the courtyard's area for the
+    finding) or "none"."""
+    _, cy = footprint_geometry(path)
+    body = footprint_body(path)
+    ba = None
+    if body:
+        m = BODY_MARGIN_MM
+        ba = (body[2] - body[0] + 2 * m) * (body[3] - body[1] + 2 * m)
+    if cy:
+        ca = (cy[2] - cy[0]) * (cy[3] - cy[1])
+        over = max(body[0] - cy[0], body[1] - cy[1], cy[2] - body[2], cy[3] - body[3]) if body else 0.0
+        if ba and ca > BODY_RATIO * ba and over > BODY_OVERHANG_MM:
+            return ba, ("body", ca)
+        return ca, ("courtyard", ca)
+    return 0.0, ("none", 0.0)
 
 
 MIN_DRILL_MM = 0.3      # JLCPCB standard 1-2 layer: smallest plated hole (via) without the extra-cost process
@@ -229,28 +299,69 @@ def board_minimums(design, fplibs):
     return t, c, why
 
 
-def check(design, fplibs, netclasses, pair_mm, bridging, add):
+def _range(n):
+    v = getattr(n, "v", None)
+    if isinstance(v, (tuple, list)) and len(v) >= 2:
+        return f"{v[0]:g}..{v[-1]:g} V" if v[0] != v[-1] else f"{v[0]:g} V"
+    return f"{v:g} V" if isinstance(v, (int, float)) else "no range"
+
+
+def check(design, fplibs, netclasses, pair_mm, bridging, add, pair_v=None):
     """Run the layout checks; `add(check, severity, message, objects)` records a finding.
 
     netclasses: emit.project.NetClasses (classes and the net -> class map); pair_mm: {frozenset of two KiCad net
-    names: functional clearance mm}; bridging: refs whose own pads the .kicad_dru exempts."""
+    names: functional clearance mm}; bridging: refs whose own pads the .kicad_dru exempts; pair_v: {same key: the
+    pair's worst volts} (named in the finding)."""
     from .emit.project import kicad_net_name
     bs = design.board_spec
     min_track, min_clear, _ = board_minimums(design, fplibs)
     cls_clear = {c["name"]: c["clearance"] for c in netclasses.classes.values()}
+    cls_by_name = {c["name"]: c for c in netclasses.classes.values()}
+    net_by_kicad = {kicad_net_name(n): n for n in design.all_nets()}
+    pair_v = pair_v or {}
 
     def clearance(na, nb):
         ca = cls_clear.get(netclasses.assign.get(na), min_clear)
         cb = cls_clear.get(netclasses.assign.get(nb), min_clear)
         return max(ca, cb, min_clear, pair_mm.get(frozenset((na, nb)), 0.0))
 
+    def because(na, nb, c):
+        """What set clearance c between KiCad nets na and nb: the functional rule's own pair or the net class's
+        worst in-domain pair, with their voltage ranges (the doorman-bus-gw test, 2026-12-05: 102 errors named no
+        pair, and a 30.7 V switch node had widened a whole class past the IPC-2221B 30 V step)."""
+        key = frozenset((na, nb))
+        if pair_mm.get(key, 0.0) >= c - 1e-9 and c > min_clear:
+            v = pair_v.get(key)
+            a, b = net_by_kicad.get(na), net_by_kicad.get(nb)
+            return (f"set by the functional rule {na} ({_range(a)}) to {nb} ({_range(b)})"
+                    + (f", {v:.4g} V apart" if v is not None else "") + " (IPC-2221B)")
+        for n in (na, nb):
+            cls = cls_by_name.get(netclasses.assign.get(n))
+            if cls and cls["clearance"] >= c - 1e-9 and c > min_clear and cls.get("set_by"):
+                x, y, v = cls["set_by"]
+                return (f"set by net class {cls['name']}'s worst pair {kicad_net_name(x)} ({_range(x)}) to "
+                        f"{kicad_net_name(y)} ({_range(y)}), {v:.4g} V apart (IPC-2221B)")
+        return "the board minimum clearance"
+
+    def advice(c):
+        if c <= min_clear:
+            return "Lower the board minimums or use a coarser-pitch part"
+        step = (", and its 0.1 -> 0.6 mm step above 30 V (external, uncoated) fails fine-pitch pins"
+                if abs(c - 0.6) < 1e-9 else "")
+        return ("If that voltage is a transient (a surge or load dump a clamp limits), state the nets' working "
+                f"voltage in v= and leave the transient to the clamp: IPC-2221B spaces working voltage{step}. Else "
+                "lower the board minimums or move the rule")
+
     area = 0.0
+    by_body = []            # (ref, courtyard mm2, counted mm2): a courtyard holding a clearance (placed_area)
     for p in design.all_parts():
         if not p.on_board or not p.defn.footprint or not fplibs or not fplibs.has(p.defn.footprint):
             continue
         pads, bbox = footprint_geometry(str(fplibs.path(p.defn.footprint)))
-        if bbox:
-            area += (bbox[2] - bbox[0]) * (bbox[3] - bbox[1])
+        a, (how, ca) = placed_area(str(fplibs.path(p.defn.footprint)))
+        area += a
+        if how == "body":
+            by_body.append((p.ref, ca, a))
         net_of = {num: kicad_net_name(n) for num, n in p.conn.items()}
         live = [q for q in pads if q.number in net_of]
         reported = set()
@@ -264,14 +375,15 @@ def check(design, fplibs, netclasses, pair_mm, bridging, add):
                     reported.add(key)
                     add("rules.pad_gap", "error",
                         f"{p.ref} pads {a.number} ({net_of[a.number]}) and {b.number} ({net_of[b.number]}) are "
-                        f"{_gap(a, b):.3f} mm apart; their nets need {c:g} mm (net classes or a functional "
-                        f"rule): the footprint itself fails DRC", [p.ref])
+                        f"{_gap(a, b):.3f} mm apart; their nets need {c:g} mm, "
+                        f"{because(net_of[a.number], net_of[b.number], c)}: the footprint itself fails DRC. "
+                        f"{advice(c)}", [p.ref])
                 room = _escape_room(a, b, min_track) if a.smd else None
                 if room is not None and room + 1e-6 < c:
                     add("rules.pin_escape", "error",
                         f"{p.ref}.{a.number} ({net_of[a.number]}) cannot be left by a {min_track:g} mm track: it "
-                        f"passes {room:.3f} mm from pad {b.number} ({net_of[b.number]}), which needs {c:g} mm. "
-                        f"Narrow the nets' voltage ranges, lower the board minimums, or move the rule", [p.ref])
+                        f"passes {room:.3f} mm from pad {b.number} ({net_of[b.number]}), which needs {c:g} mm, "
+                        f"{because(net_of[a.number], net_of[b.number], c)}. {advice(c)}", [p.ref])
     spec_area = None
     if bs and bs.width_mm and bs.height_mm:
         spec_area = bs.width_mm * bs.height_mm
@@ -282,9 +394,16 @@ def check(design, fplibs, netclasses, pair_mm, bridging, add):
         dens = area / spec_area
         limit = DENSITY_WARN.get(bs.layers, DENSITY_WARN_MULTI)
         sev = "warning" if dens > limit else "info"
+        body = ""
+        if by_body:
+            body = (f"; counted by body (F.Fab and pads + {BODY_MARGIN_MM:g} mm), not courtyard, where the courtyard "
+                    f"is over {BODY_RATIO:g}x it and reaches over {BODY_OVERHANG_MM:g} mm past it (a clearance, e.g. "
+                    f"an antenna keep-out, not area the parts compete for): "
+                    + ", ".join(f"{r} {ca:.0f} -> {a:.0f} mm2" for r, ca, a in by_body[:6])
+                    + (" ..." if len(by_body) > 6 else ""))
         add("layout.density", sev,
             f"courtyards {area:.0f} mm2 on {spec_area:.0f} mm2 of board: {dens:.0%} (warn above {limit:.0%} on "
-            f"{bs.layers} layers); a board above it rarely routes without hand work", [])
+            f"{bs.layers} layers); a board above it rarely routes without hand work{body}", [r for r, _, _ in by_body])
     return area, spec_area
 
 

@@ -60,6 +60,9 @@ class BoardSpec:
     zones: list = field(default_factory=list)      # pours [{"net", "layer", "name", "rect" | "area": rule-area name}]
     areas: dict = field(default_factory=dict)      # named rule areas, no restriction: {"NAME": (x0, y0, x1, y1)}
     seed_area: tuple = None                        # where unplaced parts start (x0, y0, x1, y1)
+    # the outline is a requirement (True, or the reason, e.g. "REQ-4: fits the 50 x 35 mm enclosure"): board.json
+    # "outline_required"; the size stage then tries only this outline (pipeline.py size)
+    outline_required: object = None
     # fab minimums written to the board setup (.kicad_pro rules); the clearance is also the floor of every net
     # class (default 0.2 mm). Fine-pitch parts (0.5 mm) need less than KiCad's 0.2 mm defaults to escape
     min_track_mm: float = None

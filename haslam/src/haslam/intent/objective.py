@@ -544,6 +544,15 @@ def _questions(ev, intent, obs, rows):
         qs.append(dict(id="Q-cables", ask=f"Which of {', '.join(conns)} carry cables in use, and how long? "
                        "(environment.cables: [{connector, length_m}]); until then cable emissions are not judged.",
                        schema={"type": "array"}))
+    # converter stages the DC plan ran at an assumed load (haslam.excite.dc.assumed_load_questions): first, each by
+    # name, with the value, its basis (fraction x the weakest part's rating, the role) and the facts key to state
+    for q in sorted([q for q in ev.get("questions", []) if q.get("kind") == "assumed_load"], key=lambda q: q["cell"]):
+        qs.append(dict(id=f"Q-load-{q['cell']}", kind="assumed_load", ask=q["ask"], field=q["field"], also=q.get("also"),
+                       assumed_A=q["assumed_A"], band_A=q.get("band_A"), basis=q.get("basis"), role=q.get("role"),
+                       rating_A=q.get("rating_A"), priority=q.get("priority"),
+                       schema={"oneOf": [{"type": "number", "minimum": 0},
+                                         {"type": "array", "items": {"type": "number", "minimum": 0},
+                                          "minItems": 2, "maxItems": 2}]}))
     # connector exports the DC plan assumed at 1 % of their rating (haslam.excite.dc.export_questions): each one
     # asked by name, likely-different ones first; they never block, the assumed value stands until answered
     ex = [q for q in ev.get("questions", []) if q.get("kind") == "export_current"]
@@ -559,7 +568,7 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") != "export_current"][:8]:
+    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load")][:8]:
         qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", ask=f"{q['subject']} {q['name']}: is it known? "
                        f"(assumed {q['lo']:.3g}..{q['hi']:.3g} {q['unit']}; {q['basis'][:80]})",
                        schema={"type": "number"}))

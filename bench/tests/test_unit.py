@@ -7,6 +7,7 @@ import io
 import json
 import lzma
 import os
+import shlex
 import shutil
 import struct
 import subprocess
@@ -938,6 +939,25 @@ def test_sandbox_hides_run_and_its_sockets(tmp_path, monkeypatch):
     assert "--unshare-net" not in argv and "--unshare-net" in adapters.Sandbox().wrap(["true"], tmp_path, "m")
 
 
+def test_sandbox_keeps_apptainer_off_the_hosts_resolv_conf(tmp_path, monkeypatch):
+    """The jail's /run is private and shows only resolv.conf's target; Apptainer would mount that file's directory
+    (/run/systemd/resolve) and fail, so no KiCad step could start. The jail tells it to keep its image's own file,
+    adding to (not replacing) what the caller asked it not to mount."""
+    monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
+    monkeypatch.delenv("APPTAINER_NO_MOUNT", raising=False)
+    assert _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m"))["APPTAINER_NO_MOUNT"] == "/etc/resolv.conf"
+    env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m", dict(APPTAINER_NO_MOUNT="tmp,/etc/resolv.conf")))
+    assert env["APPTAINER_NO_MOUNT"] == "tmp,/etc/resolv.conf"
+
+
+@pytest.mark.skipif(not (shutil.which("bwrap") and os.environ.get("HASLAM_KICAD_WRAP")), reason="needs bwrap and KiCad's wrapper")
+def test_sandbox_starts_kicads_container(tmp_path):
+    """End to end: KiCad's container (HASLAM_KICAD_WRAP) starts inside the jail (it did not, from #209 to this fix)."""
+    argv = adapters.Sandbox().wrap([*shlex.split(os.environ["HASLAM_KICAD_WRAP"]), "true"], tmp_path, "m")
+    r = subprocess.run(argv, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr[-500:]
+
+
 def test_sandbox_gives_the_method_only_the_allowed_environment(tmp_path, monkeypatch):
     monkeypatch.setattr(shutil, "which", lambda n: "/usr/bin/" + n)
     for k, v in dict(ANTHROPIC_API_KEY="secret", GH_TOKEN="secret", HASLAM_BUDGET="work", HASLAM_SANDBOX_HIDE="",
@@ -951,7 +971,7 @@ def test_sandbox_gives_the_method_only_the_allowed_environment(tmp_path, monkeyp
     assert all(any(fnmatch.fnmatchcase(k, p) for p in adapters.METHOD_ENV) for k in env)
     # an explicit env (the attempt's, with its deadline) is the one cut down
     env = _jail_env(adapters.Sandbox().wrap(["true"], tmp_path, "m", dict(HASLAM_DEADLINE="123", GH_TOKEN="x")))
-    assert env == dict(HASLAM_DEADLINE="123")
+    assert env == dict(HASLAM_DEADLINE="123", APPTAINER_NO_MOUNT="/etc/resolv.conf")
     d = adapters.Sandbox().describe()["env"]
     assert "HASLAM_DEADLINE" in d and "LC_ALL" in d and "GH_TOKEN" not in d and "secret" not in str(d)
     assert adapters.Sandbox(enabled=False).describe()["env"] is None
@@ -1098,3 +1118,21 @@ def test_repeated_sigterms_set_stop_without_deadlock(monkeypatch):
 def test_evaluator_files_are_untouched_by_the_stop_path():
     """tools.py is part of the DRC evaluator's identity (haslamres SCORER_PATHS): the stop path lives in stopping.py."""
     assert "STOP" not in (Path(tools.__file__)).read_text()
+
+
+def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path):
+    # A sandbox runs in a session of its own (bwrap --new-session): killing the command's group leaves it running,
+    # the launcher's reap gives up and its report misses that CPU. The tree's CPU read before the kill counts it.
+    pidf = tmp_path / "pid"
+    burn = f"import os, time\nopen({str(pidf)!r}, 'w').write(str(os.getpid()))\nt = time.process_time()\n" \
+           "while time.process_time() - t < 1.0: pass\ntime.sleep(60)\n"
+    tools.usage_take()
+    try:
+        with pytest.raises(subprocess.TimeoutExpired):
+            tools.run_measured(["sh", "-c", f"setsid {sys.executable} -c \"$0\" & sleep 60", burn], timeout=3)
+        assert tools.usage_take()["cpu_s"] > 0.8
+    finally:
+        try:
+            os.kill(int(pidf.read_text()), 9)
+        except (OSError, ValueError):
+            pass

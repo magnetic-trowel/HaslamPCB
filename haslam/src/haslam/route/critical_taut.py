@@ -30,6 +30,7 @@ arc_policy "keep45" skips the step: taut has no segment-only mode (every path it
 tangents and arcs), so the critical copper keeps its grid shape and the report says so.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import copy
@@ -151,7 +152,7 @@ def tighten(s, fills=None, opts=None, log=None):
     s.arcs). Returns the report: counters, physics before and after per module, rails'
     resistance, critical copper length and corners before and after, seconds."""
     t0 = clock_now()
-    o = {**DEFAULTS, **{k: v for k, v in (s.opts or {}).items() if k in DEFAULTS}, **(opts or {})}
+    o = _settings.merge("critical_taut", DEFAULTS, opts, {k: v for k, v in (s.opts or {}).items() if k in DEFAULTS})
     log = log or getattr(s, "log", None) or (lambda *a: None)
     tol = float(o["tighten_tol"])
     rep = dict(arc_policy=o["arc_policy"], tol=tol)

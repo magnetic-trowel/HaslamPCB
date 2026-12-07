@@ -56,6 +56,7 @@ HOP_DETOUR = {
     'decap': 0.125,
     'esd': 0.11,
     'crystal': 0.05,
+    'distribution': 0.125,     # rail hops: routed like decap rail hops (place-terms §2a), not measured apart
 }
 
 
@@ -76,6 +77,7 @@ class Knobs:
     jit: str = 'auto'             # 'auto' (numba when installed), 'on', 'off' (pure Python)
     power_pull: str = 'off'       # converter power terms (physics.build): 'bulk' (bulk caps to their converter), 'i2r'
     #                               (I^2 R of the converter's DC hops), 'both', 'off'; obd-solar FRICTION #54
+    distribution: bool = False    # place term (g): rail copper for the drop budget (haslam.physics.distribution)
 
     def detour(self, kind):
         """c of a structure kind's expected hop detour 1 + c sqrt(l) (see HOP_DETOUR)."""

@@ -42,6 +42,7 @@ and reports (c) as skipped (`finish_part_skipped`). The result is cached in the 
 code and options, unless a part was skipped or the gate stopped for time.
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
@@ -164,7 +165,7 @@ def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=N
     seconds, for the estimates. Returns a report: parts ran and skipped, entries kept and reverted
     per stage, DRC in and out, DRC runs, seconds per stage, hazards."""
     from . import stepcache
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("finish", DEFAULTS, opts)
     o["parts"] = tuple(o["parts"])
     inp = Path(input_path).resolve()
     project = Path(project).resolve() if project else inp

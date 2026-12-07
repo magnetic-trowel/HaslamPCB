@@ -270,7 +270,11 @@ def test_the_inductor_ripple_copper_loss_matches_a_hand_estimate(tmp):
     (ob,) = _obs(ev, "loss.copper_ac")
     R1 = ob["scope"]["R_eff_ohm"][0]
     assert 7e-3 < R1 < 12e-3
-    dI = 12.0 * 0.275 * 0.725 / (ob["scope"]["L_H"] * 1.1e6)
+    # the fixture states no load: the stage runs at its assumed load (haslam.excite.loads, 0.2 A), where the CCM ripple
+    # (0.46 A) exceeds 2 I: the inductor runs dry each period, its ripple the DCM triangle (physics.converter.inductor_ripple)
+    from haslam.physics.converter import inductor_ripple
+    I = next(r["typ"] for r in ev["ledger"] if str(r["subject"]).startswith("cell:") and r["name"] == "I_A")
+    dI = inductor_ripple(I, 12.0 * 0.275 * 0.725 / (ob["scope"]["L_H"] * 1.1e6))
     assert ob["values"][0] == pytest.approx(dI ** 2 / 12 * R1, rel=0.03)       # the harmonics add a little
     st = OB.evaluate(ev, {"terms": [{"id": "P1", "tier": "cost", "obs": "loss.copper", "rate": "1 mW_eq/mW", "why": "dc"}]})
     row = next(r for r in st["terms"] if r["id"] == "P1ac")
@@ -286,8 +290,10 @@ def test_the_hot_loop_loss_is_charged_at_the_turnoff_current(tmp):
     led = {r["name"]: r for r in ev["ledger"] if str(r.get("subject", "")).startswith("cell:")} \
         if isinstance(ev["ledger"], list) else {}
     I, f = led["I_A"]["typ"], led["f_sw_Hz"]["typ"]
-    dI = min(12.0 * 0.275 * 0.725 / (rp["scope"]["L_H"] * f), 2 * I)
-    assert lp["values"][0] == pytest.approx(0.5 * lp["scope"]["L_loop_H"] * (I + dI / 2) ** 2 * f, rel=1e-6)
+    from haslam.physics.converter import inductor_ripple, turnoff_current
+    # at the fixture's assumed load (0.2 A, haslam.excite.loads) the stage is in DCM: I_pk = sqrt(2 I dI_ccm)
+    I_pk = turnoff_current(I, inductor_ripple(I, 12.0 * 0.275 * 0.725 / (rp["scope"]["L_H"] * f)))
+    assert lp["values"][0] == pytest.approx(0.5 * lp["scope"]["L_loop_H"] * I_pk ** 2 * f, rel=1e-6)
     assert "I_pk" in lp["label"]
 
 

@@ -27,6 +27,7 @@ Store (default ~/haslam-baselines, $HASLAM_RESULTS): see tools/haslamres/README.
 """
 import argparse
 import csv
+import functools
 import gzip
 import hashlib
 import json
@@ -294,6 +295,23 @@ def command_template(m, tpl=None):
             if "{" + key + ":" + name + "}" in tpl:
                 tpl, ro = tpl.replace("{" + key + ":" + name + "}", str(val)), ro + [d, kv]
     return tpl, list(dict.fromkeys(ro))
+
+
+def check_arm_settings(commit, arm_sets):
+    """Every arm's --set pairs checked by the arm's own haslam (haslam.settings at `commit`, in its frozen checkout) before
+    anything is registered or queued: a misspelt or ambiguous key stops the sprint here, not as failed jobs."""
+    if not any(arm_sets):
+        return
+    d, venv = ensure_harness(commit, haslam=True)
+    if not (d / "haslam" / "src" / "haslam" / "settings.py").exists():
+        print(f"note: haslam at {commit[:7]} predates haslam.settings: --set keys are checked by the jobs only")
+        return
+    for pairs in arm_sets:
+        r = subprocess.run([str(venv / "bin" / "python"), "-m", "haslam.settings", *pairs], capture_output=True, text=True,
+                           cwd=d, env=dict(os.environ, PYTHONPATH=str(d / "haslam" / "src")))
+        if r.returncode:
+            raise SystemExit(f"refused: {r.stderr.strip() or r.stdout.strip()}\n"
+                             "Do this: fix the --set key (haslam.settings names the module options and limits).")
 
 
 def ensure_method_code(m):
@@ -1164,6 +1182,7 @@ def cmd_sprint(a):
     arms = [parse_arm(s) for s in a.arm or []] or [(None, [])]
     if len({n for n, _ in arms}) < len(arms):
         raise SystemExit("--arm: two arms with one name")
+    check_arm_settings(commit, [common + own for _, own in arms])
     attempts = a.attempts or c["attempts"]
     if not 1 <= attempts <= c["attempts"]:
         raise SystemExit(f"--attempts {attempts}: the control {a.control} stores seeds 0-{c['attempts'] - 1}")
@@ -1293,12 +1312,10 @@ def cgroup_cpu_s():
     return None
 
 
-def method_cpu_s(r):
-    """The method's CPU seconds of a run record: its own report (restart.py's work.cpu_s), else
-    haslambench's rusage, which is None for a sandboxed method whose rusage was lost (bwrap; under
-    1 % of a core over its wall time with a single process accounted), else the haslamq job
-    step's cgroup difference when that was recorded (an upper bound: it includes the scoring
-    that haslambench runs in the same step)."""
+def _own_cpu_s(r):
+    """A run record's CPU seconds from its own counts (restart.py's work.cpu_s, else haslambench's rusage), None when
+    there is none or it was lost: a sandboxed method under 1 % of a core over its wall time with a single process
+    accounted (bwrap; or a run killed at its deadline before haslambench read its tree)."""
     w = (r.get("work") or {}).get("cpu_s")
     if w:
         return w
@@ -1306,9 +1323,44 @@ def method_cpu_s(r):
     cpu, wall = mu.get("cpu_s"), r.get("runtime_s") or 0
     lost = (cpu is not None and (r.get("adapter_meta") or {}).get("sandboxed") and mu.get("processes", 1) <= 1
             and wall > 30 and cpu < 0.01 * wall)
-    if cpu is not None and not lost:
-        return cpu
-    return ((r.get("job_steps") or {}).get("run") or {}).get("cgroup_cpu_s")
+    return None if lost else cpu
+
+
+def method_cpu_s(r, siblings=None):
+    """The method's CPU seconds of a run record: its own count (_own_cpu_s), else its share of the haslamq job step's
+    cgroup difference. One job runs every method and attempt of a board it was given in that step, so the step's CPU
+    is theirs together: the share is the step's CPU less what the other runs of the job counted, split evenly over
+    the runs whose count was lost (an upper bound: the step also holds the scoring haslambench runs there).
+    siblings: the job's run records, else they are read from the board's runs (same haslamq job and step)."""
+    own = _own_cpu_s(r)
+    if own is not None:
+        return own
+    step = ((r.get("job_steps") or {}).get("run") or {}).get("cgroup_cpu_s")
+    if step is None:
+        return None
+    if siblings is None:
+        siblings = _job_runs(r.get("board"), r.get("haslamq_job"), step) if r.get("haslamq_job") else [r]
+    if not any(x.get("run") == r.get("run") for x in siblings):
+        siblings = [*siblings, r]
+    counted = [_own_cpu_s(x) for x in siblings]
+    known = sum(c for c in counted if c is not None)
+    lost = sum(1 for c in counted if c is None)
+    return round(max(0.0, step - known) / max(1, lost), 2)
+
+
+@functools.lru_cache(maxsize=4096)
+def _job_runs_cached(bid, job, step, stamp):
+    return [r for _, r in board_runs(bid) if r.get("haslamq_job") == job
+            and ((r.get("job_steps") or {}).get("run") or {}).get("cgroup_cpu_s") == step]
+
+
+def _job_runs(bid, job, step):
+    """The board's run records made in one haslamq job's run step (cached on the board's runs folder's mtime)."""
+    try:
+        stamp = (board_dir(bid) / "runs").stat().st_mtime_ns
+    except (OSError, TypeError):
+        return []
+    return _job_runs_cached(bid, str(job), step, stamp)
 
 
 def _limit_as():
@@ -2844,6 +2896,56 @@ def mfg_table(rows, names):
     return out + [""]
 
 
+def campaign_state(name):
+    """The campaign's haslamq jobs now (watchdog.project: finished, running, queued, spent_cpu_h) plus pending
+    (running + queued); None without a queue database."""
+    import watchdog
+    dbp = watchdog.queue_db()
+    if not dbp:
+        return None
+    p = watchdog.project(watchdog.campaign_jobs(name, dbp))
+    return dict(p, pending=p["running"] + p["queued"])
+
+
+def results_freshness(results_csv, name=None, state=campaign_state):
+    """Why an experiment's results.csv may be stale, [] when nothing says so: it was written while the campaign's
+    jobs were queued or running (results.state.json), runs of the experiment finished after it was written (their
+    run.json is newer), or the campaign has jobs queued or running now. Every consumer of results.csv checks this:
+    one written before the last runs finished silently lacked them (pst-m3-r2's guards, 2026-12-05)."""
+    p = Path(results_csv)
+    name = name or p.parent.name
+    out, t = [], p.stat().st_mtime
+    st = read_json(p.parent / "results.state.json")
+    pend = ((st or {}).get("campaign") or {}).get("pending")
+    if pend:
+        out.append(f"written while {pend} of the campaign's jobs were queued or running")
+    try:
+        boards = (p.parent / "boards.txt").read_text().split()
+    except OSError:
+        boards = []
+    late = 0
+    for b in boards:
+        for rj in (board_dir(b) / "runs").glob("*/run.json"):
+            if rj.stat().st_mtime > t and (read_json(rj) or {}).get("experiment") == name:
+                late += 1
+    if late:
+        out.append(f"{late} runs of the experiment finished after it was written")
+    now_ = state(name) if state else None
+    if now_ and now_["pending"]:
+        out.append(f"{now_['pending']} of the campaign's jobs are queued or running now")
+    return out
+
+
+def cmd_exp_fresh(a):
+    """Exit 1 (and say why) when the experiment's results.csv may be stale (results_freshness)."""
+    why = results_freshness(exp_dir(a.name) / "results.csv", a.name)
+    for w in why:
+        print(f"{a.name}: results.csv stale: {w}; run `haslamres exp report {a.name}`")
+    if not why:
+        print(f"{a.name}: results.csv is current")
+    return 1 if why else 0
+
+
 def cmd_exp_report(a):
     e = load_exp(a.name)
     if not getattr(a, "no_watchdog", False):   # the cost watchdog first (a report that fails must not skip it)
@@ -2862,6 +2964,9 @@ def cmd_exp_report(a):
         w.writeheader()
         w.writerows(rows)
     os.replace(d / "results.csv.tmp", d / "results.csv")
+    camp = campaign_state(a.name)
+    write_json(d / "results.state.json", dict(written=now(), campaign=camp, runs=sum(1 for r in rows if r["run"]),
+                                              rows=len(rows)))
     (d / "bugs").mkdir(exist_ok=True)
     with open(d / "bugs" / "index.jsonl.tmp", "w") as f:
         for b in bugs:
@@ -2887,8 +2992,13 @@ def cmd_exp_report(a):
     total = e["boards"]
     done = len({r["board"] for r in rows if r["run"]})
     ms = {m["id"]: find_method(m["id"]) for m in e["methods"]}
-    rep = [f"# Experiment {a.name}", "", e.get("description") or "", "",
-           f"Generated {now()}. Boards with a run: {done} / {total}; prepare failed: {len(fails)}. "
+    pending = (camp or {}).get("pending") or 0
+    rep = [f"# Experiment {a.name}", "", e.get("description") or "", ""]
+    if pending:
+        rep += [f"**INCOMPLETE: {pending} of the campaign's haslamq jobs were queued or running when this report "
+                "was written; every table below lacks their runs. Run `haslamres exp report` again when they are "
+                "done.**", ""]
+    rep += [f"Generated {now()}. Boards with a run: {done} / {total}; prepare failed: {len(fails)}. "
            f"Harness {e['harness']['commit'][:7]} (prepare, human scoring), haslam {e['haslam']['commit'][:7]} (physics), KiCad {e['kicad']}. "
            f"Evaluators: DRC `{e['evaluators']['drc']}`, physics `{e['evaluators']['physics']}`.", "", "Methods:", ""]
     for m in ms.values():
@@ -2898,6 +3008,11 @@ def cmd_exp_report(a):
                    f"{json.dumps(m['recipe']['params'])}; {code}")
     # what the experiment was allowed and who lifted a limit, why (tier_guard, overridden, cmd_sprint's tag check)
     ch, cap, by = e.get("change"), (e.get("cpu_cap") or {}).get("cpu_h"), f"session {e.get('session') or 'none'}, {e.get('created', '?')}"
+    meth_h = sum(float(r["cpu_s"] or 0) for r in rows) / 3600
+    spent = f"{camp['spent_cpu_h']:.1f}" if camp else "?"
+    rep += ["", f"CPU spent: {spent} CPU-h by the campaign's haslamq jobs (cgroup: "
+            f"methods, haslambench's scoring, physics and requeued work; what the CPU cap and the watchdog count), "
+            f"{meth_h:.1f} CPU-h of it by the methods' runs (cpu_s in results.csv; the arms' CPU-h columns)."]
     rep += ["", f"Tier {e.get('tier', 'sprint')}; CPU cap {f'{cap:g} CPU-h' if cap else 'none'}."
             + (f" Change over the tag: {ch['base'][:7]}..{ch['commit'][:7]}, {ch['diffstat']}." if ch else "")]
     rep += [f"- override {o['what']}{': ' + o['reason'] if o.get('reason') else ''} (session {o.get('session') or 'none'}, {o['when']})"
@@ -3577,7 +3692,8 @@ def main():
                                        "cancel its queued jobs and write why to WATCHDOG.md (tools/haslamres/watchdog.py)")
     s.add_argument("name"), s.add_argument("--dry-run", action="store_true")
     s.set_defaults(f=cmd_exp_watchdog)
-    for n, f in (("status", cmd_exp_status), ("report", cmd_exp_report), ("install-timer", cmd_exp_timer)):
+    for n, f in (("status", cmd_exp_status), ("report", cmd_exp_report), ("install-timer", cmd_exp_timer),
+                 ("fresh", cmd_exp_fresh)):
         s = ep.add_parser(n)
         s.add_argument("name")
         if n == "report":

@@ -27,6 +27,7 @@ Missing budgets and excitations come from haslam.physics.priors (E5).
 """
 from __future__ import annotations
 
+import itertools
 import math
 import re
 
@@ -44,6 +45,7 @@ from .structures import (
     CrystalClearanceComp,
     CrystalComp,
     DecapLoop,
+    DecapPairLoop,
     EsdComp,
     FeedComp,
     LoopComp,
@@ -305,6 +307,12 @@ def build_structures(terms):
                 terms.warnings.append(f"{s.get('id')}: power_pull: {type(e).__name__}: {e}")
         S.extend(bulk.values())
         S.extend(hops.values())
+    if ctx.t.knobs.distribution:
+        try:
+            from .distribution import build as _distribution
+            S.extend(_distribution(ctx, Struct))
+        except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
+            terms.warnings.append(f'distribution: {type(e).__name__}: {e}')
     try:
         groups = [s for s in specs if s.get('kind') == 'rail_group']
         S.extend(_decap_nearest(ctx, low, Struct, [s for s in specs if s.get('kind') == 'decap'], groups))
@@ -343,9 +351,11 @@ def build_structures(terms):
 
 # ----------------------------------------------------------------------------- (a)
 def _commutation(ctx, s, Struct):
-    """Hot loop through each candidate input cap: the caps whose calibrated ownership is at
-    least half the best one's, in parallel (the loop through the nearest dominates); the
-    structure's weight is the brief's confidence times that best ownership."""
+    """Hot loop through the candidate input caps (those whose calibrated ownership is at least half the best one's)
+    as one network: the switches' path shared, each cap's branch (its body and its hops to the first and last switch
+    terminals) in parallel, valued by place_terms.loop_network from each cap's loop and the loop each pair of caps
+    closes between themselves (mutual inductance included). The structure's weight is the brief's confidence times
+    that best ownership."""
     bv = ctx.bv
     loop = s.get('loop') or []
     T = [ctx.member_term(m) for m in loop]
@@ -373,6 +383,11 @@ def _commutation(ctx, s, Struct):
     variants = [v for v in variants if v[1] >= 0.5 * pmax]          # the caps this cell most likely owns
     comps = [_loop_comp(ctx, Tc, True, 'commutation') for Tc, _, _ in variants]
     labels = [lab for _, _, lab in variants]
+    for (Ta, _, la), (Tb, _, lb) in itertools.combinations(variants, 2):
+        # the loop the two branches close: a's rail pad to the first switch terminal, on to b's rail pad, b's body,
+        # b's ground pad to the last switch terminal, back to a's ground pad and a's body
+        comps.append(_loop_comp(ctx, [Ta[0], T[1], Tb[0], Tb[-1], T[-2], Ta[-1]], True, 'commutation'))
+        labels.append(f'{la}|{lb}')
     cls = s.get('class') or 'unknown'
     ex = s.get('excite') or {}
     vin, vin_prior = PR.cell_bus_v_in(s, ctx.net_volts)       # an inverting cell's V_in + |V_out|
@@ -382,7 +397,7 @@ def _commutation(ctx, s, Struct):
     l_abs = PR.hot_loop_budget(cls, vin, t_sw_ns=ex.get('t_sw_ns'), derate=1.0, v_abs=ex.get('V_abs')).value
     excite = PR.hot_loop_excite(cls, vin, ex.get('I'), ex.get('t_sw_ns'))
     return Struct(id=s.get('id') or f'cell:{bv.parts[T[1].i].ref}', kind='commutation', conf=ctx.conf(s) * pmax,
-                  alloc=alloc, comps=comps, reduce='parallel', labels=labels,
+                  alloc=alloc, comps=comps, reduce='loopnet', labels=labels,
                   info=dict(cls=cls, V_in=vin, excite=excite, ownership=pmax, sw=s.get('sw'), L_abs_nH=l_abs,
                             V_abs=ex.get('V_abs') or PR.v_abs_rating(vin), V_abs_known=bool(ex.get('V_abs')),
                             V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior,
@@ -537,18 +552,23 @@ def _power_path(ctx, s, Struct):
     """Loop of a power path (load switch, eFuse, ideal diode, reverse-polarity or discrete
     FET switch): C_in+ -> pass elements -> C_out+ -> C_out- -> C_in-, priced like a cell
     against PR.power_path_budget. The parallel elements of a stage carry the current side
-    by side: each one's variant of the loop counts in parallel."""
+    by side and share everything else of the loop: one network (place_terms.loop_network) of each
+    element's loop and the closed loop each pair of elements makes between the stage's two nodes
+    (in through one element, back through the other), not uncoupled parallel loops."""
     bv = ctx.bv
     T = [ctx.member_term(m) for m in s.get('loop') or []]
     if len(T) < 3 or any(t is None for t in T):
         return None
+    n = len(T)
     variants = [(T, bv.parts[T[1].i].ref)]
+    block = None
     for stage in s.get('stages') or []:
         el = [i for i in (ctx.part(u) for u in stage) if i is not None]
         at = [k for k, t in enumerate(T) if t.i in el]
         if len(el) < 2 or not at or len({T[k].i for k in at}) != 1:
             continue
         i0 = T[at[0]].i
+        block = at
         for j in el:
             if j == i0 or len(variants) >= 4:
                 continue
@@ -560,12 +580,24 @@ def _power_path(ctx, s, Struct):
                 variants.append((Tj, bv.parts[j].ref))
         break
     comps = [_loop_comp(ctx, Tv, True, 'power_path') for Tv, _ in variants]
+    labels = [lab for _, lab in variants]
+    if len(variants) > 1 and block == list(range(block[0], block[-1] + 1)):
+        # the element's terminals are consecutive in the loop: between the nodes before and after it, in through
+        # one element and back through the other
+        a0, b0 = (block[0] - 1) % n, (block[-1] + 1) % n
+        for (Ta, la), (Tb, lb) in itertools.combinations(variants, 2):
+            pair = [T[a0]] + [Ta[k] for k in block] + [T[b0]] + [Tb[k] for k in reversed(block)]
+            comps.append(_loop_comp(ctx, pair, True, 'power_path'))
+            labels.append(f'{la}|{lb}')
+        reduce = 'loopnet'
+    else:
+        reduce = 'single' if len(variants) == 1 else 'parallel'
     ex = s.get('excite') or {}
     v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0
     i = ex.get('I') or 1.0
     alloc = ctx.budget(s, 'L_nH') or PR.power_path_budget(v, i)
     return Struct(id=s.get('id') or f'path:{bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s), alloc=alloc,
-                  comps=comps, reduce='parallel', labels=[lab for _, lab in variants],
+                  comps=comps, reduce=reduce, labels=labels,
                   info=dict(cls=s.get('class'), V=v, I=i, rail_in=s.get('rail_in'), rail_out=s.get('rail_out')))
 
 
@@ -708,17 +740,26 @@ def _decap(ctx, s, Struct, pool):
         if use:
             pm = max(pmap.get(c[0], 1.0) for c in use)
             use = [c for c in use if pmap.get(c[0], 1.0) >= 0.5 * pm]
+        ends = []
         for i, kr, kgc in use:
             tr = ctx.term(i, kr)
             tc = ctx.term(i, kgc)
             comps.append(_decap_loop(ctx, tp, tr, tc, tg, rail, pairs))
             labels.append(bv.parts[i].ref)
             weights.append(pmap.get(i, 1.0))
+            ends.append((tr, tc))
         if not comps:
             continue
+        # the capacitors share the IC's pins: one network (place_terms.loop_network) from each capacitor's loop and
+        # the loop each pair closes between themselves, not uncoupled parallel loops (which divide the IC's path)
+        for (a, (ra, ca)), (b, (rb, cb)), la, lb in [(x, y, labels[x[0]], labels[y[0]]) for x, y in
+                                                      itertools.combinations(list(enumerate(ends)), 2)]:
+            pair = _loop_comp(ctx, [tp, ra, ca, tg, cb, rb], False, 'decap')
+            comps.append(DecapPairLoop(comps[a], comps[b], pair))
+            labels.append(f'{la}|{lb}')
         out.append(Struct(id=sid + (f'#{gi}' if len(groups) > 1 else ''),
                           kind='decap', conf=ctx.conf(s) * max(weights), alloc=cluster_alloc(ks), comps=comps,
-                          reduce='parallel', labels=labels,
+                          reduce='loopnet', labels=labels,
                           info=dict(rail=rail, pins=[P.pad_num[k] for k in ks], pairing=s.get('pairing') or 'pin',
                                     pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
                                     ownership=max(weights), function=s.get('function'), _careful=per_pin)))

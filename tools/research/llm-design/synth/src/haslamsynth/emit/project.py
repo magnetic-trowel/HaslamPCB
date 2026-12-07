@@ -60,6 +60,7 @@ class NetClasses:
         # worst voltage from each net to any other net of its own domain; spacing between
         # domains comes from dru_text (barriers and per-domain-pair functional rules)
         worst = {}
+        self.worst_with = {}    # net -> (the other net of its worst in-domain pair, volts): what set its clearance
         by_dom = {}
         for n in nets:
             dom = d.domain_of(n)
@@ -71,8 +72,10 @@ class NetClasses:
                     if r is None:
                         continue
                     m = max(abs(r[0]), abs(r[1]))
-                    worst[a] = max(worst.get(a, 0), m)
-                    worst[b] = max(worst.get(b, 0), m)
+                    for x, y in ((a, b), (b, a)):
+                        if m > worst.get(x, 0):
+                            worst[x] = m
+                            self.worst_with[x] = (y, m)
         coated = bool(d.board_spec and d.board_spec.coating)
         floor = (d.board_spec.min_clearance_mm if d.board_spec and d.board_spec.min_clearance_mm else 0.2)
         self.floor = floor
@@ -96,6 +99,9 @@ class NetClasses:
             clr = max(floor, ipc2221b_spacing(worst.get(n, 0), col))
             c = self.classes.setdefault(cls, {"name": cls, "clearance": floor, "track_width": 0.25,
                                               "domain": dom.name if dom else None, "nets": []})
+            if clr > c["clearance"] and n in self.worst_with:
+                # the pair behind the class clearance (layout's rules.pin_escape / pad_gap name it: doorman-bus-gw test
+                c["set_by"] = (n, *self.worst_with[n])
             c["clearance"] = max(c["clearance"], clr)
             if width:
                 c["track_width"] = max(c["track_width"], width)
@@ -357,6 +363,7 @@ def dru_text(design, netclasses, info=None):
             bridging.append(p.ref)
     if info is not None:
         info["pair_mm"] = {frozenset((a, b_)): mm for (a, mm), others in pairs.items() for b_, _ in others}
+        info["pair_v"] = {frozenset((a, b_)): vv for (a, mm), others in pairs.items() for b_, vv in others}
         info["bridging"] = list(bridging)
     for i in range(0, len(bridging), 40):
         chunk = bridging[i:i + 40]

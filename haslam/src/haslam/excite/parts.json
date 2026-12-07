@@ -18,10 +18,11 @@
      1500000.0
     ],
     "r_on_ohm": 0.6,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 1.2
    },
    "from_library": "aat1217-3-3.pdf",
-   "source": "Advanced Analogic Technologies (AnalogicTech, now Skyworks Solutions) AAT1217ICA-3.3 datasheet https://basicaodaeletronica.com.br/smd/pdfs/aat1217_analogic.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3)"
+   "source": "Advanced Analogic Technologies (AnalogicTech, now Skyworks Solutions) AAT1217ICA-3.3 datasheet https://basicaodaeletronica.com.br/smd/pdfs/aat1217_analogic.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^ADP2384",
@@ -34,10 +35,11 @@
      0.044,
      0.07
     ],
-    "v_sw_max_V": 22
+    "v_sw_max_V": 22,
+    "I_out_max_A": 4
    },
    "from_library": "adp2384.pdf",
-   "source": "Analog Devices ADP2384 datasheet https://atta.szlcsc.com/upload/public/pdf/source/20180424/C208277_E3FB7E20F1B92FC337461D835F81F912.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.5)"
+   "source": "Analog Devices ADP2384 datasheet https://atta.szlcsc.com/upload/public/pdf/source/20180424/C208277_E3FB7E20F1B92FC337461D835F81F912.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AO3401A?\\b",
@@ -46,10 +48,11 @@
      0.041,
      0.05
     ],
-    "c_sw_F": 8e-11
+    "c_sw_F": 8e-11,
+    "I_d_max_A": 4
    },
    "from_library": "ao3401a.pdf",
-   "source": "Alpha & Omega Semiconductor AO3401A datasheet https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf (R_ds_on_ohm p.2; C_oss_F p.2)"
+   "source": "Alpha & Omega Semiconductor AO3401A datasheet https://aosmd.com/sites/default/files/res/data_sheets/AO3401A.pdf (R_ds_on_ohm p.2; C_oss_F p.2) (+ I_d_max_A p.1)"
   },
   {
    "match": "(?i)^AO3415",
@@ -61,10 +64,11 @@
     "c_sw_F": [
      8e-11,
      1.5e-10
-    ]
+    ],
+    "I_d_max_A": 4
    },
    "from_library": "ao3415.pdf",
-   "source": "Alpha & Omega Semiconductor AO3415 datasheet https://www.aosmd.com/res/data_sheets/AO3415.pdf (R_ds_on_ohm p.2; C_oss_F p.2)"
+   "source": "Alpha & Omega Semiconductor AO3415 datasheet https://www.aosmd.com/res/data_sheets/AO3415.pdf (R_ds_on_ohm p.2; C_oss_F p.2) (+ I_d_max_A p.1)"
   },
   {
    "match": "(?i)^AP22653",
@@ -84,18 +88,20 @@
      1100000.0,
      1900000.0
     ],
-    "v_sw_max_V": 38
+    "v_sw_max_V": 38,
+    "I_out_max_A": 0.5
    },
    "from_library": "ap3012.pdf",
-   "source": "Diodes Incorporated AP3012 datasheet https://www.diodes.com/assets/Datasheets/AP3012.pdf (f_sw_Hz p.4; V_sw_max_V p.3)"
+   "source": "Diodes Incorporated AP3012 datasheet https://www.diodes.com/assets/Datasheets/AP3012.pdf (f_sw_Hz p.4; V_sw_max_V p.3) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^AP3015(?!A)",
    "data": {
-    "v_sw_max_V": 38
+    "v_sw_max_V": 38,
+    "I_out_max_A": 0.35
    },
    "from_library": "ap3015.pdf",
-   "source": "Diodes Incorporated (BCD Semiconductor) AP3015 datasheet https://www.diodes.com/assets/Datasheets/AP3015_A.pdf (V_sw_max_V p.4)"
+   "source": "Diodes Incorporated (BCD Semiconductor) AP3015 datasheet https://www.diodes.com/assets/Datasheets/AP3015_A.pdf (V_sw_max_V p.4) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^AP3032",
@@ -113,10 +119,11 @@
    "match": "(?i)^AP3402",
    "data": {
     "f_sw_Hz": 1000000,
-    "r_on_ohm": 0.11
+    "r_on_ohm": 0.11,
+    "I_out_max_A": 2
    },
    "from_library": "ap3402.pdf",
-   "source": "Diodes Incorporated AP3402 datasheet https://www.diodes.com/assets/Datasheets/AP3402.pdf (f_sw_Hz p.4; R_on_high_ohm p.4)"
+   "source": "Diodes Incorporated AP3402 datasheet https://www.diodes.com/assets/Datasheets/AP3402.pdf (f_sw_Hz p.4; R_on_high_ohm p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP5726",
@@ -129,64 +136,71 @@
      0.95,
      1.2
     ],
-    "v_sw_max_V": 34
+    "v_sw_max_V": 34,
+    "I_out_max_A": 0.75
    },
    "from_library": "ap5726.pdf",
-   "source": "Diodes Incorporated AP5726 datasheet https://www.diodes.com/assets/Datasheets/AP5726.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3)"
+   "source": "Diodes Incorporated AP5726 datasheet https://www.diodes.com/assets/Datasheets/AP5726.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^AP62301",
    "data": {
     "f_sw_Hz": 750000,
-    "r_on_ohm": 0.075
+    "r_on_ohm": 0.075,
+    "I_out_max_A": 3
    },
    "from_library": "ap62301-tsot.pdf",
-   "source": "Diodes Incorporated AP62301 (TSOT26, orderable AP62301WU-7) datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP62301 (TSOT26, orderable AP62301WU-7) datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP6230[01]",
    "data": {
     "f_sw_Hz": 750000.0,
-    "r_on_ohm": 0.075
+    "r_on_ohm": 0.075,
+    "I_out_max_A": 3
    },
    "from_library": "ap62301-tsot.pdf",
-   "source": "Diodes Incorporated AP62301WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP62301WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP62300_AP62301_AP62300T.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP63203WU-7",
    "data": {
     "f_sw_Hz": 1100000.0,
-    "r_on_ohm": 0.125
+    "r_on_ohm": 0.125,
+    "I_out_max_A": 2
    },
    "from_library": "ap63203wu-7.pdf",
-   "source": "Diodes Incorporated AP63203WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP63203WU-7 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP63203WU",
    "data": {
     "f_sw_Hz": 1100000.0,
-    "r_on_ohm": 0.125
+    "r_on_ohm": 0.125,
+    "I_out_max_A": 2
    },
    "from_library": "ap63203wu.pdf",
-   "source": "Diodes Incorporated AP63203WU datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP63203WU datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP63205",
    "data": {
     "f_sw_Hz": 1100000.0,
-    "r_on_ohm": 0.125
+    "r_on_ohm": 0.125,
+    "I_out_max_A": 2
    },
    "from_library": "ap63205.pdf",
-   "source": "Diodes Incorporated AP63205 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP63205 datasheet https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP64060WU",
    "data": {
     "f_sw_Hz": 2000000.0,
-    "r_on_ohm": 0.6
+    "r_on_ohm": 0.6,
+    "I_out_max_A": 0.6
    },
    "from_library": "ap64060wu-7.pdf",
-   "source": "Diodes Incorporated AP64060WU-7 datasheet https://datasheet.lcsc.com/datasheet/pdf/5bd14579caf9725a17ae9bed47e368e5.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Diodes Incorporated AP64060WU-7 datasheet https://datasheet.lcsc.com/datasheet/pdf/5bd14579caf9725a17ae9bed47e368e5.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AP64501SP",
@@ -195,18 +209,20 @@
      510000.0,
      630000.0
     ],
-    "r_on_ohm": 0.045
+    "r_on_ohm": 0.045,
+    "I_out_max_A": 5
    },
    "from_library": "ap64501sp-13.pdf",
-   "source": "Diodes Incorporated AP64501SP-13 datasheet https://www.diodes.com/assets/Datasheets/AP64501.pdf (f_sw_Hz p.6; R_on_high_ohm p.6)"
+   "source": "Diodes Incorporated AP64501SP-13 datasheet https://www.diodes.com/assets/Datasheets/AP64501.pdf (f_sw_Hz p.6; R_on_high_ohm p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^AXP209",
    "data": {
-    "f_sw_Hz": 1500000
+    "f_sw_Hz": 1500000,
+    "I_out_max_A": 1.8
    },
    "from_library": "axp209.pdf",
-   "source": "X-Powers AXP209 datasheet https://store.comet.bg/download-file.php?id=6622 (f_sw_Hz p.8)"
+   "source": "X-Powers AXP209 datasheet https://store.comet.bg/download-file.php?id=6622 (f_sw_Hz p.8) (+ I_out_max_A p.8)"
   },
   {
    "match": "(?i)^BD90610U?EFJ",
@@ -218,10 +234,11 @@
     "r_on_ohm": [
      0.16,
      0.32
-    ]
+    ],
+    "I_out_max_A": 1.25
    },
    "from_library": "bd90610efj-ce2.pdf",
-   "source": "ROHM Semiconductor BD90610EFJ-C datasheet https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd906xxefj-c-e.pdf (f_sw_Hz p.6; R_on_high_ohm p.6)"
+   "source": "ROHM Semiconductor BD90610EFJ-C datasheet https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd906xxefj-c-e.pdf (f_sw_Hz p.6; R_on_high_ohm p.6) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^BQ24193",
@@ -234,10 +251,11 @@
      0.027,
      0.035
     ],
-    "v_sw_max_V": 20
+    "v_sw_max_V": 20,
+    "I_out_max_A": 4.5
    },
    "from_library": "bq24193.pdf",
-   "source": "Texas Instruments BQ24193 datasheet https://www.ti.com/lit/ds/symlink/bq24193.pdf (f_sw_Hz p.8; R_on_high_ohm p.7; V_sw_max_V p.5)"
+   "source": "Texas Instruments BQ24193 datasheet https://www.ti.com/lit/ds/symlink/bq24193.pdf (f_sw_Hz p.8; R_on_high_ohm p.7; V_sw_max_V p.5) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^BSS138L?T[13]G?",
@@ -246,10 +264,11 @@
     "c_sw_F": [
      1.2e-11,
      2.5e-11
-    ]
+    ],
+    "I_d_max_A": 0.2
    },
    "from_library": "bss138lt3g.pdf",
-   "source": "onsemi BSS138LT3G datasheet https://cdn.components.ru/media/PDF/3584508.pdf (R_ds_on_ohm p.2; C_oss_F p.2)"
+   "source": "onsemi BSS138LT3G datasheet https://cdn.components.ru/media/PDF/3584508.pdf (R_ds_on_ohm p.2; C_oss_F p.2) (+ I_d_max_A p.1)"
   },
   {
    "match": "(?i)^CSD18540Q5B",
@@ -261,10 +280,11 @@
     "c_sw_F": [
      6.22e-10,
      8.08e-10
-    ]
+    ],
+    "I_d_max_A": 100
    },
    "from_library": "csd18540q5b.pdf",
-   "source": "Texas Instruments CSD18540Q5B datasheet https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf (R_ds_on_ohm p.3; C_oss_F p.3)"
+   "source": "Texas Instruments CSD18540Q5B datasheet https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf (R_ds_on_ohm p.3; C_oss_F p.3) (+ I_d_max_A p.1)"
   },
   {
    "match": "(?i)^CSD86330Q3D",
@@ -277,10 +297,11 @@
     "c_sw_F": [
      3.5e-10,
      4.55e-10
-    ]
+    ],
+    "I_d_max_A": 20
    },
    "from_library": "csd86330q3d.pdf",
-   "source": "Texas Instruments CSD86330Q3D datasheet https://www.ti.com/lit/ds/symlink/csd86330q3d.pdf (f_sw_Hz p.3; R_on_high_ohm p.4; C_oss_F p.4)"
+   "source": "Texas Instruments CSD86330Q3D datasheet https://www.ti.com/lit/ds/symlink/csd86330q3d.pdf (f_sw_Hz p.3; R_on_high_ohm p.4; C_oss_F p.4) (+ I_d_max_A p.3)"
   },
   {
    "match": "(?i)^DMP2066LSN",
@@ -289,10 +310,11 @@
      0.029,
      0.04
     ],
-    "c_sw_F": 2e-10
+    "c_sw_F": 2e-10,
+    "I_d_max_A": 4.6
    },
    "from_library": "dmp2066lsn.pdf",
-   "source": "Diodes Incorporated DMP2066LSN datasheet https://static.chipdip.ru/lib/320/DOC012320307.pdf (R_ds_on_ohm p.2; C_oss_F p.2)"
+   "source": "Diodes Incorporated DMP2066LSN datasheet https://static.chipdip.ru/lib/320/DOC012320307.pdf (R_ds_on_ohm p.2; C_oss_F p.2) (+ I_d_max_A p.1)"
   },
   {
    "match": "(?i)^DMP3098L",
@@ -304,10 +326,11 @@
     "c_sw_F": [
      7e-11,
      2.1e-10
-    ]
+    ],
+    "I_d_max_A": 3.8
    },
    "from_library": "dmp3098l.pdf",
-   "source": "Diodes Incorporated DMP3098L-7 datasheet https://www.diodes.com/assets/Datasheets/ds31447.pdf (R_ds_on_ohm p.2; C_oss_F p.2)"
+   "source": "Diodes Incorporated DMP3098L-7 datasheet https://www.diodes.com/assets/Datasheets/ds31447.pdf (R_ds_on_ohm p.2; C_oss_F p.2) (+ I_d_max_A p.2)"
   },
   {
    "match": "(?i)^DRV8871",
@@ -331,20 +354,22 @@
      0.08,
      0.12
     ],
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 2
    },
    "from_library": "eta3410d2i-t.pdf",
-   "source": "ETA Semiconductor (ETA Solutions) ETA3410D2I-T datasheet https://atta.szlcsc.com/upload/public/pdf/source/20250320/DD65C5A769E8932264B9FDB8123B501F.pdf (f_sw_Hz p.2; R_on_high_ohm p.2; V_sw_max_V p.2)"
+   "source": "ETA Semiconductor (ETA Solutions) ETA3410D2I-T datasheet https://atta.szlcsc.com/upload/public/pdf/source/20250320/DD65C5A769E8932264B9FDB8123B501F.pdf (f_sw_Hz p.2; R_on_high_ohm p.2; V_sw_max_V p.2) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^FAN4860",
    "data": {
     "f_sw_Hz": 3000000.0,
     "r_on_ohm": 0.4,
-    "v_sw_max_V": 5.5
+    "v_sw_max_V": 5.5,
+    "I_out_max_A": 0.2
    },
    "from_library": "fan4860.pdf",
-   "source": "onsemi FAN4860UMP5X datasheet https://www.onsemi.com/download/data-sheet/pdf/fan4860-d.pdf (f_sw_Hz p.13; R_on_high_ohm p.5; V_sw_max_V p.3)"
+   "source": "onsemi FAN4860UMP5X datasheet https://www.onsemi.com/download/data-sheet/pdf/fan4860-d.pdf (f_sw_Hz p.13; R_on_high_ohm p.5; V_sw_max_V p.3) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^FPF2286",
@@ -360,10 +385,11 @@
   {
    "match": "(?i)^HT7733A",
    "data": {
-    "f_sw_Hz": 200000.0
+    "f_sw_Hz": 200000.0,
+    "I_out_max_A": 0.2
    },
    "from_library": "ht7733a.pdf",
-   "source": "Holtek Semiconductor HT7733A datasheet https://atta.szlcsc.com/upload/public/pdf/source/20170919/C131130_1505787255198976996.pdf (f_sw_Hz p.3)"
+   "source": "Holtek Semiconductor HT7733A datasheet https://atta.szlcsc.com/upload/public/pdf/source/20170919/C131130_1505787255198976996.pdf (f_sw_Hz p.3) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^LM2576",
@@ -371,10 +397,11 @@
     "f_sw_Hz": [
      47000,
      58000
-    ]
+    ],
+    "I_out_max_A": 3.0
    },
    "from_library": "lm2576.pdf",
-   "source": "onsemi LM2576TV-5G (LM2576 5.0 V fixed, TO-220 5-lead) datasheet https://www.ti.com/lit/ds/symlink/lm2576.pdf (f_sw_Hz p.6)"
+   "source": "onsemi LM2576TV-5G (LM2576 5.0 V fixed, TO-220 5-lead) datasheet https://www.ti.com/lit/ds/symlink/lm2576.pdf (f_sw_Hz p.6) (+ I_out_max_A p.7)"
   },
   {
    "match": "(?i)^LM2623(?!A)",
@@ -383,10 +410,11 @@
      300000.0,
      2000000.0
     ],
-    "v_sw_max_V": 14.5
+    "v_sw_max_V": 14.5,
+    "I_out_max_A": 1.2
    },
    "from_library": "lm2623.pdf",
-   "source": "Texas Instruments LM2623 datasheet https://www.ti.com/lit/ds/symlink/lm2623.pdf (f_sw_Hz p.1; V_sw_max_V p.4)"
+   "source": "Texas Instruments LM2623 datasheet https://www.ti.com/lit/ds/symlink/lm2623.pdf (f_sw_Hz p.1; V_sw_max_V p.4) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^LM27313",
@@ -395,10 +423,11 @@
      1150000.0,
      1900000.0
     ],
-    "v_sw_max_V": 30
+    "v_sw_max_V": 30,
+    "I_out_max_A": 1.25
    },
    "from_library": "lm27313.pdf",
-   "source": "Texas Instruments LM27313 datasheet https://www.ti.com/lit/ds/symlink/lm27313.pdf (f_sw_Hz p.5; V_sw_max_V p.3)"
+   "source": "Texas Instruments LM27313 datasheet https://www.ti.com/lit/ds/symlink/lm27313.pdf (f_sw_Hz p.5; V_sw_max_V p.3) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^LM5109B?",
@@ -419,10 +448,11 @@
      0.3,
      0.6
     ],
-    "v_sw_max_V": 24
+    "v_sw_max_V": 24,
+    "I_out_max_A": 1
    },
    "from_library": "lmr12010xmke.pdf",
-   "source": "Texas Instruments LMR12010XMK datasheet https://www.ti.com/lit/ds/symlink/lmr12010.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments LMR12010XMK datasheet https://www.ti.com/lit/ds/symlink/lmr12010.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^LMR14010A",
@@ -432,10 +462,11 @@
      850000.0
     ],
     "r_on_ohm": 0.5,
-    "v_sw_max_V": 45
+    "v_sw_max_V": 45,
+    "I_out_max_A": 1
    },
    "from_library": "lmr14010a.pdf",
-   "source": "Texas Instruments LMR14010A datasheet https://www.ti.com/lit/ds/symlink/lmr14010a.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments LMR14010A datasheet https://www.ti.com/lit/ds/symlink/lmr14010a.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^LMR16006",
@@ -445,10 +476,11 @@
      805000
     ],
     "r_on_ohm": 0.9,
-    "v_sw_max_V": 65
+    "v_sw_max_V": 65,
+    "I_out_max_A": 0.6
    },
    "from_library": "lmr16006.pdf",
-   "source": "Texas Instruments LMR16006 datasheet https://www.ti.com/lit/ds/symlink/lmr16006.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments LMR16006 datasheet https://www.ti.com/lit/ds/symlink/lmr16006.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^LMR33630ADDA",
@@ -460,10 +492,11 @@
     "r_on_ohm": [
      0.095,
      0.16
-    ]
+    ],
+    "I_out_max_A": 3
    },
    "from_library": "lmr33630adda.pdf",
-   "source": "Texas Instruments LMR33630ADDA datasheet https://www.ti.com/lit/ds/symlink/lmr33630.pdf (f_sw_Hz p.8; R_on_high_ohm p.8)"
+   "source": "Texas Instruments LMR33630ADDA datasheet https://www.ti.com/lit/ds/symlink/lmr33630.pdf (f_sw_Hz p.8; R_on_high_ohm p.8) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^LMR51430",
@@ -473,10 +506,11 @@
      1250000
     ],
     "r_on_ohm": 0.12,
-    "v_sw_max_V": 38
+    "v_sw_max_V": 38,
+    "I_out_max_A": 3
    },
    "from_library": "lmr51430yf.pdf",
-   "source": "Texas Instruments LMR51430YFDDCR datasheet https://www.ti.com/lit/ds/symlink/lmr51430.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments LMR51430YFDDCR datasheet https://www.ti.com/lit/ds/symlink/lmr51430.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^LMR54406DBV",
@@ -485,10 +519,11 @@
      935000.0,
      1265000.0
     ],
-    "r_on_ohm": 0.45
+    "r_on_ohm": 0.45,
+    "I_out_max_A": 0.6
    },
    "from_library": "lmr54406dbvr.pdf",
-   "source": "Texas Instruments LMR54406DBVR datasheet https://www.ti.com/lit/ds/symlink/lmr54406.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Texas Instruments LMR54406DBVR datasheet https://www.ti.com/lit/ds/symlink/lmr54406.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^LMR62014",
@@ -505,10 +540,11 @@
   {
    "match": "(?i)^LT1944(EMS|#|$)",
    "data": {
-    "v_sw_max_V": 36
+    "v_sw_max_V": 36,
+    "I_out_max_A": 0.35
    },
    "from_library": "lt1944ems-pbf.pdf",
-   "source": "Linear Technology (Analog Devices) LT1944EMS datasheet https://nonprod.docs.rs-online.com/0cbb/0900766b810ed99e.pdf (V_sw_max_V p.2)"
+   "source": "Linear Technology (Analog Devices) LT1944EMS datasheet https://nonprod.docs.rs-online.com/0cbb/0900766b810ed99e.pdf (V_sw_max_V p.2) (+ I_out_max_A p.2)"
   },
   {
    "match": "(?i)^LT3754",
@@ -529,19 +565,21 @@
      2000000
     ],
     "r_on_ohm": 0.22,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 0.6
    },
    "from_library": "ltc3440ems.pdf",
-   "source": "Linear Technology (Analog Devices) LTC3440EMS datasheet https://store.comet.bg/download-file.php?id=14446 (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.2)"
+   "source": "Linear Technology (Analog Devices) LTC3440EMS datasheet https://store.comet.bg/download-file.php?id=14446 (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.2) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^LTC3525(E?SC6)?-5",
    "data": {
     "r_on_ohm": 0.7,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 0.5
    },
    "from_library": "ltc3525-5.pdf",
-   "source": "Linear Technology (Analog Devices) LTC3525-5 datasheet https://static.datasheets.com/doc/4693366-analog-devices-ltc3525esc6-5-ds.pdf (R_on_high_ohm p.3; V_sw_max_V p.2)"
+   "source": "Linear Technology (Analog Devices) LTC3525-5 datasheet https://static.datasheets.com/doc/4693366-analog-devices-ltc3525esc6-5-ds.pdf (R_on_high_ohm p.3; V_sw_max_V p.2) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^LTC3783",
@@ -589,19 +627,21 @@
      24000.0,
      42000.0
     ],
-    "v_sw_max_V": 40
+    "v_sw_max_V": 40,
+    "I_out_max_A": 1.5
    },
    "from_library": "mc34063ap.pdf",
-   "source": "Texas Instruments MC34063AP datasheet https://www.ti.com/lit/ds/symlink/mc34063a.pdf (f_sw_Hz p.4; V_sw_max_V p.4)"
+   "source": "Texas Instruments MC34063AP datasheet https://www.ti.com/lit/ds/symlink/mc34063a.pdf (f_sw_Hz p.4; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^MC3[24]PF1510",
    "data": {
     "f_sw_Hz": 2000000,
-    "v_sw_max_V": 4.8
+    "v_sw_max_V": 4.8,
+    "I_out_max_A": 1.0
    },
    "from_library": "mc34pf1510a6ep.pdf",
-   "source": "NXP Semiconductors MC34PF1510A6EP datasheet https://www.farnell.com/datasheets/2645826.pdf (f_sw_Hz p.13; V_sw_max_V p.9)"
+   "source": "NXP Semiconductors MC34PF1510A6EP datasheet https://www.farnell.com/datasheets/2645826.pdf (f_sw_Hz p.13; V_sw_max_V p.9) (+ I_out_max_A p.13)"
   },
   {
    "match": "(?i)^MCP1603T?-330",
@@ -610,10 +650,11 @@
      1500000.0,
      2800000.0
     ],
-    "r_on_ohm": 0.5
+    "r_on_ohm": 0.5,
+    "I_out_max_A": 0.5
    },
    "from_library": "mcp1603t-330i-os.pdf",
-   "source": "Microchip Technology MCP1603T-330I/OS datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/22042b.pdf (f_sw_Hz p.6; R_on_high_ohm p.6)"
+   "source": "Microchip Technology MCP1603T-330I/OS datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/22042b.pdf (f_sw_Hz p.6; R_on_high_ohm p.6) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^MCP16251",
@@ -623,10 +664,11 @@
      575000.0
     ],
     "r_on_ohm": 0.9,
-    "v_sw_max_V": 6.5
+    "v_sw_max_V": 6.5,
+    "I_out_max_A": 0.65
    },
    "from_library": "mcp16251.pdf",
-   "source": "Microchip Technology MCP16251 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005173B.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3)"
+   "source": "Microchip Technology MCP16251 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005173B.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^MCP16301(?![0-9H])",
@@ -636,10 +678,11 @@
      550000.0
     ],
     "r_on_ohm": 0.46,
-    "v_sw_max_V": 40
+    "v_sw_max_V": 40,
+    "I_out_max_A": 0.6
    },
    "from_library": "mcp16301.pdf",
-   "source": "Microchip Technology MCP16301 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005004D.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.3)"
+   "source": "Microchip Technology MCP16301 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20005004D.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.3) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^MCP16321T?-330",
@@ -649,10 +692,11 @@
      1100000.0
     ],
     "r_on_ohm": 0.18,
-    "v_sw_max_V": 26.4
+    "v_sw_max_V": 26.4,
+    "I_out_max_A": 1.0
    },
    "from_library": "mcp16321t-330e-ng.pdf",
-   "source": "Microchip Technology MCP16321T-330E/NG datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002285B.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3)"
+   "source": "Microchip Technology MCP16321T-330E/NG datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002285B.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^MCP1640[BCD]?(?![0-9])",
@@ -662,27 +706,30 @@
      575000.0
     ],
     "r_on_ohm": 0.9,
-    "v_sw_max_V": 6.5
+    "v_sw_max_V": 6.5,
+    "I_out_max_A": 0.85
    },
    "from_library": "mcp1640.pdf",
-   "source": "Microchip Technology MCP1640 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002234D.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3)"
+   "source": "Microchip Technology MCP1640 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/20002234D.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.3) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^ME2188",
    "data": {
     "f_sw_Hz": 320000.0,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 0.3
    },
    "from_library": "me2188.pdf",
-   "source": "Nanjing Micro One Electronics (Microne) ME2188 (ME2188A..PG, SOT89-3) datasheet https://datasheet.lcsc.com/datasheet/pdf/33870c76934836e2f096c29b8558affb.pdf?productCode=C236774 (f_sw_Hz p.4; V_sw_max_V p.4)"
+   "source": "Nanjing Micro One Electronics (Microne) ME2188 (ME2188A..PG, SOT89-3) datasheet https://datasheet.lcsc.com/datasheet/pdf/33870c76934836e2f096c29b8558affb.pdf?productCode=C236774 (f_sw_Hz p.4; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^MIC2250-2",
    "data": {
-    "v_sw_max_V": 34
+    "v_sw_max_V": 34,
+    "I_out_max_A": 2.0
    },
    "from_library": "mic2250-2.pdf",
-   "source": "Micrel (Microchip Technology) MIC2250-2YD5 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/mic2250.pdf (V_sw_max_V p.3)"
+   "source": "Micrel (Microchip Technology) MIC2250-2YD5 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/mic2250.pdf (V_sw_max_V p.3) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^MIC2288",
@@ -691,10 +738,11 @@
      1050000.0,
      1350000.0
     ],
-    "v_sw_max_V": 34
+    "v_sw_max_V": 34,
+    "I_out_max_A": 1.2
    },
    "from_library": "mic2288.pdf",
-   "source": "Microchip Technology MIC2288 datasheet https://www.farnell.com/datasheets/3999478.pdf (f_sw_Hz p.7; V_sw_max_V p.6)"
+   "source": "Microchip Technology MIC2288 datasheet https://www.farnell.com/datasheets/3999478.pdf (f_sw_Hz p.7; V_sw_max_V p.6) (+ I_out_max_A p.7)"
   },
   {
    "match": "(?i)^MP1584",
@@ -703,10 +751,11 @@
      100000,
      1500000
     ],
-    "r_on_ohm": 0.15
+    "r_on_ohm": 0.15,
+    "I_out_max_A": 3
    },
    "from_library": "mp1584en.pdf",
-   "source": "Monolithic Power Systems MP1584EN datasheet https://docs.rs-online.com/b924/A700000013716646.pdf (f_sw_Hz p.3; R_on_high_ohm p.3)"
+   "source": "Monolithic Power Systems MP1584EN datasheet https://docs.rs-online.com/b924/A700000013716646.pdf (f_sw_Hz p.3; R_on_high_ohm p.3) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^MP2359",
@@ -716,10 +765,11 @@
      1700000.0
     ],
     "r_on_ohm": 0.35,
-    "v_sw_max_V": 27
+    "v_sw_max_V": 27,
+    "I_out_max_A": 1.2
    },
    "from_library": "mp2359dj-lf-z.pdf",
-   "source": "Monolithic Power Systems MP2359DJ-LF-Z datasheet https://docs.rs-online.com/48a6/A700000013717454.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.2)"
+   "source": "Monolithic Power Systems MP2359DJ-LF-Z datasheet https://docs.rs-online.com/48a6/A700000013717454.pdf (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.2) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^MP2459",
@@ -728,10 +778,11 @@
      380000.0,
      580000.0
     ],
-    "r_on_ohm": 1.0
+    "r_on_ohm": 1.0,
+    "I_out_max_A": 0.5
    },
    "from_library": "mp2459gj-z-ms.pdf",
-   "source": "Monolithic Power Systems MP2459GJ-Z datasheet https://hobbielektronika.hu/forum/getfile.php?id=380960 (f_sw_Hz p.3; R_on_high_ohm p.3)"
+   "source": "Monolithic Power Systems MP2459GJ-Z datasheet https://hobbielektronika.hu/forum/getfile.php?id=380960 (f_sw_Hz p.3; R_on_high_ohm p.3) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^MP5424",
@@ -744,10 +795,11 @@
      0.025,
      0.035
     ],
-    "v_sw_max_V": 6.8
+    "v_sw_max_V": 6.8,
+    "I_out_max_A": 4.5
    },
    "from_library": "mp5424.pdf",
-   "source": "Monolithic Power Systems MP5424GRM datasheet https://www.farnell.com/datasheets/3771793.pdf (f_sw_Hz p.7; R_on_high_ohm p.7; V_sw_max_V p.6)"
+   "source": "Monolithic Power Systems MP5424GRM datasheet https://www.farnell.com/datasheets/3771793.pdf (f_sw_Hz p.7; R_on_high_ohm p.7; V_sw_max_V p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^MT3608",
@@ -781,10 +833,11 @@
   {
    "match": "(?i)^NCP1402",
    "data": {
-    "v_sw_max_V": 6.0
+    "v_sw_max_V": 6.0,
+    "I_out_max_A": 0.2
    },
    "from_library": "ncp1402.pdf",
-   "source": "onsemi NCP1402 datasheet https://www.onsemi.com/download/data-sheet/pdf/ncp1402-d.pdf (V_sw_max_V p.4)"
+   "source": "onsemi NCP1402 datasheet https://www.onsemi.com/download/data-sheet/pdf/ncp1402-d.pdf (V_sw_max_V p.4) (+ I_out_max_A p.2)"
   },
   {
    "match": "(?i)^NCP1529",
@@ -793,10 +846,11 @@
      1200000,
      2200000
     ],
-    "r_on_ohm": 0.4
+    "r_on_ohm": 0.4,
+    "I_out_max_A": 1
    },
    "from_library": "ncp1529a.pdf",
-   "source": "onsemi NCP1529A datasheet https://monitor.espec.ws/download.php?id=138590 (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "onsemi NCP1529A datasheet https://monitor.espec.ws/download.php?id=138590 (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^NX5P3090",
@@ -819,18 +873,20 @@
     "r_on_ohm": [
      0.3,
      0.45
-    ]
+    ],
+    "I_out_max_A": 0.8
    },
    "from_library": "pam2301caab330.pdf",
-   "source": "Diodes Incorporated PAM2301CAAB330 datasheet https://www.diodes.com/assets/Datasheets/PAM2301.pdf (f_sw_Hz p.3; R_on_high_ohm p.3)"
+   "source": "Diodes Incorporated PAM2301CAAB330 datasheet https://www.diodes.com/assets/Datasheets/PAM2301.pdf (f_sw_Hz p.3; R_on_high_ohm p.3) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)K7805M-1000R3",
    "data": {
-    "f_sw_Hz": 520000
+    "f_sw_Hz": 520000,
+    "I_out_max_A": 1.0
    },
    "from_library": "k7805m.pdf",
-   "source": "MORNSUN (sold under RS PRO per the board value; RS PRO relabel not verified) K7805M-1000R3 datasheet https://static.chipdip.ru/lib/386/DOC014386130.pdf (f_sw_Hz p.2)"
+   "source": "MORNSUN (sold under RS PRO per the board value; RS PRO relabel not verified) K7805M-1000R3 datasheet https://static.chipdip.ru/lib/386/DOC014386130.pdf (f_sw_Hz p.2) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^STMPS2151",
@@ -858,10 +914,11 @@
      800000,
      1200000
     ],
-    "v_sw_max_V": 26
+    "v_sw_max_V": 26,
+    "I_out_max_A": 2
    },
    "from_library": "sy7208.pdf",
-   "source": "Silergy SY7208 datasheet https://monitor.espec.ws/download.php?id=203603 (f_sw_Hz p.3; V_sw_max_V p.2)"
+   "source": "Silergy SY7208 datasheet https://monitor.espec.ws/download.php?id=203603 (f_sw_Hz p.3; V_sw_max_V p.2) (+ I_out_max_A p.3)"
   },
   {
    "match": "(?i)^SY8089",
@@ -871,10 +928,11 @@
      1800000.0
     ],
     "r_on_ohm": 0.15,
-    "v_sw_max_V": 8.5
+    "v_sw_max_V": 8.5,
+    "I_out_max_A": 2
    },
    "from_library": "sy8089.pdf",
-   "source": "Silergy SY8089 datasheet https://dfsimg1.hqewimg.com/group1/M00/1B/FF/wKhk7WCxM76Af_NPAAy73C1sdyM461.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.2)"
+   "source": "Silergy SY8089 datasheet https://dfsimg1.hqewimg.com/group1/M00/1B/FF/wKhk7WCxM76Af_NPAAy73C1sdyM461.pdf (f_sw_Hz p.4; R_on_high_ohm p.4; V_sw_max_V p.2) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)BQ25306",
@@ -890,10 +948,11 @@
     "v_sw_max_V": [
      20,
      20
-    ]
+    ],
+    "I_out_max_A": 3.0
    },
    "from_library": "bq25306rter.pdf",
-   "source": "Texas Instruments BQ25306RTER datasheet https://www.ti.com/lit/pdf/SLUSDC7 (f_sw_Hz p.10; R_on_high_ohm p.9; V_sw_max_V p.7)"
+   "source": "Texas Instruments BQ25306RTER datasheet https://www.ti.com/lit/pdf/SLUSDC7 (f_sw_Hz p.10; R_on_high_ohm p.9; V_sw_max_V p.7) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)TPS563201",
@@ -903,10 +962,11 @@
     "v_sw_max_V": [
      19,
      19
-    ]
+    ],
+    "I_out_max_A": 3.0
    },
    "from_library": "tps563201.pdf",
-   "source": "Texas Instruments TPS563201DDCR datasheet https://www.ti.com/lit/ds/symlink/tps563201.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS563201DDCR datasheet https://www.ti.com/lit/ds/symlink/tps563201.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)TPSM5D1806",
@@ -915,28 +975,31 @@
      500000.0,
      2000000.0
     ],
-    "v_sw_max_V": 16
+    "v_sw_max_V": 16,
+    "I_out_max_A": 12
    },
    "from_library": "tpsm5d1806rdbr.pdf",
-   "source": "Texas Instruments TPSM5D1806RDBR datasheet https://www.ti.com/lit/gpn/TPSM5D1806 (f_sw_Hz p.7; V_sw_max_V p.5)"
+   "source": "Texas Instruments TPSM5D1806RDBR datasheet https://www.ti.com/lit/gpn/TPSM5D1806 (f_sw_Hz p.7; V_sw_max_V p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TLV62568(?![0-9P])",
    "data": {
     "f_sw_Hz": 1500000,
-    "r_on_ohm": 0.15
+    "r_on_ohm": 0.15,
+    "I_out_max_A": 1
    },
    "from_library": "tlv62568dbvr.pdf",
-   "source": "Texas Instruments TLV62568 datasheet https://www.ti.com/lit/ds/symlink/tlv62568.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TLV62568 datasheet https://www.ti.com/lit/ds/symlink/tlv62568.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TLV62569(?![0-9P])",
    "data": {
     "f_sw_Hz": 1500000,
-    "r_on_ohm": 0.1
+    "r_on_ohm": 0.1,
+    "I_out_max_A": 2
    },
    "from_library": "tlv62569dbvr.pdf",
-   "source": "Texas Instruments TLV62569 datasheet https://www.ti.com/lit/ds/symlink/tlv62569.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TLV62569 datasheet https://www.ti.com/lit/ds/symlink/tlv62569.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TMC6300",
@@ -957,10 +1020,11 @@
      300000.0,
      500000.0
     ],
-    "v_sw_max_V": 10
+    "v_sw_max_V": 10,
+    "I_out_max_A": 1.0
    },
    "from_library": "tp5410.pdf",
-   "source": "Nanjing Top Power ASIC Corp. (TOPPOWER) TP5410 datasheet https://datasheet.lcsc.com/datasheet/pdf/5340625b6d374528acef751a07e940c4.pdf?productCode=C79927 (f_sw_Hz p.6; V_sw_max_V p.2)"
+   "source": "Nanjing Top Power ASIC Corp. (TOPPOWER) TP5410 datasheet https://datasheet.lcsc.com/datasheet/pdf/5340625b6d374528acef751a07e940c4.pdf?productCode=C79927 (f_sw_Hz p.6; V_sw_max_V p.2) (+ I_out_max_A p.2)"
   },
   {
    "match": "(?i)^TPS2066",
@@ -989,20 +1053,22 @@
    "data": {
     "f_sw_Hz": 600000,
     "r_on_ohm": 0.022,
-    "v_sw_max_V": 28
+    "v_sw_max_V": 28,
+    "I_out_max_A": 8
    },
    "from_library": "tps51386.pdf",
-   "source": "Texas Instruments TPS51386 datasheet https://www.ti.com/lit/ds/symlink/tps51386.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS51386 datasheet https://www.ti.com/lit/ds/symlink/tps51386.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS54228(?!\\d)",
    "data": {
     "f_sw_Hz": 700000,
     "r_on_ohm": 0.155,
-    "v_sw_max_V": 20
+    "v_sw_max_V": 20,
+    "I_out_max_A": 2
    },
    "from_library": "tps54228.pdf",
-   "source": "Texas Instruments TPS54228 datasheet https://www.ti.com/lit/ds/symlink/tps54228.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS54228 datasheet https://www.ti.com/lit/ds/symlink/tps54228.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS5430(?!\\d)",
@@ -1015,10 +1081,11 @@
      0.1,
      0.23
     ],
-    "v_sw_max_V": 40
+    "v_sw_max_V": 40,
+    "I_out_max_A": 3
    },
    "from_library": "tps5430dda.pdf",
-   "source": "Texas Instruments TPS5430 datasheet https://www.ti.com/lit/ds/symlink/tps5430.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS5430 datasheet https://www.ti.com/lit/ds/symlink/tps5430.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS54331(?!\\d)",
@@ -1031,10 +1098,11 @@
      0.08,
      0.15
     ],
-    "v_sw_max_V": 30
+    "v_sw_max_V": 30,
+    "I_out_max_A": 3
    },
    "from_library": "tps54331dr.pdf",
-   "source": "Texas Instruments TPS54331 datasheet https://www.ti.com/lit/ds/symlink/tps54331.pdf (f_sw_Hz p.6; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS54331 datasheet https://www.ti.com/lit/ds/symlink/tps54331.pdf (f_sw_Hz p.6; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS563300",
@@ -1044,10 +1112,11 @@
      550000
     ],
     "r_on_ohm": 0.076,
-    "v_sw_max_V": 30
+    "v_sw_max_V": 30,
+    "I_out_max_A": 3
    },
    "from_library": "tps563300drlr.pdf",
-   "source": "Texas Instruments TPS563300DRLR datasheet https://www.ti.com/lit/ds/symlink/tps563300.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS563300DRLR datasheet https://www.ti.com/lit/ds/symlink/tps563300.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS56339(?!\\d)",
@@ -1057,30 +1126,33 @@
      600000
     ],
     "r_on_ohm": 0.07,
-    "v_sw_max_V": 26
+    "v_sw_max_V": 26,
+    "I_out_max_A": 3
    },
    "from_library": "tps56339.pdf",
-   "source": "Texas Instruments TPS56339 datasheet https://www.ti.com/lit/ds/symlink/tps56339.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS56339 datasheet https://www.ti.com/lit/ds/symlink/tps56339.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS565208(?!\\d)",
    "data": {
     "f_sw_Hz": 500000,
     "r_on_ohm": 0.031,
-    "v_sw_max_V": 19
+    "v_sw_max_V": 19,
+    "I_out_max_A": 5
    },
    "from_library": "tps565208ddc.pdf",
-   "source": "Texas Instruments TPS565208 datasheet https://www.ti.com/lit/ds/symlink/tps565208.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS565208 datasheet https://www.ti.com/lit/ds/symlink/tps565208.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS56C230(?!\\d)",
    "data": {
     "f_sw_Hz": 500000,
     "r_on_ohm": 0.017,
-    "v_sw_max_V": 20
+    "v_sw_max_V": 20,
+    "I_out_max_A": 12
    },
    "from_library": "tps56c230rjer.pdf",
-   "source": "Texas Instruments TPS56C230 datasheet https://www.ti.com/lit/ds/symlink/tps56c230.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS56C230 datasheet https://www.ti.com/lit/ds/symlink/tps56c230.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS61090",
@@ -1102,10 +1174,11 @@
      600000.0,
      900000.0
     ],
-    "v_sw_max_V": 30
+    "v_sw_max_V": 30,
+    "I_out_max_A": 0.03
    },
    "from_library": "tps61158drvr.pdf",
-   "source": "Texas Instruments TPS61158DRVR datasheet https://www.ti.com/lit/ds/symlink/tps61158.pdf (f_sw_Hz p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS61158DRVR datasheet https://www.ti.com/lit/ds/symlink/tps61158.pdf (f_sw_Hz p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS61232",
@@ -1115,20 +1188,22 @@
      0.05,
      0.075
     ],
-    "v_sw_max_V": 7
+    "v_sw_max_V": 7,
+    "I_out_max_A": 2.1
    },
    "from_library": "tps61232drct.pdf",
-   "source": "Texas Instruments TPS61232DRCT datasheet https://www.ti.com/lit/ds/symlink/tps61232.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS61232DRCT datasheet https://www.ti.com/lit/ds/symlink/tps61232.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS61252",
    "data": {
     "f_sw_Hz": 3250000.0,
     "r_on_ohm": 0.2,
-    "v_sw_max_V": 7
+    "v_sw_max_V": 7,
+    "I_out_max_A": 1.5
    },
    "from_library": "tps61252dsg.pdf",
-   "source": "Texas Instruments TPS61252DSG datasheet https://www.ti.com/lit/ds/symlink/tps61252.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS61252DSG datasheet https://www.ti.com/lit/ds/symlink/tps61252.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^TPS62130",
@@ -1137,10 +1212,11 @@
     "r_on_ohm": [
      0.04,
      0.07
-    ]
+    ],
+    "I_out_max_A": 3
    },
    "from_library": "tps62130.pdf",
-   "source": "Texas Instruments TPS62130 datasheet https://www.ti.com/lit/ds/symlink/tps62130.pdf (f_sw_Hz p.3; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TPS62130 datasheet https://www.ti.com/lit/ds/symlink/tps62130.pdf (f_sw_Hz p.3; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62136",
@@ -1150,10 +1226,11 @@
      0.1,
      0.18
     ],
-    "v_sw_max_V": 25.5
+    "v_sw_max_V": 25.5,
+    "I_out_max_A": 4
    },
    "from_library": "tps621361.pdf",
-   "source": "Texas Instruments TPS621361 datasheet https://www.ti.com/lit/ds/symlink/tps62136.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS621361 datasheet https://www.ti.com/lit/ds/symlink/tps62136.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62160(?!\\d)",
@@ -1162,10 +1239,11 @@
     "r_on_ohm": [
      0.3,
      0.6
-    ]
+    ],
+    "I_out_max_A": 1
    },
    "from_library": "tps62160.pdf",
-   "source": "Texas Instruments TPS62160 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf (f_sw_Hz p.8; R_on_high_ohm p.6)"
+   "source": "Texas Instruments TPS62160 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf (f_sw_Hz p.8; R_on_high_ohm p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62163(?!\\d)",
@@ -1174,10 +1252,11 @@
     "r_on_ohm": [
      0.3,
      0.6
-    ]
+    ],
+    "I_out_max_A": 1
    },
    "from_library": "tps62160.pdf",
-   "source": "Texas Instruments TPS62163 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf (f_sw_Hz p.8; R_on_high_ohm p.6)"
+   "source": "Texas Instruments TPS62163 datasheet https://www.ti.com/lit/ds/symlink/tps62160.pdf (f_sw_Hz p.8; R_on_high_ohm p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62172",
@@ -1187,10 +1266,11 @@
      0.3,
      0.6
     ],
-    "v_sw_max_V": 24.5
+    "v_sw_max_V": 24.5,
+    "I_out_max_A": 0.5
    },
    "from_library": "tps62172.pdf",
-   "source": "Texas Instruments TPS62172 datasheet https://www.ti.com/lit/ds/symlink/tps62172.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS62172 datasheet https://www.ti.com/lit/ds/symlink/tps62172.pdf (f_sw_Hz p.1; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^TPS62175",
@@ -1199,10 +1279,11 @@
     "r_on_ohm": [
      0.85,
      1.43
-    ]
+    ],
+    "I_out_max_A": 0.5
    },
    "from_library": "tps62175dqc.pdf",
-   "source": "Texas Instruments TPS62175DQC datasheet https://www.ti.com/lit/ds/symlink/tps62175.pdf (f_sw_Hz p.8; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TPS62175DQC datasheet https://www.ti.com/lit/ds/symlink/tps62175.pdf (f_sw_Hz p.8; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62177(?!\\d)",
@@ -1211,10 +1292,11 @@
     "r_on_ohm": [
      0.85,
      1.43
-    ]
+    ],
+    "I_out_max_A": 0.5
    },
    "from_library": "tps62177dqc.pdf",
-   "source": "Texas Instruments TPS62177 datasheet https://www.ti.com/lit/ds/symlink/tps62177.pdf (f_sw_Hz p.1; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TPS62177 datasheet https://www.ti.com/lit/ds/symlink/tps62177.pdf (f_sw_Hz p.1; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS62203(?!\\d)",
@@ -1226,10 +1308,11 @@
     "r_on_ohm": [
      0.53,
      0.69
-    ]
+    ],
+    "I_out_max_A": 0.3
    },
    "from_library": "tps62203dbv.pdf",
-   "source": "Texas Instruments TPS62203 datasheet https://www.ti.com/lit/ds/symlink/tps62203.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "Texas Instruments TPS62203 datasheet https://www.ti.com/lit/ds/symlink/tps62203.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS62260",
@@ -1242,10 +1325,11 @@
      0.24,
      0.48
     ],
-    "v_sw_max_V": 7
+    "v_sw_max_V": 7,
+    "I_out_max_A": 0.6
    },
    "from_library": "tps62260.pdf",
-   "source": "Texas Instruments TPS62260 datasheet https://www.ti.com/lit/ds/symlink/tps62260.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS62260 datasheet https://www.ti.com/lit/ds/symlink/tps62260.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^TPS62913",
@@ -1258,10 +1342,11 @@
      0.057,
      0.095
     ],
-    "v_sw_max_V": 21
+    "v_sw_max_V": 21,
+    "I_out_max_A": 3
    },
    "from_library": "tps62913.pdf",
-   "source": "Texas Instruments TPS62913 datasheet https://www.ti.com/lit/ds/symlink/tps62913.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS62913 datasheet https://www.ti.com/lit/ds/symlink/tps62913.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS62933(?![0-9FOP])",
@@ -1271,10 +1356,11 @@
      550000
     ],
     "r_on_ohm": 0.076,
-    "v_sw_max_V": 32
+    "v_sw_max_V": 32,
+    "I_out_max_A": 3
    },
    "from_library": "tps62933.pdf",
-   "source": "Texas Instruments TPS62933 datasheet https://www.ti.com/lit/ds/symlink/tps62933.pdf (f_sw_Hz p.7; R_on_high_ohm p.6; V_sw_max_V p.5)"
+   "source": "Texas Instruments TPS62933 datasheet https://www.ti.com/lit/ds/symlink/tps62933.pdf (f_sw_Hz p.7; R_on_high_ohm p.6; V_sw_max_V p.5) (+ I_out_max_A p.5)"
   },
   {
    "match": "(?i)^TPS63001",
@@ -1284,10 +1370,11 @@
      1500000
     ],
     "r_on_ohm": 0.1,
-    "v_sw_max_V": 7
+    "v_sw_max_V": 7,
+    "I_out_max_A": 1.2
    },
    "from_library": "tps63001drcr.pdf",
-   "source": "Texas Instruments TPS63001DRCR datasheet https://www.ti.com/lit/ds/symlink/tps63001.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS63001DRCR datasheet https://www.ti.com/lit/ds/symlink/tps63001.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS63020",
@@ -1297,10 +1384,11 @@
      2600000.0
     ],
     "r_on_ohm": 0.05,
-    "v_sw_max_V": 7
+    "v_sw_max_V": 7,
+    "I_out_max_A": 2
    },
    "from_library": "tps63020.pdf",
-   "source": "Texas Instruments TPS63020 datasheet https://www.ti.com/lit/ds/symlink/tps63020.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.5)"
+   "source": "Texas Instruments TPS63020 datasheet https://www.ti.com/lit/ds/symlink/tps63020.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS63060",
@@ -1310,10 +1398,11 @@
      2600000.0
     ],
     "r_on_ohm": 0.09,
-    "v_sw_max_V": 17
+    "v_sw_max_V": 17,
+    "I_out_max_A": 2
    },
    "from_library": "tps63060.pdf",
-   "source": "Texas Instruments TPS63060 datasheet https://www.ti.com/lit/ds/symlink/tps63060.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.5)"
+   "source": "Texas Instruments TPS63060 datasheet https://www.ti.com/lit/ds/symlink/tps63060.pdf (f_sw_Hz p.6; R_on_high_ohm p.6; V_sw_max_V p.5) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^TPS630701",
@@ -1325,10 +1414,11 @@
     "r_on_ohm": [
      0.05,
      0.08
-    ]
+    ],
+    "I_out_max_A": 2
    },
    "from_library": "tps630701rnmr.pdf",
-   "source": "Texas Instruments TPS630701 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf (f_sw_Hz p.7; R_on_high_ohm p.7)"
+   "source": "Texas Instruments TPS630701 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf (f_sw_Hz p.7; R_on_high_ohm p.7) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^TPS63070(?![12])",
@@ -1340,10 +1430,11 @@
     "r_on_ohm": [
      0.05,
      0.08
-    ]
+    ],
+    "I_out_max_A": 2
    },
    "from_library": "tps63070rnmr.pdf",
-   "source": "Texas Instruments TPS63070 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf (f_sw_Hz p.7; R_on_high_ohm p.7)"
+   "source": "Texas Instruments TPS63070 datasheet https://www.ti.com/lit/ds/symlink/tps63070.pdf (f_sw_Hz p.7; R_on_high_ohm p.7) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^TPS631000",
@@ -1353,29 +1444,32 @@
      2200000.0
     ],
     "r_on_ohm": 0.045,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 1.5
    },
    "from_library": "tps631000drlr.pdf",
-   "source": "Texas Instruments TPS631000 datasheet https://www.ti.com/lit/ds/symlink/tps631000.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS631000 datasheet https://www.ti.com/lit/ds/symlink/tps631000.pdf (f_sw_Hz p.5; R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS63802",
    "data": {
     "f_sw_Hz": 1400000.0,
     "r_on_ohm": 0.047,
-    "v_sw_max_V": 6
+    "v_sw_max_V": 6,
+    "I_out_max_A": 2
    },
    "from_library": "tps63802dlar.pdf",
-   "source": "Texas Instruments TPS63802 datasheet https://www.ti.com/lit/ds/symlink/tps63802.pdf (f_sw_Hz p.7; R_on_high_ohm p.6; V_sw_max_V p.5)"
+   "source": "Texas Instruments TPS63802 datasheet https://www.ti.com/lit/ds/symlink/tps63802.pdf (f_sw_Hz p.7; R_on_high_ohm p.6; V_sw_max_V p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^TPS63900",
    "data": {
     "r_on_ohm": 0.155,
-    "v_sw_max_V": 5.9
+    "v_sw_max_V": 5.9,
+    "I_out_max_A": 0.4
    },
    "from_library": "tps63900.pdf",
-   "source": "Texas Instruments TPS63900 datasheet https://www.ti.com/lit/ds/symlink/tps63900.pdf (R_on_high_ohm p.5; V_sw_max_V p.4)"
+   "source": "Texas Instruments TPS63900 datasheet https://www.ti.com/lit/ds/symlink/tps63900.pdf (R_on_high_ohm p.5; V_sw_max_V p.4) (+ I_out_max_A p.4)"
   },
   {
    "match": "(?i)^TPS650861",
@@ -1397,10 +1491,11 @@
      0.132,
      0.26
     ],
-    "v_sw_max_V": 40
+    "v_sw_max_V": 40,
+    "I_out_max_A": 0.6
    },
    "from_library": "tpsm33606s5qrdnrq1.pdf",
-   "source": "Texas Instruments TPSM33606S5QRDNRQ1 datasheet https://www.ti.com/lit/ds/symlink/tpsm33606-q1.pdf (f_sw_Hz p.8; R_on_high_ohm p.8; V_sw_max_V p.6)"
+   "source": "Texas Instruments TPSM33606S5QRDNRQ1 datasheet https://www.ti.com/lit/ds/symlink/tpsm33606-q1.pdf (f_sw_Hz p.8; R_on_high_ohm p.8; V_sw_max_V p.6) (+ I_out_max_A p.6)"
   },
   {
    "match": "(?i)^TX4138",
@@ -1409,10 +1504,11 @@
      160000.0,
      240000.0
     ],
-    "r_on_ohm": 0.032
+    "r_on_ohm": 0.032,
+    "I_out_max_A": 4
    },
    "from_library": "tx4138-esoic-8-.pdf",
-   "source": "XDS Semiconductor (xdssemi.com) TX4138 datasheet https://datasheet.lcsc.com/datasheet/pdf/d024c4d04581d564b9ef26614fc64acf.pdf?productCode=C329267 (f_sw_Hz p.3; R_on_high_ohm p.3)"
+   "source": "XDS Semiconductor (xdssemi.com) TX4138 datasheet https://datasheet.lcsc.com/datasheet/pdf/d024c4d04581d564b9ef26614fc64acf.pdf?productCode=C329267 (f_sw_Hz p.3; R_on_high_ohm p.3) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^XC9141",
@@ -1422,10 +1518,11 @@
      1380000.0
     ],
     "r_on_ohm": 0.3,
-    "v_sw_max_V": 7.0
+    "v_sw_max_V": 7.0,
+    "I_out_max_A": 0.8
    },
    "from_library": "xc9141.pdf",
-   "source": "Torex Semiconductor XC9141 series datasheet https://www.farnell.com/datasheets/3118423.pdf (f_sw_Hz p.7; R_on_high_ohm p.7; V_sw_max_V p.6)"
+   "source": "Torex Semiconductor XC9141 series datasheet https://www.farnell.com/datasheets/3118423.pdf (f_sw_Hz p.7; R_on_high_ohm p.7; V_sw_max_V p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^XL1509-3\\.3",
@@ -1433,10 +1530,11 @@
     "f_sw_Hz": [
      127000.0,
      173000.0
-    ]
+    ],
+    "I_out_max_A": 2
    },
    "from_library": "xl1509-3-3.pdf",
-   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL1509-3.3 datasheet http://www.xlsemi.com/datasheet/XL1509-EN.pdf (f_sw_Hz p.6)"
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL1509-3.3 datasheet http://www.xlsemi.com/datasheet/XL1509-EN.pdf (f_sw_Hz p.6) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^XL4005",
@@ -1444,10 +1542,11 @@
     "f_sw_Hz": [
      240000.0,
      360000.0
-    ]
+    ],
+    "I_out_max_A": 5
    },
    "from_library": "xl4005.pdf",
-   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4005 datasheet http://www.xlsemi.com/datasheet/XL4005-EN.pdf (f_sw_Hz p.5)"
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4005 datasheet http://www.xlsemi.com/datasheet/XL4005-EN.pdf (f_sw_Hz p.5) (+ I_out_max_A p.1)"
   },
   {
    "match": "(?i)^XL4015",
@@ -1459,10 +1558,595 @@
     "r_on_ohm": [
      0.06,
      0.08
-    ]
+    ],
+    "I_out_max_A": 5
    },
    "from_library": "xl4015.pdf",
-   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4015 datasheet http://www.xlsemi.com/datasheet/XL4015-EN.pdf (f_sw_Hz p.5; R_on_high_ohm p.5)"
+   "source": "XLSEMI (Shanghai XinLong Semiconductor) XL4015 datasheet http://www.xlsemi.com/datasheet/XL4015-EN.pdf (f_sw_Hz p.5; R_on_high_ohm p.5) (+ I_out_max_A p.1)"
+  },
+  {
+   "match": "1N5817",
+   "data": {
+    "I_f_max_A": 1.0
+   },
+   "from_library": "1n5817.pdf",
+   "source": "Diodes Incorporated 1N5817 datasheet https://www.diodes.com/assets/Datasheets/ds23001.pdf (I_f_max_A p.2)"
+  },
+  {
+   "match": "(?i)^Adafruit[_ ]16.?channel[_ ]servo",
+   "data": {
+    "I_supply_A": [
+     0.002,
+     0.006,
+     0.01
+    ]
+   },
+   "from_library": "adafruit-16channel-servo-driver.pdf",
+   "source": "Adafruit (PCA9685 by NXP) Adafruit 16-Channel 12-bit PWM/Servo Driver (PCA9685) datasheet https://cdn-shop.adafruit.com/datasheets/PCA9685.pdf (I_supply_typ_A p.38, I_supply_max_A p.38)"
+  },
+  {
+   "match": "(?i)^ANNA-B112",
+   "data": {
+    "I_supply_A": [
+     0.0018000000000000002,
+     0.0054,
+     0.021
+    ]
+   },
+   "from_library": "anna-b112.pdf",
+   "source": "u-blox ANNA-B112 datasheet https://cdn.sparkfun.com/assets/9/4/4/8/9/ANNA-B112_DataSheet.pdf (I_supply_typ_A p.25, I_supply_max_A p.25)"
+  },
+  {
+   "match": "(?i)^ATmega2560",
+   "data": {
+    "I_supply_A": [
+     0.0033333333333333335,
+     0.01,
+     0.014
+    ]
+   },
+   "from_library": "atmega2560-16au.pdf",
+   "source": "Microchip (Atmel) ATmega2560-16AU datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf (I_supply_typ_A p.356, I_supply_max_A p.356)"
+  },
+  {
+   "match": "(?i)^ATmega328",
+   "data": {
+    "I_supply_A": [
+     0.0017333333333333333,
+     0.0052,
+     0.012
+    ]
+   },
+   "from_library": "atmega328.pdf",
+   "source": "Microchip (Atmel) ATmega328 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf (I_supply_typ_A p.311, I_supply_max_A p.311)"
+  },
+  {
+   "match": "(?i)^ATmega32U4",
+   "data": {
+    "I_supply_A": [
+     0.0033333333333333335,
+     0.01,
+     0.027
+    ]
+   },
+   "from_library": "atmega32u4.pdf",
+   "source": "Microchip (Atmel) ATmega32U4-MU datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf (I_supply_typ_A p.384, I_supply_max_A p.384)"
+  },
+  {
+   "match": "(?i)^B0530WS",
+   "data": {
+    "I_f_max_A": 0.5
+   },
+   "from_library": "b0530ws.pdf",
+   "source": "Diodes Incorporated B0530WS-7-F datasheet https://www.diodes.com/assets/Datasheets/B0530WS.pdf (I_f_max_A p.2)"
+  },
+  {
+   "match": "(?i)^CC1352R1F3",
+   "data": {
+    "I_supply_A": [
+     0.0009633333333333334,
+     0.00289,
+     0.00867
+    ]
+   },
+   "from_library": "cc1352r1f3rgzr.pdf",
+   "source": "Texas Instruments CC1352R1F3RGZ datasheet https://www.ti.com/lit/ds/symlink/cc1352r.pdf (I_supply_typ_A p.13)"
+  },
+  {
+   "match": "(?i)^CC6-1212DF-E",
+   "data": {
+    "I_out_max_A": 0.25
+   },
+   "from_library": "cc6-1212df-e.pdf",
+   "source": "TDK-Lambda CC6-1212DF-E datasheet https://static.chipdip.ru/lib/880/DOC031880362.pdf (I_out_max_A p.2)"
+  },
+  {
+   "match": "Raspberry\\ Pi\\ Compute\\ Module\\ 4",
+   "data": {
+    "I_supply_A": [
+     0.13333333333333333,
+     0.4,
+     1.2000000000000002
+    ]
+   },
+   "from_library": "cm4.pdf",
+   "source": "Raspberry Pi Raspberry Pi Compute Module 4 datasheet https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf (I_supply_typ_A p.16)"
+  },
+  {
+   "match": "Raspberry\\ Pi\\ Compute\\ Module\\ 5",
+   "data": {
+    "I_supply_A": [
+     0.3,
+     0.9,
+     2.7
+    ]
+   },
+   "from_library": "computemodule5-cm5.pdf",
+   "source": "Raspberry Pi Ltd Raspberry Pi Compute Module 5 datasheet https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf (I_supply_typ_A p.16)"
+  },
+  {
+   "match": "(?i)LIF-?MD6000",
+   "data": {
+    "I_supply_A": [
+     0.0023333333333333335,
+     0.007,
+     0.021
+    ]
+   },
+   "from_library": "crosslink.pdf",
+   "source": "Lattice Semiconductor LIF-MD6000-6JMG80I datasheet https://www.latticesemi.com/api/document/download?id=51662 (I_supply_typ_A p.32)"
+  },
+  {
+   "match": "(?i)^(DC)?TR-?72D",
+   "data": {
+    "I_supply_A": [
+     0.004033333333333333,
+     0.0121,
+     0.0215
+    ]
+   },
+   "from_library": "tr-72d.pdf",
+   "source": "IQRF Tech DCTR-72D datasheet https://www.acdcshop.gr/content/TR-72D.pdf (I_supply_typ_A p.3, I_supply_max_A p.3)"
+  },
+  {
+   "match": "(?i)^ESP-?12S",
+   "data": {
+    "I_supply_A": [
+     0.023666666666666666,
+     0.071,
+     0.21299999999999997
+    ]
+   },
+   "from_library": "esp-12s.pdf",
+   "source": "Ai-Thinker ESP-12S datasheet https://cdn.zbotic.in/wp-content/uploads/2023/03/AI1703-1.pdf (I_supply_typ_A p.6)"
+  },
+  {
+   "match": "(?i)^ESP32-S2[-_]?(MODULE[-_])?WROVER",
+   "data": {
+    "I_supply_A": [
+     0.027,
+     0.081,
+     0.34
+    ]
+   },
+   "from_library": "esp32-s2-wrover.pdf",
+   "source": "Espressif Systems ESP32-S2-WROVER datasheet https://documentation.espressif.com/esp32-s2-wrover_esp32-s2-wrover-i_datasheet_en.pdf (I_supply_typ_A p.15, I_supply_max_A p.15)"
+  },
+  {
+   "match": "(?i)^ESP32-?S3-?MINI-?1",
+   "data": {
+    "I_supply_A": [
+     0.03166666666666667,
+     0.095,
+     0.355
+    ]
+   },
+   "from_library": "esp32-s3-mini-1-n4r2.pdf",
+   "source": "Espressif Systems ESP32-S3-MINI-1-N4R2 datasheet https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf (I_supply_typ_A p.28, I_supply_max_A p.28)"
+  },
+  {
+   "match": "ESP32\\-WROOM\\-32E",
+   "data": {
+    "I_supply_A": [
+     0.037333333333333336,
+     0.112,
+     0.379
+    ]
+   },
+   "from_library": "esp32-wroom-32e.pdf",
+   "source": "Espressif Systems ESP32-WROOM-32E datasheet https://espressif.com/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf (I_supply_typ_A p.29, I_supply_max_A p.29)"
+  },
+  {
+   "match": "(?i)^ESP32\\b",
+   "data": {
+    "I_supply_A": [
+     0.03333333333333333,
+     0.1,
+     0.24
+    ]
+   },
+   "from_library": "esp32.pdf",
+   "source": "Espressif Systems ESP32 (QFN48 chip variants, e.g. ESP32-D0WD-V3) datasheet https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf (I_supply_typ_A p.52, I_supply_max_A p.52)"
+  },
+  {
+   "match": "(?i)^HC-?SR501",
+   "data": {
+    "I_supply_A": [
+     0.021666666666666667,
+     0.065,
+     0.195
+    ]
+   },
+   "from_library": "hc-sr501.pdf",
+   "source": "generic module maker (no single manufacturer) HC-SR501 datasheet https://handsontec.com/dataspecs/sensor/PIR%20SR501%20Motion%20Sensor.pdf (I_supply_typ_A p.1)"
+  },
+  {
+   "match": "(?i)^HDSP-?7501",
+   "data": {
+    "I_f_max_A": 0.03
+   },
+   "from_library": "hdsp-7501.pdf",
+   "source": "Broadcom HDSP-7501 datasheet https://docs.broadcom.com/doc/AV02-2553EN (I_f_max_A p.4)"
+  },
+  {
+   "match": "(?i)^MBR0540",
+   "data": {
+    "I_f_max_A": 0.5
+   },
+   "from_library": "mbr0540.pdf",
+   "source": "onsemi (also made by Micro Commercial, SMC Diode, others) MBR0540 datasheet https://storage.sea.com.ua/tech_info/vishay/mbr0540.pdf (I_f_max_A p.1)"
+  },
+  {
+   "match": "(?i)^MCP73831",
+   "data": {
+    "I_out_max_A": 0.5
+   },
+   "from_library": "mcp73831.pdf",
+   "source": "Microchip Technology MCP73831 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf (I_out_max_A p.1)"
+  },
+  {
+   "match": "(?i)^MCP73871",
+   "data": {
+    "I_out_max_A": 1.0
+   },
+   "from_library": "mcp73871.pdf",
+   "source": "Microchip Technology MCP73871 datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73871-Data-Sheet-20002090E.pdf (I_out_max_A p.6)"
+  },
+  {
+   "match": "(?i)RP2040",
+   "data": {
+    "I_supply_A": [
+     0.0119,
+     0.0357,
+     0.0521
+    ]
+   },
+   "from_library": "rp2040.pdf",
+   "source": "Raspberry Pi RP2040 datasheet https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf (I_supply_typ_A p.624, I_supply_max_A p.624)"
+  },
+  {
+   "match": "XIAO\\ ESP32C3\\ \\(ESP32\\-C3\\ chip\\)",
+   "data": {
+    "I_supply_A": [
+     0.028,
+     0.084,
+     0.252
+    ]
+   },
+   "from_library": "esp32-c3.pdf",
+   "source": "Seeed Studio (chip: Espressif Systems) XIAO ESP32C3 (ESP32-C3 chip) datasheet https://files.seeedstudio.com/wiki/Seeed-Studio-XIAO-ESP32/esp32-c3_datasheet.pdf (I_supply_typ_A p.33)"
+  },
+  {
+   "match": "(?i)nrf24l01",
+   "data": {
+    "I_supply_A": [
+     0.0037666666666666664,
+     0.0113,
+     0.0339
+    ]
+   },
+   "from_library": "nrf24l01.pdf",
+   "source": "Nordic Semiconductor nRF24L01+ (chip on PA/LNA breakout) datasheet https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf (I_supply_typ_A p.14)"
+  },
+  {
+   "match": "(?i)^NRF24L01",
+   "data": {
+    "I_supply_A": [
+     0.0037666666666666664,
+     0.0113,
+     0.0339
+    ]
+   },
+   "from_library": "nrf24l01p.pdf",
+   "source": "Nordic Semiconductor nRF24L01+ datasheet https://cdn.sparkfun.com/assets/home_page_posts/2/6/7/3/nRF24L01P.pdf (I_supply_typ_A p.14)"
+  },
+  {
+   "match": "(?i)^nRF24L01P?",
+   "data": {
+    "I_supply_A": [
+     0.0037666666666666664,
+     0.0113,
+     0.0135
+    ]
+   },
+   "from_library": "nrf24l01p.pdf",
+   "source": "Nordic Semiconductor nRF24L01+ datasheet https://www.sparkfun.com/datasheets/Components/SMD/nRF24L01Pluss_Preliminary_Product_Specification_v1_0.pdf (I_supply_typ_A p.14, I_supply_max_A p.14)"
+  },
+  {
+   "match": "(?i)^NUCLEO-F446RE",
+   "data": {
+    "I_supply_A": [
+     0.009666666666666667,
+     0.029,
+     0.11
+    ]
+   },
+   "from_library": "nucleo-f446re.pdf",
+   "source": "STMicroelectronics NUCLEO-F446RE datasheet https://pdf.direnc.net/upload/stm32f446ret6-datasheet.pdf (I_supply_typ_A p.83, I_supply_max_A p.83)"
+  },
+  {
+   "match": "(?i)^PIC32MX350F128",
+   "data": {
+    "I_supply_A": [
+     0.016666666666666666,
+     0.05,
+     0.075
+    ]
+   },
+   "from_library": "pic32mx350f128l.pdf",
+   "source": "Microchip PIC32MX350F128L datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/PIC32MX330350370430450470_Datasheet_DS60001185H.pdf (I_supply_typ_A p.284, I_supply_max_A p.284)"
+  },
+  {
+   "match": "Raspberry\\ Pi\\ Pico",
+   "data": {
+    "I_supply_A": [
+     0.028833333333333332,
+     0.0865,
+     0.25949999999999995
+    ]
+   },
+   "from_library": "pico.pdf",
+   "source": "Raspberry Pi Ltd Raspberry Pi Pico datasheet https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (I_supply_typ_A p.13)"
+  },
+  {
+   "match": "(?i)^Pro_?Micro",
+   "data": {
+    "I_supply_A": [
+     0.0033333333333333335,
+     0.01,
+     0.027
+    ]
+   },
+   "from_library": "promicro.pdf",
+   "source": "Pro Micro datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf (I_supply_typ_A p.384, I_supply_max_A p.384)"
+  },
+  {
+   "match": "(?i)^RAK3172",
+   "data": {
+    "I_supply_A": [
+     0.00174,
+     0.00522,
+     0.01566
+    ]
+   },
+   "from_library": "rak3172-8-sm-i.pdf",
+   "source": "RAKwireless RAK3172-8-SM-I datasheet https://docs.rakwireless.com/product-categories/wisduo/rak3172-module/datasheet/ (I_supply_typ_A p.5)"
+  },
+  {
+   "match": "(?i)^Raspberry ?Pi[_ ]Pico\\b",
+   "data": {
+    "I_supply_A": [
+     0.028833333333333332,
+     0.0865,
+     0.0928
+    ]
+   },
+   "from_library": "pico.pdf",
+   "source": "Raspberry Pi Raspberry Pi Pico datasheet https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf (I_supply_typ_A p.13, I_supply_max_A p.13)"
+  },
+  {
+   "match": "(?i)^RFM69",
+   "data": {
+    "I_supply_A": [
+     0.005333333333333333,
+     0.016,
+     0.048
+    ]
+   },
+   "from_library": "rfm69-9x.pdf",
+   "source": "HOPE Microelectronics (HopeRF) RFM69HCW datasheet https://pdf.direnc.net/upload/rfm69hcw-433s2-433-mhz-smd-rf-alici-verici-modulu-datasheet.pdf (I_supply_typ_A p.12)"
+  },
+  {
+   "match": "(?i)^RFM95W?",
+   "data": {
+    "I_supply_A": [
+     0.0036000000000000003,
+     0.0108,
+     0.0324
+    ]
+   },
+   "from_library": "rfm95w.pdf",
+   "source": "HOPERF RFM95W-915S2 datasheet https://cdn.sparkfun.com/assets/learn_tutorials/8/0/4/RFM95_96_97_98W.pdf (I_supply_typ_A p.13)"
+  },
+  {
+   "match": "(?i)^RP2040",
+   "data": {
+    "I_supply_A": [
+     0.0119,
+     0.0357,
+     0.0521
+    ]
+   },
+   "from_library": "rp2040.pdf",
+   "source": "Raspberry Pi RP2040 datasheet https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf (I_supply_typ_A p.624, I_supply_max_A p.624)"
+  },
+  {
+   "match": "(?i)^RP2350",
+   "data": {
+    "I_supply_A": [
+     0.004896666666666666,
+     0.01469,
+     0.04407
+    ]
+   },
+   "from_library": "rp2350b.pdf",
+   "source": "Raspberry Pi Ltd RP2350B datasheet https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf (I_supply_typ_A p.1345)"
+  },
+  {
+   "match": "(?i)xiao[_ -]?rp2040",
+   "data": {
+    "I_supply_A": [
+     0.0119,
+     0.0357,
+     0.1071
+    ]
+   },
+   "from_library": "rp2040.pdf",
+   "source": "Seeed Studio (chip: Raspberry Pi Ltd) XIAO RP2040 (RP2040 chip) datasheet https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf (I_supply_typ_A p.624)"
+  },
+  {
+   "match": "(?i)^SIM800[HL]?(/L)?",
+   "data": {
+    "I_supply_A": [
+     0.16393,
+     0.49179,
+     2.0
+    ]
+   },
+   "from_library": "sim800l.pdf",
+   "source": "SIMCom SIM800L datasheet https://www.electrokit.com/upload/product/41018/41018214/SIM800L-SIMCom.pdf (I_supply_typ_A p.60, I_supply_max_A p.60)"
+  },
+  {
+   "match": "(?i)SIM808",
+   "data": {
+    "I_supply_A": [
+     0.06744,
+     0.20232,
+     2.0
+    ]
+   },
+   "from_library": "sim808.pdf",
+   "source": "SIMCom SIM808 datasheet https://elecrow.com/wiki/image/8/8a/SIM808_Hardware_Design_V1.00.pdf (I_supply_typ_A p.57, I_supply_max_A p.57)"
+  },
+  {
+   "match": "SparkFun\\ Pro\\ Micro\\ \\(ATmega32U4\\ module\\)",
+   "data": {
+    "I_supply_A": [
+     0.0033333333333333335,
+     0.01,
+     0.027
+    ]
+   },
+   "from_library": "atmega32u4.pdf",
+   "source": "SparkFun Electronics (MCU: Microchip/Atmel ATmega32U4) SparkFun Pro Micro (ATmega32U4 module) datasheet https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf (I_supply_typ_A p.384, I_supply_max_A p.384)"
+  },
+  {
+   "match": "(?i)^SS2040FL",
+   "data": {
+    "I_f_max_A": 2.0
+   },
+   "from_library": "ss2040fl.pdf",
+   "source": "PANJIT International SS2040FL datasheet https://akizukidenshi.com/goodsaffix/SS2040FL.pdf (I_f_max_A p.1)"
+  },
+  {
+   "match": "(?i)^STM32F072CB",
+   "data": {
+    "I_supply_A": [
+     0.0081,
+     0.0243,
+     0.0279
+    ]
+   },
+   "from_library": "stm32f072cb.pdf",
+   "source": "STMicroelectronics STM32F072CBU6 datasheet https://static.chipdip.ru/lib/877/DOC028877158.pdf (I_supply_typ_A p.54, I_supply_max_A p.54)"
+  },
+  {
+   "match": "(?i)^STM32F103R[CDE]",
+   "data": {
+    "I_supply_A": [
+     0.012333333333333333,
+     0.037,
+     0.069
+    ]
+   },
+   "from_library": "stm32f103ret6.pdf",
+   "source": "STMicroelectronics STM32F103RET6 datasheet https://pdf.direnc.net/upload/stm32f103xc-stm32f103xd-stm32f103xe-datasheet.pdf (I_supply_typ_A p.47, I_supply_max_A p.47)"
+  },
+  {
+   "match": "(?i)^STM32F405R",
+   "data": {
+    "I_supply_A": [
+     0.028999999999999998,
+     0.087,
+     0.109
+    ]
+   },
+   "from_library": "stm32f407zg.pdf",
+   "source": "STMicroelectronics STM32F405RG datasheet https://www.st.com/resource/en/datasheet/dm00037051.pdf (I_supply_typ_A p.85, I_supply_max_A p.85)"
+  },
+  {
+   "match": "(?i)^STM32F407ZG",
+   "data": {
+    "I_supply_A": [
+     0.028999999999999998,
+     0.087,
+     0.109
+    ]
+   },
+   "from_library": "stm32f407zg.pdf",
+   "source": "STMicroelectronics STM32F407ZGT6 datasheet https://store.comet.bg/download-file.php?id=26391 (I_supply_typ_A p.85, I_supply_max_A p.85)"
+  },
+  {
+   "match": "(?i)^STM32F411CE",
+   "data": {
+    "I_supply_A": [
+     0.007233333333333334,
+     0.0217,
+     0.0253
+    ]
+   },
+   "from_library": "stm32f411ce.pdf",
+   "source": "STMicroelectronics STM32F411CEU6 datasheet https://mischianti.org/wp-content/uploads/2026/09/stm32f411ce_datasheet.pdf (I_supply_typ_A p.70, I_supply_max_A p.70)"
+  },
+  {
+   "match": "(?i)^SY7080",
+   "data": {
+    "I_out_max_A": 1.8
+   },
+   "from_library": "sy7080.pdf",
+   "source": "Silergy Corp. SY7080ABC datasheet https://datasheet.lcsc.com/datasheet/pdf/e9885d890558648530505ee39719bcdf.pdf?productCode=C271254 (f_sw_Hz p.3; R_on_high_ohm p.3; V_sw_max_V p.2; I_out_max_A p.3)"
+  },
+  {
+   "match": "(?i)^TP4056",
+   "data": {
+    "I_out_max_A": 1.0
+   },
+   "from_library": "tp4056.pdf",
+   "source": "NanJing Top Power ASIC Corp. TP4056-42-ESOP8 datasheet https://www.lcsc.com/datasheet/lcsc_datasheet_2211231001_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-EMSOP8_C21417.pdf (I_out_max_A p.2)"
+  },
+  {
+   "match": "(?i)WEMOS_?D1_?mini",
+   "data": {
+    "I_supply_A": [
+     0.02666666666666667,
+     0.08,
+     0.24
+    ]
+   },
+   "from_library": "wemos-d1-mini.pdf",
+   "source": "WEMOS (module core: Espressif ESP8266EX) WEMOS D1 mini (ESP8266EX / ESP-12 module based) datasheet https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf (I_supply_typ_A p.7)"
+  },
+  {
+   "match": "(?i)^X?MS(PM)?M0G3507",
+   "data": {
+    "I_supply_A": [
+     0.0026999999999999997,
+     0.0081,
+     0.0243
+    ]
+   },
+   "from_library": "mspm0g3507.pdf",
+   "source": "Texas Instruments MSPM0G3507SDGS28R (the X prefix marks a pre-production/prototype device) datasheet https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf (I_supply_typ_A p.28)"
   }
  ]
 }

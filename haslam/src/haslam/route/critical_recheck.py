@@ -260,9 +260,9 @@ class LoopBuilder:
             h = self.h(l, a, c)
             self.lp.strip(a, c, w, h, el)
 
-    def body(self, ta, tb, zb, w):
+    def body(self, ta, tb, zb, w, el="A"):
         h = self.rb.strip_h(ta["layers"][0], (ta["x"], ta["y"]), (tb["x"], tb["y"]))
-        self.lp.body((ta["x"], ta["y"]), (tb["x"], tb["y"]), h, zb, w)
+        self.lp.body((ta["x"], ta["y"]), (tb["x"], tb["y"]), h, zb, w, el)
 
 
 def cell_ret(rb, s):
@@ -321,9 +321,19 @@ class _T(dict):
 
 
 def cell_value(rb, s):
-    """Hot-loop inductance (nH) of a commutation cell on the board's copper: the brief loop in
-    parallel with the loops through the cell's other owned input capacitors, as the place
-    terms price it (critical_modules.cell_variants); plane cover is the brief loop's."""
+    """Hot-loop inductance (nH) of a commutation cell on the board's copper: the brief loop and the
+    loops through the cell's other owned input capacitors (critical_modules.cell_variants) as one
+    network: the path they share (the switches' terminals and bodies) in series with the capacitors'
+    branches in parallel, the energy-minimising current split with every mutual. Only closed loops are
+    measured: each capacitor's own loop L_i and, per pair, the loop the two branches close between
+    themselves L_ij (first switch terminal -> one capacitor -> the other -> last switch terminal);
+    haslam.physics.place_terms.loop_network turns them into M_ij = (L_i + L_j - L_ij) / 2 and
+    1 / (1^T M^-1 1), never above the best single loop. (Combining whole loops as uncoupled parallel
+    inductors divided the shared path by the number of capacitors; a Loop of open branch elements gave
+    partial inductances from a closed-loop formula and read above every single loop.) Plane cover and
+    the other extras are the brief loop's."""
+    import itertools
+    from haslam.physics.place_terms import loop_network
     from .critical_modules import cell_variants
     T = [rb.terminal(m[0], m[1]) for m in s.get("loop") or []]
     if len(T) < 3 or any(t is None for t in T):
@@ -335,18 +345,21 @@ def cell_value(rb, s):
         num = next((p.number for p in f.pads if p.net == net), None) if f is not None else None
         t = rb.terminal(c, [num]) if num is not None else None
         return _T(t) if t is not None else None
-    out = None
-    vals = []
     R = cell_ret(rb, s)
-    for Tv, _cap in cell_variants(s, T, term_of):
-        v, extra = _cell_loop(rb, Tv, R)
-        if out is None:
-            out = extra
-        if v is not None and math.isfinite(v) and v > 1e-9:
-            vals.append(v)
-    if not vals:
+    vs = [Tv for Tv, _cap in cell_variants(s, T, term_of)]
+    v, out = _cell_loop(rb, vs[0], R)
+    if len(vs) > 1 and v is not None and math.isfinite(v) and v > 1e-9:
+        loops = [v] + [_cell_loop(rb, Tv, R)[0] for Tv in vs[1:]]
+        pairs = [_cell_loop(rb, [a[0], T[1], b[0], b[-1], T[-2], a[-1]], R)[0]
+                 for a, b in itertools.combinations(vs, 2)]
+        bad = lambda x: x is None or not math.isfinite(x) or x <= 1e-9
+        if not any(bad(x) for x in loops):
+            pairs = [math.inf if bad(x) else x for x in pairs]
+            out = dict(out, loops_nH=[round(x, 4) for x in loops])
+            v = loop_network(loops + pairs)
+    if v is None or not math.isfinite(v) or v <= 1e-9:
         return None, out or {}
-    return 1.0 / sum(1.0 / v for v in vals), dict(out, variants=len(vals))
+    return v, dict(out, variants=len(vs))
 
 
 def _cell_loop(rb, T, nets=None):

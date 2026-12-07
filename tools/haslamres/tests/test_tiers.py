@@ -196,6 +196,8 @@ def _sprint(monkeypatch, store, plan=True, **kw):
     monkeypatch.setattr(K, "cmd_method_add", kw.pop("method_add", lambda a: calls.setdefault("method", a) and "new"))
     monkeypatch.setattr(K, "cmd_exp_create", lambda a: calls.setdefault("create", a))
     monkeypatch.setattr(K, "cmd_exp_submit", lambda a: calls.setdefault("submit", a))
+    # the arms' --set keys are checked by the arm's haslam (test_haslamres covers it); none is built here
+    monkeypatch.setattr(K, "check_arm_settings", lambda commit, sets: calls.setdefault("settings", (commit, sets)))
     if plan:
         (store / "experiments" / "x").mkdir(parents=True, exist_ok=True)
         (store / "experiments" / "x" / "PLAN.md").write_text("plan\n")

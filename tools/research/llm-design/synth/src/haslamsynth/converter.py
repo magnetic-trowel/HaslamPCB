@@ -22,9 +22,14 @@ What it writes (each also available by hand, for what this does not cover):
 3. hot loops (d.place.hot_loop, which haslamsynth writes as requested tight near relations) and near relations;
 4. terms: feedback pickup (limit, `fb_pickup_pct` of v_ref, default 1 %), switch-node overshoot (hard, abs_max_V minus
    the highest switched voltage minus 0.5 V margin), junction temperature (hard, tj_max_C). Each term is written only
-   when its inputs are given;
+   when its inputs are given. `v_in_transient` (V): the input's short transient peak (a load dump, a surge the
+   TVS clamps), above the operating `v_in`: the overshoot bound leaves room above it, while the cell's switched
+   voltage and haslam's operating (thermal) corners stay `v_in` (the dcdc-50v-buck test, 2026-12-05: a 60 V transient
+   given as `v_in` max made haslam score a steady 60 V / 1.5 A corner);
 5. junction-to-board thermal resistance (`theta_jb_C_W`, K/W: the datasheet's theta_JB, or theta_JC to a soldered
-   exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior).
+   exposed pad) as a part fact; without it haslam uses a class prior and the build warns (haslam_intent.thermal_prior);
+6. the switching frequency `f_sw_Hz` on every cell (haslam reads cells.<id>.f_sw_Hz; without it haslam takes a 1 MHz
+   class prior: the dcdc-50v-buck test, 2026-12-05 evaluated a 388 kHz part at 1 MHz).
 Every number triple is (min, typ, max); a pair is (min, max) with typ their mean.
 """
 from __future__ import annotations
@@ -63,6 +68,7 @@ class Converter:
     why: str
     source: str
     terms: list = field(default_factory=list)
+    v_in_transient: float | None = None
 
     @property
     def p_out(self):
@@ -75,10 +81,20 @@ class Converter:
         return max([self.v_in[2] if c in ("buck", "half_bridge") else self.v_out[2]
                     for c in TOPOLOGIES[self.topology]] or [self.v_in[2]])
 
+    @property
+    def v_switched_peak(self):
+        """The highest voltage a switch node sees in a transient (V): v_switched_max with the input at
+        v_in_transient for the stages that switch the input (a boost's switch node sits at its output)."""
+        vt = self.v_in_transient
+        if vt is None:
+            return self.v_switched_max
+        return max([vt if c in ("buck", "half_bridge") else self.v_out[2]
+                    for c in TOPOLOGIES[self.topology]] or [vt])
+
 
 def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source="", eta=None, f_sw_Hz=None, i_L=None,
               hot_loops=(), near=(), fb=None, v_ref=None, fb_pickup_pct=1.0, abs_max_V=None, tj_max_C=None,
-              fb_rate="2 mW_eq/mV", theta_jb_C_W=None):
+              fb_rate="2 mW_eq/mV", theta_jb_C_W=None, v_in_transient=None):
     if topology not in TOPOLOGIES:
         raise DesignError(f"converter {ref}: topology {topology!r}; use one of {sorted(TOPOLOGIES)}")
     if not why:
@@ -86,12 +102,20 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
     vi, vo, io = _triple(v_in, f"{ref} v_in"), _triple(v_out, f"{ref} v_out"), _triple(i_out, f"{ref} i_out")
     il = _triple(i_L, f"{ref} i_L") if i_L is not None else io
     et = tuple(float(x) for x in eta) if eta is not None else None
-    cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source)
+    if v_in_transient is not None:
+        v_in_transient = float(v_in_transient)
+        if v_in_transient < vi[2]:
+            raise DesignError(f"converter {ref}: v_in_transient {v_in_transient:g} V is below the operating v_in max "
+                              f"{vi[2]:g} V; give the transient peak, or leave it out")
+    cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient)
     k, pl = d.haslam, d.place
     k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
           "switching", eta=et, why=why)
     for cls in TOPOLOGIES[topology]:
-        k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why)
+        # f_sw_Hz on the cell: haslam's every reader (excite params, facts.apply, the router's critical modules)
+        # takes cells.<id>.f_sw_Hz, else a 1 MHz class prior
+        k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why,
+               **({"f_sw_Hz": float(f_sw_Hz)} if f_sw_Hz else {}))
     for pins in hot_loops:
         pl.hot_loop(list(pins), note=f"{ref} hot loop")
     for item in near:
@@ -106,13 +130,17 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         k.term(f"T-FB-{ref}", "limit", "pickup.peak", where={"net": fb}, max=f"{mv:g} mV", rate=fb_rate,
                why=f"{fb_pickup_pct:g} % of the {v_ref:g} V feedback reference", source=source or why)
     if abs_max_V and topology != "linear":
-        head = round(abs_max_V - cv.v_switched_max - 0.5, 1)
+        # one hard term (haslam refuses two of equal specificity on one cell): with a transient, its room is what is
+        # left above the transient peak, the tighter of the two
+        vsw = cv.v_switched_peak
+        head = round(abs_max_V - vsw - 0.5, 1)
+        what = "transient peak" if vsw != cv.v_switched_max else "switched"
         if head <= 0:
-            raise DesignError(f"converter {ref}: abs_max_V {abs_max_V} V leaves no overshoot room above the switched "
-                              f"{cv.v_switched_max:g} V")
+            raise DesignError(f"converter {ref}: abs_max_V {abs_max_V} V leaves no overshoot room above the {what} "
+                              f"{vsw:g} V")
         cv.terms.append(f"T-OS-{ref}")
         k.term(f"T-OS-{ref}", "hard", "overshoot.peak", where={"part": ref}, max=f"{head:g} V", source=source or why,
-               why=f"abs max {abs_max_V:g} V - switched {cv.v_switched_max:g} V - 0.5 V margin")
+               why=f"abs max {abs_max_V:g} V - {what} {vsw:g} V - 0.5 V margin")
     if theta_jb_C_W is not None:
         # junction to board, K/W: the datasheet's theta_JB, or theta_JC to an exposed pad soldered to the board
         k.part(ref, theta_jb_C_W=theta_jb_C_W, why=f"{ref} junction to board: {source or why}")

@@ -1228,12 +1228,15 @@ def test_rail_branches_never_go_below_their_ipc_width(tmp_path, monkeypatch):
     """Rail branches stepped down to the class width when the IPC width did not fit; now the
     ladder stops at IPC-2221 and a branch that cannot fit there is left to the general router
     with a note. A board with no room anywhere: route_hop routes nothing and records what it was
-    offered."""
+    offered. width_drop off: it raises the class width to the rail's drop width, which carries
+    these branches (left to the general router at that width), not the ladder under test."""
     from haslam.route import critical_rails as CR
     from haslam.route.critical_physics import ipc2221_width
     monkeypatch.setattr(CR, "load_current", lambda ctx, u, net, cells, draws=None: 2.0)
     offered = []
     monkeypatch.setattr(CR, "route_hop", lambda ctx, m, tag, net, s, t, widths, *a, **k: offered.append(widths))
+    from haslam.route import constraints as CN
+    monkeypatch.setitem(CN.DEFAULTS, "width_drop", 0)
     s = F.session(tmp_path, kinds=(), rails="all")
     s.route()
     br = [b for r in s.rails for b in (r.get("branches") or []) if "current_A" in b and "via" not in b]
@@ -1541,3 +1544,26 @@ def test_cell_copper_is_sized_for_the_stated_current_and_rail_efficiency():
              nets={"3V3": {"volts": 3.3}, "5V": {"volts": 5.0}}, volts=lambda n: None)
     cc = CM._intent_converter(ctx, NS(id="cell:boost:U1", spec=spec))
     assert cc.I[2] == pytest.approx(0.5 * 5.0 / (3.3 * 0.6))
+
+
+@pytest.mark.parametrize("pos", [(117.0, 106.0, 90.0), (124.0, 113.0, 0.0), (117.0, 114.0, 90.0)])
+def test_the_rechecked_cell_through_two_caps_is_never_above_its_best_single_loop(tmp_path, pos):
+    """A Loop of open branch elements read a cell through several input caps far above every single loop
+    (obd-solar-4l U301: singles 8.8-13.9 nH, combined 91.4). cell_value now measures closed loops only and
+    combines them (place_terms.loop_network): the result lies above zero and at most the best single loop."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.route import critical_recheck as R
+    x, y, rot = pos
+    c9 = ("C9", "10uF", "Capacitor_SMD:C_0805_2012Metric", x, y, rot,
+          [("1", "VIN", -0.95, 0.0, 1.0, 1.45, "smd", 0.0, "", "passive"),
+           ("2", "GND", 0.95, 0.0, 1.0, 1.45, "smd", 0.0, "", "passive")], (1.7, 1.0))
+    p = F.write_board(tmp_path, extra=[c9])
+    b = load(str(p))
+    br = build(b)
+    s = next(x_ for x_ in br["structures"] if x_.get("kind") == "commutation_cell")
+    uid = {f.ref: f.uuid for f in b.footprints}
+    s = dict(s, caps=[uid["C1"], uid["C9"]], caps_p={uid["C1"]: 0.9, uid["C9"]: 0.9})
+    v, ex = R.cell_value(R.RoutedBoard(b, fills=None, brief=br), s)
+    assert ex.get("variants") == 2 and len(ex.get("loops_nH") or []) == 2
+    assert 0.0 < v <= min(ex["loops_nH"]) + 1e-9
