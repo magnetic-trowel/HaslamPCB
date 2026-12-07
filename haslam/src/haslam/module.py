@@ -75,6 +75,10 @@ def _fit(fp, targets):
     return best
 
 
+_FITS = {}      # id(module) -> (module, {(slot, part uuid, anchor side, part side): fit at the origin}); the module is
+#                 held so its id is not reused
+
+
 def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on_copper=True, keepout_margin=0.05,
          inside=None):
     """{moves: {uuid: (x, y, rot, side)}, refs, zones, vias, slots, unmatched} for `module` held at `anchor` (a ref).
@@ -118,16 +122,27 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 continue
             if sorted(p.net for p in f.pads if p.net) != want or len(f.pads) != len(s["pads"]):
                 continue
-            # each slot pad -> the part's pad on that net (two pads on one net: in order)
-            targets, taken = {}, set()
-            for sp in s["pads"]:
-                n = role_net[sp["net"]]
-                for p in f.pads:
-                    if p.net == n and p.number not in taken:
-                        targets[p.number] = B(sp["x"], sp["y"])
-                        taken.add(p.number)
-                        break
-            pose, err = _fit(f, targets)
+            # each slot pad -> the part's pad on that net (two pads on one net: in order); the fit is rigid in the
+            # anchor's frame: found once with the anchor at the origin, then carried to the anchor's pose (the same
+            # error; a pose search asks it of every candidate pose)
+            key = (i, f.uuid, side, f.side, tuple((q.number, q.net, q.lx, q.ly) for q in f.pads),
+                   tuple(role_net.get(sp["net"]) for sp in s["pads"]))
+            ent = _FITS.setdefault(id(module), (module, {}))[1]
+            if key not in ent:
+                targets, taken = {}, set()
+                for sp in s["pads"]:
+                    n = role_net[sp["net"]]
+                    for p in f.pads:
+                        if p.net == n and p.number not in taken:
+                            targets[p.number] = T.to_board(sp["x"], sp["y"], 0.0, 0.0, 0.0, side)
+                            taken.add(p.number)
+                            break
+                ent[key] = _fit(f, targets)
+            p0, err = ent[key]
+            pose = None
+            if p0 is not None:
+                u, v = T.rotate(p0[0], p0[1], arot)
+                pose = (ax + u, ay + v, (p0[2] + arot) % 360.0)
             # the part the slot names (haslam.stage.macro: its own board's reference) before any other that fits:
             # two capacitors of one package on the same nets fit equally, and need not be the same value
             named = s.get("ref") is not None and f.ref == s.get("ref")

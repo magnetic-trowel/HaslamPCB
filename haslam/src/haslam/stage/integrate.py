@@ -181,6 +181,37 @@ def fixed_copper(board, exclude=()):
     return out
 
 
+def _board_cache(board):
+    """Per board object: what conflicts() reads of the parts it does not move (pad polygons, courtyard extents, the
+    board's inside), built once: front() asks it of every kept candidate."""
+    c = getattr(board, "_stage_cache", None)
+    if c is None:
+        c = {}
+        try:
+            board._stage_cache = c
+        except AttributeError:
+            pass
+    return c
+
+
+def _pad_polys(board, f):
+    from haslam.route.critical_recheck import pad_poly
+    c = _board_cache(board).setdefault("pads", {})
+    key = (f.uuid, f.x, f.y, f.rot, f.side)
+    if key not in c:
+        c[key] = [(p, pad_poly(f, p)) for p in f.pads]
+    return c[key]
+
+
+def _extent(board, f):
+    from haslam.board import transform as T
+    c = _board_cache(board).setdefault("cy", {})
+    key = (f.uuid, f.x, f.y, f.rot, f.side)
+    if key not in c:
+        c[key] = T.courtyard(f, which="extent") or []
+    return c[key]
+
+
 def conflicts(board, plan, exclude=()):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
     parts' courtyards at their module poses (same side), other parts' pads on the module's copper (same layer), or
@@ -220,23 +251,32 @@ def conflicts(board, plan, exclude=()):
             if v["net"] != n and Point(v["x"], v["y"]).distance(g) < v.get("size", 0.6) / 2 + clearance(board, n):
                 why.append(f"fixed copper of {n} on a held {v['net']} via")
                 break
-    inside = board_inside(board)
+    bc = _board_cache(board)
+    if "inside" not in bc:
+        ins = board_inside(board)
+        bc["inside"] = None if ins is None else ins.buffer(1e-3)
+    inside = bc["inside"]
     if inside is not None:
         for s0, g in held_cy:
-            if not inside.buffer(1e-3).contains(g):
+            if not inside.contains(g):
                 why.append("a held part off the board")
                 break
+    from shapely.geometry import box
+    zb = [(l, g, g.bounds) for l, g in zones if not g.is_empty]
+    hb = [(s0, g, g.bounds) for s0, g in held_cy]
+    over = lambda a, b: a[0] <= b[2] and b[0] <= a[2] and a[1] <= b[3] and b[1] <= a[3]
     for f in board.footprints:
         if f.uuid in held:
             continue
-        cy = T.courtyard(f, which="extent")
-        for s0, g in held_cy:
-            if s0 == f.side and any(c.intersection(g).area > 1e-3 for c in cy or []):
+        cy = _extent(board, f)
+        for s0, g, gb in hb:
+            if s0 == f.side and any(over(c.bounds, gb) and c.intersection(g).area > 1e-3 for c in cy):
                 why.append(f"{f.ref} courtyard over a held part")
                 break
-        for p in f.pads:
+        for p, pp in _pad_polys(board, f):
             ls = _poly_layers(p, cu)
-            if any(l in ls and pad_poly(f, p).intersects(g) for l, g in zones):
+            pb = pp.bounds
+            if any(l in ls and over(pb, gb) and pp.intersects(g) for l, g, gb in zb):
                 why.append(f"{f.ref}.{p.number} on held copper")
                 break
     return why
@@ -545,9 +585,10 @@ class StagePose:
         """conflicts() of the stage planned at `pose` that placing the other parts again cannot clear: [why]."""
         from haslam.module import plan
         p = plan(self.board, self.module, self.anchor, at=pose, inside=self.inside)
-        why = [w for w in conflicts(self.board, p, exclude=self.exclude)
-               if w == "a held part off the board" or w.startswith("fixed copper")]
-        stuck = _locked_conflict(self.board, p, self.immovable)
+        allw = conflicts(self.board, p, exclude=self.exclude)
+        why = [w for w in allw if w == "a held part off the board" or w.startswith("fixed copper")]
+        # conflicts() without `exclude` differs only in fixed copper, which _locked_conflict does not read
+        stuck = _locked_conflict(self.board, p, self.immovable, why=allw)
         return why + ([f"on a part placement will not move ({', '.join(stuck)})"] if stuck else [])
 
     def feed_edges(self, pose):
@@ -1120,14 +1161,14 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     return rep
 
 
-def _locked_conflict(board, plan_, immovable=()):
+def _locked_conflict(board, plan_, immovable=(), why=None):
     """The parts placement will not move (locked, or in `immovable`) that are in the held stage's way, as conflicts()
     judges every other part: its courtyard over a held part's on its side, or one of its pads on the stage's copper
     on its layer. [ref]. (A courtyard merely over the stage's copper is no conflict: a pour floods around a part.)"""
     held = set(plan_["moves"])
     fixed = {f.ref for f in board.footprints if (f.locked or f.uuid in immovable) and f.uuid not in held}
     out = []
-    for w in conflicts(board, plan_):
+    for w in (conflicts(board, plan_) if why is None else why):
         ref = w.split(" ", 1)[0].split(".", 1)[0]
         if (w.endswith("courtyard over a held part") or w.endswith("on held copper")) and ref in fixed and ref not in out:
             out.append(ref)
