@@ -25,7 +25,9 @@ is estimated from the parts, never a bare constant:
 
 Each estimate is marked where it lives (a net's `volts_assumed`, a structure's `excite.assumed[field]`) and listed
 once in brief["assumptions"]: what, the value, its interval, its source (part_table, derived, prior), why, and the
-facts key that states it (`fact`, in the haslam.intent/1 facts format). That list is the commander's questions
+facts key that states it (`fact`, in the haslam.intent/1 facts format). A prior (a class value, or a cell's current
+as a fixed share of its weakest rating) is a fixed default, not read from this board's parts: its row says so
+(`fixed_default`, and its basis starts with FIXED) and it comes first. That list is the commander's questions
 before a run starts: the facts file answers them, the brief is built again, and a stated value always wins.
 Placement-dependent quantities (loop inductance, copper loss) are computed by the stages, never asked.
 
@@ -285,10 +287,10 @@ def _cell_current(s, ex, tab, text, ref):
     cls_default = any('class default' in b for b in basis)
     if I is not None and not cls_default:
         r = float(I) / typ
-        return float(I), lo_f * r, hi_f * r, 'part_table', f"{basis[0] if basis else 'its rating'}; {lo_f:g}-{hi_f:g} x it"
+        return float(I), lo_f * r, hi_f * r, 'prior', f"{basis[0] if basis else 'its rating'}; {lo_f:g}-{hi_f:g} x it"
     if 'I_out_max_A' in tab:
         r, _, _, doc = tab['I_out_max_A']
-        return typ * r, lo_f * r, hi_f * r, 'part_table', (f"{typ:g} x the controller's {r:g} A I_out max "
+        return typ * r, lo_f * r, hi_f * r, 'prior', (f"{typ:g} x the controller's {r:g} A I_out max "
                                                           f"({str(doc)[:80]}); {lo_f:g}-{hi_f:g} x it")
     ctrl = s.get('controller')
     # a converter's controller with no rating: the datasheet library's prior for its class and package. Not for a
@@ -313,18 +315,31 @@ def assumptions(brief):
     for n, d in sorted((brief.get('nets') or {}).items()):
         a = d.get('volts_assumed')
         if a:
-            out.append(dict(subject=n, what='volts', value=d['volts'], unit='V', interval=a['interval'],
-                            source=a['source'], basis=a['basis'], fact=a['fact']))
+            out.append(_row(dict(subject=n, what='volts', value=d['volts'], unit='V', interval=a['interval'],
+                                 source=a['source'], basis=a['basis'], fact=a['fact'])))
     order = {'I': 0, 'V': 1, 'f_sw_Hz': 2, 't_sw_ns': 3}
     for s in brief.get('structures') or []:
         for f, a in sorted(((s.get('excite') or {}).get('assumed') or {}).items(), key=lambda x: order.get(x[0], 9)):
             if f == 'V' and a['fact'].startswith('nets.'):
                 continue                       # asked once, as its net's volts
-            out.append(dict(subject=s['id'], what=f, value=s['excite'][f], unit=UNIT.get(f, ''), interval=a['interval'],
-                            source=a['source'], basis=a['basis'], fact=a['fact'] + (' (seconds)' if f == 't_sw_ns' else '')))
+            out.append(_row(dict(subject=s['id'], what=f, value=s['excite'][f], unit=UNIT.get(f, ''), interval=a['interval'],
+                                 source=a['source'], basis=a['basis'],
+                                 fact=a['fact'] + (' (seconds)' if f == 't_sw_ns' else ''))))
     rank = {'prior': 0, 'derived': 1, 'part_table': 2}
     out.sort(key=lambda r: (rank.get(r['source'], 3), r['what'] not in ('I', 'volts'), r['subject']))
     return out
+
+
+FIXED = "FIXED DEFAULT, not derived from this board's parts: "
+
+
+def _row(r):
+    """An assumption row; a prior says plainly that it is a fixed default (a class value or a fixed share of a rating),
+    not read from this board's parts, so the commander answers those first (they come first in the list)."""
+    r['fixed_default'] = r['source'] == 'prior'
+    if r['fixed_default'] and not r['basis'].startswith(FIXED):
+        r['basis'] = FIXED + r['basis']
+    return r
 
 
 def questions_text(brief, limit=None):
@@ -335,7 +350,7 @@ def questions_text(brief, limit=None):
     for r in rows[:limit]:
         lo, hi = r['interval']
         out.append(f"  {r['fact']}: {r['subject']} {r['what']} assumed {r['value']:.4g} {r['unit']} "
-                   f"({lo:.3g}-{hi:.3g}, {r['source']}): {r['basis'][:160]}")
+                   f"({lo:.3g}-{hi:.3g}, {r['source']}): {r['basis'][:200]}")
     if limit and len(rows) > limit:
         out.append(f"  ... {len(rows) - limit} more in brief['assumptions']")
     return '\n'.join(out)

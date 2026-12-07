@@ -6,7 +6,7 @@ Scope: how the physics brief gives every circuit value a stage reads a number, w
 not state one, and how the commander's facts replace those assumptions. Not here: the facts file format ->
 [intent-driven-objectives](intent-driven-objectives.md) and `haslam/src/haslam/intent/facts.py`; the evaluator's
 own corner intervals and questions -> [functional-evaluator](functional-evaluator.md).
-Keys: assumptions, assumed, resolve, bound, V_IN_TYP, haslam.circuit.resolve, need, MissingValue, volts_assumed, excite.assumed,
+Keys: assumptions, fixed_default, FIXED DEFAULT, assumed, resolve, bound, V_IN_TYP, haslam.circuit.resolve, need, MissingValue, volts_assumed, excite.assumed,
 questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, no fallbacks
 
 ## The rule
@@ -26,7 +26,10 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
    `excite.assumed[field]`, each `{source, basis, interval, fact}`.
 4. `brief["assumptions"]` lists them once: subject, what, value, interval, source (`part_table`, `derived`,
    `prior`), basis, and `fact`, the facts key that states it (`nets.<n>.V_V`, `cells.<id>.I_A`,
-   `parts.<ref>.f_sw_Hz`, `cells.<id>.t_i_s`, `nets.<rail_out>.I_A` for a power path). Priors come first.
+   `parts.<ref>.f_sw_Hz`, `cells.<id>.t_i_s`, `nets.<rail_out>.I_A` for a power path). A prior is a fixed
+   default, not read from this board's parts (a class value such as the 12 V converter input or an f_sw by
+   converter kind, or a cell's current as 0.6 x its weakest rating): its row has `fixed_default: true`, its basis
+   starts "FIXED DEFAULT, not derived from this board's parts", and priors come first.
    `python -m haslam.circuit.brief BOARD` prints them: the commander's questions before a run.
 5. The commander answers in the board's facts (`<board>.haslam_intent.json`, section `facts`, or `--facts`). The
    brief is built again; a stated value always wins and leaves the list.

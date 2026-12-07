@@ -37,6 +37,12 @@ def test_every_needed_value_is_resolved_and_marked():
     for a in b['assumptions']:
         lo, hi = a['interval']
         assert lo <= a['value'] <= hi and a['source'] in ('part_table', 'derived', 'prior') and a['basis']
+        # a fixed default (a class value, a fixed share of a rating) says so, and comes before what parts gave
+        assert a['fixed_default'] == (a['source'] == 'prior')
+        assert a['basis'].startswith("FIXED DEFAULT") == a['fixed_default']
+    fixed = [a['fixed_default'] for a in b['assumptions']]
+    assert fixed == sorted(fixed, reverse=True)
+    assert next(a for a in b['assumptions'] if a['what'] == 'I')['fixed_default']      # 0.6 x a rating: a default
 
 
 def test_unknown_bus_is_assumed_from_the_parts_and_asked_once():
