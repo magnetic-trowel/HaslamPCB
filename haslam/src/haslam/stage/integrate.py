@@ -583,7 +583,9 @@ class StagePose:
 
     def exact(self, pose):
         """conflicts() of the stage planned at `pose` that placing the other parts again cannot clear: [why]."""
+        from haslam.budget import charge
         from haslam.module import plan
+        charge("stage_exact")
         p = plan(self.board, self.module, self.anchor, at=pose, inside=self.inside)
         allw = conflicts(self.board, p, exclude=self.exclude)
         why = [w for w in allw if w == "a held part off the board" or w.startswith("fixed copper")]
@@ -854,9 +856,11 @@ def pose_front(sp, modes=("track",), stop=None):
         if stop is not None and stop():
             raise OutOfTime("the stage's pose search reached the run's deadline")
         best = math.inf
+        from haslam.budget import charge
         for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
             if best <= 0.0:
                 break
+            charge("stage_pose")
             # room() >= the floor of the stage's own copper + the floor of its feed strips >= best: not kept
             if sp.room_floor(pose) + (sp.feed_floor(pose, mode) if best < math.inf else 0.0) >= best:
                 continue
