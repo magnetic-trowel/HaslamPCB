@@ -2647,10 +2647,18 @@ class _Planner:
         outl = shapely.STRtree([b.place(b.outline).buffer(LEGAL_NEAR) for b in d.bodies]) if d.bodies else None
         self.legal_out = {}
         reused = 0
+        # memory key per band: (net, a, b) and its occurrence among bands of the same ends (two connections of one
+        # net between the same pads, or two stubs of one pad, must not share a slot)
+        keys, seen = {}, {}
+        for bi, band in enumerate(self.bands):
+            k0 = (band.net, tuple(band.a), tuple(band.b))
+            seen[k0] = seen.get(k0, -1) + 1
+            keys[bi] = k0 + (seen[k0],)
+        keeps = {}
         for bi, band in enumerate(self.bands):
             if not band.routed or self._raw[bi] is None:
                 continue
-            bkey = (band.net, tuple(band.a), tuple(band.b))
+            bkey = keys[bi]
             old_rows = prev.get(bkey)
             ns = d.nets[band.net]
             w = float(band.width)
@@ -2686,7 +2694,7 @@ class _Planner:
                 q, bad = _into_room(pts, room, ends, iters)
                 rows.append((L, pts, q, bad, ports, room))
             work[bi] = rows
-            self.legal_out[bkey] = keep
+            keeps[bi] = keep
         # a moved stretch must not cross another net's path it did not cross before (it would push into a
         # neighbour's lane): such a band keeps its funnel path, and its stretch outside the room counts as shortfall
         def meets(which):
@@ -2729,8 +2737,8 @@ class _Planner:
                 self.why["legalise: kept the funnel path"] = self.why.get("legalise: kept the funnel path", 0) + 1
         for bi, rows in work.items():
             band = self.bands[bi]
-            bkey = (band.net, tuple(band.a), tuple(band.b))
-            near = self.legal_out.get(bkey) or [None] * len(rows)
+            bkey = keys[bi]
+            near = keeps.get(bi) or [None] * len(rows)
             self.legal_out[bkey] = [(L, tuple(map(tuple, old)) if len(old) else tuple(old),
                                      tuple(map(tuple, new)) if len(new) else tuple(new),
                                      [(tuple(map(float, x)), float(dv)) for x, dv in bad], nb or ())
