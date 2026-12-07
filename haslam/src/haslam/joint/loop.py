@@ -218,18 +218,13 @@ class JointLoop:
         else:
             lay = st.layout_from(start)
         t_place = clock_now() - t
-        # an M3 stage hold runs inside the placement; its time is not the router's: the first route gets what the
-        # default flow's would after a placement without it (the stage step has its own deadline,
-        # stages.HaslamStages._hold). Round 7: on matgla the held run's router got 0.4x and 0.1x the default flow's
-        # work budget and stopped in its first pass with 209 items not tried
-        hold_s = float(getattr(st, "stage_hold_s", 0.0) or 0.0)
-        left0 = left() + hold_s
+        left0 = left()
         if o.get("modules", True):
             lay = st.modules(lay, 0)
-        route_s = max(30.0, o["route_share"] * (left() + hold_s))
+        route_s = max(30.0, o["route_share"] * left())
         if o.get("module_clock"):
             # what it would get without the module stage, but never more than 90 % of what is left
-            route_s = max(30.0, min(o["route_share"] * left0, 0.9 * (left() + hold_s)))
+            route_s = max(30.0, min(o["route_share"] * left0, 0.9 * left()))
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
         card, fb = st.evaluate(lay, 0)
         t_iter0 = clock_now() - t
