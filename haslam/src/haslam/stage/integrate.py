@@ -620,13 +620,19 @@ class StagePose:
         (each grown by its clearance, on the stage's layer)."""
         from shapely.geometry import LineString
         mm2 = 0.0
+        if self.edge is not None and getattr(self, "_edge_p", None) is None:
+            from shapely.prepared import prep
+            self._edge_p = prep(self.edge)
+        # the part of the board under it: a prepared containment test first (a legal pose is almost always wholly
+        # inside), the intersection only for a piece that crosses the edge
+        clip = (lambda t: t if self._edge_p.contains(t) else t.intersection(self.edge)) if self.edge is not None \
+            else (lambda t: t)
         for g in self.taken.values():
-            t = self.at(pose, g)
-            mm2 += self.demand.displaced(t.intersection(self.edge) if self.edge is not None else t)
+            mm2 += self.demand.displaced(clip(self.at(pose, g)))
         if mode is not None:
             for a_, b_, L, amp, wc, clr in self.feed_edges(pose):
                 t = LineString([a_, b_]).buffer(feed_width(mode, amp, L, wc) / 2 + clr, cap_style=2)
-                mm2 += self.demand.displaced(t.intersection(self.edge) if self.edge is not None else t)
+                mm2 += self.demand.displaced(clip(t))
         return mm2
 
     def room_floor(self, pose):
