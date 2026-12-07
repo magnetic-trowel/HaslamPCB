@@ -226,6 +226,15 @@ def trial_stage(args):
             rec["outline"] = [round(v, 3) for v in AL.fit_bounds(bp, cell, knobs["margin"], knobs.get("spread_mm", 0.0))]
             AL.set_outline(pb, rec["outline"])
             bp = load(pb)
+            if target:
+                # the room the board the stage is for gives it (its outline less what it fixes): a stage whose parts
+                # cannot sit in it at any pose is not drawn; how far it misses is the constraint, so the search is
+                # steered towards stages that fit and not only told no afterwards (fits_target checks the drawn one)
+                rec["room"] = room_excess(bp, target)
+                if rec["room"]["excess_mm2"] > rec["room"]["tolerance_mm2"]:
+                    rec["drc_excess"] = 1.0 + rec["room"]["excess_mm2"]
+                    rec["stage_s"] = round(time.time() - t0, 1)
+                    return rec
         infop = stage_info(bp, cell)
         sw_pads = _net_pads(bp, infop, infop["sw"], region_of(bp, infop, 2.0))
         sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
@@ -266,7 +275,9 @@ def trial_stage(args):
             try:
                 rec["fit"] = fits_target(dst, cell["id"], target, knobs, rec.get("synth"))
                 if not rec["fit"]["fits"]:
-                    rec["drc_excess"] += 1
+                    # how far it misses, the drawn pours included: the search is steered by it
+                    rec["room_drawn"] = room_excess(load(dst), target)
+                    rec["drc_excess"] += 1 + rec["room_drawn"]["excess_mm2"]
             except Exception as e:  # noqa: BLE001 - reported; the trial is not judged on it
                 rec["fit_error"] = f"{type(e).__name__}: {e}"[:300]
         rec["board"] = str(dst)
@@ -308,6 +319,106 @@ def trial_stage(args):
 
 _FILLS = {}
 _TARGETS = {}
+
+
+_ROOMS = {}
+
+
+def target_room(target, side):
+    """The region of `target` a stage on `side` may take: the board inside its edge clearance less the courtyards of
+    the parts it fixes (locked) on that side. Cached per worker."""
+    key = (target, side)
+    if key not in _ROOMS:
+        from shapely.ops import unary_union
+        from haslam.board import transform as T
+        from haslam.board.kicad_file import load
+        from haslam.stage.integrate import board_inside
+        tb = load(target)
+        ins = board_inside(tb)
+        fixed = [c for f in tb.footprints if f.locked and f.side == side for c in (T.courtyard(f, which="extent") or [])]
+        _ROOMS[key] = ins.difference(unary_union(fixed)) if ins is not None and fixed else ins
+    return _ROOMS[key]
+
+
+def target_copper_room(target, layer):
+    """The region of `target` a stage's pours on `layer` may take: the board inside its edge clearance less its rule
+    areas that keep pours or tracks out on that layer. Cached per worker."""
+    key = (target, "cu", layer)
+    if key not in _ROOMS:
+        from shapely.ops import unary_union
+        from haslam.board.kicad_file import load
+        from haslam.stage.integrate import board_inside
+        tb = load(target)
+        ins = board_inside(tb)
+        ko = [k.outline for k in tb.keepouts if (k.copperpour or k.tracks) and k.outline is not None and
+              (not k.layers or layer in k.layers or any("*" in x for x in k.layers))]
+        _ROOMS[key] = ins.difference(unary_union(ko)) if ins is not None and ko else ins
+    return _ROOMS[key]
+
+
+def room_excess(stage_board, target, h=0.25):
+    """How far a stage misses the target's room: dict(excess_mm2, tolerance_mm2, rot). Over every translation and
+    quarter turn, the least of: the stage parts' courtyards (a part without one: its pads' hull) outside target_room
+    plus the stage's own pours (haslam-pst zones, once drawn) outside target_copper_room on their layer, by one FFT
+    correlation per mask and turn on an h-mm raster of cell centres. tolerance_mm2 is that raster's error bound (the
+    outlines' perimeter x h), below which the miss is not counted."""
+    import numpy as np
+    from scipy.signal import fftconvolve
+    from shapely import affinity, contains_xy
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from haslam.board import transform as T
+    fps = list(stage_board.footprints)
+    if not fps:
+        return dict(excess_mm2=0.0, tolerance_mm2=0.0, rot=None)
+    side = fps[0].side
+    gs = []
+    for f in fps:
+        cy = [c for c in (T.courtyard(f, which="extent") or [])]
+        if not cy:
+            pads = []
+            for q in f.pads:
+                w, hh = q.size
+                pts = [T.to_board(q.lx + u, q.ly + v, f.x, f.y, f.rot, f.side)
+                       for u, v in ((-w / 2, -hh / 2), (w / 2, -hh / 2), (w / 2, hh / 2), (-w / 2, hh / 2))]
+                pads.append(Polygon(pts))
+            cy = [unary_union(pads).convex_hull] if pads else []
+        gs += cy
+    parts = [(unary_union(gs), target_room(target, side))]
+    for layer in sorted({z.layers[0] for z in stage_board.zones if (z.name or "").startswith("haslam-pst:")}):
+        Z = unary_union([z.outline for z in stage_board.zones
+                         if (z.name or "").startswith("haslam-pst:") and z.layers[0] == layer and z.outline is not None])
+        parts.append((Z, target_copper_room(target, layer)))
+    parts = [(g, r) for g, r in parts if g is not None and not g.is_empty and r is not None]
+    if not parts:
+        return dict(excess_mm2=0.0, tolerance_mm2=0.0, rot=None)
+    origin = unary_union([g for g, _r in parts]).centroid
+    rx0 = min(r.bounds[0] for _g, r in parts); ry0 = min(r.bounds[1] for _g, r in parts)
+    rx1 = max(r.bounds[2] for _g, r in parts); ry1 = max(r.bounds[3] for _g, r in parts)
+    X, Y = np.meshgrid(rx0 + (np.arange(int((rx1 - rx0) / h) + 1) + 0.5) * h,
+                       ry0 + (np.arange(int((ry1 - ry0) / h) + 1) + 0.5) * h)
+    rooms = [contains_xy(r, X, Y).astype(float) for _g, r in parts]
+    best = (math.inf, None)
+    for rot in (0.0, 90.0, 180.0, 270.0):
+        rg = [affinity.rotate(g, rot, origin=origin) for g, _r in parts]
+        sx0 = min(g.bounds[0] for g in rg); sy0 = min(g.bounds[1] for g in rg)
+        sx1 = max(g.bounds[2] for g in rg); sy1 = max(g.bounds[3] for g in rg)
+        SX, SY = np.meshgrid(sx0 + (np.arange(int((sx1 - sx0) / h) + 1) + 0.5) * h,
+                             sy0 + (np.arange(int((sy1 - sy0) / h) + 1) + 0.5) * h)
+        tot, n = None, 0.0
+        for g, F in zip(rg, rooms):
+            M = contains_xy(g, SX, SY).astype(float)
+            n += M.sum()
+            pad = ((M.shape[0], M.shape[0]), (M.shape[1], M.shape[1]))
+            C = fftconvolve(np.pad(F, pad), M[::-1, ::-1], mode="valid")   # every offset, the room's edges included
+            tot = C if tot is None else tot + C
+        if n == 0:
+            continue
+        out = (n - float(tot.max())) * h * h
+        if out < best[0]:
+            best = (max(out, 0.0), rot)
+    tol = sum(g.length for g, _r in parts) * h
+    return dict(excess_mm2=round(float(best[0]), 3), tolerance_mm2=round(tol, 3), rot=best[1])
 
 
 def fits_target(stage_path, cell_id, target, knobs, synth=None):
