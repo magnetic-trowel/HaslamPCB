@@ -45,6 +45,7 @@ from .structures import (
     CrystalClearanceComp,
     CrystalComp,
     DecapLoop,
+    DecapPairLoop,
     EsdComp,
     FeedComp,
     LoopComp,
@@ -722,17 +723,26 @@ def _decap(ctx, s, Struct, pool):
         if use:
             pm = max(pmap.get(c[0], 1.0) for c in use)
             use = [c for c in use if pmap.get(c[0], 1.0) >= 0.5 * pm]
+        ends = []
         for i, kr, kgc in use:
             tr = ctx.term(i, kr)
             tc = ctx.term(i, kgc)
             comps.append(_decap_loop(ctx, tp, tr, tc, tg, rail, pairs))
             labels.append(bv.parts[i].ref)
             weights.append(pmap.get(i, 1.0))
+            ends.append((tr, tc))
         if not comps:
             continue
+        # the capacitors share the IC's pins: one network (place_terms.loop_network) from each capacitor's loop and
+        # the loop each pair closes between themselves, not uncoupled parallel loops (which divide the IC's path)
+        for (a, (ra, ca)), (b, (rb, cb)), la, lb in [(x, y, labels[x[0]], labels[y[0]]) for x, y in
+                                                      itertools.combinations(list(enumerate(ends)), 2)]:
+            pair = _loop_comp(ctx, [tp, ra, ca, tg, cb, rb], False, 'decap')
+            comps.append(DecapPairLoop(comps[a], comps[b], pair))
+            labels.append(f'{la}|{lb}')
         out.append(Struct(id=sid + (f'#{gi}' if len(groups) > 1 else ''),
                           kind='decap', conf=ctx.conf(s) * max(weights), alloc=cluster_alloc(ks), comps=comps,
-                          reduce='parallel', labels=labels,
+                          reduce='loopnet', labels=labels,
                           info=dict(rail=rail, pins=[P.pad_num[k] for k in ks], pairing=s.get('pairing') or 'pin',
                                     pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
                                     ownership=max(weights), function=s.get('function'), _careful=per_pin)))

@@ -302,6 +302,21 @@ class DecapLoop:
         return z if side > 0 else bv.zcu[bv.copper[-1]] - z
 
     def value(self, st):
+        got = self._pour(st)
+        if got is not None:
+            self.mode = 'pour'
+            return got[0]
+        self.mode = 'hops'
+        return self.loop.value(st)
+
+    def pour_mount(self, st):
+        """The IC's own mount (nH) when the loop runs through the pours at `st` (the path every capacitor of the
+        IC's cluster shares), else None."""
+        got = self._pour(st)
+        return None if got is None else got[1]
+
+    def _pour(self, st):
+        """(loop nH, IC mount nH) through the rail and ground pours at `st`, or None (straight hops)."""
         if self.pairs:
             bv = self.bv
             pi = txy(st, self.tp)
@@ -320,10 +335,37 @@ class DecapLoop:
                 hc = min(self._depth(sc, lr), self._depth(sc, lg))
                 hi = min(self._depth(si, lr), self._depth(si, lg))
                 D = max(_hyp(pi[0] - pr[0], pi[1] - pr[1]), self.r)
-                self.mode = 'pour'
-                return self.mc(hc) + self.mi(hi) + 0.2 * d * math.log(D * D / (self.r * self.r))
-        self.mode = 'hops'
-        return self.loop.value(st)
+                mi = self.mi(hi)
+                return self.mc(hc) + mi + 0.2 * d * math.log(D * D / (self.r * self.r)), mi
+        return None
+
+
+class DecapPairLoop:
+    """The loop two capacitors of one decap cluster close between themselves, for place_terms.loop_network (reduce
+    'loopnet'): IC power pin -> a's rail pad -> a -> a's ground pad -> IC return -> b's ground pad -> b -> b's rail
+    pad, straight hops (`pair`, a LoopComp). When both capacitors' loops run through the pours, what they share is
+    the IC's own mount m (DecapLoop.pour_mount) and the value returned is L_a + L_b - 2 m, so the network reads
+    m + the two branches (L - m) in parallel."""
+
+    def __init__(self, a, b, pair):
+        self.a, self.b, self.pair = a, b, pair
+        self.parts = tuple(sorted(set(a.parts) | set(b.parts) | set(pair.parts)))
+
+    @property
+    def kern(self):
+        return self.pair.kern
+
+    @kern.setter
+    def kern(self, k):
+        self.pair.kern = k
+
+    def value(self, st):
+        pm = lambda c: c.pour_mount(st) if hasattr(c, "pour_mount") else None
+        ma, mb = pm(self.a), pm(self.b)
+        if ma is not None and mb is not None:
+            la, lb = self.a.value(st), self.b.value(st)
+            return la + lb - 2.0 * min(ma, mb, la, lb)
+        return self.pair.value(st)
 
 
 # ============================================================================ coupling

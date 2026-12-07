@@ -138,9 +138,10 @@ def test_unpaired_capacitor_joins_the_pin_in_parallel():
     brief['parts']['uuid-C2'] = {'ref': 'C2', 'kind': 'capacitor', 'role': 'decoupling'}
     T = _terms(b, brief)
     st = _decap_value(T)
-    assert st.labels == ['C1', 'C2']
-    vals = [c.value(T.st) for c in st.comps]
-    assert T.breakdown(T.bv.pose0())[0]['value'] < min(vals)
+    assert st.labels == ['C1', 'C2', 'C1|C2']
+    vals = [c.value(T.st) for c, lab in zip(st.comps, st.labels) if '|' not in lab]
+    v = T.breakdown(T.bv.pose0())[0]['value']
+    assert 0.0 < v < min(vals)
 
 
 # ----------------------------------------------------------------------------- coupling engine
@@ -344,3 +345,21 @@ def test_negative_rail_prices_as_its_magnitude():
     neg = copy.deepcopy(brief)
     neg['nets']['3V3']['volts'] = -abs(float(brief['nets']['3V3']['volts']))
     assert _decap_value(_terms(b, neg)).alloc.value == pytest.approx(_decap_value(_terms(b, brief)).alloc.value)
+
+
+def test_decap_pair_loop_through_pours_shares_the_ic_mount():
+    """Two capacitors whose loops run through the pours share the IC's own mount m: the network reads m plus the
+    two branches (L - m) in parallel, never above the better loop; on straight hops the pair's own loop is used."""
+    from types import SimpleNamespace as NS
+    from haslam.physics.place_terms import loop_network
+    from haslam.physics.structures import DecapPairLoop
+
+    def loop(L, m):
+        return NS(parts=(0,), value=lambda st: L, pour_mount=lambda st: m)
+    pair = NS(parts=(1,), value=lambda st: 7.0, kern=None)
+    a, b = loop(1.5, 0.5), loop(2.5, 0.5)
+    v = loop_network([1.5, 2.5, DecapPairLoop(a, b, pair).value(None)])
+    assert v == pytest.approx(0.5 + 1.0 / (1.0 / 1.0 + 1.0 / 2.0))
+    assert v <= 1.5
+    hops = DecapPairLoop(loop(1.5, None), loop(2.5, None), pair)
+    assert hops.value(None) == 7.0 and hops.parts == (0, 1)
