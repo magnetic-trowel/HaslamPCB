@@ -23,19 +23,26 @@ Ground: `ground` is a SPEC of haslam.elastic.grounds ('none': no scheme, 'auto':
 design before the seed; its hooks act inside the planner, relax, drawer and writer, and `ground_finish` runs once on
 the final drawing. The report carries `ground` (what was chosen and why, each scheme's read-out).
 
-Budget: `budget` seconds (default SECONDS_PER_PART per part), PLAN_SHARE of what is left after the seed for the
-plan phase, the rest for drawing. Early exit when solved. The best state seen is always returned.
+Budget: `budget` seconds on the run's clock (haslam.budget: counted work under HASLAM_BUDGET=work, so the same budget
+buys the same work on any host; default SECONDS_PER_PART per part). Of what is left after the seed: the plan phase
+ends at PLAN_SHARE, the draw phase at 1 - FINISH_SHARE, and the finish (negotiate) has everything left until the
+budget's end, so a phase that stops early leaves its time to the next. `deadline` (same clock) caps the end: the
+caller's share of a larger budget (__main__ keeps the bridge's). Early exit when solved. The best state seen is
+always returned.
 """
 from __future__ import annotations
 
 import time
+
+from haslam import budget as clock
 
 from . import plan as planner
 from . import realise as drawer
 from . import relax
 
 SECONDS_PER_PART = 3.0   # default budget: 5 minutes per 100 parts
-PLAN_SHARE = 0.6         # of the budget left after the seed
+PLAN_SHARE = 0.6         # of the budget left after the seed: the plan phase's end
+FINISH_SHARE = 0.25      # of the budget left after the seed kept for the finish at least (the draw phase ends there)
 TRUST0 = 0.25            # mm per round: a warm plan keeps ~90 % of bands at this step (obd-solar)
 TRUST_MIN, TRUST_MAX = 0.03, 2.0
 CHURN_HI = 0.10          # share of bands searched again above which the step was too long
@@ -160,21 +167,26 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
     not here; the bridge is __main__'s, on the written board)."""
     t0 = time.time()
+    c0 = clock.now()                    # the run's clock: counted work under HASLAM_BUDGET=work, else wall seconds
     if ground is not None:
         from . import grounds
         grounds.apply(design, ground, log=log)
     parts = sum(len(b.refs) for b in design.bodies) or len(design.bodies)
     if budget is None:
         budget = SECONDS_PER_PART * max(parts, 10)
-    end = t0 + budget
+    end = c0 + budget
     if deadline:
         end = min(end, deadline)
     rep = dict(rounds=[], draws=[], budget=budget)
-    relax.seed(design, seed=seed)
-    relax.relax(design, seed=seed, final=True)
-    plan_end = time.time() + PLAN_SHARE * max(0.0, end - time.time())
+    with clock.span("elastic.seed"):
+        relax.seed(design, seed=seed)
+        relax.relax(design, seed=seed, final=True)
+    left = max(0.0, end - clock.now())
+    plan_end = clock.now() + PLAN_SHARE * left
+    # the finish's share: what the plan and draw phases leave of FINISH_SHARE of the budget after the seed at least
+    draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
     log(f"seed: legal {not illegal(design)}, {time.time() - t0:.1f}s, budget {budget:.0f}s "
-        f"(plan phase until {plan_end - t0:.0f}s)")
+        f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})")
     pitch = _pitch(design)
     gaps = relax.Gaps(decay=decay)
     trust = TRUST0
@@ -184,7 +196,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     t_rel = 0.0
     for it in range(plan_rounds):
         tp = time.time()
-        plan = planner.plan(design, prev=plan, seed=seed)
+        with clock.span("elastic.plan"):
+            plan = planner.plan(design, prev=plan, seed=seed)
         s = _summarise(design, plan)
         tp = time.time() - tp
         s["legal"] = not illegal(design)
@@ -217,11 +230,12 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         if not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS \
                 and not bs.get("unrouted", 0):
             break
-        if stall >= PATIENCE or time.time() > plan_end:
+        if stall >= PATIENCE or clock.now() > plan_end:
             break
         tr = time.time()
         short0 = gaps.short(design)
-        relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + it + 1, iters=step_iters, final=True)
+        with clock.span("elastic.relax"):
+            relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + it + 1, iters=step_iters, final=True)
         t_rel = time.time() - tr
         short1 = gaps.short(design)
         log(f"  relax: gaps short {short0[0]} ({short0[1]:.1f} mm) -> {short1[0]} ({short1[1]:.1f} mm)")
@@ -241,7 +255,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     t_rel = 0.0
     for it in range(draw_rounds):
         td = time.time()
-        drawn = drawer.realise(design, plan)
+        with clock.span("elastic.draw"):
+            drawn = drawer.realise(design, plan)
         st = drawer.stats(drawn, plan)
         bad = drawer.check(design, drawn)
         td = time.time() - td
@@ -260,26 +275,28 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         log(f"draw {it}: drawn {st.get('drawn')}, failed {st.get('failed')}, own-check violations {len(bad)}, "
             f"plan overflow {plan.overflow():.2f} mm, legal {legal}{', best' if better else ''}, trust {trust:.2f} mm,"
             f" draw {td:.1f}s, t {time.time() - t0:.0f}s")
-        if not bestd[3].failed or stall >= DRAW_PATIENCE or time.time() > end or it == draw_rounds - 1:
+        if not bestd[3].failed or stall >= DRAW_PATIENCE or clock.now() > draw_end or it == draw_rounds - 1:
             break
         gaps.begin()
         gaps.from_plan(design, plan)
         gaps.from_pushes(design, list(drawn.pushes) + _crossing_pushes(design, plan))
         gaps.end()
         tr = time.time()
-        relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + 1000 + it, iters=step_iters, final=True)
+        with clock.span("elastic.relax"):
+            relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + 1000 + it, iters=step_iters,
+                        final=True)
         t_rel = time.time() - tr
-        plan = planner.plan(design, prev=plan, seed=seed)
+        with clock.span("elastic.plan"):
+            plan = planner.plan(design, prev=plan, seed=seed)
         trust = _adapt(trust, _churn(planner.summary(plan)))
     restore(design, bestd[1])
     plan, drawn = bestd[2], bestd[3]
     # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
     if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)
         from . import negotiate
-        fb = max(end - time.time(), negotiate.FINISH_SHARE * budget)
-        if deadline:
-            fb = min(fb, deadline - time.time())
-        drawn = negotiate.finish(design, plan, drawn, fb, log=log)
+        fb = end - clock.now()           # what is left of the budget (at least the finish's share, draw_end)
+        with clock.span("elastic.finish"):
+            drawn = negotiate.finish(design, plan, drawn, fb, log=log)
         rep["finish"] = getattr(drawn, "finish", None)
     # ---- end finish hook
     fin = getattr(design, "ground_finish", None)        # ground hook: once, on the final drawing

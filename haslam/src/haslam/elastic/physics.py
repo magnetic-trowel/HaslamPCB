@@ -44,6 +44,8 @@ import time
 
 import numpy as np
 
+from haslam import budget
+
 KEEP_DEFAULT = False  # coupling keep-aways on by default (see Physics.__init__ for why not)
 U_LO = 0.7            # structures under this utilisation pull with tension 1
 MULT_K = 2.0          # tension per unit of u above U_LO
@@ -184,6 +186,7 @@ class Physics:
         t = time.time()
         d = float(self.T.delta(P, us, ps))
         self.stats["delta_calls"] += 1
+        budget.charge("el_phys_delta", 1)          # counted work (haslam.budget)
         self.stats["delta_s"] += time.time() - t
         return d
 

@@ -78,6 +78,7 @@ are stitched again (realise._stitch) on the result. Bounded by `budget_s` and RO
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 import time
@@ -87,6 +88,8 @@ import shapely
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 from shapely.geometry import LineString, Point, Polygon
+
+from haslam import budget
 
 from . import realise as R
 from .price import of as price_of
@@ -916,6 +919,7 @@ def _search(st, j, pa, pb, half, price):
         cols.append(np.array([T]))
         wts.append(np.array([1e-12]))
     g = coo_matrix((np.concatenate(wts), (np.concatenate(rows), np.concatenate(cols))), shape=(N + 2, N + 2)).tocsr()
+    budget.charge("el_dijk_edge", g.nnz)
     dist, pred = dijkstra(g, directed=True, indices=S, return_predecessors=True)
     if not np.isfinite(dist[T]):
         return None
@@ -1167,7 +1171,9 @@ def _workers():
         n = len(os.sched_getaffinity(0))
     except Exception:
         n = os.cpu_count() or 1
-    env = os.environ.get("HASLAM_NEGOTIATE_WORKERS")
+    env = os.environ.get("HASLAM_NEGOTIATE_WORKERS") or os.environ.get("HASLAM_WORKERS")
+    if budget.work_mode():
+        return 1        # counted work: a forked worker's charges would not reach this process's clock
     return max(1, int(env)) if env else max(1, min(WORKERS_MAX, n))
 
 
@@ -1205,14 +1211,14 @@ def _round(st, order, pres, hist, half0, end, workers):
     out = {}
     if workers <= 1 or len(order) < 2:
         for j in order:
-            if time.time() > end:
+            if budget.now() > end:
                 break
             out[j] = _route(st, j, pres, hist, half0)
         return out
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor
     for batch in _batches(st, order, half0):
-        if time.time() > end:
+        if budget.now() > end:
             break
         for j in batch:
             st.rip(j)
@@ -1332,7 +1338,7 @@ def _negotiate(st, opens, end, rounds, rep, log, t0, radii=RADII, cand=None):
     nopath = set()
     pres = 0.0
     for rnd in range(rounds):
-        if time.time() > end:
+        if budget.now() > end:
             break
         rep["rounds"] += 1
         order = sorted(need, key=lambda j: (j in st.own, -float(bands[j].width or 0), j))
@@ -1411,7 +1417,7 @@ def _negotiate(st, opens, end, rounds, rep, log, t0, radii=RADII, cand=None):
         settled = set()
         if pairs and pres >= PRES_MAX:
             for (a_, b_) in list(pairs):
-                if a_ >= 0 and b_ >= 0 and st.rippable(a_) and st.rippable(b_) and time.time() < end \
+                if a_ >= 0 and b_ >= 0 and st.rippable(a_) and st.rippable(b_) and budget.now() < end \
                         and not ({a_, b_} & settled) and _settle_pair(st, a_, b_, hist, half0):
                     settled |= {a_, b_}
             if settled:
@@ -1449,7 +1455,7 @@ def finish(design, plan, drawn, budget_s, log=print, rounds=ROUNDS, radii=RADII)
     """Close the open bands of `drawn` (module docstring). Returns the new Drawn (or `drawn` itself when nothing
     is open); `.finish` holds the report."""
     t0 = time.time()
-    end = t0 + max(1.0, float(budget_s or 0))
+    end = budget.now() + max(1.0, float(budget_s or 0))     # on the run's clock (counted work under HASLAM_BUDGET=work)
     rep = dict(open_before=None, open_after=None, straps=0, rounds=0, routed=0, ripped=0, seconds=0.0, reverted=0,
                radius=None, schedule=dict(pres0=PRES0, mult=PRES_MULT, hist=HIST, cross="2 via_mm", rounds=rounds))
     try:
@@ -1690,6 +1696,15 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     logf = wd / "route.log"
     with open(logf, "w") as lf:
         rc = subprocess.call(cmd, cwd=str(routed.parent), env=env, stdout=lf, stderr=subprocess.STDOUT)
+    # counted work: the router's own clock (it runs under HASLAM_BUDGET=work) charged to this run's, so the bridge
+    # spends the run's one budget; its last '[haslam.budget]' report says what it charged
+    try:
+        for line in reversed(logf.read_text(errors="replace").splitlines()):
+            if line.startswith("[haslam.budget] "):
+                budget.charge("child_s", float(json.loads(line[len("[haslam.budget] "):]).get("charged_s") or 0.0))
+                break
+    except Exception:       # noqa: BLE001 - a missing report charges nothing (the wall ceiling still holds)
+        pass
     ok = routed.exists() and routed.stat().st_size > 0
     rep = dict(board=str(routed) if ok else None, kept_tracks=len(kept.tracks), kept_vias=len(kept.vias),
                locked=locked, seconds=round(time.time() - t0, 1), rc=rc, log=str(logf))

@@ -61,6 +61,8 @@ import sys
 import time
 
 import numpy as np
+
+from haslam import budget
 import shapely
 from scipy.sparse import coo_matrix
 from scipy.sparse import csgraph
@@ -440,6 +442,7 @@ def solve(design, plan) -> GroundState:
     then empty and its field zero."""
     t0 = time.time()
     st = GroundState()
+    budget.charge("el_sheet", 1)                   # counted work (haslam.budget); triangles below
     pours = _pours(design)
     nets = sorted({n for n, _, _ in pours if n in design.nets})
     st.nets = nets

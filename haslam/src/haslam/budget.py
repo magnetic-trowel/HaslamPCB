@@ -45,6 +45,18 @@ from collections import defaultdict
 # nominal seconds per unit of counted work, from an idle reference host (calibrate.py); a kind
 # missing here is charged at 0 and counted only
 RATES = {
+    # a child process's own charged seconds (it ran on its own clock: haslam.elastic's bridge runs route.cli)
+    "child_s": 1.0,
+    # haslam.elastic (2026-12): units each stage counts; rates calibrated with tools/research/budget/calibrate.py
+    "el_pop": 0.0,              # one heap pop of the planner's A* (plan._astar)
+    "el_mesh_tri": 0.0,         # one triangle of a layer's free-space mesh (plan._Planner)
+    "el_relax_eval": 0.0,       # one relax energy evaluation, per tension segment, push and body (relax._Model.eval)
+    "el_phys_delta": 0.0,       # one place-terms delta (elastic.physics)
+    "el_region": 0.0,           # one drawer free-space region (realise._Ctx.free)
+    "el_vis_node": 0.0,         # one node of a visibility stage (realise._visible) ...
+    "el_vis_pair": 0.0,         # ... and per visible pair kept
+    "el_dijk_edge": 0.0,        # one graph edge of a drawer / finish shortest-path search
+    "el_sheet": 0.0,            # one ground sheet solve (elastic.ground.solve)
     # calibrated with tools/research/budget/calibrate.py on three boards (65-328 pins; quiet host, 2026-11-08)
     "poll": 1e-3,               # one deadline check; a loop that only polls still ends after a counted number
                                 # of checks. Kept below its measured 19 ms, which is mostly fixed overhead

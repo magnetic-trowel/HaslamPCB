@@ -1191,7 +1191,12 @@ def judge(path, design=None, refill=True) -> dict:
             from haslam import proc
             cmd = [*drc.kicad_cli(), "pcb", "drc", "--format", "json", "--severity-all", "--units", "mm",
                    "-o", str(out), str(Path(path).resolve())]
-            proc.run(None, cmd, capture_output=True, text=True, cwd=str(Path(path).resolve().parent))
+            try:
+                proc.run(None, cmd, capture_output=True, text=True, cwd=str(Path(path).resolve().parent))
+            finally:
+                from haslam import budget          # counted work, as route.drc charges its own runs
+                budget.charge("drc_run", 1)
+                budget.charge("drc_mb", Path(path).stat().st_size / 1e6)
             if not out.exists():
                 raise drc.DrcError("kicad-cli drc wrote no report")
             rep = json.loads(out.read_text())

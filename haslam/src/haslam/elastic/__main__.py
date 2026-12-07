@@ -28,6 +28,7 @@ import time
 
 from . import io, loop, physics
 
+BRIDGE_SHARE = 0.15     # of the budget kept from the loop for the bridge (it gets whatever is left; none when no opens)
 DEFAULT_FINISH = "negotiate+bridge"   # haslam.elastic.negotiate (finish hook): negotiate, the bridge only when opens remain
 DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified against none on 3 boards x 4 seeds)
 
@@ -39,7 +40,10 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--modules")
     ap.add_argument("--report")
-    ap.add_argument("--time", type=float, default=0, help="seconds; 0 = no limit")
+    ap.add_argument("--time", type=float, default=0,
+                    help="the run's whole budget in seconds on haslam.budget's clock (counted work under "
+                         "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
+                         "per part")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
@@ -47,7 +51,7 @@ def main(argv=None):
     ap.add_argument("--finish", default=DEFAULT_FINISH, choices=("negotiate", "bridge", "negotiate+bridge", "none"),
                     help="finish on the final drawing (haslam.elastic.negotiate); default %(default)s")
     ap.add_argument("--bridge-time", type=float, default=None, help="--finish bridge: route.cli --time (work units)")
-    ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the default time budget")
+    ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the budget (--time or its default)")
     ap.add_argument("--metrics", action="store_true", help="ground metrics of the written board in the report")
     ap.add_argument("--stages", default="none", help="converter stage modules: none | auto | FILE (haslam.elastic.stages)")
     ap.add_argument("--stage-trials", type=int, default=8, help="--stages auto: knob sets tried per cell")
@@ -76,15 +80,22 @@ def main(argv=None):
     design = io.load(a.board, modules=modules)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
-    budget = None
-    if a.budget_x != 1.0:
-        parts = sum(len(b.refs) for b in design.bodies) or len(design.bodies)
-        budget = a.budget_x * loop.SECONDS_PER_PART * max(parts, 10)
+    # ---- the budget: one knob (--time x --budget-x) on the run's clock, counted from the process start ----------
+    from haslam import budget as clock
+    parts = sum(len(b.refs) for b in design.bodies) or len(design.bodies)
+    T = a.budget_x * (a.time if a.time else loop.SECONDS_PER_PART * max(parts, 10))
+    clock.start_run(T)
+    if clock.work_mode():               # work mode: the clock is the charged seconds since the process started
+        D = clock.Deadline(T, t0=0.0)
+    else:
+        D = clock.Deadline(T, t0=time.monotonic() - clock.clock().wall())
+    keep_for_bridge = BRIDGE_SHARE * T if a.finish in ("bridge", "negotiate+bridge") else 0.0
     t0 = time.time()
-    plan, drawn, rep = loop.run(design, seed=a.seed, budget=budget,
-                                deadline=time.time() + a.time if a.time else None, ground=a.ground,
-                                finish=a.finish)
+    plan, drawn, rep = loop.run(design, seed=a.seed, budget=max(1.0, D.left() - keep_for_bridge),
+                                deadline=D.end - keep_for_bridge, ground=a.ground, finish=a.finish)
     rep["run_s"] = time.time() - t0
+    rep["budget_s"] = T
+    a._deadline = D
     if outline_rep is not None:                       # outline hook
         rep["outline"] = outline_rep
     rep["fill"] = round(sum(b.outline.area for b in design.bodies if b.outline is not None)
@@ -142,8 +153,13 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
     tries = (("full", False),) if a.finish == "bridge" else (("close", True), ("full", False))
     out = dict(tries={})
+    D = getattr(a, "_deadline", None)
     for tag, keep_all in tries:
-        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=a.bridge_time or negotiate.BRIDGE_TIME,
+        left = a.bridge_time or (D.left() if D is not None else negotiate.BRIDGE_TIME)
+        if left <= 0:
+            out["tries"][tag] = dict(skipped="no budget left")
+            break
+        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=left,
                               log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag)
         out["tries"][tag] = br
         if not br.get("board"):

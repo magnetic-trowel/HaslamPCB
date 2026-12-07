@@ -114,6 +114,8 @@ from numba import njit
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString
 
+from haslam import budget
+
 from . import mesh as meshmod
 from . import price
 from .mesh import _seg_dist
@@ -815,7 +817,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
                         cx[node] = cx[u] + nc
                         hk, hv, n = _hpush(hk, hv, n, c + hscale * math.hypot(vxy[v, 0] - bx, vxy[v, 1] - by),
                                            node)
-    return best, last, aux, bestcx, parent, sp, si
+    return best, last, aux, bestcx, parent, sp, si, pops
 
 
 @njit(cache=True)
@@ -1222,6 +1224,7 @@ class _Planner:
     def __init__(self, design, bands, extra_sites=None):
         self.d = design
         self.meshes = {L: meshmod.build(design, L) for L in design.layers}
+        budget.charge("el_mesh_tri", sum(len(M.tris) for M in self.meshes.values()))
         g = self.g = _Graph(design, self.meshes, extra_sites)
         self.bands = bands
         self.load = np.zeros(g.G)          # per capacity group (a portal, or a chain of open portals)
@@ -1394,12 +1397,13 @@ class _Planner:
         st_wall = np.array([self.fixed[w] for _t, _s, w in starts], float).reshape(-1, 2)
         # the heuristic must stay below the cheapest step: guided portals cost GUIDE per mm
         hs = 0.0 if stub else g.hscale * (GUIDE if bi in self.guide_of and sleeve is None else 1.0)
-        best, last, aux, ncr, parent, sp, si = _astar(
+        best, last, aux, ncr, parent, sp, si, pops = _astar(
             g.pa, g.pb, g.grp, g.gcap, g.ghard, g.ptri, g.tport, tfac, g.tdx, g.tdy, g.vxy, g.vroom, g.vhost, g.tv_ptr,
             g.tv_idx, g.vr_ptr, g.vr_p, g.vr_cut, self.load, self.hist, self.vblock, vpadnet, self.pband, self.pn,
             self.chords, self.cn, self.cxy, self.fixed, self.tvnet,
             self.foot(bi), k / ten, pen, int(self.band_net[bi]), need, pa[0], pa[1], pb[0], pb[1], st_tri, st_wall, gmap, gw,
             stub, hs, vcost, MAXPOP if maxpop is None else maxpop, guide)
+        budget.charge("el_pop", pops)             # counted work (haslam.budget): heap pops of this search
         if last == -1 and sleeve is not None:
             return False
         if last == -1 and pen > 0.0:

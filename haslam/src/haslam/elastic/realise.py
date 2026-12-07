@@ -52,6 +52,8 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import nearest_points
 
+from haslam import budget
+
 from . import price
 from .model import Drawn, Push, ViaSite
 
@@ -818,6 +820,7 @@ class _Ctx(_Rules):
         return shapely.union_all(parts) if parts else Polygon()
 
     def free(self, layer, net, c, hw, area):
+        budget.charge("el_region", 1)              # counted work (haslam.budget): one free-space region
         reg = area.intersection(self.inset(hw))
         if reg.is_empty:
             return Polygon()
@@ -922,6 +925,7 @@ def _tangent(P, A, B, i, j):
 def _visible(st, prune, lattice=None, reach=None):
     """Visible node pairs (i < j) of one stage and their lengths. Two nodes marked in `lattice` are joined only within
     `reach`: the via lattice fills open space with nodes, so long edges are chains, and all-pairs is what costs."""
+    budget.charge("el_vis_node", len(st.P))       # counted work (haslam.budget); pairs below
     if lattice is None:
         i, j = np.triu_indices(len(st.P), 1)
     else:
@@ -941,6 +945,7 @@ def _visible(st, prune, lattice=None, reach=None):
     if len(i):
         vis = shapely.covers(st.test, shapely.linestrings(np.stack([st.P[i], st.P[j]], 1)))
         i, j, d = i[vis], j[vis], d[vis]
+    budget.charge("el_vis_pair", len(i))
     return i, j, d
 
 
@@ -992,6 +997,7 @@ def _shortest_once(stages, s, t, prune):
         return None
     g = coo_matrix((np.concatenate(wts), (np.concatenate(rows), np.concatenate(cols))), shape=(N, N)).tocsr()
     src, dst = s_local + offs[0], t_local + offs[-2]
+    budget.charge("el_dijk_edge", g.nnz)
     dist, pred = dijkstra(g, directed=True, indices=src, return_predecessors=True)
     if not np.isfinite(dist[dst]):
         return None
@@ -1101,6 +1107,7 @@ def _cdt_path(region, test, s, t, soft=None, soft_price=1.0):
     if a != b:
         g = coo_matrix((np.concatenate([wgt, wgt]), (np.concatenate([ta, tb]), np.concatenate([tb, ta]))),
                        shape=(n, n)).tocsr()
+        budget.charge("el_dijk_edge", g.nnz)
         dist, pred = dijkstra(g, directed=True, indices=a, return_predecessors=True)
         if not np.isfinite(dist[b]):
             return None, False
@@ -1663,6 +1670,7 @@ def _hop(ctx, net, c, w, ns, a, b, path_all, half, planned=()):
         cols.append(np.array([T]))
         wts.append(np.array([1e-12]))
     g = coo_matrix((np.concatenate(wts), (np.concatenate(rows), np.concatenate(cols))), shape=(N + 2, N + 2)).tocsr()
+    budget.charge("el_dijk_edge", g.nnz)
     dist, pred = dijkstra(g, directed=True, indices=S, return_predecessors=True)
     if not np.isfinite(dist[T]):
         raise _Fail()

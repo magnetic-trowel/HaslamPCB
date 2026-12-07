@@ -47,6 +47,8 @@ import math
 import time
 
 import numpy as np
+
+from haslam import budget
 import shapely
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import minimum_spanning_tree
@@ -659,6 +661,9 @@ class _Model:
 
     # -- energy and gradient --
     def eval(self, X, wo, wc, grad=True):
+        # counted work (haslam.budget): one evaluation over its tension segments, pushes and bodies
+        budget.charge("el_relax_eval", 1 + (len(self.seg[0]) if self.seg is not None else 0)
+                      + len(self.push or ()) + len(X) / 3.0)
         G = np.zeros_like(X) if grad else None
         E = {"tension": 0.0, "length": 0.0, "pressure": 0.0, "gaps": 0.0, "overlap": 0.0, "containment": 0.0,
              "physics": 0.0}
@@ -1204,7 +1209,7 @@ def _untangle(m, X, rng, wo, wc, time_s=None):
     ratsnest length per crossing removed, does not add overlap or wall depth, and does not worsen the physics
     (`Physics.delta`). The old placer's untangle (haslam.place.crossings, 2 mm per crossing) on the elastic bodies."""
     B = m.d.bodies
-    t_end = time.time() + (UNTANGLE_S if time_s is None else time_s)
+    t_end = budget.now() + (UNTANGLE_S if time_s is None else time_s)
     rat = _Ratsnest(m)
     if not rat.nets:
         return X, dict(before=0, after=0, moves=0)
@@ -1226,7 +1231,7 @@ def _untangle(m, X, rng, wo, wc, time_s=None):
             groups.setdefault(k, []).append(i)
     moves = 0
     for _sweep in range(UNTANGLE_SWEEPS):
-        if c0 == 0 or time.time() > t_end:
+        if c0 == 0 or budget.now() > t_end:
             break
         cands = [("swap", a, b) for g in groups.values() if len(g) > 1 for ai, a in enumerate(g) for b in g[ai + 1:]]
         for i in mov:
@@ -1236,7 +1241,7 @@ def _untangle(m, X, rng, wo, wc, time_s=None):
                 cands += [("turn", i, math.pi), ("turn", i, math.pi / 2), ("turn", i, -math.pi / 2)]
         improved = False
         for k in rng.permutation(len(cands)):
-            if time.time() > t_end or c0 == 0:
+            if budget.now() > t_end or c0 == 0:
                 break
             c = cands[int(k)]
             Y = X.copy()
