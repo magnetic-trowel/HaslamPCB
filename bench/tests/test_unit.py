@@ -1098,3 +1098,21 @@ def test_repeated_sigterms_set_stop_without_deadlock(monkeypatch):
 def test_evaluator_files_are_untouched_by_the_stop_path():
     """tools.py is part of the DRC evaluator's identity (haslamres SCORER_PATHS): the stop path lives in stopping.py."""
     assert "STOP" not in (Path(tools.__file__)).read_text()
+
+
+def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path):
+    # A sandbox runs in a session of its own (bwrap --new-session): killing the command's group leaves it running,
+    # the launcher's reap gives up and its report misses that CPU. The tree's CPU read before the kill counts it.
+    pidf = tmp_path / "pid"
+    burn = f"import os, time\nopen({str(pidf)!r}, 'w').write(str(os.getpid()))\nt = time.process_time()\n" \
+           "while time.process_time() - t < 1.0: pass\ntime.sleep(60)\n"
+    tools.usage_take()
+    try:
+        with pytest.raises(subprocess.TimeoutExpired):
+            tools.run_measured(["sh", "-c", f"setsid {sys.executable} -c \"$0\" & sleep 60", burn], timeout=3)
+        assert tools.usage_take()["cpu_s"] > 0.8
+    finally:
+        try:
+            os.kill(int(pidf.read_text()), 9)
+        except (OSError, ValueError):
+            pass

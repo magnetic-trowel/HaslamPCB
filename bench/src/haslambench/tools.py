@@ -210,6 +210,7 @@ def run_measured(cmd, timeout=None, cwd=None, env=None, stall=None):
     start = time.monotonic()
     deadline = start + timeout if timeout else None
     timed_out = stalled = False
+    tree_s = 0.0
     early = b""
     samples, next_sample = [], start
     try:
@@ -227,6 +228,10 @@ def run_measured(cmd, timeout=None, cwd=None, env=None, stall=None):
                 stalled = now - t0 >= stall and samples[-1][1] - c0 < STALL_CPU_SHARE * (now - t0)
             if stalled or (deadline and now > deadline):
                 timed_out = True
+                # The tree's CPU up to now, read before the kill: the launcher's report can be lost in the kill (it
+                # is killed itself when reaping takes over 10 s), and its fallback then counts the launcher alone
+                # (pst-m3-r2: runs killed at the deadline after 5,339 s read 0.05 CPU s).
+                tree_s = _tree_cpu_s(p.pid)
                 # Kill the command's group first so the launcher can still reap it and
                 # report its usage; then the launcher itself.
                 early = _read_fd(rfd, block=False)
@@ -263,10 +268,13 @@ def run_measured(cmd, timeout=None, cwd=None, env=None, stall=None):
     if "done" in rep:
         st, ut, syt, mx = rep["done"]
         p.returncode = os.waitstatus_to_exitcode(int(st))
-        _account(float(ut), float(syt), int(mx))
+        ut, syt, mx = float(ut), float(syt), int(mx)
     else:  # launcher killed before it could reap the command: CPU of what it reaped, no peak
         p.returncode = os.waitstatus_to_exitcode(status)
-        _account(ru.ru_utime, ru.ru_stime)
+        ut, syt, mx = ru.ru_utime, ru.ru_stime, None
+    # a killed tree: at least the CPU it had used when it was killed (the split into user and system time is not
+    # known for the difference; it is counted as user time)
+    _account(ut + max(0.0, tree_s - ut - syt), syt, mx)
     if "exec" in rep and not timed_out:
         e = int(rep["exec"][0])
         raise OSError(e, os.strerror(e), cmd[0])
