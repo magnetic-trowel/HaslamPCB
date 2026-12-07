@@ -561,3 +561,16 @@ def test_a_held_stage_that_cuts_another_nets_pour_is_found(tmp_path):
     assert "GND" in cuts.get("cell:test", {})
     a, b = cuts["cell:test"]["GND"]
     assert a > b
+
+
+def test_soften_out_names_only_the_pour_outside_the_hot_loop_soft(tmp_path):
+    """A buck's output pour (outside its hot loop) becomes soft; its input, switch-node and ground pours stay hard
+    (haslam.route.hotloop.hard_zone); a boost's input is its soft side."""
+    from haslam.route.hotloop import hard_zone
+    p = tmp_path / "b.kicad_pcb"
+    names = [f"haslam-pst:cell:buck:U1:{r}" for r in ("vin", "vout", "sw", "gnd")] + ["haslam-pst:cell:boost:U2:vin",
+                                                                                      "haslam-pst:cell:boost:U2:vout"]
+    p.write_text("".join(f'(zone (name "{n}"))\n' for n in names))
+    SI.soften_out(p, ["cell:buck:U1", "cell:boost:U2"])
+    got = {n: hard_zone(m) for n, m in zip(names, __import__("re").findall(r'\(name "([^"]+)"\)', p.read_text()))}
+    assert got == {names[0]: True, names[1]: False, names[2]: True, names[3]: True, names[4]: False, names[5]: True}

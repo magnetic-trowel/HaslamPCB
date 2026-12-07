@@ -1363,6 +1363,25 @@ def foreign_cuts(board_path, rep, wd):
     return out
 
 
+SOFT_OUT_ROLES = {"buck": ("vout",), "boost": ("vin",)}   # the side outside the hot loop (a boost's loop is its output)
+
+
+def soften_out(board_path, cells):
+    """Name the held cells' pours outside their hot loop soft (haslam.stage.resources.SOFT_ZONE_SUFFIX): other nets
+    may cross them in the router (haslam.route.hotloop.hard_zone) and KiCad's refill cuts them; the hot loop's pours
+    (switch node, ground, the loop's rail) stay hard."""
+    from haslam.stage.copper import STAGE_ZONE_PREFIX
+    from haslam.stage.resources import SOFT_ZONE_SUFFIX
+    p = Path(board_path)
+    text = p.read_text(encoding="utf-8")
+    for cell in cells:
+        cls = cell.split(":")[1] if cell.count(":") >= 2 else ""
+        for role in SOFT_OUT_ROLES.get(cls, ()):
+            text = text.replace(f'(name "{STAGE_ZONE_PREFIX}{cell}:{role}")',
+                                f'(name "{STAGE_ZONE_PREFIX}{cell}:{role}{SOFT_ZONE_SUFFIX}")')
+    p.write_text(text, encoding="utf-8")
+
+
 def strip_cell(src, dst, cell, via_uuids):
     """dst = src without a held cell's copper (its haslam-pst:<cell>: zones, soft ones included, and its vias)."""
     from haslam.route.critical_write import _blocks, _eat_newline, edit

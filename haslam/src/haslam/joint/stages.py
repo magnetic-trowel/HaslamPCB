@@ -86,6 +86,10 @@ STAGE_KEYS = frozenset({
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
+    "stage_pick_axes",    # M3: the pick's axes, comma list of front.pick_space names (default "W": watts alone);
+                          # "W,displaced" weighs the routing a candidate displaces against its watts (reference point)
+    "stage_soft_out",     # M3: 1: the held stage's pour outside its hot loop (a buck's output, a boost's input) is
+                          # soft: other nets may cross it (the router's hard_zone; KiCad's refill cuts it)
     "stage_feed_copper",  # 1: the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
                           # soft feed pours from the held stage to its source and loads, integrate.feed_copper)
     "stage_disagreement", # JSON file {cell: {objective: value}}: the default flow's judged vector (the pick's scales)
@@ -348,7 +352,8 @@ class HaslamStages:
                     why_not[cell] = ["no candidate has a legal pose on this board"] + [
                         f"{v['module']}: {v.get('why')}" for v in fr["variants"] if v.get("why")]
                     continue
-                i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell))
+                axes = tuple(a for a in str(self.opts.get("stage_pick_axes") or "W").split(",") if a)
+                i, prep = SI.pick(fr["front"], disagreement=(dis or {}).get(cell), axes=axes)
                 c = fr["front"][i]
                 fr["pick"] = dict(index=i, **prep)
                 picks.append(c)
@@ -491,6 +496,8 @@ class HaslamStages:
         from haslam.place.pipeline import place
         from haslam.stage import integrate as SI
         r = SI.hold(placed, held, mods, log=lg, overlap_ok=True, immovable=imm, poses=poses)
+        if self.opts.get("stage_soft_out"):
+            SI.soften_out(held, SI.held_cells(r))
         cells = SI.held_cells(r)
         clash = {h["cell"] for h in r["held"] if h.get("conflicts")}
         if clash:
