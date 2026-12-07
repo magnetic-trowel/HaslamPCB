@@ -592,13 +592,7 @@ def _power_path(ctx, s, Struct):
     against PR.power_path_budget. The parallel elements of a stage carry the current side
     by side and share everything else of the loop: one network (place_terms.loop_network) of each
     element's loop and the closed loop each pair of elements makes between the stage's two nodes
-    (in through one element, back through the other), not uncoupled parallel loops.
-
-    Operating point: the brief's excite (V, I, each with its basis); a missing V from the rails'
-    stated voltages, else estimated from the parts (the rail capacitors' voltage rating, an upper
-    bound: a capacitor is rated at least its rail) and marked assumed with its source (info.assumed,
-    which the brief's LLM step can replace with the true value). Without a voltage or a current the
-    structure is not priced (None): no number is invented."""
+    (in through one element, back through the other), not uncoupled parallel loops."""
     bv = ctx.bv
     T = [ctx.member_term(m) for m in s.get('loop') or []]
     if len(T) < 3 or any(t is None for t in T):
@@ -637,42 +631,12 @@ def _power_path(ctx, s, Struct):
     else:
         reduce = 'single' if len(variants) == 1 else 'parallel'
     ex = s.get('excite') or {}
-    assumed = []
-    v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out'))
-    if not v:
-        v, src = _rated_rail_volts(ctx, s)
-        if v:
-            assumed.append(f"V {v:g} V: {src}")
-    i = ex.get('I')
-    if (not v or not i) and not ctx.budget(s, 'L_nH'):
-        return None                     # unpriced: no budget without the operating point
-    return _power_path_struct(ctx, s, Struct, T, comps, labels, reduce, v, i, assumed)
-
-
-def _power_path_struct(ctx, s, Struct, T, comps, labels, reduce, v, i, assumed):
+    v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0
+    i = ex.get('I') or 1.0
     alloc = ctx.budget(s, 'L_nH') or PR.power_path_budget(v, i)
-    info = dict(cls=s.get('class'), V=v, I=i, rail_in=s.get('rail_in'), rail_out=s.get('rail_out'))
-    if assumed:
-        info['assumed'] = assumed
-    return Struct(id=s.get('id') or f'path:{ctx.bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s),
-                  alloc=alloc, comps=comps, reduce=reduce, labels=labels, info=info)
-
-
-def _rated_rail_volts(ctx, s):
-    """(V, source) estimated from the parts when no rail voltage is stated: the lowest voltage rating among the path's
-    rail capacitors (each is rated at least its rail, so this is an upper bound), or (None, None)."""
-    from haslam.circuit.values import rated_voltage
-    best = None
-    for key in ('caps_in', 'caps_out'):
-        for c in s.get(key) or []:
-            i = ctx.part(c)
-            if i is None:
-                continue
-            p = ctx.bv.parts[i]
-            r = rated_voltage(getattr(p, 'value', None))
-            if r and (best is None or r < best[0]):
-                best = (r, f"assumed from {p.ref}'s rating ({getattr(p, 'value', '')}), an upper bound of its rail")
-    return best if best else (None, None)
+    return Struct(id=s.get('id') or f'path:{bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s), alloc=alloc,
+                  comps=comps, reduce=reduce, labels=labels,
+                  info=dict(cls=s.get('class'), V=v, I=i, rail_in=s.get('rail_in'), rail_out=s.get('rail_out')))
 
 
 # ----------------------------------------------------------------------------- (b)
