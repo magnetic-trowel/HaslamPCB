@@ -611,7 +611,11 @@ def _unit(cands):
     return axes, [[(F._v(p, k) - ideal[k]) / (nadir[k] - ideal[k]) for k in axes] for p in pts]
 
 
-def pose_front(sp, modes=("track",)):
+class OutOfTime(Exception):
+    """The stage step reached its deadline (front's `stop`): the run delivers the default flow."""
+
+
+def pose_front(sp, modes=("track",), stop=None):
     """The legal poses of a StagePose no other of its poses beats on the pose's own objectives (feed loss and
     displaced routing), per feed mode: [dict(pose, moved_mm, feed_mode, feed_W, room_mm2, feed_area_mm2)].
     Poses are walked in order of feed loss; a pose is kept when it displaces less routing than every pose with less
@@ -623,6 +627,8 @@ def pose_front(sp, modes=("track",)):
         for feed, moved, pose in sorted((sp.feed(q[:3], mode), q[3], q[:3]) for q in sp.poses()):
             if best <= 0.0:
                 break
+            if stop is not None and stop():
+                raise OutOfTime("the stage's pose search reached the run's deadline")
             if not sp.legal(pose):
                 continue
             room = sp.room(pose, mode)
@@ -634,7 +640,7 @@ def pose_front(sp, modes=("track",)):
 
 
 def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=FEED_MODES, resolution=None,
-          blocked=None, log=print):
+          blocked=None, log=print, stop=None):
     """The front of (variant, pose, feed copper) of each cell's stage on this board: {cell: dict(front, considered,
     variants)}.
 
@@ -671,7 +677,8 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
     a gate: only dominance prunes (non_dominated; `resolution`: the judge's spread per objective), first among a
     variant's poses on the pose's own objectives (pose_front), then among all candidates on all. Geometric legality
     is the only hard filter. banned: {cell: variants not to take}; exclude: a held stage's own locked vias;
-    blocked: a geometry the stage keeps off (stages already posed)."""
+    blocked: a geometry the stage keeps off (stages already posed); stop: a callable, true once the step must end
+    (OutOfTime is raised)."""
     out = {}
     for cell, vs in menu.items():
         cands, vrows = [], []
@@ -689,7 +696,7 @@ def front(board, menu, immovable=(), feeds=None, banned=None, exclude=(), modes=
                 row["why"] = sp.why
                 continue
             area = sp.area()
-            pf = pose_front(sp, modes if sp.anchors else ("track",))
+            pf = pose_front(sp, modes if sp.anchors else ("track",), stop=stop)
             row["poses"] = len(pf)
             if not pf:
                 fc = sp.fail_counts()

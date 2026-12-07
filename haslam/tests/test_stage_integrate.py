@@ -295,6 +295,17 @@ def test_only_dominance_prunes_and_the_pick_is_a_reference_point():
     assert [x["module"] for x in SI.non_dominated(near)] == ["a"]         # 0.5 % better is the better guess
 
 
+def test_the_front_ends_at_the_runs_deadline():
+    """A stage step past the run's budget raises OutOfTime (the run then delivers the default flow) instead of
+    walking every pose of every variant; a variant with no legal pose reports which checks refused its poses."""
+    menu = {"cell:buck:U1": [("a.module.json", _variant("watts", 0.020, 5.0, 2.0))]}
+    with pytest.raises(SI.OutOfTime):
+        _front(_variant_board(False), menu, stop=lambda: True)
+    assert _front(_variant_board(False), menu, stop=lambda: False)["front"]
+    sp = SI.StagePose(_variant_board(False), menu["cell:buck:U1"][0][1])
+    assert not sp.legal((-500.0, -500.0, 0.0)) and sp.fail_counts() == {"off the board": 1}
+
+
 def test_shortlist_is_spread_along_the_front():
     c = lambda k, w, u: dict(module=str(k), obj={"W.stage": w, "u.overshoot": u})
     fr = [c(k, 0.01 + 0.001 * k, 2.0 - 0.1 * k) for k in range(11)]

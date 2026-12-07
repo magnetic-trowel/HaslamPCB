@@ -116,6 +116,7 @@ class HaslamStages:
 
     def __init__(self, input_path, workdir, opts=None, log=_log):
         self.input = Path(input_path).resolve()
+        self._t_start = clock_now()      # the run's start: the stage step ends at it plus budget_s
         self.wd = Path(workdir)
         self.wd.mkdir(parents=True, exist_ok=True)
         self.opts = dict(opts or {})
@@ -306,6 +307,10 @@ class HaslamStages:
             except (OSError, ValueError) as e:
                 self.stage_report["disagreement_error"] = f"{type(e).__name__}: {e}"
 
+        # the stage step ends at the run's own budget: past it the run delivers the default flow (cli runs it afresh,
+        # with its own full budget), so a stage run never takes more than its budget and the default flow's
+        t_end = self._t_start + float(self.opts["budget_s"]) if self.opts.get("budget_s") else None
+        stop = (lambda: clock_now() > t_end) if t_end is not None else None
         fb_menu, menu_used = {}, {c: "stage_modules" for c in menu}
         if self.opts.get("stage_modules_fallback"):
             try:
@@ -319,14 +324,16 @@ class HaslamStages:
             variants has a legal pose here (or could be held) takes the fallback menu's variants instead."""
             picks, fronts, blocked = [], {}, None
             for cell in list(menu):
-                fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+                fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg,
+                              stop=stop)[cell]
                 if not fr["front"] and menu_used[cell] == "stage_modules" and fb_menu.get(cell):
                     self.stage_report.setdefault("menu_legal", {})[cell] = dict(
                         stage_modules=dict(variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]),
                                            not_held=sorted(banned.get(cell) or ())))
                     menu[cell], menu_used[cell] = fb_menu[cell], "stage_modules_fallback"
                     lg(f"{cell}: no variant of the menu can be held here; the fallback menu ({len(fb_menu[cell])} variants)")
-                    fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg)[cell]
+                    fr = SI.front(b0, {cell: menu[cell]}, imm, feeds, banned, modes=modes, blocked=blocked, log=lg,
+                                  stop=stop)[cell]
                 self.stage_report.setdefault("menu_legal", {}).setdefault(cell, {})[menu_used[cell]] = dict(
                     variants=len(fr["variants"]), with_a_legal_pose=sum(1 for v in fr["variants"] if v["poses"]))
                 fronts[cell] = fr
@@ -343,6 +350,8 @@ class HaslamStages:
             return picks, fronts
 
         def hold(cands):
+            if stop is not None and stop():
+                raise SI.OutOfTime("the stage's hold reached the run's deadline")
             mods_k = [(c["path"], c["_m"]) for c in cands]
             poses = {c["cell"]: tuple(c["pose"]) for c in cands}
             res_k, r = self._hold_once(placed, held, mods_k, res, seed, time_s, opts, imm, poses, lg)
