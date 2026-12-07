@@ -129,6 +129,37 @@ def test_hot_loop_grows_when_input_cap_moves_away():
         assert _value(T, p2, 'cell:buck:U1') > base
 
 
+def test_loop_network_shares_the_common_path():
+    """Two branches of 1 nH each on a 3 nH shared path, no mutual between them: each loop is 4 nH and the loop the
+    branches close between themselves 2 nH, so the cell is 3 + 1 / 2 = 3.5 nH, not 4 / 2 = 2 nH (uncoupled
+    parallel loops)."""
+    from haslam.physics.place_terms import loop_network
+    assert loop_network([4.0]) == pytest.approx(4.0)
+    assert loop_network([4.0, 4.0, 2.0]) == pytest.approx(3.5)
+    # three branches: 3 + 1 / 3
+    assert loop_network([4.0, 4.0, 4.0, 2.0, 2.0, 2.0]) == pytest.approx(3.0 + 1.0 / 3.0)
+    # unequal branches 1 and 3 nH: 3 + (1 * 3) / (1 + 3)
+    assert loop_network([4.0, 6.0, 4.0]) == pytest.approx(3.75)
+    # never above the best single branch, also when the matrix is not positive definite
+    assert loop_network([4.0, 6.0, 30.0]) <= 4.0
+
+
+def test_hot_loop_through_two_caps_keeps_the_shared_switch_path():
+    """A second owned input capacitor lowers the cell's loop at most by its branch: the result lies between the
+    uncoupled-parallel reading of the two loops (which divides the shared switch path) and the better loop alone."""
+    b, brief = buck_board()
+    cell = next(s for s in brief['structures'] if s.get('id') == 'cell:buck:U1')
+    cell['caps'] = ['uuid-C2', 'uuid-C1']
+    cell['caps_p'] = {'uuid-C2': 0.95, 'uuid-C1': 0.95}
+    T = _terms(b, brief)
+    poses = T.bv.pose0()
+    row = next(r for r in T.breakdown(poses) if r['id'] == 'cell:buck:U1')
+    loops = {c['label']: c['value'] for c in row['components'] if '|' not in c['label']}
+    assert len(loops) == 2 and any('|' in c['label'] for c in row['components'])
+    par = 1.0 / sum(1.0 / v for v in loops.values())
+    assert par < row['value'] <= min(loops.values()) + 1e-9
+
+
 def test_null_input_voltage_uses_high_prior():
     b, brief = buck_board()
     brief['structures'][0]['excite'] = {'V': None, 'I': 3.3, 't_sw_ns': 5.0}

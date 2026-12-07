@@ -27,6 +27,7 @@ Missing budgets and excitations come from haslam.physics.priors (E5).
 """
 from __future__ import annotations
 
+import itertools
 import math
 import re
 
@@ -349,9 +350,11 @@ def build_structures(terms):
 
 # ----------------------------------------------------------------------------- (a)
 def _commutation(ctx, s, Struct):
-    """Hot loop through each candidate input cap: the caps whose calibrated ownership is at
-    least half the best one's, in parallel (the loop through the nearest dominates); the
-    structure's weight is the brief's confidence times that best ownership."""
+    """Hot loop through the candidate input caps (those whose calibrated ownership is at least half the best one's)
+    as one network: the switches' path shared, each cap's branch (its body and its hops to the first and last switch
+    terminals) in parallel, valued by place_terms.loop_network from each cap's loop and the loop each pair of caps
+    closes between themselves (mutual inductance included). The structure's weight is the brief's confidence times
+    that best ownership."""
     bv = ctx.bv
     loop = s.get('loop') or []
     T = [ctx.member_term(m) for m in loop]
@@ -379,6 +382,11 @@ def _commutation(ctx, s, Struct):
     variants = [v for v in variants if v[1] >= 0.5 * pmax]          # the caps this cell most likely owns
     comps = [_loop_comp(ctx, Tc, True, 'commutation') for Tc, _, _ in variants]
     labels = [lab for _, _, lab in variants]
+    for (Ta, _, la), (Tb, _, lb) in itertools.combinations(variants, 2):
+        # the loop the two branches close: a's rail pad to the first switch terminal, on to b's rail pad, b's body,
+        # b's ground pad to the last switch terminal, back to a's ground pad and a's body
+        comps.append(_loop_comp(ctx, [Ta[0], T[1], Tb[0], Tb[-1], T[-2], Ta[-1]], True, 'commutation'))
+        labels.append(f'{la}|{lb}')
     cls = s.get('class') or 'unknown'
     ex = s.get('excite') or {}
     vin, vin_prior = PR.cell_bus_v_in(s, ctx.net_volts)       # an inverting cell's V_in + |V_out|
@@ -388,7 +396,7 @@ def _commutation(ctx, s, Struct):
     l_abs = PR.hot_loop_budget(cls, vin, t_sw_ns=ex.get('t_sw_ns'), derate=1.0, v_abs=ex.get('V_abs')).value
     excite = PR.hot_loop_excite(cls, vin, ex.get('I'), ex.get('t_sw_ns'))
     return Struct(id=s.get('id') or f'cell:{bv.parts[T[1].i].ref}', kind='commutation', conf=ctx.conf(s) * pmax,
-                  alloc=alloc, comps=comps, reduce='parallel', labels=labels,
+                  alloc=alloc, comps=comps, reduce='loopnet', labels=labels,
                   info=dict(cls=cls, V_in=vin, excite=excite, ownership=pmax, sw=s.get('sw'), L_abs_nH=l_abs,
                             V_abs=ex.get('V_abs') or PR.v_abs_rating(vin), V_abs_known=bool(ex.get('V_abs')),
                             V_abs_source=PR.v_abs_source(ex), V_in_prior=vin_prior,
