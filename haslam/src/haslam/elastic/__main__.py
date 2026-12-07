@@ -153,6 +153,15 @@ def main(argv=None):
     if a.report:
         with open(a.report, "w") as f:
             json.dump(rep, f, indent=1, default=str)
+    # one line for a harness that keeps only the log: the run's own ranking key of what it delivered (KiCad opens,
+    # KiCad errors, its place-terms physics total), what each stage spent and why it stopped
+    jd = rep.get("judge") or {}
+    phys = (rep.get("physics") or {}).get("total")
+    print("[elastic.summary] " + json.dumps(dict(
+        rank=[jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
+        stage_s={k: round(v, 1) for k, v in (rep.get("stage_s") or {}).items()}, stops=rep.get("stops"),
+        need_plan=rep.get("need_plan"), bridge=(rep.get("bridge") or {}).get("kept") or (rep.get("bridge") or {}).get(
+            "skipped"), seconds=round(rep.get("run_s") or 0.0, 1)), default=str), flush=True)
     return 0
 
 
