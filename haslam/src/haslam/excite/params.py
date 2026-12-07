@@ -107,13 +107,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # docs/research/physics/component-priors.md#overshoot)
         va = _rating(intent, sid, st, brief, tab)
         cap = va / CR.RATING_MARGIN if va else None
-        from haslam.circuit.resolve import V_IN_RANGE
+        from haslam.circuit.resolve import V_IN_RANGE, V_IN_TYP
         if cap and cap < V_IN_RANGE[1]:
-            out["V"] = _p(L, sid, "V_V", min(12.0, cap), min(V_IN_RANGE[0], cap), cap, "V", "prior",
+            out["V"] = _p(L, sid, "V_V", min(V_IN_TYP, cap), min(V_IN_RANGE[0], cap), cap, "V", "prior",
                           f"bus voltage unknown; class prior capped at V_abs / {CR.RATING_MARGIN:g} = {cap:.3g} V "
                           f"(switch rating {va:g} V)")
         else:
-            out["V"] = _p(L, sid, "V_V", 12.0, *V_IN_RANGE, "V", "prior", "bus voltage unknown")
+            out["V"] = _p(L, sid, "V_V", V_IN_TYP, *V_IN_RANGE, "V", "prior", "bus voltage unknown")
     vin_net = st.get("vin") if cls == "boost" and st.get("vin") else vin_net
     vi = volts(vin_net) if vin_net else None
     icell = ((intent or {}).get("cells") or {}).get(sid) or {}

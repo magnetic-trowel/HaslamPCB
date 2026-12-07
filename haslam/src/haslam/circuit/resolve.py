@@ -39,8 +39,9 @@ import math
 # core; haslam.circuit.roles' capacitor-bound floor) up to the extra-low-voltage DC limit (IEC 61140 ELV, 60 V)
 # a battery of unknown pack is already bounded by (roles._rail_voltage)
 VOLTS_FLOOR, VOLTS_SELV = 0.8, 60.0
-# a converter input no part states: the class range of converter inputs (the evaluator's corners, haslam.excite.params)
-V_IN_RANGE = (3.3, 48.0)
+# a converter input no part states: the class prior of converter inputs, typical and range (the evaluator's corners,
+# haslam.excite.params). A stage that must be safe over it reads an end (`bound`); the typical is central, not a bound
+V_IN_TYP, V_IN_RANGE = 12.0, (3.3, 48.0)
 # a switching frequency no table or datasheet states, by the cell's kind: (typ, lo, hi, why). A motor driver's and a
 # discrete half bridge's PWM (the test bench's priors, haslam.sim.autotb), else an integrated converter's class range
 # (the evaluator's prior, haslam.excite.params)
@@ -68,6 +69,18 @@ def need(d, key, what=''):
     if v is None:
         raise MissingValue(f"{what or 'brief'}: no '{key}' (haslam.circuit.resolve guarantees it; a brief bug)")
     return v
+
+
+def bound(d, key, end, what=''):
+    """A value at one end of its assumed interval: `end` 'lo' or 'hi' of excite.assumed[key] (or a net's volts_assumed
+    for key 'volts') when the brief assumed it, else the stated value. A stage that must be safe over the assumption
+    (copper sized for the largest current an unknown input voltage implies) reads the end that is worst for it."""
+    v = need(d, key, what)
+    a = d.get('volts_assumed') if key == 'volts' else (d.get('assumed') or {}).get(key)
+    if not a:
+        return v
+    lo, hi = a['interval']
+    return (lo if end == 'lo' else hi) * (-1 if v < 0 else 1)
 
 
 def gmean(lo, hi):
@@ -111,18 +124,17 @@ def _cell_bus(s):
 
 
 def _cell_v_prior(s, nets):
-    """(V, lo, hi, basis) of a converter on a bus of unknown voltage: the placer's input prior capped by the switch's
-    rating (haslam.physics.priors.cell_v_in) and by what the board bounds the bus to."""
+    """(V, lo, hi, basis) of a converter on a bus of unknown voltage: the class prior of converter inputs, capped by
+    the switch's rating (a part is not run above V_abs / RATING_MARGIN) and by what the board bounds the bus to."""
     from haslam.physics import criteria as CR
-    from haslam.physics import priors as PR
     ex = s.get('excite') or {}
-    v, _ = PR.cell_v_in({'V_abs': ex.get('V_abs')})
+    v = V_IN_TYP
     d = nets.get(_cell_bus(s)) or {}
     iv = (d.get('volts_belief') or {}).get('interval')
     hi = min([x for x in (iv[1] if iv else None, ex.get('V_abs') and ex['V_abs'] / CR.RATING_MARGIN) if x] or [V_IN_RANGE[1]])
     lo = min(max(float(iv[0]) if iv else V_IN_RANGE[0], V_IN_RANGE[0]), hi)
     v = min(max(v, lo), hi)
-    basis = (f"converter input of unknown voltage: {PR.V_IN_UNKNOWN.basis} ({PR.V_IN_UNKNOWN.value:g} V)"
+    basis = (f"converter input of unknown voltage: the class prior {V_IN_TYP:g} V ({V_IN_RANGE[0]:g}-{V_IN_RANGE[1]:g})"
              + (f", capped at its switch rating / {CR.RATING_MARGIN:g}" if ex.get('V_abs') else '')
              + (f", within {iv[0]:g}-{iv[1]:g} V the board bounds the bus to" if iv else ''))
     return v, lo, hi, basis

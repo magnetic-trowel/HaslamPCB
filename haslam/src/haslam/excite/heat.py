@@ -280,10 +280,10 @@ def switching_loss(V, IL, v):
     # the switch commutes the bus's magnitude, so a -12 V cell heats its controller as a +12 V one does (the
     # signed bus made it a negative loss)
     V = abs(V)
-    f = v["f_sw_Hz"]                 # every cell's ledger carries f_sw, t_i and C_sw or t_v (haslam.excite.params)
+    f = v.get("f_sw_Hz", 1e6)
     C = v.get("C_sw_F")
-    edge = C * V * V if C is not None else V * IL * v["t_v_s"]
-    return V * IL * v["t_i_s"] * f + edge * f
+    edge = C * V * V if C is not None else V * IL * v.get("t_v_s", 1e-9)
+    return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
 
 
 def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
@@ -310,7 +310,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
         if f["kind"] == "cell":
             c = f["cell"]
             v = cv.get(c["src"]) or {}
-            IL, D, V = v["I_A"], min(max(v["D"], 0.02), 0.98), v["V_V"]     # the cell's ledger (haslam.excite.params)
+            # the cell's ledger corner (haslam.excite.params); a corner without V_V reads the fed rail's brief volts
+            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", DC.rail_mag(dcp, r))
             if "I_q_A" in v:
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)

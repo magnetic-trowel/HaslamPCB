@@ -51,7 +51,7 @@ import math
 import re
 
 from haslam.budget import now as clock_now
-from haslam.circuit.resolve import need
+from haslam.circuit.resolve import bound, need
 from haslam.circuit.values import NUM
 from haslam.circuit.names import SUPPLY_PIN
 
@@ -138,12 +138,14 @@ def load_current(ctx, u, net, cells, draws=None):
     if kind in ("ic", "module") and not (u in cells and cells[u].get("rail") == net) and \
             not (_supply_pins(ctx, u, net) if draws is None else draws):
         return 0.0
-    v = ctx.rail_volts(net, "rail current")
+    v = lambda: ctx.rail_volts(net, "rail current")     # the rail's volts, where a rule needs them
     from haslam.physics import converter as CV
     if u in cells:                            # a buck's input: its output power / (eta V_in) (haslam.physics.converter)
         c = cells[u]
         ex = c.get("excite") or {}
-        vin = abs(float(need(ex, "V", c.get("id"))))   # a -12 V -> -5 V buck draws what a +12 V -> +5 V one does
+        # a -12 V -> -5 V buck draws what a +12 V -> +5 V one does; an assumed input at its low end (the most current
+        # the copper must carry over the assumption, haslam.circuit.resolve.bound)
+        vin = abs(float(bound(ex, "V", "lo", c.get("id"))))
         i_out = float(need(ex, "I", c.get("id")))
         if c.get("rail") == net and c.get("class") in ("buck", None):
             vout = ctx.rail_volts(need(c, "vout", c.get("id")), c.get("id"))
@@ -155,9 +157,9 @@ def load_current(ctx, u, net, cells, draws=None):
             if not vo:
                 return i_out
             if c.get("topology") == "inverting_buck":       # its excitation I is its output current (I_L = I_out)
-                return CV.input_current("inverting_buck", max(v, 0.5), vo, i_out)
-            D = CV.duty("inverting_buck_boost", max(v, 0.5), vo)
-            return CV.input_current("inverting_buck_boost", max(v, 0.5), vo, i_out * (1 - D))
+                return CV.input_current("inverting_buck", max(v(), 0.5), vo, i_out)
+            D = CV.duty("inverting_buck_boost", max(v(), 0.5), vo)
+            return CV.input_current("inverting_buck_boost", max(v(), 0.5), vo, i_out * (1 - D))
         if c.get("rail") == net:
             return i_out
     if kind == "inductor":
@@ -176,7 +178,7 @@ def load_current(ctx, u, net, cells, draws=None):
         if a is not None:
             return a
         if p.get("P_W"):
-            return min(2.0, float(p["P_W"]) / v)
+            return min(2.0, float(p["P_W"]) / v())
         from haslam.physics.priors import ic_current_prior
         return ic_current_prior(ctx.npins(u))
     if kind == "module":
@@ -194,7 +196,7 @@ def load_current(ctx, u, net, cells, draws=None):
     if kind == "resistor":
         ohms = ((p.get("attrs") or {}).get("ohms"))
         if ohms and ohms > 1.0:
-            return min(0.05, v / ohms)
+            return min(0.05, v() / ohms)
         return 0.0
     return 0.0
 

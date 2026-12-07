@@ -6,7 +6,7 @@ Scope: how the physics brief gives every circuit value a stage reads a number, w
 not state one, and how the commander's facts replace those assumptions. Not here: the facts file format ->
 [intent-driven-objectives](intent-driven-objectives.md) and `haslam/src/haslam/intent/facts.py`; the evaluator's
 own corner intervals and questions -> [functional-evaluator](functional-evaluator.md).
-Keys: assumptions, assumed, resolve, haslam.circuit.resolve, need, MissingValue, volts_assumed, excite.assumed,
+Keys: assumptions, assumed, resolve, bound, V_IN_TYP, haslam.circuit.resolve, need, MissingValue, volts_assumed, excite.assumed,
 questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, no fallbacks
 
 ## The rule
@@ -32,12 +32,15 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
    brief is built again; a stated value always wins and leaves the list.
 6. Stages read the brief and keep no defaults (`need(d, key)` raises `MissingValue`: a brief bug, caught by tests).
    Placement-dependent quantities (loop inductance, copper loss) are computed by the stages, never asked.
+7. An assumption's typical is central, not a bound. A stage that must be safe over it reads the end that is worst for
+   it (`bound(d, key, 'lo'|'hi')`): the router sizes a converter's input copper at the low end of an assumed input
+   voltage (the most current).
 
 ## How a missing value is estimated
 
 | value | order (first that applies) |
 |---|---|
-| a converter's bus volts | the converter's input prior `physics.priors.V_IN_UNKNOWN` (24 V), capped at its switch rating / `RATING_MARGIN` and by what the board bounds the bus to, within `V_IN_RANGE` 3.3-48 V |
+| a converter's bus volts | the class prior of converter inputs `V_IN_TYP` 12 V within `V_IN_RANGE` 3.3-48 V (the evaluator's), capped at its switch rating / `RATING_MARGIN` and by what the board bounds the bus to |
 | a power path's end | the other end's volts (a pass element does not change the voltage) |
 | any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack; `roles._rail_voltage`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
 | a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: inductor value, switcher table, part table `I_out_max_A`, else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |

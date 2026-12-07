@@ -577,7 +577,7 @@ def _hop_net(ta, tb):
 
 def _excite_current(s):
     """The current a loop's copper is sized for: the upper bound of the brief's excitation
-    interval when it states one (a power path's I_belief), else its value, else 1 A."""
+    interval when it states one (a power path's I_belief), else its value (the brief resolves it)."""
     ex = s.get("excite") or {}
     # a cell's stated interval is where haslam.intent.facts.apply writes it (excite.interval.I); I_belief is a power
     # path's. Reading only I_belief, every cell's copper was sized for its typical current (the geometric mean of the
@@ -585,7 +585,7 @@ def _excite_current(s):
     iv = (ex.get("interval") or {}).get("I") or (ex.get("I_belief") or {}).get("interval") or []
     if len(iv) == 2 and max(iv):
         return float(max(iv))
-    return float(need(ex, "I", m.spec.get("id")))
+    return float(need(ex, "I", s.get("id")))
 
 
 def _intent_cell(ctx, m):
