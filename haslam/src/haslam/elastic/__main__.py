@@ -11,8 +11,10 @@ IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in 
 commutation cell haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached); FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
-'negotiate+bridge' negotiates, then bridges only when KiCad still finds opens, keeping the better board by KiCad
-(opens, errors) and then the physics (worst hot-loop nH, track length); 'none' leaves the draw phase's drawing.
+'negotiate+bridge' negotiates, then, only when KiCad still finds opens or the plane audit a cut that breaks a return
+budget, first closes the opens with the engine's whole drawing locked ('close' bridge) and only if that still falls
+short re-routes the non-critical copper (full bridge), keeping the best board by negotiate.rank_key (opens + hazards,
+errors, then the plane price's physics, track length); 'none' leaves the draw phase's drawing.
 --outline: 'fixed' (default) keeps the board outline; 'shrink' may shrink it toward the parts when that shortens the
 physics (haslam.elastic.outline: tried sizes, scored by physics and routability); 'auto' follows the intent's
 `board.outline`. A shrunk board is written beside OUT (OUT_STEM.outline/WxH/) and becomes the run's input.
@@ -118,49 +120,63 @@ def main(argv=None):
 
 
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
-    """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out."""
+    """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out.
+
+    negotiate+bridge: when KiCad still finds opens or the plane audit hazards, first the 'close' bridge (the engine's
+    whole drawing locked: the router only closes what is open, so the plane pays only for the closures), then, if
+    that still fails the specification, the full bridge (critical copper locked, the rest routed again, without the
+    plane price). The board kept is the best by negotiate.rank_key: specification (opens + hazards), errors, then the
+    physics in the plane price's currency."""
     import shutil
     from . import negotiate
     from .grounds import metrics as gm
-    if a.finish == "negotiate+bridge":
-        if j is None:
-            j = io.judge(a.out, design=design)
-        if not negotiate.rank_key(j)[0]:
-            rep["bridge"] = dict(skipped="no opens")
-            return j
-    t = time.time()
-    br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed,
-                          time_s=a.bridge_time or negotiate.BRIDGE_TIME, log=print)
-    rep["bridge"] = br
-    if not br.get("board"):
-        return j
-    jb = io.judge(br["board"], design=design)
-    # the physics of both boards in the plane price's currency (negotiate.plane_audit, rank_key)
-    au_e, au_b = _audit(negotiate, design, a.out), _audit(negotiate, design, br["board"])
+    if j is None:
+        j = io.judge(a.out, design=design)
+    au_e = _audit(negotiate, design, a.out)
     m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
-    m_b = gm.measure(io.load(a.board, modules=modules), br["board"], judge=jb)
-    mine, theirs = negotiate.rank_key(j, m_e, au_e), negotiate.rank_key(jb, m_b, au_b)
-    keep = True if a.finish == "bridge" else theirs < mine
-    br["rank"] = dict(engine=mine, bridge=theirs, key="opens, errors, plane spend + hot loops (mm), track mm")
-    br["audit"] = dict(engine=_brief(au_e), bridge=_brief(au_b))
-    if keep and au_b.get("hazards"):
-        # kept, but its cuts cost more than a victim's return budget: said, not hidden
-        br["hazards"] = au_b["hazards"]
-        rep.setdefault("hazards", []).extend(au_b["hazards"])
-        print(f"bridge: HAZARD: {len(au_b['hazards'])} slot(s) in the plane over a victim's budget: "
-              + "; ".join(h["message"] for h in au_b["hazards"][:3]))
-    br["kept"] = "bridge" if keep else "engine"
-    br["seconds_total"] = round(time.time() - t, 1)
-    print(f"bridge: kept the {br['kept']} board; KiCad on the bridge board: {len(jb['unconnected'])} unconnected, "
-          f"errors {jb['counts']}")
-    if keep:
-        eng = a.out[:-len(".kicad_pcb")] + ".engine.kicad_pcb" if a.out.endswith(".kicad_pcb") else a.out + ".engine"
-        shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
-        br["engine_board"] = eng
-        shutil.copy2(br["board"], a.out)
-        rep["judge"] = dict(unconnected=len(jb["unconnected"]), counts=jb["counts"])
-        return jb
-    return j
+    mine = negotiate.rank_key(j, m_e, au_e)
+    if a.finish == "negotiate+bridge" and not mine[0]:
+        rep["bridge"] = dict(skipped="no opens or hazards")
+        return j
+    t = time.time()
+    cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
+    tries = (("full", False),) if a.finish == "bridge" else (("close", True), ("full", False))
+    out = dict(tries={})
+    for tag, keep_all in tries:
+        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=a.bridge_time or negotiate.BRIDGE_TIME,
+                              log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag)
+        out["tries"][tag] = br
+        if not br.get("board"):
+            continue
+        jb = io.judge(br["board"], design=design)
+        au = _audit(negotiate, design, br["board"])
+        mb = gm.measure(io.load(a.board, modules=modules), br["board"], judge=jb)
+        rk = negotiate.rank_key(jb, mb, au)
+        br["rank"], br["audit"] = rk, _brief(au)
+        print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "
+              f"{len(au.get('hazards') or [])}, rank {rk}")
+        cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
+        if not rk[0]:
+            break                       # meets the specification: the full re-route is not needed
+    best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
+    out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
+               key="opens + hazards, errors, plane spend + hot loops (mm), track mm",
+               seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)
+    out["audit"] = {c["name"]: _brief(c["audit"]) for c in cands}
+    rep["bridge"] = out
+    if best["audit"].get("hazards"):
+        rep.setdefault("hazards", []).extend(best["audit"]["hazards"])
+        print(f"finish: HAZARD: {len(best['audit']['hazards'])} slot(s) break a victim's return budget: "
+              + "; ".join(h["message"] for h in best["audit"]["hazards"][:3]))
+    print(f"finish: kept the {best['name']} board, rank {best['rank']}")
+    if best["name"] == "engine":
+        return j
+    eng = a.out[:-len(".kicad_pcb")] + ".engine.kicad_pcb" if a.out.endswith(".kicad_pcb") else a.out + ".engine"
+    shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
+    out["engine_board"] = eng
+    shutil.copy2(best["board"], a.out)
+    rep["judge"] = dict(unconnected=len(best["judge"]["unconnected"]), counts=best["judge"]["counts"])
+    return best["judge"]
 
 
 def _audit(negotiate, design, path):

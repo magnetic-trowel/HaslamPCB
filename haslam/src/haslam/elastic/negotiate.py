@@ -1635,11 +1635,13 @@ def _lock_all(path):
     return n
 
 
-def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print, keep_critical=True):
+def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print, keep_critical=True, keep_all=False,
+           tag="bridge"):
     """Write the engine's placement with only its kept copper (_keep; every band's copper when keep_critical is
-    False is dropped instead), locked, and route the rest with `python -m haslam.route.cli route` under the design
-    pipeline's environment (HASLAM_BUDGET=work, the pinned Freerouting fork). Returns {'board': routed path or None,
-    'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}."""
+    False is dropped instead; with keep_all every drawn track and via is kept: the router then only closes the opens,
+    the 'close' bridge), locked, and route the rest with `python -m haslam.route.cli route` under the design
+    pipeline's environment (HASLAM_BUDGET=work, the pinned Freerouting fork), in OUT.<tag>/. Returns {'board': routed
+    path or None, 'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}."""
     import shutil
     import subprocess
     import sys
@@ -1647,17 +1649,17 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     from . import io as _io
     t0 = time.time()
     out_path = Path(out_path)
-    wd = out_path.parent / (out_path.stem + ".bridge")
+    wd = out_path.parent / (out_path.stem + "." + tag)
     wd.mkdir(parents=True, exist_ok=True)
     src = Path(design.source)
     stem = src.stem
     kept = Drawn()
     vb = list(getattr(drawn, "via_bands", []) or [])
     for t in drawn.tracks:
-        if keep_critical and _keep(design, plan, t.get("band", -1)):
+        if keep_all or (keep_critical and _keep(design, plan, t.get("band", -1))):
             kept.tracks.append(t)
     for k, v in enumerate(drawn.vias):
-        if keep_critical and _keep(design, plan, vb[k] if k < len(vb) else -1):
+        if keep_all or (keep_critical and _keep(design, plan, vb[k] if k < len(vb) else -1)):
             kept.vias.append(v)
     kept.via_bands = [-1] * len(kept.vias)
     kept.via_origin = ["kept"] * len(kept.vias)
@@ -1806,12 +1808,13 @@ def plane_audit(design, board_path):
 
 
 def rank_key(judge, metrics=None, audit=None):
-    """Lower is better: KiCad opens (signal + plane), KiCad errors, then the physics in one currency (mm of a plain
-    band, the plane price's): the plane price's spend on the delivered copper plus the hot loops' nH (all cells)
-    at the scheme's mm per nH (1 / L' of a typical trace); without a price field the worst hot-loop nH; then track
-    length."""
+    """Lower is better: what the board fails of its specification (KiCad opens, signal + plane, and the plane
+    audit's hazards: cuts that break a victim's return budget at its owner's severity: either leaves a board that is
+    not what was asked), KiCad errors, then the physics in one currency (mm of a plain band, the plane price's): the
+    plane price's spend on the delivered copper plus the hot loops' nH (all cells) at the scheme's mm per nH (1 / L'
+    of a typical trace); without a price field the worst hot-loop nH; then track length."""
     s = (judge or {}).get("summary") or {}
-    opens = s.get("signal_unconnected", 0) + s.get("plane_unconnected", 0)
+    opens = s.get("signal_unconnected", 0) + s.get("plane_unconnected", 0) + len((audit or {}).get("hazards") or [])
     errors = sum((judge or {}).get("counts", {}).values())
     m = metrics or {}
     if audit:

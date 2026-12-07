@@ -124,3 +124,14 @@ def test_rank_key_with_plane_audit_counts_spend_and_loops():
     cheap = negotiate.rank_key(j0, m, dict(spend_mm=10.0, mm_per_nH=2.0))      # 10 + 2 x 5
     dear = negotiate.rank_key(j0, m, dict(spend_mm=500.0, mm_per_nH=2.0))
     assert cheap[2] == 20.0 and cheap < dear
+
+
+def test_rank_key_counts_a_budget_breaking_cut_like_an_open():
+    # a closed board whose plane cut breaks a victim's return budget fails its specification as an open board does:
+    # neither wins on that alone, and the physics decides between them
+    j0 = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={})
+    j1 = dict(summary=dict(signal_unconnected=1, plane_unconnected=0), counts={})
+    m = {"hot_loop_nH": {"a": 2.0}, "track_mm": 100}
+    cut = negotiate.rank_key(j0, m, dict(spend_mm=900.0, mm_per_nH=2.0, hazards=[dict(code="plane_cut_over_budget")]))
+    open_ = negotiate.rank_key(j1, m, dict(spend_mm=50.0, mm_per_nH=2.0, hazards=[]))
+    assert cut[0] == open_[0] == 1 and open_ < cut

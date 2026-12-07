@@ -25,13 +25,20 @@ steps. Line still active: no verdict. Not here: the engine's design (package doc
 
 ## Next steps, most important first
 
-1. **One price at every stage.** The user's rule: accurate, physical pricing at all stages, no magic numbers. Seed,
-   plan, drawer, negotiate, bridge choice and board selection must all spend in one currency (the place-terms
-   utilisation of each net's own budgets). Still not consistent: band tension weights (x3 for hot nets in the plan's
-   congestion), the via cost of 3 mm in the planner outside the plane scheme, the drawer's soft price for borrowed
-   lanes (10/mm), `SEED_ESCAPE_MM`, the negotiate schedule constants, the plane audit's u > 1 hazard (fires on almost
-   every board because edge-only budgets are tiny: decide which budgets count, or count only the cut a stage adds).
-   The second inner plane on 4 layers still has a flat price (`grounds._more_planes`).
+1. **One price at every stage** (2026-12-06, `price.py`; measurement below under "Measured: one price"). Done:
+   the planner's congestion divides by the band's worth w (was tension x3 / x0.3), vias everywhere cost the net's
+   own L_via / L' (was 3 mm in plan, drawer and finish), a borrowed lane costs its owner's worth per mm (was 10),
+   the finish rips up at w (was HOT_WEIGHT 3) and prices entering a zone as a hop over it, 2 via_mm (was CROSS 10),
+   in the searching band's own mm; the seed's routing room is RUDY at a fixed point (each net's width + clearance x
+   its spanning-tree length at the spread, was SEED_ESCAPE_MM 10); every inner ground plane on 4+ layers has the
+   physics price with its own victims (was a flat plane_cost on the second); the audit's hazard is judged at the
+   budget owner's severity (structure u > 1; an edge budget only where the return-path critic warns, dV/V >=
+   DV_WARN). Decided, not changed: the negotiation schedule (PRES0, PRES_MULT, HIST, HIST_R, PRES_LAST/MAX, ROUNDS)
+   and the planner's illegal-crossing penalty CROSS 50 are step sizes of the search, not prices of the result (the
+   result is ranked by physics). Still hand-set: LAST_VIA 50 (a pad-edge via as a last resort: a rule, no physics in
+   the repo for via-in-pad), the drawer's OFF_LAYER, io's tensions in relax (outside structures; physics.net_mult
+   prices structures), the ground schemes' own band tensions (CELL/DECAP/CRYSTAL_TENSION in grounds/local.py,
+   skeleton TRUNK/SUPPLY), physics.py's MULT_K / U_LO / KEEP_* and relax's K_PUSH, K_INLINE, SEED_DENSITY.
 2. **Edge priors** (`grounds/plane.py _edge_priors`, done): only nets with a switching driver get a spectrum;
    current by C_load·dV/dt on short lines, V/Z0 only on electrically long ones. Measured (3 seeds): obd-solar final
    opens 2,0,1 with 1 clearance error on one seed, bridge board kept on all 3 seeds (plane cut 360 mm, longest slot
@@ -39,17 +46,20 @@ steps. Line still active: no verdict. Not here: the engine's design (package doc
    flat 30's plane cut. An earlier "plane intact" obd-solar result came from non-physical 2 ns priors on analog nets.
    Next: re-measure with the finish's plane-priced negotiate (item 3), then look at why the planner's own drawing
    leaves 2-3 opens on obd-solar under the EMI term.
-3. **The bridge does not see the plane price.** On obd-solar seed 2 the kept bridge board doubled the plane cut and
-   raised EMI ~8x to close one open. Options: export the price as layer costs per region if Freerouting allows, or
-   finish those opens with negotiate plus a priced plane hop, or accept the open and report it.
+3. **The bridge and the plane price** (2026-12-06, code in, not yet measured). The finish now runs a 'close'
+   bridge first (the engine's whole drawing locked: Freerouting only closes the opens, so the plane pays only for
+   the closures) and the full bridge only if that still falls short; a cut that breaks a return budget (the audit's
+   hazard) counts like an open in `rank_key`, so a closed board whose cuts break budgets no longer beats an open one
+   on opens alone. Measure on obd-solar (where the full bridge doubled the cut). Freerouting has no per-region cost;
+   the plane price cannot be exported to it.
 4. **Stage modules with synthesis-time lanes** (power-stage session, `power/m3-satellites` bc4cde57; A/B in
    `/var/tmp/$USER/elastic/stages/ab7/`, 3 seeds, corrected cell_value from the stage checkout). Every cell held as a
    module has a much lower, steadier loop than free placement: bme280 U1 boost 37 -> 1.3 nH, buck 4.2 -> 2.3, U2 19 ->
    0.54; obd-solar U201 31 -> 5.7; solar-small U101 buck 4.8 -> 3.9, U301 8.9 -> 1.1. No clearance errors; opens too
    few to rank arms. Cells that fall back to free placement (obd-solar U301, solar-small U101 boost, all of
    obd-solar-4l) come out worse than without stages, and obd-solar's physics score doubles (sense term on R203 next to
-   CHG_CS; suspected escape fallback, unchecked). Port the stage session's `critical_recheck.cell_value` fix so
-   `grounds/metrics.py` reports it. Remaining from that side: bulk/output caps outside modules;
+   CHG_CS; suspected escape fallback, unchecked). The stage session's `critical_recheck.cell_value` fix is ported
+   (9baff9cd), so `grounds/metrics.py` hot loops are the coupled network's. Remaining from that side: bulk/output caps outside modules;
    every external stage net reaching the module edge (obd-solar PV_IN, CHG_CS); obd-solar U301 buck finds no clean
    layout with lanes; solar-small U101 boost (RUN walled). The placer's own commutation term
    (`physics/build._commutation`) has the same parallel-cap error the stage session fixed in `critical_recheck`.
