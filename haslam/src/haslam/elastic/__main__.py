@@ -28,7 +28,33 @@ import time
 
 from . import io, loop, physics
 
-BRIDGE_SHARE = 0.15     # of the budget kept from the loop for the bridge (it gets whatever is left; none when no opens)
+# provisional needs of the elastic stages (haslam.budget.NEEDS rows: coef, feature, exponent, q) until fitted from
+# profile runs (tools/research/budget/need_fit.py on elastic's stage_s / stops): 3 s per footprint in all, the old
+# default, split as the old shares did
+ELASTIC_NEEDS = {
+    "el_plan": (1.5, "footprints", 1.0, 1.0),
+    "el_draw": (0.6, "footprints", 1.0, 1.0),
+    "el_finish": (0.9, "footprints", 1.0, 1.0),
+}
+
+
+def need_plan(board, finish="negotiate+bridge", x=1.0):
+    """Stage budgets of split "need" for the board at `board` (haslam.budget.stage_need), each times x, and their sum:
+    plan, draw, finish (negotiate), and per bridge try the staged flow's route need (router + repair: the bridge is
+    the same route.cli). The seed has no budget (it is one quadratic placement and a relax) and is not in the sum."""
+    from haslam import budget as B
+    for k, row in ELASTIC_NEEDS.items():
+        if k not in B.NEEDS:
+            B.register_need(k, *row)
+    size = B.board_size(board)
+    out = dict(size=size, x=x, plan=x * B.stage_need("el_plan", size), draw=x * B.stage_need("el_draw", size),
+               finish=x * B.stage_need("el_finish", size) if finish in ("negotiate", "negotiate+bridge") else 0.0,
+               bridge=x * (B.stage_need("router", size) + B.stage_need("repair", size)))
+    tries = 2 if finish == "negotiate+bridge" else 1 if finish == "bridge" else 0
+    out["total_s"] = out["plan"] + out["draw"] + out["finish"] + tries * out["bridge"]
+    return out
+
+
 DEFAULT_FINISH = "negotiate+bridge"   # haslam.elastic.negotiate (finish hook): negotiate, the bridge only when opens remain
 DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified against none on 3 boards x 4 seeds)
 
@@ -80,22 +106,22 @@ def main(argv=None):
     design = io.load(a.board, modules=modules)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
-    # ---- the budget: one knob (--time x --budget-x) on the run's clock, counted from the process start ----------
+    # ---- the budget: split "need" (haslam.budget.stage_need): each stage's budget from the board's size, scaled by
+    # --budget-x (the one knob); --time only raises it (the run grows to its stages' needs, a longer --time is kept,
+    # as the staged flow's joint.loop.need_plan). No stage gets what another left; an overrun extends the run.
     from haslam import budget as clock
-    parts = sum(len(b.refs) for b in design.bodies) or len(design.bodies)
-    T = a.budget_x * (a.time if a.time else loop.SECONDS_PER_PART * max(parts, 10))
+    plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x)
+    if a.time and a.time > plan_needs["total_s"]:
+        plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x * a.time / plan_needs["total_s"])
+    T = plan_needs["total_s"]
     clock.start_run(T)
-    if clock.work_mode():               # work mode: the clock is the charged seconds since the process started
-        D = clock.Deadline(T, t0=0.0)
-    else:
-        D = clock.Deadline(T, t0=time.monotonic() - clock.clock().wall())
-    keep_for_bridge = BRIDGE_SHARE * T if a.finish in ("bridge", "negotiate+bridge") else 0.0
     t0 = time.time()
-    plan, drawn, rep = loop.run(design, seed=a.seed, budget=max(1.0, D.left() - keep_for_bridge),
-                                deadline=D.end - keep_for_bridge, ground=a.ground, finish=a.finish)
+    plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
+                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")})
     rep["run_s"] = time.time() - t0
     rep["budget_s"] = T
-    a._deadline = D
+    rep["need_plan"] = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in plan_needs.items()}
+    a._bridge_s = plan_needs["bridge"]
     if outline_rep is not None:                       # outline hook
         rep["outline"] = outline_rep
     rep["fill"] = round(sum(b.outline.area for b in design.bodies if b.outline is not None)
@@ -153,13 +179,10 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
     tries = (("full", False),) if a.finish == "bridge" else (("close", True), ("full", False))
     out = dict(tries={})
-    D = getattr(a, "_deadline", None)
     for tag, keep_all in tries:
-        left = a.bridge_time or (D.left() if D is not None else negotiate.BRIDGE_TIME)
-        if left <= 0:
-            out["tries"][tag] = dict(skipped="no budget left")
-            break
-        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=left,
+        # each try its own budget: the route's need for this board (split "need"), whatever the stages before took
+        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed,
+                              time_s=a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME,
                               log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag)
         out["tries"][tag] = br
         if not br.get("board"):

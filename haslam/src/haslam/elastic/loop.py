@@ -162,7 +162,7 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, finish=None, **_ignored):
+        decay=0.95, ground=None, finish=None, needs=None, **_ignored):
     """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
     not here; the bridge is __main__'s, on the written board)."""
@@ -181,10 +181,20 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     with clock.span("elastic.seed"):
         relax.seed(design, seed=seed)
         relax.relax(design, seed=seed, final=True)
+    rep["stage_s"], rep["stops"] = {}, {}
+    rep["stage_s"]["seed"] = clock.now() - c0
     left = max(0.0, end - clock.now())
-    plan_end = clock.now() + PLAN_SHARE * left
-    # the finish's share: what the plan and draw phases leave of FINISH_SHARE of the budget after the seed at least
-    draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
+    if needs:
+        # split "need" (haslam.budget.stage_need): each phase its own budget from the board's size, set when it starts;
+        # none gets what another left, an overrun extends the run (the caller's `budget` is their sum)
+        rep["needs"] = {k: round(v, 1) for k, v in needs.items()}
+        plan_end = clock.now() + needs["plan"]
+        draw_end = None
+    else:
+        plan_end = clock.now() + PLAN_SHARE * left
+        # the finish's share: what the plan and draw phases leave of FINISH_SHARE of the budget after the seed at least
+        draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
+    c_plan = clock.now()
     log(f"seed: legal {not illegal(design)}, {time.time() - t0:.1f}s, budget {budget:.0f}s "
         f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})")
     pitch = _pitch(design)
@@ -225,12 +235,13 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
             f" mm, legal {s['legal']}{', best' if better else ''}, trust {trust:.2f} mm, gaps {len(gaps)}, "
             f"plan {tp:.1f}s relax {t_rel:.1f}s, t {time.time() - t0:.0f}s")
         bs = best[3]
-        if _fits(bs, not best[0][0]):
-            break
-        if not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS \
-                and not bs.get("unrouted", 0):
-            break
-        if stall >= PATIENCE or clock.now() > plan_end:
+        stop = ("fits" if _fits(bs, not best[0][0]) else
+                "drawable" if (not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS
+                               and not bs.get("unrouted", 0)) else
+                "patience" if stall >= PATIENCE else "clock" if clock.now() > plan_end else
+                "rounds" if it == plan_rounds - 1 else None)
+        if stop:
+            rep["stops"]["plan"] = stop
             break
         tr = time.time()
         short0 = gaps.short(design)
@@ -247,6 +258,10 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         for row in floor_report(design, best[2]):
             log(f"  overfull {row[0]:.2f} mm {row[1]} {row[2]} {row[3]} at {row[4]} ({row[5]} portals)")
     rep["floor"] = floor_report(design, best[2])
+    rep["stage_s"]["plan"] = clock.now() - c_plan
+    c_draw = clock.now()
+    if needs:
+        draw_end = c_draw + needs["draw"]
     # the draw phase continues from the best plan, at its poses
     restore(design, best[1])
     plan = best[2]
@@ -275,7 +290,10 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         log(f"draw {it}: drawn {st.get('drawn')}, failed {st.get('failed')}, own-check violations {len(bad)}, "
             f"plan overflow {plan.overflow():.2f} mm, legal {legal}{', best' if better else ''}, trust {trust:.2f} mm,"
             f" draw {td:.1f}s, t {time.time() - t0:.0f}s")
-        if not bestd[3].failed or stall >= DRAW_PATIENCE or clock.now() > draw_end or it == draw_rounds - 1:
+        stop = ("drawn" if not bestd[3].failed else "patience" if stall >= DRAW_PATIENCE else
+                "clock" if clock.now() > draw_end else "rounds" if it == draw_rounds - 1 else None)
+        if stop:
+            rep["stops"]["draw"] = stop
             break
         gaps.begin()
         gaps.from_plan(design, plan)
@@ -294,10 +312,17 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
     if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)
         from . import negotiate
-        fb = end - clock.now()           # what is left of the budget (at least the finish's share, draw_end)
+        rep["stage_s"]["draw"] = clock.now() - c_draw
+        # split "need": the finish's own budget; else what is left of the budget (at least the finish's share)
+        fb = needs["finish"] if needs else end - clock.now()
+        c_fin = clock.now()
         with clock.span("elastic.finish"):
             drawn = negotiate.finish(design, plan, drawn, fb, log=log)
         rep["finish"] = getattr(drawn, "finish", None)
+        rep["stage_s"]["finish"] = clock.now() - c_fin
+        fr = rep["finish"] or {}
+        rep["stops"]["finish"] = ("closed" if not fr.get("open_after") else
+                                  "clock" if rep["stage_s"]["finish"] >= 0.98 * fb else "settled")
     # ---- end finish hook
     fin = getattr(design, "ground_finish", None)        # ground hook: once, on the final drawing
     if fin is not None:
