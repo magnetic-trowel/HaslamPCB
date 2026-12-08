@@ -52,25 +52,6 @@ def _value(v):
         return v
 
 
-def _need_time(a):
-    """--time, raised to the sum of the stages' needs under the loop's split "need" (haslam.joint.loop.need_plan), so the
-    run's wall limits cover them: a run takes longer on a board that needs it rather than starving a stage. (This
-    branch's --set keys are flat: split, finish, finish_release.)"""
-    from .loop import need_plan
-    sets = {}
-    for kv in a.set or []:
-        k, _, v = kv.partition("=")
-        sets[k.strip()] = _value(v)
-    if a.start or sets.get("split", "need") != "need":
-        return float(a.time)
-    finish = bool(sets.get("finish", (a.max_iters is None or a.max_iters > 0) and not a.no_finish))
-    try:
-        return max(float(a.time), need_plan(a.input, finish=finish,
-                                             release=bool(sets.get("finish_release", True)))["total_s"])
-    except Exception:  # noqa: BLE001 - run() reports an unreadable board
-        return float(a.time)
-
-
 def run(a):
     from .loop import JointLoop
     from .stages import HaslamStages
@@ -372,7 +353,6 @@ def main(argv=None):
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
     if getattr(a, "time", None):
-        a.time = _need_time(a)
         _start_run(float(a.time))
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
