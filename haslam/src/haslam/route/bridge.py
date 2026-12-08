@@ -109,9 +109,6 @@ DEFAULT_OPTS = dict(
     rounds=5,                # repair rounds at most (each also bounded by the time left); "auto": until
                              # repair.FAILS rounds in a row are not better, or the time is spent (a round
                              # replaces the board only when it is better, so more rounds never make it worse)
-    rate_stop_per_h=None,    # repair and last-mile rounds stop when, over the last two rounds, they removed fewer open
-                             # connections per nominal hour than this (haslam.route.repair.RateStop; None: off; the
-                             # joint loop's split "need" sets it from the measured rate of the run's next stage)
     router_share=0.6,        # share of the budget for the first routing; "auto": max(0.6, 1 - repair_reserve_s
                              # / time left), the same 0.6 up to a 1,500 s budget and more beyond, since the
                              # router stops by itself (COMPLETED / STAGNATION) and leaves the rest to repair

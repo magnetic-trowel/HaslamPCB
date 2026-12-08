@@ -1001,10 +1001,6 @@ class HaslamStages:
                 # the loop's split "need": the router's share of a route from the router's and the repair rounds' fitted
                 # needs (haslam.budget.NEEDS), not the bridge's fixed 0.6
                 bopts.update(router_share=float(self.router_share))
-            rates = getattr(self, "rate_stop_per_h", None)
-            if rates:
-                # the rounds stop below what the run's next use of the time buys (haslam.budget.EXCHANGE)
-                bopts.update(rate_stop_per_h=float(rates["finish" if finish else "route"]))
             if finish:
                 # the finishing stage: repair rounds until they stop improving, then the last
                 # mile (haslam.route.lastmile: grid joins with negotiated rip-up)
