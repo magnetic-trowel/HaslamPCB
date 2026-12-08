@@ -285,9 +285,8 @@ def test_parallel_ideal_sources_merge_or_fail():
 def _cell_tests(tmp_path, vin=12.0):
     from haslam.sim.autotb import generate
     b = load(write_board(tmp_path))
-    br = build(b)
-    if vin is not None:
-        br["nets"]["VIN"]["volts"] = vin
+    # VIN stated as the commander would (the facts); without it the brief assumes it (haslam.circuit.resolve)
+    br = build(b, facts={"nets": {"VIN": {"V_V": vin}}} if vin is not None else False)
     return b, br, {t.kind: t for t in generate(b, br, D.build(b, br)) if t.kind in ("cell", "loop")}
 
 

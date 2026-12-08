@@ -189,6 +189,7 @@ def _resistive(c, tree, gnd):
 
 def rail_tests(c, root, tree):
     v = (c.nets.get(root) or {}).get("volts")
+    v_assumed = ((c.nets.get(root) or {}).get("volts_assumed") or {}).get("fact")   # haslam.circuit.resolve
     sfp, skind, nets = tree["source"], tree.get("source_kind"), tree["nets"]
     series_ids = {f.uuid for f in tree["series"]}
     out = []
@@ -205,8 +206,9 @@ def rail_tests(c, root, tree):
         if tree["series"]:
             t.notes.append("supply tree: " + root + " -> " + ", ".join(
                 f"{n} (via {f.ref})" for n, f in zip(nets[1:], tree["series"])))
-        if v is None:
-            t.unknown.append("rail voltage not stated (no voltage in its name or parts); values are reported, not judged")
+        if v is None or v_assumed:
+            t.unknown.append("rail voltage not stated (no voltage in its name or parts); values are reported, not judged"
+                             + (f"; the brief assumed {v:g} V: state {v_assumed}" if v_assumed else ""))
         if sfp is None:
             t.unknown.append("no source found for this rail")
             out.append(t)
@@ -504,9 +506,11 @@ def cell_tests(c):
                 out.append(t)
                 continue
             out.append(_loop_test(c, s, swn, bus, gnd, (high, hp), (low, lp)))
-            vbus = (c.nets.get(bus) or {}).get("volts") or (s.get("excite") or {}).get("V")
-            if vbus is None:
-                t.unknown.append(f"{bus}: voltage not identified")
+            vbus = need(c.nets.get(bus) or {}, "volts", bus)
+            va = ((c.nets.get(bus) or {}).get("volts_assumed") or {}).get("fact")
+            if va:
+                # the brief assumed the bus voltage (haslam.circuit.resolve): the test cannot judge on an assumption
+                t.unknown.append(f"{bus}: voltage not identified (the brief assumed {abs(vbus):g} V: state {va})")
                 out.append(t)
                 continue
             # the stand-in's switches, body diodes and rectifier are placed by their roles in positive polarity
