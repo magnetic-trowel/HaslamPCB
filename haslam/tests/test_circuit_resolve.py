@@ -92,12 +92,10 @@ def test_need_fails_loudly():
 
 # a stage reading a value the brief guarantees and supplying its own constant when it is absent: the pattern this
 # design removes (an excite field, a rail's volts or the evaluator's rails, followed by `or <nonzero number>`)
-FALLBACK = (r"""(\bex|excite"?\)?|\.get\("excite"\)[^)]*\))\.get\(["'](V|I|f_sw_Hz|t_sw_ns)["']\)\s*or\s*[1-9]|"""
+FALLBACK = (r"""(\bex|excite"?\)?|\.get\("excite"\)[^)]*\))\.get\(["'](V|I|f_sw_Hz|t_sw_ns)["']\)(\s*or\s+[^#\n]*?)?\s*or\s*[1-9]|"""
             r"""(volts|rails\.get)\([^()]*\)\s*or\s*[1-9]""")
-# not stages: the brief's own resolver and the pre-brief stand-in; physics.build._power_path is on its own branch
-ALLOWED = {"circuit/resolve.py", "physics/provisional_brief.py",
-           "physics/build.py: i = ex.get('I') or 1.0",
-           "physics/build.py: v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0"}
+# not stages: the brief's own resolver and the pre-brief stand-in
+ALLOWED = {"circuit/resolve.py", "physics/provisional_brief.py"}
 
 
 def test_no_stage_keeps_a_fallback_for_a_brief_value():

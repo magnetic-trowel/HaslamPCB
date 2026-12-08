@@ -604,8 +604,8 @@ def _power_path(ctx, s, Struct):
     else:
         reduce = 'single' if len(variants) == 1 else 'parallel'
     ex = s.get('excite') or {}
-    v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0
-    i = ex.get('I') or 1.0
+    # the brief resolves every power path's V and I (haslam.circuit.resolve); a rail's sign does not matter here
+    v, i = abs(float(need(ex, 'V', s.get('id')))), float(need(ex, 'I', s.get('id')))
     alloc = ctx.budget(s, 'L_nH') or PR.power_path_budget(v, i)
     return Struct(id=s.get('id') or f'path:{bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s), alloc=alloc,
                   comps=comps, reduce=reduce, labels=labels,
