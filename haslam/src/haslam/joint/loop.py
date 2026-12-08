@@ -86,31 +86,16 @@ DEFAULTS = dict(
 )
 
 
-def need_plan(input_path, finish=True, release=True, time_s=None, opts=None):
-    """The stage budgets of split "need" for the board at input_path, and their sum: the placer, the first route, each
-    finishing try. Each is the stage's fitted need (haslam.budget.stage_need; a finishing try is a full bridge over the
-    board, so the route's need again), never less than the old split of time_s gave the stage (its floor: the placer
-    place_share of it, the first route route_share of what the placer and the reserve leave, a finishing try 0.6 of what
-    is left after that): the scheme adds time where a stage needs it and takes none away. The need fits are of the
-    natural need's 95th percentile; on small boards fixed costs make it noisier (need / fit at the 95th percentile 5.3
-    below 132 pads against 4.0 overall), and 10 of the 140 sprint boards (36-78 pads) would have got 0.25-0.55 of the
-    old split's router time (hasanberkdasar: 8.3 s against 89 s, an open the old repair rounds closed). Where the floor
-    binds, the router keeps the bridge's own share. floor_s: each stage's floor, the time its rate stop leaves alone."""
+def need_plan(input_path, finish=True, release=True):
+    """The stage budgets of split "need" for the board at input_path (haslam.budget.stage_need), and their sum: the
+    placer, the first route (the router's need plus the repair rounds', the router's share of it from the two fits),
+    and each finishing try (a full bridge over the board, so the route's need again)."""
     from haslam import budget as B
-    o = {**DEFAULTS, **(opts or {})}        # (this branch has no haslam.settings: flat loop options)
     size = B.board_size(input_path)
     router, repair = B.stage_need("router", size), B.stage_need("repair", size)
-    T = float(time_s or 0.0)
-    reserve = max(float(o["reserve"]), 0.04 * T) if T else 0.0
-    place_old = max(20.0, float(o["place_share"]) * T) if T else 0.0
-    route_old = max(30.0, float(o["route_share"]) * (T - reserve - place_old)) if T else 0.0
-    finish_old = max(60.0, 0.6 * (T - reserve - place_old - route_old)) if T else 0.0
-    route_need = router + repair
-    plan = dict(size=size, place_s=max(B.stage_need("place", size), place_old), route_s=max(route_need, route_old),
-                router_share=(router / route_need) if route_need >= route_old else None,
-                finish_s=max(route_need, finish_old), floor_s=dict(route=route_old, finish=finish_old),
-                finish_tries=(2 if release else 1) if finish else 0)
-    plan["total_s"] = plan["place_s"] + plan["route_s"] + plan["finish_s"] * plan["finish_tries"]
+    plan = dict(size=size, place_s=B.stage_need("place", size), route_s=router + repair,
+                router_share=router / (router + repair), finish_tries=(2 if release else 1) if finish else 0)
+    plan["total_s"] = plan["place_s"] + plan["route_s"] * (1 + plan["finish_tries"])
     plan["rate_stop_per_h"] = dict(B.EXCHANGE)      # the rounds stop below what the next use of the time buys
     return plan
 
@@ -280,7 +265,7 @@ class JointLoop:
             c = st.route_branch(board0, "route", derive_seed(seed, 0, 1), t, rate_per_h=0)
             out = [("route continued", c)]
             if c["rank"] is not None and tuple(x or 0 for x in c["rank"]) < rank0:
-                t2 = budget_for(plan["finish_s"], "the finish of the continued route")
+                t2 = budget_for(plan["route_s"], "the finish of the continued route")
                 if t2 is not None:
                     out.append(("finish of the continued route",
                                 st.route_branch(c["board"], "finish", derive_seed(seed, 0, 2), t2,
@@ -352,12 +337,10 @@ class JointLoop:
         t0 = clock_now()
         plan = None
         if o.get("split", "need") == "need" and start is None and getattr(self.stages, "input", None):
-            plan = need_plan(self.stages.input, finish=bool(o["finish"]), release=bool(o.get("finish_release", True)),
-                             time_s=time_s, opts=o)
+            plan = need_plan(self.stages.input, finish=bool(o["finish"]), release=bool(o.get("finish_release", True)))
             time_s = max(float(time_s), plan["total_s"])   # the run grows to its stages' needs; a longer time_s is kept
             self.stages.router_share = plan["router_share"]
             self.stages.rate_stop_per_h = plan["rate_stop_per_h"]
-            self.stages.rate_free_s = plan["floor_s"]
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
         self._main_end = deadline           # the main line's projected finish (split "need": its stages' needs)
@@ -538,7 +521,7 @@ class JointLoop:
             try:
                 # the first try leaves time for the second one
                 share = 0.6 if (mode is None and len(tries_fin) > 1) else 0.85
-                fin_s = plan["finish_s"] if plan else max(60.0, share * left())
+                fin_s = plan["route_s"] if plan else max(60.0, share * left())
                 cand = st.route(base, it, seed=derive_seed(seed, it), time_s=fin_s, finish=True)
                 card, fb = st.evaluate(cand, it)
                 keep, why = accept(best_card, card, eff_tiebreak=bool(o["eff_tiebreak"]))
