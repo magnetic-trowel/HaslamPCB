@@ -8,7 +8,8 @@
 1. The physics brief of BOARD (haslam.circuit.brief, with BOARD's `<stem>.haslam_intent.json`): if it still assumes
    values the board and its facts do not state, they are printed and nothing runs, unless --facts-done.
 2. A portfolio of K seeds x 4 flows is submitted through haslamq, one job per candidate (FLOWS below), each a whole
-   place-and-route at a large budget. Flows still on unmerged branches run from checkouts pinned by commit (PINS),
+   place-and-route at a large budget. The elastic flows and the judge run from this checkout (main); the staged flows
+   need code not merged yet and run from a checkout pinned by commit (PINS),
    extracted into the cache once ($HASLAM_MAXEFFORT_CACHE, default /var/tmp/$USER/maxeffort).
 3. Every candidate is judged by one judge at the end of its job: KiCad DRC of the board as the harness judges it
    (tools/haslamres/restart.py judge: haslam.rank.board_rank with the placement check, new errors against the
@@ -42,8 +43,6 @@ PINS = {
     # it is cleaner) with budget/alloc's 7cfaf7c..5f9ecbc picked in (need budgets with the old split as floor,
     # finishing stage, rate stop and round cap, loop.branches / loop.branch_end): the branch's tip
     "stage": ("power/m3-satellites", "ddfe9b7413f2c6062328b4735c0495ee95c39767"),
-    # PR #229's elastic engine on its research branch (budget/alloc's need interface, --budget-x, --stages auto)
-    "elastic": ("room-plan", "3d620d15794ef36d9903204cec09a9e00ffad27a"),
 }
 # The environment of every flow and of the judge (versions of the queue's integration venv, optuna for the stage
 # search)
@@ -223,7 +222,7 @@ def flow_command(plan, name, seed, cd):
     """(cwd, argv, env) of one candidate's place-and-route; writes cd/out.kicad_pcb."""
     py, inp, out = plan["python"], cd / "in" / "board.kicad_pcb", cd / "out.kicad_pcb"
     binds = [cd.parents[1], cache_dir()]
-    stage, elastic = plan["code"]["stage"], plan["code"]["elastic"]
+    stage, elastic = plan["code"]["stage"], str(REPO)      # the elastic engine is on main (#229)
     if name.startswith("staged"):
         argv = [py, "-u", "-m", "haslam.joint.cli", "run", str(inp), str(out), "--seed", str(seed),
                 "--time", f"{plan['time_s']:.0f}", "--max-iters", "0", "--no-modules", "--report", str(cd / "report.json"),

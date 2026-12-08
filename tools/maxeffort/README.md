@@ -37,7 +37,7 @@ commutation cell (they would repeat their stage-free twins exactly).
 |---|---|
 | staged-modules | the M3 stage search on this board (free context, fit checked on the input, escape lanes, thermal facts, 48 trials per cell, the candidate's seed), its menus (`m3_modules.py`), then `haslam.joint.cli run` with the combined arm: `stage_soft_out=1`, `stage_pick_axes=W,displaced`, `stage_soft_price=1`, `stage_feed_copper=1`; the default board is delivered when it is cleaner than the held one |
 | staged | the same staged run without stage modules |
-| elastic-auto | `python -m haslam.elastic IN OUT --budget-x 4 --stages auto --stage-trials 48` (stage code from the pinned stage checkout via `HASLAM_STAGE_SRC`) |
+| elastic-auto | `python -m haslam.elastic IN OUT --budget-x 4 --stages auto --stage-trials 48` (engine from main, #229; stage code from the pinned stage checkout via `HASLAM_STAGE_SRC`) |
 | elastic-none | the same with `--stages none` |
 
 Both staged flows: `--time 4 T` (T = the control's 900 s x sqrt(footprints/40), 900-14400 s), `--max-iters 0
@@ -46,7 +46,7 @@ Both staged flows: `--time 4 T` (T = the control's 900 s x sqrt(footprints/40), 
 ## Settings and why
 
 Each is tied to a measurement (`tools/research/budget/NEXT-STEPS.md` on budget/alloc, `pst-m3/NEXT-STEPS.md`,
-`tools/research/elastic/NEXT-STEPS.md` on room-plan).
+`tools/research/elastic/NEXT-STEPS.md` on room-plan; the engine itself is on main).
 
 1. **Every candidate is routed and judged at the end; no pick before routing.** The placer's objective does not
    predict routing (18/39 boards right); the first route's opens do, but only routing shows them.
@@ -90,7 +90,7 @@ room. Wall limit per job: 4 x the counted budget (restart.py's work ceiling), do
 | key | branch | commit | carries |
 |---|---|---|---|
 | stage | power/m3-satellites | ddfe9b74 | #228 (stage modules, soft output, pick axes, cleaner fallback) plus budget/alloc 7cfaf7c..5f9ecbc picked in (need budgets with floor, finishing stage, rate stop, round cap, loop.branches, loop.branch_end) |
-| elastic | room-plan | 3d620d15 | #229's engine (`--budget-x`, `--stages auto`) |
 
-The judge and this launcher run from main. When #228, #229 and budget/alloc merge, point `PINS` in `run.py` at main
-(or drop the pins and run both flows from the judge's checkout).
+Both staged flows and the stage synthesis of elastic-auto (`HASLAM_STAGE_SRC`) run from this pin. The elastic engine
+(#229), the judge and this launcher run from main. When #228 and budget/alloc merge, drop `PINS` in `run.py` and run
+the staged flows from the launcher's own checkout.
