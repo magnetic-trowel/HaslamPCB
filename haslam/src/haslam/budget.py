@@ -717,102 +717,46 @@ EXCHANGE = {"route": 16.6, "finish": 5.0}
 
 
 # ---------------------------------------------------------------- branches
-def _mem_free_mb():
-    """Memory this process may still take, in MB: its cgroup's limit (memory.high, else memory.max) less what the
-    cgroup uses, and never more than the host's MemAvailable; None when neither can be read."""
-    out = []
-    try:
-        cg = next(l.split("::", 1)[1].strip() for l in open("/proc/self/cgroup") if l.startswith("0::"))
-        base = f"/sys/fs/cgroup{cg}"
-        cur = int(open(f"{base}/memory.current").read())
-        for name in ("memory.high", "memory.max"):
-            v = open(f"{base}/{name}").read().strip()
-            if v != "max":
-                out.append((int(v) - cur) / 2 ** 20)
-                break
-    except (OSError, StopIteration, ValueError):
-        pass
-    try:
-        for line in open("/proc/meminfo"):
-            if line.startswith("MemAvailable:"):
-                out.append(int(line.split()[1]) / 1024)
-    except (OSError, ValueError):
-        pass
-    return min(out) if out else None
-
-
-def _branch_peak_mb():
-    """A branch's expected peak memory, measured on this run: its own process's peak (a branch runs the same Python
-    stage) plus its largest child's (Freerouting, KiCad), in MB."""
-    import resource
-    return (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss + resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss) / 1024
-
-
 class Branches:
-    """Concurrent lines of one run (setting `branches`, the same name and meaning in haslam.joint.loop): at most
-    `branches` at once, the caller's own line counted; 1 is off (no branch is ever started: the run is the plain one).
+    """Stage branches as processes of their own, within the job's CPUs.
 
-    A branch is a process of its own (this module's counted clock is one per process: branches in threads would spend
-    each other's budget). Never more lines than the job's CPUs hold: cpus // per_branch, cpus from HASLAMQ_CPUS (the
-    queue's grant) else this process's CPUs, per_branch the threads one line runs (HASLAM_KICAD_THREADS; Freerouting is
-    held to the same count by the benchmark's JAVA_TOOL_OPTIONS). A branch starts only when its expected memory, the
-    run's measured peak (_branch_peak_mb), fits what the job may still take (_mem_free_mb); otherwise it waits for the
-    caller's line to end and is skipped if it still does not fit, and the skip is logged and counted.
+    A stage whose rounds fall below the exchange rate hands its best board on and may keep searching beside the stage
+    after it; a better result later starts a new downstream branch (haslam.joint.loop's handoff). Each branch is a
+    process with its own counted clock (this module's clock is one per process: branches in threads would spend each
+    other's budgets). At most cpus // per_branch run at once, counting the caller's own stage as one while it holds
+    its slot (hold() / release()); the rest queue, so a job never runs more threads than it declared. cpus: HASLAMQ_CPUS
+    (the queue's grant), else the CPUs this process may use; per_branch: the threads one branch runs (KiCad's
+    HASLAM_KICAD_THREADS; Freerouting is held to the same count by its JAVA_TOOL_OPTIONS in the benchmark).
 
-    hold() / release(): the caller's own line takes its slot while it runs. submit(fn, *a) runs fn in a worker once a
-    slot and the memory are free and returns a Future (None result when skipped). Every branch runs to its end; the
-    caller judges all results by one rank."""
+    submit(fn, *args) runs fn(*args) in a worker thread once a slot is free (fn starts and waits for its process) and
+    returns a concurrent.futures.Future. Every branch runs to its end; the caller judges all results by one rank."""
 
-    def __init__(self, branches=1, cpus=None, per_branch=None, log=None, mem_free=_mem_free_mb, peak=_branch_peak_mb):
+    def __init__(self, cpus=None, per_branch=None):
         import concurrent.futures as cf
         if cpus is None:
             env = os.environ.get("HASLAMQ_CPUS")
             cpus = int(env) if env and env.isdigit() else len(os.sched_getaffinity(0))
         if per_branch is None:
             per_branch = int(os.environ.get("HASLAM_KICAD_THREADS") or 2)
-        self.slots = max(1, min(int(branches), int(cpus) // max(1, int(per_branch))))
-        self.enabled = self.slots > 1
+        self.slots = max(1, int(cpus) // max(1, int(per_branch)))
         self._sem = threading.Semaphore(self.slots)
-        self._pool = cf.ThreadPoolExecutor(max_workers=max(1, self.slots - 1), thread_name_prefix="branch")
+        self._pool = cf.ThreadPoolExecutor(max_workers=self.slots, thread_name_prefix="branch")
         self._held = False
-        self._released = threading.Event()
-        self._mem_free, self._peak = mem_free, peak
-        self.log = log or (lambda m: None)
-        self.stats = dict(slots=self.slots, started=0, skipped=0, peak_mb=None)
 
     def hold(self):
-        """The caller's own line takes a slot (blocks until one is free)."""
+        """The caller's own stage takes a slot (blocks until one is free)."""
         if not self._held:
             self._sem.acquire()
             self._held = True
-            self._released.clear()
 
     def release(self):
         if self._held:
             self._held = False
             self._sem.release()
-        self._released.set()
-
-    def _fits(self):
-        need, free = self._peak(), self._mem_free()
-        self.stats["peak_mb"] = round(need)
-        return free is None or need <= free, need, free
 
     def submit(self, fn, *args, **kw):
-        if not self.enabled:
-            return None
-
         def run():
             with self._sem:
-                ok, need, free = self._fits()
-                if not ok and self._held:
-                    self._released.wait()          # the caller's line frees its memory when it ends
-                    ok, need, free = self._fits()
-                if not ok:
-                    self.stats["skipped"] += 1
-                    self.log(f"branch skipped: it needs about {need:.0f} MB (this run's peak), {free:.0f} MB free")
-                    return None
-                self.stats["started"] += 1
                 return fn(*args, **kw)
         return self._pool.submit(run)
 
