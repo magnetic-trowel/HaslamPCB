@@ -620,3 +620,65 @@ def test_branch_that_does_not_fit_in_memory_is_skipped_and_logged():
     assert f.result(timeout=5) is None and b.stats["skipped"] == 1 and b.stats["started"] == 0
     assert any("skipped" in m and "2000 MB" in m for m in msgs)
     b.shutdown()
+
+
+class TimedHandoffStages(HandoffStages):
+    """HandoffStages whose route reports a measured round of `round_s` and whose branches record their budgets."""
+
+    def __init__(self, path, round_s, **kw):
+        super().__init__(path, **kw)
+        self.round_s = round_s
+
+    def route(self, lay, it, seed, time_s, finish=False):
+        out = super().route(lay, it, seed, time_s, finish=finish)
+        out.info["route"]["round_s"] = self.round_s
+        return out
+
+    def route_branch(self, board, tag, seed, time_s, rate_per_h=None):
+        self.branch_calls.append((tag, board, rate_per_h, time_s))
+        return dict(board=f"{tag}-board", rank=(0, 0), report={})
+
+
+def _timed_run(tmp_path, round_s, left_at_handoff, **opts):
+    """A need-split run whose clock reads `left_at_handoff` seconds before the main line's projected end when the
+    first route hands off; the branches' budgets are what the test reads."""
+    import haslam.joint.loop as L
+    from haslam.joint.loop import need_plan
+    p = _board(tmp_path, 400, 40)
+    plan = need_plan(p)
+    st = TimedHandoffStages(p, round_s)
+    t = [0.0]
+    orig = L.clock_now
+    L.clock_now = lambda: t[0]
+    real_route, real_place = st.route, st.place
+
+    def place(seed, time_s):                           # the placer ends 10 s before the hand-off point
+        t[0] = plan["total_s"] - left_at_handoff - 10.0
+        return real_place(seed, time_s)
+
+    def route(lay, it, seed, time_s, finish=False):
+        out = real_route(lay, it, seed, time_s, finish=finish)
+        if it == 0 and not finish:
+            t[0] += 10.0                                 # the first route took 10 s and hands off here
+        return out
+    st.route, st.place = route, place
+    try:
+        rep = JointLoop(st, opts=dict(max_iters=0, finish=True, branches=2, **opts)).run("out.kicad_pcb", time_s=60.0, seed=5)
+    finally:
+        L.clock_now = orig
+    return st, rep, plan
+
+
+def test_branches_share_one_end_and_are_cut_or_skipped(tmp_path):
+    """loop.branch_end "main" (the default): a branch gets only the time left until the main line's projected finish,
+    not a fresh stage budget (cut short, counted); with less than one measured round left it is not started (skipped,
+    counted, logged). "none": its full stage budget. The main line's own budgets never change."""
+    st, rep, plan = _timed_run(tmp_path, round_s=100.0, left_at_handoff=500.0)
+    route_b = [c for c in st.branch_calls if c[0] == "route"]
+    assert route_b and route_b[0][3] == pytest.approx(500.0, abs=1.0)
+    assert rep["handoff"]["cut_short"] >= 1 and rep["handoff"]["end"] == "main"
+    assert [x[1] for x in st.times if x[0] == "route"][0] == pytest.approx(plan["route_s"])   # main untouched
+    st, rep, plan = _timed_run(tmp_path, round_s=100.0, left_at_handoff=50.0)
+    assert st.branch_calls == [] and rep["handoff"]["skipped_time"] == 1
+    st, rep, plan = _timed_run(tmp_path, round_s=100.0, left_at_handoff=50.0, branch_end="none")
+    assert [c[0] for c in st.branch_calls] == ["route", "finish"] and st.branch_calls[1][3] == pytest.approx(plan["route_s"])

@@ -76,6 +76,10 @@ DEFAULTS = dict(
                            # keeps searching beside them in a process of its own for the rest of its need; a strictly
                            # better route gets its own finishing branch. Within the job's CPUs and memory; every
                            # branch runs to its end; one judge (accept) picks the board
+    branch_end="main",     # with branches > 1, the one end the speculative branches share (the main line keeps its own
+                           # budgets whatever they do): "main", the main line's projected finish (its start plus its
+                           # stage needs); "deadline", the run's deadline (HASLAM_DEADLINE; "main" without one);
+                           # "none", each branch its full stage budget (runs that are not time-constrained)
     split="need",          # "need": each stage's budget from the board's size (haslam.budget.stage_need: the placer,
                            # the first route, each finishing try), never from what an earlier stage left; the run's
                            # total grows to their sum. "share": the old split of time_s (place_share, route_share,
@@ -238,19 +242,58 @@ class JointLoop:
         rank0 = (r.get("unconnected"), r.get("errors") or 0)
         board0 = lay.board
 
+        round_s = float(r.get("round_s") or 0.0)
+        tally = dict(cut_short=0, skipped_time=0, end=self.opts.get("branch_end", "main"))
+
+        def budget_for(full, what):
+            """A branch's time: its full stage budget, or only what is left until the branches' shared end; None (the
+            branch is skipped, logged) when that is less than one round of this stage as measured on this board."""
+            end = self._branch_end()
+            t = full if end is None else min(full, end - clock_now())
+            if t < max(round_s, 1.0):
+                tally["skipped_time"] += 1
+                self.log(f"handoff: {what} skipped: {max(0.0, t):.0f}s left until the branches' end, less than one "
+                         f"round of this stage on this board ({round_s:.0f}s)")
+                return None
+            if t < full:
+                tally["cut_short"] += 1
+            return t
+
         def search():
-            c = st.route_branch(board0, "route", derive_seed(seed, 0, 1), rest, rate_per_h=0)
+            t = budget_for(rest, "the route's continued search")
+            if t is None:
+                return []
+            c = st.route_branch(board0, "route", derive_seed(seed, 0, 1), t, rate_per_h=0)
             out = [("route continued", c)]
             if c["rank"] is not None and tuple(x or 0 for x in c["rank"]) < rank0:
-                out.append(("finish of the continued route",
-                            st.route_branch(c["board"], "finish", derive_seed(seed, 0, 2), plan["route_s"],
-                                            rate_per_h=plan["rate_stop_per_h"]["finish"])))
+                t2 = budget_for(plan["route_s"], "the finish of the continued route")
+                if t2 is not None:
+                    out.append(("finish of the continued route",
+                                st.route_branch(c["board"], "finish", derive_seed(seed, 0, 2), t2,
+                                                rate_per_h=plan["rate_stop_per_h"]["finish"])))
             return out
+        self._tally = tally
         cont = branches.submit(search)
         branches.hold()
         self.log(f"handoff: the route's rounds fell below the exchange rate at {rank0[0]} open; its board goes on, "
                  f"the route keeps searching beside it ({rest:.0f}s, {branches.slots} slot(s))")
         return branches, cont
+
+    def _branch_end(self):
+        """The clock reading the speculative branches share as their end (loop.branch_end), None for no end."""
+        mode = self.opts.get("branch_end", "main")
+        if mode == "none":
+            return None
+        if mode == "deadline":
+            import os
+            import time as _t
+            d = os.environ.get("HASLAM_DEADLINE")
+            if d:
+                try:
+                    return clock_now() + (float(d) - _t.time())
+                except ValueError:
+                    pass
+        return self._main_end
 
     def _judge_branches(self, branches, cont, best, best_card, best_fb, best_it, it, rows, output, rep):
         """Every branch ran to its end: each board is judged by the loop's one rule (accept), like any candidate."""
@@ -261,7 +304,7 @@ class JointLoop:
             results = []
             self.log(f"handoff: branch failed: {type(e).__name__}: {e}")
         branches.shutdown()
-        hand = dict(branches=[], delivered="main", **branches.stats)
+        hand = dict(branches=[], delivered="main", **branches.stats, **getattr(self, "_tally", {}))
         for name, res in results or []:
             entry = dict(name=name, rank=res.get("rank"))
             hand["branches"].append(entry)
@@ -301,6 +344,7 @@ class JointLoop:
             self.stages.rate_stop_per_h = plan["rate_stop_per_h"]
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
+        self._main_end = deadline           # the main line's projected finish (split "need": its stages' needs)
 
         def left():
             return deadline - clock_now() - reserve
