@@ -261,11 +261,14 @@ def stage_modules(a):
     mods = list(_io._load_modules(a.modules)) if a.modules else None
     if a.stages == "auto":
         specs, rep = stages.synthesize(a.board, trials=a.stage_trials)
+        specs, rep["not_held"] = stages.whole_cells(specs, rep)
     else:
         # a synthesized stage file (stage_synth.py's) is compacted as --stages auto does; a hand-made one is taken as is
         specs = [stages.compact(m) if m.get("ext") == stages.EXT else m for m in stages.load_specs(a.stages)]
         rep = dict(file=a.stages, synth_seconds=sum(m.get("seconds") or 0 for m in specs) or None)
-    if specs and getattr(a, "stage_pick", True):
+    if not specs:
+        return a.modules, rep           # no stage held: the board exactly as with --stages none
+    if getattr(a, "stage_pick", True):
         specs, rep["pick"] = stages.pick(a.board, (mods or []) + specs, seed=a.seed)
         return specs, rep
     return (mods or []) + specs, rep

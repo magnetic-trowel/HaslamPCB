@@ -139,6 +139,22 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=360
     return specs, rep
 
 
+def whole_cells(specs, rep):
+    """(specs, not held): the stage modules that hold every cell they have members of. A synthesis that drops one of
+    the cells sharing a controller (rep['partial']: a buck-boost's boost) still poses the shared parts (the IC, the
+    inductor) in the kept cell's module; the dropped cell would then be placed around parts frozen in another cell's
+    layout, which with stages off are free. Such a module is not used: every cell of it is placed and routed as with
+    stages off (a cell that is not held is never worse than off because of a module)."""
+    drop, out = set(), []
+    for p in (rep or {}).get("partial") or []:
+        drop |= set(p.get("cells") or [])
+    for s in specs:
+        if set(s.get("cells") or []) & drop:
+            out.append(dict(name=s.get("name"), cells=sorted(s.get("cells") or []),
+                            why="shares members with a cell the synthesis dropped: " + ", ".join(sorted(drop))))
+    return [s for s in specs if not set(s.get("cells") or []) & drop], out
+
+
 SW_REACH = 3.0       # mm: a member this close to the switch node's copper is a switch-node part (inductor, rectifier)
 COMPACT_MM = 3.0      # mm: a member whose pose lies farther than this from every hot loop's keep area leaves the module
 COMPACT_GROW = 2.5    # mm: the module's copper is clipped to the kept members' poses and the keep areas grown by this

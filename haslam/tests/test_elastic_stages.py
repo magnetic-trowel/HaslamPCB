@@ -219,3 +219,13 @@ def test_synthesis_lanes_and_edge_ports():
     # VCC: no exposed edge, so no edge port; its pads leave by the engine's escape instead
     assert fb["no_edge"] == ["VCC"] and not any(p.port == "vin" for p in b.pads)
     assert "VCC" in fb["nets"] or any(p.net == "VCC" and p.port == "esc" for p in b.pads)
+
+
+def test_a_module_sharing_members_with_a_dropped_cell_is_not_used():
+    # a buck-boost whose boost cell found no clean layout: the buck's module still holds the shared IC and inductor,
+    # so the boost would be placed around parts frozen in the buck's layout; neither cell is held then
+    specs = [dict(name="stage:U101", cells=["cell:buck:U101"]), dict(name="stage:U301", cells=["cell:buck:U301"])]
+    rep = dict(partial=[dict(cells=["cell:buck:U101", "cell:boost:U101"], dropped="cell:boost:U101")])
+    kept, not_held = stages.whole_cells(specs, rep)
+    assert [s["name"] for s in kept] == ["stage:U301"] and not_held[0]["name"] == "stage:U101"
+    assert stages.whole_cells(specs, {})[0] == specs
