@@ -224,7 +224,10 @@ def legalize(P, st, time_s=30.0, workers=2, seed=0, k=8, max_rounds=8, log=None,
          equal-displacement optima by placement physics and keeps the lowest.
     2. Greedy: whatever is still illegal goes to the nearest free spot, largest first,
        evicting smaller parts when nothing is free nearby (`greedy`).
-    3. Small boards only (<= GLOBAL_MAX parts): one CP-SAT model over every part."""
+    3. A part greedy leaves without a spot (boxed in by parts at least as big, which greedy never
+       evicts, and the fixed ones): one CP-SAT model over the whole board for it and the movable
+       parts at least as big, nearest first (`_boxed_in`); every other part an obstacle.
+    4. Small boards only (<= GLOBAL_MAX parts): one CP-SAT model over every part."""
     from . import cpsat      # ortools loads on use: pad_shape/courtyard import without it
     dl = Deadline(time_s)
     win = dl.part(window_share * time_s)
@@ -316,6 +319,13 @@ def legalize(P, st, time_s=30.0, workers=2, seed=0, k=8, max_rounds=8, log=None,
     if viol:
         rep["greedy"] = greedy(P, st, list(viol), log=log, time_s=max(1.0, dl.left()))
         viol = grid_violations(st)
+    stranded = [i for i in viol if P.parts[i].ref in set((rep.get("greedy") or {}).get("unplaced") or ())]
+    if stranded and dl.left() > 0 and len(P.mov) > GLOBAL_MAX:
+        rep["boxed_in"] = _boxed_in(P, st, stranded, dl, workers, seed, log)
+        viol = grid_violations(st)
+        if viol:                    # what the parts the model moved now cover: smaller parts, which greedy evicts
+            rep["greedy_after"] = greedy(P, st, list(viol), log=log, time_s=max(1.0, dl.left()))
+            viol = grid_violations(st)
     if viol and dl.left() > 0 and len(P.mov) <= GLOBAL_MAX:
         rep["global_used"] = True
         items = [cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i])) for i in P.mov]
@@ -349,6 +359,42 @@ def _occupancy(P, st, skip, pad):
             n += 1
     charge("legal_rect", n)
     return occ
+
+
+def _boxed_in(P, st, stranded, dl, workers, seed, log=None):
+    """Place each part greedy left without a spot (largest first) together with the movable parts at least as big as
+    it, nearest first (up to MAX_WINDOW in all), in one CP-SAT model over the whole board: every other movable part
+    and every fixed obstacle stays where it is, as an obstacle. Greedy evicts only smaller parts, so a part boxed in
+    by bigger ones and the fixed parts never found a spot, and the windows (a region around the violators) did not
+    reach the bigger part that had to move (groundstudio carbon, seed 3: the ESP32 module and the bigger A1).
+    Returns [{part, with, status, moved}]."""
+    from . import cpsat
+    out = []
+    for u in sorted(stranded, key=lambda i: -P.parts[i].area):
+        if dl.left() <= 0:
+            break
+        cu = st.center(u)
+        big = sorted((j for j in P.mov if j != u and P.parts[j].area >= P.parts[u].area),
+                     key=lambda j: abs(st.center(j)[0] - cu[0]) + abs(st.center(j)[1] - cu[1]))
+        group = [u] + big[:MAX_WINDOW - 1]
+        gs = set(group)
+        obstacles = [(ob.side, ob.g) for ob in P.obstacles]
+        obstacles += [(side, r) for j in P.mov if j not in gs for side, r, _ in st.grid_rects(j)]
+        items = [cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i])) for i in group]
+        model = cpsat.Model(P, items, obstacles, w_disp=1.0, w_rot=1.0)
+        sol = model.solve(max(1.0, dl.left()), workers=workers, seed=seed)
+        moved = []
+        if sol is not None:
+            for it, i, (X, Y, v) in zip(items, group, sol):
+                k = it.variants[v][i][2]
+                if (int(st.X[i]), int(st.Y[i]), int(st.K[i])) != (X, Y, k):
+                    moved.append(P.parts[i].ref)
+                st.X[i], st.Y[i], st.K[i] = X, Y, k
+        out.append(dict(part=P.parts[u].ref, group=[P.parts[i].ref for i in group], status=model.status, moved=moved))
+        if log:
+            log(f"boxed in: {P.parts[u].ref} with {len(group) - 1} part(s) at least as big, {model.status}, "
+                f"moved {moved}")
+    return out
 
 
 def _mark(a, r, pad, v):
