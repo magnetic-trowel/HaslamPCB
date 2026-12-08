@@ -23,6 +23,39 @@ steps. Line still active: no verdict. Not here: the engine's design (package doc
 - Results and drawings: `/var/tmp/$USER/elastic-*` (renders, compact, planephys, finish, outline, 4l, stages);
   review page published privately for the user.
 
+## State 2026-12-08 (head-to-head running; no verdict)
+
+- PR #229 (branch elastic/engine, off main): the engine as an opt-in method, without results. room-plan keeps the
+  research line (it also carries budget/alloc's need interface and work unrelated to elastic).
+- Counted work: one knob (--budget-x) over split need (__main__.ELASTIC_NEEDS, fitted on 44 censored profile runs:
+  /var/tmp/$USER/elastic-h2h/runs/prof4); work rates in haslam.budget.RATES (pooled over 7 profiled runs).
+- --stages auto is the default; checked (stages A/B, /var/tmp/$USER/elastic-h2h/runs/sab-*, sab_table.py,
+  cell_table.py): no module held = none exactly; held cells keep their gain. Open: cells next to a held module are
+  not yet equal to none (obd-solar U301), and a held module's interface pins crowd neighbours (obd-solar R203 sense
+  victim, place_terms 2x; the benchmark scorer does not see it).
+- Metric: #225's cell_value falls back to uncoupled 1/sum(1/L) on elastic boards (every pair loop through the IC
+  terminal reads negative); reported to the M3 line.
+- Interim head-to-head (none arm, partial): elastic loses on legality (KiCad clearance / shorts / hole clearance /
+  keep-out errors on the engine's own copper; 2 of 3 runs illegal after the seed: relax(final) does not always
+  legalise), completion (the plan phase stops on patience or the clock with ~9 mm overflow, ~19 crossings; the
+  drawer leaves ~7 of 86 bands) and cost (~4x the staged CPU; the bridge ~40 % of it); more budget did not help.
+
+### Where results land
+
+| experiment / owner | what | results |
+|---|---|---|
+| elastic-h2h-auto | main arm: --stages auto x1 vs control 85993b60, 73 boards, seeds 0-1 (stage pin c1f84861) | ~/haslam-baselines/experiments/elastic-h2h-auto |
+| elastic-curve-auto | auto at x0.5 / x1 / x2 / x4, 14 boards, seeds 0-1 | ~/haslam-baselines/experiments/elastic-curve-auto |
+| elastic-seeds | best-of-N: elastic (none arm) and the control at 16 seeds, 20 boards | ~/haslam-baselines/experiments/elastic-seeds |
+| elastic-h2h, elastic-curve | the same with --stages none (earlier code) | ~/haslam-baselines/experiments/elastic-h2h, -curve |
+| elastic-repro | bme280-array, solar-small: seed 0 twice, stages auto at ddfe9b74 (identical output expected) | /var/tmp/$USER/elastic-h2h/runs/rep-a, rep-b |
+| budget-alloc-n / -v | staged need split / finish-in-leftover arms (budget fork) | their experiment folders |
+
+Analysis: `haslamres exp report NAME` for each, then /var/tmp/$USER/elastic-h2h/analyze.py (h2h | curve | seeds:
+paired CIs, quality vs CPU, best-of-N own pick vs oracle vs the staged portfolio, seed spread), stages.py EXP M8
+(per-stage breakdown), pterms.py (place_terms per run, pt/). New auto arms: point analyze.py's EL / method ids at
+91ac5423 (x1), 8faf5cc0, bd12b2ad, ad08d844.
+
 ## Next steps, most important first
 
 1. **One price at every stage** (2026-12-06, `price.py`; measured in "Measured: one price" below). Done: the
