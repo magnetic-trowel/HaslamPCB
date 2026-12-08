@@ -1236,3 +1236,30 @@ def test_a_part_boxed_in_by_a_bigger_one_is_placed_with_it():
     out = boxed(P, st, [M], Deadline(30.0), workers=1, seed=0)
     assert out[0]["part"] == "M" and out[0]["group"] == ["M", "B"] and out[0]["status"] in ("OPTIMAL", "FEASIBLE")
     assert _legal(P, st) and "B" in out[0]["moved"]
+
+
+def test_a_smaller_part_in_the_way_is_left_to_greedy():
+    """A smaller part where the boxed-in part must go is no obstacle to the model (on a tight board the smaller parts
+    fill the room it needs); greedy then places it again in what is left (a 2 x 2 mm part on the 3 mm strip beside M)."""
+    from types import SimpleNamespace as NS
+    from haslam.budget import Deadline
+    from haslam.place.legalize import _boxed_in as boxed
+    from haslam.place.legalize import greedy
+    P, st, B, M = _boxed_in(0.25)
+    c = lambda v: int(round(v / 0.25))
+    P.ncy = c(12)                                            # 12 mm tall: 3 mm left beside M for S
+    P.cover = [(0, P.ncx, 0, P.ncy)]
+    own = (0, c(2), 0, c(2))
+    P.parts.append(NS(i=2, ref="S", movable=True, area=4.0, s=1.0, n_ortho=1,
+                      rots=[NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))]))
+    P.mov = [0, 1, 2]
+    st.X, st.Y, st.K = (np.append(a, v) for a, v in ((st.X, c(14.5)), (st.Y, c(1)), (st.K, 0)))
+    out = boxed(P, st, [M], Deadline(30.0), workers=1, seed=0)
+    assert out[0]["group"] == ["M", "B"]                     # S, smaller than M, is not in the model
+    viol = [i for i in P.mov if any(st.grid_rects(i)[0][1][1] > st.grid_rects(j)[0][1][0] and
+                                    st.grid_rects(j)[0][1][1] > st.grid_rects(i)[0][1][0] and
+                                    st.grid_rects(i)[0][1][3] > st.grid_rects(j)[0][1][2] and
+                                    st.grid_rects(j)[0][1][3] > st.grid_rects(i)[0][1][2] for j in P.mov if j != i)]
+    if viol:
+        greedy(P, st, [2], compiled=True)
+    assert _legal(P, st)

@@ -363,8 +363,10 @@ def _occupancy(P, st, skip, pad):
 
 def _boxed_in(P, st, stranded, dl, workers, seed, log=None):
     """Place each part greedy left without a spot (largest first) together with the movable parts at least as big as
-    it, nearest first (up to MAX_WINDOW in all), in one CP-SAT model over the whole board: every other movable part
-    and every fixed obstacle stays where it is, as an obstacle. Greedy evicts only smaller parts, so a part boxed in
+    it, nearest first (up to MAX_WINDOW in all), in one CP-SAT model over the whole board. The fixed geometry and the
+    other parts at least as big stay where they are, as obstacles; smaller parts are left out of the model (on a
+    tight board they fill the room the part needs) and greedy, which may evict them, places again whatever the
+    moved parts now cover. Greedy evicts only smaller parts, so a part boxed in
     by bigger ones and the fixed parts never found a spot, and the windows (a region around the violators) did not
     reach the bigger part that had to move (groundstudio carbon, seed 3: the ESP32 module and the bigger A1).
     Returns [{part, with, status, moved}]."""
@@ -379,7 +381,8 @@ def _boxed_in(P, st, stranded, dl, workers, seed, log=None):
         group = [u] + big[:MAX_WINDOW - 1]
         gs = set(group)
         obstacles = [(ob.side, ob.g) for ob in P.obstacles]
-        obstacles += [(side, r) for j in P.mov if j not in gs for side, r, _ in st.grid_rects(j)]
+        obstacles += [(side, r) for j in P.mov if j not in gs and P.parts[j].area >= P.parts[u].area
+                      for side, r, _ in st.grid_rects(j)]
         items = [cpsat.single(P, i, int(st.X[i]), int(st.Y[i]), int(st.K[i])) for i in group]
         model = cpsat.Model(P, items, obstacles, w_disp=1.0, w_rot=1.0)
         sol = model.solve(max(1.0, dl.left()), workers=workers, seed=seed)
