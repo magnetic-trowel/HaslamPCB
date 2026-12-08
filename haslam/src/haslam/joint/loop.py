@@ -86,6 +86,7 @@ def need_plan(input_path, finish=True, release=True):
     plan = dict(size=size, place_s=B.stage_need("place", size), route_s=router + repair,
                 router_share=router / (router + repair), finish_tries=(2 if release else 1) if finish else 0)
     plan["total_s"] = plan["place_s"] + plan["route_s"] * (1 + plan["finish_tries"])
+    plan["rate_stop_per_h"] = dict(B.EXCHANGE)      # the rounds stop below what the next use of the time buys
     return plan
 
 
@@ -218,6 +219,7 @@ class JointLoop:
             plan = need_plan(self.stages.input, finish=bool(o["finish"]), release=bool(o.get("finish_release", True)))
             time_s = max(float(time_s), plan["total_s"])   # the run grows to its stages' needs; a longer time_s is kept
             self.stages.router_share = plan["router_share"]
+            self.stages.rate_stop_per_h = plan["rate_stop_per_h"]
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
 
