@@ -536,3 +536,58 @@ def test_rate_stop_stops_rounds_that_buy_less_than_the_next_use(monkeypatch):
     t[0] = 1e6
     assert not off.note(10) and not off.note(10) and not off.note(10)
     assert B.EXCHANGE["route"] > B.EXCHANGE["finish"] > 0
+
+
+class HandoffStages(SizedStages):
+    """The first route's rounds fall below the exchange rate at 2 open; the continued route closes them."""
+
+    def __init__(self, path, **kw):
+        super().__init__(path, **kw)
+        self.branch_calls = []
+
+    def route(self, lay, it, seed, time_s, finish=False):
+        out = super().route(lay, it, seed, time_s, finish=finish)
+        out.board, out.crit = "main", set()
+        out.info = dict(route=dict(stops=dict(repair="below exchange rate"), unconnected=len(out.broken), errors=0))
+        return out
+
+    def route_branch(self, board, tag, seed, time_s, rate_per_h=None):
+        self.branch_calls.append((tag, board, rate_per_h))
+        return dict(board=f"{tag}-board", rank=(0, 0), report={})
+
+    def evaluate(self, lay, it):
+        if getattr(lay, "board", "").endswith("-board"):
+            lay.broken = set()
+        return super().evaluate(lay, it)
+
+
+def test_handoff_keeps_the_route_searching_and_one_judge_picks(tmp_path):
+    """Split "need" with handoff: the route's board goes on to the finishing tries; the route keeps searching in a
+    branch (no rate stop); its strictly better result gets a finishing branch of its own; every branch runs to its end
+    and the loop's one rule (accept) delivers the best board. Off by default."""
+    p = _board(tmp_path, 400, 40)
+    st = HandoffStages(p)
+    rep = JointLoop(st, opts=dict(max_iters=0, finish=True, handoff=True)).run("out.kicad_pcb", time_s=60.0, seed=5)
+    assert [c[0] for c in st.branch_calls] == ["route", "finish"]
+    assert st.branch_calls[0][1] == "main" and st.branch_calls[0][2] == 0          # no rate stop while it searches
+    assert st.branch_calls[1][1] == "route-board" and st.branch_calls[1][2] > 0    # the finishing branch's rate
+    assert rep["handoff"]["delivered"] == "route continued" and rep["final"]["unconnected"] == 0
+    st = HandoffStages(p)
+    rep = JointLoop(st, opts=dict(max_iters=0, finish=True)).run("out.kicad_pcb", time_s=60.0, seed=5)
+    assert st.branch_calls == [] and "handoff" not in rep
+
+
+def test_branches_queue_within_the_jobs_cpus():
+    """haslam.budget.Branches: cpus // per_branch slots, the caller's own stage holding one; a branch waits for a slot."""
+    import threading
+    from haslam.budget import Branches
+    b = Branches(cpus=2, per_branch=2)
+    assert b.slots == 1
+    b.hold()
+    started = threading.Event()
+    f = b.submit(lambda: started.set() or 7)
+    assert not started.wait(0.3)                 # queued: the only slot is the caller's
+    b.release()
+    assert f.result(timeout=5) == 7 and started.is_set()
+    b.shutdown()
+    assert Branches(cpus=8, per_branch=2).slots == 4

@@ -710,3 +710,52 @@ def stage_need(stage, size):
 # - "finish": the run's next use is another whole attempt (best of two seeds by KiCad's rank): 1.09 per run
 #   [0.73, 1.51] for one more run's 0.216 CPU-h: 5.0 per hour.
 EXCHANGE = {"route": 16.6, "finish": 5.0}
+
+
+# ---------------------------------------------------------------- branches
+class Branches:
+    """Stage branches as processes of their own, within the job's CPUs.
+
+    A stage whose rounds fall below the exchange rate hands its best board on and may keep searching beside the stage
+    after it; a better result later starts a new downstream branch (haslam.joint.loop's handoff). Each branch is a
+    process with its own counted clock (this module's clock is one per process: branches in threads would spend each
+    other's budgets). At most cpus // per_branch run at once, counting the caller's own stage as one while it holds
+    its slot (hold() / release()); the rest queue, so a job never runs more threads than it declared. cpus: HASLAMQ_CPUS
+    (the queue's grant), else the CPUs this process may use; per_branch: the threads one branch runs (KiCad's
+    HASLAM_KICAD_THREADS; Freerouting is held to the same count by its JAVA_TOOL_OPTIONS in the benchmark).
+
+    submit(fn, *args) runs fn(*args) in a worker thread once a slot is free (fn starts and waits for its process) and
+    returns a concurrent.futures.Future. Every branch runs to its end; the caller judges all results by one rank."""
+
+    def __init__(self, cpus=None, per_branch=None):
+        import concurrent.futures as cf
+        if cpus is None:
+            env = os.environ.get("HASLAMQ_CPUS")
+            cpus = int(env) if env and env.isdigit() else len(os.sched_getaffinity(0))
+        if per_branch is None:
+            per_branch = int(os.environ.get("HASLAM_KICAD_THREADS") or 2)
+        self.slots = max(1, int(cpus) // max(1, int(per_branch)))
+        self._sem = threading.Semaphore(self.slots)
+        self._pool = cf.ThreadPoolExecutor(max_workers=self.slots, thread_name_prefix="branch")
+        self._held = False
+
+    def hold(self):
+        """The caller's own stage takes a slot (blocks until one is free)."""
+        if not self._held:
+            self._sem.acquire()
+            self._held = True
+
+    def release(self):
+        if self._held:
+            self._held = False
+            self._sem.release()
+
+    def submit(self, fn, *args, **kw):
+        def run():
+            with self._sem:
+                return fn(*args, **kw)
+        return self._pool.submit(run)
+
+    def shutdown(self):
+        self.release()
+        self._pool.shutdown(wait=True)
