@@ -1181,3 +1181,85 @@ def test_a_silk_gap_under_a_large_silk_clearance_is_found_beyond_the_copper_reac
             seen += 1
             assert any(v["type"] == "silk_overlap" and 1 in v["parts"] for v in E.silk_findings(0)), d
     assert seen
+
+
+
+def _boxed_in(g):
+    """An 18 x 10 mm board at grid pitch g with a 10 x 10 mm part B in its middle (x 4-14 mm), so the 8 x 8 mm part M
+    fits nowhere beside it: free strips of 4 mm each side. Only B moved to an end (x 0-10 mm) leaves M room (x 10-18).
+    groundstudio carbon seed 3: the ESP32 module U1 boxed in by the bigger A1 and the fixed parts, never placed, so
+    the placement left U1 on U2's courtyard. Returns (P, st, B, M)."""
+    from types import SimpleNamespace as NS
+    from haslam.place.problem import sat
+
+    def c(v):
+        return int(round(v / g))
+
+    def part(i, ref, w, h):
+        own = (0, c(w), 0, c(h))
+        r = NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))
+        return NS(i=i, ref=ref, movable=True, area=w * h, s=1.0, rots=[r], n_ortho=1)
+    parts = [part(0, "B", 10.0, 10.0), part(1, "M", 8.0, 8.0)]
+    P = NS(g=g, ncx=c(18), ncy=c(10), obstacles=[], parts=parts, mov=[0, 1])
+    P.cover = [(0, P.ncx, 0, P.ncy)]
+    P.sat_out = sat(np.zeros((P.ncx, P.ncy), dtype=bool))
+    st = NS(P=P, X=np.zeros(2, np.int64), Y=np.zeros(2, np.int64), K=np.zeros(2, np.int64))
+    st.grid_rects = lambda i: State.grid_rects(st, i)
+    st.center = lambda i: (float(st.X[i]) * g, float(st.Y[i]) * g)
+    st.X[0], st.Y[0] = c(4), 0
+    st.X[1], st.Y[1] = c(6), c(1)
+    return P, st, 0, 1
+
+
+def _legal(P, st):
+    rs = [r for i in P.mov for _, r, _ in st.grid_rects(i)]
+    return (not any(a[1] > b[0] and b[1] > a[0] and a[3] > b[2] and b[3] > a[2] for n, a in enumerate(rs) for b in rs[n + 1:])
+            and all(0 <= r[0] and r[1] <= P.ncx and 0 <= r[2] and r[3] <= P.ncy for r in rs))
+
+
+def test_greedy_never_evicts_a_bigger_part():
+    """Why the boxed-in step exists: greedy evicts only smaller parts (so it ends), and a part boxed in by a bigger one
+    finds no spot."""
+    from haslam.place.legalize import greedy
+    for compiled in (True, False):
+        P, st, B, M = _boxed_in(0.25)
+        assert greedy(P, st, [M], compiled=compiled)["unplaced"] == ["M"]
+
+
+def test_a_part_boxed_in_by_a_bigger_one_is_placed_with_it():
+    """The part greedy left without a spot and the parts at least as big go into one CP-SAT model over the board; both
+    end legal (the bigger one to an end of the board, the part beside it)."""
+    from haslam.budget import Deadline
+    from haslam.place.legalize import _boxed_in as boxed
+    P, st, B, M = _boxed_in(0.25)
+    assert not _legal(P, st)                       # M starts on B
+    out = boxed(P, st, [M], Deadline(30.0), workers=1, seed=0)
+    assert out[0]["part"] == "M" and out[0]["group"] == ["M", "B"] and out[0]["status"] in ("OPTIMAL", "FEASIBLE")
+    assert _legal(P, st) and "B" in out[0]["moved"]
+
+
+def test_a_smaller_part_in_the_way_is_left_to_greedy():
+    """A smaller part where the boxed-in part must go is no obstacle to the model (on a tight board the smaller parts
+    fill the room it needs); greedy then places it again in what is left (a 2 x 2 mm part on the 3 mm strip beside M)."""
+    from types import SimpleNamespace as NS
+    from haslam.budget import Deadline
+    from haslam.place.legalize import _boxed_in as boxed
+    from haslam.place.legalize import greedy
+    P, st, B, M = _boxed_in(0.25)
+    c = lambda v: int(round(v / 0.25))
+    P.ncy = c(12)                                            # 12 mm tall: 3 mm left beside M for S
+    P.cover = [(0, P.ncx, 0, P.ncy)]
+    own = (0, c(2), 0, c(2))
+    P.parts.append(NS(i=2, ref="S", movable=True, area=4.0, s=1.0, n_ortho=1,
+                      rots=[NS(g_own=own, g_own_rects=(own,), g_opp=(), g_board=own, g_boards=(own,))]))
+    P.mov = [0, 1, 2]
+    st.X, st.Y, st.K = (np.append(a, v) for a, v in ((st.X, c(14.5)), (st.Y, c(1)), (st.K, 0)))
+    out = boxed(P, st, [M], Deadline(30.0), workers=1, seed=0)
+    assert out[0]["group"] == ["M", "B"]                     # S, smaller than M, is not in the model
+    viol = [i for i in P.mov if any(st.grid_rects(i)[0][1][1] > st.grid_rects(j)[0][1][0] and
+                                    st.grid_rects(j)[0][1][1] > st.grid_rects(i)[0][1][0] and
+                                    st.grid_rects(i)[0][1][3] > st.grid_rects(j)[0][1][2] and
+                                    st.grid_rects(j)[0][1][3] > st.grid_rects(i)[0][1][2] for j in P.mov if j != i)]
+    if viol:
+        greedy(P, st, [2], compiled=True)
+    assert _legal(P, st)
