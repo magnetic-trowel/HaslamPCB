@@ -700,3 +700,13 @@ def stage_need(stage, size):
     coef, feat, exp_, q = NEEDS[stage]
     n = max(1.0, float(size.get(feat) or 0.0))
     return coef * n ** exp_ * q
+
+
+# What a nominal hour of the run's next use buys, in open connections removed: a stage's rounds stop below it
+# (haslam.route.repair.RateStop), so a stage still converging keeps its time and one that has slowed hands it on.
+# Measured on the sprint suites, paired per board and seed (budget-alloc-a2, -nk):
+# - "route": the first route's next stage is the finishing stage, which removed 0.85 open connections per run
+#   [0.49, 1.24] for 0.051 CPU-h per run: 16.6 per hour.
+# - "finish": the run's next use is another whole attempt (best of two seeds by KiCad's rank): 1.09 per run
+#   [0.73, 1.51] for one more run's 0.216 CPU-h: 5.0 per hour.
+EXCHANGE = {"route": 16.6, "finish": 5.0}

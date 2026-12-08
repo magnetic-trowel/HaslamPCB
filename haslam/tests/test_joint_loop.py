@@ -514,3 +514,25 @@ def test_stage_need_grows_with_the_board_and_takes_registered_stages():
         assert B.stage_need("elastic_test", dict(pads=10)) == pytest.approx(30.0)
     finally:
         B.NEEDS.pop("elastic_test")
+
+
+def test_rate_stop_stops_rounds_that_buy_less_than_the_next_use(monkeypatch):
+    """haslam.route.repair.RateStop: over the last FAILS rounds, open connections removed per nominal hour below the
+    exchange rate stop the rounds; off without a rate; the joint loop's need plan carries haslam.budget.EXCHANGE."""
+    import haslam.route.repair as RP
+    from haslam import budget as B
+    t = [0.0]
+    monkeypatch.setattr(RP, "clock_now", lambda: t[0])
+    r = RP.RateStop(16.6, 53)
+    t[0] = 1800.0
+    assert not r.note(43)                  # one round: too few to judge
+    t[0] = 3600.0
+    assert not r.note(26)                  # 27 open in an hour
+    t[0] = 5400.0
+    assert not r.note(21)                  # 22 in the last hour
+    t[0] = 9000.0
+    assert r.note(17)                      # 9 in the last 1.5 h: 6 per hour, below 16.6
+    off = RP.RateStop(None, 10)
+    t[0] = 1e6
+    assert not off.note(10) and not off.note(10) and not off.note(10)
+    assert B.EXCHANGE["route"] > B.EXCHANGE["finish"] > 0

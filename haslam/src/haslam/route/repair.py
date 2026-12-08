@@ -608,6 +608,26 @@ def layer_names(dsn_tree, copper):
 # ever improved a board).
 LEVELS = ("items", "nets", "region", "free")   # "region" only with opts region_level (experimental)
 FAILS = 2
+
+
+class RateStop:
+    """Stop a stage's rounds when they buy too little: over the last FAILS rounds, open connections removed per
+    nominal hour (haslam.budget's clock) below `per_h`, the rate the run's next use of that time is measured to buy
+    (haslam.joint.loop's split "need" sets it; None: off). A stage given a large budget otherwise keeps going while
+    anything improves (siderakb ergo-snm, 547 pads: the first route's rounds took 3.4 h for 53 -> 13 open, the last
+    hour 4 of them)."""
+
+    def __init__(self, per_h, opens):
+        self.per_h = None if per_h in (None, 0) else float(per_h)
+        self.hist = [(clock_now(), opens)]
+
+    def note(self, opens):
+        """Record the open connections after a round; True when the rounds should stop."""
+        self.hist.append((clock_now(), opens))
+        if self.per_h is None or len(self.hist) <= FAILS:
+            return False
+        (t0, o0), (t1, o1) = self.hist[-1 - FAILS], self.hist[-1]
+        return (o0 - o1) < self.per_h * max(0.0, t1 - t0) / 3600.0
 REGION_TUBE = (2.0, 4.0)   # mm each side of an open connection's straight line: the "region" level's rip-up,
                            # wider on a second region round
 
@@ -707,6 +727,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
     log(f"repair round 0: {best['errors']} errors {best['by_type']}, {best['unconnected']} unconnected")
     level, fails, split_failed, region_tries = 0, 0, False, 0
     levels = LEVELS if opts.get("region_level") else tuple(x for x in LEVELS if x != "region")
+    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"])
     for k in range(1, max_rounds(opts) + 1):
         if best["errors"] == 0 and best["unconnected"] == 0:
             break
@@ -905,6 +926,9 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
             if fails >= FAILS:
                 rec["stopped"] = "no improvement"
                 break
+        if rate.note(best["unconnected"]):
+            rec["stopped"] = "below exchange rate"
+            break
     else:
         # every round allowed ran without a stop of its own (opts rounds; "auto" lifts the cap)
         if len(rounds) > 1 and not rounds[-1].get("stopped"):
@@ -1298,6 +1322,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
     # a row not better (a bound of 40 open skipped transistorfet z280's last mile, 2 minutes unused)
     fails = 0
     reached = {}     # net -> the last round whose close() gave it a turn (lastmile.round_robin)
+    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"])
     for j in range(1, AUTO_ROUNDS + 1):
         rip = not (free_first and j == 1)
         # with time for the nested reroute, a rip-up keeps its joins and the reroute takes the
@@ -1417,6 +1442,9 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
         if not errors_no_worse(s_, best, base):
             break
         cur, cur_rep, cur_sum = cand, rep, s_
+        if rate.note(best["unconnected"]):
+            rec["stopped"] = "below exchange rate"
+            break
     if pre_soft is not None:
         # rounds after a soft one rip and re-lay copper unguarded (the copper a soft round laid is
         # no longer soft): the board that ends the last mile must hold against the one before the
