@@ -68,9 +68,11 @@ the margin from their limit u, and the Pareto set under watts + emission against
 (OUT_DIR/<board>.<cell>.rerank.json).
 """
 import argparse
+import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -181,8 +183,32 @@ def _limits_ok(u, ref, keys, tol):
     return max([0.0] + [u.get(k, 0.0) - max(1.0, ref.get(k, 0.0)) * (1 + tol) for k in keys if k in u])
 
 
+_UUID_RE = re.compile(rb"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}")
+
+
+def _file_digest(path):
+    """The digest of a board file with its uuids left out: a uuid KiCad gave an item at random (one written without
+    any) does not change the seed of what is written from it."""
+    try:
+        return hashlib.sha256(_UUID_RE.sub(b"", Path(path).read_bytes())).hexdigest()
+    except (OSError, TypeError):
+        return None
+
+
 def trial_stage(args):
-    """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation)."""
+    """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation).
+    The items it writes take uuids seeded by the trial's input (the board's bytes, the cell, the knobs, the fixed poses,
+    the facts and the target board's bytes), so the same trial gives the same board whatever process runs it."""
+    from haslam.route.critical_write import seeded_uuids, uuid_seed
+    target = args[9] if len(args) > 9 else None
+    seed = uuid_seed(_file_digest(args[0]), args[1], args[2], args[5] if len(args) > 5 else None,
+                     args[7] if len(args) > 7 else None, bool(args[8]) if len(args) > 8 else False,
+                     _file_digest(target) if target else None)
+    with seeded_uuids(seed):
+        return _trial_stage(args)
+
+
+def _trial_stage(args):
     (src, cell, knobs, work, ref_drc) = args[:5]
     fixed_poses = args[5] if len(args) > 5 else None
     ref_drc_path = args[6] if len(args) > 6 else None

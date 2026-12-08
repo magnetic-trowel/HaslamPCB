@@ -1628,7 +1628,7 @@ def add_soft(src, dst, modules, cells=None, extra=()):
     if Path(src).resolve() != Path(dst).resolve():
         shutil.copy2(src, dst)
     if zones:
-        import uuid
+        from haslam.route.critical_write import new_uuid
         # The board's own zones stay exactly as given (the benchmark holds an edit of one, its priority included,
         # to be a foreign change): the soft zones go one priority above the highest of them, so where they overlap
         # one of the board's pours they, not it, are filled (every zone still clears other nets' tracks and pads),
@@ -1636,7 +1636,7 @@ def add_soft(src, dst, modules, cells=None, extra=()):
         own = lambda z: (z.name or "").startswith("haslam-pst:")
         base = max([int(z.priority or 0) for z in b.zones if not own(z)] or [-1]) + 1
         held = [int(z.priority or 0) for z in b.zones if own(z)]
-        zones = [(n, l, r, name, base, t, str(uuid.uuid4())) for n, l, r, name, _p, t in zones]
+        zones = [(n, l, r, name, base, t, new_uuid()) for n, l, r, name, _p, t in zones]
         if held and min(held) <= base:
             _raise_zone_priorities(dst, name_prefix="haslam-pst:", by=base + 1 - min(held))
         _append_zones(dst, zones)
