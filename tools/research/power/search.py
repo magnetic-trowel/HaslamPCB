@@ -224,25 +224,6 @@ def trial_stage(args):
         if free:      # the blank outline fitted around the posed members: no constraint on the copper drawn next
             from haslam.stage import alone as AL
             rec["outline"] = [round(v, 3) for v in AL.fit_bounds(bp, cell, knobs["margin"], knobs.get("spread_mm", 0.0))]
-            if target:
-                # the outline the synthesis draws inside, capped to the largest rectangle of the target's room (both
-                # quarter-turn orientations; never below the members' own hull): pours drawn inside it fit there
-                rect = target_rect(target, bp.footprints[0].side if bp.footprints else "F", "F.Cu"
-                                   if not bp.footprints or bp.footprints[0].side == "F" else "B.Cu")
-                if rect and rect[0] > 0 and rect[1] > 0:
-                    from haslam.stage.copper import region_of as _reg
-                    hx0, hy0, hx1, hy1 = _reg(bp, stage_info(bp, cell), 0.0).bounds
-                    ox0, oy0, ox1, oy1 = rec["outline"]
-                    W, H = ox1 - ox0, oy1 - oy0
-                    opts_ = [(min(W, rw), min(H, rh)) for rw, rh in (rect, rect[::-1])]
-                    cw, ch = max(opts_, key=lambda d: d[0] * d[1])
-                    if (cw, ch) != (W, H):
-                        cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
-                        nx0, nx1 = min(hx0, cx - cw / 2), max(hx1, cx + cw / 2)
-                        ny0, ny1 = min(hy0, cy - ch / 2), max(hy1, cy + ch / 2)
-                        rec["outline_cap"] = dict(room_rect_mm=[round(v, 2) for v in rect], was=rec["outline"])
-                        rec["outline"] = [round(max(ox0, nx0), 3), round(max(oy0, ny0), 3),
-                                          round(min(ox1, nx1), 3), round(min(oy1, ny1), 3)]
             AL.set_outline(pb, rec["outline"])
             bp = load(pb)
             if target:
