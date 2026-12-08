@@ -47,6 +47,7 @@ from .structures import (
     CrystalClearanceComp,
     CrystalComp,
     DecapLoop,
+    DecapPairLoop,
     EsdComp,
     FeedComp,
     LoopComp,
@@ -562,18 +563,23 @@ def _power_path(ctx, s, Struct):
     """Loop of a power path (load switch, eFuse, ideal diode, reverse-polarity or discrete
     FET switch): C_in+ -> pass elements -> C_out+ -> C_out- -> C_in-, priced like a cell
     against PR.power_path_budget. The parallel elements of a stage carry the current side
-    by side: each one's variant of the loop counts in parallel."""
+    by side and share everything else of the loop: one network (place_terms.loop_network) of each
+    element's loop and the closed loop each pair of elements makes between the stage's two nodes
+    (in through one element, back through the other), not uncoupled parallel loops."""
     bv = ctx.bv
     T = [ctx.member_term(m) for m in s.get('loop') or []]
     if len(T) < 3 or any(t is None for t in T):
         return None
+    n = len(T)
     variants = [(T, bv.parts[T[1].i].ref)]
+    block = None
     for stage in s.get('stages') or []:
         el = [i for i in (ctx.part(u) for u in stage) if i is not None]
         at = [k for k, t in enumerate(T) if t.i in el]
         if len(el) < 2 or not at or len({T[k].i for k in at}) != 1:
             continue
         i0 = T[at[0]].i
+        block = at
         for j in el:
             if j == i0 or len(variants) >= 4:
                 continue
@@ -585,12 +591,24 @@ def _power_path(ctx, s, Struct):
                 variants.append((Tj, bv.parts[j].ref))
         break
     comps = [_loop_comp(ctx, Tv, True, 'power_path') for Tv, _ in variants]
+    labels = [lab for _, lab in variants]
+    if len(variants) > 1 and block == list(range(block[0], block[-1] + 1)):
+        # the element's terminals are consecutive in the loop: between the nodes before and after it, in through
+        # one element and back through the other
+        a0, b0 = (block[0] - 1) % n, (block[-1] + 1) % n
+        for (Ta, la), (Tb, lb) in itertools.combinations(variants, 2):
+            pair = [T[a0]] + [Ta[k] for k in block] + [T[b0]] + [Tb[k] for k in reversed(block)]
+            comps.append(_loop_comp(ctx, pair, True, 'power_path'))
+            labels.append(f'{la}|{lb}')
+        reduce = 'loopnet'
+    else:
+        reduce = 'single' if len(variants) == 1 else 'parallel'
     ex = s.get('excite') or {}
     v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0
     i = ex.get('I') or 1.0
     alloc = ctx.budget(s, 'L_nH') or PR.power_path_budget(v, i)
     return Struct(id=s.get('id') or f'path:{bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s), alloc=alloc,
-                  comps=comps, reduce='parallel', labels=[lab for _, lab in variants],
+                  comps=comps, reduce=reduce, labels=labels,
                   info=dict(cls=s.get('class'), V=v, I=i, rail_in=s.get('rail_in'), rail_out=s.get('rail_out')))
 
 
@@ -733,17 +751,26 @@ def _decap(ctx, s, Struct, pool):
         if use:
             pm = max(pmap.get(c[0], 1.0) for c in use)
             use = [c for c in use if pmap.get(c[0], 1.0) >= 0.5 * pm]
+        ends = []
         for i, kr, kgc in use:
             tr = ctx.term(i, kr)
             tc = ctx.term(i, kgc)
             comps.append(_decap_loop(ctx, tp, tr, tc, tg, rail, pairs))
             labels.append(bv.parts[i].ref)
             weights.append(pmap.get(i, 1.0))
+            ends.append((tr, tc))
         if not comps:
             continue
+        # the capacitors share the IC's pins: one network (place_terms.loop_network) from each capacitor's loop and
+        # the loop each pair closes between themselves, not uncoupled parallel loops (which divide the IC's path)
+        for (a, (ra, ca)), (b, (rb, cb)), la, lb in [(x, y, labels[x[0]], labels[y[0]]) for x, y in
+                                                      itertools.combinations(list(enumerate(ends)), 2)]:
+            pair = _loop_comp(ctx, [tp, ra, ca, tg, cb, rb], False, 'decap')
+            comps.append(DecapPairLoop(comps[a], comps[b], pair))
+            labels.append(f'{la}|{lb}')
         out.append(Struct(id=sid + (f'#{gi}' if len(groups) > 1 else ''),
                           kind='decap', conf=ctx.conf(s) * max(weights), alloc=cluster_alloc(ks), comps=comps,
-                          reduce='parallel', labels=labels,
+                          reduce='loopnet', labels=labels,
                           info=dict(rail=rail, pins=[P.pad_num[k] for k in ks], pairing=s.get('pairing') or 'pin',
                                     pour_pairs=[f'{x}/{y}' for x, y, _ in pairs],
                                     ownership=max(weights), function=s.get('function'), _careful=per_pin)))

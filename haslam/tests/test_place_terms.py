@@ -144,6 +144,27 @@ def test_loop_network_shares_the_common_path():
     assert loop_network([4.0, 6.0, 30.0]) <= 4.0
 
 
+def test_loop_network_property_never_above_the_best_single_loop():
+    """For any set of loop inductances (shared path, branches, any mutuals, also non-physical ones from the
+    surrogate) the combined cell is positive and never above its best single loop; with every mutual zero it is
+    the shared path plus the branches in parallel."""
+    import itertools
+    from haslam.physics.place_terms import loop_network
+    rng = np.random.default_rng(5)
+    for _ in range(300):
+        n = int(rng.integers(2, 5))
+        shared = float(rng.uniform(0.1, 10.0))
+        br = rng.uniform(0.1, 10.0, n)
+        mut = rng.uniform(-0.5, 1.0, (n, n))
+        mut = (mut + mut.T) / 2 * np.sqrt(np.outer(br, br))
+        L = [shared + br[i] for i in range(n)]
+        pairs = [br[i] + br[j] - 2 * mut[i, j] for i, j in itertools.combinations(range(n), 2)]
+        v = loop_network(L + pairs)
+        assert 0.0 < v <= min(L) + 1e-9
+        v0 = loop_network(L + [br[i] + br[j] for i, j in itertools.combinations(range(n), 2)])
+        assert v0 == pytest.approx(shared + 1.0 / sum(1.0 / b for b in br))
+
+
 def test_hot_loop_through_two_caps_keeps_the_shared_switch_path():
     """A second owned input capacitor lowers the cell's loop at most by its branch: the result lies between the
     uncoupled-parallel reading of the two loops (which divides the shared switch path) and the better loop alone."""

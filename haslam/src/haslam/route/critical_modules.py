@@ -1198,8 +1198,11 @@ def _plane_geom(ctx, layer, net):
 
 
 def _cell_value(ctx, m):
-    """The hot loop on the routed copper, in parallel with the loops through the cell's
-    other owned input capacitors (cell_variants; their hops not routed here are straight)."""
+    """The hot loop on the routed copper and the loops through the cell's other owned input capacitors
+    (cell_variants; their hops not routed here are straight) as one network: each capacitor's closed loop and the
+    closed loop each pair of capacitors makes between themselves (straight hops), combined by
+    haslam.physics.place_terms.loop_network (the shared switch path and every mutual; never above the best single
+    loop), as critical_recheck.cell_value and the place terms do. R_loop with the same current split."""
     T = m.spec.get("_T")
     if not T:
         return None, {}
@@ -1215,7 +1218,9 @@ def _cell_value(ctx, m):
     # a cell's R_loop at its own switching frequency (the strips engine; the closed form takes DC values)
     f_sw = cell_operating(ctx, m)[1] if m.kind == "cell" else None
     srcs = []
+    tvs = []
     for Tv, cap in cell_variants(m.spec, T, lambda c, net: ctx.pad_term(c, net=net)):
+        tvs.append(Tv)
         if Tv is T:
             lp = loop_model(ctx, m, T, h, gnd_k=gk)
         else:
@@ -1225,12 +1230,27 @@ def _cell_value(ctx, m):
         lp.f_sw = f_sw
         vals.append(lp.value_r())
         srcs.append(lp.plane_src)
-    vals = [(v, r) for v, r in vals if v is not None and math.isfinite(v) and v > 1e-9]
-    if not vals:
+    ok = [k for k, (v, r) in enumerate(vals) if v is not None and math.isfinite(v) and v > 1e-9]
+    if not ok:
         return None, {}
-    val = 1.0 / sum(1.0 / v for v, _ in vals)
-    # parallel loops share the current as their inductances do (x_i = L / L_i)
-    R = sum((val / v) ** 2 * r for v, r in vals)
+    if len(ok) == 1:
+        val, R = vals[ok[0]]
+    else:
+        import itertools
+        from haslam.physics.place_terms import loop_network
+        pv = []
+        for a, b in itertools.combinations(ok, 2):
+            Ta, Tb = tvs[a], tvs[b]
+            Tp = [Ta[0], T[1], Tb[0], Tb[-1], T[-2], Ta[-1]]
+            lp = loop_model(ctx, m, Tp, h, gnd_k=_ground_hop(ctx, Tp, R), hops={})
+            lp.plane_geom = pgeom
+            lp.f_sw = f_sw
+            v_ = lp.value_r()[0]
+            pv.append(v_ if v_ is not None and math.isfinite(v_) and v_ > 1e-9 else INF)
+        val, x = loop_network([vals[k][0] for k in ok] + pv, shares=True)
+        # the current split that minimises the energy carries the AC current (as critical_physics.Loop.value_r)
+        R = sum(xi * xi * vals[k][1] for xi, k in zip(x, ok))
+    vals = [vals[k] for k in ok]
     extra = dict(h_mm=round(h, 3) if h != INF else None, plane=pl, plane_net=pn, variants=len(vals),
                  R_mohm=round(R * 1e3, 4))
     if any(srcs):

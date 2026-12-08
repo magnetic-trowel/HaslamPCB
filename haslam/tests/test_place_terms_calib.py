@@ -138,9 +138,10 @@ def test_unpaired_capacitor_joins_the_pin_in_parallel():
     brief['parts']['uuid-C2'] = {'ref': 'C2', 'kind': 'capacitor', 'role': 'decoupling'}
     T = _terms(b, brief)
     st = _decap_value(T)
-    assert st.labels == ['C1', 'C2']
-    vals = [c.value(T.st) for c in st.comps]
-    assert T.breakdown(T.bv.pose0())[0]['value'] < min(vals)
+    assert st.labels == ['C1', 'C2', 'C1|C2']
+    vals = [c.value(T.st) for c, lab in zip(st.comps, st.labels) if '|' not in lab]
+    v = T.breakdown(T.bv.pose0())[0]['value']
+    assert 0.0 < v < min(vals)
 
 
 # ----------------------------------------------------------------------------- coupling engine
@@ -318,6 +319,35 @@ def test_power_path_loop_and_budget():
     assert T.breakdown(T.bv.pose0())[T.structs.index(pp)]['value'] > 0.0
 
 
+def _path_brief(parallel=False, excite=None, caps_in=()):
+    from place_terms_fixtures import fp
+    b, brief = buck_board()
+    sw = ['uuid-D2']
+    if parallel:
+        b.footprints.append(fp('D3', 'Diode_SMD:D_SMC', [('1', 'SW', -3.4, 0.0, 2.5, 3.3), ('2', 'GND', 3.4, 0.0, 2.5, 3.3)],
+                               20.0, 34.0))
+        brief['parts']['uuid-D3'] = {'ref': 'D3', 'kind': 'diode', 'role': 'catch'}
+        sw.append('uuid-D3')
+    brief['structures'].append(dict(id='path:D2', kind='power_path', confidence=0.8, **{'class': 'ideal_diode'},
+                                    switches=sw, stages=[sw], rail_in='VIN', rail_out='SW', gnd='GND',
+                                    caps_in=list(caps_in),
+                                    loop=[['uuid-C2', '1'], ['uuid-D2', '2'], ['uuid-D2', '1'], ['uuid-C2', '2']],
+                                    **({'excite': excite} if excite is not None else {})))
+    return b, brief
+
+
+def test_parallel_pass_elements_share_the_rest_of_the_power_path_loop():
+    """Two diodes side by side share the whole capacitor path: the path is one network (each diode's loop and the
+    loop the two make between their nodes), positive and never above the better single loop."""
+    b, brief = _path_brief(parallel=True, excite={'V': 12.0, 'I': 2.0})
+    T = _terms(b, brief)
+    pp = next(s for s in T.structs if s.kind == 'power_path')
+    assert pp.reduce == 'loopnet' and pp.labels == ['D2', 'D3', 'D2|D3']
+    row = T.breakdown(T.bv.pose0())[T.structs.index(pp)]
+    singles = [c['value'] for c in row['components'] if '|' not in c['label']]
+    assert 0.0 < row['value'] <= min(singles) + 1e-9
+
+
 def test_decap_budget_held_to_careful_layout():
     """The budget lies between the loop of the capacitor beside the pin (L_c) and 2 L_c, so
     a careful layout is within budget and a far capacitor is over it."""
@@ -344,3 +374,21 @@ def test_negative_rail_prices_as_its_magnitude():
     neg = copy.deepcopy(brief)
     neg['nets']['3V3']['volts'] = -abs(float(brief['nets']['3V3']['volts']))
     assert _decap_value(_terms(b, neg)).alloc.value == pytest.approx(_decap_value(_terms(b, brief)).alloc.value)
+
+
+def test_decap_pair_loop_through_pours_shares_the_ic_mount():
+    """Two capacitors whose loops run through the pours share the IC's own mount m: the network reads m plus the
+    two branches (L - m) in parallel, never above the better loop; on straight hops the pair's own loop is used."""
+    from types import SimpleNamespace as NS
+    from haslam.physics.place_terms import loop_network
+    from haslam.physics.structures import DecapPairLoop
+
+    def loop(L, m):
+        return NS(parts=(0,), value=lambda st: L, pour_mount=lambda st: m)
+    pair = NS(parts=(1,), value=lambda st: 7.0, kern=None)
+    a, b = loop(1.5, 0.5), loop(2.5, 0.5)
+    v = loop_network([1.5, 2.5, DecapPairLoop(a, b, pair).value(None)])
+    assert v == pytest.approx(0.5 + 1.0 / (1.0 / 1.0 + 1.0 / 2.0))
+    assert v <= 1.5
+    hops = DecapPairLoop(loop(1.5, None), loop(2.5, None), pair)
+    assert hops.value(None) == 7.0 and hops.parts == (0, 1)
