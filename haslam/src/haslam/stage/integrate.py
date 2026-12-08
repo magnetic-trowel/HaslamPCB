@@ -292,6 +292,8 @@ def board_inside(board):
 
 
 FIT_STEP_MM = 0.5     # pose search resolution of front (a compute bound, not a physics number)
+ROOM_POSE_H = 0.1     # mm: the raster room_poses finds continuous candidate poses on (a resolution; legal() decides)
+ROOM_POSE_K = 8       # candidates per quarter turn room_poses adds to the grid (a compute bound; legal() decides)
 ROOM_LB_SUB = 4       # raster cells per pose step of room_floor (resolution of a lower bound: decides only how many
 #                       exact room() calls are skipped, never which poses are kept)
 
@@ -477,8 +479,10 @@ class StagePose:
             for q in f.pads:
                 for l in _poly_layers(q, cu):
                     ipad.setdefault(l, []).append(pad_poly(f, q))
-        self._icy = {s_: prep(uni(gs)) for s_, gs in icy.items()}
-        self._ipad = {l: prep(uni(gs)) for l, gs in ipad.items()}
+        self._icy_g = {s_: uni(gs) for s_, gs in icy.items()}
+        self._ipad_g = {l: uni(gs) for l, gs in ipad.items()}
+        self._icy = {s_: prep(g) for s_, g in self._icy_g.items()}
+        self._ipad = {l: prep(g) for l, g in self._ipad_g.items()}
         fc = fixed_copper(board, self.exclude)
         self._fixed = {}                      # (held net, layer) -> other nets' fixed copper, grown by its clearance
         for (net, l) in list(self.pads) + [(n, l) for n in self.vias for l in cu]:
@@ -506,7 +510,8 @@ class StagePose:
                 for s_ in ("F", "B"):
                     if not k.layers or any(x.startswith(s_ + ".") or "*" in x or "&" in x for x in k.layers):
                         ko_fp.setdefault(s_, []).append(k.outline)
-        self._ko_pour = {l: prep(uni(gs)) for l, gs in ko_pour.items() if gs}
+        self._ko_pour_g = {l: uni(gs) for l, gs in ko_pour.items() if gs}
+        self._ko_pour = {l: prep(g) for l, g in self._ko_pour_g.items()}
         self._ko_pad = {l: prep(uni(gs)) for l, gs in ko_pad.items() if gs}
         self._ko_via = prep(uni(ko_via)) if ko_via else None
         self._ko_fp = {s_: prep(uni(gs)) for s_, gs in ko_fp.items()}
@@ -650,7 +655,10 @@ class StagePose:
         if C is None:
             return 0.0
         ax, ay, _r = self.placed
-        n = (int(round((pose[0] - ax) / FIT_STEP_MM)) * k + off[0], int(round((pose[1] - ay) / FIT_STEP_MM)) * k + off[1])
+        fx, fy = (pose[0] - ax) / FIT_STEP_MM, (pose[1] - ay) / FIT_STEP_MM
+        if abs(fx - round(fx)) > 1e-6 or abs(fy - round(fy)) > 1e-6:
+            return 0.0                  # off the grid (room_poses): the lattice's bound does not apply
+        n = (int(round(fx)) * k + off[0], int(round(fy)) * k + off[1])
         if not (0 <= n[1] < C.shape[0] and 0 <= n[0] < C.shape[1]):
             return 0.0
         return float(np.float64(C[n[1], n[0]]))
@@ -799,6 +807,73 @@ class StagePose:
                 for j in range(j0, j1 + 1):
                     yield (ax + i * FIT_STEP_MM, ay + j * FIT_STEP_MM, (ar + dr) % 360.0,
                            math.hypot(i, j) * FIT_STEP_MM + (0.0 if dr == 0.0 else 1e-6))
+        if positions:
+            for x, y, r in self.room_poses(turns=[(ar + dr) % 360.0 for dr in turns]):
+                yield (x, y, r, math.hypot(x - ax, y - ay) + (0.0 if r == ar % 360.0 else 1e-6))
+
+    def room_poses(self, turns, h=ROOM_POSE_H, k=ROOM_POSE_K):
+        """Continuous poses the FIT_STEP_MM grid can miss (a stage with a sliver of slack in a narrow free strip): per
+        quarter turn, the translations where a raster of what legal() refuses (courtyards off the board or on an
+        immovable part's courtyard on their side; pours on an immovable part's pad or in a rule area keeping pours
+        out on their layer) shows no overlap, the k with the most slack (the stage grown by two cells overlapping
+        least). legal() still decides each. Cached per StagePose."""
+        if getattr(self, "_room_poses", None) is not None:
+            return self._room_poses
+        import numpy as np
+        from scipy.signal import fftconvolve
+        from shapely import contains_xy
+        out = []
+        if self.inside is None or self.inside.is_empty:
+            self._room_poses = out
+            return out
+        bx0, by0, bx1, by1 = self.inside.bounds
+        X, Y = np.meshgrid(bx0 + (np.arange(int((bx1 - bx0) / h) + 1) + 0.5) * h,
+                           by0 + (np.arange(int((by1 - by0) / h) + 1) + 0.5) * h)
+        ins = contains_xy(self.inside, X, Y)
+        # what each piece of the stage may not touch, as a "free" mask over the board's raster
+        free = {}
+        for s_ in self.cy:
+            bad = self._icy_g.get(s_)
+            free[("cy", s_)] = ins & ~contains_xy(bad, X, Y) if bad is not None and not bad.is_empty else ins
+        for l in self.zones:
+            bads = [g for g in (self._ko_pour_g.get(l), self._ipad_g.get(l)) if g is not None and not g.is_empty]
+            fz = np.ones_like(ins)
+            for g in bads:
+                fz &= ~contains_xy(g, X, Y)
+            free[("z", l)] = fz
+        ax, ay, _ar = self.placed
+        for rot in turns:
+            pieces = [(("cy", s_), self.at((ax, ay, rot), g)) for s_, g in self.cy.items()] + \
+                     [(("z", l), self.at((ax, ay, rot), g)) for l, g in self.zones.items()]
+            pieces = [(key, g) for key, g in pieces if g is not None and not g.is_empty]
+            if not pieces:
+                continue
+            gx0 = min(g.bounds[0] for _k, g in pieces); gy0 = min(g.bounds[1] for _k, g in pieces)
+            gx1 = max(g.bounds[2] for _k, g in pieces); gy1 = max(g.bounds[3] for _k, g in pieces)
+            GX, GY = np.meshgrid(gx0 + (np.arange(int((gx1 - gx0) / h) + 1) + 0.5) * h,
+                                 gy0 + (np.arange(int((gy1 - gy0) / h) + 1) + 0.5) * h)
+            if GX.shape[0] > X.shape[0] or GX.shape[1] > X.shape[1]:
+                continue
+            miss = slack = None
+            for key, g in pieces:
+                M = contains_xy(g, GX, GY).astype(float)
+                Mg = contains_xy(g.buffer(2 * h), GX, GY).astype(float)
+                F = free[key].astype(float)
+                c = M.sum() - fftconvolve(F, M[::-1, ::-1], mode="valid")
+                cg = Mg.sum() - fftconvolve(F, Mg[::-1, ::-1], mode="valid")
+                miss = c if miss is None else miss + c
+                slack = cg if slack is None else slack + cg
+            zero = np.argwhere(miss < 0.5)
+            if not len(zero):
+                continue
+            order = np.argsort(slack[zero[:, 0], zero[:, 1]], kind="stable")[:k]
+            for iy, ix in zero[order]:
+                # the raster origin of the stage's cells sits at (gx0, gy0) for the pose (ax, ay): shift to the offset
+                dx = (bx0 + ix * h) - gx0
+                dy = (by0 + iy * h) - gy0
+                out.append((round(ax + dx, 4), round(ay + dy, 4), rot))
+        self._room_poses = out
+        return out
 
 
 FEED_MODES = ("track", "need", "full")   # what feed_width knows (m3_effects.py measures all three)

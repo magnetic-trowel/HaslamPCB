@@ -342,7 +342,7 @@ def target_room(target, side):
 
 def target_copper_room(target, layer):
     """The region of `target` a stage's pours on `layer` may take: everywhere but its rule areas that keep pours or
-    tracks out on that layer (a held stage's pours are clipped to the board, module.plan: only a rule area refuses
+    tracks out on that layer and the pads of its locked parts there (a held stage's pours are clipped to the board, module.plan: only a rule area refuses
     them, StagePose.legal). Cached per worker."""
     key = (target, "cu", layer)
     if key not in _ROOMS:
@@ -359,6 +359,11 @@ def target_copper_room(target, layer):
         every = box(x0 - 50.0, y0 - 50.0, x1 + 50.0, y1 + 50.0)      # beyond any stage's reach of the board
         ko = [k.outline for k in tb.keepouts if (k.copperpour or k.tracks) and k.outline is not None and
               (not k.layers or layer in k.layers or any("*" in x for x in k.layers))]
+        # the pads of the parts the board fixes, on that layer (legal: no immovable part's pad under the stage's copper)
+        from haslam.route.critical_recheck import pad_poly
+        from haslam.stage.integrate import _poly_layers
+        cu = list(tb.stackup.copper) if tb.stackup and tb.stackup.copper else ["F.Cu", "B.Cu"]
+        ko += [pad_poly(f, q) for f in tb.footprints if f.locked for q in f.pads if layer in _poly_layers(q, cu)]
         _ROOMS[key] = every.difference(unary_union(ko)) if ko else every
     return _ROOMS[key]
 
