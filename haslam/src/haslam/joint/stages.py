@@ -1063,7 +1063,7 @@ class HaslamStages:
                                  finish=finish, stops=route_stops(rep), last_mile=lm,
                                  router_s=(rep.get("router") or {}).get("seconds"),
                                  errors=fin.get("errors"), unconnected=fin.get("unconnected"),
-                                 blocked=rep.get("blocked"))
+                                 blocked=rep.get("blocked"), round_s=_round_s(rep))
         return new
 
     def diagnose(self, lay, drc_report, it, time_s):
@@ -1416,6 +1416,15 @@ def last_mile_line(lm):
         return f"error {lm['error']}"
     return (f"joined {lm.get('joined') or 0}, failed {lm.get('failed') or 0}, "
             f"ripped {lm.get('ripped') or 0} ({lm.get('seconds')}s)")
+
+
+def _round_s(rep):
+    """The repair loop's measured seconds per round on this board (its rounds and last-mile rounds together): the
+    least work in which a further search of this stage can change the board."""
+    rp = rep.get("repair")
+    if not isinstance(rp, dict) or not rp.get("seconds") or not rp.get("rounds"):
+        return None
+    return round(float(rp["seconds"]) / max(1, len(rp["rounds"])), 1)
 
 
 def route_stops(rep):
