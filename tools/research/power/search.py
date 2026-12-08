@@ -224,6 +224,25 @@ def trial_stage(args):
         if free:      # the blank outline fitted around the posed members: no constraint on the copper drawn next
             from haslam.stage import alone as AL
             rec["outline"] = [round(v, 3) for v in AL.fit_bounds(bp, cell, knobs["margin"], knobs.get("spread_mm", 0.0))]
+            cap = knobs.get("_outline_cap")
+            if cap:
+                # an adaptive retry (below): the outline capped to the target's free rectangle, in the orientation that
+                # keeps most of it, never below the members' hull grown by what the synthesis needs at an edge (edge
+                # clearance, one copper clearance, a via): the copper is drawn for the room the board has
+                from haslam.stage.copper import _via_spec, net_clearance, region_of as _reg
+                info_ = stage_info(bp, cell)
+                hx0, hy0, hx1, hy1 = _reg(bp, info_, 0.0).bounds
+                edge = float(getattr(bp.rules, "edge_clearance", 0.0) or 0.0) if bp.rules else 0.0
+                need = edge + net_clearance(bp, info_["gnd"]) + _via_spec(bp, info_["gnd"])[0]
+                ox0, oy0, ox1, oy1 = rec["outline"]
+                W, H = ox1 - ox0, oy1 - oy0
+                cw, ch = max(((min(W, a), min(H, b)) for a, b in (cap, cap[::-1])), key=lambda d: d[0] * d[1])
+                cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+                nx0, nx1 = min(hx0 - need, cx - cw / 2), max(hx1 + need, cx + cw / 2)
+                ny0, ny1 = min(hy0 - need, cy - ch / 2), max(hy1 + need, cy + ch / 2)
+                rec["outline_cap"] = dict(room_rect_mm=[round(v, 2) for v in cap], was=rec["outline"])
+                rec["outline"] = [round(max(ox0, nx0), 3), round(max(oy0, ny0), 3),
+                                  round(min(ox1, nx1), 3), round(min(oy1, ny1), 3)]
             AL.set_outline(pb, rec["outline"])
             bp = load(pb)
             if target:
@@ -278,6 +297,18 @@ def trial_stage(args):
                     # how far it misses, the drawn pours included: the search is steered by it
                     rec["room_drawn"] = room_excess(load(dst), target)
                     rec["drc_excess"] += 1 + rec["room_drawn"]["excess_mm2"]
+                    # adaptive: only a drawn stage that misses its board is drawn once more, inside the target's free
+                    # rectangle; it replaces this one if it fits or misses by less. A stage that fits is never redrawn
+                    rect = target_rect(target, bp.footprints[0].side if bp.footprints else "F",
+                                       "F.Cu" if not bp.footprints or bp.footprints[0].side == "F" else "B.Cu")
+                    if rect and not knobs.get("_outline_cap") and rec["room_drawn"]["excess_mm2"] > 0:
+                        rk = trial_stage((src, cell, dict(knobs, _outline_cap=list(rect)), str(Path(work) / "capped"),
+                                          ref_drc) + tuple(args[5:]))
+                        rec["capped_try"] = dict(fits=(rk.get("fit") or {}).get("fits"), drc_excess=rk.get("drc_excess"),
+                                                 miss_mm2=(rk.get("room_drawn") or {}).get("excess_mm2"))
+                        if rk.get("drc_excess") is not None and rk["drc_excess"] < rec["drc_excess"]:
+                            rk["uncapped"] = dict(drc_excess=rec["drc_excess"], miss_mm2=rec["room_drawn"]["excess_mm2"])
+                            return rk
             except Exception as e:  # noqa: BLE001 - reported; the trial is not judged on it
                 rec["fit_error"] = f"{type(e).__name__}: {e}"[:300]
         rec["board"] = str(dst)
