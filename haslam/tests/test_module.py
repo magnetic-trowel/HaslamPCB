@@ -159,3 +159,18 @@ def test_a_part_with_netless_mechanical_pads_still_fills_its_slot():
     c.pads += [pad("", "", -1.0, 1.0), pad("", "", 1.0, 1.0)]
     p = M.plan(board(u, c), MOD, "U1")
     assert [s["ref"] for s in p["slots"]] == ["C1"] and not p["unmatched"]
+
+
+def test_an_internal_lane_that_changes_layer_keeps_its_via():
+    """A bootstrap lane from B.Cu to F.Cu through its own via (lanes.vias): the via is held with the tracks, or the
+    lane is two pieces (murex: every hold refused, its bootstrap net one item more open)."""
+    u = fp("U1", [pad("1", "VIN_NET", -1, 0), pad("2", "GND", 0, 0), pad("3", "OUT_NET", 1, 0), pad("4", "BOOT", 0, 1)],
+           10, 20, 0)
+    c = cap("C1", "VIN_NET", "GND")
+    mod = dict(MOD, knobs={"_escapes": {"internal": ["BOOT"]}},
+               lanes={"tracks": [dict(net="BOOT", layer="B.Cu", width=0.2, a=[0.0, 1.0], b=[0.0, 2.0]),
+                                 dict(net="BOOT", layer="F.Cu", width=0.2, a=[0.0, 2.0], b=[0.0, 3.0])],
+                      "vias": [dict(net="BOOT", x=0.0, y=2.0, size=0.6, drill=0.3)]})
+    p = M.plan(board(u, c), mod, "U1")
+    boot = [v for v in p["vias"] if v["net"] == "BOOT"]
+    assert len(boot) == 1 and (boot[0]["x"], boot[0]["y"]) == T.to_board(0.0, 2.0, 10, 20, 0, "F")

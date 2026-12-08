@@ -216,8 +216,12 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 continue            # off the board (less its edge clearance)
         tracks.append(dict(net=n, layer=flip(t["layer"]), width=t["width"], a=list(a_), b=list(b_)))
     vias, dropped = [], 0
-    for v in module.get("vias") or []:
-        n = role_net.get(v["net"])
+    # an internal net's lane changes layer through its own vias (lanes.vias, board net names): held with its tracks,
+    # or the lane is two pieces on two layers (murex: every hold refused, its bootstrap net one item more open)
+    lane_vias = [dict(v, _board_net=True) for v in ((module.get("lanes") or {}).get("vias") or [])
+                 if v.get("net") in internal]
+    for v in list(module.get("vias") or []) + lane_vias:
+        n = (v["net"] if v["net"] in names else None) if v.get("_board_net") else role_net.get(v["net"])
         if n is None:
             continue
         x, y = B(v["x"], v["y"])
