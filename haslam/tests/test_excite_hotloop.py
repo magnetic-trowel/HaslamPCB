@@ -401,6 +401,10 @@ def _fake_bd(pads, kinds, ic_nodes=None):
                            ic_nodes=ic_nodes or {}, rails={"VIN": 12.0}, ground="GND", assumptions=[])
 
 
+# a cell's operating values as a resolved brief carries them (haslam.circuit.resolve)
+RESOLVED = {"V": 12.0, "I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}
+
+
 def test_a_low_side_fet_above_a_sense_resistor_is_the_cells_switch():
     """MAX1771, LTC3783, LT3754 boosts: the FET's source sits on a current-sense net, not on ground. The cell is
     excited between the FET's drain (switch node) and its source, the loop's own pins."""
@@ -408,7 +412,7 @@ def test_a_low_side_fet_above_a_sense_resistor_is_the_cells_switch():
     bd = _fake_bd({"Q1.2": "SW", "Q1.3": "CS", "Q1.1": "GATE", "R1.1": "CS", "R1.2": "GND", "U1.1": "VIN"},
                   {"Q1": ("transistor",), "R1": ("resistor",), "U1": ("ic",)})
     st = {"id": "cell:boost:U1", "class": "boost", "sw": "SW", "rail": "VOUT", "gnd": "GND", "controller": "u1",
-          "integrated_switches": False, "loop": [["q1", "2"], ["q1", "3"]]}
+          "integrated_switches": False, "loop": [["q1", "2"], ["q1", "3"]], "excite": RESOLVED}
     src = S._cell(bd, st, {"q1": "Q1", "u1": "U1"})
     assert src is not None and (src.pa, src.pb) == ("Q1.2", "Q1.3")
 
@@ -419,7 +423,7 @@ def test_an_integrated_high_side_switch_without_a_bus_node_enters_at_the_control
     from haslam.excite import sources as S
     bd = _fake_bd({"U1.5": "VIN", "U1.6": "SW", "U1.2": "GND"}, {"U1": ("ic",)}, {"U1": {"g": "U1:g"}})
     st = {"id": "cell:buck:U1", "class": "buck", "sw": "SW", "rail": "VIN", "gnd": "GND", "controller": "u1",
-          "integrated_switches": True, "loop": [["u1", ["5"]], ["u1", ["6"]]]}
+          "integrated_switches": True, "loop": [["u1", ["5"]], ["u1", ["6"]]], "excite": RESOLVED}
     src = S._cell(bd, st, {"u1": "U1"})
     assert src is not None and src.pa == "U1.5" and src.pb == "U1.6"
 

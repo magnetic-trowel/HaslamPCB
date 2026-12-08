@@ -347,7 +347,7 @@ over the designer's copper), so fail-capable verdicts fail 21 of 290 (7 %). Nets
 0 fail; 250 low, 26 warn. obd-solar routed-s1: 6 declared fails unchanged; 4 nets without netlist i_max now judged
 (1 warn: BB_VCC at its 0.25 mm copper's 0.79 A, a bias pin).
 
-Re-run on the corpus and the stored control outputs (the shared host; read-only, ~1 CPU-h):
+Re-run on the corpus and the stored control outputs (Tibia; read-only, ~1 CPU-h):
 
 ```bash
 haslamq submit --owner wgc --prio 5 --cpus 1 --mem 2G --timeout 4h --kicad -- \

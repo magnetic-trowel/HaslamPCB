@@ -25,8 +25,10 @@ The report ends with "hazards" and "hazard_summary" (haslam.hazards), including 
 OUTPUT with the safety checks forced on (--recheck, haslam.board_hazards). Exit status: 0 when
 an output was written, 2 otherwise. The report's status: "ok"; "partial"
 when a stage raised after OUTPUT was written (the iterations so far, `output_exists`, `error`);
-"error" (nothing written, or an unknown --set key: every key must be one the loop, the stages
-or the placer reads); "no_output".
+"error" (nothing written, or a --set key haslam.settings refuses: unknown, ambiguous or of the wrong
+type); "no_output". --set KEY=VALUE: a setting of the run (haslam.settings: `limits.KEY` or a bare limit,
+`bridge.KEY`, `loop.KEY`, `stages.KEY`, ...), read by every module that owns it; where it overrides a KiCad
+value (a project HASLAM_* variable, a net class width) the report says so (setting_overrides_kicad_*).
 """
 from __future__ import annotations
 
@@ -45,13 +47,6 @@ def _log(msg):
     print(f"[haslam.joint {time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
-def _value(v):
-    try:
-        return json.loads(v)
-    except ValueError:
-        return v
-
-
 def run(a):
     from .loop import JointLoop
     from .stages import HaslamStages
@@ -59,15 +54,15 @@ def run(a):
     out.parent.mkdir(parents=True, exist_ok=True)
     own = a.workdir is None
     wd = Path(a.workdir) if a.workdir else Path(tempfile.mkdtemp(prefix="haslam-joint-", dir=out.parent))
+    # --set: the run's settings (haslam.settings), checked against the modules that declare them (the loop, the stages,
+    # the limits, bridge, finish, ...) and read by each of them, whichever options dict reaches it
+    from haslam import settings as S
     opts = {}
-    for kv in a.set or []:
-        k, _, v = kv.partition("=")
-        opts[k.strip()] = _value(v)
-    bad = sorted(k for k in opts if not _known_key(k))
-    if bad:
+    try:
+        S.use(a.set)
+    except S.SettingError as e:
         # a typo would otherwise be ignored silently and the run would not be what was asked
-        rep = dict(status="error", error=f"--set: unknown option(s) {', '.join(bad)} (known: loop.DEFAULTS, "
-                                         f"stages.STAGE_KEYS, haslam.route.constraints.DEFAULTS, bridge.KEY)")
+        rep = dict(status="error", error=str(e))
         text = json.dumps(rep)
         if a.report:
             Path(a.report).write_text(text + "\n")
@@ -78,6 +73,7 @@ def run(a):
     # the finishing stage belongs to the loop: the staged baseline (--max-iters 0) has none
     lopts = dict(opts, max_iters=a.max_iters, modules=not a.no_modules)
     lopts.setdefault("finish", (a.max_iters is None or a.max_iters > 0) and not a.no_finish)
+    lopts = S.merge("loop", {}, lopts)        # what the loop will read (a --set finish=... included)
     # The first route keeps the bridge's last mile (on since c9c49d6), loop or not. It used to be off
     # when a finishing stage followed, to leave time for windows; loop-window-bench (J14, 69 boards,
     # natural budget) found it on gives 7 % fewer open connections (36 boards fewer, 23 more,
@@ -160,6 +156,8 @@ def run(a):
                 rep.update(status="error", error=f"stage fallback: the default flow did not run: {alt.get('error')}", stage=stage)
             for f in (out.with_name(out.stem + ".default" + out.suffix), out.with_name(out.stem + ".default.report.json")):
                 f.unlink(missing_ok=True)       # the comparison is in the report; only the delivered board stays
+    # what the run did over KiCad's own values because a setting said so (haslam.settings.notice)
+    rep.setdefault("hazards", []).extend(S.notices())
     from haslam.board_hazards import finish
     finish(rep, str(out), a.input, kind="joint", mode=a.recheck, deadline=t0 + float(a.time), log=_log)
     from haslam.budget import clock
@@ -304,14 +302,6 @@ def _edge_hazards(rep, input_path, out):
                    message=f"the connector edge check failed ({type(e).__name__}: {e})", objects=[])]
     if hz:
         rep.setdefault("hazards", []).extend(hz)
-
-
-def _known_key(k):
-    """A --set key something reads: the loop, the stages, the placer's limits, bridge.KEY."""
-    from haslam.route.constraints import DEFAULTS as LIMITS
-
-    from .stages import STAGE_KEYS
-    return k in _loop_keys() or k in STAGE_KEYS or k in LIMITS or (k.startswith("bridge.") and len(k) > 7)
 
 
 def _loop_keys():

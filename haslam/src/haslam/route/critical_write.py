@@ -79,8 +79,8 @@ def q(s):
 
 # The uuids of written items inside a seeded_uuids() scope come from a generator seeded by the scope's key, not from
 # the OS: KiCad orders a saved board's items by uuid (pcbnew's save, a zone fill), and the order a board's items are
-# read back in steers the greedy steps that read it (a via relocated next to the first one seen), so random uuids made
-# a synthesis from the same input and seed give a different module from run to run
+# read back in steers the greedy steps that read it (a via relocated next to the first one seen), so with random uuids
+# the same input and seed could give a different board from run to run
 _UUID_RNG = contextvars.ContextVar("haslam_uuid_rng", default=None)
 
 

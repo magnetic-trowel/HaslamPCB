@@ -35,7 +35,7 @@ boards, not haslam results; the judge decides per board whether a rule pays.
 | solid_return_under_loop | the reference layer under the hot loop is not cut by other nets (a check) | TI AN-2155 / SNVA638 | 6 dB worse with a cut |
 | quiet_zone | no stage copper within `gap` of a connector (quiet ground at the cable entry) | MPS EMC buck layout; ADI AN-136 | - |
 
-Opt-in research code: nothing in haslam calls it until a gate decides (tools/research/power/WORK.md).
+Opt-in research code: nothing in haslam calls it until a gate decides (stage_* run settings).
 """
 from __future__ import annotations
 
@@ -285,6 +285,11 @@ DEFAULTS = {
 }
 
 
+
+def _rule_params(r):
+    """A rule's default parameters (DEFAULTS[r]); a rule's parameters are design inputs, not run settings."""
+    return DEFAULTS[r]
+
 def _params(rules):
     """{rule: params}: rules is a name list or {name: params or True}; unknown names raise."""
     if isinstance(rules, str):
@@ -296,7 +301,7 @@ def _params(rules):
             raise ValueError(f"unknown rule {r!r}; known: {', '.join(RULES)}")
         if p is False or p is None:
             continue
-        out[r] = {**DEFAULTS[r], **(p if isinstance(p, dict) else {})}
+        out[r] = {**_rule_params(r), **(p if isinstance(p, dict) else {})}   # a rule's parameters, not run settings
     return out
 
 

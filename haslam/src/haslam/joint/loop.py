@@ -31,6 +31,7 @@ iteration number, and windows are ordered deterministically, so the same seed gi
 same result whenever no time budget binds (a time-bound stage stops at the clock).
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 from haslam.budget import now as clock_now
 import time
@@ -117,7 +118,7 @@ class JointLoop:
     def __init__(self, stages, opts=None, log=None):
         from haslam.budget import Spanned
         self.stages = Spanned(stages)     # each stage call is a span of the ledger (haslam.budget.span)
-        self.opts = {**DEFAULTS, **(opts or {})}
+        self.opts = _settings.merge("loop", DEFAULTS, opts)
         self.log = log or (lambda *a: None)
 
     # ------------------------------------------------------------------ helpers

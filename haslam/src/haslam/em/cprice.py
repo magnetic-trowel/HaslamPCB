@@ -214,7 +214,7 @@ class CapPrices:
             for a, s in src_of.items():
                 if a == n or frozenset((a, n)) in tied:
                     continue
-                V0 = float(s.meta.get("V") or 3.3)
+                V0 = float(s.meta["V"])          # every source's swing (haslam.excite.sources, from the brief)
                 t_e = float(np.median([swing(v, V0)[1] for v in cval[s.name]]))
                 R, C = victim_rc(bd.circuit, o, t_e)
                 rx = o.meta.get("rx")

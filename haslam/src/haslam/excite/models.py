@@ -237,6 +237,15 @@ class Board:
 R_SHUNT, L_SHUNT = 0.02, 5e-9   # a jumper shunt on a 2.54 mm header: contact resistance, its loop over the pins
 
 
+def rail_v(bd, net, what=""):
+    """A rail's volts from the brief (bd.rails), which haslam.circuit.resolve guarantees for every rail."""
+    v = bd.rails.get(net)
+    if v is None:
+        from haslam.circuit.resolve import MissingValue
+        raise MissingValue(f"{what or 'evaluator'}: no volts for rail {net} in the brief (a brief bug)")
+    return v
+
+
 def header_link(bd, kind, pins):
     """(pin, pin) of a connector that is a jumper between two rails: exactly two pins with distinct numbers, no ground
     pin, on two rails of the brief whose voltages are known and equal (within 1 %); else None."""

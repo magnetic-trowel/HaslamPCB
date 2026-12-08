@@ -26,9 +26,9 @@ else $HASLAM_KICAD_WRAP kicad-cli. The board's .kicad_pro/.kicad_dru (and the pr
    X is not negated on the bottom. The position is the footprint origin of an SMD part and the centre of the pads
    of a through-hole part. Rotation: KiCad's on the top; 180 - KiCad's on the bottom (JLC reads rotations as seen
    from above); then the per-footprint correction of haslamsynth/fab/jlc_cpl_rotations.csv (that plugin's table,
-   first matching regex on the footprint name). The table is a convention, not a measurement (JLCKicadTools'
-   table gives other values for some packages, e.g. QFN 270 and SOT-23 -90 against 90 and 180 here), so the report
-   lists every corrected part, and every polarised part (3+ pads, diodes, LEDs, electrolytics) without an entry,
+   first matching regex on the footprint name), after the cited rows of jlc_cpl_rotations_extra.csv (beside this
+   script). The table is a convention, not a measurement (JLCKicadTools' table gives other values for some
+   packages, e.g. QFN 270 and SOT-23 -90 against 90 and 180 here), so the report lists every corrected part, and every polarised part (3+ pads, diodes, LEDs, electrolytics) without an entry,
    for a check in JLC's placement preview.
 6. OUTDIR/<stem>-bom.csv (Comment, Designator, Footprint, LCSC Part #) grouped by value, footprint and LCSC
    number, from the footprints' fields; parts marked DNP, excluded from the BOM, board-only, or with an
@@ -56,6 +56,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROT_TABLE = HERE.parent / "src" / "haslamsynth" / "fab" / "jlc_cpl_rotations.csv"
+ROT_EXTRA = HERE / "jlc_cpl_rotations_extra.csv"         # cited rows the upstream table lacks, matched first
 LAYERS = "F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
 REFILL = r'''
 import sys, pcbnew
@@ -279,7 +280,7 @@ def main(argv=None):
         if why:
             left_out[ref] = why
         return why is not None
-    table = load_rotations()
+    table = load_rotations(ROT_EXTRA) + load_rotations()
     cpl = out / f"{stem}-cpl.csv"
     corrected, unchecked = [], []
     with open(cpl, "w", newline="") as fo:
@@ -316,7 +317,8 @@ def main(argv=None):
                left_out=left_out, lcsc_unique=len(kind), extended_or_unknown=len(ext), extended_lcsc=ext,
                cpl=dict(convention="KiCad board origin, Y negated (Gerber frame); SMD at the footprint origin, "
                                    "THT at the pads' centre; bottom rotation 180 - KiCad's; then the table correction",
-                        table=str(ROT_TABLE.name), corrected=corrected, check_in_jlc_preview=unchecked))
+                        table=f"{ROT_EXTRA.name}, then {ROT_TABLE.name}", corrected=corrected,
+                        check_in_jlc_preview=unchecked))
     if not a.no_render:
         r = subprocess.run(["bash", str(HERE / "render.sh"), str(pcb), str(out), a.render_quality],
                            capture_output=True, text=True, timeout=3600)

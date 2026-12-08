@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 import re
 
+from haslam.circuit.resolve import need
 from haslam.physics import priors as PR
 
 from .testbench import PDISS, Param, Require, Test, fmt
@@ -188,6 +189,7 @@ def _resistive(c, tree, gnd):
 
 def rail_tests(c, root, tree):
     v = (c.nets.get(root) or {}).get("volts")
+    v_assumed = ((c.nets.get(root) or {}).get("volts_assumed") or {}).get("fact")   # haslam.circuit.resolve
     sfp, skind, nets = tree["source"], tree.get("source_kind"), tree["nets"]
     series_ids = {f.uuid for f in tree["series"]}
     out = []
@@ -204,8 +206,9 @@ def rail_tests(c, root, tree):
         if tree["series"]:
             t.notes.append("supply tree: " + root + " -> " + ", ".join(
                 f"{n} (via {f.ref})" for n, f in zip(nets[1:], tree["series"])))
-        if v is None:
-            t.unknown.append("rail voltage not stated (no voltage in its name or parts); values are reported, not judged")
+        if v is None or v_assumed:
+            t.unknown.append("rail voltage not stated (no voltage in its name or parts); values are reported, not judged"
+                             + (f"; the brief assumed {v:g} V: state {v_assumed}" if v_assumed else ""))
         if sfp is None:
             t.unknown.append("no source found for this rail")
             out.append(t)
@@ -230,7 +233,7 @@ def rail_tests(c, root, tree):
         for fp, ps in loads:
             sub = (c.parts.get(fp.uuid) or {}).get("subtype")
             if fp.uuid in conv:
-                iout = ((conv[fp.uuid].get("excite") or {}).get("I")) or 1.0
+                iout = need(conv[fp.uuid].get("excite"), "I", conv[fp.uuid].get("id"))
                 itot = 0.5 * iout
                 t.notes.append(f"{fp.ref}: converter input, {fmt(itot)} A prior (I_out {fmt(iout)} A x duty 0.5)")
             else:
@@ -421,11 +424,6 @@ def _elem_pins(c, fp, a, b):
 
 
 # switching frequency when the brief has none: (typ, lo, hi, why), by controller subtype, else class
-F_SW_PRIOR = {
-    "motor_driver": (20e3, 1e3, 100e3, "motor PWM: from about 1 kHz (microcontroller default) to 100 kHz"),
-    "half_bridge": (100e3, 20e3, 500e3, "discrete half-bridge PWM"),
-    None: (1e6, 150e3, 3e6, "integrated converter: 150 kHz (older controllers) to 3 MHz"),
-}
 R_OSS = 0.05                       # ohm: C_oss loss, low end of 0.05-1 (peak 10% lower at 1, loss unchanged)
 LOOP_LINK = "Vloop"                # the cell's series insertion point in its commutation loop
 F_SIM_MIN = 3e5                    # Hz: the slowest simulated switching (see cell_tests)
@@ -508,9 +506,11 @@ def cell_tests(c):
                 out.append(t)
                 continue
             out.append(_loop_test(c, s, swn, bus, gnd, (high, hp), (low, lp)))
-            vbus = (c.nets.get(bus) or {}).get("volts") or (s.get("excite") or {}).get("V")
-            if vbus is None:
-                t.unknown.append(f"{bus}: voltage not identified")
+            vbus = need(c.nets.get(bus) or {}, "volts", bus)
+            va = ((c.nets.get(bus) or {}).get("volts_assumed") or {}).get("fact")
+            if va:
+                # the brief assumed the bus voltage (haslam.circuit.resolve): the test cannot judge on an assumption
+                t.unknown.append(f"{bus}: voltage not identified (the brief assumed {abs(vbus):g} V: state {va})")
                 out.append(t)
                 continue
             # the stand-in's switches, body diodes and rectifier are placed by their roles in positive polarity
@@ -521,16 +521,15 @@ def cell_tests(c):
             vbus = abs(vbus)
             ex = s.get("excite") or {}
             basis = "; ".join(ex.get("basis") or [])
-            fsw = ex.get("f_sw_Hz")
-            tsw = (ex.get("t_sw_ns") or 2.0) * 1e-9
-            iout = ex.get("I") or 1.0
+            fsw = need(ex, "f_sw_Hz", s.get("id"))
+            tsw = need(ex, "t_sw_ns", s.get("id")) * 1e-9
+            iout = need(ex, "I", s.get("id"))
             t.notes.append(f"{cls}: {high[0].ref} {high[1]} {bus}->{swn}, {low[0].ref} {low[1]} {swn}->{gnd}; brief: {basis}")
-            if fsw:
-                t.params["F_SW"] = Param("F_SW", fsw, 0.8 * fsw, 1.2 * fsw, f'inferred:"{fmt(fsw)} Hz from the brief, +-20%"')
+            fa = (ex.get("assumed") or {}).get("f_sw_Hz")
+            if fa and fa["source"] == "prior":       # the brief's class prior (haslam.circuit.resolve): its range
+                t.params["F_SW"] = Param("F_SW", fsw, *fa["interval"], f'prior:"{fa["basis"][:80]}"')
             else:
-                sub = (c.parts.get(ctrl.uuid) or {}).get("subtype") if ctrl is not None else None
-                typ, lo, hi, why = F_SW_PRIOR.get(sub) or F_SW_PRIOR.get(cls) or F_SW_PRIOR[None]
-                t.params["F_SW"] = Param("F_SW", typ, lo, hi, f'prior:"{why}"')
+                t.params["F_SW"] = Param("F_SW", fsw, 0.8 * fsw, 1.2 * fsw, f'inferred:"{fmt(fsw)} Hz from the brief, +-20%"')
             t.params["I_OUT"] = Param("I_OUT", iout, 0.2 * iout, iout, f'inferred:"0.2 to 1 x {fmt(iout)} A ({basis[:80]})"')
             t.params["T_SW"] = Param("T_SW", tsw, 0.5 * tsw, 2.0 * tsw, f'inferred:"switch edge {fmt(tsw)} s x0.5 to x2"')
             t.lines += [f".param {n}={fmt(p.typ)}" for n, p in t.params.items()]

@@ -138,6 +138,13 @@ def build():
   exemption for the pads of parts that bridge spaced domains (their package sets that spacing).
 - `d.barrier` also works between non-root domains (functional spacing, e.g. relay contacts vs
   line); `d.place.separate(a, b)` turns it into a placement relation; the `.kicad_dru` carries it.
+- **Working, not transient, voltages set spacing.** IPC-2221B Table 6-1 spaces conductors by the voltage between
+  them in operation, and the external uncoated column (B2) steps from 0.1 mm to 0.6 mm above 30 V: one switch node
+  at 30.7 V widened a whole net class to 0.6 mm and gave doorman-bus-gw 102 `rules.pin_escape`/`rules.pad_gap`
+  errors on 0.5-1.27 mm pitch parts (2026-12-05 test). Give `v=` the working range (a 24 V bus: its supply
+  tolerance and the converter's ripple) and leave short surges to the TVS or clamp that exists for them, recorded
+  in an assumption; the clamp's own rating check still sees its stress. Those findings name the net pair (and
+  their ranges) that set the clearance, so the net to narrow is the one named.
 
 ### Adding parts with their connections (`blk.wire`, `Wiring`)
 
@@ -280,11 +287,17 @@ marked `source: auto`.
 `synth/scripts/sch_to_board.py` builds the unplaced board from; `d.place.fixed(ref, x, y, rotation=, side=,
 source=)` places the parts the mechanics fix. The build writes `out/board.json` (`haslamsynth.boardgeom`), and
 `sch_to_board.py OUT_DIR` reads it by default. KiCad's frame: mm, origin at the outline's top-left, y down.
-It is written when the design uses the layout geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or has a
-hand board.json, or with `d.board(..., board_json=True)`: designs written before gave `d.board` coordinates from
-the lower-left corner, y up, and descriptive keep-outs, which board.json would mirror (`board_json=False` stops
-it). Holes other than 3.2 mm and keep-outs without a numeric `rect` and a layer list are left out with a
-`board.geometry` warning (sch_to_board drills M3 only).
+It is written when the design uses the layout geometry (`cuts`, `slots`, `zones`, `areas`, `seed_area`) or
+`d.place.fixed`, has a hand board.json, or with `d.board(..., board_json=True)`: designs written before gave
+`d.board` coordinates from the lower-left corner, y up, and descriptive keep-outs, which board.json would mirror
+(`board_json=False` stops it). A board with only an outline and holes gets none and a `board.no_board_json` info
+saying so (set `board_json=True` once its holes are in KiCad's frame). Holes other than 3.2 mm and keep-outs
+without a numeric `rect` and a layer list are left out with a `board.geometry` warning (sch_to_board drills M3
+only). **Declare the ground pour**: sch_to_board pours only the `zones` given, so a board without one gets GND as
+tracks; with a converter cell or a power switch node that is a `layout.no_ground_pour` error (dcdc-50v-buck reached
+Tj 200 C and 1.3 V feedback pickup in physics with none). On 2 layers, GND on `B.Cu` (and usually `F.Cu`) over the
+whole board: `zones=[{"net": "GND", "layer": "B.Cu", "name": "GND_B"}, {"net": "GND", "layer": "F.Cu", "name":
+"GND_F"}]`; `d.waive("layout.no_ground_pour", ...)` with a reason otherwise.
 
 ```python
 from haslamsynth import Hole, SlotBarrier
@@ -296,6 +309,9 @@ d.board(width_mm=50, height_mm=78, quantity=5,                 # quantity: board
         min_drill_mm=0.3)                                      # the fab's smallest hole (layout.fab_minimums)
 d.place.fixed("J1", 18.65, 3.5, rotation=90, source="host header on the north edge")
 ```
+
+When the brief fixes the outline (an enclosure, a module size), say so: `d.board(..., outline_required="REQ-4: 50 x 35 mm module")`
+writes board.json `outline_required`, and `pipeline.py size` then tries only that outline instead of searching.
 
 A `SlotBarrier` is a milled break declared once: slots from `edge_mm` off the outline to each bridge, copper
 keep-outs on the edge strips beyond the slot ends (copper crosses only at the bridges), and named rule areas on
@@ -334,7 +350,11 @@ u = d.converter("U301", "buck_boost", vin="VBAT", vout="VBUS", v_in=(11.5, 12.6,
 ```
 
 Topologies: `buck`, `boost`, `buck_boost`, `half_bridge`, `linear`. Triples are (min, typ, max); `i_L` is the
-inductor current (defaults to `i_out`; give it for a boost). Terms are written only when their inputs are given; the
+inductor current (defaults to `i_out`; give it for a boost). `v_in` is the operating range (haslam's thermal and
+excitation corners); a short input transient above it (a load dump, a surge a TVS clamps) goes in
+`v_in_transient=`, which only sets the overshoot term's room (abs max - transient - 0.5 V), as one term: haslam
+refuses two hard overshoot terms on one cell. `f_sw_Hz` is written on every cell (haslam takes a 1 MHz prior
+without it: `haslam_intent.fsw_prior`). Terms are written only when their inputs are given; the
 docstring of `haslamsynth.converter` lists each rule. Anything it does not cover stays available through `d.haslam`
 and `d.place`.
 
@@ -401,7 +421,9 @@ haslamsynth writes it from three places, later ones winning:
 ### Calculations and waivers
 
 `d.calc(name, value, unit, expr=, note=, limit=, op="<=")` records a calculation in the report
-and fails the build if the limit is violated. `d.waive(check, regex, reason, by)` accepts a
+and fails the build if the limit is violated. Name a junction-temperature calc `tj_<ref>` or `tj_<ref>_<suffix>`
+(unit C): the pipeline's physics stage compares it with haslam's junction temperature for that part and warns on a gap over
+15 K (2026-12-05 tests: the calc said 107 C, physics 151 C). `d.waive(check, regex, reason, by)` accepts a
 finding on the record; never waive an error you have not understood. A waiver that matches nothing
 is reported (`waiver.unused`), so stale ones get removed.
 
@@ -438,21 +460,24 @@ converter output and the pack it charges) belongs to one root: model the worst c
 | `lib.*` | error/warn | missing symbols/footprints, symbol pins without pads, hidden power pins |
 | `part.no_datasheet`, `part.no_provenance`, `bom.*` | warn/error | unsourced facts, missing MPN, NRND/obsolete |
 | `bom.stock` | error/warning | JLC stock (jlc.json, dated) 0 (error) or below parts per board x `quantity` (default 5); codes never looked up (one warning: run `haslamsynth jlc`) |
-| `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic parts without a number |
+| `bom.setup_fees`, `bom.no_lcsc` | info/warning | extended LCSC parts (a setup fee each per order), and which are resistors/capacitors whose value may move to a basic part; generic passives without a number (run `haslamsynth jlc`), and every other assembled (in-BOM, not dnp) part whose card has no `LCSC` (one per card: JLC leaves it unplaced) |
 | `net.v_rel` | info/error | a `d.v_rel` correlation in use, or one outside the nets' own ranges / across roots |
 | `board.geometry` | error/warning/info | a hand board.json key that disagrees with `d.board`/`d.place.fixed`; holes or keep-outs board.json cannot carry (warning); keys only board.json states (merged) |
+| `board.no_board_json` | info | a board with only an outline and holes: out/board.json not written (older designs' y-up frame); `board_json=True` |
+| `layout.no_ground_pour` | error | a converter cell (`d.converter`/`d.haslam.cell`) or a power switch node (`kind="switching"`, `i_max` >= 0.5 A) on a board with no zone on a ground net in `d.board(zones=)` or board.json (waivable) |
 | `calc.measure` | error | a `d.measure` naming a barrier or rule area the design does not have |
 | `part.stale_mention` | warning | a line of design.py or DESIGN.md naming an MPN an earlier build used and no part uses now (a part swap not re-reviewed; history in `out/mpn_history.json`; [design review checklist](../../../../docs/topics/workflow/design-review-checklist.md#s-after-a-part-swap)) |
 | `protect.threat`, `protect.entry_fuse` | error/warn | external wires without the protector their threat needs |
 | `standby.budget`, `standby.undeclared` | error/warn/info | off-state current from always-on nets over its budget (typical: error, max: warning); parts on them with no `i_off` |
 | `calc.limit`, `hazard.*`, `intent.blocking_question`, `place.*` | error/warn/info | design calculations, hazard mitigations, open questions, relation sanity |
 | `kicad.erc.*`, `kicad.netlist_roundtrip`, `kicad.dru_parse` | error/warn | the emitted files, as KiCad reads them |
-| `rules.pin_escape`, `rules.pad_gap` | error | a pad no minimum-width track can leave past its neighbours under the generated clearances; pads of one footprint closer than their nets allow (`haslamsynth/layout.py`; necessary, not sufficient: corners and centre pads are not modelled) |
-| `layout.density`, `layout.fab_minimums` | warn/info/error | courtyard area vs board area (warn above 40 % on 2 layers); board min track/clearance from the finest pitch when `BoardSpec` leaves them unset (0.127/0.15 mm at <= 0.65 mm pitch); a library footprint with holes below the minimum drill, naming a same-library variant that passes: an error below the design's `min_drill_mm`, a warning below the default when it names none (0.3 mm on 1-2 layers, 0.2 mm on 4+, JLCPCB's standard processes; KiCad's `_ThermalVias` variants have 0.2 mm) |
+| `rules.pin_escape`, `rules.pad_gap` | error | a pad no minimum-width track can leave past its neighbours under the generated clearances; pads of one footprint closer than their nets allow (`haslamsynth/layout.py`; necessary, not sufficient: corners and centre pads are not modelled); each names the net pair and voltage ranges that set the clearance (a functional rule's pair, or the net class's worst in-domain pair) |
+| `layout.density`, `layout.fab_minimums` | warn/info/error | courtyard area vs board area (warn above 40 % on 2 layers; a courtyard over 2.5x the body and reaching over 3 mm past it, an antenna keep-out, counts as the body: F.Fab and pads + 0.25 mm, named in the finding); board min track/clearance from the finest pitch when `BoardSpec` leaves them unset (0.127/0.15 mm at <= 0.65 mm pitch); a library footprint with holes below the minimum drill, naming a same-library variant that passes: an error below the design's `min_drill_mm`, a warning below the default when it names none (0.3 mm on 1-2 layers, 0.2 mm on 4+, JLCPCB's standard processes; KiCad's `_ThermalVias` variants have 0.2 mm) |
 | `layout.region_crosses_slot` | warning | a compass `region()` (haslam: the board's third on that side) that contains part of a slot: use `area:NAME` |
 | `place.unknown_requirement` | error | a relation's `req=` that is no `d.require` id |
 | `haslam_intent.supply_prior` | warning | ICs/modules (per part card) with no supply-draw fact: haslam gives each a 10 mA class-prior core |
 | `haslam_intent.thermal_prior` | warning | a converter controller (a `d.haslam.cell`) with no stated `theta_jb_C_W`: haslam takes a class prior |
+| `haslam_intent.fsw_prior` | warning | a commutation cell with no `f_sw_Hz` on the cell, its controller's facts or haslam's part table: haslam takes a 1 MHz prior |
 | `layout.fab_profile` | error/info | a board `min_track_mm`/`min_clearance_mm` below the fab profile's limit (error); the profile in use (info) |
 | `haslam_intent.invalid` | error | the `<slug>.haslam_intent.json` haslam's own loader rejects, or names that are not in the design |
 | `haslam_intent.relation_infeasible`, `layout.relation` | error/warn/info | a relation for haslam that board.json's fixed parts already break, or that the footprints' courtyards (pad centres, quarter turns, both on one side) or the 0.5 mm copper-to-edge clearance make impossible (error, with the distance to loosen to), or allow only with courtyards touching (warning, above 90 %); relations whose sides are all fixed are dropped from the intent file (info) |

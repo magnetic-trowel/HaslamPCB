@@ -32,12 +32,16 @@ import scipy.sparse.linalg as sla
 from haslam import budget
 from haslam import materials as MAT
 
+from . import ordering as OR
+
 K_CU = MAT.K_CU                 # W/(m K)
 K_FR4 = MAT.K_FR4_THROUGH       # W/(m K) through the laminate (haslam.materials: measured 0.29-0.4)
 K_FR4_IN = MAT.K_FR4_IN         # W/(m K) along it (measured 0.81-1.06: the glass weave)
 H_AIR = MAT.H_AIR               # W/(m^2 K): still-air convection plus radiation per face (TI SNVA419: 10)
 T_PLATING = MAT.VIA_PLATING_MM * 1e-3   # m, via barrel plating (IPC-6012 class 2 average)
 
+
+ND_LAYERS = 4           # layers from which the factor is ordered by nested dissection (haslam.em.ordering), not MMD
 
 SPOKE_SPREAD = 1.25     # a spoke's resistance over its bar's, w / (k t gap): the spreading where it meets pad and
                         # pour, from the resolved geometry (tests: 0.25-0.5 mm gaps, 0.25-0.5 mm spokes at 0.05 mm)
@@ -137,11 +141,26 @@ class Thermal:
             diag[idx[l].ravel()] += G.ravel()
         A = sp.csc_matrix((vals, (rows, cols)), shape=(n, n)) + sp.diags(diag)
         self.A, self.diag, self.h, self.p2, self.idx = A.tocsc(), diag, h, p * p, idx
-        self.lu = sla.splu(self.A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
-        self.nnz = self.lu.L.nnz + self.lu.U.nnz
+        # four layers or more: the cells' raster positions order the factor (haslam.em.ordering; a junction sits at its
+        # cells' mean). Measured on such rasters (240k-6.8M cells) it fills 1-23 % less than MMD_AT_PLUS_A, factors up to
+        # 2.3x faster and peaks up to 2x lower; on one or two layers MMD fills 13-15 % less and solves as fast or faster
+        self.perm = None
+        if L >= ND_LAYERS:
+            xy = np.full((n, 2), np.nan)
+            xy[:n_cells] = OR.grid_coords((L, ny, nx))
+            self.perm = OR.nested_dissection(self.A, xy)
+        self.lu = self._factor(self.A)
+        self.nnz = OR.fill(self.lu)       # L.nnz + U.nnz (lu.L and lu.U each build a copy of the factor)
         budget.charge("em_factor", self.nnz)        # units: nonzeros of the thermal network's LU factor
         self.delta = None                # a variant's change (cooling, junction links), solved by CG on this factor
         self.n = n
+
+    def _factor(self, A):
+        """A sparse LU of A (this network or a variant of it, the same structure): in the nested-dissection order
+        when there is one, else SuperLU's MMD_AT_PLUS_A."""
+        if self.perm is None:
+            return sla.splu(A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
+        return OR.OrderedLU(A, self.perm, dict(SymmetricMode=True))
 
     def variant(self, h=None, sinks=None, junctions=None):
         """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
@@ -199,7 +218,7 @@ class Thermal:
             M = sla.LinearOperator(A.shape, matvec=lambda r: self.lu.solve(np.asarray(r, float)), dtype=float)
             x, info = sla.cg(A, b, x0=self.lu.solve(b), rtol=1e-10, atol=0.0, M=M, maxiter=400)
             if info != 0:
-                x = sla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True)).solve(b)
+                x = self._factor(A.tocsc()).solve(b)
         else:
             x = self._solve(b[:, None])[:, 0]
         budget.charge("em_thermal_solve", self.nnz)
@@ -265,8 +284,8 @@ class Thermal:
             x, info = sla.cg(A, flat[:, k], x0=X[:, k], rtol=1e-9, atol=0.0, M=M, maxiter=200, callback=count)
             if info != 0:                # not converged: factor this variant exactly (never seen in tests)
                 budget.charge("em_thermal_solve", self.nnz * (flat.shape[1] + its[0]))
-                lu = sla.splu(A.tocsc(), permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
-                budget.charge("em_factor", lu.L.nnz + lu.U.nnz)
+                lu = self._factor(A.tocsc())
+                budget.charge("em_factor", OR.fill(lu))
                 return lu.solve(flat)
             X[:, k] = x
         budget.charge("em_thermal_solve", self.nnz * (flat.shape[1] + its[0]))   # units: factor nonzeros applied

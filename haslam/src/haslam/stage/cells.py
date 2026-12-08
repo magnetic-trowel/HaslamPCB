@@ -40,6 +40,7 @@ KNOBS = {
     "ind_flip": (0, 1), "out_dir": (0, 7), "out_gap": (0.1, 3.0),
 }
 DEFAULT = dict(cin_gap=0.3, cin_split=0, rect_dir=0, ind_dir=0, ind_gap=0.5, ind_flip=0, out_dir=0, out_gap=0.4)
+_KNOB0 = DEFAULT        # (the knob merge below: a trial's knob values, not run settings)
 
 
 def _dir(k):
@@ -171,7 +172,9 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     compute bound, ignored: the search covers the board. `clearance`: unused, KiCad's rules decide clearances.)
     """
     from haslam.stage.poses import Scene, _court, _order, movable
-    k = dict(DEFAULT, **(knobs or {}))
+    # a trial's knob values (the synthesis search space), not run settings: the run's --set reaches the stage
+    # through joint.stages' stage_* keys
+    k = {**_KNOB0, **(knobs or {})}
     members = _order(cell, movable(board, cell, info, bootstrap=bootstrap, driven=driven))
     notes = dict(unplaced=[], roles={})
     if not members:

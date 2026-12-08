@@ -7,7 +7,9 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
 1. Branch off the weekly tag `baseline/2026-w48` (`dfbd333e`, Freerouting fork `37b1a8b`), make one change, push it.
 2. Write `$HASLAM_RESULTS/experiments/NAME/PLAN.md`: the question, the one change, the endpoint that will decide it.
 3. `python3 tools/haslamres/haslamres.py sprint NAME --base bridge|staged --commit SHA [--set KEY=VALUE ...] [--suite S]`
-   registers your arm (the control's recipe at SHA with those settings), creates the experiment on one suite (`--suite`:
+   registers your arm (the control's recipe at SHA with those settings: each `--set` key is checked first by the arm's own
+   `haslam.settings`, so a misspelt, ambiguous (`passes`: say `bridge.passes`) or mistyped key is refused here), creates the
+   experiment on one suite (`--suite`:
    a file in `bench/suites/` or `bench/suites/mech/`; default `sprint-frontier.txt` + `sprint-quality.txt`) with seeds 0
    and 1, tier sprint, and queues your arm at priority 5: the control's runs are the stored ones of `control-w48` and do
    not run again; on boards it has not run on, the control runs in the same campaign and is stored for later sprints.

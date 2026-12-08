@@ -17,6 +17,7 @@ shows it does not cost completion or DRC. In finish it runs with gate=False and 
 gate as journal entries, one per signal via; standalone it gates itself (DRC by type and unconnected, all or nothing).
 """
 from __future__ import annotations
+from haslam import settings as _settings
 
 import argparse
 import json
@@ -61,7 +62,7 @@ def plan(board_path, opts=None, log=print):
     from .bridge import severities
     from .critical_recheck import fills_of
     from .critical_space import Space
-    o = {**DEFAULTS, **(opts or {})}
+    o = _settings.merge("return_vias", DEFAULTS, opts)
     path = Path(board_path).resolve()
     board = load(path)
     brief = build(board)

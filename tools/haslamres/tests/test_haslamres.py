@@ -1,7 +1,11 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslamres.py: which board physics evaluates, how runs are matched to tasks, report means (stdlib only)."""
+import json
+import os
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -973,3 +977,58 @@ def test_p90_of_a_few_values_is_not_their_maximum():
     assert abs(haslamres._q([1.0, 2.0, 3.0, 100.0], 0.9) - (3.0 + 0.7 * 97.0)) < 1e-9
     assert haslamres._q([4, 1, 3, 2], 0.5) == 2.5 and haslamres._q([7], 0.9) == 7 and haslamres._q([], 0.9) is None
     assert haslamres._q([1, None, 3], 1.0) == 3
+
+
+def test_sprint_checks_arm_settings_with_the_arms_haslam(monkeypatch):
+    """A misspelt or ambiguous --set key stops a sprint before anything is registered (haslam.settings of the arm's code)."""
+    import sys
+
+    import pytest
+    from pathlib import Path
+    repo = Path(__file__).resolve().parents[3]
+    monkeypatch.setattr(haslamres, "ensure_harness", lambda commit, haslam=False, venv=True: (repo, Path(sys.executable).parent.parent))
+    haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], ["limits.width_role_floor=1.5"]])
+    for bad in (["neckdwon=1"], ["passes=3"], ["bridge.neckdown=maybe"]):
+        with pytest.raises(SystemExit, match="refused"):
+            haslamres.check_arm_settings("c0ffee", [["bridge.neckdown=1"], bad])
+
+
+def test_method_cpu_s_splits_the_job_steps_cpu_over_its_runs():
+    # One haslamq job ran def, r0 and r0p on a board; r0 and r0p were killed at the deadline with their CPU lost.
+    # The step's cgroup CPU is the three runs' together: each lost run gets an even share of what def did not use.
+    step = dict(run=dict(cgroup_cpu_s=19842.9))
+    lost = lambda n: dict(run=n, runtime_s=5339, method_usage=dict(cpu_s=0.05, processes=1),  # noqa: E731
+                          adapter_meta=dict(sandboxed=True), haslamq_job="160541", job_steps=step)
+    d = dict(run="def", runtime_s=1094, method_usage=dict(cpu_s=1261.1, processes=1), adapter_meta=dict(sandboxed=True),
+             haslamq_job="160541", job_steps=step)
+    runs = [d, lost("r0"), lost("r0p")]
+    assert haslamres.method_cpu_s(d, runs) == 1261.1
+    assert haslamres.method_cpu_s(runs[1], runs) == pytest.approx((19842.9 - 1261.1) / 2, abs=0.01)
+    # summed over the job, the runs' CPU is the step's: no run is charged the others' CPU
+    assert sum(haslamres.method_cpu_s(x, runs) for x in runs) == pytest.approx(19842.9, abs=0.02)
+
+
+def test_results_freshness_flags_a_results_csv_older_than_the_runs(tmp_path, monkeypatch):
+    exp = tmp_path / "experiments" / "e1"
+    exp.mkdir(parents=True)
+    (exp / "boards.txt").write_text("b1\n")
+    csvf = exp / "results.csv"
+    csvf.write_text("board\n")
+    monkeypatch.setattr(haslamres, "board_dir", lambda b: tmp_path / "boards" / b)
+    assert haslamres.results_freshness(csvf, "e1", state=None) == []
+    # written while two jobs were pending
+    (exp / "results.state.json").write_text(json.dumps(dict(campaign=dict(pending=2))))
+    assert haslamres.results_freshness(csvf, "e1", state=None) == [
+        "written while 2 of the campaign's jobs were queued or running"]
+    (exp / "results.state.json").unlink()
+    # a run of this experiment finished after it (another experiment's later run does not count)
+    for n, e in (("r1", "e1"), ("r2", "other")):
+        rd = tmp_path / "boards" / "b1" / "runs" / n
+        rd.mkdir(parents=True)
+        (rd / "run.json").write_text(json.dumps(dict(experiment=e)))
+        os.utime(rd / "run.json", (csvf.stat().st_mtime + 60,) * 2)
+    assert haslamres.results_freshness(csvf, "e1", state=None) == [
+        "1 runs of the experiment finished after it was written"]
+    # jobs still queued or running now
+    why = haslamres.results_freshness(csvf, "e1", state=lambda n: dict(pending=3))
+    assert why[-1] == "3 of the campaign's jobs are queued or running now"

@@ -1312,9 +1312,19 @@ def load_currents(pl, cv):
     return out
 
 
-def load_volts(pl, ld, default=3.3):
-    """The voltage magnitude across a load: its rail's, or a split-supply load's span between its two rails."""
-    return _mag(pl, ld["rail"], default) + (_mag(pl, ld["ret"], 0.0) if ld.get("ret") else 0.0)
+def load_volts(pl, ld):
+    """The voltage magnitude across a load: its rail's, or a split-supply load's span between its two rails. Every
+    rail has a voltage (the brief's, haslam.circuit.resolve)."""
+    return rail_mag(pl, ld["rail"]) + (rail_mag(pl, ld["ret"]) if ld.get("ret") else 0.0)
+
+
+def rail_mag(pl, r):
+    """Rail r's voltage magnitude, which the brief guarantees (haslam.circuit.resolve)."""
+    v = pl.volts.get(r)
+    if v is None:
+        from haslam.circuit.resolve import MissingValue
+        raise MissingValue(f"DC plan: no volts for rail {r} in the brief (a brief bug)")
+    return abs(v)
 
 
 def _mag(pl, r, default=1.0):
@@ -1749,8 +1759,6 @@ def observe(pl, cv, V, info, tracks=None):
     P_l = float(np.sum(np.abs(Il) ** 2 * np.real(sysm.zdiag[lo:net.n_br]))) if len(Il) else 0.0
     P_cu = max(P_all - P_l, 0.0)
     xs = load_currents(pl, cv)
-    # a rail without a known voltage at the drop check's 3.3 V: at 0 V the budget was 0 and the loss u 0
-    # (perfect) whatever the copper lost, or P_cu of every rail was divided by the known rails' budget
     P_del = sum(xk * load_volts(pl, ld) for ld, xk in zip(pl.loads, xs))
     budget = pl.loss_share * P_del
     out = dict(loss=(P_cu / budget if budget > 0 else 0.0, P_cu, budget), drops=[], drops_signed=[], heat=[])

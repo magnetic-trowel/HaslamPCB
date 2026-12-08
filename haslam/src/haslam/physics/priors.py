@@ -56,6 +56,7 @@ HOP_DETOUR = {
     'decap': 0.125,
     'esd': 0.11,
     'crystal': 0.05,
+    'distribution': 0.125,     # rail hops: routed like decap rail hops (place-terms §2a), not measured apart
 }
 
 
@@ -79,6 +80,7 @@ class Knobs:
     #                               obd-solar FRICTION #54
     power_feeds: object = None    # {"REF.NUM": A into the net's copper} for 'i2r'; None: the evaluator's DC plan of
     #                               the board under its own facts (haslam.physics.feeds.pad_currents)
+    distribution: bool = False    # place term (g): rail copper for the drop budget (haslam.physics.distribution)
 
     def detour(self, kind):
         """c of a structure kind's expected hop detour 1 + c sqrt(l) (see HOP_DETOUR)."""
@@ -162,11 +164,13 @@ def cell_bus(spec, volts, default=None):
     return abs(v) if v else default
 
 
-def cell_bus_v_in(spec, volts):
-    """(V, whether V is a prior) a cell is priced at: cell_bus's magnitude (an inverting cell's V_in + |V_out|), else
-    cell_v_in's prior, capped by the switch's rating."""
-    v = cell_bus(spec, volts)
-    return (v, False) if v else cell_v_in(spec.get('excite'), None)
+def cell_bus_v_in(spec, volts=None):
+    """(V, whether V is assumed) a cell is priced at: the brief's excite V (an inverting cell's V_in + |V_out|), which
+    haslam.circuit.resolve guarantees; assumed when the brief marks it so (the board states no bus voltage). `volts`
+    is unused (kept for callers)."""
+    from haslam.circuit.resolve import need
+    ex = spec.get('excite') or {}
+    return abs(float(need(ex, 'V', spec.get('id') or 'cell'))), 'V' in (ex.get('assumed') or {})
 
 
 def hot_loop_budget(cell_class='buck', v_in=12.0, c_oss_pf=None, t_sw_ns=None, derate=CR.OVERSHOOT_DERATE, q=None,

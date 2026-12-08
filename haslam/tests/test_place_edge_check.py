@@ -73,4 +73,7 @@ def test_place_pins_a_free_usb_jack_to_the_edge_and_the_switch_turns_it_off():
     assert edge_check.distance(j1, edge_check._outline(b), res.poses[j1.uuid]) <= edge_check.EDGE_TOL
     assert not [h for h in res.report.get("hazards", []) if h["code"] == "connector_off_edge"]
     off = place(_with_j1(30, 20), seed=0, time_s=8, physics=False, workers=1, opts=dict(connector_edge=0))
-    assert "edge_pinned" not in off.report and not off.report.get("hazards")
+    # switched off: no pin and no edge finding (the PDN screen may report a rail whose voltage the brief assumed, and
+    # says so: haslam.circuit.resolve; that is no edge check)
+    assert "edge_pinned" not in off.report
+    assert not [h for h in off.report.get("hazards") or [] if not (h.get("evidence") or {}).get("V_assumed")]

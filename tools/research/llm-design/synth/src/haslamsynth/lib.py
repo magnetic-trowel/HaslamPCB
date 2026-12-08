@@ -214,6 +214,15 @@ def NPN(mpn, footprint, vce, i_c, pinmap=None, manufacturer=None, p_max=None, **
                                    p_max=p_max)), kw))
 
 
+def PNP(mpn, footprint, vce, i_c, pinmap=None, manufacturer=None, p_max=None, **kw):
+    # the doorman-bus-gw test, 2026-12-05; vce is the |V_CE| rating (|V(C) - V(E)| <= vce), as NPN's
+    return _mk(**_merge(dict(symbol="Device:Q_PNP", footprint=footprint, mpn=mpn, manufacturer=manufacturer,
+                   category="bjt", value=mpn, pinmap=_need_pinmap(mpn, pinmap),
+                   description=f"PNP {vce}V {i_c}A",
+                   ratings=Ratings(limits=[VLimit(("C",), ("E",), vce)], pin_i_max={"C": i_c},
+                                   p_max=p_max)), kw))
+
+
 def Fuse(rating_a, v_max, footprint, mpn=None, manufacturer=None, i2t=None, breaking_a=None,
          ptc=False, **kw):
     f = {"Rating": f"{rating_a}A"}
@@ -267,7 +276,7 @@ def IC(mpn, pins, footprint, manufacturer=None, description="", datasheet="", ra
                    datasheet=datasheet, ratings=ratings), kw))
 
 
-__all__ = ["R", "C", "C_pol", "L", "D", "Zener", "ReversePMOS", "TVS_bi", "LED", "NMOS", "PMOS", "NPN", "Fuse", "Varistor",
+__all__ = ["R", "C", "C_pol", "L", "D", "Zener", "ReversePMOS", "TVS_bi", "LED", "NMOS", "PMOS", "NPN", "PNP", "Fuse", "Varistor",
            "Thermistor", "Conn", "TestPoint", "MountingHole", "IC", "PartDef", "PinDef", "Ratings",
            "VLimit", "Isolation", "PINMAP_SOT23_FET", "PINMAP_SOT23_BJT", "PINMAP_TO220_FET",
            "PINMAP_DPAK_FET"]

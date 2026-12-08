@@ -110,15 +110,18 @@ def _cli(tmp_path, monkeypatch, extra, run=None):
     import haslam.joint.cli as cli
     import haslam.joint.loop as L
     import haslam.joint.stages as S
+    from haslam import settings
+    monkeypatch.delenv(settings.ENV, raising=False)
     seen = {}
 
+    # the stages and the loop resolve their options as the real ones do: what the caller passed, the run's on top
     class Stub:
         def __init__(self, inp, wd, opts=None, log=None):
-            seen["sopts"] = dict(opts)
+            seen["sopts"] = settings.merge("stages", {}, opts)
 
     class Loop:
         def __init__(self, stages, opts=None, log=None):
-            seen["lopts"] = dict(opts)
+            seen["lopts"] = settings.merge("loop", {}, opts)
 
         def run(self, out, **kw):
             return run(self, out) if run else {}
@@ -136,10 +139,14 @@ def test_cli_set_rejects_keys_nothing_reads(tmp_path, monkeypatch):
     seen = _cli(tmp_path, monkeypatch, ["--set", "marign=3"])
     assert seen["rc"] == 2 and seen["rep"]["status"] == "error" and "marign" in seen["rep"]["error"]
     assert "sopts" not in seen                          # nothing ran
-    seen = _cli(tmp_path, monkeypatch, ["--set", "margin=3", "--set", "replace_margin=0.5", "--set", "escape_band=0",
+    seen = _cli(tmp_path, monkeypatch, ["--set", "margin=3"])     # three modules have a different 'margin'
+    assert seen["rc"] == 2 and "loop.margin" in seen["rep"]["error"] and "sopts" not in seen
+    seen = _cli(tmp_path, monkeypatch, ["--set", "loop.margin=3", "--set", "replace_margin=0.5", "--set", "escape_band=0",
                                         "--set", "bridge.neckdown=true"])
+    from haslam import settings
     assert seen["lopts"]["margin"] == 3                 # the loop's window margin
-    assert seen["sopts"]["replace_margin"] == 0.5 and seen["sopts"]["escape_band"] == 0
+    assert seen["sopts"]["replace_margin"] == 0.5       # a stage key
+    assert settings.overrides("")["escape_band"] == 0 and settings.overrides("bridge")["neckdown"] is True
 
 
 def test_stage_keys_list_every_option_the_stages_read():

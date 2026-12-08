@@ -37,6 +37,8 @@ from haslam import materials as MAT
 from haslam.excite import quantity as QT
 
 from . import feeds as FE
+from haslam.circuit.resolve import need
+
 from . import priors as PR
 from .kernels import fin_params
 from .structures import (
@@ -172,7 +174,15 @@ class _Ctx:
         its loops and decaps as 12 V does (as critical_modules.Ctx.volts and excite.dc read it)."""
         r = self.nets.get(net) or {}
         v = r.get('volts')
-        return QT.Magnitude.bound(float(v)) if v else _volts(net)
+        return QT.Magnitude.bound(float(v)) if v is not None else None
+
+    def rail_volts(self, net, what=''):
+        """A rail's magnitude, which the brief guarantees for every rail a structure names (haslam.circuit.resolve)."""
+        v = self.net_volts(net)
+        if v is None:
+            from haslam.circuit.resolve import MissingValue
+            raise MissingValue(f"{what or 'physics'}: no volts for rail {net} in the brief (a brief bug)")
+        return v
 
 
 def _is_ic(p):
@@ -310,6 +320,12 @@ def build_structures(terms):
                 terms.warnings.append(f"power_pull i2r: {type(e).__name__}: {e}")
         S.extend(bulk.values())
         S.extend(hops.values())
+    if ctx.t.knobs.distribution:
+        try:
+            from .distribution import build as _distribution
+            S.extend(_distribution(ctx, Struct))
+        except Exception as e:      # noqa: BLE001 - a bad structure must not kill the others
+            terms.warnings.append(f'distribution: {type(e).__name__}: {e}')
     try:
         groups = [s for s in specs if s.get('kind') == 'rail_group']
         S.extend(_decap_nearest(ctx, low, Struct, [s for s in specs if s.get('kind') == 'decap'], groups))
@@ -388,11 +404,12 @@ def _commutation(ctx, s, Struct):
     cls = s.get('class') or 'unknown'
     ex = s.get('excite') or {}
     vin, vin_prior = PR.cell_bus_v_in(s, ctx.net_volts)       # an inverting cell's V_in + |V_out|
-    alloc = ctx.budget(s, 'L_nH') or PR.hot_loop_budget(cls, vin, t_sw_ns=ex.get('t_sw_ns'), v_abs=PR.budget_v_abs(ex))
+    t_sw, I = need(ex, 't_sw_ns', s.get('id')), need(ex, 'I', s.get('id'))
+    alloc = ctx.budget(s, 'L_nH') or PR.hot_loop_budget(cls, vin, t_sw_ns=t_sw, v_abs=PR.budget_v_abs(ex))
     # the loop inductance at which the ring reaches the switch's absolute maximum itself (derate 1): beyond
     # it the part is outside its rating (haslam.physics.criteria; a hazard in the place report)
-    l_abs = PR.hot_loop_budget(cls, vin, t_sw_ns=ex.get('t_sw_ns'), derate=1.0, v_abs=ex.get('V_abs')).value
-    excite = PR.hot_loop_excite(cls, vin, ex.get('I'), ex.get('t_sw_ns'))
+    l_abs = PR.hot_loop_budget(cls, vin, t_sw_ns=t_sw, derate=1.0, v_abs=ex.get('V_abs')).value
+    excite = PR.hot_loop_excite(cls, vin, I, t_sw)
     return Struct(id=s.get('id') or f'cell:{bv.parts[T[1].i].ref}', kind='commutation', conf=ctx.conf(s) * pmax,
                   alloc=alloc, comps=comps, reduce='loopnet', labels=labels,
                   info=dict(cls=cls, V_in=vin, excite=excite, ownership=pmax, sw=s.get('sw'), L_abs_nH=l_abs,
@@ -631,8 +648,8 @@ def _power_path(ctx, s, Struct):
     else:
         reduce = 'single' if len(variants) == 1 else 'parallel'
     ex = s.get('excite') or {}
-    v = ex.get('V') or ctx.net_volts(s.get('rail_in')) or ctx.net_volts(s.get('rail_out')) or 5.0
-    i = ex.get('I') or 1.0
+    # the brief resolves every power path's V and I (haslam.circuit.resolve); a rail's sign does not matter here
+    v, i = abs(float(need(ex, 'V', s.get('id')))), float(need(ex, 'I', s.get('id')))
     alloc = ctx.budget(s, 'L_nH') or PR.power_path_budget(v, i)
     return Struct(id=s.get('id') or f'path:{bv.parts[T[1].i].ref}', kind='power_path', conf=ctx.conf(s), alloc=alloc,
                   comps=comps, reduce=reduce, labels=labels,
@@ -735,7 +752,7 @@ def _decap(ctx, s, Struct, pool):
     if not pp or not caps:
         return []
     groups = _cluster([(P.pad_lx[k], P.pad_ly[k]) for k in pp], 1.6)
-    vr = ctx.net_volts(rail) or 3.3
+    vr = ctx.rail_volts(rail, s.get('id'))
     alloc_pin, per_pin = ctx.decap_alloc(s, ic, vr, pp)
     pairs = _pour_pairs(ctx, rail)
     sid = s.get('id') or f'decap:{P.ref}:{rail}'
@@ -825,7 +842,7 @@ def _decap_nearest(ctx, pool, Struct, decaps=(), groups=()):
         if not pp:
             continue
         P = bv.parts[ic]
-        vr = ctx.net_volts(rail) or 3.3
+        vr = ctx.rail_volts(rail, s.get('id'))
         b, per_pin = ctx.decap_alloc(s, ic, vr, pp)
         seen = cands.setdefault(rail, {})
         for grp in _cluster([(P.pad_lx[k], P.pad_ly[k]) for k in pp], 1.6):
@@ -1117,10 +1134,9 @@ def _cell_losses(ctx, specs):
         boost = s.get('class') == 'boost'
         # the cell's excite V is its switched bus: a buck's input, but a boost's output, so a boost's input
         # voltage comes from its vin net only (unknown gives the split's default duty)
-        v_in = (ctx.net_volts(s['vin']) if s.get('vin') else None) if boost else \
-            ex.get('V') or ctx.net_volts(s.get('vin') or s.get('rail'))
+        v_in = (ctx.net_volts(s['vin']) if s.get('vin') else None) if boost else abs(float(need(ex, 'V', s.get('id'))))
         out[ctrl] = dict(v_in=v_in,
-                         v_out=ctx.net_volts(s.get('vout')), i_out=ex.get('I'), boost=boost,
+                         v_out=ctx.net_volts(s.get('vout')), i_out=need(ex, 'I', s.get('id')), boost=boost,
                          diode=rect if diode else None, inductor=ind, high=hi if ext else None,
                          low=lo if ext and lo != hi else None)
     return out

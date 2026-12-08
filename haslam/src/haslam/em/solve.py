@@ -122,6 +122,7 @@ class Operator:
     """Z = R + jw L_p as a matrix-free operator on a Network's branch currents."""
 
     _cache = {}
+    _full = {}          # the pair tables of one geometry as _kmul's (S, S, spectrum) array (_kernels)
 
     def __init__(self, net: Network):
         self.net = net
@@ -140,7 +141,7 @@ class Operator:
         """{(r, s): rfft2 of the circulant-embedded table} for the sublayers in use."""
         net, m = self.net, self.net.m
         used = list(self.used[o])
-        out, centre = {}, {}
+        out, centre, pkey = {}, {}, {}
         for a, r in enumerate(used):
             for s in used[a:]:
                 (z1, t1), (z2, t2) = net.subs[r], net.subs[s]
@@ -161,9 +162,34 @@ class Operator:
                     budget.charge("em_kernel", (2 * m.ny - 1) * (2 * m.nx - 1))   # units: kernel-table entries
                 kh, c0 = Operator._cache[key]
                 out[(r, s)] = kh
+                pkey[(r, s)] = key
                 centre[(r, s)] = centre[(s, r)] = c0      # (2 PATCH - 1)^2 table around offset 0
         self.centre = getattr(self, "centre", {})
         self.centre[o] = centre
+        # _kmul's (S, S, spectrum) array of every sublayer pair, kept once per geometry: the networks of one mesh (the
+        # evaluator's AC and DC copper) share it, and the pair tables become views into it (each table was held twice,
+        # in the pair cache and in every Operator's copy: 18 GB on a 394 x 271 mm board at 0.25 mm, now 7 GB)
+        S = len(used)
+        if S:
+            keys = dict(pkey)
+            keys.update({(q, r): k for (r, q), k in pkey.items()})
+            fkey = tuple(keys[(r, q)] for r in used for q in used)
+            Kh = Operator._full.get(fkey)
+            if Kh is None:
+                Kh = np.empty((S, S, out[(used[0], used[0])].size), complex)
+                for a, r in enumerate(used):
+                    for b, q in enumerate(used):
+                        Kh[a, b] = out[(r, q) if (r, q) in out else (q, r)].ravel()
+                Operator._full[fkey] = Kh
+            for a, r in enumerate(used):
+                for b, q in enumerate(used[a:], a):
+                    k = keys[(r, q)]
+                    kh, c0 = Operator._cache[k]
+                    if kh.base is None:              # a table of its own: from now on a view into Kh
+                        Operator._cache[k] = (Kh[a, b].reshape(kh.shape), c0)
+                    out[(r, q)] = Kh[a, b].reshape(kh.shape)
+            self._full_kh = getattr(self, "_full_kh", {})
+            self._full_kh[o] = Kh
         return out
 
     def _via_matrix(self):
@@ -188,12 +214,7 @@ class Operator:
             pos = {s: k for k, s in enumerate(used)}
             slot = np.array([pos[s] for s in f["s"]], np.int64) if len(f["s"]) else np.zeros(0, np.int64)
             S = len(used)
-            Kh = None
-            if S:
-                Kh = np.empty((S, S, self.Kh[o][(used[0], used[0])].size), complex)
-                for a, r in enumerate(used):
-                    for b, q in enumerate(used):
-                        Kh[a, b] = self.Kh[o][(r, q) if (r, q) in self.Kh[o] else (q, r)].ravel()
+            Kh = self._full_kh[o] if S else None
             self._ix[o] = (S, slot, Kh)
         return self._ix
 
@@ -370,11 +391,16 @@ class System:
         nb = self.net.n_br
         I, phi = u[:nb], u[nb:]
         zd = self.zdiag if u.ndim == 1 else self.zdiag[:, None]
-        LI = self.op.L_apply(I)
-        if self.net.Lc_off is not None:
-            LI = LI + self.net.Lc_off @ I
         D, DT = self._incidence()
-        top = self.kap * (zd * I + 1j * self.w * LI) - spmm(D, phi)
+        if self.w == 0:
+            # DC: the inductive term is j 0 L I = 0 exactly (adding it changes no bit), and its FFTs are the solve's
+            # largest arrays (20 GB at 8 right-hand sides on a 394 x 271 mm board at 0.25 mm)
+            top = self.kap * (zd * I) - spmm(D, phi)
+        else:
+            LI = self.op.L_apply(I)
+            if self.net.Lc_off is not None:
+                LI = LI + self.net.Lc_off @ I
+            top = self.kap * (zd * I + 1j * self.w * LI) - spmm(D, phi)
         bot = -spmm(DT, I)
         return np.concatenate([top, bot])
 

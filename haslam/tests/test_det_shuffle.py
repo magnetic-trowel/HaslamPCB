@@ -199,6 +199,6 @@ def test_joint_ignores_copper_order_and_uuids(partial, tmp_path):
     # windows after iteration 0 (the congestion history and unrouted spots read KiCad's DRC)
     _twins(tmp_path, partial,
            lambda i, o, w: ["haslam.joint.cli", "run", i, o, "--start", i, "--time", 150 * SCALE, "--seed", 1,
-                            "--set", "finish_min_s=20", "--set", "min_iter_s=15",
+                            "--set", "loop.finish_min_s=20", "--set", "min_iter_s=15",
                             "--workdir", w, "--keep"],
            timeout=1800 * SCALE)

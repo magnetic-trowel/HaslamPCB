@@ -996,6 +996,8 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                     log(f"power_pull: no DC plan ({type(e).__name__}: {e})")
                 inj.update((opts or {}).get("stage_feeds") or {})
                 knobs["power_feeds"] = inj
+            if setting("distribution", board_path, opts):
+                knobs["distribution"] = True
             knobs.update(terms_knobs)
             report_terms, tsrc = make_terms(board, brief, barrier=0.0, **knobs)
         except Exception as e:

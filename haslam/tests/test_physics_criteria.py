@@ -130,7 +130,8 @@ def _buck_ledger(intent, text=""):
     from haslam.excite import params as PA
     from haslam.excite.beliefs import Ledger
     brief = {"parts": {"u-1": {"ref": "U1"}},
-             "structures": [{"id": "cell:buck:U1", "class": "buck", "rail": "VIN", "vout": "+3V3", "controller": "u-1"}],
+             "structures": [{"id": "cell:buck:U1", "class": "buck", "rail": "VIN", "vout": "+3V3", "controller": "u-1",
+                             "excite": {"I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}}],
              "nets": {"VIN": {"volts": 18.0}, "+3V3": {"volts": 3.3}}}
     s = SimpleNamespace(meta={"cell": "cell:buck:U1", "cls": "buck", "bus": "VIN"}, name="cell:cell:buck:U1")
     return {s.name: PA.cell(Ledger(), s, brief, None, intent, text)}, s

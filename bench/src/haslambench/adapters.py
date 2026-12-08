@@ -38,7 +38,7 @@ from .boardfiles import (board_path, clamp_dsn_widths, copy_board, fix_dsn_unsiz
 METHOD_ENV = ("PATH", "HOME", "USER", "LOGNAME", "LANG", "LANGUAGE", "LC_*", "TZ",
               "HASLAM_HOME", "HASLAM_KICAD_WRAP", "HASLAM_KICAD_CLI", "HASLAM_KICAD_PYTHON", "HASLAM_KICAD_THREADS",
               "HASLAMQ_CPUS", "KICAD10_SYMBOL_DIR", "KICAD10_FOOTPRINT_DIR", "KICAD10_3DMODEL_DIR", "KICAD_CONFIG_HOME",
-              "APPTAINER_BIND", "HASLAM_FREEROUTING", "JAVA_TOOL_OPTIONS", "HASLAM_DRC_TIMEOUT", "HASLAM_DEADLINE",
+              "APPTAINER_BIND", "APPTAINER_NO_MOUNT", "HASLAM_FREEROUTING", "JAVA_TOOL_OPTIONS", "HASLAM_DRC_TIMEOUT", "HASLAM_DEADLINE",
               "HASLAM_STEP_CACHE", "HASLAM_STEP_CACHE_MAX_GB")
 
 
@@ -108,6 +108,13 @@ class Sandbox:
             if p.exists():
                 cmd += ["--tmpfs", str(p)]
         env = self._env(os.environ if env is None else env, method)
+        # Apptainer (KiCad's container, HASLAM_KICAD_WRAP) binds the host's /etc/resolv.conf by default, and when that
+        # is a link into /run it mounts the link's directory (/run/systemd/resolve). The jail's /run is private and shows
+        # only the file, so the mount fails ("could not mount /run/systemd/resolve: invalid argument") and no KiCad step
+        # can start. The container needs no DNS (the jail has no network by default, and KiCad never resolves names):
+        # it keeps its image's own resolv.conf.
+        nm = [x for x in env.get("APPTAINER_NO_MOUNT", "").split(",") if x]
+        env["APPTAINER_NO_MOUNT"] = ",".join(dict.fromkeys(nm + ["/etc/resolv.conf"]))
         if "HASLAM_STEP_CACHE" in env:
             Path(env["HASLAM_STEP_CACHE"]).mkdir(parents=True, exist_ok=True)
             cmd += ["--bind", env["HASLAM_STEP_CACHE"], env["HASLAM_STEP_CACHE"]]

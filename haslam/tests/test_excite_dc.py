@@ -236,15 +236,16 @@ def test_a_synchronous_cell_heats_its_controller_with_both_switches_conduction(c
 
 
 def test_copper_loss_budget_and_drop_share_the_unknown_rail_fallback():
-    """With no rail voltage known, the loss budget was 0 and the loss u 0 (perfect) whatever the copper
-    lost; it now takes the drop check's 3.3 V. A negative drop is no credit (phi clamps at 0)."""
+    """With no rail voltage known, the loss budget was 0 and the loss u 0 (perfect) whatever the copper lost. Every
+    rail now has a voltage, the brief's (haslam.circuit.resolve), and a plan without one fails loudly. A negative drop
+    is no credit (phi clamps at 0)."""
     from types import SimpleNamespace
 
     import numpy as np
 
     from haslam.excite import harm as HA
+    from haslam.circuit.resolve import MissingValue
     pl = _plan()
-    pl.volts = {}
     pl.loss_share, pl.drop_share, pl.dT_max = DC.LOSS_SHARE, DC.DROP_SHARE, DC.DT_MAX
     cv = {("dc:U2", "I_A"): 0.2, "cell:c": {"I_A": 1.0, "D": 0.6}}
     inj = DC.injections(pl, cv)
@@ -253,6 +254,9 @@ def test_copper_loss_budget_and_drop_share_the_unknown_rail_fallback():
     u, P_cu, budget = DC.observe(pl, cv, V, info)["loss"]
     assert P_cu > 0 and budget > 0 and u == pytest.approx(P_cu / budget)
     assert HA.phi(-0.5) == 0.0 and HA.phi(0.5) == 0.5
+    pl.volts = {}
+    with pytest.raises(MissingValue):
+        DC.observe(pl, cv, V, info)
 
 
 def test_a_ground_shift_is_no_negative_drop():

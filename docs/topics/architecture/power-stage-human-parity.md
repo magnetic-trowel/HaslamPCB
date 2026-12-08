@@ -1,18 +1,11 @@
 # Power-stage synthesis: plan to reach and keep human parity
 
-Scope: the development plan that takes power-stage synthesis ([power-stage-synthesis](power-stage-synthesis.md), PST1–PST9) from "beats the human on some boards" to "never worse than the human, on every converter", with what each step must show. Status 2026-12-01: **plan**, built on interim P0/P2 runs (interim numbers below, not verdicts). Not here: the architecture itself -> [power-stage-synthesis](power-stage-synthesis.md); what the evaluator computes -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md).
+Scope: the development plan that takes power-stage synthesis ([power-stage-synthesis](power-stage-synthesis.md), PST1–PST9) from "beats the human on some boards" to "never worse than the human, on every converter", with what each step must show. Status: **plan**. Not here: the architecture itself -> [power-stage-synthesis](power-stage-synthesis.md); what the evaluator computes -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md).
 Keys: human parity, never worse than the human, library dominance, chip library, leave-project-out, expert template, template retrieval, stage primitives, stage cells, constrained multi-objective Bayesian optimization, qNEHVI, SCBO, MORBO, quality diversity, MAP-Elites, SAIL, space mapping, adjoint copper sensitivity, CM drive, emission tolerance, legality contract, PST10, PST11, PST12, PST13, PST14, PST15, PST16, PST17, PST18
 
-## 1. Where things stand (interim, 2026-12-01)
+## 1. Where things stand
 
-| Run | Shows [interim] |
-|---|---|
-| P0 scoreboard, 24 of 102 S1 boards | haslam control-w48 vs human: layout watts per cell median 3.3x (40 of 58 cells above 2x), L_loop 2.6x, R_loop 4.1x; board geomean 3.28x [2.24, 5.04]; worse on overshoot 44/58, pickup 26/45, radiated 17/34 cells |
-| P2 on S2 (copper-only and joint, human boards) | where a candidate passed DRC and every limit, it beat the human: 0.48, 0.72, 0.79, 0.81, 0.82, 0.85, 0.89 x human layout watts, L_loop 0.55–0.93x |
-| P2 failures | (a) legality: moved parts lose connections (canhat, shiogw, balthazar), a new starved_thermal error rejects every qubik copper candidate; (b) emission: the ADP2384 EVAL replica (expert vendor layout) is not matched on cable CM / radiated by any of 24 DRC-clean candidates; (c) 12 of 102 S1 boards need 17–41 GB per evaluation |
-| 129 judged candidates | 12 ground vias 0.84x vs 4 vias 0.94x (median); most emission "breaches" are 0–6 % on a board-level quantity the model ranks at ±10–20 dB ([fields-emi-budget](../physics/fields-emi-budget.md)) |
-
-Reading: the physics objective works; what loses is (1) legality and connectivity, (2) emission rules experts follow and the generator does not (TI SNVA886: "do not place first-layer GND copper under the power inductor or surrounding SW", which `haslam.stage.copper` does by construction), (3) a search that samples a fixed grid instead of starting from known-good layouts.
+The stage line is research code behind the `stage_*` run settings (off by default). Its measurements are kept with the experiments that made them, not here; this page is the plan.
 
 ## 2. The parity principle
 
@@ -60,11 +53,6 @@ yardstick and against the others:
 | M2 Beyond the typical human | median ≤ 0.8x human watts and CM drive ≤ human on ≥ 80 % of cells; per-track ablation shows what each track adds |
 | M3 End to end | PST4 macro, PST9 ports, held copper, PST5 rank on place-and-route tasks: per-cell watts ≤ human median and routing guards not worse than control-w48 |
 | M4 Measured | synthesized vs human vs vendor EVM boards built and measured (efficiency, overshoot, LISN conducted EMI, near-field scan); predicted ranking matches; emission tolerance and k_dev recalibrated |
-
-## 5. Evidence pending
-
-- Corpus coverage for PST11: 404 of 14,597 corpus boards carry at least one of 23 common controllers (XL4015, MP1584, LM2596, TPS5430/54331/563200/562200, AP6320x, MP2307, MT3608, TPS61023, LMR33630/14030, SY8089, RT8059, TLV62569, TPS62130, LTC3115, MAX17501, MP2359, AOZ1282, TPS5450; part-number grep, 2026-12-01); per-controller counts, and how many are DRC-clean human layouts usable as templates, are the next count.
-- P0 on the remaining S1 boards, P2 on the last S2 jobs.
 
 ## 6. Dropped inside this line
 

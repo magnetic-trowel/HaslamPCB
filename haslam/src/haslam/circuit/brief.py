@@ -9,6 +9,9 @@
 
     python -m haslam.circuit.brief BOARD.kicad_pcb [-o brief.json] [--no-sheets]
 
+  prints the values the board does not state and the brief assumed from its parts (brief["assumptions"], with
+  the facts key that states each; haslam.circuit.resolve): answer them in the board's facts and build again.
+
 Shape (keys beyond these are additions the consumers ignore):
 - `nets`: {name: {role, subrole, volts, confidence, evidence, ...}}; role is one of ground,
   rail, switch_node, clock, high_speed, analog, rf, reset, boot, signal, no_connect; `volts`
@@ -20,6 +23,11 @@ Shape (keys beyond these are additions the consumers ignore):
   commutation_cell, decap, crystal, oscillator, connector_chain, victim, heat_source,
   thermal_victim, antenna. `budget` entries {quantity: {value, unit, class, basis}} appear only
   where the board states a budget-relevant fact; generic priors live in haslam.physics.priors.
+- `assumptions`: every value a stage reads that the board and the facts do not state, estimated from the parts
+  (haslam.circuit.resolve): subject, what, value, interval, source, basis and the facts key `fact` that states it.
+  Every rail and every net a structure names as its rail carries `volts` (an assumed one also `volts_assumed`);
+  every commutation cell's excite carries V, I, f_sw_Hz and t_sw_ns, every power path's V and I (assumed fields
+  in `excite.assumed`).
 - `diff_pairs` (with `kicad_pair` and a `rename_proposal` for names KiCad will not pair), `placement_order` (structure ids, physically decisive first), `summary`.
 
 Inputs are only what the .kicad_pcb states (names, values, footprints, lib ids, pin functions
@@ -37,6 +45,7 @@ from pathlib import Path
 from .evidence import evidence_json
 from .netlist import Netlist
 from .roles import ZDIFF, ZDIFF_SRC, cells_inverting, infer_roles
+from .resolve import need
 from .structures import EXTERNAL, find_structures
 
 SCHEMA = 'haslam.brief/1'
@@ -173,7 +182,7 @@ def _priority(s: dict) -> tuple[float, str]:
     k = s['kind']
     if k == 'commutation_cell':
         ex = s.get('excite') or {}
-        p = abs(ex.get('V') or 5.0) * (ex.get('I') or 1.0)
+        p = abs(need(ex, 'V', s['id'])) * need(ex, 'I', s['id'])
         return 100 + 10 * math.log10(1 + p), f"{s['class']} hot loop, ~{p:.1f} W switched"
     if k == 'power_path':
         p = s.get('P_W') or 0.0
@@ -211,27 +220,34 @@ def build(board, *, use_sheets: bool = True, facts=None, inverting: bool | None 
     facts: the commander's operating facts (haslam.intent.facts), applied before priorities are set. None reads
     the board's own intent file (`<board>.haslam_intent.json` beside it) when there is one; False ignores it."""
     b = _build(board, use_sheets=use_sheets, inverting=inverting)
-    if facts is False:
-        return b
-    from haslam.intent import facts as F
-    origin = "intent"
-    if facts is None:
-        doc, path = F.for_board(getattr(board, 'path', None))
-        facts, origin = F.facts_of(doc), (f"intent file {Path(path).name}" if path else "intent")
-        if doc:
-            # the intent's terms the placer prices with its own physics (haslam.intent.uses), and who reads the rest
-            from haslam.intent import uses as IU
-            b['intent_use'] = IU.table(doc, IU.placer_budgets(b, doc))
-    if not facts:
-        return b
-    F.apply(b, F.facts_of(facts), origin=origin)
+    if facts is not False:
+        from haslam.intent import facts as F
+        origin = "intent"
+        if facts is None:
+            doc, path = F.for_board(getattr(board, 'path', None))
+            facts, origin = F.facts_of(doc), (f"intent file {Path(path).name}" if path else "intent")
+            if doc:
+                # the intent's terms the placer prices with its own physics (haslam.intent.uses), and who reads the rest
+                from haslam.intent import uses as IU
+                b['intent_use'] = IU.table(doc, IU.placer_budgets(b, doc))
+        if facts:
+            F.apply(b, F.facts_of(facts), origin=origin)
+            b['summary']['rails'] = {n: d.get('volts') for n, d in b['nets'].items() if d.get('role') == 'rail'}
+    # every value a stage reads, resolved once; what the board does not state is assumed from its parts and listed
+    # (brief['assumptions'], the commander's questions before a run)
+    from .resolve import resolve
+    resolve(b)
+    _order(b)
+    return b
+
+
+def _order(b):
+    """Each structure's priority and the placement order (physically decisive first), from resolved values."""
     for s in b['structures']:
         s['priority'] = round(_priority(s)[0], 2)
     order = sorted(b['structures'], key=lambda s: (-s['priority'], s['id']))
     b['placement_order'] = [{'id': s['id'], 'priority': s['priority'], 'confidence': s['confidence']} for s in order
                             if s['kind'] not in ('thermal_victim',)]
-    b['summary']['rails'] = {n: d.get('volts') for n, d in b['nets'].items() if d.get('role') == 'rail'}
-    return b
 
 
 def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> dict:
@@ -337,8 +353,6 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
             refs = _refs_in(s)
             out = _rewrite(s, ids)
             out['members_ref'] = {ids.u.get(r, r): r.split('#')[0] for r in refs}
-            pr_, why = _priority(s)
-            out['priority'] = round(pr_, 2)
             structures.append(out)
     # ---- diff pairs
     pairs = []
@@ -350,9 +364,6 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
             d['budget'] = {'Zdiff': {'value': z, 'unit': 'ohm', 'class': 'E5', 'basis': ZDIFF_SRC[dp.interface],
                                      'interval': [round(lo, 1), round(hi, 1)]}}
         pairs.append(d)
-    order = sorted(structures, key=lambda s: (-s['priority'], s['id']))
-    placement_order = [{'id': s['id'], 'priority': s['priority'], 'confidence': s['confidence']} for s in order
-                       if s['kind'] not in ('thermal_victim',)]
     # ---- summary
     kinds = {}
     for s in structures:
@@ -380,7 +391,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
            'generator': {'module': 'haslam.circuit', 'inputs': 'names, values, footprints, lib ids, pin functions and types, '
                                                             'fields, net classes, zones (net only), schematic sheet names; no positions'},
            'nets': nets, 'parts': parts, 'structures': structures, 'diff_pairs': pairs,
-           'placement_order': placement_order, 'summary': summary}
+           'summary': summary}
     # the board's own intent file (<stem>.haslam_intent.json beside it): its placement relations, which every
     # placer stage compiles (haslam.place.relations.from_brief); a brief without them has no such key
     from haslam.intent.relations import for_brief
@@ -522,6 +533,11 @@ def main(argv=None):
         print(f"{a.out}: {s['parts']} parts, {sum(s['structures'].values())} structures {s['structures']}, {s['runtime_s']} s")
     else:
         sys.stdout.write(txt + '\n')
+    # the values the board does not state, assumed from its parts: the commander's questions before a run
+    from .resolve import questions_text
+    q = questions_text(brief)
+    if q:
+        print(q, file=sys.stderr if not a.out else sys.stdout)
     return 0
 
 

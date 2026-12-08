@@ -21,7 +21,9 @@ from __future__ import annotations
 import math
 import re
 
-from .models import C_MODULE, PKG_L, PKG_R, SW_FN, _rl, _rlc, nearest_ground
+from haslam.circuit.resolve import need
+
+from .models import C_MODULE, PKG_L, PKG_R, SW_FN, _rl, _rlc, nearest_ground, rail_v
 
 # dynamic core current and edge of IC classes (stand-ins; an IC's datasheet replaces them)
 DYNAMIC = {"mcu": (0.05, 1e-9), "fpga": (0.5, 0.5e-9), "memory": (0.1, 1e-9), "logic": (0.02, 1e-9),
@@ -66,7 +68,7 @@ def add_all(bd, brief, nl=None, intent=None):
         I_tot, tr = DYNAMIC.get(sub or ("mcu" if ref in (getattr(bd, "radios", None) or {}) else ""), DYNAMIC[""])
         for rail, v, I in core_split(bd, ref, nodes, I_tot):
             src = bd.circuit.src(f"core:{ref}:{rail}", v, nodes["g"], kind="core", ref=ref, rail=rail,
-                                 I=I, didt=I / tr, f_e=1 / (math.pi * tr), V=bd.rails.get(rail) or 3.3, f_rep=CORE_F)
+                                 I=I, didt=I / tr, f_e=1 / (math.pi * tr), V=rail_v(bd, rail, ref), f_rep=CORE_F)
             out.append(src)
     # a module (an MCU or radio board of its own, haslam.excite.models' ports): its supply current changes reach the
     # carrier at its supply pins, returning at its nearest ground pin. Its own decoupling supplies its core edges,
@@ -84,7 +86,7 @@ def add_all(bd, brief, nl=None, intent=None):
                 continue
             seen.add(ref)
             I, tr = MODULE_I, MODULE_TR
-            meta = dict(kind="core", ref=ref, rail=net, I=I, didt=I / tr, f_e=1 / (math.pi * tr), V=bd.rails.get(net) or 3.3,
+            meta = dict(kind="core", ref=ref, rail=net, I=I, didt=I / tr, f_e=1 / (math.pi * tr), V=rail_v(bd, net, ref),
                         f_rep=CORE_F)
             c = bd.circuit
             if any(e.name == f"{tok}:supply" for e in c.elems):
@@ -201,11 +203,11 @@ def _cell(bd, s, uuid):
                               f"source path) is not modelled; its switching edges are the cell's priors")
     sw, gnd, bus = s.get("sw"), s.get("gnd") or bd.ground, s.get("rail")
     ex = s.get("excite") or {}
-    I, V = ex.get("I") or 1.0, ex.get("V") or bd.rails.get(bus) or 12.0
-    t_sw = (ex.get("t_sw_ns") or 10.0) * 1e-9
+    I, V = need(ex, "I", s["id"]), need(ex, "V", s["id"])
+    t_sw = need(ex, "t_sw_ns", s["id"]) * 1e-9
     high = (s.get("class") or "") in HIGH_SIDE
     meta = dict(kind="cell", cell=s["id"], I=I, V=V, t_sw=t_sw, didt=I / t_sw, f_e=1 / (math.pi * t_sw),
-                f_sw=ex.get("f_sw_Hz"), cls=s.get("class"), sw=sw, bus=bus, gnd=gnd)
+                f_sw=need(ex, "f_sw_Hz", s["id"]), cls=s.get("class"), sw=sw, bus=bus, gnd=gnd)
     ctrl = uuid.get(s.get("controller"))
     # an integrated switch: the controller's SW pin(s) on the switch node. Not when the brief says the switches are
     # discrete (a half-bridge gate driver's HS pin sits on the switch node but carries no commutated current: taking
