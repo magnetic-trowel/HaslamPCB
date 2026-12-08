@@ -92,7 +92,11 @@ def main(argv=None):
                          "outline); default %(default)s")
     a = ap.parse_args(argv)
     t_syn = time.time()
-    modules, stage_rep = stage_modules(a)
+    try:
+        modules, stage_rep = stage_modules(a)
+    except Exception as e:      # noqa: BLE001 - a stage synthesis that fails leaves the run without stage modules
+        print(f"stages: synthesis failed, running without stage modules: {type(e).__name__}: {str(e)[-300:]}")
+        modules, stage_rep = a.modules, dict(error=f"{type(e).__name__}: {str(e)[-300:]}")
     t_syn = time.time() - t_syn
     # ---- outline hook (haslam.elastic.outline): a shrunk board becomes the input of everything below ----------
     outline_rep = None
@@ -118,6 +122,10 @@ def main(argv=None):
         plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x * a.time / plan_needs["total_s"])
     T = plan_needs["total_s"]
     clock.start_run(T)
+    if stage_rep is not None:
+        # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
+        # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
+        clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
     t0 = time.time()
     plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
                                 needs={k: plan_needs[k] for k in ("plan", "draw", "finish")})
