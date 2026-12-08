@@ -70,10 +70,12 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
-    handoff=False,         # split "need": when the first route's rounds fall below the exchange rate, its board goes on
-                           # to the finishing tries and the route keeps searching beside them in a process of its own
-                           # (haslam.budget.Branches) for the rest of its need; a strictly better route then gets its
-                           # own finishing branch. Every branch runs to its end; one judge (accept) picks the board
+    branches=1,            # concurrent lines of the run, its own counted (haslam.budget.Branches, the same setting there);
+                           # 1: off, the run is exactly the plain one. More: with split "need", when the first route's
+                           # rounds fall below the exchange rate its board goes on to the finishing tries and the route
+                           # keeps searching beside them in a process of its own for the rest of its need; a strictly
+                           # better route gets its own finishing branch. Within the job's CPUs and memory; every
+                           # branch runs to its end; one judge (accept) picks the board
     split="need",          # "need": each stage's budget from the board's size (haslam.budget.stage_need: the placer,
                            # the first route, each finishing try), never from what an earlier stage left; the run's
                            # total grows to their sum. "share": the old split of time_s (place_share, route_share,
@@ -229,6 +231,10 @@ class JointLoop:
         if rest <= 0:
             return None, None
         from haslam.budget import Branches
+        branches = Branches(branches=int(self.opts.get("branches") or 1), log=self.log)
+        if not branches.enabled:
+            self.log("handoff: no room for a second line (the job's CPUs); the route stops as planned")
+            return None, None
         rank0 = (r.get("unconnected"), r.get("errors") or 0)
         board0 = lay.board
 
@@ -240,7 +246,6 @@ class JointLoop:
                             st.route_branch(c["board"], "finish", derive_seed(seed, 0, 2), plan["route_s"],
                                             rate_per_h=plan["rate_stop_per_h"]["finish"])))
             return out
-        branches = Branches()
         cont = branches.submit(search)
         branches.hold()
         self.log(f"handoff: the route's rounds fell below the exchange rate at {rank0[0]} open; its board goes on, "
@@ -256,8 +261,8 @@ class JointLoop:
             results = []
             self.log(f"handoff: branch failed: {type(e).__name__}: {e}")
         branches.shutdown()
-        hand = dict(branches=[], delivered="main")
-        for name, res in results:
+        hand = dict(branches=[], delivered="main", **branches.stats)
+        for name, res in results or []:
             entry = dict(name=name, rank=res.get("rank"))
             hand["branches"].append(entry)
             if not res.get("board"):
@@ -329,7 +334,8 @@ class JointLoop:
         t_r = clock_now()
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
         t_route = clock_now() - t_r
-        branches, cont = self._handoff(lay, plan, seed, t_route) if plan and o.get("handoff") else (None, None)
+        branches, cont = (self._handoff(lay, plan, seed, t_route) if plan and int(o.get("branches") or 1) > 1
+                          else (None, None))
         card, fb = st.evaluate(lay, 0)
         t_iter0 = clock_now() - t
         rows.append(self._row(0, card, accepted=True, why="staged pipeline", seconds=round(t_iter0, 1),
