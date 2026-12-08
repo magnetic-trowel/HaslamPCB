@@ -28,13 +28,16 @@ import time
 
 from . import io, loop, physics
 
-# provisional needs of the elastic stages (haslam.budget.NEEDS rows: coef, feature, exponent, q) until fitted from
-# profile runs (tools/research/budget/need_fit.py on elastic's stage_s / stops): 3 s per footprint in all, the old
-# default, split as the old shares did
+# the elastic stages' needs (haslam.budget.NEEDS rows: coef, feature, exponent, q), fitted 2026-12-07 on 44 runs (22
+# sprint boards with joint tasks, 14-131 footprints, seeds 0-1) at 4x the provisional needs (3 s per footprint in all):
+# the trend from the runs whose stage stopped by itself (plan: fits / drawable / patience; draw: drawn / patience;
+# finish: closed / settled), q its 95th percentile with every run that stopped on the clock counted as at least the
+# largest natural one. Censored: the clock stopped plan in 24 of 44 runs, draw in 32, finish in 24, so these are lower
+# bounds of the natural needs (the stages rarely converge on these boards)
 ELASTIC_NEEDS = {
-    "el_plan": (1.5, "footprints", 1.0, 1.0),
-    "el_draw": (0.6, "footprints", 1.0, 1.0),
-    "el_finish": (0.9, "footprints", 1.0, 1.0),
+    "el_plan": (0.222, "footprints", 1.548, 5.35),      # natural 20
+    "el_draw": (0.04418, "footprints", 1.432, 30.0),    # natural 12
+    "el_finish": (2.954, "footprints", 0.466, 14.5),    # natural 9
 }
 
 
