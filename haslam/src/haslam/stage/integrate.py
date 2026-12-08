@@ -1495,7 +1495,8 @@ def legalize(board_path, modules, rep, workdir, log=print):
         ref = drc.run(str(bare), str(wd / f"{tag}.bare.drc.json"))
         st = _cell_struct(load(str(board_path)), cell)
         v = check(board_path, st, ref, out_json=str(wd / f"{tag}.held.drc.json"))
-        verdict = dict(as_moved=dict(ok=v["ok"], new_errors=v["new_errors"], stage_nets_open=v["stage_nets_open"]))
+        verdict = dict(as_moved=dict(ok=v["ok"], new_errors=v["new_errors"], stage_nets_open=v["stage_nets_open"],
+                                     nets_more_open=v.get("unconnected_nets")))
         if not v["ok"] and m and m.get("knobs"):
             syn = wd / f"{tag}.synth.kicad_pcb"
             _with_project(board_path, syn)
@@ -1515,7 +1516,8 @@ def legalize(board_path, modules, rep, workdir, log=print):
             shutil.copy2(bare, board_path)
             rep.setdefault("skipped", []).append(dict(cell=cell, why=["not legal as moved, nor synthesized again"],
                                                       legal=verdict))
-            log(f"stage {cell}: not legal on the placed board ({v['new_errors']}, open {v['stage_nets_open']}); "
+            log(f"stage {cell}: not legal on the placed board ({v['new_errors']}, open {v['stage_nets_open']}, "
+                f"more open than without it: {v.get('unconnected_nets')}); "
                 f"copper removed")
         else:
             h["legal"] = verdict
