@@ -628,16 +628,6 @@ class RateStop:
             return False
         (t0, o0), (t1, o1) = self.hist[-1 - FAILS], self.hist[-1]
         return (o0 - o1) < self.per_h * max(0.0, t1 - t0) / 3600.0
-
-    def round_cap(self):
-        """The most time the next round may take: what buys, at the exchange rate, what the last round bought (all the
-        open connections before any round: no round can buy more), at least one open connection. A round that costs
-        more than its gain is worth is not given the time to (siderakb ergo-snm: a finishing round of 70 min after one
-        that bought 1 open connection; at 5.0 per hour it gets 12 min). Infinite when off."""
-        if self.per_h is None:
-            return math.inf
-        gain = self.hist[-2][1] - self.hist[-1][1] if len(self.hist) >= 2 else self.hist[-1][1]
-        return max(1.0, float(gain)) / self.per_h * 3600.0
 REGION_TUBE = (2.0, 4.0)   # mm each side of an open connection's straight line: the "region" level's rip-up,
                            # wider on a second region round
 
@@ -850,7 +840,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
             dsn = rdir / "board.dsn"
             specctra.write(tree, dsn)
             translate.write_rules(plan, dsn)
-            budget = max(15.0, min((left() - reserve) * 0.5, left() - reserve - 30, rate.round_cap()))
+            budget = max(15.0, min((left() - reserve) * 0.5, left() - reserve - 30))
             from .bridge import router_settings
             grace = opts.get("router_grace", freerouting.GRACE_S)
             run = freerouting.route(dsn, rdir / "board.ses", rdir, passes=opts.get("passes") or 0,
@@ -1365,8 +1355,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
             r = lastmile.close(staged, info, plan, fills, cand, sev=sev,
                                nets=lastmile.round_robin(lastmile.open_nets(cur_rep), reached),
                                fixed=fixed, log=log, soft=soft, rip=rip, txn=not greedy, max_joins=None,
-                               deadline=clock_now() + min(rate.round_cap(),
-                                                          max(LAST_MILE_MIN_S / 2, 0.5 * (left() - LAST_MILE_MIN_S))))
+                               deadline=clock_now() + max(LAST_MILE_MIN_S / 2, 0.5 * (left() - LAST_MILE_MIN_S)))
         except Exception as e:  # noqa: BLE001 - the repaired board stays
             rec["error"] = f"{type(e).__name__}: {e}"
             if spokes and rec.get("spokes"):
@@ -1391,7 +1380,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 shutil.copy2(wd / "kicad.dsn", ldir / "kicad.dsn")
             sub = loop(input_path, cand, ldir, plan, info, dict(opts, last_mile=False, stitch_pours=False,
                                                                  fixed_uuids=sorted(fixed)),
-                       min(deadline, clock_now() + rate.round_cap()), log=log)
+                       deadline, log=log)
             rec["reroute"] = [{k: x.get(k) for k in ("round", "level", "errors", "unconnected", "kept")}
                               for x in sub.get("rounds") or []]
         d = Path(sub.get("drc_dir") or ldir / "drc")   # a reroute ends with its DRC of cand: no second one
