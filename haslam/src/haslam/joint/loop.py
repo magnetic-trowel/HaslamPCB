@@ -69,6 +69,10 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    handoff=False,         # split "need": when the first route's rounds fall below the exchange rate, its board goes on
+                           # to the finishing tries and the route keeps searching beside them in a process of its own
+                           # (haslam.budget.Branches) for the rest of its need; a strictly better route then gets its
+                           # own finishing branch. Every branch runs to its end; one judge (accept) picks the board
     split="need",          # "need": each stage's budget from the board's size (haslam.budget.stage_need: the placer,
                            # the first route, each finishing try), never from what an earlier stage left; the run's
                            # total grows to their sum. "share": the old split of time_s (place_share, route_share,
@@ -209,6 +213,75 @@ class JointLoop:
             blk["packages"], blk["packages_iter"] = pk
         return dict(blocked=blk, blocked_note=note)
 
+    # ------------------------------------------------------------------ handoff
+    def _handoff(self, lay, plan, seed, t_route):
+        """Split "need", handoff on: when the first route's rounds stopped below the exchange rate, start the route's
+        continued search on its board beside the stages after it (a process of its own, the rest of the route's need,
+        no rate stop); when it ends strictly better at the route stage's own rank (open connections, then DRC errors),
+        a finishing branch starts from it at once. The caller's stages hold one CPU slot while they run."""
+        st = self.stages
+        r = (lay.info or {}).get("route") or {}
+        if ((r.get("stops") or {}).get("repair") != "below exchange rate" or lay.crit or not hasattr(st, "route_branch")
+                or r.get("unconnected") is None):
+            return None, None
+        rest = plan["route_s"] - t_route
+        if rest <= 0:
+            return None, None
+        from haslam.budget import Branches
+        rank0 = (r.get("unconnected"), r.get("errors") or 0)
+        board0 = lay.board
+
+        def search():
+            c = st.route_branch(board0, "route", derive_seed(seed, 0, 1), rest, rate_per_h=0)
+            out = [("route continued", c)]
+            if c["rank"] is not None and tuple(x or 0 for x in c["rank"]) < rank0:
+                out.append(("finish of the continued route",
+                            st.route_branch(c["board"], "finish", derive_seed(seed, 0, 2), plan["route_s"],
+                                            rate_per_h=plan["rate_stop_per_h"]["finish"])))
+            return out
+        branches = Branches()
+        cont = branches.submit(search)
+        branches.hold()
+        self.log(f"handoff: the route's rounds fell below the exchange rate at {rank0[0]} open; its board goes on, "
+                 f"the route keeps searching beside it ({rest:.0f}s, {branches.slots} slot(s))")
+        return branches, cont
+
+    def _judge_branches(self, branches, cont, best, best_card, best_fb, best_it, it, rows, output, rep):
+        """Every branch ran to its end: each board is judged by the loop's one rule (accept), like any candidate."""
+        branches.release()
+        try:
+            results = cont.result()
+        except Exception as e:  # noqa: BLE001 - the main line's board stands
+            results = []
+            self.log(f"handoff: branch failed: {type(e).__name__}: {e}")
+        branches.shutdown()
+        hand = dict(branches=[], delivered="main")
+        for name, res in results:
+            entry = dict(name=name, rank=res.get("rank"))
+            hand["branches"].append(entry)
+            if not res.get("board"):
+                continue
+            it += 1
+            import copy
+            cand = copy.copy(best)            # the incumbent's layout with the branch's board (no critical copper)
+            cand.board, cand.info = res["board"], dict(route=res.get("report") or {})
+            try:
+                card, fb = self.stages.evaluate(cand, it)
+                keep, why = accept(best_card, card, eff_tiebreak=bool(self.opts["eff_tiebreak"]))
+            except Exception as e:  # noqa: BLE001
+                card, fb, keep, why = None, None, False, f"error: {type(e).__name__}: {e}"
+            entry.update(kept=keep, why=why)
+            rows.append(self._row(it, card, branch=name, accepted=keep, why=why, seconds=0.0) if card is not None
+                        else dict(iter=it, branch=name, accepted=False, why=why))
+            self.log(f"handoff: {name}: {getattr(card, 'unconnected', '?')} unconnected, "
+                     f"{getattr(card, 'errors', '?')} errors -> {'kept' if keep else 'not better'} ({why})")
+            if keep:
+                best, best_card, best_fb, best_it = cand, card, fb, it
+                hand["delivered"] = name
+                self._save(self.stages, best, output, rep)
+        rep["handoff"] = hand
+        return best, best_card, best_fb, best_it, it
+
     # ------------------------------------------------------------------ run
     def run(self, output, time_s=900.0, seed=0, start=None):
         """start: an already placed board path (skip the placer), else the stages place."""
@@ -252,7 +325,10 @@ class JointLoop:
             route_s = max(30.0, min(o["route_share"] * left0, 0.9 * left()))
         if plan:
             route_s = plan["route_s"]
+        t_r = clock_now()
         lay = st.route(lay, 0, seed=seed, time_s=route_s)
+        t_route = clock_now() - t_r
+        branches, cont = self._handoff(lay, plan, seed, t_route) if plan and o.get("handoff") else (None, None)
         card, fb = st.evaluate(lay, 0)
         t_iter0 = clock_now() - t
         rows.append(self._row(0, card, accepted=True, why="staged pipeline", seconds=round(t_iter0, 1),
@@ -419,6 +495,9 @@ class JointLoop:
         # spent, e.g. an iteration 0 that overran), lastmile.close on its open nets for at least
         # last_mile_min_s, however late (it may use the write reserve; OUTPUT already holds the
         # incumbent). The first route skipped its last mile only because a finish follows.
+        if cont is not None:
+            best, best_card, best_fb, best_it, it = self._judge_branches(branches, cont, best, best_card, best_fb,
+                                                                       best_it, it, rows, output, rep)
         nets = sorted({n for sp in unrouted_spots(best_fb.get("drc") or {}) for n in sp.nets})
         if (o["finish"] and not finished and not best_card.clean and nets and best_card.checked.get("drc", True)
                 and hasattr(st, "close_open")):

@@ -954,6 +954,37 @@ class HaslamStages:
                                  blocked=brep.get("blocked"))
         return new
 
+    def route_branch(self, board, tag, seed, time_s, rate_per_h=None):
+        """One bridge pass (repair rounds until no round improves, then the last mile) over the routed `board`, in a
+        process of its own (haslam.route.cli route: its own counted clock, so branches never spend each other's budget):
+        a route stage that keeps searching beside the stage after it, or a downstream stage on a better board (the
+        loop's handoff). Returns dict(board, rank, report): rank is the route stage's own (open connections, DRC errors)
+        from its final DRC, None when no board came back."""
+        import subprocess
+        d = self.wd / f"branch-{tag}"
+        d.mkdir(parents=True, exist_ok=True)
+        inp, out, rep_f = d / "in.kicad_pcb", d / "out.kicad_pcb", d / "report.json"
+        shutil.copy2(board, inp)
+        _project(self.input, inp)
+        argv = [sys.executable, "-m", "haslam.route.cli", "route", str(inp), str(out), "--seed", str(int(seed)),
+                "--time", f"{float(time_s):.1f}", "--rounds", "auto", "--last-mile", "--no-finish", "--no-blocked",
+                "--report", str(rep_f), "--set", f"bridge.rate_stop_per_h={float(rate_per_h or 0)}"]
+        if getattr(self, "router_share", None):
+            argv += ["--set", f"bridge.router_share={float(self.router_share)}"]
+        with open(d / "log.txt", "w") as logf:
+            subprocess.run(argv, cwd=str(d), stdout=logf, stderr=subprocess.STDOUT, check=False)
+        rep = {}
+        try:
+            rep = json.loads(rep_f.read_text())
+        except (OSError, ValueError):
+            pass
+        if not out.exists():
+            return dict(board=None, rank=None, report=rep)
+        _project(self.input, out)
+        fin = ((rep.get("repair") or {}).get("final") or rep.get("drc") or {})
+        rank = (fin.get("unconnected"), fin.get("errors")) if fin.get("unconnected") is not None else None
+        return dict(board=str(out), rank=rank, report=rep)
+
     def route(self, lay, it, seed, time_s, finish=False, nets=None, _stage=None):
         """The bridge around everything already on lay.board (locked) and the guards. A
         window (it > 0) goes to the incremental router; `finish`: the full bridge with its
