@@ -1034,8 +1034,11 @@ class HaslamStages:
                 bopts.update(router_share=float(self.router_share))
             rates = getattr(self, "rate_stop_per_h", None)
             if rates:
-                # the rounds stop below what the run's next use of the time buys (haslam.budget.EXCHANGE)
-                bopts.update(rate_stop_per_h=float(rates["finish" if finish else "route"]))
+                # the rounds stop below what the run's next use of the time buys (haslam.budget.EXCHANGE), but only
+                # once the stage has had the time the old split gave it (the plan's floor)
+                kind = "finish" if finish else "route"
+                bopts.update(rate_stop_per_h=float(rates[kind]),
+                             rate_free_s=float((getattr(self, "rate_free_s", None) or {}).get(kind) or 0.0))
             if finish:
                 # the finishing stage: repair rounds until they stop improving, then the last
                 # mile (haslam.route.lastmile: grid joins with negotiated rip-up)

@@ -67,7 +67,8 @@ def _need_time(a):
     finish = bool(sets.get("finish", not a.no_finish))
     try:
         return max(float(a.time), need_plan(a.input, finish=finish,
-                                             release=bool(sets.get("finish_release", True)))["total_s"])
+                                             release=bool(sets.get("finish_release", True)), time_s=float(a.time),
+                                             opts=sets)["total_s"])
     except Exception:  # noqa: BLE001 - run() reports an unreadable board
         return float(a.time)
 

@@ -473,6 +473,8 @@ def test_need_budgets_come_from_the_board_not_from_what_is_left(tmp_path):
     plan = need_plan(p)
     assert plan["place_s"] == pytest.approx(B.stage_need("place", size))
     assert plan["route_s"] == pytest.approx(B.stage_need("router", size) + B.stage_need("repair", size))
+    assert plan == need_plan(p, time_s=0)          # no time_s: no floor
+    assert plan["finish_s"] == pytest.approx(plan["route_s"])
     assert plan["total_s"] == pytest.approx(plan["place_s"] + 3 * plan["route_s"])
     st = SizedStages(p, finisher=False)
     st.releasable = True
@@ -697,3 +699,35 @@ def test_round_cap_gives_a_round_only_what_its_gain_is_worth(monkeypatch):
     r.note(13)                                                  # bought nothing: still one open's worth
     assert r.round_cap() == pytest.approx(3600 / 5.0)
     assert RP.RateStop(None, 10).round_cap() == math.inf
+
+
+def test_need_never_gives_a_stage_less_than_the_old_split(tmp_path):
+    """The floor: on a small board the fitted need is below what the old split of time_s gave; each stage then gets the
+    old allocation, the router the bridge's own share, and the rate stop leaves that time alone (hasanberkdasar: the
+    router got 8.3 s against 89 s, and an open the old repair rounds closed stayed open)."""
+    from haslam.joint.loop import need_plan, DEFAULTS
+    p = _board(tmp_path, 40, 20)
+    T = 900.0
+    plan = need_plan(p, time_s=T)
+    reserve = max(DEFAULTS["reserve"], 0.04 * T)
+    place_old = DEFAULTS["place_share"] * T
+    route_old = DEFAULTS["route_share"] * (T - reserve - place_old)
+    assert plan["route_s"] == pytest.approx(route_old) and plan["router_share"] is None
+    assert plan["place_s"] >= place_old and plan["floor_s"]["route"] == pytest.approx(route_old)
+    assert plan["finish_s"] >= plan["floor_s"]["finish"] > 0
+    big = need_plan(_board(tmp_path, 900, 90), time_s=T)
+    assert big["route_s"] > big["floor_s"]["route"] and big["router_share"] is not None
+
+
+def test_rate_stop_leaves_the_floor_alone(monkeypatch):
+    """Before the stage's floor is spent the rate stop neither stops the rounds nor caps a round below the time left."""
+    import haslam.route.repair as RP
+    t = [0.0]
+    monkeypatch.setattr(RP, "clock_now", lambda: t[0])
+    r = RP.RateStop(16.6, 2, free_until=1000.0)
+    for x in (100.0, 200.0, 300.0):
+        t[0] = x
+        assert not r.note(2)                     # nothing closed, but inside the floor
+    assert r.round_cap() == pytest.approx(700.0)  # at least the floor's rest
+    t[0] = 1200.0
+    assert r.note(2)                              # past the floor: two rounds closed nothing
