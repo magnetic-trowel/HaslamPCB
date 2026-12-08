@@ -25,3 +25,27 @@ def test_the_default_flow_is_delivered_only_when_kicad_finds_it_cleaner():
     assert not cli.cleaner(dict(unconnected=1, errors=0), held)              # the default flow is no cleaner
     assert not cli.cleaner(dict(unconnected=3, errors=0), held)              # nor worse: the held board stays
     assert not cli.cleaner(dict(error="KiCad did not run"), held)
+
+
+def test_a_default_check_that_cannot_run_falls_back_to_the_default_runs_own_counts(tmp_path, monkeypatch):
+    """Past this process's wall deadline the default board's DRC got 0.01 s and failed; a failed check counted as the
+    worst board, so an unclean held board was delivered (buildacubesat r12b-s1). The default run's own final counts
+    stand in."""
+    import json
+    import subprocess
+    from types import SimpleNamespace as NS
+    out = tmp_path / "out.kicad_pcb"
+
+    def fake_run(args, **kw):
+        alt = args[args.index("run") + 2]
+        rep = args[args.index("--report") + 1]
+        open(alt, "w").write("(kicad_pcb)")
+        json.dump(dict(final=dict(unconnected=1, errors=1, errors_by_type={"copper_edge_clearance": 1})), open(rep, "w"))
+        return NS(returncode=0, stderr="")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(cli, "kicad_check", lambda *a, **k: dict(error="DrcError: DRC timed out after 0.01s"))
+    a = NS(argv=["run", "in.kicad_pcb", str(out), "--report", "r.json", "--workdir", "w"], output=str(out),
+           input="in.kicad_pcb")
+    got = cli._default_flow(a, out, tmp_path / "work")
+    assert got["ok"] and got["check"]["unconnected"] == 1 and got["check"]["errors"] == 1
+    assert cli.cleaner(got["check"], dict(unconnected=4, errors=1))

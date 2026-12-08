@@ -210,7 +210,16 @@ def _default_flow(a, out, wd):
         return dict(ok=False, error=f"{type(e).__name__}: {e}")
     if not alt_out.exists():
         return dict(ok=False, error=f"no output (exit {r.returncode}): {(r.stderr or '')[-300:]}", report=rep)
-    return dict(ok=True, output=str(alt_out), report=rep, check=kicad_check(alt_out, a.input, alt_wd / "check"))
+    chk = kicad_check(alt_out, a.input, alt_wd / "check")
+    if chk.get("error") and isinstance(rep.get("final"), dict) and rep["final"].get("unconnected") is not None:
+        # this process is past its own wall deadline by the time the default flow's process ends (a DRC then gets
+        # 0.01 s and fails); a failed check counted as the worst board and delivered an unclean held board by default.
+        # The default flow's own run judged its board with KiCad: its final counts stand in
+        fin = rep["final"]
+        chk = dict(unconnected=fin.get("unconnected"), errors=fin.get("errors"),
+                   errors_by_type=fin.get("errors_by_type") or {}, source="the default flow's own final check",
+                   check_error=chk["error"])
+    return dict(ok=True, output=str(alt_out), report=rep, check=chk)
 
 
 def default_argv(argv, output, alt_out, alt_rep, alt_wd):
