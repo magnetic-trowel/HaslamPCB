@@ -316,6 +316,8 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
     freqs = np.geomspace(0.5 * f_lo, 2 * f_hi, n)
     rails = [r for r in bd.rails if loads.get(r)]
     Zs = sweep(c, rails, freqs)
+    # rails whose voltage the brief assumed (haslam.circuit.resolve): a finding on one says which question settles it
+    v_assumed = {n: d["volts_assumed"]["fact"] for n, d in (brief.get("nets") or {}).items() if d.get("volts_assumed")}
     band = (freqs >= f_lo) & (freqs <= f_hi)
     zts = {r: RIPPLE * abs(bd.rails[r]) / sum(x[1] for x in loads[r]) for r in rails if bd.rails.get(r)}
     probe = [sweep(screen_circuit(bd, loops, planes, supply_scale=k)[0] if k != "damped" else
@@ -360,6 +362,8 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
         objs = [r] + rec["loads"][:4] + rec["caps"][:6]
         common = dict(V=V, I_A=round(I, 4), I_source="assumed (pin-count prior)", ripple=RIPPLE,
                       Z_t_ohm=round(zt, 5), stage=stage)
+        if r in v_assumed:
+            rec["V_assumed"] = common["V_assumed"] = v_assumed[r]
         if rec["finding"] in ("board", "no_capacitor"):
             # warn: over the tolerated peak whatever the supply stand-in, on a rail the board decouples, and
             # not the inductive top of the band, which the place terms' decap budget already prices
@@ -382,6 +386,7 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
                 f"Rail {r}'s PDN impedance reaches {ratio:.2g}x its target ({Zw * 1e3:.3g} vs {zt * 1e3:.3g} mOhm) "
                 f"at {f / 1e6:.3g} MHz ({'an anti-resonance, Q ' + format(at_peak['Q'], '.2g') if at_peak else shape}"
                 f"); the target assumes a {I * 1e3:.0f} mA transient"
+                + (f" on an assumed {abs(V):.3g} V ({v_assumed[r]})" if r in v_assumed else "")
                 + (f"; with the supply's stand-in halved, doubled or damped to Z_t it is {lo_ratio:.2g}x"
                    if lo_ratio < ratio * 0.8 else "")
                 + ("; no capacitor on the rail: a load that decouples itself, or a sense pin, needs none"

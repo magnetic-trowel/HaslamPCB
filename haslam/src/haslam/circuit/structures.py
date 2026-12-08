@@ -576,6 +576,13 @@ def _gnd_pins(b: _B, ic: str, suffix: str = '', token: str = ''):
     return gp or pins
 
 
+def integrated_t_sw(V_):
+    """(t_sw ns, basis) of an integrated converter's switch edge by its bus voltage: class defaults, faster switches
+    below 24 V (low-voltage integrated FETs) than above."""
+    t_sw = 2.0 if abs(V_) <= 24 else 5.0
+    return t_sw, f"t_sw = {t_sw:g} ns, class default for an integrated converter at {abs(V_):g} V"
+
+
 def _excite(b: _B, ctrl, L, V_, kind):
     """E5 estimates of the switched voltage, current and edge time, with their basis."""
     basis = []
@@ -608,9 +615,11 @@ def _excite(b: _B, ctrl, L, V_, kind):
         gan = ctrl and re.search(r'EPC|GaN|LMG', text)
         t_sw = 1.0 if gan else 15.0
         basis.append(f"t_sw = {t_sw:g} ns, class default for a {'GaN' if gan else 'discrete Si MOSFET'} half-bridge")
+    elif V_ is not None:
+        t_sw, why = integrated_t_sw(V_)
+        basis.append(why)
     else:
-        t_sw = 2.0 if (V_ or 5) <= 24 else 5.0
-        basis.append(f"t_sw = {t_sw:g} ns, class default for an integrated converter at {V_ or '?'} V")
+        t_sw = None                    # by its bus voltage, once haslam.circuit.resolve has resolved that
     if V_ is None:
         basis.append('V unknown: the rail has no voltage in its name or part numbers')
     # the switch's absolute maximum from the curated part table (each entry cites its datasheet): the

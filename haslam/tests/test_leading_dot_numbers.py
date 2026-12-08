@@ -43,7 +43,9 @@ def test_source_rating_inductor(value, amps):
 @pytest.mark.parametrize('net,volts', [('+.8V', 0.8), ('VDD_.9V', 0.9), ('+1.8V', 1.8), ('3V3', 3.3)])
 def test_net_volts(net, volts):
     assert B._volts(net) == pytest.approx(volts)
-    assert CM.Ctx.volts(NS(nets={}), net) == pytest.approx(volts)
+    # the router reads the brief's volts (which read the name, haslam.circuit.roles); it parses no names itself
+    assert CM.Ctx.volts(NS(nets={net: {"volts": volts}}), net) == pytest.approx(volts)
+    assert CM.Ctx.volts(NS(nets={}), net) is None
 
 
 def test_stated_load_capacitance():

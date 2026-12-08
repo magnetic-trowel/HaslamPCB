@@ -10,9 +10,12 @@ from haslam.excite import params as PA
 from haslam.excite.beliefs import Ledger
 from haslam.physics import criteria as CR
 
+OP = {"I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}
+
 
 def _bus(intent=None, text=""):
-    brief = {"structures": [{"id": "cell:buck:U1", "class": "buck", "rail": "VIN"}], "nets": {}}
+    # a cell with every operating value but its bus voltage stated (a resolved brief always carries f_sw and I)
+    brief = {"structures": [{"id": "cell:buck:U1", "class": "buck", "rail": "VIN", "excite": OP}], "nets": {}}
     s = SimpleNamespace(meta={"cell": "cell:buck:U1", "cls": "buck", "bus": "VIN"}, name="cell:buck:U1")
     return PA.cell(Ledger(), s, brief, None, intent, text)
 
@@ -42,11 +45,12 @@ def test_an_unknown_bus_without_a_rating_keeps_the_class_prior():
 def test_a_buck_whose_output_reads_above_its_input_has_its_typical_duty_clipped(four_switch, vi, vo):
     # a 4-switch buck leg in its boost region (or rails that read V_out >= V_in): D = V_out / V_in is clipped
     # to [0.02, 0.98] at its typical as at its ends (the typical read 1.25 against lo 0.98 at 5 V -> 6.25 V)
-    st = {"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT"}
+    st = {"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT", "excite": OP}
     sts = [st]
     if four_switch:
         st.update(topology="buck_boost_4switch", controller="U1")
-        sts.append({"id": "c2", "class": "boost", "rail": "OUT", "topology": "buck_boost_4switch", "controller": "U1"})
+        sts.append({"id": "c2", "class": "boost", "rail": "OUT", "topology": "buck_boost_4switch", "controller": "U1",
+                    "excite": OP})
     brief = {"structures": sts, "nets": {"BUS": {"volts": vi}, "OUT": {"volts": vo}}}
     s = SimpleNamespace(meta={"cell": "c1", "cls": "buck", "bus": "BUS"}, name="c1")
     D = PA.cell(Ledger(), s, brief, None, None, "")["D"]
@@ -55,7 +59,7 @@ def test_a_buck_whose_output_reads_above_its_input_has_its_typical_duty_clipped(
 
 
 def test_a_buck_below_its_input_keeps_its_duty():
-    brief = {"structures": [{"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT"}],
+    brief = {"structures": [{"id": "c1", "class": "buck", "rail": "BUS", "vout": "OUT", "excite": OP}],
              "nets": {"BUS": {"volts": 12.0}, "OUT": {"volts": 5.0}}}
     s = SimpleNamespace(meta={"cell": "c1", "cls": "buck", "bus": "BUS"}, name="c1")
     D = PA.cell(Ledger(), s, brief, None, None, "")["D"]

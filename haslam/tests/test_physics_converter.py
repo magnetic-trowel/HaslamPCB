@@ -73,7 +73,9 @@ def test_intent_override_and_legacy_current():
 
 
 def _boost_cell(intent):
-    brief = {"structures": [{"id": "cell:boost:U1", "class": "boost", "vin": "VBAT", "rail": "+5V", "vout": "+5V"}],
+    # a resolved brief's cell carries its operating values (haslam.circuit.resolve); the evaluator reads V off its rails
+    brief = {"structures": [{"id": "cell:boost:U1", "class": "boost", "vin": "VBAT", "rail": "+5V", "vout": "+5V",
+                             "excite": {"I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}}],
              "nets": {"VBAT": {"volts": 3.7}, "+5V": {"volts": 5.0}}}
     s = SimpleNamespace(meta={"cell": "cell:boost:U1", "cls": "boost", "bus": "+5V"}, name="cell:boost:U1")
     L = Ledger()
@@ -191,7 +193,7 @@ def test_the_router_classifies_a_cell_by_its_rails_signs():
 def _duty_without_intent(cls, Vbus, Vother):
     """The no-intent duty of a cell: its bus Vbus (a buck's input, a boost's output) and its other rail."""
     other = "vout" if cls == "buck" else "vin"
-    brief = {"structures": [{"id": "c1", "class": cls, "rail": "BUS", other: "OTHER"}],
+    brief = {"structures": [{"id": "c1", "class": cls, "rail": "BUS", other: "OTHER", "excite": {"I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}}],
              "nets": {n: {"volts": v, "volts_belief": {"interval": sorted((0.95 * v, 1.05 * v))}}
                       for n, v in (("BUS", Vbus), ("OTHER", Vother))}}
     s = SimpleNamespace(meta={"cell": "c1", "cls": cls, "bus": "BUS"}, name="c1")

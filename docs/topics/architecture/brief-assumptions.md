@@ -1,0 +1,60 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Brief assumptions: every circuit value resolved once, before the run
+
+Scope: how the physics brief gives every circuit value a stage reads a number, what it assumes when the board does
+not state one, and how the commander's facts replace those assumptions. Not here: the facts file format ->
+[intent-driven-objectives](intent-driven-objectives.md) and `haslam/src/haslam/intent/facts.py`; the evaluator's
+own corner intervals and questions -> [functional-evaluator](functional-evaluator.md).
+Keys: assumptions, fixed_default, FIXED DEFAULT, assumed, resolve, bound, V_IN_TYP, haslam.circuit.resolve, need, MissingValue, volts_assumed, excite.assumed,
+questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, no fallbacks
+
+## The rule
+
+1. The brief (`haslam.circuit.brief.build`, netlist and parts only, before placement) is the one place that resolves
+   circuit values. `haslam.circuit.resolve.resolve` runs at its end, after the facts are applied.
+2. It guarantees these values (never `None`):
+
+   | where | values |
+   |---|---|
+   | `nets[n]` for every rail and every net a structure names as `rail`, `rail_in`, `rail_out`, `vin`, `vout` | `volts` |
+   | commutation cell `excite` | `V`, `I`, `f_sw_Hz`, `t_sw_ns` |
+   | power path `excite` | `V`, `I` |
+
+3. A value the board states (net name, regulator part number, divider, battery chemistry) or the facts state
+   stands. Every other value is estimated from the parts and marked: a net's `volts_assumed`, a structure's
+   `excite.assumed[field]`, each `{source, basis, interval, fact}`.
+4. `brief["assumptions"]` lists them once: subject, what, value, interval, source (`part_table`, `derived`,
+   `prior`), basis, and `fact`, the facts key that states it (`nets.<n>.V_V`, `cells.<id>.I_A`,
+   `parts.<ref>.f_sw_Hz`, `cells.<id>.t_i_s`, `nets.<rail_out>.I_A` for a power path). A prior is a fixed
+   default, not read from this board's parts (a class value such as the 12 V converter input or an f_sw by
+   converter kind, or a cell's current as 0.6 x its weakest rating): its row has `fixed_default: true`, its basis
+   starts "FIXED DEFAULT, not derived from this board's parts", and priors come first.
+   `python -m haslam.circuit.brief BOARD` prints them: the commander's questions before a run.
+5. The commander answers in the board's facts (`<board>.haslam_intent.json`, section `facts`, or `--facts`). The
+   brief is built again; a stated value always wins and leaves the list.
+6. Stages read the brief and keep no defaults (`need(d, key)` raises `MissingValue`: a brief bug, caught by tests).
+   Placement-dependent quantities (loop inductance, copper loss) are computed by the stages, never asked.
+7. An assumption's typical is central, not a bound. A stage that must be safe over it reads the end that is worst for
+   it (`bound(d, key, 'lo'|'hi')`): the router sizes a converter's input copper at the low end of an assumed input
+   voltage (the most current).
+
+## How a missing value is estimated
+
+| value | order (first that applies) |
+|---|---|
+| a converter's bus volts | the class prior of converter inputs `V_IN_TYP` 12 V within `V_IN_RANGE` 3.3-48 V (the evaluator's), capped at its switch rating / `RATING_MARGIN` and by what the board bounds the bus to |
+| a power path's end | the other end's volts (a pass element does not change the voltage) |
+| any other rail | the interval the board bounds it to (lowest capacitor rating on it, an unknown battery pack; `roles._rail_voltage`), else the span of the board's stated rails, else `VOLTS_FLOOR`-`VOLTS_SELV` 0.8-60 V; typical = geometric mean |
+| a cell's I | `I_SHARE` 0.6 (0.15-1) x its weakest known rating: inductor value, switcher table, part table `I_out_max_A`, else the controller's class prior by package (`excite.loads.CLASS_A`, datasheet library) |
+| a cell's f_sw | part table, switcher table, else `F_SW_PRIOR` by kind: motor driver 20 kHz (1-100k), discrete half bridge 100 kHz (20-500k), integrated converter 1 MHz (0.3-3M) |
+| a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind within the evaluator's class range `excite.params.T_I` |
+| a power path's I | its pass elements' ratings and dissipation (`structures._path_current`) |
+
+## Open questions
+
+- The evaluator still keeps richer estimators of its own for a cell's current (`excite.loads.stage_default`, the
+  stage's role x weakest rating) and its edge (`excite.params.T_I` geometric mean); the brief's I and t_sw differ
+  from them where the board states neither. One estimator, in the brief, is the target.
+- Per-part supply currents (`route.critical_rails` class priors `IC_A`, the DC plan's class loads), heat-source
+  dissipation priors (`physics.priors.source_power_prior`) and switch `V_abs` are not yet brief-resolved values.

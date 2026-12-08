@@ -276,6 +276,7 @@ def apply(brief, facts, origin="intent"):
     stated = {n for n, d in (facts.get("nets") or {}).items() if "V_V" in d and n in nets}
     for p in [s for s in brief.get("structures") or [] if s.get("kind") == "power_path"]:
         _path_volts(p, nets, stated, before, rec, origin)
+        _path_current(p, facts.get("nets") or {}, rec, origin)
     for s in cells:
         ctrl = ref_of.get(s.get("controller"))
         merged = {k: v for k, v in ((facts.get("parts") or {}).get(ctrl) or {}).items() if k in PART_CELL_KEYS}
@@ -508,6 +509,22 @@ def _path_volts(p, nets, stated, before, rec, origin):
                                       + (f" (replaces {was:g} V)" if was is not None else ""))
 
 
+def _path_current(p, fn, rec, origin):
+    """A power path's current (excite I, from its pass elements' ratings when the brief was built) from its output
+    rail's stated current, nets.<rail_out>.I_A: the path carries the rail's whole current (haslam.circuit.resolve
+    asks for it by that key)."""
+    d = fn.get(p.get("rail_out")) or {}
+    if "I_A" not in d:
+        return
+    typ, lo, hi = interval(d["I_A"], f"nets.{p.get('rail_out')}.I_A")
+    ex = p.setdefault("excite", {})
+    rec["applied"].append(dict(what=f"{p['id']}.excite.I", value=typ, was=ex.get("I"), interval=[lo, hi],
+                               via=f"nets.{p.get('rail_out')}.I_A"))
+    ex["I"] = typ
+    ex.setdefault("interval", {})["I"] = [lo, hi]
+    ex.setdefault("basis", []).append(f"I = {typ:g} [{lo:g}, {hi:g}] A, the current of {p.get('rail_out')} from the {origin}")
+
+
 def _cell_operating_volts(s, merged, rec, origin):
     """A cell's switched voltage (excite V) from its stated operating point: a buck's or half bridge's V_in_V, a
     boost's V_out_V, an inverting buck-boost's V_in_V + |V_out_V| (as haslam.excite.params.cell reads it). True when
@@ -538,14 +555,20 @@ def _cell_operating_volts(s, merged, rec, origin):
 
 
 def _cell_bus_volts(s, nets, stated, rec, origin):
-    """A cell's switched voltage (excite V) from its bus rail: a buck's or half bridge's rail, else its vout or
-    rail. A bus whose volts the facts state sets it even over a value read from the rail's name or a divider
+    """A cell's switched voltage (excite V) from its bus rail (haslam.circuit.resolve._cell_bus; an inverting
+    buck-boost's V_in + |V_out|). A bus whose volts the facts state sets it even over a value read from the rail's name or a divider
     (stated facts win over name guesses: the placer, the router and the evaluator's observers price the cell
     at it); a bus without a stated voltage only fills an unknown V. The replaced value and its basis are
     recorded."""
     ex = s.setdefault("excite", {})
-    bus = s.get("rail") if s.get("class") in ("buck", "half_bridge") else s.get("vout") or s.get("rail")
+    from haslam.circuit.resolve import _cell_bus
+    bus = _cell_bus(s)              # its rail, as the evaluator reads it (a boost's output, a buck's input)
     v = (nets.get(bus) or {}).get("volts")
+    if v and s.get("class") == "inverting" and s.get("topology") != "inverting_buck":
+        vo = (nets.get(s.get("vout")) or {}).get("volts")
+        if vo is None:
+            return
+        v = abs(v) + abs(vo)        # an inverting buck-boost's switch swings V_in + |V_out|
     if not v or (ex.get("V") is not None and bus not in stated) or ex.get("V") == abs(v):
         return
     was = ex.get("V")

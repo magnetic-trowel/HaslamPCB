@@ -105,7 +105,8 @@ def test_a_negative_bus_switch_node_takes_as_long_to_swing_as_the_positive_one()
 
     def t_v(V):
         iv = sorted((0.95 * V, 1.05 * V))
-        brief = {"structures": [{"id": "cell:hb:U1", "class": "half_bridge", "rail": "BUS"}],
+        brief = {"structures": [{"id": "cell:hb:U1", "class": "half_bridge", "rail": "BUS",
+                                 "excite": {"V": abs(V), "I": 1.0, "f_sw_Hz": 1e5, "t_sw_ns": 15.0}}],
                  "nets": {"BUS": {"volts": V, "volts_belief": {"interval": iv}}}}
         s = SimpleNamespace(meta={"cell": "cell:hb:U1", "cls": "half_bridge", "bus": "BUS"}, name="cell:hb:U1")
         p = PA.cell(Ledger(), s, brief, None, None, "")["t_v"]
@@ -123,19 +124,23 @@ def test_a_negative_bus_cells_loop_is_judged_open_as_the_positive_ones():
 
 # ----------------------------------------------------------------------------- the placer's and router's rail reads
 def _ctx(**nets):
-    return SimpleNamespace(terms=None, nets={n: {"volts": v} for n, v in nets.items()},
-                           volts=lambda n: abs(nets[n]) if nets.get(n) else None)
+    volts = lambda n: abs(nets[n]) if nets.get(n) else None
+    return SimpleNamespace(terms=None, nets={n: {"volts": v} for n, v in nets.items()}, volts=volts,
+                           rail_volts=lambda n, what="": volts(n))
 
 
-@pytest.mark.parametrize("where", ["excite", "net"])
-def test_a_negative_bus_cell_gets_the_positive_ones_hot_loop_prior(where):
+def test_a_negative_bus_cell_gets_the_positive_ones_hot_loop_prior():
+    from haslam.circuit.resolve import MissingValue
     from haslam.sim.budget import prior_of
 
-    def prior(V):
+    def prior(V, where="excite"):
         st = {"id": "c1", "kind": "commutation_cell", "class": "buck", "rail": "BUS",
-              "excite": {"V": V} if where == "excite" else {}}
-        return prior_of({"structures": [st], "nets": {"BUS": {"volts": V}} if where == "net" else {}}, "c1")
+              "excite": dict({"V": V} if where == "excite" else {}, I=1.0, f_sw_Hz=1e6, t_sw_ns=2.0)}
+        return prior_of({"structures": [st], "nets": {"BUS": {"volts": V}}}, "c1")
     assert prior(-12.0) == pytest.approx(prior(12.0)) and prior(12.0) != pytest.approx(prior(1.0))
+    # the cell's V is the brief's (haslam.circuit.resolve); a stage no longer reads it off the rail itself
+    with pytest.raises(MissingValue):
+        prior(12.0, where="net")
 
 
 @pytest.mark.parametrize("kind", ["cell", "path"])
@@ -143,7 +148,7 @@ def test_a_negative_bus_module_gets_the_positive_ones_allocation(kind):
     from haslam.route.critical_modules import allocation
 
     def alloc(V):
-        spec = {"class": "buck", "rail": "BUS", "rail_in": "BUS", "excite": {"V": V, "I": 2.0}}
+        spec = {"class": "buck", "rail": "BUS", "rail_in": "BUS", "excite": {"V": V, "I": 2.0, "t_sw_ns": 2.0}}
         return allocation(_ctx(BUS=V), SimpleNamespace(id="m1", kind=kind, spec=spec)).value
     assert alloc(-12.0) == pytest.approx(alloc(12.0))
 

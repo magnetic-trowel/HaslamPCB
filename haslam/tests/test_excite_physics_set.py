@@ -35,7 +35,7 @@ def _board(tmp_path, nets, fps):
 
 
 def _plan(b, intent=None):
-    br = B.build(b)
+    br = B.build(b, facts=intent or None)        # the evaluator's own brief: built with the same facts
     bd = M.build(b, br)
     srcs = S.add_all(bd, br)
     P, _ = ledger_for(bd, br, srcs, intent)
@@ -170,8 +170,9 @@ def test_to_part_scopes_a_term_to_the_victim_side():
 
 def test_a_net_tie_joins_its_nets_and_a_load_on_a_rail_of_unknown_voltage_still_heats(tmp_path):
     """A net tie (an analog ground tied to the power ground) is copper by design: it conducts at DC, or a regulator
-    returning at its analog ground pins left the DC flow open. A load on a rail whose voltage nothing states heats
-    at the DC band's 3.3 V fallback (it heated at 0 V: an LED digit board had no dissipating part)."""
+    returning at its analog ground pins left the DC flow open. A load heats at its rail's voltage (it heated at 0 V on a
+    rail of unknown voltage: an LED digit board had no dissipating part); the brief now gives every rail one
+    (haslam.circuit.resolve), and a plan without it is a brief bug that fails loudly."""
     nets = ["GND", "GNDA"]
     b = _board(tmp_path, nets, [_fp("NT1", "NetTie_2", "NetTie:NetTie-2_SMD_Pad0.5mm", 10,
                                     [_pad("1", 0, 1, "GND"), _pad("2", 1, 2, "GNDA")], 1)])
@@ -182,9 +183,14 @@ def test_a_net_tie_joins_its_nets_and_a_load_on_a_rail_of_unknown_voltage_still_
     from haslam.excite import heat as HT
     pl = DC.Plan()
     pl.loads = [dict(ref="D1", rail="N$20", key=("dc:D1@N$20", "I_A"))]
-    pl.volts = {"N$20": None}
-    heat = HT.part_heat(SimpleNamespace(part_kind={"D1": ("led", None, "")}), pl, {("dc:D1@N$20", "I_A"): 0.02}, {}, {})
+    pl.volts = {"N$20": 3.3}
+    bd_ = SimpleNamespace(part_kind={"D1": ("led", None, "")})
+    heat = HT.part_heat(bd_, pl, {("dc:D1@N$20", "I_A"): 0.02}, {}, {})
     assert heat == {"D1": pytest.approx(0.066)}
+    from haslam.circuit.resolve import MissingValue
+    pl.volts = {"N$20": None}
+    with pytest.raises(MissingValue):
+        HT.part_heat(bd_, pl, {("dc:D1@N$20", "I_A"): 0.02}, {}, {})
 
 
 def test_a_fuse_conducts(tmp_path):

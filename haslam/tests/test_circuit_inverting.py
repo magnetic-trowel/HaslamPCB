@@ -94,8 +94,10 @@ def test_an_inverting_cells_bus_and_duty():
     from haslam.excite import params as PA
     from haslam.excite.beliefs import Ledger
     from haslam.physics import converter as CV
+    # a resolved brief's cell carries its operating values (haslam.circuit.resolve)
     brief = {"structures": [{"id": "c1", "class": "inverting", "topology": "inverting_buck_boost", "rail": "IN",
-                             "vin": "IN", "vout": "NEG"}],
+                             "vin": "IN", "vout": "NEG",
+                             "excite": {"V": 17.0, "I": 1.0, "f_sw_Hz": 1e6, "t_sw_ns": 2.0}}],
              "nets": {"IN": {"volts": 12.0}, "NEG": {"volts": -5.0}}}
     s = SimpleNamespace(meta={"cell": "c1", "cls": "inverting", "bus": "IN"}, name="c1")
     P = PA.cell(Ledger(), s, brief, None, None, "")
@@ -304,10 +306,9 @@ def test_an_inverting_bucks_bus_and_duty_are_a_bucks(tmp_path, monkeypatch):
     from haslam.route.critical_modules import cell_operating
     monkeypatch.setattr(CF, "PARTS", _inv_buck_parts())
     monkeypatch.setenv("HASLAM_CELLS_INVBUCK", "1")
-    br = build(load(str(CF.write_board(tmp_path))))
-    br["nets"]["VIN"]["volts"] = 12.0
+    br = build(load(str(CF.write_board(tmp_path))), facts={"nets": {"VIN": {"V_V": 12.0}}})
     s = _cells(br)[CELL]
-    assert s["excite"]["V"] in (None, 12.0)
+    assert s["excite"]["V"] == 12.0 and "V" not in (s["excite"].get("assumed") or {})
     src = SimpleNamespace(meta={"cell": CELL, "cls": "inverting", "bus": "VIN"}, name=CELL)
     P = PA.cell(Ledger(), src, br, None, None, "")
     assert P["V"].typ == pytest.approx(12.0) and P["D"].typ == pytest.approx(5.0 / 12.0)

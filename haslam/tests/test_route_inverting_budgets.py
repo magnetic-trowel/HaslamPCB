@@ -14,11 +14,13 @@ NETS = {"+12V": 12.0, "-5V": -5.0, "OUT": 5.0}
 
 def _spec(cls="inverting", V=None):
     return {"id": "cell:inverting:U1", "class": cls, "rail": "+12V", "vin": "+12V", "vout": "-5V" if cls == "inverting" else "OUT",
-            "excite": {"I": 1.5, **({"V": V} if V else {})}}
+            "excite": {"I": 1.5, "f_sw_Hz": 1e6, "t_sw_ns": 1.5,
+                       "V": V or (17.0 if cls == "inverting" else 12.0)}}     # V as the brief resolves it
 
 
 def _ctx():
-    return SimpleNamespace(volts=lambda n: abs(NETS[n]) if n in NETS else None, terms=None, opts={},
+    volts = lambda n: abs(NETS[n]) if n in NETS else None
+    return SimpleNamespace(volts=volts, rail_volts=lambda n, what="": volts(n), terms=None, opts={},
                            nets={n: {"volts": v} for n, v in NETS.items()}, brief={}, parts={})
 
 

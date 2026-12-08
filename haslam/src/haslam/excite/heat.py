@@ -302,16 +302,16 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None):
     for ld, x in zip(dcp.loads, xs):
         pk = bd.part_kind.get(ld["ref"], ("", None))
         if pk[0] != "connector" and (pk[1] if len(pk) > 1 else None) not in PASS_ON:
-            # a rail of unknown voltage at the DC band's 3.3 V (haslam.excite.dc.observe): at 0 V its loads made no heat
             add(ld["ref"], x * DC.load_volts(dcp, ld), loss=False)
     for sl in getattr(dcp, "self_loads", []):
         # a part powered from off the board (its own USB): its own draw at its rail's voltage, all heat
-        add(sl["ref"], cv.get(sl["key"], 0.0) * (abs(dcp.volts.get(sl["rail"]) or 0.0) or 3.3), loss=False)
+        add(sl["ref"], cv.get(sl["key"], 0.0) * DC.rail_mag(dcp, sl["rail"]), loss=False)
     for r, f in dcp.feeds.items():
         if f["kind"] == "cell":
             c = f["cell"]
             v = cv.get(c["src"]) or {}
-            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", dcp.volts.get(r) or 5.0)
+            # the cell's ledger corner (haslam.excite.params); a corner without V_V reads the fed rail's brief volts
+            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", DC.rail_mag(dcp, r))
             if "I_q_A" in v:
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)

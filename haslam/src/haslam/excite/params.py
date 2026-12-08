@@ -62,11 +62,12 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         d = nets.get(net) or {}
         vb = d.get("volts_belief") or {}
         iv = vb.get("interval")
-        if d.get("volts") is None:
-            return None
+        if d.get("volts") is None or d.get("volts_assumed"):
+            return None          # an assumed rail (haslam.circuit.resolve) is no reading of the board
         lo, hi = (iv or [d["volts"], d["volts"]])
         return float(d["volts"]), float(lo), float(hi)
     vb = volts(s.meta.get("bus"))
+    va_ = (nets.get(s.meta.get("bus")) or {}).get("volts_assumed")
     iv = intent_value(intent, "cells", sid, "V_V")
     # an inverting buck-boost's switch swings V_in + |V_out|; an inverting buck's (its flying capacitor) V_in
     vneg = volts(st.get("vout")) if cls == "inverting" and st.get("vout") and st.get("topology") != "inverting_buck" \
@@ -94,6 +95,10 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
                       f"V_in + |V_out|: rails {s.meta.get('bus')} and {st.get('vout')}")
     elif vb:
         out["V"] = _p(L, sid, "V_V", *vb, "V", "board", f"rail {s.meta.get('bus')}: its name, regulator or divider")
+    elif va_ and vneg is None:
+        # the brief's assumption for the bus (haslam.circuit.resolve: its parts' bounds, the converter's input prior)
+        v = abs(float(nets[s.meta.get("bus")]["volts"]))
+        out["V"] = _p(L, sid, "V_V", v, *va_["interval"], "V", "prior", f"bus voltage unknown: {va_['basis']}")
     else:
         # no rail voltage: the class prior, capped at V_abs / RATING_MARGIN when the switch's rating is known (the
         # facts' or the part table's), the rule haslam.physics.priors.cell_v_in applies for the placer: a part is not
@@ -102,12 +107,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         # docs/research/physics/component-priors.md#overshoot)
         va = _rating(intent, sid, st, brief, tab)
         cap = va / CR.RATING_MARGIN if va else None
-        if cap and cap < 48.0:
-            out["V"] = _p(L, sid, "V_V", min(12.0, cap), min(3.3, cap), cap, "V", "prior",
+        from haslam.circuit.resolve import V_IN_RANGE, V_IN_TYP
+        if cap and cap < V_IN_RANGE[1]:
+            out["V"] = _p(L, sid, "V_V", min(V_IN_TYP, cap), min(V_IN_RANGE[0], cap), cap, "V", "prior",
                           f"bus voltage unknown; class prior capped at V_abs / {CR.RATING_MARGIN:g} = {cap:.3g} V "
                           f"(switch rating {va:g} V)")
         else:
-            out["V"] = _p(L, sid, "V_V", 12.0, 3.3, 48.0, "V", "prior", "bus voltage unknown")
+            out["V"] = _p(L, sid, "V_V", V_IN_TYP, *V_IN_RANGE, "V", "prior", "bus voltage unknown")
     vin_net = st.get("vin") if cls == "boost" and st.get("vin") else vin_net
     vi = volts(vin_net) if vin_net else None
     icell = ((intent or {}).get("cells") or {}).get(sid) or {}
@@ -139,9 +145,13 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         out["f_sw"] = _p(L, sid, "f_sw_Hz", t, lo, hi, "Hz", "part_table", src)
     elif ex.get("f_sw_Hz"):
         f = float(ex["f_sw_Hz"])
-        out["f_sw"] = _p(L, sid, "f_sw_Hz", f, f, f, "Hz", "part_table", "haslam.circuit switcher table")
+        a = (ex.get("assumed") or {}).get("f_sw_Hz")
+        if a:            # the brief's assumption (haslam.circuit.resolve): its interval, source and basis
+            out["f_sw"] = _p(L, sid, "f_sw_Hz", f, *a["interval"], "Hz", a["source"], a["basis"])
+        else:
+            out["f_sw"] = _p(L, sid, "f_sw_Hz", f, f, f, "Hz", "part_table", "haslam.circuit switcher table")
     else:
-        out["f_sw"] = _p(L, sid, "f_sw_Hz", 1e6, 0.3e6, 3e6, "Hz", "prior", "switching frequency unknown")
+        raise KeyError(f"{sid}: no f_sw_Hz in the brief (haslam.circuit.resolve guarantees it)")
     # operating current
     iv = intent_value(intent, "cells", sid, "I_A") or intent_value(intent, "cells", sid, "I_switch_A")
     if cc is not None:
@@ -164,7 +174,8 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         what = "stated rail current" if d["source"] == "intent" else "assumed load (no load stated)"
         out["I"] = _p(L, sid, "I_A", *ci.I, "A", d["source"], f"{what}: I_out {d['I_out'][0]:.3g} A = {d['basis']}; {ci.basis}")
     else:
-        rated = float(ex.get("I") or 1.0) / 0.6
+        from haslam.circuit.resolve import I_SHARE, need
+        rated = float(need(ex, "I", sid)) / I_SHARE[0]
         basis = "; ".join(b for b in ex.get("basis") or [] if b.startswith("I ="))
         out["I"] = _p(L, sid, "I_A", 0.6 * rated, I_FRAC[0] * rated, I_FRAC[1] * rated, "A", "prior",
                       f"operating current unknown: {I_FRAC[0]:g}-{I_FRAC[1]:g} x the {rated:.3g} A rating ({basis})")
