@@ -224,14 +224,33 @@ def trial_stage(args):
         if free:      # the blank outline fitted around the posed members: no constraint on the copper drawn next
             from haslam.stage import alone as AL
             rec["outline"] = [round(v, 3) for v in AL.fit_bounds(bp, cell, knobs["margin"], knobs.get("spread_mm", 0.0))]
+            if target:
+                # the outline the synthesis draws inside, capped to the largest rectangle of the target's room (both
+                # quarter-turn orientations; never below the members' own hull): pours drawn inside it fit there
+                rect = target_rect(target, bp.footprints[0].side if bp.footprints else "F", "F.Cu"
+                                   if not bp.footprints or bp.footprints[0].side == "F" else "B.Cu")
+                if rect and rect[0] > 0 and rect[1] > 0:
+                    from haslam.stage.copper import region_of as _reg
+                    hx0, hy0, hx1, hy1 = _reg(bp, stage_info(bp, cell), 0.0).bounds
+                    ox0, oy0, ox1, oy1 = rec["outline"]
+                    W, H = ox1 - ox0, oy1 - oy0
+                    opts_ = [(min(W, rw), min(H, rh)) for rw, rh in (rect, rect[::-1])]
+                    cw, ch = max(opts_, key=lambda d: d[0] * d[1])
+                    if (cw, ch) != (W, H):
+                        cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+                        nx0, nx1 = min(hx0, cx - cw / 2), max(hx1, cx + cw / 2)
+                        ny0, ny1 = min(hy0, cy - ch / 2), max(hy1, cy + ch / 2)
+                        rec["outline_cap"] = dict(room_rect_mm=[round(v, 2) for v in rect], was=rec["outline"])
+                        rec["outline"] = [round(max(ox0, nx0), 3), round(max(oy0, ny0), 3),
+                                          round(min(ox1, nx1), 3), round(min(oy1, ny1), 3)]
             AL.set_outline(pb, rec["outline"])
             bp = load(pb)
             if target:
                 # the room the board the stage is for gives it (its outline less what it fixes): a stage whose parts
                 # cannot sit in it at any pose is not drawn; how far it misses is the constraint, so the search is
                 # steered towards stages that fit and not only told no afterwards (fits_target checks the drawn one)
-                rec["room"] = room_excess(bp, target)
-                if rec["room"]["excess_mm2"] > rec["room"]["tolerance_mm2"]:
+                rec["room"] = room_excess(bp, target, h=0.1, bound=True)
+                if rec["room"]["excess_mm2"] > 0.0:
                     rec["drc_excess"] = 1.0 + rec["room"]["excess_mm2"]
                     rec["stage_s"] = round(time.time() - t0, 1)
                     return rec
@@ -341,22 +360,29 @@ def target_room(target, side):
 
 
 def target_copper_room(target, layer):
-    """The region of `target` a stage's pours on `layer` may take: the board inside its edge clearance less its rule
-    areas that keep pours or tracks out on that layer. Cached per worker."""
+    """The region of `target` a stage's pours on `layer` may take: everywhere but its rule areas that keep pours or
+    tracks out on that layer (a held stage's pours are clipped to the board, module.plan: only a rule area refuses
+    them, StagePose.legal). Cached per worker."""
     key = (target, "cu", layer)
     if key not in _ROOMS:
+        from shapely.geometry import box
         from shapely.ops import unary_union
         from haslam.board.kicad_file import load
         from haslam.stage.integrate import board_inside
         tb = load(target)
         ins = board_inside(tb)
+        if ins is None:
+            _ROOMS[key] = None
+            return None
+        x0, y0, x1, y1 = ins.bounds
+        every = box(x0 - 50.0, y0 - 50.0, x1 + 50.0, y1 + 50.0)      # beyond any stage's reach of the board
         ko = [k.outline for k in tb.keepouts if (k.copperpour or k.tracks) and k.outline is not None and
               (not k.layers or layer in k.layers or any("*" in x for x in k.layers))]
-        _ROOMS[key] = ins.difference(unary_union(ko)) if ins is not None and ko else ins
+        _ROOMS[key] = every.difference(unary_union(ko)) if ko else every
     return _ROOMS[key]
 
 
-def room_excess(stage_board, target, h=0.25):
+def room_excess(stage_board, target, h=0.25, bound=False):
     """How far a stage misses the target's room: dict(excess_mm2, tolerance_mm2, rot). Over every translation and
     quarter turn, the least of: the stage parts' courtyards (a part without one: its pads' hull) outside target_room
     plus the stage's own pours (haslam-pst zones, once drawn) outside target_copper_room on their layer, by one FFT
@@ -397,7 +423,11 @@ def room_excess(stage_board, target, h=0.25):
     rx1 = max(r.bounds[2] for _g, r in parts); ry1 = max(r.bounds[3] for _g, r in parts)
     X, Y = np.meshgrid(rx0 + (np.arange(int((rx1 - rx0) / h) + 1) + 0.5) * h,
                        ry0 + (np.arange(int((ry1 - ry0) / h) + 1) + 0.5) * h)
-    rooms = [contains_xy(r, X, Y).astype(float) for _g, r in parts]
+    # bound=True: a rigorous lower bound of the miss at every continuous translation: the room grown by a cell's
+    # diagonal (a sub-cell shift cannot move a stage cell into the room), the stage's cells wholly inside it (shrunk
+    # by 0.75 h): then a positive minimum proves no pose fits, and a design that fits is never refused
+    grow, shrink = (h * math.sqrt(2.0), 0.75 * h) if bound else (0.0, 0.0)
+    rooms = [contains_xy(r.buffer(grow) if grow else r, X, Y).astype(float) for _g, r in parts]
     best = (math.inf, None)
     for rot in (0.0, 90.0, 180.0, 270.0):
         rg = [affinity.rotate(g, rot, origin=origin) for g, _r in parts]
@@ -407,7 +437,7 @@ def room_excess(stage_board, target, h=0.25):
                              sy0 + (np.arange(int((sy1 - sy0) / h) + 1) + 0.5) * h)
         tot, n = None, 0.0
         for g, F in zip(rg, rooms):
-            M = contains_xy(g, SX, SY).astype(float)
+            M = contains_xy(g.buffer(-shrink) if shrink else g, SX, SY).astype(float)
             n += M.sum()
             pad = ((M.shape[0], M.shape[0]), (M.shape[1], M.shape[1]))
             C = fftconvolve(np.pad(F, pad), M[::-1, ::-1], mode="valid")   # every offset, the room's edges included
@@ -417,8 +447,43 @@ def room_excess(stage_board, target, h=0.25):
         out = (n - float(tot.max())) * h * h
         if out < best[0]:
             best = (max(out, 0.0), rot)
-    tol = sum(g.length for g, _r in parts) * h
-    return dict(excess_mm2=round(float(best[0]), 3), tolerance_mm2=round(tol, 3), rot=best[1])
+    tol = 0.0 if bound else sum(g.length for g, _r in parts) * h
+    return dict(excess_mm2=round(float(best[0]), 3), tolerance_mm2=round(tol, 3), rot=best[1], bound=bound)
+
+
+def target_rect(target, side, layer, h=0.1):
+    """(w, h) mm of the largest axis-aligned rectangle wholly inside the target's room for a stage on `side` with
+    pours on `layer` (target_room and target_copper_room together), from the cells wholly inside it (an under-estimate:
+    a stage within it fits at some pose). The stage's outline is capped to it."""
+    key = (target, "rect", side, layer, h)
+    if key in _ROOMS:
+        return _ROOMS[key]
+    import numpy as np
+    from shapely import contains_xy
+    r1, r2 = target_room(target, side), target_copper_room(target, layer)
+    R = r1.intersection(r2) if r1 is not None and r2 is not None else (r1 or r2)
+    if R is None or R.is_empty:
+        _ROOMS[key] = None
+        return None
+    x0, y0, x1, y1 = R.bounds
+    X, Y = np.meshgrid(x0 + (np.arange(int((x1 - x0) / h) + 1) + 0.5) * h, y0 + (np.arange(int((y1 - y0) / h) + 1) + 0.5) * h)
+    F = contains_xy(R.buffer(-0.75 * h), X, Y)
+    best, hist = (0, 0, 0.0), np.zeros(F.shape[1], dtype=int)
+    for row in F:                                   # the largest rectangle under a histogram, row by row
+        hist = np.where(row, hist + 1, 0)
+        st = []
+        for i in range(len(hist) + 1):
+            hh = hist[i] if i < len(hist) else 0
+            start = i
+            while st and st[-1][1] >= hh:
+                j, hj = st.pop()
+                area = hj * (i - j)
+                if area > best[2]:
+                    best = (i - j, hj, area)
+                start = j
+            st.append((start, hh))
+    _ROOMS[key] = (best[0] * h, best[1] * h)
+    return _ROOMS[key]
 
 
 def fits_target(stage_path, cell_id, target, knobs, synth=None):
