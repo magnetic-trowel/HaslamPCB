@@ -682,3 +682,20 @@ def test_branches_share_one_end_and_are_cut_or_skipped(tmp_path):
     assert st.branch_calls == [] and rep["handoff"]["skipped_time"] == 1
     st, rep, plan = _timed_run(tmp_path, round_s=100.0, left_at_handoff=50.0, branch_end="none")
     assert [c[0] for c in st.branch_calls] == ["route", "finish"] and st.branch_calls[1][3] == pytest.approx(plan["route_s"])
+
+
+def test_round_cap_gives_a_round_only_what_its_gain_is_worth(monkeypatch):
+    """RateStop.round_cap: the next round may take what buys, at the exchange rate, what the last round bought (at
+    least one open connection; before any round, all open ones); infinite when off."""
+    import math
+    import haslam.route.repair as RP
+    t = [0.0]
+    monkeypatch.setattr(RP, "clock_now", lambda: t[0])
+    r = RP.RateStop(5.0, 14)
+    assert r.round_cap() == pytest.approx(14 / 5.0 * 3600)      # no round yet: all 14 open at most
+    t[0] = 600.0
+    r.note(13)                                                  # the last round bought 1
+    assert r.round_cap() == pytest.approx(3600 / 5.0)           # 12 min
+    r.note(13)                                                  # bought nothing: still one open's worth
+    assert r.round_cap() == pytest.approx(3600 / 5.0)
+    assert RP.RateStop(None, 10).round_cap() == math.inf
