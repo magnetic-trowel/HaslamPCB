@@ -617,14 +617,15 @@ class RateStop:
     anything improves (siderakb ergo-snm, 547 pads: the first route's rounds took 3.4 h for 53 -> 13 open, the last
     hour 4 of them)."""
 
-    def __init__(self, per_h, opens):
+    def __init__(self, per_h, opens, free_until=None):
         self.per_h = None if per_h in (None, 0) else float(per_h)
         self.hist = [(clock_now(), opens)]
+        self.free_until = float(free_until or 0.0)     # before it (the stage's floor) no stop and no cap
 
     def note(self, opens):
         """Record the open connections after a round; True when the rounds should stop."""
         self.hist.append((clock_now(), opens))
-        if self.per_h is None or len(self.hist) <= FAILS:
+        if self.per_h is None or len(self.hist) <= FAILS or self.hist[-1][0] < self.free_until:
             return False
         (t0, o0), (t1, o1) = self.hist[-1 - FAILS], self.hist[-1]
         return (o0 - o1) < self.per_h * max(0.0, t1 - t0) / 3600.0
@@ -637,7 +638,7 @@ class RateStop:
         if self.per_h is None:
             return math.inf
         gain = self.hist[-2][1] - self.hist[-1][1] if len(self.hist) >= 2 else self.hist[-1][1]
-        return max(1.0, float(gain)) / self.per_h * 3600.0
+        return max(self.free_until - clock_now(), max(1.0, float(gain)) / self.per_h * 3600.0)
 REGION_TUBE = (2.0, 4.0)   # mm each side of an open connection's straight line: the "region" level's rip-up,
                            # wider on a second region round
 
@@ -737,7 +738,7 @@ def loop(input_path, output_path, wd, plan, info, opts, deadline, log=print):
     log(f"repair round 0: {best['errors']} errors {best['by_type']}, {best['unconnected']} unconnected")
     level, fails, split_failed, region_tries = 0, 0, False, 0
     levels = LEVELS if opts.get("region_level") else tuple(x for x in LEVELS if x != "region")
-    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"])
+    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"], opts.get("rate_free_until"))
     for k in range(1, max_rounds(opts) + 1):
         if best["errors"] == 0 and best["unconnected"] == 0:
             break
@@ -1332,7 +1333,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
     # a row not better (a bound of 40 open skipped transistorfet z280's last mile, 2 minutes unused)
     fails = 0
     reached = {}     # net -> the last round whose close() gave it a turn (lastmile.round_robin)
-    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"])
+    rate = RateStop(opts.get("rate_stop_per_h"), best["unconnected"], opts.get("rate_free_until"))
     for j in range(1, AUTO_ROUNDS + 1):
         rip = not (free_first and j == 1)
         # with time for the nested reroute, a rip-up keeps its joins and the reroute takes the

@@ -110,6 +110,8 @@ DEFAULT_OPTS = dict(
     rounds=5,                # repair rounds at most (each also bounded by the time left); "auto": until
                              # repair.FAILS rounds in a row are not better, or the time is spent (a round
                              # replaces the board only when it is better, so more rounds never make it worse)
+    rate_free_s=0.0,         # with rate_stop_per_h: no rate stop and no round cap in the first this many seconds of the
+                             # route (the time the old split gave the stage: a floor the rate stop never cuts)
     rate_stop_per_h=None,    # repair and last-mile rounds stop when, over the last two rounds, they removed fewer open
                              # connections per nominal hour than this (haslam.route.repair.RateStop; None: off; the
                              # joint loop's split "need" sets it from the measured rate of the run's next stage)
@@ -255,6 +257,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     t0 = clock_now()
     fork = stepcache.fork_context(input_path, seed, time_s, opts)   # HASLAM_STEP_CACHE: fork points
     opts = _settings.merge("bridge", DEFAULT_OPTS, opts)
+    # the rate stop leaves the stage alone until its floor is spent (repair.RateStop; nested rounds inherit the time)
+    opts["rate_free_until"] = t0 + float(opts.get("rate_free_s") or 0.0)
     input_path, output_path = Path(input_path).resolve(), Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     own_wd = workdir is None

@@ -65,7 +65,8 @@ def _need_time(a):
         if lo.get("split", "need") != "need":
             return float(a.time)
         return max(float(a.time), need_plan(a.input, finish=bool(lo.get("finish", True)),
-                                             release=bool(lo.get("finish_release", True)))["total_s"])
+                                             release=bool(lo.get("finish_release", True)), time_s=float(a.time),
+                                             opts=lo)["total_s"])
     except Exception:  # noqa: BLE001 - run() reports a bad --set or an unreadable board
         return float(a.time)
 
