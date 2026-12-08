@@ -44,6 +44,7 @@ clip a reflex corner of the board); `legal` is the exact check.
 from __future__ import annotations
 
 import math
+import zlib
 import time
 
 import numpy as np
@@ -1738,8 +1739,12 @@ def _seed_once(design, seed, jitter):
         xq, yq = np.full(len(mi), cx), np.full(len(mi), cy)
     area = np.array([max(B[i].outline.area if B[i].outline is not None else 1.0, 0.1) for i in mi])
     sig = 1e-3 + jitter * float(np.median(np.sqrt(area)))
-    xq = xq + rng.normal(0, sig, len(mi))
-    yq = yq + rng.normal(0, sig, len(mi))
+    # each body's jitter from its own parts (not its index): bodies that are the same with or without other modules
+    # (stage modules, a cell that is not held) get the same draws
+    jit = np.array([np.random.default_rng([int(seed) & 0xFFFFFFFF, zlib.crc32("|".join(sorted(B[i].refs)).encode())])
+                    .normal(0, sig, 2) for i in mi]).reshape(-1, 2)
+    xq = xq + jit[:, 0]
+    yq = yq + jit[:, 1]
     if SEED_SPREAD == "board":
         xs, ys = _spread_board(region, xq, yq, area)
     else:
