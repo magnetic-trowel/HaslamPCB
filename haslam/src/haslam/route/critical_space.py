@@ -278,6 +278,8 @@ class Space:
     def _build_obstacles(self):
         plan = self.plan
         for ob in plan.obstacles:
+            if getattr(ob, "outline", False):
+                continue    # the outline itself is tested (track_violations, via_violations)
             layers = self.cu if ob.layer == "signal" else [ob.layer]
             if isinstance(ob.geom, tuple) and ob.geom[0] == "circle":
                 _, x, y, d = ob.geom
