@@ -495,9 +495,10 @@ def test_repair_round_without_a_session_is_a_failed_round(routed, exported, tmp_
 
     monkeypatch.setattr(repair.freerouting, "route", killed)
     p = constraints.plan(info, board)
-    rep = repair.loop(board, cur, tmp_path / "wd", p, info, dict(rounds=4, severities={}),
+    # the repair rounds alone: U7 sits off the board, so its nets stay open and the last mile would follow
+    rep = repair.loop(board, cur, tmp_path / "wd", p, info, dict(rounds=4, severities={}, last_mile=False),
                       deadline=__import__("time").monotonic() + 600)
-    rounds = [r for r in rep["rounds"] if r.get("round", 0) > 0]
+    rounds = [r for r in rep["rounds"] if isinstance(r.get("round"), int) and r["round"] > 0]
     if not rounds:
         pytest.skip("the routed fixture needed no repair")
     assert len(calls) == repair.FAILS and rounds[-1].get("stopped") == "no improvement"
