@@ -313,13 +313,17 @@ class HaslamStages:
             except (OSError, ValueError) as e:
                 self.stage_report["disagreement_error"] = f"{type(e).__name__}: {e}"
 
-        # the hold's budget is its own need for this board (haslam.budget.stage_need("stage_hold"), fitted from runs
-        # that let it finish, tools/research/budget/need_fit.py); past it the run delivers the default flow. Without
-        # a registered fit the hold runs to its end (the profile that fit comes from)
+        # the hold's pose work is counted (budget rates stage_pose, stage_exact). With a fitted need of its own
+        # (haslam.budget.stage_need("stage_hold"), from the budget allocation work) it stops there and the run delivers
+        # the default flow (OutOfTime); without one it runs to its end
         from haslam import budget as B
         t_hold0 = clock_now()
-        self.stage_report["hold_size"] = B.board_size(str(self.input))
-        t_end = t_hold0 + B.stage_need("stage_hold", self.stage_report["hold_size"]) if "stage_hold" in B.NEEDS else None
+        need = getattr(B, "stage_need", None)
+        if need is not None and "stage_hold" in getattr(B, "NEEDS", {}):
+            self.stage_report["hold_size"] = B.board_size(str(self.input))
+            t_end = t_hold0 + need("stage_hold", self.stage_report["hold_size"])
+        else:
+            t_end = None
         self.stage_report["hold_budget_s"] = None if t_end is None else round(t_end - t_hold0, 1)
         stop = (lambda: clock_now() > t_end) if t_end is not None else None
         fb_menu, menu_used = {}, {c: "stage_modules" for c in menu}
