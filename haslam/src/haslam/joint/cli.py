@@ -16,8 +16,7 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
     haslambench run --kinds joint --adapter haslam-joint \\
       --command "<venv>/bin/python -m haslam.joint.cli run {input} {output} --seed {attempt} --time {timeout}"
 
-`--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
-time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
+`--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge);
 `--start PLACED` starts from a placed board instead of running the placer.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
@@ -64,7 +63,7 @@ def _need_time(a):
         sets[k.strip()] = _value(v)
     if a.start or sets.get("split", "need") != "need":
         return float(a.time)
-    finish = bool(sets.get("finish", not a.no_finish))
+    finish = bool(sets.get("finish", (a.max_iters is None or a.max_iters > 0) and not a.no_finish))
     try:
         return max(float(a.time), need_plan(a.input, finish=finish,
                                              release=bool(sets.get("finish_release", True)))["total_s"])
@@ -95,12 +94,9 @@ def run(a):
         return 2
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
-    # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
-    # route at a median 0.57 of its budget (control-w48, 280 runs), and of the stages measured with more budget
-    # (budget-alloc-a2, 77 boards x 2 seeds against the run without it) the finish bought the most per CPU-hour:
-    # -0.85 open connections per run [-1.24, -0.49] for +0.05 CPU-h, against -1.20 for +0.13 from twice the budget.
+    # the finishing stage belongs to the loop: the staged baseline (--max-iters 0) has none
     lopts = dict(opts, max_iters=a.max_iters, modules=not a.no_modules)
-    lopts.setdefault("finish", not a.no_finish)   # (this branch's --set keys are flat: a --set finish=... is in opts)
+    lopts.setdefault("finish", (a.max_iters is None or a.max_iters > 0) and not a.no_finish)
     # The first route keeps the bridge's last mile (on since c9c49d6), loop or not. It used to be off
     # when a finishing stage followed, to leave time for windows; loop-window-bench (J14, 69 boards,
     # natural budget) found it on gives 7 % fewer open connections (36 boards fewer, 23 more,
