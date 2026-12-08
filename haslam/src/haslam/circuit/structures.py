@@ -430,12 +430,6 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
     named = re.compile(r'^P?VIN\w*|^VIN\d?$|^PVIN\w*|^VS$|^VCC$|^VM$|^VBAT$|^VSYS$|^AVIN$|^VDD_?SMPS|^VREG_?(VIN|IN)|^VIN_?SMPS|'
                        r'^VDD_?(DCDC|BUCK|REG)|^(DCDC|BUCK|SMPS)_?(VIN|IN|VDD)')
     pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude and (IN_PIN.match(p.fn) or named.match(p.fn))]
-    # a charger with an input (blocking) FET: VBUS -> Q1 -> PMID -> high-side switch; the commutation loop closes through
-    # the PMID capacitor, so a decoupled PMID pin is the switch's input (bq2560x, bq25306 ...)
-    pmid = [p for p in part.active_pins() if re.match(r'^PMID\w*$', p.fn or '', re.I) and p.net not in b.g
-            and p.net not in exclude and b.r.caps_to.get(p.net)]
-    if pmid:
-        return pmid
     pins = [p for p in pins if b.r.sem(p) != 'supply_out'] or pins       # a PMIC's VSYS output on the same net
     if suffix:
         same = [p for p in pins if p.fn.endswith(suffix)]
