@@ -7,8 +7,9 @@
 IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in it are not read, except locked parts.
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
 --metrics adds the ground metrics of the written board (haslam.elastic.grounds.metrics) to the report.
---stages: converter power stages as rigid modules (haslam.elastic.stages): 'none' (default) as before; 'auto' every
-commutation cell haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached); FILE pre-made module specs.
+--stages: converter power stages as rigid modules (haslam.elastic.stages): 'auto' (default) every commutation cell
+haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached; without it the run goes on as 'none'); 'none' no stage modules;
+FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
@@ -58,6 +59,12 @@ def need_plan(board, finish="negotiate+bridge", x=1.0):
     return out
 
 
+# stage modules on by default (2026-12-08): a cell that is not held is placed exactly as with --stages none when no
+# module is held (obd-solar-4l: identical boards on 3 seeds), a module sharing members with a dropped cell is not
+# used (stages.whole_cells); held cells' loops fall 3-6x (bme280-array, solar-small). Not yet equal: cells next to a
+# held module (obd-solar U301 +15-27 % median) and a held module's interface pins (obd-solar R203's sense victim
+# u 11 -> 18). tools/research/elastic/NEXT-STEPS.md
+DEFAULT_STAGES = "auto"
 DEFAULT_FINISH = "negotiate+bridge"   # haslam.elastic.negotiate (finish hook): negotiate, the bridge only when opens remain
 DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified against none on 3 boards x 4 seeds)
 
@@ -82,7 +89,9 @@ def main(argv=None):
     ap.add_argument("--bridge-time", type=float, default=None, help="--finish bridge: route.cli --time (work units)")
     ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the budget (--time or its default)")
     ap.add_argument("--metrics", action="store_true", help="ground metrics of the written board in the report")
-    ap.add_argument("--stages", default="none", help="converter stage modules: none | auto | FILE (haslam.elastic.stages)")
+    ap.add_argument("--stages", default=DEFAULT_STAGES,
+                    help="converter stage modules: auto (default) | none | FILE (haslam.elastic.stages); auto needs "
+                         "HASLAM_STAGE_SRC, and without it (or when the synthesis fails) the run goes on as none")
     ap.add_argument("--stage-trials", type=int, default=8, help="--stages auto: knob sets tried per cell")
     ap.add_argument("--no-stage-pick", dest="stage_pick", action="store_false",
                     help="take each stage's first layout and aim its escapes away from its loops only "
