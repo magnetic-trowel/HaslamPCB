@@ -565,7 +565,7 @@ def test_handoff_keeps_the_route_searching_and_one_judge_picks(tmp_path):
     and the loop's one rule (accept) delivers the best board. Off by default."""
     p = _board(tmp_path, 400, 40)
     st = HandoffStages(p)
-    rep = JointLoop(st, opts=dict(max_iters=0, finish=True, handoff=True)).run("out.kicad_pcb", time_s=60.0, seed=5)
+    rep = JointLoop(st, opts=dict(max_iters=0, finish=True, branches=2)).run("out.kicad_pcb", time_s=60.0, seed=5)
     assert [c[0] for c in st.branch_calls] == ["route", "finish"]
     assert st.branch_calls[0][1] == "main" and st.branch_calls[0][2] == 0          # no rate stop while it searches
     assert st.branch_calls[1][1] == "route-board" and st.branch_calls[1][2] > 0    # the finishing branch's rate
@@ -579,13 +579,42 @@ def test_branches_queue_within_the_jobs_cpus():
     """haslam.budget.Branches: cpus // per_branch slots, the caller's own stage holding one; a branch waits for a slot."""
     import threading
     from haslam.budget import Branches
-    b = Branches(cpus=2, per_branch=2)
-    assert b.slots == 1
+    assert not Branches(branches=4, cpus=2, per_branch=2).enabled          # the job's CPUs hold one line
+    b = Branches(branches=2, cpus=4, per_branch=2, mem_free=lambda: 1e6, peak=lambda: 1.0)
+    assert b.slots == 2
     b.hold()
+    b.hold()                                     # one slot for the caller
     started = threading.Event()
     f = b.submit(lambda: started.set() or 7)
-    assert not started.wait(0.3)                 # queued: the only slot is the caller's
-    b.release()
-    assert f.result(timeout=5) == 7 and started.is_set()
+    assert f.result(timeout=5) == 7 and started.is_set()   # the second slot was free
     b.shutdown()
-    assert Branches(cpus=8, per_branch=2).slots == 4
+    assert Branches(branches=8, cpus=8, per_branch=2).slots == 4 and Branches(branches=1, cpus=64).slots == 1
+    assert Branches(branches=1, cpus=64).submit(lambda: 1) is None           # off: nothing ever starts
+
+
+def test_branches_one_is_the_plain_run_bit_for_bit(tmp_path):
+    """loop.branches=1 (the default) runs exactly the plain rate-stop scheme: the same stage calls with the same seeds
+    and budgets, and the same report, as a run that never heard of branches."""
+    p = _board(tmp_path, 400, 40)
+    runs = []
+    for extra in ({}, dict(branches=1)):
+        st = HandoffStages(p)
+        rep = JointLoop(st, opts=dict(max_iters=0, finish=True, **extra)).run("out.kicad_pcb", time_s=60.0, seed=5)
+        strip = lambda rows: [{k: v for k, v in r.items() if k != "seconds"} for r in rows]
+        runs.append((st.calls, st.times, st.branch_calls, strip(rep["iterations"]), rep["final"],
+                     {k: v for k, v in rep.items() if k not in ("iterations", "final", "opts", "elapsed_s")}))
+    assert runs[0] == runs[1] and runs[0][2] == []
+
+
+def test_branch_that_does_not_fit_in_memory_is_skipped_and_logged():
+    """A branch starts only when the run's measured peak fits the memory the job may still take; it waits for the
+    caller's line to end, then is skipped (logged, counted) if it still does not fit."""
+    from haslam.budget import Branches
+    msgs = []
+    b = Branches(branches=2, cpus=4, per_branch=2, mem_free=lambda: 500.0, peak=lambda: 2000.0, log=msgs.append)
+    b.hold()
+    f = b.submit(lambda: "ran")
+    b.release()
+    assert f.result(timeout=5) is None and b.stats["skipped"] == 1 and b.stats["started"] == 0
+    assert any("skipped" in m and "2000 MB" in m for m in msgs)
+    b.shutdown()
