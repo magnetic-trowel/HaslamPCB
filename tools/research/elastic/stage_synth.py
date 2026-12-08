@@ -46,6 +46,7 @@ import shutil
 import sys
 import time
 import traceback
+import uuid
 from pathlib import Path
 
 SCHEMA = "haslam.module/1"
@@ -116,7 +117,7 @@ def alone_union(src, dst, cells, margin_max):
     x0, y0, x1, y1 = anchor.x - r, anchor.y - r, anchor.x + r, anchor.y + r
     rect = (f'\t(gr_rect\n\t\t(start {x0:.4f} {y0:.4f})\n\t\t(end {x1:.4f} {y1:.4f})\n'
             f'\t\t(stroke\n\t\t\t(width 0.05)\n\t\t\t(type default)\n\t\t)\n\t\t(fill no)\n'
-            f'\t\t(layer "Edge.Cuts")\n\t)\n')
+            f'\t\t(layer "Edge.Cuts")\n\t\t(uuid "{uuid.uuid5(uuid.NAMESPACE_URL, f"stage_synth.alone_union:{x0:.4f},{y0:.4f},{x1:.4f},{y1:.4f}")}")\n\t)\n')
     m = re.search(r"\n\)\s*$", text)
     text = text[:m.start() + 1] + rect + text[m.start() + 1:]
     Path(dst).write_text(text, encoding="utf-8")

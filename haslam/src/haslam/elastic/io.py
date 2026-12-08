@@ -965,6 +965,23 @@ def _copy_project(src, dst):
 
 
 def write(design, drawn, dst, src=None) -> dict:
+    """_write inside a seeded uuid scope (route.critical_write.seeded_uuids): the uuids of the items it adds are drawn
+    from the written content (the source file, every body's pose, the drawn tracks and vias), so the same run writes
+    the same board byte for byte (KiCad orders saved items by uuid; random ones made two equal runs' files differ)."""
+    import hashlib
+    from haslam.route import critical_write as W
+    srcp = str(src or design.source)
+    key = W.uuid_seed(hashlib.sha256(Path(srcp).read_bytes()).hexdigest(),
+                      [(round(b.x, 6), round(b.y, 6), round(b.theta, 6), b.side) for b in design.bodies],
+                      [(t["net"], t["layer"], round(float(t["width"]), 6), [round(float(x), 6) for x in t["a"]],
+                        [round(float(x), 6) for x in t["b"]]) for t in drawn.tracks],
+                      [(v.net, round(float(v.x), 6), round(float(v.y), 6), float(v.size), float(v.drill))
+                       for v in drawn.vias])
+    with W.seeded_uuids(key):
+        return _write(design, drawn, dst, src)
+
+
+def _write(design, drawn, dst, src=None) -> dict:
     """Copy `src` (default design.source) to `dst` with every body's footprints at their poses, plus
     drawn.tracks, drawn.vias, the modules' copper (zones of their nets) and vias, and the ground-via slots (a via
     and a strap track each). Nothing is removed. Returns {moved, tracks, vias, zones, ground_vias, straps, writer,
