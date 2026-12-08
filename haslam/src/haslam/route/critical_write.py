@@ -22,7 +22,12 @@ rejects a named `(net "GND")` while its own boards say `(net 3)`
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
+import hashlib
+import json
 import math
+import random
 import re
 import shutil
 import uuid as _uuid
@@ -72,8 +77,52 @@ def q(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+# The uuids of written items inside a seeded_uuids() scope come from a generator seeded by the scope's key, not from
+# the OS: KiCad orders a saved board's items by uuid (pcbnew's save, a zone fill), and the order a board's items are
+# read back in steers the greedy steps that read it (a via relocated next to the first one seen), so with random uuids
+# the same input and seed could give a different board from run to run
+_UUID_RNG = contextvars.ContextVar("haslam_uuid_rng", default=None)
+
+
+def _canon(x):
+    """x as JSON-able data with every set and dict in a stable order (a key independent of PYTHONHASHSEED)."""
+    if isinstance(x, dict):
+        return {str(k): _canon(v) for k, v in sorted(x.items(), key=lambda kv: str(kv[0]))}
+    if isinstance(x, (set, frozenset)):
+        return sorted((_canon(v) for v in x), key=lambda v: json.dumps(v, sort_keys=True, default=str))
+    if isinstance(x, (list, tuple)):
+        return [_canon(v) for v in x]
+    if isinstance(x, (str, int, float, bool)) or x is None:
+        return x
+    return str(x)
+
+
+def uuid_seed(*key):
+    """A seed for seeded_uuids from `key` (JSON-able data; paths are read as their files' bytes by the caller)."""
+    return hashlib.sha256(json.dumps(_canon(list(key)), sort_keys=True, default=str).encode()).hexdigest()
+
+
+@contextlib.contextmanager
+def seeded_uuids(seed):
+    """new_uuid() and soft_uuid() inside the scope draw from a generator seeded by `seed` (uuid_seed): the same
+    input writes the same uuids. Scopes nest (the inner one wins); outside any scope uuids are random."""
+    tok = _UUID_RNG.set(random.Random(int(hashlib.sha256(str(seed).encode()).hexdigest()[:32], 16)))
+    try:
+        yield
+    finally:
+        _UUID_RNG.reset(tok)
+
+
+def _uuid_bytes():
+    r = _UUID_RNG.get()
+    return _uuid.uuid4().bytes if r is None else r.getrandbits(128).to_bytes(16, "big")
+
+
 def new_uuid():
-    return str(_uuid.uuid4())
+    b = bytearray(_uuid_bytes())
+    b[6] = (b[6] & 0x0F) | 0x40          # version 4
+    b[8] = (b[8] & 0x3F) | 0x80          # RFC 9562 variant
+    return str(_uuid.UUID(bytes=bytes(b)))
 
 
 # Soft copper: locked tracks and vias that a router laid for physics (haslam.em.pnr --lock) and that the
@@ -87,7 +136,7 @@ SOFT_TAG = "6b616573"
 
 def soft_uuid():
     """A new uuid that marks its item as soft copper (random but for the tag, version and variant)."""
-    b = bytearray(_uuid.uuid4().bytes)
+    b = bytearray(_uuid_bytes())
     b[0:4] = bytes.fromhex(SOFT_TAG)
     b[6] = (b[6] & 0x0F) | 0x80          # version 8 (vendor-specific)
     b[8] = (b[8] & 0x3F) | 0x80          # RFC 9562 variant
