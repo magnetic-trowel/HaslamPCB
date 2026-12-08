@@ -368,6 +368,32 @@ def target_copper_room(target, layer):
     return _ROOMS[key]
 
 
+def target_fixed_room(target, net, layer):
+    """The region a held pad of `net` on `layer` may take on `target`: everywhere but the board's fixed copper (its
+    drawn net copper, locked tracks and vias: stage.integrate.fixed_copper) of other nets, grown by their clearance
+    (StagePose.legal). The net's own fixed copper is no conflict: the hold lays the stage's copper over it. Cached."""
+    key = (target, "fixed", net, layer)
+    if key not in _ROOMS:
+        from shapely.geometry import box
+        from shapely.ops import unary_union
+        from haslam.board.kicad_file import load
+        from haslam.stage.integrate import board_inside, fixed_copper
+        from haslam.stage.resources import clearance
+        if (target, "fc") not in _ROOMS:
+            tb = load(target)
+            _ROOMS[(target, "fc")] = (tb, fixed_copper(tb))
+        tb, fc = _ROOMS[(target, "fc")]
+        ins = board_inside(tb)
+        if ins is None:
+            _ROOMS[key] = None
+            return None
+        x0, y0, x1, y1 = ins.bounds
+        every = box(x0 - 50.0, y0 - 50.0, x1 + 50.0, y1 + 50.0)
+        bad = [g.buffer(clearance(tb, n)) for n, l, g in fc if l == layer and n != net]
+        _ROOMS[key] = every.difference(unary_union(bad)) if bad else None      # None: nothing to keep off
+    return _ROOMS[key]
+
+
 def room_excess(stage_board, target, h=0.25, bound=False):
     """How far a stage misses the target's room: dict(excess_mm2, tolerance_mm2, rot). Over every translation and
     quarter turn, the least of: the stage parts' courtyards (a part without one: its pads' hull) outside target_room
@@ -401,6 +427,21 @@ def room_excess(stage_board, target, h=0.25, bound=False):
         Z = unary_union([z.outline for z in stage_board.zones
                          if (z.name or "").startswith("haslam-pst:") and z.layers[0] == layer and z.outline is not None])
         parts.append((Z, target_copper_room(target, layer)))
+    # the stage's pads against the board's fixed copper of other nets, per net and layer (legal: a held pad keeps off
+    # fixed copper of another net; its own net's is no conflict)
+    from haslam.route.critical_recheck import pad_poly
+    from haslam.stage.integrate import _poly_layers
+    cu = list(stage_board.stackup.copper) if stage_board.stackup and stage_board.stackup.copper else ["F.Cu", "B.Cu"]
+    by = {}
+    for f in fps:
+        for q in f.pads:
+            if q.net:
+                for l in _poly_layers(q, cu):
+                    by.setdefault((q.net, l), []).append(pad_poly(f, q))
+    for (net, l), gs in sorted(by.items()):
+        room_ = target_fixed_room(target, net, l)
+        if room_ is not None:
+            parts.append((unary_union(gs), room_))
     parts = [(g, r) for g, r in parts if g is not None and not g.is_empty and r is not None]
     if not parts:
         return dict(excess_mm2=0.0, tolerance_mm2=0.0, rot=None)
