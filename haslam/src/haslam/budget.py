@@ -509,21 +509,24 @@ def set_mode(mode, rates=None):
     return _clock
 
 
-def set_ceiling(budget_s):
-    """The run's wall limits for a budget of `budget_s`, from the clock's start: its hard deadline
+def set_ceiling(budget_s, after_s=0.0):
+    """The run's wall limits for a budget of `budget_s`, from `after_s` wall seconds after the clock's start (the
+    time a step with a budget of its own took before the run's stages: haslam.stage.menu): its hard deadline
     (HARD_FACTOR x, or the parent's HASLAM_DEADLINE if sooner), and the ceiling past which the run has
     failed and now() is infinite (work mode: CEILING_FACTOR x, or sooner, leaving WRAP_SHARE of the
     time to the hard deadline for finishing)."""
     c = clock()
     start = time.time() - c.wall()
-    c.hard = min(c.hard or math.inf, start + HARD_FACTOR * float(budget_s))
-    c.ceiling = min(CEILING_FACTOR * float(budget_s), (1.0 - WRAP_SHARE) * (c.hard - start))
+    begin = start + float(after_s)
+    c.hard = min(c.hard or math.inf, begin + HARD_FACTOR * float(budget_s))
+    c.ceiling = min(float(after_s) + CEILING_FACTOR * float(budget_s), float(after_s) + (1.0 - WRAP_SHARE) * (c.hard - begin))
 
 
-def start_run(budget_s):
-    """A CLI's entry: set the wall limits for this run's budget and print the clock's report at exit."""
+def start_run(budget_s, after_s=0.0):
+    """A CLI's entry: set the wall limits for this run's budget (from `after_s` after the clock's start,
+    set_ceiling) and print the clock's report at exit."""
     import atexit
-    set_ceiling(budget_s)
+    set_ceiling(budget_s, after_s)
     _exit_on_sigterm()
     atexit.register(lambda: print("[haslam.budget] " + json.dumps(clock().report()), flush=True))
 

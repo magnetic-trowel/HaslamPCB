@@ -72,16 +72,16 @@ def run(a):
     stage_menu = None
     q = {k.rsplit(".", 1)[-1]: v for k, v in S.current().items()}
     if q.get("stage_modules") == "auto":
-        # the stage-module menu built here (haslam.stage.menu); its seconds are charged to the run: the stages after
-        # it get the budget less them (at most half of it goes to the menu)
+        # the stage-module menu built here (haslam.stage.menu) with a budget of its own (menu.need_s, fitted on searches
+        # that ran to their end): the run's stages keep their whole --time, so the run's total is the menu's time
+        # plus --time, and the run's wall limits start after the menu (main)
         from haslam import budget as B
         from haslam.stage import menu as SM
-        root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=a.seed, trials=int(q.get("stage_menu_trials") or 16),
-                                    timeout_s=0.5 * a.time if a.time else None, log=_log)
+        root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=int(q.get("stage_menu_seed") or 0),
+                                    trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input), log=_log)
         S.use([f"stage_modules={root}"])
-        B.charge("child_s", float(stage_menu["seconds"]))
         if a.time:
-            a.time = max(0.5 * a.time, a.time - float(stage_menu["seconds"]))
+            _start_run(float(a.time), after_s=B.clock().wall())
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
     # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
@@ -340,6 +340,15 @@ def _loop_keys():
     return set(DEFAULTS) | {"modules"}
 
 
+def _menu_auto(sets):
+    """--set stage_modules=auto among `sets` (the menu is built before the run's clock starts)."""
+    for kv in sets or ():
+        k, _, v = str(kv).partition("=")
+        if k.rsplit(".", 1)[-1].strip() == "stage_modules" and v.strip().strip('"\'') == "auto":
+            return True
+    return False
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="haslam.joint.cli", description="joint placement and routing")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -373,8 +382,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
-    if getattr(a, "time", None):
-        _start_run(float(a.time))
+    if getattr(a, "time", None) and not _menu_auto(a.set):
+        _start_run(float(a.time))       # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
     _numba_cache()

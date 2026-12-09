@@ -1147,6 +1147,9 @@ def main(argv=None):
     ap.add_argument("--trials", type=int, default=60)
     ap.add_argument("--batch", type=int, default=4, help="trials judged by the full evaluator per round")
     ap.add_argument("--oversample", type=int, default=3, help="trials staged and quoted per judged trial")
+    ap.add_argument("--workers", type=int, default=0,
+                    help="worker processes (default --batch); more stage a round's quotes at once (up to batch x "
+                         "oversample) without changing which trials are asked or judged")
     ap.add_argument("--sampler", default="tpe", choices=("tpe", "nsga2"))
     ap.add_argument("--context", default="free", choices=("free", "human"),
                     help="free: the stage synthesized alone, limits capped at 1 (a new design; the default). human: on "
@@ -1287,9 +1290,101 @@ def main(argv=None):
                                      **heat0,
                                      bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0,
                                      **({"layout": "knobs"} if a.library_seed else {})), a.physical_ranges))
+        try:                                       # the yardstick's resources: the human stage's copper, measured
+            from haslam.stage import resources as RS
+            human_res = RS.summary(RS.of_human(board_b, cell, margin=1.0, fills=_fills(str(board_src))))
+        except Exception as e:  # noqa: BLE001
+            human_res = dict(error=f"{type(e).__name__}: {e}"[:300])
+        yard = yardstick_values(ref, human_res if "error" not in human_res else None)
+
+        def write_cell():
+            """This cell's Pareto file from the trials judged so far (after every round, so a search stopped or killed
+            at any point leaves the menu of what it judged; written to a temporary name and renamed, never half)."""
+            tmp_p = out / f"{tag}.pareto.json.part"
+            by_trial = {}
+            for line in (open(log_path) if log_path.exists() else []):
+                r = json.loads(line)
+                if isinstance(r.get("trial"), int):
+                    by_trial[r["trial"]] = r
+            names = [FREE_OBJECTIVE.get(o, o) for o in objectives] if free else list(objectives)
+            pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(names, t.values)), knobs=t.params,
+                           resources=(by_trial.get(t.number) or {}).get("resources"),
+                           watts=(by_trial.get(t.number) or {}).get("cost_W"),
+                           watts_range=(by_trial.get(t.number) or {}).get("cost_W_range"),
+                           split_W=(by_trial.get(t.number) or {}).get("split_W"),
+                           bus_V=(by_trial.get(t.number) or {}).get("bus_V"),
+                           area_mm2=((by_trial.get(t.number) or {}).get("resources") or {}).get("taken_mm2"),
+                           limit_u=(by_trial.get(t.number) or {}).get("limit_u"),
+                           **member_terms(by_trial.get(t.number) or {}),
+                           board=(by_trial.get(t.number) or {}).get("board"))
+                      for t in study.best_trials
+                      if all(c <= 0 for c in t.user_attrs.get("constraints", [1])) and t.user_attrs.get("fidelity") == "full"]
+            libs = [r for r in lib_recs if r.get("cost_W") is not None and r.get("other_excess", 1) <= 0]
+            lib_ref = min(libs, key=lambda r: r["cost_W"]) if libs else None
+            for p_ in pareto:                          # PST10: does the search stage dominate the library stage?
+                p_["dominates_library"] = None if lib_ref is None else bool(
+                    p_["objectives"]["watts"] <= lib_ref["cost_W"]
+                    and p_["objectives"].get("emission", lib_ref["emission_u"]) <= lib_ref["emission_u"] * (1 + a.tol))
+                # a stage alone and the human stage on its board are not judged on the same terms: no dominance is read
+                p_["dominates_yardstick"] = None if free else dominates(p_["objectives"], yard, objectives, a.tol)
+            classes = port_classes(by_trial.values())
+            # the full-vector archive of every judged legal trial, whatever steered the sampler (front.py): each limit its
+            # own objective, pruned by dominance only; the reference-point pick and the knee beside it
+            from haslam.stage import front as FR
+            legal = [(f"t{r['trial']}", r) for r in sorted(by_trial.values(), key=lambda r: r["trial"])
+                     if r.get("fidelity") == "full" and r.get("cost_W") is not None and r.get("drc_excess", 1) == 0]
+            full_front = FR.summarize(legal, yard=None if free or not ref else ref, batch=a.batch)
+            from haslam.stage.library import context as _ctx
+            json.dump(dict(board=a.board, cell=cell["id"], objectives=names, context=a.context,
+                           k_dev=dict(typ=__import__("haslam.stage.terms", fromlist=["x"]).K_DEV,
+                                      range=list(__import__("haslam.stage.terms", fromlist=["x"]).K_DEV_RANGE)),
+                           limits=dict(reading="graded, not a gate: the 'limits' objective is haslam.stage.terms.graded "
+                                               "(the evaluator's phi(u), CVaR 20 % over the corners) of " + ", ".join(OTHER) +
+                                               "; every member lists the limits above 1 (exceeded)",
+                                       graded=list(OTHER), emission_objective=list(EMISSION),
+                                       not_evaluated=dict(
+                                           __import__("haslam.stage.terms", fromlist=["x"]).ALONE_NOT_EVALUATED,
+                                           **({} if ports else {"loss.copper (the stage's DC conduction loss)":
+                                                                "no output port: the facts state no output current for "
+                                                                "the cell, or it has no output capacitor"}))
+                                       if free else {}),
+                           resources_objective=dict(
+                               name="area" if free else "resources",
+                               unit="mm^2 of copper area the stage takes, summed over the copper layers (per layer in each "
+                                    "member's area_mm2). NOT haslam.stage.resources' displaced routing: a stage alone has no "
+                                    "board demand, so objective_mm2 is null and no exchange rate in that unit follows from "
+                                    "this file; the placer prices each member's per-layer area with the real board's demand"
+                               if free else
+                               "mm^2 of other nets' routing displaced (haslam.stage.resources objective_mm2: area x the "
+                               "board's RUDY demand); area_mm2 per layer beside it"),
+                           alone=alone_rec, ports=ports,
+                           legal=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"
+                                     and all(c <= 0 for c in r.get("constraints") or [1])),
+                           within_every_limit=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"
+                                                  and not [e for e in r.get("exceeded") or [] if e["limit"] in OTHER]),
+                           port_classes=classes, front=full_front,
+                           judged=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"),
+                           yardstick=dict(cost_W=yard.get("watts"), limit_u=ref.get("limit_u") or {}, resources=human_res,
+                                          objectives=yard, role="feasibility cap and reference" if not free else
+                                          "reference only (not an input, not a cap)"),
+                           target_context=_ctx(board_b, cell), options=dict(library_seed=a.library_seed,
+                                                                      library_origins=a.library_origins,
+                                                                      physical_ranges=a.physical_ranges,
+                                                                      library_pool=a.library_pool),
+                           facts=facts, set_values=a.set_value,
+                           operating_point=C._operating_point(b, cell, facts) if facts else None,
+                           library_reference=None if lib_ref is None else dict(
+                               template=lib_ref.get("library_template"), cost_W=lib_ref["cost_W"],
+                               emission_u=lib_ref["emission_u"], board=lib_ref.get("board")),
+                           library_tried=[dict(template=r.get("library_template"), cost_W=r.get("cost_W"),
+                                               drc_excess=r.get("drc_excess"), unplaced=r.get("unplaced"))
+                                          for r in lib_recs],
+                           pareto=pareto), open(tmp_p, "w"), indent=1, default=str)
+            os.replace(tmp_p, out / f"{tag}.pareto.json")
+
         done, pairs = 0, []
         lib_recs = []
-        with ProcessPoolExecutor(max_workers=a.batch) as pool:
+        with ProcessPoolExecutor(max_workers=max(a.batch, a.workers or a.batch)) as pool:
             seeds = library_seeds(a.board, b, cell, k=max(a.library, a.library_pool),
                                   origins=[o for o in a.library_origins.split(",") if o]) if a.library else []
             layouts = {}
@@ -1373,98 +1468,18 @@ def main(argv=None):
                         with open(log_path, "a") as fh:
                             fh.write(json.dumps(rec, default=str) + "\n")
                     done += len(trials)
+                    write_cell()
             except _Stopped:
-                # SIGTERM (haslam.stage.menu at its time limit): the round in flight is dropped, the trials judged
+                # SIGTERM (the job stopped): the round in flight is dropped, the trials judged
                 # so far make this cell's Pareto set, and no later cell is searched
                 for proc in list(getattr(pool, "_processes", {}).values()):
                     proc.terminate()
                 pool.shutdown(wait=False, cancel_futures=True)
             SEARCHING[0] = False
-        by_trial = {}
-        for line in open(log_path):
-            r = json.loads(line)
-            if isinstance(r.get("trial"), int):
-                by_trial[r["trial"]] = r
-        names = [FREE_OBJECTIVE.get(o, o) for o in objectives] if free else list(objectives)
-        pareto = [dict(trial=t.number, values=t.values, objectives=dict(zip(names, t.values)), knobs=t.params,
-                       resources=(by_trial.get(t.number) or {}).get("resources"),
-                       watts=(by_trial.get(t.number) or {}).get("cost_W"),
-                       watts_range=(by_trial.get(t.number) or {}).get("cost_W_range"),
-                       split_W=(by_trial.get(t.number) or {}).get("split_W"),
-                       bus_V=(by_trial.get(t.number) or {}).get("bus_V"),
-                       area_mm2=((by_trial.get(t.number) or {}).get("resources") or {}).get("taken_mm2"),
-                       limit_u=(by_trial.get(t.number) or {}).get("limit_u"),
-                       **member_terms(by_trial.get(t.number) or {}),
-                       board=(by_trial.get(t.number) or {}).get("board"))
-                  for t in study.best_trials
-                  if all(c <= 0 for c in t.user_attrs.get("constraints", [1])) and t.user_attrs.get("fidelity") == "full"]
-        libs = [r for r in lib_recs if r.get("cost_W") is not None and r.get("other_excess", 1) <= 0]
-        lib_ref = min(libs, key=lambda r: r["cost_W"]) if libs else None
-        try:                                       # the yardstick's resources: the human stage's copper, measured
-            from haslam.stage import resources as RS
-            human_res = RS.summary(RS.of_human(board_b, cell, margin=1.0, fills=_fills(str(board_src))))
-        except Exception as e:  # noqa: BLE001
-            human_res = dict(error=f"{type(e).__name__}: {e}"[:300])
-        yard = yardstick_values(ref, human_res if "error" not in human_res else None)
-        for p_ in pareto:                          # PST10: does the search stage dominate the library stage?
-            p_["dominates_library"] = None if lib_ref is None else bool(
-                p_["objectives"]["watts"] <= lib_ref["cost_W"]
-                and p_["objectives"].get("emission", lib_ref["emission_u"]) <= lib_ref["emission_u"] * (1 + a.tol))
-            # a stage alone and the human stage on its board are not judged on the same terms: no dominance is read
-            p_["dominates_yardstick"] = None if free else dominates(p_["objectives"], yard, objectives, a.tol)
-        classes = port_classes(by_trial.values())
-        # the full-vector archive of every judged legal trial, whatever steered the sampler (front.py): each limit its
-        # own objective, pruned by dominance only; the reference-point pick and the knee beside it
-        from haslam.stage import front as FR
-        legal = [(f"t{r['trial']}", r) for r in sorted(by_trial.values(), key=lambda r: r["trial"])
-                 if r.get("fidelity") == "full" and r.get("cost_W") is not None and r.get("drc_excess", 1) == 0]
-        full_front = FR.summarize(legal, yard=None if free or not ref else ref, batch=a.batch)
-        from haslam.stage.library import context as _ctx
-        json.dump(dict(board=a.board, cell=cell["id"], objectives=names, context=a.context,
-                       k_dev=dict(typ=__import__("haslam.stage.terms", fromlist=["x"]).K_DEV,
-                                  range=list(__import__("haslam.stage.terms", fromlist=["x"]).K_DEV_RANGE)),
-                       limits=dict(reading="graded, not a gate: the 'limits' objective is haslam.stage.terms.graded "
-                                           "(the evaluator's phi(u), CVaR 20 % over the corners) of " + ", ".join(OTHER) +
-                                           "; every member lists the limits above 1 (exceeded)",
-                                   graded=list(OTHER), emission_objective=list(EMISSION),
-                                   not_evaluated=dict(
-                                       __import__("haslam.stage.terms", fromlist=["x"]).ALONE_NOT_EVALUATED,
-                                       **({} if ports else {"loss.copper (the stage's DC conduction loss)":
-                                                            "no output port: the facts state no output current for "
-                                                            "the cell, or it has no output capacitor"}))
-                                   if free else {}),
-                       resources_objective=dict(
-                           name="area" if free else "resources",
-                           unit="mm^2 of copper area the stage takes, summed over the copper layers (per layer in each "
-                                "member's area_mm2). NOT haslam.stage.resources' displaced routing: a stage alone has no "
-                                "board demand, so objective_mm2 is null and no exchange rate in that unit follows from "
-                                "this file; the placer prices each member's per-layer area with the real board's demand"
-                           if free else
-                           "mm^2 of other nets' routing displaced (haslam.stage.resources objective_mm2: area x the "
-                           "board's RUDY demand); area_mm2 per layer beside it"),
-                       alone=alone_rec, ports=ports,
-                       legal=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"
-                                 and all(c <= 0 for c in r.get("constraints") or [1])),
-                       within_every_limit=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"
-                                              and not [e for e in r.get("exceeded") or [] if e["limit"] in OTHER]),
-                       port_classes=classes, front=full_front,
-                       judged=sum(1 for r in by_trial.values() if r.get("fidelity") == "full"),
-                       yardstick=dict(cost_W=yard.get("watts"), limit_u=ref.get("limit_u") or {}, resources=human_res,
-                                      objectives=yard, role="feasibility cap and reference" if not free else
-                                      "reference only (not an input, not a cap)"),
-                       target_context=_ctx(board_b, cell), options=dict(library_seed=a.library_seed,
-                                                                  library_origins=a.library_origins,
-                                                                  physical_ranges=a.physical_ranges,
-                                                                  library_pool=a.library_pool),
-                       facts=facts, set_values=a.set_value,
-                       operating_point=C._operating_point(b, cell, facts) if facts else None,
-                       library_reference=None if lib_ref is None else dict(
-                           template=lib_ref.get("library_template"), cost_W=lib_ref["cost_W"],
-                           emission_u=lib_ref["emission_u"], board=lib_ref.get("board")),
-                       library_tried=[dict(template=r.get("library_template"), cost_W=r.get("cost_W"),
-                                           drc_excess=r.get("drc_excess"), unplaced=r.get("unplaced"))
-                                      for r in lib_recs],
-                       pareto=pareto), open(out / f"{tag}.pareto.json", "w"), indent=1, default=str)
+        if done < a.trials and not STOPPED[0]:
+            # haslam.stage.menu reads this line (its report's "stopped")
+            print(f"{tag}: search stopped at its budget ({done} of {a.trials} trials asked)", flush=True)
+        write_cell()
     return 0
 
 

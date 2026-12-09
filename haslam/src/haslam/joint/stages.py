@@ -85,8 +85,9 @@ STAGE_KEYS = frozenset({
     "portfolio_routers", "portfolio_first_s", "portfolio_growth",
     # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; all off unless stage_modules is set)
     "stage_modules",      # folder of stage modules (*.module.json, or <board id>/*.module.json): rigid macros, held copper;
-                          # "auto": the run builds the board's menu itself (haslam.stage.menu, charged to its budget)
+                          # "auto": the run builds the board's menu itself (haslam.stage.menu, a budget of its own)
     "stage_menu_trials",  # stage_modules=auto: the stage search's trials per cell (default 16)
+    "stage_menu_seed",    # stage_modules=auto: the stage search's own seed (default 0; not the run's: one menu a board)
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
