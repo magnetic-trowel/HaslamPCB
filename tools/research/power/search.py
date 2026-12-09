@@ -76,12 +76,28 @@ import re
 import shutil
 import sys
 import tempfile
+import signal
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+class _Stopped(Exception):
+    """SIGTERM during a search: stop asking for trials, write what is judged."""
+
+
+STOPPED = [False]
+SEARCHING = [False]       # inside a cell's trial rounds: a SIGTERM there ends the rounds (elsewhere it only marks)
+
+
+def _on_term(signum, frame):
+    STOPPED[0] = True
+    if SEARCHING[0]:
+        SEARCHING[0] = False
+        raise _Stopped()
 
 CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
 COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16), "bias": (-1.0, 1.0),
@@ -1227,7 +1243,10 @@ def main(argv=None):
     board_src, board_b, board_ref_drc, board_ref_path, board_facts = src, b, ref_drc, tmp / "ref.drc.json", facts
     if a.transplant_from:
         return transplant(a, board_src, board_b, cells, human, board_ref_drc, board_ref_path, facts, vip_mode, tmp, out)
+    signal.signal(signal.SIGTERM, _on_term)
     for ci, cell in enumerate(cells):
+        if STOPPED[0]:
+            break
         # --deadline: each cell left gets an equal share of the time to it; a cell stops asking for trials at its end
         # (the trials judged so far make its Pareto set)
         cell_end = (time.time() + (a.deadline - time.time()) / (len(cells) - ci)) if a.deadline else None
@@ -1311,47 +1330,56 @@ def main(argv=None):
                         study.enqueue_trial(_enq(dict(base, layout=tid, **{kk: _clamp(space, kk, cp[kk])
                                                                            for kk in COPPER_KNOBS
                                                                            if cp.get(kk) is not None}), a.physical_ranges))
-            while done < a.trials and (cell_end is None or time.time() < cell_end):
-                n_ask = min(a.batch * a.oversample, a.trials - done)
-                trials, jobs = [], []
-                for i in range(n_ask):
-                    t = study.ask()
-                    k = {}
-                    for n, (lo, hi) in space.items():
-                        k[n] = _suggest(t, n, lo, hi, a.physical_ranges)
-                    if a.library_seed and layouts:
-                        k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
-                    trials.append(t)
-                    jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.w{done + i}"), ref_drc,
-                                 layouts.get(k.get("layout")), str(ref_path), facts, free,
-                                 (a.target or str(board_src)) if free else None))
-                staged = list(pool.map(trial_stage, jobs))
-                # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
-                order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
-                               key=lambda i: staged[i]["quote_W"])
-                pick = order[:a.batch]
-                judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol, facts, free) for i in pick]))
-                for i, r in zip(pick, judged):
-                    staged[i] = r
-                    if r.get("cost_W"):
-                        pairs.append((r["quote_W"], r["cost_W"]))
-                fit = _fit(pairs)
-                for t, rec in zip(trials, staged):
-                    vals, cons, fid = objective_values(rec, objectives, fit)
-                    full = fid == "full"
-                    if fid == "quote":
-                        rec["fidelity"] = "quote"
-                    t.set_user_attr("constraints", cons)
-                    t.set_user_attr("fidelity", rec.get("fidelity", "none"))
-                    study.tell(t, vals)
-                    rec["trial"], rec["constraints"] = t.number, cons
-                    if full and rec.get("board"):
-                        keep = out / f"{tag}.t{t.number}.kicad_pcb"
-                        shutil.copy2(rec["board"], keep)
-                        rec["board"] = str(keep)
-                    with open(log_path, "a") as fh:
-                        fh.write(json.dumps(rec, default=str) + "\n")
-                done += len(trials)
+            SEARCHING[0] = True
+            try:
+                while done < a.trials and not STOPPED[0] and (cell_end is None or time.time() < cell_end):
+                    n_ask = min(a.batch * a.oversample, a.trials - done)
+                    trials, jobs = [], []
+                    for i in range(n_ask):
+                        t = study.ask()
+                        k = {}
+                        for n, (lo, hi) in space.items():
+                            k[n] = _suggest(t, n, lo, hi, a.physical_ranges)
+                        if a.library_seed and layouts:
+                            k["layout"] = t.suggest_categorical("layout", ["knobs"] + sorted(layouts))
+                        trials.append(t)
+                        jobs.append((str(src), cell, dict(k, _via_in_pad=vip_mode, **esc), str(tmp / f"{tag}.w{done + i}"), ref_drc,
+                                     layouts.get(k.get("layout")), str(ref_path), facts, free,
+                                     (a.target or str(board_src)) if free else None))
+                    staged = list(pool.map(trial_stage, jobs))
+                    # the full evaluator for the `batch` best by quote (space mapping: the quote orders, the judge decides)
+                    order = sorted([i for i, r in enumerate(staged) if r.get("quote_W") is not None],
+                                   key=lambda i: staged[i]["quote_W"])
+                    pick = order[:a.batch]
+                    judged = list(pool.map(trial_judge, [(staged[i], cell, ref_u, a.tol, facts, free) for i in pick]))
+                    for i, r in zip(pick, judged):
+                        staged[i] = r
+                        if r.get("cost_W"):
+                            pairs.append((r["quote_W"], r["cost_W"]))
+                    fit = _fit(pairs)
+                    for t, rec in zip(trials, staged):
+                        vals, cons, fid = objective_values(rec, objectives, fit)
+                        full = fid == "full"
+                        if fid == "quote":
+                            rec["fidelity"] = "quote"
+                        t.set_user_attr("constraints", cons)
+                        t.set_user_attr("fidelity", rec.get("fidelity", "none"))
+                        study.tell(t, vals)
+                        rec["trial"], rec["constraints"] = t.number, cons
+                        if full and rec.get("board"):
+                            keep = out / f"{tag}.t{t.number}.kicad_pcb"
+                            shutil.copy2(rec["board"], keep)
+                            rec["board"] = str(keep)
+                        with open(log_path, "a") as fh:
+                            fh.write(json.dumps(rec, default=str) + "\n")
+                    done += len(trials)
+            except _Stopped:
+                # SIGTERM (haslam.stage.menu at its time limit): the round in flight is dropped, the trials judged
+                # so far make this cell's Pareto set, and no later cell is searched
+                for proc in list(getattr(pool, "_processes", {}).values()):
+                    proc.terminate()
+                pool.shutdown(wait=False, cancel_futures=True)
+            SEARCHING[0] = False
         by_trial = {}
         for line in open(log_path):
             r = json.loads(line)

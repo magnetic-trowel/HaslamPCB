@@ -26,6 +26,7 @@ import time
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[4] / "tools" / "research" / "power"
+GRACE_S = 120.0         # s a stopped search gets to write its Pareto set
 FILES = (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".kicad_prl", ".haslam_intent.json")
 
 
@@ -89,15 +90,25 @@ def build(board, workdir, seed=0, trials=16, timeout_s=None, log=print):
         search += ["--deadline", f"{time.time() + 0.7 * float(timeout_s):.0f}"]
     with open(root / "menu.log", "w") as lf:
         for name, cmd in (("search", search), ("modules", export)):
-            left = None if timeout_s is None else max(1.0, float(timeout_s) - (time.monotonic() - t0))
+            left = None if timeout_s is None or name == "modules" else max(1.0, float(timeout_s) - (time.monotonic() - t0))
             t = time.monotonic()
             lf.write("$ " + " ".join(cmd) + "\n")
             lf.flush()
+            pr = subprocess.Popen(cmd, cwd=str(Path(__file__).resolve().parents[3]), env=env, stdout=lf,
+                                  stderr=subprocess.STDOUT)
             try:
-                r = subprocess.run(cmd, cwd=str(Path(__file__).resolve().parents[3]), env=env, stdout=lf, stderr=subprocess.STDOUT, timeout=left)
-                code = r.returncode
+                code = pr.wait(timeout=left)
             except subprocess.TimeoutExpired:
-                code = "timeout"
+                # the search writes the trials judged so far as its Pareto set on SIGTERM (search.py); the grace is
+                # the time that takes, charged like the rest
+                pr.terminate()
+                try:
+                    pr.wait(timeout=GRACE_S)
+                    code = "stopped at the time limit"
+                except subprocess.TimeoutExpired:
+                    pr.kill()
+                    pr.wait()
+                    code = "killed at the time limit"
             rep["steps"].append(dict(step=name, exit=code, seconds=round(time.monotonic() - t, 1)))
             log(f"stage menu: {name} exit {code} ({time.monotonic() - t:.0f}s)")
     rep["seconds"] = round(time.monotonic() - t0, 1)
