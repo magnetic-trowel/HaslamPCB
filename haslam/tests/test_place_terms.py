@@ -181,6 +181,20 @@ def test_hot_loop_through_two_caps_keeps_the_shared_switch_path():
     assert par < row['value'] <= min(loops.values()) + 1e-9
 
 
+def test_null_input_voltage_uses_high_prior():
+    b, brief = buck_board()
+    cell = next(s for s in brief['structures'] if s.get('id') == 'cell:buck:U1')
+    cell['caps'] = ['uuid-C2', 'uuid-C1']
+    cell['caps_p'] = {'uuid-C2': 0.95, 'uuid-C1': 0.95}
+    T = _terms(b, brief)
+    poses = T.bv.pose0()
+    row = next(r for r in T.breakdown(poses) if r['id'] == 'cell:buck:U1')
+    loops = {c['label']: c['value'] for c in row['components'] if '|' not in c['label']}
+    assert len(loops) == 2 and any('|' in c['label'] for c in row['components'])
+    par = 1.0 / sum(1.0 / v for v in loops.values())
+    assert par < row['value'] <= min(loops.values()) + 1e-9
+
+
 def test_null_input_voltage_uses_the_briefs_prior():
     """A bus of unknown voltage: the brief assumes the converter-input prior (haslam.circuit.resolve) and the placer
     prices the cell at it, flagged as a prior."""

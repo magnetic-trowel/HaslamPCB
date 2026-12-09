@@ -71,6 +71,10 @@ RATES = {
                                 # the joint loop's place stage with the compiled moves at their rate)
     "cpsat_dtime": 5.0,         # one unit of CP-SAT deterministic time with its model's build (measured 3.8-4.5 s
                                 # on 65-328 pins; 5.2-5.4 s on 430 and 821 pins, 2026-11-14)
+    "stage_pose": 1.75e-4,      # one pose of an M3 stage's pose walk (stage.integrate.pose_front: its feed, the two room
+                                # floors, legality and the room of the poses not pruned); CPU s, least squares over 8
+                                # variants of feastorg and akoerner (calib_hold, 2026-12-07; host loaded, CPU time)
+    "stage_exact": 8.55e-2,     # one kept candidate's exact conflict check (StagePose.exact: module.plan + conflicts)
     "fr_work": 9.2e-6,          # one Freerouting search step on a 430-pin board (fork autorouter.max_work);
                                 # haslam.route.freerouting scales it with the board (work_scale: pins^1.43, at most
                                 # 3x) and charges its passes by pins (FR_PASS_S, FR_UNROUTED_S). Fitted

@@ -81,6 +81,7 @@ class Macro:
     layouts: list
     structs: list
     anchored: bool = False   # the anchor is a locked part
+    rigid: bool = False      # moved only whole by the annealer (a held power stage, haslam.stage.macro.stage_macro)
 
 
 # ----------------------------------------------------------------------------- brief

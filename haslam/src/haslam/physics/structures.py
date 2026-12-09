@@ -879,3 +879,30 @@ class FeedComp:
         from .jit import PY
         return self.alpha * (self.kern or PY).mst_len(st.Xa, st.Ya, st.Ca, st.Sa, st.Ga, self._ti, self._lx, self._ly,
                                                       *self._scr)
+
+
+class TreeLossComp:
+    """DC feed loss of a power net (mW): I^2 R over the edges of its terminals' Euclidean minimum spanning tree,
+    each edge at the current through it and the width that current needs (haslam.physics.feeds: tree_loss).
+    terms: one per part on the net; amps: what each injects into the net's copper (A; a load negative)."""
+
+    kern = None
+
+    def __init__(self, terms, amps, w_class, t_mm=None):
+        from . import feeds as FE
+        t_mm = FE.CU_T_MM if t_mm is None else t_mm
+        self.T = terms
+        self.amps = np.array(amps, float)
+        self.wc, self.kipc, self.rsq = float(w_class), FE.ipc_k(t_mm), FE.RHO_OHM_MM / t_mm
+        self.parts = tuple(sorted({t.i for t in terms}))
+        n = len(terms)
+        self._ti = np.array([t.i for t in terms], np.int64)
+        self._lx = np.array([t.lx for t in terms], float)
+        self._ly = np.array([t.ly for t in terms], float)
+        self._scr = (np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n, np.bool_), np.zeros(n, np.int64),
+                     np.zeros(n, np.int64), np.zeros(n))
+
+    def value(self, st):
+        from .jit import PY
+        return (self.kern or PY).tree_loss(st.Xa, st.Ya, st.Ca, st.Sa, st.Ga, self._ti, self._lx, self._ly, self.amps,
+                                           self.wc, self.kipc, self.rsq, *self._scr)

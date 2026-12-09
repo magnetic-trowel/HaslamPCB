@@ -147,6 +147,7 @@ class Plan:
     obstacle_classes: dict = field(default_factory=dict)
     obstacles: list = field(default_factory=list)
     net_graphics: list = field(default_factory=list)   # (net, {layer: polygon}, obstacle class, why)
+    stage_soft: list = field(default_factory=list)     # opt-in: soft stage copper prices (critical_grid.stage_soft_cost)
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
@@ -352,6 +353,7 @@ DEFAULTS = dict(
                                    # isolated sensor field, an area the design keeps bare); "" none
     thermal_via_pitch=1.0,         # mm: grid pitch of thermal vias (the board's same-net via pitch still applies)
     thermal_via_max=16,            # thermal vias per part at most
+    stage_via_in_pad="warn",       # power-stage synthesis: "warn" | "allow" | "forbid" vias in SMD pads (haslam.stage.options)
     thermal_via_in_pad=1,          # 1: thermal vias inside an exposed pad (as critical routing's plane vias); 0:
                                    # only on the pour around it (for assembly that cannot plug vias in pads)
     escape_fanout=0,               # placement: 1 also reserves the dog-bone via sites of each ball grid on the
@@ -603,6 +605,9 @@ def current_widths(board_path, opts, copper):
     from . import power_copper as PC
     try:
         board = load(board_path)
+    except Exception:           # noqa: BLE001 - no board model: class widths as before, never a failed route
+        return {}
+    try:
         facts = None
         try:
             from haslam.excite.beliefs import board_facts
@@ -611,6 +616,11 @@ def current_widths(board_path, opts, copper):
             facts = None
         inj = DC.planned_injections(board, facts) or {}
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
+        inj = {}
+    stated = (opts or {}).get("stage_feeds")    # held power stages state their nets' currents (haslam.stage.integrate)
+    if stated:
+        inj = dict(inj, **stated)
+    if not inj:
         return {}
     net_of = {f"{f.ref}.{q.number}": q.net for f in board.footprints for q in f.pads if q.net}
     amps = {}
@@ -692,6 +702,7 @@ def plan(info, board_path, opts=None):
     rb = rule_board(info, board_path, opts)
     cu = list(info["copper"])
     p = Plan(copper=cu, rule_board=rb)
+    p.stage_soft = list(opts.get("stage_soft") or [])
     p.pad_entry = pad_entry_mode(board_path, opts)
     p.arc_policy = arc_policy(board_path, opts)
     sev = opts.get("severities") or {}
@@ -1227,10 +1238,21 @@ def _obstacles(info, rb, p, sev, opts):
                 vw = max(zc, _strict_min(rb, "clearance", zi, v, l), _strict_min(rb, "hole_clearance", zi, v, l) - ring)
                 vec[(n, l)] = (up(max(tw, EPS_SHORT)), up(max(vw, EPS_SHORT)))
         cls = _obstacle_class(p, "haslam_crit", vec)
+        port = (opts.get("stage_ports") or {}).get(z.get("name"))   # opt-in (haslam.stage.integrate, PST9)
         for l, polys in (z.get("layers") or {}).items():
             for rings in polys:
                 g = _poly(rings)
-                for part in (_hole_free(g) if g is not None else []):
+                if g is not None and port is not None:
+                    # a stage port: the zone is a pin of its net only inside the port window; the rest of it is a
+                    # keep-out for every net, its own included, so the net's feed reaches the stage there
+                    for q in getattr(g.difference(port), "geoms", [g.difference(port)]):
+                        for k in _hole_free(q):
+                            p.obstacles.append(Obstacle("keepout", l, k, cls, f"stage port {z.get('name')} {net}"))
+                    g = g.intersection(port)
+                    parts = [k for q in getattr(g, "geoms", [g]) for k in _hole_free(q)]
+                else:
+                    parts = _hole_free(g) if g is not None else []
+                for part in parts:
                     p.net_graphics.append((net, {l: part}, cls, f"zone {z.get('name')} {net}"))
     # ---- rule areas: KiCad's disallow test is plain intersection
     for z in info.get("zones") or []:

@@ -320,3 +320,57 @@ def test_copper_items_name_copper_as_kicads_drc_does(tmp_path):
         assert i["description"] == it["description"]
         assert math.isclose(i["pos"]["x"], it["pos"][0] / 1e6, abs_tol=1e-6)
         assert math.isclose(i["pos"]["y"], it["pos"][1] / 1e6, abs_tol=1e-6)
+
+
+def _png_1x1():
+    import struct
+    import zlib
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0)) + \
+        chunk(b"IDAT", zlib.compress(b"\x00\x00")) + chunk(b"IEND", b"")
+
+
+def test_module_apply_reads_a_board_with_an_embedded_image(tmp_path):
+    """KiCad's plain reader aborts the process on an embedded image unless pcbnew.LoadBoard has set up the image
+    handlers first: the module apply script warms them up as the bridge does."""
+    import base64
+    import subprocess
+    from haslam import module as MD
+    data = base64.b64encode(_png_1x1()).decode()
+    text = FIXTURE.read_text().rstrip()
+    assert text.endswith(")")
+    img = f'\n  (image (at 1 1) (layer "F.SilkS") (uuid "00000000-0000-0000-0000-00000000beef") (data "{data}"))\n'
+    p = _copy(tmp_path, text=text[:-1] + img + ")\n")
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps(dict(refs=[], zones=[], vias=[], keepouts=[], tracks=[], priority=10)))
+    script = tmp_path / "module_apply.py"
+    script.write_text(MD._PCBNEW)
+    out = tmp_path / "out.kicad_pcb"
+    r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(p), str(spec), str(out)], capture_output=True,
+                       text=True)
+    assert r.returncode == 0, r.stderr[-1000:]
+    assert "(image" in out.read_text()
+
+
+def test_module_apply_names_layers_canonically_on_a_board_with_user_layer_names(tmp_path):
+    """A board whose copper layers carry user names ((0 "F.Cu" signal "Top")): the module's zones name F.Cu."""
+    import re
+    import subprocess
+    from haslam import module as MD
+    text = re.sub(r'\(0 "F\.Cu" signal\)', '(0 "F.Cu" signal "Signal.Top")', FIXTURE.read_text(), count=1)
+    assert "Signal.Top" in text
+    p = _copy(tmp_path, text=text)
+    zone = dict(layer="F.Cu", net="GND", outline=[[0, 0], [2, 0], [2, 2], [0, 2]], priority=10)
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps(dict(refs=[], zones=[zone], vias=[], keepouts=[], tracks=[], priority=10,
+                                    min_thickness=0.15)))
+    script = tmp_path / "module_apply.py"
+    script.write_text(MD._PCBNEW)
+    out = tmp_path / "out.kicad_pcb"
+    r = subprocess.run([*pcbnew_io.kicad_python(), str(script), str(p), str(spec), str(out)], capture_output=True,
+                       text=True)
+    assert r.returncode == 0, r.stderr[-1000:]
+    zones = out.read_text().split("(zone")[1:]
+    assert any('(name "module")' in z and '(layer "F.Cu")' in z for z in zones)

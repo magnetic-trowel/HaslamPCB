@@ -196,6 +196,8 @@ class Annealer:
             for i in m.members:
                 if i in self.movset:
                     self.macro_of[i] = mi
+        # members of rigid macros (haslam.stage.macro.stage_macro; none by default): never a swap partner
+        self._rigid_parts = {i for m in self.macros if getattr(m, "rigid", False) for i in m.members}
         # ---- equal-footprint swap classes
         cls = {}
         for i in self.active:
@@ -646,8 +648,8 @@ class Annealer:
         i = self.active[rng.randrange(len(self.active))]
         u = rng.random()
         mi = self.macro_of.get(i)
-        if mi is not None and u < 0.25:
-            return self._macro_move(mi, r)
+        if mi is not None and (u < 0.25 or getattr(self.macros[mi], "rigid", False)):
+            return self._macro_move(mi, r)          # a rigid macro (a held power stage) moves only whole
         if u < 0.62:
             X = self.X[i] + rng.randint(-r, r)
             Y = self.Y[i] + rng.randint(-r, r)
@@ -664,12 +666,13 @@ class Annealer:
             return (i,), [(X, Y, k1)], kind
         # swap: an equal footprint if there is one, else any part on the same side
         cls = self.swap_class.get(i)
+        rig = self._rigid_parts
         if cls and rng.random() < 0.7:
             j = cls[rng.randrange(len(cls))]
-            if j != i:
+            if j != i and j not in rig:
                 return (i, j), [(self.X[j], self.Y[j], self.K[j]), (self.X[i], self.Y[i], self.K[i])], "swap_equal"
         j = self.active[rng.randrange(len(self.active))]
-        if j == i or self.side[j] != self.side[i]:
+        if j == i or self.side[j] != self.side[i] or j in rig:
             X = self.X[i] + rng.randint(-r, r)
             Y = self.Y[i] + rng.randint(-r, r)
             X, Y = self._clamp(i, X, Y, self.K[i])
@@ -702,11 +705,17 @@ class Annealer:
         if u < 0.7 or len(m.layouts) < 2:
             q = rng.choice((1, 2, 3))
             out = []
+            PX, PY = AX, AY
+            if getattr(m, "rigid", False):
+                # a rigid macro (a held power stage) turns about the middle of its members, so it stays where it is
+                # and swings into its neighbours as little as a turn can; about the anchor a turn is almost never
+                # accepted (0.2 % on split B: the members land on the parts beside the macro)
+                PX, PY = int(round(sum(self.X[i] for i in mem) / len(mem))), int(round(sum(self.Y[i] for i in mem) / len(mem)))
             for i in mem:
-                dx, dy = self.X[i] - AX, self.Y[i] - AY
+                dx, dy = self.X[i] - PX, self.Y[i] - PY
                 for _ in range(q):
                     dx, dy = dy, -dx      # KiCad +90 degrees, y down
-                out.append((AX + dx, AY + dy, self.P.parts[i].turn[self.K[i]][q]))
+                out.append((PX + dx, PY + dy, self.P.parts[i].turn[self.K[i]][q]))
             return tuple(mem), out, "macro_rotate"
         lay = m.layouts[rng.randrange(len(m.layouts))]
         # the macro's current turn: the anchor's rotation relative to the layout's

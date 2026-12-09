@@ -795,5 +795,7 @@ def potentials_many(mesh, inj_list, f, read=None, tol=TOL, net=None, op=None, wa
         if info["unbalanced"]:
             out.append((None, info))
             continue
-        out.append(({t: sysm.potential(x, t) for t in (read or mesh.terminals)}, info))
+        # only terminals this network has: a mesh can gain terminals after the network was built (wideband lumps the
+        # whole circuit into the mesh for its AC model after building its DC network), and those have no node here
+        out.append(({t: sysm.potential(x, t) for t in (read or mesh.terminals) if t in net.term_node}, info))
     return out

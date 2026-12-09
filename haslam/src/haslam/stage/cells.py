@@ -1,0 +1,500 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Stage primitives (PST12, docs/topics/architecture/power-stage-human-parity.md): member poses from a few knobs.
+
+The anchor (controller IC, else the high-side switch) stays where it is. Each movable member (haslam.stage.poses.movable)
+is placed by its role from knobs, never by a free grid search:
+
+| Role | Pad targets (where each pad wants to be) | Knobs |
+|---|---|---|
+| input caps (hot-loop cell) | rail pad at the controller's VIN pin, ground pad at its PGND pin, pushed out along the pins' outward normal | `cin_gap` (mm), `cin_split` (alternate caps across the controller's VIN/PGND pin pairs) |
+| rectifier / low side | switch-node pad at the SW pin, ground pad at the nearest input-cap ground pad | `rect_dir` (0-7, 45-degree steps) |
+| inductor (switch-node cell) | switch-node pad beside the SW pin in direction `ind_dir`, the other pad beyond it | `ind_dir` (0-7), `ind_gap` (mm), `ind_flip` (which pad faces SW: start winding) |
+| output caps | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground | `out_dir` (0-7), `out_gap` (mm) |
+| bootstrap cap (`bootstrap=True` only) | pin pad at the controller's bootstrap pin, along the pin's outward normal, switch-node pad toward the nearest switch-node pad | none (the pinout decides) |
+
+A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
+When that pose is illegal (haslam.stage.poses.Scene: courtyards, other nets' copper, holes, edge, rule areas), it goes
+to the legal pose nearest its targets (the fit's least-squares objective) over the whole board (Scene.place), so a
+member is unplaced only when the board has no room for it. aim="ray" instead takes the first legal pose along the
+knob's direction from the fit (`rect_dir`, the VIN pin's outward normal, `ind_dir`, `out_dir`); measured on ten boards
+it moved members 0 to 2 mm farther from their targets on average for at most 0.06 more distinct poses per knob set
+(blocked directions mostly leave the board and fall back to the nearest pose), so it is not the default. Which knobs
+are best is not judged here: the search (tools/research/power/search.py) asks the copper-aware quote and the
+evaluator. (A pad-to-pad fast loop model scored poses here until its loop L was found to rank trials against the
+evaluator; tag archive/pst-fast-pose-score.) Members are placed in loop order, each seeing the ones placed before it;
+when one finds no room (an earlier member took it), the stage is placed again with that member first. `poses(...)`
+returns ({uuid: (x, y, rot, side)}, notes); notes list the members still without a legal pose (they keep their pose on
+the input board and the caller decides), the order when it changed, and the members unplaced by the first pass.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from haslam.board import transform
+
+KNOBS = {
+    "cin_gap": (0.1, 2.0), "cin_split": (0, 1), "rect_dir": (0, 7), "ind_dir": (0, 7), "ind_gap": (0.1, 3.0),
+    "ind_flip": (0, 1), "out_dir": (0, 7), "out_gap": (0.1, 3.0),
+}
+DEFAULT = dict(cin_gap=0.3, cin_split=0, rect_dir=0, ind_dir=0, ind_gap=0.5, ind_flip=0, out_dir=0, out_gap=0.4)
+_KNOB0 = DEFAULT        # (the knob merge below: a trial's knob values, not run settings)
+
+
+def _dir(k):
+    a = math.radians(45.0 * (int(k) % 8))
+    return math.cos(a), math.sin(a)
+
+
+def _outward(fp, pad):
+    """Unit vector from the footprint's centre to the pad (the pin's outward normal for a leaded or QFN part)."""
+    dx, dy = pad.x - fp.x, pad.y - fp.y
+    n = math.hypot(dx, dy) or 1.0
+    return dx / n, dy / n
+
+
+def _exit(anchor_court, x, y, dx, dy, gap):
+    """The point `gap` mm beyond where the ray from (x, y) along (dx, dy) leaves the anchor's courtyard."""
+    from shapely.geometry import LineString, Point
+    if anchor_court is None or not anchor_court.buffer(1e-6).contains(Point(x, y)):
+        return x + dx * gap, y + dy * gap
+    far = LineString([(x, y), (x + dx * 100.0, y + dy * 100.0)])
+    hit = far.intersection(anchor_court.exterior if hasattr(anchor_court, "exterior") else anchor_court.boundary)
+    pts = [hit] if hit.geom_type == "Point" else list(getattr(hit, "geoms", []))
+    if not pts:
+        return x + dx * gap, y + dy * gap
+    d = min(math.dist((x, y), (q.x, q.y)) for q in pts if hasattr(q, "x"))
+    return x + dx * (d + gap), y + dy * (d + gap)
+
+
+def _fit(fp, targets, rots):
+    """Best (x, y, rot) putting the member's pads on `targets` ({pad number: (x, y)}) over rotations `rots`."""
+    best = None
+    for r in rots:
+        offs = {p.number: transform.pad_xy(fp, p, 0.0, 0.0, r, fp.side) for p in fp.pads if p.number in targets}
+        if not offs:
+            continue
+        cx = sum(targets[k][0] - offs[k][0] for k in offs) / len(offs)
+        cy = sum(targets[k][1] - offs[k][1] for k in offs) / len(offs)
+        err = sum((cx + offs[k][0] - targets[k][0]) ** 2 + (cy + offs[k][1] - targets[k][1]) ** 2 for k in offs)
+        if best is None or err < best[0]:
+            best = (err, cx, cy, r)
+    return best[1:] if best else (fp.x, fp.y, fp.rot)
+
+
+def _legalize(sc, fp, x, y, r, placed, step=None, max_shift=None):
+    """The legal pose nearest the pose (x, y, r): the pads' squared distance to where they are at that pose, over the
+    four rotations and the whole board (haslam.stage.poses.Scene.place), or None when the board has none.
+    (`step`, `max_shift`: the former ring search's compute bounds, ignored; kept for callers.)"""
+    targets = {p.number: transform.pad_xy(fp, p, x, y, r, fp.side) for p in fp.pads}
+    return sc.place(fp, targets, placed)
+
+
+def _operating_point(board, cell, facts=None):
+    """I (A), f_sw (Hz), V (switch-node swing, V), D for the cell: the stage ledger's typical values (haslam.stage.ledger:
+    intent, datasheet, schematic) where it has them, else the cell's own excite estimate. `facts` (opt-in; default
+    None = unchanged): haslam.intent operating facts the ledger reads as its "intent" source, the same facts the
+    caller hands the evaluator (haslam.excite.evaluate(intent=...))."""
+    ex = cell.get("excite") or {}
+    I, f, V, vo = ex.get("I"), ex.get("f_sw_Hz"), ex.get("V"), None
+    src = {"intent": facts} if facts else None
+    fa = None
+    try:
+        from haslam.stage.ledger import stage_facts
+        fa = stage_facts(board, cell, src)
+
+        def typ(k):
+            v = fa.get(k)
+            return v.get("value") if isinstance(v, dict) else None
+        I = typ("I_out_A") or I
+        f = typ("f_sw_Hz") or f
+        V = typ("V_in_V") or typ("V_V") or V
+        vo = typ("V_out_V")
+    except Exception:  # noqa: BLE001 (the ledger is an improvement, the excite estimate a fallback)
+        pass
+    I, f, V = float(I or 1.0), float(f or 1e6), float(V or 12.0)
+    t_i = ex.get("t_sw_ns")
+    t_i = float(t_i) * 1e-9 if t_i else None
+    try:
+        if fa is None:                        # (the ledger failed above: as before, ask it again)
+            from haslam.stage.ledger import stage_facts as _sf
+            fa = _sf(board, cell, src)
+        _ti = (fa.get("t_i_s") or {}).get("value")
+        t_i = float(_ti) if _ti else t_i
+    except Exception:  # noqa: BLE001
+        pass
+    t_i = t_i or 2e-9
+    L_ind = None
+    ind = next((fp for fp in board.footprints if fp.uuid == cell.get("inductor")), None)
+    if ind is not None:
+        from haslam.circuit.values import inductance
+        L_ind = inductance(ind.value)
+    cls = cell.get("class") or ""
+    if vo and V:
+        D = min(0.95, max(0.05, vo / V if cls != "boost" else 1 - V / vo))
+    else:
+        D = 0.5
+    from haslam.physics.converter import ripple_pp
+    dI = ripple_pp(V, D, L_ind, f) if L_ind else None
+    dI = min(dI, 2 * I) if dI is not None else 0.3 * I      # no inductor value: a 30 % ripple design prior
+    return dict(I=I, f=f, V=V, D=D, V_out=vo, t_i=t_i, L_ind=L_ind, dI=dI)
+
+
+_PAD_DIMS = {}
+
+
+def _pad_w(p):
+    """(narrow, long) side (mm) of the pad's real copper (custom pads: their primitives, not the anchor size)."""
+    hit = _PAD_DIMS.get(id(p))
+    if hit is None or hit[0] is not p:
+        from haslam.place.legalize import pad_shape
+        x0, y0, x1, y1 = pad_shape(p).bounds
+        hit = _PAD_DIMS[id(p)] = (p, (min(x1 - x0, y1 - y0), max(x1 - x0, y1 - y0)))
+    return hit[1]
+
+
+def _pads_on(fp, net):
+    return [p for p in fp.pads if p.net == net]
+
+
+def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=None, via_in_pad=None, facts=None,
+          aim="nearest", margin=None, bootstrap=False, driven=False):
+    """({uuid: (x, y, rot, side)}, notes) for the stage's movable members from `knobs` (module docstring).
+
+    aim="nearest": a member whose fitted pose is illegal goes to the legal pose nearest its targets
+    (haslam.stage.poses.Scene.place); "ray": to the first legal pose along its knob's direction. Members are
+    placed in loop order; when one finds no legal pose, the stage is placed again with that member first (a member
+    placed earlier took the only room it had), and the order with the fewest unplaced members is kept.
+    `margin` (else knobs["margin"], else synthesis' default): the stage-region margin the copper synthesis will cut
+    with, so the scene knows which of the human stage-net copper surely goes. (`max_shift`: the former ring search's
+    compute bound, ignored: the search covers the board. `clearance`: unused, KiCad's rules decide clearances.)
+    """
+    from haslam.stage.poses import Scene, _court, _order, movable
+    # a trial's knob values (the synthesis search space), not run settings: the run's --set reaches the stage
+    # through joint.stages' stage_* keys
+    k = {**_KNOB0, **(knobs or {})}
+    members = _order(cell, movable(board, cell, info, bootstrap=bootstrap, driven=driven))
+    notes = dict(unplaced=[], roles={})
+    if not members:
+        return {}, notes
+    if via_in_pad is None:
+        from haslam.stage.options import via_in_pad as _vip
+        via_in_pad = _vip(getattr(board, "path", None))
+    if margin is None:
+        margin = (knobs or {}).get("margin")
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad, margin=margin)
+    notes["via_in_pad_mode"] = via_in_pad
+    by = {fp.uuid: fp for fp in board.footprints}
+    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
+    vin, sw, gnd, vout = info["vin"], info["sw"], info["gnd"], info["vout"]
+    ac = _court(anchor, anchor.x, anchor.y, anchor.rot) if anchor else None
+    if ac is not None and ac.geom_type == "MultiPolygon":
+        ac = ac.convex_hull
+    a_ctl = anchor                         # the controller: its own pins (bootstrap, drive) stay its own
+    ac_ctl = ac
+    # the part whose pins the loop's members are posed at: the anchor, or, for a controller outside the hot loop (no
+    # switch-node pin: it drives external switches), the high-side switch, at its pose once posed (role "driven")
+    hi = by.get((cell.get("switches") or {}).get("high"))
+    pin_part = anchor
+    if anchor is not None and not _pads_on(anchor, sw) and hi is not None and hi is not anchor and _pads_on(hi, sw):
+        pin_part = hi
+    pin_moves = pin_part is not anchor and pin_part in members
+
+    class _P:                             # a pad of the pin part at its posed place
+        def __init__(self, p, xy):
+            self.number, self.net, self.x, self.y, self.lx, self.ly = p.number, p.net, xy[0], xy[1], p.lx, p.ly
+
+    class _C:
+        def __init__(self, x, y):
+            self.x, self.y = x, y
+
+    def pins(st):
+        """(centre, courtyard, vin pads, gnd pads, sw pads) of the pin part as it stands in state `st`."""
+        if pin_part is None:
+            return None, None, [], [], []
+        if pin_part is anchor or not pin_moves or pin_part.uuid not in st["out"] or pin_part.uuid in st["kept"]:
+            c = _court(pin_part, pin_part.x, pin_part.y, pin_part.rot)
+            c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
+            return pin_part, c, _pads_on(pin_part, vin), _pads_on(pin_part, gnd), _pads_on(pin_part, sw)
+        x, y, r, side = st["out"][pin_part.uuid]
+        c = _court(pin_part, x, y, r)
+        c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
+        pp = {n: [_P(p, transform.pad_xy(pin_part, p, x, y, r, side)) for p in pin_part.pads if p.net == n]
+              for n in (vin, gnd, sw)}
+        return _C(x, y), c, pp[vin], pp[gnd], pp[sw]
+    has_sw = bool(pin_part is not None and _pads_on(pin_part, sw))
+    inc = set(cell.get("caps") or []) | set(cell.get("input_caps") or [])
+    rect = {v for kk, v in (cell.get("switches") or {}).items() if kk in ("low", "rectifier") and v}
+    outc = set(cell.get("output_caps") or [])
+    op = _operating_point(board, cell, facts)
+    from haslam.stage.copper import _via_spec
+    cu_clear = _via_spec(board, gnd)[2]                       # the board's copper clearance rule
+    notes["operating_point"] = op
+
+    # each member's targets from the state of the members placed before it: fn(st) -> (role, targets, ray) or None
+    def f_drv(fp):
+        def fn(st):
+            # a switch the controller drives: its drive pad (gate) at the controller's drive pin, pushed out along
+            # the pin's normal, its stage-net pads beyond it (the gate loop as short as the pinout allows); the
+            # loop's other members are then posed at its pins
+            gp = [p for p in fp.pads if p.net and p.net not in set(info["nets"]) and _pads_on(a_ctl, p.net)]
+            sp = [p for p in fp.pads if p.net in (vin, sw)]
+            if not (gp and sp and a_ctl is not None):
+                return None
+            ap = _pads_on(a_ctl, gp[0].net)[0]
+            nx, ny = _outward(a_ctl, ap)
+            tg = _exit(ac_ctl, ap.x, ap.y, nx, ny, cu_clear + 0.5 * _pad_w(gp[0])[1])
+            span = math.dist((gp[0].lx, gp[0].ly), (sp[0].lx, sp[0].ly))
+            return "driven", {gp[0].number: tg, sp[0].number: (tg[0] + nx * span, tg[1] + ny * span)}, (nx, ny)
+        return fn
+
+    def f_rect(fp):
+        def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
+            ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
+            if not (ps and pg and a_sw):
+                return None
+            # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier ->
+            # ground -> input cap. The rectifier / low side sits at the SW exit, its ground pad turned toward the VIN
+            # pin so the input cap can close the loop between the VIN pin and that ground pad
+            dx, dy = _dir(k["rect_dir"])
+            s0 = a_sw[0]
+            ts = _exit(ac, s0.x, s0.y, dx, dy, cu_clear + 0.5 * _pad_w(ps[0])[1])
+            span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
+            if a_vin:
+                vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
+                n = math.hypot(vx, vy) or 1.0
+                tg = (ts[0] + vx / n * span, ts[1] + vy / n * span)
+            else:
+                tg = (ts[0] + dx * span, ts[1] + dy * span)
+            return "rectifier", {ps[0].number: ts, pg[0].number: tg}, (dx, dy)
+        return fn
+
+    def f_cin(fp):
+        def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
+            out = st["out"]
+            i = st["n_cin"]
+            st["n_cin"] += 1
+            pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
+            rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+                  and u not in st["kept"] for p in by[u].pads if p.net == gnd]
+            if not (pv and pg and a_vin and (a_gnd or rg)):
+                return None
+            if not a_gnd:
+                # the pin part has no ground pin (an external high-side switch): the loop closes on the rectifier's
+                # ground pad
+                av = a_vin[0]
+                nx, ny = _outward(anchor, av)
+                g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+                tv = _exit(ac, av.x, av.y, nx, ny, g)
+                return "input_cap", {pv[0].number: tv, pg[0].number: min(rg, key=lambda q: math.dist(q, tv))}, (nx, ny)
+            # the controller's VIN/PGND pin pairs, closest first (a cap bridges a pair; on a QFN they can sit on
+            # different sides, and only a close pair is reachable by one cap); with cin_split, cap i takes the i-th
+            # closest pair
+            pairs = sorted(((math.dist((v.x, v.y), (g.x, g.y)), v, g) for v in a_vin for g in a_gnd),
+                           key=lambda t: t[0])
+            j = (i if int(k["cin_split"]) else 0)
+            _d, av, ag = pairs[j % len(pairs)]
+            prev = [u for u in out if u in inc and u not in st["kept"]]
+            if prev and not int(k["cin_split"]):
+                # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
+                pu = prev[-1]
+                pf = by[pu]
+                pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == vin]
+                pg_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == gnd]
+                if pv_xy and pg_xy:
+                    ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
+                    nrm = math.hypot(ax_, ay_) or 1.0
+                    ox, oy = -ay_ / nrm, ax_ / nrm               # beside: perpendicular to the cap's own axis
+                    step_ = _pad_w(fp.pads[0])[1] + cu_clear
+                    return "input_cap", {pv[0].number: (pv_xy[0][0] + ox * step_, pv_xy[0][1] + oy * step_),
+                                         pg[0].number: (pg_xy[0][0] + ox * step_, pg_xy[0][1] + oy * step_)}, (ox, oy)
+            nx, ny = _outward(anchor, av)
+            g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+            tv = _exit(ac, av.x, av.y, nx, ny, g)
+            rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+                  and u not in st["kept"] for p in by[u].pads if p.net == gnd]
+            if rg:                                   # close the loop on the rectifier's ground pad
+                tg = min(rg, key=lambda q: math.dist(q, tv))
+            else:
+                mx, my = _outward(anchor, ag)
+                tg = _exit(ac, ag.x, ag.y, mx, my, g)
+            return "input_cap", {pv[0].number: tv, pg[0].number: tg}, (nx, ny)
+        return fn
+
+    def f_ind(ind):
+        def fn(st):
+            anchor, ac, a_vin, a_gnd, a_sw = pins(st)
+            ps, po = _pads_on(ind, sw), [p for p in ind.pads if p.net and p.net != sw]
+            if not (ps and po and a_sw):
+                return None
+            if int(k["ind_flip"]) and len(ind.pads) == 2:
+                ps, po = po, ps                       # the other pad faces SW (start winding on the far pin)
+            dx, dy = _dir(k["ind_dir"])
+            span = math.dist((ps[0].lx, ps[0].ly), (po[0].lx, po[0].ly))
+            s0 = a_sw[0]
+            g = float(k["ind_gap"]) + 0.5 * _pad_w(ps[0])[1]
+            ts = _exit(ac, s0.x, s0.y, dx, dy, g)
+            to = (ts[0] + dx * span, ts[1] + dy * span)
+            return "inductor", {ps[0].number: ts, po[0].number: to}, (dx, dy)
+        return fn
+
+    def f_cout(fp):
+        def fn(st):
+            po, pg = _pads_on(fp, vout), _pads_on(fp, gnd)
+            if not (po and pg):
+                return None
+            # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a
+            # pile); the knob's direction first, then the next of the other seven whose fitted pose is legal as it
+            # stands
+            pp = st["placed_pads"]
+            base = (pp.get(vout) or [(fp.x, fp.y)])[-1]
+            gs = pp.get(gnd)
+            cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs)) if gs else None
+            span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
+            g = float(k["out_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+
+            def tgt(dd):
+                dx, dy = _dir(int(k["out_dir"]) + dd)
+                to = (base[0] + dx * g, base[1] + dy * g)
+                vx, vy = (cg[0] - to[0], cg[1] - to[1]) if cg else (dx, dy)    # ground pad toward the stage's ground
+                n = math.hypot(vx, vy) or 1.0
+                return {po[0].number: to, pg[0].number: (to[0] + vx / n * span, to[1] + vy / n * span)}, (dx, dy)
+            for dd in range(8):
+                t, d = tgt(dd)
+                x, y, r = _fit(fp, t, (0.0, 90.0, 180.0, 270.0))
+                if sc.legal(fp, x, y, r, st["placed"]):
+                    return "output_cap", t, d
+            t, d = tgt(0)                                # none legal as fitted: the knob's direction, legalized
+            return "output_cap", t, d
+        return fn
+
+    def f_boot(fp):
+        def fn(st):
+            # the bootstrap capacitor (bootstrap=True): its pin pad at the anchor's bootstrap pin, pushed out along
+            # the pin's normal like an input cap, its switch-node pad turned toward the nearest switch-node pad
+            # placed so far (the anchor's SW pin, the inductor): the gate-charge loop pin - capacitor - SW is as
+            # short as the pinout allows. No knob: the pinout decides.
+            ps = _pads_on(fp, sw)
+            pb = [p for p in fp.pads if p.net and p.net != sw]
+            ab = _pads_on(anchor, pb[0].net) if (anchor and pb) else []
+            if not (ps and pb and ab):
+                return None
+            nx, ny = _outward(anchor, ab[0])
+            tb = _exit(ac, ab[0].x, ab[0].y, nx, ny, cu_clear + 0.5 * _pad_w(pb[0])[1])
+            near = [(q.x, q.y) for q in pins(st)[4]] + list(st["placed_pads"].get(sw) or [])
+            span = math.dist((ps[0].lx, ps[0].ly), (pb[0].lx, pb[0].ly))
+            if near:
+                q = min(near, key=lambda c: math.dist(c, tb))
+                vx, vy = q[0] - tb[0], q[1] - tb[1]
+                n = math.hypot(vx, vy) or 1.0
+                ts = (tb[0] + vx / n * span, tb[1] + vy / n * span)
+            else:
+                ts = (tb[0] + nx * span, tb[1] + ny * span)
+            return "bootstrap", {pb[0].number: tb, ps[0].number: ts}, (nx, ny)
+        return fn
+
+    plan = [(pin_part, f_drv(pin_part))] if pin_moves else []
+    plan += [(fp, f_rect(fp)) for fp in members if fp.uuid in rect]
+    plan += [(fp, f_cin(fp)) for fp in members if fp.uuid in inc]
+    ind = by.get(cell.get("inductor"))
+    if ind is not None and ind in members and has_sw:
+        plan.append((ind, f_ind(ind)))
+    plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
+    plan += [(fp, f_boot(fp)) for fp in members if fp.uuid == cell.get("bootstrap_cap")]     # after the power parts
+
+    best, order = _place_plan(sc, plan, members, aim)
+    notes["roles"] = best["roles"]
+    notes["unplaced"] = best["unplaced"]
+    if [e[0].ref for e in order] != [e[0].ref for e in plan]:
+        notes["order"] = [e[0].ref for e in order]
+    notes["unplaced_first_pass"] = best["first_pass"]
+    return best["out"], notes
+
+
+def _place_plan(sc, plan, members, aim="ray"):
+    """Place `plan` ([(fp, fn)], fn(state) -> (role, pad targets, ray direction) or None) in order, each member seeing
+    the ones before it; when some find no legal pose, again with them first (an earlier member took their room),
+    keeping the order with the fewest unplaced. Members not in the plan keep their input pose.
+    Returns (state, order): state has out {uuid: pose}, roles, unplaced, first_pass (unplaced in plan order)."""
+    from haslam.stage.poses import _court
+
+    def run(order):
+        st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[])
+        for fp, fn in order:
+            spec = fn(st)
+            if spec is None:
+                continue
+            role, targets, ray = spec
+            got = sc.place(fp, targets, st["placed"], ray=ray if aim == "ray" else None)
+            st["roles"][fp.ref] = role
+            if got is None:
+                st["unplaced"].append(fp.ref)
+                st["kept"].add(fp.uuid)
+                got = (fp.x, fp.y, fp.rot)
+            x, y, r = got
+            st["out"][fp.uuid] = (x, y, r, fp.side)
+            st["placed"].append((fp.uuid, _court(fp, x, y, r), (x, y, r)))
+            if fp.uuid not in st["kept"]:
+                for p in fp.pads:
+                    if p.net:
+                        st["placed_pads"].setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
+        for fp in members:                                   # any member without a role keeps its input pose
+            if fp.uuid not in st["out"]:
+                st["out"][fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
+                st["placed"].append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot), (fp.x, fp.y, fp.rot)))
+                st["roles"].setdefault(fp.ref, "kept")
+        return st
+
+    order = list(plan)
+    best = run(order)
+    first_pass = list(best["unplaced"])
+    first = []
+    while best["unplaced"] and len(first) < len(plan):
+        # the member that found no room goes before the others (behind the ones moved forward already)
+        ref = next((r for r in best["unplaced"] if r not in [f.ref for f, _ in first]), None)
+        if ref is None:
+            break
+        first.append(next(e for e in order if e[0].ref == ref))
+        order2 = first + [e for e in plan if e not in first]
+        st = run(order2)
+        if len(st["unplaced"]) < len(best["unplaced"]):
+            best, order = st, order2
+    best["first_pass"] = first_pass
+    return best, order
+
+
+def legalize(board, cell, info, poses_in, clearance=None, fills=None, via_in_pad=None, aim="nearest", margin=None):
+    """Member poses from elsewhere (a library template: {uuid: (x, y, rot, side)}) made legal: each member goes to the
+    legal pose nearest its given pose (its pads' squared distance to where the template puts them), in loop order
+    with the same retry as poses() (a member without room is placed first);
+    a member the template does not map is fitted to its own input pose; one it puts on the other side is unplaced
+    (moving a part across sides is not a placement this does). `margin`: the synthesis' stage-region margin (default
+    its default). Returns ({uuid: pose}, notes) as poses() does."""
+    from haslam.stage.poses import Scene, _order, movable
+    members = _order(cell, movable(board, cell, info))
+    notes = dict(unplaced=[], roles={})
+    if not members:
+        return {}, notes
+    if via_in_pad is None:
+        from haslam.stage.options import via_in_pad as _vip
+        via_in_pad = _vip(getattr(board, "path", None))
+    sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad, margin=margin)
+
+    flipped = [fp for fp in members if fp.uuid in poses_in and poses_in[fp.uuid][3] != fp.side]
+
+    def fn_of(fp):
+        x, y, r, _side = poses_in.get(fp.uuid, (fp.x, fp.y, fp.rot, fp.side))
+        tg = {p.number: transform.pad_xy(fp, p, x, y, r, fp.side) for p in fp.pads}
+        return lambda st: ("template" if fp.uuid in poses_in else "kept", tg, None)
+    plan = [(fp, fn_of(fp)) for fp in members if fp not in flipped]
+    best, order = _place_plan(sc, plan, [fp for fp in members if fp not in flipped], aim)
+    notes["roles"] = best["roles"]
+    notes["unplaced"] = best["unplaced"] + [fp.ref for fp in flipped]     # a side change is not a placement
+    if [e[0].ref for e in order] != [e[0].ref for e in plan]:
+        notes["order"] = [e[0].ref for e in order]
+    notes["unplaced_first_pass"] = best["first_pass"]
+    return best["out"], notes

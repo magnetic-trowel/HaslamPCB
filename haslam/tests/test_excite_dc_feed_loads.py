@@ -280,3 +280,22 @@ def test_band_mode_keeps_the_typical_and_raises_the_top_to_a_stated_feed():
         _balanced(pl, P, srcs)
     finally:
         DC.EXPORT_FROM_FEED = old
+
+
+def test_a_stated_current_on_a_capacitor_is_a_port():
+    """A converter judged without the board it feeds (haslam.stage.alone) has no load part: the facts state where its
+    output current leaves the copper, parts.<output capacitor>.I_A. The capacitor was no load by its kind, the stated
+    current was ignored, and the cell had no DC flow at all."""
+    facts = {"cells": {CELL: {"I_out_A": 1.0}}}
+    pl, P, srcs = _plan(_buck(), facts)
+    assert not [ld for ld in pl.loads if ld["rail"] == "+3V3"]                    # nothing draws from the output
+    pl, P, srcs = _plan(_buck(), dict(facts, parts={"C4": {"I_A": [0.5, 1.0, 1.5]}}))
+    (ld,) = [ld for ld in pl.loads if ld["rail"] == "+3V3"]
+    assert ld["ref"] == "C4" and ld["sup"] == ["C4.1"] and ld["gnd"] == ["C4.2"]
+    p = _param(pl, "dc:C4@+3V3")
+    assert (p.typ, p.lo, p.hi, p.source) == (pytest.approx(1.0), pytest.approx(0.5), pytest.approx(1.5), "intent")
+    inj = _balanced(pl, P, srcs)
+    assert inj["C4.1"] == pytest.approx(-1.0) and inj["C4.2"] == pytest.approx(1.0)
+    assert any("C4 (capacitor) is a load by the facts" in n for n in pl.notes)
+    # the input capacitor, a part of the cell, is a port only when the facts say so too
+    assert not [ld for ld in pl.loads if ld["ref"] == "C1"]

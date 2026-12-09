@@ -1562,7 +1562,10 @@ class FastAnnealer:
         in_mac = set(a.macro_of)
         # compiled moves for every part no physics term touches (macro members included: their
         # single-part moves); Python moves for physics parts and for whole-macro moves
-        self.fast = np.array([i for i in self.mov if i not in tp], np.int64)
+        # members of a rigid macro (a held power stage, haslam.stage.macro.stage_macro; none by default) move only
+        # with their macro: no compiled single-part move, never a swap partner
+        rig = self.rigid = a._rigid_parts
+        self.fast = np.array([i for i in self.mov if i not in tp and i not in rig], np.int64)
         self.slow = [i for i in self.mov if i in tp]
         self.mac_np = [i for i in self.mov if i in in_mac and i not in tp]
         # equal-footprint swap classes among the fast parts
@@ -1698,7 +1701,7 @@ class FastAnnealer:
         E = self.E
         mi = a.macro_of.get(i)
         u = 0.0 if macro else rng.random()
-        if mi is not None and u < 0.25:
+        if mi is not None and (u < 0.25 or i in self.rigid):
             m = a.macros[mi]
             mem = [j for j in m.members if j in a.movset]
             if not mem:
@@ -1712,11 +1715,15 @@ class FastAnnealer:
             if v < 0.7 or len(m.layouts) < 2:
                 q = rng.choice((1, 2, 3))
                 out = []
+                PX, PY = AX, AY
+                if i in self.rigid:     # about the middle of its members (see anneal.Annealer._macro_move)
+                    PX = int(round(sum(int(E.X[j]) for j in mem) / len(mem)))
+                    PY = int(round(sum(int(E.Y[j]) for j in mem) / len(mem)))
                 for j in mem:
-                    dx, dy = int(E.X[j]) - AX, int(E.Y[j]) - AY
+                    dx, dy = int(E.X[j]) - PX, int(E.Y[j]) - PY
                     for _ in range(q):
                         dx, dy = dy, -dx
-                    out.append((AX + dx, AY + dy, self.P.parts[j].turn[int(E.K[j])][q]))
+                    out.append((PX + dx, PY + dy, self.P.parts[j].turn[int(E.K[j])][q]))
                 return mem, out, "macro_rotate"
             lay = m.layouts[rng.randrange(len(m.layouts))]
             q = quarter_turns(self.P.parts[A], int(E.K[A]), lay.offsets[A][2])
@@ -1742,7 +1749,7 @@ class FastAnnealer:
             X, Y = _clamp(E, i, int(E.X[i]) + (cx0 - cx1) // 2, int(E.Y[i]) + (cy0 - cy1) // 2, k1)
             return [i], [(int(X), int(Y), k1)], kind
         j = self.mov[rng.randrange(len(self.mov))]
-        if j == i or a.side[j] != a.side[i]:
+        if j == i or a.side[j] != a.side[i] or j in self.rigid:
             X = int(E.X[i]) + rng.randint(-r, r)
             Y = int(E.Y[i]) + rng.randint(-r, r)
             X, Y = _clamp(E, i, X, Y, int(E.K[i]))

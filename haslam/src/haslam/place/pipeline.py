@@ -983,6 +983,19 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
                 raise ValueError(f"power_pull {pp!r}: 'off', 'bulk', 'i2r' or 'both'")
             if pp != "off":
                 knobs["power_pull"] = pp
+            if pp in ("i2r", "both"):
+                # every pad's own current: the evaluator's DC plan under the board's facts (operating facts, else its
+                # intent file, else class priors); a held stage's module states its nets' currents (stage_feeds)
+                from haslam.excite.beliefs import board_facts
+                from haslam.physics import feeds as FE
+                try:
+                    inj = FE.pad_currents(board, board_facts(heatmod.operating(board_path, opts) or None,
+                                                             str(board_path) if board_path else None) or None)
+                except Exception as e:      # noqa: BLE001 - no plan: only the stated currents, reported
+                    inj = {}
+                    log(f"power_pull: no DC plan ({type(e).__name__}: {e})")
+                inj.update((opts or {}).get("stage_feeds") or {})
+                knobs["power_feeds"] = inj
             if setting("distribution", board_path, opts):
                 knobs["distribution"] = True
             knobs.update(terms_knobs)
@@ -997,6 +1010,11 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
         structs = clusters.structures(P, brief)
         macros = clusters.build_macros(P, structs, time_s=min(0.1 * budget, 30.0), workers=workers,
                                        seed=seed, log=log, terms=terms)
+        smods = (opts or {}).get("stage_module_dir") or os.environ.get("HASLAM_STAGE_MODULES")
+        if smods:  # opt-in (PST4): synthesized power stages as macro layouts; rigid: the stage's layout only
+            from haslam.stage.macro import add_module_layouts
+            rep["stage_module_layouts"] = add_module_layouts(P, macros, smods, log=log,
+                                                             rigid=bool((opts or {}).get("stage_rigid")))
         order = clusters.protection_order(P, brief)
         P.order_rules = order          # the closed loop's repair keeps them (haslam.place.exact)
         if rel is not None:

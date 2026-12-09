@@ -430,6 +430,12 @@ def _vin_pins(b: _B, ic: str, exclude: set, suffix: str = '', token: str = ''):
     named = re.compile(r'^P?VIN\w*|^VIN\d?$|^PVIN\w*|^VS$|^VCC$|^VM$|^VBAT$|^VSYS$|^AVIN$|^VDD_?SMPS|^VREG_?(VIN|IN)|^VIN_?SMPS|'
                        r'^VDD_?(DCDC|BUCK|REG)|^(DCDC|BUCK|SMPS)_?(VIN|IN|VDD)')
     pins = [p for p in part.active_pins() if p.net not in b.g and p.net not in exclude and (IN_PIN.match(p.fn) or named.match(p.fn))]
+    # a charger with an input (blocking) FET: VBUS -> Q1 -> PMID -> high-side switch; the commutation loop closes through
+    # the PMID capacitor, so a decoupled PMID pin is the switch's input (bq2560x, bq25306 ...)
+    pmid = [p for p in part.active_pins() if re.match(r'^PMID\w*$', p.fn or '', re.I) and p.net not in b.g
+            and p.net not in exclude and b.r.caps_to.get(p.net)]
+    if pmid:
+        return pmid
     pins = [p for p in pins if b.r.sem(p) != 'supply_out'] or pins       # a PMIC's VSYS output on the same net
     if suffix:
         same = [p for p in pins if p.fn.endswith(suffix)]
@@ -2600,9 +2606,31 @@ def converters_without_cell(b: _B, cells) -> list:
 
 
 # =============================================================================== entry
+# a charger's supply-input pins (the bus its input FET passes on to PMID): VBUS, VAC1/VAC2, VIN, IN, ACIN, USBIN
+_FEED_PIN = re.compile(r'^(VBUS|VAC|VIN|IN|ACIN|USBIN)\d?(_\d+)?$', re.I)
+
+
+def _pmid_feeds(b: _B, cells):
+    """rail_feed of a cell whose rail is its controller's PMID net (_vin_pins): the net of the controller's supply-input
+    pin. The input (blocking) FET passes that bus to PMID, so PMID is at its volts (less the FET's drop), which
+    haslam.circuit.resolve reads when PMID's own volts are only a prior."""
+    for c in cells:
+        ctrl, rail = c.get('controller'), c.get('rail')
+        if not ctrl or not rail or ctrl not in b.nl.parts:
+            continue
+        pins = b.nl.parts[ctrl].active_pins()
+        if not any(p.net == rail and re.match(r'^PMID\w*$', p.fn or '', re.I) for p in pins):
+            continue
+        feed = next((p.net for p in pins if p.net and p.net != rail and p.net not in b.g and _FEED_PIN.match(p.fn or '')),
+                    None)
+        if feed:
+            c['rail_feed'] = feed
+
+
 def find_structures(nl: Netlist, roles: Roles) -> dict:
     b = _B(nl, roles)
     cells = commutation_cells(b)
+    _pmid_feeds(b, cells)
     b.cell_parts = {x for c in cells for x in [c.get('inductor')] + list((c.get('switches') or {}).values()) if x and x != c.get('controller')}
     groups = _decap_groups(b, cells)
     allocate_caps(b, cells, groups)

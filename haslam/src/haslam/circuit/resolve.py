@@ -212,6 +212,10 @@ def resolve(brief, nl=None, roles=None):
         if ex.get('V') is None or (ex.get('assumed') or {}).get('V'):
             net = _cell_bus(s) if kind == 'commutation_cell' else (s.get('rail_in') if s.get('rail_in') in nets else s.get('rail_out'))
             d = nets.get(net) or {}
+            fd = nets.get(s.get('rail_feed')) or {}
+            prior = lambda x: x.get('volts') is None or ((x.get('volts_assumed') or {}).get('source') == 'prior')
+            if prior(d) and not prior(fd):
+                net, d = s['rail_feed'], fd     # a charger's PMID: the bus its input FET passes on (structures)
             if d.get('volts') is not None:
                 v = abs(float(d['volts']))
                 if kind == 'commutation_cell' and s.get('class') == 'inverting' and s.get('topology') != 'inverting_buck':

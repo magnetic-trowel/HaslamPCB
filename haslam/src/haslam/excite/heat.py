@@ -137,7 +137,7 @@ def sustained_A(intent, ref, rail=None, share=1.0):
 
 
 # A part's junction-to-pads resistance without a datasheet value (K/W: typ, lo, hi), by pin count: the median and
-# quartiles of the verified theta_JB (JESD51-8) of the datasheet library's parts (the haslamsynth datasheet library, Dec 2026):
+# quartiles of the verified theta_JB (JESD51-8) of the datasheet library's parts (haslam.stage.ledger.library, Dec 2026):
 # 41 packages of <= 8 pins (SOT-23, SOT-223, SOIC-8, WSON, HSOIC PowerPAD, TO-220/252; 5.3 .. 106 K/W) and 39 of more
 # (QFN, TSSOP, QFP; 4.4 .. 77 K/W). The class range it replaced (60, 30 .. 120 K/W for <= 8 pins) had no source and sat
 # above three quarters of the measured small packages.
@@ -151,7 +151,7 @@ def _theta_jb(npins):
 
 # A part's junction-to-pads resistance R_jp (K/W): the package's own path from its die into the copper under it, which
 # the board's network then carries. The facts' keys in the order taken (JEDEC JESD51 package numbers, the part's
-# datasheet through the intent file); theta_JA is never one: it is the JEDEC test board's
+# datasheet through the stage ledger or the intent file); theta_JA is never one: it is the JEDEC test board's
 # (JESD51-2/-7) junction to air, mostly that board's own spreading and convection, which this network computes for
 # the board at hand.
 JUNCTION_KEYS = (
@@ -845,6 +845,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                     Pj[jk[r]] += w * a * (Tamb - tr)
         a0 = 1.0 + MAT.ALPHA_CU * (Tamb - MAT.T_REF_C)
         T, TJ, Qc, Pjt, tcr = etc_solve(th, np.zeros(m.lab.shape), Qc0, a0, t_sinks, pj=Pj, s=S)
+        if c == 0 and _CAPTURE.get("on"):
+            _CAPTURE.update(th=th, T=T, TJ=TJ, S=S, jrefs=list(jrefs), Qc0=Qc0, m=m, converged=tcr["converged"])
         for r, lst in ts.items():
             t_j = Tamb + (float(TJ[jk[r]]) if r in jk else 0.0)
             hot = sum(w * a * (t_j - tr) for w, a, tr in lst)
@@ -933,4 +935,68 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                          f"on {', '.join(r['nets'])}; hottest parts {', '.join(r.get('parts') or [])}")
     log(f"thermal: {len(U)} dissipating parts, {ncp} corners in {time.time() - t0:.1f}s")
     return rows
+
+
+# copper_value: heat.evaluate keeps the typical corner's steady state here while copper_value runs it
+_CAPTURE = {}
+
+
+def value_maps(th, T, TJ, S, jrefs, parts, Qc0=None, m=None):
+    """{objective: {layer: (raster (ny, nx), x0, y0, pitch)}} (haslam.stage.adjoint.sensitivity's shape) of a steady state:
+    d objective / d(copper present) per cell, per mm^2 of copper.
+
+        cost_W   W/mm^2: J = sum over `parts`' junctions of S_k T_J,k, the loss those parts add over themselves at ambient
+                 (S_k = d loss / d T_J: a switch's R_on(T), a winding's copper TCR; heat.evaluate); negative where copper
+                 lowers it, i.e. -value is what cutting that copper costs in the stage objective's unit
+        T_J      K/mm^2: J = sum of `parts`' junction rises (the same map without the loss coupling; where S is 0 for
+                 every part, cost_W is 0 and this is the temperature sensitivity)
+
+    The derivative is the adjoint of the linearised steady state (A - diag(dQ/dT)) T = q, the copper's TCR and the parts'
+    loss slopes on the diagonal, so the fixed point's feedback is in it; copper present on a cell adds k_cu t to its sheet
+    conductance, priced to first order (dJ/dg k_cu t: it ranks cells; a whole cell toggled is a large step, so its exact
+    change differs). Copper's effect on the DC current pattern (its I^2 R) is not in this map (haslam.stage.adjoint's loss)."""
+    m = m or th.m
+    ALPHA = MAT.ALPHA_CU
+    sel = np.array([1.0 if r in parts else 0.0 for r in jrefs])
+    S = np.asarray(S, float)
+    dc = None if Qc0 is None else ALPHA * Qc0
+    out = {}
+    area = m.pitch ** 2
+    for name, w in (("cost_W", S * sel), ("T_J", sel)):
+        if not np.any(w):
+            out[name] = {l.name: (np.zeros(th.shape[1:]), m.x0, m.y0, m.pitch) for l in m.layers}
+            continue
+        lam_c, _ = th.solve_shifted(np.zeros(th.shape), w, d_cells=dc, d_j=S)
+        grad = th.sheet_gradient(T, lam_c) * th.g_cu[:, None, None] / area
+        out[name] = {l.name: (grad[k], m.x0, m.y0, m.pitch) for k, l in enumerate(m.layers)}
+    return out
+
+
+def copper_value(board, cell, intent=None, b=None, fills=None, log=None):
+    """The heat path's value of copper around a stage (value_maps) on the board at path `board`: the evaluator (scope
+    "losses", its typical corner) run once, its steady state kept, one adjoint solve per objective. cell: the stage's id;
+    its parts haslam.stage.terms.stage_parts. Returns value_maps' dict plus "parts" (the stage's refs among the junctions)
+    and "S_W_K" ({ref: d loss / d T_J})."""
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.stage.terms import stage_parts
+    from .evaluate import evaluate
+    bb = b if b is not None else load(str(board))
+    st = next((x for x in build(bb, facts=False).get("structures") or [] if x.get("id") == cell), None)
+    if st is None:
+        raise KeyError(f"{cell}: no such cell")
+    parts = stage_parts(bb, st)
+    _CAPTURE.clear()
+    _CAPTURE["on"] = True
+    try:
+        evaluate(str(board), b=b, fills=fills, intent=intent, scope="losses", drc=False, log=log or (lambda *a: None))
+        cap = dict(_CAPTURE)
+    finally:
+        _CAPTURE.clear()
+    if "th" not in cap:
+        raise RuntimeError("copper_value: the evaluator computed no temperatures (no DC flow or heat band)")
+    out = value_maps(cap["th"], cap["T"], cap["TJ"], cap["S"], cap["jrefs"], parts, cap["Qc0"], cap["m"])
+    out["parts"] = sorted(r for r in cap["jrefs"] if r in parts)
+    out["S_W_K"] = {r: float(cap["S"][k]) for k, r in enumerate(cap["jrefs"]) if r in parts}
+    return out
 

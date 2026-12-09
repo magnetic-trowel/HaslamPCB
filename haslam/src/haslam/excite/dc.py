@@ -677,14 +677,19 @@ def plan(board, brief, bd, P, srcs, intent=None):
     conn_g_all = conn_g
     for r in sorted(pl.feeds):
         for ref, pp in pads.items():
-            if ref in feeders and pl.feeds[r]["ref"] == ref or ref in cell_parts or ref in feeders and not consumer(ref) and any(
+            u = uuid_of.get(ref)
+            kind = (parts.get(u) or {}).get("kind")
+            # a stated port: the facts give a current (parts.<ref>.I_A) for a part that is no load by its kind (a
+            # stage's output capacitor). Their author says the rail's current leaves the copper there: a converter
+            # judged without the board it will feed (haslam.stage.alone) delivers its output at its output capacitors.
+            # Without it such a part was skipped and its stated current silently ignored
+            port = kind not in LOAD_KINDS and ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A") is not None
+            if ref in feeders and pl.feeds[r]["ref"] == ref or ref in cell_parts and not port or ref in feeders and not consumer(ref) and any(
                     f.get("rin") == r and f["ref"] == ref for f in pl.feeds.values()):
                 continue
             if not any(net == r for _, net, _, _ in pp):
                 continue
-            u = uuid_of.get(ref)
-            kind = (parts.get(u) or {}).get("kind")
-            if kind not in LOAD_KINDS:
+            if kind not in LOAD_KINDS and not port:
                 continue
             g = gnd_pads(ref)
             stated = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A") is not None or r in by_rail(ref)
@@ -711,7 +716,10 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if not g:
                 continue
             iv = ((intent or {}).get("parts") or {}).get(ref, {}).get("I_A")
-            if kind in LOAD_PRIOR:
+            if port:
+                a = fact_interval(iv, f"facts.parts.{ref}.I_A")[0]
+                pl.notes.append(f"{r}: {ref} ({kind}) is a load by the facts' parts.{ref}.I_A (a stated port)")
+            elif kind in LOAD_PRIOR:
                 a = LOAD_PRIOR[kind] if supply(ref, r) and draws_from(pp, r, rails) or kind == "oscillator" else 0.0
             else:
                 a = load_current(ctx, u, r, {}, draws=draws_from(pp, r, rails) if kind in ("ic", "module") else None)
@@ -1795,6 +1803,27 @@ def observe(pl, cv, V, info, tracks=None):
         for k, (I, w_eff, t_mm, ext) in enumerate(tracks(x)):
             dT = ipc_dT(abs(I), w_eff, t_mm, ext)
             out["heat"].append((k, dT / pl.dT_max, dT, I))
+    return out
+
+
+def copper_loss_by_net(bm, info):
+    """{net: W} of a DC solve's copper dissipation by the net of the copper it flows in: every in-plane filament's
+    R |I|^2 summed under the net its cell is painted with (haslam.em.mesh.Mesh.lab). Via barrels, sub-cell bridges and
+    the wells' links are not in it: the caller reports copper loss less this sum as its own entry."""
+    net, x, m = info["net"], info["x"], bm.m
+    z = np.real(info["sys"].zdiag)
+    out = {}
+    for o in ("x", "y"):
+        f = net.fil[o]
+        a0, n = net.off[o], len(f["a"])
+        if not n:
+            continue
+        P = np.abs(x[a0:a0 + n]) ** 2 * z[a0:a0 + n]
+        nid = m.lab[net.layer_of_sub[np.asarray(f["s"])], np.asarray(f["j"]), np.asarray(f["i"])]
+        tot = np.bincount(nid[nid >= 0], weights=P[nid >= 0], minlength=len(m.nets))
+        for k, w in enumerate(tot):
+            if w > 0:
+                out[m.nets[k]] = out.get(m.nets[k], 0.0) + float(w)
     return out
 
 

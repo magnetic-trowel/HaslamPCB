@@ -7,8 +7,8 @@
 #   tools/research/elastic/stage_campaign.sh runs RUNS [SEEDS]   # 2. the A/B runs (default seeds 0 1 2)
 #   python tools/research/elastic/stage_table.py RUNS            # 3. the table
 #
-# Env: ELASTIC_INPUTS (default /var/tmp/$USER/elastic/inputs: <slug>/<slug>.kicad_pcb), HASLAM_STAGE_SRC (the
-# checkout holding haslam.stage), BOARDS (default: obd-solar solar-small bme280-array), ARMS (default: none auto),
+# Env: ELASTIC_INPUTS (default /var/tmp/$USER/elastic/inputs: <slug>/<slug>.kicad_pcb), HASLAM_STAGE_SRC (optional:
+# another checkout holding haslam.stage; default: the job's own snapshot), BOARDS (default: obd-solar solar-small bme280-array), ARMS (default: none auto),
 # EXTRA (more engine arguments, e.g. a stage file arm).
 # Jobs run in the queue's frozen snapshot of this checkout: its root is their cwd (hence `cd haslam`).
 set -euo pipefail
@@ -18,9 +18,8 @@ seeds=${3:-0 1 2}
 inputs=${ELASTIC_INPUTS:-/var/tmp/$USER/elastic/inputs}
 boards=${BOARDS:-obd-solar solar-small bme280-array}
 arms=${ARMS:-none auto}
-: "${HASLAM_STAGE_SRC:?the checkout holding haslam.stage}"
 py=${PYTHON:-python3}
-env="export APPTAINER_BIND=/var/tmp/\$USER HASLAM_STAGE_SRC=$HASLAM_STAGE_SRC"
+env="export APPTAINER_BIND=/var/tmp/\$USER${HASLAM_STAGE_SRC:+ HASLAM_STAGE_SRC=$HASLAM_STAGE_SRC}"
 mkdir -p "$runs"
 jobs=$runs/jobs.$what.txt
 : > "$jobs"
