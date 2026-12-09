@@ -199,3 +199,15 @@ def test_a_search_that_ends_has_every_round_in_its_pareto_file(search, monkeypat
     S.main([str(out)] + ARGS + ["--trials", "12", "--workers", "6"])
     p = json.loads((out / "board.cell_buck_U1.pareto.json").read_text())
     assert p["judged"] == 4 and any(m["trial"] >= 6 for m in p["pareto"])
+
+
+def test_a_cache_it_cannot_write_leaves_the_menu_in_the_work_directory(fake, monkeypatch):
+    ro = fake["tmp"] / "ro"
+    ro.mkdir()
+    ro.chmod(0o555)
+    try:
+        monkeypatch.setenv("HASLAM_STAGE_CACHE", str(ro / "cache"))
+        mods, rep = SM.build(fake["board"], fake["tmp"] / "w", trials=4, log=lambda m: None)
+        assert rep["cache_error"] and rep["root"] == str(fake["tmp"] / "w") and rep["modules"]
+    finally:
+        ro.chmod(0o755)

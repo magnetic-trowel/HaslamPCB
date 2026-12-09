@@ -20,7 +20,8 @@ One menu per board, input and code: cached under HASLAM_STAGE_CACHE (when set) b
 search's arguments and this checkout's code (every .py of haslam and of the search's tools), not by the run's seed:
 the search's own seed is stage_menu_seed (default 0), and the synthesis is reproducible (seeded uuids, ddfe9b74), so
 every seed and arm of a board on the same code holds the same menu. Runs that need the same menu at once wait for the
-first to build it (a file lock). The search needs optuna (the `stage` extra of the haslam package).
+first to build it (a file lock); a cache the process cannot write (a sandbox that binds only the run's work directory)
+is read when it holds the menu, else the menu is built in the work directory. The search needs optuna (the `stage` extra of the haslam package).
 """
 import hashlib
 import json
@@ -121,21 +122,36 @@ def build(board, workdir, seed=0, trials=16, budget_s=None, log=print):
     cache = os.environ.get("HASLAM_STAGE_CACHE")
     wd = Path(workdir)
     root = (Path(cache) / f"menu.{_key(board, args)}") if cache else wd
-    mods = root / "modules" / "board"
     rep = dict(root=str(root), seconds=0.0, cached=False, steps=[], trials=int(trials), seed=int(seed),
                budget_s=None if budget_s is None else round(float(budget_s), 1))
-    root.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        root.parent.mkdir(parents=True, exist_ok=True)
+        lock = open(str(root) + ".lock", "a")
+    except OSError as e:
+        # a cache this process cannot write (a sandbox that binds only the run's work directory): a menu already
+        # there is read, else the menu is built in the work directory
+        if cache and (root / "menu.done").exists():
+            return _cached(root, rep, 0.0, log)
+        rep["cache_error"] = f"{type(e).__name__}: {e}"
+        root = wd
+        rep["root"] = str(root)
+        root.parent.mkdir(parents=True, exist_ok=True)
+        lock = open(str(root) + ".lock", "a")
     t_wait = time.monotonic()
-    with open(str(root) + ".lock", "w") as lock:
+    with lock:
         fcntl.flock(lock, fcntl.LOCK_EX)        # another run building this menu: wait for it, then read its menu
-        waited = time.monotonic() - t_wait
         if (root / "menu.done").exists():
-            done = json.loads((root / "menu.done").read_text())
-            rep.update(cached=True, built_s=done.get("seconds"), stopped=done.get("stopped"), waited_s=round(waited, 1),
-                       modules=sorted(p.name for p in mods.glob("*.module.json")))
-            log(f"stage menu: cached, {len(rep['modules'])} modules ({root})")
-            return mods, rep
-        return _build(board, root, mods, rep, args, budget_s, lib, log)
+            return _cached(root, rep, time.monotonic() - t_wait, log)
+        return _build(board, root, root / "modules" / "board", rep, args, budget_s, lib, log)
+
+
+def _cached(root, rep, waited, log):
+    mods = root / "modules" / "board"
+    done = json.loads((root / "menu.done").read_text())
+    rep.update(cached=True, built_s=done.get("seconds"), stopped=done.get("stopped"), waited_s=round(waited, 1),
+               modules=sorted(p.name for p in mods.glob("*.module.json")))
+    log(f"stage menu: cached, {len(rep['modules'])} modules ({root})")
+    return mods, rep
 
 
 def _build(board, root, mods, rep, args, budget_s, lib, log):
