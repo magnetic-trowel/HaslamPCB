@@ -36,9 +36,17 @@ TOOLS = Path(__file__).resolve().parents[4] / "tools" / "research" / "power"
 SRC = Path(__file__).resolve().parents[1]           # haslam/src/haslam
 FILES = (".kicad_pcb", ".kicad_pro", ".kicad_dru", ".kicad_prl", ".haslam_intent.json")
 # the menu search's need (s): coef x size[feature]^exponent x q, haslam.budget.NEEDS' row form. Fitted with
-# tools/research/budget/need_fit.py's model on searches that ran to their end (FIT below); q is the largest residual
-# of the fit, so every measured search would have finished within it.
-MENU_NEED = None
+# tools/research/budget/need_fit.py's model (log need = log a + b log size, least squares) on 50 menu builds that ran
+# to their end (`python -m haslam.stage.menu --no-budget`, 16 trials per cell, 2 CPUs; the corpus boards of the
+# stage-vs-elastic and pst-m3 experiments with a commutation cell, 2026-12-09): 159-4634 s. Of the size features the
+# commutation cells explain the most (R2 0.19; pads 0.01, footprints 0.05): what a trial costs depends on the cell,
+# not on the rest of the board. q is the largest residual, so every measured search would have finished within its
+# need (1 cell: 2944 s, 2: 8396 s, 4: 23946 s); a search stops on its own at its trial count well before on most boards.
+# Stopping a search when its best watts stop improving was rejected: in the stored 48-trial searches (pst-m3 r3) every
+# cell's Pareto set kept members from the last rounds while the lowest watts had stopped improving long before
+# (members up to trial 44-47 with the best watts at trial 0-16): the menu's other axes (area, emission, limits, port
+# classes) are what late rounds add.
+MENU_NEED = (355.8, "cells", 1.512, 8.274)
 
 
 def need_s(board, size=None):
