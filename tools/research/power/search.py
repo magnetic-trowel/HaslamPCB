@@ -1162,7 +1162,7 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--deadline", type=float, default=None,
-                    help="epoch seconds: no new trial round starts after it (shared equally by the cells left)")
+                    help="epoch seconds: no new trial round starts after it (the whole search's: a cell is not cut to a share of it)")
     ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
     ap.add_argument("--library-pool", type=int, default=16,
                     help="compatible templates quoted on this board, the best --library of them judged (compute bound)")
@@ -1250,9 +1250,9 @@ def main(argv=None):
     for ci, cell in enumerate(cells):
         if STOPPED[0]:
             break
-        # --deadline: each cell left gets an equal share of the time to it; a cell stops asking for trials at its end
-        # (the trials judged so far make its Pareto set)
-        cell_end = (time.time() + (a.deadline - time.time()) / (len(cells) - ci)) if a.deadline else None
+        # --deadline: the whole search's (the need it was given is fitted on whole searches); a cell is not cut to an
+        # equal share of it: a cell that cannot be synthesized alone or ends early leaves its time to the next one
+        cell_end = a.deadline
         ref = human.get(cell["id"]) or {}
         ref_u = {} if free else (ref.get("limit_u") or {})     # free: every limit capped at 1, no yardstick term
         tag = f"{a.board}.{cell['id'].replace(':', '_')}"
