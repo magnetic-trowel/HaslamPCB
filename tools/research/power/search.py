@@ -1142,6 +1142,8 @@ def main(argv=None):
     ap.add_argument("--human-from", default="", help="scoreboard JSONL with the human stage's views (yardstick only)")
     ap.add_argument("--tol", type=float, default=0.02, help="relative tolerance on limits against the yardstick")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--deadline", type=float, default=None,
+                    help="epoch seconds: no new trial round starts after it (shared equally by the cells left)")
     ap.add_argument("--library", type=int, default=3, help="library templates judged first (PST10 reference); 0: none")
     ap.add_argument("--library-pool", type=int, default=16,
                     help="compatible templates quoted on this board, the best --library of them judged (compute bound)")
@@ -1225,7 +1227,10 @@ def main(argv=None):
     board_src, board_b, board_ref_drc, board_ref_path, board_facts = src, b, ref_drc, tmp / "ref.drc.json", facts
     if a.transplant_from:
         return transplant(a, board_src, board_b, cells, human, board_ref_drc, board_ref_path, facts, vip_mode, tmp, out)
-    for cell in cells:
+    for ci, cell in enumerate(cells):
+        # --deadline: each cell left gets an equal share of the time to it; a cell stops asking for trials at its end
+        # (the trials judged so far make its Pareto set)
+        cell_end = (time.time() + (a.deadline - time.time()) / (len(cells) - ci)) if a.deadline else None
         ref = human.get(cell["id"]) or {}
         ref_u = {} if free else (ref.get("limit_u") or {})     # free: every limit capped at 1, no yardstick term
         tag = f"{a.board}.{cell['id'].replace(':', '_')}"
@@ -1306,7 +1311,7 @@ def main(argv=None):
                         study.enqueue_trial(_enq(dict(base, layout=tid, **{kk: _clamp(space, kk, cp[kk])
                                                                            for kk in COPPER_KNOBS
                                                                            if cp.get(kk) is not None}), a.physical_ranges))
-            while done < a.trials:
+            while done < a.trials and (cell_end is None or time.time() < cell_end):
                 n_ask = min(a.batch * a.oversample, a.trials - done)
                 trials, jobs = [], []
                 for i in range(n_ask):

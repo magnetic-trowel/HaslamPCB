@@ -83,6 +83,10 @@ def build(board, workdir, seed=0, trials=16, timeout_s=None, log=print):
         search += ["--facts", str(intent)]
         export += ["--facts", str(facts)]
     t0 = time.monotonic()
+    if timeout_s is not None:
+        # the search stops starting trial rounds at 0.7 of the time (a round and the export fit in the rest), so a
+        # slow board still has the trials judged by then as its menu instead of none
+        search += ["--deadline", f"{time.time() + 0.7 * float(timeout_s):.0f}"]
     with open(root / "menu.log", "w") as lf:
         for name, cmd in (("search", search), ("modules", export)):
             left = None if timeout_s is None else max(1.0, float(timeout_s) - (time.monotonic() - t0))
