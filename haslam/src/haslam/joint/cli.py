@@ -69,6 +69,19 @@ def run(a):
             Path(a.report).write_text(text + "\n")
         print(text, flush=True)
         return 2
+    stage_menu = None
+    q = {k.rsplit(".", 1)[-1]: v for k, v in S.current().items()}
+    if q.get("stage_modules") == "auto":
+        # the stage-module menu built here (haslam.stage.menu); its seconds are charged to the run: the stages after
+        # it get the budget less them (at most half of it goes to the menu)
+        from haslam import budget as B
+        from haslam.stage import menu as SM
+        root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=a.seed, trials=int(q.get("stage_menu_trials") or 16),
+                                    timeout_s=0.5 * a.time if a.time else None, log=_log)
+        S.use([f"stage_modules={root}"])
+        B.charge("child_s", float(stage_menu["seconds"]))
+        if a.time:
+            a.time = max(0.5 * a.time, a.time - float(stage_menu["seconds"]))
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
     # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
@@ -131,6 +144,8 @@ def run(a):
         else:
             rep["workdir"] = str(wd)
     stage = fallback["stage"] if fallback else rep.get("stage")
+    if stage is not None and stage_menu is not None:
+        stage["menu"] = stage_menu
     if stage is not None:
         # M3: a stage run is never delivered worse than the default flow where that can be known. No stage held: the
         # default flow's own result. A held board KiCad does not find clean
@@ -187,7 +202,12 @@ def _default_flow(a, out, wd):
     if args is None:
         return dict(ok=False, error="the output path was not found among the run's arguments")
     try:
-        r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True)
+        # the settings reach a child through the environment too (haslam.settings.use): the stage ones are left out
+        import os
+        from haslam import settings as S
+        env = dict(os.environ)
+        env[S.ENV] = json.dumps(default_settings(S.current()), sort_keys=True)
+        r = subprocess.run([sys.executable, "-m", "haslam.joint.cli", *args], capture_output=True, text=True, env=env)
         rep = json.loads(alt_rep.read_text())
     except Exception as e:  # noqa: BLE001 - reported by the caller
         return dict(ok=False, error=f"{type(e).__name__}: {e}")
@@ -203,6 +223,13 @@ def _default_flow(a, out, wd):
                    errors_by_type=fin.get("errors_by_type") or {}, source="the default flow's own final check",
                    check_error=chk["error"])
     return dict(ok=True, output=str(alt_out), report=rep, check=chk)
+
+
+def default_settings(run):
+    """The run's --set overrides ({qualified key: value}) as the default flow's: every stage_ option and power_pull
+    left out (default_argv does the same to the arguments; haslam.settings passes them to children by environment)."""
+    return {k: v for k, v in run.items()
+            if not (k.rsplit(".", 1)[-1].startswith("stage_") or k.rsplit(".", 1)[-1] == "power_pull")}
 
 
 def default_argv(argv, output, alt_out, alt_rep, alt_wd):

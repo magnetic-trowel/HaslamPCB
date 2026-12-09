@@ -49,3 +49,15 @@ def test_a_default_check_that_cannot_run_falls_back_to_the_default_runs_own_coun
     got = cli._default_flow(a, out, tmp_path / "work")
     assert got["ok"] and got["check"]["unconnected"] == 1 and got["check"]["errors"] == 1
     assert cli.cleaner(got["check"], dict(unconnected=4, errors=1))
+
+
+def test_the_default_flow_inherits_no_stage_setting_by_environment():
+    # haslam.settings passes --set overrides to child processes by environment: the default flow's must drop them too
+    run = {"power_pull": 1, "stages.stage_modules": "auto", "stages.stage_soft_out": 1, "loop.reserve": 30.0}
+    assert cli.default_settings(run) == {"loop.reserve": 30.0}
+
+
+def test_elastic_synthesizes_with_this_checkouts_stage_package_by_default(monkeypatch):
+    from haslam.elastic import stages
+    monkeypatch.delenv("HASLAM_STAGE_SRC", raising=False)
+    assert (stages.stage_src() / "haslam" / "src" / "haslam" / "stage" / "menu.py").is_file()

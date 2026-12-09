@@ -277,7 +277,9 @@ def ensure_harness(commit, haslam=False, venv=True):
     if want and not (venv / "bin" / "python").exists():
         uv = shutil.which("uv") or os.path.expanduser("~/.local/bin/uv")
         subprocess.run([uv, "venv", "-q", "--python", "3.12", str(venv)], check=True)
-        pkg = f"{d / 'haslam'}[fast]" if haslam else str(d / "bench")
+        # the stage extra (optuna: the in-run stage search, haslam.stage.menu) where the checkout declares it
+        extras = "fast,stage" if haslam and "\nstage = " in (d / "haslam" / "pyproject.toml").read_text() else "fast"
+        pkg = f"{d / 'haslam'}[{extras}]" if haslam else str(d / "bench")
         subprocess.run([uv, "pip", "install", "-q", "-p", str(venv / "bin" / "python"), "-e", pkg], check=True)
     return d, venv
 

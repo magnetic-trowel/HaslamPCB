@@ -8,7 +8,7 @@ IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in 
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
 --metrics adds the ground metrics of the written board (haslam.elastic.grounds.metrics) to the report.
 --stages: converter power stages as rigid modules (haslam.elastic.stages): 'auto' (default) every commutation cell
-haslam.stage synthesizes (env HASLAM_STAGE_SRC, cached; without it the run goes on as 'none'); 'none' no stage modules;
+haslam.stage synthesizes (this checkout's, or env HASLAM_STAGE_SRC's; cached; when it fails the run goes on as 'none'); 'none' no stage modules;
 FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
@@ -88,7 +88,7 @@ def need_plan(board, finish="negotiate+bridge", x=1.0):
 
 
 # stage modules on by default: every converter cell haslam.stage synthesizes is held as a rigid module (env
-# HASLAM_STAGE_SRC; without it, or when the synthesis fails, the run goes on as 'none'). A cell that is not held is
+# haslam.stage of this checkout, or of HASLAM_STAGE_SRC; when the synthesis fails the run goes on as 'none'). A cell that is not held is
 # placed as with 'none': with no module held the board is loaded exactly as 'none' loads it, and a module that shares
 # members with a cell the synthesis dropped is not used (stages.whole_cells)
 DEFAULT_STAGES = "auto"
@@ -117,8 +117,8 @@ def main(argv=None):
     ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the budget (--time or its default)")
     ap.add_argument("--metrics", action="store_true", help="ground metrics of the written board in the report")
     ap.add_argument("--stages", default=DEFAULT_STAGES,
-                    help="converter stage modules: auto (default) | none | FILE (haslam.elastic.stages); auto needs "
-                         "HASLAM_STAGE_SRC, and without it (or when the synthesis fails) the run goes on as none")
+                    help="converter stage modules: auto (default) | none | FILE (haslam.elastic.stages); auto synthesizes "
+                         "with this checkout's haslam.stage (or HASLAM_STAGE_SRC's); when that fails the run goes on as none")
     ap.add_argument("--stage-trials", type=int, default=8, help="--stages auto: knob sets tried per cell")
     ap.add_argument("--no-stage-pick", dest="stage_pick", action="store_false",
                     help="take each stage's first layout and aim its escapes away from its loops only "

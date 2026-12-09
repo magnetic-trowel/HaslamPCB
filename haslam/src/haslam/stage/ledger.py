@@ -174,8 +174,8 @@ class _Ctx:
     def volts(self, net):
         """(typ, lo, hi, basis) of a rail's volts as the brief reads them (name, regulator, divider), or None."""
         d = (self.brief.get("nets") or {}).get(net) or {}
-        if d.get("volts") is None:
-            return None
+        if d.get("volts") is None or (d.get("volts_assumed") or {}).get("source") == "prior":
+            return None     # a class prior (circuit.resolve) is no reading: the datasheet's range and the parts bound it
         b = d.get("volts_belief") or {}
         lo, hi = b.get("interval") or [d["volts"], d["volts"]]
         return float(d["volts"]), float(lo), float(hi), str(b.get("relative_to") or "rail")

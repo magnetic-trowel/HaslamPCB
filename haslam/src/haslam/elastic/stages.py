@@ -8,7 +8,7 @@
     python -m haslam.elastic IN OUT --stages auto|none|FILE
 
 Boundary. The synthesis (haslam.stage: member poses from knobs, stage copper, KiCad DRC, the copper-aware cell quote)
-lives in another checkout (env HASLAM_STAGE_SRC: a checkout whose haslam/src holds haslam.stage). It runs there as a
+lives in this checkout (haslam.stage), or in another one named by env HASLAM_STAGE_SRC. It runs there as a
 subprocess (tools/research/elastic/stage_synth.py of this checkout, with that checkout's haslam/src first on
 PYTHONPATH) and writes the module file; nothing of it is imported here, so the two `haslam` packages never meet.
 Results are cached under HASLAM_STAGE_CACHE (default /var/tmp/$USER/elastic/stages) by a hash of the board, its
@@ -78,10 +78,11 @@ def cache_dir():
 
 
 def stage_src():
+    """The checkout whose haslam/src holds haslam.stage: HASLAM_STAGE_SRC when set (another version of the stage
+    code), else this checkout (haslam.stage is in the repo)."""
     s = os.environ.get("HASLAM_STAGE_SRC")
-    if not s:
-        raise RuntimeError("HASLAM_STAGE_SRC is not set: the checkout whose haslam/src holds haslam.stage")
-    p = Path(s).expanduser()
+    p = Path(s).expanduser() if s else Path(__file__).resolve().parents[4]
+    s = s or str(p)
     if not (p / "haslam" / "src" / "haslam" / "stage").is_dir():
         raise RuntimeError(f"HASLAM_STAGE_SRC={s}: no haslam/src/haslam/stage there")
     return p
