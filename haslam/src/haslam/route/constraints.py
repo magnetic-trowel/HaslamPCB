@@ -127,6 +127,9 @@ class Obstacle:
     geom: object            # shapely Polygon / MultiPolygon, or ('circle', x, y, d)
     cls: str                # obstacle class name
     why: str = ""
+    outline: bool = False   # the region outside the board outline: for Freerouting, which treats the
+                            # outline as a line it may route beside on either side; exact checks
+                            # (critical_space.Space) test the outline itself
 
 
 @dataclass
@@ -1068,6 +1071,26 @@ def _edge_geoms(info):
     return cut, stray, board
 
 
+def _outside(board):
+    """The region outside the board's outer outline as hole-free polygons: a frame as wide as the
+    board on every side (Freerouting routes only within its items' box, which overhanging parts
+    widen by far less), split at the board's centre so no piece holds the board as a window.
+    Freerouting reads the outline as a line kept clear on both sides and routed copper beyond it
+    (atlantis can485: 12 mm of track 0.26 mm outside the board edge)."""
+    if board is None or board.is_empty:
+        return []
+    shell = unary_union([Polygon(pg.exterior) for pg in getattr(board, "geoms", [board])])
+    x0, y0, x1, y1 = shell.bounds
+    m = max(x1 - x0, y1 - y0)
+    frame = box(x0 - m, y0 - m, x1 + m, y1 + m).difference(shell)
+    cx = (x0 + x1) / 2
+    out = []
+    for half in (box(x0 - m, y0 - m, cx, y1 + m), box(cx, y0 - m, x1 + m, y1 + m)):
+        g = frame.intersection(half)
+        out += [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and x.area > 1e-8]
+    return out
+
+
 def _edge_line(e):
     k = e.get("kind")
     if k == "segment":
@@ -1111,6 +1134,8 @@ def _obstacles(info, rb, p, sev, opts):
         p.obstacles.append(Obstacle("keepout", "signal", g, "haslam_edge", "board cut-out"))
     for g in stray:
         p.obstacles.append(Obstacle("keepout", "signal", g, "haslam_edge", "edge shape"))
+    for g in _outside(board):
+        p.obstacles.append(Obstacle("keepout", "signal", g, "haslam_edge", "outside the outline", outline=True))
     p.notes["via_edge_band"] = round(band, 4)
     if band > track_edge + 1e-6 and board is not None and not opts.get("no_band"):
         # Freerouting's outline has one clearance for tracks and vias: a band inside the
@@ -1125,8 +1150,16 @@ def _obstacles(info, rb, p, sev, opts):
     # ---- NPTH round holes (KiCad exports them as round keepouts at hole + board hole clearance)
     for pad in info["pads"]:
         h = pad.get("hole")
-        if not h or not pad.get("round_keepout"):
+        if not h:
             continue
+        slot = h["a"] != h["b"]
+        if not pad.get("round_keepout"):
+            if pad.get("layers"):
+                continue    # a DSN pin with copper: its pin class holds the hole (_pad_requirements)
+            # a hole without copper that is no round keepout (an NPTH slot whose drill fills its
+            # pad): KiCad exports it as a pin without copper, which no pin class covers, so it
+            # was no obstacle at all (kbx81 climatesprinklercontroller: tracks 0.1 mm from LED
+            # pegs' slots, hole and edge clearance errors)
         pi = pad_item(info, pad)
         vec = {}
         for n, rc in p.classes.items():
@@ -1142,10 +1175,15 @@ def _obstacles(info, rb, p, sev, opts):
                 if pad.get("attr") != "npth":
                     tw = max(tw, _strict_min(rb, "clearance", pi, t, l))
                     vw = max(vw, _strict_min(rb, "clearance", pi, v, l))
+                elif slot:
+                    # KiCad's DRC tests an NPTH slot's wall as a board edge (as in _pad_requirements)
+                    tw = max(tw, _strict_min(rb, "edge_clearance", t, EDGE_ITEM, l))
+                    vw = max(vw, _strict_min(rb, "edge_clearance", v, EDGE_ITEM, l))
                 vec[(n, l)] = (up(max(tw, EPS_SHORT)), up(max(vw, EPS_SHORT)))
         cls = _obstacle_class(p, "haslam_hole", vec)
-        p.obstacles.append(Obstacle("keepout", "signal", ("circle", h["a"][0], h["a"][1], h["width"]), cls,
-                                    f"hole {pad['ref']}.{pad['number']}"))
+        geo = (LineString([h["a"], h["b"]]).buffer(h["width"] / 2, quad_segs=16) if slot
+               else ("circle", h["a"][0], h["a"][1], h["width"]))
+        p.obstacles.append(Obstacle("keepout", "signal", geo, cls, f"hole {pad['ref']}.{pad['number']}"))
     # ---- copper graphics and texts (no net: shorts; with a net: foreign copper)
     for g in info.get("graphics") or []:
         gi = graphic_item(info, g)

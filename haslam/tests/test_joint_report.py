@@ -101,8 +101,11 @@ def test_route_carries_blocked_and_iteration_0_skips_it_when_a_finish_follows(tm
 def test_cli_turns_the_first_diagnosis_off_only_when_the_loop_finishes(tmp_path, monkeypatch):
     seen = _cli(tmp_path, monkeypatch, [])
     assert seen["sopts"]["first_blocked"] is False
+    # the staged run finishes too (budget-alloc-a2): the diagnosis is the final board's
     seen = _cli(tmp_path, monkeypatch, ["--max-iters", "0"])
-    assert "first_blocked" not in seen["sopts"]
+    assert seen["sopts"]["first_blocked"] is False and seen["lopts"]["finish"] is True
+    seen = _cli(tmp_path, monkeypatch, ["--max-iters", "0", "--no-finish"])
+    assert "first_blocked" not in seen["sopts"] and seen["lopts"]["finish"] is False
 
 
 # ---- 3: --set keys
