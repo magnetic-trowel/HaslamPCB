@@ -66,18 +66,19 @@ def _physical(L, R):
 
 
 def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max_cells=MAX_CELLS, log=print, only=None,
-                engine=None, strip_pitch=STRIP_PITCH, warm=None):
+                engine=None, strip_pitch=STRIP_PITCH, warm=None, fills=None):
     """One row per switching cell of the board at `path` (see the module doc); `only`: the cell ids (brief
     structure ids) to quote, the others left out (haslam.route.hotloop.clear quotes one cell at a time). engine: raster
     or strips (default HASLAM_CELL_QUOTE, else raster). warm (raster): a dict kept by the caller across quotes of one
     placement, {(source, window, pitch): {f: solution state}}: each window solve starts from the last solve of that
     window (a changed board's copper mapped by position, haslam.em.solve.System.warm) and leaves its own there; the values
-    then differ from a cold start only within the COCG tolerance (haslam.em.solve.TOL)."""
+    then differ from a cold start only within the COCG tolerance (haslam.em.solve.TOL). fills: optional
+    KiCad fill polygons from fills_of(path), reusable between quotes of the same board."""
     engine = engine or os.environ.get("HASLAM_CELL_QUOTE") or "raster"
     if engine not in ENGINES:
         raise ValueError(f"cell quote engine {engine!r}: one of {', '.join(ENGINES)}")
     if engine == "strips":
-        return _quote_strips(path, intent, drc, log, only, strip_pitch)
+        return _quote_strips(path, intent, drc, log, only, strip_pitch, fills)
     from haslam.board import pinfacts as PF
     from haslam.board.kicad_file import load
     from haslam.circuit import brief as B
@@ -101,7 +102,8 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     obs = O.observers(bd, brief, srcs)
     P, _ = ledger_for(bd, brief, srcs, intent)
     O.rate_overshoot(obs, P)
-    fills = fills_of(path)
+    if fills is None:
+        fills = fills_of(path)
     bw = board_window(b)
     n_cu = len(b.stackup.gaps) + 1 if getattr(b, "stackup", None) is not None else 2
     bm0 = BoardMesh(path, bw, 1.0, nsub=1, b=b, fills=fills)        # pad shapes only
@@ -163,13 +165,13 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     return rows
 
 
-def _quote_strips(path, intent, drc, log, only, pitch):
+def _quote_strips(path, intent, drc, log, only, pitch, fills=None):
     """quote_cells with the strips engine (haslam.em.strips.from_board per cell and window)."""
     from haslam.em import strips as ST
     from haslam.route.critical_recheck import fills_of
     from .evaluate import drc_open_cells, load_drc
     t0 = time.time()
-    ctx = ST.prepare(path, intent, fills=fills_of(path))
+    ctx = ST.prepare(path, intent, fills=fills_of(path) if fills is None else fills)
     cells = [s for s in ctx.srcs if s.kind == "cell" and (only is None or s.meta.get("cell") in set(only))]
     if not cells:
         return []

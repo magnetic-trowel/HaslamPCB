@@ -137,9 +137,10 @@ class Raster:
         from .copper import _dilate
         if not geoms:
             return np.zeros((self.ny, self.nx), bool)
-        m = self.mask(unary_union(geoms))
+        copper = unary_union(geoms)
+        m = self.mask(copper)
         # a geometry thinner than a pixel can miss every centre: its outline's pixels count too
-        return _dilate(m, d / self.h + 0.71) | self.mask(unary_union(geoms).buffer(d))
+        return _dilate(m, d / self.h + 0.71) | self.mask(copper.buffer(d))
 
     def polys(self, mask):
         from .copper import _mask_polys

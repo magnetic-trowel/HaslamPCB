@@ -83,10 +83,15 @@ class Thermal:
         self.substrate = active = np.ones((ny, nx), bool) if substrate is None else np.asarray(substrate, bool)
         self.sinks = [(int(l), np.where(active, G, 0.0)) for l, G in sinks]
         p = m.pitch * 1e-3
-        self.n_cells = n_cells = L * ny * nx
+        self.n_cells = n_cells = L * int(active.sum())
+        self.full_grid = n_cells == L * ny * nx
         self.junctions = [(list(dict.fromkeys(tuple(c) for c in cells)), float(G), float(Ga)) for cells, G, Ga in junctions]
         n = n_cells + len(self.junctions)
-        idx = np.arange(n_cells).reshape(L, ny, nx)
+        if self.full_grid:
+            idx = np.arange(n_cells).reshape(L, ny, nx)
+        else:
+            idx = np.full((L, ny, nx), -1, dtype=np.int64)
+            idx[:, active] = np.arange(n_cells).reshape(L, -1)
         if k_fr4_in is None:
             k_fr4_in = K_FR4_IN if k_fr4 == K_FR4 else k_fr4
         lam = k_fr4_in * sum(gaps) * 1e-3 / L                      # each layer's share of the laminate
@@ -140,13 +145,11 @@ class Thermal:
         diag = np.zeros(n)
         for k, (cells, G, Ga) in enumerate(self.junctions):
             diag[n_cells + k] += Ga + (0.0 if len(self.jlinks[k][1]) else max(G, 1e-12))   # padless: a floor, never singular
-        # Keep inactive nodes as decoupled zeros so mesh indices and result shapes stay intact.
-        diag[idx[:, ~active].ravel()] = 1.0
         self.faces = idx[[0, L - 1]][:, active]
         for face in self.faces:
             diag[face] += h * p * p
         for l, G in self.sinks:
-            diag[idx[l].ravel()] += G.ravel()
+            diag[idx[l, active]] += G[active]
         A = sp.csc_matrix((vals, (rows, cols)), shape=(n, n)) + sp.diags(diag)
         self.A, self.diag, self.h, self.p2, self.idx = A.tocsc(), diag, h, p * p, idx
         # four layers or more: the cells' raster positions order the factor (haslam.em.ordering; a junction sits at its
@@ -155,10 +158,11 @@ class Thermal:
         self.perm = None
         if L >= ND_LAYERS:
             xy = np.full((n, 2), np.nan)
-            xy[:n_cells] = OR.grid_coords((L, ny, nx))
+            j, i = np.nonzero(active)
+            xy[:n_cells] = np.tile(np.column_stack((i, j)), (L, 1))
             self.perm = OR.nested_dissection(self.A, xy)
         self.lu = self._factor(self.A)
-        self.nnz = OR.fill(self.lu)       # L.nnz + U.nnz (lu.L and lu.U each build a copy of the factor)
+        self.nnz = OR.fill(self.lu)
         budget.charge("em_factor", self.nnz)        # units: nonzeros of the thermal network's LU factor
         self.delta = None                # a variant's change (cooling, junction links), solved by CG on this factor
         self.n = n
@@ -183,7 +187,7 @@ class Thermal:
                 d[face] += (h - self.h) * self.p2
         new = [(int(l), np.where(self.substrate, G, 0.0)) for l, G in sinks] if sinks is not None else self.sinks
         for (l, G0), (_, G1) in zip(self.sinks, new):
-            d[self.idx[l].ravel()] += (G1 - G0).ravel()
+            d[self.idx[l, self.substrate]] += G1[self.substrate] - G0[self.substrate]
         rows, cols, vals = [], [], []
         jn = list(self.junctions)
         for k, (G1, Ga1) in enumerate(junctions or ()):
@@ -212,12 +216,12 @@ class Thermal:
         adjoint solve. Preconditioned CG on this factor; (cells (L, ny, nx), junctions (nj,))."""
         nj = len(self.junctions)
         b = np.zeros(self.n)
-        b[:self.n_cells] = np.where(self.substrate, rhs_cells, 0.0).ravel()
+        b[:self.n_cells] = self._cell_values(rhs_cells)
         if rhs_j is not None and nj:
             b[self.n_cells:] = np.asarray(rhs_j, float)
         d = np.zeros(self.n)
         if d_cells is not None:
-            d[:self.n_cells] = np.where(self.substrate, d_cells, 0.0).ravel()
+            d[:self.n_cells] = self._cell_values(d_cells)
         if d_j is not None and nj:
             d[self.n_cells:] = np.asarray(d_j, float)
         A = self.A if self.delta is None else self.A + self.delta
@@ -230,7 +234,21 @@ class Thermal:
         else:
             x = self._solve(b[:, None])[:, 0]
         budget.charge("em_thermal_solve", self.nnz)
-        return x[:self.n_cells].reshape(self.shape), x[self.n_cells:]
+        return self._grid_values(x[:self.n_cells], ()), x[self.n_cells:]
+
+    def _cell_values(self, grid):
+        grid = np.asarray(grid, dtype=float)
+        trailing = grid.shape[3:]
+        if not self.full_grid:
+            grid = grid[:, self.substrate]
+        return grid.reshape((self.n_cells,) + trailing)
+
+    def _grid_values(self, cells, trailing):
+        if self.full_grid:
+            return cells.reshape(self.shape + trailing)
+        grid = np.zeros(self.shape + trailing)
+        grid[:, self.substrate] = cells.reshape((self.shape[0], self.n_cells // self.shape[0]) + trailing)
+        return grid
 
     def sheet_gradient(self, T, lam):
         """dJ/dg per cell, (L, ny, nx) in J-units per (W/K per square): the change of an objective J with a cell's sheet
@@ -264,19 +282,18 @@ class Thermal:
         """(cells' rise (L, ny, nx), junctions' rise (n_junctions,)) in K for heat Q (W) per cell and Pj (W) per
         junction (None: none). Q may carry a trailing axis of patterns (Pj then (n_junctions, patterns))."""
         Q = np.array(Q, float)
-        Q[:, ~self.substrate] = 0.0
         for (l, G), t in zip(self.sinks, t_sinks or ()):
             if t:
                 Q[l] += (G * t).reshape(G.shape + (1,) * (Q.ndim - 3))
         k = 1 if Q.ndim == 3 else Q.shape[-1]
         flat = np.zeros((self.n, k))
-        flat[:self.n_cells] = Q.reshape(self.n_cells, k)
+        flat[:self.n_cells] = self._cell_values(Q).reshape(self.n_cells, k)
         if Pj is not None and len(self.junctions):
             flat[self.n_cells:] = np.asarray(Pj, float).reshape(len(self.junctions), k)
         X = self._solve(flat)
         nj = len(self.junctions)
         TJ = X[self.n_cells:].reshape((nj,) + Q.shape[3:]) if nj else np.zeros((0,) + Q.shape[3:])
-        return X[:self.n_cells].reshape(Q.shape), TJ
+        return self._grid_values(X[:self.n_cells], Q.shape[3:]), TJ
 
     def _solve(self, flat):
         X = self.lu.solve(flat)

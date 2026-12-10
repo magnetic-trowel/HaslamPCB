@@ -922,12 +922,38 @@ def _tangent(P, A, B, i, j):
     return ok
 
 
+def _upper_pairs(n, pairs_per_batch=32768):
+    """Yield upper-triangle pairs in row order, without allocating an n-by-n mask."""
+    if n * (n - 1) // 2 <= pairs_per_batch:
+        yield np.triu_indices(n, 1)
+        return
+    rows_per_batch = max(1, pairs_per_batch // n)
+    for start in range(0, n - 1, rows_per_batch):
+        rows = np.arange(start, min(start + rows_per_batch, n - 1))
+        counts = n - rows - 1
+        i = np.repeat(rows, counts)
+        j = np.arange(len(i)) - np.repeat(np.cumsum(counts) - counts, counts) + i + 1
+        yield i, j
+
+
+def _visible_batch(st, prune, i, j):
+    d = np.hypot(*(st.P[j] - st.P[i]).T)
+    keep = (d > 1e-9) & (_tangent(st.P, st.A, st.B, i, j) if prune else True)
+    i, j, d = i[keep], j[keep], d[keep]
+    if len(i):
+        vis = shapely.covers(st.test, shapely.linestrings(np.stack([st.P[i], st.P[j]], 1)))
+        i, j, d = i[vis], j[vis], d[vis]
+    return i, j, d
+
+
 def _visible(st, prune, lattice=None, reach=None):
     """Visible node pairs (i < j) of one stage and their lengths. Two nodes marked in `lattice` are joined only within
     `reach`: the via lattice fills open space with nodes, so long edges are chains, and all-pairs is what costs."""
-    budget.charge("el_vis_node", len(st.P))       # counted work (haslam.budget); pairs below
+    n = len(st.P)
+    budget.charge("el_vis_node", n)       # counted work (haslam.budget); pairs below
     if lattice is None:
-        i, j = np.triu_indices(len(st.P), 1)
+        first, *rest = (_visible_batch(st, prune, i, j) for i, j in _upper_pairs(n))
+        i, j, d = (tuple(np.concatenate(columns) for columns in zip(first, *rest)) if rest else first)
     else:
         # `lattice` marks nodes whose long edges may be dropped (everything but the band's ends)
         pr = cKDTree(st.P).query_pairs(reach, output_type="ndarray")
@@ -939,12 +965,7 @@ def _visible(st, prune, lattice=None, reach=None):
         pr = pr[pr[:, 0] != pr[:, 1]]
         key = np.unique(pr[:, 0] * len(st.P) + pr[:, 1]) if len(pr) else np.zeros(0, np.int64)
         i, j = key // len(st.P), key % len(st.P)
-    d = np.hypot(*(st.P[j] - st.P[i]).T)
-    keep = (d > 1e-9) & (_tangent(st.P, st.A, st.B, i, j) if prune else True)
-    i, j, d = i[keep], j[keep], d[keep]
-    if len(i):
-        vis = shapely.covers(st.test, shapely.linestrings(np.stack([st.P[i], st.P[j]], 1)))
-        i, j, d = i[vis], j[vis], d[vis]
+        i, j, d = _visible_batch(st, prune, i, j)
     budget.charge("el_vis_pair", len(i))
     return i, j, d
 
