@@ -78,8 +78,8 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
             per[layer].extend(polys)
         connected[net] = {layer: unary_union(geoms) for layer, geoms in per.items()}
     region = unary_union(items).convex_hull.buffer(0.35)
-    room = max((escape.lane_width(b, net, (currents or {}).get(net)) + net_clearance(b, net)
-                for net in connected), default=0)
+    room = max((escape.lane_width(b, net, (currents or {}).get(net), layer) + net_clearance(b, net)
+                for net in connected for layer in el.cu), default=0)
     alone.set_outline(dst, region.buffer(max(4, room + 2)).bounds)
     b = load(str(dst))
     info = dict(infos[0], fps=b.footprints, nets=sorted({net for i in infos for net in i["nets"]}))
@@ -151,7 +151,8 @@ def _verify_ports(board, ports):
         outside = window.difference(footprint.buffer(width / 2 + net_clearance(b, net)))
         origin = Point(*xy)
         obstacles = escape.obstacles(b, fills, net, window)
-        blocked = unary_union([geom.buffer(clearance + width / 2) for _, _, clearance, geom in obstacles[layer]])
+        blocked = unary_union([geom.buffer(clearance + width / 2) for kind, _, clearance, geom in obstacles[layer]
+                               if kind != "via_keepout"])
         corridors = limits.buffer(-width / 2).difference(blocked)
         if any(p.distance(origin) <= 0.0002 and p.intersects(outside)
                for p in getattr(corridors, "geoms", [corridors])):
@@ -216,18 +217,18 @@ def recover_copper(core, closed, dst, cells, channels, currents):
         add(net, layer, unary_union(geoms).convex_hull.buffer(0.55), "return")
     loop_area = unary_union([p for geoms in hot.values() for p in geoms]).convex_hull
     for net in sorted(feeds):
-        target = escape.lane_width(b, net, currents.get(net))
-        spread = max(0.75, target / 2)
+        target = {layer: escape.lane_width(b, net, currents.get(net), layer) for layer in layers}
+        spread = {layer: max(0.75, w / 2) for layer, w in target.items()}
         sources = defaultdict(list)
         for t in b.tracks:
-            if t.net == net and t.uuid not in original and t.width < target:
-                sources[t.layer].append(_track_geom(t).buffer(spread))
+            if t.net == net and t.uuid not in original and t.width < target[t.layer]:
+                sources[t.layer].append(_track_geom(t).buffer(spread[t.layer]))
         if not sources:
             continue
         for v in b.vias:
             if v.net == net:
                 for layer in layers if v.type == "through" else v.layers:
-                    sources[layer].append(Point(v.x, v.y).buffer(v.size / 2 + spread))
+                    sources[layer].append(Point(v.x, v.y).buffer(v.size / 2 + spread[layer]))
         for layer, geoms in sorted(sources.items()):
             geom = unary_union(geoms)
             if layer not in hot:

@@ -4,12 +4,14 @@
 controller pin a way to be connected. KiCad-free: the synthetic critical fixture board, zone fills given."""
 import math
 
+import pytest
 from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
 from critical_fixtures import write_board
 
 from haslam.board.kicad_file import load
+from haslam.board.model import Keepout
 from haslam.circuit.brief import build
 from haslam.route.critical_write import append_items, new_uuid
 from haslam.stage import copper as C
@@ -83,6 +85,42 @@ def test_a_via_gets_out_where_the_layer_is_shut(tmp_path):
     # attribution: without the pour the pad gets out on its own layer
     res = E.reach(obst, E.pad_start(u1, pad, cu), w, win, via=None, drop=lambda k, o, l: k == "fill")
     assert E.reaches(res, beyond) == ["F.Cu"]
+
+
+def test_escape_honors_via_only_keepouts_and_allows_vias_in_track_only_areas(tmp_path):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    fills = {"wall": {"F.Cu": _ring()["VIN"]["F.Cu"]}}
+    u1 = next(fp for fp in b.footprints if fp.ref == "U1")
+    pad = next(p for p in u1.pads if p.number == "6")
+    w, size, drill = E._spec(b, BST)
+    window = region.buffer(2.).envelope
+    start = E.pad_start(u1, pad, b.stackup.copper)
+    rule = Keepout("via-rule", "escape rule", ["F.Cu", "B.Cu"], window, vias=True)
+    b.keepouts.append(rule)
+    row, = E.channels(b, info, region, fills=fills)["nets"]
+    assert row["status"] == "walled" and row["vias"] == 0
+    rule.tracks, rule.vias = True, False
+    obstacle = E.obstacles(b, {}, BST, window)
+    _, sites = E._masks(E.Raster(window, .1), obstacle, start, w, (size, drill), None, None, 0., None)
+    assert sites.any()
+
+
+def test_power_escape_is_sized_on_the_inner_layer_it_traverses(tmp_path, monkeypatch):
+    from haslam.route.critical_physics import ipc2221_dT
+
+    monkeypatch.setenv("HASLAM_TRACK_HEAT", "ipc2221")
+    _p, b, _cell, info, region = _setup(tmp_path)
+    b.stackup.copper = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    b.stackup.cu_thickness = [.035, .0175, .0175, .035]
+    wall = _ring()["VIN"]
+    wall["In2.Cu"] = wall["B.Cu"]
+    result = E.channels(b, info, region, fills={"wall": wall}, currents={BST: 2.})
+    row, = result["nets"]
+    assert row["status"] == "reserved"
+    assert row["port"]["layer"] == "In1.Cu"
+    inner_width, = {w for _, layer, w, *_ in result["tracks"] if layer == "In1.Cu"}
+    assert ipc2221_dT(2., inner_width, .0175, internal=True) == pytest.approx(10.)
+    assert row["port"]["w_mm"] == round(inner_width, 4)
 
 
 def test_connected_stage_power_net_gets_an_interface_lane(tmp_path):

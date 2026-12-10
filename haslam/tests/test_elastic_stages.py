@@ -293,7 +293,9 @@ def test_board_stage_selection_prefers_a_fit_and_uses_thermal_cost(monkeypatch):
     def trial(board, specs, seed, ground, use_physics):
         index = specs[0].get("variant", 0)
         body = SimpleNamespace(name=spec["name"], stage={}, refs=("U1",), x=index, y=0, theta=0, side="F")
-        return SimpleNamespace(bodies=[body]), dict(scores[index])
+        score = scores[index]
+        n = score["violations"]
+        return SimpleNamespace(bodies=[body]), dict(score, stage_violations=n, violations_by_stage={spec["name"]: n})
 
     monkeypatch.setattr(stages, "_board_trial", trial)
     poses = {}
@@ -304,3 +306,25 @@ def test_board_stage_selection_prefers_a_fit_and_uses_thermal_cost(monkeypatch):
     scores[1]["violations"] = scores[2]["violations"] = 1
     selected, report = stages.pick(FIXTURE, [spec], log=lambda _: None)
     assert selected == [] and report[0]["chosen"] is None
+
+
+@pytest.mark.parametrize("order", ["AB", "BA"])
+def test_stage_is_kept_when_only_an_unrelated_stage_is_illegal(monkeypatch, order):
+    from types import SimpleNamespace
+    from haslam.elastic import loop
+
+    def trial(board, specs, seed, ground, use_physics):
+        bodies = [SimpleNamespace(name=s["name"], refs=(s["name"],), stage={}) for s in specs]
+        design = SimpleNamespace(bodies=bodies, nets={})
+        return design, stages._placement_scores(design, None)
+
+    def illegal(design):
+        return [("edge", i, -1, 1.) for i, body in enumerate(design.bodies) if body.name == "B"]
+
+    monkeypatch.setattr(loop, "illegal", illegal)
+    monkeypatch.setattr(loop, "_summarise", lambda *_: dict(unrouted=0, overflow=0., crossings=0, length=0.))
+    monkeypatch.setattr(stages, "_board_trial", trial)
+    specs = [dict(name=name, ext=stages.EXT, interface_complete=True) for name in order]
+    selected, report = stages.pick(FIXTURE, specs, log=lambda _: None)
+    assert [s["name"] for s in selected] == ["A"]
+    assert {row["stage"]: row["chosen"] for row in report} == {"A": 0, "B": None}

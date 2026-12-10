@@ -602,10 +602,15 @@ def _placement_scores(design, plan):
     terms = physics.T.breakdown(physics.poses(design)) if physics is not None else []
     thermal = [r for r in terms if r["kind"] == "thermal"]
     active = set(stage_bodies(design))
+    by_stage = {design.bodies[i].name: 0 for i in sorted(active)}
+    for _, a, b, _ in violations:
+        for i in {a, b} & active:
+            by_stage[design.bodies[i].name] += 1
     refs = {ref for i in active for ref in design.bodies[i].refs}
     stage_thermal = [r for r in thermal if refs.intersection(r["members"])]
     return dict(violations=len(violations), penetration_mm=sum(v[3] for v in violations),
                 stage_violations=sum(a in active or b in active for _, a, b, _ in violations),
+                violations_by_stage=by_stage,
                 unrouted=summary["unrouted"], overflow_mm=summary["overflow"],
                 crossings=summary["crossings"], length=summary["length"],
                 routing_mm=summary["overflow"] + loop._pitch(design) * summary["crossings"] + summary["length"] * 0.01,
@@ -680,9 +685,10 @@ def pick(board, specs, seed=0, log=print, *, ground=None, use_physics=True, init
             if use_physics and quotes and all(q.get("quote_W") is not None for q in quotes.values()):
                 score["loss_W"] = sum(q["quote_W"] for q in quotes.values())
             candidates.append((k, design, score))
-        feasible = [r for r in candidates if not r[2].get("stage_violations", r[2]["violations"])]
+        feasible = [r for r in candidates if not r[2]["violations_by_stage"][spec["name"]]]
         if spec.get("interface_complete") and not feasible:
             released.add(i)
+            selected = None  # the previous trial still contains the released rigid geometry
             report.append(dict(stage=spec["name"], chosen=None, rejected=rejected,
                                reason="no placement cleared the stage footprint and copper constraints",
                                scores=[(k, s) for k, _, s in candidates]))
@@ -692,7 +698,8 @@ def pick(board, specs, seed=0, log=print, *, ground=None, use_physics=True, init
             report.append(dict(stage=spec["name"], chosen=None, rejected=rejected))
             continue
         reference = candidates[0][2]
-        index, selected, _ = min(feasible or candidates, key=lambda r: _pick_key(r[2], reference))
+        index, trial, score = min(feasible or candidates, key=lambda r: _pick_key(r[2], reference))
+        selected = trial if not score["stage_violations"] else None
         specs[i] = variant(spec, index)
         report.append(dict(stage=spec["name"], chosen=index, rejected=rejected,
                            scores=[(k, s) for k, _, s in candidates]))

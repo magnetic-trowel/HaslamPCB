@@ -37,7 +37,7 @@ def obstacles(board, fills, net, window, layers=None):
     """Copper a track of `net` must keep clear of, per copper layer, inside `window` (a shapely geometry):
     {layer: [(kind, obj, clearance_mm, geometry)]}; kind in pad (obj = (footprint, pad)), track, via, fill (obj = net
     name; KiCad's fill, `fills` as haslam.route.critical_recheck.fills_of gives it), copper (board-level copper shapes
-    and no-net footprint copper), keepout (rule areas that keep out tracks), hole (obj = (x, y, drill): the hole
+    and no-net footprint copper), wire_keepout and via_keepout (rule areas), hole (obj = (x, y, drill): the hole
     clearance applies, on every layer)."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
@@ -96,9 +96,12 @@ def obstacles(board, fills, net, window, layers=None):
             if g.intersects(window):
                 out[l].append(("copper", "", own, g))
         for k in board.keepouts:
-            if k.tracks and k.outline is not None and k.outline.intersects(window) and \
+            if (k.tracks or k.vias) and k.outline is not None and k.outline.intersects(window) and \
                     (not k.layers or l in k.layers or any("*" in x for x in k.layers)):
-                out[l].append(("keepout", k, 0.0, k.outline))
+                if k.tracks:
+                    out[l].append(("wire_keepout", k, 0.0, k.outline))
+                if k.vias:
+                    out[l].append(("via_keepout", k, 0.0, k.outline))
         if me is not None and me.intersects(window):
             out[l].append(("copper", "margin", own, me))
     return out
@@ -147,25 +150,30 @@ def _masks(R, obst, start, w, via, bounds, drop, hole_clearance, extra):
     """({layer: where a centre line may be}, where a via centre may be or None) on raster R."""
     layers = list(obst)
     ok_t, ok_v = {}, None
-    inb = R.mask(bounds.buffer(-w / 2)) if bounds is not None else np.ones((R.ny, R.nx), bool)
     if via is not None:
         ok_v = R.mask(bounds.buffer(-via[0] / 2)) if bounds is not None else np.ones((R.ny, R.nx), bool)
+    in_bounds = {}
     for l in layers:
+        width = w[l] if isinstance(w, dict) else w
+        if width not in in_bounds:
+            in_bounds[width] = R.mask(bounds.buffer(-width / 2)) if bounds is not None else np.ones((R.ny, R.nx), bool)
         items = [(k, o, c, g) for k, o, c, g in obst[l] if not (drop and drop(k, o, l))]
         items += [("extra", None, c, g) for c, g in (extra or {}).get(l) or []]
         by_c = {}
         for k, _o, c, g in items:
-            by_c.setdefault((k == "hole", round(c, 4)), []).append(g)
+            kind = k if k in ("hole", "wire_keepout", "via_keepout") else "copper"
+            by_c.setdefault((kind, round(c, 4)), []).append(g)
         bt = np.zeros((R.ny, R.nx), bool)
         bv = np.zeros((R.ny, R.nx), bool)
-        for (is_hole, c), gs in by_c.items():
-            if is_hole:      # a hole: KiCad's hole clearance from copper
+        for (kind, c), gs in by_c.items():
+            if kind == "hole":      # a hole: KiCad's hole clearance from copper
                 c = max(c, hole_clearance)
-            bt |= R.near(gs, c + w / 2)
-            if via is not None:
+            if kind != "via_keepout":
+                bt |= R.near(gs, c + width / 2)
+            if via is not None and kind != "wire_keepout":
                 bv |= R.near(gs, c + via[0] / 2)
         s = R.mask(start.get(l)) if start.get(l) is not None else np.zeros((R.ny, R.nx), bool)
-        ok_t[l] = (inb & ~bt) | s
+        ok_t[l] = (in_bounds[width] & ~bt) | s
         if via is not None:
             ok_v &= ~bv
     return ok_t, ok_v
@@ -395,18 +403,22 @@ def layer_height(board, layer):
     return float(min(gs)) if gs else float(st.thickness)
 
 
-def lane_width(board, net, current_a=None):
-    """Width (mm) of a net's escape lane: its class width, or the width its current needs at the heating limit
-    critical copper is sized for (haslam.route.critical_physics.track_width, IPC-2152, at
-    haslam.route.critical_modules.DT_MAX_K over the outer layer's copper thickness), whichever is wider."""
-    w = _spec(board, net)[0]
-    if current_a:
-        from haslam.route.critical_modules import DT_MAX_K
-        from haslam.route.critical_physics import track_width
-        st = board.stackup
-        t = float(st.cu_thickness[0]) if st is not None and st.cu_thickness else 0.035
-        w = max(w, float(track_width(abs(float(current_a)), dT=DT_MAX_K, t_mm=t)))
-    return w
+def _current_width(board, current_a, layer):
+    if not current_a:
+        return 0.0
+    from haslam.route.critical_modules import DT_MAX_K
+    from haslam.route.critical_physics import track_width
+
+    st = board.stackup
+    i = st.copper.index(layer) if st and layer in st.copper else 0
+    t = float(st.cu_thickness[i]) if st and i < len(st.cu_thickness) else 0.035
+    internal = bool(st and 0 < i < len(st.copper) - 1)
+    return track_width(abs(float(current_a)), dT=DT_MAX_K, t_mm=t, internal=internal)
+
+
+def lane_width(board, net, current_a=None, layer=None):
+    """Escape width (mm) for the specified layer, or the front layer by default."""
+    return max(_spec(board, net)[0], _current_width(board, current_a, layer))
 
 
 def victim_area(board, info, R=None, grid=0.05):
@@ -488,8 +500,10 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
     currents = currents or {}
     victims = set(victims or ())
-    spec = {n: (lane_width(board, n, currents.get(n)),) + _spec(board, n)[1:] + (net_clearance(board, n),) for n in sig}
-    m = max(c + max(w, vs) for w, vs, _vd, c in spec.values()) + 4 * grid
+    spec = {n: (*_spec(board, n), net_clearance(board, n)) for n in sig}
+    minimum = {n: {l: _current_width(board, currents.get(n), l) for l in cu} for n in sig}
+    widths = {n: {l: max(spec[n][0], w) for l, w in minimum[n].items()} for n in sig}
+    m = max(c + max(vs, *widths[n].values()) for n, (_w, vs, _vd, c) in spec.items()) + 4 * grid
     perimeter = R.envelope.buffer(m, join_style=2) if shared_perimeter else None
     window = (R.buffer(m, join_style=2) if perimeter is None else perimeter.buffer(4 * grid)).envelope
     Rr = Raster(window, grid)
@@ -507,28 +521,14 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     order = sorted(sig, key=lambda n: (n in soft, min(edge.distance(Point(p.x, p.y)) for _f, p in sig[n]), n))
     laid = []                                 # (net, layer or None, geometry) of the channels reserved so far
 
-    def neck(net):
-        """The narrowest a lane of `net` may run where its class width does not fit (a fine-pitch pin): the board's
-        legal minimum track, and never below what its current needs; the router necks at pins the same way
-        (haslam.route.bridge router_settings: a class width is KiCad's default, not a limit)."""
-        r = board.rules
-        wmin = float(getattr(r, "track_min", 0.0) or 0.0) if r is not None else 0.0
-        need = 0.0
-        if currents.get(net):
-            from haslam.route.critical_modules import DT_MAX_K
-            from haslam.route.critical_physics import track_width
-            st = board.stackup
-            t = float(st.cu_thickness[0]) if st is not None and st.cu_thickness else 0.035
-            need = float(track_width(abs(float(currents[net])), dT=DT_MAX_K, t_mm=t))
-        return max(wmin, need)
-
     def route(net):
-        rec, t, v = route_w(net, spec[net][0])
-        wn = neck(net)
-        if rec["status"] == "walled" and wn < spec[net][0] - 1e-9:
+        rec, t, v = route_w(net, widths[net])
+        wmin = float(getattr(board.rules, "track_min", 0.0) or 0.0)
+        wn = {l: min(widths[net][l], max(wmin, w)) for l, w in minimum[net].items()}
+        if rec["status"] == "walled" and wn != widths[net]:
             rec2, t2, v2 = route_w(net, wn)
             if len(rec2["walled"]) < len(rec["walled"]):
-                rec2["necked_mm"] = round(wn, 4)
+                rec2["necked_mm"] = rec2["w_mm"]
                 return rec2, t2, v2
         return rec, t, v
 
@@ -537,7 +537,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         pads = sig[net]
         rec = dict(net=net, pads=[f"{fp.ref}.{p.number}" for fp, p in pads], status="reserved",
                    exit=net not in internal, length_mm=0.0, vias=0, priced_mm=0.0, priced_other_mm=0.0, walled=[],
-                   w_mm=round(w, 4), clearance_mm=round(clr, 4), current_A=currents.get(net),
+                   w_mm=round(w[info["layer"]], 4), clearance_mm=round(clr, 4), current_A=currents.get(net),
                    victim=net in victims)
         vic = Vm is not None and net in victims
         if vic:
@@ -565,7 +565,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         ok_t, ok_v = _masks(Rr, obst, start, w, (vs, vd), bounds,
                             lambda k, o, l: getattr(o, "uuid", None) in removed, hc, ex)
         n_nodes = sum(int(mk.sum()) for mk in ok_t.values())
-        via_px = len(cu) * math.pi * (vs / 2 + clr) ** 2 / ((w + 2 * clr) * grid)   # a via's copper, in track pixels
+        via_px = len(cu) * math.pi * (vs / 2 + clr) ** 2 / ((min(w.values()) + 2 * clr) * grid)
         K = n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0     # above any path's cost outside the priced area
         # in the priced area on the stage's own layer the channel would cut the hot loop's or the switch node's
         # copper, and power current would have to change layer for a signal's sake: the least length there comes
@@ -582,7 +582,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                 for l, regions in layers.items():
                     if l in cost:
                         for geometry, price in regions:
-                            cost[l] += price * Rr.mask(geometry.buffer(clr + w / 2))
+                            cost[l] += price * Rr.mask(geometry.buffer(clr + w[l] / 2))
         G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
@@ -604,8 +604,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         goals = ([] if connected is not None else
                  [(f"{fp.ref}.{p.number}", nodes(pad_start(fp, p, cu))) for fp, p in pads[1:]])
         if net not in internal:
-            beyond = window.difference(perimeter if perimeter is not None else R.buffer(clr + w / 2, join_style=2))
-            goals.append(("exit", nodes({l: beyond for l in cu})))
+            goals.append(("exit", nodes({l: window.difference(
+                perimeter if perimeter is not None else R.buffer(clr + w[l] / 2, join_style=2)) for l in cu})))
         # Prefer exits facing the external pads. Charge only at the terminal so an
         # approach preference cannot make an otherwise reachable port infeasible.
         exit_cost = None
@@ -641,7 +641,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             if gname == "exit":                 # path[0]: the lane's outer end, beyond the stage
                 i0, iy0, ix0 = path[0]
                 rec["port"] = dict(x=round(Rr.x0 + (ix0 + 0.5) * grid, 4), y=round(Rr.y0 + (iy0 + 0.5) * grid, 4),
-                                   layer=cu[i0], w_mm=round(w, 4), current_A=currents.get(net))
+                                   layer=cu[i0], w_mm=round(w[cu[i0]], 4), current_A=currents.get(net))
+                rec["w_mm"] = rec["port"]["w_mm"]
             tree = np.unique(np.concatenate([tree, np.array([offs[i] + idxs[i][iy, ix] for i, iy, ix in path])]))
             run = []
             for q, (i, iy, ix) in enumerate(path):
@@ -649,7 +650,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                 if run and run[0][0] != i:
                     vias.append((net, xy[0], xy[1], vs, vd))
                     rec["vias"] += 1
-                    _emit(run, net, cu, w, grid, tracks)
+                    _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks)
                     run = []
                 run.append((i, xy))
                 if q and path[q - 1][0] == i:
@@ -659,7 +660,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                         rec["priced_mm" if cu[i] == info["layer"] else "priced_other_mm"] += step
                     if vic and Vm[iy, ix] and Vm[path[q - 1][1], path[q - 1][2]] and not _in_start(start, cu[i], xy):
                         rec["victim_mm"] += step
-            _emit(run, net, cu, w, grid, tracks)
+            if run:
+                _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks)
         rec["walled"] = [name for name, _tg in goals]
         if rec["walled"]:
             rec["status"] = "walled"
