@@ -33,7 +33,6 @@ from haslam import budget
 
 from . import blas as BL
 from . import kernels as KN
-from .ordering import fill
 from .mesh import MM, Network
 
 import os
@@ -199,9 +198,10 @@ class Operator:
                 # Mutual inductance is reciprocal. The multiply still visits q
                 # in its original order, with both directions using one spectrum.
                 Kh = np.stack([kh.ravel() for kh in out.values()])
+                pos = {r: a for a, r in enumerate(used)}    # _kmul's rows and columns are positions in `used`
                 pair = np.empty((len(used), len(used)), np.intp)
                 for k, (r, s) in enumerate(out):
-                    pair[r, s] = pair[s, r] = k
+                    pair[pos[r], pos[s]] = pair[pos[s], pos[r]] = k
                 bank = banks[fkey] = (Kh, pair)
             Kh, _ = bank
             for pos, (rs, key) in enumerate(pkey.items()):
@@ -399,7 +399,8 @@ class System:
         # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
         self.lu = splu_node_system(Sn)
         self.t_factor = time.time() - t
-        budget.charge("em_factor", fill(self.lu))                    # units: nonzeros of the Schur complement's LU
+        # units: L.nnz + U.nnz of the Schur complement's LU, as calibrated (ordering.fill reads lu.nnz, a different count)
+        budget.charge("em_factor", self.lu.L.nnz + self.lu.U.nnz)
 
     @property
     def nbytes(self):
