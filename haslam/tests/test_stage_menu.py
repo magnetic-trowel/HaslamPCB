@@ -128,10 +128,17 @@ def test_the_run_limits_start_after_the_menu():
         B.set_mode("time")
 
 
-def test_menu_auto_is_read_from_the_settings():
+def test_menu_auto_is_read_from_the_settings(monkeypatch):
+    from haslam import settings
     from haslam.joint.cli import _menu_auto
+    monkeypatch.delenv(settings.ENV, raising=False)
     assert _menu_auto(["stage_modules=auto"]) and _menu_auto(["x=1", 'stages.stage_modules="auto"'])
-    assert not _menu_auto(["stage_modules=/some/dir"]) and not _menu_auto(None)
+    assert not _menu_auto(["stage_modules=/some/dir"]) and not _menu_auto(["stage_modules=none"])
+    assert _menu_auto(None) and _menu_auto(["x=1"])                     # the default (STAGE_DEFAULTS)
+    assert not _menu_auto(None, start="placed.kicad_pcb")               # nothing to place
+    assert _menu_auto(["stage_modules=auto"], start="placed.kicad_pcb")
+    monkeypatch.setenv(settings.ENV, '{"stages.stage_modules": "none"}')   # inherited (the default flow's child)
+    assert not _menu_auto(None)
 
 
 # ---- search.py: the Pareto file after every round ----------------------------------------------------------------

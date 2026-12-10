@@ -315,6 +315,10 @@ def test_cli_first_route_keeps_the_last_mile_unless_set_off(tmp_path, monkeypatc
 
     monkeypatch.setattr(S, "HaslamStages", Stub)
     monkeypatch.setattr(L, "JointLoop", Loop)
+    # the stage menu a default run builds (STAGE_DEFAULTS), stubbed: an empty folder of modules
+    from haslam.stage import menu as SM
+    monkeypatch.setattr(SM, "build", lambda board, workdir, **kw: (tmp_path, dict(modules=[])))
+    monkeypatch.setattr(SM, "need_s", lambda board, size=None: 1.0)
     base = ["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10"]
     cli.main(base)
     assert "first_last_mile" not in seen["sopts"]          # the bridge's default (last mile on), loop or not

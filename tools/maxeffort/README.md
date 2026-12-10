@@ -36,7 +36,7 @@ commutation cell (they would repeat their stage-free twins exactly).
 | flow | what runs |
 |---|---|
 | staged-modules | the M3 stage search on this board (free context, fit checked on the input, escape lanes, thermal facts, 48 trials per cell, the candidate's seed), its menus (`m3_modules.py`), then `haslam.joint.cli run` with the combined arm: `stage_soft_out=1`, `stage_pick_axes=W,displaced`, `stage_soft_price=1`, `stage_feed_copper=1`; the default board is delivered when it is cleaner than the held one |
-| staged | the same staged run without stage modules |
+| staged | the same staged run without stage modules (`stage_modules=null`: on main the staged flow has stage modules on by default) |
 | elastic-auto | `python -m haslam.elastic IN OUT --budget-x 4 --stages auto --stage-trials 48` (engine from main, #229; stage code from the pinned stage checkout via `HASLAM_STAGE_SRC`) |
 | elastic-none | the same with `--stages none` |
 

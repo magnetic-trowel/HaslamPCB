@@ -19,6 +19,12 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
 `--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
 time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
 `--start PLACED` starts from a placed board instead of running the placer.
+Stage modules are on by default (haslam.joint.stages.STAGE_DEFAULTS: `stage_modules=auto`, `stage_soft_price=1`,
+`stage_feed_copper=1`, `stage_soft_out=1`, `stage_pick_axes=W,displaced`): the run first builds the board's stage
+menu with a budget of its own (haslam.stage.menu; its --time starts after it), holds the converter stages it picks,
+and delivers the plain staged flow's board instead when no stage is held or KiCad finds that board cleaner. Any of
+these keys set with --set wins; `--set stage_modules=none` is the plain staged flow. With --start there is nothing to
+place, so no menu is built unless stage_modules is set.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
 and PEEC on each decision's top K and on finished boards; the default `fast` changes nothing.
@@ -60,7 +66,8 @@ def run(a):
     from haslam import settings as S
     opts = {}
     try:
-        S.use(a.set)
+        # the stage defaults (STAGE_DEFAULTS) under the command's own --set and anything inherited from a parent run
+        S.use(stage_default_sets(S.current(), start=a.start) + list(a.set or ()))
     except S.SettingError as e:
         # a typo would otherwise be ignored silently and the run would not be what was asked
         rep = dict(status="error", error=str(e))
@@ -227,14 +234,33 @@ def _default_flow(a, out, wd):
 
 def default_settings(run):
     """The run's --set overrides ({qualified key: value}) as the default flow's: every stage_ option and power_pull
-    left out (default_argv does the same to the arguments; haslam.settings passes them to children by environment)."""
-    return {k: v for k, v in run.items()
-            if not (k.rsplit(".", 1)[-1].startswith("stage_") or k.rsplit(".", 1)[-1] == "power_pull")}
+    left out and the stage modules off (stage_modules=none: else the child would take STAGE_DEFAULTS again);
+    default_argv does the same to the arguments; haslam.settings passes them to children by environment."""
+    out = {k: v for k, v in run.items()
+           if not (k.rsplit(".", 1)[-1].startswith("stage_") or k.rsplit(".", 1)[-1] == "power_pull")}
+    out["stages.stage_modules"] = "none"
+    return out
+
+
+def stage_default_sets(run, start=None):
+    """--set pairs of the stage defaults (haslam.joint.stages.STAGE_DEFAULTS) the run's overrides `run` ({qualified
+    key: value}, haslam.settings.current) do not set; they go under the command's own --set. A run from a placed board
+    (`start`) places nothing, so its stage_modules default is none."""
+    from .stages import STAGE_DEFAULTS
+    out = []
+    for k, v in STAGE_DEFAULTS.items():
+        if f"stages.{k}" in run:
+            continue
+        if k == "stage_modules" and start:
+            v = "none"
+        out.append(f"{k}={v}")
+    return out
 
 
 def default_argv(argv, output, alt_out, alt_rep, alt_wd):
     """The run's own arguments as the default flow's: every --set of a stage_ option or of power_pull left out, the
-    output, report and work directory replaced. None when `output` is not among them."""
+    stage modules off (stage_modules=none), the output, report and work directory replaced. None when `output` is not
+    among them."""
     args, i, seen_out = [], 0, False
     while i < len(argv):
         t = argv[i]
@@ -258,7 +284,7 @@ def default_argv(argv, output, alt_out, alt_rep, alt_wd):
         i += 1
     if not seen_out:
         return None
-    return args + ["--report", str(alt_rep), "--workdir", str(alt_wd), "--keep"]
+    return args + ["--set", "stage_modules=none", "--report", str(alt_rep), "--workdir", str(alt_wd), "--keep"]
 
 
 def cleaner(default_check, held_check):
@@ -340,13 +366,22 @@ def _loop_keys():
     return set(DEFAULTS) | {"modules"}
 
 
-def _menu_auto(sets):
-    """--set stage_modules=auto among `sets` (the menu is built before the run's clock starts)."""
+def _menu_auto(sets, start=None):
+    """Whether the run builds its stage menu (stage_modules=auto; the menu is built before the run's clock starts):
+    the last stage_modules among `sets`, else the one inherited from a parent run (haslam.settings), else the default
+    (STAGE_DEFAULTS; none with `start`)."""
+    v = None
     for kv in sets or ():
-        k, _, v = str(kv).partition("=")
-        if k.rsplit(".", 1)[-1].strip() == "stage_modules" and v.strip().strip('"\'') == "auto":
-            return True
-    return False
+        k, _, val = str(kv).partition("=")
+        if k.rsplit(".", 1)[-1].strip() == "stage_modules":
+            v = val.strip().strip('"\'')
+    if v is None:
+        from haslam import settings as S
+        v = S.current().get("stages.stage_modules")
+    if v is None:
+        from .stages import STAGE_DEFAULTS
+        v = "none" if start else STAGE_DEFAULTS["stage_modules"]
+    return v == "auto"
 
 
 def main(argv=None):
@@ -382,7 +417,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
-    if getattr(a, "time", None) and not _menu_auto(a.set):
+    if getattr(a, "time", None) and not _menu_auto(a.set, getattr(a, "start", None)):
         _start_run(float(a.time))       # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache

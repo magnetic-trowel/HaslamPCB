@@ -83,19 +83,20 @@ STAGE_KEYS = frozenset({
     "keep_input_locks",   # routing the task input has locked stays locked through every route (a held layout's copper,
                           # haslam.module); off: after each route all locked routing but critical copper is unlocked
     "portfolio_routers", "portfolio_first_s", "portfolio_growth",
-    # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; all off unless stage_modules is set)
+    # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; on by default in haslam.joint.cli: STAGE_DEFAULTS;
+    # off with stage_modules=none)
     "stage_modules",      # folder of stage modules (*.module.json, or <board id>/*.module.json): rigid macros, held copper;
                           # "auto": the run builds the board's menu itself (haslam.stage.menu, a budget of its own)
     "stage_menu_trials",  # stage_modules=auto: the stage search's trials per cell (default 16)
     "stage_menu_seed",    # stage_modules=auto: the stage search's own seed (default 0; not the run's: one menu a board)
-    "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
+    "stage_soft_price",   # 1 (default): the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
-    "stage_pick_axes",    # M3: the pick's axes, comma list of front.pick_space names (default "W": watts alone);
-                          # "W,displaced" weighs the routing a candidate displaces against its watts (reference point)
-    "stage_soft_out",     # M3: 1: the held stage's pour outside its hot loop (a buck's output, a boost's input) is
+    "stage_pick_axes",    # M3: the pick's axes, comma list of front.pick_space names ("W": watts alone);
+                          # "W,displaced" (default) weighs the routing a candidate displaces against its watts
+    "stage_soft_out",     # M3: 1 (default): the held stage's pour outside its hot loop (a buck's output, a boost's input) is
                           # soft: other nets may cross it (the router's hard_zone; KiCad's refill cuts it)
-    "stage_feed_copper",  # 1: the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
+    "stage_feed_copper",  # 1 (default): the feed copper's width is one of the stage's freedoms (integrate.front feed modes;
                           # soft feed pours from the held stage to its source and loads, integrate.feed_copper)
     "stage_disagreement", # JSON file {cell: {objective: value}}: the default flow's judged vector (the pick's scales)
     "stage_modules_fallback",  # a second folder of stage modules: a cell none of whose stage_modules variants can be
@@ -105,6 +106,29 @@ STAGE_KEYS = frozenset({
     # evaluation
     "drc_timeout",
 })
+
+# The stage settings of a haslam.joint.cli run that names none of them: stage modules on, built in the run
+# (stage_modules=auto, haslam.stage.menu), with the soft spreading copper priced, the feed copper's width a freedom,
+# the soft output pour and the routing-aware pick. Measured against the plain staged flow (stage-vs-elastic, 43 boards
+# x 3 seeds, one evaluator): clean runs 124/129 against 122/129, the same unconnected items, DRC errors 0 against 2;
+# on the pairs clean in both, layout loss (worst fifth of corners) x 0.877 [0.755, 0.986] (paired geometric mean,
+# 95 % board bootstrap), loop loss x 0.51, worst converter overshoot x 0.51, vias x 1.25. A key set on the command line
+# (or inherited from a parent run, haslam.settings) wins; stage_modules=none turns the stage modules off. Code that
+# builds HaslamStages itself gets none of these: they are the command line's defaults.
+STAGE_DEFAULTS = {
+    "stage_modules": "auto",
+    "stage_soft_price": 1,
+    "stage_feed_copper": 1,
+    "stage_soft_out": 1,
+    "stage_pick_axes": "W,displaced",
+}
+
+
+def stage_modules_off(v):
+    """Whether a stage_modules value turns the stage modules off: none/off/null/false/0 or empty."""
+    if v is None or v is False or (isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0):
+        return True
+    return isinstance(v, str) and v.strip().strip("'\"").lower() in ("", "none", "off", "null", "false", "0")
 
 
 class DeliverDefault(Exception):
@@ -127,6 +151,8 @@ class HaslamStages:
         self.wd = Path(workdir)
         self.wd.mkdir(parents=True, exist_ok=True)
         self.opts = _settings.merge("stages", {}, opts)
+        if "stage_modules" in self.opts and stage_modules_off(self.opts["stage_modules"]):
+            self.opts["stage_modules"] = None       # stage_modules=none: no stage module (STAGE_DEFAULTS)
         self.log = log
         self.brief = None
         self.brief_error = None          # why the brief failed (physics then not checked)
@@ -138,7 +164,7 @@ class HaslamStages:
         self.edge_parts = set()
         self.relations = None            # the intent's relations as placement compiled them (relations_status)
         self.relations_defaults = None
-        self._stage_mods = []            # (path, module) of the held power stages (haslam.stage.integrate; opt-in)
+        self._stage_mods = []            # (path, module) of the held power stages (haslam.stage.integrate)
         self._stage_cells = set()
         self._stage_locks = set()        # their locked vias: kept locked through every route
         self.stage_report = {}
@@ -218,7 +244,7 @@ class HaslamStages:
         if self.opts.get("budget_s") and "next_stage_s" not in opts:
             opts["next_stage_s"] = max(0.0, float(self.opts["budget_s"]) - float(time_s))
         smods = None
-        if self.opts.get("stage_modules"):      # opt-in (M3): synthesized power stages as rigid macros
+        if self.opts.get("stage_modules"):      # M3: synthesized power stages as rigid macros (STAGE_DEFAULTS)
             from haslam.stage import integrate as SI
             files = SI.module_files(self.input, self.opts["stage_modules"])
             self.stage_report = dict(modules=[f.name for f in files])
@@ -271,7 +297,7 @@ class HaslamStages:
                                input_locked_errors=rep.get("input_locked_errors"),
                                channel=rep.get("channel_term"),
                                stops=place_stops(rep)))
-        if self.stage_report:                 # opt-in (M3): what the stage integration did at placement
+        if self.stage_report:                 # M3: what the stage integration did at placement
             info["stage"] = self.stage_report
         return Layout(board=str(out), poses=self._all_poses(b), info=info)
 
@@ -971,7 +997,7 @@ class HaslamStages:
         from haslam.route import critical_write as W
         from haslam.route.critical_recheck import merge_guards
         if it == 0 and not finish and self._stage_mods and _stage is None:
-            return self._stage_route(lay, seed, time_s)      # opt-in (M3): held power stages
+            return self._stage_route(lay, seed, time_s)      # M3: held power stages
         t0 = clock_now()
         locked = self._path(it, "route_in") if _stage is None else self._path(it, f"route_in_s{_stage[1]}")
         W.edit(lay.board, locked, lock=sorted(lay.crit) if finish else "all", drop_guards=True)
@@ -1271,7 +1297,7 @@ class HaslamStages:
         # may use the write reserve) leaves the previous incumbent, never a cut-off file
         part = output.with_name(output.name + ".part")
         W.transplant(lay.board, tmp, part)
-        if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
+        if self._stage_mods:                  # M3: the held stage copper and soft pours are output too
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
         os.replace(part, output)

@@ -109,6 +109,19 @@ def test_cli_turns_the_first_diagnosis_off_only_when_the_loop_finishes(tmp_path,
 
 
 # ---- 3: --set keys
+def _stub_menu(tmp_path, monkeypatch, seen):
+    """The stage menu a default run builds (stage_modules=auto, STAGE_DEFAULTS), stubbed: an empty folder of modules."""
+    from haslam.stage import menu as SM
+
+    def build(board, workdir, **kw):
+        seen.setdefault("menus", []).append(kw)
+        d = tmp_path / "menu"
+        d.mkdir(exist_ok=True)
+        return d, dict(modules=[])
+    monkeypatch.setattr(SM, "build", build)
+    monkeypatch.setattr(SM, "need_s", lambda board, size=None: 1.0)
+
+
 def _cli(tmp_path, monkeypatch, extra, run=None):
     import haslam.joint.cli as cli
     import haslam.joint.loop as L
@@ -131,6 +144,7 @@ def _cli(tmp_path, monkeypatch, extra, run=None):
 
     monkeypatch.setattr(S, "HaslamStages", Stub)
     monkeypatch.setattr(L, "JointLoop", Loop)
+    _stub_menu(tmp_path, monkeypatch, seen)
     report = tmp_path / "rep.json"
     seen["rc"] = cli.main(["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10",
                            "--report", str(report), *extra])
@@ -342,3 +356,34 @@ def test_pose_writes_pass_the_writers_hazards_up_once_per_code(tmp_path, monkeyp
     hz = st.writer_hazards()
     assert len(hz) == 1 and hz[0]["code"] == "kicad_format_upgraded" and hz[0]["objects"] == ["in.kicad_pcb"]
     assert hz[0]["evidence"]["writes"] == 3 and "op" not in hz[0]["evidence"]
+
+
+def test_cli_stage_modules_are_on_by_default_and_none_turns_them_off(tmp_path, monkeypatch):
+    """The staged flow's default is the stage-module arm of stage-vs-elastic (STAGE_DEFAULTS): the run builds its stage
+    menu with its own budget and holds stages from it; --set stage_modules=none is the plain staged flow."""
+    from haslam.joint.stages import STAGE_DEFAULTS
+    seen = _cli(tmp_path, monkeypatch, ["--max-iters", "0", "--no-modules"])
+    assert len(seen["menus"]) == 1 and seen["menus"][0]["budget_s"] == 1.0
+    so = seen["sopts"]
+    assert so["stage_modules"] == str(tmp_path / "menu")        # the menu's folder replaces "auto"
+    assert {k: so[k] for k in STAGE_DEFAULTS if k != "stage_modules"} == dict(
+        stage_soft_price=1, stage_feed_copper=1, stage_soft_out=1, stage_pick_axes="W,displaced")
+    seen = _cli(tmp_path, monkeypatch, ["--max-iters", "0", "--no-modules", "--set", "stage_modules=none"])
+    assert "menus" not in seen and seen["sopts"]["stage_modules"] == "none"
+    seen = _cli(tmp_path, monkeypatch, ["--set", "stage_pick_axes=W"])          # a key set wins over its default
+    assert seen["sopts"]["stage_pick_axes"] == "W" and seen["sopts"]["stage_soft_out"] == 1 and seen["menus"]
+    seen = _cli(tmp_path, monkeypatch, ["--start", str(tmp_path / "in.kicad_pcb")])   # nothing to place: no menu
+    assert "menus" not in seen and seen["sopts"]["stage_modules"] == "none"
+
+
+def test_stages_read_stage_modules_none_as_off(tmp_path, monkeypatch):
+    from haslam import settings
+    from haslam.joint.stages import HaslamStages, stage_modules_off
+    monkeypatch.delenv(settings.ENV, raising=False)
+    for v in ("none", "None", "off", "", "null", None, 0, False):
+        assert stage_modules_off(v)
+        assert HaslamStages(tmp_path / "in.kicad_pcb", tmp_path / "wd", opts=dict(stage_modules=v)).opts[
+            "stage_modules"] is None
+    for v in ("auto", "/some/dir", 1):
+        assert not stage_modules_off(v)
+    assert HaslamStages(tmp_path / "in.kicad_pcb", tmp_path / "wd").opts.get("stage_modules") is None   # not the CLI

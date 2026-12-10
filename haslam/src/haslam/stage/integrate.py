@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Power-stage synthesis in the place-and-route pipeline (milestone M3, docs/topics/architecture/power-stage-human-parity.md).
 
-Opt-in: haslam.joint.stages calls this only when the stage_modules option names a folder of stage modules
+haslam.joint.stages calls this when the stage_modules option names a folder of stage modules
 (haslam.stage.macro.export, "haslam.module/1"; tools/research/power/m3_modules.py builds them from a stage search).
-Nothing here runs in the default flow.
+haslam.joint.cli does by default (stage_modules=auto: the run builds the folder itself, haslam.stage.menu;
+haslam.joint.stages.STAGE_DEFAULTS); stage_modules=none runs none of this.
 
 1. Placer (PST4): each cell's stage is a rigid macro of its members (haslam.stage.macro.add_module_layouts, rigid),
    placed in the layout of its menu's variant of least judged stage watts. On the placed board the stage's variant,

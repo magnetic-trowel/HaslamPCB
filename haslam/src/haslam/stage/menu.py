@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The stage-module menu of a board, built inside a staged run (`--set stage_modules=auto`).
+"""The stage-module menu of a board, built inside a staged run (`stage_modules=auto`, haslam.joint.cli's default).
 
     root, rep = menu.build("in/board.kicad_pcb", "work/stage_menu", trials=16, budget_s=menu.need_s(board))
 

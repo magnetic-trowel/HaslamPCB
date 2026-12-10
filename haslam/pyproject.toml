@@ -16,12 +16,13 @@ dependencies = [
     "scipy",
     "shapely>=2",
     "ortools",
+    "optuna",       # the stage search the staged flow runs by default (haslam.stage.menu, stage_modules=auto)
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 fast = ["numba"]
-stage = ["optuna"]      # the stage search (tools/research/power/search.py; stage_modules=auto)
+stage = ["optuna"]      # kept for older recipes: optuna is now a core dependency (stage_modules=auto is the default)
 
 [project.scripts]
 haslam = "haslam.cli:main"

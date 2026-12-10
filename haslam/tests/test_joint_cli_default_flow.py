@@ -11,8 +11,8 @@ def test_default_argv_drops_stage_settings_and_redirects_output():
             "stage_feed_copper=1", "--set", "power_pull=i2r", "--set", "connector_edge=1"]
     got = cli.default_argv(argv, "out.kicad_pcb", "o.default.kicad_pcb", "o.default.report.json", "work/default_flow")
     assert got == ["run", "in.kicad_pcb", "o.default.kicad_pcb", "--seed", "1", "--time", "900", "--max-iters", "0",
-                   "--no-modules", "--set", "connector_edge=1", "--report", "o.default.report.json", "--workdir",
-                   "work/default_flow", "--keep"]
+                   "--no-modules", "--set", "connector_edge=1", "--set", "stage_modules=none", "--report",
+                   "o.default.report.json", "--workdir", "work/default_flow", "--keep"]
     assert cli.default_argv(["run", "a", "b"], "elsewhere", "x", "y", "z") is None
 
 
@@ -54,7 +54,19 @@ def test_a_default_check_that_cannot_run_falls_back_to_the_default_runs_own_coun
 def test_the_default_flow_inherits_no_stage_setting_by_environment():
     # haslam.settings passes --set overrides to child processes by environment: the default flow's must drop them too
     run = {"power_pull": 1, "stages.stage_modules": "auto", "stages.stage_soft_out": 1, "loop.reserve": 30.0}
-    assert cli.default_settings(run) == {"loop.reserve": 30.0}
+    # and the stage modules are off in it: they are on by default (STAGE_DEFAULTS), and a child that took them again
+    # would hold stages and could fall back once more
+    assert cli.default_settings(run) == {"loop.reserve": 30.0, "stages.stage_modules": "none"}
+    assert cli.stage_default_sets(cli.default_settings(run)) == [
+        "stage_soft_price=1", "stage_feed_copper=1", "stage_soft_out=1", "stage_pick_axes=W,displaced"]
+
+
+def test_stage_defaults_fill_only_the_keys_the_run_does_not_set():
+    assert cli.stage_default_sets({}) == ["stage_modules=auto", "stage_soft_price=1", "stage_feed_copper=1",
+                                          "stage_soft_out=1", "stage_pick_axes=W,displaced"]
+    assert cli.stage_default_sets({}, start="placed.kicad_pcb")[0] == "stage_modules=none"
+    got = cli.stage_default_sets({"stages.stage_modules": "/m", "stages.stage_pick_axes": "W"})
+    assert got == ["stage_soft_price=1", "stage_feed_copper=1", "stage_soft_out=1"]
 
 
 def test_elastic_synthesizes_with_this_checkouts_stage_package_by_default(monkeypatch):

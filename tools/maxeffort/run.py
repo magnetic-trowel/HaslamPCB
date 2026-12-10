@@ -231,6 +231,10 @@ def flow_command(plan, name, seed, cd):
         if name == "staged-modules":
             argv += ["--set", f"stage_modules={cd / 'modules'}", "--set", "stage_soft_price=1",
                      "--set", "stage_feed_copper=1", "--set", "stage_soft_out=1", "--set", "stage_pick_axes=W,displaced"]
+        else:
+            # the stage-free twin says so: main's staged flow has stage modules on by default. null (not none): the
+            # pinned stage checkout reads any falsy value as off and predates stage_modules=none
+            argv += ["--set", "stage_modules=null"]
         return Path(stage) / "haslam", argv, haslam_env(stage, binds)
     env = haslam_env(elastic, binds)
     env.update(HASLAM_STAGE_SRC=stage, HASLAM_STAGE_CACHE=str(cd / "stcache"))
