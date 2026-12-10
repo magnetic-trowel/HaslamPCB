@@ -178,17 +178,19 @@ def board_window(b, margin=3.0):
     outermost pad (a backplane's 5 V feed looping around its last connector), and the evaluator then found the
     rail open where KiCad finds it connected. With an outline, a layout's copper lies inside it, so every layout of
     one placement gets the same window (and raster)."""
-    from haslam.board import transform
-    xs, ys = [], []
+    from haslam.board import geom, transform
+
+    boxes = [o.bounds for o in (getattr(b, "outline", None) or []) if not o.is_empty]
     for fp in b.footprints:
         for p in fp.pads:
             x, y = transform.pad_xy(fp, p)
-            xs.append(x), ys.append(y)
-    x0, y0, x1, y1 = min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin
-    boxes = [o.bounds for o in (getattr(b, "outline", None) or []) if not o.is_empty]
+            boxes.append((x - margin, y - margin, x + margin, y + margin))
     for t in getattr(b, "tracks", None) or []:
-        pts = [t.start, t.end] + ([t.mid] if getattr(t, "mid", None) is not None else [])
         w = t.width / 2 + 0.5
+        mid = getattr(t, "mid", None)
+        pts = [t.start, t.end] if mid is None else geom.arc_points(t.start, mid, t.end)
+        if mid is not None:
+            w += geom.ARC_TOL  # cover the exact sweep beyond the tessellated chords
         boxes.append((min(p[0] for p in pts) - w, min(p[1] for p in pts) - w, max(p[0] for p in pts) + w,
                       max(p[1] for p in pts) + w))
     for v in getattr(b, "vias", None) or []:
@@ -198,9 +200,10 @@ def board_window(b, margin=3.0):
         if getattr(z, "net", None) and getattr(z, "outline", None) is not None and not z.outline.is_empty:
             bx = z.outline.bounds
             boxes.append((bx[0] - 0.5, bx[1] - 0.5, bx[2] + 0.5, bx[3] + 0.5))
-    for bx in boxes:
-        x0, y0, x1, y1 = min(x0, bx[0]), min(y0, bx[1]), max(x1, bx[2]), max(y1, bx[3])
-    return (x0, y0, x1, y1)
+    if not boxes:
+        raise ValueError("cannot size a field window without board geometry")
+    x0, y0, x1, y1 = zip(*boxes)
+    return min(x0), min(y0), max(x1), max(y1)
 
 
 def coarsen_pitch(window, pitch, n_layers, max_cells):
@@ -388,16 +391,17 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                                       leak=[CELL_LEAK if k[0] in cell_names else 1e-3 for k in keys]) \
             if keys else []
         for k, inj, res in zip(keys, injs, band_res):
-            solved[k] = res
-            if res[1].get("x") is not None and not res[1].get("unbalanced"):
-                last[k[0]] = (f, inj, res[1]["x"])
-                if k[0] in cell_names and k[1] == "fund" and res[1].get("I") is not None:
-                    # the cell's copper resistance at f_sw: its current pattern's dissipation in the copper,
-                    # sum R_b |I_b|^2 per A^2 (as solved, no skin correction, like the rest of the board solve): never
-                    # negative, unlike the layout's share Re z, in which the parts' ESR losses shift as the copper moves
-                    # current among them (cyclope's TPS565208 read 0 at 490 kHz)
-                    nb_cu = net.off["l"]
-                    rcu[k[0]] = float(np.sum(net.R[:nb_cu] * np.abs(res[1]["I"][:nb_cu]) ** 2))
+            v, info = res
+            if not info.get("converged", True):
+                v = None
+            solved[k] = (v, info)
+            if v is None or info.get("x") is None:
+                continue
+            last[k[0]] = (f, inj, info["x"])
+            if k[0] in cell_names and k[1] == "fund" and info.get("I") is not None:
+                # The cell's own copper dissipation per A^2, excluding redistribution of parts' ESR losses.
+                nb_cu = net.off["l"]
+                rcu[k[0]] = float(np.sum(net.R[:nb_cu] * np.abs(info["I"][:nb_cu]) ** 2))
         if band_res:
             solver_stats.append(_solver_row(f, band_res, time.time() - t_band))
             log("solver: " + _solver_line(solver_stats[-1]))
@@ -457,6 +461,11 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 uncomputed.append(s.name)
                 if s.kind == "cell":
                     open_cells[s.name] = where
+                res = None
+                break
+            if not info.get("converged", True):
+                notes.append(f"{s.name}: copper solve did not converge at {f:g} Hz; its harms are not computed")
+                uncomputed.append(s.name)
                 res = None
                 break
             res[band] = (f, v)
@@ -658,6 +667,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, [0.0] * ncp, notes,
                                  intent, log=log, ledger=ledger, obs_out=observations,   # not in the legacy total
                                  power_out=part_power, system=sys_dc, tcr_out=tcr)
+            if tcr.get("incomplete"):
+                uncomputed.append("thermal")
         # the DC network and operator serve the DC and heat bands only: freed before the cells' window solves
         del sys_dc, net_dc, op_dc
     apply_tcr(harms, tcr, tot, notes, hazards)
@@ -704,16 +715,21 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         name = ob["scope"].get("source")
         row = rows_by.get(name)
         if row and row.get("state") == "ok" and (row.get("window") or {}).get("refined"):
-            hs, where = row["R_harmonics"], "cell window"
+            hs, why, where = row["R_harmonics"], None, "cell window"
         else:
             s_ = next(x for x in srcs if x.name == name)
-            o_ = next(x for x in obs if x.kind == "overshoot" and x.meta.get("source") == name)
-            hs, where = _board_R_rows(bd, bm, net, op, s_, o_, bands[name]["fund"], key, nsub, lumped), "board solve"
+            hs, why = _board_R_rows(bd, bm, net, op, s_, bands[name]["fund"], key, nsub)
+            where = "board solve"
+        if why and why != "open copper":
+            notes.append(f"{name}: loss.loop_ac not computed ({why})")
+            uncomputed.append(f"harmonics:{name}")
+            observations.remove(ob)
+            continue
         Rf = HL.r_of_f(dict(R_harmonics=hs)) if hs else None
         if Rf is None:
-            notes.append(f"{name}: loss.loop_ac per harmonic not computed (the harmonic solves are open); the "
+            notes.append(f"{name}: loss.loop_ac per harmonic not computed (the harmonic solves are unavailable); the "
                          f"fundamental's R without skin stands (a lower bound)")
-            ob["label"] += " [fundamental only, no skin: harmonic solves open]"
+            ob["label"] += " [fundamental only, no skin: harmonic solves unavailable]"
             continue
         vals = []
         for c in range(ncp):
@@ -965,9 +981,9 @@ def _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log):
     for f in sorted({bands[s.name]["edge"] for s in want}):
         ss = [s for s in want if bands[s.name]["edge"] == f]
         injs = [{p: j for p, j in hc.solve(f, [s])[s.name]["Ja"].items() if p in bm.m.terminals} for s in ss]
-        for s, (_, info) in zip(ss, ES.potentials_many(bm.m, injs, f, net=net, op=op, light=True,
+        for s, (v, info) in zip(ss, ES.potentials_many(bm.m, injs, f, net=net, op=op, light=True,
                                                        leak=[CELL_LEAK] * len(ss))):
-            if not info["unbalanced"] and info.get("I") is not None:
+            if v is not None and info.get("converged", True) and info.get("I") is not None:
                 out[s.name] = ES.stored_inductance(net, op, info["I"])
     log(f"cells' edge loops (capacitors at ESR + ESL): {len(out)} in {time.time() - t0:.1f}s")
     return out
@@ -1019,8 +1035,7 @@ def open_note(info, net_of=None):
 
 
 def totals(tot, uncomputed=()):
-    """The per-corner totals' summary; none when any source or band could not be computed (open copper):
-    an incomplete evaluation has no score (a missing harm is not a zero harm)."""
+    """The per-corner total and quantiles, available only when every required source and band has a value."""
     if uncomputed:
         return dict(complete=False, not_computed=list(uncomputed), robust=None, typical=None, p90=None, worst=None,
                     best=None)
@@ -1031,8 +1046,8 @@ def totals(tot, uncomputed=()):
 
 def print_total(t):
     if not t.get("complete", True):
-        print(f"total harm: NOT COMPUTED: the copper is open for {', '.join(t['not_computed'][:6])} "
-              f"(an unrouted or broken connection); this board has no score")
+        print(f"total harm: NOT COMPUTED for {', '.join(t['not_computed'][:6])}; "
+              "this board has no score (see the evaluation notes)")
         return
     print(f"total harm: robust {t['robust']} (mean of the worst {HA.WORST_SHARE:.0%} of corners), typical {t['typical']}, "
           f"90% of corners below {t['p90']}, worst {t['worst']}, best {t['best']}")
@@ -1306,10 +1321,10 @@ def _dc_harms(dcp, bm, b, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes,
 THIN_SHARE = 0.25         # a priced net with this share of its copper in features under 3 cells is reported
 
 
-def _board_R_rows(bd, bm, net, op, s, o, f0, key, nsub, lumped):
+def _board_R_rows(bd, bm, net, op, s, f0, key, nsub):
     """A cell's R_loop at f_sw, 3 f_sw, 5 f_sw from the board solve's network with each layer's R corrected for skin
-    (haslam.em.skin, as the window's): [{n, f_MHz, R_mohm}], or None if a solve is open. The fallback where the cell
-    has no refined window (--no-cells, a window over its budget or open)."""
+    (haslam.em.skin, as the window's): (rows, None), or (None, reason) if a solve failed. The fallback
+    where the cell has no refined window (--no-cells, a window over its budget or open)."""
     from haslam.em import solve as ES
     from .hotloop import HARMONICS, _skin_R
     out = []
@@ -1320,15 +1335,17 @@ def _board_R_rows(bd, bm, net, op, s, o, f0, key, nsub, lumped):
         inj = {p: j for p, j in sol[key].items() if p in bm.m.terminals and abs(j) > 1e-12}
         net.R = _skin_R(net, f, nsub)
         try:
-            (v, info), = ES.potentials_many(bm.m, [inj], f, net=net, op=op, light=True, leak=CELL_LEAK)
+            (_, info), = ES.potentials_many(bm.m, [inj], f, net=net, op=op, light=True, leak=CELL_LEAK)
         finally:
             net.R = R0
         if info["unbalanced"]:
-            return None
+            return None, "open copper"
+        if not info.get("converged", True):
+            return None, f"copper solve did not converge at {f:g} Hz"
         # the copper's own dissipation of the cell's current (haslam.excite.ripple.p1, skin-corrected R): never negative
         from . import ripple as RP
         out.append(dict(n=n, f_MHz=round(f / 1e6, 4), R_mohm=round(2 * RP.p1(net, info["I"], f, nsub) * 1e3, 4)))
-    return out
+    return out, None
 
 
 def _ripple_observations(bd, brief, bm, net, op, srcs, obs, bands, cps, ncp, uncomputed, notes, key, nsub, log):
@@ -1368,10 +1385,11 @@ def _ripple_observations(bd, brief, bm, net, op, srcs, obs, bands, cps, ncp, unc
             # a load island the ripple reaches with under 1 % of it (an unrouted MCU on the output rail) changes its
             # loss by under 2 %: taken up, not called open
             res = ES.potentials_many(bm.m, [i for _, i in grp], f, net=net, op=op, light=True, leak=RP.LEAK)
-            for (t, _), (v, info) in zip(grp, res):
-                if info["unbalanced"]:
-                    notes.append(f"{t['s'].name}: the inductor ripple's path is open ({open_note(info, bd.net_of)}): "
-                                 f"loss.copper_ac is not computed")
+            for (t, _), (_, info) in zip(grp, res):
+                if info["unbalanced"] or not info.get("converged", True):
+                    why = (f"path is open ({open_note(info, bd.net_of)})" if info["unbalanced"]
+                           else f"solve did not converge at {f:g} Hz")
+                    notes.append(f"{t['s'].name}: the inductor ripple's {why}; loss.copper_ac is not computed")
                     uncomputed.append(t["rs"].name)
                     t["P"] = None
                     continue
@@ -1606,7 +1624,7 @@ def apply_tcr(rows, tcr, tot, notes, hazards):
     the corners' peak currents, the heat band at their sustained draw: copper temperature follows the sustained
     heat (seconds), so a peak flows through copper at that temperature. Per-corner totals take the change. A
     corner without a steady state (thermal runaway) adds a block hazard. Removes the rows' working '_tcr' keys."""
-    fac = (tcr or {}).get("factor")
+    fac = tcr.get("factor") if tcr and not tcr.get("incomplete") else None
     for r in rows:
         t = r.pop("_tcr", None)
         if not t or not fac:
