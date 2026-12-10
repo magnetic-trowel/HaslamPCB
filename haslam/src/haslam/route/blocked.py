@@ -290,18 +290,19 @@ def _explain(sp, net, g, wmin, fit=None):
     """The binding constraint of gap `g`: dict(constraint, required, available, ...)."""
     it, d, nd = g["worst"]
     layer = g["layer"] or sp.cu[0]
+    owner = {"against_pad": list(it.owner)} if it != "edge" and it.kind in ("pad", "pad_nopin") else {}
     if g["kind"] == "via":
         D, drill = sp.via_size(net)
         terms = _terms(sp, it, net, "via", layer, None)
         top = terms[0]
         return dict(constraint=top[1], required=round(nd, 4), available=round(d, 4), via=[D, drill],
                     fits_via=round(D - 2 * (nd - d), 4), source=top[2], where=top[3], override=top[4],
-                    against=_desc(it), layer=layer, at=_at(g))
+                    against=_desc(it), layer=layer, at=_at(g), **owner)
     terms = _terms(sp, it, net, "track", layer, g["w"])
     top = terms[0]
     rec = dict(constraint=top[1], required=round(nd, 4), available=round(d, 4), track=round(g["w"], 4),
                source=top[2], where=top[3], override=top[4],
-               against=_desc(it), layer=layer, at=_at(g))
+               against=_desc(it), layer=layer, at=_at(g), **owner)
     if top[1] in ("keepout", "thermal_corridor"):
         rec["available"] = round(min(0.0, d), 4)
     if fit:

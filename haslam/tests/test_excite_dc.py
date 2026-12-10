@@ -952,11 +952,16 @@ def test_a_stated_export_is_not_asked_for_and_an_export_alone_keeps_the_dc_band(
 
 def test_heat_takes_an_unstated_export_at_one_percent():
     """The heat band's sustained draw of an unstated export is its typical 1 %, as before (then the band's low end)."""
-    import inspect
+    from types import SimpleNamespace
 
     from haslam.excite import heat as H
-    src = inspect.getsource(H)
-    assert "sustained[(p.subject, p.name)] = p.typ" in src
+    from haslam.excite.beliefs import Param
+
+    board = SimpleNamespace(part_kind={"J1": ("connector",)})
+    key = ("dc:J1@OUT", "I_A")
+    plan = SimpleNamespace(params=[Param(*key, 0.02, 0.0, 2.0, "A", "prior", "1% of the connector rating")],
+                           loads=[dict(ref="J1", key=key)])
+    assert H.sustained_load_corner(board, plan, {}, {key: 2.0})[key] == 0.02
 
 
 def test_a_cells_own_stated_efficiency_sets_its_input_current_at_every_corner_and_its_loss():

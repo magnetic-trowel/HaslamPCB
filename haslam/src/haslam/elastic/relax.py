@@ -2017,10 +2017,14 @@ def legal(design: Design, margin: float = 0.0) -> list:
             parts = ([outs[i]] if outs[i] is not None else []) + [g for g, _ in cop[i]]
             if not parts:
                 continue
-            g = unary_union(parts)
             if region is None:
                 out.append(("outside", i, -1, 1.0))
                 continue
+            # The union is only needed to measure a violation. Verified
+            # converter modules can carry hundreds of copper shapes.
+            if shapely.covers(region, parts).all():
+                continue
+            g = unary_union(parts)
             diff = g.difference(region)
             if diff.area > 1e-9:
                 pts = shapely.points(shapely.get_coordinates(g))
