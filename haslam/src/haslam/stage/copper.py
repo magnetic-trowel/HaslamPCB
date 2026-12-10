@@ -686,9 +686,29 @@ def _components(mask):
     return sorted(comps, key=lambda m: -int(m.sum()))
 
 
+def sw_gap_mm(board, info, gap_h):
+    """The switch-node gap (mm) for the stage search's gap knob `gap_h`: the gap in units of the dielectric height h
+    from the stage layer to its nearest other copper layer (the evaluator's stackup: the file's, else
+    haslam.excite.evaluate.assume_stackup's). Beside a strip over a plane at h, coplanar copper at gap g adds
+    CO_A exp(-CO_B g / h) of the strip's capacitance (haslam.em.cprice, fitted to the static solver), so the knob's
+    domain [0, 1] spans the gaps over which that side coupling falls by exp(-CO_B): beyond h it has nothing left to
+    give, while the pour area it costs keeps growing. None for no gap (gap_h missing or 0)."""
+    if not gap_h or float(gap_h) <= 0.0:
+        return None
+    from haslam.excite.evaluate import assume_stackup
+    st = assume_stackup(board)[0]
+    cu, gaps = list(st.copper), list(st.gaps)
+    L = info.get("layer")
+    if L not in cu or len(cu) < 2:
+        return None
+    i = cu.index(L)
+    h = min([gaps[j] for j in (i - 1, i) if 0 <= j < len(gaps)])
+    return float(gap_h) * float(h)
+
+
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
-              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None, zone_joins=None):
+              removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None, zone_joins=None, sw_gap=None):
     """Route, then pour, the stage nets inside R on the raster `grid` mm.
 
     1. Terminals: each stage net's pads and kept copper inside R, rasterized, grouped into connected pieces.
@@ -709,7 +729,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     beside a piece is joined to it by a track. A piece still sealed off (by the net's keepouts) after a via to the
     net's plane and a jumper is joined by a track through the keepouts (notes["through_keepout"]), and not at
     all when it holds one of `plane_joins` ({net: [geometry]}: the net's through vias and through-hole pads, which
-    join it to its plane). New vias keep `via_pitch` apart."""
+    join it to its plane). New vias keep `via_pitch` apart. `sw_gap` (mm; a number, or {net: mm}): how far the other
+    nets' pours stay back from the switch node's corridor (never less than `clearance`): a wider gap takes the pours'
+    edges away from the node (less of its capacitance to them, less of its edge coupled into them) and gives up pour
+    area the loop and feed currents could use. Routes and pads keep the plain clearance."""
     from shapely.geometry import LineString, Point
     from shapely.ops import unary_union
     foes = _foes(board, info, R, fills, removed, extra_foes, pour_keepouts=False)
@@ -1215,7 +1238,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
                             nok=nok)   # (diagnostics)
     # pour: geodesic nearest tree, a clearance band between nets, the switch node kept to its corridor
     pour_nets = [n for n in order if n != info["sw"]]
-    blocked = foe | trees.get(info["sw"], np.zeros((ny, nx), bool))
+    sw_tree = trees.get(info["sw"], np.zeros((ny, nx), bool))
+    blocked = foe | sw_tree
     D = {}
     for n in pour_nets:
         others = blocked.copy()
@@ -1223,6 +1247,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
             if m != n:
                 others |= seeds[m] | trees[m]
         ok = inR & ~_dilate(others, c_px) & nok[n] & ~pko
+        g_n = (sw_gap.get(n, 0.0) if isinstance(sw_gap, dict) else float(sw_gap or 0.0))
+        if g_n > clearance and sw_tree.any():
+            # the pour keeps the gap from the switch node's copper; its own route and pads stay (they are its tree)
+            ok &= ~_dilate(sw_tree, (g_n + slack) / h) | trees[n]
         D[n] = _geodesic(ok, trees[n]) * h - float(weights.get(n, 0.0))
     out = {}
     for n in order:
@@ -1874,7 +1902,8 @@ _CHAN = {}        # the last synthesis' escape channels (key, the board it holds
 
 def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, grid, keep_nets, keepouts, route_first,
                 slack, via_bans, via_hints, satellites, sat_skip, stale=(), drop_vias=(), fixed_vias=(),
-                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None, escapes=None):
+                allow_human_copper=True, ports=(), n_thermal_vias=0, spread_mm=0.0, ep_connect=None, escapes=None,
+                sw_gap=None):
     from shapely.geometry import LineString, Point
     from haslam.route.critical_write import append_items, edit, new_uuid
     info = stage_info(b, cell)
@@ -2007,7 +2036,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
     parts, notes = partition(b, info, R, kept, sw_width, weights or {}, grid, clearance=clr, plane_nets=planes,
                              via_r=size / 2 + clr, via_check=checks, fills=fills, route_first=route_first,
                              slack=slack, keepouts=keepouts, removed=sat["removed"], extra_foes=sat_geoms,
-                             jumper=jumper, via_pitch=vp, plane_joins=pj, zone_joins=zj)
+                             jumper=jumper, via_pitch=vp, plane_joins=pj, zone_joins=zj, sw_gap=sw_gap)
     # open pieces first (an open net is illegal), then jumpers (legal, but a detour through the other layer)
     bad = (sum(notes["unreached"].values()), len(notes.get("jumpers") or []))
     if any(bad):
@@ -2023,7 +2052,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                          plane_nets=planes, via_r=size / 2 + clr, via_check=checks, fills=fills,
                                          route_first=route_first, slack=slack, keepouts=keepouts,
                                          removed=sat["removed"], extra_foes=sat_geoms, jumper=jumper,
-                                         via_pitch=vp, plane_joins=pj, zone_joins=zj)
+                                         via_pitch=vp, plane_joins=pj, zone_joins=zj, sw_gap=sw_gap)
             if (sum(notes_s["unreached"].values()), len(notes_s.get("jumpers") or [])) < bad:
                 parts, notes = parts_s, dict(notes_s, soft_pours=True)
     lane_band = None
@@ -2496,7 +2525,7 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
 def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weights=None, grid=0.05, board=None,
                      fills="kicad", keep_nets=(), keepouts=None, repair=False, reference_drc=None, max_repairs=5,
                      satellites=True, route_first=(), slack=0.0, allow_human_copper=True, n_thermal_vias=0,
-                     spread_mm=0.0, ep_connect=None, escapes=None):
+                     spread_mm=0.0, ep_connect=None, escapes=None, sw_gap=None):
     """Write `dst` = `src` with the stage of `cell` re-drawn. Returns a record of what was cut and added.
 
     escapes (default off): True or dict(internal=[net, ...], held=[footprint uuid, ...], currents={net: A},
@@ -2543,7 +2572,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
              keep_nets=set(keep_nets or ()), keepouts=keepouts, route_first=list(route_first or ()), slack=slack,
              via_bans=[], via_hints=[], satellites=satellites, sat_skip=set(), stale=set(), drop_vias=set(),
              fixed_vias=[], ports=[], n_thermal_vias=n_thermal_vias, spread_mm=spread_mm, ep_connect=ep_connect,
-             escapes=escapes)
+             escapes=escapes, sw_gap=sw_gap)
     rec = _synth_once(b, src, dst, cell, fills, **P)
     if escapes and any((rec.get("unreached") or {}).values()):
         # a stage net left in pieces with the lanes in place: its own tree between its pads is priced for the lanes

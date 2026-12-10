@@ -40,7 +40,8 @@ KNOBS. A trial: knobs -> member poses (cells.poses) -> board written through pcb
   (pours, tracks, every via on every layer it passes, member pads, each grown by KiCad's clearance; weighted by the
   board's own routing demand there: haslam.stage.resources); free context: the same area unweighted, summed over
   the layers (there is no board demand to weigh it by); exact already at quote fidelity;
-- limits: overshoot, pickup and junction temperature as one graded cost, not a gate: the evaluator's own price of a
+- limits: overshoot, pickup, the switch node's capacitive edge coupling into its neighbours (coupling.edge: every
+  victim beside it, supply pins included, and its ground bounce) and junction temperature as one graded cost, not a gate: the evaluator's own price of a
   limit ratio (haslam.excite.harm: phi(u) = u to the bound, u + 4 (u - 1)^2 beyond; the mean of the worst fifth of the
   operating corners), haslam.stage.terms.graded. A stage at u = 1.05 is a little worse than one at 0.95, not
   infeasible; each record keeps every limit's u (typ, worst), its price and the share of corners above 1. No rate
@@ -101,11 +102,17 @@ def _on_term(signum, frame):
 
 CORPUS = Path(os.environ.get("HASLAM_CORPUS", Path.home() / "haslam-boards"))
 COPPER_KNOBS = {"margin": (0.5, 2.0), "sw_scale": (1.0, 2.5), "n_vias": (2, 16), "bias": (-1.0, 1.0),
-                # PST14 vendor rules as knobs (the search decides whether they pay): no ground pour under the inductor,
-                # a band around the switch node free of other stage pours (0 = off, else its width in mm)
-                "rule_no_gnd_under_ind": (0, 1), "rule_sw_band_mm": (0.0, 2.0)}
+                # PST14 vendor rule as a knob (the search decides whether it pays): no ground pour under the inductor
+                "rule_no_gnd_under_ind": (0, 1),
+                # how far the other stage nets' pours keep from the switch node's corridor, in units of the dielectric
+                # height under the stage layer (haslam.stage.copper.sw_gap_mm: [0, 1] spans the side coupling's whole
+                # fall). The evaluator's cost decides it: a wider gap lowers C_sw (loss.swnode) and the edge coupled
+                # into the pours' nets (coupling.edge), a narrower one keeps pour for the loop and feeds (loss.loop,
+                # loss.copper). It replaced the vendor rule's band around the switch-node pads (rule_sw_band_mm, still
+                # read from stored trials). Internal: no intent key, brief field or flag names it
+                "sw_gap_h": (0.0, 1.0)}
 EMISSION = ("cable_cm", "supply")
-OTHER = ("overshoot", "pickup", "temp.junction")
+OTHER = ("overshoot", "pickup", "coupling", "temp.junction")
 OBJECTIVES = ("watts", "emission", "resources", "limits")   # the study's default objectives
 KNOWN_OBJECTIVES = OBJECTIVES + ("margin",)                # "margin": the binding limit against the yardstick (parity study)
 UNKNOWN = 1e3           # an objective not known at a trial's fidelity: never preferred
@@ -312,8 +319,11 @@ def _trial_stage(args):
             from haslam.stage.emission import rule_keepouts
             ko = rule_keepouts(bp, cell, rules)
         rec["rules"] = rules
+        from haslam.stage.copper import sw_gap_mm
+        rec["sw_gap_mm"] = sw_gap_mm(bp, infop, knobs.get("sw_gap_h"))
         rec["synth"] = synthesize(pb, dst, cell, margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"],
                                   n_vias=int(knobs["n_vias"]), weights=w, board=bp, keepouts=ko,
+                                  sw_gap=rec["sw_gap_mm"],
                                   n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
                                   spread_mm=float(knobs.get("spread_mm", 0.0)),
                                   ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
@@ -1288,7 +1298,7 @@ def main(argv=None):
         for d in range(8):                        # one start per inductor direction: the defaults are not a layout
             study.enqueue_trial(_enq(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12,
                                      **heat0,
-                                     bias=0.0, rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0,
+                                     bias=0.0, rule_no_gnd_under_ind=d % 2, sw_gap_h=0.0 if d < 4 else 1.0,
                                      **({"layout": "knobs"} if a.library_seed else {})), a.physical_ranges))
         try:                                       # the yardstick's resources: the human stage's copper, measured
             from haslam.stage import resources as RS
@@ -1390,7 +1400,7 @@ def main(argv=None):
             layouts = {}
             if seeds:
                 base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0, rule_no_gnd_under_ind=0,
-                            rule_sw_band_mm=0.0)
+                            sw_gap_h=0.0)
                 jobs = []
                 for i, (tid, poses, cp, _m) in enumerate(seeds):
                     kn = dict(base, **{kk: cp[kk] for kk in COPPER_KNOBS if cp.get(kk) is not None})

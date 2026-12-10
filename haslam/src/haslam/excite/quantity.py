@@ -165,6 +165,7 @@ KIND_TYPE = {
     "temp.rise": Rise,
     "pickup.peak": Magnitude,
     "supply.peak": Magnitude,
+    "coupling.edge": Magnitude,
     "overshoot.peak": Magnitude,
     "cable_cm.v": Magnitude,
     "emission.cable_E": Level,

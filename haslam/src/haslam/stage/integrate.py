@@ -1184,7 +1184,8 @@ def judge(board_path, cell, facts=None, window=None, part_temp_W=None, log=lambd
         st = [n["typ"] for k, ts in v["cost_terms"].items() if k != "loss.part_temp" for n in ts]
         if st and all(x is not None for x in st):
             obj["W.stage"] = float(sum(st)) + float(part_temp_W or 0.0)
-    ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v")
+    ids = dict(overshoot="overshoot.peak", pickup="pickup.peak", supply="supply.peak", cable_cm="cable_cm.v",
+               coupling="coupling.edge")
     limits = {}
     for name, ns in v["limits"].items():
         if name == "temp.junction":
@@ -1375,7 +1376,8 @@ EP_CONNECT = (None, "solid", "relief")   # the search's ep_connect_i knob (tools
 def synth_kwargs(board, cell, knobs, reference_drc):
     """haslam.stage.copper.synthesize keyword arguments from a stage search trial's copper knobs (the mapping of
     tools/research/power/search.py: sw_width from the switch-node pads' smallest side, ground/input bias, PST14 rule
-    keep-outs, thermal vias, the soft spreading zone, exposed-pad connection), with its repair loop against
+    keep-outs, the pours' gap from the switch node (copper.sw_gap_mm), thermal vias, the soft spreading zone,
+    exposed-pad connection), with its repair loop against
     `reference_drc`. Keep it in step with search.py."""
     from haslam.stage.copper import _net_pads, region_of, stage_info
     info = stage_info(board, cell)
@@ -1391,7 +1393,9 @@ def synth_kwargs(board, cell, knobs, reference_drc):
     if rules:
         from haslam.stage.emission import rule_keepouts
         ko = rule_keepouts(board, cell, rules)
+    from haslam.stage.copper import sw_gap_mm
     return dict(margin=knobs["margin"], sw_width=sw0 * knobs["sw_scale"], n_vias=int(knobs["n_vias"]), weights=w,
+                sw_gap=sw_gap_mm(board, info, knobs.get("sw_gap_h")),
                 board=board, keepouts=ko, n_thermal_vias=int(knobs.get("n_thermal_vias", 0)),
                 spread_mm=float(knobs.get("spread_mm", 0.0)), ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                 repair=True, reference_drc=reference_drc, via_in_pad=knobs.get("_via_in_pad"),

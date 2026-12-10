@@ -1279,22 +1279,61 @@ def _cell_value(ctx, m):
 
 
 def _swnode_watts(ctx, m, h, f):
-    """loss.swnode of the cell's routed switch-node copper: 1/2 C V^2 f_sw with C the parallel-plate
-    capacitance of its hop strips to the plane below (eps0 er A / h). Only what routing changes: the
-    pads' share is a constant of the placement."""
+    """loss.swnode of the cell's switch-node copper: 1/2 C V^2 f_sw, C the switch node's capacitance as the evaluator
+    measures it (haslam.excite.capacitive: its copper to the plane below and to the copper beside it), in the closed
+    forms of the capacitive router prices (haslam.em.cprice): every routed hop strip and every switch-node pad on an
+    outer layer is a microstrip of its width at the plane height h (Hammerstad-Jensen, fringe included:
+    cprice.strip_C_per_mm), times 1 + CO_A exp(-CO_B g / h) for each side where another net's pour comes within reach
+    (g: the pour's distance, never below the rules' clearance, where a refill comes up to the copper). The pads'
+    share is a constant of the placement (it adds no direction to the routing, but the cell's watts read as the
+    evaluator's)."""
+    from haslam.em.cprice import CO_A, CO_B, strip_C_per_mm
     sw = m.spec.get("sw")
     if not sw or h in (None, INF) or h <= 0:
         return 0.0
-    area = 0.0
+    sp = ctx.sp
+    er = (sp.er[0] if getattr(sp, "er", None) else 4.5)
+    outer = (sp.cu[0], sp.cu[-1]) if getattr(sp, "cu", None) else ("F.Cu", "B.Cu")
+    cache = ctx.__dict__.setdefault("_swnode_side", {})
+
+    def side(layer, geom, w):
+        """1 + the coplanar share of both sides: another net's pour on the layer within reach of `geom`."""
+        key = (sw, layer)
+        if key not in cache:
+            from shapely.ops import unary_union
+            zs = [g for (n, l, g, _z) in (getattr(sp, "zones", None) or []) if l == layer and n != sw]
+            try:
+                clr = float(sp.eff.clearance(sw, None, layer).track_track)
+            except Exception:  # noqa: BLE001 - no rules: KiCad's default clearance
+                clr = 0.2
+            cache[key] = (unary_union(zs) if zs else None, clr)
+        pour, clr = cache[key]
+        if pour is None:
+            return 1.0
+        g = max(pour.distance(geom) - w / 2.0, clr)
+        return 1.0 + 2.0 * CO_A * math.exp(-CO_B * g / h)
+
+    C = 0.0
+    from shapely.geometry import LineString
     for rt in m.hops.values():
         if rt is None or rt.net != sw:
             continue
-        for i, (_l, a, b) in enumerate(rt.segs):
-            area += math.dist(a, b) * rt.seg_w(i)
-    if area <= 0:
+        for i, (l, a, b) in enumerate(rt.segs):
+            L = math.dist(a, b)
+            if L <= 0:
+                continue
+            w = rt.seg_w(i)
+            C += float(strip_C_per_mm(w, h, er, l in outer)) * L * side(l, LineString([a, b]), w)
+    for it in getattr(sp, "pads", None) or []:
+        if it.net != sw:
+            continue
+        for l in it.layers & set(outer):
+            x0, y0, x1, y1 = it.geom.bounds
+            w, L = sorted((x1 - x0 + 2 * it.r, y1 - y0 + 2 * it.r))
+            if w > 0:
+                C += float(strip_C_per_mm(w, h, er, True)) * L * side(l, it.geom, 0.0)
+    if C <= 0:
         return 0.0
-    er = (ctx.sp.er[0] if getattr(ctx.sp, "er", None) else 4.5)
-    C = 8.854e-15 * er * area / h                       # F (mm units)
     V = ctx.rail_volts(m.spec.get("rail"), m.spec.get("id"))
     return 0.5 * C * V * V * f
 

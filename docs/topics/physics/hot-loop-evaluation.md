@@ -1,7 +1,7 @@
 # Hot-loop evaluation: per-cell primaries, open cells, the window solve
 
 Scope: how `haslam.excite.evaluate` measures a switching cell's commutation (hot) loop and how `haslam.intent` prices it: open cells, the per-cell window solve, its pitch, what it leaves out. Not here: the loop physics and expert layouts -> [pdn-and-commutation](pdn-and-commutation.md#1-commutation-loop-geometry); the router's own loop quote -> [critical-net-routing](../routing/critical-net-routing.md); the hot-loop routing design and A/B -> [haslam-hot-loops](../../research/routing/haslam-hot-loops.md).
-Keys: hot loop, commutation cell, commutated current, L_loop, R_loop, overshoot.peak, loss.loop, loss.loop_ac, loss.swnode, open cell, open_cells, cells, window solve, CELL_PITCH, MARGIN_H, haslam.excite.hotloop, skin correction, cap body, ESL, ½·L·I²·f, EPC, loss.copper_ac, inductor ripple, haslam.excite.ripple, scope losses, AC copper loss
+Keys: hot loop, commutation cell, commutated current, L_loop, R_loop, overshoot.peak, loss.loop, loss.loop_ac, loss.swnode, coupling.edge, edge coupling, ground bounce, open cell, open_cells, cells, window solve, CELL_PITCH, MARGIN_H, haslam.excite.hotloop, skin correction, cap body, ESL, ½·L·I²·f, EPC, loss.copper_ac, inductor ripple, haslam.excite.ripple, scope losses, AC copper loss
 
 Tags: [C] computed by the scripts named; [I] inference; [P] primary source.
 
@@ -18,6 +18,7 @@ A cell (`haslam.excite.sources._cell`) is a unit current source across its switc
 | `loss.loop_ac` | with a refined window: `Σₙ |cₙ|²/2 · R_loop(n·f_sw)`, `cₙ = (2I/nπ)·|sin nπD|·sinc(n·f_sw·t_i)` (199 harmonics), R_loop(f) from the window's solves at f_sw, 3 f_sw, 5 f_sw (lateral crowding toward the return in the field solve, crowding through the thickness by `haslam.em.skin`), log-log between them and `∝ √f` above 5 f_sw; it reduces to `I²·D·(1−D)·R` for flat R. Without a window: `I²·D·(1−D)·R_loop(f_sw)` of the board solve, no skin (a lower bound) | observation (`scope.R_harmonics_mohm`) |
 | `loss.copper_ac` | the inductor's ripple (§ 7): `Σₙ cₙ²·P₁(n·f_sw)` | observation |
 | `loss.swnode` | `½·C_sw·V²·f_sw`, C_sw from the electrostatic solve | observation |
+| `coupling.edge` | per (victim, cell): the switch node's edge through each Maxwell coupling C_m above 10 fF into a net with a victim on it (its victim pins; on a rail every IC's and module's supply observer), `v = C_m·(V/t_v)·R·(1 − e^(−t_v/(R·C_node)))` at a node R ∥ C_node, `C_m·(V/t_v)·(R + L/t_v)` at a node inductive at `1/(2π·t_v)` (a decoupled rail read at the die: `em.cprice.victim_node`), plus the ground bounce `L_ks·C_gnd·V/t_v²` of the switch node's capacitance to ground charged through the cell's loop (L_ks the pair's edge-band layout inductance); u against the victim's own bound. A net beside the node with no victim is named in the notes (its capacitance stays in `loss.swnode`). Not in scope losses | observation (`scope.via_cm_V`, `via_gnd_V`, `C_m_F`, `C_gnd_F`) |
 
 The board solve (0.25 mm) gives the observations the intent prices; the window solve (§3) gives the per-cell primaries, reported beside the board solve's values (`cells[].global`) for cell-by-cell comparison of layouts. `haslam.intent` copies the rows into `status.cells`; `python -m haslam.excite.hotloop A.ev.json B.ev.json ...` pairs two arms cell by cell.
 

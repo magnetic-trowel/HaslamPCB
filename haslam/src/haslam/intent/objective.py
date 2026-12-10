@@ -75,6 +75,11 @@ KINDS = {
                     "what the pin responds to (haslam.excite.receivers: a loop's crossover, a threshold's margin); "
                     "its reference the pin peak that receiver tolerates."),
     "supply.peak": ("V", "Peak noise on one IC's supply pin from one aggressor through the layout's copper."),
+    "coupling.edge": ("V", "Peak noise a switching cell's switch-node edge puts on one victim (an IC's supply pin on a "
+                      "neighbouring rail, a victim pin) through the layout's capacitance: C_m V / t_v into the victim's "
+                      "node through the switch node's copper beside or over that net's copper, plus the ground bounce "
+                      "of the switch node's charging current through its capacitance to ground (haslam.excite.evaluate."
+                      "edge_coupling)."),
     "overshoot.peak": ("V", "Peak ring voltage of a switching cell's own loop (its copper inductance times di/dt "
                        "plus the fundamental): compare with the switch's voltage rating."),
     "cable_cm.v": ("V", "Common-mode voltage between two connectors' grounds at its worst harmonic (f_Hz per "

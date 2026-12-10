@@ -6,8 +6,10 @@ candidate, control and human board is judged the same way.
 Sources:
 - haslam.excite.evaluate (full scope): per cell its hotloop row (L_loop, R_loop, overshoot), loss.loop,
   loss.loop_ac, loss.copper_ac (inductor ripple), loss.swnode (C_sw V^2 f), overshoot.peak, pickup.peak and
-  supply.peak it causes (magnetic and capacitive at the fundamental and edge bands); board-level loss.copper (DC and
-  switching harmonics), drop.rail, temp.junction, heat.track, cable_cm.v.
+  supply.peak it causes (magnetic and capacitive at the fundamental and edge bands), coupling.edge (its switch node's
+  voltage edge through the layout's C_m into every neighbouring net's victims, IC supply pins included, plus the
+  ground bounce of its capacitance to ground: limit "coupling"); board-level loss.copper (DC and switching
+  harmonics), drop.rail, temp.junction, heat.track, cable_cm.v.
 - haslam.excite.wideband (finalists): radiated:loop (the board's loop magnetic dipole at 10 m against CISPR 32 B,
   over every harmonic), and victim pickup including the switch node's voltage edge through mutual capacitance.
 
@@ -16,7 +18,8 @@ u = value / bound per corner; reference.value the bound (None for priced losses)
 
 Objective (PST2, lexicographic): limits are u-type terms that must stay at or below 1, or not get worse than the
 reference board's where it already exceeds 1: overshoot (0.85 V_abs line), junction temperature (part class
-rating), pickup and supply noise on named victims, radiated loop emission, cable common mode. Cost: layout watts at
+rating), pickup and supply noise on named victims, the switch-node edge's capacitive coupling into every victim
+beside it, radiated loop emission, cable common mode. Cost: layout watts at
 the typical point = the cell's loss.loop + loss.loop_ac + loss.copper_ac + loss.swnode + the board's loss.copper
 (the rest of the board is identical between candidates, so its copper loss differs only by the stage) + loss.part_temp:
 the cell's own parts' loss at the junction temperature their heat path gives over the same parts at ambient (a
@@ -27,7 +30,7 @@ import math
 
 CELL_COST = ("loss.loop", "loss.loop_ac", "loss.copper_ac", "loss.swnode")
 THERMAL_COST = ("loss.part_temp",)
-LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "radiated", "cable_cm")
+LIMITS = ("overshoot", "temp.junction", "pickup", "supply", "coupling", "radiated", "cable_cm")
 
 
 def _norm(o):
@@ -129,6 +132,8 @@ def full_view(ev, cell_id, parts=None, nets=None):
             v["limits"].setdefault("overshoot", []).append(n)
         elif n["id"] in ("pickup.peak", "supply.peak") and own and not n["implausible"]:
             v["limits"].setdefault(n["id"].split(".")[0], []).append(n)
+        elif n["id"] == "coupling.edge" and own:
+            v["limits"].setdefault("coupling", []).append(n)
         elif n["id"] == "temp.junction" and (parts is None or n["scope"].get("part") in parts):
             v["limits"].setdefault("temp.junction", []).append(n)
         elif n["id"] == "loss.part" and parts is not None and n["scope"].get("part") in parts:

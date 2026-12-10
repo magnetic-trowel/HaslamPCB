@@ -276,7 +276,7 @@ def knob_sets(n, seed):
     out = []
     for d in range(min(8, n)):
         out.append(dict(C.DEFAULT, ind_dir=d, rect_dir=d, out_dir=d, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0,
-                        rule_no_gnd_under_ind=d % 2, rule_sw_band_mm=0.0 if d < 4 else 1.0))
+                        rule_no_gnd_under_ind=d % 2, sw_gap_h=0.0 if d < 4 else 1.0))
     rnd = random.Random(seed)
     space = dict({**C.KNOBS, **SR.COPPER_KNOBS})
     while len(out) < n:

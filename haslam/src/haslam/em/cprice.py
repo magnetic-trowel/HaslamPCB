@@ -77,24 +77,50 @@ H_NONE = 1.6            # mm: the plane height assumed where a cell has no coppe
 # h = 0.2 and 1.51 mm beside a 5 mm coplanar ground, g / h 0.17-1.3, within 0.04 C_ms of each solve
 CO_A, CO_B = 0.25, 3.0
 CLEAR = 0.2             # mm: the clearance a refill opens around a track when no rule says (KiCad's default)
+RIDES = ("C", "crystal", "short")   # circuit parts across which two nets move together at an edge (CapPrices.tied)
 
 
-def victim_rc(circuit, o, t_e):
-    """(R ohm, C F) of victim observer o's node, from the circuit: R the real part of its driving-point
-    impedance at F_LO, C the shunt capacitance Im(1 / Z) / w at the edge band 1 / (2 pi t_e) (inf if the node is
-    inductive there). The node is R parallel C, so C comes from the admittance: the series reading -1 / (w X)
+def _ports(o, ground):
+    """(inject a, inject b, pad a, pad b, read hi, read lo) of observer o: where the edge's displacement current enters
+    the victim's net (from a into b) and across which nodes the victim reads it. A victim pin is its own port (its
+    driving point). An IC's supply observer reads its die node against its internal ground, but the current enters
+    the rail's copper: it is injected from the circuit's ground into the rail net and read at the die (a transfer
+    impedance: the rail's decoupling, the package and the die capacitance between). A module's supply observer sits
+    on the rail itself (its driving point)."""
+    if getattr(o, "kind", None) == "supply":
+        rail = o.meta.get("rail")
+        if rail and o.a != rail:
+            return ground, rail, None, None, o.a, o.b
+        return o.b, o.a, o.pb, o.pa, o.a, o.b
+    return o.a, o.b, o.pa, o.pb, o.b, o.a
+
+
+def victim_node(circuit, o, t_e):
+    """(R ohm, C F, L H) of victim observer o's node as the edge's displacement current sees it, from the circuit:
+    Z(f) = V_read / I_injected (_ports). R the real part of Z at F_LO. At the edge band f_e = 1 / (2 pi t_e) the node
+    is either capacitive (Im(1 / Z) > 0: C = Im(1 / Z) / w, L = 0; a pin's input capacitance, a divider) or inductive
+    (C = inf, L = Im(Z) / w: a decoupled rail, whose capacitors are past self-resonance there, and R is then Re Z(f_e),
+    their ESR and the copper the circuit holds). C comes from the admittance, not the series reading -1 / (w X), which
     is C (1 + 1 / (w R C)^2), far too large wherever w R C is not >> 1."""
-    s = circuit.src(f"cap:{o.name}", o.a, o.b, o.pa, o.pb, kind="adjoint")
+    ia, ib, pa, pb, hi, lo = _ports(o, circuit.ground)
+    s = circuit.src(f"cap:{o.name}", ia, ib, pa, pb, kind="adjoint")
     circuit.sources.remove(s)
 
     def z(f):
         V = circuit.solve(f, [s])[s.name]["V"]
-        return complex(V.get(o.b, 0) - V.get(o.a, 0))
+        return complex(V.get(hi, 0) - V.get(lo, 0))
     R = max(z(F_LO).real, 0.0)
     fe = 1 / (2 * math.pi * t_e)
     ze = z(fe)
     b = (1 / ze).imag if ze != 0 else 0.0
-    return R, (b / (2 * math.pi * fe) if b > 0 else math.inf)
+    if b > 0:
+        return R, b / (2 * math.pi * fe), 0.0
+    return max(ze.real, 0.0), math.inf, max(ze.imag, 0.0) / (2 * math.pi * fe)
+
+
+def victim_rc(circuit, o, t_e):
+    """(R ohm, C F) of victim_node (C inf where the node is inductive at the edge band)."""
+    return victim_node(circuit, o, t_e)[:2]
 
 
 def swing(v, V0):
@@ -104,11 +130,18 @@ def swing(v, V0):
     return abs(float(v.get("V_V") or V0)), float(v.get("t_v_s") or v.get("t_i_s") or 1e-9)
 
 
-def edge_gain(V, t_v, R, C):
-    """Peak victim volts per farad of C_m for a swing V in t_v into R || C."""
-    if R <= 0 or t_v <= 0:
+def edge_gain(V, t_v, R, C, L=0.0):
+    """Peak victim volts per farad of C_m for a swing V in t_v: the displacement current C_m V / t_v for the edge's
+    duration into the victim node (victim_node). A node R || C: v = C_m (V / t_v) R (1 - exp(-t_v / (R C))) (the
+    ramp's response at the end of the edge). An inductive node R + L (C inf): the current rises to C_m V / t_v within
+    the edge, so v = C_m (V / t_v) (R + L / t_v) (its resistive drop plus L di/dt)."""
+    if t_v <= 0:
         return 0.0
-    return V / t_v * R * -math.expm1(-t_v / (R * C)) if math.isfinite(C) and C > 0 else 0.0
+    if math.isfinite(C) and C > 0:
+        return V / t_v * R * -math.expm1(-t_v / (R * C)) if R > 0 else 0.0
+    if L > 0 or R > 0:
+        return V / t_v * (R + L / t_v)
+    return 0.0
 
 
 def rx_gain(f_rx, t_v, tau):
@@ -194,7 +227,10 @@ class CapPrices:
     """The capacitive pairs of a board and their prices for haslam.em.pnr.PhysRouter (`cap`); the field
     state lives in the router's `capf` (a new Fields per solve or hop, so its candidates can restore it)."""
 
-    def __init__(self, bd, brief, srcs, obs, cval, log=print, tol=1e-6):
+    def __init__(self, bd, brief, srcs, obs, cval, log=print, tol=1e-6, kinds=("victim",), near=None):
+        """kinds: the observer kinds that are victims (victim pins; with "supply" also every IC's and module's supply
+        observer, whose rail the edge reaches through C_m). near: {aggressor net: set of nets} to pair only those (the
+        nets a coupling solve found above haslam.excite.capacitive.MIN_C), None for every net."""
         from haslam.excite.capacitive import aggressors
         self.log, self.tol, self.cval = log, tol, cval
         agg = aggressors(bd, brief, srcs)
@@ -203,25 +239,34 @@ class CapPrices:
             n = s.meta.get("sw") if s.kind == "cell" else s.meta.get("net") if s.kind == "clock" else None
             if n in agg:
                 src_of.setdefault(n, s)
-        # a victim tied to the aggressor through one part (a crystal's two pins, a bootstrap capacitor) is
-        # left out: that part's coupling is the circuit's, and dwarfs the copper's
-        tied = {frozenset((e.a, e.b)) for e in bd.circuit.elems if e.kind != "Cm"}   # not the layout's own couplings
+        # a victim net that rides the aggressor's edge through one part (a bootstrap capacitor, a crystal's two pins, a
+        # short) is left out: the two nets move together, no voltage across C_m. A part that does not carry the edge
+        # across (an inductor to the output, a switch to the input) leaves the coupling the layout's to price
+        tied = {frozenset((e.a, e.b)) for e in bd.circuit.elems if e.kind in RIDES}
         self.pairs = []
+        rc = {}
         for o in obs:
-            if o.kind != "victim" or not o.bound:
+            if o.kind not in kinds or not o.bound:
                 continue
-            n = o.meta.get("net")
+            n = o.meta.get("net") if o.kind == "victim" else o.meta.get("rail")
+            if not n:
+                continue
             for a, s in src_of.items():
-                if a == n or frozenset((a, n)) in tied:
+                if a == n or frozenset((a, n)) in tied or (near is not None and n not in near.get(a, ())):
                     continue
                 V0 = float(s.meta["V"])          # every source's swing (haslam.excite.sources, from the brief)
                 t_e = float(np.median([swing(v, V0)[1] for v in cval[s.name]]))
-                R, C = victim_rc(bd.circuit, o, t_e)
+                key = (o.name, round(t_e, 15))
+                if key not in rc:
+                    rc[key] = victim_node(bd.circuit, o, t_e)
+                R, C, L = rc[key]
                 rx = o.meta.get("rx")
                 B, f_rx = rx.at(s.name) if rx is not None else (o.bound, None)
-                self.pairs.append(dict(obs=o.name, src=s.name, a=a, n=n, bound=B, f_rx=f_rx, R=R, Cc=C, V0=V0))
-                log(f"cap: pair {o.name} <- {a} ({s.name}): victim node R {R / 1e3:.3g} kOhm, circuit C "
-                    f"{C * 1e12:.3g} pF at the {t_e * 1e9:.2g} ns edge, bound {o.bound * 1e3:.3g} mV")
+                self.pairs.append(dict(obs=o.name, src=s.name, a=a, n=n, bound=float(B), f_rx=f_rx, R=R, Cc=C, L=L,
+                                       V0=V0, kind=o.kind))
+                log(f"cap: pair {o.name} <- {a} ({s.name}): victim node R {R / 1e3:.3g} kOhm, "
+                    + (f"circuit C {C * 1e12:.3g} pF" if math.isfinite(C) else f"inductive, L {L * 1e9:.3g} nH")
+                    + f" at the {t_e * 1e9:.2g} ns edge, bound {float(B) * 1e3:.3g} mV")
         self.nets = sorted({p["a"] for p in self.pairs} | {p["n"] for p in self.pairs})
         self._es, self.pours, self._layer_names, self.zone_clear = None, set(), [], {}
         self.clearance = lambda net, layer: CLEAR        # (net, layer name) -> mm; haslam.em.pnr sets the rules'
@@ -310,7 +355,9 @@ class CapPrices:
                 [-F.col[a][F.nets.index(n)], -F.col[n][F.nets.index(a)]]
             F.Cm[key] = max(float(np.mean(cols)), 0.0)
             Cn = p["Cc"] + F.Cself[n]
-            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn) * rx_gain(p.get("f_rx"), swing(v, p["V0"])[1], p["R"] * Cn)
+            L = p.get("L", 0.0)
+            tau = p["R"] * Cn if math.isfinite(Cn) else (L / p["R"] if p["R"] > 0 else 0.0)
+            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn, L) * rx_gain(p.get("f_rx"), swing(v, p["V0"])[1], tau)
                                  / p["bound"] for v in self.cval[p["src"]]])
             F.u[key] = F.g[key] * F.Cm[key]
 

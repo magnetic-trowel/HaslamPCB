@@ -60,7 +60,9 @@ def test_edge_gain_limits():
     assert CP.edge_gain(V, 1e-10, R, C) == pytest.approx(V / C, rel=1e-3)
     # slow edge: R dV/dt
     assert CP.edge_gain(V, 1e-4, R, C) == pytest.approx(R * V / 1e-4, rel=1e-3)
-    assert CP.edge_gain(V, 1e-9, R, math.inf) == 0.0
+    # a node with no shunt capacitance at the edge band (resistive, or inductive with L): its drop, R + L / t_v
+    assert CP.edge_gain(V, 1e-9, R, math.inf) == pytest.approx(R * V / 1e-9)
+    assert CP.edge_gain(V, 1e-9, 0.0, math.inf, 1e-9) == pytest.approx(V / 1e-9 * 1e-9 / 1e-9)
     assert CP.edge_gain(V, 1e-9, 0.0, C) == 0.0
 
 

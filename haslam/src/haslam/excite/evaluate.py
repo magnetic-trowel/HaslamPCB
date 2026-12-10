@@ -642,6 +642,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             ob["scope"]["kind"] = "swnode_loss"
             ob["scope"]["C_sw_F"] = C
             observations.append(QT.check(ob))
+        # the same couplings as noise: the switch node's voltage edge through C_m into every neighbouring net with a
+        # victim on it (edge_coupling), and its displacement current to ground through the cell's own loop (ground bounce)
+        if not loops:            # scope losses: no noise observer is solved
+            observations += edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log)
     part_power = {}
     tcr = {}                 # hazards: the list above (overshoot); TCR and mesh hazards append to it
     if dcp:
@@ -773,6 +777,108 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps)), pins=(intent or {}).get("pins") or None)
 
+
+
+EDGE_KINDS = ("victim", "supply")      # observers the switch node's edge reaches through C_m (edge_coupling)
+
+
+def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log=print):
+    """Observations "coupling.edge" (V peak per corner, u against the victim's bound): the noise each switching cell's
+    switch node puts on each neighbouring net's victims through the layout's capacitance, the side-by-side copper
+    loss.swnode prices as a loss priced again as the noise it is.
+
+    - Through C_m to a net n (haslam.excite.capacitive's Maxwell couplings above MIN_C): the swing V in t_v drives
+      C_m V / t_v into n's node for the edge (haslam.em.cprice, the router's and the wideband evaluator's own model):
+      v = C_m (V / t_v) R (1 - exp(-t_v / (R C_node))) at a node R || C_node, v = C_m (V / t_v) (R + L / t_v) at an
+      inductive one (a decoupled rail at the edge band). The victims on n are its named victim pins and, on a rail,
+      every IC's and module's supply observer (the rail's decoupled impedance from the circuit, read at the die:
+      cprice.victim_node). A net with no victim is listed in the notes; its share of loss.swnode still prices it.
+    - To ground: the switch node's capacitance to the ground nets C_g is charged through the cell's own switch, a
+      current pulse C_g V / t_v rising within the edge in the hot loop, so every victim the cell's loop couples to
+      magnetically sees L_ks C_g V / t_v^2 (L_ks the pair's layout inductance at the edge band, the same L the cell's
+      edge current is priced through). This is the ground bounce the side-by-side ground copper causes.
+
+    The two add per (victim, cell) at each corner (unknown phase: the worst case). Bounds are the victim's own
+    (supply: its rail's share; a victim pin: its receiver's budget for that cell). The magnetic pickup of the same pair
+    stays its own observation (pickup.peak, supply.peak)."""
+    from haslam.em.cprice import CapPrices
+    from .capacitive import MIN_C
+    if not sw_cells or not cpl:
+        return []
+    names = {s.name for s in sw_cells.values()}
+    cells = [s for s in srcs if s.name in names]
+    sw_of = {s.meta["sw"]: s for s in cells}
+    near = {}
+    for a, n, c in cpl:
+        if a in sw_of and c > MIN_C:
+            near.setdefault(a, set()).add(n)
+    cval = {s.name: [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)] for s in cells}
+    vict = [o for o in obs if o.kind in EDGE_KINDS and o.bound]
+    out = {}
+
+    def row(o, s):
+        k = (o.name, s.name)
+        if k not in out:
+            out[k] = dict(o=o, s=s, cap=np.zeros(ncp), gnd=np.zeros(ncp), Cm=0.0, Cg=0.0, B=float(o.bound))
+        return out[k]
+    t0 = time.time()
+    F, cpx = None, None
+    try:
+        cpx = CapPrices(bd, brief, cells, vict, cval, log=lambda *a: None, kinds=EDGE_KINDS, near=near)
+        F = cpx.solve(bm, b) if cpx.pairs else None
+    except Exception as e:  # noqa: BLE001 - the field solve is optional: the ground share still stands
+        notes.append(f"edge coupling through C_m not computed ({type(e).__name__}: {e})")
+    if F is not None:
+        for (oname, a, n), us in F.u.items():
+            p = cpx._pair(oname, a)
+            o = next(x for x in vict if x.name == oname)
+            r = row(o, sw_of[a])
+            r["cap"] += np.asarray(us, float) * p["bound"]
+            r["Cm"], r["B"] = F.Cm[(oname, a, n)], p["bound"]
+    grounds = set(getattr(bd, "grounds", ()) or ())
+    for s in cells:
+        Cg = sum(c for a, n, c in cpl if a == s.meta["sw"] and n in grounds)
+        if Cg <= 0:
+            continue
+        for pr in pairs:
+            o = pr["o"]
+            if pr["s"].name != s.name or o.kind not in EDGE_KINDS or not o.bound:
+                continue
+            Lks = abs(float(pr["Le"]))
+            if not Lks:
+                continue
+            r = row(o, s)
+            r["Cg"] = Cg
+            for c in range(ncp):
+                V, tv = abs(cval[s.name][c].get("V_V") or s.meta["V"]), float(cval[s.name][c].get("t_v_s") or 0.0)
+                if tv > 0:
+                    r["gnd"][c] += Lks * Cg * V / (tv * tv)
+    res = []
+    for (oname, sname), r in sorted(out.items()):
+        o, s = r["o"], r["s"]
+        rx = o.meta.get("rx") if o.kind == "victim" else None
+        vals = r["cap"] + r["gnd"]
+        us = []
+        for c in range(ncp):
+            B = rx.at(s.name, cps[s.name][c])[0] if rx is not None else r["B"]
+            us.append(float(vals[c] / B) if B else 0.0)
+            tot[c] += HA.phi(us[-1])
+        ob = O.observation(bd, o, s, [float(v) for v in vals], us, ref_value=r["B"])
+        ob["id"] = "coupling.edge"
+        ob["scope"]["kind"] = "edge_coupling"
+        ob["scope"].update(C_m_F=r["Cm"], C_gnd_F=r["Cg"], via_cm_V=[float(x) for x in r["cap"]],
+                           via_gnd_V=[float(x) for x in r["gnd"]])
+        ob["label"] = (f"{o.name} <- {s.name}: switch-node edge through C_m {r['Cm'] * 1e15:.3g} fF and ground bounce "
+                       f"through C_gnd {r['Cg'] * 1e12:.3g} pF")
+        res.append(QT.check(ob))
+    seen = {k[0] for k in F.Cm} if F is not None else set()
+    bare = sorted({n for a, ns in near.items() for n in ns if n not in grounds}
+                  - {(o.meta.get("net") if o.kind == "victim" else o.meta.get("rail")) for o in vict})
+    if bare:
+        notes.append(f"edge coupling: nets beside a switch node with no victim on them (no IC supply pin, no named "
+                     f"victim): {', '.join(bare[:12])}; their capacitance is in loss.swnode")
+    log(f"edge coupling: {len(res)} (victim, cell) pairs ({len(seen)} through C_m) in {time.time() - t0:.1f}s")
+    return res
 
 
 def own_input_pin(o, s, cell_parts):

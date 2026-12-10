@@ -37,7 +37,11 @@ EVAL_ONLY = {
     "loss.loop": "the placer's hot-loop term already minimises the loop inductance this loss is proportional to; "
                  "a loss price adds no new direction",
     "loss.loop_ac": "as loss.loop: the loop's copper is what the placer's hot-loop term shortens",
-    "loss.swnode": "switch-node area is not priced by the placer or the critical router",
+    "loss.swnode": "the critical router prices the switch-node copper's 1/2 C V^2 f_sw in a cell's watts "
+                   "(route.critical_modules._swnode_watts: its hops and pads over the plane and beside other copper) "
+                   "and the stage search judges the evaluator's value; neither reads an intent term's rate on it",
+    "coupling.edge": "the stage search judges it with the evaluator (haslam.stage.terms limit coupling); the placer "
+                     "and the critical router have no capacitive term per victim",
     "loss.part": "a part's own dissipation does not depend on the layout",
     "supply.peak": "the placer's decoupling budget is a target impedance at a class current per IC pin, not a "
                    "peak-noise bound per aggressor; mapping one onto the other needs the aggressor's spectrum",

@@ -268,7 +268,13 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     if capacitive:
         from haslam.em.cprice import CapPrices
         cval = {s.name: [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)] for s in srcs}
-        cpx = CapPrices(bd, brief, srcs, [o for o in obs if o.kind == "victim"], cval, log=lambda *a: None)
+        # the same victims as the full evaluator's edge coupling (haslam.excite.evaluate.edge_coupling): named victim
+        # pins and every supply observer on a net the aggressor couples to
+        near = {}
+        for a_, n_, c_ in coupl:
+            near.setdefault(a_, set()).add(n_)
+        cpx = CapPrices(bd, brief, srcs, [o for o in obs if o.kind in ("victim", "supply")], cval, log=lambda *a: None,
+                        kinds=("victim", "supply"), near=near)
         F = cpx.solve(bm, b)
         for (oname, a, n), us in (F.u.items() if F is not None else ()):
             sname = cpx._pair(oname, a)["src"]
