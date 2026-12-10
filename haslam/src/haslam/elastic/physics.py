@@ -82,6 +82,15 @@ class Physics:
         if brief is None:
             from haslam.place.stubs import make_brief
             brief = make_brief(board)[0]
+        from haslam.intent.facts import facts_of, for_board
+        from haslam.physics.build import with_planned_heat
+
+        doc, _ = for_board(design.source)
+        if doc:
+            try:
+                brief = with_planned_heat(board, brief, facts_of(doc))
+            except Exception as e:  # noqa: BLE001 - planned heat is an addition: its failure must not turn physics off
+                self.log(f"physics: planned heat unavailable ({type(e).__name__}: {str(e)[:120]})")
         self.board, self.brief = board, brief
         self.T = Terms(board, brief, knobs=Knobs(barrier=0.0, u_sat=3.0))
         self._R = None
@@ -579,7 +588,7 @@ def attach(design, log=print):
         log(f"physics: off ({type(e).__name__}: {str(e)[:120]})")
         design.physics = None
         return None
-    if not ph.T.structs:
+    if not ph.T.structs and ph.T.thermal is None:
         log("physics: off (no structures in the brief)")
         design.physics = None
         return None
