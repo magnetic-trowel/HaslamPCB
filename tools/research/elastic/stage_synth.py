@@ -322,19 +322,19 @@ def restore_zones(path, blocks):
     return len(add)
 
 
-def quote(r, cell, facts):
+def quote(r, cell, facts, *, board=None, fills=None):
     """search.trial_stage's cell quote of a trial board (its quote_W: 0.5 L I^2 f + I^2 R / 4)."""
     from haslam.board.kicad_file import load
     from haslam.excite.cellquote import quote_cells
     from haslam.stage import cells as C
     from haslam.stage import terms as T
-    rows = quote_cells(r["board"], intent=facts, drc=r["drc_path"], log=lambda *a: None, only=[cell["id"]])
+    rows = quote_cells(r["board"], intent=facts, drc=r["drc_path"], log=lambda *a: None, only=[cell["id"]], fills=fills)
     q = next((x for x in rows if T._is_cell(x.get("source"), cell["id"])), None) or {}
     r["quote"] = {k: q.get(k) for k in ("state", "L_nH", "R_mohm")}
     ex = cell.get("excite") or {}
     I, f = ex.get("I") or 1.0, ex.get("f_sw_Hz") or 1e6
     if facts:
-        op = C._operating_point(load(r["board"]), cell, facts)
+        op = C._operating_point(load(r["board"]) if board is None else board, cell, facts)
         I, f = op["I"], op["f"]
     if q.get("state") == "ok" and q.get("L_nH") is not None:
         r["quote_W"] = 0.5 * q["L_nH"] * 1e-9 * I * I * f + I * I * 0.25 * (q.get("R_mohm") or 0) * 1e-3
@@ -673,16 +673,19 @@ def _exposed_point(cu, body_all, near, step=0.1):
 def measured_quotes(path, ids, facts, report, baseline=()):
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
+    from haslam.route.critical_recheck import fills_of
     from haslam.stage.alone import port_facts
 
     board = load(str(path))
     found = {s["id"]: s for s in build(board, facts=False)["structures"]}
+    # Each cell has its own port facts, but the KiCad copper is common to all cells.
+    fills = fills_of(path) if len(ids) > 1 else None
     out = {}
     for cid in ids:
         cell = found[cid]
         scoped, _ = port_facts(board, cell, facts)
         rec = dict(board=str(path), drc_path=str(report))
-        quote(rec, cell, scoped)
+        quote(rec, cell, scoped, board=board, fills=fills)
         if rec.get("quote_W") is None:
             raise ValueError(f"no switching-loop quote for {cid} after reserving stage escapes")
         old = baseline.get(cid, {}) if baseline else {}
@@ -765,11 +768,12 @@ def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=
         policies = ((dict(policy_hint, approach=approaches),) if policy_hint else
                     tuple(dict(p, approach=approaches) for p in policies[:4]))
     picked, attempts, checked = None, [], []
+    core_hex = core.read_bytes().hex()
     for i, policy in enumerate(policies):
         path = work / f"interface-{i}.kicad_pcb"
         attempt = dict(policy=policy)
         attempts.append(attempt)
-        seed = uuid_seed(ids, policy, core.read_bytes().hex())
+        seed = uuid_seed(ids, policy, core_hex)
         try:
             with seeded_uuids(seed):
                 lanes = reserve(core, path, cells, full, currents=currents, victims=victims,
