@@ -1004,6 +1004,7 @@ def main(argv=None):
             first = gcells[0]
             anchor_ref = by[first.get("controller") or (first.get("switches") or {}).get("high")].ref
             beam = [(cur, {}, None, (0, 0, 0.0, 0.0, 0.0))]
+            done = []
             for ci, cell in enumerate(g["cells"]):
                 children = []
                 trials[cell["id"]] = []
@@ -1046,13 +1047,22 @@ def main(argv=None):
                             lock_parts(path, placed)
                         children.append((path, q, r.get("synth") if esc else None, score))
                 if not children:
-                    raise ValueError(f'{cell["id"]}: no promotable core in {len(trials[cell["id"]])} trials')
+                    why = f'{cell["id"]}: no promotable core in {len(trials[cell["id"]])} trials'
+                    if not done:
+                        raise ValueError(why)
+                    # the earlier cells stand: the module holds them; this cell's own parts are left to the board
+                    # (elastic.stages.whole_cells reads `partial`)
+                    out.setdefault("partial", []).append(dict(cells=ids, dropped=cell["id"], why=why[:500]))
+                    for path, *_ in beam:
+                        Path(path).write_text(unlock_text(Path(path).read_text(encoding="utf-8")), encoding="utf-8")
+                    break
                 beam = core_front(children, width)
+                done.append(cell["id"])
 
             completed, notes = [], []
             for i, (path, q, planned, _) in enumerate(beam):
                 found = {c["id"]: c for c in build(load(str(path)), facts=False)["structures"]}
-                cc = [found[c] for c in ids]
+                cc = [found[c] for c in done]
                 if a.no_lanes:
                     completed.append((export(path, cc, q, 1.0, outside_of=b, facts=facts), path))
                     continue

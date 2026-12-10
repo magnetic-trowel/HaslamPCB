@@ -89,8 +89,8 @@ class Physics:
         if doc:
             try:
                 brief = with_planned_heat(board, brief, facts_of(doc))
-            except ValueError as e:
-                self.log(f"physics: planned heat unavailable ({e})")
+            except Exception as e:  # noqa: BLE001 - planned heat is an addition: its failure must not turn physics off
+                self.log(f"physics: planned heat unavailable ({type(e).__name__}: {str(e)[:120]})")
         self.board, self.brief = board, brief
         self.T = Terms(board, brief, knobs=Knobs(barrier=0.0, u_sat=3.0))
         self._R = None

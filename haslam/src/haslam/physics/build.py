@@ -1146,12 +1146,16 @@ def with_planned_heat(board, brief, facts):
     """Include heat from intent-powered loads that the circuit brief did not classify as sources."""
     if not facts:
         return brief
+    import copy
+
     from haslam.excite.dc import planned_part_heat
     from haslam.intent.facts import HEAT_SOURCE_MIN_W
 
     existing = brief.get("structures") or []
     supplied = {s.get("part") for s in existing if s.get("kind") == "heat_source"}
-    dissipation = planned_part_heat(board, facts, brief=brief)
+    # The DC plan builds its own brief from the facts, as the evaluator does (a plan on the placement brief is not
+    # the one scored: planned_injections), on a copy of the board (it applies the facts' pin facts to it).
+    dissipation = planned_part_heat(copy.deepcopy(board), facts)
     extra = [
         dict(id=f"heat:{p['ref']}", kind="heat_source", part=uuid, P_W=dissipation[p["ref"]],
              confidence=0.6)
