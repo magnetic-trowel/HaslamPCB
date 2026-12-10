@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 
@@ -108,6 +109,9 @@ def main(argv=None):
                          "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
                          "per part")
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument("--planned-heat", choices=("off", "on"), default=None,
+                    help="add heat sources from the intent's DC plan to the physics terms (default off, or "
+                         "$HASLAM_PLANNED_HEAT); set in the environment so stage synthesis and pick trials see it")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
     ap.add_argument("--ground", default=DEFAULT_GROUND, help="ground SPEC (haslam.elastic.grounds); default %(default)s")
@@ -127,6 +131,8 @@ def main(argv=None):
                     help="board outline: keep it, shrink it, or as the intent's board.outline says (haslam.elastic."
                          "outline); default %(default)s")
     a = ap.parse_args(argv)
+    if a.planned_heat is not None:
+        os.environ["HASLAM_PLANNED_HEAT"] = a.planned_heat
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)

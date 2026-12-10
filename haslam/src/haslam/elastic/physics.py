@@ -40,6 +40,7 @@ bme280-array 280 -> 17, obd-solar 8763 -> 499, solar-small 3395 -> 236; KiCad un
 from __future__ import annotations
 
 import math
+import os
 import time
 
 import numpy as np
@@ -67,6 +68,11 @@ JUMP_BODIES = 8
 PHYS_KINDS_TENSION = ("commutation", "decap", "bulk", "crystal", "esd", "power_path", "power_hop")
 
 
+def planned_heat():
+    """--planned-heat: heat sources from the intent's DC plan (physics.build.with_planned_heat). Off by default."""
+    return os.environ.get("HASLAM_PLANNED_HEAT", "off").lower() in ("1", "on", "true")
+
+
 class Physics:
     def __init__(self, design, brief=None, board=None, log=None):
         """`board`: the input board model (default: loaded from design.source); `brief`: default design.brief."""
@@ -82,10 +88,12 @@ class Physics:
         if brief is None:
             from haslam.place.stubs import make_brief
             brief = make_brief(board)[0]
-        from haslam.intent.facts import facts_of, for_board
-        from haslam.physics.build import with_planned_heat
+        doc = None
+        if planned_heat():
+            from haslam.intent.facts import facts_of, for_board
+            from haslam.physics.build import with_planned_heat
 
-        doc, _ = for_board(design.source)
+            doc, _ = for_board(design.source)
         if doc:
             try:
                 brief = with_planned_heat(board, brief, facts_of(doc))
@@ -588,7 +596,7 @@ def attach(design, log=print):
         log(f"physics: off ({type(e).__name__}: {str(e)[:120]})")
         design.physics = None
         return None
-    if not ph.T.structs and ph.T.thermal is None:
+    if not ph.T.structs and (ph.T.thermal is None or not planned_heat()):
         log("physics: off (no structures in the brief)")
         design.physics = None
         return None
