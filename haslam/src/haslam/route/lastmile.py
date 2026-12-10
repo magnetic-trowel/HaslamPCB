@@ -417,7 +417,8 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
         # the DRC report names nets unescaped ("A/B" for the board's "A{slash}B")
         given = dict(zip(board_nets(nets, known), nets))     # board name -> caller's
         nets = list(given)
-    queue = [net for net in nets if len([p for p in parts(sp, fp, net) if _relevant(p)]) > 1]
+    open_now = {net: count for net in nets if (count := _open_count(sp, fp, net))}
+    queue = list(open_now)
     # a net goes back on the queue only after progress: when its open count falls below the
     # lowest it has had (best), or once more (RETRY_NO_PROGRESS) after a turn that did not lower
     # it, e.g. a closed net ripped open again. best only falls, so no net is retried for ever
@@ -434,7 +435,6 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     hist = {}
     ripped_ids = {}
     joins = 0
-    open_now = {n: _open_count(sp, fp, n) for n in queue}   # nets the DRC did not name are whole
     best.update(open_now)
 
     def join_net(net, local, added, removed, before):
