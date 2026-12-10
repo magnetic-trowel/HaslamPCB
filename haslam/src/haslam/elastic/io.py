@@ -286,6 +286,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     b = Body(name, tuple(poses), pads, outline, copper=cu, part_poses=poses,
              angles=tuple(float(a) for a in ang) if ang else None, both_sides=both)
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
+    b.module_zones = m.get("zone_objects")     # checked outlines; b.copper models their actual fill
     if m.get("ports") or m.get("keep") or m.get("cells"):
         from . import stages
         stages.attach(b, m, copper_names, notes, net_refs=net_refs)
@@ -339,6 +340,7 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
 
     bodies = []
     taken = set()
+    rejected = []
     specs = _load_modules(modules)
     net_refs = {}                 # net -> the parts with a pad on it (a stage module's interface: haslam.elastic.stages)
     if specs:
@@ -351,6 +353,18 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
         mb = _module_body(m, avail, copper, notes, net_refs=net_refs)
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
+            continue
+        info = getattr(mb, "stage", None) or {}
+        missing = (info.get("interface") or {}).get("missing")
+        if missing and m.get("escape_hint"):
+            unhinted = _module_body(dict(m, escape_hint=None), avail, copper, [], net_refs=net_refs)
+            if not unhinted.stage["interface"]["missing"]:
+                mb = unhinted
+                missing = []
+                notes.append(f"stage {mb.name}: kept the complete interface without escape hints")
+        if missing:
+            rejected.append(dict(name=mb.name, cells=info["cells"], missing=missing, fallback=info.get("fallback")))
+            notes.append(f"stage {mb.name}: released to ordinary placement; missing exits for {', '.join(missing)}")
             continue
         if locked & set(mb.refs):
             notes.append(f"module {mb.name}: locked parts {sorted(locked & set(mb.refs))} move with the module")
@@ -454,6 +468,7 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
                min_width=track_min, keepouts=keepouts, source=path,
                uuids={r: uuids[r] for b in bodies for r in b.refs if r in uuids})
     d.notes = notes
+    d.stage_rejections = rejected
     d.brief = brief
     d.pours = pours
     d.pour_rules = pour_rules
@@ -1043,7 +1058,17 @@ def _write(design, drawn, dst, src=None) -> dict:
             L = design.flip_layer(layer) if b.side == "B" else layer
             if net in known and L in copper:
                 tracks.append((net, L, float(w), (float(ax), float(ay)), (float(bx), float(by)), W.new_uuid(), False))
-        if len(b.copper) > len(skip):
+        module_zones = getattr(b, "module_zones", None)
+        if module_zones is not None:
+            all_vias += _module_vias(design, b)
+            for k, z in enumerate(module_zones):
+                L = design.flip_layer(z["layer"]) if b.side == "B" else z["layer"]
+                if z["net"] not in known or L not in copper:
+                    continue
+                rings = [b.to_board(ring).tolist() for ring in [z["outline"], *z.get("holes", [])]]
+                zones.append((z["net"], L, rings, f"elastic:{b.name}:{k}", MODULE_ZONE_PRIORITY + (z["priority"] or 0),
+                              z["min_thickness"], {"connect": z["connect"], "clearance": z["clearance"]}))
+        elif len(b.copper) > len(skip):
             all_vias += _module_vias(design, b)
             for k, c in enumerate(b.copper):
                 if ALL in c.layers or k in skip:

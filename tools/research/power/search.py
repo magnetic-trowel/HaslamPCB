@@ -211,7 +211,18 @@ def _file_digest(path):
         return None
 
 
-def trial_stage(args):
+def trial_placement(board, cell, info, knobs, fills, facts=None, fixed_poses=None):
+    """Resolve the actual footprint poses before drawing any copper."""
+    from haslam.stage import cells as C
+
+    if fixed_poses is not None:
+        return legalize_poses(board, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
+    return C.poses(board, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
+                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
+                   bootstrap=bool(knobs.get("_escapes")), driven=bool(knobs.get("_driven")))
+
+
+def trial_stage(args, *, placement=None):
     """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation).
     The items it writes take uuids seeded by the trial's input (the board's bytes, the cell, the knobs, the fixed poses,
     the facts and the target board's bytes), so the same trial gives the same board whatever process runs it."""
@@ -221,10 +232,10 @@ def trial_stage(args):
                      args[7] if len(args) > 7 else None, bool(args[8]) if len(args) > 8 else False,
                      _file_digest(target) if target else None)
     with seeded_uuids(seed):
-        return _trial_stage(args)
+        return _trial_stage(args, placement=placement)
 
 
-def _trial_stage(args):
+def _trial_stage(args, *, placement=None):
     (src, cell, knobs, work, ref_drc) = args[:5]
     fixed_poses = args[5] if len(args) > 5 else None
     ref_drc_path = args[6] if len(args) > 6 else None
@@ -244,13 +255,8 @@ def _trial_stage(args):
         b = load(src)
         info = stage_info(b, cell)
         fills = _fills(src)                     # other nets' pours by their KiCad fill, not their outline
-        if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
-            poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
-        else:
-            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
-                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
-                                   bootstrap=bool(knobs.get("_escapes")),    # --escapes: the bootstrap cap by role
-                                   driven=bool(knobs.get("_driven")))   # switches a controller drives: at its pins
+        poses, notes = (placement if placement is not None else
+                        trial_placement(b, cell, info, knobs, fills, facts, fixed_poses))
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -318,6 +324,7 @@ def _trial_stage(args):
                                   spread_mm=float(knobs.get("spread_mm", 0.0)),
                                   ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
+                                  max_repairs=knobs.get("_max_repairs", 5),
                                   via_in_pad=knobs.get("_via_in_pad"),
                                   escapes=knobs.get("_escapes"),      # --escapes: room kept for the signal pads
                                   allow_human_copper=False)  # a new design has no human copper to fall back on

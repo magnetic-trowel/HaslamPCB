@@ -56,6 +56,8 @@ def design(tmp_path):
 
 def test_spec_round_trip_ports(design):
     b = _stage_body(design)
+    assert b.stage["interface"]["required"] > 0
+    assert b.stage["interface"]["missing"] == []
     assert set(b.refs) == {"U1", "U3"} and b.stage["cells"] == ["c1"]
     ports = {p.port: (i, p) for i, p in enumerate(b.pads) if p.port}
     assert {"vin", "gnd"} <= set(ports) and set(ports) <= {"vin", "gnd", "esc"}
@@ -170,6 +172,53 @@ def test_variant_swaps_layout():
     assert b.stage["variant"] == 1 and math.isclose(b.part_poses["U3"][2], 90.0)
 
 
+def test_prioritized_escapes_follow_the_retry_order(monkeypatch):
+    from shapely.geometry import box
+    from haslam.elastic import escape
+    from haslam.elastic.model import Body, PadShape
+
+    visited = []
+
+    def groups(body, net, layer):
+        visited.append(net)
+        return []
+
+    monkeypatch.setattr(escape, "_groups", groups)
+    body = Body("part", ("U1",), [
+        PadShape("U1", "1", "A", box(0, 0, 0.5, 0.5), ("F.Cu",)),
+        PadShape("U1", "2", "B", box(1, 0, 1.5, 0.5), ("F.Cu",)),
+    ], box(-0.5, -0.5, 2, 1))
+    escape.escapes(body, {}, "F.Cu", [], {"A", "B"}, first=("B", "A"))
+    assert visited == ["B", "A"]
+
+
+def test_compact_does_not_clip_a_verified_interface():
+    from copy import deepcopy
+
+    complete = deepcopy(STAGE)
+    complete["parts"]["R9"] = [100, 100, 0, "F"]
+    assert "R9" not in stages.compact(complete)["parts"]
+    complete["interface_complete"] = True
+    assert stages.compact(complete) == complete
+
+
+def test_releases_a_stage_with_an_unserved_external_pad(monkeypatch):
+    from haslam.elastic import escape
+
+    escapes = escape.escapes
+
+    def cannot_escape_signal(body, spec, layer, notes, external, **kwargs):
+        return escapes(body, spec, layer, notes, external - {"SIG1"}, **kwargs)
+
+    monkeypatch.setattr(escape, "escapes", cannot_escape_signal)
+    d = io.load(FIXTURE, modules=[STAGE])
+    assert not stages.report(d)
+    rejected, = d.stage_rejections
+    assert "U1.1" in rejected["missing"]
+    assert any(b.refs == ("U1",) for b in d.bodies)
+    assert any(b.refs == ("U3",) for b in d.bodies)
+
+
 def test_walled_pin_escapes_to_a_port():
     """A pin walled in by the stage's copper of another net leaves the module by a track of its own net to a port
     outside the module outline; the pin itself is no longer a pin of the net (the port is)."""
@@ -229,3 +278,53 @@ def test_a_module_sharing_members_with_a_dropped_cell_is_not_used():
     kept, not_held = stages.whole_cells(specs, rep)
     assert [s["name"] for s in kept] == ["stage:U301"] and not_held[0]["name"] == "stage:U101"
     assert stages.whole_cells(specs, {})[0] == specs
+
+
+def test_board_stage_selection_prefers_a_fit_and_uses_thermal_cost(monkeypatch):
+    from types import SimpleNamespace
+
+    spec = dict(STAGE, interface_complete=True, alternatives=[{}, {}])
+    scores = [
+        dict(violations=1, unrouted=0, routing_mm=1, physics=0, thermal=0),
+        dict(violations=0, unrouted=0, routing_mm=2, physics=0, thermal=2),
+        dict(violations=0, unrouted=0, routing_mm=4, physics=0, thermal=0.5),
+    ]
+
+    def trial(board, specs, seed, ground, use_physics):
+        index = specs[0].get("variant", 0)
+        body = SimpleNamespace(name=spec["name"], stage={}, refs=("U1",), x=index, y=0, theta=0, side="F")
+        score = scores[index]
+        n = score["violations"]
+        return SimpleNamespace(bodies=[body]), dict(score, stage_violations=n, violations_by_stage={spec["name"]: n})
+
+    monkeypatch.setattr(stages, "_board_trial", trial)
+    poses = {}
+    selected, report = stages.pick(FIXTURE, [spec], initial_poses=poses, log=lambda _: None)
+    assert selected[0]["variant"] == report[0]["chosen"] == 2
+    assert poses[("U1",)] == (2, 0, 0, "F")
+
+    scores[1]["violations"] = scores[2]["violations"] = 1
+    selected, report = stages.pick(FIXTURE, [spec], log=lambda _: None)
+    assert selected == [] and report[0]["chosen"] is None
+
+
+@pytest.mark.parametrize("order", ["AB", "BA"])
+def test_stage_is_kept_when_only_an_unrelated_stage_is_illegal(monkeypatch, order):
+    from types import SimpleNamespace
+    from haslam.elastic import loop
+
+    def trial(board, specs, seed, ground, use_physics):
+        bodies = [SimpleNamespace(name=s["name"], refs=(s["name"],), stage={}) for s in specs]
+        design = SimpleNamespace(bodies=bodies, nets={})
+        return design, stages._placement_scores(design, None)
+
+    def illegal(design):
+        return [("edge", i, -1, 1.) for i, body in enumerate(design.bodies) if body.name == "B"]
+
+    monkeypatch.setattr(loop, "illegal", illegal)
+    monkeypatch.setattr(loop, "_summarise", lambda *_: dict(unrouted=0, overflow=0., crossings=0, length=0.))
+    monkeypatch.setattr(stages, "_board_trial", trial)
+    specs = [dict(name=name, ext=stages.EXT, interface_complete=True) for name in order]
+    selected, report = stages.pick(FIXTURE, specs, log=lambda _: None)
+    assert [s["name"] for s in selected] == ["A"]
+    assert {row["stage"]: row["chosen"] for row in report} == {"A": 0, "B": None}

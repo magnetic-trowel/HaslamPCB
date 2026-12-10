@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 
@@ -108,6 +109,9 @@ def main(argv=None):
                          "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
                          "per part")
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument("--planned-heat", choices=("off", "on"), default=None,
+                    help="add heat sources from the intent's DC plan to the physics terms (default off, or "
+                         "$HASLAM_PLANNED_HEAT); set in the environment so stage synthesis and pick trials see it")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
     ap.add_argument("--ground", default=DEFAULT_GROUND, help="ground SPEC (haslam.elastic.grounds); default %(default)s")
@@ -127,6 +131,8 @@ def main(argv=None):
                     help="board outline: keep it, shrink it, or as the intent's board.outline says (haslam.elastic."
                          "outline); default %(default)s")
     a = ap.parse_args(argv)
+    if a.planned_heat is not None:
+        os.environ["HASLAM_PLANNED_HEAT"] = a.planned_heat
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)
@@ -146,6 +152,19 @@ def main(argv=None):
         else:
             outline_rep = dict(mode="fixed", source=opts["source"])
     # ---- end outline hook
+    initial_poses = {}
+    pick_s = 0.0
+    if modules and stage_rep is not None and not stage_rep.get("error") and a.stage_pick:
+        from . import stages
+
+        start_pick = time.time()
+        try:
+            modules, stage_rep["pick"] = stages.pick(a.board, modules, seed=a.seed, ground=a.ground,
+                                                    use_physics=not a.no_physics, initial_poses=initial_poses)
+        except (ValueError, RuntimeError) as e:
+            stage_rep["pick_error"] = f"{type(e).__name__}: {e}"
+        pick_s = time.time() - start_pick
+        stage_rep["pick_s"] = pick_s
     design = io.load(a.board, modules=modules)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
@@ -161,10 +180,11 @@ def main(argv=None):
     if stage_rep is not None:
         # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
         # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
-        clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
+        clock.charge("child_s", (float(stage_rep.get("synth_seconds") or 0.0) or t_syn) + pick_s)
     t0 = time.time()
     plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
-                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")})
+                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
+                                initial_poses=initial_poses)
     rep["run_s"] = time.time() - t0
     rep["budget_s"] = T
     rep["need_plan"] = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in plan_needs.items()}
@@ -177,6 +197,7 @@ def main(argv=None):
         from . import stages
         stage_rep["synth_s"] = t_syn
         stage_rep["placed"] = stages.report(design)
+        stage_rep["rejected_interfaces"] = design.stage_rejections
         stage_rep["notes"] = [n for n in design.notes if n.startswith(("stage ", "module "))]
         rep["stages"] = stage_rep
     rep["write"] = io.write(design, drawn, a.out)
@@ -296,17 +317,14 @@ def stage_modules(a):
     from . import stages
     mods = list(_io._load_modules(a.modules)) if a.modules else None
     if a.stages == "auto":
-        specs, rep = stages.synthesize(a.board, trials=a.stage_trials)
+        specs, rep = stages.synthesize(a.board, trials=a.stage_trials, seed=a.seed, use_physics=not a.no_physics)
         specs, rep["not_held"] = stages.whole_cells(specs, rep)
     else:
         # a synthesized stage file (stage_synth.py's) is compacted as --stages auto does; a hand-made one is taken as is
         specs = [stages.compact(m) if m.get("ext") == stages.EXT else m for m in stages.load_specs(a.stages)]
         rep = dict(file=a.stages, synth_seconds=sum(m.get("seconds") or 0 for m in specs) or None)
     if not specs:
-        return a.modules, rep           # no stage held: the board exactly as with --stages none
-    if getattr(a, "stage_pick", True):
-        specs, rep["pick"] = stages.pick(a.board, (mods or []) + specs, seed=a.seed)
-        return specs, rep
+        return mods, rep
     return (mods or []) + specs, rep
 
 

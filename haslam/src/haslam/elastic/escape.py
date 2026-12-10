@@ -25,7 +25,7 @@ no corridor to them (plan 0 "unrouted"). Here, in the module's own frame, before
   the net's other pins were after a seed: exits facing away cost EXIT_COST more);
 - the path is drawn as module tracks of the net (TRACK_W; written as real tracks by io.write, `body.module_tracks`),
   the pour copper it crosses is cut back by its clearance, and a port pad (PORT_W square) is put at its outer end.
-What finds no path is reported in `body.stage["escape_failed"]` and left to the planner.
+A path that cannot be drawn is reported to stage attachment for its retries and final interface check.
 """
 from __future__ import annotations
 
@@ -107,9 +107,10 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
     loops = unary_union([g for lays, g, _n in getattr(body, "keep_areas", None) or ()])
     roles = spec.get("roles") or {}
     sw_nets = {n for n, r in roles.items() if str(r).startswith("sw")}
-    # nets to treat, the ones with fewer pads first (a lone control pin before a rail)
+    # Honour the retry order before the default smaller-groups-first order.
+    priority = {net: i for i, net in enumerate(first)}
     nets = sorted({p.net for p in body.pads if p.net and not p.port and (layer in p.layers or ALL in p.layers)},
-                  key=lambda n: (n not in first, sum(q.net == n for q in body.pads), n))
+                  key=lambda n: (priority.get(n, len(priority)), sum(q.net == n for q in body.pads), n))
     x0, y0, x1, y1 = body.outline.buffer(MARGIN).bounds
     xs = np.arange(x0, x1 + PITCH, PITCH)
     ys = np.arange(y0, y1 + PITCH, PITCH)

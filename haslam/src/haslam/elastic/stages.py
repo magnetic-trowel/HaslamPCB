@@ -58,6 +58,7 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -106,11 +107,13 @@ def _key(board, args, src):
     return h.hexdigest()[:20]
 
 
-def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=3600, log=print, python=None):
+def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=3600, log=print, python=None,
+               seed=0, use_physics=True):
     """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
     ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
     src = stage_src()
-    args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants))
+    args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
+                seed=seed, physics=use_physics)
     d = cache_dir()
     d.mkdir(parents=True, exist_ok=True)
     out = d / f"{Path(board_path).stem}.{_key(board_path, args, src)}.json"
@@ -123,7 +126,11 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=360
             cmd += ["--cells", ",".join(cells)]
         env = dict(os.environ, PYTHONPATH=str(src / "haslam" / "src"))
         log(f"stages: synthesizing with {src} ({' '.join(cmd[2:])})")
-        r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout)
+        with tempfile.TemporaryDirectory(dir=d) as tmp:
+            context = Path(tmp) / "poses.json"
+            context.write_text(json.dumps(rough_poses(board_path, seed, use_physics)))
+            r = subprocess.run([*cmd, "--seed", str(seed), "--placement-context", str(context)],
+                               env=env, capture_output=True, text=True, timeout=timeout)
         if r.returncode != 0 or not out.exists():
             raise RuntimeError(f"stage synthesis failed ({r.returncode}): {(r.stderr or r.stdout)[-2000:]}")
     res = json.loads(out.read_text())
@@ -138,6 +145,18 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=360
     log(f"stages: {len(specs)} modules ({', '.join(m['name'] for m in specs) or '-'}), {len(rep['failed'])} failed, "
         f"{took}")
     return specs, rep
+
+
+def rough_poses(board, seed=0, use_physics=True):
+    """One coarse placement with the stage members still independent."""
+    from . import io, physics, relax
+
+    design = io.load(board)
+    if use_physics:
+        physics.attach(design, log=lambda _: None)
+    relax.seed(design, seed=seed)
+    return {ref: body.part_pose(ref)
+            for body in design.bodies for ref in body.part_poses}
 
 
 def whole_cells(specs, rep):
@@ -169,6 +188,8 @@ def compact(spec, reach=COMPACT_MM, grow=COMPACT_GROW):
     clipped to those members' poses and the keep areas grown by `grow`, its vias inside that region; the rest are
     ordinary parts for the engine. Ports are kept (attach moves each to the nearest clear spot of its net's copper).
     A spec without keep areas is returned as it is."""
+    if spec.get("interface_complete"):
+        return spec                         # keep the copper and membership that were verified together
     from shapely.geometry import MultiPoint
     loops = [Polygon(k["outline"]) for k in spec.get("keep") or [] if len(k.get("outline") or []) >= 3]
     if not loops:
@@ -351,8 +372,8 @@ def attach(body, spec, copper_names, notes, net_refs=None):
         snap = (list(body.copper), list(body.pads), body.outline, list(getattr(body, "module_tracks", [])),
                 set(body.port_closed), list(body.stage["ports"]))
         net_of = {f"{p.ref}.{p.number}": p.net for p in body.pads}
-        first, best = [], None
-        for _try in range(ESCAPE_TRIES):
+        first, best, attempts = [], None, []
+        for _try in range(0 if spec.get("interface_complete") else ESCAPE_TRIES):
             (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed,
              body.stage["ports"]) = (list(snap[0]), list(snap[1]), snap[2], list(snap[3]), set(snap[4]), list(snap[5]))
             er = escape.escapes(body, spec, copper_names[0], notes, external, hint=spec.get("escape_hint"),
@@ -365,12 +386,17 @@ def attach(body, spec, copper_names, notes, net_refs=None):
                           cut_mm2=round(er["cut_mm2"] + e2["cut_mm2"], 3))
             state = (list(body.copper), list(body.pads), body.outline, list(body.module_tracks), set(body.port_closed),
                      list(body.stage["ports"]))
+            attempts.append(dict(priority=first, failed=er["failed"], cut_mm2=er["cut_mm2"]))
             if best is None or len(er["failed"]) < len(best[0]["failed"]):
-                best = (er, state)
+                best = (er, state, _try)
             if not er["failed"]:
                 break
             first = list(dict.fromkeys([net_of.get(x) for x in er["failed"] if net_of.get(x)] + first))
-        er, state = best
+        if best is None:
+            er, state, selected = dict(escaped=[], failed=[]), snap, None
+            _try = -1
+        else:
+            er, state, selected = best
         (body.copper[:], body.pads[:], body.outline, body.module_tracks, body.port_closed, body.stage["ports"]) = (
             state[0], state[1], state[2], state[3], state[4], state[5])
         er["tries"] = _try + 1
@@ -379,11 +405,24 @@ def attach(body, spec, copper_names, notes, net_refs=None):
         net_of = {f"{p.ref}.{p.number}": p.net for p in body.pads}
         body.stage["fallback"] = dict(no_edge=no_edge, escaped=list(er["escaped"]), joined=list(er.get("joined") or ()),
                                       failed=list(er["failed"]),
+                                      selected_attempt=selected, attempts=attempts,
                                       nets=sorted({net_of.get(x) for x in er["escaped"] + er["failed"]} - {None}))
         if er["escaped"] and spec.get("lanes") is not None:
             notes.append(f"stage {name}: escape fallback for {len(er['escaped'])} pins ({', '.join(er['escaped'][:6])})")
         if er["failed"]:
             notes.append(f"stage {name}: no escape for {len(er['failed'])} pins ({', '.join(er['failed'][:6])})")
+        # Recompute connectivity on the final copper. A later escape can split an earlier pad-to-port route.
+        missing, connected = [], set()
+        for net in sorted(external & {p.net for p in body.pads if not p.port}):
+            for pads, _, has_port in escape._groups(body, net, None):
+                if has_port:
+                    connected.update(pads)
+                else:
+                    missing.extend(f"{body.pads[k].ref}.{body.pads[k].number}" for k in pads)
+        required = {i for i, p in enumerate(body.pads) if not p.port and p.net in external}
+        body.port_closed.difference_update(required)
+        body.port_closed.update(connected)
+        body.stage["interface"] = dict(required=len(required), missing=sorted(missing))
     return body
 
 
@@ -518,39 +557,12 @@ def report(design):
         out.append(dict(name=b.name, cells=s["cells"], parts=list(b.refs), pose=[round(b.x, 3), round(b.y, 3),
                                                                                   round(b.theta, 2), b.side],
                         ports=s["ports"], variant=s["variant"], lanes=s.get("lanes"), fallback=s.get("fallback"),
-                        dropped=s.get("dropped"),
+                        dropped=s.get("dropped"), interface=s.get("interface"),
                         quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W")} for c, q in s["quotes"].items()}))
     return out
 
 
 # ---------------------------------------------------------------------------------------------- choice at seed time
-def _port_score(design):
-    """Per stage body: (summed length of the straight port -> nearest outside pin lines of every port of the body,
-    crossings among those lines), at the current poses. The seed's own picture of the bands the ports will get."""
-    from shapely.geometry import LineString
-    out = {}
-    for bi in stage_bodies(design):
-        b = design.bodies[bi]
-        lines = []
-        for pi, p in enumerate(b.pads):
-            if not p.port:
-                continue
-            spec = design.nets.get(p.net)
-            if spec is None:
-                continue
-            a = design.pad_point(bi, pi)
-            others = [design.pad_point(bj, pj) for bj, pj in spec.pins if bj != bi]
-            if not others:
-                continue
-            q = min(others, key=lambda o: math.dist(a, o))
-            lines.append((p.net, LineString([a, q])))
-        length = sum(g.length for _n, g in lines)
-        cross = sum(1 for i in range(len(lines)) for j in range(i + 1, len(lines))
-                    if lines[i][0] != lines[j][0] and lines[i][1].crosses(lines[j][1]))
-        out[b.name] = (length, cross, len(((b.stage or {}).get("escape") or {}).get("failed") or ()))
-    return out
-
-
 def _hints(design):
     """{stage name: {net: (dx, dy)}}: for each net of a stage's ports, the direction (module frame) from the module's
     centre to the mean of the net's pins outside it, at the current poses."""
@@ -581,57 +593,130 @@ def _hints(design):
     return out
 
 
-FAILED_MM = 200.0     # mm a layout pays per pin left without an escape (stages.pick)
+def _placement_scores(design, plan):
+    from . import loop
+
+    summary = loop._summarise(design, plan)
+    violations = loop.illegal(design)
+    physics = getattr(design, "physics", None)
+    terms = physics.T.breakdown(physics.poses(design)) if physics is not None else []
+    thermal = [r for r in terms if r["kind"] == "thermal"]
+    active = set(stage_bodies(design))
+    by_stage = {design.bodies[i].name: 0 for i in sorted(active)}
+    for _, a, b, _ in violations:
+        for i in {a, b} & active:
+            by_stage[design.bodies[i].name] += 1
+    refs = {ref for i in active for ref in design.bodies[i].refs}
+    stage_thermal = [r for r in thermal if refs.intersection(r["members"])]
+    return dict(violations=len(violations), penetration_mm=sum(v[3] for v in violations),
+                stage_violations=sum(a in active or b in active for _, a, b, _ in violations),
+                violations_by_stage=by_stage,
+                unrouted=summary["unrouted"], overflow_mm=summary["overflow"],
+                crossings=summary["crossings"], length=summary["length"],
+                routing_mm=summary["overflow"] + loop._pitch(design) * summary["crossings"] + summary["length"] * 0.01,
+                physics=sum(r["cost"] for r in terms if r["kind"] != "thermal"),
+                thermal=max((r["util"] for r in thermal), default=0.0),
+                stage_thermal=max((r["util"] for r in stage_thermal), default=0.0),
+                thermal_targets=len(thermal))
 
 
-def pick(board, specs, seed=0, log=print, cross_mm=5.0):
-    """Specs with each stage's layout chosen among its exported alternatives, and its escapes aimed, at seed time.
+def _board_trial(board, specs, seed, ground, use_physics):
+    from . import grounds, io, loop, physics, relax
+    from . import plan as planner
 
-    For each stage in turn (the others at their current choice), every alternative is loaded and seeded
-    (relax.seed: connectivity placement, its own best of four angles per body); the one with the least port length
-    plus `cross_mm` per crossing between port lines of different nets plus FAILED_MM per pin left without an escape
-    wins (_port_score). Then the escape hints
-    (direction of each net's outside pins, module frame, from the winner's seed) go into the specs, so the final load
-    draws each escape toward its net (escape.EXIT_COST). Returns (specs, report)."""
-    from . import io as _io
-    from . import relax
+    design = io.load(board, modules=specs)
+    if use_physics:
+        physics.attach(design, log=lambda _: None)
+    if ground is not None:
+        grounds.apply(design, ground, log=lambda _: None)
+    relax.seed(design, seed=seed)
+    relax.relax(design, seed=seed, iters=24, trust=8.0, final=True, _tries=False)
+    plan = planner.plan(design, rounds=4, seed=seed)
+    score = _placement_scores(design, plan)
+    poses = loop.poses(design)
+    # Feed this candidate's congested portals back into a bounded placement step.
+    if score["overflow_mm"] > 0 or score["unrouted"]:
+        relax.relax(design, plan, pushes=loop._crossing_pushes(design, plan),
+                    iters=16, seed=seed, trust=0.5, _tries=False)
+        retry = _placement_scores(design, planner.plan(design, rounds=4, seed=seed))
+        if _pick_key(retry, score) < _pick_key(score, score):
+            score = retry
+        else:
+            loop.restore(design, poses)
+    return design, score
+
+
+def _pick_key(scores, reference):
+    """Feasibility first, followed by balanced, dimensionless estimates."""
+    soft = sum(scores[k] / (scores[k] + max(floor, reference.get(k, 0)))
+               for k, floor in (("routing_mm", 1.0), ("physics", 1.0), ("loss_W", 0.001))
+               if k in scores)
+    # Thermal utilisation already uses a physical budget. Keep exceedance
+    # visible even when every other candidate also runs hot.
+    soft += max(scores["thermal"] - 1, 0) + scores.get("stage_thermal", scores["thermal"])
+    return scores.get("stage_violations", scores["violations"]), scores["violations"], scores["unrouted"], soft
+
+
+def pick(board, specs, seed=0, log=print, *, ground=None, use_physics=True, initial_poses=None):
+    """Try interface-complete variants in the board before committing their rigid geometry."""
     specs = [dict(s) for s in specs]
-    rep = []
+    report, released = [], set()
+    selected = None
     stage_ix = [i for i, s in enumerate(specs) if s.get("ext") == EXT or s.get("ports")]
-
-    def trial(cur):
-        d = _io.load(board, modules=cur)
-        relax.seed(d, seed=seed)
-        return d, _port_score(d)
     for i in stage_ix:
-        n_alt = len(specs[i].get("alternatives") or [])
-        if not n_alt:
+        spec = specs[i]
+        n_alt = len(spec.get("alternatives") or ())
+        if not n_alt and not spec.get("interface_complete"):
             continue
-        scores = []
+        candidates, rejected = [], {}
         for k in range(n_alt + 1):
             cur = list(specs)
-            cur[i] = variant(specs[i], k)
+            cur[i] = variant(spec, k)
             try:
-                _d, sc = trial(cur)
-            except Exception as e:  # noqa: BLE001 - a layout that does not load is not chosen
-                scores.append((math.inf, k, str(e)[:100]))
+                design, score = _board_trial(board, [s for j, s in enumerate(cur) if j not in released],
+                                             seed, ground, use_physics)
+                body = next((b for b in design.bodies if b.name == spec["name"]), None)
+                if body is None or ((body.stage or {}).get("interface") or {}).get("missing"):
+                    raise ValueError("module interface rejected by board import")
+            except Exception as e:  # a failed probe can't veto the other candidates
+                rejected[k] = f"{type(e).__name__}: {e}"
                 continue
-            length, cross, failed = sc.get(specs[i].get("name"), (math.inf, 0, 0))
-            # a pin without an escape is a band the planner cannot route: worse than any length
-            scores.append((length + cross_mm * cross + FAILED_MM * failed, k,
-                           dict(length=round(length, 1), cross=cross, no_escape=failed)))
-        best = min(scores, key=lambda t: t[0])
-        specs[i] = variant(specs[i], best[1])
-        rep.append(dict(stage=specs[i].get("name"), chosen=best[1], scores=[(k, v) for _s, k, v in scores]))
-        log(f"stages: {specs[i].get('name')} layout {best[1]} of {n_alt + 1} "
-            f"({', '.join(f'{k}: {v}' for _s, k, v in scores)})")
-    try:
-        d, _sc = trial(specs)
-        hints = _hints(d)
+            quotes = cur[i].get("quotes") or {}
+            if use_physics and quotes and all(q.get("quote_W") is not None for q in quotes.values()):
+                score["loss_W"] = sum(q["quote_W"] for q in quotes.values())
+            candidates.append((k, design, score))
+        feasible = [r for r in candidates if not r[2]["violations_by_stage"][spec["name"]]]
+        if spec.get("interface_complete") and not feasible:
+            released.add(i)
+            selected = None  # the previous trial still contains the released rigid geometry
+            report.append(dict(stage=spec["name"], chosen=None, rejected=rejected,
+                               reason="no placement cleared the stage footprint and copper constraints",
+                               scores=[(k, s) for k, _, s in candidates]))
+            log(f"stages: {spec['name']} released after board placement probes")
+            continue
+        if not candidates:
+            report.append(dict(stage=spec["name"], chosen=None, rejected=rejected))
+            continue
+        reference = candidates[0][2]
+        index, trial, score = min(feasible or candidates, key=lambda r: _pick_key(r[2], reference))
+        selected = trial if not score["stage_violations"] else None
+        specs[i] = variant(spec, index)
+        report.append(dict(stage=spec["name"], chosen=index, rejected=rejected,
+                           scores=[(k, s) for k, _, s in candidates]))
+        log(f"stages: {spec['name']} chose layout {index} of {n_alt + 1} after board placement and routing probes")
+
+    stage_ix = [i for i in stage_ix if i not in released]
+    if any(not specs[i].get("interface_complete") for i in stage_ix):
+        from . import io, relax
+
+        # Legacy modules can still aim fallback traces. Their copper is rebuilt
+        # at load time, so do not reuse a placement measured before that change.
+        trial = io.load(board, modules=[s for j, s in enumerate(specs) if j not in released])
+        relax.seed(trial, seed=seed)
+        hints = _hints(trial)
         for i in stage_ix:
-            h = hints.get(specs[i].get("name"))
-            if h:
-                specs[i] = dict(specs[i], escape_hint=h)
-    except Exception as e:  # noqa: BLE001 - no hints: escapes aim away from the loops only
-        rep.append(dict(hints_error=str(e)[:200]))
-    return specs, rep
+            if not specs[i].get("interface_complete") and (hint := hints.get(specs[i].get("name"))):
+                specs[i] = dict(specs[i], escape_hint=hint)
+    elif initial_poses is not None and selected is not None:
+        initial_poses.update({tuple(b.refs): (b.x, b.y, b.theta, b.side) for b in selected.bodies})
+    return [s for j, s in enumerate(specs) if j not in released], report

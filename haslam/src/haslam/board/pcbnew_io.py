@@ -431,7 +431,7 @@ def _content_order(res):
     """Work mode (haslam.budget): pcbnew's lists in the order of what they hold, not of the file (KiCad
     writes copper in UUID order, and a routed board's UUIDs are new on every import)."""
     if work_mode() and isinstance(res, dict):
-        for k in ("routing", "tracks", "vias", "zones"):
+        for k in ("routing", "tracks", "vias", "zones", "repair_fills"):
             if isinstance(res.get(k), list) and all(isinstance(r, dict) for r in res[k]):
                 res[k].sort(key=lambda r: repr(sorted((a, b) for a, b in r.items() if a != "uuid")))
     return res
@@ -575,13 +575,22 @@ def resave(path_in, path_out, timeout=None):
 
 
 # ----------------------------------------------------------------------------- routing
-def export_dsn(path, dsn_path, probes=True, timeout=None):
+def export_dsn(path, dsn_path, probes=True, timeout=None, *, fill_zones=False):
     """KiCad's Specctra DSN export of `path` (loaded with its project and design rules) to
     `dsn_path`, plus what the DSN leaves out (pcbnew_bridge.route_info): design settings,
     net classes, pads with their DSN pin ids, copper graphics, edges, zones and, with
-    `probes`, KiCad's rule engine evaluated per net and copper layer."""
+    `probes`, KiCad's rule engine evaluated per net and copper layer.
+    `fill_zones` also returns the refilled polygons as `repair_fills`, using the same board load."""
     flags = [] if probes else ["--no-probes"]
-    return _run("export-dsn", lambda out: [_abs(path), _abs(dsn_path), out, *flags], timeout, board=path)
+    if fill_zones:
+        flags.append("--fill-zones")
+    try:
+        return _run("export-dsn", lambda out: [_abs(path), _abs(dsn_path), out, *flags], timeout, board=path,
+                    refill=fill_zones)
+    finally:
+        if fill_zones:
+            # Keep the work allowance for the export and refill used by repair.
+            _charge(path, False)
 
 
 def import_ses(path, ses_path, dst_path, timeout=None):

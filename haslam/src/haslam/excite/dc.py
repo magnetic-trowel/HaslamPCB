@@ -1672,6 +1672,18 @@ def _nominal_plan(board, intent, brief):
     return bd, pl, cv
 
 
+def planned_part_heat(board, intent, brief=None):
+    """Typical sustained component dissipation from the evaluator's DC plan before routing."""
+    from .heat import part_heat, sustained_load_corner
+
+    if (intent or {}).get("schema") == "haslam.intent/1":
+        intent = intent.get("facts") or {}
+    bd, pl, cv = _nominal_plan(board, intent, brief)
+    cv = sustained_load_corner(bd, pl, intent, cv)
+    inj = injections(pl, cv, [])
+    return part_heat(bd, pl, cv, cv, inj)
+
+
 def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
     """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
     physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents

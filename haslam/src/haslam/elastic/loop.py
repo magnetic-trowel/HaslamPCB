@@ -162,7 +162,7 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, finish=None, needs=None, **_ignored):
+        decay=0.95, ground=None, finish=None, needs=None, initial_poses=None, **_ignored):
     """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
     not here; the bridge is __main__'s, on the written board)."""
@@ -178,9 +178,22 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     if deadline:
         end = min(end, deadline)
     rep = dict(rounds=[], draws=[], budget=budget)
+    body_refs = [tuple(b.refs) for b in design.bodies]
+    reuse_seed = bool(initial_poses and len(initial_poses) == len(body_refs)
+                      and set(body_refs) == initial_poses.keys())
     with clock.span("elastic.seed"):
-        relax.seed(design, seed=seed)
-        relax.relax(design, seed=seed, final=True)
+        if reuse_seed:
+            restore(design, [initial_poses[refs] for refs in body_refs])
+            if not illegal(design):
+                ph = getattr(design, "physics", None)
+                if ph is not None:
+                    ph.refresh(design)
+            else:
+                relax.relax(design, seed=seed, final=True, _tries=False)
+        else:
+            relax.seed(design, seed=seed)
+            relax.relax(design, seed=seed, final=True)
+    rep["stage_seed_reused"] = reuse_seed
     rep["stage_s"], rep["stops"] = {}, {}
     rep["stage_s"]["seed"] = clock.now() - c0
     left = max(0.0, end - clock.now())
