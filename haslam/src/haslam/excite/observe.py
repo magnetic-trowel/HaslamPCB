@@ -202,6 +202,52 @@ def radio_pins(bd, brief):
     return out
 
 
+def edge_victims(bd, nets, have):
+    """Victims derived from the circuit for nets beside a switch node that no observer watches (`have`: the nets
+    with one), for haslam.excite.evaluate.edge_coupling. A rail: each connector that takes it off the board, read at
+    its rail pad against its nearest ground pad of the same connector, the rail's driving-point impedance (its
+    decoupling) against TOL supply_digital of the rail (what an off-board load on it tolerates); an IC on the rail is
+    already a supply observer. A signal: each IC input pin on it (its circuit element "in"), at the pin against the
+    IC's ground node, against TOL reset (30 % of the IC's supply: a CMOS input's V_IL margin, JESD8). The nets'
+    impedances are the circuit's; the bounds are the TOL priors, marked prior."""
+    from .models import nearest_ground
+    out = []
+    ins = {e.name[:-3] for e in bd.circuit.elems if e.kind == "in" and e.name.endswith(":in")}
+    for net in sorted(set(nets) - set(have) - set(bd.grounds)):
+        pads = bd.pads_of.get(net, [])
+        if net in bd.rails:
+            frac, why = TOL["supply_digital"]
+            V = rail_v(bd, net, "edge victims")
+            seen = set()
+            for tok in pads:
+                ref = tok.rsplit(".", 1)[0]
+                if ref in seen or bd.part_kind.get(ref, ("",))[0] != "connector":
+                    continue
+                g = nearest_ground(bd, ref, tok)
+                if g is None:
+                    continue
+                seen.add(ref)
+                out.append(Observer(f"supply:{ref}:{net}", "supply", net, bd.net_of[g], tok, g,
+                                    bound=QT.Magnitude.bound(frac * abs(V)),
+                                    basis=f"{why} (the rail's off-board load at {ref}); {net} = {V:g} V",
+                                    meta=dict(ref=ref, rail=net, V=V, derived="edge")))
+            continue
+        for tok in pads:
+            ref = tok.rsplit(".", 1)[0]
+            nodes = bd.ic_nodes.get(ref)
+            if tok not in ins or not nodes:
+                continue
+            sup = [r for r in nodes if r != "g" and r in bd.rails]
+            if not sup:
+                continue
+            frac, why = TOL["reset"]
+            Vs = abs(rail_v(bd, sup[0], ref))
+            out.append(Observer(f"victim:input:{tok}", "victim", nodes["g"], net, None, tok, frac * Vs,
+                                f"{why}: a logic input's threshold margin; {ref} on {sup[0]} = {Vs:g} V", "prior",
+                                dict(net=net, cls="input", ref=ref, derived="edge")))
+    return out
+
+
 OBS_ID = {"victim": "pickup.peak", "supply": "supply.peak", "overshoot": "overshoot.peak", "cm": "cable_cm.v"}
 
 # copper noise on a supply above half its rail at any corner: the IC would not run, and the first-order

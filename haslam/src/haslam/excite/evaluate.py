@@ -792,7 +792,9 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
       v = C_m (V / t_v) R (1 - exp(-t_v / (R C_node))) at a node R || C_node, v = C_m (V / t_v) (R + L / t_v) at an
       inductive one (a decoupled rail at the edge band). The victims on n are its named victim pins and, on a rail,
       every IC's and module's supply observer (the rail's decoupled impedance from the circuit, read at the die:
-      cprice.victim_node). A net with no victim is listed in the notes; its share of loss.swnode still prices it.
+      cprice.victim_node). A net no observer watches gets victims derived from the circuit (observe.edge_victims: a
+      rail's off-board loads at its connectors, a signal's IC input pins). A net with none of these is listed in the
+      notes; its share of loss.swnode still prices it.
     - To ground: the switch node's capacitance to the ground nets C_g is charged through the cell's own switch, a
       current pulse C_g V / t_v rising within the edge in the hot loop, so every victim the cell's loop couples to
       magnetically sees L_ks C_g V / t_v^2 (L_ks the pair's layout inductance at the edge band, the same L the cell's
@@ -815,6 +817,9 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
             near.setdefault(a, set()).add(n)
     cval = {s.name: [{k[1]: v for k, v in cps[s.name][c].items()} for c in range(ncp)] for s in cells}
     vict = [o for o in obs if o.kind in EDGE_KINDS and o.bound]
+    # a net beside the node that no observer watches: its victims derived from the circuit (observe.edge_victims)
+    have = {(o.meta.get("net") if o.kind == "victim" else o.meta.get("rail")) for o in vict}
+    vict += O.edge_victims(bd, {n for ns in near.values() for n in ns}, have)
     out = {}
 
     def row(o, s):
