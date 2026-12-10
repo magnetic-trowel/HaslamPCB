@@ -10,6 +10,19 @@ from haslam.excite import heat as HT
 from haslam.excite.evaluate import apply_tcr
 
 
+@pytest.mark.parametrize(("power", "gain", "expected"), [(.05, .999, 50.), (.5, .99, 50.), (.001, 1.2, None)])
+def test_feedback_certifies_stability_and_accuracy_independently_of_initial_heat(power, gain, expected):
+    m = Mesh.over(0, 0, 1, 1, 1., [Layer("F.Cu", 0, .035)])
+    th = TH.Thermal(m, [], junctions=[([], 0., 1.)])
+    q = np.zeros(th.shape)
+    _, tj, _, _, info = HT.etc_solve(th, q, q, 1., pj=[power], s=[gain])
+    assert info["gain"] == pytest.approx(gain)
+    assert info["converged"] == (expected is not None)
+    assert info["runaway"] == (expected is None)
+    if expected is not None:
+        assert tj[0] == pytest.approx(expected)
+
+
 def _board():
     m = Mesh.over(0, 0, 20, 20, 1.0, [Layer("T", 1.6, 0.035, 1), Layer("B", 0, 0.035, 1)])
     m.rect(0, "PWR", 0, 0, 20, 20)

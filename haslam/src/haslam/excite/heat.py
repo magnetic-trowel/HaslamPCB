@@ -493,10 +493,8 @@ def copper_heat(net, x, shape):
     return Q
 
 
-TCR_TOL_K = 0.1         # the fixed point's stop: the last step moved no cell by more than this (the error left is about the
-                        # loop gain times it: on the 14 thermal problem boards g <= 0.002, so one step usually suffices)
+TCR_TOL_K = 0.1         # maximum temperature error left at a certified steady state
 TCR_MAX_IT = 40
-TCR_RUNAWAY_GAIN = 0.98  # a loop gain this close to 1 that has not converged: no steady state (thermal runaway)
 
 
 def tcr_solve(th, Qp, Qc0, a0, t_sinks=None, tol=TCR_TOL_K, max_it=TCR_MAX_IT):
@@ -511,39 +509,62 @@ def etc_solve(th, Qp, Qc0, a0, t_sinks=None, pj=None, s=None, tol=TCR_TOL_K, max
     current pattern (its redistribution toward cooler parallel copper, a stabilizing second-order effect, is left
     out). Each junction's heat (th's junction nodes) is pj at the ambient plus s (W/K) times its own rise: a switch's
     conduction loss through R_on(T), an inductor winding's through its copper's TCR.
-    Picard iteration (T, T_J) <- th.solve_j(Qp + Qc(T), pj + s T_J): its increments shrink by the loop gain g, the
-    spectral radius of the network's thermal resistance times the loss's temperature slopes. g >= 1 has no fixed
-    point: losses rise with temperature faster than the board sheds the heat (thermal-physics.md, 'TCR feedback':
-    dT = dT0 / (1 - alpha dT0) for one conductor; for a switch, alpha_Ron R_th P_cond >= 1).
+    Bound the loop gain independently of the initial temperatures. For a stable network, a weighted
+    residual bound certifies the solution, including close to unity loop gain.
     Returns (T, T_J, Qc, junction heat, dict(iters, gain, converged, runaway, dT, dTJ))."""
-    ALPHA_CU = MAT.ALPHA_CU
-    nj = len(getattr(th, "junctions", ()) or ())
+    nj = len(th.junctions)
     pj = np.zeros(nj) if pj is None else np.asarray(pj, float)
     s = np.zeros(nj) if s is None else np.asarray(s, float)
-    T, TJ = th.solve_j(Qp + a0 * Qc0, pj, t_sinks)
-    T0, TJ0 = T, TJ
+    Qc0 = np.where(th.substrate, Qc0, 0.0)
+    d = MAT.ALPHA_CU * Qc0
+    T0, TJ0 = th.solve_j(Qp + a0 * Qc0, pj, t_sinks)
+    T, TJ = T0, TJ0
 
-    def out(it, g, conv, run):
-        return (T, TJ, Qc0 * (a0 + ALPHA_CU * T), pj + s * TJ,
-                dict(iters=it, gain=g, converged=conv, runaway=run, dT=float(np.max(T - T0)),
-                     dTJ=float(np.max(TJ - TJ0)) if nj else 0.0))
-    if not np.any(Qc0) and not np.any(s):
+    def out(it, gain, converged, runaway):
+        return (T, TJ, a0 * Qc0 + d * T, pj + s * TJ,
+                dict(iters=it, gain=gain, converged=converged, runaway=runaway,
+                     dT=float(np.max(T - T0)), dTJ=float(np.max(TJ - TJ0)) if nj else 0.0))
+
+    if not np.any(d) and not np.any(s):
         return out(0, 0.0, True, False)
-    prev, g, it = None, 0.0, 0
+
+    def largest(a, b):
+        return float(np.maximum(np.max(np.abs(a)), np.max(np.abs(b)) if nj else 0.0))
+
+    abs_s = np.abs(s)
+    nonnegative = np.all(s >= 0)
+    weight, weight_j = np.ones(T.shape), np.ones(TJ.shape)
+    gain, it = 0.0, 0
     for it in range(1, max_it + 1):
-        Tn, TJn = th.solve_j(Qp + Qc0 * (a0 + ALPHA_CU * T), pj + s * TJ, t_sinks)
-        d = float(np.max(np.abs(Tn - T)))
-        if nj:
-            d = max(d, float(np.max(np.abs(TJn - TJ))))
-        if prev:
-            g = d / prev
-        T, TJ = Tn, TJn
-        if d < tol:
-            return out(it, g, True, False)
-        if not np.isfinite(d) or (it >= 3 and g >= 1.0):
+        image, image_j = th.solve_j(d * weight, abs_s * weight_j)
+        # A^-1 D is similar on the heated nodes to the symmetric D^1/2 A^-1 D^1/2.
+        # The Rayleigh quotient is a lower bound. The weighted infinity norm is an upper bound.
+        bound = largest(image / weight, image_j / weight_j) * (1 + 1e-8)
+        if not np.isfinite(bound):
             break
-        prev = d
-    return out(it, g, False, bool(not np.isfinite(g) or g >= TCR_RUNAWAY_GAIN))
+        dw, sw = d * weight, abs_s * weight_j
+        gain = float((np.sum(dw * image) + np.sum(sw * image_j)) /
+                     (np.sum(dw * weight) + np.sum(sw * weight_j)))
+        if not np.isfinite(gain):
+            return out(it, 0.0, False, False)
+        if nonnegative and gain > 1 + 1e-8:
+            return out(it, gain, False, True)
+        if bound < 1:
+            weight_scale = largest(weight, weight_j)
+            error = largest(T0 / weight, TJ0 / weight_j) * weight_scale * bound / (1 - bound)
+            if error <= tol:
+                return out(it, gain, True, False)
+            # Solve for the correction so the original boundary temperatures remain in T0.
+            dt, dtj = th.solve_shifted(d * T0, s * TJ0, d_cells=d, d_j=s)
+            T, TJ = T0 + dt, TJ0 + dtj
+            rt, rj = th.solve_j(d * T, s * TJ)
+            residual = largest((rt - dt) / weight, (rj - dtj) / weight_j)
+            error = residual * weight_scale / (1 - bound)
+            return out(it, gain, error <= tol, False)
+        scale = largest(image, image_j)
+        weight = np.where(image > 0, np.maximum(image / scale, 1e-12), 1.0)
+        weight_j = np.where(image_j > 0, np.maximum(image_j / scale, 1e-12), 1.0)
+    return out(it, gain, False, False)
 
 
 def _net_factors(m, Qc, Qc0):
@@ -637,6 +658,21 @@ def sustained_load_corner(bd, dcp, intent, corner):
     return sustained
 
 
+def _substrate_mask(m, board):
+    from shapely.ops import unary_union
+    from haslam.board import transform
+    from haslam.place.legalize import hole_shape
+
+    outline = unary_union(getattr(board, "outline", None) or [])
+    active = np.ones(m.lab.shape[1:], bool) if outline.is_empty else m.cells_in(outline)
+    for fp in board.footprints:
+        for p in fp.pads:
+            if p.kind == "np_thru_hole" and p.drill:
+                hole = transform.place_geom(hole_shape(p), fp.x, fp.y, fp.rot, fp.side)
+                active &= ~m.cells_in(hole)
+    return active
+
+
 def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent=None, ac_parts=None,
              log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None):
     """Thermal harms per part at every corner, added into the per-corner totals. ac_parts: {ref: [W per
@@ -716,11 +752,17 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         notes.append("thermal: the DC flow does not close in the copper; temperatures not computed")
         return []
     gaps = list(b.stackup.gaps) if len(b.stackup.gaps) == len(m.layers) - 1 else [1.6 / max(len(m.layers) - 1, 1)] * (len(m.layers) - 1)
+    substrate = _substrate_mask(m, b)
+    if not substrate.any():
+        notes.append("thermal: no substrate cells resolved; temperatures not computed")
+        if tcr_out is not None:
+            tcr_out["incomplete"] = True
+        return []
     kinds = {e.name: e.kind for e in bd.circuit.elems}
     pads_of = {}
     for t, cells in m.terminals.items():
         ref = t.rsplit(".", 1)[0]
-        pads_of.setdefault(ref, []).extend(cells)
+        pads_of.setdefault(ref, []).extend((l, j, i) for l, j, i in cells if substrate[j, i])
     # heat sinks under a region of a face: their cells, on that face's layer
     L_, ny, nx = m.lab.shape
     names = [getattr(l, "name", "") for l in m.layers]
@@ -739,6 +781,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             mask[max(j0, 0):max(j1 + 1, 0), max(i0, 0):max(i1 + 1, 0)] = True
         else:
             mask[:] = True
+        mask &= substrate
         if mask.any() and ((f"heat:sink{k}", "G_W_K") in hc[0] or (f"heat:sink{k}", "h_W_m2K") in hc[0]):
             # the sink's temperature in C: 0 C or below is a temperature too (_rng takes positive values only, and a
             # chilled plate at 0 C or -10 C fell back to ambient)
@@ -783,7 +826,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     for c in range(ncp):
         val = hc[c]
         V, info = res[c]
-        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape)       # I^2 R at T_REF_C
+        Qc0 = copper_heat(info["net"], info["x"], m.lab.shape) * substrate       # I^2 R at T_REF_C
         lc, ts = {}, {}
         heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc,
                          tsens=ts)
@@ -817,6 +860,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             out.append((1.0 / max(R, 1e-6), ga))
         return out
     th_cache = {}
+    complete = True
+    typical_power = {}
     extra = [0.0] * ncp           # the parts' loss at their junction temperature over the same at ambient (W)
     for c in range(ncp):
         val = hc[c]
@@ -835,7 +880,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         # one factorization, at the first corner (the typical point); every other corner's cooling and junction links
         # differ by a small symmetric change and are solved on it by preconditioned CG
         if "base" not in th_cache:
-            th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links,
+            th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links, substrate=substrate,
                                           junctions=[(pads_of[r], G, Ga) for r, (G, Ga) in zip(jrefs, jl)])
         th = th_cache["base"] if c == 0 else th_cache["base"].variant(h=h, sinks=sinks, junctions=jl)
         Qc0, heat, lc, ts = per[c]
@@ -852,6 +897,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                     Pj[jk[r]] += w * a * (Tamb - tr)
         a0 = 1.0 + MAT.ALPHA_CU * (Tamb - MAT.T_REF_C)
         T, TJ, Qc, Pjt, tcr = etc_solve(th, np.zeros(m.lab.shape), Qc0, a0, t_sinks, pj=Pj, s=S)
+        complete &= tcr["converged"]
         if c == 0 and _CAPTURE.get("on"):
             _CAPTURE.update(th=th, T=T, TJ=TJ, S=S, jrefs=list(jrefs), Qc0=Qc0, m=m, converged=tcr["converged"])
         for r, lst in ts.items():
@@ -861,10 +907,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             Lp.setdefault(r, [0.0] * ncp)[c] = lc.get(r, 0.0) + hot
             La.setdefault(r, [0.0] * ncp)[c] = lc.get(r, 0.0) + amb
             extra[c] += hot - amb
-        if c == 0 and power_out is not None:
-            power_out.update(heat)
-            for r, k in jk.items():
-                power_out[r] = float(Pjt[k])
+        if c == 0:
+            typical_power = {**heat, **{r: float(Pjt[k]) for r, k in jk.items()}}
         if tcr_out is not None:
             q0 = float(Qc0.sum())
             tcr_out.setdefault("factor", [1.0] * ncp)[c] = float(Qc.sum()) / q0 if q0 > 0 else a0
@@ -888,6 +932,16 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             U.setdefault(ref, [0.0] * ncp)[c] = dT / max(Tmax - Tamb, 1.0)
             Tj.setdefault(ref, [0.0] * ncp)[c] = Tamb + dT
             Rj.setdefault(ref, [0.0] * ncp)[c] = max(dT, 0.0)
+    if not complete:
+        notes.append("thermal: at least one corner has no certified steady-state temperature; thermal observations withheld")
+        if tcr_out is not None:
+            tcr_out["incomplete"] = True
+            for r in tcr_out.get("runaway", []):
+                why = "runaway" if r["runaway"] else "stability or accuracy unresolved"
+                notes.append(f"thermal: {why} at corner {r['corner']} (loop gain estimate {r['gain']})")
+        return []
+    if power_out is not None:
+        power_out.update(typical_power)
     if tcr_out is not None:
         tcr_out["part_extra_W"] = extra
     rows = []
@@ -936,10 +990,6 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             notes.append(f"thermal: part losses at their junction temperature (switch R_on(T), inductor winding copper TCR, "
                          f"fixed point): +{ex[0] * 1e3:.2f} mW over the same parts at ambient at the typical corner, "
                          f"+{max(ex) * 1e3:.2f} mW at the worst")
-        for r in tcr_out.get("runaway", []):
-            notes.append(f"thermal: {'RUNAWAY' if r['runaway'] else 'not converged'} at corner {r['corner']}: electro-thermal loop gain "
-                         f"{r['gain']} (no steady state at >= {TCR_RUNAWAY_GAIN}), {r['T_max_C']} C and rising; hottest copper "
-                         f"on {', '.join(r['nets'])}; hottest parts {', '.join(r.get('parts') or [])}")
     log(f"thermal: {len(U)} dissipating parts, {ncp} corners in {time.time() - t0:.1f}s")
     return rows
 
