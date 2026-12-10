@@ -12,16 +12,21 @@ import search as S  # noqa: E402
 OBJ = ["watts", "emission", "resources", "margin"]      # the parity study's objectives
 
 
+def _elastic_stage_synth():
+    path = Path(__file__).resolve().parents[2] / "tools/research/elastic/stage_synth.py"
+    spec = spec_from_file_location("stage_synth", path)
+    stage = module_from_spec(spec)
+    spec.loader.exec_module(stage)
+    return stage
+
+
 def test_stage_quotes_share_one_refill_with_separate_cell_facts(monkeypatch, tmp_path):
     from haslam.board import kicad_file
     from haslam.circuit import brief
     from haslam.route import critical_recheck
     from haslam.stage import alone
 
-    path = Path(__file__).resolve().parents[2] / "tools/research/elastic/stage_synth.py"
-    spec = spec_from_file_location("stage_synth", path)
-    stage = module_from_spec(spec)
-    spec.loader.exec_module(stage)
+    stage = _elastic_stage_synth()
     board, refills, quotes = object(), [], []
     copper = {}
     cells = [{"id": "first"}, {"id": "second"}]
@@ -43,6 +48,53 @@ def test_stage_quotes_share_one_refill_with_separate_cell_facts(monkeypatch, tmp
     assert list(stage.measured_quotes(pcb, ["first", "second"], None, "drc")) == ["first", "second"]
     assert refills == [pcb]
     assert quotes == [("first", "first", board, copper), ("second", "second", board, copper)]
+
+
+def test_stage_trial_dedup_uses_realized_poses_and_copper_settings(monkeypatch):
+    stage = _elastic_stage_synth()
+    cell = {"id": "cell"}
+    knobs = [dict(ind_dir=direction, n_vias=vias) for direction, vias in ((0, 12), (1, 12), (2, 12), (0, 8))]
+    args = [("input", cell, k, f"trial-{i}", {}, None, "reference", {}, False)
+            for i, k in enumerate(knobs)]
+
+    def placement(_board, _cell, _info, k, _fills, _facts):
+        return {"L1": (3.0, 4.0, 0.0, "B" if k["ind_dir"] == 2 else "F")}, {"unplaced": []}
+
+    monkeypatch.setattr(S, "trial_placement", placement)
+    unique, aliases = stage._trial_jobs(None, None, args, {})
+    assert list(unique) == [0, 2, 3]
+    assert aliases == {1: 0}
+
+
+def test_interface_checks_reuse_exact_snapshots_and_invalidate_on_rule_change(tmp_path, monkeypatch):
+    from haslam.stage import interface
+
+    drcs, refills = [], []
+
+    def check(board, report):
+        drcs.append(board)
+        Path(report).write_text("{}")
+        return {"source": board.name, "violations": [], "unconnected_items": []}
+
+    def refill(board):
+        refills.append(board)
+        return {}
+
+    monkeypatch.setattr(interface.drc, "run", check)
+    monkeypatch.setattr(interface, "fills_of", refill)
+    checks = interface.InterfaceChecks()
+    a, b = (tmp_path / f"{stem}.kicad_pcb" for stem in ("a", "b"))
+    for p in (a, b):
+        p.write_text("(kicad_pcb)")
+        p.with_suffix(".kicad_dru").write_text("rules")
+    assert checks.core_drc(a, a.with_suffix(".json")) == checks.core_drc(b, b.with_suffix(".json"))
+    assert '"source": "b.kicad_pcb"' in b.with_suffix(".json").read_text()
+    assert checks.fills(a) is checks.fills(b)
+    assert len(drcs) == len(refills) == 1
+    b.with_suffix(".kicad_dru").write_text("other rules")
+    checks.core_drc(b, b.with_suffix(".json"))
+    assert checks.fills(a) is not checks.fills(b)
+    assert len(drcs) == len(refills) == 2
 
 
 def test_margin_is_the_binding_limit_against_the_yardstick():

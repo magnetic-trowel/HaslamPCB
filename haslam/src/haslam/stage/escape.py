@@ -366,20 +366,24 @@ def _grid3(ok_t, ok_v, cost, via_cost):
     """Graph over (layer, pixel): 8-connected within a layer (an edge weighs its length times the mean of `cost`
     [layer] over its pixels), layers joined at via sites (weight via_cost times the pixel's larger cost). Returns (csr, offsets, idx per
     layer, flat per layer)."""
-    from scipy.sparse import bmat, coo_matrix
+    from scipy.sparse import coo_matrix
     from .copper import _graph
     layers = list(ok_t)
-    Gs, idxs, flats, offs = [], [], [], [0]
+    rows, cols, ws, idxs, flats, offs = [], [], [], [], [], [0]
     for l in layers:
         G, flat, idx = _graph(ok_t[l], cost[l])
-        Gs.append(G)
+        edges = G.tocoo(copy=False)
+        end = offs[-1] + len(flat)
+        dtype = np.int64 if end > np.iinfo(np.int32).max else edges.row.dtype
+        rows.append(np.add(edges.row, offs[-1], dtype=dtype))
+        cols.append(np.add(edges.col, offs[-1], dtype=dtype))
+        ws.append(edges.data)
         idxs.append(idx)
         flats.append(flat)
-        offs.append(offs[-1] + len(flat))
+        offs.append(end)
     n = offs[-1]
-    G = bmat([[Gs[i] if i == j else None for j in range(len(layers))] for i in range(len(layers))], format="coo") \
-        if n else coo_matrix((0, 0))
-    rows, cols, ws = [G.row], [G.col], [G.data]
+    if not n:
+        return coo_matrix((0, 0)).tocsr(), offs, idxs, flats
     if ok_v is not None:
         for i in range(len(layers)):
             for j in range(i + 1, len(layers)):
@@ -391,6 +395,20 @@ def _grid3(ok_t, ok_v, cost, via_cost):
                 ws += [wv, wv]
     G = coo_matrix((np.concatenate(ws), (np.concatenate(rows), np.concatenate(cols))), shape=(n, n)).tocsr()
     return G, offs, idxs, flats
+
+
+def _approach_cost(targets, offsets, flats, raster, center, hint):
+    """Extra exit cost in target order, using flat raster indices in bulk."""
+    layer = np.searchsorted(offsets, targets, side="right") - 1
+    cells = np.empty_like(targets)
+    for i, flat in enumerate(flats):
+        on_layer = layer == i
+        cells[on_layer] = flat[targets[on_layer] - offsets[i]]
+    iy, ix = np.divmod(cells, raster.nx)
+    x = raster.x0 + (ix + 0.5) * raster.h - center[0]
+    y = raster.y0 + (iy + 0.5) * raster.h - center[1]
+    projected = x * hint[0] + y * hint[1]
+    return 2 * (projected.max() - projected) / raster.h
 
 
 def layer_height(board, layer):
@@ -613,12 +631,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         if goals and goals[-1][0] == "exit" and (hint := (approach or {}).get(net)):
             targets = goals[-1][1]
             if len(targets):
-                cx, cy = R.centroid.coords[0]
-                rows = np.array([where(k)[1:] for k in targets])
-                x = Rr.x0 + (rows[:, 1] + 0.5) * grid - cx
-                y = Rr.y0 + (rows[:, 0] + 0.5) * grid - cy
-                projected = x * hint[0] + y * hint[1]
-                exit_cost = 2 * (projected.max() - projected) / grid
+                exit_cost = _approach_cost(targets, offs, flats, Rr, R.centroid.coords[0], hint)
         tracks, vias = [], []
         while goals and len(tree):
             dist, pred, _s = dijkstra(G, directed=False, indices=tree, min_only=True, return_predecessors=True)

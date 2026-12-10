@@ -282,17 +282,62 @@ def knob_sets(n, seed):
     return out
 
 
-def _trial(args):
-    """search.trial_stage, its record also kept as rec.json in the trial's work dir (the synthesis record with the
-    lanes: check.py of the stage session reads it)."""
-    import search as SR
-    r = SR.trial_stage(args)
+def _record_trial(args, r):
     try:
         Path(args[3]).mkdir(parents=True, exist_ok=True)
         (Path(args[3]) / "rec.json").write_text(json.dumps(r, default=str))
-    except Exception:  # noqa: BLE001 - the record file is a convenience
+    except OSError:  # the record file is a convenience
         pass
     return r
+
+
+def _trial(job):
+    """search.trial_stage, its record also kept as rec.json in the trial's work dir (the synthesis record with the
+    lanes: check.py of the stage session reads it)."""
+    import search as SR
+    args, placement = job
+    return _record_trial(args, SR.trial_stage(args, placement=placement))
+
+
+def _trial_jobs(board, info, args_list, fills):
+    """Group pose-equivalent trials of one cell, board and operating context."""
+    import search as SR
+    from haslam.stage.cells import KNOBS
+
+    jobs, aliases, first = {}, {}, {}
+    for i, args in enumerate(args_list):
+        knobs = args[2]
+        try:
+            placement = SR.trial_placement(board, args[1], info, knobs, fills, args[7])
+        except Exception:
+            # Let the normal worker report the error in its trial record.
+            placement = None
+        if placement and not placement[1]["unplaced"]:
+            # Only the placement phase reads C.KNOBS in this grouped (fixed outline) search.
+            # Keep every downstream setting, including copper rules, even if it seems inactive.
+            key = json.dumps((placement[0], {k: v for k, v in knobs.items() if k not in KNOBS}),
+                             sort_keys=True)
+            if key in first:
+                aliases[i] = first[key]
+                continue
+            first[key] = i
+        jobs[i] = args, placement
+    return jobs, aliases
+
+
+def _run_trial_jobs(jobs, n_workers):
+    if n_workers > 1 and len(jobs) > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        from concurrent.futures.process import BrokenProcessPool
+        results = {}
+        try:
+            with ProcessPoolExecutor(max_workers=n_workers) as pool:
+                for i, result in zip(jobs, pool.map(_trial, jobs.values())):
+                    results[i] = result
+        except BrokenProcessPool:
+            results.update((i, _trial(job)) for i, job in jobs.items() if i not in results)
+        return results
+    return {i: _trial(job) for i, job in jobs.items()}
 
 
 def zone_blocks(path, prefixes):
@@ -350,6 +395,7 @@ def run_cell(src, cell, work, n, seed, jobs, facts, restore=(), escapes=None):
     from haslam.circuit.brief import build
     from haslam.route import drc
     from haslam.stage import alone as AL
+    from haslam.stage.copper import stage_info
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     b = load(str(src))
@@ -369,19 +415,20 @@ def run_cell(src, cell, work, n, seed, jobs, facts, restore=(), escapes=None):
         (work / "escapes.json").write_text(json.dumps(escapes, indent=1))
     jl = [(str(src), c2, k, str(work / f"t{i}"), ref, None, str(work / "ref.drc.json"), f2, False)
           for i, k in enumerate(ks)]
-    if jobs > 1:
-        from concurrent.futures import ProcessPoolExecutor
-        from concurrent.futures.process import BrokenProcessPool
-        try:
-            with ProcessPoolExecutor(max_workers=jobs) as pool:
-                recs = list(pool.map(_trial, jl))
-        except BrokenProcessPool:       # a worker died (a KiCad subprocess crash took it down): again, one at a time
-            recs = [_trial(a) for a in jl]
-    else:
-        recs = [_trial(a) for a in jl]
+    b = load(str(src))    # DRC may have rewritten the copper in canonical order.
+    unique, aliases = _trial_jobs(b, stage_info(b, c2), jl, SR._fills(str(src)))
+    records = _run_trial_jobs(unique, jobs)
+    failed_aliases = {i: (jl[i], None) for i, first in aliases.items()
+                      if records[first].get("error") or not records[first].get("board")}
+    records.update(_run_trial_jobs(failed_aliases, jobs))
+    for i, first in aliases.items():
+        if i not in records:
+            records[i] = _record_trial(jl[i], dict(records[first], knobs=jl[i][2], stage_s=0.0,
+                                                  duplicate_of=first))
+    recs = [records[i] for i in range(len(jl))]
     for i, r in enumerate(recs):
         r["trial"] = i
-        if restore and r.get("board") and not r.get("error"):
+        if restore and "duplicate_of" not in r and r.get("board") and not r.get("error"):
             from p2_stage import drc_counts
             r["restored_zones"] = restore_zones(r["board"], restore)
             if r["restored_zones"]:
@@ -392,11 +439,12 @@ def run_cell(src, cell, work, n, seed, jobs, facts, restore=(), escapes=None):
                 r["drc_path"] = str(Path(r["board"]).with_suffix(".drc2.json"))
                 if r["drc_excess"] == 0 and r.get("quote_W") is None:
                     quote(r, c2, f2)
-    ok = [r for r in recs if r.get("drc_excess") == 0 and r.get("quote_W") is not None and not r.get("error")]
+    unique_recs = [r for r in recs if "duplicate_of" not in r]
+    ok = [r for r in unique_recs if r.get("drc_excess") == 0 and r.get("quote_W") is not None and not r.get("error")]
     if escapes is not None:
         # A partially assembled converter can still have opens at the next
         # cell's terminals. Keep a bounded set for strict grouped closure.
-        ok.extend(r for r in recs if r not in ok and r.get("board") and not r.get("error")
+        ok.extend(r for r in unique_recs if r not in ok and r.get("board") and not r.get("error")
                   and r.get("drc") and not r["drc"].get("new_errors"))
     ok.sort(key=lambda r: (r["drc_excess"], sum(len(e.get("walled") or ()) for e in r.get("escapes") or ()),
                            r["quote_W"] if r.get("quote_W") is not None else math.inf,
@@ -428,7 +476,7 @@ def boundary_currents(full, refs, nets, facts):
     return {n: round(abs(v), 6) for n, v in out.items()}
 
 
-def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts=None, interface=None):
+def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts=None, interface=None, *, fills=None):
     """The module of the stage on `board_path` (several cells, one anchor) in the anchor's library frame. `synth`:
     the synthesis record of the last cell's picked trial (its escapes and channels): the ports are then
     haslam.stage.macro.module_ports' ("edge" and "lane") and the lanes are the module's (module docstring)."""
@@ -469,7 +517,8 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
                 roles.setdefault(info[k], k if len(cells) == 1 else f"{k}:{c['id']}")
     # copper: KiCad's fill of the stage's zones (what the quote judged; a zone outline is larger than its copper),
     # and the stage nets' tracks; written back as zones of the same outline
-    fills = fills_of(str(board_path))
+    if fills is None:
+        fills = fills_of(str(board_path))
     zone_names = {}
     for z in b.zones:
         if (z.name or "").startswith(STAGE_ZONE_PREFIX):
@@ -670,7 +719,7 @@ def _exposed_point(cu, body_all, near, step=0.1):
     return (best[1], True) if best else ((least[1], False) if least else None)
 
 
-def measured_quotes(path, ids, facts, report, baseline=()):
+def measured_quotes(path, ids, facts, report, baseline=(), *, fills=None):
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     from haslam.route.critical_recheck import fills_of
@@ -679,7 +728,8 @@ def measured_quotes(path, ids, facts, report, baseline=()):
     board = load(str(path))
     found = {s["id"]: s for s in build(board, facts=False)["structures"]}
     # Each cell has its own port facts, but the KiCad copper is common to all cells.
-    fills = fills_of(path) if len(ids) > 1 else None
+    if fills is None and len(ids) > 1:
+        fills = fills_of(path)
     out = {}
     for cid in ids:
         cell = found[cid]
@@ -747,11 +797,13 @@ def stage_heat(terms, board_poses, candidate, anchor_ref):
 
 
 def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=(), approaches=(), policy_hint=None,
-                    copper_alternatives=None):
+                    copper_alternatives=None, *, checks=None):
     """Keep the lowest observed worst-cell loss increase among physically closed interface trials."""
     from haslam.board.kicad_file import load
     from haslam.route.critical_write import seeded_uuids, uuid_seed
-    from haslam.stage.interface import recover_copper, reserve
+    from haslam.stage.interface import InterfaceChecks, recover_copper, reserve
+
+    checks = checks if checks is not None else InterfaceChecks()
 
     ids = [c["id"] for c in cells]
     members = {f.ref for f in load(str(core)).footprints}
@@ -777,7 +829,7 @@ def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=
         try:
             with seeded_uuids(seed):
                 lanes = reserve(core, path, cells, full, currents=currents, victims=victims,
-                                planned=(synth or {}).get("channels"), **policy)
+                                planned=(synth or {}).get("channels"), checks=checks, **policy)
         except ValueError as exc:
             attempt["error"] = str(exc)
             continue
@@ -788,8 +840,8 @@ def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=
             try:
                 if recover:
                     with seeded_uuids(uuid_seed(seed, "recovery")):
-                        recover_copper(core, path, candidate, cells, lanes, currents)
-                q = measured_quotes(candidate, ids, facts, report, baseline=quotes)
+                        recover_copper(core, path, candidate, cells, lanes, currents, checks=checks)
+                q = measured_quotes(candidate, ids, facts, report, baseline=quotes, fills=checks.fills(candidate))
                 ratio = max(q[c]["quote_W"] / max(quotes[c].get("quote_W") or q[c]["quote_W"], 1e-9) for c in ids)
                 row["worst_loss_ratio"] = ratio
                 score = (ratio, sum(v["quote_W"] for v in q.values()))
@@ -806,7 +858,7 @@ def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=
         raise ValueError(f"no complete stage interface: {attempts}")
     def emit(candidate):
         _, path, lanes, q, policy = candidate
-        module = export(path, cells, q, 1.0, outside_of=full, interface=lanes)
+        module = export(path, cells, q, 1.0, outside_of=full, interface=lanes, fills=checks.fills(path))
         module.update(interface_trials=attempts, interface_policy=policy, core_quotes=quotes)
         return module, path
 
@@ -815,10 +867,12 @@ def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=
     return emit(picked)
 
 
-def finish_candidates(core, cells, quotes, full, facts, work, limit, poses, synth=None, victims=()):
+def finish_candidates(core, cells, quotes, full, facts, work, limit, poses, synth=None, victims=(), *, checks=None):
     """Evaluate a neutral interface and independent approach hypotheses on the same core."""
     from haslam.board.kicad_file import load
+    from haslam.stage.interface import InterfaceChecks
 
+    checks = checks if checks is not None else InterfaceChecks()
     aim = approaches(full, load(str(core)), cells, poses)
     completed, failures, seen, fallback = [], [], set(), []
     policy, aims = None, [()]
@@ -830,7 +884,8 @@ def finish_candidates(core, cells, quotes, full, facts, work, limit, poses, synt
         try:
             spec, path = complete_export(core, cells, quotes, full, facts, candidate_work,
                                          synth=synth, victims=victims, approaches=hints, policy_hint=policy,
-                                         copper_alternatives=fallback if index == 0 and limit > 1 else None)
+                                         copper_alternatives=fallback if index == 0 and limit > 1 else None,
+                                         checks=checks)
         except ValueError as exc:
             failures.append(str(exc))
             continue
@@ -1027,6 +1082,7 @@ def main(argv=None):
                     observed = {r["trial"]: dict(parent=parent, trial=r["trial"], drc_excess=r.get("drc_excess"),
                                                 quote=r.get("quote"), quote_W=r.get("quote_W"),
                                                 error=r.get("error"), unplaced=r.get("unplaced"),
+                                                **({"duplicate_of": r["duplicate_of"]} if "duplicate_of" in r else {}),
                                                 escapes=[(e.get("net"), e.get("status")) for e in r.get("escapes") or []])
                                 for r in records}
                     trials[cell["id"]].extend(observed.values())

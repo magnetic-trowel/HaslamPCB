@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Reserve and verify a grouped stage's external connections on its actual copper."""
 from collections import defaultdict
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -20,10 +21,52 @@ from . import alone, escape
 from .copper import _track_geom, net_clearance, stage_info
 
 
+class InterfaceChecks:
+    """Reuse KiCad results within a converter search, for identical board and project inputs."""
+
+    def __init__(self):
+        self._cores = {}
+        self._fills = {}
+
+    @staticmethod
+    def _key(board):
+        from haslam.route.stepcache import kicad_inputs
+
+        # Include project and library inputs, even when the board was copied to another work directory.
+        board = Path(board)
+        inputs = [*kicad_inputs(board), board.with_suffix(".kicad_prl"), board.parent / "sym-lib-table"]
+        # Relative library references resolve in the project's directory.
+        parent = board.parent.resolve() if any((board.parent / name).is_file()
+                                                for name in ("fp-lib-table", "sym-lib-table")) else None
+        return (parent, *(hashlib.sha256(p.read_bytes()).digest() if p.is_file() else None for p in inputs))
+
+    def core_drc(self, board, report):
+        from haslam import budget
+
+        if budget.work_mode():
+            drc.canonical_copper_order(board)
+        key = self._key(board)
+        if key not in self._cores:
+            self._cores[key] = drc.run(board, report)
+        else:
+            cached = dict(self._cores[key])
+            if cached.get("source"):
+                cached["source"] = Path(board).name
+            Path(report).write_text(json.dumps(cached, indent=2))
+        return drc.summary(self._cores[key])
+
+    def fills(self, board):
+        key = self._key(board)
+        if key not in self._fills:
+            self._fills[key] = fills_of(str(board))
+        return self._fills[key]
+
+
 def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fill=False, reroute=False,
-            protect=0.75, planned=None, price_copper=False, shared_perimeter=False, approach=None):
+            protect=0.75, planned=None, price_copper=False, shared_perimeter=False, approach=None, *, checks=None):
     """Add routes to the module boundary without spending the tested stage copper."""
     src, dst = Path(src), Path(dst)
+    checks = checks if checks is not None else InterfaceChecks()
     critical_write.stage(src, dst.parent, dst.stem)
     b = load(str(dst))
     infos = [stage_info(b, c) for c in cells]
@@ -32,8 +75,7 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
     if refs != {fp.ref for fp in b.footprints}:
         raise ValueError("interface reservation needs an isolated stage board")
     external = {p.net for fp in full.footprints if fp.ref not in refs for p in fp.pads if p.net}
-    checked = drc.run(dst, dst.with_suffix(".core-drc.json"))
-    before = drc.summary(checked)
+    before = checks.core_drc(dst, dst.with_suffix(".core-drc.json"))
     if planned and not before["errors"] and before["unconnected"]:
         # Earlier synthesis trials reserve room for channels. Materialize those tracks before checking the
         # complete core. A disconnected core cannot be treated as a source of already connected copper.
@@ -45,7 +87,7 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
         b = load(str(dst))
     if before["errors"] or before["unconnected"]:
         raise ValueError(f"stage core must be connected and DRC-clean before reserving exits ({before})")
-    fills = fills_of(str(dst))
+    fills = checks.fills(dst)
     switch = {i["sw"] for i in infos}
     movable = set()
     if reroute:
@@ -112,7 +154,7 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
         after = _reconnect(dst, report, after)
     if after["errors"] or after["unconnected"]:
         raise ValueError(f"stage interface failed KiCad refill and DRC ({after})")
-    _verify_ports(dst, channels["nets"])
+    _verify_ports(dst, channels["nets"], fills=checks.fills(dst))
     return channels
 
 
@@ -122,10 +164,11 @@ def _write_channels(board, channels):
                                 vias=[(*v, critical_write.new_uuid(), False) for v in channels.get("vias", [])])
 
 
-def _verify_ports(board, ports):
+def _verify_ports(board, ports, *, fills=None):
     """Check connectivity to the actual trace/via endpoint, including every external pad of its net."""
     b = load(str(board))
-    fills = fills_of(str(board))
+    if fills is None:
+        fills = fills_of(str(board))
     routed = RoutedBoard(b, fills, brief={})
     items = [g for layers in fills.values() for polys in layers.values() for g in polys]
     items.extend(_track_geom(t) for t in b.tracks)
@@ -183,7 +226,7 @@ def _conflicts(board, channels, movable):
     return tracks | vias
 
 
-def recover_copper(core, closed, dst, cells, channels, currents):
+def recover_copper(core, closed, dst, cells, channels, currents, *, checks=None):
     """Offer local rail spreading and a nearby return. Connectivity and loss still decide whether to keep it."""
     b = load(str(closed))
     original = {t.uuid for t in load(str(core)).tracks}
@@ -244,7 +287,7 @@ def recover_copper(core, closed, dst, cells, channels, currents):
     verdict = drc.summary(drc.run(dst, report))
     if verdict["errors"] or verdict["unconnected"]:
         raise ValueError(f"local copper recovery failed KiCad refill and DRC ({verdict})")
-    _verify_ports(dst, channels["nets"])
+    _verify_ports(dst, channels["nets"], fills=None if checks is None else checks.fills(dst))
     return report
 
 
@@ -261,9 +304,9 @@ def _reconnect(board, report, best):
             shutil.copy2(src, trial.with_suffix(suffix))
     deadline = budget.now() + 100
     while best["unconnected"] and budget.now() < deadline:
-        dsn = pcbnew_io.export_dsn(board, board.with_suffix(".interface.dsn"))
+        dsn = pcbnew_io.export_dsn(board, board.with_suffix(".interface.dsn"), fill_zones=True)
+        fills = dsn.pop("repair_fills")
         plan = constraints.plan(dsn, board, dict(bridge.DEFAULT_OPTS, neckdown=True))
-        fills = pcbnew_io.zone_fills(board)["zones"]
         result = lastmile.close(board, dsn, plan, fills, trial, rip=False, deadline=deadline)
         if not result["joined"]:
             break
