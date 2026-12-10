@@ -1,7 +1,7 @@
 # Power-stage synthesis: switching converters as one physics object
 
 Scope: why haslam's switching-converter layouts lose to human ones, and the proposed architecture to beat them (status 2026-11-29: **untested idea**, nothing built under these ids). Not here: what the evaluator measures -> [hot-loop-evaluation](../physics/hot-loop-evaluation.md); hot-loop router fixes R1–R5 -> [haslam-hot-loops](../../research/routing/haslam-hot-loops.md); converter currents -> [converter-currents](../physics/converter-currents.md); objective currency -> [intent-driven-objectives](intent-driven-objectives.md).
-Keys: power-stage synthesis, power stage macro, stage ledger, stage objective, stage watts, stage scoreboard, synthesized module, judge picks, PST1, PST2, PST3, PST4, PST5, PST6, PST7, PST8, PST9, port negotiation, stage ports, port price curve, aggressor map, switching converter layout, buck layout, hot loop synthesis, commutation cell synthesis
+Keys: power-stage synthesis, switch-node gap, sw_gap_h, coupling.edge, power stage macro, stage ledger, stage objective, stage watts, stage scoreboard, synthesized module, judge picks, PST1, PST2, PST3, PST4, PST5, PST6, PST7, PST8, PST9, port negotiation, stage ports, port price curve, aggressor map, switching converter layout, buck layout, hot loop synthesis, commutation cell synthesis
 
 **Results**
 - On the 94 converter boards of control-w48, haslam's own place and route has **2.28× [1.82, 2.88]** the human hot-loop AC loss per board, 2.10× median per cell. 136 of 267 cells are above 2× and 17 cells are open where the human is closed [C] (`~/haslam-baselines/experiments/plx-bulk-pull/VERDICT.md`).
@@ -62,6 +62,7 @@ Rule: an objective computed from an interval is optimized at CVaR20 over the int
 | Radiated, differential | E(f) = 1.316·10⁻¹⁴·f²·\|m(f)\|/r, m = moment of the *solved* loop currents including plane return currents (flat loops cancel with their image; standing loops do not), at f_r and the trapezoid harmonics | limit: margin to the stated limit, dB |
 | Radiated / conducted, common mode | I_cm = C_sw→world·dV/dt; E = 1.257·10⁻⁶·f·ℓ_cable·I_cm/r when cables are declared | limit, dB; reported only without cables |
 | Near-field victims | V = M·di/dt + C·dV/dt into FB, sense, input-filter loop (existing coupling term, with SW copper as copper, not pads) | limit, mV |
+| Switch-node edge coupling | `coupling.edge` per (victim, cell): C_m·(V/t_v)·R·(1 − e^(−t_v/(R·C_node))) at a node R ∥ C, C_m·(V/t_v)·(R + L/t_v) at an inductive one (a decoupled rail read at the die), plus the ground bounce L_ks·C_gnd·V/t_v²; victims: named pins, every IC/module supply pin on a coupled rail, else a rail's connectors and a signal's IC inputs ([hot-loop-evaluation](../physics/hot-loop-evaluation.md#1-what-a-cell-is-measured-as)) | limit (`terms` "coupling"; in the search's graded limits objective) |
 | Thermal | T_j, T_L from `em/thermal.py` with the stage copper as spreader | hard: T_j ≤ T_j,max |
 | Area | mm² of stage footprint | cost, rate from the board's area pressure (PST5) |
 
@@ -81,6 +82,8 @@ Default exchange rates (`neutral/1` extension): 1 mW_eq per mW of stage loss; EM
 | F2 L2-return "optimal" | caps beside HS drain, return on L2 under the loop, interleaved SW/GND vias | ≥ 4 layers | −65 % vs best conventional (EPC WP010) |
 | F3 mirrored split | input caps split symmetrically about the IC's VIN/PGND pins | the pinout is symmetric (dual VIN/PGND) | field cancellation; vendor −6 to −20 dB; X7 |
 | F4 vertical | caps on the opposite side under the switches | two-sided assembly allowed | thickness-sensitive (+80 % 31 → 62 mil); standing-loop radiation worse (Bhargava 2011) |
+
+**Switch-node gap (internal).** How far the other stage nets' pours keep from the SW corridor (`copper.partition` `sw_gap`) is a search dimension, `sw_gap_h` ∈ [0, 1] in units of the dielectric height h under the stage layer (`copper.sw_gap_mm`): coplanar copper at gap g adds CO_A·e^(−CO_B·g/h) of a strip's capacitance (`em.cprice`, CO_B = 3), so [0, h] spans that side coupling's whole fall. The evaluator's cost decides it (less `loss.swnode` and `coupling.edge`, against the loop's and feeds' pour). It is no intent key, brief field or flag: it lives in the trial knobs only (it replaced the vendor rule knob `rule_sw_band_mm`, still read from stored modules).
 
 **Copper rule per net, derived from the objective, not habit.** VIN/PGND plates widen to the terminals' span (saturates at W ≈ a + l, [pdn-and-commutation](../physics/pdn-and-commutation.md)); SW copper takes the PW2 width optimum w* = √((a·μ0·h + g·ρ/t)/(b·ε/h)), so it is short and just wide enough; spreading copper for heat goes on PGND/VIN, never SW; the inductor's start-winding pin goes to SW when the dot is known (Würth ANP047).
 

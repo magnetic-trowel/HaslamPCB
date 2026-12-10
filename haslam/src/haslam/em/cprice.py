@@ -130,17 +130,30 @@ def swing(v, V0):
     return abs(float(v.get("V_V") or V0)), float(v.get("t_v_s") or v.get("t_i_s") or 1e-9)
 
 
-def edge_gain(V, t_v, R, C, L=0.0):
+def slew(v, C_layout=0.0):
+    """d2v/dt2 of a switch node at one corner's values v (V/s^2): its dv/dt ramps as the switch's current does, at
+    dI/dt over the node's whole capacitance, (I_pk / t_i) / (C_sw + C_layout) (C_sw the devices' C_oss and
+    junctions, the corner's C_sw_F; C_layout the node's copper). None where the corner has no I, t_i or C_sw (a
+    generic aggressor). Every displacement current C dv/dt off the node rises at C d2v/dt2, whatever t_v the corner
+    pairs it with: a share C / (C_sw + C_layout) of the switch's own di/dt."""
+    I, ti, C = v.get("I_pk_A", v.get("I_A")), v.get("t_i_s"), v.get("C_sw_F")
+    if not I or not ti or not C or ti <= 0 or C + C_layout <= 0:
+        return None
+    return abs(float(I)) / float(ti) / (float(C) + float(C_layout))
+
+
+def edge_gain(V, t_v, R, C, L=0.0, ddv=None):
     """Peak victim volts per farad of C_m for a swing V in t_v: the displacement current C_m V / t_v for the edge's
     duration into the victim node (victim_node). A node R || C: v = C_m (V / t_v) R (1 - exp(-t_v / (R C))) (the
-    ramp's response at the end of the edge). An inductive node R + L (C inf): the current rises to C_m V / t_v within
-    the edge, so v = C_m (V / t_v) (R + L / t_v) (its resistive drop plus L di/dt)."""
+    ramp's response at the end of the edge). An inductive node R + L (C inf): v = C_m ((V / t_v) R + L d2v/dt2), its
+    resistive drop plus L di/dt, the current rising at C_m d2v/dt2 (slew: the switch's di/dt shared over the node's
+    capacitance); without ddv (a generic aggressor) the current rises within the edge, d2v/dt2 = V / t_v^2."""
     if t_v <= 0:
         return 0.0
     if math.isfinite(C) and C > 0:
         return V / t_v * R * -math.expm1(-t_v / (R * C)) if R > 0 else 0.0
     if L > 0 or R > 0:
-        return V / t_v * (R + L / t_v)
+        return V / t_v * R + L * (ddv if ddv is not None else V / t_v / t_v)
     return 0.0
 
 
@@ -357,7 +370,8 @@ class CapPrices:
             Cn = p["Cc"] + F.Cself[n]
             L = p.get("L", 0.0)
             tau = p["R"] * Cn if math.isfinite(Cn) else (L / p["R"] if p["R"] > 0 else 0.0)
-            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn, L) * rx_gain(p.get("f_rx"), swing(v, p["V0"])[1], tau)
+            Ca = F.Cself.get(a, float(F.col[a][F.nets.index(a)]))
+            F.g[key] = np.array([edge_gain(*swing(v, p["V0"]), p["R"], Cn, L, slew(v, Ca)) * rx_gain(p.get("f_rx"), swing(v, p["V0"])[1], tau)
                                  / p["bound"] for v in self.cval[p["src"]]])
             F.u[key] = F.g[key] * F.Cm[key]
 

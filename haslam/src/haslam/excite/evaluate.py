@@ -645,7 +645,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         # the same couplings as noise: the switch node's voltage edge through C_m into every neighbouring net with a
         # victim on it (edge_coupling), and its displacement current to ground through the cell's own loop (ground bounce)
         if not loops:            # scope losses: no noise observer is solved
-            observations += edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log)
+            observations += edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log,
+                                          cworld=cworld)
     part_power = {}
     tcr = {}                 # hazards: the list above (overshoot); TCR and mesh hazards append to it
     if dcp:
@@ -782,7 +783,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
 EDGE_KINDS = ("victim", "supply")      # observers the switch node's edge reaches through C_m (edge_coupling)
 
 
-def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log=print):
+def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, tot, notes, log=print, cworld=None):
     """Observations "coupling.edge" (V peak per corner, u against the victim's bound): the noise each switching cell's
     switch node puts on each neighbouring net's victims through the layout's capacitance, the side-by-side copper
     loss.swnode prices as a loss priced again as the noise it is.
@@ -790,21 +791,24 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
     - Through C_m to a net n (haslam.excite.capacitive's Maxwell couplings above MIN_C): the swing V in t_v drives
       C_m V / t_v into n's node for the edge (haslam.em.cprice, the router's and the wideband evaluator's own model):
       v = C_m (V / t_v) R (1 - exp(-t_v / (R C_node))) at a node R || C_node, v = C_m (V / t_v) (R + L / t_v) at an
-      inductive one (a decoupled rail at the edge band). The victims on n are its named victim pins and, on a rail,
+      inductive one (a decoupled rail at the edge band), the current rising at C_m d2v/dt2 (cprice.slew). The victims on n are its named victim pins and, on a rail,
       every IC's and module's supply observer (the rail's decoupled impedance from the circuit, read at the die:
       cprice.victim_node). A net no observer watches gets victims derived from the circuit (observe.edge_victims: a
       rail's off-board loads at its connectors, a signal's IC input pins). A net with none of these is listed in the
       notes; its share of loss.swnode still prices it.
     - To ground: the switch node's capacitance to the ground nets C_g is charged through the cell's own switch, a
-      current pulse C_g V / t_v rising within the edge in the hot loop, so every victim the cell's loop couples to
-      magnetically sees L_ks C_g V / t_v^2 (L_ks the pair's layout inductance at the edge band, the same L the cell's
-      edge current is priced through). This is the ground bounce the side-by-side ground copper causes.
+      current C_g dv/dt in the hot loop. It rises as the node's dv/dt does, at C_g d2v/dt2 = (C_g / C_node) dI/dt
+      (cprice.slew: the switch's own di/dt I_pk / t_i shared over the node's whole capacitance C_node = C_sw +
+      the copper's, the loss.swnode C), so every victim the cell's loop couples to magnetically sees
+      L_ks (C_g / C_node) I_pk / t_i (L_ks the pair's layout inductance at the edge band, the same L the cell's edge
+      current is priced through): the share of the hot loop's own L di/dt the ground copper adds. This is the ground
+      bounce the side-by-side ground copper causes.
 
     The two add per (victim, cell) at each corner (unknown phase: the worst case). Values are the volts at the
     victim; u is what of them its receiver responds to (cprice.rx_gain: the spike through the pin's pole, as the
     magnetic pickup's u) over its bound (supply: its rail's share; a victim pin: its receiver's budget for that cell). The magnetic pickup of the same pair
     stays its own observation (pickup.peak, supply.peak)."""
-    from haslam.em.cprice import CapPrices, edge_gain, rx_gain, swing
+    from haslam.em.cprice import CapPrices, edge_gain, rx_gain, slew, swing
     from .capacitive import MIN_C
     if not sw_cells or not cpl:
         return []
@@ -821,6 +825,8 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
     have = {(o.meta.get("net") if o.kind == "victim" else o.meta.get("rail")) for o in vict}
     vict += O.edge_victims(bd, {n for ns in near.values() for n in ns}, have)
     out = {}
+    # each node's copper capacitance (the loss.swnode C: to the world plus to every other net)
+    Clay = {s.name: (cworld or {}).get(s.meta["sw"], 0.0) + sum(c for a, _, c in cpl if a == s.meta["sw"]) for s in cells}
 
     def row(o, s):
         k = (o.name, s.name)
@@ -847,9 +853,10 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
             r = row(o, s)
             Cn, L = p["Cc"] + F.Cself.get(n, 0.0), p.get("L", 0.0)
             tau = p["R"] * Cn if math.isfinite(Cn) else (L / p["R"] if p["R"] > 0 else 0.0)
+            Ca = Clay.get(s.name, 0.0)
             for c in range(ncp):
                 V, tv = swing(cval[s.name][c], p["V0"])
-                v = Cm * edge_gain(V, tv, p["R"], Cn, L)
+                v = Cm * edge_gain(V, tv, p["R"], Cn, L, slew(cval[s.name][c], Ca))
                 r["cap"][c] += v
                 r["seen"][c] += v * rx_gain(rx(o, s, c)[1], tv, tau)
             r["Cm"] = Cm
@@ -869,8 +876,9 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
             r["Cg"] = Cg
             for c in range(ncp):
                 V, tv = swing(cval[s.name][c], s.meta["V"])
+                dd = slew(cval[s.name][c], Clay.get(s.name, 0.0))
                 if tv > 0:
-                    v = Lks * Cg * V / (tv * tv)
+                    v = Lks * Cg * (dd if dd is not None else V / tv / tv)
                     r["gnd"][c] += v
                     # the spike lasts the edge: what of it passes the receiver's pole (cprice.rx_gain)
                     r["seen"][c] += v * rx_gain(rx(o, s, c)[1], tv, 0.0)

@@ -165,3 +165,20 @@ def test_evaluator_reports_the_edge_coupling_and_the_stage_terms_read_it(tmp_pat
     cid = obs[0]["scope"]["from_struct"]
     v = T.full_view(ev, cid)
     assert "coupling" in v["limits"] and "coupling" in T.limit_u(v)
+
+
+def test_slew_bounds_inductive_edge_by_switch_di_dt():
+    """An inductive victim's L di/dt from a displacement current is the switch's di/dt shared over the node's
+    capacitance, not V / t_v^2: a corner pairing a tiny t_v with a slow commutation cannot ramp faster."""
+    from haslam.em.cprice import edge_gain, slew
+    v = {"I_pk_A": 2.0, "I_A": 1.5, "t_i_s": 2e-9, "C_sw_F": 400e-12}
+    dd = slew(v, 100e-12)
+    assert abs(dd - 2.0 / 2e-9 / 500e-12) < 1e-6 * dd
+    assert slew({"I_A": 1.0}) is None
+    Cm, L, V, tv = 1e-12, 2e-9, 12.0, 0.06e-9
+    bounded = Cm * edge_gain(V, tv, 0.0, math.inf, L, dd)
+    naive = Cm * edge_gain(V, tv, 0.0, math.inf, L)
+    assert bounded == pytest.approx(Cm * L * dd)
+    assert bounded < naive / 100
+    # C_g / C_node of the switch's own L di/dt: never more than the whole loop's
+    assert Cm * dd <= 2.0 / 2e-9
