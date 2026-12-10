@@ -137,9 +137,10 @@ class Raster:
         from .copper import _dilate
         if not geoms:
             return np.zeros((self.ny, self.nx), bool)
-        m = self.mask(unary_union(geoms))
+        copper = unary_union(geoms)
+        m = self.mask(copper)
         # a geometry thinner than a pixel can miss every centre: its outline's pixels count too
-        return _dilate(m, d / self.h + 0.71) | self.mask(unary_union(geoms).buffer(d))
+        return _dilate(m, d / self.h + 0.71) | self.mask(copper.buffer(d))
 
     def polys(self, mask):
         from .copper import _mask_polys
@@ -365,20 +366,24 @@ def _grid3(ok_t, ok_v, cost, via_cost):
     """Graph over (layer, pixel): 8-connected within a layer (an edge weighs its length times the mean of `cost`
     [layer] over its pixels), layers joined at via sites (weight via_cost times the pixel's larger cost). Returns (csr, offsets, idx per
     layer, flat per layer)."""
-    from scipy.sparse import bmat, coo_matrix
+    from scipy.sparse import coo_matrix
     from .copper import _graph
     layers = list(ok_t)
-    Gs, idxs, flats, offs = [], [], [], [0]
+    rows, cols, ws, idxs, flats, offs = [], [], [], [], [], [0]
     for l in layers:
         G, flat, idx = _graph(ok_t[l], cost[l])
-        Gs.append(G)
+        edges = G.tocoo(copy=False)
+        end = offs[-1] + len(flat)
+        dtype = np.int64 if end > np.iinfo(np.int32).max else edges.row.dtype
+        rows.append(np.add(edges.row, offs[-1], dtype=dtype))
+        cols.append(np.add(edges.col, offs[-1], dtype=dtype))
+        ws.append(edges.data)
         idxs.append(idx)
         flats.append(flat)
-        offs.append(offs[-1] + len(flat))
+        offs.append(end)
     n = offs[-1]
-    G = bmat([[Gs[i] if i == j else None for j in range(len(layers))] for i in range(len(layers))], format="coo") \
-        if n else coo_matrix((0, 0))
-    rows, cols, ws = [G.row], [G.col], [G.data]
+    if not n:
+        return coo_matrix((0, 0)).tocsr(), offs, idxs, flats
     if ok_v is not None:
         for i in range(len(layers)):
             for j in range(i + 1, len(layers)):
