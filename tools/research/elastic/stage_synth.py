@@ -13,25 +13,20 @@ What it does per converter (one controller or high-side switch: the commutation 
 it, e.g. the buck and boost cells of a buck-boost IC, are one module because they share the IC and the inductor):
 1. the stage alone: only the members of its cells on a blank outline, the board's stackup and rules
    (haslam.stage.alone, as tools/research/power/search.py --context free);
-2. for each cell in turn (buck before boost: the input loop is drawn first), the eight starts search.py enqueues
-   (one per inductor direction, copper defaults) plus `--trials - 8` seeded random knob sets, each through
-   search.trial_stage (member poses from the knobs, stage copper, KiCad DRC, the copper-aware cell quote); the pick
-   is the DRC-clean trial of least quoted hot-loop power (0.5 L I^2 f + I^2 R/4, search.py's quote_W), and a later
-   cell starts from the earlier cell's pick with the earlier members locked;
-3. the picked board as a module in the anchor's library frame (haslam.module/1 fields plus what haslam.elastic needs:
-   `parts`, `copper` with fills, `vias`, `keep`, `ports`, `lanes`), and the next `--variants - 1` DRC-clean trials of
-   the last cell as alternatives (`alternatives`: the same keys).
+2. search cells in order, splitting the trial budget among surviving layouts of the earlier cells. A bounded set
+   survives on feasibility, copper-aware loop loss and escape demand. A later cell can place its own members;
+3. verify grouped interfaces on the surviving layouts. A single core can offer multiple layouts with different
+   approaches. Export the closed alternatives for elastic to evaluate on the board.
 
 Escape lanes (haslam.stage.escape.channels, reserved during synthesis): every trial gets the knobs `_escapes` =
 search.internal_nets(FULL board, cell, members="all", cells=<the converter's other cells>, driven=True, facts) and
 `_driven` = True. FULL is the input board, not the stage alone, so a pin with pads off the stage counts as external.
-The synthesis then keeps a lane (width: the net's class width or what its DC-plan current needs; sensitive nets away
-from the switch node and the inductor) from each external signal pin to the stage's edge before it pours, judges the
-layout with the lanes in place, and the module carries them (haslam.stage.macro.module_ports): `ports` of kind "lane"
-(net, layer, x, y, w_mm, current_A, pads) and "edge" (per external stage net, the segments of the module's outer
-boundary its copper forms; exposed False when other copper encloses it), and `lanes` (tracks and vias, drawable as
-they are). The members cells.poses gives a role with driven=True, bootstrap=True (the switches the controller drives,
-the bootstrap capacitor) are posed by every trial, not held at their prepose.
+The core reserves signal lanes before it pours, with approach directions from a coarse board placement if supplied.
+Interface closure checks all shared nets, including rail and return
+nets, against the actual grouped copper. It can reserve channels through refillable copper, reconnect displaced
+paths and try restoring rail and return conductance. A candidate needs clean KiCad DRC and a physical path from every
+required pad to its exported boundary port. The exported module keeps the checked tracks, vias and zone outlines.
+`--resume-stage` starts at interface closure on an existing isolated core.
 
 No full evaluator run (minutes and GBs per candidate): the score is the cell quote, reported per cell.
 Hardware-specific output: the module files stay local (never committed).
@@ -370,7 +365,7 @@ def run_cell(src, cell, work, n, seed, jobs, facts, restore=(), escapes=None):
     # members of a buck-boost outside the board
     ks = knob_sets(n, seed)
     if escapes is not None:
-        ks = [dict(k, _escapes=escapes, _driven=True) for k in ks]
+        ks = [dict(k, _escapes=escapes, _driven=True, _max_repairs=1) for k in ks]
         (work / "escapes.json").write_text(json.dumps(escapes, indent=1))
     jl = [(str(src), c2, k, str(work / f"t{i}"), ref, None, str(work / "ref.drc.json"), f2, False)
           for i, k in enumerate(ks)]
@@ -398,7 +393,14 @@ def run_cell(src, cell, work, n, seed, jobs, facts, restore=(), escapes=None):
                 if r["drc_excess"] == 0 and r.get("quote_W") is None:
                     quote(r, c2, f2)
     ok = [r for r in recs if r.get("drc_excess") == 0 and r.get("quote_W") is not None and not r.get("error")]
-    ok.sort(key=lambda r: (r["quote_W"], (r.get("resources") or {}).get("area_taken_mm2") or 0.0))
+    if escapes is not None:
+        # A partially assembled converter can still have opens at the next
+        # cell's terminals. Keep a bounded set for strict grouped closure.
+        ok.extend(r for r in recs if r not in ok and r.get("board") and not r.get("error")
+                  and r.get("drc") and not r["drc"].get("new_errors"))
+    ok.sort(key=lambda r: (r["drc_excess"], sum(len(e.get("walled") or ()) for e in r.get("escapes") or ()),
+                           r["quote_W"] if r.get("quote_W") is not None else math.inf,
+                           (r.get("resources") or {}).get("area_taken_mm2") or 0.0))
     return c2, ok, recs
 
 
@@ -426,7 +428,7 @@ def boundary_currents(full, refs, nets, facts):
     return {n: round(abs(v), 6) for n, v in out.items()}
 
 
-def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts=None):
+def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts=None, interface=None):
     """The module of the stage on `board_path` (several cells, one anchor) in the anchor's library frame. `synth`:
     the synthesis record of the last cell's picked trial (its escapes and channels): the ports are then
     haslam.stage.macro.module_ports' ("edge" and "lane") and the lanes are the module's (module docstring)."""
@@ -474,7 +476,7 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
             zone_names.setdefault(z.net, []).append((z.name, z.priority or 0))
     copper = []
     for net, per in fills.items():
-        if net not in nets:
+        if interface is None and net not in nets:
             continue
         for layer, polys in per.items():
             for g in polys:
@@ -484,7 +486,7 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
                     copper.append(dict(net=net, layers=[lay(layer)], outline=_ring(loc, list(pg.exterior.coords)[:-1]),
                                        holes=[_ring(loc, list(h.coords)[:-1]) for h in pg.interiors],
                                        kind="fill", priority=max([p for _n, p in zone_names.get(net, [])] or [0])))
-    for t in b.tracks:
+    for t in (() if interface is not None else b.tracks):
         if t.net in nets and t.layer in copper_names:
             g = LineString([t.start, t.end]).buffer(t.width / 2, quad_segs=4)
             copper.append(dict(net=t.net, layers=[lay(t.layer)], outline=_ring(loc, list(g.exterior.coords)[:-1]),
@@ -492,7 +494,7 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
     vias = []
     region = unary_union([region_of(b, info, margin) for info in infos])
     for v in b.vias:
-        if v.net in nets:
+        if interface is not None or v.net in nets:
             x, y = loc(v.x, v.y)
             vias.append(dict(net=v.net, x=round(x, 4), y=round(y, 4), size=v.size, drill=v.drill))
     # the return keep: the hull of each cell's hot-loop terminals, on every layer the anchor is not on
@@ -562,7 +564,23 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
         I = float((ex.get(p["cell"]) or {}).get("I") or 0.0)
         p["current_A"] = I
     lanes, escapes = None, None
-    if synth is not None:
+    if interface is not None:
+        if any(v.type != "through" for v in b.vias):
+            raise ValueError("verified stage export currently requires through vias")
+        from haslam.board.geom import arc_points
+        ports, lanes, escapes = [], dict(tracks=[], vias=[]), interface["nets"]
+        for e in escapes:
+            if "port" in e:
+                p = e["port"]
+                x, y = loc(p["x"], p["y"])
+                ports.append(dict(p, kind="lane", net=e["net"], x=round(x, 4), y=round(y, 4),
+                                  layer=lay(p["layer"]), pads=e["pads"]))
+        for t in b.tracks:
+            pts = arc_points(t.start, t.mid, t.end) if t.mid else [t.start, t.end]
+            lanes["tracks"].extend(dict(net=t.net, layer=lay(t.layer), width=t.width,
+                                        a=[round(v, 4) for v in loc(*a)], b=[round(v, 4) for v in loc(*z)])
+                                   for a, z in zip(pts, pts[1:]))
+    elif synth is not None:
         ports, lanes, escapes = _synth_ports(b, cells, infos, members, anchor, synth, outside, lay, centre,
                                              outside_of, facts)
     out = dict(schema=SCHEMA, ext=EXT, name=f"stage:{anchor.ref}", anchor=dict(ref=anchor.ref, lib_id=anchor.lib_id),
@@ -573,6 +591,16 @@ def export(board_path, cells, quotes, margin, outside_of=None, synth=None, facts
     if lanes is not None:
         out["lanes"] = lanes
         out["escapes"] = escapes
+    if interface is not None:
+        out["interface_complete"] = True
+        out["zone_objects"] = [
+            dict(net=z.net, layer=lay(layer), outline=_ring(loc, list(z.outline.exterior.coords)[:-1]),
+                 holes=[_ring(loc, list(h.coords)[:-1]) for h in z.outline.interiors],
+                 priority=z.priority, min_thickness=z.min_thickness,
+                 clearance=z.clearance, connect=z.connect)
+            for z in b.zones if z.net and z.outline is not None and not z.footprint
+            for layer in z.layers if layer in copper_names
+        ]
     return out
 
 
@@ -642,6 +670,233 @@ def _exposed_point(cu, body_all, near, step=0.1):
     return (best[1], True) if best else ((least[1], False) if least else None)
 
 
+def measured_quotes(path, ids, facts, report, baseline=()):
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.stage.alone import port_facts
+
+    board = load(str(path))
+    found = {s["id"]: s for s in build(board, facts=False)["structures"]}
+    out = {}
+    for cid in ids:
+        cell = found[cid]
+        scoped, _ = port_facts(board, cell, facts)
+        rec = dict(board=str(path), drc_path=str(report))
+        quote(rec, cell, scoped)
+        if rec.get("quote_W") is None:
+            raise ValueError(f"no switching-loop quote for {cid} after reserving stage escapes")
+        old = baseline.get(cid, {}) if baseline else {}
+        out[cid] = dict(old, **rec["quote"], quote_W=rec["quote_W"])
+    return out
+
+
+def approaches(full, core, cells, poses=None):
+    """Outside-net directions in the core's coordinates, estimated from a rough board placement."""
+    from haslam.board import transform
+
+    first = cells[0]
+    anchor_id = first.get("controller") or (first.get("switches") or {}).get("high")
+    anchor = next(f for f in core.footprints if f.uuid == anchor_id)
+    original = next(f for f in full.footprints if f.ref == anchor.ref)
+    poses = poses or {}
+    base = poses.get(anchor.ref, (original.x, original.y, original.rot, original.side))
+    refs = {f.ref for f in core.footprints}
+    nets = {p.net for f in core.footprints for p in f.pads if p.net}
+    points = {}
+    for fp in full.footprints:
+        if fp.ref in refs:
+            continue
+        pose = poses.get(fp.ref, (fp.x, fp.y, fp.rot, fp.side))
+        for p in fp.pads:
+            if p.net in nets:
+                xy = transform.pad_xy(fp, p, *pose)
+                points.setdefault(p.net, []).append(transform.to_local(*xy, *base))
+    out = {}
+    for net, terms in sorted(points.items()):
+        x, y = (sum(v) / len(terms) for v in zip(*terms))
+        dx, dy = transform.to_board(x, y, 0, 0, anchor.rot, anchor.side)
+        d = math.hypot(dx, dy)
+        if d > 1e-6:
+            out[net] = (dx / d, dy / d)
+    return out
+
+
+def stage_heat(terms, board_poses, candidate, anchor_ref):
+    """Price the candidate's member poses in the rough board's heat field."""
+    from haslam.board import transform
+
+    if terms is None or terms.thermal is None:
+        return 0.0
+    anchor = next(f for f in candidate.footprints if f.ref == anchor_ref)
+    scene = dict(board_poses)
+    base = scene[anchor.uuid]
+    refs = {f.ref for f in candidate.footprints}
+    for f in candidate.footprints:
+        local = transform.to_local(f.x, f.y, anchor.x, anchor.y, anchor.rot, anchor.side)
+        x, y = transform.to_board(*local, *base)
+        angle = f.rot - anchor.rot
+        if base[3] != anchor.side:
+            angle = -angle
+        side = base[3] if f.side == anchor.side else ("F" if base[3] == "B" else "B")
+        scene[f.uuid] = (x, y, (base[2] + angle) % 360, side)
+    return max((r["util"] for r in terms.breakdown(scene)
+                if r["kind"] == "thermal" and refs.intersection(r["members"])), default=0.0)
+
+
+def complete_export(core, cells, quotes, full, facts, work, synth=None, victims=(), approaches=(), policy_hint=None,
+                    copper_alternatives=None):
+    """Keep the lowest observed worst-cell loss increase among physically closed interface trials."""
+    from haslam.board.kicad_file import load
+    from haslam.route.critical_write import seeded_uuids, uuid_seed
+    from haslam.stage.interface import recover_copper, reserve
+
+    ids = [c["id"] for c in cells]
+    members = {f.ref for f in load(str(core)).footprints}
+    external = {p.net for fp in full.footprints if fp.ref not in members for p in fp.pads if p.net}
+    currents = boundary_currents(full, members, external, facts)
+    policies = (
+        dict(grid=0.1),
+        dict(grid=0.075, yield_fill=True, reroute=True),
+        dict(grid=0.075, yield_fill=True, reroute=True, protect=None, price_copper=True),
+        dict(grid=0.075, yield_fill=True, reroute=True, protect=None),
+        dict(grid=0.075, yield_fill=True, reroute=True, protect=None, shared_perimeter=True),
+    )
+    if approaches:
+        policies = ((dict(policy_hint, approach=approaches),) if policy_hint else
+                    tuple(dict(p, approach=approaches) for p in policies[:4]))
+    picked, attempts, checked = None, [], []
+    for i, policy in enumerate(policies):
+        path = work / f"interface-{i}.kicad_pcb"
+        attempt = dict(policy=policy)
+        attempts.append(attempt)
+        seed = uuid_seed(ids, policy, core.read_bytes().hex())
+        try:
+            with seeded_uuids(seed):
+                lanes = reserve(core, path, cells, full, currents=currents, victims=victims,
+                                planned=(synth or {}).get("channels"), **policy)
+        except ValueError as exc:
+            attempt["error"] = str(exc)
+            continue
+        for recover in (False, True):
+            candidate = path.with_name(f"{path.stem}-recovered.kicad_pcb") if recover else path
+            report = candidate.with_suffix(".interface-drc.json")
+            row = attempt.setdefault("copper", {}).setdefault("recovered" if recover else "reserved", {})
+            try:
+                if recover:
+                    with seeded_uuids(uuid_seed(seed, "recovery")):
+                        recover_copper(core, path, candidate, cells, lanes, currents)
+                q = measured_quotes(candidate, ids, facts, report, baseline=quotes)
+                ratio = max(q[c]["quote_W"] / max(quotes[c].get("quote_W") or q[c]["quote_W"], 1e-9) for c in ids)
+                row["worst_loss_ratio"] = ratio
+                score = (ratio, sum(v["quote_W"] for v in q.values()))
+                checked.append((score, candidate, lanes, q, policy))
+                if picked is None or score < picked[0]:
+                    picked = checked[-1]
+                if ratio <= 1.02:
+                    break
+            except ValueError as exc:
+                row["error"] = str(exc)
+        if picked is not None and picked[0][0] <= 1.02:
+            break
+    if picked is None:
+        raise ValueError(f"no complete stage interface: {attempts}")
+    def emit(candidate):
+        _, path, lanes, q, policy = candidate
+        module = export(path, cells, q, 1.0, outside_of=full, interface=lanes)
+        module.update(interface_trials=attempts, interface_policy=policy, core_quotes=quotes)
+        return module, path
+
+    if copper_alternatives is not None:
+        copper_alternatives.extend(emit(r) for r in sorted(checked, key=lambda r: r[0]) if r is not picked)
+    return emit(picked)
+
+
+def finish_candidates(core, cells, quotes, full, facts, work, limit, poses, synth=None, victims=()):
+    """Evaluate a neutral interface and independent approach hypotheses on the same core."""
+    from haslam.board.kicad_file import load
+
+    aim = approaches(full, load(str(core)), cells, poses)
+    completed, failures, seen, fallback = [], [], set(), []
+    policy, aims = None, [()]
+    if aim and limit > 1:
+        aims.extend((aim, {net: (-y, x) for net, (x, y) in aim.items()}))
+    for index, hints in enumerate(aims):
+        candidate_work = work / f"ports-{index}"
+        candidate_work.mkdir(parents=True)
+        try:
+            spec, path = complete_export(core, cells, quotes, full, facts, candidate_work,
+                                         synth=synth, victims=victims, approaches=hints, policy_hint=policy,
+                                         copper_alternatives=fallback if index == 0 and limit > 1 else None)
+        except ValueError as exc:
+            failures.append(str(exc))
+            continue
+        if index == 0:
+            policy = spec["interface_policy"]
+            anchor = spec["parts"][spec["anchor"]["ref"]]
+            # Change one contested exit at a time so implicit changes to power
+            # copper and to the remaining exits stay small.
+            ports = [p for p in spec["ports"] if p["net"] in aim]
+            roles = spec.get("roles") or {}
+            core_board = load(str(core))
+            ref = spec["anchor"]["ref"]
+            fp = next(f for f in core_board.footprints if f.ref == ref)
+            from haslam.board import transform
+
+            def regret(port):
+                x, y = transform.to_board(port["x"] - anchor[0], port["y"] - anchor[1], 0, 0, fp.rot, fp.side)
+                dx, dy = aim[port["net"]]
+                return (port["net"] in roles, (x * dx + y * dy) / max(math.hypot(x, y), 1e-6))
+
+            aims.extend({p["net"]: aim[p["net"]]} for p in sorted(ports, key=regret)[:1])
+        signature = tuple(sorted((p["net"], p["layer"], p["x"], p["y"]) for p in spec["ports"]))
+        if signature not in seen:
+            seen.add(signature)
+            spec["approach_trial"] = index
+            completed.append((spec, path))
+            if len(completed) == limit:
+                break
+    completed.extend(fallback[:max(0, limit - len(completed))])
+    return completed, failures
+
+
+VARIANT_KEYS = ("parts", "copper", "vias", "keep", "ports", "quotes", "lanes", "escapes", "zone_objects",
+                "interface_complete", "core_quotes", "interface_trials", "interface_policy", "approach_trial")
+
+
+def with_alternatives(completed, limit):
+    completed.sort(key=lambda v: sum(q["quote_W"] for q in v[0]["quotes"].values()))
+    distinct = {}
+    for candidate, path in completed:
+        signature = json.dumps([candidate[k] for k in ("parts", "ports", "lanes", "vias", "zone_objects")], sort_keys=True)
+        distinct.setdefault(signature, (candidate, path))
+    (module, path), *others = distinct.values()
+    module["alternatives"] = [{k: alt[k] for k in VARIANT_KEYS if k in alt} for alt, _ in others[:limit - 1]]
+    return module, path
+
+
+def core_front(children, width):
+    """Keep candidates with different tradeoffs between measured loss and the reserved lanes."""
+    if not children:
+        return []
+    ref_loss = max(1e-6, min((score[2] for _, _, _, score in children if score[2] > 0), default=1.0))
+    ref_escape = max(1.0, min(score[3] for _, _, _, score in children))
+
+    def rank(candidate):
+        _, _, _, (excess, missing, loss, escape_mm, thermal) = candidate
+        return excess, missing, loss / (loss + ref_loss) + escape_mm / (escape_mm + ref_escape) + thermal
+
+    ordered = sorted(children, key=rank)
+    if width == 1:
+        return ordered[:1]
+    # Keep a low-loss option and a low-escape-cost option on the best
+    # feasibility tier before filling the remaining slots.
+    tier = [c for c in ordered if c[3][:2] == ordered[0][3][:2]]
+    best = dict.fromkeys(c[0] for c in (ordered[0], min(tier, key=lambda c: c[3][2]),
+                                       min(tier, key=lambda c: c[3][3]), *ordered))
+    by_path = {c[0]: c for c in ordered}
+    return [by_path[path] for path in list(best)[:width]]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("board")
@@ -653,7 +908,12 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-lanes", action="store_true", help="no escape lanes reserved during synthesis (as before)")
+    ap.add_argument("--resume-stage", help="complete the interface of an existing isolated converter stage")
+    ap.add_argument("--placement-context", type=Path, help="JSON file of rough footprint poses by reference")
     a = ap.parse_args(argv)
+    a.placement_context = json.loads(a.placement_context.read_text()) if a.placement_context else {}
+    if min(a.jobs, a.trials, a.variants) < 1:
+        ap.error("jobs, trials and variants must be positive")
     sys.path.insert(0, str(_power_dir()))
     import p2_stage
     import search as SR
@@ -663,6 +923,8 @@ def main(argv=None):
     t0 = time.time()
     board = Path(a.board).resolve()
     work = Path(a.work or Path(a.out).with_suffix(".work"))
+    if a.resume_stage and Path(a.resume_stage).resolve().is_relative_to(work.resolve()):
+        ap.error("the supplied stage must be outside the work directory")
     if work.exists():
         shutil.rmtree(work)
     work.mkdir(parents=True)
@@ -685,9 +947,45 @@ def main(argv=None):
     if a.cells:
         cells = [c for c in cells if c["id"] in set(a.cells.split(","))]
     out = dict(board=str(board), modules=[], failed=[], seconds=None, trials=a.trials)
+    if a.resume_stage:
+        from haslam.route import drc
+        from haslam.route.critical_write import stage
+        original = Path(a.resume_stage).resolve()
+        core = stage(original, work, "core")
+        structures = build(load(str(core)), facts=False)["structures"]
+        chosen = [s for s in structures if s.get("kind") == "commutation_cell"
+                  and (not a.cells or s["id"] in a.cells.split(","))]
+        if not chosen:
+            ap.error("no matching commutation cells on the supplied stage")
+        report = work / "core.drc.json"
+        drc.run(core, report)
+        quotes = measured_quotes(core, [c["id"] for c in chosen], facts, report)
+        completed, failures = finish_candidates(core, chosen, quotes, b, facts, work, a.variants,
+                                                a.placement_context)
+        if not completed:
+            raise ValueError("; ".join(failures))
+        module, path = with_alternatives(completed, a.variants)
+        module["source"] = dict(board=str(board), stage_board=str(path), resumed_core=str(original))
+        out["modules"].append(module)
+        out["seconds"] = round(time.time() - t0, 1)
+        Path(a.out).write_text(json.dumps(out, indent=1))
+        return 0
+    thermal_terms = None
+    if cells and not a.no_lanes:
+        from haslam.physics.build import with_planned_heat
+        from haslam.physics.place_terms import Terms
+
+        brief = build(b, facts=facts)
+        try:
+            brief = with_planned_heat(b, brief, facts)
+        except ValueError as exc:
+            out["thermal_context_error"] = str(exc)
+        thermal_terms = Terms(b, brief)
+    board_poses = {f.uuid: a.placement_context.get(f.ref, (f.x, f.y, f.rot, f.side)) for f in b.footprints}
     for gi, g in enumerate(groups_of(cells, by)):
         ids = [c["id"] for c in g["cells"]]
         tg = time.time()
+        trials = {}
         try:
             gw = work / f"g{gi}"
             gw.mkdir()
@@ -700,77 +998,89 @@ def main(argv=None):
             rec["prepose"] = prepose(gw / "blank.kicad_pcb", cur, gcells)
             p2_stage.with_project(cur)
             rec["held"] = hold_unposed(cur, gcells)
-            quotes, done, alts, trials, synth = {}, [], [], {}, None
+            from haslam.stage.copper import stage_info
+
+            width = min(a.variants, a.trials)
+            first = gcells[0]
+            anchor_ref = by[first.get("controller") or (first.get("switches") or {}).get("high")].ref
+            beam = [(cur, {}, None, (0, 0, 0.0, 0.0, 0.0))]
             for ci, cell in enumerate(g["cells"]):
-                # the lanes (module docstring): on the full board, the module holding every member of the converter
-                esc = None
-                if not a.no_lanes:
-                    esc = SR.internal_nets(b, cell, members="all", cells=[c for c in g["cells"] if c["id"] != cell["id"]],
-                                           driven=True, facts=facts)
-                # no zone restore: haslam.stage.copper.cut_plan keeps an earlier cell's zones
-                c2, ok, recs = run_cell(cur, cell, gw / f"c{ci}", a.trials, a.seed + ci, a.jobs, facts, (), esc)
-                trials[cell["id"]] = [dict(trial=r["trial"], drc_excess=r.get("drc_excess"), quote=r.get("quote"),
-                                           quote_W=r.get("quote_W"), error=r.get("error"), knobs=r.get("knobs"),
-                                           unplaced=r.get("unplaced"), s=r.get("stage_s"),
-                                           walled=[(w.get("net"), len(w.get("missing") or ())) for w in
-                                                   r.get("walled") or []] or None,
-                                           escapes=[(e.get("net"), e.get("status")) for e in r.get("escapes") or []]
-                                           or None) for r in recs]
-                if not ok:
-                    why = (f"{cell['id']}: no DRC-clean trial of {len(recs)} "
-                           f"({[r.get('error') or r.get('drc') for r in recs][:3]})")
-                    if not done:
-                        raise RuntimeError(why)
-                    # the earlier cells stand: the module holds them; this cell's own parts are left to the board
-                    out.setdefault("partial", []).append(dict(cells=ids, dropped=cell["id"], why=why[:500]))
-                    break
-                done.append(c2)
-                best = ok[0]
-                synth = best.get("synth") if esc is not None else None
-                quotes[cell["id"]] = dict(best.get("quote") or {}, quote_W=best["quote_W"], knobs=best["knobs"],
-                                          area_mm2=(best.get("resources") or {}).get("area_taken_mm2"),
-                                          trial=best["trial"])
-                if ci == len(g["cells"]) - 1:
-                    alts = ok[1:a.variants]
-                nxt = gw / f"after{ci}.kicad_pcb"
-                shutil.copy2(best["board"], nxt)
-                p2_stage.with_project(nxt)
-                b2 = load(str(nxt))
-                lock_parts(nxt, {fp.uuid for fp in b2.footprints})
-                cur = nxt
-            final = gw / "stage.kicad_pcb"
-            final.write_text(unlock_text(cur.read_text(encoding="utf-8")), encoding="utf-8")
-            p2_stage.with_project(final)
-            bf = load(str(final))
-            cells_f = [next(s for s in build(bf, facts=False).get("structures") or [] if s.get("id") == c["id"])
-                       for c in done]
-            m = export(final, cells_f, quotes, 1.0, outside_of=b, synth=synth, facts=facts)
-            m["source"] = dict(board=str(board), stage_board=str(final), members=rec["members"], held=rec["held"],
-                               lanes=synth is not None)
-            m["trials"] = trials
-            m["alternatives"] = []
-            for r in alts:
-                try:
-                    ab = Path(r["board"])
-                    abf = ab.with_name("alt.kicad_pcb")
-                    abf.write_text(unlock_text(ab.read_text(encoding="utf-8")), encoding="utf-8")
-                    p2_stage.with_project(abf)
-                    bb = load(str(abf))
-                    cc = [next(s for s in build(bb, facts=False).get("structures") or [] if s.get("id") == c["id"])
-                          for c in done]
-                    q = dict(quotes)
-                    q[done[-1]["id"]] = dict(r.get("quote") or {}, quote_W=r["quote_W"], knobs=r["knobs"],
+                children = []
+                trials[cell["id"]] = []
+                count, remainder = divmod(a.trials, len(beam))
+                for parent, (src_core, prior, _, prior_score) in enumerate(beam):
+                    cw = gw / f"cell-{ci}-parent-{parent}"
+                    esc = None
+                    if not a.no_lanes:
+                        esc = SR.internal_nets(b, cell, members="all",
+                                               cells=[c for c in g["cells"] if c["id"] != cell["id"]],
+                                               driven=True, facts=facts)
+                        core = load(str(src_core))
+                        esc["approach"] = approaches(b, core, [gcells[0]], a.placement_context)
+                    c2, feasible, records = run_cell(src_core, cell, cw, count + (parent < remainder),
+                                                     a.seed + ci + parent, a.jobs, facts, (), esc)
+                    observed = {r["trial"]: dict(parent=parent, trial=r["trial"], drc_excess=r.get("drc_excess"),
+                                                quote=r.get("quote"), quote_W=r.get("quote_W"),
+                                                error=r.get("error"), unplaced=r.get("unplaced"),
+                                                escapes=[(e.get("net"), e.get("status")) for e in r.get("escapes") or []])
+                                for r in records}
+                    trials[cell["id"]].extend(observed.values())
+                    for r in feasible:
+                        q = dict(prior)
+                        q[cell["id"]] = dict(r.get("quote") or {}, quote_W=r.get("quote_W"), knobs=r["knobs"],
                                              trial=r["trial"])
-                    alt = export(abf, cc, q, 1.0, outside_of=b, synth=r.get("synth") if synth is not None else None,
-                                 facts=facts)
-                    m["alternatives"].append({k: alt[k] for k in ("parts", "copper", "vias", "keep", "ports", "quotes",
-                                                                  "lanes", "escapes") if k in alt})
-                except Exception as e:  # noqa: BLE001 - an alternative is optional
-                    m.setdefault("notes", []).append(f"alternative {r.get('trial')}: {type(e).__name__}: {e}")
+                        lanes = r.get("escapes") or ()
+                        escape_mm = sum(e.get("length_mm", 0) + e.get("vias", 0) * e.get("w_mm", 0)
+                                        for e in lanes)
+                        candidate_board = load(r["board"])
+                        hot = stage_heat(thermal_terms, board_poses, candidate_board, anchor_ref)
+                        observed[r["trial"]].update(thermal_util=hot, escape_mm=escape_mm)
+                        score = (r["drc_excess"], sum(v["quote_W"] is None for v in q.values()),
+                                 sum(v["quote_W"] or 0.0 for v in q.values()), prior_score[3] + escape_mm, hot)
+                        path = cw / f'candidate-{r["trial"]}.kicad_pcb'
+                        original = Path(r["board"]).read_text(encoding="utf-8")
+                        path.write_text(unlock_text(original), encoding="utf-8")
+                        p2_stage.with_project(path)
+                        if ci + 1 < len(g["cells"]):
+                            placed = {f.uuid for c in gcells[:ci + 1] for f in stage_info(candidate_board, c)["fps"]}
+                            lock_parts(path, placed)
+                        children.append((path, q, r.get("synth") if esc else None, score))
+                if not children:
+                    raise ValueError(f'{cell["id"]}: no promotable core in {len(trials[cell["id"]])} trials')
+                beam = core_front(children, width)
+
+            completed, notes = [], []
+            for i, (path, q, planned, _) in enumerate(beam):
+                found = {c["id"]: c for c in build(load(str(path)), facts=False)["structures"]}
+                cc = [found[c] for c in ids]
+                if a.no_lanes:
+                    completed.append((export(path, cc, q, 1.0, outside_of=b, facts=facts), path))
+                    continue
+                options, failures = finish_candidates(path, cc, q, b, facts, gw / f"candidate-{i}",
+                                                      a.variants if len(beam) == 1 else 1,
+                                                      a.placement_context, planned,
+                                                      victims=(esc or {}).get("victims") or ())
+                completed.extend(options)
+                notes.extend(failures)
+            if not completed:
+                raise ValueError("; ".join(notes))
+            if a.no_lanes:
+                m, stage_path = completed[0]
+                m["alternatives"] = [{k: alt[k] for k in VARIANT_KEYS if k in alt} for alt, _ in completed[1:]]
+            else:
+                m, stage_path = with_alternatives(completed, a.variants)
+            m["source"] = dict(board=str(board), stage_board=str(stage_path), members=rec["members"], held=rec["held"],
+                               lanes=not a.no_lanes)
+            m["trials"] = trials
+            m["core_front"] = [dict(drc_excess=s[0], unresolved_quotes=s[1], loop_loss_W=s[2],
+                                    escape_mm=s[3], thermal_util=s[4]) for _, _, _, s in beam]
+            if notes:
+                m["notes"] = notes
             m["seconds"] = round(time.time() - tg, 1)
             out["modules"].append(m)
         except Exception as e:  # noqa: BLE001 - one converter failing leaves the others
             out["failed"].append(dict(cells=ids, error=f"{type(e).__name__}: {e}"[:500], tb=traceback.format_exc()[-1500:],
+                                      trials=trials,
                                       seconds=round(time.time() - tg, 1)))
     out["seconds"] = round(time.time() - t0, 1)
     Path(a.out).write_text(json.dumps(out, indent=1))

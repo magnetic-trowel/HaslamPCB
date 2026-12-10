@@ -85,6 +85,34 @@ def test_a_via_gets_out_where_the_layer_is_shut(tmp_path):
     assert E.reaches(res, beyond) == ["F.Cu"]
 
 
+def test_connected_stage_power_net_gets_an_interface_lane(tmp_path):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    net = info["vin"]
+    layers = list(b.stackup.copper)
+    source = {}
+    for fp in info["fps"]:
+        for pad in fp.pads:
+            if pad.net == net:
+                for layer, geom in E.pad_start(fp, pad, layers).items():
+                    source[layer] = source[layer].union(geom) if layer in source else geom
+    route = E.channels(b, info, region, connected={net: source}, grid=0.1, shared_perimeter=True)
+    port, = route["nets"]
+    assert port["net"] == net and port["status"] == "reserved"
+    assert port["port"]["layer"] in layers
+    assert region.envelope.distance(Point(port["port"]["x"], port["port"]["y"])) > port["w_mm"] / 2
+
+
+def test_external_approach_can_select_a_different_reachable_exit(tmp_path):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    ports = []
+    for direction in (-1.0, 1.0):
+        rows = E.channels(b, info, region, grid=0.1, approach={BST: (direction, 0.0)})["nets"]
+        escape = next(r for r in rows if r["net"] == BST)
+        assert escape["status"] == "reserved"
+        ports.append(escape["port"]["x"])
+    assert ports[0] < ports[1]
+
+
 def test_stage_pours_wall_the_bootstrap_pin_unless_channels_are_reserved(tmp_path):
     p, b, cell, _info, _R = _setup(tmp_path)
     r0 = C.synthesize(p, tmp_path / "s0.kicad_pcb", cell, board=b, fills={}, margin=1.5)

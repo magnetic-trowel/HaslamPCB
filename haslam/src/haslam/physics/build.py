@@ -1142,6 +1142,25 @@ def _cell_losses(ctx, specs):
     return out
 
 
+def with_planned_heat(board, brief, facts):
+    """Include heat from intent-powered loads that the circuit brief did not classify as sources."""
+    if not facts:
+        return brief
+    from haslam.excite.dc import planned_part_heat
+    from haslam.intent.facts import HEAT_SOURCE_MIN_W
+
+    existing = brief.get("structures") or []
+    supplied = {s.get("part") for s in existing if s.get("kind") == "heat_source"}
+    dissipation = planned_part_heat(board, facts, brief=brief)
+    extra = [
+        dict(id=f"heat:{p['ref']}", kind="heat_source", part=uuid, P_W=dissipation[p["ref"]],
+             confidence=0.6)
+        for uuid, p in brief.get("parts", {}).items()
+        if uuid not in supplied and dissipation.get(p.get("ref"), 0) >= HEAT_SOURCE_MIN_W
+    ]
+    return dict(brief, structures=[*existing, *extra]) if extra else brief
+
+
 def _thermal(ctx, specs):
     bv = ctx.bv
     t = ctx.t

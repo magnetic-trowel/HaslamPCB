@@ -433,7 +433,8 @@ def victim_area(board, info, R=None, grid=0.05):
 
 
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
-             victims=(), price_nets=(), soft=(), skip=()):
+             victims=(), price_nets=(), soft=(), skip=(), connected=None, copper_price=None, shared_perimeter=False,
+             approach=None):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -464,6 +465,12 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
     other copper the synthesis adds first (None: every layer).
+    `connected`: optional {net: {layer: geometry}} of already connected copper on a DRC-checked stage. Reserve an
+    exit for each of these nets, including power nets, using the existing copper as the source and keeping all
+    other nets' fills as obstacles.
+    `copper_price`: optional {net: {layer: [(geometry, cost per mm)]}} for copper that is allowed to refill
+    around a lane but is preferably kept intact.
+    `shared_perimeter`: extend lanes to a common rectangle outside the stage's copper.
     Returns dict(tracks=[(net, layer, w, a, b)], vias=[(net, x, y, size, drill)], nets=[dict(net, pads, status
     "reserved" | "walled" | "routed", exit, length_mm, vias, priced_mm, walled=[what was not reached])])."""
     from scipy.sparse.csgraph import dijkstra
@@ -473,7 +480,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     stage = set(info["nets"])
     removed = set(removed or ())
     internal = set(internal or ())
-    sig = {n: v for n, v in signal_pads(board, info, held).items() if n not in set(skip or ())}
+    sig = {n: v for n, v in signal_pads(board, dict(info, nets=[]) if connected is not None else info, held).items()
+           if (connected is None or n in connected) and n not in set(skip or ())}
     out = dict(tracks=[], vias=[], nets=[], slack=SLACK_PX * grid)
     if not sig:
         return out
@@ -482,7 +490,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     victims = set(victims or ())
     spec = {n: (lane_width(board, n, currents.get(n)),) + _spec(board, n)[1:] + (net_clearance(board, n),) for n in sig}
     m = max(c + max(w, vs) for w, vs, _vd, c in spec.values()) + 4 * grid
-    window = R.buffer(m, join_style=2).envelope
+    perimeter = R.envelope.buffer(m, join_style=2) if shared_perimeter else None
+    window = (R.buffer(m, join_style=2) if perimeter is None else perimeter.buffer(4 * grid)).envelope
     Rr = Raster(window, grid)
     bounds = inside(board, window)
     F = priced_area(board, info, R, grid, nets=price_nets)
@@ -491,7 +500,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     if victims & set(sig):
         V = victim_area(board, info, R, grid)
         Vm = Rr.mask(V) if V is not None else None
-    fills_ = {n: v for n, v in (fills or {}).items() if n not in stage}   # the stage's pours are drawn afterwards
+    fills_ = (fills or {}) if connected is not None else {n: v for n, v in (fills or {}).items() if n not in stage}
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     edge = R.exterior if hasattr(R, "exterior") else R.convex_hull.exterior
     soft = set(soft or ())          # another cell's stage nets: after every other net (that cell pours them)
@@ -533,8 +542,10 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         vic = Vm is not None and net in victims
         if vic:
             rec["victim_mm"] = 0.0
-        if any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks) or \
-                any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias):
+        if connected is None and (
+            any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks)
+            or any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias)
+        ):
             rec["status"] = "routed"
             return rec, [], []
         obst = obstacles(board, fills_, net, window)
@@ -566,6 +577,12 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             Kv = K
             K = Kv * (n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0)
         cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm + (Kv * Vm if vic else 0.0) for l in cu}
+        for n, layers in (copper_price or {}).items():
+            if n != net:
+                for l, regions in layers.items():
+                    if l in cost:
+                        for geometry, price in regions:
+                            cost[l] += price * Rr.mask(geometry.buffer(clr + w / 2))
         G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
@@ -583,18 +600,32 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             f = flats[i][k - offs[i]]
             return i, int(f // Rr.nx), int(f % Rr.nx)
 
-        tree = nodes(pad_start(*pads[0], cu))
-        goals = [(f"{fp.ref}.{p.number}", nodes(pad_start(fp, p, cu))) for fp, p in pads[1:]]
+        tree = nodes(pad_start(*pads[0], cu) if connected is None else connected[net])
+        goals = ([] if connected is not None else
+                 [(f"{fp.ref}.{p.number}", nodes(pad_start(fp, p, cu))) for fp, p in pads[1:]])
         if net not in internal:
-            beyond = window.difference(R.buffer(clr + w / 2, join_style=2))
+            beyond = window.difference(perimeter if perimeter is not None else R.buffer(clr + w / 2, join_style=2))
             goals.append(("exit", nodes({l: beyond for l in cu})))
+        # Prefer exits facing the external pads. Charge only at the terminal so an
+        # approach preference cannot make an otherwise reachable port infeasible.
+        exit_cost = None
+        if goals and goals[-1][0] == "exit" and (hint := (approach or {}).get(net)):
+            targets = goals[-1][1]
+            if len(targets):
+                cx, cy = R.centroid.coords[0]
+                rows = np.array([where(k)[1:] for k in targets])
+                x = Rr.x0 + (rows[:, 1] + 0.5) * grid - cx
+                y = Rr.y0 + (rows[:, 0] + 0.5) * grid - cy
+                projected = x * hint[0] + y * hint[1]
+                exit_cost = 2 * (projected.max() - projected) / grid
         tracks, vias = [], []
         while goals and len(tree):
             dist, pred, _s = dijkstra(G, directed=False, indices=tree, min_only=True, return_predecessors=True)
             best = None
             for gi, (name, tg) in enumerate(goals):
                 if len(tg) and np.isfinite(dist[tg]).any():
-                    k = tg[np.argmin(dist[tg])]
+                    ranked = dist[tg] + exit_cost if name == "exit" and exit_cost is not None else dist[tg]
+                    k = tg[np.argmin(ranked)]
                     # pads before the exit (the exit leaves from the joined tree); among pads the nearest
                     key = (name == "exit", dist[k])
                     if best is None or key < best[0]:
@@ -650,11 +681,19 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         return recs, tr, vi
 
     recs, tr, vi = run_all(order)
-    bad = [r["net"] for r in recs if r["status"] == "walled"]
-    if bad:                                   # a pad an earlier channel closed in: those nets first
-        recs2, tr2, vi2 = run_all(bad + [n for n in order if n not in bad])
-        if sum(len(r["walled"]) for r in recs2) < sum(len(r["walled"]) for r in recs):
-            recs, tr, vi = recs2, tr2, vi2
+    tried = {tuple(order)}
+    trial = recs
+    for _ in range(5 if connected is not None else 1):
+        bad = [r["net"] for r in trial if r["status"] == "walled"]
+        if not bad:
+            break
+        order = bad + [n for n in order if n not in bad]
+        if tuple(order) in tried:
+            break
+        tried.add(tuple(order))
+        trial, tr2, vi2 = run_all(order)
+        if sum(len(r["walled"]) for r in trial) < sum(len(r["walled"]) for r in recs):
+            recs, tr, vi = trial, tr2, vi2
     out["tracks"], out["vias"], out["nets"] = tr, vi, recs
     return out
 

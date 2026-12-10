@@ -318,6 +318,7 @@ def _trial_stage(args):
                                   spread_mm=float(knobs.get("spread_mm", 0.0)),
                                   ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
+                                  max_repairs=knobs.get("_max_repairs", 5),
                                   via_in_pad=knobs.get("_via_in_pad"),
                                   escapes=knobs.get("_escapes"),      # --escapes: room kept for the signal pads
                                   allow_human_copper=False)  # a new design has no human copper to fall back on

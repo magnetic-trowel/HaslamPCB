@@ -1941,6 +1941,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
                tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())), bool(eo.get("soft_off")),
+               tuple((n, tuple(d)) for n, d in sorted((eo.get("approach") or {}).items())),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
@@ -1949,7 +1950,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                                           currents=eo.get("currents"), victims=eo.get("victims"),
                                                           price_nets=eo.get("price_nets") or (),
                                                           soft=eo.get("soft") or (),
-                                                          skip=eo.get("soft") if eo.get("soft_off") else ()))
+                                                          skip=eo.get("soft") if eo.get("soft_off") else (),
+                                                          approach=eo.get("approach")))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
