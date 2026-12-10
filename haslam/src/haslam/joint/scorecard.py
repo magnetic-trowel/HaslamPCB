@@ -136,6 +136,25 @@ def accept(old, new, phys_tol=0.005, eff_tiebreak=False, eff_tol=0.01):
     return False, "no improvement"
 
 
+def no_worse(old, new, phys_tol=0.005):
+    """(keep, why) for a post-pass that only adds copper (the kept board's power copper): keep `new` unless it is worse
+    than `old` on the ranked judge (placement errors, unconnected items, DRC errors) or on routed physics beyond
+    phys_tol; equal is kept (the pass's gain, copper loss, is what the evaluator measures, not the rank)."""
+    from haslam.rank import FIELDS
+    if not new.checked.get("drc", True):
+        return False, "DRC did not run"
+    r0, r1 = card_rank(old), card_rank(new)
+    if r1 != r0:
+        k = next(i for i, (a, b) in enumerate(zip(r0, r1)) if a != b)
+        if r1 > r0:
+            return False, f"rank worse on {FIELDS[k]} {tuple(r0)} -> {tuple(r1)}"
+    ids = sorted(set(old.modules) & set(new.modules)) if old.method == new.method else []
+    p0, p1 = _phys_on(old, ids), _phys_on(new, ids)
+    if p1 > p0 + phys_tol * max(1.0, abs(p0)):
+        return False, f"physics worse ({p0:.4f} -> {p1:.4f})"
+    return True, "no worse" if r1 == r0 else f"rank better {tuple(r0)} -> {tuple(r1)}"
+
+
 def physics_guard(old, new, phys_tol=0.005, phys_slack=0.10, eff_tiebreak=False, eff_tol=0.01):
     """(keep, why). See the module docstring. `phys_slack`: how much routed physics (share
     of the incumbent's total) each item of completion/DRC gain may cost; 0 makes physics a

@@ -37,7 +37,7 @@ from haslam.budget import now as clock_now
 import time
 
 from .feedback import CongestionHistory, error_spots, physics_spots, plan_windows, unrouted_spots
-from .scorecard import accept
+from .scorecard import accept, no_worse
 
 DEFAULTS = dict(
     max_iters=None,        # repair iterations at most (None: as many as the time allows)
@@ -70,6 +70,11 @@ DEFAULTS = dict(
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
+    final_power_copper=True,  # the kept board's power copper (haslam.route.power_copper through finish's "power" part:
+                           # rails and grounds grown into free room by watts saved per mm2 under the evaluator's DC
+                           # plan, stranded pours bridged, ground vias, stitching), DRC-gated and judged like a
+                           # window (never worse on legality, completion or DRC), in a budget of its own
+                           # (stages.power_copper_need), after the loop's. 0: off (test switch)
 )
 
 
@@ -412,6 +417,37 @@ class JointLoop:
             rows.append(row)
             self.log(f"last mile on the kept board ({len(nets)} nets, {budget:.0f}s): "
                      f"{'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
+            if keep:
+                best, best_card, best_fb, best_it = cand, card, fb, it
+                self._save(st, best, output, rep)
+        # ---- power copper on the kept board: after completion, never before it (widening before or while routing
+        # cost 27-43 % more open connections: docs/research/dead-ends-2611d.md §16-18), in its own budget (a stage
+        # need, not what the loop left), DRC-gated inside and judged here like any other candidate: a board that is
+        # worse on legality, completion or DRC, or on routed physics, is not kept
+        if o.get("final_power_copper") and hasattr(st, "power_copper") and best_card.checked.get("drc", True):
+            it += 1
+            t = clock_now()
+            budget = float(st.power_copper_need())
+            try:
+                cand = st.power_copper(best, it, time_s=budget, drc=best_fb.get("drc"))
+                if cand is None:
+                    card = fb = None
+                    keep, why = False, "nothing kept by the power-copper gate"
+                else:
+                    card, fb = st.evaluate(cand, it)
+                    keep, why = no_worse(best_card, card)
+            except Exception as e:  # noqa: BLE001 - the incumbent stands
+                cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+            dt = clock_now() - t
+            pcr = (cand.info or {}).get("power_copper") if cand is not None else None
+            row = dict(iter=it, finish="power copper", accepted=keep, why=why, seconds=round(dt, 1),
+                       budget_s=round(budget, 1), power_copper=pcr)
+            if card is not None:
+                row = self._row(it, card, finish="power copper", accepted=keep, why=why, seconds=round(dt, 1),
+                                budget_s=round(budget, 1), power_copper=pcr)
+            rows.append(row)
+            self.log(f"power copper on the kept board ({budget:.0f}s budget): {'kept' if keep else 'reverted'} "
+                     f"({why}, {dt:.0f}s)")
             if keep:
                 best, best_card, best_fb, best_it = cand, card, fb, it
                 self._save(st, best, output, rep)

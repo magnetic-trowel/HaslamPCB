@@ -1032,6 +1032,34 @@ class HaslamStages:
                                  blocked=rep.get("blocked"))
         return new
 
+    def power_copper_need(self):
+        """The kept board's power-copper pass's own budget (s): its fitted need for a board of this size (a stage need
+        of haslam.budget where that exists, PC_NEED), not a share of what the loop left."""
+        return power_copper_need(self.input)
+
+    def power_copper(self, lay, it, time_s, drc=None):
+        """haslam.route.finish's "power" part (haslam.route.power_copper) on the routed board of `lay`, with the task's
+        rules, behind finish's journaled DRC gate (never worse than the board it got; `drc`: that board's KiCad DRC
+        report, which the gate reuses). Returns a new Layout with the grown copper, or None when the gate kept
+        nothing. Its zones (haslam-pc:) are output with the routing (finish)."""
+        from haslam.route import bridge as BR
+        d = self.wd / f"it{it:02d}" / "power"
+        d.mkdir(parents=True, exist_ok=True)
+        out = self._path(it, "power")
+        shutil.copy2(lay.board, out)
+        _project(self.input, out)
+        rep = BR.finish_hook(out, self.input, d, ["power"], time_s, base_report=drc, log=lambda m: self.log(m))
+        summary = dict(kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
+                       stage=(rep.get("stages") or {}).get("power"), skipped=(rep.get("parts") or {}).get("skipped"),
+                       error=rep.get("error"))
+        if not rep.get("kept"):
+            lay.info["power_copper"] = summary
+            return None
+        new = Layout(board=str(out), poses=dict(lay.poses), crit=set(lay.crit), owners=dict(lay.owners),
+                     guards=dict(lay.guards), status=dict(lay.status), stage=dict(lay.stage), info=dict(lay.info))
+        new.info["power_copper"] = summary
+        return new
+
     def diagnose(self, lay, drc_report, it, time_s):
         """haslam.route.blocked on a board (as the bridge runs it on its final board): per open
         connection the board rule (or haslam default), fixed copper or congestion that keeps it
@@ -1271,6 +1299,7 @@ class HaslamStages:
         # may use the write reserve) leaves the previous incumbent, never a cut-off file
         part = output.with_name(output.name + ".part")
         W.transplant(lay.board, tmp, part)
+        carry_pc_zones(lay.board, part)       # the kept board's power-copper pours (power_copper), if any
         if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
@@ -1304,6 +1333,39 @@ class HaslamStages:
                  f"{res['errors']} errors {errs}")
         (d / "check.json").write_text(_json.dumps(res))
         return res
+
+
+# The kept board's power-copper pass's need (haslam.budget.NEEDS row: coef, feature, exponent, q95 of need / fit):
+# its plan and journaled DRC gate took coef * pads ** exponent nominal seconds, fitted on the 43 boards of the
+# stage-vs-elastic suite (cu-powercopper probe, power plus gate, 34-574 pads); q covers 95 % of them.
+PC_NEED = (1.283, "pads", 0.427, 6.76)
+
+
+def power_copper_need(board_path):
+    """Nominal seconds of the kept board's power-copper pass for `board_path`: its stage need (haslam.budget.stage_need
+    where that exists, the PC_NEED row registered as "power_copper"; else the same fit here)."""
+    from haslam import budget as B
+    size = dict(pads=Path(board_path).read_text(encoding="utf-8", errors="replace").count("(pad "))
+    if hasattr(B, "stage_need"):
+        if "power_copper" not in B.NEEDS:
+            B.register_need("power_copper", *PC_NEED)
+        return float(B.stage_need("power_copper", size))
+    coef, feat, exp_, q = PC_NEED
+    return coef * max(1.0, float(size.get(feat) or 0.0)) ** exp_ * q
+
+
+def carry_pc_zones(src, dst):
+    """Append to `dst` the power-copper zones of `src` (named haslam-pc:..., haslam.route.power_copper.zone_sexpr):
+    the joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
+    (the scorer transplants added zones). Returns how many were carried."""
+    from haslam.route.critical_write import _blocks, _insert
+    st = Path(src).read_text(encoding="utf-8")
+    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if '(name "haslam-pc:' in st[a:b]]
+    if not zs:
+        return 0
+    dt = Path(dst).read_text(encoding="utf-8")
+    Path(dst).write_text(_insert(dt, [z if z.endswith("\n") else z + "\n" for z in zs]), encoding="utf-8")
+    return len(zs)
 
 
 def _courtyard(fp, *pose):
