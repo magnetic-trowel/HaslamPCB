@@ -1650,19 +1650,7 @@ def element_terminals(pads, elems, inj):
     return {t: a for t, a in out.items() if a}, notes
 
 
-def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
-    """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
-    physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents
-    under the operating facts `intent`), positive into the copper; {} when the plan has no rail with a
-    source and a load. For callers outside the evaluator (power copper's THT neck); no field solve. `sources`: a dict
-    filled with {"REF.NUM": set of the sources ("intent", "part_table", "prior") of the load currents at that pad},
-    so a caller can tell a stated current from a class prior. per_net: also the current through each series part
-    the copper model conducts through, on its pads (element_terminals), so that every net balances on its own.
-
-    The brief is built as the evaluator builds it (haslam.excite.evaluate.evaluate): from the operating facts (a
-    haslam.intent/1 document's `facts`), with inverting cells. Built from the board
-    alone, it lost the facts' rails and sources (a rail the facts give a voltage and no source part had no feed), so
-    callers (power copper's necks and quiet nets, synth's width gate) solved a different plan from the one scored."""
+def _nominal_plan(board, intent, brief):
     from haslam.circuit import brief as B
     from haslam.circuit.roles import cells_inverting
     from . import models as M
@@ -1681,6 +1669,23 @@ def planned_injections(board, intent, brief=None, heat=None, sources=None, per_n
     for s_ in srcs:
         if s_.kind == "cell":
             cv[s_.name] = {k: getattr(v, "typ", v) for k, v in (P.get(s_.name) or {}).items()}
+    return bd, pl, cv
+
+
+def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):
+    """{"REF.NUM": A} of the DC power flow at the typical point of every parameter, from the plan the
+    physics evaluator scores (haslam.excite.evaluate: rails, feeds, regulators, loads and their currents
+    under the operating facts `intent`), positive into the copper; {} when the plan has no rail with a
+    source and a load. For callers outside the evaluator (power copper's THT neck); no field solve. `sources`: a dict
+    filled with {"REF.NUM": set of the sources ("intent", "part_table", "prior") of the load currents at that pad},
+    so a caller can tell a stated current from a class prior. per_net: also the current through each series part
+    the copper model conducts through, on its pads (element_terminals), so that every net balances on its own.
+
+    The brief is built as the evaluator builds it (haslam.excite.evaluate.evaluate): from the operating facts (a
+    haslam.intent/1 document's `facts`), with inverting cells. Built from the board
+    alone, it lost the facts' rails and sources (a rail the facts give a voltage and no source part had no feed), so
+    callers (power copper's necks and quiet nets, synth's width gate) solved a different plan from the one scored."""
+    bd, pl, cv = _nominal_plan(board, intent, brief)
     if heat is not None:
         # heat: {ref: W} the linear regulators drop, (V_in - V_out) x their rail's total current
         tot = {}

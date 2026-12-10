@@ -60,3 +60,14 @@ def test_an_integrated_switch_stays_at_the_controller():
     assert heat["U1"] > 0 and "Q1" not in heat
     assert H.switch_parts(_cell(high="U1", rect=None, low="U1"), 0.5) == [("U1", 1.0, True)]
     assert H.switch_parts(_cell(rect=None, low="Q2", ext={"in_high": "Q5"}), 0.5) == [("U1", 1.0, True)]
+
+
+def test_sustained_load_corner_applies_rail_share_and_keeps_other_parameters():
+    plan = DC.Plan()
+    key = ("dc:U2@OUT", "I_A")
+    plan.params = [Param(*key, 0.3, 0.1, 1.0, "A", "intent", "test")]
+    plan.loads = [dict(ref="U2", key=key, part_share=0.5)]
+    nominal = {key: 0.3, ("ambient", "T_C"): 40}
+    facts = {"parts": {"U2": {"I_sustained_A": 1.5}}}
+    assert H.sustained_load_corner(BD, plan, facts, nominal) == {**nominal, key: 0.75}
+    assert nominal[key] == 0.3

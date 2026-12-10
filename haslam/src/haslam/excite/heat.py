@@ -619,6 +619,24 @@ def cell_points(dcp, srcs, cps, own, cell_out, nlc, idle=(), P=None):
     return cvs, ac_scale
 
 
+def sustained_load_corner(bd, dcp, intent, corner):
+    """Set the load currents for a thermal operating point, retaining the other corner parameters."""
+    sustained = dict(corner)
+    exports = {ld["key"] for ld in dcp.loads if ld.get("key") and bd.part_kind.get(ld["ref"], ("",))[0] == "connector"}
+    share_of = {ld["key"]: ld.get("part_share", 1.0) for ld in dcp.loads if ld.get("key")}
+    for p in dcp.params:
+        if p.name != "I_A" or not str(p.subject).startswith("dc:"):
+            continue
+        ref, rail = p.subject[3:].rsplit("@", 1)
+        key = (p.subject, p.name)
+        iv = sustained_A(intent, ref, rail, share_of.get(key, 1.0))
+        if iv is not None:
+            sustained[key] = min(max(iv, p.lo), p.hi)
+        elif key in exports and p.source == "prior":
+            sustained[key] = p.typ
+    return sustained
+
+
 def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent=None, ac_parts=None,
              log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None):
     """Thermal harms per part at every corner, added into the per-corner totals. ac_parts: {ref: [W per
@@ -646,18 +664,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     # A connector's export current that nothing states (haslam.excite.dc.EXPORT_SHARE, 1 % of its rating) is
     # not evidence of heat: a header's 3V3 pin usually feeds a sensor. Temperatures take such exports at that
     # typical value, not the DC band's top, so a guess cannot make a regulator overheat; a stated one counts.
-    sustained = dict(own[0])
-    exports = {ld["key"] for ld in dcp.loads if ld.get("key") and bd.part_kind.get(ld["ref"], ("",))[0] == "connector"}
-    share_of = {ld["key"]: ld.get("part_share", 1.0) for ld in dcp.loads if ld.get("key")}
-    for p in dcp.params:
-        if p.name != "I_A" or not str(p.subject).startswith("dc:"):
-            continue
-        ref = p.subject[3:].rsplit("@", 1)[0]
-        iv = sustained_A(intent, ref, p.subject.rsplit("@", 1)[1], share_of.get((p.subject, p.name), 1.0))
-        if iv is not None:      # the intent's typical draw (its datasheet's), this rail's share
-            sustained[(p.subject, p.name)] = min(max(iv, p.lo), p.hi)
-        elif (p.subject, p.name) in exports and p.source == "prior":
-            sustained[(p.subject, p.name)] = p.typ
+    sustained = sustained_load_corner(bd, dcp, intent, own[0])
     for c in range(len(own)):
         own[c] = dict(own[c])
         own[c].update({k: v for k, v in sustained.items() if k[1] == "I_A" and str(k[0]).startswith("dc:")})

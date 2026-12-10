@@ -1703,7 +1703,7 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
             if line.startswith("[haslam.budget] "):
                 budget.charge("child_s", float(json.loads(line[len("[haslam.budget] "):]).get("charged_s") or 0.0))
                 break
-    except Exception:       # noqa: BLE001 - a missing report charges nothing (the wall ceiling still holds)
+    except (OSError, ValueError, TypeError):   # a missing or unreadable report charges nothing (the wall ceiling still holds)
         pass
     ok = routed.exists() and routed.stat().st_size > 0
     rep = dict(board=str(routed) if ok else None, kept_tracks=len(kept.tracks), kept_vias=len(kept.vias),

@@ -2353,14 +2353,9 @@ def zone_rings(poly, held=None):
 
 
 def zone_text(net, layer, rings, name, priority=0, min_thickness=0.15, uid=None):
-    """A solid-connect zone (haslam.route.critical_write.zone_sexpr) with its holes: KiCad reads a zone's first
-    (polygon) as its outline and every later one as a hole in it (as haslam.board.kicad_file does)."""
-    from haslam.route.critical_write import fmt, zone_sexpr
-    s = zone_sexpr(net, layer, [rings[0]], name, uid=uid, priority=priority, min_thickness=min_thickness)
-    tail = "\t)\n"
-    holes = "".join("\t\t(polygon\n\t\t\t(pts " + " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r) + ")\n\t\t)\n"
-                    for r in rings[1:])
-    return s[:-len(tail)] + holes + tail
+    """A solid-connect zone with its holes."""
+    from haslam.route.critical_write import zone_sexpr
+    return zone_sexpr(net, layer, rings, name, uid=uid, priority=priority, min_thickness=min_thickness)
 
 
 def via_text(net, x, y, size, drill, uid):

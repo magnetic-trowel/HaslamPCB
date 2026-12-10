@@ -176,7 +176,6 @@ def zone_sexpr(net, layer, rings, name, uid=None, clearance=0.0, min_thickness=0
     "none" (a keep-out guard copies the plane it guards, so starved thermals still show in its DRC)."""
     def pts(r):
         return " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in r)
-    outer = rings[0]
     head = {"solid": "(connect_pads yes", "thermal": "(connect_pads", "none": "(connect_pads no",
             "thru_hole_only": "(connect_pads thru_hole_only"}.get(connect, "(connect_pads yes")
     return (f"\t(zone\n\t\t(net {q(net)})\n\t\t(layer {q(layer)})\n\t\t(uuid {q(uid or new_uuid())})\n"
@@ -184,7 +183,8 @@ def zone_sexpr(net, layer, rings, name, uid=None, clearance=0.0, min_thickness=0
             f"\t\t{head}\n\t\t\t(clearance {fmt(clearance)})\n\t\t)\n"
             f"\t\t(min_thickness {fmt(min_thickness)})\n\t\t(filled_areas_thickness no)\n"
             f"\t\t(fill\n\t\t\t(thermal_gap {fmt(thermal_gap)})\n\t\t\t(thermal_bridge_width {fmt(spoke_width)})\n\t\t)\n"
-            f"\t\t(polygon\n\t\t\t(pts {pts(outer)})\n\t\t)\n\t)\n")
+            + "".join(f"\t\t(polygon\n\t\t\t(pts {pts(ring)})\n\t\t)\n" for ring in rings)
+            + "\t)\n")
 
 
 # ----------------------------------------------------------------------------- reading
