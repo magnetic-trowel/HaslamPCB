@@ -798,10 +798,11 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
       magnetically sees L_ks C_g V / t_v^2 (L_ks the pair's layout inductance at the edge band, the same L the cell's
       edge current is priced through). This is the ground bounce the side-by-side ground copper causes.
 
-    The two add per (victim, cell) at each corner (unknown phase: the worst case). Bounds are the victim's own
-    (supply: its rail's share; a victim pin: its receiver's budget for that cell). The magnetic pickup of the same pair
+    The two add per (victim, cell) at each corner (unknown phase: the worst case). Values are the volts at the
+    victim; u is what of them its receiver responds to (cprice.rx_gain: the spike through the pin's pole, as the
+    magnetic pickup's u) over its bound (supply: its rail's share; a victim pin: its receiver's budget for that cell). The magnetic pickup of the same pair
     stays its own observation (pickup.peak, supply.peak)."""
-    from haslam.em.cprice import CapPrices
+    from haslam.em.cprice import CapPrices, edge_gain, rx_gain, swing
     from .capacitive import MIN_C
     if not sw_cells or not cpl:
         return []
@@ -819,8 +820,14 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
     def row(o, s):
         k = (o.name, s.name)
         if k not in out:
-            out[k] = dict(o=o, s=s, cap=np.zeros(ncp), gnd=np.zeros(ncp), Cm=0.0, Cg=0.0, B=float(o.bound))
+            out[k] = dict(o=o, s=s, cap=np.zeros(ncp), gnd=np.zeros(ncp), seen=np.zeros(ncp), Cm=0.0, Cg=0.0,
+                          B=float(o.bound))
         return out[k]
+
+    def rx(o, s, c):
+        """(bound, f_rx) of victim o for cell s at corner c: its receiver's (haslam.excite.receivers), else its own."""
+        r_ = o.meta.get("rx") if o.kind == "victim" else None
+        return r_.at(s.name, cps[s.name][c]) if r_ is not None else (float(o.bound), None)
     t0 = time.time()
     F, cpx = None, None
     try:
@@ -829,12 +836,18 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
     except Exception as e:  # noqa: BLE001 - the field solve is optional: the ground share still stands
         notes.append(f"edge coupling through C_m not computed ({type(e).__name__}: {e})")
     if F is not None:
-        for (oname, a, n), us in F.u.items():
+        for (oname, a, n), Cm in F.Cm.items():
             p = cpx._pair(oname, a)
-            o = next(x for x in vict if x.name == oname)
-            r = row(o, sw_of[a])
-            r["cap"] += np.asarray(us, float) * p["bound"]
-            r["Cm"], r["B"] = F.Cm[(oname, a, n)], p["bound"]
+            o, s = next(x for x in vict if x.name == oname), sw_of[a]
+            r = row(o, s)
+            Cn, L = p["Cc"] + F.Cself.get(n, 0.0), p.get("L", 0.0)
+            tau = p["R"] * Cn if math.isfinite(Cn) else (L / p["R"] if p["R"] > 0 else 0.0)
+            for c in range(ncp):
+                V, tv = swing(cval[s.name][c], p["V0"])
+                v = Cm * edge_gain(V, tv, p["R"], Cn, L)
+                r["cap"][c] += v
+                r["seen"][c] += v * rx_gain(rx(o, s, c)[1], tv, tau)
+            r["Cm"] = Cm
     grounds = set(getattr(bd, "grounds", ()) or ())
     for s in cells:
         Cg = sum(c for a, n, c in cpl if a == s.meta["sw"] and n in grounds)
@@ -850,20 +863,22 @@ def edge_coupling(bd, brief, bm, b, srcs, obs, pairs, cps, ncp, sw_cells, cpl, t
             r = row(o, s)
             r["Cg"] = Cg
             for c in range(ncp):
-                V, tv = abs(cval[s.name][c].get("V_V") or s.meta["V"]), float(cval[s.name][c].get("t_v_s") or 0.0)
+                V, tv = swing(cval[s.name][c], s.meta["V"])
                 if tv > 0:
-                    r["gnd"][c] += Lks * Cg * V / (tv * tv)
+                    v = Lks * Cg * V / (tv * tv)
+                    r["gnd"][c] += v
+                    # the spike lasts the edge: what of it passes the receiver's pole (cprice.rx_gain)
+                    r["seen"][c] += v * rx_gain(rx(o, s, c)[1], tv, 0.0)
     res = []
     for (oname, sname), r in sorted(out.items()):
         o, s = r["o"], r["s"]
-        rx = o.meta.get("rx") if o.kind == "victim" else None
         vals = r["cap"] + r["gnd"]
         us = []
         for c in range(ncp):
-            B = rx.at(s.name, cps[s.name][c])[0] if rx is not None else r["B"]
-            us.append(float(vals[c] / B) if B else 0.0)
+            B = rx(o, s, c)[0]
+            us.append(float(r["seen"][c] / B) if B else 0.0)
             tot[c] += HA.phi(us[-1])
-        ob = O.observation(bd, o, s, [float(v) for v in vals], us, ref_value=r["B"])
+        ob = O.observation(bd, o, s, [float(v) for v in vals], us, ref_value=rx(o, s, 0)[0])
         ob["id"] = "coupling.edge"
         ob["scope"]["kind"] = "edge_coupling"
         ob["scope"].update(C_m_F=r["Cm"], C_gnd_F=r["Cg"], via_cm_V=[float(x) for x in r["cap"]],
