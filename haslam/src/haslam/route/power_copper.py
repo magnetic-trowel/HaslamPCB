@@ -132,9 +132,11 @@ DEFAULTS = dict(
                               # evaluator's DC plan's (haslam.excite.dc.planned_injections, per net, typical point;
                               # class priors marked assumed), and tracks grow in order of the watts each saves per
                               # mm2 of copper (I^2 R_s / (w w')). False: operating facts only (as before)
-    pour_stranded=True,       # test switch: a rail the DC plan loads whose own (inherited) pour no longer reaches
-                              # every loaded pad gets vector copper written as zones along its routed copper,
-                              # whatever its current (stranded_rails). False: off
+    pour_rails="loaded",      # rails grown as pours (vector copper written as zones along their routed copper,
+                              # their tracks widened too as the fallback where a pour piece is not kept), no current
+                              # threshold: "loaded" every rail the DC plan loads (source and a load) whose own pour
+                              # does not already join them in one piece; "stranded" only rails with an inherited
+                              # pour that no longer does (test switch); "off" none (test switch)
 )
 
 VICTIM_ROLES = ("clock", "high_speed", "analog", "rf")
@@ -871,7 +873,7 @@ class PowerCopper:
         za = self.o.get("zone_above_a")
         self.zone_nets = ({n for n in self.power | self.ground if self.current.get(n, 0.0) > float(za)}
                           if za is not None else set())
-        self.stranded = self.stranded_rails() if self.o.get("pour_stranded", True) else {}
+        self.stranded = self.pour_rails(str(self.o.get("pour_rails") or "off"))
         self.zone_nets |= set(self.stranded)
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
@@ -888,7 +890,7 @@ class PowerCopper:
             self.stats["currents_from_plan"] = {n: [round(self.current[n], 4), self.current_src[n]]
                                                 for n in sorted(self.current) if self.current_src[n] != "operating"}
         if self.stranded:
-            self.stats["stranded_rails"] = self.stranded
+            self.stats["poured_rails"] = self.stranded
         log(f"[power-copper] currents {dict((k, round(v, 3)) for k, v in self.current.items())}")
         log(f"[power-copper] {len(self.power)} rails, {len(self.ground)} grounds, {len(self.switch)} switch nodes, "
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
@@ -960,7 +962,17 @@ class PowerCopper:
             out.update(st.get("by_uuid") or {})
         return out
 
-    def stranded_rails(self):
+    def pour_rails(self, mode):
+        """{net: [loaded pads its own pour misses]}: the rails grown as pours (pour_rails setting). "loaded": every
+        rail the DC plan loads that no pour of its own already carries (stranded_rails with poured=False);
+        "stranded": only rails with an inherited pour that no longer spans their loads; otherwise none."""
+        if mode == "loaded":
+            return self.stranded_rails(poured_only=False)
+        if mode == "stranded":
+            return self.stranded_rails()
+        return {}
+
+    def stranded_rails(self, poured_only=True):
         """{net: [loaded pads its pour misses]}: the rails the DC plan loads that have a zone of their own on the
         input (a pour the board's designer drew) whose fill does not join every loaded pad in one piece. After
         re-placement such a pour no longer spans its source and loads (the parts moved, the zone did not), and the
@@ -971,7 +983,7 @@ class PowerCopper:
             return {}
         poured = {z.net for z in getattr(self.board, "zones", []) or []
                   if z.net and not str(getattr(z, "name", "") or "").startswith("haslam-")}
-        nets = (self.power & poured) - self.switch
+        nets = ((self.power & poured) if poured_only else set(self.power)) - self.switch
         if not nets:
             return {}
         out = {}
