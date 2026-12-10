@@ -187,3 +187,18 @@ def test_rail_widths_floor_and_target(monkeypatch):
 def txy_(T, ref):
     i = next(p.i for p in T.bv.parts if p.ref == ref)
     return T.st.X[i], T.st.Y[i]
+
+
+def test_a_zone_that_no_longer_spans_its_loads_does_not_carry_the_rail():
+    """distribution.spanning_zones: a rail's zone carries it (the term skips it as a sheet) only where one outline
+    covers every pad the DC plan injects at; a pour the parts moved away from leaves the rail priced as tracks."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box
+    from haslam.physics.distribution import spanning_zones
+    pad = lambda n, x, y: NS(number=n, x=x, y=y)
+    board = NS(footprints=[NS(ref="U1", pads=[pad("1", 1.0, 1.0)]), NS(ref="C1", pads=[pad("1", 4.0, 1.0)]),
+                           NS(ref="U2", pads=[pad("1", 30.0, 1.0)])])
+    zones = [("+5V", "F.Cu", box(0, 0, 10, 2)), ("VIN", "F.Cu", box(0, 0, 10, 2))]
+    flows = {"+5V": {"U1.1": 0.5, "C1.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
+    assert spanning_zones(board, zones, flows) == {"+5V"}      # VIN's load moved off its pour
+    assert spanning_zones(board, zones, {}) == {"+5V", "VIN"}  # no plan: as before, every zoned net is skipped
