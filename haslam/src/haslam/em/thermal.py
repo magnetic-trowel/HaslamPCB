@@ -72,14 +72,16 @@ class Thermal:
     through its thickness, k_fr4_in along it (None: K_FR4_IN, or k_fr4 when that is given)."""
 
     def __init__(self, m, gaps, h=H_AIR, k_fr4=K_FR4, k_cu=K_CU, sinks=(), cut=(), links=(), k_fr4_in=None,
-                 junctions=(), sheet=None):
+                 junctions=(), sheet=None, substrate=None):
         """junctions: [(cells, G, G_air)]: cells [(layer, j, i)] under the part's pads, G (W/K) the junction to all of
         them (split equally), G_air (W/K) the junction to the ambient (0: none). solve_j() puts heat into them.
-        sheet: (L, ny, nx) sheet conductances (W/K per square) in place of the raster's (a what-if, a derivative check)."""
+        sheet: (L, ny, nx) sheet conductances (W/K per square) in place of the raster's (a what-if, a derivative check).
+        substrate: (ny, nx) mask of board material. With no mask the whole window is laminate."""
         self.m = m
-        self.sinks = [(int(l), np.asarray(G, float)) for l, G in sinks]
         L, ny, nx = m.lab.shape
         self.shape = (L, ny, nx)
+        self.substrate = active = np.ones((ny, nx), bool) if substrate is None else np.asarray(substrate, bool)
+        self.sinks = [(int(l), np.where(active, G, 0.0)) for l, G in sinks]
         p = m.pitch * 1e-3
         self.n_cells = n_cells = L * ny * nx
         self.junctions = [(list(dict.fromkeys(tuple(c) for c in cells)), float(G), float(Ga)) for cells, G, Ga in junctions]
@@ -93,11 +95,14 @@ class Thermal:
             g[l] = np.where(mask, lam, g[l])
         if sheet is not None:
             g = np.asarray(sheet, float)
-        self.g = g                                                 # each cell's sheet conductance (W/K per square)
+        self.g = g = np.where(active, g, 0.0) if substrate is not None else g
         self.g_cu = k_cu * np.array([l.t for l in m.layers]) * 1e-3   # a layer's copper alone (W/K per square)
         rows, cols, vals = [], [], []
 
         def link(a, b, G):
+            if substrate is not None:
+                keep = G != 0
+                a, b, G = a[keep], b[keep], G[keep]
             rows.extend([a, b, a, b]), cols.extend([a, b, b, a]), vals.extend([G, G, -G, -G])
         # in plane: half-cells in series (a square: the sheet conductance itself)
         for (sa, sb) in ((np.s_[:, :, :-1], np.s_[:, :, 1:]), (np.s_[:, :-1, :], np.s_[:, 1:, :])):
@@ -107,10 +112,10 @@ class Thermal:
         # between layers: the dielectric under each cell, and the vias' barrels
         for l in range(L - 1):
             gap = gaps[l] * 1e-3
-            link(idx[l].ravel(), idx[l + 1].ravel(), np.full(ny * nx, k_fr4 * p * p / gap))
+            link(idx[l].ravel(), idx[l + 1].ravel(), active.ravel() * (k_fr4 * p * p / gap))
         for v in m.vias:
             j, i = m.cell(v.x, v.y)
-            if not (0 <= j < ny and 0 <= i < nx):
+            if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
                 continue
             ls = sorted(v.layers)
             for la, lb in zip(ls[:-1], ls[1:]):
@@ -120,12 +125,12 @@ class Thermal:
                 link(np.array([idx[la, j, i]]), np.array([idx[lb, j, i]]),
                      np.array([k_cu * MAT.barrel_area_mm2(v.drill, getattr(v, "plating", T_PLATING) * 1e3) * 1e-6 / dz]))
         for (la, ja, ia), (lb, jb, ib), G in links:                # relief spokes and other lumped paths
-            if 0 <= ja < ny and 0 <= ia < nx and 0 <= jb < ny and 0 <= ib < nx:
+            if 0 <= ja < ny and 0 <= ia < nx and 0 <= jb < ny and 0 <= ib < nx and active[ja, ia] and active[jb, ib]:
                 link(np.array([idx[la, ja, ia]]), np.array([idx[lb, jb, ib]]), np.array([float(G)]))
         self.jlinks = []                   # per junction: (its node, the cells' nodes)
         for k, (cells, G, Ga) in enumerate(self.junctions):
             node = n_cells + k
-            cs = np.array([idx[l, j, i] for l, j, i in cells if 0 <= j < ny and 0 <= i < nx], np.int64)
+            cs = np.array([idx[l, j, i] for l, j, i in cells if 0 <= j < ny and 0 <= i < nx and active[j, i]], np.int64)
             self.jlinks.append((node, cs))
             if len(cs):
                 link(np.full(len(cs), node), cs, np.full(len(cs), G / len(cs)))
@@ -135,8 +140,11 @@ class Thermal:
         diag = np.zeros(n)
         for k, (cells, G, Ga) in enumerate(self.junctions):
             diag[n_cells + k] += Ga + (0.0 if len(self.jlinks[k][1]) else max(G, 1e-12))   # padless: a floor, never singular
-        diag[idx[0].ravel()] += h * p * p
-        diag[idx[-1].ravel()] += h * p * p
+        # Keep inactive nodes as decoupled zeros so mesh indices and result shapes stay intact.
+        diag[idx[:, ~active].ravel()] = 1.0
+        self.faces = idx[[0, L - 1]][:, active]
+        for face in self.faces:
+            diag[face] += h * p * p
         for l, G in self.sinks:
             diag[idx[l].ravel()] += G.ravel()
         A = sp.csc_matrix((vals, (rows, cols)), shape=(n, n)) + sp.diags(diag)
@@ -171,9 +179,9 @@ class Thermal:
         v.__dict__.update(self.__dict__)
         d = np.zeros_like(self.diag)
         if h is not None and h != self.h:
-            d[self.idx[0].ravel()] += (h - self.h) * self.p2
-            d[self.idx[-1].ravel()] += (h - self.h) * self.p2
-        new = [(int(l), np.asarray(G, float)) for l, G in sinks] if sinks is not None else self.sinks
+            for face in self.faces:
+                d[face] += (h - self.h) * self.p2
+        new = [(int(l), np.where(self.substrate, G, 0.0)) for l, G in sinks] if sinks is not None else self.sinks
         for (l, G0), (_, G1) in zip(self.sinks, new):
             d[self.idx[l].ravel()] += (G1 - G0).ravel()
         rows, cols, vals = [], [], []
@@ -204,12 +212,12 @@ class Thermal:
         adjoint solve. Preconditioned CG on this factor; (cells (L, ny, nx), junctions (nj,))."""
         nj = len(self.junctions)
         b = np.zeros(self.n)
-        b[:self.n_cells] = np.asarray(rhs_cells, float).ravel()
+        b[:self.n_cells] = np.where(self.substrate, rhs_cells, 0.0).ravel()
         if rhs_j is not None and nj:
             b[self.n_cells:] = np.asarray(rhs_j, float)
         d = np.zeros(self.n)
         if d_cells is not None:
-            d[:self.n_cells] = np.asarray(d_cells, float).ravel()
+            d[:self.n_cells] = np.where(self.substrate, d_cells, 0.0).ravel()
         if d_j is not None and nj:
             d[self.n_cells:] = np.asarray(d_j, float)
         A = self.A if self.delta is None else self.A + self.delta
@@ -244,6 +252,7 @@ class Thermal:
             f = (lam[sa] - lam[sb]) * (T[sa] - T[sb])
             out[sa] -= da * f
             out[sb] -= db * f
+        out[:, ~self.substrate] = 0.0
         return out
 
     def solve(self, Q, t_sinks=None):
@@ -255,6 +264,7 @@ class Thermal:
         """(cells' rise (L, ny, nx), junctions' rise (n_junctions,)) in K for heat Q (W) per cell and Pj (W) per
         junction (None: none). Q may carry a trailing axis of patterns (Pj then (n_junctions, patterns))."""
         Q = np.array(Q, float)
+        Q[:, ~self.substrate] = 0.0
         for (l, G), t in zip(self.sinks, t_sinks or ()):
             if t:
                 Q[l] += (G * t).reshape(G.shape + (1,) * (Q.ndim - 3))

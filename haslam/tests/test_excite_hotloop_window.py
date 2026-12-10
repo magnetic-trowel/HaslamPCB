@@ -2,8 +2,45 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """haslam.excite.hotloop.window_pads: which far parts leave a cell's window (FAR_MM), on a stub circuit."""
 from types import SimpleNamespace
+import math
+
+import numpy as np
 
 from haslam.excite import hotloop as HL
+
+
+def test_field_window_contains_a_major_arc_without_an_outline():
+    from haslam.excite.evaluate import board_window
+
+    def on_circle(deg):
+        a = math.radians(deg)
+        return 10 * math.cos(a), 10 * math.sin(a)
+
+    for angles in [(0, 140, 280), (280, 140, 0)]:
+        s, m, e = map(on_circle, angles)
+        arc = SimpleNamespace(start=s, mid=m, end=e, width=.2)
+        x0, y0, x1, y1 = board_window(SimpleNamespace(footprints=[], tracks=[arc]))
+        assert x0 <= -10.6 and y0 <= -10.6 and x1 >= 10.6 and y1 >= 10.6
+
+
+def test_unconverged_harmonic_does_not_return_resistance(monkeypatch):
+    from haslam.em import solve
+    from haslam.excite.evaluate import _board_R_rows
+
+    source = SimpleNamespace(name="cell")
+    circuit = _Circuit({"A": 1.}, {})
+    bm = SimpleNamespace(m=SimpleNamespace(terminals={"A"}))
+    net = SimpleNamespace(R=np.array([.001]), off={"l": 1})
+    original = net.R
+    monkeypatch.setattr(HL, "_skin_R", lambda *_: 2 * original)
+
+    def harmonic(mesh, injections, frequency, **kwargs):
+        return [({"A": 0.}, dict(unbalanced=0, converged=frequency < 3e6, I=np.array([10.])))]
+
+    monkeypatch.setattr(solve, "potentials_many", harmonic)
+    rows, why = _board_R_rows(SimpleNamespace(circuit=circuit), bm, net, None, source, 1e6, "J", 1)
+    assert rows is None and "did not converge" in why
+    assert net.R is original
 
 
 class _Circuit:

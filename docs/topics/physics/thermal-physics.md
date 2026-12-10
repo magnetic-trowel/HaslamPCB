@@ -94,7 +94,7 @@ Consequences:
 - A constant-R estimate of 40 K becomes 47.5 K; 100 K becomes 165 K.
 - No steady state exists above ΔT₀ = 254 K. That is the clean physics behind fusing.
 - IR drop at 40 K above ambient is 16% higher than the 20 °C value most calculators print.
-- **Built** in the evaluator's heat band (`haslam.excite.heat.tcr_solve`): each cell's copper heat scales by 1 + α(T_amb + ΔT − 20 °C) on the board's own conduction network, iterated to the fixed point; the DC band's copper loss and drops take the same factor; a loop gain ≥ 1 (no fixed point) is the block hazard `thermal_runaway_copper`. Effect on real boards: [field-solver-accuracy](../../research/physics/field-solver-accuracy.md).
+- **Built** in the evaluator's heat band (`haslam.excite.heat.tcr_solve`): each cell's copper heat scales by 1 + α(T_amb + ΔT − 20 °C) on the board's own conduction network (`etc_solve`). The loop gain is bounded independently of the starting temperatures: a Rayleigh quotient above 1 (a lower bound) certifies runaway, the block hazard `thermal_runaway_copper`; a weighted infinity norm below 1 (an upper bound) certifies a steady state, solved directly on the shifted network and accepted when its error bound is under 0.1 K. A corner neither certifies leaves the thermal observations and the DC band's TCR factor uncomputed (the evaluation is incomplete). The DC band's copper loss and drops take the same factor. Conduction, cooling, sinks and sources cover only the board's substrate (Edge.Cuts outline less its cut-outs and unplated drills, at the mesh pitch), not the whole field window. Effect on real boards: [field-solver-accuracy](../../research/physics/field-solver-accuracy.md).
 
 ## Heatsinks, interfaces and alternative paths
 

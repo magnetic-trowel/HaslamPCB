@@ -295,7 +295,9 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
                                             skip_open=True)
         finally:
             net.R = R0
-        if info["unbalanced"]:
+        if info["unbalanced"] or not info.get("converged", True):
+            if not info["unbalanced"]:
+                info["why"] = f"the window's copper solve did not converge at {f:g} Hz"
             return None, info, bm.m
         op = nets[id(bdf[f].circuit)][1] = info["op"]
         if warm is not None:
@@ -366,7 +368,7 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
             continue
         if o is None or s.name in uncomputed or g is None:
             rows.append(dict(row, state="not_computed",
-                             why="pads outside the copper model" if s.name in uncomputed else "no overshoot observer"))
+                             why="board solve unavailable" if s.name in uncomputed else "no overshoot observer"))
             continue
         t0 = time.time()
         f_fund, f_edge = bands[s.name]["fund"], bands[s.name]["edge"]
@@ -431,6 +433,10 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
                    f"to {margin:g} mm): it misses where the loop closes")
         elif z is not None and _corrected_L(g, Lw, Lc) <= 0 < g[0]:
             why = "the corrected window L_loop is not positive"
+        elif z is None and info.get("why"):
+            why = info["why"]
+        elif zc is None and infc and infc.get("why"):
+            why = infc["why"]
         if why:
             # the window over its cell budget (many layers, far parts) at the board's pitch, or a window whose
             # correction cannot be trusted: the board solve's values stand, with no harmonics (reported,

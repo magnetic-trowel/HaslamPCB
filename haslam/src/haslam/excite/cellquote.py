@@ -144,7 +144,9 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
                 break
             margin, grown = margin * 2, grown + 1
         if z is None:
-            rows.append(dict(row, state="open", why=f"the loop does not close in its window grown {grown} times"))
+            why = (info or {}).get("why")
+            rows.append(dict(row, state="not_computed" if why else "open",
+                             why=why or f"the loop does not close in its window grown {grown} times"))
             continue
         # the evaluator's L_loop and R_loop (haslam.excite.hotloop): stored energy at the caps' edge model, dissipation
         L, R = _LR(info, f_fund, f_edge)

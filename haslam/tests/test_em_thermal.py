@@ -4,9 +4,30 @@
 import numpy as np
 import pytest
 from scipy.special import k0
+from shapely.geometry import box
 
 from haslam.em import thermal as TH
 from haslam.em.mesh import Layer, Mesh
+
+
+@pytest.mark.parametrize("padding", [0, 3, 10])
+def test_outline_and_slot_limit_the_thermal_domain(padding):
+    from types import SimpleNamespace
+    from haslam.excite.heat import _substrate_mask
+
+    # The slot splits two 5 x 5 mm islands. Only the left one receives 10 mW.
+    left = box(0, 0, 5, 5)
+    outline = box(0, 0, 11, 5).difference(box(5, -1, 6, 6))
+    m = Mesh.over(-padding, -padding, 11 + padding, 5 + padding, 1.0,
+                  [Layer("F.Cu", 1.5, .035), Layer("B.Cu", 0, .035)])
+    substrate = _substrate_mask(m, SimpleNamespace(outline=[outline], footprints=[]))
+    th = TH.Thermal(m, [1.5], h=10., substrate=substrate)
+    heated = m.cells_in(left)
+    q = np.zeros(m.lab.shape)
+    q[:, heated] = .01 / 50
+    assert th.solve(q)[:, heated] == pytest.approx(np.full((2, 25), 20.))
+    assert th.variant(h=20.).solve(q)[:, heated] == pytest.approx(np.full((2, 25), 10.))
+    assert not th.solve(q)[:, ~heated].any()
 
 
 def test_point_source_on_a_cooled_copper_sheet_follows_k0():
