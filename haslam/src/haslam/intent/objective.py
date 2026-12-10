@@ -350,7 +350,7 @@ def evaluate(ev, intent=None, brief=None):
     if intent["defaults"] == "legacy/u":
         if not complete:
             status["tiers"] = None
-            status["why_incomplete"] = f"copper open for {missing}: no legacy total"
+            status["why_incomplete"] = f"uncomputed sources {missing}: no legacy total"
             return status
         return _legacy(ev, status)
     if not obs:
@@ -494,7 +494,7 @@ def evaluate(ev, intent=None, brief=None):
     status["incomplete_terms"] = [r["id"] for r in rows if r.get("incomplete")]
     status["assumed_limits"] = [r["id"] for r in rows if r.get("assumed")]
     if missing:
-        status["why_incomplete"] = (f"copper open for {missing}: the tiers count only the terms none of those "
+        status["why_incomplete"] = (f"uncomputed sources {missing}: the tiers count only the terms none of those "
                                     f"sources could feed; {status['incomplete_terms']} are reported, not priced")
     # what nobody asked about, largest against its old reference first
     un = []
@@ -605,6 +605,16 @@ def _gap(t, missing, opened=()):
     if not missing:
         return []
     kinds = [k for k in KINDS if fnmatch.fnmatch(k, t["obs"])]
+    pat = (t.get("where") or {}).get("source")
+    pats = pat if isinstance(pat, list) else [pat] if pat else []
+    out = []
+    if ("thermal" in missing and any(k in ("loss.copper", "drop.rail", "loss.part", "temp.junction", "temp.rise") for k in kinds)
+            and (not pats or any(fnmatch.fnmatch("dc", p) for p in pats))):
+        out.append("thermal")
+    if "loss.loop_ac" in kinds:
+        out.extend(s for s in missing if s.startswith("harmonics:")
+                   and (not pats or any(fnmatch.fnmatch(s.removeprefix("harmonics:"), p) for p in pats)))
+    missing = [s for s in missing if s != "thermal" and not s.startswith("harmonics:")]
     if all(k in OPEN_KINDS or k == "loss.copper_ac" for k in kinds if k not in DC_KINDS):
         # only a switching cell (a source named cell:..., its ripple ripple:...) has these observations
         cell_only = [k for k in kinds if k not in DC_KINDS]
@@ -612,14 +622,11 @@ def _gap(t, missing, opened=()):
                    or (s.startswith("ripple:") and "loss.copper_ac" in cell_only)]
     else:
         missing = [s for s in missing if not s.startswith("ripple:") or "loss.copper_ac" in kinds]
-    out = []
     if "dc" in missing and any(k in DC_KINDS for k in kinds):
         out.append("dc")
     ac = [s for s in missing if s != "dc"]
     if ac and any(k not in DC_KINDS for k in kinds):
-        pat = (t.get("where") or {}).get("source")
-        pats = (pat if isinstance(pat, list) else [pat]) if pat else None
-        out += [s for s in ac if pats is None or any(fnmatch.fnmatch(s, p) for p in pats)]
+        out += [s for s in ac if not pats or any(fnmatch.fnmatch(s, p) for p in pats)]
     return out
 
 
