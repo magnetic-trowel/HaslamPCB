@@ -5,11 +5,24 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 from shapely.geometry import LineString, Point, box
 
 from haslam.elastic.fixtures import toy
 from haslam.elastic.model import ALL, Band, Body, Design, Drawn, NetSpec, PadShape, Plan, ViaSite
-from haslam.elastic.realise import check, realise, stats
+from haslam.elastic.realise import _Stage, _visible, _visible_batch, check, realise, stats
+
+
+def test_batched_visibility_preserves_graph_and_edge_order():
+    region = box(0, 0, 12, 10).difference(box(4, 3, 8, 7))
+    extra = np.random.default_rng(36).uniform(0, (12, 10), size=(300, 2))
+    stage = _Stage(region, 1, extra)
+    pairs = np.triu_indices(len(stage.P), 1)
+    for prune in (False, True):
+        got = _visible(stage, prune)
+        expected = _visible_batch(stage, prune, *pairs)
+        for a, b in zip(got, expected):
+            np.testing.assert_array_equal(a, b)
 
 
 # ---- helpers ------------------------------------------------------------------------------------------------

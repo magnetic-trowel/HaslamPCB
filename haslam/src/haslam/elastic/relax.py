@@ -154,18 +154,28 @@ def _merge_convex(parts):
     parts = list(parts)
     if len(parts) > 150:
         return parts
+    bounds = np.asarray([p.bounds for p in parts]).reshape(-1, 4)
     changed = True
     while changed:
         changed = False
         for i in range(len(parts)):
-            for j in range(i + 1, len(parts)):
+            lo_x, lo_y, hi_x, hi_y = bounds[i]
+            rest = bounds[i + 1:]
+            # A disjoint bounding box cannot share an edge. Recompute the
+            # merged hull's bounds because the convexity tolerance allows growth.
+            nearby = ((rest[:, 0] <= hi_x) & (rest[:, 1] <= hi_y) &
+                      (rest[:, 2] >= lo_x) & (rest[:, 3] >= lo_y))
+            for j in np.flatnonzero(nearby) + i + 1:
                 a, b = parts[i], parts[j]
                 if a.intersection(b).length <= 1e-9:
                     continue
                 u = unary_union([a, b])
-                if u.geom_type == "Polygon" and u.convex_hull.area - u.area <= 1e-9 * max(1.0, u.area):
-                    parts[i] = u.convex_hull
+                hull = u.convex_hull
+                if u.geom_type == "Polygon" and hull.area - u.area <= 1e-9 * max(1.0, u.area):
+                    parts[i] = hull
                     del parts[j]
+                    bounds[i] = hull.bounds
+                    bounds = np.delete(bounds, j, axis=0)
                     changed = True
                     break
             if changed:
@@ -271,7 +281,7 @@ def _normals(V):
     return n
 
 
-def _sat(VA, mA, VB, mB, margin):
+def _sat(VA, mA, VB, mB, margin, contacts=True):
     """Separating-axis penetration of convex pairs. Returns (hit index, depth, direction B should move, contact)."""
     axes = np.concatenate([_normals(VA), _normals(VB)], axis=1)
     PA = np.einsum("mad,mkd->mak", axes, VA)
@@ -283,6 +293,8 @@ def _sat(VA, mA, VB, mB, margin):
     ar = np.arange(len(ia))
     depth = o[ar, ia]
     hit = np.nonzero(depth > 0)[0]
+    if not contacts:
+        return hit, depth[hit], None, None
     if len(hit) == 0:
         return hit, depth[hit], np.zeros((0, 2)), np.zeros((0, 2))
     ia, depth = ia[hit], depth[hit]
@@ -661,7 +673,7 @@ class _Model:
         self.inline = inline_parts(self.d, X, self) if self.inline_on else None
 
     # -- energy and gradient --
-    def eval(self, X, wo, wc, grad=True):
+    def eval(self, X, wo, wc, grad=True, moving_pairs=None):
         # counted work (haslam.budget): one evaluation over its tension segments, pushes and bodies
         budget.charge("el_relax_eval", 1 + (len(self.seg[0]) if self.seg is not None else 0)
                       + len(self.push or ()) + len(X) / 3.0)
@@ -714,10 +726,10 @@ class _Model:
                 _acc(G, X, ab, Pa, g)
         # overlap of outlines (and walls)
         self._last_c = None
-        ov, ct = self._pairs(X, self.O, outline=True)
+        ov, ct = self._pairs(X, self.O, outline=True, moving=None if moving_pairs is None else moving_pairs[0])
         cu = (0.0, 0.0)
         if self.C is not None:
-            cu = self._pairs(X, self.C, outline=False)
+            cu = self._pairs(X, self.C, outline=False, moving=None if moving_pairs is None else moving_pairs[1])
         if grad:
             for res in (self._last_o, self._last_c):
                 if res is None:
@@ -763,51 +775,89 @@ class _Model:
             G[self.fixed] = 0.0
         return E, G
 
-    def _pairs(self, X, Pc, outline):
+    def relocation_pairs(self, X, body):
+        """The stationary geometry for trials of one body."""
+        out = []
+        for pc in (self.O, self.C):
+            if pc is None:
+                out.append(None)
+                continue
+            local = np.flatnonzero(pc.body == body)
+            rest = np.flatnonzero(pc.body != body)
+            centres = _tf(X, pc.body[rest], pc.c[rest])
+            out.append((local, rest, centres, cKDTree(centres) if len(rest) else None,
+                        pc.r[rest].max(initial=0.0)))
+        return out
+
+    def _pairs(self, X, Pc, outline, moving=None):
         """Broad phase + SAT for one piece set. Returns (overlap depth^2 sum, wall depth^2 sum); keeps the contacts."""
         store = "_last_o" if outline else "_last_c"
         setattr(self, store, None)
         if Pc.n < 2:
             return 0.0, 0.0
-        C = _tf(X, Pc.body, Pc.c)
-        if outline:
+        if moving is not None:
+            local, rest, centres, tree, radius = moving
+            if not len(local) or tree is None:
+                return 0.0, 0.0
+            cm = _tf(X, Pc.body[local], Pc.c[local])
+            seen = tree.query_ball_point(cm, Pc.r[local] + radius + self.margin + 1e-6)
+            lengths = [len(row) for row in seen]
+            if not any(lengths):
+                return 0.0, 0.0
+            k, q = np.repeat(np.arange(len(local)), lengths), np.concatenate(seen).astype(np.intp)
+            i, j = local[k], rest[q]
+            sep = cm[k] - centres[q]
+            if outline:
+                swap = i > j
+            else:
+                # Use the same side of each pair as the full through-copper query.
+                swap = Pc.through[j] & (~Pc.through[i] | (j < i))
+            i, j = np.where(swap, j, i), np.where(swap, i, j)
+        elif outline:
+            C = _tf(X, Pc.body, Pc.c)
             tree = cKDTree(C)
             pr = tree.query_pairs(2 * Pc.r.max() + self.margin + 1e-6, output_type="ndarray")
         else:
             ti = np.nonzero(Pc.through)[0]
             if not len(ti):
                 return 0.0, 0.0
+            C = _tf(X, Pc.body, Pc.c)
             tree = cKDTree(C)
             lst = tree.query_ball_point(C[ti], Pc.r[ti] + Pc.r.max() + self.margin + 1e-6)
             pr = np.array([(t, j) for t, js in zip(ti, lst) for j in js], int).reshape(-1, 2)
-        if not len(pr):
-            return 0.0, 0.0
-        i, j = pr[:, 0], pr[:, 1]
+        if moving is None:
+            if not len(pr):
+                return 0.0, 0.0
+            i, j = pr[:, 0], pr[:, 1]
+            sep = C[i] - C[j]
         bi, bj = Pc.body[i], Pc.body[j]
         keep = (bi != bj) & ~(self.fixed[bi] & self.fixed[bj])
         if outline:
             keep &= (Pc.mask[i] & Pc.mask[j]) != 0
-        else:
+        elif moving is None:
             # a through pair is seen from both ends: keep one
             keep &= ~(Pc.through[j] & (j < i))
-        keep &= np.linalg.norm(C[i] - C[j], axis=1) <= Pc.r[i] + Pc.r[j] + self.margin + 1e-6
+        else:
+            keep &= Pc.through[i] | Pc.through[j]
+        keep &= np.linalg.norm(sep, axis=1) <= Pc.r[i] + Pc.r[j] + self.margin + 1e-6
         i, j = i[keep], j[keep]
         if not len(i):
             return 0.0, 0.0
         wall = (Pc.body[i] == self.W) | (Pc.body[j] == self.W)
         marg = np.where(wall, 0.0, self.margin)
         VA, VB = _tf(X, Pc.body[i], Pc.V[i]), _tf(X, Pc.body[j], Pc.V[j])
-        hit, dep, dirv, cp = _sat(VA, Pc.valid[i], VB, Pc.valid[j], marg)
+        hit, dep, dirv, cp = _sat(VA, Pc.valid[i], VB, Pc.valid[j], marg, contacts=moving is None)
         if not len(hit):
             return 0.0, 0.0
         wl = wall[hit]
-        wts = np.where(wl, self._wc, self._wo)
-        setattr(self, store, (Pc.body[i[hit]], Pc.body[j[hit]], dep, dirv, cp, wts))
+        if moving is None:
+            wts = np.where(wl, self._wc, self._wo)
+            setattr(self, store, (Pc.body[i[hit]], Pc.body[j[hit]], dep, dirv, cp, wts))
         return float((dep[~wl] ** 2).sum()), float((dep[wl] ** 2).sum())
 
-    def total(self, X, wo, wc, grad=True):
+    def total(self, X, wo, wc, grad=True, moving_pairs=None):
         self._wo, self._wc = wo, wc
-        return self.eval(X, wo, wc, grad)
+        return self.eval(X, wo, wc, grad, moving_pairs=moving_pairs)
 
 
 def inline_parts(design, X=None, m=None):
@@ -1070,11 +1120,14 @@ def _relocate(m, X, bodies, wo, wc, rng, n=48):
     if o is None or o.is_empty:
         return X, 0
     x0, y0, x1, y1 = o.bounds
-    E0 = m.total(X, wo, wc, grad=False)[0]["total"]
     acc = 0
     for i in bodies:
         if B[i].fixed:
             continue
+        # Collisions between stationary bodies contribute the same constant to
+        # every trial of this body, including its incumbent pose.
+        moving = m.relocation_pairs(X, i)
+        E0 = m.total(X, wo, wc, grad=False, moving_pairs=moving)[0]["total"]
         angs = [math.radians(a) for a in B[i].angles] if B[i].angles else [X[i, 2] + k * math.pi / 2 for k in range(4)]
         best = None
         for _ in range(n):
@@ -1094,11 +1147,11 @@ def _relocate(m, X, bodies, wo, wc, rng, n=48):
             else:
                 Y[i, 0], Y[i, 1] = rng.uniform(x0, x1), rng.uniform(y0, y1)
                 Y[i, 2] = angs[int(rng.integers(len(angs)))]
-            E = m.total(Y, wo, wc, grad=False)[0]["total"]
+            E = m.total(Y, wo, wc, grad=False, moving_pairs=moving)[0]["total"]
             if E < E0 - 1e-9 and (best is None or E < best[0]):
                 best = (E, Y)
         if best is not None:
-            E0, X = best
+            _, X = best
             acc += 1
     return X, acc
 
