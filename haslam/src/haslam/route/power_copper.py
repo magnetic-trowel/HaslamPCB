@@ -130,6 +130,13 @@ DEFAULTS = dict(
     to_class=False,           # PROTOTYPE (gfix-auto-widen): also widen switch nodes and every other net drawn narrower
                               # than its class width, up to that class width and no wider (the router's intended
                               # width); necks at small lands as for rails. Rails and grounds keep max_width.
+    plan_currents=True,       # test switch: a power/ground net the operating facts give no current takes the
+                              # evaluator's DC plan's (haslam.excite.dc.planned_injections, per net, typical point;
+                              # class priors marked assumed), and tracks grow in order of the watts each saves per
+                              # mm2 of copper (I^2 R_s / (w w')). False: operating facts only (as before)
+    pour_stranded=True,       # test switch: a rail the DC plan loads whose own (inherited) pour no longer reaches
+                              # every loaded pad gets vector copper written as zones along its routed copper,
+                              # whatever its current (stranded_rails). False: off
 )
 
 VICTIM_ROLES = ("clock", "high_speed", "analog", "rf")
@@ -488,6 +495,7 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
         stats.setdefault("entries", {}).update(n_in)
         # each track's current (for the pads that grown copper of a loaded track would reach)
         stats["track_i"] = stats.get("track_i", []) + [(lines[ti], i) for ti, i in t_i.items() if i > 0]
+        stats.setdefault("by_uuid", {}).update({mine[ti].uuid: i for ti, i in t_i.items() if mine[ti].uuid})
         if stats.get("want_graph"):
             # the solved network, for a caller that needs more than currents (synth's width gate: drop to each load
             # and a conduction model of the copper). V is in units of the sheet resistance (volts = V * rho / t);
@@ -842,6 +850,11 @@ class PowerCopper:
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
         self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
+        self.current_src = {n: "operating" for n in self.current}
+        self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
+        self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
+        if self.o.get("plan_currents", True):
+            self._plan_currents(op)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -875,6 +888,8 @@ class PowerCopper:
         za = self.o.get("zone_above_a")
         self.zone_nets = ({n for n in self.power | self.ground if self.current.get(n, 0.0) > float(za)}
                           if za is not None else set())
+        self.stranded = self.stranded_rails() if self.o.get("pour_stranded", True) else {}
+        self.zone_nets |= set(self.stranded)
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
         self.optimized = set()
@@ -887,9 +902,116 @@ class PowerCopper:
         if self.min_cu_names:
             self.stats["minimal_copper_areas"] = self.min_cu_names
         self.t_setup = clock_now() - t0
+        if self.plan_inj:
+            self.stats["currents_from_plan"] = {n: [round(self.current[n], 4), self.current_src[n]]
+                                                for n in sorted(self.current) if self.current_src[n] != "operating"}
+        if self.stranded:
+            self.stats["stranded_rails"] = self.stranded
         log(f"[power-copper] currents {dict((k, round(v, 3)) for k, v in self.current.items())}")
         log(f"[power-copper] {len(self.power)} rails, {len(self.ground)} grounds, {len(self.switch)} switch nodes, "
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
+
+    # ---------------------------------------------------------------- currents
+    def _plan_currents(self, op):
+        """The evaluator's DC plan (haslam.excite.dc.planned_injections, per net, at the typical point) of this board
+        under its operating facts, else its intent file, else the class priors the evaluator itself uses: every
+        power/ground net the operating facts give no current takes the plan's (the sum of what enters its copper).
+        A net whose load currents rest on a class prior is marked "plan (assumed)": a prior, estimated from the
+        parts, that the evaluator scores the same way; "plan" when every load is a stated fact or a curated part.
+        No plan (no rail with a source and a load): nothing changes."""
+        from haslam.board.kicad_file import load
+        from haslam.excite import dc as DC
+        from haslam.excite.beliefs import board_facts
+        try:
+            src = {}
+            inj = DC.planned_injections(load(self.path), board_facts(op, str(self.path)), sources=src, per_net=True)
+        except Exception as e:      # noqa: BLE001 - no plan: operating facts alone, never a failed pass
+            self.log(f"[power-copper] no DC plan ({type(e).__name__}: {e})")
+            return
+        if not inj:
+            return
+        self.plan_inj, self.plan_src = inj, src
+        net_of = {}
+        for f in self.board.footprints:
+            for p in f.pads:
+                if p.net:
+                    net_of[f"{f.ref}.{p.number}"] = p.net
+        amps, known = {}, {}
+        for tok, a in inj.items():
+            n = net_of.get(tok)
+            if n in self.power or n in self.ground:
+                if a > 0:
+                    amps[n] = amps.get(n, 0.0) + float(a)
+                known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
+        for n, a in amps.items():
+            if n not in self.current and a > 0:
+                self.current[n] = a
+                self.current_src[n] = "plan" if known.get(n) else "plan (assumed)"
+
+    def _plan_pads(self, nets):
+        """{net: [(token, geometry, layers)]} of the pads of `nets` (branch_currents' pads)."""
+        pads = {}
+        for fps in self.sp.pads_by_fp.values():
+            for p in fps:
+                if p.kind == "pad" and p.net in nets and isinstance(p.owner, tuple):
+                    pads.setdefault(p.net, []).append((f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers))
+        return pads
+
+    def plan_track_amps(self, nets):
+        """{track uuid: A} through the routed tracks of `nets` under the DC plan (branch_currents: a resistive solve
+        of each net's copper, fills and vias joined), {} without a plan."""
+        if not self.plan_inj:
+            return {}
+        pads = self._plan_pads(nets)
+        vias = getattr(self.board, "vias", []) or []
+        out = {}
+        for net in sorted(nets):
+            if not any(abs(self.plan_inj.get(tok, 0.0)) > 0 for tok, _g, _l in pads.get(net, [])):
+                continue
+            st = {}
+            try:
+                branch_currents(net, self.board.tracks, vias, pads.get(net, []), self.fills.get(net) or {},
+                                self.plan_inj, stats=st)
+            except Exception as e:      # noqa: BLE001 - a net the solve cannot take keeps its net current
+                self.log(f"[power-copper] {net}: no branch currents ({type(e).__name__}: {e})")
+                continue
+            out.update(st.get("by_uuid") or {})
+        return out
+
+    def stranded_rails(self):
+        """{net: [loaded pads its pour misses]}: the rails the DC plan loads that have a zone of their own on the
+        input (a pour the board's designer drew) whose fill does not join every loaded pad in one piece. After
+        re-placement such a pour no longer spans its source and loads (the parts moved, the zone did not), and the
+        router joins the moved pads with track beside it; vector copper written as zones (pours) along the net's
+        routed copper bridges them. No current threshold: the gate keeps what DRC allows, and the copper costs
+        nothing but free room."""
+        if not self.plan_inj:
+            return {}
+        poured = {z.net for z in getattr(self.board, "zones", []) or []
+                  if z.net and not str(getattr(z, "name", "") or "").startswith("haslam-")}
+        nets = (self.power & poured) - self.switch
+        if not nets:
+            return {}
+        out = {}
+        for net, pads in self._plan_pads(nets).items():
+            loaded = [(tok, g, set(lys or ())) for tok, g, lys in pads if abs(self.plan_inj.get(tok, 0.0)) > 0]
+            if len(loaded) < 2:
+                continue
+            pieces = [(l, g) for l, gs in (self.fills.get(net) or {}).items() for g in gs]
+            if any(all((not lys or l in lys) and g.intersects(pg) for _t, pg, lys in loaded) for l, g in pieces):
+                continue                     # one piece of its pour joins every loaded pad: it carries the rail
+            miss = sorted(tok for tok, pg, lys in loaded
+                          if not any((not lys or l in lys) and g.intersects(pg) for l, g in pieces))
+            out[net] = miss or [tok for tok, _g, _l in loaded]
+        return out
+
+    def watts_key(self, t, cap):
+        """Watts saved per mm2 of copper by growing track t from its width to `cap`: I^2 R_s (1/w - 1/w') / (w' - w)
+        = I^2 R_s / (w w'), I the track's current under the DC plan (else its net's)."""
+        i = self.track_amps.get(t.uuid)
+        if i is None:
+            i = self.current.get(t.net, 0.0)
+        return float(i) ** 2 * (MAT.RHO_CU_OHM_MM / MAT.CU_1OZ_MM) / max(t.width * max(cap, t.width), 1e-9)
 
     # ---------------------------------------------------------------- spacing
     def _extra(self, it, layer, own_layer):
@@ -1013,9 +1135,18 @@ class PowerCopper:
         nets = ((self.power | self.ground) - set(self.quiet_nets())) | extra
         by_uuid = {it.uuid: it for it in sp.existing if it.kind == "track"}
         ladder = self.o["ladder"]
-        order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0), t.net in self.ground))
+        if self.plan_inj and not self.track_amps:
+            self.track_amps = self.plan_track_amps((self.power | self.ground) & nets)
+        if self.plan_inj:
+            # contested room goes to the copper that saves the most watts per mm2 (the DC plan's branch currents)
+            order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.watts_key(t, self._cap(t))
+                                                             if t.net in self.power | self.ground else 0.0, t.uuid))
+        else:
+            order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0),
+                                                             t.net in self.ground))
         for t in order:
-            if t.locked or t.net in self.optimized or t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
+            if (t.locked or t.net in self.optimized or t.net not in nets
+                    or (t.net in self.zone_nets and t.net not in self.stranded) or t.layer not in sp.items):
                 continue
             if t.mid is not None:
                 self._widen_arc(t, by_uuid.get(t.uuid), ladder)
@@ -2150,7 +2281,8 @@ class PowerCopper:
             return self.grow_vector()
         n = self.widen()
         if self.zone_nets:
-            # rails above zone_above_a: pours, not tracks (their tracks stay as routed, the zone joins them)
+            # rails above zone_above_a: pours, not tracks (their tracks stay as routed, the zone joins them); stranded
+            # rails (stranded_rails): their widened tracks and a pour along them, gated apart
             n += self.grow_vector(nets=self.zone_nets, out="zones")
             self.stats["zone_nets"] = sorted(self.zone_nets)
         return n
