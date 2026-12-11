@@ -126,3 +126,20 @@ def test_auto_policy_is_the_default(board, monkeypatch):
     r = obj.stats["optimization"]["VIN"]
     assert r["objective"] == "efficiency" and r["selected"]["path"] != "original" and obj.edits
     assert r["selected"]["loss_mw"] < r["trials"][0]["loss_mw"]
+
+
+
+def test_auto_policy_return_takes_its_most_sensitive_rail():
+    from types import SimpleNamespace as NS
+
+    def part(*nets):
+        return NS(pads=[NS(net=n) for n in nets])
+    # GND returns a 12 V converter and a 1.8 V core; AGND only a 3.3 V part; PGND a part with no named rail
+    board = NS(footprints=[part("+12V", "GND"), part("+1V8", "GND"), part("+3V3", "AGND"), part("VX", "PGND")])
+    pc_ = NS(board=board, power={"+12V", "+1V8", "+3V3", "VX"}, ground={"GND", "AGND", "PGND"},
+             current={"GND": 3.0, "AGND": 0.2, "PGND": 1.0, "+12V": 2.0}, o=dict(max_width=3.0))
+    nets = opt.auto_policy(pc_)["nets"]
+    assert nets["GND"]["drop_mv"] == pytest.approx(18.0)     # 1 % of 1.8 V, not of 12 V
+    assert nets["AGND"]["drop_mv"] == pytest.approx(33.0)
+    assert nets["PGND"]["drop_mv"] == pytest.approx(18.0)    # the board's lowest rail
+    assert nets["+12V"]["drop_mv"] == pytest.approx(120.0) and "VX" not in nets

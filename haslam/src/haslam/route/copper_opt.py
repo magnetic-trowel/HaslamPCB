@@ -371,18 +371,27 @@ AUTO_RISE_C = 10.0     # power_copper's own IPC sizing rise (ipc_width)
 
 
 def auto_policy(pc):
-    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
-    (the rail's name; a return takes the board's highest rail). Limits: drop DROP_SHARE x DROP_SPLIT of the voltage,
-    AUTO_RISE_C rise, the normal pass's width cap. None when no net qualifies: the normal pass alone."""
+    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage.
+    A rail's voltage is in its name. A return's drop is in series with every load that returns through it, so it takes
+    the lowest rail among the parts with a pad on it (the most sensitive load; the board's lowest rail when none is
+    known). Limits: drop DROP_SHARE x DROP_SPLIT of that voltage, AUTO_RISE_C rise, the normal pass's width cap. None
+    when no net qualifies: the normal pass alone."""
     from haslam.physics.build import _volts
     from .power_copper import width_cap
 
-    volts = {n: _volts(n) for n in pc.power}
-    top = max((v for v in volts.values() if v), default=None)
+    volts = {n: v for n in pc.power if (v := _volts(n))}
+    low = {}
+    for f in pc.board.footprints:
+        nets = {p.net for p in f.pads if p.net}
+        rails = [volts[n] for n in nets if n in volts]
+        for g in nets & set(pc.ground):
+            if rails:
+                low[g] = min(low.get(g, math.inf), *rails)
+    lowest = min(volts.values(), default=None)
     nets = {}
     for n in sorted(pc.power | pc.ground):
         amps = pc.current.get(n) or 0.0
-        v = volts.get(n) if n in pc.power else top
+        v = volts.get(n) if n in pc.power else low.get(n, lowest)
         if amps <= 0 or not v:
             continue
         nets[n] = dict(amps=float(amps), drop_mv=1e3 * v * width.DROP_SHARE * width.DROP_SPLIT, rise_c=AUTO_RISE_C,
