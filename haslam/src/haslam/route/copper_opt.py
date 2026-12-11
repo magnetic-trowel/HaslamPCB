@@ -370,16 +370,35 @@ def _search(pc, net, s, cfg, items):
 AUTO_RISE_C = 10.0     # power_copper's own IPC sizing rise (ipc_width)
 
 
+def rail_volts(pc):
+    """{rail: |V|} of the power nets, by the best source: the intent's stated nets.<name>.V_V (the LLM's facts), then
+    the circuit brief's volts (resolved through the converters and paths), then the voltage in the net's name."""
+    from haslam.intent.facts import facts_of, for_board
+    from haslam.physics.build import _volts
+
+    try:
+        stated = facts_of(for_board(getattr(pc, "path", None))[0]).get("nets") or {}
+    except Exception:  # noqa: BLE001 - an unreadable intent: the brief and the names
+        stated = {}
+    brief = (getattr(pc, "brief", None) or {}).get("nets") or {}
+    out = {}
+    for n in pc.power:
+        for v in ((stated.get(n) or {}).get("V_V"), (brief.get(n) or {}).get("volts"), _volts(n)):
+            if isinstance(v, (int, float)) and math.isfinite(v) and v:
+                out[n] = abs(float(v))
+                break
+    return out
+
+
 def auto_policy(pc):
-    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage.
-    A rail's voltage is in its name. A return's drop is in series with every load that returns through it, so it takes
+    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
+    (rail_volts). A return's drop is in series with every load that returns through it, so it takes
     the lowest rail among the parts with a pad on it (the most sensitive load; the board's lowest rail when none is
     known). Limits: drop DROP_SHARE x DROP_SPLIT of that voltage, AUTO_RISE_C rise, the normal pass's width cap. None
     when no net qualifies: the normal pass alone."""
-    from haslam.physics.build import _volts
     from .power_copper import width_cap
 
-    volts = {n: v for n in pc.power if (v := _volts(n))}
+    volts = rail_volts(pc)
     low = {}
     for f in pc.board.footprints:
         nets = {p.net for p in f.pads if p.net}

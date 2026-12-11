@@ -143,3 +143,14 @@ def test_auto_policy_return_takes_its_most_sensitive_rail():
     assert nets["AGND"]["drop_mv"] == pytest.approx(33.0)
     assert nets["PGND"]["drop_mv"] == pytest.approx(18.0)    # the board's lowest rail
     assert nets["+12V"]["drop_mv"] == pytest.approx(120.0) and "VX" not in nets
+
+
+
+def test_rail_volts_prefer_the_intent_then_the_brief(monkeypatch):
+    from types import SimpleNamespace as NS
+    import haslam.intent.facts as facts
+
+    monkeypatch.setattr(facts, "for_board", lambda p: ({"nets": {"VCORE": {"V_V": 0.9}}}, None))
+    pc_ = NS(path="b.kicad_pcb", power={"VCORE", "VDD", "+5V", "VX"},
+             brief={"nets": {"VCORE": {"volts": 1.0}, "VDD": {"volts": 3.3}, "+5V": {"volts": None}}})
+    assert opt.rail_volts(pc_) == {"VCORE": 0.9, "VDD": 3.3, "+5V": 5.0}
