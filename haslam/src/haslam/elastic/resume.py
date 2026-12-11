@@ -48,6 +48,18 @@ def _source_digest():
     return h.hexdigest()
 
 
+def _runtime_modules():
+    """Make the modules haslam builds at run time rather than imports: the numba variants of its kernels, executed from
+    one source file under another module name (physics.jit._load). A save refers to their functions by that name, and
+    a fresh process has no such module until the code that builds it has run, so the save could not be read and every
+    resume started afresh."""
+    from haslam.physics import jit
+    from haslam.route import critical_grid
+    if jit.enabled():
+        jit.nb()
+    critical_grid.kernels()
+
+
 class Resumer:
     def __init__(self, argv, board, env=os.environ):
         d = env.get(ENV_DIR)
@@ -83,6 +95,7 @@ class Resumer:
         if not f.exists():
             return None
         try:
+            _runtime_modules()
             with open(f, "rb") as fh:
                 saved = pickle.load(fh)
         except Exception as e:      # noqa: BLE001 - a broken save starts the run afresh

@@ -55,6 +55,8 @@ def test_a_paused_and_resumed_run_writes_the_same_board(tmp_path):
             break
         assert r.returncode == resume.PAUSED_RC, r.stdout[-2000:] + r.stderr[-2000:]
         where.append(next(ln for ln in r.stdout.splitlines() if ln.startswith("resume: paused at")).split()[3])
+        assert "starting afresh" not in r.stdout, r.stdout[-2000:]     # a save that cannot be read repeats the run
+        assert where[-1] not in where[:-1], f"paused twice at {where[-1]}: the run did not resume"
         st = json.loads((rdir / resume.STATUS).read_text())
         assert st["pausable"] is False and st["saved"] == where[-1]
     else:
