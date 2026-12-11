@@ -296,6 +296,15 @@ def _trial_stage(args):
                     rec["drc_excess"] = 1.0 + rec["room"]["excess_mm2"]
                     rec["stage_s"] = round(time.time() - t0, 1)
                     return rec
+        # parts posed onto each other (courtyards, holes in a courtyard: KiCad's errors, from the geometry): no copper
+        # can repair them, so the trial is infeasible, decided before synthesis like an unplaced member
+        from haslam.stage.legal import part_conflicts
+        conflicts = part_conflicts(bp, parts=set(poses), before=b)
+        if conflicts:
+            rec["part_conflicts"] = conflicts
+            rec["drc_excess"] = len(conflicts)
+            rec["stage_s"] = round(time.time() - t0, 1)
+            return rec
         infop = stage_info(bp, cell)
         sw_pads = _net_pads(bp, infop, infop["sw"], region_of(bp, infop, 2.0))
         sw0 = min([min(pp.bounds[2] - pp.bounds[0], pp.bounds[3] - pp.bounds[1]) for _f, _p, pp in sw_pads] or [1.0])
