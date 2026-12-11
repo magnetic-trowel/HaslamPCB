@@ -86,6 +86,43 @@ def _plan_key(s, legal, pitch):
     return (not legal, s.get("unrouted", 0), round(bad, 3), round(s.get("length", 0.0), 1))
 
 
+class CandidateCost:
+    """Compare the soft costs under the same scales and feedback at every pose in a phase."""
+
+    def __init__(self, pitch):
+        self.pitch = pitch
+        self.feedback = relax.Gaps()
+        self.congested = set()
+        self.scales = {}
+
+    def note(self, design, pushes, congested=()):
+        # These gaps travel with their bodies. The relaxer's working gaps decay and include unrelated plan pressure.
+        self.feedback.from_pushes(design, pushes)
+        self.congested.update(congested)
+
+    def score(self, design, phase, routing_mm, plan=None):
+        phys = getattr(design, "physics", None)
+        if phys is not None:
+            clock.charge("el_phys_delta", 1)
+        physics = phys.drive_total(design) if phys is not None else 0.0
+        gaps, short_mm = self.feedback.short(design)
+        congested_mm = 0.0
+        if self.congested and plan is not None:
+            affected = [b for b in plan.bands if b.net in self.congested]
+            portals = {i for b in affected if b.routed for _, leg in b.legs for i in leg}
+            # Charge each contested portal once, even when the probe implicated several bands through it.
+            congested_mm = sum(plan.portals[i].over for i in sorted(portals))
+            congested_mm += self.pitch * sum(not b.routed for b in affected)
+        costs = dict(routing=routing_mm, physics=physics, fanout=short_mm + congested_mm)
+        floors = dict(routing=self.pitch, physics=1.0, fanout=self.pitch)
+        scales = self.scales.setdefault(phase, {k: max(floors[k], v) for k, v in costs.items()})
+        # Bound each term to one vote. A poor congestion estimate cannot drown out geometry seen by the probe.
+        cost = sum(v / (v + scales[k]) for k, v in costs.items())
+        return round(cost, 6), dict(routing_mm=round(routing_mm, 4), physics=round(physics, 4),
+                                     fanout_mm=round(short_mm, 4), fanout_gaps=gaps,
+                                     fanout_congestion_mm=round(congested_mm, 4), cost=round(cost, 6))
+
+
 def _fits(s, legal):
     return legal and s.get("driven", 0.0) <= 1e-6 and not s.get("crossings", 0) and not s.get("unrouted", 0)
 
@@ -162,10 +199,11 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, finish=None, needs=None, **_ignored):
+        decay=0.95, ground=None, finish=None, needs=None, checkpoint=None, score_candidates=False, **_ignored):
     """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
-    not here; the bridge is __main__'s, on the written board)."""
+    not here; the bridge is __main__'s, on the written board). A checkpoint can return a report and additional
+    placement pushes at the first plan while both poses and routing can still change."""
     t0 = time.time()
     c0 = clock.now()                    # the run's clock: counted work under HASLAM_BUDGET=work, else wall seconds
     if ground is not None:
@@ -199,6 +237,7 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         + (f"(needs {rep['needs']})" if needs else
            f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})"))
     pitch = _pitch(design)
+    scoring = CandidateCost(pitch) if score_candidates else None
     gaps = relax.Gaps(decay=decay)
     trust = TRUST0
     best = None            # (key, poses, plan, summary)
@@ -212,20 +251,33 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         s = _summarise(design, plan)
         tp = time.time() - tp
         s["legal"] = not illegal(design)
-        key = _plan_key(s, s["legal"], pitch)
-        better = best is None or key < best[0]
-        if better:
-            best = (key, poses(design), plan, s)
-            stall = 0
-        else:
-            stall += 1
         churn = _churn(s) if it else 0.0
         if it:
             trust = _adapt(trust, churn)
         gaps.begin()
         gaps.from_plan(design, plan)
         gaps.from_pushes(design, _crossing_pushes(design, plan))
+        probe_pushes = []
+        if checkpoint is not None and it == 0:
+            if plan_rounds <= 1:
+                rep["fanout_checkpoint"] = dict(status="skipped", reason="no subsequent plan round")
+            else:
+                probe_report, probe_pushes = checkpoint(design, plan, max(0.0, plan_end - clock.now()), log)
+                rep["fanout_checkpoint"] = probe_report
+                gaps.from_pushes(design, probe_pushes)
+                if scoring is not None:
+                    scoring.note(design, probe_pushes, probe_report.get("congested_nets", ()))
         gaps.end()
+        key = _plan_key(s, s["legal"], pitch)
+        if scoring is not None:
+            cost, s["selection"] = scoring.score(design, "plan", key[2], plan)
+            key = (*key[:2], cost, *key[2:])
+        better = best is None or key < best[0]
+        if better:
+            best = (key, poses(design), plan, s)
+            stall = 0
+        else:
+            stall += 1
         s.update(best=better, trust=trust, gaps=len(gaps), plan_s=tp, relax_s=t_rel, t=time.time() - t0)
         rep["rounds"].append({k: v for k, v in s.items() if k not in ("per_layer", "dirty_why")})
         log(f"plan {it}: driven overflow {s['driven']:.2f} mm (all {s.get('overflow', 0):.1f}: "
@@ -236,22 +288,29 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
             f" mm, legal {s['legal']}{', best' if better else ''}, trust {trust:.2f} mm, gaps {len(gaps)}, "
             f"plan {tp:.1f}s relax {t_rel:.1f}s, t {time.time() - t0:.0f}s")
         bs = best[3]
-        stop = ("fits" if _fits(bs, not best[0][0]) else
-                "drawable" if (not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS
+        settled = not bs.get("selection", {}).get("fanout_gaps")
+        stop = ("fits" if settled and _fits(bs, not best[0][0]) else
+                "drawable" if (settled and not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS
                                and not bs.get("unrouted", 0)) else
                 "patience" if stall >= PATIENCE else "clock" if clock.now() > plan_end else
                 "rounds" if it == plan_rounds - 1 else None)
-        if stop:
+        if stop and not (probe_pushes and clock.now() < plan_end):
             rep["stops"]["plan"] = stop
             break
+        before_feedback = poses(design) if probe_pushes else None
         tr = time.time()
         short0 = gaps.short(design)
         with clock.span("elastic.relax"):
             relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + it + 1, iters=step_iters, final=True)
         t_rel = time.time() - tr
+        if before_feedback is not None:
+            rep["fanout_checkpoint"]["relaxed"] = True
+            rep["fanout_checkpoint"]["moved_bodies"] = sum(a != b for a, b in zip(before_feedback, poses(design)))
         short1 = gaps.short(design)
         log(f"  relax: gaps short {short0[0]} ({short0[1]:.1f} mm) -> {short1[0]} ({short1[1]:.1f} mm)")
     bs = best[3]
+    if scoring is not None:
+        rep["selected_plan_round"] = max(i for i, row in enumerate(rep["rounds"]) if row["best"])
     log(f"plan phase: best driven overflow {bs['driven']:.2f} mm (all {bs.get('overflow', 0):.1f}), crossings "
         f"{bs.get('crossings', 0)}, "
         f"unrouted {bs.get('unrouted', 0)}, {len(rep['rounds'])} rounds, {time.time() - t0:.0f}s")
@@ -279,9 +338,12 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         st["violations"] = len(bad)
         legal = not illegal(design)
         key = (not legal, len(drawn.failed), len(bad), round(plan.overflow(), 3))
+        if scoring is not None:
+            cost, st["selection"] = scoring.score(design, "draw", key[-1], plan)
+            key = (*key[:3], cost, key[-1])
         better = bestd is None or key < bestd[0]
         if better:
-            bestd = (key, poses(design), plan, drawn)
+            bestd = (key, poses(design), plan, drawn, st)
             stall = 0
         else:
             stall += 1
@@ -291,7 +353,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         log(f"draw {it}: drawn {st.get('drawn')}, failed {st.get('failed')}, own-check violations {len(bad)}, "
             f"plan overflow {plan.overflow():.2f} mm, legal {legal}{', best' if better else ''}, trust {trust:.2f} mm,"
             f" draw {td:.1f}s, t {time.time() - t0:.0f}s")
-        stop = ("drawn" if not bestd[3].failed else "patience" if stall >= DRAW_PATIENCE else
+        settled = not bestd[4].get("selection", {}).get("fanout_gaps")
+        stop = ("drawn" if settled and not bestd[3].failed else "patience" if stall >= DRAW_PATIENCE else
                 "clock" if clock.now() > draw_end else "rounds" if it == draw_rounds - 1 else None)
         if stop:
             rep["stops"]["draw"] = stop
@@ -309,6 +372,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
             plan = planner.plan(design, prev=plan, seed=seed)
         trust = _adapt(trust, _churn(planner.summary(plan)))
     restore(design, bestd[1])
+    if scoring is not None:
+        rep["selected_draw_round"] = max(i for i, row in enumerate(rep["draws"]) if row["best"])
     plan, drawn = bestd[2], bestd[3]
     # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
     if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)

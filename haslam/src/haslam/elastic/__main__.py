@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """python -m haslam.elastic IN.kicad_pcb OUT.kicad_pcb [--seed N] [--modules FILE] [--report R.json] [--no-judge]
     [--ground SPEC] [--time S] [--budget-x F] [--metrics] [--stages auto|none|FILE] [--finish negotiate|none]
-    [--outline fixed|shrink|auto]
+    [--outline fixed|shrink|auto] [--fanout-checkpoint off|end|early]
 
 IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in it are not read, except locked parts.
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
@@ -16,6 +16,10 @@ FILE pre-made module specs.
 whole drawing locked ('close' bridge) and only if that still falls short re-routes the non-critical copper (full
 bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
 'none' leaves the draw phase's drawing.
+--fanout-checkpoint: 'end' enables fanout and neckdown in the finishing bridge. 'early' also runs one disposable
+probe during planning and feeds actionable blocked exits and placement violations into elastic's next relaxation.
+Both modes score candidates with placement physics. 'early' also scores unresolved probe gaps.
+The probe shares the planning budget. 'off' (default) uses the regular bridge and selection.
 --outline: 'fixed' (default) keeps the board outline; 'shrink' may shrink it toward the parts when that shortens the
 physics (haslam.elastic.outline: tried sizes, scored by physics and routability); 'auto' follows the intent's
 `board.outline`. A shrunk board is written beside OUT (OUT_STEM.outline/WxH/) and becomes the run's input.
@@ -114,6 +118,9 @@ def main(argv=None):
     ap.add_argument("--finish", default=DEFAULT_FINISH, choices=("negotiate", "bridge", "negotiate+bridge", "none"),
                     help="finish on the final drawing (haslam.elastic.negotiate); default %(default)s")
     ap.add_argument("--bridge-time", type=float, default=None, help="--finish bridge: route.cli --time (work units)")
+    ap.add_argument("--fanout-checkpoint", choices=("off", "end", "early"), default="off",
+                    help="end: enable fanout and neckdown in the finishing bridge; early: also probe once during "
+                         "placement and feed blocked exits back into relaxation (charged to the planning budget)")
     ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the budget (--time or its default)")
     ap.add_argument("--metrics", action="store_true", help="ground metrics of the written board in the report")
     ap.add_argument("--stages", default=DEFAULT_STAGES,
@@ -127,6 +134,8 @@ def main(argv=None):
                     help="board outline: keep it, shrink it, or as the intent's board.outline says (haslam.elastic."
                          "outline); default %(default)s")
     a = ap.parse_args(argv)
+    if a.fanout_checkpoint != "off" and a.finish not in ("bridge", "negotiate+bridge"):
+        ap.error("--fanout-checkpoint requires a bridge finishing mode")
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)
@@ -163,9 +172,16 @@ def main(argv=None):
         # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
         clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
     t0 = time.time()
+    checkpoint = None
+    if a.fanout_checkpoint == "early":
+        from . import fanout
+        checkpoint = fanout.checkpoint(a.out, a.seed)
     plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
-                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")})
+                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
+                                checkpoint=checkpoint, score_candidates=a.fanout_checkpoint != "off")
     rep["run_s"] = time.time() - t0
+    if a.fanout_checkpoint != "off":
+        rep.setdefault("fanout_checkpoint", {})["mode"] = a.fanout_checkpoint
     rep["budget_s"] = T
     rep["need_plan"] = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in plan_needs.items()}
     a._bridge_s = plan_needs["bridge"]
@@ -228,7 +244,8 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     au_e = _audit(negotiate, design, a.out)
     m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
     mine = negotiate.rank_key(j, m_e, au_e)
-    if a.finish == "negotiate+bridge" and not mine[0]:
+    fanout = a.fanout_checkpoint != "off"
+    if a.finish == "negotiate+bridge" and not any(mine[:2] if fanout else mine[:1]):
         rep["bridge"] = dict(skipped="no opens")
         return j
     t = time.time()
@@ -239,7 +256,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         # each try its own budget: the route's need for this board (split "need"), whatever the stages before took
         br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed,
                               time_s=a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME,
-                              log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag)
+                              log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag, fanout=fanout)
         out["tries"][tag] = br
         if not br.get("board"):
             continue
@@ -251,7 +268,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "
               f"{len(au.get('hazards') or [])}, rank {rk}")
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        if not rk[0]:
+        if not any(rk[:2] if fanout else rk[:1]):
             break                       # meets the specification: the full re-route is not needed
     best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},

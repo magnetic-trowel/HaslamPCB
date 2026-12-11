@@ -1642,12 +1642,13 @@ def _lock_all(path):
 
 
 def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print, keep_critical=True, keep_all=False,
-           tag="bridge"):
+           tag="bridge", fanout=False, probe=False):
     """Write the engine's placement with only its kept copper (_keep; every band's copper when keep_critical is
     False is dropped instead; with keep_all every drawn track and via is kept: the router then only closes the opens,
     the 'close' bridge), locked, and route the rest with `python -m haslam.route.cli route` under the design
     pipeline's environment (HASLAM_BUDGET=work, the pinned Freerouting fork), in OUT.<tag>/. Returns {'board': routed
-    path or None, 'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}."""
+    path or None, 'kept_tracks', 'kept_vias', 'locked', 'seconds', 'rc', 'log'}. A probe only routes
+    the placed board and its module copper, with one autorouter pass and no repair rounds."""
     import shutil
     import subprocess
     import sys
@@ -1693,21 +1694,39 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
     env["PYTHONPATH"] = src_root + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     cmd = [sys.executable, "-m", "haslam.route.cli", "route", str(inp), str(routed), "--seed", str(int(seed)),
            "--time", str(float(time_s)), "--report", str(wd / "route.json")]
+    if fanout:
+        cmd += ["--fanout", "--set", "bridge.neckdown=1"]
+    if probe:
+        cmd += ["--passes", "1", "--rounds", "0", "--no-finish", "--no-last-mile", "--no-thermal",
+                "--router-share", "0.45", "--set", "bridge.thermal_via_s=0"]
     logf = wd / "route.log"
     with open(logf, "w") as lf:
-        rc = subprocess.call(cmd, cwd=str(routed.parent), env=env, stdout=lf, stderr=subprocess.STDOUT)
+        if probe:
+            from haslam import proc
+            try:
+                rc = proc.run("elastic.fanout", cmd, cwd=str(routed.parent), env=env, stdout=lf,
+                              stderr=subprocess.STDOUT, timeout=budget.stage_wall(time_s)).returncode
+            except subprocess.TimeoutExpired:
+                rc = 124
+        else:
+            rc = subprocess.call(cmd, cwd=str(routed.parent), env=env, stdout=lf, stderr=subprocess.STDOUT)
     # counted work: the router's own clock (it runs under HASLAM_BUDGET=work) charged to this run's, so the bridge
     # spends the run's one budget; its last '[haslam.budget]' report says what it charged
+    charged = None
     try:
         for line in reversed(logf.read_text(errors="replace").splitlines()):
             if line.startswith("[haslam.budget] "):
-                budget.charge("child_s", float(json.loads(line[len("[haslam.budget] "):]).get("charged_s") or 0.0))
+                charged = float(json.loads(line[len("[haslam.budget] "):]).get("charged_s") or 0.0)
+                budget.charge("child_s", charged)
                 break
     except (OSError, ValueError, TypeError):   # a missing or unreadable report charges nothing (the wall ceiling still holds)
         pass
+    if probe and charged is None:
+        budget.charge("child_s", time_s)
     ok = routed.exists() and routed.stat().st_size > 0
     rep = dict(board=str(routed) if ok else None, kept_tracks=len(kept.tracks), kept_vias=len(kept.vias),
-               locked=locked, seconds=round(time.time() - t0, 1), rc=rc, log=str(logf))
+               locked=locked, seconds=round(time.time() - t0, 1), rc=rc, log=str(logf),
+               report=str(wd / "route.json"), input=str(inp))
     log(f"bridge: kept {len(kept.tracks)} tracks, {len(kept.vias)} vias (locked {locked}), route.cli rc {rc}, "
         f"{rep['seconds']} s")
     return rep
