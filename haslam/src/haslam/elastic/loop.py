@@ -219,6 +219,9 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     with clock.span("elastic.seed"):
         relax.seed(design, seed=seed)
         relax.relax(design, seed=seed, final=True)
+    if getattr(design, "power_policy", None):
+        from . import power
+        rep["power_plan"] = power.prepare(design)
     rep["stage_s"], rep["stops"] = {}, {}
     rep["stage_s"]["seed"] = clock.now() - c0
     left = max(0.0, end - clock.now())

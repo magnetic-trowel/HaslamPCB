@@ -35,6 +35,7 @@ def parse_policy(config, known):
         "budget",
         "price_per_mm2",
         "price_per_mm",
+        "price_per_via",
     }:
         raise ValueError("Invalid copper optimization settings")
     config = dict(config)
@@ -43,7 +44,7 @@ def parse_policy(config, known):
         raise ValueError("Objective must be cheapest or efficiency")
     if type(config.get("budget", 6)) is not int or not 1 <= config.get("budget", 6) <= 32:
         raise ValueError("Copper budget must be 1 to 32 candidates per net")
-    for k in ("price_per_mm2", "price_per_mm"):
+    for k in ("price_per_mm2", "price_per_mm", "price_per_via"):
         if k in config:
             _positive(config[k], k, True)
     nets = config.get("nets")
@@ -53,9 +54,12 @@ def parse_policy(config, known):
         if (
             n not in known
             or not isinstance(s, dict)
-            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm"}
+            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm", "max_parallel_vias"}
         ):
             raise ValueError(f"Unknown rail, return or limit for {n}")
+        count = s.get("max_parallel_vias", 4)
+        if type(count) is not int or not 1 <= count <= 16:
+            raise ValueError("max_parallel_vias must be 1 to 16 including the existing via")
         for k in ("amps", "drop_mv", "rise_c", "max_width_mm"):
             _positive(s.get(k), k)
         for k in ("hz", "detour_mm"):
@@ -155,6 +159,10 @@ def _profiles(pc, ts, items, pads, s):
         or pc.fills.get(ts[0].net)
     ):
         return
+    yield from _bypass(pc, ts, items, pads, s, profiles, dmax)
+
+
+def _bypass(pc, ts, items, pads, s, profiles, dmax):
     j = max(range(len(ts)), key=lambda k: math.dist(ts[k].start, ts[k].end))
     t = ts[j]
     if t.locked or any(u.mid is not None or u.layer != t.layer for u in ts) or t.uuid not in items:
@@ -244,9 +252,120 @@ def _candidate(pc, ts, groups, cap, cfg):
             length += line.length
             squares += line.length / p.width
         area += unary_union(shapes).area
-    priced = "price_per_mm2" in cfg or "price_per_mm" in cfg
+    priced = any(k in cfg for k in ("price_per_mm2", "price_per_mm", "price_per_via"))
     cost = area * cfg.get("price_per_mm2", 0) + length * cfg.get("price_per_mm", 0) if priced else area
     return routes, pieces, dict(area_mm2=area, length_mm=length, cost=cost, estimate_squares=squares)
+
+
+def validate_injections(net, inj, pads):
+    if (
+        not isinstance(inj, dict)
+        or not set(inj) <= set(pads)
+        or not all(type(v) in (int, float) and math.isfinite(v) for v in inj.values())
+        or not any(v > 0 for v in inj.values())
+        or not any(v < 0 for v in inj.values())
+        or abs(sum(inj.values())) > 1e-8
+    ):
+        raise ValueError(f"Unbalanced or unknown pad injections for {net}")
+
+
+def _direct(pc, ts, items, pads, spec, vias):
+    """One alternative for an unlocked, two-land via detour. Keep it atomic through DRC rollback."""
+    if (not vias or len(pads) != 2 or pc.board.zones or pc.fills.get(ts[0].net)
+            or any(v.locked or v.type != "through" for v in vias)
+            or any(t.locked or t.mid is not None or t.uuid not in items for t in ts)
+            or any(len(layers) != 1 for _, _, layers in pads)):
+        return
+    # Leave stitching, branched routes and via-in-pad structures alone. A simple chain has
+    # two endpoints, and exactly two incident segments at each intermediate node.
+    from collections import Counter
+    degree = Counter(p for t in ts for p in (t.start, t.end))
+    if (sum(v == 1 for v in degree.values()) != 2 or max(degree.values()) > 2
+            or any(degree[v.x, v.y] != 2 for v in vias)):
+        return
+    a, b = [tuple(round(x, 6) for x in g.centroid.coords[0]) for _, g, _ in pads]
+    if math.dist(a, b) < 1e-5 or not all(g.covers(Point(p)) for p, (_, g, _) in zip((a, b), pads)):
+        return
+    for i, t in enumerate(ts):
+        if not all(t.layer in layers for _, _, layers in pads):
+            continue
+        cap = min(spec["max_width_mm"], pc.sp.clamp_width(t.net, t.layer, spec["max_width_mm"]))
+        if t.width > cap:
+            continue
+        seed = replace(t, start=a, end=b)
+        pc._entering = pc._entered(seed)
+        profile = _profile(pc, seed, items[t.uuid], [a, b], cap)
+        if profile:
+            def groups(pieces):
+                return [pieces if j == i else [] for j in range(len(ts))]
+
+            yield "direct", groups(profile)
+            for path, detour in _bypass(pc, [seed], items, pads, spec, [profile], spec.get("detour_mm", 0)):
+                yield "direct " + path, groups(detour[0])
+            return
+
+
+def _arrays(pc, pieces, vias, limit):
+    """Grow a transverse row through *existing* shared track copper. No via-in-pad or stub assumptions.
+    Test spacing on all layers, including spacing between prospective holes. Return incremental rows."""
+    if limit < 2 or not vias or len(vias) > 16 or any(v.locked for v in vias):
+        return
+    net = vias[0].net
+    # Re-running the pass must not grow a second row on top of an existing cluster.
+    if any(math.hypot(u.x - v.x, u.y - v.y) <= max(u.size, v.size, pc.sp.same_net_via_pitch(net)) + .02
+           for i, u in enumerate(vias) for v in vias[:i]):
+        return
+    ends = {}
+    for p in pieces:
+        if p.mid is None:
+            for a, b in ((p.start, p.end), (p.end, p.start)):
+                ends.setdefault(a, []).append((p.layer, b, p.width))
+    rows = []
+    pitch = pc.sp.same_net_via_pitch(net)
+    for v in vias:
+        pos = (v.x, v.y)
+        legs = ends.get(pos, [])
+        if v.locked or v.type != "through" or len(legs) != 2 or legs[0][0] == legs[1][0]:
+            continue
+        # Each new annulus fits inside the end caps of both tracks. A transverse row
+        # spreads the current across the trace width instead of shadowing the first barrel.
+        room = (min(w for _, _, w in legs) - v.size) / 2
+        step = max(v.size, pitch, v.drill + (pc.sp.settings.get("hole_to_hole") or .25)) + .01
+        if room < step:
+            continue
+        x, y = legs[0][1]
+        angle = math.atan2(y - v.y, x - v.x)
+        row = []
+        for i in range(1, limit):
+            distance = i * step
+            if distance > room:
+                break
+            for sign in (1, -1):
+                a = round(v.x + sign * distance * math.sin(angle), 6)
+                b = round(v.y - sign * distance * math.cos(angle), 6)
+                if pc.sp.via_violations(net, a, b, size=v.size, drill=v.drill, first=True):
+                    continue
+                if any(math.hypot(a - u.x, b - u.y) < step - 2e-6 for u in row):
+                    continue
+                row.append(replace(v, x=a, y=b, uuid=""))
+                if len(row) == limit - 1:
+                    break
+            if len(row) == limit - 1:
+                break
+        if row:
+            rows.append((row, step))
+    added = []
+    for i in range(max((len(r) for r, _ in rows), default=0)):
+        before = len(added)
+        for row, step in rows:
+            if i >= len(row):
+                continue
+            via = row[i]
+            if all(math.hypot(via.x - u.x, via.y - u.y) >= max(step, u.size + .01, pitch + u.drill - via.drill + .01) - 2e-6
+                   for u in added):
+                added.append(via)
+        if len(added) > before:
+            yield list(added)
 
 
 def _search(pc, net, s, cfg, items):
@@ -262,22 +381,19 @@ def _search(pc, net, s, cfg, items):
         inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
     if not ts or inj is None:
         return None, dict(status="no tracks or missing injections")
-    if (
-        not isinstance(inj, dict)
-        or not set(inj) <= {k for k, g, l in pads}
-        or not all(type(v) in (int, float) and math.isfinite(v) for v in inj.values())
-        or not any(v > 0 for v in inj.values())
-        or not any(v < 0 for v in inj.values())
-        or abs(sum(inj.values())) > 1e-8
-    ):
-        raise ValueError(f"Unbalanced or unknown pad injections for {net}")
+    validate_injections(net, inj, {k for k, g, l in pads})
+
+    vias = [v for v in pc.board.vias if v.net == net]
+
+    via_price = cfg.get("price_per_via", 0.)
+    seen = set()
 
     def measure(candidate):
-        _, pieces, info = candidate
+        _, pieces, info = candidate[:3]
         r = width.physics_net(
             net,
             pieces,
-            pc.board.vias,
+            [] if info.get("remove_vias") else vias + (candidate[3] if len(candidate) > 3 else []),
             pads,
             pc.fills.get(net, {}),
             inj,
@@ -300,6 +416,8 @@ def _search(pc, net, s, cfg, items):
             density=r["j_a_mm2"],
             fail=r["physics_fail"],
         )
+        if "barrel_currents" in r:
+            info["barrel_currents"] = r["barrel_currents"]
         info["stress"] = (
             max(info["drop_mv"] / s["drop_mv"], info["rise_c"] / s["rise_c"], info["density"] / width.J_MAX)
             / width.MARGIN
@@ -315,6 +433,7 @@ def _search(pc, net, s, cfg, items):
 
     base = _candidate(pc, ts, [[t] for t in ts], 0, cfg)
     base[2]["path"] = "original"
+    base[2]["cost"] += via_price * len(vias)
     if not measure(base):
         return None, dict(status="unresolved", original=base[2])
     best = base
@@ -322,26 +441,38 @@ def _search(pc, net, s, cfg, items):
     cap = s["max_width_mm"]
     tm = min(pc.sp.tcu[t.layer] for t in ts)
     # Uniform straight path estimate for ordering, never a gate.
-    need = max(
-        width.ipc2221_width_mm(s["amps"], s["rise_c"], tm * 1000),
-        materials.RHO_CU_OHM_MM
-        * base[2]["length_mm"]
-        * s["amps"]
-        / (tm * s["drop_mv"] * 0.001 * width.MARGIN),
-    )
+    need = width.trace_width(s["amps"], tm, s["rise_c"], base[2]["length_mm"], s["drop_mv"], s.get("hz", 0))
     limits = {cap, min(cap, math.ceil(need * 4) / 4)}
     limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
     choices = {}
-    for path, groups in _profiles(pc, ts, items, pads, s):
+    profiles = list(_profiles(pc, ts, items, pads, s))
+    if vias and not cfg.get("auto"):
+        for path, direct in _direct(pc, ts, items, pads, s, vias):
+            profiles.append((path, direct))
+            if path != "direct":
+                continue
+            length = sum(math.dist(p.start, p.end) for group in direct for p in group)
+            direct_need = width.trace_width(s["amps"], tm, s["rise_c"], length, s["drop_mv"], s.get("hz", 0))
+            limits.add(min(cap, math.ceil(direct_need * 4) / 4))
+    for path, groups in profiles:
         widths = limits if cheapest else {cap}
-        if path == "parallel" and cheapest:
+        if path.endswith("parallel") and cheapest:
             widths = limits | {min(cap, math.ceil(need * 2) / 4)}
         for w in sorted(widths):
             opt = _candidate(pc, ts, groups, w, cfg)
-            key = tuple((p.start, p.end, p.width) for p in opt[1])
-            if key in choices or opt[1] == ts:
+            key = tuple((p.layer, p.start, p.end, p.width) for p in opt[1])
+            if key in seen or (opt[1] == ts and not vias):
                 continue
-            if path == "parallel":
+            seen.add(key)
+            if path.startswith("direct"):
+                opt[2]["remove_vias"] = True
+            elif vias:
+                opt[2]["cost"] += via_price * len(vias)
+                # Price series barrels in equivalent squares when prioritizing the bounded solve budget.
+                opt[2]["estimate_squares"] += sum(
+                    pc.sp.thickness * tm / materials.barrel_area_mm2(v.drill) for v in vias
+                )
+            if path.endswith("parallel"):
                 # The two arms conduct in parallel, common stubs are in series.
                 squares = 0.0
                 for group in opt[0]:
@@ -355,7 +486,16 @@ def _search(pc, net, s, cfg, items):
                     squares += 1 / (1 / first + 1 / arm) if first else arm
                 opt[2]["estimate_squares"] = squares
             opt[2].update(path=path, cap_mm=w)
-            choices[key] = opt
+            if opt[1] != ts:
+                choices[key] = opt
+            if vias and path == "straight" and pc.o["vias"] and not any(t.locked for t in ts):
+                for added in _arrays(pc, opt[1], vias, s.get("max_parallel_vias", 4)):
+                    q = dict(opt[2], added_vias=len(added), path="via array")
+                    # A lower-cost ordering estimate only. The sheet solve determines current sharing.
+                    barrel = sum(pc.sp.thickness * tm / materials.barrel_area_mm2(v.drill) for v in vias)
+                    q["estimate_squares"] -= barrel * len(added) / (len(vias) + len(added))
+                    q["cost"] += via_price * len(added)
+                    choices[key, len(added)] = (opt[0], opt[1], q, added)
     # A two-terminal, single-layer conductor spanning gap d costs at
     # least d²/area squares, including both arms of a bypass.
     min_area = 0.0
@@ -399,11 +539,13 @@ def _search(pc, net, s, cfg, items):
         objective=cfg["objective"],
         status="unmet" if best[2]["fail"] else "pass",
         cost_basis=(
-            "supplied rates" if "price_per_mm2" in cfg or "price_per_mm" in cfg else "track area proxy"
+            "supplied rates" if any(k.startswith("price_per_") for k in cfg) else "track area proxy"
         ),
         selected=best[2],
         trials=tested,
     )
+    if len(best) > 3:
+        report["via_sites"] = [(v.x, v.y, v.size, v.drill) for v in best[3]]
     return list(zip(ts, best[0])), report
 
 
@@ -492,8 +634,22 @@ def optimize(pc, config):
             pc._entering = None
         if plan is None and cfg.get("auto"):
             unresolved.add(net)           # the default policy leaves what it cannot solve to the normal pass
+        if plan and reports[net]["selected"].get("remove_vias"):
+            anchor = next(t.uuid for t, group in plan if group)
+            removed = [v for v in pc.board.vias if v.net == net]
+            reports[net]["removed_vias"] = len(removed)
+            pc.replacements.update({t.uuid: anchor for t, _ in plan})
+            pc.replacements.update({v.uuid: anchor for v in removed})
+            pc.sp.remove([it for it in pc.sp.existing if it.net == net and it.kind == "via"])
+        if plan and reports[net].get("via_sites"):
+            anchor = plan[0][0].uuid
+            pc.replacements.update({t.uuid: anchor for t, _ in plan})
+            for x, y, size, drill in reports[net]["via_sites"]:
+                uid = W.new_uuid()
+                pc.array_vias.append((net, x, y, size, drill, uid, anchor))
+                pc.sp.add_via(net, x, y, owner=("pc-array", anchor), size=size, drill=drill, uuid=uid)
         for t, group in plan or []:
-            if group == [t]:
+            if group == [t] and t.uuid not in pc.replacements:
                 continue
             pc.sp.remove([items[t.uuid]])
             pc.edits[t.uuid] = [

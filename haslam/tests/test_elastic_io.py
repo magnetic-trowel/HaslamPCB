@@ -106,11 +106,11 @@ def test_nets_from_classes(board, design):
 
 
 def test_current_raises_width(monkeypatch):
-    from haslam.route.power_copper import current_need
+    from haslam.physics.width import trace_width
     monkeypatch.setattr(io, "_currents", lambda *a, **k: {"VCC": 5.0})
     d = io.load(FIXTURE)
     assert d.nets["VCC"].current == 5.0
-    assert d.nets["VCC"].width == pytest.approx(max(0.5, current_need(5.0)))
+    assert d.nets["VCC"].width == pytest.approx(max(0.5, trace_width(5.0, 0.035, 10.)))
     assert d.nets["SIG2"].width == pytest.approx(0.15)
 
 

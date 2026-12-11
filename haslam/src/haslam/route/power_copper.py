@@ -893,6 +893,8 @@ class PowerCopper:
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
         self.optimized = set()
+        self.array_vias = []  # vias committed and rolled back with their supporting tracks
+        self.replacements = {}  # original track/via UUID -> inseparable topology edit group
         self.edits = {}        # orig track uuid -> [(a, b, w)]
         self.vias = []         # (net, x, y, size, drill, uuid, kind)
         self.tracks = []       # (net, layer, w, a, b, uuid, owner)
@@ -1691,10 +1693,14 @@ class PowerCopper:
         left out; `kinds`: the stages written. Returns {uuid of a written item: its group}."""
         text = self.path.read_text(encoding="utf-8")
         groups = {}
-        widen = {u: p for u, p in self.edits.items() if "widen" in kinds and u not in skip}
+        skipped = set(skip) | {self.replacements[u] for u in skip if u in self.replacements}
+        widen = {u: p for u, p in self.edits.items() if "widen" in kinds and self.replacements.get(u, u) not in skipped}
+        for u, parent in self.replacements.items():
+            if parent in widen:
+                widen.setdefault(u, [])  # remove the old barrels only with their entire replacement
         out, pos = [], 0
         tracks = {}
-        for head, a, b in W._blocks(text, ("segment", "arc")):
+        for head, a, b in W._blocks(text, ("segment", "arc", "via")):
             blk = text[a:b]
             u = W._uuid_of(blk)
             if u not in widen:
@@ -1707,7 +1713,7 @@ class PowerCopper:
             pos = W._eat_newline(text, b)
             for piece in widen[u]:
                 pa, pb, w, nu = piece[:4]
-                groups[nu] = u
+                groups[nu] = self.replacements.get(u, u)
                 if len(piece) > 4 and piece[4] is not None:
                     out.append(A.arc_sexpr(net, m_layer.group(1), w, pa, piece[4], pb, uid=nu, locked=locked))
                 else:
@@ -1716,6 +1722,10 @@ class PowerCopper:
         out.append(text[pos:])
         text = "".join(out)
         chunks = []
+        for net, x, y, size, drill, uid, owner in self.array_vias:
+            if owner in widen:
+                groups[uid] = owner
+                chunks.append(W.via_sexpr(net, x, y, size, drill, uid=uid, locked=False))
         if "vector" in kinds:
             for net, layer, kept, gid in self.vector:
                 for a, b, w, u in kept:
@@ -1762,7 +1772,10 @@ class PowerCopper:
                     gs.append(LineString(A.arc_coords(*A.sme_to_csa(a, pc[4], b))).buffer(w / 2))
                 else:
                     gs.append(LineString([a, b]).buffer(w / 2))
-            out[u] = unary_union(gs)
+            key = self.replacements.get(u, u)
+            if key in out:
+                gs.append(out[key])
+            out[key] = unary_union(gs)
         for net, layer, kept, gid in self.vector:
             for a, b, w, u in kept:
                 out[u] = LineString([a, b]).buffer(w / 2, quad_segs=4)
@@ -2423,9 +2436,11 @@ def journal_keys(pc, kinds):
     a widened track's pieces under the track, a via with its pad-to-via track, a strip or zone alone."""
     keys = {}
     for u, pieces in pc.edits.items():
-        keys[u] = u
+        keys[u] = pc.replacements.get(u, u)
         for pc_ in pieces:
-            keys[pc_[3]] = u
+            keys[pc_[3]] = keys[u]
+    keys.update(pc.replacements)
+    keys.update({v[5]: v[6] for v in pc.array_vias})
     for net, layer, kept, gid in pc.vector:
         for a, b, w, u in kept:
             keys[u] = u
