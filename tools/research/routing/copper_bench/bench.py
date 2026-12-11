@@ -18,6 +18,22 @@ VARIANTS = {"off": dict(optimization="off"), "auto": dict(optimization="auto")}
 VARIANTS.update(json.loads(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].startswith("{") else {})
 
 
+def board_info(p):
+    """The fixtures' synthetic export info with the board's own Default net-class clearance and track width
+    (from its .kicad_pro), not the fixtures' 0.2 mm."""
+    pro = Path(p).with_suffix(".kicad_pro")
+    nc = dict(F.NETCLASS)
+    if pro.exists():
+        d = next((c for c in json.load(open(pro)).get("net_settings", {}).get("classes", []) if c.get("name") == "Default"), {})
+        nc.update({k: d[k] for k in ("clearance", "track_width") if isinstance(d.get(k), (int, float))})
+    old = dict(F.NETCLASS)
+    F.NETCLASS.update(nc)
+    try:
+        return F.synth_info(load(p))
+    finally:
+        F.NETCLASS.clear(); F.NETCLASS.update(old)
+
+
 def stored_fills(path):
     """{net: {layer: [Polygon]}} of the fills saved in the file (KiCad's last refill), without pcbnew."""
     import re
@@ -48,7 +64,7 @@ def score(board_name, variant):
             if b.with_suffix(ext).exists():
                 shutil.copy(b.with_suffix(ext), p.with_suffix(ext))
         t0 = time.time()
-        o = pc.PowerCopper(p, dict(VARIANTS[variant]), info=F.synth_info(load(p)), fills=stored_fills(p), log=lambda *a: None)
+        o = pc.PowerCopper(p, dict(VARIANTS[variant]), info=board_info(p), fills=stored_fills(p), log=lambda *a: None)
         o.vector_or_widen()
         dst = Path(d) / "out.kicad_pcb"
         o.write(dst)

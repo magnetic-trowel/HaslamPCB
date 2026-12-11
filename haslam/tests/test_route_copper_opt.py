@@ -2,10 +2,12 @@
 """Tests of the public post-route pass with synthetic KiCad export metadata."""
 
 import importlib.util
+import math
 import json
 from pathlib import Path
 import sys
 
+import numpy as np
 import pytest
 import critical_fixtures as F
 from haslam.board.kicad_file import load
@@ -174,3 +176,25 @@ def test_profile_keeps_the_original_width_where_it_already_violates(board, monke
     monkeypatch.setattr(obj, "_legal", lambda *a: False)       # nothing is legal, not even the routed width
     got = opt._profile(obj, t, it, [t.start, t.end], 3.0)
     assert got and all(p.width == t.width for p in got)
+
+
+def test_sided_strip_grows_away_from_a_one_sided_neighbour(board, monkeypatch):
+    obj = planner(board(0), "off")
+    t = next(t for t in obj.board.tracks if t.net == "VIN" and math.dist(t.start, t.end) > 2 * obj.o["min_run"])
+    it = next(i for i in obj.sp.existing if i.kind == "track" and i.uuid == t.uuid)
+    pa, pb = np.array(t.start), np.array(t.end)
+    n = np.array([-(pb - pa)[1], (pb - pa)[0]]) / math.dist(t.start, t.end)
+
+    def legal(net, layer, w, a, b, ignore):     # a neighbour on the -n side at the original's edge
+        return all(np.dot(np.array(q) - pa, n) - w / 2 >= -t.width / 2 - 1e-9 for q in (a, b))
+
+    monkeypatch.setattr(obj, "_legal", legal)
+    steps = sorted({w for w in obj.o["ladder"] if t.width < w <= 1.0} | {1.0, t.width}, reverse=True)
+    got = opt._sided(obj, t, it, t.start, t.end, t.width, steps)
+    assert got and len(got) == 3
+    jog1, strip, jog2 = got
+    assert strip.width == 1.0 and jog1.start == t.start and jog2.end == t.end
+    assert jog1.end == strip.start and strip.end == jog2.start
+    assert np.dot(np.array(strip.start) - pa, n) > 0                 # grown to the free side
+    monkeypatch.setattr(obj, "_legal", lambda *a: False)
+    assert opt._sided(obj, t, it, t.start, t.end, t.width, steps) is None

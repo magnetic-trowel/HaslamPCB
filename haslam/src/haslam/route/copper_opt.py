@@ -89,8 +89,48 @@ def _profile(pc, t, it, points, cap):
             # the track's own width is kept as the normal pass keeps it (an existing violation is not this pass's)
             legal = next((u for u in steps if u <= w and (u <= t.width + 1e-9 or pc._legal(t.net, t.layer, u, a, b, {it}))),
                          t.width)
-            result.append(replace(t, start=a, end=b, width=legal))
+            side = _sided(pc, t, it, a, b, legal, steps) if legal < cap - 1e-9 else None
+            result.extend(side or [replace(t, start=a, end=b, width=legal)])
     return result
+
+
+# mm: the one-sided strip's blocked edge stands this far inside the original's, which may already sit at clearance
+SIDED_GAP_MM = 0.01
+
+
+def _sided(pc, t, it, a, b, legal, steps):
+    """A run that a neighbour on one side keeps narrow, widened to the other: a strip of width u that keeps the
+    original's edge on the blocked side (centre offset (u - w)/2; flush ends, else pulled in as far), joined to the run's ends by jogs of the run's
+    symmetric width (inside it and the strip, but checked). Only where the strip is wider than the symmetric
+    width and the run is at least min_run long. None when neither side gains."""
+    if not pc.o.get("sided", True) or math.dist(a, b) < pc.o["min_run"]:
+        return None
+    pa, pb = np.array(a), np.array(b)
+    L = math.dist(a, b)
+    ax = (pb - pa) / L
+    n = np.array([-ax[1], ax[0]])
+    best = None
+    for u in steps:
+        if u <= legal + 1e-9 or (best and u <= best[0]):
+            break
+        e = (u - t.width) / 2
+        # flush ends first, then pulled in by e so the strip's caps stay inside the run's length
+        for sign, k in ((1, 0), (-1, 0), (1, e), (-1, e)):
+            if L - 2 * k < pc.o["min_run"] / 2:
+                continue
+            o = n * sign * (e + SIDED_GAP_MM)
+            a2, b2 = (tuple(round(float(v), 6) for v in q) for q in (pa + ax * k + o, pb - ax * k + o))
+            if pc._legal(t.net, t.layer, u, a2, b2, {it}) and all(
+                    pc._legal(t.net, t.layer, legal, q, q2, {it}) for q, q2 in ((a, a2), (b, b2))):
+                best = (u, a2, b2)
+                break
+        if best:
+            break
+    if not best:
+        return None
+    u, a2, b2 = best
+    return [replace(t, start=a, end=a2, width=legal), replace(t, start=a2, end=b2, width=u),
+            replace(t, start=b2, end=b, width=legal)]
 
 
 def _profiles(pc, ts, items, pads, s):
