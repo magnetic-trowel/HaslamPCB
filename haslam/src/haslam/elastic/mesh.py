@@ -335,7 +335,7 @@ def build(design, layer, vias=(), seg=None):
                       np.zeros(0, np.int64), m, np.zeros(0, dtype=object), np.zeros((0, 2)), np.zeros((0, 2)))
     if free.is_empty:
         return empty
-    parts = _triangulate(free, seg) if MESH == "delaunay" else _triangulate_cells(free, seg)
+    parts = triangulate(free, seg)
     if parts is None:
         return empty
     if len(parts) == 0:
@@ -489,8 +489,12 @@ def _circumcentres(a, b, c):
 
 def _conform(pts, segs):
     """Delaunay triangulation of pts that holds every wall segment (segments it misses are split at their middle,
-    CONFORM_ROUNDS times at most): (simplices, segments, points), simplices None when it does not conform."""
+    CONFORM_ROUNDS times at most): (simplices, segments, points), simplices None when it does not conform.
+    A round that leaves no fewer segments missing than the one before has made no progress: walls that overlap or
+    run closer than their split length never conform, and each further round doubles the points (a 486 breakout's
+    pour fill grew to 9 M points and 11 GB before the last round gave up), so it gives up at once."""
     from scipy.spatial import Delaunay, QhullError
+    missing = None
     for _ in range(CONFORM_ROUNDS):
         try:
             tri = Delaunay(pts)
@@ -504,6 +508,9 @@ def _conform(pts, segs):
         miss = ~np.isin(sg[:, 0] * n + sg[:, 1], have)
         if not miss.any():
             return S, segs, pts
+        if missing is not None and miss.sum() >= missing:
+            return None, segs, pts
+        missing = int(miss.sum())
         mids = (pts[segs[miss, 0]] + pts[segs[miss, 1]]) / 2
         base = len(pts)
         pts = np.concatenate([pts, mids])
@@ -603,6 +610,12 @@ MESH = "cells"     # 'delaunay': conforming Delaunay of the walls, refined (_tri
 STEINER = 0.0      # Steiner grid spacing in open space, in units of `seg` (0: none, refinement only)
 STEINER_CLEAR = 0.5  # ... kept at least this many spacings from every wall (no slivers, no fans at a wall)
 CONFORM_ROUNDS = 12  # wall segments split at most this often until the Delaunay mesh holds them all
+
+
+def triangulate(free, seg):
+    """Triangles of `free` with the planner's mesher (MESH): the one entry point for everything that meshes as the
+    planner does (its layers, the ground pour fills), so they cannot drift apart."""
+    return _triangulate(free, seg) if MESH == "delaunay" else _triangulate_cells(free, seg)
 
 
 def _triangulate(free, seg):

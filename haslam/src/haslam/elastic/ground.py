@@ -14,7 +14,7 @@ Copper (per layer a net pours). The pour as KiCad fills it at this state: the po
 clearance, minus other nets' pads, module copper, band centre lines (width / 2) and vias grown by the larger of the
 pour's clearance and the pair's clearance, minus holes grown by the hole clearance, minus the net's own pads grown by
 the thermal gap (thermal connection), then opened by the pour's minimum thickness (KiCad drops what is narrower).
-The fill is meshed with the planner's mesher (mesh._triangulate, same cell size). The planner's own triangles cover
+The fill is meshed with the planner's mesher (mesh.triangulate, same cell size). The planner's own triangles cover
 free space only: the pour also fills pad margins and the edge strip they leave out, and a graph on them loses
 or shorts connections there (tried: the strip along the board edge joined everything).
 
@@ -246,7 +246,7 @@ def _mesh(fill, seg):
     """(verts, tris, shared edges [(t1, t2, length)]) of a CDT of the fill polygon (planner's mesher)."""
     if fill.is_empty:
         return np.zeros((0, 2)), np.zeros((0, 3), np.int64), np.zeros((0, 3))
-    parts = meshmod._triangulate(fill, seg)
+    parts = meshmod.triangulate(fill, seg)
     if parts is None or not len(parts):
         return np.zeros((0, 2)), np.zeros((0, 3), np.int64), np.zeros((0, 3))
     xy = shapely.get_coordinates(parts)

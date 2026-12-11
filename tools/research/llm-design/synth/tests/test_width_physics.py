@@ -182,3 +182,136 @@ def test_ipc_rise_inverts_the_ampacity_law():
         assert wc.ampacity(w, t, wc.ipc_rise(i, w, t, 10.0, True, law), True, law) == pytest.approx(i, rel=1e-9)
     assert wc.ipc_rise(2 * wc.ampacity(w, t, 10.0), w, t, 10.0) == pytest.approx(10 * 2 ** (1 / 0.44))
     assert wc.ipc_rise(2 * wc.ampacity(w, t, 10.0, True, "ipc2152"), w, t, 10.0, True, "ipc2152") == pytest.approx(40.0)
+
+
+@pytest.mark.parametrize("vertical", [False, True])
+@pytest.mark.parametrize("split", [False, True])
+def test_fill_drop_floor(vertical, split):
+    """A continuous 0.4 mm zone is not a short circuit. Its inner 28 mm alone exceed 100 mV."""
+    def xy(x):
+        return (0, x) if vertical else (x, 0)
+    pads = [_pad("A", *xy(0)), _pad("B", *xy(30))]
+    points = [0, 2, 28, 30] if split else [0, 30]
+    tracks = [_track(xy(x), xy(y), .25) for x, y in zip(points, points[1:])]
+    fill = box(-.2, 0, .2, 30) if vertical else box(0, -.2, 30, .2)
+    args = ("P", tracks, [], pads, {"F.Cu": [fill]}, {"A": 1, "B": -1})
+    r = wc.physics_net(*args, 3, 10, v_allow=0.025)
+    assert r["drop_floor_mv"] == pytest.approx(103.2)
+    assert "drop" in r["physics_fail"]
+    assert wc.fill_drop_floor_mv(*args, 3, {"F.Cu": 0.07}) == pytest.approx(51.6)
+    assert wc.fill_drop_floor_mv(*args[:4], {"B.Cu": [fill]}, args[5], 3, {}) is None
+
+
+@pytest.mark.parametrize("hz", [0, 50, 60, 400, 1e6, 10e6])
+def test_sheet_sine_and_dc_closed_form(hz):
+    """One-sided field, slab surface impedance in independent real-valued form."""
+    thickness = 35e-6
+    d = thickness * math.sqrt(math.pi * hz * 4e-7 * math.pi / wc.RHO_CU)
+    multiplier = (
+        (d * (math.sinh(2 * d) + math.sin(2 * d)) / (math.cosh(2 * d) - math.cos(2 * d))) if hz else 1
+    )
+    expected = 28 / 0.4 * wc.RHO_CU / thickness * multiplier
+    pads = [_pad("A", 0, 0), _pad("B", 30, 0)]
+    for split in (False, True):
+        xs = [0, 3, 18, 30] if split else [0, 30]
+        tracks = [_track((x, 0), (y, 0), 0.25) for x, y in zip(xs, xs[1:])]
+        r = wc.physics_net(
+            "P",
+            tracks,
+            [],
+            pads,
+            {"F.Cu": [box(0, -0.2, 30, 0.2)]},
+            {"A": 1, "B": -1},
+            3,
+            10,
+            frequency_hz=hz,
+        )
+        assert r["resistance_model"] == "sheet"
+        assert r["resistance_ohm"] == pytest.approx(expected, rel=1e-8)
+        assert r["loss_w"] == pytest.approx(9 * expected)
+        assert r["drop_mv"] == pytest.approx(3000 * expected)
+
+
+def test_sheet_parallel_paths_and_open():
+    pads = [_pad("A", 0, 0), _pad("B", 12, 0)]
+    paths = [box(0, -0.9, 12, -0.4), box(0, 0.2, 12, 0.7)]
+
+    def solve(shapes):
+        return wc.physics_net("P", [], [], pads, {"F.Cu": shapes}, {"A": 2, "B": -2}, 1, 10)
+
+    assert solve(paths)["resistance_ohm"] == pytest.approx(10 * wc.RHO_CU / 35e-6)
+    assert solve(paths[:1])["resistance_ohm"] == pytest.approx(20 * wc.RHO_CU / 35e-6)
+    assert solve([box(0, -0.5, 5, 0.5), box(6, -0.5, 12, 0.5)])["physics_fail"] == ["open_circuit"]
+    assert wc.physics_net("P", [], [], pads, {"F.Cu": paths}, {}, 1, 10)["physics_fail"] == ["unresolved"]
+
+
+def test_series_via_barrel():
+    from haslam.board.model import Via
+    from haslam.materials import barrel_area_mm2
+
+    layers = ["F.Cu", "B.Cu"]
+    pads = [_pad("A", 0, 0), ("B", box(19, -1, 21, 1), ["B.Cu"])]
+    via = Via("via", "P", 10, 0, 0.8, 0.3, layers)
+    fills = {"F.Cu": [box(0, -0.3, 10, 0.3)], "B.Cu": [box(10, -0.3, 20, 0.3)]}
+
+    def solve(h):
+        return wc.physics_net("P", [], [via], pads, fills, {"A": 1, "B": -1}, 2, 10, board_h=h)
+
+    assert solve(2)["resistance_ohm"] - solve(1)["resistance_ohm"] == pytest.approx(
+        wc.RHO_CU * 1000 / barrel_area_mm2(0.3), rel=1e-6
+    )
+
+
+def test_sheet_cache_and_load_scaling():
+    from haslam.physics.copper_sheet import _solve
+
+    pads = [_pad("A", 0, 0), _pad("B", 12, 0)]
+
+    def load(i, hz, t):
+        return wc.physics_net(
+            "P",
+            [_track((0, 0), (12, 0), 0.5)],
+            [],
+            pads,
+            {},
+            {"A": 1, "B": -1},
+            i,
+            10,
+            frequency_hz=hz,
+            t_of={"F.Cu": t},
+        )
+
+    a = load(1, 0, 0.035)
+    hits = _solve.cache_info().hits
+    b = load(2, 400, 0.035)
+    assert _solve.cache_info().hits > hits
+    assert b["loss_w"] == pytest.approx(4 * a["loss_w"])
+    assert load(1, 0, 0.07)["resistance_ohm"] == pytest.approx(0.5 * a["resistance_ohm"])
+    with pytest.raises(ValueError):
+        load(1, -1, 0.035)
+
+
+def test_via_in_pad_and_multiple_loads():
+    from haslam.board.model import Via
+
+    pads = [_pad("A", 0, 0), ("B", box(11, -1, 13, 1), ["B.Cu"]), ("C", box(-13, -1, -11, 1), ["B.Cu"])]
+    via = Via("v", "P", 0, 0, 0.6, 0.3, ["F.Cu", "B.Cu"])
+    pours = {"F.Cu": [box(-2, -2, 2, 2)], "B.Cu": [box(-12, -0.5, 12, 0.5)]}
+    r = wc.physics_net("P", [], [via], pads, pours, {"A": 1, "B": -0.5, "C": -0.5}, 2, 10)
+    assert r["resistance_model"] == "sheet"
+    assert r["loss_w"] == pytest.approx(2 * r["drop_mv"] / 1000, rel=1e-4)
+
+
+def test_pad_entrance_and_neck_with_one_continuous_pour():
+    from shapely.ops import unary_union
+
+    pads = [_pad("A", 0, 0), _pad("B", 30, 0)]
+    zone = unary_union([box(0, -2, 7, 2), box(7, -0.125, 23, 0.125), box(23, -2, 30, 2)])
+    result = []
+    for xs in ([0, 30], [0, 2, 28, 30]):
+        ts = [_track((a, 0), (b, 0), 0.25) for a, b in zip(xs, xs[1:])]
+        r = wc.physics_net("P", ts, [], pads, {"F.Cu": [zone]}, {"A": 1, "B": -1}, 3, 10, v_allow=0.025)
+        assert "drop" in r["physics_fail"] and "current_density" in r["physics_fail"]
+        assert r["drop_mv"] > 16 / 0.25 * wc.RHO_CU / 35e-6 * 3000
+        result.append(r["drop_mv"])
+    assert result[0] == pytest.approx(result[1], rel=1e-5)

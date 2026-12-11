@@ -1,0 +1,266 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Resistive sheet FEM for the routed width gate. Geometry in mm, RMS currents.
+
+Linear triangles on the union of actual copper. Pads are ideal contacts. Via
+lands are contacts linked by plated barrels. AC is the one-sided slab loss
+approximation, not a complex loop impedance or a lateral eddy-current solve.
+"""
+
+import math
+from functools import lru_cache
+
+import numpy as np
+import shapely as sh
+from scipy import sparse
+from scipy.spatial import cKDTree
+from scipy.sparse.linalg import spsolve
+from scipy.sparse.csgraph import connected_components
+
+from haslam import materials as mat
+from haslam.em.skin import slab
+from haslam.route import arcs
+
+
+class Unsupported(ValueError):
+    pass
+
+
+class OpenCircuit(ValueError):
+    pass
+
+
+def factor(hz, thickness):
+    if not math.isfinite(hz) or hz < 0 or not math.isfinite(thickness) or thickness <= 0:
+        raise ValueError("Expected nonnegative frequency and positive copper thickness")
+    return max(1.0, slab(hz, thickness * 1e-3, 1e3 / mat.RHO_CU_OHM_MM))
+
+
+def _triangles(poly, pitch):
+    """Clip to a common grid before triangulation so narrow features survive."""
+    if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
+        raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
+    x, y, u, v = poly.bounds
+    pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
+    xx, yy = np.meshgrid(np.arange(x, u, pitch), np.arange(y, v, pitch))
+    cells = sh.box(xx.ravel(), yy.ravel(), xx.ravel() + pitch, yy.ravel() + pitch)
+    # Most cells in wide copper are regular. Avoid GEOS overlays and CDT there.
+    sh.prepare(poly)
+    inside = sh.contains_properly(poly, cells)
+    regular = sh.get_coordinates(cells[inside]).reshape(-1, 5, 2)
+    boundary = cells[~inside & sh.intersects(poly, cells)]
+    parts = sh.get_parts(sh.intersection(boundary, poly, grid_size=1e-7))
+    parts = parts[sh.area(parts) > 1e-13]
+    tri = sh.get_parts(sh.constrained_delaunay_triangles(parts))
+    if len(tri) + 2 * len(regular) > 80000:
+        raise Unsupported("sheet mesh size limit")
+    return np.concatenate(
+        [regular[:, [0, 1, 2]], regular[:, [0, 2, 3]], sh.get_coordinates(tri).reshape(-1, 4, 2)[:, :3]]
+    ).round(7)
+
+
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None):
+    """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
+    ts = tuple(
+        (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
+        for t in tracks
+        if t.net == net and t.width > 0
+    )
+    fs = tuple((l, g) for l, gs in fills.items() for g in gs if not g.is_empty)
+    vs = tuple((v.x, v.y, v.size, v.drill, tuple(v.layers or ()), v.type) for v in vias if v.net == net)
+    layers = sorted({t[0] for t in ts} | {l for l, _ in fs})
+    if not layers or not 0 < pitch < math.inf:
+        raise Unsupported("no copper or invalid pitch")
+    ps = tuple((tok, g, tuple(ll or ())) for tok, g, ll in pads)
+    if len({p[0] for p in ps}) != len(ps):
+        raise Unsupported("duplicate pad tokens")
+    flow = tuple(sorted((k, v) for k, v in inj.items() if v))
+    if (
+        not set(dict(flow)) <= {p[0] for p in ps}
+        or not math.isclose(sum(v for k, v in flow if v > 0), -sum(v for k, v in flow if v < 0), rel_tol=1e-7)
+        or not flow
+    ):
+        raise Unsupported("unknown or unbalanced injection")
+    props = tuple((l, t_of.get(l, 0.035), films[l], (z or {}).get(l)) for l in layers)
+    # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
+    uniform = not vs and len({p[1] for p in props}) == 1
+    ratio = factor(hz, props[0][1]) if uniform else 1.0
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch).copy()
+    for key in ("drop", "power", "rise"):
+        r[key] *= ratio
+    return r
+
+
+@lru_cache(maxsize=64)
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
+    total = sum(v for k, v in flow if v > 0)
+    loads = {k: v / total for k, v in flow}
+    nodes = {k: i for i, (k, _, _) in enumerate(ps)}
+    n = len(nodes)
+    blocks, barrels, sinks = [], [], []
+    merged = {}
+    layers = [p[0] for p in props]
+    depths = {l: d for l, t, h, d in props}
+    for j, (x, y, size, drill, span, kind) in enumerate(vs):
+        active = [l for l in layers if kind in ("through", None, "") or l in span]
+        if len(active) > 1:
+            if any(depths[l] is None for l in active):
+                if set(active) != {"F.Cu", "B.Cu"}:
+                    raise Unsupported("via requires stackup depths")
+                depths.update({"F.Cu": 0.0, "B.Cu": height})
+            active.sort(key=depths.get)
+        for l in active:
+            nodes[j, l] = n
+            n += 1
+        for a, b in zip(active, active[1:]):
+            length = depths[b] - depths[a]
+            if length <= 0 or drill <= 0:
+                raise Unsupported("invalid barrel geometry")
+            barrels.append((nodes[j, a], nodes[j, b], mat.barrel_area_mm2(drill), length, x, y, a))
+    for layer, t, h, _ in props:
+        shapes = [g for l, g in fs if l == layer]
+        for l, a, b, w, m in ts:
+            if l == layer:
+                arc = arcs.sme_to_csa(a, m, b) if m else None
+                path = arcs.arc_coords(*arc) if arc else [a, b]
+                shapes.append(sh.LineString(path).buffer(w / 2, quad_segs=12))
+        contacts = [(nodes[k], g) for k, g, ll in ps if layer in ll or "*.Cu" in ll]
+        contacts += [
+            (nodes[j, layer], sh.Point(x, y).buffer(size / 2))
+            for j, (x, y, size, *_) in enumerate(vs)
+            if (j, layer) in nodes
+        ]
+        if not contacts:
+            continue
+        contact_shapes = [g for _, g in contacts]
+        i, j = sh.STRtree(contact_shapes).query(contact_shapes, predicate="intersects")
+        if len(i) > len(contacts):
+            # A via in a pad shares its ideal contact, but the barrel
+            # to the next layer must retain its finite resistance.
+            graph = sparse.coo_matrix((np.ones(len(i)), (i, j)), shape=(len(contacts),) * 2)
+            _, labels = connected_components(graph, directed=False)
+            groups = {}
+            for label, contact in zip(labels, contacts):
+                groups.setdefault(label, []).append(contact)
+            contacts = []
+            for group in groups.values():
+                ids = sorted(k for k, g in group)
+                if len(ids) > 1 and ids[1] < len(ps):
+                    raise Unsupported("overlapping terminal pads")
+                merged.update((k, ids[0]) for k in ids[1:])
+                contacts.append((ids[0], sh.union_all([g for _, g in group])))
+        metal = sh.union_all(shapes, grid_size=1e-7)
+        domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
+        if domain.is_empty:
+            continue
+        tri = _triangles(domain, pitch)
+        if not len(tri):
+            continue
+        pts, ids = np.unique(tri.reshape(-1, 2), axis=0, return_inverse=True)
+        labels = np.full(len(pts), -1)
+        tree = sh.STRtree(sh.points(pts))
+        for i, g in contacts:
+            ix = tree.query(g, predicate="dwithin", distance=3e-7)
+            if np.any(labels[ix] >= 0):
+                raise Unsupported("overlapping contacts")
+            labels[ix] = i
+            sinks.append((i, h * g.area))
+        free = labels < 0
+        labels[free] = n + np.arange(free.sum())
+        n += free.sum()
+        ix = labels[ids.reshape(-1, 3)]
+        d = np.roll(tri, 1, axis=1) - np.roll(tri, -1, axis=1)
+        area = abs(d[:, 0, 0] * d[:, 1, 1] - d[:, 0, 1] * d[:, 1, 0]) / 2
+        if not math.isclose(float(area.sum()), domain.area, rel_tol=1e-5, abs_tol=1e-7):
+            raise Unsupported("mesh area mismatch")
+        if np.any(area <= 0):
+            raise Unsupported("degenerate triangle")
+        grad = d / (2 * area[:, None, None])
+        base = (grad @ grad.transpose(0, 2, 1)) * area[:, None, None]
+        blocks.append((ix, base, area, grad, tri.mean(axis=1), layer, t, h))
+    barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
+    if not blocks or n > 100000:
+        raise Unsupported("empty or oversized mesh")
+    rows, cols, elec, therm = [], [], [], []
+    film = np.zeros(n)
+
+    def add(ix, base, ge, gt):
+        rows.append(np.repeat(ix, ix.shape[1], axis=1).ravel())
+        cols.append(np.tile(ix, (1, ix.shape[1])).ravel())
+        elec.append((base * ge).ravel())
+        therm.append((base * gt).ravel())
+
+    for ix, base, area, grad, pts, l, t, h in blocks:
+        add(ix, base, t / (mat.RHO_CU_OHM_MM * factor(hz, t)), t * mat.K_CU * 1e-3)
+        np.add.at(film, ix, area[:, None] * h / 3)
+    for i, h in sinks:
+        film[i] += h
+    for a, b, A, L, *_ in barrels:
+        add(
+            np.array([[a, b]]),
+            np.array([[1.0, -1.0], [-1.0, 1.0]]),
+            A / L / (mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM)),
+            A / L * mat.K_CU * 1e-3,
+        )
+    indices = np.concatenate(rows), np.concatenate(cols)
+
+    def matrix(values):
+        return sparse.coo_matrix((np.concatenate(values), indices), shape=(n, n)).tocsr()
+
+    G = matrix(elec)
+    _, cc = connected_components(G, directed=False)
+    ref = nodes[next(iter(loads))]
+    active = cc == cc[ref]
+    if any(not active[nodes[k]] for k in loads):
+        raise OpenCircuit("injected terminals disconnected")
+    keep = active.copy()
+    keep[ref] = False
+    I = np.zeros(n)
+    for k, v in loads.items():
+        I[nodes[k]] = v
+    V = np.zeros(n)
+    V[keep] = spsolve(G[keep][:, keep], I[keep])
+    if not np.isfinite(V).all() or np.max(abs(G @ V - I)) > 1e-5:
+        raise Unsupported("ill-conditioned sheet solve")
+    heat = np.zeros(n)
+    density = 0.0
+    for ix, base, area, grad, pts, l, t, h in blocks:
+        field = np.linalg.norm(np.einsum("ni,nij->nj", V[ix], grad), axis=1)
+        J = field / (mat.RHO_CU_OHM_MM * factor(hz, t))
+        np.add.at(heat, ix, (area * t * field * J / 3)[:, None])
+        # A sharp corner can have a singular point peak. Look for the
+        # strongest *sustained* RMS density, including the straight neck
+        # next to the corner. Stop once the remaining upper bound is low.
+        tree = cKDTree(pts)
+        for k in np.argsort(-J)[:128]:
+            if J[k] <= density * (1 + 1e-8):
+                break
+            near = tree.query_ball_point(pts[k], 0.1)
+            local = math.sqrt(np.average(J[near] ** 2, weights=area[near]))
+            if local > density:
+                density = local
+                where = (*pts[k], l)
+    for a, b, A, L, x, y, l in barrels:
+        j = abs(V[a] - V[b]) / (L * mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM))
+        heat[[a, b]] += j * A * abs(V[a] - V[b]) / 2
+        if j > density:
+            density, where = j, (x, y, l)
+    if not math.isclose(float(heat.sum()), float(I @ V), rel_tol=1e-5) or density <= 0:
+        raise Unsupported("power balance")
+    K = matrix(therm) + sparse.diags(film)
+    temp = np.zeros(n)
+    temp[active] = spsolve(K[active][:, active], heat[active])
+    if not np.isfinite(temp).all():
+        raise Unsupported("thermal solve")
+    hot = max((temp[ix].mean(axis=1).max(), l, j) for j, (ix, _, _, _, _, l, _, _) in enumerate(blocks))
+    ix, _, _, _, pts, l, _, _ = blocks[hot[2]]
+    load = min((k for k, v in loads.items() if v < 0), key=lambda k: V[nodes[k]])
+    return dict(
+        drop=float(max(V[nodes[k]] for k, v in loads.items() if v > 0) - V[nodes[load]]),
+        power=float(I @ V),
+        load=load,
+        rise=float(temp.max()),
+        j=float(density),
+        j_at=where,
+        hot_at=(*pts[temp[ix].mean(axis=1).argmax()], l),
+        nodes=int(active.sum()),
+    )

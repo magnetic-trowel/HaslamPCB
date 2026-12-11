@@ -37,6 +37,8 @@ Configuration (SPEC options; the value of `grid=` is the pitch):
 """
 from __future__ import annotations
 
+from haslam import settings as _settings
+
 import math
 import re
 
@@ -56,16 +58,16 @@ DEFAULTS = dict(pitch=8.0, width=0.6, current=0, pour="keep", dir=1.0, planecost
 
 
 def parse(text):
-    cfg = dict(DEFAULTS)
+    cfg = {}
     for item in (text or "").split(","):
         if "=" not in item:
             continue
         k, v = (x.strip() for x in item.split("=", 1))
-        if k not in cfg:
+        if k not in DEFAULTS:
             raise ValueError(f"grid: unknown option {k}")
         d = DEFAULTS[k]
         cfg[k] = v if isinstance(d, str) else (float(v) if v not in ("", "none", "None") else None)
-    return cfg
+    return _settings.merge("ground_grid", DEFAULTS, cfg)
 
 
 def ground_net(design):
@@ -444,15 +446,15 @@ class Scheme:
     name = "grid"
 
     def __init__(self, design, value, opts):
-        cfg = dict(DEFAULTS)
+        cfg = {}
         if value is not None:
             cfg["pitch"] = float(value)
         for k, v in opts.items():
-            if k not in cfg:
+            if k not in DEFAULTS:
                 raise ValueError(f"grid: unknown option {k!r} (known: {', '.join(DEFAULTS)})")
             d = DEFAULTS[k]
             cfg[k] = v if isinstance(d, str) else (float(v) if v not in ("", "none", "None") else None)
-        self.cfg = cfg
+        self.cfg = _settings.merge("ground_grid", DEFAULTS, cfg)
         self.dir = None
 
     def setup(self, design):
