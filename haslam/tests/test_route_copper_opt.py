@@ -154,3 +154,111 @@ def test_rail_volts_prefer_the_intent_then_the_brief(monkeypatch):
     pc_ = NS(path="b.kicad_pcb", power={"VCORE", "VDD", "+5V", "VX"},
              brief={"nets": {"VCORE": {"volts": 1.0}, "VDD": {"volts": 3.3}, "+5V": {"volts": None}}})
     assert opt.rail_volts(pc_) == {"VCORE": 0.9, "VDD": 3.3, "+5V": 5.0}
+
+
+def test_elastic_envelope_and_local_return(board):
+    from haslam.elastic import io, power, price
+    p = board(16)
+    parts = dict(J1=dict(I_A=[.1, 1.5, 60 / 10.8]), J2=dict(I_A=3))
+    d = io.load(p, intent=dict(parts=parts))
+    assert d.nets["VIN"].current == d.nets["PGND"].current == pytest.approx(60 / 10.8)
+    assert d.nets["VBUS"].current == d.nets["GND"].current == 3
+    spec = dict(LIMITS, injections={"U1.2": 1, "J1.2": -1})
+    d = io.load(p, optimization=dict(nets={"PGND": spec}))
+    ns = d.nets["PGND"]
+    assert d.pad_currents["J1.2"] == pytest.approx(-spec["amps"])
+    assert d.pad_currents["U1.2"] == pytest.approx(spec["amps"])
+    ns.width = power.target(ns, 30)
+    assert ns.width == pytest.approx(3.64021, abs=.0001)
+    assert ns.seed_width == .25
+    assert price.of(d).via_mm("PGND") >= 29.99
+    assert power.via_equivalent(ns, 1.6, .6) < power.via_equivalent(ns, 1.6, .3)
+    with pytest.raises(ValueError, match="injections"):
+        io.load(p, optimization=dict(nets={"PGND": dict(spec, injections={"U1.2": 1})}))
+
+
+@pytest.mark.parametrize("locked", [False, True])
+def test_replace_via_detour_atomically(board, tmp_path, locked):
+    from haslam.route import critical_write as W
+    p = board()
+    text = p.read_text()
+    _, a, b = next(x for x in W._blocks(text, ("segment",)) if '(net "VIN")' in text[x[1]:x[2]])
+    path = "".join(W.track_sexpr("VIN", layer, .25, (x, 106), (z, 106), locked=False)
+                   for layer, x, z in [("F.Cu", 104, 108), ("B.Cu", 108, 130), ("F.Cu", 130, 134)])
+    path += "".join(W.via_sexpr("VIN", x, 106, .6, .3, locked=locked) for x in (108, 130))
+    p.write_text(text[:a] + path + text[b:])
+    obj = planner(p, dict(nets={"VIN": LIMITS}))
+    obj.vector_or_widen()
+    dst = tmp_path / "via.kicad_pcb"
+    obj.write(dst)
+    if locked:
+        assert not obj.replacements and len(load(dst).vias) == 2
+        return
+    assert not load(dst).vias
+    assert obj.stats["optimization"]["VIN"]["status"] == "pass"
+    assert all(t.layer == "F.Cu" for t in load(dst).tracks)
+    assert len(set(pc.journal_keys(obj, ("widen",)).values())) == 1
+    obj.write(dst, skip={obj.board.vias[0].uuid})
+    assert dst.read_text() == p.read_text()
+
+
+def test_elastic_power_rejects_worse_drc(board, monkeypatch):
+    from haslam.elastic import io, power
+    p = board()
+    d = io.load(p, optimization=dict(nets={"VIN": LIMITS}))
+    initial = p.read_bytes()
+    monkeypatch.setattr(io, "judge", lambda *a, **kw: dict(counts={"clearance": 1}, unconnected=[]))
+    baseline = dict(counts={}, unconnected=[])
+    result, kept = power.finish(p, d, baseline, info=F.synth_info(load(p)), fills={})
+    assert not result["accepted"] and kept is baseline and p.read_bytes() == initial
+
+
+def opposite_side(board):
+    """Force one series transition. Only one terminal is on the front."""
+    from haslam.route import critical_write as W
+    p = board()
+    s = p.read_text()
+    _, a, b = next(x for x in W._blocks(s, ("segment",)) if '(net "VIN")' in s[x[1]:x[2]])
+    s = (s[:a] + W.track_sexpr("VIN", "F.Cu", .25, (104, 106), (119, 106), locked=False)
+         + W.track_sexpr("VIN", "B.Cu", .25, (119, 106), (134, 106), locked=False)
+         + W.via_sexpr("VIN", 119, 106, .6, .3, locked=False) + s[b:])
+    index = s.index("(at 134 106)")
+    p.write_text(s[:index] + s[index:].replace('"F.Cu" "F.Mask" "F.Paste"', '"B.Cu" "B.Mask" "B.Paste"', 1))
+    return p
+
+
+@pytest.mark.parametrize("mode", ["efficiency", "cheapest"])
+def test_parallel_vias(board, tmp_path, mode):
+    p = opposite_side(board)
+    config = dict(nets={"VIN": dict(LIMITS, drop_mv=35)}, objective=mode, budget=8,
+                  price_per_via=.05, price_per_mm2=.001)
+    obj = planner(p, config)
+    obj.vector_or_widen()
+    result = obj.stats["optimization"]["VIN"]
+    assert result["status"] == "pass"
+    selected = result["selected"]
+    flows = [b["amps"] for b in selected["barrel_currents"]]
+    assert sum(flows) == pytest.approx(LIMITS["amps"])
+    assert max(flows) > min(flows)
+    assert len(flows) == (4 if mode == "efficiency" else 2)
+    dst = tmp_path / "array.kicad_pcb"
+    groups = obj.write(dst)
+    b = load(dst)
+    assert len(b.vias) == len(flows) and len(set(groups.values())) == 1
+    assert len(set(pc.journal_keys(obj, ("widen",)).values())) == 1
+    obj.write(dst, skip=set(groups.values()))
+    assert dst.read_bytes() == p.read_bytes()
+
+
+@pytest.mark.parametrize("reason", ["locked", "blocked", "off"])
+def test_parallel_via_restrictions(board, reason, monkeypatch):
+    obj = planner(opposite_side(board), dict(nets={"VIN": dict(LIMITS, drop_mv=35)}))
+    if reason == "locked":
+        obj.board.vias[0].locked = True
+    if reason == "blocked":
+        monkeypatch.setattr(obj.sp, "via_violations", lambda *a, **kw: ["keepout"])
+    if reason == "off":
+        obj.o["optimization"]["nets"]["VIN"]["max_parallel_vias"] = 1
+    obj.vector_or_widen()
+    assert not obj.array_vias
+    assert "current_density" in obj.stats["optimization"]["VIN"]["selected"]["fail"]

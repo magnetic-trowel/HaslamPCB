@@ -239,8 +239,10 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
             if local > density:
                 density = local
                 where = (*pts[k], l)
+    currents = []
     for a, b, A, L, x, y, l in barrels:
         j = abs(V[a] - V[b]) / (L * mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM))
+        currents.append((x, y, l, float(j * A)))
         heat[[a, b]] += j * A * abs(V[a] - V[b]) / 2
         if j > density:
             density, where = j, (x, y, l)
@@ -263,4 +265,5 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
         j_at=where,
         hot_at=(*pts[temp[ix].mean(axis=1).argmax()], l),
         nodes=int(active.sum()),
+        barrel_currents=tuple(currents),
     )

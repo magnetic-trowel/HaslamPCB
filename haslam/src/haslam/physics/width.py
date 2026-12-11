@@ -48,6 +48,18 @@ MARGIN = 0.9          # physics verdict fails at 0.9 x each limit (corpus-combo 
 J_MAX = j_fuse()       # A/mm^2
 
 
+def trace_width(amps, thickness_mm, rise_c, length_mm=0., drop_mv=None, hz=0.):
+    """Uniform outer trace estimate in mm. The sheet solve handles local spreading and necks."""
+    from haslam import materials
+    from .copper_sheet import factor
+    ac = factor(hz, thickness_mm)
+    thermal = ipc2221_width_mm(amps * math.sqrt(ac), rise_c * MARGIN, thickness_mm * 1000)
+    density = amps / (thickness_mm * J_MAX * MARGIN)
+    drop = (materials.RHO_CU_OHM_MM * ac * length_mm * amps /
+            (thickness_mm * drop_mv * .001 * MARGIN)) if drop_mv else 0.
+    return max(thermal, density, drop)
+
+
 def ampacity(w_mm, t_mm, rise, outer=True, law="ipc2221"):
     """Current (A) an infinitely long track carries at a temperature rise (C): IPC-2221 (I = k dT^0.44 A^0.725),
     IPC-2152 (the Brooks-Adam fit, dT = 215.3 I^2 W^-1.15 Th^-1, mils; outer only) or the smaller of the two
@@ -257,6 +269,9 @@ def physics_net(
                 drop_load=response["load"],
                 margin=margin,
             )
+            if response.get("barrel_currents"):
+                r["barrel_currents"] = [dict(x=x, y=y, layer=layer, amps=amps * current)
+                                        for x, y, layer, amps in response["barrel_currents"]]
             if v_allow is not None:
                 r["drop_allow_mv"] = round(v_allow * 1e3, 2)
                 if drop > margin * v_allow:

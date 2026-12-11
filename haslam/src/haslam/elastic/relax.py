@@ -614,7 +614,7 @@ class _Model:
                 ten = band.tension if band.tension is not None else spec.tension if spec is not None else 1.0
                 if self.ph is not None and band.tension is None:
                     ten = self.ph.tension_of(band.net, band.a[0], band.b[0], ten)
-                wt = ten * _width_factor(band.width or (spec.width if spec else 0.2))
+                wt = ten * _width_factor(spec.width if spec and spec.power_limits else (band.width or (spec.width if spec else 0.2)))
                 pts = []
                 for _, leg in band.path or ():
                     for p in leg:

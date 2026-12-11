@@ -1,5 +1,24 @@
 # Choosing power routes with the copper evaluator
 
+## Elastic routing
+
+Use the same policy from the start of the elastic run. With KiCad 10 and HaslamPCB installed, run from the checkout root.
+
+```sh
+python -m haslam.elastic input.kicad_pcb output.kicad_pcb \
+    --optimization tools/research/routing/converter/policy.json --report elastic.json
+```
+
+The example names the four converter benchmark nets. Replace these with the board's own rails and returns. The planner takes explicit RMS currents first. Otherwise it uses the larger of the DC plan and the operating part envelope. Explicit balanced injection weights override the inferred split. Prescribe them for multi-terminal nets when the DC plan has no reliable split.
+
+Placement uses an outer-layer thermal and current-density estimate. After seeding, the planner adds an AC-corrected voltage-drop estimate for two-pad connections. It keeps a narrow class-width seed through obstacles for policy nets, so that the final pass can use wider sections, bypasses and parallel paths. A* prices barrels in equivalent trace length using the larger of the inductive and resistive estimates. Where one barrel exceeds the density gate, sites with room for a row receive preference. The objective breaks search-order ties using marginal loss or cost per mm. Full sheet solves are confined to the bounded candidate search. Inspect `power_plan`, `power.nets`, `power.checked` and `power.accepted`. Acceptance means the edit was kept. Check electrical status separately on each net. The normal CLI compares the candidate's KiCad DRC counts with the input to this step and restores the whole previous board on regression. With `--no-judge` that check is disabled.
+
+## Parallel vias
+
+Set `max_parallel_vias` per net from 1 to 16 (default 4, including the existing barrel). A value of 1 disables row growth. A nonnegative top-level `price_per_via` can accompany the length and area rates. For example, a low-cost assembly can use `"objective": "cheapest", "price_per_via": 0.05, "price_per_mm2": 0.001`. These are illustrative marginal rates. Omitted rates count as zero when any rate is specified.
+
+The search adds transverse rows at through-via transitions between two unlocked track ends when the annuli fit both widened ends. It checks hole spacing, pads, edges and foreign copper on every layer. It skips locked or already clustered barrels and bounds the search to nets with at most 16 initial vias. This is a local alternative, not a general fanout or plane-stitching pass. Via arrays and their supporting tracks form one rollback group. The sheet solver reports RMS `barrel_currents` by coordinate and starting layer for every vertical section. It solves the division of current, barrel losses, copper spreading and heat conduction. The comparative model does not include mutual inductance of arrays or lateral skin and proximity effects.
+
 ## Prescribe the objective
 
 Pass the LLM's choice in a JSON policy. The complete converter example is in policy.json. The following example describes a single input path.
@@ -27,7 +46,7 @@ python -m haslam.route.power_copper in.kicad_pcb out.kicad_pcb --optimization "$
 
 ## What the search does
 
-Haslam's power pass and width_check.py both call haslam.physics.width.physics_net. The router scores the original geometry, samples legal width profiles and tries alternate geometries before editing the live routing space. It preserves locked tracks, arcs and endpoints. A positive detour_mm enables two opposite 45-degree offsets of that distance and a parallel combination on an obstructed straight two-terminal path. Offsets are restricted to collinear tracks on one layer with no vias or existing net fill. Other shapes can still widen. No new layers, vias or component moves are proposed by this search.
+Haslam's power pass and width_check.py both call haslam.physics.width.physics_net. The router scores the original geometry, samples legal width profiles and tries alternate geometries before editing the live routing space. It preserves locked tracks, arcs and endpoints. A positive detour_mm enables two opposite 45-degree offsets of that distance and a parallel combination on an obstructed straight two-terminal path. Offsets are restricted to collinear tracks on one layer with no vias or existing net fill. Other shapes can still widen. On an unlocked two-pad route with through vias, a shared pad layer and no zones, an explicit policy also lets a same-layer replacement compete. This includes offset and parallel alternatives. The writer keeps removed vias and their supporting track edits together for DRC rollback.
 
 The planner estimates the needed width using thermal and voltage limits, prioritizes promising candidates by squares of copper and cost, removes duplicates, and uses a two-terminal resistance bound to skip unnecessary solves. A single policy permits 1–32 alternative solves per net, six by default, plus the original. The efficiency search considers each path at its widest sampled profile. The cost search also tries smaller widths. The sheet solver caches unit-current responses. The selection keeps the electrical gate ahead of cost or loss. If no candidate passes, it chooses the lowest worst normalized violation among evaluated paths and reports unmet. Unsupported solves remain unchanged. Inspect planned.optimization in the power pass report, especially status, trials and selected. A DRC rollback invalidates planned results. Recheck the final board after all edits and zone refill.
 
