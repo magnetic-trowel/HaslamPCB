@@ -65,6 +65,7 @@ from . import critical_write as W
 
 DEFAULTS = dict(
     widen=True,
+    optimization=None,        # JSON policy path or dict, see route.copper_opt
     vias=True,
     stitch=True,
     max_width=3.0,            # mm: widest power/ground track (sweep 1/2/3/20 mm on 10 boards: 3 mm ties 20 mm
@@ -838,6 +839,13 @@ class PowerCopper:
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
         self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
+        if self.o.get("optimization") is not None:
+            from .copper_opt import parse_policy
+            if not self.o["widen"]:
+                raise ValueError("Copper optimization requires the widening pass")
+            policy = parse_policy(self.o["optimization"], self.power | self.ground)
+            self.o["optimization"] = policy
+            self.current.update({n: spec["amps"] for n, spec in policy["nets"].items()})
         asm = ((op or {}).get("requirements") or {}).get("assembly") or {}
         self.hand_solder = bool(asm.get("hand_solder_ok")) or asm.get("process") == "hand"
         self.process = process_of(asm)
@@ -860,6 +868,7 @@ class PowerCopper:
                           if za is not None else set())
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
+        self.optimized = set()
         self.edits = {}        # orig track uuid -> [(a, b, w)]
         self.vias = []         # (net, x, y, size, drill, uuid, kind)
         self.tracks = []       # (net, layer, w, a, b, uuid, owner)
@@ -997,7 +1006,7 @@ class PowerCopper:
         ladder = self.o["ladder"]
         order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0), t.net in self.ground))
         for t in order:
-            if t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
+            if t.net in self.optimized or t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
                 continue
             if t.mid is not None:
                 self._widen_arc(t, by_uuid.get(t.uuid), ladder)
@@ -2121,7 +2130,14 @@ class PowerCopper:
     def vector_or_widen(self):
         if self.neck_mode == "selective":
             self.select_necks()
+        if self.o.get("optimization") is not None:
+            from .copper_opt import optimize
+            self.optimized = optimize(self, self.o["optimization"])
+            self.zone_nets -= self.optimized
         if self.o.get("mode") == "vector":
+            if self.optimized:
+                remaining = (self.power | self.ground) - set(self.quiet_nets()) - self.optimized
+                return self.stats["widened"] + (self.grow_vector(nets=remaining) if remaining else 0)
             return self.grow_vector()
         n = self.widen()
         if self.zone_nets:
@@ -2300,6 +2316,8 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     t_plan = clock_now() - t0
     log(f"[power-copper] planned {pc.stats} in {t_plan:.1f}s")
     kinds = ["vector" if vec else "widen", "pad", "stitch"] + (["vector"] if pc.zone_nets and not vec else [])
+    if vec and pc.edits:
+        kinds.append("widen")
     if not gate:
         from . import journal as J
         out = Path(output_path)
@@ -2401,6 +2419,11 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
                 stitch_vias=sum(1 for v in pc.vias if v[6] == "stitch" and v[5] not in skip) if "stitch" in kinds else 0,
                 vector_strips=sum(1 for x in pc.vector for k in x[2] if k[3] not in skip) if "vector" in kinds else 0,
                 vector_zones=sum(1 for z in pc.zones if z[3] not in skip) if "vector" in kinds else 0)
+    for net, decision in pc.stats.get("optimization", {}).items():
+        decision["reverted"] = any(t.net == net and t.uuid in pc.edits and
+                                   ("widen" not in kinds or t.uuid in skip) for t in pc.board.tracks)
+        if decision["reverted"]:
+            decision["status"] = "recheck after DRC rollback"
     return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
                 drc_in=base, drc_out=final or base, rounds=rounds,
                 nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
@@ -2451,13 +2474,14 @@ def main(argv=None):
     ap.add_argument("--to-class", action="store_true",
                     help="also widen switch nodes and other nets drawn narrower than their class, up to the class width")
     ap.add_argument("--neck-via", choices=("own", "track"), default=DEFAULTS["neck_via"])
+    ap.add_argument("--optimization", help="JSON file prescribing objective and per-net limits")
     ap.add_argument("--operating", help="operating facts JSON (default: HASLAM_OPERATING of the .kicad_pro)")
     ap.add_argument("--workdir")
     ap.add_argument("--report")
     ap.add_argument("--timeout", type=int, default=1800)
     a = ap.parse_args(argv)
     rep = run(a.input, a.output, dict(widen=not a.no_widen, vias=not a.no_vias, stitch=not a.no_stitch,
-                                      max_width=a.max_width, current_cap=a.current_cap, mode=a.mode,
+                                      max_width=a.max_width, current_cap=a.current_cap, mode=a.mode, optimization=a.optimization,
                                       into_pours=a.into_pours, neck="none" if a.no_neck else (a.neck or "all"), to_class=a.to_class, neck_via=a.neck_via, share=not a.no_share, vector_out=a.vector_out, operating=a.operating), workdir=a.workdir, timeout=a.timeout)
     txt = json.dumps(rep, indent=1)
     if a.report:

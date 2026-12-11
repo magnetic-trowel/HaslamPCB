@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Tests of the public post-route pass with synthetic KiCad export metadata."""
+
+import importlib.util
+import json
+from pathlib import Path
+import sys
+
+import pytest
+import critical_fixtures as F
+from haslam.board.kicad_file import load
+from haslam.route import copper_opt as opt, power_copper as pc
+
+LIMITS = dict(amps=60 / 10.8, drop_mv=25, rise_c=10, max_width_mm=6, hz=400, detour_mm=3.5)
+
+
+@pytest.fixture
+def board(monkeypatch, tmp_path):
+    # The probe builds its own synthetic part list and board size.
+    monkeypatch.setattr(F, "PARTS", F.PARTS)
+    monkeypatch.setattr(F, "SIZE", F.SIZE)
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    path = Path(__file__).resolve().parents[2] / "tools/research/routing/converter/probe.py"
+    spec = importlib.util.spec_from_file_location("probe", path)
+    probe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(probe)
+
+    def make(length=0):
+        return probe.fixture(tmp_path, length, 0)
+
+    return make
+
+
+def planner(p, config, mode="widen"):
+    return pc.PowerCopper(
+        p,
+        dict(optimization=config, mode=mode, vector_out="zones", neck="selective"),
+        info=F.synth_info(load(p)),
+        fills={},
+        brief=dict(nets={"VIN": {"role": "rail"}}),
+        log=lambda *a: None,
+    )
+
+
+@pytest.mark.parametrize(
+    "key,value", [("objective", "cheap"), ("budget", 0), ("price_per_mm", -1), ("typo", 1), ("nets", {})]
+)
+def test_invalid_policy_is_explicit(key, value):
+    cfg = dict(objective="cheapest", nets={"VIN": LIMITS})
+    cfg[key] = value
+    with pytest.raises(ValueError):
+        opt.parse_policy(cfg, {"VIN"})
+
+
+def test_mode_and_pricing(board, tmp_path):
+    p = board()
+    scores = []
+    for objective in ("cheapest", "efficiency"):
+        config = tmp_path / "policy.json"
+        config.write_text(json.dumps(dict(objective=objective, price_per_mm2=0.02, nets={"VIN": LIMITS})))
+        obj = planner(p, config, "vector")
+        obj.vector_or_widen()
+        report = obj.stats["optimization"]["VIN"]
+        q = report["selected"]
+        assert report["status"] == "pass" and q["cost"] == pytest.approx(0.02 * q["area_mm2"])
+        assert len(report["trials"]) <= 7 and obj.edits and not obj.zones
+        scores.append(q)
+    assert scores[0]["cost"] < scores[1]["cost"]
+    assert scores[1]["loss_mw"] < scores[0]["loss_mw"]
+
+
+def test_parallel_bypass_and_reload(board, tmp_path):
+    p = board(16)
+    obj = planner(p, dict(objective="efficiency", nets={"VIN": LIMITS}))
+    obj.vector_or_widen()
+    r = obj.stats["optimization"]["VIN"]
+    assert r["status"] == "pass" and r["selected"]["path"] == "parallel"
+    dst = tmp_path / "out.kicad_pcb"
+    obj.write(dst)
+    tracks = [t for t in load(dst).tracks if t.net == "VIN"]
+    assert len({t.uuid for t in tracks}) == len(tracks) > 2
+    for t in tracks:
+        assert not obj.sp.track_violations(t.net, t.layer, t.width, t.start, t.end)
+    assert (
+        min(min(t.start[1], t.end[1]) for t in tracks) < 106 < max(max(t.start[1], t.end[1]) for t in tracks)
+    )
+
+
+def test_locked_and_infeasible(board):
+    p = board(16)
+    obj = planner(p, dict(objective="cheapest", budget=1, nets={"VIN": LIMITS}))
+    for t in obj.board.tracks:
+        t.locked = True
+    obj.vector_or_widen()
+    assert not obj.edits
+    assert obj.stats["optimization"]["VIN"]["status"] == "unmet"
+
+
+def test_bad_injections(board):
+    obj = planner(board(), dict(objective="efficiency", nets={"VIN": dict(LIMITS, injections={"wrong": 1})}))
+    with pytest.raises(ValueError, match="injections"):
+        obj.vector_or_widen()

@@ -90,6 +90,8 @@ form; the priors it falls back on are named in `_Phys`.
 """
 from __future__ import annotations
 
+from haslam import settings as _settings
+
 import math
 import re
 
@@ -627,20 +629,19 @@ class Plane:
     name = "plane"
 
     def __init__(self, design, value, opts):
-        p = dict(DEFAULTS)
-        if value is not None and str(value).lower() == "phys":
-            p["price"] = "phys"
-            p.update(PHYS)
-        elif value is not None:
-            p["k"] = float(value)
-        if p["price"] == "phys":
+        physical = value is not None and str(value).lower() == "phys"
+        base = {"price": "phys"} if physical else ({"k": float(value)} if value is not None else {})
+        p = _settings.merge("ground_plane", DEFAULTS, base)
+        price = _settings.overrides("ground_plane").get("price", opts.get("price", p["price"]))
+        if price == "phys":
+            p = _settings.merge("ground_plane", DEFAULTS, base, PHYS)
             p.update({k: 1.0 for k in PHYS_OPTS})
         for k, v in opts.items():
             if k not in p:
                 raise ValueError(f"plane: unknown option {k!r} (known: {', '.join(p)})")
             p[k] = v if isinstance(DEFAULTS.get(k), str) else float(v)
-        self.p = p
-        self.via_cost = p["hop"]
+        self.p = _settings.merge("ground_plane", DEFAULTS, p)
+        self.via_cost = self.p["hop"]
         self.state = dict(relief=(np.zeros((0, 2)), np.zeros(0)), merge=np.zeros((0, 4)), iso=np.zeros((0, 4)),
                           iso_w=np.zeros(0), keep=[], dirty=set(), iso_rounds=[], iso_keep=[])
 
