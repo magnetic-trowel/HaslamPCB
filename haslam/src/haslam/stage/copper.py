@@ -706,6 +706,31 @@ def sw_gap_mm(board, info, gap_h):
     return float(gap_h) * float(h)
 
 
+def _loop_area(info, x0, y0, nx, ny, h):
+    """Raster mask of the hot loop's own area: the convex hull of its terminals' pads (info["loop"]: the input
+    capacitors' and the switches' pads the loop current flows between; the switch node's pads between the switches lie
+    inside it). The switch-node gap (partition's `sw_gap`) does not apply there.
+
+    Why: the loop current crosses this area whatever the layout, between pads that sit beside the switch node's pads
+    (an integrated buck's VIN and GND pins at the pin pitch from SW). A gap there leaves the loop's own pours joined to
+    those pins only by their route, and a stage judged alone (search.py --context free, the menu) cannot price that:
+    with its input capacitors the only ones, the loop current has nowhere else to close, so the alone judge reads a
+    near-unchanged L_loop. On the board, the evaluator re-splits the loop current over every capacitor on the rails by
+    the copper's impedance, and a local loop pinched by the gap hands it to capacitors far away (swnode-coupling-2:
+    diode663 L_loop 0.41 nH alone, 5.9 nH on the board; loss.loop 8-22x main's). Outside the loop's area (the switch
+    node's route and pour to the inductor) the gap trades only C_sw and edge coupling against pour area, which the alone
+    judge prices whole."""
+    from shapely.ops import unary_union
+    from haslam.route.critical_recheck import pad_poly
+    polys = [pad_poly(fp, p, info.get("layer")) for fp, pads in (info.get("loop") or []) for p in pads]
+    if not polys:
+        return None
+    hull = unary_union(polys).convex_hull
+    if hull.area <= 0:
+        return None
+    return _rasterize(hull, x0, y0, nx, ny, h)
+
+
 def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plane_nets=(), via_r=0.4,
               widths=None, via_check=None, fills=None, route_first=(), max_orders=8, slack=0.0, keepouts=None,
               removed=(), extra_foes=(), jumper=None, via_pitch=0.0, plane_joins=None, zone_joins=None, sw_gap=None):
@@ -730,7 +755,8 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     net's plane and a jumper is joined by a track through the keepouts (notes["through_keepout"]), and not at
     all when it holds one of `plane_joins` ({net: [geometry]}: the net's through vias and through-hole pads, which
     join it to its plane). New vias keep `via_pitch` apart. `sw_gap` (mm; a number, or {net: mm}): how far the other
-    nets' pours stay back from the switch node's corridor (never less than `clearance`): a wider gap takes the pours'
+    nets' pours stay back from the switch node's corridor (never less than `clearance`), outside the hot loop's own
+    area (_loop_area: there the pours keep the plain clearance): a wider gap takes the pours'
     edges away from the node (less of its capacitance to them, less of its edge coupled into them) and gives up pour
     area the loop and feed currents could use. Routes and pads keep the plain clearance."""
     from shapely.geometry import LineString, Point
@@ -1240,6 +1266,9 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
     pour_nets = [n for n in order if n != info["sw"]]
     sw_tree = trees.get(info["sw"], np.zeros((ny, nx), bool))
     blocked = foe | sw_tree
+    loop_area = None
+    if sw_gap and sw_tree.any():
+        loop_area = _loop_area(info, x0, y0, nx, ny, h)
     D = {}
     for n in pour_nets:
         others = blocked.copy()
@@ -1249,8 +1278,10 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
         ok = inR & ~_dilate(others, c_px) & nok[n] & ~pko
         g_n = (sw_gap.get(n, 0.0) if isinstance(sw_gap, dict) else float(sw_gap or 0.0))
         if g_n > clearance and sw_tree.any():
-            # the pour keeps the gap from the switch node's copper; its own route and pads stay (they are its tree)
-            ok &= ~_dilate(sw_tree, (g_n + slack) / h) | trees[n]
+            # the pour keeps the gap from the switch node's copper; its own route and pads stay (they are its tree),
+            # and so does the hot loop's own copper: inside the loop's area (_loop_area) the pour keeps the plain
+            # clearance
+            ok &= ~_dilate(sw_tree, (g_n + slack) / h) | trees[n] | (loop_area if loop_area is not None else False)
         D[n] = _geodesic(ok, trees[n]) * h - float(weights.get(n, 0.0))
     out = {}
     for n in order:

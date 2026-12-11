@@ -117,6 +117,33 @@ def test_the_gap_keeps_the_other_pours_back_from_the_switch_node(tmp_path):
     assert a0 > 0.2 and a1 < 0.5 * a0
 
 
+def test_the_gap_leaves_the_hot_loops_own_area_alone(tmp_path):
+    """Inside the hot loop's area (the hull of its terminals' pads) the pours keep the plain clearance whatever the
+    gap: a stage judged alone cannot price a loop the gap pinches (its capacitors are the only ones), so the gap
+    trades only outside it."""
+    from critical_fixtures import write_board
+    from haslam.board.kicad_file import load
+    from haslam.circuit.brief import build
+    from haslam.route.critical_recheck import pad_poly
+    from haslam.stage import copper as C
+    from shapely.ops import unary_union
+    p = write_board(tmp_path / "b")
+    b = load(p)
+    cell = next(s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell")
+    info = C.stage_info(b, cell)
+    hull = unary_union([pad_poly(fp, q, info["layer"]) for fp, pads in info["loop"] for q in pads]).convex_hull
+    assert hull.area > 0
+
+    def inside(out):
+        b2 = load(out)
+        return sum(z.outline.intersection(hull).area for z in b2.zones
+                   if z.net not in (cell["sw"], None, "") and z.outline is not None and info["layer"] in (z.layers or []))
+    C.synthesize(p, tmp_path / "s0.kicad_pcb", cell, board=b, fills={})
+    C.synthesize(p, tmp_path / "s1.kicad_pcb", cell, board=load(p), fills={}, sw_gap=0.8)
+    a0, a1 = inside(tmp_path / "s0.kicad_pcb"), inside(tmp_path / "s1.kicad_pcb")
+    assert a0 > 0 and a1 == pytest.approx(a0, rel=0.05)
+
+
 def test_router_swnode_estimate_counts_pads_and_the_pour_beside_them():
     """The critical router's switch-node capacitance: pads and hops as microstrips (fringe included), more where
     another net's pour comes up beside them: above the old parallel plate of the hops alone."""
