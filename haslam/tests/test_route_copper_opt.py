@@ -100,3 +100,29 @@ def test_bad_injections(board):
     obj = planner(board(), dict(objective="efficiency", nets={"VIN": dict(LIMITS, injections={"wrong": 1})}))
     with pytest.raises(ValueError, match="injections"):
         obj.vector_or_widen()
+
+
+def test_objective_defaults_to_efficiency():
+    assert opt.parse_policy(dict(nets={"VIN": LIMITS}), {"VIN"})["objective"] == "efficiency"
+
+
+def test_auto_policy_is_the_default(board, monkeypatch):
+    p = board(0)
+    assert pc.DEFAULTS["optimization"] == "auto"
+    off = planner(p, "off")
+    off.vector_or_widen()
+    assert off.o["optimization"] is None and "optimization" not in off.stats
+    # no operating current: the default leaves the board to the normal pass
+    assert planner(p, None).o["optimization"] is None
+    obj = planner(p, "off")
+    obj.current = {"VIN": LIMITS["amps"]}
+    import haslam.physics.build as build
+    monkeypatch.setattr(build, "_volts", lambda n: 12.0 if n == "VIN" else None)
+    policy = opt.auto_policy(obj)
+    assert policy["objective"] == "efficiency" and set(policy["nets"]) == {"VIN"}
+    assert policy["nets"]["VIN"]["drop_mv"] == pytest.approx(120.0)
+    obj.o["optimization"] = policy
+    obj.vector_or_widen()
+    r = obj.stats["optimization"]["VIN"]
+    assert r["objective"] == "efficiency" and r["selected"]["path"] != "original" and obj.edits
+    assert r["selected"]["loss_mw"] < r["trials"][0]["loss_mw"]

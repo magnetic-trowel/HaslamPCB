@@ -65,7 +65,8 @@ from . import critical_write as W
 
 DEFAULTS = dict(
     widen=True,
-    optimization=None,        # JSON policy path or dict, see route.copper_opt
+    optimization="auto",      # route.copper_opt: "auto" (efficiency search on every rail and return with a known
+                              # current and voltage), "off", or a JSON policy path or dict
     vias=True,
     stitch=True,
     max_width=3.0,            # mm: widest power/ground track (sweep 1/2/3/20 mm on 10 boards: 3 mm ties 20 mm
@@ -839,11 +840,17 @@ class PowerCopper:
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
         self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
-        if self.o.get("optimization") is not None:
+        opt = self.o.get("optimization")
+        if opt in (None, "auto"):
+            from .copper_opt import auto_policy
+            self.o["optimization"] = auto_policy(self) if self.o["widen"] else None
+        elif opt in ("off", False):
+            self.o["optimization"] = None
+        else:
             from .copper_opt import parse_policy
             if not self.o["widen"]:
                 raise ValueError("Copper optimization requires the widening pass")
-            policy = parse_policy(self.o["optimization"], self.power | self.ground)
+            policy = parse_policy(opt, self.power | self.ground)
             self.o["optimization"] = policy
             self.current.update({n: spec["amps"] for n, spec in policy["nets"].items()})
         asm = ((op or {}).get("requirements") or {}).get("assembly") or {}
@@ -2474,7 +2481,7 @@ def main(argv=None):
     ap.add_argument("--to-class", action="store_true",
                     help="also widen switch nodes and other nets drawn narrower than their class, up to the class width")
     ap.add_argument("--neck-via", choices=("own", "track"), default=DEFAULTS["neck_via"])
-    ap.add_argument("--optimization", help="JSON file prescribing objective and per-net limits")
+    ap.add_argument("--optimization", help="auto (default), off, or a JSON file prescribing objective and per-net limits")
     ap.add_argument("--operating", help="operating facts JSON (default: HASLAM_OPERATING of the .kicad_pro)")
     ap.add_argument("--workdir")
     ap.add_argument("--report")

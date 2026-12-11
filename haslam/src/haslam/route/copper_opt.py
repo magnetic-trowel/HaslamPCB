@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Bounded, opt-in copper search in the post-route power pass.
+"""Bounded copper search in the post-route power pass (power_copper.optimization; default "auto": objective efficiency
+on every rail and return with a known current and voltage, auto_policy).
 
 The caller supplies the objective and electrical envelope. The original
 geometry competes with every plan. Only change the live Space after scoring.
@@ -36,8 +37,10 @@ def parse_policy(config, known):
         "price_per_mm",
     }:
         raise ValueError("Invalid copper optimization settings")
-    if config.get("objective") not in ("cheapest", "efficiency"):
-        raise ValueError("Specify objective cheapest or efficiency")
+    config = dict(config)
+    config.setdefault("objective", "efficiency")
+    if config["objective"] not in ("cheapest", "efficiency"):
+        raise ValueError("Objective must be cheapest or efficiency")
     if type(config.get("budget", 6)) is not int or not 1 <= config.get("budget", 6) <= 32:
         raise ValueError("Copper budget must be 1 to 32 candidates per net")
     for k in ("price_per_mm2", "price_per_mm"):
@@ -364,6 +367,29 @@ def _search(pc, net, s, cfg, items):
     return list(zip(ts, best[0])), report
 
 
+AUTO_RISE_C = 10.0     # power_copper's own IPC sizing rise (ipc_width)
+
+
+def auto_policy(pc):
+    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
+    (the rail's name; a return takes the board's highest rail). Limits: drop DROP_SHARE x DROP_SPLIT of the voltage,
+    AUTO_RISE_C rise, the normal pass's width cap. None when no net qualifies: the normal pass alone."""
+    from haslam.physics.build import _volts
+    from .power_copper import width_cap
+
+    volts = {n: _volts(n) for n in pc.power}
+    top = max((v for v in volts.values() if v), default=None)
+    nets = {}
+    for n in sorted(pc.power | pc.ground):
+        amps = pc.current.get(n) or 0.0
+        v = volts.get(n) if n in pc.power else top
+        if amps <= 0 or not v:
+            continue
+        nets[n] = dict(amps=float(amps), drop_mv=1e3 * v * width.DROP_SHARE * width.DROP_SPLIT, rise_c=AUTO_RISE_C,
+                       max_width_mm=width_cap(pc.o["max_width"], amps))
+    return dict(objective="efficiency", nets=nets, auto=True) if nets else None
+
+
 def optimize(pc, config):
     from .power_copper import W
 
@@ -371,11 +397,14 @@ def optimize(pc, config):
     reports = pc.stats["optimization"] = {}
     items = {it.uuid: it for it in pc.sp.existing if it.kind == "track"}
     nets = cfg["nets"]
+    unresolved = set()
     for net in sorted(nets, key=lambda n: (-nets[n]["amps"], n in pc.ground, n)):
         try:
             plan, reports[net] = _search(pc, net, nets[net], cfg, items)
         finally:
             pc._entering = None
+        if plan is None and cfg.get("auto"):
+            unresolved.add(net)           # the default policy leaves what it cannot solve to the normal pass
         for t, group in plan or []:
             if group == [t]:
                 continue
@@ -387,4 +416,4 @@ def optimize(pc, config):
                 pc.sp.add_track(net, t.layer, p.width, p.start, p.end, owner=("pc-widen", t.uuid))
             pc.stats["widened"] += 1
             pc.stats["widened_mm"] += sum(math.dist(p.start, p.end) for p in group if p.width > t.width)
-    return set(nets)
+    return set(nets) - unresolved
