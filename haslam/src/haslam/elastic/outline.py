@@ -53,6 +53,8 @@ board from its own seed (so the parts relax into it), and the report carries eve
 """
 from __future__ import annotations
 
+from haslam import settings as _settings
+
 import json
 import math
 import re
@@ -95,8 +97,8 @@ def intent_board(board_path):
 def policy(board_path, cli="fixed"):
     """(mode 'fixed' | 'shrink', opts) from the CLI choice and the intent (module docstring)."""
     sec, rels = intent_board(board_path)
-    opts = dict(DEFAULTS)
-    opts.update({k: v for k, v in sec.items() if k in DEFAULTS})
+    overrides = _settings.overrides("elastic_outline")
+    opts = _settings.merge("elastic_outline", DEFAULTS, {k: v for k, v in sec.items() if k in DEFAULTS})
     ties = {}
     for r in rels:                       # on_edge relations: the part is tied to that edge
         if r.get("kind") == "on_edge" and isinstance(r.get("edge"), str):
@@ -107,14 +109,19 @@ def policy(board_path, cli="fixed"):
     for ref, es in (opts.get("edge_parts") or {}).items():
         ties[ref] = set(es) if es else set()
     opts["ties"] = ties
-    if cli == "fixed":
+    if "outline" in overrides:
+        mode = overrides["outline"]
+        if mode not in ("fixed", "shrink"):
+            raise ValueError("elastic_outline.outline must be fixed or shrink")
+    elif cli == "fixed":
         mode = "fixed"
     elif cli == "shrink":
         mode = "shrink"
     else:
         mode = "shrink" if str(sec.get("outline", "fixed")) == "shrink" else "fixed"
     opts["outline"] = mode
-    opts["source"] = "cli" if cli in ("fixed", "shrink") else ("intent" if sec else "default")
+    opts["source"] = ("settings" if "outline" in overrides else "cli" if cli in ("fixed", "shrink")
+                      else "intent" if sec else "default")
     return mode, opts
 
 

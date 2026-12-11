@@ -1,0 +1,447 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Bounded copper search in the post-route power pass (power_copper.optimization; default "auto": objective efficiency
+on every rail and return with a known current and voltage, auto_policy).
+
+The caller supplies the objective and electrical envelope. The original
+geometry competes with every plan. Only change the live Space after scoring.
+"""
+
+import json
+import math
+from pathlib import Path
+from dataclasses import replace
+
+import numpy as np
+from shapely.geometry import LineString, Point
+from shapely.ops import unary_union
+
+from haslam.physics import width
+from haslam import materials
+from . import arcs
+
+
+def _positive(value, field, zero=False):
+    if type(value) not in (float, int) or not math.isfinite(value) or value < 0 or (not zero and value == 0):
+        raise ValueError(f"Invalid {field}: {value!r}")
+    return value
+
+
+def parse_policy(config, known):
+    if isinstance(config, (str, Path)):
+        config = json.loads(Path(config).read_text())
+    if not isinstance(config, dict) or set(config) - {
+        "objective",
+        "nets",
+        "budget",
+        "price_per_mm2",
+        "price_per_mm",
+    }:
+        raise ValueError("Invalid copper optimization settings")
+    config = dict(config)
+    config.setdefault("objective", "efficiency")
+    if config["objective"] not in ("cheapest", "efficiency"):
+        raise ValueError("Objective must be cheapest or efficiency")
+    if type(config.get("budget", 6)) is not int or not 1 <= config.get("budget", 6) <= 32:
+        raise ValueError("Copper budget must be 1 to 32 candidates per net")
+    for k in ("price_per_mm2", "price_per_mm"):
+        if k in config:
+            _positive(config[k], k, True)
+    nets = config.get("nets")
+    if not isinstance(nets, dict) or not nets:
+        raise ValueError("Provide per-net copper limits")
+    for n, s in nets.items():
+        if (
+            n not in known
+            or not isinstance(s, dict)
+            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm"}
+        ):
+            raise ValueError(f"Unknown rail, return or limit for {n}")
+        for k in ("amps", "drop_mv", "rise_c", "max_width_mm"):
+            _positive(s.get(k), k)
+        for k in ("hz", "detour_mm"):
+            _positive(s.get(k, 0), k, True)
+    return config
+
+
+def _profile(pc, t, it, points, cap):
+    """Sample once, including actual bends. Exact clearance checks follow sampling."""
+    from .power_copper import runs
+
+    steps = sorted({w for w in pc.o["ladder"] if t.width < w <= cap} | {cap, t.width}, reverse=True)
+    result = []
+    for start, end in zip(points, points[1:]):
+        length = math.dist(start, end)
+        if length < 1e-6:
+            continue
+        seg = LineString([start, end])
+        xs = np.linspace(0, length, 1 + math.ceil(length / pc.o["sample"]))
+        pts = np.linspace(start, end, len(xs))
+        reach = cap / 2 + pc.o["victim_gap_max"] + pc.o["antenna_gap"] + pc.sp.max_need
+        cons = pc._constraints(t.net, t.layer, seg, reach, {it})
+        half = pc._allowed_half(pts, cons, t.net, t.layer, t.width / 2)
+        if min(half) < t.width / 2 - 1e-6 and len(points) > 2:
+            return None
+        ws = [next((w for w in steps if w / 2 <= h), t.width) for h in half]
+        for x, y, w in runs(ws, xs, t.width, min(pc.o["min_run"], 0.2)):
+            a, b = [tuple(round(v, 6) for v in seg.interpolate(d).coords[0]) for d in (x, y)]
+            if a == b:
+                continue
+            legal = next((u for u in steps if u <= w and pc._legal(t.net, t.layer, u, a, b, {it})), None)
+            if legal is None:
+                return None
+            result.append(replace(t, start=a, end=b, width=legal))
+    return result
+
+
+def _profiles(pc, ts, items, pads, s):
+    profiles = []
+    for t in ts:
+        if t.locked or t.mid is not None or t.uuid not in items or math.dist(t.start, t.end) < 1e-6:
+            profiles.append([t])
+            continue
+        pc._entering = pc._entered(t)
+        cap = min(s["max_width_mm"], pc.sp.clamp_width(t.net, t.layer, s["max_width_mm"]))
+        if cap <= t.width:
+            profiles.append([t])
+            continue
+        profiles.append(_profile(pc, t, items[t.uuid], [t.start, t.end], cap) or [t])
+    yield "straight", profiles
+    # A bypass must not disconnect a branch, a via or a pad along a track.
+    dmax = s.get("detour_mm", 0)
+    if (
+        not dmax
+        or len(pads) != 2
+        or any(v.net == ts[0].net for v in pc.board.vias)
+        or pc.fills.get(ts[0].net)
+    ):
+        return
+    j = max(range(len(ts)), key=lambda k: math.dist(ts[k].start, ts[k].end))
+    t = ts[j]
+    if t.locked or any(u.mid is not None or u.layer != t.layer for u in ts) or t.uuid not in items:
+        return
+    a, b = np.array(t.start), np.array(t.end)
+    L = math.dist(a, b)
+    if (
+        dmax < 0.001
+        or L < 2 * dmax + 0.1
+        or not all(
+            abs(np.dot(np.array(p) - a, [-(b - a)[1], (b - a)[0]])) < 1e-6
+            for u in ts
+            for p in (u.start, u.end)
+        )
+    ):
+        return
+    axis = (b - a) / L
+    for u in ts:
+        if u is not t:
+            lo, hi = sorted(np.dot(np.array(p) - a, axis) for p in (u.start, u.end))
+            if hi > 1e-6 and lo < L - 1e-6:
+                return
+    if any(
+        g.intersects(LineString([a, b])) and not (g.covers(Point(a)) or g.covers(Point(b)))
+        for _, g, _ in pads
+    ):
+        return
+    pc._entering = pc._entered(t)
+    normal = np.array([-axis[1], axis[0]])
+    cap = min(s["max_width_mm"], pc.sp.clamp_width(t.net, t.layer, s["max_width_mm"]))
+    if cap <= t.width:
+        return
+    # Bypass an interior choke only. A land-limited entry is unavoidable.
+    if all(
+        p.width >= cap - 1e-6
+        or any(
+            g.distance(LineString([p.start, p.end]).interpolate(0.5, normalized=True))
+            < pc.o["neck_len"] + cap / 2
+            for _, g, _ in pads
+        )
+        for p in profiles[j]
+    ):
+        return
+    branches = []
+    for sign in (-1, 1):
+        offset = normal * sign * dmax
+        path = [a, a + axis * dmax + offset, b - axis * dmax + offset, b]
+        detour = _profile(pc, t, items[t.uuid], path, cap)
+        if detour:
+            branches.append(detour)
+            yield f"offset {sign*dmax:g}", profiles[:j] + [detour] + profiles[j + 1 :]
+
+    if len(branches) == 2:
+        yield "parallel", profiles[:j] + [branches[0] + branches[1]] + profiles[j + 1 :]
+
+
+def _candidate(pc, ts, groups, cap, cfg):
+    routes = []
+    for t, group in zip(ts, groups):
+        merged = []
+        for p in group:
+            w = min(p.width, max(t.width, cap))
+            if (
+                merged
+                and merged[-1].width == w
+                and merged[-1].end == p.start
+                and abs(
+                    math.dist(merged[-1].start, p.end)
+                    - math.dist(merged[-1].start, p.start)
+                    - math.dist(p.start, p.end)
+                )
+                < 1e-9
+            ):
+                merged[-1] = replace(merged[-1], end=p.end)
+            else:
+                merged.append(replace(p, width=w))
+        routes.append(merged)
+    pieces = [p for group in routes for p in group]
+    area = length = squares = 0.0
+    for layer in sorted({p.layer for p in pieces}):
+        shapes = []
+        for p in pieces:
+            if p.layer != layer:
+                continue
+            line = LineString(arcs.track_coords(p))
+            shapes.append(line.buffer(p.width / 2))
+            length += line.length
+            squares += line.length / p.width
+        area += unary_union(shapes).area
+    priced = "price_per_mm2" in cfg or "price_per_mm" in cfg
+    cost = area * cfg.get("price_per_mm2", 0) + length * cfg.get("price_per_mm", 0) if priced else area
+    return routes, pieces, dict(area_mm2=area, length_mm=length, cost=cost, estimate_squares=squares)
+
+
+def _search(pc, net, s, cfg, items):
+    ts = [t for t in pc.board.tracks if t.net == net]
+    pads = [
+        (f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers)
+        for fp in pc.sp.pads_by_fp.values()
+        for p in fp
+        if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)
+    ]
+    inj = s.get("injections")
+    if inj is None and len(pads) == 2:
+        inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
+    if not ts or inj is None:
+        return None, dict(status="no tracks or missing injections")
+    if (
+        not isinstance(inj, dict)
+        or not set(inj) <= {k for k, g, l in pads}
+        or not all(type(v) in (int, float) and math.isfinite(v) for v in inj.values())
+        or not any(v > 0 for v in inj.values())
+        or not any(v < 0 for v in inj.values())
+        or abs(sum(inj.values())) > 1e-8
+    ):
+        raise ValueError(f"Unbalanced or unknown pad injections for {net}")
+
+    def measure(candidate):
+        _, pieces, info = candidate
+        r = width.physics_net(
+            net,
+            pieces,
+            pc.board.vias,
+            pads,
+            pc.fills.get(net, {}),
+            inj,
+            s["amps"],
+            s["rise_c"],
+            outer={pc.sp.cu[0], pc.sp.cu[-1]},
+            t_of=pc.sp.tcu,
+            z=pc.sp.z,
+            board_h=pc.sp.thickness,
+            frequency_hz=s.get("hz", 0),
+            v_allow=s["drop_mv"] * 0.001,
+        )
+        if r.get("resistance_model") != "sheet":
+            info.update(fail=[r.get("resistance_note", "unresolved")])
+            return False
+        info.update(
+            loss_mw=r["loss_w"] * 1000,
+            drop_mv=r["drop_mv"],
+            rise_c=r.get("hot_rise_c", 0),
+            density=r["j_a_mm2"],
+            fail=r["physics_fail"],
+        )
+        info["stress"] = (
+            max(info["drop_mv"] / s["drop_mv"], info["rise_c"] / s["rise_c"], info["density"] / width.J_MAX)
+            / width.MARGIN
+        )
+        return True
+
+    cheapest = cfg["objective"] == "cheapest"
+
+    def rank(info):
+        if info["fail"]:
+            return (1, info["stress"], info["loss_mw"])
+        return (0, info["cost"], info["loss_mw"]) if cheapest else (0, info["loss_mw"], info["cost"])
+
+    base = _candidate(pc, ts, [[t] for t in ts], 0, cfg)
+    base[2]["path"] = "original"
+    if not measure(base):
+        return None, dict(status="unresolved", original=base[2])
+    best = base
+    tested = [base[2]]
+    cap = s["max_width_mm"]
+    tm = min(pc.sp.tcu[t.layer] for t in ts)
+    # Uniform straight path estimate for ordering, never a gate.
+    need = max(
+        width.ipc2221_width_mm(s["amps"], s["rise_c"], tm * 1000),
+        materials.RHO_CU_OHM_MM
+        * base[2]["length_mm"]
+        * s["amps"]
+        / (tm * s["drop_mv"] * 0.001 * width.MARGIN),
+    )
+    limits = {cap, min(cap, math.ceil(need * 4) / 4)}
+    limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
+    choices = {}
+    for path, groups in _profiles(pc, ts, items, pads, s):
+        widths = limits if cheapest else {cap}
+        if path == "parallel" and cheapest:
+            widths = limits | {min(cap, math.ceil(need * 2) / 4)}
+        for w in sorted(widths):
+            opt = _candidate(pc, ts, groups, w, cfg)
+            key = tuple((p.start, p.end, p.width) for p in opt[1])
+            if key in choices or opt[1] == ts:
+                continue
+            if path == "parallel":
+                # The two arms conduct in parallel, common stubs are in series.
+                squares = 0.0
+                for group in opt[0]:
+                    first = None
+                    arm = 0.0
+                    for i, t in enumerate(group):
+                        if i and t.start != group[i - 1].end:
+                            first = arm
+                            arm = 0.0
+                        arm += math.dist(t.start, t.end) / t.width
+                    squares += 1 / (1 / first + 1 / arm) if first else arm
+                opt[2]["estimate_squares"] = squares
+            opt[2].update(path=path, cap_mm=w)
+            choices[key] = opt
+    # A two-terminal, single-layer conductor spanning gap d costs at
+    # least d²/area squares, including both arms of a bypass.
+    min_area = 0.0
+    if (
+        len(pads) == 2
+        and not pc.fills.get(net)
+        and not any(v.net == net for v in pc.board.vias)
+        and len({t.layer for t in ts}) == 1
+    ):
+        min_area = (
+            materials.RHO_CU_OHM_MM
+            * pads[0][1].distance(pads[1][1]) ** 2
+            * s["amps"]
+            / (tm * s["drop_mv"] * 0.001 * width.MARGIN)
+        )
+
+    def order(opt):
+        q = opt[2]
+        if cheapest:
+            return (
+                q["area_mm2"] < min_area,
+                q["estimate_squares"] * need > 1.2 * base[2]["length_mm"],
+                q["cost"],
+                q["estimate_squares"],
+            )
+        return (q["estimate_squares"], q["cost"])
+
+    for trial in sorted(choices.values(), key=order):
+        if len(tested) > cfg.get("budget", 6):
+            break
+        if (
+            cheapest
+            and not best[2]["fail"]
+            and (trial[2]["cost"] > best[2]["cost"] or trial[2]["area_mm2"] < min_area)
+        ):
+            continue
+        tested.append(trial[2])
+        if measure(trial) and rank(trial[2]) < rank(best[2]):
+            best = trial
+    report = dict(
+        objective=cfg["objective"],
+        status="unmet" if best[2]["fail"] else "pass",
+        cost_basis=(
+            "supplied rates" if "price_per_mm2" in cfg or "price_per_mm" in cfg else "track area proxy"
+        ),
+        selected=best[2],
+        trials=tested,
+    )
+    return list(zip(ts, best[0])), report
+
+
+AUTO_RISE_C = 10.0     # power_copper's own IPC sizing rise (ipc_width)
+
+
+def rail_volts(pc):
+    """{rail: |V|} of the power nets, by the best source: the intent's stated nets.<name>.V_V (the LLM's facts), then
+    the circuit brief's volts (resolved through the converters and paths), then the voltage in the net's name."""
+    from haslam.intent.facts import facts_of, for_board
+    from haslam.physics.build import _volts
+
+    try:
+        stated = facts_of(for_board(getattr(pc, "path", None))[0]).get("nets") or {}
+    except Exception:  # noqa: BLE001 - an unreadable intent: the brief and the names
+        stated = {}
+    brief = (getattr(pc, "brief", None) or {}).get("nets") or {}
+    out = {}
+    for n in pc.power:
+        for v in ((stated.get(n) or {}).get("V_V"), (brief.get(n) or {}).get("volts"), _volts(n)):
+            if isinstance(v, (int, float)) and math.isfinite(v) and v:
+                out[n] = abs(float(v))
+                break
+    return out
+
+
+def auto_policy(pc):
+    """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
+    (rail_volts). A return's drop is in series with every load that returns through it, so it takes
+    the lowest rail among the parts with a pad on it (the most sensitive load; the board's lowest rail when none is
+    known). Limits: drop DROP_SHARE x DROP_SPLIT of that voltage, AUTO_RISE_C rise, the normal pass's width cap. None
+    when no net qualifies: the normal pass alone."""
+    from .power_copper import width_cap
+
+    volts = rail_volts(pc)
+    low = {}
+    for f in pc.board.footprints:
+        nets = {p.net for p in f.pads if p.net}
+        rails = [volts[n] for n in nets if n in volts]
+        for g in nets & set(pc.ground):
+            if rails:
+                low[g] = min(low.get(g, math.inf), *rails)
+    lowest = min(volts.values(), default=None)
+    nets = {}
+    for n in sorted(pc.power | pc.ground):
+        amps = pc.current.get(n) or 0.0
+        v = volts.get(n) if n in pc.power else low.get(n, lowest)
+        if amps <= 0 or not v:
+            continue
+        nets[n] = dict(amps=float(amps), drop_mv=1e3 * v * width.DROP_SHARE * width.DROP_SPLIT, rise_c=AUTO_RISE_C,
+                       max_width_mm=width_cap(pc.o["max_width"], amps))
+    return dict(objective="efficiency", nets=nets, auto=True) if nets else None
+
+
+def optimize(pc, config):
+    from .power_copper import W
+
+    cfg = config
+    reports = pc.stats["optimization"] = {}
+    items = {it.uuid: it for it in pc.sp.existing if it.kind == "track"}
+    nets = cfg["nets"]
+    unresolved = set()
+    for net in sorted(nets, key=lambda n: (-nets[n]["amps"], n in pc.ground, n)):
+        try:
+            plan, reports[net] = _search(pc, net, nets[net], cfg, items)
+        finally:
+            pc._entering = None
+        if plan is None and cfg.get("auto"):
+            unresolved.add(net)           # the default policy leaves what it cannot solve to the normal pass
+        for t, group in plan or []:
+            if group == [t]:
+                continue
+            pc.sp.remove([items[t.uuid]])
+            pc.edits[t.uuid] = [
+                (p.start, p.end, p.width, t.uuid if k == 0 else W.new_uuid()) for k, p in enumerate(group)
+            ]
+            for p in group:
+                pc.sp.add_track(net, t.layer, p.width, p.start, p.end, owner=("pc-widen", t.uuid))
+            pc.stats["widened"] += 1
+            pc.stats["widened_mm"] += sum(math.dist(p.start, p.end) for p in group if p.width > t.width)
+    return set(nets) - unresolved
