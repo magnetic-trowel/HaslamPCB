@@ -83,7 +83,7 @@ def via_equivalent(ns, height, drill):
 def marginal_cost(ns, cfg):
     """Tie-break equally constrained band searches by the cost of detouring one further mm."""
     if cfg["objective"] == "cheapest":
-        if "price_per_mm2" not in cfg and "price_per_mm" not in cfg:
+        if not any(k.startswith("price_per_") for k in cfg):
             return ns.width
         price = ns.width * cfg.get("price_per_mm2", 0.) + cfg.get("price_per_mm", 0.)
         if price:
