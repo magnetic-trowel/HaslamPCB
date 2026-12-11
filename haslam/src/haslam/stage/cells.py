@@ -460,9 +460,10 @@ def _settle(sc, fp, targets, ray, st, chain):
     objective (the sum over members of _objective). Returns (cost, pose or None, moves {uuid: pose}, dcost): cost is
     the member's own objective, dcost the change of the pushed members' (a push-and-shove legalization: a member
     whose best pose, with the other members ignored, collides with some of them takes it, and each member it collides
-    with goes to its own best pose among the rest, pushing in turn; `chain`, the members already moving in this push,
-    are never pushed back, so a push is at most as deep as the stage has members). Escape lanes (st["lanes"]) are
-    obstacles while any pose keeps clear of them."""
+    with goes to its own best pose among the rest; a pushed member (`chain` not empty) shoves others in turn only when
+    it finds no pose among them, and `chain`, the members already moving in this push, are never pushed back, so a
+    push is at most as deep as the stage has members). Escape lanes (st["lanes"]) are obstacles while any pose keeps
+    clear of them."""
     inf = float("inf")
     me = fp.uuid
     for lanes in ((True, False) if st["lanes"] else (False,)):
@@ -472,6 +473,8 @@ def _settle(sc, fp, targets, ray, st, chain):
         push = [e for e in st["placed"] if e[0] in st["tg"] and e[0] != me and e[0] not in chain]
         fits = sc.fits(fp, targets)
         low = min(f[2] for f in fits.values()) if fits else inf
+        if chain and base is not None:
+            push = []                                    # pushed and placed among the rest: no further shove
         if push and best[0] > low + 1e-9:
             # only the members within reach of a pose that beats the one found can be in its way
             from shapely.geometry import box
