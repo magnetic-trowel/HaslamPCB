@@ -138,49 +138,33 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.fanout_checkpoint != "off" and a.finish not in ("bridge", "negotiate+bridge"):
         ap.error("--fanout-checkpoint requires a bridge finishing mode")
-    t_syn = time.time()
-    try:
-        modules, stage_rep = stage_modules(a)
-    except Exception as e:      # noqa: BLE001 - a stage synthesis that fails leaves the run without stage modules
-        print(f"stages: synthesis failed, running without stage modules: {type(e).__name__}: {str(e)[-300:]}")
-        modules, stage_rep = a.modules, dict(error=f"{type(e).__name__}: {str(e)[-300:]}")
-    t_syn = time.time() - t_syn
-    # ---- outline hook (haslam.elastic.outline): a shrunk board becomes the input of everything below ----------
-    outline_rep = None
-    if a.outline != "fixed":
-        from pathlib import Path
-        from . import outline
-        mode, opts = outline.policy(a.board, cli=a.outline)
-        if mode == "shrink":
-            a.board, outline_rep = outline.choose(a.board, opts, Path(a.out).with_suffix(".outline"), seed=a.seed,
-                                                  ground=a.ground, modules=modules)
-        else:
-            outline_rep = dict(mode="fixed", source=opts["source"])
-    # ---- end outline hook
-    design = io.load(a.board, modules=modules)
-    if not a.no_physics:
-        physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
-    # ---- the budget: split "need" (haslam.budget.stage_need): each stage's budget from the board's size, scaled by
-    # --budget-x (the one knob); --time only raises it (the run grows to its stages' needs, a longer --time is kept,
-    # as the staged flow's joint.loop.need_plan). No stage gets what another left; an overrun extends the run.
-    from haslam import budget as clock
-    plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x)
-    if a.time and a.time > plan_needs["total_s"]:
-        plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x * a.time / plan_needs["total_s"])
-    T = plan_needs["total_s"]
-    clock.start_run(T)
-    if stage_rep is not None:
-        # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
-        # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
-        clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
-    t0 = time.time()
+    from . import resume
+    R = resume.install(resume.Resumer(sys.argv[1:] if argv is None else argv, a.board))
+    saved = R.load()
+    if saved is None:
+        R.status(False)                     # stage synthesis, outline, load: no safe point yet
+        ctx = _prepare(a)
+    else:
+        ctx = saved["main"]
+        _restore_files(ctx)
+    R.context = ctx
+    a.board, modules, stage_rep, t_syn = ctx["board"], ctx["modules"], ctx["stage_rep"], ctx["t_syn"]
+    outline_rep, design, plan_needs, T = ctx["outline_rep"], ctx["design"], ctx["plan_needs"], ctx["T"]
+    # wall seconds of the run so far (the report's run_s goes on across pauses)
+    t0 = time.time() - (saved["loop"].wall if saved and saved.get("loop") is not None else ctx.get("loop_wall", 0.0))
     checkpoint = None
     if a.fanout_checkpoint == "early":
         from . import fanout
         checkpoint = fanout.checkpoint(a.out, a.seed)
-    plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
-                                needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
-                                checkpoint=checkpoint, score_candidates=a.fanout_checkpoint != "off")
+    if ctx.get("loop_out") is None:
+        plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
+                                    needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
+                                    checkpoint=checkpoint, score_candidates=a.fanout_checkpoint != "off",
+                                    state=None if saved is None else saved["loop"])
+        ctx["loop_out"], ctx["loop_wall"] = (plan, drawn, rep), time.time() - t0
+        R.point("write", lambda: None)      # the last safe point: what follows writes files and runs KiCad
+    plan, drawn, rep = ctx["loop_out"]
+    R.status(False)
     rep["run_s"] = time.time() - t0
     if a.fanout_checkpoint != "off":
         rep.setdefault("fanout_checkpoint", {})["mode"] = a.fanout_checkpoint
@@ -231,6 +215,7 @@ def main(argv=None):
         stage_s={k: round(v, 1) for k, v in (rep.get("stage_s") or {}).items()}, stops=rep.get("stops"),
         need_plan=rep.get("need_plan"), bridge=(rep.get("bridge") or {}).get("kept") or (rep.get("bridge") or {}).get(
             "skipped"), seconds=round(rep.get("run_s") or 0.0, 1)), default=str), flush=True)
+    R.done()
     return 0
 
 
@@ -239,6 +224,61 @@ def _judge_brief(j):
     return dict(unconnected=len(j["unconnected"]), counts=j["counts"], invalid=len(j.get("invalid") or []),
                 invalid_codes=dict(Counter(p["code"] for p in j.get("invalid") or [])))
 
+
+
+def _prepare(a):
+    """Stage synthesis, outline, load and the budget: the run's context before the loop (resume.py saves it with
+    the loop's state; a shrunk outline's files are kept in it, since they live beside OUT)."""
+    t_syn = time.time()
+    try:
+        modules, stage_rep = stage_modules(a)
+    except Exception as e:      # noqa: BLE001 - a stage synthesis that fails leaves the run without stage modules
+        print(f"stages: synthesis failed, running without stage modules: {type(e).__name__}: {str(e)[-300:]}")
+        modules, stage_rep = a.modules, dict(error=f"{type(e).__name__}: {str(e)[-300:]}")
+    t_syn = time.time() - t_syn
+    # ---- outline hook (haslam.elastic.outline): a shrunk board becomes the input of everything below ----------
+    outline_rep = None
+    files = {}
+    if a.outline != "fixed":
+        from pathlib import Path
+        from . import outline
+        mode, opts = outline.policy(a.board, cli=a.outline)
+        if mode == "shrink":
+            odir = Path(a.out).with_suffix(".outline")
+            a.board, outline_rep = outline.choose(a.board, opts, odir, seed=a.seed,
+                                                  ground=a.ground, modules=modules)
+            files = {str(f): f.read_bytes() for f in odir.rglob("*") if f.is_file()} if odir.is_dir() else {}
+        else:
+            outline_rep = dict(mode="fixed", source=opts["source"])
+    # ---- end outline hook
+    design = io.load(a.board, modules=modules)
+    if not a.no_physics:
+        physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
+    # ---- the budget: split "need" (haslam.budget.stage_need): each stage's budget from the board's size, scaled by
+    # --budget-x (the one knob); --time only raises it (the run grows to its stages' needs, a longer --time is kept,
+    # as the staged flow's joint.loop.need_plan). No stage gets what another left; an overrun extends the run.
+    from haslam import budget as clock
+    plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x)
+    if a.time and a.time > plan_needs["total_s"]:
+        plan_needs = need_plan(a.board, finish=a.finish, x=a.budget_x * a.time / plan_needs["total_s"])
+    T = plan_needs["total_s"]
+    clock.start_run(T)
+    if stage_rep is not None:
+        # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
+        # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
+        clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
+    return dict(board=a.board, modules=modules, stage_rep=stage_rep, t_syn=t_syn, outline_rep=outline_rep,
+                design=design, plan_needs=plan_needs, T=T, files=files, loop_out=None)
+
+
+def _restore_files(ctx):
+    """Write back the files the run made before its loop (a shrunk outline's boards), which a requeued job's fresh
+    work directory no longer has."""
+    import os
+    for f, b in (ctx.get("files") or {}).items():
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, "wb") as fh:
+            fh.write(b)
 
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
     """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out.

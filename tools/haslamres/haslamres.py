@@ -1419,6 +1419,11 @@ def deadline_env(env=None, timeout=None):
 # and when. The running step gets the SIGTERM too (it runs in a session of its own) and CHILD_GRACE_S to save what it
 # has; then every method's attempts so far go to the store as incomplete runs (_store_incomplete).
 STOP = {}
+# A job whose method saved its state and exited to be resumed (a queue short of memory asked: haslamq's PAUSE file in
+# HASLAMQ_RESUME; haslambench exits PAUSED_RC): the job stores what finished, records it in the resume directory
+# (a resumed job skips it), and exits PAUSED_RC so haslamq starts it again, and the method resumes.
+PAUSED = {}
+PAUSED_RC = 75
 CHILD = set()            # process groups of running steps (run_logged)
 CHILD_GRACE_S = 75.0     # within haslamq's kill_grace_s (120 s), leaving time to store what was saved
 INCOMPLETE_MB = 20       # what a killed job keeps per board in the store (restart.py's FR_RAW_LIMIT, the same size)
@@ -1520,6 +1525,10 @@ def cmd_job(a):
             todo.append((find_method(mid)["id"], int(att) if att else a.attempt))
     else:
         todo = missing(e, bid)
+    stored = _resume_stored(bid)
+    if stored:
+        print(f"{bid}: resumed job: {len(stored)} attempt(s) stored before the pause are not run again", flush=True)
+        todo = [(mid, att) for mid, att in todo if (mid, att) not in stored]
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     signal.signal(signal.SIGTERM, _on_sigterm)
     print(f"{bid}: pid {os.getpid()} job {os.environ.get('HASLAMQ_JOB')} methods {[m for m, _ in todo]}", flush=True)
@@ -1569,7 +1578,7 @@ def cmd_job(a):
         groups[harness].append((human, 0))  # every board gets the human layout scored, once
     made = []
     for hc, items in groups.items():
-        if STOP:
+        if STOP or PAUSED:
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
         made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness))
@@ -1577,6 +1586,9 @@ def cmd_job(a):
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
         return 143
+    if PAUSED:
+        print(f"{bid}: paused: a method saved its state; the job runs again and resumes it (exit {PAUSED_RC})", flush=True)
+        return PAUSED_RC
     shutil.rmtree(ws / "w", ignore_errors=True)
     return 0
 
@@ -1835,11 +1847,13 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             rc, to = run_logged(kb + ["run", *arms, "--kinds", "route", "-k", str(k), "--timeout", str(timeout), "--all",
                                       "--only", bid, "--name", f"base-{hc[:8]}", "-j", "1"], log, genv,
                                 timeout=len(todo) * k * (timeout + 1800) + 3600)
-            if rc != 0:
+            if rc == PAUSED_RC and not to:
+                PAUSED["at"] = now()
+            elif rc != 0:
                 bugs.add("harness", "run_timeout" if to else "run_error", _first_error(tail(log, 200)) or f"rc={rc}",
                          log_tail=tail(log, 60))
         for m in cmds:
-            if STOP:
+            if STOP or PAUSED:
                 break
             print(f"{bid}: run {m['name']} ({m['id'][:8]}) x{k}", flush=True)
             p = m["recipe"]["params"]
@@ -1857,6 +1871,8 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                       "-k", str(k), "--timeout", str(method_timeout(m, row)), "--all", "--only", bid,
                                       "--name", f"cmd-{m['id']}", "-j", "1"], log, cenv,
                                 timeout=k * (method_timeout(m, row) + 1800) + 3600)
+            if rc == PAUSED_RC and not to:
+                PAUSED["at"] = now()
     adirs = {}
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
@@ -1870,6 +1886,10 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                 if (read_json(ad / "attempt.json") or {}).get("status") in (None, "killed", "not_started", "score_error")}
         kept = _store_incomplete(bid, [x for x in todo if (x[0]["id"], x[1]) in left], adirs, hc, tid, steps, a, log, phc)
         adirs = {x: ad for x, ad in adirs.items() if x not in left}
+    elif PAUSED:
+        # attempts that paused (no attempt.json: haslambench writes none for them) or never started resume later
+        adirs = {x: ad for x, ad in adirs.items()
+                 if (read_json(ad / "attempt.json") or {}).get("status") not in (None, "paused", "not_started")}
     human_adir = adirs.get((human["id"], 0)) if human else None
     fresh = (read_json(human_adir / "attempt.json") or {}) if human_adir else {}
     fresh_types = (fresh.get("score") or {}).get("errors_by_type")
@@ -1923,7 +1943,29 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         bugs.items = []  # board-level bugs go with the first run written
         if name:
             made.append(name)
+            _resume_record(bid, mid, att)
     return kept + made
+
+
+def _resume_file():
+    d = os.environ.get("HASLAMQ_RESUME")
+    return Path(d) / "haslamres-stored.json" if d and os.path.isabs(d) else None
+
+
+def _resume_record(bid, mid, att):
+    """Note in the job's resume directory that this attempt is stored: a resumed job (PAUSED) does not run it again."""
+    f = _resume_file()
+    if f is None:
+        return
+    done = read_json(f) or []
+    done.append([bid, mid, att])
+    f.write_text(json.dumps(done))
+
+
+def _resume_stored(bid):
+    """{(method id, attempt)} this job stored before it paused."""
+    f = _resume_file()
+    return {(m, att) for b, m, att in (read_json(f) or [])} if f is not None and f.exists() else set()
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):

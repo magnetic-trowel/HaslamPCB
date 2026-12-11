@@ -199,13 +199,49 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, finish=None, needs=None, checkpoint=None, score_candidates=False, **_ignored):
+        decay=0.95, ground=None, finish=None, needs=None, checkpoint=None, score_candidates=False, state=None,
+        **_ignored):
     """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
     not here; the bridge is __main__'s, on the written board). A checkpoint can return a report and additional
-    placement pushes at the first plan while both poses and routing can still change."""
-    t0 = time.time()
-    c0 = clock.now()                    # the run's clock: counted work under HASLAM_BUDGET=work, else wall seconds
+    placement pushes at the first plan while both poses and routing can still change.
+
+    Pause and resume (resume.py): the top of every plan and draw round and the start of the finish are safe points;
+    everything a round reads from the rounds before is in one state object S. `state`: such an object saved at a
+    safe point (the run goes on from there; `design` is then the one in it)."""
+    from .resume import current
+    R = current()
+    if state is None:
+        S = _start(design, seed, budget, log, deadline, ground, finish, needs, decay, score_candidates)
+    else:
+        S = state
+        S.t0 = time.time() - S.wall             # wall seconds of the report go on from where they were
+    design = S.design
+
+    def snap():
+        S.wall = time.time() - S.t0
+        return S
+
+    if S.phase == "plan":
+        _plan_phase(S, R, snap, log, seed, step_iters, plan_rounds, checkpoint)
+        S.phase, S.it = "draw", 0
+        _draw_start(S, log, needs)
+    if S.phase == "draw":
+        _draw_phase(S, R, snap, log, seed, step_iters, draw_rounds)
+        S.phase = "finish"
+    if S.phase == "finish":
+        R.point("finish", snap)
+        _finish(S, log, finish, needs)
+        S.phase = "done"
+    return _end(S, log)
+
+
+def _start(design, seed, budget, log, deadline, ground, finish, needs, decay, score_candidates):
+    """The seed phase and the state the rounds start from."""
+    from types import SimpleNamespace
+    S = SimpleNamespace(design=design, phase="plan", it=0, wall=0.0)
+    S.t0 = t0 = time.time()
+    S.c0 = c0 = clock.now()             # the run's clock: counted work under HASLAM_BUDGET=work, else wall seconds
     if ground is not None:
         from . import grounds
         grounds.apply(design, ground, log=log)
@@ -215,7 +251,8 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     end = c0 + budget
     if deadline:
         end = min(end, deadline)
-    rep = dict(rounds=[], draws=[], budget=budget)
+    S.end = end
+    S.rep = rep = dict(rounds=[], draws=[], budget=budget)
     with clock.span("elastic.seed"):
         relax.seed(design, seed=seed)
         relax.relax(design, seed=seed, final=True)
@@ -226,34 +263,43 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         # split "need" (haslam.budget.stage_need): each phase its own budget from the board's size, set when it starts;
         # none gets what another left, an overrun extends the run (the caller's `budget` is their sum)
         rep["needs"] = {k: round(v, 1) for k, v in needs.items()}
-        plan_end = clock.now() + needs["plan"]
-        draw_end = None
+        S.plan_end = clock.now() + needs["plan"]
+        S.draw_end = None
     else:
-        plan_end = clock.now() + PLAN_SHARE * left
+        S.plan_end = clock.now() + PLAN_SHARE * left
         # the finish's share: what the plan and draw phases leave of FINISH_SHARE of the budget after the seed at least
-        draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
-    c_plan = clock.now()
+        S.draw_end = end - FINISH_SHARE * left if finish in ("negotiate", "negotiate+bridge") else end
+    S.c_plan = clock.now()
     log(f"seed: legal {not illegal(design)}, {time.time() - t0:.1f}s, budget {budget:.0f}s "
         + (f"(needs {rep['needs']})" if needs else
-           f"(clock: plan until {plan_end - c0:.0f}, draw until {draw_end - c0:.0f}, end {end - c0:.0f})"))
-    pitch = _pitch(design)
-    scoring = CandidateCost(pitch) if score_candidates else None
-    gaps = relax.Gaps(decay=decay)
-    trust = TRUST0
-    best = None            # (key, poses, plan, summary)
-    stall = 0
-    plan = None
-    t_rel = 0.0
-    for it in range(plan_rounds):
+           f"(clock: plan until {S.plan_end - c0:.0f}, draw until {S.draw_end - c0:.0f}, end {end - c0:.0f})"))
+    S.pitch = _pitch(design)
+    S.scoring = CandidateCost(S.pitch) if score_candidates else None
+    S.gaps = relax.Gaps(decay=decay)
+    S.trust = TRUST0
+    S.best = None            # (key, poses, plan, summary)
+    S.stall = 0
+    S.plan = None
+    S.t_rel = 0.0
+    return S
+
+
+def _plan_phase(S, R, snap, log, seed, step_iters, plan_rounds, checkpoint):
+    design, rep, gaps, scoring, pitch, t0 = S.design, S.rep, S.gaps, S.scoring, S.pitch, S.t0
+    for it in range(S.it, plan_rounds):
+        S.it = it
+        R.point(f"plan:{it}", snap)
+        t0 = S.t0
         tp = time.time()
         with clock.span("elastic.plan"):
-            plan = planner.plan(design, prev=plan, seed=seed)
+            S.plan = plan = planner.plan(design, prev=S.plan, seed=seed)
         s = _summarise(design, plan)
         tp = time.time() - tp
         s["legal"] = not illegal(design)
         churn = _churn(s) if it else 0.0
         if it:
-            trust = _adapt(trust, churn)
+            S.trust = _adapt(S.trust, churn)
+        trust = S.trust
         gaps.begin()
         gaps.from_plan(design, plan)
         gaps.from_pushes(design, _crossing_pushes(design, plan))
@@ -262,7 +308,7 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
             if plan_rounds <= 1:
                 rep["fanout_checkpoint"] = dict(status="skipped", reason="no subsequent plan round")
             else:
-                probe_report, probe_pushes = checkpoint(design, plan, max(0.0, plan_end - clock.now()), log)
+                probe_report, probe_pushes = checkpoint(design, plan, max(0.0, S.plan_end - clock.now()), log)
                 rep["fanout_checkpoint"] = probe_report
                 gaps.from_pushes(design, probe_pushes)
                 if scoring is not None:
@@ -272,13 +318,14 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         if scoring is not None:
             cost, s["selection"] = scoring.score(design, "plan", key[2], plan)
             key = (*key[:2], cost, *key[2:])
-        better = best is None or key < best[0]
+        better = S.best is None or key < S.best[0]
         if better:
-            best = (key, poses(design), plan, s)
-            stall = 0
+            S.best = (key, poses(design), plan, s)
+            S.stall = 0
         else:
-            stall += 1
-        s.update(best=better, trust=trust, gaps=len(gaps), plan_s=tp, relax_s=t_rel, t=time.time() - t0)
+            S.stall += 1
+        best = S.best
+        s.update(best=better, trust=trust, gaps=len(gaps), plan_s=tp, relax_s=S.t_rel, t=time.time() - t0)
         rep["rounds"].append({k: v for k, v in s.items() if k not in ("per_layer", "dirty_why")})
         log(f"plan {it}: driven overflow {s['driven']:.2f} mm (all {s.get('overflow', 0):.1f}: "
             + " ".join(f"{k} {v:.1f}" for k, v in s["split"].items()) + f"), crossings "
@@ -286,15 +333,15 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
             f"{s.get('kept', '-')}/{s.get('repulled', '-')}/{s.get('rerouted', '-')}/{s.get('dirty', '-')} of "
             f"{s.get('bands', 0)}, length {s.get('length', 0):.0f}"
             f" mm, legal {s['legal']}{', best' if better else ''}, trust {trust:.2f} mm, gaps {len(gaps)}, "
-            f"plan {tp:.1f}s relax {t_rel:.1f}s, t {time.time() - t0:.0f}s")
+            f"plan {tp:.1f}s relax {S.t_rel:.1f}s, t {time.time() - t0:.0f}s")
         bs = best[3]
         settled = not bs.get("selection", {}).get("fanout_gaps")
         stop = ("fits" if settled and _fits(bs, not best[0][0]) else
                 "drawable" if (settled and not best[0][0] and bs["driven"] <= DRAW_FLOOR and bs.get("crossings", 0) <= DRAW_CROSSINGS
                                and not bs.get("unrouted", 0)) else
-                "patience" if stall >= PATIENCE else "clock" if clock.now() > plan_end else
+                "patience" if S.stall >= PATIENCE else "clock" if clock.now() > S.plan_end else
                 "rounds" if it == plan_rounds - 1 else None)
-        if stop and not (probe_pushes and clock.now() < plan_end):
+        if stop and not (probe_pushes and clock.now() < S.plan_end):
             rep["stops"]["plan"] = stop
             break
         before_feedback = poses(design) if probe_pushes else None
@@ -302,33 +349,44 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         short0 = gaps.short(design)
         with clock.span("elastic.relax"):
             relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + it + 1, iters=step_iters, final=True)
-        t_rel = time.time() - tr
+        S.t_rel = time.time() - tr
         if before_feedback is not None:
             rep["fanout_checkpoint"]["relaxed"] = True
             rep["fanout_checkpoint"]["moved_bodies"] = sum(a != b for a, b in zip(before_feedback, poses(design)))
         short1 = gaps.short(design)
         log(f"  relax: gaps short {short0[0]} ({short0[1]:.1f} mm) -> {short1[0]} ({short1[1]:.1f} mm)")
+    best = S.best
     bs = best[3]
     if scoring is not None:
         rep["selected_plan_round"] = max(i for i, row in enumerate(rep["rounds"]) if row["best"])
     log(f"plan phase: best driven overflow {bs['driven']:.2f} mm (all {bs.get('overflow', 0):.1f}), crossings "
         f"{bs.get('crossings', 0)}, "
-        f"unrouted {bs.get('unrouted', 0)}, {len(rep['rounds'])} rounds, {time.time() - t0:.0f}s")
+        f"unrouted {bs.get('unrouted', 0)}, {len(rep['rounds'])} rounds, {time.time() - S.t0:.0f}s")
     if bs["driven"] > 1e-6:
         for row in floor_report(design, best[2]):
             log(f"  overfull {row[0]:.2f} mm {row[1]} {row[2]} {row[3]} at {row[4]} ({row[5]} portals)")
     rep["floor"] = floor_report(design, best[2])
-    rep["stage_s"]["plan"] = clock.now() - c_plan
-    c_draw = clock.now()
+    rep["stage_s"]["plan"] = clock.now() - S.c_plan
+
+
+def _draw_start(S, log, needs):
+    S.c_draw = clock.now()
     if needs:
-        draw_end = c_draw + needs["draw"]
+        S.draw_end = S.c_draw + needs["draw"]
     # the draw phase continues from the best plan, at its poses
-    restore(design, best[1])
-    plan = best[2]
-    bestd = None
-    stall = 0
-    t_rel = 0.0
-    for it in range(draw_rounds):
+    restore(S.design, S.best[1])
+    S.plan = S.best[2]
+    S.bestd = None
+    S.stall = 0
+    S.t_rel = 0.0
+
+
+def _draw_phase(S, R, snap, log, seed, step_iters, draw_rounds):
+    design, rep, gaps, scoring = S.design, S.rep, S.gaps, S.scoring
+    for it in range(S.it, draw_rounds):
+        S.it = it
+        R.point(f"draw:{it}", snap)
+        t0, plan, trust = S.t0, S.plan, S.trust
         td = time.time()
         with clock.span("elastic.draw"):
             drawn = drawer.realise(design, plan)
@@ -341,21 +399,22 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         if scoring is not None:
             cost, st["selection"] = scoring.score(design, "draw", key[-1], plan)
             key = (*key[:3], cost, key[-1])
-        better = bestd is None or key < bestd[0]
+        better = S.bestd is None or key < S.bestd[0]
         if better:
-            bestd = (key, poses(design), plan, drawn, st)
-            stall = 0
+            S.bestd = (key, poses(design), plan, drawn, st)
+            S.stall = 0
         else:
-            stall += 1
-        st.update(best=better, trust=trust, overflow=plan.overflow(), draw_s=td, relax_s=t_rel,
+            S.stall += 1
+        bestd = S.bestd
+        st.update(best=better, trust=trust, overflow=plan.overflow(), draw_s=td, relax_s=S.t_rel,
                   t=time.time() - t0)
         rep["draws"].append(st)
         log(f"draw {it}: drawn {st.get('drawn')}, failed {st.get('failed')}, own-check violations {len(bad)}, "
             f"plan overflow {plan.overflow():.2f} mm, legal {legal}{', best' if better else ''}, trust {trust:.2f} mm,"
             f" draw {td:.1f}s, t {time.time() - t0:.0f}s")
         settled = not bestd[4].get("selection", {}).get("fanout_gaps")
-        stop = ("drawn" if settled and not bestd[3].failed else "patience" if stall >= DRAW_PATIENCE else
-                "clock" if clock.now() > draw_end else "rounds" if it == draw_rounds - 1 else None)
+        stop = ("drawn" if settled and not bestd[3].failed else "patience" if S.stall >= DRAW_PATIENCE else
+                "clock" if clock.now() > S.draw_end else "rounds" if it == draw_rounds - 1 else None)
         if stop:
             rep["stops"]["draw"] = stop
             break
@@ -367,29 +426,37 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         with clock.span("elastic.relax"):
             relax.relax(design, plan=plan, gaps=gaps, trust=trust, seed=seed + 1000 + it, iters=step_iters,
                         final=True)
-        t_rel = time.time() - tr
+        S.t_rel = time.time() - tr
         with clock.span("elastic.plan"):
-            plan = planner.plan(design, prev=plan, seed=seed)
-        trust = _adapt(trust, _churn(planner.summary(plan)))
-    restore(design, bestd[1])
+            S.plan = planner.plan(design, prev=plan, seed=seed)
+        S.trust = _adapt(trust, _churn(planner.summary(S.plan)))
+    restore(design, S.bestd[1])
     if scoring is not None:
         rep["selected_draw_round"] = max(i for i, row in enumerate(rep["draws"]) if row["best"])
-    plan, drawn = bestd[2], bestd[3]
+    S.plan, S.drawn = S.bestd[2], S.bestd[3]
+
+
+def _finish(S, log, finish, needs):
     # ---- finish hook (negotiate.py): negotiated rip-up and reroute of what the drawer left open --------------
+    design, rep = S.design, S.rep
     if finish in ("negotiate", "negotiate+bridge"):           # 'bridge' runs on the written board (__main__)
         from . import negotiate
-        rep["stage_s"]["draw"] = clock.now() - c_draw
+        rep["stage_s"]["draw"] = clock.now() - S.c_draw
         # split "need": the finish's own budget; else what is left of the budget (at least the finish's share)
-        fb = needs["finish"] if needs else end - clock.now()
+        fb = needs["finish"] if needs else S.end - clock.now()
         c_fin = clock.now()
         with clock.span("elastic.finish"):
-            drawn = negotiate.finish(design, plan, drawn, fb, log=log)
-        rep["finish"] = getattr(drawn, "finish", None)
+            S.drawn = negotiate.finish(design, S.plan, S.drawn, fb, log=log)
+        rep["finish"] = getattr(S.drawn, "finish", None)
         rep["stage_s"]["finish"] = clock.now() - c_fin
         fr = rep["finish"] or {}
         rep["stops"]["finish"] = ("closed" if not fr.get("open_after") else
                                   "clock" if rep["stage_s"]["finish"] >= 0.98 * fb else "settled")
     # ---- end finish hook
+
+
+def _end(S, log):
+    design, rep, plan, drawn = S.design, S.rep, S.plan, S.drawn
     fin = getattr(design, "ground_finish", None)        # ground hook: once, on the final drawing
     if fin is not None:
         rep["ground_finish"] = fin(design, drawn)
@@ -397,7 +464,7 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         from . import grounds
         rep["ground"] = grounds.report(design)
         rep["ground"]["drawn"] = getattr(drawn, "ground", None)
-    rep["seconds"] = time.time() - t0
+    rep["seconds"] = time.time() - S.t0
     rep["final"] = dict(failed=len(drawn.failed), bands=len(plan.bands), overflow=plan.overflow())
     log(f"done: failed {len(drawn.failed)} of {len(plan.bands)} bands, plan overflow {plan.overflow():.2f} mm, "
         f"{rep['seconds']:.0f}s")

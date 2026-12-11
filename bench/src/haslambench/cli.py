@@ -302,6 +302,10 @@ def cmd_run(a):
     if stopping.STOP.is_set():
         print(f"stopped (SIGTERM); attempts so far: {run_dir}", flush=True)
         return 143
+    if stopping.PAUSED.is_set():
+        print(f"paused: an attempt saved its state to resume (exit {stopping.PAUSED_RC}); attempts so far: {run_dir}",
+              flush=True)
+        return stopping.PAUSED_RC
     summary, _ = report.report([run_dir])
     md = report.to_markdown(summary)
     (run_dir / "report.md").write_text(md + "\n")

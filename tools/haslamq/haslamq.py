@@ -29,7 +29,7 @@ from haslamqlib.leases import timed_share, expected_size, keep_flags, mem_hist, 
 from haslamqlib.cpu import quantile, adapt_runq_q, burst_fits  # noqa: E402
 from haslamqlib.forecast import size_model, given_so_far, board_of, runtime_model, expected_durations, forecast_queue, last_mile  # noqa: E402
 from haslamqlib.host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, cpu_ticks, job_cgroup, job_cpus, job_usage, kill_tree, meminfo, pid_alive, pid_is, proc_by_session, runnable_threads, set_unit_prop, shutil_which, uncompress, user_pressure  # noqa: E402,F401
-from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, SHARED_KEYS, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pinned_host, quoted, rc_path, read_beat, scratch_root, scratchdir, trace_path, write_beat, write_trace  # noqa: E402,F401
+from haslamqlib.store import ACTIVE, AUTO_DB, BEAT, CONF, DB, DB_BACKUP, DEFAULTS, DEPLOYED, ENV_KEEP, ERR_RE, HOME, HOST, LOCK, OVERCOMMIT, PROBLEM, QUOTED, RISE_HIST, SCHEMA, SHARED_KEYS, TRACES, USER, _on_nfs, _pinned_db, backup_db, close_trace, config, db, deployed, digest, dlog, drop_resume, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, on_daemon_host, pause_requested, pause_status, pinned_host, quoted, rc_path, read_beat, request_pause, resumedir, scratch_root, scratchdir, trace_path, write_beat, write_trace  # noqa: E402,F401
 from haslamqlib.gitsnap import drop_worktree, git, git_snapshot, ref, snapshot_or_why  # noqa: E402,F401
 from haslamqlib.daemon import Daemon, daemon_status, run_daemon, take_lock  # noqa: E402,F401
 from haslamqlib import sessions as S  # noqa: E402
@@ -650,6 +650,28 @@ def cmd_retry(a):
     print(f"requeued {len([j for j in rows if j['state'] not in ACTIVE])} job(s): " + " ".join(f"#{j['id']}" for j in rows if j["state"] not in ACTIVE))
 
 
+def cmd_pause(a):
+    """Ask running jobs that can pause (they say so in their resume directory: haslam.elastic through haslambench)
+    to save their state at their next safe point and exit; the daemon requeues each with its work kept and
+    --mem raised to what it held, and it resumes once that much memory is free. Jobs that cannot pause are listed
+    and left running."""
+    c = db()
+    rows = sel_jobs(c, a, ("running",))
+    if not (a.ids or a.owner or a.tag):
+        sys.exit("give job ids, --owner or --tag")
+    leave_to_owner(c, rows, a, "pause")
+    asked, cannot = [], []
+    for j in rows:
+        ok, wait = pause_status(j["id"])
+        if ok:
+            request_pause(j["id"], "haslamq pause")
+            asked.append(f"#{j['id']} (within ~{fdur(wait or 0.0)})")
+        else:
+            cannot.append(f"#{j['id']}")
+    print(f"asked {len(asked)} job(s) to pause: {', '.join(asked) or '-'}" +
+          (f"\ncannot pause now (not pausable, or in a phase without safe points): {', '.join(cannot)}" if cannot else ""))
+
+
 def cmd_cancel(a):
     c = db()
     rows = sel_jobs(c, a, ACTIVE)
@@ -664,6 +686,7 @@ def cmd_cancel(a):
                   (now, CANCELLING if run else "cancelled", now, j["id"]))
         if not run:
             drop_worktree(j)
+            drop_resume(j["id"])
     c.commit()
     if any(j["state"] == "running" for j in rows):
         ensure_daemon()
@@ -972,6 +995,11 @@ def main(argv=None):
     s.add_argument("--force", action="store_true", help="act on another session's jobs anyway")
     s.set_defaults(f=cmd_retry)
 
+    s = sub.add_parser("pause", help="ask running jobs that can pause to save their state and exit; they are "
+                                     "requeued and resume when memory allows")
+    s.add_argument("ids", nargs="*"), owner_opt(s), s.add_argument("--tag")
+    s.add_argument("--force", action="store_true", help="act on another session's jobs anyway")
+    s.set_defaults(f=cmd_pause)
     s = sub.add_parser("cancel", help="cancel queued/running jobs by id, --owner or --tag")
     s.add_argument("ids", nargs="*"), owner_opt(s), s.add_argument("--tag")
     s.add_argument("--force", action="store_true", help="act on another session's jobs anyway")

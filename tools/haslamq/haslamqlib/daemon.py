@@ -17,7 +17,7 @@ from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
 from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
-from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
+from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, clear_pause, close_trace, config, db, deployed, digest, dlog, drop_resume, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, pause_requested, pause_status, PAUSED_RC, rc_path, read_beat, request_pause, resumedir, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
 from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
@@ -40,6 +40,7 @@ def stop_job(j, cg, grace, reason, cfg, p=None, requeue=False):
     drop_scratch(cfg, j["id"])
     if not requeue:
         drop_worktree(j)
+        drop_resume(j["id"])             # the job has ended: nothing will resume it
     how = f"exited {took:.0f}s after SIGTERM" if took is not None else f"SIGKILLed after {grace:.0f}s grace"
     try:
         with open(os.path.join(jobdir(j["id"]), "log"), "ab") as f:
@@ -66,6 +67,7 @@ class Daemon:
         self.sys = {}
         self.cg = None
         self.cgroups = {}        # job id -> its scope's cgroup dir
+        self.pausing = {}        # job id -> time by which it should have paused (store.request_pause)
         self.disk = {}           # job id -> scratch MB (refreshed by a background thread)
         self.disk_total = 0.0
         self.disk_ts = 0.0
@@ -161,6 +163,9 @@ class Daemon:
                 self.kill(j, "cancelled")
             self.account(j, now, end="cancelled")
             c.execute("UPDATE jobs SET note='cancelled', pid=NULL WHERE id=?", (j["id"],))
+            self.pausing.pop(j["id"], None)
+            if not j["pid"]:
+                drop_resume(j["id"])     # (a running one's is dropped once it is stopped: stop_job)
         running = c.execute("SELECT * FROM jobs WHERE state='running'").fetchall()
         ours_ticks, ours_rss, unrealized = 0, 0.0, 0.0
         usage = {j["id"]: job_usage(j, sessions, per_pid, self.cgroups) for j in running}
@@ -410,7 +415,8 @@ class Daemon:
                              swapped=0.0 if st.get("squeezed") else swapped,   # squeezed: cold, stays out
                              owner=j["owner"], expect=expected_size(j["mem_mb"], self.forecast_ratios.get(j["owner"]),
                                                                     st["max_use"], active_for(j, now), cfg),
-                             held_out=swapped if st.get("squeezed") else 0.0, cg=cg))
+                             held_out=swapped if st.get("squeezed") else 0.0, cg=cg,
+                             **self.pause_info(j, st)))
             jj = jobs[-1]
             if not jj["timed"]:
                 st["dear"] = keep_flags(jj, cfg, now, st.get("no_freeze_until", 0.0), swapped)
@@ -515,6 +521,16 @@ class Daemon:
         ev = plan["evict"]
         if ev is not None and self.squeezing is not None and room >= buffer / 4:
             ev = None                    # a squeeze is under way: give it the time, unless free is under a quarter
+        self.pauses_due(now)
+        if ev is not None and self.pausing:
+            ev = None                    # a job is saving its state to free its memory: wait for it
+        if ev is not None and now - self.evict_ts >= cfg["evict_every_s"] and next(
+                (x for x in jobs if x["id"] == ev), {}).get("pausable"):
+            self.evict_ts = now
+            jj = next(x for x in jobs if x["id"] == ev)
+            self.ask_pause(by[ev], now, f"memory ran short (free {fgb(room)} beyond the reserve, under half the "
+                                        f"{fgb(buffer)} buffer)", jj["pause_wait"], cfg)
+            ev = None
         if ev is not None and now - self.evict_ts >= cfg["evict_every_s"]:
             self.evict_ts = now
             v = by[ev]
@@ -831,6 +847,23 @@ class Daemon:
         self.health_first = seen
         self.sys["health"] = out
 
+    def pause_info(self, j, st):
+        """{pausable, pause_wait, pause_cost} of a running job for lease_plan: it can pause when it says so in its
+        resume directory and is not frozen (a frozen job cannot reach a safe point); pausing loses no work, only
+        the save and the reload (2 x its last save, core-seconds)."""
+        ok, wait = pause_status(j["id"])
+        if not ok or st.get("frozen_since") or j["id"] in self.pausing:
+            return dict(pausable=False)
+        import glob
+        save = 0.0
+        for f in glob.glob(os.path.join(resumedir(j["id"]), "*", "status.json")):
+            try:
+                with open(f) as fh:
+                    save = max(save, float(json.load(fh).get("save_s") or 0.0))
+            except (OSError, ValueError):
+                pass
+        return dict(pausable=True, pause_wait=wait, pause_cost=2.0 * save * max(1.0, j["cpus"]))
+
     def thawed(self, jid, now):
         """Record the end of a job's freeze: its length goes into frozen_s."""
         st = self.lease_st.get(jid) or {}
@@ -856,6 +889,38 @@ class Daemon:
             self.c.execute("UPDATE jobs SET lost_run_s=lost_run_s+?, lost_cpu_s=lost_cpu_s+cpu_s, cpu_s=0, frozen_s=0, "
                            "freezes=0 WHERE id=?", (active_for(r, now), j["id"]))
         self.lease_st.pop(j["id"], None)
+
+    def paused(self, j, peak):
+        """A job that saved its state when asked (store.request_pause) and exited PAUSED_RC: requeued with its work
+        kept: its active and CPU seconds go to paused_run_s/paused_cpu_s (not lost), its resume directory stays, and
+        the next start resumes it. It is not a preemption (no evict protection, no lost work)."""
+        now = time.time()
+        self.pausing.pop(j["id"], None)
+        self.account(j, now, end="paused")
+        r = self.c.execute("SELECT * FROM jobs WHERE id=?", (j["id"],)).fetchone()
+        clear_pause(j["id"])
+        drop_scratch(config(), j["id"])
+        self.c.execute("UPDATE jobs SET state='queued',pid=NULL,pauses=pauses+1,paused_run_s=paused_run_s+?,"
+                       "paused_cpu_s=paused_cpu_s+cpu_s,cpu_s=0,frozen_s=0,freezes=0,grant_mb=0,not_before=?,note=?,"
+                       "mem_mb=MAX(mem_mb,?) WHERE id=?", (active_for(r, now), now, f"paused (saved its state at {fgb(peak)}); resumes when "
+                                      f"memory allows", int(peak or 0), j["id"]))   # it reloads what it held: wait for that much
+        dlog(f"paused #{j['id']}: requeued to resume")
+
+    def ask_pause(self, j, now, why, wait_s, cfg):
+        """Ask a running job that can pause to save its state and exit (store.request_pause); it has until
+        wait_s (its own measure: safe-point gap plus save) and kill_grace_s more to do so, else the request is
+        withdrawn and the memory is found as before."""
+        request_pause(j["id"], why)
+        self.pausing[j["id"]] = now + (wait_s or 0.0) + cfg["kill_grace_s"]
+        dlog(f"pause #{j['id']}: {why} (expected within {fdur(wait_s or 0.0)})")
+
+    def pauses_due(self, now):
+        """Withdraw pause requests a job did not honour in time (it left its safe points: writing, judging)."""
+        for jid, until in list(self.pausing.items()):
+            if now > until:
+                clear_pause(jid)
+                del self.pausing[jid]
+                dlog(f"pause #{jid}: not honoured in time, withdrawn")
 
     def preempt(self, v, now, note, disk_mb=None, grace=None):
         dlog(f"preempt #{v['id']}: {note}")
@@ -1025,6 +1090,10 @@ class Daemon:
         scratch = scratchdir(cfg, j["id"])
         drop_scratch(cfg, j["id"])  # left over from a preempted or lost run
         os.makedirs(scratch, exist_ok=True)
+        resume = resumedir(j["id"])     # kept across requeues (a paused job resumes from what it saved there)
+        os.makedirs(resume, exist_ok=True)
+        clear_pause(j["id"])            # a pause asked of an earlier start is not one of this start's
+        env["HASLAMQ_RESUME"] = resume
         env.update(HASLAMQ_JOB=str(j["id"]), HASLAMQ_CPUS=n, OMP_NUM_THREADS=n, MKL_NUM_THREADS=n,
                    OPENBLAS_NUM_THREADS=n, GOMAXPROCS=n, HASLAMQ_SCRATCH=scratch, TMPDIR=scratch,
                    # the job's wall deadline (epoch s), less a margin to finish in: every layer inside (haslamres,
@@ -1249,7 +1318,12 @@ class Daemon:
 
     def finish(self, j, rc, peak, lost=False):
         dlog(f"finish #{j['id']} rc {rc}{' lost' if lost else ''} peak {fgb(peak)}")
+        if rc == PAUSED_RC and not lost and pause_requested(j["id"]):
+            self.paused(j, peak)
+            return
+        self.pausing.pop(j["id"], None)
         if rc == 0 and not lost:
+            drop_resume(j["id"])
             now = time.time()
             self.account(j, now, end="ok")
             _, tr, first = self.trace.pop(j["id"], [0, [], now])
@@ -1271,6 +1345,7 @@ class Daemon:
             drop_scratch(config(), j["id"])
         retry = j["retries_left"] > 0 and state != "timeout"
         self.account(j, time.time(), lost=retry, end=state)
+        drop_resume(j["id"])             # a retry starts afresh
         if retry:
             c.execute("UPDATE jobs SET state='queued',pid=NULL,attempt=attempt+1,retries_left=retries_left-1,note=? WHERE id=?",
                       (f"auto-retry after: {note}", j["id"]))

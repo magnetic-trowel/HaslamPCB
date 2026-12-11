@@ -30,16 +30,42 @@ def _git_rev():
         return None
 
 
+def _segments(work):
+    """The usage of an attempt's earlier, paused segments ({} for none or outside a resumable job)."""
+    d = stopping.resume_dir(work)
+    f = Path(d) / "segments.json" if d else None
+    return json.loads(f.read_text()) if f is not None and f.exists() else {}
+
+
+def _add_segments(row, seg):
+    """The attempt's totals over its segments: run time and CPU add up, peak RSS is the largest; `segments` counts
+    them (the paused time between them is not the method's)."""
+    mu = row.get("method_usage") or {}
+    row["runtime_s"] = round(row["runtime_s"] + seg.get("runtime_s", 0.0), 3)
+    if mu:
+        mu["cpu_s"] = round((mu.get("cpu_s") or 0.0) + seg.get("cpu_s", 0.0), 3)
+        mu["max_rss_mb"] = max(mu.get("max_rss_mb") or 0.0, seg.get("max_rss_mb", 0.0))
+    row["segments"] = seg.get("segments", 0) + 1
+
+
+def _save_segments(work, row):
+    mu = row.get("method_usage") or {}
+    f = Path(stopping.resume_dir(work)) / "segments.json"
+    f.write_text(json.dumps(dict(runtime_s=row["runtime_s"], cpu_s=mu.get("cpu_s") or 0.0,
+                                 max_rss_mb=mu.get("max_rss_mb") or 0.0, segments=row["segments"])))
+
+
 def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_work):
     adir = Path(adir)
     done = adir / "attempt.json"
     if done.exists():
         return json.loads(done.read_text())
-    if stopping.STOP.is_set():   # the harness is stopping (SIGTERM): no new attempts
+    if stopping.STOP.is_set() or stopping.PAUSED.is_set():   # the harness is stopping or pausing: no new attempts
         return dict(adapter=adapter.name, kind=kind, id=rec["id"], attempt=attempt, status="not_started", runtime_s=0.0)
     if adir.exists():
         shutil.rmtree(adir)
     work = adir / "work"
+    seg = _segments(work)                # the attempt's earlier segments, when it was paused before (stopping.PAUSED)
     inp = work / "input"
     copy_board(task_dir / INPUT_KIND[kind] / "input", inp)
     reference = None
@@ -74,6 +100,14 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
         (adir / "adapter.log").write_text(getattr(e, "adapter_log", "") + traceback.format_exc())
     row["runtime_s"] = round(time.monotonic() - t0, 3)
     row["method_usage"] = tools.usage_take()  # CPU and peak RSS of every process the method ran
+    if seg or (res is not None and (res.meta or {}).get("rc") == stopping.PAUSED_RC):
+        _add_segments(row, seg)
+    if res is not None and (res.meta or {}).get("rc") == stopping.PAUSED_RC and not stopping.STOP.is_set():
+        # the method saved its state and asks to run again (a queue short of memory paused it): not a result
+        row["stopped_status"], row["status"] = row["status"], "paused"
+        _save_segments(work, row)
+        stopping.PAUSED.set()
+        return row
     if row["runtime_s"] > timeout * 1.05:
         row["over_time"] = True
     if stopping.STOP.is_set():

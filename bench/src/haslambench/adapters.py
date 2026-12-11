@@ -39,7 +39,7 @@ METHOD_ENV = ("PATH", "HOME", "USER", "LOGNAME", "LANG", "LANGUAGE", "LC_*", "TZ
               "HASLAM_HOME", "HASLAM_KICAD_WRAP", "HASLAM_KICAD_CLI", "HASLAM_KICAD_PYTHON", "HASLAM_KICAD_THREADS",
               "HASLAMQ_CPUS", "KICAD10_SYMBOL_DIR", "KICAD10_FOOTPRINT_DIR", "KICAD10_3DMODEL_DIR", "KICAD_CONFIG_HOME",
               "APPTAINER_BIND", "APPTAINER_NO_MOUNT", "HASLAM_FREEROUTING", "JAVA_TOOL_OPTIONS", "HASLAM_DRC_TIMEOUT", "HASLAM_DEADLINE",
-              "HASLAM_STEP_CACHE", "HASLAM_STEP_CACHE_MAX_GB")
+              "HASLAM_STEP_CACHE", "HASLAM_STEP_CACHE_MAX_GB", "HASLAM_RESUME_DIR", "HASLAM_PAUSE_FILE")
 
 
 @dataclass
@@ -118,6 +118,11 @@ class Sandbox:
         if "HASLAM_STEP_CACHE" in env:
             Path(env["HASLAM_STEP_CACHE"]).mkdir(parents=True, exist_ok=True)
             cmd += ["--bind", env["HASLAM_STEP_CACHE"], env["HASLAM_STEP_CACHE"]]
+        if "HASLAM_RESUME_DIR" in env:
+            # stopping.resume_env: the queue's resume directory read-only (the pause file), the attempt's own
+            # subdirectory writable (its save)
+            pause = os.path.dirname(env["HASLAM_PAUSE_FILE"])
+            cmd += ["--ro-bind", pause, pause, "--bind", env["HASLAM_RESUME_DIR"], env["HASLAM_RESUME_DIR"]]
         cmd += ["--bind", str(work), str(work), "--chdir", str(work), "--clearenv",
                 *(x for k, v in sorted(env.items()) for x in ("--setenv", k, v)),
                 "--unshare-pid", "--unshare-ipc", "--die-with-parent", "--new-session"]
@@ -359,6 +364,7 @@ class Command(Adapter):
                                    timeout=int(timeout))
         # {timeout} stays the method's budget; the kill and the method's HASLAM_DEADLINE obey the job's deadline
         env, limit = deadline_env(None, timeout)
+        env.update(stopping.resume_env(w))
         argv = self.sandbox.wrap(["sh", "-c", cmd], w, self.template, env)
         try:
             # method.log: its output as it comes, so a killed job leaves it; restart.py's progress lines go to stdout
