@@ -69,10 +69,13 @@ def test_pads_reproduce_board_positions(board, design):
 
 
 def test_poses_movable_reset_locked_kept(board, design):
+    """Anchored parts (locked, or carrying Edge.Cuts like the slot S1: part of the outline, which the benchmark's
+    scorer holds fixed too) keep their file pose and are fixed; the rest start at the centre."""
     c = design.outline.centroid
+    assert any(fp.edge_cuts and not fp.locked for fp in board.footprints)       # the fixture has one (S1)
     for fp in board.footprints:
         b = _body(design, fp.ref)
-        if fp.locked:
+        if fp.locked or fp.edge_cuts:
             assert b.fixed and (b.x, b.y, b.theta, b.side) == (fp.x, fp.y, fp.rot, fp.side)
         else:
             assert not b.fixed
@@ -188,6 +191,48 @@ def test_module_is_rigid(board, pose):
     # pins of module pads point at the module body
     bi = d.bodies.index(m)
     assert any(b == bi for b, _ in d.nets["SIG3"].pins)
+
+
+def test_module_with_anchored_part_is_pinned_where_it_sits(board):
+    """A module holding a locked part is fixed at the pose that keeps that part at its file pose (it used to be
+    placed like any module, moving the locked part)."""
+    u6 = board.footprint("U6")
+    assert u6.locked
+    d = io.load(FIXTURE, modules=[{"name": "M", "parts": {"U6": [0, 0, 0, "F"], "R1": [4, 2, 90, "B"]}}])
+    m = _body(d, "U6")
+    assert m.name == "M" and m.fixed
+    x, y, rot, side = m.part_pose("U6")
+    assert (x, y, side) == (pytest.approx(u6.x), pytest.approx(u6.y), u6.side)
+    assert transform.norm_deg(rot) == pytest.approx(transform.norm_deg(u6.rot))
+    # two anchored parts the module's frame cannot both keep in place: the module is not used
+    d2 = io.load(FIXTURE, modules=[{"name": "M", "parts": {"U6": [0, 0, 0, "F"], "S1": [1, 1, 0, "F"]}}])
+    assert _body(d2, "U6").name == "U6" and _body(d2, "U6").fixed and _body(d2, "S1").fixed
+    assert any("module M" in n and "not used" in n for n in d2.notes)
+
+
+def _edited(tmp_path, old, new, name="edited.kicad_pcb"):
+    txt = FIXTURE.read_text()
+    assert old in txt
+    p = tmp_path / name
+    p.write_text(txt.replace(old, new, 1))
+    return p
+
+
+def test_integrity_finds_what_the_scorer_rejects(tmp_path):
+    """io.integrity: a copy is valid; an edited board zone, a moved locked part, a moved Edge.Cuts footprint are not."""
+    assert io.integrity(FIXTURE, FIXTURE) == []
+    z = _edited(tmp_path, '(connect_pads\n\t\t\t(clearance 0.3)', '(connect_pads yes\n\t\t\t(clearance 0.3)', "z.kicad_pcb")
+    assert [p["code"] for p in io.integrity(FIXTURE, z)] == ["zone_changed"]
+    u6 = kicad_file.load(str(FIXTURE)).footprint("U6")
+    txt = FIXTURE.read_text()
+    at = txt.index("(at ", txt.index(f'(uuid "{u6.uuid}")'))
+    x = txt[at + 4:].split()[0]
+    (tmp_path / "m.kicad_pcb").write_text(txt[:at + 4] + f"{float(x) + 1:g}" + txt[at + 4 + len(x):])
+    probs = io.integrity(FIXTURE, tmp_path / "m.kicad_pcb")
+    assert [(p["code"], p["item"]) for p in probs] == [("anchored_moved", "U6")]
+    # fills are not compared (DRC refills every zone); numbers within SAME_TOL are equal
+    f = _edited(tmp_path, '(clearance 0.3)', '(clearance 0.30000001)', "f.kicad_pcb")
+    assert io.integrity(FIXTURE, f) == []
 
 
 def test_module_missing_part_degrades():
