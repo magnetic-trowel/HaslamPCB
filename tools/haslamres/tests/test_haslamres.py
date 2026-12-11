@@ -1032,3 +1032,16 @@ def test_results_freshness_flags_a_results_csv_older_than_the_runs(tmp_path, mon
     # jobs still queued or running now
     why = haslamres.results_freshness(csvf, "e1", state=lambda n: dict(pending=3))
     assert why[-1] == "3 of the campaign's jobs are queued or running now"
+
+
+def test_store_reads_memo_is_scoped(monkeypatch):
+    """Inside _store_reads a board's run records are read once; outside it every call reads the store again."""
+    calls = []
+    monkeypatch.setattr(haslamres, "_board_runs", lambda bid: calls.append(bid) or [("d", {"method_id": "m"})])
+    with haslamres._store_reads():
+        a = haslamres.board_runs("b")
+        a.append("x")                       # a caller's list is its own
+        assert haslamres.board_runs("b") == [("d", {"method_id": "m"})]
+    assert calls == ["b"]
+    haslamres.board_runs("b")
+    assert calls == ["b", "b"]
