@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Before routing, adapt the cost or efficiency policy in README.md
+# Set rail and return loads, parallel vias and plane stitching. Keep via_in_pad false unless approved.
 """Smallest end-to-end example: a USB-powered 3.3 V LDO driving an LED through a MOSFET."""
 from haslamsynth import Design, Isolation, PinDef, Ratings, VLimit
 from haslamsynth.lib import C, IC, LED, NMOS, PINMAP_SOT23_FET, R, Conn, Fuse

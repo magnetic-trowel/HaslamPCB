@@ -261,7 +261,7 @@ def _candidate(pc, ts, groups, cap, cfg):
             length += line.length
             squares += line.length / p.width
         area += unary_union(shapes).area
-    priced = any(k in cfg for k in ("price_per_mm2", "price_per_mm", "price_per_via"))
+    priced = any(k.startswith("price_per_") for k in cfg)
     cost = area * cfg.get("price_per_mm2", 0) + length * cfg.get("price_per_mm", 0) if priced else area
     return routes, pieces, dict(area_mm2=area, length_mm=length, cost=cost, estimate_squares=squares)
 

@@ -339,3 +339,32 @@ def test_plane_only_and_via_permission(board, tmp_path, inside):
         assert any(box(x-1, 105, x+1, 107).covers(Point(v.x, v.y)) for x in (104, 134)) == inside
     obj.write(out, skip=set(groups.values()))
     assert out.read_bytes() == p.read_bytes()
+
+
+@pytest.mark.parametrize("filename,objective,in_pad", [
+    ("power-policy.json", "cheapest", set()),
+    ("power-efficiency.json", "efficiency", {"GND"}),
+])
+def test_starter_policy_matches_usb_led(filename, objective, in_pad):
+    example = Path(__file__).resolve().parents[2] / "tools/research/llm-design/synth/examples/usb-led"
+    netlist = json.loads((example / "out/netlist.json").read_text())
+    pads = {}
+    for part in netlist["parts"]:
+        for number, pin in part["pins"].items():
+            pads.setdefault(pin["net"], set()).add(f"{part['ref']}.{number}")
+    cfg = opt.parse_policy(example / filename, pads)
+    assert cfg["objective"] == objective
+    assert set(cfg["nets"]) == {"VBUS", "+5V", "+3V3", "GND"}
+    assert {n for n, s in cfg["nets"].items() if s.get("via_in_pad", cfg.get("via_in_pad", False))} == in_pad
+    if not in_pad:
+        assert cfg["via_in_pad"] is False
+    for net, spec in cfg["nets"].items():
+        opt.validate_injections(net, spec["injections"], pads[net])
+
+
+def test_surcharge_alone_does_not_price_area(board):
+    obj = planner(board(), dict(nets={"VIN": LIMITS}, objective="cheapest", price_per_via_in_pad=.25))
+    obj.vector_or_widen()
+    selected = obj.stats["optimization"]["VIN"]["selected"]
+    assert selected["area_mm2"] > 0
+    assert selected["cost"] == 0
