@@ -86,9 +86,9 @@ def _profile(pc, t, it, points, cap):
             a, b = [tuple(round(v, 6) for v in seg.interpolate(d).coords[0]) for d in (x, y)]
             if a == b:
                 continue
-            legal = next((u for u in steps if u <= w and pc._legal(t.net, t.layer, u, a, b, {it})), None)
-            if legal is None:
-                return None
+            # the track's own width is kept as the normal pass keeps it (an existing violation is not this pass's)
+            legal = next((u for u in steps if u <= w and (u <= t.width + 1e-9 or pc._legal(t.net, t.layer, u, a, b, {it}))),
+                         t.width)
             result.append(replace(t, start=a, end=b, width=legal))
     return result
 
@@ -390,6 +390,22 @@ def rail_volts(pc):
     return out
 
 
+def plan_injections(pc, net):
+    """{"REF.NUM": weight} of `net`'s pads under the evaluator's DC plan (power_copper.plan_inj), sources scaled to sum
+    1 and loads to -1 (physics_net scales them to the net's current), or None without a source and a load on it."""
+    plan = getattr(pc, "plan_inj", None) or {}
+    if not plan:
+        return None
+    toks = {f"{p.owner[0]}.{p.owner[1]}" for fp in pc.sp.pads_by_fp.values() for p in fp
+            if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)}
+    inj = {k: float(v) for k, v in plan.items() if k in toks and v}
+    pos = sum(v for v in inj.values() if v > 0)
+    neg = -sum(v for v in inj.values() if v < 0)
+    if pos <= 0 or neg <= 0:
+        return None
+    return {k: v / pos if v > 0 else v / neg for k, v in inj.items()}
+
+
 def auto_policy(pc):
     """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
     (rail_volts). A return's drop is in series with every load that returns through it, so it takes
@@ -415,6 +431,9 @@ def auto_policy(pc):
             continue
         nets[n] = dict(amps=float(amps), drop_mv=1e3 * v * width.DROP_SHARE * width.DROP_SPLIT, rise_c=AUTO_RISE_C,
                        max_width_mm=width_cap(pc.o["max_width"], amps))
+        inj = plan_injections(pc, n)
+        if inj:
+            nets[n]["injections"] = inj
     return dict(objective="efficiency", nets=nets, auto=True) if nets else None
 
 

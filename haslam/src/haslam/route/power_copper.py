@@ -1388,7 +1388,9 @@ class PowerCopper:
         try:
             facts = board_facts(self.op, str(self.path))
             src = {}
-            inj = DC.planned_injections(load(self.path), facts, sources=src) if facts else {}
+            # per_net: every net balances on its own (series parts conduct): without it a rail behind a sense
+            # resistor or a switch had no balanced current, solved to no loss, and was left narrow as "quiet"
+            inj = DC.planned_injections(load(self.path), facts, sources=src, per_net=True) if facts else {}
         except Exception as e:      # noqa: BLE001 - no plan: grow as before, never a failed pass
             self.log(f"[power-copper] quiet nets: no DC plan ({type(e).__name__}: {e})")
             return self._quiet
