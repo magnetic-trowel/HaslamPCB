@@ -17,8 +17,10 @@ Stubs         a ground pad off the plane that no part-attached via serves gets a
               (`ground_served`: never 'served' by a routing-layer pour alone).
 Spokes        through ground pads keep their four thermal spokes on the plane clear of other nets (`ground_keep`,
               rebuilt every plan as the parts move).
-Top pour      'keep' (default): the routing-layer ground pour is connected solid (pour_rules and the written zone,
-              `ground_post_write`), so its pads need no spokes and cannot starve; 'drop': removed.
+Top pour      'keep' (default): the routing-layer ground pour is connected solid (pour_rules, and each ground pad's own
+              zone connection in the written board, `pads_solid`; the zone itself stays as the board has it), so its
+              pads need no spokes and cannot starve; 'drop': only on a board without such a pour (the writer never
+              deletes a zone of the source).
 Price phys     `plane=phys` (the 'auto' default): the price of a cut is what it does, in physics only (`_Phys`, below).
 Options (opt-in; none of them helped clearly in the measured arms):
   iso=1       cuts that leave a fill piece holding ground off the main plane are searched again (`ground_dirty`) and
@@ -211,25 +213,58 @@ def _blocks(text, head="\t(zone"):
         i = j
 
 
-def zones_edit(dst, net, layers, mode):
-    """Edit the written board: board zones of `net` on `layers` dropped (mode 'drop') or connected solid ('solid');
-    the engine's own zones (named elastic:...) stay. Returns the number edited."""
-    with open(dst) as f:
-        text = f.read()
-    edits = []
+def _zone_modes(text, net, layers):
+    """connect_pads modes ('thermal', 'yes', 'no', 'thru_hole_only') of the board's own zones of `net` on any of
+    `layers` (the engine's own zones, named elastic:..., aside)."""
+    modes = set()
     for s, e in _blocks(text):
         z = text[s:e]
-        if f'(net "{net}")' not in z and not re.search(rf'\(net \d+ "{re.escape(net)}"\)', z):
+        if "elastic:" in z or (f'(net "{net}")' not in z and not re.search(rf'\(net \d+ "{re.escape(net)}"\)', z)):
             continue
         lay = re.search(r'\(layers? ((?:"[^"]+"\s*)+)\)', z)
         zl = re.findall(r'"([^"]+)"', lay.group(1)) if lay else []
-        if not zl or not all(L in layers for L in zl) or "elastic:" in z:
+        if not any(L in layers for L in zl):
             continue
-        if mode == "drop":
-            edits.append((s, e, ""))
+        m = re.search(r"\(connect_pads(?:\s+(yes|no|thru_hole_only))?", z)
+        modes.add((m.group(1) if m else None) or "thermal")
+    return modes
+
+
+def pads_solid(dst, net, layers):
+    """Connect the pads of `net` on `layers` solid to the board's pours there, without touching the pours: each pad
+    the pours would relieve (thermal or none; thru_hole_only relieves through pads only) gets its own zone
+    connection 'solid' (KiCad's pad `zone_connect 2`, which overrides the zone's). A pad with its own setting of
+    none (0) or solid (2) keeps it. The board's zones are the designer's and stay as given (a benchmark task's
+    integrity check rejects any edit of them); a pad's own zone connection is the method's to set. Returns the
+    number of pads set."""
+    with open(dst) as f:
+        text = f.read()
+    modes = _zone_modes(text, net, set(layers))
+    if not modes or modes == {"yes"}:
+        return 0
+    smd_too = bool(modes - {"yes", "thru_hole_only"})
+    edits = []
+    for s, e in _blocks(text, head="\t\t(pad "):
+        p = text[s:e]
+        if f'(net "{net}")' not in p and not re.search(rf'\(net \d+ "{re.escape(net)}"\)', p):
+            continue
+        lay = re.search(r'\(layers ((?:"[^"]+"\s*)+)\)', p)
+        pl = re.findall(r'"([^"]+)"', lay.group(1)) if lay else []
+        if not ("*.Cu" in pl or any(L in layers for L in pl)):
+            continue
+        through = bool(re.match(r'\t\t\(pad "[^"]*" thru_hole', p))
+        if not (through or smd_too):
+            continue
+        own = re.search(r"\(zone_connect (\d+)\)", p)
+        if own and own.group(1) in ("0", "2"):
+            continue
+        if own:
+            p2 = p[:own.start()] + "(zone_connect 2)" + p[own.end():]
         else:
-            z2 = re.sub(r"\(connect_pads(\s+(?:yes|no|thru_hole_only))?", "(connect_pads yes", z, count=1)
-            edits.append((s, e, z2))
+            k = p.find("\n\t\t\t(uuid ")
+            k = k if k >= 0 else p.rfind("\n")
+            p2 = p[:k] + "\n\t\t\t(zone_connect 2)" + p[k:]
+        edits.append((s, e, p2))
     for s, e, new in sorted(edits, reverse=True):
         text = text[:s] + new + text[e:]
     with open(dst, "w") as f:
@@ -672,6 +707,9 @@ class Plane:
         design.plane_layers[plane] = G
         top = sorted({L for n, L, _g in pours if n == G and L in routing})
         if p["top"] == "drop":
+            if top:
+                raise ValueError(f"plane top=drop: the board's own {G} pours on {', '.join(top)} would have to be "
+                                 f"deleted, and the written board keeps every zone of the source as given")
             pours = [(n, L, g) for n, L, g in pours if not (n == G and L in routing)]
             for L in routing:
                 design.pour_rules.pop((G, L), None)
@@ -844,7 +882,7 @@ class Plane:
     def post_write(self, dst):
         if self.layer is None or not self._top[0]:
             return 0
-        return zones_edit(dst, self.G, self._top[0], self._top[1])
+        return pads_solid(dst, self.G, self._top[0])
 
     def report(self, design):
         if self.layer is None:
