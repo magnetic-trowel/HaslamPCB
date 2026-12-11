@@ -164,10 +164,11 @@ def _fact_hi(v):
 
 def net_currents(operating, pads_by_ref, power, ground):
     """{net: A} from operating facts: each part's current (the upper end of I_A, else I_sustained_A)
-    on every power net it has a pad on, and the sum of all of them on each ground net.
+    on every power net it has a pad on. Charge a unique local return when known.
+    With ambiguous or missing returns retain the conservative all-ground fallback.
     pads_by_ref: {ref: set of nets of its pads}."""
     out = {}
-    tot = 0.0
+    returns = dict.fromkeys(ground, 0.0)
     for ref, f in ((operating or {}).get("parts") or {}).items():
         a = _fact_hi(f.get("I_A"))
         if a is None:
@@ -178,9 +179,10 @@ def net_currents(operating, pads_by_ref, power, ground):
         for n in rails:
             out[n] = out.get(n, 0.0) + float(a)
         if rails:
-            tot += float(a)
-    for g in ground:
-        out[g] = tot
+            local = set(pads_by_ref[ref]) & returns.keys()
+            for g in (local if len(local) == 1 else returns):
+                returns[g] += float(a)
+    out.update(returns)
     return out
 
 
@@ -1013,7 +1015,7 @@ class PowerCopper:
         ladder = self.o["ladder"]
         order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0), t.net in self.ground))
         for t in order:
-            if t.net in self.optimized or t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
+            if t.locked or t.net in self.optimized or t.net not in nets or t.net in self.zone_nets or t.layer not in sp.items:
                 continue
             if t.mid is not None:
                 self._widen_arc(t, by_uuid.get(t.uuid), ladder)

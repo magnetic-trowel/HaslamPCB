@@ -232,3 +232,12 @@ def test_a_series_part_is_found_by_its_nets_not_its_pad_count():
     assert cur[("F1", "VIN")] == pytest.approx(1.0) and cur[("F1", "+5V")] == pytest.approx(1.0)
     assert cur[("Q1", "VIN")] == pytest.approx(2.0) and cur[("Q1", "+5V")] == pytest.approx(1.0)
     assert cur[("Q1", "GATE")] == 0.0
+
+
+def test_separate_returns_and_ambiguous_return_fallback():
+    op = {"parts": {"J1": {"I_A": [1, 5]}, "J2": {"I_A": 3}, "U1": {"I_A": 0.1}}}
+    nets = {"J1": {"VIN", "PGND"}, "J2": {"VBUS", "GND"}, "U1": {"VIN"}}
+    for unknown in ({"VIN"}, {"VIN", "PGND", "GND"}):
+        nets["U1"] = unknown
+        cur = pc.net_currents(op, nets, {"VIN", "VBUS"}, {"PGND", "GND"})
+        assert cur == pytest.approx({"VIN": 5.1, "PGND": 5.1, "VBUS": 3, "GND": 3.1})
