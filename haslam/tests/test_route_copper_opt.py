@@ -262,3 +262,36 @@ def test_parallel_via_restrictions(board, reason, monkeypatch):
     obj.vector_or_widen()
     assert not obj.array_vias
     assert "current_density" in obj.stats["optimization"]["VIN"]["selected"]["fail"]
+
+
+@pytest.mark.parametrize("flag", ["true", 1, None])
+def test_via_permission_must_be_boolean(flag):
+    for cfg in [dict(via_in_pad=flag, nets={"VIN": LIMITS}), dict(nets={"VIN": dict(LIMITS, via_in_pad=flag)})]:
+        with pytest.raises(ValueError, match="via_in_pad"):
+            opt.parse_policy(cfg, {"VIN"})
+    with pytest.raises(ValueError, match="disallowed"):
+        opt.parse_policy(dict(via_in_pad=False, nets={"VIN": dict(LIMITS, via_in_pad=True)}), {"VIN"})
+
+
+@pytest.mark.parametrize("inside", [False, True])
+def test_plane_only_and_via_permission(board, tmp_path, inside):
+    from haslam.route import critical_write as W
+    from shapely.geometry import box, Point
+    p = board()
+    text = p.read_text()
+    _, a, b = next(x for x in W._blocks(text, ("segment",)) if '(net "VIN")' in text[x[1]:x[2]])
+    p.write_text(text[:a] + text[b:])
+    cfg = dict(nets={"VIN": dict(LIMITS, max_parallel_vias=2)}, plane_stitching=not inside)
+    if inside:
+        cfg["nets"]["VIN"]["via_in_pad"] = True
+    obj = planner(p, cfg)
+    obj.fills["VIN"] = {"F.Cu": [box(102, 105, 136, 107)], "B.Cu": [box(102, 104, 136, 108)]}
+    obj.vector_or_widen()
+    out = tmp_path / "links.kicad_pcb"
+    groups = obj.write(out)
+    vs = load(out).vias
+    assert len(vs) == 4 and len(set(groups.values())) == 1
+    for v in vs:
+        assert any(box(x-1, 105, x+1, 107).covers(Point(v.x, v.y)) for x in (104, 134)) == inside
+    obj.write(out, skip=set(groups.values()))
+    assert out.read_bytes() == p.read_bytes()

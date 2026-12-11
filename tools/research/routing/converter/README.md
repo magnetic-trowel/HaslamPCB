@@ -17,7 +17,34 @@ Placement uses an outer-layer thermal and current-density estimate. After seedin
 
 Set `max_parallel_vias` per net from 1 to 16 (default 4, including the existing barrel). A value of 1 disables row growth. A nonnegative top-level `price_per_via` can accompany the length and area rates. For example, a low-cost assembly can use `"objective": "cheapest", "price_per_via": 0.05, "price_per_mm2": 0.001`. These are illustrative marginal rates. Omitted rates count as zero when any rate is specified.
 
-The search adds transverse rows at through-via transitions between two unlocked track ends when the annuli fit both widened ends. It checks hole spacing, pads, edges and foreign copper on every layer. It skips locked or already clustered barrels and bounds the search to nets with at most 16 initial vias. This is a local alternative, not a general fanout or plane-stitching pass. Via arrays and their supporting tracks form one rollback group. The sheet solver reports RMS `barrel_currents` by coordinate and starting layer for every vertical section. It solves the division of current, barrel losses, copper spreading and heat conduction. The comparative model does not include mutual inductance of arrays or lateral skin and proximity effects.
+The search adds transverse rows at through-via transitions between two unlocked track ends when the annuli fit both widened ends. It checks hole spacing, pads, edges and foreign copper on every layer. It skips locked or already clustered barrels and bounds the search to nets with at most 16 initial vias. Use the separate plane and pad search below to add links at loaded terminals. Via arrays and their supporting tracks form one rollback group. The sheet solver reports RMS `barrel_currents` by coordinate and starting layer for every vertical section. It solves the division of current, barrel losses, copper spreading and heat conduction. The AC solve includes same-net mutual inductance between vertical barrel sections.
+
+## Plane stitching and optional via-in-pad
+
+The following complete policy permits in-pad candidates on VIN only. The price units are illustrative.
+
+```json
+{
+  "objective": "cheapest",
+  "budget": 8,
+  "plane_stitching": true,
+  "price_per_via": 0.05,
+  "price_per_via_in_pad": 0.20,
+  "nets": {
+    "VIN": {"amps": 5.556, "drop_mv": 20, "rise_c": 10, "hz": 400,
+            "max_width_mm": 6, "max_parallel_vias": 4, "via_in_pad": true}
+  }
+}
+```
+
+- `via_in_pad` defaults to false. A top-level false vetoes per-net true. Omit the top-level key to allow individual net opt-ins. Top-level true permits all named nets unless overridden. Values must be JSON booleans. A positive `price_per_via_in_pad` is the additional cost per new in-pad via, on top of `price_per_via`. Price the extra fabrication process using your supplier's rates. A fixed board-level setup charge needs a separate comparison of enabled and disabled runs.
+- `plane_stitching` defaults to true. It controls the optimization of new off-pad links to planes, separately from the router's existing connectivity repairs. Disabling it still permits authorized in-pad links. Existing or imported vias remain in place unless the separate route replacement pass removes an eligible detour.
+- With filled zones the search considers the eight highest-current terminals, proposes up to `max_parallel_vias` new links per terminal, and checks copper overlap, hole pitch, the board edge, pads and keepouts. It can optimize a net with no tracks. In-pad arrays require the entire via land to fit the SMD pad and the opposite conductor. Specify the required fill, cap and planarization process with the fabricator before using this option on hardware.
+- Read `power.nets.NET.selected`, `via_sites` and `trials`. Compare final refilled copper against the proposed result. Electrical failure is reported independently of DRC. Extra vias can increase manufacturing cost and sometimes give less benefit than a wider path.
+
+## AC barrel model
+
+The electrical solver uses signed RMS phasors and Grover partial inductance for parallel barrel sections in one net. It computes the diagonal self terms using the mean plating radius. Current direction determines the sign of the mutual contribution. The reported `via_partial_nh` includes the signed `via_mutual_nh`. These are energy-equivalent partial inductances referred to net current, excluding the rest of the loop. The voltage gate uses phasor magnitude and heating uses real power. DC skips inductance. Weak coupling reuses a real sparse factorization. Stronger coupling uses a sparse block solve. Geometry matrices are cached. Above 512 active barrel sections the AC sheet search reports an unsupported result to bound dense coupling cost. Check for unresolved nets in the report.
 
 ## Prescribe the objective
 
@@ -84,4 +111,4 @@ python -m pytest -q haslam/tests/test_{elastic_ground,elastic_outline,facts_valu
 
 Run the probe separately as it modifies fixture globals. min_mV is an independent geometric lower bound. mid_width_mm counts all copper on a transverse cut, including parallel arms. The area metric excludes separate pads and counts track and planned polygon coverage once. The benchmark checks Haslam's internal clearance rules and UUID uniqueness on optimized tracks. It uses synthetic KiCad export metadata and planned polygons. It does not exercise placement, initial autorouting, KiCad DRC, actual refill, regulatory isolation, rectifier waveforms or USB negotiation.
 
-The model uses ideal pad contacts, plated via barrels and 20 °C resistivity. AC uses a one-sided thickness correction. Reactive impedance, lateral proximity, phase differences and nonsinusoidal excitation need separate analysis. Plain track heating uses the fin model. Pours and vias use the sheet thermal approximation. Extreme thermal estimates denote failures only. For independent checks pass the frequency map to width_check.py, for example `--frequency-hz '{"VIN":400,"PGND":400}'`.
+The model uses ideal pad contacts, plated via barrels and 20 °C resistivity. AC uses a one-sided thickness correction. Horizontal loop inductance, lateral proximity, cross-net coupling, independent load phases and nonsinusoidal excitation need separate analysis. Plain track heating uses the fin model. Pours and vias use the sheet thermal approximation. Extreme thermal estimates denote failures only. For independent checks pass the frequency map to width_check.py, for example `--frequency-hz '{"VIN":400,"PGND":400}'`.
