@@ -1319,6 +1319,9 @@ def _via_region(ctx, net, c, r, area, drill=0.0):
         for i in fx.near(reg, reach):
             if fx.net[i] != net or not net:
                 parts.append(fx.grown(int(i), ctx.pair(net, fx.net[i]) + r + MARGIN + ctx.extra(fx, i)))
+            elif fx.pad[i] >= 0 and not ctx.d.bodies[fx.body[i]].pads[fx.pad[i]].through:
+                # Only the explicitly authorized pad array pass may drill a same-net SMD land.
+                parts.append(fx.grown(int(i), r + MARGIN))
         tr = ctx.tracks[ly]
         for i in tr.near(bounds, reach):
             if tr.net[i] != net:

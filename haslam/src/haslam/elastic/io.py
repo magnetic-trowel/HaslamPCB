@@ -26,8 +26,7 @@ track. 'auto': pads with no pour of their net on their own layer (or only a part
 and of the brief's decoupling and hot-loop capacitors (on a board poured on both sides the via ties the two pours
 together at the part and shortens the decoupling loop); 'all': every such pad; 'none': no slots. The slots are
 listed in `design.ground_slots` [{body, pad, net, via (local x, y), size, drill, strap_width, copper (via index[,
-strap index])}] and on each body (`body.ground_slots`); a pad big enough to hold the via (an exposed pad) gets it
-inside, without a strap. A pin within SHARE_REACH of a same-net pin that has a slot shares that via.
+strap index])}] and on each body (`body.ground_slots`); inside-pad slots require an explicit via-in-pad policy. A pin within SHARE_REACH of a same-net pin that has a slot shares that via.
 
 The DC plan's per-pad currents are kept as `design.pad_currents` {"REF.NUM": A, positive into the copper} (empty
 when the plan does not build); haslam.elastic.ground solves the ground sheet with them.
@@ -796,7 +795,11 @@ def _slot_place(design, body, pi, ns, taken):
     best = None
     # a pad large enough to hold the via with its mask web (an exposed / thermal pad) takes it inside: the usual
     # thermal via, no strap
-    if pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
+    policy = getattr(design, "power_policy", None) or {}
+    # Keep priced in-pad options for the costed search, where they compete with off-pad alternatives.
+    allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", False))
+                    and not policy.get("price_per_via_in_pad"))
+    if allow_inside and pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
             float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
         return (float(c[0]), float(c[1])), size, drill, 0.0
     for k, (turn, step) in enumerate((t, s) for s in SLOT_STEPS for t in SLOT_TURNS):
@@ -809,6 +812,8 @@ def _slot_place(design, body, pi, ns, taken):
         margin = math.inf
         for q in others:
             if q.net == ns.name:
+                if not q.through:
+                    margin = min(margin, q.shape.distance(vp) - r - SLOT_GAP)
                 continue
             clr = pc_fn(ns.name, q.net) if (pc_fn and q.net) else max(ns.clearance, design.min_clearance)
             need_cu = r + clr
@@ -827,7 +832,7 @@ def _slot_place(design, body, pi, ns, taken):
             best = (score, v)
     if best is None:
         # a pad large enough to hold the via (an exposed pad) takes it inside: the usual thermal via
-        if pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
+        if allow_inside and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
                 float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
             return (float(c[0]), float(c[1])), size, drill, 0.0
         return None

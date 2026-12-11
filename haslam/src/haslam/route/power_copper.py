@@ -1694,6 +1694,7 @@ class PowerCopper:
         text = self.path.read_text(encoding="utf-8")
         groups = {}
         skipped = set(skip) | {self.replacements[u] for u in skip if u in self.replacements}
+        skipped.update(v[6] for v in self.array_vias if v[5] in skip)
         widen = {u: p for u, p in self.edits.items() if "widen" in kinds and self.replacements.get(u, u) not in skipped}
         for u, parent in self.replacements.items():
             if parent in widen:
@@ -1723,7 +1724,7 @@ class PowerCopper:
         text = "".join(out)
         chunks = []
         for net, x, y, size, drill, uid, owner in self.array_vias:
-            if owner in widen:
+            if "widen" in kinds and owner not in skipped:
                 groups[uid] = owner
                 chunks.append(W.via_sexpr(net, x, y, size, drill, uid=uid, locked=False))
         if "vector" in kinds:
@@ -1776,6 +1777,9 @@ class PowerCopper:
             if key in out:
                 gs.append(out[key])
             out[key] = unary_union(gs)
+        for net, x, y, size, drill, uid, owner in self.array_vias:
+            disk = Point(x, y).buffer(size / 2)
+            out[owner] = out[owner].union(disk) if owner in out else disk
         for net, layer, kept, gid in self.vector:
             for a, b, w, u in kept:
                 out[u] = LineString([a, b]).buffer(w / 2, quad_segs=4)
@@ -2311,7 +2315,7 @@ class PowerCopper:
         return out
 
     def group_kind(self, g):
-        if g in self.edits:
+        if g in self.edits or any(v[6] == g for v in self.array_vias):
             return "widen"
         return next((v[6] for v in self.vias if v[5] == g), None)
 
@@ -2572,7 +2576,8 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         s_ = inp.with_suffix(ext)
         if s_.exists() and s_.resolve() != out.with_suffix(ext).resolve():
             shutil.copy2(s_, out.with_suffix(ext))
-    kept = dict(widened=sum(1 for u in pc.edits if u not in skip) if "widen" in kinds else 0,
+    kept = dict(widened=sum(1 for u in pc.edits if pc.replacements.get(u, u) not in skip) if "widen" in kinds else 0,
+                array_vias=sum(1 for v in pc.array_vias if v[6] not in skip) if "widen" in kinds else 0,
                 ground_vias=sum(1 for v in pc.vias if v[6] == "pad" and v[5] not in skip) if "pad" in kinds else 0,
                 stitch_vias=sum(1 for v in pc.vias if v[6] == "stitch" and v[5] not in skip) if "stitch" in kinds else 0,
                 vector_strips=sum(1 for x in pc.vector for k in x[2] if k[3] not in skip) if "vector" in kinds else 0,
@@ -2580,6 +2585,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     for net, decision in pc.stats.get("optimization", {}).items():
         decision["reverted"] = any(t.net == net and t.uuid in pc.edits and
                                    ("widen" not in kinds or t.uuid in skip) for t in pc.board.tracks)
+        decision["reverted"] |= any(v[0] == net and ("widen" not in kinds or v[6] in skip) for v in pc.array_vias)
         if decision["reverted"]:
             decision["status"] = "recheck after DRC rollback"
     return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),

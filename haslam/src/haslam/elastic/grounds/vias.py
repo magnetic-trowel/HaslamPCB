@@ -4,7 +4,7 @@
 
 Each surface-mount pad of a pour net that needs a way to another layer gets a via slot on its own body: a via
 (Copper on every layer) and a strap from the pad, in the body's local frame, so the via moves and turns with the part
-and other parts keep their courtyards off it (the outline grows). An exposed pad takes its via inside; a pin within
+and other parts keep their courtyards off it (the outline grows). An authorized exposed pad can take its via inside; a pin within
 reach of a same-net pin's via shares it through its own strap. io.write writes them as a real via and tracks.
 
 Which pads (the value): 'plane' (the default when a `plane` scheme is in the SPEC: every such pad off the plane

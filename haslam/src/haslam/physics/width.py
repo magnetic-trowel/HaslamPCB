@@ -270,6 +270,7 @@ def physics_net(
                 margin=margin,
             )
             if response.get("barrel_currents"):
+                r.update(via_partial_nh=response["via_partial_nh"], via_mutual_nh=response["via_mutual_nh"])
                 r["barrel_currents"] = [dict(x=x, y=y, layer=layer, amps=amps * current)
                                         for x, y, layer, amps in response["barrel_currents"]]
             if v_allow is not None:

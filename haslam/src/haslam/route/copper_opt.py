@@ -36,6 +36,9 @@ def parse_policy(config, known):
         "price_per_mm2",
         "price_per_mm",
         "price_per_via",
+        "price_per_via_in_pad",
+        "via_in_pad",
+        "plane_stitching",
     }:
         raise ValueError("Invalid copper optimization settings")
     config = dict(config)
@@ -44,7 +47,7 @@ def parse_policy(config, known):
         raise ValueError("Objective must be cheapest or efficiency")
     if type(config.get("budget", 6)) is not int or not 1 <= config.get("budget", 6) <= 32:
         raise ValueError("Copper budget must be 1 to 32 candidates per net")
-    for k in ("price_per_mm2", "price_per_mm", "price_per_via"):
+    for k in ("price_per_mm2", "price_per_mm", "price_per_via", "price_per_via_in_pad"):
         if k in config:
             _positive(config[k], k, True)
     nets = config.get("nets")
@@ -54,7 +57,7 @@ def parse_policy(config, known):
         if (
             n not in known
             or not isinstance(s, dict)
-            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm", "max_parallel_vias"}
+            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm", "max_parallel_vias", "via_in_pad", "plane_stitching"}
         ):
             raise ValueError(f"Unknown rail, return or limit for {n}")
         count = s.get("max_parallel_vias", 4)
@@ -64,6 +67,12 @@ def parse_policy(config, known):
             _positive(s.get(k), k)
         for k in ("hz", "detour_mm"):
             _positive(s.get(k, 0), k, True)
+    for item in [config, *nets.values()]:
+        for flag in ("via_in_pad", "plane_stitching"):
+            if flag in item and type(item[flag]) is not bool:
+                raise ValueError(f"{flag} requires a JSON boolean")
+        if config.get("via_in_pad") is False and item.get("via_in_pad"):
+            raise ValueError("via_in_pad is disallowed by the board policy")
     return config
 
 
@@ -379,7 +388,7 @@ def _search(pc, net, s, cfg, items):
     inj = s.get("injections")
     if inj is None and len(pads) == 2:
         inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
-    if not ts or inj is None:
+    if (not ts and not pc.fills.get(net)) or inj is None:
         return None, dict(status="no tracks or missing injections")
     validate_injections(net, inj, {k for k, g, l in pads})
 
@@ -408,6 +417,8 @@ def _search(pc, net, s, cfg, items):
         )
         if r.get("resistance_model") != "sheet":
             info.update(fail=[r.get("resistance_note", "unresolved")])
+            if r.get("resistance_model") == "open":
+                info["open"] = True
             return False
         info.update(
             loss_mw=r["loss_w"] * 1000,
@@ -418,6 +429,8 @@ def _search(pc, net, s, cfg, items):
         )
         if "barrel_currents" in r:
             info["barrel_currents"] = r["barrel_currents"]
+            info["via_partial_nh"] = r.get("via_partial_nh", 0.)
+            info["via_mutual_nh"] = r.get("via_mutual_nh", 0.)
         info["stress"] = (
             max(info["drop_mv"] / s["drop_mv"], info["rise_c"] / s["rise_c"], info["density"] / width.J_MAX)
             / width.MARGIN
@@ -427,26 +440,32 @@ def _search(pc, net, s, cfg, items):
     cheapest = cfg["objective"] == "cheapest"
 
     def rank(info):
+        if info.get("open"):
+            return (2,)
         if info["fail"]:
             return (1, info["stress"], info["loss_mw"])
-        return (0, info["cost"], info["loss_mw"]) if cheapest else (0, info["loss_mw"], info["cost"])
+        if cheapest:
+            # With no rates a plane has zero track area. Prefer fewer holes on equal area.
+            count = info.get("added_vias", 0) if not ts and not any(k.startswith("price_per_") for k in cfg) else 0
+            return (0, info["cost"], count, info["loss_mw"])
+        return (0, info["loss_mw"], info["cost"])
 
     base = _candidate(pc, ts, [[t] for t in ts], 0, cfg)
     base[2]["path"] = "original"
     base[2]["cost"] += via_price * len(vias)
-    if not measure(base):
+    if not measure(base) and not (base[2].get("open") and pc.fills.get(net)):
         return None, dict(status="unresolved", original=base[2])
     best = base
     tested = [base[2]]
     cap = s["max_width_mm"]
-    tm = min(pc.sp.tcu[t.layer] for t in ts)
+    tm = min((pc.sp.tcu[t.layer] for t in ts), default=min(pc.sp.tcu.values()))
     # Uniform straight path estimate for ordering, never a gate.
     need = width.trace_width(s["amps"], tm, s["rise_c"], base[2]["length_mm"], s["drop_mv"], s.get("hz", 0))
     limits = {cap, min(cap, math.ceil(need * 4) / 4)}
     limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
     choices = {}
-    profiles = list(_profiles(pc, ts, items, pads, s))
-    if vias and not cfg.get("auto"):
+    profiles = list(_profiles(pc, ts, items, pads, s)) if ts else []
+    if vias and ts and not cfg.get("auto"):
         for path, direct in _direct(pc, ts, items, pads, s, vias):
             profiles.append((path, direct))
             if path != "direct":
@@ -523,7 +542,26 @@ def _search(pc, net, s, cfg, items):
             )
         return (q["estimate_squares"], q["cost"])
 
-    for trial in sorted(choices.values(), key=order):
+    trials = sorted(choices.values(), key=order)
+    if ((pc.fills.get(net) and s.get("plane_stitching", cfg.get("plane_stitching", True)))
+            or s.get("via_in_pad", cfg.get("via_in_pad", False))):
+        from .plane_links import links
+        # Evaluate links on the widest legal profile. Retain the unmodified route and
+        # the best non-link alternatives in the same finite solve budget.
+        host = _candidate(pc, ts, profiles[0][1], cap, cfg) if profiles else _candidate(pc, [], [], cap, cfg)
+        by_path = {}
+        for path, added in links(pc, net, pads, host[1], s, cfg, inj):
+            q = dict(host[2], path=path, added_vias=len(added))
+            q.pop("open", None)
+            q["cost"] += via_price * (len(added) + len(vias))
+            if path == "via-in-pad":
+                q["cost"] += cfg.get("price_per_via_in_pad", 0.) * len(added)
+            by_path.setdefault(path, []).append((host[0], host[1], q, added))
+        from itertools import zip_longest
+        options = [sorted(group, key=lambda t: t[2]["added_vias"], reverse=not cheapest)
+                   for group in by_path.values()]
+        trials = [t for row in zip_longest(*options, trials) for t in row if t]
+    for trial in trials:
         if len(tested) > cfg.get("budget", 6):
             break
         if (
@@ -544,6 +582,8 @@ def _search(pc, net, s, cfg, items):
         selected=best[2],
         trials=tested,
     )
+    if best[2].get("open"):
+        return None, report
     if len(best) > 3:
         report["via_sites"] = [(v.x, v.y, v.size, v.drill) for v in best[3]]
     return list(zip(ts, best[0])), report
@@ -641,8 +681,8 @@ def optimize(pc, config):
             pc.replacements.update({t.uuid: anchor for t, _ in plan})
             pc.replacements.update({v.uuid: anchor for v in removed})
             pc.sp.remove([it for it in pc.sp.existing if it.net == net and it.kind == "via"])
-        if plan and reports[net].get("via_sites"):
-            anchor = plan[0][0].uuid
+        if reports[net].get("via_sites"):
+            anchor = plan[0][0].uuid if plan else W.new_uuid()
             pc.replacements.update({t.uuid: anchor for t, _ in plan})
             for x, y, size, drill in reports[net]["via_sites"]:
                 uid = W.new_uuid()

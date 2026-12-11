@@ -620,3 +620,16 @@ def test_neck_keeps_the_current_width():
     dr = realise(d, p)
     assert dr.failed == [] and check(d, dr) == []
     assert min(t["width"] for t in dr.tracks) >= min(0.6, max(0.15, need)) - 1e-9
+
+
+def test_slot_requires_explicit_permission():
+    from haslam.elastic.io import _slot_place
+    b = part("U", 5., 5., [(0, 0, 4., 4., "V", ("F.Cu",))])
+    d = design([b], {"V": .3})
+    ns = d.nets["V"]
+    for policy in [None, {"via_in_pad": False}, {"via_in_pad": True, "price_per_via_in_pad": 1.}]:
+        d.power_policy = policy
+        centre, size, _, strap = _slot_place(d, b, 0, ns, [])
+        assert b.pads[0].shape.distance(Point(centre)) > size/2 and strap > 0
+    d.power_policy = {"via_in_pad": True}
+    assert _slot_place(d, b, 0, ns, [])[3] == 0
