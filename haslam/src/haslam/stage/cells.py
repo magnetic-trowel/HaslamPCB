@@ -196,10 +196,17 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     ac_ctl = ac
     # the part whose pins the loop's members are posed at: the anchor, or, for a controller outside the hot loop (no
     # switch-node pin: it drives external switches), the high-side switch, at its pose once posed (role "driven")
-    hi = by.get((cell.get("switches") or {}).get("high"))
+    # (the control switch: a buck's high side, a boost's low side, whose loop is its output: hot rail vout)
+    boost = (cell.get("class") or "") == "boost"
+    hot, cold = (vout, vin) if boost else (vin, vout)
+    sws = cell.get("switches") or {}
     pin_part = anchor
-    if anchor is not None and not _pads_on(anchor, sw) and hi is not None and hi is not anchor and _pads_on(hi, sw):
-        pin_part = hi
+    if anchor is not None and not _pads_on(anchor, sw):
+        for key in (("low", "high") if boost else ("high", "low")):
+            q = by.get(sws.get(key))
+            if q is not None and q is not anchor and _pads_on(q, sw):
+                pin_part = q
+                break
     pin_moves = pin_part is not anchor and pin_part in members
 
     class _P:                             # a pad of the pin part at its posed place
@@ -211,23 +218,30 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             self.x, self.y = x, y
 
     def pins(st):
-        """(centre, courtyard, vin pads, gnd pads, sw pads) of the pin part as it stands in state `st`."""
+        """(centre, courtyard, hot-rail pads, gnd pads, sw pads) of the pin part as it stands in state `st`."""
         if pin_part is None:
             return None, None, [], [], []
         if pin_part is anchor or not pin_moves or pin_part.uuid not in st["out"] or pin_part.uuid in st["kept"]:
             c = _court(pin_part, pin_part.x, pin_part.y, pin_part.rot)
             c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
-            return pin_part, c, _pads_on(pin_part, vin), _pads_on(pin_part, gnd), _pads_on(pin_part, sw)
+            return pin_part, c, _pads_on(pin_part, hot), _pads_on(pin_part, gnd), _pads_on(pin_part, sw)
         x, y, r, side = st["out"][pin_part.uuid]
         c = _court(pin_part, x, y, r)
         c = c.convex_hull if c is not None and c.geom_type == "MultiPolygon" else c
         pp = {n: [_P(p, transform.pad_xy(pin_part, p, x, y, r, side)) for p in pin_part.pads if p.net == n]
-              for n in (vin, gnd, sw)}
-        return _C(x, y), c, pp[vin], pp[gnd], pp[sw]
+              for n in (hot, gnd, sw)}
+        return _C(x, y), c, pp[hot], pp[gnd], pp[sw]
     has_sw = bool(pin_part is not None and _pads_on(pin_part, sw))
-    inc = set(cell.get("caps") or []) | set(cell.get("input_caps") or [])
-    rect = {v for kk, v in (cell.get("switches") or {}).items() if kk in ("low", "rectifier") and v}
-    outc = set(cell.get("output_caps") or [])
+    # the loop's capacitors by the nets they bridge: hot rail to ground (the hot loop's, a buck's input and a boost's
+    # output caps), the other rail to ground (a buck's output, a boost's input caps)
+    caps_all = list(dict.fromkeys(list(cell.get("caps") or []) + list(cell.get("input_caps") or [])
+                                  + list(cell.get("output_caps") or [])))
+    inc = {u for u in caps_all if u in by and _pads_on(by[u], hot) and _pads_on(by[u], gnd)}
+    outc = {u for u in caps_all if u in by and u not in inc and _pads_on(by[u], cold) and _pads_on(by[u], gnd)}
+    # the rectifier / other switch: from the switch node to ground (a buck's), or to the hot rail (a boost's diode or
+    # synchronous high side)
+    rect = {v for kk, v in sws.items() if v and (kk in ("low", "rectifier") or (boost and kk == "high"))}
+    rect.discard(pin_part.uuid if pin_part is not None else None)
     op = _operating_point(board, cell, facts)
     from haslam.stage.copper import _via_spec
     cu_clear = _via_spec(board, gnd)[2]                       # the board's copper clearance rule
@@ -240,7 +254,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             # the pin's normal, its stage-net pads beyond it (the gate loop as short as the pinout allows); the
             # loop's other members are then posed at its pins
             gp = [p for p in fp.pads if p.net and p.net not in set(info["nets"]) and _pads_on(a_ctl, p.net)]
-            sp = [p for p in fp.pads if p.net in (vin, sw)]
+            sp = [p for p in fp.pads if p.net in (hot, sw)] or [p for p in fp.pads if p.net == gnd]
             if not (gp and sp and a_ctl is not None):
                 return None
             ap = _pads_on(a_ctl, gp[0].net)[0]
@@ -253,18 +267,21 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     def f_rect(fp):
         def fn(st):
             anchor, ac, a_vin, a_gnd, a_sw = pins(st)
-            ps, pg = _pads_on(fp, sw), _pads_on(fp, gnd)
+            ps = _pads_on(fp, sw)
+            pg = _pads_on(fp, gnd) or _pads_on(fp, hot)     # its other loop pad: ground (buck), hot rail (boost)
             if not (ps and pg and a_sw):
                 return None
             # the loop's order (haslam.circuit.structures cell "loop"): input cap -> VIN pin -> SW -> rectifier ->
             # ground -> input cap. The rectifier / low side sits at the SW exit, its ground pad turned toward the VIN
-            # pin so the input cap can close the loop between the VIN pin and that ground pad
+            # pin so the input cap can close the loop between the VIN pin and that ground pad (a boost's diode: its
+            # output pad turned toward the switch's ground pin, the output cap closing the loop there)
+            a_to = a_vin if pg[0].net == gnd else a_gnd
             dx, dy = _dir(k["rect_dir"])
             s0 = a_sw[0]
             ts = _exit(ac, s0.x, s0.y, dx, dy, cu_clear + 0.5 * _pad_w(ps[0])[1])
             span = math.dist((ps[0].lx, ps[0].ly), (pg[0].lx, pg[0].ly))
-            if a_vin:
-                vx, vy = a_vin[0].x - ts[0], a_vin[0].y - ts[1]
+            if a_to:
+                vx, vy = a_to[0].x - ts[0], a_to[0].y - ts[1]
                 n = math.hypot(vx, vy) or 1.0
                 tg = (ts[0] + vx / n * span, ts[1] + vy / n * span)
             else:
@@ -278,9 +295,19 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             out = st["out"]
             i = st["n_cin"]
             st["n_cin"] += 1
-            pv, pg = _pads_on(fp, vin), _pads_on(fp, gnd)
+            pv, pg = _pads_on(fp, hot), _pads_on(fp, gnd)
             rg = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
                   and u not in st["kept"] for p in by[u].pads if p.net == gnd]
+            rh = [transform.pad_xy(by[u], p, *out[u][:3], by[u].side) for u in out if u in rect
+                  and u not in st["kept"] for p in by[u].pads if p.net == hot]
+            if pv and pg and a_gnd and not a_vin and rh:
+                # the pin part has no hot-rail pin (a boost's low-side switch): the cap's ground pad at its ground pin,
+                # the loop closing on the rectifier's hot-rail pad
+                ag = a_gnd[0]
+                nx, ny = _outward(anchor, ag)
+                g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+                tg = _exit(ac, ag.x, ag.y, nx, ny, g)
+                return "input_cap", {pg[0].number: tg, pv[0].number: min(rh, key=lambda q: math.dist(q, tg))}, (nx, ny)
             if not (pv and pg and a_vin and (a_gnd or rg)):
                 return None
             if not a_gnd:
@@ -303,7 +330,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
                 # a second input cap on the same pins sits beside the first, its pads on the same nets side by side
                 pu = prev[-1]
                 pf = by[pu]
-                pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == vin]
+                pv_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == hot]
                 pg_xy = [transform.pad_xy(pf, p, *out[pu][:3], pf.side) for p in pf.pads if p.net == gnd]
                 if pv_xy and pg_xy:
                     ax_, ay_ = pg_xy[0][0] - pv_xy[0][0], pg_xy[0][1] - pv_xy[0][1]
@@ -344,14 +371,14 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
 
     def f_cout(fp):
         def fn(st):
-            po, pg = _pads_on(fp, vout), _pads_on(fp, gnd)
+            po, pg = _pads_on(fp, cold), _pads_on(fp, gnd)
             if not (po and pg):
                 return None
             # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a
             # pile); the knob's direction first, then the next of the other seven whose fitted pose is legal as it
             # stands
             pp = st["placed_pads"]
-            base = (pp.get(vout) or [(fp.x, fp.y)])[-1]
+            base = (pp.get(cold) or [(fp.x, fp.y)])[-1]
             gs = pp.get(gnd)
             cg = (sum(q[0] for q in gs) / len(gs), sum(q[1] for q in gs) / len(gs)) if gs else None
             span = math.dist((po[0].lx, po[0].ly), (pg[0].lx, pg[0].ly))
@@ -405,6 +432,8 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
         plan.append((ind, f_ind(ind)))
     plan += [(fp, f_cout(fp)) for fp in members if fp.uuid in outc]
     plan += [(fp, f_boot(fp)) for fp in members if fp.uuid == cell.get("bootstrap_cap")]     # after the power parts
+    seen = set()
+    plan = [e for e in plan if not (e[0].uuid in seen or seen.add(e[0].uuid))]
 
     best, order = _place_plan(sc, plan, members, aim)
     notes["roles"] = best["roles"]
@@ -412,58 +441,203 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     if [e[0].ref for e in order] != [e[0].ref for e in plan]:
         notes["order"] = [e[0].ref for e in order]
     notes["unplaced_first_pass"] = best["first_pass"]
+    if best["held"]:
+        notes["held"] = best["held"]
+    if best["pushes"]:
+        notes["pushes"] = best["pushes"]
     return best["out"], notes
+
+
+def _objective(fp, pose, targets):
+    """Scene.place's objective: the squared distance (mm^2) of the member's pads at `pose` from their targets."""
+    x, y, r = pose[:3]
+    return sum(math.dist(transform.pad_xy(fp, p, x, y, r, fp.side), targets[p.number]) ** 2
+               for p in fp.pads if p.number in targets)
+
+
+def _settle(sc, fp, targets, ray, st, chain):
+    """The pose of `fp` for its `targets` in state `st`, pushing placed members aside when that lowers the stage's
+    objective (the sum over members of _objective). Returns (cost, pose or None, moves {uuid: pose}, dcost): cost is
+    the member's own objective, dcost the change of the pushed members' (a push-and-shove legalization: a member
+    whose best pose, with the other members ignored, collides with some of them takes it, and each member it collides
+    with goes to its own best pose among the rest, pushing in turn; `chain`, the members already moving in this push,
+    are never pushed back, so a push is at most as deep as the stage has members). Escape lanes (st["lanes"]) are
+    obstacles while any pose keeps clear of them."""
+    inf = float("inf")
+    me = fp.uuid
+    for lanes in ((True, False) if st["lanes"] else (False,)):
+        obst = [e for e in st["placed"] if e[0] != me] + (st["lanes"] if lanes else [])
+        base = sc.place(fp, targets, obst, ray=ray)
+        best = (_objective(fp, base, targets) if base else inf, base, {}, 0.0)
+        push = [e for e in st["placed"] if e[0] in st["tg"] and e[0] != me and e[0] not in chain]
+        fits = sc.fits(fp, targets)
+        low = min(f[2] for f in fits.values()) if fits else inf
+        if push and best[0] > low + 1e-9:
+            # only the members within reach of a pose that beats the one found can be in its way
+            from shapely.geometry import box
+            reach = sc._reach(fp)
+            zone = [box(cx - rad, cy - rad, cx + rad, cy + rad) for cx, cy, err, n in fits.values()
+                    if err < best[0] for rad in [math.sqrt(max(best[0] - err, 0.0) / n) + reach]] \
+                if math.isfinite(best[0]) else None
+            if zone is not None:
+                push = [e for e in push if e[1] is not None and any(z.intersects(e[1]) for z in zone)]
+        if push and best[0] > low + 1e-9:
+            pu = {e[0] for e in push}
+            rest = [e for e in obst if e[0] not in pu]
+            free = sc.place(fp, targets, rest, ray=ray)
+            c_free = _objective(fp, free, targets) if free else inf
+            if c_free < best[0] - 1e-9:
+                hit = [e for e in push if sc.member_conflict(fp, *free, [e])]
+                got = _push(sc, st, fp, free, hit, chain | {me})
+                if got is not None and c_free + got[1] < best[0] + best[3] - 1e-9:
+                    best = (c_free, free, got[0], got[1])
+        if best[1] is not None:
+            return best
+    return best
+
+
+def _push(sc, st, fp, pose, hit, chain):
+    """Move each member of `hit` (placed entries colliding with `fp` at `pose`) to its best pose among the others
+    (_settle, pushing further). Returns ({uuid: pose}, change of their objective) or None when one finds no pose."""
+    from haslam.stage.poses import _court
+    moves, dcost = {}, 0.0
+    placed0 = st["placed"]
+    try:
+        cur = [e for e in placed0 if e[0] != fp.uuid] + [(fp.uuid, st["occ"](fp, *pose), tuple(pose))]
+        for e in hit:
+            u = e[0]
+            if not any(q[0] == u for q in cur):
+                continue
+            f = st["by"][u]
+            if not sc.member_conflict(fp, *pose, [next(q for q in cur if q[0] == u)]):
+                continue                                         # an earlier push moved it out of the way
+            st["placed"] = cur
+            old = _objective(f, next(q for q in cur if q[0] == u)[2], st["tg"][u])
+            c, np_, mv, dc = _settle(sc, f, st["tg"][u], None, st, chain)
+            if np_ is None:
+                return None
+            moves.update(mv)
+            moves[u] = np_
+            dcost += c - old + dc
+            cur = [q for q in cur if q[0] != u and q[0] not in mv]
+            cur += [(v, st["occ"](st["by"][v], *mv[v]), tuple(mv[v])) for v in mv]
+            cur.append((u, st["occ"](f, *np_), tuple(np_)))
+        return moves, dcost
+    finally:
+        st["placed"] = placed0
 
 
 def _place_plan(sc, plan, members, aim="ray"):
     """Place `plan` ([(fp, fn)], fn(state) -> (role, pad targets, ray direction) or None) in order, each member seeing
-    the ones before it; when some find no legal pose, again with them first (an earlier member took their room),
-    keeping the order with the fewest unplaced. Members not in the plan keep their input pose.
-    Returns (state, order): state has out {uuid: pose}, roles, unplaced, first_pass (unplaced in plan order)."""
+    every other member where it stands: the ones placed before it at their poses, the ones held (a member without a
+    role, or one left at its input pose overlapping the others) at their input poses; a member still to be placed is
+    about to move and is no obstacle. A member may push placed ones aside when that lowers the stage's objective
+    (_settle). Member courtyards keep out of the escape lanes of the stage's signal pads (Scene.lanes_of) where they
+    can. When some find no legal pose, again with them first (an earlier member took their room), keeping the order
+    with the fewest unplaced; when a member ends at its input pose where others were placed, again with it held there
+    from the start (at most once per member). Members not in the plan keep their input pose.
+    Returns (state, order): state has out {uuid: pose}, roles, unplaced, first_pass (unplaced in plan order), held
+    (refs held at their input pose from the start) and pushes (members moved aside by a later one)."""
     from haslam.stage.poses import _court
+    by = {fp.uuid: fp for fp in members}
+    in_plan = {fp.uuid for fp, _ in plan}
+    lanes = list(sc.fixed_lanes()) if hasattr(sc, "fixed_lanes") else []
 
-    def run(order):
-        st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[])
+    def occ(fp, x, y, r):
+        c = _court(fp, x, y, r)
+        ln = sc.lanes_of(fp, x, y, r) if hasattr(sc, "lanes_of") else None
+        return c if ln is None or c is None else c.union(ln)
+
+    def home(fp):
+        return {p.number: transform.pad_xy(fp, p) for p in fp.pads}
+
+    def run(order, held):
+        st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[], tg={}, seq=[],
+                  lanes=lanes, occ=occ, by=by, pushes=0)
+
+        def put(fp, pose):
+            x, y, r = pose
+            st["out"][fp.uuid] = (x, y, r, fp.side)
+            st["placed"] = [e for e in st["placed"] if e[0] != fp.uuid] + [(fp.uuid, occ(fp, x, y, r), (x, y, r))]
+
+        def pads():
+            st["placed_pads"] = {}
+            for u in st["seq"]:
+                if u in st["kept"] or u not in st["out"]:
+                    continue
+                f = by[u]
+                x, y, r, side = st["out"][u]
+                for p in f.pads:
+                    if p.net:
+                        st["placed_pads"].setdefault(p.net, []).append(transform.pad_xy(f, p, x, y, r, side))
+        for u in held:                                       # held at the input pose from the start
+            fp = by[u]
+            put(fp, (fp.x, fp.y, fp.rot))
+            st["tg"][u] = home(fp)
         for fp, fn in order:
+            mine = [e for e in st["placed"] if e[0] == fp.uuid]
+            st["placed"] = [e for e in st["placed"] if e[0] != fp.uuid]      # about to move: no obstacle to itself
             spec = fn(st)
             if spec is None:
+                st["placed"] += mine
                 continue
             role, targets, ray = spec
-            got = sc.place(fp, targets, st["placed"], ray=ray if aim == "ray" else None)
             st["roles"][fp.ref] = role
+            _c, got, moves, _d = _settle(sc, fp, targets, ray if aim == "ray" else None, st, frozenset())
             if got is None:
                 st["unplaced"].append(fp.ref)
                 st["kept"].add(fp.uuid)
                 got = (fp.x, fp.y, fp.rot)
-            x, y, r = got
-            st["out"][fp.uuid] = (x, y, r, fp.side)
-            st["placed"].append((fp.uuid, _court(fp, x, y, r), (x, y, r)))
-            if fp.uuid not in st["kept"]:
-                for p in fp.pads:
-                    if p.net:
-                        st["placed_pads"].setdefault(p.net, []).append(transform.pad_xy(fp, p, x, y, r, fp.side))
+            for u, pose in moves.items():
+                put(by[u], pose)
+            st["pushes"] += len(moves)
+            st["tg"][fp.uuid] = targets if fp.uuid not in st["kept"] else home(fp)
+            put(fp, got)
+            st["seq"].append(fp.uuid)
+            pads()
         for fp in members:                                   # any member without a role keeps its input pose
             if fp.uuid not in st["out"]:
-                st["out"][fp.uuid] = (fp.x, fp.y, fp.rot, fp.side)
-                st["placed"].append((fp.uuid, _court(fp, fp.x, fp.y, fp.rot), (fp.x, fp.y, fp.rot)))
+                put(fp, (fp.x, fp.y, fp.rot))
                 st["roles"].setdefault(fp.ref, "kept")
+            elif fp.uuid in held and fp.ref not in st["roles"]:
+                st["roles"][fp.ref] = "kept"
         return st
 
-    order = list(plan)
-    best = run(order)
-    first_pass = list(best["unplaced"])
-    first = []
-    while best["unplaced"] and len(first) < len(plan):
-        # the member that found no room goes before the others (behind the ones moved forward already)
-        ref = next((r for r in best["unplaced"] if r not in [f.ref for f, _ in first]), None)
-        if ref is None:
+    def stale(st, held):
+        """Members left at their input pose that collide with another member's pose: they must be held from the
+        start (the others were placed without seeing them)."""
+        out = []
+        for fp in members:
+            u = fp.uuid
+            if u in held or (u in in_plan and fp.ref in st["roles"] and st["roles"][fp.ref] != "kept"
+                             and u not in st["kept"]):
+                continue
+            if sc.member_conflict(fp, fp.x, fp.y, fp.rot, [e for e in st["placed"] if e[0] != u and e[0] in by]):
+                out.append(u)
+        return out
+
+    held = [fp.uuid for fp in members if fp.uuid not in in_plan]     # no role to play: held where they stand
+    while True:
+        order = list(plan)
+        best = run(order, held)
+        first_pass = list(best["unplaced"])
+        first = []
+        while best["unplaced"] and len(first) < len(plan):
+            # the member that found no room goes before the others (behind the ones moved forward already)
+            ref = next((r for r in best["unplaced"] if r not in [f.ref for f, _ in first]), None)
+            if ref is None:
+                break
+            first.append(next(e for e in order if e[0].ref == ref))
+            order2 = first + [e for e in plan if e not in first]
+            st = run(order2, held)
+            if len(st["unplaced"]) < len(best["unplaced"]):
+                best, order = st, order2
+        more = stale(best, held)
+        if not more:
             break
-        first.append(next(e for e in order if e[0].ref == ref))
-        order2 = first + [e for e in plan if e not in first]
-        st = run(order2)
-        if len(st["unplaced"]) < len(best["unplaced"]):
-            best, order = st, order2
+        held += more
     best["first_pass"] = first_pass
+    best["held"] = [by[u].ref for u in held]
     return best, order
 
 
@@ -497,4 +671,8 @@ def legalize(board, cell, info, poses_in, clearance=None, fills=None, via_in_pad
     if [e[0].ref for e in order] != [e[0].ref for e in plan]:
         notes["order"] = [e[0].ref for e in order]
     notes["unplaced_first_pass"] = best["first_pass"]
+    if best["held"]:
+        notes["held"] = best["held"]
+    if best["pushes"]:
+        notes["pushes"] = best["pushes"]
     return best["out"], notes
