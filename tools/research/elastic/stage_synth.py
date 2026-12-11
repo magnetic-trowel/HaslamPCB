@@ -969,6 +969,9 @@ def main(argv=None):
     ap.add_argument("--no-lanes", action="store_true", help="no escape lanes reserved during synthesis (as before)")
     ap.add_argument("--resume-stage", help="complete the interface of an existing isolated converter stage")
     ap.add_argument("--placement-context", type=Path, help="JSON file of rough footprint poses by reference")
+    ap.add_argument("--deadline-s", type=float, default=None,
+                    help="wall seconds for the whole synthesis: no converter or cell starts after it; the cells "
+                         "already done stand (partial), the rest are reported failed")
     a = ap.parse_args(argv)
     a.placement_context = json.loads(a.placement_context.read_text()) if a.placement_context else {}
     if min(a.jobs, a.trials, a.variants) < 1:
@@ -1041,10 +1044,16 @@ def main(argv=None):
             out["thermal_context_error"] = str(exc)
         thermal_terms = Terms(b, brief)
     board_poses = {f.uuid: a.placement_context.get(f.ref, (f.x, f.y, f.rot, f.side)) for f in b.footprints}
+    def spent():
+        return a.deadline_s is not None and time.time() - t0 > a.deadline_s
+
     for gi, g in enumerate(groups_of(cells, by)):
         ids = [c["id"] for c in g["cells"]]
         tg = time.time()
         trials = {}
+        if spent():
+            out["failed"].append(dict(cells=ids, error=f"synthesis deadline ({a.deadline_s:.0f} s) spent", seconds=0.0))
+            continue
         try:
             gw = work / f"g{gi}"
             gw.mkdir()
@@ -1065,6 +1074,12 @@ def main(argv=None):
             beam = [(cur, {}, None, (0, 0, 0.0, 0.0, 0.0))]
             done = []
             for ci, cell in enumerate(g["cells"]):
+                if done and spent():
+                    out.setdefault("partial", []).append(dict(cells=ids, dropped=cell["id"],
+                                                              why=f"synthesis deadline ({a.deadline_s:.0f} s) spent"))
+                    for path, *_ in beam:
+                        Path(path).write_text(unlock_text(Path(path).read_text(encoding="utf-8")), encoding="utf-8")
+                    break
                 children = []
                 trials[cell["id"]] = []
                 count, remainder = divmod(a.trials, len(beam))

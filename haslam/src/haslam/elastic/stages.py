@@ -107,13 +107,21 @@ def _key(board, args, src):
     return h.hexdigest()[:20]
 
 
-def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=3600, log=print, python=None,
-               seed=0, use_physics=True):
+SYNTH_S = 1200.0     # default wall budget of one synthesis (stage_synth --deadline-s); $HASLAM_STAGE_SYNTH_S overrides
+SYNTH_GRACE_S = 900.0  # a converter already started may finish after the deadline; the process is killed after this
+
+
+def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=None, log=print, python=None,
+               seed=0, use_physics=True, deadline_s=None):
     """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
     ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
     src = stage_src()
+    if deadline_s is None:
+        deadline_s = float(os.environ.get("HASLAM_STAGE_SYNTH_S") or SYNTH_S)
+    if timeout is None:
+        timeout = deadline_s + SYNTH_GRACE_S
     args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
-                seed=seed, physics=use_physics)
+                seed=seed, physics=use_physics, deadline_s=deadline_s)
     d = cache_dir()
     d.mkdir(parents=True, exist_ok=True)
     out = d / f"{Path(board_path).stem}.{_key(board_path, args, src)}.json"
@@ -129,7 +137,8 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=360
         with tempfile.TemporaryDirectory(dir=d) as tmp:
             context = Path(tmp) / "poses.json"
             context.write_text(json.dumps(rough_poses(board_path, seed, use_physics)))
-            r = subprocess.run([*cmd, "--seed", str(seed), "--placement-context", str(context)],
+            r = subprocess.run([*cmd, "--seed", str(seed), "--placement-context", str(context),
+                                "--deadline-s", str(deadline_s)],
                                env=env, capture_output=True, text=True, timeout=timeout)
         if r.returncode != 0 or not out.exists():
             raise RuntimeError(f"stage synthesis failed ({r.returncode}): {(r.stderr or r.stdout)[-2000:]}")
@@ -630,7 +639,8 @@ def _board_trial(board, specs, seed, ground, use_physics):
     if ground is not None:
         grounds.apply(design, ground, log=lambda _: None)
     relax.seed(design, seed=seed)
-    relax.relax(design, seed=seed, iters=24, trust=8.0, final=True, _tries=False)
+    # the run's own seed relax (loop.run), so the score is that of the poses the run will start from
+    relax.relax(design, seed=seed, final=True)
     plan = planner.plan(design, rounds=4, seed=seed)
     score = _placement_scores(design, plan)
     poses = loop.poses(design)

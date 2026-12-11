@@ -184,12 +184,10 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     with clock.span("elastic.seed"):
         if reuse_seed:
             restore(design, [initial_poses[refs] for refs in body_refs])
-            if not illegal(design):
-                ph = getattr(design, "physics", None)
-                if ph is not None:
-                    ph.refresh(design)
-            else:
-                relax.relax(design, seed=seed, final=True, _tries=False)
+            # the pick's trial may have stopped short of the full final relax (and its congestion step moved parts
+            # after it): give the reused poses the control's final relax, so the physics pull (decaps to their
+            # loads, protection chains) acts as in the default seed
+            relax.relax(design, seed=seed, final=True)
         else:
             relax.seed(design, seed=seed)
             relax.relax(design, seed=seed, final=True)
