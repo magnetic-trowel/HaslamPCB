@@ -99,3 +99,15 @@ def test_nothing_grows_in_a_minimal_copper_rule_area(tmp_path, monkeypatch, how)
         if w > 0.25 + 1e-9:
             seg = box(*a, *a).union(box(*b, *b)).convex_hull.buffer(w / 2, cap_style=2)
             assert seg.intersection(area).area < 1e-3, (a, b, w)
+
+
+def test_disconnected_load_is_not_quiet(tmp_path, monkeypatch):
+    original = pc.branch_currents
+
+    def sever(net, tracks, *args, **kwargs):
+        return original(net, [t for t in tracks if t.net != "VIN" or t.start[0] < 110], *args, **kwargs)
+
+    monkeypatch.setattr(pc, "branch_currents", sever)
+    obj = _pc(tmp_path, monkeypatch, 1.0)
+    assert "VIN" not in obj.quiet_nets()
+    assert "VIN" in obj.stats["unresolved_flow"]

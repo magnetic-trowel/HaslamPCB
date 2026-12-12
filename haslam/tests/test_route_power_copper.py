@@ -241,3 +241,14 @@ def test_separate_returns_and_ambiguous_return_fallback():
         nets["U1"] = unknown
         cur = pc.net_currents(op, nets, {"VIN", "VBUS"}, {"PGND", "GND"})
         assert cur == pytest.approx({"VIN": 5.1, "PGND": 5.1, "VBUS": 3, "GND": 3.1})
+
+
+def test_design_currents_use_staged_netlist_without_weakening_part_loads(tmp_path, monkeypatch):
+    nl = tmp_path / "source.json"
+    nl.write_text('{"nets":[{"name":"VIN","i_max":3},{"name":"CC","i_max":1}]}')
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(nl))
+    board = tmp_path / "stage" / "test.kicad_pcb"
+    nets = {"J": {"VIN", "GND"}}
+    assert pc.design_currents(board, None, nets, {"VIN"}, {"GND"}) == {"VIN": 3}
+    op = {"parts": {"J": {"I_A": 4}}}
+    assert pc.design_currents(board, op, nets, {"VIN"}, {"GND"}) == {"VIN": 4, "GND": 4}

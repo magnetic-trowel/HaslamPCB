@@ -120,3 +120,20 @@ def test_probe_congestion_prices_shared_portals_once():
     portal.load = 0.3
     clear, breakdown = scorer.score(d, "plan", routing_mm=1, plan=plan)
     assert breakdown["fanout_congestion_mm"] == 0 and clear < crowded
+
+
+def test_short_probe_verifies_returned_board(monkeypatch, tmp_path):
+    def bridge(*args, **kwargs):
+        return dict(rc=0, seconds=4, report=tmp_path / "missing", input="placed", board="routed")
+
+    def judge(path, design=None):
+        if path == "placed":
+            return dict(pushes=[], counts={})
+        return dict(counts={"clearance": 1}, unconnected=[{}], unconnected_count=3)
+
+    monkeypatch.setattr(fanout.negotiate, "bridge", bridge)
+    monkeypatch.setattr(fanout.io, "judge", judge)
+    report, _ = fanout.checkpoint(tmp_path / "out.kicad_pcb", 1)(board(), None, 180, print)
+    assert report["route_source"] == "refill_drc"
+    assert report["route"]["unconnected"] == 3
+    assert report["route"]["errors"] == 1

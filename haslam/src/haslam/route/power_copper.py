@@ -186,6 +186,16 @@ def net_currents(operating, pads_by_ref, power, ground):
     return out
 
 
+def design_currents(path, operating, pads_by_ref, power, ground):
+    """Merge the design's rated currents before forming the automatic policy."""
+    from .electrical import loads
+    currents = net_currents(operating, pads_by_ref, power, ground) if operating else {}
+    for net, amps in loads(path).items():
+        if net in power or net in ground:
+            currents[net] = max(amps, currents.get(net, 0.0))
+    return currents
+
+
 def width_cap(max_width, current_a, margin=DEFAULTS["current_margin"], cap=DEFAULTS["current_cap"]):
     """Widest width (mm) to grow a net to: max_width, or the IPC width of margin x its current
     when that is wider, at most `cap`."""
@@ -464,7 +474,13 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     for tok, _g, _l, k in pad_nodes:
         b[k] = inj.get(tok, 0.0)
     _nc, comp = connected_components(L, directed=False)
-    for c in set(comp[b != 0]):
+    active = set(comp[b != 0])
+    if stats is not None and stats.get("check_flow"):
+        # Balancing isolated pieces below can turn a disconnected source
+        # and load into two zero-current islands. That is no loss estimate.
+        stats["complete_flow"] = (len(active) == 1 and b.min() < 0 < b.max()
+                                  and abs(b.sum()) <= 1e-6 * abs(b).sum())
+    for c in active:
         m = (comp == c) & (b != 0)
         b[m] -= b[comp == c].sum() / m.sum()
     V = SPL.spsolve(L + SP.identity(n, format="csc") * 1e-9, b)
@@ -841,7 +857,7 @@ class PowerCopper:
         nets_of = {}
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
-        self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
+        self.current = design_currents(self.path, op, nets_of, self.power, self.ground)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -1279,9 +1295,12 @@ class PowerCopper:
             known = {"intent", "part_table"}
             if any(not (src.get(tok) or set()) <= known for tok, _g, _l in pads.get(net, []) if tok in src):
                 continue                 # a load on this net rests on a prior: widen it as before
-            st = {}
+            st = {"check_flow": True}
             branch_currents(net, self.board.tracks, vias, pads.get(net, []), self.fills.get(net) or {}, inj, stats=st)
-            w = st.get("loss_sq", 0.0) * r_sq
+            if not st.get("complete_flow") or "loss_sq" not in st:
+                self.stats.setdefault("unresolved_flow", []).append(net)
+                continue
+            w = st["loss_sq"] * r_sq
             if w < thr:
                 self._quiet[net] = w
         if self._quiet:
@@ -2323,7 +2342,7 @@ def journal_keys(pc, kinds):
     return keys
 
 
-def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True):
+def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True, project=None):
     """The DRC-gated pass: plan, write, check, revert what made DRC worse. Returns a report.
     `gate=False` (haslam.route.finish): no DRC; the whole plan is written and returned as
     haslam.route.journal entries in rep["_entries"] (one per group: a widened track, a via with its
@@ -2431,6 +2450,17 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         shutil.copy2(wd / "best.kicad_pcb", cand)
         skip, final = best["skip"], best["summary"]
         log(f"[power-copper] budget spent: keeping the best checked board ({len(skip)} changes left out)")
+    electrical = None
+    if final is not None:
+        from .electrical import Gate
+        # what is left of this pass's own timeout, not the whole of it
+        electrical = Gate(project or inp, o.get("optimization")).check(
+            staged, cand, lambda: timeout - (clock_now() - t0))
+        if electrical.get("unverified"):
+            log(f"[power-copper] electrical check could not run, DRC verdict kept: {electrical.get('error')}")
+        if not electrical["accepted"]:
+            log(f"[power-copper] electrical rollback: {electrical}")
+            final = None
     if final is None:
         kinds = []
     out = Path(output_path)
@@ -2453,9 +2483,10 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
                                    ("widen" not in kinds or t.uuid in skip) for t in pc.board.tracks)
         decision["reverted"] |= any(v[0] == net and ("widen" not in kinds or v[6] in skip) for v in pc.array_vias)
         if decision["reverted"]:
-            decision["status"] = "recheck after DRC rollback"
+            decision["status"] = ("recheck after electrical rollback" if electrical and not electrical["accepted"]
+                                  else "recheck after DRC rollback")
     return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
-                drc_in=base, drc_out=final or base, rounds=rounds,
+                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical,
                 nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
                           victims=sorted(pc.victims)),
                 plan_s=round(t_plan, 2), total_s=round(clock_now() - t0, 2))
@@ -2469,7 +2500,8 @@ def hook(output_path, project_board, workdir, opts=None, timeout=900, log=print)
     wd = Path(workdir)
     staged = drc.stage_board(output_path, project_board, wd / "routed")
     try:
-        rep = run(staged, wd / "out.kicad_pcb", opts=opts, workdir=wd / "pass", timeout=timeout, log=log)
+        rep = run(staged, wd / "out.kicad_pcb", opts=opts, workdir=wd / "pass", timeout=timeout, log=log,
+                  project=project_board)
     except Exception as e:      # noqa: BLE001 - a post-pass never costs the routed board
         from haslam import hazards as H
         log(f"[power-copper] skipped: {type(e).__name__}: {e}")
