@@ -35,14 +35,36 @@ def factor(hz, thickness):
     return max(1.0, slab(hz, thickness * 1e-3, 1e3 / mat.RHO_CU_OHM_MM))
 
 
-def _triangles(poly, pitch):
+def _axis(start, stop, pitch, features):
+    """Halve intervals near contact edges, corners and width transitions."""
+    lo = np.arange(start, stop, pitch)
+    if features is None:
+        return lo, lo + pitch
+    indices = np.floor((features - start) / pitch).astype(int)
+    split = np.zeros(len(lo), bool)
+    for shift in (-1, 0, 1):
+        split[np.clip(indices + shift, 0, len(lo)-1)] = True
+    edges = np.sort(np.r_[lo, lo[split] + pitch / 2, lo[-1] + pitch])
+    return edges[:-1], edges[1:]
+
+
+@lru_cache(maxsize=4)
+def _triangles(poly, pitch, adaptive=False):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
     pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
-    xx, yy = np.meshgrid(np.arange(x, u, pitch), np.arange(y, v, pitch))
-    cells = sh.box(xx.ravel(), yy.ravel(), xx.ravel() + pitch, yy.ravel() + pitch)
+    # A tensor grid keeps shared edges conforming. Bound the fully split
+    # mesh by the same cell budget as the uniform solver.
+    if adaptive:
+        pitch = max(pitch, 2 * math.sqrt((u-x)*(v-y)/12000), (u-x)/6000, (v-y)/6000)
+        fx, fy = sh.get_coordinates(poly).T
+    else:
+        fx = fy = None
+    left, right = _axis(x, u, pitch, fx)
+    bottom, top = _axis(y, v, pitch, fy)
+    cells = sh.box(left, bottom[:, None], right, top[:, None]).ravel()
     # Most cells in wide copper are regular. Avoid GEOS overlays and CDT there.
     sh.prepare(poly)
     inside = sh.contains_properly(poly, cells)
@@ -58,7 +80,7 @@ def _triangles(poly, pitch):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
     ts = tuple(
         (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
@@ -84,14 +106,14 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
     uniform = not vs and len({p[1] for p in props}) == 1
     ratio = factor(hz, props[0][1]) if uniform else 1.0
-    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only).copy()
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive).copy()
     for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
     return r
 
 
 @lru_cache(maxsize=64)
-def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False):
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False):
     total = sum(v for k, v in flow if v > 0)
     loads = {k: v / total for k, v in flow}
     nodes = {k: i for i, (k, _, _) in enumerate(ps)}
@@ -152,7 +174,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
             continue
-        tri = _triangles(domain, pitch)
+        tri = _triangles(domain, pitch, adaptive)
         if not len(tri):
             continue
         # Keep the same lexicographic numbering without structured-record sorting.
@@ -245,7 +267,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             raise Unsupported(str(e)) from e
     else:
         V = np.zeros(n)
-        V[keep] = spsolve(G[keep][:, keep], I[keep])
+        from . import incremental
+        V[keep] = incremental.solve(G[keep][:, keep], I[keep])
         branch = [(V[a] - V[b]) * A / (L * rho) for a, b, A, L, *_ in barrels]
     if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
         raise Unsupported("ill-conditioned sheet solve")

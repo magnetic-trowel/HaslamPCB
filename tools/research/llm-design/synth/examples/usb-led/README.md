@@ -9,6 +9,7 @@ Start with [design.py](design.py). Put operating facts in the circuit and save r
 | [power-policy.json](power-policy.json) | `cheapest` minimizes modeled cost among passing candidates | Board-wide veto. Use this starting point when the process is unknown. |
 | [power-efficiency.json](power-efficiency.json) | `efficiency` minimizes resistive loss among passing candidates | Only GND may use an array. Assumes fabricator approval for filled, capped and planarized holes. |
 | [Converter AC/DC example](../../../../routing/converter/policy.json) | `efficiency` with 400 Hz input and DC output | Board-wide veto. Use this combination for efficiency on standard fabrication. |
+| [Thermal and harmonic example](../../../../routing/converter/hot-policy.json) | `efficiency` at 50 °C ambient with adaptive meshing, a fundamental and third harmonic | Board-wide veto. Replace the assumed spectrum with measured or specified RMS fractions. See [model limits](../../../../routing/converter/BATCH.md). |
 
 To minimize loss without changing fabrication, **change only `objective` to `"efficiency"` in power-policy.json**. Permission lets the optimizer try an array where geometry allows. It may select zero vias.
 

@@ -522,13 +522,19 @@ def set_ceiling(budget_s, after_s=0.0):
     c.ceiling = min(float(after_s) + CEILING_FACTOR * float(budget_s), float(after_s) + (1.0 - WRAP_SHARE) * (c.hard - begin))
 
 
+_exit_report_registered = False
+
+
 def start_run(budget_s, after_s=0.0):
     """A CLI's entry: set the wall limits for this run's budget (from `after_s` after the clock's start,
     set_ceiling) and print the clock's report at exit."""
     import atexit
     set_ceiling(budget_s, after_s)
     _exit_on_sigterm()
-    atexit.register(lambda: print("[haslam.budget] " + json.dumps(clock().report()), flush=True))
+    global _exit_report_registered
+    if not _exit_report_registered:
+        atexit.register(lambda: print("[haslam.budget] " + json.dumps(clock().report()), flush=True))
+        _exit_report_registered = True
 
 
 def _exit_on_sigterm():
