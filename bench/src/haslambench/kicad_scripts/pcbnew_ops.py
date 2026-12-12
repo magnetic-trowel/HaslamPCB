@@ -661,9 +661,49 @@ def _same_tokens(a, b):
     return True
 
 
+def _split_children(toks):
+    """(own tokens, [child token lists]) of one object: its direct sub-expressions apart, the rest in order."""
+    own, kids, depth, start = [], [], 0, None
+    for i, t in enumerate(toks):
+        if t == "(":
+            depth += 1
+            if depth == 2:
+                start = i
+        if depth < 2:
+            own.append(t)
+        if t == ")":
+            if depth == 2:
+                kids.append(toks[start:i + 1])
+            depth -= 1
+    return own, kids
+
+
+def _same_object(a, b):
+    """Equal within COORD_TOL, the object's direct children compared as a multiset: KiCad saves a
+    footprint's graphics sorted by their geometry, so a coordinate that moves by a nanometre (a
+    rotation there and back) can reorder them. Each child must still match one of the other side's
+    exactly once, so a moved, added, removed or altered child is a change."""
+    if len(a) != len(b):
+        return False
+    if _same_tokens(a, b):
+        return True
+    own_a, kids_a = _split_children(a)
+    own_b, kids_b = _split_children(b)
+    if len(kids_a) != len(kids_b) or not _same_tokens(own_a, own_b):
+        return False
+    left = list(kids_b)
+    for k in kids_a:
+        j = next((i for i, u in enumerate(left) if _same_tokens(k, u)), None)
+        if j is None:
+            return False
+        left.pop(j)
+    return True
+
+
 def _foreign(out_text, in_text, limit=50, skip=(), skip_dup_kinds=()):
     """Top-level objects added, removed or changed, routing, zone fills, groups and tuning
-    patterns excepted, and the (kind, uuid) keys in skip (judged elsewhere).
+    patterns excepted, and the (kind, uuid) keys in skip (judged elsewhere). An object's direct
+    children are compared in any order (_same_object).
 
     Boards can repeat a uuid (copy-paste in older KiCad versions), so the copies under one key are
     matched by content on both sides, never by file order: a copy equal to one on the other side
@@ -680,7 +720,7 @@ def _foreign(out_text, in_text, limit=50, skip=(), skip_dup_kinds=()):
         cb = ([b[k]] if k in b else []) + bdup.get(k, [])
         left = []
         for t in ca:
-            j = next((i for i, u in enumerate(cb) if _same_tokens(t, u)), None)
+            j = next((i for i, u in enumerate(cb) if _same_object(t, u)), None)
             if j is None:
                 left.append(t)
             else:

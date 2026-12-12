@@ -2517,6 +2517,11 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     - a new DRC error: a via KiCad rejects is banned from that spot; a pad it names gets room from the other stage
       nets' copper (starved_thermal: the thermal spokes of an existing zone); any other item a small keepout.
 
+    The loop also stops (the record's `repair_stop`: reason, round) when nothing open is left and every remaining
+    error names only pads and footprints ("part_geometry", with the errors: courtyards, holes, two parts' pads; no
+    copper move reaches them), or when every move of a round repeats one already applied that adds no geometry
+    (IDEMPOTENT_MOVES; "fixed_point": the next synthesis would be this one again).
+
     Heat: n_thermal_vias (default 0) thermal vias in the heat sources' thermal pads (thermal_vias; apart from the
     loop's n_vias ground vias); spread_mm (default 0) a soft zone of ground, "<prefix><cell>:spread", over the
     controller's ground thermal pad grown by spread_mm, at the lowest priority on the board (every other zone one
@@ -2580,7 +2585,7 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
         """KiCad's verdict as a count: open items of nets beyond the reference, and new errors."""
         return len(r.get("unconnected") or []) + sum((r.get("new_errors") or {}).values())
 
-    res, best = None, None
+    res, best, stop = None, None, None
     for rnd in range(max_repairs + 1):
         res = legal.check(dst, cell, reference_drc, repairs=repairs)
         if best is None or excess(res) < best[0]:
@@ -2588,8 +2593,20 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
                     copy.deepcopy(rep_keep), rnd)
         if res["ok"] or rnd == max_repairs:
             break
+        parts = part_errors(res)
+        if parts is not None:
+            # what is left is between parts (courtyards, holes, pads of two footprints): the stage's copper is not
+            # among the items KiCad names, so no copper move can change it; the poses decide
+            stop = dict(reason="part_geometry", round=rnd, errors=parts)
+            break
         moves = _repair_moves(res, rec, P, info, pads, planes, rep_keep, board=b, dst=dst, fills=fills)
         if not moves:
+            break
+        done = {_move_key(m) for m in repairs if m["action"] in IDEMPOTENT_MOVES}
+        if all(m["action"] in IDEMPOTENT_MOVES and _move_key(m) in done for m in moves):
+            # every move repeats one already applied and adds no geometry: the next synthesis would draw this one
+            # again (a fixed point)
+            stop = dict(reason="fixed_point", round=rnd, moves=len(moves))
             break
         repairs += [dict(m, round=rnd + 1) for m in moves]
         rec = _synth_once(b, src, dst, cell, fills, **dict({k: v for k, v in P.items() if not k.startswith("_")},
@@ -2602,7 +2619,38 @@ def synthesize_stage(src, dst, cell, margin=1.0, sw_width=None, n_vias=8, weight
     out = _public(rec)
     out["repairs"] = repairs
     out["legal"] = {k: v for k, v in res.items() if k in ("ok", "unconnected_nets", "new_errors", "stage_nets_open")}
+    if stop is not None:
+        out["repair_stop"] = stop
     return _walled(out, dst, cell, margin, escapes, fills)
+
+
+# repair moves whose repeat adds nothing: the same keep-out disc or via ban at the same spot (pad_room grows each
+# time, the others are applied once by their own guards)
+IDEMPOTENT_MOVES = ("keepout_error", "keepout_open", "ban_via")
+
+
+def _move_key(m):
+    at = m.get("at")
+    if at is not None:
+        at = tuple(tuple(q) if isinstance(q, (list, tuple)) else q for q in at)
+    return m["action"], m.get("type"), m.get("net"), at
+
+
+def part_errors(res):
+    """The failed check's errors when they are all between parts and nothing is open, else None: every item each
+    error names is a pad or a footprint (courtyards overlapping, a hole in another part's courtyard, two parts' pads
+    shorted or sharing a mask opening), none is a track, via or zone, so no stage copper takes part in it. Returns
+    [dict(type, refs)]."""
+    from haslam.drc_items import item_kind, item_ref
+    if res.get("ok") or res.get("unconnected_nets") or res.get("unconnected") or not res.get("errors"):
+        return None
+    out = []
+    for e in res["errors"]:
+        items = e.get("items") or []
+        if not items or any(item_kind(it.get("description")) not in ("pad", "footprint") for it in items):
+            return None
+        out.append(dict(type=e["type"], refs=sorted({item_ref(it.get("description")) or "" for it in items})))
+    return out
 
 
 def _walled(out, dst, cell, margin, escapes, fills=None):
