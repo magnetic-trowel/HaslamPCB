@@ -83,3 +83,27 @@ def test_failed_correction_refactors(monkeypatch):
 def test_hot_sizing():
     limits = dict(rise_c=10, drop_mv=25)
     assert op.target(dict(limits, ambient_c=50), 3, 0.035, 50) > op.target(limits, 3, 0.035, 50)
+
+
+def test_electrical_only_matches_the_full_solve():
+    """The fin path (electrical_only) gives the full sheet solve's drop, loss and load."""
+    t = Track("", "P", "F.Cu", 1.5, (0.0, 0.0), (30.0, 0.0))
+    pads = [("A", box(-1, -1, 1, 1), ["F.Cu"]), ("B", box(29, -1, 31, 1), ["F.Cu"])]
+    args = ("P", [t], [], pads, {}, {"A": 1, "B": -1}, {"F.Cu": 0.035}, 1.6, {"F.Cu": 1e-5})
+    copper_sheet._solve.cache_clear()
+    full = copper_sheet.evaluate(*args)
+    fast = copper_sheet.evaluate(*args, electrical_only=True)
+    assert fast["drop"] == pytest.approx(full["drop"], rel=1e-12)
+    assert fast["power"] == pytest.approx(full["power"], rel=1e-12)
+    assert fast["load"] == full["load"]
+
+
+def test_a_line_the_sheet_cannot_solve_leaves_the_net_unresolved(monkeypatch):
+    from haslam.physics import width
+    monkeypatch.setattr(width, "physics_net", lambda *a, **k: dict(resistance_model="graph", physics_fail=[]))
+    r = run(ambient_c=85, harmonics=[dict(hz=0, rms_fraction=0.6), dict(hz=1e6, rms_fraction=0.8)])
+    assert r["resistance_model"] != "sheet" and "spectral_unresolved" in r["physics_fail"]
+
+
+def test_ambient_without_rise_defaults_to_ten():
+    assert op.estimates(dict(ambient_c=50), 0.035) == op.estimates(dict(ambient_c=50, rise_c=10), 0.035)

@@ -74,8 +74,10 @@ def via_equivalent(ns, height, drill):
               * operating_copper.estimates(s, materials.VIA_PLATING_MM)[0] / trace)
     if row_need(ns, drill) > 1:
         # A single barrel violates the gate. Price at least the entire allowable trace length.
+        # a drop length: the RMS voltage multiplier, not the loss one (they differ only with harmonics)
+        volt = operating_copper.estimates(s, ns.copper_mm)[1]
         length = max(length, s["drop_mv"] * 1e-3 * width.MARGIN * ns.width * ns.copper_mm
-                     / (ns.current * materials.RHO_CU_OHM_MM * trace))
+                     / (ns.current * materials.RHO_CU_OHM_MM * volt))
     return length
 
 

@@ -49,7 +49,7 @@ def multiplier(temp):
 
 def estimates(s, thickness):
     """Loss and RMS voltage multipliers at the maximum intended temperature."""
-    scale = multiplier(s["ambient_c"] + s["rise_c"]) if "ambient_c" in s else 1.0
+    scale = multiplier(s["ambient_c"] + s.get("rise_c", 10.0)) if "ambient_c" in s else 1.0
     terms = [(scale * copper_sheet.factor(hz / scale, thickness), weight) for hz, weight in spectrum(s)]
     return sum(r * w * w for r, w in terms), math.sqrt(sum((r * w) ** 2 for r, w in terms))
 
@@ -102,7 +102,10 @@ def evaluate(spec, net, tracks, vias, pads, fills, inj, **options):
                 **options
             )
             if r["resistance_model"] != "sheet":
-                return r
+                # a line the sheet cannot solve leaves the whole spectrum unresolved: r was taken at a fraction of
+                # the current, cold, so its own verdict must not stand for the net
+                return dict(r, physics_fail=sorted(set(r.get("physics_fail") or ()) | {"spectral_unresolved"}),
+                            resistance_note=f"line {hz:g} Hz: {r.get('resistance_note', 'no sheet solve')}")
             loss += scale * r["loss_w"]
             drop2 += (scale * r["drop_mv"]) ** 2
             rise += scale * r["hot_rise_c"]

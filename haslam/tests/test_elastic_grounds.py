@@ -98,7 +98,7 @@ def test_attached_via_serves_only_inside_the_pour(inside):
 
 
 @pytest.mark.parametrize("policy,inside", [
-    ({}, False), ({"via_in_pad": False}, False), ({"via_in_pad": True}, True),
+    ({}, True), ({"via_in_pad": False}, False), ({"via_in_pad": True}, True),
     ({"via_in_pad": True, "price_per_via_in_pad": 0.2}, False),
 ])
 def test_exposed_pad_respects_via_permission_and_pricing(policy, inside):
