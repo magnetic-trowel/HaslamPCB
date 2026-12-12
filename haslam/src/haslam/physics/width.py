@@ -242,9 +242,14 @@ def physics_net(
             for l in layers
         }
         current = sum(v for v in inj.values() if v > 0) if absolute else i_net
+        # The 1-D fin model below supplies heat and density for simple traces.
+        # Still solve sheet current spreading, voltage and energy balance.
+        fin_only = (not absolute and len(layers) == 1 and not fills
+                    and not any(v.net == net for v in vias)
+                    and not any(t.net == net and t.mid for t in tracks))
         try:
             response = sheet.evaluate(
-                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z
+                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z, electrical_only=fin_only
             )
         except sheet.OpenCircuit as exc:
             r.update(
