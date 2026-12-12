@@ -217,7 +217,8 @@ DEFAULTS = dict(
     escape_band_scale=1.0,         # band depth per side = scale x escapes on that side x (track + clearance)
     escape_band_max_mm=2.5,        # mm: the deepest band on one side
     escape_ring_pitch=0.5,         # mm: pad rings (QFN, QFP) at most this fine get bands
-    power_room=0,                  # placement (haslam.place.power_room): 1 prices the escape box in front of each
+    power_room=0,                  # 2 reserves only where declared current exceeds class capacity
+                                   # placement (haslam.place.power_room): 1 prices the escape box in front of each
                                    # small power pin (w + 2c wide, power_room_len long) as a soft annealer term
                                    # against parts with no pad on its net (as escape_band 1); 0: off. Measured only
                                    # as a post-placement pass so far (power_width_bench, placement arms)

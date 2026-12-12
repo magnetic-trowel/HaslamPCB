@@ -182,7 +182,9 @@ def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=N
     if o.get("operating") and Path(o["operating"]).exists():
         key_opts["operating"] = stepcache.file_sha(o["operating"])      # its content, not its path
     key = None
-    if stepcache.enabled():
+    from .electrical import Gate
+    # External netlist and policy files may change independently of the board cache.
+    if stepcache.enabled() and not Gate(project, (o.get("power_opts") or {}).get("optimization")).enabled:
         from . import drc
         try:
             tool = stepcache.kicad_version(drc.kicad_cli())
@@ -265,7 +267,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
         g = J.gate(staged, project, jr, wd / "gate", base_report=base_report, budget=int(o["drc_budget"]),
                    deadline=deadline, log=log, recover=int(o["recover"]))
         rep["seconds"]["gate"] = round(clock_now() - t1, 1)
-        J.write(g["text"], out, project)
+        final_text = g["text"]
         kept = g["kept"]
         for part in rep["stages"]:
             st = [e for e in jr.entries if e.stage == part]
@@ -309,7 +311,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                             budget=max(10, int(o["drc_budget"]) - int(g.get("probes") or 0)),
                             deadline=deadline, log=log, recover=int(o["recover"]), known_noise=g["noise"])
                 kept2 = g2["kept"]
-                J.write(g2["text"], out, project)
+                final_text = g2["text"]
                 for part in r2["parts"]:
                     st = [e for e in jr2.entries if e.stage == part]
                     rep["stages"][part].update(replan_entries=len(st),
@@ -324,6 +326,35 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     cacheable = False
             rep["replan"] = r2
             rep["seconds"]["replan"] = round(clock_now() - t1, 1)
+        # All passes, including replan, form one transaction. Check cross-net effects
+        # after the last DRC revert and never publish an unverified intermediate.
+        from .electrical import Gate
+        gate = Gate(project, (o.get("power_opts") or {}).get("optimization"))
+        if rep["kept"] and gate.enabled:
+            candidate = J.write(final_text, wd / "electrical" / "board.kicad_pcb", project)
+            t1 = clock_now()
+            verdict = rep["electrical"] = gate.check(staged, candidate, left)
+            rep["seconds"]["electrical"] = round(clock_now() - t1, 2)
+            if not verdict["accepted"]:
+                final_text = staged.read_text(encoding="utf-8")
+                cacheable = False
+                rep.update(kept=0, drc_out=rep["drc_in"])
+                for row in rep["journal"]:
+                    row["kept"] = False
+                for st in rep["stages"].values():
+                    if "kept" in st:
+                        st["before_electrical_gate"] = st.pop("kept")
+                    st.update(kept_entries=0, reverted_entries=st["entries"])
+                    if "replan_kept" in st:
+                        st["replan_kept"] = 0
+                if "replan" in rep:
+                    rep["replan"]["kept"] = 0
+                rep["hazards"].append(H.make(
+                    "finish_reverted", "warn", "data", "Electrical verification rejected the finish. Original copper restored.",
+                    objects=["finish"], evidence=verdict, fix="Inspect electrical failures and the solver budget."))
+        elif rep["kept"]:
+            rep["electrical"] = dict(skipped="no power netlist or policy")
+        J.write(final_text, out, project)
         # (e) hazards
         for part, why in rep["parts"]["skipped"].items():
             rep["hazards"].append(H.make(

@@ -14,7 +14,7 @@ FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
-whole drawing locked ('close' bridge) and only if that still falls short re-routes the non-critical copper (full
+whole drawing locked ('close' bridge), trying local repair for 1-4 remaining opens before rerouting (full
 bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
 'none' leaves the draw phase's drawing.
 --fanout-checkpoint: 'end' enables fanout and neckdown in the finishing bridge. 'early' also runs one disposable
@@ -243,6 +243,28 @@ def main(argv=None):
     return 0
 
 
+def _return_failures(audit):
+    return {v["net"] for h in audit.get("hazards", []) for v in h.get("victims", [])}
+
+
+def _last_mile(close, seed, seconds):
+    """Keep the bridge artifacts intact. A failed trial must leave full routing available."""
+    from pathlib import Path
+    from haslam.route import bridge, drc
+    start = time.monotonic()
+    result = dict(input=close["input"], budget_s=seconds)
+    try:
+        path = drc.stage_board(close["board"], close["input"], Path(close["input"]).parent / "lastmile")
+        report = bridge.last_mile_only(close["input"], close["board"], path, seed=seed, time_s=seconds)
+        result["final"] = report.get("final")
+        if report.get("final") and report["final"]["unconnected"] < close["rank"][0]:
+            result["board"] = str(path)
+    except Exception as exc:
+        result["error"] = f"{type(exc).__name__}: {exc}"
+    result["seconds"] = round(time.monotonic() - start, 2)
+    return result
+
+
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
     """--finish bridge / negotiate+bridge (module docstring). Returns the KiCad judge of the board kept at a.out.
 
@@ -265,27 +287,60 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         return j
     t = time.time()
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
-    tries = (("full", False),) if a.finish == "bridge" else (("close", True), ("full", False))
+    from haslam.route import electrical, repair
+    gate = electrical.Gate(a.board, getattr(design, "power_policy", None))
+    seconds = a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME
+    tries = ["full"] if a.finish == "bridge" else ["close", "lastmile", "full"]
     out = dict(tries={})
-    for tag, keep_all in tries:
-        # each try its own budget: the route's need for this board (split "need"), whatever the stages before took
-        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed,
-                              time_s=a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME,
-                              log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag, fanout=fanout)
+
+    def accepted(c):
+        if c["name"] == "engine":
+            return True
+        trial = out["tries"][c["name"]]
+        if "electrical" not in trial:
+            trial["electrical"] = gate.check(a.out, c["board"])
+        return trial["electrical"]["accepted"]
+
+    for tag in tries:
+        if tag == "lastmile":
+            close = out["tries"]["close"]
+            rk = close.get("rank")
+            # Only retry a clean, nearly connected close result. Never edit the engine's locks.
+            limit = min(seconds, 90.)
+            if not rk or rk[1] or not 0 < rk[0] <= 4 or limit <= repair.LAST_MILE_MIN_S + 5:
+                continue
+            br = _last_mile(close, a.seed, limit)
+        else:
+            br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=seconds,
+                                  log=print, keep_all=tag == "close",
+                                  tag="bridge" if tag == "full" else tag, fanout=fanout)
         out["tries"][tag] = br
         if not br.get("board"):
             continue
-        jb = io.judge(br["board"], design=design)
-        au = _audit(negotiate, design, br["board"])
-        mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
+        try:
+            jb = io.judge(br["board"], design=design)
+            au = _audit(negotiate, design, br["board"])
+            mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
+        except Exception as exc:
+            if tag != "lastmile":
+                raise
+            br["error"] = f"Last-mile verification failed: {exc}"
+            continue
         rk = negotiate.rank_key(jb, mb, au)
         br["rank"], br["audit"] = rk, _brief(au)
         print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "
               f"{len(au.get('hazards') or [])}, rank {rk}")
+        if tag == "lastmile":
+            # A closure can cut a previously healthy net's reference plane.
+            br["new_return_failures"] = sorted(_return_failures(au) - _return_failures(close["audit"]))
+            if rk[1] or au.get("error") or rk[0] >= close["rank"][0] or br["new_return_failures"]:
+                continue
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        if not any(rk[:2] if fanout else rk[:1]):
-            break                       # meets the specification: the full re-route is not needed
-    best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
+        # Delay expensive sheet solves until a candidate could actually win.
+        if not any(rk[:2]) and accepted(cands[-1]):
+            break
+    ranked = reversed(cands) if a.finish == "bridge" else sorted(cands, key=lambda c: c["rank"])
+    best = next(c for c in ranked if accepted(c))
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
                key="opens, errors, plane spend + hot loops (mm), track mm",
                seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)

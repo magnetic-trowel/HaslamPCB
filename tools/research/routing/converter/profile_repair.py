@@ -61,6 +61,7 @@ def main():
     root.mkdir(parents=True)
     os.environ.update(
         HASLAM_STAGE_CACHE=str(root / "cache"),
+        HASLAM_POWER_NETLIST=str(INPUT.parent / "netlist.json"),
         HASLAM_FR_XMX="768m",
         JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1 -Xms16m",
     )
@@ -175,8 +176,8 @@ def main():
             else:
                 report = json.loads((board.parent / "report.json").read_text())
                 bridge = report.get("bridge", {})
-                if bridge.get("kept") == "close":
-                    rescued = stage(
+                if bridge.get("kept") in ("close", "lastmile"):
+                    rescued = board if bridge["kept"] == "lastmile" else stage(
                         "elastic-rescue",
                         "haslam.route.cli",
                         ["lastmile", bridge["tries"]["close"]["input"], board],

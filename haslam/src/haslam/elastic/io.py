@@ -384,6 +384,9 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
         notes.append(f"part currents unavailable: {exc}")
         operating = {}
     policy = power.currents(board, brief, operating, optimization, amps, pad_currents, notes)
+    from haslam.route.electrical import loads
+    from haslam.physics import operating_copper
+    declared = loads(path)
     specs = policy["nets"] if policy else {}
     tcu = board.stackup.cu_thickness if board.stackup else []
     thickness = min(tcu[0], tcu[-1]) if tcu else 0.035
@@ -404,6 +407,8 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                              tension=tension.get(name, SIGNAL_TENSION), plane=name in zone_nets, pins=plist,
                              current=a, via_size=get("via_diameter", 0.6), via_drill=get("via_drill", 0.3),
                              copper_mm=thickness, power_limits=specs.get(name), seed_width=width)
+        if name in declared and name not in specs:
+            nets[name].reserve_mm = operating_copper.target({}, declared[name], thickness, 0.)
         if a > 0:
             ns = nets[name]
             ns.width = max(width, power.target(ns))

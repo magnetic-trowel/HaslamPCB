@@ -2332,7 +2332,7 @@ def journal_keys(pc, kinds):
     return keys
 
 
-def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True):
+def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True, project=None):
     """The DRC-gated pass: plan, write, check, revert what made DRC worse. Returns a report.
     `gate=False` (haslam.route.finish): no DRC; the whole plan is written and returned as
     haslam.route.journal entries in rep["_entries"] (one per group: a widened track, a via with its
@@ -2440,6 +2440,13 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
         shutil.copy2(wd / "best.kicad_pcb", cand)
         skip, final = best["skip"], best["summary"]
         log(f"[power-copper] budget spent: keeping the best checked board ({len(skip)} changes left out)")
+    electrical = None
+    if final is not None:
+        from .electrical import Gate
+        electrical = Gate(project or inp, o.get("optimization")).check(staged, cand, lambda: timeout)
+        if not electrical["accepted"]:
+            log(f"[power-copper] electrical rollback: {electrical}")
+            final = None
     if final is None:
         kinds = []
     out = Path(output_path)
@@ -2462,9 +2469,10 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
                                    ("widen" not in kinds or t.uuid in skip) for t in pc.board.tracks)
         decision["reverted"] |= any(v[0] == net and ("widen" not in kinds or v[6] in skip) for v in pc.array_vias)
         if decision["reverted"]:
-            decision["status"] = "recheck after DRC rollback"
+            decision["status"] = ("recheck after electrical rollback" if electrical and not electrical["accepted"]
+                                  else "recheck after DRC rollback")
     return dict(board=str(inp), planned=pc.stats, kept=kept, kinds=kinds, reverted=len(skip), hazards=pc.land_hazards() + pc.tht_hazards(), tht=pc.tht_stats(),
-                drc_in=base, drc_out=final or base, rounds=rounds,
+                drc_in=base, drc_out=final or base, rounds=rounds, electrical=electrical,
                 nets=dict(power=sorted(pc.power), ground=sorted(pc.ground), switch=sorted(pc.switch),
                           victims=sorted(pc.victims)),
                 plan_s=round(t_plan, 2), total_s=round(clock_now() - t0, 2))
@@ -2478,7 +2486,8 @@ def hook(output_path, project_board, workdir, opts=None, timeout=900, log=print)
     wd = Path(workdir)
     staged = drc.stage_board(output_path, project_board, wd / "routed")
     try:
-        rep = run(staged, wd / "out.kicad_pcb", opts=opts, workdir=wd / "pass", timeout=timeout, log=log)
+        rep = run(staged, wd / "out.kicad_pcb", opts=opts, workdir=wd / "pass", timeout=timeout, log=log,
+                  project=project_board)
     except Exception as e:      # noqa: BLE001 - a post-pass never costs the routed board
         from haslam import hazards as H
         log(f"[power-copper] skipped: {type(e).__name__}: {e}")

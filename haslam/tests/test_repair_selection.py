@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+from types import SimpleNamespace as NS
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from haslam.elastic import loop, relax, negotiate, __main__ as cli
+from haslam.elastic.model import Portal, Plan, Band
+from haslam.elastic.grounds import metrics
+from haslam.route import electrical
+
+
+def test_gate_compares_identity_and_coverage():
+    base = dict(nets={"A", "B", "C"}, fail=["A", "B"])
+    assert electrical.compare(base, dict(nets=base["nets"], fail=["A"]))["accepted"]
+    assert not electrical.compare(base, dict(nets=base["nets"], fail=["C"]))["accepted"]
+    assert not electrical.compare(base, dict(nets={"A", "B"}, fail=[]))["accepted"]
+
+
+def test_gate_reuses_only_unchanged_input(tmp_path, monkeypatch):
+    path = tmp_path / "board.kicad_pcb"
+    path.write_text("one")
+    (tmp_path / "netlist.json").write_text('{"nets":[]}')
+    gate = electrical.Gate(path)
+    calls = []
+
+    def measure(board, seconds):
+        calls.append(board)
+        if seconds <= 0:
+            raise TimeoutError()
+        return dict(nets={"A"}, fail=[])
+
+    monkeypatch.setattr(gate, "measure", measure)
+    for i in range(2):
+        assert gate.check(path, "candidate")["accepted"]
+    assert calls.count(path) == 1
+    path.write_text("two")
+    assert not gate.check(path, "candidate", lambda: 0)["accepted"]
+    assert calls.count(path) == 2
+
+
+def test_room_prices_only_uncovered_demand():
+    design = NS(bodies=[NS(x=0., y=0., theta=0., fixed=False)] * 4)
+    b = Band("rail", (2, 0), (3, 0), .2, legs=[("F.Cu", [0])])
+    portal = Portal("F.Cu", (0, 0), (1, 0), 0, 1, 1., .7, .5)
+    plan = Plan([portal], [b])
+    assert portal.over == 0
+    assert loop._summarise(design, plan)["widening_shortfall_mm"] == pytest.approx(.2)
+    gaps = relax.Gaps()
+    gaps.from_plan(design, plan)
+    assert gaps.short(design)[1] == pytest.approx(.2)
+    portal.owner_a = 2  # exit on the same part
+    assert loop._summarise(design, plan)["widening_shortfall_mm"] == 0
+
+
+def test_plane_price_is_a_tiebreak_only():
+    d = NS(ground_field=lambda layer, x, y: np.ones_like(x) * 2., ground_nets={"GND"})
+    p = Plan([], [Band(n, (0, 0), (1, 0), .2, path=[("B.Cu", [(0, 0), (3, 4)])]) for n in ("GND", "rail")])
+    assert loop._return_cost(d, p) == 10.
+    assert loop._plan_key(dict(return_cost_mm=10.), True, 1.) < loop._plan_key(dict(unrouted=1), True, 1.)
+
+
+@pytest.mark.parametrize("opens,reject,winner", [(3, False, "lastmile"), (2, True, "full"), (8, False, "full"), (1, False, "full")])
+def test_bridge_tries_local_before_full(tmp_path, monkeypatch, opens, reject, winner):
+    out = tmp_path / "engine"
+    out.write_text("engine")
+    a = NS(board=str(out), out=str(out), finish="negotiate+bridge", optimization=None,
+           seed=1, bridge_time=90., fanout_checkpoint="off")
+    calls = []
+
+    def candidate(tag):
+        calls.append(tag)
+        path = tmp_path / tag
+        path.write_text(tag)
+        return dict(board=str(path), input=str(out))
+
+    def judge(path, **kwargs):
+        n = {"engine": 10, "close": opens}.get(Path(path).name, 0)
+        return dict(unconnected=[{}] * n, counts={}, summary=dict(signal_unconnected=n))
+
+    def audit(_, design, path):
+        if opens == 1 and Path(path).name == "lastmile":
+            return dict(hazards=[dict(victims=[dict(net="clock")])])
+        return {}
+
+    monkeypatch.setattr(cli, "_audit", audit)
+    monkeypatch.setattr(cli.io, "load", lambda *args, **kw: None)
+    monkeypatch.setattr(cli.io, "judge", judge)
+    monkeypatch.setattr(metrics, "measure", lambda *args, **kw: {})
+    monkeypatch.setattr(negotiate, "bridge", lambda *args, **kw: candidate("close" if kw["keep_all"] else "full"))
+    monkeypatch.setattr(cli, "_last_mile", lambda *args: candidate("lastmile"))
+    monkeypatch.setattr(electrical.Gate, "check", lambda self, old, new:
+                        dict(accepted=not (reject and Path(new).name == "lastmile")))
+    rep = {}
+    cli.bridge_finish(a, NS(), None, None, None, rep, judge(out))
+    assert rep["bridge"]["kept"] == out.read_text() == winner
+    assert calls == ["close"] + (["lastmile"] if opens <= 4 else []) + (["full"] if winner == "full" else [])

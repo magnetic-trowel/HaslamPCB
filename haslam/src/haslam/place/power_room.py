@@ -902,7 +902,7 @@ class WithApproach:
 ROOM_CLASS = 1000       # soft-overlap classes of the power-room term: ROOM_CLASS + k per box (escape_band: 2 + k)
 
 
-def escape_grid(P, weight=1.0, length=ESCAPE_LEN):
+def escape_grid(P, weight=1.0, length=ESCAPE_LEN, loads=None, declared_only=False):
     """The placer's form of the escape boxes (setting power_room 1): a soft term in the shape of
     haslam.place.escape_band.escape_grid. Box k, in its owner's library frame, is a class ROOM_CLASS + k source
     that turns with the owner; every part on its side with no pad on box k's net carries its body (rt.g_own_exact)
@@ -911,6 +911,16 @@ def escape_grid(P, weight=1.0, length=ESCAPE_LEN):
     from .exact import _grid_rects
     from .problem import geom_to_lib
     ctx = context(P.board, loops=False)
+    if declared_only:
+        ctx.power.clear()
+    if loads:
+        from haslam.physics import operating_copper
+        t = P.board.stackup.cu_thickness if P.board.stackup else []
+        for net, amps in loads.items():
+            w, c = _class(P.board, net)
+            target = operating_copper.target({}, amps, min(t[0], t[-1]) if t else 0.035, 0.)
+            if target > (w or 0.) or net in ctx.power:
+                ctx.power[net] = (max(target, w or 0.), c)
     by_ref = {p.ref: p for p in P.parts if not getattr(p, "decor", False)}
     out, rows = {}, []
 

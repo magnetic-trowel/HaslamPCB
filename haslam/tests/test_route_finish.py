@@ -483,3 +483,28 @@ def test_finish_never_runs_past_its_time(tmp_path, monkeypatch):
     assert took <= 24 and rep["margin_s"] == finish.safety_margin(24) > 0
     assert all(t <= 24 - rep["margin_s"] for _, t in given)
     assert rep["parts"]["ran"] and (tmp_path / "out" / "board.kicad_pcb").exists()
+
+
+def test_finish_rolls_back_whole_journal_on_cross_net_failure(tmp_path, monkeypatch):
+    from haslam.route import drc, electrical, finish
+    _, (original, edited, *_) = _chain()
+    src = tmp_path / "board.kicad_pcb"
+    src.write_text(original)
+    (tmp_path / "netlist.json").write_text('{"nets":[]}')
+    monkeypatch.setattr(drc, "run", _fake_drc(lambda *_: [])[0])
+
+    def change(part, src, dst, *args, **kwargs):
+        J.write(edited, dst, src)
+        return dict(_entries=J.diff_entries(part, original, edited, {"A": "a", "A1": "a"}))
+
+    def judge(self, path, seconds):
+        return dict(nets={"N1", "N2"}, fail=[] if path.read_text() == original else ["N2"])
+
+    monkeypatch.setattr(finish, "_pass", change)
+    monkeypatch.setattr(electrical.Gate, "measure", judge)
+    rep = finish.run(src, src, opts={"parts": ["tails"], "margin": .2})
+    assert rep["electrical"]["new_failures"] == ["N2"]
+    assert rep["kept"] == 0 and rep["entries"] > 0
+    assert not any(row["kept"] for row in rep["journal"])
+    assert rep["drc_out"] == rep["drc_in"]
+    assert src.read_text() == original
