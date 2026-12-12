@@ -129,6 +129,9 @@ def main(argv=None):
     ap.add_argument("--finish", default=DEFAULT_FINISH, choices=("negotiate", "bridge", "negotiate+bridge", "none"),
                     help="finish on the final drawing (haslam.elastic.negotiate); default %(default)s")
     ap.add_argument("--bridge-time", type=float, default=None, help="--finish bridge: route.cli --time (work units)")
+    ap.add_argument("--lastmile", action="store_true",
+                    help="negotiate+bridge: between close and full, a last-mile closure (<= 90 s) on a board with 1-4 "
+                         "opens and no errors (opt-in until A/B tested)")
     ap.add_argument("--fanout-checkpoint", choices=("off", "end", "early"), default="off",
                     help="end: enable fanout and neckdown in the finishing bridge; early: also probe once during "
                          "placement and feed blocked exits back into relaxation (charged to the planning budget)")
@@ -323,7 +326,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     from haslam.route import electrical, repair
     gate = electrical.Gate(a.board, getattr(design, "power_policy", None))
     seconds = a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME
-    tries = ["full"] if a.finish == "bridge" else ["close", "lastmile", "full"]
+    tries = ["full"] if a.finish == "bridge" else ["close"] + (["lastmile"] if getattr(a, "lastmile", False) else []) + ["full"]
     out = dict(tries={})
 
     def accepted(c):
@@ -377,7 +380,8 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
                 continue
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
         # Delay expensive sheet solves until a candidate could actually win.
-        if not any(rk[:2]) and accepted(cands[-1]):
+        # meets the specification (as main: opens, and errors only with fanout): the full re-route is not needed
+        if not any(rk[:2] if fanout else rk[:1]) and accepted(cands[-1]):
             break
     ranked = reversed(cands) if a.finish == "bridge" else sorted(cands, key=lambda c: c["rank"])
     best = next(c for c in ranked if accepted(c))

@@ -82,10 +82,11 @@ def _pitch(design):
 
 def _plan_key(s, legal, pitch):
     """Lower is better: illegal, unrouted bands, driven overflow (gaps a move should open, `relax.portal_kinds`)
-    plus crossings priced as via pitches (mm), then length."""
+    plus crossings priced as via pitches (mm), then length, then the return cost (_return_cost) as a tie-break only:
+    the ground field already prices the bands, so adding it to length would count it twice."""
     bad = s.get("driven", 0.0) + pitch * s.get("crossings", 0)
-    length = s.get("length", 0.0) + s.get("return_cost_mm", 0.)
-    return (not legal, s.get("unrouted", 0), round(bad, 3), round(length, 1))
+    return (not legal, s.get("unrouted", 0), round(bad, 3), round(s.get("length", 0.0), 1),
+            round(s.get("return_cost_mm", 0.), 1))
 
 
 class CandidateCost:

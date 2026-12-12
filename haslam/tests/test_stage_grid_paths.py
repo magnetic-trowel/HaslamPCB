@@ -66,8 +66,9 @@ def test_weighted_nearest_agrees_with_independent_searches():
 
 
 @pytest.mark.parametrize("weighted", [True, False])
-def test_large_grid_csr_exact(weighted):
+def test_large_grid_csr_exact(weighted, monkeypatch):
     pytest.importorskip("numba")
+    monkeypatch.setenv("HASLAM_STAGE_NUMBA", "1")
     from haslam.stage.copper import _graph_coo
     rng = np.random.default_rng(176)
     mask = rng.random((160, 180)) > .18
@@ -81,6 +82,15 @@ def test_large_grid_csr_exact(weighted):
 def test_large_grid_respects_no_numba(monkeypatch):
     from haslam.stage import copper
     monkeypatch.setenv("HASLAM_NO_NUMBA", "1")
+    marker = object()
+    monkeypatch.setattr(copper, "_graph_coo", lambda *args: marker)
+    assert _graph(np.ones((160, 160), bool))[0] is marker
+
+
+def test_large_grid_uses_the_plain_build_by_default(monkeypatch):
+    """numba is opt-in (HASLAM_STAGE_NUMBA=1): its time is charged to the counted clock."""
+    from haslam.stage import copper
+    monkeypatch.delenv("HASLAM_STAGE_NUMBA", raising=False)
     marker = object()
     monkeypatch.setattr(copper, "_graph_coo", lambda *args: marker)
     assert _graph(np.ones((160, 160), bool))[0] is marker

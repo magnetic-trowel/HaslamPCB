@@ -177,14 +177,14 @@ def _electrical_retry(jr, kept, original, project, base, wd, gate, left, rep, dr
             return None
         rep["drc_runs"] += 1
         report = drc.run(candidate, wd / "subset" / "drc.json", timeout=min(3600., max(1., left())))
-    except drc.DrcError as e:
-        trial["error"] = str(e)[:300]
+    except Exception as e:          # any failure: no retry, the measured rejection stands
+        trial["error"] = f"{type(e).__name__}: {e}"[:300]
         return None
     trial["worse"] = J.judge([base], report, jr.ancestry(subset))
     if trial["worse"]:
         return None
     check = trial["verification"] = gate.check(original, candidate, left)
-    if not check["accepted"]:
+    if not check["accepted"] or check.get("unverified"):     # after a measured regression, only a measured pass
         return None
     rep.update(kept=len(subset), drc_out=drc.summary(report), electrical=check, rejected_electrical=rejected)
     for row in rep["journal"]:
@@ -384,6 +384,11 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     final_text, kept = retry
                     verdict = rep["electrical"]
             rep["seconds"]["electrical"] = round(clock_now() - t1, 2)
+            if verdict.get("unverified"):
+                rep["hazards"].append(H.make(
+                    "finish_unverified", "warn", "data",
+                    "The electrical check could not run; the finish is kept on its DRC verdict.",
+                    objects=["finish"], evidence=verdict, fix="Give finish more time or fix the electrical check."))
             if not verdict["accepted"]:
                 final_text = staged.read_text(encoding="utf-8")
                 cacheable = False
@@ -402,7 +407,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     "finish_reverted", "warn", "data", "Electrical verification rejected the finish. Original copper restored.",
                     objects=["finish"], evidence=verdict, fix="Inspect electrical failures and the solver budget."))
         elif rep["kept"]:
-            rep["electrical"] = dict(skipped="no power netlist or policy")
+            rep["electrical"] = dict(skipped=gate.disabled)
         J.write(final_text, out, project)
         # (e) hazards
         for part, why in rep["parts"]["skipped"].items():

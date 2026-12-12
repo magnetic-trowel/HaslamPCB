@@ -2453,7 +2453,11 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     electrical = None
     if final is not None:
         from .electrical import Gate
-        electrical = Gate(project or inp, o.get("optimization")).check(staged, cand, lambda: timeout)
+        # what is left of this pass's own timeout, not the whole of it
+        electrical = Gate(project or inp, o.get("optimization")).check(
+            staged, cand, lambda: timeout - (clock_now() - t0))
+        if electrical.get("unverified"):
+            log(f"[power-copper] electrical check could not run, DRC verdict kept: {electrical.get('error')}")
         if not electrical["accepted"]:
             log(f"[power-copper] electrical rollback: {electrical}")
             final = None

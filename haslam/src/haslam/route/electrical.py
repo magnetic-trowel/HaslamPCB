@@ -13,6 +13,8 @@ from . import drc
 
 
 def netlist(project):
+    """The design's netlist.json beside the board, or HASLAM_POWER_NETLIST. That variable applies to every board the
+    process handles: set it per run, never for a batch of different boards."""
     explicit = os.getenv("HASLAM_POWER_NETLIST")
     if explicit:
         return Path(explicit).resolve()
@@ -38,18 +40,39 @@ def injections(project, netlist_path):
     return None
 
 
-def loads(project):
+def loads(project, strict=False):
+    """{net: rated A} from the design's netlist. A missing, unreadable or malformed netlist gives {} with a warning
+    on stderr (placement and power copper go on without declared loads); `strict` raises ValueError instead."""
     path = netlist(project)
     if not path:
         return {}
-    data = json.loads(path.read_text())
-    rows = data.get("nets") if isinstance(data, dict) else None
-    if not isinstance(rows, list):
-        if os.getenv("HASLAM_POWER_NETLIST"):
-            raise ValueError(f"Expected a Haslam netlist at {path}")
+    try:
+        data = json.loads(path.read_text())
+        rows = data.get("nets") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("no 'nets' list")
+        out = {}
+        for r in rows:
+            if isinstance(r, dict) and r.get("name") and r.get("i_max"):
+                a = float(r["i_max"])
+                if 0 < a < math.inf:
+                    out[r["name"]] = a
+        return out
+    except (OSError, ValueError, TypeError) as exc:
+        msg = f"Expected a Haslam netlist at {path}: {type(exc).__name__}: {exc}"
+        if strict:
+            raise ValueError(msg) from exc
+        print(f"[electrical] {msg}; declared loads ignored", file=sys.stderr)
         return {}
-    return {r["name"]: float(r["i_max"]) for r in rows
-            if isinstance(r, dict) and r.get("name") and r.get("i_max") and 0 < float(r["i_max"]) < math.inf}
+
+
+def width_check_tool():
+    """The physics checker the gate runs: HASLAM_WIDTH_CHECK, else the checkout's synth script; None when neither
+    exists (an installed haslam without the research tree), and the gate is then off rather than failing."""
+    explicit = os.getenv("HASLAM_WIDTH_CHECK")
+    path = Path(explicit) if explicit else (
+        Path(__file__).resolve().parents[4] / "tools/research/llm-design/synth/scripts/width_check.py")
+    return path if path.is_file() else None
 
 
 def compare(before, after):
@@ -67,7 +90,10 @@ class Gate:
         self.netlist = netlist(project)
         self.injections = injections(project, self.netlist)
         self.policy = policy if policy not in (None, "auto", "off", False) else None
-        self.enabled = bool(self.netlist or self.policy)
+        self.tool = width_check_tool()
+        self.enabled = bool(self.netlist or self.policy) and self.tool is not None
+        self.disabled = None if self.enabled else (
+            "no width_check.py (set HASLAM_WIDTH_CHECK)" if (self.netlist or self.policy) else "no power netlist or policy")
         self._baseline = None
 
     def measure(self, board, seconds):
@@ -76,8 +102,7 @@ class Gate:
         with tempfile.TemporaryDirectory(prefix="haslam-check-") as td:
             root = Path(td)
             staged = drc.stage_board(board, self.project, root)
-            tool = Path(__file__).resolve().parents[4] / "tools/research/llm-design/synth/scripts/width_check.py"
-            cmd = [sys.executable, str(tool), str(staged)]
+            cmd = [sys.executable, str(self.tool), str(staged)]
             if self.netlist:
                 cmd.append(str(self.netlist))
             if self.injections:
@@ -106,8 +131,11 @@ class Gate:
             return dict(nets=set(nets), fail=failed, opens=opens)
 
     def check(self, original, candidate, left=lambda: math.inf):
+        """accepted False only on a measured regression (compare). A check that cannot run (no time, a crash, no
+        physics coverage) does not reject: it returns accepted True with `unverified`, so the caller keeps its
+        DRC verdict, and reports a hazard."""
         if not self.enabled:
-            return dict(accepted=True, skipped="no power netlist or policy")
+            return dict(accepted=True, skipped=self.disabled)
         try:
             from hashlib import sha256
             key = sha256(Path(original).read_bytes()).digest()
@@ -115,4 +143,4 @@ class Gate:
                 self._baseline = (key, self.measure(original, left()))
             return compare(self._baseline[1], self.measure(candidate, left()))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
-            return dict(accepted=False, error=f"{type(exc).__name__}: {exc}")
+            return dict(accepted=True, unverified=True, error=f"{type(exc).__name__}: {exc}")

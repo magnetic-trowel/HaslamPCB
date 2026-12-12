@@ -558,14 +558,15 @@ def _graph(allowed, cost=None):
     n = len(flat)
     # Small grids do not justify loading the compiler. A CSR pointer has
     # to hold the number of directed edges, not just the number of nodes.
-    if (16384 <= n <= np.iinfo(np.int32).max // 8 and (cost is None or cost.dtype == np.float64)
-            and not os.environ.get("HASLAM_NO_NUMBA")):
+    # Opt-in (HASLAM_STAGE_NUMBA=1): the same graph, but stage synthesis time is charged to the counted clock, so
+    # a host with numba (and a warm JIT cache) would get a different loop budget from one without.
+    if (os.environ.get("HASLAM_STAGE_NUMBA") == "1" and not os.environ.get("HASLAM_NO_NUMBA")
+            and 16384 <= n <= np.iinfo(np.int32).max // 8 and (cost is None or cost.dtype == np.float64)):
         try:
             from .grid_csr import build
-        except ImportError:  # optional fast dependencies
-            pass
-        else:
             return csr_matrix(build(idx, flat, cost), shape=(n, n)), flat, idx
+        except Exception:   # numba missing or failing (no cache locator, typing): the plain build
+            pass
     return _graph_coo(idx, cost, n), flat, idx
 
 

@@ -39,7 +39,8 @@ def test_gate_reuses_only_unchanged_input(tmp_path, monkeypatch):
         assert gate.check(path, "candidate")["accepted"]
     assert calls.count(path) == 1
     path.write_text("two")
-    assert not gate.check(path, "candidate", lambda: 0)["accepted"]
+    v = gate.check(path, "candidate", lambda: 0)       # no time: unverified, not a rejection
+    assert v["accepted"] and v["unverified"]
     assert calls.count(path) == 2
 
 
@@ -62,6 +63,9 @@ def test_plane_price_is_a_tiebreak_only():
     p = Plan([], [Band(n, (0, 0), (1, 0), .2, path=[("B.Cu", [(0, 0), (3, 4)])]) for n in ("GND", "rail")])
     assert loop._return_cost(d, p) == 10.
     assert loop._plan_key(dict(return_cost_mm=10.), True, 1.) < loop._plan_key(dict(unrouted=1), True, 1.)
+    # length decides before the return cost; the return cost only breaks equal lengths
+    assert loop._plan_key(dict(length=5., return_cost_mm=100.), True, 1.) < loop._plan_key(dict(length=6.), True, 1.)
+    assert loop._plan_key(dict(length=5.), True, 1.) < loop._plan_key(dict(length=5., return_cost_mm=1.), True, 1.)
 
 
 @pytest.mark.parametrize("opens,reject,winner", [(5, False, "lastmile"), (3, False, "lastmile"), (2, True, "full"), (8, False, "full"), (1, False, "full")])
@@ -69,7 +73,7 @@ def test_bridge_tries_local_before_full(tmp_path, monkeypatch, opens, reject, wi
     out = tmp_path / "engine"
     out.write_text("engine")
     a = NS(board=str(out), out=str(out), finish="negotiate+bridge", optimization=None,
-           seed=1, bridge_time=90., fanout_checkpoint="off")
+           seed=1, bridge_time=90., fanout_checkpoint="off", lastmile=True)
     calls = []
 
     def candidate(tag):
@@ -116,3 +120,60 @@ def test_gate_loads_design_current_paths(tmp_path, monkeypatch):
     assert electrical.Gate(project).injections == hint
     monkeypatch.setenv("HASLAM_WIDTH_INJECTIONS", str(tmp_path / "manual.json"))
     assert electrical.Gate(project).injections == tmp_path / "manual.json"
+
+
+def test_an_electrical_check_that_cannot_run_does_not_reject(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(tmp_path / "netlist.json"))
+    (tmp_path / "netlist.json").write_text('{"nets": []}')
+    gate = electrical.Gate(tmp_path / "b.kicad_pcb")
+    assert gate.enabled
+
+    def boom(board, seconds):
+        raise TimeoutError("no electrical verification budget")
+
+    monkeypatch.setattr(gate, "measure", boom)
+    (tmp_path / "a").write_text("a")
+    v = gate.check(tmp_path / "a", tmp_path / "b")
+    assert v["accepted"] and v["unverified"] and "TimeoutError" in v["error"]
+
+
+def test_a_malformed_netlist_gives_no_loads(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(tmp_path / "netlist.json"))
+    (tmp_path / "netlist.json").write_text('{"nets": [{"name": "VIN", "i_max": "lots"}]}')
+    assert electrical.loads(tmp_path / "b.kicad_pcb") == {}
+    with pytest.raises(ValueError):
+        electrical.loads(tmp_path / "b.kicad_pcb", strict=True)
+
+
+def test_without_width_check_the_gate_is_off(tmp_path, monkeypatch):
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(tmp_path / "netlist.json"))
+    monkeypatch.setenv("HASLAM_WIDTH_CHECK", str(tmp_path / "missing.py"))
+    gate = electrical.Gate(tmp_path / "b.kicad_pcb")
+    assert not gate.enabled and gate.check("a", "b")["accepted"]
+
+
+def test_lastmile_is_opt_in(tmp_path, monkeypatch):
+    out = tmp_path / "engine"
+    out.write_text("engine")
+    a = NS(board=str(out), out=str(out), finish="negotiate+bridge", optimization=None,
+           seed=1, bridge_time=90., fanout_checkpoint="off")
+    calls = []
+
+    def bridge(*args, **kw):
+        tag = "close" if kw["keep_all"] else "full"
+        calls.append(tag)
+        (tmp_path / tag).write_text(tag)
+        return dict(board=str(tmp_path / tag), input=str(out))
+
+    def judge(path, **kwargs):
+        n = {"engine": 10, "close": 3}.get(Path(path).name, 0)
+        return dict(unconnected=[{}] * n, counts={}, summary=dict(signal_unconnected=n))
+
+    monkeypatch.setattr(cli, "_audit", lambda *a: {})
+    monkeypatch.setattr(cli.io, "load", lambda *args, **kw: None)
+    monkeypatch.setattr(cli.io, "judge", judge)
+    monkeypatch.setattr(metrics, "measure", lambda *args, **kw: {})
+    monkeypatch.setattr(negotiate, "bridge", bridge)
+    monkeypatch.setattr(cli, "_last_mile", lambda *a: pytest.fail("lastmile ran without --lastmile"))
+    cli.bridge_finish(a, NS(), None, None, None, {}, judge(out))
+    assert calls == ["close", "full"]
