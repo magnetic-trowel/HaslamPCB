@@ -394,7 +394,10 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
         if not mine and not pc.fills.get(net) and net not in specs:
-            continue
+            # A declared rail between distinct terminals must remain visible
+            # to the regression gate even before the first track is routed.
+            if len({tok for tok, _, _ in pads[net]}) < 2 or nl_nets[net].get("tier", "declared") != "declared":
+                continue
         tokens = {tk for tk, _g, _l in pads[net]}
         inj = {k: v for k, v in inj_all.items() if k in tokens}
         inj.update({k: float(v) for k, v in (extra.get(net) or {}).items()})

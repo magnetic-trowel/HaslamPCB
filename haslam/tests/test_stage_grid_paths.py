@@ -35,3 +35,52 @@ def test_grid_wall():
     allowed[6, 12] = True
     assert _route(allowed, start, end).sum() == 18
     assert _geodesic(allowed, start)[end].item() == 17
+
+
+def test_weighted_target_cannot_bridge_wall():
+    mask = np.ones((5, 11), bool)
+    mask[:, 5] = False
+    src, blocker, end = [np.zeros_like(mask) for _ in range(3)]
+    src[2, 0] = blocker[2, 5] = end[2, 10] = True
+    a, b = _route_cost(mask, src, [blocker, end], np.ones(mask.shape))
+    assert a[1] == 5 and b is None
+    mask[0, 5] = True
+    cost = np.ones(mask.shape)
+    _, second = _route_cost(mask, src, [blocker, end], cost)
+    assert second[0][0, 5] and not second[0][2, 5]
+    assert second[1] == _route_cost(mask, src, [end], cost)[0][1]
+
+
+def test_weighted_nearest_agrees_with_independent_searches():
+    rng = np.random.default_rng(421)
+    for _ in range(16):
+        mask = rng.random((31, 28)) > .3
+        cost = rng.integers(0, 4, mask.shape).astype(float)
+        src = rng.random(mask.shape) < .005
+        targets = [rng.random(mask.shape) < .015 for _ in range(5)]
+        options = _route_cost(mask, src, targets, cost, nearest=True)
+        single = [_route_cost(mask, src, [t], cost)[0] for t in targets]
+        def best(rows):
+            return min(((r[1], i) for i, r in enumerate(rows) if r is not None), default=None)
+        assert best(options) == best(single)
+
+
+@pytest.mark.parametrize("weighted", [True, False])
+def test_large_grid_csr_exact(weighted):
+    pytest.importorskip("numba")
+    from haslam.stage.copper import _graph_coo
+    rng = np.random.default_rng(176)
+    mask = rng.random((160, 180)) > .18
+    cost = rng.uniform(.25, 3., mask.shape) if weighted else None
+    graph, flat, index = _graph(mask, cost)
+    ref = _graph_coo(index, cost, len(flat))
+    for part in ("indptr", "indices", "data"):
+        np.testing.assert_array_equal(getattr(graph, part), getattr(ref, part))
+
+
+def test_large_grid_respects_no_numba(monkeypatch):
+    from haslam.stage import copper
+    monkeypatch.setenv("HASLAM_NO_NUMBA", "1")
+    marker = object()
+    monkeypatch.setattr(copper, "_graph_coo", lambda *args: marker)
+    assert _graph(np.ones((160, 160), bool))[0] is marker

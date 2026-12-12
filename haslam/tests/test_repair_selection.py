@@ -16,6 +16,9 @@ def test_gate_compares_identity_and_coverage():
     assert electrical.compare(base, dict(nets=base["nets"], fail=["A"]))["accepted"]
     assert not electrical.compare(base, dict(nets=base["nets"], fail=["C"]))["accepted"]
     assert not electrical.compare(base, dict(nets={"A", "B"}, fail=[]))["accepted"]
+    opened = dict(base, opens=["A"])
+    assert not electrical.compare(base, opened)["accepted"]
+    assert electrical.compare(opened, base)["accepted"]
 
 
 def test_gate_reuses_only_unchanged_input(tmp_path, monkeypatch):
@@ -61,7 +64,7 @@ def test_plane_price_is_a_tiebreak_only():
     assert loop._plan_key(dict(return_cost_mm=10.), True, 1.) < loop._plan_key(dict(unrouted=1), True, 1.)
 
 
-@pytest.mark.parametrize("opens,reject,winner", [(3, False, "lastmile"), (2, True, "full"), (8, False, "full"), (1, False, "full")])
+@pytest.mark.parametrize("opens,reject,winner", [(5, False, "lastmile"), (3, False, "lastmile"), (2, True, "full"), (8, False, "full"), (1, False, "full")])
 def test_bridge_tries_local_before_full(tmp_path, monkeypatch, opens, reject, winner):
     out = tmp_path / "engine"
     out.write_text("engine")
@@ -76,7 +79,7 @@ def test_bridge_tries_local_before_full(tmp_path, monkeypatch, opens, reject, wi
         return dict(board=str(path), input=str(out))
 
     def judge(path, **kwargs):
-        n = {"engine": 10, "close": opens}.get(Path(path).name, 0)
+        n = {"engine": 4 if opens == 5 else 10, "close": opens}.get(Path(path).name, 0)
         return dict(unconnected=[{}] * n, counts={}, summary=dict(signal_unconnected=n))
 
     def audit(_, design, path):
@@ -89,10 +92,27 @@ def test_bridge_tries_local_before_full(tmp_path, monkeypatch, opens, reject, wi
     monkeypatch.setattr(cli.io, "judge", judge)
     monkeypatch.setattr(metrics, "measure", lambda *args, **kw: {})
     monkeypatch.setattr(negotiate, "bridge", lambda *args, **kw: candidate("close" if kw["keep_all"] else "full"))
-    monkeypatch.setattr(cli, "_last_mile", lambda *args: candidate("lastmile"))
+    def local(start, *args):
+        assert Path(start["board"]).name == ("engine" if opens == 5 else "close")
+        return candidate("lastmile")
+
+    monkeypatch.setattr(cli, "_last_mile", local)
     monkeypatch.setattr(electrical.Gate, "check", lambda self, old, new:
                         dict(accepted=not (reject and Path(new).name == "lastmile")))
     rep = {}
     cli.bridge_finish(a, NS(), None, None, None, rep, judge(out))
     assert rep["bridge"]["kept"] == out.read_text() == winner
-    assert calls == ["close"] + (["lastmile"] if opens <= 4 else []) + (["full"] if winner == "full" else [])
+    assert calls == ["close"] + (["lastmile"] if opens <= 5 else []) + (["full"] if winner == "full" else [])
+
+
+def test_gate_loads_design_current_paths(tmp_path, monkeypatch):
+    project = tmp_path / "scratch/placed.kicad_pcb"
+    nl = tmp_path / "source/out/netlist.json"
+    nl.parent.mkdir(parents=True)
+    hint = nl.parent.parent / "width_injections.json"
+    hint.write_text("{}")
+    monkeypatch.setenv("HASLAM_POWER_NETLIST", str(nl))
+    monkeypatch.delenv("HASLAM_WIDTH_INJECTIONS", raising=False)
+    assert electrical.Gate(project).injections == hint
+    monkeypatch.setenv("HASLAM_WIDTH_INJECTIONS", str(tmp_path / "manual.json"))
+    assert electrical.Gate(project).injections == tmp_path / "manual.json"

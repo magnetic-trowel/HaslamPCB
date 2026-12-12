@@ -254,7 +254,9 @@ def usb_power(d):
     b.R("R313", 1e6, "VBUS_DIS", "GND")
     b.R("R314", 100e3, "VBUS", "VBUS_SNS", note="VBUS sense /11")
     b.R("R315", 10e3, "VBUS_SNS", "GND")
-    b.add(P.USB_C, "J301", {"A9": "VBUS", "B9": "VBUS", "A12": "GND", "B12": "GND", "SH": "GND", "A5": "CC1",
+    # KiCad libraries number the four common USB4125 shield tabs SH or S1.
+    shield, = [pin.number for pin in d._resolve_pins(P.USB_C) if pin.number in ("SH", "S1")]
+    b.add(P.USB_C, "J301", {"A9": "VBUS", "B9": "VBUS", "A12": "GND", "B12": "GND", shield: "GND", "A5": "CC1",
                             "B5": "CC2"}, notes="USB-C power-only receptacle, east edge")
     return u
 

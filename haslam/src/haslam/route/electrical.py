@@ -23,6 +23,21 @@ def netlist(project):
     return None
 
 
+def injections(project, netlist_path):
+    """Use the same design hints as layout.sh, including for staged boards."""
+    explicit = os.getenv("HASLAM_WIDTH_INJECTIONS")
+    if explicit:
+        return Path(explicit).resolve()
+    for source in (netlist_path, project):
+        if source:
+            parent = Path(source).resolve().parent
+            for directory in (parent, parent.parent):
+                candidate = directory / "width_injections.json"
+                if candidate.is_file():
+                    return candidate
+    return None
+
+
 def loads(project):
     path = netlist(project)
     if not path:
@@ -41,7 +56,8 @@ def compare(before, after):
     """Open -> overloaded is still a failure, but restoring connectivity is progress."""
     lost = sorted(set(before["nets"]) - set(after["nets"]))
     new = sorted(set(after["fail"]) - set(before["fail"]))
-    return dict(accepted=not (lost or new), missing=lost, new_failures=new,
+    opened = sorted(set(after.get("opens", ())) - set(before.get("opens", ())))
+    return dict(accepted=not (lost or new or opened), missing=lost, new_failures=new, new_opens=opened,
                 before=before["fail"], after=after["fail"])
 
 
@@ -49,6 +65,7 @@ class Gate:
     def __init__(self, project, policy=None):
         self.project = Path(project).resolve()
         self.netlist = netlist(project)
+        self.injections = injections(project, self.netlist)
         self.policy = policy if policy not in (None, "auto", "off", False) else None
         self.enabled = bool(self.netlist or self.policy)
         self._baseline = None
@@ -63,6 +80,8 @@ class Gate:
             cmd = [sys.executable, str(tool), str(staged)]
             if self.netlist:
                 cmd.append(str(self.netlist))
+            if self.injections:
+                cmd.extend(["--injections", str(self.injections)])
             if self.policy:
                 policy = self.policy
                 if isinstance(policy, dict):
@@ -83,7 +102,8 @@ class Gate:
             failed = sorted(n for n, v in nets.items() if v["verdict"] == "fail")
             if data.get("fail") != failed or result.returncode != int(bool(failed)):
                 raise ValueError("inconsistent physics verdict")
-            return dict(nets=set(nets), fail=failed)
+            opens = sorted(n for n, v in nets.items() if "open_circuit" in v.get("physics_fail", ()))
+            return dict(nets=set(nets), fail=failed, opens=opens)
 
     def check(self, original, candidate, left=lambda: math.inf):
         if not self.enabled:

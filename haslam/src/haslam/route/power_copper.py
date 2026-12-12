@@ -186,6 +186,16 @@ def net_currents(operating, pads_by_ref, power, ground):
     return out
 
 
+def design_currents(path, operating, pads_by_ref, power, ground):
+    """Merge the design's rated currents before forming the automatic policy."""
+    from .electrical import loads
+    currents = net_currents(operating, pads_by_ref, power, ground) if operating else {}
+    for net, amps in loads(path).items():
+        if net in power or net in ground:
+            currents[net] = max(amps, currents.get(net, 0.0))
+    return currents
+
+
 def width_cap(max_width, current_a, margin=DEFAULTS["current_margin"], cap=DEFAULTS["current_cap"]):
     """Widest width (mm) to grow a net to: max_width, or the IPC width of margin x its current
     when that is wider, at most `cap`."""
@@ -847,7 +857,7 @@ class PowerCopper:
         nets_of = {}
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
-        self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
+        self.current = design_currents(self.path, op, nets_of, self.power, self.ground)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy

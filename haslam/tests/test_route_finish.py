@@ -508,3 +508,25 @@ def test_finish_rolls_back_whole_journal_on_cross_net_failure(tmp_path, monkeypa
     assert not any(row["kept"] for row in rep["journal"])
     assert rep["drc_out"] == rep["drc_in"]
     assert src.read_text() == original
+
+
+def test_finish_retains_verified_independent_subset(tmp_path, monkeypatch):
+    from haslam.route import drc, electrical, finish
+    chain, (original, *_) = _chain()
+    src = tmp_path / "board.kicad_pcb"
+    src.write_text(original)
+    (tmp_path / "netlist.json").write_text('{"nets":[]}')
+    monkeypatch.setattr(drc, "run", _fake_drc(lambda *_: [])[0])
+
+    def judge(self, path, seconds):
+        return dict(nets={"N1", "N2"}, fail=["N1"] if '"A2"' in path.read_text() else [])
+
+    def change(part, src, dst, *args, **kwargs):
+        return dict(_entries=[e for e in chain.entries if e.stage == part])
+
+    monkeypatch.setattr(finish, "_pass", change)
+    monkeypatch.setattr(electrical.Gate, "measure", judge)
+    rep = finish.run(src, src, opts={"parts": ["tails", "taut", "power"], "margin": .2})
+    assert rep["electrical"]["accepted"] and rep["kept"] == 1
+    assert [row["id"] for row in rep["journal"] if row["kept"]] == ["power:B"]
+    assert set(J.items(src.read_text())) == {"A", "B"}

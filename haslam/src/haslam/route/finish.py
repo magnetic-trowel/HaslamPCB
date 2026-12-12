@@ -156,6 +156,49 @@ def _summary(part, rep):
     return out
 
 
+def _electrical_retry(jr, kept, original, project, base, wd, gate, left, rep, drc_budget):
+    """One first-round subset. Replans depend on the entire prior result."""
+    from . import drc
+    rejected = rep["electrical"]
+    bad = set(rejected.get("new_failures", ())) | set(rejected.get("new_opens", ()))
+    if not bad or rejected.get("missing") or rep["drc_runs"] + (2 if base is None else 1) > drc_budget:
+        return None
+    subset = jr.closed({e.id for e in jr.entries if e.id in kept and e.net not in bad})
+    if not subset or (subset == kept and not rep.get("replan", {}).get("kept")):
+        return None
+    trial = rep["electrical_retry"] = dict(excluded=sorted(bad), entries=len(subset))
+    text = jr.text(subset)
+    candidate = J.write(text, wd / "subset" / "board.kicad_pcb", project)
+    try:
+        if base is None:
+            rep["drc_runs"] += 1
+            base = drc.run(original, wd / "subset" / "input.json", timeout=min(3600., max(1., left())))
+        if left() <= 0:
+            return None
+        rep["drc_runs"] += 1
+        report = drc.run(candidate, wd / "subset" / "drc.json", timeout=min(3600., max(1., left())))
+    except drc.DrcError as e:
+        trial["error"] = str(e)[:300]
+        return None
+    trial["worse"] = J.judge([base], report, jr.ancestry(subset))
+    if trial["worse"]:
+        return None
+    check = trial["verification"] = gate.check(original, candidate, left)
+    if not check["accepted"]:
+        return None
+    rep.update(kept=len(subset), drc_out=drc.summary(report), electrical=check, rejected_electrical=rejected)
+    for row in rep["journal"]:
+        row["kept"] = row["round"] == 1 and row["id"] in subset
+    for part, info in rep["stages"].items():
+        n = sum(e.id in subset for e in jr.entries if e.stage == part)
+        info.update(kept_entries=n, reverted_entries=info["entries"] - n)
+        if "replan_kept" in info:
+            info["replan_kept"] = 0
+    if "replan" in rep:
+        rep["replan"]["kept"] = 0
+    return text, subset
+
+
 def run(input_path, output_path, project=None, opts=None, workdir=None, time_s=None, base_report=None,
         drc_s=None, log=print):
     """Finish the routed board `input_path` into `output_path` (with `project`'s .kicad_pro and
@@ -334,6 +377,12 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
             candidate = J.write(final_text, wd / "electrical" / "board.kicad_pcb", project)
             t1 = clock_now()
             verdict = rep["electrical"] = gate.check(staged, candidate, left)
+            if not verdict["accepted"] and left() > est["gate"] + (clock_now() - t1):
+                retry = _electrical_retry(jr, kept, staged, project, base_report, wd, gate, left, rep,
+                                          int(o["drc_budget"]))
+                if retry:
+                    final_text, kept = retry
+                    verdict = rep["electrical"]
             rep["seconds"]["electrical"] = round(clock_now() - t1, 2)
             if not verdict["accepted"]:
                 final_text = staged.read_text(encoding="utf-8")
@@ -393,7 +442,7 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                 by[e.stage] = by.get(e.stage, 0) + 1
             rep["hazards"].append(H.make(
                 "finish_reverted", "info", "data",
-                f"KiCad's DRC gate reverted {len(rev)} of {len(jr.entries)} finish changes "
+                f"Finish checks reverted {len(rev)} of {len(jr.entries)} finish changes "
                 f"({', '.join(f'{k} {v}' for k, v in by.items())}); their copper stays as routed.",
                 objects=sorted({e.net for e in rev})[:12], evidence=dict(by_stage=by, worse=g.get("worse_full")),
                 fix="None needed; the reverted copper is the router's."))

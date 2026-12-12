@@ -235,6 +235,27 @@ def physics_net(
 
     sheet.factor(frequency_hz, 0.035)
     r = {"basis": "net", "physics_fail": [], "frequency_hz": frequency_hz, "resistance_model": "graph"}
+    if (not fills and not any(t.net == net for t in tracks) and not any(v.net == net for v in vias)
+            and len({tok for tok, _, _ in pads}) >= 2):
+        # Repeated pad numbers denote one terminal. Walk contacts only on
+        # common copper layers, including through pads spanning both sides.
+        from shapely.strtree import STRtree
+        tree = STRtree([g for _, g, _ in pads])
+        terminals = {}
+        for i, (token, _, _) in enumerate(pads):
+            terminals.setdefault(token, []).append(i)
+        pending = [pads[0][0]]
+        while pending:
+            for i in terminals.pop(pending.pop(), ()):
+                _, geom, layers = pads[i]
+                for j in tree.query(geom, predicate="intersects"):
+                    token, _, other = pads[j]
+                    if token in terminals and not set(layers).isdisjoint(other):
+                        pending.append(token)
+        if terminals:
+            r.update(resistance_model="open", resistance_note="separated pads without routed copper",
+                     physics_fail=["open_circuit"], j_a_mm2=0., j_limit_a_mm2=j_max)
+            return r
     if not flow:
         r["resistance_note"] = "no source/load pair, segment fallback only"
     if flow:
