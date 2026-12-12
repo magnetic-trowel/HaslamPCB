@@ -502,13 +502,35 @@ def keep_drc_reports(score_dir, evals_dir, eid):
     return kept
 
 
+RAILS_SCRIPT = "tools/haslamres/rails_board.py"
+
+
+def rails_recipe(harness, haslam, kicad):
+    """The rail-physics evaluator's recipe (haslam.excite.evaluate through rails_board.py), None for a harness from
+    before rails_board.py. Its id is the content of the code that measures and judges: haslam/src (the evaluator and
+    its priors, including the limits it applies) and the script (the extraction and the pass/fail), as for physics."""
+    try:
+        script = tree_ids(harness, [RAILS_SCRIPT])[RAILS_SCRIPT]
+    except (subprocess.CalledProcessError, SystemExit, RuntimeError):
+        return None
+    return dict(type="haslam-rails", kicad=kicad,
+                measure="haslam.excite.evaluate (defaults: pitch 0.25 mm, nsub 2, 16 corners, seed 0, cells) + "
+                        "haslam.intent status --no-advice; limit checks at the typical point (u > 1 fails); "
+                        "no HASLAM_* settings, HASLAM_CELL_WINDOW_GB=0 (cell windows at CELL_PITCH, whatever is free)",
+                code=dict(haslam=tree_ids(haslam, ["haslam/src"])["haslam/src"], script=script))
+
+
 def evaluators_for(harness, haslam, kicad):
     """The DRC scorer and routed-physics evaluator a job at these commits applies, registered."""
     drc = dict(type="haslambench-drc", kicad=kicad, code=tree_ids(harness, SCORER_PATHS))
     phys = dict(type="haslam-physics", kicad=kicad, measure="board_physics fills=kicad fidelity=fast, physics_total (cap 5, missing 3)",
                 code=dict(haslam=tree_ids(haslam, ["haslam/src"])["haslam/src"], script=tree_ids(harness, ["tools/haslamres/physics_board.py"])["tools/haslamres/physics_board.py"]))
+    todo = [("drc", drc, dict(harness=harness)), ("physics", phys, dict(haslam=haslam, harness=harness))]
+    rails = rails_recipe(harness, haslam, kicad)
+    if rails is not None:
+        todo.append(("rails", rails, dict(haslam=haslam, harness=harness)))
     out = {}
-    for key, recipe, commits in (("drc", drc, dict(harness=harness)), ("physics", phys, dict(haslam=haslam, harness=harness))):
+    for key, recipe, commits in todo:
         eid = ident(recipe)
         p = STORE / "evaluators" / f"{eid}.json"
         if not p.exists():
@@ -733,6 +755,10 @@ def estimate(row, ms):
     mem = 1.2 + 0.12 * s + 0.3 * heap_gb(s)  # GB, one step at a time; haslamq requeues an overrun with a corrected value
     t = sum(method_timeout(m, row) for m in ms)
     mem *= max([method_cpus(m) for m in ms] + [1])  # parallel restarts each hold a copy of the board
+    # rail physics runs after the methods, one run at a time: the board's measured need (rails_history), when it has one
+    hm, hw = rails_history(row["id"]) if row.get("id") else (None, None)
+    mem = max(mem, hm or 0.0)
+    t += len(ms) * (hw or 0.0)
     return dict(size_mb=round(s, 2), mem=f"{mem:.1f}G", disk=f"{int(100 + 10 * s)}M",
                 timeout=f"{int(min(JOB_TIMEOUT_MAX_S, t + job_overhead_s(s)))}s")
 
@@ -1448,17 +1474,18 @@ def _on_sigterm(*_):
             pass
 
 
-def run_logged(cmd, log, env, timeout):
+def run_logged(cmd, log, env, timeout, limit_as=True):
     """Run cmd with output appended to log, and its progress lines (PROGRESS_RE) also printed as they come, so the
     haslamq job's log says which method and attempt ran even after a SIGKILL; returns (rc, timed_out). In a job being
     stopped (STOP) the step is killed CHILD_GRACE_S after the SIGTERM. The timeout is no later than this job's
-    HASLAM_DEADLINE, which the command inherits less a margin (deadline_env)."""
+    HASLAM_DEADLINE, which the command inherits less a margin (deadline_env). limit_as=False: no AS_LIMIT (a step whose
+    memory the queue sizes from its measured history, rail physics: some boards need more than AS_LIMIT)."""
     env, timeout = deadline_env(env, timeout)
     with open(log, "ab") as f:
         f.write(f"\n$ {' '.join(map(str, cmd))}\n".encode())
         f.flush()
         p = subprocess.Popen([str(x) for x in cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env,
-                             preexec_fn=_limit_as, start_new_session=True)
+                             preexec_fn=_limit_as if limit_as else None, start_new_session=True)
         CHILD.add(p.pid)
 
         def pump():
@@ -1470,7 +1497,7 @@ def run_logged(cmd, log, env, timeout):
                     sys.stdout.flush()
         t = threading.Thread(target=pump, daemon=True)
         t.start()
-        end, rc, to = time.monotonic() + timeout, None, False
+        end, rc, to = (math.inf if timeout is None else time.monotonic() + timeout), None, False
         try:
             while rc is None:
                 try:
@@ -1902,7 +1929,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             bugs.add("physics", "physics_error", phys["error"], signature=f"physics:board:{_normalize(phys['error'])}",
                      traceback=phys.get("traceback"))
 
-    made = []
+    made, measure = [], {}
     for (mid, att), adir in adirs.items():
         m = find_method(mid)
         rb = Bugs(bid)
@@ -1923,7 +1950,74 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         bugs.items = []  # board-level bugs go with the first run written
         if name:
             made.append(name)
+            if f"{mid}.{att}" in boards:
+                measure[name] = (boards[f"{mid}.{att}"], scored_drc(boards[f"{mid}.{att}"]))
+    # rail physics of every run just stored (after the store: a job stopped while measuring keeps its runs, which
+    # `rephysics` measures later); the evaluations go into the stored run folders
+    if measure and evs.get("rails") and not STOP:
+        with Step("rails", steps):
+            rails_step(bid, row, measure, evs["rails"], d, code_dir(haslam).with_name(code_dir(haslam).name + ".venv-haslam"),
+                       task / "route" / "input", ws, log, genv)
     return kept + made
+
+
+def scored_drc(board):
+    """The scorer's DRC report beside a scored board (score/drc.json, or a joint task's score/routing/drc.json), None
+    if there is none: the rail evaluator reads a cell whose loop member it lists as unconnected as open."""
+    p = Path(board).with_name("drc.json")
+    return p if p.exists() else None
+
+
+def rails_input(bid, row):
+    """(--intent, --pintypes) arguments of rails_board.py for a board: the corpus board's own intent file
+    (haslam.intent.facts.sidecar, board.haslam_intent.json) and the schematic's pin types, when present."""
+    out = []
+    intent = CORPUS / row["path"] / "board.haslam_intent.json"
+    if intent.exists():
+        out += ["--intent", intent]
+    pt = board_dir(bid) / "pintypes.json"
+    if pt.exists():
+        out += ["--pintypes", pt]
+    return out
+
+
+def store_rails(run_dir, rid, res, raw, **extra):
+    """A run's rail-physics evaluation: evals/<rid>.json (the summary, under `rails`) and evals/<rid>.eval.json.gz
+    (the raw haslam.excite.evaluate output). Never overwrites."""
+    ev_dir = Path(run_dir) / "evals"
+    if (ev_dir / f"{rid}.json").exists():
+        return False
+    if raw is not None and Path(raw).exists() and not (ev_dir / f"{rid}.eval.json.gz").exists():
+        gz(raw, ev_dir / f"{rid}.eval.json.gz")
+    write_json(ev_dir / f"{rid}.json", dict(schema=SCHEMA, evaluator=rid, run=Path(run_dir).name, at=now(), **extra,
+                                            rails={k: v for k, v in res.items() if k != "traceback"},
+                                            **({"traceback": res["traceback"]} if res.get("traceback") else {})))
+    return True
+
+
+def run_rails(bid, row, boards, rid, script, venv, project, ws, log, env):
+    """rails_board.py on boards {name: (scored board, its DRC report or None)}: (its OUT.json or an error record,
+    raw folder). The step has no timeout of its own and no AS_LIMIT: the job's deadline bounds it, and the queue
+    sizes its memory from the board's measured history (rails_history)."""
+    raw, out = ws / f"rails-{rid[:8]}", ws / f"rails-{rid[:8]}.json"
+    proj = [] if not (Path(project) / "board.kicad_pro").exists() else ["--project", project]
+    rc, to = run_logged([venv / "bin" / "python", script,
+                         *[x for n, (b, _) in boards.items() for x in ("--board", f"{n}={b}")],
+                         *[x for n, (_, dr) in boards.items() if dr for x in ("--drc", f"{n}={dr}")],
+                         "--raw", raw, "--out", out, *proj, *rails_input(bid, row)], log, env, None, limit_as=False)
+    return (read_json(out) or dict(error=f"rails step {'stopped' if to else f'failed rc={rc}'}", log=tail(log, 30))), raw
+
+
+def rails_step(bid, row, measure, rid, harness_dir, venv, project, ws, log, env):
+    """Rail physics of the runs a job just stored ({run name: (scored board, DRC report)})."""
+    script = harness_dir / RAILS_SCRIPT
+    res, raw = run_rails(bid, row, measure, rid, script, venv, project, ws, log, env)
+    if STOP:          # stopped while measuring: the runs stay unmeasured (rephysics measures them), no error stored
+        return
+    for name in measure:
+        r = (res.get("boards") or {}).get(name) or dict(error=res.get("error") or "no result")
+        store_rails(board_dir(bid) / "runs" / name, rid, r, raw / f"{name}.eval.json",
+                    requirements=res.get("requirements"), intent=res.get("intent"), pintypes=res.get("pintypes"))
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):
@@ -2238,6 +2332,25 @@ def physics_valued(ph):
     return round(sum(min(PHYSICS_U_CAP, max(0.0, float(u))) for u in us), 4), len(us)
 
 
+# rail physics in results.csv (rails_board.py's summary; lower is better for every value). rail_fail: the rail limit
+# checks that fail at the typical point (drops, the hottest track's rise, copper loss, rails the copper leaves open);
+# limit_fail adds part junctions; *_assumed: those resting on a prior the evaluator asks about
+RAILS_COLUMNS = (("rail_W", "rail_W"), ("return_W", "return_W"), ("rail_copper_W", "copper_W"),
+                 ("rail_copper_ac_W", "copper_ac_W"), ("rail_drop_sum_V", "drop_sum_V"), ("rail_drop_max_V", "drop_max_V"),
+                 ("rail_drop_max_u", "drop_max_u"), ("rail_heat_K", "heat_track_K"), ("rail_heat_u", "heat_track_u"),
+                 ("rail_tj_max_C", "tj_max_C"), ("rail_fail", "rail_fail"), ("rail_junction_fail", "junction_fail"),
+                 ("rail_limit_fail", "limit_fail"), ("rail_fail_assumed", "limit_fail_assumed"),
+                 ("rail_fail_worst", "limit_fail_worst"), ("rail_unknown", "limit_unknown"), ("rail_checks", "n_checks"),
+                 ("rail_dc_band", "dc_band"), ("rail_mW_eq", "mW_eq"))
+
+
+def rails_columns(rl):
+    """The results.csv columns of a run's rail-physics summary ({} or an error: every column None, rail_error set)."""
+    ok = bool(rl) and not rl.get("error")
+    return {c: (rl.get(k) if ok else None) for c, k in RAILS_COLUMNS} | dict(rail_error=(rl or {}).get("error"),
+                                                                             rails_scored=ok)
+
+
 MFG_COLUMNS = ("ca_short_per_m_pours", "width_at_class_min", "copper_pair_diff_pp", "copper_flag", "vip_small_signal",
                "fab_class_jlcpcb", "phantom_share", "exp_breakout_40um", "acute_per_m")
 
@@ -2262,6 +2375,7 @@ def run_view(bid, d, r, evs, human_phys=None):
         s = dict(pr, valid=bool(s.get("valid") and pr.get("valid")), legal=s.get("legal"),
                  clean=bool(pr.get("clean") and s.get("legal")))
     ph = ((ed.get(evs.get("physics")) or {}).get("physics")) or {}
+    rl = ((ed.get(evs.get("rails")) or {}).get("rails")) or {}
     mfg = mfg_of(ed)
     meta = r.get("adapter_meta") or {}
     rep = meta.get("router_report") or {}
@@ -2281,6 +2395,7 @@ def run_view(bid, d, r, evs, human_phys=None):
                physics_open=ph.get("n_open"), worst_rail_mohm=ph.get("worst_rail_mohm"), physics_error=ph.get("error"),
                physics_vs_human=None, module_ratio_median=None, scored=bool(s), physics_scored=bool(ph),
                physics_valued_total=None, physics_observations=None, physics_valued_vs_human=None,
+               **rails_columns(rl),
                mfg_refilled=mfg.get("refilled"), **{f"mfg_{c}": mfg.get(c) for c in MFG_COLUMNS})
     if ph and not ph.get("error"):
         row["physics_valued_total"], row["physics_observations"] = physics_valued(ph)
@@ -2497,19 +2612,20 @@ def _exp_rows(e):
                 k = next((x for x in reversed(killed) if x.get("method_id") == m["id"] and x.get("attempt") == att
                           and (tid is None or on_task(bid, x, tid))), None)
                 why = f"killed_{(k.get('incomplete') or {}).get('reason') or 'signal'}" if k else "prepare_failed" if prepare_failed(e, bid) else "not_run"
-                r, use = dict(method_name=label, method_id=m["id"], run=None, attempt=att, task_id=tid, status=why), dict(drc=None, physics=None)
+                r, use = dict(method_name=label, method_id=m["id"], run=None, attempt=att, task_id=tid, status=why), dict(drc=None, physics=None, rails=None)
                 v = run_view(bid, None, r, use)
             else:
                 meta = meta or (task_meta(bid, r["task_id"]) or {}).get("record") or {}
                 ed = evals_of(d)
-                use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"])
-                for key, field in (("drc", "score"), ("physics", "physics")):
+                use = dict(evs, drc=evs.get("drc_current") or evs["drc"], physics=evs.get("physics_current") or evs["physics"],
+                           rails=evs.get("rails_current") or evs.get("rails"))
+                for key, field in (("drc", "score"), ("physics", "physics"), ("rails", "rails")):
                     if use[key] not in ed:
                         other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
                         use[key] = other[-1] if other else None
                 v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
             inp = route_drc if route_drc is not None else route_input_drc(e, bid, d and r)
-            v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
+            v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"], evaluator_rails=use.get("rails"),
                      foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
                      kind=_run_kind(r), xc=clean_net_of_input(v, inp), legal_h=legal_vs_human(v, inp),
                      winnable=None if fixed_errors is None else not fixed_errors)
@@ -2726,6 +2842,90 @@ def physics_guard_table(rows, base, names, repos):
         out += ["", "Boards with physics ≥ 10 % worse (first 10 per method, worst first):", "",
                 "| B | board | valued Σu A | valued Σu B | ratio |", "|---|---|---|---|---|"] + worst
     return out + [""]
+
+
+# (column, label, scale): stats.paired rounds to 4 places, so W and V are compared in mW and mV
+RAILS_PAIRED = (("rail_W", "rail copper mW", 1e3), ("return_W", "return copper mW", 1e3),
+                ("rail_drop_sum_V", "drop sum mV", 1e3), ("rail_drop_max_V", "drop max mV", 1e3),
+                ("rail_heat_K", "track rise K", 1.0), ("rail_tj_max_C", "T_j max C", 1.0),
+                ("rail_fail", "rail limit failures", 1.0), ("rail_limit_fail", "limit failures (with junctions)", 1.0))
+
+
+def rails_table(rows, names):
+    """Rail physics per method (attempt 0, ok runs with a rail-physics evaluation): what the rails carry and lose, and
+    how many limit checks fail. Report-only."""
+    if not any(r.get("rails_scored") for r in rows):
+        return []
+    out = ["### Rail physics (haslam.excite.evaluate)", "",
+           "Attempt 0, ok runs with a rail evaluation. Rail / return W: DC copper loss in the rails' / the returns' copper "
+           "(median corner). Drop: rail + ground drop from each rail's source to each load (sum and max over the rail -> "
+           "load pairs, V; max u = the worst drop over its limit). Rise: the hottest track's (IPC-2221, K). Failures: limit "
+           "checks over their limit at the typical point (drops, track rise, copper loss, open rails; junctions apart); "
+           "assumed = resting on a prior the evaluator asks about (stating the fact settles it); worst = over the limit at "
+           "some corner. Lower is better everywhere. Report-only.", "",
+           "| method | boards measured | not measured | boards failing | rail failures (assumed) | junction failures | "
+           "worst-corner failures | unknown | rail W | return W | drop sum V | drop max V | drop max u | rise K | T_j max C | mW_eq |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for n in names:
+        rs = [r for r in rows if r["method"] == n and r["attempt"] == 0]
+        ok = [r for r in rs if r["status"] == "ok" and r.get("rails_scored")]
+        if not rs:
+            continue
+        sm = lambda k: sum(r.get(k) or 0 for r in ok)
+        mean = lambda k: _f(_mean([r.get(k) for r in ok]), 4)
+        out.append(f"| {n} | {len(ok)} | {len(rs) - len(ok)} | {sum(1 for r in ok if r.get('rail_fail'))} | "
+                   f"{sm('rail_fail')} ({sm('rail_fail_assumed')}) | {sm('rail_junction_fail')} | {sm('rail_fail_worst')} | "
+                   f"{sm('rail_unknown')} | {mean('rail_W')} | {mean('return_W')} | {mean('rail_drop_sum_V')} | "
+                   f"{mean('rail_drop_max_V')} | {_f(max([r['rail_drop_max_u'] for r in ok if r.get('rail_drop_max_u') is not None], default=None))} | "
+                   f"{mean('rail_heat_K')} | {mean('rail_tj_max_C')} | {mean('rail_mW_eq')} |")
+    return out + [""]
+
+
+def rails_guard_table(rows, base, names, repos):
+    """Rail physics of each method against `base`, paired as the physics guard is: attempt 0, boards where both arms have
+    an ok run with a rail evaluation; per metric B − A with a 95 % bootstrap CI over repositories and a sign-flip p
+    (haslambench.stats.paired), the mean ratio B/A, and boards worse / better. Flag: more rail limit failures in B
+    while cp1, cpk or completion is better (a completion gain that leaves a rail short of its board's needs).
+    Report-only."""
+    if not any(r.get("rails_scored") for r in rows):
+        return []
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "bench" / "src"))
+    from haslambench import stats
+    by = defaultdict(dict)
+    for r in rows:
+        if r["attempt"] == 0:
+            by[r["method"]][r["board"]] = r
+    out = [f"### Rail physics against {base}", "",
+           "Attempt 0, boards where both arms have an ok run with a rail evaluation. Lower is better. p: sign-flip on "
+           "B − A; CI: 95 % bootstrap over repositories; ratio: mean over boards of B/A (A > 0).", "",
+           "| B | metric | boards | A → B (mean) | B − A, 95 % CI | p | mean ratio B/A | boards worse / better |",
+           "|---|---|---|---|---|---|---|---|"]
+    flags = []
+    for n in names:
+        if n == base or n not in by:
+            continue
+        A, B = by[base], by[n]
+        both = [b for b in sorted(set(A) & set(B)) if all(x["status"] == "ok" and x.get("rails_scored") for x in (A[b], B[b]))]
+        if not both:
+            out.append(f"| {n} | — | 0 | — | — | — | — | — |")
+            continue
+        for key, lab, sc in RAILS_PAIRED:
+            va = {b: sc * float(A[b][key]) for b in both if A[b].get(key) is not None and B[b].get(key) is not None}
+            vb = {b: sc * float(B[b][key]) for b in va}
+            if not va:
+                continue
+            t = stats.paired(va, vb, clusters={b: repos.get(b) or b for b in va})
+            ratio = _mean([vb[b] / va[b] for b in va if va[b] > 0])
+            out.append(f"| {n} | {lab} | {len(va)} | {_f(t['mean_a'], 4)} → {_f(t['mean_b'], 4)} | {_f(t['diff'], 4)} "
+                       f"[{_f(t['ci'][0], 4)}, {_f(t['ci'][1], 4)}] | {_f(t['p'], 4)} | {_f(ratio)} | "
+                       f"{sum(1 for b in va if vb[b] > va[b])} / {sum(1 for b in va if vb[b] < va[b])} |")
+        fa, fb = sum(A[b].get("rail_fail") or 0 for b in both), sum(B[b].get("rail_fail") or 0 for b in both)
+        gained = [k for k, f in (("cp1", lambda r: 1.0 if r.get("clean") else 0.0),
+                                 ("completion", lambda r: r.get("completion") or 0.0))
+                  if (_mean([f(B[b]) for b in both]) or 0) > (_mean([f(A[b]) for b in both]) or 0)]
+        if fb > fa and gained:
+            flags.append(f"**FLAG: {n} has more rail limit failures ({fa} → {fb}) while {', '.join(gained)} is better**")
+    return out + ([""] + flags if flags else []) + [""]
 
 
 def _xc_cell(rs):
@@ -3036,7 +3236,9 @@ def cmd_exp_report(a):
                 "done.**", ""]
     rep += [f"Generated {now()}. Boards with a run: {done} / {total}; prepare failed: {len(fails)}. "
            f"Harness {e['harness']['commit'][:7]} (prepare, human scoring), haslam {e['haslam']['commit'][:7]} (physics), KiCad {e['kicad']}. "
-           f"Evaluators: DRC `{e['evaluators']['drc']}`, physics `{e['evaluators']['physics']}`.", "", "Methods:", ""]
+           f"Evaluators: DRC `{e['evaluators']['drc']}`, physics `{e['evaluators']['physics']}`"
+           + (f", rail physics `{e['evaluators'].get('rails_current') or e['evaluators']['rails']}`"
+              if e['evaluators'].get('rails_current') or e['evaluators'].get('rails') else "") + ".", "", "Methods:", ""]
     for m in ms.values():
         code = "; ".join(f"{k} [{c['commit'][:7]}]({c['link']})" if c.get("link") else f"{k} {c['commit'][:7]} (local)"
                          for k, c in m["code"].items())
@@ -3092,6 +3294,8 @@ def cmd_exp_report(a):
                             {r["board"]: r.get("repo") for r in rows})
         rep += physics_guard_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
                                    {r["board"]: r.get("repo") for r in rows})
+        rep += rails_guard_table([r for r in rows if r["method"] in nonhuman], base, nonhuman,
+                                 {r["board"]: r.get("repo") for r in rows})
     rep += method_table([r for r in rows if r["human_clean"]], names, "Boards whose human layout is DRC-clean")
     for sp in ("A", "B", "C"):
         rep += method_table([r for r in rows if r["split"] == sp], names,
@@ -3099,6 +3303,7 @@ def cmd_exp_report(a):
     for lab, test in (("2 layers", lambda n: n == 2), ("4 layers", lambda n: n == 4), ("6+ layers", lambda n: (n or 0) >= 6)):
         rep += method_table([r for r in rows if test(r["layers"])], names, lab)
     rep += physics_table(rows, names)
+    rep += rails_table(rows, names)
     if getattr(a, "intent", None):
         rep += intent_table(rows, names, a.intent)
     rep += mfg_table(rows, names)
@@ -3160,12 +3365,47 @@ def cmd_exp_timer(a):
 
 
 # ------------------------------------------------------------------ re-evaluation (physics)
-def _rephysics_todo(bid, method_ids, pid):
-    """Runs of these methods on a board that have an output but no evaluation by physics evaluator pid.
-    Place tasks are left out: their routed board is the probe's, which is not stored."""
+def _rephysics_todo(bid, method_ids, pid, rid=None):
+    """Runs of these methods on a board that have an output but no evaluation by physics evaluator pid (or, with rid,
+    none by rail-physics evaluator rid). Place tasks are left out: their routed board is the probe's, which is not
+    stored."""
     return [(d, r) for d, r in board_runs(bid) if r["method_id"] in method_ids and r.get("status") == "ok"
-            and (d / "output.kicad_pcb.gz").exists() and not (d / "evals" / f"{pid}.json").exists()
-            and _run_kind(r) not in PLACE_KINDS]
+            and (d / "output.kicad_pcb.gz").exists() and _run_kind(r) not in PLACE_KINDS
+            and (not (d / "evals" / f"{pid}.json").exists() or (rid and not (d / "evals" / f"{rid}.json").exists()))]
+
+
+def run_drc_report(d, dst):
+    """The run's newest kept DRC report (keep_drc_reports: <eid>.drc.json.gz, or a joint task's routing report),
+    decompressed to dst; None when it has none. The rail evaluator reads the scorer's unconnected items from it."""
+    best = None
+    for eid, ev in evals_of(d).items():
+        if (ev or {}).get("score") is None:
+            continue
+        for tag in ("drc", "routing-drc"):
+            p = Path(d) / "evals" / f"{eid}.{tag}.json.gz"
+            if p.exists() and (best is None or (ev.get("at") or "") > best[0]):
+                best = (ev.get("at") or "", p)
+    if best is None:
+        return None
+    Path(dst).parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(best[1], "rb") as fi, open(dst, "wb") as fo:
+        shutil.copyfileobj(fi, fo)
+    return Path(dst)
+
+
+def rails_history(bid):
+    """(memory GB, wall s) the board's rail physics has measured so far: the median peak RSS of its stored rail
+    evaluations (haslamq grows a job past its grant, so the typical need is declared, not the worst) and the longest
+    wall time; (None, None) before any. Read from the store's evaluations of every run on the board."""
+    peaks, walls = [], []
+    for d, _ in board_runs(bid):
+        for ev in evals_of(d).values():
+            r = (ev or {}).get("rails") or {}
+            if r.get("peak_rss_gb") is not None:
+                peaks.append(float(r["peak_rss_gb"]))
+            if r.get("wall_s") is not None:
+                walls.append(float(r["wall_s"]))
+    return (statistics.median(peaks) if peaks else None), (max(walls) if walls else None)
 
 
 _KINDS = {}
@@ -3238,7 +3478,8 @@ def cmd_rephysics_submit(a):
             raise SystemExit(f"{c[:7]} is on no remote branch: push it first")
     ensure_harness(harness)
     ensure_harness(haslam, haslam=True)
-    pid = evaluators_for(harness, haslam, e["kicad"])["physics"]
+    evs_new = evaluators_for(harness, haslam, e["kicad"])
+    pid, rid = evs_new["physics"], evs_new.get("rails")
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     mids = {m["id"] for m in e["methods"]} | ({human["id"]} if human else set())
     rows = corpus_rows()
@@ -3256,13 +3497,21 @@ def cmd_rephysics_submit(a):
     for bid in boards:
         if f"rephysics-{a.name}:{bid}" in pending:
             continue  # already queued or running
-        if bid not in rows or missing(e, bid) or not _rephysics_todo(bid, mids, pid):
+        todo = _rephysics_todo(bid, mids, pid, rid) if bid in rows and not missing(e, bid) else []
+        if not todo:
             continue  # not finished by the experiment yet, or nothing left to measure
         sz = board_size_mb(rows[bid])
+        mem, t = 1.5 + 0.15 * sz, 1800 + 300 * sz
+        if rid and any(not (d / "evals" / f"{rid}.json").exists() for d, _ in todo):
+            # rail physics: its memory from the board's measured history (rails_history), else the size estimate. Its
+            # time is not known before it ran (2.5 to 22 h for one board's layouts); the timeout only guards a hang
+            # (frozen time does not count), so the queue's longest
+            mem = max(mem, rails_history(bid)[0] or 0.0)
+            t = JOB_TIMEOUT_MAX_S
         jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rephysics-job", "--board", bid,
                                          "--harness", harness, "--haslam", haslam, "--methods", ",".join(sorted(mids))]),
-                         name=f"rephysics-{a.name}:{bid}", cpus=2, mem=f"{1.5 + 0.15 * sz:.1f}G", disk=f"{int(100 + 8 * sz)}M",
-                         timeout=f"{int(min(12 * 3600, 1800 + 300 * sz))}s", prio=a.prio))
+                         name=f"rephysics-{a.name}:{bid}", cpus=2, mem=f"{mem:.1f}G", disk=f"{int(100 + 8 * sz)}M",
+                         timeout=f"{int(min(JOB_TIMEOUT_MAX_S, t))}s", prio=a.prio))
         if a.limit and len(jobs) >= a.limit:
             break
     ev = dict(e["evaluators"])
@@ -3271,11 +3520,16 @@ def cmd_rephysics_submit(a):
         if pid not in ev["physics_history"]:
             ev["physics_history"].append(pid)
         ev["physics_current"] = pid  # reports use it; runs without it yet fall back to their older evaluation
+    if rid and ev.get("rails_current") != rid and not a.dry_run:
+        ev["rails_history"] = list(dict.fromkeys((ev.get("rails_history") or ([ev["rails"]] if ev.get("rails") else [])) + [rid]))
+        ev["rails_current"] = rid
+    if ev != e["evaluators"] and not a.dry_run:
         e["evaluators"] = ev
         save_exp(a, e)
     f = exp_dir(a.name) / f"rephysics-{datetime.now().strftime('%Y%m%dT%H%M%S')}.jsonl"
     f.write_text("".join(json.dumps(j) + "\n" for j in jobs))
-    print(f"physics evaluator {pid} (harness {harness[:7]}, haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
+    print(f"physics evaluator {pid}, rail physics {rid or '(none: harness before rails_board.py)'} (harness {harness[:7]}, "
+          f"haslam {haslam[:7]}): {len(jobs)} board jobs -> {f}")
     if jobs and not a.dry_run:
         subprocess.run(["haslamq", "submit", "--jobs", str(f), "--owner", f"rephysics-{a.name}", "--tag", f"rephysics-{a.name}",
                         "--live", "--class", "batch", "--cwd", str(cd), "--retries", "1"], check=True)
@@ -3284,8 +3538,9 @@ def cmd_rephysics_submit(a):
 def cmd_rephysics_job(a):
     bid = a.board
     row = corpus_rows()[bid]
-    pid = evaluators_for(a.harness, a.haslam, kicad_version())["physics"]
-    todo = _rephysics_todo(bid, set(a.methods.split(",")), pid)
+    evs_new = evaluators_for(a.harness, a.haslam, kicad_version())
+    pid, rid = evs_new["physics"], evs_new.get("rails")
+    todo = _rephysics_todo(bid, set(a.methods.split(",")), pid, rid)
     if not todo:
         print(f"{bid}: nothing to measure")
         return 0
@@ -3301,7 +3556,7 @@ def cmd_rephysics_job(a):
     cd = code_dir(a.harness)
     kv = code_dir(a.haslam).with_name(code_dir(a.haslam).name + ".venv-haslam")
     pt = board_dir(bid) / "pintypes.json"
-    written = 0
+    written = written_r = 0
     rebuild_errors = []
     groups = defaultdict(list)
     for d, r in todo:  # a method's runs are rebuilt by the harness that scored them; the human layout by this job's
@@ -3338,13 +3593,33 @@ def cmd_rephysics_job(a):
                 rebuild_errors.append(f"{r['run']}: {got['error']}")
         if not boards:
             continue
+        need_p = [(d, r) for d, r in measured if not (d / "evals" / f"{pid}.json").exists()]
+        need_r = [(d, r) for d, r in measured if rid and not (d / "evals" / f"{rid}.json").exists()]
+        if need_r:
+            # rail physics of each rebuilt board once (every human run shares the reference's), with the scorer's DRC
+            # report the run kept
+            rb_boards = {}
+            for d, r in need_r:
+                k = key[r["run"]]
+                if k not in rb_boards:
+                    rb_boards[k] = (boards[k], run_drc_report(d, ws / "drc" / k / "drc.json"))
+            res, raw = run_rails(bid, row, rb_boards, rid, cd / RAILS_SCRIPT, kv, Path(man["input"]).parent, ws, log, env)
+            for d, r in ([] if STOP else need_r):     # stopped: left unmeasured for the retry, no error stored
+                rr = (res.get("boards") or {}).get(key[r["run"]]) or dict(error=res.get("error") or "no result")
+                if store_rails(d, rid, rr, raw / f"{key[r['run']]}.eval.json", rescored=True, rebuilt_with=hc,
+                               **({"human_from": "board"} if _is_reference(r) else {}),
+                               requirements=res.get("requirements"), intent=res.get("intent"), pintypes=res.get("pintypes")):
+                    written_r += 1
+        boards = {key[r["run"]]: boards[key[r["run"]]] for _, r in need_p}
+        if not boards:
+            continue
         pout = ws / f"physics-{hc[:8]}.json"
         pb = cd / "tools" / "haslamres" / "physics_board.py"
         run_logged([kv / "bin" / "python", pb, "--input", man["input"],
                     *[x for n, p in boards.items() for x in ("--board", f"{n}={p}")], "--out", pout,
                     *_pintypes_args(pb, pt)], log, env, timeout=int(1800 + 120 * size))
         phys = read_json(pout) or dict(error="physics step failed", log=tail(log, 30))
-        for d, r in measured:
+        for d, r in need_p:
             ph = (phys.get("boards") or {}).get(key[r["run"]]) or dict(error=phys.get("error") or "no result")
             write_json(d / "evals" / f"{pid}.json", dict(
                 schema=SCHEMA, evaluator=pid, run=r["run"], at=now(), rescored=True, rebuilt_with=hc,
@@ -3352,11 +3627,11 @@ def cmd_rephysics_job(a):
                 pintypes=phys.get("pintypes"), physics={k: v for k, v in ph.items() if k != "traceback"},
                 **({"traceback": ph["traceback"]} if ph.get("traceback") else {})))
             written += 1
-    print(f"{bid}: {written} physics evaluation(s) by {pid}", flush=True)
+    print(f"{bid}: {written} physics evaluation(s) by {pid}" + (f", {written_r} rail-physics by {rid}" if rid else ""), flush=True)
     for x in rebuild_errors:
         print(f"{bid}: rebuild failed: {x}", flush=True)
     shutil.rmtree(ws / "w", ignore_errors=True)
-    if not written and rebuild_errors:     # exit 0 here reads as "done" to the queue, with nothing measured
+    if not written and not written_r and rebuild_errors:     # exit 0 here reads as "done" to the queue, with nothing measured
         print(f"{bid}: no run could be rebuilt; no physics evaluation written", flush=True)
         return 1
     return 0
