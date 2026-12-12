@@ -570,6 +570,8 @@ def _graph(allowed, cost=None):
             w.append(c * 0.5 * (ca + cb))
     r, cc, ww = np.concatenate(rows), np.concatenate(cols), np.concatenate(w)
     n = len(flat)
+    # Store both directions. Dijkstra can then use directed=True to skip
+    # building and traversing a redundant transpose for every candidate.
     G = coo_matrix((np.concatenate([ww, ww]), (np.concatenate([r, cc]), np.concatenate([cc, r]))), shape=(n, n)).tocsr()
     return G, flat, idx
 
@@ -584,7 +586,7 @@ def _geodesic(allowed, sources):
     src = src[src >= 0]
     if len(src) == 0:
         return d
-    dist = dijkstra(G, directed=False, indices=src, min_only=True)
+    dist = dijkstra(G, directed=True, indices=src, min_only=True)
     d.ravel()[flat] = dist
     return d
 
@@ -598,7 +600,7 @@ def _route(allowed, tree, target):
     src = src[src >= 0]
     if len(src) == 0:
         return None
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     tg = idx[target]
     tg = tg[tg >= 0]
     if len(tg) == 0 or not np.isfinite(dist[tg]).any():
@@ -627,7 +629,7 @@ def _route_many(allowed, tree, targets):
     src = src[src >= 0]
     if len(src) == 0:
         return [None] * len(targets)
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     out = []
     for t in targets:
         tg = idx[t]
@@ -661,7 +663,7 @@ def _route_cost(allowed, tree, targets, cost):
     src = src[src >= 0]
     if len(src) == 0:
         return [None] * len(targets)
-    dist, pred, _srcs = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _srcs = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     out = []
     for t in targets:
         tg = idx[t]
@@ -1430,7 +1432,7 @@ def _route_pts(allowed, tree, target):
     tg = tg[tg >= 0]
     if len(src) == 0 or len(tg) == 0:
         return None
-    dist, pred, _s = dijkstra(G, directed=False, indices=src, min_only=True, return_predecessors=True)
+    dist, pred, _s = dijkstra(G, directed=True, indices=src, min_only=True, return_predecessors=True)
     if not np.isfinite(dist[tg]).any():
         return None
     k = tg[np.argmin(dist[tg])]

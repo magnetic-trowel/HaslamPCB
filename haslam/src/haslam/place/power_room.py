@@ -519,7 +519,7 @@ class Mover:
 
 
 # --------------------------------------------------------------------------------------------- partners
-def _approach(ctx, poses, end, u, pad_geom, net, obst, length):
+def _approach(ctx, poses, end, u, pad_geom, net, obst, length, own=()):
     """Approach cost from a pin's escape point to a pad: segment length + W_BLOCKED x its length in `obst`."""
     e = (end[0] + u[0] * length, end[1] + u[1] * length)
     q = pad_geom.centroid
@@ -527,7 +527,32 @@ def _approach(ctx, poses, end, u, pad_geom, net, obst, length):
     seg = seg.difference(pad_geom)
     if seg.is_empty:
         return 0.0
-    blocked = seg.intersection(obst).length if obst is not None else 0.0
+    # Intersect only obstacles along this escape. Union clipped intervals to
+    # count overlaps between the moving and stationary geometry once.
+    if isinstance(obst, shapely.STRtree):
+        hits = obst.geometries.take(obst.query(seg, predicate="intersects"))
+        cuts = [seg.intersection(g) for g in hits]
+        cuts.extend(seg.intersection(g) for g in own if seg.intersects(g))
+        # GEOS clips independently and can leave nearly collinear pieces
+        # separated by roundoff. Merge their 1-D projections on the segment.
+        dx, dy = q.x - e[0], q.y - e[1]
+        norm = math.hypot(dx, dy)
+        if not norm:
+            return 0.0
+        ux, uy = dx / norm, dy / norm
+        intervals = []
+        for piece in shapely.get_parts(cuts):
+            if piece.is_empty or piece.length == 0:
+                continue
+            xy = shapely.get_coordinates(piece)
+            pos = (xy[:, 0] - e[0]) * ux + (xy[:, 1] - e[1]) * uy
+            intervals.append((pos.min(), pos.max()))
+        blocked = right = 0.0
+        for lo, hi in sorted(intervals):
+            blocked += max(0.0, hi - max(lo, right))
+            right = max(right, hi)
+    else:
+        blocked = seg.intersection(obst).length if obst is not None else 0.0
     return seg.length + W_BLOCKED * blocked
 
 
@@ -564,8 +589,7 @@ def face_partners(ctx, mover, radius=15.0, step=0.25, length=ESCAPE_LEN, w_disp=
                 obs += [geom.buffer(g) for q, geom in pp if q.net != net]
                 if r != ref and not any(q.net == net for q, _ in pp):
                     obs.append(mover.cy[r])
-            ob = unary_union(obs)
-            shapely.prepare(ob)
+            ob = shapely.STRtree(obs)
             static.append((ref, p, net, u, end, g, ob))
 
         def cost_at(pose):
@@ -576,13 +600,14 @@ def face_partners(ctx, mover, radius=15.0, step=0.25, length=ESCAPE_LEN, w_disp=
                 if not mine:
                     return math.inf
                 own = [geom.buffer(g) for q, geom in pads2 if q.net != net]
-                obu = ob.union(unary_union(own)) if own else ob
-                tot += min(_approach(ctx, mover.poses, end, u, m, net, obu, length) for m in mine)
+                tot += min(_approach(ctx, mover.poses, end, u, m, net, ob, length, own) for m in mine)
             return tot
         cur = mover.poses[r2]
         c0 = cost_at(cur)
         n = int(round(radius / step))
         cands = []
+        outline = ctx.outline.buffer(1e-6)
+        shapely.prepare(outline)
         for rot in (0.0, 90.0, 180.0, 270.0):
             for i in range(-n, n + 1):
                 for j in range(-n, n + 1):
@@ -591,7 +616,7 @@ def face_partners(ctx, mover, radius=15.0, step=0.25, length=ESCAPE_LEN, w_disp=
                         continue
                     pose = (cur[0] + i * step, cur[1] + j * step, rot, cur[3])
                     cy = ctx.courtyard(r2, pose)
-                    if not ctx.outline.buffer(1e-6).contains(cy):
+                    if not outline.contains(cy):
                         continue
                     cands.append((pose, d))
         scored = []
@@ -606,8 +631,9 @@ def face_partners(ctx, mover, radius=15.0, step=0.25, length=ESCAPE_LEN, w_disp=
         top = [dict(cost=round(cc, 2), d=round(d, 2), pose=[round(v, 2) if isinstance(v, float) else v for v in pose])
                for _t, cc, d, pose in scored[:5]]
         for tot, cc, d, pose in scored:
+            # Sorted by cost plus displacement. A later pose may still qualify.
             if cc > 0.8 * c0 or c0 - cc < 1.0:
-                break
+                continue
             # parts the new courtyard lands on: each moved by the minimal legal step, the partner at its new pose
             cy = ctx.courtyard(r2, pose)
             hit = [r for r, g in mover.cy.items() if r != r2 and g.intersects(cy) and g.intersection(cy).area > 1e-5]

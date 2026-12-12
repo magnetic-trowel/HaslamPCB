@@ -110,9 +110,8 @@ def main(argv=None):
     ap.add_argument("--report")
     ap.add_argument("--optimization", help="PowerCopper JSON limits and objective for planning and finishing")
     ap.add_argument("--time", type=float, default=0,
-                    help="the run's whole budget in seconds on haslam.budget's clock (counted work under "
-                         "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
-                         "per part")
+                    help="minimum planned budget on haslam.budget's clock. Zero uses the board-size estimate. "
+                         "Use --budget-x to scale that estimate. Synthesis and overruns can extend wall time.")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
@@ -138,6 +137,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.fanout_checkpoint != "off" and a.finish not in ("bridge", "negotiate+bridge"):
         ap.error("--fanout-checkpoint requires a bridge finishing mode")
+    if a.time and a.outline == "fixed":
+        estimate = need_plan(a.board, finish=a.finish, x=a.budget_x)["total_s"]
+        if estimate > a.time:
+            print(f"Planned budget {estimate:.1f}s exceeds the {a.time:g}s minimum. "
+                  f"Use --budget-x {a.budget_x*a.time/estimate:.6g} to target that duration.", flush=True)
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)

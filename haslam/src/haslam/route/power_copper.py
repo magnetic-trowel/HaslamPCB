@@ -464,7 +464,13 @@ def branch_currents(net, tracks, vias, pads, fills, inj, link=1e6, stats=None):
     for tok, _g, _l, k in pad_nodes:
         b[k] = inj.get(tok, 0.0)
     _nc, comp = connected_components(L, directed=False)
-    for c in set(comp[b != 0]):
+    active = set(comp[b != 0])
+    if stats is not None and stats.get("check_flow"):
+        # Balancing isolated pieces below can turn a disconnected source
+        # and load into two zero-current islands. That is no loss estimate.
+        stats["complete_flow"] = (len(active) == 1 and b.min() < 0 < b.max()
+                                  and abs(b.sum()) <= 1e-6 * abs(b).sum())
+    for c in active:
         m = (comp == c) & (b != 0)
         b[m] -= b[comp == c].sum() / m.sum()
     V = SPL.spsolve(L + SP.identity(n, format="csc") * 1e-9, b)
@@ -1279,9 +1285,12 @@ class PowerCopper:
             known = {"intent", "part_table"}
             if any(not (src.get(tok) or set()) <= known for tok, _g, _l in pads.get(net, []) if tok in src):
                 continue                 # a load on this net rests on a prior: widen it as before
-            st = {}
+            st = {"check_flow": True}
             branch_currents(net, self.board.tracks, vias, pads.get(net, []), self.fills.get(net) or {}, inj, stats=st)
-            w = st.get("loss_sq", 0.0) * r_sq
+            if not st.get("complete_flow") or "loss_sq" not in st:
+                self.stats.setdefault("unresolved_flow", []).append(net)
+                continue
+            w = st["loss_sq"] * r_sq
             if w < thr:
                 self._quiet[net] = w
         if self._quiet:
