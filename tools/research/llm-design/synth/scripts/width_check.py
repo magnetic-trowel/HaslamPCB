@@ -325,7 +325,7 @@ def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=M
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
-          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None):
+          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None, optimization=None):
     if frequencies is not None and (not isinstance(frequencies,dict) or any(
             type(hz) not in (float,int) or not math.isfinite(hz) or hz<0 for hz in frequencies.values())):
         raise ValueError("frequency map must give finite nonnegative Hz by net")
@@ -341,7 +341,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         nl = netlist_with_estimates(board_path, nl, intent, rise, MARGIN if margin is None else margin, copper_from)
     imax = {n["name"]: float(n["i_max"]) for n in nl["nets"] if n.get("i_max")}
     nl_nets = {n["name"]: n for n in nl["nets"]}
-    pc = P.PowerCopper(board_path, {}, log=lambda *a, **k: None)
+    pc = P.PowerCopper(board_path, {"optimization": optimization} if optimization else {}, log=lambda *a, **k: None)
     if law is None:
         from haslam.route.critical_physics import heat_law
         law = heat_law()
@@ -394,7 +394,10 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
         if not mine and not pc.fills.get(net) and net not in specs:
-            continue
+            # A declared rail between distinct terminals must remain visible
+            # to the regression gate even before the first track is routed.
+            if len({tok for tok, _, _ in pads[net]}) < 2 or nl_nets[net].get("tier", "declared") != "declared":
+                continue
         tokens = {tk for tk, _g, _l in pads[net]}
         inj = {k: v for k, v in inj_all.items() if k in tokens}
         inj.update({k: float(v) for k, v in (extra.get(net) or {}).items()})
@@ -524,12 +527,13 @@ def main(argv=None):
                                           "(the human layout of a router's output); default the board itself")
     ap.add_argument("--no-estimate", action="store_true",
                     help="judge only the netlist's nets with an i_max (no net_current estimates for the rest)")
+    ap.add_argument("--optimization", help="Additional PowerCopper policy JSON")
     ap.add_argument("--frequency-hz", type=json.loads, help='per-net RMS sine frequencies, e.g. \'{"VIN":400,"PGND":400}\'')
     ap.add_argument("--json")
     a = ap.parse_args(argv)
     inj = json.loads(Path(a.injections).read_text()) if a.injections else None
     res = check(a.board, a.netlist, a.rise, a.neck, a.stub, a.basis, inj, a.verdict, a.heat_law, a.drop_split,
-                a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from, a.frequency_hz)
+                a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from, a.frequency_hz, a.optimization)
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
     for net, r in sorted(res["nets"].items(), key=lambda kv: (kv[1]["verdict"] != "fail", kv[0])):

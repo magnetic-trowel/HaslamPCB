@@ -1949,6 +1949,21 @@ class _Planner:
         used = np.bincount(self.g.grp, weights=self.pn, minlength=self.g.G) > 0
         return np.where(used, np.maximum(0.0, self.load - self.g.gcap), 0.0)
 
+    def widening_room(self):
+        """Extra mm per capacity group. Use the actual crossings, including repeated passes."""
+        room = {}
+        for band, raw in zip(self.bands, self._raw):
+            ns = self.d.nets[band.net]
+            if raw is None or ns.plane:
+                continue
+            extra = max(ns.width if ns.power_limits else 0., ns.reserve_mm) - band.width
+            if extra > 1e-9:
+                for leg in raw[0]:
+                    for p, _, _ in leg[1]:
+                        group = self.g.grp[p]
+                        room[group] = room.get(group, 0.) + extra
+        return room
+
     def reported(self, p):
         """(length, load) of portal p for Plan.portals: a chain member gets its share of the chain's figures."""
         g = self.g
@@ -3284,6 +3299,14 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     mem_out["legal"] = getattr(pl, "legal_out", {})
     figures = [pl.reported(p) for p in range(g.P)]
     gaps = pl.physical_gaps(figures)
+    room = pl.widening_room()
+    reserve = {}
+    if room:
+        # Reuse the physical-gap deduplication so parallel sections get only one vote.
+        expanded = [(ln, ld + room.get(g.grp[p], 0.) * g.gshare[p]) for p, (ln, ld) in enumerate(figures)]
+        capped = pl.physical_gaps(expanded)["capped"]
+        reserve = {p: float(ld - figures[p][1]) for p, (_, ld) in enumerate(expanded)
+                   if p not in capped and ld > figures[p][1]}
     portals = []
     for li, L in enumerate(g.layers):
         M = g.meshes[li]
@@ -3293,7 +3316,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             if p in gaps["capped"]:
                 ld = min(ld, ln)          # a parallel cross-section of a gap counted once (at its worst portal)
             portals.append(Portal(L, (float(M.pa[j, 0]), float(M.pa[j, 1])), (float(M.pb[j, 0]), float(M.pb[j, 1])),
-                                  int(M.owner_a[j]), int(M.owner_b[j]), ln, ld))
+                                  int(M.owner_a[j]), int(M.owner_b[j]), ln, ld, reserve.get(p, 0.)))
     out = Plan(portals=portals, bands=bands, meshes=pl.meshes)
     out.overfull = lambda _g=gaps["list"]: [dict(x) for x in _g]
     # model.Plan has no diagnostics or memory field yet: carried as attributes, read by summary() and plan()

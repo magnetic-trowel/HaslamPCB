@@ -117,6 +117,7 @@ class NetSpec:
     copper_mm: float = 0.035
     seed_width: float = 0.
     marginal_cost: float = 0.  # policy cost of an extra mm at target width, a planning tie-break
+    reserve_mm: float = 0.0  # placement demand only, never a routing minimum
 
 
 @dataclass
@@ -179,6 +180,7 @@ class Portal:
     owner_b: int
     length: float            # usable width, mm: clearances to both walls already taken off
     load: float = 0.0        # sum over bands through it of (width + clearance), mm
+    reserve_mm: float = 0.0  # extra room for later current-sized widening
 
     @property
     def over(self):

@@ -289,3 +289,26 @@ def test_return_path_gate_fails_a_warning_on_a_net_with_a_stated_edge(tmp_path, 
     assert pl.st_physics(c, a) == 0
     st = json.loads(c.status_p.read_text())["physics"]
     assert Path(st["best"]).name == "s2" and st["seeds"]["s1"]["ok"] is False
+
+
+def test_probe_measures_placement_and_reports_router_failure(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    pf = _load("preflight")
+    board = tmp_path / "a.kicad_pcb"
+    board.touch()
+    rows = []
+
+    def fake(cmd, **kwargs):
+        if "place" in cmd:
+            Path(cmd[cmd.index("place") + 2]).touch()
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        return SimpleNamespace(returncode=2, stdout="", stderr="router failed")
+
+    clock = iter([1., 82., 84., 85.])
+    monkeypatch.setattr(pf, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    monkeypatch.setattr(pf, "run", fake)
+    monkeypatch.setattr(pf, "open_connections", lambda *a: 3)
+    monkeypatch.setattr(pf, "rec", lambda *a: rows.append(a))
+    pf.probe(board)
+    assert "81.0 s" in rows[0][2]
+    assert rows[1][:2] == ("probe.route", "FAIL")

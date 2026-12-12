@@ -70,6 +70,14 @@ def checkpoint(output, seed):
                 report["route_settings"] = (route.get("router") or {}).get("report", {}).get("settings")
                 if result["rc"] or not result["board"]:
                     report["status"] = "router_failed"
+                elif report["route"] is None and not diagnosis:
+                    # A short probe may return copper before the router's DRC.
+                    # Measure it before its temporary directory goes away.
+                    routed = io.judge(result["board"])
+                    counts = routed["counts"]
+                    report["route"] = dict(errors=sum(counts.values()), by_type=counts,
+                                           unconnected=routed.get("unconnected_count", len(routed["unconnected"])))
+                    report["route_source"] = "refill_drc"
                 placement = io.judge(result["input"], design=design)
                 pushes = placement["pushes"] + blocked_pushes(design, blocked)
                 report["placement_errors"] = placement["counts"]

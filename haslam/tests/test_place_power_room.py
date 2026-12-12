@@ -65,3 +65,12 @@ def test_escape_grid_prices_unrelated_bodies_only(obd):
     # L301 has pads on SW1 and SW2: free in those boxes, a target of VBAT's and VBUS's
     l301 = next(v for i, v in grid.items() if ref[i] == "L301")
     assert len(l301[2][0]) == 3
+
+
+def test_declared_load_reserves_only_selected_escapes(obd):
+    from haslam.place.problem import Problem
+    p = Problem.build(obd)
+    _, small = PR.escape_grid(p, loads={"VBUS": .001}, declared_only=True)
+    _, large = PR.escape_grid(p, loads={"VBUS": 8.}, declared_only=True)
+    assert not small["boxes"]
+    assert {row["pin"] for row in large["boxes"]} == {"U301.4"}

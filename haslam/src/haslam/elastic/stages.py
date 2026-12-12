@@ -12,7 +12,7 @@ lives in this checkout (haslam.stage), or in another one named by env HASLAM_STA
 subprocess (tools/research/elastic/stage_synth.py of this checkout, with that checkout's haslam/src first on
 PYTHONPATH) and writes the module file; nothing of it is imported here, so the two `haslam` packages never meet.
 Results are cached under HASLAM_STAGE_CACHE (default /var/tmp/$USER/elastic/stages) by a hash of the board, its
-project and intent files, the stage checkout's commit and the arguments.
+project and intent files, the stage checkout's commit and Python sources, and the arguments.
 
 Module spec (JSON; "haslam.module/1" fields where they fit, plus ext "haslam.elastic.stage/1"). Frame: the anchor
 footprint's library frame, front side up (the anchor at (0, 0), rotation 0), mm, y down:
@@ -101,6 +101,12 @@ def _key(board, args, src):
     except Exception:  # noqa: BLE001 - no git: the files' content only
         head = ""
     h.update(head.encode())
+    # Git HEAD misses edits during development and is absent in source
+    # archives. Include imported helpers as well as the stage package.
+    package = Path(src) / "haslam" / "src" / "haslam"
+    for path in sorted(package.rglob("*.py")):
+        h.update(path.relative_to(package).as_posix().encode() + b"\0")
+        h.update(hashlib.sha256(path.read_bytes()).digest())
     h.update(hashlib.sha256(SYNTH.read_bytes()).digest())
     h.update(json.dumps(args, sort_keys=True).encode())
     return h.hexdigest()[:20]

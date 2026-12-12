@@ -14,7 +14,7 @@ FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
-whole drawing locked ('close' bridge) and only if that still falls short re-routes the non-critical copper (full
+whole drawing locked ('close' bridge), trying local repair for 1-4 remaining opens before rerouting (full
 bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
 'none' leaves the draw phase's drawing.
 --fanout-checkpoint: 'end' enables fanout and neckdown in the finishing bridge. 'early' also runs one disposable
@@ -102,6 +102,16 @@ DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified a
 
 
 def main(argv=None):
+    # Keep elapsed wall time separate from the solver's counted-work clock.
+    started = last = time.monotonic()
+    phases = {}
+
+    def mark(phase):
+        nonlocal last
+        now = time.monotonic()
+        phases[phase] = now - last
+        last = now
+
     ap = argparse.ArgumentParser(prog="python -m haslam.elastic", description=__doc__.splitlines()[0])
     ap.add_argument("board")
     ap.add_argument("out")
@@ -110,9 +120,8 @@ def main(argv=None):
     ap.add_argument("--report")
     ap.add_argument("--optimization", help="PowerCopper JSON limits and objective for planning and finishing")
     ap.add_argument("--time", type=float, default=0,
-                    help="the run's whole budget in seconds on haslam.budget's clock (counted work under "
-                         "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
-                         "per part")
+                    help="minimum planned budget on haslam.budget's clock. Zero uses the board-size estimate. "
+                         "Use --budget-x to scale that estimate. Synthesis and overruns can extend wall time.")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
@@ -120,6 +129,9 @@ def main(argv=None):
     ap.add_argument("--finish", default=DEFAULT_FINISH, choices=("negotiate", "bridge", "negotiate+bridge", "none"),
                     help="finish on the final drawing (haslam.elastic.negotiate); default %(default)s")
     ap.add_argument("--bridge-time", type=float, default=None, help="--finish bridge: route.cli --time (work units)")
+    ap.add_argument("--lastmile", action="store_true",
+                    help="negotiate+bridge: between close and full, a last-mile closure (<= 90 s) on a board with 1-4 "
+                         "opens and no errors (opt-in until A/B tested)")
     ap.add_argument("--fanout-checkpoint", choices=("off", "end", "early"), default="off",
                     help="end: enable fanout and neckdown in the finishing bridge; early: also probe once during "
                          "placement and feed blocked exits back into relaxation (charged to the planning budget)")
@@ -138,6 +150,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.fanout_checkpoint != "off" and a.finish not in ("bridge", "negotiate+bridge"):
         ap.error("--fanout-checkpoint requires a bridge finishing mode")
+    if a.time and a.outline == "fixed":
+        estimate = need_plan(a.board, finish=a.finish, x=a.budget_x)["total_s"]
+        if estimate > a.time:
+            print(f"Planned budget {estimate:.1f}s exceeds the {a.time:g}s minimum. "
+                  f"Use --budget-x {a.budget_x*a.time/estimate:.6g} to target that duration.", flush=True)
+    mark("startup")
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)
@@ -145,6 +163,7 @@ def main(argv=None):
         print(f"stages: synthesis failed, running without stage modules: {type(e).__name__}: {str(e)[-300:]}")
         modules, stage_rep = a.modules, dict(error=f"{type(e).__name__}: {str(e)[-300:]}")
     t_syn = time.time() - t_syn
+    mark("modules")
     # ---- outline hook (haslam.elastic.outline): a shrunk board becomes the input of everything below ----------
     outline_rep = None
     if a.outline != "fixed":
@@ -156,6 +175,7 @@ def main(argv=None):
                                                   ground=a.ground, modules=modules, optimization=a.optimization)
         else:
             outline_rep = dict(mode="fixed", source=opts["source"])
+    mark("outline")
     # ---- end outline hook
     design = io.load(a.board, modules=modules, optimization=a.optimization)
     if not a.no_physics:
@@ -173,6 +193,7 @@ def main(argv=None):
         # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
         # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
         clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
+    mark("load_and_physics")
     t0 = time.time()
     checkpoint = None
     if a.fanout_checkpoint == "early":
@@ -182,6 +203,7 @@ def main(argv=None):
                                 needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
                                 checkpoint=checkpoint, score_candidates=a.fanout_checkpoint != "off")
     rep["run_s"] = time.time() - t0
+    mark("loop")
     if a.fanout_checkpoint != "off":
         rep.setdefault("fanout_checkpoint", {})["mode"] = a.fanout_checkpoint
     rep["budget_s"] = T
@@ -200,14 +222,17 @@ def main(argv=None):
     rep["write"] = io.write(design, drawn, a.out)
     if getattr(design, "physics", None):
         rep["physics"] = design.physics.summary(design)
+    mark("write")
     j = None
     if not a.no_judge:
         j = io.judge(a.out, design=design)
         rep["judge"] = dict(unconnected=len(j["unconnected"]), counts=j["counts"])
         print(f"KiCad: {len(j['unconnected'])} unconnected, errors {j['counts']}")
+    mark("judge")
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
         j = bridge_finish(a, design, plan, drawn, modules, rep, j)
+        mark("bridge")
     if a.optimization:
         from . import power
         start = time.time()
@@ -217,13 +242,18 @@ def main(argv=None):
             rep["judge"] = dict(unconnected=len(j["unconnected"]), counts=j["counts"])
         unmet = [n for n, r in rep["power"]["nets"].items() if r["status"] != "pass"]
         print(f"Power {rep['power']['objective']} accepted={rep['power']['accepted']} unmet={unmet}")
-    if a.finish != "none":
+        mark("power")
+    if a.finish != "none" and "plane_audit" not in rep:
         from . import negotiate
         rep["plane_audit"] = _brief(_audit(negotiate, design, a.out))     # the delivered board, plane price
     # ---- end finish hook
-    if a.metrics:
+        mark("plane_audit")
+    if a.metrics and "metrics" not in rep:
         from .grounds import metrics
         rep["metrics"] = metrics.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
+        mark("metrics")
+    rep["wall_by_phase_s"] = phases
+    rep["wall_s"] = last - started
     if a.report:
         with open(a.report, "w") as f:
             json.dump(rep, f, indent=1, default=str)
@@ -235,8 +265,30 @@ def main(argv=None):
         rank=[jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
         stage_s={k: round(v, 1) for k, v in (rep.get("stage_s") or {}).items()}, stops=rep.get("stops"),
         need_plan=rep.get("need_plan"), bridge=(rep.get("bridge") or {}).get("kept") or (rep.get("bridge") or {}).get(
-            "skipped"), seconds=round(rep.get("run_s") or 0.0, 1)), default=str), flush=True)
+            "skipped"), seconds=round(rep["wall_s"], 1), loop_s=round(rep["run_s"], 1)), default=str), flush=True)
     return 0
+
+
+def _return_failures(audit):
+    return {v["net"] for h in audit.get("hazards", []) for v in h.get("victims", [])}
+
+
+def _last_mile(close, seed, seconds):
+    """Keep the bridge artifacts intact. A failed trial must leave full routing available."""
+    from pathlib import Path
+    from haslam.route import bridge, drc
+    start = time.monotonic()
+    result = dict(input=close["input"], budget_s=seconds)
+    try:
+        path = drc.stage_board(close["board"], close["input"], Path(close["input"]).parent / "lastmile")
+        report = bridge.last_mile_only(close["input"], close["board"], path, seed=seed, time_s=seconds)
+        result["final"] = report.get("final")
+        if report.get("final") and report["final"]["unconnected"] < close["rank"][0]:
+            result["board"] = str(path)
+    except Exception as exc:
+        result["error"] = f"{type(exc).__name__}: {exc}"
+    result["seconds"] = round(time.monotonic() - start, 2)
+    return result
 
 
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
@@ -255,33 +307,84 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     au_e = _audit(negotiate, design, a.out)
     m_e = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
     mine = negotiate.rank_key(j, m_e, au_e)
+    # The engine board is already at the destination. When it wins, its
+    # audit and ground solve are final unless the power pass changes copper.
+    def reuse_engine():
+        if not a.optimization:
+            if "error" not in au_e:
+                rep["plane_audit"] = _brief(au_e)
+            if getattr(a, "metrics", False) and not any(k.endswith("_error") for k in m_e):
+                rep["metrics"] = m_e
+
     fanout = a.fanout_checkpoint != "off"
     if a.finish == "negotiate+bridge" and not any(mine[:2] if fanout else mine[:1]):
+        reuse_engine()
         rep["bridge"] = dict(skipped="no opens")
         return j
     t = time.time()
     cands = [dict(name="engine", board=a.out, judge=j, audit=au_e, rank=mine)]
-    tries = (("full", False),) if a.finish == "bridge" else (("close", True), ("full", False))
+    from haslam.route import electrical, repair
+    gate = electrical.Gate(a.board, getattr(design, "power_policy", None))
+    seconds = a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME
+    tries = ["full"] if a.finish == "bridge" else ["close"] + (["lastmile"] if getattr(a, "lastmile", False) else []) + ["full"]
     out = dict(tries={})
-    for tag, keep_all in tries:
-        # each try its own budget: the route's need for this board (split "need"), whatever the stages before took
-        br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed,
-                              time_s=a.bridge_time or getattr(a, "_bridge_s", None) or negotiate.BRIDGE_TIME,
-                              log=print, keep_all=keep_all, tag="bridge" if tag == "full" else tag, fanout=fanout)
+
+    def accepted(c):
+        if c["name"] == "engine":
+            return True
+        trial = out["tries"][c["name"]]
+        if "electrical" not in trial:
+            trial["electrical"] = gate.check(a.out, c["board"])
+        return trial["electrical"]["accepted"]
+
+    for tag in tries:
+        if tag == "lastmile":
+            close = out["tries"]["close"]
+            # Close may introduce opens. Its locked input is a private
+            # copy of the engine drawing, suitable for a closure-only retry.
+            limit = min(seconds, 90.)
+            if not close.get("input") or limit <= repair.LAST_MILE_MIN_S + 5:
+                continue
+            sources = [c for c in cands if not c["rank"][1] and 0 < c["rank"][0] <= 4
+                       and "error" not in c["audit"]]
+            if not sources:
+                continue
+            source = min(sources, key=lambda c: c["rank"])
+            board = close["input"] if source["name"] == "engine" else source["board"]
+            br = _last_mile(dict(input=close["input"], board=board, rank=source["rank"]), a.seed, limit)
+            br["source"] = source["name"]
+        else:
+            br = negotiate.bridge(design, plan, drawn, a.out, seed=a.seed, time_s=seconds,
+                                  log=print, keep_all=tag == "close",
+                                  tag="bridge" if tag == "full" else tag, fanout=fanout)
         out["tries"][tag] = br
         if not br.get("board"):
             continue
-        jb = io.judge(br["board"], design=design)
-        au = _audit(negotiate, design, br["board"])
-        mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
+        try:
+            jb = io.judge(br["board"], design=design)
+            au = _audit(negotiate, design, br["board"])
+            mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
+        except Exception as exc:
+            if tag != "lastmile":
+                raise
+            br["error"] = f"Last-mile verification failed: {exc}"
+            continue
         rk = negotiate.rank_key(jb, mb, au)
         br["rank"], br["audit"] = rk, _brief(au)
         print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "
               f"{len(au.get('hazards') or [])}, rank {rk}")
+        if tag == "lastmile":
+            # A closure can cut a previously healthy net's reference plane.
+            br["new_return_failures"] = sorted(_return_failures(au) - _return_failures(source["audit"]))
+            if rk[1] or au.get("error") or rk[0] >= source["rank"][0] or br["new_return_failures"]:
+                continue
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        if not any(rk[:2] if fanout else rk[:1]):
-            break                       # meets the specification: the full re-route is not needed
-    best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
+        # Delay expensive sheet solves until a candidate could actually win.
+        # meets the specification (as main: opens, and errors only with fanout): the full re-route is not needed
+        if not any(rk[:2] if fanout else rk[:1]) and accepted(cands[-1]):
+            break
+    ranked = reversed(cands) if a.finish == "bridge" else sorted(cands, key=lambda c: c["rank"])
+    best = next(c for c in ranked if accepted(c))
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
                key="opens, errors, plane spend + hot loops (mm), track mm",
                seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)
@@ -293,6 +396,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
               + "; ".join(h["message"] for h in best["audit"]["hazards"][:3]))
     print(f"finish: kept the {best['name']} board, rank {best['rank']}")
     if best["name"] == "engine":
+        reuse_engine()
         return j
     eng = a.out[:-len(".kicad_pcb")] + ".engine.kicad_pcb" if a.out.endswith(".kicad_pcb") else a.out + ".engine"
     shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
