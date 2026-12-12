@@ -383,7 +383,8 @@ def db(restore=False):
     for col, dflt in (("disk_mb", 1024), ("disk_peak_mb", 0), ("grant_mb", 0), ("freezes", 0)):  # upgrade an older database
         if col not in have:
             c.execute(f"ALTER TABLE jobs ADD COLUMN {col} INTEGER DEFAULT {dflt}")
-    for col in ("frozen_s", "frozen_since", "cpu_s", "lost_run_s", "lost_cpu_s", "cpu_wait_s", "cpu_stall_s", "cpu_peak", "squeezed_mb"):
+    for col in ("frozen_s", "frozen_since", "cpu_s", "lost_run_s", "lost_cpu_s", "cpu_wait_s", "cpu_stall_s", "cpu_peak", "squeezed_mb",
+                "pauses", "paused_run_s", "paused_cpu_s"):
         if col not in have:
             c.execute(f"ALTER TABLE jobs ADD COLUMN {col} REAL DEFAULT 0")
     if "pid_start" not in have:     # when the job's process started (host.pid_is)
@@ -528,6 +529,62 @@ def scratchdir(cfg, jid):
 def drop_scratch(cfg, jid):
     import shutil
     shutil.rmtree(scratchdir(cfg, jid), ignore_errors=True)
+
+
+# A job's resume directory (HASLAMQ_RESUME): unlike its scratch it outlives a requeue, and ends with the job. A method
+# that can pause (haslam.elastic.resume, through haslambench) keeps its saved state there and a status.json per run
+# ({pausable, gap_s: seconds between its safe points, save_s: of its last save}). The daemon asks for a pause by writing
+# PAUSE_FILE; a job that then exits PAUSED_RC is requeued with its work kept (Daemon.paused) and resumes.
+PAUSE_FILE = "PAUSE"
+PAUSED_RC = 75
+
+
+def resumedir(jid):
+    """Beside the scratch root (haslamq-resume next to haslamq-scratch), one directory per job."""
+    root = os.path.join(os.path.dirname(scratch_root(config()).rstrip("/")), "haslamq-resume")
+    os.makedirs(root, mode=0o700, exist_ok=True)
+    return os.path.join(root, str(jid))
+
+
+def drop_resume(jid):
+    import shutil
+    shutil.rmtree(resumedir(jid), ignore_errors=True)
+
+
+def pause_status(jid):
+    """(pausable now, seconds a pause takes: the longest gap between safe points plus the last save) from the job's
+    status files; (False, None) when it reports none."""
+    import glob
+    ok, wait = False, None
+    for f in glob.glob(os.path.join(resumedir(jid), "*", "status.json")):
+        try:
+            with open(f) as fh:
+                st = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if st.get("pausable"):
+            ok = True
+            w = float(st.get("gap_s") or 0.0) + float(st.get("save_s") or 0.0)
+            wait = w if wait is None else max(wait, w)
+    return ok, wait
+
+
+def pause_requested(jid):
+    return os.path.exists(os.path.join(resumedir(jid), PAUSE_FILE))
+
+
+def request_pause(jid, why):
+    d = resumedir(jid)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, PAUSE_FILE), "w") as fh:
+        fh.write(why + "\n")
+
+
+def clear_pause(jid):
+    try:
+        os.unlink(os.path.join(resumedir(jid), PAUSE_FILE))
+    except FileNotFoundError:
+        pass
 
 
 STOP_FILE = ".haslamq-stop"   # in a job's scratch dir: why haslamq is stopping it (timeout, cancelled, oom, disk, preempted)

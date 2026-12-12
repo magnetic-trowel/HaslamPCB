@@ -1913,3 +1913,76 @@ def test_down_signals_only_the_daemon_its_heartbeat_names(kq, monkeypatch):
         json.dump({"pid": os.getpid(), "start": proc_start(os.getpid()), "ts": time.time()}, f)
     kq.cmd_down(None)
     assert sent == [os.getpid()]
+
+
+def test_lease_plan_pauses_a_job_that_can_pause_before_requeuing_one_that_loses_its_work(kq):
+    """A job that can pause loses only its save and reload (pause_cost), so it is the one asked to make room, timed
+    or protected or not, while its cost per MB is the least."""
+    cfg = dict(LEASE, lease_hold_frac=0.25, timed_hold_frac=0.5)
+    jobs = [dict(id=1, prio=0, started=10, grant=30000, use=20000, timed=True, invest=4 * 3600.0,
+                 pausable=True, pause_cost=2 * 20.0 * 2, pause_wait=90.0, protected=True),       # 0.004 s/MB
+            dict(id=2, prio=0, started=900, grant=8000, use=6000, timed=True, invest=4 * 100.0)]     # 0.07 s/MB
+    assert kq.lease_plan(jobs, 1000.0, cfg, now=1000.0, buffer=4096.0)["evict"] == 1
+    jobs[0]["pause_cost"] = 4 * 3600.0 * 10                  # a save so slow that requeuing the other is cheaper
+    assert kq.lease_plan(jobs, 1000.0, cfg, now=1000.0, buffer=4096.0)["evict"] == 2
+
+
+PAUSER = r'''
+import json, os, sys, time
+r = os.environ["HASLAMQ_RESUME"]
+sub = os.path.join(r, "run")
+os.makedirs(sub, exist_ok=True)
+state = os.path.join(sub, "state")
+n = int(open(state).read()) if os.path.exists(state) else 0
+print("start at", n, flush=True)
+status = lambda ok: json.dump(dict(pausable=ok, gap_s=0.3, save_s=0.1), open(os.path.join(sub, "status.json"), "w"))
+while n < 8:
+    if os.path.exists(os.path.join(r, "PAUSE")):           # a safe point: save and exit to be resumed
+        open(state, "w").write(str(n))
+        status(False)
+        print("paused at", n, flush=True)
+        sys.exit(75)
+    status(True)
+    time.sleep(0.3)
+    n += 1
+print("done at", n, flush=True)
+'''
+
+
+def test_a_paused_job_is_requeued_with_its_work_and_resumes(kq, tmp_path):
+    import argparse
+    d = kq.Daemon()
+    (tmp_path / "pauser.py").write_text(PAUSER)
+    submit(kq, f"{sys.executable} {tmp_path / 'pauser.py'}", name="p", timeout="1m")
+    log = tmp_path / "jobs" / "1" / "log"
+    res = kq.resumedir(1)
+    drive(kq, d, lambda: states(d)["p"] == "running" and os.path.exists(os.path.join(res, "run", "status.json")))
+    kq.cmd_pause(argparse.Namespace(ids=["1"], owner=None, tag=None, force=True))
+    drive(kq, d, lambda: d.c.execute("SELECT pauses FROM jobs").fetchone()[0] == 1)
+    r = d.c.execute("SELECT * FROM jobs").fetchone()
+    assert r["state"] in ("queued", "running") and r["preempts"] == 0 and r["lost_run_s"] == 0
+    assert r["paused_run_s"] > 0 and r["note"] is None or "paused" in (r["note"] or "")
+    drive(kq, d, lambda: states(d)["p"] == "ok", secs=30)
+    text = joblog(log)
+    k = int(text.split("paused at ")[1].split()[0])
+    assert k > 0 and f"start at {k}" in text and "done at 8" in text     # it went on from where it saved
+    assert not os.path.exists(res)                                          # gone with the job
+
+
+def test_exit_75_without_a_pause_request_is_an_ordinary_failure(kq, tmp_path):
+    d = kq.Daemon()
+    submit(kq, "exit 75", name="x")
+    drive(kq, d, lambda: states(d)["x"] not in kq.ACTIVE)
+    r = d.c.execute("SELECT state, pauses FROM jobs").fetchone()
+    assert (r["state"], r["pauses"]) == ("failed", 0)
+
+
+def test_pause_leaves_a_job_that_cannot_pause_running(kq, tmp_path, capsys):
+    import argparse
+    d = kq.Daemon()
+    submit(kq, "sleep 20", name="s", timeout="1m")
+    drive(kq, d, lambda: states(d)["s"] == "running")
+    kq.cmd_pause(argparse.Namespace(ids=["1"], owner=None, tag=None, force=True))
+    assert "cannot pause now" in capsys.readouterr().out
+    assert not kq.pause_requested(1)
+    d.c.execute("UPDATE jobs SET state='cancelled' WHERE 1")

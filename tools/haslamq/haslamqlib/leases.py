@@ -184,11 +184,14 @@ def lease_plan(jobs, real_mb, cfg, now, buffer=0.0, timed_held=None, credit=0.0,
     # below half the buffer, freezing growers is not enough (a frozen job keeps its memory, and a timed job is
     # never frozen): requeue the job whose restart loses the least work per MB it frees (it starts again from
     # scratch, so its results are unaffected); a job requeued evict_protect_after times is spared
+    # A job that can pause (it saves its state and resumes: the daemon asks it, Daemon.ask_pause) loses only its save
+    # and reload (pause_cost), whatever its class: it goes first when its cost per MB is the least
     evict = None
     if real_mb < buffer / 2:
-        cand = [j for j in jobs if not j.get("protected") and j["use"] > 256]
+        cand = [j for j in jobs if (j.get("pausable") or not j.get("protected")) and j["use"] > 256]
         if cand:                         # (jobs kept running for being expensive go last)
-            evict = min(cand, key=lambda j: (bool(j.get("keep")), j.get("invest", 0.0) / j["use"]))["id"]
+            evict = min(cand, key=lambda j: (False, j.get("pause_cost", 0.0) / j["use"]) if j.get("pausable") else
+                        (bool(j.get("keep")), j.get("invest", 0.0) / j["use"]))["id"]
     short = []                           # kept jobs that need memory nobody can give
     by_id = {j["id"]: j for j in jobs}
     # memory goes first to a compressed frozen job (it waits to come back), then kept jobs, then by priority, age

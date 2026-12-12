@@ -548,6 +548,39 @@ def _exit_on_sigterm():
     signal.signal(signal.SIGTERM, stop)
 
 
+def snapshot():
+    """The process clock as a picklable dict, for a run that saves itself to resume in another process
+    (haslam.elastic.resume): the clock object, and the wall and CPU seconds it had run and the epoch seconds
+    left to its hard deadline when saved."""
+    c = clock()
+    cpu = _cpu()
+    return dict(clock=c, wall=c.wall(), cpu=(cpu[0] - c.c0[0], cpu[1] - c.c0[1]),
+                hard_left=None if c.hard is None else c.hard - time.time())
+
+
+def resume(snap):
+    """Make the clock of `snapshot()` this process's clock, continuing where it stopped: the same charged work,
+    ledger and events (work mode: the same now() from here on); its wall seconds and CPU go on from what they
+    were (the paused time does not count); the hard deadline keeps the time it had left, or the parent's
+    HASLAM_DEADLINE if sooner. Installs start_run's SIGTERM exit and exit report."""
+    import atexit
+    global _clock
+    c = snap["clock"]
+    now_m = time.monotonic()
+    c.t0 = now_m - snap["wall"]
+    c.last = now_m
+    cpu = _cpu()
+    c.c0 = (cpu[0] - snap["cpu"][0], cpu[1] - snap["cpu"][1])
+    d = os.environ.get("HASLAM_DEADLINE")
+    left = math.inf if snap["hard_left"] is None else time.time() + snap["hard_left"]
+    hard = min(left, float(d) if d else math.inf)
+    c.hard = None if hard == math.inf else hard
+    _clock = c
+    _exit_on_sigterm()
+    atexit.register(lambda: print("[haslam.budget] " + json.dumps(clock().report()), flush=True))
+    return c
+
+
 def now(kind="poll"):
     return clock().now(kind)
 

@@ -35,6 +35,34 @@ class Flag:
 
 STOP = Flag()
 STOP_GRACE_S = 30.0
+
+# Pause and resume (haslam.elastic.resume, haslamq's resumable jobs). Under a queue that keeps a job's resume directory
+# across requeues (HASLAMQ_RESUME), each attempt gets its own subdirectory, named by its work directory (the same
+# path when the requeued job runs the attempt again), which the method sees as HASLAM_RESUME_DIR (bound into the
+# sandbox), with HASLAMQ_RESUME/PAUSE as its pause file (HASLAM_PAUSE_FILE: the queue writes it to ask for a pause).
+# A method that saved its state and exits PAUSED_RC is recorded as `paused` (unscored, no attempt.json: the attempt
+# runs again and resumes) and no more attempts start; `haslambench run` then exits PAUSED_RC too.
+PAUSED = Flag()
+PAUSED_RC = 75          # EX_TEMPFAIL
+PAUSE_FILE = "PAUSE"
+
+
+def resume_dir(workdir):
+    """The attempt's resume directory (by its work directory), or None outside a resumable queue job."""
+    root = os.environ.get("HASLAMQ_RESUME")
+    if not root or not os.path.isabs(root):
+        return None
+    import hashlib
+    return os.path.join(root, hashlib.sha256(os.path.realpath(str(workdir)).encode()).hexdigest()[:16])
+
+
+def resume_env(workdir):
+    """HASLAM_RESUME_DIR and HASLAM_PAUSE_FILE for the method of this attempt ({} outside a resumable job)."""
+    d = resume_dir(workdir)
+    if d is None:
+        return {}
+    os.makedirs(d, exist_ok=True)
+    return dict(HASLAM_RESUME_DIR=d, HASLAM_PAUSE_FILE=os.path.join(os.environ["HASLAMQ_RESUME"], PAUSE_FILE))
 SHELLS = ("sh", "dash", "bash")
 
 
