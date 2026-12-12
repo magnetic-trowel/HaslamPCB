@@ -1,5 +1,8 @@
 # haslamsynth: from a product brief to a checked KiCad schematic and placement intent
 
+See the [USB LED example and power policies](examples/usb-led/README.md) when writing a new board.
+Select cost or efficiency, set rail and return loads, and decide where stitching and via arrays are allowed.
+
 `haslamsynth` is the front of the pipeline. A person describes a product, an LLM writes
 `designs/<slug>/design.py`, and `haslamsynth build` turns it into:
 

@@ -44,6 +44,10 @@ coupling, thermal rise): give haslam the facts (currents, switching cells, noise
 are for mechanics, the user's stated requirements, safety and board geometry. The one-page guide links each rule to
 its derivation, so look up a single rule rather than reading whole documents.
 
+**Choose power routing before layout.** Start with the [USB LED policies](tools/research/llm-design/synth/examples/usb-led/README.md)
+for cost or efficiency, AC/DC loads, parallel vias, plane stitching and optional via-in-pad arrays.
+Copy a policy into the design directory and explicitly pass it to the router. Via-in-pad requires fabrication approval.
+
 A design lives in `tools/research/llm-design/designs/<slug>/` (example: `solar-small`). **This table is the canonical
 stage list**; [brief-to-board](docs/topics/workflow/brief-to-board.md) holds the worked example and failure modes, and
 [synth/README.md](tools/research/llm-design/synth/README.md) the `design.py` API. Stages 3-11 run through

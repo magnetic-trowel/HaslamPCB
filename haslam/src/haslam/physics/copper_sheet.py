@@ -2,8 +2,8 @@
 """Resistive sheet FEM for the routed width gate. Geometry in mm, RMS currents.
 
 Linear triangles on the union of actual copper. Pads are ideal contacts. Via
-lands are contacts linked by plated barrels. AC is the one-sided slab loss
-approximation, not a complex loop impedance or a lateral eddy-current solve.
+lands are contacts linked by plated barrels. AC uses slab loss and coupled
+vertical barrel sections. Horizontal trace inductance and cross-net coupling are excluded.
 """
 
 import math
@@ -212,14 +212,27 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
     active = cc == cc[ref]
     if any(not active[nodes[k]] for k in loads):
         raise OpenCircuit("injected terminals disconnected")
+    # The voltage reference is defined only in the driven component. Do not
+    # short both ends of an isolated, magnetically coupled island to zero.
+    barrels = [section for section in barrels if active[section[0]]]
     keep = active.copy()
     keep[ref] = False
     I = np.zeros(n)
     for k, v in loads.items():
         I[nodes[k]] = v
-    V = np.zeros(n)
-    V[keep] = spsolve(G[keep][:, keep], I[keep])
-    if not np.isfinite(V).all() or np.max(abs(G @ V - I)) > 1e-5:
+    rho = mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM)
+    partial = mutual = 0.
+    if barrels and hz:
+        from .barrel import solve
+        try:
+            V, branch, partial, mutual = solve(G, keep, I, barrels, depths, rho, hz)
+        except ValueError as e:
+            raise Unsupported(str(e)) from e
+    else:
+        V = np.zeros(n)
+        V[keep] = spsolve(G[keep][:, keep], I[keep])
+        branch = [(V[a] - V[b]) * A / (L * rho) for a, b, A, L, *_ in barrels]
+    if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
         raise Unsupported("ill-conditioned sheet solve")
     heat = np.zeros(n)
     density = 0.0
@@ -239,12 +252,14 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
             if local > density:
                 density = local
                 where = (*pts[k], l)
-    for a, b, A, L, x, y, l in barrels:
-        j = abs(V[a] - V[b]) / (L * mat.RHO_CU_OHM_MM * factor(hz, mat.VIA_PLATING_MM))
-        heat[[a, b]] += j * A * abs(V[a] - V[b]) / 2
+    currents = []
+    for (a, b, A, L, x, y, l), amp in zip(barrels, branch):
+        j = abs(amp) / A
+        currents.append((x, y, l, float(j * A)))
+        heat[[a, b]] += abs(amp)**2 * rho * L / (2 * A)
         if j > density:
             density, where = j, (x, y, l)
-    if not math.isclose(float(heat.sum()), float(I @ V), rel_tol=1e-5) or density <= 0:
+    if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
         raise Unsupported("power balance")
     K = matrix(therm) + sparse.diags(film)
     temp = np.zeros(n)
@@ -253,14 +268,22 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
         raise Unsupported("thermal solve")
     hot = max((temp[ix].mean(axis=1).max(), l, j) for j, (ix, _, _, _, _, l, _, _) in enumerate(blocks))
     ix, _, _, _, pts, l, _, _ = blocks[hot[2]]
-    load = min((k for k, v in loads.items() if v < 0), key=lambda k: V[nodes[k]])
+    sources = [V[nodes[k]] for k, v in loads.items() if v > 0]
+    sinks = [k for k, v in loads.items() if v < 0]
+    if np.iscomplexobj(V):
+        drop, load = max((abs(src - V[nodes[k]]), k) for k in sinks for src in sources)
+    else:
+        load = min(sinks, key=lambda k: V[nodes[k]])
+        drop = max(sources) - V[nodes[load]]
     return dict(
-        drop=float(max(V[nodes[k]] for k, v in loads.items() if v > 0) - V[nodes[load]]),
-        power=float(I @ V),
+        drop=float(drop),
+        via_partial_nh=partial, via_mutual_nh=mutual,
+        power=float((I @ V).real),
         load=load,
         rise=float(temp.max()),
         j=float(density),
         j_at=where,
         hot_at=(*pts[temp[ix].mean(axis=1).argmax()], l),
         nodes=int(active.sum()),
+        barrel_currents=tuple(currents),
     )

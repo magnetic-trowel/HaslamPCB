@@ -609,14 +609,28 @@ def test_failed_band_via_is_taken_back():
 
 def test_neck_keeps_the_current_width():
     """A rail with a known current necks into a fine pad no narrower than its current needs."""
-    from haslam.route.power_copper import current_need
+    from haslam.physics.width import trace_width
     ic = fine_ic(15.0, 5.0)
     src = part("S", 3.0, 5.0, [(0, 0, 2.0, 2.0, "P", SMD)])
     d = design([src, ic], {"P": 0.6, "Q0": 0.2, "Q1": 0.2, "Q3": 0.2, "Q4": 0.2})
     d.nets["P"].neck = 0.15
     d.nets["P"].current = 0.25
-    need = current_need(0.25)
+    need = trace_width(0.25, 0.035, 10.)
     p = plan(band(d, "P", (0, 0), (1, 2), [("F.Cu", [])]))
     dr = realise(d, p)
     assert dr.failed == [] and check(d, dr) == []
     assert min(t["width"] for t in dr.tracks) >= min(0.6, max(0.15, need)) - 1e-9
+
+
+def test_exposed_pad_via_inside_unless_refused_or_priced():
+    from haslam.elastic.io import _slot_place
+    b = part("U", 5., 5., [(0, 0, 4., 4., "V", ("F.Cu",))])
+    d = design([b], {"V": .3})
+    ns = d.nets["V"]
+    for policy in [{"via_in_pad": False}, {"via_in_pad": True, "price_per_via_in_pad": 1.}]:
+        d.power_policy = policy
+        centre, size, _, strap = _slot_place(d, b, 0, ns, [])
+        assert b.pads[0].shape.distance(Point(centre)) > size/2 and strap > 0
+    for policy in [None, {"via_in_pad": True}]:    # an exposed pad's thermal via is the default
+        d.power_policy = policy
+        assert _slot_place(d, b, 0, ns, [])[3] == 0

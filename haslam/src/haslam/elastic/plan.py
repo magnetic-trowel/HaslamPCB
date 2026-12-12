@@ -659,7 +659,7 @@ def _via_conflict(v, net, vhost, chords, cn, tvnet):
 def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vhost, tv_ptr, tv_idx, vr_ptr, vr_p,
            vr_cut, load, hist, vblock, vpadnet, pband, pn, chords, cn, cxy, fixedpt, tvnet,
            fport, k, pen, net, need, ax, ay, bx, by, st_tri, st_wall, gmap, g_wall, stub, hscale, via_cost, maxpop,
-           guide):
+           guide, row_room=0.0):
     """Planar-aware A* from pad a to pad b (or, `stub`, to any via site). Node ids: 2 * state + side for a
     (portal, gap) state entered into triangle ptri[portal, side]; 2 * S + v for via site v.
     Returns best cost, last node (-1 none, -2 direct), aux (start index for direct, goal layer for a via end),
@@ -727,7 +727,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
             nc = _ncross(t, wx, wy, vxy[v, 0], vxy[v, 1], net, chords, cn, cxy, tvnet)
             nc += _via_conflict(v, net, vhost, chords, cn, tvnet)
             c = (math.hypot((ax - vxy[v, 0]) * tdx[t], (ay - vxy[v, 1]) * tdy[t]) * fac + pen * nc
-                 + via_cost * (1.0 + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
+                 + via_cost * (1.0 + (vroom[v] < row_room) + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
             node = 2 * S + v
             if c < g[node]:
                 g[node] = c
@@ -810,7 +810,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
                     nc = _ncross(t, X0, X1, vxy[v, 0], vxy[v, 1], net, chords, cn, cxy, tvnet)
                     nc += _via_conflict(v, net, vhost, chords, cn, tvnet)
                     c = (g[u] + math.hypot((X0 - vxy[v, 0]) * tdx[t], (X1 - vxy[v, 1]) * tdy[t]) * fac + pen * nc
-                         + via_cost * (1.0 + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
+                         + via_cost * (1.0 + (vroom[v] < row_room) + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
                     if c < g[node]:
                         g[node] = c
                         parent[node] = u
@@ -1377,7 +1377,15 @@ class _Planner:
             w = float(worth(band))
             if w > 1.0 + 1e-9:
                 tfac = 1.0 + (tfac - 1.0) / w
-        vcost = pr.via_mm(band.net)   # a via's own inductance in the net's own mm (price.py)
+        vcost = pr.via_mm(band.net)
+        # Prefer sites with radial clearance for a parallel row. Keep the single-site fallback
+        # when the final orientation or a one-sided array can still make a tight site work.
+        row_room = 0.
+        if net.power_limits:
+            from .power import row_need
+            count = min(row_need(net, vdrill), net.power_limits.get("max_parallel_vias", 4))
+            if count > 1:
+                row_room = need + (count // 2) * (max(vsize, _pitch) + .01)
         pa = np.array(d.pad_point(*band.a))
         stub = band.a == band.b
         starts = self.ends(band.a)
@@ -1402,7 +1410,7 @@ class _Planner:
             g.tv_idx, g.vr_ptr, g.vr_p, g.vr_cut, self.load, self.hist, self.vblock, vpadnet, self.pband, self.pn,
             self.chords, self.cn, self.cxy, self.fixed, self.tvnet,
             self.foot(bi), k / ten, pen, int(self.band_net[bi]), need, pa[0], pa[1], pb[0], pb[1], st_tri, st_wall, gmap, gw,
-            stub, hs, vcost, MAXPOP if maxpop is None else maxpop, guide)
+            stub, hs, vcost, MAXPOP if maxpop is None else maxpop, guide, row_room)
         budget.charge("el_pop", pops)             # counted work (haslam.budget): heap pops of this search
         if last == -1 and sleeve is not None:
             return False
@@ -2999,7 +3007,10 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     conns.sort(key=lambda c: (c[0], c[1], c[2]))
     bands = []
     for name, a, b in conns:
-        bands.append(Band(name, a, b, design.nets[name].width))
+        ns = design.nets[name]
+        # Reserve a legal connected seed through chokes. Placement and via prices use the electrical
+        # target, then PowerCopper can allocate parallel paths on the actual free copper.
+        bands.append(Band(name, a, b, ns.seed_width if ns.power_limits and not ns.plane else ns.width))
     first_stub = len(bands)
     for name, a, _lays in stubs:
         bands.append(Band(name, a, a, design.nets[name].width))
@@ -3024,6 +3035,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     rng = np.random.default_rng(seed)
     tie = rng.permutation(len(bands))
     order = sorted(range(len(bands)), key=lambda i: (bands[i].rank, -bands[i].width, -_tension(design, bands[i]),
+                                                     -design.nets[bands[i].net].marginal_cost,
                                                      bands[i].a == bands[i].b, int(tie[i])))
     kept, dirty, repulled = set(), [], set()
     stage_x = {}              # warm start: real crossings after each stage (diagnostics)
