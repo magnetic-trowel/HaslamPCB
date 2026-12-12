@@ -292,6 +292,35 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     return b
 
 
+def anchored(fp) -> bool:
+    """A footprint no placement may move: locked by the designer, or carrying Edge.Cuts (a slot, notch or card edge
+    drawn by the footprint is part of the board outline). haslambench's scorer holds the same set fixed
+    (pcbnew_ops._anchored) and so do haslam's placers (place.barriers)."""
+    return bool(fp.locked or fp.edge_cuts)
+
+
+POSE_TOL = 1e-6      # mm and degrees: a pose kept within this is the same pose
+
+
+def _pin_module(mb, held) -> bool:
+    """Fix module body `mb` at the pose that puts its anchored members (`held`: ref -> their plain Body at the
+    file pose) where they are. False when no one pose does that for all of them."""
+    ref, pb = next(iter(held.items()))
+    lx, ly, lrot, lside = mb.part_poses[ref]
+    side = pb.side if lside == "F" else ("B" if pb.side == "F" else "F")
+    mb.side, mb.x, mb.y = side, 0.0, 0.0
+    mb.theta = (pb.theta - lrot if side == "F" else pb.theta + lrot) % 360.0
+    (ox, oy), = mb.to_board([(lx, ly)])
+    mb.x, mb.y = pb.x - float(ox), pb.y - float(oy)
+    for r, q in held.items():
+        x, y, rot, s = mb.part_pose(r)
+        if s != q.side or abs(x - q.x) > POSE_TOL or abs(y - q.y) > POSE_TOL or \
+                abs((rot - q.theta + 180.0) % 360.0 - 180.0) > POSE_TOL:
+            return False
+    mb.fixed = True
+    return True
+
+
 def load(path, modules=None, intent=None, ground_vias="none") -> Design:
     """The Design of an unplaced board (see the module docstring). `modules`: a JSON path or list of module
     specs; `intent`: a haslam.intent/1 path or dict (default: the board's own intent file); `ground_vias`:
@@ -329,7 +358,7 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
         if not fp.pads:
             notes.append(f"{ref}: footprint without pads (an outline-only obstacle)")
         b = Body(ref, (ref,), pads, ol, part_poses={ref: (0.0, 0.0, 0.0, "F")}, both_sides=_is_through(fp, pads))
-        if fp.locked:
+        if anchored(fp):
             b.x, b.y, b.theta, b.side, b.fixed = float(fp.x), float(fp.y), float(fp.rot), fp.side, True
             locked.add(ref)
         else:
@@ -352,9 +381,17 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
             continue
-        if locked & set(mb.refs):
-            notes.append(f"module {mb.name}: locked parts {sorted(locked & set(mb.refs))} move with the module")
-        mb.x, mb.y = cx, cy
+        held = sorted(locked & set(mb.refs))
+        if held:
+            # an anchored part may not move, so its module may not either: pinned where that part sits, or, when
+            # the module's frame cannot put every anchored member at its own pose, not used (parts stay plain)
+            if not _pin_module(mb, {r: plain[r] for r in held}):
+                notes.append(f"module {mb.name}: anchored parts {held} do not sit at the module's relative poses; "
+                             f"module not used")
+                continue
+            notes.append(f"module {mb.name}: anchored parts {held}: the module is fixed where they sit")
+        else:
+            mb.x, mb.y = cx, cy
         taken |= set(mb.refs)
         bodies.append(mb)
     bodies += [b for r, b in plain.items() if r not in taken]
@@ -438,7 +475,7 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
     for k in board.keepouts:
         if k.placement and not (k.tracks or k.vias or k.footprints or k.pads or k.copperpour):
             continue                    # a placement rule area, no keep-out
-        if k.footprint and not (fp_owner.get(k.footprint) and fp_owner[k.footprint].locked):
+        if k.footprint and not (fp_owner.get(k.footprint) and anchored(fp_owner[k.footprint])):
             notes.append(f"keep-out {k.name or k.uuid} belongs to a movable footprint; ignored")
             continue
         what = {w for w, on in (("tracks", k.tracks), ("vias", k.vias), ("footprints", k.footprints),
@@ -1003,12 +1040,16 @@ def _write(design, drawn, dst, src=None) -> dict:
                 skipped.append(f"{ref}: no footprint with uuid {u}")
                 continue
             x, y, rot, side = b.part_pose(ref)
-            same = (abs(x - fp.x) < 1e-6 and abs(y - fp.y) < 1e-6 and side == fp.side
-                    and abs((rot - fp.rot + 180) % 360 - 180) < 1e-6)
+            same = (abs(x - fp.x) < POSE_TOL and abs(y - fp.y) < POSE_TOL and side == fp.side
+                    and abs((rot - fp.rot + 180) % 360 - 180) < POSE_TOL)
             if same:
                 continue                  # a fixed part stays (and a locked one may not be moved by pcbnew)
-            if fp.locked:
-                hazards.append(dict(code="locked_moved", message=f"{ref} is locked in the file and was moved"))
+            if anchored(fp):
+                # never written elsewhere: the file's pose is the designer's (io.load fixes these bodies, so this
+                # is an engine bug); the copper drawn for the moved pose is reported, not the part moved
+                hazards.append(dict(code="anchored_kept", message=f"{ref} is anchored (locked or carries Edge.Cuts) "
+                                    f"and the engine moved it; written at its file pose"))
+                continue
             poses[u] = (float(x), float(y), float(rot), side)
     tmp = Path(dst).with_name(Path(dst).stem + ".poses.kicad_pcb")
     rep = PW.write(src, str(tmp), poses) if poses else {"moved": 0, "writer": "copy"}
@@ -1086,6 +1127,94 @@ def _write(design, drawn, dst, src=None) -> dict:
     return dict(moved=int(rep.get("moved", len(poses))), tracks=len(tracks) - n_straps, vias=len(vias) - n_slot_vias,
                 zones=len(zones), ground_vias=n_slot_vias, straps=n_straps, writer=rep.get("writer", ""),
                 hazards=hazards, skipped=skipped)
+
+
+# ----------------------------------------------------------------------------------------------- integrity
+_SX_TOK = re.compile(r'\(|\)|"(?:\\.|[^"\\])*"|[^\s()"]+')
+_FILL_HEADS = ("filled_polygon", "fill_segments")
+SAME_TOL = 1e-4      # mm: numbers within this are the same (KiCad writes nm; a pcbnew re-save rounds)
+
+
+def _tokens(blk):
+    """A block's tokens without its fill (filled_polygon / fill_segments subtrees: DRC refills every zone)."""
+    toks = _SX_TOK.findall(blk)
+    out, skip = [], 0
+    for i, t in enumerate(toks):
+        if skip:
+            skip += 1 if t == "(" else -1 if t == ")" else 0
+            continue
+        if t == "(" and i + 1 < len(toks) and toks[i + 1] in _FILL_HEADS:
+            skip = 1
+            continue
+        out.append(t)
+    return out
+
+
+def _same(a, b):
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x != y:
+            try:
+                if abs(float(x) - float(y)) > SAME_TOL:
+                    return False
+            except ValueError:
+                return False
+    return True
+
+
+def _kept_blocks(text):
+    """{(head, uuid): tokens} of the top-level objects a method may not change: zones (the board's own pours,
+    keep-outs and rule areas) and the board outline (Edge.Cuts graphics)."""
+    from haslam.place.writer import _top_blocks
+    out = {}
+    for head, a, b in _top_blocks(text):
+        if head != "zone" and not (head.startswith("gr_") and '"Edge.Cuts"' in text[a:b]):
+            continue
+        toks = _tokens(text[a:b])
+        u = next((toks[i + 2] for i in range(len(toks) - 2) if toks[i] == "(" and toks[i + 1] in ("uuid", "tstamp")),
+                 f"#{a}")
+        out[(head, u.strip('"'))] = toks
+    return out
+
+
+def integrity(src, dst) -> list:
+    """What makes `dst`, written from `src`, an invalid answer to a placement or routing task, as haslambench's
+    scorer judges it (score.py: place / route / joint integrity): [{code, item, message}], empty when valid.
+      zone_changed / zone_removed   a zone of the source edited or deleted (the engine's own zones are new uuids;
+                                     a pad's own zone connection is the method's and is not checked here)
+      outline_changed               an Edge.Cuts graphic of the source edited or deleted
+      anchored_moved                a locked footprint or one carrying Edge.Cuts not at its source pose
+      footprint_missing / _added    the footprint set (by uuid) differs
+      pad_nets                      a pad's net differs
+    Numbers within SAME_TOL mm are equal; fills are ignored."""
+    src_text = Path(src).read_text(encoding="utf-8", errors="replace")
+    dst_text = Path(dst).read_text(encoding="utf-8", errors="replace")
+    out = []
+    a, b = _kept_blocks(src_text), _kept_blocks(dst_text)
+    for k, toks in a.items():
+        what = "zone" if k[0] == "zone" else "outline"
+        if k not in b:
+            out.append(dict(code=f"{what}_removed" if what == "zone" else "outline_changed", item=k[1],
+                            message=f"{k[0]} {k[1]} of the source is missing"))
+        elif not _same(toks, b[k]):
+            out.append(dict(code=f"{what}_changed", item=k[1], message=f"{k[0]} {k[1]} of the source was edited"))
+    sb, db = load_board(str(src), rules=False), load_board(str(dst), rules=False)
+    sf, df = {f.uuid: f for f in sb.footprints}, {f.uuid: f for f in db.footprints}
+    for u, f in sf.items():
+        g = df.get(u)
+        if g is None:
+            out.append(dict(code="footprint_missing", item=f.ref, message=f"{f.ref} ({u}) is missing"))
+            continue
+        if anchored(f) and not (abs(f.x - g.x) <= SAME_TOL and abs(f.y - g.y) <= SAME_TOL and f.side == g.side
+                                and abs((f.rot - g.rot + 180.0) % 360.0 - 180.0) <= SAME_TOL):
+            out.append(dict(code="anchored_moved", item=f.ref, message=f"{f.ref} is locked or carries Edge.Cuts and "
+                            f"moved from ({f.x:g}, {f.y:g}, {f.rot:g}, {f.side})"))
+        if sorted((p.number, p.net) for p in f.pads) != sorted((p.number, p.net) for p in g.pads):
+            out.append(dict(code="pad_nets", item=f.ref, message=f"{f.ref}: pad nets differ"))
+    out += [dict(code="footprint_added", item=g.ref, message=f"{g.ref} ({u}) is not in the source")
+            for u, g in df.items() if u not in sf]
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- judging
@@ -1192,13 +1321,14 @@ def parse_report(rep, design=None, plane_nets=None):
                 starved=starved, unconnected_count=rep.get("unconnected_count", len(unconnected)))
 
 
-def judge(path, design=None, refill=True) -> dict:
+def judge(path, design=None, refill=True, src=None) -> dict:
     """KiCad DRC on a written board (project files beside it): {'unconnected': [{net, plane, a, b, refs}],
     'errors': [{type, pos, items, nets, refs, description}], 'counts': {type: n}, 'pushes': [Push] (need
     `design`), 'summary': {signal_unconnected, plane_unconnected, clearance, other} (clearance = the
     CLEARANCE_KINDS errors), 'starved': [{kind pad|via, ref, pad, net, layer, zone, pos}] (starved_thermal)}.
     Plane nets: the design's, else the board's zone nets. The unconnected count past kicad-cli's cap is
-    'unconnected_count'."""
+    'unconnected_count'. 'invalid': `integrity` against `src` (default design.source), what the benchmark's
+    scorer would reject the board for, when there is a source other than `path` to compare with."""
     from haslam.route import drc
     with tempfile.TemporaryDirectory(prefix="elastic-drc-", dir=str(Path(path).resolve().parent)) as d:
         out = Path(d) / "drc.json"
@@ -1217,7 +1347,11 @@ def judge(path, design=None, refill=True) -> dict:
             if not out.exists():
                 raise drc.DrcError("kicad-cli drc wrote no report")
             rep = json.loads(out.read_text())
-    return parse_report(rep, design, None if design is not None else _plane_nets(path=path))
+    out = parse_report(rep, design, None if design is not None else _plane_nets(path=path))
+    src = src if src is not None else getattr(design, "source", None)
+    if src is not None and Path(src).resolve() != Path(path).resolve():
+        out["invalid"] = integrity(src, path)
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- info

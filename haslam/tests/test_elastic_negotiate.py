@@ -123,5 +123,16 @@ def test_rank_key_with_plane_audit_counts_spend_and_loops():
     m = {"hot_loop_nH": {"a": 2.0, "b": 3.0}, "track_mm": 100}
     cheap = negotiate.rank_key(j0, m, dict(spend_mm=10.0, mm_per_nH=2.0))      # 10 + 2 x 5
     dear = negotiate.rank_key(j0, m, dict(spend_mm=500.0, mm_per_nH=2.0))
-    assert cheap[2] == 20.0 and cheap < dear
+    assert cheap[3] == 20.0 and cheap < dear
+
+
+def test_rank_key_puts_integrity_first_and_counts_every_error_type():
+    """An output the benchmark rejects ranks below any valid one; starved_thermal is an error like any other."""
+    ok = dict(summary=dict(signal_unconnected=3, plane_unconnected=0), counts={"clearance": 5})
+    bad = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={},
+               invalid=[dict(code="zone_changed", item="z", message="")])
+    assert negotiate.rank_key(ok) < negotiate.rank_key(bad)
+    starved = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={"starved_thermal": 2})
+    clean = dict(summary=dict(signal_unconnected=0, plane_unconnected=0), counts={})
+    assert negotiate.rank_key(starved)[2] == 2 and negotiate.rank_key(clean) < negotiate.rank_key(starved)
 

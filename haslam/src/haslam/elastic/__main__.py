@@ -14,7 +14,8 @@ FILE pre-made module specs.
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
 whole drawing locked ('close' bridge) and only if that still falls short re-routes the non-critical copper (full
-bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
+bridge), keeping the best board by negotiate.rank_key (integrity problems, opens, errors, then the plane price's
+physics, track length);
 'none' leaves the draw phase's drawing.
 --fanout-checkpoint: 'end' enables fanout and neckdown in the finishing bridge. 'early' also runs one disposable
 probe during planning and feeds actionable blocked exits and placement violations into elastic's next relaxation.
@@ -30,6 +31,7 @@ import argparse
 import json
 import sys
 import time
+from collections import Counter
 
 from . import io, loop, physics
 
@@ -201,8 +203,11 @@ def main(argv=None):
     j = None
     if not a.no_judge:
         j = io.judge(a.out, design=design)
-        rep["judge"] = dict(unconnected=len(j["unconnected"]), counts=j["counts"])
-        print(f"KiCad: {len(j['unconnected'])} unconnected, errors {j['counts']}")
+        rep["judge"] = _judge_brief(j)
+        print(f"KiCad: {len(j['unconnected'])} unconnected, errors {j['counts']}, integrity problems "
+              f"{len(j.get('invalid') or [])}")
+        for p in (j.get("invalid") or [])[:5]:
+            print(f"  invalid: {p['code']}: {p['message']}")
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
         j = bridge_finish(a, design, plan, drawn, modules, rep, j)
@@ -216,16 +221,23 @@ def main(argv=None):
     if a.report:
         with open(a.report, "w") as f:
             json.dump(rep, f, indent=1, default=str)
-    # one line for a harness that keeps only the log: the run's own ranking key of what it delivered (KiCad opens,
-    # KiCad errors, its place-terms physics total), what each stage spent and why it stopped
+    # one line for a harness that keeps only the log: the run's own ranking key of what it delivered (integrity
+    # problems as the benchmark's scorer would find them, KiCad opens, KiCad errors, its place-terms physics total),
+    # what each stage spent and why it stopped
     jd = rep.get("judge") or {}
     phys = (rep.get("physics") or {}).get("total")
     print("[elastic.summary] " + json.dumps(dict(
-        rank=[jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
+        rank=[jd.get("invalid"), jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
         stage_s={k: round(v, 1) for k, v in (rep.get("stage_s") or {}).items()}, stops=rep.get("stops"),
         need_plan=rep.get("need_plan"), bridge=(rep.get("bridge") or {}).get("kept") or (rep.get("bridge") or {}).get(
             "skipped"), seconds=round(rep.get("run_s") or 0.0, 1)), default=str), flush=True)
     return 0
+
+
+def _judge_brief(j):
+    """The report's judge: opens, error counts by type, integrity problems (io.integrity) by code."""
+    return dict(unconnected=len(j["unconnected"]), counts=j["counts"], invalid=len(j.get("invalid") or []),
+                invalid_codes=dict(Counter(p["code"] for p in j.get("invalid") or [])))
 
 
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
@@ -245,7 +257,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
     mine = negotiate.rank_key(j, m_e, au_e)
     fanout = a.fanout_checkpoint != "off"
-    if a.finish == "negotiate+bridge" and not any(mine[:2] if fanout else mine[:1]):
+    if a.finish == "negotiate+bridge" and not any(mine[1:3] if fanout else mine[1:2]):
         rep["bridge"] = dict(skipped="no opens")
         return j
     t = time.time()
@@ -268,11 +280,11 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "
               f"{len(au.get('hazards') or [])}, rank {rk}")
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        if not any(rk[:2] if fanout else rk[:1]):
+        if not any(rk[1:3] if fanout else rk[1:2]):
             break                       # meets the specification: the full re-route is not needed
     best = cands[-1] if a.finish == "bridge" and len(cands) > 1 else min(cands, key=lambda c: c["rank"])
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
-               key="opens, errors, plane spend + hot loops (mm), track mm",
+               key="integrity problems, opens, errors, plane spend + hot loops (mm), track mm",
                seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)
     out["audit"] = {c["name"]: _brief(c["audit"]) for c in cands}
     rep["bridge"] = out
@@ -287,7 +299,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
     out["engine_board"] = eng
     shutil.copy2(best["board"], a.out)
-    rep["judge"] = dict(unconnected=len(best["judge"]["unconnected"]), counts=best["judge"]["counts"])
+    rep["judge"] = _judge_brief(best["judge"])
     return best["judge"]
 
 
