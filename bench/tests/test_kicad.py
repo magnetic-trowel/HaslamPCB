@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """End-to-end tests on a two-net fixture board. Need KiCad 10; Freerouting optional."""
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -231,6 +232,57 @@ def test_placement_rotated_off_right_angles_is_not_a_foreign_change(tmp_path):
                    capture_output=True)
     tr = tools.run_ops("transplant-placement", out, inp, tmp_path / "dst.kicad_pcb", inp)
     assert tr["foreign"]["count"] == 0, tr["foreign"]
+
+
+_FP_LINES = ['(fp_line (start 1.469999 14.17) (end 2.49 14.17) (stroke (width 0.127) (type solid)) (layer "Cmts.User") (uuid "a1"))',
+             '(fp_line (start 1.47 16.17) (end 2.49 16.17) (stroke (width 0.127) (type solid)) (layer "Cmts.User") (uuid "a2"))',
+             '(fp_circle (center 0 0) (end 0.5 0) (stroke (width 0.1) (type solid)) (layer "F.SilkS") (uuid "a3"))']
+
+
+def _fp_board(items, at="(at 10 20 37.5)"):
+    body = " ".join(items)
+    return (f'(kicad_pcb (version 20241229) (footprint "L:F" (layer "F.Cu") (uuid "f0000000-0000-0000-0000-000000000001") '
+            f'{at} {body} (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (uuid "p1"))))')
+
+
+@needs_kicad
+def test_foreign_compares_footprint_graphics_in_any_order(tmp_path):
+    """KiCad saves a footprint's graphics sorted by geometry: after a rotation to an arbitrary angle and
+    back, a coordinate 1 nm off reorders them. Reordered but equal (within COORD_TOL) is no change;
+    a moved, added, removed or altered graphic still is."""
+    moved = _FP_LINES[1].replace("16.17)", "16.27)", 1)
+    width = _FP_LINES[2].replace("width 0.1", "width 0.2")
+    layer = _FP_LINES[2].replace('"F.SilkS"', '"B.SilkS"')
+    cases = dict(
+        reordered=(_fp_board([_FP_LINES[1].replace("1.47 ", "1.470001 "), _FP_LINES[2], _FP_LINES[0]]), 0),
+        moved=(_fp_board([_FP_LINES[0], moved, _FP_LINES[2]]), 1),
+        moved_and_reordered=(_fp_board([moved, _FP_LINES[2], _FP_LINES[0]]), 1),
+        altered=(_fp_board([_FP_LINES[2].replace("(end 0.5 0)", "(end 0.6 0)"), _FP_LINES[0], _FP_LINES[1]]), 1),
+        width=(_fp_board([_FP_LINES[0], _FP_LINES[1], width]), 1),
+        layer=(_fp_board([_FP_LINES[1], _FP_LINES[0], layer]), 1),
+        added=(_fp_board(_FP_LINES + [_FP_LINES[0].replace("2.49", "3.49")]), 1),
+        duplicated=(_fp_board(_FP_LINES + [_FP_LINES[0]]), 1),
+        removed=(_fp_board(_FP_LINES[1:]), 1),
+        swapped_for_copy=(_fp_board([_FP_LINES[0], _FP_LINES[0], _FP_LINES[2]]), 1),
+        footprint_moved=(_fp_board([_FP_LINES[2], _FP_LINES[1], _FP_LINES[0]], at="(at 10 21 37.5)"), 1),
+    )
+    (tmp_path / "cases.json").write_text(json.dumps({k: v[0] for k, v in cases.items()}))
+    script = tmp_path / "foreign.py"
+    script.write_text(
+        "import json, sys\n"
+        f"sys.path.insert(0, {str(Path(tools.ops_script()).parent)!r})\n"
+        "import pcbnew_ops as P\n"
+        "cases = json.load(open(sys.argv[1]))\n"
+        "base = sys.argv[2]\n"
+        "res = {k: P._foreign(v, base)['count'] for k, v in cases.items()}\n"
+        "open(sys.argv[3], 'w').write(json.dumps(res))\n")
+    res = tmp_path / "res.json"
+    subprocess.run([*tools.kicad_python(), str(script), str(tmp_path / "cases.json"), _fp_board(_FP_LINES), str(res)],
+                   check=True, capture_output=True)
+    got = json.loads(res.read_text())
+    assert got == {k: v[1] for k, v in cases.items()}
+
+
 def test_covered_micro_arcs(tmp_path):
     def arc(x, y, uid):
         return (f'\t(arc (start {x} {y}) (mid {x + 0.0000003} {y + 0.0000004}) (end {x + 0.0000006} {y}) '

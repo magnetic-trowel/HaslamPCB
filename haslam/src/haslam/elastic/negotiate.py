@@ -1842,7 +1842,9 @@ def plane_audit(design, board_path):
 
 
 def rank_key(judge, metrics=None, audit=None):
-    """Lower is better: KiCad opens (signal + plane), KiCad errors, then the physics in one currency (mm of a plain
+    """Lower is better: integrity problems first (io.integrity, judge['invalid']: a board the benchmark's scorer
+    rejects is worth nothing, whatever it routes), KiCad opens (signal + plane), KiCad errors (every error-level
+    type, starved_thermal included, as the scorer counts them), then the physics in one currency (mm of a plain
     band, the plane price's): the plane price's spend on the delivered copper plus the hot loops' nH (all cells)
     at the scheme's mm per nH (1 / L' of a typical trace); without a price field the worst hot-loop nH; then track
     length. The audit's hazards are reported, not ranked: counted with the opens (2026-12-06, tag
@@ -1858,4 +1860,5 @@ def rank_key(judge, metrics=None, audit=None):
     else:
         nh = m.get("hot_loop_nH_max")
         phys = float(nh) if nh is not None else 0.0
-    return (opens, errors, round(phys, 2), float(m.get("track_mm") or 0.0))
+    invalid = len((judge or {}).get("invalid") or ())
+    return (invalid, opens, errors, round(phys, 2), float(m.get("track_mm") or 0.0))

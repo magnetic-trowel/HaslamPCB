@@ -369,3 +369,47 @@ def test_phys_edge_priors_only_for_switching_drivers():
     c = C_PIN * 1e12 + 30.0 * cprime_hj(0.25, ph.h, 4.5)
     assert abs(ph._signal_current("SIG", 10.0, 30.0, 3.3) - c * 3.3 / 10.0 * 1e-3) < 1e-12
     assert ph._signal_current("SIG", 0.1, 30.0, 3.3) == 3.3 / Z0
+
+
+FIXTURE = __import__("pathlib").Path(__file__).parent / "data" / "board" / "fixture.kicad_pcb"
+_GND_POUR = '(net "GND")\n\t\t(layer "B.Cu")\n\t\t(uuid "00000000-0000-4000-8000-000000000155")'
+
+
+def _zone_connects(text):
+    """Pad types of the GND pads with their own zone connection solid."""
+    from haslam.elastic.grounds import plane
+    pads = [text[a:b] for a, b in plane._blocks(text, head="\t\t(pad ")]
+    return [p.split()[2] for p in pads if '(net "GND")' in p and "(zone_connect 2)" in p]
+
+
+@pytest.mark.parametrize("mode, pads", [("", 4), (" thru_hole_only", 1), (" yes", 0)])
+def test_plane_keep_connects_pads_not_the_zone(tmp_path, mode, pads):
+    """top=keep's solid connection is written on the ground pads (their own zone_connect), never by editing the
+    board's zone: a benchmark task rejects any edit of its zones (it used to rewrite connect_pads to yes)."""
+    from haslam.elastic.grounds import plane
+    src = tmp_path / "src.kicad_pcb"
+    src.write_text(FIXTURE.read_text().replace("(connect_pads\n\t\t\t(clearance 0.3)",
+                                               f"(connect_pads{mode}\n\t\t\t(clearance 0.3)", 1))
+    dst = tmp_path / "dst.kicad_pcb"
+    dst.write_text(src.read_text())
+    s = object.__new__(plane.Plane)
+    s.layer, s.G, s._top = "In1.Cu", "GND", (("B.Cu",), "solid")
+    assert s.post_write(str(dst)) == pads
+    assert io.integrity(src, dst) == []                  # every zone as given
+    kinds = _zone_connects(dst.read_text())
+    assert len(kinds) == pads and (mode != " thru_hole_only" or kinds == ["thru_hole"])
+    assert s.post_write(str(dst)) == 0                   # idempotent
+
+
+def test_drop_modes_refuse_to_delete_board_zones(tmp_path):
+    """plane top=drop and grid pour=drop would delete the board's own ground zones: refused, not written."""
+    p = tmp_path / "b.kicad_pcb"
+    txt = FIXTURE.read_text()
+    assert _GND_POUR in txt
+    p.write_text(txt.replace(_GND_POUR, _GND_POUR.replace('(layer "B.Cu")', '(layers "F.Cu" "B.Cu")'), 1))
+    d = io.load(p)
+    assert {L for n, L, _g in d.pours if n == "GND"} == {"F.Cu", "B.Cu"}
+    with pytest.raises(ValueError, match="top=drop"):
+        grounds.apply(d, "plane=phys:top=drop")
+    with pytest.raises(ValueError, match="pour=drop"):
+        grounds.apply(io.load(p), "grid:pour=drop")
