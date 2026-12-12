@@ -227,6 +227,7 @@ def test_synthesize_repair_loop_records_moves(monkeypatch, tmp_path):
     assert r["legal"]["ok"] is True
     assert [m["action"] for m in r["repairs"]] == ["widen_neck"] and r["repairs"][0]["round"] == 1
     assert r["params"]["slack"] == pytest.approx(0.05)
+    assert "repair_stop" not in r                       # a repair that ends legal: the record as before
 
 
 # ----------------------------------------------------------------------------- zone holes (KiCad fill priority)
@@ -520,3 +521,135 @@ def test_soft_spread_zone_is_lowest_priority_and_pad_override(tmp_path):
     assert th["pads"][(fp.uuid, 0)]["connect"] == "solid"
     assert C._set_pad_zone_connect(p, pad.uuid, 1)            # replaced, not doubled
     assert p.read_text().count("(zone_connect") == 1
+
+
+# ----------------------------------------------------------------------------- repair stops
+def _fake_checks(monkeypatch, errors):
+    """legal.check always failing with `errors` ([(type, [item description])]); returns the list of its calls."""
+    calls = []
+
+    def fake_check(path, cell_, ref, repairs=None):
+        calls.append(Path(path).name)
+        errs = [dict(type=t, items=[dict(net=None, pos=(110.0 + k, 115.0), uuid=f"e{k}", description=d)
+                                    for k, d in enumerate(items)]) for t, items in errors]
+        new = {}
+        for t, _ in errors:
+            new[t] = new.get(t, 0) + 1
+        return dict(ok=False, unconnected_nets=[], new_errors=new, stage_nets_open=[], unconnected=[], errors=errs,
+                    repairs=list(repairs or []))
+    monkeypatch.setattr(legal, "check", fake_check)
+    return calls
+
+
+def test_repair_stops_at_a_fixed_point(monkeypatch, tmp_path):
+    # the same error at the same spot after the keep-out: round 2's moves repeat round 1's, so the loop stops there
+    # (current code: 5 more identical syntheses and checks)
+    p = _board(tmp_path)
+    b = load(p)
+    calls = _fake_checks(monkeypatch, [("clearance", ["Arc [GND] on F.Cu"])])
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", _cell(b), board=b, fills={}, repair=True, reference_drc={})
+    assert len(calls) == 2
+    assert [m["action"] for m in r["repairs"]] == ["keepout_error"]
+    assert r["repair_stop"] == dict(reason="fixed_point", round=1, moves=1)
+    assert r["legal"]["ok"] is False
+
+
+def test_repair_ends_at_once_on_part_geometry(monkeypatch, tmp_path):
+    # errors that name only pads and footprints (two parts posed onto each other): no copper move reaches them
+    p = _board(tmp_path)
+    b = load(p)
+    calls = _fake_checks(monkeypatch, [("courtyards_overlap", ["Footprint Q1", "Footprint C1"]),
+                                       ("pth_inside_courtyard", ["PTH pad 2 [A] of Q1", "Footprint C1"]),
+                                       ("shorting_items", ["PTH pad 3 [GND] of Q1", "PTH pad 1 [B] of C1"])])
+    r = C.synthesize(p, tmp_path / "s.kicad_pcb", _cell(b), board=b, fills={}, repair=True, reference_drc={})
+    assert len(calls) == 1 and r["repairs"] == []
+    assert r["repair_stop"]["reason"] == "part_geometry" and r["repair_stop"]["round"] == 0
+    assert r["repair_stop"]["errors"][0] == dict(type="courtyards_overlap", refs=["C1", "Q1"])
+
+
+def test_part_errors_needs_every_item_a_part():
+    # a track among the items (copper takes part): the repair goes on; something open: also
+    res = dict(ok=False, unconnected_nets=[], unconnected=[],
+               errors=[dict(type="courtyards_overlap", items=[dict(description="Footprint U1"),
+                                                              dict(description="Footprint C1")]),
+                       dict(type="clearance", items=[dict(description="Pad 1 [A] of C1 on F.Cu"),
+                                                     dict(description="Track [B] on F.Cu, length 1 mm")])])
+    assert C.part_errors(res) is None
+    res["errors"] = res["errors"][:1]
+    assert C.part_errors(res) == [dict(type="courtyards_overlap", refs=["C1", "U1"])]
+    assert C.part_errors(dict(res, unconnected_nets=["A"])) is None
+
+
+# ----------------------------------------------------------------------------- part conflicts from geometry
+def _tht(x, ref="X1"):
+    """A two-pin through-hole part (as J1) at (x, 112): its courtyard spans x +- 1.6, J1's 102.4 .. 105.6."""
+    return (ref, "Conn", "Connector:Test_1x02", x, 112.0, 0.0,
+            [("1", "VIN", 0.0, -1.0, 1.4, 1.4, "thru_hole", 0.8, "", "passive"),
+             ("2", "GND", 0.0, 1.0, 1.4, 1.4, "thru_hole", 0.8, "", "passive")], (1.6, 2.4))
+
+
+# x of the added part -> (type, refs) KiCad reports, with every check an error
+CONFLICTS = {
+    107.2: set(),                                                         # courtyards touching: legal
+    106.5: {("courtyards_overlap", ("J1", "X1"))},                        # overlap, holes outside
+    105.0: {("courtyards_overlap", ("J1", "X1")), ("pth_inside_courtyard", ("J1", "X1"))},   # holes both ways
+}
+
+
+def _conflict_board(tmp_path, x, severities=None):
+    """The fixture with X1 at x; `severities` {check: severity} written to its project (default: none, KiCad's)."""
+    p = write_board(tmp_path / f"c{x}", extra=(_tht(x),))
+    if severities:
+        import json
+        pro = json.loads(p.with_suffix(".kicad_pro").read_text())
+        pro["board"]["design_settings"].setdefault("rule_severities", {}).update(severities)
+        p.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2))
+    return p
+
+
+@pytest.mark.parametrize("x", sorted(CONFLICTS))
+def test_part_conflicts_geometry(tmp_path, x):
+    b = load(_conflict_board(tmp_path, x))
+    got = {(c["type"], tuple(sorted(c["refs"]))) for c in legal.part_conflicts(b)}
+    assert got == CONFLICTS[x]
+    n = len(legal.part_conflicts(b))
+    assert n == {107.2: 0, 106.5: 1, 105.0: 5}[x]     # one per overlap layer, one per hole in another courtyard
+    x1 = next(f.uuid for f in b.footprints if f.ref == "X1")
+    c1 = next(f.uuid for f in b.footprints if f.ref == "C1")
+    assert len(legal.part_conflicts(b, parts={x1})) == n and legal.part_conflicts(b, parts={c1}) == []
+    assert legal.part_conflicts(b, before=b) == []                       # the reference has them all already
+
+
+HOLES_WARN = dict(pth_inside_courtyard="warning", npth_inside_courtyard="ignore")
+
+
+def test_part_conflicts_follow_project_severity(tmp_path):
+    b = load(_conflict_board(tmp_path, 105.0, severities=HOLES_WARN))
+    assert {c["type"] for c in legal.part_conflicts(b)} == {"courtyards_overlap"}
+    b = load(_conflict_board(tmp_path / "off", 105.0, severities=dict(HOLES_WARN, courtyards_overlap="ignore")))
+    assert legal.part_conflicts(b) == []
+
+
+def _has_kicad():
+    from haslam.route import drc
+    try:
+        drc.kicad_cli()
+        return True
+    except drc.DrcError:
+        return False
+
+
+@pytest.mark.skipif(not _has_kicad(), reason="no kicad-cli")
+@pytest.mark.parametrize("x", sorted(CONFLICTS))
+@pytest.mark.parametrize("severities", [None, HOLES_WARN])
+def test_part_conflicts_agree_with_kicad(tmp_path, x, severities):
+    from collections import Counter
+    from haslam.drc_items import item_ref
+    from haslam.route import drc
+    p = _conflict_board(tmp_path, x, severities)
+    rep = drc.run(str(p), str(tmp_path / "drc.json"))
+    types = set(legal.KICAD_DEFAULT_SEVERITY)
+    kicad = Counter((v["type"], tuple(sorted(item_ref(it["description"]) for it in v["items"])))
+                    for v in rep["violations"] if v["severity"] == "error" and v["type"] in types)
+    ours = Counter((c["type"], tuple(sorted(c["refs"]))) for c in legal.part_conflicts(load(p)))
+    assert ours == kicad
