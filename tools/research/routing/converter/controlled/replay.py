@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Run only the corrected layout and finishing diagnostics after the primary pair."""
 from driver import Run, W, elastic

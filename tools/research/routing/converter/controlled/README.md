@@ -1,6 +1,6 @@
 # Serial power-routing benchmark
 
-The measured pair is a38c9e0 (base) and a6d4f05 (new). Later repairs have their own rows (fixed). Each job finishes before another board job starts. One trial per cell, seed 1 for the main layout, no optional power-room override. Differences include timer cutoffs, derived placements and solver work. Small changes cannot establish a speedup. The two modes use different algorithms and budgets. Compare revisions within a mode first.
+The measured pair is a38c9e0 (base) and a6d4f05 (new), revisions of the original series that this repository does not have. Their equivalents here are 13b55cb1 and 50570d85 (branch `claude/power-gate`). Those differ from what was measured: they include the opt-in defaults of the commits before them, and an exposed pad keeps its via inside. Later repairs have their own rows (fixed). Each job finishes before another board job starts. One trial per cell, seed 1 for the main layout, no optional power-room override. Differences include timer cutoffs, derived placements and solver work. Small changes cannot establish a speedup. The two modes use different algorithms and budgets. Compare revisions within a mode first.
 
 ## Results from the shared unplaced board
 
@@ -47,8 +47,8 @@ Run from the repository root in Bash.
 ```bash
 work=$(mktemp -d)
 cp tools/research/routing/converter/controlled/*.{py,sh} "$work/"
-git worktree add --detach "$work/base" a38c9e0
-git worktree add --detach "$work/new" a6d4f05
+git worktree add --detach "$work/base" 13b55cb1   # measured as a38c9e0
+git worktree add --detach "$work/new" 50570d85    # measured as a6d4f05
 (cd "$work" && bash run.sh)
 ```
 
