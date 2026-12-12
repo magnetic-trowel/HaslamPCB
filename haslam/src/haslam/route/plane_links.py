@@ -14,7 +14,7 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
     sp = pc.sp
     fills = pc.fills.get(net, {})
     allow = spec.get("via_in_pad", cfg.get("via_in_pad", False))
-    stitch = spec.get("plane_stitching", cfg.get("plane_stitching", True))
+    stitch = spec.get("plane_stitching", cfg.get("plane_stitching", not cfg.get("auto")))
     if not pc.o["vias"] or not (allow or (fills and stitch)):
         return
     D, d = sp.via_size(net)

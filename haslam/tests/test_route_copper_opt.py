@@ -324,3 +324,13 @@ def test_surcharge_alone_does_not_price_area(board):
     selected = obj.stats["optimization"]["VIN"]["selected"]
     assert selected["area_mm2"] > 0
     assert selected["cost"] == 0
+
+
+def test_auto_policy_adds_no_plane_links():
+    """Under the default policy plane links are off (opt-in until A/B tested); a supplied policy keeps them on."""
+    from types import SimpleNamespace as NS
+    from haslam.route import plane_links as PL
+    pc_ = NS(sp=None, fills={"GND": {"B.Cu": [object()]}}, o={"vias": True})
+    assert list(PL.links(pc_, "GND", [], [], {}, {"auto": True}, {})) == []
+    with pytest.raises(AttributeError):          # a supplied policy goes on to build links (needs the real space)
+        list(PL.links(pc_, "GND", [], [], {}, {}, {}))

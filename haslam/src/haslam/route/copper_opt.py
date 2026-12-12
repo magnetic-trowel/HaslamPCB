@@ -467,7 +467,8 @@ def _search(pc, net, s, cfg, items):
             opt[2].update(path=path, cap_mm=w)
             if opt[1] != ts:
                 choices[key] = opt
-            if vias and path == "straight" and pc.o["vias"] and not any(t.locked for t in ts):
+            # the default policy (auto) adds no vias: rows and plane links are a policy's choice until A/B tested
+            if vias and path == "straight" and pc.o["vias"] and not cfg.get("auto") and not any(t.locked for t in ts):
                 for added in _arrays(pc, opt[1], vias, s.get("max_parallel_vias", 4)):
                     q = dict(opt[2], added_vias=len(added), path="via array")
                     # A lower-cost ordering estimate only. The sheet solve determines current sharing.
@@ -503,7 +504,7 @@ def _search(pc, net, s, cfg, items):
         return (q["estimate_squares"], q["cost"])
 
     trials = sorted(choices.values(), key=order)
-    if ((pc.fills.get(net) and s.get("plane_stitching", cfg.get("plane_stitching", True)))
+    if ((pc.fills.get(net) and s.get("plane_stitching", cfg.get("plane_stitching", not cfg.get("auto"))))
             or s.get("via_in_pad", cfg.get("via_in_pad", False))):
         from .plane_links import links
         # Evaluate links on the widest legal profile. Retain the unmodified route and
