@@ -515,7 +515,8 @@ def rails_recipe(harness, haslam, kicad):
         return None
     return dict(type="haslam-rails", kicad=kicad,
                 measure="haslam.excite.evaluate (defaults: pitch 0.25 mm, nsub 2, 16 corners, seed 0, cells) + "
-                        "haslam.intent status --no-advice; limit checks at the typical point (u > 1 fails)",
+                        "haslam.intent status --no-advice; limit checks at the typical point (u > 1 fails); "
+                        "no HASLAM_* settings, HASLAM_CELL_WINDOW_GB=0 (cell windows at CELL_PITCH, whatever is free)",
                 code=dict(haslam=tree_ids(haslam, ["haslam/src"])["haslam/src"], script=script))
 
 

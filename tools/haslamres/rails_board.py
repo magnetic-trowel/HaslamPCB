@@ -186,13 +186,33 @@ def requirements(facts):
             for k, c in REQUIREMENT_PRIORS.items()}
 
 
+# The evaluation must be a function of the board alone. haslam's settings from the environment are dropped (a
+# HASLAM_CELL_MAX_CELLS, HASLAM_HOTLOOP_OWN_WINDOW or HASLAM_CELLS_INVERTING set in the job's environment would change
+# the values), and the switching cells' window solves get no memory budget (HASLAM_CELL_WINDOW_GB=0): by default
+# (haslam.excite.hotloop.window_budget) a window plans its pitch for 85 % of the memory free on the host at that moment,
+# so the same layout came out at 0.0625 mm on a quiet host and 0.125 mm on a loaded one (L_loop up to 11 % apart,
+# hotloop.CELL_PITCH) and took 23-89 GB and 2.5-22 h (deco025-resonare-p1-tx). Without the budget every window solves
+# at CELL_PITCH, the evaluator's accuracy choice; its memory is then the layout's, which haslamres declares to the queue
+# from the board's measured history. Kept: where things are and how many threads (no value depends on them).
+EVAL_ENV = {"HASLAM_CELL_WINDOW_GB": "0"}
+ENV_KEEP = ("HASLAM_DEADLINE", "HASLAM_HOME", "HASLAM_KICAD_WRAP", "HASLAM_KICAD_PYTHON", "HASLAM_KICAD_CLI",
+            "HASLAM_TMPDIR", "HASLAM_PCBNEW_WORKER", "HASLAM_EM_THREADS", "HASLAM_EM_BLAS_THREADS", "HASLAM_WORKERS",
+            "HASLAM_NO_NUMBA")
+
+
+def eval_env(env=None):
+    """The child's environment: `env` (default os.environ) without haslam's settings, with EVAL_ENV."""
+    env = dict(os.environ if env is None else env)
+    return {k: v for k, v in env.items() if not k.startswith("HASLAM_") or k in ENV_KEEP} | EVAL_ENV
+
+
 def _run(cmd, log):
-    """Run cmd (output to log); (rc, wall s, CPU s, peak RSS GB) of the child alone (os.wait4)."""
+    """Run cmd (output to log) in eval_env(); (rc, wall s, CPU s, peak RSS GB) of the child alone (os.wait4)."""
     t0 = time.time()
     with open(log, "ab") as f:
         f.write(f"\n$ {' '.join(map(str, cmd))}\n".encode())
         f.flush()
-        p = subprocess.Popen([str(x) for x in cmd], stdout=f, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([str(x) for x in cmd], stdout=f, stderr=subprocess.STDOUT, env=eval_env())
         _, st, ru = os.wait4(p.pid, 0)
         p.returncode = os.waitstatus_to_exitcode(st)
     return p.returncode, time.time() - t0, ru.ru_utime + ru.ru_stime, ru.ru_maxrss / (1 << 20)
@@ -231,7 +251,7 @@ def main():
     os.makedirs(a.raw, exist_ok=True)
     log = Path(a.raw) / "rails.log"
     t0 = time.time()
-    rec = dict(boards={})
+    rec = dict(boards={}, env=EVAL_ENV)
     try:
         from haslam.board.pinfacts import from_pintypes
         from haslam.intent import facts as F

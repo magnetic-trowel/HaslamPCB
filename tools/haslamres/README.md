@@ -407,7 +407,13 @@ either is a new evaluator and runs gain a new evaluation beside the old (`rephys
   against <baseline>`: per metric B − A with a 95 % bootstrap CI over repositories, the sign-flip p and boards worse /
   better, as the physics guard; it flags an arm with more rail failures while cp1 or completion is better.
 - **Memory and time.** Some boards need far more than others (deco025-resonare-p1-tx 23-89 GB and 2.5-22 h per layout;
-  a median board 2 GB and 3 min). The step has no address-space limit and no timeout of its own; each stored
+  a median board 2 GB and 3 min). Nearly all of it is the switching cells' window solves (`haslam.excite.hotloop`): a
+  window spans every part that carries 5 % of the cell's current, connectors and ICs far away included (deco025's
+  bucks: 74 x 56 mm, 4.2 M cells at 0.0625 mm, 5.8 h and ~90 GB for one window), and by default its pitch is planned
+  for 85 % of the memory free on the host at that moment, so the same layout was solved at 0.0625 mm on a quiet host
+  and 0.125 mm on a busy one (different values, up to 11 % in L_loop). `rails_board.py` therefore runs the evaluator
+  without haslam's environment settings and with `HASLAM_CELL_WINDOW_GB=0` (every window at `CELL_PITCH`): the
+  evaluation is a function of the board alone, and its memory the layout's. The step has no address-space limit and no timeout of its own; each stored
   evaluation records its child's peak RSS, wall and CPU, and `exp submit` / `rephysics submit` declare the board's
   median measured peak as the job's memory (haslamq grows a job past its grant), and add its longest measured time
   to an experiment job's timeout.

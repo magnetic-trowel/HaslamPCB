@@ -180,3 +180,9 @@ def test_report_columns_and_tables():
         r["clean"] = False
     assert any("FLAG" in x for x in haslamres.rails_guard_table(rows, "A", ["A", "B"], {}))
     assert haslamres.rails_table([_row("A", "b0", {})], ["A"]) == []   # nothing measured: no section
+
+
+def test_eval_env_is_the_boards_alone():
+    env = R.eval_env({"PATH": "/bin", "HASLAM_CELL_MAX_CELLS": "1e6", "HASLAM_HOTLOOP_OWN_WINDOW": "1",
+                      "HASLAM_CELL_WINDOW_GB": "12", "HASLAM_DEADLINE": "123", "HASLAM_HOME": "/h"})
+    assert env == {"PATH": "/bin", "HASLAM_DEADLINE": "123", "HASLAM_HOME": "/h", "HASLAM_CELL_WINDOW_GB": "0"}
