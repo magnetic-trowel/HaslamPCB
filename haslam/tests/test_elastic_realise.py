@@ -622,14 +622,15 @@ def test_neck_keeps_the_current_width():
     assert min(t["width"] for t in dr.tracks) >= min(0.6, max(0.15, need)) - 1e-9
 
 
-def test_slot_requires_explicit_permission():
+def test_exposed_pad_via_inside_unless_refused_or_priced():
     from haslam.elastic.io import _slot_place
     b = part("U", 5., 5., [(0, 0, 4., 4., "V", ("F.Cu",))])
     d = design([b], {"V": .3})
     ns = d.nets["V"]
-    for policy in [None, {"via_in_pad": False}, {"via_in_pad": True, "price_per_via_in_pad": 1.}]:
+    for policy in [{"via_in_pad": False}, {"via_in_pad": True, "price_per_via_in_pad": 1.}]:
         d.power_policy = policy
         centre, size, _, strap = _slot_place(d, b, 0, ns, [])
         assert b.pads[0].shape.distance(Point(centre)) > size/2 and strap > 0
-    d.power_policy = {"via_in_pad": True}
-    assert _slot_place(d, b, 0, ns, [])[3] == 0
+    for policy in [None, {"via_in_pad": True}]:    # an exposed pad's thermal via is the default
+        d.power_policy = policy
+        assert _slot_place(d, b, 0, ns, [])[3] == 0

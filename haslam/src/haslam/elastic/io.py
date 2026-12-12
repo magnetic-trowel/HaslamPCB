@@ -796,8 +796,10 @@ def _slot_place(design, body, pi, ns, taken):
     # a pad large enough to hold the via with its mask web (an exposed / thermal pad) takes it inside: the usual
     # thermal via, no strap
     policy = getattr(design, "power_policy", None) or {}
-    # Keep priced in-pad options for the costed search, where they compete with off-pad alternatives.
-    allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", False))
+    # Keep priced in-pad options for the costed search, where they compete with off-pad alternatives. An exposed pad
+    # (one large enough to get here) takes its thermal via by default; only an explicit via_in_pad false refuses it
+    # (filled via-in-pad on small lands stays opt-in in the router's policy).
+    allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", True))
                     and not policy.get("price_per_via_in_pad"))
     if allow_inside and pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
             float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
