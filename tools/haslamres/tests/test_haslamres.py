@@ -350,7 +350,7 @@ def test_rephysics_job_fails_when_no_run_could_be_rebuilt(tmp_path, monkeypatch,
     monkeypatch.setattr(haslamres, "corpus_rows", lambda: {"b1": dict(path="boards/b1")})
     monkeypatch.setattr(haslamres, "evaluators_for", lambda h, k, kc: dict(physics="pid"))
     monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
-    monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid: [(d, r)])
+    monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid, rid=None: [(d, r)])
     monkeypatch.setattr(haslamres, "board_size_mb", lambda row: 1.0)
     monkeypatch.setattr(haslamres, "env_sh", dict)
     monkeypatch.setattr(haslamres, "code_dir", lambda c: tmp_path / "code")
@@ -358,7 +358,7 @@ def test_rephysics_job_fails_when_no_run_could_be_rebuilt(tmp_path, monkeypatch,
     monkeypatch.setattr(haslamres, "_run_kind", lambda r: "route")
     monkeypatch.setenv("HASLAMQ_SCRATCH", str(tmp_path))
 
-    def fake_run(cmd, log, env, timeout):
+    def fake_run(cmd, log, env, timeout, limit_as=True):
         out = Path(cmd[cmd.index("--out") + 1])
         out.write_text(json.dumps(dict(input="i", board_sha256=None, runs=dict(
             r1=dict(error="TypeError: _rebuild() got an unexpected keyword argument 'flags'")))))
@@ -439,10 +439,10 @@ def test_rephysics_job_rebuilds_the_human_layout_with_its_own_harness(tmp_path, 
     import json
     todo = _remeasure_env(tmp_path, monkeypatch, [("human.a0", "h", "9"), ("human.a0.t1", "h", "4"), ("m.a0", "m", "d")])
     monkeypatch.setattr(haslamres, "evaluators_for", lambda h, k, kc: dict(physics="pid"))
-    monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid: todo)
+    monkeypatch.setattr(haslamres, "_rephysics_todo", lambda bid, mids, pid, rid=None: todo)
     calls = []
 
-    def fake_run(cmd, log, env, timeout):
+    def fake_run(cmd, log, env, timeout, limit_as=True):
         cmd = [str(x) for x in cmd]
         out = Path(cmd[cmd.index("--out") + 1])
         if cmd[1].endswith("rebuild_boards.py"):
@@ -483,7 +483,7 @@ def test_rescore_job_scores_the_human_layout_on_its_own_harnesss_task(tmp_path, 
     monkeypatch.setattr(haslamres, "_prepare", fake_prepare)
     specs = []
 
-    def fake_run(cmd, log, env, timeout):
+    def fake_run(cmd, log, env, timeout, limit_as=True):
         cmd = [str(x) for x in cmd]
         got = [x for i, x in enumerate(cmd) if cmd[i - 1] == "--run"]
         specs.extend(got)
@@ -662,7 +662,7 @@ def _fake_prepare(tmp_path, monkeypatch, spec=11):
     monkeypatch.setattr(haslamres, "kicad_version", lambda: "10.0.7")
     monkeypatch.setenv("HASLAMRES_TASK_CACHE", str(tmp_path / "cache"))
 
-    def fake_run(cmd, log, env, timeout):
+    def fake_run(cmd, log, env, timeout, limit_as=True):
         work = Path(cmd[cmd.index("--workdir") + 1])
         task = work / "tasks" / cmd[cmd.index("--only") + 1]
         _touch(task / "route" / "input" / "board.kicad_pcb")

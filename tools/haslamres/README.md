@@ -15,7 +15,7 @@ There are three kinds of record. Each is identified by a hash of what defines it
 |---|---|---|
 | **method** | kind, runner (haslambench adapter + the sha256 of its whole Freerouting install, a `--command` template, or the human reference), parameters, KiCad version, code components (`repo` + `commit`) | a human-readable `name`, description, GitHub links, a copy of the binary, `installs` (each Freerouting install it runs: sha256, source commit), the build note, patches for uncommitted code |
 | **run** | method id + board + attempt (+ task) | output board, logs, CPU and memory, the router's own report, the harness commit that ran it, the experiment that asked for it |
-| **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics) + KiCad version | the score of one run |
+| **evaluation** | evaluator id: the content of the code that scores (git blob/tree ids of `score.py`, `tools.py`, `boardfiles.py`, `kicad_scripts/` for the DRC scorer; `haslam/src` and `physics_board.py` for physics; `haslam/src` and `rails_board.py` for rail physics) + KiCad version | the score of one run |
 
 Consequences:
 - The same recipe always gets the same method id, under any name. Changing any commit, flag, timeout, binary or KiCad version gives a new id. Names may repeat across versions; the id tells them apart.
@@ -48,7 +48,8 @@ Consequences:
       fr-telemetry.tar                every Freerouting run's whole log and result file, `<attempt>/<name>.gz`; attempts' telemetry together stay within 20 MB as stored per run on a board (restart.py, FR_RAW_LIMIT): past that the bulkiest raw parts go first, and `manifest.json` in the tar lists each one kept or dropped
       restart-report.json             the kept attempt's own report (a joint loop: iterations, windows, stop reason)
       restart-report-origin.json      when that board was resumed or had a final pass: the report of the fresh attempt it descends from
-      evals/<eval-id>.json            score (DRC) or physics, per evaluator; <eval-id>.drc.json.gz
+      evals/<eval-id>.json            score (DRC), physics or rail physics (`rails`), per evaluator; <eval-id>.drc.json.gz;
+                                      <eval-id>.eval.json.gz: the raw haslam.excite.evaluate output of a rail evaluation
       bugs.json                       bug records of this run
   experiments/<name>/
     experiment.json, boards.txt       methods, harness and haslam commits, evaluators
@@ -233,7 +234,10 @@ $K rescore submit NAME --harness <pushed commit> [--only ids|@file] [--limit N] 
   same board file gets that evaluation, with `human_from: "board"` and the `task_id` it was scored on.
 - **Physics** (`$K rephysics submit NAME --harness H --haslam K`, `rephysics-job`) re-measures the same way: a
   method's output is rebuilt by the harness that scored it, the human layout by the job's harness
-  (`rebuild_boards.py --reference-run`, the reference it rebuilds from the board), `human_from: "board"`.
+  (`rebuild_boards.py --reference-run`, the reference it rebuilds from the board), `human_from: "board"`. A harness
+  with `rails_board.py` also measures rail physics on every run without an evaluation by its rail evaluator (each
+  rebuilt board once; the run's kept DRC report goes with it), and the experiment gets `rails_current` /
+  `rails_history` beside `physics_current`.
 - **What is written.** A new `evals/<eid>.json` (`rescored: true`, `rescored_with`, `task_prepared_by`,
   `score_version`), beside the old one, never in its place. A place run keeps its old probe, labelled `probe_from`.
 - **Reports.** The experiment's `evaluators.drc_current` points at the new scorer, and `drc_history` lists both.
@@ -315,6 +319,7 @@ methods that are queued. Size the job's `--cpus` and `--mem` from the smoke's me
 3. **Run.** Every missing method runs in one `haslambench run` (built-in adapters, interleaved) or one run per `--command` method. The human layout (the `reference` method) is scored once per board. The haslambench score becomes the run's DRC evaluation.
 4. **Physics.** `physics_board.py` runs haslam's routed module physics on each new run's scored board. The brief is built from the task input, so module ids pair with the human run.
 5. **Archive.** Run folders are written atomically, with bug records. If another experiment's job wrote the same run meanwhile, the first one is kept.
+6. **Rail physics.** `rails_board.py` runs haslam's full board evaluation (`haslam.excite.evaluate`, then `haslam.intent status` for mW_eq) on each stored run's scored board, one board at a time in a child process, with the scorer's DRC report and the task input's project rules, and stores it in the run folder (see [Rail physics](#rail-physics)). It runs after the archive, so a job stopped while measuring keeps its runs; `rephysics` measures them.
 
 Settings for every job:
 - KiCad runs with `MaximumThreads=2`.
@@ -372,6 +377,40 @@ Before task spec 10, prepare drew random uuids for objects that a board file sto
 - **Intent physics** (`### Intent physics`, only with `exp report NAME --intent DIR`): haslamres does not store intent evaluations (`tools/research/physics/eval_intent.sh`, `haslam.excite.evaluate`); `--intent` reads them from `DIR/<board>/<run, method id or human>.{status,ev}.json`. Per method: mean cost (`tiers.cost`, mW_eq), the same without terms whose observation a layout cannot change (`LAYOUT_INDEPENDENT_OBS`: `loss.part`, a part's own dissipation; ratio 1.00 and sd 0 across layouts), the layout cost's median ratio to the human, and the number of boards with no observation, which are left out of the means.
 - **Legal, not worse than the human** (`### Legal, and not worse than the human layout`; `legal_h` in `results.csv`; user decision 2026-11-22): for every placement-type DRC error kind (`score.py` `PLACEMENT_ERROR_TYPES`), no more errors than the board's human layout has, as the route task's input DRC records it (the human placement with its copper stripped, measured once when the task is prepared). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads inside the copper-to-edge clearance), `legal` asks more than the human met. `legal` and `clean` are unchanged. The column appears in a report once it is regenerated, so baselines need `exp report` rerun for it; no run is redone and no evaluation changes.
 - **Manufacturability** (`### Manufacturability`; `mfg_*` columns in `results.csv`): see below. Computed only by `haslamres mfg submit`, never by `exp report`.
+
+## Rail physics
+
+Every run gets a full board evaluation (`haslam.excite.evaluate`) besides the module physics: the module physics
+(Σu) never asks whether the rails meet the board's current, drop and heat needs, so an arm could look better while a
+rail got worse. `tools/haslamres/rails_board.py` measures and judges; its evaluator id hashes `haslam/src` (the
+evaluator, its priors and limits) and the script (extraction and pass/fail) with the KiCad version, so a change to
+either is a new evaluator and runs gain a new evaluation beside the old (`rephysics`).
+
+- **Values** (median corner, as the per-experiment analyses read them): rail and return copper loss (W; the DC copper
+  loss's split by net: rails are the nets a load's drop is measured on, the rails the evaluator asks about and open
+  rails; returns the other priced nets), DC and switching-harmonic copper, loop, switch-node and part losses, each
+  rail -> load drop (V), the hottest track's rise (K), part junctions (C), the status cost tier (mW_eq).
+- **Limit checks** at the typical point, u = value / limit, fail when u > 1: every rail -> load drop (`drop_share` x the
+  rail's voltage), the hottest track's rise (`dT_max_K`, IPC-2221: the track's current capacity), the copper loss
+  (`copper_loss_share` x the delivered power), each part's junction (its class rating), and every rail the copper
+  leaves open (its loads get no current) as a failure. The limits are the evaluator's: the board's operating facts'
+  `requirements` (the corpus board's `board.haslam_intent.json`, with the schematic's pin types as `pins`) when they
+  state them, else `haslam.excite.dc`'s priors, labelled `prior`. A check whose limit is a prior, or whose values
+  rest on class priors the evaluator asks about (its `questions`: a rail's current or voltage estimated from the
+  parts, a part's rating, the ambient), is `assumed` and lists them; stating the fact settles it. An invalid
+  observation or a DC band not computed counts as unknown, never as a pass.
+- **Columns** (`results.csv`): `rail_W`, `return_W`, `rail_copper_W`, `rail_copper_ac_W`, `rail_drop_sum_V`,
+  `rail_drop_max_V`, `rail_drop_max_u`, `rail_heat_K`, `rail_heat_u`, `rail_tj_max_C`, `rail_fail` (failed drops, track
+  rise, copper loss and open rails), `rail_junction_fail`, `rail_limit_fail` (both), `rail_fail_assumed`,
+  `rail_fail_worst` (over the limit at some corner), `rail_unknown`, `rail_checks`, `rail_dc_band`, `rail_mW_eq`,
+  `rail_error`, `rails_scored`, `evaluator_rails`. `REPORT.md` has `### Rail physics` per method and `### Rail physics
+  against <baseline>`: per metric B − A with a 95 % bootstrap CI over repositories, the sign-flip p and boards worse /
+  better, as the physics guard; it flags an arm with more rail failures while cp1 or completion is better.
+- **Memory and time.** Some boards need far more than others (deco025-resonare-p1-tx 23-89 GB and 2.5-22 h per layout;
+  a median board 2 GB and 3 min). The step has no address-space limit and no timeout of its own; each stored
+  evaluation records its child's peak RSS, wall and CPU, and `exp submit` / `rephysics submit` declare the board's
+  median measured peak as the job's memory (haslamq grows a job past its grant), and add its longest measured time
+  to an experiment job's timeout.
 
 ## Manufacturability columns
 
