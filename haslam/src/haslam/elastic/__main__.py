@@ -5,6 +5,7 @@
     [--outline fixed|shrink|auto] [--fanout-checkpoint off|end|early]
 
 IN is an unplaced board (footprints, nets, outline, rules). Poses and copper in it are not read, except locked parts.
+--optimization FILE applies a PowerCopper policy during placement, routing and final copper selection.
 --ground SPEC selects the ground schemes (haslam.elastic.grounds: 'none', 'auto', or e.g. 'vias,plane=30,local').
 --metrics adds the ground metrics of the written board (haslam.elastic.grounds.metrics) to the report.
 --stages: converter power stages as rigid modules (haslam.elastic.stages): 'auto' (default) every commutation cell
@@ -107,6 +108,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--modules")
     ap.add_argument("--report")
+    ap.add_argument("--optimization", help="PowerCopper JSON limits and objective for planning and finishing")
     ap.add_argument("--time", type=float, default=0,
                     help="the run's whole budget in seconds on haslam.budget's clock (counted work under "
                          "HASLAM_BUDGET=work): seed, plan, draw, finish and bridge share it; 0 = loop.SECONDS_PER_PART "
@@ -151,11 +153,11 @@ def main(argv=None):
         mode, opts = outline.policy(a.board, cli=a.outline)
         if mode == "shrink":
             a.board, outline_rep = outline.choose(a.board, opts, Path(a.out).with_suffix(".outline"), seed=a.seed,
-                                                  ground=a.ground, modules=modules)
+                                                  ground=a.ground, modules=modules, optimization=a.optimization)
         else:
             outline_rep = dict(mode="fixed", source=opts["source"])
     # ---- end outline hook
-    design = io.load(a.board, modules=modules)
+    design = io.load(a.board, modules=modules, optimization=a.optimization)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
     # ---- the budget: split "need" (haslam.budget.stage_need): each stage's budget from the board's size, scaled by
@@ -206,13 +208,22 @@ def main(argv=None):
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
         j = bridge_finish(a, design, plan, drawn, modules, rep, j)
+    if a.optimization:
+        from . import power
+        start = time.time()
+        rep["power"], j = power.finish(a.out, design, None if a.no_judge else j)
+        rep["stage_s"]["power"] = time.time() - start
+        if j is not None:
+            rep["judge"] = dict(unconnected=len(j["unconnected"]), counts=j["counts"])
+        unmet = [n for n, r in rep["power"]["nets"].items() if r["status"] != "pass"]
+        print(f"Power {rep['power']['objective']} accepted={rep['power']['accepted']} unmet={unmet}")
     if a.finish != "none":
         from . import negotiate
         rep["plane_audit"] = _brief(_audit(negotiate, design, a.out))     # the delivered board, plane price
     # ---- end finish hook
     if a.metrics:
         from .grounds import metrics
-        rep["metrics"] = metrics.measure(io.load(a.board, modules=modules), a.out, judge=j)
+        rep["metrics"] = metrics.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
     if a.report:
         with open(a.report, "w") as f:
             json.dump(rep, f, indent=1, default=str)
@@ -242,7 +253,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     if j is None:
         j = io.judge(a.out, design=design)
     au_e = _audit(negotiate, design, a.out)
-    m_e = gm.measure(io.load(a.board, modules=modules), a.out, judge=j)
+    m_e = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
     mine = negotiate.rank_key(j, m_e, au_e)
     fanout = a.fanout_checkpoint != "off"
     if a.finish == "negotiate+bridge" and not any(mine[:2] if fanout else mine[:1]):
@@ -262,7 +273,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
             continue
         jb = io.judge(br["board"], design=design)
         au = _audit(negotiate, design, br["board"])
-        mb = gm.measure(io.load(a.board, modules=modules), br["board"], judge=jb)
+        mb = gm.measure(io.load(a.board, modules=modules, optimization=a.optimization), br["board"], judge=jb)
         rk = negotiate.rank_key(jb, mb, au)
         br["rank"], br["audit"] = rk, _brief(au)
         print(f"bridge {tag}: KiCad {len(jb['unconnected'])} unconnected, errors {jb['counts']}, hazards "

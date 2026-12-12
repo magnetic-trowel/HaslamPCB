@@ -113,6 +113,10 @@ class NetSpec:
     current: float = 0.0     # A, 0 = unknown
     via_size: float = 0.6
     via_drill: float = 0.3
+    power_limits: dict | None = None
+    copper_mm: float = 0.035
+    seed_width: float = 0.
+    marginal_cost: float = 0.  # policy cost of an extra mm at target width, a planning tie-break
 
 
 @dataclass

@@ -26,13 +26,13 @@ track. 'auto': pads with no pour of their net on their own layer (or only a part
 and of the brief's decoupling and hot-loop capacitors (on a board poured on both sides the via ties the two pours
 together at the part and shortens the decoupling loop); 'all': every such pad; 'none': no slots. The slots are
 listed in `design.ground_slots` [{body, pad, net, via (local x, y), size, drill, strap_width, copper (via index[,
-strap index])}] and on each body (`body.ground_slots`); a pad big enough to hold the via (an exposed pad) gets it
-inside, without a strap. A pin within SHARE_REACH of a same-net pin that has a slot shares that via.
+strap index])}] and on each body (`body.ground_slots`); inside-pad slots require an explicit via-in-pad policy. A pin within SHARE_REACH of a same-net pin that has a slot shares that via.
 
 The DC plan's per-pad currents are kept as `design.pad_currents` {"REF.NUM": A, positive into the copper} (empty
 when the plan does not build); haslam.elastic.ground solves the ground sheet with them.
 
-Odd input never raises: what was approximated or skipped is listed in `design.notes` (a plain attribute).
+Explicit optimization limits override inferred loads. Invalid policies raise ValueError.
+Approximations and skipped input are listed in `design.notes`.
 """
 from __future__ import annotations
 
@@ -292,7 +292,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     return b
 
 
-def load(path, modules=None, intent=None, ground_vias="none") -> Design:
+def load(path, modules=None, intent=None, ground_vias="none", optimization=None) -> Design:
     """The Design of an unplaced board (see the module docstring). `modules`: a JSON path or list of module
     specs; `intent`: a haslam.intent/1 path or dict (default: the board's own intent file); `ground_vias`:
     'auto' | 'all' | 'none', which pads of poured nets get a via slot on their part."""
@@ -375,7 +375,18 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
         for pi, p in enumerate(b.pads):
             if p.net and pi not in closed:
                 pins.setdefault(p.net, []).append((bi, pi))
-    from haslam.route.power_copper import current_need
+    from . import power
+    from haslam.route.power_copper import _operating
+    from haslam.excite.beliefs import board_facts
+    try:
+        operating = board_facts(_intent_doc(intent) if intent is not None else _operating(path), path)
+    except (OSError, ValueError, TypeError) as exc:
+        notes.append(f"part currents unavailable: {exc}")
+        operating = {}
+    policy = power.currents(board, brief, operating, optimization, amps, pad_currents, notes)
+    specs = policy["nets"] if policy else {}
+    tcu = board.stackup.cu_thickness if board.stackup else []
+    thickness = min(tcu[0], tcu[-1]) if tcu else 0.035
     nets = {}
     for name, plist in pins.items():
         bn = board.nets.get(name)
@@ -388,10 +399,14 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
             return float(v) if v is not None else fallback
         width = get("track_width", 0.25)
         a = float(amps.get(name, 0.0))
-        width = max(width, current_need(a)) if a > 0 else width
+        width = max(width, track_min)
         nets[name] = NetSpec(name, width=width, clearance=get("clearance", 0.2), neck=min(track_min, width),
                              tension=tension.get(name, SIGNAL_TENSION), plane=name in zone_nets, pins=plist,
-                             current=a, via_size=get("via_diameter", 0.6), via_drill=get("via_drill", 0.3))
+                             current=a, via_size=get("via_diameter", 0.6), via_drill=get("via_drill", 0.3),
+                             copper_mm=thickness, power_limits=specs.get(name), seed_width=width)
+        if a > 0:
+            ns = nets[name]
+            ns.width = max(width, power.target(ns))
 
     single = sorted(n for n, s in nets.items() if len(s.pins) < 2)
     if single:
@@ -458,6 +473,15 @@ def load(path, modules=None, intent=None, ground_vias="none") -> Design:
     d.pours = pours
     d.pour_rules = pour_rules
     d.pad_currents = pad_currents
+    d.power_policy = policy
+    if board.stackup:
+        d.board_thickness = board.stackup.thickness
+    for n in specs:
+        if n not in nets:
+            raise ValueError(f"No routable pads for power net {n}")
+        ns = nets[n]
+        if len(ns.pins) == 2:
+            ns.width = max(ns.width, power.target(ns, math.dist(*(d.pad_point(*p) for p in ns.pins))))
     _attach_rules(d, board, path, notes)
     d.ground_slots = []
     if ground_vias not in (None, False, "none"):
@@ -771,7 +795,13 @@ def _slot_place(design, body, pi, ns, taken):
     best = None
     # a pad large enough to hold the via with its mask web (an exposed / thermal pad) takes it inside: the usual
     # thermal via, no strap
-    if pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
+    policy = getattr(design, "power_policy", None) or {}
+    # Keep priced in-pad options for the costed search, where they compete with off-pad alternatives. An exposed pad
+    # (one large enough to get here) takes its thermal via by default; only an explicit via_in_pad false refuses it
+    # (filled via-in-pad on small lands stays opt-in in the router's policy).
+    allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", True))
+                    and not policy.get("price_per_via_in_pad"))
+    if allow_inside and pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
             float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
         return (float(c[0]), float(c[1])), size, drill, 0.0
     for k, (turn, step) in enumerate((t, s) for s in SLOT_STEPS for t in SLOT_TURNS):
@@ -784,6 +814,8 @@ def _slot_place(design, body, pi, ns, taken):
         margin = math.inf
         for q in others:
             if q.net == ns.name:
+                if not q.through:
+                    margin = min(margin, q.shape.distance(vp) - r - SLOT_GAP)
                 continue
             clr = pc_fn(ns.name, q.net) if (pc_fn and q.net) else max(ns.clearance, design.min_clearance)
             need_cu = r + clr
@@ -802,7 +834,7 @@ def _slot_place(design, body, pi, ns, taken):
             best = (score, v)
     if best is None:
         # a pad large enough to hold the via (an exposed pad) takes it inside: the usual thermal via
-        if pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
+        if allow_inside and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
                 float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
             return (float(c[0]), float(c[1])), size, drill, 0.0
         return None

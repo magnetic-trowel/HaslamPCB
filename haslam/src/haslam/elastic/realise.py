@@ -1319,6 +1319,9 @@ def _via_region(ctx, net, c, r, area, drill=0.0):
         for i in fx.near(reg, reach):
             if fx.net[i] != net or not net:
                 parts.append(fx.grown(int(i), ctx.pair(net, fx.net[i]) + r + MARGIN + ctx.extra(fx, i)))
+            elif fx.pad[i] >= 0 and not ctx.d.bodies[fx.body[i]].pads[fx.pad[i]].through:
+                # Only the explicitly authorized pad array pass may drill a same-net SMD land.
+                parts.append(fx.grown(int(i), r + MARGIN))
         tr = ctx.tracks[ly]
         for i in tr.near(bounds, reach):
             if tr.net[i] != net:
@@ -1749,8 +1752,8 @@ def _land_width(design, end):
 
 
 def _neck_of(design, ns, w, band=None):
-    """Narrowest width near a pad: the net's neck, raised to what its current needs (IPC-2221 at the repo's margin,
-    haslam.route.power_copper.current_need) but never above the land the band enters (the repo's neck rule:
+    """Narrowest width near a pad: apply the thermal and current-density target up to the land width.
+    The land limits the neck (the repo's neck rule:
     copper beside a land no wider than the land; a current needing more than the land is a land hazard there, not a
     reason to leave the pad unconnected)."""
     if ns is None or not ns.neck or ns.neck <= 0:
@@ -1758,8 +1761,8 @@ def _neck_of(design, ns, w, band=None):
     need = 0.0
     if getattr(ns, "current", 0.0) and ns.current > 0:
         try:
-            from haslam.route.power_copper import current_need
-            need = float(current_need(ns.current))
+            from .power import target
+            need = target(ns)
         except Exception:   # the rule module unavailable: the net's own neck stands
             need = 0.0
         if band is not None and need > ns.neck:

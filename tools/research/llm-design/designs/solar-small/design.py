@@ -1,5 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Before routing, adapt the cost or efficiency policy in ../../synth/examples/usb-led/README.md
+# Set rail and return loads, parallel vias and plane stitching. Keep via_in_pad false unless approved.
 """solar-small: a <= 10 W solar charger for a 12 V lead-acid or 4S LiFePO4 battery, efficient from milliwatts up.
 
 Architecture (DESIGN.md has the trade study and the numbers):
