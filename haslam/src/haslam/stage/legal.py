@@ -88,3 +88,73 @@ def check(board_path, cell, reference_drc, out_json=None, repairs=None):
     res["stage_nets_open"] = [n for n in res["unconnected_nets"] if n in stage]
     res["repairs"] = list(repairs or [])
     return res
+
+
+# the part checks and KiCad's severity of each when a project does not set one (kicad-cli 10 reports them as errors:
+# tests/test_stage_legal.py test_part_conflicts_agree_with_kicad; haslam.place.problem.Problem.is_error alike)
+KICAD_DEFAULT_SEVERITY = {"courtyards_overlap": "error", "pth_inside_courtyard": "error",
+                          "npth_inside_courtyard": "error"}
+AREA_EPS = 1e-6       # mm^2 of courtyard overlap that is one (haslam.place.exact: touching is legal)
+
+
+def _part_shapes(fp):
+    """({courtyard layer: geometry}, [(hole geometry, pad number, npth)]) of `fp` at its pose: the courtyards KiCad
+    tests (deflated by its 5 um, haslam.board.transform.courtyard) and the drilled holes of its pads."""
+    from shapely.ops import unary_union
+    from haslam.board import transform
+    from haslam.place.legalize import hole_shape
+    cy = {}
+    for which, layer in zip(("own", "opposite"), transform.courtyard_layers(fp)):
+        polys = transform.courtyard(fp, which=which, deflate=transform.KICAD_COURTYARD_DEFLATE)
+        if polys:
+            g = unary_union(polys)
+            if not g.is_empty:
+                cy[layer] = g
+    holes = [(transform.place_geom(hole_shape(p), fp.x, fp.y, fp.rot, fp.side), p.number, p.kind == "np_thru_hole")
+             for p in fp.pads if p.drill]
+    return cy, holes
+
+
+def part_conflicts(board, parts=None, before=None):
+    """KiCad's errors between two parts of `board`, from its geometry alone (no copper, no KiCad run): courtyards
+    overlapping on a courtyard layer (courtyards_overlap) and a part's drilled hole in another part's courtyard
+    (pth_inside_courtyard / npth_inside_courtyard, once per hole and part), each only where the board's project
+    (else KiCad's default) makes it an error. `parts`: uuids; only pairs with one of them are checked (default
+    all). `before`: a board of the same parts at other poses; a conflict it already has is not counted (the reference
+    has it too). Returns [dict(type, refs, layer | pad)] in KiCad's counting: one item per report KiCad makes."""
+    sev = dict(KICAD_DEFAULT_SEVERITY)
+    sev.update(getattr(board.rules, "severities", None) or {})
+    on = {t for t in KICAD_DEFAULT_SEVERITY if sev.get(t) == "error"}
+    if not on:
+        return []
+
+    def find(b):
+        fps = [f for f in b.footprints if f.on_board]
+        sh = {f.uuid: _part_shapes(f) for f in fps}
+        out = []
+        for i, f in enumerate(fps):
+            for g in fps[i + 1:]:
+                if parts is not None and f.uuid not in parts and g.uuid not in parts:
+                    continue
+                (cf, hf), (cg, hg) = sh[f.uuid], sh[g.uuid]
+                if "courtyards_overlap" in on:
+                    for layer in sorted(set(cf) & set(cg)):
+                        a, c = cf[layer], cg[layer]
+                        if a.intersects(c) and a.intersection(c).area > AREA_EPS:
+                            out.append(dict(type="courtyards_overlap", refs=(f.ref, g.ref), uuids=(f.uuid, g.uuid),
+                                            layer=layer))
+                for (holes, owner), (cy, other) in (((hf, f), (cg, g)), ((hg, g), (cf, f))):
+                    for h, num, npth in holes:
+                        kind = "npth_inside_courtyard" if npth else "pth_inside_courtyard"
+                        if kind in on and any(h.intersects(c) for c in cy.values()):
+                            out.append(dict(type=kind, refs=(owner.ref, other.ref), uuids=(owner.uuid, other.uuid),
+                                            pad=num))
+        return out
+
+    def key(c):
+        return c["type"], c["uuids"], c.get("layer"), c.get("pad")
+    found = find(board)
+    if before is not None and found:
+        had = {key(c) for c in find(before)}
+        found = [c for c in found if key(c) not in had]
+    return [{k: v for k, v in c.items() if k != "uuids"} for c in found]

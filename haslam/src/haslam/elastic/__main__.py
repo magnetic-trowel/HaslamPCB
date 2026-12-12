@@ -14,8 +14,9 @@ FILE pre-made module specs.
 --finish: 'negotiate' closes what the drawer left open by negotiated rip-up and reroute (haslam.elastic.negotiate);
 'bridge' keeps the engine's placement and its critical copper (locked) and routes the rest with haslam.route.cli;
 'negotiate+bridge' negotiates, then, only when KiCad still finds opens, first closes the opens with the engine's
-whole drawing locked ('close' bridge), trying local repair for 1-4 remaining opens before rerouting (full
-bridge), keeping the best board by negotiate.rank_key (opens, errors, then the plane price's physics, track length);
+whole drawing locked ('close' bridge), with --lastmile trying local repair for 1-4 remaining opens, and only if
+that still falls short re-routes the non-critical copper (full bridge), keeping the best board by negotiate.rank_key
+(integrity problems, opens, errors, then the plane price's physics, track length);
 'none' leaves the draw phase's drawing.
 --fanout-checkpoint: 'end' enables fanout and neckdown in the finishing bridge. 'early' also runs one disposable
 probe during planning and feeds actionable blocked exits and placement violations into elastic's next relaxation.
@@ -31,6 +32,7 @@ import argparse
 import json
 import sys
 import time
+from collections import Counter
 
 from . import io, loop, physics
 
@@ -226,8 +228,11 @@ def main(argv=None):
     j = None
     if not a.no_judge:
         j = io.judge(a.out, design=design)
-        rep["judge"] = dict(unconnected=len(j["unconnected"]), counts=j["counts"])
-        print(f"KiCad: {len(j['unconnected'])} unconnected, errors {j['counts']}")
+        rep["judge"] = _judge_brief(j)
+        print(f"KiCad: {len(j['unconnected'])} unconnected, errors {j['counts']}, integrity problems "
+              f"{len(j.get('invalid') or [])}")
+        for p in (j.get("invalid") or [])[:5]:
+            print(f"  invalid: {p['code']}: {p['message']}")
     mark("judge")
     # ---- finish hook: the bridge (haslam.elastic.negotiate.bridge) on the written board ------------------------
     if a.finish in ("bridge", "negotiate+bridge"):
@@ -257,12 +262,13 @@ def main(argv=None):
     if a.report:
         with open(a.report, "w") as f:
             json.dump(rep, f, indent=1, default=str)
-    # one line for a harness that keeps only the log: the run's own ranking key of what it delivered (KiCad opens,
-    # KiCad errors, its place-terms physics total), what each stage spent and why it stopped
+    # one line for a harness that keeps only the log: the run's own ranking key of what it delivered (integrity
+    # problems as the benchmark's scorer would find them, KiCad opens, KiCad errors, its place-terms physics total),
+    # what each stage spent and why it stopped
     jd = rep.get("judge") or {}
     phys = (rep.get("physics") or {}).get("total")
     print("[elastic.summary] " + json.dumps(dict(
-        rank=[jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
+        rank=[jd.get("invalid"), jd.get("unconnected"), sum((jd.get("counts") or {}).values()) if jd else None, phys],
         stage_s={k: round(v, 1) for k, v in (rep.get("stage_s") or {}).items()}, stops=rep.get("stops"),
         need_plan=rep.get("need_plan"), bridge=(rep.get("bridge") or {}).get("kept") or (rep.get("bridge") or {}).get(
             "skipped"), seconds=round(rep["wall_s"], 1), loop_s=round(rep["run_s"], 1)), default=str), flush=True)
@@ -283,12 +289,18 @@ def _last_mile(close, seed, seconds):
         path = drc.stage_board(close["board"], close["input"], Path(close["input"]).parent / "lastmile")
         report = bridge.last_mile_only(close["input"], close["board"], path, seed=seed, time_s=seconds)
         result["final"] = report.get("final")
-        if report.get("final") and report["final"]["unconnected"] < close["rank"][0]:
+        if report.get("final") and report["final"]["unconnected"] < close["rank"][1]:
             result["board"] = str(path)
     except Exception as exc:
         result["error"] = f"{type(exc).__name__}: {exc}"
     result["seconds"] = round(time.monotonic() - start, 2)
     return result
+
+
+def _judge_brief(j):
+    """The report's judge: opens, error counts by type, integrity problems (io.integrity) by code."""
+    return dict(unconnected=len(j["unconnected"]), counts=j["counts"], invalid=len(j.get("invalid") or []),
+                invalid_codes=dict(Counter(p["code"] for p in j.get("invalid") or [])))
 
 
 def bridge_finish(a, design, plan, drawn, modules, rep, j):
@@ -317,7 +329,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
                 rep["metrics"] = m_e
 
     fanout = a.fanout_checkpoint != "off"
-    if a.finish == "negotiate+bridge" and not any(mine[:2] if fanout else mine[:1]):
+    if a.finish == "negotiate+bridge" and not any(mine[1:3] if fanout else mine[1:2]):
         reuse_engine()
         rep["bridge"] = dict(skipped="no opens")
         return j
@@ -345,7 +357,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
             limit = min(seconds, 90.)
             if not close.get("input") or limit <= repair.LAST_MILE_MIN_S + 5:
                 continue
-            sources = [c for c in cands if not c["rank"][1] and 0 < c["rank"][0] <= 4
+            sources = [c for c in cands if not c["rank"][0] and not c["rank"][2] and 0 < c["rank"][1] <= 4
                        and "error" not in c["audit"]]
             if not sources:
                 continue
@@ -376,17 +388,17 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
         if tag == "lastmile":
             # A closure can cut a previously healthy net's reference plane.
             br["new_return_failures"] = sorted(_return_failures(au) - _return_failures(source["audit"]))
-            if rk[1] or au.get("error") or rk[0] >= source["rank"][0] or br["new_return_failures"]:
+            if rk[0] or rk[2] or au.get("error") or rk[1] >= source["rank"][1] or br["new_return_failures"]:
                 continue
         cands.append(dict(name=tag, board=br["board"], judge=jb, audit=au, rank=rk))
-        # Delay expensive sheet solves until a candidate could actually win.
-        # meets the specification (as main: opens, and errors only with fanout): the full re-route is not needed
-        if not any(rk[:2] if fanout else rk[:1]) and accepted(cands[-1]):
+        # meets the specification (opens, and errors only with fanout): the full re-route is not needed;
+        # sheet solves are delayed until a candidate could win
+        if not any(rk[1:3] if fanout else rk[1:2]) and accepted(cands[-1]):
             break
     ranked = reversed(cands) if a.finish == "bridge" else sorted(cands, key=lambda c: c["rank"])
     best = next(c for c in ranked if accepted(c))
     out.update(kept=best["name"], rank={c["name"]: c["rank"] for c in cands},
-               key="opens, errors, plane spend + hot loops (mm), track mm",
+               key="integrity problems, opens, errors, plane spend + hot loops (mm), track mm",
                seconds_total=round(time.time() - t, 1), board=best["board"] if best["name"] != "engine" else None)
     out["audit"] = {c["name"]: _brief(c["audit"]) for c in cands}
     rep["bridge"] = out
@@ -402,7 +414,7 @@ def bridge_finish(a, design, plan, drawn, modules, rep, j):
     shutil.copy2(a.out, eng)           # the engine's own board, kept beside for comparison
     out["engine_board"] = eng
     shutil.copy2(best["board"], a.out)
-    rep["judge"] = dict(unconnected=len(best["judge"]["unconnected"]), counts=best["judge"]["counts"])
+    rep["judge"] = _judge_brief(best["judge"])
     return best["judge"]
 
 
