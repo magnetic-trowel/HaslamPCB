@@ -287,6 +287,75 @@ def splu_node_system(Sn):
             raise
         raise MemoryError(f"SuperLU factorization of {Sn.shape[0]} nodes failed ({e}): out of memory") from e
 
+# the node system's solver: "lu" (SuperLU, splu_node_system) or "amg" (NodeAMG: memory linear in the nodes). A caller
+# sets it for a block of solves (haslam.excite.hotloop's window solves)
+NODE_SOLVER = ContextVar("haslam_em_node_solver", default="lu")
+
+
+@contextmanager
+def node_solver(kind):
+    token = NODE_SOLVER.set(kind)
+    try:
+        yield
+    finally:
+        NODE_SOLVER.reset(token)
+
+
+class NodeAMG:
+    """Sn^-1 by smoothed-aggregation AMG (pyamg; evolution strength: Sn's off-diagonals, the 2x2 patch blocks'
+    inverses, spread over all phases, and the classical strength measure then aggregates badly: 114 inner
+    iterations against 8 on a 53k-node window) preconditioning COCG on Sn (complex symmetric), each solve to the outer
+    solve's own tolerance `tol`: the outer COCG is a projected CG that needs the constraint (KCL) held to its
+    tolerance (a fixed number of V-cycles does not converge), and no finer, since the outer iteration resolves
+    nothing below it. Memory: Sn and its hierarchy (operator complexity ~1.4), linear in the nodes, against the LU's
+    n log n fill (SuperVoxHenry, arXiv 2105.08627: 12x on the same Schur complement)."""
+
+    def __init__(self, Sn, tol):
+        import pyamg
+        self.A = Sn.tocsr()
+        n = self.A.shape[0]
+        self.ml = pyamg.smoothed_aggregation_solver(self.A, B=np.ones((n, 1), self.A.dtype), symmetry="symmetric",
+                                                    strength="evolution")
+        self.M = self.ml.aspreconditioner(cycle="V")
+        self.tol = tol
+        self.its = 0
+        self.L = self.U = sp.csr_matrix((1, 1))
+        self.nnz = int(sum(lv.A.nnz for lv in self.ml.levels))
+
+    def _solve1(self, b, maxiter=1000):
+        x = np.zeros_like(b)
+        bn = np.linalg.norm(b)
+        if bn == 0:
+            return x
+        r = b.copy()
+        z = self.M(r)
+        p = z.copy()
+        rz = r @ z
+        for it in range(1, maxiter + 1):
+            q = self.A @ p
+            pq = p @ q
+            if not abs(pq) > BREAKDOWN * np.linalg.norm(p) * np.linalg.norm(q):
+                break
+            a = rz / pq
+            x += a * p
+            r -= a * q
+            if np.linalg.norm(r) <= self.tol * bn:
+                break
+            z = self.M(r)
+            rzn = r @ z
+            p = z + (rzn / rz) * p
+            rz = rzn
+        self.its += it
+        budget.charge("em_iter", it * len(b))         # units: unknown-iterations of the node system
+        return x
+
+    def solve(self, b):
+        b = np.asarray(b, np.complex128)
+        if b.ndim == 1:
+            return self._solve1(b)
+        return np.stack([self._solve1(np.ascontiguousarray(b[:, c])) for c in range(b.shape[1])], axis=1)
+
+
 class System:
     """The saddle-point system of one frequency, its preconditioner and its solves."""
 
@@ -397,10 +466,10 @@ class System:
         t = time.time()
         # Sn is structurally symmetric: a symmetric ordering with diagonal pivots (threshold 0.1) fills
         # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
-        self.lu = splu_node_system(Sn)
+        self.lu = NodeAMG(Sn, TOL) if NODE_SOLVER.get() == "amg" else splu_node_system(Sn)
         self.t_factor = time.time() - t
         # units: L.nnz + U.nnz of the Schur complement's LU, as calibrated (ordering.fill reads lu.nnz, a different count)
-        budget.charge("em_factor", self.lu.L.nnz + self.lu.U.nnz)
+        budget.charge("em_factor", getattr(self.lu, "nnz", None) or self.lu.L.nnz + self.lu.U.nnz)
 
     @property
     def nbytes(self):
