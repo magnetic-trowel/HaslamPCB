@@ -97,16 +97,24 @@ def test_attached_via_serves_only_inside_the_pour(inside):
     assert len(vias) == 1 and tracks
 
 
-def test_exposed_pad_takes_its_via_inside():
+@pytest.mark.parametrize("policy,inside", [
+    ({}, True), ({"via_in_pad": False}, False), ({"via_in_pad": True}, True),
+    ({"via_in_pad": True, "price_per_via_in_pad": 0.2}, False),
+])
+def test_exposed_pad_respects_via_permission_and_pricing(policy, inside):
     pads = [PadShape("U1", "9", "GND", box(-1.5, -1.5, 1.5, 1.5), ("F.Cu",))]
     u1 = Body("U1", ("U1",), pads, box(-2, -2, 2, 2), x=5, y=5, part_poses={"U1": (0, 0, 0, "F")})
     d = Design(bodies=[u1], nets={"GND": NetSpec("GND", 0.25, 0.2, 0.2, plane=True, pins=[(0, 0)])},
                outline=box(0, 0, 10, 10), layers=["F.Cu", "B.Cu"], plane_layers={"B.Cu": "GND"},
                min_clearance=0.2, min_width=0.2)
     d.pours = [("GND", "B.Cu", box(0, 0, 10, 10))]
+    d.power_policy = policy
     grounds.apply(d, "vias=all")
     s = d.ground_slots[0]
-    assert s["strap_width"] == 0 and abs(s["via"][0]) < 1e-9 and abs(s["via"][1]) < 1e-9
+    if inside:
+        assert s["strap_width"] == 0 and abs(s["via"][0]) < 1e-9 and abs(s["via"][1]) < 1e-9
+    else:
+        assert s["strap_width"] > 0 and max(map(abs, s["via"])) > 1.5
 
 
 def test_module_copper_bonds_pads():
@@ -369,3 +377,19 @@ def test_phys_edge_priors_only_for_switching_drivers():
     c = C_PIN * 1e12 + 30.0 * cprime_hj(0.25, ph.h, 4.5)
     assert abs(ph._signal_current("SIG", 10.0, 30.0, 3.3) - c * 3.3 / 10.0 * 1e-3) < 1e-12
     assert ph._signal_current("SIG", 0.1, 30.0, 3.3) == 3.3 / Z0
+
+
+def test_auto_two_terminal_power_return_keeps_power_width():
+    d = toy(plane=True)
+    d.plane_layers = {}
+    d.nets["GND"].plane = False
+    g = d.nets["GND"]
+    assert len(g.pins) > 2
+    g.power_limits = {"amps": 3.0}
+    assert grounds.choose(d)[0] == grounds.AUTO_NOPLANE
+    g.pins = g.pins[:2]
+    assert grounds.choose(d)[0] == "local"
+    g.power_limits = None
+    assert grounds.choose(d)[0] == grounds.AUTO_NOPLANE
+    g.power_limits = {"amps": 3.0}
+    assert grounds.choose(_poured(d))[0] == grounds.AUTO_PLANE

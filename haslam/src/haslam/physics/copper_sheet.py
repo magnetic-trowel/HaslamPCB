@@ -35,14 +35,36 @@ def factor(hz, thickness):
     return max(1.0, slab(hz, thickness * 1e-3, 1e3 / mat.RHO_CU_OHM_MM))
 
 
-def _triangles(poly, pitch):
+def _axis(start, stop, pitch, features):
+    """Halve intervals near contact edges, corners and width transitions."""
+    lo = np.arange(start, stop, pitch)
+    if features is None:
+        return lo, lo + pitch
+    indices = np.floor((features - start) / pitch).astype(int)
+    split = np.zeros(len(lo), bool)
+    for shift in (-1, 0, 1):
+        split[np.clip(indices + shift, 0, len(lo)-1)] = True
+    edges = np.sort(np.r_[lo, lo[split] + pitch / 2, lo[-1] + pitch])
+    return edges[:-1], edges[1:]
+
+
+@lru_cache(maxsize=4)
+def _triangles(poly, pitch, adaptive=False):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
     pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
-    xx, yy = np.meshgrid(np.arange(x, u, pitch), np.arange(y, v, pitch))
-    cells = sh.box(xx.ravel(), yy.ravel(), xx.ravel() + pitch, yy.ravel() + pitch)
+    # A tensor grid keeps shared edges conforming. Bound the fully split
+    # mesh by the same cell budget as the uniform solver.
+    if adaptive:
+        pitch = max(pitch, 2 * math.sqrt((u-x)*(v-y)/12000), (u-x)/6000, (v-y)/6000)
+        fx, fy = sh.get_coordinates(poly).T
+    else:
+        fx = fy = None
+    left, right = _axis(x, u, pitch, fx)
+    bottom, top = _axis(y, v, pitch, fy)
+    cells = sh.box(left, bottom[:, None], right, top[:, None]).ravel()
     # Most cells in wide copper are regular. Avoid GEOS overlays and CDT there.
     sh.prepare(poly)
     inside = sh.contains_properly(poly, cells)
@@ -58,7 +80,7 @@ def _triangles(poly, pitch):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
     ts = tuple(
         (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
@@ -84,14 +106,14 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
     uniform = not vs and len({p[1] for p in props}) == 1
     ratio = factor(hz, props[0][1]) if uniform else 1.0
-    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch).copy()
-    for key in ("drop", "power", "rise"):
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive).copy()
+    for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
     return r
 
 
 @lru_cache(maxsize=64)
-def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False):
     total = sum(v for k, v in flow if v > 0)
     loads = {k: v / total for k, v in flow}
     nodes = {k: i for i, (k, _, _) in enumerate(ps)}
@@ -152,10 +174,18 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
             continue
-        tri = _triangles(domain, pitch)
+        tri = _triangles(domain, pitch, adaptive)
         if not len(tri):
             continue
-        pts, ids = np.unique(tri.reshape(-1, 2), axis=0, return_inverse=True)
+        # Keep the same lexicographic numbering without structured-record sorting.
+        xy = tri.reshape(-1, 2)
+        order = np.lexsort((xy[:, 1], xy[:, 0]))
+        sorted_xy = xy[order]
+        first = np.r_[True, np.any(sorted_xy[1:] != sorted_xy[:-1], axis=1)]
+        pts = sorted_xy[first]
+        ids = np.empty(len(order), dtype=np.int32)
+        ids[order] = np.cumsum(first, dtype=np.int32) - 1
+        del order, sorted_xy, first, xy
         labels = np.full(len(pts), -1)
         tree = sh.STRtree(sh.points(pts))
         for i, g in contacts:
@@ -176,7 +206,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
             raise Unsupported("degenerate triangle")
         grad = d / (2 * area[:, None, None])
         base = (grad @ grad.transpose(0, 2, 1)) * area[:, None, None]
-        blocks.append((ix, base, area, grad, tri.mean(axis=1), layer, t, h))
+        blocks.append((ix, base, area, grad, None if electrical_only else tri.mean(axis=1), layer, t, h))
+        del tri, d, ids, labels, pts, tree
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
     if not blocks or n > 100000:
         raise Unsupported("empty or oversized mesh")
@@ -184,14 +215,17 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
     film = np.zeros(n)
 
     def add(ix, base, ge, gt):
+        ix = ix.astype(np.int32, copy=False)  # n <= 100000
         rows.append(np.repeat(ix, ix.shape[1], axis=1).ravel())
         cols.append(np.tile(ix, (1, ix.shape[1])).ravel())
         elec.append((base * ge).ravel())
-        therm.append((base * gt).ravel())
+        if not electrical_only:
+            therm.append((base * gt).ravel())
 
     for ix, base, area, grad, pts, l, t, h in blocks:
         add(ix, base, t / (mat.RHO_CU_OHM_MM * factor(hz, t)), t * mat.K_CU * 1e-3)
-        np.add.at(film, ix, area[:, None] * h / 3)
+        if not electrical_only:
+            np.add.at(film, ix, area[:, None] * h / 3)
     for i, h in sinks:
         film[i] += h
     for a, b, A, L, *_ in barrels:
@@ -202,9 +236,12 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
             A / L * mat.K_CU * 1e-3,
         )
     indices = np.concatenate(rows), np.concatenate(cols)
+    del rows, cols
 
     def matrix(values):
-        return sparse.coo_matrix((np.concatenate(values), indices), shape=(n, n)).tocsr()
+        data = values[0] if len(values) == 1 else np.concatenate(values)
+        values.clear()
+        return sparse.coo_matrix((data, indices), shape=(n, n)).tocsr()
 
     G = matrix(elec)
     _, cc = connected_components(G, directed=False)
@@ -230,16 +267,22 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
             raise Unsupported(str(e)) from e
     else:
         V = np.zeros(n)
-        V[keep] = spsolve(G[keep][:, keep], I[keep])
+        from . import incremental
+        V[keep] = incremental.solve(G[keep][:, keep], I[keep])
         branch = [(V[a] - V[b]) * A / (L * rho) for a, b, A, L, *_ in barrels]
     if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
         raise Unsupported("ill-conditioned sheet solve")
-    heat = np.zeros(n)
+    heat = np.zeros(n) if not electrical_only else None
+    dissipated = 0.
     density = 0.0
     for ix, base, area, grad, pts, l, t, h in blocks:
         field = np.linalg.norm(np.einsum("ni,nij->nj", V[ix], grad), axis=1)
         J = field / (mat.RHO_CU_OHM_MM * factor(hz, t))
-        np.add.at(heat, ix, (area * t * field * J / 3)[:, None])
+        watts = area * t * field * J
+        if electrical_only:
+            dissipated += float(watts.sum())
+            continue
+        np.add.at(heat, ix, (watts / 3)[:, None])
         # A sharp corner can have a singular point peak. Look for the
         # strongest *sustained* RMS density, including the straight neck
         # next to the corner. Stop once the remaining upper bound is low.
@@ -254,11 +297,26 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
                 where = (*pts[k], l)
     currents = []
     for (a, b, A, L, x, y, l), amp in zip(barrels, branch):
+        if electrical_only:
+            dissipated += abs(amp)**2 * rho * L / A
+            continue
         j = abs(amp) / A
         currents.append((x, y, l, float(j * A)))
         heat[[a, b]] += abs(amp)**2 * rho * L / (2 * A)
         if j > density:
             density, where = j, (x, y, l)
+    sources = [V[nodes[k]] for k, v in loads.items() if v > 0]
+    sinks = [k for k, v in loads.items() if v < 0]
+    if np.iscomplexobj(V):
+        drop, load = max((abs(src - V[nodes[k]]), k) for k in sinks for src in sources)
+    else:
+        load = min(sinks, key=lambda k: V[nodes[k]])
+        drop = max(sources) - V[nodes[load]]
+    if electrical_only:
+        power = float((I @ V).real)
+        if power <= 0 or not math.isclose(dissipated, power, rel_tol=1e-5):
+            raise Unsupported("power balance")
+        return dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()))
     if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
         raise Unsupported("power balance")
     K = matrix(therm) + sparse.diags(film)
@@ -268,13 +326,6 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch):
         raise Unsupported("thermal solve")
     hot = max((temp[ix].mean(axis=1).max(), l, j) for j, (ix, _, _, _, _, l, _, _) in enumerate(blocks))
     ix, _, _, _, pts, l, _, _ = blocks[hot[2]]
-    sources = [V[nodes[k]] for k, v in loads.items() if v > 0]
-    sinks = [k for k, v in loads.items() if v < 0]
-    if np.iscomplexobj(V):
-        drop, load = max((abs(src - V[nodes[k]]), k) for k in sinks for src in sources)
-    else:
-        load = min(sinks, key=lambda k: V[nodes[k]])
-        drop = max(sources) - V[nodes[load]]
     return dict(
         drop=float(drop),
         via_partial_nh=partial, via_mutual_nh=mutual,

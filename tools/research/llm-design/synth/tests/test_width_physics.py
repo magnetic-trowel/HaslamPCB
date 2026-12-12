@@ -315,3 +315,16 @@ def test_pad_entrance_and_neck_with_one_continuous_pour():
         assert r["drop_mv"] > 16 / 0.25 * wc.RHO_CU / 35e-6 * 3000
         result.append(r["drop_mv"])
     assert result[0] == pytest.approx(result[1], rel=1e-5)
+
+
+@pytest.mark.parametrize("hz", [0, 400, 1e6])
+def test_fin_path_preserves_full_sheet_electrical_solution(hz):
+    from haslam.physics import copper_sheet as sheet
+
+    pads = [_pad("A", 0, 0), _pad("B", 12, 0)]
+    tracks = [_track((0, 0), (5, .15), 1.0), _track((5, .15), (12, 0), .5)]
+    args = ("P", tracks, [], pads, {}, {"A": 1, "B": -1}, {}, 1.6, {"F.Cu": .0001}, hz)
+    full = sheet.evaluate(*args)
+    fast = sheet.evaluate(*args, electrical_only=True)
+    assert fast == {k: full[k] for k in ("drop", "power", "load", "nodes")}
+    assert "rise" in full and "j" in full

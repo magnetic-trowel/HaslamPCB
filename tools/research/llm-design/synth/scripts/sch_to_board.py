@@ -397,7 +397,9 @@ def main(out_dir, board_json, outline=None, report=False):
     # name) goes into the project's fp-lib-table: no lib_footprint_issues in KiCad's DRC (obd-solar FRICTION.md #48)
     add_fp_libs(out_dir, {str(fp.GetFPID().GetLibNickname()) for fp in board.GetFootprints()}, libs)
     path = out_dir / f"{slug}.kicad_pcb"
-    pcbnew.SaveBoard(str(path), board)
+    # The project already contains generated fab limits and intent variables.
+    if not pcbnew.SaveBoard(str(path), board, True):
+        raise OSError(f"KiCad failed to save {path}")
     st = write_stackup(path, spec)
     summ = {"board": str(path), "footprints": len(fps), "nets": len(nets), "stackup": st["source"],
             "layers": copper_layers(spec["layers"]), "thickness_mm": st["thickness_mm"],
@@ -468,7 +470,9 @@ def update(out_dir, board_in, board_out):
             elif fld.GetText() != v:
                 fld.SetText(v)
                 changed.append(f"{ref}.{k}")
-    pcbnew.SaveBoard(str(board_out), board)
+    # The project already contains generated fab limits and intent variables.
+    if not pcbnew.SaveBoard(str(board_out), board, True):
+        raise OSError(f"KiCad failed to save {board_out}")
     print(json.dumps({"board": str(board_out), "changed": len(changed), "fields": changed[:40]}))
     return 0
 
