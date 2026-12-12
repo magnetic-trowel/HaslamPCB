@@ -3,7 +3,7 @@
 import math
 
 from haslam import materials
-from haslam.physics import copper_sheet, width
+from haslam.physics import operating_copper, width
 
 
 def currents(board, brief, operating, policy, amps, pad_currents, notes):
@@ -54,8 +54,7 @@ def currents(board, brief, operating, policy, amps, pad_currents, notes):
 
 def target(ns, length=0.):
     s = ns.power_limits or {}
-    need = width.trace_width(ns.current, ns.copper_mm, s.get("rise_c", 10.), length,
-                             s.get("drop_mv"), s.get("hz", 0.))
+    need = operating_copper.target(s, ns.current, ns.copper_mm, length)
     return min(need, s.get("max_width_mm", math.inf))
 
 
@@ -69,14 +68,16 @@ def row_need(ns, drill):
 def via_equivalent(ns, height, drill):
     """Equivalent trace length from Rbarrel / R' plus the single-barrel density constraint."""
     s = ns.power_limits or {}
-    hz = s.get("hz", 0.)
+    trace = operating_copper.estimates(s, ns.copper_mm)[0]
     area = materials.barrel_area_mm2(drill)
     length = (height * ns.width * ns.copper_mm / area
-              * copper_sheet.factor(hz, materials.VIA_PLATING_MM) / copper_sheet.factor(hz, ns.copper_mm))
+              * operating_copper.estimates(s, materials.VIA_PLATING_MM)[0] / trace)
     if row_need(ns, drill) > 1:
         # A single barrel violates the gate. Price at least the entire allowable trace length.
+        # a drop length: the RMS voltage multiplier, not the loss one (they differ only with harmonics)
+        volt = operating_copper.estimates(s, ns.copper_mm)[1]
         length = max(length, s["drop_mv"] * 1e-3 * width.MARGIN * ns.width * ns.copper_mm
-                     / (ns.current * materials.RHO_CU_OHM_MM * copper_sheet.factor(hz, ns.copper_mm)))
+                     / (ns.current * materials.RHO_CU_OHM_MM * volt))
     return length
 
 
@@ -88,8 +89,8 @@ def marginal_cost(ns, cfg):
         price = ns.width * cfg.get("price_per_mm2", 0.) + cfg.get("price_per_mm", 0.)
         if price:
             return price
-    hz = ns.power_limits.get("hz", 0.)
-    return (ns.current ** 2 * materials.RHO_CU_OHM_MM * copper_sheet.factor(hz, ns.copper_mm)
+    trace = operating_copper.estimates(ns.power_limits, ns.copper_mm)[0]
+    return (ns.current ** 2 * materials.RHO_CU_OHM_MM * trace
             / (ns.width * ns.copper_mm))
 
 

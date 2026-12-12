@@ -15,7 +15,7 @@ import numpy as np
 from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
-from haslam.physics import width
+from haslam.physics import width, operating_copper, incremental
 from haslam import materials
 from . import arcs
 
@@ -57,9 +57,10 @@ def parse_policy(config, known):
         if (
             n not in known
             or not isinstance(s, dict)
-            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "max_width_mm", "injections", "detour_mm", "max_parallel_vias", "via_in_pad", "plane_stitching"}
+            or set(s) - {"amps", "drop_mv", "rise_c", "hz", "harmonics", "ambient_c", "adaptive_mesh", "max_width_mm", "injections", "detour_mm", "max_parallel_vias", "via_in_pad", "plane_stitching"}
         ):
             raise ValueError(f"Unknown rail, return or limit for {n}")
+        operating_copper.validate(s)
         count = s.get("max_parallel_vias", 4)
         if type(count) is not int or not 1 <= count <= 16:
             raise ValueError("max_parallel_vias must be 1 to 16 including the existing via")
@@ -359,21 +360,17 @@ def _search(pc, net, s, cfg, items):
 
     def measure(candidate):
         _, pieces, info = candidate[:3]
-        r = width.physics_net(
-            net,
+        r = operating_copper.evaluate(
+            s, net,
             pieces,
             [] if info.get("remove_vias") else vias + (candidate[3] if len(candidate) > 3 else []),
             pads,
             pc.fills.get(net, {}),
             inj,
-            s["amps"],
-            s["rise_c"],
             outer={pc.sp.cu[0], pc.sp.cu[-1]},
             t_of=pc.sp.tcu,
             z=pc.sp.z,
             board_h=pc.sp.thickness,
-            frequency_hz=s.get("hz", 0),
-            v_allow=s["drop_mv"] * 0.001,
         )
         if r.get("resistance_model") != "sheet":
             info.update(fail=[r.get("resistance_note", "unresolved")])
@@ -387,6 +384,9 @@ def _search(pc, net, s, cfg, items):
             density=r["j_a_mm2"],
             fail=r["physics_fail"],
         )
+        for field in ("mesh_nodes", "iterations", "spectrum", "copper_c"):
+            if field in r:
+                info[field] = r[field]
         if "barrel_currents" in r:
             info["barrel_currents"] = r["barrel_currents"]
             info["via_partial_nh"] = r.get("via_partial_nh", 0.)
@@ -420,7 +420,7 @@ def _search(pc, net, s, cfg, items):
     cap = s["max_width_mm"]
     tm = min((pc.sp.tcu[t.layer] for t in ts), default=min(pc.sp.tcu.values()))
     # Uniform straight path estimate for ordering, never a gate.
-    need = width.trace_width(s["amps"], tm, s["rise_c"], base[2]["length_mm"], s["drop_mv"], s.get("hz", 0))
+    need = operating_copper.target(s, s["amps"], tm, base[2]["length_mm"])
     limits = {cap, min(cap, math.ceil(need * 4) / 4)}
     limits.update(w for w in pc.o["ladder"] if 0.6 * need <= w < cap)
     choices = {}
@@ -431,7 +431,7 @@ def _search(pc, net, s, cfg, items):
             if path != "direct":
                 continue
             length = sum(math.dist(p.start, p.end) for group in direct for p in group)
-            direct_need = width.trace_width(s["amps"], tm, s["rise_c"], length, s["drop_mv"], s.get("hz", 0))
+            direct_need = operating_copper.target(s, s["amps"], tm, length)
             limits.add(min(cap, math.ceil(direct_need * 4) / 4))
     for path, groups in profiles:
         widths = limits if cheapest else {cap}
@@ -611,7 +611,9 @@ def optimize(pc, config):
     unresolved = set()
     for net in sorted(nets, key=lambda n: (-nets[n]["amps"], n in pc.ground, n)):
         try:
-            plan, reports[net] = _search(pc, net, nets[net], cfg, items)
+            with incremental.revisions() as stats:
+                plan, reports[net] = _search(pc, net, nets[net], cfg, items)
+            reports[net]["solver"] = stats
         finally:
             pc._entering = None
         if plan is None and cfg.get("auto"):

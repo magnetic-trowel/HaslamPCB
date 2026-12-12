@@ -365,7 +365,12 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             inj_all = DC.planned_injections(load(Path(board_path)), pc.op) or {}
         except Exception as e:                      # no intent file, or a plan the evaluator cannot build
             print(f"width_check: no DC plan ({type(e).__name__}: {e}); nets without --injections use i_max")
-    extra = injections or {}
+    policy = getattr(pc, "o", {}).get("optimization") or {}
+    specs = {} if policy.get("auto") else policy.get("nets", {})
+    extra = {n: spec["injections"] for n, spec in specs.items() if spec.get("injections")}
+    extra.update(injections or {})
+    for n, spec in specs.items():
+        imax[n] = max(imax.get(n, 0), spec["amps"])
     shapes = {n["name"]: n["shape"] for n in nl["nets"] if n.get("shape")}
     outer = {pc.sp.cu[0], pc.sp.cu[-1]} if pc.sp.cu else set()
     cu_um = 35.0
@@ -388,7 +393,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     out = {}
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
-        if not mine and not pc.fills.get(net):
+        if not mine and not pc.fills.get(net) and net not in specs:
             continue
         tokens = {tk for tk, _g, _l in pads[net]}
         inj = {k: v for k, v in inj_all.items() if k in tokens}
@@ -467,6 +472,21 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             if d.get(k):
                 r[k] = d[k]
         low_confidence_warns(r)
+        # The policy is an additional gate. Do not let it relax design limits.
+        if net in specs:
+            from haslam.physics import operating_copper
+            spec = specs[net]
+            flow = spec.get("injections") or p_inj
+            if not _flows(flow) and len(pads[net]) == 2:
+                flow = {pads[net][0][0]: 1, pads[net][1][0]: -1}
+            check = operating_copper.evaluate(
+                spec, net, pc.board.tracks, pc.board.vias, pads[net], fills, flow,
+                outer=outer or None, t_of=dict(pc.sp.tcu), z=pc.sp.z, law=law,
+                board_h=pc.sp.thickness)
+            r["policy_check"] = check
+            if check["resistance_model"] != "sheet" or check["physics_fail"]:
+                r["physics_verdict"] = "fail"
+                r["physics_fail"].extend("policy_" + k for k in (check["physics_fail"] or ["unresolved"]))
         r["verdict"] = r["physics_verdict"] if verdict == "physics" else r["ipc_verdict"]
         out[net] = r
     fails = sorted(n for n, r in out.items() if r["verdict"] == "fail")

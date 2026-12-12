@@ -1,0 +1,86 @@
+{
+  "objective": "efficiency",
+  "budget": 6,
+  "via_in_pad": false,
+  "plane_stitching": true,
+  "nets": {
+    "VIN": {
+      "amps": 5.787037037037037,
+      "drop_mv": 25,
+      "rise_c": 10,
+      "max_width_mm": 6,
+      "detour_mm": 3.5,
+      "max_parallel_vias": 4,
+      "injections": {
+        "J1.1": 1,
+        "U1.1": -1
+      },
+      "ambient_c": 50,
+      "adaptive_mesh": true,
+      "harmonics": [
+        {
+          "hz": 400,
+          "rms_fraction": 0.96
+        },
+        {
+          "hz": 1200,
+          "rms_fraction": 0.28
+        }
+      ]
+    },
+    "PGND": {
+      "amps": 5.787037037037037,
+      "drop_mv": 25,
+      "rise_c": 10,
+      "max_width_mm": 6,
+      "detour_mm": 3.5,
+      "max_parallel_vias": 4,
+      "injections": {
+        "U1.2": 1,
+        "J1.2": -1
+      },
+      "ambient_c": 50,
+      "adaptive_mesh": true,
+      "harmonics": [
+        {
+          "hz": 400,
+          "rms_fraction": 0.96
+        },
+        {
+          "hz": 1200,
+          "rms_fraction": 0.28
+        }
+      ]
+    },
+    "VBUS": {
+      "amps": 3,
+      "drop_mv": 25,
+      "rise_c": 10,
+      "max_width_mm": 6,
+      "detour_mm": 3.5,
+      "hz": 0,
+      "max_parallel_vias": 4,
+      "injections": {
+        "U1.3": 1,
+        "J2.3": -1
+      },
+      "ambient_c": 50,
+      "adaptive_mesh": true
+    },
+    "GND": {
+      "amps": 3,
+      "drop_mv": 25,
+      "rise_c": 10,
+      "max_width_mm": 6,
+      "detour_mm": 3.5,
+      "hz": 0,
+      "max_parallel_vias": 4,
+      "injections": {
+        "J2.4": 1,
+        "U1.4": -1
+      },
+      "ambient_c": 50,
+      "adaptive_mesh": true
+    }
+  }
+}

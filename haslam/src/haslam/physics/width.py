@@ -219,6 +219,8 @@ def physics_net(
     frequency_hz=0.0,
     z=None,
     pitch=0.25,
+    adaptive=False,
+    precise=False,
 ):
     """Physics verdict of one net's routed copper at i_max (module docstring). absolute: take inj as amps (derived
     ground returns, ground_injections) instead of scaling the sources to i_net. pads: [(token, geometry, layers)];
@@ -242,9 +244,14 @@ def physics_net(
             for l in layers
         }
         current = sum(v for v in inj.values() if v > 0) if absolute else i_net
+        # The 1-D fin model below supplies heat and density for simple traces.
+        # Still solve sheet current spreading, voltage and energy balance.
+        fin_only = (not absolute and len(layers) == 1 and not fills
+                    and not any(v.net == net for v in vias)
+                    and not any(t.net == net and t.mid for t in tracks))
         try:
             response = sheet.evaluate(
-                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z
+                net, tracks, vias, pads, fills, inj, t_of, board_h, films, frequency_hz, pitch, z, electrical_only=fin_only, adaptive=adaptive
             )
         except sheet.OpenCircuit as exc:
             r.update(
@@ -265,7 +272,7 @@ def physics_net(
                 mesh_nodes=response["nodes"],
                 resistance_ohm=response["power"],
                 loss_w=response["power"] * current**2,
-                drop_mv=round(drop * 1e3, 5),
+                drop_mv=drop * 1e3 if precise else round(drop * 1e3, 5),
                 drop_load=response["load"],
                 margin=margin,
             )
@@ -305,10 +312,10 @@ def physics_net(
                     return dict(x=float(x), y=float(y), layer=layer)
 
                 r.update(
-                    hot_rise_c=round(hot, 2),
+                    hot_rise_c=hot if precise else round(hot, 2),
                     rise_limit_c=rise,
                     hot_at=location("hot_at"),
-                    j_a_mm2=round(density, 1),
+                    j_a_mm2=density if precise else round(density, 1),
                     j_at=location("j_at"),
                     j_limit_a_mm2=round(j_max, 1),
                 )
@@ -337,9 +344,9 @@ def physics_net(
                 hot = unit.get("hot_rise_c", 0.0) * current**2 * sheet.factor(frequency_hz, tm)
                 density = unit["j_a_mm2"] * current
                 r.update(
-                    hot_rise_c=round(hot, 2),
+                    hot_rise_c=hot if precise else round(hot, 2),
                     rise_limit_c=rise,
-                    j_a_mm2=round(density, 1),
+                    j_a_mm2=density if precise else round(density, 1),
                     j_limit_a_mm2=round(j_max, 1),
                 )
                 for key in ("hot_at", "j_at"):

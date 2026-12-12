@@ -106,6 +106,7 @@ searched again).
 from __future__ import annotations
 
 import math
+from itertools import chain
 
 import numpy as np
 import shapely
@@ -350,12 +351,13 @@ class _Graph:
             starts = np.nonzero(np.r_[True, vs[1:] != vs[:-1]])[0]
             stops = np.r_[starts[1:], len(vs)]
             d = M.pb - M.pa
-            for a0, a1 in zip(starts, stops):
-                grp_js = js[a0:a1]
-                if len(grp_js) < 2:
-                    continue
-                x, y = np.triu_indices(len(grp_js), 1)
-                a, b = grp_js[x], grp_js[y]
+            # Vertices of equal degree use the same unordered pairs. Batch
+            # them without ever pairing portals from different vertices.
+            degree = stops - starts
+            for count in np.unique(degree[degree >= 2]):
+                at = starts[degree == count, None]
+                x, y = np.triu_indices(count, 1)
+                a, b = js[at + x].ravel(), js[at + y].ravel()
                 cr = np.abs(d[a, 0] * d[b, 1] - d[a, 1] * d[b, 0])
                 ok = cr <= 1e-6 * (geo[off + a] * geo[off + b] + 1e-12)
                 ea.append(off + a[ok])
@@ -408,23 +410,52 @@ class _Graph:
         V = len(self.vxy)
         rho = max((_via_dims(design, n)[0] for n in design.nets.values()), default=0.6) / 2 + meshmod.margin(design)
         if self.P and V:
-            tree = cKDTree(self.mid)
-            half = float(np.max(np.hypot(*(self.pb - self.pa).T)) / 2)
-            cand = tree.query_ball_point(self.vxy, rho + half)
-            lens = np.array([len(c) for c in cand], np.int64)
-            vs = np.repeat(np.arange(V), lens)
-            ps = np.concatenate([np.sort(np.asarray(c, np.int64)) for c in cand]) if lens.sum() else \
-                np.zeros(0, np.int64)
-            d = _seg_dist(self.vxy[vs], self.pa[ps], self.pb[ps]) if len(ps) else np.zeros(0)
-            ok = d < rho
-            vs, ps, d = vs[ok], ps[ok], d[ok]
-            self.vr_ptr = np.concatenate([[0], np.cumsum(np.bincount(vs, minlength=V))]).astype(np.int64)
-            self.vr_p = ps.astype(np.int64)
-            self.vr_cut = 2.0 * np.sqrt(rho * rho - d ** 2)
-        else:
-            self.vr_ptr = np.zeros(V + 1, np.int64)
-            self.vr_p = np.zeros(0, np.int64)
-            self.vr_cut = np.zeros(0)
+            # A site within rho of a segment is within rho + half length
+            # of its midpoint. Group similar radii so one long portal cannot
+            # make the query near-quadratic. Still check exact distances.
+            radii = rho + np.hypot(*(self.pb - self.pa).T) / 2
+            split = V * self.P > 65536 and radii.max() > 2 * radii.mean()
+            bucket = np.frexp(radii)[1] if split else np.zeros(self.P, int)
+            site_ids, ports, cuts = [], [], []
+            for key in np.unique(bucket):
+                group = np.flatnonzero(bucket == key)
+                tree = cKDTree(self.mid[group])
+                radius = float(radii[group].max())
+                # Count first on large groups. Sparse boards can process
+                # many sites together without allocating dense pair arrays.
+                ends = None
+                if V * len(group) > 65536:
+                    ends = np.cumsum(tree.query_ball_point(self.vxy, radius, return_length=True))
+                stop = 0
+                while stop < V:
+                    start = stop
+                    stop = min(V, start + 2048)
+                    if ends is not None:
+                        limit = (ends[start - 1] if start else 0) + 65536
+                        stop = min(stop, max(start + 1, int(ends.searchsorted(limit, side="right"))))
+                    sites = self.vxy[start:stop]
+                    cand = tree.query_ball_point(sites, radius, return_sorted=False)
+                    lens = np.fromiter(map(len, cand), np.int64, count=len(sites))
+                    vs = np.repeat(np.arange(len(sites)), lens)
+                    if not len(vs):
+                        continue
+                    ps = group[np.fromiter(chain.from_iterable(cand), np.int64, count=len(vs))]
+                    d = _seg_dist(sites[vs], self.pa[ps], self.pb[ps])
+                    ok = d < rho
+                    site_ids.append(vs[ok] + start)
+                    ports.append(ps[ok])
+                    cuts.append(2.0 * np.sqrt(rho * rho - d[ok] ** 2))
+            # Preserve deterministic order across buckets and query batches.
+            if ports:
+                vs, ps = np.concatenate(site_ids), np.concatenate(ports)
+                order = np.lexsort((ps, vs))
+                self.vr_ptr = np.r_[0, np.cumsum(np.bincount(vs, minlength=V))]
+                self.vr_p = ps[order]
+                self.vr_cut = np.concatenate(cuts)[order]
+                return
+        self.vr_ptr = np.zeros(V + 1, np.int64)
+        self.vr_p = np.zeros(0, np.int64)
+        self.vr_cut = np.zeros(0)
 
     def _sites(self, design, extra=None):
         """Via sites: triangle in-centres of every layer where a through via of the smallest asked size fits on
