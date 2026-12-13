@@ -377,6 +377,21 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a
             # pile); the knob's direction first, then the next of the other seven whose fitted pose is legal as it
             # stands
+            if boost and a_ctl is not None and not any(u in outc and u not in st["kept"] for u in st["out"]):
+                # a boost's controller is supplied from its input rail: the first input cap bridges the controller's
+                # own input-rail and ground pins, as a buck's hot-loop cap bridges VIN and PGND (pushed out along the
+                # pin's normal by cin_gap): the switch current returning through the controller's ground pin then
+                # does not swing its supply against its ground (the evaluator's supply observer at those pins)
+                cv, cgp = _pads_on(a_ctl, cold), _pads_on(a_ctl, gnd)
+                if cv and cgp:
+                    _d, av, ag = min(((math.dist((v.x, v.y), (q.x, q.y)), v, q) for v in cv for q in cgp),
+                                     key=lambda t: t[0])
+                    nx, ny = _outward(a_ctl, av)
+                    g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
+                    tv = _exit(ac_ctl, av.x, av.y, nx, ny, g)
+                    mx, my = _outward(a_ctl, ag)
+                    tg = _exit(ac_ctl, ag.x, ag.y, mx, my, g)
+                    return "output_cap", {po[0].number: tv, pg[0].number: tg}, (nx, ny)
             pp = st["placed_pads"]
             base = (pp.get(cold) or [(fp.x, fp.y)])[-1]
             gs = pp.get(gnd)
@@ -435,7 +450,15 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     seen = set()
     plan = [e for e in plan if not (e[0].uuid in seen or seen.add(e[0].uuid))]
 
-    best, order = _place_plan(sc, plan, members, aim)
+    # what a member's displacement costs, by the current its pads carry: noise and loss on a loop's inductance go
+    # with its current's slope (L di/dt), so a mm^2 of a hot-loop member (the switched current's edge, I / t_i) is
+    # priced over one of an inductor or a ripple cap (the inductor's ripple slope, dI over the shorter of the on and
+    # off times); a member without a role carries none of the stage's loop current
+    edge = op["I"] / op["t_i"]
+    ripple = op["dI"] * op["f"] / max(min(op["D"], 1.0 - op["D"]), 1e-6)
+    weights = {"driven": edge, "rectifier": edge, "input_cap": edge, "bootstrap": edge, "inductor": ripple,
+               "output_cap": ripple}
+    best, order = _place_plan(sc, plan, members, aim, weights=weights)
     notes["roles"] = best["roles"]
     notes["unplaced"] = best["unplaced"]
     if [e[0].ref for e in order] != [e[0].ref for e in plan]:
@@ -471,10 +494,11 @@ def _settle(sc, fp, targets, ray, st, chain):
     own displaced loop. Returns (cost, pose, moves, dcost, targets {uuid: pad targets after the push})."""
     inf = float("inf")
     me = fp.uuid
+    wm = st["w"](me)
     for lanes in ((True, False) if st["lanes"] else (False,)):
         obst = [e for e in st["placed"] if e[0] != me] + (st["lanes"] if lanes else [])
         base = sc.place(fp, targets, obst, ray=ray)
-        best = (_objective(fp, base, targets) if base else inf, base, {}, 0.0, {})
+        best = (wm * _objective(fp, base, targets) if base else inf, base, {}, 0.0, {})
         push = [e for e in st["placed"] if e[0] in st["tg"] and e[0] != me and e[0] not in chain]
         fits = sc.fits(fp, targets)
         low = min(f[2] for f in fits.values()) if fits else inf
@@ -493,16 +517,31 @@ def _settle(sc, fp, targets, ray, st, chain):
             pu = {e[0] for e in push}
             rest = [e for e in obst if e[0] not in pu]
             free = sc.place(fp, targets, rest, ray=ray)
-            c_free = _objective(fp, free, targets) if free else inf
+            c_free = wm * _objective(fp, free, targets) if free else inf
             if c_free < best[0] - 1e-9:
                 hit = [e for e in push if sc.member_conflict(fp, *free, [e])]
                 got = _push(sc, st, fp, free, hit, chain | {me})
                 if got is not None:
                     # the pusher's own targets after the push (the members it is posed at may have moved)
                     t2 = st["retarget"](me, got[0], targets)
-                    c2 = _objective(fp, free, t2) if t2 is not None else inf
-                    if c2 + got[1] < best[0] + best[3] - 1e-9:
-                        best = (c2, free, got[0], got[1], dict(got[2], **{me: t2}))
+                    c2 = wm * _objective(fp, free, t2) if t2 is not None else inf
+                    # the members left where they stand whose targets follow a moved one pay for it too
+                    moved = dict(got[0], **{me: tuple(free)})
+                    dep, tgs = 0.0, dict(got[2], **{me: t2})
+                    for e in st["placed"]:
+                        v = e[0]
+                        if v in moved or v not in st["tg"] or len(e) < 3:
+                            continue
+                        tv = st["retarget"](v, moved, st["tg"][v])
+                        if tv is None:
+                            dep = inf
+                            break
+                        if tv is not st["tg"][v]:
+                            dep += st["w"](v) * (_objective(st["by"][v], e[2], tv)
+                                                 - _objective(st["by"][v], e[2], st["tg"][v]))
+                            tgs[v] = tv
+                    if c2 + got[1] + dep < best[0] + best[3] - 1e-9:
+                        best = (c2, free, got[0], got[1] + dep, tgs)
         if best[1] is not None:
             return best
     return best
@@ -524,7 +563,7 @@ def _push(sc, st, fp, pose, hit, chain):
             if not sc.member_conflict(fp, *pose, [next(q for q in cur if q[0] == u)]):
                 continue                                         # an earlier push moved it out of the way
             st["placed"] = cur
-            old = _objective(f, next(q for q in cur if q[0] == u)[2], st["tg"][u])
+            old = st["w"](u) * _objective(f, next(q for q in cur if q[0] == u)[2], st["tg"][u])
             tu = st["retarget"](u, dict(moves, **{fp.uuid: tuple(pose)}), st["tg"][u])
             if tu is None:
                 return None
@@ -544,7 +583,7 @@ def _push(sc, st, fp, pose, hit, chain):
         st["placed"] = placed0
 
 
-def _place_plan(sc, plan, members, aim="ray"):
+def _place_plan(sc, plan, members, aim="ray", weights=None):
     """Place `plan` ([(fp, fn)], fn(state) -> (role, pad targets, ray direction) or None) in order, each member seeing
     every other member where it stands: the ones placed before it at their poses, the ones held (a member without a
     role, or one left at its input pose overlapping the others) at their input poses; a member still to be placed is
@@ -571,6 +610,8 @@ def _place_plan(sc, plan, members, aim="ray"):
     def run(order, held):
         st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[], tg={}, seq=[],
                   lanes=lanes, occ=occ, by=by, pushes=0, fn={}, vis={}, n0={})
+        roles_ = st["roles"]
+        st["w"] = (lambda u: 1.0) if weights is None else (lambda u: weights.get(roles_.get(by[u].ref), 0.0))
 
         def put(fp, pose):
             x, y, r = pose
@@ -630,8 +671,9 @@ def _place_plan(sc, plan, members, aim="ray"):
                 got = (fp.x, fp.y, fp.rot)
             for u, pose in moves.items():
                 put(by[u], pose)
-                if u in tgs:
-                    st["tg"][u] = tgs[u]
+            for u, t in tgs.items():
+                if u != fp.uuid:
+                    st["tg"][u] = t
             st["pushes"] += len(moves)
             st["tg"][fp.uuid] = targets if fp.uuid not in st["kept"] else home(fp)
             put(fp, got)
