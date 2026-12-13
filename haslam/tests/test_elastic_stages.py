@@ -229,3 +229,15 @@ def test_a_module_sharing_members_with_a_dropped_cell_is_not_used():
     kept, not_held = stages.whole_cells(specs, rep)
     assert [s["name"] for s in kept] == ["stage:U301"] and not_held[0]["name"] == "stage:U101"
     assert stages.whole_cells(specs, {})[0] == specs
+
+
+def test_stage_cache_tracks_uncommitted_source(tmp_path):
+    from haslam.elastic.stages import _key
+    board = tmp_path / "board.kicad_pcb"
+    board.write_text("same input")
+    source = tmp_path / "haslam/src/haslam/stage/copper.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("v = 1")
+    first = _key(board, {}, tmp_path)
+    source.write_text("v = 2")
+    assert first != _key(board, {}, tmp_path)

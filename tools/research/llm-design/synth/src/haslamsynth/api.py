@@ -132,7 +132,7 @@ def sections():
 
 
 def text():
-    lines = ["haslamsynth design API (generated from the code; semantics and checks: synth/README.md)"]
+    lines = ["haslamsynth API • synth/README.md • Power policies in synth/examples/usb-led/README.md"]
     for title, rows in sections():
         lines += ["", f"## {title}"]
         for name, sig, doc in rows:

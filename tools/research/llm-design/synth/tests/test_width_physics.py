@@ -315,3 +315,41 @@ def test_pad_entrance_and_neck_with_one_continuous_pour():
         assert r["drop_mv"] > 16 / 0.25 * wc.RHO_CU / 35e-6 * 3000
         result.append(r["drop_mv"])
     assert result[0] == pytest.approx(result[1], rel=1e-5)
+
+
+@pytest.mark.parametrize("hz", [0, 400, 1e6])
+def test_fin_path_preserves_full_sheet_electrical_solution(hz):
+    from haslam.physics import copper_sheet as sheet
+
+    pads = [_pad("A", 0, 0), _pad("B", 12, 0)]
+    tracks = [_track((0, 0), (5, .15), 1.0), _track((5, .15), (12, 0), .5)]
+    args = ("P", tracks, [], pads, {}, {"A": 1, "B": -1}, {}, 1.6, {"F.Cu": .0001}, hz)
+    full = sheet.evaluate(*args)
+    fast = sheet.evaluate(*args, electrical_only=True)
+    assert fast == {k: full[k] for k in ("drop", "power", "load", "nodes")}
+    assert "rise" in full and "j" in full
+
+
+def test_unrouted_declared_rail_is_not_silently_omitted(tmp_path, monkeypatch):
+    import json
+    from types import SimpleNamespace as NS
+    pads = [NS(kind="pad", owner=(ref, "1"), net="VBUS", geom=box(x, 0, x + 1, 1), layers=["F.Cu"])
+            for ref, x in [("J1", 0), ("J2", 5)]]
+    sp = NS(pads_by_fp={"all": pads}, cu=["F.Cu", "B.Cu"], tcu={}, thickness=1.6, z={})
+    pc = NS(sp=sp, board=NS(tracks=[], vias=[]), op={}, o={}, fills={})
+    monkeypatch.setattr(P, "PowerCopper", lambda *a, **kw: pc)
+    nl = tmp_path / "netlist.json"
+    nl.write_text(json.dumps({"nets": [{"name": "VBUS", "kind": "power", "i_max": 3}]}))
+    verdict = wc.check(tmp_path / "fixture.kicad_pcb", nl, basis="net", estimate=False)
+    assert verdict["fail"] == ["VBUS"]
+    assert verdict["nets"]["VBUS"]["physics_fail"] == ["open_circuit"]
+
+
+def test_bare_pad_connectivity_includes_layers_and_disconnected_groups():
+    pads = [_pad("a", 0, 0), _pad("b", 1, 0), _pad("c", 6, 0), _pad("d", 7, 0)]
+    def opened(ps):
+        return "open_circuit" in wc.physics_net("P", [], [], ps, {}, {}, 1, 10)["physics_fail"]
+
+    assert opened(pads)
+    assert not opened(pads[:2])
+    assert opened([pads[0], ("b", pads[1][1], ["B.Cu"])])

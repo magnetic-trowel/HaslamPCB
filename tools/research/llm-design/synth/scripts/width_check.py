@@ -325,7 +325,7 @@ def netlist_with_estimates(board_path, nl, intent_path=None, rise=10.0, margin=M
 
 
 def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch", injections=None, verdict="physics",
-          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None):
+          law=None, drop_split=DROP_SPLIT, j_max=J_MAX, intent=None, margin=None, estimate=True, copper_from=None, frequencies=None, optimization=None):
     if frequencies is not None and (not isinstance(frequencies,dict) or any(
             type(hz) not in (float,int) or not math.isfinite(hz) or hz<0 for hz in frequencies.values())):
         raise ValueError("frequency map must give finite nonnegative Hz by net")
@@ -341,7 +341,7 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
         nl = netlist_with_estimates(board_path, nl, intent, rise, MARGIN if margin is None else margin, copper_from)
     imax = {n["name"]: float(n["i_max"]) for n in nl["nets"] if n.get("i_max")}
     nl_nets = {n["name"]: n for n in nl["nets"]}
-    pc = P.PowerCopper(board_path, {}, log=lambda *a, **k: None)
+    pc = P.PowerCopper(board_path, {"optimization": optimization} if optimization else {}, log=lambda *a, **k: None)
     if law is None:
         from haslam.route.critical_physics import heat_law
         law = heat_law()
@@ -365,7 +365,12 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             inj_all = DC.planned_injections(load(Path(board_path)), pc.op) or {}
         except Exception as e:                      # no intent file, or a plan the evaluator cannot build
             print(f"width_check: no DC plan ({type(e).__name__}: {e}); nets without --injections use i_max")
-    extra = injections or {}
+    policy = getattr(pc, "o", {}).get("optimization") or {}
+    specs = {} if policy.get("auto") else policy.get("nets", {})
+    extra = {n: spec["injections"] for n, spec in specs.items() if spec.get("injections")}
+    extra.update(injections or {})
+    for n, spec in specs.items():
+        imax[n] = max(imax.get(n, 0), spec["amps"])
     shapes = {n["name"]: n["shape"] for n in nl["nets"] if n.get("shape")}
     outer = {pc.sp.cu[0], pc.sp.cu[-1]} if pc.sp.cu else set()
     cu_um = 35.0
@@ -388,8 +393,11 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
     out = {}
     for net, i_net in imax.items():
         mine = [t for t in pc.board.tracks if t.net == net]
-        if not mine and not pc.fills.get(net):
-            continue
+        if not mine and not pc.fills.get(net) and net not in specs:
+            # A declared rail between distinct terminals must remain visible
+            # to the regression gate even before the first track is routed.
+            if len({tok for tok, _, _ in pads[net]}) < 2 or nl_nets[net].get("tier", "declared") != "declared":
+                continue
         tokens = {tk for tk, _g, _l in pads[net]}
         inj = {k: v for k, v in inj_all.items() if k in tokens}
         inj.update({k: float(v) for k, v in (extra.get(net) or {}).items()})
@@ -467,6 +475,21 @@ def check(board_path, netlist_path, rise=None, neck=1.0, stub=0.1, basis="branch
             if d.get(k):
                 r[k] = d[k]
         low_confidence_warns(r)
+        # The policy is an additional gate. Do not let it relax design limits.
+        if net in specs:
+            from haslam.physics import operating_copper
+            spec = specs[net]
+            flow = spec.get("injections") or p_inj
+            if not _flows(flow) and len(pads[net]) == 2:
+                flow = {pads[net][0][0]: 1, pads[net][1][0]: -1}
+            check = operating_copper.evaluate(
+                spec, net, pc.board.tracks, pc.board.vias, pads[net], fills, flow,
+                outer=outer or None, t_of=dict(pc.sp.tcu), z=pc.sp.z, law=law,
+                board_h=pc.sp.thickness)
+            r["policy_check"] = check
+            if check["resistance_model"] != "sheet" or check["physics_fail"]:
+                r["physics_verdict"] = "fail"
+                r["physics_fail"].extend("policy_" + k for k in (check["physics_fail"] or ["unresolved"]))
         r["verdict"] = r["physics_verdict"] if verdict == "physics" else r["ipc_verdict"]
         out[net] = r
     fails = sorted(n for n, r in out.items() if r["verdict"] == "fail")
@@ -504,12 +527,13 @@ def main(argv=None):
                                           "(the human layout of a router's output); default the board itself")
     ap.add_argument("--no-estimate", action="store_true",
                     help="judge only the netlist's nets with an i_max (no net_current estimates for the rest)")
+    ap.add_argument("--optimization", help="Additional PowerCopper policy JSON")
     ap.add_argument("--frequency-hz", type=json.loads, help='per-net RMS sine frequencies, e.g. \'{"VIN":400,"PGND":400}\'')
     ap.add_argument("--json")
     a = ap.parse_args(argv)
     inj = json.loads(Path(a.injections).read_text()) if a.injections else None
     res = check(a.board, a.netlist, a.rise, a.neck, a.stub, a.basis, inj, a.verdict, a.heat_law, a.drop_split,
-                a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from, a.frequency_hz)
+                a.j_max, a.intent, a.margin, not a.no_estimate, a.copper_from, a.frequency_hz, a.optimization)
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1))
     for net, r in sorted(res["nets"].items(), key=lambda kv: (kv[1]["verdict"] != "fail", kv[0])):
