@@ -106,6 +106,7 @@ searched again).
 from __future__ import annotations
 
 import math
+from itertools import chain
 
 import numpy as np
 import shapely
@@ -350,12 +351,13 @@ class _Graph:
             starts = np.nonzero(np.r_[True, vs[1:] != vs[:-1]])[0]
             stops = np.r_[starts[1:], len(vs)]
             d = M.pb - M.pa
-            for a0, a1 in zip(starts, stops):
-                grp_js = js[a0:a1]
-                if len(grp_js) < 2:
-                    continue
-                x, y = np.triu_indices(len(grp_js), 1)
-                a, b = grp_js[x], grp_js[y]
+            # Vertices of equal degree use the same unordered pairs. Batch
+            # them without ever pairing portals from different vertices.
+            degree = stops - starts
+            for count in np.unique(degree[degree >= 2]):
+                at = starts[degree == count, None]
+                x, y = np.triu_indices(count, 1)
+                a, b = js[at + x].ravel(), js[at + y].ravel()
                 cr = np.abs(d[a, 0] * d[b, 1] - d[a, 1] * d[b, 0])
                 ok = cr <= 1e-6 * (geo[off + a] * geo[off + b] + 1e-12)
                 ea.append(off + a[ok])
@@ -408,23 +410,52 @@ class _Graph:
         V = len(self.vxy)
         rho = max((_via_dims(design, n)[0] for n in design.nets.values()), default=0.6) / 2 + meshmod.margin(design)
         if self.P and V:
-            tree = cKDTree(self.mid)
-            half = float(np.max(np.hypot(*(self.pb - self.pa).T)) / 2)
-            cand = tree.query_ball_point(self.vxy, rho + half)
-            lens = np.array([len(c) for c in cand], np.int64)
-            vs = np.repeat(np.arange(V), lens)
-            ps = np.concatenate([np.sort(np.asarray(c, np.int64)) for c in cand]) if lens.sum() else \
-                np.zeros(0, np.int64)
-            d = _seg_dist(self.vxy[vs], self.pa[ps], self.pb[ps]) if len(ps) else np.zeros(0)
-            ok = d < rho
-            vs, ps, d = vs[ok], ps[ok], d[ok]
-            self.vr_ptr = np.concatenate([[0], np.cumsum(np.bincount(vs, minlength=V))]).astype(np.int64)
-            self.vr_p = ps.astype(np.int64)
-            self.vr_cut = 2.0 * np.sqrt(rho * rho - d ** 2)
-        else:
-            self.vr_ptr = np.zeros(V + 1, np.int64)
-            self.vr_p = np.zeros(0, np.int64)
-            self.vr_cut = np.zeros(0)
+            # A site within rho of a segment is within rho + half length
+            # of its midpoint. Group similar radii so one long portal cannot
+            # make the query near-quadratic. Still check exact distances.
+            radii = rho + np.hypot(*(self.pb - self.pa).T) / 2
+            split = V * self.P > 65536 and radii.max() > 2 * radii.mean()
+            bucket = np.frexp(radii)[1] if split else np.zeros(self.P, int)
+            site_ids, ports, cuts = [], [], []
+            for key in np.unique(bucket):
+                group = np.flatnonzero(bucket == key)
+                tree = cKDTree(self.mid[group])
+                radius = float(radii[group].max())
+                # Count first on large groups. Sparse boards can process
+                # many sites together without allocating dense pair arrays.
+                ends = None
+                if V * len(group) > 65536:
+                    ends = np.cumsum(tree.query_ball_point(self.vxy, radius, return_length=True))
+                stop = 0
+                while stop < V:
+                    start = stop
+                    stop = min(V, start + 2048)
+                    if ends is not None:
+                        limit = (ends[start - 1] if start else 0) + 65536
+                        stop = min(stop, max(start + 1, int(ends.searchsorted(limit, side="right"))))
+                    sites = self.vxy[start:stop]
+                    cand = tree.query_ball_point(sites, radius, return_sorted=False)
+                    lens = np.fromiter(map(len, cand), np.int64, count=len(sites))
+                    vs = np.repeat(np.arange(len(sites)), lens)
+                    if not len(vs):
+                        continue
+                    ps = group[np.fromiter(chain.from_iterable(cand), np.int64, count=len(vs))]
+                    d = _seg_dist(sites[vs], self.pa[ps], self.pb[ps])
+                    ok = d < rho
+                    site_ids.append(vs[ok] + start)
+                    ports.append(ps[ok])
+                    cuts.append(2.0 * np.sqrt(rho * rho - d[ok] ** 2))
+            # Preserve deterministic order across buckets and query batches.
+            if ports:
+                vs, ps = np.concatenate(site_ids), np.concatenate(ports)
+                order = np.lexsort((ps, vs))
+                self.vr_ptr = np.r_[0, np.cumsum(np.bincount(vs, minlength=V))]
+                self.vr_p = ps[order]
+                self.vr_cut = np.concatenate(cuts)[order]
+                return
+        self.vr_ptr = np.zeros(V + 1, np.int64)
+        self.vr_p = np.zeros(0, np.int64)
+        self.vr_cut = np.zeros(0)
 
     def _sites(self, design, extra=None):
         """Via sites: triangle in-centres of every layer where a through via of the smallest asked size fits on
@@ -659,7 +690,7 @@ def _via_conflict(v, net, vhost, chords, cn, tvnet):
 def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vhost, tv_ptr, tv_idx, vr_ptr, vr_p,
            vr_cut, load, hist, vblock, vpadnet, pband, pn, chords, cn, cxy, fixedpt, tvnet,
            fport, k, pen, net, need, ax, ay, bx, by, st_tri, st_wall, gmap, g_wall, stub, hscale, via_cost, maxpop,
-           guide):
+           guide, row_room=0.0):
     """Planar-aware A* from pad a to pad b (or, `stub`, to any via site). Node ids: 2 * state + side for a
     (portal, gap) state entered into triangle ptri[portal, side]; 2 * S + v for via site v.
     Returns best cost, last node (-1 none, -2 direct), aux (start index for direct, goal layer for a via end),
@@ -727,7 +758,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
             nc = _ncross(t, wx, wy, vxy[v, 0], vxy[v, 1], net, chords, cn, cxy, tvnet)
             nc += _via_conflict(v, net, vhost, chords, cn, tvnet)
             c = (math.hypot((ax - vxy[v, 0]) * tdx[t], (ay - vxy[v, 1]) * tdy[t]) * fac + pen * nc
-                 + via_cost * (1.0 + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
+                 + via_cost * (1.0 + (vroom[v] < row_room) + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
             node = 2 * S + v
             if c < g[node]:
                 g[node] = c
@@ -810,7 +841,7 @@ def _astar(pa, pb, grp, plen, hard, ptri, tport, tfac, tdx, tdy, vxy, vroom, vho
                     nc = _ncross(t, X0, X1, vxy[v, 0], vxy[v, 1], net, chords, cn, cxy, tvnet)
                     nc += _via_conflict(v, net, vhost, chords, cn, tvnet)
                     c = (g[u] + math.hypot((X0 - vxy[v, 0]) * tdx[t], (X1 - vxy[v, 1]) * tdy[t]) * fac + pen * nc
-                         + via_cost * (1.0 + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
+                         + via_cost * (1.0 + (vroom[v] < row_room) + _via_price(v, vr_ptr, vr_p, vr_cut, plen, load, hist, k, pn, grp)))
                     if c < g[node]:
                         g[node] = c
                         parent[node] = u
@@ -1377,7 +1408,15 @@ class _Planner:
             w = float(worth(band))
             if w > 1.0 + 1e-9:
                 tfac = 1.0 + (tfac - 1.0) / w
-        vcost = pr.via_mm(band.net)   # a via's own inductance in the net's own mm (price.py)
+        vcost = pr.via_mm(band.net)
+        # Prefer sites with radial clearance for a parallel row. Keep the single-site fallback
+        # when the final orientation or a one-sided array can still make a tight site work.
+        row_room = 0.
+        if net.power_limits:
+            from .power import row_need
+            count = min(row_need(net, vdrill), net.power_limits.get("max_parallel_vias", 4))
+            if count > 1:
+                row_room = need + (count // 2) * (max(vsize, _pitch) + .01)
         pa = np.array(d.pad_point(*band.a))
         stub = band.a == band.b
         starts = self.ends(band.a)
@@ -1402,7 +1441,7 @@ class _Planner:
             g.tv_idx, g.vr_ptr, g.vr_p, g.vr_cut, self.load, self.hist, self.vblock, vpadnet, self.pband, self.pn,
             self.chords, self.cn, self.cxy, self.fixed, self.tvnet,
             self.foot(bi), k / ten, pen, int(self.band_net[bi]), need, pa[0], pa[1], pb[0], pb[1], st_tri, st_wall, gmap, gw,
-            stub, hs, vcost, MAXPOP if maxpop is None else maxpop, guide)
+            stub, hs, vcost, MAXPOP if maxpop is None else maxpop, guide, row_room)
         budget.charge("el_pop", pops)             # counted work (haslam.budget): heap pops of this search
         if last == -1 and sleeve is not None:
             return False
@@ -1909,6 +1948,21 @@ class _Planner:
         """Overuse per portal; a portal no band passes is never overfull (vias near it hurt nobody)."""
         used = np.bincount(self.g.grp, weights=self.pn, minlength=self.g.G) > 0
         return np.where(used, np.maximum(0.0, self.load - self.g.gcap), 0.0)
+
+    def widening_room(self):
+        """Extra mm per capacity group. Use the actual crossings, including repeated passes."""
+        room = {}
+        for band, raw in zip(self.bands, self._raw):
+            ns = self.d.nets[band.net]
+            if raw is None or ns.plane:
+                continue
+            extra = max(ns.width if ns.power_limits else 0., ns.reserve_mm) - band.width
+            if extra > 1e-9:
+                for leg in raw[0]:
+                    for p, _, _ in leg[1]:
+                        group = self.g.grp[p]
+                        room[group] = room.get(group, 0.) + extra
+        return room
 
     def reported(self, p):
         """(length, load) of portal p for Plan.portals: a chain member gets its share of the chain's figures."""
@@ -2999,7 +3053,10 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     conns.sort(key=lambda c: (c[0], c[1], c[2]))
     bands = []
     for name, a, b in conns:
-        bands.append(Band(name, a, b, design.nets[name].width))
+        ns = design.nets[name]
+        # Reserve a legal connected seed through chokes. Placement and via prices use the electrical
+        # target, then PowerCopper can allocate parallel paths on the actual free copper.
+        bands.append(Band(name, a, b, ns.seed_width if ns.power_limits and not ns.plane else ns.width))
     first_stub = len(bands)
     for name, a, _lays in stubs:
         bands.append(Band(name, a, a, design.nets[name].width))
@@ -3024,6 +3081,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     rng = np.random.default_rng(seed)
     tie = rng.permutation(len(bands))
     order = sorted(range(len(bands)), key=lambda i: (bands[i].rank, -bands[i].width, -_tension(design, bands[i]),
+                                                     -design.nets[bands[i].net].marginal_cost,
                                                      bands[i].a == bands[i].b, int(tie[i])))
     kept, dirty, repulled = set(), [], set()
     stage_x = {}              # warm start: real crossings after each stage (diagnostics)
@@ -3241,6 +3299,14 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     mem_out["legal"] = getattr(pl, "legal_out", {})
     figures = [pl.reported(p) for p in range(g.P)]
     gaps = pl.physical_gaps(figures)
+    room = pl.widening_room()
+    reserve = {}
+    if room:
+        # Reuse the physical-gap deduplication so parallel sections get only one vote.
+        expanded = [(ln, ld + room.get(g.grp[p], 0.) * g.gshare[p]) for p, (ln, ld) in enumerate(figures)]
+        capped = pl.physical_gaps(expanded)["capped"]
+        reserve = {p: float(ld - figures[p][1]) for p, (_, ld) in enumerate(expanded)
+                   if p not in capped and ld > figures[p][1]}
     portals = []
     for li, L in enumerate(g.layers):
         M = g.meshes[li]
@@ -3250,7 +3316,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             if p in gaps["capped"]:
                 ld = min(ld, ln)          # a parallel cross-section of a gap counted once (at its worst portal)
             portals.append(Portal(L, (float(M.pa[j, 0]), float(M.pa[j, 1])), (float(M.pb[j, 0]), float(M.pb[j, 1])),
-                                  int(M.owner_a[j]), int(M.owner_b[j]), ln, ld))
+                                  int(M.owner_a[j]), int(M.owner_b[j]), ln, ld, reserve.get(p, 0.)))
     out = Plan(portals=portals, bands=bands, meshes=pl.meshes)
     out.overfull = lambda _g=gaps["list"]: [dict(x) for x in _g]
     # model.Plan has no diagnostics or memory field yet: carried as attributes, read by summary() and plan()

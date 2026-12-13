@@ -1,0 +1,67 @@
+{
+  "objective": "efficiency",
+  "budget": 6,
+  "plane_stitching": true,
+  "nets": {
+    "VBUS": {
+      "amps": 0.01,
+      "hz": 0,
+      "drop_mv": 15,
+      "rise_c": 10,
+      "max_width_mm": 1.5,
+      "detour_mm": 1,
+      "max_parallel_vias": 2,
+      "plane_stitching": false,
+      "via_in_pad": false,
+      "injections": {
+        "J1.1": 1,
+        "F101.1": -1
+      }
+    },
+    "+5V": {
+      "amps": 0.01,
+      "hz": 0,
+      "drop_mv": 15,
+      "rise_c": 10,
+      "max_width_mm": 1.5,
+      "detour_mm": 1,
+      "max_parallel_vias": 2,
+      "plane_stitching": false,
+      "via_in_pad": false,
+      "injections": {
+        "F101.2": 1,
+        "U101.1": -1
+      }
+    },
+    "+3V3": {
+      "amps": 0.01,
+      "hz": 0,
+      "drop_mv": 15,
+      "rise_c": 10,
+      "max_width_mm": 1.5,
+      "detour_mm": 1,
+      "max_parallel_vias": 2,
+      "plane_stitching": false,
+      "via_in_pad": false,
+      "injections": {
+        "U101.5": 1,
+        "R201.1": -1
+      }
+    },
+    "GND": {
+      "amps": 0.01,
+      "hz": 0,
+      "drop_mv": 15,
+      "rise_c": 10,
+      "max_width_mm": 1.5,
+      "detour_mm": 1,
+      "max_parallel_vias": 4,
+      "plane_stitching": true,
+      "via_in_pad": true,
+      "injections": {
+        "Q201.2": 1,
+        "J1.2": -1
+      }
+    }
+  }
+}

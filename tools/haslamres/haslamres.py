@@ -26,6 +26,7 @@ exists for a method on a board is reused by every later experiment.
 Store (default ~/haslam-baselines, $HASLAM_RESULTS): see tools/haslamres/README.md for the layout.
 """
 import argparse
+import contextlib
 import csv
 import functools
 import gzip
@@ -527,8 +528,36 @@ def run_name(m, attempt, suffix=""):
     return f"{m['slug']}.{m['id'][:8]}.a{attempt}{suffix}"
 
 
+# Read-only memo of the run and task records exp_rows reads, while _store_reads() is active: a report looks up each
+# board's runs once per method, attempt and fallback, and each lookup re-read every run.json of the board (sf-sprint's
+# report did not finish in 10 minutes). Off outside it, so a command that writes runs or tasks never sees a stale read.
+_READS = None
+
+
+@contextlib.contextmanager
+def _store_reads():
+    global _READS
+    outer, _READS = _READS, ({} if _READS is None else _READS)
+    try:
+        yield
+    finally:
+        _READS = outer
+
+
+def _memo(key, read):
+    if _READS is None:
+        return read()
+    if key not in _READS:
+        _READS[key] = read()
+    return _READS[key]
+
+
 def board_runs(bid):
     """[(run dir, run.json)] of a board."""
+    return list(_memo(("runs", bid), lambda: _board_runs(bid)))
+
+
+def _board_runs(bid):
     out = []
     for p in sorted((board_dir(bid) / "runs").glob("*/run.json")):
         r = read_json(p)
@@ -582,12 +611,12 @@ def task_content(task, kind):
 
 
 def task_meta(bid, tid):
-    return read_json(board_dir(bid) / "tasks" / tid / "task.json")
+    return _memo(("task", bid, tid), lambda: read_json(board_dir(bid) / "tasks" / tid / "task.json"))
 
 
 def contents_of(bid, tid):
     """{harness commit: content hash} recorded for a stored task."""
-    return read_json(board_dir(bid) / "tasks" / tid / "content.json", {}) or {}
+    return dict(_memo(("content", bid, tid), lambda: read_json(board_dir(bid) / "tasks" / tid / "content.json", {}) or {}))
 
 
 def record_content(bid, tid, harness, content):
@@ -2435,6 +2464,11 @@ def _unfinished_cell(rows):
 
 
 def exp_rows(e):
+    with _store_reads():
+        return _exp_rows(e)
+
+
+def _exp_rows(e):
     """(rows, bugs, prepare failures) of an experiment: a row for every board of boards.txt, method and attempt. A run is
     the method's run on the board's task of the experiment (exp_task_id; a run on another task is not comparable and is
     left out), viewed through the experiment's evaluators (falling back to the run's newest evaluation of the same type);

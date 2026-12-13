@@ -89,6 +89,8 @@ def test_repair_gate():
     assert not better(dict(ok, errors={"clearance": 1}), old, loops, 0.5, 1.1)[0]
     assert not better(dict(ok, loops={"cell:buck:U1": 11.5}), old, loops, 0.5, 1.1)[0]
     assert not better(dict(ok, fails=["A", "B", "C"]), old, loops, 0.5, 1.1)[0]
+    assert not better(dict(ok, fails=["C"]), old, loops, 0.5, 1.1)[0]
+    assert not better(dict(ok, fails=None), old, loops, 0.5, 1.1)[0]
     assert not better(dict(old, neck_mm=9.8), old, loops, 0.5, 1.1)[0]          # gain below min_gain
     assert better(dict(old, neck_mm=9.8, fails=["A"]), old, loops, 0.5, 1.1)[0]   # fewer failing nets counts
 
@@ -123,3 +125,25 @@ def test_necks_and_candidates_on_a_necked_vbat(obd, tmp_path):
     c = candidates(nb, rows)
     assert c[0] == ("face", "VBAT", None)
     assert all(k == "push" and ref not in ("U301",) for k, _n, ref in c[1:])
+
+
+def test_repair_judge_requires_current_verdict(tmp_path):
+    from haslam.route.power_repair import judge_fails
+    (tmp_path / "judge.json").write_text('{"fail": []}')
+    with pytest.raises(RuntimeError):
+        judge_fails("false", "board", tmp_path)
+    with pytest.raises(RuntimeError):
+        judge_fails("""echo '{{"fail": []}}' > {out}; exit 1""", "board", tmp_path)
+    cmd = """echo '{{"fail": ["VIN"]}}' > {out}; exit 1"""
+    assert judge_fails(cmd, "board", tmp_path) == ["VIN"]
+    assert judge_fails(None, "board", tmp_path) is None
+
+
+def test_indexed_approach_counts_overlaps_once():
+    from shapely import STRtree, box, union_all
+    fixed = [box(1, -1, 4, 1), box(3, -1, 6, 1), box(9, 3, 12, 4)]
+    moving = [box(5, -1, 7, 1)]
+    args = (None, {}, (0, 0), (1, 0), box(8, -1, 10, 1), "P")
+    expected = PR._approach(*args, union_all(fixed + moving), 0)
+    assert PR._approach(*args, STRtree(fixed), 0, moving) == pytest.approx(expected)
+    assert PR._approach(*args, STRtree([]), 0) == pytest.approx(8)

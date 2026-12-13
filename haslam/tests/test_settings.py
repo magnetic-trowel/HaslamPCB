@@ -233,3 +233,17 @@ def test_route_cli_refuses_an_unknown_setting(tmp_path, monkeypatch):
     rc = cli.main(["route", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--set", "neckdwon=1",
                    "--report", str(tmp_path / "r.json")])
     assert rc == 2 and "neckdwon" in json.loads((tmp_path / "r.json").read_text())["error"]
+
+
+def test_copper_and_elastic_run_overrides(run, monkeypatch):
+    from haslam.elastic.grounds import grid, plane
+    from haslam.elastic import outline
+    from haslam.route import power_copper
+    run("power_copper.optimization=limits.json", "ground_grid.pitch=4", "ground_plane.hop=7",
+        "ground_plane.price=phys", "elastic_outline.margin=3.5")
+    assert S.merge("power_copper", power_copper.DEFAULTS)["optimization"] == "limits.json"
+    assert grid.parse("pitch=9")["pitch"] == grid.Scheme(None, 8, {}).cfg["pitch"] == 4
+    pl = plane.Plane(None, None, {"hop": "20"})
+    assert pl.via_cost == 7 and pl.p["iso"] == 1
+    monkeypatch.setattr(outline, "intent_board", lambda _: ({"margin": 1}, []))
+    assert outline.policy(None)[1]["margin"] == 3.5

@@ -22,6 +22,7 @@ def test_outline_and_slot_limit_the_thermal_domain(padding):
                   [Layer("F.Cu", 1.5, .035), Layer("B.Cu", 0, .035)])
     substrate = _substrate_mask(m, SimpleNamespace(outline=[outline], footprints=[]))
     th = TH.Thermal(m, [1.5], h=10., substrate=substrate)
+    assert th.A.shape == (100, 100)
     heated = m.cells_in(left)
     q = np.zeros(m.lab.shape)
     q[:, heated] = .01 / 50

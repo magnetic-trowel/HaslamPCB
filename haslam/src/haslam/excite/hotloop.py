@@ -380,48 +380,44 @@ def cell_rows(path, b, bd, bm, srcs, obs, cps, bands, board_window, n_cu, nsub=2
             continue
         res, margin, grown, Lw, Lc = None, margin0, 0, None, None
         coarsened = []                       # [(pitch refused, why)]: the memory budget's or an allocation's refusals
-        keys0 = set(ES.Operator._cache)
-        while True:
-            win = (max(board_window[0], box_[0] - margin), max(board_window[1], box_[1] - margin),
-                   min(board_window[2], box_[2] + margin), min(board_window[3], box_[3] + margin))
-            pc, _ = coarsen_pitch(win, pitch, n_cu, MAX_CELLS)
-            z = None
-            while not (global_pitch and pc >= global_pitch):
-                # past the memory budget (estimated before factoring), or out of memory all the same (a MemoryError,
-                # under a ulimit): the next coarser pitch, as past MAX_CELLS; the row lists every refusal
-                try:
-                    z, info, m = _solve_window(path, b, bd, s, o, win, pc, nsub, bm.fills, freqs, skin, log,
-                                               edge=f_edge, budget=window_budget())
+        with ES.Operator.temporary_kernels():
+            while True:
+                win = (max(board_window[0], box_[0] - margin), max(board_window[1], box_[1] - margin),
+                       min(board_window[2], box_[2] + margin), min(board_window[3], box_[3] + margin))
+                pc, _ = coarsen_pitch(win, pitch, n_cu, MAX_CELLS)
+                z = None
+                while not (global_pitch and pc >= global_pitch):
+                    # past the memory budget (estimated before factoring), or out of memory all the same (a MemoryError,
+                    # under a ulimit): the next coarser pitch, as past MAX_CELLS; the row lists every refusal
+                    try:
+                        z, info, m = _solve_window(path, b, bd, s, o, win, pc, nsub, bm.fills, freqs, skin, log,
+                                                   edge=f_edge, budget=window_budget())
+                        break
+                    except (WindowTooLarge, MemoryError) as e:
+                        if not global_pitch and pc >= 16 * pitch:
+                            raise                # no board solve to fall back to, and 16x coarser does not fit either
+                        why_ = str(e) if isinstance(e, WindowTooLarge) else f"out of memory ({type(e).__name__})"
+                        coarsened.append((pc, why_))
+                        log(f"cell {s.name}: window at {pc:g} mm: {why_}; trying {2 * pc:g} mm")
+                        gc.collect()
+                        pc *= 2
+                if global_pitch and pc >= global_pitch:
+                    break                        # no finer than the board solve: nothing to refine
+                whole = win == tuple(board_window)
+                zc, infc = None, None
+                if z is not None and global_pitch:
+                    # the same window at the board's pitch, for the truncation correction below; it must close too (a
+                    # neck the fine raster resolves and the coarse one loses: the board solve then closes outside)
+                    zc, infc, _ = _solve_window(path, b, bd, s, o, win, global_pitch, nsub, bm.fills, [f_fund, f_edge],
+                                                False, log, edge=f_edge)
+                # the window's L_loop at the edge band at both pitches: the copper's stored energy (lcu)
+                Lw = info["lcu"][f_edge] if z is not None else None
+                Lc = infc["lcu"][f_edge] if zc is not None else None
+                bad = zc is not None and _truncation_too_large(g, zc, Lc, f_fund)
+                if (z is not None and (zc is not None or not global_pitch) and not bad) or whole or grown >= MAX_GROW:
                     break
-                except (WindowTooLarge, MemoryError) as e:
-                    if not global_pitch and pc >= 16 * pitch:
-                        raise                # no board solve to fall back to, and 16x coarser does not fit either
-                    why_ = str(e) if isinstance(e, WindowTooLarge) else f"out of memory ({type(e).__name__})"
-                    coarsened.append((pc, why_))
-                    log(f"cell {s.name}: window at {pc:g} mm: {why_}; trying {2 * pc:g} mm")
-                    gc.collect()
-                    pc *= 2
-            if global_pitch and pc >= global_pitch:
-                break                        # no finer than the board solve: nothing to refine
-            whole = win == tuple(board_window)
-            zc, infc = None, None
-            if z is not None and global_pitch:
-                # the same window at the board's pitch, for the truncation correction below; it must close too (a
-                # neck the fine raster resolves and the coarse one loses: the board solve then closes outside)
-                zc, infc, _ = _solve_window(path, b, bd, s, o, win, global_pitch, nsub, bm.fills, [f_fund, f_edge],
-                                            False, log, edge=f_edge)
-            # the window's L_loop at the edge band at both pitches: the copper's stored energy (lcu)
-            Lw = info["lcu"][f_edge] if z is not None else None
-            Lc = infc["lcu"][f_edge] if zc is not None else None
-            bad = zc is not None and _truncation_too_large(g, zc, Lc, f_fund)
-            if (z is not None and (zc is not None or not global_pitch) and not bad) or whole or grown >= MAX_GROW:
-                break
-            margin *= 2
-            grown += 1
-        # a window's kernel tables (its own grid) leave the operator cache with its cell: kept, every window of every
-        # cell stayed resident to the end of the evaluation
-        for k in [k for k in ES.Operator._cache if k not in keys0]:
-            del ES.Operator._cache[k]
+                margin *= 2
+                grown += 1
         why = None
         if global_pitch and pc >= global_pitch and coarsened:
             why = (f"over the memory budget below the board's pitch ({'; '.join(f'{p_:g} mm: {w_}' for p_, w_ in coarsened)})")

@@ -10,6 +10,7 @@ experiment. Another session that learns something the owner should know leaves a
 reads the next time its wait returns, instead of interrupting it with a message.
 """
 import glob
+import json
 import os
 import re
 import subprocess
@@ -49,6 +50,28 @@ def transcript_title(sid, root=None):
         if name:
             return name
     return None
+
+
+def address(sid, root=None):
+    """The name other Claude sessions message `sid` by (SendMessage `to`, as ListAgents lists it), or None when it is
+    not running on this host. Claude Code keeps one file per running session, ~/.claude/sessions/PID.json, with its
+    sessionId and name ($HASLAMQ_CC_SESSIONS overrides the folder). Read at each use: Claude Code renames a session
+    (a derived name such as user-17 first, an automatic title later), and a session id alone reaches nobody.
+    Control characters and brackets are dropped, so the name cannot end or forge a dispatcher block line."""
+    best = None
+    for p in glob.glob(os.path.join(root or os.environ.get("HASLAMQ_CC_SESSIONS")
+                                    or os.path.expanduser("~/.claude/sessions"), "*.json")):
+        try:
+            with open(p) as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(d, dict) and d.get("sessionId") == sid and isinstance(d.get("name"), str):
+            t = d.get("nameSince") or d.get("updatedAt") or 0
+            if best is None or t > best[0]:
+                best = (t, d["name"])
+    name = re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f\x7f()\[\]|=]", " ", best[1])).strip()[:LABEL_MAX] if best else ""
+    return name or None
 
 
 def register(c, sid, name=None):

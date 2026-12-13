@@ -18,6 +18,7 @@ def kq(tmp_path, monkeypatch):
     monkeypatch.setenv("HASLAMQ_OWNER", "t")
     monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)   # tests choose their session (HASLAMQ_SESSION)
     monkeypatch.delenv("HASLAMQ_SESSION", raising=False)
+    monkeypatch.setenv("HASLAMQ_CC_SESSIONS", str(tmp_path / "cc-sessions"))   # not this host's running sessions
     sys.path.insert(0, HERE)
     for m in [m for m in sys.modules if m == "haslamqlib" or m.startswith("haslamqlib.")]:
         del sys.modules[m]          # haslamqlib.store reads HASLAMQ_HOME when imported: a fresh import per test
@@ -1429,6 +1430,33 @@ def test_the_dispatcher_writes_one_message_per_session_that_should_wake(kq, monk
     with pytest.raises(SystemExit) as e:
         kq.cmd_wait(argparse.Namespace(owner=None, timeout=None, every=25, force=False, horizon="100m"))
     assert e.value.code == 6
+
+
+def test_the_dispatcher_addresses_a_session_by_the_name_sendmessage_reaches_it_by(kq, tmp_path, monkeypatch, capsys):
+    """A session id reaches nobody: the relay's SendMessage needs the name Claude Code gives the running session
+    (~/.claude/sessions/PID.json), and that name changes, so the newest one is used."""
+    import argparse
+    import json
+    cc = tmp_path / "cc-sessions"
+    cc.mkdir()
+    (cc / "101.json").write_text(json.dumps(dict(pid=101, sessionId="aaaaaaaa-1111", name="user-17", nameSince=1)))
+    (cc / "102.json").write_text(json.dumps(dict(pid=102, sessionId="bbbbbbbb-2222", name="other", nameSince=1)))
+    (cc / "103.json").write_text("{broken")
+    assert kq.S.address("aaaaaaaa-1111") == "user-17" and kq.S.address("cccccccc-3333") is None
+    (cc / "104.json").write_text(json.dumps(dict(pid=104, sessionId="aaaaaaaa-1111",
+                                                 name="Queue (memory)\n=== end [x]", nameSince=2)))
+    assert kq.S.address("aaaaaaaa-1111") == "Queue memory end x"      # newest name; no line break, brackets or =
+    (cc / "104.json").write_text(json.dumps(dict(pid=104, sessionId="aaaaaaaa-1111", name="Queue memory", nameSince=2)))
+    monkeypatch.setenv("HASLAMQ_SESSION", "aaaaaaaa-1111")
+    submit(kq, "true", owner="exp-a")
+    monkeypatch.delenv("HASLAMQ_SESSION")
+    c = kq.db()
+    c.execute("UPDATE jobs SET state='failed', finished=? WHERE id=1", (time.time(),))
+    kq.event(c, c.execute("SELECT * FROM jobs WHERE id=1").fetchone(), "failed", "#1 FAILED rc=1")
+    c.commit()
+    with pytest.raises(SystemExit) as e:
+        kq.cmd_dispatch(argparse.Namespace(every=25, timeout="1s", interval=0.1))
+    assert e.value.code == 0 and "=== to: Queue memory (session aaaaaaaa-1111)" in capsys.readouterr().out
 
 
 def test_a_held_dispatch_lock_without_a_fresh_heartbeat_is_no_dispatcher(kq, monkeypatch, capsys):

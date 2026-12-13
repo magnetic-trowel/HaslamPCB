@@ -790,3 +790,23 @@ def test_taut_paths_are_legal_against_fixed_copper():
                                                       own.buffer(P.NECK_REACH)))
             bad += line.difference(room.buffer(1e-6)).length
     assert bad <= 1.0 + 2.0 * P.summary(pl)["path_shortfall"]
+
+
+def test_via_reach_matches_exhaustive_distances_across_batches():
+    from types import SimpleNamespace
+
+    rng = np.random.default_rng(17)
+    a = rng.uniform(0, 30, size=(280, 2))
+    b = a + rng.uniform(-2, 2, size=a.shape)
+    b[0] = (35, 35)
+    sites = rng.uniform(0, 30, size=(550, 2))
+    d = SimpleNamespace(min_width=.2, min_clearance=.15, nets={})
+    graph = SimpleNamespace(vxy=sites, P=len(a), pa=a, pb=b, mid=(a+b)/2)
+    P._Graph._build_reach(graph, d)
+    rho = .3 + mesh.margin(d)
+    for i, site in enumerate(sites):
+        dist = mesh._seg_dist(np.broadcast_to(site, a.shape), a, b)
+        ix = np.flatnonzero(dist < rho)
+        span = slice(*graph.vr_ptr[i:i+2])
+        np.testing.assert_array_equal(graph.vr_p[span], ix)
+        np.testing.assert_allclose(graph.vr_cut[span], 2*np.sqrt(rho**2 - dist[ix]**2))

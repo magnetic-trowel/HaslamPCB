@@ -45,22 +45,35 @@ def compose(parts):
 
 
 def rasterise(svg, png, dpi):
-    """PNG of svg at dpi on white: headless Chrome where there is one (exact text), else ImageMagick."""
+    """PNG of svg at dpi on white: prefer native librsvg, then Chrome or ImageMagick."""
     m = re.search(r'width="([0-9.]+)mm" height="([0-9.]+)mm"', svg.read_text()[:2000])
     w, h = (round(float(v) / 25.4 * dpi) for v in m.groups()) if m else (2000, 1400)
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert", "--background-color=white", "--width", str(w), "--height", str(h),
+                        "-o", str(png), str(svg)], check=True, timeout=60)
+        return
     chrome = next((shutil.which(c) for c in ("google-chrome", "chromium", "chromium-browser") if shutil.which(c)), None)
     if chrome:
         html = svg.with_suffix(".html")
         html.write_text(f'<html><body style="margin:0;background:#fff"><img src="{svg.name}" '
                         f'style="width:{w}px;height:{h}px;display:block"></body></html>')
-        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        f"--window-size={w},{h}", f"--screenshot={png}", html.as_uri()],
-                       capture_output=True, text=True, timeout=300)
-    if not png.exists():
-        r = subprocess.run(["convert", "-density", str(dpi), "-background", "white", f"msvg:{svg}", "-flatten",
+        # A stalled Chrome must not prevent the fallback or leave stale results.
+        shot = svg.with_suffix(".png")
+        try:
+            with tempfile.TemporaryDirectory(dir=svg.parent, ignore_cleanup_errors=True) as profile:
+                r = subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                                    f"--user-data-dir={profile}", f"--window-size={w},{h}",
+                                    f"--screenshot={shot}", html.as_uri()],
+                                   capture_output=True, text=True, timeout=12)
+                if not r.returncode and shot.is_file():
+                    shutil.move(shot, png)
+                    return
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+    r = subprocess.run(["convert", "-density", str(dpi), "-background", "white", f"msvg:{svg}", "-flatten",
                             str(png)], capture_output=True, text=True, timeout=600)
-        if r.returncode or not png.exists():
-            raise RuntimeError(f"rasterising {svg.name} failed: {(r.stdout + r.stderr)[-800:]}")
+    if r.returncode or not png.exists():
+        raise RuntimeError(f"rasterising {svg.name} failed: {(r.stdout + r.stderr)[-800:]}")
 
 
 def prepare(src, dst):
@@ -94,7 +107,9 @@ def prepare(src, dst):
 
 def tool(args, timeout=900):
     w = shlex.split(os.environ.get("HASLAM_KICAD_WRAP", ""))
-    return subprocess.run(w + args, capture_output=True, text=True, timeout=timeout)
+    override = os.environ.get({"python3": "HASLAM_KICAD_PYTHON", "kicad-cli": "HASLAM_KICAD_CLI"}[args[0]])
+    command = shlex.split(override) + args[1:] if override else w + args
+    return subprocess.run(command, capture_output=True, text=True, timeout=timeout)
 
 
 def render(board, outdir, dpi=500, prefix="review"):

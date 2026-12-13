@@ -78,7 +78,9 @@ def references(mesh, layer, ref_ids=None):
                        np.inf)
         out[side] = (ref, np.maximum(gap, 1e-3))
     hu, hd = out["up"][1], out["dn"][1]
-    a_up = np.where(np.isfinite(hu), np.where(np.isfinite(hd), hd / (hu + hd), 1.0), 0.0)
+    has_up, has_down = np.isfinite(hu), np.isfinite(hd)
+    a_up = (has_up & ~has_down).astype(float)
+    np.divide(hd, hu + hd, out=a_up, where=has_up & has_down)
     return out["up"][0], out["dn"][0], hu, hd, a_up, 1.0 - a_up
 
 

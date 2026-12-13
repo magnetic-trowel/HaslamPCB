@@ -107,7 +107,8 @@ def test_the_pruned_fft_matvec_equals_the_full_circulant_one(tmp_path, monkeypat
         G[:, 0, slot, f["j"], f["i"]] = seg.real.T
         G[:, 1, slot, f["j"], f["i"]] = seg.imag.T
         X = sfft.rfft2(G.reshape(4, S, op.Ny, op.Nx))
-        Y = np.einsum("rsm,csm->crm", Kh, X.reshape(4, S, -1)).reshape(X.shape)
+        spectra, pair = Kh                    # the packed symmetric bank: one spectrum per unordered pair
+        Y = np.einsum("rsm,csm->crm", spectra[pair], X.reshape(4, S, -1)).reshape(X.shape)
         Y = sfft.irfft2(Y, s=(op.Ny, op.Nx)).reshape(2, 2, S, op.Ny, op.Nx)
         ref[a0:a0 + n] = (Y[:, 0, slot, f["j"], f["i"]] + 1j * Y[:, 1, slot, f["j"], f["i"]]).T
     nv = len(net.vseg)

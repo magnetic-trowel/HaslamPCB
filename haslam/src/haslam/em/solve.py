@@ -18,6 +18,9 @@ f = inf solves the inductive limit (R = 0): L = Im Z.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
+
 import time
 from types import SimpleNamespace
 
@@ -48,11 +51,10 @@ try:
     numba.set_num_threads(max(1, min(WORKERS, numba.config.NUMBA_NUM_THREADS)))
 
     @numba.njit(parallel=True, cache=True)
-    def _kmul(Kh, X):
-        """Y[c, r, m] = sum_s Kh[r, s, m] X[c, s, m] over the flattened spectrum m, in blocks of the spectrum
+    def _multiply_kernels(Kh, pair, X):
+        """Y[c, r, m] = sum_s Kh[pair[r, s], m] X[c, s, m] over the flattened spectrum m, in blocks of the spectrum
         (each block's rows stay in cache across the sublayer pairs: 1.6x the strided loop at 4 sublayers)."""
-        S, _, M = Kh.shape
-        C = X.shape[0]
+        C, S, M = X.shape
         Y = np.zeros((C, S, M), np.complex128)
         B = 512
         for b in numba.prange((M + B - 1) // B):
@@ -61,8 +63,9 @@ try:
             for c in range(C):
                 for r in range(S):
                     for q in range(S):
+                        p = pair[r, q]
                         for m in range(m0, m1):
-                            Y[c, r, m] += Kh[r, q, m] * X[c, q, m]
+                            Y[c, r, m] += Kh[p, m] * X[c, q, m]
         return Y
 
     @numba.njit(parallel=True, cache=True)
@@ -82,8 +85,16 @@ try:
 except ImportError:                                   # pragma: no cover
     _csr_mm = None
 
-    def _kmul(Kh, X):
-        return np.einsum("rsm,csm->crm", Kh, X)
+    def _multiply_kernels(Kh, pair, X):
+        Y = np.empty_like(X)
+        for r, row in enumerate(pair):
+            Y[:, r, :] = np.einsum("sm,csm->cm", Kh[row], X)
+        return Y
+
+
+def _kmul(bank, X):
+    spectra, pair = bank
+    return _multiply_kernels(spectra, pair, X)
 
 
 def irfft2_rows(Y, Ny, Nx, rows):
@@ -122,7 +133,19 @@ class Operator:
     """Z = R + jw L_p as a matrix-free operator on a Network's branch currents."""
 
     _cache = {}
-    _full = {}          # the pair tables of one geometry as _kmul's (S, S, spectrum) array (_kernels)
+    _full = {}          # packed symmetric spectrum bank and pair index for each geometry
+    _kernel_scope = ContextVar("haslam_em_kernel_scope", default=None)
+
+    @classmethod
+    @contextmanager
+    def temporary_kernels(cls):
+        """Reuse shared kernels while isolating both cache levels for a local solve."""
+        pairs, banks = cls._kernel_scope.get() or (cls._cache, cls._full)
+        token = cls._kernel_scope.set((pairs.copy(), banks.copy()))
+        try:
+            yield
+        finally:
+            cls._kernel_scope.reset(token)
 
     def __init__(self, net: Network):
         self.net = net
@@ -141,12 +164,13 @@ class Operator:
         """{(r, s): rfft2 of the circulant-embedded table} for the sublayers in use."""
         net, m = self.net, self.net.m
         used = list(self.used[o])
+        pairs, banks = self._kernel_scope.get() or (self._cache, self._full)
         out, centre, pkey = {}, {}, {}
         for a, r in enumerate(used):
             for s in used[a:]:
                 (z1, t1), (z2, t2) = net.subs[r], net.subs[s]
                 key = (o, PATCH, self.p, m.ny, m.nx, round(z1, 12), round(t1, 12), round(z2, 12), round(t2, 12))
-                if key not in Operator._cache:
+                if key not in pairs:
                     if o == "x":
                         T = KN.xbar_kernel(self.p, z1, t1, z2, t2, m.ny, m.nx)
                     else:
@@ -157,39 +181,35 @@ class Operator:
                     ix = np.arange(-(m.nx - 1), m.nx) % self.Nx
                     C[np.ix_(jy, ix)] = T
                     w_ = PATCH - 1
-                    near = T[m.ny - 1 - w_:m.ny + w_, m.nx - 1 - w_:m.nx + w_] if m.ny > w_ and m.nx > w_ else None
-                    Operator._cache[key] = (sfft.rfft2(C, workers=WORKERS), near)
+                    near = (T[m.ny - 1 - w_:m.ny + w_, m.nx - 1 - w_:m.nx + w_].copy()
+                            if m.ny > w_ and m.nx > w_ else None)
+                    pairs[key] = (sfft.rfft2(C, workers=WORKERS), near)
                     budget.charge("em_kernel", (2 * m.ny - 1) * (2 * m.nx - 1))   # units: kernel-table entries
-                kh, c0 = Operator._cache[key]
+                kh, c0 = pairs[key]
                 out[(r, s)] = kh
                 pkey[(r, s)] = key
                 centre[(r, s)] = centre[(s, r)] = c0      # (2 PATCH - 1)^2 table around offset 0
         self.centre = getattr(self, "centre", {})
         self.centre[o] = centre
-        # _kmul's (S, S, spectrum) array of every sublayer pair, kept once per geometry: the networks of one mesh (the
-        # evaluator's AC and DC copper) share it, and the pair tables become views into it (each table was held twice,
-        # in the pair cache and in every Operator's copy: 18 GB on a 394 x 271 mm board at 0.25 mm, now 7 GB)
-        S = len(used)
-        if S:
-            keys = dict(pkey)
-            keys.update({(q, r): k for (r, q), k in pkey.items()})
-            fkey = tuple(keys[(r, q)] for r in used for q in used)
-            Kh = Operator._full.get(fkey)
-            if Kh is None:
-                Kh = np.empty((S, S, out[(used[0], used[0])].size), complex)
-                for a, r in enumerate(used):
-                    for b, q in enumerate(used):
-                        Kh[a, b] = out[(r, q) if (r, q) in out else (q, r)].ravel()
-                Operator._full[fkey] = Kh
-            for a, r in enumerate(used):
-                for b, q in enumerate(used[a:], a):
-                    k = keys[(r, q)]
-                    kh, c0 = Operator._cache[k]
-                    if kh.base is None:              # a table of its own: from now on a view into Kh
-                        Operator._cache[k] = (Kh[a, b].reshape(kh.shape), c0)
-                    out[(r, q)] = Kh[a, b].reshape(kh.shape)
+        if used:
+            fkey = tuple(pkey.values())
+            bank = banks.get(fkey)
+            if bank is None:
+                # Mutual inductance is reciprocal. The multiply still visits q
+                # in its original order, with both directions using one spectrum.
+                Kh = np.stack([kh.ravel() for kh in out.values()])
+                pos = {r: a for a, r in enumerate(used)}    # _kmul's rows and columns are positions in `used`
+                pair = np.empty((len(used), len(used)), np.intp)
+                for k, (r, s) in enumerate(out):
+                    pair[pos[r], pos[s]] = pair[pos[s], pos[r]] = k
+                bank = banks[fkey] = (Kh, pair)
+            Kh, _ = bank
+            for pos, (rs, key) in enumerate(pkey.items()):
+                kh, c0 = pairs[key]
+                out[rs] = Kh[pos].reshape(kh.shape)
+                pairs[key] = out[rs], c0
             self._full_kh = getattr(self, "_full_kh", {})
-            self._full_kh[o] = Kh
+            self._full_kh[o] = bank
         return out
 
     def _via_matrix(self):
@@ -379,7 +399,8 @@ class System:
         # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
         self.lu = splu_node_system(Sn)
         self.t_factor = time.time() - t
-        budget.charge("em_factor", self.lu.L.nnz + self.lu.U.nnz)    # units: nonzeros of the Schur complement's LU
+        # units: L.nnz + U.nnz of the Schur complement's LU, as calibrated (ordering.fill reads lu.nnz, a different count)
+        budget.charge("em_factor", self.lu.L.nnz + self.lu.U.nnz)
 
     @property
     def nbytes(self):

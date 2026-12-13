@@ -205,6 +205,14 @@ def choose(design):
     f = facts(design)
     if f["net"] is None or f["layers"] < 2:
         return "none", "no ground net or a single layer"
+    # A two-terminal return has no tree to optimize. The skeleton overrides
+    # the power seed width and can force a via detour that starves a rail.
+    # Retain local loop handling and leave explicit schemes untouched.
+    if not design.plane_layers and not getattr(design, "pours", None):
+        from .skeleton import _ground_net
+        returns = _ground_net(design) | {f["net"]}
+        if all(len(design.nets[n].pins) == 2 and design.nets[n].power_limits for n in returns):
+            return "local", "two-terminal power returns without pours use the power router"
     ps = f["pour_share"].get(f["plane_layer"], 0.0)
     # 4-layer support (2026-12): an inner ground plane is a plane whatever side the parts are on (vias reach it
     # from both outer layers); the same schemes as a 2-layer plane, on that layer

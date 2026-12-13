@@ -38,6 +38,9 @@ LIMITS = "limits"               # the explicit name of namespace "" (the placeme
 # namespace -> (module, its defaults dict). "" is the placement and routing limits (constraints.setting()).
 REGISTRY = {
     "": ("haslam.route.constraints", "DEFAULTS"),
+    "ground_grid": ("haslam.elastic.grounds.grid", "DEFAULTS"),
+    "ground_plane": ("haslam.elastic.grounds.plane", "DEFAULTS"),
+    "elastic_outline": ("haslam.elastic.outline", "DEFAULTS"),
     "bridge": ("haslam.route.bridge", "DEFAULT_OPTS"),
     "incremental": ("haslam.route.incremental", "DEFAULTS"),
     "finish": ("haslam.route.finish", "DEFAULTS"),
@@ -66,7 +69,7 @@ SHARED = {
 }
 # Different settings that share a name: always named in full (bridge.passes, incremental.passes, taut.passes).
 DISTINCT = frozenset({"ball_escapes", "drc_budget", "finish", "finish_min_s", "margin", "passes", "rails", "router_share",
-                      "step"})
+                      "step", "pour"})
 
 
 class SettingError(ValueError):

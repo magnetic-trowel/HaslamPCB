@@ -922,12 +922,38 @@ def _tangent(P, A, B, i, j):
     return ok
 
 
+def _upper_pairs(n, pairs_per_batch=32768):
+    """Yield upper-triangle pairs in row order, without allocating an n-by-n mask."""
+    if n * (n - 1) // 2 <= pairs_per_batch:
+        yield np.triu_indices(n, 1)
+        return
+    rows_per_batch = max(1, pairs_per_batch // n)
+    for start in range(0, n - 1, rows_per_batch):
+        rows = np.arange(start, min(start + rows_per_batch, n - 1))
+        counts = n - rows - 1
+        i = np.repeat(rows, counts)
+        j = np.arange(len(i)) - np.repeat(np.cumsum(counts) - counts, counts) + i + 1
+        yield i, j
+
+
+def _visible_batch(st, prune, i, j):
+    d = np.hypot(*(st.P[j] - st.P[i]).T)
+    keep = (d > 1e-9) & (_tangent(st.P, st.A, st.B, i, j) if prune else True)
+    i, j, d = i[keep], j[keep], d[keep]
+    if len(i):
+        vis = shapely.covers(st.test, shapely.linestrings(np.stack([st.P[i], st.P[j]], 1)))
+        i, j, d = i[vis], j[vis], d[vis]
+    return i, j, d
+
+
 def _visible(st, prune, lattice=None, reach=None):
     """Visible node pairs (i < j) of one stage and their lengths. Two nodes marked in `lattice` are joined only within
     `reach`: the via lattice fills open space with nodes, so long edges are chains, and all-pairs is what costs."""
-    budget.charge("el_vis_node", len(st.P))       # counted work (haslam.budget); pairs below
+    n = len(st.P)
+    budget.charge("el_vis_node", n)       # counted work (haslam.budget); pairs below
     if lattice is None:
-        i, j = np.triu_indices(len(st.P), 1)
+        first, *rest = (_visible_batch(st, prune, i, j) for i, j in _upper_pairs(n))
+        i, j, d = (tuple(np.concatenate(columns) for columns in zip(first, *rest)) if rest else first)
     else:
         # `lattice` marks nodes whose long edges may be dropped (everything but the band's ends)
         pr = cKDTree(st.P).query_pairs(reach, output_type="ndarray")
@@ -939,12 +965,7 @@ def _visible(st, prune, lattice=None, reach=None):
         pr = pr[pr[:, 0] != pr[:, 1]]
         key = np.unique(pr[:, 0] * len(st.P) + pr[:, 1]) if len(pr) else np.zeros(0, np.int64)
         i, j = key // len(st.P), key % len(st.P)
-    d = np.hypot(*(st.P[j] - st.P[i]).T)
-    keep = (d > 1e-9) & (_tangent(st.P, st.A, st.B, i, j) if prune else True)
-    i, j, d = i[keep], j[keep], d[keep]
-    if len(i):
-        vis = shapely.covers(st.test, shapely.linestrings(np.stack([st.P[i], st.P[j]], 1)))
-        i, j, d = i[vis], j[vis], d[vis]
+        i, j, d = _visible_batch(st, prune, i, j)
     budget.charge("el_vis_pair", len(i))
     return i, j, d
 
@@ -1298,6 +1319,9 @@ def _via_region(ctx, net, c, r, area, drill=0.0):
         for i in fx.near(reg, reach):
             if fx.net[i] != net or not net:
                 parts.append(fx.grown(int(i), ctx.pair(net, fx.net[i]) + r + MARGIN + ctx.extra(fx, i)))
+            elif fx.pad[i] >= 0 and not ctx.d.bodies[fx.body[i]].pads[fx.pad[i]].through:
+                # Only the explicitly authorized pad array pass may drill a same-net SMD land.
+                parts.append(fx.grown(int(i), r + MARGIN))
         tr = ctx.tracks[ly]
         for i in tr.near(bounds, reach):
             if tr.net[i] != net:
@@ -1728,8 +1752,8 @@ def _land_width(design, end):
 
 
 def _neck_of(design, ns, w, band=None):
-    """Narrowest width near a pad: the net's neck, raised to what its current needs (IPC-2221 at the repo's margin,
-    haslam.route.power_copper.current_need) but never above the land the band enters (the repo's neck rule:
+    """Narrowest width near a pad: apply the thermal and current-density target up to the land width.
+    The land limits the neck (the repo's neck rule:
     copper beside a land no wider than the land; a current needing more than the land is a land hazard there, not a
     reason to leave the pad unconnected)."""
     if ns is None or not ns.neck or ns.neck <= 0:
@@ -1737,8 +1761,8 @@ def _neck_of(design, ns, w, band=None):
     need = 0.0
     if getattr(ns, "current", 0.0) and ns.current > 0:
         try:
-            from haslam.route.power_copper import current_need
-            need = float(current_need(ns.current))
+            from .power import target
+            need = target(ns)
         except Exception:   # the rule module unavailable: the net's own neck stands
             need = 0.0
         if band is not None and need > ns.neck:

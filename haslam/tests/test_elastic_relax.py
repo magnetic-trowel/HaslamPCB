@@ -40,6 +40,14 @@ def _length(d):
     return R.energy(d)["length"]
 
 
+def test_convex_merge_preserves_first_edge_choice_and_disjoint_parts():
+    parts = [box(0, 0, 1, 1), box(1, 0, 2, 1), box(0, 1, 1, 2), box(5, 5, 6, 6)]
+    merged = R._merge_convex(parts)
+    assert len(merged) == 3
+    assert merged[0].equals(box(0, 0, 2, 1))
+    assert merged[1:] == parts[2:]
+
+
 def _scatter(d, seed=0):
     """A random legal placement of the movable bodies (rejection sampling with the exact check)."""
     rng = random.Random(seed)
@@ -57,6 +65,28 @@ def _scatter(d, seed=0):
         else:
             raise AssertionError("scatter failed")
         placed.append(i)
+
+
+def test_relocation_only_needs_contacts_involving_the_moved_body():
+    bodies = [
+        _part("through", [(0, 0)], x=5., y=5., layers=(ALL,)),
+        _part("back", [(0, 0)], x=5.2, y=5., side="B"),
+        _part("fixed", [(0, 0)], x=5., y=5.5, fixed=True, layers=(ALL,)),
+        _part("front", [(0, 0)], x=5.4, y=5.2),
+    ]
+    d = _design(bodies, size=10., keepouts=[(box(3.5, 6., 4.5, 7.), ["F.Cu"], ["footprints"])])
+    model = R._Model(d, None, (), .25)
+    for body in (0, 1, 3):
+        before = model.X0.copy()
+        moving = model.relocation_pairs(before, body)
+        full = model.total(before, 20, 40, grad=False)[0]["total"]
+        local = model.total(before, 20, 40, grad=False, moving_pairs=moving)[0]["total"]
+        for pose in [(5.1, 5.1, -.1), (4.25, 6.25, .5), (.2, 8., 1.1)]:
+            after = before.copy()
+            after[body] = pose
+            f = model.total(after, 20, 40, grad=False)[0]["total"]
+            l = model.total(after, 20, 40, grad=False, moving_pairs=moving)[0]["total"]
+            assert f - full == pytest.approx(l - local, abs=1e-11)
 
 
 def test_toy_legal_and_short():
