@@ -1255,11 +1255,14 @@ def _place_rung(board, seed=0, time_s=300.0, physics=True, brief=None, workers=N
             w_band = float(setting("escape_band_w", board_path, opts))
             grids.append(EB.escape_grid(P, soft_bands, weight=w_band))
             rep["escape_term"] = dict(packages=len(soft_bands), parts=len(grids[-1]), w_band=w_band)
-        if int(setting("power_room", board_path, opts)):
+        from haslam.route.electrical import loads
+        room = int(setting("power_room", board_path, opts))
+        declared = loads(board_path) if room == 2 else {}
+        if room == 1 or (room == 2 and declared):
             # room for power copper in front of small power pins (haslam.place.power_room): a soft term
             from . import power_room as PRm
             pr_grid, rep["power_room_term"] = PRm.escape_grid(
-                P, weight=float(setting("power_room_w", board_path, opts)),
+                P, loads=declared, declared_only=room == 2, weight=float(setting("power_room_w", board_path, opts)),
                 length=float(setting("power_room_len", board_path, opts)))
             if pr_grid:
                 grids.append(pr_grid)

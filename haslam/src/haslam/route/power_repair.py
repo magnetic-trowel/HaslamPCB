@@ -84,19 +84,25 @@ def loops(board, decaps=True):
 def judge_fails(cmd, pcb, workdir):
     """The width verdict's failing nets: `cmd` is a shell template with {pcb} and {out} (filled in quoted) that
     writes JSON with a `fail` list (e.g. width_check.py's physics verdict at the nets' i_max); None without a
-    judge or on an error."""
+    judge. A missing verdict must never look like zero failures."""
     import shlex
     import subprocess
     if not cmd:
         return None
     out = Path(workdir) / "judge.json"
-    subprocess.run(cmd.format(pcb=shlex.quote(str(pcb)), out=shlex.quote(str(out))), shell=True,
-                   capture_output=True, text=True)
+    out.unlink(missing_ok=True)  # Work directories can be used for multiple runs.
+    result = subprocess.run(cmd.format(pcb=shlex.quote(str(pcb)), out=shlex.quote(str(out))), shell=True,
+                            capture_output=True, text=True)
     try:
-        f = json.loads(out.read_text()).get("fail")
-        return sorted(f) if isinstance(f, list) else f
-    except (OSError, ValueError):
-        return None
+        verdict = json.loads(out.read_text())
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Width judge produced no valid verdict (exit {result.returncode})") from exc
+    failed = verdict.get("fail") if isinstance(verdict, dict) else None
+    # width_check exits 1 with a valid non-empty failure list.
+    if (not isinstance(failed, list) or not all(isinstance(n, str) for n in failed)
+            or result.returncode not in (0, 1) or (result.returncode == 1 and not failed)):
+        raise RuntimeError(f"Invalid width judge result (exit {result.returncode})")
+    return sorted(failed)
 
 
 def score(pcb, project, workdir, judge=None):
@@ -129,6 +135,9 @@ def better(new, old, ref_loops, min_gain, loop_cap):
     if over:
         return False, f"hot loops over {loop_cap} x {over}"
     f0, f1 = _nfail(old.get("fails")), _nfail(new.get("fails"))
+    if isinstance(old.get("fails"), list) and (
+            not isinstance(new.get("fails"), list) or set(new["fails"]) - set(old["fails"])):
+        return False, f"new or unresolved width failures {old['fails']} -> {new.get('fails')}"
     if f1 > f0:
         return False, f"width verdict fails {old.get('fails')} -> {new.get('fails')}"
     if new["neck_mm"] > old["neck_mm"] - min_gain and f1 >= f0:
@@ -483,7 +492,7 @@ def repair(routed, out, placed=None, seed=0, tries=DEFAULTS["tries"], workdir=No
             rep["tries"].append(row)
             continue
         keep, why = better(s1, s0, ref_loops, min_gain, loop_cap)
-        row.update(info, score={k: s1[k] for k in ("unconnected", "errors", "neck_mm", "neck", "loops")}, kept=keep,
+        row.update(info, score={k: s1[k] for k in ("unconnected", "errors", "neck_mm", "neck", "loops", "fails")}, kept=keep,
                    why=why)
         rep["tries"].append(row)
         log(f"try {tried} {cand}: {why} -> {'kept' if keep else 'undone'}")

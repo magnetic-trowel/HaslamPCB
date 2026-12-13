@@ -1355,7 +1355,7 @@ def portal_kinds(plan, only_over=True):
                 thru.setdefault(p, set()).add(bi)
     out = {}
     for i, p in enumerate(plan.portals):
-        if only_over and p.over <= 1e-9:
+        if only_over and p.over <= 1e-9 and p.load + p.reserve_mm <= p.length + 1e-9:
             continue
         a, b = p.owner_a, p.owner_b
         if a == b and a >= 0:
@@ -1460,20 +1460,21 @@ class Gaps:
                 continue
             if p.owner_a == -2 or p.owner_b == -2:
                 continue
+            load = p.load + (p.reserve_mm if kinds.get(i) in DRIVEN else 0.)
             if p.owner_a < -2 or p.owner_b < -2:
                 # pieces of one gap report the same capacity and load: cast once per group
-                key = (p.layer, round(p.length, 4), round(p.load, 4))
-                open_groups.setdefault(key, p)
+                key = (p.layer, round(p.length, 4), round(load, 4))
+                open_groups.setdefault(key, (p, load))
                 continue
             span = math.dist(p.a, p.b)
-            need = span - p.length + p.load + slack
+            need = span - p.length + load + slack
             if kinds.get(i) == "pad-exit":
                 need = min(need, span)     # held at its present width, never asked to open (see portal_kinds)
             self.note(design, p.owner_a, p.owner_b, p.a, p.b, need, p.layer)
         if not open_groups:
             return
         walls = {}
-        for (layer, _ln, _ld), p in open_groups.items():
+        for (layer, _ln, _ld), (p, load) in open_groups.items():
             if layer not in walls:
                 cu = design.copper_on(layer)
                 geo = [g for g, *_ in cu]
@@ -1495,7 +1496,7 @@ class Gaps:
                 continue
             (oa, pa), (ob, pb) = ends
             span = float(np.linalg.norm(pb - pa))
-            self.note(design, oa, ob, pa, pb, span - p.length + p.load + slack, layer)
+            self.note(design, oa, ob, pa, pb, span - p.length + load + slack, layer)
 
     @staticmethod
     def _cast(wall, start, d, reach):
@@ -1575,7 +1576,7 @@ def _pin_room(design, mi):
             elif h == "skip":
                 continue
             else:
-                out[k] += (ns.width + ns.clearance) * SEED_ESCAPE_MM
+                out[k] += (max(ns.width, ns.reserve_mm) + ns.clearance) * SEED_ESCAPE_MM
     return out
 
 

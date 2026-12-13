@@ -32,6 +32,7 @@ always returned.
 """
 from __future__ import annotations
 
+import math
 import time
 
 from haslam import budget as clock
@@ -81,9 +82,11 @@ def _pitch(design):
 
 def _plan_key(s, legal, pitch):
     """Lower is better: illegal, unrouted bands, driven overflow (gaps a move should open, `relax.portal_kinds`)
-    plus crossings priced as via pitches (mm), then length."""
+    plus crossings priced as via pitches (mm), then length, then the return cost (_return_cost) as a tie-break only:
+    the ground field already prices the bands, so adding it to length would count it twice."""
     bad = s.get("driven", 0.0) + pitch * s.get("crossings", 0)
-    return (not legal, s.get("unrouted", 0), round(bad, 3), round(s.get("length", 0.0), 1))
+    return (not legal, s.get("unrouted", 0), round(bad, 3), round(s.get("length", 0.0), 1),
+            round(s.get("return_cost_mm", 0.), 1))
 
 
 class CandidateCost:
@@ -133,15 +136,45 @@ def _churn(s):
     return (s.get("dirty", 0) + s.get("rerouted", 0)) / n
 
 
+def _return_cost(design, plan):
+    """Midpoint integration on the planned paths, one vectorized field query per layer.
+    Used only to break ties after legality, connectivity and congestion.
+    """
+    field = getattr(design, "ground_field", None)
+    if field is None:
+        return 0.
+    import numpy as np
+    ground = getattr(design, "ground_nets", None) or set()
+    rows = {}
+    for band in plan.bands:
+        if not band.routed or band.net in ground:
+            continue
+        for layer, pts in band.path:
+            for (x, y), (u, v) in zip(pts, pts[1:]):
+                rows.setdefault(layer, []).append(((x + u) / 2, (y + v) / 2, math.hypot(u - x, v - y)))
+    cost = 0.
+    for layer, values in rows.items():
+        x, y, length = np.asarray(values).T
+        rate = field(layer, x, y)
+        if rate is not None:
+            cost += float(length @ np.maximum(0., np.nan_to_num(rate)))
+    return cost
+
+
 def _summarise(design, plan):
     """planner.summary plus the overflow split by gap kind; `driven` is what the loop drives on."""
     s = planner.summary(plan)
+    s["return_cost_mm"] = _return_cost(design, plan)
     kinds = relax.portal_kinds(plan)
     split = {}
     for i, k in kinds.items():
         split[k] = split.get(k, 0.0) + plan.portals[i].over
     s["split"] = {k: round(v, 2) for k, v in sorted(split.items())}
-    s["driven"] = relax.driven_overflow(plan, kinds)
+    # Charge only the additional shortage in movable channels, never a pad exit.
+    s["widening_shortfall_mm"] = sum(
+        max(0., plan.portals[i].reserve_mm - max(0., plan.portals[i].length - plan.portals[i].load))
+        for i, kind in kinds.items() if kind in relax.DRIVEN)
+    s["driven"] = relax.driven_overflow(plan, kinds) + s["widening_shortfall_mm"]
     return s
 
 

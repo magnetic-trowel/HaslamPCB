@@ -138,6 +138,12 @@ def finish(path, design, baseline, *, info=None, fills=None):
                     any(v > baseline["counts"].get(k, 0) for k, v in current["counts"].items())):
                 result["reason"] = "DRC regression"
                 return result, baseline
+        from haslam.route.electrical import Gate
+        gate = Gate(getattr(design, "source", None) or path, design.power_policy)
+        result["electrical"] = gate.check(path, candidate)
+        if not result["electrical"]["accepted"]:
+            result["reason"] = "electrical verification rejected"
+            return result, baseline
         candidate.replace(path)
     result["accepted"] = True
     return result, current
