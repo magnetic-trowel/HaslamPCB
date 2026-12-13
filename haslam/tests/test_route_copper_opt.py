@@ -129,6 +129,28 @@ def test_auto_policy_is_the_default(board, monkeypatch):
 
 
 
+@pytest.mark.parametrize("auto", [True, False])
+def test_optimized_pour_rail_keeps_its_pour_under_auto(board, monkeypatch, auto):
+    """A rail grown as a pour (pour_rails) that the optimization also takes: under the automatic policy (no copper
+    price) its pour grows from the optimized copper and is not widened again; a prescribed policy decides alone."""
+    p = board(0)
+    obj = planner(p, "off")
+    import haslam.physics.build as build
+    monkeypatch.setattr(build, "_volts", lambda n: 12.0 if n == "VIN" else None)
+    obj.current = {"VIN": LIMITS["amps"]}
+    obj.o["optimization"] = opt.auto_policy(obj) if auto else dict(objective="efficiency", nets={"VIN": LIMITS})
+    obj.stranded = {"VIN": ["X.1"]}
+    obj.zone_nets = {"VIN"}
+    widened = []
+    monkeypatch.setattr(obj, "widen", lambda: widened.append(True) or 0)
+    grown = []
+    monkeypatch.setattr(obj, "grow_vector", lambda nets=None, out=None, dry=False: grown.append((set(nets), out)) or 0)
+    obj.vector_or_widen()
+    assert "VIN" in obj.optimized and obj.edits
+    assert (obj.zone_nets == {"VIN"}) == auto
+    assert grown == ([({"VIN"}, "zones")] if auto else [])
+
+
 def test_auto_policy_return_takes_its_most_sensitive_rail():
     from types import SimpleNamespace as NS
 

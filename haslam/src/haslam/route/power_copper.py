@@ -2322,10 +2322,13 @@ class PowerCopper:
         if self.o.get("optimization") is not None:
             from .copper_opt import optimize
             self.optimized = optimize(self, self.o["optimization"])
-            # an optimized rail takes no zone_above_a pour, but a rail grown as a pour (pour_rails) keeps its pour:
-            # the pour grows from the optimized copper (it seeds from the live Space) into the room left, and the
-            # optimized tracks stand in for the plain widening as its fallback where a pour piece is not kept
-            self.zone_nets -= self.optimized - set(self.stranded)
+            # an optimized net takes no zone_above_a pour. Under the automatic policy (objective efficiency, no copper
+            # or via price: free room costs nothing) a rail grown as a pour (pour_rails) keeps its pour: it seeds from
+            # the live Space, so it grows from the optimized copper into the room left and only lowers the loss the
+            # search measured, and the optimized tracks stand in for the plain widening as its fallback where a pour
+            # piece is not kept. A prescribed policy prices copper itself, so it alone decides that net's copper
+            keep = set(self.stranded) if self.o["optimization"].get("auto") else set()
+            self.zone_nets -= self.optimized - keep
         if self.o.get("mode") == "vector":
             if self.optimized:
                 remaining = (self.power | self.ground) - set(self.quiet_nets()) - self.optimized
