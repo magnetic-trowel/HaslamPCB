@@ -4,6 +4,8 @@
 role is an obstacle where it stands, a member may push placed ones aside when that lowers the stage's objective,
 member courtyards keep out of the escape lanes of the stage's signal pads, anchored parts never move. KiCad-free: the
 synthetic critical fixture board, zone fills given as {}."""
+import math
+
 import pytest
 
 from critical_fixtures import write_board
@@ -105,27 +107,47 @@ def test_a_member_without_role_is_an_obstacle(stage):
     assert "C2" in st["held"]                               # found stale on the first run, held from the start
 
 
-def test_a_member_pushes_another_aside_when_the_stage_gains(stage, monkeypatch):
-    """C2 wants only its pad 1 at a spot (it may turn about it at no cost); C1 then wants both pads centred on C2's
-    pad 2, as C2 stands. Pushing C2 (it turns about its pad 1) gives C1 its exact fit: the total objective is lower
-    than with C2 fixed, and the poses are legal together."""
+def _c2_then_c1(c1, c2, x0=107.0, y0=124.0):
+    """C2 wants only its pad 1 at an open spot (it may turn about it at no cost); C1 wants both pads centred on C2's
+    pad 2."""
+    t2 = {"1": transform.pad_xy(c2, c2.pads[0], x0, y0, 0.0, c2.side)}
+    return t2
+
+
+def test_a_push_is_priced_with_the_targets_derived_after_it(stage):
+    """C1's targets follow C2's pose (centred on C2's pad 2 wherever C2 stands). Pushing C2 to give C1 the spot C2's
+    pad 2 had would only move C1's targets with it: priced with the targets derived again after the push, it gains
+    nothing, so C2 stays and C1 takes the legal pose nearest its targets (a push priced against the targets from before
+    it once tore the rectifier off its switch-node exit; tag archive/stage-jostle-stale-push-targets)."""
     b, cell, info, members, sc = stage
     c1, c2 = _by_ref(members, "C1"), _by_ref(members, "C2")
-    x0, y0 = 107.0, 124.0                                     # open board, away from every part
-    t2 = {"1": transform.pad_xy(c2, c2.pads[0], x0, y0, 0.0, c2.side)}
-    t1s = []
+    t2 = _c2_then_c1(c1, c2)
 
     def f1(st):
         x, y, r = st["out"][c2.uuid][:3]
         q2 = transform.pad_xy(c2, c2.pads[1], x, y, r, c2.side)
-        t1s.append(_pads_at(c1, q2[0], q2[1], r))
-        return "input_cap", t1s[-1], None
+        return "input_cap", _pads_at(c1, q2[0], q2[1], r), None
     plan = [(c2, lambda st: ("output_cap", t2, None)), (c1, f1)]
+    st, _o = C._place_plan(sc, plan, members, aim="nearest")
+    assert st["pushes"] == 0
+    assert _legal_together(sc, members, st["out"])
+
+
+def test_a_member_pushes_another_aside_when_the_stage_gains(stage, monkeypatch):
+    """C2 wants only its pad 1 at a spot (it may turn about it at no cost); C1 wants both pads centred on where C2's
+    pad 2 first lands (targets that do not follow C2). Pushing C2 (it turns about its pad 1) gives C1 its exact fit: the
+    total objective is lower than with C2 fixed, and the poses are legal together."""
+    b, cell, info, members, sc = stage
+    c1, c2 = _by_ref(members, "C1"), _by_ref(members, "C2")
+    t2 = _c2_then_c1(c1, c2)
+    alone, _o = C._place_plan(sc, [(c2, lambda st: ("output_cap", t2, None))], members, aim="nearest")
+    x, y, r = alone["out"][c2.uuid][:3]
+    q2 = transform.pad_xy(c2, c2.pads[1], x, y, r, c2.side)
+    t1 = _pads_at(c1, q2[0], q2[1], r)
+    plan = [(c2, lambda st: ("output_cap", t2, None)), (c1, lambda st: ("input_cap", t1, None))]
     with_push, _o = C._place_plan(sc, plan, members, aim="nearest")
-    t1 = t1s[-1]
     monkeypatch.setattr(C, "_push", lambda *a, **k: None)
     fixed, _o = C._place_plan(sc, plan, members, aim="nearest")
-    assert t1s[-1] == t1
     assert with_push["pushes"] >= 1 and fixed["pushes"] == 0
     pt = [(c2, t2), (c1, t1)]
     assert _total(with_push, pt) < _total(fixed, pt) - 0.1
@@ -135,6 +157,49 @@ def test_a_member_pushes_another_aside_when_the_stage_gains(stage, monkeypatch):
         for fp in (c1, c2):
             others = [e for e in st["placed"] if e[0] != fp.uuid]
             assert sc.legal(fp, *st["out"][fp.uuid][:3], others)
+
+
+def test_a_submodule_is_never_torn_apart(stage):
+    """The push above with C2 in a submodule with L1 (held where it stands, far away): C2 is not pulled out of it. The
+    whole block would have to move, and moving L1 costs more than C1 gains, so C2 stays where it first landed; a
+    submodule holding a part that is not a member (the anchor) is never pushed either."""
+    b, cell, info, members, sc = stage
+    c1, c2, l1 = _by_ref(members, "C1"), _by_ref(members, "C2"), _by_ref(members, "L1")
+    t2 = _c2_then_c1(c1, c2)
+    alone, _o = C._place_plan(sc, [(c2, lambda st: ("output_cap", t2, None))], members, aim="nearest")
+    x, y, r = alone["out"][c2.uuid][:3]
+    q2 = transform.pad_xy(c2, c2.pads[1], x, y, r, c2.side)
+    t1 = _pads_at(c1, q2[0], q2[1], r)
+    plan = [(c2, lambda st: ("output_cap", t2, None)), (c1, lambda st: ("input_cap", t1, None))]
+    for block in ({c2.uuid, l1.uuid}, {c2.uuid, cell.get("controller") or (cell.get("switches") or {}).get("high")}):
+        st, _o = C._place_plan(sc, plan, members, aim="nearest", blocks=[block])
+        assert st["out"][c2.uuid][:3] == alone["out"][c2.uuid][:3]
+        assert st["out"][l1.uuid][:3] == (l1.x, l1.y, l1.rot)
+        assert _legal_together(sc, members, st["out"])
+
+
+def test_a_block_push_translates_every_part_rigidly(stage):
+    """_push_block moves a submodule out of a pusher's way as one rigid body: every part by the same translation, none
+    turned, each legal against the rest."""
+    b, cell, info, members, sc = stage
+    c1, c2, l1 = _by_ref(members, "C1"), _by_ref(members, "C2"), _by_ref(members, "L1")
+    occ = lambda fp, x, y, r: P._court(fp, x, y, r)            # noqa: E731
+    by = {fp.uuid: fp for fp in members}
+    home = {fp.uuid: _pads_at(fp, fp.x, fp.y, fp.rot) for fp in members}
+    st = dict(by=by, occ=occ, step=0.2, tg=home, retarget=lambda u, moves, cur: cur)
+    pose = (c2.x, c2.y, c1.rot)                               # C1 dropped onto C2
+    cur = [(f.uuid, occ(f, f.x, f.y, f.rot), (f.x, f.y, f.rot)) for f in (c2, l1)] + [(c1.uuid, occ(c1, *pose), pose)]
+    got = C._push_block(sc, st, c1, pose, frozenset({c2.uuid, l1.uuid}), frozenset(), cur, {})
+    assert got is not None
+    mv, dcost, _tg = got
+    assert set(mv) == {c2.uuid, l1.uuid} and dcost > 0
+    d2 = (mv[c2.uuid][0] - c2.x, mv[c2.uuid][1] - c2.y)
+    assert (mv[l1.uuid][0] - l1.x, mv[l1.uuid][1] - l1.y) == pytest.approx(d2, abs=1e-9)
+    assert mv[c2.uuid][2] == c2.rot and mv[l1.uuid][2] == l1.rot
+    assert math.hypot(*d2) > 0
+    rest = [(c1.uuid, occ(c1, *pose), pose)]
+    for f in (c2, l1):
+        assert sc.legal(f, *mv[f.uuid], rest)
 
 
 def test_escape_lane_from_the_board_rules_and_kept_free(tmp_path):
