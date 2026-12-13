@@ -463,13 +463,18 @@ def _settle(sc, fp, targets, ray, st, chain):
     with goes to its own best pose among the rest; a pushed member (`chain` not empty) shoves others in turn only when
     it finds no pose among them, and `chain`, the members already moving in this push, are never pushed back, so a
     push is at most as deep as the stage has members). Escape lanes (st["lanes"]) are obstacles while any pose keeps
-    clear of them."""
+    clear of them.
+    A push is priced in the members' own roles after it: a member's pad targets follow the members it is posed at
+    (an input cap's ground pad at the rectifier's), so when a push moves one of those, the pusher's and each pushed
+    member's targets are derived again in the state after the push (st["retarget"]) and the push is taken only when the
+    stage's objective with those targets drops; a push that moves the part a member is posed at pays for the member's
+    own displaced loop. Returns (cost, pose, moves, dcost, targets {uuid: pad targets after the push})."""
     inf = float("inf")
     me = fp.uuid
     for lanes in ((True, False) if st["lanes"] else (False,)):
         obst = [e for e in st["placed"] if e[0] != me] + (st["lanes"] if lanes else [])
         base = sc.place(fp, targets, obst, ray=ray)
-        best = (_objective(fp, base, targets) if base else inf, base, {}, 0.0)
+        best = (_objective(fp, base, targets) if base else inf, base, {}, 0.0, {})
         push = [e for e in st["placed"] if e[0] in st["tg"] and e[0] != me and e[0] not in chain]
         fits = sc.fits(fp, targets)
         low = min(f[2] for f in fits.values()) if fits else inf
@@ -492,8 +497,12 @@ def _settle(sc, fp, targets, ray, st, chain):
             if c_free < best[0] - 1e-9:
                 hit = [e for e in push if sc.member_conflict(fp, *free, [e])]
                 got = _push(sc, st, fp, free, hit, chain | {me})
-                if got is not None and c_free + got[1] < best[0] + best[3] - 1e-9:
-                    best = (c_free, free, got[0], got[1])
+                if got is not None:
+                    # the pusher's own targets after the push (the members it is posed at may have moved)
+                    t2 = st["retarget"](me, got[0], targets)
+                    c2 = _objective(fp, free, t2) if t2 is not None else inf
+                    if c2 + got[1] < best[0] + best[3] - 1e-9:
+                        best = (c2, free, got[0], got[1], dict(got[2], **{me: t2}))
         if best[1] is not None:
             return best
     return best
@@ -501,9 +510,9 @@ def _settle(sc, fp, targets, ray, st, chain):
 
 def _push(sc, st, fp, pose, hit, chain):
     """Move each member of `hit` (placed entries colliding with `fp` at `pose`) to its best pose among the others
-    (_settle, pushing further). Returns ({uuid: pose}, change of their objective) or None when one finds no pose."""
-    from haslam.stage.poses import _court
-    moves, dcost = {}, 0.0
+    (_settle, pushing further), each for its targets derived again with the members moved so far (st["retarget"]).
+    Returns ({uuid: pose}, change of their objective, {uuid: targets}) or None when one finds no pose."""
+    moves, dcost, tgs = {}, 0.0, {}
     placed0 = st["placed"]
     try:
         cur = [e for e in placed0 if e[0] != fp.uuid] + [(fp.uuid, st["occ"](fp, *pose), tuple(pose))]
@@ -516,16 +525,21 @@ def _push(sc, st, fp, pose, hit, chain):
                 continue                                         # an earlier push moved it out of the way
             st["placed"] = cur
             old = _objective(f, next(q for q in cur if q[0] == u)[2], st["tg"][u])
-            c, np_, mv, dc = _settle(sc, f, st["tg"][u], None, st, chain)
+            tu = st["retarget"](u, dict(moves, **{fp.uuid: tuple(pose)}), st["tg"][u])
+            if tu is None:
+                return None
+            c, np_, mv, dc, tg = _settle(sc, f, tu, None, st, chain)
             if np_ is None:
                 return None
             moves.update(mv)
+            tgs.update(tg)
             moves[u] = np_
+            tgs[u] = tu
             dcost += c - old + dc
             cur = [q for q in cur if q[0] != u and q[0] not in mv]
             cur += [(v, st["occ"](st["by"][v], *mv[v]), tuple(mv[v])) for v in mv]
             cur.append((u, st["occ"](f, *np_), tuple(np_)))
-        return moves, dcost
+        return moves, dcost, tgs
     finally:
         st["placed"] = placed0
 
@@ -556,7 +570,7 @@ def _place_plan(sc, plan, members, aim="ray"):
 
     def run(order, held):
         st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[], tg={}, seq=[],
-                  lanes=lanes, occ=occ, by=by, pushes=0)
+                  lanes=lanes, occ=occ, by=by, pushes=0, fn={}, vis={}, n0={})
 
         def put(fp, pose):
             x, y, r = pose
@@ -573,6 +587,26 @@ def _place_plan(sc, plan, members, aim="ray"):
                 for p in f.pads:
                     if p.net:
                         st["placed_pads"].setdefault(p.net, []).append(transform.pad_xy(f, p, x, y, r, side))
+        def retarget(u, moves, current):
+            """Member u's pad targets with the members in `moves` ({uuid: (x, y, rot)}) at those poses: its role
+            function asked again as it saw the stage when placed (the same members visible, the same input-cap
+            index); a member without a role keeps `current` (its input pose). None: the role has no targets there."""
+            fn = st["fn"].get(u)
+            if fn is None or not any(v in moves for v in st["vis"][u]):
+                return current
+            saved = {k: st[k] for k in ("out", "placed_pads", "n_cin", "placed", "seq")}
+            try:
+                st["out"] = dict(st["out"], **{v: (*mv[:3], by[v].side) for v, mv in moves.items()})
+                st["placed"] = [e for e in st["placed"] if e[0] not in moves and e[0] != u] + \
+                    [(v, occ(by[v], *mv[:3]), tuple(mv[:3])) for v, mv in moves.items() if v != u]
+                st["seq"] = st["vis"][u]
+                pads()
+                st["n_cin"] = st["n0"][u]
+                spec = fn(st)
+                return spec[1] if spec else None
+            finally:
+                st.update(saved)
+        st["retarget"] = retarget
         for u in held:                                       # held at the input pose from the start
             fp = by[u]
             put(fp, (fp.x, fp.y, fp.rot))
@@ -580,19 +614,24 @@ def _place_plan(sc, plan, members, aim="ray"):
         for fp, fn in order:
             mine = [e for e in st["placed"] if e[0] == fp.uuid]
             st["placed"] = [e for e in st["placed"] if e[0] != fp.uuid]      # about to move: no obstacle to itself
+            n0 = st["n_cin"]
             spec = fn(st)
             if spec is None:
                 st["placed"] += mine
                 continue
             role, targets, ray = spec
             st["roles"][fp.ref] = role
-            _c, got, moves, _d = _settle(sc, fp, targets, ray if aim == "ray" else None, st, frozenset())
+            st["fn"][fp.uuid], st["vis"][fp.uuid], st["n0"][fp.uuid] = fn, list(st["seq"]), n0
+            _c, got, moves, _d, tgs = _settle(sc, fp, targets, ray if aim == "ray" else None, st, frozenset())
+            targets = tgs.get(fp.uuid, targets)
             if got is None:
                 st["unplaced"].append(fp.ref)
                 st["kept"].add(fp.uuid)
                 got = (fp.x, fp.y, fp.rot)
             for u, pose in moves.items():
                 put(by[u], pose)
+                if u in tgs:
+                    st["tg"][u] = tgs[u]
             st["pushes"] += len(moves)
             st["tg"][fp.uuid] = targets if fp.uuid not in st["kept"] else home(fp)
             put(fp, got)
