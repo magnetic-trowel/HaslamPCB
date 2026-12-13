@@ -212,21 +212,38 @@ def chains(ctx, flows, skip):
     return out
 
 
-def spanning_zones(board, zones, flows):
+def spanning_zones(board, zones, flows, outline=None):
     """The nets whose own zones carry them at the board's poses: one zone outline of the net contains every pad the
     DC plan injects current at. A rail whose zone no longer spans its source and loads (the parts moved, the zone did
     not: a joint task's inherited pour) is routed with tracks, so it is priced as a track rail, not skipped as a
-    sheet. zones: [(net, layer, polygon)] (BoardView.zones); flows: {net: {"REF.NUM": A}} (_flows)."""
+    sheet. A pad outside the board `outline` has no pose on the board yet (a place task stages its movable parts off
+    the board): wherever the placer puts it, a zone carries it only if the zone covers every spot copper can take on
+    the board (the outline less the board's copper-to-edge clearance). zones: [(net, layer, polygon)]
+    (BoardView.zones); flows: {net: {"REF.NUM": A}} (_flows); outline: the board outline (BoardView.outline), None:
+    every pad's pose counts as it is."""
     from shapely.geometry import Point
     at = {f"{f.ref}.{p.number}": (p.x, p.y) for f in board.footprints for p in f.pads}
+    room = None
+    if outline is not None and not outline.is_empty:
+        edge = float(getattr(getattr(board, 'rules', None), 'edge_clearance', 0.0) or 0.0)
+        room = outline.buffer(-edge) if edge > 0 else outline
+        if room.is_empty:
+            room = outline
     by = {}
     for net, _ly, g in zones or ():
         if g is not None and not g.is_empty:
             by.setdefault(net, []).append(g)
+
+    def carries(g, xy):
+        pt = Point(xy)
+        if room is not None and not outline.covers(pt):
+            return g.covers(room)            # staged off the board: carried wherever it lands only by a whole pour
+        return g.covers(pt)
+
     out = set()
     for net, gs in by.items():
         pts = [at[t] for t, a in (flows.get(net) or {}).items() if a and t in at]
-        if not pts or any(all(g.covers(Point(xy)) for xy in pts) for g in gs):
+        if not pts or any(all(carries(g, xy) for xy in pts) for g in gs):
             out.add(net)
     return out
 
@@ -251,7 +268,7 @@ def build(ctx, Struct):
     diag = math.hypot(x1 - x0, y1 - y0)
     c = ctx.t.knobs.detour('distribution')
     d_max = diag * (1.0 + c * math.sqrt(diag))
-    skip = set(ctx.gnd) | sw | spanning_zones(board, bv.zones, flows)
+    skip = set(ctx.gnd) | sw | spanning_zones(board, bv.zones, flows, bv.outline)
     out = []
     for ch in chains(ctx, flows, skip):
         net = ch['root']
