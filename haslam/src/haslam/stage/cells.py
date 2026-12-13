@@ -453,7 +453,8 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     seen = set()
     plan = [e for e in plan if not (e[0].uuid in seen or seen.add(e[0].uuid))]
 
-    best, order = _place_plan(sc, plan, members, aim)
+    best, order = _place_plan(sc, plan, members, aim, blocks=_submodules(board, cell, pin_part, rect | inc, outc),
+                              aux=_auxiliary(cell))
     notes["roles"] = best["roles"]
     notes["unplaced"] = best["unplaced"]
     if [e[0].ref for e in order] != [e[0].ref for e in plan]:
@@ -464,6 +465,58 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     if best["pushes"]:
         notes["pushes"] = best["pushes"]
     return best["out"], notes
+
+
+def _uuids(x):
+    """Every footprint uuid in a structure field (a uuid, a [uuid, pad] loop entry, lists of either)."""
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, dict):
+        return [u for v in x.values() for u in _uuids(v)]
+    if isinstance(x, (list, tuple)):
+        return _uuids(x[0]) if len(x) == 2 and isinstance(x[0], str) and not isinstance(x[1], dict) \
+            and (isinstance(x[1], (list, int)) or len(str(x[1])) < 8) else [u for v in x for u in _uuids(v)]
+    return []
+
+
+def _submodules(board, cell, pin_part, hot, cold):
+    """The stage's submodules, each moved only as a whole (haslam.stage.cells._push_block): sets of footprint uuids
+    from the structures the circuit reading already gives (haslam.circuit.structures): the cell's hot loop (its loop's
+    parts, its switches and hot-rail caps), its output filter (the inductor and the cold-rail caps), its bootstrap cap
+    with its resistor, each snubber, and each decoupling cluster (a decap structure: a part and its caps); overlapping
+    ones merge. A submodule holding the anchor or a part outside the stage's members does not move."""
+    fps = {fp.uuid for fp in board.footprints}
+    groups = []
+    loop = {u for u in _uuids(cell.get("loop") or []) if u in fps}
+    groups.append(loop | set(hot) | ({pin_part.uuid} if pin_part is not None else set()))
+    groups.append(({cell["inductor"]} if cell.get("inductor") else set()) | set(cold))
+    boot = {u for u in (cell.get("bootstrap_cap"), cell.get("bootstrap_r")) if u}
+    groups.append(boot)
+    for sn in cell.get("snubbers") or []:
+        groups.append(set(_uuids(sn)))
+    try:
+        from haslam.circuit.brief import build
+        for st_ in build(board, facts=False).get("structures") or []:
+            if st_.get("kind") == "decap":
+                groups.append({st_.get("ic")} | set(st_.get("caps") or []))
+    except Exception:  # noqa: BLE001 (no circuit reading: the cell's own groups)
+        pass
+    groups = [{u for u in g if u in fps} for g in groups]
+    groups = [g for g in groups if len(g) > 1]
+    merged = []
+    for g in groups:
+        for m in [m for m in merged if m & g]:
+            merged.remove(m)
+            g = g | m
+        merged.append(g)
+    return merged
+
+
+def _auxiliary(cell):
+    """The cell's second-step members (haslam.circuit.structures._cell_members): bootstrap cap and resistor, snubbers,
+    charge-pump caps."""
+    return {u for u in _uuids([cell.get("bootstrap_cap"), cell.get("bootstrap_r"), cell.get("snubbers") or [],
+                               cell.get("charge_pump_caps") or []]) if u}
 
 
 def _objective(fp, pose, targets):
@@ -493,9 +546,14 @@ def _settle(sc, fp, targets, ray, st, chain):
         obst = [e for e in st["placed"] if e[0] != me] + (st["lanes"] if lanes else [])
         base = sc.place(fp, targets, obst, ray=ray)
         best = (_objective(fp, base, targets) if base else inf, base, {}, 0.0, {})
-        rk = st["rank"].get(me, -1)
+        # a member of another submodule moves only with its whole submodule (_push_block), so one holding a part
+        # that does not move (the anchor, a part outside the stage's members) is no one's to shove
+        mine_b = st["blk"].get(me)
+        # and an auxiliary member (the cell's second-step parts: bootstrap, snubbers, whose currents are the gate
+        # charge and the edge's ringing, not the converted power) shoves only auxiliary members and parts without a role
         push = [e for e in st["placed"] if e[0] in st["tg"] and e[0] != me and e[0] not in chain
-                and st["rank"].get(e[0], len(st["rank"])) > rk]
+                and (st["blk"].get(e[0]) in (None, mine_b) or st["blk"][e[0]] not in st["fixed_blk"])
+                and (me not in st["aux"] or e[0] in st["aux"] or e[0] not in st["fn"])]
         fits = sc.fits(fp, targets)
         low = min(f[2] for f in fits.values()) if fits else inf
         if chain and base is not None:
@@ -557,6 +615,19 @@ def _push(sc, st, fp, pose, hit, chain):
             f = st["by"][u]
             if not sc.member_conflict(fp, *pose, [next(q for q in cur if q[0] == u)]):
                 continue                                         # an earlier push moved it out of the way
+            bl = st["blk"].get(u)
+            if bl is not None and bl != st["blk"].get(fp.uuid):
+                # a submodule moves as one rigid block (its internal geometry kept), priced for every part it moves
+                got = _push_block(sc, st, fp, pose, bl, chain, cur, moves)
+                if got is None:
+                    return None
+                mv, dc, tg = got
+                moves.update(mv)
+                tgs.update(tg)
+                dcost += dc
+                cur = [q for q in cur if q[0] not in mv] + \
+                    [(v, st["occ"](st["by"][v], *mv[v]), tuple(mv[v])) for v in mv]
+                continue
             st["placed"] = cur
             old = _objective(f, next(q for q in cur if q[0] == u)[2], st["tg"][u])
             tu = st["retarget"](u, dict(moves, **{fp.uuid: tuple(pose)}), st["tg"][u])
@@ -578,7 +649,52 @@ def _push(sc, st, fp, pose, hit, chain):
         st["placed"] = placed0
 
 
-def _place_plan(sc, plan, members, aim="ray"):
+def _push_block(sc, st, fp, pose, bl, chain, cur, moves):
+    """Translate the submodule `bl` (its placed parts in `cur`) out of the way of `fp` at `pose`, rigidly: the nearest
+    legal translation along each of eight directions (the first the push points along: from the pusher to the block's
+    centre), stepped by the board's copper clearance up to the pusher's and the block's own extents (enough to clear
+    the pusher in any direction), and of those the one with the least change of the moved parts' objective (each
+    for its targets derived again after the move). Returns ({uuid: pose}, dcost, {uuid: targets}) or None."""
+    from shapely.ops import unary_union
+    movers = [q for q in cur if q[0] in bl and q[0] != fp.uuid]
+    if not movers or any(q[0] in chain for q in movers):
+        return None
+    others = [q for q in cur if q[0] not in bl]
+    box = unary_union([q[1] for q in movers if q[1] is not None])
+    if box.is_empty:
+        return None
+    bx0, by0, bx1, by1 = box.bounds
+    pc = st["occ"](fp, *pose)
+    px0, py0, px1, py1 = pc.bounds if pc is not None else (pose[0], pose[1], pose[0], pose[1])
+    reach = math.hypot(bx1 - bx0, by1 - by0) + math.hypot(px1 - px0, py1 - py0)
+    step = st["step"]
+    a0 = math.atan2((by0 + by1) / 2 - pose[1], (bx0 + bx1) / 2 - pose[0])
+    best = None
+    for k in range(8):
+        a = a0 + k * math.pi / 4
+        dx, dy = math.cos(a), math.sin(a)
+        d = step
+        while d <= reach + 1e-9:
+            if all(sc.legal(st["by"][q[0]], q[2][0] + dx * d, q[2][1] + dy * d, q[2][2], others) for q in movers):
+                mv = {q[0]: (q[2][0] + dx * d, q[2][1] + dy * d, q[2][2]) for q in movers}
+                allm = dict(moves, **mv, **{fp.uuid: tuple(pose)})
+                dc, tg = 0.0, {}
+                for q in movers:
+                    f = st["by"][q[0]]
+                    tu = st["retarget"](q[0], allm, st["tg"][q[0]])
+                    if tu is None:
+                        dc = float("inf")
+                        break
+                    dc += _objective(f, mv[q[0]], tu) - _objective(f, q[2], st["tg"][q[0]])
+                    tg[q[0]] = tu
+                if best is None or dc < best[1]:
+                    best = (mv, dc, tg)
+                break
+            d += step
+    return best if best is not None and math.isfinite(best[1]) else None
+
+
+def _place_plan(sc, plan, members, aim="ray", blocks=None, aux=()):
     """Place `plan` ([(fp, fn)], fn(state) -> (role, pad targets, ray direction) or None) in order, each member seeing
     every other member where it stands: the ones placed before it at their poses, the ones held (a member without a
     role, or one left at its input pose overlapping the others) at their input poses; a member still to be placed is
@@ -593,6 +709,19 @@ def _place_plan(sc, plan, members, aim="ray"):
     by = {fp.uuid: fp for fp in members}
     in_plan = {fp.uuid for fp, _ in plan}
     lanes = list(sc.fixed_lanes()) if hasattr(sc, "fixed_lanes") else []
+    # submodules: {uuid: frozenset of the block}; a block holding a part that is not a member does not move
+    blk, fixed_blk = {}, set()
+    for b_ in blocks or []:
+        fb = frozenset(b_)
+        for u in fb:
+            if u in by:
+                blk[u] = fb
+        if any(u not in by for u in fb):
+            fixed_blk.add(fb)
+    step = 0.0
+    if blk:
+        from haslam.stage.copper import _via_spec
+        step = _via_spec(sc.board, sc.info["gnd"])[2]           # the board's copper clearance rule
 
     def occ(fp, x, y, r):
         c = _court(fp, x, y, r)
@@ -604,11 +733,8 @@ def _place_plan(sc, plan, members, aim="ray"):
 
     def run(order, held):
         st = dict(out={}, placed=[], placed_pads={}, n_cin=0, kept=set(), roles={}, unplaced=[], tg={}, seq=[],
-                  lanes=lanes, occ=occ, by=by, pushes=0, fn={}, vis={}, n0={})
-        # the loop order is the stage's physics order (the switched-edge loop, the switch node, the ripple caps, the
-        # gate-charge loop): a member never shoves one before it, whose loop outranks its own and whose pose its own
-        # targets may follow; members without a role (held) and members after it can be shoved
-        st["rank"] = {e[0].uuid: i for i, e in enumerate(order)}
+                  lanes=lanes, occ=occ, by=by, pushes=0, fn={}, vis={}, n0={}, blk=blk, fixed_blk=fixed_blk,
+                  step=step, aux=set(aux))
 
         def put(fp, pose):
             x, y, r = pose
