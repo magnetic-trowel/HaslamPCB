@@ -122,9 +122,8 @@ def part_conflicts(board, parts=None, before=None):
     (else KiCad's default) makes it an error. `parts`: uuids; only pairs with one of them are checked (default
     all). `before`: a board of the same parts at other poses; a conflict it already has is not counted (the reference
     has it too). Returns [dict(type, refs, layer | pad)] in KiCad's counting: one item per report KiCad makes."""
-    sev = dict(KICAD_DEFAULT_SEVERITY)
-    sev.update(getattr(board.rules, "severities", None) or {})
-    on = {t for t in KICAD_DEFAULT_SEVERITY if sev.get(t) == "error"}
+    board_sev = getattr(board.rules, "severities", None) or {}   # the board's project rules; KiCad's default else
+    on = {t for t, d in KICAD_DEFAULT_SEVERITY.items() if board_sev.get(t, d) == "error"}
     if not on:
         return []
 
