@@ -10,7 +10,7 @@ is placed by its role from knobs, never by a free grid search:
 | input caps (hot-loop cell) | rail pad at the controller's VIN pin, ground pad at its PGND pin, pushed out along the pins' outward normal | `cin_gap` (mm), `cin_split` (alternate caps across the controller's VIN/PGND pin pairs) |
 | rectifier / low side | switch-node pad at the SW pin, ground pad at the nearest input-cap ground pad | `rect_dir` (0-7, 45-degree steps) |
 | inductor (switch-node cell) | switch-node pad beside the SW pin in direction `ind_dir`, the other pad beyond it | `ind_dir` (0-7), `ind_gap` (mm), `ind_flip` (which pad faces SW: start winding) |
-| output caps (a boost's: its input caps) | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground; a boost with `cin_split`: the first at the controller's input-rail and ground pins | `out_dir` (0-7), `out_gap` (mm), `cin_split` |
+| output caps (a boost's: its input caps) | output pad at the inductor's output pad (direction `out_dir`), ground pad toward the input caps' ground; a boost's first: at the controller's input-rail and ground pins (`cin_split`: the next-closest pin pair) | `out_dir` (0-7), `out_gap` (mm), `cin_split`, `cin_gap` |
 | bootstrap cap (`bootstrap=True` only) | pin pad at the controller's bootstrap pin, along the pin's outward normal, switch-node pad toward the nearest switch-node pad | none (the pinout decides) |
 
 A member is fitted to its two pad targets by a rigid fit over its four rotations (least squares of pad positions).
@@ -377,18 +377,17 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
             # the first output cap at the inductor's output pad, each next one beside the previous (a row, not a
             # pile); the knob's direction first, then the next of the other seven whose fitted pose is legal as it
             # stands
-            if boost and int(k["cin_split"]) and a_ctl is not None \
-                    and not any(u in outc and u not in st["kept"] for u in st["out"]):
-                # a boost's controller is supplied from its input rail. cin_split (the input caps split over the
-                # controller's pins): the first input cap bridges the controller's own input-rail and ground pins, as
-                # a buck's hot-loop cap bridges VIN and PGND (pushed out along the pin's normal by cin_gap), so the
-                # switch current returning through the controller's ground pin does not swing its supply against its
-                # ground; else it sits at the inductor's input pad, closing the ripple loop there. Which is better
-                # (supply noise at the controller, the ripple loop, the room) the search asks the evaluator
+            if boost and a_ctl is not None and not any(u in outc and u not in st["kept"] for u in st["out"]):
+                # a boost's controller is supplied from its input rail: the first input cap bridges the controller's
+                # own input-rail and ground pins, as a buck's hot-loop cap bridges VIN and PGND (pushed out along the
+                # pin's normal by cin_gap), so the switch current returning through the controller's ground pin does
+                # not swing its supply against its ground (the evaluator's supply observer at those pins); with
+                # cin_split, on the next-closest pin pair (the input caps split over the controller's pins)
                 cv, cgp = _pads_on(a_ctl, cold), _pads_on(a_ctl, gnd)
                 if cv and cgp:
-                    _d, av, ag = min(((math.dist((v.x, v.y), (q.x, q.y)), v, q) for v in cv for q in cgp),
-                                     key=lambda t: t[0])
+                    pairs = sorted(((math.dist((v.x, v.y), (q.x, q.y)), v, q) for v in cv for q in cgp),
+                                   key=lambda t: t[0])
+                    _d, av, ag = pairs[int(k["cin_split"]) % len(pairs)]
                     nx, ny = _outward(a_ctl, av)
                     g = float(k["cin_gap"]) + 0.5 * _pad_w(fp.pads[0])[1]
                     tv = _exit(ac_ctl, av.x, av.y, nx, ny, g)
