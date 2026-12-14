@@ -127,6 +127,51 @@ Accuracy of the fallback pitch: 0.125 mm against 0.0625 mm, same windows:
 
 L_loop within 6 %, R_loop within 9 %, 4-10x faster (the `CELL_PITCH` note's "0.125: up to 11 %" holds).
 
+## 6. Where the memory went, and the lean preconditioner (2026-12)
+
+An AMG node solver (pyamg smoothed aggregation) in place of the LU gave the same values but only 10-37 % less memory at
+2-10x the time (vorosegyes birdnest 18.5 -> 11.6 GB, 1880 -> 16030 s), where SuperVoxHenry reports 12x on the same
+Schur complement. A stage-by-stage profile (RSS sampled every 5 ms, large arrays mmapped so RSS is live memory) of
+vorosegyes' boost window (0.0625 mm, 1.215M nodes, 4.83M branches, 2 layers, 4 sublayers) showed why:
+
+| stage (main) | RSS GB | held after it |
+|---|---|---|
+| at the window | 0.56 | |
+| BoardMesh, two Networks (circuit and edge model), kernel tables | 2.3 | Networks 0.46 each, tables 0.45 |
+| Zn blocks inverted, as COO triplets | 6.6 | |
+| Zn^-1 assembled as CSR | 11.0 | 1.47 (72.7M entries) |
+| Sn = D^T Zn^-1 D | 8.1 | Sn 0.55 (27.4M), D and D^T 0.26 and their complex copies 0.5 |
+| SuperLU of Sn | 12.3 | 265.8M nonzeros, ~5.3 |
+| COCG | 15.7-16.3 | vectors and FFT arrays ~1.3 |
+
+The preconditioner's assembly (32-byte triplets in several copies, the sparse products) took ~8 GB at 1.2M nodes,
+5-6 kB per node, more than the LU; replacing the LU alone could not help much. Changes:
+
+1. Zn^-1 is kept as its dense blocks (`BlockInverse`, 16 bytes per entry, built in pieces) and applied block by block;
+   Sn is assembled from the blocks onto its CSR structure (which depends only on the network and is kept for the next
+   frequency).
+2. D and D^T are not stored: the products read the branches' end nodes, adding the same terms in the same order as
+   the CSR products (bit-identical).
+3. Sn's CSR copy is freed before SuperLU allocates the factor.
+4. Preconditioner blocks of one cell (`PATCH` 1, was 2 x 2 cells). On the same window: the factor 266M -> 140M
+   nonzeros, the blocks 4x smaller; COCG iterations 40 -> 39 at f_sw (151 -> 114 s), 134 -> 201 at 10 MHz (319 ->
+   378 s); a synthetic 4-layer window (230k nodes): fill -41 %, peak -40 %. Converged values agree to 3e-9.
+5. The window budget counts only a limit set on the process (section 4), not the host's free memory.
+
+Results (hotloop-window arm A's runs: the human layouts, every window at 0.0625 mm; identical L_loop, R_loop, its
+harmonics and mW_eq on every board below, to the digits reported):
+
+| board | layers | largest window nodes | main peak GB | wall s | after peak GB | wall s |
+|---|---|---|---|---|---|---|
+ROWS
+
+Window memory is now 3.4-6.6 kB per node (19 window solves on 9 boards, `window_bytes` recalibrated: 160 B x (1 + L/2)
+x n log2 n, 125-158 measured), of it the LU ~2 kB per node and growing as log n; the rest is linear: the two Networks
+(~0.4 kB each), kernel tables (~0.4), blocks (~0.25), Sn (~0.3), COCG vectors and FFT arrays (~1). Rejected on the
+captured window: nested dissection (haslam.em.ordering) for Sn, fill -9 %, peak +3 %, time +9 %; a single-precision
+factor, iterations 53 -> 99 (julianschuler); a numba Jacobi V-cycle on the pyamg hierarchy, 28 inner iterations per
+call, 2.6x the time, and pyamg's setup alone 4 GB transient.
+
 ## Open questions
 
 1. A finer answer for big windows than one coarser pitch: refine only near the cell's own parts (a nested window), or
