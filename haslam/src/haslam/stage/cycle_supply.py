@@ -279,47 +279,6 @@ class _Solution:
                     scope="fixed waveform, chopped rail and return, linear RLC sensitivity")
 
 
-def plated(model, stack, tags, *, pad_ids, limits, specific):
-    """Replace only the chopped rail with a finite-contact Stack solve.
-
-    Use a stack from this exact refill. pad_ids maps rail names in patterns
-    to physical pad UUIDs. Faces of one plated contact share a terminal.
-    """
-    from copy import deepcopy
-    if model["isolated"]:
-        raise ValueError("stack requires physical contacts")
-    pins = list(dict.fromkeys(p for p, _ in tags))
-    if (pad_ids != model["rail_ids"] or not pins or len(set(tags)) != len(tags)
-            or [k for _, k in stack.tags] != [f"{p}@{l}" for p, l in tags]
-            or len(set(pad_ids.values())) != len(pad_ids) or set(pad_ids.values()) != set(pins)
-            or set(limits).intersection(pins)):
-        raise ValueError("invalid stack terminal registry")
-    patterns = model["patterns"]
-    drive = np.zeros((len(patterns), len(pins)))
-    for name, pin in pad_ids.items():
-        drive[:, pins.index(pin)] = [p.get(name, 0.) for p in patterns]
-    if not np.allclose(drive.sum(1), 0., atol=1e-12) or np.any(np.max(abs(drive[1:]), axis=1) == 0):
-        raise ValueError("incomplete rail injection")
-    result = stack.solve(drive, specific, groups=[pins.index(p) for p, _ in tags], lead_ohm=0.)
-    r = passive(drive @ result.volts.T, len(patterns))
-    if not np.allclose(np.diag(r), result.board_W, atol=1e-10, rtol=1e-6):
-        raise ArithmeticError("terminal work disagrees with deposited heat")
-    out = deepcopy(model)
-    rail = out["rail"]
-    out["sheets"][rail] = r.tolist()
-    out["sections"] = [s for s in out["sections"] if s["net"] != rail]
-    if {key[0] for key in result.spans} - set(pins) != set(limits):
-        raise ValueError("missing routing span limits")
-    for (uid, start, end), (amps, _) in result.spans.items():
-        if uid in limits:
-            out["sections"].append(dict(net=rail, via_uuid=uid, start=start, end=end,
-                                        capacity_A=limits[uid], response=amps.tolist()))
-    out["finite_contact_rail"] = rail
-    out["contact_stamp"] = operating_cases.stamp(tags, specific).hex()
-    out["active_nodes"][rail] = int(result.nodes)
-    return out
-
-
 def source_band(model, *, additional_H, tolerance_A=.001, budget=128, **case):
     """Enclose worst external RMS as series inductance increases by 0..additional_H.
 

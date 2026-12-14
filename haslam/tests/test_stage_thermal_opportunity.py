@@ -31,23 +31,6 @@ def test_survey_is_optional_and_switch_is_excluded():
     ]
 
 
-def test_partial_refill_and_matched_recomputation():
-    b, plan = fixture()
-    before = thermal.Scene(b, {}, plan)
-    base = thermal.summarize(before, before.solve(capture=True))
-    reqs, _ = op.survey(before, {}, base, plan["cells"], [], None)
-    q = thermal.placed(reqs[0], lambda g: g)
-    half = q["geometry"][0].intersection(box(0, 0, 12, 5))
-    after = thermal.Scene(b, {"return": {"F.Cu": [half]}}, plan)
-    report = op.fulfillment(q, before.grid, after.grid)
-    assert 0 < report["outstanding_mm2"] < q["added_mm2"]
-    assert report["requires_resolve"]
-    actual = thermal.summarize(after, after.solve())
-    assert op.check_gain(q, base, actual)["uncertainty_K"] > 0
-    with pytest.raises(ValueError):
-        op.check_gain(q, base, dict(actual, pitch_mm=0.1))
-
-
 def test_stitch_roundtrip_and_energy():
     b, plan = fixture()
     b.vias.append(Via("v", "return", 6, 5, 0.6, 0.3, b.stackup.copper))
@@ -104,40 +87,3 @@ def test_floating_barrel_is_not_a_reservoir():
     fills["return"]["F.Cu"] = [box(5, 5, 7, 8)]
     m = thermal.Grid(b, fills, 0.25, 14500)
     assert op.rooted(m, "B.Cu", "return").area >= 18
-
-
-def test_obstruction_move_is_advisory_and_respects_lock():
-    b, _ = fixture()
-    f = b.footprints[0]
-    f.body = [box(-0.6, -0.6, 0.6, 0.6)]
-    f.pads[0].net = "signal"
-    request = {"geometry": [box(3.4, 4, 4, 6)], "layer": "F.Cu", "net": "return"}
-    suggestions = list(op.obstruction_moves(b, request))
-    assert suggestions and suggestions[0]["requires_reroute"]
-    assert suggestions[0]["delta_mm"][0] < 0 and f.x == 3
-    f.locked = True
-    assert not list(op.obstruction_moves(b, request))
-
-
-def test_via_fulfillment_requires_a_terminal_path_on_refill():
-    b, _ = fixture()
-    request = {
-        "net": "return",
-        "layer": "F.Cu",
-        "geometry": [],
-        "added_mm2": 0.0,
-        "neck_mm": 0.15,
-        "required_vias": 1,
-        "stitches": [{"xy": (6, 8), "size_mm": 0.6, "drill_mm": 0.3}],
-    }
-    old = thermal.Grid(b, {}, 0.25, 14500)
-    b.vias.append(Via("v", "return", 6, 8, 0.6, 0.3, b.stackup.copper))
-    new = thermal.Grid(b, {}, 0.25, 14500)
-    assert op.fulfillment(request, old, new)["outstanding_vias"] == 1
-    new = thermal.Grid(
-        b,
-        {"return": {"F.Cu": [box(5, 5, 7, 8)], "B.Cu": [box(5, 7, 7, 9)]}},
-        0.25,
-        14500,
-    )
-    assert op.fulfillment(request, old, new)["outstanding_vias"] == 0

@@ -258,29 +258,6 @@ def redirect(queue, blocked, counts):
     return sorted(recurring)
 
 
-def with_reference_infill(options_for, heat, cells):
-    """Retain a bounded stock alternative when a specialist replaces spreading.
-
-    Both planners receive the same parent on independent copies. Only the
-    reference request crosses the boundary, never its metrics or layout.
-    """
-
-    def plan(pair):
-        moves = list(options_for(deepcopy(pair)))
-        if any(
-            k == "spread" and q and "exclusive_group" in q for k, _, _, q in moves
-        ) and not any(r["over_limit"] for _, r in feedback.paths(pair[0])):
-            parent = deepcopy(pair)
-            heat([parent])
-            for kind, _, _, q in feedback.proposals(parent[0], cells):
-                if kind == "spread" and q:
-                    yield ("infill", (), 1.0, q)
-                    break
-        yield from moves
-
-    return plan
-
-
 def thermal_margin(old, new, check):
     """Veto an unresolved claimed temperature gain on a matched finer mesh."""
     a, b = check["fine_before"], check["fine_after"]

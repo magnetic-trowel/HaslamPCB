@@ -114,18 +114,6 @@ def hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction,
     return result
 
 
-def compare_modules(unrouted, request, directory):
-    """Run a JSON-compatible single-export portfolio with a shared load contract."""
-    from haslam.stage import host_front
-    from haslam.board.kicad_file import load
-    import json
-    base = Path(request)
-    job = json.loads(base.read_text())
-    modules = {key: json.loads((base.parent / filename).read_text())
-               for key, filename in job.pop("alternatives").items()}
-    return compare(unrouted, modules, job, directory)
-
-
 def compare(unrouted, modules, job, directory):
     from haslam.stage import host_front
     from haslam.board.kicad_file import load

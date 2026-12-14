@@ -17,7 +17,6 @@ from shapely.geometry import LineString, Point
 from shapely.ops import nearest_points, substring, unary_union
 
 from haslam.board import transform
-from haslam.route.critical_physics import via_current
 from haslam.route.critical_recheck import pad_poly
 from . import escape, poses, stage_anchor, wire
 from .copper import stage_info
@@ -46,28 +45,6 @@ def _layers(board, fills, net, window):
         obs[layer] = [(k, o, max(c, gaps[net, layer]) if k in ("track", "pad", "via", "fill") else c, g)
                       for k, o, c, g in items]
     return obs, {layer: floors[net, layer] for layer in obs}
-
-
-def access(board, fills, fp, pad, goal, amps, grid=.05):
-    """Connected area test at full demand, with a conservative single-barrel limit.
-
-    Return the maps too, so callers can intersect an approach or return mask.
-    Unknown current never implies a qualified transition.
-    """
-    window = unary_union(board.outline)
-    obs, floors = _layers(board, fills, pad.net, window)
-    widths = {l: max(floors[l], escape.lane_width(board, pad.net, amps, l)) for l in obs}
-    _, size, drill = escape._spec(board, pad.net)
-    capacity = via_current(drill) if drill else 0.
-    rules = board.rules
-    permitted = (size >= rules.via_min and drill >= rules.via_drill_min
-                 and size - drill >= 2 * rules.annular_min and len(obs) > 1)
-    via = (size, drill) if permitted and amps and abs(amps) <= capacity else None
-    start = escape.pad_start(fp, pad, obs)
-    result = escape.reach(obs, start, widths, window, via, grid,
-                          escape.inside(board, window), hole_clearance=board.rules.hole_clearance or 0.)
-    return dict(layers=escape.reaches(result, goal), widths=widths,
-                barrel_A=capacity, via=via, maps=result)
 
 
 def _owner(k, obj):
@@ -378,48 +355,6 @@ def propose(board, cells, full, rows, *, aim=None, blind_seed=None, maximum=math
         if limit is not None and len(blind) >= limit:
             break
     return blind, diagnostics
-
-
-def access_report(board, fills, cells, rows, exits, *, grid=.075):
-    """Probe pilot land-to-exit reach for stressed terminals and their returns.
-
-    Use the actual exit layer. A missing return current remains unknown, even
-    if a geometric connection at the routing floor is possible. This probes
-    constant-width routes, not the resistance of a tapered copper sheet.
-    """
-    ports = {e["net"]: e["port"] for e in exits if e.get("port")}
-    by_cell = {c["id"]: c for c in cells}
-    tests = {}
-    for row in rows:
-        if not row.get("over_limit") or row.get("state") != "nominal":
-            continue
-        net = row["net"]
-        pins = {pin for group in row.get("terminal", ()) for pin in group}
-        ground = by_cell.get(row.get("cell"), {}).get("gnd")
-        for fp in board.footprints:
-            if not any(f"{fp.ref}.{p.number}" in pins and p.net == net for p in fp.pads):
-                continue
-            for index, p in enumerate(fp.pads):
-                driven = p.net == net and f"{fp.ref}.{p.number}" in pins
-                if not driven and (not ground or p.net != ground):
-                    continue
-                port = ports.get(p.net, {})
-                amps = row.get("load_A") if driven else port.get("current_A")
-                tests[fp.uuid, index, driven, amps] = fp, p, port
-    out = []
-    for (_, _, driven, amps), (fp, pad, port) in tests.items():
-        rec = dict(net=pad.net, pad=f"{fp.ref}.{pad.number}", role="drive" if driven else "return",
-                   current_A=amps)
-        out.append(rec)
-        if not port:
-            rec["state"] = "no external port"
-            continue
-        target = {port["layer"]: Point(port["x"], port["y"]).buffer(grid)}
-        result = access(board, fills, fp, pad, target, amps, grid)
-        rec.update(state="geometric estimate" if amps else "current unknown",
-                   reachable=bool(result["layers"]), barrel_A=result["barrel_A"],
-                   through_via=result["via"], widths_mm=result["widths"])
-    return out
 
 
 def terminal_groups(board, row):

@@ -89,16 +89,6 @@ def _sampler(mesh, banks):
     return fit
 
 
-def extract(mesh, banks, anchors, checks):
-    """Fresh unloaded mesh. Return validation residuals at unused frequencies."""
-    anchors, checks = sorted(set(anchors)), sorted(set(checks))
-    if (mesh.lumped or len(anchors)<2 or not checks or anchors[0] <= 0 or
-            not np.isfinite(anchors+checks).all() or set(anchors)&set(checks)
-            or not anchors[0] < checks[0] <= checks[-1] < anchors[-1]):
-        raise ValueError("need copper-only mesh and independent in-band checks")
-    return _sampler(mesh, banks)(anchors, checks)
-
-
 def adaptive(mesh, banks, band, tol=TOL):
     """extract() with the frequencies chosen by convergence: anchors at the band ends and its geometric middle,
     a held-out check between each pair; every check the reduced model misses by more than tol becomes an anchor
@@ -366,44 +356,6 @@ def impedance_peaks(model, series, grid):
                     peak, at = -opt.fun, opt.x
         results.append(dict(peak_ohm=float(peak), at_Hz=float(at)))
     return results
-
-
-def phase_trials(model, series, pulses, settings, *, fundamental_Hz, harmonics, resolve_edges=False):
-    """Screen explicit phase plans with one multiport transfer per harmonic.
-
-    Returns AC objectives, including one summed power for each physical source
-    exactly once. Independent waveform delays are fractions of the local period.
-    """
-    from .port_moves import impedances
-    if type(harmonics) is not int or harmonics < 1 or not pulses:
-        raise ValueError("missing waveforms")
-    n = len(pulses)
-    h = np.arange(1, harmonics+1)
-    frequencies = h*fundamental_Hz
-    voltage, branch = [], []
-    for f in frequencies:
-        field = model.at(f)
-        rows = [loop_matrix.simultaneous(field, series, col) for col in np.eye(n)]
-        voltage.append(np.stack([r["sink_V"] for r in rows]))
-        branch.append(np.stack([r["branch_A"] for r in rows]))
-    v, b = np.array(voltage), np.array(branch)
-    esr = impedances(frequencies, series).real
-    for setting in settings:
-        if len(setting) != n:
-            raise ValueError("one phase per switch required")
-        delayed = [dict(p,phase_turns=x) for p,x in zip(pulses,setting)]
-        currents = excitation(delayed,harmonics)
-        volts = np.einsum("hi,hij->hj",currents,v)
-        parts = np.einsum("hi,hij->hj",currents,b)
-        losses = (currents.conj()*volts).real.sum(axis=1)
-        external = (abs(parts)**2*esr).sum(axis=1)
-        copper = losses-external
-        if not np.isfinite(copper).all() or (copper < -1e-10*np.maximum(1.,losses)).any():
-            raise ArithmeticError("invalid coherent power balance")
-        result = summarize(parts,volts,copper.sum(),external.sum())
-        if resolve_edges:
-            result.update(edge_span(model,series,delayed,fundamental_Hz,currents,volts))
-        yield tuple(setting), result
 
 
 def feedthrough(model, series):

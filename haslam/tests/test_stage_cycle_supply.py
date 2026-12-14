@@ -111,29 +111,6 @@ def test_terminal_model_reciprocity_and_unexcited_contact():
     assert matrix[2, 2] == pytest.approx(results[2]["power"]*9)
 
 
-def test_plated_stack_preserves_signed_response_and_return():
-    from types import SimpleNamespace as NS
-    model, _ = fixture()
-    model.update(active_nodes={"p": 2, "g": 5}, isolated=False, rail_ids={"in": "a", "load": "b", "cap": "c"},
-                 patterns=[{}, {"in": 1, "load": -1}, {"cap": 1, "load": -1}])
-    tags = [("a", "F"), ("b", "B"), ("c", "B")]
-
-    def solve(x, specific, **kw):
-        return NS(nodes=4, volts=x*.001, board_W=np.sum(x*x, axis=1)*.001,
-                  spans={("v", "F", "B"): (x[:, 0], np.zeros(3))})
-    stack = NS(tags=[(layer, pin+"@"+layer) for pin, layer in tags], solve=solve)
-    args = dict(pad_ids=model["rail_ids"], limits={"v": 1.}, specific=1e-5)
-    out = cs.plated(model, stack, tags, **args)
-    assert out["active_nodes"] == {"p": 4, "g": 5}
-    assert out["sections"][0]["response"] == [0., 1., 0.]
-    assert out["sheets"]["p"][1][2] == .001
-    np.testing.assert_equal(out["sheets"]["g"], model["sheets"]["g"])
-    with pytest.raises(ValueError):
-        cs.plated(model, stack, tags, **(args | {"limits": {}}))
-    with pytest.raises(ValueError):
-        cs.plated(model, stack, tags, **(args | {"pad_ids": {"in": "c", "load": "b", "cap": "a"}}))
-
-
 def test_cap_inventory_and_stale_mesh(monkeypatch):
     from types import SimpleNamespace as NS
     def part(ref):

@@ -6,7 +6,7 @@ import pytest
 from shapely.geometry import LineString, box
 
 from haslam.board.model import Board, Footprint, Pad, Rules, Stackup
-from haslam.stage.corridor_forces import access, measure, propose
+from haslam.stage.corridor_forces import propose
 
 
 def part(name, x, y, net, size=(.5, .5), locked=False):
@@ -22,31 +22,6 @@ def setup():
     cell = dict(id="leg", controller="driver", caps=["member"], sw="phase", gnd="ground")
     row = dict(state="nominal", terminal=[["driver.1"]], net="phase", over_limit=True, load_A=3.)
     return b, [cell], [row]
-
-
-def test_enclosed_by_fixed_pads_routes_to_review():
-    b, cells, rows = setup()
-    for i, (x, y, w, h) in enumerate([(0, 1, 3, .4), (0, -1, 3, .4),
-                                       (-1, 0, .4, 2), (1, 0, .4, 2)]):
-        b.footprints.append(part(str(i), x, y, "wall", (w, h), True))
-    moves, evidence = propose(b, cells, b, rows)
-    assert not moves and evidence[0]["review"] == "assembly or topology"
-    fp = b.footprints[0]
-    result = access(b, {}, fp, fp.pads[0], box(2, -2, 4, 2), 8.)
-    assert not result["layers"] and result["via"] is None
-
-
-def test_clearance_and_obstacle_on_other_layer():
-    line = LineString([(0, 0), (2, 0)])
-    width, hits = measure(line, [("fill", "other", .2, box(1, .5, 2, 1))], 1.)
-    assert width == pytest.approx(.6)
-    assert hits[0][1] == "other"
-    b, _, _ = setup()
-    fp = b.footprints[0]
-    front = box(-1, -1, 1, 1).buffer(.65).difference(box(-1, -1, 1, 1))
-    res = access(b, {"wall": {"F.Cu": [front]}}, fp, fp.pads[0], box(2, -1, 3, 1), .1)
-    assert "B.Cu" in res["layers"]
-    assert res["via"] and res["barrel_A"] > .1
 
 
 def test_legal_translation_and_matched_control():
@@ -83,31 +58,6 @@ def test_shared_pad_competes_only_on_same_layer(monkeypatch):
     ray = next(r for r in evidence if r.get("segment") == move.segment)
     assert competing(move, [dict(ray, layer="B.Cu", net="other")]) == ("phase",)
     assert competing(move, [dict(ray, net="other")]) == ("phase", "other")
-
-
-def test_repeated_pose_after_writer_rounding_and_ground_unknown():
-    from haslam.stage.corridor_forces import access_report
-
-    b, cells, rows = setup()
-    moves, _ = propose(b, cells, b, rows)
-    record = {u: (round(x, 6), round(y, 6), r, side) for u, (x, y, r, side) in moves[0].proposed.items()}
-    assert moves[0] not in propose(b, cells, b, rows, history=[record])[0]
-    rows[0]["cell"] = "leg"
-    b.footprints[0].pads.append(Pad("2", "ground", "smd", "rect", (.4, .4), -1, 0, 0, -1, 0, ["F.Cu"]))
-    exits = [dict(net="ground", port=dict(x=-4, y=0, layer="F.Cu", current_A=None))]
-    result = access_report(b, {}, cells, rows, exits)
-    assert result[0]["state"] == "no external port"
-    assert result[1]["role"] == "return" and result[1]["state"] == "current unknown"
-    assert result[1]["through_via"] is None
-
-
-def test_unavailable_barrel_and_bad_limits():
-    b, cells, rows = setup()
-    b.rules.annular_min = .4
-    fp = b.footprints[0]
-    assert access(b, {}, fp, fp.pads[0], box(2, 2, 3, 3), .1)["via"] is None
-    with pytest.raises(ValueError):
-        propose(b, cells, b, rows, maximum=0.)
 
 
 def switched():

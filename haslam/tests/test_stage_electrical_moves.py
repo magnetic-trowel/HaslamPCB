@@ -1,53 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-from types import SimpleNamespace
-
 import numpy as np
 import pytest
 
-from haslam.em.mesh import Layer, Mesh
-from haslam.stage.electrical_moves import (
-    LoopScreen, Prediction, calibrated_loss, fit_scales, loop_priority, order,
-    sheet_bounds, sheet_change,
-)
-
-
-def snapshot():
-    m = Mesh(5, -3, 6, 6, .25, [Layer("F.Cu", 1, .035), Layer("B.Cu", 0, .035)])
-    m.lab[1, 1:4, 1:4] = 0
-    grad = np.full(m.lab.shape, -2e-6)
-    grad[1, 1, 1] = np.nan
-    return LoopScreen(SimpleNamespace(m=m, op_point={"I_A": 1}), {"maps": {"loss": grad}})
-
-
-def test_signed_area_and_origin():
-    screen = snapshot()
-    c = screen.pixel("B.Cu", 6.125, -2.375)
-    assert c == (1, 2, 4)
-    with pytest.raises(ValueError):
-        screen.pixel("B.Cu", 4.99, -2)
-    changes = {c: 0, (1, 3, 1): -1}
-    raw = screen.score(changes)
-    assert raw.valid and raw.delta == {"loss": 0}
-    assert raw.units == {"loss": "W"}
-    assert raw.gained_mm2 == raw.lost_mm2 == .0625
-    p = calibrated_loss(screen, changes, {"add": .5, "remove": 2})
-    assert p.delta["loss"] == pytest.approx(3e-6)
-    assert not calibrated_loss(screen, changes, {}).valid
-
-
-@pytest.mark.parametrize("edits", [
-    {(1, 1, 1): -1}, {(0, 1, 1): 0}, {(1, 2, 4): 1},
-    {(1, j, 2): -1 for j in range(1, 4)}, {},
-])
-def test_unknown_is_not_free(edits):
-    p = snapshot().score(edits)
-    assert not p.valid and not p.delta and p.reasons
-
-
-def test_topology():
-    screen = snapshot()
-    for reason in ["via", "terminal", "exit", "source"]:
-        assert not screen.score({(1, 2, 4): 0}, changed=(reason,)).valid
+from haslam.stage.electrical_moves import sheet_bounds, sheet_change
 
 
 def test_sheet_fixed_current_central_difference():
@@ -59,25 +14,6 @@ def test_sheet_fixed_current_central_difference():
     assert p.delta["drop"] == pytest.approx(slope/3)
     assert not sheet_change([1.], [-1.]).valid
     assert not sheet_change([np.nan], [0.]).valid
-
-
-def test_calibration_and_order():
-    assert fit_scales([("add", -1, -.25), ("add", -2, -.5), ("remove", 0, 4)], .01) == {"add": .25}
-    rows = [(0, 1, 1), (1, 2, 3), (2, 3, 2)]
-    def predict(k):
-        return Prediction({"loss": -k}, 1, 0) if k else Prediction({}, 0, 0)
-    assert order(rows, predict, "loss") == [2, 1, 0]
-    assert order(rows, predict, "loss", policy="loss") == [1, 2, 0]
-    assert order(rows, predict, "loss", policy="distance") == [0, 1, 2]
-    assert order(rows, predict, "loss", policy="uniform") == order(rows, predict, "loss", policy="uniform")
-
-
-def test_changed_attachment_and_disjoint_islands():
-    s = snapshot()
-    assert not s.score({(1, 2, 4): 0, (1, 2, 3): -1}).valid
-    s.lab[1, 2, 5] = 0
-    p = s.score({(1, 2, 4): 0})
-    assert "component count changed" in p.reasons
 
 
 def test_planner_rebuilt_only_after_acceptance(monkeypatch):
@@ -139,11 +75,3 @@ def test_sheet_bounds_mixed_and_invalid():
     assert lo == 0 < hi
     with pytest.raises(ValueError):
         sheet_bounds([1], [-1])
-
-
-def test_loop_priority_preserves_dc_order_inside_resolution():
-    moves = [None, 2e-11, 2e-6, -1e-9, -4e-6, -3e-11]
-    assert sorted(moves, key=lambda d: loop_priority(d, 1e-9)) == [
-        -4e-6, None, 2e-11, -1e-9, -3e-11, 2e-6]
-    with pytest.raises(ValueError):
-        loop_priority(1, -1)

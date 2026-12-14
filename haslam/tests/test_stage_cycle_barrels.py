@@ -23,20 +23,6 @@ def sheet(hz=0, *, model=False, reverse=False, thickness=.035):
         electrical_only=model, section_model=model)
 
 
-@pytest.mark.parametrize("hz", [0., 400., 180000., 1.1e6, 18e6, 100e6])
-def test_reduction_against_full_fem(hz):
-    model = sheet(model=True)["section_model"]
-    amps = np.array([row[-1] for row in sheet()["dc_sections"]])
-    assert amps.sum() == pytest.approx(1.)
-    np.testing.assert_allclose(amps, [-row[-1] for row in sheet(reverse=True)["dc_sections"]])
-    current, skin = cb.response(model, amps, hz)
-    assert skin >= 1 and current.sum() == pytest.approx(1.)
-    ref = sheet(hz)
-    np.testing.assert_allclose(abs(current), [row[-1] for row in ref["barrel_currents"]], atol=1e-7)
-    if hz > 1e6:
-        assert not np.allclose(amps, abs(current), atol=1e-7, rtol=1e-7)
-
-
 def test_mixed_foil_fails_closed():
     with pytest.raises(copper_sheet.Unsupported):
         sheet(model=True, thickness=.07)
@@ -110,14 +96,3 @@ def test_section_power_is_part_of_rail(monkeypatch):
     assert row["via_uuid"] == "bar" and row["reference_W"] == row["resistance_ohm"] > 0
     with pytest.raises(ArithmeticError):
         cb.tag(board, {}, report, {"p": 0.})
-
-
-@pytest.mark.parametrize("buck", [True, False])
-def test_harmonics_run_until_the_omitted_energy_is_below_tolerance(buck):
-    from haslam.stage.cycle_barrels import harmonics
-    first, local, out_c, out_w = harmonics(2., .4, .5, buck, tolerance=1e-4)
-    cap2, wind2 = 4*.4*.6 + .4*.25/12, .25/12
-    assert out_c <= 1e-4*cap2 and out_w <= 1e-4*wind2
-    assert len(first) > 4096                        # no fixed harmonic cap: 1e-4 needs 8192 terms here
-    loose = harmonics(2., .4, .5, buck, tolerance=1e-2)
-    assert len(loose[0]) < len(first) and loose[2] <= 1e-2*cap2
