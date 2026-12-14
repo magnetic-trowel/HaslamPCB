@@ -705,10 +705,9 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                             cost[l] += price * Rr.mask(geometry.buffer(clr + w[l] / 2))
         implicit = None
         if joint:
-            try:
-                from .wave import grid as implicit
-            except ImportError:
-                pass
+            # the joint search's grid (numba, a dependency): it re-reads ok_v, so each via laid below closes the
+            # hole-to-hole disc around it for the next branch; _grid3's prebuilt graph could not
+            from .wave import grid as implicit
         G, offs, idxs, flats = (implicit or _grid3)(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
@@ -792,7 +791,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                 if run and run[0][0] != i:
                     vias.append((net, xy[0], xy[1], vs, vd))
                     rec["vias"] += 1
-                    if joint and implicit:
+                    if joint:
                         ok_v &= ~Rr.near([Point(*xy)], vd + hole_gap)
                     _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks, exact=joint)
                     run = []
