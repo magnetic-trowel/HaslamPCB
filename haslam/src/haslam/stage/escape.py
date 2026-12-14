@@ -462,6 +462,29 @@ def lane_width(board, net, current_a=None, layer=None):
     return max(_spec(board, net)[0], _current_width(board, current_a, layer))
 
 
+def window_margin(board, nets, currents=None, grid=0.05, min_widths=None):
+    """How far channels' search window reaches beyond its region R for `nets`, with the shared perimeter's band: the
+    widest clearance + max(via size, lane width on any layer) (lane_width at `currents`, at least `min_widths`), then
+    four raster pixels, then the perimeter's four more (channels' own window)."""
+    from .copper import net_clearance
+    cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
+    m = max((net_clearance(board, n) + max(_spec(board, n)[1], (min_widths or {}).get(n, 0.0),
+                                           *(lane_width(board, n, (currents or {}).get(n), l) for l in cu))
+             for n in nets), default=0.0)
+    return m + 8 * grid
+
+
+def raster_pitch(board, nets):
+    """A search raster's pitch from the rules: half the smallest clearance among `nets` (net_clearance: never below
+    the board's minimum). A raster is conservative by up to h / sqrt(2) on each side of an obstacle (Raster's segment
+    guard), so at this pitch that margin stays under ~0.35 of the tightest clearance the search has to resolve."""
+    from .copper import net_clearance
+    c = min((net_clearance(board, n) for n in nets), default=net_clearance(board, ""))
+    if c <= 0:
+        raise ValueError("no clearance rule to derive a raster pitch from")
+    return c / 2
+
+
 def victim_area(board, info, R=None, grid=0.05):
     """Where a sensitive net's lane (a victim: feedback, sense, compensation, analog; haslam.route.power_copper
     classify) runs only when it has no other way: within the crosstalk distance of the switch node's copper and of
@@ -554,6 +577,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     grid, via_px in the same unit) a step through it costs the band it removes from that copper as well,
     (w + 2 max(clearance, its net's clearance)) / (w_min + 2 clearance) units. An entry (geometry, price) prices a
     step by the caller's own number instead.
+    `grid`: the raster pitch; None derives it from the lanes' clearances (raster_pitch).
     `priced`: optional geometry used as priced_area (taken only where no other way exists) instead of the one
     channels derives from `info` (e.g. every cell's hot loop of a multi-cell stage).
     `shared_perimeter`: extend lanes to a common rectangle outside the stage's copper.
@@ -569,6 +593,8 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     internal = set(internal or ())
     sig = {n: v for n, v in signal_pads(board, dict(info, nets=[]) if connected is not None else info, held, all_named=joint).items()
            if (connected is None or n in connected) and n not in set(skip or ())}
+    if grid is None:
+        grid = raster_pitch(board, sig)
     out = dict(tracks=[], vias=[], nets=[], slack=SLACK_PX * grid)
     if not sig:
         return out

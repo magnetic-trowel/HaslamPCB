@@ -113,9 +113,7 @@ def route(src, dst, cells, full, currents, checks, *, grid=.1, approach=None, vi
     skip = {n for n in internal if counts[n] == 1}
     layers = b.stackup.copper
     region = envelope(b, layers).buffer(max(net_clearance(b, n) for n in counts))
-    room = max(max(escape.lane_width(b, n, currents.get(n), l), (min_widths or {}).get(n, 0.)) + net_clearance(b, n)
-               for n in counts for l in layers)
-    alone.set_outline(dst, region.buffer(max(4, (3 if perimeter else 1) * room + 2)).bounds)
+    alone.set_outline(dst, region.buffer(interface.outline_margin(b, counts, currents, grid, min_widths)).bounds)
     b = load(str(dst))
     from .launch import terminal_faces
     info = dict(infos[0], fps=terminal_faces(b, b.footprints), nets=[])
@@ -255,11 +253,12 @@ def reservoir(board, cells, shields=()):
             if net in feeds and len(sites) < 2:
                 continue
             shape = body if net in returns else unary_union(sites).convex_hull.buffer(gap).intersection(body)
-            # Keep a landing and a turn at each foreign port. Any smaller
-            # disconnected fragments are unnecessary, retain only the main body.
+            # Keep each foreign port's landing (spread's disk, radius max(w, track min), which also holds the turn of
+            # a w wide track leaving it) clear by the clearance between both nets. Any smaller disconnected
+            # fragments are unnecessary, retain only the main body.
             if shields:
                 guard = [Point(p["x"], p["y"]).buffer(
-                    max(gap, net_clearance(board, e["net"])) + 1.5*p["w_mm"])
+                    max(gap, net_clearance(board, e["net"])) + max(p["w_mm"], board.rules.track_min))
                     for e in shields if e["net"] != net and (p := e["port"])["layer"] == layer]
                 if guard:
                     shape = shape.difference(unary_union(guard))
@@ -370,7 +369,7 @@ def movable_ports(dst, cells, full, checks, exits, *, approach=None, relocate=()
     contract = checks.contract(full, cells)
     # a lane through a fill costs the copper it cuts from it (escape.channels' copper_price)
     prices = {n: {l: [unary_union(gs)] for l, gs in by_layer.items()} for n, by_layer in fills.items()}
-    extra = escape.channels(board, info, region, grid=.075, joint=True, connected=connected,
+    extra = escape.channels(board, info, region, grid=None, joint=True, connected=connected,   # pitch from the rules
                             currents=currents, min_widths=widths, allow_vip=contract.allow_vip,
                             approach=approach, copper_price=prices, shared_perimeter=not relocate, planar=bypass,
                             copper_limit=copper_limit)

@@ -467,3 +467,16 @@ def test_a_lane_through_another_nets_copper_pays_the_band_it_cuts(tmp_path, monk
         E.channels(b, info, region, grid=0.1, copper_price={"GND": {"B.Cu": [entry]}}, skip=[SW])
         assert seen and max(c["B.Cu"].max() for c in seen) == pytest.approx(1.0 + price)
         assert min(c["B.Cu"].min() for c in seen) == pytest.approx(1.0)
+
+
+def test_search_pitch_and_outline_room_come_from_the_rules(tmp_path):
+    from haslam.stage import interface
+    _p, b, _cell, info, _R = _setup(tmp_path)
+    nets = [BST, info["vin"]]
+    clr = min(C.net_clearance(b, n) for n in nets)
+    assert E.raster_pitch(b, nets) == pytest.approx(clr / 2)
+    lane = max(C.net_clearance(b, n) + max(E._spec(b, n)[1], *(E.lane_width(b, n, None, l) for l in b.stackup.copper))
+               for n in nets)
+    assert E.window_margin(b, nets, grid=0.1) == pytest.approx(lane + 0.8)
+    room = interface.outline_margin(b, nets, grid=0.1)
+    assert room == pytest.approx(2 * lane + 0.8 + 8 * clr / 2 + b.rules.edge_clearance)

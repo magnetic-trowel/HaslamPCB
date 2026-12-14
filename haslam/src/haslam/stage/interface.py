@@ -8,14 +8,14 @@ import math
 from pathlib import Path
 import shutil
 
-from shapely.geometry import LineString, MultiPoint, Point
+from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
 from haslam.board import transform
 from haslam.board.kicad_file import load
 from haslam.board.model import poly_to_rings
 from haslam.route import critical_write, drc
-from haslam.route.critical_recheck import RoutedBoard, fills_of
+from haslam.route.critical_recheck import RoutedBoard, fills_of, pad_poly
 
 from . import alone, escape
 from .copper import _track_geom, net_clearance, stage_info
@@ -139,8 +139,11 @@ class Contract:
 
 
 def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fill=False, reroute=False,
-            protect=0.75, planned=None, price_copper=False, shared_perimeter=False, approach=None, *, checks=None):
-    """Add routes to the module boundary without spending the tested stage copper."""
+            protect=True, planned=None, price_copper=False, shared_perimeter=False, approach=None, *, checks=None):
+    """Add routes to the module boundary without spending the tested stage copper.
+
+    yield_fill: the stage's fills yield to the lanes (KiCad refills around them), except, with `protect`, inside
+    each cell's hot loop and switch-node tree (escape.priced_area), which stay obstacles."""
     src, dst = Path(src), Path(dst)
     checks = checks if checks is not None else InterfaceChecks()
     critical_write.stage(src, dst.parent, dst.stem)
@@ -202,16 +205,15 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
         for layer, polys in fills.get(net, {}).items():
             per[layer].extend(polys)
         connected[net] = {layer: unary_union(geoms) for layer, geoms in per.items()}
-    region = unary_union(items).convex_hull.buffer(0.35)
-    room = max((escape.lane_width(b, net, (currents or {}).get(net), layer) + net_clearance(b, net)
-                for net in connected for layer in el.cu), default=0)
-    alone.set_outline(dst, region.buffer(max(4, room + 2)).bounds)
+    # the stage's extent; an exit lies beyond it by the lane's clearance and half width (escape.channels)
+    region = unary_union(items).convex_hull
+    alone.set_outline(dst, region.buffer(outline_margin(b, connected, currents, grid)).bounds)
     b = load(str(dst))
     info = dict(infos[0], fps=b.footprints, nets=sorted({net for i in infos for net in i["nets"]}))
     obstacles = fills
     if yield_fill:
-        protected = unary_union([MultiPoint([(p.x, p.y) for _, p in i["terms"]]).convex_hull.buffer(protect)
-                                 for i in infos]) if protect is not None else None
+        hot = [g for i in infos if (g := escape.priced_area(b, i, region, grid)) is not None] if protect else []
+        protected = unary_union(hot) if hot else None
         obstacles = {net: {layer: [g.intersection(protected) for g in polygons if g.intersects(protected)]
                            for layer, polygons in layers.items()} for net, layers in fills.items()} if protected else {}
     costs = loops = None
@@ -243,6 +245,17 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
     from .wire import movable_ports
     movable_ports(dst, cells, full, checks, channels["nets"], approach=approach)
     return channels
+
+
+def outline_margin(board, nets, currents=None, grid=0.05, min_widths=None):
+    """Room an isolated stage board's outline leaves around the stage's extent so that it never limits a lane search:
+    a channels window with its shared perimeter (escape.window_margin) for the reserved lanes, and one more around
+    the copper they leave for a relocation of their ports (wire.movable_ports searches from there, at its own raster
+    pitch), plus the board's edge clearance."""
+    lanes = escape.window_margin(board, nets, currents, grid, min_widths)
+    pitch = max([escape.raster_pitch(board, [n]) for n in nets] or [escape.raster_pitch(board, ())])  # its coarsest
+    relocation = escape.window_margin(board, nets, currents, pitch, min_widths)
+    return lanes + relocation + float(getattr(board.rules, "edge_clearance", 0.0) or 0.0)
 
 
 def _write_channels(board, channels):
@@ -368,30 +381,34 @@ def recover_copper(core, closed, dst, cells, channels, currents, *, checks=None,
         if not i["terms"]:
             continue
         layer = i["layer"]
-        hull = MultiPoint([(p.x, p.y) for _, p in i["terms"]]).convex_hull.buffer(1.25)
+        # the hot loop: the hull of its terminal pads' copper
+        hull = unary_union([pad_poly(fp, p, layer) for fp, p in i["terms"] if escape._on(p, layer)]).convex_hull
         hot[layer].append(hull)
         if len(layers) > 2 and i["gnd"]:
+            # its image return on the reference plane spreads about the dielectric height h beyond the loop's
+            # projection (the image current density falls as 1 / (1 + (x/h)^2))
             reference = layers[1] if layer == layers[0] else layers[-2]
-            returns[i["gnd"], reference].append(hull)
+            returns[i["gnd"], reference].append(hull.buffer(escape.layer_height(b, layer)))
         feeds.update(p.net for _, p in i["terms"] if p.net in (i["vin"], i["vout"]) and p.net)
 
     zones = []
     bounds = unary_union(b.outline).buffer(-float(getattr(b.rules, "edge_clearance", 0) or 0))
-    min_width = max(0.127, getattr(b.rules, "track_min", 0) or 0)
+    min_width = b.rules.track_min        # the zone's minimum width: the board's, as wire.spread's zones
 
     def add(net, layer, geom, purpose, priority=0):
         geom = geom.intersection(bounds)
         for p in getattr(geom, "geoms", [geom]):
-            if p.geom_type == "Polygon" and p.area > 0.02:
+            # a piece narrower everywhere than the minimum width would not fill
+            if p.geom_type == "Polygon" and not p.buffer(-min_width / 2).is_empty:
                 zones.append((net, layer, poly_to_rings(p), f"haslam-interface:{purpose}:{layer}", priority,
-                              min_width, {"clearance": max(net_clearance(b, net), 0.18)}))
+                              min_width, {"clearance": net_clearance(b, net)}))
 
     for (net, layer), geoms in sorted(returns.items()):
-        add(net, layer, unary_union(geoms).convex_hull.buffer(0.55), "return")
+        add(net, layer, unary_union(geoms).convex_hull, "return")
     loop_area = unary_union([p for geoms in hot.values() for p in geoms]).convex_hull
     for net in sorted(feeds):
         target = {layer: escape.lane_width(b, net, currents.get(net), layer) for layer in layers}
-        spread = {layer: max(0.75, w / 2) for layer, w in target.items()}
+        spread = {layer: w / 2 for layer, w in target.items()}     # a band of the lane width its current needs
         sources = defaultdict(list)
         for t in b.tracks:
             if t.net == net and t.uuid not in original and t.width < target[t.layer]:
