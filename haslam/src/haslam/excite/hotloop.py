@@ -72,7 +72,7 @@ MAX_WINDOW_BYTES = float(os.environ["HASLAM_CELL_WINDOW_GB"]) * 1e9 if os.enviro
 WINDOW_HEADROOM = 0.85       # share of a set limit's remaining memory a window solve may plan for (allocator slack, the rest of
                              # the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
 WINDOW_BYTES_PER_NODE_LOG = 420.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
-NODE_SOLVER = os.environ.get("HASLAM_HL_NODE_SOLVER", "amg")   # research arm switch (not for main)
+NODE_SOLVER = os.environ.get("HASLAM_HL_NODE_SOLVER", "lu")    # research arm switch (not for main): lu | amg
 MAX_GROW = 4                 # margin doublings when the loop closes only outside the window
 TRUNC_MAX = 0.5              # the window's truncation (board solve minus the window at the board's pitch) may be
                              # at most this share of the board's L_loop and R_loop: beyond it the window misses where
