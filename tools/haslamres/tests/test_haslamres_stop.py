@@ -163,3 +163,35 @@ def test_a_starved_prepare_leaves_no_prepare_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(haslamres, "_prepare", lambda *a, **k: (None, None, True, False))
     assert haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0)], None, tmp_path / "ws", {}, log, "9", a, 1.0) == []
     assert json.loads(fails.read_text())["bugs"][0]["category"] == "prepare_timeout"
+
+
+def test_an_attempt_starved_by_the_job_deadline_is_no_run(tmp_path, monkeypatch):
+    """haslambench marks an attempt the job's deadline cut short `starved`: no run (so no no_output_at_deadline bug) and
+    no incomplete run; it stays missing for a later job. The attempt that finished before it is a run."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    monkeypatch.setattr(haslamres, "STOP", {})
+    m = dict(id="abcdef0123456789", name="haslam x", slug="haslam-x", code={},
+             recipe=dict(kind="route", runner=dict(type="command", template="t"), params={}))
+    monkeypatch.setattr(haslamres, "find_method", lambda i: m)
+    task = tmp_path / "task"
+    task.mkdir()
+    (task / "task.json").write_text(json.dumps(dict(pcb_sha256="x", task_spec=10)))
+    for f, v in (("_venv", lambda hc: (tmp_path, tmp_path)), ("_prepare", lambda *a, **k: (task, 0, False, False)),
+                 ("record_content", lambda *a: None), ("task_content", lambda *a: None), ("fill_old_contents", lambda *a: None),
+                 ("evaluators_for", lambda *a: dict(drc="e1", physics="p1")), ("command_template", lambda m, t=None: ("t", []))):
+        monkeypatch.setattr(haslamres, f, v)
+    res = tmp_path / "ws" / "w-hhhhhhhh" / "results" / f"cmd-{m['id']}" / f"m{m['id']}" / "route" / "brd"
+
+    def run(cmd, log, env, timeout):
+        haslamres.write_json(res / "attempt-0" / "attempt.json", dict(status="ok", runtime_s=1.0, score=dict(clean=True, errors_by_type={})))
+        haslamres.write_json(res / "attempt-1" / "attempt.json", dict(status="killed", stopped_status="no_output", runtime_s=6.3,
+                                                                     starved=dict(budget_s=9000, limit_s=6.3)))
+        return 0, False
+    monkeypatch.setattr(haslamres, "run_logged", run)
+    log = tmp_path / "job.log"
+    log.write_text("log\n")
+    a = SimpleNamespace(method=None, experiment="e", repro=False, content_only=False)
+    made = haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0), (m, 1)], None, tmp_path / "ws", {}, log, "9", a, 1.0)
+    assert made == ["haslam-x.abcdef01.a0"]
+    assert [(r["attempt"], r["status"]) for _, r in haslamres.board_runs("brd")] == [(0, "ok")]
+    assert not (tmp_path / "store" / "boards" / "brd" / "incomplete").exists()

@@ -1874,6 +1874,13 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
         adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    # attempts the job's deadline starved (haslambench's attempt.json `starved`: an earlier attempt or group used the
+    # job's time) are no draw of the method: no run, no bug; they stay missing and a later job runs them
+    starved = {x for x, ad in adirs.items() if (read_json(ad / "attempt.json") or {}).get("starved")}
+    for mid, att in sorted(starved):
+        print(f"{bid}: {mid[:8]} attempt {att} stopped at the job's deadline before its budget: not stored, runs again",
+              flush=True)
+    adirs = {x: ad for x, ad in adirs.items() if x not in starved}
     kept = []
     if STOP:
         # a killed job: attempts that had not finished go to incomplete/ and run again on retry; finished ones are stored
