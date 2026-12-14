@@ -529,6 +529,7 @@ def _coarse_only(monkeypatch, how):
     from haslam.excite import hotloop as HL
     if how == "budget":
         real = HL.window_bytes
+        monkeypatch.setattr(HL, "_available_bytes", lambda: 64e9)     # a limit set on the process (cgroup, ulimit)
         monkeypatch.setattr(HL, "window_bytes", lambda net: 1e15 if net.m.pitch < 0.1 else real(net))
     else:
         real = HL._solve_window
@@ -554,6 +555,7 @@ def test_a_window_over_memory_is_solved_at_the_next_pitch_and_says_so(tmp, monke
 
 def test_a_window_over_memory_at_every_pitch_keeps_the_board_values(tmp, monkeypatch):
     from haslam.excite import hotloop as HL
+    monkeypatch.setattr(HL, "_available_bytes", lambda: 64e9)         # a limit set on the process (cgroup, ulimit)
     monkeypatch.setattr(HL, "window_bytes", lambda net: 1e15)
     p = write_hotloop_board(f"{tmp}/mem-all", "closed")
     c = _cell(evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False, cell_pitch=0.0625))
