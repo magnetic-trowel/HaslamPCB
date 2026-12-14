@@ -218,7 +218,7 @@ def install(ES, HL=None, EV=None):
     s_init = ES.System.__init__
 
     def sys_init(self, op, f):
-        if DRY_NODES and op.net.n_nodes > DRY_NODES:
+        if DRY_NODES and "window" in _stack and op.net.n_nodes > DRY_NODES:
             _sizes.append(("dry", dict(nodes=int(op.net.n_nodes), n_br=int(op.net.n_br), ny=op.net.m.ny, nx=op.net.m.nx,
                                        subs=len(op.net.subs), layers=len(op.net.m.layers), pitch=op.net.m.pitch, f=f)))
             raise MemoryError(f"dry: {op.net.n_nodes} nodes")
