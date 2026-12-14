@@ -400,3 +400,71 @@ def test_auto_policy_adds_no_plane_links():
     assert list(PL.links(pc_, "GND", [], [], {}, {"auto": True}, {})) == []
     with pytest.raises(AttributeError):          # a supplied policy goes on to build links (needs the real space)
         list(PL.links(pc_, "GND", [], [], {}, {}, {}))
+
+
+def _victim_beside(obj, t, offset, x0=None, x1=None, net="SENSE", w=0.2):
+    """A sensitive signal track parallel to the (horizontal) routed track t, `offset` mm off its centreline."""
+    y = t.start[1] + offset
+    a, b = sorted((t.start[0], t.end[0]))
+    it = obj.sp.add_track(net, t.layer, w, (a if x0 is None else x0, y), (b if x1 is None else x1, y))
+    obj.victims = set(obj.victims) | {net}
+    obj.sp.invalidate(t.layer)
+    return it
+
+
+def _vin(obj):
+    t = next(t for t in obj.board.tracks if t.net == "VIN" and math.dist(t.start, t.end) > 2 * obj.o["min_run"])
+    it = next(i for i in obj.sp.existing if i.kind == "track" and i.uuid == t.uuid)
+    return t, it
+
+
+def test_soft_gap_held_at_the_routed_copper_grows_away_from_a_victim(board):
+    """A rail the router laid inside the crosstalk gap of a sensitive net: copper grown away from it keeps the routed
+    edge gap (the coupling is unchanged) and is taken; copper coming closer than the routed track is not."""
+    obj = planner(board(0), "off")
+    t, it = _vin(obj)
+    gap = obj._extra(_victim_beside(obj, t, 0.6), t.layer, t.layer)
+    edge = 0.6 - t.width / 2 - 0.1
+    assert obj.sp.need(next(i for i in obj.sp.items[t.layer] if i.net == "SENSE"), "VIN", "track", t.layer) < edge < gap
+    steps = sorted({w for w in obj.o["ladder"] if t.width < w <= 1.0} | {1.0, t.width}, reverse=True)
+    got = opt._sided(obj, t, it, t.start, t.end, t.width, steps)
+    assert got, "the side away from the victim has room"
+    wide = [p for p in got if p.width > t.width]
+    assert wide and all(p.start[1] < t.start[1] for p in wide)          # grown away (victim at +y)
+    for p in got:                                                         # never closer than the routed edge
+        assert t.start[1] + 0.6 - 0.1 - (p.start[1] + p.width / 2) >= edge - 1e-6
+    # symmetric growth, or a strip toward the victim, comes closer than the routed track: refused
+    assert not obj._legal("VIN", t.layer, 0.5, t.start, t.end, {it})
+    up = tuple((q[0], q[1] + 0.2) for q in (t.start, t.end))
+    assert not obj._legal("VIN", t.layer, 0.5, *up, {it})
+
+
+def test_soft_gap_kept_in_full_where_the_routed_copper_is_clear_of_it(board):
+    """A victim beyond its gap from the routed track keeps the whole gap from grown copper (nothing held there)."""
+    obj = planner(board(0), "off")
+    t, it = _vin(obj)
+    v = _victim_beside(obj, t, -3.0)
+    gap = obj._extra(v, t.layer, t.layer)
+    far = 3.0 - 0.1
+    assert far - t.width / 2 > gap
+    w_ok, w_bad = 2 * (far - gap) - 0.05, 2 * (far - gap) + 0.05
+    assert obj._legal("VIN", t.layer, w_ok, t.start, t.end, {it})
+    assert not obj._legal("VIN", t.layer, w_bad, t.start, t.end, {it})
+
+
+def test_sided_strip_covers_the_stretch_with_room_not_only_a_whole_run(board):
+    """A victim along one side and a second one on the other side over part of the run: the strip is laid over the
+    stretch where the free side has room, not refused for the whole run."""
+    obj = planner(board(0), "off")
+    t, it = _vin(obj)
+    a, b = sorted((t.start[0], t.end[0]))
+    _victim_beside(obj, t, 0.6)
+    _victim_beside(obj, t, -0.6, x0=a + (b - a) / 2, net="SENSE2")
+    steps = sorted({w for w in obj.o["ladder"] if t.width < w <= 1.0} | {1.0, t.width}, reverse=True)
+    got = opt._sided(obj, t, it, t.start, t.end, t.width, steps)
+    assert got
+    wide = [p for p in got if p.width > t.width]
+    assert wide and all(max(p.start[0], p.end[0]) <= a + (b - a) / 2 for p in wide)
+    # the pieces form one chain from the run's start to its end
+    assert got[0].start == t.start and got[-1].end == t.end
+    assert all(p.end == q.start for p, q in zip(got, got[1:]))

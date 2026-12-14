@@ -113,38 +113,89 @@ SIDED_GAP_MM = 0.01
 
 
 def _sided(pc, t, it, a, b, legal, steps):
-    """A run that a neighbour on one side keeps narrow, widened to the other: a strip of width u that keeps the
-    original's edge on the blocked side (centre offset (u - w)/2; flush ends, else pulled in as far), joined to the run's ends by jogs of the run's
-    symmetric width (inside it and the strip, but checked). Only where the strip is wider than the symmetric
-    width and the run is at least min_run long. None when neither side gains."""
+    """A run that a neighbour on one side keeps narrow, widened to the other: strips of width u that keep the
+    original's edge on the blocked side (centre offset (u - w)/2 + SIDED_GAP_MM; flush ends, else pulled in as far),
+    joined to the run by jogs of the run's symmetric width (inside it and the strip, but checked). The strips are the
+    sub-runs (power_copper.runs, at least min_run long) where a side has room, sampled along the run: a neighbour
+    further along does not keep the whole run narrow. A soft gap (power_copper._constraints: this pass's crosstalk
+    spacing beyond the board's clearance) is held at the routed copper's own gap where that is closer, so a rail the
+    router laid beside a signal still grows away from it. Of the two sides, the one with the fewer squares (the lower
+    resistance) is taken. None when neither side gains."""
+    from .power_copper import runs
+
     if not pc.o.get("sided", True) or math.dist(a, b) < pc.o["min_run"]:
         return None
-    pa, pb = np.array(a), np.array(b)
+    wider = sorted(u for u in steps if u > legal + 1e-9)
+    if not wider:
+        return None
+    pa, pb = np.array(a, dtype=float), np.array(b, dtype=float)
     L = math.dist(a, b)
     ax = (pb - pa) / L
     n = np.array([-ax[1], ax[0]])
-    best = None
-    for u in steps:
-        if u <= legal + 1e-9 or (best and u <= best[0]):
-            break
-        e = (u - t.width) / 2
-        # flush ends first, then pulled in by e so the strip's caps stay inside the run's length
-        for sign, k in ((1, 0), (-1, 0), (1, e), (-1, e)):
-            if L - 2 * k < pc.o["min_run"] / 2:
+    xs = np.linspace(0, L, 1 + math.ceil(L / pc.o["sample"]))
+    centre = pa + np.outer(xs, ax)
+    reach = wider[-1] + pc.o["victim_gap_max"] + pc.o["antenna_gap"] + pc.sp.max_need
+    cons = pc._constraints(t.net, t.layer, LineString([a, b]), reach, {it})
+
+    def at(x):
+        return pa + ax * x
+
+    def rnd(q):
+        return tuple(round(float(v), 6) for v in q)
+
+    def side(sign):
+        ws = np.full(len(xs), legal)
+        for u in wider:                      # ascending: each sample keeps the widest strip that fits there
+            o = n * sign * ((u - t.width) / 2 + SIDED_GAP_MM)
+            half = pc._allowed_half(centre + o, cons, t.net, t.layer, t.width / 2, orig=centre)
+            ws[half >= u / 2] = u
+        pieces, x_prev, gained = [], 0.0, False
+        for x0, x1, w in runs(list(ws), xs, legal, pc.o["min_run"]):
+            if w <= legal + 1e-9 or x1 - x0 < pc.o["min_run"]:
                 continue
-            o = n * sign * (e + SIDED_GAP_MM)
-            a2, b2 = (tuple(round(float(v), 6) for v in q) for q in (pa + ax * k + o, pb - ax * k + o))
-            if pc._legal(t.net, t.layer, u, a2, b2, {it}) and all(
-                    pc._legal(t.net, t.layer, legal, q, q2, {it}) for q, q2 in ((a, a2), (b, b2))):
-                best = (u, a2, b2)
-                break
-        if best:
-            break
-    if not best:
-        return None
-    u, a2, b2 = best
-    return [replace(t, start=a, end=a2, width=legal), replace(t, start=a2, end=b2, width=u),
-            replace(t, start=b2, end=b, width=legal)]
+            got = None
+            for u in [v for v in reversed(wider) if v <= w + 1e-9]:
+                e = (u - t.width) / 2
+                o = n * sign * (e + SIDED_GAP_MM)
+                for k in (0.0, e):           # flush ends first, then pulled in by e (the strip's caps inside the run)
+                    if x1 - x0 - 2 * k < pc.o["min_run"] / 2:
+                        continue
+                    p0, p1 = rnd(at(x0)), rnd(at(x1))
+                    a2, b2 = rnd(at(x0 + k) + o), rnd(at(x1 - k) + o)
+                    if pc._legal(t.net, t.layer, u, a2, b2, {it}) and all(
+                            pc._legal(t.net, t.layer, legal, q, q2, {it}) for q, q2 in ((p0, a2), (b2, p1))):
+                        got = (u, p0, p1, a2, b2)
+                        break
+                if got:
+                    break
+            if not got:
+                continue
+            u, p0, p1, a2, b2 = got
+            start = tuple(a) if x_prev == 0.0 else rnd(at(x_prev))
+            if x0 > 1e-9:
+                pieces.append(replace(t, start=start, end=p0, width=legal))
+            else:
+                p0 = tuple(a)
+            pieces += [replace(t, start=p0, end=a2, width=legal), replace(t, start=a2, end=b2, width=u)]
+            if x1 >= L - 1e-9:
+                pieces.append(replace(t, start=b2, end=tuple(b), width=legal))
+            else:
+                pieces.append(replace(t, start=b2, end=p1, width=legal))
+            x_prev, gained = x1, True
+        if not gained:
+            return None
+        if x_prev < L - 1e-9:
+            pieces.append(replace(t, start=rnd(at(x_prev)), end=tuple(b), width=legal))
+        return [p for p in pieces if p.start != p.end]
+
+    best, best_sq = None, math.dist(a, b) / legal
+    for sign in (1, -1):
+        got = side(sign)
+        if got:
+            sq = sum(math.dist(p.start, p.end) / p.width for p in got)
+            if sq < best_sq - 1e-12:
+                best, best_sq = got, sq
+    return best
 
 
 def _profiles(pc, ts, items, pads, s):
