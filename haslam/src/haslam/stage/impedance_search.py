@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Circulating-mode frequencies of a source and capacitor bank, added to a sweep so narrow impedance peaks are
 sampled."""

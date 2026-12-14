@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Implicit multilayer Dijkstra. No sparse edge arrays or per-terminal graph copies."""
 from heapq import heappop, heappush

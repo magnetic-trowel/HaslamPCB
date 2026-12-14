@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Closed-loop copper search. Independent stress states are never added as watts."""
 

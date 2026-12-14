@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Experimental segment widening for stage_feedback.refine(planner=...)."""
 from copy import deepcopy

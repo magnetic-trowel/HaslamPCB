@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Operating-point checks, the session mutation stamp and the private board mesh of fixed-copper experiments."""
 import hashlib

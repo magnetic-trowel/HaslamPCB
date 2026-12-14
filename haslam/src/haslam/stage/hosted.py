@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Whole-board rerouting and coupled electrical comparison for the stage portfolio."""
 from pathlib import Path

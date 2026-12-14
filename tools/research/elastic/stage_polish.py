@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Compare unchanged wire trees with copper growth after a fresh independent refill."""
 from pathlib import Path

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """host_front.export_load refines the export grid to convergence, bounded only by available memory."""
 from types import SimpleNamespace as NS

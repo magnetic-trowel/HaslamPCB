@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Optional copper-only impedance of paired feed and return paths."""
 from dataclasses import dataclass

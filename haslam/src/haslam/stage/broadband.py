@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Passive reduced copper network for coherent commutation loops."""
 from dataclasses import dataclass

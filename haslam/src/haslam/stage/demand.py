@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Freeze an engineering load once, on the original circuit, before changing any geometry."""
 from copy import deepcopy

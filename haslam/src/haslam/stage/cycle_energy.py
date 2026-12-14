@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Periodic CCM moments and loss ownership on a fixed linear supply network."""
 import numpy as np

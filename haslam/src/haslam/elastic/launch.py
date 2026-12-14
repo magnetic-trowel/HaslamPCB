@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Find the nearby exposed wall of an otherwise buried stage lane end."""
 from shapely.geometry import Point, LineString

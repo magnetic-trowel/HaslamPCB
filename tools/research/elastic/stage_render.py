@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Local front-layer comparison of two reserve() attempts. Requires Matplotlib."""
 import json
