@@ -251,9 +251,9 @@ def _run(a):
             stage_rep["electrical"] = dict(state="missing_request", verified=False)
         else:
             modules, decision = electrical_request.choose(a, modules, electrical)
+            # a frontier comes back as one stage spec whose variants are its members: the pick below chooses
+            # among them in the board (stage_pick stays on; choose() refuses without it)
             stage_rep["electrical"] = decision
-            if decision.get("selected"):
-                a.stage_pick = False  # preserve the independently routed geometry
     initial_poses = {}
     pick_s = 0.0
     if modules and stage_rep is not None and not stage_rep.get("error") and a.stage_pick:
