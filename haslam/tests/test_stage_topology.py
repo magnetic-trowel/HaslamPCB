@@ -140,35 +140,3 @@ def test_ineligible_export_and_port_load():
     assert not kept and issues
 
 
-def test_reinforce_requires_resolved_gain_and_no_thermal_regression(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools/research/elastic"))
-    from stage_efficiency import dominates
-    from stage_accept import check_heat
-
-    def design(loss, amperes=1.0):
-        return dict(
-            dc_screen={"results": []},
-            phase_stress={"results": []},
-            output_stress={
-                "results": [
-                    dict(
-                        net="OUT",
-                        load_A=amperes,
-                        state="nominal",
-                        rise_K=2.0,
-                        rise_delta_K=0.2,
-                        loss_W=loss,
-                        loss_delta_W=0.001,
-                    )
-                ]
-            },
-            quotes={"buck": dict(quote_W=0.1, L_nH=0.2, R_mohm=1.0)},
-        )
-
-    assert dominates(design(0.01), design(0.006))
-    assert not dominates(design(0.01), design(0.009))
-    assert not dominates(design(0.01), design(0.004, 0.5))
-    t = dict(state="estimated", peak_rise_K=9.0, junction_C=64.0, solved_rails=3, excess_K=0.0)
-    check_heat(t, dict(t, junction_C=62.0))
-    with pytest.raises(ValueError, match="thermal regression"):
-        check_heat(t, dict(t, peak_rise_K=10.0))

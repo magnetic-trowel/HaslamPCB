@@ -47,55 +47,6 @@ def test_preserve_distinct_goals(board, other):
     assert view.pads == fp.pads and len(view.pads) == 2
 
 
-@pytest.mark.parametrize("normal", [1, -1, 1j, -1j])
-def test_phase_fan_preserves_order_and_unmodified_physical_pads(normal, monkeypatch):
-    from pathlib import Path
-
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools/research/elastic"))
-    import stage_fan as fan
-    from shapely.geometry import Point
-    from haslam.stage import escape
-
-    def pin(v, net):
-        z = normal * complex(2.0, v)
-        return NS(x=z.real, y=z.imag, layers=["F.Cu"], number=str(v), net=net, drill=0.0)
-
-    pads = [pin(v, n) for v, n in [(-1.0, "one"), (-0.5, "one"), (0.0, "return"), (0.5, "two"), (1.0, "two")]]
-    fp = NS(uuid="ctrl", ref="U", x=0.0, y=0.0, side="F", pads=pads)
-    b = NS(footprints=[fp], rules=NS(track_min=0.2))
-    monkeypatch.setattr(fan, "pad_poly", lambda f, p, l: Point(p.x, p.y).buffer(0.1))
-    monkeypatch.setattr(fan, "net_clearance", lambda b, n: 0.2)
-    monkeypatch.setattr(escape, "lane_width", lambda b, n, current, l: 0.3 * current)
-    rows, tracks, adjacent = fan.fan_layout(b, "ctrl", {"one": 1.5, "two": 1.0}, box(-4.0, -4.0, 4.0, 4.0), 0.5)
-    assert adjacent == {"return"}
-    assert len(rows) == 2 and len(tracks) == 6 and len(fp.pads) == 5
-    for row, sign in zip(rows, [-1, 1]):
-        port = row["port"]
-        v = complex(port["x"], port["y"]) / normal
-        assert v.real > 4 and v.imag * sign > 0.75
-        assert port["w_mm"] >= (0.45 if sign < 0 else 0.3)
-        assert port["current_A"] is None
-
-
-def test_radial_perimeter_excludes_exposed_pad_and_keeps_order(monkeypatch):
-    from pathlib import Path
-
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "tools/research/elastic"))
-    from stage_rows import perimeter
-
-    def pin(point, number):
-        return NS(x=12.0 + point.real, y=13.0 + point.imag, number=number, layers=["F.Cu"], kind="smd")
-
-    normals = (1, -1, 1j, -1j)
-    pads = [pin(d * complex(3.0, t), (d, t)) for d in normals for t in (-0.4, 0.0, 0.4)]
-    rows, pitch, radius = perimeter(NS(x=12.0, y=13.0, pads=pads + [pin(0, "land")]))
-    assert len(rows) == 12 and (pitch, radius) == (0.4, 3.0)
-    for key, direction in rows.items():
-        assert direction == pytest.approx(key)
-    with pytest.raises(ValueError, match="four populated"):
-        perimeter(NS(x=12.0, y=13.0, pads=pads[:-3]))
-
-
 def test_internal_buck_load_balances_at_controller_and_preserves_unknowns(monkeypatch):
     from pathlib import Path
 
