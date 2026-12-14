@@ -213,3 +213,75 @@ def test_coupled_mesh_full_chain_at_independent_frequencies():
     _,r = next(bb.phase_trials(model,series,[p,p],[(0.,.45)],**kw))
     other = bb.spectrum(model,series,[dict(p,phase_turns=0.),p],**kw)
     np.testing.assert_allclose(r["edge_upper_V"],other["edge_upper_V"],rtol=1e-9)
+
+
+def test_adaptive_frequencies_converge_on_held_out_checks():
+    from haslam.em.mesh import Layer, Mesh
+    m = Mesh.over(0,0,6,2,.25,[Layer("T",.235,.035),Layer("B",0,.035)])
+    for i, net in enumerate(("P","G")):
+        m.rect(i,net,0,0,6,2)
+        for label,x in zip("abcd",(.4,2.,4.,5.6)):
+            m.terminal(net+label,i,xy=(x,1.))
+    flows = tuple({"P"+s:1.,"P"+t:-1.,"G"+t:1.,"G"+s:-1.} for s in "ab" for t in "c")
+    bank = loop_pose.Bank(("a","b"),flows,((1e-6,.005,1e-9),)*2,())
+    model, errors = bb.adaptive(m,[bank],(1e5,1e8),tol=bb.TOL)
+    held = [e["relative"] for e in errors.values() if e["held_out"]]
+    assert held and max(held) <= bb.TOL
+    assert model.band == (1e5,1e8)
+    with pytest.raises(ValueError):
+        bb.adaptive(m,[bank],(1e6,1e5))
+
+
+def test_native_refines_grid_to_convergence_and_reuses_levels(tmp_path, monkeypatch):
+    from types import SimpleNamespace as NS
+    from haslam.board import kicad_file
+    from haslam.circuit import brief
+    from haslam.em import kicad
+    from haslam.excite import models, evaluate
+    from haslam.route import critical_recheck
+    path = tmp_path/"b.kicad_pcb"
+    path.write_text("x")
+    board = NS(footprints=[])
+    monkeypatch.setattr(kicad_file, "load", lambda p: board)
+    monkeypatch.setattr(kicad, "canonical_order", lambda b: b)
+    monkeypatch.setattr(brief, "build", lambda b: dict(structures=[dict(kind="commutation_cell", id="c", caps=[])]))
+    monkeypatch.setattr(models, "build", lambda *a: NS(circuit=NS(elems=[])))
+    monkeypatch.setattr(loop_pose, "bank", lambda *a: loop_pose.Bank(("C1",), ({"U1.1": 1.},), (None,), ()))
+    monkeypatch.setattr(evaluate, "board_window", lambda b: None)
+    monkeypatch.setattr(critical_recheck, "fills_of", lambda p: None)
+    built = []
+
+    class Mesh:
+        def __init__(self, path, window, pitch, **kw):
+            built.append(pitch)
+            self.m = pitch
+
+        def pad(self, label):
+            pass
+    monkeypatch.setattr(kicad, "BoardMesh", Mesh)
+
+    def adaptive(pitch, banks, band, tol):    # the field converges as pitch^2
+        return bb.Model((), np.eye(1), np.array([[1.+pitch**2]]), np.array([[1e-9]]), band), {1.: dict(held_out=True)}
+    monkeypatch.setattr(bb, "adaptive", adaptive)
+    bb.RESOLUTION.clear()
+    kw = dict(cells=["c"], cap_ids=[], shares={}, band=(1e5, 1e7))
+    model, *_ = bb.native(path, pitch=.4, **kw)
+    rec = bb.RESOLUTION[-1]
+    assert rec["state"] == "converged" and rec["change"] < bb.TOL
+    assert built == [.4/2**k for k in range(len(built))] and len(built) > 3
+    n = len(built)
+    bb.native(path, pitch=.2, **kw)            # a finer start on the same chain: every level is cached
+    assert len(built) == n
+    monkeypatch.setattr(bb, "_memory_kB", lambda key: dict(MemAvailable=10, VmRSS=100, VmHWM=200)[key])
+    path.write_text("y")
+    bb.native(path, pitch=.4, **kw)
+    assert bb.RESOLUTION[-1]["state"] == "memory_bound"
+
+
+def test_harmonic_count_follows_residual_energy():
+    p = dict(current_A=1., duty=.4, ripple_pp_A=.3, phase_turns=0.)
+    slow, fast = (bb.harmonics_for([dict(p, edge_fraction=e)]) for e in (.05, .002))
+    assert slow < fast
+    for n, e in ((slow, .05), (fast, .002)):
+        a = (abs(bb.excitation([dict(p, edge_fraction=e)], 8*n))**2).sum(axis=1)
+        assert a[n:].sum() <= bb.TOL*a.sum() < a[n//2:].sum()

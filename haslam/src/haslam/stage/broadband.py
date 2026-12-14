@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Passive reduced copper network for coherent commutation loops."""
 from dataclasses import dataclass
+from pathlib import Path
 import numpy as np
 from . import loop_matrix, loop_pose
 
@@ -46,40 +47,82 @@ def project(snapshots, resistance, flux, patterns, transform, band):
     return Model(patterns, transform, (r+r.T)/2, (l+l.T)/2, band)
 
 
-def extract(mesh, banks, anchors, checks):
-    """Fresh unloaded mesh. Return validation residuals at unused frequencies."""
+TOL = 1e-3
+"""Numerical solver tolerance of the AC chain: the relative change at which a refinement (more anchor frequencies,
+a finer grid, more harmonics) counts as converged. A solver tolerance, not a design limit or a cap."""
+
+
+def _sampler(mesh, banks):
+    """One copper network and its drive basis; sample(f) solves the field at f once and keeps
+    (internal currents of the drives, direct port impedance)."""
     from haslam.em.solve import Network, Operator, potentials_many
     from .builder import shared_paths
+    drives, patterns = shared_paths(banks)
+    basis, tx = loop_pose.drive_basis(drives)
+    net = Network(mesh)
+    op = Operator(net)
+    cache = {}
+
+    def sample(f):
+        if f not in cache:
+            rows = potentials_many(mesh, basis, f, net=net, op=op, tol=1e-10,
+                                   light=True, leak=1e-12, skip_open=True)
+            if any(v is None or not info["converged"] for v, info in rows):
+                raise ArithmeticError("open or unresolved copper")
+            z = np.array([[sum(v[k]*w for k, w in d.items()) for v, _ in rows] for d in basis])
+            cache[f] = (np.column_stack([info["I"] for _, info in rows]), tx @ z @ tx.T)
+        return cache[f]
+
+    def fit(anchors, checks):
+        model = project([sample(f)[0] for f in anchors], net.R, lambda x: op.L_apply(x)+net.Lc_apply(x),
+                        patterns, tx, (anchors[0], anchors[-1]))
+        errors = {}
+        for f in anchors+checks:
+            z = sample(f)[1]
+            field = model.at(f)
+            err = field.resistance_ohm + 2j*np.pi*f*field.inductance_H - z
+            errors[f] = dict(held_out=f in checks, max_ohm=float(abs(err).max()),
+                             relative=float(np.linalg.norm(err)/np.linalg.norm(z)))
+            if not np.isfinite(errors[f]["relative"]):
+                raise ArithmeticError("invalid comparison")
+        return model, errors
+    return fit
+
+
+def extract(mesh, banks, anchors, checks):
+    """Fresh unloaded mesh. Return validation residuals at unused frequencies."""
     anchors, checks = sorted(set(anchors)), sorted(set(checks))
     if (mesh.lumped or len(anchors)<2 or not checks or anchors[0] <= 0 or
             not np.isfinite(anchors+checks).all() or set(anchors)&set(checks)
             or not anchors[0] < checks[0] <= checks[-1] < anchors[-1]):
         raise ValueError("need copper-only mesh and independent in-band checks")
-    drives, patterns = shared_paths(banks)
-    basis, tx = loop_pose.drive_basis(drives)
-    net = Network(mesh)
-    op = Operator(net)
-    samples, direct = [], {}
-    for f in anchors+checks:
-        rows = potentials_many(mesh, basis, f, net=net, op=op, tol=1e-10,
-                               light=True, leak=1e-12, skip_open=True)
-        if any(v is None or not info["converged"] for v, info in rows):
-            raise ArithmeticError("open or unresolved copper")
-        if f in anchors:
-            samples.append(np.column_stack([info["I"] for _, info in rows]))
-        z = np.array([[sum(v[k]*w for k,w in d.items()) for v,_ in rows] for d in basis])
-        direct[f] = tx @ z @ tx.T
-    model = project(samples, net.R, lambda x: op.L_apply(x)+net.Lc_apply(x),
-                    patterns, tx, (anchors[0], anchors[-1]))
-    errors = {}
-    for f, z in direct.items():
-        field = model.at(f)
-        err = field.resistance_ohm + 2j*np.pi*f*field.inductance_H - z
-        errors[f] = dict(held_out=f in checks, max_ohm=float(abs(err).max()),
-                         relative=float(np.linalg.norm(err)/np.linalg.norm(z)))
-        if not np.isfinite(errors[f]["relative"]):
-            raise ArithmeticError("invalid comparison")
-    return model, errors
+    return _sampler(mesh, banks)(anchors, checks)
+
+
+def adaptive(mesh, banks, band, tol=TOL):
+    """extract() with the frequencies chosen by convergence: anchors at the band ends and its geometric middle,
+    a held-out check between each pair; every check the reduced model misses by more than tol becomes an anchor
+    (with new checks either side) until every held-out check is within tol. A pass that adds anchors without
+    lowering the worst miss twice running is a failure (the model does not converge), not a stop."""
+    lo, hi = band
+    if mesh.lumped or not (np.isfinite([lo, hi]).all() and 0 < lo < hi) or not 0 < tol < 1:
+        raise ValueError("need copper-only mesh, a positive band and a tolerance")
+    fit = _sampler(mesh, banks)
+    anchors = [lo, float(np.sqrt(lo*hi)), hi]
+    worst, stalls = np.inf, 0
+    while True:
+        checks = [float(np.sqrt(a*b)) for a, b in zip(anchors, anchors[1:])]
+        model, errors = fit(anchors, checks)
+        bad = [f for f in checks if errors[f]["relative"] > tol]
+        if not bad:
+            return model, errors
+        miss = max(errors[f]["relative"] for f in bad)
+        stalls = stalls+1 if miss >= worst else 0
+        if stalls >= 2:
+            raise ArithmeticError(f"AC model does not converge: held-out miss {miss:.3g} > {tol:g} "
+                                  f"with {len(anchors)} anchors")
+        worst = min(worst, miss)
+        anchors = sorted(anchors+bad)
 
 
 def source_bank(bank, supply, return_pin):
@@ -149,6 +192,23 @@ def excitation(pulses, harmonics):
     return amps
 
 
+def harmonics_for(pulses, tol=TOL):
+    """Fewest harmonics whose truncated tail holds at most tol of the pulses' AC energy (Parseval: sum of |a_h|^2).
+    The sampled count doubles until the energy of its upper half is below tol; that half bounds the unsampled tail
+    of a spectrum falling at least as h^-2 in energy (any pulse with finite edges), so it is charged to the tail."""
+    n = 2
+    while True:
+        e = (abs(excitation(pulses, n))**2).sum(axis=1)
+        total = e.sum()
+        if not total > 0 or not np.isfinite(total):
+            raise ValueError("pulses carry no finite AC energy")
+        half = e[n//2:].sum()
+        if half < tol*total:
+            tail = np.cumsum(e[::-1])[::-1]+half       # energy from harmonic h+1 onward, plus the unsampled bound
+            return int(np.argmax(tail <= tol*total))+1 if (tail <= tol*total).any() else n
+        n *= 2
+
+
 def summarize(branch, volts, copper, external):
     harmonics, sinks = volts.shape
     h = np.arange(1,harmonics+1)
@@ -165,8 +225,49 @@ def summarize(branch, volts, copper, external):
                 harmonics=harmonics, verified=False)
 
 
-def native(path, cells, cap_ids, shares, *, pitch, anchors, checks, source=None, contacts=()):
-    """Rebuild every drive on the complete delivered refill, retaining idle contacts."""
+RESOLUTION = []
+"""One record per native() call in this process: the grid levels solved, the pitch delivered, whether the grid
+converged within TOL or stopped where the next level would not fit in available memory (coarsening recorded,
+never silent). haslam.stage.electrical_request reports them with its decision."""
+_LEVELS = {}
+
+
+def _memory_kB(key):
+    try:
+        for line in open("/proc/self/status" if key != "MemAvailable" else "/proc/meminfo"):
+            if line.startswith(key+":"):
+                return int(line.split()[1])
+    except OSError:
+        pass
+    return None
+
+
+def _reset_peak():
+    try:                       # Linux: "5" resets VmHWM to the current RSS, so VmHWM measures this level alone
+        with open("/proc/self/clear_refs", "w") as f:
+            f.write("5")
+    except OSError:
+        pass                   # VmHWM stays the lifetime peak: a larger, still safe, estimate
+
+
+def _change(a, b):
+    """Largest relative difference of two reduced models' port impedances over both models' common band."""
+    lo, hi = max(a.band[0], b.band[0]), min(a.band[1], b.band[1])
+    worst = 0.
+    for f in np.geomspace(lo, hi, 9):
+        za, zb = (m.resistance_ohm+2j*np.pi*f*m.inductance_H for m in (a.at(f), b.at(f)))
+        worst = max(worst, float(np.linalg.norm(za-zb)/np.linalg.norm(zb)))
+    return worst
+
+
+def native(path, cells, cap_ids, shares, *, pitch, band, tol=TOL, source=None, contacts=()):
+    """Rebuild every drive on the complete delivered refill, retaining idle contacts.
+
+    pitch is where the grid starts; the grid halves until the port impedance changes by less than tol between
+    levels, or until the next level's measured memory would exceed what the host has available (recorded in
+    RESOLUTION). Frequencies come from adaptive(). Levels are cached per board content, so a second call starting
+    at a finer pitch of the same chain reuses them."""
+    import hashlib
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     from haslam.em.kicad import BoardMesh, canonical_order
@@ -186,12 +287,44 @@ def native(path, cells, cap_ids, shares, *, pitch, anchors, checks, source=None,
     if source is not None:
         banks = [source_bank(bank, *source) for bank in banks]
     labels = sorted(set(contacts).union(*(d for bank in banks for d in bank.drives)))
-    mesh = BoardMesh(str(path), board_window(b), pitch, nsub=2, b=b, fills=fills_of(str(path)))
-    for label in labels:
-        mesh.pad(label)
     identity = tuple(sorted((f.ref, p.number, p.uuid, p.net) for f in b.footprints
                             for p in f.pads if f.ref+"."+p.number in labels))
-    model, errors = extract(mesh.m, banks, anchors, checks)
+    window, fills = board_window(b), fills_of(str(path))
+    chain = (hashlib.sha256(Path(path).read_bytes()).hexdigest(), tuple(cells), tuple(sorted(ids)),
+             tuple(sorted(shares.items())), tuple(band), tol, tuple(source or ()), tuple(labels))
+
+    def level(p):
+        key = chain+(p,)
+        if key not in _LEVELS:
+            rss = _memory_kB("VmRSS")
+            _reset_peak()
+            mesh = BoardMesh(str(path), window, p, nsub=2, b=b, fills=fills)
+            for label in labels:
+                mesh.pad(label)
+            model, errors = adaptive(mesh.m, banks, band, tol)
+            peak = _memory_kB("VmHWM")
+            _LEVELS[key] = (model, errors, (peak-rss) if peak is not None and rss is not None else None)
+        return _LEVELS[key]
+
+    record = dict(path=str(path), start_mm=pitch, tol=tol, levels=[])
+    model, errors, used = level(pitch)
+    record["levels"].append(dict(pitch_mm=pitch, anchors=sum(not e["held_out"] for e in errors.values())))
+    while True:
+        finer = pitch/2
+        avail = _memory_kB("MemAvailable")
+        # Halving the pitch quadruples the cells of a planar grid: the next level needs about 4x this one.
+        if chain+(finer,) not in _LEVELS and used is not None and avail is not None and 4*used > avail:
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=4*used, available_kB=avail)
+            break
+        fine, fine_errors, fine_used = level(finer)
+        change = _change(model, fine)
+        record["levels"].append(dict(pitch_mm=finer, change=change,
+                                     anchors=sum(not e["held_out"] for e in fine_errors.values())))
+        pitch, model, errors, used = finer, fine, fine_errors, fine_used
+        if change < tol:
+            record.update(state="converged", pitch_mm=pitch, change=change)
+            break
+    RESOLUTION.append(record)
     return model, errors, banks, identity
 
 
