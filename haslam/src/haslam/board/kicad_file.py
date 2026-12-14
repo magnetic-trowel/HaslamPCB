@@ -188,7 +188,7 @@ def _split_clashing_refs(fps, warnings):
             continue
         parts = []                       # [(name, {pad number: net})]
         for fp in sorted(group, key=lambda f: f.uuid):
-            mine = {p.number: p.net for p in fp.pads if p.net}
+            mine = {p.number: p.net for p in fp.pads if p.net and p.number}     # an unnumbered pad is no pin
             for name, nets in parts:
                 if all(nets.get(n, net) == net for n, net in mine.items()):
                     nets.update(mine)

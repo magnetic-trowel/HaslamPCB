@@ -490,7 +490,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         return f"{ref}.{p.number}"
     if kind == "capacitor" and len(tw) == 2:
         C = V.capacitance(part.value)
-        if C is None:
+        if not C or C < 0:              # unread, or no capacitance at all ('0pF': a placeholder)
             C = 100e-9
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 100 nF assumed")
         C0 = C
