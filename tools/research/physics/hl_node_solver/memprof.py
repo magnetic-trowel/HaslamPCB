@@ -74,7 +74,9 @@ def stage(lab):
             _sizes.append(("window_call", dict(entry=e0, peak=_wcall[0], nodes=max((s["nodes"] for s in pre), default=0),
                                               lu_nnz=max((s["lu_nnz"] for s in pre), default=0),
                                               Zn_nnz=max((s["Zn_nnz"] for s in pre), default=0),
-                                              n_br=max((s["n_br"] for s in pre), default=0))))
+                                              n_br=max((s["n_br"] for s in pre), default=0),
+                                              layers=max((s["layers"] for s in pre), default=0),
+                                              all_nodes=max((s["all_nodes"] for s in pre), default=0))))
         return
     with _stage(lab):
         yield
@@ -230,7 +232,8 @@ def install(ES, HL=None, EV=None):
         def after(a, r):
             sy = a[0]
             _sizes.append(("precond", dict(Zn_inv=sy.Zn_inv.nbytes, lu_nnz=int(getattr(sy.lu, "nnz", 0)),
-                                           nodes=int(sy.nfree), n_br=int(sy.net.n_br), Zn_nnz=int(sy.Zn_inv.nnz))))
+                                           nodes=int(sy.nfree), n_br=int(sy.net.n_br), Zn_nnz=int(sy.Zn_inv.nnz),
+                                           layers=len(sy.net.m.layers), all_nodes=int(sy.net.n_nodes))))
         wrap(ES.System, "_precond", "precond", after)
         wrap(ES.BlockInverse, "schur", "sn")
         wrap(ES, "splu_node_system", "factor")
