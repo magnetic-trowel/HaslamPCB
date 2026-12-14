@@ -127,14 +127,32 @@ def _key(board, args, src):
     for path in sorted(package.rglob("*.py")):
         h.update(path.relative_to(package).as_posix().encode() + b"\0")
         h.update(hashlib.sha256(path.read_bytes()).digest())
-    for helper in sorted(SYNTH.parent.glob("stage_*.py")):
-        h.update(helper.name.encode() + b"\0")
+    # the synthesis' scripts: stage_synth.py's stage_*.py helpers, and the stage checkout's tools/research/power
+    # (p2_stage, search and what they import: stage_synth._power_dir)
+    helpers = [("elastic", f) for f in sorted(SYNTH.parent.glob("stage_*.py"))]
+    helpers += [("power", f) for f in sorted((Path(src) / "tools" / "research" / "power").glob("*.py"))]
+    for folder, helper in helpers:
+        h.update(f"{folder}/{helper.name}".encode() + b"\0")
         h.update(hashlib.sha256(helper.read_bytes()).digest())
+    # the environment the synthesis reads: planned heat sources and the caller's feed scenarios
+    h.update(json.dumps({k: os.environ.get(k) for k in SYNTH_ENV}, sort_keys=True).encode())
     h.update(json.dumps(args, sort_keys=True).encode())
     return h.hexdigest()[:20]
 
 
-SYNTH_GRACE_S = 900.0  # a converter already started may finish after the deadline; the process is killed after this
+SYNTH_ENV = ("HASLAM_PLANNED_HEAT", "HASLAM_STAGE_FEEDS")
+
+
+def synth_need(board, x=1.0):
+    """The stage synthesis' budget for `board` (seconds of haslam.budget's clock), x times its need: haslam.stage.menu's
+    need row (fitted on stage searches that ran to their end, by the board's commutation cells; menu.need_s). That row
+    was fitted on the menu's search (16 trials per cell); this synthesis runs --stage-trials (8) per cell plus its
+    feedback, so the row is taken as an upper bound until runs of this synthesis are fitted. The synthesis stops
+    starting converters past it (stage_synth.py --deadline-s, counted work); HASLAM_STAGE_SYNTH_S overrides it."""
+    if os.environ.get("HASLAM_STAGE_SYNTH_S"):
+        return float(os.environ["HASLAM_STAGE_SYNTH_S"])
+    from haslam.stage import menu
+    return x * float(menu.need_s(board))
 
 
 def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=None, log=print, python=None,
@@ -142,10 +160,15 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
     """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
     ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
     src = stage_src()
-    if deadline_s is None and os.environ.get("HASLAM_STAGE_SYNTH_S"):
-        deadline_s = float(os.environ["HASLAM_STAGE_SYNTH_S"])
-    if deadline_s is not None and timeout is None:
-        timeout = deadline_s + SYNTH_GRACE_S
+    if deadline_s is None:
+        deadline_s = synth_need(board_path)
+    if timeout is None:
+        # the synthesis stops itself at its counted deadline; the converter in flight then finishes. Its wall limit is
+        # the run's own contract for a budget (haslam.budget: CEILING_FACTOR x the budget, never past the hard deadline)
+        from haslam import budget as clock
+        timeout = clock.CEILING_FACTOR * deadline_s
+        if clock.wall_left() < timeout:
+            timeout = max(0.01, clock.wall_left())
     args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
                 seed=seed, physics=use_physics, deadline_s=deadline_s, feedback_steps=int(feedback_steps))
     if portfolio:
@@ -176,6 +199,7 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
     res = json.loads(out.read_text())
     specs = [compact(m) for m in res.get("modules") or []]
     rep = dict(file=str(out), cached=cached, seconds=round(time.time() - t0, 1), synth_seconds=res.get("seconds"),
+               synth_charged_s=res.get("charged_s"), budget_s=round(deadline_s, 1),
                modules=[dict(name=m["name"], cells=m["cells"], parts=sorted(m["parts"]), dropped=m.get("dropped_parts"),
                              quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W", "area_mm2", "scope")}
                                      for c, q in (m.get("quotes") or {}).items()}) for m in specs],
