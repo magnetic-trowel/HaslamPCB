@@ -11,6 +11,7 @@ import shutil
 from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
+from haslam import settings as _settings
 from haslam.board import transform
 from haslam.board.kicad_file import load
 from haslam.board.model import poly_to_rings
@@ -457,7 +458,7 @@ def _reconnect(board, report, best):
     while best["unconnected"]:
         dsn = pcbnew_io.export_dsn(board, board.with_suffix(".interface.dsn"), fill_zones=True)
         fills = dsn.pop("repair_fills")
-        plan = constraints.plan(dsn, board, dict(bridge.DEFAULT_OPTS, neckdown=True))
+        plan = constraints.plan(dsn, board, _settings.merge("bridge", bridge.DEFAULT_OPTS, dict(neckdown=True)))
         result = lastmile.close(board, dsn, plan, fills, trial, rip=False)
         if not result["joined"]:
             break
