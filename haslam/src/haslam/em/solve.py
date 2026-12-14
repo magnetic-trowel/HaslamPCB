@@ -262,7 +262,12 @@ ROUND_FLOOR = 1e-11   # ... or within this share of the size of its own terms |A
                       # into an open circuit (a port behind a capacitor at DC) has potentials of 1e15, and b - A x
                       # cannot be smaller than their rounding
 BATCH = 8               # right-hand sides solved together (memory: FFT arrays per batch)
-PATCH = 2               # preconditioner blocks: all filaments of one orientation in PATCH x PATCH cells
+# preconditioner blocks: all filaments of one orientation in PATCH x PATCH cells. 1: each cell's stack of sublayers. Against
+# 2 x 2 cells (the earlier default) on a 1.2M-node, 2-layer cell window (vorosegyes birdnest): the node system's LU fill
+# 266M -> 140M nonzeros, peak 9.6 -> 6.2 GB, COCG iterations 40 -> 39 at f_sw (151 -> 114 s) and 134 -> 201 at 10 MHz
+# (319 -> 378 s); 4 layers (synthetic, 230k nodes): fill -41 %, peak -40 %. The blocks of 2 x 2 cells cost memory as
+# (4 S)^2 entries per 4 cells and their fill, more than they save in iterations
+PATCH = 1
 
 
 class Operator:
