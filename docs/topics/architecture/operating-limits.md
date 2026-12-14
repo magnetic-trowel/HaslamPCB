@@ -43,7 +43,7 @@ ambient_search_C, ambient_cases_C, supply_cases, extra_bypass_pairs, rebalance_s
 |---|---|
 | `cell` | commutation cell id; must match the single cell of the plan |
 | `feed`, `load` | `{"REF.PIN": share}` terminal pairs; each rail and its return sum to 1 independently |
-| `split` | repeated pad numbers -> per-pad shares in physical pad order (`thermal_export.split_contacts`) |
+| `split` | repeated pad numbers -> per-pad shares in physical pad order (`cycle_export.bind`: logical pad -> shares keyed by physical pad UUID) |
 | `search_A` | `[lo, hi]`, `lo > 0`, must contain the requested output current |
 | `switch_tracks_output` | buck only: allows rescaling a stated `I_switch` equal to `I`; else an independent switch current is an error |
 | `rise_K` | board rise limit, default `DT_MAX_K` = 10 K |

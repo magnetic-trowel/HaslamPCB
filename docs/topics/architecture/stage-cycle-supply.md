@@ -7,7 +7,7 @@ current/loss solutions, bounds over an added external series inductance, source 
 fixed-impedance thermal rebalance. Not here: the `Export` host, patterns `A, B, C` and via sections ->
 [stage-cycle](stage-cycle.md); request fields `supply_cases`, `rebalance_supply` and the load search ->
 [operating-limits](operating-limits.md).
-Keys: cycle_supply, extract, passive, replay, source_band, envelope, mesh_comparison, plated, _InsufficientHarmonics,
+Keys: cycle_supply, extract, passive, replay, source_band, envelope, mesh_comparison, _InsufficientHarmonics,
 cycle_energy, partition, states_A, total_A2, ac_A2, local_esr_W, external_port_W, capacitor_ac_V, cycle_band,
 sections, board_loss, thermal_cases, branch_limits_A, source_limit_A, source_veto, scenarios, witnesses, review,
 required_vetoes, probe_alerts, supply_heat, Basis, sweeps, attach, cross_check, extra_bypass_pairs, omitted_cell_caps,
@@ -49,8 +49,6 @@ x = B·[u, v] + D·y,       Dᵀ·Z·x = 0                 (u, v: cycle_barrels.
   `[[σ², kσ²], [kσ², k(1−k)I² + kσ²]]`, `σ² = r²/12`; error `(‖DᵀR·tail‖/w0 + ‖DᵀC·tail‖/w0²)/gap`.
 - `replay(model, **case, count=128)` → per-branch `rms_A`, per-section `rms_A` and `utilization` intervals,
   `reference_W` per net, `peak_utilization`, `tail_error_A`; state `no_sections | over_limit | unresolved | screened`.
-- `plated(model, stack, tags, *, pad_ids, limits, specific)` replaces the rail sheet with a finite-contact solve from a
-  caller-supplied stack object (`solve(drive, specific, groups=, lead_ohm=0.)`, `tags`, `spans`); no in-tree provider.
 
 ## Periodic moments: `cycle_energy.partition`
 

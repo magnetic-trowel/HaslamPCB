@@ -3,13 +3,12 @@
 # Stage thermal screen and copper requests
 
 Scope: the electrothermal stage scene `haslam.stage.thermal`, its copper requests (default spreader policy and the
-finite-probe policy `thermal_opportunity`), the cooling bounds, and the connector export helpers in `thermal_export`.
+finite-probe policy `thermal_opportunity`) and the cooling bounds.
 Not here: post-route current and ambient brackets -> [operating-limits](operating-limits.md); the closed-loop copper
 search that consumes requests -> [stage-connectivity](stage-connectivity.md#closed-loop-copper-refinement).
 Keys: haslam.stage.thermal, package_plan, Scene, Screen, evaluate, annotate, spreading, summarize, cooling_budget,
-placed, thermal_requests, thermal_opportunity, survey, patches, stitch_sites, rooted, fulfillment, check_gain,
-obstruction_moves, --thermal-opportunities, opportunities, stage.cooling.diagnose, thermal_export, overlay,
-split_contacts, export_plan, host_cycle, haslam.stage.thermal/1
+placed, thermal_requests, thermal_opportunity, survey, patches, stitch_sites, rooted, --thermal-opportunities,
+opportunities, stage.cooling.diagnose, haslam.stage.thermal/1
 
 ## Load plan and scene
 
@@ -79,19 +78,17 @@ Request fields:
 | `gain_K`, `shared_package_gain_K` | drop in worst excess; per-package junction change (negative = warming) |
 | `remaining_K`, `target_met` | `max(0, excess after)`; `excess after ≤ 0` |
 | `exclusive_group` | `one_per_stage_then_resolve`: requests are alternatives, never summed |
-| `uncertainty_K` | `null` until `check_gain` compares a refilled pair |
+| `uncertainty_K` | `null`: the request is a screen estimate, not a measured gain |
 
 ## Using a request on the board
 
 1. `haslam.elastic.stages.thermal_requests(design)` yields each request through `thermal.placed(request, place, flip)`
    in board coordinates, with `stage` and `rank`.
-2. `thermal_opportunity.obstruction_moves(board, placed_request, steps=(0.25, 0.5, 1.0))` yields board-frame
-   translations of unlocked SMD parts whose foreign pads the pour covers (`requires_reroute`, `requires_resolve`).
-3. After refill, `fulfillment(request, previous_grid, current_grid)` gives `delivered_mm2`, `outstanding_mm2`,
-   `delivered_vias`, `outstanding_vias` on co-registered grids. Heat is never prorated by the filled fraction.
-4. `check_gain(request, before, after)` requires matched pitch, scope, ambient, film, shortfalls, packages and rails,
-   and returns `measured_gain_K` and `uncertainty_K = |gain_K − measured_gain_K|` (refill and mesh error, not a
-   confidence interval).
+2. The refilled board is solved again; heat is never prorated by the filled fraction.
+
+Removed from the production path (code at tag `archive/stage-builder-research-j101`): `obstruction_moves`,
+`fulfillment`, `check_gain` and the connector export helpers `thermal_export` (`split_contacts`, `export_plan`,
+`host_cycle`, `overlay`) -> [stage builder research modules](../../research/stage-builder-research-modules.md).
 
 ## Cooling bounds
 
@@ -103,15 +100,6 @@ Request fields:
 `diagnose` runs in `stage_feedback.refine` and is stored as `feedback.cooling`. Both bounds use the whole board's
 area; an internal plane adds no exterior area.
 
-## Connector export helpers
-
-| Function | Role |
-|---|---|
-| `split_contacts(board, weights)` | alias repeated contact numbers on a private copy; fractions in pad order |
-| `export_plan(full, facts, cell_id, connector)` | full-output stress plan through a connector, reporting clipping |
-| `host_cycle(...)` | asynchronous buck diagnostic with separate physical connector returns |
-| `overlay(board, net, amps, scale=1.04)` | parallel zones on unlocked straight output runs, for `critical_write.append_items(zones=...)`; used by `host_feeds.planar_trials` |
-
 ## Tests
 
-`haslam/tests/test_stage_thermal.py`, `test_stage_thermal_opportunity.py`, `test_stage_thermal_export.py`.
+`haslam/tests/test_stage_thermal.py`, `test_stage_thermal_opportunity.py`.

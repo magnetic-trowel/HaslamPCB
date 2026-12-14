@@ -1,16 +1,15 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Cycle-averaged CCM stress: copper heat, export contacts, via currents, chopped-port voltage
+# Cycle-averaged CCM stress: copper heat, export contacts, via currents
 
 Scope: cycle-averaged copper heat and power balance of one CCM buck or boost on a fixed refill, its export between
-physical feed and load contacts, signed via-section currents and the finite-edge chopped-port voltage bound. Not
+physical feed and load contacts and signed via-section currents. Not
 here: operating-case search and the request format -> [operating-limits](operating-limits.md); case geometry and
 mesh stamps -> [stage-operating-cases](stage-operating-cases.md); source impedance, bypass sharing and band bounds ->
 [stage-cycle-supply](stage-cycle-supply.md).
 Keys: haslam.stage.cycle, Cycle, paths, average, combine, device, SourceTangent, cycle_export, Export, bind, split,
-feed, load, cooling_floor, contact_probe, feed_offer, section_contract, reference_rails_W, conversion_loss_W,
-cycle_barrels, collect, moments, evaluate, coefficients, spectrum, tag, barrels, via_current, cycle_voltage, ripple,
-probe, compare, vertical_H, edge_s, vpp_V, A B C patterns, five unit solves, host_front.export_load
+feed, load, cooling_floor, section_contract, reference_rails_W, conversion_loss_W, cycle_barrels, collect, moments,
+evaluate, coefficients, tag, barrels, via_current, A B C patterns, five unit solves, host_front.export_load
 
 ## Symbols and current patterns
 
@@ -114,15 +113,6 @@ Film conductance `G = 2·h·A` (both faces, `A` in mm² × 10⁻⁶). `state = "
 else `"not_ruled_out"` (no pass meaning); `minimum_extra_W_K = max(0, floor/goal − G)`. Requires a complete passive
 film model: no sinks, no `sink_G`, nonnegative package heat. Caller: `operating_limits.ideal_bound`.
 
-## Duck-typed replays without an in-tree provider
-
-- `contact_probe(sheet, basis, point, *, specific, groups, lead_ohm=0.)`: replays rows `A, B, C` on any object with
-  `solve(samples, specific, groups=, lead_ohm=)`; two Gauss samples `I ± r/√12` per state integrate quadratic loss
-  exactly. Returns contact mean/RMS current, `board_W`, `lead_W`; not added to host heat.
-- `feed_offer(cell, observations, *, width_mm, step_mm, goal)`: buck only; from `(point, audit)` pairs whose contacts
-  match `mean_injection`, proposes `full_output_width_mm = step·⌈w·√(rise/goal)/step⌉` (uniform strip, area cooling:
-  rise ∝ 1/w²), or `None` when the worst rise ≤ goal.
-
 ## Signed via-section currents: `cycle_barrels`
 
 `collect(rows)` keys each section by `(net, x, y, top, bottom, drill)`; `evaluate(records, I, k, r)` reuses the five
@@ -142,38 +132,13 @@ rms  = √(mean² + var)
 - `tag` adds `via_uuid`, `resistance_ohm = ρ_Cu·ℓ/A_barrel`, `reference_W = rms²·R` (a share of rail heat, not
   additional heat); section sum per net must not exceed the rail.
 
-## Harmonic via replay: `spectrum`
+## Harmonic coefficients
 
-`cycle_barrels.spectrum(export, point, net, *, count=64)` on the same live `Export` and an unchanged point
-(`section_contract` checked). `coefficients(I, k, r, buck, count)` gives complex RMS harmonics of the winding and
-local-capacitor currents (`count` 1–4096). With DC conductance `G`, incidence `P`, section resistance `R`:
+`coefficients(I, k, r, buck, count)` gives the complex RMS harmonics 1..`count` of the winding and local-capacitor
+currents of the same waveform; caller `cycle_supply` (source band and frequency sharing ->
+[stage-cycle-supply](stage-cycle-supply.md)).
 
-```
-H = R⁻¹ − R⁻¹·Pᵀ·G⁻¹·P·R⁻¹
-(Id + H·ΔZ)·j = j_DC   per harmonic,  ΔZ = diag(R·(skin_via/skin_foil − 1)) + jω·L_partial/skin_foil
-```
-
-Outputs per section `harmonic_rms_A`, `harmonic_reference_W` (skin-weighted, includes DC), `heating_utilization`;
-plus `omitted_cap_A2`, `omitted_winding_A2`. No lateral or cross-net inductance, capacitor impedance or AC thermal
-feedback.
-
-## Chopped-port AC voltage: `cycle_voltage`
-
-Inputs: a supply table and case as for `cycle_energy.partition`
-([stage-cycle-supply](stage-cycle-supply.md#periodic-moments-cycle_energypartition)), plus `edge_s`, a common causal
-box-average width for both current edges; requires `0 < edge_s·f < min(k, 1−k)`.
-
-- `ripple(model, *, edge_s, tolerance_V=1e-4, budget=4096, **case)` → `vpp_V = [lo, hi]`, AC peak-to-peak at the
-  chopped drive relative to ideal reservoirs (no DC offset). Each phase splits into quadratic-forced pieces propagated
-  by matrix exponentials; periodic orbit solved (`cond < 10¹¹`). Panel error `≤ h³·max|V‴|/(72√3)`, `|V‴|` bounded by
-  the energy norm (`DᵀLD`, `C⁻¹/f²` blocks), which resistive damping makes nonincreasing; panels double until the
-  bound ≤ `tolerance_V/4`.
-- `probe(model, *, additional_H, edge_s, harmonics=12, **case)`: samples added series L at `0`, `geomspace(.001, 1, 7)`
-  and each harmonic's reactance-cancelling point ± one resistive linewidth, refines with bounded `minimize_scalar`.
-  `continuous_bound = False`.
-- `compare(control, candidate, *, control_H, candidate_H, additional_H, edge_s, **case)`: replays the union of both
-  probes; `delta_V = [cand_lo − ctrl_hi, cand_hi − ctrl_lo]`; `reversal` when signs of separated intervals differ.
-- `vertical_H(model, vias, depths_mm, *, plating_mm)`: projects through-via partial inductance
-  (`physics.barrel.partial_matrix`, ≤ 512 spans) onto the pattern basis through signed DC span responses
-  (`via_uuid`, `response`); every rail/return through via must be covered top to bottom.
-- Caller: `builder.operating_case` (pulse-only source at the switch, copper loops from `copper_shield.port_rl`).
+Removed from the production path (code at tag `archive/stage-builder-research-j101`): the harmonic via replay
+(`cycle_barrels.spectrum`, `harmonics`, `response`), the contact replays `cycle_export.contact_probe` and `feed_offer`,
+and the chopped-port voltage bound `cycle_voltage` (`ripple`, `probe`, `compare`, `vertical_H`) ->
+[stage builder research modules](../../research/stage-builder-research-modules.md).

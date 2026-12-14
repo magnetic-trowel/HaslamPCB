@@ -8,10 +8,10 @@ peaks, edge-resolved ripple), `haslam.stage.host_front` (metrics, front, export 
 Not here: when the run invokes this (`knobs.stage.electrical`, `electrical_request`) ->
 [stage integration](stage-integration.md); single-frequency bank comparison -> [stage builder](stage-builder.md);
 export loss model (`cycle_export`) -> [stage cycle](stage-cycle.md).
-Keys: haslam.stage.broadband, broadband.extract, broadband.project, Model.at, source_bank, pwm, spectrum, excitation,
-summarize, native, impedance_peaks, phase_trials, feedthrough, edge_span, resolve_edges, edge_ripple_V, ripple_V,
+Keys: haslam.stage.broadband, broadband.adaptive, broadband.project, Model.at, source_bank, pwm, spectrum, excitation,
+summarize, native, impedance_peaks, feedthrough, edge_span, resolve_edges, edge_ripple_V, ripple_V,
 haslam.stage.host_front, host_front.audit, archive, measurements, export_summary, export_load, haslam.stage.hosted,
-route_host, hosted_front, compare_modules, front.json, frontier, diagnostic, blocked, shares, split, max_relative,
+route_host, hosted_front, compare, front.json, frontier, diagnostic, blocked, shares, split, max_relative,
 anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadband.py
 
 ## Reduced model extraction
@@ -22,9 +22,11 @@ anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadban
    `(model, errors, banks, identity)`.
 2. `shares`: `{"REF.PIN": fraction}` for multi-pin package terminals in the loop (nonnegative, sum 1 per terminal),
    passed to `loop_pose.bank`. Repeated lands of one pin number are tied ideally in the AC field.
-3. `extract(mesh, banks, anchors, checks)`: requires copper-only mesh, ≥ 2 anchors, ≥ 1 check, disjoint, and
-   `anchors[0] < checks[0] ≤ checks[-1] < anchors[-1]`. Solves every drive (`potentials_many`) at anchors and checks;
-   any open or unconverged drive raises.
+3. `adaptive(mesh, banks, band, tol)`: copper-only mesh, `0 < band[0] < band[1]`. Anchors start at the band ends
+   and their geometric middle, with a held-out check at the geometric mean of each adjacent pair; every check the
+   reduced model misses by more than `tol` becomes an anchor (with new checks either side) until all checks are
+   within `tol`. Two passes running without a lower worst miss raise (`AC model does not converge`). Every drive is
+   solved (`potentials_many`) at anchors and checks; any open or unconverged drive raises.
 4. `project(snapshots, R, flux, ...)`: basis `Q = [Re x₀, SVD(Im xₖ, Re xₖ − Re x₀)]` (singular values
    > 1e-8·σ₀); `R_r = Qᵀ diag(R) Q`, `L_r = Qᵀ L Q`; both must be symmetric PSD else `nonpassive projected network`.
 5. `Model.at(f)`: `Z = R_r + jωL_r`, Schur-eliminate internal coordinates, map back by `transform`; `f` outside
@@ -46,9 +48,6 @@ d = duty, e = edge_fraction, φ = phase_turns, ΔI = ripple_pp_A.
 `loop_matrix.simultaneous` per harmonic (AC only; DC separate). `summarize` returns `branch_rms_A`, `sink_rms_V`,
 `vpp_sample_V` (32·H-point inverse FFT), `vpp_upper_V = sample + √2·Σ|V_h|(πh/N)²` (interpolation bound of the
 retained sum only), `copper_W`, `external_W`, `verified=False`.
-
-`phase_trials(model, series, pulses, settings, ...)` reuses one multiport transfer per harmonic across explicit
-phase plans; one phase per switch; raises on negative copper power.
 
 ## Edge-resolved ripple (resolve_edges)
 
@@ -90,7 +89,7 @@ Never add `ac_copper_W` to `export_conversion_loss_W`: they overlap and use diff
    unconnected or errors), `audit_loads(path, modules)` keyed like `cases`, then `native` + `measurements` at every
    `extraction.pitches` (≥ 2 distinct). Any failure moves the alternative to `failures`. Score = worst value per
    objective over all seeds, grids and cases. Writes `front.json`.
-3. `compare(unrouted, modules, job, directory)` / `compare_modules(unrouted, request.json, directory)`: one buck cell,
+3. `compare(unrouted, modules, job, directory)`: one buck cell,
    `extraction.source` = `export.feed` keys = (input pad, return pad) on the cell's `vin`/`gnd`; loads from
    `export_load` for every case.
 

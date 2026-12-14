@@ -5,8 +5,8 @@
 Scope: `haslam.stage.corridor_forces` (straight-ray width measurement, part pushes, terminal links), its pairing
 (`paired_pose`), the launch router (`flare`), and the opt-in `--pose-feedback` driver in
 `tools/research/elastic/stage_corridor.py`. Not here: the feedback loop and acceptance rules ->
-[stage-exploration](stage-exploration.md); additive DC copper -> [stage-copper-reserve](stage-copper-reserve.md).
-Keys: corridor_forces, Proposal, propose, measure, access, access_report, terminal_groups, links, stage-link,
+[stage-exploration](stage-exploration.md).
+Keys: corridor_forces, Proposal, propose, measure, terminal_groups, links, stage-link,
 paired_pose, Paired, Lane, displacement, pairs, return_delta, check_exits, flare.launch, flare.route, bridge_crossing,
 stage-flare, stage_corridor, Experiments, --pose-feedback, directed, blind, stationary, joint, paired, bound_tree,
 retry_inside_hull, copper_limit, larger copper envelope, return_corridor, releasable, residuals, reuse_area,
@@ -69,13 +69,6 @@ that surface; returns `(layer, [(footprint, land union)])`.
   linked are skipped.
 - When `max_via_util > 1`, `propose` also tries quarter turns of movable switch packages: centroid span must not
   lengthen and width gain `> 0.001`; rank `= gain/(n_moved·length + 0.1)`; `bridge=True`.
-
-## Exit reach: access and access_report
-
-`access(board, fills, fp, pad, goal, amps, grid=0.05)`: connected-area reach at full lane width per layer; one through
-via allowed only if rules permit it, ≥ 2 layers and `|amps| ≤ via_current(drill)`. Returns `layers, widths, barrel_A,
-via, maps`. `access_report(board, fills, cells, rows, exits, grid=0.075)` probes driven and return pads of overloaded
-nominal rows to their exit port; `state` ∈ `no external port`, `geometric estimate`, `current unknown`.
 
 ## Paired obstruction: paired_pose
 
