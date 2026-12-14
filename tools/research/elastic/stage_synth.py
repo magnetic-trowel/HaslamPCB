@@ -1540,12 +1540,15 @@ def main(argv=None):
             m["seconds"] = round(time.time() - tg, 1)
             out["modules"].append(m)
         except Exception as e:  # noqa: BLE001 - one converter failing leaves the others
-            from haslam.stage.exposed import stage_evidence
-            land_refs = {r for c in g["cells"] for r in (c.get("members_ref") or {}).values()}
-            lands = list(stage_evidence(b,g["cells"],refs=land_refs))
-            out["failed"].append(dict(cells=ids, source_lands=lands, error=f"{type(e).__name__}: {e}"[:500], tb=traceback.format_exc()[-1500:],
-                                      trials=trials,
-                                      seconds=round(time.time() - tg, 1)))
+            row = dict(cells=ids, error=f"{type(e).__name__}: {e}"[:500], tb=traceback.format_exc()[-1500:],
+                       trials=trials, seconds=round(time.time() - tg, 1))
+            try:
+                from haslam.stage.exposed import stage_evidence
+                land_refs = {r for c in g["cells"] for r in (c.get("members_ref") or {}).values()}
+                row["source_lands"] = list(stage_evidence(b, g["cells"], refs=land_refs))
+            except Exception as exc:  # noqa: BLE001 - the evidence is a report: its failure fails only this row's lands
+                row["source_lands_error"] = f"{type(exc).__name__}: {exc}"[:500]
+            out["failed"].append(row)
     out["seconds"] = round(time.time() - t0, 1)
     Path(a.out).write_text(json.dumps(out, indent=1))
     if a.host_pilots:
