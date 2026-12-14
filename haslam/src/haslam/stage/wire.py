@@ -113,9 +113,7 @@ def route(src, dst, cells, full, currents, checks, *, grid=.1, approach=None, vi
     skip = {n for n in internal if counts[n] == 1}
     layers = b.stackup.copper
     region = envelope(b, layers).buffer(max(net_clearance(b, n) for n in counts))
-    room = max(max(escape.lane_width(b, n, currents.get(n), l), (min_widths or {}).get(n, 0.)) + net_clearance(b, n)
-               for n in counts for l in layers)
-    alone.set_outline(dst, region.buffer(max(4, (3 if perimeter else 1) * room + 2)).bounds)
+    alone.set_outline(dst, region.buffer(interface.outline_margin(b, counts, currents, grid, min_widths)).bounds)
     b = load(str(dst))
     from .launch import terminal_faces
     info = dict(infos[0], fps=terminal_faces(b, b.footprints), nets=[])
@@ -255,11 +253,12 @@ def reservoir(board, cells, shields=()):
             if net in feeds and len(sites) < 2:
                 continue
             shape = body if net in returns else unary_union(sites).convex_hull.buffer(gap).intersection(body)
-            # Keep a landing and a turn at each foreign port. Any smaller
-            # disconnected fragments are unnecessary, retain only the main body.
+            # Keep each foreign port's landing (spread's disk, radius max(w, track min), which also holds the turn of
+            # a w wide track leaving it) clear by the clearance between both nets. Any smaller disconnected
+            # fragments are unnecessary, retain only the main body.
             if shields:
                 guard = [Point(p["x"], p["y"]).buffer(
-                    max(gap, net_clearance(board, e["net"])) + 1.5*p["w_mm"])
+                    max(gap, net_clearance(board, e["net"])) + max(p["w_mm"], board.rules.track_min))
                     for e in shields if e["net"] != net and (p := e["port"])["layer"] == layer]
                 if guard:
                     shape = shape.difference(unary_union(guard))
@@ -321,6 +320,8 @@ def movable_ports(dst, cells, full, checks, exits, *, approach=None, relocate=()
     Try the least additional copper that gets beyond the existing copper envelope.
     Tracks and holes are hard obstacles. Fills can yield to the new route, at a
     cost proportional to the width cut. Recheck the entire interface together.
+    Raises WalledPorts where no way out is found, RelocationDRC where the relocated board fails KiCad's DRC;
+    on either (and any other failure) `dst` is left as it was.
     """
     from collections import defaultdict
     from .copper import _track_geom
@@ -366,8 +367,9 @@ def movable_ports(dst, cells, full, checks, exits, *, approach=None, relocate=()
     region = unary_union(items).convex_hull
     info = dict(stage_info(board, cells[0]), fps=board.footprints, nets=[])
     contract = checks.contract(full, cells)
-    prices = {n:{l:[(unary_union(gs), 1.)] for l,gs in by_layer.items()} for n,by_layer in fills.items()}
-    extra = escape.channels(board, info, region, grid=.075, joint=True, connected=connected,
+    # a lane through a fill costs the copper it cuts from it (escape.channels' copper_price)
+    prices = {n: {l: [unary_union(gs)] for l, gs in by_layer.items()} for n, by_layer in fills.items()}
+    extra = escape.channels(board, info, region, grid=None, joint=True, connected=connected,   # pitch from the rules
                             currents=currents, min_widths=widths, allow_vip=contract.allow_vip,
                             approach=approach, copper_price=prices, shared_perimeter=not relocate, planar=bypass,
                             copper_limit=copper_limit)
@@ -385,28 +387,48 @@ def movable_ports(dst, cells, full, checks, exits, *, approach=None, relocate=()
                 if not faces(changes[net]["port"], center, hint):
                     raise interface.WalledPorts([net])
     split_ports(extra)
-    with critical_write.seeded_uuids(critical_write.uuid_seed(dst.read_bytes().hex(), extra)):
-        interface._write_channels(dst, extra)
-        options = {} if copper_limit is None else {"copper_limit": copper_limit}
-        landings = spread(board, extra, [], region, **options)
-        critical_write.append_items(dst, dst, zones=landings)
+    dst = Path(dst)
     report = dst.with_suffix(".interface-drc.json")
-    verdict = drc.summary(drc.run(dst, report))
-    if verdict["errors"] or verdict["unconnected"]:
-        raise interface.WalledPorts(blocked)
-    board = load(str(dst))
-    contract.check(board)
-    fills = checks.fills(dst)
-    updated = []
-    for old in exits:
-        change = changes.get(old["net"])
-        if change is None:
-            updated.append(old)
-            continue
-        new = dict(old, previous_port=old["port"], port=change["port"], w_mm=change["w_mm"])
-        for key in ("length_mm", "vias"):
-            new[key] = old.get(key, 0) + change[key]
-        updated.append(new)
-    interface._verify_ports(dst, updated, fills=fills)
+    # the relocation is a trial: on any failure `dst` and its DRC report are put back as they were
+    kept = {f: f.read_bytes() for f in (dst, report) if f.exists()}
+    try:
+        with critical_write.seeded_uuids(critical_write.uuid_seed(kept[dst].hex(), extra)):
+            interface._write_channels(dst, extra)
+            options = {} if copper_limit is None else {"copper_limit": copper_limit}
+            landings = spread(board, extra, [], region, **options)
+            critical_write.append_items(dst, dst, zones=landings)
+        verdict = drc.summary(drc.run(dst, report))
+        if verdict["errors"] or verdict["unconnected"]:
+            raise RelocationDRC(blocked, verdict)
+        board = load(str(dst))
+        contract.check(board)
+        fills = checks.fills(dst)
+        updated = []
+        for old in exits:
+            change = changes.get(old["net"])
+            if change is None:
+                updated.append(old)
+                continue
+            new = dict(old, previous_port=old["port"], port=change["port"], w_mm=change["w_mm"])
+            for key in ("length_mm", "vias"):
+                new[key] = old.get(key, 0) + change[key]
+            updated.append(new)
+        interface._verify_ports(dst, updated, fills=fills)
+    except BaseException:
+        if report.exists():
+            report.replace(dst.with_suffix(".relocate-drc.json"))      # the failed trial's, for diagnosis
+        for f, data in kept.items():
+            f.write_bytes(data)
+        raise
     exits[:] = updated
     return board, fills
+
+
+class RelocationDRC(ValueError):
+    """Relocated ports were laid, but KiCad's refill and DRC of the result failed: not walled ports (a way out was
+    found), a board the relocation would have broken. movable_ports leaves the board as it was."""
+
+    def __init__(self, nets, verdict):
+        self.nets = frozenset(nets)
+        self.verdict = verdict
+        super().__init__(f"relocated ports {', '.join(sorted(self.nets))} failed KiCad refill and DRC ({verdict})")

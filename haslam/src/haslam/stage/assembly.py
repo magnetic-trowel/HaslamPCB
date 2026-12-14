@@ -6,7 +6,7 @@ import math
 import re
 from shapely.geometry import Point
 
-from .options import _intent_knob
+from .options import _intent_knob, via_in_pad
 
 TREATMENTS = ("open", "tented_top", "tented_bottom", "plugged", "filled_capped")
 ASK = (
@@ -129,12 +129,14 @@ def validate(entries, parts):
 
 
 def permissions(board, path=None, intent=None, cells=None):
-    """True means legacy general permission. A dict grants only exact return contacts."""
+    """The via-in-pad policy for the vias a stage adds. True: any pad (options.via_in_pad "allow", or "warn", where
+    the stage reports them); False: no pad ("forbid"); a dict {(ref, pad, net): approval} grants only those exact
+    return contacts (knobs.stage.exposed_pads, everything else forbidden)."""
     args = (path or board.path, intent)
     rows = _intent_knob(*args, "stage", "exposed_pads")
     general = _intent_knob(*args, "stage", "via_in_pad")
     if rows is None:
-        return general == "allow"
+        return via_in_pad(*args) != "forbid"
     if general is not None and general != "allow":
         return False
     if not rows:
@@ -205,7 +207,33 @@ def violations(policy, pads, vias, *, complete=True):
     return problems
 
 
-def check_board(board, policy, *, complete=True):
+def _via_key(v):
+    return v.net, round(v.x, 3), round(v.y, 3), round(v.drill, 3)
+
+
+def added_vias(board, baseline):
+    """The vias of `board` not in `baseline` (a board or its path): a baseline via has the same net, drill and
+    position (within 1e-3 mm). The stage judges only what it adds; a via the design already had is the designer's."""
+    if baseline is None:
+        return list(board.vias)
+    if not hasattr(baseline, "vias"):
+        from haslam.board.kicad_file import load
+        baseline = load(str(baseline))
+    old = [(v.net, v.x, v.y, v.drill) for v in baseline.vias]
+    keys = {_via_key(v) for v in baseline.vias}
+
+    def known(v):
+        if _via_key(v) in keys:
+            return True
+        return any(n == v.net and abs(d - v.drill) < 1e-6 and math.hypot(x - v.x, y - v.y) <= 1e-3
+                   for n, x, y, d in old)    # a position rounded across a .001 boundary
+    return [v for v in board.vias if not known(v)]
+
+
+def check_board(board, policy, baseline=None, *, complete=True):
+    """violations() of the vias `board` adds over `baseline` (the source board or its path; None: every via)
+    against `policy` (permissions()). A via is in a pad when its drill touches the pad's copper (distance from
+    the via centre to the pad <= drill / 2): a hole whose edge reaches the land wicks solder from it."""
     from haslam.route.critical_recheck import pad_poly
 
     if policy is True:
@@ -218,7 +246,7 @@ def check_board(board, policy, *, complete=True):
         for l in ("F.Cu", "B.Cu")
         if l in (p.layers or ())
     ]
-    return violations(policy, pads, board.vias, complete=complete)
+    return violations(policy, pads, added_vias(board, baseline), complete=complete)
 
 
 def main():

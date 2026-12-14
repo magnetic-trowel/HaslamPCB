@@ -280,7 +280,7 @@ class _RuleBook:
 class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
-    def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="forbid", margin=None):
+    def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="warn", margin=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep

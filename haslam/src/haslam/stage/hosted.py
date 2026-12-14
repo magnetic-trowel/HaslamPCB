@@ -45,6 +45,7 @@ def hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction,
     from haslam.route import drc
     from haslam.board.kicad_file import load
     from haslam.stage import assembly
+    from haslam.stage.feedback import REJECTIONS
 
     folder = Path(directory)
     folder.mkdir(parents=True, exist_ok=False)
@@ -66,7 +67,7 @@ def hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction,
             basis = None
             for j, seed in enumerate(seeds):
                 path, record = route(unrouted, modules, folder/f"candidate-{index}-{j}", seed=seed)
-                if assembly.check_board(load(str(path)), permissions):
+                if assembly.check_board(load(str(path)), permissions, original):
                     raise ValueError("assembly restrictions violated")
                 verdict = drc.summary(drc.run(path, path.parent/"independent.json", cache=False))
                 if verdict["unconnected"] or verdict["errors"]:
@@ -104,8 +105,7 @@ def hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction,
                 logs.append(dict(seed=seed, audit=record, loads=loads, grids=grids))
             rows[name] = dict(scope=basis, gaps=sorted(gaps), replays=logs,
                               metrics={k:max(s[k] for s in samples) for k in objectives})
-        except (ValueError, ArithmeticError, RuntimeError, OSError, LookupError,
-                StopIteration, subprocess.CalledProcessError) as exc:
+        except (*REJECTIONS, subprocess.CalledProcessError) as exc:      # a model outcome or a failed host route
             failures[name] = f"{type(exc).__name__}: {exc}"
     result = host_front.archive(rows, limits=limits, objectives=objectives) if rows else dict(
         frontier=[], diagnostic=[], verified=False)

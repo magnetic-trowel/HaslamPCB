@@ -4,8 +4,14 @@
 from collections import Counter
 
 from haslam.route.critical_modules import DT_MAX_K
+from haslam.route.drc import DrcError
 
 SCREENS = ("phase_stress", "output_stress", "dc_screen")
+# What a proposal can fail with as a model outcome, recorded as its rejection: a geometric or contract refusal
+# (ValueError, its subclasses interface.WalledPorts / CoreFailure and numpy's LinAlgError), a numerical solve that
+# does not resolve (ArithmeticError), a KiCad refill or DRC that fails (DrcError). Anything else (KeyError,
+# AttributeError, TypeError, OSError, a bare RuntimeError) is a bug or a broken environment and propagates.
+REJECTIONS = (ValueError, ArithmeticError, DrcError)
 
 
 def paths(module):
@@ -229,7 +235,7 @@ def search(seed, evaluate, cells, limit, expired, confirm=None, *, options_for=N
             if planner:
                 try:
                     options = iter(tuple(planner(current, cells)))
-                except (ValueError, ArithmeticError, RuntimeError, OSError, KeyError) as exc:
+                except REJECTIONS as exc:
                     history.append({"step": i + 1, "kind": "planning", "rejection": str(exc)})
                     break
                 if expired():
@@ -264,7 +270,7 @@ def search(seed, evaluate, cells, limit, expired, confirm=None, *, options_for=N
                 options = None
             elif followup is not None:
                 options = chain(followup(current, trial, row), options)
-        except (ValueError, ArithmeticError, RuntimeError, OSError, KeyError) as exc:
+        except REJECTIONS as exc:
             row["rejection"] = f"{type(exc).__name__}: {exc}"
         # A rejected request can disrupt a commutation loop. Try a different
         # layer or a local branch before spending another solve on that layer.

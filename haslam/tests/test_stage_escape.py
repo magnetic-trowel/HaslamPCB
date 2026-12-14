@@ -435,9 +435,10 @@ def test_source_contract_rejects_lost_or_reassigned_pads(tmp_path):
 
 def test_same_net_pad_blocks_vias_but_not_traces(tmp_path):
     _, b, _, _, region = _setup(tmp_path)
-    obstacles = E.obstacles(b, {}, BST, region)
+    obstacles = E.obstacles(b, {}, BST, region, allow_vip=False)
     assert any(k == "via_keepout" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
-    allowed = E.obstacles(b, {}, BST, region, allow_vip=True)
+    assert not any(k == "pad" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
+    allowed = E.obstacles(b, {}, BST, region)        # default: the design's "warn" (vias in pads reported)
     assert not any(k == "via_keepout" and g.covers(U16) for k, _, _, g in allowed["F.Cu"])
 
 
@@ -446,6 +447,36 @@ def test_via_drill_edge_not_just_center(tmp_path):
     _, board, _, _, _ = _setup(tmp_path)
     via = SimpleNamespace(net=BST, x=123.34, y=106.8, drill=0.2)
     board.vias = [via]
-    assert C.vias_in_pads(board)[0][0] == "C6.1"
+    assert C.vias_in_pads(board, touch=True)[0][0] == "C6.1"
+    assert not C.vias_in_pads(board)             # its centre is off the pad: "warn" lists centres in pads
     via.x += 0.2
-    assert not C.vias_in_pads(board)
+    assert not C.vias_in_pads(board, touch=True)
+
+
+def test_a_lane_through_another_nets_copper_pays_the_band_it_cuts(tmp_path, monkeypatch):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    seen = []
+    grid3 = E._grid3
+    monkeypatch.setattr(E, "_grid3", lambda ok_t, ok_v, cost, via: seen.append(cost) or grid3(ok_t, ok_v, cost, via))
+    w, _vs, _vd = E._spec(b, BST)
+    clr = C.net_clearance(b, BST)
+    gap = max(clr, C.net_clearance(b, "GND"))
+    copper = box(121.0, 104.0, 124.0, 108.0)
+    for entry, price in ((copper, (w + 2 * gap) / (w + 2 * clr)), ((copper, 0.3), 0.3)):
+        seen.clear()
+        E.channels(b, info, region, grid=0.1, copper_price={"GND": {"B.Cu": [entry]}}, skip=[SW])
+        assert seen and max(c["B.Cu"].max() for c in seen) == pytest.approx(1.0 + price)
+        assert min(c["B.Cu"].min() for c in seen) == pytest.approx(1.0)
+
+
+def test_search_pitch_and_outline_room_come_from_the_rules(tmp_path):
+    from haslam.stage import interface
+    _p, b, _cell, info, _R = _setup(tmp_path)
+    nets = [BST, info["vin"]]
+    clr = min(C.net_clearance(b, n) for n in nets)
+    assert E.raster_pitch(b, nets) == pytest.approx(clr / 2)
+    lane = max(C.net_clearance(b, n) + max(E._spec(b, n)[1], *(E.lane_width(b, n, None, l) for l in b.stackup.copper))
+               for n in nets)
+    assert E.window_margin(b, nets, grid=0.1) == pytest.approx(lane + 0.8)
+    room = interface.outline_margin(b, nets, grid=0.1)
+    assert room == pytest.approx(2 * lane + 0.8 + 8 * clr / 2 + b.rules.edge_clearance)
