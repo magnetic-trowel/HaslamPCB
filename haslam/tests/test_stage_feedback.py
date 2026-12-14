@@ -264,3 +264,20 @@ def test_drop_only_fully_covered_top_priority_growth():
     z.outline = land
     z.clearance = 0.20
     assert not feedback.redundant_growth([z], proposed)
+
+
+def test_model_failures_are_rejections_and_bugs_propagate():
+    from haslam.route.drc import DrcError
+
+    for failure in (ValueError("walled"), ZeroDivisionError(), DrcError("refill failed")):
+        def evaluate(pair, move, i, row, failure=failure):
+            raise failure
+
+        _, log = feedback.search((sample(), -1), evaluate, [], 1, lambda: False)
+        assert log[0]["rejection"].startswith(type(failure).__name__)
+    for bug in (KeyError("thermal"), TypeError(), RuntimeError("bare")):
+        def evaluate(pair, move, i, row, bug=bug):
+            raise bug
+
+        with pytest.raises(type(bug)):
+            feedback.search((sample(), -1), evaluate, [], 1, lambda: False)
