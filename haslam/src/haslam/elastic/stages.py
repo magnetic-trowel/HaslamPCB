@@ -657,29 +657,15 @@ def thermal_requests(design):
                        stage=body.name,rank=rank)
 
 
-VIA_SAME_MM = 1e-3     # mm: a delivered via this close to a source via of the same net and drill is that via
-
-
-def _added_vias(vias, baseline):
-    """The vias of `vias` not present in `baseline` (same net, same drill, centre within VIA_SAME_MM)."""
-    old = [(v.net, v.drill, v.x, v.y) for v in baseline]
-    return [v for v in vias if not any(n == v.net and abs(d - v.drill) < 1e-6 and math.dist((x, y), (v.x, v.y)) <= VIA_SAME_MM
-                                       for n, d, x, y in old)]
-
-
 def stage_via_violations(board, source, refs, policy):
     """assembly.check_board on the stage bodies' pads only (`refs`), judging only the vias the stage flow added: a via
-    the input board already had (main's own in-pad thermal vias, a designer's) is never judged. Uses check_board's
-    `baseline` when haslam.stage.assembly has it, else filters the vias here by the same rule."""
-    import inspect
+    the input board already had (main's own in-pad thermal vias, a designer's) is never judged (check_board's
+    `baseline`)."""
     from types import SimpleNamespace
     from haslam.stage import assembly
     view = SimpleNamespace(footprints=[f for f in board.footprints if f.ref in refs], vias=list(board.vias),
                            path=getattr(board, "path", None))
-    if "baseline" in inspect.signature(assembly.check_board).parameters:
-        return assembly.check_board(view, policy, baseline=source)
-    view.vias = _added_vias(view.vias, source.vias)
-    return assembly.check_board(view, policy)
+    return assembly.check_board(view, policy, baseline=source)
 
 
 def final_audit(design, path):

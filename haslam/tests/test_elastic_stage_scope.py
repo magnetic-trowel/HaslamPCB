@@ -169,16 +169,8 @@ def test_final_audit_judges_only_added_vias_in_stage_pads(monkeypatch):
     fps = [SimpleNamespace(ref="U1", pads=[pad("9")]), SimpleNamespace(ref="U2", pads=[pad("9")])]
     board = SimpleNamespace(footprints=fps, vias=[via("GND", 0, 0), via("GND", 10, 0), via("GND", 0.0005, 5)])
     source = SimpleNamespace(footprints=fps, vias=[via("GND", 0, 0)])
-    assert stages._added_vias(board.vias, source.vias) == board.vias[1:]
+    assert assembly.added_vias(board, source) == board.vias[1:]
     seen = {}
-
-    def check(view, policy, **kw):
-        seen.update(refs=[f.ref for f in view.footprints], vias=list(view.vias), kw=kw)
-        return []
-
-    monkeypatch.setattr(assembly, "check_board", check)
-    assert stages.stage_via_violations(board, source, {"U1"}, False) == []
-    assert seen["refs"] == ["U1"] and seen["vias"] == board.vias[1:] and seen["kw"] == {}
 
     def check_baseline(view, policy, *, complete=True, baseline=None):
         seen.update(refs=[f.ref for f in view.footprints], vias=list(view.vias), baseline=baseline)

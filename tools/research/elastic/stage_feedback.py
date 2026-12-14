@@ -478,6 +478,9 @@ def refine(
         except interface.WalledPorts as exc:
             record["blocked"] = sorted(exc.nets)
             raise
+        except wire.RelocationDRC as exc:
+            record["relocation_drc"] = sorted(exc.nets)
+            raise
         contract.check(board)
         interface._verify_ports(path, exits, fills=fills)
         center = wire.envelope(board, board.stackup.copper).centroid.coords[0]
