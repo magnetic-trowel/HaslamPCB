@@ -4,6 +4,13 @@ import heapq
 import numpy as np
 
 from . import cycle_energy, cycle_supply
+from .cycle_supply import HARMONICS_START, converge_harmonics
+
+# Numerical tolerances of the band bounds: span utilization to 0.1 % of a span's current rating, board loss to 0.1 mW
+# (three orders below the watt-scale stage losses). Each search bisects until it meets its tolerance and
+# converge_harmonics adds harmonics until the omitted tail does too.
+TOLERANCE = 1e-3
+TOLERANCE_W = 1e-4
 
 
 def _stationary(a, b, g, combine):
@@ -20,7 +27,7 @@ def _stationary(a, b, g, combine):
         yield np.clip(t, 0., 1.)
 
 
-def sections(table, *, additional_H, tolerance=.001, count=128, budget=128, **case):
+def sections(table, *, additional_H, tolerance=TOLERANCE, count=HARMONICS_START, **case):
     """Bound the maximum utilization over all modeled spans and one L band.
 
     Lower bounds always come from a single common inductance. The upper
@@ -36,12 +43,12 @@ def sections(table, *, additional_H, tolerance=.001, count=128, budget=128, **ca
             or not np.all(np.isfinite(limits) & (limits > 0))):
         raise ValueError("invalid section basis")
     obs = transfer/limits[:, None]
-    report, low, high, j = _search(table, case, obs, False, additional_H, tolerance, count, budget)
+    report, low, high, j = _search(table, case, obs, False, additional_H, tolerance, count)
     return dict(report, worst_utilization=[low, high], section_index=j,
                 state="over_limit" if low > 1 else "unresolved" if high > 1 else "screened")
 
 
-def board_loss(table, *, additional_H, tolerance_W=.0001, count=128, budget=128, **case):
+def board_loss(table, *, additional_H, tolerance_W=TOLERANCE_W, count=HARMONICS_START, **case):
     """Bound simultaneous reference sheet and local ESR watts at fixed drive.
 
     Excludes winding and external losses. Not a temperature bound.
@@ -52,20 +59,25 @@ def board_loss(table, *, additional_H, tolerance_W=.0001, count=128, budget=128,
     matrix[2:, 2:] += np.diag(local)
     vals, vec = np.linalg.eigh(matrix)
     obs = np.sqrt(np.maximum(vals, 0.))[:, None]*vec.T
-    report, low, high, _ = _search(table, case, obs, True, additional_H, tolerance_W, count, budget)
+    report, low, high, _ = _search(table, case, obs, True, additional_H, tolerance_W, count)
     return dict(report, worst_board_W=[low, high])
 
 
-def _search(table, case, obs, watts, additional_H, tolerance, count, budget):
-    if (not 0 <= additional_H < np.inf or not 0 < tolerance < np.inf
-            or type(budget) is not int or budget < 1):
-        raise ValueError("need a finite band and a positive search budget")
-    if type(count) is not int or not 1 <= count <= 4096:
+def _search(table, case, obs, watts, additional_H, tolerance, count):
+    """Branch and bound over the added inductance t in [0, additional_H]: an interval is bisected until it is
+    pruned (its upper bound within tolerance of the best lower witness) or resolves its own bound to tolerance/2
+    (the bound tends to the point value as the interval shrinks); what then remains open is the omitted harmonics'
+    share ("truncation"), which converge_harmonics closes. An interval at float resolution that is still open is a
+    failure, never a stop."""
+    if not 0 <= additional_H < np.inf or not 0 < tolerance < np.inf:
+        raise ValueError("need a finite band and a positive tolerance")
+    if type(count) is not int or count < 1:
         raise ValueError("invalid harmonic count")
+    # the search's (rows, count) arrays: two complex transfers, four float stationary-point arrays, three complex
+    # temporaries per sample
+    cycle_supply._fits(len(obs)*count*(2*16 + 4*8 + 3*16), f"the band search at {count} harmonics")
     full = cycle_energy.partition(table, **case)
     s = cycle_supply._solve(table, **case, count=count)
-    if len(obs)*count > 2000000:
-        raise ValueError("sweep too large")
 
     def combine(x):
         return x.sum(axis=0, keepdims=True) if watts else x
@@ -118,35 +130,45 @@ def _search(table, case, obs, watts, additional_H, tolerance, count, budget):
         j = int(np.argmax(low))
         return (float(low[j]), t, j), p, tail, scale
 
-    queue = []
+    def point(x, slack):
+        """Value at a sample with the interval's own tail allowance: what the interval bound tends to."""
+        return metric(dc+x[1].sum(1)+(x[2]+slack)**2)
+
+    queue, settled = [], []
     left, right = sample(0.), sample(1.)
     best = max(left[0], right[0])
 
     def push(lo, hi, x, z):
         nonlocal best
-        mid = (lo+hi)/2
-        best = max(best, sample(mid)[0])
+        y = sample((lo+hi)/2)
+        best = max(best, y[0])
         peak = np.maximum(x[1], z[1])
         for t, p in critical:
             peak = np.maximum(peak, np.where((t >= lo) & (t <= hi), p, 0.))
         # Norm of an affine function of monotone scale is convex in scale.
-        upper = metric(dc+peak.sum(1)+(np.maximum(x[2], z[2])+z[3]*error)**2)
+        slack = z[3]*error
+        upper = metric(dc+peak.sum(1)+(np.maximum(x[2], z[2])+slack)**2)
         if not np.isfinite(upper).all():
             raise ArithmeticError("nonfinite band bound")
-        heapq.heappush(queue, (-float(upper.max()), lo, hi))
+        spread = float(upper.max()-max(point(v, slack).max() for v in (x, y, z)))
+        heapq.heappush(queue, (-float(upper.max()), lo, hi, spread))
 
     push(0., 1., left, right)
-    while len(queue) < budget and -queue[0][0] > best[0]+tolerance:
-        _, lo, hi = queue[0]
+    while queue and -queue[0][0] > best[0]+tolerance:
+        item = heapq.heappop(queue)
+        _, lo, hi, spread = item
+        if spread <= tolerance/2:
+            settled.append(item)
+            continue
         mid = (lo+hi)/2
         if mid in (lo, hi):
-            break
-        heapq.heappop(queue)
+            raise ArithmeticError(f"band search made no progress: an interval at float resolution still spans "
+                                  f"{spread:.3g}")
         x, y, z = sample(lo), sample(mid), sample(hi)
         push(lo, mid, x, y)
         push(mid, hi, y, z)
     low, t, j = best
-    high = max(low, -queue[0][0])
+    high = max([low] + [-x[0] for x in queue + settled])
     # Re-evaluate the lower witness using an independent periodic solution.
     inductance = np.array(case["inductance_H"], dtype=float, copy=True)
     inductance[1, 1] += t*additional_H
@@ -162,20 +184,21 @@ def _search(table, case, obs, watts, additional_H, tolerance, count, budget):
     low = float(actual[j])
     high = max(low, high)
     report = dict(verified=False, witness=point, witness_added_H=t*additional_H,
-                  intervals=len(queue), converged=high-low <= tolerance,
-                  omitted_cell_caps=table.get("omitted_cell_caps"), harmonics=count)
+                  intervals=len(queue)+len(settled), converged=high-low <= tolerance,
+                  truncation=float(np.max(error)), omitted_cell_caps=table.get("omitted_cell_caps"),
+                  harmonics=count)
     return report, low, high, j
 
 
-def envelope(table, scenarios, *, counts=(64, 256, 1024), tolerance=.001, budget=128):
+def envelope(table, scenarios, *, count=HARMONICS_START, tolerance=TOLERANCE):
     """Compete all signed sections and optional branch limits in each case.
 
     branch_limits_A maps pattern indices (integer or decimal string) to
     RMS current limits. source_limit_A is shorthand for index 1.
     Missing entries are outside this screen's scope.
     """
-    if not scenarios or not counts or any(type(n) is not int or not 1 <= n <= 4096 for n in counts):
-        raise ValueError("missing cases or invalid harmonic counts")
+    if not scenarios or type(count) is not int or count < 1:
+        raise ValueError("missing cases or invalid harmonic count")
     rows = []
     for name, spec in scenarios.items():
         label, evidence = spec.get("category"), spec.get("evidence")
@@ -209,17 +232,10 @@ def envelope(table, scenarios, *, counts=(64, 256, 1024), tolerance=.001, budget
                 row["limits_A"][str(i)] = float(limit)
                 spans.append(dict(response=identity[i], capacity_A=limit, branch=i))
                 seen.add(i)
-            for count in counts:
-                try:
-                    result = sections(table | {"sections": spans}, **spec["case"],
-                                      additional_H=spec["additional_H"], tolerance=tolerance,
-                                      count=count, budget=budget)
-                except cycle_supply._InsufficientHarmonics:
-                    if count == counts[-1]:
-                        raise
-                    continue
-                if result["converged"]:
-                    break
+            result, resolution = converge_harmonics(
+                lambda n: sections(table | {"sections": spans}, **spec["case"],
+                                   additional_H=spec["additional_H"], tolerance=tolerance, count=n), count=count)
+            result["resolution"] = resolution
             index = result.pop("section_index")
             control = (dict(section=index) if index < len(table["sections"])
                        else dict(branch=spans[index]["branch"]))
@@ -246,7 +262,7 @@ def envelope(table, scenarios, *, counts=(64, 256, 1024), tolerance=.001, budget
                 scope="modeled signed sections and explicitly limited RMS currents only")
 
 
-def thermal_cases(table, scenarios, *, count=512, budget=128):
+def thermal_cases(table, scenarios, *, count=HARMONICS_START):
     """Freeze span and loss challenges for matched thermal replays.
 
     Takes the fully excited output of source_veto.scenarios. Return the
@@ -271,9 +287,12 @@ def thermal_cases(table, scenarios, *, count=512, budget=128):
         seen = {}
         for target, solve in (("spans", sections), ("loss", board_loss)):
             try:
-                result = solve(table, additional_H=width, count=count, budget=budget, **case)
+                result, resolution = converge_harmonics(
+                    lambda n: solve(table, additional_H=width, count=n, **case), count=count)
                 if not result["converged"]:
-                    errors.append(dict(name=name, target=target, reason="band not converged"))
+                    errors.append(dict(name=name, target=target,
+                                       reason=f"band not converged ({resolution['state']} at "
+                                              f"{resolution['harmonics']} harmonics)"))
                 delta = result["witness_added_H"]
                 if width == 0:
                     continue

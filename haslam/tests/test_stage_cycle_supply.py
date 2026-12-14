@@ -65,9 +65,17 @@ def test_resonance_exceeds_both_endpoint_controls():
         assert point["state"] == ("over_limit" if 0 < delta < 499e-9 else "screened")
 
 
-def test_budget_and_evidence():
+def test_harmonic_convergence_and_evidence():
     model, args = fixture(4)
-    assert not cs.source_band(model, **args, additional_H=499e-9, budget=1)["converged"]
+    # the omitted tail keeps the band open at too few harmonics; doubling them closes it to its tolerance
+    result, resolution = cs.converge_harmonics(
+        lambda n: cs.source_band(model, **args, additional_H=499e-9, count=n), count=1)
+    lo, hi = result["worst_rms_A"]
+    assert resolution["state"] == "converged" and hi-lo <= cs.TOLERANCE_A
+    first, *_, last = resolution["history"]
+    assert first["harmonics"] < last["harmonics"] == resolution["harmonics"]    # fewer harmonics did not close it
+    levels = [h for h in resolution["history"] if "truncation" in h]
+    assert all(a["truncation"] > b["truncation"] for a, b in zip(levels, levels[1:]))
     for bad in [dict(inductance_H=np.zeros((4,4))), dict(port_A=3.),
                 dict(resistance_ohm=-np.eye(4)), dict(capacitance_F=[1e-6]),
                 dict(count=0), dict(frequency_Hz=np.nan)]:
@@ -140,8 +148,8 @@ def test_incomplete_bank_does_not_report_full_coverage():
     model["omitted_cell_caps"] = ["other"]
     entry = dict(category="required", evidence="synthetic", additional_H=1e-8,
                  case=args, source_limit_A=.5)
-    report = cs.envelope(model, {"run": entry}, counts=(1, 128))
-    assert report["cases"][0]["harmonics"] == 128
+    report = cs.envelope(model, {"run": entry}, count=1)
+    assert report["cases"][0]["converged"] and report["cases"][0]["resolution"]["state"] == "converged"
     assert report["cases"][0]["state"] == "over_limit"
     assert report["groups"]["required"]["state"] == "partial_bank"
 

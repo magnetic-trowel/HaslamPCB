@@ -13,6 +13,59 @@ class _InsufficientHarmonics(ValueError):
     """An omitted mode can still resonate."""
 
 
+class _MemoryBound(ValueError):
+    """The next harmonic level does not fit in the memory available."""
+
+
+# The band searches start from this many harmonics and double them (the omitted-tail bound falls as 1/(N+1), _solve)
+# until the band closes to its tolerance; only the memory available bounds the count (converge_harmonics).
+HARMONICS_START = 64
+# The source band's numerical tolerance (A): the worst external RMS current is enclosed to 1 mA, three orders below the
+# ampere-scale source and capacitor ratings it is compared with.
+TOLERANCE_A = 1e-3
+
+
+def _fits(need, what):
+    """Raise _MemoryBound when `need` bytes are over the memory available for `what`."""
+    from haslam.physics.memory import refuse_over
+    over = refuse_over(need, what)
+    if over:
+        raise _MemoryBound(over)
+
+
+def converge_harmonics(search, *, count=HARMONICS_START):
+    """(result, resolution) of search(count) with the harmonic count doubled until result["converged"].
+
+    An undamped mode above the last harmonic (_InsufficientHarmonics) also doubles it. Each search reports
+    "truncation", its bound on what the omitted harmonics can add; a doubling that does not lower it makes no progress
+    and raises ArithmeticError. The next level not fitting in memory stops the refinement at the last level that did
+    (resolution state "memory_bound", with the note); none fitting raises. resolution: state converged | memory_bound,
+    harmonics, and each level's harmonics and truncation."""
+    if type(count) is not int or count < 1:
+        raise ValueError("invalid harmonic count")
+    last, history = None, []
+    while True:
+        try:
+            result = search(count)
+        except _InsufficientHarmonics:
+            history.append(dict(harmonics=count, state="undamped_mode_above_last_harmonic"))
+            count *= 2
+            continue
+        except _MemoryBound as exc:
+            if last is None:
+                raise
+            history.append(dict(harmonics=count, note=str(exc)))
+            return last[0], dict(state="memory_bound", harmonics=last[1], history=history)
+        history.append(dict(harmonics=count, truncation=result["truncation"]))
+        if result["converged"]:
+            return result, dict(state="converged", harmonics=count, history=history)
+        if last is not None and result["truncation"] >= last[0]["truncation"]:
+            raise ArithmeticError(f"harmonic refinement made no progress at {count} harmonics "
+                                  f"(omitted-tail bound {result['truncation']:.3g})")
+        last = result, count
+        count *= 2
+
+
 def _transfer(export, patterns, ports, nets):
     """One electrical solve per driven column and net. Test reciprocity."""
     from haslam.physics import copper_sheet
@@ -154,6 +207,8 @@ def _solve(model, *, winding_A, port_A, ripple_pp_A, frequency_Hz,
     [winding, external chopped port, local, ...]. Capacitors only on locals.
     """
     n = len(model["patterns"])
+    # the batched solve's complex (count, n, n) arrays: impedance, loop rows, the solve and its currents
+    _fits(count*4*16*n*n, f"the harmonic solve at {count} harmonics")
     if (n < 3 or not 0 < port_A < winding_A < math.inf
             or not 0 < frequency_Hz < math.inf or type(model["buck"]) is not bool):
         raise ValueError("invalid closed operating point")
@@ -279,16 +334,19 @@ class _Solution:
                     scope="fixed waveform, chopped rail and return, linear RLC sensitivity")
 
 
-def source_band(model, *, additional_H, tolerance_A=.001, budget=128, **case):
+def source_band(model, *, additional_H, tolerance_A=TOLERANCE_A, **case):
     """Enclose worst external RMS as series inductance increases by 0..additional_H.
 
     One batched solve plus a rank-one update per harmonic. The original
     inductance matrix includes the lower endpoint. All other inputs fixed.
     The interval reflects harmonic and search truncation, not model error.
+    The band is bisected until every interval that can still hold the
+    maximum resolves its own bound to tolerance_A/2 (the bound tends to the
+    point value as an interval shrinks); what remains open is the omitted
+    harmonics' share ("truncation"), which converge_harmonics closes.
     """
     import heapq
-    if (not 0 <= additional_H < math.inf or not 0 < tolerance_A < math.inf
-            or type(budget) is not int or budget < 1):
+    if not 0 <= additional_H < math.inf or not 0 < tolerance_A < math.inf:
         raise ValueError("invalid band")
     s = _solve(model, **case)
     # x(t) = x(0)/(1 + t j w e' D inv(D' Z D) D' e)
@@ -311,31 +369,40 @@ def source_band(model, *, additional_H, tolerance_A=.001, budget=128, **case):
     def witness(t):
         return rms(t, minimum/(1+t*s.upper)**2), t
 
-    queue = []
+    queue, settled = [], []
     best = max(witness(t) for t in (0., additional_H))
+
     def insert(a, b):
         nonlocal best
         peaks = np.clip(vertex, a, b)
         best = max(best, witness((a+b)/2))
-        heapq.heappush(queue, (-rms(peaks, omitted/(1+a*s.lower)**2), a, b))
+        tail = omitted/(1+a*s.lower)**2
+        upper = rms(peaks, tail)
+        # the interval's own resolution: its bound less the largest point value with the same tail
+        spread = upper - max(rms(t, tail) for t in (a, (a+b)/2, b))
+        heapq.heappush(queue, (-upper, a, b, spread))
 
     insert(0., additional_H)
-    while len(queue) < budget and -queue[0][0] > best[0]+tolerance_A:
-        _, a, b = heapq.heappop(queue)
+    while queue and -queue[0][0] > best[0]+tolerance_A:
+        item = heapq.heappop(queue)
+        _, a, b, spread = item
+        if spread <= tolerance_A/2:
+            settled.append(item)
+            continue
         mid = (a+b)/2
         if mid == a or mid == b:
-            insert(a, b)
-            break
+            raise ArithmeticError(f"source band search made no progress: an interval at float resolution "
+                                  f"still spans {spread:.3g} A")
         insert(a, mid)
         insert(mid, b)
-    hi = max(-queue[0][0], best[0])
+    hi = max([-x[0] for x in queue + settled] + [best[0]])
     return dict(worst_rms_A=[best[0], hi], witness_added_H=best[1],
                 omitted_cell_caps=model.get("omitted_cell_caps"),
-                intervals=len(queue), converged=hi-best[0] <= tolerance_A,
-                omitted_upper_A2=float(omitted), verified=False)
+                intervals=len(queue)+len(settled), converged=hi-best[0] <= tolerance_A,
+                truncation=float(omitted-minimum), omitted_upper_A2=float(omitted), verified=False)
 
 
-def envelope(model, scenarios, *, tolerance_A=.001, counts=(64, 256, 1024)):
+def envelope(model, scenarios, *, tolerance_A=TOLERANCE_A, count=HARMONICS_START):
     """Report controlling source RMS by evidence class without granting clearance.
 
     scenarios maps stable names to category, evidence, additional_H and
@@ -343,8 +410,8 @@ def envelope(model, scenarios, *, tolerance_A=.001, counts=(64, 256, 1024)):
     only to external RMS. A witness is a point, never a bound on other
     observables across the band.
     """
-    if not scenarios or not counts or any(type(i) is not int or not 1 <= i <= 4096 for i in counts):
-        raise ValueError("empty scenarios or invalid harmonic budgets")
+    if not scenarios or type(count) is not int or count < 1:
+        raise ValueError("empty scenarios or invalid harmonic count")
     rows = []
     for name, request in scenarios.items():
         category = request.get("category")
@@ -359,23 +426,16 @@ def envelope(model, scenarios, *, tolerance_A=.001, counts=(64, 256, 1024)):
             if limit is not None and not 0 < limit < math.inf:
                 raise ValueError("invalid source limit")
             inputs = request["case"]
-            for count in counts:
-                try:
-                    result = source_band(model, additional_H=request["additional_H"],
-                                         tolerance_A=tolerance_A, count=count, **inputs)
-                except _InsufficientHarmonics:
-                    if count != counts[-1]:
-                        continue
-                    raise
-                if result["converged"]:
-                    break
+            result, resolution = converge_harmonics(
+                lambda n: source_band(model, additional_H=request["additional_H"],
+                                      tolerance_A=tolerance_A, count=n, **inputs), count=count)
             lo, hi = result["worst_rms_A"]
             l = np.array(inputs["inductance_H"], dtype=float, copy=True)
             l[1, 1] += result["witness_added_H"]
-            witness = replay(model, **(inputs | {"inductance_H": l}), count=count)
+            witness = replay(model, **(inputs | {"inductance_H": l}), count=resolution["harmonics"])
             if witness["rms_A"][1][1] + 1e-9 < lo:
                 raise ArithmeticError("inconsistent source witness")
-            row.update(result, harmonics=count, source_limit_A=limit,
+            row.update(result, harmonics=resolution["harmonics"], resolution=resolution, source_limit_A=limit,
                        state=("unknown_limit" if limit is None else "over_limit" if lo > limit
                               else "unresolved" if hi > limit else "within_source_limit"),
                        witness_section_state=witness["state"],

@@ -34,21 +34,9 @@ def enrich(table, args, original):
             ) as exc:
                 row["span_band"] = {"state": "unsupported", "reason": str(exc)}
         try:
-            for count in (64, 256, 1024):
-                try:
-                    result = cycle_band.board_loss(
-                        table,
-                        additional_H=spec["additional_H"],
-                        count=count,
-                        **spec["case"],
-                    )
-                except cycle_supply._InsufficientHarmonics:
-                    if count == 1024:
-                        raise
-                    continue
-                if result["converged"]:
-                    break
-            row["loss_band"] = {k: v for k, v in result.items() if k != "witness"}
+            result, resolution = cycle_supply.converge_harmonics(
+                lambda n: cycle_band.board_loss(table, additional_H=spec["additional_H"], count=n, **spec["case"]))
+            row["loss_band"] = {k: v for k, v in result.items() if k != "witness"} | {"resolution": resolution}
         except (TypeError, ValueError, KeyError, ArithmeticError, RuntimeError) as exc:
             row["loss_band"] = {"state": "unsupported", "reason": str(exc)}
 
@@ -225,8 +213,8 @@ def matched(jobs, grids, review):
             table["buck"],
             job["op"]["f"],
         )
-        # Only topology and loss are frozen by this independent 512-term
-        # check. Keep every rating on the original cases used for all runs.
+        # Only topology and loss are frozen by this independent check (its own
+        # harmonic convergence). Keep every rating on the original cases used for all runs.
         for case in args.values():
             case.pop("branch_limits_A", None)
         frozen = cycle_band.thermal_cases(table, args)
