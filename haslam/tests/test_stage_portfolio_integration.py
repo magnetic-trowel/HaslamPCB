@@ -49,12 +49,26 @@ def test_case_citation_and_no_limits_are_accepted():
     assert er.job(r, 1, PLAN)["limits"] == {}
 
 
-def test_pick_is_least_loss_among_eligible_survivors():
-    scores = {k: dict.fromkeys(er.METRICS, 1.) for k in "012"}
-    scores["0"].update(export_conversion_loss_W=1.2, ac_parts_W=.01, edge_ripple_V=.01)
-    scores["1"].update(export_conversion_loss_W=1.0, ac_parts_W=.05)
-    scores["2"].update(export_conversion_loss_W=.5, ac_parts_W=.01)
-    assert er.pick(dict(frontier=["0", "1"], scores=scores)) == "1"   # "2" is gated out of the frontier
+def _scores(**rows):
+    out = {}
+    for name, values in rows.items():
+        out[name] = dict.fromkeys(er.METRICS, 1.)
+        out[name].update(values)
+    return out
+
+
+def test_limits_are_exceedance_objectives_not_gates():
+    scores = _scores(**{"0": dict(edge_ripple_V=.05, export_conversion_loss_W=1.2),
+                        "1": dict(edge_ripple_V=.30, export_conversion_loss_W=.8),     # over the limit, least loss
+                        "2": dict(edge_ripple_V=.30, export_conversion_loss_W=.9),     # beaten everywhere by "1"
+                        "3": dict(edge_ripple_V=.01, export_conversion_loss_W=.1)})    # unresolved coverage
+    result = dict(scores=scores, blocked={"3": ["unknown interface currents"]}, failures={"4": "ValueError: DRC"})
+    members, dominated, excluded = er.frontier(result, {"edge_ripple_V": .25})
+    assert members == ["0", "1"]
+    assert dominated == {"2": ["1"]}
+    assert excluded == {"3": ["unknown interface currents"], "4": ["ValueError: DRC"]}
+    assert er.exceedance(scores["1"], {"edge_ripple_V": .25})["edge_ripple_V"] == pytest.approx(.05)
+    assert er.exceedance(scores["0"], {"edge_ripple_V": .25}) == {"edge_ripple_V": 0.}
 
 
 def test_job_settings_come_from_the_engine_plan():
@@ -105,25 +119,50 @@ def test_complete_record_and_dedup(monkeypatch):
         stages.variant(primary, 2)
 
 
-def test_decision_and_output_binding(monkeypatch, tmp_path):
+def test_decision_returns_the_frontier_for_the_stage_picker(monkeypatch, tmp_path):
+    from haslam.stage import host_feeds
     facts = dict(V_in_V=12, V_out_V=5, I_out_A=1, f_sw_Hz=500000)
     (tmp_path/"input.haslam_intent.json").write_text(json.dumps({"facts":{"cells":{"cell:buck:U1":facts}}}))
     args = SimpleNamespace(board=tmp_path/"input.kicad_pcb", out=tmp_path/"out", stage_pick=True, no_physics=False,
                            no_judge=False, optimization=None, ground="auto", finish="negotiate", seed=1)
-    args.out.write_bytes(b"changed")
-    sha = hashlib.sha256(b"original").hexdigest()
     r = request()
-    m = dict(name="stage", anchor={}, parts={}, ports=[], lanes=[], vias=[], copper=[], zone_objects=[],
-             interface_complete=True, cells=[r["cell"]], alternatives=[dict(copper=[1])])
+    m = dict(name="stage", anchor={}, parts={}, ports=[], lanes=[], vias=[], copper=[0], zone_objects=[],
+             interface_complete=True, cells=[r["cell"]], alternatives=[dict(copper=[1]), dict(copper=[2])])
     modules = [m]
-    result = dict(frontier=[], diagnostic=["0"], failures={}, blocked={"0":["unknown"]})
-    monkeypatch.setattr(hosted, "compare", lambda *a:result)
+    result = dict(frontier=[], diagnostic=["0"], failures={}, blocked={"0": ["unknown"]})
+    monkeypatch.setattr(hosted, "compare", lambda *a: result)
     monkeypatch.setattr(er, "resolve", lambda *a: dict(PLAN, notes=[]))
     picked, d = er.choose(args, modules, r)
-    assert picked is modules and d["state"] == "blocked"
-    result.update(frontier=["1"], scores={"1":dict.fromkeys(er.METRICS, 1.)},
-                  candidates={"1":dict(replays=[dict(audit=dict(board_sha256=sha))])})
+    assert picked is modules and d["state"] == "blocked" and d["excluded"] == {"0": ["unknown"]}
+    sha = {k: hashlib.sha256(k.encode()).hexdigest() for k in "012"}
+    result.update(blocked={}, scores=_scores(**{"0": dict(edge_ripple_V=.3, export_conversion_loss_W=.5),
+                                                "1": dict(edge_ripple_V=.1, export_conversion_loss_W=.9),
+                                                "2": dict(edge_ripple_V=.2, export_conversion_loss_W=.9)}),
+                  candidates={k: dict(replays=[dict(audit=dict(board_sha256=sha[k]))]) for k in "012"})
     picked, d = er.choose(args, modules, r)
-    assert picked[0]["copper"] == [1] and d["state"] == "selected"
-    er.confirm(d, {}, args.out, picked)
-    assert d["state"] == "recheck_required" and not d["verified"]
+    assert d["state"] == "frontier" and "selected" not in d
+    assert [x["member"] for x in d["frontier"]] == ["0", "1"] and d["dominated"] == {"2": ["1"]}
+    assert d["frontier"][0]["exceeds"] == {"edge_ripple_V": pytest.approx(.22)}
+    assert d["frontier"][1]["exceeds"] == {"edge_ripple_V": pytest.approx(.02)}
+    assert d["frontier"][0]["loss_W"] == pytest.approx(1.5)
+    spec, = picked
+    assert len(spec["alternatives"]) == 1 and spec["variant"] == 0
+    assert [stages.variant(spec, k)["copper"] for k in (0, 1)] == [[0], [1]]
+    kept, off = er.choose(SimpleNamespace(**dict(vars(args), stage_pick=False)), modules, r)
+    assert kept is modules and off["state"] == "blocked" and "stage picker" in off["error"]
+
+    # confirm binds to whichever member the picker delivered
+    monkeypatch.setattr(host_feeds, "check_host", lambda *a: [])
+    delivered = [stages.variant(spec, 1)]
+    report = dict(stages=dict(pick=[dict(stage="stage", chosen=1)]), plane_audit=dict(hazards=[]))
+    args.out.write_bytes(b"1")
+    done = json.loads(json.dumps(d))
+    er.confirm(done, report, args.out, delivered)
+    assert done["state"] == "conditional" and done["chosen"] == "1"
+    args.out.write_bytes(b"changed")
+    done = json.loads(json.dumps(d))
+    er.confirm(done, report, args.out, delivered)
+    assert done["state"] == "recheck_required" and "compared routing" in done["error"] and not done["verified"]
+    done = json.loads(json.dumps(d))
+    er.confirm(done, dict(report, stages=dict(pick=[dict(stage="stage", chosen=0)])), args.out, delivered)
+    assert done["state"] == "recheck_required" and "disagree" in done["error"]

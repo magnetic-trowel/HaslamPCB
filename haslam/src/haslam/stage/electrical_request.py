@@ -13,10 +13,9 @@ from tempfile import mkdtemp
 # The front's objectives: every metric the comparison measures per alternative (worst case over cases, seeds, grids).
 METRICS = ("edge_ripple_V", "export_conversion_loss_W", "ac_parts_W", "capacitor_A", "barrel_rms_A",
            "export_junction_C", "ac_copper_W", "peak_ohm", "rms_V")
-# The decision currency, W of loss (the evaluator's 1 mW_eq/mW): the export's conversion loss (copper at the sheet
-# solve, bypass, converter packages, external ripple work) plus the capacitors' ESR loss of the harmonic currents,
-# which the export leaves out (it buffers the commutation port with an ideal capacitor). ac_copper_W is reported,
-# not added: the export already charges the commutation currents to the same copper.
+# Reported per frontier member (W of loss, the evaluator's 1 mW_eq/mW): the export's conversion loss plus the
+# capacitors' ESR loss of the harmonic currents, which the export leaves out (it buffers the commutation port with an
+# ideal capacitor). Data, not a decision rule: the stage picker decides among the members in the board context.
 LOSS = ("export_conversion_loss_W", "ac_parts_W")
 FIELDS = ("cell", "source", "load", "frequency_Hz", "cases", "evidence", "assumptions")
 OPTIONAL = ("limits",)
@@ -167,7 +166,8 @@ def job(r, seed, plan):
     from .broadband import TOL
     validate(r)
     f, h = r["frequency_Hz"], plan["harmonics"]
-    return dict(seeds=[seed], objectives=list(METRICS), limits=r.get("limits", {}), max_relative=TOL,
+    # Limits are not passed as gates: each becomes an exceedance objective in frontier().
+    return dict(seeds=[seed], objectives=list(METRICS), limits={}, max_relative=TOL,
                 extraction=dict(cells=[r["cell"]], source=r["source"], shares=plan["shares"], cap_ids=[],
                                 pitches=[plan["start_mm"], plan["start_mm"]/2], band=plan["band"], tol=TOL),
                 export=dict(feed=dict.fromkeys(r["source"], 1.), load=dict.fromkeys(r["load"], 1.),
@@ -182,19 +182,64 @@ def loss_W(score):
     return math.fsum(score[k] for k in LOSS)
 
 
-def pick(result):
-    """Among the eligible nondominated survivors (explicit limits and coverage gaps already gate the frontier),
-    the one with the least loss in W; ties by name."""
-    return min(result["frontier"], key=lambda k: (loss_W(result["scores"][k]), int(k)))
+def exceedance(score, limits):
+    """{metric: amount over its stated limit, in the metric's unit} for every stated limit (0 when within)."""
+    return {k: max(0., score[k]-bound) for k, bound in limits.items()}
+
+
+def frontier(result, limits):
+    """The nondominated set over every metric plus one exceedance objective per stated limit (all minimized).
+    A layout over a limit stays if nothing beats it everywhere; only a missing measurement excludes (a failed solve,
+    unresolved coverage), recorded with its reason. Returns (members, dominated, excluded): members in variant order,
+    dominated {name: [names that dominate it]}."""
+    blocked = result.get("blocked") or {}
+    excluded = {k: list(v) for k, v in blocked.items()}
+    excluded.update({k: [v] for k, v in (result.get("failures") or {}).items()})
+    points = {}
+    for name, score in (result.get("scores") or {}).items():
+        if name in excluded:
+            continue
+        over = exceedance(score, limits)
+        points[name] = [score[k] for k in METRICS] + [over[k] for k in sorted(limits)]
+
+    def beats(q, p):
+        return all(a <= b for a, b in zip(q, p)) and any(a < b for a, b in zip(q, p))
+    dominated = {n: sorted((m for m in points if beats(points[m], p)), key=int) for n, p in points.items()}
+    dominated = {n: by for n, by in dominated.items() if by}
+    members = sorted((n for n in points if n not in dominated), key=int)
+    return members, dominated, excluded
+
+
+def stage_spec(members, records):
+    """One stage spec whose layout variants are the frontier members, in the form stages.pick() probes (variant 0
+    the first member, alternatives the rest): a member that meets the portfolio contract (whole record, isolated
+    refill) goes as a whole portfolio record, so no measurement of another member is inherited."""
+    first, *rest = (dict(records[k]) for k in members)
+    primary = {k: v for k, v in first.items() if k != "alternatives"}
+    primary.update(variant=0, electrical_member=members[0])
+    alternatives = []
+    for name, record in zip(members[1:], rest):
+        record.pop("alternatives", None)
+        record.pop("variant", None)
+        record["electrical_member"] = name
+        if record.get("interface_complete") and record.get("verification") == "isolated_refill":
+            record["portfolio_record"] = True
+        alternatives.append(record)
+    primary["alternatives"] = alternatives
+    return primary
 
 
 def choose(args, modules, request):
+    """Compare every layout variant of the one stage module on routed hosts and return the module with its
+    nondominated variants (frontier()) as its layout alternatives, for the stage picker to choose among in the
+    board context. Nothing is selected here."""
     from haslam.elastic.stages import variant
-    from . import broadband, hosted, host_feeds
+    from . import broadband, hosted
     decision = dict(verified=False, state="blocked", evidence=request["evidence"],
                     assumptions=request["assumptions"])
     try:
-        require(args.stage_pick and not args.no_physics and not args.no_judge and not args.optimization
+        require(args.stage_pick, "the frontier members are chosen by the stage picker: keep stage picking on")
+        require(not args.no_physics and not args.no_judge and not args.optimization
                 and args.ground == "auto" and args.finish in ("negotiate", "negotiate+bridge"),
                 "require judged native routing and default ground and physics")
         require(modules and len(modules) == 1 and modules[0].get("cells") == [request["cell"]]
@@ -218,29 +263,41 @@ def choose(args, modules, request):
         seen = len(broadband.RESOLUTION)
         result = hosted.compare(args.board, choices, config, directory)
         decision["resolution"] = broadband.RESOLUTION[seen:]
-        decision.update({k: result[k] for k in ("scores","frontier","blocked","failures","diagnostic") if k in result})
-        if result["frontier"]:
-            key = pick(result)
-            trial = result["candidates"][key]["replays"][0]
-            chosen = host_feeds.tagged(choices[key][0])
-            decision.update(state="selected", selected=key, decided_by=list(LOSS),
-                            loss_W={k: loss_W(result["scores"][k]) for k in result["frontier"]},
-                            expected_sha256=trial["audit"]["board_sha256"])
-            return [chosen], decision
+        limits = request.get("limits", {})
+        members, dominated, excluded = frontier(result, limits)
+        scores = result.get("scores") or {}
+        decision.update(limits=limits, excluded=excluded, dominated=dominated, frontier=[
+            dict(member=k, metrics=scores[k], exceeds={m: x for m, x in exceedance(scores[k], limits).items() if x > 0},
+                 loss_W=loss_W(scores[k]),
+                 board_sha256=result["candidates"][k]["replays"][0]["audit"]["board_sha256"])
+            for k in members])
+        if members:
+            decision["state"] = "frontier"
+            return [stage_spec(members, {k: v[0] for k, v in choices.items()})], decision
     except Exception as exc:
         decision["error"] = f"{type(exc).__name__}: {exc}"
     return modules, decision
 
 
 def confirm(decision, report, out, modules):
-    """Never transfer measurements to a different final refill."""
+    """Bind the decision to the frontier member the stage picker delivered (the variant index of the placed module,
+    cross-checked with the run report's pick record). Measurements never transfer to a different final refill:
+    they describe the member's own compared routing, so a delivered board with other copper needs a recheck."""
     from .host_feeds import check_host
-    if decision.get("state") != "selected":
+    if decision.get("state") != "frontier":
         return
     try:
-        require(hashlib.sha256(Path(out).read_bytes()).hexdigest() == decision["expected_sha256"],
-                "delivered board changed after comparison")
+        spec, = modules
+        k = spec.get("variant", 0)
+        picked = [r for r in (report.get("stages") or {}).get("pick") or [] if r.get("stage") == spec["name"]]
+        require(not picked or picked[-1].get("chosen") == k, "pick report and delivered variant disagree")
+        require(0 <= k < len(decision["frontier"]), "delivered variant is not a frontier member")
+        member = decision["frontier"][k]
+        require(spec.get("electrical_member") == member["member"], "delivered layout is not the recorded member")
+        decision["chosen"] = member["member"]
         require(not check_host(report, modules) and not report["plane_audit"]["hazards"], "final audit failed")
+        require(hashlib.sha256(Path(out).read_bytes()).hexdigest() == member["board_sha256"],
+                "delivered refill differs from the member's compared routing")
         decision["state"] = "conditional"
     except Exception as exc:
-        decision.update(state="recheck_required", error=str(exc))
+        decision.update(state="recheck_required", error=f"{type(exc).__name__}: {exc}")
