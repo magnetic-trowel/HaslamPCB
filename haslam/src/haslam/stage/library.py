@@ -46,6 +46,7 @@ hardware-specific layouts in the repo).
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import hashlib
 import json
 import math
@@ -162,7 +163,7 @@ def _is_diode(fp):
 
 
 def anchor_of(cell):
-    return cell.get("controller") or (cell.get("switches") or {}).get("high")
+    return stage_anchor(cell)
 
 
 def member_roles(board, cell):
@@ -518,7 +519,7 @@ def extract(board, cell, source=None):
         schema=SCHEMA, source=src,
         controller=dict(part=pk or (f"discrete:{cell.get('class')}" if not cell.get("controller") else None),
                         ref=anc.ref, value=anc.value, lib_id=anc.lib_id, anchor="controller" if cell.get("controller")
-                        else "high_side", pinout=sig, pinout_class=pinout_class(sig)),
+                        else "high_side" if (cell.get("switches") or {}).get("high") else "low_side", pinout=sig, pinout_class=pinout_class(sig)),
         **{"class": cell.get("class")},
         integrated_switches=bool(cell.get("integrated_switches")),
         stackup=dict(n_copper=len(cu), source=getattr(board.stackup, "source", None),

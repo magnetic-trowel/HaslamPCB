@@ -38,6 +38,7 @@ inside or the window is the board; pitches and sizes are compute bounds (W0, H0,
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import math
 
 from haslam.board import transform
@@ -73,7 +74,7 @@ def movable(board, cell, info, bootstrap=False, driven=False):
     (haslam.stage.cells role "bootstrap"). driven=True: also a switch the anchor drives (is_driven: a controller with
     external switches), whose place is at the anchor's drive pins (role "driven")."""
     nets = set(info["nets"]) | {""}
-    anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
+    anchor = stage_anchor(cell)
     out = []
     for fp in info["fps"]:
         if fp.uuid == anchor or fp.locked or fp.edge_cuts:       # anchored: locked, or part of the board's outline
@@ -95,7 +96,7 @@ def is_driven(board, cell, info, fp):
     is on a net of the anchor's (its gate, a Kelvin source: the anchor drives it). The anchor is then a controller
     outside the hot loop and this part is where the loop's switch-node and input pins are."""
     sw = cell.get("switches") or {}
-    anchor = cell.get("controller") or sw.get("high")
+    anchor = stage_anchor(cell)
     if fp.uuid == anchor or fp.uuid not in set(v for v in sw.values() if v):
         return False
     a = next((f for f in board.footprints if f.uuid == anchor), None)
@@ -111,7 +112,7 @@ def is_bootstrap(board, cell, info, fp):
     (the circuit says so: haslam.circuit.structures bootstrap_cap; no part numbers)."""
     if fp.uuid != cell.get("bootstrap_cap") or cell.get("bootstrap_r") or len(fp.pads) != 2:
         return False
-    anchor = cell.get("controller") or (cell.get("switches") or {}).get("high")
+    anchor = stage_anchor(cell)
     a = next((f for f in board.footprints if f.uuid == anchor), None)
     if a is None:
         return False
@@ -198,6 +199,10 @@ class _RuleBook:
                     self.rb = R.build(copper, settings, ncs, set(board.nets))
             except Exception:  # noqa: BLE001 (no rule engine: net-class clearances, haslam.stage.copper)
                 self.rb = None
+            if self.rb is not None:
+                from dataclasses import replace
+                self.rb = replace(self.rb, rules=[replace(rule, condition=R.fold_memberships(rule.condition))
+                                                   for rule in self.rb.rules])
             self.custom = bool(self.rb is not None and any(x.source == "custom" for x in self.rb.rules))
         self.mask_layer = "F.Mask" if layer.startswith("F.") else "B.Mask"
         self.web = float(getattr(r, "mask_min_width", 0.0) or 0.0) if r else 0.0
@@ -275,7 +280,7 @@ class _RuleBook:
 class Scene:
     """Obstacles and net targets for placing the movable members of one stage."""
 
-    def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="warn", margin=None):
+    def __init__(self, board, cell, info, members, clearance=None, fills=None, via_in_pad="forbid", margin=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep

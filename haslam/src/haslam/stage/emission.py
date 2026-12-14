@@ -39,6 +39,7 @@ Opt-in research code: nothing in haslam calls it until a gate decides (stage_* r
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import math
 import re
 
@@ -382,7 +383,7 @@ def rule_keepouts(board, cell, rules=RULES, report=None):
     gnd, sw = cell.get("gnd"), cell.get("sw")
     vin = cell.get("vin") or cell.get("rail")
     ind = by.get(cell.get("inductor"))
-    anchor = by.get(cell.get("controller")) or by.get((cell.get("switches") or {}).get("high")) or ind
+    anchor = by.get(stage_anchor(cell)) or ind
     stage_layer = _layer_of(anchor) if anchor else "F.Cu"
 
     if "no_gnd_under_inductor" in P:
@@ -521,7 +522,7 @@ def solid_return_under_loop(board, cell, fills=None, margin=0.5):
     by = _by_uuid(b)
     R = hot_loop_region(b, cell, margin)
     gnd = cell.get("gnd")
-    anchor = by.get(cell.get("controller")) or by.get((cell.get("switches") or {}).get("high"))
+    anchor = by.get(stage_anchor(cell))
     if R is None or not gnd or anchor is None:
         return dict(status="skipped", why="no loop pads, ground net or switch")
     L = reference_layer(b, _layer_of(anchor))

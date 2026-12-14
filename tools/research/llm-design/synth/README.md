@@ -3,6 +3,8 @@
 See the [USB LED example and power policies](examples/usb-led/README.md) when writing a new board.
 Select cost or efficiency, set rail and return loads, and decide where stitching and via arrays are allowed.
 
+Before layout, answer the [exposed-pad review](../../../../docs/topics/architecture/stage-connectivity.md#package-review-before-layout). Inspect the exact package PDF, then record each decision with `d.haslam.exposed_pad(ref, pad, net, decision="forbid")` or supply documented evidence for a local exception. Check both fabrication and assembly support.
+
 `haslamsynth` is the front of the pipeline. A person describes a product, an LLM writes
 `designs/<slug>/design.py`, and `haslamsynth build` turns it into:
 

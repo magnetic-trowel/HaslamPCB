@@ -575,6 +575,20 @@ def compile_spec(spec, summary):
               "provenance": dict(spec_schema=spec.get("schema"), purpose=spec.get("purpose"), rejected=S.rejected,
                                  note="board spec written by a model from board_summary.py; limits from the spec, rates the "
                                       "benchmark's own, identical on every board; GNSS/Wi-Fi bands above ~300 MHz are not computable")}
+    from haslam.stage.assembly import validate
+    review = summary.get("assembly_review") or {}
+    if review or "exposed_pads" in asm:
+        checked,errors = validate(asm.get("exposed_pads"),review.get("parts",[]))
+        S.rejected.extend(errors)
+        intent["knobs"] = {"stage":{"exposed_pads":checked}}
+        answered = {(e["ref"],e["pad"]) for e in checked}
+        intent["provenance"]["pending_exposed_pads"] = [
+            dict(ref=p["ref"], pad=v["pad"], net=v["net"])
+            for p in review.get("parts",[]) for v in p.get("evidence",[])
+            if (p["ref"],v["pad"]) not in answered]
+        intent["provenance"]["pending_package_reviews"] = [
+            p["ref"] for p in review.get("parts",[]) if not any(ref==p["ref"] for ref,_ in answered)
+            or any((p["ref"],v["pad"]) not in answered for v in p.get("evidence",[]))]
     op["provenance"] = dict(why=opwhy, rejected=S.rejected)
     return intent, op
 

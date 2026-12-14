@@ -122,3 +122,21 @@ def test_v_in_transient_sets_the_overshoot_room_not_the_corners():
     with pytest.raises(DesignError):
         d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=(7.4, 50), v_out=5, i_out=1, why="x",
                     v_in_transient=40)
+
+
+def test_electrical_package_for_host():
+    pytest.importorskip("haslam.stage.electrical_request")
+    d, _, _ = design()
+    envelope = dict(source=["J1.1", "J1.2"], load=["J2.1", "J2.2"], limits={"capacitor_A": 1.},
+                    evidence="Test envelope", assumptions=["Source model"],
+                    cases=dict(nominal=dict(source_ohm=.02, source_H=1e-8, cap_scale={"C1": .7})))
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=1, why="test",
+                f_sw_Hz=500000, electrical=envelope, t_i_s=4e-9)
+    d.finalize()
+    doc, problems = d.haslam.document()
+    assert not [p for p in problems if "haslam rejects" in p]
+    assert doc["facts"]["cells"]["cell:buck:U1"]["t_i_s"] == 4e-9
+    assert doc["facts"]["cells"]["cell:buck:U1"]["I_out_A"] == [1., 1., 1.]
+    assert doc["knobs"]["stage"]["electrical"] == dict(envelope, frequency_Hz=500000, cell="cell:buck:U1")
+    with pytest.raises(ValueError):
+        d.haslam.stage_electrical(doc["knobs"]["stage"]["electrical"])

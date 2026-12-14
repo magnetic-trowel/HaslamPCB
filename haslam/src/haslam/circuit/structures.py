@@ -704,6 +704,23 @@ def _cell_ground(b: _B, ctrl, other_hint=None):
     return other_hint or b.r.gnd
 
 
+def _return_resistors(b, node, ground):
+    """A source sense resistor may exceed 200 mΩ at modest current.
+    Accept that case only on a dedicated source node with a single resistive
+    return. Never infer a current path from an arbitrary pull-down on a bus.
+    """
+    pins = b.nl.pins(node)
+    refs = {p.ref for p in pins}
+    resistors = {r for r in refs if b.k(r) == 'resistor' and b.nl.other_net(b.nl.parts[r], node) == ground}
+    source = {p.ref for p in pins if b.k(p.ref) == 'transistor' and p.fn in ('S', 'E')}
+    discrete = len(resistors) == 1 and len(source) == 1 and all(
+        r in source or r in resistors or b.k(r) in ('connector', 'testpoint') for r in refs)
+    for r in resistors:
+        ohms = V.resistance(b.nl.parts[r].value)
+        if b.sub(r) == 'shunt' or (ohms is not None and 0 <= ohms and (discrete or ohms <= 0.2)):
+            yield r
+
+
 def _converter(b: _B, L, lpart, swn, other):
     nv = b.nl.nets[swn]
     evs = [ev('topology', f"power inductor {L} ({lpart.value}) between '{b.short(swn)}' and '{b.short(other)}'", MODERATE)]
@@ -729,7 +746,9 @@ def _converter(b: _B, L, lpart, swn, other):
                     for p in b.nl.pins(gate):
                         if b.k(p.ref) == 'resistor':
                             o = b.nl.other_net(b.nl.parts[p.ref], gate)
-                            drv += [x.ref for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')] if o else []
+                            # A pull resistor to a supply or return says nothing about the gate driver.
+                            if o and o not in b.g and o not in b.r.rails:
+                                drv += [x.ref for x in b.nl.pins(o) if b.k(x.ref) in ('ic', 'module')]
                 if drv:
                     ctrl = drv[0]
                     evs.append(ev('topology', f"{ctrl} drives the gate of {q}", WEAK))
@@ -741,8 +760,7 @@ def _converter(b: _B, L, lpart, swn, other):
         gate, o = fet_terminals(b, q, swn)
         if o is None:
             continue
-        if o in b.g or (o not in b.r.rails and any(b.k(p.ref) == 'resistor' and (V.resistance(b.nl.parts[p.ref].value) or 1) <= 0.2
-                                                   for p in b.nl.pins(o))):
+        if o in b.g or (o not in b.r.rails and any(next(_return_resistors(b, o, g), None) for g in b.g)):
             ls, ls_ret = q, o
         elif o != other and (o in b.r.rails or b.r.caps_to.get(o)):
             hs, hs_rail = q, o
@@ -838,7 +856,13 @@ def _converter(b: _B, L, lpart, swn, other):
     if margin < 1.0:
         evs.append(ev('derived', f"buck {sb:g} vs boost {sbo:g}: topology ambiguous", -1.5))
     if kind == 'buck':
-        rail = vin_pins[0].net if vin_pins else hs_rail
+        # Gate-drive bias need not be the supply switched by the high-side device.
+        if not hs and ls and ctrl and not b.pads(ctrl, swn):
+            b.unsupported_switches = getattr(b, 'unsupported_switches', [])
+            b.unsupported_switches.append(dict(inductor=L, switch=swn, driver=ctrl,
+                                               reason='no high-side path from driver supply to switch node'))
+            return None
+        rail = hs_rail if hs and hs_rail != other else (vin_pins[0].net if vin_pins else hs_rail)
         out = other
     else:
         rail = d_boost[1] if d_boost else (next((p.net for p in out_pins if p.net != other), None)
@@ -901,6 +925,14 @@ def _converter(b: _B, L, lpart, swn, other):
         elif ctrl:
             loop.append([ctrl, b.supply_pads(ctrl, rail)])
             loop.append([ctrl, sorted({p.number for p in _gnd_pins(b, ctrl, suffix)}, key=_natkey)])
+    # Include the actual source-to-return conductor on discrete low sides.
+    # Dropping it can make isolation reinterpret a gate driver as the switch.
+    if ls and ls_ret and ls_ret != gnd and gnd:
+        shunts = set(_return_resistors(b, ls_ret, gnd))
+        if len(shunts) == 1:
+            sh = next(iter(shunts))
+            series_shunt.append(sh)
+            loop += [[sh, b.pad_sel(sh, ls_ret)], [sh, b.pad_sel(sh, gnd)]]
     if hf:
         loop.append([hf, b.cap_pad(hf, gnd if gnd in b.nl.parts[hf].nets else min(b.nl.parts[hf].nets - {rail}))])
     core = loop[1:-1] if hf else loop
@@ -1543,6 +1575,11 @@ def allocate_caps(b: _B, cells, groups):
             big = math.log10(far[c] / med) if far[c] and med else 0.0
             for j, (typ, x, anchor) in enumerate(lst):
                 if typ == 'cell':
+                    # A different ground symbol cannot carry the local commutation
+                    # current, even if both grounds join elsewhere on the board.
+                    if not isinstance(rail, tuple) and x.get('cap_gnd') and x['cap_gnd'] not in b.nl.parts[c].nets:
+                        S[(c, j)] = None
+                        continue
                     if hf_spare:
                         v = CELL_BASE + (0.5 if vcls[c] in ('hf', 'mid') else 0.3)
                     else:
@@ -1634,7 +1671,10 @@ def allocate_caps(b: _B, cells, groups):
                     x['caps'], x['caps_p'], x['quota_caps'] = [c], {c: 0.5}, [c]
             if typ == 'cell' and not x['caps']:
                 # more converters than capacitors: borrow the best-scoring one, flagged as shared
-                c = max(caps, key=lambda c: S[(c, j)] if S[(c, j)] is not None else -99.0)
+                eligible = [c for c in caps if S[(c, j)] is not None]
+                if not eligible:
+                    continue
+                c = max(eligible, key=lambda c: S[(c, j)])
                 x['caps'] = [c]
                 x['caps_p'] = {c: 0.0}
                 x['cap_shared'] = True
@@ -2638,8 +2678,21 @@ def find_structures(nl: Netlist, roles: Roles) -> dict:
     for g in groups:
         if g['function'] in ('converter_output', 'converter_input') and g.get('caps') and g.get('cell') in by_id:
             by_id[g['cell']]['output_caps' if g['function'] == 'converter_output' else 'input_caps'] = sorted(g['caps'], key=_refkey)
+    # The initial far-side filter list is a topology guess. If no bulk filter was
+    # allocated, never keep another load's assigned bypass in that fallback list.
+    bypass = {cap for g in groups if g['function'] not in ('converter_input', 'converter_output')
+              for cap in g.get('caps', ())}
+    reserved = {cap for cell in cells for cap in cell.get('caps', [])}
+    filters = {cap: g['cell'] for g in groups if g['function'] in ('converter_input', 'converter_output')
+               for cap in g.get('caps', ())}
+    for cell in cells:
+        for field in ('output_caps', 'input_caps'):
+            if field in cell:
+                cell[field] = [cap for cap in cell[field] if cap not in bypass and cap not in reserved
+                               and filters.get(cap, cell['id']) == cell['id']
+                               and (cell.get('cap_gnd') not in b.g or cell['cap_gnd'] in b.nl.parts[cap].nets)]
     _finish_cells(b, cells)
-    st = {'commutation_cells': cells}
+    st = {'commutation_cells': cells, 'unsupported_switches': getattr(b, 'unsupported_switches', [])}
     st['decaps'] = decaps(b, groups)
     st['rail_groups'] = rail_groups(b, groups, st['decaps'])
     st['uncovered'] = [{'ic': r, 'rail': n, 'pins': k} for r, n, k in getattr(b, 'uncovered', [])]

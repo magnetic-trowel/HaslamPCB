@@ -152,3 +152,35 @@ def test_requested_is_opt_in_per_relation():
     d.place.far(r2, r1, "close", req="REQ-1")
     rows = [r for r in d.place.relations if r["kind"] == "far"]
     assert [bool(r.get("requested")) for r in rows] == [False, True]
+
+
+def test_pre_layout_package_prompt_and_scoped_decision():
+    import pytest
+    pytest.importorskip("haslam.stage.assembly")
+    d = _design()
+    d.haslam.cell("U1", "buck", why="design point")
+    warning, = d.haslam.package_questions()
+    assert "PDF" in warning[1] and "assembler" in warning[1]
+    d.haslam.exposed_pad("U1", "2", "GND", decision="forbid")
+    assert not list(d.haslam.package_questions())
+    doc, errors = d.haslam.document()
+    assert not errors
+    entry, = doc["knobs"]["stage"]["exposed_pads"]
+    assert entry["value"] == "BUCK1" and entry["pad"] == "2" and entry["net"] == "GND"
+    d.haslam.exposed_pad("U1", "3", "GND", decision="allow")
+    doc, errors = d.haslam.document()
+    assert errors and not doc["knobs"]["stage"]["exposed_pads"]
+
+
+def test_split_exposed_pad_review_stays_open_for_switch():
+    d = Design("split")
+    part = PartDef(mpn="SPLIT", footprint="Example:Split",
+                   pins=[PinDef("25", "E_GND"), PinDef("26", "E_SW")])
+    d.block("converter").add(part, ref="U1")
+    warning, = d.haslam.package_questions()
+    assert "Check pads 25, 26." in warning[1]
+    d.haslam.exposed_pad("U1", 25, "GND", decision="forbid")
+    warning, = d.haslam.package_questions()
+    assert "Check pads 26." in warning[1]
+    d.haslam.exposed_pad("U1", 26, "SW", decision="forbid")
+    assert not list(d.haslam.package_questions())

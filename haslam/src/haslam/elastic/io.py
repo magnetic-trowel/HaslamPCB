@@ -41,6 +41,7 @@ import copy
 import dataclasses
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -286,6 +287,7 @@ def _module_body(m, parts, copper_names, notes, net_refs=None):
     b = Body(name, tuple(poses), pads, outline, copper=cu, part_poses=poses,
              angles=tuple(float(a) for a in ang) if ang else None, both_sides=both)
     b.module_vias = vias         # model.Copper has no drill: the writer reads the vias' sizes from here
+    b.module_zones = m.get("zone_objects")     # checked outlines; b.copper models their actual fill
     if m.get("ports") or m.get("keep") or m.get("cells"):
         from . import stages
         stages.attach(b, m, copper_names, notes, net_refs=net_refs)
@@ -368,6 +370,7 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
 
     bodies = []
     taken = set()
+    rejected = []
     specs = _load_modules(modules)
     net_refs = {}                 # net -> the parts with a pad on it (a stage module's interface: haslam.elastic.stages)
     if specs:
@@ -377,10 +380,35 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                     net_refs.setdefault(p.net, set()).add(r)
     for m in specs:
         avail = {r: plain[r] for r in (m.get("parts") or {}) if r in plain and r not in taken}
+        if m.get("interface_complete") and set(avail) != set(m.get("parts") or {}):
+            absent = sorted(set(m["parts"]) - set(avail))
+            rejected.append(dict(name=m.get("name"), cells=m.get("cells"), missing_parts=absent))
+            notes.append(f"stage {m.get('name')}: released, absent or claimed parts {absent}")
+            continue
         mb = _module_body(m, avail, copper, notes, net_refs=net_refs)
         if not mb.refs:
             notes.append(f"module {mb.name}: no parts; skipped")
             continue
+        info = getattr(mb, "stage", None) or {}
+        missing = (info.get("interface") or {}).get("missing")
+        if missing and m.get("escape_hint"):
+            unhinted = _module_body(dict(m, escape_hint=None), avail, copper, [], net_refs=net_refs)
+            if not unhinted.stage["interface"]["missing"]:
+                mb = unhinted
+                missing = []
+                notes.append(f"stage {mb.name}: kept the complete interface without escape hints")
+        if missing:
+            rejected.append(dict(name=mb.name, cells=info["cells"], missing=missing, fallback=info.get("fallback")))
+            notes.append(f"stage {mb.name}: released to ordinary placement; missing exits for {', '.join(missing)}")
+            continue
+        if info:
+            from haslam.stage.assembly import permissions, violations
+            policy = permissions(board,path,_intent_doc(intent))
+            lands = [(p.ref,p.number,p.net,p.shape) for p in mb.pads if not p.port and not p.drill]
+            if violations(policy,lands,mb.module_vias or []):
+                rejected.append(dict(name=mb.name, cells=info["cells"], unauthorized_via_in_pad=True))
+                notes.append(f"stage {mb.name}: released, via-in-pad requires explicit authorization")
+                continue
         held = sorted(locked & set(mb.refs))
         if held:
             # an anchored part may not move, so its module may not either: pinned where that part sits, or, when
@@ -450,6 +478,11 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
             ns = nets[name]
             ns.width = max(width, power.target(ns))
 
+    if os.environ.get("HASLAM_STAGE_WIDTHS") == "1":
+        from haslam.stage import host_widths, options
+        facts = options.operating_facts(Path(path)) if intent is None else _intent_doc(intent)
+        host_widths.apply(board, brief, facts, nets, notes, power.target)
+
     single = sorted(n for n, s in nets.items() if len(s.pins) < 2)
     if single:
         notes.append(f"{len(single)} nets with one pad (kept, nothing to route): {', '.join(single[:4])}"
@@ -510,12 +543,25 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                min_clearance=float(rules.clearance) if rules and rules.clearance else 0.15,
                min_width=track_min, keepouts=keepouts, source=path,
                uuids={r: uuids[r] for b in bodies for r in b.refs if r in uuids})
+    if os.environ.get("HASLAM_STAGE_MARGIN") == "project":
+        from .launch import margin_walls
+        d.margin_walls = margin_walls(path, d.edge_clearance)
+        from shapely import STRtree
+        d.margin_index = STRtree(d.margin_walls)
+        for wall in d.margin_walls:
+            d.keepouts.append((wall, tuple(copper), {"tracks", "vias", "pours"}))
     d.notes = notes
+    d.stage_rejections = rejected
     d.brief = brief
     d.pours = pours
     d.pour_rules = pour_rules
     d.pad_currents = pad_currents
     d.power_policy = policy
+    from haslam.stage.assembly import permissions
+    from haslam.stage.options import _intent_knob
+    doc = _intent_doc(intent)
+    if os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1" or _intent_knob(path,doc,"stage") is not None:
+        d.stage_pad_permissions = permissions(board,path,doc)
     if board.stackup:
         d.board_thickness = board.stackup.thickness
     for n in specs:
@@ -843,6 +889,10 @@ def _slot_place(design, body, pi, ns, taken):
     # (filled via-in-pad on small lands stays opt-in in the router's policy).
     allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", True))
                     and not policy.get("price_per_via_in_pad"))
+    if hasattr(design,"stage_pad_permissions") and design.stage_pad_permissions is not True:
+        from haslam.stage.assembly import accepts
+        rule = (design.stage_pad_permissions or {}).get((pad.ref,pad.number,pad.net))
+        allow_inside = allow_inside and rule and accepts(rule,size,drill)
     if allow_inside and pad.shape.area > 4 * math.pi * r * r and pad.shape.buffer(-(r + SLOT_GAP)).contains(pc) and all(
             float(np.hypot(*(c - t))) >= max(size, drill + h2h) for t in taken):
         return (float(c[0]), float(c[1])), size, drill, 0.0
@@ -1121,7 +1171,17 @@ def _write(design, drawn, dst, src=None) -> dict:
             L = design.flip_layer(layer) if b.side == "B" else layer
             if net in known and L in copper:
                 tracks.append((net, L, float(w), (float(ax), float(ay)), (float(bx), float(by)), W.new_uuid(), False))
-        if len(b.copper) > len(skip):
+        module_zones = getattr(b, "module_zones", None)
+        if module_zones is not None:
+            all_vias += _module_vias(design, b)
+            for k, z in enumerate(module_zones):
+                L = design.flip_layer(z["layer"]) if b.side == "B" else z["layer"]
+                if z["net"] not in known or L not in copper:
+                    continue
+                rings = [b.to_board(ring).tolist() for ring in [z["outline"], *z.get("holes", [])]]
+                zones.append((z["net"], L, rings, f"elastic:{b.name}:{k}", MODULE_ZONE_PRIORITY + (z["priority"] or 0),
+                              z["min_thickness"], {"connect": z["connect"], "clearance": z["clearance"]}))
+        elif len(b.copper) > len(skip):
             all_vias += _module_vias(design, b)
             for k, c in enumerate(b.copper):
                 if ALL in c.layers or k in skip:
@@ -1161,7 +1221,13 @@ def _write(design, drawn, dst, src=None) -> dict:
     if post is not None:
         hazards.append(dict(code="ground_post_write", message=f"{post(dst)} zones edited"))
     _copy_project(src, dst)
-    return dict(moved=int(rep.get("moved", len(poses))), tracks=len(tracks) - n_straps, vias=len(vias) - n_slot_vias,
+    thermal_ids = {uid for body in design.bodies
+                   for uid in (getattr(body, "stage", None) or {}).get("thermal_pad_ids", [])}
+    tagged = []
+    if thermal_ids:
+        from haslam.stage.heatsinks import apply_ids
+        tagged = apply_ids(dst, thermal_ids)
+    return dict(thermal_pad_ids=tagged, moved=int(rep.get("moved", len(poses))), tracks=len(tracks) - n_straps, vias=len(vias) - n_slot_vias,
                 zones=len(zones), ground_vias=n_slot_vias, straps=n_straps, writer=rep.get("writer", ""),
                 hazards=hazards, skipped=skipped)
 
@@ -1354,7 +1420,10 @@ def parse_report(rep, design=None, plane_nets=None):
     n_clear = sum(n for t, n in counts.items() if t in CLEARANCE_KINDS)
     summary = dict(signal_unconnected=len(unconnected) - n_plane, plane_unconnected=n_plane, clearance=n_clear,
                    other=sum(counts.values()) - n_clear)
+    warnings = Counter(v.get("type") or "unknown" for v in rep.get("violations") or []
+                       if v.get("severity") == "warning")
     return dict(unconnected=unconnected, errors=errs, counts=dict(counts), pushes=pushes, summary=summary,
+                warnings_by_type=dict(warnings),
                 starved=starved, unconnected_count=rep.get("unconnected_count", len(unconnected)))
 
 

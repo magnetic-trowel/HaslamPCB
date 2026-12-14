@@ -65,8 +65,32 @@ def _physical(L, R):
     return L_MIN_H < L < 1e-6 and R_MIN_OHM < R < 100
 
 
+def _input_loop(bd, st, brief):
+    """Packaged converter, accessible capacitor loop only. Never invent an SW terminal."""
+    from .sources import need
+    if not st.get("integrated_inductor") or st.get("sw") or not st.get("caps"):
+        return None
+    ref = brief["parts"].get(st.get("controller"), {}).get("ref")
+    rail, gnd = st.get("rail"), st.get("gnd")
+    if not ref or not rail or not gnd or rail == gnd:
+        return None
+    def contact(net):
+        pins = {p for p in bd.pads_of.get(net, ()) if p.rsplit(".",1)[0] == ref}
+        return next(iter(pins)) if len(pins) == 1 else None
+    a, b = contact(rail), contact(gnd)
+    if not a or not b:
+        return None
+    sid, ex = st["id"], st["excite"]
+    I, V = need(ex, "I", sid), need(ex, "V", sid)
+    t = need(ex, "t_sw_ns", sid)*1e-9
+    return bd.circuit.src(f"cell:{sid}", rail, gnd, pa=a, pb=b, kind="cell", cell=sid,
+                          I=I, V=V, t_sw=t, didt=I/t, f_e=1/(math.pi*t),
+                          f_sw=need(ex, "f_sw_Hz", sid), cls=st["class"], sw=None, bus=rail, gnd=gnd,
+                          scope="external_input_loop")
+
+
 def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max_cells=MAX_CELLS, log=print, only=None,
-                engine=None, strip_pitch=STRIP_PITCH, warm=None, fills=None):
+                engine=None, strip_pitch=STRIP_PITCH, warm=None, fills=None, module_inputs=False):
     """One row per switching cell of the board at `path` (see the module doc); `only`: the cell ids (brief
     structure ids) to quote, the others left out (haslam.route.hotloop.clear quotes one cell at a time). engine: raster
     or strips (default HASLAM_CELL_QUOTE, else raster). warm (raster): a dict kept by the caller across quotes of one
@@ -96,6 +120,13 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     brief = B.build(b)
     bd = M.build(b, brief)
     srcs = S.add_all(bd, brief, intent=intent)
+    if module_inputs:
+        present = {s.meta.get("cell") for s in srcs}
+        for st in brief["structures"]:
+            if st["kind"] == "commutation_cell" and st["id"] not in present:
+                source = _input_loop(bd, st, brief)
+                if source:
+                    srcs.append(source)
     cells = [s for s in srcs if s.kind == "cell" and (only is None or s.meta.get("cell") in set(only))]
     if not cells:
         return []
@@ -116,6 +147,8 @@ def quote_cells(path, intent=None, pitch=PITCH, nsub=2, skin=True, drc=None, max
     for s in cells:
         t1 = time.time()
         row = dict(source=s.name, cell=s.meta.get("cell"))
+        if s.meta.get("scope"):
+            row["scope"] = s.meta["scope"]
         if s.name in open_cells:
             rows.append(dict(row, state="open", why=open_cells[s.name]))
             continue

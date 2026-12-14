@@ -32,6 +32,7 @@ is the only judge of which candidate is kept (PST principle 2). Opt-in research 
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import math
 import os
 from pathlib import Path
@@ -65,7 +66,7 @@ def stage_info(board, cell):
     for u in members:
         if u in by and by[u] not in fps:
             fps.append(by[u])
-    anchor = by.get(cell.get("controller")) or by.get(sw.get("high")) or fps[0]
+    anchor = by.get(stage_anchor(cell)) or fps[0]
     layer = _layer_of(anchor, len(board.stackup.copper) if board.stackup else 2)
     nets = [n for n in (cell.get("vin") or cell.get("rail"), cell.get("sw"), cell.get("gnd"), cell.get("vout")) if n]
     terms, loop = [], []
@@ -1273,11 +1274,11 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
 
 import contextvars
 
-_VIP = contextvars.ContextVar("stage_via_in_pad", default="warn")    # set by synthesize (haslam.stage.options)
+_VIP = contextvars.ContextVar("stage_via_in_pad", default="forbid")    # set by synthesize (haslam.stage.options)
 
 
 def vias_in_pads(board, nets=None):
-    """[(ref.pad, net, x, y)] of vias (of `nets`, else any) whose hole lies inside an SMD pad of the via's own net."""
+    """[(ref.pad, net, x, y)] of vias (of `nets`, else any) whose drill touches an SMD pad of the via's own net."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
     out = []
@@ -1289,7 +1290,7 @@ def vias_in_pads(board, nets=None):
         for fp, p in pads:
             if p.net == v.net and any(L in (p.layers or []) for L in ("F.Cu", "B.Cu")):
                 L = "F.Cu" if "F.Cu" in p.layers else "B.Cu"
-                if pad_poly(fp, p, L).contains(pt):
+                if pad_poly(fp, p, L).distance(pt) <= v.drill / 2:
                     out.append((f"{fp.ref}.{p.number}", v.net, round(v.x, 3), round(v.y, 3)))
                     break
     return out
@@ -1818,9 +1819,9 @@ def thermal_pads(board, cell, info):
 
 
 def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, parts, taken=(), check=None,
-                 mode="warn", grid=0.05):
+                 mode="forbid", grid=0.05):
     """Up to `n_total` thermal vias for the thermal pads (thermal_pads), shared round-robin, largest pad first: in
-    the pad (via in pad: mode "warn" or "allow"), or with mode "forbid" in a ring in the pad net's pour around it;
+    the pad (via in pad: mode "allow"), or with mode "forbid" in a ring in the pad net's pour around it;
     each one's pad inside a fill polygon of the pad's net on another layer (the plane it carries the heat to),
     passing `check(net)` (ViaCheck), spaced by the board's hole-to-hole from the same net's vias and by via_pitch
     from other nets' vias in `taken` [(net, x, y)]. Returns [(net, x, y, "REF.pad")], nearest the pad's centre
@@ -1842,7 +1843,7 @@ def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, par
         if plane.is_empty:
             continue
         c = g.centroid
-        if mode == "forbid":
+        if mode != "allow":
             pour = parts.get(p.net)
             if pour is None or pour.is_empty:
                 continue
@@ -1972,6 +1973,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                tuple(sorted(eo.get("held") or ())) if eo.get("held") is not None else None,
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
                tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())), bool(eo.get("soft_off")),
+               tuple((n, tuple(d)) for n, d in sorted((eo.get("approach") or {}).items())),
                tuple((lay, g.wkb) for lay, g in ex_))
         if _CHAN.get("key") != key:
             _CHAN.clear()
@@ -1980,7 +1982,8 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                                           currents=eo.get("currents"), victims=eo.get("victims"),
                                                           price_nets=eo.get("price_nets") or (),
                                                           soft=eo.get("soft") or (),
-                                                          skip=eo.get("soft") if eo.get("soft_off") else ()))
+                                                          skip=eo.get("soft") if eo.get("soft_off") else (),
+                                                          approach=eo.get("approach")))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
@@ -2492,9 +2495,9 @@ def _merge_keepouts(*ks):
 
 def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
     """synthesize_stage(...) with the design's via-in-pad option (haslam.stage.options): "forbid" keeps every stage
-    via out of SMD pads; the record lists the stage's vias in pads ("via_in_pad") and, under "warn", "warnings"."""
+    via out of SMD pads; the record lists the stage's vias in pads ("via_in_pad") and the fabrication policy."""
     from haslam.stage.options import via_in_pad as _opt
-    mode = via_in_pad or _opt(src)
+    mode = _opt(src) if via_in_pad is None else ("allow" if via_in_pad == "allow" else "forbid")
     tok = _VIP.set(mode)
     try:
         rec = synthesize_stage(src, dst, cell, *args, **kw)
@@ -2510,12 +2513,8 @@ def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
         rec["via_in_pad_error"] = f"{type(e).__name__}: {e}"[:200]
     rec["via_in_pad_mode"] = mode
     rec["via_in_pad"] = vip
-    if vip and mode == "warn":
-        import sys as _sys
-        msg = f"stage {cell.get('id')}: {len(vip)} via(s) in SMD pads ({', '.join(v[0] for v in vip[:6])}): needs filled, " \
-              f"capped vias at the fab; set knobs.stage.via_in_pad to 'forbid' to avoid, 'allow' to silence"
-        rec.setdefault("warnings", []).append(msg)
-        print("warning: " + msg, file=_sys.stderr)
+    if mode != "allow" and (vip or rec.get("via_in_pad_error")):
+        raise ValueError(f"via-in-pad prohibition failed: {vip or rec['via_in_pad_error']}")
     return rec
 
 

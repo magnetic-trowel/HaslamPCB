@@ -25,6 +25,7 @@ the stage: all of these belong to the board the stage is later placed on.
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import math
 import re
 from pathlib import Path
@@ -68,7 +69,7 @@ def alone(src, dst, cell, margin_max=0.0, spread_max=0.0, board=None, also=()):
     info = stage_info(b, cell)
     keep = {fp.uuid for fp in info["fps"]}
     by = {fp.uuid: fp for fp in b.footprints}
-    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high")) or info["fps"][0]
+    anchor = by.get(stage_anchor(cell)) or info["fps"][0]
     r = reach(b, cell, info, margin_max, spread_max)
     members = list(info["fps"])
     for c2 in also or ():
@@ -126,7 +127,7 @@ def fit_bounds(board, cell, margin, spread=0.0, snap=1.0):
     from haslam.stage.copper import _via_spec, region_of, stage_info
     info = stage_info(board, cell)
     by = {fp.uuid: fp for fp in board.footprints}
-    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high")) or info["fps"][0]
+    anchor = by.get(stage_anchor(cell)) or info["fps"][0]
     edge = float(getattr(board.rules, "edge_clearance", 0.0) or 0.0) if board.rules else 0.0
     pad = float(margin) + float(spread) + _via_spec(board, info["gnd"])[2] + edge
     outline, board.outline = board.outline, None          # the hull itself, not clipped by the present outline
@@ -209,7 +210,7 @@ def port_geometry(board, cell, margin=1.0):
     from haslam.stage.copper import STAGE_ZONE_PREFIX, region_of, stage_info
     info = stage_info(board, cell)
     by = {fp.uuid: fp for fp in board.footprints}
-    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high")) or info["fps"][0]
+    anchor = by.get(stage_anchor(cell)) or info["fps"][0]
     loc = lambda x, y: transform.to_local(x, y, anchor.x, anchor.y, anchor.rot, anchor.side)      # noqa: E731
     R = region_of(board, info, margin)
 

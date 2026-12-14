@@ -48,8 +48,8 @@ NET_KEYS = ("V_V", "range_V", "source", "from", "kind", "eta", "I_A", "t_r_s", "
 # and haslam.physics.converter.from_intent reads it: I_out_A at V_in_V -> V_out_V and eta gives the commutated
 # current by the cell's topology; I_switch_A, stated, overrides (docs/topics/physics/converter-currents.md)
 CELL_OPERATING_KEYS = ("I_out_A", "V_in_V", "V_out_V", "eta", "I_switch_A")
-CELL_KEYS = ("V_V", "I_A", "f_sw_Hz", "t_i_s", "v_sw_max_V", "vin", "vout") + CELL_OPERATING_KEYS + ("why",)
-CELL_VALUE_KEYS = tuple(k for k in CELL_KEYS if k not in ("vin", "vout", "why"))
+CELL_KEYS = ("V_V", "I_A", "f_sw_Hz", "t_i_s", "v_sw_max_V", "vin", "vout") + CELL_OPERATING_KEYS + ("why", "I_out_fraction")
+CELL_VALUE_KEYS = tuple(k for k in CELL_KEYS if k not in ("vin", "vout", "why", "I_out_fraction"))
 # old spellings stored facts sets still carry, read as their replacement (never dropped): cells.<id>.V_max_V was
 # the switch rating on branch dc-signed (ec386372; intent-inv/compiled-39e63fb, rf-ab-operating-7f6a8af74b6c)
 DEPRECATED_CELL_KEYS = {"V_max_V": "v_sw_max_V"}
@@ -194,6 +194,10 @@ def check_facts(f):
         bad = [k for k in d if k not in CELL_KEYS and k not in DEPRECATED_CELL_KEYS]
         if bad:
             raise FactsError(f"facts.cells.{cid}: unknown keys {bad}; use {CELL_KEYS}")
+        if "I_out_fraction" in d:
+            frac = d["I_out_fraction"]
+            if not isinstance(frac, (int, float)) or not .30 <= frac <= .95 or "I_out_A" not in d:
+                raise FactsError(f"facts.cells.{cid}: I_out_fraction requires I_out_A and a fraction in [0.30, 0.95]")
         for k in CELL_VALUE_KEYS + tuple(DEPRECATED_CELL_KEYS):
             if k in d:
                 _interval(d[k], f"facts.cells.{cid}.{k}")
@@ -280,7 +284,7 @@ def apply(brief, facts, origin="intent"):
     for s in cells:
         ctrl = ref_of.get(s.get("controller"))
         merged = {k: v for k, v in ((facts.get("parts") or {}).get(ctrl) or {}).items() if k in PART_CELL_KEYS}
-        merged.update({k: v for k, v in ((facts.get("cells") or {}).get(s["id"]) or {}).items() if k != "why"})
+        merged.update({k: v for k, v in ((facts.get("cells") or {}).get(s["id"]) or {}).items() if k not in ("why", "I_out_fraction")})
         if not merged:
             _cell_bus_volts(s, nets, stated, rec, origin)
             continue

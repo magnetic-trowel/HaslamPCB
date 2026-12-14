@@ -340,11 +340,12 @@ class _Reader:
         self.tol = arc_tol
         self.warnings = []
         self.version = int(_f(value(tree, "version"), 0))
-        self.named_nets = self.version > NAMED_NETS_AFTER
         self.netname = {}
         for n in kids(tree, "net"):
             if len(n) >= 3:
                 self.netname[n[1]] = n[2]
+        # A converted file can retain a numbered net table under a modern version stamp.
+        self.named_nets = self.version > NAMED_NETS_AFTER and not self.netname
         self._layers()
         self.stackup = self._stackup()
         self.ncu = len(self.cu)

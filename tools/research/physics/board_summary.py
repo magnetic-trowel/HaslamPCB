@@ -57,6 +57,8 @@ def summarize(path, row=None, pintypes=None):
                passives_without_structure=passives, rails=rails,
                ground_nets=sorted(n for n, v in nets.items() if v.get("role") == "ground"),
                sections=sections, summary=br.get("summary"))
+    from haslam.stage.assembly import questions
+    out["assembly_review"] = questions(b,br)
     return out
 
 

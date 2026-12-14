@@ -232,7 +232,7 @@ def floor_report(design, plan, n=8):
 
 
 def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, plan_rounds=400, draw_rounds=40,
-        decay=0.95, ground=None, finish=None, needs=None, checkpoint=None, score_candidates=False, **_ignored):
+        decay=0.95, ground=None, finish=None, needs=None, initial_poses=None, checkpoint=None, score_candidates=False, **_ignored):
     """Place and route `design` in place. Returns (plan, drawn, report). `ground`: a grounds SPEC (None = 'none').
     `finish`: 'negotiate' or 'negotiate+bridge' run negotiate.finish on the final drawing (None / 'none' / 'bridge':
     not here; the bridge is __main__'s, on the written board). A checkpoint can return a report and additional
@@ -249,9 +249,22 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
     if deadline:
         end = min(end, deadline)
     rep = dict(rounds=[], draws=[], budget=budget)
+    body_refs = [tuple(b.refs) for b in design.bodies]
+    reuse_seed = bool(initial_poses and len(initial_poses) == len(body_refs)
+                      and set(body_refs) == initial_poses.keys())
     with clock.span("elastic.seed"):
-        relax.seed(design, seed=seed)
-        relax.relax(design, seed=seed, final=True)
+        if reuse_seed:
+            restore(design, [initial_poses[refs] for refs in body_refs])
+            # the pick's trial may have stopped short of the full final relax (and its congestion step moved parts
+            # after it): give the reused poses the control's final relax, so the physics pull (decaps to their
+            # loads, protection chains) acts as in the default seed
+            relax.relax(design, seed=seed, final=True)
+        else:
+            relax.seed(design, seed=seed)
+            relax.relax(design, seed=seed, final=True)
+    if getattr(design, "margin_walls", ()):
+        rep["margin_trials"] = list(getattr(design, "margin_trials", []))
+    rep["stage_seed_reused"] = reuse_seed
     if getattr(design, "power_policy", None):
         from . import power
         rep["power_plan"] = power.prepare(design)

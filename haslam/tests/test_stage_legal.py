@@ -473,7 +473,7 @@ def test_thermal_vias_in_pad_and_ring(tmp_path):
     tp = [(SimpleNamespace(ref="UX"), SimpleNamespace(net="GND", number="9"), pad)]
     fills = {"GND": {"B.Cu": [box(135.0, 95.0, 150.0, 110.0)]}}
     size, drill, clr = 0.6, 0.3, 0.2
-    v = C.thermal_vias(b, info, fills, tp, 6, size, drill, clr, {}, mode="warn")
+    v = C.thermal_vias(b, info, fills, tp, 6, size, drill, clr, {}, mode="allow")
     assert len(v) == 6 and all(r == "UX.9" for *_x, r in v)
     pitch = drill + b.rules.hole_to_hole
     pts = [(x, y) for _n, x, y, _r in v]

@@ -412,3 +412,12 @@ def test_netclass_pattern_match_is_kicads_and_cached():
         for p in pats:
             for n in nets:
                 assert _nc_match(p, n) == uncached(p, n), (p, n)
+
+
+def test_explicit_numbered_table_survives_newer_format_stamp(tmp_path):
+    path = tmp_path / "converted.kicad_pcb"
+    path.write_text('''(kicad_pcb (version 20260206)
+      (net 0 "") (net 5 "supply")
+      (segment (start 1 2) (end 3 4) (width 0.2) (layer "F.Cu") (net 5))
+      (segment (start 3 4) (end 6 6) (width 0.2) (layer "F.Cu") (net 5 "supply")))''')
+    assert [t.net for t in kicad_file.load(path).tracks] == ["supply", "supply"]

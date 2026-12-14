@@ -11,6 +11,8 @@ Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, C
 Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
 Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
 
+Complete the [exposed-pad PDF review](../architecture/stage-connectivity.md#package-review-before-layout) before handoff. Treat pad nets, soldering requirements and authorized hole treatments as hard constraints.
+
 ## 1. The rule
 
 Datasheets are right about **facts** (ratings, pin functions, switching frequency, currents, which nodes are noisy or

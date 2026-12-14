@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -105,15 +106,7 @@ DEFAULT_GROUND = "auto"   # haslam.elastic.grounds: chosen per board (verified a
 
 def main(argv=None):
     # Keep elapsed wall time separate from the solver's counted-work clock.
-    started = last = time.monotonic()
-    phases = {}
-
-    def mark(phase):
-        nonlocal last
-        now = time.monotonic()
-        phases[phase] = now - last
-        last = now
-
+    started = time.monotonic()
     ap = argparse.ArgumentParser(prog="python -m haslam.elastic", description=__doc__.splitlines()[0])
     ap.add_argument("board")
     ap.add_argument("out")
@@ -125,6 +118,9 @@ def main(argv=None):
                     help="minimum planned budget on haslam.budget's clock. Zero uses the board-size estimate. "
                          "Use --budget-x to scale that estimate. Synthesis and overruns can extend wall time.")
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument("--planned-heat", choices=("off", "on"), default=None,
+                    help="add heat sources from the intent's DC plan to the physics terms (default off, or "
+                         "$HASLAM_PLANNED_HEAT); set in the environment so stage synthesis and pick trials see it")
     ap.add_argument("--no-physics", action="store_true",
                     help="leave the placement physics terms (haslam.physics.place_terms) out of the relaxation")
     ap.add_argument("--ground", default=DEFAULT_GROUND, help="ground SPEC (haslam.elastic.grounds); default %(default)s")
@@ -138,10 +134,13 @@ def main(argv=None):
                     help="end: enable fanout and neckdown in the finishing bridge; early: also probe once during "
                          "placement and feed blocked exits back into relaxation (charged to the planning budget)")
     ap.add_argument("--budget-x", type=float, default=1.0, help="multiply the budget (--time or its default)")
+    ap.add_argument("--operating-request", help="optional JSON export scenario for the final operating limits report")
     ap.add_argument("--metrics", action="store_true", help="ground metrics of the written board in the report")
     ap.add_argument("--stages", default=DEFAULT_STAGES,
                     help="converter stage modules: auto (default) | none | FILE (haslam.elastic.stages); auto synthesizes "
                          "with this checkout's haslam.stage (or HASLAM_STAGE_SRC's); when that fails the run goes on as none")
+    ap.add_argument("--legacy-stages", dest="stage_portfolio", action="store_false",
+                    help="comparison only: skip paired search and portfolio host options")
     ap.add_argument("--stage-trials", type=int, default=8, help="--stages auto: knob sets tried per cell")
     ap.add_argument("--no-stage-pick", dest="stage_pick", action="store_false",
                     help="take each stage's first layout and aim its escapes away from its loops only "
@@ -150,6 +149,8 @@ def main(argv=None):
                     help="board outline: keep it, shrink it, or as the intent's board.outline says (haslam.elastic."
                          "outline); default %(default)s")
     a = ap.parse_args(argv)
+    if a.planned_heat is not None:
+        os.environ["HASLAM_PLANNED_HEAT"] = a.planned_heat
     if a.fanout_checkpoint != "off" and a.finish not in ("bridge", "negotiate+bridge"):
         ap.error("--fanout-checkpoint requires a bridge finishing mode")
     if a.time and a.outline == "fixed":
@@ -157,7 +158,29 @@ def main(argv=None):
         if estimate > a.time:
             print(f"Planned budget {estimate:.1f}s exceeds the {a.time:g}s minimum. "
                   f"Use --budget-x {a.budget_x*a.time/estimate:.6g} to target that duration.", flush=True)
+    a._started = started
+    if not a.stage_portfolio or a.stages in ("", "none"):
+        return _run(a)
+    from .stages import portfolio_environment
+    with portfolio_environment():
+        return _run(a)
+
+
+def _run(a):
+    started = last = a._started
+    phases = {}
+
+    def mark(phase):
+        nonlocal last
+        now = time.monotonic()
+        phases[phase] = now - last
+        last = now
+
     mark("startup")
+    electrical = None
+    if a.stage_portfolio and a.stages == "auto":
+        from haslam.stage import electrical_request
+        electrical = electrical_request.read(a.board)
     t_syn = time.time()
     try:
         modules, stage_rep = stage_modules(a)
@@ -179,6 +202,27 @@ def main(argv=None):
             outline_rep = dict(mode="fixed", source=opts["source"])
     mark("outline")
     # ---- end outline hook
+    if a.stage_portfolio and a.stages == "auto":
+        if electrical is None:
+            stage_rep["electrical"] = dict(state="missing_request", verified=False)
+        else:
+            modules, decision = electrical_request.choose(a, modules, electrical)
+            stage_rep["electrical"] = decision
+            if decision.get("selected"):
+                a.stage_pick = False  # preserve the independently routed geometry
+    initial_poses = {}
+    pick_s = 0.0
+    if modules and stage_rep is not None and not stage_rep.get("error") and a.stage_pick:
+        from . import stages
+
+        start_pick = time.time()
+        try:
+            modules, stage_rep["pick"] = stages.pick(a.board, modules, seed=a.seed, ground=a.ground,
+                                                    use_physics=not a.no_physics, initial_poses=initial_poses)
+        except (ValueError, RuntimeError) as e:
+            stage_rep["pick_error"] = f"{type(e).__name__}: {e}"
+        pick_s = time.time() - start_pick
+        stage_rep["pick_s"] = pick_s
     design = io.load(a.board, modules=modules, optimization=a.optimization)
     if not a.no_physics:
         physics.attach(design)   # sets design.physics, or None with a log line when the terms cannot be built
@@ -194,7 +238,7 @@ def main(argv=None):
     if stage_rep is not None:
         # the stage synthesis ran in its own process before the clock: its seconds (as it recorded them, the same
         # whether this run made or reused its cache) are charged to the run, as the bridge's router's are
-        clock.charge("child_s", float(stage_rep.get("synth_seconds") or 0.0) or t_syn)
+        clock.charge("child_s", (float(stage_rep.get("synth_seconds") or 0.0) or t_syn) + pick_s)
     mark("load_and_physics")
     t0 = time.time()
     checkpoint = None
@@ -203,6 +247,7 @@ def main(argv=None):
         checkpoint = fanout.checkpoint(a.out, a.seed)
     plan, drawn, rep = loop.run(design, seed=a.seed, budget=T, ground=a.ground, finish=a.finish,
                                 needs={k: plan_needs[k] for k in ("plan", "draw", "finish")},
+                                initial_poses=initial_poses,
                                 checkpoint=checkpoint, score_candidates=a.fanout_checkpoint != "off")
     rep["run_s"] = time.time() - t0
     mark("loop")
@@ -217,10 +262,15 @@ def main(argv=None):
                         / max(design.outline.area, 1e-9), 4)      # room: body outlines / board area
     if stage_rep is not None:
         from . import stages
+        if a.stage_portfolio:
+            stage_rep["portfolio"] = "auto" if a.stages == "auto" else "import"
         stage_rep["synth_s"] = t_syn
         stage_rep["placed"] = stages.report(design)
+        stage_rep["rejected_interfaces"] = design.stage_rejections
         stage_rep["notes"] = [n for n in design.notes if n.startswith(("stage ", "module "))]
         rep["stages"] = stage_rep
+    if os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1":
+        rep["placement_violations"] = len(loop.illegal(design))
     rep["write"] = io.write(design, drawn, a.out)
     if getattr(design, "physics", None):
         rep["physics"] = design.physics.summary(design)
@@ -251,12 +301,30 @@ def main(argv=None):
     if a.finish != "none" and "plane_audit" not in rep:
         from . import negotiate
         rep["plane_audit"] = _brief(_audit(negotiate, design, a.out))     # the delivered board, plane price
-    # ---- end finish hook
         mark("plane_audit")
+    # ---- end finish hook
     if a.metrics and "metrics" not in rep:
         from .grounds import metrics
         rep["metrics"] = metrics.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
         mark("metrics")
+    if stage_rep is not None and stages.stage_bodies(design):
+        # The bridge and power pass can both replace copper after the first judge.
+        stage_rep["final"] = dict(status="provisional")
+        if not a.no_judge:
+            try:
+                stage_rep["final"] = stages.final_audit(design, a.out)
+            except Exception as exc:
+                stage_rep["final"] = dict(status="unverified", error=f"{type(exc).__name__}: {exc}")
+        mark("stage_audit")
+    # Read the delivered refill only after bridge, power and final stage audits.
+    from haslam.intent.facts import sidecar
+    from haslam.stage.operating_limits import run as operating_limits
+    rep["operating_limits"] = operating_limits(a.out, intent=sidecar(a.board), host=rep,
+                                               request=a.operating_request)
+    print("[elastic.operating_limits] " + json.dumps(rep["operating_limits"]), flush=True)
+    if electrical is not None:
+        electrical_request.confirm(stage_rep["electrical"], rep, a.out, modules)
+    mark("operating_limits")
     rep["wall_by_phase_s"] = phases
     rep["wall_s"] = last - started
     if a.report:
@@ -440,17 +508,16 @@ def stage_modules(a):
     from . import stages
     mods = list(_io._load_modules(a.modules)) if a.modules else None
     if a.stages == "auto":
-        specs, rep = stages.synthesize(a.board, trials=a.stage_trials)
+        opts = {"portfolio": getattr(a, "stage_portfolio", True)}
+        specs, rep = stages.synthesize(a.board, trials=a.stage_trials, seed=a.seed,
+                                       use_physics=not a.no_physics, **opts)
         specs, rep["not_held"] = stages.whole_cells(specs, rep)
     else:
         # a synthesized stage file (stage_synth.py's) is compacted as --stages auto does; a hand-made one is taken as is
         specs = [stages.compact(m) if m.get("ext") == stages.EXT else m for m in stages.load_specs(a.stages)]
         rep = dict(file=a.stages, synth_seconds=sum(m.get("seconds") or 0 for m in specs) or None)
     if not specs:
-        return a.modules, rep           # no stage held: the board exactly as with --stages none
-    if getattr(a, "stage_pick", True):
-        specs, rep["pick"] = stages.pick(a.board, (mods or []) + specs, seed=a.seed)
-        return specs, rep
+        return mods, rep
     return (mods or []) + specs, rep
 
 

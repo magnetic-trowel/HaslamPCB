@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 # S7+S8 of docs/topics/workflow/brief-to-board.md for any design: place, route and score one board with haslam's
-# default recipe (restart.py completion-first, haslam.joint.cli), counted-work budgets, power copper and board
+# default recipe (restart.py completion-first, haslam.elastic), counted-work budgets, power copper and board
 # finishing, then KiCad DRC on the re-opened board, the width and tombstone gates and the physics of the intent file.
 #   layout.sh BOARD.kicad_pcb OUTDIR [SEED]          (minutes to hours: through haslamq on a shared host)
 # BOARD's .kicad_pro, .kicad_dru, .haslam_intent.json (and the folder's fp-lib-table) sit beside it. Writes
@@ -12,6 +12,7 @@
 #   FAILED layout: ...                             exit 1 (no board written)
 #   FAILED eval: ...                               exit 3 (board written; DRC, excite or status crashed)
 # Environment:
+#   HASLAM_LEGACY_STAGES=1  compare against the previous module-free primary command
 #   HASLAM_TIME=S         budget in counted seconds (default 8000 x sqrt(footprints/40) x 9/40). A script smoke on a
 #                         ~90-part board needs ~600: at 60 every attempt is killed before it writes a board (exit 1)
 #   EVAL_ONLY=1           no layout: score the board already at OUTDIR/<stem>.kicad_pcb (e.g. under a new intent)
@@ -35,10 +36,12 @@ if [ -z "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_FREEZE:-1}" = 1 ]; t
   FZ=$(realpath -m "$2")/frozen
   rm -rf "$FZ" && mkdir -p "$FZ/haslam" "$FZ/tools/haslamres" "$FZ/tools/research/llm-design/synth"
   tar -C "$REPO/haslam" --exclude=__pycache__ -cf - src | tar -C "$FZ/haslam" -xf -
+  # Auto synthesis needs these workers beside the frozen haslam/src checkout.
+  tar -C "$REPO/tools/research" --exclude=__pycache__ -cf - elastic power | tar -C "$FZ/tools/research" -xf -
   cp "$REPO/tools/haslamres/restart.py" "$FZ/tools/haslamres/"
   cp -r "$(dirname "$(realpath "$0")")" "$FZ/tools/research/llm-design/synth/scripts"
   rm -rf "$FZ/tools/research/llm-design/synth/scripts/__pycache__"
-  (cd "$REPO" && git rev-parse HEAD 2>/dev/null && git status --porcelain -- haslam/src tools/haslamres/restart.py \
+  (cd "$REPO" && git rev-parse HEAD 2>/dev/null && git status --porcelain -- haslam/src tools/research/elastic tools/research/power tools/haslamres/restart.py \
      tools/research/llm-design/synth/scripts 2>/dev/null) > "$FZ/checkout.txt" || true
   exec env HASLAM_LAYOUT_FROZEN="$FZ" HASLAM_LAYOUT_REPO="$REPO" \
     bash "$FZ/tools/research/llm-design/synth/scripts/layout.sh" "$@"
@@ -110,6 +113,15 @@ if [ "${EVAL_ONLY:-0}" != 1 ]; then
 # this at each attempt's own folder, so this one catches the rest (open-alt phase, resumes); logging only
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
 stage place_route
+# restart.py gives each attempt its own cwd. Fresh attempts synthesize the stages.
+# Resumes keep copper from the winning board. Never share mutable stage files across attempts.
+export HASLAM_STAGE_SRC="$SRC"
+PRIMARY="$E -m haslam.elastic @IN@ @OUT@ --seed @SEED@ --time @TIME@ --outline fixed --report stage-report.json"
+if [ "${HASLAM_LEGACY_STAGES:-0}" = 1 ]; then
+  PRIMARY="$E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules"
+else
+  export HASLAM_STAGE_CACHE=stage-cache
+fi
 rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
 # plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %; that arm
@@ -120,7 +132,7 @@ rc=0
   --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@" \
   --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0; fi" \
   --open-alt "$E -m haslam.joint.cli run @IN@ @OUT@ --start @BEST@ --seed @SEED@ --time @TIME@ --no-modules --report @REPORT@" \
-  -- "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules; fi") || rc=$?
+  -- "$RES $PRIMARY; fi") || rc=$?
 [ -s "$OUT" ] || fail 1 "layout: restart.py exit $rc wrote no board (see $OUTD/work/restarts/)"
 [ "$rc" = 0 ] || echo "layout.sh: restart.py exit $rc, but it wrote a board: scoring it" >&2
 # the board as scored: the input's rules beside it, not what a method left there
@@ -213,6 +225,13 @@ stage physics
 "$PY" -u -W ignore -m haslam.intent status "$OUTD/eval/excite.json" ${INT:+--intent "$INT"} --detailed \
     -o "$OUTD/eval/status.json" > "$OUTD/eval/status.txt" 2>&1 \
   || fail 3 "eval: haslam.intent status exit $? ($(tail -1 "$OUTD/eval/status.txt")); board $OUT"
+# Post-route diagnostics run on the finished board, never during size search.
+stage operating_limits
+LIMIT_ARGS=()
+if [ -n "$INT" ]; then LIMIT_ARGS+=(--intent "$INT"); fi
+if [ -n "${HASLAM_OPERATING_REQUEST:-}" ]; then LIMIT_ARGS+=(--request "$HASLAM_OPERATING_REQUEST"); fi
+"$PY" -m haslam.stage.operating_limits "$OUT" "${LIMIT_ARGS[@]}" -o "$OUTD/eval/operating_limits.json" \
+  > "$OUTD/eval/operating_limits.log" 2>&1 || printf '%s\n' '{"state":"unknown","verified":false,"missing":["analysis failed, inspect operating_limits.log"]}' > "$OUTD/eval/operating_limits.json"
 fi
 SUMMARY=$(python3 - "$OUTD/eval/drc.json" "$OUTD/eval/status.json" <<'EOF'
 import json, os, sys
@@ -229,6 +248,9 @@ if os.path.exists(sys.argv[2]) and os.environ.get("HASLAM_EVAL", "1") == "1":
     line += f" intent={json.dumps(st, separators=(',', ':'))}"
 else:
     line += " intent=not-scored(HASLAM_EVAL=0)"
+if os.environ.get("HASLAM_EVAL", "1") == "1":
+    report = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), "operating_limits.json")))
+    line += " operating_limits=" + json.dumps(report.get("summary", {"state": report["state"]}), separators=(",", ":"))
 print(line)
 EOF
 ) || fail 3 "eval: reports unreadable ($OUTD/eval)"

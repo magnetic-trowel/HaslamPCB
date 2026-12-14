@@ -49,12 +49,19 @@ def _axis(start, stop, pitch, features):
 
 
 @lru_cache(maxsize=4)
-def _triangles(poly, pitch, adaptive=False):
+def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
     """Clip to a common grid before triangulation so narrow features survive."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
-    pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
+    if exact_pitch:
+        # A clipped, sparse domain can fit the triangle limit even if its
+        # bounding box exceeds the normal 12k envelope. Never silently
+        # coarsen either side of a matched terminal comparison.
+        if adaptive or math.ceil((u-x)/pitch) * math.ceil((v-y)/pitch) > 120000:
+            raise Unsupported("exact sheet grid unavailable")
+    else:
+        pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
     # A tensor grid keeps shared edges conforming. Bound the fully split
     # mesh by the same cell budget as the uniform solver.
     if adaptive:
@@ -80,8 +87,10 @@ def _triangles(poly, pitch, adaptive=False):
     ).round(7)
 
 
-def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False):
+def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, heat_grid=None, section_model=False, terminal_model=False, signed_dc=False, exact_pitch=False):
     """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
+    if signed_dc and hz:
+        raise Unsupported("signed DC branches require zero frequency")
     ts = tuple(
         (t.layer, tuple(t.start), tuple(t.end), t.width, tuple(t.mid) if t.mid else None)
         for t in tracks
@@ -106,14 +115,21 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     # A uniform sheet scales exactly with resistivity. Cache only scalar diagnostics.
     uniform = not vs and len({p[1] for p in props}) == 1
     ratio = factor(hz, props[0][1]) if uniform else 1.0
-    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch, electrical_only, adaptive).copy()
+    if terminal_model and (hz or not electrical_only):
+        raise Unsupported("terminal model requires electrical DC solve")
+    if section_model and (hz or len({p[1] for p in props}) != 1 or not electrical_only):
+        raise Unsupported("section model requires equal-foil electrical DC solve")
+    r = _solve(ts, fs, vs, ps, flow, props, board_h, 0 if uniform else hz, pitch,
+               electrical_only, adaptive, heat_grid, section_model, terminal_model, signed_dc, exact_pitch).copy()
+    if heat_grid is not None:
+        r["heat_W"] = {l: watts * ratio for l, watts in r["heat_W"].items()}
     for key in ("drop", "power") if electrical_only else ("drop", "power", "rise"):
         r[key] *= ratio
     return r
 
 
 @lru_cache(maxsize=64)
-def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False):
+def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False, adaptive=False, heat_grid=None, section_model=False, terminal_model=False, signed_dc=False, exact_pitch=False):
     total = sum(v for k, v in flow if v > 0)
     loads = {k: v / total for k, v in flow}
     nodes = {k: i for i, (k, _, _) in enumerate(ps)}
@@ -122,6 +138,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     merged = {}
     layers = [p[0] for p in props]
     depths = {l: d for l, t, h, d in props}
+    landing = {}
     for j, (x, y, size, drill, span, kind) in enumerate(vs):
         active = [l for l in layers if kind in ("through", None, "") or l in span]
         if len(active) > 1:
@@ -137,6 +154,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             length = depths[b] - depths[a]
             if length <= 0 or drill <= 0:
                 raise Unsupported("invalid barrel geometry")
+            landing[x,y,a] = b
             barrels.append((nodes[j, a], nodes[j, b], mat.barrel_area_mm2(drill), length, x, y, a))
     for layer, t, h, _ in props:
         shapes = [g for l, g in fs if l == layer]
@@ -174,7 +192,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
             continue
-        tri = _triangles(domain, pitch, adaptive)
+        tri = _triangles(domain, pitch, adaptive, exact_pitch=exact_pitch)
         if not len(tri):
             continue
         # Keep the same lexicographic numbering without structured-record sorting.
@@ -209,7 +227,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         blocks.append((ix, base, area, grad, None if electrical_only else tri.mean(axis=1), layer, t, h))
         del tri, d, ids, labels, pts, tree
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
-    if not blocks or n > 100000:
+    if (not blocks and not (electrical_only and (terminal_model or signed_dc) and barrels)) or n > 100000:
         raise Unsupported("empty or oversized mesh")
     rows, cols, elec, therm = [], [], [], []
     film = np.zeros(n)
@@ -273,6 +291,15 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     if not np.isfinite(V).all() or (not (barrels and hz) and np.max(abs(G @ V - I)) > 1e-5):
         raise Unsupported("ill-conditioned sheet solve")
     heat = np.zeros(n) if not electrical_only else None
+    if heat_grid is not None:
+        if electrical_only:
+            raise ValueError("heat grid requires the thermal sheet")
+        x0, y0, step, ny, nx = heat_grid
+        maps = {l: np.zeros((ny, nx)) for l in layers}
+        def deposit(layer, x, y, value):
+            i = np.clip(np.floor((x-x0)/step).astype(int), 0, nx-1)
+            j = np.clip(np.floor((y-y0)/step).astype(int), 0, ny-1)
+            np.add.at(maps[layer], (j,i), value)
     dissipated = 0.
     density = 0.0
     for ix, base, area, grad, pts, l, t, h in blocks:
@@ -282,6 +309,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         if electrical_only:
             dissipated += float(watts.sum())
             continue
+        if heat_grid is not None:
+            deposit(l, pts[:,0], pts[:,1], watts)
         np.add.at(heat, ix, (watts / 3)[:, None])
         # A sharp corner can have a singular point peak. Look for the
         # strongest *sustained* RMS density, including the straight neck
@@ -302,6 +331,9 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             continue
         j = abs(amp) / A
         currents.append((x, y, l, float(j * A)))
+        if heat_grid is not None:
+            for layer in (l, landing[x,y,l]):
+                deposit(layer, x, y, abs(amp)**2 * rho * L / (2*A))
         heat[[a, b]] += abs(amp)**2 * rho * L / (2 * A)
         if j > density:
             density, where = j, (x, y, l)
@@ -312,11 +344,33 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     else:
         load = min(sinks, key=lambda k: V[nodes[k]])
         drop = max(sources) - V[nodes[load]]
+    extra = {}
+    if signed_dc:
+        # Same unit excitation as the existing unsigned RMS field. Preserve
+        # physical depth order even when inner copper planes are absent.
+        extra["dc_sections"] = tuple(
+            (x, y, layer, landing[x, y, layer], float(amp))
+            for (*_, x, y, layer), amp in zip(barrels, branch, strict=True)
+        )
     if electrical_only:
         power = float((I @ V).real)
         if power <= 0 or not math.isclose(dissipated, power, rel_tol=1e-5):
             raise Unsupported("power balance")
-        return dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()))
+        result = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()))
+        if terminal_model:
+            # Unit drive. Report only voltages on the reference island.
+            result["terminal_V"] = tuple((k, float(V[nodes[k]])) for k, _, _ in ps if active[nodes[k]])
+            result["dc_sections"] = tuple(
+                (x, y, layer, landing[x, y, layer], float(amp))
+                for (_, _, _, _, x, y, layer), amp in zip(barrels, branch))
+        if section_model:
+            from .barrel import projection
+            R, H, L = projection(G, keep, barrels, depths)
+            result["section_model"] = (
+                tuple((x, y, l, landing[x,y,l]) for _, _, _, _, x, y, l in barrels),
+                props[0][1], tuple(R), tuple(map(tuple, H)), tuple(map(tuple, L)))
+        result.update(extra)
+        return result
     if not math.isclose(float(heat.sum()), float((I @ V).real), rel_tol=1e-5) or density <= 0:
         raise Unsupported("power balance")
     K = matrix(therm) + sparse.diags(film)
@@ -337,4 +391,11 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         hot_at=(*pts[temp[ix].mean(axis=1).argmax()], l),
         nodes=int(active.sum()),
         barrel_currents=tuple(currents),
+        # Keep the DC sign from shallower to deeper copper. Magnitudes
+        # alone cannot be superposed for a time-varying boundary.
+        **({"dc_sections": tuple(
+            (x, y, l, landing[x, y, l], float(amp))
+            for (_, _, _, _, x, y, l), amp in zip(barrels, branch)
+        )} if not hz else {}),
+        **({"heat_W": maps} if heat_grid is not None else {}),
     )

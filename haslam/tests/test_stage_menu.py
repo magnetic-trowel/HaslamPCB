@@ -166,6 +166,10 @@ def search(tmp_path, monkeypatch):
 
     cell = dict(kind="commutation_cell", id="cell:buck:U1")
     monkeypatch.setenv("HASLAMQ_SCRATCH", str(tmp_path / "scratch"))
+    monkeypatch.setattr(S, "CORPUS", tmp_path)
+    project = tmp_path / "boards" / "board"
+    project.mkdir(parents=True)
+    (project / "board.haslam_intent.json").write_text(json.dumps({"knobs": {"stage": {"via_in_pad": "allow"}}}))
     (tmp_path / "scratch").mkdir()
     monkeypatch.setattr(pcbnew_io, "resave", lambda a, b: Path(b).write_text("(kicad_pcb)\n"))
     monkeypatch.setattr(p2_stage, "set_project", lambda *a: None)
@@ -211,3 +215,11 @@ def test_a_cache_it_cannot_write_leaves_the_menu_in_the_work_directory(fake, mon
         assert rep["cache_error"] and rep["root"] == str(fake["tmp"] / "w") and rep["modules"]
     finally:
         ro.chmod(0o755)
+
+
+def test_search_cli_cannot_upgrade_fabrication(search):
+    S, out = search
+    (S.CORPUS / "boards" / "board" / "board.haslam_intent.json").write_text("{}")
+    with pytest.raises(SystemExit) as error:
+        S.main([str(out)] + ARGS)
+    assert error.value.code == 2

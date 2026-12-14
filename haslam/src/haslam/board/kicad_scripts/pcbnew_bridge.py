@@ -859,12 +859,15 @@ def route_info(board, probes=True):
     return info
 
 
-def export_dsn(path, dsn, out, probes=True):
+def export_dsn(path, dsn, out, probes=True, fill_zones=False):
     board = _load(path)
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
     if ok is not True:
         raise RuntimeError("ExportSpecctraDSN failed")
     info = route_info(board, probes=probes)
+    if fill_zones:
+        # Export and probe the unrefilled board as before, then refill for repair.
+        info["repair_fills"] = _zone_fills(board)
     _write(out, dict(ok=True, path=path, dsn=dsn, **info))
     _status(dict(ok=True, pads=len(info["pads"])))
 
@@ -970,8 +973,7 @@ def edit_routing(path, edits_path, out, dest):
     _status(dict(ok=True, removed=removed, widened=widened, added=added))
 
 
-def zone_fills(path, out):
-    board = _load(path)
+def _zone_fills(board):
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     cu = list(board.GetEnabledLayers().CuStack())
     zones = []
@@ -990,6 +992,11 @@ def zone_fills(path, out):
                           priority=z.GetAssignedPriority(), layers=layers,
                           clearance=None if lc is None else _mm(lc),
                           teardrop=bool(z.IsTeardropArea()) if hasattr(z, "IsTeardropArea") else False))
+    return zones
+
+
+def zone_fills(path, out):
+    zones = _zone_fills(_load(path))
     _write(out, dict(ok=True, zones=zones))
     _status(dict(ok=True, zones=len(zones)))
 
@@ -1259,7 +1266,8 @@ def main(argv):
         elif op == "resave":
             resave(args[0], args[1], args[2])
         elif op == "export-dsn":
-            export_dsn(args[0], args[1], args[2], probes="--no-probes" not in flags)
+            export_dsn(args[0], args[1], args[2], probes="--no-probes" not in flags,
+                       fill_zones="--fill-zones" in flags)
         elif op == "import-ses":
             import_ses(args[0], args[1], args[2], args[3])
         elif op == "edit-routing":

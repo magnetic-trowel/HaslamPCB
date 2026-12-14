@@ -31,6 +31,7 @@ Several exports of one cell (Pareto members of haslam.stage search) are the macr
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 from haslam.board import transform
 
 SCHEMA = "haslam.module/1"
@@ -55,7 +56,7 @@ def export(board_path, cell, margin=1.0, bootstrap=False, synth=None, currents=N
     b = load(board_path)
     info = stage_info(b, cell)
     by = {fp.uuid: fp for fp in b.footprints}
-    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
+    anchor = by.get(stage_anchor(cell))
     if anchor is None:
         raise ValueError(f"{cell.get('id')}: no anchor part")
     roles = _roles(info)

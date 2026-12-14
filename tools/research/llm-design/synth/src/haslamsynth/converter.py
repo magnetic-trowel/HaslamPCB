@@ -94,7 +94,7 @@ class Converter:
 
 def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source="", eta=None, f_sw_Hz=None, i_L=None,
               hot_loops=(), near=(), fb=None, v_ref=None, fb_pickup_pct=1.0, abs_max_V=None, tj_max_C=None,
-              fb_rate="2 mW_eq/mV", theta_jb_C_W=None, v_in_transient=None):
+              fb_rate="2 mW_eq/mV", theta_jb_C_W=None, v_in_transient=None, electrical=None, t_i_s=None):
     if topology not in TOPOLOGIES:
         raise DesignError(f"converter {ref}: topology {topology!r}; use one of {sorted(TOPOLOGIES)}")
     if not why:
@@ -109,12 +109,24 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
                               f"{vi[2]:g} V; give the transient peak, or leave it out")
     cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient)
     k, pl = d.haslam, d.place
+    if t_i_s is not None:
+        from math import isfinite
+        if type(t_i_s) not in (int, float) or not isfinite(t_i_s) or t_i_s <= 0:
+            raise DesignError("Specify a positive finite current transition time in seconds")
+    if electrical is not None:
+        if topology != "buck" or not f_sw_Hz or not isinstance(electrical, dict):
+            raise DesignError("Stage electrical comparison needs one buck and its switching frequency")
+        if "cell" in electrical or "frequency_Hz" in electrical:
+            raise DesignError("Cell and frequency come from the converter declaration")
+        k.stage_electrical(dict(electrical, cell=f"cell:buck:{ref}", frequency_Hz=float(f_sw_Hz)))
     k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
           "switching", eta=et, why=why)
     for cls in TOPOLOGIES[topology]:
         # f_sw_Hz on the cell: haslam's every reader (excite params, facts.apply, the router's critical modules)
         # takes cells.<id>.f_sw_Hz, else a 1 MHz class prior
         k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why,
+               **({"t_i_s": t_i_s} if t_i_s is not None else {}),
+               **(dict(V_in_V=vi, V_out_V=vo, I_out_A=io) if topology == "buck" else {}),
                **({"f_sw_Hz": float(f_sw_Hz)} if f_sw_Hz else {}))
     for pins in hot_loops:
         pl.hot_loop(list(pins), note=f"{ref} hot loop")

@@ -19,7 +19,8 @@ from .haslam_intent import HaslamIntent
 INTERNAL = {"Design": {"finalize", "all_nets", "all_parts", "find_part", "net_by_name", "domain_of", "board_names",
                        "board_spec"},
             "Placement": {"resolve"},
-            "HaslamIntent": {"warnings", "empty", "defaults", "relations", "document", "knob"},
+            "HaslamIntent": {"warnings", "empty", "defaults", "relations", "document", "knob",
+                             "package_questions", "thermal_priors", "fsw_priors", "supply_priors"},
             "Part": {"label", "on_board", "pins"},
             "Net": {"is_global", "full_name"},
             "Block": {"board_name", "part"}}

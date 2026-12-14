@@ -29,6 +29,7 @@ the input board and the caller decides), the order when it changed, and the memb
 """
 from __future__ import annotations
 
+from haslam.stage import stage_anchor
 import math
 
 import numpy as np
@@ -92,6 +93,15 @@ def _legalize(sc, fp, x, y, r, placed, step=None, max_shift=None):
     return sc.place(fp, targets, placed)
 
 
+def loop_quote(row, current, frequency):
+    """Loop energy per cycle times frequency plus the existing quarter-cycle I²R surrogate."""
+    L, R = row.get("L_nH"), row.get("R_mohm")
+    if row.get("state") != "ok" or any(v is None or not math.isfinite(v) or v < 0
+                                       for v in (L, R, current, frequency)):
+        return None
+    return 0.5 * L * 1e-9 * current ** 2 * frequency + current ** 2 * 0.25 * R * 1e-3
+
+
 def _operating_point(board, cell, facts=None):
     """I (A), f_sw (Hz), V (switch-node swing, V), D for the cell: the stage ledger's typical values (haslam.stage.ledger:
     intent, datasheet, schematic) where it has them, else the cell's own excite estimate. `facts` (opt-in; default
@@ -99,6 +109,7 @@ def _operating_point(board, cell, facts=None):
     caller hands the evaluator (haslam.excite.evaluate(intent=...))."""
     ex = cell.get("excite") or {}
     I, f, V, vo = ex.get("I"), ex.get("f_sw_Hz"), ex.get("V"), None
+    sources = {}
     src = {"intent": facts} if facts else None
     fa = None
     try:
@@ -108,9 +119,11 @@ def _operating_point(board, cell, facts=None):
         def typ(k):
             v = fa.get(k)
             return v.get("value") if isinstance(v, dict) else None
+        sources = {key: fa[key].get("source") for key in ("I_out_A", "I_switch_A", "V_in_V", "V_out_V", "V_V", "f_sw_Hz")
+                   if isinstance(fa.get(key), dict)}
         I = typ("I_out_A") or I
         f = typ("f_sw_Hz") or f
-        V = typ("V_in_V") or typ("V_V") or V
+        V = typ("V_in_V") or V
         vo = typ("V_out_V")
     except Exception:  # noqa: BLE001 (the ledger is an improvement, the excite estimate a fallback)
         pass
@@ -136,10 +149,26 @@ def _operating_point(board, cell, facts=None):
         D = min(0.95, max(0.05, vo / V if cls != "boost" else 1 - V / vo))
     else:
         D = 0.5
-    from haslam.physics.converter import ripple_pp
+    from haslam.physics.converter import ripple_pp, inductor_ripple
+    # Duty uses the input rail. Volt-seconds and capacitive loss use the switching bus.
+    vin = V
+    swing = (fa or {}).get("V_V")
+    V = (swing.get("value") if isinstance(swing, dict) else None) or (vo if cls == "boost" and vo else vin)
     dI = ripple_pp(V, D, L_ind, f) if L_ind else None
-    dI = min(dI, 2 * I) if dI is not None else 0.3 * I      # no inductor value: a 30 % ripple design prior
-    return dict(I=I, f=f, V=V, D=D, V_out=vo, t_i=t_i, L_ind=L_ind, dI=dI)
+    switch = ((fa or {}).get("I_switch_A") or {}).get("value")
+    # For a plain boost the inductor carries the input (commutated) current.
+    IL = (switch if switch is not None else I / (1 - D)) if cls == "boost" else I
+    if not IL:
+        basis, dI = "static or unknown leg", None
+    elif cls == "boost" and vo and vo <= vin:
+        basis, dI = "outside boost region", None
+    elif dI is None:
+        basis, dI = "30% prior", 0.3 * IL
+    else:
+        basis = "ideal CCM" if dI <= 2 * IL else "diode DCM estimate"
+        dI = inductor_ripple(IL, dI)
+    return dict(I=I, I_switch=switch, f=f, V=V, D=D, V_in=vin, ripple_basis=basis,
+                V_out=vo, t_i=t_i, L_ind=L_ind, dI=dI, sources=sources)
 
 
 _PAD_DIMS = {}
@@ -187,7 +216,7 @@ def poses(board, cell, info, knobs=None, clearance=None, fills=None, max_shift=N
     sc = Scene(board, cell, info, members, clearance, fills=fills, via_in_pad=via_in_pad, margin=margin)
     notes["via_in_pad_mode"] = via_in_pad
     by = {fp.uuid: fp for fp in board.footprints}
-    anchor = by.get(cell.get("controller") or (cell.get("switches") or {}).get("high"))
+    anchor = by.get(stage_anchor(cell))
     vin, sw, gnd, vout = info["vin"], info["sw"], info["gnd"], info["vout"]
     ac = _court(anchor, anchor.x, anchor.y, anchor.rot) if anchor else None
     if ac is not None and ac.geom_type == "MultiPolygon":

@@ -498,6 +498,28 @@ def return_verdict(rp, critical):
             f"(dV/V {fs[0]['dv']:.3f} at t_r {fs[0]['t_r_ns']:g} ns)" for n, fs in sorted(bad.items())]
 
 
+def final_limits(c, run):
+    """One report after seed selection. Never reuse a different seed's operating limits."""
+    path = run / "eval/operating_limits.json"
+    cmd = [str(REPO / "haslam/.venv/bin/python"), "-m", "haslam.stage.operating_limits",
+           str(run / f"{c.slug}.kicad_pcb"), "--intent", str(run / f"{c.slug}.haslam_intent.json")]
+    if os.environ.get("HASLAM_OPERATING_REQUEST"):
+        cmd.extend(["--request", str(Path(os.environ["HASLAM_OPERATING_REQUEST"]).resolve())])
+    try:
+        code, text = sh(cmd, env=dict(os.environ, PYTHONPATH=str(REPO / "haslam/src")))
+        if code:
+            raise RuntimeError(f"operating limits process exited {code}")
+        report = json.loads(text.strip().splitlines()[-1])
+        if report.get("schema") != "haslam.operating-limits/1":
+            raise ValueError("missing operating limits report")
+    except (OSError, ValueError, RuntimeError, IndexError) as exc:
+        report = dict(state="unknown", verified=False, missing=[str(exc)])
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(json.dumps(report, indent=1) + "\n")
+    print("  Operating limits " + json.dumps(report.get("summary", report)))
+    return report
+
+
 def st_physics(c, a):
     """Evaluate every seed that passed DRC and width (not only the first) and keep the one with the best physics
     rank; the gate passes when that seed's evaluation is complete, has no hard violation and no untested hard term.
@@ -550,7 +572,9 @@ def st_physics(c, a):
               + ("" if v["ok"] else f"; {same}" if same else
                  "; route another seed (`layout`) and run `physics` again, or fix the design")
               + "".join(f"; WARN {w}" for w in tj))
-    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same, tj_warnings=tj)
+    limits = final_limits(c, Path(pick))
+    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same,
+                    tj_warnings=tj, operating_limits=limits)
 
 
 # ------------------------------------------------------------------------------------- design calcs vs physics

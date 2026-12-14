@@ -414,7 +414,7 @@ class Window:
     setup_s: float = 0.0
 
 
-def window(board_path, cell=None, intent=None, pitch=None, nsub=2, skin=True, log=print):
+def window(board_path, cell=None, intent=None, pitch=None, nsub=2, skin=True, log=print, *, margin_scale=1):
     """The cell's window (haslam.excite.cellquote's setup, at the evaluator's CELL_PITCH by default). cell: a brief
     structure id or a source name (cell:<id>); None: the board's first cell."""
     from haslam.board import pinfacts as PF
@@ -461,7 +461,9 @@ def window(board_path, cell=None, intent=None, pitch=None, nsub=2, skin=True, lo
     f_edge = max(f_edge, 2 * f_fund) if f_fund >= f_edge else f_edge
     box = HL._pad_box(bm0, HL.window_pads(bd, s, o, [f_fund, f_edge], edge=f_edge))
     gaps = list(b.stackup.gaps or [1.5])
-    margin = max(HL.MARGIN_MM, HL.MARGIN_H * max(gaps[0], gaps[-1]))
+    if not np.isfinite(margin_scale) or margin_scale < 1:
+        raise ValueError("window margin may only grow")
+    margin = margin_scale * max(HL.MARGIN_MM, HL.MARGIN_H * max(gaps[0], gaps[-1]))
     win = (max(bw[0], box[0] - margin), max(bw[1], box[1] - margin),
            min(bw[2], box[2] + margin), min(bw[3], box[3] + margin))
     pc, _ = coarsen_pitch(win, pitch, n_cu, HL.MAX_CELLS)

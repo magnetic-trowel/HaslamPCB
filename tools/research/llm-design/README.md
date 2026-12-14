@@ -2,6 +2,8 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # llm-design
 
+For buck converters, include the electrical envelope with `d.converter`. See the [stage integration guide](../../../docs/topics/architecture/stage-integration.md) for fields, evidence and missing-data handling.
+
 Designs from plain-language briefs, and the tools that take them to boards.
 
 - The process, step by step, with its gates and known gaps (start here):

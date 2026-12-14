@@ -116,7 +116,44 @@ class HaslamIntent:
     def knob(self, key, value):
         self.knobs[key] = value
 
+    def stage_electrical(self, request):
+        """Attach the source, export and switching envelope to the generated design."""
+        from haslam.stage.electrical_request import validate
+        if "electrical" in self.knobs.get("stage", {}):
+            raise ValueError("One stage electrical request per design")
+        validate(request)
+        self.knobs.setdefault("stage", {})["electrical"] = json.loads(json.dumps(request, allow_nan=False))
+
     # -- checks ---------------------------------------------------------------------------------
+    def exposed_pad(self, ref, pad, net, *, decision, **evidence):
+        """Record each pad decision after checking the exact package PDF, fabricator and assembler. The compiler binds it to the actual part and land."""
+        rows = self.knobs.setdefault("stage", {}).setdefault("exposed_pads", [])
+        rows.append(dict(evidence, ref=ref, pad=str(pad), net=net, decision=decision))
+
+    def package_questions(self):
+        import re
+        controllers = {cid.split(":")[-1] for cid in self.cells}
+        entries = (self.knobs.get("stage") or {}).get("exposed_pads", [])
+        reviewed = {(e.get("ref"), str(e.get("pad"))) for e in entries
+                    if isinstance(e, dict) and e.get("decision") in ("allow", "forbid")}
+        for p in self.d.all_parts():
+            if not p.on_board:
+                continue
+            lib = p.defn.footprint or ""
+            marked = {pin.number for pin in p.pins if re.match(
+                r"^(?:E_|EP_|EPAD_|(?:EP|EPAD|EXPOSED PAD|THERMAL PAD)$)", pin.name or "", re.I)}
+            pending = sorted(num for num in marked if (p.ref, num) not in reviewed)
+            if not pending and any(ref == p.ref for ref, _ in reviewed):
+                continue
+            if pending or p.ref in controllers or re.search(r"QFN|DFN|CSP|W?SON[-_]|PowerPAD|ThermalVias|\dEP", lib, re.I):
+                detail = " Check pads " + ", ".join(pending) + "." if pending else ""
+                yield ("haslam_intent.exposed_pad",
+                       f"{p.ref} ({p.value}, {lib}) needs a package check before layout.{detail} Read the manufacturer's "
+                       "PDF pin table, land pattern and stencil drawings. Cite revision and pages. Identify each "
+                       "exposed pad's net and plane, required vias, drill sizes, mask and paste. Check the fabricator "
+                       "and assembler separately. Record d.haslam.exposed_pad for each pad. Withhold new holes "
+                       "if the process is unknown.", [p.ref])
+
     def warnings(self):
         """[(check, message, objects)] for terms that cannot bind. An overshoot.peak term bounds the ring above
         the switch's bus (haslam.excite.harm: the observation is the peak minus V_bus), not the switch node's
@@ -143,6 +180,7 @@ class HaslamIntent:
                                 f"rating already reaches haslam from the facts. Restate it as the ring limit V_abs - "
                                 f"V_bus,max less a margin, or drop it", [ref]))
         out += self.supply_priors(parts)
+        out += list(self.package_questions())
         out += self.thermal_priors(parts)
         out += self.fsw_priors(parts)
         return out
@@ -233,7 +271,7 @@ class HaslamIntent:
 
     def empty(self):
         dn, dp = self.defaults()
-        return not (self.nets or self.parts or self.cells or self.cables or self.terms or dn or dp
+        return not (self.knobs or self.nets or self.parts or self.cells or self.cables or self.terms or dn or dp
                     or self.d.place.relations or self.relations()[0])
 
     def defaults(self):
@@ -458,7 +496,28 @@ class HaslamIntent:
         if env:
             doc["environment"] = env
         if self.knobs:
-            doc["knobs"] = dict(self.knobs)
+            from copy import deepcopy
+            doc["knobs"] = deepcopy(self.knobs)
+            stage = doc["knobs"].get("stage") or {}
+            if "exposed_pads" in stage:
+                parts_by_ref = {p.ref:p for p in d.all_parts() if p.on_board}
+                owners = []
+                for ref,p in parts_by_ref.items():
+                    owners.append(dict(ref=ref, value=p.value, lib_id=p.defn.footprint,
+                                       lands=[[str(k),kicad_net_name(n)] for k,n in p.conn.items()]))
+                for row in stage["exposed_pads"]:
+                    p = parts_by_ref.get(row.get("ref"))
+                    if p:
+                        row.update(value=p.value,lib_id=p.defn.footprint)
+                        row["net"] = self._net(row["net"], problems, "exposed_pad")
+                try:
+                    from haslam.stage.assembly import validate
+                except ImportError:
+                    problems.append("Cannot check exposed pad approvals without haslam.stage.assembly")
+                    stage["exposed_pads"] = []
+                else:
+                    stage["exposed_pads"], errors = validate(stage["exposed_pads"], owners)
+                    problems += errors
         problems += haslam_check(doc)
         return doc, problems
 

@@ -154,6 +154,16 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         raise KeyError(f"{sid}: no f_sw_Hz in the brief (haslam.circuit.resolve guarantees it)")
     # operating current
     iv = intent_value(intent, "cells", sid, "I_A") or intent_value(intent, "cells", sid, "I_switch_A")
+    if "I_out_fraction" in icell and cc is not None:
+        # Hold the full-board design point for the DC plan too. Stated downstream
+        # loads take priority over an assumed current in dc.default_loads.
+        from .loads import stage_default
+        d = stage_default(sid, st, brief, bd, intent, text, top, vi_c, vo_c)
+        if d and d["source"] != "intent":
+            d.update(I_out=intent_value(intent, "cells", sid, "I_out_A"),
+                     fraction=icell["I_out_fraction"], basis=icell.get("why", "assumed design load"))
+            d["ask"] = f"{sid}: {d['basis']}. Confirm the output current."
+            s.meta["default_load"] = d
     if cc is not None:
         out["I"] = _p(L, sid, "I_A", *cc.I, "A", cc.source, cc.basis)
     elif iv:
