@@ -384,6 +384,12 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
                     final_text, kept = retry
                     verdict = rep["electrical"]
             rep["seconds"]["electrical"] = round(clock_now() - t1, 2)
+            log(f"[finish] electrical gate: accepted={verdict['accepted']} unverified={bool(verdict.get('unverified'))} "
+                f"retry={'kept ' + str(rep['kept']) if 'rejected_electrical' in rep else ('tried' if 'electrical_retry' in rep else 'no')} "
+                f"fail {len(verdict.get('before', []))}->{len(verdict.get('after', []))} "
+                f"new={verdict.get('new_failures', [])} opened={verdict.get('new_opens', [])} "
+                f"missing={verdict.get('missing', [])} {rep['seconds']['electrical']}s"
+                + (f" error={verdict['error'][:200]}" if verdict.get("error") else ""))
             if verdict.get("unverified"):
                 rep["hazards"].append(H.make(
                     "finish_unverified", "warn", "data",
