@@ -77,6 +77,7 @@ def test_missing_intent_returns_actionable_unknown(tmp_path):
     p.write_text("fixture")
     r = limits.run(p)
     assert r["state"] == "unknown" and not r["verified"] and "intent" in r["missing"][0]
+    assert r["state"] != "internal_error"
 
 
 @pytest.mark.parametrize("kind", ["buck", "boost"])
@@ -98,6 +99,7 @@ def test_ideal_current_ceiling_inverts_cooling_floor(kind, i):
         "rect": "c",
         "alpha": 0.003,
         "ron": 0.07,
+        "ron_sync": 0.07,
         "dcr": 0.09,
         "vf": 0.4,
     }
@@ -130,3 +132,40 @@ def test_ambient_limit_never_substitutes_for_a_rating(tmp_path):
     assert not r["summary"]["verified"]
     assert r["summary"]["state"] == "unknown"
     assert r["summary"]["blockers"]
+
+
+def _intent(tmp_path):
+    board = tmp_path / "b.kicad_pcb"
+    board.write_text("board")
+    (tmp_path / "b.haslam_intent.json").write_text('{"cells": {"c": {"I_out_A": 1}}}')
+    return board
+
+
+def test_model_errors_are_missing_inputs(tmp_path, monkeypatch):
+    def unsupported(*a, **kw):
+        raise ValueError("no supported converter")
+
+    monkeypatch.setattr(limits, "assess", unsupported)
+    monkeypatch.setattr("haslam.board.kicad_file.load", lambda p: None)
+    r = limits.run(_intent(tmp_path))
+    assert r["state"] == "unknown" and "no supported converter" in r["missing"][0]
+
+
+def test_a_bug_is_an_internal_error_not_a_missing_input(tmp_path, monkeypatch):
+    def bug(*a, **kw):
+        return None + 1
+
+    monkeypatch.setattr(limits, "assess", bug)
+    monkeypatch.setattr("haslam.board.kicad_file.load", lambda p: None)
+    r = limits.run(_intent(tmp_path))
+    assert r["state"] == "internal_error" and r["error"]["type"] == "TypeError"
+    assert "missing" not in r and r["summary"]["error"]["type"] == "TypeError"
+
+
+def test_ambient_span_from_part_limits_and_ambient():
+    plan = {"ambient": 30.0, "parts": {"U1": {"limit_C": 125.0}, "C1": {"limit_C": 105.0}}}
+    span, basis = limits.ambient_span(plan, {"requirements": {"thermal": {"T_amb_C": [-20, 60]}}})
+    assert span == [-20.0, 105.0] and "C1" in basis
+    span, _ = limits.ambient_span({"ambient": 30.0, "parts": {}}, {})
+    from haslam.stage.thermal import environment_priors
+    assert span == [min(environment_priors({})["T_amb_C"].lo, 30.0), environment_priors({})["T_amb_C"].hi]

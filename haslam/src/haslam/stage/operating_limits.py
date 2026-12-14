@@ -12,6 +12,11 @@ from haslam.route.critical_modules import DT_MAX_K
 
 SCHEMA = "haslam.operating-limits/1"
 
+# what a model or its inputs can fail with: a missing or unsupported input (ValueError, its subclasses FactsError,
+# thermal.MissingInput, physics' Unsupported), a numerical failure (ArithmeticError) or an unreadable file (OSError).
+# They are recorded as missing evidence; any other exception is a bug and is reported as one (state internal_error).
+MODEL_ERRORS = (ValueError, ArithmeticError, OSError)
+
 
 def number(value):
     if (
@@ -202,7 +207,7 @@ def fixed(scene, rise, span):
     """Reuse the actual sheet map and thermal network, rebuilding ambient offsets."""
     from copy import copy
 
-    from haslam.intent.facts import typical
+    from .thermal import sink_temperature
 
     bad = [r["net"] for r in scene.rows if r["state"] != "nominal"]
     plan = scene.plan
@@ -230,11 +235,7 @@ def fixed(scene, rise, span):
         trial = copy(scene)
         trial.plan = at_ambient(plan, t)
         trial.p = scene.p + scene.s * (t - plan["ambient"])
-        trial.temps = []
-        for s in plan["sinks"]:
-            if "region" in s:
-                temp = typical(s.get("T_C"))
-                trial.temps.append(0.0 if temp is None else temp - t)
+        trial.temps = [sink_temperature(i, s, plan["vals"], t) for i, s in enumerate(plan["sinks"]) if "region" in s]
         return point(trial.solve_sources(network), rise)
 
     out = boundary(solve, *span, plan["ambient"], 0.25, steps=4)
@@ -460,18 +461,35 @@ def feedback(report):
     return list(dict.fromkeys(advice))
 
 
+def ambient_span(plan, facts):
+    """([low, high] C, basis) of the ambient search when the request states none, from the parts and the facts: up to
+    the lowest junction limit of the board's dissipating parts (above it that part exceeds its limit with no heat at
+    all, so nothing above can pass), down to the low end of the ambient the facts state, else of the heat band's
+    labelled prior (thermal.environment_priors); always containing the requested ambient."""
+    from .thermal import environment_priors
+
+    ambient = number(plan["ambient"])
+    limits = {ref: number(p["limit_C"]) for ref, p in plan["parts"].items()}
+    prior = environment_priors(facts)["T_amb_C"]
+    low = min(prior.lo, ambient)
+    if limits:
+        ref = min(limits, key=limits.get)
+        high, top = max(limits[ref], ambient), f"the lowest junction limit, {ref}'s {limits[ref]:g} C"
+    else:
+        high, top = max(prior.hi, ambient), f"the high end of the ambient ({prior.source})"
+    return [low, high], (f"from the low end of the ambient ({prior.source}: {prior.basis}) to {top}")
+
+
 def assess(board, facts, request, get_fills, mesh):
     from . import cells, cycle, thermal
 
     plan = thermal.package_plan(board, facts)
     rise = number(request.get("rise_K", DT_MAX_K))
     ambient = number(plan["ambient"])
-    span = list(
-        map(
-            number,
-            request.get("ambient_search_C", [min(-40.0, ambient), max(125.0, ambient)]),
-        )
-    )
+    if "ambient_search_C" in request:
+        span, span_basis = list(map(number, request["ambient_search_C"])), "the request's ambient_search_C"
+    else:
+        span, span_basis = ambient_span(plan, facts)
     if (
         len(span) != 2
         or not -273.15 < span[0] <= ambient <= span[1]
@@ -482,9 +500,11 @@ def assess(board, facts, request, get_fills, mesh):
     missing = []
     report = {
         "requested": {"ambient_C": ambient, "rise_K": rise},
+        "ambient_search_C": {"span": span, "basis": span_basis},
         "missing": missing,
         "film_W_m2K": plan["h"],
-        "assumptions": plan["notes"][:8],
+        "assumptions": plan["notes"],
+        "assumed": plan["assumed"],
         "shortfalls": plan["shortfalls"],
     }
     if plan["unknown"] or plan["shortfalls"]:
@@ -519,8 +539,8 @@ def assess(board, facts, request, get_fills, mesh):
                     report["individual_bounds"][c["id"]] = dict(
                         bound, requested_A=op["I"]
                     )
-            except (ValueError, KeyError, ArithmeticError):
-                report["individual_bounds"][c["id"]] = {"state": "unknown"}
+            except MODEL_ERRORS as exc:
+                report["individual_bounds"][c["id"]] = {"state": "unknown", "reason": f"{type(exc).__name__}: {exc}"}
         missing.append("joint simultaneous converter load model")
         report["cells"] = [c["id"] for c in plan["cells"]]
         return report
@@ -590,8 +610,8 @@ def assess(board, facts, request, get_fills, mesh):
             "DCM",
             "connector pulse sharing",
         ]
-    except (KeyError, ValueError, ArithmeticError, RuntimeError) as exc:
-        missing.append(f"export model: {exc}")
+    except MODEL_ERRORS as exc:
+        missing.append(f"export model: {type(exc).__name__}: {exc}")
     return report
 
 
@@ -629,6 +649,14 @@ def summary(report):
         "requested": report.get("requested"),
         "blockers": report.get("host_blockers", []) + report.get("missing", []),
     }
+    if "error" in report:
+        out["error"] = report["error"]
+    if report.get("assumed"):
+        # the values the facts do not state, assumed from the parts or labelled priors: what to state to firm them up
+        out["assumptions"] = [
+            {k: r.get(k) for k in ("subject", "what", "value", "interval", "source", "fact")}
+            for r in report["assumed"]
+        ]
     checks = report.get("checks", {})
     if "supply_review" in report:
         out["supply_review"] = report["supply_review"]
@@ -803,7 +831,8 @@ def run(
             out["state"] = "conditional"
         out["summary"] = summary(out)
         json.dumps(out, allow_nan=False)
-    except Exception as exc:  # noqa: BLE001 - preserve routing output on a failed diagnostic
+    except MODEL_ERRORS as exc:
+        # missing or unsupported inputs: actionable, never a pass
         out = {
             "schema": SCHEMA,
             "state": "unknown",
@@ -812,6 +841,20 @@ def run(
             "next_actions": [
                 "Correct the operating inputs or unresolved model and rerun on the final board."
             ],
+        }
+    except Exception as exc:  # noqa: BLE001 - a bug: keep the finished route, say so plainly, never as missing input
+        import traceback
+
+        out = {
+            "schema": SCHEMA,
+            "state": "internal_error",
+            "verified": False,
+            "error": {
+                "type": type(exc).__name__,
+                "message": str(exc),
+                "where": traceback.format_exc(limit=-3).splitlines()[-6:],
+            },
+            "next_actions": ["Report the internal error; the analysis did not run."],
         }
     if "summary" not in out:
         out["summary"] = summary(out)
