@@ -161,9 +161,32 @@ The preconditioner's assembly (32-byte triplets in several copies, the sparse pr
 Results (hotloop-window arm A's runs: the human layouts, every window at 0.0625 mm; identical L_loop, R_loop, its
 harmonics and mW_eq on every board below, to the digits reported):
 
-| board | layers | largest window nodes | main peak GB | wall s | after peak GB | wall s |
-|---|---|---|---|---|---|---|
-ROWS
+Peak RSS GB / wall s of the whole evaluation; "cells" is the largest window's cells x layers; "lean" is changes 1-3
+with 2 x 2-cell blocks, "after" all of them. Values identical to main where main ran.
+
+| board | cells | main | lean | after |
+|---|---|---|---|---|
+| vorosegyes birdnest | 1.39M | 18.5 / 1880 | 10.7 / 1300 | 7.4 / 1344 |
+| duanestorey hifi-amp | 1.86M | 20.8 / 2497 | 12.1 / 3478 | 8.8 / 2578 |
+| gugray magic-eye | 6.09M | 15.1 / 1873 | 12.7 / 1657 | 11.3 / 2698 |
+| fujinet atari2600 (4 layers) | 1.78M | over 30 (held) | over 28 (stopped) | 14.7 / 4423 |
+| cnes argos (4 layers) | 0.41M | 31-87 on other layouts | - | 3.7 / 3107 |
+| jrsteensen ampcd-ddi (4 layers) | 0.15M | 4.0 / 834 | 2.8 / 526 | 2.3 / 695 |
+| loredati class-d | 1.14M | 7.3 / 759 | 5.1 / 718 | 4.2 / 629 |
+| hasanberkdasar buck | 0.47M | 5.1 / 265 | 3.2 / 249 | 2.4 / 210 |
+| kotbenek geiger | 0.33M | 3.5 / 546 | 2.3 / 501 | 1.8 / 363 |
+| jrsteensen absis-ale | 0.28M | 2.5 / 363 | 1.8 / 322 | 1.5 / 282 |
+| ericmullally power-supply | 0.25M | 2.3 / 584 | 1.7 / 806 | 1.7 / 606 |
+| deco025 resonare-p1-tx (4 layers) | 14.7M | ~90 / ~20 h (held) | over 28 (stopped) | over 28 (stopped at 2.7 h) |
+
+deco025 still does not fit: its windows are 1.56M and 3.55-3.68M nodes (74 x 56 mm, 4 layers, 8 sublayers, 14.6M
+branches); the 1.56M-node window ran at ~15 GB, a 3.6M-node one passed 28 GB. At 4-7 kB per node a window that size
+needs 25-35 GB whatever the node solver: what remains is the number of nodes (a nonuniform raster away from the loop,
+with its own convergence evidence), then the linear terms (the second Network for the edge model, COCG vectors).
+
+Over the nine boards main ran: 9.6k -> 9.4k s in all, peak -22 to -62 %. The one-cell blocks cost time where the
+edge band is high (more COCG iterations where jw L_p's neighbour coupling dominates): gugray's 132 x 90 mm window
+1408 -> 2266 s.
 
 Window memory is now 3.4-6.6 kB per node (19 window solves on 9 boards, `window_bytes` recalibrated: 160 B x (1 + L/2)
 x n log2 n, 125-158 measured), of it the LU ~2 kB per node and growing as log n; the rest is linear: the two Networks
