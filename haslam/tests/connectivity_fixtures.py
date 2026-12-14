@@ -81,3 +81,56 @@ def layer_gap_board(path):
             f'(fill none) (uuid "{u()}"))', ')']
     path.write_text("\n".join(out) + "\n")
     return "L"
+
+
+def unflashed_pad_board(path):
+    """Write a board where net P joins SMD pad A1 to a plated pad of B1 whose copper KiCad removes on every
+    layer nothing connects on (remove_unused_layers yes, keep_end_layers no), with no copper yet: the plated
+    pad has no copper now, and KiCad counts one unconnected item; return the net."""
+    u = lambda: str(uuid.uuid4())                                   # noqa: E731
+    out = ['(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0")',
+           '(general (thickness 1.6) (legacy_teardrops no)) (paper "A4")',
+           '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user))', '(setup (pad_to_mask_clearance 0))',
+           '(net 0 "")', '(net 1 "P")',
+           f'(footprint "t:S" (layer "F.Cu") (uuid "{u()}") (at 2 5) (property "Reference" "A1" (at 0 0) '
+           f'(layer "F.SilkS") (uuid "{u()}") (effects (font (size 1 1)))) (attr smd) (pad "1" smd rect (at 0 0) '
+           f'(size 1 1) (layers "F.Cu") (net 1 "P") (uuid "{u()}")))',
+           f'(footprint "t:T" (layer "F.Cu") (uuid "{u()}") (at 12 5) (property "Reference" "B1" (at 0 0) '
+           f'(layer "F.SilkS") (uuid "{u()}") (effects (font (size 1 1)))) (attr through_hole) (pad "1" thru_hole circle '
+           f'(at 0 0) (size 1.7 1.7) (drill 1) (layers "*.Cu" "F.Mask") (remove_unused_layers yes) (keep_end_layers no) '
+           f'(zone_layer_connections) (net 1 "P") (uuid "{u()}")))',
+           f'(gr_rect (start -2 -2) (end 20 12) (layer "Edge.Cuts") (stroke (width 0.1) (type default)) '
+           f'(fill none) (uuid "{u()}"))', ')']
+    path.write_text("\n".join(out) + "\n")
+    return "P"
+
+
+def tangent_pads_board(path):
+    """Write a board with one footprint per case of two same-net pads, return {net: KiCad 10.0.7's cluster count}:
+    T a round pad tangent to a square one (apart in KiCad, also turned 90 degrees: TR, and as a plated
+    pad: TP), A two square pads abutting (joined), O a round pad 0.01 mm into a square one (joined)."""
+    u = lambda: str(uuid.uuid4())                                   # noqa: E731
+    cases = [("T", 0, 0.55, "smd circle"), ("TR", 90, 0.55, "smd circle"), ("TP", 90, 0.55, "pth"),
+             ("A", 0, 0.7, "smd rect"), ("O", 0, 0.54, "smd circle")]
+    want = {"T": 2, "TR": 2, "TP": 2, "A": 1, "O": 1}
+    out = ['(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0")',
+           '(general (thickness 1.6) (legacy_teardrops no)) (paper "A4")',
+           '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user))', '(setup (pad_to_mask_clearance 0))',
+           '(net 0 "")'] + [f'(net {i + 1} "{c[0]}")' for i, c in enumerate(cases)]
+    for i, (net, rot, dx, kind) in enumerate(cases):
+        k = i + 1
+        if kind == "pth":
+            second = (f'(pad "2" thru_hole circle (at {dx} 0 {rot}) (size 0.4 0.4) (drill 0.3) (layers "*.Cu") '
+                      f'(remove_unused_layers no) (net {k} "{net}") (uuid "{u()}"))')
+        else:
+            shape, w = kind.split()[1], (0.7 if kind == "smd rect" else 0.4)
+            second = (f'(pad "2" smd {shape} (at {dx} 0 {rot}) (size {w} {w}) (layers "F.Cu") (net {k} "{net}") '
+                      f'(uuid "{u()}"))')
+        out.append(f'(footprint "t:P" (layer "F.Cu") (uuid "{u()}") (at 5 {5 * k} {rot}) (property "Reference" "P{k}" '
+                   f'(at 0 0) (layer "F.SilkS") (uuid "{u()}") (effects (font (size 1 1)))) (attr smd) '
+                   f'(pad "1" smd rect (at 0 0 {rot}) (size 0.7 0.7) (layers "F.Cu") (net {k} "{net}") (uuid "{u()}")) '
+                   f'{second})')
+    out += [f'(gr_rect (start 0 0) (end 12 {5 * len(cases) + 5}) (layer "Edge.Cuts") (stroke (width 0.1) (type default)) '
+            f'(fill none) (uuid "{u()}"))', ')']
+    path.write_text("\n".join(out) + "\n")
+    return want

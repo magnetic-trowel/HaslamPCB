@@ -106,7 +106,8 @@ def parts(space, fills, net):
     nodes = []
     for it in space.pads:
         if it.net == net and it.kind == "pad":
-            nodes.append(_Node("pad", it, it.layers, it.geom))
+            # the copper KiCad's connectivity tests (Item.conn: arcs not grown by the export's error)
+            nodes.append(_Node("pad", it, it.layers, it.conn if it.conn is not None else it.geom))
     for it in space.existing + space.routed:
         if it.net != net:
             continue

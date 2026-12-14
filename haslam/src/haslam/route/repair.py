@@ -475,6 +475,7 @@ def net_clusters(net, info, copper, fills, cu):
     layer, tracks, vias), and pads and vias join their layers. Returns [dict(pads={uuid},
     routed={uuid}, pieces={(zone uuid, layer, index): polygon}, pad_area=float)], the part
     with the most pads first."""
+    from shapely.ops import unary_union
     from shapely.strtree import STRtree
     from .constraints import _pad_shapes, _poly
     nodes = []   # (node id, layer, geometry); pads and vias keep one id on every layer
@@ -482,6 +483,11 @@ def net_clusters(net, info, copper, fills, cu):
         if pd.get("net") != net or not pd.get("uuid"):
             continue
         _, real = _pad_shapes(pd)
+        for l, rs in (pd.get("conn_by_layer") or {}).items():
+            # the copper KiCad's connectivity tests (arcs not grown by the export's error)
+            g = unary_union([x for x in (_poly(r) for r in rs) if x is not None])
+            if l in real and not g.is_empty:
+                real[l] = g
         for l, g in real.items():
             if g is not None and not g.is_empty:
                 nodes.append((("pad", pd["uuid"]), l, g))
