@@ -691,7 +691,11 @@ class System:
         t = time.time()
         # Sn is structurally symmetric: a symmetric ordering with diagonal pivots (threshold 0.1) fills
         # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
-        self.lu = NodeAMG(Sn, TOL) if NODE_SOLVER.get() == "amg" else splu_node_system(Sn.tocsc())
+        if NODE_SOLVER.get() == "amg":
+            self.lu = NodeAMG(Sn, TOL)
+        else:
+            Sn = Sn.tocsc()                         # the CSR copy is gone before SuperLU allocates its factor
+            self.lu = splu_node_system(Sn)
         del Sn
         self.t_factor = time.time() - t
         # units: L.nnz + U.nnz of the Schur complement's LU, as calibrated (ordering.fill reads lu.nnz, a different count)
