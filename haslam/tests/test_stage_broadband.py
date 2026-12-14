@@ -220,7 +220,9 @@ def test_native_refines_grid_to_convergence_and_reuses_levels(tmp_path, monkeypa
     n = len(built)
     bb.native(path, pitch=.2, **kw)            # a finer start on the same chain: every level is cached
     assert len(built) == n
-    monkeypatch.setattr(bb, "_memory_kB", lambda key: dict(MemAvailable=10, VmRSS=100, VmHWM=200)[key])
+    from haslam.physics import memory as mem
+    monkeypatch.setattr(bb, "_memory_kB", lambda key: dict(VmRSS=100, VmHWM=200)[key])
+    monkeypatch.setattr(mem, "plan_bytes", lambda: 10*1024)
     path.write_text("y")
     bb.native(path, pitch=.4, **kw)
     assert bb.RESOLUTION[-1]["state"] == "memory_bound"

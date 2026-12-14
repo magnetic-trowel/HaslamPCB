@@ -63,9 +63,10 @@ def _axis(start, stop, pitch, features):
     return edges[:-1], edges[1:]
 
 
-@lru_cache(maxsize=4)
 def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
-    """Clip to a common grid before triangulation so narrow features survive."""
+    """Clip to a common grid before triangulation so narrow features survive. The pitch is fitted to the memory
+    available on every call; only the mesh at the fitted pitch is cached, so a mesh coarsened while memory was
+    short is never served once it is not."""
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
@@ -84,6 +85,12 @@ def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
             raise Unsupported(over or "exact sheet grid unavailable with adaptive splitting")
     else:
         pitch, note = fit(pitch, need)
+    return _mesh(poly, pitch, adaptive), note
+
+
+@lru_cache(maxsize=4)
+def _mesh(poly, pitch, adaptive):
+    x, y, u, v = poly.bounds
     if adaptive:
         fx, fy = sh.get_coordinates(poly).T
     else:
@@ -101,7 +108,7 @@ def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
     tri = sh.get_parts(sh.constrained_delaunay_triangles(parts))
     return np.concatenate(
         [regular[:, [0, 1, 2]], regular[:, [0, 2, 3]], sh.get_coordinates(tri).reshape(-1, 4, 2)[:, :3]]
-    ).round(7), note
+    ).round(7)
 
 
 def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, heat_grid=None, section_model=False, terminal_model=False, signed_dc=False, exact_pitch=False):

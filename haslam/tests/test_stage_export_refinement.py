@@ -22,7 +22,7 @@ def solver(monkeypatch, tmp_path):
     path = tmp_path/"board.kicad_pcb"
     path.write_bytes(b"board")
     board = NS(outline=[__import__("shapely").box(0, 0, 10, 5)], stackup=NS(copper=["F.Cu", "B.Cu"]))
-    calls, memory = [], dict(VmRSS=100, VmHWM=1100, MemAvailable=10**9)
+    calls, memory = [], dict(VmRSS=100, VmHWM=1100)
     monkeypatch.setattr(kicad_file, "load", lambda p: board)
     monkeypatch.setattr(critical_recheck, "fills_of", lambda p: {})
     monkeypatch.setattr(options, "operating_facts", lambda p: {})
@@ -32,6 +32,8 @@ def solver(monkeypatch, tmp_path):
     monkeypatch.setattr(broadband, "_memory_kB", lambda key: memory[key])
     monkeypatch.setattr(broadband, "_reset_peak", lambda: None)
     monkeypatch.setattr(host_front, "_EXPORTS", {})
+    from haslam.physics import memory as mem
+    monkeypatch.setattr(mem, "plan_bytes", lambda: 10**12)
 
     class Export:
         def __init__(self, board, fills, cell, plan, *, feed, load, split, pitch, sheet_pitch):
@@ -67,21 +69,47 @@ def test_halves_until_loss_and_junction_change_below_tol(solver):
 
 def test_stops_where_the_next_level_would_not_fit(solver, monkeypatch):
     # each level measures 1000 kB, so the next needs 4000 kB: room for the second level, not the third
+    from haslam.physics import memory as mem
     calls, asked = solver.calls, []
 
-    def avail(key):
-        if key == "MemAvailable":
-            asked.append(key)
-            return 4001 if len(asked) == 1 else 3999
-        return solver.memory[key]
-    monkeypatch.setattr(broadband, "_memory_kB", avail)
+    def avail():
+        asked.append(1)
+        return (4001 if len(asked) == 1 else 3999)*1024
+    monkeypatch.setattr(mem, "plan_bytes", avail)
     record = run(solver)["resolution"]
-    assert record["state"] == "memory_bound" and record["next_need_kB"] == 4000 and record["available_kB"] == 3999
+    assert record["state"] == "memory_bound" and record["next_need_kB"] == 4000 and "available" in record["note"]
     assert [lv["pitch_mm"] for lv in record["levels"]] == [1., .5] and calls == [1., .5]
 
 
-def test_no_second_level_is_no_evidence(solver):
-    solver.memory["MemAvailable"] = 10
+def test_measured_growth_over_four_sets_the_next_need(solver, monkeypatch):
+    # the LU fill grew 8x from the first level to the second: the third is predicted at 8x the second
+    from haslam.physics import memory as mem
+    monkeypatch.setattr(mem, "plan_bytes", lambda: 10000*1024)
+    peaks = iter([1100, 8100])
+    monkeypatch.setattr(broadband, "_memory_kB", lambda key: next(peaks) if key == "VmHWM" else 100)
+    record = run(solver)["resolution"]
+    assert record["state"] == "memory_bound" and record["next_need_kB"] == 64000
+
+
+def test_an_allocation_failure_keeps_the_finished_levels(solver, monkeypatch):
+    real = cycle_export.Export
+
+    class Short(real):
+        def solve(self, plan, op, dev):
+            if self.pitch < .3:
+                raise MemoryError
+            return super().solve(plan, op, dev)
+    monkeypatch.setattr(cycle_export, "Export", Short)
+    result = run(solver)
+    record = result["resolution"]
+    assert record["state"] == "memory_bound" and "ran out of memory" in record["note"]
+    assert [lv["pitch_mm"] for lv in record["levels"]] == [1., .5]
+    assert (host_front._EXPORTS.keys() and all(k[-1] >= .5 for k in host_front._EXPORTS))
+
+
+def test_no_second_level_is_no_evidence(solver, monkeypatch):
+    from haslam.physics import memory as mem
+    monkeypatch.setattr(mem, "plan_bytes", lambda: 10*1024)
     with pytest.raises(ValueError, match="no independent thermal refinement"):
         run(solver)
 

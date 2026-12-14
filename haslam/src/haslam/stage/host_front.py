@@ -168,8 +168,10 @@ def export_load(path, *, feed, load, split, start_mm):
 
     The heat grid and the copper-sheet current solve are both resolutions of the same copper geometry, so they share
     one pitch: it starts at start_mm (the narrowest contact land, resolve()) and halves until the conversion loss and
-    every junction rise change by less than broadband.TOL between levels, or until the next level's memory (4x the
-    measured one: halving quadruples the cells of every planar grid) would exceed MemAvailable. The last two levels are the
+    every junction rise change by less than broadband.TOL between levels, or until the next level's memory (the last
+    level's times the larger of 4, since halving quadruples the cells of every planar grid, and the growth measured
+    between the last two levels) is over the memory available (haslam.physics.memory.refuse_over: host, cgroup and
+    address-space limits), or until a level's allocation fails. The last two levels are the
     mesh-convergence evidence for export_summary; the levels and the stopping state are returned in "resolution".
     Levels are cached per board content, so repeated calls cost nothing extra."""
     from copy import deepcopy
@@ -204,17 +206,29 @@ def export_load(path, *, feed, load, split, start_mm):
             raise ValueError(f"export solve {point['state']} at {p} mm")
         return deepcopy(point), used
 
+    from haslam.physics.memory import refuse_over
     pitch = start_mm
     point, used = level(pitch)
     points = [point]
     record = dict(start_mm=start_mm, tol=broadband.TOL, levels=[dict(pitch_mm=pitch, grid_mm=point["pitch_mm"], used_kB=used)])
+    growth = 4.0                           # halving the pitch quadruples the cells of every planar grid ...
     while True:
         finer = pitch/2
-        avail = broadband._memory_kB("MemAvailable")
-        if chain+(finer,) not in _EXPORTS and used is not None and avail is not None and 4*used > avail:
-            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=4*used, available_kB=avail)
+        need = None if used is None else growth*used
+        over = None if chain+(finer,) in _EXPORTS or need is None else \
+            refuse_over(need*1024, f"the {finer:g} mm export level")
+        if over:
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=need, note=over)
             break
-        fine, used = level(finer)
+        try:
+            fine, fine_used = level(finer)
+        except MemoryError:                # the allocation itself is the measurement: keep the finished levels
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=need,
+                          note=f"the {finer:g} mm export level ran out of memory")
+            break
+        if used and fine_used:             # ... and the LU fill grows faster still: use the growth measured
+            growth = max(4.0, fine_used/used)
+        used = fine_used
         change = _export_change(points[-1], fine, plan["ambient"])
         record["levels"].append(dict(pitch_mm=finer, grid_mm=fine["pitch_mm"], used_kB=used, change=change))
         points.append(fine)
@@ -223,8 +237,7 @@ def export_load(path, *, feed, load, split, start_mm):
             record.update(state="converged", pitch_mm=pitch, change=change)
             break
     if len(points) < 2:
-        raise ValueError(f"no independent thermal refinement: the {pitch/2} mm export grid needs "
-                         f"{record['next_need_kB']} kB, {record['available_kB']} kB available")
+        raise ValueError(f"no independent thermal refinement: {record['note']}")
     result = export_summary(points[-2:],buck=cell["class"]=="buck",edge_s=op["t_i"])
     result["resolution"] = record
     return result

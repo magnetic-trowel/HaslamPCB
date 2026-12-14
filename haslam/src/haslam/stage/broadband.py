@@ -254,7 +254,8 @@ def native(path, cells, cap_ids, shares, *, pitch, band, tol=TOL, source=None, c
     """Rebuild every drive on the complete delivered refill, retaining idle contacts.
 
     pitch is where the grid starts; the grid halves until the port impedance changes by less than tol between
-    levels, or until the next level's measured memory would exceed what the host has available (recorded in
+    levels, or until the next level's predicted memory (the measured growth between levels, at least 4x) is over
+    the memory available to this process (haslam.physics.memory), or its allocation fails (recorded in
     RESOLUTION). Frequencies come from adaptive(). Levels are cached per board content, so a second call starting
     at a finer pitch of the same chain reuses them."""
     import hashlib
@@ -299,14 +300,24 @@ def native(path, cells, cap_ids, shares, *, pitch, band, tol=TOL, source=None, c
     record = dict(path=str(path), start_mm=pitch, tol=tol, levels=[])
     model, errors, used = level(pitch)
     record["levels"].append(dict(pitch_mm=pitch, anchors=sum(not e["held_out"] for e in errors.values())))
+    from haslam.physics.memory import refuse_over
+    growth = 4.0        # halving the pitch quadruples the cells of a planar grid; the solve may grow faster
     while True:
         finer = pitch/2
-        avail = _memory_kB("MemAvailable")
-        # Halving the pitch quadruples the cells of a planar grid: the next level needs about 4x this one.
-        if chain+(finer,) not in _LEVELS and used is not None and avail is not None and 4*used > avail:
-            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=4*used, available_kB=avail)
+        need = None if used is None else growth*used
+        over = None if chain+(finer,) in _LEVELS or need is None else \
+            refuse_over(need*1024, f"the {finer:g} mm broadband level")
+        if over:
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=need, note=over)
             break
-        fine, fine_errors, fine_used = level(finer)
+        try:
+            fine, fine_errors, fine_used = level(finer)
+        except MemoryError:   # the failed allocation is the measurement: keep the finished levels
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=need,
+                          note=f"the {finer:g} mm broadband level ran out of memory")
+            break
+        if used and fine_used:
+            growth = max(4.0, fine_used/used)
         change = _change(model, fine)
         record["levels"].append(dict(pitch_mm=finer, change=change,
                                      anchors=sum(not e["held_out"] for e in fine_errors.values())))
