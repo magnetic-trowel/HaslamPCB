@@ -198,6 +198,23 @@ def rail_eta(op, cid):
     return None
 
 
+
+def valid_rows(validate, rows, parts):
+    """haslam.stage.assembly.validate row by row: keep every valid exposed-pad row and report each bad one by its
+    own index (validate alone grants nothing when one row is bad). Duplicates are judged against the rows kept."""
+    if not isinstance(rows, list):
+        return validate(rows, parts)
+    kept, errors = [], []
+    for i, row in enumerate(rows):
+        ok, bad = validate(kept + [row], parts)
+        if bad:
+            errors += [e.replace(f"assembly.exposed_pads[{len(kept)}]", f"assembly.exposed_pads[{i}]", 1)
+                       for e in bad]
+        else:
+            kept = list(ok)
+    return kept, errors
+
+
 def compile_spec(spec, summary):
     S = Spec(spec, summary)
     op = {"parts": {}, "nets": {}, "cells": {}, "requirements": {}}
@@ -577,8 +594,10 @@ def compile_spec(spec, summary):
                                       "benchmark's own, identical on every board; GNSS/Wi-Fi bands above ~300 MHz are not computable")}
     from haslam.stage.assembly import validate
     review = summary.get("assembly_review") or {}
+    if summary.get("assembly_review_error"):
+        S.rejected.append(f"assembly_review: {summary['assembly_review_error']}; exposed-pad rows cannot be checked")
     if review or "exposed_pads" in asm:
-        checked,errors = validate(asm.get("exposed_pads"),review.get("parts",[]))
+        checked, errors = valid_rows(validate, asm.get("exposed_pads"), review.get("parts", []))
         S.rejected.extend(errors)
         intent["knobs"] = {"stage":{"exposed_pads":checked}}
         answered = {(e["ref"],e["pad"]) for e in checked}

@@ -57,9 +57,24 @@ def summarize(path, row=None, pintypes=None):
                passives_without_structure=passives, rails=rails,
                ground_nets=sorted(n for n, v in nets.items() if v.get("role") == "ground"),
                sections=sections, summary=br.get("summary"))
-    from haslam.stage.assembly import questions
-    out["assembly_review"] = questions(b,br)
+    out["assembly_review"], err = assembly_review(b, br)
+    if err:
+        out["assembly_review_error"] = err
     return out
+
+
+def assembly_review(b, br):
+    """(haslam.stage.assembly.questions, None), or (None, the reason) when the package review cannot be built: the
+    stage geometry is not importable, or the board's pad geometry is invalid. The rest of the summary stands."""
+    try:
+        from haslam.stage.assembly import questions
+        from shapely.errors import ShapelyError
+    except ImportError as exc:
+        return None, f"package review unavailable: {type(exc).__name__}: {exc}"
+    try:
+        return questions(b, br), None
+    except (ValueError, KeyError, ShapelyError) as exc:
+        return None, f"package review failed: {type(exc).__name__}: {exc}"
 
 
 def main(argv=None):
