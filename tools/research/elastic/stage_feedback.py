@@ -2,6 +2,7 @@
 """Replay the same coupled refinement used at power-stage handoff on saved designs."""
 
 import json
+import os
 import math
 import time
 from collections import Counter
@@ -382,6 +383,14 @@ def refine(
             1048576 if sys.platform == "darwin" else 1024
         )
 
+    def held_bytes():
+        # Current resident size (not the peak), so a finished solve's freed memory counts as available again.
+        try:
+            with open("/proc/self/statm") as f:
+                return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+        except (OSError, ValueError, IndexError):
+            return None
+
     # Share learned clearances only between retries of the same geometry.
     learning = {}
 
@@ -676,7 +685,7 @@ def refine(
             config=exploration_config, context=context,
             promotions=promotions,
             options_for=proposals if experiments or planner is not None else options_for,
-            memory=resident, fanout_available=available, host_check=host_check,
+            memory=held_bytes, fanout_available=available, host_check=host_check,
         )
         from haslam.stage.builder import record_edits
         for row in history:

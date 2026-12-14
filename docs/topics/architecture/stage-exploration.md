@@ -7,7 +7,7 @@ its `Config`, acceptance gates, move ordering, the planar fanout proposals (`has
 cooling lower bound (`haslam.stage.junction_bound`). Not here: move proposals -> [electrical moves](electrical-moves.md); host-level comparison of finished modules ->
 [stage host feeds](stage-host-feeds.md); default flow -> [stage integration](stage-integration.md).
 Keys: haslam.stage.exploration, exploration.search, exploration.Config, policy, beam, repair, monotone, conflict, throat,
-residual, fanout, fanout_extend, extension_mm, exact_terminals, width, depth, patience, solves, seconds, memory_mib,
+residual, fanout, fanout_extend, extension_mm, exact_terminals, width, depth, patience, solves, refuse_over,
 evidence, verdict, thermal_margin, prioritize, throat_first, redirect, host_check, promotions,
 trajectory.json, --exploration, exploration.json, fanout.json, residual.json, haslam.stage.fanout, fanout.banks,
 fanout.propose, fanout.extend, junction_bound, junction_bounds, terminal_guard.sweep, exact_pitch
@@ -24,9 +24,9 @@ Shipped configs in `tools/research/elastic/`:
 
 | file | policy | other fields |
 |---|---|---|
-| `exploration.json` | beam | width 3, depth 3, patience 8, solves 6, seconds 180, memory_mib 4096 |
-| `fanout.json` | beam | fanout true, extension_mm 1.0, solves 6, seconds 250 |
-| `residual.json` | beam | residual true, fanout true, solves 2, seconds 160 |
+| `exploration.json` | beam | width 3, depth 3, patience 8, solves 6 |
+| `fanout.json` | beam | fanout true, extension_mm 1.0, solves 6 |
+| `residual.json` | beam | residual true, fanout true, solves 2 |
 
 With a config, `refine` writes `trajectory.json` (config, context digest, root geometry hash, baseline summary,
 `cooling` = `junction_bounds(heat.plan)`, steps) into its work directory.
@@ -43,11 +43,15 @@ With a config, `refine` writes `trajectory.json` (config, context digest, root g
 | `depth` | 3 | max edits on a speculative branch from the root |
 | `patience` | 8 | attempts without promotion before stop |
 | `solves` | 24 | returned evaluations (duplicates included) |
-| `seconds` | 300 | cooperative wall limit; checked between steps, never interrupts a solver |
-| `memory_mib` | 4096 | cooperative peak-RSS limit (`memory()` callback) |
 | `exact_terminals` | False | uniform-pitch terminal confirmation (see exact terminal confirmation) |
 
-Stop reason on the last row: `resource limit`, `solve limit`, `stalled`, `attempt limit` or `exhausted`.
+Time is the stage's own work budget (`expired`), checked between steps; a solver is never interrupted. Memory
+has no fixed limit: `memory()` reports the bytes the process holds now, the search measures the largest growth of
+one trial, and it stops only when `haslam.physics.memory.refuse_over` finds that the memory available cannot hold
+another trial of that size.
+
+Stop reason on the last row: `deadline`, the memory note (`another exploration trial needs about … GB, … GB
+available`), `solve limit`, `stalled`, `attempt limit` or `exhausted`.
 
 ## Search loop and acceptance gates
 

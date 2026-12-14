@@ -23,8 +23,6 @@ class Config:
     depth: int = 3
     patience: int = 8
     solves: int = 24
-    seconds: float = 300
-    memory_mib: int = 4096
     exact_terminals: bool = False
 
     def __post_init__(self):
@@ -49,12 +47,9 @@ class Config:
                 self.depth,
                 self.patience,
                 self.solves,
-                self.memory_mib,
             )
         ):
             raise ValueError("positive integer limits required")
-        if not math.isfinite(self.seconds) or self.seconds <= 0:
-            raise ValueError("invalid timeout")
 
 
 def digest(value):
@@ -290,11 +285,16 @@ def search(
     host_check=None,
     promotions=None,
     clock=time.monotonic,
-    memory=lambda: 0,
+    memory=lambda: None,
     fanout_available=lambda pair, nets: False,
 ):
-    """Callbacks receive copies. A declined trial can become a parent, never a fallback."""
-    start = clock()
+    """Callbacks receive copies. A declined trial can become a parent, never a fallback.
+
+    The stage's own work budget (`expired`) bounds the time. `memory()` gives the bytes this process holds now
+    (None where unreadable): the search stops only when the memory available cannot hold another trial of the
+    largest size measured so far (haslam.physics.memory.refuse_over), and records why."""
+    from haslam.physics.memory import refuse_over
+
     scope = evidence(seed[0])
     had_overload = any(r["over_limit"] for _, r in feedback.paths(seed[0]))
     root = snapshot(0, seed, ())
@@ -305,13 +305,15 @@ def search(
     walls, visits = {}, Counter()
     infills = set()
     solved = stale = 0
+    trial_bytes = [0.0]
+    memory_note = [None]
 
     def stop():
-        return (
-            expired()
-            or clock() - start >= config.seconds
-            or memory() >= config.memory_mib
-        )
+        if expired():
+            return True
+        if trial_bytes[0] > 0:
+            memory_note[0] = refuse_over(trial_bytes[0], "another exploration trial")
+        return memory_note[0] is not None
 
     def options(node):
         if node.step not in queues:
@@ -405,6 +407,7 @@ def search(
         if config.residual and kind == "infill":
             infills.add((parent.step, digest(request)))
         tick = clock()
+        held = memory()
         row = dict(
             step=i + 1,
             parent=parent.step,
@@ -591,11 +594,13 @@ def search(
             solves=solved,
             incumbent=archive[-1].step,
             frontier=[n.step for n in beam],
-            rss_mib=memory(),
+            rss_mib=None if (now := memory()) is None else now / 1048576,
         )
+        if held is not None and now is not None:
+            trial_bytes[0] = max(trial_bytes[0], float(now - held))
     if history:
         history[-1]["stop"] = (
-            "resource limit"
+            ("deadline" if expired() else memory_note[0])
             if stop()
             else (
                 "solve limit"

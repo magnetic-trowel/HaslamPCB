@@ -77,15 +77,13 @@ def test_load_disappearing_invalidates_geometry():
 
 
 def test_expiry_during_planning_does_not_start_solve():
-    t = [0]
+    t = [False]
 
     def planner(pair):
-        t[0] = 10
+        t[0] = True
         yield "pose", (), 1, None
 
-    result, rows = run(
-        options_for=planner, clock=lambda: t[0], config=ex.Config(seconds=1)
-    )
+    result, rows = run(options_for=planner, expired=lambda: t[0])
     assert result == (stage(), 0) and not rows
 
 

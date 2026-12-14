@@ -51,7 +51,7 @@ def run(evaluate=trap, confirm=fine, **kw):
         evaluate,
         [],
         6,
-        lambda: False,
+        kw.pop("expired", lambda: False),
         confirm,
         config=kw.pop("config", ex.Config()),
         context="fixed",
@@ -101,16 +101,31 @@ def test_invalid_shortcuts(problem):
     assert len(log) == 1 and log[0]["rejection"]
 
 
-def test_late_solve_and_memory():
-    now = [0]
+def test_late_solve_and_memory(monkeypatch):
+    late = [False]
 
-    def late(*args):
-        now[0] = 301
+    def slow(*args):
+        late[0] = True
         return trap(*args)
 
-    result, log = run(late, clock=lambda: now[0])
+    result, log = run(slow, expired=lambda: late[0])
     assert result[1] == 0 and "Timeout" in log[0]["rejection"]
-    assert run(memory=lambda: 5000)[1] == []
+    assert log[-1]["stop"] == "deadline"
+
+    # Each trial holds 1 GB more of 2.5 GB: after two trials 0.5 GB is left, too little for a third.
+    from haslam.physics import memory as mem
+
+    held = [0.0]
+    monkeypatch.setattr(mem, "plan_bytes", lambda: 2.5e9 - held[0])
+
+    def grow(*args):
+        held[0] += 1e9
+        return trap(*args)
+
+    result, log = run(grow, memory=lambda: held[0])
+    assert len(log) == 2 and "another exploration trial" in log[-1]["stop"]
+    monkeypatch.setattr(mem, "plan_bytes", lambda: None)
+    assert len(run(grow, memory=lambda: held[0])[1]) > 1
     assert run(config=ex.Config(solves=1))[0][1] == 0
 
 
