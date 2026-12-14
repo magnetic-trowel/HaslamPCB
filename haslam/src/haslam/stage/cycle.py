@@ -139,7 +139,7 @@ class Cycle:
     """One geometry, port set and mesh. Reuse only the five unit heat distributions."""
     host = False
 
-    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, budget=None, sheet_pitch=.25):
+    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, sheet_pitch=.25):
         if not math.isfinite(sheet_pitch) or sheet_pitch <= 0:
             raise ValueError("invalid sheet pitch")
         self.cell = deepcopy(cell)
@@ -153,15 +153,14 @@ class Cycle:
         self.c = c
         self.contacts = dict.fromkeys(self.a.keys() | self.b.keys() | c.keys(), 0.)
         self.maps = []
-        self.options = dict(grid_factory=mesh, pitch=pitch, budget=budget, sheet_pitch=sheet_pitch)
+        self.options = dict(grid_factory=mesh, pitch=pitch, sheet_pitch=sheet_pitch)
         for flow in (self.a, self.b, combine(self.a, self.b), c, combine(self.a, c)):
             scene = self.scene(plan, flow)
             self.maps.append(scene.q)
         self._stamp = self._signature()
 
     def _signature(self):
-        return operating_cases.stamp(self.cell, self.ports, self.options["pitch"],
-                                     self.options["budget"], self.options["sheet_pitch"])
+        return operating_cases.stamp(self.cell, self.ports, self.options["pitch"], self.options["sheet_pitch"])
 
     def scene(self, plan, flow):
         scene = thermal.Scene(self.mesh.board, self.mesh.fills, dict(plan, injection=self.contacts | flow),

@@ -15,13 +15,12 @@ def test_cache_lifetime(monkeypatch):
     monkeypatch.setattr(oc.thermal, "Grid", lambda *args: object())
     board, fills = object(), {}
     mesh = oc.Mesh(board, fills)
-    grid = mesh(board, fills, .2, 200)
-    assert grid is mesh(board, fills, .2, 200)
-    assert grid is not mesh(board, fills, .1, 200)
-    assert grid is not mesh(board, fills, .2, 400)
+    grid = mesh(board, fills, .2)
+    assert grid is mesh(board, fills, .2)
+    assert grid is not mesh(board, fills, .1)
     for args in [(object(), fills), (board, {})]:
         with pytest.raises(ValueError):
-            mesh(*args, .2, 200)
+            mesh(*args, .2)
 
 
 def test_refill_inputs(tmp_path):

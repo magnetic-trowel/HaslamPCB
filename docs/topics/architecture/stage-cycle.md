@@ -57,7 +57,7 @@ Package heat `W = loss + slope·(T_amb − T_ref)`; only packages with `source =
 
 ## Power balance: `Cycle.solve`
 
-`Cycle(mesh, exits, cell, plan, *, pitch=.35, budget=14500, sheet_pitch=.25)`; `solve(plan, op, dev, *, max_steps=48,
+`Cycle(mesh, exits, cell, plan, *, pitch=.35, sheet_pitch=.25)`; `solve(plan, op, dev, *, max_steps=48,
 tolerance_W=1e-5, observe=None, network_factory=None)`.
 
 1. Start `I_in = I_o·V_o/V_i`; each step sets sheet heat `mean + pulse`, package heat, and solves `thermal.Thermal`.
@@ -80,7 +80,7 @@ of sheet heat, package heat and slopes; a mode boundary inside `±δ` raises. `S
 
 ## Export between physical contacts: `cycle_export.Export`
 
-`Export(board, fills, cell, plan, *, feed, load, split=None, pitch=.35, budget=14500, sheet_pitch=.25)` subclasses
+`Export(board, fills, cell, plan, *, feed, load, split=None, pitch=.35, sheet_pitch=.25)` subclasses
 `Cycle` with `host = True`, `sections=True` and voltage reference planes at the `feed` and `load` contacts.
 
 - `feed`, `load`: `{"REF.pad": share > 0}`; shares on the rail and on `gnd` each sum to 1. Feed/load may not touch

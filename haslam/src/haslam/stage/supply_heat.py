@@ -94,7 +94,6 @@ class Basis:
             export.mesh.board,
             export.mesh.fills,
             export.options["pitch"],
-            export.options["budget"],
         )
         self.cells = {}
         for ref in refs:

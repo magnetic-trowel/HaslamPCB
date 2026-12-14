@@ -16,9 +16,10 @@ opportunities, stage.cooling.diagnose, haslam.stage.thermal/1
    powers (`P_sustained_W` replaces the modeled part heat), power slopes, junction resistances `R`, sink conductances
    `sink_G`, ambient `T_amb_C`, film `h_W_m2K`, pad injections, `supply_limits` and `shortfalls` (loads a weaker
    upstream feed cannot deliver).
-2. `Scene(board, fills, plan, exits=None, pitch=0.35, budget=14500, sheet_pitch=0.25)` rasterizes the layers, solves
+2. `Scene(board, fills, plan, exits=None, pitch=0.35, sheet_pitch=0.25)` rasterizes the layers, solves
    each rail's DC sheet with `dc_screen.screen` and deposits its loss into the thermal grid. `exits` given means an
-   isolated stage with an estimated boundary; `None` means a routed board.
+   isolated stage with an estimated boundary; `None` means a routed board. `Grid` keeps the pitch unless the memory
+   available cannot hold the network; then it coarsens and records why in `coarsened` (no cell-count cap).
 3. `Scene.solve(extra=None)` is a steady solve with package and copper temperature coefficients, plated barrels, film
    and declared sinks. `extra=(layer, polygon)` adds copper at fixed current distribution (a screen only).
 4. `summarize` returns schema `haslam.stage.thermal/1`, `verified=False`, `scope` (`stage_with_estimated_boundary` or
@@ -34,7 +35,7 @@ opportunities, stage.cooling.diagnose, haslam.stage.thermal/1
 | state not `estimated` | return as is |
 | `total_W == 0` | `state = "unexcited"` |
 | `excess_K > 0` and `requests` | `opportunities=False` -> `spreading()`; `True` -> `thermal_opportunity.survey()` |
-| `refine` and (target met or a request meets it) | re-evaluate at `pitch/2`, `budget = 4·cells`; add `coarse_rise_K`, `coarse_pitch_mm`, `mesh_delta_K` |
+| `refine` | solve on the mesh `converge` refines: both pitches halve until every reported temperature moves < `MESH_TOL_K` (= `heat.TCR_TOL_K`) between levels, or memory stops it; `result["mesh"]` = state `converged`/`memory_bound`/`unsolved`, `tol_K`, history |
 
 `annotate(module, path, plan, opportunities)` runs `evaluate` on a stage file with its `escapes` as exits; a
 `cell_stress` injection (declared load on an undriven stage) sets `load_scope = isolated_stress_no_additional_winding_heat`

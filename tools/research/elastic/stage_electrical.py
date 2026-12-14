@@ -40,7 +40,7 @@ def necks(pair, cells, checks, *, injection=None, policy="sensitivity", seed=0,
     module, path = pair
     board = load(str(path))
     fills = checks.fills(path)
-    grid = thermal.Grid(board, fills, 0.1, 250000)
+    grid = thermal.Grid(board, fills, 0.1)
     ports = {e["net"]: e for e in module["escapes"]}
     switch = {c.get("sw") for c in cells}
     from haslam.stage.neck_profile import constrained_strip, local_gain, series_gain

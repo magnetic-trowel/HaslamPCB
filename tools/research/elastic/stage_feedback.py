@@ -150,7 +150,7 @@ def build_move(src, dst, m, move, aim, permissions, gaps, keep=(), *, spread_lim
             from shapely.ops import unary_union
 
             fills = fills_of(str(src))
-            grid = thermal.Grid(b, fills, m["thermal"]["pitch_mm"], 90000)
+            grid = thermal.Grid(b, fills, m["thermal"]["pitch_mm"])
             previous = unary_union(grid.sites[layer, n])
             envelope = unary_union(
                 [g for ss in grid.sites.values() for g in ss]
@@ -504,8 +504,8 @@ def refine(
         if move[0] == "neck" and "profile" in move[3]:
             from haslam.stage.neck_profile import displaced
 
-            old = thermal.Grid(load(str(src)), checks.fills(src), .1, 250000)
-            new = thermal.Grid(board, fills, .1, 250000)
+            old = thermal.Grid(load(str(src)), checks.fills(src), .1)
+            new = thermal.Grid(board, fills, .1)
             lost = displaced(old.sites, new.sites, move[1][0])
             record["foreign_losses"] = lost
             if lost:
@@ -592,7 +592,6 @@ def refine(
                     heat.plan,
                     module["escapes"],
                     pitch=pitch,
-                    budget=90000,
                 )
                 result = scene.solve()
                 cache[path, pitch] = dict(

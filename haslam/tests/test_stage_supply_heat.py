@@ -17,7 +17,7 @@ def basis(n, buck):
         _signature=lambda: 0,
         cell={},
         mesh=None,
-        options={"pitch": 0.1, "budget": 10, "sheet_pitch": 0.2},
+        options={"pitch": 0.1, "sheet_pitch": 0.2},
         a={},
         b={},
     )

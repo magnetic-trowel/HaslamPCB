@@ -28,12 +28,11 @@ class Mesh:
         self.grids = {}
         self._stamp = stamp(board, fills)
 
-    def __call__(self, board, fills, pitch, budget):
+    def __call__(self, board, fills, pitch):
         if board is not self.board or fills is not self.fills:
             raise ValueError("new geometry requires new session")
         if stamp(board, fills) != self._stamp:
             raise ValueError("changed board or refill requires new session")
-        key = pitch, budget
-        if key not in self.grids:
-            self.grids[key] = thermal.Grid(board, fills, pitch, budget)
-        return self.grids[key]
+        if pitch not in self.grids:
+            self.grids[pitch] = thermal.Grid(board, fills, pitch)
+        return self.grids[pitch]

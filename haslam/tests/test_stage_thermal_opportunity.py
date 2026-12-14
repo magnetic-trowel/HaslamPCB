@@ -82,8 +82,8 @@ def test_floating_barrel_is_not_a_reservoir():
     b, _ = fixture()
     b.vias.append(Via("v", "return", 6, 8, 0.6, 0.3, b.stackup.copper))
     fills = {"return": {"B.Cu": [box(1, 7, 10, 9)]}}
-    m = thermal.Grid(b, fills, 0.25, 14500)
+    m = thermal.Grid(b, fills, 0.25)
     assert op.rooted(m, "B.Cu", "return").is_empty
     fills["return"]["F.Cu"] = [box(5, 5, 7, 8)]
-    m = thermal.Grid(b, fills, 0.25, 14500)
+    m = thermal.Grid(b, fills, 0.25)
     assert op.rooted(m, "B.Cu", "return").area >= 18

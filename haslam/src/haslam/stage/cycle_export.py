@@ -108,7 +108,7 @@ class Export(cycle.Cycle):
     host = True
 
     def __init__(self, board, fills, cell, plan, *, feed, load, split=None,
-                 pitch=.35, budget=None, sheet_pitch=.25):
+                 pitch=.35, sheet_pitch=.25):
         if not all(math.isfinite(x) and x > 0 for x in (pitch, sheet_pitch)):
             raise ValueError("invalid grid")
         self.cell = deepcopy(cell)
@@ -117,7 +117,7 @@ class Export(cycle.Cycle):
         self.mesh = operating_cases.Mesh(private, fills)
         self.a, self.b, self.c = flows
         self.contacts = {}
-        self.options = dict(grid_factory=self.mesh, pitch=pitch, budget=budget, sheet_pitch=sheet_pitch)
+        self.options = dict(grid_factory=self.mesh, pitch=pitch, sheet_pitch=sheet_pitch)
         self.maps = []
         self.rails = []
         self.sections = []

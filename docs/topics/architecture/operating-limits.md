@@ -63,7 +63,7 @@ Without a request the report is an automatic screen: the ideal cooling bound (on
 | more than one cell | `individual_bounds[cell]` = `ideal_bound` per buck/boost with intent `I_out_A`; `missing` += joint load model |
 | one cell, no intent `I_out_A` | `missing` += explicit output demand |
 | one cell, no `cell/feed/load/search_A` | `cooling` bound only |
-| one cell, full request | `converter()` twice: coarse mesh, then `pitch/2` and `budget·4` (plus `sheet_pitch/2` with supply cases) |
+| one cell, full request | `converter()` per mesh level, both pitches halved each level until two levels agree (`meshes_agree`), bounded by memory (`mesh.state` `converged`/`memory_bound`) |
 
 `converter()` builds one `cycle_export.Export` and varies one axis per solve: output current over `search_A`
 (resolution 0.01 A) and ambient over the span (resolution 0.25 °C, 4 steps). `point()` classifies each sample:

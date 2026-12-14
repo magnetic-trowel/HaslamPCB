@@ -93,8 +93,6 @@ def test_standalone_mesh_controls(monkeypatch, capsys):
             "board",
             "--sheet-pitch-mm",
             ".65",
-            "--thermal-budget",
-            "13000",
             "--thermal-pitch-mm",
             ".35",
         ],
@@ -103,7 +101,7 @@ def test_standalone_mesh_controls(monkeypatch, capsys):
     def run(board, **kw):
         assert board == "board"
         assert kw["pitch"] == 0.35 and kw["sheet_pitch"] == 0.65
-        assert kw["budget"] == 13000
+        assert "budget" not in kw
         return {}
 
     monkeypatch.setattr(limits, "run", run)
