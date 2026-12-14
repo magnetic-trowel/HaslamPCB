@@ -32,8 +32,10 @@ pads with their injected currents (positive in). A series part (ferrite, fuse, p
 sides into one chain with one budget: a load's path runs through it (chains()). Rails only: ground returns are charged on the rail by halving
 its budget when the board has no ground zone (critical_rails' rail/ground split: 1 %/1 %, or 1.6 %/0.4 % over
 a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own that spans its source and loads is a
-sheet (drop logarithmic in distance, PD2: not priced here; spanning_zones). A zone that no longer spans them (a joint
-task's inherited pour after the parts moved) does not carry the rail, which is priced as tracks.
+sheet (drop logarithmic in distance, PD2: not priced here; spanning_zones). A zone that does not span them (a partial
+pour, or a joint task's inherited pour after the parts moved) carries the part of the rail that lands on it: a hop is
+priced as the track copper it still needs at the placement's poses, the direct track or the tracks from its two ends to
+one piece of the rail's own pour, whichever is shorter (0 when both ends sit on the same piece; TransportComp.pours).
 """
 from __future__ import annotations
 
@@ -58,12 +60,54 @@ class TransportComp:
 
     kern = None
 
-    def __init__(self, hops, paths, c_detour):
+    def __init__(self, hops, paths, c_detour, pours=None):
         self.hops = list(hops)          # [(Term, Term)]
         self.paths = [(float(f), tuple(ix)) for f, ix in paths]   # [(A, hop indices)]
         self.c = float(c_detour)
         self.i_tot = sum(f for f, _ in self.paths)
         self.parts = tuple(sorted({t.i for h in self.hops for t in h}))
+        # {net: array of the net's own pour pieces (zone outlines)}: a hop in such a net reaches the pour instead of
+        # running its whole length as a track (module docstring)
+        self.pours = {}
+        if pours:
+            import numpy as np
+            import shapely
+            for net, gs in pours.items():
+                arr = np.array([g for g in gs if g is not None and not g.is_empty], dtype=object)
+                if len(arr):
+                    shapely.prepare(arr)
+                    self.pours[net] = arr
+
+    def _routed(self, d):
+        return d * (1.0 + self.c * math.sqrt(d))
+
+    def _reach(self, t, g, x, y):
+        """Distances (mm) from a terminal at (x, y) to each pour piece of its net. A part that did not move keeps its
+        terminals' poses, and a move is priced at its old and its new pose: each terminal remembers the answers at its
+        last two poses."""
+        memo = self.__dict__.setdefault('_memo', {})
+        k = (t.i, t.lx, t.ly, t.net)
+        seen = memo.get(k) or ()
+        for hx, hy, d in seen:
+            if hx == x and hy == y:
+                return d
+        import shapely
+        d = shapely.distance(g, shapely.Point(x, y))
+        memo[k] = ((x, y, d),) + tuple(seen[:1])
+        return d
+
+    def _hop(self, ta, tb, xa, ya, xb, yb):
+        """Routed track length (mm) the hop needs: the direct track, or a track from each end to one piece of its
+        net's pour, whichever is shorter."""
+        D = self._routed(math.hypot(xa - xb, ya - yb))
+        g = self.pours.get(tb.net) if self.pours else None
+        if g is None or D == 0.0:
+            return D
+        da = self._reach(ta, g, xa, ya)
+        db = self._reach(tb, g, xb, yb)
+        for a, b in zip(da, db):
+            D = min(D, self._routed(float(a)) + self._routed(float(b)))
+        return D
 
     def value(self, st):
         return math.sqrt(self.energy(st) / self.i_tot) if self.i_tot > 0 else 0.0
@@ -74,13 +118,11 @@ class TransportComp:
 
     def lengths(self, st):
         """Each path's routed length estimate (mm), in self.paths order."""
-        c = self.c
         D = []
         for ta, tb in self.hops:
             xa, ya = txy(st, ta)
             xb, yb = txy(st, tb)
-            d = math.hypot(xa - xb, ya - yb)
-            D.append(d * (1.0 + c * math.sqrt(d)))
+            D.append(self._hop(ta, tb, xa, ya, xb, yb))
         return [sum(D[k] for k in ix) for _, ix in self.paths]
 
     def net_currents(self):
@@ -269,6 +311,10 @@ def build(ctx, Struct):
     c = ctx.t.knobs.detour('distribution')
     d_max = diag * (1.0 + c * math.sqrt(diag))
     skip = set(ctx.gnd) | sw | spanning_zones(board, bv.zones, flows, bv.outline)
+    pours = {}
+    for net, _ly, g in bv.zones or ():
+        if net not in skip and g is not None and not g.is_empty:
+            pours.setdefault(net, []).append(g)
     out = []
     for ch in chains(ctx, flows, skip):
         net = ch['root']
@@ -281,7 +327,7 @@ def build(ctx, Struct):
         l_star = w_f * dv / (R_S * i_tot)
         if d_max * max(len(ix) for _, ix in ch['paths']) / l_star < U_MIN:
             continue
-        comp = TransportComp(ch['hops'], ch['paths'], c)
+        comp = TransportComp(ch['hops'], ch['paths'], c, {n: pours[n] for n in ch['nets'] if n in pours})
         alloc_mm2 = w_f * l_star
         via = f" via {', '.join(ch['nets'][1:])}" if len(ch['nets']) > 1 else ''
         out.append(Struct(

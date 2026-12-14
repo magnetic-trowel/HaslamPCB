@@ -218,3 +218,26 @@ def test_a_whole_board_pour_carries_loads_staged_off_the_board():
     flows = {"+3V3": {"U1.1": 0.5, "U2.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
     assert spanning_zones(board, zones, flows, outline) == {"+3V3"}   # U2 lands somewhere on the board
     assert spanning_zones(board, zones, flows) == set()               # without the outline: U2's pose as it is
+
+
+def test_a_partial_pour_carries_the_hops_that_land_on_it():
+    """TransportComp.pours: a hop of a rail with a pour of its own that does not span it needs only the track copper
+    the pour leaves: none with both ends on one piece, the track from the load to the pour with the source on it, and
+    the direct track when that is shorter than going through the pour."""
+    from shapely.geometry import box
+    ctx = _Ctx({'U1': 2.0, 'U2': 8.0, 'U3': 30.0}, {})
+    st = _state(ctx)
+    t = lambda r: ctx.term(ctx.refs.index(r), ('1',), '+3V3')
+    hops = [(t('U1'), t('U2')), (t('U1'), t('U3'))]
+    paths = [(0.5, (0,)), (0.5, (1,))]
+    bare = DI.TransportComp(hops, paths, 0.0)
+    poured = DI.TransportComp(hops, paths, 0.0, {'+3V3': [box(0, -1, 10, 1)]})
+    assert bare.lengths(st) == pytest.approx([6.0, 28.0])
+    assert poured.lengths(st) == pytest.approx([0.0, 20.0])      # U3 is 20 mm from the pour's edge at x = 10
+    # a pour far from both ends: the direct track stays the shorter way
+    far = DI.TransportComp(hops, paths, 0.0, {'+3V3': [box(0, 50, 30, 60)]})
+    assert far.lengths(st) == pytest.approx([6.0, 28.0])
+    # the detour stretches each track leg on its own
+    c = 0.1
+    poured_c = DI.TransportComp(hops, paths, c, {'+3V3': [box(0, -1, 10, 1)]})
+    assert poured_c.lengths(st)[1] == pytest.approx(20.0 * (1 + c * math.sqrt(20.0)))
