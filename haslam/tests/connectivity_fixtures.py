@@ -59,3 +59,25 @@ def connectivity_board(path):
             f'(fill none) (uuid "{u()}"))', ')']
     path.write_text("\n".join(out) + "\n")
     return nets[1:]
+
+
+def layer_gap_board(path):
+    """Write a board where net L's pads A1 and B1 are joined on F.Cu, and a track from A1 on F.Cu and one on
+    B.Cu end on one point with no via there (the B.Cu one reaches no pad); return its net. KiCad 10.0.7
+    counts the B.Cu track as a cluster of its own: one unconnected item."""
+    u = lambda: str(uuid.uuid4())                                   # noqa: E731
+    out = ['(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0")',
+           '(general (thickness 1.6) (legacy_teardrops no)) (paper "A4")',
+           '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (44 "Edge.Cuts" user))', '(setup (pad_to_mask_clearance 0))',
+           '(net 0 "")', '(net 1 "L")']
+    for ref, x in (("A1", 2), ("B1", 15)):
+        out.append(f'(footprint "t:P" (layer "F.Cu") (uuid "{u()}") (at {x} 5) (property "Reference" "{ref}" (at 0 0) '
+                   f'(layer "F.SilkS") (uuid "{u()}") (effects (font (size 1 1)))) (attr smd) (pad "1" smd rect (at 0 0) '
+                   f'(size 1 1) (layers "F.Cu") (net 1 "L") (uuid "{u()}")))')
+    for a, b, layer in (((2, 5), (15, 5), "F.Cu"), ((2, 5), (6, 8), "F.Cu"), ((6, 8), (12, 8), "B.Cu")):
+        out.append(f'(segment (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (width 0.4) (layer "{layer}") (net 1) '
+                   f'(uuid "{u()}"))')
+    out += [f'(gr_rect (start -2 -2) (end 20 12) (layer "Edge.Cuts") (stroke (width 0.1) (type default)) '
+            f'(fill none) (uuid "{u()}"))', ')']
+    path.write_text("\n".join(out) + "\n")
+    return "L"

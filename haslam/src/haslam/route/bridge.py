@@ -642,7 +642,9 @@ def diagnose(output_path, input_path, original_input, info, plan, drc_report, se
         out = blocked.diagnose(staged, info, plan, fills, drc_report, sev=sev, input_ids=ids, deadline=deadline,
                                log=log, opts=opts)
         log(f"blocked: {len(out['blocked'])} connections the rules block, {len(out['congestion'])} congestion, "
-            f"{out['undiagnosed']} not diagnosed ({out['seconds']} s)")
+            f"{len(out['stranded'])} stranded copper, {out['undiagnosed']} not diagnosed"
+            f"{', open nets KiCad names but haslam sees joined: ' + ', '.join(out['unseen']) if out['unseen'] else ''}"
+            f" ({out['seconds']} s)")
         return out
     except Exception as e:  # noqa: BLE001 - a diagnosis never costs the routed board
         log(f"blocked: diagnosis failed: {type(e).__name__}: {e}")
