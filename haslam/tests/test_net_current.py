@@ -1,10 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""net_current.py: a current, its source and confidence for every power net (width_check.py's i_max when a design
+"""haslam.physics.net_current: a current, its source and confidence for every power net (width_check.py's i_max when a design
 states none), and width_check's warn for low-confidence estimates. Synthetic boards, no KiCad."""
-import importlib.util
-import sys
-from pathlib import Path
 from types import SimpleNamespace as NS
 
 import pytest
@@ -13,19 +10,8 @@ pytest.importorskip("shapely")
 pytest.importorskip("haslam.excite.dc")
 from shapely.geometry import box  # noqa: E402
 
-_DIR = Path(__file__).parents[1] / "scripts"
-sys.path.insert(0, str(_DIR))
-
-
-def _load(name):
-    spec = importlib.util.spec_from_file_location(name, _DIR / f"{name}.py")
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-nc = _load("net_current")
-wc = _load("width_check")
+from haslam.physics import net_current as nc  # noqa: E402
+from haslam.physics import width_check as wc  # noqa: E402
 
 
 def _pad(num, net, fn="", pt="passive", drill=0.0):
@@ -138,7 +124,6 @@ def test_low_confidence_fails_only_warn():
 
 
 def test_drop_only_on_estimated_current_warns():
-    import width_check as wc
     est = {"tier": "dc_plan", "confidence": "medium", "physics_verdict": "fail", "physics_fail": ["drop"]}
     assert wc.low_confidence_warns(dict(est))["physics_verdict"] == "warn"
     assert wc.low_confidence_warns(dict(est, physics_fail=["drop", "heat"]))["physics_verdict"] == "fail"

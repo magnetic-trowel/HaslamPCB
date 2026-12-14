@@ -145,11 +145,17 @@ def test_a_malformed_netlist_gives_no_loads(tmp_path, monkeypatch):
         electrical.loads(tmp_path / "b.kicad_pcb", strict=True)
 
 
-def test_without_width_check_the_gate_is_off(tmp_path, monkeypatch):
+def test_the_checker_is_part_of_the_package(tmp_path, monkeypatch):
+    """The gate's checker is haslam.physics.width_check: it runs from any directory and with no PYTHONPATH, so
+    an enabled gate never depends on a research checkout being present."""
+    import subprocess
+    import sys
     monkeypatch.setenv("HASLAM_POWER_NETLIST", str(tmp_path / "netlist.json"))
-    monkeypatch.setenv("HASLAM_WIDTH_CHECK", str(tmp_path / "missing.py"))
-    gate = electrical.Gate(tmp_path / "b.kicad_pcb")
-    assert not gate.enabled and gate.check("a", "b")["accepted"]
+    monkeypatch.delenv("PYTHONPATH", raising=False)
+    assert electrical.Gate(tmp_path / "b.kicad_pcb").enabled
+    r = subprocess.run([sys.executable, "-m", "haslam.physics.width_check", "--help"], cwd=tmp_path,
+                       env=electrical._checker_env(), capture_output=True, text=True)
+    assert r.returncode == 0 and "--optimization" in r.stdout
 
 
 def test_lastmile_is_opt_in(tmp_path, monkeypatch):

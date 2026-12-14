@@ -66,13 +66,14 @@ def loads(project, strict=False):
         return {}
 
 
-def width_check_tool():
-    """The physics checker the gate runs: HASLAM_WIDTH_CHECK, else the checkout's synth script; None when neither
-    exists (an installed haslam without the research tree), and the gate is then off rather than failing."""
-    explicit = os.getenv("HASLAM_WIDTH_CHECK")
-    path = Path(explicit) if explicit else (
-        Path(__file__).resolve().parents[4] / "tools/research/llm-design/synth/scripts/width_check.py")
-    return path if path.is_file() else None
+def _checker_env():
+    """The environment of the checker's process: this process's, with the haslam package it runs from first on
+    PYTHONPATH, so `python -m haslam.physics.width_check` imports the same haslam whatever the caller's path."""
+    import haslam
+    root = str(Path(haslam.__file__).resolve().parents[1])
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join([root] + [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p])
+    return env
 
 
 def compare(before, after):
@@ -90,10 +91,8 @@ class Gate:
         self.netlist = netlist(project)
         self.injections = injections(project, self.netlist)
         self.policy = policy if policy not in (None, "auto", "off", False) else None
-        self.tool = width_check_tool()
-        self.enabled = bool(self.netlist or self.policy) and self.tool is not None
-        self.disabled = None if self.enabled else (
-            "no width_check.py (set HASLAM_WIDTH_CHECK)" if (self.netlist or self.policy) else "no power netlist or policy")
+        self.enabled = bool(self.netlist or self.policy)
+        self.disabled = None if self.enabled else "no power netlist or policy"
         self._baseline = None
 
     def measure(self, board, seconds):
@@ -102,7 +101,7 @@ class Gate:
         with tempfile.TemporaryDirectory(prefix="haslam-check-") as td:
             root = Path(td)
             staged = drc.stage_board(board, self.project, root)
-            cmd = [sys.executable, str(self.tool), str(staged)]
+            cmd = [sys.executable, "-m", "haslam.physics.width_check", str(staged)]
             if self.netlist:
                 cmd.append(str(self.netlist))
             if self.injections:
@@ -115,7 +114,8 @@ class Gate:
                 cmd.extend(["--optimization", str(policy)])
             out = root / "check.json"
             cmd.extend(["--json", str(out)])
-            result = proc.run("finish.electrical", cmd, capture_output=True, timeout=budget.wall_timeout(seconds))
+            result = proc.run("finish.electrical", cmd, capture_output=True, timeout=budget.wall_timeout(seconds),
+                              env=_checker_env())
             if result.returncode not in (0, 1) or not out.exists():
                 raise ValueError("electrical check failed: " + result.stderr.decode(errors="replace")[-400:])
             data = json.loads(out.read_text())
