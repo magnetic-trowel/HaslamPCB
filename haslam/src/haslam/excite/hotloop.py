@@ -71,7 +71,7 @@ MAX_CELLS = float(os.environ["HASLAM_CELL_MAX_CELLS"]) if os.environ.get("HASLAM
 MAX_WINDOW_BYTES = float(os.environ["HASLAM_CELL_WINDOW_GB"]) * 1e9 if os.environ.get("HASLAM_CELL_WINDOW_GB") else None
 WINDOW_HEADROOM = 0.85       # share of a set limit's remaining memory a window solve may plan for (allocator slack,
                              # the rest of the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
-WINDOW_BYTES_PER_NODE_LOG = 420.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
+WINDOW_BYTES_PER_NODE_LOG = 160.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
 MAX_GROW = 4                 # margin doublings when the loop closes only outside the window
 TRUNC_MAX = 0.5              # the window's truncation (board solve minus the window at the board's pitch) may be
                              # at most this share of the board's L_loop and R_loop: beyond it the window misses where
@@ -188,11 +188,11 @@ class WindowTooLarge(Exception):
 
 def window_bytes(net):
     """Estimated peak memory (bytes) of one window solve on network `net`, before anything is factored:
-    WINDOW_BYTES_PER_NODE_LOG x (1 + layers / 2) x n log2 n over its n nodes. The preconditioner's LU of the node
-    system dominates (SuperLU, MMD ordering: 4-16 n log2 n nonzeros, more with more layers; 50-170 bytes of peak per
-    nonzero with the solver's branch arrays and kernel tables); the constant is the upper envelope of 29 window solves
-    on 9 boards, 7k-517k nodes, 2 and 4 layers (docs/research/physics/cell-window-memory.md): it reads 1.0-2.1x their
-    measured peak."""
+    WINDOW_BYTES_PER_NODE_LOG x (1 + layers / 2) x n log2 n over its n nodes. Since the preconditioner keeps its blocks
+    dense and its blocks are one cell (haslam.em.solve.PATCH, BlockInverse) the peak is 3.4-6.6 kB per node, of it the
+    LU of the node system 30-60 bytes x n log2 n and the rest linear in the nodes (networks, kernel tables, blocks,
+    COCG vectors); the constant is the upper envelope of 19 window solves on 9 boards, 3k-1.2M nodes, 2 and 4 layers
+    (docs/research/physics/cell-window-memory.md section 6: 125-158 measured)."""
     n = max(int(net.n_nodes), 2)
     return WINDOW_BYTES_PER_NODE_LOG * (1 + len(net.m.layers) / 2) * n * math.log2(n)
 
