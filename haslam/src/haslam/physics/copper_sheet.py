@@ -20,6 +20,8 @@ from haslam import materials as mat
 from haslam.em.skin import slab
 from haslam.route import arcs
 
+from .memory import fit, refuse_over
+
 
 class Unsupported(ValueError):
     pass
@@ -27,6 +29,19 @@ class Unsupported(ValueError):
 
 class OpenCircuit(ValueError):
     pass
+
+
+# Peak memory of one sheet solve (bytes) per node and log2 node: the triangulation, the element arrays and the sparse
+# system and its factor (haslam.physics.incremental), over the domain's raster cells (an upper bound of its nodes).
+# Measured as the growth of the peak resident size over a whole DC screen of obd-solar (12 nets, 2 layers) at 0.25,
+# 0.125 and 0.0625 mm: 25, 21 and 19 per largest-domain raster cell and log2 cell; the constant is their envelope.
+SHEET_BYTES_PER_NODE_LOG = 30.0
+
+
+def sheet_bytes(nodes):
+    """Estimated peak bytes of a sheet solve over `nodes` nodes (SHEET_BYTES_PER_NODE_LOG x n log2 n)."""
+    from .memory import nlogn
+    return SHEET_BYTES_PER_NODE_LOG * nlogn(nodes)
 
 
 def factor(hz, thickness):
@@ -54,18 +69,22 @@ def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
     if not hasattr(sh, "constrained_delaunay_triangles") or sh.geos_version < (3, 10):
         raise Unsupported("requires Shapely >=2.1 with GEOS >=3.10")
     x, y, u, v = poly.bounds
+    # The requested pitch stands unless the memory available cannot hold the solve (sheet_bytes): then a matched
+    # terminal comparison (exact_pitch) is refused, never silently coarsened, and any other solve is coarsened and
+    # says so. A tensor grid split near features (adaptive) has up to four cells per cell.
+    split = 4 if adaptive else 1
+
+    def need(p):
+        return sheet_bytes(split * math.ceil((u - x) / p) * math.ceil((v - y) / p))
+
+    note = None
     if exact_pitch:
-        # A clipped, sparse domain can fit the triangle limit even if its
-        # bounding box exceeds the normal 12k envelope. Never silently
-        # coarsen either side of a matched terminal comparison.
-        if adaptive or math.ceil((u-x)/pitch) * math.ceil((v-y)/pitch) > 120000:
-            raise Unsupported("exact sheet grid unavailable")
+        over = refuse_over(need(pitch), f"the exact sheet grid at {pitch:g} mm")
+        if adaptive or over:
+            raise Unsupported(over or "exact sheet grid unavailable with adaptive splitting")
     else:
-        pitch = max(pitch, math.sqrt((u - x) * (v - y) / 12000), (u - x) / 12000, (v - y) / 12000)
-    # A tensor grid keeps shared edges conforming. Bound the fully split
-    # mesh by the same cell budget as the uniform solver.
+        pitch, note = fit(pitch, need)
     if adaptive:
-        pitch = max(pitch, 2 * math.sqrt((u-x)*(v-y)/12000), (u-x)/6000, (v-y)/6000)
         fx, fy = sh.get_coordinates(poly).T
     else:
         fx = fy = None
@@ -80,11 +99,9 @@ def _triangles(poly, pitch, adaptive=False, *, exact_pitch=False):
     parts = sh.get_parts(sh.intersection(boundary, poly, grid_size=1e-7))
     parts = parts[sh.area(parts) > 1e-13]
     tri = sh.get_parts(sh.constrained_delaunay_triangles(parts))
-    if len(tri) + 2 * len(regular) > 80000:
-        raise Unsupported("sheet mesh size limit")
     return np.concatenate(
         [regular[:, [0, 1, 2]], regular[:, [0, 2, 3]], sh.get_coordinates(tri).reshape(-1, 4, 2)[:, :3]]
-    ).round(7)
+    ).round(7), note
 
 
 def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, heat_grid=None, section_model=False, terminal_model=False, signed_dc=False, exact_pitch=False):
@@ -135,6 +152,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     nodes = {k: i for i, (k, _, _) in enumerate(ps)}
     n = len(nodes)
     blocks, barrels, sinks = [], [], []
+    coarsened = []                                # where the memory available made a layer's mesh coarser
     merged = {}
     layers = [p[0] for p in props]
     depths = {l: d for l, t, h, d in props}
@@ -192,7 +210,9 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         domain = sh.difference(metal, sh.union_all([g for i, g in contacts]), grid_size=1e-7)
         if domain.is_empty:
             continue
-        tri = _triangles(domain, pitch, adaptive, exact_pitch=exact_pitch)
+        tri, note = _triangles(domain, pitch, adaptive, exact_pitch=exact_pitch)
+        if note:
+            coarsened.append(dict(note, layer=layer))
         if not len(tri):
             continue
         # Keep the same lexicographic numbering without structured-record sorting.
@@ -227,13 +247,16 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         blocks.append((ix, base, area, grad, None if electrical_only else tri.mean(axis=1), layer, t, h))
         del tri, d, ids, labels, pts, tree
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
-    if (not blocks and not (electrical_only and (terminal_model or signed_dc) and barrels)) or n > 100000:
-        raise Unsupported("empty or oversized mesh")
+    if not blocks and not (electrical_only and (terminal_model or signed_dc) and barrels):
+        raise Unsupported("empty mesh")
+    over = refuse_over(sheet_bytes(n), f"a sheet of {n} nodes")
+    if over or n >= 2**31:
+        raise Unsupported(over or "sheet node count beyond int32 indices")
     rows, cols, elec, therm = [], [], [], []
     film = np.zeros(n)
 
     def add(ix, base, ge, gt):
-        ix = ix.astype(np.int32, copy=False)  # n <= 100000
+        ix = ix.astype(np.int32, copy=False)  # n < 2**31
         rows.append(np.repeat(ix, ix.shape[1], axis=1).ravel())
         cols.append(np.tile(ix, (1, ix.shape[1])).ravel())
         elec.append((base * ge).ravel())
@@ -356,7 +379,8 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
         power = float((I @ V).real)
         if power <= 0 or not math.isclose(dissipated, power, rel_tol=1e-5):
             raise Unsupported("power balance")
-        result = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()))
+        result = dict(drop=float(drop), power=power, load=load, nodes=int(active.sum()),
+                      **({"mesh_coarsened": coarsened} if coarsened else {}))
         if terminal_model:
             # Unit drive. Report only voltages on the reference island.
             result["terminal_V"] = tuple((k, float(V[nodes[k]])) for k, _, _ in ps if active[nodes[k]])
@@ -398,4 +422,5 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
             for (_, _, _, _, x, y, l), amp in zip(barrels, branch)
         )} if not hz else {}),
         **({"heat_W": maps} if heat_grid is not None else {}),
+        **({"mesh_coarsened": coarsened} if coarsened else {}),
     )

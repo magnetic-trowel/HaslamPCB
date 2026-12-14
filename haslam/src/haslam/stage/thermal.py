@@ -349,18 +349,34 @@ def package_plan(full, facts):
     )
 
 
-class Grid:
-    """Physical layer mesh. Share the EM heat solver without relabeling a routed netlist."""
+# Peak memory of one thermal network solve (bytes) per node, per log2 node and per copper layer: the network and its
+# sparse LU (haslam.em.thermal.Thermal; 13-18 bytes per factor nonzero), measured as the growth of the peak resident
+# size over the factor and one solve: obd-solar (2 layers) at 0.35, 0.175, 0.0875 mm read 55, 58, 59; a 4-layer corpus
+# board (1phonetucked sd-net) at 0.2, 0.1 mm read 56, 54. The raster's node count (every cell of every layer) bounds
+# the network's (its active cells), so the estimate is an upper envelope.
+GRID_BYTES_PER_NODE_LOG_LAYER = 60.0
+# The mesh is refined until every reported temperature (the peak rise, each package's junction) moves less than this
+# between two successive halvings of the pitch: the steady state's own certified precision (haslam.excite.heat.TCR_TOL_K),
+# below which a finer mesh cannot be told from the solver's error.
+MESH_TOL_K = heat.TCR_TOL_K
 
-    def __init__(self, b, fills, pitch, budget):
-        if (
-            not b.stackup
-            or not b.stackup.copper
-            or not math.isfinite(pitch)
-            or pitch <= 0
-            or budget < len(b.stackup.copper)
-        ):
-            raise ValueError("invalid thermal mesh budget")
+
+def grid_bytes(nodes, layers):
+    from haslam.physics.memory import nlogn
+    return GRID_BYTES_PER_NODE_LOG_LAYER * layers * nlogn(nodes)
+
+
+class Grid:
+    """Physical layer mesh. Share the EM heat solver without relabeling a routed netlist.
+
+    pitch is kept unless the memory available cannot hold the network (haslam.physics.memory.fit, grid_bytes): then
+    it is coarsened and `coarsened` says from what, why and by how much. `budget` is accepted for old callers and
+    ignored: no cell count caps the mesh."""
+
+    def __init__(self, b, fills, pitch, budget=None):
+        from haslam.physics import memory
+        if not b.stackup or not b.stackup.copper or not math.isfinite(pitch) or pitch <= 0:
+            raise ValueError("invalid thermal mesh pitch")
         self.board = b
         st = b.stackup
         self.names = st.copper
@@ -369,12 +385,13 @@ class Grid:
         if self.outline.is_empty or len(self.layers) != len(self.names):
             raise ValueError("need routed outline and complete stackup")
         self.x0, self.y0, x1, y1 = self.outline.bounds
-        while True:
-            self.nx = math.ceil((x1 - self.x0) / pitch)
-            self.ny = math.ceil((y1 - self.y0) / pitch)
-            if self.nx * self.ny * len(st.copper) <= budget:
-                break
-            pitch *= 1.25
+        L = len(st.copper)
+
+        def size(p):
+            return math.ceil((x1 - self.x0) / p), math.ceil((y1 - self.y0) / p)
+
+        pitch, self.coarsened = memory.fit(pitch, lambda p: grid_bytes(math.prod(size(p)) * L, L))
+        self.nx, self.ny = size(pitch)
         self.pitch = pitch
         self.spec = (self.x0, self.y0, pitch, self.ny, self.nx)
         self.lab = np.full((len(st.copper), self.ny, self.nx), -1, dtype=int)
@@ -453,7 +470,7 @@ class Grid:
 class Scene:
     """One thermal domain. Sources stay fixed when testing extra conductor area."""
 
-    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, budget=14500, grid_factory=Grid, sheet_pitch=.25,
+    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, budget=None, grid_factory=Grid, sheet_pitch=.25,
                  sections=False):
         self.grid = m = grid_factory(b, fills, pitch, budget)
         self.isolated = exits is not None
@@ -622,6 +639,7 @@ def summarize(scene, result):
         verified=False,
         scope="stage_with_estimated_boundary" if scene.isolated else "routed_board",
         pitch_mm=scene.grid.pitch,
+        **({"mesh_coarsened": scene.grid.coarsened} if getattr(scene.grid, "coarsened", None) else {}),
         ambient_C=scene.plan["ambient"],
         h_W_m2K=scene.plan["h"],
         bridge_unallocated_W={r: w for r, w in scene.plan.get("through", {}).items() if r in scene.refs},
@@ -757,9 +775,62 @@ def spreading(scene, fills, result, cells, exits, anchor):
     return sorted(choices, key=lambda r: (r["remaining_K"], r["added_mm2"]))
 
 
+def _temperatures(result):
+    """{name: K or C} of every temperature a solve reports: the peak board rise and each package's junction."""
+    return {"peak_rise_K": result["peak_rise_K"],
+            **{f"junction_C:{ref}": p["junction_C"] for ref, p in result["packages"].items()}}
+
+
+def converge(board, fills, plan, exits=None, *, pitch=0.35, sheet_pitch=.25, tol=MESH_TOL_K, **kw):
+    """(scene, result, mesh) of the solve refined to convergence: from the given pitches (thermal raster and copper
+    sheet, halved together) until every reported temperature moves less than `tol` between two levels (MESH_TOL_K),
+    bounded only by the memory available (Grid: a level the memory cannot hold at its pitch stops the refinement
+    there, and `mesh` says so). mesh: state converged | memory_bound | unsolved, tol_K, and each level's pitch and
+    temperatures (history)."""
+    history, best, state = [], None, None
+    while True:
+        scene = Scene(board, fills, plan, exits, pitch=pitch, sheet_pitch=sheet_pitch, **kw)
+        result = scene.solve(capture=True)
+        row = dict(pitch_mm=scene.grid.pitch, sheet_pitch_mm=sheet_pitch, state=result["state"])
+        history.append(row)
+        if result["state"] != "estimated":
+            # a finer level that does not solve is reported as it is, never replaced by a coarser one
+            best, state = (scene, result), "unsolved"
+            break
+        if best is not None and scene.grid.pitch >= best[0].grid.pitch:
+            history[-1]["note"] = scene.grid.coarsened["reason"]
+            state = "memory_bound"
+            break
+        now = _temperatures(result)
+        row.update(peak_rise_K=result["peak_rise_K"], junction_C=result["junction_C"])
+        if best is not None:
+            before = _temperatures(best[1])
+            delta = max(abs(now[k] - before[k]) for k in now) if now.keys() == before.keys() else math.inf
+            row["delta_K"] = delta
+        best = scene, result
+        if len(history) > 1 and row["delta_K"] <= tol:
+            state = "converged"
+            break
+        if scene.grid.coarsened:
+            row["note"] = scene.grid.coarsened["reason"]
+            state = "memory_bound"
+            break
+        pitch, sheet_pitch = pitch / 2, sheet_pitch / 2
+    scene, result = best
+    return scene, result, dict(state=state, tol_K=tol, history=history)
+
+
 def evaluate(board, fills, plan, exits=None, *, ids=None, anchor=None, requests=True, refine=True, opportunities=False, **mesh):
-    scene = Scene(board, fills, plan, exits, **mesh)
-    result = summarize(scene, scene.solve(capture=True))
+    """The thermal screen of a board or stage: solved on a mesh refined to convergence (converge; refine=False: at the
+    given pitch only), then, if a limit is exceeded, the spreading requests on that converged mesh."""
+    if refine:
+        scene, raw, info = converge(board, fills, plan, exits, **mesh)
+    else:
+        scene = Scene(board, fills, plan, exits, **mesh)
+        raw, info = scene.solve(capture=True), None
+    result = summarize(scene, raw)
+    if info is not None:
+        result["mesh"] = info
     result.update(frame="anchor" if anchor else "board", request_mode="alternatives_refill_required")
     if result["state"] != "estimated":
         return result
@@ -774,32 +845,6 @@ def evaluate(board, fills, plan, exits=None, *, ids=None, anchor=None, requests=
             result["requests"], result["opportunities"] = survey(scene, fills, result, cells, exits or [], anchor)
         else:
             result["requests"] = spreading(scene, fills, result, cells, exits or [], anchor)
-    if (
-        refine
-        and result["state"] == "estimated"
-        and (result["excess_K"] <= 0 or any(r["target_met"] for r in result["requests"]))
-    ):
-        # Never size a successful spreader solely on the initial raster. A
-        # marginal result can change sign even at almost identical fill area.
-        p = scene.grid.pitch
-        refined = evaluate(
-            board,
-            fills,
-            plan,
-            exits,
-            ids=ids,
-            anchor=anchor,
-            requests=requests,
-            refine=False,
-            opportunities=opportunities,
-            pitch=p / 2,
-            budget=4 * scene.grid.lab.size,
-        )
-        refined["coarse_rise_K"] = result["peak_rise_K"]
-        refined["coarse_pitch_mm"] = p
-        if refined.get("state") == "estimated":
-            refined["mesh_delta_K"] = abs(refined["peak_rise_K"] - result["peak_rise_K"])
-        return refined
     return result
 
 

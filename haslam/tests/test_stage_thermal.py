@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from types import SimpleNamespace as NS
 
+import math
+
 import pytest
 from shapely.geometry import box, Polygon
 
@@ -144,3 +146,23 @@ def test_junction_limit_class_prior_is_labelled():
     t, row = thermal.junction_limit("F1", "", "fuse", {}, ctx)
     assert t == min(thermal.heat.T_MAX.values()) and "no class rating" in row["basis"]
     assert thermal.junction_limit("C1", "", "capacitor", {"parts": {"C1": {"T_j_max_C": 85}}}, ctx) == (85.0, None)
+
+
+def test_mesh_refines_to_convergence():
+    b, p = fixture()
+    t = thermal.evaluate(b, {}, p, pitch=0.5, requests=False)
+    mesh = t["mesh"]
+    assert mesh["state"] == "converged" and mesh["history"][-1]["delta_K"] <= thermal.MESH_TOL_K
+    assert len(mesh["history"]) >= 2 and t["pitch_mm"] == mesh["history"][-1]["pitch_mm"]
+
+
+def test_mesh_coarsens_only_for_memory_and_says_so(monkeypatch):
+    from haslam.physics import memory
+    b, p = fixture()
+    fine = thermal.grid_bytes(math.ceil(12 / 0.25) * math.ceil(10 / 0.25) * 2, 2)
+    monkeypatch.setattr(memory, "plan_bytes", lambda: fine * 1.01)
+    t = thermal.evaluate(b, {}, p, pitch=0.5, requests=False)
+    assert t["mesh"]["state"] == "memory_bound" and t["pitch_mm"] >= 0.25
+    assert "GB" in (t["mesh"]["history"][-1].get("note") or t.get("mesh_coarsened", {}).get("reason", ""))
+    g = thermal.Grid(b, {}, 0.1)
+    assert g.coarsened and g.coarsened["requested_mm"] == 0.1 and g.pitch > 0.1

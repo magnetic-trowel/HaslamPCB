@@ -139,7 +139,7 @@ class Cycle:
     """One geometry, port set and mesh. Reuse only the five unit heat distributions."""
     host = False
 
-    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, budget=14500, sheet_pitch=.25):
+    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, budget=None, sheet_pitch=.25):
         if not math.isfinite(sheet_pitch) or sheet_pitch <= 0:
             raise ValueError("invalid sheet pitch")
         self.cell = deepcopy(cell)

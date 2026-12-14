@@ -110,3 +110,14 @@ def test_section_power_is_part_of_rail(monkeypatch):
     assert row["via_uuid"] == "bar" and row["reference_W"] == row["resistance_ohm"] > 0
     with pytest.raises(ArithmeticError):
         cb.tag(board, {}, report, {"p": 0.})
+
+
+@pytest.mark.parametrize("buck", [True, False])
+def test_harmonics_run_until_the_omitted_energy_is_below_tolerance(buck):
+    from haslam.stage.cycle_barrels import harmonics
+    first, local, out_c, out_w = harmonics(2., .4, .5, buck, tolerance=1e-4)
+    cap2, wind2 = 4*.4*.6 + .4*.25/12, .25/12
+    assert out_c <= 1e-4*cap2 and out_w <= 1e-4*wind2
+    assert len(first) > 4096                        # no fixed harmonic cap: 1e-4 needs 8192 terms here
+    loose = harmonics(2., .4, .5, buck, tolerance=1e-2)
+    assert len(loose[0]) < len(first) and loose[2] <= 1e-2*cap2

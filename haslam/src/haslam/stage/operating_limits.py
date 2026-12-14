@@ -512,7 +512,7 @@ def assess(board, facts, request, get_fills, mesh):
     if not plan["cells"]:
         if set(request) - {"ambient_search_C", "rise_K"}:
             raise ValueError("export request requires a supported converter")
-        scene = thermal.Scene(board, get_fills(), plan, **mesh)
+        scene, _, report["mesh"] = thermal.converge(board, get_fills(), plan, **mesh)
         report.update(
             scope="thermal only, fixed sustained loads",
             checks=fixed(scene, rise, span),
@@ -579,17 +579,35 @@ def assess(board, facts, request, get_fills, mesh):
         return report
     try:
         fills = get_fills()
-        jobs = []
-        coarse = converter(
-            board, fills, plan, cell, op, dev, request, rise, span, mesh, jobs=jobs
-        )
+        # Refine both meshes (thermal raster and copper sheet) by halving until two successive levels bracket the
+        # same limits within the searches' own resolutions, bounded only by memory (thermal.Grid coarsens and says
+        # so; a level no finer than the last stops the refinement).
+        levels, level, history = [], dict(mesh), []
+        while True:
+            jobs = []
+            row = converter(
+                board, fills, plan, cell, op, dev, request, rise, span, level, jobs=jobs
+            )
+            pitch = row["output_A"]["at_request"].get("actual_pitch_mm")
+            history.append(dict(pitch_mm=pitch, sheet_pitch_mm=level["sheet_pitch"], state=row["state"],
+                                output_A_bracket=row["output_A"]["bracket"],
+                                ambient_C_bracket=row["ambient_C"]["bracket"]))
+            if levels and (pitch is None or pitch >= levels[-1][0]["output_A"]["at_request"].get("actual_pitch_mm", 0)):
+                history[-1]["note"] = "memory bound: no finer thermal mesh fits"
+                state = "memory_bound"
+                break
+            levels.append((row, jobs))
+            if len(levels) > 1 and meshes_agree(levels[-2][0], row):
+                state = "converged"
+                break
+            level = dict(level, pitch=level["pitch"] / 2, sheet_pitch=level["sheet_pitch"] / 2)
+        if len(levels) < 2:
+            raise ValueError("no second mesh level fits in memory to check the first")
+        (coarse, coarse_jobs), (fine, fine_jobs) = levels[-2], levels[-1]
+        jobs = coarse_jobs + fine_jobs
+        report["mesh"] = dict(state=state, history=history)
         report["coarse"] = coarse
-        refined = dict(mesh, pitch=mesh["pitch"] / 2, budget=mesh["budget"] * 4)
-        if "supply_cases" in request:
-            refined["sheet_pitch"] = mesh["sheet_pitch"] / 2
-        report["checks"] = converter(
-            board, fills, plan, cell, op, dev, request, rise, span, refined, jobs=jobs
-        )
+        report["checks"] = fine
         report["comparison"] = compare_meshes(coarse, report["checks"])
         report["dc"] = report["checks"]["mean_paths"]["requested"]
         if "supply_cases" in request:
@@ -613,6 +631,20 @@ def assess(board, facts, request, get_fills, mesh):
     except MODEL_ERRORS as exc:
         missing.append(f"export model: {type(exc).__name__}: {exc}")
     return report
+
+
+def meshes_agree(coarse, fine):
+    """Two mesh levels of the export agree: the same state at the request on both axes, and the same limit within
+    the search's own resolution (or no limit on either)."""
+    for axis in ("output_A", "ambient_C"):
+        a, b = coarse[axis], fine[axis]
+        if a["state"] != b["state"] or a["at_request"]["state"] != b["at_request"]["state"]:
+            return False
+        if (a["limit"] is None) != (b["limit"] is None):
+            return False
+        if a["limit"] is not None and abs(a["limit"] - b["limit"]) > a["resolution"]:
+            return False
+    return True
 
 
 def compare_meshes(coarse, fine):
@@ -686,10 +718,12 @@ def run(
     request=None,
     host=None,
     pitch=0.175,
-    budget=58000,
     sheet_pitch=0.125,
 ):
-    """Report-only boundary. A failed analysis must not damage a finished route."""
+    """Report-only boundary. A failed analysis must not damage a finished route.
+
+    pitch, sheet_pitch: the meshes' starting pitches (mm); each is refined until the reported quantities converge,
+    bounded only by the memory available (assess, thermal.converge)."""
     out = {
         "schema": SCHEMA,
         "state": "unknown",
@@ -765,10 +799,10 @@ def run(
         if "sink_trials_W_K" in spec and not spec.get("rebalance_supply"):
             raise ValueError("sink trials require rebalance_supply")
         out["scenario"] = spec
-        mesh = {"pitch": pitch, "budget": budget, "sheet_pitch": sheet_pitch}
+        mesh = {"pitch": pitch, "sheet_pitch": sheet_pitch}
         if not all(number(x) > 0 for x in mesh.values()):
             raise ValueError("positive mesh settings required")
-        out["mesh"] = mesh
+        out["mesh_start"] = mesh
         out.update(
             assess(load(str(path)), facts, spec, lambda: fills_of(str(path)), mesh)
         )
@@ -869,9 +903,8 @@ def main():
     parser.add_argument("--intent")
     parser.add_argument("--request")
     parser.add_argument("--output", "-o")
-    parser.add_argument("--sheet-pitch-mm", type=float, default=0.125)
-    parser.add_argument("--thermal-pitch-mm", type=float, default=0.175)
-    parser.add_argument("--thermal-budget", type=int, default=58000)
+    parser.add_argument("--sheet-pitch-mm", type=float, default=0.125, help="starting sheet pitch (refined)")
+    parser.add_argument("--thermal-pitch-mm", type=float, default=0.175, help="starting thermal pitch (refined)")
     args = parser.parse_args()
     report = run(
         args.board,
@@ -879,7 +912,6 @@ def main():
         request=args.request,
         sheet_pitch=args.sheet_pitch_mm,
         pitch=args.thermal_pitch_mm,
-        budget=args.thermal_budget,
     )
     text = json.dumps(report, allow_nan=False)
     if args.output:

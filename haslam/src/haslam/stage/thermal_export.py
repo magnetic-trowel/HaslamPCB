@@ -138,7 +138,7 @@ def host_cycle(
     sink,
     splits,
     pitch=0.35,
-    budget=14500,
+    budget=None,
     sheet_pitch=0.25,
     check_waveform=False,
 ):

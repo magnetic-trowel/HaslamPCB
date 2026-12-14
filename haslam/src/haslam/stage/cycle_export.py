@@ -108,8 +108,8 @@ class Export(cycle.Cycle):
     host = True
 
     def __init__(self, board, fills, cell, plan, *, feed, load, split=None,
-                 pitch=.35, budget=14500, sheet_pitch=.25):
-        if not all(math.isfinite(x) and x > 0 for x in (pitch, budget, sheet_pitch)):
+                 pitch=.35, budget=None, sheet_pitch=.25):
+        if not all(math.isfinite(x) and x > 0 for x in (pitch, sheet_pitch)):
             raise ValueError("invalid grid")
         self.cell = deepcopy(cell)
         self.ports = None

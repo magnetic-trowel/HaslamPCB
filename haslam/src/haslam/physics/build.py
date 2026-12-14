@@ -1156,9 +1156,13 @@ def with_planned_heat(board, brief, facts):
     # The DC plan builds its own brief from the facts, as the evaluator does (a plan on the placement brief is not
     # the one scored: planned_injections), on a copy of the board (it applies the facts' pin facts to it).
     dissipation = planned_part_heat(copy.deepcopy(board), facts)
+    # Its power is the DC plan's from the stated loads (an assumed source, with that basis); whether the part is a
+    # heat source at all rests on how the brief classified it (a pass-on part's draw is no heat, heat.PASS_ON), so
+    # the structure carries the brief's own confidence in that part, not a set number.
     extra = [
         dict(id=f"heat:{p['ref']}", kind="heat_source", part=uuid, P_W=dissipation[p["ref"]],
-             confidence=0.6)
+             confidence=need(p, "confidence", p["ref"]), assumed=True,
+             basis="planned: the intent's DC plan (haslam.excite.dc.planned_part_heat), not the brief's classification")
         for uuid, p in brief.get("parts", {}).items()
         if uuid not in supplied and dissipation.get(p.get("ref"), 0) >= HEAT_SOURCE_MIN_W
     ]
