@@ -421,3 +421,28 @@ def test_explicit_numbered_table_survives_newer_format_stamp(tmp_path):
       (segment (start 1 2) (end 3 4) (width 0.2) (layer "F.Cu") (net 5))
       (segment (start 3 4) (end 6 6) (width 0.2) (layer "F.Cu") (net 5 "supply")))''')
     assert [t.net for t in kicad_file.load(path).tracks] == ["supply", "supply"]
+
+
+def test_leftover_numbered_line_keeps_named_pad_nets(tmp_path, board):
+    """A KiCad 10 board with one leftover (net 0 "") table line next to named items: the net
+    form is decided per item, so every pad, track and zone keeps its net."""
+    text = FIXTURE.read_text()
+    i = text.index("\n\t(footprint")
+    p = tmp_path / "mixed.kicad_pcb"
+    p.write_text(text[:i + 1] + '\t(net 0 "")\n' + text[i + 1:])
+    b = kicad_file.load(p)
+    pads = [q.net for f in board.footprints for q in f.pads]
+    assert any(pads)
+    assert [q.net for f in b.footprints for q in f.pads] == pads
+    assert [t.net for t in b.tracks] == [t.net for t in board.tracks]
+    assert [z.net for z in b.zones] == [z.net for z in board.zones]
+
+
+def test_mixed_numbered_and_named_items(tmp_path):
+    path = tmp_path / "mixed.kicad_pcb"
+    path.write_text('''(kicad_pcb (version 20260206)
+      (net 0 "") (net 5 "supply")
+      (segment (start 1 2) (end 3 4) (width 0.2) (layer "F.Cu") (net 5))
+      (segment (start 3 4) (end 6 6) (width 0.2) (layer "F.Cu") (net 5 "supply"))
+      (segment (start 6 6) (end 8 8) (width 0.2) (layer "F.Cu") (net "GND")))''')
+    assert [t.net for t in kicad_file.load(path).tracks] == ["supply", "supply", "GND"]
