@@ -2076,6 +2076,8 @@ def legal(design: Design, margin: float = 0.0) -> list:
     if walls := getattr(design, "margin_walls", ()):
         index = getattr(design, "margin_index", None)
         for i, parts in enumerate(cop):
+            if getattr(B[i], "stage", None) is None:
+                continue        # Margin walls bind the held stage modules only (io.load)
             for g, _ in parts:
                 for k in index.query(g) if index is not None else range(len(walls)):
                     if walls[k].intersects(g) and (dp := depth(g, walls[k])) > 1e-9:

@@ -269,7 +269,8 @@ def _run(a):
         stage_rep["rejected_interfaces"] = design.stage_rejections
         stage_rep["notes"] = [n for n in design.notes if n.startswith(("stage ", "module "))]
         rep["stages"] = stage_rep
-    if os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1":
+    if os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1" and any(getattr(b, "stage", None) is not None
+                                                             for b in design.bodies):
         rep["placement_violations"] = len(loop.illegal(design))
     rep["write"] = io.write(design, drawn, a.out)
     if getattr(design, "physics", None):

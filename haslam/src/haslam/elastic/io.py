@@ -423,6 +423,9 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
         taken |= set(mb.refs)
         bodies.append(mb)
     bodies += [b for r, b in plain.items() if r not in taken]
+    # the stage modules held as rigid bodies: the stage options (HASLAM_STAGE_*, HASLAM_PHYSICAL_PAD_BONDS) act on
+    # these only, so a board with none held loads exactly as without stages (haslam.elastic.stages)
+    stage_held = [b for b in bodies if getattr(b, "stage", None) is not None]
 
     # nets
     brief, tension = _brief_tensions(board, notes)
@@ -478,10 +481,13 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
             ns = nets[name]
             ns.width = max(width, power.target(ns))
 
-    if os.environ.get("HASLAM_STAGE_WIDTHS") == "1":
+    if os.environ.get("HASLAM_STAGE_WIDTHS") == "1" and stage_held:
+        # the stage output and feed targets size only the nets of the held stages' own pads
         from haslam.stage import host_widths, options
         facts = options.operating_facts(Path(path)) if intent is None else _intent_doc(intent)
-        host_widths.apply(board, brief, facts, nets, notes, power.target)
+        stage_nets = {p.net for b in stage_held for p in b.pads if p.net and not p.port}
+        host_widths.apply(board, brief, facts, {n: ns for n, ns in nets.items() if n in stage_nets}, notes,
+                          power.target)
 
     single = sorted(n for n, s in nets.items() if len(s.pins) < 2)
     if single:
@@ -543,7 +549,9 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
                min_clearance=float(rules.clearance) if rules and rules.clearance else 0.15,
                min_width=track_min, keepouts=keepouts, source=path,
                uuids={r: uuids[r] for b in bodies for r in b.refs if r in uuids})
-    if os.environ.get("HASLAM_STAGE_MARGIN") == "project":
+    if os.environ.get("HASLAM_STAGE_MARGIN") == "project" and stage_held:
+        # the project's Margin drawings as copper obstacles, only while a stage module is held: relax and
+        # launch.separate move only stage bodies off them; the walls keep the drawn copper off them
         from .launch import margin_walls
         d.margin_walls = margin_walls(path, d.edge_clearance)
         from shapely import STRtree
@@ -560,8 +568,9 @@ def load(path, modules=None, intent=None, ground_vias="none", optimization=None)
     from haslam.stage.assembly import permissions
     from haslam.stage.options import _intent_knob
     doc = _intent_doc(intent)
-    if os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1" or _intent_knob(path,doc,"stage") is not None:
-        d.stage_pad_permissions = permissions(board,path,doc)
+    if stage_held and (os.environ.get("HASLAM_STAGE_ASSEMBLY") == "1" or _intent_knob(path, doc, "stage") is not None):
+        # the in-pad via permissions bind the held stages' pads only (_slot_place)
+        d.stage_pad_permissions = permissions(board, path, doc)
     if board.stackup:
         d.board_thickness = board.stackup.thickness
     for n in specs:
@@ -889,7 +898,8 @@ def _slot_place(design, body, pi, ns, taken):
     # (filled via-in-pad on small lands stays opt-in in the router's policy).
     allow_inside = ((ns.power_limits or {}).get("via_in_pad", policy.get("via_in_pad", True))
                     and not policy.get("price_per_via_in_pad"))
-    if hasattr(design,"stage_pad_permissions") and design.stage_pad_permissions is not True:
+    if (getattr(body, "stage", None) is not None and hasattr(design, "stage_pad_permissions")
+            and design.stage_pad_permissions is not True):
         from haslam.stage.assembly import accepts
         rule = (design.stage_pad_permissions or {}).get((pad.ref,pad.number,pad.net))
         allow_inside = allow_inside and rule and accepts(rule,size,drill)

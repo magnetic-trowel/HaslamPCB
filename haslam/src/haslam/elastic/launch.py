@@ -90,8 +90,8 @@ def separate(design):
     origin = Point(0, 0)
     changes = []
     for i, body in enumerate(design.bodies):
-        if body.fixed:
-            continue
+        if body.fixed or getattr(body, "stage", None) is None:
+            continue        # only a held stage module is moved off Margin (relax.legal's "margin" kind)
         denied = []
         for p in [*body.pads, *body.copper]:
             shape = body.place(p.shape)

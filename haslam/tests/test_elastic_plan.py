@@ -823,6 +823,9 @@ def test_physical_pad_bonds_need_shared_copper(monkeypatch, threshold):
     for pad in part.pads:
         pad.number = "1"
     design = _design([part], {"A": NetSpec("A", 0.2, 0.2, 0.2, pins=pins)})
+    # an ordinary part keeps the pin-number bond: the option binds held stage modules only
+    assert len(P._bonded_groups(design, pins)) == 1
+    part.stage = dict(name="stage:U")
     groups = P._bonded_groups(design, pins)
     assert sorted(map(sorted, groups)) == [pins[:2], pins[2:3], pins[3:]]
     monkeypatch.delenv("HASLAM_PHYSICAL_PAD_BONDS")
