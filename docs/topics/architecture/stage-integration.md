@@ -1,136 +1,132 @@
-# Combined stage builder · Opus integration review
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Stage integration: converter stages in the elastic flow
 
-This cumulative change applies once to HaslamPCB main at
-`add96b15b6f0d2604ece7d722aa49edceed1b467`. It includes all six research
-arms through J101-Opus, including their stage dependencies. Do not stack any earlier bundles. Compare the
-single commit to your actual integration branch before cherry-picking.
-Start with the project Python environment, the project's KiCad tools,
-datasheets and clean, independent checkouts. Keep the input PCB, project,
-rules and intent sidecars together. Use unplaced, unrouted sources.
+Scope: how `python -m haslam.elastic` synthesizes converter stages, holds them as rigid modules, picks among their
+variants in the board, checks the delivered copper and reports operating limits; the optional electrical request an
+intent file may carry; how `layout.sh` selects this flow. Not here: the stage synthesis search ->
+[stage exploration](stage-exploration.md); package checks, load definition and the final audit's statuses ->
+[stage connectivity](stage-connectivity.md); environment flags -> [stage host feeds](stage-host-feeds.md); AC
+extraction and the hosted front -> [stage broadband](stage-broadband.md); post-route limits ->
+[operating limits](operating-limits.md).
+Keys: haslam.elastic, --stages, --legacy-stages, --stage-trials, --no-stage-pick, --planned-heat, --operating-request,
+--print-plan, stages.synthesize, synth_need, stages.pick, stages.final_audit, stage_via_violations,
+portfolio_environment, HASLAM_STAGE_SRC, HASLAM_STAGE_CACHE, HASLAM_STAGE_SYNTH_S, HASLAM_LAYOUT_PRIMARY,
+HASLAM_OPERATING_REQUEST, haslam.stage.electrical_request, knobs.stage.electrical, electrical frontier,
+stage-report.json, stages.electrical, stages.final, operating_limits
 
-## Run the default
+## Run
 
-Install the candidate checkout including Numba and Optuna. For local
-development use `python -m pip install -e "./haslam[dev]"` in a dedicated
-environment. The LLM workflow's synth/scripts/layout.sh starts fresh
-primary attempts with Elastic, retaining restart.py, resume, joint alternate,
-last-mile and scoring stages. It requires the project's pinned Freerouting
-build and KiCad environment. HASLAM_LEGACY_STAGES=1 restores the previous
-primary command for comparisons. The frozen tree includes the elastic
-and power workers. Look in each attempt for stage-report.json. Later
-finishing or power-copper edits can change that attempt. Repeat verification
-on the final selected board before relying on any attempt-level numbers.
+```sh
+export PYTHONPATH="$PWD/haslam/src:$PWD/tools/research/llm-design/synth/src:$PWD/tools/research/elastic"
+python -m haslam.elastic input.kicad_pcb output.kicad_pcb --outline fixed --report report.json
+```
 
+The flow needs Numba (the elastic planner) and Optuna (stage synthesis), both haslam dependencies. `layout.sh` keeps
+`haslam.joint.cli` as its primary; `HASLAM_LAYOUT_PRIMARY=elastic` selects this flow for the primary attempts (opt-in
+until an A/B decides; the frozen run tree then also carries `tools/research/{elastic,power}`).
 
-    export PYTHONPATH="$PWD/haslam/src:$PWD/tools/research/llm-design/synth/src:$PWD/tools/research/elastic:${PYTHONPATH:-}"
-    export HASLAM_STAGE_SRC="$PWD"
-    python -m haslam.elastic input.kicad_pcb output.kicad_pcb --report report.json
+## Flow of one run
 
-Automatic stage creation now runs conventional synthesis, then paired pose
-and conductor proposals from the original complete roots. Extra layouts
-must pass interface and path checks. The primary and its normal alternatives
-remain available. Extra layouts are full records to avoid inheriting the
-primary's measurements. The host uses physical pad connectivity, lane
-launch access, assembly checks, stage widths and Margin obstacles.
-`--legacy-stages` disables these additions for attribution. Use the main
-baseline for a true control because shared upstream physics also changed.
-`--stages none` still skips stages. FILE imports are for explicit replay.
-A direct low-level `stage_synth.py` run builds isolated alternatives only.
+1. **Electrical request** (`--stages auto`): `electrical_request.read` on the intent sidecar. Absent ->
+   `stages.electrical.state = "missing_request"`; unreadable or invalid -> `"invalid_request"` with the error. Neither
+   stops the run.
+2. **Synthesis**: `stages.synthesize` runs `tools/research/elastic/stage_synth.py` from `HASLAM_STAGE_SRC` (default
+   this checkout) in a subprocess, one stage per supported commutation cell, cached under `HASLAM_STAGE_CACHE` (key:
+   board, intent, stage code including `tools/research/power`, and the environment inputs that change synthesis). A
+   board with no converter cell starts no subprocess.
+3. **Budget**: synthesis gets its own need, `synth_need` (counted work on `haslam.budget`'s clock, sized by the
+   board's commutation cells; `HASLAM_STAGE_SYNTH_S` overrides). The run clock starts after synthesis and pick
+   (`start_run(T, after_s=...)`), so they never shorten placement or routing. `--print-plan` shows the planned total
+   with synthesis; `--time` is a minimum of that total.
+4. **Electrical frontier** (valid request only): the request's variants are compared (below); the nondominated set
+   comes back as one stage spec whose variants are its members.
+5. **Pick**: `stages.pick` places each stage's variants in the board (seeded trials with the physics terms) and keeps
+   the best; a failure is recorded as `pick_error` and the run continues with variant 0.
+6. **Load, plan, draw, finish** as for any elastic run, with the stage bodies held rigid.
+7. **Final audit** (`stages.final_audit`, after every copper writer): KiCad refill and DRC plus the copper graph on the
+   stage bodies. Via-in-pad is judged only on stage-body pads and only for vias the flow added
+   (`assembly.check_board(..., baseline=input)`). Recorded under `stages.final`.
+8. **Operating limits** on the delivered board (`haslam.stage.operating_limits`; scenario from `--operating-request`
+   or `HASLAM_OPERATING_REQUEST`), recorded as `operating_limits`.
 
-## What the LLM should supply
+| option | effect |
+|---|---|
+| `--stages auto` (default) | steps 1-8 |
+| `--stages none` | no stage work; the plan equals that of a run whose synthesis holds no module |
+| `--stages FILE` | import a stage file (explicit replay); no synthesis |
+| `--legacy-stages` | skip the electrical request and the portfolio options; for comparisons, not main's code path |
+| `--no-stage-pick` | take each stage's first variant; an electrical frontier is then blocked (it needs the pick) |
 
-Include electrical data with each supported single buck using the existing
-converter declaration. Replace every value in this illustrative example.
-Use design requirements for limits, cite the source for each model input,
-and list assumptions. Never invent a connector, rating, pad split or
-parasitic to silence a missing-data result.
+The planner options the stage flow switches on (`portfolio_environment`: widths, physical pad bonds, Margin walls,
+lane launch, assembly permissions) act only on held stage bodies and their pads, except that Margin drawings keep
+copper off them board-wide while a stage is held. With no module held a run equals `--stages none`
+([stage host feeds](stage-host-feeds.md#environment-flags-read-by-the-router)).
+
+## The electrical request
+
+Optional, per supported single buck, in the converter declaration. Give it only when the datasheet or design data
+for its fields is known; leave it out rather than invent a connector, rating or parasitic.
 
 ```python
 d.converter(
-    "U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=2,
-    f_sw_Hz=500000, t_i_s=4e-9, why="Example nominal load and measured current edge",
+    "U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=2, f_sw_Hz=500e3, t_i_s=4e-9,
+    why="nominal load; current edge from the datasheet",
     electrical=dict(
         source=["J1.1", "J1.2"], load=["J2.1", "J2.2"],
-        evidence="Example only. Replace with design requirements and component data.",
-        assumptions=["Fixture impedance and effective C values are illustrative"],
+        evidence="bench supply lead model; C1 DC-bias curve",
+        assumptions=["source inductance from the lead length"],
         cases={
-            "typical": dict(source_ohm=0.020, source_H=10e-9, cap_scale={"C1":0.8}),
-            "biased": dict(source_ohm=0.030, source_H=30e-9, cap_scale={"C1":0.5}),
+            "typical": dict(source_ohm=0.020, source_H=10e-9, cap_scale={"C1": 0.8}, why="lead model; C1 at 12 V"),
+            "biased": dict(source_ohm=0.030, source_H=30e-9, cap_scale={"C1": 0.5}, why="long leads; C1 at 85 C"),
         },
-        priority=["edge_ripple_V", "export_conversion_loss_W"],
-        limits={"edge_ripple_V":0.25, "export_junction_C":110},
+        limits={"edge_ripple_V": 0.25, "export_junction_C": 110},
     ),
 )
 ```
 
-The generator writes `knobs.stage.electrical` in the usual
-`*.haslam_intent.json`. A JSON producer provides the electrical object
-above plus `cell` (for example `cell:buck:U1`) and `frequency_Hz`.
-The matching `facts.cells` entry must state positive V_in_V, V_out_V,
-I_out_A and f_sw_Hz. Supply t_i_s to replace an edge prior. Both pin lists
-use positive then return. Supply all participating input capacitor references
-exactly once per case. Each factor multiplies the existing model C.
-For repeated physical pads, `split` maps ref.pin to a UUID-to-fraction
-mapping. Separate package pin shares use `shares` per stage-broadband.md.
-The AC model ties repeated lands ideally. Replay uses the nominal operating
-point, varying source and effective capacitance. Different output loads
-need separate packages. Only one physical feed and one complete buck
-are supported by the automatic electrical comparison. Joint PWM on
-shared banks remains available through the broadband Python API.
+1. Fields: `cell, source, load, frequency_Hz, cases, evidence, assumptions`, optional `limits`; per case `source_ohm,
+   source_H, cap_scale`, optional `why`. Unknown fields are refused with the allowed list. Values above are
+   illustrative.
+2. `source`, `load`: positive pin first, then return. The build checks that each REF.PIN exists, that the positive
+   pins sit on the converter's input and output nets, and that every `cap_scale` reference is a capacitor; a factor
+   multiplies the model's C.
+3. The generator writes `knobs.stage.electrical` in `*.haslam_intent.json`; the matching `facts.cells` entry states
+   `V_in_V, V_out_V, I_out_A, f_sw_Hz` (and `t_i_s` when given).
+4. Pad current shares are not supplied: the engine divides a terminal's current among its pins and repeated lands by
+   land area (solder-joint conductance), recorded under `stages.electrical.plan`.
 
-## How decisions work
+## How the comparison decides
 
-The request triggers separate fixed-outline routes for the actual module
-variants on the input seed, independent DRC, assembly and return checks,
-two electrothermal grids and two AC grids. This can cost minutes per
-alternative. Default electrical resolution is 128 harmonics, with direct
-field checks at harmonics 3 and 13. The grids, tolerance and frequencies
-are initial numerical settings in electrical_request.job. Check mesh and
-frequency convergence on each new technology. A failed solve excludes
-that alternative. The solver compares maxima across cases and grids on
-eight objectives. Explicit limits and unresolved coverage gate eligibility.
-The priority list orders the nondominated survivors lexicographically,
-then the remaining metrics follow METRICS in electrical_request.py.
-No universal temperature-rise threshold is added by this comparison.
-Earlier DC screens and operating reports retain their own assumptions.
+1. Each variant is routed on the input seed with the outline fixed, checked (DRC, assembly, return paths) and solved
+   electrothermally and in AC for every case.
+2. Resolution is the engine's, refined to convergence at the solver tolerance `broadband.TOL` (relative): harmonics
+   until the truncated tail holds less than TOL of the switching pulse's AC energy; anchor frequencies added where
+   held-out checks miss by more than TOL; AC and export grids halved from the narrowest contact land until port
+   impedance, conversion loss and junction rises change by less than TOL. A level that would not fit in available
+   memory stops refinement, recorded as `memory_bound`.
+3. Objectives: every metric in `electrical_request.METRICS` (maximum over cases and grids) plus, per stated limit, its
+   exceedance (amount over the limit, 0 within). A failed solve or unresolved coverage excludes a variant (a missing
+   measurement, listed under `excluded`); nothing else does.
+4. The nondominated set is the frontier. `stages.electrical` lists each member's metrics, `exceeds` and `loss_W`, and
+   each dominated variant with what dominates it. The pick (step 5 above) chooses among the members in the board.
+5. `confirm` binds the decision to the delivered member: `conditional` when the delivered board equals the member's
+   compared routing, else `recheck_required` with the reason. Measurements never transfer to another routing.
 
-Inspect `stages.portfolio_trials`, `stages.pick`, `stages.placed`,
-`stages.final`, `stages.electrical`, `judge`, `plane_audit` and
-`operating_limits`. The comparison leaves raw reports under a fresh
-stage-replay directory next to the output. A selected module is tagged
-and rerouted in the requested final flow. A changed output digest or
-failed final checks require fresh review. Even an identical board remains
-conditional. Byte comparison is deliberately conservative about reserialization.
-Missing requests and blocked comparisons leave the normal host picker
-available for layout generation. They carry no electrical clearance.
-A malformed request raises an error. A failed synthesis can still leave
-the existing loose-part fallback in the report. Count releases and
-fallbacks separately. Process success alone never means board success.
+## Reports
 
-## Matched evaluation
+| key | content |
+|---|---|
+| `stages.portfolio_trials`, `stages.pick` | synthesis trials; per stage the variants' pick scores and the chosen one |
+| `stages.electrical` | request state, frontier, excluded and dominated variants, resolution, chosen member |
+| `stages.placed`, `stages.final` | held stages and ports; final audit status ([stage connectivity](stage-connectivity.md)) |
+| `operating_limits` | post-route limits of the delivered board ([operating limits](operating-limits.md)) |
 
-From the candidate checkout, use a fresh results directory.
+Exit status 0 is not a board verdict: read `stages.final` and `operating_limits`, and score the delivered board with
+KiCad DRC.
 
-    python tools/research/elastic/stage_portfolio_bench.py ../main-base results \
-        inputs/*/*.kicad_pcb --seeds 0 1 2 --ablate
+## Tests
 
-The harness selects each tree's source explicitly, uses isolated caches and
-one board, seed and mode per directory, runs fixed-outline negotiate and
-appends results.jsonl. The baseline ignores the new request. For pure
-solver attribution, also compare identical frozen logical inputs and
-separately compare newly generated LLM packages. Record the base revision,
-Python, KiCad, environment and hardware. Verify clean trees. Use identical
-time budgets and repeat noisy results. Check each raw report even when the
-bench exits successfully. Count unsupported, failed, timed-out, dropped,
-unaudited and unverified cases. Compare integrity, DRC, opens, placement,
-hazards, retained cells, thermal limits, AC and conversion loss, ripple,
-component RMS currents, wall time and peak memory. Never sum overlapping
-loss models. Run independent native refill and electrical validation on the
-delivered outputs. Investigate every new hard failure before integration.
-
-    python -m pytest -q haslam/tests/test_stage*.py haslam/tests/test_elastic_stages.py \
-        haslam/tests/test_barrel_ac.py haslam/tests/test_copper.py haslam/tests/test_physics*.py \
-        haslam/tests/test_operating_copper.py tools/research/llm-design/synth/tests/test_{converter,haslam_intent}.py
-
-Earlier research notes describe the component APIs and historical defaults.
-This document describes the candidate's entry point and supersedes those defaults.
+`haslam/tests/test_elastic_stage_scope.py` (scoping, budgets, final audit, invalid request),
+`test_stage_portfolio_integration.py` (request validation, frontier, confirm), `test_stage_via_in_pad.py`,
+`test_stage_export_refinement.py`, `test_stage_broadband.py`.
