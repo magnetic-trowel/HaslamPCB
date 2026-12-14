@@ -26,6 +26,8 @@ host-inputs.json, haslam.stage.thermal_export, split_contacts, export_plan, host
 
 `haslam.elastic.stages.portfolio_environment()` sets all five (`WIDTHS`, `PHYSICAL_PAD_BONDS`, `LAUNCH`, `ASSEMBLY`,
 `MARGIN=project`) for one invocation; `hosted.route_host` sets `PHYSICAL_PAD_BONDS`, `WIDTHS`, `ASSEMBLY`.
+Each acts only on held stage bodies and their pads (Margin walls: board-wide while a stage is held), so a run
+holding no module equals `--stages none`.
 
 ## Width targets (host_widths)
 

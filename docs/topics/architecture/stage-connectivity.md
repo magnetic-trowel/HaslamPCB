@@ -24,23 +24,27 @@ A stage is a proposal until the delivered board passes these checks. A violation
    placement and flips. Required external nets = member nets ∩ nets on non-members.
 2. **Complete export**: an exported module needs clean KiCad DRC, a physical path from every required pad to its port,
    and the exact source group, member references and exit-net multiset. The importer rejects partial membership.
-3. **Via permission**: no via in a solderable land unless [the package review](#package-review-before-layout) or the
-   board-wide knob allows it (`assembly.check_board`).
+3. **Via permission**: a via the stage adds in a solderable land follows the policy below (`assembly.check_board`);
+   under `forbid` only [the package review](#package-review-before-layout) grants exceptions.
 4. **Pad goals** (`launch.terminal_faces`): an SMD primitive fully covered by a larger same-number, same-net primitive
    is dropped as a routing goal only; it stays for collisions and final pad checks.
 5. **Capacity**: `capacity_verified` is always `false`; DC, via and thermal screens are estimates.
 
 ## Via-in-pad permission
 
-| Intent | `options.via_in_pad` | `assembly.permissions` |
+| Setting | `options.via_in_pad` | `assembly.permissions` |
 |---|---|---|
-| no stage knobs | `forbid` | `False` |
-| `{"knobs":{"stage":{"via_in_pad":"allow"}}}` | `allow` | `True` (board-wide) |
+| nothing set | `warn` (default) | `True`: allowed, reported |
+| `knobs.stage.via_in_pad`, else the project's `HASLAM_STAGE_VIA_IN_PAD` text variable / `HASLAM_SET stage_via_in_pad`, else the environment | that value (`allow`, `warn` or `forbid`) | `True` for `allow`/`warn`, `False` for `forbid` |
 | `exposed_pads` present, `via_in_pad` absent or `allow` | `forbid` | dict of validated `allow` return pads only |
-| `exposed_pads` present, `via_in_pad` = `forbid` | `forbid` | `False` (explicit prohibition vetoes exceptions) |
+| `exposed_pads` present, `via_in_pad` set to anything else | `forbid` | `False` |
 
-Only design intent grants permission; warnings, project variables and environment settings do not. Use the
-board-wide `allow` only for a process approved across the board, never to grant one pad.
+1. Only vias a stage adds are judged: a via present in the source board (same net and drill, centre within 1e-3 mm,
+   `assembly.added_vias`) is the designer's and never counted, and `max_new`/`min_new` count added vias only.
+2. In a pad means: under `warn`/`allow` the via centre lies inside the pad; under `forbid` the drill touches the pad
+   (a drill whose edge reaches the land wicks solder).
+3. Per-pad approvals are honoured everywhere the stage places vias (`copper.synthesize`, `thermal_vias`,
+   `escape.channels`, `interface.Contract`).
 
 ## Package review before layout
 
