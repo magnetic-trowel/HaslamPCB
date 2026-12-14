@@ -7,6 +7,7 @@ label, the peak RSS and the RSS at the stage's entry. Labels nest (a stack); the
 report() returns the per-stage table plus the sizes of the objects each stage left (sizes()).
 """
 import json
+import os
 import threading
 import time
 from contextlib import contextmanager
@@ -21,6 +22,12 @@ _dur = {}             # label -> seconds
 _sizes = []           # (label, {name: bytes})
 _timeline = []        # (t, rss, label) every 0.5 s
 _t0 = time.time()
+# research guard: the process ends itself (exit 3, profile dumped) above this RSS (the shared host's 30 GB job rule)
+KILL_GB = float(os.environ.get("HLR_KILL_GB", "28"))
+# dry mode: a window solve over this many nodes records its sizes and is refused (MemoryError: the evaluator then
+# coarsens it), so a board's windows can be listed without solving the big ones
+DRY_NODES = int(os.environ.get("HLR_DRY_NODES", "0"))
+DUMP = os.environ.get("HLR_DUMP")
 
 
 def cur():
@@ -33,6 +40,11 @@ def _sampler():
     while True:
         r = cur()
         lab = _stack[-1]
+        if r > KILL_GB * 1e9:
+            if DUMP:
+                dump(DUMP)
+            print(f"memprof: RSS {r / 1e9:.1f} GB over {KILL_GB} GB in stage {lab}: exit", flush=True)
+            os._exit(3)
         if r > _peak.get(lab, 0):
             _peak[lab] = r
         t = time.time() - _t0
@@ -192,7 +204,16 @@ def wrap(obj, name, lab, after=None):
 
 def install(ES, HL=None, EV=None):
     ES.System._precond = _precond
-    wrap(ES.System, "__init__", "system")
+    s_init = ES.System.__init__
+
+    def sys_init(self, op, f):
+        if DRY_NODES and op.net.n_nodes > DRY_NODES:
+            _sizes.append(("dry", dict(nodes=int(op.net.n_nodes), n_br=int(op.net.n_br), ny=op.net.m.ny, nx=op.net.m.nx,
+                                       subs=len(op.net.subs), layers=len(op.net.m.layers), pitch=op.net.m.pitch, f=f)))
+            raise MemoryError(f"dry: {op.net.n_nodes} nodes")
+        with stage("system"):
+            s_init(self, op, f)
+    ES.System.__init__ = sys_init
     wrap(ES.System, "solve_many", "cocg")
     wrap(ES.System, "_incidence", "incidence")
     o_init = ES.Operator.__init__

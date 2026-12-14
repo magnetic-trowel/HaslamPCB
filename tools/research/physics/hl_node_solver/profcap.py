@@ -28,6 +28,7 @@ STORE = Path.home() / "haslam-baselines"
 def main():
     board, outdir = sys.argv[1], Path(sys.argv[2])
     dump_caps = os.environ.get("HLR_CAPTURE") == "1"
+    os.environ.setdefault("HLR_DUMP", str(outdir / "memprof.json"))
     import memprof as MP
     outdir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="hlr-", dir=os.environ.get("HASLAMQ_SCRATCH") or None))
