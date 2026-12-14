@@ -1467,7 +1467,10 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
     for net, nv in nl.nets.items():
         if net in g or net in sw:
             continue
-        qs = sorted({p.ref for p in nv.pins if roles.parts[p.ref].kind == 'transistor'})
+        # a transistor whose pin on the node is its gate or base only drives from it (coil gun's 2N2222 base on a
+        # phototransistor's collector): it switches no current through the node, so it is no leg of a half-bridge
+        qs = sorted({p.ref for p in nv.pins if roles.parts[p.ref].kind == 'transistor'
+                     and (p.fn or '').upper() not in ('G', 'B', 'GATE', 'BASE')})
         if len(qs) < 2:
             continue
         lo, hi = [], []
