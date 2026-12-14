@@ -61,3 +61,17 @@ def test_elastic_synthesizes_with_this_checkouts_stage_package_by_default(monkey
     from haslam.elastic import stages
     monkeypatch.delenv("HASLAM_STAGE_SRC", raising=False)
     assert (stages.stage_src() / "haslam" / "src" / "haslam" / "stage" / "menu.py").is_file()
+
+
+def test_the_run_budget_keeps_the_stage_menus_folder(monkeypatch):
+    """run() builds the stage menu (stage_modules=auto), sets stage_modules to the menu's folder, then computes the run's
+    budget: that must not put --set stage_modules=auto back, or the stages would read "auto" as a folder."""
+    import types
+    from haslam import settings as S
+    monkeypatch.delenv(S.ENV, raising=False)
+    sets = ["stage_modules=auto", "final_power_copper=0"]
+    S.use(sets)
+    S.use(["stage_modules=/menu/modules/board"])
+    a = types.SimpleNamespace(time=900, set=sets, input="in.kicad_pcb")
+    assert cli._run_budget(a) == 900.0
+    assert S.merge("stages", {}, {})["stage_modules"] == "/menu/modules/board"

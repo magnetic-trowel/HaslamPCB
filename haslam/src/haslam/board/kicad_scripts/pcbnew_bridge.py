@@ -492,9 +492,10 @@ def _xy(p):
     return [_mm(p.x), _mm(p.y)]
 
 
-def _item_poly(item, layer, max_error, clearance=0):
+def _item_poly(item, layer, max_error, clearance=0, inside=False):
     ps = pcbnew.SHAPE_POLY_SET()
-    item.TransformShapeToPolygon(ps, layer, int(clearance), int(max_error), pcbnew.ERROR_OUTSIDE)
+    item.TransformShapeToPolygon(ps, layer, int(clearance), int(max_error),
+                                 pcbnew.ERROR_INSIDE if inside else pcbnew.ERROR_OUTSIDE)
     ps.Simplify()
     return _polyset(ps)
 
@@ -644,15 +645,39 @@ def _pads(board, cu, max_error, comp_ids):
         if hasattr(fp, "IsNetTie"):
             fp_rec["net_tie"] = bool(fp.IsNetTie())
         for pad, pin in zip(fp.Pads(), pins):
-            layers = [board.GetStandardLayerName(l) for l in cu if pad.IsOnLayer(l) and pad.FlashLayer(l)]
+            flash = [l for l in cu if pad.IsOnLayer(l) and pad.FlashLayer(l)]
+            mode = None
+            if not flash and pad.HasHole() and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH \
+                    and hasattr(pad, "GetUnconnectedLayerMode"):
+                # a plated pad whose copper KiCad removes on every layer nothing connects on
+                # (remove_unused_layers, keep_end_layers no), with nothing connected yet: it has no
+                # copper now, but a track of its net that meets it on a layer joins it there and its
+                # ring comes back (KiCad's ratsnest counts it as a pad to reach). Exported as it is
+                # once connected, on every copper layer it may flash on (gugray magic eye: J2's
+                # pogo pins, fantomsam nixie clock: TR1's pins dropped, their nets seen whole)
+                flash = [l for l in cu if pad.IsOnLayer(l) and pad.ConditionallyFlashed(l)]
+                if flash:
+                    mode = pad.GetUnconnectedLayerMode()
+                    pad.SetUnconnectedLayerMode(pcbnew.UNCONNECTED_LAYER_MODE_KEEP_ALL)
+            layers = [board.GetStandardLayerName(l) for l in flash]
             polys = {}
             shapes = set()
-            for l in cu:
-                if pad.IsOnLayer(l) and pad.FlashLayer(l):
+            conn = {}
+            try:
+                for l in flash:
                     rings = _item_poly(pad, l, max_error)
                     key = json.dumps(rings)
                     polys[board.GetStandardLayerName(l)] = rings
                     shapes.add(key)
+                    # the copper KiCad's connectivity tests: its arcs are not grown by the
+                    # outside error (a round pad tangent to a square one of its net is apart in
+                    # KiCad: bitwiseajeet esp32's U5 ground vias at its pads' edges)
+                    inner = _item_poly(pad, l, max_error, inside=True)
+                    if json.dumps(inner) != key:
+                        conn[board.GetStandardLayerName(l)] = inner
+            finally:
+                if mode is not None:
+                    pad.SetUnconnectedLayerMode(mode)
             rec = dict(fp_rec, number=pad.GetNumber(), pin=pin, net=pad.GetNetname(), uuid=pad.m_Uuid.AsString(),
                        attr={pcbnew.PAD_ATTRIB_PTH: "pth", pcbnew.PAD_ATTRIB_SMD: "smd",
                              pcbnew.PAD_ATTRIB_CONN: "conn", pcbnew.PAD_ATTRIB_NPTH: "npth"}.get(pad.GetAttribute(), "?"),
@@ -665,7 +690,10 @@ def _pads(board, cu, max_error, comp_ids):
                        thermal_gap=None, spoke_width=None, spoke_angle=pad.GetThermalSpokeAngleDegrees(),
                        orient=pad.GetOrientationDegrees(),
                        round_keepout=_is_round_keepout(pad), fab=_pad_prop(pad),
-                       drilled=bool(pad.HasHole() and pad.GetDrillSizeX() == pad.GetDrillSizeY()))
+                       drilled=bool(pad.HasHole() and pad.GetDrillSizeX() == pad.GetDrillSizeY()),
+                       flash_on_connect=mode is not None)
+            if conn:
+                rec["conn_by_layer"] = conn
             if len(shapes) == 1 and polys:
                 rec["poly"] = next(iter(polys.values()))
             else:

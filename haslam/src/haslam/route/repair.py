@@ -475,6 +475,7 @@ def net_clusters(net, info, copper, fills, cu):
     layer, tracks, vias), and pads and vias join their layers. Returns [dict(pads={uuid},
     routed={uuid}, pieces={(zone uuid, layer, index): polygon}, pad_area=float)], the part
     with the most pads first."""
+    from shapely.ops import unary_union
     from shapely.strtree import STRtree
     from .constraints import _pad_shapes, _poly
     nodes = []   # (node id, layer, geometry); pads and vias keep one id on every layer
@@ -482,6 +483,11 @@ def net_clusters(net, info, copper, fills, cu):
         if pd.get("net") != net or not pd.get("uuid"):
             continue
         _, real = _pad_shapes(pd)
+        for l, rs in (pd.get("conn_by_layer") or {}).items():
+            # the copper KiCad's connectivity tests (arcs not grown by the export's error)
+            g = unary_union([x for x in (_poly(r) for r in rs) if x is not None])
+            if l in real and not g.is_empty:
+                real[l] = g
         for l, g in real.items():
             if g is not None and not g.is_empty:
                 nodes.append((("pad", pd["uuid"]), l, g))
@@ -1338,12 +1344,12 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 spokes["used"] = False   # never judged: loop()'s spokes-only round may still try them
             break
         rec.update(joined=r["joined"], failed=r["failed"], added=len(r["added"]), ripped=len(r["ripped"]),
-                   ripped_soft=len(r.get("ripped_soft") or ()))
+                   ripped_soft=len(r.get("ripped_soft") or ()), pruned=len(r.get("pruned") or ()))
         reached.update((n, j) for n in r.get("reached") or ())
         soft -= set(r["ripped"])
         if not r["joined"] and with_spokes:
             shutil.copy2(staged, cand)   # nothing joined: the round's board is the spokes alone
-        elif not r["joined"]:
+        elif not r["joined"] and not r.get("pruned"):
             rec["stopped"] = "nothing joined"
             if not rip:
                 continue    # the rip-up rounds work on the same board
@@ -1402,6 +1408,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 soft = set()
                 continue
         log(f"last mile {j}: joined {r['joined']}, ripped {len(r['ripped'])}"
+            f"{', stranded copper taken out ' + str(len(r['pruned'])) if r.get('pruned') else ''}"
             f"{', spokes ' + str(rec['spokes']) if rec.get('spokes') else ''}: {s_['errors']} errors {s_['by_type']}, "
             f"{s_['unconnected']} unconnected ({'kept' if rec['kept'] else 'not better'})")
         if rec["kept"]:

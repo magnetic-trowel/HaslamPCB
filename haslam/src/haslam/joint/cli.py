@@ -37,6 +37,7 @@ from haslam.budget import start_run as _start_run
 from haslam.budget import now as clock_now
 import argparse
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -347,11 +348,19 @@ def _run_budget(a):
     from haslam import settings as S
     from .loop import DEFAULTS
     t = float(a.time)
+    # read the loop's setting with --set applied, then put the run's settings back: run() calls this after the
+    # stage menu replaced stage_modules=auto by the menu's folder, which re-applying --set would undo
+    before = os.environ.get(S.ENV)
     try:
         S.use(a.set)
         on = S.merge("loop", DEFAULTS, {}).get("final_power_copper")
     except S.SettingError:
         return t                    # run() reports the bad key
+    finally:
+        if before is None:
+            os.environ.pop(S.ENV, None)
+        else:
+            os.environ[S.ENV] = before
     if not on:
         return t
     from .stages import power_copper_need
