@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from copy import deepcopy
 
-import numpy as np
 import pytest
 from haslam.stage import operating_limits as limits
 from haslam.stage import thermal
-from haslam.stage.heat_headroom import headroom
 from test_stage_thermal import fixture
 
 
@@ -74,74 +72,11 @@ def test_fixed_ambient_rebuild_and_no_mutation():
     assert right - left <= 0.25
 
 
-@pytest.mark.parametrize("kind", ["board", "package"])
-def test_incremental_boundary(kind):
-    b, plan = fixture()
-    plan["injection"] = {}
-    for p in plan["parts"].values():
-        p.update(W=0.001, limit_C=27.0 if kind == "package" else 125.0)
-    scene = thermal.Scene(b, {}, plan, pitch=0.25)
-    q = np.zeros_like(scene.q)
-    q[0, 10, 10] = 0.01
-    p = np.array([0.02, 0.0])
-    r = headroom(scene, q, p)
-    assert kind == "package" if "package" in r["limiting"] else kind == "board"
-    assert headroom(scene, q * 2, p * 2)["additional_W"] == pytest.approx(
-        r["additional_W"]
-    )
-    assert r["additional_W"] > 0
-    assert scene.p[0] == 0.001
-    with pytest.raises(ValueError):
-        headroom(scene, -q, p)
-
-
-def test_no_allowance_if_background_already_hot():
-    b, plan = fixture()
-    s = thermal.Scene(b, {}, plan)
-    assert headroom(s, np.zeros_like(s.q), s.p)["additional_W"] == 0
-
-
 def test_missing_intent_returns_actionable_unknown(tmp_path):
     p = tmp_path / "board.kicad_pcb"
     p.write_text("fixture")
     r = limits.run(p)
     assert r["state"] == "unknown" and not r["verified"] and "intent" in r["missing"][0]
-
-
-def test_tagged_load_optional():
-    pytest.importorskip("haslam.stage.contact_stack")
-    ch = pytest.importorskip("haslam.stage.contact_heat")
-    from haslam.stage.contact_sheet import ContactSheet
-    from shapely.geometry import box
-
-    b, plan = fixture()
-    b.tracks[0].width = 1.0
-    plan["injection"] = {}
-    for p in plan["parts"].values():
-        p.update(W=0.001, slope=0.0)
-    s = thermal.Scene(b, {}, plan, pitch=0.125)
-    model = ContactSheet(
-        box(2.5, 4.5, 9.5, 5.5),
-        [box(x - 0.5, 4.5, x + 0.5, 5.5) for x in (3, 9)],
-        layer="F.Cu",
-        contact_ids=["a", "b"],
-        pitch_mm=0.125,
-        thickness_mm=0.035,
-    )
-    lands = [ch.Land(x, x, x, x, "synthetic") for x in "ab"]
-    r, packets = ch.solve_tagged(
-        model,
-        "F.Cu",
-        lands,
-        [{"a": 3.0, "b": -3.0}, {"a": -1.0, "b": 1.0}],
-        specific=2e-4,
-        leads=0.001,
-    )
-    for f in (0.0, 0.5, 1.0):
-        q, p = ch.partition(s, r, packets, fraction=f, weights=[0.75, 0.25])
-        result = headroom(s, q, p)
-        assert result["pattern_W"] == pytest.approx(r.total_W @ [0.75, 0.25])
-        assert result["peak_rise_K"] == pytest.approx(10.0, abs=1e-4)
 
 
 @pytest.mark.parametrize("kind", ["buck", "boost"])

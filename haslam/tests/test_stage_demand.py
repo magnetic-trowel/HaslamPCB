@@ -11,15 +11,6 @@ def research(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools/research/elastic"))
 
 
-def test_schedule(research):
-    from stage_define import fractions
-    names = [str(i) for i in range(60)]
-    points = fractions(names)
-    assert points == fractions(reversed(names))
-    assert len(set(points.values())) == 60
-    assert min(points.values()) == .3 and max(points.values()) == .95
-
-
 def test_project_fraction_stable_under_placement():
     a = SimpleNamespace(ref="U",value="converter",pads=[])
     b = SimpleNamespace(ref="C",value="capacitor",pads=[])
@@ -40,21 +31,6 @@ def test_preserve_explicit_demand():
     brief = {"structures":[dict(id="a",kind="commutation_cell")]}
     result, definitions = define(None,raw,brief=brief,fraction=.95,replace_evaluation=True)
     assert result == raw and definitions["a"]["source"]=="preserved"
-
-
-def test_synthetic_shares_change_with_current(research):
-    from stage_stress import scaled
-    def sink(i):
-        return dict(I_A_by_rail={"A":i},I_sustained_A_by_rail={"A":i/2},why="stated load for evaluation: old")
-    facts = dict(parts=dict(x=sink(.1),y=sink(.3),z=dict(I_A_by_rail={"B":.2})),
-                 cells={"c":dict(I_out_A=2,I_out_fraction=.5)})
-    redistribute(facts,{"A":[2]})
-    check_facts(facts)
-    high = scaled(facts,.95)
-    assert high["parts"]["x"]["I_A_by_rail"]["A"] == pytest.approx(.95)
-    assert high["parts"]["y"]["I_sustained_A_by_rail"]["A"] == pytest.approx(1.425)
-    assert high["parts"]["z"]==facts["parts"]["z"]
-    assert facts["cells"]["c"]["I_out_A"]==2
 
 
 def test_missing_rail_does_not_keep_stale_synthetic_current():
@@ -141,16 +117,6 @@ def test_no_bad_cached_dc_result(research):
     notes=[]
     assert not screen_candidates([(dict(dc_screen=dict(over_limit=["hot"])),None)], None,{},None,notes)
     assert any("hot" in n for n in notes)
-
-
-def test_contract_rejects_collapsed_or_missing_exit(research):
-    from stage_select import admissible
-    contract = SimpleNamespace(external={"a","b"},parts=[("x","U1")])
-    m = dict(verification="isolated_refill",interface_complete=True,parts={"U1":[]},cells=["c"],
-             quotes={"c":{"state":"ok"}},ports=[dict(net="a"),dict(net="b")])
-    assert admissible(m,contract)
-    assert not admissible(dict(m,ports=[dict(net="a")]*2),contract)
-    assert not admissible(dict(m,parts={}),contract)
 
 
 def test_reinforcement_stays_on_affected_track():

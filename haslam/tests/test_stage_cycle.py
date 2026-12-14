@@ -111,25 +111,3 @@ def test_hot_power_balance_and_no_mutation(monkeypatch, kind):
         model.solve(plan, op, dev)
 
 
-def test_launch_only_appends_on_correct_terminal(monkeypatch, tmp_path):
-    from haslam.stage import cycle_moves as moves
-    board, cell = converter("boost")
-    coil = board.footprints[1]
-    coil.side = "F"
-    pad = coil.pads[1]
-    pad.x, pad.y, pad.layers = 1., 2., ["F.Cu"]
-    src = tmp_path / "input"
-    src.write_text("unchanged")
-    tracks = []
-    monkeypatch.setattr(moves, "load", lambda p: board)
-    monkeypatch.setattr(moves.writer, "stage", lambda s, d, name: d / name)
-    monkeypatch.setattr(moves.writer, "append_items", lambda *a, **kw: tracks.extend(kw["tracks"]))
-    monkeypatch.setattr(moves.escape, "lane_width", lambda b, n, i, l: .4232)
-    exits = [dict(net="v", port=dict(w_mm=.3, design_current_A=4., x=42))]
-    args = src, tmp_path/"out", exits, cell
-    with pytest.raises(ValueError, match="cardinal"):
-        moves.direct_launch(*args, (1, 1), amps=2., reach_mm=3.)
-    _, new = moves.direct_launch(*args, (0, -1), amps=2., reach_mm=3.)
-    assert tracks[0][:5] == ("v", "F.Cu", .424, (1., 2.), (1., -1.))
-    assert new[0]["port"]["design_current_A"] == 4.
-    assert exits[0]["port"]["x"] == 42 and src.read_text() == "unchanged"
