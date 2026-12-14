@@ -92,7 +92,7 @@ def test_hot_power_balance_and_no_mutation(monkeypatch, kind):
     plan = dict(parts={r: dict(source="model") for r in refs}, ambient=25, h=10)
     op = dict(V_in=12 if buck else 5, V_out=5 if buck else 12, I=1., f=1e6, L_ind=22e-6)
     dev = dict(ctrl="ic", ind="coil", rect=None if buck else "diode",
-               edge={}, ron=.03, dcr=.05, alpha=.003, vf=.4)
+               edge={}, ron=.03, ron_sync=.03, dcr=.05, alpha=.003, vf=.4)
     model = cycle.Cycle(NS(board=board, fills={}), exits, cell, plan)
     r = model.solve(plan, op, dev)
     assert r["state"] == "conditional" and not r["verified"]

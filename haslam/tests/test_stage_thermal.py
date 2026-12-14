@@ -100,3 +100,47 @@ def test_explicit_part_heat_replaces_prior():
     p = thermal.package_plan(b, {"parts": {"a": {"P_sustained_W": 0.065}}})
     assert p["parts"]["a"]["W"] == pytest.approx(0.065)
     assert p["parts"]["a"]["slope"] == 0.0
+
+
+def test_conductive_sink_without_temperature_is_a_missing_input():
+    b, p = fixture()
+    p["sinks"] = [dict(side="bottom", region="board", theta_C_W=2.0)]
+    p["vals"] = {("heat:sink0", "G_W_K"): 0.5}
+    with pytest.raises(thermal.MissingInput, match="T_C"):
+        thermal.Scene(b, {}, p, pitch=0.25)
+    p["sinks"][0]["T_C"] = 40.0
+    assert thermal.Scene(b, {}, p, pitch=0.25).temps == [15.0]
+    # surface cooling over a region (forced air) is at the ambient air's temperature
+    p["sinks"] = [dict(side="top", region="board", h_W_m2K=30.0)]
+    p["vals"] = {("heat:sink0", "h_W_m2K"): 30.0}
+    assert thermal.Scene(b, {}, p, pitch=0.25).temps == [0.0]
+
+
+def test_switch_resistance_is_each_switch_own():
+    from haslam.physics.priors import R_ON_DISCRETE_OHM
+    ctx = NS(text=lambda u: "", value=lambda u: None)
+    params = {("heat:U1", "R_on_ohm"): NS(typ=.05, lo=.04, hi=.06, source="part_table", basis="table")}
+    kw = dict(ctrl="U1", params=params, corner={}, ctx=ctx)
+    assert thermal.switch_resistance("U1", "u1", facts={}, **kw)[:4] == (.05, .04, .06, "part_table")
+    fet = thermal.switch_resistance("Q1", "", facts={}, **kw)
+    assert fet[:3] == R_ON_DISCRETE_OHM and fet[3] == "prior"
+    stated = thermal.switch_resistance("Q1", "", facts={"parts": {"Q1": {"R_on_ohm": .007}}}, **kw)
+    assert stated[:4] == (.007, .007, .007, "intent")
+
+
+def test_duty_from_the_rails_else_labelled():
+    nets = {"IN": {"volts": 12.0}, "OUT": {"volts": 3.0}}
+    cell = dict(id="c", vin="IN", vout="OUT", topology="buck")
+    assert thermal.cell_duty(cell, {}, nets) == (pytest.approx(.25), None)
+    assert thermal.cell_duty(cell, {"D": .4}, nets) == (.4, None)
+    d, row = thermal.cell_duty(dict(cell, vout="X"), {}, nets)
+    assert row["source"] == "prior" and row["interval"] == [0.0, 1.0] and row["fact"] == "cells.c.V_out_V"
+
+
+def test_junction_limit_class_prior_is_labelled():
+    ctx = NS(text=lambda u: "", value=lambda u: None)
+    t, row = thermal.junction_limit("C1", "", "capacitor", {}, ctx)
+    assert t == thermal.heat.T_MAX["capacitor"] and row["source"] == "prior"
+    t, row = thermal.junction_limit("F1", "", "fuse", {}, ctx)
+    assert t == min(thermal.heat.T_MAX.values()) and "no class rating" in row["basis"]
+    assert thermal.junction_limit("C1", "", "capacitor", {"parts": {"C1": {"T_j_max_C": 85}}}, ctx) == (85.0, None)
