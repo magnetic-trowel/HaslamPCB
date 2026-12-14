@@ -69,10 +69,9 @@ MAX_CELLS = float(os.environ["HASLAM_CELL_MAX_CELLS"]) if os.environ.get("HASLAM
 # on a shared host sized their windows from it and grew into each other). HASLAM_CELL_WINDOW_GB sets an explicit cap
 # instead (0: none, the MemoryError fallback alone)
 MAX_WINDOW_BYTES = float(os.environ["HASLAM_CELL_WINDOW_GB"]) * 1e9 if os.environ.get("HASLAM_CELL_WINDOW_GB") else None
-WINDOW_HEADROOM = 0.85       # share of a set limit's remaining memory a window solve may plan for (allocator slack, the rest of
-                             # the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
+WINDOW_HEADROOM = 0.85       # share of a set limit's remaining memory a window solve may plan for (allocator slack,
+                             # the rest of the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
 WINDOW_BYTES_PER_NODE_LOG = 420.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
-NODE_SOLVER = os.environ.get("HASLAM_HL_NODE_SOLVER", "lu")    # research arm switch (not for main): lu | amg
 MAX_GROW = 4                 # margin doublings when the loop closes only outside the window
 TRUNC_MAX = 0.5              # the window's truncation (board solve minus the window at the board's pitch) may be
                              # at most this share of the board's L_loop and R_loop: beyond it the window misses where
@@ -287,11 +286,10 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
         st0 = (warm or {}).get(f) if prev is None else None
         try:
             # a pad the window left out carries less than SHARE of the peak (window_pads): its current may leak
-            with ES.node_solver(NODE_SOLVER):
-                (v, info), = ES.potentials_many(bm.m, [inj], f, net=net, op=op, light=True, leak=SHARE,
-                                                x0=[_band_start(prev, inj, f, net.n_br)],
-                                                warm=[st0] if st0 is not None else None, keep_state=warm is not None,
-                                                skip_open=True)
+            (v, info), = ES.potentials_many(bm.m, [inj], f, net=net, op=op, light=True, leak=SHARE,
+                                            x0=[_band_start(prev, inj, f, net.n_br)],
+                                            warm=[st0] if st0 is not None else None, keep_state=warm is not None,
+                                            skip_open=True)
         finally:
             net.R = R0
         if info["unbalanced"] or not info.get("converged", True):

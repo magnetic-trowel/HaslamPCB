@@ -211,7 +211,8 @@ def install(ES, HL=None, EV=None):
         wrap(ES.System, "_precond", "precond", after)
         wrap(ES.BlockInverse, "schur", "sn")
         wrap(ES, "splu_node_system", "factor")
-        wrap(ES.NodeAMG, "__init__", "factor")
+        if hasattr(ES, "NodeAMG"):
+            wrap(ES.NodeAMG, "__init__", "factor")
     else:
         ES.System._precond = _precond
     s_init = ES.System.__init__
