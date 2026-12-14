@@ -95,7 +95,8 @@ def install(ES, variant):
             def __init__(self, Sn):
                 self.lu = sla.splu(Sn.astype(np.complex64), permc_spec="MMD_AT_PLUS_A",
                                    options=dict(SymmetricMode=True, DiagPivotThresh=0.1))
-                self.L, self.U = self.lu.L, self.lu.U
+                self.nnz = int(self.lu.nnz)
+                _ST["lu_nnz"] = self.nnz
 
             def solve(self, b):
                 return self.lu.solve(np.asarray(b).astype(np.complex64)).astype(np.complex128)
@@ -218,3 +219,65 @@ def install(ES, variant):
         ES.splu_node_system = lambda Sn: NumbaAMG(Sn, tol, sw)
         return
     return _install0(ES, variant)
+
+
+# ---- nested dissection (haslam.em.ordering) of the node system, on the nodes' raster positions ----
+_SYS = {}
+
+
+def _node_xy(sy):
+    net = sy.net
+    L, ny, nx = net.node.shape
+    occ = net.node >= 0
+    l, j, i = np.nonzero(occ)
+    nd = net.node[occ]
+    k = sy.free_idx[nd]
+    m = k >= 0
+    xy = np.full((sy.nfree, 2), np.nan)
+    cnt = np.zeros(sy.nfree)
+    sx = np.zeros(sy.nfree)
+    syy = np.zeros(sy.nfree)
+    np.add.at(cnt, k[m], 1)
+    np.add.at(sx, k[m], i[m])
+    np.add.at(syy, k[m], j[m])
+    ok = cnt > 0
+    xy[ok, 0] = sx[ok] / cnt[ok]
+    xy[ok, 1] = syy[ok] / cnt[ok]
+    return xy
+
+
+_install1 = install
+
+
+def install(ES, variant):
+    if variant in ("nd", "nd32"):
+        from haslam.em import ordering as OR
+        s_init = ES.System.__init__
+
+        def init(self, op, f):
+            _SYS["sys"] = self
+            s_init(self, op, f)
+        ES.System.__init__ = init
+
+        def fac(Sn):
+            t = time.time()
+            sy = _SYS["sys"]
+            perm = OR.nested_dissection(Sn, _node_xy(sy))
+            _ST["t_order"] = round(time.time() - t, 2)
+            A = Sn.astype(np.complex64) if variant == "nd32" else Sn
+            lu = OR.OrderedLU(A, perm, options=dict(SymmetricMode=True, DiagPivotThresh=0.1))
+            _ST["lu_nnz"] = lu.nnz
+            if variant == "nd32":
+                s0 = lu.solve
+                lu.solve = lambda b: s0(np.asarray(b).astype(np.complex64)).astype(np.complex128)
+            return lu
+        ES.splu_node_system = fac
+        return
+    if variant == "lu":
+        def fac(Sn):
+            lu = ES.sla.splu(Sn, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True, DiagPivotThresh=0.1))
+            _ST["lu_nnz"] = int(lu.nnz)
+            return lu
+        ES.splu_node_system = fac
+        return
+    return _install1(ES, variant)

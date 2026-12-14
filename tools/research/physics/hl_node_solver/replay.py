@@ -33,6 +33,8 @@ def main():
     from haslam.em import solve as ES
     import nodesolvers as NS
     NS.install(ES, variant)
+    import memprof as MP
+    MP.install(ES)
     net = d["net"]
     I0 = d.get("I")
     d["I"] = None
@@ -73,6 +75,7 @@ def main():
         if I0 is not None:
             r["dI_rel"] = float(np.linalg.norm(I - I0) / max(np.linalg.norm(I0), 1e-300))
         r.update(NS.stats())
+    r["stages"] = {k: v for k, v in MP.report()["stages"].items()}
     s = json.dumps(r, default=float)
     print(s, flush=True)
     if out:

@@ -61,13 +61,15 @@ HARMONICS = (1, 3, 5)        # R_loop at these multiples of f_sw
 # (obd-solar's U201 window, 1.20M cells, 14.6 GB at 0.0625 mm, went to 0.125 mm on a 251 GB host). HASLAM_CELL_MAX_CELLS
 # sets one (a time limit, e.g. 1.2e6 for about 5 min per window)
 MAX_CELLS = float(os.environ["HASLAM_CELL_MAX_CELLS"]) if os.environ.get("HASLAM_CELL_MAX_CELLS") else None
-# memory a window solve may take (bytes, against its estimate before anything is factored: window_bytes): the memory
-# really available when it starts (window_budget), never a made-up number, so a window keeps its full resolution
-# wherever the machine can hold it and coarsens only where it cannot (a 15 GB cloud container for obd-solar's U301
-# buck at 0.0625 mm: 12.7 GB on top of the board solve's state). Then the pitch doubles, as past MAX_CELLS, and the
-# row says why. HASLAM_CELL_WINDOW_GB sets an explicit cap instead (0: none, the MemoryError fallback alone)
+# memory a window solve may take (bytes, against its estimate before anything is factored: window_bytes): a limit set
+# on this process (a cgroup's hard memory.max, ulimit -v; window_budget), never the host's free memory nor a made-up
+# number. A window keeps its full resolution unless such a limit cannot hold it (a 15 GB cloud container for obd-solar's
+# U301 buck at 0.0625 mm: 12.7 GB on top of the board solve's state); then the pitch doubles, as past MAX_CELLS, and the
+# row says why. The host's free memory is no limit: it varies with what else runs, and a result must not (parallel jobs
+# on a shared host sized their windows from it and grew into each other). HASLAM_CELL_WINDOW_GB sets an explicit cap
+# instead (0: none, the MemoryError fallback alone)
 MAX_WINDOW_BYTES = float(os.environ["HASLAM_CELL_WINDOW_GB"]) * 1e9 if os.environ.get("HASLAM_CELL_WINDOW_GB") else None
-WINDOW_HEADROOM = 0.85       # share of the available memory a window solve may plan for (allocator slack, the rest of
+WINDOW_HEADROOM = 0.85       # share of a set limit's remaining memory a window solve may plan for (allocator slack, the rest of
                              # the process); the estimate is itself an upper envelope (1.02-2.3x the measured peak)
 WINDOW_BYTES_PER_NODE_LOG = 420.0   # window_bytes' constant (bytes per node and log2 node, per 1 + layers / 2)
 NODE_SOLVER = os.environ.get("HASLAM_HL_NODE_SOLVER", "amg")   # research arm switch (not for main)
@@ -197,16 +199,11 @@ def window_bytes(net):
 
 
 def _available_bytes():
-    """Bytes this process can still allocate: the least of the host's MemAvailable, its cgroup's hard limit
-    (memory.max) less its use, and its address-space limit (ulimit -v) less its size; None when none is readable.
-    A soft limit (memory.high, haslamq's lease) is not a limit: the queue grows it on demand."""
+    """Bytes this process may still allocate under a limit set on it: the least of its cgroup's hard limit (memory.max)
+    less its use and its address-space limit (ulimit -v) less its size; None when no such limit is set. The host's
+    free memory (MemAvailable) is not one: it depends on what else runs there, and the window's pitch must not. A soft
+    limit (memory.high, haslamq's lease) is not a limit either: the queue grows it on demand."""
     out = []
-    try:
-        for ln in open("/proc/meminfo"):
-            if ln.startswith("MemAvailable:"):
-                out.append(int(ln.split()[1]) * 1024)
-    except OSError:
-        pass
     try:
         rel = next(ln.split(":", 2)[2].strip() for ln in open("/proc/self/cgroup") if ln.startswith("0::"))
         base = f"/sys/fs/cgroup{rel}"
@@ -228,7 +225,7 @@ def _available_bytes():
 
 def window_budget():
     """Bytes a window solve may plan for: the explicit HASLAM_CELL_WINDOW_GB cap if set (0: none), else WINDOW_HEADROOM
-    of the memory available now (_available_bytes; None, no budget, where nothing is readable)."""
+    of what a limit set on this process leaves (_available_bytes; None, no budget, where no limit is set)."""
     if MAX_WINDOW_BYTES is not None:
         return MAX_WINDOW_BYTES or None
     a = _available_bytes()
