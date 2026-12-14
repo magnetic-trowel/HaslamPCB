@@ -16,15 +16,18 @@ anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadban
 
 ## Reduced model extraction
 
-1. `native(path, cells, cap_ids, shares, *, pitch, anchors, checks, source=None, contacts=())`: fresh `BoardMesh`
+1. `native(path, cells, cap_ids, shares, *, pitch, band, tol=TOL, source=None, contacts=())`: fresh `BoardMesh`
    on the delivered refill; one `loop_pose.bank` per cell over the union of cell caps and `cap_ids`;
    `source=(supply, return)` replaces the first capacitor pair by the connector (`source_bank`); returns
    `(model, errors, banks, identity)`.
 2. `shares`: `{"REF.PIN": fraction}` for multi-pin package terminals in the loop (nonnegative, sum 1 per terminal),
-   passed to `loop_pose.bank`. Repeated lands of one pin number are tied ideally in the AC field.
+   derived by the engine from land area (`electrical_request`) and passed to `loop_pose.bank`. Repeated lands of one pin number are tied ideally in the AC field.
 3. `extract(mesh, banks, anchors, checks)`: requires copper-only mesh, ≥ 2 anchors, ≥ 1 check, disjoint, and
    `anchors[0] < checks[0] ≤ checks[-1] < anchors[-1]`. Solves every drive (`potentials_many`) at anchors and checks;
    any open or unconverged drive raises.
+   `adaptive(mesh, banks, band, tol)` chooses them: anchors at the band ends and its geometric middle, a held-out
+   check between each pair, and every check missed by more than `tol` becomes an anchor; two passes without
+   improvement raise.
 4. `project(snapshots, R, flux, ...)`: basis `Q = [Re x₀, SVD(Im xₖ, Re xₖ − Re x₀)]` (singular values
    > 1e-8·σ₀); `R_r = Qᵀ diag(R) Q`, `L_r = Qᵀ L Q`; both must be symmetric PSD else `nonpassive projected network`.
 5. `Model.at(f)`: `Z = R_r + jωL_r`, Schur-eliminate internal coordinates, map back by `transform`; `f` outside
@@ -89,7 +92,8 @@ Never add `ac_copper_W` to `export_conversion_loss_W`: they overlap and use diff
    audit_loads, route=None)`: per alternative and seed: route, assembly permissions check, independent DRC (no
    unconnected or errors), `audit_loads(path, modules)` keyed like `cases`, then `native` + `measurements` at every
    `extraction.pitches` (≥ 2 distinct). Any failure moves the alternative to `failures`. Score = worst value per
-   objective over all seeds, grids and cases. Writes `front.json`.
+   objective over all seeds, grids and cases. Writes `front.json`. Each `native` call refines its own grid from its
+   start pitch to `tol`; the two starts give the mesh-convergence pair.
 3. `compare(unrouted, modules, job, directory)` / `compare_modules(unrouted, request.json, directory)`: one buck cell,
    `extraction.source` = `export.feed` keys = (input pad, return pad) on the cell's `vin`/`gnd`; loads from
    `export_load` for every case.
@@ -99,7 +103,7 @@ Request fields (`electrical_request.job` builds them from `knobs.stage.electrica
 | field | content |
 |---|---|
 | `alternatives` | name -> module JSON file (relative to request) |
-| `seeds`, `objectives`, `limits`, `max_relative` | seed list; metric names; upper bounds in objective units; held-out fit tolerance |
-| `extraction` | `cells`, `source` [pos, return], `shares`, `cap_ids`, `pitches`, `anchors` Hz, `checks` Hz |
-| `export` | `feed`, `load` ({pin: 1}), `split` (pin -> {pad UUID: fraction}, DC and thermal replay only), `pitches`, `budget` |
-| `cases` | name -> `source_RL` [Ω, H], `scales`, `frequency_Hz`, `harmonics`, `grid_Hz`, `resolve_edges` |
+| `seeds`, `objectives`, `limits`, `max_relative` | seed list; metric names; `{}` (a stated limit is an exceedance objective in `electrical_request.frontier`, not a gate); `broadband.TOL` |
+| `extraction` | `cells`, `source` [pos, return], `shares` (engine-derived, by land area), `cap_ids`, `pitches` (start, start/2), `band` [f_sw, h·f_sw] Hz, `tol` |
+| `export` | `feed`, `load` ({pin: 1}), `split` (engine-derived, by land area; DC and thermal replay only), `start_mm` |
+| `cases` | name -> `source_RL` [Ω, H], `scales`, `frequency_Hz`, `harmonics` (`harmonics_for`), `grid_Hz`, `resolve_edges` |
