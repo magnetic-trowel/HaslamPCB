@@ -974,3 +974,15 @@ def test_unnumbered_pads_are_no_pins():
     nl = Netlist.from_board(board([l7, C('C1', '10uF', '+3V3', 'GND')]))
     assert sorted((p.number, p.net) for p in nl.parts['L7'].pins) == [('1', 'LX'), ('2', '+3V3')]
     assert nl.two_nets(nl.parts['L7']) == ('+3V3', 'LX')
+
+
+def test_a_transistor_base_on_a_node_is_no_half_bridge_leg():
+    # a phototransistor (collector on the node, emitter on ground) pulling the base of an emitter follower that a
+    # switching regulator's rail feeds: the follower's base only drives from the node; no half-bridge midpoint
+    def bjt(ref, b, c, e, lib='Package_TO_SOT_SMD:SOT-23'):
+        return fp(ref, '2N2222', lib, [('1', c, 'C', 'passive'), ('2', b, 'B', 'input'), ('3', e, 'E', 'passive')])
+    parts = [fp('Q4', 'PT334', 'Package_TO_SOT_SMD:TO-252-2', [('1', 'NODE', 'C', 'passive'), ('2', 'GND', 'E', 'passive')]),
+             bjt('Q2', 'NODE', '5V', 'OUT', lib='Package_TO_SOT_SMD:TO-252-2'), R('R9', '1k2', '5V', 'NODE'),
+             C('C1', '470uF', '5V', 'GND'), C('C2', '100nF', '5V', 'GND'), C('C3', '100nF', 'OUT', 'GND')]
+    r = infer_roles(Netlist.from_board(board(parts)))
+    assert 'NODE' not in r.switch_nodes
