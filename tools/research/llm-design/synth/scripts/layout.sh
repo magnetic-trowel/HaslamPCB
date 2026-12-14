@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 # S7+S8 of docs/topics/workflow/brief-to-board.md for any design: place, route and score one board with haslam's
-# default recipe (restart.py completion-first, haslam.elastic), counted-work budgets, power copper and board
+# default recipe (restart.py completion-first, haslam.joint.cli), counted-work budgets, power copper and board
 # finishing, then KiCad DRC on the re-opened board, the width and tombstone gates and the physics of the intent file.
 #   layout.sh BOARD.kicad_pcb OUTDIR [SEED]          (minutes to hours: through haslamq on a shared host)
 # BOARD's .kicad_pro, .kicad_dru, .haslam_intent.json (and the folder's fp-lib-table) sit beside it. Writes
@@ -12,7 +12,10 @@
 #   FAILED layout: ...                             exit 1 (no board written)
 #   FAILED eval: ...                               exit 3 (board written; DRC, excite or status crashed)
 # Environment:
-#   HASLAM_LEGACY_STAGES=1  compare against the previous module-free primary command
+#   HASLAM_LAYOUT_PRIMARY=elastic  primary attempts with haslam.elastic (converter stages synthesized as rigid modules,
+#                         --stages auto) instead of the default haslam.joint.cli (--max-iters 0 --no-modules); opt-in
+#                         until an A/B decides. The first attempts get at least elastic's planned total (its stage
+#                         synthesis need included: python -m haslam.elastic --print-plan), and HASLAM_TIME at least that
 #   HASLAM_TIME=S         budget in counted seconds (default 8000 x sqrt(footprints/40) x 9/40). A script smoke on a
 #                         ~90-part board needs ~600: at 60 every attempt is killed before it writes a board (exit 1)
 #   EVAL_ONLY=1           no layout: score the board already at OUTDIR/<stem>.kicad_pcb (e.g. under a new intent)
@@ -24,19 +27,20 @@
 #   HASLAM_LAYOUT_SET, HASLAM_POWER_COPPER(_ARGS), HASLAM_FINISH_BOARD, HASLAM_SILK_REF/_VALUE, HASLAM_REVIEW,
 #   HASLAM_CELL_PITCH, HASLAM_LAYOUT_FREEZE: see the stage they belong to below.
 # KiCad comes from $HASLAM_HOME/env.sh (HASLAM_KICAD_WRAP, or HASLAM_KICAD_PYTHON/HASLAM_KICAD_CLI for a native KiCad).
-# The run executes a frozen copy of its code (OUTDIR/frozen: this script, the scripts it calls, restart.py and
-# haslam/src), so editing the checkout while a run is going cannot change it: bash reads a script by byte offset as
-# it runs, and later commands import haslam afresh (obd-solar FRICTION.md #69-70). HASLAM_LAYOUT_FREEZE=0 runs from
-# the checkout instead (development). The haslam venv itself is not copied.
+# The run executes a frozen copy of its code (OUTDIR/frozen: this script, the scripts it calls, restart.py,
+# haslam/src and tools/research/{elastic,power}, which an elastic primary's stage synthesis runs), so editing the
+# checkout while a run is going cannot change it: bash reads a script by byte offset as it runs, and later commands
+# import haslam afresh (obd-solar FRICTION.md #69-70). HASLAM_LAYOUT_FREEZE=0 runs from the checkout instead
+# (development). The haslam venv itself is not copied.
 set -euo pipefail
-[ $# -ge 2 ] || { sed -n '4,30p' "$0" >&2; exit 2; }
+[ $# -ge 2 ] || { sed -n '4,34p' "$0" >&2; exit 2; }
 # the checkout this script lives in (a frozen copy is told where it came from)
 REPO=${HASLAM_LAYOUT_REPO:-$(cd "$(dirname "$(realpath "$0")")/../../../../.." && pwd)}
 if [ -z "${HASLAM_LAYOUT_FROZEN:-}" ] && [ "${HASLAM_LAYOUT_FREEZE:-1}" = 1 ]; then
   FZ=$(realpath -m "$2")/frozen
   rm -rf "$FZ" && mkdir -p "$FZ/haslam" "$FZ/tools/haslamres" "$FZ/tools/research/llm-design/synth"
   tar -C "$REPO/haslam" --exclude=__pycache__ -cf - src | tar -C "$FZ/haslam" -xf -
-  # Auto synthesis needs these workers beside the frozen haslam/src checkout.
+  # an elastic primary's stage synthesis (HASLAM_LAYOUT_PRIMARY=elastic) runs these beside the frozen haslam/src
   tar -C "$REPO/tools/research" --exclude=__pycache__ -cf - elastic power | tar -C "$FZ/tools/research" -xf -
   cp "$REPO/tools/haslamres/restart.py" "$FZ/tools/haslamres/"
   cp -r "$(dirname "$(realpath "$0")")" "$FZ/tools/research/llm-design/synth/scripts"
@@ -113,21 +117,32 @@ if [ "${EVAL_ONLY:-0}" != 1 ]; then
 # this at each attempt's own folder, so this one catches the rest (open-alt phase, resumes); logging only
 export HASLAM_FR_RAW_DIR=$OUTD/work/fr-raw
 stage place_route
-# restart.py gives each attempt its own cwd. Fresh attempts synthesize the stages.
-# Resumes keep copper from the winning board. Never share mutable stage files across attempts.
-export HASLAM_STAGE_SRC="$SRC"
-PRIMARY="$E -m haslam.elastic @IN@ @OUT@ --seed @SEED@ --time @TIME@ --outline fixed --report stage-report.json"
-if [ "${HASLAM_LEGACY_STAGES:-0}" = 1 ]; then
-  PRIMARY="$E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules"
-else
-  export HASLAM_STAGE_CACHE=stage-cache
-fi
+PRIMARY="$E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0 --no-modules"
+FIRST_S=300
+case "${HASLAM_LAYOUT_PRIMARY:-joint}" in
+  joint) ;;
+  elastic)
+    # restart.py gives each attempt its own cwd: fresh attempts synthesize the stages into their own cache (never
+    # share mutable stage files across attempts); resumes keep copper from the winning board
+    export HASLAM_STAGE_SRC="$SRC" HASLAM_STAGE_CACHE=stage-cache
+    PRIMARY="$E -m haslam.elastic @IN@ @OUT@ --seed @SEED@ --time @TIME@ --outline fixed --report stage-report.json"
+    # elastic's planned total (stage synthesis need + placement and routing needs): an attempt given less is killed
+    # by restart.py (its wall limit is a multiple of the attempt's budget) while the synthesis still runs
+    PLAN=$($E -m haslam.elastic "$INP" "$OUTD/work/plan.kicad_pcb" --print-plan --outline fixed) \
+      || fail 1 "layout: haslam.elastic --print-plan failed (see above)"
+    PLAN_S=$(python3 -c 'import json, math, sys; print(math.ceil(json.loads(sys.argv[1])["total_s"]))' "$PLAN")
+    FIRST_S=$(( PLAN_S > FIRST_S ? PLAN_S : FIRST_S ))
+    T=$(( PLAN_S > T ? PLAN_S : T ))
+    echo "[layout] elastic primary: planned total ${PLAN_S} s per attempt ($PLAN); first attempts ${FIRST_S} s, budget ${T} s"
+    ;;
+  *) fail 1 "layout: HASLAM_LAYOUT_PRIMARY=${HASLAM_LAYOUT_PRIMARY} (joint or elastic)" ;;
+esac
 rc=0
 # --rank-score: attempts of equal KiCad rank go to the routed physics (worst rail mOhm, then the hot-loop quote);
 # plx sprint-quality, 80 boards: worst rail -10.3 mOhm, physics_total -0.16, routing unchanged, CPU +12 %; that arm
 # also let running attempts finish after the first clean board (--rank-wait), so there is something to rank
 (cd "$OUTD/work" && env HASLAM_BUDGET=work "$PY" "$SRC/tools/haslamres/restart.py" --input "$INP" --output "$OUT" \
-  --time "$T" --seed "$SEED" --parallel 4 --first-s 300 --scale-first --slack 1.15 --resume 0.5 --check-placement \
+  --time "$T" --seed "$SEED" --parallel 4 --first-s "$FIRST_S" --scale-first --slack 1.15 --resume 0.5 --check-placement \
   --rank-score "$E -m haslam.excite.rankscore @BOARD@ --score-out @OUT@" --rank-wait \
   --final "$E -m haslam.route.cli lastmile @IN@ @BEST@ @OUT@ --seed @SEED@ --time @TIME@" \
   --alt "$RES $E -m haslam.joint.cli run @IN@ @OUT@ --seed @SEED@ --time @TIME@ --max-iters 0; fi" \
