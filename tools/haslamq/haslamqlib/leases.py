@@ -131,6 +131,9 @@ def lease_plan(jobs, real_mb, cfg, now, buffer=0.0, timed_held=None, credit=0.0,
     Jobs with timed=True (class "timed") are never stalled: their unused grant counts as taken (timed_hold_frac),
     they get memory before batch jobs, and one that needs more than is free names the newest batch job (a frozen
     one first) as `timed_victim`, to be requeued. Only batch jobs are frozen or chosen as victims.
+    want (MB, optional): what a job asked for before allocating it (haslam.memgrant), its use plus the request: it counts
+    as the job's use, so it is granted in one step when that much is free, else waits (batch) or makes room (kept) as
+    any job at its grant; a granted request is set aside in full and not trimmed while it is open.
     Returns {grants: {id: MB}, slack_since, stall_since, stalled: [ids], free, held, victim, timed_victim}."""
     grants = {j["id"]: j["grant"] for j in jobs}
     slack = {j["id"]: j.get("slack_since") or 0.0 for j in jobs}
@@ -139,7 +142,7 @@ def lease_plan(jobs, real_mb, cfg, now, buffer=0.0, timed_held=None, credit=0.0,
     for j in jobs:
         g, u = grants[j["id"]], j["use"]
         young = now - (j["started"] or now) < cfg.get("warmup_s", 300)   # still growing into its declared --mem
-        if g - u > max(rel, cfg.get("lease_release_frac", 0.25) * u) and not young:
+        if g - u > max(rel, cfg.get("lease_release_frac", 0.25) * u) and not young and not j.get("want"):
             slack[j["id"]] = slack[j["id"]] or now
             if now - slack[j["id"]] >= cfg["lease_release_after_s"]:
                 ng = max(u * 1.25, u + 1024)
@@ -158,12 +161,17 @@ def lease_plan(jobs, real_mb, cfg, now, buffer=0.0, timed_held=None, credit=0.0,
     if timed_held is None:
         held = sum(max(0.0, grants[j["id"]] - j["use"])
                    * (1.0 if young(j) or j.get("protected") else thold if j.get("timed") else hold) for j in jobs
-                   if young(j) or j.get("timed") or j.get("reserve_mb") is None)
+                   if (young(j) or j.get("timed") or j.get("reserve_mb") is None) and not j.get("want"))
     else:   # timed jobs past warm-up: their forecast growth (timed_held), computed by the daemon
         held = timed_held + sum(max(0.0, grants[j["id"]] - j["use"]) * (1.0 if young(j) else hold)
-                                for j in jobs if young(j) or not j.get("timed") and j.get("reserve_mb") is None)
+                                for j in jobs if (young(j) or not j.get("timed") and j.get("reserve_mb") is None)
+                                and not j.get("want"))
     # expensive batch jobs: the growth they are forecast to need is set aside in full, so new jobs do not take it
-    held += sum(j["reserve_mb"] for j in jobs if j.get("reserve_mb") is not None and not young(j) and not j.get("timed"))
+    held += sum(j["reserve_mb"] for j in jobs if j.get("reserve_mb") is not None and not young(j) and not j.get("timed")
+                and not j.get("want"))
+    # a job that asked for memory before allocating it (haslam.memgrant): what it was granted and has not used yet is
+    # set aside in full, or other jobs would take it before the job's allocation arrives
+    held += sum(max(0.0, grants[j["id"]] - j["use"]) for j in jobs if j.get("want"))
     held += sum(j.get("swapped", 0.0) for j in jobs if not j.get("compressed"))   # thawed: still coming back
     # (a squeezed running job's cold pages are passed as swapped=0: they stay out unless it touches them)
     free_mb = real_mb - buffer - held + credit     # credit: squeezable memory of timed jobs (squeeze_credit)
@@ -196,6 +204,8 @@ def lease_plan(jobs, real_mb, cfg, now, buffer=0.0, timed_held=None, credit=0.0,
         if j["id"] in stalled:
             continue
         g, u = grants[j["id"]], j["use"] + (j.get("swapped", 0.0) if j.get("compressed") else 0.0)  # it holds that
+        if j.get("want") and g < j["want"]:
+            u = max(u, j["want"])        # asked for before allocating (haslam.memgrant): it needs it now
         if j.get("mpress", 0.0) > cfg.get("lease_press_pct", 10.0):
             u = max(u, g)                # thrashing at its limit: it needs more whatever its use says
         margin = max(cfg["lease_margin_mb"], cfg.get("lease_margin_frac", 0.0) * g)

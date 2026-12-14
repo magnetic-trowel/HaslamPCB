@@ -45,6 +45,7 @@ import time
 
 import numpy as np
 
+from .. import memgrant
 from . import harm as HA
 from . import observe as O
 
@@ -227,14 +228,23 @@ def _available_bytes():
 
 def window_budget():
     """Bytes a window solve may plan for: the explicit HASLAM_CELL_WINDOW_GB cap if set (0: none), else WINDOW_HEADROOM
-    of the memory available now (_available_bytes; None, no budget, where nothing is readable)."""
+    of the memory available now (_available_bytes; None, no budget, where nothing is readable). Inside a queue job
+    that grants memory (haslam.memgrant) the queue's answer replaces it (_solve_window_)."""
     if MAX_WINDOW_BYTES is not None:
         return MAX_WINDOW_BYTES or None
     a = _available_bytes()
     return WINDOW_HEADROOM * a if a is not None else None
 
 
-def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, edge=None, warm=None, budget=None):
+def _solve_window(*a, **k):
+    """_solve_window_, then the memory the queue set aside for it is released (haslam.memgrant), however it ends."""
+    try:
+        return _solve_window_(*a, **k)
+    finally:
+        memgrant.release()
+
+
+def _solve_window_(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, edge=None, warm=None, budget=None):
     """{f: z} (the layout's share at the overshoot observer) for the cell's pattern in window `win`, or
     (None, why) when the window's copper leaves the pattern open; the info's rcu and lcu: {f: the copper's
     dissipation (ohm) and stored-energy inductance (H) of the pattern}. At f == edge the circuit is at its edge model
@@ -270,8 +280,17 @@ def _solve_window(path, b, bd, s, o, win, pitch, nsub, fills, freqs, skin, log, 
         bm.m.lumped = list(base)
         lump_into(c, tpad, lambda a, c_, zf, nm: bm.m.part(a, c_, name=nm, zf=zf))
         n_ = ES.Network(bm.m)
-        if budget and not nets and window_bytes(n_) > budget:
-            raise WindowTooLarge(window_bytes(n_), budget)
+        if not nets:
+            # inside a queue job the queue sets the window's memory aside (haslam.memgrant), so jobs on one host do
+            # not each plan for the same free memory; it refuses only what not even a host free of batch work could
+            # hold. Outside a queue, or with HASLAM_CELL_WINDOW_GB set, the window's budget (window_budget) decides
+            est = window_bytes(n_)
+            ans = (memgrant.request(est, f"hot-loop window of {s.name} at {pitch:g} mm", log)
+                   if MAX_WINDOW_BYTES is None else None)
+            if ans is not None and not ans["granted"]:
+                raise WindowTooLarge(est, ans["ceiling_bytes"])
+            if ans is None and budget and est > budget:
+                raise WindowTooLarge(est, budget)
         nets[id(c)] = [n_, None]          # its Operator (kernel tables) only once a solve needs it
     from .evaluate import _band_start
     out, dropped, prev, rcu, lcu, states = {}, 0.0, None, {}, {}, {}
