@@ -21,6 +21,16 @@ from . import dc_screen, escape
 from .copper import _track_geom, net_clearance
 
 
+def environment_priors(facts):
+    """{T_amb_C, airflow_h_W_m2K: Param}: the ambient and the surface cooling as the heat band reads them
+    (haslam.excite.heat.params, the one place they are resolved): the facts' requirements.thermal values where they
+    state them (source "intent"), else its labelled priors with their intervals (source "prior")."""
+    vals = {p.name: p for p in heat.params(SimpleNamespace(part_kind={}), SimpleNamespace(loads=[], feeds={}), {},
+                                            facts)
+            if p.subject == "heat"}
+    return {"T_amb_C": vals["T_amb_C"], "airflow_h_W_m2K": vals["h_W_m2K"]}
+
+
 def package_plan(full, facts):
     """One sustained load vector for all packages and sheet sources, before extraction."""
     from .ledger import thermal_facts

@@ -3,7 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 from haslam.intent.facts import FactsError, check_facts
-from haslam.stage.demand import define, project_fraction, redistribute
+from haslam.stage.demand import define, redistribute
 
 
 @pytest.fixture
@@ -11,25 +11,47 @@ def research(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools/research/elastic"))
 
 
-def test_project_fraction_stable_under_placement():
-    a = SimpleNamespace(ref="U",value="converter",pads=[])
-    b = SimpleNamespace(ref="C",value="capacitor",pads=[])
-    f = project_fraction(SimpleNamespace(footprints=[a,b]))
-    a.x = 75
-    assert .3 <= f <= .95
-    assert f == project_fraction(SimpleNamespace(footprints=[b,a]))
+def _stub_design(monkeypatch, d):
+    from haslam.stage import demand
+    monkeypatch.setattr(demand.models, "build", lambda board, brief: object())
+    monkeypatch.setattr(demand.ledger, "_Ctx", lambda board, brief: SimpleNamespace(text=lambda u: ""))
+    rec = dict(value=.5, interval=[.1, 1.], source="class prior", basis="0.15-1 x a class rating")
+    monkeypatch.setattr(demand.ledger, "stage_facts",
+                        lambda board, st, src: dict(out_net="OUT", topology="buck", I_out_A=rec))
+    monkeypatch.setattr(demand.loads, "stage_default", lambda *a: d)
 
 
-@pytest.mark.parametrize("fraction", [.299, .951, True, float("nan")])
-def test_fraction_range(fraction):
+def test_assumed_load_is_the_brief_estimate_with_its_interval(monkeypatch):
+    d = dict(I_out=(1.2, .4, 2.), source="prior", basis="0.6 x min(inductor L1 2 A)", ratings=[], ask="State it")
+    _stub_design(monkeypatch, d)
+    brief = {"structures": [dict(id="c", kind="commutation_cell", controller=None)]}
+    result, records = define(None, {}, brief=brief)
+    assert result["cells"]["c"]["I_out_A"] == 1.2
+    row = result["provenance"]["assumed"]["cells.c.I_out_A"]
+    assert row["interval"] == [.4, 2.] and row["source"] == "prior" and row["fact"] == "cells.c.I_out_A"
+    assert records["c"]["I_out_A"] == 1.2 and "fraction" not in records["c"]
+    # the same circuit gets the same load whatever its parts are called: nothing is hashed
+    again, _ = define(SimpleNamespace(footprints=[SimpleNamespace(ref="U9", value="x", pads=[])]), {}, brief=brief)
+    assert again == result
+
+
+def test_motor_leg_takes_the_ledger_estimate(monkeypatch):
+    _stub_design(monkeypatch, None)
+    brief = {"structures": [dict(id="m", kind="commutation_cell", controller=None)]}
+    result, _ = define(None, {}, brief=brief)
+    assert result["cells"]["m"]["I_out_A"] == .5
+    assert result["provenance"]["assumed"]["cells.m.I_out_A"]["interval"] == [.1, 1.]
+
+
+def test_scenario_fraction_is_no_fact():
     with pytest.raises(FactsError):
-        check_facts({"cells":{"a":{"I_out_A":2,"I_out_fraction":fraction}}})
+        check_facts({"cells":{"a":{"I_out_A":2,"I_out_fraction":.5}}})
 
 
 def test_preserve_explicit_demand():
     raw = {"cells":{"a":{"I_out_A": .05}}}
     brief = {"structures":[dict(id="a",kind="commutation_cell")]}
-    result, definitions = define(None,raw,brief=brief,fraction=.95,replace_evaluation=True)
+    result, definitions = define(None,raw,brief=brief,replace_evaluation=True)
     assert result == raw and definitions["a"]["source"]=="preserved"
 
 
