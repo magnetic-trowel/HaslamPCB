@@ -31,8 +31,9 @@ Inputs, from the evaluator's own DC plan so placement prices the flows that the 
 pads with their injected currents (positive in). A series part (ferrite, fuse, pass FET) joins the nets on its two
 sides into one chain with one budget: a load's path runs through it (chains()). Rails only: ground returns are charged on the rail by halving
 its budget when the board has no ground zone (critical_rails' rail/ground split: 1 %/1 %, or 1.6 %/0.4 % over
-a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own is a sheet
-(drop logarithmic in distance, PD2: not priced here).
+a ground pour), switch nodes belong to their converter module, and a rail with a zone of its own that spans its source and loads is a
+sheet (drop logarithmic in distance, PD2: not priced here; spanning_zones). A zone that no longer spans them (a joint
+task's inherited pour after the parts moved) does not carry the rail, which is priced as tracks.
 """
 from __future__ import annotations
 
@@ -211,6 +212,25 @@ def chains(ctx, flows, skip):
     return out
 
 
+def spanning_zones(board, zones, flows):
+    """The nets whose own zones carry them at the board's poses: one zone outline of the net contains every pad the
+    DC plan injects current at. A rail whose zone no longer spans its source and loads (the parts moved, the zone did
+    not: a joint task's inherited pour) is routed with tracks, so it is priced as a track rail, not skipped as a
+    sheet. zones: [(net, layer, polygon)] (BoardView.zones); flows: {net: {"REF.NUM": A}} (_flows)."""
+    from shapely.geometry import Point
+    at = {f"{f.ref}.{p.number}": (p.x, p.y) for f in board.footprints for p in f.pads}
+    by = {}
+    for net, _ly, g in zones or ():
+        if g is not None and not g.is_empty:
+            by.setdefault(net, []).append(g)
+    out = set()
+    for net, gs in by.items():
+        pts = [at[t] for t, a in (flows.get(net) or {}).items() if a and t in at]
+        if not pts or any(all(g.covers(Point(xy)) for xy in pts) for g in gs):
+            out.add(net)
+    return out
+
+
 def build(ctx, Struct):
     """Distribution structures, one per priced rail (see the module docstring)."""
     board = ctx.t.board
@@ -231,7 +251,7 @@ def build(ctx, Struct):
     diag = math.hypot(x1 - x0, y1 - y0)
     c = ctx.t.knobs.detour('distribution')
     d_max = diag * (1.0 + c * math.sqrt(diag))
-    skip = set(ctx.gnd) | sw | zone_nets
+    skip = set(ctx.gnd) | sw | spanning_zones(board, bv.zones, flows)
     out = []
     for ch in chains(ctx, flows, skip):
         net = ch['root']

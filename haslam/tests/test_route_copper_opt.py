@@ -2,10 +2,12 @@
 """Tests of the public post-route pass with synthetic KiCad export metadata."""
 
 import importlib.util
+import math
 import json
 from pathlib import Path
 import sys
 
+import numpy as np
 import pytest
 import critical_fixtures as F
 from haslam.board.kicad_file import load
@@ -154,6 +156,48 @@ def test_rail_volts_prefer_the_intent_then_the_brief(monkeypatch):
     pc_ = NS(path="b.kicad_pcb", power={"VCORE", "VDD", "+5V", "VX"},
              brief={"nets": {"VCORE": {"volts": 1.0}, "VDD": {"volts": 3.3}, "+5V": {"volts": None}}})
     assert opt.rail_volts(pc_) == {"VCORE": 0.9, "VDD": 3.3, "+5V": 5.0}
+
+
+def test_plan_injections_scale_sources_and_loads_apart():
+    from types import SimpleNamespace as NS
+
+    pad = lambda ref, num, net: NS(kind="pad", net=net, owner=(ref, num))
+    pc_ = NS(plan_inj={"J1.1": 2.0, "U1.3": -1.5, "U2.1": -0.5, "U3.1": -0.2},
+             sp=NS(pads_by_fp={0: [pad("J1", "1", "VIN"), pad("U1", "3", "VIN"), pad("U2", "1", "VIN"),
+                                   pad("U3", "1", "OTHER")]}))
+    assert opt.plan_injections(pc_, "VIN") == pytest.approx({"J1.1": 1.0, "U1.3": -0.75, "U2.1": -0.25})
+    assert opt.plan_injections(pc_, "OTHER") is None
+
+
+def test_profile_keeps_the_original_width_where_it_already_violates(board, monkeypatch):
+    obj = planner(board(0), "off")
+    t = next(t for t in obj.board.tracks if t.net == "VIN")
+    it = next(i for i in obj.sp.existing if i.kind == "track" and i.uuid == t.uuid)
+    monkeypatch.setattr(obj, "_legal", lambda *a: False)       # nothing is legal, not even the routed width
+    got = opt._profile(obj, t, it, [t.start, t.end], 3.0)
+    assert got and all(p.width == t.width for p in got)
+
+
+def test_sided_strip_grows_away_from_a_one_sided_neighbour(board, monkeypatch):
+    obj = planner(board(0), "off")
+    t = next(t for t in obj.board.tracks if t.net == "VIN" and math.dist(t.start, t.end) > 2 * obj.o["min_run"])
+    it = next(i for i in obj.sp.existing if i.kind == "track" and i.uuid == t.uuid)
+    pa, pb = np.array(t.start), np.array(t.end)
+    n = np.array([-(pb - pa)[1], (pb - pa)[0]]) / math.dist(t.start, t.end)
+
+    def legal(net, layer, w, a, b, ignore):     # a neighbour on the -n side at the original's edge
+        return all(np.dot(np.array(q) - pa, n) - w / 2 >= -t.width / 2 - 1e-9 for q in (a, b))
+
+    monkeypatch.setattr(obj, "_legal", legal)
+    steps = sorted({w for w in obj.o["ladder"] if t.width < w <= 1.0} | {1.0, t.width}, reverse=True)
+    got = opt._sided(obj, t, it, t.start, t.end, t.width, steps)
+    assert got and len(got) == 3
+    jog1, strip, jog2 = got
+    assert strip.width == 1.0 and jog1.start == t.start and jog2.end == t.end
+    assert jog1.end == strip.start and strip.end == jog2.start
+    assert np.dot(np.array(strip.start) - pa, n) > 0                 # grown to the free side
+    monkeypatch.setattr(obj, "_legal", lambda *a: False)
+    assert opt._sided(obj, t, it, t.start, t.end, t.width, steps) is None
 
 
 def test_elastic_envelope_and_local_return(board):

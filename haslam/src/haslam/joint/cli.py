@@ -81,7 +81,7 @@ def run(a):
                                     trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input), log=_log)
         S.use([f"stage_modules={root}"])
         if a.time:
-            _start_run(float(a.time), after_s=B.clock().wall())
+            _start_run(_run_budget(a), after_s=B.clock().wall())
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)
     sopts.setdefault("route_parallel", a.route_parallel)
     # The finishing stage runs in the staged baseline too (--max-iters 0): without it the run stopped after the first
@@ -340,6 +340,27 @@ def _loop_keys():
     return set(DEFAULTS) | {"modules"}
 
 
+def _run_budget(a):
+    """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
+    pass's own need when it runs (loop final_power_copper; stages.power_copper_need), which comes after the loop's
+    --time and is not taken from it."""
+    from haslam import settings as S
+    from .loop import DEFAULTS
+    t = float(a.time)
+    try:
+        S.use(a.set)
+        on = S.merge("loop", DEFAULTS, {}).get("final_power_copper")
+    except S.SettingError:
+        return t                    # run() reports the bad key
+    if not on:
+        return t
+    from .stages import power_copper_need
+    try:
+        return t + power_copper_need(a.input)
+    except OSError:
+        return t
+
+
 def _menu_auto(sets):
     """--set stage_modules=auto among `sets` (the menu is built before the run's clock starts)."""
     for kv in sets or ():
@@ -383,7 +404,7 @@ def main(argv=None):
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
     if getattr(a, "time", None) and not _menu_auto(a.set):
-        _start_run(float(a.time))       # with stage_modules=auto: after the menu (run)
+        _start_run(_run_budget(a))      # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
     _numba_cache()
