@@ -107,18 +107,34 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         if v_in_transient < vi[2]:
             raise DesignError(f"converter {ref}: v_in_transient {v_in_transient:g} V is below the operating v_in max "
                               f"{vi[2]:g} V; give the transient peak, or leave it out")
+    from math import isfinite
+    if f_sw_Hz is not None and (type(f_sw_Hz) not in (int, float) or not isfinite(f_sw_Hz) or f_sw_Hz <= 0):
+        raise DesignError(f"converter {ref}: f_sw_Hz={f_sw_Hz!r}; give one switching frequency in Hz as a positive "
+                          f"number (the datasheet's typical value; a range is not accepted here)")
     cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient)
     k, pl = d.haslam, d.place
-    if t_i_s is not None:
-        from math import isfinite
-        if type(t_i_s) not in (int, float) or not isfinite(t_i_s) or t_i_s <= 0:
-            raise DesignError("Specify a positive finite current transition time in seconds")
+    if t_i_s is not None and (type(t_i_s) not in (int, float) or not isfinite(t_i_s) or t_i_s <= 0):
+        raise DesignError(f"converter {ref}: t_i_s={t_i_s!r}; give the current transition time in seconds as a "
+                          f"positive number, or leave it out")
     if electrical is not None:
-        if topology != "buck" or not f_sw_Hz or not isinstance(electrical, dict):
-            raise DesignError("Stage electrical comparison needs one buck and its switching frequency")
-        if "cell" in electrical or "frequency_Hz" in electrical:
-            raise DesignError("Cell and frequency come from the converter declaration")
-        k.stage_electrical(dict(electrical, cell=f"cell:buck:{ref}", frequency_Hz=float(f_sw_Hz)))
+        if topology != "buck":
+            raise DesignError(f"converter {ref}: electrical= is supported for topology 'buck' only, not {topology!r}")
+        if not f_sw_Hz:
+            raise DesignError(f"converter {ref}: electrical= needs f_sw_Hz (the comparison runs at the switching "
+                              f"frequency)")
+        if not isinstance(electrical, dict):
+            raise DesignError(f"converter {ref}: electrical= expects a dict with keys (source, load, cases, "
+                              f"evidence, assumptions[, limits]), got {type(electrical).__name__}")
+        own = sorted({"cell", "frequency_Hz"} & set(electrical))
+        if own:
+            raise DesignError(f"converter {ref}: electrical keys {own} come from the converter declaration; drop them")
+        try:
+            k.stage_electrical(dict(electrical, cell=f"cell:buck:{ref}", frequency_Hz=float(f_sw_Hz)),
+                               vin=vin, vout=vout)
+        except DesignError:
+            raise
+        except ValueError as exc:
+            raise DesignError(f"converter {ref}: electrical: {exc}") from None
     k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
           "switching", eta=et, why=why)
     for cls in TOPOLOGIES[topology]:
