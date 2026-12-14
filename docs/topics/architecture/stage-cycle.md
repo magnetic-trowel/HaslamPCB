@@ -96,8 +96,8 @@ of sheet heat, package heat and slopes; a mode boundary inside `±δ` raises. `S
 - Hot `copper_W` includes temperature feedback; `reference_rails_W` is at reference resistivity; `conversion_loss_W`
   excludes background packages.
 
-Callers: `operating_limits.converter` (load and ambient search) and `host_front.export_load` (one `Export` per pitch,
-`sheet_pitch = pitch/1.4`).
+Callers: `operating_limits.converter` (load and ambient search) and `host_front.export_load` (one `Export` per refinement level,
+`sheet_pitch = pitch`, halved to convergence).
 
 ## Necessary cooling floor: `cooling_floor`
 

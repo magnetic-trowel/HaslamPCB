@@ -113,7 +113,8 @@ def measurements(data, cases, max_relative):
 
 
 def export_summary(points, *, buck, edge_s):
-    """Separate Stage 12 loss accounting from the broadband AC diagnostic."""
+    """Separate Stage 12 loss accounting from the broadband AC diagnostic. points are the last two levels of the
+    export refinement (export_load): the converged pair is the mesh-convergence evidence, metrics the worse of both."""
     if len(points) < 2 or any(p["state"] != "conditional" for p in points):
         raise ValueError("need refined conditional export evidence")
     if len({p["pitch_mm"] for p in points}) < 2:
@@ -142,11 +143,43 @@ def export_summary(points, *, buck, edge_s):
     return dict(metrics=metrics, gaps=sorted(gaps), frequency_Hz=f, pulses=[pulse])
 
 
-def export_load(path, *, feed, load, split, pitches, budget):
-    """One separately loaded converter with specified physical access."""
+_EXPORTS = {}
+"""Solved export levels, keyed by board content, terminals and pitch: (point, measured level memory kB)."""
+
+
+def _export_change(a, b, ambient):
+    """Largest relative change between two export levels of the conversion loss and of every package's junction
+    rise above ambient; None when the levels resolve different package contacts (not comparable, not converged)."""
+    if a["packages"].keys() != b["packages"].keys():
+        return None
+    pairs = [(a["conversion_loss_W"], b["conversion_loss_W"])]
+    pairs += [(a["packages"][r]["junction_C"]-ambient, b["packages"][r]["junction_C"]-ambient) for r in b["packages"]]
+    worst = 0.
+    for x, y in pairs:
+        if x != y:
+            if not y:
+                return None
+            worst = max(worst, abs(x-y)/abs(y))
+    return worst
+
+
+def export_load(path, *, feed, load, split, start_mm):
+    """One separately loaded converter with specified physical access, refined to convergence.
+
+    The heat grid and the copper-sheet current solve are both resolutions of the same copper geometry, so they share
+    one pitch: it starts at start_mm (the narrowest contact land, resolve()) and halves until the conversion loss and
+    every junction rise change by less than broadband.TOL between levels, or until the next level's memory (4x the
+    measured one: halving quadruples the cells of every planar grid) would exceed MemAvailable. The heat grid's cell
+    budget is exactly the cells of the level's pitch, so the grid never coarsens. The last two levels are the
+    mesh-convergence evidence for export_summary; the levels and the stopping state are returned in "resolution".
+    Levels are cached per board content, so repeated calls cost nothing extra."""
+    from copy import deepcopy
+    from shapely.ops import unary_union
     from haslam.board.kicad_file import load as read
     from haslam.route.critical_recheck import fills_of
-    from . import cycle_export, thermal, cells, cycle, options
+    from . import broadband, cycle_export, thermal, cells, cycle, options
+    if not 0 < start_mm < math.inf:
+        raise ValueError("invalid start pitch")
     board = read(str(path))
     facts = options.operating_facts(path)
     fills = fills_of(str(path))
@@ -154,9 +187,49 @@ def export_load(path, *, feed, load, split, pitches, budget):
     cell, = plan["cells"]
     op = cells._operating_point(board,cell,facts)
     dev = cycle.device(board,facts,cell,plan)
-    points = []
-    for pitch in pitches:
-        test = cycle_export.Export(board,fills,cell,plan,feed=feed,load=load,split=split,
-                                   pitch=pitch,budget=budget,sheet_pitch=pitch/1.4)
-        points.append(test.solve(plan,op,dev))
-    return export_summary(points,buck=cell["class"]=="buck",edge_s=op["t_i"])
+    x0, y0, x1, y1 = unary_union(board.outline).bounds
+    layers = len(board.stackup.copper)
+    chain = (hashlib.sha256(Path(path).read_bytes()).hexdigest(),
+             json.dumps(dict(feed=feed, load=load, split=split), sort_keys=True))
+
+    def level(p):
+        key = chain+(p,)
+        if key not in _EXPORTS:
+            rss = broadband._memory_kB("VmRSS")
+            broadband._reset_peak()
+            count = math.ceil((x1-x0)/p)*math.ceil((y1-y0)/p)*layers
+            test = cycle_export.Export(board,fills,cell,plan,feed=feed,load=load,split=split,
+                                       pitch=p,budget=count,sheet_pitch=p)
+            point = test.solve(plan,op,dev)
+            del test
+            peak = broadband._memory_kB("VmHWM")
+            _EXPORTS[key] = (point, (peak-rss) if peak is not None and rss is not None else None)
+        point, used = _EXPORTS[key]
+        if point["state"] != "conditional":
+            raise ValueError(f"export solve {point['state']} at {p} mm")
+        return deepcopy(point), used
+
+    pitch = start_mm
+    point, used = level(pitch)
+    points = [point]
+    record = dict(start_mm=start_mm, tol=broadband.TOL, levels=[dict(pitch_mm=pitch, grid_mm=point["pitch_mm"], used_kB=used)])
+    while True:
+        finer = pitch/2
+        avail = broadband._memory_kB("MemAvailable")
+        if chain+(finer,) not in _EXPORTS and used is not None and avail is not None and 4*used > avail:
+            record.update(state="memory_bound", pitch_mm=pitch, next_need_kB=4*used, available_kB=avail)
+            break
+        fine, used = level(finer)
+        change = _export_change(points[-1], fine, plan["ambient"])
+        record["levels"].append(dict(pitch_mm=finer, grid_mm=fine["pitch_mm"], used_kB=used, change=change))
+        points.append(fine)
+        pitch = finer
+        if change is not None and change < broadband.TOL:
+            record.update(state="converged", pitch_mm=pitch, change=change)
+            break
+    if len(points) < 2:
+        raise ValueError(f"no independent thermal refinement: the {pitch/2} mm export grid needs "
+                         f"{record['next_need_kB']} kB, {record['available_kB']} kB available")
+    result = export_summary(points[-2:],buck=cell["class"]=="buck",edge_s=op["t_i"])
+    result["resolution"] = record
+    return result
