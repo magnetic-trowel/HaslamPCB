@@ -94,7 +94,6 @@ class Basis:
             export.mesh.board,
             export.mesh.fills,
             export.options["pitch"],
-            export.options["budget"],
         )
         self.cells = {}
         for ref in refs:
@@ -170,7 +169,7 @@ class _Point(cycle.Cycle):
             basis.table
         ):
             raise ValueError("changed supply basis")
-        if type(count) is not int or not 1 <= count <= 4096:
+        if type(count) is not int or count < 1:
             raise ValueError("invalid harmonic count")
         self.resistance = _resistance(case, len(basis.table["patterns"]))
         self.basis, self.case, self.count = basis, case, count

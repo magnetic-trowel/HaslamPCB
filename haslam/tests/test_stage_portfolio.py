@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
+import math
+
 import pytest
 from haslam.stage import exploration as ex
 from test_stage_exploration import stage, fine, trap
@@ -89,20 +91,26 @@ def test_width_first_requires_path_headroom():
     assert order() == menu
 
 
-def test_exact_terminal_grid_preserves_requested_spacing_and_limits():
-    from haslam.physics import copper_sheet as sheet
+def test_exact_terminal_grid_preserves_requested_spacing_and_limits(monkeypatch):
+    from haslam.physics import copper_sheet as sheet, memory
     from shapely.geometry import box
     import numpy as np
 
     poly = box(0, 0, 16, 10)
-    capped = sheet._triangles(poly, 0.1)
-    exact = sheet._triangles(poly, 0.1, exact_pitch=True)
-    assert len(exact) > len(capped)
+    monkeypatch.setattr(memory, "plan_bytes", lambda: None)
+    sheet._triangles.cache_clear()
+    exact, note = sheet._triangles(poly, 0.1, exact_pitch=True)
+    assert note is None and len(exact) == len(sheet._triangles(poly, 0.1)[0])    # the requested pitch stands
     assert np.allclose(exact * 10, np.rint(exact * 10))
+    # Memory that cannot hold the grid: a matched comparison is refused, any other solve coarsens and says so.
+    available = sheet.sheet_bytes(math.ceil(16 / 0.1) * math.ceil(10 / 0.1)) / 2
+    monkeypatch.setattr(memory, "plan_bytes", lambda: available)
+    sheet._triangles.cache_clear()
     with pytest.raises(sheet.Unsupported, match="exact sheet grid"):
-        sheet._triangles(poly, 0.01, exact_pitch=True)
-    with pytest.raises(sheet.Unsupported, match="mesh size limit"):
-        sheet._triangles(poly, 0.05, exact_pitch=True)
+        sheet._triangles(poly, 0.1, exact_pitch=True)
+    coarse, note = sheet._triangles(poly, 0.1)
+    assert len(coarse) < len(exact) and note["pitch_mm"] > note["requested_mm"] == 0.1
+    sheet._triangles.cache_clear()
     with pytest.raises(ValueError):
         ex.Config(exact_terminals=1)
 

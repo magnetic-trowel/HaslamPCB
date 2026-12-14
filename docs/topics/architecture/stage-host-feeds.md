@@ -1,17 +1,16 @@
 <!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-# Stage host feeds: module alternatives, host audit, feed sizing and connector export
+# Stage host feeds: host audit, module tags and width targets
 
-Scope: `haslam.stage.host_feeds` (alternative module sets, delivered-host audit, ranking, feed and drill proposals),
-`haslam.stage.host_widths` (routing width targets from stated stage scenarios) and `haslam.stage.thermal_export`
-(signed connector scenarios and parallel-copper overlays). Not here: AC metrics and the hosted front ->
+Scope: `haslam.stage.host_feeds` (delivered-host audit, module tags and input fingerprints) and
+`haslam.stage.host_widths` (routing width targets from stated stage scenarios). Not here: AC metrics and the hosted front ->
 [stage broadband](stage-broadband.md); fixed-layout operating sweeps -> [stage operating cases](stage-operating-cases.md);
 cycle-averaged copper stress -> [stage cycle](stage-cycle.md).
-Keys: haslam.stage.host_feeds, signature, alternatives, choices, singles, check_host, rank, host_paths, fingerprints,
-repeated_contacts, propose_feeds, tagged, variant, port_signature, planar_trials, haslam.stage.host_widths, size,
+Keys: haslam.stage.host_feeds, signature, check_host, fingerprints, tagged, variant, port_signature,
+haslam.stage.host_widths, size,
 apply, feed_targets, HASLAM_STAGE_WIDTHS, HASLAM_STAGE_FEEDS, HASLAM_STAGE_ASSEMBLY, HASLAM_STAGE_LAUNCH,
 HASLAM_STAGE_MARGIN, HASLAM_PHYSICAL_PAD_BONDS, portfolio_environment, --host-pilots, host-pilot.json,
-host-inputs.json, haslam.stage.thermal_export, split_contacts, export_plan, host_cycle, overlay, waveform
+host-inputs.json
 
 ## Environment flags read by the router
 
@@ -41,57 +40,23 @@ holding no module equals `--stages none`.
    `{cell_id: {current_A, min_width_mm?, drill_mm?}}`; buck/boost only; the `vin` net must belong to one cell and
    differ from gnd/sw/vout; width = `max(min_width_mm, escape._current_width(amps, layer))`.
 
-## Alternative module sets
+## Module tags and pilots
 
-| function | yields |
-|---|---|
-| `alternatives(modules, pilots)` | `release` (no modules), `late` (all), then `early-i-j`: module i replaced by pilot j with equal `signature`, equal escape (net, current) multiset, `interface_complete`, `verification == "isolated_refill"`, distinct geometry |
-| `choices(modules, pilots, singles=False)` | the above; with `singles`, each module alone as `single-<name>-<i>` |
-| `tagged(module)` | module with `variant` = first 13 hex digits of SHA-256 over anchor, parts, copper, vias, ports, lanes, zone_objects |
+`tagged(module)`: the module with `variant` = first 13 hex digits of SHA-256 over anchor, parts, copper, vias, ports,
+lanes, zone_objects. `signature(modules)`: multiset of (name, cells, parts).
 
 Pilots: `stage_synth.py --host-pilots` (fresh synthesis, default work dir) writes each complete pre-feedback module
 to `<work>/.../<i>/host-pilot.json` and `host-inputs.json` = `fingerprints(src, out, work)` (SHA-256 of board,
 `.kicad_pro`, `.kicad_dru`, intent, `operating.json`, pilots; missing files as `null`).
 
-## Host audit and ranking
+## Host audit
 
 `check_host(report, modules)` raises unless: no final failures or placement violations; judge has no unconnected,
 invalid or counted errors; placed `signature` equals requested with no fallback nets; each placed module keeps its
 `variant` and `port_signature` (net, w_mm, current_A, design_current_A) and is not dropped; final status
 `connected_after_refill` with no unauthorized vias; every module audited. Returns sorted `unknown_current` nets.
 
-`rank(row)` -> `None` unless no failure, no unknowns, `hazards == 0`, every screen `nominal` and not over limit,
-every heat row `estimated` with `excess_K ≤ 0` and no class-limit breach. Else tuple
-`(loop_W, max peak_rise_K, max screen loss_W)` (lexicographic construction priority).
-
-## Feed and drill proposals
-
-`propose_feeds(drives, screens, widths, existing, drills)` for `vin` rows with a nominal screen:
-`current_A = max(drive, existing)`; `min_width_mm` from sheet width feedback; when `max_via_util > 1`, smallest
-offered drill above the current one with `critical_physics.via_current(d) ≥ current_A` (whole feed through one
-barrel). Returns `existing | changes` or `{}`; no credit for unbuilt copper.
-
-`planar_trials(board, drives, screens, scales)`: for `vout` rows over limit, `thermal_export.overlay` zones per scale,
-`verified=False`.
-
-## Physical contacts
-
-1. `repeated_contacts(board)`: groups of pads sharing (footprint UUID, number) with pad UUIDs, position, layers;
-   `package_tie="unknown"`.
-2. `host_paths(board, cell, paths, supply, load)`: closes an isolated (winding, port, ripple) basis at explicit
-   (positive, return) pads (buck: port side gets supply); each pad must map to one net; every flow balanced per net.
-3. `thermal_export.split_contacts(board, weights)`: on a copy, renames repeated lands `REF.N__probe<j>` with
-   fractions in pad order (≥ 0, sum 1, one net); `distribute(flow, mapping)` spreads currents accordingly.
-
-## Connector export scenario (thermal_export)
-
-1. `export_plan(full, facts, cell_id, connector)`: put the cell's typical `I_out_A` as `I_sustained_A_by_rail` on the
-   single connector load of `vout`; refuses explicit connector loads and unmatched supply/return.
-2. `host_cycle(full, board, fills, facts, *, source, sink, splits, pitch=0.35, budget=14500, sheet_pitch=0.25,
-   check_waveform=False)`: one external-diode buck, no other significant loads. Five sheet maps (a, b, a+b, c, a+c),
-   then iterate input current `I_in ← I_in − residual/V_in` (≤ 40 steps, |residual| < 1e-6 W) with
-   `ΔI = V_in·k(1−k)/(f·L)`, `k = I_in/I_out`, conduction `I²_rms·k·R_on`, winding `I²_rms·DCR`, diode
-   `(I_out − I_in)·V_f`, `I²_rms = I_out² + ΔI²/12`. `check_waveform` re-solves two Gauss points per state
-   (`waveform`). Returns `state="diagnostic"`, `verified=False`.
-3. `overlay(board, net, amps, *, scale=1.04)`: zone tuples for `critical_write.append_items(zones=...)` covering
-   unlocked straight tracks of `net` narrower than `scale·_current_width(amps, layer)`; never edits the board.
+Removed from the production path (code at tag `archive/stage-builder-research-j101`): alternative module sets
+(`alternatives`, `choices`), `rank`, feed and drill proposals (`propose_feeds`, `planar_trials`), physical contact
+closures (`repeated_contacts`, `host_paths`) and the connector export scenario `thermal_export` ->
+[stage builder research modules](../../research/stage-builder-research-modules.md).

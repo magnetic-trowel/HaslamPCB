@@ -34,9 +34,9 @@ def solver(monkeypatch, tmp_path):
     monkeypatch.setattr(host_front, "_EXPORTS", {})
 
     class Export:
-        def __init__(self, board, fills, cell, plan, *, feed, load, split, pitch, budget, sheet_pitch):
-            # the heat grid gets exactly the cells of its pitch; the sheet shares the pitch
-            assert budget == -(-10//pitch)*-(-5//pitch)*2 and sheet_pitch == pitch
+        def __init__(self, board, fills, cell, plan, *, feed, load, split, pitch, sheet_pitch):
+            # the heat grid and the copper sheet share the pitch
+            assert sheet_pitch == pitch
             self.pitch = pitch
 
         def solve(self, plan, op, dev):

@@ -370,10 +370,9 @@ class Grid:
     """Physical layer mesh. Share the EM heat solver without relabeling a routed netlist.
 
     pitch is kept unless the memory available cannot hold the network (haslam.physics.memory.fit, grid_bytes): then
-    it is coarsened and `coarsened` says from what, why and by how much. `budget` is accepted for old callers and
-    ignored: no cell count caps the mesh."""
+    it is coarsened and `coarsened` says from what, why and by how much. No cell count caps the mesh."""
 
-    def __init__(self, b, fills, pitch, budget=None):
+    def __init__(self, b, fills, pitch):
         from haslam.physics import memory
         if not b.stackup or not b.stackup.copper or not math.isfinite(pitch) or pitch <= 0:
             raise ValueError("invalid thermal mesh pitch")
@@ -470,9 +469,9 @@ class Grid:
 class Scene:
     """One thermal domain. Sources stay fixed when testing extra conductor area."""
 
-    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, budget=None, grid_factory=Grid, sheet_pitch=.25,
+    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, grid_factory=Grid, sheet_pitch=.25,
                  sections=False):
-        self.grid = m = grid_factory(b, fills, pitch, budget)
+        self.grid = m = grid_factory(b, fills, pitch)
         self.isolated = exits is not None
         self.plan = plan
         self.refs = sorted(r for r in plan["parts"] if m.contacts.get(r))

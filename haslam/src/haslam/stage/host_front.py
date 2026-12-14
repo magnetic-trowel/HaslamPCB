@@ -169,12 +169,10 @@ def export_load(path, *, feed, load, split, start_mm):
     The heat grid and the copper-sheet current solve are both resolutions of the same copper geometry, so they share
     one pitch: it starts at start_mm (the narrowest contact land, resolve()) and halves until the conversion loss and
     every junction rise change by less than broadband.TOL between levels, or until the next level's memory (4x the
-    measured one: halving quadruples the cells of every planar grid) would exceed MemAvailable. The heat grid's cell
-    budget is exactly the cells of the level's pitch, so the grid never coarsens. The last two levels are the
+    measured one: halving quadruples the cells of every planar grid) would exceed MemAvailable. The last two levels are the
     mesh-convergence evidence for export_summary; the levels and the stopping state are returned in "resolution".
     Levels are cached per board content, so repeated calls cost nothing extra."""
     from copy import deepcopy
-    from shapely.ops import unary_union
     from haslam.board.kicad_file import load as read
     from haslam.route.critical_recheck import fills_of
     from . import broadband, cycle_export, thermal, cells, cycle, options
@@ -187,8 +185,6 @@ def export_load(path, *, feed, load, split, start_mm):
     cell, = plan["cells"]
     op = cells._operating_point(board,cell,facts)
     dev = cycle.device(board,facts,cell,plan)
-    x0, y0, x1, y1 = unary_union(board.outline).bounds
-    layers = len(board.stackup.copper)
     chain = (hashlib.sha256(Path(path).read_bytes()).hexdigest(),
              json.dumps(dict(feed=feed, load=load, split=split), sort_keys=True))
 
@@ -197,9 +193,8 @@ def export_load(path, *, feed, load, split, start_mm):
         if key not in _EXPORTS:
             rss = broadband._memory_kB("VmRSS")
             broadband._reset_peak()
-            count = math.ceil((x1-x0)/p)*math.ceil((y1-y0)/p)*layers
             test = cycle_export.Export(board,fills,cell,plan,feed=feed,load=load,split=split,
-                                       pitch=p,budget=count,sheet_pitch=p)
+                                       pitch=p,sheet_pitch=p)
             point = test.solve(plan,op,dev)
             del test
             peak = broadband._memory_kB("VmHWM")

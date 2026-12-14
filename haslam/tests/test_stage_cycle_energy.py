@@ -63,7 +63,11 @@ def test_port_witness_misses_section_overload():
     assert band["state"] == "over_limit" and band["converged"]
     assert band["worst_utilization"][0] > 1.15
     assert 100e-9 < band["witness_added_H"] < 150e-9
-    assert not cycle_band.sections(m, **a, additional_H=499e-9, budget=1)["converged"]
+    # the same band at fewer harmonics stays open by the omitted tail, which doubling them closes
+    result, resolution = cycle_supply.converge_harmonics(
+        lambda n: cycle_band.sections(m, **a, additional_H=499e-9, count=n), count=1)
+    assert resolution["state"] == "converged" and result["state"] == "over_limit"
+    assert result["worst_utilization"][1]-result["worst_utilization"][0] <= cycle_band.TOLERANCE
 
 
 @pytest.mark.parametrize("buck", [True, False])
@@ -89,7 +93,7 @@ def test_envelope():
     s = dict(category="required", evidence="synthetic", additional_H=499e-9, case=a)
     cases = dict(held=s, light=s | dict(additional_H=0.),
                  trial=s | dict(category="probe", branch_limits_A={"1": .5}))
-    ans = cycle_band.envelope(m, cases, counts=(1, 256))
+    ans = cycle_band.envelope(m, cases, count=1)
     assert ans["groups"]["required"]["contenders"] == ["held"]
     assert ans["groups"]["required"]["margin"][1] < 0
     assert ans["cases"][2]["control"] == dict(branch=1)
@@ -119,9 +123,9 @@ def test_simultaneous_board_watts(buck):
     m["sections"] = []
     m["sheets"]["p"] += np.outer([1, -2, 3, 2], [1, -2, 3, 2])*.001
     a["resistance_ohm"][0, 0] = 1.  # winding heat is outside this scope
-    b = cycle_band.board_loss(m, additional_H=499e-9, **a)
+    b, _ = cycle_supply.converge_harmonics(lambda n: cycle_band.board_loss(m, additional_H=499e-9, count=n, **a))
     lo, hi = b["worst_board_W"]
-    assert hi-lo <= .0001
+    assert hi-lo <= cycle_band.TOLERANCE_W
     for t in [*np.linspace(0., 499e-9, 41), b["witness_added_H"]]:
         p = cycle_energy.partition(m, **shifted(a, t))
         watts = p["total_W"]-p["winding_boundary_W"]-p["external_port_W"]

@@ -4,12 +4,11 @@
 
 Scope: `haslam.stage.exploration.search` (beam search that replaces greedy `feedback.search` in stage refinement),
 its `Config`, acceptance gates, move ordering, the planar fanout proposals (`haslam.stage.fanout`) and the
-cooling lower bound (`haslam.stage.junction_bound`). Not here: move proposals -> [edge moves](edge-moves.md),
-[electrical moves](electrical-moves.md); host-level comparison of finished modules ->
+cooling lower bound (`haslam.stage.junction_bound`). Not here: move proposals -> [electrical moves](electrical-moves.md); host-level comparison of finished modules ->
 [stage host feeds](stage-host-feeds.md); default flow -> [stage integration](stage-integration.md).
 Keys: haslam.stage.exploration, exploration.search, exploration.Config, policy, beam, repair, monotone, conflict, throat,
 residual, fanout, fanout_extend, extension_mm, exact_terminals, width, depth, patience, solves, seconds, memory_mib,
-evidence, verdict, thermal_margin, with_reference_infill, prioritize, throat_first, redirect, host_check, promotions,
+evidence, verdict, thermal_margin, prioritize, throat_first, redirect, host_check, promotions,
 trajectory.json, --exploration, exploration.json, fanout.json, residual.json, haslam.stage.fanout, fanout.banks,
 fanout.propose, fanout.extend, junction_bound, junction_bounds, terminal_guard.sweep, exact_pitch
 
@@ -113,9 +112,6 @@ Retries on a failed evaluation: `retry_protected`/`retry_clearance` requeue the 
 moves); `retry_profile` (neck) and `retry_inside_hull` (pose, `bound_tree=True`) requeue a revised move; a
 `blocked` spread/grow/launch/reopen queues an `infill` (skipped as duplicate under `residual`). A planner
 exception becomes a `planning` row and never drops the parent.
-
-`with_reference_infill(options_for, heat, cells)`: when a planner returns an `exclusive_group` spread on an
-electrically clear parent, prepend the stock `feedback.proposals` spread as an `infill`.
 
 ## Planar fanout (haslam.stage.fanout)
 

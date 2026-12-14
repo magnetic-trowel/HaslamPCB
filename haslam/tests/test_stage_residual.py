@@ -158,23 +158,3 @@ def test_failed_planning_does_not_erase_verified_parent():
     result, rows = run(evaluate, options_for=planner)
     assert result[1] == 1
     assert rows[-1]["solves"] == 1 and "no map" in rows[-1]["rejection"]
-
-
-def test_reference_infill_recomputed_on_separate_copy():
-    m = stage()
-
-    def heat(pairs):
-        ((parent, path),) = pairs
-        assert path == 5 and not parent["copper"]
-        parent["thermal"]["requests"] = [{"layer": "In1.Cu", "gain_K": 3.0}]
-
-    def specialist(pair):
-        pair[0]["copper"].append("edit")
-        yield "spread", (), 1, {"exclusive_group": 0, "layer": "F.Cu"}
-
-    plan = ex.with_reference_infill(specialist, heat, [])
-    assert [(k, q["layer"]) for k, _, _, q in plan((m, 5))] == [
-        ("infill", "In1.Cu"),
-        ("spread", "F.Cu"),
-    ]
-    assert m == stage()

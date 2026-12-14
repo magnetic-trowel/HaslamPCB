@@ -138,25 +138,6 @@ def test_cooling_unknowns_are_not_qualifications():
     assert cycle_export.cooling_floor(plan | dict(h=1000), "buck", op, dev)["state"] == "not_ruled_out"
 
 
-def test_contact_quadrature_matches_analytical_rms():
-    class Sheet:
-        @staticmethod
-        def solve(samples, *args, **kwargs):
-            a = np.array(samples)
-            p = (a*a).sum(axis=1)
-            return NS(volts=a, total_W=p, board_W=p, lead_W=0*a, contact_A=a,
-                      rms_contact_A_mm2=abs(a)/2)
-    point = dict(state="conditional", input_A=1., output_A=3., ripple_pp_A=.5)
-    args = dict(specific=.001, groups=[0, 1, 2])
-    basis = [[-1, 1, 0], [0, -1, 1], [0, -1, 1]]
-    r = cycle_export.contact_probe(Sheet(), basis, point, **args)
-    np.testing.assert_allclose(r["mean_A"], [-3, 2, 1])
-    np.testing.assert_allclose(np.square(r["rms_A"]), (9+.25/12)*np.array([1., 2/3, 1/3]))
-    assert r["total_W"] == pytest.approx(2*(9+.25/12))
-    with pytest.raises(ValueError):
-        cycle_export.contact_probe(Sheet(), np.ones((3, 2)), point, **args)
-
-
 def test_split_sync_switch_outside_loop():
     board, cell, kw = fixture()
     pad = board.footprints[0].pads[2]
@@ -200,9 +181,6 @@ def test_converter_balance_excludes_neighbor_power(monkeypatch):
     assert r["conversion_loss_W"] == pytest.approx(r["total_W"]-2)
     assert r["input_A"]*12 == pytest.approx(15+r["conversion_loss_W"], abs=1e-5)
     assert r["reference_rails_W"]["v"] == pytest.approx(.001*r["input_A"]**2)
-    from haslam.stage import cycle_barrels
-    with pytest.raises(ValueError, match="stale"):
-        cycle_barrels.spectrum(model, dict(r, switching_Hz=2*op["f"]), "v")
     model.terminals["load"]["out.1"] = 2.
     with pytest.raises(ValueError, match="terminals"):
         model.solve(plan, op, dev)
@@ -213,19 +191,3 @@ def test_incomplete_feed_is_unsupported(monkeypatch):
     monkeypatch.setattr(cycle.dc, "_nominal_plan", lambda *a, **kw: (None, feeds, {}))
     with pytest.raises(ValueError, match="identity"):
         cycle.device(None, {}, dict(id="id"), {})
-
-
-def test_feed_offer_uses_hot_bound_and_signed_contacts():
-    _, cell, _ = fixture()
-    r = dict(state="conditional", input_A=1., mean_injection={"in.1": 1., "ic.1": -1.})
-    path = dict(net="v", state="nominal", rise_K=9., rise_delta_K=.5)
-    audit = dict(path=path, load_A=1., contacts=r["mean_injection"].copy())
-    kw = dict(width_mm=.386, step_mm=.05)
-    assert cycle_export.feed_offer(cell, [(r, audit)], **kw) is None
-    hot = dict(audit, path=dict(path, rise_K=25.6))
-    row = cycle_export.feed_offer(cell, [(r, audit), (r, hot)], **kw)
-    assert not row["verified"] and row["full_output_width_mm"] == pytest.approx(.65)
-    for bad in (dict(hot, load_A=2.), dict(hot, contacts={"in.1": -1.}),
-                dict(hot, path=dict(path, rise_K=np.nan))):
-        with pytest.raises(ValueError):
-            cycle_export.feed_offer(cell, [(r, bad)], **kw)

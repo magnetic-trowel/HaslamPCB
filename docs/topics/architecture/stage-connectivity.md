@@ -122,7 +122,8 @@ circuit:
    rating, with its interval; a motor leg takes the ledger's I_out record), written as `I_out_A` (its typical) and
    recorded in `provenance.assumed["cells.<id>.I_out_A"]` with interval, source and basis. Nothing is hashed: the
    same circuit always gets the same load.
-4. The load cases (`operating_cases.probe`) move an assumed load over its own interval; a stated load never moves.
+4. The DC plan holds an assumed load as its default load, with its interval, basis and ask (`excite.params.cell`
+   reads `provenance.assumed`); a stated downstream load takes priority over it.
 5. `replace_evaluation=True` replaces only generated `stated load for evaluation:` loads; `redistribute` rescales
    generated rail shares when one output feeds the rail and deletes them otherwise.
 

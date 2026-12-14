@@ -8,10 +8,10 @@ peaks, edge-resolved ripple), `haslam.stage.host_front` (metrics, front, export 
 Not here: when the run invokes this (`knobs.stage.electrical`, `electrical_request`) ->
 [stage integration](stage-integration.md); single-frequency bank comparison -> [stage builder](stage-builder.md);
 export loss model (`cycle_export`) -> [stage cycle](stage-cycle.md).
-Keys: haslam.stage.broadband, broadband.extract, broadband.project, Model.at, source_bank, pwm, spectrum, excitation,
-summarize, native, impedance_peaks, phase_trials, feedthrough, edge_span, resolve_edges, edge_ripple_V, ripple_V,
+Keys: haslam.stage.broadband, broadband.adaptive, broadband.project, Model.at, source_bank, pwm, spectrum, excitation,
+summarize, native, impedance_peaks, feedthrough, edge_span, resolve_edges, edge_ripple_V, ripple_V,
 haslam.stage.host_front, host_front.audit, archive, measurements, export_summary, export_load, haslam.stage.hosted,
-route_host, hosted_front, compare_modules, front.json, frontier, diagnostic, blocked, shares, split, max_relative,
+route_host, hosted_front, compare, front.json, frontier, diagnostic, blocked, shares, split, max_relative,
 anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadband.py
 
 ## Reduced model extraction
@@ -22,12 +22,11 @@ anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadban
    `(model, errors, banks, identity)`.
 2. `shares`: `{"REF.PIN": fraction}` for multi-pin package terminals in the loop (nonnegative, sum 1 per terminal),
    derived by the engine from land area (`electrical_request`) and passed to `loop_pose.bank`. Repeated lands of one pin number are tied ideally in the AC field.
-3. `extract(mesh, banks, anchors, checks)`: requires copper-only mesh, ≥ 2 anchors, ≥ 1 check, disjoint, and
-   `anchors[0] < checks[0] ≤ checks[-1] < anchors[-1]`. Solves every drive (`potentials_many`) at anchors and checks;
-   any open or unconverged drive raises.
-   `adaptive(mesh, banks, band, tol)` chooses them: anchors at the band ends and its geometric middle, a held-out
-   check between each pair, and every check missed by more than `tol` becomes an anchor; two passes without
-   improvement raise.
+3. `adaptive(mesh, banks, band, tol)`: copper-only mesh, `0 < band[0] < band[1]`. Anchors start at the band ends
+   and their geometric middle, with a held-out check at the geometric mean of each adjacent pair; every check the
+   reduced model misses by more than `tol` becomes an anchor (with new checks either side) until all checks are
+   within `tol`. Two passes running without a lower worst miss raise (`AC model does not converge`). Every drive is
+   solved (`potentials_many`) at anchors and checks; any open or unconverged drive raises.
 4. `project(snapshots, R, flux, ...)`: basis `Q = [Re x₀, SVD(Im xₖ, Re xₖ − Re x₀)]` (singular values
    > 1e-8·σ₀); `R_r = Qᵀ diag(R) Q`, `L_r = Qᵀ L Q`; both must be symmetric PSD else `nonpassive projected network`.
 5. `Model.at(f)`: `Z = R_r + jωL_r`, Schur-eliminate internal coordinates, map back by `transform`; `f` outside
@@ -49,9 +48,6 @@ d = duty, e = edge_fraction, φ = phase_turns, ΔI = ripple_pp_A.
 `loop_matrix.simultaneous` per harmonic (AC only; DC separate). `summarize` returns `branch_rms_A`, `sink_rms_V`,
 `vpp_sample_V` (32·H-point inverse FFT), `vpp_upper_V = sample + √2·Σ|V_h|(πh/N)²` (interpolation bound of the
 retained sum only), `copper_W`, `external_W`, `verified=False`.
-
-`phase_trials(model, series, pulses, settings, ...)` reuses one multiport transfer per harmonic across explicit
-phase plans; one phase per switch; raises on negative copper power.
 
 ## Edge-resolved ripple (resolve_edges)
 
@@ -78,7 +74,7 @@ sampled local maximum refined by bounded `minimize_scalar`. Returns `[{peak_ohm,
 | `audit(path, modules)` | requires `report.json` next to the board, matching `operating_limits.board_sha256`, `host_feeds.check_host`, no plane hazards, estimated final thermal; `gaps` = explicit rise exceeded, unknown interface currents, unresolved rails/packages, outside class limits; metrics `rise_K`, `junction_C`, `host_W` |
 | `measurements(data, cases, max_relative)` | rejects when max held-out `relative > max_relative`; per case `ac_copper_W`, `ac_parts_W`, `capacitor_A`, `ripple_V` (max `vpp_upper_V`), `rms_V`, `edge_ripple_V` (with `resolve_edges`), `peak_ohm` (with `grid_Hz`); `scales` list or `{ref: factor}` |
 | `export_summary(points, *, buck, edge_s)` | the converged pair (last two levels of `export_load`): 2 conditional export points at distinct pitches; metrics `export_conversion_loss_W`, `export_junction_C`, `export_peak_rise_K` (max over points), `barrel_rms_A` (max section RMS); one pulse from the fine point |
-| `export_load(path, *, feed, load, split, start_mm)` | one `cycle_export.Export` per level, heat grid and copper sheet at the same pitch (cell budget = the level's cells, no coarsening); starts at `start_mm` (narrowest contact land), halves until `conversion_loss_W` and every package junction rise change by < `TOL` (relative), or the next level (4x measured memory) exceeds `MemAvailable`; levels cached per board content; `export_summary` of the last two levels; `resolution` = levels, `state` (`converged` / `memory_bound`), pitch |
+| `export_load(path, *, feed, load, split, start_mm)` | one `cycle_export.Export` per level, heat grid and copper sheet at the same pitch; starts at `start_mm` (narrowest contact land), halves until `conversion_loss_W` and every package junction rise change by < `TOL` (relative), or the next level (4x measured memory) exceeds `MemAvailable`; levels cached per board content; `export_summary` of the last two levels; `resolution` = levels, `state` (`converged` / `memory_bound`), pitch |
 | `archive(rows, *, limits, objectives)` | scopes must match; `blocked` = gaps or `metric > limit`; `frontier` = nondominated unblocked; `diagnostic` = nondominated all; `verified=False` |
 
 Never add `ac_copper_W` to `export_conversion_loss_W`: they overlap and use different load assumptions.
@@ -94,7 +90,7 @@ Never add `ac_copper_W` to `export_conversion_loss_W`: they overlap and use diff
    `extraction.pitches` (≥ 2 distinct). Any failure moves the alternative to `failures`. Score = worst value per
    objective over all seeds, grids and cases. Writes `front.json`. Each `native` call refines its own grid from its
    start pitch to `tol`; the two starts give the mesh-convergence pair.
-3. `compare(unrouted, modules, job, directory)` / `compare_modules(unrouted, request.json, directory)`: one buck cell,
+3. `compare(unrouted, modules, job, directory)`: one buck cell,
    `extraction.source` = `export.feed` keys = (input pad, return pad) on the cell's `vin`/`gnd`; loads from
    `export_load` for every case.
 

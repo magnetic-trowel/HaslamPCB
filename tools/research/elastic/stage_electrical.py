@@ -40,7 +40,7 @@ def necks(pair, cells, checks, *, injection=None, policy="sensitivity", seed=0,
     module, path = pair
     board = load(str(path))
     fills = checks.fills(path)
-    grid = thermal.Grid(board, fills, 0.1, 250000)
+    grid = thermal.Grid(board, fills, 0.1)
     ports = {e["net"]: e for e in module["escapes"]}
     switch = {c.get("sw") for c in cells}
     from haslam.stage.neck_profile import constrained_strip, local_gain, series_gain
@@ -153,50 +153,6 @@ def clearance_retry(pair, cells, checks, injection, move):
     return None
 
 
-def perturbations(pair, cells, checks, step_mm=0.15):
-    """Yield direct-solve requests. No derivative follows a moving contact.
-
-    Only use short shifts retaining the landing. A legal courtyard can
-    still produce an open, which the regular refill checks must reject.
-    """
-    from haslam.route.critical_recheck import pad_poly
-    from haslam.stage import copper, poses
-
-    if not np.isfinite(step_mm) or step_mm <= 0:
-        raise ValueError("expected a positive displacement")
-    module, path = pair
-    board = load(str(path))
-    fills = checks.fills(path)
-    offsets = [(step_mm, 0), (-step_mm, 0), (0, step_mm), (0, -step_mm)]
-    pads = unary_union([pad_poly(f, p) for f in board.footprints for p in f.pads])
-    for cell in cells:
-        info = copper.stage_info(board, cell)
-        for fp in poses.movable(board, cell, info):
-            if fp.ref in module.get("source", {}).get("held", []):
-                continue
-            if fp.side != info["layer"][0] or not fp.pads:
-                continue
-            scene = poses.Scene(board, cell, info, [fp], fills=fills)
-            nets = tuple(sorted({p.net for p in fp.pads if p.net}))
-            for dx, dy, angle in [(x, y, 0) for x, y in offsets] + [(0, 0, 90), (0, 0, -90)]:
-                pose = fp.x + dx, fp.y + dy, fp.rot + angle
-                if scene.legal(fp, *pose, []):
-                    yield ("direct_pose", nets, 1., dict(layer=info["layer"], uuid=fp.uuid,
-                                                 pose=pose, rotation=angle))
-        for via in board.vias:
-            if (via.locked or via.type != "through" or not info["gnd"]
-                    or via.net != info["gnd"] or not via.uuid):
-                continue
-            for dx, dy in offsets:
-                x, y = via.x + dx, via.y + dy
-                if (np.hypot(dx, dy) < (via.size-via.drill)/2
-                        and pads.distance(Point(x, y)) > via.size/2):
-                    yield ("via", (via.net,), 1., dict(layer=via.layers[0], uuid=via.uuid, x=x, y=y))
-    for key, row in feedback.paths(module):
-        if key[0] != "dc_screen" and row["net"] not in {c.get("sw") for c in cells}:
-            yield ("launch", (row["net"],), 1., None)
-
-
 def relocate(src, dst, board, kind, request):
     """Materialize a generated proposal on an isolated copy for validation."""
     from haslam.board import pcbnew_io
@@ -225,67 +181,3 @@ def relocate(src, dst, board, kind, request):
     else:
         raise ValueError(kind)
     return path
-
-
-def loop_order(pair, cells, checks, *, facts, injection, scales, pitch, floor_W=1e-9, log=print,
-               edge_cost=None):
-    """Prefer calibrated loop gain. Use DC order for ties and unsupported edits.
-
-    Pass an EdgeCost and scales=None for raw R/L with coupled charge relaxation.
-    Only one switching window is supported. Never combine watts from the
-    independent screens. No estimate here includes displaced copper on
-    neighbouring nets, so a fresh layout solve is mandatory.
-    """
-    from haslam.stage import adjoint
-    from haslam.stage.electrical_moves import LoopScreen, calibrated_loss, loop_priority
-
-    moves = necks(pair, cells, checks, injection=injection)
-    if not moves or len(cells) != 1:
-        return moves
-    module, path = pair
-    cell = cells[0]["id"]
-    w = adjoint.window(str(path), cell, intent=facts, pitch=pitch, nsub=1, log=log)
-    current = module["quotes"][cell]["operating_point"]["I_switch"]
-    if current is None or current <= 0 or not np.isclose(w.op_point["I_A"], current):
-        raise ValueError("unmatched switching current")
-    if edge_cost is None:
-        screen = LoopScreen(w, adjoint.analyse(w, ("loss",), log=log))
-    else:
-        from haslam.stage.edge_moves import EdgeScreen
-        if scales is not None:
-            raise ValueError("loss calibration does not apply to edge ranking")
-        analysis = adjoint.analyse(w, adjoint.OBJECTIVES, log=log)
-        if analysis["static"] is None:
-            return moves
-        edge = EdgeScreen(w, analysis)
-        screen = edge.loop
-    tracks = {t.uuid: t for t in load(str(path)).tracks}
-
-    def key(move):
-        _, (net,), scale, q = move
-        track = tracks[q["track"]]
-        poly = LineString([track.start, track.end]).buffer(track.width * scale / 2)
-        x0, y0, x1, y1 = poly.bounds
-        if (net not in w.m.nets or x0 < w.win[0] or y0 < w.win[1]
-                or x1 > w.win[2] or y1 > w.win[3]):
-            q["unsupported"] = "outside loop window"
-            return loop_priority(None, floor_W)
-        layer = screen.layers.index(track.layer)
-        target = w.m.nets.index(net)
-        edits = {(layer, j, i): target for j, i in zip(*np.nonzero(w.m.cells_in(poly)))
-                 if screen.lab[layer, j, i] != target}
-        if edge_cost is not None:
-            estimate = edge.score(edits, edge_cost)
-            if estimate.valid:
-                q["edge_delta"] = estimate.delta
-                return loop_priority(estimate.delta["edge_W"], floor_W)
-            q["unsupported"] = list(estimate.reasons)
-            return loop_priority(None, floor_W)
-        estimate = calibrated_loss(screen, edits, scales)
-        if estimate.valid:
-            q["loop_delta_W"] = estimate.delta["loss"]
-            return loop_priority(estimate.delta["loss"], floor_W)
-        q["unsupported"] = list(estimate.reasons)
-        return loop_priority(None, floor_W)
-
-    return sorted(moves, key=key)

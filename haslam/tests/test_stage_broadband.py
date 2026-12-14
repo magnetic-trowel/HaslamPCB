@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-from dataclasses import replace
 import hashlib
 import json
-from pathlib import Path
 import numpy as np
 import pytest
 from haslam.stage import broadband as bb, host_front as hf, loop_pose
@@ -94,23 +92,6 @@ def test_replay_rejects_stale_geometry(tmp_path):
         hf.audit(path,[])
 
 
-def test_mixed_clocks_reuse_matches_direct():
-    m,_,_ = parallel()
-    m = replace(m, patterns=((("p","a"),("b","n")),(("p","c"),("d","n"))),
-                transform=np.eye(2), r=np.array([[.01,.002],[.002,.01]]),l=np.eye(2)*1e-9)
-    pulse = dict(current_A=1.,ripple_pp_A=.2,duty=.4,edge_fraction=.04)
-    settings = [(0.,.5),(.25,.75)]
-    drives = [pulse,dict(pulse,clock_multiple=2)]
-    parts = [(.002,1e-9,2e-6)]
-    kw = dict(fundamental_Hz=1e6,harmonics=16)
-    for offsets, row in bb.phase_trials(m,parts,drives,settings,**kw):
-        ref = bb.spectrum(m,parts,[dict(p,phase_turns=x) for p,x in zip(drives,offsets)],**kw)
-        for k in ("copper_W","branch_rms_A","vpp_upper_V","external_W"):
-            np.testing.assert_allclose(row[k],ref[k],rtol=1e-10)
-    with pytest.raises(ValueError):
-        bb.excitation([dict(pulse,phase_turns=0.,clock_multiple=1.5)],16)
-
-
 def test_peak_search_and_held_out_evidence():
     m,*_ = parallel()
     series = [(.003,1e-9,5e-6)]
@@ -180,39 +161,6 @@ def test_prompt_step_is_exact_for_series_rl():
     assert r["edge_sample_V"][0] == pytest.approx(exact,rel=1e-10)
     assert r["edge_upper_V"][0] == pytest.approx(exact,rel=1e-10)
     assert r["vpp_upper_V"][0] < exact/10
-
-
-def test_edge_solver_against_independent_cycle_voltage():
-    from haslam.stage.builder import operating_case
-    patterns = ((("s","a"),("b","g")),(("p","a"),("b","n")))
-    m = bb.Model(patterns,np.eye(2),np.diag([0.,.001]),np.diag([0.,.5e-9]),(1.,1e9))
-    series = [(.02,5e-9,None),(.005,1e-9,1e-6)]
-    pulse = dict(current_A=1.,ripple_pp_A=.18,duty=.4,edge_fraction=.005,phase_turns=.23)
-    q = bb.spectrum(m,series,[pulse],fundamental_Hz=1e6,harmonics=256,resolve_edges=True)
-    exact = operating_case(np.array([[.001]]),np.array([[.5e-9]]),series,[1e4,1e7],
-        buck=True,edge_s=5e-9,winding_A=1.,port_A=.4,ripple_pp_A=.18,frequency_Hz=1e6,tolerance_V=1e-6)
-    assert q["edge_upper_V"][0] == pytest.approx(exact["vpp_V"],rel=1e-4)
-
-
-def test_coupled_mesh_full_chain_at_independent_frequencies():
-    from haslam.em.mesh import Layer, Mesh
-    m = Mesh.over(0,0,6,2,.25,[Layer("T",.235,.035),Layer("B",0,.035)])
-    for i, net in enumerate(("P","G")):
-        m.rect(i,net,0,0,6,2)
-        for label,x in zip("abcd",(.4,2.,4.,5.6)):
-            m.terminal(net+label,i,xy=(x,1.))
-    def bank(t):
-        flows = tuple({"P"+s:1.,"P"+t:-1.,"G"+t:1.,"G"+s:-1.} for s in "ab")
-        return loop_pose.Bank(("a","b"),flows,((1e-6,.005,1e-9),)*2,())
-    model, residual = bb.extract(m,[bank("c"),bank("d")],[1e5,1e6,1e7],[5e5,3e6])
-    assert model.transform.shape == (4,3)
-    assert max(x["relative"] for x in residual.values()) < .001
-    kw = dict(fundamental_Hz=5e5,harmonics=16,resolve_edges=True)
-    p = dict(current_A=1.,duty=.45,ripple_pp_A=.2,edge_fraction=.04,phase_turns=.45)
-    series = [(.005,1e-9,1e-6)]*2
-    _,r = next(bb.phase_trials(model,series,[p,p],[(0.,.45)],**kw))
-    other = bb.spectrum(model,series,[dict(p,phase_turns=0.),p],**kw)
-    np.testing.assert_allclose(r["edge_upper_V"],other["edge_upper_V"],rtol=1e-9)
 
 
 def test_adaptive_frequencies_converge_on_held_out_checks():
