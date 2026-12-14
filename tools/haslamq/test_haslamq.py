@@ -523,6 +523,23 @@ def test_lease_plan_counts_only_part_of_old_jobs_unused_grants(kq):
     assert p["free"] == pytest.approx(16384 - 4096 - 2560 - 3072) and p["stalled"] == []
 
 
+def test_lease_plan_grants_a_memory_request_whole_and_keeps_it_set_aside(kq):
+    """A job that asks for memory before allocating it (haslam.memgrant, want = use + request) is granted all of it in
+    one step when that much is free; until it uses it, the grant is set aside in full and not trimmed; without room
+    it waits like any job at its grant."""
+    cfg = dict(LEASE, lease_hold_frac=0.1, lease_warm_s=120)
+    ask = dict(id=1, prio=0, started=1, grant=2048, use=1024, want=1024 + 8192)
+    p = kq.lease_plan([ask], 20000.0, cfg, now=1000.0)
+    assert p["grants"][1] >= 1024 + 8192 and p["stalled"] == []
+    held = dict(ask, grant=p["grants"][1], slack_since=1.0)                       # granted, not used yet
+    other = dict(id=2, prio=0, started=1, grant=4096, use=1024)
+    q = kq.lease_plan([held, other], 20000.0, cfg, now=1000.0)
+    assert q["grants"][1] == held["grant"]                                          # not trimmed while open
+    assert q["held"] == pytest.approx(held["grant"] - 1024 + 0.1 * (4096 - 1024))   # in full, the other's at 10 %
+    r = kq.lease_plan([dict(ask)], 4096.0, cfg, now=1000.0)                         # 4 GB free for an 8 GB request
+    assert r["grants"][1] == 2048 and r["stalled"] == [1]                           # it waits, frozen
+
+
 def test_lease_plan_never_stalls_a_timed_job_and_makes_room_with_a_batch_job(kq):
     cfg = dict(LEASE, lease_hold_frac=0.25, timed_hold_frac=1.0)
     jobs = [dict(id=1, prio=0, started=10, grant=4096, use=4000, timed=True),     # at its grant, nothing free
@@ -812,6 +829,29 @@ def test_lease_stalls_a_job_at_its_grant_instead_of_killing_it(kq, tmp_path):
     drive(kq, d, lambda: states(d)["hog"] == "ok", secs=60)
     j = d.c.execute("SELECT * FROM jobs").fetchone()
     assert j["frozen_s"] > 0 and j["frozen_since"] == 0 and j["cpu_s"] > 0
+
+
+ASKER = ("python3 -c \"import json, os, time\nd = os.environ['HASLAMQ_MEMORY']\n"
+         "json.dump(dict(id=7, need_mb={mb}, what='test'), open(d + '/request.json', 'w'))\n"
+         "while True:\n    try:\n        r = json.load(open(d + '/reply.json'))\n    except Exception:\n        r = {{}}\n"
+         "    if r.get('id') == 7 and r.get('state') != 'pending':\n        print(r['state'], int(r['granted_mb']), "
+         "int(r['ceiling_mb']), flush=True); break\n    time.sleep(0.2)\n"
+         "{after}time.sleep({hold})\"")
+
+
+def test_a_job_asks_for_memory_and_the_queue_sets_it_aside_or_says_never(kq, tmp_path):
+    """$HASLAMQ_MEMORY: a request the queue can hold is granted whole (the grant covers use + request); one beyond what a
+    host free of batch work could hold is answered never, with that ceiling, so the job plans for less."""
+    d = _lease_daemon(kq, tmp_path, mem_budget_gb=3)
+    submit(kq, ASKER.format(mb=1024, after="a = bytearray(1000 << 20)\n", hold=1), name="fits", mem="200M",
+           timeout="1m", qos="batch")
+    drive(kq, d, lambda: states(d)["fits"] == "ok", secs=40)
+    out = joblog(tmp_path / "jobs" / "1" / "log").split()
+    assert out[0] == "granted" and int(out[1]) >= 1024
+    submit(kq, ASKER.format(mb=64 * 1024, after="", hold=0), name="huge", mem="200M", timeout="1m", qos="batch")
+    drive(kq, d, lambda: states(d)["huge"] == "ok", secs=40)
+    out = joblog(tmp_path / "jobs" / "2" / "log").split()
+    assert out[0] == "never" and 0 < int(out[2]) < 3 * 1024           # the ceiling: within the 3 GB budget
 
 
 def test_lease_gives_back_what_a_job_no_longer_uses(kq, tmp_path):

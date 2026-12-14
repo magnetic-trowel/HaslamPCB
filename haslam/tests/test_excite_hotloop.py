@@ -613,3 +613,45 @@ def test_the_window_budget_is_the_memory_really_available_unless_capped(monkeypa
     assert HL.window_budget() is None
     a = HL._available_bytes()                                           # this host: a positive number, at most its RAM
     assert a is None or 0 <= a <= 2 ** 50
+
+
+def test_inside_a_queue_job_the_queue_decides_the_windows_memory(tmp, monkeypatch, tmp_path):
+    """With $HASLAMQ_MEMORY the window asks the queue (haslam.memgrant) instead of reading the host's free memory: a
+    request the queue grants is solved whatever window_budget says; one the queue answers never is coarsened as over
+    budget, and each request is released when its solve ends."""
+    import json
+    import threading
+    import time as _t
+    from haslam.excite import hotloop as HL
+    monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", None)
+    monkeypatch.setattr(HL, "window_budget", lambda: 1.0)              # the host's view would refuse every window
+    real = HL.window_bytes
+    monkeypatch.setattr(HL, "window_bytes", lambda net: 1e15 if net.m.pitch < 0.1 else real(net))
+    monkeypatch.setenv("HASLAMQ_MEMORY", str(tmp_path))
+    monkeypatch.setenv("HASLAMQ_TICK_S", "0.1")
+    asked, stop = [], threading.Event()
+
+    def queue():
+        while not stop.is_set():
+            try:
+                r = json.loads((tmp_path / "request.json").read_text())
+            except (OSError, ValueError):
+                r = None
+            if r:
+                if not asked or asked[-1] != r["id"]:
+                    asked.append(r["id"])
+                big = r["need_mb"] > 1e6
+                (tmp_path / "reply.json").write_text(json.dumps(dict(
+                    id=r["id"], t=_t.time(), state="never" if big else "granted", granted_mb=r["need_mb"],
+                    ceiling_mb=1e6)))
+            _t.sleep(0.02)
+    th = threading.Thread(target=queue, daemon=True)
+    th.start()
+    try:
+        p = write_hotloop_board(f"{tmp}/queue", "closed")
+        c = _cell(evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False, cell_pitch=0.0625))
+    finally:
+        stop.set()
+    assert c["state"] == "ok" and c["window"]["refined"] and c["window"]["pitch"] == 0.125
+    assert [x["pitch"] for x in c["window"]["coarsened"]] == [0.0625] and "budget" in c["window"]["coarsened"][0]["why"]
+    assert len(asked) >= 2 and not (tmp_path / "request.json").exists()

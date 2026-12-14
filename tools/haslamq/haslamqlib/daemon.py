@@ -17,7 +17,7 @@ from .forecast import last_mile
 from .gitsnap import drop_worktree, git, ref
 from .host import Host, TICK_HZ, at_high, cg_anon_refaults, cg_freeze, cg_frozen, cg_high_mb, cg_mem, cg_mem_pressure, cg_pressure, cg_set_high, cg_swap_mb, compress, compress_room_mb, job_cgroup, job_cpus, job_usage, kill_tree, pid_is, proc_start, shutil_which, stop_tree, uncompress
 from .leases import expected_size, timed_share, keep_flags, adapt_hold, adapt_z, lease_plan, max_rise, mem_hist, owner_correlation, pooled_headroom, warm_headroom
-from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
+from .store import BEAT, CONF, DB, HOME, HOST, LOCK, OVERCOMMIT, RISE_HIST, backup_db, close_trace, config, db, deployed, digest, dlog, drop_scratch, du_mb, event, jobdir, load_overcommit, load_rise_hist, mark_stop, mem_reply, mem_request, memdir, pinned_host, rc_path, read_beat, salvage_scratch, scratch_root, scratchdir, write_beat, write_trace
 from .units import active_for, check_limits, fdur, fgb, frozen_for, times
 
 
@@ -398,6 +398,12 @@ class Daemon:
                 st["rate"] = r if r > st["rate"] else 0.9 * st["rate"] + 0.1 * r
             st["last"] = (now, m[0])
             g = j["grant_mb"] or max(self.need_mb(j, cfg), m[0] + 2 * cfg["lease_margin_mb"])  # adopted job: a first grant
+            req = mem_request(memdir(scratchdir(cfg, j["id"])))    # memory asked for before allocating it
+            if req is None:
+                st.pop("want", None)
+            elif (st.get("want") or {}).get("id") != req["id"]:
+                st["want"] = dict(id=req["id"], mb=m[0] + req["need_mb"], what=req.get("what") or "")
+                dlog(f"memory #{j['id']}: asks for {fgb(req['need_mb'])} beyond its {fgb(m[0])} ({req.get('what') or '?'})")
             jobs.append(dict(id=j["id"], prio=self.top_prio if j["owner"] in self.last_mile else j["prio"],
                              started=j["started"], grant=float(g), use=m[0], declared=j["mem_mb"],
                              slack_since=st["slack_since"], stall_since=st["stall_since"], rate=st["rate"],
@@ -410,7 +416,8 @@ class Daemon:
                              swapped=0.0 if st.get("squeezed") else swapped,   # squeezed: cold, stays out
                              owner=j["owner"], expect=expected_size(j["mem_mb"], self.forecast_ratios.get(j["owner"]),
                                                                     st["max_use"], active_for(j, now), cfg),
-                             held_out=swapped if st.get("squeezed") else 0.0, cg=cg))
+                             held_out=swapped if st.get("squeezed") else 0.0, cg=cg,
+                             want=(st.get("want") or {}).get("mb")))
             jj = jobs[-1]
             if not jj["timed"]:
                 st["dear"] = keep_flags(jj, cfg, now, st.get("no_freeze_until", 0.0), swapped)
@@ -471,6 +478,13 @@ class Daemon:
                          and now - (j["started"] or now) >= cfg.get("lease_warm_s", 120)
                          and not (self.lease_st.get(j["id"]) or {}).get("hot"))
             credit = min(cfg["squeeze_credit"] * steady, compress_room_mb(cfg["compress_frozen"])) * gain
+        # a memory request beyond what this job could have on a host free of batch work is answered never now, and is
+        # not planned for (planned for, the job would wait frozen for memory that cannot come)
+        batch_use = sum(j["use"] for j in jobs if not j["timed"])
+        for j in jobs:
+            j["ceiling"] = j["use"] + max(0.0, room - other) + batch_use - (0.0 if j["timed"] else j["use"])
+            if j["want"] is not None and j["want"] > j["ceiling"]:
+                j["never"], j["want"] = True, None
         plan = lease_plan(jobs, room - other, dict(cfg, timed_hold_frac=hold), now, buffer, timed_held, credit, room)
         by = {j["id"]: j for j in running}
         for j in jobs:
@@ -510,6 +524,7 @@ class Daemon:
                                  f"nothing freed; this job was {'the furthest past its --mem' if v['peak_mb'] > v['mem_mb'] else 'the newest'} "
                                  f"(restarts with --mem {fgb(need)})")
             c.execute("UPDATE jobs SET mem_mb=?, grant_mb=0 WHERE id=?", (need, v["id"]))
+        self.answer_memory(cfg, jobs, plan["grants"], room, now)
         self.mem_stalled = set(plan["stalled"])
         self.squeeze_one(cfg, now, jobs, room, buffer)
         ev = plan["evict"]
@@ -542,6 +557,23 @@ class Daemon:
                     victim=plan["victim"], short=plan["short"], jobs=len(jobs), hold=hold, z=z, loss=self.oc.get("loss"),
                     timed_held=timed_held, compressed=[j["id"] for j in jobs if j["compressed"]
                                                         and not (self.lease_st.get(j["id"]) or {}).get("cpu_frozen")])
+
+    def answer_memory(self, cfg, jobs, grants, room, now):
+        """Answer each open memory request (haslam.memgrant) in its job's reply.json: granted once the job's grant
+        covers it; never when not even a host free of batch work could hold it (the job's use, what is free beyond the
+        reserve, and every other batch job's memory, which freezing and requeueing can free; a timed job's cannot),
+        with that ceiling; else pending, rewritten every tick so the job knows the queue is answering."""
+        for j in jobs:
+            w = (self.lease_st.get(j["id"]) or {}).get("want")
+            if not w:
+                continue
+            g = grants[j["id"]]
+            state = "never" if j.get("never") else "granted" if g >= w["mb"] else "pending"
+            if state != w.get("said"):
+                dlog(f"memory #{j['id']}: {state} ({fgb(w['mb'])} in all, grant {fgb(g)}, ceiling {fgb(j['ceiling'])})")
+                w["said"] = state
+            mem_reply(memdir(scratchdir(cfg, j["id"])), dict(id=w["id"], state=state, granted_mb=g,
+                      ceiling_mb=max(0.0, j["ceiling"] - j["use"]), t=now))
 
     def squeeze_one(self, cfg, now, jobs, real_mb, buffer):
         """Free memory beyond the reserve is under the growth buffer: compress the coldest memory of the running
@@ -1025,6 +1057,9 @@ class Daemon:
         scratch = scratchdir(cfg, j["id"])
         drop_scratch(cfg, j["id"])  # left over from a preempted or lost run
         os.makedirs(scratch, exist_ok=True)
+        mdir = memdir(scratch)            # where the job asks for memory before allocating it (haslam.memgrant)
+        os.makedirs(mdir, exist_ok=True)
+        env.update(HASLAMQ_MEMORY=mdir, HASLAMQ_TICK_S=f"{TICK:g}")
         env.update(HASLAMQ_JOB=str(j["id"]), HASLAMQ_CPUS=n, OMP_NUM_THREADS=n, MKL_NUM_THREADS=n,
                    OPENBLAS_NUM_THREADS=n, GOMAXPROCS=n, HASLAMQ_SCRATCH=scratch, TMPDIR=scratch,
                    # the job's wall deadline (epoch s), less a margin to finish in: every layer inside (haslamres,

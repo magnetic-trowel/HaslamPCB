@@ -525,6 +525,39 @@ def scratchdir(cfg, jid):
     return os.path.join(scratch_root(cfg), str(jid))
 
 
+def memdir(scratch):
+    """The folder in a job's scratch where it asks for memory before allocating it (haslam.memgrant) and reads the
+    answer; $HASLAMQ_MEMORY in the job."""
+    return os.path.join(scratch, ".haslamq-memory")
+
+
+def mem_request(d):
+    """A job's open memory request {id, need_mb, what} from d/request.json, or None (none, or not well formed: the file
+    is the job's, so its values are checked, not trusted)."""
+    import math
+    try:
+        with open(os.path.join(d, "request.json")) as f:
+            r = json.load(f)
+        rid, need = r["id"], float(r["need_mb"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if not isinstance(rid, int) or not math.isfinite(need) or not 0 <= need <= 1 << 30:
+        return None
+    what = r.get("what") if isinstance(r.get("what"), str) else ""
+    return dict(id=rid, need_mb=need, what=re.sub(r"[\x00-\x1f\x7f]+", " ", what)[:200])
+
+
+def mem_reply(d, obj):
+    """Write the queue's answer to a memory request (d/reply.json), whole."""
+    tmp = os.path.join(d, "reply.json.tmp")
+    try:
+        with open(tmp, "w") as f:
+            json.dump(obj, f)
+        os.replace(tmp, os.path.join(d, "reply.json"))
+    except OSError:
+        pass
+
+
 def drop_scratch(cfg, jid):
     import shutil
     shutil.rmtree(scratchdir(cfg, jid), ignore_errors=True)
