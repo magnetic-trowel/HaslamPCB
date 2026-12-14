@@ -435,9 +435,10 @@ def test_source_contract_rejects_lost_or_reassigned_pads(tmp_path):
 
 def test_same_net_pad_blocks_vias_but_not_traces(tmp_path):
     _, b, _, _, region = _setup(tmp_path)
-    obstacles = E.obstacles(b, {}, BST, region)
+    obstacles = E.obstacles(b, {}, BST, region, allow_vip=False)
     assert any(k == "via_keepout" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
-    allowed = E.obstacles(b, {}, BST, region, allow_vip=True)
+    assert not any(k == "pad" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
+    allowed = E.obstacles(b, {}, BST, region)        # default: the design's "warn" (vias in pads reported)
     assert not any(k == "via_keepout" and g.covers(U16) for k, _, _, g in allowed["F.Cu"])
 
 
@@ -446,6 +447,7 @@ def test_via_drill_edge_not_just_center(tmp_path):
     _, board, _, _, _ = _setup(tmp_path)
     via = SimpleNamespace(net=BST, x=123.34, y=106.8, drill=0.2)
     board.vias = [via]
-    assert C.vias_in_pads(board)[0][0] == "C6.1"
+    assert C.vias_in_pads(board, touch=True)[0][0] == "C6.1"
+    assert not C.vias_in_pads(board)             # its centre is off the pad: "warn" lists centres in pads
     via.x += 0.2
-    assert not C.vias_in_pads(board)
+    assert not C.vias_in_pads(board, touch=True)

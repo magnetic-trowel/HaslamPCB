@@ -33,12 +33,15 @@ def _on(p, layer):
     return layer in (p.layers or []) or any("*" in x for x in p.layers or [])
 
 
-def obstacles(board, fills, net, window, layers=None, *, allow_vip=False, via_spec=None):
+def obstacles(board, fills, net, window, layers=None, *, allow_vip=True, via_spec=None):
     """Copper a track of `net` must keep clear of, per copper layer, inside `window` (a shapely geometry):
     {layer: [(kind, obj, clearance_mm, geometry)]}; kind in pad (obj = (footprint, pad)), track, via, fill (obj = net
     name; KiCad's fill, `fills` as haslam.route.critical_recheck.fills_of gives it), copper (board-level copper shapes
-    and no-net footprint copper), wire_keepout and via_keepout (rule areas), hole (obj = (x, y, drill): the hole
-    clearance applies, on every layer)."""
+    and no-net footprint copper), wire_keepout and via_keepout (rule areas; and with `allow_vip` not True, obj = the
+    pad, the SMD pads of `net` itself), hole (obj = (x, y, drill): the hole clearance applies, on every layer).
+    `allow_vip`: may a via of `net` go in the net's own SMD pads (haslam.stage.assembly.permissions)? True (the
+    design's via_in_pad "warn" or "allow"), False ("forbid"), or {(ref, pad, net): approval}: only in the approved
+    pads, for a via of `via_spec` (size, drill) the approval accepts."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
     from .copper import _track_geom, footprint_copper, margin_edges, net_clearance
@@ -51,12 +54,12 @@ def obstacles(board, fills, net, window, layers=None, *, allow_vip=False, via_sp
     for fp in board.footprints:
         for p in fp.pads:
             if p.net == net and net:
-                # Traces can start on the pad, but a via must land off it.
+                # a track starts on the net's own pad; a via lands off it unless the via-in-pad policy admits it
                 allowed = allow_vip is True
-                if isinstance(allow_vip,dict) and via_spec:
+                if isinstance(allow_vip, dict) and via_spec:
                     from .assembly import accepts
-                    rule = allow_vip.get((fp.ref,p.number,p.net))
-                    allowed = rule and accepts(rule,*via_spec)
+                    rule = allow_vip.get((fp.ref, p.number, p.net))
+                    allowed = rule and accepts(rule, *via_spec)
                 if not allowed and not p.drill:
                     for l in layers:
                         if _on(p, l):
@@ -255,18 +258,18 @@ def pad_start(fp, pad, layers):
     return {l: pad_poly(fp, pad, l) for l in layers if _on(pad, l)}
 
 
-def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None, extra=None):
+def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None, extra=None, allow_vip=True):
     """Can `pad` (of the part `fp`) still be connected from outside `region` (the stage's extent: its parts and held
     copper)? The track of the pad's net at its class width, and one of its vias, against everything on the board.
     Returns dict(net, w, via, on_layer=[layers reached beyond the region without a via], any=[layers reached with
-    vias], res=reach result, window)."""
+    vias], res=reach result, window). `allow_vip`: the via-in-pad policy (obstacles)."""
     w, vsize, vdrill = _spec(board, pad.net)
     from .copper import net_clearance
     clr = net_clearance(board, pad.net)
     m = margin if margin is not None else 2 * (clr + max(w, vsize))      # room to stand clear beyond the region
     window = region.buffer(m, join_style=2).envelope
     cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
-    obst = obstacles(board, fills, pad.net, window)
+    obst = obstacles(board, fills, pad.net, window, allow_vip=allow_vip, via_spec=(vsize, vdrill))
     r = board.rules
     res = reach(obst, pad_start(fp, pad, cu), w, window, via=(vsize, vdrill), grid=grid, bounds=inside(board, window),
                 drop=drop, hole_clearance=float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0, extra=extra)
@@ -512,7 +515,7 @@ def compact_via(rules, size, drill):
 
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
              victims=(), price_nets=(), soft=(), skip=(), connected=None, copper_price=None, shared_perimeter=False,
-             approach=None, allow_vip=False, joint=False, pair_gaps=None, min_widths=None, planar=(), compact=False, copper_limit=None):
+             approach=None, allow_vip=True, joint=False, pair_gaps=None, min_widths=None, planar=(), compact=False, copper_limit=None):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -549,6 +552,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     `copper_price`: optional {net: {layer: [(geometry, cost per mm)]}} for copper that is allowed to refill
     around a lane but is preferably kept intact.
     `shared_perimeter`: extend lanes to a common rectangle outside the stage's copper.
+    `allow_vip`: the via-in-pad policy for the lanes' vias in their own net's pads (obstacles; True: as any via).
     Returns dict(tracks=[(net, layer, w, a, b)], vias=[(net, x, y, size, drill)], nets=[dict(net, pads, status
     "reserved" | "walled" | "routed", exit, length_mm, vias, priced_mm, walled=[what was not reached])])."""
     from scipy.sparse.csgraph import dijkstra
@@ -915,11 +919,11 @@ def honoured(board, ch, clearance_of, prefix=None, fills=None):
     return out
 
 
-def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
+def walled(board, fills, info, R, internal=(), grid=0.05, held=None, allow_vip=True):
     """The stage's signal pads that can no longer be connected on `board` as it stands (its real pours in `fills`):
     [dict(net, pad, missing=[pad or "exit"])]. Per net: from its first pad, each other pad of it on a stage member,
     and (unless `internal`) the area beyond the stage region R, must be within reach of a track of the net's class
-    width with its via (reach)."""
+    width with its via (reach); `allow_vip`: the via-in-pad policy (obstacles)."""
     from shapely.ops import unary_union
     from .copper import net_clearance
     sig = signal_pads(board, info, held)
@@ -930,7 +934,7 @@ def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
         w0, vs, vd = _spec(board, net)
         clr = net_clearance(board, net)
         window = R.buffer(clr + max(w0, vs) + 4 * grid, join_style=2).envelope
-        obst = obstacles(board, fills, net, window)
+        obst = obstacles(board, fills, net, window, allow_vip=allow_vip, via_spec=(vs, vd))
         start = pad_start(*pads[0], cu)
         # at its class width, else necked to the board's legal minimum (as the lanes and the router neck at pins)
         wmin = float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0

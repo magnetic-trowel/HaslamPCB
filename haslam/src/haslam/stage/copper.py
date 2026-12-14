@@ -1274,23 +1274,48 @@ def partition(board, info, R, kept, sw_width, weights, grid, clearance=0.2, plan
 
 import contextvars
 
-_VIP = contextvars.ContextVar("stage_via_in_pad", default="forbid")    # set by synthesize (haslam.stage.options)
+_VIP = contextvars.ContextVar("stage_via_in_pad", default="warn")    # set by synthesize (haslam.stage.options)
+# under "forbid": the pads an intent's knobs.stage.exposed_pads approves {(ref, pad, net): approval}
+# (haslam.stage.assembly.permissions), where a via of the approval's size may still go
+_VIP_PADS = contextvars.ContextVar("stage_via_in_pad_pads", default=None)
 
 
-def vias_in_pads(board, nets=None):
-    """[(ref.pad, net, x, y)] of vias (of `nets`, else any) whose drill touches an SMD pad of the via's own net."""
+def vip_policy():
+    """The via-in-pad policy of the running synthesis, in haslam.stage.assembly.permissions' form: True any pad
+    ("warn", "allow"), a dict only the approved pads, False none ("forbid")."""
+    if _VIP.get() != "forbid":
+        return True
+    return _VIP_PADS.get() or False
+
+
+def pad_approved(policy, fp, p, net, size, drill):
+    """May a new via of `net` (size, drill) go in pad `p` of `fp` under `policy` (vip_policy)?"""
+    if policy is True or not policy:
+        return bool(policy)
+    from haslam.stage.assembly import accepts
+    rule = policy.get((fp.ref, p.number, p.net))
+    return bool(rule) and p.net == net and accepts(rule, size, drill)
+
+
+def vias_in_pads(board, nets=None, *, touch=False, baseline=None):
+    """[(ref.pad, net, x, y)] of vias (of `nets`, else any) in an SMD pad of the via's own net: the via's centre
+    inside the pad, or with `touch` its drill touching the pad's copper (a hole whose edge reaches the land wicks
+    solder from it: the definition "forbid" judges new vias by, haslam.stage.assembly.check_board). `baseline` (a
+    board or its path): only the vias not already on it (haslam.stage.assembly.added_vias)."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
+    from haslam.stage.assembly import added_vias
     out = []
     pads = [(fp, p) for fp in board.footprints for p in fp.pads if not p.drill and p.net]
-    for v in board.vias:
+    for v in added_vias(board, baseline):
         if nets is not None and v.net not in nets:
             continue
         pt = Point(v.x, v.y)
         for fp, p in pads:
             if p.net == v.net and any(L in (p.layers or []) for L in ("F.Cu", "B.Cu")):
                 L = "F.Cu" if "F.Cu" in p.layers else "B.Cu"
-                if pad_poly(fp, p, L).distance(pt) <= v.drill / 2:
+                g = pad_poly(fp, p, L)
+                if (g.distance(pt) <= v.drill / 2) if touch else g.contains(pt):
                     out.append((f"{fp.ref}.{p.number}", v.net, round(v.x, 3), round(v.y, 3)))
                     break
     return out
@@ -1302,7 +1327,8 @@ class ViaCheck:
     and it stays inside the outline less the edge clearance. Items in `removed` (uuids the cut deletes) do not count;
     `extra` geometries (other nets' copper the synthesis adds) and `banned` areas (spots KiCad rejected) do."""
 
-    def __init__(self, board, net, size, drill, clearance, removed=(), extra=(), banned=(), pads_block=None):
+    def __init__(self, board, net, size, drill, clearance, removed=(), extra=(), banned=(), pads_block=None,
+                 approved=None):
         from shapely.geometry import LineString, Point
         from shapely.ops import unary_union
         from shapely.prepared import prep
@@ -1344,10 +1370,12 @@ class ViaCheck:
             cu += footprint_copper(board, L)         # no-net footprint copper (net-tie bridges, logos)
         cu += list(extra or ()) + list(banned or ())
         if pads_block if pads_block is not None else _VIP.get() == "forbid":
-            # via-in-pad forbidden: every SMD pad (any net, the via's own included) is an obstacle for a via's barrel
+            # via-in-pad forbidden: every SMD pad (any net, the via's own included) is an obstacle for a via's barrel,
+            # except a pad of the via's net in `approved` that admits this via (knobs.stage.exposed_pads; given only
+            # by a caller that keeps the approval's count, thermal_vias)
             for fp in board.footprints:
                 for p in fp.pads:
-                    if not p.drill:
+                    if not p.drill and not pad_approved(approved or False, fp, p, net, size, drill):
                         for L in (board.stackup.copper if board.stackup else ("F.Cu", "B.Cu")):
                             if L in (p.layers or []):
                                 cu.append(pad_poly(fp, p, L))
@@ -1819,9 +1847,11 @@ def thermal_pads(board, cell, info):
 
 
 def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, parts, taken=(), check=None,
-                 mode="forbid", grid=0.05):
+                 mode="warn", grid=0.05, approved=None):
     """Up to `n_total` thermal vias for the thermal pads (thermal_pads), shared round-robin, largest pad first: in
-    the pad (via in pad: mode "allow"), or with mode "forbid" in a ring in the pad net's pour around it;
+    the pad (via in pad: mode "warn" or "allow"), or with mode "forbid" in a ring in the pad net's pour around it,
+    except in a pad `approved` ({(ref, pad, net): approval}, haslam.stage.assembly.permissions) admits for a via of
+    this size, which takes at most its approval's max_new in the pad;
     each one's pad inside a fill polygon of the pad's net on another layer (the plane it carries the heat to),
     passing `check(net)` (ViaCheck), spaced by the board's hole-to-hole from the same net's vias and by via_pitch
     from other nets' vias in `taken` [(net, x, y)]. Returns [(net, x, y, "REF.pad")], nearest the pad's centre
@@ -1843,7 +1873,8 @@ def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, par
         if plane.is_empty:
             continue
         c = g.centroid
-        if mode != "allow":
+        in_pad = mode != "forbid" or pad_approved(approved or False, fp, p, p.net, size, drill)
+        if not in_pad:
             pour = parts.get(p.net)
             if pour is None or pour.is_empty:
                 continue
@@ -1858,12 +1889,16 @@ def thermal_vias(board, info, fills, tpads, n_total, size, drill, clearance, par
         k0y, k1y = math.floor((y0 - c.y) / same), math.ceil((y1 - c.y) / same)
         cand = [(c.x + i * same, c.y + j * same) for i in range(k0x, k1x + 1) for j in range(k0y, k1y + 1)]
         cand = sorted((q for q in cand if area.contains(Point(q))), key=lambda q: math.dist(q, (c.x, c.y)))
-        queues.append((p.net, f"{fp.ref}.{p.number}", cand))
+        cap = (approved or {}).get((fp.ref, p.number, p.net), {}).get("max_new") if mode == "forbid" else None
+        queues.append((p.net, f"{fp.ref}.{p.number}", cand, cap if in_pad else None))
     out = []
     while len(out) < n_total and any(q[2] for q in queues):
-        for net, ref, cand in queues:
+        for net, ref, cand, cap in queues:
             if len(out) >= n_total:
                 break
+            if cap is not None and sum(o[3] == ref for o in out) >= cap:
+                cand.clear()           # the pad's approval admits no more
+                continue
             chk = check(net) if check is not None else None
             while cand:
                 x, y = cand.pop(0)
@@ -1974,7 +2009,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                tuple(sorted((eo.get("currents") or {}).items())), tuple(sorted(eo.get("victims") or ())),
                tuple(sorted(eo.get("price_nets") or ())), tuple(sorted(eo.get("soft") or ())), bool(eo.get("soft_off")),
                tuple((n, tuple(d)) for n, d in sorted((eo.get("approach") or {}).items())),
-               tuple((lay, g.wkb) for lay, g in ex_))
+               tuple((lay, g.wkb) for lay, g in ex_), _VIP.get(), tuple(sorted(_VIP_PADS.get() or ())))
         if _CHAN.get("key") != key:
             _CHAN.clear()
             _CHAN.update(key=key, board=b, value=channels(b, info, R, fills, grid, internal=eo.get("internal") or (),
@@ -1983,7 +2018,7 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
                                                           price_nets=eo.get("price_nets") or (),
                                                           soft=eo.get("soft") or (),
                                                           skip=eo.get("soft") if eo.get("soft_off") else (),
-                                                          approach=eo.get("approach")))
+                                                          approach=eo.get("approach"), allow_vip=vip_policy()))
         chan = _CHAN["value"]
         sat_geoms += channel_geoms(chan, L)
     chan_all = channel_geoms(chan) if escapes else []
@@ -2183,9 +2218,9 @@ def _synth_once(b, src, dst, cell, fills, margin, sw_width, n_vias, weights, gri
         def tchk(net):
             return ViaCheck(b, net, size, drill, clr, removed=removed,
                             extra=extra_for(net) + [Point(x, y).buffer(size / 2) for m, x, y in taken if m != net],
-                            banned=bans)
+                            banned=bans, approved=_VIP_PADS.get())
         tv = thermal_vias(b, info, fills, tpads, int(n_thermal_vias), size, drill, clr, parts, taken=taken,
-                          check=tchk, mode=_VIP.get(), grid=grid)
+                          check=tchk, mode=_VIP.get(), grid=grid, approved=_VIP_PADS.get())
         vias += [(n, x, y, size, drill, new_uuid(), False) for n, x, y, _ref in tv]
     tracks = [(n, lay, w, a, bb, new_uuid(), False) for n, lay, w, a, bb in added]
     zones = [tuple(z) + (new_uuid(),) for z in zones]
@@ -2494,27 +2529,51 @@ def _merge_keepouts(*ks):
 
 
 def synthesize(src, dst, cell, *args, via_in_pad=None, **kw):
-    """synthesize_stage(...) with the design's via-in-pad option (haslam.stage.options): "forbid" keeps every stage
-    via out of SMD pads; the record lists the stage's vias in pads ("via_in_pad") and the fabrication policy."""
-    from haslam.stage.options import via_in_pad as _opt
-    mode = _opt(src) if via_in_pad is None else ("allow" if via_in_pad == "allow" else "forbid")
-    tok = _VIP.set(mode)
+    """synthesize_stage(...) with the design's via-in-pad option (haslam.stage.options): "forbid" keeps every new stage
+    via out of SMD pads (but for the pads knobs.stage.exposed_pads approves, per pad: haslam.stage.assembly) and
+    raises if one is there all the same. The record lists the stage's vias in pads ("via_in_pad") and, under "warn",
+    "warnings". Only the vias the stage adds are judged and listed: a via `src` already has is the design's.
+    "warn" and "allow" list a via whose centre is in a pad (as before); "forbid" judges by a drill touching one."""
+    from haslam.stage.options import VIA_IN_PAD, _intent_knob, via_in_pad as _opt
+    mode = via_in_pad if via_in_pad in VIA_IN_PAD else _opt(src)
+    pads = None
+    if mode == "forbid" and _intent_knob(src, None, "stage", "exposed_pads") is not None:
+        from haslam.board.kicad_file import load
+        from haslam.stage.assembly import permissions
+        pol = permissions(load(str(src)), str(src))
+        pads = pol if isinstance(pol, dict) and pol else None
+    tok, tok_p = _VIP.set(mode), _VIP_PADS.set(pads)
     try:
         rec = synthesize_stage(src, dst, cell, *args, **kw)
     finally:
         _VIP.reset(tok)
+        _VIP_PADS.reset(tok_p)
+    rec["via_in_pad_mode"] = mode
+    if mode == "forbid":
+        # judged on the written board: drill touching a pad (assembly.check_board), new vias only
+        from haslam.board.kicad_file import load
+        from haslam.stage.assembly import check_board
+        b2 = load(dst)
+        rec["via_in_pad"] = vias_in_pads(b2, touch=True, baseline=src)
+        bad = check_board(b2, pads or False, baseline=src, complete=False)
+        if bad:
+            raise ValueError(f"stage {cell.get('id')}: via-in-pad forbidden, new vias in pads {bad[:6]}")
+        return rec
     try:
         from haslam.board.kicad_file import load
         b2 = load(dst)
         info2 = stage_info(b2, cell)
-        vip = vias_in_pads(b2, set(info2["nets"]))
+        vip = vias_in_pads(b2, set(info2["nets"]), baseline=src)
     except Exception as e:  # noqa: BLE001 (the report is diagnostic)
         vip = []
         rec["via_in_pad_error"] = f"{type(e).__name__}: {e}"[:200]
-    rec["via_in_pad_mode"] = mode
     rec["via_in_pad"] = vip
-    if mode != "allow" and (vip or rec.get("via_in_pad_error")):
-        raise ValueError(f"via-in-pad prohibition failed: {vip or rec['via_in_pad_error']}")
+    if vip and mode == "warn":
+        import sys as _sys
+        msg = f"stage {cell.get('id')}: {len(vip)} via(s) in SMD pads ({', '.join(v[0] for v in vip[:6])}): needs filled, " \
+              f"capped vias at the fab; set knobs.stage.via_in_pad to 'forbid' to avoid, 'allow' to silence"
+        rec.setdefault("warnings", []).append(msg)
+        print("warning: " + msg, file=_sys.stderr)
     return rec
 
 

@@ -114,6 +114,7 @@ class Contract:
     def __init__(self, full, members):
         from .assembly import permissions
         self.allow_vip = permissions(full)
+        self.baseline = full     # vias the design already has are not the stage's to judge (assembly.check_board)
         self.parts = Counter((f.uuid, f.ref) for f in full.footprints if f.uuid in members)
         self.pads = self._pads(f for f in full.footprints if f.uuid in members)
         outside = {p.net for f in full.footprints if f.uuid not in members for p in f.pads if p.net}
@@ -133,8 +134,8 @@ class Contract:
         if self._pads(board.footprints) != self.pads:
             raise ValueError("stage pad identity, multiplicity or net differs from original circuit")
         from .assembly import check_board
-        if check_board(board,self.allow_vip,complete=False):
-            raise ValueError("unauthorized via-in-pad on stage copper")
+        if bad := check_board(board, self.allow_vip, self.baseline, complete=False):
+            raise ValueError(f"unauthorized via-in-pad on stage copper: {bad[:6]}")
 
 
 def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fill=False, reroute=False,

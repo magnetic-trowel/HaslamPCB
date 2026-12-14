@@ -66,6 +66,23 @@ def test_approval_is_per_pad_and_checked_again_after_placement():
     assert [p.number for k, p, _, _ in obstacles["F.Cu"] if k == "via_keepout"] == ["2"]
 
 
+def test_max_new_counts_only_the_vias_the_stage_adds():
+    b, c, e = example()
+    a = policy(b, c, [e])
+    via = lambda x: NS(x=x, y=0, net="G", size=0.4, drill=0.2, type="through")
+    before = NS(vias=[via(-0.5), via(0.5)])
+    b.vias = [via(-0.5), via(0.5), via(0)]
+    assert assembly.check_board(b, a, complete=False)                      # three in a pad approved for two
+    assert not assembly.check_board(b, a, before, complete=False)         # two were the design's
+    assert not assembly.check_board(b, a, before)                          # and one new meets min_new = 1
+    b.vias = [via(-0.5), via(0.5), via(0), via(0.25), via(-0.25)]
+    assert assembly.check_board(b, a, before, complete=False)              # three new: over max_new
+    b.vias = [via(-0.5), via(0.5)]
+    assert assembly.check_board(b, a, before) == [("U1", "9", "insufficient")]   # the design's do not count
+    assert not assembly.check_board(b, False, before, complete=False)     # forbid: nothing new, nothing judged
+    assert assembly.check_board(b, False, complete=False)
+
+
 @pytest.mark.parametrize(
     "edit",
     [

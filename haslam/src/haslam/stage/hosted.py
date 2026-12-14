@@ -66,7 +66,7 @@ def hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction,
             basis = None
             for j, seed in enumerate(seeds):
                 path, record = route(unrouted, modules, folder/f"candidate-{index}-{j}", seed=seed)
-                if assembly.check_board(load(str(path)), permissions):
+                if assembly.check_board(load(str(path)), permissions, original):
                     raise ValueError("assembly restrictions violated")
                 verdict = drc.summary(drc.run(path, path.parent/"independent.json", cache=False))
                 if verdict["unconnected"] or verdict["errors"]:
