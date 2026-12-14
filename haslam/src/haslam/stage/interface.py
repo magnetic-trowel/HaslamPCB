@@ -214,15 +214,17 @@ def reserve(src, dst, cells, full, currents=None, victims=(), grid=0.1, yield_fi
                                  for i in infos]) if protect is not None else None
         obstacles = {net: {layer: [g.intersection(protected) for g in polygons if g.intersects(protected)]
                            for layer, polygons in layers.items()} for net, layers in fills.items()} if protected else {}
-    costs = None
+    costs = loops = None
     if price_copper:
-        loop_area = unary_union([g for i in infos
-                                 if (g := escape.priced_area(b, i, region, grid)) is not None]).buffer(0.5)
-        costs = {net: {layer: [(unary_union(polys), 2.0), (unary_union(polys).intersection(loop_area), 12.0)]
-                       for layer, polys in layers.items()} for net, layers in fills.items() if net in info["nets"]}
+        # the stage's own pours: a lane through one costs the copper it cuts (escape.channels' currency); every
+        # cell's hot loop and switch node is taken only where there is no other way (priced_area, PST4)
+        loops = [g for i in infos if (g := escape.priced_area(b, i, region, grid)) is not None]
+        loops = unary_union(loops) if loops else None
+        costs = {net: {layer: [unary_union(polys)] for layer, polys in layers.items()}
+                 for net, layers in fills.items() if net in info["nets"]}
     channels = escape.channels(b, info, region, fills=obstacles, grid=grid, connected=connected, removed=movable,
                                currents=currents, victims=victims, price_nets=switch,
-                               soft=info["nets"], copper_price=costs, shared_perimeter=shared_perimeter,
+                               soft=info["nets"], copper_price=costs, priced=loops, shared_perimeter=shared_perimeter,
                                approach=approach, allow_vip=contract.allow_vip)
     dst.with_suffix(".channels.json").write_text(json.dumps(channels, indent=1))
     missing = sorted(external - {e["net"] for e in channels["nets"] if e.get("port")})

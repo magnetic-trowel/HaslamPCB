@@ -368,7 +368,8 @@ def movable_ports(dst, cells, full, checks, exits, *, approach=None, relocate=()
     region = unary_union(items).convex_hull
     info = dict(stage_info(board, cells[0]), fps=board.footprints, nets=[])
     contract = checks.contract(full, cells)
-    prices = {n:{l:[(unary_union(gs), 1.)] for l,gs in by_layer.items()} for n,by_layer in fills.items()}
+    # a lane through a fill costs the copper it cuts from it (escape.channels' copper_price)
+    prices = {n: {l: [unary_union(gs)] for l, gs in by_layer.items()} for n, by_layer in fills.items()}
     extra = escape.channels(board, info, region, grid=.075, joint=True, connected=connected,
                             currents=currents, min_widths=widths, allow_vip=contract.allow_vip,
                             approach=approach, copper_price=prices, shared_perimeter=not relocate, planar=bypass,

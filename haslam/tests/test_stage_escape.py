@@ -451,3 +451,19 @@ def test_via_drill_edge_not_just_center(tmp_path):
     assert not C.vias_in_pads(board)             # its centre is off the pad: "warn" lists centres in pads
     via.x += 0.2
     assert not C.vias_in_pads(board, touch=True)
+
+
+def test_a_lane_through_another_nets_copper_pays_the_band_it_cuts(tmp_path, monkeypatch):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    seen = []
+    grid3 = E._grid3
+    monkeypatch.setattr(E, "_grid3", lambda ok_t, ok_v, cost, via: seen.append(cost) or grid3(ok_t, ok_v, cost, via))
+    w, _vs, _vd = E._spec(b, BST)
+    clr = C.net_clearance(b, BST)
+    gap = max(clr, C.net_clearance(b, "GND"))
+    copper = box(121.0, 104.0, 124.0, 108.0)
+    for entry, price in ((copper, (w + 2 * gap) / (w + 2 * clr)), ((copper, 0.3), 0.3)):
+        seen.clear()
+        E.channels(b, info, region, grid=0.1, copper_price={"GND": {"B.Cu": [entry]}}, skip=[SW])
+        assert seen and max(c["B.Cu"].max() for c in seen) == pytest.approx(1.0 + price)
+        assert min(c["B.Cu"].min() for c in seen) == pytest.approx(1.0)

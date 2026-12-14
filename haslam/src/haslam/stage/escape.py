@@ -515,7 +515,7 @@ def compact_via(rules, size, drill):
 
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
              victims=(), price_nets=(), soft=(), skip=(), connected=None, copper_price=None, shared_perimeter=False,
-             approach=None, allow_vip=True, joint=False, pair_gaps=None, min_widths=None, planar=(), compact=False, copper_limit=None):
+             approach=None, allow_vip=True, joint=False, priced=None, pair_gaps=None, min_widths=None, planar=(), compact=False, copper_limit=None):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -549,8 +549,13 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     `connected`: optional {net: {layer: geometry}} of already connected copper on a DRC-checked stage. Reserve an
     exit for each of these nets, including power nets, using the existing copper as the source and keeping all
     other nets' fills as obstacles.
-    `copper_price`: optional {net: {layer: [(geometry, cost per mm)]}} for copper that is allowed to refill
-    around a lane but is preferably kept intact.
+    `copper_price`: optional {net: {layer: [geometry]}}: another net's copper (a fill) a lane may cut through, KiCad
+    refilling around it. In the search's currency (copper taken, one unit = a track step's band (w + 2 clearance) x
+    grid, via_px in the same unit) a step through it costs the band it removes from that copper as well,
+    (w + 2 max(clearance, its net's clearance)) / (w_min + 2 clearance) units. An entry (geometry, price) prices a
+    step by the caller's own number instead.
+    `priced`: optional geometry used as priced_area (taken only where no other way exists) instead of the one
+    channels derives from `info` (e.g. every cell's hot loop of a multi-cell stage).
     `shared_perimeter`: extend lanes to a common rectangle outside the stage's copper.
     `allow_vip`: the via-in-pad policy for the lanes' vias in their own net's pads (obstacles; True: as any via).
     Returns dict(tracks=[(net, layer, w, a, b)], vias=[(net, x, y, size, drill)], nets=[dict(net, pads, status
@@ -598,7 +603,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             raise ValueError("need a convex copper envelope for joint routing")
         limit = copper_limit.buffer(-.0001)  # endpoint serialization
         bounds = limit if bounds is None else bounds.intersection(limit)
-    F = None if joint else priced_area(board, info, R, grid, nets=price_nets)
+    F = priced if priced is not None else None if joint else priced_area(board, info, R, grid, nets=price_nets)
     Fm = Rr.mask(F) if F is not None else np.zeros((Rr.ny, Rr.nx), bool)
     Vm = None
     if victims & set(sig):
@@ -697,11 +702,15 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             Kv = K
             K = Kv * (n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0)
         cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm + (Kv * Vm if vic else 0.0) for l in cu}
+        unit = min(w.values()) + 2 * clr            # the band of one track step: the cost unit (as in via_px)
         for n, layers in (copper_price or {}).items():
             if n != net:
+                gap = max(clr, net_clearance(board, n))
                 for l, regions in layers.items():
                     if l in cost:
-                        for geometry, price in regions:
+                        for region in regions:
+                            geometry, price = region if isinstance(region, tuple) else \
+                                (region, (w[l] + 2 * gap) / unit)       # the band the lane cuts from that copper
                             cost[l] += price * Rr.mask(geometry.buffer(clr + w[l] / 2))
         implicit = None
         if joint:
