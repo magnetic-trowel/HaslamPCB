@@ -1361,6 +1361,39 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             evs.append(ev('topology', 'ground', -10))
         return sum(e.weight for e in evs), evs
 
+    def low_side_only(net, other, ind_ref):
+        """Whether the inductor's node `net` has no way to commutate: no IC or module pin on it (a switcher holds its
+        switches inside), and every transistor on it switches to ground with no rectifier out of it (a diode's anode
+        on it, its cathode off ground and off the inductor's far end) and no transistor from a supply into it. A
+        low-side FET into an inductor (n1kdo's 2N7000 pulling a choked open-drain line, a relay or solenoid driver)
+        then has no input path: it is a switched inductive load, not a converter, and its far end no rail."""
+        pins = [p for p in nl.nets[net].pins if p.ref != ind_ref]
+        if any(roles.parts[p.ref].kind in ('ic', 'module') for p in pins):
+            return False
+        qs = sorted({p.ref for p in pins if roles.parts[p.ref].kind == 'transistor'})
+        if not qs:
+            return False
+        for q in qs:
+            part_q = nl.parts[q]
+            by = {p.fn: p.net for p in part_q.active_pins() if p.fn}
+            if ('D' in by or 'S' in by) or ('C' in by or 'E' in by):
+                mains = {by.get(k) for k in ('D', 'S', 'C', 'E')} - {None, net}
+            else:
+                ns = set(part_q.nets) - {net}
+                mains = {n for n in ns if n in g} if len(ns) == 2 else ns
+            if not mains or any(m not in g for m in mains):
+                return False
+        for p in pins:
+            pr_ = roles.parts[p.ref]
+            if pr_.kind == 'diode' and pr_.subtype not in ('tvs', 'esd_array', 'zener'):
+                o = nl.other_net(nl.parts[p.ref], net)
+                side = next((('A' if q.fn in ('A', 'ANODE', 'A1', 'A2', '+') else 'K' if q.fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-')
+                              else ('K' if q.number == '1' else 'A') if len(nl.parts[p.ref].active_pins()) == 2 else None)
+                             for q in nl.parts[p.ref].pins_on(net)), None)
+                if side != 'K' and o is not None and o not in g and o != other:
+                    return False
+        return True
+
     for ref, part in nl.parts.items():
         pr = roles.parts[ref]
         ok, h = _is_power_inductor(part, pr)
@@ -1395,6 +1428,8 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         sb, eb = score_side(t[1], t[0], ref)
         (s, evs, net, other) = (sa, ea, t[0], t[1]) if sa >= sb else (sb, eb, t[1], t[0])
         both = min(sa, sb) >= 2.5      # 4-switch buck-boost: both ends switch
+        if s >= 2.0 and not both and low_side_only(net, other, ref):
+            continue
         if s >= 2.0:
             evs = [ev('topology', f"one end of power inductor {ref} ({part.value})", 1.0)] + evs
             sw.setdefault(net, dict(kind='inductor', inductors=[], evidence=evs, score=s))['inductors'].append(ref)

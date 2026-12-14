@@ -167,6 +167,48 @@ def shape_pieces(node, tol=geom.ARC_TOL):
     return [], []
 
 
+def _split_clashing_refs(fps, warnings):
+    """Give footprints that share a reference but are not one part references of their own, in place.
+
+    Footprints that share a reference are one part to everything downstream (a module's edge and back pins, a
+    split symbol): its pins are the pad tokens REF.NUM (haslam.em.kicad's terminals, haslam.excite.dc's plan), and
+    a number they share sits on one net. Where two such footprints have a pad number on two different nets they
+    are two parts with a repeated designator (feastorg's 10-pin J1 with +12V on pin 2 and a 4-pin J1 with +5V on
+    pin 2): the token J1.2 named both, and the DC plan's +12V feed delivered half its current into the +5V copper
+    (its current balanced on neither rail). Each footprint, taken in uuid order, joins the first part of its
+    reference whose pads it does not contradict, else starts one named REF#k (k = 2, 3, ...; elastic.io's form).
+    The file's Reference field is untouched (writers find footprints by uuid); the flag ref_duplicate:<REF> says
+    so."""
+    by_ref = {}
+    for fp in fps:
+        by_ref.setdefault(fp.ref, []).append(fp)
+    taken = set(by_ref)
+    for ref, group in by_ref.items():
+        if len(group) < 2:
+            continue
+        parts = []                       # [(name, {pad number: net})]
+        for fp in sorted(group, key=lambda f: f.uuid):
+            mine = {p.number: p.net for p in fp.pads if p.net}
+            for name, nets in parts:
+                if all(nets.get(n, net) == net for n, net in mine.items()):
+                    nets.update(mine)
+                    break
+            else:
+                name, k = ref, 2
+                if parts:
+                    while f"{ref}#{k}" in taken:
+                        k += 1
+                    name = f"{ref}#{k}"
+                    taken.add(name)
+                parts.append((name, dict(mine)))
+            if name != ref:
+                fp.ref = name
+                fp.flags.append(f"ref_duplicate:{ref}")
+        if len(parts) > 1:
+            warnings.append(f"reference {ref} names {len(parts)} parts (a pad number on different nets): "
+                            f"read as {', '.join(n for n, _ in parts)}")
+
+
 def synth_uuid(lib_id, x, y, rot, side, index):
     """Stable key for a footprint without a usable uuid (missing, or repeating an earlier
     footprint's): a hash of lib_id, pose (nm, millidegrees) and file index. pcbnew_bridge
@@ -1265,6 +1307,7 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
         if flag_:
             fp.flags.append(flag_)
         fp.uuid = key
+    _split_clashing_refs(fps, rd.warnings)
     for fp, areas in rd.fp_areas:
         for a in areas:
             a.footprint = fp.uuid
