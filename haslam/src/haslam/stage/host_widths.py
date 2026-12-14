@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Keep stated stage output scenarios available after a host releases a module."""
 from collections import Counter

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Shared opt-in proposal and comparison path for power-stage synthesis."""
 from dataclasses import asdict, is_dataclass

@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Opt-in series-resistance screen for constrained neck widening, in mm."""
 from math import isfinite

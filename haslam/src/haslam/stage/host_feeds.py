@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Whole-host diagnostic comparisons. Never export a winning module from these scores."""
 from collections import Counter
