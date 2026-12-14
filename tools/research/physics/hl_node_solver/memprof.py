@@ -204,7 +204,11 @@ def wrap(obj, name, lab, after=None):
 
 def install(ES, HL=None, EV=None):
     if hasattr(ES, "BlockInverse"):
-        wrap(ES.System, "_precond", "precond")
+        def after(a, r):
+            sy = a[0]
+            _sizes.append(("precond", dict(Zn_inv=sy.Zn_inv.nbytes, lu_nnz=int(getattr(sy.lu, "nnz", 0)),
+                                           nodes=int(sy.nfree), n_br=int(sy.net.n_br), Zn_nnz=int(sy.Zn_inv.nnz))))
+        wrap(ES.System, "_precond", "precond", after)
         wrap(ES.BlockInverse, "schur", "sn")
         wrap(ES, "splu_node_system", "factor")
         wrap(ES.NodeAMG, "__init__", "factor")
