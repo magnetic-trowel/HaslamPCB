@@ -335,7 +335,9 @@ def tree_ids(commit, paths):
 
 # ------------------------------------------------------------------ methods
 def methods():
-    return {p.stem: json.loads(p.read_text()) for p in sorted((STORE / "methods").glob("*.json"))}
+    """{id: method record} of the store (read once per _store_reads; a report asks for it per row)."""
+    return dict(_memo(("methods",), lambda: {p.stem: json.loads(p.read_text())
+                                             for p in sorted((STORE / "methods").glob("*.json"))}))
 
 
 def find_method(key):
@@ -528,7 +530,7 @@ def run_name(m, attempt, suffix=""):
     return f"{m['slug']}.{m['id'][:8]}.a{attempt}{suffix}"
 
 
-# Read-only memo of the run and task records exp_rows reads, while _store_reads() is active: a report looks up each
+# Read-only memo of the method, run, task and evaluation records a report reads, while _store_reads() is active: a report looks up each
 # board's runs once per method, attempt and fallback, and each lookup re-read every run.json of the board (sf-sprint's
 # report did not finish in 10 minutes). Off outside it, so a command that writes runs or tasks never sees a stale read.
 _READS = None
@@ -652,12 +654,16 @@ def on_task(bid, r, tid):
 
 
 def evals_of(run_dir):
-    return {p.stem: read_json(p) for p in sorted((Path(run_dir) / "evals").glob("*.json"))}
+    return dict(_memo(("evals", str(run_dir)),
+                      lambda: {p.stem: read_json(p) for p in sorted((Path(run_dir) / "evals").glob("*.json"))}))
 
 
 def corpus_rows():
-    with open(CORPUS / "manifest.jsonl") as f:
-        return {r["id"]: r for r in (json.loads(l) for l in f if l.strip())}
+    """{board id: manifest row} of the corpus (read once per _store_reads; exp_task_id asks for it per board)."""
+    def read():
+        with open(CORPUS / "manifest.jsonl") as f:
+            return {r["id"]: r for r in (json.loads(l) for l in f if l.strip())}
+    return dict(_memo(("corpus",), read))
 
 
 INPUT_KIND = {"joint": "place", "joint-fixed": "place-fixed"}  # task kind -> the input it runs on
@@ -2987,6 +2993,11 @@ def cmd_exp_report(a):
     if not getattr(a, "no_watchdog", False):   # the cost watchdog first (a report that fails must not skip it)
         import watchdog
         watchdog.check(a.name, store=STORE)
+    with _store_reads():   # the report only reads the store (methods, runs, tasks, evaluations): read each once
+        _exp_report(a, e)
+
+
+def _exp_report(a, e):
     d = exp_dir(a.name)
     rows, bugs, fails = exp_rows(e)
     for f in fails:

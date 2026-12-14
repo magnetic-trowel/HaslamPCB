@@ -1045,3 +1045,17 @@ def test_store_reads_memo_is_scoped(monkeypatch):
     assert calls == ["b"]
     haslamres.board_runs("b")
     assert calls == ["b", "b"]
+
+
+def test_store_reads_memo_covers_methods_scoped(tmp_path, monkeypatch):
+    """Inside _store_reads the methods folder is read once (a report asked per row); outside it a new method shows."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path)
+    (tmp_path / "methods").mkdir()
+    (tmp_path / "methods" / "m1.json").write_text('{"id": "m1"}')
+    with haslamres._store_reads():
+        assert list(haslamres.methods()) == ["m1"]
+        (tmp_path / "methods" / "m2.json").write_text('{"id": "m2"}')
+        ms = haslamres.methods()
+        ms["x"] = {}                        # a caller's dict is its own
+        assert list(haslamres.methods()) == ["m1"]
+    assert list(haslamres.methods()) == ["m1", "m2"]
