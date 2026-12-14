@@ -21,6 +21,7 @@ _entry = {}           # label -> list of RSS at entry
 _dur = {}             # label -> seconds
 _sizes = []           # (label, {name: bytes})
 _timeline = []        # (t, rss, label) every 0.5 s
+_wcall = [0]          # peak RSS of the window solve in progress
 _t0 = time.time()
 # research guard: the process ends itself (exit 3, profile dumped) above this RSS (the shared host's 30 GB job rule)
 KILL_GB = float(os.environ.get("HLR_KILL_GB", "28"))
@@ -47,6 +48,8 @@ def _sampler():
             os._exit(3)
         if r > _peak.get(lab, 0):
             _peak[lab] = r
+        if "window" in _stack and r > _wcall[0]:
+            _wcall[0] = r
         t = time.time() - _t0
         if t - last > 0.5:
             _timeline.append((round(t, 1), r, lab))
@@ -59,6 +62,26 @@ threading.Thread(target=_sampler, daemon=True).start()
 
 @contextmanager
 def stage(lab):
+    if lab == "window":
+        e0 = cur()
+        _wcall[0] = e0
+        n0 = len(_sizes)
+        try:
+            with _stage(lab):
+                yield
+        finally:
+            pre = [s for l_, s in _sizes[n0:] if l_ == "precond"]
+            _sizes.append(("window_call", dict(entry=e0, peak=_wcall[0], nodes=max((s["nodes"] for s in pre), default=0),
+                                              lu_nnz=max((s["lu_nnz"] for s in pre), default=0),
+                                              Zn_nnz=max((s["Zn_nnz"] for s in pre), default=0),
+                                              n_br=max((s["n_br"] for s in pre), default=0))))
+        return
+    with _stage(lab):
+        yield
+
+
+@contextmanager
+def _stage(lab):
     _entry.setdefault(lab, []).append(cur())
     _stack.append(lab)
     t = time.time()
