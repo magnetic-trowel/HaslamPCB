@@ -1124,6 +1124,17 @@ def _edge_roles(nl: Netlist, roles: Roles):
 
 
 # ------------------------------------------------------------------------------- grounds
+def _negative_pole(nl: Netlist, net: str):
+    """The partner net when `net` is the negative terminal of a supply named by its voltage ('405V-' with '405V+',
+    '12V-' with '12V+'): its name ends in '-', the rest states a voltage, and the same name ending in '+' is a net
+    too. A '-' prefix ('-12V') or a bare 'V-' is a negative rail, not this."""
+    s = nl.nets[net].short
+    if len(s) < 3 or not s.endswith('-') or s.startswith('-') or not V.net_voltage(s[:-1]):
+        return None
+    plus = s[:-1] + '+'
+    return next((nv.short for n, nv in nl.nets.items() if nv.short == plus), None)
+
+
 def _grounds(nl: Netlist, roles: Roles):
     cands = {}
     two_pin_other = Counter()
@@ -1159,7 +1170,13 @@ def _grounds(nl: Netlist, roles: Roles):
             evs.append(ev('netclass', f"net class '{nv.netclass}' names ground", STRONG))
         elif 'GND' in cls:
             evs.append(ev('netclass', f"net class '{nv.netclass}'", MODERATE))
-        if PWR_NET.search(s) and not GND_ANY.search(s):
+        pole = _negative_pole(nl, net)
+        if pole:
+            # '405V-' beside '405V+': the two terminals of one supply, the minus one its return (the input module's
+            # VIN-, the regulator's GND pin and every bulk capacitor on it), not a rail at 405 V. Read as a 405 V
+            # rail, the coil gun's whole power side had no ground, and its solenoid's freewheel loop was a buck
+            evs.append(ev('name', f"name '{s}' is the negative terminal of '{pole}'", STRONG))
+        elif PWR_NET.search(s) and not GND_ANY.search(s):
             evs.append(ev('name', f"name '{s}' matches a rail pattern", -STRONG))
         elif not GND_ANY.search(s) and V.net_voltage(net):
             # a name that states a rail voltage ('A-2V5', the -2.5 V analog rail its op-amps' V- pins sit on) is a
