@@ -92,7 +92,7 @@ def test_a_killed_job_keeps_its_finished_attempts_as_runs(tmp_path, monkeypatch)
     task = tmp_path / "task"
     task.mkdir()
     (task / "task.json").write_text(json.dumps(dict(pcb_sha256="x", task_spec=10)))
-    for f, v in (("_venv", lambda hc: (tmp_path, tmp_path)), ("_prepare", lambda *a, **k: (task, 0, False)),
+    for f, v in (("_venv", lambda hc: (tmp_path, tmp_path)), ("_prepare", lambda *a, **k: (task, 0, False, False)),
                  ("record_content", lambda *a: None), ("task_content", lambda *a: None), ("fill_old_contents", lambda *a: None),
                  ("evaluators_for", lambda *a: dict(drc="e1", physics="p1")), ("command_template", lambda m, t=None: ("t", []))):
         monkeypatch.setattr(haslamres, f, v)
@@ -112,3 +112,54 @@ def test_a_killed_job_keeps_its_finished_attempts_as_runs(tmp_path, monkeypatch)
     assert [(r["attempt"], r["status"]) for _, r in haslamres.board_runs("brd")] == [(0, "ok")]
     inc = json.loads((tmp_path / "store" / "boards" / "brd" / "incomplete" / "haslam-x.abcdef01.a1.j9" / "run.json").read_text())
     assert inc["status"] == "killed_timeout"
+
+
+def _fake_prepare(tmp_path, body):
+    """A harness whose haslambench is a script: `body` runs as its prepare-dir."""
+    venv = tmp_path / "venv"
+    (venv / "bin").mkdir(parents=True)
+    hb = venv / "bin" / "haslambench"
+    hb.write_text(f"#!{sys.executable}\nimport sys, time\n{body}\n")
+    hb.chmod(0o755)
+    return venv
+
+
+def test_a_prepare_stopped_by_the_jobs_deadline_is_starved_not_failed(tmp_path, monkeypatch):
+    """A job whose earlier groups used its time left the prepare seconds (it ran out at the deadline): starved. A
+    prepare that fails within its own budget is not."""
+    monkeypatch.setattr(haslamres, "STOP", {})
+    venv = _fake_prepare(tmp_path, "time.sleep(60)")
+    monkeypatch.setattr(haslamres, "_venv", lambda hc: (tmp_path, venv))
+    monkeypatch.setattr(haslamres, "task_cache_dir", lambda *a: None)
+    monkeypatch.setenv("HASLAM_DEADLINE", f"{time.time() + 2:.0f}")
+    t0 = time.monotonic()
+    task, rc, to, starved = haslamres._prepare("brd", "h" * 40, ["route"], tmp_path / "ws", dict(os.environ),
+                                               tmp_path / "job.log", {})
+    assert (task, rc, to, starved) == (None, None, True, True) and time.monotonic() - t0 < 30
+
+    monkeypatch.delenv("HASLAM_DEADLINE")
+    (venv / "bin" / "haslambench").write_text(f"#!{sys.executable}\nimport sys\nsys.exit(1)\n")
+    task, rc, to, starved = haslamres._prepare("brd", "h" * 40, ["route"], tmp_path / "ws", dict(os.environ),
+                                               tmp_path / "job.log", {})
+    assert (task, rc, to, starved) == (None, 1, False, False)
+
+
+def test_a_starved_prepare_leaves_no_prepare_failure(tmp_path, monkeypatch):
+    """prepare-failures/<harness>.json keeps a board out of every experiment of that harness (exp submit), so only a
+    preparation that failed on its own may write it; a starved one leaves the methods missing, to run in a later job."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    monkeypatch.setattr(haslamres, "STOP", {})
+    m = dict(id="abcdef0123456789", name="haslam x", slug="haslam-x", code={},
+             recipe=dict(kind="route", runner=dict(type="command", template="t"), params={}))
+    monkeypatch.setattr(haslamres, "_venv", lambda hc: (tmp_path, tmp_path))
+    monkeypatch.setattr(haslamres, "_board_json", lambda *a: None)
+    log = tmp_path / "job.log"
+    log.write_text("log\n")
+    a = SimpleNamespace(method=None, experiment="e", repro=False, content_only=False)
+    fails = tmp_path / "store" / "boards" / "brd" / "prepare-failures" / f"{'h' * 12}.json"
+    monkeypatch.setattr(haslamres, "_prepare", lambda *a, **k: (None, None, True, True))
+    assert haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0)], None, tmp_path / "ws", {}, log, "9", a, 1.0) == []
+    assert not fails.exists()
+    monkeypatch.setattr(haslamres, "_prepare", lambda *a, **k: (None, None, True, False))
+    assert haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0)], None, tmp_path / "ws", {}, log, "9", a, 1.0) == []
+    assert json.loads(fails.read_text())["bugs"][0]["category"] == "prepare_timeout"

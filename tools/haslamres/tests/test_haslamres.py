@@ -479,7 +479,7 @@ def test_rescore_job_scores_the_human_layout_on_its_own_harnesss_task(tmp_path, 
         task = tmp_path / "ws" / f"task-{phc[:1]}"
         task.mkdir(parents=True, exist_ok=True)
         (task / "task.json").write_text(json.dumps(dict(pcb_sha256="sha", task_spec=11)))
-        return task, 0, False
+        return task, 0, False, False
     monkeypatch.setattr(haslamres, "_prepare", fake_prepare)
     specs = []
 
@@ -677,7 +677,7 @@ def _fake_prepare(tmp_path, monkeypatch, spec=11):
         src.mkdir(parents=True, exist_ok=True)
         (src / "board.kicad_pcb").write_text(board_text)
         steps = {}
-        task, rc, to = haslamres._prepare("b1", "h" * 40, ["route"], ws, {}, ws / "log", steps)
+        task, rc, to, _ = haslamres._prepare("b1", "h" * 40, ["route"], ws, {}, ws / "log", steps)
         return task, steps
     return call, runs
 
