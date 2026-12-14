@@ -8,7 +8,7 @@ cycle modules. Not here: cycle-averaged copper stress -> [stage cycle](stage-cyc
 limits -> [operating limits](operating-limits.md); host-level ranking -> [stage host feeds](stage-host-feeds.md).
 Keys: haslam.stage.operating_cases, probe, envelope, check_point, stamp, Mesh, assess, rank, winding, compare,
 check_widths, terminal_capacity, compare_envelopes, required, challenge, margin_K, robust, pareto,
-missed_failure, I_out_fraction, DT_MAX_K, test_stage_operating_cases.py
+missed_failure, provenance.assumed, thermal_environment, DT_MAX_K, test_stage_operating_cases.py
 
 ## Callers
 
@@ -19,21 +19,24 @@ missed_failure, I_out_fraction, DT_MAX_K, test_stage_operating_cases.py
 
 ## Operating probes
 
-`probe(facts, *, fraction=None, hot=False, rail=None, endpoint=None)` returns a modified deep copy:
+`probe(facts, *, load=None, hot=False, rail=None, endpoint=None)` returns a modified deep copy:
 
 | argument | change | refuses |
 |---|---|---|
-| `fraction` ∈ [0.30, 0.95] | every generated cell load (`why` starts `Assumed design load `) scaled `I_out_A·fraction/old`; generated rail-share part allocations scaled by the same ratio | explicit `I_A`/`I_switch_A`, more than one generated schedule, explicit rail `I_A` |
-| `hot` | `T_amb_C` 50 °C, `airflow_h_W_m2K` 8 (only where unset) | — |
+| `load` = t ∈ [0, 1] | every load `haslam.stage.demand` assumed (`provenance.assumed`, `what="I_out_A"`) set to the point t of its own assumed interval on a log scale, `lo·(hi/lo)^t`; generated rail-share part allocations scaled by the same ratio | no assumed load, explicit `I_A`/`I_switch_A`, explicit rail `I_A`, an allocation without one owning load |
+| `hot` | `T_amb_C` at the hot end and `airflow_h_W_m2K` at the low end of `thermal_environment` (stated in the facts, else the heat band's labelled priors, recorded in `provenance.assumed`) | — |
 | `rail`, `endpoint` ∈ {0, −1} | `V_V` and `range_V` pinned to that end of `range_V` | missing `range_V`, nonpositive value |
+
+A stated load never moves.
 
 `envelope(facts, records, dense=False)` yields `(name, role, facts)`:
 
 1. `nominal`, role `required`.
-2. `load-0.3`, `load-0.95` (generated loads only), `hot`, and `<net>-low`/`<net>-high` for each input rail with a
-   `range_V` that is not another record's output and whose users state no `V_in_V`/`V_V`; role `probe`.
-3. `dense`: with generated loads `check-<a>-base|hot` for a = 0.4, 0.5, …, 0.9 and `check-0.95-hot`; otherwise `thermal-<T>-<h>` for
-   (35, 10), (40, 9), (45, 8), (50, 10); role `challenge`.
+2. `load-low`, `load-high` (t = 0, 1; only with assumed loads), `hot`, and `<net>-low`/`<net>-high` for each input rail
+   with a `range_V` that is not another record's output and whose users state no `V_in_V`/`V_V`; role `probe`.
+3. `dense`: with assumed loads `check-<t>-base|hot` for t = 0.25, 0.5, 0.75, 1 (no `check-1-base`, the same as
+   `load-high`); otherwise `thermal-<T>-<h>` for the corners of the typical and hot ends of the thermal environment;
+   role `challenge`.
 
 `check_point(kind, op)`: finite positive `V_in`, `I`, `f`; buck needs `V_in > V_out`, boost `V_in < V_out`.
 

@@ -154,15 +154,16 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None):
         raise KeyError(f"{sid}: no f_sw_Hz in the brief (haslam.circuit.resolve guarantees it)")
     # operating current
     iv = intent_value(intent, "cells", sid, "I_A") or intent_value(intent, "cells", sid, "I_switch_A")
-    if "I_out_fraction" in icell and cc is not None:
-        # Hold the full-board design point for the DC plan too. Stated downstream
-        # loads take priority over an assumed current in dc.default_loads.
+    # an I_out_A the stage's load definition assumed (haslam.stage.demand: provenance.assumed) is an assumption, not
+    # a stated load: hold it as the DC plan's default load, with its own interval and basis, so stated downstream
+    # loads take priority over it in dc.default_loads and the ask reaches the design agent
+    held = (((intent or {}).get("provenance") or {}).get("assumed") or {}).get(f"cells.{sid}.I_out_A")
+    if held and cc is not None:
         from .loads import stage_default
         d = stage_default(sid, st, brief, bd, intent, text, top, vi_c, vo_c)
         if d and d["source"] != "intent":
-            d.update(I_out=intent_value(intent, "cells", sid, "I_out_A"),
-                     fraction=icell["I_out_fraction"], basis=icell.get("why", "assumed design load"))
-            d["ask"] = f"{sid}: {d['basis']}. Confirm the output current."
+            d.update(I_out=intent_value(intent, "cells", sid, "I_out_A"), basis=held.get("basis", d.get("basis")))
+            d["ask"] = held.get("ask") or f"{sid}: {d['basis']}. Confirm the output current."
             s.meta["default_load"] = d
     if cc is not None:
         out["I"] = _p(L, sid, "I_A", *cc.I, "A", cc.source, cc.basis)
