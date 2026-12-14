@@ -1,212 +1,138 @@
-# Source impedance and capacitor sharing
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Supply network on the chopped port: source impedance, bypass sharing, band bounds, fixed-impedance heat
 
-A fixed mean at the external port and a fully remote pulse are useful controls.
-Neither bounds the RMS current of a network with stored energy. Local capacitors
-and the external connection can exchange current. The external current can then
-exceed the pulse drawn by the switching device.
+Scope: the linear RLC model of the chopped rail and shared return of one CCM `Export`, its harmonic and periodic
+current/loss solutions, bounds over an added external series inductance, source and branch vetoes, and the
+fixed-impedance thermal rebalance. Not here: the `Export` host, patterns `A, B, C` and via sections ->
+[stage-cycle](stage-cycle.md); request fields `supply_cases`, `rebalance_supply` and the load search ->
+[operating-limits](operating-limits.md).
+Keys: cycle_supply, extract, passive, replay, source_band, envelope, mesh_comparison, plated, _InsufficientHarmonics,
+cycle_energy, partition, states_A, total_A2, ac_A2, local_esr_W, external_port_W, capacitor_ac_V, cycle_band,
+sections, board_loss, thermal_cases, branch_limits_A, source_limit_A, source_veto, scenarios, witnesses, review,
+required_vetoes, probe_alerts, supply_heat, Basis, sweeps, attach, cross_check, extra_bypass_pairs, omitted_cell_caps,
+additional_H, witness_added_H
 
-This opt-in diagnostic uses an already checked Cycle or Export, including the
-specified load, physical contacts, routing and fresh fills. Keep all original
-faults, geometry gates and thermal limits. No geometry is edited. Do not use a
-result to claim an operating rating or to change the assigned demand.
+## Branch order and the supply table: `cycle_supply.extract`
 
-## Minimal example
+`extract(export, *, extra=())` restricts the `Export` patterns to the chopped rail (`vin` buck, `vout` boost) and `gnd`.
 
-Start with a conditional point from the same model and the same operating case.
-This synthetic one-bypass sensitivity varies the external series inductance from
-1 to 500 nH. Supply effective capacitance under bias, independent evidence of
-source and return impedance, losses and parasitics before treating inputs as
-requirements. Use SI units.
+| Index | Branch | Source |
+|---|---|---|
+| 0 | winding (triangular ripple) | `A` |
+| 1 | external chopped port | `B` with feed/load contacts |
+| 2 | commutation capacitor (local) | `C` |
+| 3.. | extra bypass `(rail_pad, return_pad)` of one footprint, caller order | `B` core + pair, sign ± by topology |
 
-```python
-import numpy as np
-from haslam.stage import cycle_supply as supply
+- Sheet matrix per net: `M_ij = Σ_k V_k^(i)·flow_k^(j)` from one `copper_sheet.evaluate(..., electrical_only=True,
+  terminal_model=True)` solve per driven column at `sheet_pitch/2`; checks `M_ii = P_i`, reciprocity
+  `‖M − Mᵀ‖ ≤ 10⁻⁶‖M‖`, then `passive` (real, symmetric, `λ_min ≥ −10⁻⁹‖M‖`).
+- `sections`: every via span with signed DC `response` per branch and `capacity_A = via_current(drill, dT=DT_MAX_K)`;
+  every via of the net must appear.
+- `omitted_cell_caps`: cell capacitors on both rails left out of the patterns (`[]` = declared complete bank).
+- Identity fields `host`, `mesh`, `exits`, `active_nodes`, `requested_pitch_mm`; `extract` refuses a changed host.
 
-table = supply.extract(model)
-assert point["state"] == "conditional"
-buck = table["buck"]
-case = dict(
-    winding_A=point["output_A" if buck else "input_A"],
-    port_A=point["input_A" if buck else "output_A"],
-    ripple_pp_A=point["ripple_pp_A"], frequency_Hz=op["f"],
-    resistance_ohm=np.diag([0., .015, .005]),
-    inductance_H=np.diag([0., 1., 2.])*1e-9,
-    capacitance_F=[10e-6],
-)
-scenarios = {"example": dict(category="probe", evidence="synthetic RLC",
-                              case=case, additional_H=499e-9)}
-report = supply.envelope(table, scenarios)
+## Harmonic solution: `replay`
+
+Case keys (SI): `winding_A, port_A, ripple_pp_A, frequency_Hz, resistance_ohm, inductance_H, capacitance_F`; matrices
+in branch order, `resistance_ohm` excludes extracted copper, `capacitance_F` one effective value per local branch.
+
+```
+R = R_ext + Σ sheets      Z(ω) = R + j(ωL − C/ω),  C = diag(0, 0, 1/C_2, …)
+B = I[:, :2]              D = I[:, 2:] − B[:, 1]     (port → local loop transfers)
+x = B·[u, v] + D·y,       Dᵀ·Z·x = 0                 (u, v: cycle_barrels.coefficients)
 ```
 
-Pass extra as a sequence of explicitly verified capacitor pad pairs, rail first,
-return second. Each pair adds a row and column to both matrices and an entry to
-capacitance_F. Omitted recognized cell capacitors flag partial coverage. Other
-components outside the recognized inventory require independent review. The
-caller owns the choice of active components and any correlation between cases.
+- Requires `DᵀRD` positive definite (`"undamped circulating mode"`).
+- Tail beyond harmonic `N`: `w0 = 2πf(N+1)`, `gap = λ_min(Dᵀ(L − C/w0²)D) > 0` else `_InsufficientHarmonics`. Tail
+  current uses the inductive split `B − D(DᵀLD)⁻¹DᵀLB` on the residual of the exact second moment
+  `[[σ², kσ²], [kσ², k(1−k)I² + kσ²]]`, `σ² = r²/12`; error `(‖DᵀR·tail‖/w0 + ‖DᵀC·tail‖/w0²)/gap`.
+- `replay(model, **case, count=128)` → per-branch `rms_A`, per-section `rms_A` and `utilization` intervals,
+  `reference_W` per net, `peak_utilization`, `tail_error_A`; state `no_sections | over_limit | unresolved | screened`.
+- `plated(model, stack, tags, *, pad_ids, limits, specific)` replaces the rail sheet with a finite-contact solve from a
+  caller-supplied stack object (`solve(drive, specific, groups=, lead_ohm=0.)`, `tags`, `spans`); no in-tree provider.
 
-Rows of patterns are signed unit injections. Column order in each quadratic
-form is winding A, external B, commutation capacitor C and additional bypasses
-in caller order. For isolated modules the missing balance closes at each
-corresponding physical exit. Each real sheet matrix comes from terminal work
-against every other drive, including the shared return. Use terminal_model=True
-only with an electrical_only DC solve. Voltages normalized to 1 A have an
-arbitrary reference on the driven component. Only balanced transfers between
-connected contacts are meaningful. Check reciprocity, diagonal power and
-positive semidefiniteness. Refresh after every geometry, refill, contact or
-resolution change. No cross-host cache is persisted.
+## Periodic moments: `cycle_energy.partition`
 
-The optional plated adapter accepts the Stage 03 feed_stack backed by Stage 08
-ContactStack. Pass the exact same refill, ordered tags, rail_ids, specific
-contact resistivity in ohm mm² and routing via limits in RMS amperes by UUID.
-It replaces one rail, leaves the return unchanged and groups faces of the same
-pin. Physical pin barrels contribute power without routing via current ratings.
-Keep lead resistance out of the stack. No wetting, solder or thermal partition
-is inferred. Preserve Stage 03 signed_dc alongside terminal_model and
-section_model in both copper_sheet signatures and the cached call.
+Same case keys; `resistance_ohm` must be diagonal and nonnegative (explicit ownership); full mutual `inductance_H`
+allowed; `DᵀLD`, `DᵀRD` positive definite.
 
-## Limits of the computation
+1. Instantaneous drive `H = B + D·F`, `F = −(DᵀLD)⁻¹DᵀLB`, so `DᵀL·H = 0`: loop flux and capacitor charge stay
+   continuous across jumps.
+2. State `[z, q]`, normalized time: `A = [[−M⁻¹N/f, −M⁻¹C/f²], [I, 0]]`, `M = DᵀLD`, `N = DᵀRD`; both affine ramps
+   integrated with one augmented matrix exponential; periodic orbit `cond < 10¹¹`.
+3. Second moment from the Lyapunov equation `A·Σ + Σ·Aᵀ = −(G·Xᵀ + X·Gᵀ)`; covers all harmonics including DC.
 
-For complex RMS winding ripple and gated port harmonics u and v, form
-x = B [u,v] + D y. B selects the first two columns. Each D column transfers
-a unit current from the external branch to one local loop. Solve
-Dᵀ Z x = 0 with Z = R + jωL + C⁻¹/(jω), using inverse capacitance only for
-local loops. R sums both sheet operators and external losses. L must include
-all relevant loop and mutual inductances. Sheet current distribution is
-quasistatic. Neither inductance nor ESR is inferred from trace length.
+| Output | Meaning |
+|---|---|
+| `mean_A`, `ac_A2`, `total_A2` | DC, AC and total second-moment matrices (branch order) |
+| `states_A` | matrix square root of `total_A2`; solve each row as a signed drive, sum power unweighted |
+| `sheet_W`, `sheet_ac_W` | per-net sheet loss `Σ M ∘ total_A2` |
+| `winding_boundary_W`, `external_port_W`, `local_esr_W` | `total_A2_ii·R_ext,ii` per branch |
+| `capacitor_ac_V` | ideal capacitor AC RMS (no ESR, ESL) |
 
-replay bounds pointwise RMS and sheet power. Above the last resonance, the
-minimum eigenvalue of Dᵀ(L − C⁻¹/ω²)D bounds the inverse circulating response.
-Subtract computed harmonics from the exact triangular and chopped second
-moments. Apply the inductive limiting split to that tail and bound the
-resistive and capacitive residuals by the inverse response norm. Retry at a
-larger harmonic count if the omitted region can still resonate.
+With mean voltage referenced at the connector contacts, only `R_11·ac_A2_11` (external AC work) enters converter
+power balance; `external_port_W` stays off board.
 
-source_band varies one external series inductance continuously. A rank-one
-impedance change scales each external phasor by 1/(1 + g ΔL). The denominator
-magnitude squared is a convex quadratic. Summing the separate harmonic maxima
-on each interval bounds the joint maximum. Bisect the interval with the largest
-upper bound until tolerance or budget. The high-frequency tail decreases with
-added inductance. Output includes the lower witness, upper bound and convergence
-flag. The bounds are analytical within this linear model, subject to floating
-point and mesh error. They cover neither uncertainty in other parameters nor
-arbitrary combinations of extrema.
+## Bounds over added series inductance
 
-envelope keeps required cases separate from probes and retains missing,
-unsupported and ambiguous results. The controlling set concerns source RMS.
-The replay at the witness can reject a via. It cannot clear every via throughout
-the entire band. An absent source limit stays unknown. Do not add these losses
-to Export heat. Replacing the original fields, iterating the operating point,
-checking voltage excursion, measured component limits, control currents,
-temperature and cooling remain necessary before qualification.
+`additional_H` adds `t ∈ [0, ΔL]` to `L_11` only. Rank-one update per harmonic: `x(t) = (a + b·t)/(1 + g·t)`,
+`g = jω·hᵀ(DᵀZD)⁻¹h`, `h = D[1]`.
 
-Keep exact_pitch if integrating a peer mesh option. The default clipping grid
-can silently cap requested refinement. Use mesh_comparison on two extractions
-from the same refill, contacts, wetting masks and boundary. Inspect stalled
-nets and withhold resolution claims unless the actual meshes changed. Active
-node growth alone does not establish convergence. Compare observables at both
-levels. For plated contacts the caller must also rebuild the stack on the
-new pitch and hold inset, plating and face geometry fixed.
+| Function | Bounds | Output |
+|---|---|---|
+| `cycle_supply.source_band(model, *, additional_H, tolerance_A=.001, budget=128, **case)` | external RMS | `worst_rms_A`, `witness_added_H`, `converged`, `omitted_upper_A2` |
+| `cycle_band.sections(table, *, additional_H, tolerance=.001, count=128, budget=128, **case)` | max span utilization | `worst_utilization`, `section_index`, state |
+| `cycle_band.board_loss(table, *, additional_H, tolerance_W=1e-4, ...)` | simultaneous sheet + local ESR W | `worst_board_W` |
 
-## Periodic moments and independent worst cases
+- Branch and bound: each subinterval sums per-harmonic maxima (stationary points of `|(a+bt)/(1+gt)|²` from a
+  quadratic numerator); lower witness uses one common `t` and is re-solved by `partition` (band) or `replay` (source).
+- Omitted harmonics (band), with `v = M⁻¹h`, `γ = hᵀv`, `w` the first omitted angular frequency:
+  `err ≤ ‖obs·D‖·‖root_1‖·(‖N·v‖/w + ‖C·v‖/w²)/λ_min(M − C/w²)`, scaled by `x/(1 + x·γ)`; the tail norm is convex in
+  that scale, so interval endpoints bound it.
+- Bounds are analytical within the linear model; they exclude float, mesh and other-parameter uncertainty.
 
-These optional diagnostics use the same real, fixed reference matrices,
-branch order, effective capacitance and CCM inputs as replay. Use a diagonal
-external resistance matrix for explicit ownership and a positive definite
-inductance and resistance on circulating modes. A passive full mutual
-inductance matrix is supported. Keep winding models out of the boundary
-resistance if accounted separately. Supply evidence for every branch,
-including the local return. Rebuild changed geometry and contacts.
+## Scenario envelopes
 
-```python
-from haslam.stage import cycle_band, cycle_energy
+Scenario schema: `{name: {category: "required"|"probe", evidence: str, case, additional_H, source_limit_A?,
+branch_limits_A?}}`. Harmonic counts retry over `counts=(64, 256, 1024)` on `_InsufficientHarmonics` or no convergence.
 
-# case holds the replay arguments without count
-point = cycle_energy.partition(table, **case)
-spans = cycle_band.sections(table, **case, additional_H=width_H)
-loss = cycle_band.board_loss(table, **case, additional_H=width_H)
-screen = cycle_band.envelope(table, scenarios)
-```
+- `cycle_supply.envelope(model, scenarios)`: external RMS per case, state `unknown_limit | over_limit | unresolved |
+  within_source_limit | unsupported`, plus `replay` at the witness (`witness_section_state`,
+  `witness_peak_utilization`). Group states `absent | incomplete | partial_bank | bounded`, `contenders`.
+- `cycle_band.envelope(table, scenarios)`: spans plus `branch_limits_A` (`{index: RMS A}`, `source_limit_A` = index 1)
+  compete as one observation set; group states `unknown_bank | partial_bank | over_limit | unresolved | screened |
+  incomplete`, `margin = [1 − hi, 1 − lo]`, `violations` kept even in incomplete groups.
+- `cycle_band.thermal_cases(table, scenarios, *, count=512, budget=128)`: needs `omitted_cell_caps == []`; adds point
+  cases `name/spans`, `name/loss` with `L_11 += witness_added_H` and `additional_H = 0`; returns `supply_cases`,
+  `challenges` (`parent`, `targets`, `added_H`), `incomplete`.
+- `cycle_supply.mesh_comparison(control, refined)`: same mesh inputs, finer `requested_pitch_mm`; state
+  `more_nodes | no_node_growth` (`stalled` nets). Node growth alone does not show convergence.
 
-At a point, split the current into an instantaneous drive and continuous
-circulating states. Project the instantaneous drive into the null space of
-DᵀL, where each column of D transfers one ampere from the port to a local
-branch. This preserves loop flux across jumps. In normalized time, integrate
-the two affine ramps with matrix exponentials, imposing periodic charge
-and circulating current. Integrating the derivative of the state outer
-product over one period gives a Lyapunov equation for its second moment.
-The output includes all harmonics of this ideal waveform.
+## Source veto adapter: `source_veto`
 
-Use total_A2 for real quadratic power or ac_A2 alongside a separately
-computed DC field. For each row of states_A solve the signed drive and
-sum its power once, without weights. Those rows are a matrix square root,
-not samples in time. Replace existing heat for the same drives. Allocate
-sheet_W once, splitting contact heat first when included. Place local_esr_W
-at the corresponding packages. Keep external_port_W off board. With mean
-voltage specified at connector contacts, only the external AC term
-R[1,1] times ac_A2[1,1] enters converter power balance. capacitor_ac_V
-measures ideal capacitor AC RMS and excludes ESR and ESL. Recompute after
-any change of excitation or model. A fixed drive does not close power or
-prove a controller can sustain the assumed waveform.
+- `scenarios(cases, point, buck, hz)`: request `case` holds exactly `resistance_ohm, inductance_H, capacitance_F`; the
+  balanced point supplies `winding_A, port_A` (buck: output, input; boost: input, output), `ripple_pp_A`, `hz`.
+- `witnesses(export, request, points, hz, *, retain=None)`: `extract(export, extra=request["extra_bypass_pairs"])`,
+  mesh identity record, `cycle_supply.envelope` per point label (`requested`, `thermal_edge`). `branch_limits_A`
+  requires `rebalance_supply`, which also runs `thermal_witness.enrich`. Errors return `{"error": ...}`.
+- `review(coarse, fine)` → `required_vetoes` (required cases over limit), `probe_alerts` (probe cases over limit),
+  `incomplete` (unconverged, unresolved, unknown limit, omitted capacitors, stalled mesh), `mesh`.
 
-The band adds zero through additional_H to the external diagonal only.
-At each retained frequency a rank-one update gives (a + bt)/(1 + gt)
-for normalized inductance t. Squared magnitude has a quadratic derivative
-numerator. For simultaneous sheet and local ESR watts, factor the combined
-loss matrix and sum numerator coefficients before finding stationary
-points. Each subinterval bounds the sum by separate harmonic maxima.
-A lower witness uses one inductance for every harmonic and is checked by
-the periodic solver. The witness index identifies a sampled controller,
-not necessarily a unique global maximizer.
+Caller: `operating_limits.converter` when the request has `supply_cases`.
 
-For the remaining frequencies use the periodic residual at the lower
-endpoint. Let M = DᵀLD, N = DᵀRD, C = diagonal inverse capacitance, h the
-external row of D transposed and v = inv(M)h. At added inductance x,
-the limiting inverse applied to h is v/(1+x hᵀv). Its finite frequency
-error in norm is bounded by
+## Fixed-impedance thermal rebalance: `supply_heat`
 
-    (||Nv||/w + ||Cv||/w²) / ((1+x hᵀv) lambda_min(M-C/w²))
-
-where w is the first omitted angular frequency. Require a positive gap.
-This follows by applying the complex inverse to the limiting solution's
-residual and bounding its norm by the inverse of the real part's smallest
-eigenvalue. Multiply by x, the port tail RMS and the projected observation
-norm. The limiting tail norm is convex in x/(1+x hᵀv), so endpoints
-suffice for its maximum. Bounds exclude floating point and physical model
-errors. Increase count for tail error or budget for subdivision error.
-Retain unconverged intervals and reject missing evidence.
-
-Use the existing scenario schema. An optional branch_limits_A maps pattern
-indices to RMS limits. source_limit_A is index 1. Bounds apply to modeled
-rows and explicitly supplied limits only. Compare like scenarios, preserve
-required and probe groups, and retain violations even for incomplete banks.
-Do not rank an unsupported case as a gain. Check source, section and loss
-witnesses independently in the coupled thermal solver at both resolutions.
-Their union does not bound peak temperature. None of these outputs grants
-physical clearance or models skin effect, finite edge rates, switching
-transients, nonlinear dielectrics or temperature-dependent sharing.
-
-### Freezing challenges for the optional thermal solver
-
-For an integration with source_veto and supply_heat, start with the
-requested operating point on a complete bank. Use a single reference
-extraction to choose extra inductance values, then pass identical values
-to both thermal grids. The calling code owns the unchanged point, bypass
-order and physical contact registry.
-
-```python
-excited = source_veto.scenarios(request["supply_cases"], point, table["buck"], hz)
-trial = cycle_band.thermal_cases(table, excited)
-if trial["incomplete"]:
-    raise ValueError(trial["incomplete"])
-challenged = request | {"supply_cases": trial["supply_cases"]}
-```
-
-The returned map retains the original bands, labels and limits. Each
-extra scenario has a shifted matrix and zero additional width. Use this
-map in a fresh rebalanced run so excitation and loss are solved again.
-Store challenges with the parent scenario to preserve provenance.
-If a search exhausts its budget, the sampled witness may still be useful
-for diagnosis. Keep the incomplete flag and original controls. Rebuild
-after geometry or electrical changes. The total thermal search can cost
-up to two extra point sweeps per band. This optional adapter does not
-modify the thermal solver or import its modules.
+- `Basis(export, plan, *, extra=())`: polarized host heat fields `maps[i, j]` (off-diagonal holds the bilinear term)
+  for up to 6 branches; reuses the five `Export` maps, adds one solve per extra bypass and per missing pair; each
+  field checked against the sheet matrix power. Needs a full host, complete bank, bypass refs not already heated.
+- `_Point` (a `Cycle`) replaces sheet heat each balance step with `Σ maps_ij·moment_ij` from `partition`, deposits
+  `local_esr_W` uniformly on each bypass land, and adds `external_ripple_W = R_11·ac_A2_11` to converter loss.
+  `Basis.solve` balances to 1 µW, requires `energy_residual_W ≈ 0` (10 µW), and `cross_check` requires `partition`
+  RMS and sheet watts inside the `replay` harmonic intervals.
+- `sweeps(export, plan, op, dev, request, witnesses, rise, network, tables, *, selected=None)`: for each distinct
+  witness (`thermal_witness.distinct`) holds `L_11 += witness_added_H` and searches output current over `search_A`
+  (`operating_limits.boundary`); reports source, section and branch states, optional `sink_trials_W_K` (extra W/K at
+  modeled junctions) and a `current_field` sensitivity when one target limits.
+- `attach(review, coarse, fine)` appends fixed-impedance vetoes/alerts/incomplete keys, `fixed_impedance_thermal`,
+  `hottest_observed_at_request`, `thermal_leads`.

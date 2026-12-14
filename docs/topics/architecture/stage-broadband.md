@@ -1,120 +1,105 @@
-# Hosted power-stage comparison
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Stage broadband: reduced copper network, switching spectrum and hosted comparison
 
-This experiment extends stage-builder.md. Two entry points share a search and
-report format. Preserve seeds, ordinary routing and matched host controls.
-It does not certify a board or set a universal temperature-rise limit.
+Scope: `haslam.stage.broadband` (passive reduced R/L model of commutation banks, coherent PWM spectrum, impedance
+peaks, edge-resolved ripple), `haslam.stage.host_front` (metrics, front, export load) and
+`haslam.stage.hosted` (route each alternative in the full host, score worst case over seeds and grids).
+Not here: when the run invokes this (`knobs.stage.electrical`, `electrical_request`) ->
+[stage integration](stage-integration.md); single-frequency bank comparison -> [stage builder](stage-builder.md);
+export loss model (`cycle_export`) -> [stage cycle](stage-cycle.md).
+Keys: haslam.stage.broadband, broadband.extract, broadband.project, Model.at, source_bank, pwm, spectrum, excitation,
+summarize, native, impedance_peaks, phase_trials, feedthrough, edge_span, resolve_edges, edge_ripple_V, ripple_V,
+haslam.stage.host_front, host_front.audit, archive, measurements, export_summary, export_load, haslam.stage.hosted,
+route_host, hosted_front, compare_modules, front.json, frontier, diagnostic, blocked, shares, split, max_relative,
+anchors, checks, clock_multiple, phase_turns, edge_fraction, test_stage_broadband.py
 
-## One command
+## Reduced model extraction
 
-Use the kit Python, KiCad and the same source and tools paths as stage_synth.
+1. `native(path, cells, cap_ids, shares, *, pitch, anchors, checks, source=None, contacts=())`: fresh `BoardMesh`
+   on the delivered refill; one `loop_pose.bank` per cell over the union of cell caps and `cap_ids`;
+   `source=(supply, return)` replaces the first capacitor pair by the connector (`source_bank`); returns
+   `(model, errors, banks, identity)`.
+2. `shares`: `{"REF.PIN": fraction}` for multi-pin package terminals in the loop (nonnegative, sum 1 per terminal),
+   passed to `loop_pose.bank`. Repeated lands of one pin number are tied ideally in the AC field.
+3. `extract(mesh, banks, anchors, checks)`: requires copper-only mesh, ≥ 2 anchors, ≥ 1 check, disjoint, and
+   `anchors[0] < checks[0] ≤ checks[-1] < anchors[-1]`. Solves every drive (`potentials_many`) at anchors and checks;
+   any open or unconverged drive raises.
+4. `project(snapshots, R, flux, ...)`: basis `Q = [Re x₀, SVD(Im xₖ, Re xₖ − Re x₀)]` (singular values
+   > 1e-8·σ₀); `R_r = Qᵀ diag(R) Q`, `L_r = Qᵀ L Q`; both must be symmetric PSD else `nonpassive projected network`.
+5. `Model.at(f)`: `Z = R_r + jωL_r`, Schur-eliminate internal coordinates, map back by `transform`; `f` outside
+   `[anchors[0], anchors[-1]]` raises.
+6. `errors[f] = {held_out, max_ohm, relative = ‖Z_model − Z_direct‖_F / ‖Z_direct‖_F}`. Held-out residual
+   is a fit check, not a mesh error bound.
 
-    python tools/research/elastic/stage_builder.py INPUT.kicad_pcb REQUEST.json FRESH_DIRECTORY
+## Coherent PWM spectrum
 
-INPUT is an unrouted, fixed-outline host with design intent. Each alternative is
-a JSON array of normal complete stage module records, e.g. the selected
-modules of a stage_synth result or a candidate produced by build_stage.
-File names are relative to REQUEST. One identified buck with one physical
-supply/return pair is supported by this CLI. An illustrative request follows.
-Replace all sample contacts, IDs, loads and assumptions with project values.
-The required supply order is positive then return. The operating current and
-switching frequency come from the project's operating facts.
+Pulse (per switch): `duty`, `current_A`, `ripple_pp_A`, `phase_turns`, `edge_fraction` (fractions of the local
+period), optional integer `clock_multiple` (harmonics of the common clock). `pwm` requires
+`0 < edge_fraction < min(duty, 1 − duty)`, `|ripple_pp_A| < 2·current_A` (CCM). Waveform = linear ramp over the
+conducting interval convolved with a centred box of width `edge_fraction`; RMS coefficient per harmonic h:
 
-```json
-{
-  "alternatives": {"ordinary":"a.json", "paired":"b.json"},
-  "seeds":[0,1,2],
-  "objectives":["export_conversion_loss_W","barrel_rms_A","export_junction_C",
-                "ac_copper_W","capacitor_A","ripple_V","peak_ohm"],
-  "limits": {},
-  "max_relative":0.001,
-  "extraction":{
-    "cells":["cell:buck:U1"], "source":["J1.1","J1.2"], "shares":{},
-    "cap_ids":[], "pitches":[0.25,0.2],
-    "anchors":[500000,4000000,32000000], "checks":[1500000,12500000]
-  },
-  "export":{
-    "feed":{"J1.1":1,"J1.2":1}, "load":{"J2.1":1,"J2.2":1},
-    "split":{}, "pitches":[0.35,0.175], "budget":220000
-  },
-  "cases":{
-    "nominal":{"source_RL":[0.02,1e-8],"scales":[1.0],"frequency_Hz":500000,
-               "harmonics":64,"grid_Hz":[500000,1000000,2000000,4000000,8000000,16000000,32000000]}
-  }
-}
-```
+`I_h = √2·d·e^{−j2πh(φ + d/2)}·sinc(h·e)·(I·sinc(h·d) + j·ΔI/2·(cos πhd − sinc(hd))/(πhd))`, `sinc x = sin(πx)/(πx)`,
+d = duty, e = edge_fraction, φ = phase_turns, ΔI = ripple_pp_A.
 
-Use one positive scale per capacitor, ordered by footprint UUID. Add cases for
-bias, ESR/ESL uncertainty via separate part models, and source corners. Supply
-explicit repeated-pad shares by physical UUID in export.split. Those shares
-apply to the DC and switched thermal replay. In the AC field a repeated
-number ties all its lands ideally. Use extraction.shares for groups of
-distinct package pins, and contacts for any extra idle terminals.
-Use a sufficiently dense grid covering the desired band. Refinement around
-sampled maxima does not guarantee finding every pole.
+`spectrum(model, series, pulses, *, fundamental_Hz, harmonics, frozen_Hz=None, resolve_edges=False)` solves
+`loop_matrix.simultaneous` per harmonic (AC only; DC separate). `summarize` returns `branch_rms_A`, `sink_rms_V`,
+`vpp_sample_V` (32·H-point inverse FFT), `vpp_upper_V = sample + √2·Σ|V_h|(πh/N)²` (interpolation bound of the
+retained sum only), `copper_W`, `external_W`, `verified=False`.
 
-The final report front.json includes every requested seed and both grids
-for a successful alternative. Scoring minimizes the worst observed value
-of each requested quantity. A missing replay fails the entire alternative.
-Check failures, blocked, diagnostic and frontier separately. Only complete
-evidence enters frontier. diagnostic keeps numerical tradeoffs visible even
-when a package limit fails or current coverage is incomplete. The latter
-is not a release recommendation. Use limits to set project-specific upper
-bounds in the units of the objectives. Explicit rise requests and package
-limits still apply. Legacy trace and via reports may continue to display
-their own reference goals. The new host ranking uses barrel RMS current
-directly. Never add the broadband AC power to the export conversion loss.
-They overlap and have different load assumptions.
+`phase_trials(model, series, pulses, settings, ...)` reuses one multiport transfer per harmonic across explicit
+phase plans; one phase per switch; raises on negative copper power.
 
-## Solver
+## Edge-resolved ripple (resolve_edges)
 
-broadband.extract computes real current subspaces of the unloaded PEEC mesh.
-For each independent physical drive keep one particular unit-current
-solution. Real differences and imaginary currents span internal circulation
-with zero terminal injection. Project R and L by congruence, eliminate only
-those internal coordinates at each frequency, then reconstruct dependent
-loops. This preserves dissipation and magnetic energy for the retained basis.
-The model captures conductor redistribution on the resolved mesh. It omits
-unresolved thickness, package and dielectric dispersion. Reject artificial
-raster bridge parts, opens, nonpassive fits and out-of-band queries.
-Use independent in-band direct solves to check relative Frobenius error.
-The reported residual is not a mesh error bound.
+`feedthrough(model, series)` gives the leading terms of the driving impedance `Z(s) ≈ R_f + s·L_f`,
+`R_f = Hᵀ R H`, `L_f = Hᵀ L H`, H = minimum-magnetic-energy currents for the imposed loads (shared supply and
+internal circulation included). `edge_span`:
 
-broadband.spectrum uses a common clock with integer multiples. The pulse is
-a linear ramp over the conducting interval convolved with a centered box.
-Current inputs are amperes. Phases and edge widths are fractions of each
-local period. Each harmonic solves one physical RLC bank with simultaneous
-complex RMS loads, including intermediate switch paths and shared returns.
-DC is separate. The Vpp enclosure bounds interpolation of the retained
-Fourier sum only. Check changes with harmonic count, mesh and component
-assumptions. phase_trials reuses each harmonic's transfer across phase plans.
-Only vary phases where the circuit permits it. Arbitrary scenarios are
-sensitivity tests, not inferred firmware timing.
+`v(t) = R_f·i_smooth(t) + L_f·di_smooth/dt + IFFT(V_h − R_f·I_h − jωL_f·I_h)`
 
-For multiple loads on one shared bank, hosted_front accepts named case
-pulses and an independent audit_loads(path, modules) callback with matching
-keys and per-case metrics and gaps. Provide every participating cell and a
-consistent cap inventory. A physical source is required for host-fed cases.
-Without one the diagnostic represents a capacitor bank in isolation. The
-single-export cycle solver is not a simultaneous spatial heat model.
-Confirm switching phases and device limits and resolve host current coverage
-before relying on the resulting numerical front.
+evaluated on the 32·H grid plus both one-sided limits at every slope discontinuity. Returns `edge_sample_V`,
+`edge_upper_V` (adds curvature and residual-tail interpolation bounds). The prompt term extrapolates the fitted
+R/L beyond the band; package resonances and skin effects beyond the mesh are absent.
 
-Run python -m pytest -q haslam/tests/test_stage_{broadband,builder}.py.
+## Impedance peaks
 
-## Fast-edge sensitivity
+`impedance_peaks(model, series, grid)`: per sink, unit current at that sink only; grid inside the model band;
+with a physical source first (`series[0][2] is None`) the grid gains `impedance_search.with_modes` samples; each
+sampled local maximum refined by bounded `minimize_scalar`. Returns `[{peak_ohm, at_Hz}]`; no global peak bound.
 
-Set resolve_edges to true in every case and include edge_ripple_V in
-objectives to compare an additional time-domain estimate. For a projected
-network the leading high-frequency terms of its driving impedance are
-s Hᵀ L H + Hᵀ R H. H maps imposed loads to minimum-magnetic-energy
-currents, including shared supply and internal circulation. Subtract their
-voltage from each Fourier bin. Evaluate the subtracted terms directly as
-L times the derivative of the smoothed current plus R times that current,
-including one-sided limits at every edge. Add the residual harmonic sum.
-This avoids reconstructing a voltage jump from a short Fourier series.
+## Host metrics and front (host_front)
 
-Keep the band-limited ripple_V for comparison. edge_ripple_V extrapolates the
-prompt response of the reduced model outside the sampled band. Its numerical
-enclosure covers interpolation for the retained residual only. Higher poles,
-package resonances, edge shape, skin effects beyond the mesh and the unmodeled
-residual tail remain sources of error. Compare at multiple harmonic counts.
+| function | output |
+|---|---|
+| `audit(path, modules)` | requires `report.json` next to the board, matching `operating_limits.board_sha256`, `host_feeds.check_host`, no plane hazards, estimated final thermal; `gaps` = explicit rise exceeded, unknown interface currents, unresolved rails/packages, outside class limits; metrics `rise_K`, `junction_C`, `host_W` |
+| `measurements(data, cases, max_relative)` | rejects when max held-out `relative > max_relative`; per case `ac_copper_W`, `ac_parts_W`, `capacitor_A`, `ripple_V` (max `vpp_upper_V`), `rms_V`, `edge_ripple_V` (with `resolve_edges`), `peak_ohm` (with `grid_Hz`); `scales` list or `{ref: factor}` |
+| `export_summary(points, *, buck, edge_s)` | ≥ 2 conditional export points at distinct pitches; metrics `export_conversion_loss_W`, `export_junction_C`, `export_peak_rise_K` (max over points), `barrel_rms_A` (max section RMS); one pulse from the fine point |
+| `export_load(path, *, feed, load, split, pitches, budget)` | `cycle_export.Export(..., sheet_pitch=pitch/1.4)` per pitch, then `export_summary` |
+| `archive(rows, *, limits, objectives)` | scopes must match; `blocked` = gaps or `metric > limit`; `frontier` = nondominated unblocked; `diagnostic` = nondominated all; `verified=False` |
+
+Never add `ac_copper_W` to `export_conversion_loss_W`: they overlap and use different load assumptions.
+
+## Hosted comparison (hosted)
+
+1. `route_host(unrouted, modules, directory, *, seed)`: unrouted input only; writes tagged `modules.json`; runs
+   `python -m haslam.elastic IN OUT --stages modules.json --no-stage-pick --outline fixed --seed S --finish negotiate`
+   with `HASLAM_PHYSICAL_PAD_BONDS=1 HASLAM_STAGE_WIDTHS=1 HASLAM_STAGE_ASSEMBLY=1`; returns `host_front.audit`.
+2. `hosted_front(unrouted, alternatives, seeds, directory, *, cases, extraction, objectives, limits, max_relative,
+   audit_loads, route=None)`: per alternative and seed: route, assembly permissions check, independent DRC (no
+   unconnected or errors), `audit_loads(path, modules)` keyed like `cases`, then `native` + `measurements` at every
+   `extraction.pitches` (≥ 2 distinct). Any failure moves the alternative to `failures`. Score = worst value per
+   objective over all seeds, grids and cases. Writes `front.json`.
+3. `compare(unrouted, modules, job, directory)` / `compare_modules(unrouted, request.json, directory)`: one buck cell,
+   `extraction.source` = `export.feed` keys = (input pad, return pad) on the cell's `vin`/`gnd`; loads from
+   `export_load` for every case.
+
+Request fields (`electrical_request.job` builds them from `knobs.stage.electrical`):
+
+| field | content |
+|---|---|
+| `alternatives` | name -> module JSON file (relative to request) |
+| `seeds`, `objectives`, `limits`, `max_relative` | seed list; metric names; upper bounds in objective units; held-out fit tolerance |
+| `extraction` | `cells`, `source` [pos, return], `shares`, `cap_ids`, `pitches`, `anchors` Hz, `checks` Hz |
+| `export` | `feed`, `load` ({pin: 1}), `split` (pin -> {pad UUID: fraction}, DC and thermal replay only), `pitches`, `budget` |
+| `cases` | name -> `source_RL` [Ω, H], `scales`, `frequency_Hz`, `harmonics`, `grid_Hz`, `resolve_edges` |

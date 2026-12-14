@@ -1,21 +1,77 @@
-# Fixed-layout operating cases
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Stage operating cases: fixed-copper sensitivity probes and headroom ranking
 
-Run after stock synthesis, with the same bridge, project, libraries, environment and search paths. Use a new directory for every invocation. The command expects the original board and the sibling .work directory produced by stage_synth. Only run on trusted local records.
+Scope: `haslam.stage.operating_cases`: one-factor operating probes of the facts, per-module headroom, nominal/robust
+ranking, conditional winding and terminal-capacity estimates, and the immutable thermal-grid session used by the
+cycle modules. Not here: cycle-averaged copper stress -> [stage cycle](stage-cycle.md); post-route operating
+limits -> [operating limits](operating-limits.md); host-level ranking -> [stage host feeds](stage-host-feeds.md).
+Keys: haslam.stage.operating_cases, probe, envelope, check_point, stamp, Mesh, assess, rank, winding, compare,
+check_widths, terminal_capacity, compare_envelopes, required, challenge, margin_K, robust, pareto,
+missed_failure, I_out_fraction, DT_MAX_K, test_stage_operating_cases.py
 
-```sh
-python tools/research/elastic/stage_operating.py A/stage.json A/coarse --dense
-python tools/research/elastic/stage_operating.py B/stage.json B/coarse --dense
-python tools/research/elastic/stage_operating_compare.py A/coarse B/coarse
-python tools/research/elastic/stage_operating.py A/stage.json A/fine --fine
-python tools/research/elastic/stage_operating.py B/stage.json B/fine --fine
-python tools/research/elastic/stage_operating_compare.py A/fine B/fine
-```
+## Callers
 
-## Reading the ledger
+| function | caller in tree |
+|---|---|
+| `stamp`, `check_point`, `Mesh` | `cycle`, `cycle_barrels`, `cycle_export`, `cycle_supply`, `supply_heat`, `thermal_export` |
+| all others | library API; `haslam/tests/test_stage_operating_cases.py` only |
 
-* The nominal design remains required. Every other generated point is a sensitivity probe. The input records retain sources and intervals. Only evaluation loads with a common schedule and their generated shares vary together. A net endpoint changes the common input rail. Explicit cell voltages and upstream outputs block that sweep. The hot probe uses 50 °C and 8 W/(m² K) from model priors where intent leaves them unspecified. A JSON map passed to --frequency adds single-cell challenges in Hz when cell frequency is unstated. Check evidentiary limits independently before using these probes.
-* Each group must pass membership, assembly, positive widths, DRC and physical exit checks. One run owns one immutable board and refill per candidate. The existing interface cache keys board, project, rules, library tables and configuration. Create a new session after any change, including toolchain or in-memory geometry edits. Only the raster at a given pitch and budget and the measured loop L/R are reused within that snapshot. The planner, currents, DC screen, package powers, cooling and coupled thermal state are rebuilt. The fine option halves requested thermal pitch and quadruples the cell budget. Check achieved pitch. DC uses its own paired sheet meshes.
-* Copper W is temperature-adjusted loss on solved DC rails. Loop W is a separate switching and resistance surrogate. Package heat includes estimated losses. Never add these numbers or infer efficiency from them. The terminal capacity is the smallest independent width, sheet and barrel estimate under linear DC scaling. It does not certify simultaneous load or component limits. Unknown exit currents, missing heat sources and clipped loads require review. Use winding() with independently confirmed derated limits to check conditional triangular current. A possible mode transition has no CCM peak prediction.
-* Worst headroom is the minimum of board rise headroom, junction headroom and equivalent path headroom. Width and via ratios use the feedback heuristic 10 × (1 − ratio²) K. Those equivalents are ranking penalties, not simulated temperatures. The reported controller covers solved terms only. A negative value represents a failing modeled screen. Solver failure is separate. The proposed move uses the worst measured non-challenge case, in the module anchor frame. Apply it only to a copy using stage_feedback.build_move, then run the full checks again. Retain the control.
-* Comparison requires identical source hash, scenarios, records and mesh policy. Supply results from the same fabrication and placement context. The Pareto axes are nominal copper W and worst margin. --tolerance permits a fractional nominal loss increase, default zero. Robust ranking protects nominal feasibility and does not deepen a negative nominal margin. Missing or partial candidates cannot win. Even the best ranked geometry can violate limits. The dense comparison includes held-out points and reports missed failures only with complete coverage.
-* No automatic synthesis changes, stage import, manufacturing authorization, transient analysis, guaranteed ratings, board certification or expected energy. Thermal material and package assumptions, fallback voltages and ambiguous modes require source review. Record external load, waveform and package evidence before drawing design conclusions.
+## Operating probes
+
+`probe(facts, *, fraction=None, hot=False, rail=None, endpoint=None)` returns a modified deep copy:
+
+| argument | change | refuses |
+|---|---|---|
+| `fraction` ∈ [0.30, 0.95] | every generated cell load (`why` starts `Assumed design load `) scaled `I_out_A·fraction/old`; generated rail-share part allocations scaled by the same ratio | explicit `I_A`/`I_switch_A`, more than one generated schedule, explicit rail `I_A` |
+| `hot` | `T_amb_C` 50 °C, `airflow_h_W_m2K` 8 (only where unset) | — |
+| `rail`, `endpoint` ∈ {0, −1} | `V_V` and `range_V` pinned to that end of `range_V` | missing `range_V`, nonpositive value |
+
+`envelope(facts, records, dense=False)` yields `(name, role, facts)`:
+
+1. `nominal`, role `required`.
+2. `load-0.3`, `load-0.95` (generated loads only), `hot`, and `<net>-low`/`<net>-high` for each input rail with a
+   `range_V` that is not another record's output and whose users state no `V_in_V`/`V_V`; role `probe`.
+3. `dense`: with generated loads `check-<a>-base|hot` for a = 0.4, 0.5, …, 0.9 and `check-0.95-hot`; otherwise `thermal-<T>-<h>` for
+   (35, 10), (40, 9), (45, 8), (50, 10); role `challenge`.
+
+`check_point(kind, op)`: finite positive `V_in`, `I`, `f`; buck needs `V_in > V_out`, boost `V_in < V_out`.
+
+## Module headroom
+
+`assess(module)` -> `margin_K = min` of:
+
+| term | value |
+|---|---|
+| board | `DT_MAX_K − peak_rise_K` (`DT_MAX_K` = 10 K) |
+| package | `limit_C − junction_C` per package |
+| path | `DT_MAX_K·(1 − stress)`, `stress = max(rise/DT_MAX_K, via_util², (full_output_width/port_width)²)` |
+
+`control` names the minimising term. State `partial` with `gaps` for shortfalls, unresolved packages/paths,
+unexcited exits, DC plan below declared output, no solved path, or an over-limit path with nonnegative margin.
+Path terms are ranking penalties, not temperatures.
+
+## Ranking and comparison
+
+1. `rank(candidates, names, tolerance=0.)`: candidates with every named case `estimated`; metrics
+   `(nominal copper_W, −worst margin_K)`. `nominal` = min; `pareto` = nondominated; `robust` = Pareto member with
+   `copper_W ≤ best·(1 + tolerance)` and nominal margin `≥ min(0, best nominal margin)`, max worst margin.
+2. `compare(candidates, names, challenges=(), tolerance=0.)`: `screen` = rank on names, `dense` = rank including
+   challenges; `missed_failure` = dense margin < 0 ≤ screen margin (only with complete challenge coverage).
+3. `compare_envelopes(documents, tolerance=0.)`: documents must match on `board_sha256`, `fine`, `cases`, `records`;
+   compares per cell group; a rejected entry counts as missing.
+
+## Conditional estimates
+
+`winding(kind, op, limits=None)` (buck/boost CCM only): `d = V_out/V_in` (buck) or `1 − V_in/V_out` (boost), must equal
+`op["D"]`; `ΔI = V·d(1−d)/(L·f)`; `ΔI ≥ 2·I_mean` -> `possible discontinuous conduction`.
+`peak = I_mean + ΔI/2`, `rms = √(I_mean² + ΔI²/12)`; margins against supplied `saturation_A`, `switch_peak_A`, `rms_A`.
+
+`terminal_capacity(board, exits, path)`: `conditional_A = min` of width bound (bisection of
+`escape._current_width` on the port layer), sheet bound `load_A·√(DT_MAX_K/rise_K)`, barrel bound
+`load_A/max_via_util`; linear DC scaling assumed.
+
+## Immutable grid session
+
+`Mesh(board, fills)` caches `thermal.Grid` per `(pitch, budget)`; a different board/fills object or a changed
+`stamp` (SHA-256 of a pickle of the objects, in-process only) raises `new geometry requires new session`.

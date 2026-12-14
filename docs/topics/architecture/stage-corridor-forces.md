@@ -1,353 +1,140 @@
-# Experimental stage corridor proposals
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Stage corridor forces: pose and launch proposals for overloaded exits
 
-Use this experiment on a regenerated, isolated stage. Run the usual
-`tools/research/elastic/stage_synth.py` command with one additional option.
+Scope: `haslam.stage.corridor_forces` (straight-ray width measurement, part pushes, terminal links), its pairing
+(`paired_pose`), the launch router (`flare`), and the opt-in `--pose-feedback` driver in
+`tools/research/elastic/stage_corridor.py`. Not here: the feedback loop and acceptance rules ->
+[stage-exploration](stage-exploration.md); additive DC copper -> [stage-copper-reserve](stage-copper-reserve.md).
+Keys: corridor_forces, Proposal, propose, measure, access, access_report, terminal_groups, links, stage-link,
+paired_pose, Paired, Lane, displacement, pairs, return_delta, check_exits, flare.launch, flare.route, bridge_crossing,
+stage-flare, stage_corridor, Experiments, --pose-feedback, directed, blind, stationary, joint, paired, bound_tree,
+retry_inside_hull, copper_limit, larger copper envelope, return_corridor, releasable, residuals, reuse_area,
+move_stubs, cooling.diagnose, test_stage_corridor_forces, test_joint_feedback
 
-| Option | Choice within the existing feedback budget |
-| --- | --- |
-| omitted | Stock feedback |
-| `--pose-feedback directed` | Rank legal translations and turns by local width recovery per movement cost |
-| `--pose-feedback blind` | Use the same blocker selection and translation magnitudes with seeded random legal directions |
-| `--pose-feedback stationary` | Rebuild the same trees and launch pair in place |
+## Pose-feedback modes
 
-The blind control omits rotations and can skip a translation when none of
-24 sampled directions passes the legalizer. Acceptance changes the next
-state, so match proposal lengths at a shared seed and compare complete
-trajectory costs separately. Every trial consumes a feedback step, even
-when a geometry check rejects it before simulation.
+`tools/research/elastic/stage_synth.py --pose-feedback MODE` passes `pose_mode` to `stage_feedback.refine`, which builds
+`stage_corridor.Experiments`. Omitted = stock feedback (`feedback.proposals`). All modes share the `--feedback-steps`
+budget; every trial, including one rejected before simulation, spends one step.
 
-## API and interpretation
+| MODE | proposal queue |
+|---|---|
+| `directed` | `propose` ranked by width gain per movement cost |
+| `blind` | same moved parts and translation lengths, random legal directions (seed `--seed`); no rotations |
+| `stationary` | original poses; one rebuild per net tuple |
+| `joint`, `joint-blind`, `joint-stationary` | as above plus `return_corridor.residuals` children |
+| `paired`, `paired-blind`, `paired-stationary` | joint policy plus `paired_pose.pairs` proposals and return/exit records |
 
-Call `haslam.stage.corridor_forces.propose(board, cells, full, rows, fills=fills)`
-with the isolated board, original recognized cells, original circuit,
-nominal phase or output stress rows and current KiCad fills. It returns
-proposals and diagnostics. Each proposal gives UUID-keyed transforms
-(x, y, degrees, side), target net, layer, swept segment, touched nets,
-local diameters in mm and the reason. The adapter records the additional
-nets it actually regenerates. A blocker tuple contains kind, object label,
-owning UUID if a pad, clearance and available diameter. Diagnostics with
-a review field are for assembly or topology search. Failure to find a
-straight ray does not prove that every bent or multilayer path is closed.
+## Proposal record
 
-The search samples eight directions from a driven land, respecting the
-approach half-plane. A routing-floor entrance must remain accessible.
-After any fixed neck, the candidate diameter is twice the minimum
-distance from the segment to other copper minus the required radial
-clearance, capped at demand. Regenerable tracks, vias and fills are
-recorded separately from hard obstacles. A pad boundary normal gives a
-translation estimate. Try the full step, halves, quarters, neighbour
-motion and quarter turns. The stage legalizer checks courtyards and pad
-pairs together. Previously attempted and reverse poses are suppressed at
-writer precision. The proposal predicts a local sweep. The router can
-choose another path or a shorter flare, so compare the actual refill.
+`Proposal(original, proposed, touched, net, layer, segment, demand_mm, available_mm, recovered_mm, blockers, explanation, bridge=False)`:
+`original`/`proposed` map footprint UUID → `(x, y, rot_deg, side)`; `segment` is the measured trunk; `blockers` are
+`(kind, label, pad UUID or None, clearance, available diameter)`. `Paired` adds `companion`, `sweeps`, `return_overlap_mm2`.
 
-Use `access_report(board, fills, cells, rows, exits)` for the independent
-constant-width reach test on drive and return terminals. It reports
-unknown current explicitly. The single through-barrel model uses the
-existing plating prior. A reach estimate cannot establish current
-sharing, full fabrication permission, a taper's capacity or thermal
-safety. Use `access` for the per-layer masks.
+## Width measurement and pushes: propose
 
-## Evaluation
+`propose(board, cells, full, rows, *, aim, blind_seed, maximum=inf, history, limit, fills, paired, paired_sampling, slides)
+-> (ranked proposals, diagnostics)`. Rows used: `state == "nominal"`, `over_limit`, finite `load_A`.
 
-The experimental adapter reroutes the entire isolated forest from a
-blank pose, retaining project sidecars and refusing unidentified or
-locked routing. It pairs demands sharing a movable obstacle and can
-apply the highest ranked thermal request, clipped to the old and new
-copper hulls. The pose trial rejects an increase in measured planar
-copper hull area above 0.001 mm², a numerical tolerance. A fixed area
-does not imply fixed shape, layer occupancy, footprint access or board fit.
-Stock copper-only moves retain their own policies.
+1. Movable parts: `poses.movable(…, bootstrap=True, driven=True)` plus unlocked cell `switches`; excluded: cell anchors,
+   parts locked in `full`, off-board parts, parts with drilled pads.
+2. Rays: 8 directions at 45° from each driven land's centroid on each copper layer; skipped if `dir·aim ≤ 0` or pointing
+   into its own footprint; clipped to `wire.envelope` buffered by the lane width.
+3. Widths: demand `w = max(layer floor, escape.lane_width(net, load_A, layer))`; thin `= max(floor, net track width)`.
+   A ray blocked for `thin` by fixed geometry is dropped.
+4. Fixed neck: `cut` = farthest projection of the ray's crossing of fixed obstacles buffered by `gap + w/2 + 0.003`;
+   trunk = ray beyond `cut`.
+5. `measure(line, obstacles, demand, moves)`: `room = min(demand, min_o 2·(dist(line, o) − gap_o))`. Hard obstacles:
+   pads, locked tracks and vias, board edge; regenerable tracks, vias and fills are recorded as blockers only.
+6. Push per movable blocker: unit vector from trunk to pad, depth `w/2 + gap + penetration + 0.005`. Options: each
+   `slides` `(forward, lateral)`, turns 90°/−90°/180°, translations at 1, ½, ¼ of `min(maximum, depth)` with a neighbour
+   pushed or following.
+7. Accept if `legal` (`poses.Scene`, same side), not in `history` (2e-6 mm, 1e-6°), gain `> 0.001` mm and the ray stays
+   clear for `thin`. Rank `= gain / (0.1 + Σ(|d| + |θ|/180))`.
+8. Order: `bridge` proposals first, then rank; `paired=True` prepends `paired_pose.pairs`; `limit` truncates.
+   `blind_seed` replaces each non-rotating proposal by the first of 24 random legal directions of equal length
+   (`recovered_mm=None`).
 
-The existing checks judge refilled copper, external approaches, pad
-identity, opens, DRC, electrical paths, loop and heat. The original seed
-remains available during qualification of a partial repair. A feedback
-acceptance can still fail final capacity checks. Review the final
-module, unresolved currents, package assumptions and full-board audit
-before drawing conclusions. Keep this experiment disabled for normal runs.
+Diagnostics per ray: `net, layer, segment, neck_mm, demand_mm, available_mm, blockers, fixed_neck`; a layer with no
+usable ray gets `review="assembly or topology"`.
 
-Run the synthetic tests with
-`python -m pytest -q haslam/tests/test_stage_corridor_forces.py haslam/tests/test_stage_feedback.py`.
+## Switch-terminal links and rotations
 
-## Switch-terminal spans
+`terminal_groups(board, row)`: two terminal groups, each on one package, both packages on the same side, all lands SMD on
+that surface; returns `(layer, [(footprint, land union)])`.
 
-The optional adapter first tries a stationary link across overloaded
-two-package terminal groups with complete same-surface SMD lands. This
-is a clearance-clipped pour over the terminal hull, buffered by half
-the layer-specific width and clipped to the prior copper envelope.
-The launch still has to reach its exit. A zone outline alone proves
-neither conduction nor a usable width. Previously linked nets are
-excluded from repeated stationary links.
+- `links(board, rows, envelope)` yields `(net, layer, polygon)`: convex hull of both groups buffered by
+  `lane_width/2`, clipped to `envelope`, kept only if it covers the lands. Written as zone `stage-link`; nets already
+  linked are skipped.
+- When `max_via_util > 1`, `propose` also tries quarter turns of movable switch packages: centroid span must not
+  lengthen and width gain `> 0.001`; rank `= gain/(n_moved·length + 0.1)`; `bridge=True`.
 
-When measured barrel utilization exceeds one, the directed planner
-also rotates one or both switch packages in quarter turns. It measures
-the new centroid span against transformed obstacles and requires a
-positive gain without lengthening that span. These proposals have
-`bridge=True`. Their segment is the proposed span and the original
-diameter refers to the old span. Their priority reflects the barrel
-violation. A stationary control holds poses fixed. The blind translation
-control has no rotation counterpart. Unlocked switch membership uses
-explicit cell roles, including indirectly driven switches, only for
-isolated regeneration. Original locks and all cell anchors remain fixed.
+## Exit reach: access and access_report
 
-A wire pilot supplies its routing grid and perimeter policy to the
-rebuild. Other pilots use the fine isolated routing grid. The API
-defaults to the measured displacement and all ranked proposals. Callers
-may set `maximum` in mm or `limit` in proposals. The outer synthesis
-feedback budget remains the unit for comparing search policies.
+`access(board, fills, fp, pad, goal, amps, grid=0.05)`: connected-area reach at full lane width per layer; one through
+via allowed only if rules permit it, ≥ 2 layers and `|amps| ≤ via_current(drill)`. Returns `layers, widths, barrel_A,
+via, maps`. `access_report(board, fills, cells, rows, exits, grid=0.075)` probes driven and return pads of overloaded
+nominal rows to their exit port; `state` ∈ `no external port`, `geometric estimate`, `current unknown`.
 
-For links, the flare search computes exterior reach in board space,
-then restricts the emitted centerlines and full-width goals to the old
-hull. Exact segment radii include its boundary. In this mode it examines
-the ordered reachable endpoints until a valid launch is found or the
-set is exhausted. The usual post-refill area check still applies to all
-regenerated nets. The stock flare search retains its previous behavior.
+## Paired obstruction: paired_pose
 
-## Whole-tree retry
+`pairs(rays, members, legal, repeated, maximum, fills, returns, *, sampling)`: two lanes of different nets on one layer
+pushing a common movable part.
 
-After a pose is rejected for increasing the measured copper hull area,
-retry that same pose with the old convex hull as a copper boundary.
-This consumes another normal feedback step and cannot recursively request
-itself. Only this retry changes the routing domain. Track centerlines and
-via centers use the hull inset by the corresponding copper radius plus
-endpoint serialization tolerance. Spreading zones and landing disks are
-clipped as well. The PCB edge clearances still apply independently.
+- `displacement(constraints)`: minimum-norm translation satisfying all half-planes `a·x ≥ h`; candidates are the
+  origin, each line's foot and each two-line intersection.
+- Samples `(fraction, tangent)`, default fractions `1, ½, ¼, ⅛, 1/16`; a same-side neighbour may follow; ray sources
+  never move.
+- Both trunks must gain `> 0.001`, keep their rays clear and keep spacing; rank
+  `= min_gain_frac / (n_moved·(w_min/10 + travel + overlap/w_min))`, `overlap` = swept metal ∩ return fills (mm²).
+- `stage_feedback` records `return_delta` (`return_zones`) and `check_exits` (`blocked_after`) per trial.
 
-A route may end on the inside of this artificial perimeter. The final
-band spans the trace radius and one raster diagonal rounded up to 1.5
-pitches to accommodate sloped edges. A pad or connected seed face alone
-cannot become a new exit. Refill checks must still establish connection
-and access from outside. The old area and actual new area remain in the
-feedback history. A trial with insufficient room can still fail.
+## Launch router: flare
 
-## Cooling diagnosis
+`flare.launch(board, row, port, reserved, hint, scale, gaps, *, envelope=None)` returns tracks `(net, layer, w, a, b)`:
 
-Experimental feedback includes a whole-board diagnostic under
-`feedback.cooling` when the shared thermal plan is available. It uses
-the sustained package sources and positive temperature coefficients at
-the specified ambient. It assumes two fully exposed faces, no additional
-sinks and passive conduction. It deliberately omits copper loss. A
-declared heat sink requires a different boundary model.
+1. Current `= max(|port current_A|, load_A)`; target width `= ⌈1000·max(floor, lane_width·scale)⌉/1000` mm.
+2. `route`: raster pitch `min(0.05, floor/3)` (≤ 400 000 cells); Dijkstra edge cost `1/min(local diameter, width)`;
+   goals are exterior-connected free space at full width outside the stage body; `hint` keeps goals on the aim side.
+3. Segment width `= min(width, ⌊2000·clearance⌋/1000)`; the first path whose last segment reaches full width wins
+   (24 shortest ends, or all ends with `envelope`).
+4. Layer choice: minimum `Σ length/width / thickness`.
+5. `envelope` (link moves): goals clipped to `envelope.buffer(−width/2)` and its boundary blocks; reach is computed
+   before clipping.
 
-For a package with ambient loss W, heat slope s and resistance R to
-the board, the junction equation at a cold board gives a minimum
-dissipation W/(1-Rs). For stability, the thermal conductance matrix
-minus the heat slope matrix must be positive definite. Test uniform
-board rise of one kelvin and minimize the quadratic form over junction
-temperatures. The remaining conductance must satisfy
-`2 h A > sum(s / (1 - R s))`. A package with Rs at least one already
-fails the local condition. These are necessary conditions for the
-modeled sources. The diagnostic never certifies cooling or changes
-loads, acceptance criteria or the coupled simulation. Review estimated
-losses, unknown sources and actual cooling boundaries before applying
-the numbers to hardware.
+`bridge_crossing(path, exits, nets, aim)`: tracks of other nets crossing the exit ray move to the opposite outer
+layer with a via at each free end; requires a verified port load `≤ via_current(drill)`; width
+`= max(w, via diameter, current width, min(2·diameter, R_target/(R_old − 2R_via)))`. Feedback moves `flare` and
+`crossing` also add a `stage-flare` zone buffered by `0.62·max width`.
 
-## One additional link
+## Copper-hull gate and bounded retry
 
-A pose can remove a path overload while increasing resistance or
-inductance in a different switching loop. When the loop check rejects
-that pose, keep it only as a construction input. Rank other overloaded
-terminal pairs by the largest relative increase in resistance,
-inductance or quoted power in their respective loops. Try one additional
-link per sibling. Each sibling consumes a normal feedback step, uses
-the incumbent's hull and is measured against the incumbent. Acceptance
-replaces the queue. An extension never spawns further extensions.
-An intermediate rejection can never become a qualified fallback.
+1. For `pose`, `link`, `extend` and `joint` moves, `Experiments.hull` = convex hull of fills, tracks, vias and pads
+   before and after. A trial with `hull_after > hull_before + 0.001` mm² is rejected (`"larger copper envelope"`).
+2. A rejected unbounded pose sets `retry_inside_hull`; `feedback.search` requeues it once with `bound_tree=True`
+   (one more step), passing the old hull as `copper_limit` to `wire.route`, `wire.spread` and `wire.movable_ports`.
+3. `escape.channels(copper_limit=…)` requires `joint` routing and a convex limit; bounds `∩ limit.buffer(−0.0001)`;
+   exit targets include the inner band `limit − limit.buffer(−w/2 − 1.5·grid)`.
+4. `extend` and `joint` children start from the rejected trial and use the incumbent's hull as `copper_limit`.
 
-## Joint return corridor experiment
+## Rebuild, retain and children
 
-Use --pose-feedback joint for the directed experiment. Use joint-blind
-and joint-stationary for the matched proposal controls. Existing modes
-keep their original proposal queues. All modes share the step budget,
-current definitions, return paths and acceptance checks.
+| method | action |
+|---|---|
+| `Experiments.rebuild` | removes every track, via and non-footprint zone (zones must be named `stage-*` or `haslam-pst:*`; locked or unidentified copper refuses), writes the poses, reroutes all trees (`wire.route`, grid 0.1 mm for wire policy, else 0.05 mm) |
+| `Experiments.retain` | writes only the moved footprint blocks (`write_retained`), keeps existing copper |
+| `Experiments.followup` | after `"loop regression"` on a pose that cleared one of its own overloads: one `extend` (link) per other overloaded two-terminal net, ranked by `max(quote_W, L_nH, R_mohm)` ratio `> 1` |
+| `return_corridor.residuals` (joint) | after `"no finite coupled estimate"` that cleared an overload without adding one: `joint` children with strategy `reuse_area` (any hull shape, area gate still applies) then `move_stubs` (`releasable` single-land stubs rerouted at ≥ old width on their surface, no vias) |
 
-A provisional pose or one-link extension can resolve a stressed path
-without a finite coupled estimate. Only after the incumbent comparison
-has checked loads, loop metrics and path regressions, try finishing
-other overloaded terminal pairs on this geometry. This is explicitly
-diagnostic when the thermal boundary itself cannot support the load.
-A joint child cannot propose another generation. It has to beat the
-accepted parent and pass fresh evaluation to enter the search.
+Children compare against the incumbent and never spawn further children.
 
-The first sibling permits a different hull shape under the same measured
-area cap. The second reserves the original hull and makes single-pad
-surface stubs negotiable during launch. Protect rails, stressed nets,
-trees with vias, locked copper and non-port pours. Only actual clashes
-create reroute obligations. Remove obsolete landing disks and regenerate
-each displaced port at least as wide on its original surface without
-adding vias. Discard the private attempt on failure. Never transfer its
-geometry or thermal response into the accepted state.
+## Cooling bound: cooling.diagnose
 
-Rebuild the thermal scene after every edit. The fine solve cache is
-scoped to a single refinement with a fixed plan and immutable trial
-paths. A new load or target requires a new refinement. Missing rail
-currents still require resolution outside this experiment. A successful
-local screen does not establish host escape, assembly or cooling.
+With pose feedback, `feedback["cooling"] = cooling.diagnose(heat.plan)` (whole-board, priced packages, two faces,
+no sink). Package `W, s = dW/dT, R` (junction to board):
 
-### Planner interoperability
-
-feedback.search accepts either options_for(pair) for corridor generators
-or planner(pair, cells) for direct electrical proposals. Direct neck,
-pose and via payloads are recorded without inferring a spread layer.
-When foreign losses justify a tighter profile, retry_profile consumes
-a new attempt against the same incumbent. The driver must dispatch the
-chosen planner's payload type. Pending obligations reject a result before
-comparison. Confirmation returns a rejection string or None and the
-stage driver records fine_before and fine_after on a completed check.
-
-## Host experiments
-
-Keep both switches off for stock comparisons. Use a fresh destination
-and source for each de novo experiment. Elastic expects an unplaced
-input. On a reroutable benchmark with no protected routes, use
-tools/research/elastic/stage_host_input.py SOURCE NEW_DIRECTORY to
-make a separate copy without prior tracks and vias. The project, rules,
-intent and zones are preserved. Inspect any placement-dependent pours.
-Never use this preparation for an incremental edit.
-
-* HASLAM_PHYSICAL_PAD_BONDS=1 requires a shared copper path before
-  combining repeated pin numbers during planning. Test shared layers,
-  actual module bonds and package instructions before enabling broadly.
-* HASLAM_STAGE_WIDTHS=1 reuses declared output and phase scenarios on
-  the original circuit even when the picker releases a module. Compute
-  a hypothetical section on the thinner outer layer to size the trunk.
-  Preserve a higher existing target and respect policy width ceilings.
-  Shared or unidentified sources remain unresolved. Inspect design
-  notes for these conflicts. DC pad flows and thermal sources do not
-  change. The terminal neck may still be narrow.
-
-Run the same fixed-outline seeds with both switches off, physical bonds
-alone and both enabled. Compare fresh DRC, stage retention, pad coverage,
-return cuts, independent export and return stress, loop quotes and
-coupled board heat on each surviving board. A host connectivity pass
-must not certify a stage interface or override an incomplete audit.
-
-## Shared obstructions and stationary controls
-
-The optional --pose-feedback modes paired, paired-blind and paired-stationary
-share the joint feedback policy. Use identical seed geometry, loads, rules,
-step count and exposure across the three modes. Also keep the joint control.
-Unchanged defaults apply without these modes.
-
-The paired proposal requires two different nets on the same layer whose
-candidate trunks meet the same movable pad field. Each supporting plane
-gives an outward normal and a displacement deficit. Project the origin onto
-their intersection separately for each movable part. In two dimensions
-the optimum is at the origin, one plane or an intersection of two planes.
-Try the full step and four successive halvings. A movable neighbor can
-follow a blocked translation. Never move the source of either ray. Check
-courtyards, pad rules, both thin entrances, trunk spacing and actual width
-recovery before ranking. This is a local linear approximation. Inconsistent
-constraints may still have a solution with different rays.
-
-Call corridor_forces.propose with paired=True and the current refill. The
-Paired subtype includes companion, sweeps and return_overlap_mm2. Rank the
-smaller fractional gain against travel, part count and projected overlap
-with the return fill. The predicted overlap is a local area estimate. It
-does not predict where the new fill will spread or how much current flows
-there. A missing fill supplies no ranking information. Control arms clear
-the projected sweep estimates when changing the proposed transforms.
-
-Every trial still rebuilds the actual copper. After stamping design currents
-on the refill, require both targeted paired launches to be accessible even
-when other overloaded paths keep the stage provisional. Preserve every
-previously accessible exit. Inspect blocked_after and return_zones in the
-feedback history. Added fill elsewhere cannot offset a local removal.
-Keep unresolved stages in diagnostics only. Review displaced returns
-separately even when loop loss and stressed exits improve.
-
-For independent review, supply pose_review.compare with stationary and moved
-triples of (board, fills, module) from fresh, geometry-checked replays,
-the unchanged thermal package plan, cell list and named signed pin drives.
-Use audit=neighbor.audit from Stage 03 J103-9c83 and explicit path_limit_K
-and board_limit_K. Each drive exercises one supply/return pair with matching
-positive currents on both rails. Physical contacts, loads, stack and cell
-identities must match. Use the same source and material data. Check duty,
-pad functions and operating facts before constructing the scenarios.
-Repeated logical pad numbers need an independent contact model. The
-default grid pairs are (0.125, 0.175) and (0.0625, 0.125) mm for sheet
-and package solves. Inspect achieved pitches. Thermal estimates use the
-operating plan and exclude any additional hypothetical pulse heating.
-
-This separate audit returns retain_control on adverse evidence. Exceptions
-and missing inputs also require keeping the control for further research.
-A favorable audit does not certify an isolated stage or authorize a host
-change. The ordinary search never imports the peer module. Do not promote
-a winning local move without the stationary comparison, return review,
-complete host and assembly checks.
-
-Inspect sheet_nodes for every state and rail on both arms. Counts record
-coarse and fine nodes per requested pitch. A stalled inner refinement or
-a finer request that fails to increase the fine count blocks comparison.
-Increasing counts alone do not establish convergence or exact pitch.
-
-## Keep the root and compare exit alternatives
-
-The diagnostic adapters are opt-in. Pass the original pre-feedback root,
-the stationary rebuild and any pose winners separately. Replacing a root
-before attempting an exit change can erase feasible alternatives.
-
-For a single unrotated two-land proposal, pose_contacts.offsets samples
-positive motion along the displacement and signed perpendicular motion in
-units of that displacement. Recheck actual obstruction relief independently.
-Use pose_contacts.sweep with explicit anchors mapping each net to a fixed
-(footprint UUID, pad UUID), a contact specific resistance in ohm mm², probe
-current in A, distinct sheet pitches in mm and explicit assembly permissions.
-The adapters accept peer callables so other branches are optional.
-
-~~~python
-from haslam.stage import contact_sheet, port_moves, port_pose, pose_contacts
-
-shifts = pose_contacts.offsets(proposal, [.5, 1, 1.5], [-1, 0, 1])
-reviews = [
-    pose_contacts.sweep(
-        board, fills, moving, fixed, shifts, permissions=policy,
-        amps=probe_A, specific=rho, pitches=[.35, .2, .125],
-        translations=port_pose.translations, sheet=contact_sheet.ContactSheet,
-        bank=port_moves.SiteBank, rank=port_moves.rank_poses)
-    for fixed, rho in reference_cases
-]
-order = pose_contacts.consensus(reviews)
-~~~
-
-Use identical foil, moving part, offsets, drive magnitude and rules in each
-review. Each case is a two-terminal, single-layer probe per rail and the
-sum is a loop proxy. The screen excludes parallel paths through other layers
-and vias, transient impedances and additional loads. It requires intact
-pours under the complete contacts. If unavailable, retain the root and use
-ordinary rebuilds. Refill in KiCad. Any material change to tracks, holes
-or pours invalidates that model. Always re-evaluate the full copper.
-
-### Reopen after stamping loads
-
-After stage_capacity.annotate, use pose_contacts.exit_options(path, exits,
-fills, drivers). Supply verified powered pin names per net as sets from the
-appropriate stress cases. An empty mapping enables tree options only.
-For each label and option dictionary start with a **fresh disposable copy**
-of the same isolated source with rule sidecars. Use
-pose_contacts.reprice_exits(copy_path, cells, full, checks, exits, **options).
-The returned board, fills and new exits describe a trial. Local mode uses
-the normal outside-copper end condition. Perimeter mode extends routes to a
-common rectangle. The source option starts at the driven pads. Discard a
-failed copy, including after exceptions. No source file is rolled back.
-Never pass the original board as the copy.
-
-Recheck the contract, clearance, opens, assembly, loop, simultaneous heat
-and independent path limits. Export a fresh module with its new exits,
-annotate it again and retain all measured errors. With the optional Stage 07
-solver, pose_review.compare accepts exact_pitch=True. Increasing nodes are
-necessary evidence for mesh refinement. pose_review.refill_changes accepts
-audit=copper_reserve.audit with a declared set of intended (net, layer)
-pairs. Inspect every removal and off-target addition. Electrical models
-must be recomputed even for allowed additions.
-
-With tools/research/elastic on PYTHONPATH call stage_exit_trials.compare(
-prepared_board, modules, index, variants, seed=seed). Prepare a de novo
-Elastic input with stage_host_input.prepare only where all old routing is
-replaceable. Use modules from one matched source and identical operating
-facts. The caller checks file fingerprints and fixes all engine settings.
-Variants maps labels to complete replacement modules for one stage. The
-release arm frees just that stage. Scores include placement violations,
-predicted unrouted connections, overflow and thermal proxies, alongside
-deltas against the unchanged root and release. Failed imports stay visible.
-These scores cannot certify a routed assembly.
+- Local limit: `R·s ≥ 1` → `junction_feedback_limit`.
+- Stability: `G = 2·h·A` must exceed `Σ s/(1 − R·s)` → else `unstable_even_with_ideal_spreading`.
+- Heat floor: `Σ W/(1 − R·s) ≤ goal·G`, `goal = DT_MAX_K` (10 K) → else `insufficient_surface_cooling`.
+- Otherwise `not_ruled_out`; `verified` is always `false`. A sink in the plan returns `requires_sink_model`.

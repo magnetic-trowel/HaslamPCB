@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Optional signed copper impedance for comparing congestion-driven poses."""
 from dataclasses import dataclass
