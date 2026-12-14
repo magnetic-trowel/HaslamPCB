@@ -11,6 +11,8 @@ Keys: datasheet layout guidelines, layout intent, proxy rules, decap distance, C
 Before layout, adapt the [power policy examples](../../../tools/research/llm-design/synth/examples/usb-led/README.md).
 Choose cost or efficiency and specify current paths, AC frequency, parallel vias, plane stitching and via-in-pad permissions.
 
+A buck's electrical envelope (`d.converter(..., electrical=...)`, [fields](intent-file-fields.md)) is facts too: source impedance and effective capacitance from the datasheet or requirements, cited per case. Leave it out when they are unknown.
+
 Complete the [exposed-pad PDF review](../architecture/stage-connectivity.md#package-review-before-layout) before handoff. Treat pad nets, soldering requirements and authorized hole treatments as hard constraints.
 
 ## 1. The rule
