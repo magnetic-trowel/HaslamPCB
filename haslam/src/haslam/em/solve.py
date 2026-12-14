@@ -82,8 +82,109 @@ try:
                 for k in range(P):
                     Y[i, k] += a * X[c, k]
         return Y
+
+    @numba.njit(cache=True)
+    def _block_nodes(ea, eb):
+        """Per block (rows of ea, eb: its branches' end nodes, -1 grounded): its distinct nodes, ascending, padded
+        with -1, and each branch end's position among them (-1 grounded)."""
+        nb, k = ea.shape
+        nodes = -np.ones((nb, 2 * k), np.int64)
+        la = -np.ones((nb, k), np.int64)
+        lb = -np.ones((nb, k), np.int64)
+        for b in range(nb):
+            buf = np.empty(2 * k, np.int64)
+            m = 0
+            for e in range(k):
+                for v in (ea[b, e], eb[b, e]):
+                    if v >= 0:
+                        buf[m] = v
+                        m += 1
+            u = np.unique(buf[:m])
+            nodes[b, :u.size] = u
+            for e in range(k):
+                if ea[b, e] >= 0:
+                    la[b, e] = np.searchsorted(u, ea[b, e])
+                if eb[b, e] >= 0:
+                    lb[b, e] = np.searchsorted(u, eb[b, e])
+        return nodes, la, lb
+
+    @numba.njit(cache=True)
+    def _pattern_keys(nodes, n):
+        """row * n + col of every node pair that shares a block (the Schur complement's structure)."""
+        nb, w = nodes.shape
+        cnt = 0
+        for b in range(nb):
+            m = 0
+            while m < w and nodes[b, m] >= 0:
+                m += 1
+            cnt += m * m
+        out = np.empty(cnt, np.int64)
+        c = 0
+        for b in range(nb):
+            m = 0
+            while m < w and nodes[b, m] >= 0:
+                m += 1
+            for p in range(m):
+                for q in range(m):
+                    out[c] = nodes[b, p] * n + nodes[b, q]
+                    c += 1
+        return out
+
+    @numba.njit(cache=True)
+    def _scatter_schur(Bi, nodes, la, lb, indptr, indices, data):
+        """data += D_b^T Bi_b D_b over the blocks b, on the Schur complement's CSR structure (indptr, indices)."""
+        nb, k, _ = Bi.shape
+        w = nodes.shape[1]
+        S = np.zeros((w, w), np.complex128)
+        for b in range(nb):
+            S[:] = 0
+            for e in range(k):
+                for g in range(k):
+                    v = Bi[b, e, g]
+                    if la[b, e] >= 0:
+                        if la[b, g] >= 0:
+                            S[la[b, e], la[b, g]] += v
+                        if lb[b, g] >= 0:
+                            S[la[b, e], lb[b, g]] -= v
+                    if lb[b, e] >= 0:
+                        if la[b, g] >= 0:
+                            S[lb[b, e], la[b, g]] -= v
+                        if lb[b, g] >= 0:
+                            S[lb[b, e], lb[b, g]] += v
+            m = 0
+            while m < w and nodes[b, m] >= 0:
+                m += 1
+            for p in range(m):
+                r = nodes[b, p]
+                lo, hi = indptr[r], indptr[r + 1]
+                for q in range(m):
+                    c = nodes[b, q]
+                    # binary search of column c in row r
+                    a, z = lo, hi
+                    while a < z:
+                        h = (a + z) // 2
+                        if indices[h] < c:
+                            a = h + 1
+                        else:
+                            z = h
+                    data[a] += S[p, q]
+
+    @numba.njit(parallel=True, cache=True)
+    def _block_apply(Bi, gi, X):
+        """Y[gi[b]] = Bi[b] X[gi[b]] for every block b (X: (n, P)); the blocks' rows are disjoint."""
+        nb, k, _ = Bi.shape
+        P = X.shape[1]
+        Y = np.zeros((nb, k, P), np.complex128)
+        for b in numba.prange(nb):
+            for e in range(k):
+                for g in range(k):
+                    v = Bi[b, e, g]
+                    j = gi[b, g]
+                    for c in range(P):
+                        Y[b, e, c] += v * X[j, c]
+        return Y
 except ImportError:                                   # pragma: no cover
-    _csr_mm = None
+    _csr_mm = _block_apply = None
 
     def _multiply_kernels(Kh, pair, X):
         Y = np.empty_like(X)
@@ -356,6 +457,93 @@ class NodeAMG:
         return np.stack([self._solve1(np.ascontiguousarray(b[:, c])) for c in range(b.shape[1])], axis=1)
 
 
+class BlockInverse:
+    """A block-diagonal matrix (the preconditioner's Zn^-1) kept as its dense blocks: groups of (rows (nb, k), blocks
+    (nb, k, k)), every row in at most one block. 16 bytes per entry, against 20 in CSR (and 32 per entry, several
+    times over, while a CSR is assembled from coordinates)."""
+
+    def __init__(self, groups, n):
+        self.groups = groups
+        self.n = n
+        self.shape = (n, n)
+        self.dtype = np.dtype(np.complex128)
+
+    @property
+    def nbytes(self):
+        return sum(g.nbytes + B.nbytes for g, B in self.groups)
+
+    @property
+    def nnz(self):
+        return sum(B.size for _, B in self.groups)
+
+    def __matmul__(self, X):
+        X = np.asarray(X)
+        one = X.ndim == 1
+        X2 = np.ascontiguousarray(X[:, None] if one else X, dtype=np.complex128)
+        Y = np.zeros(X2.shape, np.complex128)
+        for gi, Bi in self.groups:
+            if gi.shape[1] == 1:
+                Y[gi[:, 0]] = Bi[:, 0, 0, None] * X2[gi[:, 0]]
+            elif _block_apply is not None:
+                Y[gi] = _block_apply(Bi, gi, X2)
+            else:
+                Y[gi] = np.matmul(Bi, X2[gi])
+        return Y[:, 0] if one else Y
+
+    def tocsr(self):
+        rows = [np.repeat(g, g.shape[1], axis=1).ravel() for g, _ in self.groups]
+        cols = [np.tile(g, (1, g.shape[1])).ravel() for g, _ in self.groups]
+        vals = [B.ravel() for _, B in self.groups]
+        return sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=self.shape)
+
+    def toarray(self):
+        return self.tocsr().toarray()
+
+    def schur(self, br_a, br_b, free_idx, nfree, cache=None, key=None):
+        """D^T Zn^-1 D (CSR, nfree x nfree) for the incidence D of branches (br_a -> br_b) on the free nodes
+        (free_idx; -1: grounded): each block's local D_b^T B_b D_b added on the node pairs that share a block. The
+        structure (which pairs) depends only on the network: kept on `cache` (the Network) under `key` for the next
+        frequency."""
+        if _block_apply is None:
+            D = sp.csr_matrix(self._incidence(br_a, br_b, free_idx, nfree))
+            return (D.T @ self.tocsr() @ D).tocsr()
+        st = getattr(cache, "_solve_cache", {}).get(key) if cache is not None else None
+        if st is None:
+            loc = []
+            for gi, _ in self.groups:
+                loc.append(_block_nodes(free_idx[br_a[gi]], free_idx[br_b[gi]]))
+            keys = np.zeros(0, np.int64)
+            for nodes, _, _ in loc:                  # group by group: the temporaries of one group's pairs at a time
+                keys = np.concatenate([keys, _pattern_keys(nodes, nfree)])
+                keys.sort()
+                keys = keys[np.r_[True, keys[1:] != keys[:-1]]]
+            rows = keys // nfree
+            indices = (keys - rows * nfree).astype(np.int32 if nfree < 2 ** 31 else np.int64)
+            del keys
+            indptr = np.zeros(nfree + 1, np.int64)
+            np.cumsum(np.bincount(rows, minlength=nfree), out=indptr[1:])
+            del rows
+            st = (loc, indptr, indices)
+            if cache is not None:
+                if not hasattr(cache, "_solve_cache"):
+                    cache._solve_cache = {}
+                cache._solve_cache[key] = st
+        loc, indptr, indices = st
+        data = np.zeros(len(indices), np.complex128)
+        for (gi, Bi), (nodes, la, lb) in zip(self.groups, loc):
+            _scatter_schur(Bi, nodes, la, lb, indptr, indices, data)
+        return sp.csr_matrix((data, indices, indptr), shape=(nfree, nfree))
+
+    @staticmethod
+    def _incidence(br_a, br_b, free_idx, nfree):
+        n = len(br_a)
+        rows = np.concatenate([np.arange(n), np.arange(n)])
+        cols = np.concatenate([free_idx[br_a], free_idx[br_b]])
+        vals = np.concatenate([np.ones(n), -np.ones(n)])
+        k = cols >= 0
+        return sp.coo_matrix((vals[k], (rows[k], cols[k])), shape=(n, nfree))
+
+
 class System:
     """The saddle-point system of one frequency, its preconditioner and its solves."""
 
@@ -409,9 +597,12 @@ class System:
 
     def _precond(self, patch=None):
         """Zn: R + jw (zero-offset blocks of L_p) per bar stack of patch x patch cells (PATCH; a smaller patch takes the
-        centre of the Operator's (2 PATCH - 1)^2 near tables); vias and parts diagonal."""
+        centre of the Operator's (2 PATCH - 1)^2 near tables); vias and parts diagonal. Zn^-1 is kept as its dense
+        blocks (BlockInverse) and the node system Sn = D^T Zn^-1 D is assembled from them block by block: a sparse
+        matrix of Zn^-1 and the products D^T Zn^-1 D held 5-6 kB per node at once (more than the factor below 1M
+        nodes), the blocks hold 16 bytes per entry."""
         net, op, w = self.net, self.op, self.w
-        rows, cols, vals = [], [], []
+        groups = []
         C0 = {}
         b = patch or PATCH
         cut = PATCH - b                             # the near tables' rows and columns outside a smaller patch
@@ -434,23 +625,26 @@ class System:
             for size in np.unique(sizes):
                 grp = starts[sizes == size]
                 idx = order[grp[:, None] + np.arange(size)[None]]          # (nb, size) filament indices
-                ss, jj, ii = f["s"][idx], f["j"][idx], f["i"][idx]
-                dj = jj[:, None, :] - jj[:, :, None] + b - 1
-                di = ii[:, None, :] - ii[:, :, None] + b - 1
-                B = 1j * w * C0[o][ss[:, :, None], ss[:, None, :], dj, di]
-                B[:, np.arange(size), np.arange(size)] += self.zdiag[a0 + idx]
-                if net.Lc_off is not None:          # a narrow bar's correction between its stack's filaments
-                    ll = net.layer_of_sub[ss]
-                    stack = ((ll[:, :, None] == ll[:, None, :]) & (jj[:, :, None] == jj[:, None, :])
-                             & (ii[:, :, None] == ii[:, None, :]))
-                    stack[:, np.arange(size), np.arange(size)] = False
-                    B += 1j * w * stack * f["Lc"][idx][:, :, None]
-                Bi = np.linalg.inv(B * self.kap)
+                Bi = np.empty((len(grp), size, size), np.complex128)
+                # in pieces of at most n_br entries: the index and value temporaries of one piece then weigh a few
+                # branch vectors, not several times the blocks themselves
+                step = max(1, net.n_br // (size * size))
+                for c0 in range(0, len(grp), step):
+                    ix = idx[c0:c0 + step]
+                    ss, jj, ii = f["s"][ix], f["j"][ix], f["i"][ix]
+                    dj = jj[:, None, :] - jj[:, :, None] + b - 1
+                    di = ii[:, None, :] - ii[:, :, None] + b - 1
+                    B = 1j * w * C0[o][ss[:, :, None], ss[:, None, :], dj, di]
+                    B[:, np.arange(size), np.arange(size)] += self.zdiag[a0 + ix]
+                    if net.Lc_off is not None:          # a narrow bar's correction between its stack's filaments
+                        ll = net.layer_of_sub[ss]
+                        stack = ((ll[:, :, None] == ll[:, None, :]) & (jj[:, :, None] == jj[:, None, :])
+                                 & (ii[:, :, None] == ii[:, None, :]))
+                        stack[:, np.arange(size), np.arange(size)] = False
+                        B += 1j * w * stack * f["Lc"][ix][:, :, None]
+                    Bi[c0:c0 + step] = np.linalg.inv(B * self.kap)
                 dense += int(grp.shape[0]) * int(size) ** 3
-                gi = a0 + idx
-                rows.append(np.repeat(gi, size, axis=1).ravel())
-                cols.append(np.tile(gi, (1, size)).ravel())
-                vals.append(Bi.ravel())
+                groups.append((a0 + idx, Bi))
         for o in ("v", "l"):
             lo = net.off[o]
             hi = net.off["l"] if o == "v" else net.n_br
@@ -458,15 +652,15 @@ class System:
                 d = self.zdiag[lo:hi].copy()
                 if o == "v":
                     d = d + 1j * w * np.diag(op.Lv)
-                rows.append(np.arange(lo, hi)), cols.append(np.arange(lo, hi)), vals.append(1 / (self.kap * d))
-        self.Zn_inv = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
-                                    shape=(net.n_br, net.n_br))
+                groups.append((np.arange(lo, hi)[:, None], (1 / (self.kap * d))[:, None, None]))
+        self.Zn_inv = BlockInverse(groups, net.n_br)
         budget.charge("em_precond", dense)          # units: (block size)^3 per PATCH block inverted
-        Sn = (self.DT @ self.Zn_inv @ self.D).tocsc()
+        Sn = self.Zn_inv.schur(net.br_a, net.br_b, self.free_idx, self.nfree, cache=net, key=("schur", b))
         t = time.time()
         # Sn is structurally symmetric: a symmetric ordering with diagonal pivots (threshold 0.1) fills
         # 2.9x less than COLAMD, factors 4-6x and solves ~2x faster at equal residuals
-        self.lu = NodeAMG(Sn, TOL) if NODE_SOLVER.get() == "amg" else splu_node_system(Sn)
+        self.lu = NodeAMG(Sn, TOL) if NODE_SOLVER.get() == "amg" else splu_node_system(Sn.tocsc())
+        del Sn
         self.t_factor = time.time() - t
         # units: L.nnz + U.nnz of the Schur complement's LU, as calibrated (ordering.fill reads lu.nnz, a different count)
         budget.charge("em_factor", getattr(self.lu, "nnz", None) or self.lu.L.nnz + self.lu.U.nnz)
@@ -475,7 +669,7 @@ class System:
     def nbytes(self):
         """Memory of the frequency's own arrays: the factor, Zn^-1 and the branch diagonal."""
         sp_ = lambda M: M.data.nbytes + M.indices.nbytes + M.indptr.nbytes
-        return sp_(self.lu.L) + sp_(self.lu.U) + sp_(self.Zn_inv) + self.zdiag.nbytes
+        return sp_(self.lu.L) + sp_(self.lu.U) + self.Zn_inv.nbytes + self.zdiag.nbytes
 
     def matvec(self, u):
         nb = self.net.n_br
@@ -498,8 +692,8 @@ class System:
         nb = self.net.n_br
         r1, r2 = r[:nb], r[nb:]
         D, DT = self._incidence()
-        b = self.lu.solve(np.ascontiguousarray(-r2 - spmm(DT, spmm(self.Zn_inv, r1))))
-        a = spmm(self.Zn_inv, r1 + spmm(D, b))
+        b = self.lu.solve(np.ascontiguousarray(-r2 - spmm(DT, self.Zn_inv @ r1)))
+        a = self.Zn_inv @ (r1 + spmm(D, b))
         return np.concatenate([a, b])
 
     def _incidence(self):

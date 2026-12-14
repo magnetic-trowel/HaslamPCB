@@ -203,7 +203,13 @@ def wrap(obj, name, lab, after=None):
 
 
 def install(ES, HL=None, EV=None):
-    ES.System._precond = _precond
+    if hasattr(ES, "BlockInverse"):
+        wrap(ES.System, "_precond", "precond")
+        wrap(ES.BlockInverse, "schur", "sn")
+        wrap(ES, "splu_node_system", "factor")
+        wrap(ES.NodeAMG, "__init__", "factor")
+    else:
+        ES.System._precond = _precond
     s_init = ES.System.__init__
 
     def sys_init(self, op, f):
