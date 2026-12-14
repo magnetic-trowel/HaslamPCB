@@ -138,8 +138,7 @@ def test_export_load_preserves_current_and_package_limits():
 
 
 def test_hosted_front_excludes_incomplete_and_uses_worst_seed(tmp_path, monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools"/"research"/"elastic"))
-    import stage_builder as sb
+    from haslam.stage import hosted
     from haslam.board import kicad_file
     from haslam.stage import assembly
     from haslam.route import drc
@@ -164,7 +163,7 @@ def test_hosted_front_excludes_incomplete_and_uses_worst_seed(tmp_path, monkeypa
     def audit(path,mods):
         return dict(load=dict(metrics={"loss_W":1.},gaps=[],pulses=[{}],frequency_Hz=10.))
     choices={k:[dict(name=k,cells=["x"])]for k in ("ok","failed")}
-    result=sb.hosted_front("parent",choices,[0,1],tmp_path/"bench",cases={"load":dict(frequency_Hz=10.)},
+    result=hosted.hosted_front("parent",choices,[0,1],tmp_path/"bench",cases={"load":dict(frequency_Hz=10.)},
         extraction=dict(pitches=[.2,.1],cells=["x"]),objectives=["rise_K","ac_W","loss_W"],
         limits={},max_relative=.01,audit_loads=audit,route=route)
     assert result["frontier"]==["ok"]

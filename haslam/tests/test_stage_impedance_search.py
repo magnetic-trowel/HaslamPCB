@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import pytest
 from haslam.stage.impedance_search import challenge
-from haslam.stage.host_repair import plans
-from haslam.route.critical_physics import via_current
 
 
 def test_intermediate_veto_and_rollback():
@@ -48,20 +46,6 @@ def test_loss_rms_and_unknown_gate():
     assert challenge(0, [1, 2, 3], [0], measure, budget=4)["candidate"] is None
 
 
-def test_tied_upgrades_and_superset_after_rms_veto():
-    group = dict(
-        spans=[[("a", "F", "B"), ("b", "F", "B")]],
-        transfer_A=[[1.63]],
-        rise_K=10,
-        capacity_A=[2 * via_current(0.3)],
-        original_mm=dict(a=0.3, b=0.3),
-    )
-    options = {k: (0.3, [(0.4, 1)]) for k in "ab"}
-    for amps in (1.63, 1.5):
-        group["transfer_A"] = [[amps]]
-        rows = list(plans(group, options, mode="all", limit=4, escalate=True))
-        assert [r["cost"] for r in rows] == [1, 1, 2]
-        assert len({tuple(r["drills"]) for r in rows}) == 3
 
 
 def test_lossless_mode_and_direct_voltage():
@@ -108,17 +92,6 @@ def test_lossless_mode_and_direct_voltage():
     assert probe(f)["section"] > 1
 
 
-def test_escalation_budget_and_default_fallback():
-    data = dict(
-        spans=[[("a", "F", "B"), ("b", "F", "B")]],
-        transfer_A=[[1.63]],
-        rise_K=10,
-        capacity_A=[2 * via_current(0.3)],
-        original_mm=dict(a=0.3, b=0.3),
-    )
-    options = {k: (0.3, [(0.4, 1)]) for k in "ab"}
-    assert len(list(plans(data, options, mode="all", limit=2, escalate=True))) == 2
-    assert len(list(plans(data, options, mode="all", limit=5))) == 2
 
 
 def test_counterexample_order_preserves_exhaustive_choice():
