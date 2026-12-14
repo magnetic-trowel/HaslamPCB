@@ -134,9 +134,11 @@ DEFAULTS = dict(
                               # evaluator's DC plan's (haslam.excite.dc.planned_injections, per net, typical point;
                               # class priors marked assumed), and tracks grow in order of the watts each saves per
                               # mm2 of copper (I^2 R_s / (w w')). False: operating facts only (as before)
-    pour_stranded=True,       # test switch: a rail the DC plan loads whose own (inherited) pour no longer reaches
-                              # every loaded pad gets vector copper written as zones along its routed copper,
-                              # whatever its current (stranded_rails). False: off
+    pour_rails="loaded",      # rails grown as pours (vector copper written as zones along their routed copper,
+                              # their tracks widened too as the fallback where a pour piece is not kept), no current
+                              # threshold: "loaded" every rail the DC plan loads (source and a load) whose own pour
+                              # does not already join them in one piece; "stranded" only rails with an inherited
+                              # pour that no longer does (test switch); "off" none (test switch)
 )
 
 VICTIM_ROLES = ("clock", "high_speed", "analog", "rf")
@@ -908,7 +910,7 @@ class PowerCopper:
         za = self.o.get("zone_above_a")
         self.zone_nets = ({n for n in self.power | self.ground if self.current.get(n, 0.0) > float(za)}
                           if za is not None else set())
-        self.stranded = self.stranded_rails() if self.o.get("pour_stranded", True) else {}
+        self.stranded = self.pour_rails(str(self.o.get("pour_rails") or "off"))
         self.zone_nets |= set(self.stranded)
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
@@ -966,7 +968,7 @@ class PowerCopper:
                     amps[n] = amps.get(n, 0.0) + float(a)
                 known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
         for n, a in amps.items():
-            if n not in self.current and a > 0:
+            if self.current.get(n, 0.0) <= 0 < a:     # no stated or rated current (a return given 0 A)
                 self.current[n] = a
                 self.current_src[n] = "plan" if known.get(n) else "plan (assumed)"
 
@@ -1000,7 +1002,17 @@ class PowerCopper:
             out.update(st.get("by_uuid") or {})
         return out
 
-    def stranded_rails(self):
+    def pour_rails(self, mode):
+        """{net: [loaded pads its own pour misses]}: the rails grown as pours (pour_rails setting). "loaded": every
+        rail the DC plan loads that no pour of its own already carries (stranded_rails with poured_only=False);
+        "stranded": only rails with an inherited pour that no longer spans their loads; otherwise none."""
+        if mode == "loaded":
+            return self.stranded_rails(poured_only=False)
+        if mode == "stranded":
+            return self.stranded_rails()
+        return {}
+
+    def stranded_rails(self, poured_only=True):
         """{net: [loaded pads its pour misses]}: the rails the DC plan loads that have a zone of their own on the
         input (a pour the board's designer drew) whose fill does not join every loaded pad in one piece. After
         re-placement such a pour no longer spans its source and loads (the parts moved, the zone did not), and the
@@ -1011,7 +1023,7 @@ class PowerCopper:
             return {}
         poured = {z.net for z in getattr(self.board, "zones", []) or []
                   if z.net and not str(getattr(z, "name", "") or "").startswith("haslam-")}
-        nets = (self.power & poured) - self.switch
+        nets = ((self.power & poured) if poured_only else set(self.power)) - self.switch
         if not nets:
             return {}
         out = {}
@@ -2315,7 +2327,13 @@ class PowerCopper:
         if self.o.get("optimization") is not None:
             from .copper_opt import optimize
             self.optimized = optimize(self, self.o["optimization"])
-            self.zone_nets -= self.optimized
+            # an optimized net takes no zone_above_a pour. Under the automatic policy (objective efficiency, no copper
+            # or via price: free room costs nothing) a rail grown as a pour (pour_rails) keeps its pour: it seeds from
+            # the live Space, so it grows from the optimized copper into the room left and only lowers the loss the
+            # search measured, and the optimized tracks stand in for the plain widening as its fallback where a pour
+            # piece is not kept. A prescribed policy prices copper itself, so it alone decides that net's copper
+            keep = set(self.stranded) if self.o["optimization"].get("auto") else set()
+            self.zone_nets -= self.optimized - keep
         if self.o.get("mode") == "vector":
             if self.optimized:
                 remaining = (self.power | self.ground) - set(self.quiet_nets()) - self.optimized

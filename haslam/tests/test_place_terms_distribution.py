@@ -202,3 +202,19 @@ def test_a_zone_that_no_longer_spans_its_loads_does_not_carry_the_rail():
     flows = {"+5V": {"U1.1": 0.5, "C1.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
     assert spanning_zones(board, zones, flows) == {"+5V"}      # VIN's load moved off its pour
     assert spanning_zones(board, zones, {}) == {"+5V", "VIN"}  # no plan: as before, every zoned net is skipped
+
+
+def test_a_whole_board_pour_carries_loads_staged_off_the_board():
+    """A place task stages its movable parts off the board: their pads have no board pose yet, so a pour carries them
+    only if it covers the whole board (less the copper-to-edge clearance); a partial pour does not."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box
+    from haslam.physics.distribution import spanning_zones
+    pad = lambda n, x, y: NS(number=n, x=x, y=y)
+    board = NS(footprints=[NS(ref="U1", pads=[pad("1", 5.0, 5.0)]), NS(ref="U2", pads=[pad("1", 60.0, 5.0)])],
+               rules=NS(edge_clearance=0.5))
+    outline = box(0, 0, 40, 20)
+    zones = [("+3V3", "In2.Cu", box(0.3, 0.3, 39.7, 19.7)), ("VIN", "F.Cu", box(0, 0, 20, 20))]
+    flows = {"+3V3": {"U1.1": 0.5, "U2.1": -0.5}, "VIN": {"U1.1": 0.5, "U2.1": -0.5}}
+    assert spanning_zones(board, zones, flows, outline) == {"+3V3"}   # U2 lands somewhere on the board
+    assert spanning_zones(board, zones, flows) == set()               # without the outline: U2's pose as it is
