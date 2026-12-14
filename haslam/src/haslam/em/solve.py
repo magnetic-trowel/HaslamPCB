@@ -170,6 +170,41 @@ try:
                     data[a] += S[p, q]
 
     @numba.njit(parallel=True, cache=True)
+    def _inc_mm(ea, eb, X):
+        """D X for the incidence D of branches ea -> eb (free node indices, -1 grounded): X[ea] - X[eb], the terms
+        added as the CSR product adds them (to the bit)."""
+        n, P = ea.size, X.shape[1]
+        Y = np.zeros((n, P), np.complex128)
+        for k in numba.prange(n):
+            a, b = ea[k], eb[k]
+            for c in range(P):
+                y = 0j
+                if a >= 0 and (b < 0 or a < b):
+                    y += X[a, c]
+                    if b >= 0:
+                        y -= X[b, c]
+                elif b >= 0:
+                    y -= X[b, c]
+                    if a >= 0:
+                        y += X[a, c]
+                Y[k, c] = y
+        return Y
+
+    @numba.njit(cache=True)
+    def _inc_tmm(ea, eb, X, m):
+        """D^T X (m free nodes): each node's branch terms summed in branch order, as the CSR product of D^T sums them."""
+        n, P = ea.size, X.shape[1]
+        Y = np.zeros((m, P), np.complex128)
+        for k in range(n):
+            a, b = ea[k], eb[k]
+            for c in range(P):
+                if a >= 0:
+                    Y[a, c] += X[k, c]
+                if b >= 0:
+                    Y[b, c] -= X[k, c]
+        return Y
+
+    @numba.njit(parallel=True, cache=True)
     def _block_apply(Bi, gi, X):
         """Y[gi[b]] = Bi[b] X[gi[b]] for every block b (X: (n, P)); the blocks' rows are disjoint."""
         nb, k, _ = Bi.shape
@@ -184,7 +219,7 @@ try:
                         Y[b, e, c] += v * X[j, c]
         return Y
 except ImportError:                                   # pragma: no cover
-    _csr_mm = _block_apply = None
+    _csr_mm = _block_apply = _inc_mm = None
 
     def _multiply_kernels(Kh, pair, X):
         Y = np.empty_like(X)
@@ -575,13 +610,10 @@ class System:
         self.free_idx = -np.ones(net.n_nodes, np.int64)
         self.free_idx[free] = np.arange(int(free.sum()))
         self.nfree = int(free.sum())
-        a, b = net.br_a, net.br_b
-        rows = np.concatenate([np.arange(net.n_br), np.arange(net.n_br)])
-        cols = np.concatenate([self.free_idx[a], self.free_idx[b]])
-        vals = np.concatenate([np.ones(net.n_br), -np.ones(net.n_br)])
-        k = cols >= 0
-        self.D = sp.csr_matrix((vals[k], (rows[k], cols[k])), shape=(net.n_br, self.nfree))
-        self.DT = self.D.T.tocsr()
+        # the incidence D (branch -> its two free nodes, +1 / -1) as the end nodes alone: D and D^T as sparse matrices
+        # (and their complex copies for the products) took ~0.5 kB per node; D and DT are made on demand
+        it = np.int32 if self.nfree < 2 ** 31 else np.int64
+        self._ea, self._eb = self.free_idx[net.br_a].astype(it), self.free_idx[net.br_b].astype(it)
         # the preconditioner's blocks couple the filaments of PATCH x PATCH cells; where they cannot be built or factored
         # (a 121 x 91 mm cell window at 0.0625 mm, 4.5M nodes: MemoryError at 36 GB), 1 x 1 blocks keep the window at
         # its resolution: the same converged solution, its factor a third smaller, more COCG iterations (precond_patch)
@@ -675,33 +707,53 @@ class System:
         nb = self.net.n_br
         I, phi = u[:nb], u[nb:]
         zd = self.zdiag if u.ndim == 1 else self.zdiag[:, None]
-        D, DT = self._incidence()
         if self.w == 0:
             # DC: the inductive term is j 0 L I = 0 exactly (adding it changes no bit), and its FFTs are the solve's
             # largest arrays (20 GB at 8 right-hand sides on a 394 x 271 mm board at 0.25 mm)
-            top = self.kap * (zd * I) - spmm(D, phi)
+            top = self.kap * (zd * I) - self._dmul(phi)
         else:
             LI = self.op.L_apply(I)
             if self.net.Lc_off is not None:
                 LI = LI + self.net.Lc_off @ I
-            top = self.kap * (zd * I + 1j * self.w * LI) - spmm(D, phi)
-        bot = -spmm(DT, I)
+            top = self.kap * (zd * I + 1j * self.w * LI) - self._dmul(phi)
+        bot = -self._dtmul(I)
         return np.concatenate([top, bot])
 
     def psolve(self, r):
         nb = self.net.n_br
         r1, r2 = r[:nb], r[nb:]
-        D, DT = self._incidence()
-        b = self.lu.solve(np.ascontiguousarray(-r2 - spmm(DT, self.Zn_inv @ r1)))
-        a = self.Zn_inv @ (r1 + spmm(D, b))
+        b = self.lu.solve(np.ascontiguousarray(-r2 - self._dtmul(self.Zn_inv @ r1)))
+        a = self.Zn_inv @ (r1 + self._dmul(b))
         return np.concatenate([a, b])
 
-    def _incidence(self):
-        """D and D^T with complex entries, for spmm: scipy casts them so for every product with a
-        complex vector, so the products are the same to the bit (made once, on first use)."""
-        if getattr(self, "_Dc", None) is None:
-            self._Dc = (self.D.astype(np.complex128), self.DT.astype(np.complex128))
-        return self._Dc
+    @property
+    def D(self):
+        """The incidence (n_br x nfree, CSR): +1 at a branch's first node, -1 at its second (grounded nodes left out)."""
+        if getattr(self, "_D", None) is None:
+            self._D = sp.csr_matrix(BlockInverse._incidence(self.net.br_a, self.net.br_b, self.free_idx, self.nfree))
+        return self._D
+
+    @property
+    def DT(self):
+        if getattr(self, "_DT", None) is None:
+            self._DT = self.D.T.tocsr()
+        return self._DT
+
+    def _dmul(self, X):
+        """D X, complex (as scipy's product of D, cast to complex, with X)."""
+        if _inc_mm is None:
+            return spmm(self.D.astype(np.complex128), X)
+        one = X.ndim == 1
+        Y = _inc_mm(self._ea, self._eb, np.ascontiguousarray(X[:, None] if one else X, np.complex128))
+        return Y[:, 0] if one else Y
+
+    def _dtmul(self, X):
+        """D^T X, complex."""
+        if _inc_mm is None:
+            return spmm(self.DT.astype(np.complex128), X)
+        one = X.ndim == 1
+        Y = _inc_tmm(self._ea, self._eb, np.ascontiguousarray(X[:, None] if one else X, np.complex128), self.nfree)
+        return Y[:, 0] if one else Y
 
     def warm(self, prev):
         """An initial guess (n, P) from earlier solutions `prev` = list of (state) from `state_of`, mapped

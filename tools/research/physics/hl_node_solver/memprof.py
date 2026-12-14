@@ -221,7 +221,8 @@ def install(ES, HL=None, EV=None):
             s_init(self, op, f)
     ES.System.__init__ = sys_init
     wrap(ES.System, "solve_many", "cocg")
-    wrap(ES.System, "_incidence", "incidence")
+    if hasattr(ES.System, "_incidence"):
+        wrap(ES.System, "_incidence", "incidence")
     o_init = ES.Operator.__init__
 
     def op_init(self, net):
