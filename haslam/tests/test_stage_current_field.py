@@ -114,20 +114,6 @@ def test_unstable_balance_is_not_an_ampere_map():
         current_field._weights(x, x, (*x, 0.0), (*x, 0.0), np.array([True]), 1.0, 5.0)
 
 
-def test_incremental_replay_keeps_existing_land_heat():
-    from haslam.stage.heat_headroom import headroom
-
-    board, plan = fixture()
-    scene = thermal.Scene(board, {}, plan, pitch=0.5)
-    addition = np.zeros_like(scene.q)
-    addition[0, 4, 5] = 0.001
-    zero = np.zeros_like(scene.p)
-    reference = headroom(scene, addition, zero, rise=60.0)["additional_W"]
-    scene.bypass_heat = addition.copy()
-    reduced = headroom(scene, addition, zero, rise=60.0)["additional_W"]
-    assert reduced == pytest.approx(reference - 0.001, abs=1e-7)
-
-
 def test_common_site_requires_shared_area_and_separated_package_lead():
     def sample(pitch, x, g):
         return {

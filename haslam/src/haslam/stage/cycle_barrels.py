@@ -84,8 +84,8 @@ def coefficients(winding, fraction, ripple, buck, count):
     """
     import numpy as np
     moments(0., 0., 0., winding, fraction, ripple)
-    if not isinstance(count, int) or not 1 <= count <= 4096:
-        raise ValueError("invalid harmonic budget")
+    if not isinstance(count, int) or count < 1:
+        raise ValueError("invalid harmonic count")
     n = np.arange(1, count + 1)
     sign = 1 if buck else -1
 
@@ -121,11 +121,33 @@ def response(model, dc, hz):
     return currents, via
 
 
-def spectrum(export, point, net, *, count=64):
+# The harmonic series is truncated where the AC energy it leaves out (of the capacitor's and of the winding's ripple
+# current, each known in closed form) is below this share of that energy: the relative error of the heat it carries.
+SPECTRUM_TOL = 1e-3
+
+
+def harmonics(il, k, ripple, buck, *, tolerance=SPECTRUM_TOL, count=None):
+    """(first, local, omitted capacitor A², omitted winding A²): the series to `count` terms, or (count None) doubled
+    from 64 terms until the energy left out of each current is below `tolerance` of it."""
+    cap2 = il**2*k*(1-k) + k*ripple**2/12
+    wind2 = ripple**2/12
+    n = count or 64
+    while True:
+        first, local = coefficients(il, k, ripple, buck, n)
+        out_c = max(0., cap2-float((abs(local)**2).sum()))
+        out_w = max(0., wind2-float((abs(first)**2).sum()))
+        if count is not None or (out_c <= tolerance*cap2 and out_w <= tolerance*wind2):
+            return first, local, out_c, out_w
+        n *= 2
+
+
+def spectrum(export, point, net, *, count=None, tolerance=SPECTRUM_TOL):
     """Independent same-net AC replay of an unchanged, balanced host.
 
-    No cross-net or horizontal inductance. Omitted harmonics are reported
-    as source energy, not treated as a bound on local heating.
+    No cross-net or horizontal inductance. The series runs until the energy it
+    omits is below `tolerance` of each current's (harmonics), or to `count` terms
+    when given; omitted harmonics are reported as source energy, not treated as
+    a bound on local heating.
     """
     import numpy as np
     from haslam.physics import copper_sheet
@@ -163,7 +185,7 @@ def spectrum(export, point, net, *, count=64):
     il = point["output_A" if buck else "input_A"]
     k = point["input_A" if buck else "output_A"]/il
     ripple = point["ripple_pp_A"]
-    first, local = coefficients(il, k, ripple, buck, count)
+    first, local, omitted_cap, omitted_winding = harmonics(il, k, ripple, buck, tolerance=tolerance, count=count)
     square = amps**2
     heated = square.copy()
     for n, (u, v) in enumerate(zip(first, local), 1):
@@ -177,11 +199,9 @@ def spectrum(export, point, net, *, count=64):
                              harmonic_reference_W=float(heated[i]*row["resistance_ohm"]),
                              heating_equivalent_A=float(np.sqrt(heated[i])),
                              heating_utilization=float(np.sqrt(heated[i])/row["capacity_A"])))
-    cap2 = il**2*k*(1-k) + k*ripple**2/12
     return dict(verified=False, scope="truncated equal-foil vertical AC diagnostic",
-                harmonics=count, sections=sections,
-                omitted_cap_A2=max(0., cap2-float(np.vdot(local, local).real)),
-                omitted_winding_A2=max(0., ripple**2/12-float(np.vdot(first, first).real)))
+                harmonics=len(first), tolerance=None if count else tolerance, sections=sections,
+                omitted_cap_A2=omitted_cap, omitted_winding_A2=omitted_winding)
 
 
 def tag(board, fills, audit, rails):

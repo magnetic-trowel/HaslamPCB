@@ -81,7 +81,7 @@ def test_endpoint_rejections(feed):
 
 
 def floor_args():
-    dev = dict(ctrl="ic", ind="coil", rect="d", alpha=.003, ron=.06, dcr=.08, vf=.4)
+    dev = dict(ctrl="ic", ind="coil", rect="d", alpha=.003, ron=.06, ron_sync=.06, dcr=.08, vf=.4)
     op = dict(V_in=12., V_out=5., I=3., f=1e6)
     plan = dict(h=10., area=2300., ambient=25., parts={
         r: dict(source="model", W=.1) for r in ("ic", "coil", "d")})
@@ -108,6 +108,26 @@ def test_floor_is_lower_than_balanced_conduction(mode):
                 + switch*.06*(1+.003*(25-cycle.heat.R_ON_T_REF_C)) + catch*.4)
         if power >= loss:
             assert power >= r["floor_W"] - 1e-10
+
+
+@pytest.mark.parametrize("ron_sync", [.02, .06, .12])
+def test_synchronous_floor_prices_each_switch(ron_sync):
+    """Every balanced synchronous point with its own high- and low-side R_on loses at least the floor."""
+    plan, op, dev = floor_args()
+    dev.update(rect=None, ron_sync=ron_sync)
+    r = cycle_export.cooling_floor(plan, "buck", op, dev)
+    k = lambda alpha, ref: 1 + alpha*(25-ref)
+    rw = .08*k(cycle.materials.ALPHA_CU, cycle.materials.T_REF_C)
+    rh, rl = .06*k(.003, cycle.heat.R_ON_T_REF_C), ron_sync*k(.003, cycle.heat.R_ON_T_REF_C)
+    io = op["I"]
+    balanced = []
+    for d in np.linspace(op["V_out"]/op["V_in"], .999, 2001):
+        power = op["V_in"]*d*io - io*op["V_out"]
+        loss = io**2*(rw + d*rh + (1-d)*rl)
+        if power >= loss:
+            balanced.append(power)
+            assert power >= r["floor_W"] - 1e-10
+    assert balanced and min(balanced) == pytest.approx(r["floor_W"], rel=1e-2 if rh >= rl else 1)
 
 
 def test_cooling_unknowns_are_not_qualifications():

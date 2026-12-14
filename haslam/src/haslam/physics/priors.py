@@ -542,3 +542,10 @@ def cm_budget():
 
 def feed_budget():
     return Belief(WORLD['feed_budget_db'], 'dB', 'antenna feed loss budget at 2.4 GHz')
+
+
+# A discrete MOSFET's on-resistance without a datasheet value (ohm: typ, lo, hi): the median and quartiles of the verified
+# R_DS(on) of the datasheet library's discrete MOSFETs (haslam.stage.ledger.library, kind "mosfet", Dec 2026): CSD18540Q5B
+# 1.8 mOhm, CSD86330Q3D 8.8, DMP2066LSN 29, AO3415 34, AO3401A 41, DMP3098L-7 56, BSS138LT3G 3500. An integrated switch's
+# class range (haslam.excite.heat.R_ON, 30-300 mOhm) is not a discrete FET's: it sits above three quarters of these.
+R_ON_DISCRETE_OHM = (0.034, 0.0088, 0.056)

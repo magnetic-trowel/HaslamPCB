@@ -3,6 +3,7 @@
 
 from collections import defaultdict
 from copy import deepcopy
+from functools import lru_cache
 import math
 from types import SimpleNamespace
 
@@ -21,6 +22,160 @@ from . import dc_screen, escape
 from .copper import _track_geom, net_clearance
 
 
+class MissingInput(ValueError):
+    """An input the model needs that neither the facts nor the parts give (a conductive heat sink's temperature): the
+    verdict stays unresolved until the facts state it; it is never replaced by a default."""
+
+
+def assumption(subject, what, typ, lo, hi, unit, source, basis, fact):
+    """One assumed value as the brief lists them (haslam.circuit.resolve.assumptions): what the facts key `fact`
+    states."""
+    return dict(subject=subject, what=what, value=typ, unit=unit, interval=[lo, hi], source=source, basis=basis,
+                fact=fact)
+
+
+@lru_cache(maxsize=2)
+def _library(path):
+    from .ledger import library
+    return library(path)
+
+
+def _datasheet(ctx, uuid):
+    """The datasheet library's record of part `uuid` (haslam.stage.ledger), or None."""
+    from .ledger import DEFAULT_LIBRARY, datasheet_for
+    lib = _library(DEFAULT_LIBRARY)
+    return datasheet_for(ctx.text(uuid), ctx.value(uuid), lib) if lib and uuid else None
+
+
+def switch_resistance(ref, uuid, *, ctrl, facts, params, corner, ctx):
+    """(typ, lo, hi, source, basis) of one switch's own on-resistance: the facts' parts.<ref>.R_on_ohm; for a switch
+    integrated in the controller the heat band's value (its part table, else its labelled integrated-switch prior,
+    haslam.excite.heat.params) or the cell's part-table corner; for a discrete FET its datasheet (the library), its
+    part table, else the discrete-FET prior (haslam.physics.priors.R_ON_DISCRETE_OHM). Never another part's."""
+    from haslam.excite.beliefs import lookup
+    from haslam.intent.facts import interval
+    from haslam.physics.priors import R_ON_DISCRETE_OHM
+    from .ledger import ds_value
+    stated = ((facts.get("parts") or {}).get(ref) or {}).get("R_on_ohm")
+    if stated is not None:
+        t, lo, hi = interval(stated, f"facts.parts.{ref}.R_on_ohm")
+        return t, lo, hi, "intent", f"parts.{ref}.R_on_ohm (the facts)"
+    integrated = ref == ctrl
+    if integrated:
+        p = params.get(("heat:" + ref, "R_on_ohm"))
+        if p is not None:
+            return p.typ, p.lo, p.hi, p.source, p.basis
+        if corner.get("R_on_ohm"):
+            r = corner["R_on_ohm"]
+            return r, r, r, "part_table", f"{ref}'s on-resistance in the part table (the cell's ledger corner)"
+    ds = _datasheet(ctx, uuid)
+    for key in (("R_on_high_ohm", "R_ds_on_ohm", "R_on_ohm") if integrated else ("R_ds_on_ohm", "R_on_ohm")):
+        v = ds_value(ds, key)
+        if v:
+            return v[0], v[1], v[2], "datasheet", f"{key}: {v[3]}"
+    tab = lookup(ctx.text(uuid)) if uuid else {}
+    if "r_on_ohm" in tab:
+        t, lo, hi, src = tab["r_on_ohm"]
+        return t, lo, hi, "part_table", str(src)
+    if integrated:
+        lo, t, hi = heat.R_ON
+        return t, lo, hi, "prior", "integrated switch class range (haslam.excite.heat.R_ON); no datasheet value"
+    t, lo, hi = R_ON_DISCRETE_OHM
+    return t, lo, hi, "prior", ("discrete MOSFET R_DS(on): median and quartiles of the datasheet library's "
+                                "(haslam.physics.priors.R_ON_DISCRETE_OHM); no datasheet value")
+
+
+def junction_limit(ref, uuid, kind, facts, ctx):
+    """(T_j max in C, assumption row or None): the facts' parts.<ref>.T_j_max_C, else the part's datasheet (the
+    library's T_j_max_C), else the class rating of its kind (haslam.excite.heat.T_MAX), labelled as a prior; a part of
+    a kind the table has no rating for takes the lowest class rating in it."""
+    from haslam.intent.facts import interval
+    from .ledger import ds_value
+    fact = f"parts.{ref}.T_j_max_C"
+    stated = ((facts.get("parts") or {}).get(ref) or {}).get("T_j_max_C")
+    if stated is not None:
+        return interval(stated, f"facts.{fact}")[1], None
+    v = ds_value(_datasheet(ctx, uuid), "T_j_max_C")
+    if v:
+        return v[1], None
+    if kind in heat.T_MAX:
+        t, basis = heat.T_MAX[kind], f"{kind} class rating (haslam.excite.heat.T_MAX); no datasheet value"
+    else:
+        t = min(heat.T_MAX.values())
+        basis = (f"kind {kind or 'unknown'} has no class rating: the lowest class rating in haslam.excite.heat.T_MAX; "
+                 "no datasheet value")
+    return t, assumption(ref, "T_j_max_C", t, min(heat.T_MAX.values()), max(heat.T_MAX.values()), "C", "prior",
+                         basis, fact)
+
+
+def cell_duty(cell, corner, nets):
+    """(D, assumption row or None) of a commutation cell: the evaluator's operating point's (the ledger corner, from
+    V_in, V_out and the topology), else the topology's conversion ratio from its rails' volts (haslam.physics.
+    converter.duty; an assumption where a rail's volts are), else unknown: the middle of its physical range 0-1,
+    labelled, so each switch's share of the conduction is an assumption too."""
+    from haslam.physics import converter as CV
+    if corner.get("D") is not None:
+        return min(1.0, max(0.0, corner["D"])), None
+    top = cell.get("topology") or cell.get("class")
+    vi, vo = ((nets.get(cell.get(k)) or {}) for k in ("vin", "vout"))
+    fact = f"cells.{cell['id']}.V_out_V"
+    if vi.get("volts") and vo.get("volts"):
+        try:
+            d = CV.duty(top, vi["volts"], vo["volts"])
+        except (ValueError, ZeroDivisionError):
+            d = None
+        if d is not None:
+            assumed = [n for n, x in (("vin", vi), ("vout", vo)) if x.get("volts_assumed")]
+            return d, (assumption(cell["id"], "D", d, d, d, "", "derived",
+                                  f"{top} duty from its rails' volts, assumed for {', '.join(assumed)}", fact)
+                       if assumed else None)
+    return 0.5, assumption(cell["id"], "D", 0.5, 0.0, 1.0, "", "prior",
+                           f"duty unknown ({top or 'no'} conversion ratio, no output volts): the middle of 0-1; each "
+                           "switch's share of the conduction loss ranges over 0-1", fact)
+
+
+def sink_temperature(i, hs, vals, ambient):
+    """The temperature of heat sink i's region above ambient (K): its stated T_C; a sink that only adds surface
+    cooling (h_W_m2K: air over the face) is at the ambient air's; a conductive sink (theta_C_W) at no stated T_C is a
+    MissingInput."""
+    t = typical(hs.get("T_C"))
+    if t is not None:
+        return t - ambient
+    if vals.get((f"heat:sink{i}", "G_W_K")):
+        raise MissingInput(f"requirements.thermal.heatsinks[{i}]: a conductive sink ({hs.get('side', 'bottom')} "
+                           "face) with no T_C: state the sink's temperature")
+    return 0.0
+
+
+def environment_priors(facts):
+    """{T_amb_C, airflow_h_W_m2K: Param}: the ambient and the surface cooling as the heat band reads them
+    (haslam.excite.heat.params, the one place they are resolved): the facts' requirements.thermal values where they
+    state them (source "intent"), else its labelled priors with their intervals (source "prior")."""
+    vals = {p.name: p for p in heat.params(SimpleNamespace(part_kind={}), SimpleNamespace(loads=[], feeds={}), {},
+                                            facts)
+            if p.subject == "heat"}
+    return {"T_amb_C": vals["T_amb_C"], "airflow_h_W_m2K": vals["h_W_m2K"]}
+
+
+def _switch_table(dcp, ctx, facts, params, cv, uuids):
+    """{cell source: {"main": row, "sync": row or None}} for every converter cell of the DC plan: each switch's part
+    (haslam.excite.heat.switch_parts: the external FET where there is one, else the controller) and its own
+    on-resistance (switch_resistance), for the cell models that price conduction per switch (haslam.stage.cycle)."""
+    out = {}
+    for f in dcp.feeds.values():
+        if f["kind"] != "cell":
+            continue
+        c = f["cell"]
+        corner = cv.get(c["src"]) or {}
+        rows = {"main": None, "sync": None}
+        for ref, _, main in heat.switch_parts(c, 0.0):        # which part is which; their shares are not read here
+            typ, lo, hi, source, basis = switch_resistance(ref, uuids.get(ref), ctrl=c["ctrl"], facts=facts,
+                                                           params=params, corner=corner, ctx=ctx)
+            rows["main" if main else "sync"] = dict(ref=ref, value=typ, interval=[lo, hi], source=source, basis=basis)
+        out[c["src"]] = rows
+    return out
+
+
 def package_plan(full, facts):
     """One sustained load vector for all packages and sheet sources, before extraction."""
     from .ledger import thermal_facts
@@ -37,6 +192,15 @@ def package_plan(full, facts):
                 parts.setdefault(ref, {}).setdefault(k, v)
     hp = heat.params(bd, plan, ledger, facts)
     vals = {(v.subject, v.name): v.typ for v in hp}
+    params = {(v.subject, v.name): v for v in hp}
+    from .demand import assumed as demand_assumed
+    from .ledger import _Ctx
+    ctx = _Ctx(board, brief)
+    # every value this plan reads that the facts do not state: the loads haslam.stage.demand assumed, the heat band's
+    # priors and this plan's own (duty, switch resistances, junction limits), as the brief lists its assumptions
+    assumed = list(demand_assumed(facts).values())
+    assumed += [assumption(v.subject, v.name, v.typ, v.lo, v.hi, v.unit, v.source, v.basis, None)
+                for v in hp if v.source == "prior"]
     amb = vals["heat", "T_amb_C"]
     h = vals["heat", "h_W_m2K"]
     if not math.isfinite(h) or h <= 0:
@@ -103,15 +267,26 @@ def package_plan(full, facts):
         if ctrl and ctrl not in through and ctrl in power:
             through[ctrl] = max(0.0, power[ctrl] - loss.get(ctrl, 0.0))
             power[ctrl] -= through[ctrl]
-        d = min(1.0, max(0.0, p.get("D", 0.5)))
+        d, row = cell_duty(c, p, brief.get("nets") or {})
+        if row:
+            assumed.append(row)
         switches = c.get("switches") or {}
         for side, fraction in (("high", d), ("low", 1 - d)):
-            ref = refs.get(switches.get(side)) or ctrl
+            uuid = switches.get(side) or c.get("controller")
+            ref = refs.get(uuid)
             if not ref:
                 unknown.append(c["id"])
                 continue
-            ron = typical(parts.get(ref, {}).get("R_on_ohm")) or p.get("R_on_ohm") or heat.R_ON[1]
-            alpha = typical(parts.get(ref, {}).get("R_on_tc_per_K")) or heat.R_ON_TC[1]
+            ron, lo, hi, source, basis = switch_resistance(ref, uuid, ctrl=ctrl, facts=facts, params=params,
+                                                           corner=p, ctx=ctx)
+            if source in ("prior", "class prior"):
+                assumed.append(assumption(ref, "R_on_ohm", ron, lo, hi, "ohm", source, basis, f"parts.{ref}.R_on_ohm"))
+            alpha = typical(parts.get(ref, {}).get("R_on_tc_per_K"))
+            if alpha is None:
+                alpha = heat.R_ON_TC[1]
+                assumed.append(assumption(ref, "R_on_tc_per_K", alpha, heat.R_ON_TC[0], heat.R_ON_TC[2], "1/K", "prior",
+                                          "switch R_on temperature coefficient class range (haslam.excite.heat.R_ON_TC); "
+                                          "no datasheet curve", f"parts.{ref}.R_on_tc_per_K"))
             add(ref, p["I_A"] ** 2 * ron * fraction, alpha)
             if side == "high":
                 add(ref, heat.switching_loss(p["V_V"], p["I_A"], p))
@@ -125,6 +300,7 @@ def package_plan(full, facts):
             slopes.pop(ref, None)
             loss.pop(ref, None)
     packages = {}
+    uuids = {f.ref: f.uuid for f in full.footprints}
     for ref, w in sorted(power.items()):
         if not w:
             continue
@@ -133,6 +309,9 @@ def package_plan(full, facts):
             raise ValueError("nonpositive junction-to-board resistance")
         terms = slopes.get(ref, [])
         sink = vals.get(("heat:" + ref, "R_sink"))
+        limit, row = junction_limit(ref, uuids.get(ref), bd.part_kind.get(ref, ("",))[0], facts, ctx)
+        if row:
+            assumed.append(row)
         packages[ref] = dict(
             W=float(w + sum(q * a * (amb - tr) for q, a, tr in terms)),
             slope=float(sum(q * a for q, a, _ in terms)),
@@ -145,7 +324,7 @@ def package_plan(full, facts):
             if ref in estimates
             else "model",
             loss_W=loss.get(ref),
-            limit_C=heat.T_MAX.get(bd.part_kind.get(ref, ("",))[0], 85.0),
+            limit_C=limit,
         )
     from .exposed import stage_evidence
 
@@ -163,23 +342,41 @@ def package_plan(full, facts):
         notes=list(notes) + list(warnings) + list(plan.notes),
         sinks=heat.heatsinks(facts),
         vals=vals,
+        assumed=assumed,
+        switch_R=_switch_table(plan, ctx, facts, params, cv, uuids),
         area=unary_union(full.outline).area,
         cells=cells,
     )
 
 
-class Grid:
-    """Physical layer mesh. Share the EM heat solver without relabeling a routed netlist."""
+# Peak memory of one thermal network solve (bytes) per node, per log2 node and per copper layer: the network and its
+# sparse LU (haslam.em.thermal.Thermal; 13-18 bytes per factor nonzero), measured as the growth of the peak resident
+# size over the factor and one solve: obd-solar (2 layers) at 0.35, 0.175, 0.0875 mm read 55, 58, 59; a 4-layer corpus
+# board (1phonetucked sd-net) at 0.2, 0.1 mm read 56, 54. The raster's node count (every cell of every layer) bounds
+# the network's (its active cells), so the estimate is an upper envelope.
+GRID_BYTES_PER_NODE_LOG_LAYER = 60.0
+# The mesh is refined until every reported temperature (the peak rise, each package's junction) moves less than this
+# between two successive halvings of the pitch: the steady state's own certified precision (haslam.excite.heat.TCR_TOL_K),
+# below which a finer mesh cannot be told from the solver's error.
+MESH_TOL_K = heat.TCR_TOL_K
 
-    def __init__(self, b, fills, pitch, budget):
-        if (
-            not b.stackup
-            or not b.stackup.copper
-            or not math.isfinite(pitch)
-            or pitch <= 0
-            or budget < len(b.stackup.copper)
-        ):
-            raise ValueError("invalid thermal mesh budget")
+
+def grid_bytes(nodes, layers):
+    from haslam.physics.memory import nlogn
+    return GRID_BYTES_PER_NODE_LOG_LAYER * layers * nlogn(nodes)
+
+
+class Grid:
+    """Physical layer mesh. Share the EM heat solver without relabeling a routed netlist.
+
+    pitch is kept unless the memory available cannot hold the network (haslam.physics.memory.fit, grid_bytes): then
+    it is coarsened and `coarsened` says from what, why and by how much. `budget` is accepted for old callers and
+    ignored: no cell count caps the mesh."""
+
+    def __init__(self, b, fills, pitch, budget=None):
+        from haslam.physics import memory
+        if not b.stackup or not b.stackup.copper or not math.isfinite(pitch) or pitch <= 0:
+            raise ValueError("invalid thermal mesh pitch")
         self.board = b
         st = b.stackup
         self.names = st.copper
@@ -188,12 +385,13 @@ class Grid:
         if self.outline.is_empty or len(self.layers) != len(self.names):
             raise ValueError("need routed outline and complete stackup")
         self.x0, self.y0, x1, y1 = self.outline.bounds
-        while True:
-            self.nx = math.ceil((x1 - self.x0) / pitch)
-            self.ny = math.ceil((y1 - self.y0) / pitch)
-            if self.nx * self.ny * len(st.copper) <= budget:
-                break
-            pitch *= 1.25
+        L = len(st.copper)
+
+        def size(p):
+            return math.ceil((x1 - self.x0) / p), math.ceil((y1 - self.y0) / p)
+
+        pitch, self.coarsened = memory.fit(pitch, lambda p: grid_bytes(math.prod(size(p)) * L, L))
+        self.nx, self.ny = size(pitch)
         self.pitch = pitch
         self.spec = (self.x0, self.y0, pitch, self.ny, self.nx)
         self.lab = np.full((len(st.copper), self.ny, self.nx), -1, dtype=int)
@@ -272,7 +470,7 @@ class Grid:
 class Scene:
     """One thermal domain. Sources stay fixed when testing extra conductor area."""
 
-    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, budget=14500, grid_factory=Grid, sheet_pitch=.25,
+    def __init__(self, b, fills, plan, exits=None, *, pitch=0.35, budget=None, grid_factory=Grid, sheet_pitch=.25,
                  sections=False):
         self.grid = m = grid_factory(b, fills, pitch, budget)
         self.isolated = exits is not None
@@ -333,8 +531,7 @@ class Scene:
                     g = plan["vals"].get((key, "G_W_K"), 0.0) / mask.sum()
                     g += plan["vals"].get((key, "h_W_m2K"), 0.0) * (m.pitch * 1e-3) ** 2
                     self.sinks.append((0 if hs.get("side") == "top" else len(m.names) - 1, mask * g))
-                    t = typical(hs.get("T_C"))
-                    self.temps.append(0.0 if t is None else t - plan["ambient"])
+                    self.temps.append(sink_temperature(i, hs, plan["vals"], plan["ambient"]))
 
     def _network(self, extra=None):
         m = self.grid
@@ -442,6 +639,7 @@ def summarize(scene, result):
         verified=False,
         scope="stage_with_estimated_boundary" if scene.isolated else "routed_board",
         pitch_mm=scene.grid.pitch,
+        **({"mesh_coarsened": scene.grid.coarsened} if getattr(scene.grid, "coarsened", None) else {}),
         ambient_C=scene.plan["ambient"],
         h_W_m2K=scene.plan["h"],
         bridge_unallocated_W={r: w for r, w in scene.plan.get("through", {}).items() if r in scene.refs},
@@ -453,6 +651,7 @@ def summarize(scene, result):
         spread_goal_K=DT_MAX_K,
         supply_limits=scene.plan.get("supply_limits", []),
         shortfalls=scene.plan.get("shortfalls", []),
+        assumed=scene.plan.get("assumed", []),
         cooling_budget=cooling_budget(scene.plan) if "area" in scene.plan else None,
         requests=[],
     )
@@ -576,9 +775,62 @@ def spreading(scene, fills, result, cells, exits, anchor):
     return sorted(choices, key=lambda r: (r["remaining_K"], r["added_mm2"]))
 
 
+def _temperatures(result):
+    """{name: K or C} of every temperature a solve reports: the peak board rise and each package's junction."""
+    return {"peak_rise_K": result["peak_rise_K"],
+            **{f"junction_C:{ref}": p["junction_C"] for ref, p in result["packages"].items()}}
+
+
+def converge(board, fills, plan, exits=None, *, pitch=0.35, sheet_pitch=.25, tol=MESH_TOL_K, **kw):
+    """(scene, result, mesh) of the solve refined to convergence: from the given pitches (thermal raster and copper
+    sheet, halved together) until every reported temperature moves less than `tol` between two levels (MESH_TOL_K),
+    bounded only by the memory available (Grid: a level the memory cannot hold at its pitch stops the refinement
+    there, and `mesh` says so). mesh: state converged | memory_bound | unsolved, tol_K, and each level's pitch and
+    temperatures (history)."""
+    history, best, state = [], None, None
+    while True:
+        scene = Scene(board, fills, plan, exits, pitch=pitch, sheet_pitch=sheet_pitch, **kw)
+        result = scene.solve(capture=True)
+        row = dict(pitch_mm=scene.grid.pitch, sheet_pitch_mm=sheet_pitch, state=result["state"])
+        history.append(row)
+        if result["state"] != "estimated":
+            # a finer level that does not solve is reported as it is, never replaced by a coarser one
+            best, state = (scene, result), "unsolved"
+            break
+        if best is not None and scene.grid.pitch >= best[0].grid.pitch:
+            history[-1]["note"] = scene.grid.coarsened["reason"]
+            state = "memory_bound"
+            break
+        now = _temperatures(result)
+        row.update(peak_rise_K=result["peak_rise_K"], junction_C=result["junction_C"])
+        if best is not None:
+            before = _temperatures(best[1])
+            delta = max(abs(now[k] - before[k]) for k in now) if now.keys() == before.keys() else math.inf
+            row["delta_K"] = delta
+        best = scene, result
+        if len(history) > 1 and row["delta_K"] <= tol:
+            state = "converged"
+            break
+        if scene.grid.coarsened:
+            row["note"] = scene.grid.coarsened["reason"]
+            state = "memory_bound"
+            break
+        pitch, sheet_pitch = pitch / 2, sheet_pitch / 2
+    scene, result = best
+    return scene, result, dict(state=state, tol_K=tol, history=history)
+
+
 def evaluate(board, fills, plan, exits=None, *, ids=None, anchor=None, requests=True, refine=True, opportunities=False, **mesh):
-    scene = Scene(board, fills, plan, exits, **mesh)
-    result = summarize(scene, scene.solve(capture=True))
+    """The thermal screen of a board or stage: solved on a mesh refined to convergence (converge; refine=False: at the
+    given pitch only), then, if a limit is exceeded, the spreading requests on that converged mesh."""
+    if refine:
+        scene, raw, info = converge(board, fills, plan, exits, **mesh)
+    else:
+        scene = Scene(board, fills, plan, exits, **mesh)
+        raw, info = scene.solve(capture=True), None
+    result = summarize(scene, raw)
+    if info is not None:
+        result["mesh"] = info
     result.update(frame="anchor" if anchor else "board", request_mode="alternatives_refill_required")
     if result["state"] != "estimated":
         return result
@@ -593,32 +845,6 @@ def evaluate(board, fills, plan, exits=None, *, ids=None, anchor=None, requests=
             result["requests"], result["opportunities"] = survey(scene, fills, result, cells, exits or [], anchor)
         else:
             result["requests"] = spreading(scene, fills, result, cells, exits or [], anchor)
-    if (
-        refine
-        and result["state"] == "estimated"
-        and (result["excess_K"] <= 0 or any(r["target_met"] for r in result["requests"]))
-    ):
-        # Never size a successful spreader solely on the initial raster. A
-        # marginal result can change sign even at almost identical fill area.
-        p = scene.grid.pitch
-        refined = evaluate(
-            board,
-            fills,
-            plan,
-            exits,
-            ids=ids,
-            anchor=anchor,
-            requests=requests,
-            refine=False,
-            opportunities=opportunities,
-            pitch=p / 2,
-            budget=4 * scene.grid.lab.size,
-        )
-        refined["coarse_rise_K"] = result["peak_rise_K"]
-        refined["coarse_pitch_mm"] = p
-        if refined.get("state") == "estimated":
-            refined["mesh_delta_K"] = abs(refined["peak_rise_K"] - result["peak_rise_K"])
-        return refined
     return result
 
 

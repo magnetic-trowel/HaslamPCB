@@ -74,14 +74,25 @@ def solve(G, keep, I, barrels, depths, rho, hz):
     return V, amps, total, mutual
 
 
+# bytes per (section count)^2 of the projection and its harmonic replays: three float64 n x n matrices and two
+# complex128 ones (8 + 8 + 8 + 16 + 16)
+DENSE_SECTION_BYTES = 56
+
+
 def projection(G, keep, barrels, depths):
     """Return DC port response and aligned partial L for equal-foil sweeps.
 
     Eliminate the reference and sheet nodes once. Only the vertical
     impedances change after dividing the network by the foil skin factor.
     """
-    if not 0 < len(barrels) <= 128:
-        raise ValueError("need 1 to 128 active sections")
+    from .memory import refuse_over
+    if not barrels:
+        raise ValueError("need active sections")
+    # dense n x n float section matrices: H, its work copy and the partial inductances, and the harmonic solves'
+    # complex system of the same size (haslam.stage.cycle_barrels.response); no fixed section count caps it
+    over = refuse_over(DENSE_SECTION_BYTES * len(barrels) ** 2, f"{len(barrels)} coupled via sections")
+    if over:
+        raise ValueError(over)
     a, b, area, length = (np.array(t) for t in list(zip(*barrels))[:4])
     resistance = mat.RHO_CU_OHM_MM * length / area
     n = len(a)

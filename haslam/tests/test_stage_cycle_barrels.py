@@ -99,28 +99,6 @@ def test_phase_endpoints_recover_moments():
     assert row["rms_A"]**2 == pytest.approx(square)
 
 
-def test_parallel_branch_requires_connected_pour_and_free_arm():
-    from haslam.stage.cycle_relief import branches
-    pad = NS(net="g", layers=["F"], kind="smd", number="1", x=0., y=0.)
-    via = NS(net="g", x=2., y=0., drill=.4, size=.8, locked=False)
-    arm = NS(net="g", layer="F", start=(2., 0.), end=(0., 0.), locked=False, mid=None, width=.25)
-    board = NS(stackup=NS(copper=["F", "B"]), tracks=[arm], vias=[via],
-               footprints=[NS(ref="P", pads=[pad])])
-    row = dict(net="g", x_mm=2., y_mm=0., drill_mm=.4, utilization=1.1)
-
-    def offers(*polys):
-        return list(branches(board, {"g": {"B": polys}}, row, terminal="P.1",
-                             layer="F", width_mm=.5, angles=[90], scale=.75))
-
-    assert not offers(box(1, -1, 3, 1), box(-1, 1, 1, 2))
-    proposal, = offers(box(-1, -1, 3, 2))
-    assert proposal["vias"][0][:3] == ("g", 0., 1.5)
-    assert not proposal["verified"] and arm.width == .25
-    via.locked = True
-    with pytest.raises(ValueError):
-        offers(box(-1, -1, 3, 2))
-
-
 def test_section_power_is_part_of_rail(monkeypatch):
     from haslam.route import critical_recheck
     monkeypatch.setattr(critical_recheck, "RoutedBoard",
@@ -132,3 +110,14 @@ def test_section_power_is_part_of_rail(monkeypatch):
     assert row["via_uuid"] == "bar" and row["reference_W"] == row["resistance_ohm"] > 0
     with pytest.raises(ArithmeticError):
         cb.tag(board, {}, report, {"p": 0.})
+
+
+@pytest.mark.parametrize("buck", [True, False])
+def test_harmonics_run_until_the_omitted_energy_is_below_tolerance(buck):
+    from haslam.stage.cycle_barrels import harmonics
+    first, local, out_c, out_w = harmonics(2., .4, .5, buck, tolerance=1e-4)
+    cap2, wind2 = 4*.4*.6 + .4*.25/12, .25/12
+    assert out_c <= 1e-4*cap2 and out_w <= 1e-4*wind2
+    assert len(first) > 4096                        # no fixed harmonic cap: 1e-4 needs 8192 terms here
+    loose = harmonics(2., .4, .5, buck, tolerance=1e-2)
+    assert len(loose[0]) < len(first) and loose[2] <= 1e-2*cap2

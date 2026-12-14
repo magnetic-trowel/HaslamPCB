@@ -108,8 +108,8 @@ class Export(cycle.Cycle):
     host = True
 
     def __init__(self, board, fills, cell, plan, *, feed, load, split=None,
-                 pitch=.35, budget=14500, sheet_pitch=.25):
-        if not all(math.isfinite(x) and x > 0 for x in (pitch, budget, sheet_pitch)):
+                 pitch=.35, budget=None, sheet_pitch=.25):
+        if not all(math.isfinite(x) and x > 0 for x in (pitch, sheet_pitch)):
             raise ValueError("invalid grid")
         self.cell = deepcopy(cell)
         self.ports = None
@@ -203,7 +203,21 @@ def cooling_floor(plan, kind, op, dev, *, goal=DT_MAX_K):
         # Input current can only exceed ideal. Both terms increase above Io.
         floor = ideal**2*winding + ideal*(ideal-io)*switch + io*dev["vf"]
     elif not dev["rect"]:
-        floor = io**2 * (winding + switch)
+        # Synchronous: Io² (Rw + D Rh + (1-D) Rl), each switch its own R_on.
+        # With Rh >= Rl the loss rises with D, which is at least its value
+        # at these (lowest, ambient) resistances: D Vi = Vo + Io (Rw + Rl + D (Rh - Rl)).
+        # With Rh < Rl it falls with D <= 1: Io² (Rw + Rh) bounds it.
+        sync = dev["ron_sync"] * (1 + dev["alpha"] * (ambient - heat.R_ON_T_REF_C))
+        if not math.isfinite(sync) or sync <= 0:
+            raise ValueError("invalid synchronous switch resistance")
+        if switch >= sync:
+            room = vi - io*(switch - sync)
+            duty = (vo + io*(winding + sync)) / room if room > 0 else math.inf
+            if not duty < 1:
+                raise ValueError("no passive power balance")
+            floor = io**2 * (winding + sync + duty*(switch - sync))
+        else:
+            floor = io**2 * (winding + switch)
     else:
         # P >= Io² Rw + Iin Io Rs + (Io - Iin) Vf, Iin = (Vo Io + P)/Vi.
         slope = (io*switch - dev["vf"]) / vi

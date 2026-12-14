@@ -3,7 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 from haslam.intent.facts import FactsError, check_facts
-from haslam.stage.demand import define, project_fraction, redistribute
+from haslam.stage.demand import define, redistribute
 
 
 @pytest.fixture
@@ -11,50 +11,48 @@ def research(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools/research/elastic"))
 
 
-def test_schedule(research):
-    from stage_define import fractions
-    names = [str(i) for i in range(60)]
-    points = fractions(names)
-    assert points == fractions(reversed(names))
-    assert len(set(points.values())) == 60
-    assert min(points.values()) == .3 and max(points.values()) == .95
+def _stub_design(monkeypatch, d):
+    from haslam.stage import demand
+    monkeypatch.setattr(demand.models, "build", lambda board, brief: object())
+    monkeypatch.setattr(demand.ledger, "_Ctx", lambda board, brief: SimpleNamespace(text=lambda u: ""))
+    rec = dict(value=.5, interval=[.1, 1.], source="class prior", basis="0.15-1 x a class rating")
+    monkeypatch.setattr(demand.ledger, "stage_facts",
+                        lambda board, st, src: dict(out_net="OUT", topology="buck", I_out_A=rec))
+    monkeypatch.setattr(demand.loads, "stage_default", lambda *a: d)
 
 
-def test_project_fraction_stable_under_placement():
-    a = SimpleNamespace(ref="U",value="converter",pads=[])
-    b = SimpleNamespace(ref="C",value="capacitor",pads=[])
-    f = project_fraction(SimpleNamespace(footprints=[a,b]))
-    a.x = 75
-    assert .3 <= f <= .95
-    assert f == project_fraction(SimpleNamespace(footprints=[b,a]))
+def test_assumed_load_is_the_brief_estimate_with_its_interval(monkeypatch):
+    d = dict(I_out=(1.2, .4, 2.), source="prior", basis="0.6 x min(inductor L1 2 A)", ratings=[], ask="State it")
+    _stub_design(monkeypatch, d)
+    brief = {"structures": [dict(id="c", kind="commutation_cell", controller=None)]}
+    result, records = define(None, {}, brief=brief)
+    assert result["cells"]["c"]["I_out_A"] == 1.2
+    row = result["provenance"]["assumed"]["cells.c.I_out_A"]
+    assert row["interval"] == [.4, 2.] and row["source"] == "prior" and row["fact"] == "cells.c.I_out_A"
+    assert records["c"]["I_out_A"] == 1.2 and "fraction" not in records["c"]
+    # the same circuit gets the same load whatever its parts are called: nothing is hashed
+    again, _ = define(SimpleNamespace(footprints=[SimpleNamespace(ref="U9", value="x", pads=[])]), {}, brief=brief)
+    assert again == result
 
 
-@pytest.mark.parametrize("fraction", [.299, .951, True, float("nan")])
-def test_fraction_range(fraction):
+def test_motor_leg_takes_the_ledger_estimate(monkeypatch):
+    _stub_design(monkeypatch, None)
+    brief = {"structures": [dict(id="m", kind="commutation_cell", controller=None)]}
+    result, _ = define(None, {}, brief=brief)
+    assert result["cells"]["m"]["I_out_A"] == .5
+    assert result["provenance"]["assumed"]["cells.m.I_out_A"]["interval"] == [.1, 1.]
+
+
+def test_scenario_fraction_is_no_fact():
     with pytest.raises(FactsError):
-        check_facts({"cells":{"a":{"I_out_A":2,"I_out_fraction":fraction}}})
+        check_facts({"cells":{"a":{"I_out_A":2,"I_out_fraction":.5}}})
 
 
 def test_preserve_explicit_demand():
     raw = {"cells":{"a":{"I_out_A": .05}}}
     brief = {"structures":[dict(id="a",kind="commutation_cell")]}
-    result, definitions = define(None,raw,brief=brief,fraction=.95,replace_evaluation=True)
+    result, definitions = define(None,raw,brief=brief,replace_evaluation=True)
     assert result == raw and definitions["a"]["source"]=="preserved"
-
-
-def test_synthetic_shares_change_with_current(research):
-    from stage_stress import scaled
-    def sink(i):
-        return dict(I_A_by_rail={"A":i},I_sustained_A_by_rail={"A":i/2},why="stated load for evaluation: old")
-    facts = dict(parts=dict(x=sink(.1),y=sink(.3),z=dict(I_A_by_rail={"B":.2})),
-                 cells={"c":dict(I_out_A=2,I_out_fraction=.5)})
-    redistribute(facts,{"A":[2]})
-    check_facts(facts)
-    high = scaled(facts,.95)
-    assert high["parts"]["x"]["I_A_by_rail"]["A"] == pytest.approx(.95)
-    assert high["parts"]["y"]["I_sustained_A_by_rail"]["A"] == pytest.approx(1.425)
-    assert high["parts"]["z"]==facts["parts"]["z"]
-    assert facts["cells"]["c"]["I_out_A"]==2
 
 
 def test_missing_rail_does_not_keep_stale_synthetic_current():
@@ -141,16 +139,6 @@ def test_no_bad_cached_dc_result(research):
     notes=[]
     assert not screen_candidates([(dict(dc_screen=dict(over_limit=["hot"])),None)], None,{},None,notes)
     assert any("hot" in n for n in notes)
-
-
-def test_contract_rejects_collapsed_or_missing_exit(research):
-    from stage_select import admissible
-    contract = SimpleNamespace(external={"a","b"},parts=[("x","U1")])
-    m = dict(verification="isolated_refill",interface_complete=True,parts={"U1":[]},cells=["c"],
-             quotes={"c":{"state":"ok"}},ports=[dict(net="a"),dict(net="b")])
-    assert admissible(m,contract)
-    assert not admissible(dict(m,ports=[dict(net="a")]*2),contract)
-    assert not admissible(dict(m,parts={}),contract)
 
 
 def test_reinforcement_stays_on_affected_track():

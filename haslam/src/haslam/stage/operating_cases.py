@@ -10,39 +10,51 @@ from . import feedback, thermal
 from haslam.route.critical_modules import DT_MAX_K
 
 
-def probe(facts, *, fraction=None, hot=False, rail=None, endpoint=None):
-    """Move only generated loads together. Synthetic shares must have one owner."""
+def _between(lo, hi, t):
+    """The point a share t in [0, 1] of the way from lo to hi on a log scale (the facts' own reading of an interval,
+    haslam.intent.facts.interval: its typical is the geometric mean)."""
+    if not 0 <= t <= 1 or not 0 < lo <= hi:
+        raise ValueError("invalid interval position")
+    return lo * (hi / lo) ** t
+
+
+def probe(facts, *, load=None, hot=False, rail=None, endpoint=None):
+    """Move only the loads haslam.stage.demand assumed, each over its own assumed interval, together with the
+    generated allocations that share them. load: a position t in [0, 1] within each assumed interval (0 its low
+    end, 1 its high end, log scale). hot: the hot end of the thermal environment (thermal_environment)."""
+    from .demand import assumed
     data = deepcopy(facts)
-    if fraction is not None:
-        if not .30 <= fraction <= .95:
-            raise ValueError("outside evaluation schedule")
-        points = set()
-        for cell in data.get("cells", {}).values():
-            if "I_out_fraction" not in cell:
-                continue
-            old = cell["I_out_fraction"]
-            if (not str(cell.get("why", "")).startswith("Assumed design load ")
-                    or not .30 <= old <= .95 or "I_A" in cell or "I_switch_A" in cell):
+    rows = assumed(data)
+    if load is not None:
+        by_rail = {}
+        cells = [r for r in rows.values() if r.get("what") == "I_out_A"]
+        if not cells:
+            raise ValueError("no assumed load to move")
+        for r in cells:
+            cell = data["cells"][r["subject"]]
+            if "I_A" in cell or "I_switch_A" in cell:
                 raise ValueError("ambiguous generated demand")
-            points.add(old)
-            cell["I_out_A"] *= fraction / old
-            cell["I_out_fraction"] = fraction
-            cell["why"] = f"generated sensitivity at {fraction:g}"
-        if len(points) != 1:
-            raise ValueError("need one generated schedule")
-        ratio = fraction / points.pop()
-        for part in data.get("parts", {}).values():
-            if part.get("why") != "Assumed design allocation from generated rail shares":
+            new = _between(*r["interval"], load)
+            by_rail.setdefault(r.get("rail"), []).append(new / cell["I_out_A"])
+            cell["I_out_A"] = new
+            r.update(value=new, case=f"load at {load:g} of its assumed interval")
+        for r in rows.values():
+            if "share_of" not in r:
                 continue
-            for key in ("I_A_by_rail", "I_sustained_A_by_rail"):
-                for net in part.get(key, {}):
-                    if "I_A" in data.get("nets", {}).get(net, {}):
-                        raise ValueError("explicit rail demand conflicts with allocation")
-                    part[key][net] *= ratio
+            if "I_A" in data.get("nets", {}).get(r["share_of"], {}):
+                raise ValueError("explicit rail demand conflicts with allocation")
+            owners = by_rail.get(r["share_of"], [])
+            if len(owners) != 1:
+                raise ValueError("generated allocation without one owning load")
+            shares = data["parts"][r["subject"]][r["what"]]
+            shares[r["rail"]] *= owners[0]
+            r["value"] = shares[r["rail"]]
     if hot:
         spec = data.setdefault("requirements", {}).setdefault("thermal", {})
-        spec.setdefault("T_amb_C", 50.)
-        spec.setdefault("airflow_h_W_m2K", 8.)
+        for key, (value, row) in thermal_environment(facts, end="hot").items():
+            spec[key] = value
+            if row:
+                data.setdefault("provenance", {}).setdefault("assumed", {})[f"requirements.thermal.{key}"] = row
     if rail is not None:
         net = data["nets"][rail]
         if endpoint not in (0, -1) or "range_V" not in net:
@@ -54,13 +66,29 @@ def probe(facts, *, fraction=None, hot=False, rail=None, endpoint=None):
     return data
 
 
+def thermal_environment(facts, end):
+    """{T_amb_C, airflow_h_W_m2K: (value, assumption row or None)} at one end of the thermal environment: "hot" the
+    highest ambient and the weakest surface cooling, "typical" their typical values. Each from the facts where they
+    state it, else from the heat band's labelled priors (haslam.stage.thermal.environment_priors), whose row says so."""
+    from .thermal import environment_priors
+    out = {}
+    for key, p in environment_priors(facts).items():
+        value = (p.hi if key == "T_amb_C" else p.lo) if end == "hot" else p.typ
+        row = None if p.source == "intent" else dict(
+            subject="requirements.thermal", what=key, value=value, unit=p.unit, interval=[p.lo, p.hi],
+            source=p.source, basis=p.basis, fact=f"requirements.thermal.{key}")
+        out[key] = (value, row)
+    return out
+
+
 def envelope(facts, records, dense=False):
     """One factor at a time. Leave explicit cell voltages and upstream outputs fixed."""
+    from .demand import assumed
     yield "nominal", "required", facts
-    generated = any("I_out_fraction" in c for c in facts.get("cells", {}).values())
+    generated = any(r.get("what") == "I_out_A" for r in assumed(facts).values())
     if generated:
-        for a in (.30, .95):
-            yield f"load-{a}", "probe", probe(facts, fraction=a)
+        for name, t in (("low", 0.), ("high", 1.)):
+            yield f"load-{name}", "probe", probe(facts, load=t)
     yield "hot", "probe", probe(facts, hot=True)
     outputs = {r.get("out_net") for r in records.values()}
     for net, spec in sorted(facts.get("nets", {}).items()):
@@ -71,19 +99,24 @@ def envelope(facts, records, dense=False):
             continue
         for end, name in [(0, "low"), (-1, "high")]:
             yield f"{net}-{name}", "probe", probe(facts, rail=net, endpoint=end)
-    if dense and not generated:
-        for amb, h in [(35., 10.), (40., 9.), (45., 8.), (50., 10.)]:
-            q = deepcopy(facts)
-            spec = q.setdefault("requirements", {}).setdefault("thermal", {})
-            spec.setdefault("T_amb_C", amb)
-            spec.setdefault("airflow_h_W_m2K", h)
-            if q != facts:
-                yield f"thermal-{amb}-{h}", "challenge", q
-    if dense and generated:
-        for a in (.4, .5, .6, .7, .8, .9, .95):
-            for hot in (False, True):
-                if hot or a != .95:
-                    yield f"check-{a}-{'hot' if hot else 'base'}", "challenge", probe(facts, fraction=a, hot=hot)
+    if dense:
+        # the corners of the thermal environment's own intervals (stated, else the labelled priors), and with
+        # assumed loads each quarter of their intervals at both ends of the environment
+        typical = {k: v for k, (v, _) in thermal_environment(facts, "typical").items()}
+        hot = {k: v for k, (v, _) in thermal_environment(facts, "hot").items()}
+        if not generated:
+            for amb in sorted({typical["T_amb_C"], hot["T_amb_C"]}):
+                for h in sorted({typical["airflow_h_W_m2K"], hot["airflow_h_W_m2K"]}):
+                    q = deepcopy(facts)
+                    spec = q.setdefault("requirements", {}).setdefault("thermal", {})
+                    spec.update(T_amb_C=amb, airflow_h_W_m2K=h)
+                    if q != facts:
+                        yield f"thermal-{amb:g}-{h:g}", "challenge", q
+        else:
+            for t in (.25, .5, .75, 1.):
+                for warm in (False, True):
+                    if warm or t != 1.:
+                        yield f"check-{t:g}-{'hot' if warm else 'base'}", "challenge", probe(facts, load=t, hot=warm)
 
 
 def check_point(kind, op):

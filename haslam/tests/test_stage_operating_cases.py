@@ -7,35 +7,55 @@ from haslam.stage import operating_cases as oc
 
 
 def generated():
-    return dict(cells=dict(reg=dict(I_out_A=2., I_out_fraction=.5, why="Assumed design load example"),
-                           fixed=dict(I_out_A=7.)),
-                parts=dict(load=dict(why="Assumed design allocation from generated rail shares",
-                                     I_A_by_rail=dict(out=2.), I_sustained_A_by_rail=dict(out=2.)),
-                           real=dict(I_A_by_rail=dict(other=7.))))
+    assumed = {"cells.reg.I_out_A": dict(subject="reg", what="I_out_A", value=2., interval=[1., 4.], rail="out",
+                                         source="prior", basis="example", fact="cells.reg.I_out_A"),
+               "parts.load.I_A_by_rail.out": dict(subject="load", what="I_A_by_rail", rail="out", share_of="out",
+                                                  value=2., source="derived", basis="share"),
+               "parts.load.I_sustained_A_by_rail.out": dict(subject="load", what="I_sustained_A_by_rail", rail="out",
+                                                            share_of="out", value=2., source="derived", basis="share")}
+    return dict(cells=dict(reg=dict(I_out_A=2., why="assumed: example"), fixed=dict(I_out_A=7.)),
+                parts=dict(load=dict(I_A_by_rail=dict(out=2.), I_sustained_A_by_rail=dict(out=2.)),
+                           real=dict(I_A_by_rail=dict(other=7.))),
+                provenance=dict(assumed=assumed))
 
 
 def test_generated_shares_and_explicit_demands():
     facts = generated()
     shadow = deepcopy(facts)
-    q = oc.probe(facts, fraction=.95)
+    q = oc.probe(facts, load=1.)
     assert facts == shadow
-    assert q["cells"]["reg"]["I_out_A"] == 3.8
+    assert q["cells"]["reg"]["I_out_A"] == 4.
+    assert oc.probe(facts, load=0.)["cells"]["reg"]["I_out_A"] == 1.
+    assert oc.probe(facts, load=.5)["cells"]["reg"]["I_out_A"] == pytest.approx(2.)
     assert q["cells"]["fixed"] == facts["cells"]["fixed"]
     assert q["parts"]["real"] == facts["parts"]["real"]
     for k in ("I_A_by_rail", "I_sustained_A_by_rail"):
-        assert q["parts"]["load"][k]["out"] == 3.8
+        assert q["parts"]["load"][k]["out"] == 4.
     facts["nets"] = dict(out=dict(I_A=2.))
     with pytest.raises(ValueError):
-        oc.probe(facts, fraction=.4)
+        oc.probe(facts, load=.4)
 
 
-def test_no_generated_evidence_and_fixed_thermal():
+def test_no_generated_evidence_and_stated_thermal():
     facts = dict(cells={}, requirements=dict(thermal=dict(T_amb_C=65., airflow_h_W_m2K=14.)))
     assert oc.probe(facts, hot=True) == facts
     with pytest.raises(ValueError):
-        oc.probe(facts, fraction=.9)
+        oc.probe(facts, load=.9)
     with pytest.raises(ValueError):
-        oc.probe(generated(), fraction=1.)
+        oc.probe(generated(), load=1.5)
+
+
+def test_hot_case_takes_the_stated_hot_end_else_the_labelled_prior():
+    from haslam.stage.thermal import environment_priors
+    prior = environment_priors({})
+    q = oc.probe(dict(requirements=dict(thermal=dict(T_amb_C=[-20, 60]))), hot=True)
+    spec = q["requirements"]["thermal"]
+    assert spec["T_amb_C"] == 60 and spec["airflow_h_W_m2K"] == prior["airflow_h_W_m2K"].lo
+    row = q["provenance"]["assumed"]["requirements.thermal.airflow_h_W_m2K"]
+    assert row["source"] == "prior" and row["interval"] == [prior["airflow_h_W_m2K"].lo, prior["airflow_h_W_m2K"].hi]
+    assert "requirements.thermal.T_amb_C" not in q["provenance"]["assumed"]
+    q = oc.probe({}, hot=True)
+    assert q["requirements"]["thermal"]["T_amb_C"] == prior["T_amb_C"].hi
 
 
 def test_external_only():

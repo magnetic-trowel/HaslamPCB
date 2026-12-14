@@ -11,7 +11,7 @@ exploration policies -> [stage-exploration](stage-exploration.md); the synthesis
 Keys: via_in_pad, knobs.stage.via_in_pad, knobs.stage.exposed_pads, assembly.exposed_pads, haslam.stage.assembly,
 questions, validate, permissions, check_board, enclosed_returns, exposed.contacts, stage_evidence, exposed_pad,
 package_questions, assembly_review, stage_synth.py, --method, --feedback-steps, --thermal-opportunities,
---placement-context, --resume-stage, --improve-outputs, demand.define, project_fraction, I_out_fraction,
+--placement-context, --resume-stage, --improve-outputs, demand.define, provenance.assumed,
 operating.json, load_definition, loop_quote, quote_W, dc_screen.screen, width_feedback, _current_width, feedback.compare,
 feedback.proposals, feedback.stress, fine_check, stage_feedback.py, final_audit, stages.final, connected_after_refill,
 capacity_verified, launch.terminal_faces, wave.nearest
@@ -109,14 +109,16 @@ failures feed pair distances back (`wire.clearance_feedback`).
 
 ## Load definition
 
-`demand.define(board, facts, fraction=None)` freezes output currents once on the source circuit:
+`demand.define(board, facts, *, replace_evaluation=False, brief=None)` freezes output currents once on the source
+circuit:
 
 1. Preserved: any stated `I_out_A`, `I_switch_A` or `I_A` (`source="preserved"`).
 2. From the rail: `nets[out].I_A` when stated (`source="rail"`).
-3. Otherwise `I_out_A = fraction × rating`, with `rating` from `excite.loads.stage_default` (weakest output-equivalent
-   rating) or the ledger class interval; written with `I_out_fraction` and `why`.
-4. `project_fraction(board) = 0.30 + 0.65 · u`, `u` = first 8 bytes of SHA-256 over sorted (ref, value, pad, net)
-   terminals / (2⁶⁴ − 1); valid range 0.30–0.95.
+3. Otherwise the brief's own estimate, `excite.loads.stage_default` (the role's share of the weakest output-equivalent
+   rating, with its interval; a motor leg takes the ledger's I_out record), written as `I_out_A` (its typical) and
+   recorded in `provenance.assumed["cells.<id>.I_out_A"]` with interval, source and basis. Nothing is hashed: the
+   same circuit always gets the same load.
+4. The load cases (`operating_cases.probe`) move an assumed load over its own interval; a stated load never moves.
 5. `replace_evaluation=True` replaces only generated `stated load for evaluation:` loads; `redistribute` rescales
    generated rail shares when one output feeds the rail and deletes them otherwise.
 

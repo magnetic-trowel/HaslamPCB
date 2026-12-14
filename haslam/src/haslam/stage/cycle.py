@@ -100,11 +100,18 @@ def device(full, facts, cell, plan):
     if not ctrl or not ind:
         raise ValueError("missing converter controller or winding identity")
     vals = plan["vals"]
+    # each switch's own on-resistance (thermal.switch_resistance): the main switch (a buck's high side, a boost's
+    # low side) and the synchronous one, where no rectifier diode takes the freewheeling current
+    switches = plan["switch_R"][key]
+    main, sync = switches["main"], switches["sync"]
     result = dict(ctrl=ctrl, ind=ind, rect=rect, edge=cv[key], dcr=heat.winding_R(bd, ind),
-                  ron=vals["heat:"+ctrl, "R_on_ohm"], alpha=vals["heat:"+ctrl, "R_on_tc_per_K"],
+                  ron=main["value"], ron_sync=sync["value"] if sync and not rect else None,
+                  switch_R=switches, alpha=vals["heat:"+ctrl, "R_on_tc_per_K"],
                   vf=vals["heat:"+rect, "V_f_V"] if rect else 0.)
     if any(not math.isfinite(result[k]) or result[k] <= 0 for k in ("ron", "dcr")):
         raise ValueError("no finite winding or switch estimate")
+    if not rect and not (result["ron_sync"] and math.isfinite(result["ron_sync"]) and result["ron_sync"] > 0):
+        raise ValueError("no finite synchronous switch estimate")
     return result
 
 
@@ -132,7 +139,7 @@ class Cycle:
     """One geometry, port set and mesh. Reuse only the five unit heat distributions."""
     host = False
 
-    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, budget=14500, sheet_pitch=.25):
+    def __init__(self, mesh, exits, cell, plan, *, pitch=.35, budget=None, sheet_pitch=.25):
         if not math.isfinite(sheet_pitch) or sheet_pitch <= 0:
             raise ValueError("invalid sheet pitch")
         self.cell = deepcopy(cell)
@@ -192,6 +199,8 @@ class Cycle:
             raise ValueError("unknown inductance")
         if not all(math.isfinite(dev[k]) and dev[k] > 0 for k in ("ron", "dcr")):
             raise ValueError("invalid resistance")
+        if not dev["rect"] and not (dev.get("ron_sync") and math.isfinite(dev["ron_sync"]) and dev["ron_sync"] > 0):
+            raise ValueError("invalid synchronous switch resistance")
         if not all(math.isfinite(dev[k]) and dev[k] >= 0 for k in ("vf", "alpha")):
             raise ValueError("invalid device parameters")
         p = dict(plan, parts=deepcopy(plan["parts"]))
@@ -235,7 +244,9 @@ class Cycle:
             mean, pulse = self._sources(scene, il, k, ripple, freq)
             scene.q = mean + pulse
             i2 = il**2 + ripple**2/12
-            conduction = i2*dev["ron"]*(1 if buck and not diode else duty)
+            # the main switch conducts for the duty, the synchronous one (no rectifier diode) for the rest, each
+            # through its own on-resistance
+            conduction = i2*(dev["ron"]*duty + (0. if diode else dev["ron_sync"]*(1-duty)))
             edge_data = dict(dev["edge"], f_sw_Hz=freq)
             if "t_i" in op:
                 if not math.isfinite(op["t_i"]) or op["t_i"] <= 0:

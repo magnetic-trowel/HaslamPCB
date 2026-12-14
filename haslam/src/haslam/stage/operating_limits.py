@@ -12,6 +12,11 @@ from haslam.route.critical_modules import DT_MAX_K
 
 SCHEMA = "haslam.operating-limits/1"
 
+# what a model or its inputs can fail with: a missing or unsupported input (ValueError, its subclasses FactsError,
+# thermal.MissingInput, physics' Unsupported), a numerical failure (ArithmeticError) or an unreadable file (OSError).
+# They are recorded as missing evidence; any other exception is a bug and is reported as one (state internal_error).
+MODEL_ERRORS = (ValueError, ArithmeticError, OSError)
+
 
 def number(value):
     if (
@@ -202,7 +207,7 @@ def fixed(scene, rise, span):
     """Reuse the actual sheet map and thermal network, rebuilding ambient offsets."""
     from copy import copy
 
-    from haslam.intent.facts import typical
+    from .thermal import sink_temperature
 
     bad = [r["net"] for r in scene.rows if r["state"] != "nominal"]
     plan = scene.plan
@@ -230,11 +235,7 @@ def fixed(scene, rise, span):
         trial = copy(scene)
         trial.plan = at_ambient(plan, t)
         trial.p = scene.p + scene.s * (t - plan["ambient"])
-        trial.temps = []
-        for s in plan["sinks"]:
-            if "region" in s:
-                temp = typical(s.get("T_C"))
-                trial.temps.append(0.0 if temp is None else temp - t)
+        trial.temps = [sink_temperature(i, s, plan["vals"], t) for i, s in enumerate(plan["sinks"]) if "region" in s]
         return point(trial.solve_sources(network), rise)
 
     out = boundary(solve, *span, plan["ambient"], 0.25, steps=4)
@@ -460,18 +461,35 @@ def feedback(report):
     return list(dict.fromkeys(advice))
 
 
+def ambient_span(plan, facts):
+    """([low, high] C, basis) of the ambient search when the request states none, from the parts and the facts: up to
+    the lowest junction limit of the board's dissipating parts (above it that part exceeds its limit with no heat at
+    all, so nothing above can pass), down to the low end of the ambient the facts state, else of the heat band's
+    labelled prior (thermal.environment_priors); always containing the requested ambient."""
+    from .thermal import environment_priors
+
+    ambient = number(plan["ambient"])
+    limits = {ref: number(p["limit_C"]) for ref, p in plan["parts"].items()}
+    prior = environment_priors(facts)["T_amb_C"]
+    low = min(prior.lo, ambient)
+    if limits:
+        ref = min(limits, key=limits.get)
+        high, top = max(limits[ref], ambient), f"the lowest junction limit, {ref}'s {limits[ref]:g} C"
+    else:
+        high, top = max(prior.hi, ambient), f"the high end of the ambient ({prior.source})"
+    return [low, high], (f"from the low end of the ambient ({prior.source}: {prior.basis}) to {top}")
+
+
 def assess(board, facts, request, get_fills, mesh):
     from . import cells, cycle, thermal
 
     plan = thermal.package_plan(board, facts)
     rise = number(request.get("rise_K", DT_MAX_K))
     ambient = number(plan["ambient"])
-    span = list(
-        map(
-            number,
-            request.get("ambient_search_C", [min(-40.0, ambient), max(125.0, ambient)]),
-        )
-    )
+    if "ambient_search_C" in request:
+        span, span_basis = list(map(number, request["ambient_search_C"])), "the request's ambient_search_C"
+    else:
+        span, span_basis = ambient_span(plan, facts)
     if (
         len(span) != 2
         or not -273.15 < span[0] <= ambient <= span[1]
@@ -482,9 +500,11 @@ def assess(board, facts, request, get_fills, mesh):
     missing = []
     report = {
         "requested": {"ambient_C": ambient, "rise_K": rise},
+        "ambient_search_C": {"span": span, "basis": span_basis},
         "missing": missing,
         "film_W_m2K": plan["h"],
-        "assumptions": plan["notes"][:8],
+        "assumptions": plan["notes"],
+        "assumed": plan["assumed"],
         "shortfalls": plan["shortfalls"],
     }
     if plan["unknown"] or plan["shortfalls"]:
@@ -492,7 +512,7 @@ def assess(board, facts, request, get_fills, mesh):
     if not plan["cells"]:
         if set(request) - {"ambient_search_C", "rise_K"}:
             raise ValueError("export request requires a supported converter")
-        scene = thermal.Scene(board, get_fills(), plan, **mesh)
+        scene, _, report["mesh"] = thermal.converge(board, get_fills(), plan, **mesh)
         report.update(
             scope="thermal only, fixed sustained loads",
             checks=fixed(scene, rise, span),
@@ -519,8 +539,8 @@ def assess(board, facts, request, get_fills, mesh):
                     report["individual_bounds"][c["id"]] = dict(
                         bound, requested_A=op["I"]
                     )
-            except (ValueError, KeyError, ArithmeticError):
-                report["individual_bounds"][c["id"]] = {"state": "unknown"}
+            except MODEL_ERRORS as exc:
+                report["individual_bounds"][c["id"]] = {"state": "unknown", "reason": f"{type(exc).__name__}: {exc}"}
         missing.append("joint simultaneous converter load model")
         report["cells"] = [c["id"] for c in plan["cells"]]
         return report
@@ -559,17 +579,35 @@ def assess(board, facts, request, get_fills, mesh):
         return report
     try:
         fills = get_fills()
-        jobs = []
-        coarse = converter(
-            board, fills, plan, cell, op, dev, request, rise, span, mesh, jobs=jobs
-        )
+        # Refine both meshes (thermal raster and copper sheet) by halving until two successive levels bracket the
+        # same limits within the searches' own resolutions, bounded only by memory (thermal.Grid coarsens and says
+        # so; a level no finer than the last stops the refinement).
+        levels, level, history = [], dict(mesh), []
+        while True:
+            jobs = []
+            row = converter(
+                board, fills, plan, cell, op, dev, request, rise, span, level, jobs=jobs
+            )
+            pitch = row["output_A"]["at_request"].get("actual_pitch_mm")
+            history.append(dict(pitch_mm=pitch, sheet_pitch_mm=level["sheet_pitch"], state=row["state"],
+                                output_A_bracket=row["output_A"]["bracket"],
+                                ambient_C_bracket=row["ambient_C"]["bracket"]))
+            if levels and (pitch is None or pitch >= levels[-1][0]["output_A"]["at_request"].get("actual_pitch_mm", 0)):
+                history[-1]["note"] = "memory bound: no finer thermal mesh fits"
+                state = "memory_bound"
+                break
+            levels.append((row, jobs))
+            if len(levels) > 1 and meshes_agree(levels[-2][0], row):
+                state = "converged"
+                break
+            level = dict(level, pitch=level["pitch"] / 2, sheet_pitch=level["sheet_pitch"] / 2)
+        if len(levels) < 2:
+            raise ValueError("no second mesh level fits in memory to check the first")
+        (coarse, coarse_jobs), (fine, fine_jobs) = levels[-2], levels[-1]
+        jobs = coarse_jobs + fine_jobs
+        report["mesh"] = dict(state=state, history=history)
         report["coarse"] = coarse
-        refined = dict(mesh, pitch=mesh["pitch"] / 2, budget=mesh["budget"] * 4)
-        if "supply_cases" in request:
-            refined["sheet_pitch"] = mesh["sheet_pitch"] / 2
-        report["checks"] = converter(
-            board, fills, plan, cell, op, dev, request, rise, span, refined, jobs=jobs
-        )
+        report["checks"] = fine
         report["comparison"] = compare_meshes(coarse, report["checks"])
         report["dc"] = report["checks"]["mean_paths"]["requested"]
         if "supply_cases" in request:
@@ -590,9 +628,23 @@ def assess(board, facts, request, get_fills, mesh):
             "DCM",
             "connector pulse sharing",
         ]
-    except (KeyError, ValueError, ArithmeticError, RuntimeError) as exc:
-        missing.append(f"export model: {exc}")
+    except MODEL_ERRORS as exc:
+        missing.append(f"export model: {type(exc).__name__}: {exc}")
     return report
+
+
+def meshes_agree(coarse, fine):
+    """Two mesh levels of the export agree: the same state at the request on both axes, and the same limit within
+    the search's own resolution (or no limit on either)."""
+    for axis in ("output_A", "ambient_C"):
+        a, b = coarse[axis], fine[axis]
+        if a["state"] != b["state"] or a["at_request"]["state"] != b["at_request"]["state"]:
+            return False
+        if (a["limit"] is None) != (b["limit"] is None):
+            return False
+        if a["limit"] is not None and abs(a["limit"] - b["limit"]) > a["resolution"]:
+            return False
+    return True
 
 
 def compare_meshes(coarse, fine):
@@ -629,6 +681,14 @@ def summary(report):
         "requested": report.get("requested"),
         "blockers": report.get("host_blockers", []) + report.get("missing", []),
     }
+    if "error" in report:
+        out["error"] = report["error"]
+    if report.get("assumed"):
+        # the values the facts do not state, assumed from the parts or labelled priors: what to state to firm them up
+        out["assumptions"] = [
+            {k: r.get(k) for k in ("subject", "what", "value", "interval", "source", "fact")}
+            for r in report["assumed"]
+        ]
     checks = report.get("checks", {})
     if "supply_review" in report:
         out["supply_review"] = report["supply_review"]
@@ -658,10 +718,12 @@ def run(
     request=None,
     host=None,
     pitch=0.175,
-    budget=58000,
     sheet_pitch=0.125,
 ):
-    """Report-only boundary. A failed analysis must not damage a finished route."""
+    """Report-only boundary. A failed analysis must not damage a finished route.
+
+    pitch, sheet_pitch: the meshes' starting pitches (mm); each is refined until the reported quantities converge,
+    bounded only by the memory available (assess, thermal.converge)."""
     out = {
         "schema": SCHEMA,
         "state": "unknown",
@@ -737,10 +799,10 @@ def run(
         if "sink_trials_W_K" in spec and not spec.get("rebalance_supply"):
             raise ValueError("sink trials require rebalance_supply")
         out["scenario"] = spec
-        mesh = {"pitch": pitch, "budget": budget, "sheet_pitch": sheet_pitch}
+        mesh = {"pitch": pitch, "sheet_pitch": sheet_pitch}
         if not all(number(x) > 0 for x in mesh.values()):
             raise ValueError("positive mesh settings required")
-        out["mesh"] = mesh
+        out["mesh_start"] = mesh
         out.update(
             assess(load(str(path)), facts, spec, lambda: fills_of(str(path)), mesh)
         )
@@ -803,7 +865,8 @@ def run(
             out["state"] = "conditional"
         out["summary"] = summary(out)
         json.dumps(out, allow_nan=False)
-    except Exception as exc:  # noqa: BLE001 - preserve routing output on a failed diagnostic
+    except MODEL_ERRORS as exc:
+        # missing or unsupported inputs: actionable, never a pass
         out = {
             "schema": SCHEMA,
             "state": "unknown",
@@ -812,6 +875,20 @@ def run(
             "next_actions": [
                 "Correct the operating inputs or unresolved model and rerun on the final board."
             ],
+        }
+    except Exception as exc:  # noqa: BLE001 - a bug: keep the finished route, say so plainly, never as missing input
+        import traceback
+
+        out = {
+            "schema": SCHEMA,
+            "state": "internal_error",
+            "verified": False,
+            "error": {
+                "type": type(exc).__name__,
+                "message": str(exc),
+                "where": traceback.format_exc(limit=-3).splitlines()[-6:],
+            },
+            "next_actions": ["Report the internal error; the analysis did not run."],
         }
     if "summary" not in out:
         out["summary"] = summary(out)
@@ -826,9 +903,8 @@ def main():
     parser.add_argument("--intent")
     parser.add_argument("--request")
     parser.add_argument("--output", "-o")
-    parser.add_argument("--sheet-pitch-mm", type=float, default=0.125)
-    parser.add_argument("--thermal-pitch-mm", type=float, default=0.175)
-    parser.add_argument("--thermal-budget", type=int, default=58000)
+    parser.add_argument("--sheet-pitch-mm", type=float, default=0.125, help="starting sheet pitch (refined)")
+    parser.add_argument("--thermal-pitch-mm", type=float, default=0.175, help="starting thermal pitch (refined)")
     args = parser.parse_args()
     report = run(
         args.board,
@@ -836,7 +912,6 @@ def main():
         request=args.request,
         sheet_pitch=args.sheet_pitch_mm,
         pitch=args.thermal_pitch_mm,
-        budget=args.thermal_budget,
     )
     text = json.dumps(report, allow_nan=False)
     if args.output:
