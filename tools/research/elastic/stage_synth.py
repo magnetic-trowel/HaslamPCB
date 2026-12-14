@@ -317,14 +317,25 @@ def _trial_jobs(board, info, args_list, fills):
     return jobs, aliases
 
 
+def _counted_trial(job):
+    """(seconds the trial charged on its worker's clock, _trial's record): a pool worker's counted work (haslam.budget)
+    is charged to the synthesis' own clock by the parent, so its deadline counts the trials' work too."""
+    from haslam import budget
+    s0 = budget.clock().spent
+    record = _trial(job)
+    return budget.clock().spent - s0, record
+
+
 def _run_trial_jobs(jobs, n_workers):
     if n_workers > 1 and len(jobs) > 1:
         from concurrent.futures import ProcessPoolExecutor
         from concurrent.futures.process import BrokenProcessPool
+        from haslam import budget
         results = {}
         try:
             with ProcessPoolExecutor(max_workers=n_workers) as pool:
-                for i, result in zip(jobs, pool.map(_trial, jobs.values())):
+                for i, (charged, result) in zip(jobs, pool.map(_counted_trial, jobs.values())):
+                    budget.charge("child_s", charged)
                     results[i] = result
         except BrokenProcessPool:
             results.update((i, _trial(job)) for i, job in jobs.items() if i not in results)
@@ -1173,8 +1184,9 @@ def main(argv=None):
     ap.add_argument("--resume-stage", help="complete the interface of an existing isolated converter stage")
     ap.add_argument("--placement-context", type=Path, help="JSON file of rough footprint poses by reference")
     ap.add_argument("--deadline-s", type=float, default=None,
-                    help="wall seconds for the whole synthesis: no converter or cell starts after it; the cells "
-                         "already done stand (partial), the rest are reported failed")
+                    help="budget of the whole synthesis in seconds of haslam.budget's clock (counted work under "
+                         "HASLAM_BUDGET=work, else wall): no converter or cell starts after it; the cells already done "
+                         "stand (partial), the rest are reported failed")
     a = ap.parse_args(argv)
     if a.resume_stage or a.no_lanes:
         a.stage_portfolio = False
@@ -1200,6 +1212,10 @@ def main(argv=None):
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
     t0 = time.time()
+    # the deadline is counted work on haslam.budget's clock (HASLAM_BUDGET=work: the work the synthesis charges, its
+    # pool workers' included; time mode: wall seconds), as every other stage's budget
+    from haslam import budget as clock
+    c0, s0 = clock.now(), clock.clock().spent
     board = Path(a.board).absolute()
     work = Path(a.work or Path(a.out).with_suffix(".work"))
     if a.host_pilots and (a.resume_stage or a.work):
@@ -1240,7 +1256,7 @@ def main(argv=None):
     out["assembly_review"] = questions(b,dict(structures=cells))
     out["unsupported_switches"] = brief["summary"].get("unsupported_switches", [])
     def spent():
-        return a.deadline_s is not None and time.time() - t0 > a.deadline_s
+        return a.deadline_s is not None and clock.now() - c0 > a.deadline_s
 
     def refine_candidates(completed, members, checks, directory, notes):
         from stage_feedback import refine
@@ -1321,6 +1337,7 @@ def main(argv=None):
         module["source"] = dict(board=str(board), stage_board=str(path), resumed_core=str(original))
         out["modules"].append(module)
         out["seconds"] = round(time.time() - t0, 1)
+        out["charged_s"] = round(clock.clock().spent - s0, 3)
         Path(a.out).write_text(json.dumps(out, indent=1))
         return 0
     thermal_terms = None
@@ -1540,13 +1557,17 @@ def main(argv=None):
             m["seconds"] = round(time.time() - tg, 1)
             out["modules"].append(m)
         except Exception as e:  # noqa: BLE001 - one converter failing leaves the others
-            from haslam.stage.exposed import stage_evidence
-            land_refs = {r for c in g["cells"] for r in (c.get("members_ref") or {}).values()}
-            lands = list(stage_evidence(b,g["cells"],refs=land_refs))
-            out["failed"].append(dict(cells=ids, source_lands=lands, error=f"{type(e).__name__}: {e}"[:500], tb=traceback.format_exc()[-1500:],
-                                      trials=trials,
-                                      seconds=round(time.time() - tg, 1)))
+            row = dict(cells=ids, error=f"{type(e).__name__}: {e}"[:500], tb=traceback.format_exc()[-1500:],
+                       trials=trials, seconds=round(time.time() - tg, 1))
+            try:
+                from haslam.stage.exposed import stage_evidence
+                land_refs = {r for c in g["cells"] for r in (c.get("members_ref") or {}).values()}
+                row["source_lands"] = list(stage_evidence(b, g["cells"], refs=land_refs))
+            except Exception as exc:  # noqa: BLE001 - the evidence is a report: its failure fails only this row's lands
+                row["source_lands_error"] = f"{type(exc).__name__}: {exc}"[:500]
+            out["failed"].append(row)
     out["seconds"] = round(time.time() - t0, 1)
+    out["charged_s"] = round(clock.clock().spent - s0, 3)
     Path(a.out).write_text(json.dumps(out, indent=1))
     if a.host_pilots:
         from haslam.stage.host_feeds import fingerprints

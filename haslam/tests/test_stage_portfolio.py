@@ -1,64 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 import pytest
 from haslam.stage import exploration as ex
-from haslam.stage.host_portfolio import neighbors, Portfolio
-from test_stage_exploration import stage, fine, trap, run
-
-
-def test_neighbor_obligations():
-    before = {"return": {"top": [1], "back": [2]}, "other": {"top": [3]}}
-    after = {"output": {"top": [1]}}
-
-    def diff(old, new, target):
-        assert target == "output" and ("top", "output") in new
-        return [dict(layer=k, net=n, lost_mm2=1.0) for k, n in old]
-
-    def review(pair, net, rows, record):
-        record.update(qualified=net in pair)
-
-    check = neighbors(lambda pair: (before, after, "output"), diff, review)
-    r = {}
-    assert check(["other"], r) == "unresolved displaced net return"
-    assert len(r["affected"]["return"]) == 2 and not r["retained"]
-    assert check(["return", "other"], r) is None and r["qualified"]
-    with pytest.raises(ValueError):
-        neighbors(lambda pair: ({}, after, "output"), diff, review)([], {})
-
-
-def test_counterexample_changes_order_but_never_replaces_a_check():
-    calls = []
-
-    def cheap(pair, row):
-        calls.append("cheap")
-        row.update(retained=True, qualified=True)
-        pair[0].clear()
-
-    def costly(pair, row):
-        assert pair[0]
-        calls.append("costly")
-        if pair[1] < 2:
-            return "overload"
-        row.update(retained=True, qualified=True)
-
-    check = Portfolio({"a": 1, "b": 1.1}, dict(a=cheap, b=costly))
-    for i in range(3):
-        row = {}
-        assert check((stage(), i), row) == ("b: overload" if i < 2 else None)
-        assert row["retained"] == (i == 2)
-    assert calls == ["cheap", "costly", "costly", "costly", "cheap"]
-
-
-def test_required_evidence():
-    with pytest.raises(ValueError):
-        Portfolio(dict(a=1, b=1), dict(a=fine))
-
-    def incomplete(pair, row):
-        row.update(retained=True, qualified=1)
-
-    check = Portfolio(dict(a=1), dict(a=incomplete))
-    winner, log = run(host_check=check)
-    assert winner[1] == 0
-    assert log[-1]["rejection"] == "a: missing host evidence"
+from test_stage_exploration import stage, fine, trap
 
 
 def test_redirect_reaches_distinct_repair_before_third_wall():

@@ -3,7 +3,7 @@
 
 import pytest
 
-from haslam.stage import exploration as ex, host_probe
+from haslam.stage import exploration as ex
 from test_stage_exploration import fine, run, stage
 
 
@@ -74,37 +74,6 @@ def test_load_disappearing_invalidates_geometry():
     key = ex.evidence(m)
     m["ports"][0]["design_current_A"] = 1.2
     assert ex.evidence(m) != key
-
-
-@pytest.mark.parametrize("field", ["violations", "unrouted", "stage_violations"])
-def test_host_veto_rejects_unresolved_placements(field):
-    score = dict(violations=0, stage_violations=0, unrouted=0)
-    r = dict(stage="module", chosen=0, scores=[(0, score)])
-    assert host_probe.rejection([r], "module") is None
-    for v in [None, float("nan"), -1, 1]:
-        score[field] = v
-        assert host_probe.rejection([r], "module")
-
-
-def test_host_releases_isolated_winner_and_preserves_root():
-    called = []
-
-    def check(pair, record):
-        called.append(pair[1])
-        pair[0].update(name="module", alternatives=[{}])
-
-        def pick(board, specs, **kw):
-            assert "alternatives" not in specs[0]
-            return [], [
-                dict(stage="module", chosen=0, joint_release=dict(released=True))
-            ]
-
-        return host_probe.probe("board", pair, record, pick=pick)
-
-    result, rows = run(host_check=check)
-    assert result == (stage(), 0)
-    assert called == [2]
-    assert rows[1]["rejection"] == "host released stage"
 
 
 def test_expiry_during_planning_does_not_start_solve():

@@ -127,14 +127,34 @@ def _key(board, args, src):
     for path in sorted(package.rglob("*.py")):
         h.update(path.relative_to(package).as_posix().encode() + b"\0")
         h.update(hashlib.sha256(path.read_bytes()).digest())
-    for helper in sorted(SYNTH.parent.glob("stage_*.py")):
-        h.update(helper.name.encode() + b"\0")
+    # the synthesis' scripts: stage_synth.py's stage_*.py helpers, and the stage checkout's tools/research/power
+    # (p2_stage, search and what they import: stage_synth._power_dir)
+    helpers = [("elastic", f) for f in sorted(SYNTH.parent.glob("stage_*.py"))]
+    helpers += [("power", f) for f in sorted((Path(src) / "tools" / "research" / "power").glob("*.py"))]
+    for folder, helper in helpers:
+        h.update(f"{folder}/{helper.name}".encode() + b"\0")
         h.update(hashlib.sha256(helper.read_bytes()).digest())
+    # the environment the synthesis reads: planned heat sources and the caller's feed scenarios
+    h.update(json.dumps({k: os.environ.get(k) for k in SYNTH_ENV}, sort_keys=True).encode())
     h.update(json.dumps(args, sort_keys=True).encode())
     return h.hexdigest()[:20]
 
 
-SYNTH_GRACE_S = 900.0  # a converter already started may finish after the deadline; the process is killed after this
+SYNTH_ENV = ("HASLAM_PLANNED_HEAT", "HASLAM_STAGE_FEEDS")
+
+
+def synth_need(board, x=1.0):
+    """The stage synthesis' budget for `board` (seconds of haslam.budget's clock), x times its need: haslam.stage.menu's
+    need row (fitted on stage searches that ran to their end, by the board's commutation cells; menu.need_s). That row
+    was fitted on the menu's search (16 trials per cell); this synthesis runs --stage-trials (8) per cell plus its
+    feedback, so the row is taken as an upper bound until runs of this synthesis are fitted. The synthesis stops
+    starting converters past it (stage_synth.py --deadline-s, counted work); HASLAM_STAGE_SYNTH_S overrides it. A
+    board whose brief has no commutation cell needs none (0: the synthesis then holds nothing)."""
+    if os.environ.get("HASLAM_STAGE_SYNTH_S"):
+        return float(os.environ["HASLAM_STAGE_SYNTH_S"])
+    from haslam.stage import menu
+    size = menu.board_size(str(board))
+    return x * float(menu.need_s(str(board), size)) if size.get("cells") else 0.0
 
 
 def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=None, log=print, python=None,
@@ -142,10 +162,22 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
     """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
     ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
     src = stage_src()
-    if deadline_s is None and os.environ.get("HASLAM_STAGE_SYNTH_S"):
-        deadline_s = float(os.environ["HASLAM_STAGE_SYNTH_S"])
-    if deadline_s is not None and timeout is None:
-        timeout = deadline_s + SYNTH_GRACE_S
+    if deadline_s is None:
+        deadline_s = synth_need(board_path)
+    if deadline_s <= 0:
+        # no commutation cell in the board's brief (synth_need): nothing to synthesize
+        log("stages: no converter cell on the board, nothing to synthesize")
+        rep = dict(cached=False, seconds=0.0, synth_seconds=0.0, synth_charged_s=0.0, budget_s=0.0, modules=[],
+                   failed=[], partial=[], skipped="no commutation cell")
+        if portfolio:
+            rep["portfolio_trials"] = []
+        return [], rep
+    if timeout is None:
+        # the synthesis stops itself at its counted deadline; the converter in flight then finishes. Its wall limit is
+        # the budget contract of a subprocess stage (haslam.budget.stage_wall in work mode: CEILING_FACTOR x the
+        # budget, at least STAGE_WALL_FLOOR for its start-up, never past the hard deadline)
+        from haslam import budget as clock
+        timeout = min(clock.wall_left(), max(clock.STAGE_WALL_FLOOR, clock.CEILING_FACTOR * deadline_s))
     args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
                 seed=seed, physics=use_physics, deadline_s=deadline_s, feedback_steps=int(feedback_steps))
     if portfolio:
@@ -176,13 +208,14 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
     res = json.loads(out.read_text())
     specs = [compact(m) for m in res.get("modules") or []]
     rep = dict(file=str(out), cached=cached, seconds=round(time.time() - t0, 1), synth_seconds=res.get("seconds"),
+               synth_charged_s=res.get("charged_s"), budget_s=round(deadline_s, 1),
                modules=[dict(name=m["name"], cells=m["cells"], parts=sorted(m["parts"]), dropped=m.get("dropped_parts"),
                              quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W", "area_mm2", "scope")}
                                      for c, q in (m.get("quotes") or {}).items()}) for m in specs],
                failed=[dict(cells=f.get("cells"), error=f.get("error")) for f in res.get("failed") or []],
                partial=res.get("partial") or [], load_definition=res.get("load_definition", {}))
     if portfolio:
-        rep["portfolio_trials"] = res["portfolio_trials"]
+        rep["portfolio_trials"] = res.get("portfolio_trials") or []
     took = "cached" if cached else f"{rep['seconds']}s"
     log(f"stages: {len(specs)} modules ({', '.join(m['name'] for m in specs) or '-'}), {len(rep['failed'])} failed, "
         f"{took}")
@@ -624,12 +657,44 @@ def thermal_requests(design):
                        stage=body.name,rank=rank)
 
 
+VIA_SAME_MM = 1e-3     # mm: a delivered via this close to a source via of the same net and drill is that via
+
+
+def _added_vias(vias, baseline):
+    """The vias of `vias` not present in `baseline` (same net, same drill, centre within VIA_SAME_MM)."""
+    old = [(v.net, v.drill, v.x, v.y) for v in baseline]
+    return [v for v in vias if not any(n == v.net and abs(d - v.drill) < 1e-6 and math.dist((x, y), (v.x, v.y)) <= VIA_SAME_MM
+                                       for n, d, x, y in old)]
+
+
+def stage_via_violations(board, source, refs, policy):
+    """assembly.check_board on the stage bodies' pads only (`refs`), judging only the vias the stage flow added: a via
+    the input board already had (main's own in-pad thermal vias, a designer's) is never judged. Uses check_board's
+    `baseline` when haslam.stage.assembly has it, else filters the vias here by the same rule."""
+    import inspect
+    from types import SimpleNamespace
+    from haslam.stage import assembly
+    view = SimpleNamespace(footprints=[f for f in board.footprints if f.ref in refs], vias=list(board.vias),
+                           path=getattr(board, "path", None))
+    if "baseline" in inspect.signature(assembly.check_board).parameters:
+        return assembly.check_board(view, policy, baseline=source)
+    view.vias = _added_vias(view.vias, source.vias)
+    return assembly.check_board(view, policy)
+
+
 def final_audit(design, path):
-    """Check the delivered copper after all writers. Never infer connectivity from the placement model."""
+    """Check the delivered copper after all writers. Never infer connectivity from the placement model. Its DRC and
+    refill are charged to the run's clock (io.judge, fills_of) under the span elastic.stage_audit."""
+    from haslam import budget as clock
+    with clock.span("elastic.stage_audit"):
+        return _final_audit(design, path)
+
+
+def _final_audit(design, path):
     from collections import Counter
     from haslam.board.kicad_file import load
     from haslam.route.critical_recheck import RoutedBoard, fills_of
-    from haslam.stage import copper, escape, options
+    from haslam.stage import assembly, escape, options
     from . import io
 
     judged = io.judge(path, design=design)
@@ -637,8 +702,8 @@ def final_audit(design, path):
     source = load(str(design.source))
     fills = fills_of(str(path))
     routed = RoutedBoard(board, fills, brief={})
-    from haslam.stage import assembly
-    violations = assembly.check_board(board,assembly.permissions(source,design.source))
+    held = {r for i in stage_bodies(design) for r in design.bodies[i].refs}
+    violations = stage_via_violations(board, source, held, assembly.permissions(source, design.source))
     rows = []
     for i in stage_bodies(design):
         body = design.bodies[i]
@@ -894,12 +959,16 @@ def pick(board, specs, seed=0, log=print, *, ground=None, use_physics=True, init
 
         # Legacy modules can still aim fallback traces. Their copper is rebuilt
         # at load time, so do not reuse a placement measured before that change.
-        trial = io.load(board, modules=[s for j, s in enumerate(specs) if j not in released])
-        relax.seed(trial, seed=seed)
-        hints = _hints(trial)
-        for i in stage_ix:
-            if not specs[i].get("interface_complete") and (hint := hints.get(specs[i].get("name"))):
-                specs[i] = dict(specs[i], escape_hint=hint)
+        try:
+            trial = io.load(board, modules=[s for j, s in enumerate(specs) if j not in released])
+            relax.seed(trial, seed=seed)
+            hints = _hints(trial)
+            for i in stage_ix:
+                if not specs[i].get("interface_complete") and (hint := hints.get(specs[i].get("name"))):
+                    specs[i] = dict(specs[i], escape_hint=hint)
+        except Exception as e:  # noqa: BLE001 - no hints: escapes aim away from the loops only
+            report.append(dict(hints_error=f"{type(e).__name__}: {e}"[:300]))
+            log(f"stages: escape hints failed, escapes aim away from the loops only: {type(e).__name__}: {e}")
     elif initial_poses is not None and selected is not None:
         initial_poses.update({tuple(b.refs): (b.x, b.y, b.theta, b.side) for b in selected.bodies})
     return [s for j, s in enumerate(specs) if j not in released], report

@@ -908,10 +908,14 @@ def _bonded_groups(design, pins):
     copper that overlaps on a shared layer, or a body's own copper of the net (a module's tracks and vias, a
     part-attached ground via and its straps) touching both. Each group needs no band inside it. Above BOND_TREE pins
     the overlap pairs come from a spatial tree (the same groups, found faster; their order may differ).
-    HASLAM_PHYSICAL_PAD_BONDS=1 requires actual copper even for repeated pin numbers."""
+    HASLAM_PHYSICAL_PAD_BONDS=1 requires actual copper even for repeated pin numbers on a held stage module's own
+    pads (other parts keep the pin-number bond)."""
     # A repeated pin number may describe electrically common silicon
     # without any path between the lands in the manufactured copper.
     physical = os.environ.get("HASLAM_PHYSICAL_PAD_BONDS") == "1"
+
+    def staged(bi):
+        return getattr(design.bodies[bi], "stage", None) is not None
     n = len(pins)
     parent = list(range(n))
 
@@ -933,13 +937,13 @@ def _bonded_groups(design, pins):
                 (bi, pi), (bj, pj) = pins[i], pins[j]
                 pa_, pb_ = design.bodies[bi].pads[pi], design.bodies[bj].pads[pj]
                 same_pad = bi == bj and pa_.ref == pb_.ref and pa_.number and pa_.number == pb_.number
-                if (same_pad and not physical) or (lays[i] & lays[j] and shapes[i].intersects(shapes[j])):
+                if (same_pad and not (physical and staged(bi))) or (lays[i] & lays[j] and shapes[i].intersects(shapes[j])):
                     parent[find(i)] = find(j)
     else:
         first = {}
         for i, (bi, pi) in enumerate(pins):
             p = design.bodies[bi].pads[pi]
-            if p.number and not physical:
+            if p.number and not (physical and staged(bi)):
                 k = (bi, p.ref, p.number)
                 if k in first:
                     parent[find(i)] = find(first[k])
