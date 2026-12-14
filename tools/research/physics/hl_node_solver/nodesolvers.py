@@ -281,3 +281,19 @@ def install(ES, variant):
         ES.splu_node_system = fac
         return
     return _install1(ES, variant)
+
+
+_install2 = install
+
+
+def install(ES, variant):
+    """p1:<variant>: the preconditioner's blocks over 1 x 1 cells (System.precond_patch = 1) with <variant>'s solver."""
+    if variant.startswith("p1:"):
+        orig = ES.System._precond
+
+        def pre(self, patch=None):
+            self.precond_patch = 1
+            return orig(self, 1)
+        ES.System._precond = pre
+        return _install2(ES, variant[3:])
+    return _install2(ES, variant)
