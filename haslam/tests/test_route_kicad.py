@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from connectivity_fixtures import connectivity_board
+from connectivity_fixtures import connectivity_board, layer_gap_board, tangent_pads_board, unflashed_pad_board
 from haslam.board import pcbnew_io, sexpr
 from haslam.route import bridge, constraints, drc, effective, freerouting, specctra, translate
 
@@ -638,3 +638,62 @@ def test_routing_connectivity_is_kicads(tmp_path):
         assert norm(lm) == norm(kicad.values()), net
         assert norm(nc) == norm(kicad.values()), net
         assert len(kicad) == (2 if net == "C9" else 1), net
+
+
+def test_a_track_part_without_a_pad_is_open_in_kicad(tmp_path):
+    """KiCad counts a part of tracks that reaches no pad as a cluster of its own (an unconnected item):
+    lastmile's parts count it too, and call it stranded (eurovibes belegt's last +3V3 connection: an
+    F.Cu and an In1.Cu track ending on one point with no via there)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile
+    from haslam.route.critical_space import Space
+    p = tmp_path / "gap.kicad_pcb"
+    net = layer_gap_board(p)
+    got = pcbnew_io.copper_items(p, clusters=True)
+    assert got["unconnected"] == 1
+    info = pcbnew_io.export_dsn(p, tmp_path / "gap.dsn")
+    sp = Space(load(p), info, plan=constraints.plan(info, p, {}))
+    ps = [q for q in lastmile.parts(sp, {}, net) if lastmile._relevant(q)]
+    assert len(ps) == 2 and lastmile.stranded(ps[1]) and not lastmile.stranded(ps[0])
+
+
+def test_a_plated_pad_with_no_copper_yet_is_a_pad_to_reach(tmp_path):
+    """A plated pad whose copper KiCad removes on every layer nothing connects on, with nothing connected
+    yet, has no copper; KiCad still counts it as a pad to reach (one unconnected item), and a track of its
+    net meeting it brings its ring back. The export gives it the copper it has once connected, so the
+    plan has a pin for it and lastmile's parts see two parts (gugray magic eye's pogo pins J2: their nets
+    were seen whole, the open connections never joined nor diagnosed)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile
+    from haslam.route.critical_space import Space
+    p = tmp_path / "unflashed.kicad_pcb"
+    net = unflashed_pad_board(p)
+    assert pcbnew_io.copper_items(p, clusters=True)["unconnected"] == 1
+    info = pcbnew_io.export_dsn(p, tmp_path / "u.dsn")
+    pad = next(q for q in info["pads"] if q["ref"] == "B1")
+    assert pad["flash_on_connect"] and sorted(pad["layers"]) == ["B.Cu", "F.Cu"] and (pad.get("poly") or pad.get("poly_by_layer"))
+    assert not next(q for q in info["pads"] if q["ref"] == "A1")["flash_on_connect"]
+    plan = constraints.plan(info, p, {})
+    assert ("B1", pad["pin"]) in plan.pin_class or (pad["comp"], pad["pin"]) in plan.pin_class
+    sp = Space(load(p), info, plan=plan)
+    assert len([q for q in lastmile.parts(sp, {}, net) if lastmile._relevant(q)]) == 2
+
+
+def test_pad_connectivity_tests_kicads_copper_not_the_outside_error(tmp_path):
+    """A round pad tangent to a square pad of its net is apart in KiCad (its arc is not grown), two square
+    pads abutting and a round pad 0.01 mm into a square one are joined: lastmile.parts and repair.net_clusters
+    agree (the export's pad polygons grow arcs by the board's max error, which joined bitwiseajeet esp32's
+    U5 ground vias to its pads, so its open ground connections were never seen)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile, repair
+    from haslam.route.critical_space import Space
+    p = tmp_path / "tangent.kicad_pcb"
+    want = tangent_pads_board(p)
+    got = pcbnew_io.copper_items(p, clusters=True)
+    kicad = {n: len({i["cluster"] for i in got["items"] if i["net"] == n}) for n in want}
+    assert kicad == want
+    info = pcbnew_io.export_dsn(p, tmp_path / "t.dsn")
+    plan = constraints.plan(info, p, {})
+    sp = Space(load(p), info, plan=plan)
+    assert {n: len(lastmile.parts(sp, {}, n)) for n in want} == want
+    assert {n: len(repair.net_clusters(n, info, {}, [], plan.copper)) for n in want} == want

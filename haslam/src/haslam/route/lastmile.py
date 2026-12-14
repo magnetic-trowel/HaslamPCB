@@ -106,7 +106,8 @@ def parts(space, fills, net):
     nodes = []
     for it in space.pads:
         if it.net == net and it.kind == "pad":
-            nodes.append(_Node("pad", it, it.layers, it.geom))
+            # the copper KiCad's connectivity tests (Item.conn: arcs not grown by the export's error)
+            nodes.append(_Node("pad", it, it.layers, it.conn if it.conn is not None else it.geom))
     for it in space.existing + space.routed:
         if it.net != net:
             continue
@@ -394,9 +395,11 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     physics). `max_joins` bounds the joins (None: no bound), `deadline` (clock_now())
     the time: no join starts after it; `rip` False: joins around everything only, nothing is
     ripped. Rip-up works in transactions (see below); `txn` False keeps every join (for a caller
-    that reroutes the ripped nets afterwards). Returns {joined, failed, ripped: [uuid],
-    ripped_soft: [uuid], rerouted: [net], added: [uuid], nets: {net: status}, undone,
-    reached: [net] (the nets that had a turn, as `nets` names them; see round_robin)}."""
+    that reroutes the ripped nets afterwards). Copper of the nets that reaches no pad (stranded:
+    left by a rip-up here or by an earlier stage) is taken out, not joined. Returns {joined, failed,
+    ripped: [uuid], ripped_soft: [uuid], pruned: [uuid] (stranded copper taken out), rerouted: [net],
+    added: [uuid], nets: {net: status}, undone, reached: [net] (the nets that had a turn, as `nets`
+    names them; see round_robin)}."""
     import time
     cap = max_joins if max_joins is not None else float("inf")
 
@@ -417,6 +420,8 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
         # the DRC report names nets unescaped ("A/B" for the board's "A{slash}B")
         given = dict(zip(board_nets(nets, known), nets))     # board name -> caller's
         nets = list(given)
+    # copper that reaches no pad goes first, for nothing: no join can make it carry current (stranded)
+    pruned_ids = {it.uuid: it.net for net in nets for it in prune(sp, fp, net, fixed)}
     open_now = {net: count for net in nets if (count := _open_count(sp, fp, net))}
     queue = list(open_now)
     # a net goes back on the queue only after progress: when its open count falls below the
@@ -485,6 +490,12 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
             added += new
             removed += ripped
             hit = set()
+            for n in dict.fromkeys(it.net for it in ripped):
+                # a rip that cuts a net leaves a side of it reaching no pad (a via ripped between
+                # two layers' tracks): that side goes too, or it stays open where KiCad sees it
+                gone = prune(sp, fp, n, fixed)
+                removed += gone
+                pruned_ids.update((it.uuid, it.net) for it in gone)
             for it in ripped:
                 if not _own(it):
                     ripped_ids[it.uuid] = it.net
@@ -502,7 +513,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
         root = queue.pop(0)
         rep["reached"].append(given.get(root) or (unescape(root) if given else root))
         added, removed, before, local = [], [], {root: open_now.get(root, 0)}, [root]
-        saved = (dict(hist), dict(ripped_ids), rep["joined"], rep["failed"], joins)
+        saved = (dict(hist), dict(ripped_ids), rep["joined"], rep["failed"], joins, dict(pruned_ids))
         left = False
         while local and more() and joins - saved[4] < TXN_JOINS:
             net = local.pop(0)
@@ -527,6 +538,7 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
         _restore(sp, [it for it in removed if id(it) not in mine])
         hist.clear(); hist.update(saved[0])
         ripped_ids.clear(); ripped_ids.update(saved[1])
+        pruned_ids.clear(); pruned_ids.update(saved[5])
         rep["joined"], rep["failed"] = saved[2], saved[3] + 1
         rep["undone"] = rep.get("undone", 0) + 1
         log(f"last mile {root}: undone, {sum(before.values())} -> {sum(after.values())} open on "
@@ -535,7 +547,8 @@ def close(board, info, plan, fills, out, nets=None, sev=None, fixed=(), log=prin
     rep["ripped_soft"] = sorted(u for u in ripped_ids if u in soft)
     rep["rerouted"] = sorted(n for n in set(ripped_ids.values())
                              if len([p for p in parts(sp, fp, n) if _relevant(p)]) < 2)
-    rep["added"] = _write(sp, board, out, remove=rep["ripped"])
+    rep["pruned"] = sorted(pruned_ids)
+    rep["added"] = _write(sp, board, out, remove=rep["ripped"] + rep["pruned"])
     # which join laid each new item: a caller may take out the joins KiCad's DRC faults
     rep["join_of"] = {it.uuid: it.owner[1] for it in sp.routed if _own(it)}
     boxes = {}
@@ -596,11 +609,33 @@ def _open_count(sp, fp, net):
 
 
 def _relevant(part):
-    """A part KiCad's ratsnest counts: it holds a pad, or zone fill that a track or via of the
-    net reaches (track-only parts are tails; a fill piece nothing reaches is an island KiCad
-    keeps or drops by the zone's island rule, never a missing connection)."""
-    kinds = {n.kind for n in part}
-    return "pad" in kinds or ("fill" in kinds and bool(kinds & {"track", "via"}))
+    """A part KiCad's ratsnest counts: every part but a lone fill piece. KiCad 10.0.7 leaves only an
+    orphaned cluster of one zone-fill item out of its ratsnest (an island the zone's island rule keeps
+    or drops, never a missing connection); a part of tracks and vias that reaches no pad is a cluster
+    like any other, and its missing connection one of the DRC's unconnected items (eurovibes belegt:
+    a +3V3 track on In1.Cu and one on F.Cu ending at one point with no via there, the In1.Cu side
+    reaching no pad; counted as a tail here, it was never joined nor diagnosed, and KiCad kept it
+    open to the end; test_route_kicad.py checks it on a synthetic board)."""
+    return {n.kind for n in part} != {"fill"}
+
+
+def stranded(part, fixed=()):
+    """Whether `part` is copper that reaches no pad and no fill of its net: tracks and vias only, all of
+    them the board's own unlocked copper (not `fixed`). It carries no current to any pin, so taking it
+    out closes its missing connection without new copper (a join would add a stub to it instead)."""
+    return all(n.kind in ("track", "via") and n.item.owner == "existing" and not n.item.locked
+               and n.item.uuid not in fixed for n in part)
+
+
+def prune(sp, fp, net, fixed=()):
+    """Take the stranded parts of `net` (see stranded) out of `sp`; returns their items."""
+    out = []
+    for p in parts(sp, fp, net):
+        if stranded(p, fixed):
+            out += [n.item for n in p]
+    if out:
+        sp.remove(out)
+    return out
 
 
 def _commit(sp, rt):

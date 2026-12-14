@@ -57,6 +57,26 @@ def test_congestion_is_not_blamed_on_a_rule(tmp_path):
     assert out["blocked"][0]["pads"] == ["C4.1"] and len(out["congestion"]) == 1
 
 
+def test_a_layer_change_with_no_via_is_stranded_copper(tmp_path):
+    """A track from C4.1 on F.Cu and one on B.Cu end on one point with no via there (eurovibes belegt's
+    +3V3 at (125.34, 109.702)): the B.Cu side reaches no pad. It is diagnosed as stranded copper at that
+    point, a layer change, which the last mile takes out (unlocked) or a via must join (the input's),
+    not left out of the diagnosis (it said "0 rules, 0 congestion, 0 not diagnosed" for it)."""
+    p = F.write_board(tmp_path)
+    a, b = W.new_uuid(), W.new_uuid()
+    W.append_items(p, p, tracks=[(XTAL, "F.Cu", 0.25, (112.52, 120.5), (112.52, 118.0), a, False),
+                                 (XTAL, "B.Cu", 0.25, (112.52, 118.0), (110.0, 118.0), b, False)])
+    rep = _report(XTAL, ("C4", 1), ("U2", 2))
+    out = _diagnose(p, rep)
+    assert len(out["stranded"]) == 1 and not out["unseen"]
+    st = out["stranded"][0]
+    assert st["cause"] == "stranded" and st["layer_change"] and st["items"] == [b] and not st["fixed"]
+    assert st["at"] == [112.52, 118.0] and st["layers"] == ["B.Cu"]
+    assert "no via there" in st["line"] and st["line"] in out["summary"]
+    out = _diagnose(p, rep, input_ids={b})
+    assert out["stranded"][0]["fixed"] == [b] and "a via or a route" in out["stranded"][0]["line"]
+
+
 def test_a_gap_a_narrower_track_fits_blames_the_minimum_width(tmp_path):
     """A 0.54 mm gap between +3V3 pads at 0.2 mm clearance leaves 0.14 mm for a track: the board's
     0.15 mm minimum (board setup) binds, and the report says which narrower track would pass,

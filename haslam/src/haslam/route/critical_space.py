@@ -67,7 +67,7 @@ class Item:
     tracks_only: a rule area that keeps out tracks only
     """
     __slots__ = ('kind', 'net', 'layers', 'geom', 'r', 'cls', 'bbox', 'owner', 'hole', 'smd', 'vias_only', 'tracks_only',
-                 'local', 'fp', 'idx', 'uuid', 'width', 'drill', 'locked', 'pos', 'exact')
+                 'local', 'fp', 'idx', 'uuid', 'width', 'drill', 'locked', 'pos', 'exact', 'conn')
 
     def __init__(self, kind, net, layers, geom, r=0.0, cls=None, owner=None, hole=None, smd=False,
                  vias_only=False, tracks_only=False):
@@ -75,6 +75,7 @@ class Item:
         self.owner, self.hole, self.smd, self.vias_only = owner, hole, smd, vias_only
         self.tracks_only = tracks_only
         self.local = None
+        self.conn = None        # pads: the copper KiCad's connectivity tests, where it is not `geom`
         self.fp = None
         self.idx = -1
         self.uuid = ''
@@ -247,6 +248,10 @@ class Space:
                         break
             it.idx = k
             it.exact = exact
+            conn = [CN._poly(r) for l, rs in (pd.get("conn_by_layer") or {}).items() if l in pd["layers"] for r in rs]
+            conn = [g for g in conn if g is not None and not g.is_empty]
+            if conn:
+                it.conn = unary_union(conn)
             it.uuid = pd.get("uuid") or ""
             pos = pd.get("pos") or [geom.centroid.x, geom.centroid.y]
             it.pos = (float(pos[0]), float(pos[1]))
