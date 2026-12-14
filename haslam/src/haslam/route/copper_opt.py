@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Bounded copper search in the post-route power pass (power_copper.optimization; default "auto": objective efficiency
-on every rail and return with a known current and voltage, auto_policy).
+on every rail and return with a known current and voltage, auto_policy). Every policy, the default included, may add
+rows of parallel vias and plane-stitch vias; each is priced by the net's sheet solve plus the holes it cuts (_Holes).
 
 The caller supplies the objective and electrical envelope. The original
 geometry competes with every plan. Only change the live Space after scoring.
@@ -378,6 +379,139 @@ def _arrays(pc, pieces, vias, limit):
             yield list(added)
 
 
+def _net_pads(pc, net):
+    return [(f"{p.owner[0]}.{p.owner[1]}", p.geom, p.layers) for fp in pc.sp.pads_by_fp.values() for p in fp
+            if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)]
+
+
+def _own(pc, net, pieces, pads):
+    """{layer: the net's copper} of a candidate: its tracks, the net's fills and its pads."""
+    shapes = {}
+    for t in pieces:
+        shapes.setdefault(t.layer, []).append(LineString(arcs.track_coords(t)).buffer(t.width / 2))
+    for layer, gs in (pc.fills.get(net) or {}).items():
+        shapes.setdefault(layer, []).extend(gs)
+    for _, g, layers in pads:
+        for layer in layers:
+            shapes.setdefault(layer, []).append(g)
+    return {layer: unary_union(gs) for layer, gs in shapes.items()}
+
+
+class _Holes:
+    """What an added through via does outside its own net's sheet solve, priced in the objective's currency (mW of
+    copper loss), or refused where it cannot be priced.
+
+    A through via crosses every copper layer. Where another net's fill covers the via's antipad (the via's radius
+    plus the larger of that net's zone clearance and the board's via clearance), the refill cuts a hole in it:
+    - a loaded net's loss rises by the difference of two sheet solves of that net under its own current and DC plan,
+      with and without the candidate's holes (merged antipads make a slot, and the solve sees it). Removing copper
+      cannot lower a sheet's loss (Thomson's principle), so a negative difference is the mesh's and counts zero;
+    - a net with no current (a shield or signal fill) loses nothing in DC; a power or ground net whose current or DC
+      plan is unknown cannot be priced, and holes that leave a net open sever it: such sites are refused;
+    - a track of a third net on a layer next to the cut copper loses its reference plane over the hole (its return
+      current detours around it). The default objective prices no signal's return path, so the site is refused.
+    Own copper: the drill removes a disc of the net's own copper on every layer where it lands in that copper. An
+    insulating disc of area A in a sheet dissipating p per unit area adds 2 A p (dilute 2-D inclusion, sigma_eff =
+    sigma (1 - f) / (1 + f)); p is bounded by the candidate's peak density, rho J^2 t: an upper bound.
+    """
+
+    def __init__(self, pc, net, cfg):
+        self.pc, self.net, self.cfg = pc, net, cfg
+        self.sites = {}
+        self.base = {}
+
+    def _radius(self, other, layer, size):
+        zc = max((z.clearance or 0.0 for z in getattr(self.pc.board, "zones", None) or []
+                  if z.net == other and layer in (z.layers or [])), default=0.0)
+        return size / 2 + max(zc, self.pc.sp._generic_need(self.net, "via", layer))
+
+    def cuts(self, v, own):
+        """{(other net, layer): antipad disc} the via cuts, or None when a cut cannot be priced. own: {layer: the
+        net's copper}; where it holds the via's land, other nets' fills already keep their clearance from it."""
+        p = Point(v.x, v.y)
+        land = p.buffer(v.size / 2)
+        held = frozenset(l for l, g in own.items() if g.covers(land))
+        key = (round(v.x, 6), round(v.y, 6), v.size, held)
+        if key not in self.sites:
+            self.sites[key] = self._cuts(v, held)
+        return self.sites[key]
+
+    def _cuts(self, v, held):
+        pc, sp = self.pc, self.pc.sp
+        p = Point(v.x, v.y)
+        out = {}
+        for n, byl in pc.fills.items():
+            if n == self.net:
+                continue
+            for layer, gs in (byl or {}).items():
+                if layer not in sp.cu or layer in held or not gs:
+                    continue
+                r = self._radius(n, layer, v.size)
+                disc = p.buffer(r)
+                if not any(g.intersects(disc) for g in gs):
+                    continue
+                if (n in pc.power or n in pc.ground) and self._base(n) is None:
+                    return None
+                for adj in (getattr(pc, "adj", None) or {}).get(layer, []):
+                    if any(it.kind == "track" and it.net not in (n, self.net) and sp._dist(it, p) < r
+                           for it in sp.query(adj, disc.bounds)):
+                        return None
+                out[n, layer] = disc
+        return out
+
+    def _solve(self, n, fills):
+        pc = self.pc
+        amps, inj = self.base[n][:2]
+        r = width.physics_net(n, [t for t in pc.board.tracks if t.net == n], [v for v in pc.board.vias if v.net == n],
+                              _net_pads(pc, n), fills, inj, amps, AUTO_RISE_C, outer={pc.sp.cu[0], pc.sp.cu[-1]},
+                              t_of=pc.sp.tcu, z=pc.sp.z, board_h=pc.sp.thickness)
+        return r["loss_w"] * 1e3 if r.get("resistance_model") == "sheet" else None
+
+    def _base(self, n):
+        """(amps, injections, loss mW) of a loaded net; None when it carries no current or cannot be solved."""
+        if n not in self.base:
+            pc = self.pc
+            amps = pc.current.get(n) or 0.0
+            inj = ((self.cfg.get("nets") or {}).get(n) or {}).get("injections") or plan_injections(pc, n)
+            pads = _net_pads(pc, n)
+            if inj is None and len(pads) == 2:
+                inj = {pads[0][0]: 1.0, pads[1][0]: -1.0}
+            self.base[n] = None
+            if amps > 0 and inj:
+                self.base[n] = (amps, inj, None)
+                loss = self._solve(n, pc.fills.get(n) or {})
+                self.base[n] = (amps, inj, loss) if loss is not None else None
+        return self.base[n]
+
+    def price(self, added, own, density):
+        """mW the added vias cost outside the net's own solve (None: they sever another net)."""
+        pc = self.pc
+        holes = {}
+        for v in added:
+            for k, disc in self.cuts(v, own).items():
+                holes.setdefault(k, []).append(disc)
+        mw = 0.0
+        for n in sorted({n for n, _ in holes}):
+            if not self._base(n):
+                continue                      # no current: no DC loss (a loaded net without a plan was refused)
+            fills = {}
+            for layer, gs in (pc.fills.get(n) or {}).items():
+                cut = unary_union(holes.get((n, layer), []))
+                fills[layer] = gs if cut.is_empty else [
+                    x for g in gs for x in getattr(g.difference(cut), "geoms", [g.difference(cut)]) if not x.is_empty]
+            loss = self._solve(n, fills)
+            if loss is None:
+                return None
+            mw += max(0.0, loss - self.base[n][2])
+        for v in added:
+            p = Point(v.x, v.y)
+            for layer, g in own.items():
+                if g.covers(p):
+                    mw += (2 * math.pi * (v.drill / 2) ** 2 * materials.RHO_CU_OHM_MM * density ** 2
+                           * pc.sp.tcu[layer] * 1e3)
+        return mw
+
+
 def _search(pc, net, s, cfg, items):
     ts = [t for t in pc.board.tracks if t.net == net]
     pads = [
@@ -397,6 +531,17 @@ def _search(pc, net, s, cfg, items):
 
     via_price = cfg.get("price_per_via", 0.)
     seen = set()
+    holes = _Holes(pc, net, cfg)
+    owns = {}
+
+    def own(pieces):
+        if id(pieces) not in owns:
+            owns[id(pieces)] = (pieces, _own(pc, net, pieces, pads))     # the list held: its id stays unique
+        return owns[id(pieces)][1]
+
+    def priceable(pieces, added):
+        """The added vias whose holes in other nets can be priced (_Holes), in their order."""
+        return [v for v in added if holes.cuts(v, own(pieces)) is not None]
 
     def measure(candidate):
         _, pieces, info = candidate[:3]
@@ -435,6 +580,12 @@ def _search(pc, net, s, cfg, items):
             max(info["drop_mv"] / s["drop_mv"], info["rise_c"] / s["rise_c"], info["density"] / width.J_MAX)
             / width.MARGIN
         )
+        if len(candidate) > 3 and candidate[3]:
+            side = holes.price(candidate[3], own(pieces), info["density"])
+            if side is None:
+                info.update(fail=info["fail"] + ["severs_other_net"])
+                return False                  # unpriceable: never ranked, even against a failing original
+            info["side_mw"] = side
         return True
 
     cheapest = cfg["objective"] == "cheapest"
@@ -442,13 +593,14 @@ def _search(pc, net, s, cfg, items):
     def rank(info):
         if info.get("open"):
             return (2,)
+        loss = info["loss_mw"] + info.get("side_mw", 0.)
         if info["fail"]:
-            return (1, info["stress"], info["loss_mw"])
+            return (1, info["stress"], loss)
         if cheapest:
             # With no rates a plane has zero track area. Prefer fewer holes on equal area.
             count = info.get("added_vias", 0) if not ts and not any(k.startswith("price_per_") for k in cfg) else 0
-            return (0, info["cost"], count, info["loss_mw"])
-        return (0, info["loss_mw"], info["cost"])
+            return (0, info["cost"], count, loss)
+        return (0, loss, info["cost"])
 
     base = _candidate(pc, ts, [[t] for t in ts], 0, cfg)
     base[2]["path"] = "original"
@@ -507,9 +659,14 @@ def _search(pc, net, s, cfg, items):
             opt[2].update(path=path, cap_mm=w)
             if opt[1] != ts:
                 choices[key] = opt
-            # the default policy (auto) adds no vias: rows and plane links are a policy's choice until A/B tested
-            if vias and path == "straight" and pc.o["vias"] and not cfg.get("auto") and not any(t.locked for t in ts):
+            # rows of parallel vias, every policy: each priced by the sheet solve and its holes (_Holes)
+            if vias and path == "straight" and pc.o["vias"] and not any(t.locked for t in ts):
+                rows = set()
                 for added in _arrays(pc, opt[1], vias, s.get("max_parallel_vias", 4)):
+                    added = priceable(opt[1], added)
+                    if not added or len(added) in rows:
+                        continue
+                    rows.add(len(added))
                     q = dict(opt[2], added_vias=len(added), path="via array")
                     # A lower-cost ordering estimate only. The sheet solve determines current sharing.
                     barrel = sum(pc.sp.thickness * tm / materials.barrel_area_mm2(v.drill) for v in vias)
@@ -544,7 +701,7 @@ def _search(pc, net, s, cfg, items):
         return (q["estimate_squares"], q["cost"])
 
     trials = sorted(choices.values(), key=order)
-    if ((pc.fills.get(net) and s.get("plane_stitching", cfg.get("plane_stitching", not cfg.get("auto"))))
+    if ((pc.fills.get(net) and s.get("plane_stitching", cfg.get("plane_stitching", True)))
             or s.get("via_in_pad", cfg.get("via_in_pad", False))):
         from .plane_links import links
         # Evaluate links on the widest legal profile. Retain the unmodified route and
@@ -552,6 +709,9 @@ def _search(pc, net, s, cfg, items):
         host = _candidate(pc, ts, profiles[0][1], cap, cfg) if profiles else _candidate(pc, [], [], cap, cfg)
         by_path = {}
         for path, added in links(pc, net, pads, host[1], s, cfg, inj):
+            added = priceable(host[1], added)
+            if not added or any(len(t[3]) == len(added) for t in by_path.get(path, [])):
+                continue
             q = dict(host[2], path=path, added_vias=len(added))
             q.pop("open", None)
             q["cost"] += via_price * (len(added) + len(vias))
