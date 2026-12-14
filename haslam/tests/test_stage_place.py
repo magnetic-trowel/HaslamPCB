@@ -165,6 +165,7 @@ def test_member_without_room_is_placed_first(stage, monkeypatch):
             return None                             # the inductor's room is gone once a cap is placed
         return orig(self, fp, targets, placed, **kw)
     monkeypatch.setattr(P.Scene, "place", place)
+    monkeypatch.setattr(C, "_push", lambda *a, **k: None)        # the caps cannot be pushed aside
     out, notes = C.poses(b, cell, info, C.DEFAULT, fills={})
     assert notes["unplaced"] == []
     assert notes["unplaced_first_pass"] == ["L1"]

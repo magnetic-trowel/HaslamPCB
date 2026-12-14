@@ -100,11 +100,51 @@ def _profile(pc, t, it, points, cap):
             a, b = [tuple(round(v, 6) for v in seg.interpolate(d).coords[0]) for d in (x, y)]
             if a == b:
                 continue
-            legal = next((u for u in steps if u <= w and pc._legal(t.net, t.layer, u, a, b, {it})), None)
-            if legal is None:
-                return None
-            result.append(replace(t, start=a, end=b, width=legal))
+            # the track's own width is kept as the normal pass keeps it (an existing violation is not this pass's)
+            legal = next((u for u in steps if u <= w and (u <= t.width + 1e-9 or pc._legal(t.net, t.layer, u, a, b, {it}))),
+                         t.width)
+            side = _sided(pc, t, it, a, b, legal, steps) if legal < cap - 1e-9 else None
+            result.extend(side or [replace(t, start=a, end=b, width=legal)])
     return result
+
+
+# mm: the one-sided strip's blocked edge stands this far inside the original's, which may already sit at clearance
+SIDED_GAP_MM = 0.01
+
+
+def _sided(pc, t, it, a, b, legal, steps):
+    """A run that a neighbour on one side keeps narrow, widened to the other: a strip of width u that keeps the
+    original's edge on the blocked side (centre offset (u - w)/2; flush ends, else pulled in as far), joined to the run's ends by jogs of the run's
+    symmetric width (inside it and the strip, but checked). Only where the strip is wider than the symmetric
+    width and the run is at least min_run long. None when neither side gains."""
+    if not pc.o.get("sided", True) or math.dist(a, b) < pc.o["min_run"]:
+        return None
+    pa, pb = np.array(a), np.array(b)
+    L = math.dist(a, b)
+    ax = (pb - pa) / L
+    n = np.array([-ax[1], ax[0]])
+    best = None
+    for u in steps:
+        if u <= legal + 1e-9 or (best and u <= best[0]):
+            break
+        e = (u - t.width) / 2
+        # flush ends first, then pulled in by e so the strip's caps stay inside the run's length
+        for sign, k in ((1, 0), (-1, 0), (1, e), (-1, e)):
+            if L - 2 * k < pc.o["min_run"] / 2:
+                continue
+            o = n * sign * (e + SIDED_GAP_MM)
+            a2, b2 = (tuple(round(float(v), 6) for v in q) for q in (pa + ax * k + o, pb - ax * k + o))
+            if pc._legal(t.net, t.layer, u, a2, b2, {it}) and all(
+                    pc._legal(t.net, t.layer, legal, q, q2, {it}) for q, q2 in ((a, a2), (b, b2))):
+                best = (u, a2, b2)
+                break
+        if best:
+            break
+    if not best:
+        return None
+    u, a2, b2 = best
+    return [replace(t, start=a, end=a2, width=legal), replace(t, start=a2, end=b2, width=u),
+            replace(t, start=b2, end=b, width=legal)]
 
 
 def _profiles(pc, ts, items, pads, s):
@@ -573,6 +613,22 @@ def rail_volts(pc):
     return out
 
 
+def plan_injections(pc, net):
+    """{"REF.NUM": weight} of `net`'s pads under the evaluator's DC plan (power_copper.plan_inj), sources scaled to sum
+    1 and loads to -1 (physics_net scales them to the net's current), or None without a source and a load on it."""
+    plan = getattr(pc, "plan_inj", None) or {}
+    if not plan:
+        return None
+    toks = {f"{p.owner[0]}.{p.owner[1]}" for fp in pc.sp.pads_by_fp.values() for p in fp
+            if p.kind == "pad" and p.net == net and isinstance(p.owner, tuple)}
+    inj = {k: float(v) for k, v in plan.items() if k in toks and v}
+    pos = sum(v for v in inj.values() if v > 0)
+    neg = -sum(v for v in inj.values() if v < 0)
+    if pos <= 0 or neg <= 0:
+        return None
+    return {k: v / pos if v > 0 else v / neg for k, v in inj.items()}
+
+
 def auto_policy(pc):
     """The default policy: objective efficiency on every rail and return with a current (operating facts) and a voltage
     (rail_volts). A return's drop is in series with every load that returns through it, so it takes
@@ -598,6 +654,9 @@ def auto_policy(pc):
             continue
         nets[n] = dict(amps=float(amps), drop_mv=1e3 * v * width.DROP_SHARE * width.DROP_SPLIT, rise_c=AUTO_RISE_C,
                        max_width_mm=width_cap(pc.o["max_width"], amps))
+        inj = plan_injections(pc, n)
+        if inj:
+            nets[n]["injections"] = inj
     return dict(objective="efficiency", nets=nets, auto=True) if nets else None
 
 

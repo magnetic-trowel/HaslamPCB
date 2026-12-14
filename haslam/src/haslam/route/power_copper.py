@@ -867,12 +867,16 @@ class PowerCopper:
         nets_of = {}
         for f in self.board.footprints:
             nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
-        self.current = design_currents(self.path, op, nets_of, self.power, self.ground)
-        self.current_src = {n: "operating" for n, a in self.current.items() if a > 0}
+        self.current = net_currents(op, nets_of, self.power, self.ground) if op else {}
+        self.current_src = {n: "operating" for n in self.current}
+        declared = design_currents(self.path, op, nets_of, self.power, self.ground)   # + the design's rated loads
+        for n, a in declared.items():
+            if a > self.current.get(n, 0.0):
+                self.current[n], self.current_src[n] = a, "declared"
         self.plan_inj, self.plan_src = {}, {}   # the evaluator's DC plan: {"REF.NUM": A}, {"REF.NUM": sources}
         self.track_amps = {}      # {track uuid: A} through each routed track under the plan (branch_currents)
         if self.o.get("plan_currents", True):
-            self._plan_currents(op)  # before the automatic policy: a rail the plan loads is one with a known current
+            self._plan_currents(op)
         opt = self.o.get("optimization")
         if opt in (None, "auto"):
             from .copper_opt import auto_policy
@@ -886,7 +890,6 @@ class PowerCopper:
             policy = parse_policy(opt, self.power | self.ground)
             self.o["optimization"] = policy
             self.current.update({n: spec["amps"] for n, spec in policy["nets"].items()})
-            self.current_src.update({n: "policy" for n in policy["nets"]})
         asm = ((op or {}).get("requirements") or {}).get("assembly") or {}
         self.hand_solder = bool(asm.get("hand_solder_ok")) or asm.get("process") == "hand"
         self.process = process_of(asm)
@@ -925,9 +928,9 @@ class PowerCopper:
         self.t_setup = clock_now() - t0
         if self.plan_inj:
             self.stats["currents_from_plan"] = {n: [round(self.current[n], 4), self.current_src[n]]
-                                                for n, src in sorted(self.current_src.items()) if src.startswith("plan")}
+                                                for n in sorted(self.current) if self.current_src[n] != "operating"}
         if self.stranded:
-            self.stats["poured_rails"] = self.stranded
+            self.stats["stranded_rails"] = self.stranded
         log(f"[power-copper] currents {dict((k, round(v, 3)) for k, v in self.current.items())}")
         log(f"[power-copper] {len(self.power)} rails, {len(self.ground)} grounds, {len(self.switch)} switch nodes, "
             f"{len(self.victims)} victim nets; setup {self.t_setup:.1f}s")
@@ -1001,7 +1004,7 @@ class PowerCopper:
 
     def pour_rails(self, mode):
         """{net: [loaded pads its own pour misses]}: the rails grown as pours (pour_rails setting). "loaded": every
-        rail the DC plan loads that no pour of its own already carries (stranded_rails with poured=False);
+        rail the DC plan loads that no pour of its own already carries (stranded_rails with poured_only=False);
         "stranded": only rails with an inherited pour that no longer spans their loads; otherwise none."""
         if mode == "loaded":
             return self.stranded_rails(poured_only=False)
@@ -1419,7 +1422,9 @@ class PowerCopper:
         try:
             facts = board_facts(self.op, str(self.path))
             src = {}
-            inj = DC.planned_injections(load(self.path), facts, sources=src) if facts else {}
+            # per_net: every net balances on its own (series parts conduct): without it a rail behind a sense
+            # resistor or a switch had no balanced current, solved to no loss, and was left narrow as "quiet"
+            inj = DC.planned_injections(load(self.path), facts, sources=src, per_net=True) if facts else {}
         except Exception as e:      # noqa: BLE001 - no plan: grow as before, never a failed pass
             self.log(f"[power-copper] quiet nets: no DC plan ({type(e).__name__}: {e})")
             return self._quiet
