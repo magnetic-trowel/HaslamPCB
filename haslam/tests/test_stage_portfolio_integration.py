@@ -25,13 +25,56 @@ def test_default_and_rollback(monkeypatch):
     assert os.getenv("HASLAM_STAGE_LAUNCH") == "old"
 
 
-@pytest.mark.parametrize("invalid", [dict(cell="boost"), dict(harmonics=True), dict(source=["a","a"]),
-                                     dict(evidence=""), dict(assumptions=""), dict(cases={}),
-                                     dict(limits={"ripple": .5}), dict(frequency_Hz=float("nan")),
-                                     dict(priority=["peak_ohm"]*2), dict(alternatives={"bad": "file"})])
-def test_bad_request(invalid):
-    with pytest.raises(ValueError):
+PLAN = dict(shares={}, split={}, harmonics=40, band=[5e5, 2e7], start_mm=.3, export_pitches=[.3, .15],
+            export_cells=1000)
+
+
+@pytest.mark.parametrize("invalid, field", [
+    (dict(cell="boost"), "cell"), (dict(source=["a","a"]), "source"), (dict(evidence=""), "evidence"),
+    (dict(assumptions=""), "assumptions"), (dict(cases={}), "cases"), (dict(limits={"ripple": .5}), "limits"),
+    (dict(frequency_Hz=float("nan")), "frequency_Hz"), (dict(harmonics=128), "harmonics"),
+    (dict(priority=["peak_ohm"]), "priority"), (dict(split={}), "split"), (dict(shares={}), "shares"),
+    (dict(cases={"rated": dict(source_ohm=.01, source_H=1e-8, cap_scale={"C1": 0})}), "cases.rated.cap_scale.C1"),
+    (dict(cases={"rated": dict(source_ohm=.01, source_H=1e-8, cap_scale={"C1": .6}, note="x")}), "note")])
+def test_bad_request_names_the_field(invalid, field):
+    with pytest.raises(ValueError, match=field.replace(".", r"\.")):
         er.validate(request() | invalid)
+
+
+def test_case_citation_and_no_limits_are_accepted():
+    r = request()
+    del r["limits"]
+    r["cases"]["rated"]["why"] = "X7R bias curve, datasheet fig. 3"
+    er.validate(r)
+    assert er.job(r, 1, PLAN)["limits"] == {}
+
+
+def test_pick_is_least_loss_among_eligible_survivors():
+    scores = {k: dict.fromkeys(er.METRICS, 1.) for k in "012"}
+    scores["0"].update(export_conversion_loss_W=1.2, ac_parts_W=.01, edge_ripple_V=.01)
+    scores["1"].update(export_conversion_loss_W=1.0, ac_parts_W=.05)
+    scores["2"].update(export_conversion_loss_W=.5, ac_parts_W=.01)
+    assert er.pick(dict(frontier=["0", "1"], scores=scores)) == "1"   # "2" is gated out of the frontier
+
+
+def test_job_settings_come_from_the_engine_plan():
+    config = er.job(request(), 3, PLAN)
+    assert config["extraction"]["pitches"] == [.3, .15] and config["extraction"]["band"] == [5e5, 2e7]
+    assert config["cases"]["rated"]["harmonics"] == 40 and len(config["cases"]["rated"]["grid_Hz"]) == 40
+    assert config["objectives"] == list(er.METRICS) and config["export"]["budget"] == 1000
+
+
+def test_contact_shares_follow_land_area(monkeypatch):
+    from types import SimpleNamespace as NS
+    from haslam.stage import cycle
+    pad = lambda n, u, w: NS(number=n, uuid=u, w=w, net="SW")
+    u1 = NS(uuid="u", ref="U1", pads=[pad("5", "a", 1.), pad("6", "b", 3.), pad("9", "c", 2.), pad("9", "d", 6.)])
+    board = NS(footprints=[u1])
+    monkeypatch.setattr(er, "_area", lambda p: p.w)
+    monkeypatch.setattr(cycle, "paths", lambda b, c: ({"U1.9": 1.}, {}, {}))
+    shares, split = er.contact_shares(board, dict(loop=[("u", ["5", "6"]), ("u", "9")]))
+    assert shares == {"U1.5": .25, "U1.6": .75}
+    assert split == {"U1.9": {"c": .25, "d": .75}}
 
 
 def test_llm_contract(monkeypatch, tmp_path):
@@ -42,7 +85,7 @@ def test_llm_contract(monkeypatch, tmp_path):
     handoff.stage_electrical(data)
     data["cases"].clear()
     (tmp_path/"a.haslam_intent.json").write_text(json.dumps({"knobs": handoff.knobs}))
-    config = er.job(er.read(tmp_path/"a.kicad_pcb"), 7)
+    config = er.job(er.read(tmp_path/"a.kicad_pcb"), 7, PLAN)
     assert config["seeds"] == [7] and config["cases"]["rated"]["scales"] == {"C1": .6}
     assert config["cases"]["rated"]["resolve_edges"]
 
@@ -75,6 +118,7 @@ def test_decision_and_output_binding(monkeypatch, tmp_path):
     modules = [m]
     result = dict(frontier=[], diagnostic=["0"], failures={}, blocked={"0":["unknown"]})
     monkeypatch.setattr(hosted, "compare", lambda *a:result)
+    monkeypatch.setattr(er, "resolve", lambda *a: dict(PLAN, notes=[]))
     picked, d = er.choose(args, modules, r)
     assert picked is modules and d["state"] == "blocked"
     result.update(frontier=["1"], scores={"1":dict.fromkeys(er.METRICS, 1.)},
