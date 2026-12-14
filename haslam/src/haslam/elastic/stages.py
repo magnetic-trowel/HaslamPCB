@@ -148,11 +148,13 @@ def synth_need(board, x=1.0):
     need row (fitted on stage searches that ran to their end, by the board's commutation cells; menu.need_s). That row
     was fitted on the menu's search (16 trials per cell); this synthesis runs --stage-trials (8) per cell plus its
     feedback, so the row is taken as an upper bound until runs of this synthesis are fitted. The synthesis stops
-    starting converters past it (stage_synth.py --deadline-s, counted work); HASLAM_STAGE_SYNTH_S overrides it."""
+    starting converters past it (stage_synth.py --deadline-s, counted work); HASLAM_STAGE_SYNTH_S overrides it. A
+    board whose brief has no commutation cell needs none (0: the synthesis then holds nothing)."""
     if os.environ.get("HASLAM_STAGE_SYNTH_S"):
         return float(os.environ["HASLAM_STAGE_SYNTH_S"])
     from haslam.stage import menu
-    return x * float(menu.need_s(board))
+    size = menu.board_size(str(board))
+    return x * float(menu.need_s(str(board), size)) if size.get("cells") else 0.0
 
 
 def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=None, log=print, python=None,
@@ -162,13 +164,20 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
     src = stage_src()
     if deadline_s is None:
         deadline_s = synth_need(board_path)
+    if deadline_s <= 0:
+        # no commutation cell in the board's brief (synth_need): nothing to synthesize
+        log("stages: no converter cell on the board, nothing to synthesize")
+        rep = dict(cached=False, seconds=0.0, synth_seconds=0.0, synth_charged_s=0.0, budget_s=0.0, modules=[],
+                   failed=[], partial=[], skipped="no commutation cell")
+        if portfolio:
+            rep["portfolio_trials"] = []
+        return [], rep
     if timeout is None:
         # the synthesis stops itself at its counted deadline; the converter in flight then finishes. Its wall limit is
-        # the run's own contract for a budget (haslam.budget: CEILING_FACTOR x the budget, never past the hard deadline)
+        # the budget contract of a subprocess stage (haslam.budget.stage_wall in work mode: CEILING_FACTOR x the
+        # budget, at least STAGE_WALL_FLOOR for its start-up, never past the hard deadline)
         from haslam import budget as clock
-        timeout = clock.CEILING_FACTOR * deadline_s
-        if clock.wall_left() < timeout:
-            timeout = max(0.01, clock.wall_left())
+        timeout = min(clock.wall_left(), max(clock.STAGE_WALL_FLOOR, clock.CEILING_FACTOR * deadline_s))
     args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
                 seed=seed, physics=use_physics, deadline_s=deadline_s, feedback_steps=int(feedback_steps))
     if portfolio:
