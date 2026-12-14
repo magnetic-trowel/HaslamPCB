@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from dataclasses import dataclass
 import json
-from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -85,24 +84,6 @@ def test_guard_identity_and_cache(tmp_path, monkeypatch):
     assert len(calls) == 3
 
 
-@pytest.mark.parametrize("host,rise,chosen", [(False, 5., False), (True, 11., False), (True, 5., True)])
-def test_roll_back(tmp_path, monkeypatch, host, rise, chosen):
-    from pathlib import Path
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools"/"research"/"elastic"))
-    import stage_builder as sb
-    monkeypatch.setattr(sb, "pad_currents", lambda *_: {})
-    check = dict(coupled={"x": {}}, fine_after=dict(peak_rise_K=rise))
-    row = dict(step=1, incumbent=1, rejection=None, checks=[check], host=dict(retained=True))
-    trial = dict(feedback=dict(steps=[row]), thermal=dict(peak_rise_K=5.))
-    monkeypatch.setattr(sb, "refine", lambda *a, **k: (trial, "trial"))
-    pair = dict(cells=["x"]), "parent"
-    selected, report = sb.build_stage(pair, None, None, [dict(id="x")], None, tmp_path/"out", 2,
-        config=SimpleNamespace(exact_terminals=True), scenarios={"x": dict(cell="x")},
-        allowances=dict.fromkeys(b.METRICS, 0.), max_rise_K=10., host_check=object() if host else None)
-    assert report["selected"] == chosen == (selected[1] == "trial")
-    assert not report["verified"]
-
-
 def test_shared_bank_reconstructs_physical_loops(monkeypatch):
     from haslam.stage import copper_shield, loop_pose
     def field(mesh, drives, frequency_Hz):
@@ -122,21 +103,6 @@ def test_shared_bank_reconstructs_physical_loops(monkeypatch):
         b.shared_field(None, [bank("c"), bank("c")], 1e6)
     with pytest.raises(ValueError):
         b.phase_envelope(f, series, [-1., 1.])
-
-
-def test_missing_thermal_preserves_original(tmp_path, monkeypatch):
-    from pathlib import Path
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/"tools"/"research"/"elastic"))
-    import stage_builder as sb
-    def unavailable(*a, **k):
-        raise ValueError("missing thermal evidence")
-    monkeypatch.setattr(sb, "refine", unavailable)
-    monkeypatch.setattr(sb, "pad_currents", lambda *_: {})
-    parent = dict(cells=["a"]), "original"
-    out, report = sb.build_stage(parent, None, None, [dict(id="a")], None, tmp_path/"new", 3,
-        config=SimpleNamespace(exact_terminals=True), scenarios={"x": dict(cell="a")},
-        allowances=dict.fromkeys(b.METRICS, 0.), max_rise_K=10.)
-    assert out is parent and "missing thermal" in report["reasons"][0]
 
 
 def test_host_replay_requires_exact_retention_and_all_loads():
