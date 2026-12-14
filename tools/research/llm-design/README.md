@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # llm-design
 
-For buck converters, include the electrical envelope with `d.converter`. See the [stage integration guide](../../../docs/topics/architecture/stage-integration.md) for fields, evidence and missing-data handling.
+For a buck converter, add the electrical envelope (`d.converter(..., electrical=...)`) when the datasheet or design data for its fields is known: source and load pins, source impedance, effective capacitance per case, and limits that are design requirements, each with its evidence. Never invent a value to fill a field; leave the envelope out instead. Grids, harmonics, pad current shares and the choice among alternatives are the engine's. Fields: the [stage integration guide](../../../docs/topics/architecture/stage-integration.md).
 
 Designs from plain-language briefs, and the tools that take them to boards.
 

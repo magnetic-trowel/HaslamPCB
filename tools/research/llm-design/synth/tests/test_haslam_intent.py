@@ -155,8 +155,6 @@ def test_requested_is_opt_in_per_relation():
 
 
 def test_pre_layout_package_prompt_and_scoped_decision():
-    import pytest
-    pytest.importorskip("haslam.stage.assembly")
     d = _design()
     d.haslam.cell("U1", "buck", why="design point")
     warning, = d.haslam.package_questions()
@@ -169,7 +167,9 @@ def test_pre_layout_package_prompt_and_scoped_decision():
     assert entry["value"] == "BUCK1" and entry["pad"] == "2" and entry["net"] == "GND"
     d.haslam.exposed_pad("U1", "3", "GND", decision="allow")
     doc, errors = d.haslam.document()
-    assert errors and not doc["knobs"]["stage"]["exposed_pads"]
+    # the bad row is reported by its own index; the valid one is kept
+    assert errors and all("exposed_pads[1]" in e for e in errors)
+    assert [(e["pad"], e["decision"]) for e in doc["knobs"]["stage"]["exposed_pads"]] == [("2", "forbid")]
 
 
 def test_split_exposed_pad_review_stays_open_for_switch():

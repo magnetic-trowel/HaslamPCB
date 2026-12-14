@@ -124,19 +124,69 @@ def test_v_in_transient_sets_the_overshoot_room_not_the_corners():
                     v_in_transient=40)
 
 
+def _electrical_design():
+    d, u, c = design()
+    b = d.block("io")
+    for ref, net in (("J1", "VIN"), ("J2", "VOUT")):
+        j = b.add(PartDef(mpn="CONN", category="connector", footprint="Connector:Conn_01x02",
+                          pins=[PinDef(1, "P", "passive"), PinDef(2, "N", "passive")]), ref=ref)
+        d.net_by_name(net).connect(j[1]); d.net_by_name("GND").connect(j[2])
+    return d
+
+
+ENVELOPE = dict(source=["J1.1", "J1.2"], load=["J2.1", "J2.2"], limits={"capacitor_A": 1.},
+                evidence="Test envelope", assumptions=["Source model"],
+                cases=dict(nominal=dict(source_ohm=.02, source_H=1e-8, cap_scale={"C1": .7},
+                                        why="fixture impedance, C1 bias curve")))
+
+
 def test_electrical_package_for_host():
-    pytest.importorskip("haslam.stage.electrical_request")
-    d, _, _ = design()
-    envelope = dict(source=["J1.1", "J1.2"], load=["J2.1", "J2.2"], limits={"capacitor_A": 1.},
-                    evidence="Test envelope", assumptions=["Source model"],
-                    cases=dict(nominal=dict(source_ohm=.02, source_H=1e-8, cap_scale={"C1": .7})))
+    d = _electrical_design()
     d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=1, why="test",
-                f_sw_Hz=500000, electrical=envelope, t_i_s=4e-9)
+                f_sw_Hz=500000, electrical=ENVELOPE, t_i_s=4e-9)
     d.finalize()
     doc, problems = d.haslam.document()
-    assert not [p for p in problems if "haslam rejects" in p]
+    assert not problems
     assert doc["facts"]["cells"]["cell:buck:U1"]["t_i_s"] == 4e-9
     assert doc["facts"]["cells"]["cell:buck:U1"]["I_out_A"] == [1., 1., 1.]
-    assert doc["knobs"]["stage"]["electrical"] == dict(envelope, frequency_Hz=500000, cell="cell:buck:U1")
-    with pytest.raises(ValueError):
+    assert doc["knobs"]["stage"]["electrical"] == dict(ENVELOPE, frequency_Hz=500000, cell="cell:buck:U1")
+    with pytest.raises(DesignError, match="one stage electrical request"):
         d.haslam.stage_electrical(doc["knobs"]["stage"]["electrical"])
+
+
+@pytest.mark.parametrize("change, field", [
+    (dict(priority=["peak_ohm"]), "unknown fields \\['priority'\\]"),
+    (dict(cases=dict(n=dict(source_ohm=.02, source_H=1e-8, cap_scale={"C1": -1}))), "cases.n.cap_scale.C1"),
+    (dict(cell="cell:buck:U9"), "come from the converter"),
+    (dict(limits={"ripple": 1}), "limits: unknown metrics")])
+def test_electrical_errors_name_the_field(change, field):
+    d = _electrical_design()
+    with pytest.raises(DesignError, match=field):
+        d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=1, why="test",
+                    f_sw_Hz=500000, electrical=dict(ENVELOPE, **change))
+
+
+def test_electrical_pins_and_caps_checked_against_parts():
+    d = _electrical_design()
+    bad = dict(ENVELOPE, source=["J2.1", "J1.2"], load=["J3.1", "J2.2"],
+               cases=dict(nominal=dict(source_ohm=.02, source_H=1e-8, cap_scale={"U1": .7, "C9": 1.})))
+    d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=1, why="test",
+                f_sw_Hz=500000, electrical=bad)
+    d.finalize()
+    _, problems = d.haslam.document()
+    text = "\n".join(problems)
+    assert "source[0] 'J2.1': the positive source pin must be on VIN" in text
+    assert "load[0] 'J3.1': no part 'J3'" in text
+    assert "cap_scale.U1: U1 is a ic, not a capacitor" in text and "cap_scale.C9: no part" in text
+
+
+def test_frequency_must_be_one_number():
+    d, _, _ = design()
+    with pytest.raises(DesignError, match="f_sw_Hz=\\(400000, 500000\\)"):
+        d.converter("U1", "buck", vin="VIN", vout="VOUT", v_in=12, v_out=5, i_out=1, why="test",
+                    f_sw_Hz=(400000, 500000))
+
+
+def test_stage_electrical_is_not_in_the_llm_listing():
+    from haslamsynth import api
+    assert "stage_electrical" in api.INTERNAL["HaslamIntent"]

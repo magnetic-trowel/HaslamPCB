@@ -344,8 +344,10 @@ class _Reader:
         for n in kids(tree, "net"):
             if len(n) >= 3:
                 self.netname[n[1]] = n[2]
-        # A converted file can retain a numbered net table under a modern version stamp.
-        self.named_nets = self.version > NAMED_NETS_AFTER and not self.netname
+        # The net form is read per item (net()), not per file: a KiCad 10 file can keep a leftover
+        # numbered table line such as (net 0 "") next to named items, and a converted file can keep
+        # numbered item references under a modern stamp.
+        self.named_nets = self.version > NAMED_NETS_AFTER
         self._layers()
         self.stackup = self._stackup()
         self.ncu = len(self.cu)
@@ -441,12 +443,12 @@ class _Reader:
         n = first(node, "net")
         if n is None or len(n) < 2:
             return ""
-        if self.named_nets:
-            return n[1]
-        if len(n) >= 3:
+        if len(n) >= 3:                 # (net N "name"): numbered entry carrying its name
             return n[2]
-        if n[1] in self.netname:
+        if n[1] in self.netname:        # (net N): a reference into the numbered table
             return self.netname[n[1]]
+        if self.named_nets:             # (net "name") in a KiCad 10 file
+            return n[1]
         # (net "name") in a numbered-net file (KiCad 6/7): items written in KiCad 8's form, which KiCad reads
         if not hasattr(self, "_netnames"):
             self._netnames = set(self.netname.values())
