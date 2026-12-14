@@ -182,7 +182,7 @@ def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=Non
                failed=[dict(cells=f.get("cells"), error=f.get("error")) for f in res.get("failed") or []],
                partial=res.get("partial") or [], load_definition=res.get("load_definition", {}))
     if portfolio:
-        rep["portfolio_trials"] = res["portfolio_trials"]
+        rep["portfolio_trials"] = res.get("portfolio_trials") or []
     took = "cached" if cached else f"{rep['seconds']}s"
     log(f"stages: {len(specs)} modules ({', '.join(m['name'] for m in specs) or '-'}), {len(rep['failed'])} failed, "
         f"{took}")
@@ -624,12 +624,44 @@ def thermal_requests(design):
                        stage=body.name,rank=rank)
 
 
+VIA_SAME_MM = 1e-3     # mm: a delivered via this close to a source via of the same net and drill is that via
+
+
+def _added_vias(vias, baseline):
+    """The vias of `vias` not present in `baseline` (same net, same drill, centre within VIA_SAME_MM)."""
+    old = [(v.net, v.drill, v.x, v.y) for v in baseline]
+    return [v for v in vias if not any(n == v.net and abs(d - v.drill) < 1e-6 and math.dist((x, y), (v.x, v.y)) <= VIA_SAME_MM
+                                       for n, d, x, y in old)]
+
+
+def stage_via_violations(board, source, refs, policy):
+    """assembly.check_board on the stage bodies' pads only (`refs`), judging only the vias the stage flow added: a via
+    the input board already had (main's own in-pad thermal vias, a designer's) is never judged. Uses check_board's
+    `baseline` when haslam.stage.assembly has it, else filters the vias here by the same rule."""
+    import inspect
+    from types import SimpleNamespace
+    from haslam.stage import assembly
+    view = SimpleNamespace(footprints=[f for f in board.footprints if f.ref in refs], vias=list(board.vias),
+                           path=getattr(board, "path", None))
+    if "baseline" in inspect.signature(assembly.check_board).parameters:
+        return assembly.check_board(view, policy, baseline=source)
+    view.vias = _added_vias(view.vias, source.vias)
+    return assembly.check_board(view, policy)
+
+
 def final_audit(design, path):
-    """Check the delivered copper after all writers. Never infer connectivity from the placement model."""
+    """Check the delivered copper after all writers. Never infer connectivity from the placement model. Its DRC and
+    refill are charged to the run's clock (io.judge, fills_of) under the span elastic.stage_audit."""
+    from haslam import budget as clock
+    with clock.span("elastic.stage_audit"):
+        return _final_audit(design, path)
+
+
+def _final_audit(design, path):
     from collections import Counter
     from haslam.board.kicad_file import load
     from haslam.route.critical_recheck import RoutedBoard, fills_of
-    from haslam.stage import copper, escape, options
+    from haslam.stage import assembly, escape, options
     from . import io
 
     judged = io.judge(path, design=design)
@@ -637,8 +669,8 @@ def final_audit(design, path):
     source = load(str(design.source))
     fills = fills_of(str(path))
     routed = RoutedBoard(board, fills, brief={})
-    from haslam.stage import assembly
-    violations = assembly.check_board(board,assembly.permissions(source,design.source))
+    held = {r for i in stage_bodies(design) for r in design.bodies[i].refs}
+    violations = stage_via_violations(board, source, held, assembly.permissions(source, design.source))
     rows = []
     for i in stage_bodies(design):
         body = design.bodies[i]
@@ -894,12 +926,16 @@ def pick(board, specs, seed=0, log=print, *, ground=None, use_physics=True, init
 
         # Legacy modules can still aim fallback traces. Their copper is rebuilt
         # at load time, so do not reuse a placement measured before that change.
-        trial = io.load(board, modules=[s for j, s in enumerate(specs) if j not in released])
-        relax.seed(trial, seed=seed)
-        hints = _hints(trial)
-        for i in stage_ix:
-            if not specs[i].get("interface_complete") and (hint := hints.get(specs[i].get("name"))):
-                specs[i] = dict(specs[i], escape_hint=hint)
+        try:
+            trial = io.load(board, modules=[s for j, s in enumerate(specs) if j not in released])
+            relax.seed(trial, seed=seed)
+            hints = _hints(trial)
+            for i in stage_ix:
+                if not specs[i].get("interface_complete") and (hint := hints.get(specs[i].get("name"))):
+                    specs[i] = dict(specs[i], escape_hint=hint)
+        except Exception as e:  # noqa: BLE001 - no hints: escapes aim away from the loops only
+            report.append(dict(hints_error=f"{type(e).__name__}: {e}"[:300]))
+            log(f"stages: escape hints failed, escapes aim away from the loops only: {type(e).__name__}: {e}")
     elif initial_poses is not None and selected is not None:
         initial_poses.update({tuple(b.refs): (b.x, b.y, b.theta, b.side) for b in selected.bodies})
     return [s for j, s in enumerate(specs) if j not in released], report
