@@ -25,8 +25,7 @@ def test_default_and_rollback(monkeypatch):
     assert os.getenv("HASLAM_STAGE_LAUNCH") == "old"
 
 
-PLAN = dict(shares={}, split={}, harmonics=40, band=[5e5, 2e7], start_mm=.3, export_pitches=[.3, .15],
-            export_cells=1000)
+PLAN = dict(shares={}, split={}, harmonics=40, band=[5e5, 2e7], start_mm=.3)
 
 
 @pytest.mark.parametrize("invalid, field", [
@@ -75,7 +74,7 @@ def test_job_settings_come_from_the_engine_plan():
     config = er.job(request(), 3, PLAN)
     assert config["extraction"]["pitches"] == [.3, .15] and config["extraction"]["band"] == [5e5, 2e7]
     assert config["cases"]["rated"]["harmonics"] == 40 and len(config["cases"]["rated"]["grid_Hz"]) == 40
-    assert config["objectives"] == list(er.METRICS) and config["export"]["budget"] == 1000
+    assert config["objectives"] == list(er.METRICS) and config["export"]["start_mm"] == .3
 
 
 def test_contact_shares_follow_land_area(monkeypatch):

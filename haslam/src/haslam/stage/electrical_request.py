@@ -137,7 +137,6 @@ def resolve(board_path, request):
     narrowest contact land (a land narrower than a cell is not resolved); every grid then refines to convergence."""
     from haslam.board.kicad_file import load
     from haslam.circuit.brief import build
-    from shapely.ops import unary_union
     from . import broadband, cells, options
     board = load(str(board_path))
     cell, = [c for c in build(board)["structures"]
@@ -154,11 +153,8 @@ def resolve(board_path, request):
     refs = {p.split(".")[0] for p in request["source"] + request["load"]}
     lands = [p for f in board.footprints if f.uuid in owners or f.ref in refs for p in f.pads if p.number and p.net]
     start = min(cells._pad_w(p)[0] for p in lands)
-    x0, y0, x1, y1 = unary_union(board.outline).bounds
-    fine = start/2
-    budget = math.ceil((x1-x0)/fine)*math.ceil((y1-y0)/fine)*len(board.stackup.copper)
     return dict(shares=shares, split=split, harmonics=harmonics, band=[op["f"], harmonics*op["f"]],
-                start_mm=start, export_pitches=[start, fine], export_cells=budget, pulse=pulse, notes=notes)
+                start_mm=start, pulse=pulse, notes=notes)
 
 
 def job(r, seed, plan):
@@ -171,7 +167,7 @@ def job(r, seed, plan):
                 extraction=dict(cells=[r["cell"]], source=r["source"], shares=plan["shares"], cap_ids=[],
                                 pitches=[plan["start_mm"], plan["start_mm"]/2], band=plan["band"], tol=TOL),
                 export=dict(feed=dict.fromkeys(r["source"], 1.), load=dict.fromkeys(r["load"], 1.),
-                            split=plan["split"], pitches=plan["export_pitches"], budget=plan["export_cells"]),
+                            split=plan["split"], start_mm=plan["start_mm"]),
                 cases={name: dict(source_RL=[c["source_ohm"], c["source_H"]], scales=c["cap_scale"],
                                   frequency_Hz=f, harmonics=h, resolve_edges=True,
                                   grid_Hz=[i*f for i in range(1, h+1)])
