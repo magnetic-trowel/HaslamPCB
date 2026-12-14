@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from connectivity_fixtures import connectivity_board
+from connectivity_fixtures import connectivity_board, layer_gap_board
 from haslam.board import pcbnew_io, sexpr
 from haslam.route import bridge, constraints, drc, effective, freerouting, specctra, translate
 
@@ -638,3 +638,20 @@ def test_routing_connectivity_is_kicads(tmp_path):
         assert norm(lm) == norm(kicad.values()), net
         assert norm(nc) == norm(kicad.values()), net
         assert len(kicad) == (2 if net == "C9" else 1), net
+
+
+def test_a_track_part_without_a_pad_is_open_in_kicad(tmp_path):
+    """KiCad counts a part of tracks that reaches no pad as a cluster of its own (an unconnected item):
+    lastmile's parts count it too, and call it stranded (eurovibes belegt's last +3V3 connection: an
+    F.Cu and an In1.Cu track ending on one point with no via there)."""
+    from haslam.board.kicad_file import load
+    from haslam.route import lastmile
+    from haslam.route.critical_space import Space
+    p = tmp_path / "gap.kicad_pcb"
+    net = layer_gap_board(p)
+    got = pcbnew_io.copper_items(p, clusters=True)
+    assert got["unconnected"] == 1
+    info = pcbnew_io.export_dsn(p, tmp_path / "gap.dsn")
+    sp = Space(load(p), info, plan=constraints.plan(info, p, {}))
+    ps = [q for q in lastmile.parts(sp, {}, net) if lastmile._relevant(q)]
+    assert len(ps) == 2 and lastmile.stranded(ps[1]) and not lastmile.stranded(ps[0])

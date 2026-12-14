@@ -131,6 +131,83 @@ def test_close_rips_only_the_wall_it_must_cross(tmp_path):
     assert not rep2["ripped"] and rep2["failed"] == 1
 
 
+def test_a_part_of_tracks_without_a_pad_is_open_and_stranded():
+    """Two tracks of N ending on one point, on F.Cu and In1.Cu, with no via there (eurovibes belegt's
+    +3V3 at (125.34, 109.702)): the In1.Cu side reaches no pad. KiCad's ratsnest counts it as a cluster
+    of its own (test_route_kicad.py), so it is a part like any other, and a stranded one: the board's
+    own unlocked copper, which the last mile takes out. A lone fill piece is not counted; locked or
+    fixed copper is never stranded."""
+    from shapely.geometry import box
+    main, up = _track((2, 5), (15, 5)), _track((2, 5), (6, 8))
+    tail = _track((6, 8), (12, 8), layer="In1.Cu")
+    for t in (main, up, tail):
+        t.owner, t.locked = "existing", False
+    sp = _Sp([_pad(2, 5), _pad(15, 5)], [main, up, tail])
+    ps = [p for p in LM.parts(sp, {}, "N") if LM._relevant(p)]
+    assert _groups(ps) == [["pad15,5", "pad2,5", "t(2, 5)(15, 5)", "t(2, 5)(6, 8)"], ["t(6, 8)(12, 8)"]]
+    assert LM.stranded(ps[1]) and not LM.stranded(ps[0])
+    assert not LM.stranded(ps[1], fixed={tail.uuid})
+    island = {"N": {"In2.Cu": [box(20, 0, 25, 5)]}}
+    assert len([p for p in LM.parts(sp, island, "N") if LM._relevant(p)]) == 2
+    tail.locked = True
+    assert not LM.stranded(ps[1])
+
+
+def _wall_from_a_pad(p, info):
+    """+3V3 from one of its pads to a wall on F.Cu at x 114.7 between C4.1 and Y1.1, down to a via at its
+    bottom end and on along B.Cu (unlocked); a locked GND track walls B.Cu at x 114.0. Returns (F.Cu wall
+    uuid, via uuid, B.Cu track uuid)."""
+    sp = _space(p, info)
+    pos = next(it.pos for it in sp.pads if it.net == "+3V3")
+    x = 114.7
+    up, wall, low = W.new_uuid(), W.new_uuid(), W.new_uuid()
+    via = W.new_uuid()
+    tracks = [("+3V3", "F.Cu", 0.25, tuple(pos), (x, 100.6), up, False),
+              ("+3V3", "F.Cu", 0.25, (x, 100.6), (x, 129.4), wall, False),
+              ("+3V3", "B.Cu", 0.25, (x, 129.4), (120.0, 129.4), low, False),
+              ("GND", "B.Cu", 0.25, (114.0, 100.6), (114.0, 129.4), W.new_uuid(), True)]
+    W.append_items(p, p, tracks=tracks, vias=[("+3V3", x, 129.4, 0.6, 0.3, via, False)])
+    return wall, via, low
+
+
+def test_a_rip_that_strands_a_side_takes_it_out(tmp_path):
+    """The join of C4.1 to Y1.1 rips the +3V3 wall on F.Cu: the via at its end and the B.Cu track beyond
+    it reach no pad any more. They go too (stranded), so the board keeps no open connection KiCad sees and
+    the parts do not (the cause of eurovibes belegt's last open connection: a via ripped between an
+    F.Cu and an In1.Cu track)."""
+    p = F.write_board(tmp_path)
+    info = F.synth_info(load(p))
+    wall, via, low = _wall_from_a_pad(p, info)
+    sp = _space(p, info)
+    out = tmp_path / "out.kicad_pcb"
+    rep = LM.close(p, info, sp.plan, [], out, nets=[NET], log=lambda *a: None)
+    assert wall in rep["ripped"] and set(rep["pruned"]) == {via, low}
+    sp2 = _space(out, info)
+    assert len(LM.parts(sp2, {}, NET)) == 1
+    assert not any(LM.stranded(q) for q in LM.parts(sp2, {}, "+3V3"))
+    left = {it.uuid for it in sp2.existing}
+    assert not {wall, via, low} & left
+
+
+def test_close_takes_out_stranded_copper_of_an_open_net(tmp_path):
+    """Copper of an open net that reaches no pad (left by an earlier stage) is taken out, not joined;
+    the same copper locked stays and is joined like any part."""
+    p = F.write_board(tmp_path)
+    info = F.synth_info(load(p))
+    u = W.new_uuid()
+    W.append_items(p, p, tracks=[(NET, "F.Cu", 0.25, (138.0, 128.0), (139.0, 128.0), u, False)])
+    sp = _space(p, info)
+    rep = LM.close(p, info, sp.plan, [], tmp_path / "out.kicad_pcb", nets=[NET], log=lambda *a: None)
+    assert rep["pruned"] == [u] and rep["joined"] == 2
+    assert u not in {it.uuid for it in _space(tmp_path / "out.kicad_pcb", info).existing}
+    q = tmp_path / "locked"
+    q.mkdir()
+    p2 = F.write_board(q)
+    W.append_items(p2, p2, tracks=[(NET, "F.Cu", 0.25, (138.0, 128.0), (139.0, 128.0), u, True)])
+    rep = LM.close(p2, info, _space(p2, info).plan, [], q / "out.kicad_pcb", nets=[NET], log=lambda *a: None)
+    assert not rep["pruned"] and rep["joined"] == 3
+
+
 def test_open_nets_reads_kicads_report():
     rep = {"unconnected_items": [{"items": [{"description": "PTH pad 4 [MOSI] of J2"},
                                             {"description": "Zone [/GND] on B.Cu, priority 0"}]}]}

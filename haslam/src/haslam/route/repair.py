@@ -1338,12 +1338,12 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 spokes["used"] = False   # never judged: loop()'s spokes-only round may still try them
             break
         rec.update(joined=r["joined"], failed=r["failed"], added=len(r["added"]), ripped=len(r["ripped"]),
-                   ripped_soft=len(r.get("ripped_soft") or ()))
+                   ripped_soft=len(r.get("ripped_soft") or ()), pruned=len(r.get("pruned") or ()))
         reached.update((n, j) for n in r.get("reached") or ())
         soft -= set(r["ripped"])
         if not r["joined"] and with_spokes:
             shutil.copy2(staged, cand)   # nothing joined: the round's board is the spokes alone
-        elif not r["joined"]:
+        elif not r["joined"] and not r.get("pruned"):
             rec["stopped"] = "nothing joined"
             if not rip:
                 continue    # the rip-up rounds work on the same board
@@ -1402,6 +1402,7 @@ def _last_mile(input_path, output_path, wd, plan, info, opts, deadline, rounds, 
                 soft = set()
                 continue
         log(f"last mile {j}: joined {r['joined']}, ripped {len(r['ripped'])}"
+            f"{', stranded copper taken out ' + str(len(r['pruned'])) if r.get('pruned') else ''}"
             f"{', spokes ' + str(rec['spokes']) if rec.get('spokes') else ''}: {s_['errors']} errors {s_['by_type']}, "
             f"{s_['unconnected']} unconnected ({'kept' if rec['kept'] else 'not better'})")
         if rec["kept"]:
