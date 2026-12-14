@@ -91,7 +91,8 @@ class Gate:
         self.netlist = netlist(project)
         self.injections = injections(project, self.netlist)
         self.policy = policy if policy not in (None, "auto", "off", False) else None
-        self.enabled = bool(self.netlist or self.policy)
+        # HASLAM_ELECTRICAL_GATE=1: on with neither (width_check estimates every power net's current): sprint arm
+        self.enabled = bool(self.netlist or self.policy) or os.getenv("HASLAM_ELECTRICAL_GATE") == "1"
         self.disabled = None if self.enabled else "no power netlist or policy"
         self._baseline = None
 
