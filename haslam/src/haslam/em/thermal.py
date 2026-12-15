@@ -153,11 +153,22 @@ class Thermal:
             j, i = np.nonzero(active)
             xy[:n_cells] = np.tile(np.column_stack((i, j)), (L, 1))
             self.perm = OR.nested_dissection(self.A, xy)
-        self.lu = self._factor(self.A)
-        self.nnz = OR.fill(self.lu)
-        budget.charge("em_factor", self.nnz)        # units: nonzeros of the thermal network's LU factor
+        self._lu = self._nnz = None      # factored at the first solve (lu): a copper variant never needs this one
         self.delta = None                # a variant's change (cooling, junction links), solved by CG on this factor
         self.n = n
+
+    @property
+    def lu(self):
+        if self._lu is None:
+            self._lu = self._factor(self.A)
+            self._nnz = OR.fill(self._lu)
+            budget.charge("em_factor", self._nnz)        # units: nonzeros of the thermal network's LU factor
+        return self._lu
+
+    @property
+    def nnz(self):
+        self.lu
+        return self._nnz
 
     def _factor(self, A):
         """A sparse LU of A (this network or a variant of it, the same structure): in the nested-dissection order
@@ -248,12 +259,13 @@ class Thermal:
         if v.delta is not None and geometry:
             # added copper or barrels change conductance by orders of magnitude over many cells: CG on the base factor
             # then needs tens of iterations per solve, and the electro-thermal loop solves several times, so the
-            # variant is factored once (measured on a stage synthesis: 107 s a probe with CG, 55 s factored)
+            # variant has a factor of its own (measured on a stage synthesis: 107 s a probe with CG, 55 s factored),
+            # made at its first solve; the base is never factored for it (two factors at once outgrew memory)
             v.A, v.diag = v.Av.tocsc(), self.diag + d
-            v.lu = self._factor(v.A)
-            v.nnz = OR.fill(v.lu)
-            budget.charge("em_factor", v.nnz)
+            v._lu = v._nnz = None
             v.delta = v.Av = None
+        elif v.delta is not None:
+            v._lu, v._nnz = self.lu, self._nnz          # shared: CG on the base factor
         return v
 
     def solve_shifted(self, rhs_cells, rhs_j=None, d_cells=None, d_j=None):
