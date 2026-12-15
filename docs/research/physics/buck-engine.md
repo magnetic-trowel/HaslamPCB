@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3–M9 are proposed work. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3 has a synthetic switched reference checked against ngspice. M4–M9 are proposed work. No measured board results yet.
 
 ## First deliverable and boundaries
 
@@ -182,6 +182,48 @@ These numerical checks cover the listed fixtures and model domain. They establis
 2. Add source R/L, input bank, winding DCR, switch conduction and loaded output. Introduce one loss at a time. Verify each resistive loss against independent RMS integration. Keep a terminal power ledger for source wiring, board copper, passives, switches and delivered load.
 3. Introduce finite edges, nonlinear charge, gate loop, dead time, reverse conduction and control. Choose either a device model or measured event energy for each switching mechanism. Test against an independent SPICE deck with identical terminations. Check startup and load steps separately from periodic ripple.
 4. Compare three fixed layouts varying only the input loop. Report loss, SW stress, load ripple and victim transfer with solver uncertainty. Require energy mismatch below 0.1% of throughput and below the smallest loss difference used to order designs. Escalate unresolved ties.
+
+### M3 switched circuit and SPICE evidence
+
+**Scope.** The first coupled reference solves a synthetic synchronous stage at 11, 13 and 15 V with a 5/3.32 A sink, a 3.32 V mean voltage target and 500 kHz PWM. It tests circuit numerics. Component values, drive timing and control are research assumptions. In particular, this is not a TPS62933 device model.
+
+[layout3.py](../../../tools/research/buck/layout3.py) meshes two 4 mm broadside pairs with 0.4 mm vertical spacing, 18 µm copper and 1 mm between pair axes. Only the width of both input conductors changes. The victim width is 0.4 mm with a 50 Ω termination. The differential loop currents from M2 DC solves give copper loss and the quadratic magnetic energy matrix IᵀLI, including signed mutual coupling. Remove the far-end test links. Check both port columns against the direct 500 kHz solution within 1% and require two successive mesh changes below 1% at spans 0.40, 0.30 and 0.22 mm.
+
+**Bandwidth limit.** These experiments freeze the loop R and L at their low-frequency values. The 4 ns gate command corresponds to an 87.5 MHz screening band outside M2's thickness guard for 18 µm copper. Board displacement current, frequency-dependent crowding, package fields and electric pickup are omitted. SW extrema and victim signals describe the stated circuit only. Treat physical layout ranking as unresolved until broadband validation. The two circuit solvers use the same extracted loop values.
+
+[buck3.py](../../../tools/research/buck/buck3.py) eliminates algebraic variables from switched modified nodal equations. The ideal path uses implicit midpoint maps with exact PWM boundaries. For the six M0 cases the worst relative error in current and voltage extrema, peak-to-peak ripple and mean powers was 9.23e-7 at 32 steps per interval, improving over 16 steps. The lossy path integrates ten states, restarting LSODA at every gate ramp boundary. Shooting enforces periodicity and solves duty for the target mean voltage. This trim assumes a known operating point.
+
+| Element | Synthetic parameters |
+|---|---|
+| Input | 45 mΩ and 40 nH source, 20.1 µF bank with 6 mΩ ESR, extracted pair, 10 nF local capacitance |
+| Switches | 75/45 mΩ at 5 V drive, square-law channel above 2 V, reverse paths with 0.65 V knee and 80 mΩ slope |
+| Gates | Two independent 10 Ω and 1 nF loops, 25 ns command dead time, 4 ns ramps |
+| SW storage | q = Q/(0.5 nF), Vsw = q + 0.002 q³ with q in volts |
+| Output | 4.7 µH and 35 mΩ DCR, 44 µF and 4 mΩ ESR, constant current load |
+
+[spice3.py](../../../tools/research/buck/spice3.py) generates an independent ngspice deck with coupled inductors, explicit ESR nodes, behavioral switch branches and a sensed current charging a separate capacitor for the SW charge coordinate. Periodic comparisons start at the shooting state with the same duty. SPICE integrates the next cycle with second-order Gear. Its power calculation uses terminal drops and exact RMS integration of piecewise-linear current samples. The research solver integrates instantaneous dissipation. Include drive power on the supply side and count device losses once. Perturb or introduce each resistance separately for one-cycle RMS checks at fixed initial state. Reserve the zero net storage balance test for periodic runs.
+
+[qualify3.py](../../../tools/research/buck/qualify3.py) halves the LSODA step ceiling from 4 to 2 ns, tightens relative tolerance from 2e-8 to 2e-9 and halves the SPICE ceiling from 0.15 to 0.075 ns. Compare metrics within 0.1% with 0.5% for bank, board, reverse and receiver terms. At each line voltage the 0.4 mm case delivers 5 W at the trimmed mean. Across five periodic comparisons, maximum absolute differences were 5.14 µW total loss, 0.179 mV SW maximum, 0.069 µV load ripple and 31.7 µV victim peak-to-peak. These are differences between numerical solutions of the same model.
+
+| Input width at 13 V | Total loss mW | SW range V | Load ripple mVpp | Victim mVpp |
+|---|---:|---:|---:|---:|
+| 0.25 mm | 336.069 ± 0.033 | −0.81360 to 13.5929 | 7.07034 ± 0.00019 | 64.158 ± 0.173 |
+| 0.40 mm | 327.950 ± 0.050 | −0.81363 to 13.5943 | 7.07323 ± 0.00036 | 76.349 ± 0.521 |
+| 0.60 mm | 322.887 ± 0.027 | −0.81364 to 13.5799 | 7.07778 ± 0.00011 | 87.718 ± 0.062 |
+
+The ± values sum observed absolute changes from the last mesh and time refinements, SPICE refinement and cross-solver difference. SW endpoint spreads were below 0.84 mV. These are numerical sensitivity estimates, excluding model and manufacturing uncertainty. The largest periodic power mismatch was 11.5 µW or less, below 0.1% throughput and the smallest loss gap of 5.06 mW. Report a loss tie if the gap cannot cover both spreads and both balance errors. In the fixed model, wider conductors lower loss and raise magnetic pickup. This does not select a board.
+
+**Transient controls.** Each solver updates PWM from its own sampled capacitor voltage and inductor valley current using the same trim, line feedforward and load command. At 13 V, enable begins with a precharged input and discharged output. Ramp the reference and load together for 36 cycles and observe 88 cycles. Peak current was 3.98 A. Separately release half the load at cycle 2 and reapply it at cycle 16 over a 52-cycle record. Output spanned 3.29057–3.35934 V. Compare each side of the ESR steps separately. Neither experiment qualifies current limiting, cold input inrush or the real controller.
+
+Against the independent closed-loop SPICE traces, maximum output and inductor current differences were 5.56 µV and 25.2 µA during enable and 5.73 µV and 18.3 µA during the load change. SPICE restarts each PWM period with all ten stored states and recomputes duty from its own trajectory. Both transient runs used the 0.40 mm pair.
+
+Reproduce with the M2 dependencies, NumPy 2.x and ngspice 41 on PATH or set `NGSPICE` to the console executable. Run from the repository root. The optional deck output requires a new path. Running the deck writes `result.dat` in its working directory. The automated checks use temporary directories.
+
+```sh
+python -B tools/research/buck/buck3.py --vin 13 --width-mm 0.4 --deck buck.cir
+python -B -m unittest discover -s tools/research/buck
+python -B tools/research/buck/qualify3.py
+```
 
 ## M4. Passive reduction and acceleration
 
