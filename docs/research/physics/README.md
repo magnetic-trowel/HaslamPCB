@@ -9,7 +9,7 @@ Keys: physics-first, rule genealogy, red team, lenses, PEEC, conductor passports
 
 | Path | Status | One-line result | Page | Code |
 |---|---|---|---|---|
-| Buck inverse design engine | not finished | 3.32 V, 5 W ideal study and M1 numerical qualification complete. Coupled simulation and hardware validation pending | [buck-engine](buck-engine.md) | `tools/research/buck/` |
+| Buck inverse design engine | not finished | 3.32 V, 5 W ideal study and M1–M2 numerical qualification complete. Switched simulation and hardware validation pending | [buck-engine](buck-engine.md) | `tools/research/buck/` |
 | Rule genealogy, derivation audit, foundations | partial | 160 rules → 12 physics quantities; 132/160 derive from 7 principles + damage, but only 12 of 67 quoted numbers do | [rule-genealogy](rule-genealogy.md) | `tools/research/physics/{rg,da,fd}_*.py` |
 | PCB cooling: thermal vias, two-sided pours, convection, placement, heat sinks, algorithms (literature, 38 sources) | worked (survey) | 70-95% of heat leaves through the board; pour spreading length ~34 mm (2-layer 1 oz) sets a floor no extra area beats; 9-16 vias of 0.3 mm at 1-1.2 mm under a pad, distant stitching ~0.5%; 16 decision rules for the placer/router | [pcb-cooling](pcb-cooling.md) | `tools/research/physics/pcb_cooling_calc.py` |
 | Red team | worked | 9 independent re-derivations, 76 corrections; several headline claims wrong or overstated | [redteam-corrections](redteam-corrections.md) | `tools/research/physics/rt_*.py` |

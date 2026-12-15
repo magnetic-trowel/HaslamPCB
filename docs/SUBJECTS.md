@@ -4268,7 +4268,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - phys_w: [research/joint/physics-objective#physics-in-the-objective-pnrphysicspy-pnrmethods_physpy](research/joint/physics-objective.md#physics-in-the-objective-pnrphysicspy-pnrmethods_physpy)
 - Physarum: [research/joint/forces-and-fields#physarum-networks-idea-20](research/joint/forces-and-fields.md#physarum-networks-idea-20); [ideas/physics-first/cross-domain#e-flow-networks-murray-kelvin-transport-networks-plumbing-power-grids](ideas/physics-first/cross-domain.md#e-flow-networks-murray-kelvin-transport-networks-plumbing-power-grids); [ideas/original/joint-pnr#d-continuous-and-physics-models](ideas/original/joint-pnr.md#d-continuous-and-physics-models); [placement/joint-pnr-experiments#method-index](topics/placement/joint-pnr-experiments.md#method-index)
 - physical netlist: [physics/schematic-to-physics#layout-as-a-perturbation-the-physical-netlist](topics/physics/schematic-to-physics.md#layout-as-a-perturbation-the-physical-netlist)
-- physical ports: [research/physics/buck-engine](research/physics/buck-engine.md)
+- physical ports: [research/physics/buck-engine#m2-implementation-and-independent-evidence](research/physics/buck-engine.md#m2-implementation-and-independent-evidence)
 - physical_clearance: [kicad/drc-rule-language-reference#constraints-parsed-in-100](topics/kicad/drc-rule-language-reference.md#constraints-parsed-in-100)
 - physics: [physics/physics-ir#file-layout-and-versioning](topics/physics/physics-ir.md#file-layout-and-versioning)
 - physics ablation: [research/placement/haslam-placer#what-we-tried](research/placement/haslam-placer.md#what-we-tried)

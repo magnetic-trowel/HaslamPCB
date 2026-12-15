@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 passed the numerical coupon gates. M2–M9 are proposed work. Numerical thresholds below are initial experiment criteria, subject to preregistration before qualification. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3–M9 are proposed work. No measured board results yet.
 
 ## First deliverable and boundaries
 
@@ -39,7 +39,7 @@ Store raw case records before aggregation. Key caches by every input that change
 
 ## M0. Buck reference orbit
 
-Run from the repository root with Python 3.11+. The M0 scripts use the standard library. M1 tests also require NumPy.
+Run from the repository root with Python 3.11+. The M0 scripts use the standard library. M1 tests also require NumPy. Full test discovery includes M2 and needs SciPy and Shapely 2.1+.
 
 ```sh
 python tools/research/buck/reference.py
@@ -127,6 +127,54 @@ Grants cover predicted incremental workspace. Tests exercise refusal before asse
 - Introduce a common operator interface for dense, hierarchical multipole and auxiliary-grid implementations. Use the dense backend first. An accelerator may change evaluation cost but cannot define the geometry or decide connectivity.
 - Refine by contributions to load voltage, victim transfer and loss. Track discretization error separately from iterative residual and material uncertainty. Require two successive refinements with less than 1% change in significant outputs and bounded absolute change on weak transfers. A memory stop records unresolved evidence.
 - Validate one via transition, plane slot, paired loops and a sensitive victim. Compare against a separate solver on fixed port planes. Check electrical size, propagation delay and resonance against the fastest modeled edges. Route out-of-band cases to distributed/full-wave verification or mark unsupported.
+
+### M2 implementation and independent evidence
+
+[mesh2.py](../../../tools/research/buck/mesh2.py) takes polygons in metres, layer centre heights, resistivity, thickness, line or ideal face contacts and optional plated barrels. Use `build(copper, contacts, barrels, span=...)` with [coupons2.py](../../../tools/research/buck/coupons2.py) as examples. Boolean operations preserve holes and separate islands. Matching labels alone cannot close a DC path. Polygonize curves upstream and check their geometric tolerance separately. The initial mesh uses boundary segments and optional interior seeds. Local triangle splits propagate to both sides of an edge including sheet-to-barrel seams.
+
+[field2.py](../../../tools/research/buck/field2.py) uses signed integrated normal edge currents (RT0), constant charge per triangle and ideal shared pad potentials. Additional junction potentials conserve current at multiway seams. With node incidence D, port conductance Y and RMS phasors the equations are
+
+```text
+(R + jωL)i − Dᵀv = 0
+Di + Yv + jωAᵀq = i_ext
+Pq = Av
+```
+
+A maps node voltages to panels. P includes the homogeneous permittivity. Eliminate q once, with no parallel capacitor stamp. DC skips the field kernels and fixes one gauge per connected component. Only voltage differences within a DC component are meaningful. The separate static Maxwell experiment explicitly ties sheets of the same label. The dense backend exposes operator and transpose products and reuses its AC factorization for reciprocal drives. It supports current excitation and positive resistive terminations.
+
+Magnetic coupling uses cell-mean currents with a local variance correction, finite-thickness self and nearby integrals and a far-field expansion. The resistive mass uses the real part of the symmetric slab impedance. Static magnetic energy already includes internal flux. An independent 256-interval diffusion solve checked the slab ratio at thickness/skin depth 0.02, 0.5 and 1. Maximum complex discrepancy was 2.72e-6 relative to DC impedance. This does not verify asymmetric proximity through the thickness.
+
+[adapt2.py](../../../tools/research/buck/adapt2.py) marks by heat, tangential current jumps, reciprocal probe sensitivity, charge and area coverage. Static capacitance uses charge per square root of area. Require two consecutive changes below 1% for each real and imaginary voltage component and total copper power, with absolute tolerances of 1 µV and 0.1 nW in this comparison. Static entries use a 1 aF floor. These changes measure mesh stability. Linear residuals, KCL and power imbalance are separate. Material uncertainty remains unevaluated. A failed budget or refinement returns incomplete evidence.
+
+Use the greater of frequency and 0.35 divided by the supplied edge time for screening. Reject thickness above one skin depth, delay above 0.05 cycles or a band exceeding one third of the conservative bare LC resonance lower bound. The latter uses the largest incidence component size and infinity norms of L and C. This screening can reject usable meshes. It cannot qualify fast switched edges, component resonances or a layered dielectric. Those need further validation.
+
+**M1 overlap.** For the 10 mm × 0.10 mm, 35 µm copper pairs, differential DC resistance matched 98.285714 mΩ after removing the 1 mΩ link. At 1 kHz lateral inductance was 5.9090 versus 5.9315 nH and broadside was 4.0136 versus 4.0358 nH. On 6 mm × 0.6 mm sheets, all Maxwell entries agreed within 0.57% with the M1 48 × 12 panel solution for lateral and broadside pairs. These compare separate discretizations under common assumptions.
+
+**Beyond M1.** [fem2.py](../../../tools/research/buck/fem2.py) independently assembles continuous linear nodal potentials and two tangential current components per triangle with direct Neumann quadrature. It shares polygon meshing and physical ports, using two separately built resolutions. This low-frequency control omits displacement and skin redistribution. It checks conduction and magnetic coupling where those omissions are small. M1 cannot represent these cutouts directly.
+
+Use 1 A RMS at 500 kHz, a 100 ns screening edge, homogeneous relative permittivity 1 and 18 µm sheets. The 6 × 0.6 mm trace runs 0.4 mm above a 6 × 4 mm return with a 1 mΩ far link. Rotate the 0.28 × 2.7 mm opening from transverse. The adjacent receiver has 50 Ω at both ends. The via has a 0.8 mm rise and 20 µm plating.
+
+| Fixture | Final faces | M2 copper mW | Independent copper mW |
+|---|---:|---:|---:|
+| Solid return | 482 | 11.416 | 11.433 |
+| Slot 0° | 499 | 12.117 | 12.069 |
+| Slot 31° | 676 | 11.924 | 11.892 |
+| Slot 65° | 489 | 11.556 | 11.573 |
+| Diagonal notch and triangular clearance | 682 | 12.721 | 12.668 |
+| Via | 532 | 4.469 | 4.419 |
+| Paired loops | 272 | 15.300 | 15.318 |
+| Slot 31° with receiver | 745 | 11.919 | 11.910 |
+
+The independent voltage controls must stabilize within 2%. Compare complex input and load voltage within 2%, victim within 4% (2 µV absolute floor) and copper loss within 2.5%. Require KCL within 1 nA and power balance within 0.1 nW. Both methods ranked the four return planes identically. Receiver transfer was 921.57 + j590.78 µV versus 900.04 + j570.23 µV, a 2.8% complex difference. Mesh stability alone would understate that difference. The tests also cover rigid rotation, partial contacts, pad faces, split/merged tees, a fully severed plane, shorts, reciprocity and budget failures.
+
+Reproduce from the repository root with Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and Shapely 2.1.2. Set `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. The qualification uses an estimated 1800 MiB grant per solve. Dense storage scales quadratically.
+
+```sh
+python -B -m unittest discover -s tools/research/buck
+python -B tools/research/buck/qualify2.py
+```
+
+These numerical checks cover the listed fixtures and model domain. They establish neither a global error bound nor measured converter performance.
 
 ## M3. First coupled buck simulation
 
