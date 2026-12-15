@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3 has a synthetic switched reference checked against ngspice. M4–M9 are proposed work. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3 has a synthetic switched reference checked against ngspice. M4 passes band-limited reduction checks. Broadband buck edges remain unresolved. M5–M9 are proposed work. No measured board results yet.
 
 ## First deliverable and boundaries
 
@@ -237,6 +237,62 @@ python -B tools/research/buck/qualify3.py
 Start with 1% relative tolerance on significant complex port responses and absolute noise budgets for small entries. Check loaded waveforms independently of matrix norms. Test DC, below-switching control band, harmonics, intervening modes and edge bandwidth. Increase the band until relevant outputs stabilize. Never claim convergence from a fit to training samples.
 
 Measure dense memory as at least 8N² bytes per real N × N operator plus factors and scratch. Enforce a per-job memory grant, tile assembly, release full fields for passed checks, and cap simultaneous drives and threads. Benchmark sparse, plane-heavy and via-heavy boards separately. Report elapsed time, peak process-tree memory, iterations, basis count, rank and response error.
+
+### M4 passive projection and direct evidence
+
+**Decision.** Use dense panel products during projection for the tested small meshes. Keep the monolithic M2 solver as the independent check. The hierarchical and FFT prototypes met the numerical gates after calibration. Neither justified replacing dense setup at these sizes. Recheck the crossover before choosing a backend for a larger board.
+
+[passive4.py](../../../tools/research/buck/passive4.py) takes an M2 surface mesh, band in Hz and byte grant. `project` keeps every terminal including return and victim pins. It constructs ten blocks of DC magnetic moments from voltage-driven interior solves. The separate real current and voltage bases U and V include DC responses, identity on the port voltages and an incidence lift of the voltage space. Keep the gauge of each connected DC component separate. Reject an island without a contact. A solve takes frequency, drive pair and (positive pin, negative pin, admittance in S) stamps. Outputs are RMS phasors, residual, power imbalance and per-net copper watts.
+
+```text
+Rr = Uᵀ Rdc U     Lr = Uᵀ L U     Cr = Vᵀ C V     Dr = Vᵀ D U
+(Rr + s Lr) ir − Drᵀ vr = 0
+Dr ir + (Yr + s Cr) vr = iport
+```
+
+The two incidence terms cancel in real power. The congruence preserves nonnegative storage and dissipation. Check positivity, incidence rank, finite poles, reciprocity and the sum of loss maps. DC uses one gauge per loaded component. The reduced realization retains DC resistance throughout its band. M2 retains its frequency-dependent slab dissipation. This difference contributes to the loss error. The reduced solver cannot extend M2's field validity.
+
+[fast4.py](../../../tools/research/buck/fast4.py) provides three ways to multiply the electric and magnetic panel matrices. Dense uses M2 integration. The hierarchical path bisects spatial clusters and truncates separated blocks by SVD at 1e-6 relative singular value. The precorrected FFT uses adjoint trilinear spreading and gathering and zero-padded linear convolution. Explicitly subtract the grid contribution before restoring near integrals. A six-cell cutoff missed the quiet receiver tolerance at 1 MHz (1.06% error). Ten cells passed. An all-pin test also exposed a 1.34% weak per-net heat error at six moment blocks. The default now uses ten. These are regression experiments on known geometries, with no frequency-response fitting.
+
+After an edit, regenerate the mesh, incidence, port maps and projection. Tree and FFT reuse only exact near integrals for pairs with identical triangle coordinates and thicknesses. [qualify4.py](../../../tools/research/buck/qualify4.py) compares these updates against cold builds after changing a pad, rotating an aperture and moving one of four vias. Require equal contact order and component partition, complex voltage agreement within 1e-7 relative plus 1 nV, and per-net loss agreement within 1e-7 relative plus 0.1 nW. Reuse avoids integrations without guaranteeing a faster edit.
+
+**Independent checks.** [control4.py](../../../tools/research/buck/control4.py) stamps the external loads directly on the full mixed M2 system. It shares mesh geometry and physical kernels with the projected calculation. Withheld frequencies cover DC, 1 and 37 kHz, 500 kHz, harmonics and intermediate samples through 10 MHz with three termination sets. At 1 A RMS require 1% complex response or 1 µV absolute for weak entries, 0.6° phase above 100 µV and 1% total copper loss. The largest errors across the three standard sweeps were 0.112%, 0.033° and 0.316% respectively. The all-pin control excites each nonreference pin against the same return at 2.375 MHz and checks the full loaded matrix.
+
+- On the angled-slot plane, a 5 nF input shunt and a far 200 nH plus 10 mΩ series path create a sharp parallel resonance. The full and three reduced peaks all landed at 5.004 MHz on a 2 kHz grid (estimated Q 278). Peak impedance was 1760.0 Ω direct versus 1760.7–1761.0 Ω reduced. Across the sweep the largest complex discrepancy was 0.202% and phase difference 0.091°.
+- A separate 0.8 mm long, 2 µm thick paired-loop fixture admits the 4 ns edge test. Reconstruct a Gaussian-smoothed 12.5 MHz, 30% duty current pulse on 1024 phase samples. Expanding the band from 200 to 300 MHz still changed the receiver waveform by 1.92% of peak-to-peak. The next two increases to 400 and 500 MHz changed it by 0.160% and 0.00235%. At 500 MHz maximum pointwise receiver discrepancy was below 0.100% of its 10.697 mV peak-to-peak swing.
+- [replay4.py](../../../tools/research/buck/replay4.py) applies the nominal 13 V M3 input current to both solvers. This is a one-way harmonic replay with a 50 Ω receiver. The 18 µm copper skin limit is 13.447 MHz. Through harmonic 26 (13 MHz), maximum waveform differences relative to the direct peak-to-peak swings were 0.0162% for the input drop and 0.00147% for receiver voltage. However, expanding the band from 10 to 13 MHz changed those same direct waveforms by 15.83% and 15.49%. **Broadband buck waveforms remain unresolved.** The thin fixture cannot validate the actual 4 ns edge on this copper. A through-thickness or independently validated broadband field model is required before relying on these peaks.
+
+### M4 benchmark
+
+[bench4.py](../../../tools/research/buck/bench4.py) runs one fresh single-threaded worker per geometry and backend, with no worker descendants. Peak memory is the worker's peak resident set including the interpreter, excluding the orchestration process. A 768 MiB estimated workspace grant covers each job. Panel pairs are tiled, charge solves use up to eight right-hand sides together, and the returned model releases the full field operators. The sparse factor fill allowance remains quadratic. The grant is a preflight estimate, not an OS limit.
+
+| Fixture | Method | Setup ms | Solve ms | Edit setup ms | Peak MiB | Break-even runs |
+|---|---|---:|---:|---:|---:|---:|
+| sparse | direct | 17 | 84.152 | 22 | 78.1 / 78.1 | — |
+| sparse | dense | 114 | 0.771 | 208 | 73.4 / 73.4 | 2 / 2 |
+| sparse | tree | 327 | 0.758 | 342 | 74.8 / 76.2 | 4 / 4 |
+| sparse | fft | 855 | 0.841 | 631 | 80.9 / 84.1 | 11 / 7 |
+| plane | direct | 22 | 204.101 | 17 | 85.3 / 86.0 | — |
+| plane | dense | 186 | 0.499 | 141 | 73.5 / 75.0 | 1 / 1 |
+| plane | tree | 981 | 0.374 | 858 | 75.0 / 77.0 | 5 / 5 |
+| plane | fft | 2070 | 0.350 | 1701 | 81.6 / 86.1 | 11 / 9 |
+| vias | direct | 22 | 808.630 | 20 | 113.2 / 114.0 | — |
+| vias | dense | 718 | 0.096 | 696 | 76.4 / 77.9 | 1 / 1 |
+| vias | tree | 4062 | 0.201 | 3405 | 92.1 / 105.6 | 5 / 5 |
+| vias | fft | 1514 | 0.111 | 1281 | 100.5 / 112.4 | 2 / 2 |
+
+Paired entries give original / edited. On the original sparse, slotted-plane and four-via cases the full mixed dimensions 336, 557 and 998 fell to 140, 105 and 35. The meshes had 146, 232 and 404 triangles. Maximum compressed block ranks were 14, 14 and 15. Dense projection needed up to 31, 36 and 49 preconditioned CG iterations for charge. The largest benchmark response or loss discrepancy was below 0.317%.
+
+Elapsed times exclude interpreter startup. Direct rebuilds M2 for each new frequency. Each worker evaluates 0.5, 3.71 and 10 MHz with distinct loads. The projection workers repeat the three solves 40 times for timing. Break-even counts include mesh and projection setup relative to this direct baseline. They do not apply to reusing an already factored matrix for a new right-hand side. The edit follows the original solve in the same process, so its memory figure is a cumulative high-water mark. Time and memory vary by machine.
+
+Reproduce from the repository root with M3 dependencies and one BLAS thread.
+
+```sh
+python -B -m unittest discover -s tools/research/buck
+python -B tools/research/buck/qualify4.py
+python -B tools/research/buck/replay4.py
+python -B tools/research/buck/bench4.py
+```
 
 ## M5. Components and heat
 
