@@ -1223,7 +1223,7 @@ def main(argv=None):
     # the deadline is counted work on haslam.budget's clock (HASLAM_BUDGET=work: the work the synthesis charges, its
     # pool workers' included; time mode: wall seconds), as every other stage's budget
     from haslam import budget as clock
-    c0, s0 = clock.now(), clock.clock().spent
+    s0 = clock.clock().spent
     board = Path(a.board).absolute()
     work = Path(a.work or Path(a.out).with_suffix(".work"))
     if a.host_pilots and (a.resume_stage or a.work):
@@ -1263,8 +1263,12 @@ def main(argv=None):
     from haslam.stage.assembly import questions
     out["assembly_review"] = questions(b,dict(structures=cells))
     out["unsupported_switches"] = brief["summary"].get("unsupported_switches", [])
+    # each group of cells gets its own share of the deadline (its cells' share of the board's), plus what earlier
+    # groups left unused: a group that runs over cannot take a later group's share
+    allowance = dict(end=None)
+
     def spent():
-        return a.deadline_s is not None and clock.now() - c0 > a.deadline_s
+        return a.deadline_s is not None and allowance["end"] is not None and clock.now() > allowance["end"]
 
     def refine_candidates(completed, members, checks, directory, notes):
         from stage_feedback import refine
@@ -1363,13 +1367,15 @@ def main(argv=None):
 
     from haslam.stage.interface import InterfaceChecks
     checks = InterfaceChecks()
+    n_cells = len(cells)
     for gi, g in enumerate(groups_of(cells, by)):
         ids = [c["id"] for c in g["cells"]]
         tg = time.time()
         trials = {}
-        if spent():
-            out["failed"].append(dict(cells=ids, error=f"synthesis deadline ({a.deadline_s:.0f} s) spent", seconds=0.0))
-            continue
+        if a.deadline_s is not None:
+            now = clock.now()
+            carry = max(0.0, allowance["end"] - now) if allowance["end"] is not None else 0.0
+            allowance["end"] = now + a.deadline_s * len(ids) / max(1, n_cells) + carry
         try:
             gw = work / f"g{gi}"
             gw.mkdir()

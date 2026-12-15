@@ -34,7 +34,9 @@ removed when it is decided.
 under `HASLAM_STAGE_CACHE` (default `/var/tmp/$USER/elastic/stages`); `cache_key` hashes the board files, the git head,
 the haslam sources, the synthesis helpers, `tools/research/power`, the environment it reads (`SYNTH_ENV`) and the
 arguments. `need_s(board)` is the synthesis's own work budget (counted on `haslam.budget`'s clock, sized by the
-board's cells; `HASLAM_STAGE_SYNTH_S` overrides); both flows start the run clock after it.
+board's cells; `HASLAM_STAGE_SYNTH_S` overrides); both flows start the run clock after it. The synthesis splits
+`deadline_s` over its groups of cells: each group gets its cells' share plus what earlier groups left unused, so a
+group that runs over never takes a later group's share.
 
 ## StageSet
 

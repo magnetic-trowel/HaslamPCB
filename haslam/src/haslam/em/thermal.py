@@ -184,10 +184,10 @@ class Thermal:
     def variant(self, h=None, sinks=None, junctions=None, sheet=None, vias=()):
         """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
         other G), other junction conductances (junctions: [(G, G_air)] per junction, the same cells) and other sheet
-        conductances (sheet: (L, ny, nx) W/K per square, as __init__'s; added copper on a few cells): a small
-        symmetric change, so its solves reuse this factorization as the preconditioner of a conjugate-gradient
-        solve (a few iterations) instead of factoring again. vias: barrels added (objects with x, y, drill, layers, as
-        the mesh's vias; their pads' copper goes in sheet)."""
+        conductances (sheet: (L, ny, nx) W/K per square, as __init__'s). Cooling and junction changes are small and
+        symmetric, so their solves reuse this factorization as the preconditioner of a conjugate-gradient solve (a few
+        iterations) instead of factoring again. A sheet change or vias (barrels added: objects with x, y, drill,
+        layers, as the mesh's vias; their pads' copper goes in sheet) are factored once, in this factor's ordering."""
         v = object.__new__(Thermal)
         v.__dict__.update(self.__dict__)
         d = np.zeros_like(self.diag)
@@ -211,10 +211,12 @@ class Thermal:
                 cols += [cs, np.full(len(cs), node)]
                 vals += [np.full(len(cs), -g)] * 2
             jn[k] = (cells, float(G1), float(Ga1))
+        geometry = bool(vias)
         if sheet is not None:
             g1 = np.asarray(sheet, float)
             g1 = np.where(self.substrate, g1, 0.0)
             changed = g1 != self.g
+            geometry |= bool(changed.any())
             if changed.any():
                 idx = self.idx
                 for (sa, sb) in ((np.s_[:, :, :-1], np.s_[:, :, 1:]), (np.s_[:, :-1, :], np.s_[:, 1:, :])):
@@ -243,6 +245,15 @@ class Thermal:
             D = D + sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=self.A.shape)
         v.delta = D if (np.any(d) or rows) else None
         v.Av = (self.A + D).tocsr() if v.delta is not None else None
+        if v.delta is not None and geometry:
+            # added copper or barrels change conductance by orders of magnitude over many cells: CG on the base factor
+            # then needs tens of iterations per solve, and the electro-thermal loop solves several times, so the
+            # variant is factored once (measured on a stage synthesis: 107 s a probe with CG, 55 s factored)
+            v.A, v.diag = v.Av.tocsc(), self.diag + d
+            v.lu = self._factor(v.A)
+            v.nnz = OR.fill(v.lu)
+            budget.charge("em_factor", v.nnz)
+            v.delta = v.Av = None
         return v
 
     def solve_shifted(self, rhs_cells, rhs_j=None, d_cells=None, d_j=None):
