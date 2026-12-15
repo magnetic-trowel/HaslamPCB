@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """End-to-end tests on a two-net fixture board. Need KiCad 10; Freerouting optional."""
 import json
-import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -335,8 +334,9 @@ def test_prepare_is_deterministic_for_boards_without_uuids(tmp_path):
 _N1_PATH = [("108.9 104.6", "109.5 108", "c1000000-0000-0000-0000-000000000001"),
             ("108.9 107.4", "119.5 108", "c1000000-0000-0000-0000-000000000002"),
             ("118.9 104.6", "119.5 108", "c1000000-0000-0000-0000-000000000003")]
-# copper of R1 alone (an antenna on its pad 1), apart from the path
-_N1_ANTENNA = ("105 104.7", "108.85 105", "c3000000-0000-0000-0000-000000000001")
+# copper of R1 alone (an antenna on its pad 1), apart from the path; it overlaps pad 1 (108.8..109.6 x
+# 104.5..105.5) only at its corner, away from the pad's centre
+_N1_ANTENNA = ("105 104.2", "108.9 104.55", "c3000000-0000-0000-0000-000000000001")
 # a plate on N2 that touches no pad (an electrode a track reaches)
 _N2_PLATE = ("125 101", "128 102", "c2000000-0000-0000-0000-000000000001")
 
@@ -405,9 +405,9 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
         assert text.count(ant) == 1, op   # the antenna's uuid names the pad now, no board graphic
         pad = _pad_of(tmp_path, dst, ant)
         assert pad["ref"] == "R1" and pad["number"] == "1" and pad["net"] == "N1" and pad["layers"] == ["F.Cu"], pad
-        # its copper: the antenna (3.85 x 0.3 mm) and the anchor, a 0.8 mm circle inside pad 1's own
-        # 0.8 x 1 mm copper (overlapping the antenna by less than 0.05 x 0.3 mm)
-        assert pad["area"] == pytest.approx(3.85 * 0.3 + math.pi * 0.4 ** 2, abs=0.05 * 0.3), pad
+        # its copper, one polygon: the antenna (3.9 x 0.35 mm) and pad 1's own 0.8 x 1 mm copper,
+        # overlapping by 0.1 x 0.05 mm (the anchor lies inside pad 1)
+        assert pad["area"] == pytest.approx(3.9 * 0.35 + 0.8 * 1 - 0.1 * 0.05, abs=1e-3), pad
         # R1 at (110, 105) in the human placement, staged off-board by strip-placement: either way
         # the antenna starts 5 mm left of R1, as drawn: it moved with the part
         assert pad["box"][0] == pytest.approx(-5, abs=1e-3) and pad["rot"] == 0, pad
@@ -442,6 +442,8 @@ def test_place_tasks_with_placement_copper_qualify(tmp_path, path):
     for kind in ("place", "place-fixed"):
         text = (tdir / kind / "input" / "board.kicad_pcb").read_text()
         assert not any(u in text for *_, u in _N1_PATH) and "smd custom" in text
+        # KiCad takes the folded pad as a valid custom pad (one polygon)
+        assert "padstack_invalid" not in rec["tasks"][kind]["input_drc"]["errors_by_type"], rec["tasks"][kind]
     route = (tdir / "route" / "input" / "board.kicad_pcb").read_text()
     assert all(u in route for *_, u in [_N1_ANTENNA] + (_N1_PATH if path else []))
     assert rec["qualified"] and rec["roundtrip"]["place"]["ok"] and rec["roundtrip"]["place-fixed"]["ok"], rec["roundtrip"]

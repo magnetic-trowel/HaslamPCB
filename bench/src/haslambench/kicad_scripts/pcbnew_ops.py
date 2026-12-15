@@ -340,8 +340,9 @@ def _placement_copper(board):
 def _fold_into_footprint(fp, touched, shapes):
     """Make a part's own board copper (_placement_copper) part of its footprint: per copper layer,
     one more pad of the touched pad's number and net, SMD on that layer only (no mask or paste
-    opening, as the graphic had none), custom-shaped: the shapes as primitives, anchored on a
-    circle inside the touched pad's own copper (its smaller side, at its shape centre), so the
+    opening, as the graphic had none), custom-shaped: the shapes and the touched pad's own copper
+    as primitives (one polygon, as KiCad requires of a custom pad), anchored on a circle inside
+    the touched pad's own copper (its smaller side, at its shape centre), so the
     footprint's copper is the same as before and the shapes move and turn with the part. The pad
     takes the first shape's uuid (the shapes leave the board), so every preparation of the
     board gives the same file. Returns the shapes folded; a layer no SMD pad can be on (inner)
@@ -369,6 +370,14 @@ def _fold_into_footprint(fp, touched, shapes):
         pad.SetSize(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.VECTOR2I(d, d))
         pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)  # a graphic joins its net's zones solidly
         pos, rot = pad.GetPosition(), pad.GetOrientation()
+        # the touched pad's own copper as a primitive too: KiCad requires a custom pad to be one
+        # polygon, and the shapes may touch the pad away from the anchor (arcs approximated inside,
+        # at the board's maximum error, so the pad adds no copper)
+        own = pcbnew.SHAPE_POLY_SET()
+        host.TransformShapeToPolygon(own, ly, 0, fp.GetBoard().GetDesignSettings().m_MaxError, pcbnew.ERROR_INSIDE)
+        own.Move(pcbnew.VECTOR2I(-pos.x, -pos.y))
+        own.Rotate(pcbnew.EDA_ANGLE(-rot.AsDegrees(), pcbnew.DEGREES_T), pcbnew.VECTOR2I(0, 0))
+        pad.AddPrimitivePoly(pcbnew.PADSTACK.ALL_LAYERS, own, 0, True)
         for s in on:
             c = s.Duplicate()  # (PCB_SHAPE(s) is the parent constructor, not a copy)
             c.SetLayer(pcbnew.F_Cu)
