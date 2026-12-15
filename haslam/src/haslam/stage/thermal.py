@@ -533,23 +533,25 @@ class Scene:
                     self.sinks.append((0 if hs.get("side") == "top" else len(m.names) - 1, mask * g))
                     self.temps.append(sink_temperature(i, hs, plan["vals"], plan["ambient"]))
 
+    _base = None
+
     def _network(self, extra=None):
+        """The scene's conduction network, factored once; extra = (layer, polygon): the same network with copper added
+        there, a variant of it (Thermal.variant: solved by CG on the base factor, exact to its tolerance)."""
         m = self.grid
-        gaps = m.board.stackup.gaps
-        if len(gaps) != len(m.names) - 1 or any(g <= 0 for g in gaps):
-            raise ValueError("incomplete dielectric gaps")
-        sheet = None
-        if extra:
-            layer, poly = extra
-            mask = m.lab >= 0
-            mask[m.names.index(layer)] |= m.cells_in(poly)
-            sheet = (
-                mat.K_FR4_IN * sum(gaps) * 1e-3 / len(m.names)
-                + mask * np.array([mat.K_CU * l.t * 1e-3 for l in m.layers])[:, None, None]
-            )
-        return Thermal(
-            m, gaps, h=self.plan["h"], substrate=m.active, junctions=self.junctions, sinks=self.sinks, sheet=sheet
-        )
+        if self._base is None:
+            gaps = m.board.stackup.gaps
+            if len(gaps) != len(m.names) - 1 or any(g <= 0 for g in gaps):
+                raise ValueError("incomplete dielectric gaps")
+            self._base = Thermal(m, gaps, h=self.plan["h"], substrate=m.active, junctions=self.junctions,
+                                 sinks=self.sinks)
+        if not extra:
+            return self._base
+        layer, poly = extra
+        k = m.names.index(layer)
+        sheet = self._base.g.copy()
+        sheet[k] += (m.cells_in(poly) & (m.lab[k] < 0)) * self._base.g_cu[k]
+        return self._base.variant(sheet=sheet)
 
     bypass_heat = None
     external_ripple_W = 0.0

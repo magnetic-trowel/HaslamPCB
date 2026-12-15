@@ -93,10 +93,10 @@ def run(a):
             built = SB.from_menu(root, a.input)
         else:
             raise SystemExit(f"stage_builder={builder!r}: use search or synth")
-        files, skipped = SB.write_modules(built, wd / "stage_modules", source_board=a.input, log=_log)
+        files, skipped = SB.write_modules(built, wd / SB.SET_DIR, source_board=a.input, log=_log)
         stage_menu = dict(stage_menu, builder=builder, variants=len(files), not_written=skipped,
                           failed=built.failed)
-        S.use([f"stage_modules={wd / 'stage_modules'}"])
+        S.use([f"stage_modules={wd / SB.SET_DIR}"])
         if a.time:
             _start_run(_run_budget(a), after_s=B.clock().wall())
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)

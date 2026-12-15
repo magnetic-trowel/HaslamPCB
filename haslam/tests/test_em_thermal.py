@@ -206,6 +206,25 @@ def test_a_junction_variant_solved_on_the_base_factor_matches_its_own_factorizat
     assert np.allclose(a[0], b[0], rtol=1e-6, atol=1e-9)
 
 
+def test_a_copper_variant_solved_on_the_base_factor_matches_its_own_factorization():
+    """Copper added on bare laminate (other sheet conductances, as a spreading probe adds): the CG solve on the base
+    factorization equals the network factored with that sheet; the variant also carries the new sheet."""
+    m = Mesh.over(0, 0, 40, 30, 0.5, [Layer("T", 1.6, 0.035, 1), Layer("B", 0, 0.035, 1)])
+    m.rect(0, "A", 0, 0, 25, 30)
+    m.rect(1, "B", 10, 0, 40, 30)
+    base = TH.Thermal(m, [1.6], h=12.0)
+    sheet = base.g.copy()
+    patch = m.cells_in(box(24, 10, 34, 20)) & (m.lab[0] < 0)
+    assert patch.any()
+    sheet[0][patch] += base.g_cu[0]
+    own = TH.Thermal(m, [1.6], h=12.0, sheet=sheet)
+    v = base.variant(sheet=sheet)
+    Q = np.zeros(m.lab.shape)
+    Q[0, 30, 20] = 0.5
+    assert np.allclose(v.solve(Q), own.solve(Q), rtol=1e-7, atol=1e-9)
+    assert np.array_equal(v.g, own.g) and base.variant(sheet=base.g).delta is None
+
+
 def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
     """dJ/dg of one cell (J = s T_J at the fixed point of heat P0 + s T_J) against re-solving with that cell's sheet
     conductance changed by a little."""

@@ -174,9 +174,10 @@ class Thermal:
             return sla.splu(A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
         return OR.OrderedLU(A, self.perm, dict(SymmetricMode=True))
 
-    def variant(self, h=None, sinks=None, junctions=None):
+    def variant(self, h=None, sinks=None, junctions=None, sheet=None):
         """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
-        other G) and other junction conductances (junctions: [(G, G_air)] per junction, the same cells): a small
+        other G), other junction conductances (junctions: [(G, G_air)] per junction, the same cells) and other sheet
+        conductances (sheet: (L, ny, nx) W/K per square, as __init__'s; added copper on a few cells): a small
         symmetric change, so its solves reuse this factorization as the preconditioner of a conjugate-gradient
         solve (a few iterations) instead of factoring again."""
         v = object.__new__(Thermal)
@@ -202,6 +203,25 @@ class Thermal:
                 cols += [cs, np.full(len(cs), node)]
                 vals += [np.full(len(cs), -g)] * 2
             jn[k] = (cells, float(G1), float(Ga1))
+        if sheet is not None:
+            g1 = np.asarray(sheet, float)
+            g1 = np.where(self.substrate, g1, 0.0)
+            changed = g1 != self.g
+            if changed.any():
+                idx = self.idx
+                for (sa, sb) in ((np.s_[:, :, :-1], np.s_[:, :, 1:]), (np.s_[:, :-1, :], np.s_[:, 1:, :])):
+                    near = changed[sa] | changed[sb]
+                    with np.errstate(divide="ignore"):
+                        G0 = 2.0 / (1.0 / self.g[sa][near] + 1.0 / self.g[sb][near])
+                        G1 = 2.0 / (1.0 / g1[sa][near] + 1.0 / g1[sb][near])
+                    a, b, dG = idx[sa][near], idx[sb][near], G1 - G0
+                    keep = (dG != 0) & (a >= 0) & (b >= 0)
+                    a, b, dG = a[keep], b[keep], dG[keep]
+                    np.add.at(d, a, dG), np.add.at(d, b, dG)
+                    rows += [a, b]
+                    cols += [b, a]
+                    vals += [-dG, -dG]
+            v.g = g1
         v.sinks, v.h, v.junctions = new, (h if h is not None else self.h), jn
         D = sp.diags(d)
         if rows:

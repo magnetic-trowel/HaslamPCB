@@ -39,6 +39,7 @@ SCHEMA = "haslam.module/1"
 EXT = "haslam.elastic.stage/1"                 # the elastic fields stage_synth.py writes on top of SCHEMA
 SYNTH = Path(__file__).resolve().parents[4] / "tools" / "research" / "elastic" / "stage_synth.py"
 SYNTH_ENV = ("HASLAM_PLANNED_HEAT", "HASLAM_STAGE_FEEDS")     # environment the synthesis reads (part of the cache key)
+SET_DIR = "stage_set"                       # a run's written StageSet (integrate.placer_dir fills its own "stage_modules")
 VARIANT_GEOMETRY = ("parts", "ports", "lanes", "vias", "zone_objects", "copper")
 
 

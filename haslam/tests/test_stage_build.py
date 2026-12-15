@@ -110,3 +110,13 @@ def test_a_variant_without_its_board_is_reported_not_written(tmp_path):
     S = SB.stage_set(_output(tmp_path, spec))
     files, skipped = SB.write_modules(S, tmp_path / "out", log=lambda *_: None)
     assert files == [] and "no stage board" in skipped[0][1]
+
+
+def test_the_written_set_is_not_the_placers_folder(tmp_path):
+    """joint.cli writes the StageSet into the run's work folder, and the placer copies the variants it places into a
+    folder of its own there (integrate.placer_dir): the two must differ, or the copy is onto itself."""
+    from haslam.stage import integrate as SI
+    S = SB.stage_set(_output(tmp_path, _spec(BUCK)))
+    files, _ = SB.write_modules(S, tmp_path / "wd" / SB.SET_DIR, log=lambda *_: None)
+    d = SI.placer_dir(files[:1], tmp_path / "wd")
+    assert [p.name for p in d.iterdir()] == [Path(files[0]).name]
