@@ -535,23 +535,30 @@ class Scene:
 
     _base = None
 
-    def _network(self, extra=None):
+    def _network(self, extra=None, stitches=()):
         """The scene's conduction network, factored once; extra = (layer, polygon): the same network with copper added
-        there, a variant of it (Thermal.variant: solved by CG on the base factor, exact to its tolerance)."""
+        there, and stitches (objects with x, y, drill, size, through every layer): vias with their pads' copper, both a
+        variant of it (Thermal.variant: solved by CG on the base factor, exact to its tolerance)."""
         m = self.grid
-        if self._base is None:
+        key = (m, self.plan["h"], self.junctions, self.sinks)       # a copied scene with another grid (a stitch probe) builds its own
+        if self._base is None or any(a is not b for a, b in zip(self._base[0], key)):
             gaps = m.board.stackup.gaps
             if len(gaps) != len(m.names) - 1 or any(g <= 0 for g in gaps):
                 raise ValueError("incomplete dielectric gaps")
-            self._base = Thermal(m, gaps, h=self.plan["h"], substrate=m.active, junctions=self.junctions,
-                                 sinks=self.sinks)
-        if not extra:
-            return self._base
-        layer, poly = extra
-        k = m.names.index(layer)
-        sheet = self._base.g.copy()
-        sheet[k] += (m.cells_in(poly) & (m.lab[k] < 0)) * self._base.g_cu[k]
-        return self._base.variant(sheet=sheet)
+            self._base = key, Thermal(m, gaps, h=self.plan["h"], substrate=m.active, junctions=self.junctions,
+                                      sinks=self.sinks)
+        base = self._base[1]
+        if not extra and not stitches:
+            return base
+        add = np.zeros(m.lab.shape, bool)
+        if extra:
+            layer, poly = extra
+            add[m.names.index(layer)] |= m.cells_in(poly)
+        for v in stitches:
+            add[:, m.cells_in(Point(v.x, v.y).buffer(v.size / 2))] = True
+        sheet = base.g + (add & (m.lab < 0)) * base.g_cu[:, None, None]
+        return base.variant(sheet=sheet, vias=[SimpleNamespace(x=v.x, y=v.y, drill=v.drill, layers=range(len(m.names)))
+                                               for v in stitches])
 
     bypass_heat = None
     external_ripple_W = 0.0
@@ -569,8 +576,8 @@ class Scene:
             tol=1e-6,
         )
 
-    def solve(self, extra=None, *, capture=False):
-        return self.solve_sources(self._network(extra), capture=capture)
+    def solve(self, extra=None, *, capture=False, stitches=()):
+        return self.solve_sources(self._network(extra, stitches), capture=capture)
 
     def solve_sources(self, th, *, capture=False):
         """Reprice sources only while geometry, contacts and cooling stay fixed."""

@@ -118,17 +118,9 @@ class Thermal:
         for l in range(L - 1):
             gap = gaps[l] * 1e-3
             link(idx[l].ravel(), idx[l + 1].ravel(), active.ravel() * (k_fr4 * p * p / gap))
-        for v in m.vias:
-            j, i = m.cell(v.x, v.y)
-            if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
-                continue
-            ls = sorted(v.layers)
-            for la, lb in zip(ls[:-1], ls[1:]):
-                dz = sum(gaps[la:lb]) * 1e-3
-                if dz <= 0:                                   # not two meshed layers apart: no barrel to model
-                    continue
-                link(np.array([idx[la, j, i]]), np.array([idx[lb, j, i]]),
-                     np.array([k_cu * MAT.barrel_area_mm2(v.drill, getattr(v, "plating", T_PLATING) * 1e3) * 1e-6 / dz]))
+        self.gaps, self.k_cu = list(gaps), k_cu
+        for (la, j, i), (lb, _, _), G in self._barrels(m.vias, active):
+            link(np.array([idx[la, j, i]]), np.array([idx[lb, j, i]]), np.array([G]))
         for (la, ja, ia), (lb, jb, ib), G in links:                # relief spokes and other lumped paths
             if 0 <= ja < ny and 0 <= ia < nx and 0 <= jb < ny and 0 <= ib < nx and active[ja, ia] and active[jb, ib]:
                 link(np.array([idx[la, ja, ia]]), np.array([idx[lb, jb, ib]]), np.array([float(G)]))
@@ -174,12 +166,28 @@ class Thermal:
             return sla.splu(A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
         return OR.OrderedLU(A, self.perm, dict(SymmetricMode=True))
 
-    def variant(self, h=None, sinks=None, junctions=None, sheet=None):
+    def _barrels(self, vias, active):
+        """((layer, j, i), (layer, j, i), G W/K) of each via barrel between consecutive meshed layers it joins."""
+        m, (L, ny, nx) = self.m, self.shape
+        for v in vias:
+            j, i = m.cell(v.x, v.y)
+            if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
+                continue
+            ls = sorted(v.layers)
+            for la, lb in zip(ls[:-1], ls[1:]):
+                dz = sum(self.gaps[la:lb]) * 1e-3
+                if dz <= 0:                                   # not two meshed layers apart: no barrel to model
+                    continue
+                yield ((la, j, i), (lb, j, i),
+                       self.k_cu * MAT.barrel_area_mm2(v.drill, getattr(v, "plating", T_PLATING) * 1e3) * 1e-6 / dz)
+
+    def variant(self, h=None, sinks=None, junctions=None, sheet=None, vias=()):
         """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
         other G), other junction conductances (junctions: [(G, G_air)] per junction, the same cells) and other sheet
         conductances (sheet: (L, ny, nx) W/K per square, as __init__'s; added copper on a few cells): a small
         symmetric change, so its solves reuse this factorization as the preconditioner of a conjugate-gradient
-        solve (a few iterations) instead of factoring again."""
+        solve (a few iterations) instead of factoring again. vias: barrels added (objects with x, y, drill, layers, as
+        the mesh's vias; their pads' copper goes in sheet)."""
         v = object.__new__(Thermal)
         v.__dict__.update(self.__dict__)
         d = np.zeros_like(self.diag)
@@ -222,6 +230,13 @@ class Thermal:
                     cols += [b, a]
                     vals += [-dG, -dG]
             v.g = g1
+        for (la, j, i), (lb, _, _), G in self._barrels(vias, self.substrate):
+            a, b = self.idx[la, j, i], self.idx[lb, j, i]
+            d[a] += G
+            d[b] += G
+            rows += [np.array([a]), np.array([b])]
+            cols += [np.array([b]), np.array([a])]
+            vals += [np.array([-G]), np.array([-G])]
         v.sinks, v.h, v.junctions = new, (h if h is not None else self.h), jn
         D = sp.diags(d)
         if rows:

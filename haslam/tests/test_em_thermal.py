@@ -225,6 +225,28 @@ def test_a_copper_variant_solved_on_the_base_factor_matches_its_own_factorizatio
     assert np.array_equal(v.g, own.g) and base.variant(sheet=base.g).delta is None
 
 
+def test_a_stitch_variant_matches_the_mesh_rebuilt_with_the_via():
+    """A via added through both layers with its pad's copper (a stitch probe): the variant on the base factor equals
+    the network of a mesh that carries the via and the copper."""
+    import copy
+    from types import SimpleNamespace
+    m = Mesh.over(0, 0, 40, 30, 0.5, [Layer("T", 1.6, 0.035, 1), Layer("B", 0, 0.035, 1)])
+    m.rect(0, "A", 0, 0, 25, 30)
+    m.rect(1, "B", 10, 0, 40, 30)
+    base = TH.Thermal(m, [1.6], h=12.0)
+    via = SimpleNamespace(x=27.25, y=15.25, drill=0.3, layers=range(2))
+    pad = m.cells_in(box(26.75, 14.75, 27.75, 15.75))
+    sheet = base.g + (pad[None] & (m.lab < 0)) * base.g_cu[:, None, None]
+    m2 = copy.copy(m)
+    m2.vias, m2.lab = list(m.vias) + [via], m.lab.copy()
+    m2.lab[:, pad] = 1
+    own = TH.Thermal(m2, [1.6], h=12.0)
+    v = base.variant(sheet=sheet, vias=[via])
+    Q = np.zeros(m.lab.shape)
+    Q[0, 30, 20] = 0.5
+    assert np.allclose(v.solve(Q), own.solve(Q), rtol=1e-7, atol=1e-9)
+
+
 def test_the_adjoint_sheet_gradient_matches_a_finite_difference():
     """dJ/dg of one cell (J = s T_J at the fixed point of heat P0 + s T_J) against re-solving with that cell's sheet
     conductance changed by a little."""

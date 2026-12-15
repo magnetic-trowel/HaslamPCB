@@ -3,7 +3,6 @@
 """Finite thermal probes. The existing physical feedback loop owns acceptance."""
 
 import math
-from copy import copy
 from types import SimpleNamespace
 
 import numpy as np
@@ -163,24 +162,12 @@ def stitch_sites(m, net, old, room, block, hot):
 
 
 def probe(scene, layer, shape, stitches):
-    """Keep the original DC injection map fixed, including for barrel probes."""
+    """Keep the original DC injection map fixed, including for barrel probes: only the network changes (a variant of the
+    scene's, Scene._network)."""
     if not stitches:
         return scene.solve((layer, shape))
-    trial = copy(scene)
-    m = trial.grid = copy(scene.grid)
-    m.vias = m.vias.copy()
-    m.lab = m.lab.copy()
-    for v in stitches:
-        m.vias.append(
-            SimpleNamespace(
-                x=v["xy"][0],
-                y=v["xy"][1],
-                drill=v["drill_mm"],
-                layers=range(len(m.names)),
-            )
-        )
-        m.lab[:, m.cells_in(Point(v["xy"]).buffer(v["size_mm"] / 2))] = 1
-    return trial.solve()
+    return scene.solve(stitches=[SimpleNamespace(x=v["xy"][0], y=v["xy"][1], drill=v["drill_mm"], size=v["size_mm"])
+                                 for v in stitches])
 
 
 def balanced(r):
