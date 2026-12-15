@@ -114,7 +114,8 @@ def test_pick_hint_failure_leaves_specs_without_hints(monkeypatch):
 
 def test_synthesis_report_without_portfolio_trials(monkeypatch, tmp_path):
     monkeypatch.setenv("HASLAM_STAGE_CACHE", str(tmp_path))
-    monkeypatch.setattr(stages, "_key", lambda *a: "k")
+    from haslam.stage import build as SB
+    monkeypatch.setattr(SB, "cache_key", lambda *a: "k")
     (tmp_path / f"{BUCK.stem}.k.json").write_text(json.dumps(dict(modules=[], failed=[], seconds=1.0)))
     specs, rep = stages.synthesize(str(BUCK), deadline_s=1.0, log=lambda *_: None)
     assert specs == [] and rep["portfolio_trials"] == [] and rep["cached"]
@@ -207,6 +208,7 @@ def test_synthesis_trials_in_workers_are_charged(monkeypatch):
 def test_no_converter_cell_needs_no_synthesis(monkeypatch, tmp_path):
     monkeypatch.setenv("HASLAM_STAGE_CACHE", str(tmp_path))
     assert stages.synth_need(str(FIXTURE)) == 0.0
-    monkeypatch.setattr(stages.subprocess, "run", lambda *a, **k: pytest.fail("no synthesis to run"))
+    from haslam.stage import build as SB
+    monkeypatch.setattr(SB.subprocess, "run", lambda *a, **k: pytest.fail("no synthesis to run"))
     specs, rep = stages.synthesize(str(FIXTURE), log=lambda *_: None)
     assert specs == [] and rep["skipped"] == "no commutation cell" and rep["portfolio_trials"] == []

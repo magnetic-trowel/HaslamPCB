@@ -992,6 +992,14 @@ def screen_candidates(completed, full, facts, checks, notes):
     return accepted
 
 
+def variant_record(module, path):
+    """An alternative layout of a stage: its VARIANT_KEYS and the stage board it was measured on (haslam.stage.build's
+    writers read the geometry from that board)."""
+    out = {k: module[k] for k in VARIANT_KEYS if k in module}
+    out["source"] = dict(module.get("source") or {}, stage_board=str(path))
+    return out
+
+
 def with_alternatives(completed, limit):
     def key(pair):
         module = pair[0]
@@ -1009,7 +1017,7 @@ def with_alternatives(completed, limit):
         signature = json.dumps([candidate[k] for k in ("parts", "ports", "lanes", "vias", "zone_objects")], sort_keys=True)
         distinct.setdefault(signature, (candidate, path))
     (module, path), *others = distinct.values()
-    module["alternatives"] = [{k: alt[k] for k in VARIANT_KEYS if k in alt} for alt, _ in others[:limit - 1]]
+    module["alternatives"] = [variant_record(alt, p) for alt, p in others[:limit - 1]]
     return module, path
 
 
@@ -1537,7 +1545,7 @@ def main(argv=None):
                 raise ValueError("; ".join(notes))
             if a.no_lanes:
                 m, stage_path = completed[0]
-                m["alternatives"] = [{k: alt[k] for k in VARIANT_KEYS if k in alt} for alt, _ in completed[1:]]
+                m["alternatives"] = [variant_record(alt, p) for alt, p in completed[1:]]
             else:
                 m, stage_path = select(completed)
                 if a.stage_portfolio:

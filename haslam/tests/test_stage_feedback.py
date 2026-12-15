@@ -212,8 +212,9 @@ def test_displaced_tree_protection_then_individual_proposals():
 
 def test_cache_invalidation(tmp_path, monkeypatch):
     from haslam.elastic import stages
+    from haslam.stage import build as SB
 
-    monkeypatch.setattr(stages, "SYNTH", tmp_path / "stage_synth.py")
+    monkeypatch.setattr(SB, "SYNTH", tmp_path / "stage_synth.py")
     board = tmp_path / "board.kicad_pcb"
     before = stages._key(board, {"feedback_steps": 6}, tmp_path)
     assert before != stages._key(board, {"feedback_steps": 0}, tmp_path)

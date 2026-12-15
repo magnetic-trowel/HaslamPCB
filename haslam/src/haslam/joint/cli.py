@@ -76,11 +76,27 @@ def run(a):
         # the stage-module menu built here (haslam.stage.menu) with a budget of its own (menu.need_s, fitted on searches
         # that ran to their end): the run's stages keep their whole --time, so the run's total is the menu's time
         # plus --time, and the run's wall limits start after the menu (main)
+        # The stages come from haslam.stage.build's StageSet, written in the bridge's module format
+        # (build.write_modules). stage_builder picks what fills the set: "search" (default) the per-cell stage
+        # search (haslam.stage.menu), "synth" the stage synthesis haslam.elastic uses (build.build, the same cache).
         from haslam import budget as B
-        from haslam.stage import menu as SM
-        root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=int(q.get("stage_menu_seed") or 0),
-                                    trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input), log=_log)
-        S.use([f"stage_modules={root}"])
+        from haslam.stage import build as SB
+        builder = str(q.get("stage_builder") or "search")
+        seed = int(q.get("stage_menu_seed") or 0)
+        if builder == "synth":
+            built, stage_menu = SB.build(a.input, seed=seed, deadline_s=SB.need_s(a.input), log=_log)
+        elif builder == "search":
+            from haslam.stage import menu as SM
+            root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=seed,
+                                        trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input),
+                                        log=_log)
+            built = SB.from_menu(root, a.input)
+        else:
+            raise SystemExit(f"stage_builder={builder!r}: use search or synth")
+        files, skipped = SB.write_modules(built, wd / "stage_modules", source_board=a.input, log=_log)
+        stage_menu = dict(stage_menu, builder=builder, variants=len(files), not_written=skipped,
+                          failed=built.failed)
+        S.use([f"stage_modules={wd / 'stage_modules'}"])
         if a.time:
             _start_run(_run_budget(a), after_s=B.clock().wall())
     sopts = dict(opts, keep=a.keep, no_physics=a.no_physics, no_modules=a.no_modules, budget_s=a.time)

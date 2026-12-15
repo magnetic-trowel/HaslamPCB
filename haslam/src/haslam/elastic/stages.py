@@ -72,7 +72,6 @@ EXT = "haslam.elastic.stage/1"      # the spec extension stage_synth.py writes
 PORT_W_MIN, PORT_W_MAX = 0.3, 1.0
 ESCAPE_TRIES = 4      # orders of the escapes tried at most (each puts the nets left without a way first)
 PORT_OVERLAP = 0.05   # mm: a port pad overlaps its copper by this (touching edges are no connection after a turn)     # mm: a port pad's side (the net's band necks to it anyway)
-SYNTH = Path(__file__).resolve().parents[4] / "tools" / "research" / "elastic" / "stage_synth.py"
 
 
 @contextmanager
@@ -93,145 +92,48 @@ def portfolio_environment():
                 os.environ[key] = value
 
 
-def cache_dir():
-    return Path(os.environ.get("HASLAM_STAGE_CACHE") or f"/var/tmp/{os.environ.get('USER', 'haslam')}/elastic/stages")
-
-
-def stage_src():
-    """The checkout whose haslam/src holds haslam.stage: HASLAM_STAGE_SRC when set (another version of the stage
-    code), else this checkout (haslam.stage is in the repo)."""
-    s = os.environ.get("HASLAM_STAGE_SRC")
-    p = Path(s).expanduser() if s else Path(__file__).resolve().parents[4]
-    s = s or str(p)
-    if not (p / "haslam" / "src" / "haslam" / "stage").is_dir():
-        raise RuntimeError(f"HASLAM_STAGE_SRC={s}: no haslam/src/haslam/stage there")
-    return p
-
-
-def _key(board, args, src):
-    h = hashlib.sha256()
-    b = Path(board)
-    for f in (b, b.with_suffix(".kicad_pro"), b.with_suffix(".kicad_dru"), b.with_suffix(".haslam_intent.json")):
-        if f.exists():
-            h.update(f.name.encode())
-            h.update(f.read_bytes())
-    try:
-        head = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True,
-                              timeout=30).stdout.strip()
-    except Exception:  # noqa: BLE001 - no git: the files' content only
-        head = ""
-    h.update(head.encode())
-    # Git HEAD misses edits during development and is absent in source
-    # archives. Include imported helpers as well as the stage package.
-    package = Path(src) / "haslam" / "src" / "haslam"
-    for path in sorted(package.rglob("*.py")):
-        h.update(path.relative_to(package).as_posix().encode() + b"\0")
-        h.update(hashlib.sha256(path.read_bytes()).digest())
-    # the synthesis' scripts: stage_synth.py's stage_*.py helpers, and the stage checkout's tools/research/power
-    # (p2_stage, search and what they import: stage_synth._power_dir)
-    helpers = [("elastic", f) for f in sorted(SYNTH.parent.glob("stage_*.py"))]
-    helpers += [("power", f) for f in sorted((Path(src) / "tools" / "research" / "power").glob("*.py"))]
-    for folder, helper in helpers:
-        h.update(f"{folder}/{helper.name}".encode() + b"\0")
-        h.update(hashlib.sha256(helper.read_bytes()).digest())
-    # the environment the synthesis reads: planned heat sources and the caller's feed scenarios
-    h.update(json.dumps({k: os.environ.get(k) for k in SYNTH_ENV}, sort_keys=True).encode())
-    h.update(json.dumps(args, sort_keys=True).encode())
-    return h.hexdigest()[:20]
-
-
-SYNTH_ENV = ("HASLAM_PLANNED_HEAT", "HASLAM_STAGE_FEEDS")
+# the synthesis, its budget and its cache are haslam.stage.build's (shared with haslam.joint's stage_modules=auto)
+from haslam.stage.build import cache_dir, rough_poses, stage_src  # noqa: E402,F401
+from haslam.stage.build import SYNTH_ENV, cache_key as _key  # noqa: E402,F401
+from haslam.stage.build import SYNTH  # noqa: E402,F401
 
 
 def synth_need(board, x=1.0):
-    """The stage synthesis' budget for `board` (seconds of haslam.budget's clock), x times its need: haslam.stage.menu's
-    need row (fitted on stage searches that ran to their end, by the board's commutation cells; menu.need_s). That row
-    was fitted on the menu's search (16 trials per cell); this synthesis runs --stage-trials (8) per cell plus its
-    feedback, so the row is taken as an upper bound until runs of this synthesis are fitted. The synthesis stops
-    starting converters past it (stage_synth.py --deadline-s, counted work); HASLAM_STAGE_SYNTH_S overrides it. A
-    board whose brief has no commutation cell needs none (0: the synthesis then holds nothing)."""
-    if os.environ.get("HASLAM_STAGE_SYNTH_S"):
-        return float(os.environ["HASLAM_STAGE_SYNTH_S"])
-    from haslam.stage import menu
-    size = menu.board_size(str(board))
-    return x * float(menu.need_s(str(board), size)) if size.get("cells") else 0.0
+    """The stage synthesis' budget for `board`: haslam.stage.build.need_s."""
+    from haslam.stage.build import need_s
+    return need_s(board, x)
 
 
 def synthesize(board_path, cells=None, trials=8, variants=3, jobs=2, timeout=None, log=print, python=None,
                seed=0, use_physics=True, deadline_s=None, feedback_steps=6, portfolio=True):
-    """Module specs of every converter stage haslam.stage synthesizes on the unplaced board, and the run's report
-    ({modules: [names], failed: [{cells, error}], seconds, cached, file}). Cached (module docstring)."""
-    src = stage_src()
+    """Module specs of every converter stage haslam.stage.build synthesizes on the unplaced board (its elastic
+    writer, compacted), and the run's report ({modules: [names], failed: [{cells, error}], seconds, cached, file})."""
+    from haslam.stage import build as SB
     if deadline_s is None:
         deadline_s = synth_need(board_path)
-    if deadline_s <= 0:
-        # no commutation cell in the board's brief (synth_need): nothing to synthesize
-        log("stages: no converter cell on the board, nothing to synthesize")
+    S, b = SB.build(board_path, cells=cells, trials=trials, variants=variants, jobs=jobs, timeout=timeout, log=log,
+                    python=python, seed=seed, use_physics=use_physics, deadline_s=deadline_s,
+                    feedback_steps=feedback_steps, portfolio=portfolio)
+    if b.get("skipped"):
         rep = dict(cached=False, seconds=0.0, synth_seconds=0.0, synth_charged_s=0.0, budget_s=0.0, modules=[],
-                   failed=[], partial=[], skipped="no commutation cell")
+                   failed=[], partial=[], skipped=b["skipped"])
         if portfolio:
             rep["portfolio_trials"] = []
         return [], rep
-    if timeout is None:
-        # the synthesis stops itself at its counted deadline; the converter in flight then finishes. Its wall limit is
-        # the budget contract of a subprocess stage (haslam.budget.stage_wall in work mode: CEILING_FACTOR x the
-        # budget, at least STAGE_WALL_FLOOR for its start-up, never past the hard deadline)
-        from haslam import budget as clock
-        timeout = min(clock.wall_left(), max(clock.STAGE_WALL_FLOOR, clock.CEILING_FACTOR * deadline_s))
-    args = dict(cells=sorted(cells) if cells else None, trials=int(trials), variants=int(variants),
-                seed=seed, physics=use_physics, deadline_s=deadline_s, feedback_steps=int(feedback_steps))
-    if portfolio:
-        args["portfolio"] = hashlib.sha256(SYNTH.with_name("stage_portfolio.py").read_bytes()).hexdigest()
-    d = cache_dir()
-    d.mkdir(parents=True, exist_ok=True)
-    out = d / f"{Path(board_path).stem}.{_key(board_path, args, src)}.json"
-    t0 = time.time()
-    cached = out.exists()
-    if not cached:
-        cmd = [python or sys.executable, str(SYNTH), str(board_path), str(out), "--trials", str(trials),
-               "--variants", str(variants), "--jobs", str(jobs), "--feedback-steps", str(feedback_steps)]
-        if not portfolio:
-            cmd.append("--legacy-stages")
-        if deadline_s is not None:
-            cmd += ["--deadline-s", str(deadline_s)]
-        if cells:
-            cmd += ["--cells", ",".join(cells)]
-        env = dict(os.environ, PYTHONPATH=str(src / "haslam" / "src"))
-        log(f"stages: synthesizing with {src} ({' '.join(cmd[2:])})")
-        with tempfile.TemporaryDirectory(dir=d) as tmp:
-            context = Path(tmp) / "poses.json"
-            context.write_text(json.dumps(rough_poses(board_path, seed, use_physics)))
-            r = subprocess.run([*cmd, "--seed", str(seed), "--placement-context", str(context)],
-                               env=env, capture_output=True, text=True, timeout=timeout)
-        if r.returncode != 0 or not out.exists():
-            raise RuntimeError(f"stage synthesis failed ({r.returncode}): {(r.stderr or r.stdout)[-2000:]}")
-    res = json.loads(out.read_text())
-    specs = [compact(m) for m in res.get("modules") or []]
-    rep = dict(file=str(out), cached=cached, seconds=round(time.time() - t0, 1), synth_seconds=res.get("seconds"),
-               synth_charged_s=res.get("charged_s"), budget_s=round(deadline_s, 1),
+    specs = [compact(SB.to_elastic(st)) for st in S.stages]
+    rep = dict(file=b["file"], cached=b["cached"], seconds=b["seconds"], synth_seconds=S.report.get("seconds"),
+               synth_charged_s=S.report.get("charged_s"), budget_s=b["budget_s"],
                modules=[dict(name=m["name"], cells=m["cells"], parts=sorted(m["parts"]), dropped=m.get("dropped_parts"),
                              quotes={c: {k: q.get(k) for k in ("L_nH", "R_mohm", "quote_W", "area_mm2", "scope")}
                                      for c, q in (m.get("quotes") or {}).items()}) for m in specs],
-               failed=[dict(cells=f.get("cells"), error=f.get("error")) for f in res.get("failed") or []],
-               partial=res.get("partial") or [], load_definition=res.get("load_definition", {}))
+               failed=[dict(cells=f.get("cells"), error=f.get("error")) for f in S.failed],
+               partial=S.report.get("partial") or [], load_definition=S.report.get("load_definition", {}))
     if portfolio:
-        rep["portfolio_trials"] = res.get("portfolio_trials") or []
-    took = "cached" if cached else f"{rep['seconds']}s"
+        rep["portfolio_trials"] = S.report.get("portfolio_trials") or []
+    took = "cached" if b["cached"] else f"{rep['seconds']}s"
     log(f"stages: {len(specs)} modules ({', '.join(m['name'] for m in specs) or '-'}), {len(rep['failed'])} failed, "
         f"{took}")
     return specs, rep
-
-
-def rough_poses(board, seed=0, use_physics=True):
-    """One coarse placement with the stage members still independent."""
-    from . import io, physics, relax
-
-    design = io.load(board)
-    if use_physics:
-        physics.attach(design, log=lambda _: None)
-    relax.seed(design, seed=seed)
-    return {ref: body.part_pose(ref)
-            for body in design.bodies for ref in body.part_poses}
 
 
 def whole_cells(specs, rep):

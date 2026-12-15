@@ -88,6 +88,8 @@ STAGE_KEYS = frozenset({
                           # "auto": the run builds the board's menu itself (haslam.stage.menu, a budget of its own)
     "stage_menu_trials",  # stage_modules=auto: the stage search's trials per cell (default 16)
     "stage_menu_seed",    # stage_modules=auto: the stage search's own seed (default 0; not the run's: one menu a board)
+    "stage_builder",      # stage_modules=auto: "search" (default; haslam.stage.menu) or "synth" (haslam.stage.build's
+                          # synthesis, as haslam.elastic's): what fills the stage set the run holds from
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
