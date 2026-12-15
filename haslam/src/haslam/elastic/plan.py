@@ -57,15 +57,19 @@ between passes of one net, which cannot conflict) do the old order and position 
 crossing only when the homotopy of a band changed (a body passed through its line) or its crossing sequence goes
 round a grid vertex in open space the other way than its neighbour's.
 
-Repair. Kept bands never move by themselves, so a warm plan would inherit every conflict it was given. After the
-carry-over, a few bands in conflicts (REPAIR_SHARE of the bands, at least REPAIR_MIN searches) are searched again
-freely, alone and then pairwise, and kept only when the plan's conflicts drop without more real crossings and with
-at most REPAIR_OVER mm of overflow per conflict removed (`repair_crossings`); it moves at most REPAIR_CHURN of the
-bands, counting those the round had to search freely anyway, and conflicts of those come first.
+Repair. Kept bands never move by themselves, so a warm plan would inherit every conflict it was given. After every
+band of the round is routed, each band searched again that crosses a carried one is first searched again together
+with it, once per pair (`pair_moves`: the conflicts the move made), within the same outer bound as every warm stage:
+never once the warm plan's work would reach the last cold plan's search work. Then each band and
+each pair in a conflict is searched again freely once, alone and then pairwise, and kept only when the plan's
+conflicts drop without more real crossings and with at most REPAIR_OVER mm of overflow per conflict removed
+(`repair_crossings`); conflicts of the bands the round searched come first. These general repairs are charged by their yield (`_Yield`): another try is made only while their counted work stays within what
+the last cold plan's negotiation spent per conflict it removed, and never once the warm plan's work would reach that
+cold plan's search work. A warm start is worth it only while it is cheaper than planning fresh.
 
-Pairs. A band searched again in a warm round (dirty or hurt) that only gets through by crossing a kept band takes
-that band with it: both are removed and routed again in both orders, kept when they no longer cross each other and
-the plan's crossings dropped (`pair_fix`); else the crossing stays and the loop gets its push. Same churn budget.
+Best round. Negotiation rounds (cold and warm) do not improve monotonically: the plan is the best state they reached,
+judged by real crossings (the outcome a plan is judged on), then conflicts, then overflow, not whichever state the
+last round left. The rounds themselves keep steering on their own score (conflicts, then overflow).
 
 Module ends. A real pad joined by its body's own copper of its net (a module's pour or tracks on a layer the pad is
 on, `_metal`) may be left from anywhere on that copper's wall: a pad sunk in its own pour is reached through the
@@ -148,9 +152,6 @@ TREE_CACHE = 30     # pin groups above which _tree computes the closest pair of 
 STUB_REACH = 3.0    # mm: a plane pad farther than this from a pour it could drop a via into joins by a band
 REROUTES = 4        # at most this many re-routes per band over all rounds (on average)
 WARM_ROUNDS = True  # negotiate dirty and hurt bands again after a warm start (kept bands never move)
-REPAIR_SHARE = 0.05  # warm start: free searches per round spent on bands in a crossing (share of the bands) ...
-REPAIR_MIN = 3       # ... or at least this many
-REPAIR_CHURN = 0.08  # ... and it moves at most this share of the bands, counting those searched freely anyway
 RESERVE_MAX_EXITS = 1000  # ... only for pads with at most this many exit triangles (pins in a fine-pitch row)
 RESERVE_EXITS = False # each band end's outward pad exit triangle belongs to its net (_reserve_exits)
 GEODESIC = 0        # warm start: open-vertex turns a carried leg may be straightened round (_geodesic); 0: off
@@ -158,6 +159,31 @@ FLIP_TRIES = 0      # warm start: turns round open grid vertices tried per round
 REPAIR_OVER = 0.1    # mm of overflow a repair may add per conflict it removes
 STALE = 3           # rounds without a better (conflicts, overflow) before negotiation stops
 _INF = 1e300
+
+
+def _spent():
+    """Counted work so far (haslam.budget nominal seconds): the same on any host."""
+    return budget.clock().spent
+
+
+class _Yield:
+    """A warm start's conflict repairs, charged by their yield: another try is allowed only while the repairs'
+    counted work, that try included (as costly as the last), stays within what a fresh plan's negotiation spends
+    per conflict it removes (`rate`, measured on the last cold plan), counting the try as removing one; and never
+    once the plan's work would reach the cold plan's (`over`)."""
+
+    def __init__(self, rate, over):
+        self.rate, self.over = rate, over
+        self.work = self.removed = 0.0
+
+    def allow(self, step=0.0):
+        if self.over(step):
+            return False
+        return self.rate is None or self.work + step <= self.rate * (self.removed + 1)
+
+    def paid(self, work, removed):
+        self.work += work
+        self.removed += max(0.0, removed)
 _LAST = (2.0, 0, None)   # order key of a pass with none (searched, not carried over): after every carried one
 _TOK = 1 << 20      # a band's passes through portals are tokens bi * _TOK + k, so a band may pass a portal twice
 
@@ -2051,17 +2077,70 @@ class _Planner:
         for b, (legs, vias, routed) in zip(self.bands, routes):
             b.legs, b.vias, b.routed = legs, vias, routed
 
-    def repair_crossings(self, order, tries, first=(), moves=None):
+    def _try_repair(self, c, total, real):
+        """Search the bands of `c` (one band, or a pair in either order) again freely, conflicts priced at their cap;
+        keep the result only when all are routed, the plan's conflicts drop below `total`, its real crossings do not
+        grow above `real` and its overflow grows by at most REPAIR_OVER per conflict removed. True when kept."""
+        self.why["repair: tried"] = self.why.get("repair: tried", 0) + 1
+        over0 = float(self.overuse().sum())
+        snap = self.snapshot()
+        for i in c:
+            self.remove(i)
+        for seq in ([c] if len(c) == 1 else [c, c[::-1]]):
+            for i in seq:
+                self.route(i, K0 * 4, CROSS_MAX)
+            now = int(self.count_crossings().sum())
+            if (all(self.bands[i].routed for i in c) and now < total
+                    and int(self.count_crossings(False).sum()) <= real
+                    and float(self.overuse().sum()) <= over0 + REPAIR_OVER * (total - now)):
+                self.why["repair: kept"] = self.why.get("repair: kept", 0) + 1
+                return True
+            self.rollback(snap)
+            snap = self.snapshot()
+            for i in c:
+                self.remove(i)
+        self.rollback(snap)
+        return False
+
+    def pair_moves(self, order, searched, carried, over=None):
+        """The crossings a move made: each band searched again this round that crosses a carried band (kept or
+        re-pulled) is searched again together with it, once per pair, in band order (`_try_repair`, so kept only
+        when the plan improves). Only pairs the move created are tried, and none once `over(step)` says the plan's
+        work plus another try as costly as the last would reach a fresh plan's (a warm start must stay cheaper).
+        Returns the bands that moved and the pairs tried (as repair_crossings keys them)."""
+        rank = {b: r for r, b in enumerate(order)}
+        moved, tried = [], set()
+        step, pairs = 0.0, None
+        while over is None or not over(step):
+            if pairs is None:        # the plan's conflicts change only when a try is kept
+                pairs = sorted({tuple(sorted(pr, key=rank.get)) for pr in self.conflict_pairs()
+                                if (pr[0] in searched and pr[1] in carried) or (pr[1] in searched and pr[0] in carried)},
+                               key=lambda x: (rank[x[0]], rank[x[1]]), reverse=True)
+            while pairs and pairs[-1] in tried:
+                pairs.pop()
+            if not pairs:
+                break
+            c = pairs.pop()
+            tried.add(c)
+            t0 = budget.clock().spent
+            if self._try_repair(c, int(self.count_crossings().sum()), int(self.count_crossings(False).sum())):
+                moved.extend(i for i in c if i not in moved)
+                pairs = None
+            step = budget.clock().spent - t0
+        return moved, tried
+
+    def repair_crossings(self, order, first=(), pay=None, tried=()):
         """Warm rounds inherit their conflicts: kept bands never move. Here each band in a conflict (a same-layer
         crossing, or a chord through another net's via triangle) is searched again freely,
         conflicts priced at their cap, and the new route is kept only when the plan's conflicts drop, its real
-        crossings do not grow and its overflow grows by at most REPAIR_OVER per conflict removed. At most `tries`
-        searches and `moves` bands moved.
+        crossings do not grow and its overflow grows by at most REPAIR_OVER per conflict removed. Each band and each
+        pair in a conflict is tried once; `pay` (plan's _Yield) stops it once another try, as costly as the last,
+        would remove conflicts at a dearer rate than a fresh plan does.
         Returns the bands that moved."""
-        moved, tried = [], set()
+        moved, tried = [], set(tried)
         rank = {b: r for r, b in enumerate(order)}
-        moves = tries if moves is None else moves
-        while tries > 0 and len(moved) < moves:
+        step = 0.0
+        while pay is None or pay.allow(step):
             conf = self.count_crossings()
             total, real = int(conf.sum()), int(self.count_crossings(False).sum())
             if total == 0:
@@ -2076,66 +2155,15 @@ class _Planner:
                 cand = sorted(single, key=lambda x: -conf[x[0]]) + [x for x in pairs if x not in tried]
             if not cand:
                 break
-            cand = [x for x in cand if len(moved) + len(x) <= moves]
-            if not cand:
-                break
             c = cand[0]
             tried.add(c)
-            tries -= 1
-            self.why["repair: tried"] = self.why.get("repair: tried", 0) + 1
-            over0 = float(self.overuse().sum())
-            snap = self.snapshot()
-            for i in c:
-                self.remove(i)
-            ok = False
-            for seq in ([c] if len(c) == 1 else [c, c[::-1]]):
-                for i in seq:
-                    self.route(i, K0 * 4, CROSS_MAX)
-                now = int(self.count_crossings().sum())
-                ok = (all(self.bands[i].routed for i in c) and now < total
-                      and int(self.count_crossings(False).sum()) <= real
-                      and float(self.overuse().sum()) <= over0 + REPAIR_OVER * (total - now))
-                if ok:
-                    break
-                self.rollback(snap)
-                snap = self.snapshot()
-                for i in c:
-                    self.remove(i)
-            if ok:
+            t0 = budget.clock().spent
+            if self._try_repair(c, total, real):
                 moved.extend(i for i in c if i not in moved)
-                self.why["repair: kept"] = self.why.get("repair: kept", 0) + 1
-            else:
-                self.rollback(snap)
+            step = budget.clock().spent - t0
+            if pay is not None:
+                pay.paid(step, (total - int(self.count_crossings().sum())) / 2)
         return moved
-
-    def partners(self, bi):
-        """Bands of other nets whose chords cross band bi's, in band order."""
-        pairs = self.conflict_pairs()
-        return sorted({b for a, b in pairs if a == bi} | {a for a, b in pairs if b == bi})
-
-    def pair_fix(self, i, j):
-        """Remove bands i and j and route them again, i first then j, else j first then i; keep the result only if
-        both are routed, they no longer cross each other and the plan's real crossings dropped. True when kept."""
-        snap = self.snapshot()
-        total = int(self.count_crossings(False).sum())
-        for seq in ((i, j), (j, i)):
-            self.remove(i)
-            self.remove(j)
-            for x in seq:
-                self.route(x, K0 * 4, CROSS_MAX)
-            real = self.count_crossings(False)
-            if (self.bands[i].routed and self.bands[j].routed and (i, j) not in self._pairs_of(i)
-                    and int(real.sum()) < total):
-                self.why["pair: kept"] = self.why.get("pair: kept", 0) + 1
-                return True
-            self.rollback(snap)
-            snap = self.snapshot()
-        self.why["pair: refused"] = self.why.get("pair: refused", 0) + 1
-        return False
-
-    def _pairs_of(self, bi):
-        return {(min(a, b), max(a, b)) for a, b in self.conflict_pairs() if bi in (a, b)} | \
-            {(max(a, b), min(a, b)) for a, b in self.conflict_pairs() if bi in (a, b)}
 
     def crossing_tris(self):
         """[(triangle, band, band)] for every pair of crossing chords of different nets."""
@@ -3036,6 +3064,17 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     bands whose crossings or overflow got worse than in `prev`, are searched again, against the kept ones. Same
     poses give the same plan."""
     mem = None if fresh or prev is None else getattr(prev, "memory", None)
+    w0 = _spent()
+    # a warm start is worth doing only while it costs less than planning fresh: the counted search work of the last
+    # cold plan (carried in the memory) bounds the warm repairs and rounds below
+    cold_work = mem.get("cold_work") if mem is not None else None
+
+    def over_cold(step=0.0):
+        """True when this plan's counted work so far plus `step` reaches the cold plan's."""
+        return cold_work is not None and _spent() - w0 + step >= cold_work
+
+    pay = _Yield(mem.get("cold_rate") if mem is not None else None, over_cold)
+
     upd = getattr(design, "ground_update", None)        # ground hook: prices and keep-outs at these poses
     if upd is not None:
         upd(design, prev)
@@ -3205,25 +3244,11 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     rerouted = set(todo) | freed
     # a warm round must not add crossings: its searches price them at the cap from the start
     pen0 = CROSS if mem is None else CROSS_MAX
-    paired = set()
+    # a re-decided band that only got through by crossing a kept one is left so until every band of the round is
+    # routed: the pair is then searched again together by repair_crossings (the round's bands first), judged on the
+    # whole plan rather than on a plan still missing bands
     for i in todo:
         pl.route(i, K0, pen0)
-        if mem is not None and pl.bands[i].routed and pl.count_crossings(False)[i]:
-            # a re-decided band that only got through by crossing a kept one: rip that one too and route the two
-            # in both orders; the pair is kept only if neither crosses anything (else the crossing stays and the
-            # loop gets its push)
-            budget = int(REPAIR_CHURN * len(bands)) - len(set(todo) | freed | paired)
-            for j in pl.partners(i):
-                if budget < 1 or not (j in kept or j in repulled):
-                    continue
-                if pl.pair_fix(i, j):
-                    paired.add(j)
-                    kept.discard(j)
-                    repulled.discard(j)
-                    budget -= 1
-                if not pl.count_crossings(False)[i]:
-                    break
-    rerouted |= paired
     if mem is not None:
         # a free search that crosses more than the refused re-pull did gives way to the re-pull: a band keeps
         # its topology rather than trade it for more crossings
@@ -3238,13 +3263,12 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
                     pl.route(i, K0, CROSS)
                 real = pl.count_crossings()
         stage_x['searched'] = int(pl.count_crossings(False).sum()) // 2
-        # crossings carried over (or forced by a body that passed through a band) are worked off a few per round
-        # the bands it may move: REPAIR_CHURN of all, less those this round already had to search freely (a long
-        # move spends the round on the bands it displaced, a short one on the conflicts it inherited)
+        # crossings carried over (or forced by a body that passed through a band) are worked off: every band and
+        # pair in a conflict is tried once, and a repair stays only when the plan's conflicts drop
         # (nothing moved since the previous plan: it stands as it was, the same poses give the same plan)
         moved = mem.get("poses") != [(b.x, b.y, b.theta, b.side) for b in design.bodies]
-        for i in pl.repair_crossings(order, max(REPAIR_MIN, int(REPAIR_SHARE * len(bands))), set(rerouted),
-                                     int(REPAIR_CHURN * len(bands)) - len(rerouted)) if moved else []:
+        paired, tried = pl.pair_moves(order, set(rerouted), kept | repulled, over_cold) if moved else ([], ())
+        for i in paired + (pl.repair_crossings(order, set(rerouted), pay, tried) if moved else []):
             rerouted.add(i)
             kept.discard(i)
             repulled.discard(i)
@@ -3257,14 +3281,23 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
 
     budget = REROUTES * len(bands)
     k, pen = K0, CROSS
-    best, stale = None, 0
+    best, stale, best_snap, best_keep = None, 0, None, None
+    # a warm round's cost before one has run: the last cold plan's mean round (measured, carried in the memory)
+    last = (mem.get("cold_round") or 0.0) if mem is not None else 0.0
+    t_rounds, c_rounds, n_rounds = _spent(), int(pl.count_crossings().sum()), 0
     for _r in range(rounds):
+        if over_cold(last):
+            break            # a warm round as costly as the last would make the warm start dearer than a fresh plan
+        t_round = _spent()
         over_amt = pl.overuse()
         over = over_amt > 1e-9
         cross = pl.count_crossings()
         if not over.any() and not cross.any():
             break
         score = (int(cross.sum()), round(float(over_amt.sum()), 3))
+        keep = (int(pl.count_crossings(False).sum()),) + score
+        if best_keep is None or keep < best_keep:
+            best_keep, best_snap = keep, pl.snapshot()
         if best is None or score < best:
             best, stale = score, 0
         else:
@@ -3285,6 +3318,20 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             kept.discard(i)
             repulled.discard(i)
         k = min(k * K_GROW, K_MAX)
+        last = _spent() - t_round
+        n_rounds += 1
+    # rounds do not improve monotonically: the plan is the best state they reached (real crossings first, then the
+    # score they negotiate on), not whichever the last round left
+    if best_snap is not None and (int(pl.count_crossings(False).sum()), int(pl.count_crossings().sum()), round(float(pl.overuse().sum()), 3)) > best_keep:
+        pl.rollback(best_snap)
+    # the searches' counted work: what a warm start of the next plan is compared with (the drawing below is the
+    # same work either way)
+    searched = _spent() - w0
+    # a fresh plan's price of a conflict: its negotiation's counted work per conflict it removed (None when it
+    # removed none: no rate to hold a warm repair to)
+    removed = (c_rounds - int(pl.count_crossings().sum())) / 2
+    cold_rate = (_spent() - t_rounds) / removed if removed > 0 else None
+    cold_round = (_spent() - t_rounds) / n_rounds if n_rounds else None
     for i in range(len(bands)):
         pl.finish(i)
     # one category per band (a band can reach two by separate paths, e.g. repulled for a hurt crossing and also left
@@ -3332,6 +3379,9 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     out.memory = mem_out
     out.memory["sigs"] = sig
     out.memory["poses"] = [(b.x, b.y, b.theta, b.side) for b in design.bodies]
+    out.memory["cold_work"] = cold_work if mem is not None else searched
+    out.memory["cold_rate"] = mem.get("cold_rate") if mem is not None else cold_rate
+    out.memory["cold_round"] = mem.get("cold_round") if mem is not None else cold_round
     return out
 
 
