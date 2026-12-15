@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 covers aligned strip coupons only. M2–M9 are proposed work. Numerical thresholds below are initial experiment criteria, subject to preregistration before qualification. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 passed the numerical coupon gates. M2–M9 are proposed work. Numerical thresholds below are initial experiment criteria, subject to preregistration before qualification. No measured board results yet.
 
 ## First deliverable and boundaries
 
@@ -69,15 +69,56 @@ The table uses 4.7 µH and assumed 40 µF effective. The 54 samples cross these 
 
 ## M1. Geometry and dense electromagnetic reference
 
-**Current coverage.** [strips.py](../../../tools/research/buck/strips.py) checks physical rectangular contacts, requires full end joins, rejects disconnected copper and solves a single DC drive. [coupling.py](../../../tools/research/buck/coupling.py) integrates aligned uniform bars over the triangular distribution of cross-section offsets. A Duffy transform handles self terms. A single uniform centre-plane charge panel per strip gives a coarse capacitance estimate in a homogeneous medium referenced to infinity.
-
-The [coupon tests](../../../tools/research/buck/test_strips.py) compare order 24 with order 48 across the six orientations below. At 40 µm edge gap the differential partial inductance is 5.932 nH lateral and 4.036 nH broadside. These omit end connections. The 0.10 mm strips are regression coupons, not proposed power traces. Remaining M1 work includes skew and offset bars, independent integration checks, end connections, converged panels, dielectric interfaces and measured workspace checks.
+**Status.** The [M1 evidence](#m1-independent-evidence) covers the five gates below. The 0.10 mm strips are regression coupons only.
 
 1. **First change after M0** — define immutable strip, terminal and stack records. Implement rigid transforms and winding reversal. Specify SI units at the API boundary. Create 10 mm × 0.10 mm × 35 µm strips at 0°, 15°, 30°, 45°, 75° and 90° with rigidly transformed returns. Include lateral and broadside pairs, reversed terminal order, two separate nets with a sub-grid gap, and a true short.
 2. **DC and connectivity** — derive incidence from physical contacts. Check open, short and floating components before solving. Fix one potential gauge per connected system. Test R = ρℓ/(wt), series/parallel identities, KCL, Joule heat and invariance under translation, rotation and subdivision.
 3. **Dense magnetic operator** — start with finite cross-section uniform bars, signed basis directions, analytic parallel-bar terms and converged quadrature for skew pairs. Treat self and singular near terms explicitly. Compare against an independent quadrature implementation and published limits. Check Lloop = L11 + L22 − 2M for opposing parallel currents, including end connections when comparing closed loops.
 4. **Charge operator** — solve for surface charge on conductor panels with explicit dielectric boundaries and a defined reference. Recover the Maxwell matrix by independent terminal excitations. Test parallel plates with controlled fringing, reciprocity, reference choice and electric energy. Preserve negative off-diagonal Maxwell coefficients.
 5. **Exit** — analytic DC relative error below 1e−6 on straight uniform bars. Rigid transforms change reference loop L and C by less than 0.1% on nondegenerate fixtures. Check normalized reciprocity and smallest energy eigenvalue against solver precision. Use absolute floors near zero. Refuse dense jobs before allocation if predicted workspace exceeds the grant.
+
+### M1 numerical qualification
+
+Use Python 3.11+ with NumPy. The first command exercises invariants and error paths. The second runs the independent comparisons and raises on a failed threshold. One BLAS thread suffices. The two programs use small synthetic coupons. No KiCad installation, raster, FFT or network access is required.
+
+```sh
+python -m unittest discover -s tools/research/buck -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python tools/research/buck/qualify.py
+```
+
+| Entry point in [tools/research/buck](../../../tools/research/buck/) | Scope and conventions |
+|---|---|
+| `strips.dc` | Rectangles in metres, end electrodes, SI resistivity, one connected two-terminal DC system. Each new solve grounds the negative electrode. Reject opens, foreign-net contact, floating conductors and incomplete joins. |
+| `magnetic.partial` | Signed partial L in H in directed strip order. Use iᵀLi for twice the magnetic energy. Aligned equal-width bars integrate length analytically with cross-section quadrature. Offsets use inclusion-exclusion. Skew and unequal bars integrate a prism potential over the other volume in both orders. Increase quadrature order until the change and directional discrepancy meet tolerance. |
+| `magnetic.rectangle` | Closed loop with four ordered centreline corners. Concentric rectangular filaments turn at mitered corners, with uniform radial and thickness density. The two opposing side pairs include both end connections. Perpendicular legs have zero mutual. A Duffy change of variables resolves coincident filaments. |
+| `electric.solve` | SI Maxwell C and charge per panel per independent 1 V drive. Ground at infinity, all other nets held at zero. Same net name means an ideal electrical tie. For a floating pair use `floating_F(i,j)`, which enforces equal and opposite charge with other nets floating. |
+| `electric.refine` | Cosine-spaced constant-charge panels, exact rectangular source integral, collocation at receiver centres. Require two successive changes below an absolute floor plus relative tolerance per entry. Check raw reciprocity before averaging and normalized energy after. `coupling.matrices` remains the original single-panel comparison only. |
+
+The charge geometry uses zero-thickness sheets at the specified elevations. `Interface` models two half spaces by direct, image and transmitted fields. `Slab` places the electrodes on the faces of one dielectric slab in air, 1 ≤ εr ≤ 20. Repeated reflections have ratio (εr−1)/(εr+1) with omitted weight below 1e−11. Only the declared medium and coupon regime are qualified.
+
+### M1 independent evidence
+
+2026-12-15, branch `physics/buck-first-principles`, Python 3.12, NumPy 2.3.5. [qualify.py](../../../tools/research/buck/qualify.py) compares the solver with [oracles.py](../../../tools/research/buck/oracles.py), which imports no new field kernels. Errors below are relative fractions. Additional comparison gates are regression criteria for these samples, not error bounds on arbitrary geometries.
+
+| Test | Independent control | Result | Limit |
+|---|---|---:|---:|
+| Straight DC R, 20 °C | 1.72e−8 Ω m × ℓ/(wt) | 3.34e−16 max | 1e−6 |
+| Self and parallel mutual | [Hoer–Love](https://nvlpubs.nist.gov/nistpubs/jres/69c/jresv69cn2p127_a1b.pdf) 64-term formula in the pre-existing [kernel](../../../haslam/src/haslam/em/kernels.py), including 1 µm gap and 3 mm axial offset | 3.27e−7 self, 5.82e−9 max mutual | 1e−6 |
+| Crossing at 0.65 rad, 800 and 40 µm copper gaps | Direct six-dimensional Neumann sum. Refine axial nodes and grade about the centreline crossing for the close pair | 3.82e−9 max | 1e−5 |
+| Closed 10 × 5 mm loop, 100 × 35 µm conductor | Independent product integration over two families of complete filament loops, unequal orders to avoid coincident samples | 27.81441 vs 27.81219 nH, 7.98e−5 | 2e−4 |
+| Isolated 10 mm square | C/(4πε₀ side) = 0.3667896, [Table 3, row 28](https://arxiv.org/pdf/0805.1462#page=22) | 0.3665692 at 40 × 40, 6.01e−4 | 1e−3 |
+| Two 10 mm squares, 1 mm air | Uniform Galerkin double area integration, 64 × 64 per sheet, differential drive | 1.15144 vs 1.14918 pF, 1.96e−3 | 6e−3 |
+| Same pair with εr = 4 slab | Odd-mode slab Green function with independent uniform Galerkin integration | 4.04640 vs 4.03830 pF, 2.01e−3 | 6e−3 |
+
+The narrow skew case failed to converge with one longitudinal interval. Splitting the receiver at projected source edges resolved the discrepancy. The volume reference uses independent geometric spacing and no source-face primitive. The closed-loop control changes by 9.44e−5 between orders 32 and 48.
+
+For the two squares the solver uses 12, 16 and 20 panels per axis. The controls change by up to 0.52% from 32 to 64 per axis. Linear extrapolation in cell size gives 1.15516 and 4.05900 pF, within 0.33% of the solver. Both raw and extrapolated comparisons must pass. The small-gap test checks approach to ε₀A/d from above with progressively less relative fringing.
+
+Rigid transforms use six angles and a (+21, −13) mm displacement. At 30 × 10, 36 × 12 and 42 × 14 cells per strip both lateral and broadside C pass two successive 0.5% refinement checks with a 1e−18 F floor. The final worst relative changes under rigid motion were below 3e−15 for L and 4e−14 for C against the 0.1% invariance gate. Raw C reciprocity error was below 4e−16 and excitation residual below 4e−15 V. Minimum eigenvalue divided by Frobenius norm exceeded 0.10 for both matrices on these fixtures.
+
+Grants cover predicted incremental workspace. Tests exercise refusal before assembly. At 1,176 charge unknowns the traced peak was about 14 MiB against 229 MiB reserved. The order-48 skew check traced about 8 MiB against 27 MiB reserved. These conservative estimates include headroom. Python allocation tracing excludes untraced native memory and does not measure process RSS. Qualification uses 256 MiB grants except for the 40 × 40 square (512 MiB).
+
+**Verdict.** M1 passes for the listed reference problems. The independent methods share the same physical assumptions. Real copper current crowding, arbitrary junctions, multilayer board extraction, frequency response and measured accuracy remain outside this result. No converter layout or hardware performance claim follows from the coupon tests.
 
 ## M2. Adaptive field and circuit assembly
 

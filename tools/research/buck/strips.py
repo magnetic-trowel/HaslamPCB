@@ -75,6 +75,17 @@ def pair(broadside=False, gap=40e-6):
                    Strip("return", "GND", int(broadside), Terminal(0, y), Terminal(.01, y), w))
 
 
+def squares(gap=.001):
+    """Two parallel 10 mm square electrodes at the stated sheet spacing."""
+    a = Strip("lo", "a", 0, Terminal(0, 0), Terminal(.01, 0), .01)
+    return Stack((0., gap), min(gap/4, 35e-6)), (a, replace(a, layer=1, name="hi", net="b"))
+
+
+def corners():
+    """Centreline of the 10 mm by 5 mm closed-loop coupon."""
+    return tuple(Terminal(x, y) for x, y in ((0., 0.), (.01, 0.), (.01, .005), (0., .005)))
+
+
 def _faces(s):
     return np.array([[s.start.x, s.start.y], [s.end.x, s.end.y]])
 
@@ -124,10 +135,13 @@ def dc(stack, strips, plus, minus, amps, rho, grant):
     """One two-terminal coupon with ideal electrodes tying the listed end faces."""
     if not isfinite(rho) or rho <= 0 or not isfinite(amps) or not plus or not minus:
         raise ValueError("invalid DC excitation")
-    if type(grant) is not int or grant < 256*len(strips)**2 + 4096:
+    if type(grant) is not int or grant < 256*len(strips)**2 + 2048*len(strips) + 16384:
         raise MemoryError("dense DC workspace exceeds grant")
     nodes = contacts(stack, strips)
-    p, m = ({nodes[e] for e in group} for group in (plus, minus))
+    try:
+        p, m = ({nodes[e] for e in group} for group in (plus, minus))
+    except KeyError as error:
+        raise ValueError("unknown electrode contact") from error
     if p & m:
         raise ValueError("shorted electrodes")
     ids = {x: 0 for x in m}
