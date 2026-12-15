@@ -283,16 +283,22 @@ def _strip_routing(board, keep_locked):
 
 
 def _placement_copper(board):
-    """Board-level copper graphics that carry a net and belong to the placement: the shapes
-    (gr_poly, gr_rect, gr_line, ...) of one net that touch each other on a shared copper layer,
-    whose pads (the pads KiCad's connectivity joins to a shape directly) all belong to
-    footprints a place task moves (not _anchored). Such copper is routing drawn for the human
-    placement (a switch node between a converter and its inductor, a pour under a part, a pad
-    extension): a place task moves its parts away and, left behind, it is copper of the net that
-    no pad reaches, and it marks where the human put the parts. A group touching a footprint
-    that stays (locked, Edge.Cuts) still has that footprint's pad, and a group touching no pad
-    (an electrode or a plate joined only by tracks) does not depend on any part's pose: both are
-    kept. Returns the shapes to remove, read at the board's current (human) placement."""
+    """Board-level copper graphics that carry a net (gr_poly, gr_rect, gr_line, ...) and depend on
+    the human placement of footprints a place task moves (not _anchored). Shapes of one net that
+    touch each other on a shared copper layer form a group; its pads are the pads KiCad's
+    connectivity joins to one of its shapes directly. A group whose pads belong to
+
+    - two or more footprints, all moved: copper routed between parts (a switch node between a
+      converter and its inductor, a pour joining several parts). It is routing of the human
+      placement, like tracks: a place task moves the parts away, and left behind it is copper of
+      the net that no pad reaches and a marker of where the human put the parts. Stripped.
+    - one footprint, moved: copper of that part (an antenna, a heat spreader, a pad extension). It
+      becomes part of the footprint (_fold_into_footprint), so it moves and turns with the part.
+    - a footprint that stays (locked, Edge.Cuts), or no pad (an electrode or a plate joined by
+      tracks): independent of any moved part's pose. Kept.
+
+    Read at the board's current (human) placement. Returns (shapes to strip, [(footprint, pads,
+    shapes)] to fold)."""
     board.BuildConnectivity()
     conn = board.GetConnectivity()
     shapes = [d for d in board.GetDrawings()
@@ -317,24 +323,86 @@ def _placement_copper(board):
     groups = {}
     for i in range(len(shapes)):
         groups.setdefault(find(i), []).append(i)
-    drop = []
+    drop, fold = [], []
     for members in groups.values():
-        fps = [p.GetParentFootprint() for i in members for p in pads[i]]
-        if fps and not any(_anchored(f) for f in fps):
+        touched = [p for i in members for p in pads[i]]
+        fps = {p.GetParentFootprint().m_Uuid.AsString(): p.GetParentFootprint() for p in touched}
+        if not fps or any(_anchored(f) for f in fps.values()):
+            continue
+        if len(fps) > 1:
             drop += [shapes[i] for i in members]
-    return drop
+        else:
+            fold.append((next(iter(fps.values())), touched, [shapes[i] for i in members]))
+    return drop, fold
+
+
+def _fold_into_footprint(fp, touched, shapes):
+    """Make a part's own board copper (_placement_copper) part of its footprint: per copper layer,
+    one more pad of the touched pad's number and net, SMD on that layer only (no mask or paste
+    opening, as the graphic had none), custom-shaped: the shapes as primitives, anchored on a
+    circle inside the touched pad's own copper (its smaller side, at its shape centre), so the
+    footprint's copper is the same as before and the shapes move and turn with the part. The pad
+    takes the first shape's uuid (the shapes leave the board), so every preparation of the
+    board gives the same file. Returns the shapes folded; a layer no SMD pad can be on (inner)
+    or with no touched pad whose copper holds the anchor keeps its shapes on the board."""
+    folded = []
+    for ly in (pcbnew.F_Cu, pcbnew.B_Cu):
+        on = [s for s in shapes if s.IsOnLayer(ly)]
+        host = next((p for p in touched if p.IsOnLayer(ly) and p.GetShape(ly) in (
+            pcbnew.PAD_SHAPE_RECTANGLE, pcbnew.PAD_SHAPE_ROUNDRECT, pcbnew.PAD_SHAPE_OVAL,
+            pcbnew.PAD_SHAPE_CIRCLE, pcbnew.PAD_SHAPE_CHAMFERED_RECT)), None)
+        if not on or host is None:
+            continue
+        sz = host.GetSize(ly)
+        pad = pcbnew.PAD(fp)
+        pad.SetAttribute(pcbnew.PAD_ATTRIB_SMD)
+        lset = pcbnew.LSET()
+        lset.AddLayer(ly)
+        pad.SetLayerSet(lset)
+        pad.SetNumber(host.GetNumber())
+        pad.SetPosition(host.ShapePos(ly))
+        pad.SetOrientation(host.GetOrientation())
+        pad.SetShape(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.PAD_SHAPE_CUSTOM)
+        pad.SetAnchorPadShape(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.PAD_SHAPE_CIRCLE)
+        d = min(sz.x, sz.y)
+        pad.SetSize(pcbnew.PADSTACK.ALL_LAYERS, pcbnew.VECTOR2I(d, d))
+        pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)  # a graphic joins its net's zones solidly
+        pos, rot = pad.GetPosition(), pad.GetOrientation()
+        for s in on:
+            c = s.Duplicate()  # (PCB_SHAPE(s) is the parent constructor, not a copy)
+            c.SetLayer(pcbnew.F_Cu)
+            c.Move(pcbnew.VECTOR2I(-pos.x, -pos.y))
+            c.Rotate(pcbnew.VECTOR2I(0, 0), pcbnew.EDA_ANGLE(-rot.AsDegrees(), pcbnew.DEGREES_T))
+            pad.AddPrimitiveShape(pcbnew.PADSTACK.ALL_LAYERS, c)
+            c.thisown = False  # the pad owns its primitives
+        fp.Add(pad)
+        pad.thisown = False  # and the footprint its pads
+        pad.SetNet(host.GetNet())
+        pad.SetUuidDirect(pcbnew.KIID(on[0].m_Uuid.AsString()))
+        folded += on
+    return folded
+
+
+def _apply_placement_copper(board):
+    """Fold the board's placement copper of one part into its footprint (_placement_copper).
+    Returns (shapes to strip, shapes folded): the caller removes both from the board, last
+    (after Remove() SWIG returns untyped objects)."""
+    drop, fold = _placement_copper(board)
+    folded = [s for fp, touched, shapes in fold for s in _fold_into_footprint(fp, touched, shapes)]
+    return drop, folded
 
 
 def strip_routing(src, dst, keep_locked, placement_copper=False):
-    """Strip tracks, arcs, vias and teardrops; with placement_copper also the copper graphics a
-    place task strips (_placement_copper), so a human placement compares with its place input."""
+    """Strip tracks, arcs, vias and teardrops; with placement_copper also strip and fold the copper
+    graphics a place task does (_placement_copper), so a human placement compares with its place
+    input."""
     board = _load(src, seed=True)
-    drop = _placement_copper(board) if placement_copper else []
+    drop, folded = _apply_placement_copper(board) if placement_copper else ([], [])
     removed = _strip_routing(board, keep_locked)
-    for s in drop:
+    for s in drop + folded:
         board.Remove(s)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, placement_copper=len(drop)))
+    _out(dict(ok=True, path=dst, removed=removed, placement_copper=len(drop), folded_copper=len(folded)))
 
 
 def strip_placement(src, dst):
@@ -345,10 +413,11 @@ def strip_placement(src, dst):
     unmoved: locked ones are part of the task (mounting holes, connectors), and ones carrying
     Edge.Cuts are part of the board outline (staged off-board they would leave holes or open
     edges in the outline and add outline polygons in the staging area). Copper graphics drawn
-    for the human placement of moved footprints go with the routing (_placement_copper).
+    for the human placement of moved footprints go with the routing, or into the footprint of
+    the one part they belong to (_placement_copper).
     """
     board = _load(src, seed=True)
-    drop = _placement_copper(board)  # read at the human placement, before anything moves
+    drop, folded = _apply_placement_copper(board)  # read at the human placement, before anything moves
     # Move footprints before removing tracks: after Remove() SWIG returns untyped objects.
     bb = board.GetBoardEdgesBoundingBox()
     x0 = bb.GetRight() + int(10 * NM)
@@ -372,10 +441,11 @@ def strip_placement(src, dst):
         col_w = max(col_w, w)
         moved += 1
     removed = _strip_routing(board, False)
-    for s in drop:
+    for s in drop + folded:
         board.Remove(s)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, moved=moved, placement_copper=len(drop)))
+    _out(dict(ok=True, path=dst, removed=removed, moved=moved, placement_copper=len(drop),
+              folded_copper=len(folded)))
 
 
 def _mech_row(fp):

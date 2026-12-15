@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """End-to-end tests on a two-net fixture board. Need KiCad 10; Freerouting optional."""
 import json
+import math
 import shutil
 import subprocess
 from pathlib import Path
@@ -334,6 +335,8 @@ def test_prepare_is_deterministic_for_boards_without_uuids(tmp_path):
 _N1_PATH = [("108.9 104.6", "109.5 108", "c1000000-0000-0000-0000-000000000001"),
             ("108.9 107.4", "119.5 108", "c1000000-0000-0000-0000-000000000002"),
             ("118.9 104.6", "119.5 108", "c1000000-0000-0000-0000-000000000003")]
+# copper of R1 alone (an antenna on its pad 1), apart from the path
+_N1_ANTENNA = ("105 104.7", "108.85 105", "c3000000-0000-0000-0000-000000000001")
 # a plate on N2 that touches no pad (an electrode a track reaches)
 _N2_PLATE = ("125 101", "128 102", "c2000000-0000-0000-0000-000000000001")
 
@@ -343,51 +346,93 @@ def _cu_rect(a, b, u, net):
             f'(net {net}) (uuid "{u}"))\n')
 
 
-def _with_copper(text, lock=None):
-    body = "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_PATH) + _cu_rect(*_N2_PLATE, 2)
+def _with_copper(text, lock=None, plate=True):
+    body = "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_PATH + [_N1_ANTENNA])
+    body += _cu_rect(*_N2_PLATE, 2) if plate else ""
     if lock:
         text = text.replace(f'(property "Reference" "{lock}"', f'(locked yes) (property "Reference" "{lock}"', 1)
     text = text.rstrip()
     return text[:-1] + body + ")\n"
 
 
+_PAD_OF = """import json, sys, pcbnew
+b = pcbnew.LoadBoard(sys.argv[1])
+out = {}
+for f in b.GetFootprints():
+    for p in f.Pads():
+        if p.m_Uuid.AsString() == sys.argv[2]:
+            q = pcbnew.SHAPE_POLY_SET()
+            p.TransformShapeToPolygon(q, pcbnew.F_Cu, 0, 1000, pcbnew.ERROR_INSIDE)
+            bb = q.BBox()
+            fx, fy = f.GetPosition().x, f.GetPosition().y
+            out = dict(ref=f.GetReference(), number=p.GetNumber(), net=p.GetNetname(), area=q.Area() / 1e12,
+                       layers=[b.GetLayerName(l) for l in p.GetLayerSet().Seq()], rot=f.GetOrientationDegrees(),
+                       box=[(bb.GetLeft() - fx) / 1e6, (bb.GetTop() - fy) / 1e6, (bb.GetRight() - fx) / 1e6,
+                            (bb.GetBottom() - fy) / 1e6])
+print(json.dumps(out))
+"""
+
+
+def _pad_of(tmp_path, board, uuid_):
+    script = tmp_path / "pad_of.py"
+    script.write_text(_PAD_OF)
+    r = subprocess.run([*tools.kicad_python(), str(script), str(board), uuid_], check=True, capture_output=True,
+                       text=True)
+    return json.loads([ln for ln in r.stdout.splitlines() if ln.startswith("{")][-1])
+
+
 @needs_kicad
 @pytest.mark.parametrize("lock,dropped", [(None, 3), ("R2", 0)])
 def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock, dropped):
-    """Task spec 12: net-carrying copper graphics whose pads all belong to footprints the task
+    """Task spec 12: net-carrying copper graphics joining pads of two or more footprints the task
     moves are routing of the human placement and leave with it (left behind, a converter's
     switch-node polygon stays where the human put the converter, unreachable from its pads).
-    A group touching a footprint that stays (locked) and a plate touching no pad are kept;
-    strip-routing --placement-copper (the round trip's human placement) strips the same."""
+    Copper touching one moved footprint alone (an antenna) becomes a pad of that footprint, so it
+    moves with the part. A group touching a footprint that stays (locked) and a plate touching no
+    pad stay on the board; strip-routing --placement-copper (the round trip's human placement)
+    does the same."""
     src = tmp_path / "src.kicad_pcb"
     src.write_text(_with_copper(FIXTURE.read_text(), lock))
     path = {u for *_, u in _N1_PATH}
+    ant = _N1_ANTENNA[2]
     for op, flags in (("strip-placement", ()), ("strip-routing", ("--placement-copper",))):
         dst = tmp_path / f"{op}.kicad_pcb"
         res = tools.run_ops(op, src, dst, *flags)
         text = dst.read_text()
-        assert res["placement_copper"] == dropped, (op, res)
+        assert res["placement_copper"] == dropped and res["folded_copper"] == 1, (op, res)
         assert _N2_PLATE[2] in text, op
         assert sum(u in text for u in path) == 3 - dropped, op
+        assert text.count(ant) == 1, op   # the antenna's uuid names the pad now, no board graphic
+        pad = _pad_of(tmp_path, dst, ant)
+        assert pad["ref"] == "R1" and pad["number"] == "1" and pad["net"] == "N1" and pad["layers"] == ["F.Cu"], pad
+        # its copper: the antenna (3.85 x 0.3 mm) and the anchor, a 0.8 mm circle inside pad 1's own
+        # 0.8 x 1 mm copper (overlapping the antenna by less than 0.05 x 0.3 mm)
+        assert pad["area"] == pytest.approx(3.85 * 0.3 + math.pi * 0.4 ** 2, abs=0.05 * 0.3), pad
+        # R1 at (110, 105) in the human placement, staged off-board by strip-placement: either way
+        # the antenna starts 5 mm left of R1, as drawn: it moved with the part
+        assert pad["box"][0] == pytest.approx(-5, abs=1e-3) and pad["rot"] == 0, pad
     res = tools.run_ops("strip-routing", src, tmp_path / "plain.kicad_pcb")
-    assert res["placement_copper"] == 0 and all(u in (tmp_path / "plain.kicad_pcb").read_text() for u in path)
+    text = (tmp_path / "plain.kicad_pcb").read_text()
+    assert res["placement_copper"] == 0 and res["folded_copper"] == 0
+    assert all(u in text for u in path | {ant})
 
 
 @needs_kicad
 def test_place_tasks_with_placement_copper_qualify(tmp_path):
-    """The stripped shapes are stripped from the human placements too, so the human layout still
-    scores as a valid, legal placement of the place and place-fixed inputs (no foreign change)."""
-    text = FIXTURE.read_text().rstrip()
+    """The stripped and folded shapes are stripped and folded in the human placements too, so the
+    human layout still scores as a valid, legal placement of the place and place-fixed inputs."""
     src = tmp_path / "src" / "cu.kicad_pcb"
     src.parent.mkdir()
-    src.write_text(text[:-1] + "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_PATH) + ")\n")
+    src.write_text(_with_copper(FIXTURE.read_text(), plate=False))
     entry = dict(id="cu", repo="https://example.invalid/r", pcb_path="cu.kicad_pcb")
     rec = prepare.prepare_board(entry, {"kicad_pcb": str(src), "pcb_sha256": "x"}, tmp_path / "tasks")
     assert rec["human_clean"], rec["reference"]["drc"]
-    assert rec["tasks"]["place"]["placement_copper"] == 3 and rec["tasks"]["place-fixed"]["placement_copper"] == 3
+    for kind in ("place", "place-fixed"):
+        assert rec["tasks"][kind]["placement_copper"] == 3 and rec["tasks"][kind]["folded_copper"] == 1, rec["tasks"][kind]
     assert "placement_copper" not in rec["tasks"]["route"]
     tdir = tmp_path / "tasks" / "cu"
     for kind in ("place", "place-fixed"):
-        assert not any(u in (tdir / kind / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH)
-    assert all(u in (tdir / "route" / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH)
+        text = (tdir / kind / "input" / "board.kicad_pcb").read_text()
+        assert not any(u in text for *_, u in _N1_PATH) and "smd custom" in text
+    assert all(u in (tdir / "route" / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH + [_N1_ANTENNA])
     assert rec["qualified"] and rec["roundtrip"]["place"]["ok"] and rec["roundtrip"]["place-fixed"]["ok"], rec["roundtrip"]

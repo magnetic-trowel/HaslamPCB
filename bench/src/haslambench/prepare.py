@@ -59,15 +59,18 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    it never used, and layers still inside the even stack are forbidden by a rule area. Boards
 #    that keep their layers give the same files as under spec 10 (haslamres aliases their runs); a
 #    prepared task of an earlier spec may be of a changed board, so all must be prepared again
-# 12: place-like inputs (place, place-fixed, and joint/joint-fixed from them) strip the board-level
+# 12: place-like inputs (place, place-fixed, and joint/joint-fixed from them) handle the board-level
 #    copper graphics with a net that were drawn for the human placement of footprints the task
-#    moves (pcbnew_ops._placement_copper: a group of touching shapes whose pads all belong to
-#    moved footprints), as they strip tracks and teardrops. Left behind, a switch-node polygon
-#    stayed where the human's converter was, tens of mm from where a method put it: copper of
-#    the net that no pad reaches (KiCad reports it unconnected and no router can close it in
-#    place) and a marker of the human placement. Shapes touching a footprint that stays, or no
-#    pad, are kept. The human placements of the round trip strip the same shapes. Boards without
-#    such shapes give the same files as under spec 11; route tasks unchanged
+#    moves (pcbnew_ops._placement_copper; a group = shapes of one net that touch): a group joining
+#    pads of two or more moved footprints is routing (a switch node between a converter and its
+#    inductor) and is stripped like tracks and teardrops; a group touching pads of one moved
+#    footprint alone (an antenna, a heat spreader) becomes a custom pad of that footprint, so it
+#    moves and turns with the part. Left on the board, such copper stayed where the human put the
+#    parts, tens of mm from where a method put them: copper of the net that no pad reaches (KiCad
+#    reports it unconnected; no router can close it) and a marker of the human placement. Groups
+#    touching a footprint that stays, or no pad, are kept. The human placements of the round trip
+#    get the same. Boards without such shapes give the same files as under spec 11; route tasks
+#    unchanged
 TASK_SPEC = 12
 # Oldest spec each task kind is still valid under.
 MIN_TASK_SPEC = {"route": 11, "place": 12, "joint": 12, "place-fixed": 12, "joint-fixed": 12}
@@ -218,8 +221,9 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
                                      keep_locked=keep_locked if kind == "route" else "footprints")
         if kind in PLACE_INPUTS:  # footprints a placer may move (all others are anchored)
             record["tasks"][kind]["movable"] = sp.get("moved")
-            if sp.get("placement_copper"):  # copper graphics stripped with the routing (spec 12)
-                record["tasks"][kind]["placement_copper"] = sp["placement_copper"]
+            for k in ("placement_copper", "folded_copper"):  # copper graphics stripped / folded (spec 12)
+                if sp.get(k):
+                    record["tasks"][kind][k] = sp[k]
         if mech:
             record["tasks"][kind].update(mech)
     if human_clean:
