@@ -31,8 +31,8 @@ until an A/B decides; the frozen run tree then also carries `tools/research/{ela
 1. **Electrical request** (`--stages auto`): `electrical_request.read` on the intent sidecar. Absent ->
    `stages.electrical.state = "missing_request"`; unreadable or invalid -> `"invalid_request"` with the error. Neither
    stops the run.
-2. **Synthesis**: `stages.synthesize` runs `tools/research/elastic/stage_synth.py` from `HASLAM_STAGE_SRC` (default
-   this checkout) in a subprocess, one stage per supported commutation cell, cached under `HASLAM_STAGE_CACHE` (key:
+2. **Synthesis**: `stages.synthesize` calls `haslam.stage.build` ([stage build](stage-build.md), shared with
+   `haslam.joint`'s `stage_modules=auto`), which runs `tools/research/elastic/stage_synth.py` in a subprocess, one stage per supported commutation cell, cached under `HASLAM_STAGE_CACHE` (key:
    board, intent, stage code including `tools/research/power`, and the environment inputs that change synthesis). A
    board with no converter cell starts no subprocess.
 3. **Budget**: synthesis gets its own need, `synth_need` (counted work on `haslam.budget`'s clock, sized by the

@@ -1,0 +1,70 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+# Stage build: one synthesis, a module for the bridge and a spec for elastic
+
+Scope: `haslam.stage.build`, the one place a run gets its converter stages from: the synthesis subprocess, its
+budget and cache, the `StageSet` it returns, and the two writers that turn a stage variant into what each flow
+holds. Not here: how elastic places and picks the variants -> [stage integration](stage-integration.md); the
+synthesis search itself -> [stage exploration](stage-exploration.md); proposal interleaving (`haslam.stage.builder`,
+a different module) -> [stage builder](stage-builder.md).
+Keys: haslam.stage.build, StageSet, Stage, Variant, build, from_menu, to_elastic, to_module, write_modules, vector,
+need_s, cache_key, stage_modules=auto, stage_builder, HASLAM_STAGE_SRC, HASLAM_STAGE_CACHE, HASLAM_STAGE_SYNTH_S,
+test_stage_build.py
+
+## One set, two formats
+
+```text
+board --build()--> StageSet --to_elastic()--> elastic stage spec (haslam.module/1 + haslam.elastic.stage/1)
+       from_menu()-'        '--to_module()---> role-based haslam.module/1 (haslam.joint holds it)
+```
+
+| caller | how it fills the set | what it writes |
+|---|---|---|
+| `haslam.elastic --stages auto` (`elastic.stages.synthesize`) | `build` | `to_elastic` per stage; `stages.pick` probes the variants in the board |
+| `haslam.joint.cli run --set stage_modules=auto` | `stage_builder=search` (default): `stage.menu.build`, then `from_menu`; `stage_builder=synth`: `build` | `write_modules` into `<work>/stage_modules`, then the run holds that folder |
+
+`stage_builder` is temporary: it selects the set's source for the comparison of the two; the losing source is
+removed when it is decided.
+
+## build
+
+`build(board, cells=None, trials, variants, jobs, seed, deadline_s, feedback_steps, portfolio, ...)` runs
+`tools/research/elastic/stage_synth.py` in a subprocess, one stage per supported commutation cell, and returns
+`(StageSet, report)`. A board without a commutation cell starts nothing (`report.skipped`). The output is cached
+under `HASLAM_STAGE_CACHE` (default `/var/tmp/$USER/elastic/stages`); `cache_key` hashes the board files, the git head,
+the haslam sources, the synthesis helpers, `tools/research/power`, the environment it reads (`SYNTH_ENV`) and the
+arguments. `need_s(board)` is the synthesis's own work budget (counted on `haslam.budget`'s clock, sized by the
+board's cells; `HASLAM_STAGE_SYNTH_S` overrides); both flows start the run clock after it.
+
+## StageSet
+
+| class | fields |
+|---|---|
+| `StageSet` | `board`, `stages`, `failed` (cells the synthesis could not build, with reasons), `facts` (`work/operating.json`), `report`, `file` |
+| `Stage` | `name`, `anchor`, `cells`, `members`, `variants`, `record` (the synthesis's module, raw) |
+| `Variant` | `board` (its stage board), `spec` (the variant merged onto the module), `vector`, `record` (the raw entry) |
+
+Variant 0 is the module without its alternatives; each alternative is either a whole portfolio record or a
+partial record merged onto the module. Every variant names its stage board (`source.stage_board`).
+
+`vector(spec)` holds only the measurements the variant carries, never a filler:
+
+| key | value |
+|---|---|
+| `W.stage` | sum of the cells' `quote_W`, when every cell has one |
+| `exceed.thermal_K` | `max(0, excess_K)` of the estimated thermal state |
+| `u.dc` | max over the nominal `dc_screen` rows of `max(rise_K / DT_MAX_K, max_via_util)` |
+
+## Writers
+
+- `to_elastic(stage)` reassembles the synthesis's records: `stage_set` then `to_elastic` round-trips the file
+  exactly.
+- `to_module(stage, k, source_board, facts)` writes variant k as the role-based `haslam.module/1` that
+  `haslam.module.plan` matches: slots (role, footprint, anchor-frame pose) from the variant's stage board, the
+  anchor and roles from `spec.roles`, copper from `zone_objects` or `copper`, vias, lane tracks and vias, ports,
+  `source` (cells, stage board, variant, builder), `objectives ["watts"]` with `values [W.stage]`, `judged`
+  (`stage_W`, the vector, `limit_u`), the quotes, the facts, and the feeds (`pad_currents` on the source board).
+  A variant that is already role-based (a menu module) passes through unchanged.
+- `write_modules(S, folder, source_board)` writes `<stage>.v<k>.module.json` for every variant and returns
+  `(files, skipped)`; a variant whose stage board is missing is skipped with the reason, recorded in the run
+  report (`stage_menu.not_written`).
