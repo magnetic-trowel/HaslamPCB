@@ -8,8 +8,24 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 
-def deck(b, initial, schedule, step):
-    src,bank,feed,pick,bus,q,il,cap,gh,gl = initial
+def deck(b, initial, schedule, step, diffusion=None):
+    src,bank,feed,pick,bus,q,il,cap,gh,gl = initial[:10]
+    extra = ""
+    feed_end,quiet_end = "bus","quiet"
+    if diffusion is not None:
+        # Each residue is an ideal transformer into a 1 ohm parallel RL
+        # branch. Its inductor current is the stored low-pass coordinate.
+        feed_end,quiet_end = "fp","qp"
+        lines = []
+        terms = [[],[]]
+        for i,(tau,(a,c),ic) in enumerate(zip(diffusion.tau,diffusion.g,initial[10:],strict=True)):
+            lines.extend([f"Be{i} 0 e{i} I=({a})*i(Lb)+({c})*i(Lv)",
+                          f"Re{i} e{i} 0 1",f"Le{i} e{i} 0 {tau} ic={ic}"])
+            for col,value in enumerate((a,c)):
+                terms[col].append(f"({value})*v(e{i})")
+        lines += ["Bfeed fp bus V="+"+".join(terms[0]),
+                  "Bquiet qp quiet V="+"+".join(terms[1])]
+        extra = "\n".join(lines)
     p = b.loops
     k = p.mutual/np.sqrt(p.lb*p.lv)
     high,low,sink = [],[],[]
@@ -33,10 +49,11 @@ Ls lead in {b.ls}n ic={src}
 Rin in bank {b.rin}
 Cin bank 0 {b.cin}n ic={bank}
 Rb in pad {p.rb}
-Lb pad bus {p.lb} ic={feed}
+Lb pad {feed_end} {p.lb} ic={feed}
 Clocal bus 0 {b.local}n ic={bus}
-Lv 0 quiet {p.lv} ic={pick}
+Lv 0 {quiet_end} {p.lv} ic={pick}
 Kpair Lb Lv {k}
+{extra}
 Rv quiet probe {p.rv}
 Rload probe 0 {b.term}
 Vh uh 0 {pwl(high)}
@@ -71,8 +88,8 @@ quit
 """
 
 
-def run(b, initial, schedule, step=.25, save=None):
-    net = deck(b,initial,schedule,step)
+def run(b, initial, schedule, step=.25, save=None, diffusion=None):
+    net = deck(b,initial,schedule,step,diffusion)
     if save:
         Path(save).write_text(net,encoding='ascii')
     with TemporaryDirectory() as folder:

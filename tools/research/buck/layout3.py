@@ -23,19 +23,24 @@ class Loops:
             raise ValueError("nonpassive loop")
 
 
-def extract(width, span, grant=512 << 20):
-    """DC differential currents and their magnetic energy at zero frequency.
-
-    The 1 milliohm fixtures close the far ends during extraction only.
-    A finite-frequency port solve separately checks the low-frequency limit.
-    """
+def paired_mesh(width,span):
+    """Use identical conductors and port planes in extraction and replay."""
     cu, pins = [], []
     for net, z, y, w in [('A',.0004,0,width), ('B',0,0,width),
                          ('C',.0004,.001,.0004), ('D',0,.001,.0004)]:
         strip, contacts = trace(net,z,w,y,length=.004)
         cu.append(strip)
         pins.extend(contacts)
-    mesh = build(cu,pins,span=span)
+    return build(cu,pins,span=span)
+
+
+def extract(width, span, grant=512 << 20):
+    """DC differential currents and their magnetic energy at zero frequency.
+
+    The 1 milliohm fixtures close the far ends during extraction only.
+    A finite-frequency port solve separately checks the low-frequency limit.
+    """
+    mesh = paired_mesh(width,span)
     links = [('A1','B1',.001),('C1','D1',.001)]
     pairs = [('A0','B0'),('C0','D0')]
     dc = Dense(mesh,0,grant=grant,loads=links)

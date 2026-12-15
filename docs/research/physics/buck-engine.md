@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 and M2 passed the numerical coupon gates within the stated domains. M3 has a synthetic switched reference checked against ngspice. M4 passes band-limited reduction checks. Broadband buck edges remain unresolved. M5–M9 are proposed work. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
 
 ## First deliverable and boundaries
 
@@ -260,7 +260,7 @@ After an edit, regenerate the mesh, incidence, port maps and projection. Tree an
 
 - On the angled-slot plane, a 5 nF input shunt and a far 200 nH plus 10 mΩ series path create a sharp parallel resonance. The full and three reduced peaks all landed at 5.004 MHz on a 2 kHz grid (estimated Q 278). Peak impedance was 1760.0 Ω direct versus 1760.7–1761.0 Ω reduced. Across the sweep the largest complex discrepancy was 0.202% and phase difference 0.091°.
 - A separate 0.8 mm long, 2 µm thick paired-loop fixture admits the 4 ns edge test. Reconstruct a Gaussian-smoothed 12.5 MHz, 30% duty current pulse on 1024 phase samples. Expanding the band from 200 to 300 MHz still changed the receiver waveform by 1.92% of peak-to-peak. The next two increases to 400 and 500 MHz changed it by 0.160% and 0.00235%. At 500 MHz maximum pointwise receiver discrepancy was below 0.100% of its 10.697 mV peak-to-peak swing.
-- [replay4.py](../../../tools/research/buck/replay4.py) applies the nominal 13 V M3 input current to both solvers. This is a one-way harmonic replay with a 50 Ω receiver. The 18 µm copper skin limit is 13.447 MHz. Through harmonic 26 (13 MHz), maximum waveform differences relative to the direct peak-to-peak swings were 0.0162% for the input drop and 0.00147% for receiver voltage. However, expanding the band from 10 to 13 MHz changed those same direct waveforms by 15.83% and 15.49%. **Broadband buck waveforms remain unresolved.** The thin fixture cannot validate the actual 4 ns edge on this copper. A through-thickness or independently validated broadband field model is required before relying on these peaks.
+- [replay4.py](../../../tools/research/buck/replay4.py) applies the nominal 13 V M3 current to both sheet solvers with a 50 Ω receiver. The original replay used the 0.50 mm coupon. The corrected replay shares M3's 0.40 mm mesh builder. The 18 µm sheet limit is 13.447 MHz. Through harmonic 26 (13 MHz), maximum waveform differences relative to direct peak-to-peak swings were 0.0172% for input drop and 0.00054% for receiver voltage. Extending the direct calculation from 10 to 13 MHz changed those waveforms by 15.94% and 15.40%. Use the volume model below for the nominal buck edges.
 
 ### M4 benchmark
 
@@ -292,6 +292,64 @@ python -B -m unittest discover -s tools/research/buck
 python -B tools/research/buck/qualify4.py
 python -B tools/research/buck/replay4.py
 python -B tools/research/buck/bench4.py
+```
+
+### M4 broadband copper diffusion
+
+**Result.** The input pair and quiet receiver in the nominal M3 research circuit pass magnetic diffusion, edge bandwidth and independent numerical checks at 11, 13 and 15 V. These checks cover modeled 4 ns gate commands and the resulting simulated switching edges. They do not establish measured TPS62933 behavior or full-wave RF accuracy.
+
+[diffusion.py](../../../tools/research/buck/diffusion.py) computes the current distribution instead of applying a scalar impedance correction to a sheet. Let i be volume branch currents, D independent KCL constraints, P the external current patterns and I the port currents. Enforce Di = PI. The minimum-loss DC map F satisfies DF = P. Choose circulating modes U in the null space of D with UᵀRU = 1 and UᵀLU = diag(τ). In this normalization UᵀRF = 0. The resulting equations are
+
+```text
+g = diag(1/τ) Uᵀ L F
+L∞ = Fᵀ L F − gᵀ diag(τ) g
+H(s) = diag(sτ / (1+sτ))
+i(s) = F I − U H(s) g I
+Z(s) = Fᵀ R F + s L∞ + gᵀ H(s) g
+```
+
+Each mode is passive with a real negative pole. Dissipation is DC loss at the instantaneous port currents plus the sum of squared modal high-pass outputs. This includes asymmetric proximity, eddies and internal magnetic energy once. Project the relaxation states together at ten real shifts, keeping the two external ports and signed mutual terms. The nominal compact realization has 20 internal states. Leave the M2 and M4 sheet guards in place.
+
+Two geometry assemblies use the same constrained solver.
+
+- **Parallel prisms.** Finite bars with arbitrary transverse positions, dimensions, resistivities and current patterns in a common local frame. Assume uniform longitudinal current along each filament and ideal end electrodes. Use cosine grading over width and thickness. Separate the volume integral of 1/r into Gaussian products and integrate both intervals on each axis analytically. The buck uses four 4 mm × 0.40 mm × 18 µm conductors, 0.40 mm layer separation, 1 mm pair spacing and 17.2 nΩ m copper.
+- **General triangulated sheets.** [prism.py](../../../tools/research/buck/prism.py) extrudes M2 polygons, apertures and barrel shells. Each slice carries its own RT0 tangential currents. Linear normal currents connect adjacent slices. The outer faces are insulating except for the prescribed full-depth contacts. Connect equal fractional depths at folds and seams. Recover coincident-footprint mutual terms by second differences of integrated self energies. At 87.5 MHz the fixed 31° slot mesh gave 16.152, 16.246 and 16.306 mΩ with 8, 10 and 12 slices. This tests depth refinement only. In-plane convergence, seam and landing details need separate checks for any specific layout. Low-frequency tests also exercise a solid return, split plane, tee and plated via.
+
+#### Independent field verification
+
+[depth_reference.py](../../../tools/research/buck/depth_reference.py) uses voltage excitations and reflection symmetry of the nominal two pairs. It integrates along the length first, evaluates the logarithmic singularity with a rectangular primitive, and uses a moment-matched rule for the remainder. Its generalized eigenadmittance calculation shares neither the production kernels nor the reduction. Both methods assume the same finite longitudinal basis and magnetoquasistatic physics.
+
+[qualify_depth.py](../../../tools/research/buck/qualify_depth.py) checks DC and every 500 kHz harmonic through 1 GHz. Require two successive changes below 1% for complex impedance entries and driven resistance separately. The absolute tolerance for very weak entries is 10 nΩ. The width × depth grids per conductor were 24 × 12, 28 × 14 and 32 × 16 versus independently graded 28 × 14, 40 × 20 and 52 × 26. The final production refinement changed resistance by at most 0.355%. Increasing Gaussian quadrature from 160 to 200 points changed it by less than 0.001%. Worst cross-method differences were 0.0186% in complex impedance and 0.196% in driven resistance.
+
+| Frequency | Input pair mΩ | Independent mΩ | Current in facing half for 1 A, open receiver |
+|---|---:|---:|---:|
+| 500 kHz | 19.142 | 19.142 | 0.50001 + j0.00117 A |
+| 87.5 MHz | 37.720 | 37.777 | 0.59959 + j0.07536 A |
+| 500 MHz | 89.140 | 89.218 | 0.64481 + j0.00310 A |
+| 1 GHz | 125.258 | 125.436 | 0.63357 − j0.00234 A |
+
+The half-current phasors agreed within 0.098%. [Tests](../../../tools/research/buck/test_depth.py) also compare a one-sided slab with the analytical diffusion solution and check KCL, passivity, reciprocity, unequal conductor sections and RMS power. The dense reference has quadratic storage and cubic eigensolve cost. Qualification uses a 900 MiB estimated grant per field build.
+
+#### Switching waveform verification
+
+[broadband.py](../../../tools/research/buck/broadband.py) solves periodic duty, circuit state and diffusion states together at 5 W and 3.32 V. Replace the static loop inductance with L∞ and insert the modal voltages in both loop equations. Retain the M3 source, gate loops, nonlinear SW charge, dead time, 50 Ω receiver and load. For a separate transient integration, [spice3.py](../../../tools/research/buck/spice3.py) realizes each modal residue with a transformer-equivalent controlled source pair and a parallel RL branch in ngspice 41. The deck shares the compact realization, periodic initial state and duty. The independent field calculation separately reconstructs the input drop and receiver voltage from the simulated feed current.
+
+| Line V | Duty | Input copper drop Vpp | Receiver mVpp | Copper mW | SW max V | Output mVpp |
+|---:|---:|---:|---:|---:|---:|---:|
+| 11 | 0.330401 | 1.6158 | 75.286 | 17.427 | 11.523 | 6.516 |
+| 13 | 0.280896 | 1.6574 | 76.053 | 15.403 | 13.559 | 7.074 |
+| 15 | 0.244697 | 1.7270 | 79.350 | 14.070 | 15.594 | 7.521 |
+
+Use maximum pointwise differences divided by each signal's peak-to-peak swing. On 32,768 samples per period, retaining only 87.5 MHz missed up to 12.42% of the loaded waveform. The independent 500, 750 and 1000 MHz reconstructions agreed with the coupled transient within 0.115%, 0.026% and 0.011% respectively. The final two band extensions changed the waveforms by at most 0.106% and 0.018%. Independent copper loss agreed within 0.017%. The ngspice comparison covered input current, victim, device input, SW and output with maximum error below 0.021%. The periodic ledger closed within 0.15 µW.
+
+**RF boundary.** A 1 GHz harmonic cutoff is specific to these small magnetic fixtures. Screen extent × frequency × √εr / c against 0.05. Electrical size alone cannot rule out loaded resonance. These runs exclude displacement current, dielectric loss, radiation, propagation, real package transitions and capacitive pickup. Before RF use, couple volume diffusion to charge continuity with layered dielectric and retarded interactions. Verify port reference planes, power-wave normalization, passivity, causality and mesh convergence against independent full-wave results and de-embedded S parameters. No physical board ranking follows from this check.
+
+Run with the M3 dependencies and single-thread settings. The first command runs the nominal case. The full gate requires ngspice.
+
+```sh
+python -B tools/research/buck/broadband.py
+python -B -m unittest discover -s tools/research/buck
+python -B tools/research/buck/qualify_depth.py
 ```
 
 ## M5. Components and heat

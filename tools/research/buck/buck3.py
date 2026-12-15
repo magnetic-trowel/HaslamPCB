@@ -91,25 +91,40 @@ class Model:
         return np.array([[0,0,5],[r,0,0],[a,0,0],[a+r,5,0],[h,5,0],
                          [h+r,0,0],[h+a,0,0],[h+a+r,0,5],[T,0,5]],float)
 
-    def cycle(self,x,duty,load,step=4.,tol=2e-8):
+    def cycle(self,x,duty,load,step=4.,tol=2e-8,*,diffusion=None):
         p = self.loops
         lb,lv,m = p.lb*1e9,p.lv*1e9,p.mutual*1e9
         det = lb*lv-m*m
         gates = self.events(duty)
+        if diffusion is not None:
+            # Each additional state is the low-pass part of g_k I.
+            # The high-pass remainder dissipates its square in watts.
+            G = diffusion.g
+            rates = 1e-9/diffusion.tau
+            if len(x)!=10+len(rates):
+                raise ValueError("missing diffusion initial states")
         def rhs(t,y):
-            src,bank,feed,pick,bus,q,il,cap,gh,gl = y
+            src,bank,feed,pick,bus,q,il,cap,gh,gl = y[:10]
             sw = q+self.beta*q**3
             ih = (bus-sw)*max(0.,(gh-2)/3)**2/self.high - max(0.,sw-bus-self.drop)/self.diode
             down = sw*max(0.,(gl-2)/3)**2/self.low - max(0.,-sw-self.drop)/self.diode
             cin = bank+self.rin*(src-feed)
             v1,v2 = cin-bus-p.rb*feed, -(self.term+p.rv)*pick
-            return [(self.vin-cin-self.rs*src)/self.ls, (src-feed)/self.cin,
+            if diffusion is not None:
+                hp = G[:,0]*feed+G[:,1]*pick-y[10:]
+                vb,vq = G.T @ hp
+                v1 -= vb
+                v2 -= vq
+            dy = [(self.vin-cin-self.rs*src)/self.ls, (src-feed)/self.cin,
                     (lv*v1-m*v2)/det,(lb*v2-m*v1)/det,(feed-ih)/self.local,
                     (ih-down-il)/self.cq,
                     (sw-self.winding*il-cap-self.rout*(il-load))/self.choke,
                     (il-load)/self.cout,
                     (h+dh*(t-start)-gh)/(self.rg*self.cg),
                     (l+dl*(t-start)-gl)/(self.rg*self.cg)]
+            if diffusion is not None:
+                dy.extend(rates*hp)
+            return dy
         chunks = []
         for (start,h,l),(end,h1,l1) in zip(gates,gates[1:]):
             dh,dl = (h1-h)/(end-start),(l1-l)/(end-start)

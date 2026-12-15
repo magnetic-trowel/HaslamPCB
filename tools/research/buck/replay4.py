@@ -6,9 +6,7 @@ import numpy as np
 from buck3 import Model
 from control4 import GRANT, check, direct
 from field2 import MU0
-from coupons2 import loops
-from layout3 import extract
-from mesh2 import build
+from layout3 import extract, paired_mesh
 from passive4 import project
 
 
@@ -16,7 +14,7 @@ def replay():
     # M3 nominal geometry and full-load orbit, including the same mesh span.
     b = Model(extract(.0004,.00022))
     z,w = b.periodic()
-    m = build(*loops(),span=.00022)
+    m = paired_mesh(.0004,.00022)
     # Last whole harmonic satisfying the M2 skin-depth test on every face.
     fundamental = 1e9/b.period
     limit = min(m.sheet/(np.pi*MU0*m.thickness))
