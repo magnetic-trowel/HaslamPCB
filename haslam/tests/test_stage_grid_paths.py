@@ -68,12 +68,17 @@ def test_weighted_nearest_agrees_with_independent_searches():
 @pytest.mark.parametrize("weighted", [True, False])
 def test_large_grid_csr_exact(weighted, monkeypatch):
     pytest.importorskip("numba")
-    monkeypatch.setenv("HASLAM_STAGE_NUMBA", "1")
+    monkeypatch.delenv("HASLAM_NO_NUMBA", raising=False)
+    from haslam.stage import grid_csr
     from haslam.stage.copper import _graph_coo
+    calls = []
+    build = grid_csr.build
+    monkeypatch.setattr(grid_csr, "build", lambda *args: calls.append(1) or build(*args))
     rng = np.random.default_rng(176)
     mask = rng.random((160, 180)) > .18
     cost = rng.uniform(.25, 3., mask.shape) if weighted else None
     graph, flat, index = _graph(mask, cost)
+    assert calls, "the numba build was not used"
     ref = _graph_coo(index, cost, len(flat))
     for part in ("indptr", "indices", "data"):
         np.testing.assert_array_equal(getattr(graph, part), getattr(ref, part))
@@ -87,10 +92,28 @@ def test_large_grid_respects_no_numba(monkeypatch):
     assert _graph(np.ones((160, 160), bool))[0] is marker
 
 
-def test_large_grid_uses_the_plain_build_by_default(monkeypatch):
-    """numba is opt-in (HASLAM_STAGE_NUMBA=1): its time is charged to the counted clock."""
+def test_large_grid_uses_numba_by_default(monkeypatch):
+    """With numba installed, a large grid is built by the numba kernel, not the plain COO build."""
+    pytest.importorskip("numba")
     from haslam.stage import copper
-    monkeypatch.delenv("HASLAM_STAGE_NUMBA", raising=False)
+    monkeypatch.delenv("HASLAM_NO_NUMBA", raising=False)
+    monkeypatch.setattr(copper, "_graph_coo", lambda *args: pytest.fail("plain build used"))
+    assert _graph(np.ones((160, 160), bool))[0].shape == (160 * 160, 160 * 160)
+
+
+def test_large_grid_without_numba_uses_the_plain_build(monkeypatch):
+    """numba is an optional dependency: when it cannot be imported, the plain build."""
+    import builtins
+    from haslam.stage import copper
+    monkeypatch.delenv("HASLAM_NO_NUMBA", raising=False)
+    monkeypatch.delitem(__import__("sys").modules, "haslam.stage.grid_csr", raising=False)
+    real = builtins.__import__
+
+    def no_numba(name, *args, **kw):
+        if name == "numba" or name.startswith("numba."):
+            raise ImportError("no numba")
+        return real(name, *args, **kw)
+    monkeypatch.setattr(builtins, "__import__", no_numba)
     marker = object()
     monkeypatch.setattr(copper, "_graph_coo", lambda *args: marker)
     assert _graph(np.ones((160, 160), bool))[0] is marker

@@ -529,6 +529,7 @@ def _coarse_only(monkeypatch, how):
     from haslam.excite import hotloop as HL
     if how == "budget":
         real = HL.window_bytes
+        monkeypatch.setattr(HL, "_available_bytes", lambda: 64e9)     # a limit set on the process (cgroup, ulimit)
         monkeypatch.setattr(HL, "window_bytes", lambda net: 1e15 if net.m.pitch < 0.1 else real(net))
     else:
         real = HL._solve_window
@@ -554,6 +555,7 @@ def test_a_window_over_memory_is_solved_at_the_next_pitch_and_says_so(tmp, monke
 
 def test_a_window_over_memory_at_every_pitch_keeps_the_board_values(tmp, monkeypatch):
     from haslam.excite import hotloop as HL
+    monkeypatch.setattr(HL, "_available_bytes", lambda: 64e9)         # a limit set on the process (cgroup, ulimit)
     monkeypatch.setattr(HL, "window_bytes", lambda net: 1e15)
     p = write_hotloop_board(f"{tmp}/mem-all", "closed")
     c = _cell(evaluate(str(p), pitch=0.25, fills=plane_fills(), log=lambda *a: None, dc=False, cell_pitch=0.0625))
@@ -598,18 +600,18 @@ def test_superlu_out_of_memory_is_a_memory_error(monkeypatch):
         ES.splu_node_system(sp.identity(4, format="csc", dtype=complex))
 
 
-def test_the_window_budget_is_the_memory_really_available_unless_capped(monkeypatch):
-    """No made-up budget: a window plans for WINDOW_HEADROOM of what the process can still allocate (host, cgroup hard
-    limit, ulimit -v), so it keeps 0.0625 mm wherever the machine holds it; HASLAM_CELL_WINDOW_GB is an explicit cap."""
+def test_the_window_budget_is_a_limit_set_on_the_process_unless_capped(monkeypatch):
+    """No made-up budget and not the host's free memory: a window plans for WINDOW_HEADROOM of what a limit set on the
+    process (cgroup hard limit, ulimit -v) leaves; HASLAM_CELL_WINDOW_GB is an explicit cap."""
     from haslam.excite import hotloop as HL
     monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", None)
     monkeypatch.setattr(HL, "_available_bytes", lambda: 100e9)
     assert HL.window_budget() == pytest.approx(HL.WINDOW_HEADROOM * 100e9)
     monkeypatch.setattr(HL, "_available_bytes", lambda: None)
-    assert HL.window_budget() is None                                   # nothing readable: the MemoryError fallback
+    assert HL.window_budget() is None                                   # no limit set: the MemoryError fallback
     monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", 6e9)
     assert HL.window_budget() == 6e9
     monkeypatch.setattr(HL, "MAX_WINDOW_BYTES", 0.0)
     assert HL.window_budget() is None
-    a = HL._available_bytes()                                           # this host: a positive number, at most its RAM
+    a = HL._available_bytes()                                           # None, or what a limit set here leaves
     assert a is None or 0 <= a <= 2 ** 50
