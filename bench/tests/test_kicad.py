@@ -418,21 +418,41 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
 
 
 @needs_kicad
-def test_place_tasks_with_placement_copper_qualify(tmp_path):
+@pytest.mark.parametrize("path", [True, False])
+def test_place_tasks_with_placement_copper_qualify(tmp_path, path):
     """The stripped and folded shapes are stripped and folded in the human placements too, so the
-    human layout still scores as a valid, legal placement of the place and place-fixed inputs."""
+    human layout still scores as a valid, legal placement of the place and place-fixed inputs, and
+    the human references the runner gives (Reference adapter) match the inputs. A joint task's
+    human layout folds the antenna; the path between R1 and R2 is human routing drawn as board
+    graphics, which a joint task's scorer does not take as routing (a foreign change)."""
     src = tmp_path / "src" / "cu.kicad_pcb"
     src.parent.mkdir()
-    src.write_text(_with_copper(FIXTURE.read_text(), plate=False))
+    text = _with_copper(FIXTURE.read_text(), plate=False)
+    if not path:
+        text = "\n".join(ln for ln in text.splitlines() if not any(u in ln for *_, u in _N1_PATH)) + "\n"
+    src.write_text(text)
     entry = dict(id="cu", repo="https://example.invalid/r", pcb_path="cu.kicad_pcb")
     rec = prepare.prepare_board(entry, {"kicad_pcb": str(src), "pcb_sha256": "x"}, tmp_path / "tasks")
     assert rec["human_clean"], rec["reference"]["drc"]
     for kind in ("place", "place-fixed"):
-        assert rec["tasks"][kind]["placement_copper"] == 3 and rec["tasks"][kind]["folded_copper"] == 1, rec["tasks"][kind]
-    assert "placement_copper" not in rec["tasks"]["route"]
+        assert rec["tasks"][kind].get("placement_copper", 0) == (3 if path else 0), rec["tasks"][kind]
+        assert rec["tasks"][kind]["folded_copper"] == 1, rec["tasks"][kind]
+    assert "placement_copper" not in rec["tasks"]["route"] and "folded_copper" not in rec["tasks"]["route"]
     tdir = tmp_path / "tasks" / "cu"
     for kind in ("place", "place-fixed"):
         text = (tdir / kind / "input" / "board.kicad_pcb").read_text()
         assert not any(u in text for *_, u in _N1_PATH) and "smd custom" in text
-    assert all(u in (tdir / "route" / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH + [_N1_ANTENNA])
+    route = (tdir / "route" / "input" / "board.kicad_pcb").read_text()
+    assert all(u in route for *_, u in [_N1_ANTENNA] + (_N1_PATH if path else []))
     assert rec["qualified"] and rec["roundtrip"]["place"]["ok"] and rec["roundtrip"]["place-fixed"]["ok"], rec["roundtrip"]
+    rd = runner.run(tmp_path / "tasks", tmp_path / "results", adapters.Reference(),
+                    kinds=("place", "place-fixed", "joint", "joint-fixed"), progress=lambda *_: None)
+    rows = {r["kind"]: r["score"] for r in report.load_rows(rd)}
+    for kind in ("place", "place-fixed"):
+        assert rows[kind]["valid"] and rows[kind]["legal"], (kind, rows[kind])
+    for kind in ("joint", "joint-fixed"):
+        s = rows[kind]
+        if path:
+            assert not s["valid"] and s["place_foreign"]["by_kind"] == {"gr_rect": 3}, (kind, s["place_foreign"])
+        else:
+            assert s["valid"] and s["legal"] and s["clean"], (kind, s)

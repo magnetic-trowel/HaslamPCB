@@ -30,6 +30,28 @@ def _git_rev():
         return None
 
 
+def _human_as_place_input(reference, kind, d):
+    """Task spec 12: a place input strips copper graphics joining moved parts and folds the copper of
+    one moved part into its footprint (pcbnew_ops._placement_copper). The human layout of this
+    kind, made the same way, so it compares with the input: its placement strips and folds them,
+    its routed layout folds them (the copper joining several parts is the human's routing; a joint
+    task's scorer does not take board graphics as routing, so a human layout keeping them scores
+    them as a foreign change)."""
+    d.mkdir(parents=True, exist_ok=True)
+    out = dict(reference)
+    for k in (kind, f"{kind}_placement"):
+        if k not in reference:
+            continue
+        dst = board_path(d / k)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        install_rules(Path(reference[k]).parent, dst.parent)   # its project rules, as copy_board takes them
+        if k.endswith("_placement") or kind in PLACE_INPUTS:
+            tools.run_ops("strip-routing", reference[k], dst, "--placement-copper")
+        else:
+            tools.run_ops("fold-placement-copper", reference[k], dst)
+        out[k] = dst
+    return out
+
 def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_work):
     adir = Path(adir)
     done = adir / "attempt.json"
@@ -52,6 +74,9 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
             reference.update({"place-fixed": board_path(fixed / "human-placement"),
                               "joint-fixed": board_path(fixed / "reference"),
                               "joint-fixed_placement": board_path(fixed / "human-placement")})
+        if (rec["tasks"].get(INPUT_KIND[kind]) or {}).get("folded_copper") or (
+                rec["tasks"].get(INPUT_KIND[kind]) or {}).get("placement_copper"):
+            reference = _human_as_place_input(reference, kind, work / "human")
     row = dict(adapter=adapter.name, kind=kind, id=rec["id"], split=rec["split"], attempt=attempt,
                repo=rec.get("repo"), tags=rec.get("tags", []), score_version=SCORE_VERSION, load_avg_start=os.getloadavg())
     tools.usage_take()  # start this attempt's accounting from zero

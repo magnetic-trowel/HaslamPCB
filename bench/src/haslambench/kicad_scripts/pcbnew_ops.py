@@ -8,6 +8,7 @@ process from the harness. Every operation prints one JSON object on stdout.
     python pcbnew_ops.py stats BOARD
     python pcbnew_ops.py convert IN OUT
     python pcbnew_ops.py strip-routing IN OUT [--keep-locked] [--placement-copper]
+    python pcbnew_ops.py fold-placement-copper IN OUT
     python pcbnew_ops.py strip-placement IN OUT
     python pcbnew_ops.py classify-mech BOARD
     python pcbnew_ops.py lock-footprints IN OUT UUIDS_JSON
@@ -390,6 +391,18 @@ def _apply_placement_copper(board):
     drop, fold = _placement_copper(board)
     folded = [s for fp, touched, shapes in fold for s in _fold_into_footprint(fp, touched, shapes)]
     return drop, folded
+
+
+def fold_placement_copper(src, dst):
+    """The human layout as a joint task's output: the copper of one moved part folded into its
+    footprint as a place input has it (_placement_copper), the rest as it is (the routing, and
+    copper joining several parts, which is the human's routing)."""
+    board = _load(src, seed=True)
+    _, folded = _apply_placement_copper(board)
+    for s in folded:
+        board.Remove(s)
+    _save(board, dst)
+    _out(dict(ok=True, path=dst, folded_copper=len(folded)))
 
 
 def strip_routing(src, dst, keep_locked, placement_copper=False):
@@ -1300,6 +1313,8 @@ def main(argv):
             convert(args[0], args[1])
         elif op == "strip-routing":
             strip_routing(args[0], args[1], keep_locked, "--placement-copper" in argv)
+        elif op == "fold-placement-copper":
+            fold_placement_copper(args[0], args[1])
         elif op == "strip-placement":
             strip_placement(args[0], args[1])
         elif op == "classify-mech":
