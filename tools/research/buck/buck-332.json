@@ -1,0 +1,41 @@
+{
+  "schema": "haslam.buck-study/1",
+  "brief": "Single nonisolated synchronous buck, 11-15 V in, 3.32 V out at 5 W.",
+  "required": {
+    "topology": "single_nonisolated_synchronous_buck",
+    "vin_V": [11, 15],
+    "vout_nominal_V": 3.32,
+    "power_out_W": 5
+  },
+  "unresolved": ["output tolerance at the load", "allowed ripple and measurement bandwidth",
+    "transients and source impedance", "startup and light load", "ambient and cooling",
+    "stackup, board dimensions and connectors", "component limits at temperature"],
+  "first_variables": ["input capacitor position", "feed geometry", "return geometry"],
+  "candidate": {
+    "source": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+    "basis": "SLUSEA4D Tables 7-1 and 10-2, sections 8.5 and 10.2.2. 3.3 V row used provisionally at 3.32 V.",
+    "controller": "TPS62933DRLR",
+    "pins": {"1_RT": null, "2_EN": null, "3_VIN": "VIN", "4_GND": "GND", "5_SW": "SW", "6_BST": "BST", "7_SS": "SS", "8_FB": "FB"},
+    "floating": {"1_RT": "500 kHz nominal", "2_EN": "auto-enable"},
+    "ports": {"source": ["VIN", "GND"], "load": ["VOUT", "GND"]},
+    "branches": [
+      {"id": "L1", "nodes": ["SW", "VOUT"], "H": 4.7e-6},
+      {"id": "C1", "nodes": ["VIN", "GND"], "F": 10e-6, "rating_V": 50},
+      {"id": "C2", "nodes": ["VIN", "GND"], "F": 10e-6, "rating_V": 50},
+      {"id": "C3", "nodes": ["VIN", "GND"], "F": 100e-9, "rating_V": 50},
+      {"id": "C4", "nodes": ["BST", "SW"], "F": 100e-9, "rating_V": 25},
+      {"id": "C5", "nodes": ["SS", "GND"], "F": 33e-9, "rating_V": 16},
+      {"id": "C6", "nodes": ["VOUT", "GND"], "F": 22e-6, "rating_V": 35},
+      {"id": "C7", "nodes": ["VOUT", "GND"], "F": 22e-6, "rating_V": 35},
+      {"id": "R1", "nodes": ["VOUT", "DIV"], "ohm": 30100},
+      {"id": "R2", "nodes": ["DIV", "FB"], "ohm": 1400},
+      {"id": "R3", "nodes": ["FB", "GND"], "ohm": 10000}
+    ],
+    "feedback_V": [0.784, 0.8, 0.816],
+    "resistor_tolerance": 0.001,
+    "frequency_Hz": [450000, 500000, 550000],
+    "inductance_fraction": [0.8, 1, 1.2],
+    "effective_cout_F": [15e-6, 40e-6],
+    "assumptions": "Provisional ideal CCM at full rated load. Effective C values are sensitivity cases, not measured bank properties. L tolerance excludes saturation. Verify against real models before selection."
+  }
+}

@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1–M9 are proposed work. Numerical thresholds below are initial experiment criteria, subject to preregistration before qualification. No measured board results yet.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0 is executable. M1 covers aligned strip coupons only. M2–M9 are proposed work. Numerical thresholds below are initial experiment criteria, subject to preregistration before qualification. No measured board results yet.
 
 ## First deliverable and boundaries
 
@@ -39,10 +39,11 @@ Store raw case records before aggregation. Key caches by every input that change
 
 ## M0. Buck reference orbit
 
-Run from the repository root with Python 3.11+ and the standard library.
+Run from the repository root with Python 3.11+. The M0 scripts use the standard library. M1 tests also require NumPy.
 
 ```sh
 python tools/research/buck/reference.py
+python tools/research/buck/study.py
 python -m unittest discover -s tools/research/buck -v
 ```
 
@@ -52,7 +53,25 @@ With Z = √(L/C), the pair (Z(i−Iload), v−u) rotates by angle Δt/√(LC). 
 
 At 12 V and 3 A the valley and peak are 2.379189386 and 3.620810614 A. Vmin = 4.996276368 V and Vmax = 5.003331805 V. Tests check periodicity, both differential equations, a half-duty closed form, invalid inputs, zero net capacitor charge, inductor volt-seconds and power balance. This fixture has no parasitics, losses, input capacitor or controller.
 
+### First product study
+
+[buck-332.json](../../../tools/research/buck/buck-332.json) records the human brief, nominal circuit, unresolved requirements and allowed changes. [study.py](../../../tools/research/buck/study.py) evaluates the ideal orbit with a 5 W / 3.32 V = 1.506024 A constant current sink. The output voltage is the nominal mean. The study does not simulate a dynamic constant-power load or guarantee a tolerance.
+
+The provisional [TI TPS62933DRLR](https://www.ti.com/lit/ds/symlink/tps62933.pdf) has integrated synchronous switches. RT and EN float for 500 kHz nominal and automatic enable. Use the 3.3 V row of Table 10-2 as a starting point for 3.32 V. The 31.5 kΩ upper leg (30.1 + 1.4 kΩ) with 10 kΩ lower sets 0.8(1 + 3.15) = 3.32 V. Independent ±0.1% resistors and the 0.784–0.816 V full-temperature FB limits alone give 3.2487–3.3915 V. This excludes FB leakage, trace drop, ripple, drift and load/line regulation.
+
+| Input V | Duty | Valley A | Peak A | Ideal output mV pp |
+|---:|---:|---:|---:|---:|
+| 11 | 0.30182 | 1.013 | 1.999 | 6.168 |
+| 13 | 0.25538 | 0.980 | 2.032 | 6.578 |
+| 15 | 0.22133 | 0.956 | 2.056 | 6.879 |
+
+The table uses 4.7 µH and assumed 40 µF effective. The 54 samples cross these three lines with 450/500/550 kHz, 80/100/120% L and 15/40 µF effective. The largest sampled peak and ripple are 2.271 A and 28.355 mV pp at 15 V, 450 kHz, 3.76 µH and 15 µF. The 44 µF nameplate bank still needs bias, temperature, ESR and loop stability checks. Select L1 against temperature, saturation, startup and fault current before hardware use. Only L and effective C enter the ideal plant. The other circuit branches are proposals for M3 and M5.
+
 ## M1. Geometry and dense electromagnetic reference
+
+**Current coverage.** [strips.py](../../../tools/research/buck/strips.py) checks physical rectangular contacts, requires full end joins, rejects disconnected copper and solves a single DC drive. [coupling.py](../../../tools/research/buck/coupling.py) integrates aligned uniform bars over the triangular distribution of cross-section offsets. A Duffy transform handles self terms. A single uniform centre-plane charge panel per strip gives a coarse capacitance estimate in a homogeneous medium referenced to infinity.
+
+The [coupon tests](../../../tools/research/buck/test_strips.py) compare order 24 with order 48 across the six orientations below. At 40 µm edge gap the differential partial inductance is 5.932 nH lateral and 4.036 nH broadside. These omit end connections. The 0.10 mm strips are regression coupons, not proposed power traces. Remaining M1 work includes skew and offset bars, independent integration checks, end connections, converged panels, dielectric interfaces and measured workspace checks.
 
 1. **First change after M0** — define immutable strip, terminal and stack records. Implement rigid transforms and winding reversal. Specify SI units at the API boundary. Create 10 mm × 0.10 mm × 35 µm strips at 0°, 15°, 30°, 45°, 75° and 90° with rigidly transformed returns. Include lateral and broadside pairs, reversed terminal order, two separate nets with a sub-grid gap, and a true short.
 2. **DC and connectivity** — derive incidence from physical contacts. Check open, short and floating components before solving. Fix one potential gauge per connected system. Test R = ρℓ/(wt), series/parallel identities, KCL, Joule heat and invariance under translation, rotation and subdivision.
