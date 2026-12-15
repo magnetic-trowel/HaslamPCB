@@ -556,11 +556,11 @@ def _graph(allowed, cost=None):
     idx = np.full(allowed.shape, -1, dtype=np.int64)
     idx.ravel()[flat] = np.arange(len(flat))
     n = len(flat)
-    # Small grids do not justify loading the compiler. A CSR pointer has
-    # to hold the number of directed edges, not just the number of nodes.
-    # Opt-in (HASLAM_STAGE_NUMBA=1): the same graph, but stage synthesis time is charged to the counted clock, so
-    # a host with numba (and a warm JIT cache) would get a different loop budget from one without.
-    if (os.environ.get("HASLAM_STAGE_NUMBA") == "1" and not os.environ.get("HASLAM_NO_NUMBA")
+    # Large grids: the numba build (haslam.stage.grid_csr), the same matrix as the plain build (indptr, indices and
+    # data identical) without the COO intermediate and its sort. Small grids do not justify loading the compiler. A
+    # CSR pointer has to hold the number of directed edges, not just the number of nodes. Without numba (or with
+    # HASLAM_NO_NUMBA set) the plain build.
+    if (not os.environ.get("HASLAM_NO_NUMBA")
             and 16384 <= n <= np.iinfo(np.int32).max // 8 and (cost is None or cost.dtype == np.float64)):
         try:
             from .grid_csr import build
