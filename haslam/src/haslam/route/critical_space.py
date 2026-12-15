@@ -204,6 +204,7 @@ class Space:
         self.barrels_by_fp = {}      # PTH barrels on layers where the pad has no ring
         self.routed = []                           # committed critical copper (Items)
         self.existing = []                         # tracks and vias already in the board
+        self.net_shapes = []                       # copper graphics of a net ('shape' Items, one per layer)
         self.zones = []                            # (net, layer, polygon, rec)
         self._req_cache = {}
         self._build_pads()
@@ -303,7 +304,9 @@ class Space:
         for net, shapes, cls, why in getattr(plan, "net_graphics", []) or []:
             for l, g in shapes.items():
                 if l in self.items and g is not None and not g.is_empty:
-                    self.items[l].append(Item("shape", net, [l], g, 0.0, cls, owner=why))
+                    it = Item("shape", net, [l], g, 0.0, cls, owner=why)
+                    self.items[l].append(it)
+                    self.net_shapes.append(it)
         # thermal-spoke corridors: other nets keep out (zero clearance)
         if not self.opts.get("no_corridors"):
             try:

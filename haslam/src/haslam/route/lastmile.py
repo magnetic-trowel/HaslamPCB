@@ -94,7 +94,7 @@ class _Node:
 
 def parts(space, fills, net):
     """The connected parts of `net` as KiCad joins its copper: [[_Node]], largest first
-    (by pads, then fill area). Pads, tracks, vias and fill pieces of the net join wherever
+    (by pads, then fill area). Pads, tracks, vias, copper graphics and fill pieces of the net join wherever
     their copper touches on a layer they share. KiCad 10.0.7 joins a track to a fill, a pad
     or another track anywhere along its body, not only at its ends: a track crossing a fill
     of its net with both ends outside it, two tracks crossing in an X, a track passing over
@@ -115,6 +115,13 @@ def parts(space, fills, net):
             nodes.append(_Node("track", it, it.layers, it.geom.buffer(it.r), layer=next(iter(it.layers))))
         elif it.kind == "via":
             nodes.append(_Node("via", it, it.layers, it.geom.buffer(it.r)))
+    for it in getattr(space, "net_shapes", ()):
+        # a board graphic on copper that carries the net (KiCad 10: a gr_poly with a net) is a
+        # connectivity item of it like a pad (rheoboard: the input's switch-node polygons, left where the
+        # human's converter was, are clusters of their own in KiCad's ratsnest); a critical pour's outline
+        # (constraints: "zone ..." net graphics) is not: its copper is the zone's fill, in `fills`
+        if it.net == net and not str(it.owner or "").startswith("zone "):
+            nodes.append(_Node("shape", it, it.layers, it.geom, layer=next(iter(it.layers))))
     for layer, polys in (fills.get(net) or {}).items():
         for p in polys:
             nodes.append(_Node("fill", p, [layer], p, layer=layer))

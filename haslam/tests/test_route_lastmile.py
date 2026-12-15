@@ -153,6 +153,40 @@ def test_a_part_of_tracks_without_a_pad_is_open_and_stranded():
     assert not LM.stranded(ps[1])
 
 
+def test_a_copper_graphic_of_the_net_is_a_part_as_in_kicad():
+    """A board graphic on copper with a net (KiCad 10 gr_poly (net ...)) is a connectivity item of the net:
+    apart from the net's other copper it is a cluster of its own in KiCad's ratsnest (rheoboard: the
+    input's switch-node polygons, left where the human's converter was; KiCad named the missing
+    connections and the last mile saw the nets whole). Touching a track it joins it; a critical pour's
+    outline ("zone ..." net graphic) is not copper here, its fill is."""
+    from shapely.geometry import box
+    from haslam.route.critical_space import Item
+    poly = Item("shape", "N", ["F.Cu"], box(20, 0, 25, 5), owner="copper graphic board N")
+    sp = _Sp([_pad(2, 5), _pad(15, 5)], [_track((2, 5), (15, 5))])
+    sp.net_shapes = [poly]
+    ps = [p for p in LM.parts(sp, {}, "N") if LM._relevant(p)]
+    assert len(ps) == 2 and [n.kind for n in ps[1]] == ["shape"]
+    assert not LM.stranded(ps[1])
+    assert LM._anchors(ps[1], 0.1) and LM._anchors(ps[1], 0.1)[0].layers == ("F.Cu",)
+    sp.existing.append(_track((15, 5), (21, 2)))
+    assert len([p for p in LM.parts(sp, {}, "N") if LM._relevant(p)]) == 1
+    assert len(LM.parts(sp, {}, "M")) == 0
+    sp = _Sp([_pad(2, 5), _pad(15, 5)], [_track((2, 5), (15, 5))])
+    sp.net_shapes = [Item("shape", "N", ["F.Cu"], box(20, 0, 25, 5), owner="zone crit N")]
+    assert len(LM.parts(sp, {}, "N")) == 1
+
+
+def test_space_lists_the_copper_graphics_of_a_net(tmp_path):
+    """Space keeps the plan's net graphics (copper graphics with a net) in net_shapes for lastmile.parts."""
+    p = F.write_board(tmp_path)
+    info = F.synth_info(load(p))
+    plan = CN.plan(info, p, {})
+    from shapely.geometry import box
+    plan.net_graphics.append((NET, {"F.Cu": box(101, 101, 102, 102)}, None, "copper graphic board " + NET))
+    sp = Space(load(p), info, plan=plan)
+    assert [(it.net, sorted(it.layers)) for it in sp.net_shapes] == [(NET, ["F.Cu"])]
+
+
 def _wall_from_a_pad(p, info):
     """+3V3 from one of its pads to a wall on F.Cu at x 114.7 between C4.1 and Y1.1, down to a via at its
     bottom end and on along B.Cu (unlocked); a locked GND track walls B.Cu at x 114.0. Returns (F.Cu wall
