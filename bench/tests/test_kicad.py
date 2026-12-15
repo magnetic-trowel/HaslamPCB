@@ -365,7 +365,11 @@ for f in b.GetFootprints():
             p.TransformShapeToPolygon(q, pcbnew.F_Cu, 0, 1000, pcbnew.ERROR_INSIDE)
             bb = q.BBox()
             fx, fy = f.GetPosition().x, f.GetPosition().y
-            out = dict(ref=f.GetReference(), number=p.GetNumber(), net=p.GetNetname(), area=q.Area() / 1e12,
+            f.BuildCourtyardCaches()
+            cy = f.GetCourtyard(pcbnew.F_CrtYd)
+            cb = cy.BBox()
+            out = dict(cy_outlines=cy.OutlineCount(), cy_left=(cb.GetLeft() - f.GetPosition().x) / 1e6,
+                       cy_right=(cb.GetRight() - f.GetPosition().x) / 1e6, ref=f.GetReference(), number=p.GetNumber(), net=p.GetNetname(), area=q.Area() / 1e12,
                        layers=[b.GetLayerName(l) for l in p.GetLayerSet().Seq()], rot=f.GetOrientationDegrees(),
                        box=[(bb.GetLeft() - fx) / 1e6, (bb.GetTop() - fy) / 1e6, (bb.GetRight() - fx) / 1e6,
                             (bb.GetBottom() - fy) / 1e6])
@@ -411,6 +415,9 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
         # R1 at (110, 105) in the human placement, staged off-board by strip-placement: either way
         # the antenna starts 5 mm left of R1, as drawn: it moved with the part
         assert pad["box"][0] == pytest.approx(-5, abs=1e-3) and pad["rot"] == 0, pad
+        # R1's courtyard (-1.5..1.5 mm, drawn 0.05 mm wide) grew to enclose the antenna, as one outline
+        assert pad["cy_outlines"] == 1 and pad["cy_left"] == pytest.approx(-5, abs=0.05 + 1e-3), pad
+        assert pad["cy_right"] == pytest.approx(1.5, abs=0.05 + 1e-3), pad
     res = tools.run_ops("strip-routing", src, tmp_path / "plain.kicad_pcb")
     text = (tmp_path / "plain.kicad_pcb").read_text()
     assert res["placement_copper"] == 0 and res["folded_copper"] == 0

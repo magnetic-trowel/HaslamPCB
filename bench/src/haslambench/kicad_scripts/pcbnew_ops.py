@@ -343,11 +343,13 @@ def _fold_into_footprint(fp, touched, shapes):
     opening, as the graphic had none), custom-shaped: the shapes and the touched pad's own copper
     as primitives (one polygon, as KiCad requires of a custom pad), anchored on a circle inside
     the touched pad's own copper (its smaller side, at its shape centre), so the
-    footprint's copper is the same as before and the shapes move and turn with the part. The pad
+    footprint's copper is the same as before and the shapes move and turn with the part; the
+    courtyard on that side grows to enclose them (_courtyard_with). The pad
     takes the first shape's uuid (the shapes leave the board), so every preparation of the
     board gives the same file. Returns the shapes folded; a layer no SMD pad can be on (inner)
     or with no touched pad whose copper holds the anchor keeps its shapes on the board."""
-    folded = []
+    folded, new_pads = [], []
+    body = fp.GetBoundingBox(False)  # pads and graphics, before any fold
     for ly in (pcbnew.F_Cu, pcbnew.B_Cu):
         on = [s for s in shapes if s.IsOnLayer(ly)]
         host = next((p for p in touched if p.IsOnLayer(ly) and p.GetShape(ly) in (
@@ -390,7 +392,45 @@ def _fold_into_footprint(fp, touched, shapes):
         pad.SetNet(host.GetNet())
         pad.SetUuidDirect(pcbnew.KIID(on[0].m_Uuid.AsString()))
         folded += on
+        new_pads.append((ly, pad))
+    for ly in {ly for ly, _ in new_pads}:
+        _courtyard_with(fp, ly, [p for l, p in new_pads if l == ly], body)
     return folded
+
+
+def _courtyard_with(fp, ly, pads, body):
+    """The part's courtyard encloses its copper: on the side of copper layer ly, the courtyard
+    becomes one outline per piece of the union of the courtyard there (or, for a part with none,
+    its extent: pads and graphics, `body`, which is what it is placed by) and the folded pads'
+    copper (approximated outside), holes left out. So a placer keeps other parts off the folded
+    copper as it keeps them off the part (on the board it was fixed copper they kept clear of).
+    One outline, not one more: a closed courtyard shape inside another reads as a hole."""
+    err = fp.GetBoard().GetDesignSettings().m_MaxError
+    cyl = pcbnew.F_CrtYd if ly == pcbnew.F_Cu else pcbnew.B_CrtYd
+    fp.BuildCourtyardCaches()
+    area = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(cyl))
+    if area.OutlineCount() == 0:
+        area.NewOutline()
+        for x, y in ((body.GetLeft(), body.GetTop()), (body.GetRight(), body.GetTop()),
+                     (body.GetRight(), body.GetBottom()), (body.GetLeft(), body.GetBottom())):
+            area.Append(x, y)
+    for pad in pads:
+        cu = pcbnew.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(cu, ly, 0, err, pcbnew.ERROR_OUTSIDE)
+        area.BooleanAdd(cu)
+    old = [g for g in fp.GraphicalItems() if g.GetLayer() == cyl]
+    width = old[0].GetWidth() if old else 0
+    for g in old:
+        fp.Remove(g)
+    for i in range(area.OutlineCount()):
+        cy = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_POLY)
+        cy.SetLayer(cyl)
+        cy.SetPolyShape(pcbnew.SHAPE_POLY_SET(area.Outline(i)))
+        cy.SetFilled(False)
+        cy.SetWidth(width)
+        fp.Add(cy)
+        cy.thisown = False
+        cy.SetUuidDirect(pcbnew.KIID(str(uuid.uuid5(uuid.NAMESPACE_URL, f"courtyard:{fp.m_Uuid.AsString()}:{cyl}:{i}"))))
 
 
 def _apply_placement_copper(board):
