@@ -1098,6 +1098,35 @@ def test_runner_records_a_stopped_attempt_as_killed_and_starts_no_more(tmp_path,
     assert row1["status"] == "not_started" and not (tmp_path / "a1").exists()
 
 
+def test_runner_records_an_attempt_starved_by_the_job_deadline_as_killed(tmp_path, monkeypatch):
+    """The job's HASLAM_DEADLINE, not the attempt's budget, ended it (earlier attempts used the job's time): killed and
+    `starved`, unscored, so the harness stores no result of it. An attempt that ends within its own budget is not."""
+    import time as _time
+    from haslambench import stopping
+    monkeypatch.setattr(stopping, "STOP", stopping.Flag())
+
+    class Slow(adapters.Adapter):
+        name = "slow"
+
+        def run(self, kind, input_dir, workdir, attempt, timeout, reference=None):
+            from haslambench.deadline import deadline_env
+            _, limit = deadline_env(None, timeout)
+            _time.sleep(min(limit, 5) + 0.2)    # killed at its limit, nothing written
+            return adapters.AdapterResult(None, "timed out", dict(timed_out=True, partial=False))
+
+    task = tmp_path / "task"
+    (task / "route" / "input").mkdir(parents=True)
+    (task / "route" / "input" / "board.kicad_pcb").write_text("(kicad_pcb)")
+    rec = dict(id="b", split="A")
+    monkeypatch.setenv("HASLAM_DEADLINE", f"{_time.time() + 2:.0f}")
+    row = runner._attempt(task, rec, Slow(), "route", 0, 600, tmp_path / "a0", None, False)
+    assert row["status"] == "killed" and row["stopped_status"] == "no_output" and row["starved"]["budget_s"] == 600
+    assert "score" not in row
+    monkeypatch.setenv("HASLAM_DEADLINE", f"{_time.time() + 3600:.0f}")   # the deadline is past the budget
+    row = runner._attempt(task, rec, Slow(), "route", 1, 1, tmp_path / "a1", None, False)
+    assert row["status"] == "no_output" and "starved" not in row
+
+
 def test_repeated_sigterms_set_stop_without_deadlock(monkeypatch):
     """haslamq signals every process of a job and haslamres passes the signal on too: the handler gets it twice, and once
     deadlocked inside threading.Event.set (a lock taken by the first call). Now it only sets a flag."""

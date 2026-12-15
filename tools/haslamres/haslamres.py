@@ -1680,8 +1680,13 @@ def _cache_put(task, cache):
         pass
 
 
+PREPARE_S = 3 * 3600   # wall s a haslambench prepare-dir of one board may take
+
+
 def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
-    """haslambench prepare-dir of the board with harness phc (once per job): (task directory or None, rc, timed out).
+    """haslambench prepare-dir of the board with harness phc (once per job): (task directory or None, rc, timed out,
+    starved). starved: the job's deadline, not the step's own budget (PREPARE_S), bounded the step and the step ended
+    at or past the deadline its tools were given; whatever failed then says nothing about the board.
     A preparation another job made of the same board files, harness, inputs and KiCad is copied from the
     task cache instead (task_cache_dir) when its files still match the stamp _cache_put gave them; the step then
     records `cached`. An entry that does not match is removed and the task prepared here."""
@@ -1689,7 +1694,7 @@ def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
     work = ws / f"w-{phc[:8]}"
     task = work / "tasks" / bid
     have = (read_json(task / "task.json") or {}).get("tasks") or {}
-    rc, to = 0, False
+    rc, to, starved = 0, False, False
     if not all(k in have for k in inputs):
         cache = None if have else task_cache_dir(bid, phc, inputs, ws / "src" / bid)
         if cache is not None and (cache / "task.json").exists():
@@ -1704,21 +1709,23 @@ def _prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
                     os.utime(cache)   # recently used
                     steps[step]["cached"] = str(cache)
                     print(f"{bid}: task prepared by {phc[:7]} copied from {cache}", flush=True)
-                    return task, 0, False
+                    return task, 0, False, False
                 print(f"{bid}: {cache} does not match its stamp: removed, prepared here", flush=True)
                 shutil.rmtree(cache, ignore_errors=True)
             except (OSError, shutil.Error):   # evicted by another job meanwhile: prepare it here
                 pass
             shutil.rmtree(task, ignore_errors=True)
+        child, budget = deadline_env(env, PREPARE_S)
         with Step(step, steps):
             rc, to = run_logged([venv / "bin" / "haslambench", "--workdir", work, "prepare-dir", "--dir", ws / "src",
                         "--board-glob", "board.kicad_pcb", "--only", bid, "--kinds", ",".join(inputs), "-j", "1",
                         *(["--force"] if have else [])],
-                       log, dict(env, PATH=f"{venv / 'bin'}:{env.get('PATH', '')}"), timeout=3 * 3600)
+                       log, dict(env, PATH=f"{venv / 'bin'}:{env.get('PATH', '')}"), timeout=PREPARE_S)
+        starved = budget < PREPARE_S and time.time() >= float(child["HASLAM_DEADLINE"])
         if cache is not None and rc == 0 and not to and (task / "task.json").exists():
             cache.parent.mkdir(parents=True, exist_ok=True)
             _cache_put(task, cache)
-    return (task if (task / "task.json").exists() else None), rc, to
+    return (task if (task / "task.json").exists() else None), rc, to, starved
 
 
 def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps):
@@ -1743,7 +1750,7 @@ def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps):
         if not (code_dir(phc).with_name(code_dir(phc).name + ".venv") / "bin" / "haslambench").exists():
             print(f"{bid}: harness {phc[:7]} is not here; its runs are not reused", flush=True)
             continue
-        task, _, _ = _prepare(bid, phc, sorted({INPUT_KIND.get(k, k) for k, _ in pairs}), ws, env, log, steps, f"prepare-{phc[:8]}")
+        task, _, _, _ = _prepare(bid, phc, sorted({INPUT_KIND.get(k, k) for k, _ in pairs}), ws, env, log, steps, f"prepare-{phc[:8]}")
         rec = read_json(task / "task.json") if task else None
         for kind, tid in sorted(pairs):
             if rec and rec.get("task_spec") == task_meta(bid, tid)["recipe"].get("task_spec"):
@@ -1770,11 +1777,17 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
     # prepare builds task inputs; joint kinds run on the matching place input (haslambench's
     # prepare.INPUT_KIND), which must be asked for even when no place method is in the group
     inputs = sorted({INPUT_KIND.get(k, k) for k in kinds})
-    task, rc, to = _prepare(bid, phc, inputs, ws, env, log, steps)
+    task, rc, to, starved = _prepare(bid, phc, inputs, ws, env, log, steps)
     if STOP:
         return []   # killed while preparing: no method ran (haslamq keeps the job's logs)
     task = task or work / "tasks" / bid
     tj = task / "task.json"
+    if not tj.exists() and starved:
+        # the job ran out of time (earlier groups used it): not a board failure, so no prepare-failures record,
+        # which would keep the board out of every experiment of this harness; its methods stay missing
+        print(f"{bid}: prepare with harness {phc[:7]} stopped at the job's deadline (rc={rc}): its methods did not run",
+              flush=True)
+        return []
     if not tj.exists():
         txt = tail(log, 200)
         infra = re.search(r"no Python with pcbnew|kicad-cli not found|FATAL: +container|apptainer.*FATAL", txt)
@@ -1861,6 +1874,13 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
     for m, att in todo:
         rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
         adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    # attempts the job's deadline starved (haslambench's attempt.json `starved`: an earlier attempt or group used the
+    # job's time) are no draw of the method: no run, no bug; they stay missing and a later job runs them
+    starved = {x for x, ad in adirs.items() if (read_json(ad / "attempt.json") or {}).get("starved")}
+    for mid, att in sorted(starved):
+        print(f"{bid}: {mid[:8]} attempt {att} stopped at the job's deadline before its budget: not stored, runs again",
+              flush=True)
+    adirs = {x: ad for x, ad in adirs.items() if x not in starved}
     kept = []
     if STOP:
         # a killed job: attempts that had not finished go to incomplete/ and run again on retry; finished ones are stored
@@ -3458,9 +3478,10 @@ def cmd_rescore_job(a):
     written, failed = 0, []
     for (phc, tid, kind), items in groups.items():
         steps = {}
-        task, rc, to = _prepare(bid, phc, sorted({INPUT_KIND.get(kind, kind)}), ws, env, log, steps, f"prepare-{phc[:8]}")
+        task, rc, to, starved = _prepare(bid, phc, sorted({INPUT_KIND.get(kind, kind)}), ws, env, log, steps, f"prepare-{phc[:8]}")
         if task is None:
-            failed += [f"{r['run']}: task not prepared (harness {phc[:7]}, rc {rc}, timed out {to})" for _, r in items]
+            failed += [f"{r['run']}: task not prepared (harness {phc[:7]}, rc {rc}, timed out {to}"
+                       f"{', at the job deadline' if starved else ''})" for _, r in items]
             continue
         scored_on = None
         if tid is None:   # the human runs' group
