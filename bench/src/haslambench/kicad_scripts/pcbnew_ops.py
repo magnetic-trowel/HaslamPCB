@@ -7,7 +7,7 @@ process from the harness. Every operation prints one JSON object on stdout.
 
     python pcbnew_ops.py stats BOARD
     python pcbnew_ops.py convert IN OUT
-    python pcbnew_ops.py strip-routing IN OUT [--keep-locked]
+    python pcbnew_ops.py strip-routing IN OUT [--keep-locked] [--placement-copper]
     python pcbnew_ops.py strip-placement IN OUT
     python pcbnew_ops.py classify-mech BOARD
     python pcbnew_ops.py lock-footprints IN OUT UUIDS_JSON
@@ -282,11 +282,59 @@ def _strip_routing(board, keep_locked):
     return removed + len(teardrops)
 
 
-def strip_routing(src, dst, keep_locked):
+def _placement_copper(board):
+    """Board-level copper graphics that carry a net and belong to the placement: the shapes
+    (gr_poly, gr_rect, gr_line, ...) of one net that touch each other on a shared copper layer,
+    whose pads (the pads KiCad's connectivity joins to a shape directly) all belong to
+    footprints a place task moves (not _anchored). Such copper is routing drawn for the human
+    placement (a switch node between a converter and its inductor, a pour under a part, a pad
+    extension): a place task moves its parts away and, left behind, it is copper of the net that
+    no pad reaches, and it marks where the human put the parts. A group touching a footprint
+    that stays (locked, Edge.Cuts) still has that footprint's pad, and a group touching no pad
+    (an electrode or a plate joined only by tracks) does not depend on any part's pose: both are
+    kept. Returns the shapes to remove, read at the board's current (human) placement."""
+    board.BuildConnectivity()
+    conn = board.GetConnectivity()
+    shapes = [d for d in board.GetDrawings()
+              if d.GetClass() == "PCB_SHAPE" and d.IsOnCopperLayer() and d.GetNetCode() > 0]
+    parent = list(range(len(shapes)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    pads = []
+    for i, s in enumerate(shapes):
+        pads.append(list(conn.GetConnectedPads(s)))  # pads touching s itself
+        for j in range(i):  # GetConnectedItems is the whole net cluster (tracks too): contact here
+            t = shapes[j]
+            if t.GetNetCode() == s.GetNetCode() and any(
+                    t.IsOnLayer(ly) and s.GetEffectiveShape(ly).Collide(t.GetEffectiveShape(ly), 0)
+                    for ly in s.GetLayerSet().CuStack()):
+                parent[find(i)] = find(j)
+    groups = {}
+    for i in range(len(shapes)):
+        groups.setdefault(find(i), []).append(i)
+    drop = []
+    for members in groups.values():
+        fps = [p.GetParentFootprint() for i in members for p in pads[i]]
+        if fps and not any(_anchored(f) for f in fps):
+            drop += [shapes[i] for i in members]
+    return drop
+
+
+def strip_routing(src, dst, keep_locked, placement_copper=False):
+    """Strip tracks, arcs, vias and teardrops; with placement_copper also the copper graphics a
+    place task strips (_placement_copper), so a human placement compares with its place input."""
     board = _load(src, seed=True)
+    drop = _placement_copper(board) if placement_copper else []
     removed = _strip_routing(board, keep_locked)
+    for s in drop:
+        board.Remove(s)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed))
+    _out(dict(ok=True, path=dst, removed=removed, placement_copper=len(drop)))
 
 
 def strip_placement(src, dst):
@@ -296,9 +344,11 @@ def strip_placement(src, dst):
     Anchored footprints stay where the designer put them, and the scorer requires them
     unmoved: locked ones are part of the task (mounting holes, connectors), and ones carrying
     Edge.Cuts are part of the board outline (staged off-board they would leave holes or open
-    edges in the outline and add outline polygons in the staging area).
+    edges in the outline and add outline polygons in the staging area). Copper graphics drawn
+    for the human placement of moved footprints go with the routing (_placement_copper).
     """
     board = _load(src, seed=True)
+    drop = _placement_copper(board)  # read at the human placement, before anything moves
     # Move footprints before removing tracks: after Remove() SWIG returns untyped objects.
     bb = board.GetBoardEdgesBoundingBox()
     x0 = bb.GetRight() + int(10 * NM)
@@ -322,8 +372,10 @@ def strip_placement(src, dst):
         col_w = max(col_w, w)
         moved += 1
     removed = _strip_routing(board, False)
+    for s in drop:
+        board.Remove(s)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, moved=moved))
+    _out(dict(ok=True, path=dst, removed=removed, moved=moved, placement_copper=len(drop)))
 
 
 def _mech_row(fp):
@@ -1177,7 +1229,7 @@ def main(argv):
         elif op == "convert":
             convert(args[0], args[1])
         elif op == "strip-routing":
-            strip_routing(args[0], args[1], keep_locked)
+            strip_routing(args[0], args[1], keep_locked, "--placement-copper" in argv)
         elif op == "strip-placement":
             strip_placement(args[0], args[1])
         elif op == "classify-mech":

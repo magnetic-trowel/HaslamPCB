@@ -59,9 +59,18 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    it never used, and layers still inside the even stack are forbidden by a rule area. Boards
 #    that keep their layers give the same files as under spec 10 (haslamres aliases their runs); a
 #    prepared task of an earlier spec may be of a changed board, so all must be prepared again
-TASK_SPEC = 11
+# 12: place-like inputs (place, place-fixed, and joint/joint-fixed from them) strip the board-level
+#    copper graphics with a net that were drawn for the human placement of footprints the task
+#    moves (pcbnew_ops._placement_copper: a group of touching shapes whose pads all belong to
+#    moved footprints), as they strip tracks and teardrops. Left behind, a switch-node polygon
+#    stayed where the human's converter was, tens of mm from where a method put it: copper of
+#    the net that no pad reaches (KiCad reports it unconnected and no router can close it in
+#    place) and a marker of the human placement. Shapes touching a footprint that stays, or no
+#    pad, are kept. The human placements of the round trip strip the same shapes. Boards without
+#    such shapes give the same files as under spec 11; route tasks unchanged
+TASK_SPEC = 12
 # Oldest spec each task kind is still valid under.
-MIN_TASK_SPEC = {"route": 11, "place": 11, "joint": 11, "place-fixed": 11, "joint-fixed": 11}
+MIN_TASK_SPEC = {"route": 11, "place": 12, "joint": 12, "place-fixed": 12, "joint-fixed": 12}
 # The task input each kind starts from (joint = place and route, from the place task's input).
 INPUT_KIND = {"route": "route", "place": "place", "joint": "place",
               "place-fixed": "place-fixed", "joint-fixed": "place-fixed"}
@@ -114,7 +123,7 @@ def _fixed_mech(ref, pf, overrides):
     human = pf / "human-placement"
     human.mkdir()
     install_rules(ref, human)
-    tools.run_ops("strip-routing", board_path(href), board_path(human))
+    tools.run_ops("strip-routing", board_path(href), board_path(human), "--placement-copper")
     counts = {}
     for r in fixed:
         counts[r["cls"]] = counts.get(r["cls"], 0) + 1
@@ -200,15 +209,17 @@ def prepare_board(entry, fetched, tasks_dir, kinds=TASK_KINDS, keep_locked=False
                           *(["--keep-locked"] if keep_locked else []))
         elif kind == "place-fixed":
             href, mech = _fixed_mech(ref, tdir / kind, fixed_overrides)
-            moved = tools.run_ops("strip-placement", board_path(href), board_path(kdir)).get("moved")
+            sp = tools.run_ops("strip-placement", board_path(href), board_path(kdir))
         else:
-            moved = tools.run_ops("strip-placement", board_path(ref), board_path(kdir)).get("moved")
+            sp = tools.run_ops("strip-placement", board_path(ref), board_path(kdir))
         st = tools.run_ops("stats", board_path(kdir))
         drc = _drc(board_path(kdir), kdir / "drc.json")
         record["tasks"][kind] = dict(input_stats=_strip_stats(st), input_drc=drc,
                                      keep_locked=keep_locked if kind == "route" else "footprints")
         if kind in PLACE_INPUTS:  # footprints a placer may move (all others are anchored)
-            record["tasks"][kind]["movable"] = moved
+            record["tasks"][kind]["movable"] = sp.get("moved")
+            if sp.get("placement_copper"):  # copper graphics stripped with the routing (spec 12)
+                record["tasks"][kind]["placement_copper"] = sp["placement_copper"]
         if mech:
             record["tasks"][kind].update(mech)
     if human_clean:
@@ -238,7 +249,7 @@ def _roundtrip(tdir, record):
         if "place" in record["tasks"]:
             human = rt / "human-placement"
             human.mkdir(parents=True, exist_ok=True)
-            tools.run_ops("strip-routing", board_path(tdir / "reference"), board_path(human))
+            tools.run_ops("strip-routing", board_path(tdir / "reference"), board_path(human), "--placement-copper")
             s, _ = score.score_place_task(tdir, board_path(human), rt / "place", record, allow_copy=True)
             out["place"] = _verdict(s, s.get("legal"))
         if "place-fixed" in record["tasks"]:

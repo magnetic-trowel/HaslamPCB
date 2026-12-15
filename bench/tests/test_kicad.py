@@ -327,3 +327,67 @@ def test_prepare_is_deterministic_for_boards_without_uuids(tmp_path):
         assert files[0][name] == files[1][name], name
     ref = files[0]["reference/board.kicad_pcb"].decode()
     assert keep in ref and ref.count("(uuid") > 10
+
+
+# Copper graphics on N1 drawn for the human placement: a path of three touching rectangles from
+# R1's pad 1 (109.2, 105) to R2's pad 1 (119.2, 105), clear of the N2 pads and tracks.
+_N1_PATH = [("108.9 104.6", "109.5 108", "c1000000-0000-0000-0000-000000000001"),
+            ("108.9 107.4", "119.5 108", "c1000000-0000-0000-0000-000000000002"),
+            ("118.9 104.6", "119.5 108", "c1000000-0000-0000-0000-000000000003")]
+# a plate on N2 that touches no pad (an electrode a track reaches)
+_N2_PLATE = ("125 101", "128 102", "c2000000-0000-0000-0000-000000000001")
+
+
+def _cu_rect(a, b, u, net):
+    return (f'\t(gr_rect (start {a}) (end {b}) (stroke (width 0) (type solid)) (fill yes) (layer "F.Cu") '
+            f'(net {net}) (uuid "{u}"))\n')
+
+
+def _with_copper(text, lock=None):
+    body = "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_PATH) + _cu_rect(*_N2_PLATE, 2)
+    if lock:
+        text = text.replace(f'(property "Reference" "{lock}"', f'(locked yes) (property "Reference" "{lock}"', 1)
+    text = text.rstrip()
+    return text[:-1] + body + ")\n"
+
+
+@needs_kicad
+@pytest.mark.parametrize("lock,dropped", [(None, 3), ("R2", 0)])
+def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock, dropped):
+    """Task spec 12: net-carrying copper graphics whose pads all belong to footprints the task
+    moves are routing of the human placement and leave with it (left behind, a converter's
+    switch-node polygon stays where the human put the converter, unreachable from its pads).
+    A group touching a footprint that stays (locked) and a plate touching no pad are kept;
+    strip-routing --placement-copper (the round trip's human placement) strips the same."""
+    src = tmp_path / "src.kicad_pcb"
+    src.write_text(_with_copper(FIXTURE.read_text(), lock))
+    path = {u for *_, u in _N1_PATH}
+    for op, flags in (("strip-placement", ()), ("strip-routing", ("--placement-copper",))):
+        dst = tmp_path / f"{op}.kicad_pcb"
+        res = tools.run_ops(op, src, dst, *flags)
+        text = dst.read_text()
+        assert res["placement_copper"] == dropped, (op, res)
+        assert _N2_PLATE[2] in text, op
+        assert sum(u in text for u in path) == 3 - dropped, op
+    res = tools.run_ops("strip-routing", src, tmp_path / "plain.kicad_pcb")
+    assert res["placement_copper"] == 0 and all(u in (tmp_path / "plain.kicad_pcb").read_text() for u in path)
+
+
+@needs_kicad
+def test_place_tasks_with_placement_copper_qualify(tmp_path):
+    """The stripped shapes are stripped from the human placements too, so the human layout still
+    scores as a valid, legal placement of the place and place-fixed inputs (no foreign change)."""
+    text = FIXTURE.read_text().rstrip()
+    src = tmp_path / "src" / "cu.kicad_pcb"
+    src.parent.mkdir()
+    src.write_text(text[:-1] + "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_PATH) + ")\n")
+    entry = dict(id="cu", repo="https://example.invalid/r", pcb_path="cu.kicad_pcb")
+    rec = prepare.prepare_board(entry, {"kicad_pcb": str(src), "pcb_sha256": "x"}, tmp_path / "tasks")
+    assert rec["human_clean"], rec["reference"]["drc"]
+    assert rec["tasks"]["place"]["placement_copper"] == 3 and rec["tasks"]["place-fixed"]["placement_copper"] == 3
+    assert "placement_copper" not in rec["tasks"]["route"]
+    tdir = tmp_path / "tasks" / "cu"
+    for kind in ("place", "place-fixed"):
+        assert not any(u in (tdir / kind / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH)
+    assert all(u in (tdir / "route" / "input" / "board.kicad_pcb").read_text() for *_, u in _N1_PATH)
+    assert rec["qualified"] and rec["roundtrip"]["place"]["ok"] and rec["roundtrip"]["place-fixed"]["ok"], rec["roundtrip"]
