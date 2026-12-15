@@ -52,10 +52,10 @@ def converge_harmonics(search, *, count=HARMONICS_START):
             history.append(dict(harmonics=count, state="undamped_mode_above_last_harmonic"))
             count *= 2
             continue
-        except _MemoryBound as exc:
+        except (_MemoryBound, MemoryError) as exc:
             if last is None:
                 raise
-            history.append(dict(harmonics=count, note=str(exc)))
+            history.append(dict(harmonics=count, note=str(exc) or f"{count} harmonics ran out of memory"))
             return last[0], dict(state="memory_bound", harmonics=last[1], history=history)
         history.append(dict(harmonics=count, truncation=result["truncation"]))
         if result["converged"]:

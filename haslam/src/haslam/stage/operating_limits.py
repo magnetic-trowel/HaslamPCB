@@ -586,9 +586,18 @@ def assess(board, facts, request, get_fills, mesh):
         levels, level, history = [], dict(mesh), []
         while True:
             jobs = []
-            row = converter(
-                board, fills, plan, cell, op, dev, request, rise, span, level, jobs=jobs
-            )
+            try:
+                row = converter(
+                    board, fills, plan, cell, op, dev, request, rise, span, level, jobs=jobs
+                )
+            except MemoryError:
+                if not levels:
+                    raise
+                # the failed allocation is the measurement: keep the levels already solved
+                history.append(dict(pitch_mm=level["pitch"], sheet_pitch_mm=level["sheet_pitch"],
+                                    state="memory_bound", note="this level ran out of memory"))
+                state = "memory_bound"
+                break
             pitch = row["output_A"]["at_request"].get("actual_pitch_mm")
             history.append(dict(pitch_mm=pitch, sheet_pitch_mm=level["sheet_pitch"], state=row["state"],
                                 output_A_bracket=row["output_A"]["bracket"],

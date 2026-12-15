@@ -785,12 +785,22 @@ def converge(board, fills, plan, exits=None, *, pitch=0.35, sheet_pitch=.25, tol
     """(scene, result, mesh) of the solve refined to convergence: from the given pitches (thermal raster and copper
     sheet, halved together) until every reported temperature moves less than `tol` between two levels (MESH_TOL_K),
     bounded only by the memory available (Grid: a level the memory cannot hold at its pitch stops the refinement
-    there, and `mesh` says so). mesh: state converged | memory_bound | unsolved, tol_K, and each level's pitch and
+    there, and `mesh` says so; so does a finer level whose allocation fails). mesh: state converged | memory_bound | unsolved, tol_K, and each level's pitch and
     temperatures (history)."""
     history, best, state = [], None, None
     while True:
-        scene = Scene(board, fills, plan, exits, pitch=pitch, sheet_pitch=sheet_pitch, **kw)
-        result = scene.solve(capture=True)
+        try:
+            scene = Scene(board, fills, plan, exits, pitch=pitch, sheet_pitch=sheet_pitch, **kw)
+            result = scene.solve(capture=True)
+        except MemoryError:
+            if best is None:
+                raise
+            # the failed allocation is the measurement (the sparse factor outgrew the grid's estimate): keep the
+            # last solved level
+            history.append(dict(pitch_mm=pitch, sheet_pitch_mm=sheet_pitch, state="memory_bound",
+                                note=f"the {pitch:g} mm level ran out of memory"))
+            state = "memory_bound"
+            break
         row = dict(pitch_mm=scene.grid.pitch, sheet_pitch_mm=sheet_pitch, state=result["state"])
         history.append(row)
         if result["state"] != "estimated":

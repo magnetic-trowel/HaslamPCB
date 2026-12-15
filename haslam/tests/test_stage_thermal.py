@@ -157,6 +157,24 @@ def test_mesh_refines_to_convergence():
     assert len(mesh["history"]) >= 2 and t["pitch_mm"] == mesh["history"][-1]["pitch_mm"]
 
 
+def test_a_finer_level_that_runs_out_of_memory_keeps_the_solved_one(monkeypatch):
+    b, p = fixture()
+    real = thermal.Scene.solve
+
+    def solve(self, *a, **k):
+        if self.grid.pitch < 0.5:
+            raise MemoryError
+        return real(self, *a, **k)
+    monkeypatch.setattr(thermal.Scene, "solve", solve)
+    t = thermal.evaluate(b, {}, p, pitch=0.5, requests=False)
+    mesh = t["mesh"]
+    assert mesh["state"] == "memory_bound" and t["state"] == "estimated" and t["pitch_mm"] == 0.5
+    assert "ran out of memory" in mesh["history"][-1]["note"]
+    monkeypatch.setattr(thermal.Scene, "solve", lambda self, *a, **k: (_ for _ in ()).throw(MemoryError()))
+    with pytest.raises(MemoryError):
+        thermal.evaluate(b, {}, p, pitch=0.5, requests=False)
+
+
 def test_mesh_coarsens_only_for_memory_and_says_so(monkeypatch):
     from haslam.physics import memory
     b, p = fixture()
