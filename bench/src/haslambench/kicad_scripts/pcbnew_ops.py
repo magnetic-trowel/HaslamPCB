@@ -337,7 +337,7 @@ def _placement_copper(board):
     return drop, fold
 
 
-def _fold_into_footprint(fp, touched, shapes):
+def _fold_into_footprint(fp, groups):
     """Make a part's own board copper (_placement_copper) part of its footprint: per copper layer,
     one more pad of the touched pad's number and net, SMD on that layer only (no mask or paste
     opening, as the graphic had none), custom-shaped: the shapes and the touched pad's own copper
@@ -346,11 +346,13 @@ def _fold_into_footprint(fp, touched, shapes):
     footprint's copper is the same as before and the shapes move and turn with the part; the
     courtyard on that side grows to enclose them (_courtyard_with). The pad
     takes the first shape's uuid (the shapes leave the board), so every preparation of the
-    board gives the same file. Returns the shapes folded; a layer no SMD pad can be on (inner)
-    or with no touched pad whose copper holds the anchor keeps its shapes on the board."""
+    board gives the same file. groups: [(touched pads, shapes)] of this footprint. Returns (the
+    shapes folded, the footprint's replaced courtyard items): the caller removes both, last; a
+    layer no SMD pad can be on (inner) or with no touched pad whose copper holds the anchor
+    keeps its shapes on the board."""
     folded, new_pads = [], []
-    body = fp.GetBoundingBox(False)  # pads and graphics, before any fold
-    for ly in (pcbnew.F_Cu, pcbnew.B_Cu):
+    body = _pad_hull(fp)  # before any fold
+    for (touched, shapes), ly in ((g, ly) for g in groups for ly in (pcbnew.F_Cu, pcbnew.B_Cu)):
         on = [s for s in shapes if s.IsOnLayer(ly)]
         host = next((p for p in touched if p.IsOnLayer(ly) and p.GetShape(ly) in (
             pcbnew.PAD_SHAPE_RECTANGLE, pcbnew.PAD_SHAPE_ROUNDRECT, pcbnew.PAD_SHAPE_OVAL,
@@ -393,26 +395,52 @@ def _fold_into_footprint(fp, touched, shapes):
         pad.SetUuidDirect(pcbnew.KIID(on[0].m_Uuid.AsString()))
         folded += on
         new_pads.append((ly, pad))
-    for ly in {ly for ly, _ in new_pads}:
-        _courtyard_with(fp, ly, [p for l, p in new_pads if l == ly], body)
-    return folded
+    old = []
+    for ly in sorted({ly for ly, _ in new_pads}):
+        old += _courtyard_with(fp, ly, [p for l, p in new_pads if l == ly], body)
+    return folded, old
+
+
+def _pad_hull(fp):
+    """Convex hull [(x, y)] of a footprint's pads' copper (all copper layers), board frame."""
+    err = fp.GetBoard().GetDesignSettings().m_MaxError
+    pts = set()
+    for p in fp.Pads():
+        for ly in p.GetLayerSet().CuStack():
+            q = pcbnew.SHAPE_POLY_SET()
+            p.TransformShapeToPolygon(q, ly, 0, err, pcbnew.ERROR_OUTSIDE)
+            for i in range(q.OutlineCount()):
+                o = q.Outline(i)
+                pts.update((o.CPoint(k).x, o.CPoint(k).y) for k in range(o.PointCount()))
+    pts = sorted(pts)
+    if len(pts) < 3:
+        return pts
+
+    def half(seq):
+        h = []
+        for p in seq:
+            while len(h) >= 2 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0:
+                h.pop()
+            h.append(p)
+        return h[:-1]
+    return half(pts) + half(pts[::-1])
 
 
 def _courtyard_with(fp, ly, pads, body):
     """The part's courtyard encloses its copper: on the side of copper layer ly, the courtyard
     becomes one outline per piece of the union of the courtyard there (or, for a part with none,
-    its extent: pads and graphics, `body`, which is what it is placed by) and the folded pads'
-    copper (approximated outside), holes left out. So a placer keeps other parts off the folded
+    the convex hull of its own pads, `body`: the part's pad field, which a placer keeps others
+    off) and the folded pads' copper (approximated outside), holes left out. So a placer keeps other parts off the folded
     copper as it keeps them off the part (on the board it was fixed copper they kept clear of).
-    One outline, not one more: a closed courtyard shape inside another reads as a hole."""
+    One outline, not one more: a closed courtyard shape inside another reads as a hole. Returns
+    the courtyard items it replaces (the caller removes them, last)."""
     err = fp.GetBoard().GetDesignSettings().m_MaxError
     cyl = pcbnew.F_CrtYd if ly == pcbnew.F_Cu else pcbnew.B_CrtYd
     fp.BuildCourtyardCaches()
     area = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(cyl))
-    if area.OutlineCount() == 0:
+    if area.OutlineCount() == 0 and len(body) >= 3:
         area.NewOutline()
-        for x, y in ((body.GetLeft(), body.GetTop()), (body.GetRight(), body.GetTop()),
-                     (body.GetRight(), body.GetBottom()), (body.GetLeft(), body.GetBottom())):
+        for x, y in body:
             area.Append(x, y)
     for pad in pads:
         cu = pcbnew.SHAPE_POLY_SET()
@@ -420,8 +448,6 @@ def _courtyard_with(fp, ly, pads, body):
         area.BooleanAdd(cu)
     old = [g for g in fp.GraphicalItems() if g.GetLayer() == cyl]
     width = old[0].GetWidth() if old else 0
-    for g in old:
-        fp.Remove(g)
     for i in range(area.OutlineCount()):
         cy = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_POLY)
         cy.SetLayer(cyl)
@@ -431,15 +457,30 @@ def _courtyard_with(fp, ly, pads, body):
         fp.Add(cy)
         cy.thisown = False
         cy.SetUuidDirect(pcbnew.KIID(str(uuid.uuid5(uuid.NAMESPACE_URL, f"courtyard:{fp.m_Uuid.AsString()}:{cyl}:{i}"))))
+    return old
 
 
 def _apply_placement_copper(board):
     """Fold the board's placement copper of one part into its footprint (_placement_copper).
-    Returns (shapes to strip, shapes folded): the caller removes both from the board, last
+    Returns (shapes to strip, shapes folded, remove): remove() takes the folded shapes, the
+    replaced courtyard items and (strip=True) the shapes to strip off the board; call it last
     (after Remove() SWIG returns untyped objects)."""
     drop, fold = _placement_copper(board)
-    folded = [s for fp, touched, shapes in fold for s in _fold_into_footprint(fp, touched, shapes)]
-    return drop, folded
+    by_fp = {}
+    for fp, touched, shapes in fold:
+        by_fp.setdefault(fp.m_Uuid.AsString(), (fp, []))[1].append((touched, shapes))
+    folded, items = [], []
+    for fp, groups in by_fp.values():
+        f, old = _fold_into_footprint(fp, groups)
+        folded += f
+        items += [(fp, g) for g in old]
+
+    def remove(strip=True):
+        for s in (drop if strip else []) + folded:
+            board.Remove(s)
+        for fp, g in items:
+            fp.Remove(g)
+    return drop, folded, remove
 
 
 def fold_placement_copper(src, dst):
@@ -447,9 +488,8 @@ def fold_placement_copper(src, dst):
     footprint as a place input has it (_placement_copper), the rest as it is (the routing, and
     copper joining several parts, which is the human's routing)."""
     board = _load(src, seed=True)
-    _, folded = _apply_placement_copper(board)
-    for s in folded:
-        board.Remove(s)
+    _, folded, remove = _apply_placement_copper(board)
+    remove(strip=False)
     _save(board, dst)
     _out(dict(ok=True, path=dst, folded_copper=len(folded)))
 
@@ -459,10 +499,9 @@ def strip_routing(src, dst, keep_locked, placement_copper=False):
     graphics a place task does (_placement_copper), so a human placement compares with its place
     input."""
     board = _load(src, seed=True)
-    drop, folded = _apply_placement_copper(board) if placement_copper else ([], [])
+    drop, folded, remove = _apply_placement_copper(board) if placement_copper else ([], [], lambda strip=True: None)
     removed = _strip_routing(board, keep_locked)
-    for s in drop + folded:
-        board.Remove(s)
+    remove()
     _save(board, dst)
     _out(dict(ok=True, path=dst, removed=removed, placement_copper=len(drop), folded_copper=len(folded)))
 
@@ -479,7 +518,7 @@ def strip_placement(src, dst):
     the one part they belong to (_placement_copper).
     """
     board = _load(src, seed=True)
-    drop, folded = _apply_placement_copper(board)  # read at the human placement, before anything moves
+    drop, folded, remove = _apply_placement_copper(board)  # read at the human placement, before anything moves
     # Move footprints before removing tracks: after Remove() SWIG returns untyped objects.
     bb = board.GetBoardEdgesBoundingBox()
     x0 = bb.GetRight() + int(10 * NM)
@@ -503,8 +542,7 @@ def strip_placement(src, dst):
         col_w = max(col_w, w)
         moved += 1
     removed = _strip_routing(board, False)
-    for s in drop + folded:
-        board.Remove(s)
+    remove()
     _save(board, dst)
     _out(dict(ok=True, path=dst, removed=removed, moved=moved, placement_copper=len(drop),
               folded_copper=len(folded)))
