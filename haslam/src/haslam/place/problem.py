@@ -158,6 +158,17 @@ def pad_lib_rect(p, custom=False):
     return rect_union([r, hole_lib_rect(p)])
 
 
+def _custom_inside(p, ucy):
+    """A custom pad whose copper (anchor and primitives) lies inside the courtyard polygon ucy (library frame)."""
+    if ucy is None or ucy.is_empty or p.shape != "custom" or getattr(p, "outline", None) is None:
+        return False
+    from .legalize import pad_shape
+    try:
+        return bool(ucy.buffer(1e-6).covers(pad_shape(p)))
+    except Exception:       # noqa: BLE001 - not known to be inside: its box stands
+        return False
+
+
 def hole_lib_rect(p):
     if not p.drill:
         return None
@@ -848,7 +859,12 @@ class Problem:
         # too full (a mechanical lid's body covered a whole interposer)
         cy = polys_lib_rect(fcy) or polys_lib_rect(fp.body)
         pads = fp.pads
-        pad_rects = [pad_lib_rect(p, custom=getattr(self, "custom_pad_copper", False)) for p in pads]
+        # a custom pad's primitives as its box only where no drawn courtyard covers them: inside one, the
+        # courtyard's cover models them (a meander antenna folded into a module, 64 x 41 mm, was one box over the
+        # parts the module's own courtyard leaves room for)
+        custom = getattr(self, "custom_pad_copper", False)
+        ucy = shapely.union_all(fcy) if custom and has_cy else None
+        pad_rects = [pad_lib_rect(p, custom=custom and not _custom_inside(p, ucy)) for p in pads]
         # pads inflated by the clearance they need from other copper (see module docstring)
         infl = []
         # a footprint without a courtyard gets the courtyard excess IPC-7351 would have drawn
@@ -889,12 +905,14 @@ class Problem:
         cy_pieces = []
         if cy is not None and self.is_error("courtyards_overlap"):
             if has_cy:
-                # the cover that leaves free the most of the space its box would block, in the rectangles the
-                # part's occupancy holds besides its pad groups outside the courtyard (beyond, touching pieces
-                # merge back into one box)
+                # the cover that leaves free the most of the space its box would block, of the courtyard and
+                # the pad groups (with their clearance) together, in the rectangles the part's occupancy holds
+                # (beyond, touching pieces merge back into one box): pads reaching 0.1 mm past a module's
+                # courtyard took four of its eight rectangles, and its cover fell back toward its box
                 u = shapely.union_all(fcy)
-                out = sum(1 for r in pad_pieces if not u.covers(box(*r)))
-                cy_pieces = poly_min_cover_rects(u, max(1, MAX_OWN_PIECES - out), self._min_part_area()) or [cy]
+                if not frame:
+                    u = shapely.union_all([u] + [box(*r) for r in pad_pieces])
+                cy_pieces = poly_min_cover_rects(u, MAX_OWN_PIECES, self._min_part_area()) or [cy]
             else:
                 cy_pieces = [cy]
         cu = shapely.union_all([box(*c) for c in cy_pieces]) if len(cy_pieces) > 1 else None
