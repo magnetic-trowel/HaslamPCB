@@ -1777,15 +1777,17 @@ def unpowered_loads(pl, V, info):
     energy). Two ways a balanced solve puts one there: its supply pad shares no piece of the network (copper and
     lumped parts) with its source's pads, so its current returns through parts off its rail only; or it shares one
     through parts whose resistance at the load's current drops more than the rail's voltage (a rail piece cut off its
-    source and tied to the rest only through a divider or a pull-down)."""
+    source and tied to the rest only through a divider or a pull-down). A regulator whose input is so starved takes
+    the loads of the rails it feeds with it (dj-bauer dac-pcb: an LDO's and a ferrite's input on the cut +3.3V
+    piece)."""
     net = info["net"]
 
     def comp(ts):
         return {int(net.comp[net.term_node[t]]) for t in ts if t in net.term_node}
-    out = []
-    for ld in pl.loads:
+
+    def starved(ld):
         if pl.feeds.get(ld["rail"]) is None:
-            continue
+            return False
         src_r, src_g = _load_sources(pl, ld)
         f = pl.feeds[ld["rail"]]
         if not src_r and f["kind"] == "cell" and f["cell"].get("ind"):
@@ -1794,23 +1796,34 @@ def unpowered_loads(pl, V, info):
             src_r = [f"{f['cell']['ind']}.{n}" for n, nt, _, _ in pl.pads.get(f["cell"]["ind"], []) if nt == ld["rail"]]
         cs, cr = comp(ld["sup"]), comp(src_r)
         if not cs or not cr:
-            continue
+            return False
         if not cs & cr:
-            out.append(ld)
-            continue
+            return True
         # potentials compare within one piece only (each is grounded at a node of its own): a source whose pads lie
         # in several pieces (joined off the board, joined_pieces) is read at those in the load's
         vs, vl = _mean(V, [t for t in src_r if comp([t]) & cs]), _mean(V, ld["sup"])
         if vs is None or vl is None:
-            continue
+            return False
         dv = vs - vl
         cg = comp(ld["gnd"])
         gs, gl = _mean(V, [t for t in src_g if comp([t]) & cg]), _mean(V, ld["gnd"])
         if gs is not None and gl is not None:
             dv += gl - gs
-        if dv * _sign(pl, ld["rail"]) >= load_volts(pl, ld):
-            out.append(ld)
-    return out
+        return dv * _sign(pl, ld["rail"]) >= load_volts(pl, ld)
+
+    # regulators as loads on their input rail: one starved there feeds nothing
+    cut = set()
+    for r, f in pl.feeds.items():
+        if f.get("flow_external"):
+            continue
+        if f["kind"] == "cell":
+            c = f["cell"]
+            rin, inp = c.get("vin"), [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == c.get("vin")]
+        else:
+            rin, inp = f.get("rin"), list(f.get("inp") or [])
+        if rin and inp and starved(dict(ref=f.get("ref"), rail=rin, sup=inp, gnd=list(f.get("gnd") or []))):
+            cut.add(r)
+    return [ld for ld in pl.loads if set(_chain(pl, ld["rail"])) & cut or starved(ld)]
 
 
 def observe(pl, cv, V, info, tracks=None):

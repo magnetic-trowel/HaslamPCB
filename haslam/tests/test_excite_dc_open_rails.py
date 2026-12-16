@@ -169,7 +169,7 @@ def test_unpowered_loads_reads_a_synchronous_bucks_rail_at_its_inductor():
     0.1 A drove a cut-off piece of it 1.4 kV below the inductor. The inductor's pad on the rail is the source's."""
     from haslam.excite import dc as DC
     dcp, _ = _plan()
-    dcp.feeds["3V3"] = dict(kind="cell", cell=dict(rect=None, ctrl="U9", ind="L9", cls="buck", top="buck"), gnd=[])
+    dcp.feeds["3V3"] = dict(kind="cell", cell=dict(rect=None, ctrl="U9", ind="L9", vin="VIN", cls="buck", top="buck"), gnd=[])
     dcp.volts = {"3V3": 3.3, "1V8": 1.8}
     dcp.pads = {"U9": [("1", "VIN", "", ""), ("2", "SW", "", ""), ("3", "GND", "", "")],
                 "L9": [("1", "SW", "", ""), ("2", "3V3", "", "")]}
@@ -178,3 +178,17 @@ def test_unpowered_loads_reads_a_synchronous_bucks_rail_at_its_inductor():
     V = {"L9.2": 0.0, "U9.3": 0.0, "U1.1": -0.1, "U1.2": 0.0, "U3.8": -1399.0, "U3.1": 0.0, "U5.1": 0.0, "U5.2": 0.0,
          "U6.1": 0.0, "U6.2": 0.0}
     assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U3"]
+
+
+def test_a_regulator_whose_input_has_no_forward_voltage_takes_its_rails_loads_with_it():
+    """dj-bauer dac-pcb: after the +3.3V loads on the cut piece were left out, LDO and ferrite inputs on that piece
+    still drew their rails' current through the divider (66 W). U5's input sits 600 V below 3V3's source: U6, on the
+    1V8 rail U5 feeds, is left out; U1 and U3, read at the source, stay."""
+    from haslam.excite import dc as DC
+    dcp, _ = _plan()
+    dcp.volts, dcp.pads = {"3V3": 3.3, "1V8": 1.8}, {}
+    pc = {"J1.1": 0, "J1.2": 0, "U1.1": 0, "U1.2": 0, "U3.8": 0, "U3.1": 0, "U5.1": 0, "U5.2": 0, "U6.1": 0, "U6.2": 0}
+    info = dict(net=NS(term_node={t: k for k, t in enumerate(pc)}, comp=list(pc.values())))
+    V = {t: 0.0 for t in pc}
+    V["U5.1"] = -600.0
+    assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U6"]
