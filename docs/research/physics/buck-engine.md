@@ -585,6 +585,30 @@ python -B map5.py --candidate candidate.png
 
 M5 stays open for measured switching and magnetic loss, complex capacitor and mounting behavior, temperature-dependent bias data, actual contacts, boundary calibration and rating checks. No physical feasibility or temperature limit is inferred.
 
+### M5 reviewed evidence
+
+The [review adapter](../../../tools/research/buck/review5.py) connects five [intake](#initial-llm-request) tables to the reference buck. Use the current study digest. Earlier replies from before the model identifier was added require a new request. The LLM supplies data and citations. A separate review selects evidence for a simulation. Keep the review outside the LLM reply.
+
+```sh
+python -B study.py --intake > request.json
+python -B review5.py --answers reply.json > review.json
+# After checking the original sources and selecting applicable tables in review.json
+python -B review5.py --answers reply.json --review review.json --level final > result.json
+```
+
+Each eligible vendor or measured answer starts with `apply` set to false. Check part identity, test conditions, units, uncertainty and coverage against the source before setting it true. Digests detect changes to the study or selected records. They cannot establish authenticity or reviewer identity. Unknowns and assumptions cannot be selected. A changed reference BOM, empty approval set, edited answer, duplicate or incomplete Cartesian grid, or out-of-domain lookup fails the run. The report names used sources, supplied but unused answers and remaining defaults. Other intake topics remain pending. No field in this workflow grants hardware approval.
+
+| Request | Use in the coupled solution |
+|---|---|
+| channels | Typical high and low channel resistances at 5 V drive interpolated at junction temperature and mean load current |
+| L1.bias | Incremental H versus winding temperature and current. Recover zero-bias L and integrate a new normalized flux curve at each thermal step |
+| L1.loss | DCR, additional AC winding watts and core watts versus winding temperature, mean current, peak-to-peak ripple and switching frequency |
+| C1.bias, C6.bias | Per-device effective F at line or output bias and local bank temperature. Apply pair multiplicity once and retain the 100 nF input bypass |
+
+Use multilinear interpolation within complete grids. Bias sweeps use one test frequency and one capacitor stimulus. The reviewer must establish their applicability. The capacitor ESR assumptions remain in effect. For magnetic losses iterate a series resistance equal to DCR plus additional watts divided by mean squared winding current. Recompute ripple and electrical power each time. Split the converged loss into DC winding, AC winding and core heat at one thermal node. This approximates cycle energy and does not reproduce hysteresis waveforms.
+
+[Synthetic tests](../../../tools/research/buck/test_review5.py) exercise five generated tables, interpolation, SI conversion, digest checks, power closure and both thermal starts at all three lines. They establish numerical behavior only. M5 still needs measurements before claiming physical accuracy.
+
 ## M6. Exhaustive optimization control
 
 Use the same board outline, footprint library, fill rules, harness and BOM accounting on every candidate. Start with four legal input capacitor sites, each empty or populated by one of two approved parts. Cross the 81 populations with two feed/return layouts. Keep every candidate ID including the all-empty cases and record invalidity explicitly.

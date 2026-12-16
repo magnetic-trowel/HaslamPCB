@@ -7,6 +7,20 @@ import math
 
 VERSION = "haslam.buck-intake/1"
 
+# Keep the input contract available without the numerical dependencies.
+M5_TABLES = {
+    'channels': (('junction_C','current_A'),('high_ohm','low_ohm'),
+                 'Use typical values at 5 V drive. Cover the full-load DC current.'),
+    'L1.bias': (('temperature_C','current_A'),('incremental_H',),
+                'One positive test frequency. Include zero through at least the expected peak current.'),
+    'L1.loss': (('temperature_C','dc_A','ripple_App','Hz'),('dcr_ohm','ac_W','core_W'),
+                'Cover 500 kHz and full-load current. Exclude DC winding loss from ac_W.'),
+    'C1.bias': (('temperature_C','bias_V'),('effective_F',),
+                'Cover input line voltages. One positive test frequency and AC amplitude per table.'),
+    'C6.bias': (('temperature_C','bias_V'),('effective_F',),
+                'Cover output voltage. One positive test frequency and AC amplitude per table.')
+}
+
 
 def read_json(stream):
     def unique(pairs):
@@ -186,6 +200,10 @@ def intake(study,reply=None):
     pending,review = [],[]
     for q in requests:
         k = q['id']
+        if k in M5_TABLES and study.get('intake',{}).get('model')=='buck-332-M5':
+            axes,values,note = M5_TABLES[k]
+            q['review_table'] = dict(axes=list(axes),values=list(values),conditions=note,
+                grid='Supply every combination once. Cover cold and hot iterations starting at 25 and 120 C. Report gaps rather than extrapolating.')
         if k in answers:
             validate(q,answers[k])
             if answers[k]['kind'] not in ('unknown','assumed'):

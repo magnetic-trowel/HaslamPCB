@@ -30,6 +30,17 @@ class Biased(Model):
     saturation = np.array([[0.,1.],[2.1,.9],[3.2,.8],[4.4,.7]])
     saturation.flags.writeable = False
 
+    def __init__(self,*args,curve=None,**kwargs):
+        super().__init__(*args,**kwargs)
+        if curve is not None:
+            table = np.array(curve,dtype=float,copy=True)
+            if (table.ndim!=2 or table.shape[1]!=2 or len(table)<2 or
+                    not np.isfinite(table).all() or tuple(table[0])!=(0.,1.) or
+                    np.any(np.diff(table[:,0])<=0) or np.any(table[:,1]<=0)):
+                raise ValueError("invalid normalized incremental inductance")
+            table.flags.writeable = False
+            object.__setattr__(self,'saturation',table)
+
     def differential_nH(self,current):
         i,l = self.saturation.T
         if not abs(current)<=i[-1]:
