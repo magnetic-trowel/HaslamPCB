@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics and loaded broadband response. Physical measurements remain open.
+2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response and [lossy laminate builds](#m8b-lossy-laminate-builds). Physical measurements remain open.
 
 ## First deliverable and boundaries
 
@@ -1075,6 +1075,34 @@ Use 40 samples spaced 0.5 GHz from 0.5 to 20 GHz. Require absolute change below 
 | Distributed | 19 GHz | 19.5 GHz | 0.00287 |
 
 These are coupon-specific results. The comparison excludes dielectric and copper losses, vias, slots, asymmetry and switching devices. It leaves the buck solver's production limits unchanged. More geometries and physical measurements remain necessary.
+
+### M8b lossy laminate builds
+
+Run `python -B build8.py build-trial` with the openEMS environment above. Add `--replay` to use saved XML and traces while recalculating the field models. Run `python -B stack8.py build-trial/boards` with the KiCad environment to emit and reopen the [review boards](../../../tools/research/buck/stack8.py). Use a fresh board directory. The [comparison](../../../tools/research/buck/build8.py) and KiCad files share nominal build definitions. KiCad stores the 1 GHz table entries. The solver uses a dispersive fit. These coupons are separate from the M8a blind set.
+
+| Build | Nominal construction | Core | Copper per side | Total | Dk / Df at 1 GHz |
+|---|---|---:|---:|---:|---:|
+| fr | FR408HR 3×1652, 45% resin | 406 µm | 18 µm | 442 µm | 3.91 / 0.008 |
+| hr | 370HR 2×7628, 46% resin | 406 µm | 35 µm | 476 µm | 4.28 / 0.018 |
+| thin | 370HR 2×1652, 51% resin | 305 µm | 35 µm | 375 µm | 4.17 / 0.019 |
+
+Use the core rows in Isola’s [FR408HR table, revision H](https://www.isola-group.com/wp-content/uploads/data-sheets/fr408hr-laminate-and-prepreg__Dk_Df_Tables.pdf) and [370HR table, revision I](https://www.isola-group.com/wp-content/uploads/data-sheets/370hr-laminate-prepreg__Dk_Df_Tables.pdf). Copper thickness is an experiment choice. Each comparison changes multiple properties. Fit nonnegative Debye strengths to complex permittivity at 0.1, 0.5, 1, 2, 5 and 10 GHz. The maximum relative discrepancies from the input tables are 0.785% for Dk and 6.57% for Df. Only compare the 20 samples from 0.5 through 10 GHz. The fit has no measured support above that band.
+
+Each board has a 10 × 6 mm core with 4 × 0.6 mm centered broadside electrodes. openEMS uses finite conducting sheets with smooth copper resistivity 1.72 × 10⁻⁸ Ω m and a finite Debye core in air. Keep 150 Ω vertical ports at the electrode ends. Review boards have exposed pads and no modeled launch hardware. They passed KiCad DRC and dimensional checks. Confirm the actual finished copper, dielectric, roughness, weave, mask, surface finish and fixture before correlating hardware. The fixture model excludes those process details, vias and connector parasitics.
+
+The reduced model uses a laterally infinite slab, linearizing sheet capacitance at the mean real permittivity with a ±0.15 stencil. The admittance includes dielectric conductance. Use the lossless plate and end limits from the magnetic model and add the excess copper impedance of a 1 mm local magnetic section scaled by length. Resolve skin and proximity effects using the defined foil thickness. The magnetic section uses the free-space kernel. Distributed propagation enters through the complex series impedance and shunt admittance. The lumped π and distributed predictions share these elements.
+
+Two meshes per build use nominal central steps of 66.7 and 50 µm with cell counts rounded to hit the electrodes. A larger air margin, doubled duration and separate ideal-metal and lossless-dielectric controls use the coarser hr mesh. Compare the lossless core only at 1 GHz where its real permittivity matches. At that frequency removing copper loss changes insertion loss by 0.00231 dB and removing dielectric loss changes it by 0.02325 dB. These differences include mismatch. All ten runs reached their step limits. Treat the hr boundary and duration changes as shared sensitivity allowances. They do not bound the other builds. Apply the preceding scattering and phase criteria, plus separate 1% capacitance and 10% resistance sensitivity checks.
+
+| Build | Lumped π through | Distributed through | Max distributed S error | Max phase error | Max insertion loss difference |
+|---|---:|---:|---:|---:|---:|
+| fr | 3 GHz | 10 GHz | 0.03141 | 1.692° | 0.159 dB |
+| hr | 3 GHz | 10 GHz | 0.03203 | 1.814° | 0.175 dB |
+| thin | 3 GHz | 10 GHz | 0.03094 | 1.513° | 0.223 dB |
+
+The first exploratory 100 µm FR408HR sweep to 20 GHz exceeded the 0.02 receiver reflection gate. The reported suite uses the two finer meshes and only the material data band. Mesh refinement changed complex S by at most 0.00961. Enlarging the air margin changed S by less than 0.000001 and doubling duration by 0.000406. Changing the panel grid from 24 × 8 to 36 × 12 changed complex capacitance by at most 0.64%. Copper resistance changed by up to 3.82% between 32 × 28 and 36 × 32 cross sections and 4.89% for 0.7 versus 1 mm local sections at 28 × 24.
+
+The [signed sweep](buck-m8b-materials.csv) includes separate complex predicted and openEMS coefficients, model R, G and C, mesh differences, total allowances and individual sample decisions. The intervals above end at the first failing sample. A pass at 10 GHz means the sweep ended there. This comparison does not qualify loss partition, thermal accuracy or general PCB bandwidth. Production limits are unchanged.
 
 ## M9. Adoption and experiment protocol
 

@@ -19,8 +19,9 @@ def axis(half,step,margin):
     return np.r_[-np.array(x[:0:-1]),x]
 
 
-def write(path,step=.1,margin=4.,duration=210):
+def write(path,step=.1,margin=4.,duration=210,build=None):
     offset,resistance,width = 2.,150.,.6
+    h = .2 if build is None else build.core_mm/2
     doc = ET.Element('openEMS')
     child = ET.SubElement
     fd = child(doc,'FDTD',NumberOfTimesteps=str(round(duration/step)),endCriteria='1e-6',f_max='3e10')
@@ -28,8 +29,13 @@ def write(path,step=.1,margin=4.,duration=210):
     child(fd,'BoundaryCond',**{a+b:'PML_8' for a in 'xyz' for b in ('min','max')})
     cs = child(doc,'ContinuousStructure',CoordSystem='0')
     grid = child(cs,'RectilinearGrid',DeltaUnit='0.001',CoordSystem='0')
-    for name,half in zip('XYZ',(2.,.3,.2)):
-        child(grid,name+'Lines').text = ','.join(f'{v:.10g}' for v in axis(half,step,margin))
+    for name,half in zip('XYZ',(2.,.3,h)):
+        lines = axis(half,step,margin)
+        if build is not None and name!='Z':
+            i = np.argmin(abs(lines-(5. if name=='X' else 3.)))
+            lines[i] = 5. if name=='X' else 3.
+            lines[-i-1] = -lines[i]
+        child(grid,name+'Lines').text = ','.join(f'{v:.10g}' for v in lines)
     props = child(cs,'Properties')
     def box(tag,name,p,q,**kw):
         item = child(props,tag,Name=name,**kw)
@@ -37,14 +43,21 @@ def write(path,step=.1,margin=4.,duration=210):
         for i,xyz in enumerate((p,q),1):
             child(shape,'P'+str(i),**dict(zip('XYZ',map(str,xyz))))
         return item
-    for k,z in enumerate((-.2,.2)):
-        box('Metal',f'plate{k}',(-2.,-.3,z),(2.,.3,z))
+    if build is not None:
+        properties = build.properties()
+        tag = 'DebyeMaterial' if 'EpsilonDelta_1' in properties else 'Material'
+        core = box(tag,'core',(-5.,-3.,-h),(5.,3.,h))
+        core.find('Primitives/Box').set('Priority','1')
+        child(core,'Property',**properties)
+    for k,z in enumerate((-h,h)):
+        metal = ('Metal',{}) if build is None else build.metal()
+        box(metal[0],f'plate{k}',(-2.,-.3,z),(2.,.3,z),**metal[1])
     for k,x in enumerate((-offset,offset)):
-        p,q = (x,-width/2,-.2),(x,width/2,.2)
+        p,q = (x,-width/2,-h),(x,width/2,h)
         box('LumpedElement',f'load{k}',p,q,Direction='2',Caps='1',R=str(resistance))
         if k==0:
             box('Excitation','drive',p,q,Type='0',Excite='0,0,-1')
-        box('ProbeBox',f'v{k}',(x,0,-.2),(x,0,.2),Type='0',Weight='-1')
+        box('ProbeBox',f'v{k}',(x,0,-h),(x,0,h),Type='0',Weight='-1')
         box('ProbeBox',f'i{k}',(x,-width/2,0),(x,width/2,0),Type='1',Weight='1',NormDir='2')
     ET.ElementTree(doc).write(path,encoding='utf-8',xml_declaration=True)
 
@@ -110,7 +123,7 @@ def phasor(path,stop,f=F):
     return dt[0]*(np.exp(-2j*np.pi*np.outer(f,t)) @ y)
 
 
-def extract(root):
+def extract(root,f=F):
     log = (root/'solver.log').read_text()
     if ('Time for ' not in log or 'FDTD cells' not in log or
             any('warning' in line.lower() and 'Max. number of timesteps' not in line
@@ -119,15 +132,15 @@ def extract(root):
     import re
     steps = int(re.search(r'Time for (\d+) iterations',log)[1])
     stop = steps*float(re.search(r'FDTD timestep is: (\S+)',log)[1])
-    v,i,w,j = (phasor(root/p,stop) for p in ('v0','i0','v1','i1'))
+    v,i,w,j = (phasor(root/p,stop,f) for p in ('v0','i0','v1','i1'))
     if min(abs(v+Z0*i))<.01*max(abs(v+Z0*i)):
         raise ArithmeticError('insufficient incident spectrum')
     # Normalize both ports by resolving symmetry channels. The second
     # physical resistor is not assumed perfectly matched on the Yee mesh.
     even,odd = (i+j)/(v+w),(i-j)/(v-w)
     S = scattering(even,odd)
-    cap = even/(1j*np.pi*F)
-    ind = 1/(odd*1j*np.pi*F)
+    cap = even/(1j*np.pi*f)
+    ind = 1/(odd*1j*np.pi*f)
     mismatch = np.max(abs((w+Z0*j)/(w-Z0*j)))
     if (not np.isfinite([even,odd,cap,ind]).all() or not mismatch<.02
             or np.max(np.sum(abs(S)**2,axis=1))>1.005):
