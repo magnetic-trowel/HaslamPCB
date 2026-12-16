@@ -28,7 +28,7 @@ def test_gate_reuses_only_unchanged_input(tmp_path, monkeypatch):
     gate = electrical.Gate(path)
     calls = []
 
-    def measure(board, seconds):
+    def measure(board, seconds, copper_from=None):
         calls.append(board)
         if seconds <= 0:
             raise TimeoutError()
@@ -128,7 +128,7 @@ def test_an_electrical_check_that_cannot_run_does_not_reject(tmp_path, monkeypat
     gate = electrical.Gate(tmp_path / "b.kicad_pcb")
     assert gate.enabled
 
-    def boom(board, seconds):
+    def boom(board, seconds, copper_from=None):
         raise TimeoutError("no electrical verification budget")
 
     monkeypatch.setattr(gate, "measure", boom)
@@ -183,3 +183,21 @@ def test_lastmile_is_opt_in(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_last_mile", lambda *a: pytest.fail("lastmile ran without --lastmile"))
     cli.bridge_finish(a, NS(), None, None, None, {}, judge(out))
     assert calls == ["close", "full"]
+
+
+def test_the_candidate_is_judged_with_the_originals_current_estimates(tmp_path, monkeypatch):
+    """Estimated currents and their confidence read copper (net_current's copper tier): the candidate is checked
+    with the original's copper, so widening a net cannot turn its warn into a new failure."""
+    path = tmp_path / "board.kicad_pcb"
+    path.write_text("one")
+    (tmp_path / "netlist.json").write_text('{"nets":[]}')
+    gate = electrical.Gate(path)
+    seen = []
+
+    def measure(board, seconds, copper_from=None):
+        seen.append((board, copper_from))
+        return dict(nets={"A"}, fail=[])
+
+    monkeypatch.setattr(gate, "measure", measure)
+    assert gate.check(path, "candidate")["accepted"]
+    assert seen == [(path, None), ("candidate", path)]
