@@ -343,15 +343,20 @@ def _fold_into_footprint(fp, groups):
     opening, as the graphic had none), custom-shaped: the shapes and the touched pad's own copper
     as primitives (one polygon, as KiCad requires of a custom pad), anchored on a circle inside
     the touched pad's own copper (its smaller side, at its shape centre), so the
-    footprint's copper is the same as before and the shapes move and turn with the part; the
-    courtyard on that side grows to enclose them (_courtyard_with). The pad
+    footprint's copper is the same as before and the shapes move and turn with the part; where the
+    part draws a courtyard on that side, it grows to enclose them (_courtyard_with). A part that
+    draws none keeps none: a placer models it by its body and pads, the folded pad included, as
+    it did before (inventing a courtyard there would drop the courtyard excess a placer gives a
+    part without one, and pack neighbours closer to its pads). The pad
     takes the first shape's uuid (the shapes leave the board), so every preparation of the
     board gives the same file. groups: [(touched pads, shapes)] of this footprint. Returns (the
     shapes folded, the footprint's replaced courtyard items): the caller removes both, last; a
     layer no SMD pad can be on (inner) or with no touched pad whose copper holds the anchor
     keeps its shapes on the board."""
     folded, new_pads = [], []
-    body = _pad_hull(fp)  # before any fold
+    fp.BuildCourtyardCaches()  # before any fold: the sides whose courtyard the part draws
+    drawn = {ly for ly in (pcbnew.F_Cu, pcbnew.B_Cu)
+             if fp.GetCourtyard(pcbnew.F_CrtYd if ly == pcbnew.F_Cu else pcbnew.B_CrtYd).OutlineCount()}
     for (touched, shapes), ly in ((g, ly) for g in groups for ly in (pcbnew.F_Cu, pcbnew.B_Cu)):
         on = [s for s in shapes if s.IsOnLayer(ly)]
         host = next((p for p in touched if p.IsOnLayer(ly) and p.GetShape(ly) in (
@@ -396,41 +401,15 @@ def _fold_into_footprint(fp, groups):
         folded += on
         new_pads.append((ly, pad))
     old = []
-    for ly in sorted({ly for ly, _ in new_pads}):
-        old += _courtyard_with(fp, ly, [p for l, p in new_pads if l == ly], body)
+    for ly in sorted({ly for ly, _ in new_pads} & drawn):
+        old += _courtyard_with(fp, ly, [p for l, p in new_pads if l == ly])
     return folded, old
 
 
-def _pad_hull(fp):
-    """Convex hull [(x, y)] of a footprint's pads' copper (all copper layers), board frame."""
-    err = fp.GetBoard().GetDesignSettings().m_MaxError
-    pts = set()
-    for p in fp.Pads():
-        for ly in p.GetLayerSet().CuStack():
-            q = pcbnew.SHAPE_POLY_SET()
-            p.TransformShapeToPolygon(q, ly, 0, err, pcbnew.ERROR_OUTSIDE)
-            for i in range(q.OutlineCount()):
-                o = q.Outline(i)
-                pts.update((o.CPoint(k).x, o.CPoint(k).y) for k in range(o.PointCount()))
-    pts = sorted(pts)
-    if len(pts) < 3:
-        return pts
-
-    def half(seq):
-        h = []
-        for p in seq:
-            while len(h) >= 2 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0:
-                h.pop()
-            h.append(p)
-        return h[:-1]
-    return half(pts) + half(pts[::-1])
-
-
-def _courtyard_with(fp, ly, pads, body):
+def _courtyard_with(fp, ly, pads):
     """The part's courtyard encloses its copper: on the side of copper layer ly, the courtyard
-    becomes one outline per piece of the union of the courtyard there (or, for a part with none,
-    the convex hull of its own pads, `body`: the part's pad field, which a placer keeps others
-    off) and the folded pads' copper (approximated outside), holes left out. So a placer keeps other parts off the folded
+    becomes one outline per piece of the union of the courtyard drawn there and the folded pads'
+    copper (approximated outside), holes left out. So a placer keeps other parts off the folded
     copper as it keeps them off the part (on the board it was fixed copper they kept clear of).
     One outline, not one more: a closed courtyard shape inside another reads as a hole. Returns
     the courtyard items it replaces (the caller removes them, last)."""
@@ -438,10 +417,6 @@ def _courtyard_with(fp, ly, pads, body):
     cyl = pcbnew.F_CrtYd if ly == pcbnew.F_Cu else pcbnew.B_CrtYd
     fp.BuildCourtyardCaches()
     area = pcbnew.SHAPE_POLY_SET(fp.GetCourtyard(cyl))
-    if area.OutlineCount() == 0 and len(body) >= 3:
-        area.NewOutline()
-        for x, y in body:
-            area.Append(x, y)
     for pad in pads:
         cu = pcbnew.SHAPE_POLY_SET()
         pad.TransformShapeToPolygon(cu, ly, 0, err, pcbnew.ERROR_OUTSIDE)

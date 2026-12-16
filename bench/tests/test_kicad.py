@@ -386,17 +386,21 @@ def _pad_of(tmp_path, board, uuid_):
 
 
 @needs_kicad
-@pytest.mark.parametrize("lock,dropped", [(None, 3), ("R2", 0)])
-def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock, dropped):
+@pytest.mark.parametrize("lock,dropped,courtyard", [(None, 3, True), ("R2", 0, True), (None, 3, False)])
+def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock, dropped, courtyard):
     """Task spec 12: net-carrying copper graphics joining pads of two or more footprints the task
     moves are routing of the human placement and leave with it (left behind, a converter's
     switch-node polygon stays where the human put the converter, unreachable from its pads).
     Copper touching one moved footprint alone (an antenna) becomes a pad of that footprint, so it
     moves with the part. A group touching a footprint that stays (locked) and a plate touching no
     pad stay on the board; strip-routing --placement-copper (the round trip's human placement)
-    does the same."""
+    does the same. A part that draws no courtyard keeps none (a placer models it by its body and
+    pads, with the courtyard excess it gives such a part)."""
     src = tmp_path / "src.kicad_pcb"
-    src.write_text(_with_copper(FIXTURE.read_text(), lock))
+    text = FIXTURE.read_text()
+    if not courtyard:
+        text = "".join(ln for ln in text.splitlines(keepends=True) if '(layer "F.CrtYd")' not in ln)
+    src.write_text(_with_copper(text, lock))
     path = {u for *_, u in _N1_PATH}
     ant = _N1_ANTENNA[2]
     for op, flags in (("strip-placement", ()), ("strip-routing", ("--placement-copper",))):
@@ -415,6 +419,9 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
         # R1 at (110, 105) in the human placement, staged off-board by strip-placement: either way
         # the antenna starts 5 mm left of R1, as drawn: it moved with the part
         assert pad["box"][0] == pytest.approx(-5, abs=1e-3) and pad["rot"] == 0, pad
+        if not courtyard:
+            assert pad["cy_outlines"] == 0, pad
+            continue
         # R1's courtyard (-1.5..1.5 mm, drawn 0.05 mm wide) grew to enclose the antenna, as one outline
         assert pad["cy_outlines"] == 1 and pad["cy_left"] == pytest.approx(-5, abs=0.05 + 1e-3), pad
         assert pad["cy_right"] == pytest.approx(1.5, abs=0.05 + 1e-3), pad
