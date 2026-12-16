@@ -116,8 +116,13 @@ class Fixture:
             names = tuple(NAMES[i] for i in active[:-1])
             links = [self.board.junctions[i] for i in active[:-1]]
             assembly = self.a if len(mask)==4 else populate(self.a[1][0],active,self.cache)
-            base = prism_sources(assembly,3)
-            self.thermal = Thermal(self.board.m,[.382],h=self.board.h,junctions=links)
+            if getattr(self,'incremental',False) and len(mask)==4:
+                from diffusion import cycle_field
+                base = prism_sources(assembly,3,solver=cycle_field)
+                self.thermal = self.board
+            else:
+                base = prism_sources(assembly,3)
+                self.thermal = Thermal(self.board.m,[.382],h=self.board.h,junctions=links)
             self.assembly,self.base = assembly,base
             self.names,self.active,self.mask = names,active,mask
         self.provider = terminals(pop)

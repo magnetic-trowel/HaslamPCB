@@ -241,7 +241,7 @@ def solve(b,field,step=.2,seed=None,*,history=None):
         return _shoot(b,field,step,None,history)
 
 
-def _shoot(b,field,step,seed,history):
+def _shoot(b,field,step,seed,history,*,tol=2e-7):
     if not np.isfinite(step) or step<=0 or field.R.shape!=(len(field.R),)*2:
         raise ValueError("expected positive step and square port matrix")
     from integrals import reserve
@@ -292,7 +292,7 @@ def _shoot(b,field,step,seed,history):
             history['J'] = J[block]
     r,data = residual(x,step,rec)
     for _ in range(20):
-        if max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:
+        if max(abs(r))<tol and abs(data[6])<1e-4 and data[7]>0:
             break
         dx = np.linalg.solve(J,-r)
         dx[ports-2] = dx[ports-1]-dx[ports-3]

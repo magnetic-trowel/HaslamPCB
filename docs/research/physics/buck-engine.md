@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. M8 has not started.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. M8 has not started.
 
 ## First deliverable and boundaries
 
@@ -975,6 +975,31 @@ The smooth derivative tests passed the 1% criterion at the starting board with 0
 The comparison fixes board evaluations. AC probes add field work. Coordinate search won this trial. The separate four-board topology check produced the lowest score, 55.9485 for g021. Its doubled bottom return used four vias and yielded 356.97 mW, 89.87 °C and 61.40 mV worst pickup. The two-via starting board g000 gave 371.34 mW, 90.87 °C and 61.93 mV. These synthetic values support retaining discrete routing alternatives. They do not demonstrate global optimality or hardware performance.
 
 For serial replay of the default ledger run `python -B verify7.py trial --serial`. Across g000, g019 and g021 after kernel warmup the nine paired fine-mesh corners had median screen time 0.257 s and median subsequent full time 5.094 s. Their full metrics and temperatures reproduced exactly. Setup took 1.04–2.59 s per board. These medians exclude setup, KiCad, derivative work and search overhead. Do not use the interrupted search wall clock as a benchmark. Keep M8 separate until physical coupons, calibrated models and the validation protocol are ready.
+
+## M7.5. Joint sizing and switching sensitivity
+
+Before physical qualification, vary the return route, via position, bottom width, rail width, feed width and C4 position together. Keep the M7 BAAA population, board outline, connector model and cost weights. The [finite neighborhood](../../../tools/research/buck/optimize75.py) has two repeat controls and eleven proposals. Eight additional boards repeat four designs with the same differential pair translated +0.8 or −1.2 mm. Compare designs within a fixed host. Take componentwise maxima across hosts only for the four repeated designs.
+
+The [switching adjoint](../../../tools/research/buck/shoot75.py) eliminates a redundant output current by KCL. It differences one period with respect to initial state and duty, includes mean output regulation and solves the transposed system for onboard loss and peak-to-peak victim voltage. A candidate field uses aligned relaxation coordinates and one residual correction. A mode count change triggers a fresh periodic solve, as happened on the front-only return. The proposal uses 15 V, a 0.90 mm mesh, frozen component temperatures and mean copper temperature. It omits the temperature objective. It can order work but cannot exclude candidates.
+
+Differencing across an integer time subdivision spoiled the original 0.2 ns sensitivity test. Use 0.19973 ns for proposals, check each interval's subdivision count and shrink duty probes or reject a changed grid. The screen and full controls retain their existing time steps. Independent periodic re-solves on the anchor used two perturbation scales for each of R, L, relaxation times and modal factors. Maximum scaled disagreement was below 0.005% with a denominator floor of 0.0001 times the base objective. This checks local electrical derivatives at frozen temperatures. Geometry changes, active peak changes and thermal feedback still need direct controls.
+
+### M7.5 numerical evidence
+
+The [ledger](buck-m75.csv) records 21 saved boards. All passed a second KiCad DRC without violations or disconnected items. The full monolithic 0.65 mm controls covered 11, 13 and 15 V. Independent reconstruction of constraints and objectives and all-pairs dominance agreed with the full rankings. Maximum incremental composed screen discrepancy across 63 cases was 0.468% in period metrics and 0.00352 K in device temperatures. Screen and full fronts agreed by ID on all three hosts, with 8 of 13 nominal and 3 of 4 each at the other distances. Seven nominal IDs were certain under the paired screen/full intervals. Retain double for review. These intervals omit mesh convergence and component uncertainty.
+
+| Nominal layout | Loss (mW) | Peak (°C) | Pickup (mV pp) | Vias |
+|---|---:|---:|---:|---:|
+| M7 g021 repeat | 356.97 | 89.87 | 61.40 | 4 |
+| Balanced | 347.25 | 89.19 | 60.84 | 2 |
+| Quiet | 350.17 | 89.57 | 57.07 | 2 |
+| Power | 343.14 | 88.75 | 69.81 | 2 |
+
+Balanced uses C4 x = 7.75 mm, feed width 0.56 mm, via x = 1.00 mm, 1.15 mm lower return and 0.78 mm rails with parallel returns. It beat the incumbent on every objective at all three placements. Moving the pair closer raised its pickup to 118.93 mV pp. Quiet, balanced and power remain on the worst-host front. The combined nominal full front retains g007, g009 and g019 from M7 alongside all eight new nominal front members.
+
+The proposal ranked power first, which the exhaustive control confirmed with score 54.4096. Ordering took 12.10 s including setup under concurrent load. No search wall-time advantage is established. In a separate serial paired benchmark excluding the unchanged warmup board, five geometry changes took 8.72 s fresh versus 4.44 s incremental for setup and 11.86 s versus 7.57 s including all three screen voltages. Reuse matches prism interactions and thermal overlaps, reuses identical thermal systems and uses the cycle-space field solve. Relative metric differences against fresh screens stayed below 0.00019% and temperatures within 0.00009 K. Timings exclude KiCad, proposal generation and full confirmation.
+
+From the buck tools directory run `python -B optimize75.py trial75 --archive control.zip` with the M7 dependencies. Use `--replay` with an unpacked trial to repeat DRC, binding and ranking checks on stored solver outputs. The earlier M7 ledger supplies historical objectives. Results are finite synthetic coupon comparisons. Physical performance and global optimality remain unverified.
 
 ## M8. Physical qualification
 

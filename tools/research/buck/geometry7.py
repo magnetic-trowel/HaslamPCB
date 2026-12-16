@@ -26,6 +26,9 @@ class Design:
     via: float = .7
     route: str = 'back'
     angle: int = 0
+    return_width: float = .5
+    rail: float = .6
+    host_shift: float = 0.
 
     def snap(self,grid=.01):
         if self.route not in ('back','front','parallel','double') or self.angle not in (0,90):
@@ -33,7 +36,12 @@ class Design:
         z = np.round(np.rint(self.vector()/grid)*grid,5)
         if not np.isfinite(z).all() or np.any(z<BOUNDS[:,0]) or np.any(z>BOUNDS[:,1]):
             raise ValueError("outside routing window")
-        return replace(self,x=float(z[0]),width=float(z[1]),via=float(z[2]))
+        extra = np.round(np.rint(np.array([self.return_width,self.rail,self.host_shift])/grid)*grid,5)
+        w,r,s = map(float,extra)
+        if not (.4<=w<=1.2 and .4<=r<=.8 and -1.5<=s<=.9):
+            raise ValueError("outside return or host window")
+        return replace(self,x=float(z[0]),width=float(z[1]),via=float(z[2]),
+                       return_width=w,rail=r,host_shift=s)
 
     def vector(self):
         return np.array([self.x,self.width,self.via])
@@ -47,6 +55,8 @@ def render(d,grid=.01):
         terminals = list(pads(ref))
         angle = d.angle if ref=='C4' else 0
         x,y,_ = terminals[0]
+        if ref in HOST:
+            y += d.host_shift
         if d.angle and ref in ('C2','C3'):
             x = {'C2':4.55,'C3':5.6}[ref]
         if ref=='C4':
@@ -60,6 +70,10 @@ def render(d,grid=.01):
     def segment(a,b,w,net,layer='F.Cu'):
         lines.append(f'  (segment (start {a[0]:.4f} {a[1]:.4f}) (end {b[0]:.4f} {b[1]:.4f}) (width {w}) (layer "{layer}") (net {net}))')
     for i,(x,y,u,v,w,n) in enumerate(tracks(d.width)):
+        if n in (6,7):
+            y,v = y+d.host_shift,v+d.host_shift
+        if n in (3,5):
+            w = d.rail
         if i not in (1,2,3):
             segment((x,y),(u,v),w,n)
     if d.angle:
@@ -67,14 +81,14 @@ def render(d,grid=.01):
         segment((d.x+.4,3),(d.x+.4,4),.35,2)
     x = d.via
     segment((x,4),(9.5,4),d.width,2)
-    segment((x,8),(5,8),.6,2)
+    segment((x,8),(5,8),d.rail,2)
     if d.route in ('front','parallel'):
-        segment((x,4),(x,8),.6,2)
+        segment((x,4),(x,8),d.rail,2)
     if d.route!='front':
         for u in ([x,x+.75] if d.route=='double' else [x]):
             if u>1.35:
                 raise ValueError("via inside source land keepout")
-            segment((u,4),(u,8),.5,2,'B.Cu')
+            segment((u,4),(u,8),d.return_width,2,'B.Cu')
             for y in (4,8):
                 lines.append(f'  (via (at {u:.4f} {y}) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 2))')
     return '\n'.join(lines+[')',''])
@@ -144,14 +158,14 @@ def partition(path,span,host=False):
     return geometry(path,(),(),span=span,drives=drives)[0]
 
 
-def extract(path,span,mode):
+def extract(path,span,mode,cache=None):
     if mode=='monolithic':
         mesh = geometry(path,(),(),span=span,drives=PORTS)[0]
     elif mode in ('composed','isolated'):
         mesh = compose(partition(path,span),partition(path,span,True))
     else:
         raise ValueError("unknown integration mode")
-    args,geo = extrude(mesh,PORTS,2,band=BAND,grant=GRANT,assembly=True)
+    args,geo = extrude(mesh,PORTS,2,band=BAND,grant=GRANT,assembly=True,cache=cache)
     if mode=='isolated':
         # Remove magnetic cross terms only. Keep the receiver impedance
         # and common thermal substrate as controls.
@@ -167,19 +181,23 @@ def extract(path,span,mode):
 
 
 class Layout(Fixture):
-    def __init__(self,path,span=.9,mode='composed',ports=PORT_KEY,expected=None):
+    def __init__(self,path,span=.9,mode='composed',ports=PORT_KEY,expected=None,*,cache=None):
         self.digest = digest(path)
         if ports!=PORT_KEY or (expected is not None and expected!=self.digest):
             raise ValueError("stale board or port order")
         self.span,self.route = span,mode
         self.vias = inspect(path)
-        self.a = extract(path,span,mode)
+        work = None if cache is None else cache.copy()
+        self.incremental = work is not None
+        self.a = extract(path,span,mode,work)
         self.board,self.transfer = board_model(path,self.a,{k:CONTACTS.get(k,35.) for k in NAMES},
-                                               pitch=.2,h=40.)
+                                               pitch=.2,h=40.,cache=work)
         self.mask = None
         self.configure(POP)
         if digest(path)!=self.digest:
             raise ValueError("changed during extraction")
+        if cache is not None:
+            cache.update(work)
 
     def configure(self,pop):
         if pop!=POP:

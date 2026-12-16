@@ -30,10 +30,10 @@ def prepare(path,d):
                 warnings=[v['type'] for v in report['violations']],ports=PORT_KEY)
 
 
-def solve(path,evidence,mode='composed',full=False,lines=LINES,span=.9):
+def solve(path,evidence,mode='composed',full=False,lines=LINES,span=.9,*,cache=None):
     start = perf_counter()
     ports = tuple(tuple(tuple(pair) for pair in group) for group in evidence['ports'])
-    job = Layout(path,span,mode,ports,evidence['digest'])
+    job = Layout(path,span,mode,ports,evidence['digest'],cache=cache)
     if evidence['vias']!=job.vias:
         raise ValueError("via count mismatch")
     args = job.assembly[0]
