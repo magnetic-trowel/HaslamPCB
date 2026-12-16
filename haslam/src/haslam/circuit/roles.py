@@ -1124,6 +1124,17 @@ def _edge_roles(nl: Netlist, roles: Roles):
 
 
 # ------------------------------------------------------------------------------- grounds
+def _negative_pole(nl: Netlist, net: str):
+    """The partner net when `net` is the negative terminal of a supply named by its voltage ('405V-' with '405V+',
+    '12V-' with '12V+'): its name ends in '-', the rest states a voltage, and the same name ending in '+' is a net
+    too. A '-' prefix ('-12V') or a bare 'V-' is a negative rail, not this."""
+    s = nl.nets[net].short
+    if len(s) < 3 or not s.endswith('-') or s.startswith('-') or not V.net_voltage(s[:-1]):
+        return None
+    plus = s[:-1] + '+'
+    return next((nv.short for n, nv in nl.nets.items() if nv.short == plus), None)
+
+
 def _grounds(nl: Netlist, roles: Roles):
     cands = {}
     two_pin_other = Counter()
@@ -1159,7 +1170,13 @@ def _grounds(nl: Netlist, roles: Roles):
             evs.append(ev('netclass', f"net class '{nv.netclass}' names ground", STRONG))
         elif 'GND' in cls:
             evs.append(ev('netclass', f"net class '{nv.netclass}'", MODERATE))
-        if PWR_NET.search(s) and not GND_ANY.search(s):
+        pole = _negative_pole(nl, net)
+        if pole:
+            # '405V-' beside '405V+': the two terminals of one supply, the minus one its return (the input module's
+            # VIN-, the regulator's GND pin and every bulk capacitor on it), not a rail at 405 V. Read as a 405 V
+            # rail, the coil gun's whole power side had no ground, and its solenoid's freewheel loop was a buck
+            evs.append(ev('name', f"name '{s}' is the negative terminal of '{pole}'", STRONG))
+        elif PWR_NET.search(s) and not GND_ANY.search(s):
             evs.append(ev('name', f"name '{s}' matches a rail pattern", -STRONG))
         elif not GND_ANY.search(s) and V.net_voltage(net):
             # a name that states a rail voltage ('A-2V5', the -2.5 V analog rail its op-amps' V- pins sit on) is a
@@ -1361,6 +1378,39 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
             evs.append(ev('topology', 'ground', -10))
         return sum(e.weight for e in evs), evs
 
+    def low_side_only(net, other, ind_ref):
+        """Whether the inductor's node `net` has no way to commutate: no IC or module pin on it (a switcher holds its
+        switches inside), and every transistor on it switches to ground with no rectifier out of it (a diode's anode
+        on it, its cathode off ground and off the inductor's far end) and no transistor from a supply into it. A
+        low-side FET into an inductor (n1kdo's 2N7000 pulling a choked open-drain line, a relay or solenoid driver)
+        then has no input path: it is a switched inductive load, not a converter, and its far end no rail."""
+        pins = [p for p in nl.nets[net].pins if p.ref != ind_ref]
+        if any(roles.parts[p.ref].kind in ('ic', 'module') for p in pins):
+            return False
+        qs = sorted({p.ref for p in pins if roles.parts[p.ref].kind == 'transistor'})
+        if not qs:
+            return False
+        for q in qs:
+            part_q = nl.parts[q]
+            by = {p.fn: p.net for p in part_q.active_pins() if p.fn}
+            if ('D' in by or 'S' in by) or ('C' in by or 'E' in by):
+                mains = {by.get(k) for k in ('D', 'S', 'C', 'E')} - {None, net}
+            else:
+                ns = set(part_q.nets) - {net}
+                mains = {n for n in ns if n in g} if len(ns) == 2 else ns
+            if not mains or any(m not in g for m in mains):
+                return False
+        for p in pins:
+            pr_ = roles.parts[p.ref]
+            if pr_.kind == 'diode' and pr_.subtype not in ('tvs', 'esd_array', 'zener'):
+                o = nl.other_net(nl.parts[p.ref], net)
+                side = next((('A' if q.fn in ('A', 'ANODE', 'A1', 'A2', '+') else 'K' if q.fn in ('K', 'C', 'CATHODE', 'K1', 'K2', '-')
+                              else ('K' if q.number == '1' else 'A') if len(nl.parts[p.ref].active_pins()) == 2 else None)
+                             for q in nl.parts[p.ref].pins_on(net)), None)
+                if side != 'K' and o is not None and o not in g and o != other:
+                    return False
+        return True
+
     for ref, part in nl.parts.items():
         pr = roles.parts[ref]
         ok, h = _is_power_inductor(part, pr)
@@ -1395,6 +1445,8 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
         sb, eb = score_side(t[1], t[0], ref)
         (s, evs, net, other) = (sa, ea, t[0], t[1]) if sa >= sb else (sb, eb, t[1], t[0])
         both = min(sa, sb) >= 2.5      # 4-switch buck-boost: both ends switch
+        if s >= 2.0 and not both and low_side_only(net, other, ref):
+            continue
         if s >= 2.0:
             evs = [ev('topology', f"one end of power inductor {ref} ({part.value})", 1.0)] + evs
             sw.setdefault(net, dict(kind='inductor', inductors=[], evidence=evs, score=s))['inductors'].append(ref)
@@ -1415,7 +1467,10 @@ def _switch_nodes(nl: Netlist, roles: Roles, inverting: bool = False):
     for net, nv in nl.nets.items():
         if net in g or net in sw:
             continue
-        qs = sorted({p.ref for p in nv.pins if roles.parts[p.ref].kind == 'transistor'})
+        # a transistor whose pin on the node is its gate or base only drives from it (coil gun's 2N2222 base on a
+        # phototransistor's collector): it switches no current through the node, so it is no leg of a half-bridge
+        qs = sorted({p.ref for p in nv.pins if roles.parts[p.ref].kind == 'transistor'
+                     and (p.fn or '').upper() not in ('G', 'B', 'GATE', 'BASE')})
         if len(qs) < 2:
             continue
         lo, hi = [], []

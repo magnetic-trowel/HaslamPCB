@@ -412,3 +412,23 @@ def test_netclass_pattern_match_is_kicads_and_cached():
         for p in pats:
             for n in nets:
                 assert _nc_match(p, n) == uncached(p, n), (p, n)
+
+
+def test_repeated_reference_on_clashing_pads_is_two_parts():
+    # feastorg's 10-pin J1 (+12V on pin 2) and 4-pin J1 (+5V on pin 2): the token J1.2 named both, and the DC plan's
+    # +12V feed delivered into the +5V copper. Footprints of one reference whose pads agree (a split symbol, a
+    # module's edge and back pins) stay one part
+    from circuit_fixtures import fp
+    a = fp('J1', 'Conn_01x10', 'C:10', [('1', 'GND', '', ''), ('2', '+12V', '', ''), ('9', '+12V', '', '')])
+    b = fp('J1', 'I2C', 'C:4', [('1', 'GND', '', ''), ('2', '+5V', '', ''), ('3', 'SDA', '', '')])
+    c = fp('U3', 'Teensy', 'M:edge', [('1', 'GND', '', ''), ('2', 'D0', '', '')])
+    d = fp('U3', 'Teensy', 'M:back', [('1', 'GND', '', ''), ('40', 'VBAT', '', '')])
+    e = fp('J1', 'Conn_01x10', 'C:10b', [('9', '+12V', '', ''), ('10', 'GND', '', '')])
+    for f, u in zip((a, b, c, d, e), "ab cd e".replace(" ", "")):
+        f.uuid = u
+    warn = []
+    kicad_file._split_clashing_refs([a, b, c, d, e], warn)
+    assert (a.ref, b.ref, e.ref) == ('J1', 'J1#2', 'J1')       # e agrees with a: one part with it
+    assert b.flags == ['ref_duplicate:J1'] and b.fields['Reference'] == 'J1'
+    assert (c.ref, d.ref) == ('U3', 'U3') and not c.flags and not d.flags
+    assert len(warn) == 1 and 'J1#2' in warn[0]
