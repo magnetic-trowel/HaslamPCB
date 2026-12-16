@@ -609,6 +609,50 @@ Use multilinear interpolation within complete grids. Bias sweeps use one test fr
 
 [Synthetic tests](../../../tools/research/buck/test_review5.py) exercise five generated tables, interpolation, SI conversion, digest checks, power closure and both thermal starts at all three lines. They establish numerical behavior only. M5 still needs measurements before claiming physical accuracy.
 
+### M5 capacitor banks in the switching solve
+
+[Switching](../../../tools/research/buck/switch5.py) is the opt-in replacement for power-equivalent ESR. It uses the M5 device and nonlinear choke with two [passive banks](../../../tools/research/buck/banks5.py). The former aggregate models remain available as controls. A provider takes line voltage, target output voltage and both local bank temperatures. Return the complete input and output banks at those conditions, including the bypass. The standalone example uses synthetic values at fixed temperatures. Never interpret them as fitted TDK data.
+
+Each two-terminal capacitor has series C, ESR and ESL plus any number of series relaxation sections. A parallel RL section contributes R sτ/(1+sτ) and a parallel RC section contributes R/(1+sτ). Land and return paths contribute separate series R and L with signed mutual inductance within each bank. Require passive path matrices. Include a physical segment once. The M4.6 magnetic loops remain in the circuit. Their copper must be disjoint from the supplied mounting paths.
+
+[Midpoint integration](../../../tools/research/buck/cycle45.py) forms a small branch impedance matrix Z once per constant step segment. With history voltage e, solve Z i + e = v 1 subject to sum(i) = I. The scalar impedance seen by the switching stage is 1/(1ᵀ Z⁻¹ 1). History changes at every step. Reconstruct unequal branch currents at the coupled midpoint and advance all stored charge, inductive current and relaxation states. The last branch current in each bank follows from KCL at the start of the period. Periodic shooting includes the other independent states. No harmonic replay or outer ESR iteration determines the switching trajectory. The replay for deposition checks KCL and power and reports each RMS current, internal resistor loss and mounting loss. Both losses go to the corresponding bank's existing shared thermal contact. The fixture still lacks separate land temperatures.
+
+#### Supplying complex capacitor data
+
+Use the [review workflow](#m5-reviewed-evidence). Submit `C1.impedance` for C1/C2, `C3.impedance` for the bypass, `C6.impedance` for C6/C7 and `capacitor_paths` for the five references. Select all four together. Leave the two separate capacitor bias corrections disabled. The LLM request gives exact columns. Use `terminal` as the plane. Provide each signed mutual once, with `none` and zero for unused entries. Include unequal feed and return paths in the branch mount values. The input and output banks may not share mutual entries.
+
+[Surface import](../../../tools/research/buck/sweep_banks5.py) requires a rectangular bias and temperature grid covering the evaluations and both thermal starts. Each grid point uses the same frequencies spanning resonance and at least 500 kHz through 1 GHz. Check complex residuals including withheld resonance samples and the real part separately to 5%. Interpolate nonnegative coefficients on common poles, preserving passivity. Conversion uses the already biased C, without further derating. These real rational models have tails outside the measured band. Switching transients use that continuation and have no validation claim outside the supplied band. Neither the nominal characterization sheets nor magnitude alone provide the required phase and temperature sweeps.
+
+#### Independent controls and reproduction
+
+Use the M4.5 environment, HaslamPCB on PYTHONPATH and ngspice on PATH or in NGSPICE. Run from `tools/research/buck`.
+
+```sh
+python -B -m unittest discover -v
+python -B full_banks5.py > banks-full.jsonl
+python -B qualify_banks5.py banks-full.jsonl
+```
+
+The [full reference](../../../tools/research/buck/full_banks5.py) uses 32 × 16 cells per conductor, 2044 unprojected field modes and 0.025 ns maximum step. It shares the midpoint circuit and uses the complete branch networks. The [ngspice control](../../../tools/research/buck/spice_banks5.py) independently stamps individual R, L, C and K elements, nonlinear flux, gate and channel equations, and the final-tier magnetic operator. Run one period from the converged states and duty with Gear integration at 0.1 and 0.05 ns maximum steps. This isolates integration and branch assembly. It does not independently discover the PWM operating point or validate the magnetic extraction. Compute net loss from supply minus load and branch heat from SPICE resistor drops and currents. Independently excite each bank at 1001 logarithmic frequencies from 10 kHz to 1 GHz and compare complex port impedance and all current ratios.
+
+The [qualification](../../../tools/research/buck/qualify_banks5.py) crosses five specific line, copper and mounting combinations. Use tight at 11 V, nominal at 13 V and offset at 15 V with C2 mount inductance multipliers 0.6, 1 and 2. Hold out wide at 15 V and long at 11 V with multipliers 0.35 and 3. Fixed IC, winding and bank temperatures are 80, 70 and 65 °C respectively. At 13 V the nominal input branch currents are approximately 0.418, 0.392 and 0.314 A RMS. A small bypass can carry appreciable high-frequency current. Never add these RMS magnitudes as if the currents were in phase.
+
+#### M5 bank numerical evidence
+
+The previous 6 × 3 field screen missed the branch loss target by a wide margin on the tight pair (3.44% error). The 8 × 4 trial still missed at 1.02%. Use 10 × 5 with 140 quadrature points, seven shifts and 0.4 ns maximum step for swept banks. Keep the original M4.5 screen for the equivalent circuit. The refinement and final settings are unchanged. Require under 1% relative error on each of 22 metrics in every case and on repeated evaluations.
+
+| Tier | Cold ms | Warm ms | Speed ratio | Worst RMS current error | Worst individual loss error | Worst copper error | Worst receiver error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Screen | 128.6 | 78.6 | 138× | 0.288% | 0.576% | 0.113% | 0.255% |
+| Refine | 258.8 | 203.4 | 69× | 0.155% | 0.309% | 0.067% | 0.152% |
+| Final | 1116.5 | 577.4 | 16× | 0.065% | 0.130% | 0.019% | 0.039% |
+
+Across tiers, maximum total loss error was 0.0054%, SW peak 0.0063%, ripple 0.0044% and current extrema below 0.0004%. Cold includes extraction, periodic solution and heat recovery. Warm reuses the field and starting point and still solves the orbit. Times are medians of three runs per case, then across cases on one CPU thread after JIT warmup. The full reference median was 17.78 s including extraction, shooting and branch replay. It omits the spatial heat map to avoid storing all modal histories. Peak process working sets were 391 MiB for the reference and 289 MiB for combined accelerated qualification including ngspice trace analysis. Host load varied. The screen exceeds the original 50 ms design-loop target. Timing excludes thermal iterations, sweep fitting and the independent audit. These fixtures establish no general error bound or new Pareto certification.
+
+The largest relative final-tier discrepancy against matched transient ngspice was 0.0123% for the scalar metrics. Maximum waveform RMS error was 0.0612% of reference branch RMS current or output peak-to-peak ripple. Halving the SPICE step changed individual metrics by at most 0.0408%. The fine SPICE period took 2.70–3.32 s with output and trace processing. In the AC comparison the maximum complex relative discrepancy was below 2.3e-11. In the nominal synthetic input bank a pronounced antiresonance occurs around 14.45 MHz. The bypass current reaches 3.44 A per ampere of AC test drive near 14.62 MHz as the parallel currents partially cancel. This is an AC transfer ratio, not the buck's operating RMS current.
+
+M5 remains open for measured operating-point sweeps, real mounting extraction and separate thermal contacts, magnetic and switching loss calibration, tolerance and hardware checks.
+
 ## M6. Exhaustive optimization control
 
 Use the same board outline, footprint library, fill rules, harness and BOM accounting on every candidate. Start with four legal input capacitor sites, each empty or populated by one of two approved parts. Cross the 81 populations with two feed/return layouts. Keep every candidate ID including the all-empty cases and record invalidity explicitly.

@@ -72,6 +72,7 @@ def front(values):
 
 class Engine:
     """Bounded in-process cache. No periodic solution is accepted without solving."""
+    levels = LEVELS
     copper_C = None
 
     def __init__(self,*,grant=GRANT,capacity=32):
@@ -100,7 +101,7 @@ class Engine:
 
     def evaluate(self,layout,level,vin):
         start = perf_counter()
-        spec = LEVELS[level]
+        spec = self.levels[level]
         if not isinstance(layout,Layout) or not 11<=vin<=15:
             raise Unsupported("outside buck study")
         key = (layout,spec,BAND,self.copper_C)
@@ -149,7 +150,7 @@ def search(layouts,lines=(13.,),*,engine=None):
     stages = {}
     estimates,worst_lines = {},{}
     boxes = {}
-    for level,spec in LEVELS.items():
+    for level,spec in engine.levels.items():
         for name in active:
             rows = records[name][level] = {}
             try:

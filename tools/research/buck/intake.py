@@ -6,6 +6,7 @@ import json
 import math
 
 VERSION = "haslam.buck-intake/1"
+BANK_REQUESTS = {'C1.impedance','C3.impedance','C6.impedance','capacitor_paths'}
 
 # Keep the input contract available without the numerical dependencies.
 M5_TABLES = {
@@ -101,6 +102,13 @@ def questions(study):
               'Supply a pin-ordered package parasitic model and identify any board lands it includes.',
               'pins_text plane_text model_text',['U1'])
     groups = {}
+    if study.get('intake',{}).get('model')=='buck-332-M5':
+        yield ask('capacitor_paths','integration','resonance, sharing and mounting loss',
+                  'Supply one series feed plus return path per capacitor, excluding copper already modeled. '
+                  'Give one optional signed mutual per row with a different reference in the same bank. '
+                  'Use none and zero for no mutual. Supply terminal sweeps without lands.',
+                  'ref_text part_text tolerance_fraction mount_ohm mount_H coupled_ref_text mutual_H',
+                  ['C1','C2','C3','C6','C7'])
     for p in branches:
         ref = p['id']
         kinds = [k for k in ('F','H','ohm') if k in p]
@@ -169,7 +177,7 @@ def validate(q,answer):
             elif k in ('min_Hz','max_Hz','Hz','bandwidth_Hz','effective_F','incremental_H',
                         'thickness_m','ohm','thermal_K_per_W') and v<=0:
                 raise ValueError(k)
-            elif k not in ('imag_ohm','ppm_per_K') and not k.endswith('_C') and v<0:
+            elif k not in ('imag_ohm','ppm_per_K','mutual_H') and not k.endswith('_C') and v<0:
                 raise ValueError(k)
         for unit in ('V','C','Hz'):
             if 'min_'+unit in row and row['min_'+unit]>row['max_'+unit]:
@@ -200,6 +208,11 @@ def intake(study,reply=None):
     pending,review = [],[]
     for q in requests:
         k = q['id']
+        if k in BANK_REQUESTS and study.get('intake',{}).get('model')=='buck-332-M5':
+            q['switching_bank'] = dict(required_together=sorted(BANK_REQUESTS),
+                conditions='Use terminal plane and identical Hz grids spanning resonance, 500 kHz through 1 GHz. '
+                'Include low frequencies below resonance. Cover all input lines or output voltage and the thermal iteration range. '
+                'Do not apply separate bias curves to biased sweeps.')
         if k in M5_TABLES and study.get('intake',{}).get('model')=='buck-332-M5':
             axes,values,note = M5_TABLES[k]
             q['review_table'] = dict(axes=list(axes),values=list(values),conditions=note,

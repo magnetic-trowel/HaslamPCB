@@ -9,6 +9,7 @@ from math import ceil,exp
 import numpy as np
 from numba import njit
 from broadband import stage
+from banks5 import unpack,companion,history,advance,initial as bank_initial
 
 
 @njit(cache=True)
@@ -30,7 +31,8 @@ def inverse_flux(curve,drive,series):
 
 
 @njit(cache=True)
-def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
+def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None,
+           banks=None,record=None):
     row = 0
     limit = 0.
     if curve is not None:
@@ -42,7 +44,17 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
      winding,choke,cout,rout,term) = params
     rb,lb,rv,lv,mutual = loops
     src,bank,feed,pick,bus,q,il,cap,gh,gl = start[:10]
-    memory = start[10:].copy()
+    pos = 10+len(tau)
+    memory = start[10:pos].copy()
+    if banks is not None:
+        binp,bout = banks
+        ni,no = len(binp[0]),len(bout[0])
+        split = pos+2*ni-2+len(binp[2])
+        si = unpack(binp,start[pos:split],bank,src-feed)
+        current = il if curve is None else inverse_flux(curve,il,0.)[0]
+        so = unpack(bout,start[split:],cap,current-load)
+        hi_in,hi_out = np.empty(ni),np.empty(no)
+        ii,io = np.empty(ni),np.empty(no)
     alpha = np.empty_like(tau)
     heat = copper = energy = output = mean = 0.
     swmax = pmax = vmax = -1e30
@@ -65,6 +77,10 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
             decay = exp(-a/(rg*cg))
             c = a/local
             u = rin+a/cin
+            zo = rout+a/cout
+            if banks is not None:
+                ci,co = companion(binp,a),companion(bout,a)
+                u,zo = ci[0],co[0]
             zs = ls/a+rs+u
             z = u*(1-u/zs)
             ll,mm,vv = lb/a,mutual/a,lv/a
@@ -77,7 +93,6 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
             denom = aa-ab*ab/bb
             slope = c/denom
             zb = c*(1-slope)
-            zo = rout+a/cout
             zl = choke/a+winding+zo
             for i in range(count):
                 tmid = shift+(i+.5)*dt
@@ -92,6 +107,9 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
                 gl = ul+hl*(a-rg*cg)+(vl-ul+hl*rg*cg)*decay
                 yh = max(0.,(vh-2)/3)**2/high
                 yl = max(0.,(vl-2)/3)**2/low
+                if banks is not None:
+                    bank = history(binp,ci,si,hi_in)
+                    cap = history(bout,co,so,hi_out)
                 s0 = (src*(ls/a)+vin-bank)/zs
                 f0 = ll*feed+mm*pick+bank+u*s0-bus
                 p0 = mm*feed+vv*pick
@@ -145,6 +163,17 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
                     if log is not None:
                         log[row,5+k] = hp
                     memory[k] += dt*hp/tau[k]
+                if banks is None:
+                    pin_loss,pout_loss = rin*(s-f)**2,rout*(mid-load)**2
+                else:
+                    pin_loss = advance(binp,ci,si,hi_in,ii,s-f,a,record,row,0)
+                    pout_loss = advance(bout,co,so,hi_out,io,mid-load,a,record,row,ni)
+                    if record is not None:
+                        record[row,-1,0] = dt
+                        record[row,-1,1] = t+tmid
+                        record[row,-1,2] = out
+                        if log is None:
+                            row += 1
                 if log is not None:
                     log[row,0] = dt
                     log[row,1] = t+tmid
@@ -153,10 +182,10 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
                     log[row,4] = p
                     log[row,-12] = mid-load
                     log[row,-11] = rs*s*s
-                    log[row,-10] = rin*(s-f)**2
+                    log[row,-10] = pin_loss
                     log[row,-9] = term*p*p
                     log[row,-8] = mid*mid*winding
-                    log[row,-7] = rout*(mid-load)**2
+                    log[row,-7] = pout_loss
                     log[row,-6] = yh*(pin-sw)**2
                     log[row,-5] = yl*sw**2
                     log[row,-4] = max(0.,sw-pin-drop)*(sw-pin)/diode
@@ -165,7 +194,7 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
                     log[row,-1] = (ul-vl)**2/rg
                     row += 1
                 copper += power*dt
-                power += rs*s*s+rin*(s-f)**2+term*p*p+mid*mid*winding+rout*(mid-load)**2
+                power += rs*s*s+pin_loss+term*p*p+mid*mid*winding+pout_loss
                 power += ih*(pin-sw)+down*sw+((uh-vh)**2+(ul-vl)**2)/rg
                 heat += power*dt
                 energy += dt*(vin*s+(uh*(uh-vh)+ul*(ul-vl))/rg)
@@ -188,7 +217,13 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
                 cap += dt*(mid-load)/cout
     last = start.copy()
     last[:10] = np.array([src,bank,feed,pick,bus,q,il,cap,gh,gl])
-    last[10:] = memory
+    last[10:pos] = memory
+    if banks is not None:
+        last[1],last[7] = si[0],so[0]
+        last[pos:pos+2*ni-2] = si[1:2*ni-1]
+        last[pos+2*ni-2:split] = si[2*ni:]
+        last[split:split+2*no-2] = so[1:2*no-1]
+        last[split+2*no-2:] = so[2*no:]
     T = events[-1,0]
     return last,np.array([heat/T,term*(pmax-pmin),copper/T,swmax,vmax-vmin,
                           mean/T,(energy-output-heat)/T,minimum,peak])
@@ -213,13 +248,23 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
     initial = b.initial()
     initial[[0,1,4,5,6,7]] = [5/vin,vin-.02,vin-.02,-.05,b.load-.55,b.target]
     duty = (b.target+.12)/vin+b.dead/b.period
-    x = np.r_[initial,np.zeros(len(tau)),duty]
+    banks = getattr(b,'banks',None)
+    extra = np.zeros(0)
+    if banks is not None:
+        extra = bank_initial(banks,initial[1],initial[7])
+        offset = 10+len(tau)
+        for paths,_,cells in banks:
+            slow.extend(range(offset,offset+2*len(paths)-2))
+            slow.extend(offset+2*len(paths)-2+j for j,t in enumerate(cells[:,1])
+                        if t>b.period/4)
+            offset += 2*len(paths)-2+len(cells)
+    x = np.r_[initial,np.zeros(len(tau)),extra,duty]
     if seed is not None:
         # Modal coordinates depend on geometry. Carry only physical states.
         x[:10],x[-1] = seed[:10],seed[-1]
     def evaluate(y):
         end,data = _cycle(y[:-1],b.events(y[-1]),params,loops,g,tau,step,
-                          curve=getattr(b,'saturation',None))
+                          curve=getattr(b,'saturation',None),banks=banks)
         return np.r_[end-y[:-1],data[5]-b.target],data
     # A full period damps all fast states. Difference only the four slow
     # states and PWM duty. Update the remaining columns by secant corrections.
@@ -231,7 +276,7 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
         J[:,k] = (evaluate(trial)[0]-r)/1e-5
     for i in range(14):
         if np.max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:
-            return x,data,i+6
+            return x,data,i+2+len(slow)
         dx = np.linalg.solve(J,-r)
         if np.linalg.norm(dx)<1e-13:
             break

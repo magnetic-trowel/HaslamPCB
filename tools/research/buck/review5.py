@@ -8,7 +8,10 @@ import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 
 from electro5 import fixture,verify
-from intake import intake,M5_TABLES
+from intake import intake,M5_TABLES,BANK_REQUESTS
+from switch5 import Switching,attach
+from sweep_banks5 import Sweeps
+from thermal46 import HeatEngine
 from parts5 import Biased,Candidate
 from study import brief
 
@@ -60,7 +63,7 @@ def prepare(study,reply):
     items = {}
     for key in request['awaiting_review']:
         answer = reply['answers'][key]
-        if key in M5_TABLES and answer['kind'] in ('vendor','measured'):
+        if (key in M5_TABLES or key in BANK_REQUESTS) and answer['kind'] in ('vendor','measured'):
             items[key] = dict(sha256=digest(answer),apply=False)
     return dict(schema='haslam.buck-review/1',study_sha256=reply['study_sha256'],items=items)
 
@@ -82,22 +85,32 @@ class Reviewed:
                 raise ValueError("changed evidence for "+key)
             if item['apply']:
                 a = reply['answers'][key]
-                self.tables[key] = Table(key,a['rows'])
+                if key in M5_TABLES:
+                    self.tables[key] = Table(key,a['rows'])
                 self.applied[key] = dict(sha256=item['sha256'],
                                          **{k:v for k,v in a.items() if k!='rows'})
-        if not self.tables:
+        selected = BANK_REQUESTS.intersection(self.applied)
+        self.sweeps = None
+        if selected:
+            if selected!=BANK_REQUESTS or {'C1.bias','C6.bias'}.intersection(self.tables):
+                raise ValueError("select both swept banks and mounts without extra bias correction")
+            self.sweeps = Sweeps(reply['answers'])
+        if not self.applied:
             raise ValueError("no reviewed curves selected")
         self.unapplied = sorted(set(reply['answers'])-set(self.tables))
         self.study_sha256 = expected['study_sha256']
 
     def __call__(self,**kwargs):
-        return ReviewedEngine(self.tables,**kwargs)
+        return ReviewedEngine(self.tables,self.sweeps,**kwargs)
 
 
 class ReviewedEngine(Candidate):
-    def __init__(self,tables,**kwargs):
+    def __init__(self,tables,sweeps=None,**kwargs):
         super().__init__(**kwargs)
         self.tables = tables
+        self.sweeps = sweeps
+        if sweeps is not None:
+            self.levels = Switching.levels
 
     def device(self,model,vin):
         b = super().device(model,vin)
@@ -119,11 +132,19 @@ class ReviewedEngine(Candidate):
         if 'L1.loss' in self.tables:
             params['winding'] = self.series
         self.circuit = Biased(curve=curve,**params)
+        if self.sweeps is not None:
+            self.circuit = attach(self.circuit,self.sweeps(vin,b.target,ci,co))
         return self.circuit
 
     def solve(self,layout,level,vin=13.):
+        def trial(layout,level,vin):
+            if self.sweeps is None:
+                return Candidate.solve(self,layout,level,vin)
+            row,h = HeatEngine.solve(self,layout,level,vin)
+            row.update(branch_rms_A=h.branch_rms,devices_C=list(self.local_C))
+            return row,h
         if 'L1.loss' not in self.tables:
-            return super().solve(layout,level,vin)
+            return trial(layout,level,vin)
         # Iterate a power-equivalent series R using the actual current moment.
         # A new temperature starts at the middle of the supplied ripple range.
         loss = self.tables['L1.loss']
@@ -132,7 +153,7 @@ class ReviewedEngine(Candidate):
         dc,ac,core = lookup(np.median(loss.axes[2]))
         self.series = dc+(ac+core)/(5/3.32)**2
         for _ in range(12):
-            row,h = super().solve(layout,level,vin)
+            row,h = trial(layout,level,vin)
             dc,ac,core = lookup(row['peak_A']-row['valley_A'])
             total = h.parts['L1.winding']
             i2 = total/self.series
@@ -161,7 +182,10 @@ def run(study,reply,review,level):
         cases.append(row)
     return dict(status='exploration_only',study_sha256=engine.study_sha256,
                 applied=engine.applied,unapplied=engine.unapplied,
-                default_tables=sorted(set(M5_TABLES)-set(engine.tables)),
+                default_tables=sorted(set(M5_TABLES)-set(engine.tables)-
+                                      ({'C1.bias','C6.bias'} if engine.sweeps else set())),
+                bank_fit_errors=({k:m.error for k,m in engine.sweeps.models.items()}
+                                 if engine.sweeps else None),
                 cases=cases,hardware_validated=False)
 
 

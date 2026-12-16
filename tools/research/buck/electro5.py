@@ -131,7 +131,7 @@ def coupled(board,vin=13.,ambient=25.,level='screen',start=25.,*,engine=LocalEng
                 thermal_balance_W=rejected-heat.onboard,electrical_balance_W=row['balance'],
                 valley_A=row['valley_A'],peak_A=row['peak_A'],losses=heat.parts,
                 ripple_V=row['values'][4],pair_ohm=row.get('pair_ohm'),
-                individual_W=row.get('individual_W'),
+                individual_W=row.get('individual_W'),branch_rms_A=row.get('branch_rms_A'),
                 model=type(e).__name__,hardware_validated=False,manufacturing_feasible=None)
     return fixed_point(step,np.full(8,start))
 

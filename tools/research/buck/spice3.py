@@ -90,8 +90,20 @@ quit
 
 def run(b, initial, schedule, step=.25, save=None, diffusion=None):
     net = deck(b,initial,schedule,step,diffusion)
+    return simulate(net,len(schedule)*b.period,save)
+
+
+def simulate(net,end_ns,save=None):
     if save:
         Path(save).write_text(net,encoding='ascii')
+    w = raw_simulation(net)
+    w[0] *= 1e9
+    if abs(w[0,-1]-end_ns)>1e-5:
+        raise ArithmeticError("SPICE stopped early")
+    return w
+
+
+def raw_simulation(net):
     with TemporaryDirectory() as folder:
         path = Path(folder)
         (path/'buck.cir').write_text(net,encoding='ascii')
@@ -101,9 +113,7 @@ def run(b, initial, schedule, step=.25, save=None, diffusion=None):
         if done.returncode or not output.exists():
             raise ArithmeticError((done.stdout+done.stderr)[-1600:])
         w = np.loadtxt(output).T
-        w[0] *= 1e9
-        if (not np.isfinite(w).all() or abs(w[0,-1]-len(schedule)*b.period)>1e-5
-                or np.any(np.diff(w[0])<=0)):
+        if not np.isfinite(w).all() or np.any(np.diff(w[0])<=0):
             raise ArithmeticError("SPICE stopped early or invalid trace: "+done.stderr[-500:])
         return w
 

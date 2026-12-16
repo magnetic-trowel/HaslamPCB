@@ -7,7 +7,7 @@ import numpy as np
 
 from broadband import BAND, GRANT, stage
 from cycle45 import coefficients, _cycle
-from design45 import Engine, LEVELS, classify
+from design45 import Engine, classify
 from diffusion import bars, reduce, Spectrum
 from integrals import reserve
 
@@ -116,6 +116,7 @@ class Heat:
     bank_A: np.ndarray
     residual_W: float
     output_A: np.ndarray
+    branch_rms: dict | None = None
 
     def harmonic(self,k):
         """In-band RMS contribution of harmonic k to each cell."""
@@ -149,9 +150,13 @@ def recover(cells,b,x,step,grant=GRANT,*,samples=8192):
     cols = 17+len(model.tau)
     if type(samples)!=int or samples<2 or samples%2 or samples/2<=model.band*b.period*1e-9:
         raise ValueError("sample rate must exceed twice the model band")
-    reserve(grant,8*cols*(2*n+5*samples)+cells.factors.nbytes)
+    banks = getattr(b,'banks',None)
+    branches = 0 if banks is None else sum(len(bank[0]) for bank in banks)
+    reserve(grant,8*cols*(2*n+5*samples)+cells.factors.nbytes+32*n*(branches+1))
     log = np.zeros((n,cols))
-    end,data = _cycle(x[:-1],events,*coefficients(model,b),step,log,getattr(b,'saturation',None))
+    record = np.empty((n,branches+1,3)) if branches else None
+    end,data = _cycle(x[:-1],events,*coefficients(model,b),step,log,getattr(b,'saturation',None),
+                      banks,record)
     log = log[:np.count_nonzero(log[:,0])]
     dt = log[:,0]/b.period
     a = log[:,3:-12]
@@ -175,8 +180,24 @@ def recover(cells,b,x,step,grant=GRANT,*,samples=8192):
     bins[1:] *= np.sqrt(2.)
     amps = bins[:,1:-1]
     spectral = cells.watts((amps.conj().T @ amps).real)
-    return Heat(cells,copper,dict(zip(PARTS,parts)),hz,amps,bins[:,0],
-                float(copper.sum()-spectral.sum()),bins[:,-1])
+    ledger = dict(zip(PARTS,parts))
+    rms = None
+    if banks is not None:
+        records = record[:len(log)]
+        rms = {}
+        offset = 0
+        for name,bank,total in zip(('Cin','Cout'),b.networks,(log[:,2],log[:,-12])):
+            chunk = records[:,offset:offset+len(bank.parts)]
+            offset += len(bank.parts)
+            if (not np.allclose(chunk[:,:,0].sum(1),total,atol=1e-10,rtol=1e-10)
+                    or abs(dt @ chunk[:,:,1:].sum((1,2))-ledger.pop(name+'.esr'))>1e-11):
+                raise ArithmeticError("bank current or loss mismatch")
+            for p,branch in zip(bank.parts,chunk.transpose(1,0,2)):
+                rms[p.ref] = float(np.sqrt(dt @ branch[:,0]**2))
+                ledger[name+'.'+p.ref+'.internal'] = float(dt @ branch[:,1])
+                ledger[name+'.'+p.ref+'.mount'] = float(dt @ branch[:,2])
+    return Heat(cells,copper,ledger,hz,amps,bins[:,0],
+                float(copper.sum()-spectral.sum()),bins[:,-1],rms)
 
 
 class HeatEngine(Engine):
@@ -216,7 +237,7 @@ class HeatEngine(Engine):
     def solve(self,layout,level,vin=13.):
         start = perf_counter()
         row,x,cells,b = self.evaluate(layout,level,vin)
-        heat = recover(cells,b,x,LEVELS[level].step_ns,self.grant)
+        heat = recover(cells,b,x,self.levels[level].step_ns,self.grant)
         row.update(seconds=perf_counter()-start,onboard_W=heat.onboard,
                    parts_W=heat.parts,spectral_residual_W=heat.residual_W,
                    copper_C=self.copper_C,devices_C=self.devices_C,
