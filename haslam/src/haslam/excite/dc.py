@@ -1787,6 +1787,11 @@ def unpowered_loads(pl, V, info):
         if pl.feeds.get(ld["rail"]) is None:
             continue
         src_r, src_g = _load_sources(pl, ld)
+        f = pl.feeds[ld["rail"]]
+        if not src_r and f["kind"] == "cell" and f["cell"].get("ind"):
+            # a synchronous converter whose IC has no pad on its output rail (dj-bauer dac-pcb's +3.3V buck): the
+            # output current reaches the rail through its inductor, whose pad on the rail is the source's
+            src_r = [f"{f['cell']['ind']}.{n}" for n, nt, _, _ in pl.pads.get(f["cell"]["ind"], []) if nt == ld["rail"]]
         cs, cr = comp(ld["sup"]), comp(src_r)
         if not cs or not cr:
             continue

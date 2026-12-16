@@ -161,3 +161,20 @@ def test_unpowered_loads_reads_the_voltage_across_each_load_within_its_piece():
     dcp.volts = {"3V3": -3.3, "1V8": 1.8}
     V.update({"U1.1": 0.1, "U3.8": 600.0})
     assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U3", "U6"]
+
+
+def test_unpowered_loads_reads_a_synchronous_bucks_rail_at_its_inductor():
+    """dj-bauer dac-pcb: +3.3V comes from a synchronous buck whose IC has no pad on the rail (the output current
+    reaches it through the inductor), so the load's source pads were none and the check passed over the rail while
+    0.1 A drove a cut-off piece of it 1.4 kV below the inductor. The inductor's pad on the rail is the source's."""
+    from haslam.excite import dc as DC
+    dcp, _ = _plan()
+    dcp.feeds["3V3"] = dict(kind="cell", cell=dict(rect=None, ctrl="U9", ind="L9", cls="buck", top="buck"), gnd=[])
+    dcp.volts = {"3V3": 3.3, "1V8": 1.8}
+    dcp.pads = {"U9": [("1", "VIN", "", ""), ("2", "SW", "", ""), ("3", "GND", "", "")],
+                "L9": [("1", "SW", "", ""), ("2", "3V3", "", "")]}
+    pc = {"L9.2": 0, "U9.3": 0, "U1.1": 0, "U1.2": 0, "U3.8": 0, "U3.1": 0, "U5.1": 0, "U5.2": 0, "U6.1": 0, "U6.2": 0}
+    info = dict(net=NS(term_node={t: k for k, t in enumerate(pc)}, comp=list(pc.values())))
+    V = {"L9.2": 0.0, "U9.3": 0.0, "U1.1": -0.1, "U1.2": 0.0, "U3.8": -1399.0, "U3.1": 0.0, "U5.1": 0.0, "U5.2": 0.0,
+         "U6.1": 0.0, "U6.2": 0.0}
+    assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U3"]
