@@ -454,6 +454,9 @@ class ExactModel:
         e = getattr(P, "edge_by_ref", {}).get(P.parts[i].ref, e)   # a custom rule for this part
         e += self.edge_extra.get(i, 0.0)                           # KiCad still objected (feedback)
         etol = EDGE_TOL  # haslam.board polygonizes outline arcs: chords sit inside the true edge
+        # Margin-layer shapes are edges too (KiCad's edge clearance, at their stroke width): copper
+        # touching one, or within the clearance of it, is an error wherever it lies on the board
+        margin = getattr(P, "margin_edges", None)
         for geom, k, pd in A["pads"]:
             if k in ok_out:
                 continue        # a straddling part's outer pads (Problem._straddle_check)
@@ -465,12 +468,16 @@ class ExactModel:
                 add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(boundary):.3f}<{e}")
             elif not outline.contains(geom):
                 add("copper_edge_clearance", [i], f"{pd.number} crosses the edge")
+            elif margin is not None and geom.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
+                add("copper_edge_clearance", [i], f"{pd.number} {geom.distance(margin):.3f}<{e} from a Margin edge")
         for side in (0, 1) if edge_on else ():
             for g in A["gfx"]["cu"][side]:
                 if not outline.contains(g):
                     add("copper_edge_clearance", [i], "copper graphic crosses the edge")
                 elif e > 0 and g.distance(boundary) < e - etol:
                     add("copper_edge_clearance", [i], f"copper graphic {g.distance(boundary):.3f}<{e}")
+                elif margin is not None and g.distance(margin) < max(e - self.tol, 0.0) + 1e-9:
+                    add("copper_edge_clearance", [i], f"copper graphic {g.distance(margin):.3f}<{e} from a Margin edge")
         for side, gm, net in getattr(P, "fixed_copper", []):
             for geom, k, pd in A["pads"]:
                 if side not in self.cs[i][k] or (net and pd.net == net):

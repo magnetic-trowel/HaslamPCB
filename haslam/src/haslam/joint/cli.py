@@ -417,7 +417,16 @@ def main(argv=None):
     EX.configure(a.physics_fidelity, a.physics_k)
     from haslam.cli import _numba_cache
     _numba_cache()
-    return run(a)
+    # every uuid the run's own writers draw (haslam.route.critical_write.new_uuid) comes from a generator seeded by
+    # the input and the run's options, not from the OS: KiCad saves items in uuid order and the stages read them back
+    # in file order, so random uuids made the same input and seed give a different board from run to run
+    from haslam.route.critical_write import seeded_uuids, uuid_seed
+    import hashlib
+    key = uuid_seed("haslam.joint.cli run", hashlib.sha256(Path(a.input).read_bytes()).hexdigest(), a.seed,
+                    a.max_iters, a.no_modules, a.no_physics, a.route_parallel, a.no_finish, a.time, sorted(a.set or []),
+                    hashlib.sha256(Path(a.start).read_bytes()).hexdigest() if a.start else None)
+    with seeded_uuids(key):
+        return run(a)
 
 
 if __name__ == "__main__":

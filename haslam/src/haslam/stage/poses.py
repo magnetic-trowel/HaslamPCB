@@ -140,29 +140,11 @@ def _order(cell, members):
     return sorted(members, key=key)
 
 
-_MARGIN = {}
-
-
 def _margin_shapes(board):
-    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance: each shape with its
-    stroke (a 0.1 mm line reaches 0.05 mm past its centre line; haslam.board.kicad_file._stroked), filled shapes
-    filled; None without any. Read from the board file, cached per file."""
-    from pathlib import Path
-    from shapely.ops import unary_union
-    path = getattr(board, "path", None)
-    if not path:
-        return None
-    if path not in _MARGIN:
-        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, _stroked, parse_board, shape_pieces
-        geoms = []
-        try:
-            for g in parse_board(Path(path).read_text(encoding="utf-8")):
-                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
-                    geoms += _stroked(g, *shape_pieces(g))
-        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
-            geoms = []
-        _MARGIN[path] = unary_union(geoms) if geoms else None
-    return _MARGIN[path]
+    """The board's Margin-layer shapes as KiCad's DRC sees them for the copper-to-edge clearance
+    (haslam.board.kicad_file.margin_shapes): stroked, filled shapes filled; None without any."""
+    from haslam.board.kicad_file import margin_shapes
+    return margin_shapes(board)
 
 
 class _RuleBook:

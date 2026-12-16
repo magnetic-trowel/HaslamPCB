@@ -833,6 +833,25 @@ def _converter(b: _B, L, lpart, swn, other):
     if sb == 0 and sbo == 0:
         return None
     kind = 'buck' if sb >= sbo else 'boost'
+    # a converter commutates: its inductor's current needs a switched way in from the input and a way on when that
+    # switch opens. A controller with a pin on the switch node may hold either inside; without one, a buck needs a
+    # switch from a supply net to the node (the high side) and a boost a switch to ground and a rectifier out of the
+    # node. A low-side FET driven from a GPIO into an inductor (n1kdo's 2N7000 pulling a choked open-drain line)
+    # has no input path at all: read as a buck from the GPIO's MCU, its high side had no pad and the DC plan's
+    # current balanced nowhere. Such a part is a switched inductive load, not a converter
+    on_sw = bool(ctrl) and any(p.net == swn for p in b.nl.parts[ctrl].active_pins())
+    feed_sw = bool(hs) or any(o is not None and o not in b.g and o != other and q != ls
+                              for q in fets for o in [fet_terminals(b, q, swn)[1]])
+    rect_out = bool(d_boost) or bool(hs) or any(
+        diode_side(b.nl.parts[d], swn) == 'A' and b.nl.other_net(b.nl.parts[d], swn) not in b.g for d in diodes)
+    can = {'buck': on_sw or feed_sw, 'boost': on_sw or ((bool(ls) or bool(fets)) and rect_out)}
+    if not can[kind]:
+        alt = 'boost' if kind == 'buck' else 'buck'
+        if not can[alt]:
+            return None
+        evs.append(ev('topology', f"no {kind} commutation path at '{b.short(swn)}' (no switch "
+                                  f"{'from the input' if kind == 'buck' else 'and rectifier'}): read as a {alt}", MODERATE))
+        kind = alt
     margin = abs(sb - sbo)
     evs += eb if kind == 'buck' else ebo
     if margin < 1.0:

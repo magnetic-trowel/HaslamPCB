@@ -897,6 +897,43 @@ def export_dsn(path, dsn, out, probes=True):
     _status(dict(ok=True, pads=len(info["pads"])))
 
 
+def _content_key(board, t):
+    """A routing item's content: kind, net, layer(s), geometry and size in internal units (nm)."""
+    cls = t.GetClass()
+    if cls == "PCB_VIA":
+        p = t.GetPosition()
+        return (f"via:{t.GetNetname()}:{int(t.TopLayer())}:{int(t.BottomLayer())}:{p.x}:{p.y}:"
+                f"{t.GetWidth(pcbnew.F_Cu)}:{t.GetDrillValue()}")
+    a, b = t.GetStart(), t.GetEnd()
+    key = f"{cls}:{t.GetNetname()}:{board.GetStandardLayerName(t.GetLayer())}:{a.x}:{a.y}:{b.x}:{b.y}:{t.GetWidth()}"
+    if cls == "PCB_ARC":
+        m = t.GetMid()
+        key += f":{m.x}:{m.y}"
+    return key
+
+
+def _content_uuids(board, items):
+    """Give `items` (tracks, arcs and vias new to the board) uuids that are a function of their content, not random
+    ones: KiCad saves a board's items in uuid order and haslam reads them back in file order, so random uuids for the
+    same copper made later stages see the items in a different order from run to run (and choose differently on
+    ties). Equal items are numbered in their content order; a number whose uuid another item of the board already
+    has (an equal item an earlier import named) is skipped."""
+    mine = {t.m_Uuid.AsString() for t in items}
+    taken = {t.m_Uuid.AsString() for t in board.GetTracks()} - mine
+    taken |= {z.m_Uuid.AsString() for z in board.Zones()}
+    seen = {}
+    for key, t in sorted(((_content_key(board, t), t) for t in items), key=lambda kt: kt[0]):
+        n = seen.get(key, 0)
+        while True:
+            u = str(_uuid.uuid5(_uuid.NAMESPACE_URL, f"haslam-routing:{key}:{n}"))
+            n += 1
+            if u not in taken:
+                break
+        seen[key] = n
+        taken.add(u)
+        t.SetUuid(pcbnew.KIID(u))
+
+
 def _routing(board):
     """Every track, arc and via: uuid, kind, net, layer(s), width or size, lock state."""
     out = []
@@ -934,6 +971,7 @@ def import_ses(path, ses, out, dest):
             if net is None:
                 raise RuntimeError(f"net {before[u]!r} of item {u} vanished in the import")
             t.SetNet(net)
+    _content_uuids(board, [t for t in board.GetTracks() if t.m_Uuid.AsString() not in before])
     routing = _routing(board)
     kept = [r["uuid"] for r in routing if r["uuid"] in before]
     check = _save_checked(board, path, dest)
@@ -980,6 +1018,7 @@ def edit_routing(path, edits_path, out, dest):
         _status(dict(ok=False, error=err))
         return
     added = 0
+    new_items = []
     for a in adds:
         t = pcbnew.PCB_TRACK(board)
         t.SetStart(pcbnew.VECTOR2I(int(round(a["a"][0] * NM)), int(round(a["a"][1] * NM))))
@@ -990,7 +1029,9 @@ def edit_routing(path, edits_path, out, dest):
         if edits.get("lock_all"):
             t.SetLocked(True)
         board.Add(t)
+        new_items.append(t)
         added += 1
+    _content_uuids(board, new_items)
     routing = _routing(board)
     check = _save_checked(board, path, dest)
     _write(out, dict(ok=True, path=dest, removed=removed, widened=widened, added=added, routing=routing,
