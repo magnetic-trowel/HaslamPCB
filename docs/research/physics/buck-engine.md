@@ -1048,7 +1048,33 @@ An ngspice 41 AC deck realizes the reduced two-port using coupled inductors and 
 | 5 Ω | 0.0166% | 0.00372° | 36.93 µV |
 | 50 Ω | 0.0128% | 0.00197° | 41.25 µV |
 
-The ngspice realization alone matched the reduced model within 1.4 × 10⁻¹¹ relative. Gates are 10⁻⁷ for circuit realization, 0.1% for reduction, 1% for field and loaded response and 0.5° for victim phase. Both magnetic methods assume longitudinally uniform conduction and neglect wave propagation. Capacitance is checked separately. These results cannot set an RF operating limit. Full-wave comparison with defined launches, reference planes, mesh and boundary convergence, and a frequency-dependent validity limit remains open. M8a and converter hardware qualification remain separate gates.
+The ngspice realization alone matched the reduced model within 1.4 × 10⁻¹¹ relative. Gates are 10⁻⁷ for circuit realization, 0.1% for reduction, 1% for field and loaded response and 0.5° for victim phase. Both magnetic methods assume longitudinally uniform conduction and neglect wave propagation. Capacitance is checked separately. These results cannot set an RF operating limit. The [openEMS control](#m8b-openems-comparison) adds a separate propagation check on a broadside sheet pair. M8a and converter hardware qualification remain separate gates.
+
+### M8b openEMS comparison
+
+Run `python -B wave8.py trial-wave` in the buck tools directory with the research dependencies, single-thread BLAS and OPENEMS_BIN pointing to the [openEMS 0.37.0 executable](https://github.com/thliebig/openEMS-Project/releases/tag/v0.37.0). The [driver](../../../tools/research/buck/wave8.py) writes XML directly and calls the CLI with two threads. Use a fresh destination. Add `--replay` to recompute the [signed sweep](buck-m8b-wave.csv) and summary from the five saved runs. Replay checks the XML, solver logs, time bases, incident spectrum, receiver mismatch and power. The openEMS executable is only required to generate traces.
+
+Use the M8b vacuum pair with two perfectly conducting 4 × 0.6 mm sheets separated by 0.4 mm. Full-width vertical lumped ports bridge the gap at both ends, with reference planes at x = ±2 mm. Excite the left port with a Gaussian pulse and terminate both ports in 150 Ω. Follow the [openEMS lumped port convention](https://github.com/thliebig/openEMS/blob/master/matlab/AddLumpedPort.m) for voltage and current orientation. Transform each trace at its own timestamps to retain the half-step current offset. Symmetry and reciprocity give the even and odd admittances from the sums and differences of the two port currents divided by the corresponding voltages. Convert those to S11 and S21 at 150 Ω. This single-excitation reconstruction requires a symmetric structure.
+
+The M1 sheet matrix gives 102.42 fF differential capacitance. The high-frequency inductance term of the prism model gives 1.761 nH along the plates and 0.176 nH for the two orthogonal end currents together. A 1 µm numerical thickness approximates the conducting sheet. The comparison uses the lossless limit only and never extrapolates the calibrated copper loss spectrum. Use the same extracted elements without fitting for a symmetric lumped π circuit and a uniform lossless line with half the end inductance at each port. The line approximation distributes all extracted capacitance, including fringing, over the 4 mm length.
+
+| Check | Maximum absolute complex S change | Maximum S21 phase change |
+|---|---:|---:|
+| 100 to 50 µm local mesh | 0.039543 | 0.612° |
+| 50 to 33.33 µm local mesh | 0.013354 | 0.203° |
+| Increase air margin parameter from 4 to 7 mm at 50 µm | 0.000015 | 0.000158° |
+| Double record length at 100 µm | 0.00000111 | 0.000047° |
+
+The grid expands outside the plates with eight PML cells per face. All runs hit their step budgets before the −60 dB energy criterion. The nominal record is about 404 ps. Boundary and duration tests use cheaper grids. Refinement still shifts the apparent differential capacitance at 500 MHz from 112.18 to 108.75 to 107.62 fF. The finest value is 5.1% above the isolated sheet calculation. At the same frequency the apparent inductance is 1.916 nH. Both are finite-frequency port quantities and include launch and grid effects.
+
+Use 40 samples spaced 0.5 GHz from 0.5 to 20 GHz. Require absolute change below 0.02 on the final mesh refinement, 0.005 each for boundary and duration and less than 1° phase change per check. For each frequency add the three observed changes to the model discrepancy and require less than 0.05 absolute complex error on both scattering coefficients and 3° transmission phase error. This empirical allowance is not a rigorous error bound. Stop at the first failed sample.
+
+| Model | Last consecutive passing sample | First failed sample | Worst absolute S error at 1 GHz |
+|---|---:|---:|---:|
+| Lumped π | 6.5 GHz | 7 GHz | 0.00296 |
+| Distributed | 19 GHz | 19.5 GHz | 0.00287 |
+
+These are coupon-specific results. The comparison excludes dielectric and copper losses, vias, slots, asymmetry and switching devices. It leaves the buck solver's production limits unchanged. More geometries and physical measurements remain necessary.
 
 ## M9. Adoption and experiment protocol
 
