@@ -130,7 +130,7 @@ def _flux(B, G, arms, variance):
     return (H+H.T)*(MU0/(8*pi))
 
 
-def _volume_self(mesh, geo):
+def _volume_self(mesh, geo, *, surfaces=False):
     """Exact radial integral for a pair of identical triangles at depth d.
     Average over azimuth and the triangular distribution of depth differences.
     """
@@ -150,7 +150,8 @@ def _volume_self(mesh, geo):
         lo, hi = np.arcsinh(a/height), np.arcsinh((a+length)/height)
         half = (hi-lo)/2
         r = height[:, None]*np.cosh(lo[:, None]+half[:, None]*(u+1))
-        for d, weight in zip(z, wz*(1-z)):
+        # Opposite surface currents have one fixed separation.
+        for d, weight in ([(1.,1.)] if surfaces else zip(z, wz*(1-z))):
             h = mesh.thickness[:, None]*d/r
             s = np.hypot(1., h)
             radial = (s-2*h*h*s+2*h**3)/3 - h + h*h*np.arcsinh(1/h)

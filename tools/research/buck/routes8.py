@@ -76,12 +76,17 @@ def grid(lo,hi,step,edges,margin):
     return ','.join(f'{v:.10g}' for v in lines)
 
 
-def xml(r,step,margin=2.,window=1.,drive=0,slow=False):
+def xml(r,step,margin=2.,window=1.,drive=0,slow=False,loss_band=None):
     root = ET.Element('openEMS')
     add = ET.SubElement
     fd = add(root,'FDTD',NumberOfTimesteps=str(round(window*240/step)),
              endCriteria='1e-7',f_max='3e10')
-    add(fd,'Excitation',Type='0',f0='0',fc='1e10' if slow else '3e10')
+    if loss_band is not None:
+        if not np.isfinite(loss_band) or loss_band<max(F):
+            raise ValueError('excitation must cover extraction band')
+        fd.set('f_max',str(loss_band))
+        fd.set('OverSampling','40')
+    add(fd,'Excitation',Type='0',f0='0',fc=str(loss_band) if loss_band else ('1e10' if slow else '3e10'))
     add(fd,'BoundaryCond',**{a+b:'PML_8' for a in 'xyz' for b in ('min','max')})
     cs = add(root,'ContinuousStructure',CoordSystem='0')
     mesh = add(cs,'RectilinearGrid',DeltaUnit='0.001',CoordSystem='0')
@@ -137,7 +142,8 @@ def run(folder,r,step,**kw):
     (folder/'route.xml').write_bytes(xml(r,step,**kw))
     with (folder/'solver.log').open('w') as log:
         subprocess.run([os.environ.get('OPENEMS_BIN','openEMS'),'route.xml','--numThreads=2'],
-                       cwd=folder,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=1200)
+                       cwd=folder,stdout=log,stderr=subprocess.STDOUT,check=True,
+                       timeout=3600 if kw.get('loss_band') else 1200)
     elapsed = perf_counter()-start
     (folder/'seconds').write_text(str(elapsed))
     print(folder.name,elapsed,flush=True)
@@ -245,8 +251,14 @@ def peec(r,span,depth=2,*,dense=False):
 def measured(folder,r,drive=0):
     import re
     log = (folder/'solver.log').read_text()
+    allowed = ('Max. number of timesteps was reached',)
+    if ET.parse(folder/'route.xml').find('FDTD').get('OverSampling')=='40':
+        # These runs deliberately retain the fine mesh and inspect tail sensitivity.
+        allowed += ('the timestep seems to be very small',
+                    'max. number of timesteps is smaller than three times the excitation')
     if ('Time for ' not in log or 'FDTD cells' not in log or
-            any('warning' in l.lower() and 'Max. number' not in l for l in log.splitlines())):
+            any('warning' in l.lower() and not any(s in l for s in allowed)
+                for l in log.splitlines())):
         raise ArithmeticError('check solver warnings')
     stop = int(re.search(r'Time for (\d+) iterations',log)[1])*float(
         re.search(r'FDTD timestep is: (\S+)',log)[1])

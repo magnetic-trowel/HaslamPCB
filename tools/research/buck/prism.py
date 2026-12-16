@@ -72,12 +72,7 @@ def resistance(B,arms,var,weights,avg,slope):
     return sp.block_diag((*rt,rz)).toarray()
 
 
-def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False,cache=None):
-    """Each drive is a list of signed terminal pairs forming one port mode.
-
-    E.g. [[('A0','A1'),('B1','B0')]] for a differential pair. The ordering
-    of tangential fluxes is depth-major, followed by normal face fluxes.
-    """
+def constraints(mesh,drives,depth,band,grant,eps_r=1.,cache=None):
     if type(depth)!=int or depth<1 or not drives:
         raise ValueError("invalid prism request")
     n = len(mesh.xyz)
@@ -99,7 +94,6 @@ def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False,cache=None):
     normal[normal[:,2]<0] *= -1
     arms = (center[:,None]-mesh.xyz)/2
     var = np.sum(arms**2,axis=(1,2))/12
-    dz = mesh.thickness/depth
     # Stack internal nodes while retaining a single node per electrode.
     port = sp.hstack([D[:p]]*depth)
     inner = sp.kron(sp.eye(depth),D[p:])
@@ -121,6 +115,19 @@ def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False,cache=None):
         raise ValueError("dependent ports")
     keep = np.ones(len(labels),bool)
     keep[np.unique(labels,return_index=True)[1]] = False
+    return B,incidence[keep].toarray(),P[keep],normal,arms,var,area,z0,z1
+
+
+def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False,cache=None):
+    """Each drive is a list of signed terminal pairs forming one port mode.
+
+    E.g. [[('A0','A1'),('B1','B0')]] for a differential pair. The ordering
+    of tangential fluxes is depth-major, followed by normal face fluxes.
+    """
+    base = constraints(mesh,drives,depth,band,grant,eps_r,cache)
+    B,D,P,normal,arms,var,area,z0,z1 = base
+    n = len(mesh.xyz)
+    dz = mesh.thickness/depth
     # RT0 in the plane, linear normal current between the two face fluxes.
     # Their dot product vanishes pointwise in a prism.
     dzall = np.tile(dz,depth)
@@ -140,7 +147,7 @@ def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False,cache=None):
     lt = divergence.T @ sp.diags(diag*np.tile(var,depth)) @ divergence
     ln = slope.T @ sp.diags(diag) @ slope
     L += sp.block_diag((lt,ln)).toarray()
-    args = R,1e-7*symmetric(L),incidence[keep].toarray(),P[keep],band,grant
+    args = R,1e-7*symmetric(L),D,P,band,grant
     if assembly:
         return args,(mesh,depth,B,avg,slope,arms,var,scale,normal)
     return reduce(*args)

@@ -1144,6 +1144,70 @@ On a fixed 0.65 mm plane mesh, 2, 4 and 8 depth cells gave 10.76, 24.81 and 32.3
 
 The timed coupled and C4 meshes are coarser than the final openEMS references. Only use these times for sizing the research workflow.
 
+### M8b. Adaptive broadband conductor loss
+
+**Decision.** Hold M8c. Use this path as a research control. Keep it out of production ranking, thermal sign-off and RF claims. The two-cell copper model loses frequency dependence as its depth cells saturate. The new calculation removes that particular error. Independent comparisons still expose material uncertainty in absolute resistance.
+
+**Implementation.** [loss8.py](../../../tools/research/buck/loss8.py) reuses the grounded prism constraints and circulation basis. Each copper triangle has a conserved total sheet current K. The estimated difference D between its two surface currents is twice the surface normal crossed with the mean H field. Integrate Biot–Savart exactly over each other constant-current source triangle using its signed solid angle and edge integrals. Test at the target centroid. The tangential principal value vanishes for coplanar sources. This is a thin-foil approximation near folds, contacts and edges. It omits explicit edge sidewalls and transverse diffusion.
+
+Use the two limiting currents (K ± D)/2 on opposite surfaces to calculate external magnetic energy, with a separate autocorrelation integral for coincident footprints. Require positive magnetic energy. Represent internal diffusion analytically for each local sheet resistance Rs and thickness t. For x² = jωμ₀t/(4Rs), the even and odd impedances per square are Rs x coth(x) and Rs x tanh(x). Apply these to the respective area integrals of |K|² and |D|². Include the magnetic field of the ideal launch and exclude its dissipation. Include the 20 µm barrel wall. Solve the coupled circulation equations anew at each frequency. Verify summed face heat at 1 A RMS against real input power after subtracting |Vreceiver|²/50 for the coupled case. Test reciprocity, positive loss, exact panel integration against Gaussian quadrature and warm versus fresh matrix assembly.
+
+**Adaptation.** Start at 0.5 mm, rank faces by their largest fraction of dissipated power across the five frequencies, mark 20% of the cumulative score with 12–40 faces per step and subdivide conformingly. Reuse unchanged magnetic interactions. Require at least four refinements and two successive ≤4% changes in resistance at every frequency. Stop at 12 solves or the memory guard with an unresolved result. Freeze the prediction before taking an extra refinement. Repeat the entire solve with a 0.65 mm seed. Changes are empirical indicators with no rigorous error bound.
+
+**Reference.** The [openEMS conducting-sheet operator](https://github.com/thliebig/openEMS/blob/master/FDTD/extensions/operator_ext_conductingsheet.cpp#L188-L249) selects [coefficients](https://github.com/thliebig/openEMS/blob/master/FDTD/extensions/cond_sheet_parameter.h) using the simulation bandwidth. Run openEMS 0.37.0 with a 1 GHz Gaussian, oversampling 40, 50 Ω synthetic and 200 Ω buck launches. Retain the seven geometries and materials above. Compare nominal 0.2 and 0.1 mm grids at 100, 250, 500, 750 and 1000 MHz, recording 9600 and 19200 steps respectively. Use actual staggered time stamps. Repeat the Fourier sums with a cosine taper on the last 15%, after excitation. Check geometry, launch, trace length, receiver and warnings on readback. These records end before the −70 dB target. The prior wideband launches also differed in duration and sometimes source resistance. The comparison does not isolate bandwidth alone.
+
+openEMS measures total input loss including dielectric and radiation effects and treats via cylinders as perfect conductors. A scalar sheet and a plated wall with two-sided proximity loss describe different physical systems. No loss coefficient was fitted to the FDTD response. The buck cases are bridged passive paths on the balanced board. They do not include the active IC or installed component losses.
+
+**Independent numerical controls.** For 18 and 20 µm copper, solve the one-dimensional magnetic diffusion equation with finite differences and recover complex power from surface derivatives. Test both symmetries at 500 kHz, 10 MHz, the five routing frequencies and 3 GHz. With 256, 512, 1024 and 2048 depth cells the worst relative discrepancies over resistance and complex impedance are 0.302%, 0.0771%, 0.0195% and 0.00490%. A second control uses opposing 4 × 0.8 mm foils, 18 µm thick and 0.406 mm apart. Independently resolve width and thickness with graded longitudinal volume filaments and full end electrodes. The 64 × 32 and 96 × 40 volume grids agree within 0.04%. The adaptive surface calculation gives 16.49–55.90 mΩ versus 20.40–65.00 mΩ on the finest volume grid. The 14–19% shortfall survives the local stopping test. At a 1% refinement target the last successful mesh had 2162 triangles and gave 17.99–64.31 mΩ. The next refinement exceeded the 4 GiB budget estimate. The remaining discrepancy ranges from 1.1% at 1 GHz to 11.8% at 100 MHz. The filament control assumes longitudinally uniform current. It cannot validate corners or contact spreading.
+
+**Checks.** [Frequency data](buck-m8b-loss.csv) compare both the preceding two-depth-cell calculation and this solver against the same new fine openEMS result. Percentages are maxima over the band. The provisional model check requires both seeds to pass the extra refinement and agree within 5%. The reference check requires ≤10% grid change and ≤5% taper sensitivity. The comparison check requires ≤15% resistance disagreement. These are separate diagnostics. None substitutes for a fabricated coupon.
+
+**Refinement stress test.** Run separately at a 1% target for up to 14 solves, plus the extra check when applicable. The tight column is the change from the standard prediction to the tighter prediction or the last available estimate if the solver ran out of resources. The tight check requires the 1% run to pass its extra refinement and agree with the standard prediction within 5%. A local `stable` result still needs the independent checks. An `unstable` result failed the extra mesh. `limit` means the refinement count was exhausted and `MemoryError` means the grant could not cover a deeper mesh. Both are inconclusive.
+
+Old and new refer to resistance disagreement with fine openEMS. Audit and seed measure sensitivity to extra refinement and starting mesh. Grid and taper refer to openEMS. X is reactance disagreement with fine openEMS.
+
+| Route | Old | New | Audit | Seed | Tight | Grid | Taper | X | Tight status |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| plane | 66.1% | 28.6% | 2.8% | 4.9% | 5.8% | 8.1% | 2.2% | 2.3% | unstable |
+| slot | 75.9% | 8.5% | 3.0% | 0.9% | 12.3% | 1.7% | 3.1% | 1.2% | limit |
+| transition | 77.8% | 6.1% | 3.2% | 5.4% | 11.4% | 11.7% | 4.5% | 2.4% | limit |
+| coupled | 66.9% | 26.6% | 2.3% | 3.8% | 5.7% | 6.3% | 2.2% | 2.6% | stable |
+| buck_c1 | 84.1% | 19.5% | 2.3% | 1.5% | 2.3% | 8.4% | 3.1% | 6.7% | MemoryError |
+| buck_c4 | 77.9% | 45.0% | 2.0% | 4.6% | 4.9% | 16.6% | 1.6% | 15.5% | limit |
+| buck_output | 85.4% | 37.0% | 2.3% | 1.5% | 6.0% | 12.9% | 4.1% | 6.7% | MemoryError |
+
+All seven cases pass two 4% steps and an extra mesh at both seeds. None clears all the checks. The 1% test on the coupled pair reaches local stability but moves 5.7% from the standard prediction. C4 has the largest R and X disagreement. The finest C4 reference gives 16.6% grid sensitivity in R. The initial fine buck processes timed out before the requested final step. Repeated runs completed all steps. Tapered resistance from the shorter records differed from the completed tapered records by at most 2%. That observation does not rule out slower modes.
+
+**Speed and decomposition.** Include mesh setup and extraction of all five frequencies, after common route preparation. Time a two-thread openEMS CLI run on the 0.2 mm grid. Use the individual synthetic runs and repeat the buck runs separately after the concurrent work. Compare the median of three serial single-BLAS-thread adaptive solves after library warmup. Check the repeated responses. Exclude the extra audit mesh, second seed and strict run from prediction time. Fine 0.1 mm openEMS runs used concurrent jobs and took 646–825 s each. The ratios below compare workload at fixed settings. They do not imply equivalent accuracy.
+
+For the final four columns, hold the standard adaptive mesh fixed and recompute at 1 GHz. Flat uses symmetric diffusion only and zero barrel resistance. Ideal barrel restores asymmetric proximity currents while keeping the barrel lossless. Full includes the plated barrel. The last column gives the fine openEMS estimate. These differences include current redistribution. All four resistance values in each row are in mΩ.
+
+| Route | Faces | openEMS s | Adaptive s | Ratio | Flat | Ideal barrel | Full | Fine openEMS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plane | 915 | 49.30 | 2.61 | 18.9× | 33.1 | 42.0 | 45.4 | 37.9 |
+| slot | 776 | 55.91 | 2.10 | 26.6× | 58.0 | 65.8 | 68.9 | 65.3 |
+| transition | 1005 | 53.32 | 3.36 | 15.9× | 87.6 | 94.0 | 102.6 | 105.9 |
+| coupled | 1001 | 52.50 | 3.53 | 14.9× | 33.7 | 42.8 | 46.2 | 39.6 |
+| buck_c1 | 1919 | 108.53 | 14.71 | 7.4× | 160.6 | 160.6 | 160.6 | 171.0 |
+| buck_c4 | 1506 | 109.73 | 8.22 | 13.3× | 80.2 | 80.2 | 80.2 | 56.2 |
+| buck_output | 1556 | 108.83 | 7.64 | 14.2× | 192.4 | 195.5 | 197.6 | 263.9 |
+
+The plane result moves by 9.0 mΩ when enabling proximity and a further 3.3 mΩ with lossy barrels. The C1 and C4 changes round to zero at this precision. A common multiplier would obscure both the geometry dependence and the opposite signs of the buck errors. Investigate contact spreading, launch representation and unresolved lateral currents before using absolute R in optimization.
+
+**Reproduction.** From `tools/research/buck`, set `OPENEMS_BIN` to the CLI, use single-threaded BLAS and run the following in order with a fresh results directory. The optional concurrent fine sweep only serves as a numerical reference. Keep its cost separate from serial speed tests. Run the control suite with `python -B -m unittest test_loss8 test_routes8`.
+
+```sh
+python -B loss8.py coarse results
+python -B loss8.py fine results --jobs 7
+python -B loss8.py controls results
+python -B loss8.py predict results
+python -B loss8.py tight results
+python -B loss8.py bench results
+python -B loss8.py report results
+```
+
+**Next experiment.** Resolve lateral edge and corner currents in the volume control and compare the same port and barrel models in each solver. Check finer openEMS grids and longer records wherever the reference is sensitive. Before using the results to prune designs, repeat the comparisons with different copper weights and inspect ranking reversals. Retain hardware qualification as a separate requirement.
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.

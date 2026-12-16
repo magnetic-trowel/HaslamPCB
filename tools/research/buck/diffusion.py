@@ -110,11 +110,20 @@ def cycle_field(R,L,D,P,band,grant):
 
     For the incremental prism path only. The dense QR control is independent.
     """
-    from scipy import sparse
-    rows,n = D.shape
+    n = D.shape[1]
     reserve(grant,(24<<20)+128*n*n)
     if not np.isfinite(band) or band<=0 or not np.isfinite(P).all():
         raise ValueError("invalid field")
+    F,N = cycle_basis(D,P)
+    if not N.shape[1]:
+        return reduce(R,L,D,P,band,grant)
+    return _cycle_spectrum(R,L,F,N,band)
+
+
+def cycle_basis(D,P):
+    """A particular current and sparse circulation basis for grounded incidence."""
+    from scipy import sparse
+    rows,n = D.shape
     # The deleted gauge in each connected component maps to a common
     # root. Parallel edges are distinct branches, including depth seams.
     A = sparse.csc_matrix(D)
@@ -138,17 +147,21 @@ def cycle_field(R,L,D,P,band,grant):
             links.append(j)
     if len(tree)!=rows:
         raise ValueError("dependent current constraints")
-    if not links:
-        return reduce(R,L,D,P,band,grant)
     lu = sparse.linalg.splu(A[:,tree])
     F = np.zeros((n,P.shape[1]))
     F[tree] = lu.solve(P)
+    if not links:
+        return F,sparse.csr_matrix((n,0))
     cycles = np.zeros((n,len(links)))
     cycles[links,np.arange(len(links))] = 1
     cycles[tree] = lu.solve(-A[:,links].toarray())
     N = sparse.csr_matrix(cycles)
     if (A @ N).nnz or not np.allclose(A @ F,P,rtol=0,atol=1e-13):
         raise ArithmeticError("invalid cycle basis")
+    return F,N
+
+
+def _cycle_spectrum(R,L,F,N,band):
     # Correct the tree solution to minimum dissipation. Diagonalize
     # magnetic energy in the resistance metric on circulating currents.
     NR = N.T @ R
