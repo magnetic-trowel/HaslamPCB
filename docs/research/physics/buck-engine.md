@@ -23,6 +23,34 @@ These are synthetic regression inputs. An absent requirement stays unknown. A ge
 
 ## Data contracts and ownership
 
+### Initial LLM request
+
+At study creation, ask the driving LLM to gather the characteristics needed by the physical models. Start with the human brief. Use existing records first. Ask the human only about missing intent, acceptance criteria and constraints. Direct component research to manufacturer data, stack and fabrication questions to the fabricator, and fixture questions to the integration owner. Never turn a supplier's typical value into a user requirement. New physical models should declare their input questions here and in the [request generator](../../../tools/research/buck/intake.py) alongside implementation.
+
+From `tools/research/buck`, the offline interface is
+
+```sh
+python -B study.py --intake > request.json
+python -B study.py --intake --answers reply.json > remaining.json
+```
+
+Use `--study path.json` for another study. Before a schematic exists, a minimal input is `{"schema":"haslam.buck-study/1","brief":"Single synchronous buck from 11–15 V to 3.32 V at 5 W"}`. The LLM extracts known requirements and proposes the circuit. Record the selected references, part numbers and requirements in the study, then regenerate requests. The bundled [initial definition](../../../tools/research/buck/buck-332.json) already supplies these operating points, a candidate circuit and partial model evidence. Each request identifies its owner, affected prediction, references and exact response columns. Duplicate parts can share curves while contact and rating tables preserve individual references.
+
+Return the supplied `reply_template` with a cumulative `answers` object. For example, an entry for `environment` could be
+
+```json
+{
+  "kind": "assumed",
+  "source": "M5 thermal experiment",
+  "revision": "1",
+  "conditions": "Open coupon",
+  "uncertainty": "Unknown until installation is specified",
+  "rows": [{"min_C": 25, "max_C": 25, "cooling_text": "10 W/(m² K) per face"}]
+}
+```
+
+Missing, assumed and explicitly unknown inputs remain open. Return a reason for unavailable data. The study digest prevents applying stale replies after a BOM or brief change. Structurally valid evidence moves to review. Review the source, units, domains and completeness before importing into a solver. Intake alone never overrides a physical parameter, proves coverage or certifies a design. The regular M0 report includes the request alongside the ideal reference result. No model API or network access is required.
+
 Keep experiments in `tools/research/buck/` until independently tested. Promote stable interfaces to a separate opt-in package under `haslam/src/haslam/`. Production placement, evaluator scoring and KiCad writers stay unchanged through M8. Use existing board readers, material constants, DRC, experiment storage and job budgets at the boundaries.
 
 | Artifact | Mandatory contents and invariants |

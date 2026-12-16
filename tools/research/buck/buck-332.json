@@ -11,6 +11,21 @@
     "transients and source impedance", "startup and light load", "ambient and cooling",
     "stackup, board dimensions and connectors", "component limits at temperature"],
   "first_variables": ["input capacitor position", "feed geometry", "return geometry"],
+  "intake": {
+    "schema": "haslam.buck-intake/1",
+    "proposals": {
+      "L1": "XGL4030-472MEC",
+      "C1": "CGA5L1X7R1H106K160AC",
+      "C2": "CGA5L1X7R1H106K160AC",
+      "C6": "C3216X5R1V226M160AC",
+      "C7": "C3216X5R1V226M160AC"
+    },
+    "available_models": [
+      {"refs":["U1"], "file":"parts5.py", "scope":"Typical channel resistance curves. Gate and reverse paths remain synthetic."},
+      {"refs":["L1"], "file":"parts5.py", "scope":"25 C DCR and DC bias drop points. No measured magnetic loss."},
+      {"refs":["C1","C2","C6","C7"], "file":"caps5.py", "scope":"Approximate DC bias and ESR curves. Equal sharing assumed."}
+    ]
+  },
   "candidate": {
     "source": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
     "basis": "SLUSEA4D Tables 7-1 and 10-2, sections 8.5 and 10.2.2. 3.3 V row used provisionally at 3.32 V.",

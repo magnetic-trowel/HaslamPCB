@@ -7,13 +7,16 @@ from math import isfinite, isclose
 from pathlib import Path
 
 from reference import Buck
+from intake import intake,read_json
 
 
-def brief():
-    return json.loads(Path(__file__).with_name("buck-332.json").read_text(encoding="utf-8"))
+def brief(path=None):
+    with (Path(path) if path else Path(__file__).with_name("buck-332.json")).open(encoding="utf-8-sig") as f:
+        return read_json(f)
 
 
-def evaluate(study):
+def evaluate(study,reply=None):
+    request = intake(study,reply)
     r, c = study["required"], study["candidate"]
     if (study["schema"] != "haslam.buck-study/1" or not study["brief"] or not c["source"]
             or r["topology"] != "single_nonisolated_synchronous_buck"):
@@ -52,7 +55,7 @@ def evaluate(study):
                     duty=d, valley_A=b.state(0)[0], peak_A=b.state(d)[0],
                     ripple_Vpp=b.state((1+d)/2)[1]-b.state(d/2)[1])
 
-    return dict(status="ideal_full_load_only", load_A=load,
+    return dict(intake=request,status="ideal_full_load_only", load_A=load,
                 divider_only_V=[low*(1+ratio*(1-t)/(1+t)), high*(1+ratio*(1+t)/(1-t))],
                 nominal=[orbit(x, freq[1], 1, max(caps)) for x in line],
                 sensitivity=[orbit(*x) for x in product(line, freq, fractions, caps)],
@@ -60,4 +63,13 @@ def evaluate(study):
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(brief()), indent=2, allow_nan=False))
+    from argparse import ArgumentParser
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--study',help='study JSON, defaults to buck-332.json')
+    parser.add_argument('--intake',action='store_true',help='request missing inputs before simulation')
+    parser.add_argument('--answers',help='cumulative intake reply JSON')
+    args = parser.parse_args()
+    study = brief(args.study)
+    reply = brief(args.answers) if args.answers else None
+    result = intake(study,reply) if args.intake else evaluate(study,reply)
+    print(json.dumps(result,indent=2,allow_nan=False))
