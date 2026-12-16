@@ -392,11 +392,76 @@ def test_surcharge_alone_does_not_price_area(board):
     assert selected["cost"] == 0
 
 
-def test_auto_policy_adds_no_plane_links():
-    """Under the default policy plane links are off (opt-in until A/B tested); a supplied policy keeps them on."""
+def test_auto_policy_offers_plane_links():
+    """The default policy stitches to planes like a supplied one (it goes on to build links: needs the real space);
+    a policy can still turn them off."""
     from types import SimpleNamespace as NS
     from haslam.route import plane_links as PL
     pc_ = NS(sp=None, fills={"GND": {"B.Cu": [object()]}}, o={"vias": True})
-    assert list(PL.links(pc_, "GND", [], [], {}, {"auto": True}, {})) == []
-    with pytest.raises(AttributeError):          # a supplied policy goes on to build links (needs the real space)
-        list(PL.links(pc_, "GND", [], [], {}, {}, {}))
+    assert list(PL.links(pc_, "GND", [], [], {}, {"auto": True, "plane_stitching": False}, {})) == []
+    for cfg in ({"auto": True}, {}):
+        with pytest.raises(AttributeError):
+            list(PL.links(pc_, "GND", [], [], {}, cfg, {}))
+
+
+def test_auto_policy_grows_priced_via_rows(board, monkeypatch):
+    """The default policy grows a row of parallel vias where its sheet solve lowers the loss; a via is a candidate
+    like any copper change, and the row's report carries the price of its holes (none here: it cuts no other net)."""
+    obj = planner(opposite_side(board), "off")
+    import haslam.physics.build as build
+    monkeypatch.setattr(build, "_volts", lambda n: 12.0 if n == "VIN" else None)
+    obj.current = {"VIN": LIMITS["amps"]}
+    obj.o["optimization"] = opt.auto_policy(obj)
+    obj.vector_or_widen()
+    r = obj.stats["optimization"]["VIN"]
+    assert obj.array_vias and r["selected"]["path"] == "via array"
+    assert r["selected"]["side_mw"] >= 0
+    assert r["selected"]["loss_mw"] < min(t["loss_mw"] for t in r["trials"] if "added_vias" not in t)
+
+
+def test_holes_price_or_refuse_cuts_in_other_nets(board):
+    """_Holes: a via's antipad in another net's fill is priced by that net's sheet solves when it carries a known
+    current, costs nothing in a net without current, and is refused under a third net's track on the next layer or
+    in a loaded net with no DC plan. Where the via's own copper holds the land, nothing is cut."""
+    from shapely.geometry import box
+    from haslam.board.model import Via
+    obj = planner(opposite_side(board), dict(nets={"VIN": LIMITS}))
+    v = Via("", "VIN", 125.0, 100.0, .6, .3, ["F.Cu", "B.Cu"])
+    obj.fills = {"SHIELD": {"B.Cu": [box(120, 95, 130, 105)]}}
+    h = opt._Holes(obj, "VIN", obj.o["optimization"])
+    cut = h.cuts(v, {})
+    assert set(cut) == {("SHIELD", "B.Cu")}
+    assert h.price([v], {}, 10.0) == 0.0                                    # no current: no DC loss
+    assert h.cuts(v, {"B.Cu": box(124, 99, 126, 101)}) == {}                # its own copper holds the land
+    obj.adj = {"B.Cu": ["F.Cu"], "F.Cu": ["B.Cu"]}
+    obj.sp.add_track("SIG", "F.Cu", .2, (120, 100), (130, 100), owner="test")
+    assert opt._Holes(obj, "VIN", obj.o["optimization"]).cuts(v, {}) is None   # a return path cut
+    obj.ground = set(obj.ground) | {"SHIELD"}
+    obj.sp.remove([it for it in obj.sp.query("F.Cu", (120, 99, 130, 101)) if it.net == "SIG"])
+    obj.current["SHIELD"] = 1.0
+    assert opt._Holes(obj, "VIN", obj.o["optimization"]).cuts(v, {}) is None   # loaded, no DC plan
+
+
+def test_holes_price_is_the_loaded_nets_extra_loss():
+    """A hole in a loaded net's copper costs the difference of its two sheet solves, never below zero; the drill's
+    disc in the net's own copper costs 2 A rho J^2 t."""
+    from types import SimpleNamespace as NS
+    from shapely.geometry import box, Point
+    from haslam.board.model import Via
+    import haslam.route.copper_opt as m
+    h = m._Holes.__new__(m._Holes)
+    sp = NS(tcu={"F.Cu": .035})
+    h.pc = NS(fills={"GND": {"B.Cu": [box(0, 0, 10, 2)]}}, sp=sp)
+    h.base = {"GND": (1.0, {}, 5.0)}
+    h.cuts = lambda v, own: {("GND", "B.Cu"): Point(v.x, v.y).buffer(.5)}
+    solved = []
+    h._solve = lambda n, fills: solved.append(fills) or 7.5
+    v = Via("", "VIN", 5.0, 1.0, .6, .3, ["F.Cu", "B.Cu"])
+    own = {"F.Cu": box(4, 0, 6, 2)}
+    drill = 2 * math.pi * .15 ** 2 * m.materials.RHO_CU_OHM_MM * 10.0 ** 2 * .035 * 1e3
+    assert h.price([v], own, 10.0) == pytest.approx(2.5 + drill)
+    assert solved[0]["B.Cu"][0].area == pytest.approx(20 - Point(0, 0).buffer(.5).area)
+    h._solve = lambda n, fills: 4.0
+    assert h.price([v], {}, 10.0) == 0.0
+    h._solve = lambda n, fills: None
+    assert h.price([v], {}, 10.0) is None

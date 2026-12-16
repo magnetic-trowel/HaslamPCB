@@ -240,12 +240,16 @@ def _pads(board):
     every pad: the field solve splits the pin's current over them by their conductance), so they are listed once.
     Listed twice, every token list built from them named the pin twice: a regulator's output `[U4.2, U4.2]` summed
     its injection twice in its heat (2x the loss of a SOT-223 LDO), and a part's supply pads were over-counted in its
-    rails' shares. The entry keeps the first non-empty pin type and function among the pads."""
+    rails' shares. The entry keeps the first non-empty pin type and function among the pads. A pad without a number
+    is no pin (no entry)."""
     out, at = {}, {}
     for f in board.footprints:
         out.setdefault(f.ref, [])            # a part with no pad on a net is still a part (no copper of its own)
         for p in f.pads:
-            if not p.net:
+            if not p.net or not p.number:
+                # a pad without a number is no pin of the part (a copper shape of the footprint: tinysniff's gas
+                # sensors' heater and electrode pads on VCC, GND and CH4): its token REF. named all of them, so a
+                # load's supply and return pads were one token on several nets and its current balanced on none
                 continue
             e = (p.number, p.net, p.pintype or "", (p.pinfunction or "").split("/")[0].strip())
             k = (f.ref, p.number, p.net)

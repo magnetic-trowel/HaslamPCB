@@ -13,9 +13,10 @@ from shapely.ops import unary_union
 from haslam.board.kicad_file import load
 from haslam.route import power_copper as pc
 
-sys.path[:0] = ["haslam/tests", "tools/research/llm-design/synth/scripts"]
+from haslam.physics import width_check as wc
+
+sys.path[:0] = ["haslam/tests"]
 import critical_fixtures as F
-import width_check as wc
 
 # Input port -> ideal isolated converter -> lumped USB-C port.
 rails = [

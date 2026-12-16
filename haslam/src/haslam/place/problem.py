@@ -39,6 +39,7 @@ import shapely
 from shapely.geometry import box
 
 from haslam.board import transform
+from haslam.board.kicad_file import margin_shapes
 
 ROTS = (0.0, 90.0, 180.0, 270.0)
 COURTYARD_EXCESS = 0.25   # mm around pads for footprints that draw no courtyard
@@ -635,6 +636,9 @@ class Problem:
         P._severities(board, severity)
         if not P.is_error("copper_edge_clearance"):
             P.edge_clearance = 0.0              # the project does not check copper against the edge
+        # Margin-layer shapes: KiCad's DRC tests copper against them as board edges (at their stroke
+        # width), wherever they lie inside the outline (an enclosure's or a card guide's keep-back line)
+        P.margin_edges = margin_shapes(board) if P.is_error("copper_edge_clearance") else None
         # rule areas a footprint owns move with it (occupancy pieces of the part, see _part);
         # only board-level ones are fixed obstacles
         P._owned_keepouts = {}

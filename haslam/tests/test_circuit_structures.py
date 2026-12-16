@@ -777,3 +777,35 @@ def test_converter_without_cell_hazard_warns():
     hz = converter_without_cell_hazards(brief)
     assert len(hz) == 1 and hz[0]['code'] == 'converter_without_cell' and hz[0]['severity'] == 'warn'
     assert converter_without_cell_hazards({'summary': {}}) == []
+
+
+def _gpio_choke(with_high_side=False):
+    """An MCU module's GPIO drives (through R1) a low-side FET whose drain reaches a signal header pin through a
+    100 uH choke, a sense diode from the drain to another GPIO (n1kdo's open-drain power-on line)."""
+    parts = [IC('U1', 'PicoW', 'Library:RPi_PicoW', [('1', 'GPIO0', 'PWRON', 'bidirectional'),
+                                                     ('2', 'GPIO1', 'SENSE', 'bidirectional'),
+                                                     ('3', 'GND', 'GND', 'power_in'), ('4', 'VSYS', '+5V', 'power_in'),
+                                                     ('5', '3V3', '+3V3', 'power_out')]),
+             C('C1', '10uF', '+5V', 'GND', lib='Capacitor_SMD:C_0805_2012Metric'),
+             R('R1', '100', 'PWRON', 'GATE'), Q('Q1', '2N7000', 'GATE', 'DRAIN', 'GND'),
+             L('L5', '100uH', 'DRAIN', 'PWR_ON', lib='Inductor_THT:L_Axial_L6.6mm_D2.7mm_P10.16mm_Horizontal'),
+             D('D1', 'BAT43', 'DRAIN', 'SENSE'), C('C2', '100nF', 'DRAIN', 'GND'),
+             fp('J1', 'DE15', 'Connector:DE15', [('1', 'PWR_ON', '', 'passive'), ('2', 'GND', '', 'passive')])]
+    if with_high_side:
+        parts.append(Q('Q2', 'AO3401', 'GATE2', 'DRAIN', '+5V'))
+        parts.append(R('R3', '1k', 'PWRON', 'GATE2'))
+    return parts
+
+
+def test_low_side_fet_into_a_choke_is_no_converter():
+    # no switch from a supply into the node and no rectifier out of it: the inductor's current has no input path,
+    # so the node is no switch node, no buck cell is read from the MCU and its far end is no rail (the DC plan's
+    # 'high side has no pad' imbalance)
+    nl, r, st = structures(_gpio_choke())
+    assert 'DRAIN' not in r.switch_nodes
+    assert not [c for c in st['commutation_cells'] if c.get('inductor') == 'L5']
+    # with a switch from +5V into the node it commutates: a buck
+    nl, r, st = structures(_gpio_choke(with_high_side=True))
+    assert 'DRAIN' in r.switch_nodes
+    c = one(st['commutation_cells'], inductor='L5')
+    assert c['class'] == 'buck'
