@@ -37,8 +37,8 @@ class Sources:
         return self.watts(np.outer(a,a.conj()).real)
 
 
-def project(args,order):
-    full = reduce(*args)
+def project(args,order,solver=reduce):
+    full = solver(*args)
     model,q = full.ports.projection(order)
     modes = full.modes if q is None else full.modes @ q
     return model,np.column_stack((full.dc,-modes))
@@ -69,7 +69,7 @@ def filament_sources(assembly,order,temperature=20.):
                    (np.sqrt(r)[:,None]*W)[:,None,:])
 
 
-def prism_sources(assembly,order,temperature=20.):
+def prism_sources(assembly,order,temperature=20.,*,solver=reduce):
     args,geo = assembly
     mesh,d,B,avg,slope,arms,var,scale,normal = geo
     n = len(mesh.xyz)
@@ -79,7 +79,7 @@ def prism_sources(assembly,order,temperature=20.):
     if np.any(weights!=scale):
         from prism import resistance
         args = (resistance(B,arms,var,weights,avg,slope),*args[1:])
-    model,W = project(args,order)
+    model,W = project(args,order,solver)
     e = B.shape[1]
     tang = W[:d*e].reshape(d,e,-1)
     flux = np.stack([B @ w for w in tang]).reshape(d,n,3,-1)

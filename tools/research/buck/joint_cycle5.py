@@ -231,7 +231,17 @@ def cycle(start,events,model,step,record):
                        mean/T,net/T,valley,peak]),row
 
 
-def solve(b,field,step=.2,seed=None):
+def solve(b,field,step=.2,seed=None,*,history=None):
+    try:
+        return _shoot(b,field,step,seed,history)
+    except (ArithmeticError,ValueError,np.linalg.LinAlgError):
+        if not history:
+            raise
+        history.clear()
+        return _shoot(b,field,step,None,history)
+
+
+def _shoot(b,field,step,seed,history):
     if not np.isfinite(step) or step<=0 or field.R.shape!=(len(field.R),)*2:
         raise ValueError("expected positive step and square port matrix")
     from integrals import reserve
@@ -254,7 +264,8 @@ def solve(b,field,step=.2,seed=None):
     x[end:offset] = [b.vin-.02,-.05,0.,5.]
     x[-1] = (b.target+.18)/b.vin+b.dead/b.period
     if seed is not None:
-        x[:offset],x[-1] = seed[:offset],seed[-1]
+        stop = offset+len(cells) if history is not None else offset
+        x[:stop],x[-1] = seed[:stop],seed[-1]
     empty = np.empty((0,0))
     rec = np.empty((int(np.ceil(count_bound)),n))
     def residual(y,h,log=empty):
@@ -264,12 +275,21 @@ def solve(b,field,step=.2,seed=None):
     slow += [offset+i for i,t in enumerate(cells[:,1]) if t>b.period/4]
     probe = 2. if step>=.2 else .4
     J = -np.eye(len(x))
-    base,_ = residual(x,probe)
-    for k in slow:
-        y = x.copy()
-        y[k] += 1e-5
-        y[ports-2] = y[ports-1]-b.load-y[ports-3]
-        J[:,k] = (residual(y,probe)[0]-base)/1e-5
+    # Only terminal and capacitor states have fixed coordinates across
+    # hot re-diagonalizations. Rebuild modal rows and columns from -I.
+    fixed = np.r_[0:offset+len(cells),-1]
+    block = np.ix_(fixed,fixed)
+    if history and history['J'].shape==(len(fixed),)*2:
+        J[block] = history['J']
+    else:
+        base,_ = residual(x,probe)
+        for k in slow:
+            y = x.copy()
+            y[k] += 1e-5
+            y[ports-2] = y[ports-1]-b.load-y[ports-3]
+            J[:,k] = (residual(y,probe)[0]-base)/1e-5
+        if history is not None:
+            history['J'] = J[block]
     r,data = residual(x,step,rec)
     for _ in range(20):
         if max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:

@@ -34,6 +34,23 @@ def frontier(rows):
     return sorted(keep)
 
 
+def review_set(*tables):
+    """Keep every possible member across supplied meshes and guard outcomes.
+
+    An uncertain design cannot eliminate another. This is a work queue,
+    never a declaration of feasibility or a bound on an untested mesh.
+    """
+    keep = set()
+    for rows in tables:
+        front = frontier(rows)
+        keep.update(front)
+        for key,row in rows.items():
+            if row['status'] in UNKNOWN and ('objectives' not in row or not any(
+                    dominates(rows[k]['objectives'],row['objectives']) for k in front)):
+                keep.add(key)
+    return sorted(keep)
+
+
 def evaluate(raw,tier,limits):
     if tier not in ('full','screen'):
         raise ValueError("unknown solver")
@@ -43,6 +60,8 @@ def evaluate(raw,tier,limits):
         return dict(status=status,reason=raw['reason'])
     if status!='solved' or pop=='0000':
         raise ValueError("unexpected candidate state")
+    if raw.get('lands')!='sheet-v1':
+        raise ValueError("obsolete empty-land boundary conditions")
     corners = []
     for vin in LINES:
         pair = raw['points'][str(int(vin))]
@@ -53,6 +72,16 @@ def evaluate(raw,tier,limits):
             raise ValueError("line mismatch")
         corners.append(corner(row,pop,limits))
     return aggregate(corners,pop)
+
+
+def audited_front(records,limits):
+    """Full controls for a declared subset, including every screen loser."""
+    if not records or any(k!=r['id'] or r['status']!='solved' for k,r in records.items()):
+        raise ValueError("missing direct control")
+    rows = {k:evaluate(r,'full',limits) for k,r in records.items()}
+    if any(r['status'] in UNKNOWN for r in rows.values()):
+        raise ValueError("unresolved direct control")
+    return frontier(rows)
 
 
 def read(path):
@@ -98,6 +127,7 @@ def rank(records,limits=Limits()):
                 incomplete=incomplete,hardware_validated=False,
                 objectives=['board_W','peak_C','victim_ratio','cost_units'],
                 limits=asdict(limits),cost=COST,library={k:asdict(p) for k,p in LIBRARY.items()},
+                review=review_set(direct['rows'],by_tier['screen']['rows']),
                 frontier=direct['front'],**by_tier)
 
 

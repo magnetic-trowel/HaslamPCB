@@ -10,7 +10,6 @@ from joint5 import PCB,device,CONTACTS
 from mount5 import geometry,extrude,BAND,GRANT
 from joint_heat5 import board_model
 from thermal46 import prism_sources
-from diffusion import Spectrum
 from electro5 import fixed_point
 from loop5 import accelerate
 from joint_cycle5 import solve
@@ -64,18 +63,20 @@ def artwork(route):
     return '\n'.join(lines+[')',''])
 
 
-def setup(path):
-    mesh,ports = geometry(path,(),(),drives=PORTS,span=2.5)
-    return extrude(mesh,ports,2,band=BAND,grant=GRANT,assembly=True)
+def setup(path,span=2.5,cache=None):
+    mesh,ports = geometry(path,(),(),drives=PORTS,span=span)
+    return extrude(mesh,ports,2,band=BAND,grant=GRANT,assembly=True,cache=cache)
 
 
-def restrict(s,active):
-    """Open terminals inject zero current. Retain all eddy coordinates."""
-    m = s.model
-    ix = np.ix_(active,active)
-    f = Spectrum(m.R[ix],m.L[ix],m.tau,np.ascontiguousarray(m.g[:,active]),m.band)
-    cols = np.r_[active,np.arange(len(m.R),len(m.R)+len(m.tau))]
-    return replace(s,model=f,factors=np.ascontiguousarray(s.factors[:,:,cols]))
+def populate(mesh,active,cache=None):
+    """Retain every copper triangle. Only soldered terminals constrain voltage."""
+    ports = [PORTS[i] for i in active]
+    live = {name for drive in ports for pair in drive for name in pair}
+    keep = [i for i,p in enumerate(mesh.electrodes) if p.name in live]
+    remap = dict(zip(keep,range(len(keep))))
+    sheet = replace(mesh,electrodes=tuple(mesh.electrodes[i] for i in keep),
+                    pads=tuple(remap.get(i,-1) for i in mesh.pads))
+    return extrude(sheet,ports,2,band=BAND,grant=GRANT,assembly=True,cache=cache)
 
 
 def terminals(pop):
@@ -88,7 +89,7 @@ def terminals(pop):
 
 
 class Fixture:
-    def __init__(self,route):
+    def __init__(self,route,*,span=2.5):
         import hashlib
         self.route = route
         text = artwork(route)
@@ -96,10 +97,10 @@ class Fixture:
         with TemporaryDirectory() as tmp:
             path = Path(tmp)/'buck.kicad_pcb'
             path.write_text(text)
-            self.a = setup(path)
+            self.cache = {}
+            self.a = setup(path,span,self.cache)
             self.board,self.transfer = board_model(path,self.a,{k:CONTACTS.get(k,35.) for k in NAMES},
                                                   pitch=.2,h=40.)
-        self.base = prism_sources(self.a,3)
         self.mask = None
 
     def configure(self,pop):
@@ -113,11 +114,16 @@ class Fixture:
             active = [0,1,*[i+2 for i in mask],6,7,8]
             names = tuple(NAMES[i] for i in active[:-1])
             links = [self.board.junctions[i] for i in active[:-1]]
+            assembly = self.a if len(mask)==4 else populate(self.a[1][0],active,self.cache)
+            base = prism_sources(assembly,3)
             self.thermal = Thermal(self.board.m,[.382],h=self.board.h,junctions=links)
+            self.assembly,self.base = assembly,base
             self.names,self.active,self.mask = names,active,mask
         self.provider = terminals(pop)
+        self.history = {}
+        self.previous = None
 
-    def point(self,vin,level,initial=None,step=None,*,plain=False):
+    def point(self,vin,level,initial=None,step=None,*,plain=False,reuse=True):
         from joint5 import reheat,recover
         start = perf_counter()
         if level not in ('full','screen') or vin not in (11.,13.,15.):
@@ -126,20 +132,23 @@ class Fixture:
         h = step or (.025 if direct else .2)
         names = self.names
         count = len(names)
+        fast = reuse and not (direct or plain)
+        shooting = {} if fast else None
         seed = None
+        predictors = 0
         def iteration(t):
-            nonlocal seed
+            nonlocal seed,predictors
             temps = dict(zip(names,t[:count]))
             if direct:
                 # Fresh, unprojected volume solve using only populated drives.
-                args,geo = self.a
-                args = (*args[:3],args[3][:,self.active],*args[4:])
+                args,geo = self.assembly
                 s = prism_sources((args,geo),len(args[0]),t[count:])
             else:
-                s = restrict(reheat(self.base,np.tile(t[count:],2)),self.active)
+                s = reheat(self.base,np.tile(t[count:],2))
             m = s.model
             b = device(m,vin,temps,self.provider,refs=names[2:])
-            x,data,rec = solve(b,m,h,seed)
+            predict = fast and step is None and predictors<2
+            x,data,rec = solve(b,m,.8 if predict else h,seed,history=shooting)
             seed = x
             watts,j,metrics = recover(s,b,data,rec)
             cells = self.transfer @ watts.reshape(2,-1).sum(0)
@@ -153,8 +162,31 @@ class Fixture:
                        thermal_W=imbalance,modes=len(m.tau),R_ohm=m.R.tolist(),L_H=m.L.tolist(),
                        refs=names,capacitors=[vars(p) for bank in b.networks for p in bank.parts],
                        choke_H=b.choke*1e-9,winding_ohm=b.winding,high_ohm=b.high,low_ohm=b.low)
+            if predict:
+                predictors += 1
+                if np.max(abs(state-t))<.02:
+                    # Never accept a coarse orbit, even at a fixed point.
+                    predictors = 2
+                    return iteration(t)
             return state,row
         cold = np.full(count+self.transfer.shape[1],25.)
-        row = (fixed_point if plain else accelerate)(iteration,cold if initial is None else initial)
+        if fast and initial is None:
+            initial = self.previous
+        start_state = cold if initial is None else initial
+        if plain:
+            row = fixed_point(iteration,start_state)
+        else:
+            try:
+                row = accelerate(iteration,start_state,tol=.0015 if fast else .002,
+                                 history=self.history if fast else None)
+            except (ArithmeticError,ValueError,np.linalg.LinAlgError):
+                if not fast:
+                    raise
+                self.history.clear()
+                predictors = 2
+                shooting = seed = None
+                row = fixed_point(iteration,cold)
+        if fast:
+            self.previous = row['state'].copy()
         row['seconds'] = perf_counter()-start
         return row

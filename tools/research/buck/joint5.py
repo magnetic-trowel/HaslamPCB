@@ -104,7 +104,8 @@ class Joint:
         self.factory = factory
         self.assembly = assembly(path,cache=cache,**options)
         self.depth = self.assembly[1][1]
-        self.base = prism_sources(self.assembly,order)
+        from diffusion import cycle_field,reduce
+        self.base = prism_sources(self.assembly,order,solver=cycle_field if cache is not None else reduce)
         if set(contacts)!=set(CONTACTS):
             raise ValueError("supply all seven contact resistances")
         ordered = {k:contacts[k] for k in CONTACTS}
@@ -122,6 +123,7 @@ class Joint:
             raise ValueError("outside line or temperature study")
         begin = perf_counter()
         seed = None
+        shooting = {} if accelerated and level=='screen' else None
         def iteration(state):
             nonlocal seed
             temperatures = dict(zip(CONTACTS,state[:7]))
@@ -133,7 +135,7 @@ class Joint:
             else:
                 s = reheat(self.base,cells)
             b = device(s.model,vin,temperatures,self.provider,self.factory)
-            x,data,rec = solve(b,s.model,STEPS[level],seed)
+            x,data,rec = solve(b,s.model,STEPS[level],seed,history=shooting)
             seed = x
             copper,powers,metrics = recover(s,b,data,rec)
             watts = self.transfer @ copper.reshape(self.depth,-1).sum(0)
@@ -161,7 +163,7 @@ class Joint:
             try:
                 result = accelerate(iteration,cold if initial is None else initial)
             except (ArithmeticError,ValueError,np.linalg.LinAlgError):
-                seed = None
+                shooting = seed = None
                 fallback = True
                 result = fixed_point(iteration,cold)
         else:

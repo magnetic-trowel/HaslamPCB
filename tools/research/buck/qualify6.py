@@ -78,6 +78,35 @@ def verify(records,limits=Limits()):
     return result
 
 
+def scenarios(result):
+    """Bound membership over every assignment of the three guarded cases.
+
+    This sensitivity experiment never changes the actual eligibility flags.
+    """
+    keys = sorted(result['incomplete'])
+    if keys!=['wide-0B0B','wide-0BB0','wide-BB00'] or result['status']!='provisional':
+        raise ArithmeticError("unexpected M6.5a uncertainty set")
+    fronts = []
+    for flags in product((False,True),repeat=len(keys)):
+        admitted = {k for k,on in zip(keys,flags) if on}
+        pair = []
+        for tier in ('full','screen'):
+            rows = result[tier]['rows']
+            if any(rows[k]['status']!='unresolved' for k in keys):
+                raise ArithmeticError("expected guarded cases")
+            ids = sorted(k for k,v in rows.items() if v['status']=='feasible' or k in admitted)
+            x = np.array([rows[k]['objectives'] for k in ids])
+            lost = (np.all(x[:,None]>=x[None,:],axis=2)&np.any(x[:,None]>x[None,:],axis=2)).any(1)
+            pair.append({k for k,drop in zip(ids,lost) if not drop})
+        if pair[0]!=pair[1]:
+            raise ArithmeticError(("conditional front mismatch",flags))
+        fronts.append(pair[0])
+    if sorted(set.union(*fronts))!=result['review']:
+        raise ArithmeticError("review queue omitted or added a conditional member")
+    print('conditional sizes',list(map(len,fronts)),'intersection',len(set.intersection(*fronts)),
+          'union',len(set.union(*fronts)))
+
+
 def audit(records):
     result = verify(records)
     raw = result['screen']
@@ -86,15 +115,16 @@ def audit(records):
     print('decisions',Counter(r['status'] for r in result['full']['rows'].values()))
     print('full front',len(exact),sorted(exact))
     print('raw missed',sorted(exact-provisional),'raw extra',sorted(provisional-exact))
-    if result['incomplete']:
-        raise ArithmeticError("provisional control")
+    scenarios(result)
     errors,temps,times = [],[],[]
     for route in ('thin','wide'):
         a = Fixture(route)
-        modes = len(a.a[0][0])-len(a.a[0][2])
         for name,row in records.items():
             if not name.startswith(route) or row['status']!='solved':
                 continue
+            a.configure(name.split('-')[1])
+            args = a.assembly[0]
+            modes = len(args[0])-len(args[2])
             for point in row['points'].values():
                 s,b = point['screen'],point['full']
                 if b['modes']!=modes or s['modes']>=modes:

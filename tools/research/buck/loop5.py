@@ -7,7 +7,7 @@ from time import perf_counter
 import numpy as np
 
 
-def accelerate(step,start,tol=.002,limit=14):
+def accelerate(step,start,tol=.002,limit=14,*,history=None):
     """Anderson mixing with at most three residual differences.
 
     Accept only a measured fixed point. If extrapolation crosses a model
@@ -22,6 +22,9 @@ def accelerate(step,start,tol=.002,limit=14):
         residual = value-state
         error = np.max(abs(residual))
         if error<tol and np.all((value>=-40)&(value<=150)):
+            if history is not None and residuals:
+                history['D'] = np.diff(residuals+[residual],axis=0).T
+                history['F'] = np.diff(values+[value],axis=0)
             return dict(result,iterations=i+1,residual_K=float(error),state=value)
         if residuals and error>np.max(abs(residuals[-1])):
             values.clear()
@@ -29,6 +32,11 @@ def accelerate(step,start,tol=.002,limit=14):
         values = values[-3:]+[value]
         residuals = residuals[-3:]+[residual]
         state = value
+        if i==0 and history:
+            # Secants from the previous line are predictors only.
+            correction = np.linalg.lstsq(history['D'],residual,rcond=1e-7)[0] @ history['F']
+            if np.max(abs(correction))<=2*error:
+                state = value-correction
         if len(values)>1:
             D = np.diff(residuals,axis=0).T
             weights = np.linalg.lstsq(D,residual,rcond=1e-7)[0]

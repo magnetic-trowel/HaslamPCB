@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. M6–M9 are proposed work.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. Mesh-sensitive decisions remain open before M7.
 
 ## First deliverable and boundaries
 
@@ -818,6 +818,60 @@ The full sweep took 735.45 s including both tiers, layout setup and archive writ
 
 Separate ambient-start controls at thin-000A / 11 V, wide-AB0B / 13 V and wide-BBBB / 15 V required seven unmixed full iterations each. Median screen and cold full times were 0.289 s and 6.196 s respectively after kernel warmup. Warm and cold full results differed by at most 0.00034% and 0.00019 K. Timings are local observations, including some concurrent regression-test activity during the main batch.
 
+## M6.5a. Numerical integrity and design-loop latency
+
+### M6.5a implementation and gates
+
+Treat the original M6 table as historical. Its open ports left equipotential electrodes on bare copper. That shortcut bypassed part of the path through each empty land. The [corrected experiment](../../../tools/research/buck/coupon6.py) keeps every triangle, demotes each empty land to ordinary finite-conductivity copper, restores the in-plane and through-thickness current unknowns and removes the package and its thermal contact. Populated contacts still use ideal full-depth electrodes. Require the `sheet-v1` boundary tag on solved records. Replay pre-change evidence at commit `9bddd8a5`.
+
+- Reuse the magnetic integral matrix exactly for identical ordered triangles, thickness and depth. Rebuild incidence, losses, projection and contacts for each occupied set. Part substitutions at fixed occupancy share this extraction. For routed edits reuse the thermal factor only if the grid, stack, copper raster, vias, cooling and junction links agree exactly. Always update heat weights.
+- In the reduced solve, reuse the physical block of the shooting Jacobian within one operating point. Discard modal coordinates when hot copper rotates the field basis. Use the prior line's temperatures and up to three thermal secants for the first update within one population. Bound the correction and restart cold if acceleration fails.
+- Allow two 0.8 ns predictor cycles of thermal iteration. Require a fresh 0.2 ns or finer final orbit and measured closure within 0.0015 K for the accelerated path (0.002 K on cold fallback). The unprojected control uses 0.025 ns and 0.002 K. It receives only temperatures. Check the full mode count for each occupied set.
+- Reconstruct the four objectives and all hard decisions independently, including every screen loser. Require identical full and screen fronts, no status differences, less than 1% maximum relative scalar discrepancy and less than 0.02 K device discrepancy. Also rerun three unmixed ambient-start controls. A different mesh is a separate experiment.
+- Measure serial latency against the same corrected board with the original Anderson iteration. Time extraction separately. Aspirational budgets are 100 ms per geometry update, 50 ms per screen and 250 ms for a three-line layout. Parallel throughput alone cannot demonstrate these budgets.
+
+Use the M6 commands above with a new archive path. For independent worker processes add `--workers 8` to the sweep and keep each BLAS library single-threaded. Budget one solver workspace per worker. Run the [additional checks](../../../tools/research/buck/audit65.py) separately.
+
+```sh
+python -B audit65.py m65.jsonl --timings
+python -B audit65.py m65.jsonl
+```
+
+### M6.5a numerical evidence
+
+The [corrected 162-ID table](buck-m65.csv) supersedes the M6 table. Both tiers completed all 480 operating points. The independent full-order reconstruction found 145 feasible, 12 infeasible, three unresolved and two invalid. The raw screen matched every status and all **41 eligible front members**. Keep the result provisional.
+
+At 11 V the 0.8 A limit falls inside the ±5 mA interval for wide-0B0B (C4, 803.14 mA), wide-0BB0 (C3, 797.10 mA) and wide-BB00 (C2, 801.56 mA). Across all eight hypothetical eligibility assignments both tiers gave identical fronts of size 41–43. Their intersection has 41 members and their union 44. The optimizer returns this larger review queue separately. An uncertain candidate cannot eliminate another candidate or win selection. Across meshes retain the union of review queues. These checks cover the tested discretizations only.
+
+The largest relative scalar error was 0.5393% on wide-AAAA at 15 V. Maximum temperature difference was 0.00421 K. Maximum relative objective discrepancies were 0.00633% in loss, 0.00452% in peak °C, 0.2721% in pickup and zero in cost. Warm full checks took one thermal iteration at 424 corners and two at 56. The three independent ambient starts each took seven full iterations, median 5.55 s. Their largest discrepancies from the warm controls were 0.00038% and 0.00022 K. These are numerical comparisons within the assumed device and thermal models.
+
+| Serial median on this host | Previous method | Accelerated | Reduction |
+|---|---:|---:|---:|
+| One screened point | 215 ms | 151 ms | 30% |
+| Three lines, extraction already done | 662 ms | 486 ms | 27% |
+| Routed geometry update | 1,457 ms | 716 ms | 51% |
+
+The first two rows alternate timing order on six corrected populations after kernel warmup. The third uses five successive M5 return-width edits, including three small enough to leave the thermal network unchanged. Compare against previous incremental assembly with dense QR and fresh thermal factorization. Fresh extraction took 1,773 ms median. Timings varied considerably. The accelerated edit path solves Kirchhoff constraints on a spanning tree, then solves for circulating currents in the remaining independent loops. Compare against dense QR on fresh geometry, including the impedance matrix at 21 frequencies and local AC heat at five. The full controls always use dense QR. The eight-worker control took 300.7 s including setup and writing. This measures batch throughput. All three serial latency goals remain open.
+
+### M6.5a mesh sensitivity
+
+At 0.8 mm maximum panel span the independent full and reduced reruns on six layouts at all three lines preserved the same five-member subset front as 2.5 mm. Maximum full-order changes on this subset were 1.46 mW and 0.158 K. The largest refined screen discrepancy was 0.490%.
+
+Screening **all 160** populated layouts at 0.8 mm exposed changes that the six-layout sample missed. The screen front grew to 42. Full checks confirmed that wide-0BB0 and wide-BB00 cleared the guard at this resolution, and that wide-BABA dominated wide-ABAA. Repeat the sensitive comparisons at 0.65 mm. The signs below are for BABA minus ABAA. Negative favors BABA.
+
+| Span | Full pickup difference | Screen pickup difference | Full C3 RMS on wide-0BB0 at 11 V |
+|---|---:|---:|---:|
+| 2.5 mm | +17.52 µV | +24.51 µV | 797.10 mA |
+| 0.8 mm | −14.09 µV | −1.81 µV | 794.23 mA |
+| 0.65 mm | −5.06 µV | +6.31 µV | 797.24 mA |
+
+The 0.65 mm screen therefore keeps an extra member in this pair. The direct rerank retains only wide-BABA. The primary sweep still checks every ID at full order. The refined sweep checks selected cases at full order and cannot certify the whole refined front. The 44-member review queue retains all observed contenders. Neither mesh-independent membership nor a general screen-only pruning rule has been established. **Hold M7** until refinement resolves the sensitive cases or explicit bounds protect decisions across meshes. Keep the synthetic ratings and guard bands unchanged.
+
+```sh
+python -B audit65.py m65.jsonl --mesh-screen
+python -B audit65.py m65.jsonl --close
+```
+
 ## M7. Geometry optimization and host integration
 
 - Add continuous capacitor translations, trace widths and via positions inside a fixed topology. Derive adjoints for loaded objectives. Compare directional derivatives with centered finite differences over multiple step sizes away from topology changes. Target 1% agreement for significant smooth derivatives.
@@ -840,7 +894,7 @@ Compare a human layout, current main and generated alternatives under the same c
 
 ## M9. Adoption and experiment protocol
 
-M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 validates decisions before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
+M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions, speed and ranking sensitivity before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
 
 - Freeze control commits, board hashes, seeds, numerical budgets, hardware, thread counts and time limits before running comparisons. Follow [experiment tiers](../../topics/verification/experiment-tiers.md) and record runs through haslamres. Include synthesis, failed attempts, export and verification in the clock.
 - Compare feasible designs per hour, peak memory, missed feasible members versus enumeration, hypervolume with a fixed reference point, and ranking reversals. Audit a random sample of screened-out designs. Distinguish solver failure from physical failure and job timeout.

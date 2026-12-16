@@ -75,4 +75,15 @@ def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020,cache=None):
     links = [(sorted(pads),1/contacts[k],0.) for k,pads in junctions.items()]
     if cache is not None:
         cache['overlap'] = overlaps
-    return Thermal(mesh,board.stackup.gaps,h=h,junctions=links),transfer
+        # A sub-grid edit can change overlap weights without changing a
+        # single conductance. Keep the factor only on exact input equality.
+        key = (grid,tuple((l.name,l.z,l.t) for l in layers),mesh.lab.tobytes(),
+               tuple((v.x,v.y,tuple(v.layers),v.drill,v.plating) for v in mesh.vias),
+               tuple(board.stackup.gaps),h,
+               tuple((tuple(cells),g,ga) for cells,g,ga in links))
+        if key==cache.get('thermal_key'):
+            return cache['thermal'],transfer
+    thermal = Thermal(mesh,board.stackup.gaps,h=h,junctions=links)
+    if cache is not None:
+        cache.update(thermal_key=key,thermal=thermal)
+    return thermal,transfer

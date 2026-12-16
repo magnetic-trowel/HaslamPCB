@@ -15,7 +15,7 @@ POPS = sorted(map(''.join,product('0AB',repeat=4)),key=lambda p:tuple(c!='0' for
 
 def evaluate(engine,pop):
     identity = engine.route+'-'+pop
-    result = dict(id=identity,digest=engine.digest,points={})
+    result = dict(id=identity,digest=engine.digest,points={},lands='sheet-v1')
     if pop=='0000':
         return dict(result,status='invalid',reason='empty input bank')
     try:
@@ -37,27 +37,53 @@ def evaluate(engine,pop):
     return dict(result,status='solved')
 
 
-def sweep(path,routes=ROUTES):
+def stream(task):
+    route,pops = task
+    try:
+        check_artwork(route)
+        engine = Fixture(route)
+    except (ValueError,ArithmeticError,MemoryError,TimeoutError) as exc:
+        status = ('unsupported' if isinstance(exc,Unsupported) else
+                  'unresolved' if isinstance(exc,(MemoryError,TimeoutError)) else
+                  'invalid' if isinstance(exc,ValueError) else 'failed')
+        for pop in pops:
+            yield dict(id=route+'-'+pop,status=status,reason=str(exc),points={})
+        return
+    for pop in pops:
+        yield evaluate(engine,pop)
+
+
+def batch(task):
+    return list(stream(task))
+
+
+def sweep(path,routes=ROUTES,workers=1):
+    from concurrent.futures import ProcessPoolExecutor
+    from contextlib import nullcontext
+    from itertools import groupby
+    if workers<1:
+        raise ValueError("positive worker count required")
     start = perf_counter()
-    with Path(path).open('x',encoding='utf-8') as out:
+    tasks = [(route,POPS) for route in routes]
+    if workers>1:
+        # Keep occupancy groups together, splitting only large groups.
+        tasks = []
         for route in routes:
-            try:
-                check_artwork(route)
-                engine = Fixture(route)
-            except (ValueError,ArithmeticError,MemoryError,TimeoutError) as exc:
-                status = ('unsupported' if isinstance(exc,Unsupported) else
-                          'unresolved' if isinstance(exc,(MemoryError,TimeoutError)) else
-                          'invalid' if isinstance(exc,ValueError) else 'failed')
-                for pop in POPS:
-                    row = dict(id=route+'-'+pop,status=status,reason=str(exc),points={})
-                    print(json.dumps(row),file=out,flush=True)
-                continue
-            for pop in POPS:
-                row = evaluate(engine,pop)
+            for _,group in groupby(POPS,key=lambda p:tuple(c!='0' for c in p)):
+                pops = list(group)
+                tasks.extend((route,pops[i:i+4]) for i in range(0,len(pops),4))
+    with Path(path).open('x',encoding='utf-8') as out, (
+            ProcessPoolExecutor(workers) if workers>1 else nullcontext()) as pool:
+        for rows in (pool.map(batch,tasks) if pool else map(stream,tasks)):
+            for row in rows:
                 print(json.dumps(row,allow_nan=False,separators=(',',':')),file=out,flush=True)
                 print(row['id'],row['status'],round(perf_counter()-start,2),flush=True)
 
 
 if __name__=='__main__':
-    import sys
-    sweep(sys.argv[1])
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('path')
+    parser.add_argument('--workers',type=int,default=1)
+    args = parser.parse_args()
+    sweep(args.path,workers=args.workers)

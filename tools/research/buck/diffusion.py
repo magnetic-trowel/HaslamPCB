@@ -105,6 +105,69 @@ def reduce(R,L,D,P,band,grant):
     return Field(model,whiten(F),whiten(modes),R)
 
 
+def cycle_field(R,L,D,P,band,grant):
+    """Eliminate grounded incidence constraints via fundamental cycles.
+
+    For the incremental prism path only. The dense QR control is independent.
+    """
+    from scipy import sparse
+    rows,n = D.shape
+    reserve(grant,(24<<20)+128*n*n)
+    if not np.isfinite(band) or band<=0 or not np.isfinite(P).all():
+        raise ValueError("invalid field")
+    # The deleted gauge in each connected component maps to a common
+    # root. Parallel edges are distinct branches, including depth seams.
+    A = sparse.csc_matrix(D)
+    parent = list(range(rows+1))
+    def root(i):
+        while i!=parent[i]:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    tree,links = [],[]
+    for j in range(n):
+        lo,hi = A.indptr[j:j+2]
+        if hi-lo not in (1,2) or abs(A.data[lo])!=1 or (hi-lo==2 and A.data[lo]!=-A.data[lo+1]):
+            raise ValueError("expected grounded incidence")
+        a = root(A.indices[lo])
+        b = root(A.indices[lo+1] if hi-lo==2 else rows)
+        if a!=b:
+            tree.append(j)
+            parent[a] = b
+        else:
+            links.append(j)
+    if len(tree)!=rows:
+        raise ValueError("dependent current constraints")
+    if not links:
+        return reduce(R,L,D,P,band,grant)
+    lu = sparse.linalg.splu(A[:,tree])
+    F = np.zeros((n,P.shape[1]))
+    F[tree] = lu.solve(P)
+    cycles = np.zeros((n,len(links)))
+    cycles[links,np.arange(len(links))] = 1
+    cycles[tree] = lu.solve(-A[:,links].toarray())
+    N = sparse.csr_matrix(cycles)
+    if (A @ N).nnz or not np.allclose(A @ F,P,rtol=0,atol=1e-13):
+        raise ArithmeticError("invalid cycle basis")
+    # Correct the tree solution to minimum dissipation. Diagonalize
+    # magnetic energy in the resistance metric on circulating currents.
+    NR = N.T @ R
+    B = symmetric(NR @ N)
+    F -= N @ linalg.solve(B,NR @ F,assume_a='pos')
+    G = symmetric((N.T @ L) @ N)
+    tau,V = linalg.eigh(G,B)
+    if np.any(tau<=0):
+        raise Unsupported("indefinite magnetic diffusion")
+    modes = N @ V
+    LF = L @ F
+    link = modes.T @ LF
+    g = link/tau[:,None]
+    instant = symmetric(F.T @ LF-g.T @ link)
+    linalg.cholesky(instant)
+    model = Spectrum(symmetric(F.T @ R @ F),instant,tau,g,band)
+    return Field(model,F,modes,R)
+
+
 @dataclass(frozen=True)
 class Bar:
     y: float

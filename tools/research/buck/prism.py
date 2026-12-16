@@ -33,6 +33,8 @@ def interactions(mesh,normal,depth,cache=None):
         same = np.flatnonzero(old>=0)
         cache['faces'] = n
         cache['retained'] = len(same)
+        if len(prior)==n and np.array_equal(old,ids):
+            return cache['matrix']
         if len(same):
             ids = np.flatnonzero(old<0)
             changed = np.tile(old<0,depth)
