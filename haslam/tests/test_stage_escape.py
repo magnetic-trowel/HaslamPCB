@@ -480,3 +480,22 @@ def test_search_pitch_and_outline_room_come_from_the_rules(tmp_path):
     assert E.window_margin(b, nets, grid=0.1) == pytest.approx(lane + 0.8)
     room = interface.outline_margin(b, nets, grid=0.1)
     assert room == pytest.approx(2 * lane + 0.8 + 8 * clr / 2 + b.rules.edge_clearance)
+
+
+def test_a_back_side_stage_is_written_front_side_up_and_held_on_its_own_side(tmp_path):
+    """The module is in the anchor's frame, front side up: its coordinates are mirrored for a back-side anchor, so
+    are its layers. Written with the board's own layer names, haslam.module.plan flipped them a second time and a
+    back-side stage's copper was held on the far side from its parts."""
+    from haslam import module as M
+    from haslam.stage import macro
+    p = write_board(tmp_path / "b", back=("U1", "C1", "C2", "L1", "C6"), extra=(CBOOT,))
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("GND", "B.Cu", 0.25, (118.0, 108.0), (120.0, 108.0), new_uuid(), False)])
+    q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    m = macro.export(str(p), cell, margin=1.5)
+    (t,) = m["tracks"]
+    assert t["layer"] == "F.Cu"                           # the anchor's own side, named as the front
+    plan = M.plan(b, m, "U1")
+    assert {tr["layer"] for tr in plan["tracks"] if tr["net"] == "GND"} == {"B.Cu"}
