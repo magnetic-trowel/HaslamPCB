@@ -468,3 +468,22 @@ def test_sided_strip_covers_the_stretch_with_room_not_only_a_whole_run(board):
     # the pieces form one chain from the run's start to its end
     assert got[0].start == t.start and got[-1].end == t.end
     assert all(p.end == q.start for p, q in zip(got, got[1:]))
+
+
+def test_sided_strip_on_a_short_run_is_not_charged_for_its_jogs(board, monkeypatch):
+    """A strip one min_run long: its jogs cross from the centreline into the strip, inside both, so they add no
+    squares along the run; the strip (fewer squares) is taken, not the narrower symmetric run."""
+    obj = planner(board(0), "off")
+    t, it = _vin(obj)
+    pa, pb = np.array(t.start), np.array(t.end)
+    ax = (pb - pa) / math.dist(t.start, t.end)
+    n = np.array([-ax[1], ax[0]])
+    b = tuple(float(v) for v in pa + ax * obj.o["min_run"])
+
+    def legal(net, layer, w, a, b_, ignore):     # a neighbour on the -n side at the original's edge
+        return all(np.dot(np.array(q) - pa, n) - w / 2 >= -t.width / 2 - 1e-9 for q in (a, b_))
+
+    monkeypatch.setattr(obj, "_legal", legal)
+    steps = sorted({w for w in obj.o["ladder"] if t.width < w <= 1.0} | {1.0, t.width}, reverse=True)
+    got = opt._sided(obj, t, it, t.start, b, t.width, steps)
+    assert got and max(p.width for p in got) == 1.0

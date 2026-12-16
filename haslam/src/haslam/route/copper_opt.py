@@ -119,8 +119,9 @@ def _sided(pc, t, it, a, b, legal, steps):
     sub-runs (power_copper.runs, at least min_run long) where a side has room, sampled along the run: a neighbour
     further along does not keep the whole run narrow. A soft gap (power_copper._constraints: this pass's crosstalk
     spacing beyond the board's clearance) is held at the routed copper's own gap where that is closer, so a rail the
-    router laid beside a signal still grows away from it. Of the two sides, the one with the fewer squares (the lower
-    resistance) is taken. None when neither side gains."""
+    router laid beside a signal still grows away from it. The sampled room shares contested room with other rails
+    (_allowed_half), so one strip over the whole run (the widest the exact check passes) is a candidate too. Of these,
+    the one with the fewest squares along the run (the lowest resistance) is taken. None when none gains."""
     from .power_copper import runs
 
     if not pc.o.get("sided", True) or math.dist(a, b) < pc.o["min_run"]:
@@ -188,11 +189,28 @@ def _sided(pc, t, it, a, b, legal, steps):
             pieces.append(replace(t, start=rnd(at(x_prev)), end=tuple(b), width=legal))
         return [p for p in pieces if p.start != p.end]
 
+    def whole(sign):
+        """One strip over the whole run, the widest that the exact check passes (the sampled sides share contested
+        room with other rails, so this can be wider where only exact clearance binds)."""
+        for u in reversed(wider):
+            e = (u - t.width) / 2
+            o = n * sign * (e + SIDED_GAP_MM)
+            for k in (0.0, e):
+                if L - 2 * k < pc.o["min_run"] / 2:
+                    continue
+                a2, b2 = rnd(pa + ax * k + o), rnd(pb - ax * k + o)
+                if pc._legal(t.net, t.layer, u, a2, b2, {it}) and all(
+                        pc._legal(t.net, t.layer, legal, q, q2, {it}) for q, q2 in ((tuple(a), a2), (b2, tuple(b)))):
+                    return [replace(t, start=tuple(a), end=a2, width=legal), replace(t, start=a2, end=b2, width=u),
+                            replace(t, start=b2, end=tuple(b), width=legal)]
+        return None
+
     best, best_sq = None, math.dist(a, b) / legal
-    for sign in (1, -1):
-        got = side(sign)
+    for got in (side(1), side(-1), whole(1), whole(-1)):
         if got:
-            sq = sum(math.dist(p.start, p.end) / p.width for p in got)
+            # squares along the run: a jog crosses from the run's centreline to the strip inside both, so only its
+            # length along the run counts (a flush jog's is 0)
+            sq = sum(abs(float(np.dot(np.subtract(p.end, p.start), ax))) / p.width for p in got)
             if sq < best_sq - 1e-12:
                 best, best_sq = got, sq
     return best
