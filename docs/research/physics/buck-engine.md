@@ -1208,6 +1208,69 @@ python -B loss8.py report results
 
 **Next experiment.** Resolve lateral edge and corner currents in the volume control and compare the same port and barrel models in each solver. Check finer openEMS grids and longer records wherever the reference is sensitive. Before using the results to prune designs, repeat the comparisons with different copper weights and inspect ranking reversals. Retain hardware qualification as a separate requirement.
 
+### M8b.2. Conductor edges, corners and contacts
+
+**Decision.** Keep M8c on hold. The new [surface reference](../../../tools/research/buck/edge8.py) is a second research model for interrogating current crowding. It can prioritize some width changes for evaluation. Do not discard candidates, compute a certified Pareto set or sign off thermal margins from it.
+
+**Geometry.** Use the seven M8b routes including the three bridged paths on the saved balanced board. Offset the conforming triangles onto both exterior faces of each 18 µm foil. Close free edges and corners with conducting sidewalls. Miter both skins into the 20 µm plated octagonal barrel, keeping shared landing vertices identical. Require exactly two incident panels along each exterior edge. Terminate the contact end walls at a common potential per electrode, allowing the incident currents to redistribute. Keep the launch magnetically coupled and lossless. Contacts are ideal, without solder, package or interface resistance.
+
+**Formulation.** Independently solve for conserved surface current on the closed conductor, including all sidewall triangles. The prior M8b estimate of face imbalance from the mean magnetic field is absent here. Retain the common RT0 flux basis, KCL constraints and panel kernel. Use the singularity-resolved integral for aligned opposite panels and near-field triangle integration elsewhere. Apply the local surface impedance (1+j)√(π f μ₀ ρ) on real copper. This half-space approximation omits transmission through the foil and diffusion around sharp edges. For this copper the skin depth is about 6.6 µm at 100 MHz and 2.1 µm at 1 GHz. The approximation is weakest at the low end and at the corners being investigated. This is a magnetoquasistatic model without the dielectric and radiation losses included in openEMS. The openEMS via is a perfect conductor. Neither result is hardware ground truth.
+
+**Speed and checks.** On each mesh factor the real generalized loss and inductance eigenproblem on circulating currents once. Evaluate the shifted diagonal systems at the five M8b frequencies. Check positive energy and integrated face power including subtraction of power delivered to the coupled receiver. An independent complex factorization at every frequency on all seven initial meshes reproduced resistance to within 3 × 10⁻¹⁴ relative error. Both paths share the same physical matrices.
+
+Start at a 0.7 mm mesh span. On each refinement mark 22 parent triangles with the largest fractional dissipation at any test frequency and subdivide with conforming neighbors. Cache only unchanged panel integrals. Initial 4 GiB workspace estimates stopped the three buck ladders early. Run nine levels with an 8 GiB conservative allocation guard and compare each overlapping level against its first run. This guard is not a measured peak. The last-two column is the worst relative change over both final steps, both geometries and all frequencies. The provisional local stability criterion is 4%. Successive changes do not bound the remaining error.
+
+**Independent field comparison.** Use completed M8b 0.1 mm openEMS records for absolute baseline comparisons and the 0.2 mm records for grid sensitivity. Repeat openEMS at 0.2 mm for seven width edits, preserving stack, launch, time base, receiver and via locations. Check the generated XML against each run. Compare paired changes using the same grid, after removing receiver power, with separate tapered readbacks. The edited absolute comparison has only one FDTD grid. No material coefficients were adjusted. The [per-frequency data](buck-m8b2.csv) retain the signs and magnitudes.
+
+| Case | R baseline | R edit | Baseline FDTD grid | Last two | X baseline | Signs / 5 | Resolved / 5 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plane | 17.9% | 46.4% | 8.1% | 0.6% | 4.0% | 5 | 5 |
+| slot | 15.5% | 21.8% | 1.7% | 1.2% | 3.7% | 5 | 5 |
+| transition | 10.3% | 29.9% | 11.7% | 1.5% | 2.2% | 5 | 5 |
+| coupled | 17.8% | 29.7% | 6.3% | 0.8% | 4.9% | 5 | 5 |
+| buck_c1 | 29.5% | 37.2% | 8.4% | 2.9% | 8.5% | 0 | 5 |
+| buck_c4 | 41.1% | 29.3% | 16.6% | 1.7% | 16.6% | 5 | 5 |
+| buck_output | 26.7% | 42.4% | 12.9% | 2.3% | 9.5% | 5 | 5 |
+
+All errors are worst absolute fractional disagreements over 100–1000 MHz. Signs count raw agreement between the nine-level and openEMS changes. A difference is marked resolved for this diagnostic when both magnitudes exceed 1% of their own baselines and each is larger than its sensitivity to the last two refinements or the FDTD taper respectively. This diagnostic does not include grid uncertainty on the edit. Frequencies on one route are correlated.
+
+**Direction and throughput.** Change a single connected polygon per route. Widen the plane coupon signal from 0.8 to 1.2 mm, narrow the slot and coupled drive segments to 0.4 mm, widen the transition tongue locally to 1.2 mm, widen the C1 bridge to 1.2 mm, narrow the C4 bridge to 0.4 mm and widen part of the buck output return from 0.56 to 1.0 mm. These are diagnostic edits, including the artificial component bridges. They do not constitute a manufacturability review.
+
+Use `before = solve(route(key), levels=3)` once and `decision, history = rank_edit(before, candidate)` for each edit. Return −1 for lower resistance, +1 for higher and 0 to defer. Require disjoint ±4% bands at every frequency and the same direction on two consecutive meshes, with at most three solves. This retrospective heuristic borrows the earlier local tolerance. It needs prospective holdouts. Repeat with a 0.6 mm seed as a sensitivity check. No candidate is pruned automatically.
+
+Serial single-BLAS-thread wall times include meshing, assembly and all five frequencies, excluding shared route preparation. Use one complete nine-level rerun per geometry and the median of three live early-exit calls per edit with the original baseline available. The speed ratio compares the full edited solve with the early exit. The two ΔR columns are edited minus baseline at 1 GHz, in mΩ.
+
+| Case | ΔR surface | ΔR openEMS | Screen | Reseed | Full base s | Full edit s | Screen s | Ratio |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plane | -3.92 | -7.05 | -1 | -1 | 7.14 | 7.33 | 0.89 | 8.2× |
+| slot | +21.86 | +15.39 | 1 | 1 | 14.33 | 8.62 | 0.35 | 24.8× |
+| transition | +8.27 | +2.16 | 0 | 1 | 9.11 | 9.52 | 1.07 | 8.9× |
+| coupled | +21.71 | +15.47 | 1 | 1 | 8.41 | 9.31 | 0.55 | 17.0× |
+| buck_c1 | +6.85 | -2.67 | 0 | 0 | 20.80 | 21.00 | 3.10 | 6.8× |
+| buck_c4 | +14.11 | +7.61 | 0 | 1 | 19.14 | 21.06 | 3.22 | 6.5× |
+| buck_output | -40.14 | -44.47 | -1 | -1 | 21.16 | 19.73 | 1.75 | 11.3× |
+
+**Interpretation.** The nine-level solver agrees with the openEMS direction on six of seven edits at all five frequencies. All paired changes exceed the local sensitivity checks, including C1 where the solvers disagree. C1 is a useful falsification case. Widening its bridge decreased the 0.2 mm FDTD estimate by about 1.5% but increased the surface estimate. The baseline grid sensitivity alone reaches 8.4%. Rerunning the edit at 0.1 mm still gives a 1.0–1.2% decrease across the band, with the same sign after tapering. At 1 GHz the fine openEMS difference is −1.86 mΩ. Independently remeshing both surface geometries at a 0.6 mm starting span changes the predicted increase from 6.85 to 11.69 mΩ. The disagreement persists across both mesh checks.
+
+The fast path called four edits correctly and deferred three including C1. Changing the seed added two calls, both consistent with openEMS. The seven edits took 10.92 s to screen versus 96.55 s to solve in full. Adding the measured cost of restarting the three deferred solves brings this estimate to 62.50 s, or 1.54× throughput with baselines available. These are correlated research examples. Repeated candidate families, changed contacts and independent holdouts remain necessary.
+
+Against the separate 96 × 40 M8b volume-filament control the eight-level parallel-foil surface calculation gives 17.01–59.82 mΩ, 16.6% low at 100 MHz and 8.0% low at 1 GHz. Its final mesh step changed R by only 0.94%. Local mesh stability does not establish physical accuracy. The new model improves some prior comparisons and worsens others. Keep the earlier controls alongside it. The next high-value tests are finite-thickness diffusion at corners, independent remeshing of both members of each pair and matching the C1 launch and bridge current distribution between solvers.
+
+**Reproduction.** From the same research directory and environment as M8b, retain the M8b raw records under `.loss8` next to the new `.edge8` directory. Run in this order. The launch command requires fresh case directories. Timing and replay should run without concurrent solver jobs.
+
+```sh
+python -B edge8.py launch .edge8
+python -B edge8.py diagnostics .edge8
+python -B edge8.py bridge .edge8
+python -B edge8.py bridge_seed .edge8
+python -B edge8.py check .edge8
+python -B edge8.py study .edge8
+python -B edge8.py timing .edge8
+python -B edge8.py replay .edge8
+python -B edge8.py report .edge8
+python -B -m unittest test_edge8
+```
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
