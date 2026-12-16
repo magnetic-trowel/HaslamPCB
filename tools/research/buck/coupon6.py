@@ -92,6 +92,7 @@ class Fixture:
     def __init__(self,route,*,span=2.5):
         import hashlib
         self.route = route
+        self.span = span
         text = artwork(route)
         self.digest = hashlib.sha256(text.encode()).hexdigest()
         with TemporaryDirectory() as tmp:

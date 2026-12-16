@@ -16,6 +16,8 @@ POPS = sorted(map(''.join,product('0AB',repeat=4)),key=lambda p:tuple(c!='0' for
 def evaluate(engine,pop):
     identity = engine.route+'-'+pop
     result = dict(id=identity,digest=engine.digest,points={},lands='sheet-v1')
+    if hasattr(engine,'span'):
+        result['span_mm'] = engine.span
     if pop=='0000':
         return dict(result,status='invalid',reason='empty input bank')
     try:
@@ -38,10 +40,10 @@ def evaluate(engine,pop):
 
 
 def stream(task):
-    route,pops = task
+    route,pops,span = task
     try:
         check_artwork(route)
-        engine = Fixture(route)
+        engine = Fixture(route,span=span)
     except (ValueError,ArithmeticError,MemoryError,TimeoutError) as exc:
         status = ('unsupported' if isinstance(exc,Unsupported) else
                   'unresolved' if isinstance(exc,(MemoryError,TimeoutError)) else
@@ -57,21 +59,21 @@ def batch(task):
     return list(stream(task))
 
 
-def sweep(path,routes=ROUTES,workers=1):
+def sweep(path,routes=ROUTES,workers=1,span=2.5):
     from concurrent.futures import ProcessPoolExecutor
     from contextlib import nullcontext
     from itertools import groupby
     if workers<1:
         raise ValueError("positive worker count required")
     start = perf_counter()
-    tasks = [(route,POPS) for route in routes]
+    tasks = [(route,POPS,span) for route in routes]
     if workers>1:
         # Keep occupancy groups together, splitting only large groups.
         tasks = []
         for route in routes:
             for _,group in groupby(POPS,key=lambda p:tuple(c!='0' for c in p)):
                 pops = list(group)
-                tasks.extend((route,pops[i:i+4]) for i in range(0,len(pops),4))
+                tasks.extend((route,pops[i:i+4],span) for i in range(0,len(pops),4))
     with Path(path).open('x',encoding='utf-8') as out, (
             ProcessPoolExecutor(workers) if workers>1 else nullcontext()) as pool:
         for rows in (pool.map(batch,tasks) if pool else map(stream,tasks)):
@@ -85,5 +87,6 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('path')
     parser.add_argument('--workers',type=int,default=1)
+    parser.add_argument('--span',type=float,default=2.5)
     args = parser.parse_args()
-    sweep(args.path,workers=args.workers)
+    sweep(args.path,workers=args.workers,span=args.span)

@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. Mesh-sensitive decisions remain open before M7.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. M7 has not started.
 
 ## First deliverable and boundaries
 
@@ -872,6 +872,54 @@ python -B audit65.py m65.jsonl --mesh-screen
 python -B audit65.py m65.jsonl --close
 ```
 
+## M6.5b. Adaptive refinement and uncertainty-aware Pareto ranking
+
+The [adaptive driver](../../../tools/research/buck/adaptive65.py) takes the same finite experiment as M6.5a. It changes the in-plane mesh separately for each candidate. Copper depth, thermal pitch, contact model, converter device data, control settings, input voltages, objectives and numerical rating guards stay fixed. This is candidate-level remeshing. A smaller maximum panel span does not guarantee a nested discretization or monotone improvement.
+
+1. Screen all nonempty banks at 2.5 mm. Revisit every possible Pareto member and every uncertain constraint at 0.8 mm. On each mesh, compute each corner's board loss before choosing its maximum. Track the worst case of every individual upper-limit check, including individual capacitor currents.
+2. Form a decision interval for each objective and each check. The first screen uses the pilot allowances below. The second uses the larger of its allowance and the absolute change since the preceding screen. Add the check allowance **outside** the original rating guard. Cost has zero radius. Scale the pickup allowance by the same voltage used for its objective.
+3. Only a definitely feasible candidate can eliminate a rival. Require its upper objective endpoints to be no worse than the rival's lower endpoints in all dimensions and strictly better in at least one. Store that witness. Recompute comparisons from scratch after every round, so an earlier loser can re-enter if the witness moves or fails. Uncertain designs cannot win by default.
+4. At the 0.65 mm cap, run all three corners of both the screen and unprojected solve for remaining contenders and ambiguous constraints. Keep the hull of the last two screens and the final full result for each objective and guarded limit. Preserve conflicting outcomes. Use full-order values alone for the nominal fine-mesh ranking.
+5. Challenge **every** proposed early exit with a fresh 0.65 mm screen. For positive measurements use the fine-screen qualification threshold of 1% relative to the full value. A measurement x gives the interval [x/1.01, x/0.99]. Use ±0.02 K for temperatures and retain all rating guards. These are empirical allowances even on derived values, so the audit checks actual coverage. Reopen comparisons and refine again until no active work remains. Every completed layout gets fine screening. Only the intermediate mesh and full-order work are selective.
+6. Report the **review set** of possible members and the **interior** of feasible designs that even an optimistic rival cannot dominate within these boxes. Keep both separate from the nominal finite-mesh front. A full-solve budget counts complete layouts. An exhausted budget leaves a pending queue and suppresses the nominal front. A failed solve aborts the run. Never turn that failure into a dominated or infeasible decision.
+
+| Screen span | Loss | Peak or device temperature | Pickup | Current checks | Voltage checks | Output ripple |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.5 mm | 3 mW | 0.35 K | 2 mV | 40 mA | 250 mV | 0.5 mV |
+| 0.8 mm | 1 mW | 0.10 K | 0.75 mV | 15 mA | 100 mV | 0.2 mV |
+
+These are empirical scheduling allowances chosen before the fine-mesh comparison. They do not bound continuum error. Keep an adaptive-only run provisional. For qualification, [the separate audit](../../../tools/research/buck/verify65b.py) reconstructs constraints, objective values and the all-pairs skyline from all 480 full operating points, including parked candidates. It checks the number of unprojected modes for each occupied set, repeatability, exclusion witnesses, status agreement and the interval ranking independently. Report any fine objective outside a pilot interval. Require identical nominal membership, no lost possible member of the reference front, no incorrect exclusion witness, less than 1% fine-screen scalar discrepancy and less than 0.02 K device discrepancy.
+
+From `tools/research/buck` with the M5 dependencies and one BLAS thread per worker, use fresh paths. Run the two jobs separately for wall-clock comparisons. The adaptive job has no reference file input.
+
+```sh
+python -B adaptive65.py adaptive.json --workers 8
+python -B sweep6.py full.jsonl --workers 8 --span 0.65
+python -B verify65b.py adaptive.json full.jsonl --cold --csv candidates.csv
+```
+
+For a limited run add e.g. `--budget 20` to the first command. A budget-limited result with pending cases cannot pass the audit.
+
+### M6.5b numerical evidence
+
+The [162-candidate comparison](buck-m65b.csv) uses the full reference for its numeric objective columns. All 160 nonempty banks ran at 11, 13 and 15 V. At 0.65 mm the unprojected control yields 145 feasible, 12 infeasible, three unresolved and two invalid. **All 41 nominal Pareto IDs matched** the independent all-pairs calculation. No status differed. Every recorded domination witness was valid on the full control.
+
+| Method | Fine full layouts | Fine full corners | Wall time |
+|---|---:|---:|---:|
+| Fixed 0.65 mm screen then full for every populated bank | 160 | 480 | 432.08 s |
+| Selective intermediate mesh and full solves with fine exit checks | 59 | 177 | 271.75 s |
+
+These were separate eight-worker runs with single-threaded BLAS on this host. The reference timing is through the last streamed record. The adaptive timing includes worker shutdown. Both include extraction and the thermal screen used to seed the full solves. The adaptive run used 63.1% fewer full solves and 37.1% less elapsed time (1.59× throughput). Batch timing varies with host load.
+
+The initial policy hit the same nominal front, but a 2.5 mm screen could misestimate pickup by 16.99% on discarded layouts. That comparison motivated the mandatory fine exit check. The revised run screened 160 at 2.5 mm and 72 at 0.8 mm, then solved 54 at full order. Challenging the other 106 reopened five for full order. This is a regression on the same control, not a blind validation on new board families.
+
+- Across the 145 full-feasible layouts the largest adaptive objective discrepancies were 0.00522% in loss, 0.00317% in peak °C, 0.2785% in pickup and zero in cost. All full-feasible objectives and all 160 sets of guarded rating checks fell inside the final empirical intervals.
+- The fixed fine screen differed by up to 0.5071% on individual metrics and 0.00397 K on device temperatures. It added wide-ABAA to the nominal front. The adaptive direct comparison retained wide-BABA over wide-ABAA. The latter remains in review because the intervals overlap. All 177 repeated full corner metric vectors matched the reference exactly.
+- Four independent unmixed ambient starts at wide-ABAA and wide-BABA at 15 V and wide-0BB0 and wide-0B0B at 11 V differed from the warm full checks by at most 0.000537% and 0.000319 K. The cold pickup comparison favored wide-BABA by 5.06 µV.
+- The interval interior contains 26 designs and the review set 47. At 11 V thin-BB00 (C2, 799.60 mA), wide-0B0B (C4, 803.12 mA) and wide-0BB0 (C3, 797.24 mA) overlap the 800 mA limit with its original ±5 mA guard. Across the eight possible assignments of those flags, 41 IDs always survive and 43 appear at least once. The review set covers all of them.
+
+This qualifies the finite reference comparison for the stated coupon and operating points. Keep the guard cases unresolved. Treat the boxes as local empirical evidence. Repeat the independent audit on new geometries before relying on exclusions. The full solver shares the discretization and device assumptions. This experiment does not establish continuum convergence or measured accuracy.
+
 ## M7. Geometry optimization and host integration
 
 - Add continuous capacitor translations, trace widths and via positions inside a fixed topology. Derive adjoints for loaded objectives. Compare directional derivatives with centered finite differences over multiple step sizes away from topology changes. Target 1% agreement for significant smooth derivatives.
@@ -894,7 +942,7 @@ Compare a human layout, current main and generated alternatives under the same c
 
 ## M9. Adoption and experiment protocol
 
-M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions, speed and ranking sensitivity before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
+M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
 
 - Freeze control commits, board hashes, seeds, numerical budgets, hardware, thread counts and time limits before running comparisons. Follow [experiment tiers](../../topics/verification/experiment-tiers.md) and record runs through haslamres. Include synthesis, failed attempts, export and verification in the clock.
 - Compare feasible designs per hour, peak memory, missed feasible members versus enumeration, hypervolume with a fixed reference point, and ranking reversals. Audit a random sample of screened-out designs. Distinguish solver failure from physical failure and job timeout.

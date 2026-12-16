@@ -104,6 +104,11 @@ def read(path):
         records[key] = r
     if records.keys()!=set(IDS):
         raise ValueError("incomplete enumeration")
+    # Legacy M6.5a archives predate span tags. Never mix such a control
+    # with a tagged one or compare different meshes as a single sweep.
+    spans = {r.get('span_mm') for r in records.values() if r['status']=='solved'}
+    if len(spans)>1 or any(x is not None and (not np.isfinite(x) or x<=0) for x in spans):
+        raise ValueError("mixed or invalid panel spans")
     return records
 
 
