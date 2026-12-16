@@ -196,9 +196,6 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
                 u, v = T.rotate(u, v, p.lrot or 0.0)
                 pts.append(T.to_board(p.lx + u, p.ly + v, x0, y0, r0, s0))
             held_pads.append((p.net, Polygon(pts)))
-    # a held part's pad on a net none of the module's copper carries (a controller's FB, SS, PG, comp pin) has to
-    # reach the rest of its net through the held copper the router may not cross: a lane is cut out of that copper
-    zones, exits = _exits(board, zones, moves, held_pads, inside)
     tracks = []
     # the lanes of the stage's internal nets (haslam.stage.escape: both ends on held members, e.g. a bootstrap
     # capacitor's) are its own links: the synthesis kept its copper clear of them and judged the stage joined, so
@@ -218,6 +215,10 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             if not inside.contains(LineString([a_, b_]).buffer(t["width"] / 2)):
                 continue            # off the board (less its edge clearance)
         tracks.append(dict(net=n, layer=flip(t["layer"]), width=t["width"], a=list(a_), b=list(b_)))
+    # a held part's pad on a net none of the module's copper carries (a controller's FB, SS, PG or comp pin, a
+    # bootstrap capacitor's BST) has to reach the rest of its net through held copper the router may not cross: a lane
+    # is cut out of that copper and the net's track held along it
+    zones, exits = _exits(board, zones, moves, held_pads, inside, linked={t["net"] for t in tracks})
     for e in exits:
         for a_, b_ in zip(e["path"], e["path"][1:]):
             tracks.append(dict(net=e["net"], layer=e["layer"], width=e["width"], a=list(a_), b=list(b_)))
@@ -389,16 +390,18 @@ print(json.dumps({"locked": len(s["refs"]), "zones": len(s["zones"]), "vias": le
 '''
 
 
-def _exit_path(o, held, near, hull, blocked, inside, pitch):
+def _exit_path(o, held, near, hull, blocked, inside, pitch, goal=None):
     """The least-copper way from point `o` out of a stage's held copper on one layer, on a raster of `pitch` mm:
     (copper crossed in mm of path, path length mm, [(x, y)]) or None. A raster point is crossed copper where a track
     there would be within its clearance of the held copper (in `near`); `blocked` (other nets' pads grown by the lane's
     half width) and points off `inside` cannot be taken; the way ends at the first point outside `hull` (the held
-    copper's convex hull grown by the half width). Least copper first, then the shortest (8-connected Dijkstra)."""
+    copper's convex hull grown by the half width), or with `goal` (a polygon) at the first point in it. Least copper
+    first, then the shortest (8-connected Dijkstra)."""
     import heapq
     import numpy as np
     from shapely import contains_xy
-    minx, miny, maxx, maxy = hull.bounds
+    from shapely.ops import unary_union
+    minx, miny, maxx, maxy = unary_union([hull, o.buffer(pitch)] + ([goal] if goal is not None else [])).bounds
     xs = np.arange(minx - pitch, maxx + 2 * pitch, pitch)
     ys = np.arange(miny - pitch, maxy + 2 * pitch, pitch)
     xx, yy = np.meshgrid(xs, ys)
@@ -406,7 +409,7 @@ def _exit_path(o, held, near, hull, blocked, inside, pitch):
     bad = contains_xy(blocked, xx, yy) if blocked is not None and not blocked.is_empty else np.zeros_like(cop)
     if inside is not None:
         bad |= ~contains_xy(inside, xx, yy)
-    out = ~contains_xy(hull, xx, yy)
+    out = ~contains_xy(hull, xx, yy) if goal is None else contains_xy(goal, xx, yy)
     i0, j0 = int(round((o.y - ys[0]) / pitch)), int(round((o.x - xs[0]) / pitch))
     ny, nx = cop.shape
     if not (0 <= i0 < ny and 0 <= j0 < nx):
@@ -438,15 +441,19 @@ def _exit_path(o, held, near, hull, blocked, inside, pitch):
     return None
 
 
-def _exits(board, zones, moves, held_pads, inside):
-    """(zones, exits): the module's `zones` with an exit lane cut for every pad of a held part whose net (i) none of
-    the zones carries and (ii) reaches a part that is not held, where the held zones on the pad's layer enclose it.
+def _exits(board, zones, moves, held_pads, inside, linked=()):
+    """(zones, exits): the module's `zones` with a lane cut, and the net's track to be held along it, for every pad of
+    a held part whose net none of the zones carries and no module track joins (`linked`), where the held copper on
+    the pad's layer would otherwise keep it from the rest of its net:
+    - a net that reaches a part that is not held: a lane from the pad out of the held copper;
+    - a net only held parts carry (a bootstrap capacitor's BST): a lane from each of its pads after the first to the
+      ones already joined.
 
-    A lane is the least-copper way (_exit_path) from the pad's centre out of the held copper on one of the pad's
-    layers, as a strip whose half width is the net's class track width / 2 plus the net's clearance: a track of the
-    net's width fits with the zone fill clearing it. It keeps that clearance from the other nets' held pads and stays
-    on the board. Of the pad's layers the one whose lane cuts the least held copper (mm^2) wins; nothing is cut when a
-    way out crosses none. The raster pitch is half the lane's half width (a resolution, not a physics number).
+    A lane is the least-copper way (_exit_path) from the pad's centre on one of the pad's layers, as a strip whose half
+    width is the net's class track width / 2 plus the net's clearance: a track of the net's width fits with the zone
+    fill clearing it. It keeps that clearance from the other nets' held pads and stays on the board. Of the pad's
+    layers the one whose lane cuts the least held copper (mm^2) wins; nothing is cut when a way crosses none (the
+    router takes it). The raster pitch is half the lane's half width (a resolution, not a physics number).
     exits: [{net, pad, layer, lane, cut_mm2, width, path}]; plan lays the net's track along `path` with the stage
     (held like its copper: a lane left empty is taken by the other nets' routing before this net's)."""
     from shapely.geometry import LineString, Point, Polygon
@@ -461,45 +468,58 @@ def _exits(board, zones, moves, held_pads, inside):
     by_layer = {}
     for z in zones:
         by_layer.setdefault(z["layer"], []).append(Polygon(z["outline"], z.get("holes") or []).buffer(0))
-    union = {l: unary_union(gs) for l, gs in by_layer.items()}
+    union = {l: unary_union(gs) for l, gs in by_layer.items() if gs}
     track_min = float(getattr(getattr(board, "rules", None), "track_min", 0.0) or 0.0)
-    exits, cut = [], {}
+    pads = {}                               # net -> [(name, pad, centre, layers)] of the held parts
     for f in board.footprints:
         if f.uuid not in moves:
             continue
         x0, y0, r0, s0 = moves[f.uuid]
         for q in f.pads:
-            n = q.net
-            layers = [l for l in union if l in (getattr(q, "layers", None) or ()) and not union[l].is_empty]
-            if not n or n in zone_nets or n not in outside or not layers:
+            if q.net and q.net not in zone_nets and q.net not in linked:
+                layers = [l for l in union if l in (getattr(q, "layers", None) or ()) and not union[l].is_empty]
+                pads.setdefault(q.net, []).append((f"{f.ref}.{q.number}", q, Point(T.to_board(q.lx, q.ly, x0, y0, r0, s0)),
+                                                   layers))
+    exits, cut = [], {}
+    for n, members in pads.items():
+        internal = n not in outside
+        if internal and len(members) < 2:
+            continue
+        joined = []                         # internal: what the net's later pads join (pads, then lanes)
+        for k, (name, q, o, layers) in enumerate(members):
+            mine = next((g for net_, g in held_pads if net_ == n and g.buffer(1e-6).contains(o)), o.buffer(1e-3))
+            if (internal and k == 0) or not layers:
+                joined.append(mine)
                 continue
             c = net_clearance(board, n, getattr(q, "clearance", 0.0))
             w = class_width(board, n) or track_min
             h = w / 2 + c
             if h <= 0:
+                joined.append(mine)
                 continue
-            o = Point(T.to_board(q.lx, q.ly, x0, y0, r0, s0))
-            blocked = unary_union([g.buffer(h) for net, g in held_pads if net != n])
+            blocked = unary_union([g.buffer(h) for net_, g in held_pads if net_ != n])
+            goal = unary_union(joined) if internal else None
             best = None
             for l in layers:
-                near = union[l].buffer(h)
-                hull = union[l].convex_hull.buffer(h)
-                way = _exit_path(o, union[l], near, hull, blocked, inside, h / 2)
+                way = _exit_path(o, union[l], union[l].buffer(h), union[l].convex_hull.buffer(h), blocked, inside,
+                                 h / 2, goal=goal)
                 if way is None:
                     continue
                 if way[0] <= 0:
-                    best = None             # a way out that crosses no held copper: nothing to cut
+                    best = None             # a way that crosses no held copper: the router takes it
                     break
                 spine = LineString(way[2]).simplify(h / 4)
                 lane = spine.buffer(h)
                 a = sum(g.intersection(lane).area for g in by_layer[l])
                 if best is None or a < best[0]:
                     best = (a, l, lane, spine)
+            joined.append(mine)
             if best is None or best[0] <= 1e-6:
                 continue
             a, l, lane, spine = best
+            joined.append(spine.buffer(w / 2))
             cut.setdefault(l, []).append(lane)
-            exits.append(dict(net=n, pad=f"{f.ref}.{q.number}", layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
+            exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
                               path=[[float(x), float(y)] for x, y in spine.coords]))
     if not cut:
         return zones, exits

@@ -226,3 +226,26 @@ def test_a_held_pad_of_a_net_the_module_does_not_carry_gets_a_way_out_of_the_hel
     m = _fb_module()
     m["copper"][0]["outline"] = [[-3, -3], [-0.4, -3], [-0.4, 3], [-3, 3]]
     assert plan(b, m, "U1")["exits"] == []
+
+
+def test_a_net_only_held_parts_carry_is_joined_through_the_held_copper():
+    """jrsteensen absis: the bootstrap capacitor and its controller were both held, the menu's module did not join
+    BST and the held pour lay between the two pads: the stage left BST open and was dropped. A lane is cut from the
+    capacitor's pad to the controller's and the net's track held along it, unless a module track already joins it."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "BST", 0.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    c1 = fp("C1", "C", [("1", "BST", 0.0, 0.0, 0.5, 0.5), ("2", "SW", 1.0, 0.0, 0.5, 0.5)], 24.0, 15.0)
+    b = board([u1, c1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F"), "uuid-C1": (24.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(x + q.lx, 15.0).buffer(q.size[0] / 2).envelope)
+                 for f, x in ((u1, 20.0), (c1, 24.0)) for q in f.pads]
+    pour = [dict(layer="F.Cu", net="VIN", outline=[[16, 11], [23.5, 11], [23.5, 19], [16, 19]], holes=[])]
+    cut, exits = _exits(b, pour, moves, held_pads, None)
+    assert [(e["net"], e["layer"]) for e in exits] == [("BST", "F.Cu")]
+    lane, after = exits[0]["lane"], unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
+    ends = [Point(exits[0]["path"][0]), Point(exits[0]["path"][-1])]
+    assert {round(e.x) for e in ends} == {20, 24} and after.intersection(lane).area < 1e-9
+    assert _exits(b, pour, moves, held_pads, None, linked={"BST"})[1] == []     # a module track joins it already
