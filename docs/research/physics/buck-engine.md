@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.5 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front. Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
 
 ## First deliverable and boundaries
 
@@ -352,6 +352,78 @@ python -B -m unittest discover -s tools/research/buck
 python -B tools/research/buck/qualify_depth.py
 ```
 
+## M4.5. Design-loop acceleration
+
+Keep switching feedback in candidate scoring. Use one broadband magnetic model per geometry and fidelity, reusable across line voltages. Measure setup, cold and repeated evaluations separately. Include extraction in timings for a geometry change. Use one CPU thread, record startup costs and retain exceptional results.
+
+| Stage | Target per layout at one line | Decision |
+|---|---:|---|
+| Geometry check | <1 ms | Reject shorts and invalid dimensions. Defer unsupported physics. No performance pruning |
+| Coupled screen | <50 ms | Prioritize candidates and flag overlapping uncertainty intervals |
+| Refinement | <500 ms | Recheck competitive layouts, outliers and near ties |
+| Finalist | <2 s | Resolve the coupled periodic state with finer field and time discretization |
+| Independent audit | Uncapped | Compare with the existing 32 × 16 volume and adaptive LSODA shooting path on every finite test candidate |
+
+For this experiment minimize total converter loss and receiver peak-to-peak voltage at the same 5 W output. Record copper loss, maximum SW and load ripple separately. Check all five quantities within 1% against the independent control. Require identical audited frontier membership and zero missed reference winners in the retained set. Preserve ties. No guessed thermal, cost, ripple or stress limits. Empirical uncertainty bands can prioritize work but cannot certify an exclusion. Report a provisional set until every contender is resolved by direct evaluation or a sound bound.
+
+### M4.5 implementation and reproduction
+
+[cycle45.py](../../../tools/research/buck/cycle45.py) uses an event-split implicit midpoint integrator with exact RC gate updates on linear ramps. Eliminate the source, the two mutually coupled loops, copper relaxation currents, output filter and channel conductances at the midpoint. Solve the remaining monotone nonlinear SW charge equation by safeguarded Newton iteration. Integrate power at the same midpoints. The coupled solution retains changes in the switching waveform caused by the new layout.
+
+The periodic solver differences four slow states and duty, then updates the Jacobian by secant corrections. Convergence requires maximum absolute cycle and mean voltage residual below 2e-7 in the solver's coordinates, positive inductor current and less than 0.1 mW power mismatch. Each line has its own warm start. Only physical states and duty carry over. Reset modal coordinates on a geometry change and solve again. Cache compact fields by immutable geometry, discretization and band within one process. The default capacity is 32 entries. Material, device and PWM assumptions are fixed by the M3 fixture.
+
+[design45.py](../../../tools/research/buck/design45.py) takes named [layouts](../../../tools/research/buck/cases45.py) in mm. They are rectangular paired conductors, with independently variable widths, spacing, return offset, common length and receiver position. The three stages use 6 × 3, 12 × 6 and 20 × 10 cells per bar, 7, 8 and 10 projection shifts and 0.40, 0.15 and 0.05 ns maximum step respectively. Quarter the step during the first 48 ns of each gate interval. A geometry check computes DC resistance and rejects invalid dimensions and receiver shorts. It does not substitute for DRC.
+
+For each layout calculate the maximum total loss and maximum receiver swing across the requested lines separately. An interval dominates another only if its upper endpoints are no greater than the other lower endpoints and one is strictly smaller. The loss and receiver scheduling margins are ±0.2% and ±1% at screen, ±0.08% and ±0.5% at refinement, ±0.03% and ±0.3% at final. A sorted sweep keeps the best eligible receiver upper endpoint as the loss threshold increases. This gives O(n log n) classification time and O(n) storage. Reconsider deferrals when the witness changes. Preserve candidate IDs, case records, witnesses, unresolved failures and the full direct audit queue. A standalone search always reports provisional results.
+
+[Audit](../../../tools/research/buck/audit45.py) runs the existing broadband reference without candidate warm starts or the new stepping code. [Qualification](../../../tools/research/buck/qualify45.py) compares independent solver paths with common geometry definitions, device equations and volume kernels. It rejects missing, failed, duplicate or mismatched control records. It checks stage errors and deferral witnesses, then recomputes nondominance by exhaustive pairwise differences. The subset check uses the independently scored final tier for every layout, not a rerun of the adaptive scheduler for every subset.
+
+[Endpoint audit](../../../tools/research/buck/lines45.py) adds the remaining controls at 11 and 15 V. The full-order field is shared between these two lines. A nominal LSODA reference supplies initial root Jacobians within each line. Each trial must still satisfy periodicity and refinement checks and falls back to cold shooting when needed. The 13 V audit also includes separate 11 and 15 V checks on the offset pair. The three-line audit compares worst-case objectives across all 30 points. These are synthetic layouts, without device ratings or fabrication checks.
+
+Reproduce in the M4 environment with NumPy 2.3.5, SciPy 1.16.3, Numba 0.63.1 and llvmlite 0.46.0. Use Python 3.12 and one BLAS thread. The JSONL and benchmark outputs below are local experiment records. Use a new path for the saved benchmark. The search defaults to the ten fixtures. For custom input supply `--layouts` followed by a JSON file mapping unique names to objects with required `feed` and `return_width` and optional `spacing`, `offset`, `length`, `receiver_y`.
+
+```sh
+cd tools/research/buck
+python -B design45.py --lines 11 13 15
+python -B audit45.py > control45.jsonl
+python -B qualify45.py control45.jsonl --save trial45.json
+python -B lines45.py > endpoints45.jsonl
+python -B qualify45.py control45.jsonl --endpoints endpoints45.jsonl --save trial45-lines.json
+python -B slot45.py
+python -B -m unittest discover
+```
+
+### M4.5 numerical evidence
+
+**Result.** For this ten-layout control the accelerated worst-case front and the independent front both contained `tight` and `wide`. Every stage retained both and also kept `short` for review. At 11 V alone `short` belongs on the front. It dissipates 0.082 mW less than `tight` at that line but has more pickup. The individual 13 V and 15 V fronts both contain only `tight` and `wide`. No deferral witness contradicted the control. Final-tier nondominance agreed on all 1,023 nonempty subsets for the nominal and worst-case objectives separately. Each row below gives the independent maximum of each metric over 11, 13 and 15 V.
+
+| Layout | Total loss mW | Receiver mVpp | Worst-case frontier |
+|---|---:|---:|---|
+| nominal | 329.915 | 79.344 | No |
+| narrow | 338.276 | 64.394 | No |
+| wide | 325.677 | 100.762 | Yes |
+| offset | 328.850 | 103.381 | No |
+| reverse | 330.716 | 65.872 | No |
+| tight | 326.634 | 39.223 | Yes |
+| tall | 332.228 | 115.362 | No |
+| long | 334.567 | 97.787 | No |
+| short | 326.767 | 73.808 | No |
+| near | 329.896 | 79.368 | No |
+
+The set includes feed and return width changes, positive and negative return offsets, stack spacing and length changes and a 1 µm width perturbation. The next table gives the separate tier timing distribution for one 13 V line, including field extraction on each layout. Errors are the largest absolute relative differences across the 30 layout and line combinations and staged records. Check all stages independently, including layouts deferred in a staged search.
+
+| Tier | Median ms | Max ms | Total loss | Receiver | Copper loss | SW peak | Output ripple |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Screen | 36.6 | 49.4 | 0.0136% | 0.709% | 0.596% | 0.0563% | 0.00129% |
+| Refine | 195.9 | 394.2 | 0.00219% | 0.125% | 0.0400% | 0.00553% | 0.000255% |
+| Final | 753.6 | 1813.3 | 0.00111% | 0.0361% | 0.0121% | 0.00258% | 0.000066% |
+
+The cheap geometry check averaged 0.023 ms. With the compiled kernel loaded, three alternating repetitions of `search(CASES, lines)` with fresh engines took 2.94–3.54 s for the ten nominal cases (median 3.41 s) and 3.37–4.66 s for the 30-point experiment (median 4.53 s). The corresponding sums of direct worker times were 439.11 s and 858.64 s. The latter includes separate builds for nominal and endpoint jobs and reuse between endpoint lines. These measurements imply approximately 129× and 190× throughput ratios for staged estimates on this host. The direct workers shared the host with other work, so these single control sweeps are indicative. Peak worker resident memory including the interpreter was about 174 MiB accelerated and 318 MiB direct. First kernel invocation with an existing compiled cache took about 0.6 s. Initial compilation took about 5 s. Timings exclude imports, compilation and independent verification. The full audit still incurs the direct cost.
+
+[Plane and slot control](../../../tools/research/buck/slot45.py) checks the circuit integrator separately on a trace over a solid plane and a 31° slot with a separate receiver pair. With identical coarse four-slice prism operators, the accelerated circuit took 81 and 107 ms after field setup versus 55.7 and 42.6 s for the cold adaptive circuit. All five metrics agreed within 0.0013%. This comparison isolates the integrator. The prism discretizations have no broadband accuracy claim. They are outside the ten-layout frontier.
+
+The gates establish numerical behavior only on the named synthetic fixtures. Preserve the provisional label on new searches. Repeat the control for a new geometry family, material, device, objective or operating range. This experiment does not qualify temperature, cost, arbitrary PCB routing or physical designs.
+
 ## M5. Components and heat
 
 1. Store part number, source, revision, bias, temperature, frequency band, mounting plane and tolerance per model. Import complex capacitor impedance and bias curves. Reject double bias correction, overlap of package and land parasitics, and extrapolation beyond data. Fit passive causal transient models and withhold samples near resonance.
@@ -391,7 +463,7 @@ Compare a human layout, current main and generated alternatives under the same c
 
 ## M9. Adoption and experiment protocol
 
-M0 → M1 → M2 → M3 establishes the direct reference. M4 and M5 may proceed independently after M3. M6 validates decisions before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
+M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed before M5 adds component and thermal models. M6 validates decisions before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
 
 - Freeze control commits, board hashes, seeds, numerical budgets, hardware, thread counts and time limits before running comparisons. Follow [experiment tiers](../../topics/verification/experiment-tiers.md) and record runs through haslamres. Include synthesis, failed attempts, export and verification in the clock.
 - Compare feasible designs per hour, peak memory, missed feasible members versus enumeration, hypervolume with a fixed reference point, and ranking reversals. Audit a random sample of screened-out designs. Distinguish solver failure from physical failure and job timeout.
