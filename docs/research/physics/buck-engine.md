@@ -769,6 +769,55 @@ Use the same board outline, footprint library, fill rules, harness and BOM accou
 4. Regression cases include an empty feasible set, changing a hard limit, a source resistor dissipating outside the board, nearly tied fronts, memory-limited solves and different worst cases per loss term. An infeasible solution cannot become the selected fallback.
 5. Report the exhaustive Pareto set for the enumerated model and declared cases. With unresolved candidates label the front provisional. Continuous optimality and robustness outside sampled cases require separate evidence.
 
+### M6 implementation and control protocol
+
+The [coupon](../../../tools/research/buck/coupon6.py) generates two versions of the same rectangular two-layer research board. Both use 18 µm copper with a 382 µm dielectric, fixed top-layer routing, no fills or drilled holes and the same M5 electrical harness. The straight VIN feed and shared input return are 0.4 mm on `thin` and 0.7 mm on `wide`. The four identical sites C1 through C4 run from source to switch. Each ID encodes that order. Copper, including the full-depth equipotential land faces, stays fixed within each routing. An empty port has zero injected current, retains its copper and eddy paths and has no package or thermal junction. Rebuild the thermal contact network when the occupied set changes.
+
+| Code | Synthetic part allowed in this experiment | Effective C | R at 20 °C | ESL | Incremental cost |
+|---|---|---:|---:|---:|---:|
+| 0 | Empty | — | — | — | 0 |
+| A | Bulk | 6.7 µF | 3 mΩ | 0.65 nH | 5 |
+| B | Bypass | 1 µF | 9 mΩ | 0.40 nH | 2 |
+
+The branch models also include frequency-dependent loss cells and the M5 series resistance temperature coefficient. Prices are synthetic integer units. All candidates have the same fixed BOM offset. Neither part is approved for hardware. The [coupon checks](../../../tools/research/buck/rules6.py) require 0.2 mm track width, 0.15 mm copper clearance, 0.25 mm edge setback, nonoverlapping pad envelopes expanded by 0.1 mm, connected nets and independent signed drives. These rules apply only to this fixture and its declared land library. A production design still needs actual component courtyards, masks, fabrication DRC, validated ratings and assembly review.
+
+Each legal candidate runs the 5 W, 3.32 V, 500 kHz CCM study at 11, 13 and 15 V with 25 °C ambient, 40 W/(m² K) cooling and 0.2 mm thermal pitch. Use a common 2.5 mm panel span and two copper depth cells. The screen uses three projection shifts and a 0.2 ns maximum step. The full solve rebuilds hot prism resistance with only populated drives, retains every mode and uses 0.025 ns. Both recompute the periodic orbit and heat feedback. The full pass starts at the screen temperature, with no transferred electrical state or reduced magnetic operator. Require 0.002 K thermal closure and the joint solver's electrical and thermal balances. An additional control starts both tiers from ambient and disables Anderson mixing for full order.
+
+The [optimizer](../../../tools/research/buck/optimize6.py) minimizes worst board W, hottest device °C, worst pickup swing divided by 50 mV and added part cost. Compute board watts within each case as shared copper plus device powers, excluding external wiring and receiver dissipation. Each objective stores its own maximizing corner. Retain actual values, limits, intervals and the hottest reference.
+
+Default experiment ceilings are 125 °C, 15 mV output ripple, 18 V switch peak, 2.4 A choke peak, 1.2/0.8 A input RMS for A/B, 0.5 A output capacitor RMS and 25/10 V input/output dielectric bounds. Guard bands are 0.1 K, 50 µV for ripple, 20 mV for other voltages and 5 mA for currents. The dielectric bound adds DC coupling and period times RMS current divided by capacitance. These are explicit numerical scenario assumptions, not measured tolerance distributions. Crossing an interval boundary is unresolved unless another constraint already proves infeasibility. Only fully feasible records can rank. Missing or duplicate IDs and changed board digests invalidate replay. Failed, unsupported and unresolved records keep the result provisional. A failed fallback cannot win.
+
+From `tools/research/buck` with M5 dependencies and a single BLAS thread, choose unused output paths. The first step writes a diagnostic JSON line for each ID including raw hot R and L matrices, signed coupling, component C and loss cells, RMS currents, switching stress, device powers, temperatures, timing and residuals. The second step replays the records, optionally with `--limits overrides.json` to change the declared numerical limits. Its JSON contains both rankings, witnesses and bound checks. The [independent audit](../../../tools/research/buck/qualify6.py) reconstructs feasibility and objectives from the unprojected records, then compares every feasible pair without the optimizer's running skyline.
+
+```sh
+python -B sweep6.py m6.jsonl
+python -B optimize6.py m6.jsonl report.json --csv candidates.csv
+python -B qualify6.py m6.jsonl --cold
+python -B -m unittest discover -v
+```
+
+### M6 numerical evidence
+
+The [complete table](buck-m6.csv) includes both frontier flags, every device population, worst-case operating points and rejection reasons. Of 162 IDs, 152 passed the declared numerical constraints. All eight single-B populations exceeded the 0.8 A input capacitor RMS ceiling. Both empty banks were invalid. All 480 populated operating points completed at both tiers. No base-case result was unresolved, unsupported or failed.
+
+The screen and full control agreed on every feasibility decision and the same **27 nondominated designs**. The independent all-pairs audit also recovered these 27. There were no false additions or missed members. This exhausts only the defined finite numerical model. Small objective differences can be much smaller than hardware uncertainty. Keep raw screen results provisional on new experiments and use the full controls for decisions.
+
+| Example on the full front | Worst board loss | Peak device | Pickup swing | Added cost |
+|---|---:|---:|---:|---:|
+| wide-B0AA, lowest loss | 359.84 mW | 90.46 °C | 66.18 mV | 12 |
+| wide-BAAA, coolest | 360.09 mW | 90.42 °C | 68.38 mV | 17 |
+| thin-000A, lowest pickup | 376.84 mW | 98.05 °C | 23.26 mV | 5 |
+| wide-000A, one bulk near the switch | 363.08 mW | 91.27 °C | 26.04 mV | 5 |
+| wide-B00B, minimum-cost tier | 372.85 mW | 92.17 °C | 60.30 mV | 4 |
+
+At nine feasible designs 11 V set worst board loss while 15 V set hottest device. The nominal line set worst pickup for three other designs. With a zero ripple ceiling the verified front was empty. Changing the ceiling to 9.5 or 11 mV produced unresolved intervals and correctly marked the report provisional.
+
+The largest scalar screen error was 0.540% on C4 heat at wide-AAAA, 15 V. Worst device temperature difference was 0.00421 K. The maximum relative errors in worst board watts and pickup were 0.00633% and 0.132%. Both solvers share the same mesh, midpoint formulation and synthetic device data. This audit checks reduction, integration resolution, thermal convergence and ranking, not physical accuracy.
+
+The full sweep took 735.45 s including both tiers, layout setup and archive writing on this host with one BLAS thread. The 480 screen solves summed to 183.75 s, median 0.317 s. The subsequent full checks summed to 548.10 s, median 0.890 s. Of these, 434 closed in one thermal iteration and 46 needed two. These incremental checking times benefit from the preceding screening work.
+
+Separate ambient-start controls at thin-000A / 11 V, wide-AB0B / 13 V and wide-BBBB / 15 V required seven unmixed full iterations each. Median screen and cold full times were 0.289 s and 6.196 s respectively after kernel warmup. Warm and cold full results differed by at most 0.00034% and 0.00019 K. Timings are local observations, including some concurrent regression-test activity during the main batch.
+
 ## M7. Geometry optimization and host integration
 
 - Add continuous capacitor translations, trace widths and via positions inside a fixed topology. Derive adjoints for loaded objectives. Compare directional derivatives with centered finite differences over multiple step sizes away from topology changes. Target 1% agreement for significant smooth derivatives.

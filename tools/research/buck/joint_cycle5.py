@@ -8,18 +8,22 @@ from cycle45 import inverse_flux,coefficients
 
 
 def compile_model(b,m):
-    # Currents ordered feed, pickup, five capacitors, choke. The input
-    # supply current and output KCL are exact linear combinations.
-    src = np.array([1.,0.,1.,1.,1.,0.,0.,0.])
-    d = np.zeros((8,2))
-    d[5:7,0],d[7] = 1.,[-1.,1.]
+    # Feed, pickup, populated input paths, two outputs and choke.
+    n = len(m.R)
+    if (n<6 or len(b.networks[0].parts)!=n-5 or len(b.networks[1].parts)!=2):
+        raise ValueError("port and bank sizes disagree")
+    src = np.zeros(n)
+    src[0] = 1.
+    src[2:-3] = 1.
+    d = np.zeros((n,2))
+    d[-3:-1,0],d[-1] = 1.,[-1.,1.]
     parts = [p for bank in b.networks for p in bank.parts]
     cap = np.array([p.C*1e9 for p in parts])
     r = np.array([p.R for p in parts])
     L = m.L*1e9+b.ls*np.outer(src,src)
     Z = m.R+b.rs*np.outer(src,src)
     Z[1,1] += b.term
-    Z[7,7] += b.winding
+    Z[-1,-1] += b.winding
     cells = []
     for j,p in enumerate(parts):
         L[j+2,j+2] += p.L*1e9
@@ -53,14 +57,17 @@ def cycle(start,events,model,step,record):
     params,curve,L,Z,src,d,w,cap,r,cells,R,g,tau = model
     vin,load,rs,ls,cin,rin,local,high,low,diode,drop,rg,cg,cq,beta,winding,choke,cout,rout,term = params
     x = start.copy()
-    amps,V = x[:8],x[8:13]
-    bus,q,gh,gl = x[13:17]
-    mem = x[17:17+len(cells)]
-    lowpass = x[17+len(cells):]
+    n = len(src)
+    nc = len(cap)
+    pos = n+nc
+    amps,V = x[:n],x[n:pos]
+    bus,q,gh,gl = x[pos:pos+4]
+    mem = x[pos+4:pos+4+len(cells)]
+    lowpass = x[pos+4+len(cells):]
     ratio = w @ L @ w/choke
-    rhs,mid = np.empty(8),np.empty(8)
+    rhs,mid = np.empty(n),np.empty(n)
     hp = np.empty(len(tau))
-    caploss = np.empty(5)
+    caploss = np.empty(nc)
     heat = net = mean = cu = 0.
     pmax = vmax = peak = swmax = -1e20
     pmin = vmin = valley = 1e20
@@ -85,7 +92,7 @@ def cycle(start,events,model,step,record):
             H = L/a
             A = Z+H+g.T @ (alpha.reshape(-1,1)*g)
             A[0,0] += c
-            for k in range(5):
+            for k in range(nc):
                 A[k+2,k+2] += a/cap[k]
             damp = np.empty(len(cells))
             for k in range(len(cells)):
@@ -111,31 +118,31 @@ def cycle(start,events,model,step,record):
                 gl = ul+hl*(a-rg*cg)+(vl-ul+hl*rg*cg)*decay
                 yh = max(0.,(vh-2)/3)**2/high
                 yl = max(0.,(vl-2)/3)**2/low
-                for k in range(8):
+                for k in range(n):
                     v = src[k]*vin
-                    for u in range(8):
+                    for u in range(n):
                         v += H[k,u]*amps[u]
                     rhs[k] = v
                 rhs[0] -= bus
-                for k in range(5):
+                for k in range(nc):
                     rhs[k+2] -= V[k]
                 for k in range(len(cells)):
                     idx,_,res,highpass = cells[k]
                     rhs[int(idx)+2] += (2*highpass-1)*res*damp[k]*mem[k]
                 for k in range(len(tau)):
                     v = alpha[k]*lowpass[k]
-                    for u in range(8):
+                    for u in range(n):
                         rhs[u] += g[k,u]*v
                 out0,drive = -load*B[0,0],-load*B[1,0]
-                for k in range(8):
+                for k in range(n):
                     out0 -= W[k,0]*rhs[k]
                     drive -= W[k,1]*rhs[k]
                     v = -load*W[k,0]
-                    for u in range(8):
+                    for u in range(n):
                         v += P[k,u]*rhs[u]
                     mid[k] = v
                 b0 = bus+c*mid[0]
-                phi = flux(curve,amps[7])
+                phi = flux(curve,amps[-1])
                 charge = q
                 lo,hi = -1e4,1e4
                 for it in range(40):
@@ -168,21 +175,21 @@ def cycle(start,events,model,step,record):
                 else:
                     raise ArithmeticError("joint switch residual")
                 out = out0+B[0,1]*il-c*W[0,0]*ih
-                for k in range(8):
+                for k in range(n):
                     mid[k] += W[k,1]*il+c*P[k,0]*ih
                 copper = supply = 0.
-                for k in range(8):
+                for k in range(n):
                     supply += mid[k]*src[k]
-                    for u in range(8):
+                    for u in range(n):
                         copper += mid[k]*R[k,u]*mid[u]
                 for k in range(len(tau)):
                     v = -lowpass[k]
-                    for u in range(8):
+                    for u in range(n):
                         v += g[k,u]*mid[u]
                     hp[k] = alpha[k]*v
                     lowpass[k] += dt*hp[k]/tau[k]
                     copper += hp[k]**2
-                for k in range(5):
+                for k in range(nc):
                     V[k] += dt*mid[k+2]/cap[k]
                     caploss[k] = r[k]*mid[k+2]**2
                 for k in range(len(cells)):
@@ -208,68 +215,75 @@ def cycle(start,events,model,step,record):
                     record[row,2] = out
                     record[row,3] = ic
                     record[row,4] = wind
-                    record[row,5:10] = caploss
-                    record[row,10:18] = mid
-                    record[row,18:] = hp
+                    record[row,5:5+nc] = caploss
+                    record[row,5+nc:5+pos] = mid
+                    record[row,5+pos:] = hp
                     row += 1
                 bus,q = 2*pin-bus,2*charge-q
-                target = 2*(flux(curve,il)+ratio*il)-(phi+ratio*amps[7])
+                target = 2*(flux(curve,il)+ratio*il)-(phi+ratio*amps[-1])
                 endpoint = inverse_flux(curve,target,ratio)[0]
-                correction = endpoint-(2*il-amps[7])
-                for k in range(8):
+                correction = endpoint-(2*il-amps[-1])
+                for k in range(n):
                     amps[k] = 2*mid[k]-amps[k]+correction*w[k]
-    x[13],x[14],x[15],x[16] = bus,q,gh,gl
+    x[pos],x[pos+1],x[pos+2],x[pos+3] = bus,q,gh,gl
     T = events[-1,0]
     return x,np.array([heat/T,term*(pmax-pmin),cu/T,swmax,vmax-vmin,
                        mean/T,net/T,valley,peak]),row
 
 
 def solve(b,field,step=.2,seed=None):
-    if not np.isfinite(step) or step<=0 or field.R.shape!=(8,8):
-        raise ValueError("expected positive step and eight joint ports")
+    if not np.isfinite(step) or step<=0 or field.R.shape!=(len(field.R),)*2:
+        raise ValueError("expected positive step and square port matrix")
     from integrals import reserve
     from broadband import GRANT
     # Four times finer on edges. Also budget for the shooting matrix.
-    n = len(field.tau)+18
+    ports = len(field.R)
+    end = 2*ports-3
+    offset = end+4
+    n = len(field.tau)+offset+1
     segments = len(b.events(.3))
     count_bound = (b.period+3*48*segments)/step+2*segments
     reserve(GRANT,int(8*n*count_bound+64*n*n))
     model = compile_model(b,field)
     cells = model[9]
-    x = np.zeros(18+len(cells)+len(field.tau))
-    x[:8] = [5/b.vin,0.,0.,0.,0.,-.3,-.25,b.load-.55]
-    x[8:17] = [b.vin-.02]*3+[b.target]*2+[b.vin-.02,-.05,0.,5.]
+    x = np.zeros(n+len(cells))
+    x[0] = 5/b.vin
+    x[ports-3:ports] = [-.3,-.25,b.load-.55]
+    x[ports:end-2] = b.vin-.02
+    x[end-2:end] = b.target
+    x[end:offset] = [b.vin-.02,-.05,0.,5.]
     x[-1] = (b.target+.18)/b.vin+b.dead/b.period
     if seed is not None:
-        x[:17],x[-1] = seed[:17],seed[-1]
+        x[:offset],x[-1] = seed[:offset],seed[-1]
     empty = np.empty((0,0))
-    def residual(y,h):
-        end,data,_ = cycle(y[:-1],b.events(y[-1]),model,h,empty)
+    rec = np.empty((int(np.ceil(count_bound)),n))
+    def residual(y,h,log=empty):
+        end,data,_ = cycle(y[:-1],b.events(y[-1]),model,h,log)
         return np.r_[end-y[:-1],data[5]-b.target],data
-    slow = [0,2,3,4,5,7,8,9,10,11,12,-1]
-    slow += [17+i for i,t in enumerate(cells[:,1]) if t>b.period/4]
+    slow = [0,*range(2,ports-2),*range(ports-1,end),-1]
+    slow += [offset+i for i,t in enumerate(cells[:,1]) if t>b.period/4]
     probe = 2. if step>=.2 else .4
     J = -np.eye(len(x))
     base,_ = residual(x,probe)
     for k in slow:
         y = x.copy()
         y[k] += 1e-5
-        y[6] = y[7]-b.load-y[5]
+        y[ports-2] = y[ports-1]-b.load-y[ports-3]
         J[:,k] = (residual(y,probe)[0]-base)/1e-5
-    r,data = residual(x,step)
+    r,data = residual(x,step,rec)
     for _ in range(20):
         if max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:
             break
         dx = np.linalg.solve(J,-r)
-        dx[6] = dx[7]-dx[5]
+        dx[ports-2] = dx[ports-1]-dx[ports-3]
         x += dx
-        new,data = residual(x,step)
+        new,data = residual(x,step,rec)
         J += np.outer(new-r-J @ dx,dx)/(dx @ dx)
         r = new
     else:
         raise ArithmeticError(("periodic closure",max(abs(r)),data))
     events = b.events(x[-1])
-    count = 2*len(events)+int(np.ceil((b.period+3*np.minimum(np.diff(events[:,0]),48.).sum())/step))
-    rec = np.empty((count,18+len(field.tau)))
-    _,data,n = cycle(x[:-1],events,model,step,rec)
-    return x,data,rec[:n]
+    spans = np.diff(events[:,0])
+    edges = np.minimum(spans,48.)
+    count = int((np.ceil(edges/(step*.25))+np.ceil((spans-edges)/step)).sum())
+    return x,data,rec[:count]

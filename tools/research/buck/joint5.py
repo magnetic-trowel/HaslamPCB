@@ -62,15 +62,15 @@ def synthetic(vin,vout,temperatures):
     return tuple(result)
 
 
-def device(model,vin,parts,provider,factory=Candidate):
+def device(model,vin,parts,provider,factory=Candidate,refs=REFS):
     # Candidate uses two loop diagonals to initialize its component data.
     # The joint integrator and SPICE deck replace both with all eight ports.
     engine = factory()
-    engine.local_C = (parts['U1'],parts['L1'],parts['C1'],parts['C6'])
+    engine.local_C = (parts['U1'],parts['L1'],parts[refs[0]],parts['C6'])
     init = Spectrum(np.diag(model.R.diagonal()[:2]),model.L[:2,:2],None,None,BAND)
     b = engine.device(init,vin)
     banks = provider(vin,b.target,parts)
-    if (tuple(tuple(p.ref for p in bank.parts) for bank in banks)!=(REFS[:3],REFS[3:])
+    if (tuple(tuple(p.ref for p in bank.parts) for bank in banks)!=(refs[:-2],refs[-2:])
             or any(bank.field is not None or bank.mutual or any(p.mount_R or p.mount_L
                    for p in bank.parts) for bank in banks)):
         raise ValueError("need ordered terminal-only banks")
@@ -79,18 +79,20 @@ def device(model,vin,parts,provider,factory=Candidate):
 
 def recover(sources,b,data,record):
     dt = record[:,0]/b.period
-    amps = record[:,10:]
+    n = len(sources.model.R)
+    offset = n+2
+    amps = record[:,offset:]
     moment = np.zeros((amps.shape[1],)*2)
     for j in range(0,len(dt),4096):
         a = amps[j:j+4096]
         moment += a.T @ (dt[j:j+4096,None]*a)
     copper = sources.watts(moment)
-    powers = dt @ record[:,3:10]
-    external = b.term*moment[1,1]+b.rs*(dt @ (amps[:,0]+amps[:,2:5].sum(1))**2)
+    powers = dt @ record[:,3:offset]
+    external = b.term*moment[1,1]+b.rs*(dt @ (amps[:,0]+amps[:,2:n-3].sum(1))**2)
     if not np.allclose([dt.sum(),copper.sum(),copper.sum()+powers.sum()+external],
                        [1.,data[2],data[0]],rtol=1e-8,atol=1e-12):
         raise ArithmeticError("unclosed joint heat ledger")
-    rms = np.sqrt(moment.diagonal()[2:7])
+    rms = np.sqrt(moment.diagonal()[2:n-1])
     return copper,powers,np.r_[data[[0,1,2,3,4,7,8]],rms,powers]
 
 
