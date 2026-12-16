@@ -218,6 +218,9 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             if not inside.contains(LineString([a_, b_]).buffer(t["width"] / 2)):
                 continue            # off the board (less its edge clearance)
         tracks.append(dict(net=n, layer=flip(t["layer"]), width=t["width"], a=list(a_), b=list(b_)))
+    for e in exits:
+        for a_, b_ in zip(e["path"], e["path"][1:]):
+            tracks.append(dict(net=e["net"], layer=e["layer"], width=e["width"], a=list(a_), b=list(b_)))
     vias, dropped = [], 0
     # an internal net's lane changes layer through its own vias (lanes.vias, board net names): held with its tracks,
     # or the lane is two pieces on two layers (murex: every hold refused, its bootstrap net one item more open)
@@ -278,7 +281,7 @@ def plan(board, module, anchor, at=None, fit_tol=0.4, via_clearance=0.2, vias_on
             if piece.area > 0.2:
                 keepouts.append(dict(layer=z["layer"], outline=[list(c) for c in piece.exterior.coords][:-1]))
     return dict(moves=moves, refs=refs, zones=zones, vias=vias, vias_dropped=dropped, keepouts=keepouts,
-                exits=[{k: v for k, v in e.items() if k != "lane"} for e in exits],
+                exits=[{k: v for k, v in e.items() if k not in ("lane", "path")} for e in exits],
                 tracks=tracks, slots=out_slots, unmatched=unmatched)
 
 
@@ -444,7 +447,8 @@ def _exits(board, zones, moves, held_pads, inside):
     net's width fits with the zone fill clearing it. It keeps that clearance from the other nets' held pads and stays
     on the board. Of the pad's layers the one whose lane cuts the least held copper (mm^2) wins; nothing is cut when a
     way out crosses none. The raster pitch is half the lane's half width (a resolution, not a physics number).
-    exits: [{net, pad, layer, lane, cut_mm2}]."""
+    exits: [{net, pad, layer, lane, cut_mm2, width, path}]; plan lays the net's track along `path` with the stage
+    (held like its copper: a lane left empty is taken by the other nets' routing before this net's)."""
     from shapely.geometry import LineString, Point, Polygon
     from shapely.ops import unary_union
     from .route.width_human import class_width
@@ -486,15 +490,17 @@ def _exits(board, zones, moves, held_pads, inside):
                 if way[0] <= 0:
                     best = None             # a way out that crosses no held copper: nothing to cut
                     break
-                lane = LineString(way[2]).simplify(h / 4).buffer(h)
+                spine = LineString(way[2]).simplify(h / 4)
+                lane = spine.buffer(h)
                 a = sum(g.intersection(lane).area for g in by_layer[l])
                 if best is None or a < best[0]:
-                    best = (a, l, lane)
+                    best = (a, l, lane, spine)
             if best is None or best[0] <= 1e-6:
                 continue
-            a, l, lane = best
+            a, l, lane, spine = best
             cut.setdefault(l, []).append(lane)
-            exits.append(dict(net=n, pad=f"{f.ref}.{q.number}", layer=l, lane=lane, cut_mm2=round(a, 4)))
+            exits.append(dict(net=n, pad=f"{f.ref}.{q.number}", layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
+                              path=[[float(x), float(y)] for x, y in spine.coords]))
     if not cut:
         return zones, exits
     lanes = {l: unary_union(gs) for l, gs in cut.items()}

@@ -209,6 +209,8 @@ def test_a_held_pad_of_a_net_the_module_does_not_carry_gets_a_way_out_of_the_hel
     p = plan(b, _fb_module(), "U1")
     assert [(e["net"], e["pad"], e["layer"]) for e in p["exits"]] == [("FB", "U1.3", "F.Cu")]
     assert 0 < p["exits"][0]["cut_mm2"] < 3.0                  # a strip, not the pour
+    fb = [t for t in p["tracks"] if t["net"] == "FB"]
+    assert fb and fb[0]["a"] == [20.0, 15.0] and {t["width"] for t in fb} == {0.15}   # laid from the pad, held
     from haslam.module import _exits
     zones = [dict(layer="F.Cu", net="VIN", outline=[[17, 12], [23, 12], [23, 18], [17, 18]], holes=[])]
     held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in b.footprints[0].pads]
