@@ -905,14 +905,20 @@ class Problem:
         cy_pieces = []
         if cy is not None and self.is_error("courtyards_overlap"):
             if has_cy:
-                # the cover that leaves free the most of the space its box would block, of the courtyard and
-                # the pad groups (with their clearance) together, in the rectangles the part's occupancy holds
-                # (beyond, touching pieces merge back into one box): pads reaching 0.1 mm past a module's
-                # courtyard took four of its eight rectangles, and its cover fell back toward its box
+                # the cover that leaves free the most of the space its box would block, in the rectangles the
+                # part's occupancy holds (beyond, touching pieces merge back into one box): of the courtyard,
+                # beside its pad groups outside it, or of the courtyard and the pad groups together, whichever
+                # takes less (pads reaching 0.1 mm past a module's courtyard took four of its eight rectangles
+                # and its cover fell back toward its box; a mounting hole's ring past its round courtyard is
+                # tighter as a piece of its own)
                 u = shapely.union_all(fcy)
-                if not frame:
-                    u = shapely.union_all([u] + [box(*r) for r in pad_pieces])
-                cy_pieces = poly_min_cover_rects(u, MAX_OWN_PIECES, self._min_part_area()) or [cy]
+                mg = self._min_part_area()
+                out = [r for r in pad_pieces if not u.covers(box(*r))]
+                cy_pieces = poly_min_cover_rects(u, max(1, MAX_OWN_PIECES - len(out)), mg) or [cy]
+                if out and not frame:
+                    joint = poly_min_cover_rects(shapely.union_all([u] + [box(*r) for r in pad_pieces]), MAX_OWN_PIECES, mg)
+                    if joint and _union_area(joint) < _union_area(cy_pieces + out) - 1e-9:
+                        cy_pieces = joint
             else:
                 cy_pieces = [cy]
         cu = shapely.union_all([box(*c) for c in cy_pieces]) if len(cy_pieces) > 1 else None
