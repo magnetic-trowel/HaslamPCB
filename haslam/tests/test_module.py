@@ -174,3 +174,53 @@ def test_an_internal_lane_that_changes_layer_keeps_its_via():
     p = M.plan(board(u, c), mod, "U1")
     boot = [v for v in p["vias"] if v["net"] == "BOOT"]
     assert len(boot) == 1 and (boot[0]["x"], boot[0]["y"]) == T.to_board(0.0, 2.0, 10, 20, 0, "F")
+
+
+def _fb_board(fb_outside=True):
+    """U1 with VIN and GND pads the module's VIN pour covers, and an FB pad between them whose net goes to R1 (not
+    held) when fb_outside."""
+    from place_terms_fixtures import board, fp
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 1.0, 0.0, 0.5, 0.5),
+                         ("3", "FB", 0.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    fps = [u1] + ([fp("R1", "R", [("1", "FB", 0.0, 0.0, 0.5, 0.5)], 35.0, 15.0)] if fb_outside else [])
+    b = board(fps, size=(40.0, 30.0), layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    return b
+
+
+def _fb_module():
+    return dict(schema="haslam.module/1", source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1", pins={"1": "vin",
+                "2": "gnd"}), slots=[], vias=[],
+                copper=[dict(layer="F.Cu", net="vin", outline=[[-3, -3], [3, -3], [3, 3], [-3, 3]])])
+
+
+def test_a_held_pad_of_a_net_the_module_does_not_carry_gets_a_way_out_of_the_held_copper():
+    """hugglesfox sludge: the held stage's pours sealed its controller's FB pin in (the gap left was narrower than
+    the board's minimum track plus clearance), the router could not leave the pin and the held board was not
+    clean. A lane of the net's width plus clearance is cut, the least copper way out, clear of the other nets' pads."""
+    import math
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely.geometry import Point
+    from haslam.module import plan
+    b = _fb_board()
+    p = plan(b, _fb_module(), "U1")
+    assert [(e["net"], e["pad"], e["layer"]) for e in p["exits"]] == [("FB", "U1.3", "F.Cu")]
+    assert 0 < p["exits"][0]["cut_mm2"] < 3.0                  # a strip, not the pour
+    from haslam.module import _exits
+    zones = [dict(layer="F.Cu", net="VIN", outline=[[17, 12], [23, 12], [23, 18], [17, 18]], holes=[])]
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in b.footprints[0].pads]
+    cut, exits = _exits(b, zones, {"uuid-U1": (20.0, 15.0, 0.0, "F")}, held_pads, None)
+    lane = exits[0]["lane"]
+    after = unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
+    assert lane.contains(Point(20.0, 15.0)) and not lane.difference(Polygon(zones[0]["outline"])).is_empty
+    assert after.intersection(lane).area < 1e-9 and after.area > 36.0 - 3.0
+    h = 0.15 / 2 + 0.15                                        # track_min / 2 + clearance of the fixture's rules
+    assert all(lane.distance(g) > 0.15 for net, g in held_pads if net != "FB")   # clear of the other nets' pads
+    # a pad already free of the held copper, or a net only held parts carry, gets nothing
+    assert plan(_fb_board(fb_outside=False), _fb_module(), "U1")["exits"] == []
+    m = _fb_module()
+    m["copper"][0]["outline"] = [[-3, -3], [-0.4, -3], [-0.4, 3], [-3, 3]]
+    assert plan(b, m, "U1")["exits"] == []
