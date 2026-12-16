@@ -96,7 +96,11 @@ class Gate:
         self.disabled = None if self.enabled else "no power netlist or policy"
         self._baseline = None
 
-    def measure(self, board, seconds):
+    def measure(self, board, seconds, copper_from=None):
+        """width_check's verdict on `board`. `copper_from`: the board whose copper the current estimates read
+        (net_current's copper tier and the confidence that decides fail vs warn). check() passes the original, so
+        both sides of a comparison judge the same currents at the same confidence: widening a net must not turn
+        its low-confidence warn into a fail."""
         if seconds <= 0:
             raise TimeoutError("no electrical verification budget")
         with tempfile.TemporaryDirectory(prefix="haslam-check-") as td:
@@ -113,6 +117,8 @@ class Gate:
                     policy = root / "policy.json"
                     policy.write_text(json.dumps(self.policy))
                 cmd.extend(["--optimization", str(policy)])
+            if copper_from:
+                cmd.extend(["--copper-from", str(Path(copper_from).resolve())])
             out = root / "check.json"
             cmd.extend(["--json", str(out)])
             result = proc.run("finish.electrical", cmd, capture_output=True, timeout=budget.wall_timeout(seconds),
@@ -142,6 +148,6 @@ class Gate:
             key = sha256(Path(original).read_bytes()).digest()
             if self._baseline is None or self._baseline[0] != key:
                 self._baseline = (key, self.measure(original, left()))
-            return compare(self._baseline[1], self.measure(candidate, left()))
+            return compare(self._baseline[1], self.measure(candidate, left(), copper_from=original))
         except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as exc:
             return dict(accepted=True, unverified=True, error=f"{type(exc).__name__}: {exc}")
