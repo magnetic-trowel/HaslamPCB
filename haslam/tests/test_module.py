@@ -275,3 +275,27 @@ def test_a_poured_net_another_nets_pour_boxes_in_gets_one_way_out_through_it():
     assert own.area == Polygon(sw["outline"]).area                               # its own pour is whole
     open_ring = dict(ring, outline=[[16, 11], [26, 11], [26, 13], [16, 13]], holes=[])   # nothing between it and out
     assert _exits(b, [sw, open_ring], moves, held_pads, None)[1] == []
+
+
+def test_two_nets_lanes_out_of_one_pour_keep_their_clearance_from_each_other():
+    """fabiansteiner openvalve: the lanes of two neighbouring pins were each cut as if alone and their held tracks ran
+    into each other (clearance errors on the placed board: every hold refused). A lane already laid blocks the
+    others on its layer by the larger of the two nets' clearances."""
+    from shapely.geometry import LineString, Point
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    from haslam.stage.copper import net_clearance
+    u1 = fp("U1", "IC", [("1", "A", 0.0, 0.0, 0.3, 0.3), ("2", "B", 0.65, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "A", 0.0, 0.0, 1.0, 1.0), ("2", "B", 0.0, 2.54, 1.0, 1.0)], 35.0, 15.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    # a ground pour round both pins, thin (0.2 mm) only under a notch wide enough for one lane: both would take it
+    ring = dict(layer="F.Cu", net="GND",
+                outline=[[16, 11], [20.0, 11], [20.0, 14.4], [20.6, 14.4], [20.6, 11], [26, 11], [26, 19], [16, 19]],
+                holes=[[[19.6, 14.6], [21.05, 14.6], [21.05, 15.4], [19.6, 15.4]]])
+    _cut, exits = _exits(b, [ring], moves, held_pads, None)
+    assert sorted(e["net"] for e in exits) == ["A", "B"]
+    a, bb = (LineString(e["path"]).buffer(e["width"] / 2) for e in sorted(exits, key=lambda e: e["net"]))
+    need = max(net_clearance(b, n, 0.0) for n in ("A", "B"))
+    assert a.distance(bb) >= need - 1e-6

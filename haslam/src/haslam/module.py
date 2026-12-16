@@ -492,6 +492,7 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
             pads.setdefault(q.net, []).append((f"{f.ref}.{q.number}", q, Point(T.to_board(q.lx, q.ly, x0, y0, r0, s0)),
                                                layers))
     exits, cut = [], {}
+    laid = []                               # (net, layer, spine, width, clearance) of the lanes already laid
     for n, members in pads.items():
         internal = n not in outside
         poured = n in zone_nets             # its pour joins its held pads: one way out for the whole net
@@ -516,8 +517,10 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
             best = None
             for l in layers:
                 cu = other(l, n)
-                way = _exit_path(o, cu, cu.buffer(h), union[l].convex_hull.buffer(h), blocked, inside, h / 2,
-                                 goal=goal)
+                # another net's lane already laid on this layer keeps the larger of the two clearances
+                bl = unary_union([blocked] + [sp.buffer(wo / 2 + max(c, co) + w / 2)
+                                              for m, ll, sp, wo, co in laid if m != n and ll == l])
+                way = _exit_path(o, cu, cu.buffer(h), union[l].convex_hull.buffer(h), bl, inside, h / 2, goal=goal)
                 if way is None:
                     continue
                 if way[0] <= 0:
@@ -528,7 +531,7 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
                 lane = spine.buffer(h)
                 a = sum(g.intersection(lane).area for m, g in by_layer[l] if m != n)
                 if best is None or a < best[0]:
-                    best = (a, l, lane, spine, w)
+                    best = (a, l, lane, spine, w, c)
             joined.append(mine)
             if best is None or best[0] <= 1e-6:
                 continue
@@ -536,13 +539,15 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
                 if found is None or best[0] < found[0][0]:
                     found = (best, name)
                 continue
-            a, l, lane, spine, w = best
+            a, l, lane, spine, w, c = best
             joined.append(spine.buffer(w / 2))
+            laid.append((n, l, spine, w, c))
             cut.setdefault(l, []).append((n, lane))
             exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
                               path=[[float(x), float(y)] for x, y in spine.coords]))
         if poured and found is not None and not free:
-            (a, l, lane, spine, w), name = found
+            (a, l, lane, spine, w, c), name = found
+            laid.append((n, l, spine, w, c))
             cut.setdefault(l, []).append((n, lane))
             exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
                               path=[[float(x), float(y)] for x, y in spine.coords]))
