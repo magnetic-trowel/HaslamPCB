@@ -249,3 +249,29 @@ def test_a_net_only_held_parts_carry_is_joined_through_the_held_copper():
     ends = [Point(exits[0]["path"][0]), Point(exits[0]["path"][-1])]
     assert {round(e.x) for e in ends} == {20, 24} and after.intersection(lane).area < 1e-9
     assert _exits(b, pour, moves, held_pads, None, linked={"BST"})[1] == []     # a module track joins it already
+
+
+def test_a_poured_net_another_nets_pour_boxes_in_gets_one_way_out_through_it():
+    """fabiansteiner openvalve: a half bridge's switch node had its own held pour, so no lane was cut for it, and the
+    held ground pour around it left its connector pin no way in. One lane is cut through the other net's pour only
+    (its own pour is its way); a pour with a free way out needs none."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "SW", 0.0, 0.0, 0.5, 0.5), ("2", "GND", 2.0, 0.0, 0.5, 0.5)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "SW", 0.0, 0.0, 1.0, 1.0)], 35.0, 15.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    sw = dict(layer="F.Cu", net="SW", outline=[[19, 14], [21, 14], [21, 16], [19, 16]], holes=[])
+    ring = dict(layer="F.Cu", net="GND", outline=[[16, 11], [26, 11], [26, 19], [16, 19]],
+                holes=[[[18.6, 13.6], [21.4, 13.6], [21.4, 16.4], [18.6, 16.4]]])
+    cut, exits = _exits(b, [sw, ring], moves, held_pads, None)
+    assert [(e["net"], e["pad"]) for e in exits] == [("SW", "U1.1")]
+    gnd = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "GND"])
+    own = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "SW"])
+    assert gnd.intersection(exits[0]["lane"]).area < 1e-9                       # cut out of the ground pour
+    assert own.area == Polygon(sw["outline"]).area                               # its own pour is whole
+    open_ring = dict(ring, outline=[[16, 11], [26, 11], [26, 13], [16, 13]], holes=[])   # nothing between it and out
+    assert _exits(b, [sw, open_ring], moves, held_pads, None)[1] == []
