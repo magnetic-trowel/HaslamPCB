@@ -526,7 +526,36 @@ python -B qualify5.py
 python -B map5.py buck-temperature.png
 ```
 
-M5 remains open. The IC parameters are synthetic, the capacitor banks are equivalents and only winding DC resistance varies with temperature in the inductor model. Part-specific impedance, switching and magnetic losses, saturation, actual contacts, boundary calibration and ratings still require evidence. No physical feasibility or temperature limit is inferred.
+Keep this synthetic control unchanged for paired comparisons. Only winding DC resistance varies with temperature in its inductor model.
+
+### M5 component sensitivity
+
+[Candidate](../../../tools/research/buck/parts5.py) uses the same thermal coupon. Only the indicated electrical constitutive laws change. The study still targets 3.32 V at 5 W. This candidate has no validated hardware or manufacturing status.
+
+* [TI TPS62933DRLR, SLUSEA4D](https://www.ti.com/lit/ds/symlink/tps62933.pdf), section 8.5 and figures 8-3 and 8-4. Anchor to typical 25 °C channel resistances of 76 and 32 mΩ. Normalize approximate readings of the two temperature curves to those anchors because the plotted low-side value at 25 °C is slightly lower. Assume the relative temperature dependence at 12 V carries across the line range. Gate charge, switching times and reverse paths remain synthetic.
+* [Coilcraft XGL4030-472MEC](https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl4030/xgl4030-472/), electrical table accessed 2026-12-15. Use 4.7 µH ±20%, 28.5 mΩ typical or 31.5 mΩ maximum DCR at 25 °C and the assumed copper slope. Interpret the 10%, 20% and 30% inductance drops at 2.1, 3.2 and 4.4 A as incremental inductance points. Linearly interpolate in absolute current, integrate to flux and analytically invert each quadratic segment in the implicit midpoint solve. Refuse current outside the curve. Assume the 25 °C bias curve holds at other temperatures. The peak can enter the first 10% drop region. This is a sensitivity case, with no fitted core or AC winding loss.
+* The [TI evaluation board BOM](https://www.ti.com/lit/ug/sluuch1/sluuch1.pdf) motivates the two TDK pairs. Its 5 V operating point differs from this study. [Input sheet](https://product.tdk.com/info/en/documents/chara_sheet/CGA5L1X7R1H106K160AC.pdf) and [output sheet](https://product.tdk.com/info/en/documents/chara_sheet/C3216X5R1V226M160AC.pdf) identify the parts. Approximate read-offs in [caps5.py](../../../tools/research/buck/caps5.py) use the [2018 input copy](https://www.rxelectronics.sg/datasheet/9b/cga5l1x7r1h106k160ac.pdf) and [2016 output copy](https://uploadcdn.oneyac.com/attachments/files/brand_pdf/tdkcorporation/C3216X5R1V226M160AC.pdf). The input pair retains about 13.4 µF at 13 V and the output pair about 33.9 µF at 3.32 V. Add 100 nF to the input aggregate. Assume identical sharing, negligible bypass loss and constant bias characteristics with temperature.
+
+Re-solve the switching orbit with each bank's current-squared weighted mean ESR until both fractional resistance changes are below 0.0002. Use one-sided RMS currents from the input and output banks. Require at least 99.9% of sampled squared current inside the digitized 0.1–980 MHz band and agreement within 1% between integrated ESR heat and spectral heat. Count the watts once. The two per-part numbers are equal-sharing estimates. A scalar power-equivalent ESR omits reactive dispersion, unequal mounting and ESL effects on waveform shape. No complex phase is inferred from a magnitude plot.
+
+[Complex sweep importer](../../../tools/research/buck/impedance5.py) accepts CSV columns `Hz,real_ohm,imag_ohm` with separate part, revision, source, reference plane, tolerance, bias and temperature metadata. Fit a series sum of passive RLC, parallel RL and parallel RC impedances with nonnegative coefficients. Withhold the minimum-impedance point, its neighbors and regularly spaced samples. Reject excessive residuals, duplicate mounting and operation outside measurement conditions. A synthetic RLC control exercises this path. The illustrative parts lack validated complex sweeps at operating conditions, so the switching study uses the ESR approximation.
+
+| Line | Onboard mW | IC °C | Winding °C | Peak A | Ripple mV pp |
+|---:|---:|---:|---:|---:|---:|
+| 11 V | 324.5 | 84.2 | 73.3 | 2.052 | 8.00 |
+| 13 V | 323.5 | 84.1 | 73.3 | 2.092 | 8.58 |
+| 15 V | 325.8 | 84.6 | 73.6 | 2.121 | 9.01 |
+
+At 13 V the estimated input pair ESR was 2.22 mΩ over the switching spectrum versus 0.755 mΩ at 500 kHz alone. The change from the original 94.7 °C IC result measures model sensitivity. A second case combines 80% nominal inductance, maximum DCR, 450 kHz and a 15 µF output override applied once. It reached 2.369 A and 31.27 mV pp at 15 V. This sampled case does not bound all tolerances. No allowable ripple is specified.
+
+The [component audit](../../../tools/research/buck/audit_parts5.py) verifies six full-tier hot and cold equilibria. Maximum disagreement was below 0.00044 K. At 15 V in both scenarios, separately check the integrator on the screen mesh with 0.05 ns midpoint step. Initialize one adaptive LSODA cycle from the solved orbit using quadrature and root finding to recover initial current. Independently advance current using differential L instead of flux. The five electrical observables and both current extrema agreed within 0.0024% at fixed temperatures and ESR. This checks the integration, not the underlying part assumptions. The M4.6 synthetic control frontier still passed its independent audit. No candidate layout frontier is claimed.
+
+```sh
+python -B audit_parts5.py
+python -B map5.py --candidate candidate.png
+```
+
+M5 stays open for measured switching and magnetic loss, complex capacitor and mounting behavior, temperature-dependent bias data, actual contacts, boundary calibration and rating checks. No physical feasibility or temperature limit is inferred.
 
 ## M6. Exhaustive optimization control
 

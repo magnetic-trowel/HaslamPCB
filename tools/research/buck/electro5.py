@@ -112,11 +112,11 @@ def fixed_point(step,start,tol=.002,limit=24):
     raise ArithmeticError("thermal feedback unresolved")
 
 
-def coupled(board,vin=13.,ambient=25.,level='screen',start=25.):
+def coupled(board,vin=13.,ambient=25.,level='screen',start=25.,*,engine=LocalEngine):
     """Iterate the entire switching orbit with four strip and four part temperatures."""
     if not np.isfinite(ambient) or not -40<=ambient<=150:
         raise ValueError("ambient")
-    e = LocalEngine(capacity=2)
+    e = engine(capacity=2)
     def step(t):
         e.copper_C,e.local_C = t[:4],t[4:]
         row,heat = e.solve(CASES['nominal'],level,vin)
@@ -129,12 +129,15 @@ def coupled(board,vin=13.,ambient=25.,level='screen',start=25.):
         return ambient+np.r_[strips,parts],dict(surface=grid+ambient,watts=heat.onboard,
                 parts_W=j,copper_W=q.sum(),line_V=vin,ambient_C=ambient,level=level,
                 thermal_balance_W=rejected-heat.onboard,electrical_balance_W=row['balance'],
-                hardware_validated=False,manufacturing_feasible=None)
+                valley_A=row['valley_A'],peak_A=row['peak_A'],losses=heat.parts,
+                ripple_V=row['values'][4],pair_ohm=row.get('pair_ohm'),
+                individual_W=row.get('individual_W'),
+                model=type(e).__name__,hardware_validated=False,manufacturing_feasible=None)
     return fixed_point(step,np.full(8,start))
 
 
-def verify(board,vin=13.,ambient=25.,level='screen'):
-    a,b = [coupled(board,vin,ambient,level,t) for t in (ambient,120.)]
+def verify(board,vin=13.,ambient=25.,level='screen',*,engine=LocalEngine):
+    a,b = [coupled(board,vin,ambient,level,t,engine=engine) for t in (ambient,120.)]
     delta = max(np.max(abs(a[k]-b[k])) for k in ('state','surface'))
     if delta>.005 or abs(a['watts']-b['watts'])>1e-5:
         raise ArithmeticError("hot and cold starts disagree")

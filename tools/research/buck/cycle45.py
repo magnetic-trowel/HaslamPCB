@@ -12,8 +12,32 @@ from broadband import stage
 
 
 @njit(cache=True)
-def _cycle(start, events, params, loops, g, tau, step, log=None):
+def inverse_flux(curve,drive,series):
+    """Solve integral_0^i L(u)/L0 du + series*i = drive on linear L segments."""
+    sign = 1. if drive>=0 else -1.
+    remaining = abs(drive)
+    for k in range(1,len(curve)):
+        left,l0 = curve[k-1]
+        right,l1 = curve[k]
+        span = right-left
+        area = span*(.5*(l0+l1)+series)
+        if remaining<=area:
+            slope = (l1-l0)/span
+            derivative = ((l0+series)**2+2*slope*remaining)**.5
+            return sign*(left+2*remaining/(l0+series+derivative)),1/derivative
+        remaining -= area
+    raise ArithmeticError("flux outside inductor data")
+
+
+@njit(cache=True)
+def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None):
     row = 0
+    limit = 0.
+    if curve is not None:
+        for k in range(1,len(curve)):
+            limit += (curve[k,0]-curve[k-1,0])*(curve[k,1]+curve[k-1,1])*.5
+        if abs(start[6])>limit:
+            raise ArithmeticError("initial flux outside inductor data")
     (vin,load,rs,ls,cin,rin,local,high,low,diode,drop,rg,cg,cq,beta,
      winding,choke,cout,rout,term) = params
     rb,lb,rv,lv,mutual = loops
@@ -23,6 +47,7 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
     heat = copper = energy = output = mean = 0.
     swmax = pmax = vmax = -1e30
     pmin = vmin = minimum = 1e30
+    peak = -1e30
     for j in range(len(events)-1):
         t,h0,l0 = events[j]
         end,h1,l1 = events[j+1]
@@ -76,6 +101,7 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
                     p0 += g[k,1]*v
                 f0 = (f0-ab*p0/bb)/denom
                 b0 = bus+c*f0
+                # State 6 is flux divided by L0 when saturation is enabled.
                 i0 = (choke/a*il-cap+zo*load)/zl
                 # Monotone piecewise cubic. Bracket at voltage breakpoints
                 # if a Newton step crosses the diode kink repeatedly.
@@ -89,6 +115,11 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
                     down = yl*sw+((sw+drop)/diode if low_d else 0.)
                     ih = (y*(b0-sw)+(drop/diode if high_d else 0.))/(1+zb*y)
                     mid = i0+sw/zl
+                    di = 1/zl
+                    if curve is not None:
+                        mid,jac = inverse_flux(curve,il+a*(sw-cap+zo*load)/choke,
+                                               a*(winding+zo)/choke)
+                        di = jac*a/choke
                     err = (x-q)*cq/a+down+mid-ih
                     if abs(err)<1e-10:
                         break
@@ -96,7 +127,7 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
                         hi = x
                     else:
                         lo = x
-                    dx = yl+(1/diode if low_d else 0.)+1/zl+y/(1+zb*y)
+                    dx = yl+(1/diode if low_d else 0.)+di+y/(1+zb*y)
                     x -= err/(cq/a+dx*(1+3*beta*x*x))
                     if not lo<x<hi:
                         x = (lo+hi)*.5
@@ -120,6 +151,7 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
                     log[row,2] = s-f
                     log[row,3] = f
                     log[row,4] = p
+                    log[row,-12] = mid-load
                     log[row,-11] = rs*s*s
                     log[row,-10] = rin*(s-f)**2
                     log[row,-9] = term*p*p
@@ -143,16 +175,23 @@ def _cycle(start, events, params, loops, g, tau, step, log=None):
                 pmax,pmin = max(pmax,p),min(pmin,p)
                 vmax,vmin = max(vmax,out),min(vmin,out)
                 minimum = min(minimum,mid)
+                peak = max(peak,mid)
                 src,bank = 2*s-src,bank+dt*(s-f)/cin
                 feed,pick = 2*f-feed,2*p-pick
                 bus,q = 2*pin-bus,2*x-q
-                il,cap = 2*mid-il,cap+dt*(mid-load)/cout
+                if curve is None:
+                    il = 2*mid-il
+                else:
+                    il += dt*(sw-out-winding*mid)/choke
+                    if abs(il)>limit:
+                        raise ArithmeticError("endpoint outside inductor data")
+                cap += dt*(mid-load)/cout
     last = start.copy()
     last[:10] = np.array([src,bank,feed,pick,bus,q,il,cap,gh,gl])
     last[10:] = memory
     T = events[-1,0]
     return last,np.array([heat/T,term*(pmax-pmin),copper/T,swmax,vmax-vmin,
-                          mean/T,(energy-output-heat)/T,minimum])
+                          mean/T,(energy-output-heat)/T,minimum,peak])
 
 
 def coefficients(model,b):
@@ -179,7 +218,8 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
         # Modal coordinates depend on geometry. Carry only physical states.
         x[:10],x[-1] = seed[:10],seed[-1]
     def evaluate(y):
-        end,data = _cycle(y[:-1],b.events(y[-1]),params,loops,g,tau,step)
+        end,data = _cycle(y[:-1],b.events(y[-1]),params,loops,g,tau,step,
+                          curve=getattr(b,'saturation',None))
         return np.r_[end-y[:-1],data[5]-b.target],data
     # A full period damps all fast states. Difference only the four slow
     # states and PWM duty. Update the remaining columns by secant corrections.

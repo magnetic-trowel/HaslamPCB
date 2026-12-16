@@ -115,6 +115,7 @@ class Heat:
     amplitudes: np.ndarray
     bank_A: np.ndarray
     residual_W: float
+    output_A: np.ndarray
 
     def harmonic(self,k):
         """In-band RMS contribution of harmonic k to each cell."""
@@ -145,15 +146,15 @@ def recover(cells,b,x,step,grant=GRANT,*,samples=8192):
     model = cells.model
     events = b.events(x[-1])
     n = 2*len(events)+int(np.ceil((b.period+3*np.minimum(np.diff(events[:,0]),48).sum())/step))
-    cols = 16+len(model.tau)
+    cols = 17+len(model.tau)
     if type(samples)!=int or samples<2 or samples%2 or samples/2<=model.band*b.period*1e-9:
         raise ValueError("sample rate must exceed twice the model band")
     reserve(grant,8*cols*(2*n+5*samples)+cells.factors.nbytes)
     log = np.zeros((n,cols))
-    end,data = _cycle(x[:-1],events,*coefficients(model,b),step,log)
+    end,data = _cycle(x[:-1],events,*coefficients(model,b),step,log,getattr(b,'saturation',None))
     log = log[:np.count_nonzero(log[:,0])]
     dt = log[:,0]/b.period
-    a = log[:,3:-11]
+    a = log[:,3:-12]
     copper = cells.watts(a.T @ (dt[:,None]*a))
     parts = dt @ log[:,-11:]
     if (not np.isfinite(parts).all() or min(parts)<-1e-14 or
@@ -172,10 +173,10 @@ def recover(cells,b,x,step,grant=GRANT,*,samples=8192):
     hz = hz[hz<=model.band]
     bins = np.fft.rfft(signal).T[:len(hz)]/samples
     bins[1:] *= np.sqrt(2.)
-    amps = bins[:,1:]
+    amps = bins[:,1:-1]
     spectral = cells.watts((amps.conj().T @ amps).real)
     return Heat(cells,copper,dict(zip(PARTS,parts)),hz,amps,bins[:,0],
-                float(copper.sum()-spectral.sum()))
+                float(copper.sum()-spectral.sum()),bins[:,-1])
 
 
 class HeatEngine(Engine):

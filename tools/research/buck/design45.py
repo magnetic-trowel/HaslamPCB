@@ -124,6 +124,7 @@ class Engine:
         self.remember(self.seeds,vin,x)
         return dict(values=data[:5].tolist(),duty=float(x[-1]),mean=float(data[5]),
                     balance=float(data[6]),cycles=count,cached=cached,
+                    valley_A=float(data[7]),peak_A=float(data[8]),
                     setup=setup,seconds=perf_counter()-start),x,local,circuit
 
 

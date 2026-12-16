@@ -91,6 +91,9 @@ class Model:
         return np.array([[0,0,5],[r,0,0],[a,0,0],[a+r,5,0],[h,5,0],
                          [h+r,0,0],[h+a,0,0],[h+a+r,0,5],[T,0,5]],float)
 
+    def differential_nH(self,current):
+        return self.choke
+
     def cycle(self,x,duty,load,step=4.,tol=2e-8,*,diffusion=None):
         p = self.loops
         lb,lv,m = p.lb*1e9,p.lv*1e9,p.mutual*1e9
@@ -118,7 +121,7 @@ class Model:
             dy = [(self.vin-cin-self.rs*src)/self.ls, (src-feed)/self.cin,
                     (lv*v1-m*v2)/det,(lb*v2-m*v1)/det,(feed-ih)/self.local,
                     (ih-down-il)/self.cq,
-                    (sw-self.winding*il-cap-self.rout*(il-load))/self.choke,
+                    (sw-self.winding*il-cap-self.rout*(il-load))/self.differential_nH(il),
                     (il-load)/self.cout,
                     (h+dh*(t-start)-gh)/(self.rg*self.cg),
                     (l+dl*(t-start)-gl)/(self.rg*self.cg)]

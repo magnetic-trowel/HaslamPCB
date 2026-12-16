@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Plot the assumed M5 coupon. Requires Pillow and a TrueType font."""
-import sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from electro5 import fixture,verify,CONTACTS
@@ -15,7 +14,7 @@ def render(a,path,font='DejaVuSans.ttf'):
     muted,accent = '#adbed0','#7dd7df'
     label(54,57,'Buck converter   /   Steady-state temperature',44)
     label(55,120,f"{a['line_V']:g} V in     •     3.32 V out     •     5 W load     •     500 kHz     •     {a['ambient_C']:g} °C ambient",26,muted)
-    label(1495,60,'SIMULATED   /   M5',23,accent,'rm')
+    label(1495,60,'M5   /   '+a['model'],23,accent,'rm')
     top = a['surface'][0]
     lo,hi = 5*np.floor(top.min()/5),5*np.ceil(top.max()/5)
     palette = np.array([[28,47,105],[74,61,154],[159,54,139],[222,71,88],
@@ -48,11 +47,20 @@ def render(a,path,font='DejaVuSans.ttf'):
     label(1493,661,f"{1000*a['watts']:.1f} mW",25,anchor='rm')
     draw.line((1070,713,1493,713),fill='#42566b')
     for i,t in enumerate(('Assumed two-layer test board','Four plated vias (circles)',
-                          'Cooling per face: 10 W/m²K','Synthetic package resistances',
+                          'Cooling per face  10 W/m²K','Synthetic package resistances',
                           'No hardware validation')):
         label(1070,753+41*i,t,21,muted)
     canvas.save(path)
 
 
 if __name__=='__main__':
-    render(verify(fixture(),level='final'),*sys.argv[1:])
+    from argparse import ArgumentParser
+    from parts5 import Candidate
+    from electro5 import LocalEngine
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('output')
+    parser.add_argument('font',nargs='?',default='DejaVuSans.ttf')
+    parser.add_argument('--candidate',action='store_true')
+    args = parser.parse_args()
+    engine = Candidate if args.candidate else LocalEngine
+    render(verify(fixture(),level='final',engine=engine),args.output,args.font)
