@@ -301,28 +301,34 @@ def test_occupancy_of_a_meander_courtyard_frees_the_space_beside_it():
     the placement could not be made legal. The cover is now cut where it frees the most per rectangle; it never
     covers more than the strips did, a rectangle stays itself, an L is two rectangles, a frame four."""
     from shapely.geometry import Polygon, box as sbox
-    from haslam.place.problem import MAX_OWN_PIECES, poly_cover_rects, poly_min_cover_rects
+    from haslam.place.problem import poly_cover_rects, poly_min_cover_rects
 
     def area(rs):
         return shapely.union_all([sbox(*r) for r in rs]).area
 
     def covers(rs, g):
         return shapely.union_all([sbox(*r) for r in rs]).buffer(1e-6).covers(g)
-    assert poly_min_cover_rects(sbox(0, 0, 4, 2), 8, 1.0) == [(0.0, 0.0, 4.0, 2.0)]
+    assert poly_min_cover_rects(sbox(0, 0, 4, 2), 1.0) == [(0.0, 0.0, 4.0, 2.0)]
     L = Polygon([(0, 0), (6, 0), (6, 2), (2, 2), (2, 6), (0, 6)])
-    rs = poly_min_cover_rects(L, 8, 1.0)
+    rs = poly_min_cover_rects(L, 1.0)
     assert len(rs) == 2 and covers(rs, L) and area(rs) == L.area
     frame = sbox(0, 0, 10, 10).difference(sbox(2, 2, 8, 8))
-    rs = poly_min_cover_rects(frame, 8, 1.0)
+    rs = poly_min_cover_rects(frame, 1.0)
     assert len(rs) == 4 and covers(rs, frame) and abs(area(rs) - frame.area) < 1e-9
     disc = shapely.Point(0, 0).buffer(2.75)                      # a mounting hole
-    rs = poly_min_cover_rects(disc, 8, 1.0)
+    rs = poly_min_cover_rects(disc, 1.0)
     assert covers(rs, disc) and area(rs) <= area(poly_cover_rects(disc, 5.5 / 4)) + 1e-9
+    # no count limit: each rectangle a split adds frees the smallest part's box, so a larger part box leaves a
+    # coarser cover (or the four strips main took, where they cover less)
+    for mg in (0.25, 1.0, 4.0, 30.0):
+        rs = poly_min_cover_rects(disc, mg)
+        assert covers(rs, disc) and (len(rs) - 1 <= (5.5 * 5.5 - disc.area) / mg + 1e-9
+                                     or rs == poly_cover_rects(disc, 5.5 / 4))
     g = _meander_module(0.0, 0.0, 18.0, 12.0)
     x0, y0, x1, y1 = g.bounds
-    rs = poly_min_cover_rects(g, MAX_OWN_PIECES, 1.0)
+    rs = poly_min_cover_rects(g, 1.0)
     st = poly_cover_rects(g, (x1 - x0) / 4)
-    assert len(rs) <= MAX_OWN_PIECES and covers(rs, g)
+    assert covers(rs, g)
     meander = g.difference(sbox(0, 0, 18.75, 12)).bounds         # the module's box and the meander's: no more
     assert area(rs) <= 18 * 12 + 0.75 * 0.5 + area([meander]) + 1e-6 < 0.85 * area(st)
     u = shapely.union_all([sbox(*r) for r in rs])
