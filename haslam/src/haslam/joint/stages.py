@@ -531,6 +531,7 @@ class HaslamStages:
                 self._write_poses(held, re_, res2.poses)
             else:
                 shutil.copy2(held, re_)
+            _project(self.input, re_)       # checked with the board's own rules (its edge clearance), as the hold
             left = SI.board_conflicts(re_, mods, cells, held_vias={u for h in r["held"] for u in h["via_uuids"]})
             r["replace"] = dict(seconds=round(clock_now() - t0, 1), conflicts_before=sorted(clash),
                                 conflicts_after=left)
