@@ -103,6 +103,10 @@ def questions(study):
               'pins_text plane_text model_text',['U1'])
     groups = {}
     if study.get('intake',{}).get('model')=='buck-332-M5':
+        yield ask('joint_contacts','research','per-device temperature feedback',
+                  'Supply one internal-to-pad thermal resistance for each modeled device. '
+                  'Use all modeled lands per device. Exclude board spreading and ambient resistance.',
+                  'ref_text thermal_K_per_W',['U1','L1','C1','C2','C3','C6','C7'])
         yield ask('capacitor_paths','integration','resonance, sharing and mounting loss',
                   'Supply one series feed plus return path per capacitor, excluding copper already modeled. '
                   'Give one optional signed mutual per row with a different reference in the same bank. '

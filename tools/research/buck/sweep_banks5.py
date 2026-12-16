@@ -76,7 +76,8 @@ class Sweeps:
         parts,mutual = [],[]
         for i,ref in enumerate(refs):
             p = self.paths[ref]
-            parts.append(self.models[ref].branch(p,voltage,temp))
+            t = temp[ref] if isinstance(temp,dict) else temp
+            parts.append(self.models[ref].branch(p,voltage,t))
             other = p['coupled_ref_text']
             if other=='none' and p['mutual_H']==0:
                 continue

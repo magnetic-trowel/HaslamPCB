@@ -678,7 +678,43 @@ The next table uses the same five line and feed layouts with one fixed routed co
 
 The ngspice circuit stamps coupled inductors, controlled sources and explicit parallel RL cells from the final reduced model. It starts from the final periodic state. The worst screen discrepancy against ngspice was 0.362%. Final scalar discrepancy was below 0.006%, normalized waveform RMS error below 0.046% and step sensitivity below 0.018%. Fine SPICE runs took about 3.3–4.3 s per period including I/O. AC complex impedance and sharing errors were below 2e−11. This tests circuit integration with a shared field model. It cannot establish physical accuracy or certify rankings.
 
-M5 remains open for measured operating-point sweeps, separate thermal contacts, magnetic and switching loss calibration, tolerance and hardware checks. Mounting copper uses fixed resistivity and bank-level heat contacts. Separate bank operators omit coupling between banks and to the feed. Keep windows disjoint on common returns and exclude all mounting copper from the feed model. Overlapping return regions require joint extraction. The current importer requires single SMD terminals and excludes plated component pads in the selected region.
+The separate-bank path uses fixed mounting resistivity and bank-level heat contacts. It omits coupling between banks and to the feed. Keep windows disjoint on common returns and exclude mounting copper from the feed model. Use the joint experiment below for overlapping regions. The importer requires single SMD terminals and excludes plated component pads in the selected region.
+
+#### M5 joint switching paths and local temperatures
+
+Use the [joint model](../../../tools/research/buck/joint5.py) when the banks and power stage share returns. Run from `tools/research/buck` with the M5 dependencies, Haslam on the Python path, ngspice configured and one BLAS thread.
+
+```sh
+python -B qualify_joint5.py
+python -B -m unittest discover -v
+```
+
+For one operating point, construct `job = Joint()` and call `job.run(13., 'screen')`. Reuse the job for other voltages on the same board. Rebuild after a layout, stack, material, cooling or contact change. [joint5.kicad_pcb](../../../tools/research/buck/joint5.kicad_pcb) is a routed numerical coupon with synthetic devices and a 0.4 mm wide bottom-layer return. It is not a fabrication design. The topology is the 11–15 V synchronous CCM study at 3.32 V and 5 W.
+
+**Electrical reference planes.** The eight columns of `DRIVES` define the positive current directions. J1 supplies U1, J3/J4 form the loaded differential pickup, three branches run from J1 to C1/C2/C3 and two from J2 to C6/C7. The last column runs from U1 SW through the two L1 lands to J2 and back from J2 ground to U1 ground. The winding sits electrically between the L1 lands. All eight columns use one copper mesh. This retains signed resistance, mutual inductance and diffusion between all paths and counts the shared return once. At 20 °C the feed and choke share about −3.40 mΩ in this orientation. The feed and C1 share +5.77 mΩ.
+
+The [midpoint solver](../../../tools/research/buck/joint_cycle5.py) eliminates the eight linear branch currents subject to output KCL and a trial choke current. The resulting two multipliers give output voltage and the voltage required to drive the winding path. Solve the nonlinear switch charge with the incremental choke curve and reconstruct endpoints by conserving total flux. Resolve the first 48 ns following gate events at a quarter of the nominal step. A 0.4 ns trial missed the 1% bypass loss gate. The joint screen uses 0.2 ns. Periodic closure, positive valley current and power balance are required for acceptance.
+
+**Heating and feedback.** Each prism uses the local resistivity multiplier 1 + 0.00393 (T − 20 °C). The accelerated model forms the hot resistance matrix from the stored current basis and solves for a new DC split and diffusion modes. The full control rebuilds the prism resistance and uses every mode. Recover Joule heat from the current second moment with all cross terms. [Thermal transfer](../../../tools/research/buck/joint_heat5.py) uses triangle overlap on the two copper sheets and splits barrel heat by height. Use the transpose of the same conservative map for local copper temperatures. The seven separate junctions are U1, L1 and the five capacitors. Internal device heat goes to those junctions. Shared copper heat stays on the board.
+
+The example assumes 25 °C ambient and **40 W/(m² K) on both faces**. Do not interpret this as ordinary still-air cooling. Assumed internal-to-pad resistances in K/W are 18 for U1, 24 for L1, 50 for C3 and 35 for the remaining capacitors. The synthetic capacitor series R slope is 0.2%/K. For reviewed inputs pass `--joint-board joint5.kicad_pcb` to `review5.py` with reviewed `joint_contacts`, terminal sweeps and zero lumped mounts. Evaluate even identical parts at their own temperatures. The report records the PCB digest, contact temperatures, component losses and RMS currents. This opt-in path supports the reviewed channel and incremental inductance tables. It rejects the separate L1.loss iteration. Existing bank-only experiments remain available.
+
+**Independent controls.** [Qualification](../../../tools/research/buck/qualify_joint5.py) compares 19 metrics per point covering total and copper loss, pickup swing, SW peak, output ripple, choke extrema, five RMS currents and seven device losses. Test 11, 13 and 15 V at 0.1 mm thermal pitch and repeat 13 V with a 0.6 mm return and 0.05 mm thermal pitch. The reference keeps all 389 modes on the original board and 384 on the variant. Both use two depth cells. The reduced basis starts with four shifts per port. At the nominal hot state a separate constrained matrix solve at DC, 0.5, 10, 100 and 1000 MHz found maximum relative matrix errors of 0.00034% for impedance and 0.00337% for its real part.
+
+| Tier | Step | Nominal 13 V time | Worst scalar difference from full across four cases |
+|---|---:|---:|---:|
+| Screen | 0.2 ns | 0.69 s | 0.217% |
+| Refine | 0.1 ns | 1.38 s | 0.051% |
+| Final | 0.05 ns | 2.55 s | 0.011% |
+| Full | 0.025 ns | 33.01 s | reference |
+
+Times include eight electrothermal iterations after JIT warmup and exclude the reusable 1.65 s setup. Nine additional screen runs across the three line voltages had median 0.635 s. Timings fluctuate under concurrent work. A separate run including first-use compilation took 9.14 s for the screen and 24.36 s for the subsequent full solve. Peak process memory during the full controls reached 664 MiB on the original and 692 MiB on the finer thermal variant. The thermal refinement experiment at 0.025 mm requires extra sparse factorization memory.
+
+[ngspice](../../../tools/research/buck/spice_joint5.py) independently stamps eight coupled inductors, controlled voltage drops, RL modes and component networks. It starts from final periodic states and duty with the final reduced field and frozen temperatures. The 0.05 ns Gear period including trace processing took 9.2–10.1 s. Worst scalar differences against ngspice were 0.153% for screen, 0.054% for final and 0.064% for full. Maximum normalized waveform RMS error was 0.309%. Halving the SPICE step changed metrics by up to 0.115%. A separately stamped ngspice DC thermal network at 0.2 mm pitch reproduced all junction rises within 1e−6 K for the same deposited powers and masks. These are numerical controls, independent of any hardware calibration.
+
+The screen and full temperature fields agreed within 0.0033 K on matched grids. Both hot and cold starts agreed within 0.005 K. Thermal discretization matters more. At 13 V the largest junction change from 0.1 to 0.05 mm was 1.71 K and from 0.05 to 0.025 mm was 0.21 K. On the 0.05 mm grid C1 and C2 reached 68.46 and 88.45 °C. Use a finer grid for close thermal decisions.
+
+The supported domain is a rectangular two-layer coupon, modeled current paths and SMD contacts, one prescribed switching topology and assumed package heat paths. Unmodeled copper, additional package pins and connectors may change heat spreading or coupling. These results do not qualify arbitrary layouts, RF convergence, measured device losses, actual cooling or Pareto rankings. M5 remains open for calibration and wider validation.
 
 ## M6. Exhaustive optimization control
 

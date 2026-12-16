@@ -45,7 +45,7 @@ def si(g):
 
 
 def geometry(path,bus,refs,*,window=None,plating=.020,sides=8,simplify=.015,
-             span=1.,pins=None,inset=0.):
+             span=1.,pins=None,inset=0.,drives=None):
     """Return local mesh and signed port drives for an ordered bank.
 
     Restrict to the two port nets. A window cuts both nets with insulating
@@ -57,6 +57,8 @@ def geometry(path,bus,refs,*,window=None,plating=.020,sides=8,simplify=.015,
     layers = {l.name:l for l in layers_of(b.stackup)}
     heights = {name:(l.z+l.t/2)*.001 for name,l in layers.items()}
     pairs = [tuple(bus)]+[tuple((pins or {}).get(ref,(ref+'.1',ref+'.2'))) for ref in refs]
+    if drives is not None:
+        pairs = [pair for drive in drives for pair in drive]
     if any(len(p)!=2 for p in pairs) or len(pairs)<2:
         raise ValueError("supply explicit bus and device pad pairs")
     ports = {name:[] for p in pairs for name in p}
@@ -72,9 +74,15 @@ def geometry(path,bus,refs,*,window=None,plating=.020,sides=8,simplify=.015,
                         ports[name].append((p.net,l,g))
     if any(len(v)!=1 for v in ports.values()):
         raise ValueError("expected one SMD land per terminal")
-    nets = tuple(ports[n][0][0] for n in bus)
-    if not all(nets) or nets[0]==nets[1] or any(tuple(ports[n][0][0] for n in pair)!=nets for pair in pairs):
-        raise ValueError("port nets or polarity disagree")
+    if drives is None:
+        nets = tuple(ports[n][0][0] for n in bus)
+        if not all(nets) or nets[0]==nets[1] or any(tuple(ports[n][0][0] for n in pair)!=nets for pair in pairs):
+            raise ValueError("port nets or polarity disagree")
+        drives = [[(bus[0],a),(b,bus[1])] for a,b in pairs[1:]]
+    else:
+        nets = {v[0][0] for v in ports.values()}
+        if not all(nets) or any(ports[a][0][0]!=ports[b][0][0] or a==b for a,b in pairs):
+            raise ValueError("each driven copper path must stay on one net")
     clip = box(*window) if window is not None else None
     shapes = {}
     def add(net,l,g):
@@ -127,7 +135,6 @@ def geometry(path,bus,refs,*,window=None,plating=.020,sides=8,simplify=.015,
         # Preserve the exact active land boundaries through simplification.
         active = [c.shape for c in contacts if c.net==net and c.z==heights[l]]
         copper.append(Copper(net,heights[l],union_all([si(merged),*active]),layers[l].t*.001))
-    drives = [[(bus[0],a),(b,bus[1])] for a,b in pairs[1:]]
     return build(copper,contacts,vias,span=span*.001),drives
 
 

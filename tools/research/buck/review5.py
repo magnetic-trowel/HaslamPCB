@@ -63,7 +63,7 @@ def prepare(study,reply):
     items = {}
     for key in request['awaiting_review']:
         answer = reply['answers'][key]
-        if (key in M5_TABLES or key in BANK_REQUESTS) and answer['kind'] in ('vendor','measured'):
+        if (key in M5_TABLES or key in BANK_REQUESTS or key=='joint_contacts') and answer['kind'] in ('vendor','measured'):
             items[key] = dict(sha256=digest(answer),apply=False)
     return dict(schema='haslam.buck-review/1',study_sha256=reply['study_sha256'],items=items)
 
@@ -97,7 +97,7 @@ class Reviewed:
             self.sweeps = Sweeps(reply['answers'])
         if not self.applied:
             raise ValueError("no reviewed curves selected")
-        self.unapplied = sorted(set(reply['answers'])-set(self.tables))
+        self.unapplied = sorted(set(reply['answers'])-set(self.applied))
         self.study_sha256 = expected['study_sha256']
 
     def __call__(self,**kwargs):
@@ -172,8 +172,41 @@ class ReviewedEngine(Candidate):
         raise ArithmeticError("unresolved magnetic loss feedback")
 
 
-def run(study,reply,review,level,mount_board=None):
+def joint_report(engine,reply,path,level):
+    from joint5 import Joint
+    if engine.sweeps is None or 'joint_contacts' not in engine.applied:
+        raise ValueError("joint model requires reviewed terminal sweeps and joint_contacts")
+    if 'L1.loss' in engine.tables:
+        raise ValueError("joint model does not yet support the extra magnetic loss iteration")
+    rows = reply['answers']['joint_contacts']['rows']
+    contacts = {p['ref_text']:p['thermal_K_per_W'] for p in rows}
+    if len(contacts)!=len(rows):
+        raise ValueError("duplicate contact")
+    def provider(vin,vout,temps):
+        return engine.sweeps(vin,vout,temps,temps)
+    job = Joint(path,provider=provider,contacts=contacts,factory=lambda:ReviewedEngine(engine.tables))
+    cases = []
+    for v in (11.,13.,15.):
+        row = job.run(v,level)
+        row['peak_surface_C'] = float(row.pop('surface').max())
+        row.pop('metrics')
+        row.pop('state')
+        cases.append(row)
+    return dict(status='exploration_only',study_sha256=engine.study_sha256,
+                applied=engine.applied,unapplied=engine.unapplied,
+                board_sha256=job.digest,ambient_C=25.,h_W_m2K=40.,
+                bank_fit_errors={k:m.error for k,m in engine.sweeps.models.items()},
+                cases=cases,hardware_validated=False)
+
+
+def run(study,reply,review,level,mount_board=None,joint_board=None):
     engine = Reviewed(study,reply,review)
+    if joint_board:
+        if mount_board:
+            raise ValueError("select one extraction method")
+        return joint_report(engine,reply,joint_board,level)
+    if 'joint_contacts' in engine.applied:
+        raise ValueError("joint_contacts requires --joint-board")
     if mount_board:
         from mount5 import Mounted,PORTS,extract
         if engine.sweeps is None:
@@ -198,6 +231,7 @@ def run(study,reply,review,level,mount_board=None):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--study')
+    p.add_argument('--joint-board',help='Two-layer KiCad coupon with all eight joint paths')
     p.add_argument('--mount-board',help='KiCad board with J1/J2 bus pairs and bare capacitor sweeps')
     p.add_argument('--answers',required=True)
     p.add_argument('--review',help='Without a review, emit a disabled template only')
@@ -205,5 +239,5 @@ if __name__=='__main__':
     args = p.parse_args()
     study,reply = brief(args.study),brief(args.answers)
     result = (prepare(study,reply) if not args.review
-              else run(study,reply,brief(args.review),args.level,args.mount_board))
+              else run(study,reply,brief(args.review),args.level,args.mount_board,args.joint_board))
     print(json.dumps(result,default=lambda x:x.tolist(),allow_nan=False,indent=2))
