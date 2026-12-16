@@ -22,11 +22,11 @@ DRIVES = [[('J1.1','U1.1'),('U1.2','J1.2')],
           [('U1.3','L1.1'),('L1.2','J2.1'),('J2.2','U1.2')]]
 
 
-def assembly(path=PCB,depth=2,drives=DRIVES,**kwargs):
+def assembly(path=PCB,depth=2,drives=DRIVES,cache=None,**kwargs):
     if len(drives)!=8 or any(not drive for drive in drives):
         raise ValueError("expected feed, pickup, five capacitor and choke ports")
     mesh,ports = geometry(path,(),(),drives=drives,**kwargs)
-    return extrude(mesh,ports,depth,band=BAND,grant=GRANT,assembly=True)
+    return extrude(mesh,ports,depth,band=BAND,grant=GRANT,assembly=True,cache=cache)
 
 
 CONTACTS = dict(U1=18.,L1=24.,C1=35.,C2=35.,C3=50.,C6=35.,C7=35.)
@@ -96,23 +96,24 @@ def recover(sources,b,data,record):
 
 class Joint:
     def __init__(self,path=PCB,*,contacts=CONTACTS,provider=synthetic,pitch=.1,
-                 h=40.,order=4,factory=Candidate,**options):
+                 h=40.,order=4,factory=Candidate,cache=None,**options):
         from joint_heat5 import board_model
         self.digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
         self.factory = factory
-        self.assembly = assembly(path,**options)
+        self.assembly = assembly(path,cache=cache,**options)
         self.depth = self.assembly[1][1]
         self.base = prism_sources(self.assembly,order)
         if set(contacts)!=set(CONTACTS):
             raise ValueError("supply all seven contact resistances")
         ordered = {k:contacts[k] for k in CONTACTS}
         self.board,self.transfer = board_model(path,self.assembly,ordered,pitch,h,
-                                              options.get('plating',.020))
+                                              options.get('plating',.020),cache)
         self.provider = provider
         if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=self.digest:
             raise ValueError("board changed during extraction")
 
-    def run(self,vin=13.,level='screen',ambient=25.,start=None,*,capture=False):
+    def run(self,vin=13.,level='screen',ambient=25.,start=None,*,capture=False,
+            accelerated=True,initial=None):
         from electro5 import fixed_point
         from joint_cycle5 import solve
         if level not in STEPS or not 11<=vin<=15 or not -40<=ambient<=150:
@@ -151,6 +152,16 @@ class Joint:
                 result.update(b=b,x=x,m=s.model,cell_W=watts.reshape(self.board.shape),
                               traces=rec[:,[1,12,13,14,15,16,2]].copy())
             return ambient+np.r_[parts,self.transfer.T @ grid.ravel()],result
-        result = fixed_point(iteration,np.full(len(CONTACTS)+self.transfer.shape[1],
-                                               ambient if start is None else start))
-        return dict(result,seconds=perf_counter()-begin)
+        cold = np.full(len(CONTACTS)+self.transfer.shape[1],ambient if start is None else start)
+        fallback = False
+        if accelerated and level!='full':
+            from loop5 import accelerate
+            try:
+                result = accelerate(iteration,cold if initial is None else initial)
+            except (ArithmeticError,ValueError,np.linalg.LinAlgError):
+                seed = None
+                fallback = True
+                result = fixed_point(iteration,cold)
+        else:
+            result = fixed_point(iteration,cold)
+        return dict(result,seconds=perf_counter()-begin,fallback=fallback)

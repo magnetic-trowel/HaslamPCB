@@ -63,7 +63,7 @@ def geometry(mesh):
     return center, area, cross/(2*area[:, None])
 
 
-def kernel(mesh, geo):
+def kernel(mesh, geo, *, changed=None):
     """Panel averages. Exact source integration near, centroid expansion far."""
     center, area, normal = geo
     tri = mesh.xyz
@@ -76,12 +76,18 @@ def kernel(mesh, geo):
         rows = slice(start, start+32)
         d = G[rows]
         near = d < 2*(radius[rows, None]+radius)
+        far = ~near
+        if changed is not None:
+            active = changed[rows,None] | changed
+            near &= active
+            far &= active
+            d[~active] = 1.  # overwritten by retained volume integrals
         i, j = np.nonzero(near)
         for k in range(0, len(i), 8192):
             a, b = i[k:k+8192]+start, j[k:k+8192]
             g = sum(_potential(center[a]+.5*delta[a, v], tri[b], normal[b]) for v in range(3))
             d[a-start, b] = g/(3*area[b])
-        i, j = np.nonzero(~near)
+        i, j = np.nonzero(far)
         for k in range(0, len(i), 8192):
             a, b = i[k:k+8192]+start, j[k:k+8192]
             r = d[a-start, b]
@@ -152,7 +158,7 @@ def _volume_self(mesh, geo):
     return result
 
 
-def _volume(mesh, geo, G):
+def _volume(mesh, geo, G, *, changed=None):
     """Finite thickness magnetic average. Separate from the charge operator."""
     center, area, normal = geo
     tri = mesh.xyz
@@ -165,6 +171,8 @@ def _volume(mesh, geo, G):
     for start in range(0, len(center), 32):
         rows = slice(start, start+32)
         near = cdist(center[rows], center) < (radius[rows, None]+radius+4*(t[rows, None]+t))
+        if changed is not None:
+            near &= changed[rows,None] | changed
         i, j = np.nonzero(near)
         i += start
         keep = i != j
@@ -178,7 +186,12 @@ def _volume(mesh, geo, G):
                     for v in range(3):
                         val += wu*wv*_potential(center[a]+offset+.5*delta[a,v], tri[b], normal[b])
             out[a,b] = val/(12*area[b])
-    np.fill_diagonal(out, _volume_self(mesh, geo))
+    if changed is None:
+        np.fill_diagonal(out, _volume_self(mesh, geo))
+    elif changed.any():
+        from dataclasses import replace
+        subset = replace(mesh,xyz=tri[changed],thickness=t[changed])
+        out[changed,changed] = _volume_self(subset,geometry(subset))
     return (out+out.T)/2
 
 

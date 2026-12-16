@@ -9,7 +9,7 @@ from haslam.em.thermal import Thermal
 from mount5 import load,layers_of
 
 
-def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020):
+def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020,cache=None):
     board = load(path)
     layers = layers_of(board.stackup)
     if (len(layers)!=2 or len(board.outline)!=1 or pitch<=0 or h<=0
@@ -28,6 +28,9 @@ def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020):
     cells = nx*ny
     rows,cols,weights = [],[],[]
     junctions = {ref:set() for ref in contacts}
+    grid = (x,y,nx,ny,pitch)
+    previous = cache.get('overlap',{}) if cache is not None else {}
+    overlaps = {}
     for j,(tri,pad) in enumerate(zip(surface.xyz*1000,surface.pads)):
         if np.ptp(tri[:,2])>1e-9:
             # A barrel triangle shares its heat between the two layers.
@@ -40,19 +43,25 @@ def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020):
                 weights.append(weight)
             continue
         layer = int(np.argmin(abs(z-tri[0,2])))
-        shape = sh.Polygon(tri[:,:2])
-        x0,y0,x1,y1 = shape.bounds
-        a,b = mesh.cell(x0,y0)
-        c,d = mesh.cell(x1,y1)
-        iy,ix = np.mgrid[max(0,a):min(ny,c+1),max(0,b):min(nx,d+1)]
-        left,lower = x+ix*pitch,y+iy*pitch
-        area = sh.area(sh.intersection(shape,sh.box(left,lower,left+pitch,lower+pitch)))
-        mask = area>1e-14
-        iy,ix = iy[mask],ix[mask]
+        key = grid,tri.tobytes()
+        if key in previous:
+            iy,ix,fractions = previous[key]
+        else:
+            shape = sh.Polygon(tri[:,:2])
+            x0,y0,x1,y1 = shape.bounds
+            a,b = mesh.cell(x0,y0)
+            c,d = mesh.cell(x1,y1)
+            iy,ix = np.mgrid[max(0,a):min(ny,c+1),max(0,b):min(nx,d+1)]
+            left,lower = x+ix*pitch,y+iy*pitch
+            area = sh.area(sh.intersection(shape,sh.box(left,lower,left+pitch,lower+pitch)))
+            mask = area>1e-14
+            iy,ix,fractions = iy[mask],ix[mask],area[mask]/shape.area
+        if cache is not None:
+            overlaps[key] = iy,ix,fractions
         mesh.lab[layer,iy,ix] = 0
         rows.extend(layer*cells+iy*nx+ix)
         cols.extend([j]*len(ix))
-        weights.extend(area[mask]/shape.area)
+        weights.extend(fractions)
         if pad>=0:
             ref = surface.electrodes[pad].name.split('.')[0]
             if ref in junctions:
@@ -64,4 +73,6 @@ def board_model(path,assembly,contacts,pitch=.1,h=40.,plating=.020):
            for k,pads in junctions.items()):
         raise ValueError("need thermal resistance and pads for every component")
     links = [(sorted(pads),1/contacts[k],0.) for k,pads in junctions.items()]
+    if cache is not None:
+        cache['overlap'] = overlaps
     return Thermal(mesh,board.stackup.gaps,h=h,junctions=links),transfer

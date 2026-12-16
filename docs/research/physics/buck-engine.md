@@ -716,6 +716,49 @@ The screen and full temperature fields agreed within 0.0033 K on matched grids. 
 
 The supported domain is a rectangular two-layer coupon, modeled current paths and SMD contacts, one prescribed switching topology and assumed package heat paths. Unmodeled copper, additional package pins and connectors may change heat spreading or coupling. These results do not qualify arbitrary layouts, RF convergence, measured device losses, actual cooling or Pareto rankings. M5 remains open for calibration and wider validation.
 
+#### M5 accelerated electrothermal layout loop
+
+The [design loop](../../../tools/research/buck/loop5.py) holds one previous geometry and at most three temperature starts. Use it for a sequence of saved, refilled versions of the eight-port coupon with fixed material, device and cooling options.
+
+```python
+from loop5 import DesignLoop
+
+loop = DesignLoop()
+for path in layouts:
+    loop.update(path)
+    rows = [loop.run(v) for v in (11., 13., 15.)]
+```
+
+A changed board triggers a new mesh and connectivity check. Reuse a scalar magnetic integral only when both ordered triangles, foil thicknesses and depth partition match exactly. Recompute every interaction touching a new face, including both sides of the near-field quadrature. Retain triangle-to-cell overlap fractions on the same thermal grid. Rebuild the current basis, port projection, contact sets and thermal factorization. An unchanged file digest skips setup. A failed edit leaves the last successful snapshot intact. Only the integral matrix and overlap data for the latest snapshot survive.
+
+For each line and ambient, transfer the previous temperature surface back to the new faces with the transpose heat map. Use a short Anderson history of thermal residuals within each solve. Limit extrapolation and clear history when the residual grows. Require an actual coupled evaluation to meet the same 0.002 K fixed-point tolerance, electrical power, periodicity and heat-balance checks. Restart the ordinary iteration if acceleration fails. Use `Joint(path).run(v, accelerated=False)` for the original screen and a fresh `Joint(path).run(v, 'full')` for the unprojected reference. Neither uses a predecessor.
+
+Run [the audit](../../../tools/research/buck/audit_loop5.py) under the same dependencies and single-thread settings as the joint controls. Write the JSON lines as UTF-8 and regenerate them when solver settings or code change.
+
+```sh
+python -B audit_loop5.py > loop-full.jsonl
+python -B audit_loop5.py loop-full.jsonl
+```
+
+**Finite comparison.** Six layouts share the same populated BOM and measurement termination. Solve every layout at 11, 13 and 15 V. Independently minimize the maxima of board dissipation, hottest device and pickup swing. Add all component losses to copper loss within each corner before taking its maximum. Exclude external harness and termination loss. Fixed BOM cost and a common positive pickup normalization leave the ordering unchanged. Preserve ties. The 1 µm return-width perturbation deliberately exercises near ties and makes no manufacturing precision claim.
+
+| Layout | Return / U1 supply width (mm) | Full board mW | Peak device °C | Pickup mV |
+|---|---|---:|---:|---:|
+| base | 0.4 / 0.4 | 458.352 | 117.866 | 24.29433 |
+| wide | 0.6 / 0.4 | 443.158 | 116.712 | 24.35718 |
+| near | 0.601 / 0.4 | 443.106 | 116.707 | 24.35789 |
+| feed | 0.4 / 0.55 | 455.953 | 115.583 | 25.00512 |
+| both | 0.6 / 0.55 | 440.721 | 114.422 | 25.00995 |
+| exposed | 0.35 / 0.4 with wider pickup spacing | 464.607 | 118.186 | 31.38594 |
+
+The raw accelerated screen and the independently enumerated full front both retained **base, wide, near, feed and both**. The exposed layout was dominated. Full pickup on wide and near differed by 0.70 µV, smaller than their individual screen errors. This observed agreement is specific to these layouts. The audit separately requires full confirmation of any proposed dominance before exclusion and reranks survivors with full values. Missing controls, stale board digests, incomplete corners and mismatched fronts fail the audit. No production pruning guarantee follows from this test.
+
+**Timing.** Across the five edits, 81–88% of faces matched exactly. Incremental and fresh R, L, incidence, drive and thermal transfer matrices matched within the audit tolerances. Median setup fell from 1.689 to 1.040 s. Median three-line screening fell from 2.106 to 1.093 s. Median total per edit fell from 3.762 to 2.104 s (1.79×). Medians are computed independently. Thermal iterations fell from eight to five on cold starts and two to five after edits, without fallback.
+
+Control batches ran concurrently, so a separate sequential comparison used base → wide at 13 V after JIT warmup. The accelerated solve took 0.343 s versus 0.623 s for ordinary screening and 31.816 s for full order. Including the edit, the respective times were 1.34, 2.24 and 33.43 s. New connectivity, global projection and thermal factorization still limit throughput.
+
+**Accuracy.** Over the 18 operating points the worst relative discrepancy on the 19 scalar metrics was 0.00103% against the original screen and 0.252% against the uncompressed control. Maximum device temperature disagreement with full order was 0.0042 K on matched grids. The ngspice comparisons used base at 11 V, near at 13 V and exposed at 15 V. Screen, final and full differed from the fine transient by at most 0.179%, 0.062% and 0.074% respectively. The fine ngspice period took 9.26–9.87 s including file I/O. It uses the final periodic start, reduced field and frozen temperatures and does not time a coupled thermal solve. This is the M5 coupon experiment, with no feasibility certification or hardware validation.
+
 ## M6. Exhaustive optimization control
 
 Use the same board outline, footprint library, fill rules, harness and BOM accounting on every candidate. Start with four legal input capacitor sites, each empty or populated by one of two approved parts. Cross the 81 populations with two feed/return layouts. Keep every candidate ID including the all-empty cases and record invalidity explicitly.
