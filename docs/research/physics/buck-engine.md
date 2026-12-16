@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. Physical measurements remain open.
+2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics and loaded broadband response. Physical measurements remain open.
 
 ## First deliverable and boundaries
 
@@ -1023,6 +1023,32 @@ The [bench protocol](../../../tools/research/buck/protocol.md) reserves straight
 The [comparison tool](../../../tools/research/buck/bench8.py) separates calibration and blind CSVs and hashes the evaluator, board manifest, protocol, model and predictions. Store the commitment independently before revealing captures. Synthetic tests exercise current reversal, conversion from reactance, 5% interval decisions, missing and duplicate rows and changed evidence. No bench readings have been collected. DRC and a passing parser test do not authorize fabrication or qualify a model.
 
 Remaining work includes capacitance and mutual controls, mounted banks and loaded transfer, independent complete converter holdouts, human and main baselines, component lots and uncertainty-aware ranking. M7.5 layouts already have visible predictions and can only serve as known comparisons.
+
+### M8b. Independent numerical comparisons
+
+Use separate synthetic problems to preserve the M8a holdouts. Run `python -B qualify8.py --csv sweep.csv` from the buck research directory with single-thread BLAS and NGSPICE pointing to ngspice. The [driver](../../../tools/research/buck/qualify8.py) prints matrices and maximum errors as JSON. The optional CSV contains complex input and victim voltages for a unit AC current. These tests establish cross-method agreement only.
+
+**Electrostatics.** The [independent volume solver](../../../tools/research/buck/volume8.py) discretizes Laplace's equation in a grounded box with nonuniform nodal control volumes. It diagonalizes the three one-dimensional operators and restricts the inverse to the sheet nodes. Even and odd excitations reconstruct both columns of the Maxwell matrix. This method assumes reflection symmetry and a dielectric varying only with height. It shares no image expansion, panel quadrature or mesher with the M1 boundary-element calculation.
+
+The electrodes are ideal 4 × 0.6 mm sheets separated vertically by 0.4 mm or laterally by a 0.4 mm edge gap. The slab case places the two sheets on opposite faces of an infinite 0.4 mm dielectric with relative permittivity 4.2 and air outside. Compare every signed entry with a 1% gate. Refine panel grids from 36 × 12 to 48 × 16 and volume grading from 16 to 20 at 192 mm box half-width. Then double the half-width. Entries below are mutual coefficients in fF and maximum relative changes across the matrix.
+
+| Geometry | Panel C12 | Volume C12 | Panel refinement | Volume refinement | Box change | Final difference |
+|---|---:|---:|---:|---:|---:|---:|
+| Broadside in vacuum | −79.088 | −79.548 | 0.239% | 0.154% | 0.057% | 0.578% |
+| Coplanar in vacuum | −43.236 | −43.545 | 0.310% | 0.199% | 0.132% | 0.711% |
+| Broadside on slab | −298.856 | −300.799 | 0.244% | 0.167% | 0.031% | 0.646% |
+
+**Magnetic and circuit checks.** Reuse the M4 four-bar geometry and its [independent volume integral](../../../tools/research/buck/depth_reference.py). Sweep 101 logarithmic samples from 10 kHz through 1 GHz. Refine production cross sections from 24 × 12 to 32 × 16 and independent ones from 28 × 14 to 40 × 20. Maximum complex impedance changes were 0.0229% and 0.0154% respectively. Final complex entry disagreement was 0.0134% and self resistance differed by at most 0.133%. A ten-shift reduction changed the full field impedance by at most 0.00097%.
+
+An ngspice 41 AC deck realizes the reduced two-port using coupled inductors and reciprocal controlled sources driving parallel RL branches. Check input and signed victim voltages against direct termination of the independent field matrix. Maximum complex relative differences use the magnitude of the complex error divided by reference magnitude.
+
+| Victim termination | Worst relative voltage difference | Maximum victim phase error | Maximum victim error at 1 A |
+|---|---:|---:|---:|
+| 0.1 Ω | 0.0176% | 0.00275° | 0.84 µV |
+| 5 Ω | 0.0166% | 0.00372° | 36.93 µV |
+| 50 Ω | 0.0128% | 0.00197° | 41.25 µV |
+
+The ngspice realization alone matched the reduced model within 1.4 × 10⁻¹¹ relative. Gates are 10⁻⁷ for circuit realization, 0.1% for reduction, 1% for field and loaded response and 0.5° for victim phase. Both magnetic methods assume longitudinally uniform conduction and neglect wave propagation. Capacitance is checked separately. These results cannot set an RF operating limit. Full-wave comparison with defined launches, reference planes, mesh and boundary convergence, and a frequency-dependent validity limit remains open. M8a and converter hardware qualification remain separate gates.
 
 ## M9. Adoption and experiment protocol
 
