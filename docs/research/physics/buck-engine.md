@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response and [lossy laminate builds](#m8b-lossy-laminate-builds). Physical measurements remain open.
+2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
 ## First deliverable and boundaries
 
@@ -1103,6 +1103,46 @@ Two meshes per build use nominal central steps of 66.7 and 50 µm with cell coun
 The first exploratory 100 µm FR408HR sweep to 20 GHz exceeded the 0.02 receiver reflection gate. The reported suite uses the two finer meshes and only the material data band. Mesh refinement changed complex S by at most 0.00961. Enlarging the air margin changed S by less than 0.000001 and doubling duration by 0.000406. Changing the panel grid from 24 × 8 to 36 × 12 changed complex capacitance by at most 0.64%. Copper resistance changed by up to 3.82% between 32 × 28 and 36 × 32 cross sections and 4.89% for 0.7 versus 1 mm local sections at 28 × 24.
 
 The [signed sweep](buck-m8b-materials.csv) includes separate complex predicted and openEMS coefficients, model R, G and C, mesh differences, total allowances and individual sample decisions. The intervals above end at the first failing sample. A pass at 10 GHz means the sweep ended there. This comparison does not qualify loss partition, thermal accuracy or general PCB bandwidth. Production limits are unchanged.
+
+### M8b routed loop controls
+
+Run `python -B routes8.py routes --benchmark` from the buck tools directory with a fresh destination, single-thread BLAS and the same openEMS environment. The [routing driver](../../../tools/research/buck/routes8.py) invokes the CLI with two threads. Use `--replay` on saved traces to recompute PEEC and the comparisons without rerunning openEMS. The optional benchmark requires new timing directories. All dimensions below are in mm.
+
+**Fixtures.** Keep the M8a holdouts separate. Measure the input impedance of a shorted loop using one active lumped port and a far return. Analyze five frequencies from 100 MHz to 1 GHz. Report effective L as Im(Z)/(2πf) and resistance as Re(Z). The loaded transfer is the complex voltage at a 50 Ω receiver divided by the drive current, including sign. This does not assume a symmetric two-port.
+
+* A 0.8 wide top trace runs from x = −2 to 2 above a finite 4.4 × 3.2 return. A plated return at x = 1.6 closes the loop. The slot cuts the bottom edge at an angle, terminating at y = 0.8 beyond the trace center. The transition uses two signal vias at x = ±0.8, a bottom tongue inside a plane clearance and a return at x = 1.8. The first transition drawing placed that return tangent to the clearance. The barrel containment check rejected it before comparison.
+* Two traces at 1.2 center spacing share the return plane. Drive the second port separately for a reciprocity check. The four synthetic fixtures use the FR408HR dispersion above, a 0.406 core and 18 µm copper.
+* Import the [balanced M7.5 board](../../../tools/research/buck/balanced8.kicad_pcb) and verify the ledger hash with original KiCad line endings. Use all tracks, lands, vias and the adjacent pair. Retain the original 0.382 core and 18 µm foil. A nominal Dk of 4.2 and a constant dielectric conductivity matching Df 0.02 at 500 MHz approximate the board file. For each input loop drive across U1 VIN/GND and bridge just C1 or C4. For the output loop drive U1 GND/SW and bridge L1 and C6. The other parts are open. These AC measurements isolate routed paths on a synthetic buck board. They exclude the package, switches, control, actual passives and their operating waveforms.
+
+**Methods.** openEMS uses finite-conductivity sheet polygons, staircased edges, ideal solid via cylinders and eight absorbing cells per face. The PEEC calculation uses a geometry-native triangle mesh, 20 µm barrel plating, two copper depth cells and a separate current strip closing the launch with a 1 µm separation at each terminal. The field prediction omits dielectric displacement and propagation. Both methods share geometry and drive conventions, with separate discretization and solvers. No fitting to openEMS.
+
+Compare nominal 0.2 and 0.1 local FDTD grids, adding a 0.0667 grid for slot, transition and coupling. PEEC panel spans are 0.34 and 0.28 for synthetic fixtures and 0.47 and 0.42 on the larger buck board. Reduce time truncation error on C1 and the output loop by doubling the record, narrowing the excitation from 30 to 10 GHz and increasing the source resistance from 50 to 200 Ω on both meshes. The original short launches produced nonphysical negative apparent resistance. Keep the original launch on the short C4 path, whose alternative launch also gave negative resistance at some frequencies. All final runs hit step limits before the −70 dB criterion. Check sensitivity to tapering the last 35% of the record. Real-part accuracy remains unresolved.
+
+**Interpretation.** A provisional L pass requires positive final input resistance and at most 5% each for model discrepancy, both last mesh changes and taper sensitivity. These are separate checks without a guaranteed combined error bound. Compare signed transfer against 10% with the same relative threshold for both mesh changes. Use the [frequency ledger](buck-m8b-routes.csv) to inspect real and imaginary parts before applying these results. The production solver and its validity limits are unchanged.
+
+| Loop | PEEC nH at 500 MHz | openEMS nH at 500 MHz | Max L difference | Last FDTD change | Last PEEC change | L screen |
+|---|---:|---:|---:|---:|---:|---|
+| Plane | 1.161 | 1.178 | 1.99% | 3.66% | 1.54% | Pass |
+| Angled slot | 1.819 | 1.783 | 2.49% | 1.52% | 0.32% | Pass |
+| Via transition | 2.740 | 2.669 | 3.21% | 1.92% | 1.65% | Pass |
+| Coupled drive | 1.159 | 1.188 | 2.92% | 0.42% | 1.68% | Pass |
+| U1 to C1 | 6.813 | 6.743 | 1.05% | 4.18% | 2.38% | Pass |
+| U1 to C4 | 2.241 | 2.362 | 5.40% | 5.76% | 4.56% | Review |
+| U1 via L1 to C6 | 10.251 | 10.221 | 2.62% | 0.36% | 2.30% | Pass |
+
+The slot duration and boundary changes were 0.046% and 0.025% in complex input impedance. Reversing the coupled drive changed loaded transfer by 0.000225%. PEEC transfer differed by up to 8.18% and 0.663°, with 3.03% FDTD and 2.36% PEEC mesh changes. The short C4 loop exceeded both the L discrepancy and FDTD mesh gates. No conclusion about hardware follows from these screens.
+
+On a fixed 0.65 mm plane mesh, 2, 4 and 8 depth cells gave 10.76, 24.81 and 32.37 mΩ at 1 GHz versus 40.00 mΩ for openEMS. Even at eight cells the discrepancy was 19%. Some buck reference resistance values are also sensitive to the probe window. Keep loss and thermal ranking outside the verified scope.
+
+**Speed.** After the concurrent sweeps, rerun each openEMS case once and PEEC three times serially. Compare wall time including mesh setup, simulation and readout of five frequencies, excluding common geometry preparation. PEEC uses a single BLAS thread after library warmup. The openEMS clock includes launching its two-thread CLI. Reruns reproduced the saved responses. These compare specified meshes, without establishing equal error or universal speed ratios.
+
+| Case | FDTD grid / PEEC span mm | openEMS s | PEEC median s | Ratio |
+|---|---|---:|---:|---:|
+| Plane | 0.1 / 0.28 | 23.87 | 1.62 | 14.73× |
+| Coupled | 0.1 / 0.28 | 23.97 | 2.70 | 8.88× |
+| C4 | 0.2 / 0.42 | 16.25 | 2.33 | 6.96× |
+
+The timed coupled and C4 meshes are coarser than the final openEMS references. Only use these times for sizing the research workflow.
 
 ## M9. Adoption and experiment protocol
 
