@@ -322,17 +322,20 @@ def to_module(stage, k=0, source_board=None, facts=None):
                 m["nets"].setdefault(role(p.net), p.net)
     # copper as the variant wrote it: its zones (an interface-complete stage) else its filled copper, in the spec's
     # frame (the anchor's library frame, front side up), one zone per layer
+    # held copper is named as haslam.stage.macro names it (STAGE_ZONE_PREFIX<cell>:<role>): the bridge treats such
+    # zones as the stage's, and the hold lifts them above every zone the board came with (integrate.hold)
+    from haslam.stage.copper import STAGE_ZONE_PREFIX
     zones = spec.get("zone_objects")
     for z in zones or []:
         m["copper"].append(dict(layer=z["layer"], net=role(z["net"]), outline=z["outline"], holes=z.get("holes") or [],
                                 priority=z.get("priority") or 0, min_thickness=z.get("min_thickness"),
                                 clearance=z.get("clearance"), connect=z.get("connect"),
-                                name=f"stage:{stage.cells[0]}:{role(z['net'])}"))
+                                name=f"{STAGE_ZONE_PREFIX}{stage.cells[0]}:{role(z['net'])}"))
     if not zones:
         for c in spec.get("copper") or []:
             for layer in c.get("layers") or []:
                 m["copper"].append(dict(layer=layer, net=role(c["net"]), outline=c["outline"], holes=c.get("holes") or [],
-                                        priority=c.get("priority") or 0, name=f"stage:{stage.cells[0]}:{role(c['net'])}"))
+                                        priority=c.get("priority") or 0, name=f"{STAGE_ZONE_PREFIX}{stage.cells[0]}:{role(c['net'])}"))
     for via in spec.get("vias") or []:
         m["vias"].append(dict(x=via["x"], y=via["y"], net=role(via["net"]), size=via["size"], drill=via["drill"]))
     lanes = spec.get("lanes") or {}

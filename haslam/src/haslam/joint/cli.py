@@ -96,6 +96,8 @@ def run(a):
         files, skipped = SB.write_modules(built, wd / SB.SET_DIR, source_board=a.input, log=_log)
         stage_menu = dict(stage_menu, builder=builder, variants=len(files), not_written=skipped,
                           failed=built.failed)
+        for why in [f"{n}: not written ({w})" for n, w in skipped] + [f"failed: {f}" for f in built.failed]:
+            _log(f"stages: {why}"[:400])
         S.use([f"stage_modules={wd / SB.SET_DIR}"])
         if a.time:
             _start_run(_run_budget(a), after_s=B.clock().wall())

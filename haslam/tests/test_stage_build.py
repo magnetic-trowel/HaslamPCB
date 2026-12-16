@@ -120,3 +120,12 @@ def test_the_written_set_is_not_the_placers_folder(tmp_path):
     files, _ = SB.write_modules(S, tmp_path / "wd" / SB.SET_DIR, log=lambda *_: None)
     d = SI.placer_dir(files[:1], tmp_path / "wd")
     assert [p.name for p in d.iterdir()] == [Path(files[0]).name]
+
+
+def test_held_copper_is_named_as_the_stage_copper_the_hold_lifts(tmp_path):
+    """Every zone of a written module carries haslam.stage.copper.STAGE_ZONE_PREFIX: the hold raises only such zones
+    above the board's own (a tie in priority with an overlapping board zone makes the result invalid)."""
+    from haslam.stage.copper import STAGE_ZONE_PREFIX
+    S = SB.stage_set(_output(tmp_path, _spec(BUCK)))
+    m = SB.to_module(S.stages[0], 0)
+    assert m["copper"] and all(z["name"].startswith(STAGE_ZONE_PREFIX) for z in m["copper"])
