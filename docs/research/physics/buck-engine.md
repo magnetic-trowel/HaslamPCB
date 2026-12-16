@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. M7 has not started.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. M8 has not started.
 
 ## First deliverable and boundaries
 
@@ -926,6 +926,55 @@ This qualifies the finite reference comparison for the stated coupon and operati
 - Use constrained trust-region updates. Reject overlaps, preserve clearances and re-evaluate the actual objective after snapping, refill and remeshing. Reset gradients after contact or routing changes. Compare against equal-budget random and coordinate search.
 - Add discrete orientation, layer, via count and routing alternatives. Explore copper topology only after legal shape edits work. Enforce minimum features and clearances on projected manufacturing polygons. Re-solve after removing slivers and islands.
 - Reopen every finalist in KiCad, refill, run independent DRC, re-extract final geometry, and bind results to its hash. Repeat with the surrounding host and nearby victim. Compare isolated, composed and monolithic results. Reject mismatched port order or stale board evidence.
+
+### M7 implementation and scope
+
+The [geometry driver](../../../tools/research/buck/geometry7.py) uses the M6.5b two-layer coupon, 11/13/15 V, 3.32 V at 5 W and synthetic BAAA bank. The four input sites stay populated. Fixing the BOM isolates geometry effects. The reference host is the adjacent terminated P/N victim pair and the common thermal substrate. Assembly uses independent module and victim meshes, reindexes the electrodes and evaluates all self and mutual prism integrals together. Compare against one extraction of the saved board. In the isolated control, zero only the cross-partition magnetic block. The receiver and substrate remain in place. Shared electrical nets across partitions require a monolithic solve.
+
+- Vary C4 position from 7.75 to 8.25 mm, feed and return width from 0.40 to 0.74 mm and return position from 0.35 to 1.05 mm. Snap trials to 10 µm. The discrete family includes top-only, bottom, parallel top and bottom, doubled bottom returns and a quarter-turn bank variant with relocated adjacent parts. Use 0.60 mm vias with a 0.30 mm drill. Add one synthetic cost unit per via to the fixed 17-unit input BOM.
+- Generate copper from connected track, pad and via primitives. Reject overlaps, detached islands, narrow necks, undersized tracks or insufficient clearance before simulation. This family has no zone fills. No automatic repair of arbitrary pours or removal of slivers is attempted. The [control](../../../tools/research/buck/control7.py) asks KiCad to refill, save and check each board. Use the saved bytes for all fields and bind the ordered port contract and SHA-256 to the evidence. A board change invalidates the run.
+- The [loaded AC adjoint](../../../tools/research/buck/adjoint7.py) proposes directions at 5 MHz with a 1 V source, a 45 mΩ and 2 nH harness, 50 Ω pickup termination, dispersive capacitor models and a 40 mΩ and 4.7 µH choke load. For A x = b and dJ = Re(gᴴ dx), solve Aᴴ λ = g. Then dJ = −Re(λᴴ dA x). Use input conductance and squared pickup voltage. Centered operator perturbations estimate dA on a fixed local triangle stencil. Translate the paired via seams together. Check the loaded derivatives against centered objective differences along the three axes and two mixed directions. This is a hybrid sensitivity calculation. It does not differentiate the nonlinear switching cycle or the thermal fixed point.
+- The [search](../../../tools/research/buck/search7.py) projects a scaled descent step into the feasible box and varies its radius after acceptance or rejection. Poll coordinates if the stencil changes or a step fails. Discard the local model after an accepted move. Rebuild and solve every actual trial. Compare with seeded random and coordinate searches at seven unique proposals each including a shared starting board. The preference score is 100 times board watts plus 0.2 times peak °C plus normalized pickup plus 0.05 times cost. Use this only for exploration. The [ranking](../../../tools/research/buck/rank7.py) keeps all four objectives separate.
+- [Audit](../../../tools/research/buck/verify7.py) the complete union of proposals, including screen losers, on both 0.9 and 0.65 mm meshes. As in M6.5b the 0.2 ns screen seeds only temperatures for the 0.025 ns unprojected solve. Use the fine monolithic values for nominal decisions. Compute review and interior sets over both meshes and tiers. Reject missing corners, unbalanced solutions, stale boards, port mismatches and incomplete trials. The current audit requires all cases in this finite comparison to pass the rating guards.
+
+Use the M6 dependencies with one BLAS thread per worker and KiCad CLI 10.0.9 on PATH or in `HASLAM_KICAD_CLI`. From `tools/research/buck` choose a new output directory. An interrupted search can resume with `--resume` while the same model and options remain in effect.
+
+```sh
+python -B adjoint7.py
+python -B search7.py trial
+python -B search7.py trial --control --workers 5
+python -B verify7.py trial --run fine --workers 5
+python -B verify7.py trial --fine --run host --workers 5
+python -B rank7.py trial candidates.csv
+python -B release7.py trial evidence.zip
+```
+
+The [exporter](../../../tools/research/buck/release7.py) reopens the saved boards, repeats KiCad DRC with all track errors, rejects any reported violations or unconnected items and omits local preferences. To replay an unpacked archive use `python -B verify7.py trial --fine --hosts`. These are synthetic numerical coupons without a production footprint library, schematic parity or manufacturing release.
+
+### M7 numerical evidence
+
+The [trial ledger](buck-m7.csv) covers 23 distinct KiCad boards and 69 line cases at each resolution. All boards passed the independent saved-board DRC with no reported violations or unconnected items. All passed the M6.5b numerical guards. The control checks all trial IDs with the direct solver. This verifies a finite search result without assuming screen-only pruning is safe.
+
+| Panel span | Screen front | Full front | Maximum relative metric error | Maximum device difference |
+|---|---:|---:|---:|---:|
+| 0.90 mm | 10 | 10 | 0.472% | 0.00358 K |
+| 0.65 mm | 9 | 9 | 0.453% | 0.00342 K |
+
+The ID sets agree within each row. Changing mesh shifted some direct scalar metrics by up to 3.45% and temperatures by 0.0596 K. The finer front dropped g016. The interval review retains 10 IDs, with eight in its interior. Only g006 and g016 were outside that interior among the review IDs. Do not infer mesh convergence from agreement between tiers.
+
+All 10 review designs were re-extracted and solved at 0.65 mm in isolated, composed and monolithic configurations. The isolated control produced less than 9 × 10⁻¹⁵ V of pickup. Composed worst-line pickup ranged from 54.86 to 61.61 mV. Relative electrical differences between composed and monolithic full runs stayed below 5.70 × 10⁻⁷, with at most 0.000037 K device difference. The replay checks relative metrics and absolute K separately, allowing 10⁻⁵ and twice the 0.002 K closure tolerance respectively.
+
+The smooth derivative tests passed the 1% criterion at the starting board with 0.1 and 0.2 µm probes, and at x = 8.05 mm with 0.2 and 0.8 µm probes. At the starting board a 0.8 µm x probe instead changed the pickup derivative by 6.24%. The adjoint is local and depends on the discrete stencil and operator. The AC proposal is not a verified gradient of the switched, thermally converged objectives.
+
+| Seven-board search | Best fine score, lower wins | ID |
+|---|---:|---|
+| AC-guided trust region | 57.4486 | g005 |
+| Seeded random | 57.1040 | g011 |
+| Coordinate | 56.9922 | g017 |
+
+The comparison fixes board evaluations. AC probes add field work. Coordinate search won this trial. The separate four-board topology check produced the lowest score, 55.9485 for g021. Its doubled bottom return used four vias and yielded 356.97 mW, 89.87 °C and 61.40 mV worst pickup. The two-via starting board g000 gave 371.34 mW, 90.87 °C and 61.93 mV. These synthetic values support retaining discrete routing alternatives. They do not demonstrate global optimality or hardware performance.
+
+For serial replay of the default ledger run `python -B verify7.py trial --serial`. Across g000, g019 and g021 after kernel warmup the nine paired fine-mesh corners had median screen time 0.257 s and median subsequent full time 5.094 s. Their full metrics and temperatures reproduced exactly. Setup took 1.04–2.59 s per board. These medians exclude setup, KiCad, derivative work and search overhead. Do not use the interrupted search wall clock as a benchmark. Keep M8 separate until physical coupons, calibrated models and the validation protocol are ready.
 
 ## M8. Physical qualification
 
