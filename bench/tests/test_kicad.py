@@ -432,6 +432,28 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
 
 
 @needs_kicad
+@pytest.mark.parametrize("spreads,dropped,folded", [(False, 1, 0), (True, 0, 1)])
+def test_place_inputs_strip_copper_tying_terminals_of_one_part(tmp_path, spreads, dropped, folded):
+    """Copper of one part that only ties two of its terminals of one net (a ground pin to the
+    exposed pad) lies between them: a router can make that connection, so it is routing and
+    leaves with the human placement. The same copper reaching past the terminals (a heat
+    spreader) is part of the part and folds into it."""
+    text = FIXTURE.read_text().replace(
+        '(pad "2" smd rect (at 0.8 0) (size 0.8 1) (layers "F.Cu") (net 2 "N2") (uuid "22222222-2222-2222-2222-222222222226"))',
+        '(pad "2" smd rect (at 0.8 0) (size 0.8 1) (layers "F.Cu") (net 2 "N2") (uuid "22222222-2222-2222-2222-222222222226"))\n'
+        '\t\t(pad "3" smd rect (at 0 0.75) (size 0.3 0.3) (layers "F.Cu") (net 2 "N2") (uuid "22222222-2222-2222-2222-222222222227"))')
+    # R2 at (120, 105): from pad 3 (120, 105.75) to pad 2 (120.8, 105), 0.1 mm wide; spreading, it
+    # runs on 2 mm past pad 2
+    end = "122.8 103.125" if spreads else "120.8 105"
+    tie = (f'\t(gr_line (start 120 105.75) (end {end}) (stroke (width 0.1) (type solid)) (layer "F.Cu") '
+           f'(net 2) (uuid "c4000000-0000-0000-0000-000000000001"))\n')
+    src = tmp_path / "src.kicad_pcb"
+    src.write_text(text.rstrip()[:-1] + tie + ")\n")
+    res = tools.run_ops("strip-placement", src, tmp_path / "out.kicad_pcb")
+    assert res["placement_copper"] == dropped and res["folded_copper"] == folded, res
+
+
+@needs_kicad
 @pytest.mark.parametrize("path", [True, False])
 def test_place_tasks_with_placement_copper_qualify(tmp_path, path):
     """The stripped and folded shapes are stripped and folded in the human placements too, so the

@@ -293,8 +293,11 @@ def _placement_copper(board):
       converter and its inductor, a pour joining several parts). It is routing of the human
       placement, like tracks: a place task moves the parts away, and left behind it is copper of
       the net that no pad reaches and a marker of where the human put the parts. Stripped.
-    - one footprint, moved: copper of that part (an antenna, a heat spreader, a pad extension). It
-      becomes part of the footprint (_fold_into_footprint), so it moves and turns with the part.
+    - one footprint, moved, and only a path between two or more of its terminals of one net (a
+      ground pin tied to the exposed pad, _joins_terminals): routing of the part. Stripped.
+    - one footprint, moved, otherwise: copper of that part (an antenna, a heat spreader, a pad
+      extension). It becomes part of the footprint (_fold_into_footprint), so it moves and turns
+      with the part.
     - a footprint that stays (locked, Edge.Cuts), or no pad (an electrode or a plate joined by
       tracks): independent of any moved part's pose. Kept.
 
@@ -330,11 +333,73 @@ def _placement_copper(board):
         fps = {p.GetParentFootprint().m_Uuid.AsString(): p.GetParentFootprint() for p in touched}
         if not fps or any(_anchored(f) for f in fps.values()):
             continue
-        if len(fps) > 1:
-            drop += [shapes[i] for i in members]
+        group = [shapes[i] for i in members]
+        if len(fps) > 1 or _joins_terminals(touched, group):
+            drop += group
         else:
-            fold.append((next(iter(fps.values())), touched, [shapes[i] for i in members]))
+            fold.append((next(iter(fps.values())), touched, group))
     return drop, fold
+
+
+def _joins_terminals(pads, shapes):
+    """Copper of one part that is only a connection between its terminals: it touches two or more
+    terminals (pad numbers; pads sharing a number, such as an exposed pad split for paste, are one),
+    all of one net, so the netlist joins them and a router can make the connection; and on each
+    copper layer it lies inside the convex hull of those terminals' copper (to the board's maximum
+    approximation error), so it has no copper beyond the path between them: no radiating or
+    heat-spreading area. Such copper (a ground pin tied to the exposed pad) is routing of the part
+    and is stripped like copper between parts. An antenna joining its feed to a ground pin (pads
+    of two nets) or a pour that reaches past the pins (a heat spreader) is folded into the part."""
+    uniq = {p.m_Uuid.AsString(): p for p in pads}.values()
+    terminals = {p.GetNumber() or p.m_Uuid.AsString() for p in uniq}
+    if len(terminals) < 2 or len({p.GetNetCode() for p in uniq}) != 1:
+        return False
+    err = shapes[0].GetBoard().GetDesignSettings().m_MaxError
+    for ly in (pcbnew.F_Cu, pcbnew.B_Cu):
+        on = [s for s in shapes if s.IsOnLayer(ly)]
+        if not on:
+            continue
+        pts = []
+        for p in uniq:
+            if p.IsOnLayer(ly):
+                q = pcbnew.SHAPE_POLY_SET()
+                p.TransformShapeToPolygon(q, ly, 0, err, pcbnew.ERROR_OUTSIDE)
+                for i in range(q.OutlineCount()):
+                    o = q.Outline(i)
+                    pts += [(o.CPoint(k).x, o.CPoint(k).y) for k in range(o.PointCount())]
+        hull = _convex_hull(pts)
+        if len(hull) < 3:
+            return False
+        area = pcbnew.SHAPE_POLY_SET()
+        area.NewOutline()
+        for x, y in hull:
+            area.Append(x, y)
+        area.Inflate(err, pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, err)
+        cu = pcbnew.SHAPE_POLY_SET()
+        for s in on:
+            q = pcbnew.SHAPE_POLY_SET()
+            s.TransformShapeToPolygon(q, ly, 0, err, pcbnew.ERROR_INSIDE)
+            cu.BooleanAdd(q)
+        cu.BooleanSubtract(area)
+        if cu.OutlineCount():
+            return False
+    return True
+
+
+def _convex_hull(pts):
+    """Convex hull [(x, y)] of points (monotone chain)."""
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+
+    def half(seq):
+        h = []
+        for q in seq:
+            while len(h) >= 2 and (h[-1][0] - h[-2][0]) * (q[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (q[0] - h[-2][0]) <= 0:
+                h.pop()
+            h.append(q)
+        return h[:-1]
+    return half(pts) + half(pts[::-1])
 
 
 def _fold_into_footprint(fp, groups):
