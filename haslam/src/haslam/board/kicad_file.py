@@ -1125,6 +1125,36 @@ def _stroked(g, opens, rings):
     return out
 
 
+_MARGIN = {}
+
+
+def margin_shapes(board):
+    """The board's Margin-layer shapes as KiCad's DRC tests them for the copper-to-edge clearance
+    (drc_test_provider_edge_clearance.cpp: Edge.Cuts at zero width, Margin at its stroke): each
+    shape with its stroke (a 0.1 mm line reaches 0.05 mm past its centre line), filled shapes
+    filled; one geometry, or None without any. The loader keeps no Margin graphics, so this reads
+    the board file; cached per file version (path, size, modification time), so a file rewritten in
+    place is read again."""
+    path = getattr(board, "path", None)
+    if not path:
+        return None
+    try:
+        st = Path(path).stat()
+        key = (str(path), st.st_size, st.st_mtime_ns)
+    except OSError:
+        return None
+    if key not in _MARGIN:
+        geoms = []
+        try:
+            for g in parse_board(Path(path).read_text(encoding="utf-8")):
+                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
+                    geoms += _stroked(g, *shape_pieces(g))
+        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
+            geoms = []
+        _MARGIN[key] = unary_union(geoms) if geoms else None
+    return _MARGIN[key]
+
+
 def _polys(shapes):
     u = unary_union(shapes) if shapes else None
     if u is None or u.is_empty:
