@@ -110,3 +110,54 @@ def test_a_sources_pins_in_separate_pieces_each_feed_their_own_loads(tmp_path):
     # J3: 0.5 A through its own 0.5 mm track (40 mm) and the shared 2 mm ground track (1.5 A over its last 0 mm: the
     # ground from J1 to the J2/J3 end carries both): its rail drop is the 0.5 A one
     assert rows["dc:drop:J3@VIN"]["dV_mV"] / f_d > 0.5 * _R(39.0, 0.5) * 1e3 * 0.97
+
+
+
+def test_a_load_whose_rail_piece_reaches_the_rest_only_through_resistors_is_left_out(tmp_path):
+    """The board above with J3 (0.5 A) on a VIN piece of its own, tied to ground by R1 (10 kOhm), and R2 (10 kOhm)
+    bleeding VIN to ground at J1: the solve balances (J3's current comes round through R2 and R1) but puts J3's
+    supply 10 kV below its source and 2.5 W in each resistor (dj-bauer dac-pcb: a +3.3V piece cut off by a missing
+    via, 0.1 A through 12.1 kOhm, -600 V, 33 W in 0603 resistors). A load with no forward voltage across it draws
+    nothing: J3 is left out and the board solved again; J2's drop is still Ohm's law."""
+    from test_evaluator_ground_truth import HDR, _R, _board, _evaluate, _fp, _pad, _seg
+    nets = ["VIN", "GND"]
+    R0603 = "Resistor_SMD:R_0603_1608Metric"
+    fps = [_fp("J1", "Conn_01x02", HDR, 10, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive")], 1),
+           _fp("J2", "Conn_01x02", HDR, 50, 10, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 0, 3, 2, "GND", pt="passive")], 2),
+           _fp("J3", "Conn_01x02", HDR, 30, 18, [_pad("1", 0, 0, 1, "VIN", pt="passive"),
+                                                 _pad("2", 2.54, 0, 2, "GND", pt="passive")], 3),
+           _fp("R1", "10k", R0603, 30, 15.5, [_pad("1", 0, 0, 1, "VIN", w=0.8, h=0.8),
+                                              _pad("2", 2.54, 0, 2, "GND", w=0.8, h=0.8)], 4),
+           _fp("R2", "10k", R0603, 4, 10, [_pad("1", 0, 0, 1, "VIN", w=0.8, h=0.8),
+                                           _pad("2", 0, 3, 2, "GND", w=0.8, h=0.8)], 5)]
+    p = _board(tmp_path, nets, fps, [_seg((4, 10), (50, 10), 0.5, 1), _seg((4, 13), (50, 13), 2.0, 2),
+                                     _seg((30, 18), (30, 15.5), 0.5, 1), _seg((32.54, 18), (32.54, 13), 0.5, 2)])
+    r = _evaluate(p, {"nets": {"VIN": {"V_V": 5.0, "source": "J1", "kind": "external"}},
+                      "parts": {"J2": {"I_A": 1.0}, "J3": {"I_A": 0.5}}, "requirements": {"thermal": {"T_amb_C": 20}}})
+    assert r["dc_open_rails"]["VIN"] == dict(note=EV.UNPOWERED_NOTE, loads=["J3@VIN"])
+    assert not r["total"]["complete"]
+    assert any(n.startswith(EV.DC_OPEN_RAILS + " VIN: " + EV.UNPOWERED_NOTE) for n in r["notes"])
+    rows = {h["observer"]: h for h in r["harms"]}
+    assert "dc:drop:J3@VIN" not in rows
+    drop = rows["dc:drop:J2@VIN"]
+    assert drop["dV_mV"] / (drop.get("copper_temp_factor") or 1.0) == pytest.approx(
+        1.0 * (_R(39.0, 0.5) + _R(39.0, 2.0)) * 1e3, rel=0.03)
+
+
+def test_unpowered_loads_reads_the_voltage_across_each_load_within_its_piece():
+    """U3's supply sits 600 V below its source (a drop above its rail's 3.3 V): unpowered. U6's supply lies in a piece
+    of the network without its source's pads: unpowered. U1, 0.1 V down: powered. On a -3.3 V rail the drop is read
+    toward ground."""
+    from haslam.excite import dc as DC
+    dcp, _ = _plan()
+    dcp.volts, dcp.pads = {"3V3": 3.3, "1V8": 1.8}, {}
+    pc = {"J1.1": 0, "J1.2": 0, "U1.1": 0, "U1.2": 0, "U3.8": 0, "U3.1": 0, "U5.1": 0, "U5.2": 1, "U6.1": 2, "U6.2": 2}
+    info = dict(net=NS(term_node={t: k for k, t in enumerate(pc)}, comp=list(pc.values())))
+    V = {"J1.1": 0.0, "J1.2": 0.0, "U1.1": -0.1, "U1.2": 0.0, "U3.8": -600.0, "U3.1": 0.0, "U5.1": 0.0, "U5.2": 0.0,
+         "U6.1": 0.0, "U6.2": 0.0}
+    assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U3", "U6"]
+    dcp.volts = {"3V3": -3.3, "1V8": 1.8}
+    V.update({"U1.1": 0.1, "U3.8": 600.0})
+    assert [ld["ref"] for ld in DC.unpowered_loads(dcp, V, info)] == ["U3", "U6"]
