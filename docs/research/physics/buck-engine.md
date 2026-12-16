@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.5 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front. Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
 
 ## First deliverable and boundaries
 
@@ -424,6 +424,78 @@ The cheap geometry check averaged 0.023 ms. With the compiled kernel loaded, thr
 
 The gates establish numerical behavior only on the named synthetic fixtures. Preserve the provisional label on new searches. Repeat the control for a new geometry family, material, device, objective or operating range. This experiment does not qualify temperature, cost, arbitrary PCB routing or physical designs.
 
+## M4.6. Electrical losses as thermal sources
+
+The handoff to M5 is a conservative source distribution in watts for one frozen electrical operating point. Keep three independent questions visible. Did the periodic solve converge? Are device and material inputs measured? Does the design satisfy manufacturing and rating constraints? Here only the first has numerical checks. An unknown uncertainty or feasibility value stays unknown.
+
+### Loss recovery
+
+[HeatEngine](../../../tools/research/buck/thermal46.py) adds heat recovery to M4.5. For port currents I, circulating basis U, DC map F and the retained orthonormal projection Q, reconstruct physical current as F I − U Q h. The entries of h are the high-pass modal currents in square-root watts. Keep the signs and cross terms. Squaring the DC and individual modal contributions separately would lose spatial redistribution even when the total is correct.
+
+For each cell store a factor A taking [I, h] to orthogonal loss channels. For a filament this is the current map times √R. For each triangular prism use the mean tangential vector and its within-face variance, plus the mean and slope of normal flux. Project these factors once. Accumulate the time-weighted second moment S of [I, h] over one replay of the converged period. The cell receives tr(A S Aᵀ) watts. The full field solve and periodic root search are never repeated for deposition. Memory scales with cells times retained coordinates plus steps times retained coordinates. No cells-by-timesteps current array is required.
+
+Each source carries its centre, volume, local depth slice and region in extraction order. Filaments use conductor indices in the local frame. Prisms use mesh net and sheet, pad contact or plated barrel. A neck or relief stays spatially resolved. Ideal electrodes dissipate zero inside the constrained face. Resolve the copper around a smaller contact to model pad spreading. The contact itself needs a separate physical model if resistive.
+
+Integrate both channel losses, both reverse paths, driver resistances, winding and input/output ESR at the same midpoints. Track external source and receiver watts separately. Require cell sum and whole ledger agreement to 1e-10 relative plus 1e-13 W absolute. The existing supply balance check remains independent. `Heat.deposit(sites)` needs a thermal contact for every onboard reference and sums shared contacts. The nominal M3 input and output banks are equivalent components. No assumed split across physical capacitors enters that ledger.
+
+The authoritative heat is time integrated. A separate diagnostic interpolates the periodic midpoint records onto 8192 samples and computes one-sided RMS coefficients including DC up to the field band. `Heat.harmonic(k)` gives watts per cell. The signed difference between integrated and in-band heat remains visible. It includes interpolation, discretization and spectral truncation. It cannot bound missing RF physics.
+
+### Passive branches and temperature
+
+[Harmonic assembly](../../../tools/research/buck/network46.py) stamps ordered electrical terminal pairs of the reduced copper multiport and passive component blocks into modified nodal equations. Use SI units, unique segment owners, distinct heat contacts and one explicit return reference. Ports may already include their return. Keep land, package and field ownership disjoint. Shared names are rejected, physical overlap under different names still needs a model review. The positive-frequency solver accepts reciprocal positive semidefinite R, L, inverse C and stable high-pass resistance terms. It reports complex currents, per-frequency owner losses, component heat by site and a cell map. Check real input power and copper closure. Out-of-band, floating and invalid models fail.
+
+`replay_bank` uses the accepted buck's AC bank current as a prescribed drive. It resolves unequal sharing on independently routed feed and return paths including mutual package coupling. This is a **one-way sensitivity study**. Do not add its losses to the equivalent bank, or claim that a substituted bank leaves the switching trajectory unchanged. Close that feedback and validate actual part models before selecting a physical population.
+
+Bar geometry, band and discretization identify one retained dense magnetic assembly. Compact maps additionally key on conductor temperatures. Prism assemblies accept temperature by depth and face. Reuse geometry and magnetic interactions, rebuild resistance, diffusion and loss factors. Re-evaluate component coefficients and solve the operating point again. The synthetic range is −40 to 150 °C with linear resistance coefficients relative to 20 °C. Copper and winding use 0.00393/K, channels 0.004/K and bank ESR 0.002/K. These are test assumptions. Other M3 parameters stay fixed. No temperature prediction is made.
+
+`scenario_front` compares total loss and receiver swing using supplied absolute uncertainties over common sampled cases. Only confirmed feasible, bounded records can defer a competitor. Keep incomplete and overlapping cases for audit. The ordinary M4.5 search remains a provisional numerical ranking. Neither sampled envelopes nor the test temperature interval establish tolerance coverage.
+
+### M4.6 reproduction and gates
+
+Use the one-thread M4.5 environment and its two direct JSONL controls. From `tools/research/buck` run
+
+```sh
+python -B -m unittest discover
+python -B audit46.py
+python -B qualify46.py control45.jsonl endpoints45.jsonl
+```
+
+```python
+from cases45 import CASES
+from thermal46 import HeatEngine
+
+row, heat = HeatEngine().solve(CASES['nominal'], 'final', 13.)
+xyz, watts, contacts = heat.deposit(dict(Cin='input', Cout='output', L1='choke',
+                                         QH='high', QL='low', GH='driver', GL='driver'))
+```
+
+[Adaptive audit](../../../tools/research/buck/audit46.py) solves the unreduced 6 × 3 filament system with LSODA at offset/15 V, tight/11 V and near/13 V. Square full physical currents before integration. Independently resample those currents with cubic interpolation at 16384 points. Compare cell and spectral absolute differences summed over cells or bins and divided by reference copper watts. Compare nine component groups including combined reverse and combined gate losses. Require each error below 1%.
+
+[Qualification](../../../tools/research/buck/qualify46.py) solves the unreduced complex branch and continuity equations directly. An independent quadrature integrates squared physical currents at triangle edge midpoints and two depth Gauss points. Require under 1% normalized cell error from DC to 990 MHz on twelve three-slice meshes. Compare fronts for total copper watts and maximum cell W/m³ within the plane and via families separately. These are fixed-mesh numerical tests. Peak density depends on refinement and electrode idealization.
+
+The capacitor control solves a two-loop voltage equality and current sum independently of nodal stamping. Compare 25 synthetic capacitor placements including swapped values and a near tie at 20 and 90 °C component temperatures with fixed copper. Use eight harmonics of the offset 15 V final-tier bank current. Check total network loss versus hottest capacitor watts by exhaustive nondominance for each population set and all 300 pairs per temperature. Require normalized cell error, relative owner error and absolute branch current error in amperes each below 0.001.
+
+Time three alternating runs of each engine with fresh caches after kernel warmup. Include field construction, every accepted heat recovery and all line changes. Require median time below twice M4.5, all five M4.5 observables and in-band heat discrepancy within 1%, correct dominance witnesses and no lost winners against the saved 30-point direct control.
+
+### M4.6 numerical evidence
+
+| Independent comparison | Largest observed difference |
+|---|---:|
+| Adaptive buck vs midpoint, sum of absolute cell errors / copper loss | 0.106% |
+| Adaptive buck vs midpoint, component group relative error | 0.111% |
+| Adaptive buck vs midpoint, sum of harmonic errors / in-band copper loss | 0.245% |
+| Direct prism quadrature vs compact map, normalized absolute cell error | 0.0260% |
+| Bank control, normalized cell and relative owner errors | <9e-9 |
+| Bank control, absolute branch current error | <9 nA |
+
+The hardest mesh in this test was the four-spoke thermal relief. Other fixtures include a solid return, random oblique slots, a rotated trace and slot, a notched plane, a floating island, two narrow necks, a plated transition and a via pair. The raw plane front differed from the direct one at DC and 500 kHz. At DC the uniform top traces had identical analytical peak density and differed only at floating-point precision. At 500 kHz the reduced estimate included one extra candidate. Treat the raw optimum as provisional. `audited_front` retains overlapping ±0.1% boxes, verifies each proposed deferral against the direct controls, restores any invalid deferral and reranks survivors with direct values. This retained seven of ten plane cases at both low frequencies. All twelve audited family/frequency fronts matched exhaustive direct comparisons. This procedure needs full controls and confers no free exclusion guarantee. The bank fronts matched directly at both temperatures, including all 600 pair checks.
+
+The three-line buck search retained `tight` and `wide` against the M4.5 direct controls. Across evaluated stages the largest errors were 0.0136% total loss, 0.709% receiver swing, 0.596% copper watts, 0.0563% SW peak and 0.00129% output ripple. Maximum in-band discrepancy was 0.0188% of integrated copper heat. A nominal 13 V final-tier example dissipated 327.78 mW total, including 15.40 mW copper. Excluding the source resistance and receiver leaves 320.04 mW onboard.
+
+On this host the median three-line staged sweep took 2.98 s with heat (2.82–3.34 s) versus 2.22 s without (2.15–2.39 s), about 34% overhead. Peak resident memory of the combined qualification process was 184.3 MiB. The earlier independent direct sweep took 858.64 s under different host load. Timings exclude imports, kernel startup, capacitor studies and independent audits. The search computes heat at every evaluation and retains summaries. Use `solve` to retain a specific cell map.
+
+These checks isolate reduction, assembly and integration errors with shared physical assumptions. They do not establish mesh convergence of hotspots, measured device accuracy, manufacturing yield, safe temperature or an RF operating range. M5 remains pending.
+
 ## M5. Components and heat
 
 1. Store part number, source, revision, bias, temperature, frequency band, mounting plane and tolerance per model. Import complex capacitor impedance and bias curves. Reject double bias correction, overlap of package and land parasitics, and extrapolation beyond data. Fit passive causal transient models and withhold samples near resonance.
@@ -463,7 +535,7 @@ Compare a human layout, current main and generated alternatives under the same c
 
 ## M9. Adoption and experiment protocol
 
-M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed before M5 adds component and thermal models. M6 validates decisions before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
+M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 validates decisions before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
 
 - Freeze control commits, board hashes, seeds, numerical budgets, hardware, thread counts and time limits before running comparisons. Follow [experiment tiers](../../topics/verification/experiment-tiers.md) and record runs through haslamres. Include synthesis, failed attempts, export and verification in the clock.
 - Compare feasible designs per hour, peak memory, missed feasible members versus enumeration, hypervolume with a fixed reference point, and ranking reversals. Audit a random sample of screened-out designs. Distinguish solver failure from physical failure and job timeout.

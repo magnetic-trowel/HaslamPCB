@@ -34,18 +34,21 @@ class Spectrum:
         return self.R+s*self.L+self.g.T @ (self.g*(a/(1+a)))
 
     def compact(self,order):
+        return self.projection(order)[0]
+
+    def projection(self,order):
         """Real multiport congruence at logarithmic positive shifts."""
         if type(order)!=int or order<1:
             raise ValueError("positive projection order required")
         if len(self.tau)<=order*len(self.R):
-            return self
+            return self,None
         shifts = np.r_[0.,np.geomspace(.25/self.tau.max(),4*np.pi*self.band,order-1)]
         snapshots = np.column_stack([self.g/(1+s*self.tau[:,None]) for s in shifts])
         q = linalg.orth(snapshots,rcond=1e-13)
         t,v = linalg.eigh(symmetric(q.T @ (self.tau[:,None]*q)))
         if np.any(t<=0):
             raise ArithmeticError("nonpassive relaxation")
-        return Spectrum(self.R,self.L,t,v.T @ (q.T @ self.g),self.band)
+        return Spectrum(self.R,self.L,t,v.T @ (q.T @ self.g),self.band),q @ v
 
 
 @dataclass
@@ -147,7 +150,8 @@ def gaussian(edges,other,t):
     return np.where(small,approx,result)
 
 
-def bars(parts,length,pattern,ny,nz,*,band,grant,graded=True,eps_r=1.,points=160):
+def bars(parts,length,pattern,ny,nz,*,band,grant,graded=True,eps_r=1.,points=160,
+         assembly=False):
     """Finite parallel prisms with full end electrodes in a common local frame.
 
     Rows of pattern prescribe total bar currents per independent port ampere.
@@ -194,7 +198,10 @@ def bars(parts,length,pattern,ny,nz,*,band,grant,graded=True,eps_r=1.,points=160
             L[ix,jx] = block.reshape(ny*nz,ny*nz)
             L[jx,ix] = L[ix,jx].T
     D = np.repeat(np.eye(p),ny*nz,axis=1)
-    return reduce(R,symmetric(L),D,pattern,band,grant)
+    args = R,symmetric(L),D,pattern,band,grant
+    if assembly:
+        return args,[(y,z,length) for y,z in axes]
+    return reduce(*args)
 
 
 def buck(width=.0004):

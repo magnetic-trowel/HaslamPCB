@@ -72,6 +72,8 @@ def front(values):
 
 class Engine:
     """Bounded in-process cache. No periodic solution is accepted without solving."""
+    copper_C = None
+
     def __init__(self,*,grant=GRANT,capacity=32):
         if type(capacity)!=int or capacity<1:
             raise ValueError("positive cache capacity required")
@@ -85,35 +87,44 @@ class Engine:
         if len(cache)>self.capacity:
             cache.popitem(last=False)
 
+    def build(self,layout,spec):
+        field = bars(*layout.prisms(),spec.width,spec.depth,band=BAND,grant=self.grant,
+                     points=spec.quadrature)
+        return field.ports.compact(spec.shifts),None
+
     def score(self,layout,level,vin=13.):
+        return self.evaluate(layout,level,vin)[0]
+
+    def device(self,model,vin):
+        return None  # use the nominal M3 circuit
+
+    def evaluate(self,layout,level,vin):
         start = perf_counter()
         spec = LEVELS[level]
         if not isinstance(layout,Layout) or not 11<=vin<=15:
             raise Unsupported("outside buck study")
-        key = (layout,spec,BAND)
+        key = (layout,spec,BAND,self.copper_C)
         cached = key in self.fields
         if not cached:
-            field = bars(*layout.prisms(),spec.width,spec.depth,band=BAND,grant=self.grant,
-                         points=spec.quadrature)
-            self.remember(self.fields,key,field.ports.compact(spec.shifts))
-            del field
+            self.remember(self.fields,key,self.build(layout,spec))
         self.fields.move_to_end(key)
-        model = self.fields[key]
+        model,local = self.fields[key]
+        circuit = self.device(model,vin)
         setup = perf_counter()-start
         # Keep just the previous physical starting point for each line.
         seed = self.seeds.get(vin)
         try:
-            x,data,count = operating_point(model,vin,spec.step_ns,seed)
+            x,data,count = operating_point(model,vin,spec.step_ns,seed,circuit=circuit)
         except (ArithmeticError,ValueError,np.linalg.LinAlgError):
             if seed is None:
                 raise
-            x,data,count = operating_point(model,vin,spec.step_ns)
+            x,data,count = operating_point(model,vin,spec.step_ns,circuit=circuit)
         if not np.isfinite(data).all() or min(data[:5])<=0:
             raise ArithmeticError("invalid simulated observables")
         self.remember(self.seeds,vin,x)
         return dict(values=data[:5].tolist(),duty=float(x[-1]),mean=float(data[5]),
                     balance=float(data[6]),cycles=count,cached=cached,
-                    setup=setup,seconds=perf_counter()-start)
+                    setup=setup,seconds=perf_counter()-start),x,local,circuit
 
 
 def search(layouts,lines=(13.,),*,engine=None):

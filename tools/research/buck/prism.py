@@ -39,7 +39,15 @@ def interactions(mesh,normal,depth):
     return G
 
 
-def extrude(mesh,drives,depth,*,band,grant,eps_r=1.):
+def resistance(B,arms,var,weights,avg,slope):
+    """Temperature-dependent prism mass with fixed geometry and topology."""
+    w = sp.diags(weights.ravel())
+    rz = avg.T @ w @ avg+slope.T @ w @ slope
+    rt = [_mass(B,arms,var,layer) for layer in weights]
+    return sp.block_diag((*rt,rz)).toarray()
+
+
+def extrude(mesh,drives,depth,*,band,grant,eps_r=1.,assembly=False):
     """Each drive is a list of signed terminal pairs forming one port mode.
 
     E.g. [[('A0','A1'),('B1','B0')]] for a differential pair. The ordering
@@ -93,10 +101,7 @@ def extrude(mesh,drives,depth,*,band,grant,eps_r=1.):
     avg = sp.diags(.5*dzall) @ (z0+z1)
     slope = sp.diags(dzall/np.sqrt(12)) @ (z0-z1)
     scale = mesh.sheet*depth/area
-    weights = sp.diags(np.tile(scale,depth))
-    rz = avg.T @ weights @ avg+slope.T @ weights @ slope
-    rt = sp.kron(sp.eye(depth),_mass(B,arms,var,scale))
-    R = sp.block_diag((rt,rz)).toarray()
+    R = resistance(B,arms,var,np.broadcast_to(scale,(depth,n)),avg,slope)
     G = interactions(mesh,normal,depth)
     L = np.zeros_like(R)
     for axis in range(3):
@@ -109,4 +114,7 @@ def extrude(mesh,drives,depth,*,band,grant,eps_r=1.):
     lt = divergence.T @ sp.diags(diag*np.tile(var,depth)) @ divergence
     ln = slope.T @ sp.diags(diag) @ slope
     L += sp.block_diag((lt,ln)).toarray()
-    return reduce(R,1e-7*symmetric(L),incidence[keep].toarray(),P[keep],band,grant)
+    args = R,1e-7*symmetric(L),incidence[keep].toarray(),P[keep],band,grant
+    if assembly:
+        return args,(mesh,depth,B,avg,slope,arms,var,scale,normal)
+    return reduce(*args)

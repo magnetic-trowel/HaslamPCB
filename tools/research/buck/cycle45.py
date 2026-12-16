@@ -12,7 +12,8 @@ from broadband import stage
 
 
 @njit(cache=True)
-def _cycle(start, events, params, loops, g, tau, step):
+def _cycle(start, events, params, loops, g, tau, step, log=None):
+    row = 0
     (vin,load,rs,ls,cin,rin,local,high,low,diode,drop,rg,cg,cq,beta,
      winding,choke,cout,rout,term) = params
     rb,lb,rv,lv,mutual = loops
@@ -110,7 +111,27 @@ def _cycle(start, events, params, loops, g, tau, step):
                 for k in range(len(tau)):
                     hp = alpha[k]*(g[k,0]*f+g[k,1]*p-memory[k])
                     power += hp*hp
+                    if log is not None:
+                        log[row,5+k] = hp
                     memory[k] += dt*hp/tau[k]
+                if log is not None:
+                    log[row,0] = dt
+                    log[row,1] = t+tmid
+                    log[row,2] = s-f
+                    log[row,3] = f
+                    log[row,4] = p
+                    log[row,-11] = rs*s*s
+                    log[row,-10] = rin*(s-f)**2
+                    log[row,-9] = term*p*p
+                    log[row,-8] = mid*mid*winding
+                    log[row,-7] = rout*(mid-load)**2
+                    log[row,-6] = yh*(pin-sw)**2
+                    log[row,-5] = yl*sw**2
+                    log[row,-4] = max(0.,sw-pin-drop)*(sw-pin)/diode
+                    log[row,-3] = max(0.,-sw-drop)*(-sw)/diode
+                    log[row,-2] = (uh-vh)**2/rg
+                    log[row,-1] = (ul-vl)**2/rg
+                    row += 1
                 copper += power*dt
                 power += rs*s*s+rin*(s-f)**2+term*p*p+mid*mid*winding+rout*(mid-load)**2
                 power += ih*(pin-sw)+down*sw+((uh-vh)**2+(ul-vl)**2)/rg
@@ -134,14 +155,19 @@ def _cycle(start, events, params, loops, g, tau, step):
                           mean/T,(energy-output-heat)/T,minimum])
 
 
-def operating_point(model,vin,step,seed=None):
-    b = stage(model,vin)
+def coefficients(model,b):
     params = np.array([b.vin,b.load,b.rs,b.ls,b.cin,b.rin,b.local,b.high,b.low,b.diode,
                        b.drop,b.rg,b.cg,b.cq,b.beta,b.winding,b.choke,b.cout,b.rout,b.term])
     p = b.loops
     loops = np.array([p.rb,p.lb*1e9,p.rv,p.lv*1e9,p.mutual*1e9])
     tau = model.tau*1e9
     g = np.ascontiguousarray(model.g)
+    return params,loops,g,tau
+
+
+def operating_point(model,vin,step,seed=None,*,circuit=None):
+    b = stage(model,vin) if circuit is None else circuit
+    params,loops,g,tau = coefficients(model,b)
     if not np.isfinite(step) or step<=0:
         raise ValueError("invalid step")
     slow = [0,1,6,7,-1]
