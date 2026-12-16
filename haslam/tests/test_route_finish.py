@@ -497,7 +497,7 @@ def test_finish_rolls_back_whole_journal_on_cross_net_failure(tmp_path, monkeypa
         J.write(edited, dst, src)
         return dict(_entries=J.diff_entries(part, original, edited, {"A": "a", "A1": "a"}))
 
-    def judge(self, path, seconds):
+    def judge(self, path, seconds, copper_from=None):
         return dict(nets={"N1", "N2"}, fail=[] if path.read_text() == original else ["N2"])
 
     monkeypatch.setattr(finish, "_pass", change)
@@ -518,7 +518,7 @@ def test_finish_retains_verified_independent_subset(tmp_path, monkeypatch):
     (tmp_path / "netlist.json").write_text('{"nets":[]}')
     monkeypatch.setattr(drc, "run", _fake_drc(lambda *_: [])[0])
 
-    def judge(self, path, seconds):
+    def judge(self, path, seconds, copper_from=None):
         return dict(nets={"N1", "N2"}, fail=["N1"] if '"A2"' in path.read_text() else [])
 
     def change(part, src, dst, *args, **kwargs):
