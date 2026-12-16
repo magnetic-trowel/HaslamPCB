@@ -316,6 +316,19 @@ for f in b.GetFootprints():
 # the module names layers canonically (F.Cu); a board with user layer names returns those from GetLayerName
 lay = {b.GetLayerName(i): i for i in range(pcbnew.PCB_LAYER_ID_COUNT)}
 lay.update({b.GetStandardLayerName(i): i for i in range(pcbnew.PCB_LAYER_ID_COUNT)})
+import uuid as _uuid
+_taken = {t.m_Uuid.AsString() for t in b.GetTracks()} | {z.m_Uuid.AsString() for z in b.Zones()}
+def _named(item, kind, spec_item):
+    # a uuid from the item's content, not a random one: KiCad saves items in uuid order and haslam reads them back
+    # in file order, so random uuids made the same copper come back in a different order from run to run
+    n = 0
+    while True:
+        u = str(_uuid.uuid5(_uuid.NAMESPACE_URL, "haslam-module:%s:%s:%d" % (kind, json.dumps(spec_item, sort_keys=True), n)))
+        n += 1
+        if u not in _taken:
+            break
+    _taken.add(u)
+    item.SetUuid(pcbnew.KIID(u))
 for z in s["zones"]:
     zone = pcbnew.ZONE(b)
     zone.SetLayer(lay[z["layer"]])
@@ -339,6 +352,7 @@ for z in s["zones"]:
             ol.Append(mm(x), mm(y), oi, hi)
     zone.SetZoneName(z.get("name") or "module")
     b.Add(zone)
+    _named(zone, "zone", z)
 for k in s.get("keepouts", []):
     # other parts stay off the module's copper (haslam.place.problem: rule areas that keep out footprints are
     # obstacles); tracks and vias may cross it
@@ -356,6 +370,7 @@ for k in s.get("keepouts", []):
         ko.Append(mm(x), mm(y))
     ka.SetZoneName("module keep-out")
     b.Add(ka)
+    _named(ka, "keepout", k)
 for v in s["vias"]:
     via = pcbnew.PCB_VIA(b)
     via.SetPosition(pcbnew.VECTOR2I(mm(v["x"]), mm(v["y"])))
@@ -364,6 +379,7 @@ for v in s["vias"]:
     via.SetNetCode(b.FindNet(v["net"]).GetNetCode())
     via.SetLocked(True)
     b.Add(via)
+    _named(via, "via", v)
 for t in s.get("tracks", []):
     tr = pcbnew.PCB_TRACK(b)
     tr.SetStart(pcbnew.VECTOR2I(mm(t["a"][0]), mm(t["a"][1])))
@@ -373,6 +389,7 @@ for t in s.get("tracks", []):
     tr.SetNetCode(b.FindNet(t["net"]).GetNetCode())
     tr.SetLocked(True)
     b.Add(tr)
+    _named(tr, "track", t)
 io.Save(io.KICAD_SEXP, dst, b)
 print(json.dumps({"locked": len(s["refs"]), "zones": len(s["zones"]), "vias": len(s["vias"]),
                   "tracks": len(s.get("tracks", []))}))
