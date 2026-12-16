@@ -69,7 +69,12 @@ def shell(mesh):
     from field2 import geometry
     from shapely.geometry import Point
     xyz = mesh.xyz
-    keep = np.array([not n.startswith('launch') for n in mesh.nets])
+    active = np.asarray(mesh.pads)<0
+    keep = np.array([not n.startswith('launch') for n in mesh.nets]) & active
+    pad_edges = {}
+    for i in np.flatnonzero(~active):
+        for a,b in _edges(xyz[i]):
+            pad_edges[_key(a,b)] = mesh.pads[i]
     ids = np.flatnonzero(keep)
     _,_,normal = geometry(mesh)
     z = xyz[ids,:,2]
@@ -106,8 +111,10 @@ def shell(mesh):
         if len(adj)!=1:
             raise ValueError('expected a two-manifold foil')
         i = adj[0]
-        contact = -1
-        for j,e in enumerate(mesh.electrodes):
+        contact = pad_edges.get((a,b),-1)
+        for j,e in enumerate(mesh.electrodes if contact<0 else ()):
+            if e.shape.geom_type!='LineString':
+                continue
             if (e.net==mesh.nets[i] and a[2]==b[2]==e.z and
                     max(e.shape.distance(Point(v[:2])) for v in (a,b))<1e-13):
                 contact = j
@@ -123,7 +130,7 @@ def shell(mesh):
             edges[key] = edges.get(key,0)+1
     if set(edges.values())!={2}:
         raise ValueError('open or nonmanifold conductor')
-    feed = np.flatnonzero(~keep)
+    feed = np.flatnonzero(~keep & active)
     faces.extend(xyz[feed])
     parents.extend(feed)
     pads.extend([-1]*len(feed))
@@ -133,13 +140,13 @@ def shell(mesh):
     return m,np.array(parents),len(ids)
 
 
-def system(mesh,drives,grant=4096<<20,*,cache=None):
+def system(mesh,drives,grant=4096<<20,*,cache=None,band=max(F),project=None):
     from integrals import reserve
     from field2 import geometry,kernel,_volume_self
     from prism import constraints
     from diffusion import cycle_basis
     m,parent,n = shell(mesh)
-    B,D,P,_,arms,_,area,_,_ = constraints(m,drives,1,max(F),grant)
+    B,D,P,_,arms,_,area,_,_ = constraints(m,drives,1,band,grant)
     reserve(grant,(64<<20)+120*len(parent)**2+96*D.shape[1]**2)
     A,N = cycle_basis(D,P)
     X = sparse.hstack((sparse.csr_matrix(A),N),format='csr')
@@ -163,11 +170,13 @@ def system(mesh,drives,grant=4096<<20,*,cache=None):
     ix = np.flatnonzero(np.max(abs(sep-sep[:,:1]),axis=(1,2))<1e-14)
     aligned = replace(m,xyz=m.xyz[ix],thickness=np.linalg.norm(sep[ix,0],axis=1))
     G[ix,ix+n] = G[ix+n,ix] = _volume_self(aligned,geometry(aligned),surfaces=True)
-    L = 1e-7*sum((w.T @ G) @ w for w in W)
     # Local half-space boundary condition per exterior face.
     rho = m.sheet*m.thickness
     weights = np.sqrt(np.pi*MU*rho)/area
     weights[[name.startswith('launch') for name in m.nets]] = 0.
+    if project is not None:
+        return project(W,G,weights,match)
+    L = 1e-7*sum((w.T @ G) @ w for w in W)
     R = sum(w.T @ sparse.diags(weights) @ w for w in W).toarray()
     linalg.cholesky(L)
     return R,L,W,weights,parent

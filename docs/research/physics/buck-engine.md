@@ -1271,6 +1271,65 @@ python -B edge8.py report .edge8
 python -B -m unittest test_edge8
 ```
 
+### M8b.3. Incremental field updates and placement diversity
+
+**Decision.** Keep M8c on hold. Reuse on a fixed discretization is accurate enough for these numerical controls. Changing the mesh introduces larger uncertainty. Preserve ambiguous designs for refinement. The study measures passive electrical objectives, not complete switching, thermal, manufacturing or hardware performance.
+
+**C1 differential control.** [bridge83.py](../../../tools/research/buck/bridge83.py) removes and reconstructs only the rectangular bridge in the original saved C1 geometry. Use identical triangulation outside the edit. The changed member adds two 0.2 × 1.2 mm wings to the 0.8 mm conductor. Each wing ends 0.12 mm before the 0.56 mm rail. That step creates corners and leaves a narrow shoulder. A mesh that changes elsewhere, a changed edge representation and a real change in current crowding can all move this small difference. Keep the original test geometry, including the artificial copper connection across the unpopulated capacitor lands.
+
+At 1 GHz the original separate meshes gave +6.85 and +11.69 mΩ for two starting spans. Six paired levels with identical refinements outside the wings reduce the spread to +5.52 and +4.62 mΩ. Next, split the edited domain by the largest absolute change of local dissipated power and restrict that mesh to the original copper for the baseline. Two nine-level runs with different subdivisions and diagonal orientations give +3.70 and +3.47 mΩ. The last step moves the difference by 0.07 and 0.03 mΩ respectively. The symmetric sheet with ideal barrel control oscillates through zero and ends at +1.21 mΩ. It provides no independent sign guarantee.
+
+**Local FDTD test.** Keep the same planar GND and VIN shapes, material, 1 GHz pulse and 200 Ω port. In the 0.2 mm grid resolve x = 2.7–3.3 and 3.7–4.3 mm at 0.05 mm, and y = 2.0–2.6 and 3.4–4.0 mm at 0.04 mm. This resolves each 0.12 mm shoulder with three cells. Run 40,800 steps. The smaller time step also changes time discretization. Both runs reached their step limit before the −70 dB target. Repeat the old and new Fourier extractions on native staggered time stamps with the same 3.156 ns physical endpoint and a cosine taper on the final 8%, after the pulse. The earlier 15% taper would overlap the excitation on these shorter records.
+
+| MHz | 0.2 mm | 0.1 mm | Locally refined | Surface A | Surface B |
+|---:|---:|---:|---:|---:|---:|
+| 100 | −0.79 | −0.66 | +1.38 | +0.79 | +0.72 |
+| 250 | −1.07 | −0.82 | +2.95 | +1.52 | +1.41 |
+| 500 | −1.77 | −1.26 | +6.25 | +2.40 | +2.24 |
+| 750 | −2.16 | −1.56 | +7.83 | +3.10 | +2.90 |
+| 1000 | −2.59 | −1.81 | +10.24 | +3.70 | +3.47 |
+
+Each entry is edited minus original resistance in mΩ. The apparent disagreement in direction is grid sensitive. Only local refinement reverses the openEMS sign across the entire band. The untapered local result also gives an increase, +10.71 mΩ at 1 GHz. Treat the previous C1 sign as unresolved on the uniform grids. The refined comparison supports a resistance penalty from widening this stepped bridge. Its magnitude is still uncertain, with only one locally refined FDTD pair. Do not generalize that penalty to smooth traces or a mounted capacitor.
+
+**Incremental implementation.** [update83.py](../../../tools/research/buck/update83.py) anchors one board per family. Keep the geometry-native surface interactions and a complex inverse of the circulating-current block per frequency. Allow triangulation and connectivity changes. Compare each circulation by its exact sparse current moments, triangle identities and resistive weights. Never reuse a mode touching a new panel. Recompute interactions for changed triangles and assemble only rows incident on new modes or ports. If the retained and dropped subblocks of the old inverse are E, F and H, the inverse on retained modes is E − F H⁻¹ Fᵀ. Eliminate those modes and solve the remaining small system. Use complex symmetric transposes. Trials are independent siblings of the same anchor. The dense inverse costs quadratic storage per frequency and the geometry kernel still needs dense workspace.
+
+The updated [edge solver](../../../tools/research/buck/edge8.py) also supports ideal area electrodes. Cut out the pad interior and label the adjoining end walls as contacts. The resulting model omits currents under the equipotential lands. The new terminal guard checks passivity and reciprocity at the sampled frequencies. Independently rebuild the full operators and solve the complex linear systems directly with LU. On all seven earlier one- and two-port M8b.2 edits the largest absolute terminal difference is 3.03 × 10⁻¹⁰ Ω or less. This checks reuse and reduction on the same mesh.
+
+**Population.** [layout83.py](../../../tools/research/buck/layout83.py) generates snapped 18 × 16 mm, front-copper M7 control boards. Vary the package ordering, spacing, switch location, input and output banks, inductor direction, ground corridor and pickup pair. Use seven accepted families in each combination of inductor side, return corridor and C4 orientation. The 56 families have 56 distinct horizontal orderings of U1, J1 and the four input capacitors. U1 occupies 39 locations, L1 occupies 54 and the two output capacitors each occupy 56. This is still a two-bank template with a fixed U1 orientation and synthetic control footprints.
+
+Each starting arrangement has six independent single-segment edits across VIN, ground, SW, output and returns. Sample widths of 0.28, 0.40, 0.52, 0.64 and 0.74 mm independently. Rotated C4 stubs use 0.32 mm. Every board uses at least three widths. Reject entire families if any member fails. Out of 254 starting attempts, reject 130 for rotation space, 31 for output room, 28 for component overlap, six for polygon clearance, two for KiCad clearance and one for a nonmanifold shell. Reopen the 392 accepted boards with KiCad CLI 10.0.9. All had zero reported violations and zero unconnected items. These checks apply to the numerical coupons only.
+
+**Electrical comparison.** Use the M7 nine ports with the BAAA input capacitor population, two output capacitor models including their dispersive branches, source impedance, nominal load and 50 Ω receiver. At 100, 250 and 400 MHz impose separate 1 A RMS input and output disturbances, solving passive branch currents with the other driven port open. Minimize the maximum over frequencies of summed copper loss per squared ampere, larger effective magnetic inductance and larger receiver voltage. Also minimize planar copper area. Area is shared across solvers. This frontier does not include efficiency, ripple, capacitor temperature or transient constraints. [All board results](buck-m8b3.csv) include seeds, coordinates, widths, board hashes, objectives and timing.
+
+**Accuracy and direction.** Independent fresh solves and incremental updates agree on every one of the 336 edit directions per objective at **each** mesh span. Maximum fractional objective discrepancies are 1.03 × 10⁻¹¹ at 1.4 mm and 5.03 × 10⁻¹² at 0.9 mm. Reverse the edit order in the fine replay. Across spans, assume the finer calculation is the numerical comparator. It is not a converged hardware reference. Changes below 10⁻⁸ relative are treated as ties.
+
+| Metric | Median disagreement | 95th percentile | Maximum | Direction matches | Matches for >1% fine change |
+|---|---:|---:|---:|---:|---:|
+| Copper loss | 1.32% | 4.12% | 8.89% | 318/336 | 130/131 |
+| Inductance | 0.071% | 0.446% | 0.786% | 335/336 | 99/99 |
+| Receiver voltage | 0.146% | 2.02% | 4.08% | 333/336 | 58/58 |
+| Copper area | 0 | 0 | 0 | 336/336 | 126/126 |
+
+**Frontiers.** Compare vectorized dominance with an independent incremental nondominance oracle. Direct and updated membership is identical on both spans, 93 and 92 designs respectively. The raw coarse and fine sets overlap at 83. Calibrate error margins on the first two accepted families per stratum only, using 1.25 times the maximum fine-to-coarse fractional discrepancy per objective. Margins are 6.06%, 0.61%, 2.49% and zero for area. A candidate can be screened out only if another candidate dominates it even at adverse interval endpoints. On the remaining 280 boards this retains 131 for refinement and recovers all 72 holdout frontier members with no extras. Combining those refined survivors with the 112 calibration boards recovers the complete 92-member frontier. The holdout contains 12, six and seven violations of the estimated loss, inductance and pickup intervals respectively. These empirical margins are not safe pruning bounds. Recheck on new families before trusting exclusions.
+
+**Performance.** Across the 336 edits, the median trial retains 96.3% of triangles and 96.2% of modes. With other simulations running, 336 field updates total 69.50 s versus 139.20 s for complete solves. Building the 56 anchors takes 22.12 s and edit mesh preparation 37.63 s. Use those as workload totals only. For serial timings, replay the last accepted family per stratum, 48 edits, three measurements each, alternating solver order on the same parsed mesh. The median across per-edit medians is 78.8 ms incremental and 173.8 ms fresh. Summed medians are 3.98 and 8.62 s, a 2.17× field speedup. Adding 2.20 s of edit mesh preparation to both and charging the incremental method 1.50 s for its eight anchors gives 1.41× overall for that workload. Exclude board generation, initial baseline meshing, DRC, downstream circuit metrics and independent validation. These times are for the 1.4 mm span. The finer replay measured a median 198 ms incremental field time under concurrent load.
+
+**Reproduction.** From `tools/research/buck` use the M8b environment with single-threaded BLAS, the openEMS and KiCad CLIs, and a fresh results directory. The comparison needs the prior C1 records in sibling .loss8 and .edge8 directories. The optional seven-route replay also expects the M8b.2 records in `.edge8` next to `.m83`. Run serial timings on an otherwise idle machine.
+
+```sh
+python -B bridge83.py panels .m83
+python -B bridge83.py launch .m83
+python -B bridge83.py compare .m83
+python -B bench83.py study .m83/boards
+python -B bench83.py refine .m83/boards
+python -B bench83.py verify_fine .m83/boards
+python -B bench83.py report .m83/boards
+python -B bench83.py serial .m83/boards
+python -B bench83.py routes .m83
+python -B gallery83.py .m83/boards
+python -B -m unittest test_update83 test_edge8 test_loss8
+```
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.

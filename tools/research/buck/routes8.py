@@ -76,7 +76,7 @@ def grid(lo,hi,step,edges,margin):
     return ','.join(f'{v:.10g}' for v in lines)
 
 
-def xml(r,step,margin=2.,window=1.,drive=0,slow=False,loss_band=None):
+def xml(r,step,margin=2.,window=1.,drive=0,slow=False,loss_band=None,local_grid=()):
     root = ET.Element('openEMS')
     add = ET.SubElement
     fd = add(root,'FDTD',NumberOfTimesteps=str(round(window*240/step)),
@@ -93,7 +93,16 @@ def xml(r,step,margin=2.,window=1.,drive=0,slow=False,loss_band=None):
     x,y,u,v = r.core
     bounds = ((.3,10.1),(-1.2,8.6)) if r.buck else ((-2.,2.),(-1.6,1.6))
     for axis,(a,b),edges in zip('XY',bounds,((-x,u),(-y,v))):
-        add(mesh,axis+'Lines').text = grid(a,b,step,edges,margin)
+        lines = grid(a,b,step,edges,margin)
+        for direction,lo,hi,count in local_grid:
+            if direction!=axis:
+                continue
+            old = np.fromstring(lines,sep=',')
+            refined = np.sort(np.r_[old[(old<lo)|(old>hi)],np.linspace(lo,hi,count+1)])
+            if min(np.diff(refined))<1e-6:
+                raise ValueError('degenerate local grid')
+            lines = ','.join(f'{v:.10g}' for v in refined)
+        add(mesh,axis+'Lines').text = lines
     add(mesh,'ZLines').text = grid(0,r.h,step,(0,r.h),margin)
     props = add(cs,'Properties')
     def primitive(tag,name,shape='Box',priority=10,**attrs):
