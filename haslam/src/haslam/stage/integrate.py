@@ -214,9 +214,10 @@ def _extent(board, f):
 
 def conflicts(board, plan, exclude=()):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
-    parts' courtyards at their module poses (same side), other parts' pads on the module's copper (same layer), or
-    fixed copper (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or
-    via."""
+    parts' courtyards at their module poses (same side; a footprint that draws none: its body), other parts' pads on
+    the module's copper (same layer) or within the larger of the two nets' clearances of a held part's pad of another
+    net (same layer: a part without a courtyard is otherwise held with its pads on a neighbour's), or fixed copper
+    (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or via."""
     from shapely.geometry import Point, Polygon
     from haslam.board import transform as T
     from haslam.route.critical_recheck import pad_poly
@@ -227,14 +228,14 @@ def conflicts(board, plan, exclude=()):
         if f.uuid not in held:
             continue
         x0, y0, r0, s0 = plan["moves"][f.uuid]
-        for c in getattr(f, "courtyard", None) or []:
+        for c in T.courtyard(f, x0, y0, r0, s0, which="extent"):
             for piece in getattr(c, "geoms", [c]):
-                held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
+                held_cy.append((s0, Polygon(piece.exterior)))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
     from haslam.stage.resources import clearance
     # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
-    pads = []
+    pads, held_pads = [], []
     for f in board.footprints:
         if f.uuid in held:
             x0, y0, r0, s0 = plan["moves"][f.uuid]
@@ -242,6 +243,11 @@ def conflicts(board, plan, exclude=()):
                 if q.net:
                     pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
                         max(q.size) / 2)))
+                w, h = q.size
+                corners = [T.rotate(u, v, q.lrot or 0.0) for u, v in ((-w / 2, -h / 2), (w / 2, -h / 2),
+                                                                      (w / 2, h / 2), (-w / 2, h / 2))]
+                g = Polygon([T.to_board(q.lx + u, q.ly + v, x0, y0, r0, s0) for u, v in corners])
+                held_pads.append((q.net, set(_poly_layers(q, cu)), g, g.bounds))
     for n, l, g in fixed_copper(board, exclude):
         for pn, pl, pg in pads:
             if pn != n and l in pl and pg.distance(g) < clearance(board, n):
@@ -273,12 +279,24 @@ def conflicts(board, plan, exclude=()):
             if s0 == f.side and any(over(c.bounds, gb) and c.intersection(g).area > 1e-3 for c in cy):
                 why.append(f"{f.ref} courtyard over a held part")
                 break
+        hit = None
         for p, pp in _pad_polys(board, f):
             ls = _poly_layers(p, cu)
             pb = pp.bounds
             if any(l in ls and over(pb, gb) and pp.intersects(g) for l, g, gb in zb):
-                why.append(f"{f.ref}.{p.number} on held copper")
+                hit = f"{f.ref}.{p.number} on held copper"
                 break
+            for n, hl, g, gb in held_pads:
+                if n == p.net or not hl.intersection(ls):
+                    continue
+                c = max(clearance(board, n), clearance(board, p.net))
+                if over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)) and pp.distance(g) < c + 1e-6:
+                    hit = f"{f.ref}.{p.number} on a held {n or 'unconnected'} pad"
+                    break
+            if hit:
+                break
+        if hit:
+            why.append(hit)
     return why
 
 
