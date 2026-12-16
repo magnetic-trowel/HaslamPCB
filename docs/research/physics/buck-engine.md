@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [broadband copper extension](#m4-broadband-copper-diffusion) passes the nominal buck magnetic edge tests. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). Full-wave RF and measured hardware accuracy remain unverified. M5–M9 are proposed work.
+2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. M6–M9 are proposed work.
 
 ## First deliverable and boundaries
 
@@ -494,7 +494,7 @@ The three-line buck search retained `tight` and `wide` against the M4.5 direct c
 
 On this host the median three-line staged sweep took 2.98 s with heat (2.82–3.34 s) versus 2.22 s without (2.15–2.39 s), about 34% overhead. Peak resident memory of the combined qualification process was 184.3 MiB. The earlier independent direct sweep took 858.64 s under different host load. Timings exclude imports, kernel startup, capacitor studies and independent audits. The search computes heat at every evaluation and retains summaries. Use `solve` to retain a specific cell map.
 
-These checks isolate reduction, assembly and integration errors with shared physical assumptions. They do not establish mesh convergence of hotspots, measured device accuracy, manufacturing yield, safe temperature or an RF operating range. M5 remains pending.
+These checks isolate reduction, assembly and integration errors with shared physical assumptions. They do not establish mesh convergence of hotspots, measured device accuracy, manufacturing yield, safe temperature or an RF operating range.
 
 ## M5. Components and heat
 
@@ -502,6 +502,31 @@ These checks isolate reduction, assembly and integration errors with shared phys
 2. Include L(I,T), saturation, AC and DC winding losses, core loss, device Rds(on), charge and switching behavior. Compute individual capacitor heating from RMS harmonic currents and Re Z at each frequency for linearized operating points. Use time-domain dissipation for nonlinear models.
 3. Map copper and component heat into a layered thermal model with contacts, package paths, convection and boundary conditions. Iterate temperature and electrical loss together. Refine near junctions and barrels. Test a known slab, heat conservation, source superposition in the linear limit, and a divergent feedback case.
 4. Require repeatable convergence from hot and cold starts or report the ambiguity. Track model uncertainty where only family priors exist. Reject a design claim when a required rating, thermal boundary or device model is missing.
+
+### M5 thermal experiment
+
+[Electrical feedback](../../../tools/research/buck/electro5.py) couples the nominal M4.6 bar fixture to [Haslam's finite-volume solver](../../../haslam/src/haslam/em/thermal.py). The study specifies no routed board or cooling environment. Use a 24 × 16 mm thermal coupon with two 18 µm foils separated by 382 µm of laminate, a bottom spreader with strip clearance, top islands, four 0.25 mm drilled plated vias, insulated edges, 25 °C ambient and 10 W/(m² K) effective surface cooling per face. The thermal copper mask is illustrative. Extra spreading copper and vias are absent from the magnetic extraction. This experiment cannot qualify a routed layout.
+
+Assign heat by exact overlap of the four uniform-length filament sets with the surface grid. Collapse foil thickness and sample area-averaged strip temperature in return. Distribute each barrel's axial conductance around its circumference. Use shared internal heat and a single thermal node for channels, reverse paths and drivers. Assume 18 K/W from IC to contact, 24 K/W for the winding and 35 K/W per equivalent capacitor bank, with conductance split across covered copper. No package-to-air shortcut. Re-solve the switching orbit with updated local resistances until the eight temperature updates are below 0.002 K. Reject a range escape, unresolved iteration, heat imbalance above 1e-8 W or disagreement exceeding 0.005 K or 10 µW between ambient and 120 °C starts.
+
+| Input | Onboard W | Peak surface °C | IC °C | Winding °C |
+|---:|---:|---:|---:|---:|
+| 11 V | 0.3833 | 91.3 | 94.3 | 82.6 |
+| 13 V | 0.3845 | 91.7 | 94.7 | 82.9 |
+| 15 V | 0.3882 | 92.4 | 95.5 | 83.5 |
+
+Final electrical tier, 0.1 mm thermal pitch. Hot and cold solutions agreed to 0.00024 K across these lines. The paired runs took 5.0–5.9 s per line on this host with the thermal factor already built. The [screen-tier refinement and sensitivity checks](../../../tools/research/buck/qualify5.py) at 13 V found successive maximum state changes of 0.1031 and 0.1029 K at 0.2, 0.1 and 0.05 mm pitch. The finest check brought process peak memory to 813 MiB. These differences measure discretization sensitivity only. Removing the four vias raised the IC estimate to 103.0 °C. Increasing cooling to 15 W/(m² K) per face with vias lowered it to 75.5 °C. Neither is a physical bound.
+
+[Tests](../../../tools/research/buck/test_m5.py) check an analytic slab, linear superposition, junction flux, face heat rejection, source overlap and divergent or oscillating feedback. Use the M4.5 environment with the repository's `haslam/src` on PYTHONPATH. The [figure](../../../tools/research/buck/map5.py) additionally needs Pillow and a TrueType font, optionally supplied as the second argument.
+
+```sh
+cd tools/research/buck
+python -B -m unittest discover -v
+python -B qualify5.py
+python -B map5.py buck-temperature.png
+```
+
+M5 remains open. The IC parameters are synthetic, the capacitor banks are equivalents and only winding DC resistance varies with temperature in the inductor model. Part-specific impedance, switching and magnetic losses, saturation, actual contacts, boundary calibration and ratings still require evidence. No physical feasibility or temperature limit is inferred.
 
 ## M6. Exhaustive optimization control
 
