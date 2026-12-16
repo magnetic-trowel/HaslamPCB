@@ -1330,6 +1330,38 @@ python -B gallery83.py .m83/boards
 python -B -m unittest test_update83 test_edge8 test_loss8
 ```
 
+### M8b.4. Free placement and two-layer routing
+
+**Decision.** Use exact incremental updates for sibling edits. Rebuild the anchor after global moves. Keep M8c on hold. Absolute AC resistance, hardware validation and the effect on complete converter performance remain open. These are synthetic M7 coupons. A layout on this frontier may be a poor functional buck.
+
+**Population.** [Free placement](../../../tools/research/buck/layout84.py) puts each of the 12 packages independently on a 1 mm lattice inside the same 18 × 16 mm outline. Keep the pad pitches, including a half-cell escape from L1.2. Reserve disjoint package envelopes. All four cardinal orientations occur for every part. U1 uses 139 distinct first-pad locations and L1 uses 135. Route terminals to growing trees by shortest paths with turn penalties, randomized net order, starting terminal and via cost. Allow orthogonal runs on both foils and 0.60/0.30 mm vias. This samples routable trees on a grid. It excludes pours, redundant parallel paths, oblique tracks and back-side components.
+
+Among seeds 0 through 288 inclusive, the greedy router fails to complete 89. Keep the first 200 distinct placements and power trees, without selecting for electrical performance. Each uses 38–57 runs and 2–16 vias. Every board uses all five widths from 0.28 to 0.74 mm. For each baseline change one randomly chosen power run by at least 0.20 mm. The 200 edits cover 56 VIN, 87 ground, 42 output and 15 switch runs. All 400 serialized boards pass polygon inspection and KiCad DRC with zero violations and zero unconnected items.
+
+**Diversity audit.** Compare sorted pairwise squared distances of power-package centers, ignoring designators, translation, rotation, reflection and the two host packages. There are 200 distinct signatures. Compare the terminal splits obtained by cutting individual edges on power nets, ignoring lengths, widths, bends and degree-two vias. [Reconstruct](../../../tools/research/buck/audit84.py) these splits independently by flooding the saved copper graph from both sides of each cut. All 200 fingerprints differ between families and match within pairs. Canonical rooted trees remain distinct in all 200 cases even with capacitor identifiers erased. Width variants contribute zero additional placements or trees.
+
+**Field verification.** The [paired study](../../../tools/research/buck/bench84.py) uses the same nine-port loads, disturbances, three frequencies and electrical objectives as M8b.3. Sum the planar copper area on each foil separately and subtract drilled holes. Compare the complete terminal matrices against independently assembled fresh LU solves for all boards at 1.60 and 0.95 mm mesh spans. The largest absolute discrepancy is 8.84 × 10⁻¹² Ω. Maximum relative objective error is below 6 × 10⁻¹². Both spans give exact same-mesh agreement on all 200 edit signs and 19,900 baseline pairs per objective. The full solves share the surface physics model with the updates. Refinement here is a sensitivity check. It establishes neither convergence nor measured accuracy.
+
+| Coarse incremental versus fine direct | 95th percentile absolute relative error | Worst | Correct starting-board comparisons | Correct width edits | Correct edits over 1% on fine mesh |
+|---|---:|---:|---:|---:|---:|
+| Copper loss per A² | 3.14% | 4.92% | 19,733/19,900 | 188/200 | 29/29 |
+| Effective L | 0.405% | 0.852% | 19,878/19,900 | 200/200 | 25/25 |
+| Host pickup | 3.96% | 8.83% | 19,835/19,900 | 198/200 | 46/46 |
+
+**Pareto replay.** [Per-board evidence](buck-m8b4.csv) includes hashes, signatures, edited net and width, area in mm², direct objectives, timings and membership. Use strict four-objective minimization and a separate insertion-based dominance oracle. Both solver paths on both meshes recover the same 20 boards. This is sample-specific. Calibrate 1.25 times maximum absolute fine/coarse ratio deviation on the first 50 families. The resulting fractional margins are 6.47%, 0.948%, 6.82% and zero for area. On the remaining 300 boards, interval dominance retains 16. Fresh finer solves of those 16 recover all 16 held-out frontier members and the combined frontier exactly. The pickup margin misses some individual values. These empirical margins cannot certify safe pruning. Keep small changes unresolved until refinement.
+
+**Speed.** With parallel sweep load, aggregate edit-only field speedups were 3.43× coarse and 3.21× fine. Updates won 197/200 trials at each span. Charging each pair for building its anchor and both meshes versus two fresh solves gives 1.28× and 1.24× respectively. For a separate serial measurement take the first family in every consecutive group of 25, alternate solve order and use medians of three repeats on each coarse edit. Median field time drops from 2.823 s to 0.819 s. Summed per-edit medians drop from 25.34 s to 7.24 s, **3.50×**. The eight anchors cost 33.29 s and edit meshing totals 0.65 s. Use the update when evaluating siblings of a needed baseline. Building an anchor for just one stand-alone trial costs more than solving that trial directly. Timings exclude routing, DRC, objective computation and verification.
+
+**Reproduction.** Use a new results directory, single-threaded BLAS, the M8b Python environment and KiCad CLI. The study runs three workers with a 9 GiB dense workspace limit per solve to accommodate via-heavy cases. Normal solver defaults remain 4 GiB. Run serial replay without other jobs. The gallery opens offline.
+
+```sh
+python -B bench84.py study .m84
+python -B audit84.py .m84
+python -B bench84.py serial .m84
+python -B gallery84.py .m84
+python -B -m unittest test_layout84 test_update83
+```
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.

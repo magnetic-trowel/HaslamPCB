@@ -47,8 +47,8 @@ def checked(ports):
     return z
 
 
-def direct(mesh,drives,freq=BAND):
-    R,L,*_ = system(mesh,drives,band=max(freq))
+def direct(mesh,drives,freq=BAND,*,grant=4096<<20):
+    R,L,*_ = system(mesh,drives,grant=grant,band=max(freq))
     p = len(drives)
     result = []
     for f in freq:
@@ -59,7 +59,8 @@ def direct(mesh,drives,freq=BAND):
 
 class Anchor:
     """Immutable reference geometry. Each trial is independent of trial order."""
-    def __init__(self,mesh,drives,freq=BAND):
+    def __init__(self,mesh,drives,freq=BAND,*,grant=4096<<20):
+        self.grant = grant
         self.drives = tuple(tuple(d) for d in drives)
         self.freq = tuple(freq)
         if not self.freq or not all(1e8<=x<=1e9 for x in self.freq):
@@ -71,7 +72,7 @@ class Anchor:
             signatures = density(W,weights,np.arange(len(weights)))
             self.basis = {key:i-self.p for i,key in enumerate(signatures) if i>=self.p}
             return blocks(W,G,weights,ids)
-        R,L = system(mesh,drives,band=max(freq),cache=self.cache,project=capture)
+        R,L = system(mesh,drives,grant=grant,band=max(freq),cache=self.cache,project=capture)
         p = self.p
         self.inverse = []
         ports = []
@@ -116,4 +117,5 @@ class Anchor:
             return checked(result),dict(faces=len(match),retained=int(sum(match>=0)),
                     reused=len(common),removed=len(drop),inserted=len(new)-p,
                     seconds=perf_counter()-start)
-        return system(mesh,self.drives,band=max(self.freq),cache=self.cache.copy(),project=update)
+        return system(mesh,self.drives,grant=self.grant,band=max(self.freq),
+                      cache=self.cache.copy(),project=update)
