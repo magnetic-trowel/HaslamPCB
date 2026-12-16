@@ -42,6 +42,7 @@ from haslam.board import transform
 
 ROTS = (0.0, 90.0, 180.0, 270.0)
 COURTYARD_EXCESS = 0.25   # mm around pads for footprints that draw no courtyard
+MAX_OWN_PIECES = 8        # rectangles of a part's occupancy on its own side
 GRID_LADDER = (0.025, 0.05, 0.1, 0.2, 0.25)
 EPS = 1e-6
 KEEP_IN_TOL = 0.05   # mm a courtyard may cross its hard keep-in's edge (rounding only; relations.REGION_TOL_MM)
@@ -829,6 +830,15 @@ class Problem:
             self.nets.append(net)
         return name_to_net
 
+    def _min_part_area(self):
+        """The smallest box any part takes (its courtyard's, else its body's), mm2: space a cover frees in pieces
+        smaller than this holds no part."""
+        if getattr(self, "_min_part_area_v", None) is None:
+            a = [(r[2] - r[0]) * (r[3] - r[1]) for r in (polys_lib_rect(fp.courtyard) or polys_lib_rect(fp.body)
+                                                         for fp in self.board.footprints) if r is not None]
+            self._min_part_area_v = min((x for x in a if x > 0), default=0.0)
+        return self._min_part_area_v
+
     def _part(self, i, fp, name_to_net, rotations, own=False):
         s = transform.side_sign(fp.side)
         has_cy = bool(fp.courtyard)
@@ -861,15 +871,6 @@ class Problem:
         # has none, and the pad groups outside it (+ clearance). One box around everything would
         # swallow the space a module leaves between its pin rows (an Arduino footprint on a
         # shield covered 37% of the board) or inside an L-shaped courtyard.
-        cy_pieces = []
-        if cy is not None and self.is_error("courtyards_overlap"):
-            if has_cy:
-                u = shapely.union_all(fcy)
-                bx0, by0, bx1, by1 = u.bounds
-                # at most 4 strips (they touch, so they are not clustered back into one box)
-                cy_pieces = poly_cover_rects(u, max(1e-3, (bx1 - bx0) / 4.0)) or [cy]
-            else:
-                cy_pieces = [cy]
         # pads with copper on the part's own side (an LGA footprint on F whose lands are all on
         # B.Cu, an interposer's, takes room on the back only: see lib_opp)
         near = [k for k, q in enumerate(pads) if is_drilled(q) or _on_own_copper(q, fp.side)]
@@ -885,9 +886,22 @@ class Problem:
         g_far = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)
                                 for ly in ("B.Cu", "B.Mask") for g in gr.get(ly, ()) if not g.is_empty], max_n=4)
         pad_pieces = pad_pieces + [r for r in g_near if not any(_inside(r, q) for q in pad_pieces)]
-        own_pieces = cy_pieces + [r for r in pad_pieces if not any(_inside(r, c) for c in cy_pieces)]
-        if len(own_pieces) > 8 and not frame:
-            own_pieces = _cluster_rects(own_pieces, max_n=8)
+        cy_pieces = []
+        if cy is not None and self.is_error("courtyards_overlap"):
+            if has_cy:
+                # the cover that leaves free the most of the space its box would block, in the rectangles the
+                # part's occupancy holds besides its pad groups outside the courtyard (beyond, touching pieces
+                # merge back into one box)
+                u = shapely.union_all(fcy)
+                out = sum(1 for r in pad_pieces if not u.covers(box(*r)))
+                cy_pieces = poly_min_cover_rects(u, max(1, MAX_OWN_PIECES - out), self._min_part_area()) or [cy]
+            else:
+                cy_pieces = [cy]
+        cu = shapely.union_all([box(*c) for c in cy_pieces]) if len(cy_pieces) > 1 else None
+        own_pieces = cy_pieces + [r for r in pad_pieces if not any(_inside(r, c) for c in cy_pieces)
+                                  and not (cu is not None and cu.covers(box(*r)))]
+        if len(own_pieces) > MAX_OWN_PIECES and not frame:
+            own_pieces = _cluster_rects(own_pieces, max_n=MAX_OWN_PIECES)
         # rule areas the footprint owns (an antenna or sensor keepout): no other part's pads
         # or courtyard inside, on the sides of their layers; KiCad moves them with the part
         # and does not apply them to its own items
@@ -916,8 +930,7 @@ class Problem:
         lib_opp = _cluster_rects([rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)])
                                   for k in drilled] + [infl[k] for k in far])
         if fcy_back and self.is_error("courtyards_overlap"):
-            ub = shapely.union_all(fcy_back)
-            lib_opp += poly_cover_rects(ub, max(1e-3, (ub.bounds[2] - ub.bounds[0]) / 4.0)) or \
+            lib_opp += poly_min_cover_rects(shapely.union_all(fcy_back), MAX_OWN_PIECES, self._min_part_area()) or \
                 [polys_lib_rect(fcy_back)]
         lib_opp = [r for r in lib_opp if r is not None] + ko_opp + g_far
         cut = edge_cut_lib_rect(fp)
@@ -1570,6 +1583,178 @@ def _grow_rect(r, S_out, ni, nj):
             j1 += 1
             changed = True
     return (i0, i1, j0, j1)
+
+
+def _ring_coords(g):
+    """Every boundary vertex of a polygon or multipolygon, (n, 2), and its edges as (a, b) index pairs."""
+    pts, ea = [], []
+    k = 0
+    for pg in getattr(g, "geoms", [g]):
+        if pg.is_empty or pg.geom_type != "Polygon":
+            continue
+        for ring in [pg.exterior, *pg.interiors]:
+            c = np.asarray(ring.coords, dtype=float)[:-1]
+            n = len(c)
+            if n < 2:
+                continue
+            pts.append(c)
+            ea.append(np.stack([k + np.arange(n), k + (np.arange(n) + 1) % n], axis=1))
+            k += n
+    if not pts:
+        return np.zeros((0, 2)), np.zeros((0, 2), dtype=int)
+    return np.concatenate(pts), np.concatenate(ea)
+
+
+def _best_cut(g, r):
+    """(area saved, axis, coordinate) of the axis-parallel cut of polygon g (inside rectangle r) whose two sides'
+    bounding boxes cover least: every vertex coordinate is a candidate, and each side's box is read from the
+    vertices strictly on that side and the points where edges from that side reach the cut (a polygon's box is
+    its boundary's; a vertex on the cut with no edge from a side bounds only a zero-area sliver of it)."""
+    P, E = _ring_coords(g)
+    if len(P) < 3:
+        return 0.0, 0, 0.0
+    area = _rect_area(r)
+    best = (0.0, 0, 0.0)
+    A, B = P[E[:, 0]], P[E[:, 1]]
+    inf = np.inf
+    for ax in (0, 1):
+        o = 1 - ax
+        cs = np.unique(P[:, ax])
+        cs = cs[(cs > r[ax] + 1e-9) & (cs < r[ax + 2] - 1e-9)]
+        if not len(cs):
+            continue
+        c = cs[:, None]
+        v, w = P[:, ax][None, :], P[:, o][None, :]
+        a, b = A[:, ax][None, :], B[:, ax][None, :]
+        t = (c - a) / np.where(b == a, 1.0, b - a)
+        y = A[:, o][None, :] + t * (B[:, o] - A[:, o])[None, :]
+        ext = []
+        for sgn in (-1.0, 1.0):
+            m = sgn * (v - c) > 0
+            reach = ((sgn * (a - c) > 0) & (sgn * (b - c) <= 0)) | ((sgn * (b - c) > 0) & (sgn * (a - c) <= 0))
+            hit = reach.any(axis=1)
+            vmin = np.minimum(np.where(m, v, inf).min(axis=1), np.where(hit, cs, inf))
+            vmax = np.maximum(np.where(m, v, -inf).max(axis=1), np.where(hit, cs, -inf))
+            omin = np.minimum(np.where(m, w, inf).min(axis=1), np.where(reach, y, inf).min(axis=1))
+            omax = np.maximum(np.where(m, w, -inf).max(axis=1), np.where(reach, y, -inf).max(axis=1))
+            ok = np.isfinite(vmin) & np.isfinite(omin)
+            ext.append(np.where(ok, np.maximum(vmax - vmin, 0.0) * np.maximum(omax - omin, 0.0), 0.0))
+        saved = area - ext[0] - ext[1]
+        k = int(np.argmax(saved))
+        if saved[k] > best[0]:
+            best = (float(saved[k]), ax, float(cs[k]))
+    return best
+
+
+def _clip(g, q):
+    """[(box, part)]: the polygon parts of g inside rectangle q, with their bounding boxes (a clip's
+    zero-area slivers along the cut are dropped). An intersection, not shapely.clip_by_rect: that lost the
+    body of a courtyard whose arcs left two vertices 2 um apart (sidstuff robot's D1)."""
+    h = g.intersection(box(*q))
+    parts = [x for x in getattr(h, "geoms", [h]) if x.geom_type == "Polygon" and x.area > 0]
+    return [(tuple(float(v) for v in x.bounds), x) for x in parts]
+
+
+def _rect_area(r):
+    return (r[2] - r[0]) * (r[3] - r[1])
+
+
+def _strip_split(g, r, ax, k=None, at=None):
+    """Polygon g (inside rectangle r) cut across axis ax into k equal strips, or at the coordinates `at`:
+    [(box, part)], one per separate part of the polygon in each strip."""
+    out = []
+    xs = np.linspace(r[ax], r[ax + 2], k + 1) if at is None else [r[ax], *at, r[ax + 2]]
+    for a, b in zip(xs[:-1], xs[1:]):
+        q = list(r)
+        q[ax], q[ax + 2] = float(a), float(b)
+        out += _clip(g, q)
+    return out
+
+
+def _best_split(g, r, room, min_gain):
+    """The split of piece g (box r) that frees the most area per added rectangle, using at most `room` more and
+    freeing at least min_gain: (area freed, children [(box, part)]) or (0, None). Two kinds: one cut at a vertex coordinate (an L, a frame,
+    a module with a tab) and k equal strips (a round or many-sided courtyard, which no single cut shrinks)."""
+    best, kids = 0.0, None
+    if room < 1:
+        return 0.0, None
+    area = _rect_area(r)
+    gain, ax, c = _best_cut(g, r)
+    if gain >= min_gain:
+        ch = []
+        for lo, hi in ((r[ax], c), (c, r[ax + 2])):
+            q = list(r)
+            q[ax], q[ax + 2] = lo, hi
+            side = _clip(g, q)
+            if side:
+                part = shapely.union_all([x for _, x in side])
+                ch.append((tuple(float(v) for v in part.bounds), part))
+        freed = area - sum(_rect_area(q) for q, _ in ch)
+        if len(ch) == 2 and freed >= min_gain:
+            best, kids = freed, ch
+    P, _ = _ring_coords(g)
+    for ax in (0, 1):
+        # strips between every vertex coordinate (a frame: its two sides and the top and bottom between them)
+        at = [float(x) for x in np.unique(P[:, ax]) if r[ax] + 1e-9 < x < r[ax + 2] - 1e-9]
+        for ch in [_strip_split(g, r, ax, at=at)] if 1 < len(at) <= room else []:
+            freed = area - sum(_rect_area(q) for q, _ in ch)
+            if 1 < len(ch) <= room + 1 and freed >= min_gain and (kids is None or
+                                                                  freed / (len(ch) - 1) > best / (len(kids) - 1)):
+                best, kids = freed, ch
+        for k in range(2, room + 2):
+            ch = _strip_split(g, r, ax, k)
+            if not 1 < len(ch) <= room + 1 or area - sum(_rect_area(q) for q, _ in ch) < min_gain:
+                continue
+            freed = area - sum(_rect_area(q) for q, _ in ch)
+            if kids is None or freed / (len(ch) - 1) > best / (len(kids) - 1):
+                best, kids = freed, ch
+    return (best, kids) if kids is not None and best > 0 else (0.0, None)
+
+
+def poly_min_cover_rects(poly, max_n, min_gain):
+    """At most max_n rectangles whose union covers a polygon with little else: best-first, the piece whose split
+    frees the most area per added rectangle is split (one cut at a vertex coordinate, or equal strips), while a
+    split frees at least min_gain of area (space smaller than any part holds none). A meander antenna's copper
+    folded into a module's courtyard (lionv3's E80 module, 861 mm2) took 2248 mm2 under four vertical strips,
+    the space beside and below the module with it; a rectangle gives itself, an L two rectangles, a frame four."""
+    if poly is None or poly.is_empty:
+        return []
+    pieces = [(tuple(float(v) for v in g.bounds), g) for g in getattr(poly, "geoms", [poly]) if g.area > 0]
+    if not pieces:
+        return []
+    cache = {}
+    while True:
+        room = max_n - len(pieces)
+        floor = max(min_gain, 1e-9)
+        if room < 1:
+            break
+        best = None
+        for idx, (r, g) in enumerate(pieces):
+            key = (r, room)
+            if key not in cache:
+                cache[key] = _best_split(g, r, room, floor)
+            freed, ch = cache[key]
+            if ch is None:
+                continue
+            score = freed / (len(ch) - 1)
+            if best is None or score > best[0]:
+                best = (score, idx, ch)
+        if best is None:
+            break
+        _, idx, ch = best
+        pieces[idx:idx + 1] = ch
+    out = [r for r, _ in pieces]
+    # four equal strips (the cover before this one) where they free more in no more pieces: slivers below
+    # min_gain at a round courtyard's corners still let a neighbour's corner in
+    x0, y0, x1, y1 = poly.bounds
+    st = poly_cover_rects(poly, max(1e-3, (x1 - x0) / 4.0))
+    if st and len(st) <= max(max_n, len(out)) and _union_area(st) < _union_area(out) - 1e-9:
+        return st
+    return out
+
+
+def _union_area(rects):
+    return shapely.union_all([box(*r) for r in rects]).area
 
 
 def poly_cover_rects(poly, step):

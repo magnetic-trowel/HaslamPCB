@@ -283,6 +283,64 @@ def test_occupancy_pieces_follow_an_l_shaped_courtyard():
     assert st_rects.count("own") == len(pieces)
 
 
+def _meander_module(x0, y0, w, h):
+    """A module's box with a meander antenna folded into its courtyard (lionv3's E80 module): the box at the
+    top left, the meander right of it and reaching below it, its lines 0.5 mm wide on a 3 mm pitch."""
+    from shapely.geometry import LineString, box as sbox
+    pts, x, top, bot = [], x0 + w + 1.0, y0 + 2.0, y0 + 2.5 * h
+    for k in range(8):
+        pts += [(x, top), (x, bot)] if k % 2 == 0 else [(x, bot), (x, top)]
+        x += 3.0
+    m = LineString([(x0 + w, y0 + h / 2), (x0 + w + 1.0, y0 + h / 2), (x0 + w + 1.0, top)] + pts).buffer(0.25)
+    return shapely.union_all([sbox(x0, y0, x0 + w, y0 + h), m])
+
+
+def test_occupancy_of_a_meander_courtyard_frees_the_space_beside_it():
+    """Regression (strayshapes, lionv3): four vertical strips over a module whose courtyard takes in its
+    meander antenna covered 2.6x the courtyard, the space below the module and above the meander with it, and
+    the placement could not be made legal. The cover is now cut where it frees the most per rectangle; it never
+    covers more than the strips did, a rectangle stays itself, an L is two rectangles, a frame four."""
+    from shapely.geometry import Polygon, box as sbox
+    from haslam.place.problem import MAX_OWN_PIECES, poly_cover_rects, poly_min_cover_rects
+
+    def area(rs):
+        return shapely.union_all([sbox(*r) for r in rs]).area
+
+    def covers(rs, g):
+        return shapely.union_all([sbox(*r) for r in rs]).buffer(1e-6).covers(g)
+    assert poly_min_cover_rects(sbox(0, 0, 4, 2), 8, 1.0) == [(0.0, 0.0, 4.0, 2.0)]
+    L = Polygon([(0, 0), (6, 0), (6, 2), (2, 2), (2, 6), (0, 6)])
+    rs = poly_min_cover_rects(L, 8, 1.0)
+    assert len(rs) == 2 and covers(rs, L) and area(rs) == L.area
+    frame = sbox(0, 0, 10, 10).difference(sbox(2, 2, 8, 8))
+    rs = poly_min_cover_rects(frame, 8, 1.0)
+    assert len(rs) == 4 and covers(rs, frame) and abs(area(rs) - frame.area) < 1e-9
+    disc = shapely.Point(0, 0).buffer(2.75)                      # a mounting hole
+    rs = poly_min_cover_rects(disc, 8, 1.0)
+    assert covers(rs, disc) and area(rs) <= area(poly_cover_rects(disc, 5.5 / 4)) + 1e-9
+    g = _meander_module(0.0, 0.0, 18.0, 12.0)
+    x0, y0, x1, y1 = g.bounds
+    rs = poly_min_cover_rects(g, MAX_OWN_PIECES, 1.0)
+    st = poly_cover_rects(g, (x1 - x0) / 4)
+    assert len(rs) <= MAX_OWN_PIECES and covers(rs, g)
+    meander = g.difference(sbox(0, 0, 18.75, 12)).bounds         # the module's box and the meander's: no more
+    assert area(rs) <= 18 * 12 + 0.75 * 0.5 + area([meander]) + 1e-6 < 0.85 * area(st)
+    u = shapely.union_all([sbox(*r) for r in rs])
+    assert not u.intersects(sbox(1, 14, 17, 29))                 # below the module, left of the meander: free
+
+    # in the problem: the part's occupancy follows it, the copper stays covered
+    b = load(FIXTURE)
+    fp = next(f for f in b.footprints if f.ref == "U1")
+    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
+    fp.courtyard = [_meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0)]
+    P = Problem.build(b)
+    p = next(q for q in P.parts if q.ref == "U1")
+    pieces = p.rots[0].own_rects
+    union = shapely.union_all([shapely.box(*r) for r in pieces])
+    assert union.buffer(1e-6).contains(fp.courtyard[0])
+    assert union.area < 0.85 * area(poly_cover_rects(fp.courtyard[0], (fp.courtyard[0].bounds[2] - cx0) / 4))
+
+
 def test_relaxing_bodies_frees_a_locked_module_too():
     """Regression (obsidian): a locked courtyard-less module (an Arduino under its shield)
     kept its whole body as an obstacle when the board was too full; relax_bodies now frees
