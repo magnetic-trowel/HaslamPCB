@@ -223,7 +223,11 @@ class Netlist:
                 net = _netname(getattr(pd, 'net', None))
                 pt = str(getattr(pd, 'pintype', '') or '')
                 k = (num, net)
-                if k in keyset:
+                if k in keyset or (not num and net):
+                    # a pad on a net without a number is no pin: the footprint's extra copper (an inductor's or a sensor's
+                    # unnumbered pads, fastino's L7 on both its nets). As pins they all were REF. on several nets, the
+                    # one token the circuit model took for both ends of L7 (its DC path cut, the cell's current
+                    # balancing nowhere)
                     continue
                 keyset.add(k)
                 pins.append(Pin(ref=key, number=num, net=net, function=str(getattr(pd, 'pinfunction', '') or ''),

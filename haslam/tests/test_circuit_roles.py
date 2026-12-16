@@ -948,3 +948,41 @@ def test_vendor_prefix_collisions_in_the_kind_table():
     assert kind('J1', 'DF13-2P-1.25DSA', 'Connector_Hirose:Hirose_DF13-02P-1.25DSA_1x02_P1.25mm_Vertical', two)[0] == 'connector'
     assert kind('D1', 'SK6812MINI', 'LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm',
                 [('1', 'V', 'VDD', ''), ('2', 'O', 'DOUT', ''), ('3', 'G', 'VSS', ''), ('4', 'I', 'DIN', '')])[1] != 'schottky'
+
+
+def test_negative_terminal_of_a_voltage_named_supply_is_its_ground():
+    # '405V-' beside '405V+' (a coil gun's 20 V -> 405 V module: VIN- on it, the LM2576's GND, every bulk capacitor):
+    # the supply's return, not a 405 V rail. A '-12V' rail and a bare 'V-' stay rails
+    parts = [fp('V2', 'HV module', 'M:hv', [('1', '20V', 'VIN+', 'power_in'), ('2', '405V-', 'VIN-', 'power_out'),
+                                             ('3', '405V+', 'VOUT+', 'power_out')]),
+             IC('U1', 'LM2576T-5', 'Package_TO_SOT_THT:TO-220-5', [('1', 'VI', '20V', 'power_in'), ('2', 'GND', '405V-', 'power_in'),
+                                                                  ('4', 'VO', 'SW', 'output'), ('5', 'FB', '5V', 'input')]),
+             C('C1', '100uF', '20V', '405V-'), C('C2', '470uF', '5V', '405V-'), C('C3', '1000uF', '405V+', '405V-'),
+             C('C4', '10uF', '+12V', 'GND'), C('C5', '10uF', '-12V', 'GND'), C('C6', '10uF', 'V-', 'GND')]
+    r = infer_roles(Netlist.from_board(board(parts)))
+    assert '405V-' in r.grounds and '405V+' not in r.grounds
+    assert not {'-12V', 'V-', '+12V'} & set(r.grounds)
+
+
+def test_unnumbered_pads_are_no_pins():
+    # an inductor's extra copper pads without a number (fastino's L7 on both its nets) were all one token 'L7.'
+    from haslam.board.model import Pad
+    l7 = L('L7', '3.3uH', 'LX', '+3V3')
+    for net in ('LX', '+3V3', '+3V3'):
+        l7.pads.append(Pad(number='', net=net, kind='smd', shape='rect', size=(1.0, 1.0), lx=0.0, ly=0.0, lrot=0.0,
+                           x=0.0, y=0.0, pinfunction='', pintype=''))
+    nl = Netlist.from_board(board([l7, C('C1', '10uF', '+3V3', 'GND')]))
+    assert sorted((p.number, p.net) for p in nl.parts['L7'].pins) == [('1', 'LX'), ('2', '+3V3')]
+    assert nl.two_nets(nl.parts['L7']) == ('+3V3', 'LX')
+
+
+def test_a_transistor_base_on_a_node_is_no_half_bridge_leg():
+    # a phototransistor (collector on the node, emitter on ground) pulling the base of an emitter follower that a
+    # switching regulator's rail feeds: the follower's base only drives from the node; no half-bridge midpoint
+    def bjt(ref, b, c, e, lib='Package_TO_SOT_SMD:SOT-23'):
+        return fp(ref, '2N2222', lib, [('1', c, 'C', 'passive'), ('2', b, 'B', 'input'), ('3', e, 'E', 'passive')])
+    parts = [fp('Q4', 'PT334', 'Package_TO_SOT_SMD:TO-252-2', [('1', 'NODE', 'C', 'passive'), ('2', 'GND', 'E', 'passive')]),
+             bjt('Q2', 'NODE', '5V', 'OUT', lib='Package_TO_SOT_SMD:TO-252-2'), R('R9', '1k2', '5V', 'NODE'),
+             C('C1', '470uF', '5V', 'GND'), C('C2', '100nF', '5V', 'GND'), C('C3', '100nF', 'OUT', 'GND')]
+    r = infer_roles(Netlist.from_board(board(parts)))
+    assert 'NODE' not in r.switch_nodes
