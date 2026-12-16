@@ -5,7 +5,7 @@
 Scope: build and qualify a geometry-native electrothermal optimizer for a synchronous buck, from an exact reference to measured board selection. Existing converter estimates live in [converter currents](../../topics/physics/converter-currents.md).
 Keys: buck inverse design, buck reference orbit, physical ports, buck validation coupons, feasible frontier, geometry-native PEEC, buck engine milestones
 
-2026-12-15 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. M8 has not started.
+2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. Physical measurements remain open.
 
 ## First deliverable and boundaries
 
@@ -1013,6 +1013,16 @@ Design coupons during M1 and capture measurement plans before inspecting predict
 | Ranking | Report pair counts, confidence intervals and reversals outside measurement uncertainty. A single winner pair cannot establish population accuracy |
 
 Compare a human layout, current main and generated alternatives under the same constraints. Include real component spread and multiple specimens. Separate calibration data from blind runs. Record failure causes and repeat on new holdouts after recalibration. Numerical convergence alone grants no hardware qualification.
+
+### M8a. Passive coupon preparation
+
+Run `python -B coupons8.py M8a-passive` from the buck research directory with the M7 KiCad environment and a fresh destination. The [generator](../../../tools/research/buck/coupons8.py) saves and reopens each board, checks DRC, verifies filled plane area and imports the signed loop into the field mesh without calculating electrical predictions. Use the resulting ZIP for review. Preserve the exact board files because regenerating KiCad IDs can change their hashes.
+
+The [bench protocol](../../../tools/research/buck/protocol.md) reserves straight and solid-plane controls for calibration. Four new holdouts vary rotation, return separation, a via pair and an angled copper notch. The six saved boards passed DRC and mesh import. Three specimens per geometry and measurements of loop DC resistance and series inductance at 1 and 10 MHz give 54 planned records. These counts and frequencies are initial experiment choices. Review the actual stack, fixture, contact model, excitation and uncertainty budget before freezing predictions.
+
+The [comparison tool](../../../tools/research/buck/bench8.py) separates calibration and blind CSVs and hashes the evaluator, board manifest, protocol, model and predictions. Store the commitment independently before revealing captures. Synthetic tests exercise current reversal, conversion from reactance, 5% interval decisions, missing and duplicate rows and changed evidence. No bench readings have been collected. DRC and a passing parser test do not authorize fabrication or qualify a model.
+
+Remaining work includes capacitance and mutual controls, mounted banks and loaded transfer, independent complete converter holdouts, human and main baselines, component lots and uncertainty-aware ranking. M7.5 layouts already have visible predictions and can only serve as known comparisons.
 
 ## M9. Adoption and experiment protocol
 
