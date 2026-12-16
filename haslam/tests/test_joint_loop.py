@@ -315,7 +315,8 @@ def test_cli_first_route_keeps_the_last_mile_unless_set_off(tmp_path, monkeypatc
 
     monkeypatch.setattr(S, "HaslamStages", Stub)
     monkeypatch.setattr(L, "JointLoop", Loop)
-    base = ["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10"]
+    base = ["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10",
+            "--set", "stage_modules=0"]                   # no stage search: the stubs have no board
     cli.main(base)
     assert "first_last_mile" not in seen["sopts"]          # the bridge's default (last mile on), loop or not
     cli.main(base + ["--max-iters", "0"])

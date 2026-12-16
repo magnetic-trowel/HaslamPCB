@@ -83,13 +83,11 @@ STAGE_KEYS = frozenset({
     "keep_input_locks",   # routing the task input has locked stays locked through every route (a held layout's copper,
                           # haslam.module); off: after each route all locked routing but critical copper is unlocked
     "portfolio_routers", "portfolio_first_s", "portfolio_growth",
-    # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; all off unless stage_modules is set)
+    # power-stage synthesis in the pipeline (M3, haslam.stage.integrate; on by default: STAGE_DEFAULTS)
     "stage_modules",      # folder of stage modules (*.module.json, or <board id>/*.module.json): rigid macros, held copper;
                           # "auto": the run builds the board's menu itself (haslam.stage.menu, a budget of its own)
     "stage_menu_trials",  # stage_modules=auto: the stage search's trials per cell (default 16)
     "stage_menu_seed",    # stage_modules=auto: the stage search's own seed (default 0; not the run's: one menu a board)
-    "stage_builder",      # stage_modules=auto: "search" (default; haslam.stage.menu) or "synth" (haslam.stage.build's
-                          # synthesis, as haslam.elastic's): what fills the stage set the run holds from
     "stage_soft_price",   # 1: the grid router pays for cutting the stages' soft spreading copper (copper_value)
     "stage_port_rounds",  # PST9 port rounds after round 0 (a compute bound; the rounds share the route's budget)
     "stage_rank",         # "tiebreak" (default) or "pst5": the key that picks the best port round
@@ -108,6 +106,16 @@ STAGE_KEYS = frozenset({
     "drc_timeout",
 })
 
+
+# The run holds the board's power stages by default: the stage search's modules (stage_modules=auto, haslam.stage.menu)
+# held as rigid macros with their copper, the router paying for cutting their soft copper, the feed copper's width one
+# of the stage's freedoms, the pour outside the hot loop soft, and the pick weighing the routing a stage displaces
+# against its watts. j101-staged-builder (43 boards x 3 seeds, paired with the staged pipeline without stages):
+# physics_total x0.898 [0.843, 0.951], 127 clean runs against 125, DRC errors 0 against 2, at 3.45x the CPU (the
+# search has a budget of its own, menu.need_s). --set stage_modules=0 runs without stages; a --set of any of these
+# keys replaces its default.
+STAGE_DEFAULTS = {"stage_modules": "auto", "stage_soft_price": 1, "stage_feed_copper": 1, "stage_soft_out": 1,
+                  "stage_pick_axes": "W,displaced"}
 
 class DeliverDefault(Exception):
     """A stage run that must deliver the default flow's own result instead (no stage is held): haslam.joint.cli then

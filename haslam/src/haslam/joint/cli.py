@@ -19,6 +19,8 @@ goes to --report FILE; progress goes to stderr. As a haslambench method:
 `--max-iters 0 --no-modules` is the staged baseline (haslam place, then the bridge, then the finishing stage in the
 time left; `--no-finish` stops after the bridge, as the staged baseline did before budget-alloc-a2);
 `--start PLACED` starts from a placed board instead of running the placer.
+The run holds the board's power stages by default (stages.STAGE_DEFAULTS: the stage search's modules,
+stage_modules=auto, built before the run's clock starts); `--set stage_modules=0` runs without them.
 `--physics-fidelity exact` makes the routed physics (recheck, board_physics, and so the
 accept rule's module values) PEEC (haslam.physics.exact); `multi` uses closed forms to search
 and PEEC on each decision's top K and on finished boards; the default `fast` changes nothing.
@@ -76,25 +78,19 @@ def run(a):
         # the stage-module menu built here (haslam.stage.menu) with a budget of its own (menu.need_s, fitted on searches
         # that ran to their end): the run's stages keep their whole --time, so the run's total is the menu's time
         # plus --time, and the run's wall limits start after the menu (main)
-        # The stages come from haslam.stage.build's StageSet, written in the bridge's module format
-        # (build.write_modules). stage_builder picks what fills the set: "search" (default) the per-cell stage
-        # search (haslam.stage.menu), "synth" the stage synthesis haslam.elastic uses (build.build, the same cache).
+        # The stages come from haslam.stage.build's StageSet (the stage search's menu, from_menu), written in the
+        # bridge's module format (build.write_modules). The stage synthesis haslam.elastic uses (build.build) was the
+        # other source compared here: the search dominated it (j101-staged-builder: physics_total x1.078 [1.013,
+        # 1.143] and 10 fewer clean runs for the synthesis, 129 paired runs), so the run uses the search alone.
         from haslam import budget as B
         from haslam.stage import build as SB
-        builder = str(q.get("stage_builder") or "search")
+        from haslam.stage import menu as SM
         seed = int(q.get("stage_menu_seed") or 0)
-        if builder == "synth":
-            built, stage_menu = SB.build(a.input, seed=seed, deadline_s=SB.need_s(a.input), log=_log)
-        elif builder == "search":
-            from haslam.stage import menu as SM
-            root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=seed,
-                                        trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input),
-                                        log=_log)
-            built = SB.from_menu(root, a.input)
-        else:
-            raise SystemExit(f"stage_builder={builder!r}: use search or synth")
+        root, stage_menu = SM.build(a.input, wd / "stage_menu", seed=seed,
+                                    trials=int(q.get("stage_menu_trials") or 16), budget_s=SM.need_s(a.input), log=_log)
+        built = SB.from_menu(root, a.input)
         files, skipped = SB.write_modules(built, wd / SB.SET_DIR, source_board=a.input, log=_log)
-        stage_menu = dict(stage_menu, builder=builder, variants=len(files), not_written=skipped,
+        stage_menu = dict(stage_menu, variants=len(files), not_written=skipped,
                           failed=built.failed)
         for why in [f"{n}: not written ({w})" for n, w in skipped] + [f"failed: {f}" for f in built.failed]:
             _log(f"stages: {why}"[:400])
@@ -252,13 +248,14 @@ def default_settings(run):
 
 
 def default_argv(argv, output, alt_out, alt_rep, alt_wd):
-    """The run's own arguments as the default flow's: every --set of a stage_ option or of power_pull left out, the
-    output, report and work directory replaced. None when `output` is not among them."""
+    """The run's own arguments as the default flow's (the flow without stages): every --set of a stage_ option or of
+    power_pull left out and stage_modules=0 set, the output, report and work directory replaced. None when `output` is
+    not among them."""
     args, i, seen_out = [], 0, False
     while i < len(argv):
         t = argv[i]
         if t == "--set" and i + 1 < len(argv):
-            k = argv[i + 1].split("=", 1)[0].strip()
+            k = argv[i + 1].split("=", 1)[0].strip().rsplit(".", 1)[-1]
             if not (k.startswith("stage_") or k == "power_pull"):
                 args += [t, argv[i + 1]]
             i += 2
@@ -277,7 +274,8 @@ def default_argv(argv, output, alt_out, alt_rep, alt_wd):
         i += 1
     if not seen_out:
         return None
-    return args + ["--report", str(alt_rep), "--workdir", str(alt_wd), "--keep"]
+    # the run holds stages by default (stages.STAGE_DEFAULTS): the flow without them says so
+    return args + ["--set", "stage_modules=0", "--report", str(alt_rep), "--workdir", str(alt_wd), "--keep"]
 
 
 def cleaner(default_check, held_check):
@@ -388,6 +386,14 @@ def _run_budget(a):
         return t
 
 
+def with_stage_defaults(sets):
+    """`sets` (--set KEY=VALUE pairs) with the run's stage defaults (stages.STAGE_DEFAULTS) put first for every key
+    they do not set, so a --set of the same key wins."""
+    from .stages import STAGE_DEFAULTS
+    given = {str(kv).partition("=")[0].rsplit(".", 1)[-1].strip() for kv in sets or ()}
+    return [f"{k}={v}" for k, v in STAGE_DEFAULTS.items() if k not in given] + list(sets or ())
+
+
 def _menu_auto(sets):
     """--set stage_modules=auto among `sets` (the menu is built before the run's clock starts)."""
     for kv in sets or ():
@@ -430,6 +436,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     import sys as _sys
     a.argv = list(argv) if argv is not None else list(_sys.argv[1:])
+    a.set = with_stage_defaults(a.set)
     if getattr(a, "time", None) and not _menu_auto(a.set):
         _start_run(_run_budget(a))      # with stage_modules=auto: after the menu (run)
     EX.configure(a.physics_fidelity, a.physics_k)

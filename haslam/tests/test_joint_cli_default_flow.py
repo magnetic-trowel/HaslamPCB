@@ -11,7 +11,7 @@ def test_default_argv_drops_stage_settings_and_redirects_output():
             "stage_feed_copper=1", "--set", "power_pull=i2r", "--set", "connector_edge=1"]
     got = cli.default_argv(argv, "out.kicad_pcb", "o.default.kicad_pcb", "o.default.report.json", "work/default_flow")
     assert got == ["run", "in.kicad_pcb", "o.default.kicad_pcb", "--seed", "1", "--time", "900", "--max-iters", "0",
-                   "--no-modules", "--set", "connector_edge=1", "--report", "o.default.report.json", "--workdir",
+                   "--no-modules", "--set", "connector_edge=1", "--set", "stage_modules=0", "--report", "o.default.report.json", "--workdir",
                    "work/default_flow", "--keep"]
     assert cli.default_argv(["run", "a", "b"], "elsewhere", "x", "y", "z") is None
 

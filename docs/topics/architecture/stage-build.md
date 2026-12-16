@@ -8,7 +8,7 @@ holds. Not here: how elastic places and picks the variants -> [stage integration
 synthesis search itself -> [stage exploration](stage-exploration.md); proposal interleaving (`haslam.stage.builder`,
 a different module) -> [stage builder](stage-builder.md).
 Keys: haslam.stage.build, StageSet, Stage, Variant, build, from_menu, to_elastic, to_module, write_modules, vector,
-need_s, cache_key, stage_modules=auto, stage_builder, HASLAM_STAGE_SRC, HASLAM_STAGE_CACHE, HASLAM_STAGE_SYNTH_S,
+need_s, cache_key, stage_modules=auto, STAGE_DEFAULTS, HASLAM_STAGE_SRC, HASLAM_STAGE_CACHE, HASLAM_STAGE_SYNTH_S,
 test_stage_build.py
 
 ## One set, two formats
@@ -21,10 +21,21 @@ board --build()--> StageSet --to_elastic()--> elastic stage spec (haslam.module/
 | caller | how it fills the set | what it writes |
 |---|---|---|
 | `haslam.elastic --stages auto` (`elastic.stages.synthesize`) | `build` | `to_elastic` per stage; `stages.pick` probes the variants in the board |
-| `haslam.joint.cli run --set stage_modules=auto` | `stage_builder=search` (default): `stage.menu.build`, then `from_menu`; `stage_builder=synth`: `build` | `write_modules` into `<work>/stage_modules`, then the run holds that folder |
+| `haslam.joint.cli run` (default `stage_modules=auto`) | `stage.menu.build`, then `from_menu` | `write_modules` into `<work>/stage_set`, then the run holds that folder |
 
-`stage_builder` is temporary: it selects the set's source for the comparison of the two; the losing source is
-removed when it is decided.
+`haslam.joint.cli` holds the board's stages by default (`joint.stages.STAGE_DEFAULTS`: `stage_modules=auto` with
+`stage_soft_price`, `stage_feed_copper`, `stage_soft_out` and `stage_pick_axes=W,displaced`; `--set stage_modules=0`
+runs without stages). j101-staged-builder compared, on 43 boards x 3 seeds paired, the staged pipeline without stages
+(a), with the stage search's modules (b) and with `build`'s synthesis as the set's source (c):
+
+| pair | clean runs | physics_total GM ratio | CPU GM ratio | Pareto |
+|---|---|---|---|---|
+| b vs a | 127 / 125 | 0.898 [0.843, 0.951] | 3.45 | b dominates |
+| c vs b | 117 / 127 | 1.078 [1.013, 1.143] | 1.17 | b dominates |
+
+So the run fills its set from the search alone. The synthesis keeps serving `haslam.elastic`; on haslam.joint it
+dropped whole stages where every layout it made failed one of its hard screens (the DC screen's 10 K rise, a port
+left unconnected after its lanes were reserved), which the search's menu did not.
 
 ## build
 

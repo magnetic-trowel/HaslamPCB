@@ -223,3 +223,24 @@ def test_search_cli_cannot_upgrade_fabrication(search):
     with pytest.raises(SystemExit) as error:
         S.main([str(out)] + ARGS)
     assert error.value.code == 2
+
+
+def test_the_run_holds_stages_unless_a_set_replaces_the_default():
+    from haslam.joint.cli import with_stage_defaults
+    from haslam.joint.stages import STAGE_DEFAULTS
+    on = with_stage_defaults(None)
+    assert _menu_from(on) == "auto" and len(on) == len(STAGE_DEFAULTS)
+    off = with_stage_defaults(["stages.stage_modules=0", "seed=3"])
+    assert _menu_from(off) == "0" and off[-2:] == ["stages.stage_modules=0", "seed=3"]
+    assert "stage_pick_axes=W,displaced" in off            # the other defaults stay
+    from haslam import settings as S
+    S.parse(with_stage_defaults(["stage_pick_axes=W"]))     # every default is a key the settings accept
+
+
+def _menu_from(sets):
+    last = None
+    for kv in sets:
+        k, _, v = kv.partition("=")
+        if k.rsplit(".", 1)[-1] == "stage_modules":
+            last = v
+    return last
