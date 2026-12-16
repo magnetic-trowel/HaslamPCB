@@ -48,11 +48,16 @@ def netlist(b,x,field,step,ac=None):
         pos += 2*n-2
         lines = []
         names = []
+        mount = bank.field
+        l = [p.L+p.mount_L for p in bank.parts]
+        if mount is not None:
+            l += np.diag(mount.L)
         for j,p in enumerate(bank.parts):
             name = f"d{side}x{j}"
             names.append(name)
             cn = ('bank' if not side else 'cap') if not j else name+'c'
-            lines += [f"L{name} {node} {name} {p.L+p.mount_L} ic={amps[j]}",
+            mid = name+'m' if mount is not None else name
+            lines += [f"L{name} {node} {mid} {l[j]} ic={amps[j]}",
                       f"R{name} {name} {name}r {p.R+p.mount_R}"]
             vectors.append(f"i(L{name})")
             start = name+'r'
@@ -73,8 +78,24 @@ def netlist(b,x,field,step,ac=None):
                 if not j:
                     lines.append(f"V{name} {cn} {'bank' if not side else 'cap'} 0")
             lines.append(f"C{name} {cn} 0 {p.C} ic={volts[j]}")
-        for k,(i,j,M) in enumerate(bank.mutual):
-            l = [p.L+p.mount_L for p in bank.parts]
+        mutual = bank.mutual
+        if mount is not None:
+            mutual = [(i,j,mount.L[i,j]) for i in range(n) for j in range(i)]
+            # Each relaxation is a driven parallel 1 ohm / tau henry pair.
+            def drive(coeff):
+                return [f"({a})*i(L{name})" for a,name in zip(coeff,names)]
+            modes = []
+            for k,(tau,g) in enumerate(zip(mount.tau,mount.g)):
+                tag = f"e{side}x{k}"
+                modes.append(tag)
+                lines += [f"B{tag} 0 {tag} I="+"+".join(drive(g)),
+                          f"R{tag} {tag} 0 1",f"L{tag} {tag} 0 {tau} ic={x[pos]}"]
+                pos += 1
+            for j,name in enumerate(names):
+                terms = drive(mount.R[j])+[f"({a})*v({tag})" for a,tag in zip(mount.g[:,j],modes)]
+                lines.append(f"B{name} {name}m {name} V="+"\n+ +".join(terms))
+                vectors.append(f"v({name}m,{name})")
+        for k,(i,j,M) in enumerate(mutual):
             lines.append(f"K{side}x{k} L{names[i]} L{names[j]} {M/np.sqrt(l[i]*l[j])}")
         if ac==side:
             currents = " ".join(f"i(L{name})" for name in names)
@@ -98,6 +119,7 @@ def resonance(b,x,field):
         f = w[0]
         if len(f)!=1001 or not np.isclose(f[-1],1e9):
             raise ArithmeticError("incomplete AC sweep")
+        f[-1] = 1e9  # ngspice's logarithmic stepping can overshoot by ulps
         z,i = bank.response(f)
         ref = w[1::2].T+1j*w[2::2].T
         delta = np.max(abs(np.column_stack((z,i))/ref-1))
@@ -114,8 +136,10 @@ def control(b,x,field,step):
         return np.trapezoid(v*v,t)/(t[-1]-t[0])
     rms,watts = [],[]
     pos = 16
+    traces = []
     for bank in b.networks:
         for part in bank.parts:
+            traces.append(w[pos])
             i2 = ms(w[pos])
             pos += 1
             rms.append(np.sqrt(i2))
@@ -124,16 +148,15 @@ def control(b,x,field,step):
                 loss += ms(w[pos])/r
                 pos += 1
             watts.extend((loss,part.mount_R*i2))
+        if bank.field is not None:
+            n = len(bank.parts)
+            power = np.sum(w[pos:pos+n]*traces[-n:],axis=0)
+            watts[1-2*n] = np.trapezoid(power,t)/(t[-1]-t[0])
+            pos += n
     supply = b.vin*w[1]+(w[11]*(w[11]-w[9])+w[12]*(w[12]-w[10]))/b.rg
     loss = np.trapezoid(supply-b.load*w[8],t)/(t[-1]-t[0])
     pick = w[4]/b.term
     copper = b.loops.rb*ms(w[3])+b.loops.rv*ms(pick)
     copper += np.trapezoid(w[-2]*w[3]+w[-1]*pick,t)/(t[-1]-t[0])
     metrics = np.r_[loss,np.ptp(w[4]),max(w[6]),np.ptp(w[8]),min(w[7]),max(w[7]),rms,watts,copper]
-    pos = 16
-    traces = []
-    for bank in b.networks:
-        for part in bank.parts:
-            traces.append(w[pos])
-            pos += 1+len(part.rl)+len(part.rc)
     return metrics,t,np.array([*traces,w[8]])

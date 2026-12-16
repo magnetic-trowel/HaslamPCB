@@ -106,6 +106,8 @@ def questions(study):
         yield ask('capacitor_paths','integration','resonance, sharing and mounting loss',
                   'Supply one series feed plus return path per capacitor, excluding copper already modeled. '
                   'Give one optional signed mutual per row with a different reference in the same bank. '
+                  'For PCB extraction provide refilled KiCad copper with a stackup, J1/J2 bus pairs '
+                  'and zero mount R, L and mutual in this table. '
                   'Use none and zero for no mutual. Supply terminal sweeps without lands.',
                   'ref_text part_text tolerance_fraction mount_ohm mount_H coupled_ref_text mutual_H',
                   ['C1','C2','C3','C6','C7'])

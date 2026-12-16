@@ -29,7 +29,13 @@ def error(trial,ref):
     return np.r_[d[:6],max(d[6:11]),max(d[11:-1]),d[-1]]
 
 
-def spice(engine,layout,vin):
+def shared(values):
+    # Replay reserves one mount slot per device. The thermal ledger
+    # instead has one shared mount entry after each bank's internal watts.
+    return values[[*range(11),11,13,15,12,17,19,18,21]]
+
+
+def spice(engine,layout,vin,*,return_reference=False):
     row,x,c,b = engine.evaluate(layout,'final',vin)
     values,record = replay(b,x,c.model,LEVELS['final'].step_ns)
     resonance(b,x,c.model)
@@ -37,6 +43,8 @@ def spice(engine,layout,vin):
     start = perf_counter()
     fine,t,w = control(b,x,c.model,.05)
     seconds = perf_counter()-start
+    if all(bank.field is not None for bank in b.networks):
+        values,coarse,fine = map(shared,(values,coarse,fine))
     dt,tmid,out = record[:,-1].T
     traces = np.vstack((record[:,:-1,0].T,out))
     ref = np.stack([np.interp(tmid,t,y) for y in w])
@@ -47,7 +55,7 @@ def spice(engine,layout,vin):
     if not (max(error(values,fine))<.003 and max(error(coarse,fine))<.003 and
             max(wave)<.005):
         raise ArithmeticError("ngspice discrepancy")
-    return values
+    return fine if return_reference else values
 
 
 def qualify(path=None):

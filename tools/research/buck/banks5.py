@@ -32,15 +32,18 @@ class Branch:
 class Bank:
     parts: tuple
     mutual: tuple = ()  # (index, index, signed mount mutual inductance in H)
+    field: object = None  # optional signed mounting multiport in branch order
 
     def response(self,hz):
         """Complex port impedance and per-ampere branch currents at positive Hz."""
         f = np.asarray(hz,float)
         if f.ndim!=1 or not len(f) or not np.isfinite(f).all() or np.any(f<=0):
             raise ValueError("invalid frequencies")
-        paths,L,_ = self.matrices()
+        paths,L,_,_,_ = self.matrices()
         s = 2j*np.pi*f
         z = s[:,None,None]*(L*1e-9)
+        if self.field is not None:
+            z += self.field.impedance(f)-s[:,None,None]*self.field.L
         for j,p in enumerate(self.parts):
             z[:,j,j] += p.R+p.mount_R+1/(s*p.C)
             for t,r in p.rl:
@@ -62,11 +65,24 @@ class Bank:
         if self.mutual and np.linalg.eigvalsh(mount).min()<0:
             raise ValueError("indefinite mount")
         L = mount+np.diag([p.L for p in self.parts])
+        R = np.zeros_like(L)
+        g = np.zeros((0,len(L)))
+        if self.field is not None:
+            if self.mutual or any(p.mount_R or p.mount_L for p in self.parts):
+                raise ValueError("mount already extracted")
+            if self.field.R.shape!=L.shape or self.field.band<1e9:
+                raise ValueError("wrong mount port count or band")
+            R = self.field.R
+            np.linalg.cholesky(R)
+            L += self.field.L
+            g = np.ascontiguousarray(self.field.g)
         np.linalg.cholesky(L)
         paths = np.array([[p.C*1e9,p.R,p.mount_R] for p in self.parts])
         cells = [(k,t*1e9,r,hp) for k,p in enumerate(self.parts)
                  for hp,terms in ((1,p.rl),(0,p.rc)) for t,r in terms]
-        return paths,L*1e9,np.array(cells,float).reshape(-1,4)
+        if self.field is not None:
+            cells.extend((-1,t*1e9,1.,1) for t in self.field.tau)
+        return paths,L*1e9,np.array(cells,float).reshape(-1,4),R,g
 
 
 def fitted(ref,fit,bias_V,temperature_C,*,mount_R=0.,mount_L=0.):
@@ -102,7 +118,7 @@ def example(skew=1.):
 
 def initial(pair,vin,vout):
     result = []
-    for (paths,_,cells),v in zip(pair,(vin,vout)):
+    for (paths,_,cells,_,_),v in zip(pair,(vin,vout)):
         n = len(paths)-1
         result.extend([v]*n+[0.]*(n+len(cells)))
     return np.array(result)
@@ -110,7 +126,7 @@ def initial(pair,vin,vout):
 
 @njit(cache=True)
 def unpack(bank,x,first,total):
-    paths,L,cells = bank
+    paths,L,cells,_,_ = bank
     n = len(paths)
     state = np.zeros(2*n+len(cells))
     state[0] = first
@@ -123,15 +139,21 @@ def unpack(bank,x,first,total):
 @njit(cache=True)
 def companion(bank,a):
     # Eliminate all branch currents at the midpoint subject to sum(i)=I.
-    paths,L,cells = bank
-    z = L/a
+    paths,L,cells,R,g = bank
+    z = L/a+R
     for k in range(len(paths)):
         z[k,k] += paths[k,1]+paths[k,2]+a/paths[k,0]
     alpha = np.empty(len(cells))
     for j in range(len(cells)):
         k,t,r,hp = cells[j]
         alpha[j] = t/(t+a)
-        z[int(k),int(k)] += r*(alpha[j] if hp else 1-alpha[j])
+        if k>=0:
+            z[int(k),int(k)] += r*(alpha[j] if hp else 1-alpha[j])
+        else:
+            m = j-len(cells)+len(g)
+            for u in range(len(paths)):
+                for v in range(len(paths)):
+                    z[u,v] += alpha[j]*g[m,u]*g[m,v]
     inv = np.linalg.inv(z)
     weights = inv.sum(axis=1)
     u = 1/weights.sum()
@@ -141,7 +163,7 @@ def companion(bank,a):
 
 @njit(cache=True)
 def history(bank,comp,state,scratch):
-    paths,L,cells = bank
+    paths,L,cells,_,g = bank
     u,w,P,alpha,H = comp
     n = len(paths)
     for k in range(n):
@@ -151,7 +173,13 @@ def history(bank,comp,state,scratch):
         scratch[k] = v
     for j in range(len(cells)):
         k,t,r,hp = cells[j]
-        scratch[int(k)] += (1-2*hp)*r*alpha[j]*state[2*n+j]
+        term = (1-2*hp)*r*alpha[j]*state[2*n+j]
+        if k>=0:
+            scratch[int(k)] += term
+        else:
+            m = j-len(cells)+len(g)
+            for u in range(n):
+                scratch[u] += term*g[m,u]
     result = 0.
     for k in range(n):
         result += w[k]*scratch[k]
@@ -160,7 +188,7 @@ def history(bank,comp,state,scratch):
 
 @njit(cache=True)
 def advance(bank,comp,state,scratch,currents,total,a,record,row,offset):
-    paths,L,cells = bank
+    paths,L,cells,R,g = bank
     u,w,P,alpha,H = comp
     n = len(paths)
     watts = 0.
@@ -176,15 +204,32 @@ def advance(bank,comp,state,scratch,currents,total,a,record,row,offset):
             record[row,offset+k,0] = current
             record[row,offset+k,1] = paths[k,1]*current**2
             record[row,offset+k,2] = paths[k,2]*current**2
+    shared = 0.
+    if R[0,0]>0:
+        for k in range(n):
+            for j in range(n):
+                shared += currents[k]*R[k,j]*currents[j]
     for j in range(len(cells)):
         index,t,r,hp = cells[j]
         k = int(index)
-        current = currents[k]
+        if k>=0:
+            current = currents[k]
+        else:
+            m = j-len(cells)+len(g)
+            current = 0.
+            for u in range(n):
+                current += g[m,u]*currents[u]
         low = state[2*n+j]
         high = alpha[j]*(current-low)
         state[2*n+j] += 2*a*high/t
         loss = r*(high if hp else current-high)**2
-        watts += loss
-        if record is not None:
-            record[row,offset+k,1] += loss
-    return watts
+        if k<0:
+            shared += loss
+        else:
+            watts += loss
+            if record is not None:
+                record[row,offset+k,1] += loss
+    if record is not None:
+        # First mount slot holds the whole bank for a shared field.
+        record[row,offset,2] += shared
+    return watts+shared

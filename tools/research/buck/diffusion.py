@@ -6,6 +6,7 @@ The constraints map branch currents to injected currents. Null-space modes
 describe eddies, including opposite currents on different copper faces.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import numpy as np
 from scipy import linalg
 from scipy.special import erfc
@@ -150,6 +151,11 @@ def gaussian(edges,other,t):
     return np.where(small,approx,result)
 
 
+@lru_cache(maxsize=8)
+def quadrature(points):
+    return np.polynomial.legendre.leggauss(points)
+
+
 def bars(parts,length,pattern,ny,nz,*,band,grant,graded=True,eps_r=1.,points=160,
          assembly=False):
     """Finite parallel prisms with full end electrodes in a common local frame.
@@ -184,15 +190,21 @@ def bars(parts,length,pattern,ny,nz,*,band,grant,graded=True,eps_r=1.,points=160
     # 1/r = 2/sqrt(pi) integral exp(-t² r²) dt. Integrate on log t.
     smallest = min(np.diff(e).min() for pair in axes for e in pair)
     lo,hi = np.log(1e-10/extent),np.log(1e5/smallest)
-    u,w = np.polynomial.legendre.leggauss(points)
+    u,w = quadrature(points)
     t = np.exp(lo+(u+1)*(hi-lo)*.5)
     weight = 1e-7*length**2*(hi-lo)/np.sqrt(np.pi)*t*w
     weight *= gaussian(np.array([0.,length]),np.array([0.,length]),t).ravel()
     L = np.empty((n,n))
+    integrate = gaussian
+    if assembly:
+        try:
+            from fast_gauss5 import integrate
+        except ImportError:
+            pass
     for i,(y,z) in enumerate(axes):
         for j,(a,b) in enumerate(axes[:i+1]):
-            gy = gaussian(y,a,t).reshape(ny**2,-1)
-            gz = gaussian(z,b,t).reshape(nz**2,-1)
+            gy = integrate(y,a,t).reshape(ny**2,-1)
+            gz = integrate(z,b,t).reshape(nz**2,-1)
             block = ((gy*weight) @ gz.T).reshape(ny,ny,nz,nz).transpose(0,2,1,3)
             ix,jx = slice(i*ny*nz,(i+1)*ny*nz),slice(j*ny*nz,(j+1)*ny*nz)
             L[ix,jx] = block.reshape(ny*nz,ny*nz)

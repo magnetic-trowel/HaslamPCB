@@ -637,7 +637,7 @@ The [full reference](../../../tools/research/buck/full_banks5.py) uses 32 × 16 
 
 The [qualification](../../../tools/research/buck/qualify_banks5.py) crosses five specific line, copper and mounting combinations. Use tight at 11 V, nominal at 13 V and offset at 15 V with C2 mount inductance multipliers 0.6, 1 and 2. Hold out wide at 15 V and long at 11 V with multipliers 0.35 and 3. Fixed IC, winding and bank temperatures are 80, 70 and 65 °C respectively. At 13 V the nominal input branch currents are approximately 0.418, 0.392 and 0.314 A RMS. A small bypass can carry appreciable high-frequency current. Never add these RMS magnitudes as if the currents were in phase.
 
-#### M5 bank numerical evidence
+#### M5 bank numerical evidence before screen acceleration
 
 The previous 6 × 3 field screen missed the branch loss target by a wide margin on the tight pair (3.44% error). The 8 × 4 trial still missed at 1.02%. Use 10 × 5 with 140 quadrature points, seven shifts and 0.4 ns maximum step for swept banks. Keep the original M4.5 screen for the equivalent circuit. The refinement and final settings are unchanged. Require under 1% relative error on each of 22 metrics in every case and on repeated evaluations.
 
@@ -651,7 +651,34 @@ Across tiers, maximum total loss error was 0.0054%, SW peak 0.0063%, ripple 0.00
 
 The largest relative final-tier discrepancy against matched transient ngspice was 0.0123% for the scalar metrics. Maximum waveform RMS error was 0.0612% of reference branch RMS current or output peak-to-peak ripple. Halving the SPICE step changed individual metrics by at most 0.0408%. The fine SPICE period took 2.70–3.32 s with output and trace processing. In the AC comparison the maximum complex relative discrepancy was below 2.3e-11. In the nominal synthetic input bank a pronounced antiresonance occurs around 14.45 MHz. The bypass current reaches 3.44 A per ampere of AC test drive near 14.62 MHz as the parallel currents partially cancel. This is an AC transfer ratio, not the buck's operating RMS current.
 
-M5 remains open for measured operating-point sweeps, real mounting extraction and separate thermal contacts, magnetic and switching loss calibration, tolerance and hardware checks.
+#### M5 routed mounting paths and faster screening
+
+Run `python -B qualify_mount5.py` from `tools/research/buck` with the dependencies above, Haslam on the Python path and ngspice configured. The [audit](../../../tools/research/buck/qualify_mount5.py) rebuilds its controls and fails on discrepancies. Run the previous bank qualification as well to check the lumped fallback.
+
+**Geometry contract.** The [extractor](../../../tools/research/buck/mount5.py) reads an explicitly stacked, refilled KiCad PCB. Define a bus supply and return land and ordered capacitor pad pairs. Each drive runs from the supply land to the positive capacitor terminal and back from the negative terminal to the return land. Use `extract(path, bus, refs, ...)` once per bank and pass `Mounted(terminal_provider, mounts)` to `Switching`. The snapshot retains the PCB digest and reduced port spectra. Rebuild it after a copper, port, stack or extraction setting change. Dispose of the dense audit models after construction in a design loop.
+
+For the reviewed workflow, pass `--mount-board banks5.kicad_pcb` to `review5.py` with reviewed terminal sweeps. J1 and J2 pins 1 and 2 are the input and output bus pairs. C1/C2/C3 and C6/C7 use pins 1 and 2 in matching polarity. Set lumped mounting R, L and mutual to zero and coupled references to none. The report includes the board SHA-256. Custom land names, insulating cut windows and contact inset are available through the Python API. Refill before saving. The reader cannot detect a stale saved fill.
+
+The mesher uses track and arc outlines, lands, filled polygons and via shells. Default controls use 1 mm span, 15 µm simplification, two depth cells, eight barrel sides and assumed 20 µm plating. Specify fabrication values when known. Each bank uses a signed impedance matrix with shared DC resistance, mutual inductance and passive diffusion modes. Start with four shifts and increase until the relative matrix Frobenius errors in both Z and Re Z are below 0.1% at 101 sampled frequencies from 10 kHz to 1 GHz, falling back to full order. The time solver advances these modes alongside the capacitor states. Dissipation is the shared DC quadratic form plus the sum of squared mode voltages across unit resistors. Charge shared copper once per bank in the heat ledger.
+
+**Controls.** The [routed coupon](../../../tools/research/buck/banks5.kicad_pcb) has five paths including diagonal runs and a two-via return. It supplies mounting geometry for the synthetic 3.32 V study. The target converter has no complete routed layout here. At 13 V the input capacitor currents are about 0.442, 0.378 and 0.393 A RMS. C1 and C2 share 5.765 mΩ. J2 to C6 gives 2.293 mΩ, matching two 0.6 mm long, 0.5 mm wide, 18 µm thick exposed legs. A separate existing BME280 board check uses U2.6/U2.5 to C1, a 7.6 × 7.5 mm cut window and 50 µm contact inset. This local model gives 21.94 mΩ and 8.31 nH instantaneous L. It describes a different regulator and depends on the cut boundary.
+
+Check the two coupon matrices and the existing board against direct constrained complex solves at DC, 0.5, 1.5, 13, 21, 100 and 1000 MHz. The coupon uses 7 and 8 modes from 36 and 196. The existing board uses 6 from 636. Worst sampled relative errors across the three are 0.009% for Z and 0.029% for Re Z. These comparisons share a mesh. Halving the coupon span changed nominal switching mount losses by at most 0.330%. Going from two to six depth cells changed them by up to 0.111%. Broadband resistance still depends strongly on depth near the upper band edge. Require separate mesh convergence for RF.
+
+**Timing and accuracy.** Fuse the Gaussian corner integrals and reuse quadrature nodes. Estimate only the initial shooting Jacobian on a coarser grid. The bank screen keeps 0.1 ns steps for the first 48 ns after events and uses up to 0.7 ns elsewhere. Check periodicity, power and CCM on the accepted grid. A 1.2 ns trial missed the lumped loss gate at 1.94%. On the original five lumped cases the median screen fell from 128.6 to 45.9 ms fresh and from 78.6 to 31.4 ms repeated. Worst error rose from 0.576% to 0.933%.
+
+The next table uses the same five line and feed layouts with one fixed routed coupon replacing all lumped paths. Times use one BLAS thread after JIT warmup. Fresh means rebuilding the feed field. Repeated means reusing that field. Both reuse the mounting extraction, about 0.49 s separately for both banks. The full control uses all 2044 feed modes plus 232 mount modes at 0.025 ns. Compare the previous metrics with two shared mounting losses replacing five separate ones, giving 19 scalar checks per case.
+
+| Tier | Fresh median | Repeated median | Worst error vs full | Worst branch RMS error |
+|---|---:|---:|---:|---:|
+| Screen | 51.4 ms | 40.7 ms | 0.441% | 0.221% |
+| Refine | 318 ms | 274 ms | 0.223% | 0.112% |
+| Final | 1114 ms | 751 ms | 0.074% | 0.037% |
+| Full | 23.22 s | — | reference | reference |
+
+The ngspice circuit stamps coupled inductors, controlled sources and explicit parallel RL cells from the final reduced model. It starts from the final periodic state. The worst screen discrepancy against ngspice was 0.362%. Final scalar discrepancy was below 0.006%, normalized waveform RMS error below 0.046% and step sensitivity below 0.018%. Fine SPICE runs took about 3.3–4.3 s per period including I/O. AC complex impedance and sharing errors were below 2e−11. This tests circuit integration with a shared field model. It cannot establish physical accuracy or certify rankings.
+
+M5 remains open for measured operating-point sweeps, separate thermal contacts, magnetic and switching loss calibration, tolerance and hardware checks. Mounting copper uses fixed resistivity and bank-level heat contacts. Separate bank operators omit coupling between banks and to the feed. Keep windows disjoint on common returns and exclude all mounting copper from the feed model. Overlapping return regions require joint extraction. The current importer requires single SMD terminals and excludes plated component pads in the selected region.
 
 ## M6. Exhaustive optimization control
 

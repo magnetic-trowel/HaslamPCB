@@ -232,8 +232,10 @@ def build(copper, contacts=(), barrels=(), *, span, max_faces=20000):
         pieces = []
         for i, p in enumerate(electrodes):
             if (p.net, p.z) == (net, z) and isinstance(p.shape, Polygon):
-                pieces.append((p.shape, i))
                 shape = shape.difference(p.shape)
+                # A narrower trace can intersect the middle of a land edge.
+                # Node both sides of that seam before subdividing the rings.
+                pieces.append((sh.snap(p.shape,shape,1e-14), i))
         pieces.append((shape, -1))
         for region, pad in pieces:
             if region.is_empty:

@@ -172,8 +172,13 @@ class ReviewedEngine(Candidate):
         raise ArithmeticError("unresolved magnetic loss feedback")
 
 
-def run(study,reply,review,level):
+def run(study,reply,review,level,mount_board=None):
     engine = Reviewed(study,reply,review)
+    if mount_board:
+        from mount5 import Mounted,PORTS,extract
+        if engine.sweeps is None:
+            raise ValueError("PCB mounts require reviewed terminal sweeps")
+        engine.sweeps = Mounted(engine.sweeps,[extract(mount_board,*p) for p in PORTS])
     board = fixture()
     cases = []
     for v in (11.,13.,15.):
@@ -182,6 +187,7 @@ def run(study,reply,review,level):
         cases.append(row)
     return dict(status='exploration_only',study_sha256=engine.study_sha256,
                 applied=engine.applied,unapplied=engine.unapplied,
+                mount_board_sha256=getattr(engine.sweeps,'digest',None),
                 default_tables=sorted(set(M5_TABLES)-set(engine.tables)-
                                       ({'C1.bias','C6.bias'} if engine.sweeps else set())),
                 bank_fit_errors=({k:m.error for k,m in engine.sweeps.models.items()}
@@ -192,11 +198,12 @@ def run(study,reply,review,level):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--study')
+    p.add_argument('--mount-board',help='KiCad board with J1/J2 bus pairs and bare capacitor sweeps')
     p.add_argument('--answers',required=True)
     p.add_argument('--review',help='Without a review, emit a disabled template only')
     p.add_argument('--level',choices=['screen','refine','final'],default='screen')
     args = p.parse_args()
     study,reply = brief(args.study),brief(args.answers)
     result = (prepare(study,reply) if not args.review
-              else run(study,reply,brief(args.review),args.level))
+              else run(study,reply,brief(args.review),args.level,args.mount_board))
     print(json.dumps(result,default=lambda x:x.tolist(),allow_nan=False,indent=2))

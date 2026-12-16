@@ -71,7 +71,10 @@ def _cycle(start, events, params, loops, g, tau, step, log=None, curve=None,
             span = length-cut if segment else cut
             if span<=0:
                 continue
-            count = ceil(span/(step if segment else step*.25))
+            # M5 screen keeps 0.1 ns on switching edges. Only coarsen
+            # the remainder, where the bypass resonance still sets a limit.
+            bulk = .7 if banks is not None and step==.4 else step
+            count = ceil(span/(bulk if segment else step*.25))
             dt = span/count
             a = dt*.5
             decay = exp(-a/(rg*cg))
@@ -253,7 +256,7 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
     if banks is not None:
         extra = bank_initial(banks,initial[1],initial[7])
         offset = 10+len(tau)
-        for paths,_,cells in banks:
+        for paths,_,cells,_,_ in banks:
             slow.extend(range(offset,offset+2*len(paths)-2))
             slow.extend(offset+2*len(paths)-2+j for j,t in enumerate(cells[:,1])
                         if t>b.period/4)
@@ -262,21 +265,23 @@ def operating_point(model,vin,step,seed=None,*,circuit=None):
     if seed is not None:
         # Modal coordinates depend on geometry. Carry only physical states.
         x[:10],x[-1] = seed[:10],seed[-1]
-    def evaluate(y):
-        end,data = _cycle(y[:-1],b.events(y[-1]),params,loops,g,tau,step,
+    def evaluate(y,h=step):
+        end,data = _cycle(y[:-1],b.events(y[-1]),params,loops,g,tau,h,
                           curve=getattr(b,'saturation',None),banks=banks)
         return np.r_[end-y[:-1],data[5]-b.target],data
-    # A full period damps all fast states. Difference only the four slow
-    # states and PWM duty. Update the remaining columns by secant corrections.
+    # Approximate the initial Jacobian on a coarser time grid for bank
+    # screening only. Always evaluate residuals and accept on the target grid.
     J = -np.eye(len(x))
     r,data = evaluate(x)
+    probe = step*8 if banks is not None and step==.4 else step
+    base = evaluate(x,probe)[0] if probe!=step else r
     for k in slow:
         trial = x.copy()
         trial[k] += 1e-5
-        J[:,k] = (evaluate(trial)[0]-r)/1e-5
+        J[:,k] = (evaluate(trial,probe)[0]-base)/1e-5
     for i in range(14):
         if np.max(abs(r))<2e-7 and abs(data[6])<1e-4 and data[7]>0:
-            return x,data,i+2+len(slow)
+            return x,data,i+2+len(slow)+int(probe!=step)
         dx = np.linalg.solve(J,-r)
         if np.linalg.norm(dx)<1e-13:
             break

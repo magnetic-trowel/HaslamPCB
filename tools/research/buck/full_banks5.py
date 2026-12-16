@@ -30,12 +30,12 @@ def replay(b,x,model,step):
     return np.r_[data[[0,1,3,4,7,8]],rms,losses,data[2]],record
 
 
-def full(cases=CASES5):
+def full(cases=CASES5,provider=None):
     for vin,name,skew in cases:
         start = perf_counter()
         model = bars(*CASES[name].prisms(),32,16,band=BAND,grant=GRANT,points=240).ports
         setup = perf_counter()-start
-        b = Switching(lambda *args:example(skew)).device(model,vin)
+        b = Switching(provider or (lambda *args:example(skew))).device(model,vin)
         x,data,cycles = operating_point(model,vin,.025,circuit=b)
         values,_ = replay(b,x,model,.025)
         yield dict(name=name,vin=vin,skew=skew,values=values.tolist(),cycles=cycles,

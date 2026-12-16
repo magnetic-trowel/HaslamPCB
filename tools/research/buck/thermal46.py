@@ -195,7 +195,10 @@ def recover(cells,b,x,step,grant=GRANT,*,samples=8192):
             for p,branch in zip(bank.parts,chunk.transpose(1,0,2)):
                 rms[p.ref] = float(np.sqrt(dt @ branch[:,0]**2))
                 ledger[name+'.'+p.ref+'.internal'] = float(dt @ branch[:,1])
-                ledger[name+'.'+p.ref+'.mount'] = float(dt @ branch[:,2])
+                if bank.field is None:
+                    ledger[name+'.'+p.ref+'.mount'] = float(dt @ branch[:,2])
+            if bank.field is not None:
+                ledger[name+'.shared.mount'] = float(dt @ chunk[:,0,2])
     return Heat(cells,copper,ledger,hz,amps,bins[:,0],
                 float(copper.sum()-spectral.sum()),bins[:,-1],rms)
 
