@@ -37,6 +37,8 @@ Consequences:
   boards/<board-id>/
     board.json                        corpus row
     tasks/<task-id>/task.json         prepared task (board sha256, task spec, KiCad); human DRC
+    tasks/<task-id>/input-drc.json.gz the task input's DRC report, strict-profile report and footprint refs (score 16+; see Re-scoring)
+    tasks/<task-id>/input-blocking.json the input's errors no method can avoid or inherit (`winnable`)
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
     incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
@@ -243,6 +245,13 @@ $K rescore submit NAME --harness <pushed commit> [--only ids|@file] [--limit N] 
   `<eid>.drc.json.gz` for route and place tasks, `<eid>.placement-drc.json.gz` and `<eid>.routing-drc.json.gz` for
   joint tasks. A later change to how a report is judged (not to the DRC itself) can then be applied to these files
   without KiCad.
+- **Task input DRC kept.** Since score 16 a run's violations are judged against its task input's DRC report (inherited
+  ones apart). The first job that prepares or re-scores a task keeps that report beside the stored task
+  (`store_input_drc`, `input_drc.py`): `input-drc.json.gz` with the report, its strict-profile report and the input's
+  footprint refs. With it and a run's kept DRC reports, a change to how reports are judged can be applied without
+  KiCad. `input-blocking.json` lists the input's errors no placement can change that the scorer cannot inherit (an item
+  without a uuid, or a type at the report's 199-per-type cap): `winnable` reads it, and a task without it is left out
+  of the winnable set until a job keeps it.
 
 ## Screening a mechanism before choosing a suite
 

@@ -489,6 +489,34 @@ def cmd_method_show(a):
 DRC_REPORTS = (("drc.json", "drc"), ("placement/drc.json", "placement-drc"), ("routing/drc.json", "routing-drc"))
 
 
+INPUT_DRC, INPUT_BLOCKING = "input-drc.json.gz", "input-blocking.json"
+
+
+def store_input_drc(bid, tid, task, kind, py, env, log):
+    """Keep the DRC record of a stored task's input (tools/haslamres/input_drc.py, run by `py`, a harness venv's python
+    with the scorer that judges against it) beside the task: tasks/<tid>/input-drc.json.gz (the input's DRC report,
+    its strict-profile report, footprint refs; with the kept DRC reports of runs, a later change to how reports are
+    judged needs no KiCad) and input-blocking.json (the errors no method can avoid or inherit, for `winnable`).
+    Once per task; written by the job that prepared or re-scored it. A failure only leaves it for a later job."""
+    tdir = board_dir(bid) / "tasks" / tid
+    inp = task / INPUT_KIND.get(kind, kind) / "input" / "board.kicad_pcb"
+    if (tdir / INPUT_DRC).exists() or not (tdir / "task.json").exists() or not inp.exists():
+        return
+    tmp = tdir / f"{INPUT_DRC}.tmp{os.getpid()}"
+    drc_s = float(env.get("HASLAM_DRC_TIMEOUT") or 900)
+    rc, to = run_logged([str(py), str(Path(__file__).resolve().parent / "input_drc.py"), "--board", str(inp),
+                         "--work", str(task.parent / f"input-drc-{tid}"), "--out", str(tmp)], log, env,
+                        timeout=int(2 * drc_s + 600))
+    if rc != 0 or to or not tmp.exists():
+        tmp.unlink(missing_ok=True)
+        print(f"{bid}: task {tid} input DRC record not kept (rc {rc}, timed out {to})", flush=True)
+        return
+    with gzip.open(tmp, "rt") as f:
+        rec = json.load(f)
+    write_json(tdir / INPUT_BLOCKING, dict(blocking=rec["blocking"], score_version=rec["score_version"], at=now()))
+    os.replace(tmp, tdir / INPUT_DRC)
+
+
 def keep_drc_reports(score_dir, evals_dir, eid):
     """The scorer's DRC reports of an attempt, gzipped beside its evaluation: <eid>.drc.json.gz (route and place
     tasks), <eid>.placement-drc.json.gz and <eid>.routing-drc.json.gz (joint tasks score the placement and the
@@ -1817,6 +1845,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             except OSError:
                 shutil.rmtree(tmp, ignore_errors=True)
         record_content(bid, tids[kind], phc, task_content(task, kind))
+        store_input_drc(bid, tids[kind], task, kind, venv / "bin" / "python", genv, log)
     # runs on older tasks of equal content count on these (on_task): record what those tasks held
     fill_old_contents(bid, tids, kicad, {m["id"] for m, _ in items}, ws, env, log, steps)
     task_id = tids["route"]
@@ -2444,16 +2473,18 @@ def legal_vs_human(row):
 
 
 def fixed_input_placement_errors(e, bid):
-    """Placement-type DRC errors of a board's fixed input ({type: count}; `record.tasks["place-fixed"].input_drc` of the
-    experiment's joint-fixed task, else its place-fixed task): the placed parts a task can never move. Non-empty means
-    the board cannot be `clean` (clean requires legal) for any method. Empty means winnable as far as this check
-    knows, and None that the experiment's task spec has no such task for this board. Report-only."""
+    """The DRC errors of a board's fixed input that keep every method from `clean` ({type: count}; the experiment's
+    joint-fixed task, else its place-fixed task), item by item as haslambench score 16 judges (input-blocking.json,
+    store_input_drc): errors no placement can change (a part's own, locked parts', the board's) that the scorer cannot
+    inherit (an item without a uuid, or a type at the DRC report's cap). Every other error of the input is either
+    inherited or the method's to avoid. Non-empty: no method can be `clean`; empty: winnable as far as this check
+    knows; None: no such task, or its input's DRC record not kept yet (a job that prepares or re-scores the task keeps
+    it). Report-only."""
     for kind in ("joint-fixed", "place-fixed"):
         tid = exp_task_id(e, bid, kind)
-        t = task_meta(bid, tid) if tid else None
-        drc = (((t or {}).get("record") or {}).get("tasks") or {}).get("place-fixed", {}).get("input_drc")
-        if drc is not None and drc.get("errors_by_type") is not None:
-            return {k: n for k, n in drc["errors_by_type"].items() if k in PLACEMENT_ERROR_TYPES}
+        rec = read_json(board_dir(bid) / "tasks" / tid / INPUT_BLOCKING) if tid else None
+        if rec is not None and rec.get("blocking") is not None:
+            return rec["blocking"]
     return None
 
 
@@ -2805,7 +2836,7 @@ def _bus_section(rows, name):
 
 
 def winnable_table(rows, names, spec=None):
-    """cp1 on all boards and on the winnable boards (no placement-type DRC error in the fixed input), side by side, with
+    """cp1 on all boards and on the winnable boards (fixed_input_placement_errors empty), side by side, with
     the size of each set. Empty list when no board's fixed input is known. `spec` is only named in the text."""
     rows = [r for r in rows if r["attempt"] == 0]
     flag = {}
@@ -2815,9 +2846,11 @@ def winnable_table(rows, names, spec=None):
         return []
     win, lost, unk = [sorted(b for b, v in flag.items() if v is w) for w in (True, False, None)]
     out = ["### Winnable boards", "",
-           f"Winnable: {len(win)} of {len(flag)} boards. {len(lost)} have a placement-type DRC error in the fixed input of their "
-           f"task (`place-fixed.input_drc`), so no method can be `clean` on them (`clean` needs a legal placement); "
-           f"{len(unk)} have no such task at this experiment's task spec{f' ({spec})' if spec else ''}, so are left out of the winnable set. "
+           f"Winnable: {len(win)} of {len(flag)} boards. {len(lost)} have a DRC error in the fixed input of their task that no "
+           f"placement can change and the scorer cannot inherit (an item without a uuid, or a type at the report's cap; "
+           f"`input-blocking.json`), so no method can be `clean` on them; "
+           f"{len(unk)} have no such task at this experiment's task spec{f' ({spec})' if spec else ''}, or no stored input DRC record yet, "
+           f"so are left out of the winnable set. "
            "The set depends on the task spec (95 boards at spec 8, 100 at specs 9-10, of the 213 merit boards). "
            "Report-only, not a score or a task change.", "",
            "| method | boards | cp1 (all) | winnable boards | cp1 (winnable) | clean on non-winnable |", "|---|---|---|---|---|---|"]
@@ -3494,6 +3527,7 @@ def cmd_rescore_job(a):
             items = keep
             if not items:
                 continue
+        store_input_drc(bid, scored_on or tid, task, kind, py, dict(env, PATH=f"{py.parent}:{env.get('PATH', '')}"), log)
         key = {r["run"]: HUMAN_REF if _is_reference(r) else r["run"] for _, r in items}  # every human run: one score
         man_p = ws / f"rescore-{phc[:8]}-{kind}.json"
         runs = [f"{r['run']}={d / 'output.kicad_pcb.gz'}:{kind}:0" for d, r in items if not _is_reference(r)]

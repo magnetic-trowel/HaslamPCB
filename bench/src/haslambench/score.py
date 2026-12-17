@@ -236,6 +236,32 @@ def _strict_input_report(board, scoring_dir):
     return rep
 
 
+def blocking_errors(report, refs):
+    """{type: n} of a task input's error-level violations that keep every method from `clean` (score 16): no placement
+    can change them (tools.rigid_violation) and the scorer cannot inherit them, because an item has no uuid or their
+    type fills the DRC report's cap (the input's and the output's capped lists need not hold the same violations).
+    Net-less shorts are no errors."""
+    errs = tools.split_drc(report)["own"]
+    counts, out = tools.errors_by_type(errs), {}
+    for v in errs:
+        if v.get("severity") != "error" or not tools.rigid_violation(v, refs):
+            continue
+        if tools.violation_key(v) is None or counts.get(v["type"]) in DRC_TYPE_CAPS:
+            out[v["type"]] = out.get(v["type"], 0) + 1
+    return out
+
+
+def input_drc_record(input_board, scoring_dir):
+    """What the scorer judges a task's outputs against, for storing with the task so a later judgment needs no KiCad:
+    the input's DRC report, its strict-profile report (None when the project downgrades no STRICT_CHECKS check), its
+    footprint refs (footprint_refs) and blocking_errors."""
+    refs = footprint_refs(tools.run_ops("stats", input_board))
+    rep = _report_beside(input_board, scoring_dir, "input")
+    strict = _strict_input_report(input_board, scoring_dir) if _strict_profile(input_board)[2] else None
+    return dict(score_version=SCORE_VERSION, refs=refs, report=rep, strict_report=strict,
+                blocking=blocking_errors(rep, refs))
+
+
 def _strict_drc(staged, scoring_dir, drc):
     """DRC summary under the fixed-severity profile: `drc` itself when the staged board's project
     downgrades none of STRICT_CHECKS, else a second DRC of a copy whose project has them all at

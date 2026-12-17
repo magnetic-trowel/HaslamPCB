@@ -472,6 +472,22 @@ def test_placement_errors_beyond_the_human_layout_item_by_item():
     assert score._summarize(out, refs)["errors_by_type_beyond_human"] is None     # no human report: unknown
 
 
+def test_blocking_errors_are_rigid_and_cannot_be_inherited():
+    refs = _refs("R1", "R2", "PCIE1", locked=("J4",))
+    rep = dict(violations=[
+        _u("shorting_items", ("Pad A1 [X] of PCIE1 on TOP", "a1"), ("Pad B1 [Y] of PCIE1 on TOP", "b1")),   # inherited
+        _u("shorting_items", ("Pad A2 [X] of PCIE1 on TOP", "a2"), ("Pad B2 [Y] of PCIE1 on TOP", None)),   # no uuid
+        _u("courtyards_overlap", ("Footprint R1", None), ("Footprint R2", "r2")),       # movable: the method's to fix
+        _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [V] of J4 on F.Cu", "j1"), sev="warning"),
+        _u("shorting_items", ("PCB text 'L1' on F.Cu", None), ("Segment [<no net>] on F.Cu", "s1"),
+           desc="Items shorting two nets (nets <no net> and <no net>)")])                # not a short
+    assert score.blocking_errors(rep, refs) == {"shorting_items": 1}
+    capped = dict(violations=[_u("clearance", ("Zone [GND] on F.Cu, priority 0", f"z{i}"), ("Zone [VCC] on F.Cu, priority 0", "zz"))
+                              for i in range(score.DRC_TYPE_CAPS[0])])
+    assert score.blocking_errors(capped, refs) == {"clearance": score.DRC_TYPE_CAPS[0]}  # the cap: matching is unsure
+    assert score.blocking_errors(dict(violations=capped["violations"][:-1]), refs) == {}
+
+
 def test_footprint_refs_from_the_stats_placement_rows():
     st = dict(placement=[dict(ref="J4", locked=True, anchored=True), dict(ref="SW1", locked=False, anchored=True),
                          dict(ref="R1", locked=False, anchored=False), dict(ref="J9", locked=True, anchored=True),

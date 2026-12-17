@@ -557,14 +557,16 @@ def test_winnable_table_counts_the_sets_and_cp1_on_winnable_boards():
     assert haslamres.winnable_table([r("a", "x", True, None)], ["a"]) == []
 
 
-def test_fixed_input_placement_errors_reads_the_joint_fixed_input(monkeypatch):
-    monkeypatch.setattr(haslamres, "exp_task_id", lambda e, b, kind: f"{kind}-{b}")
-    tasks = {"joint-fixed-bad": dict(record=dict(tasks={"place-fixed": dict(input_drc=dict(errors_by_type=dict(clearance=2, unresolved_variable=1)))})),
-             "joint-fixed-ok": dict(record=dict(tasks={"place-fixed": dict(input_drc=dict(errors_by_type=dict(unresolved_variable=1)))}))}
-    monkeypatch.setattr(haslamres, "task_meta", lambda b, tid: tasks.get(tid))
+def test_fixed_input_placement_errors_reads_the_stored_input_record(monkeypatch, tmp_path):
+    monkeypatch.setattr(haslamres, "exp_task_id", lambda e, b, kind: f"{kind}-{b}" if kind == "joint-fixed" else None)
+    monkeypatch.setattr(haslamres, "board_dir", lambda b: tmp_path / b)
+    for b, blocking in (("bad", dict(clearance=2)), ("ok", {})):
+        d = tmp_path / b / "tasks" / f"joint-fixed-{b}"
+        d.mkdir(parents=True)
+        (d / haslamres.INPUT_BLOCKING).write_text(json.dumps(dict(blocking=blocking, score_version=16)))
     assert haslamres.fixed_input_placement_errors({}, "bad") == dict(clearance=2)
     assert haslamres.fixed_input_placement_errors({}, "ok") == {}
-    assert haslamres.fixed_input_placement_errors({}, "absent") is None
+    assert haslamres.fixed_input_placement_errors({}, "absent") is None      # no record kept yet: unknown
 
 
 def test_placement_error_types_match_the_scorer():

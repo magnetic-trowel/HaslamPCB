@@ -104,3 +104,11 @@ def test_a_strict_drc_inherits_from_the_input_under_the_same_profile(tmp_path):
     assert (tdir / "route" / "input" / "drc-strict.json").exists()  # measured once per task input
     bad = score.score_route_task(tdir, output(tmp_path, tdir, "bad", NEW_SHORT), tmp_path / "s-bad", rec, allow_copy=True)
     assert bad["errors_by_type_strict"].get("shorting_items", 0) >= 1 and not bad["clean_strict"]
+
+
+def test_the_input_record_keeps_what_later_judgments_need(tmp_path):
+    tdir, rec = prep(tmp_path)
+    r = score.input_drc_record(board_path(tdir / "route" / "input"), tmp_path / "rec")
+    assert r["score_version"] == score.SCORE_VERSION and r["strict_report"] is None and "J1" in r["refs"]
+    assert r["report"] == json.loads((tdir / "route" / "input" / "drc.json").read_text())
+    assert r["blocking"] == {}          # the connector's short has item uuids: inherited, it blocks no method
