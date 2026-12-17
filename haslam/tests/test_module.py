@@ -299,3 +299,26 @@ def test_two_nets_lanes_out_of_one_pour_keep_their_clearance_from_each_other():
     a, bb = (LineString(e["path"]).buffer(e["width"] / 2) for e in sorted(exits, key=lambda e: e["net"]))
     need = max(net_clearance(b, n, 0.0) for n in ("A", "B"))
     assert a.distance(bb) >= need - 1e-6
+
+
+def test_a_net_the_lanes_before_it_strand_is_laid_first():
+    """fabiansteiner openvalve: the lane laid first took the switch node's only way out and the node was left with
+    none. A stranded net is laid first and the order that strands the fewest nets is kept: here A, which has a
+    second (longer) way, gives the shared corridor to B, which has no other."""
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "A", 0.0, 0.0, 0.3, 0.3), ("2", "B", 1.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "A", 0.0, 0.0, 1.0, 1.0), ("2", "B", 0.0, 2.54, 1.0, 1.0)], 35.0, 25.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    pour = dict(layer="F.Cu", net="GND", outline=[[10, 9], [26, 9], [26, 17], [10, 17]],
+                holes=[[[19.5, 14.6], [21.5, 14.6], [21.5, 15.4], [19.5, 15.4]]])
+    # where a lane may run: round the pins, one corridor up between them (room for one lane), one left from A
+    inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.4, 7.0, 20.6, 15.0), box(8.0, 14.7, 19.6, 15.3)])
+    _cut, exits = _exits(b, [pour], moves, held_pads, inside)
+    assert sorted(e["net"] for e in exits) == ["A", "B"]
+    a = next(e for e in exits if e["net"] == "A")
+    assert min(x for x, _y in a["path"]) < 15.0                                  # A takes the way left

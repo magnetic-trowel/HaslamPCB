@@ -451,7 +451,10 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
     - a net with a held pour that reaches a part that is not held (a half bridge's switch node boxed in by its ground
       pour): one lane, from the held pad whose way out cuts the least, unless one of its pads has a way out that
       crosses no other net's held copper (its pour joins the rest).
-    Only the other nets' held copper counts as crossed and is cut: a net's own pour is its own way.
+    Only the other nets' held copper counts as crossed and is cut: a net's own pour is its own way. Lanes are laid one
+    net after another and a lane already laid blocks the others on its layer (the larger of the two clearances); a
+    net the lanes before it leave with no way is laid first in the next try, and of the orders tried the one that
+    strands the fewest nets, then cuts the least held copper, is kept.
 
     A lane is the least-copper way (_exit_path) from the pad's centre on one of the pad's layers, as a strip whose half
     width is the net's class track width / 2 plus the net's clearance: a track of the net's width fits with the zone
@@ -491,66 +494,91 @@ def _exits(board, zones, moves, held_pads, inside, linked=()):
             layers = [l for l in union if l in (getattr(q, "layers", None) or ()) and not other(l, q.net).is_empty]
             pads.setdefault(q.net, []).append((f"{f.ref}.{q.number}", q, Point(T.to_board(q.lx, q.ly, x0, y0, r0, s0)),
                                                layers))
-    exits, cut = [], {}
-    laid = []                               # (net, layer, spine, width, clearance) of the lanes already laid
-    for n, members in pads.items():
-        internal = n not in outside
-        poured = n in zone_nets             # its pour joins its held pads: one way out for the whole net
-        if internal and len(members) < 2:
-            continue
-        joined = []                         # internal: what the net's later pads join (pads, then lanes)
-        found, free = None, False
-        for k, (name, q, o, layers) in enumerate(members):
-            mine = next((g for net_, g in held_pads if net_ == n and g.buffer(1e-6).contains(o)), o.buffer(1e-3))
-            if (internal and k == 0) or not layers:
-                joined.append(mine)
-                free = free or (poured and not layers)
+    def lay(order):
+        """(exits, cut, stuck nets) with the lanes laid in `order`: each lane blocks the later ones."""
+        exits, cut, stuck = [], {}, []
+        laid = []                           # (net, layer, spine, width, clearance) of the lanes already laid
+        for n in order:
+            members = pads[n]
+            internal = n not in outside
+            poured = n in zone_nets             # its pour joins its held pads: one way out for the whole net
+            if internal and len(members) < 2:
                 continue
-            c = net_clearance(board, n, getattr(q, "clearance", 0.0))
-            w = class_width(board, n) or track_min
-            h = w / 2 + c
-            if h <= 0:
-                joined.append(mine)
-                continue
-            blocked = unary_union([g.buffer(h) for net_, g in held_pads if net_ != n])
-            goal = unary_union(joined) if internal else None
-            best = None
-            for l in layers:
-                cu = other(l, n)
-                # another net's lane already laid on this layer keeps the larger of the two clearances
-                bl = unary_union([blocked] + [sp.buffer(wo / 2 + max(c, co) + w / 2)
-                                              for m, ll, sp, wo, co in laid if m != n and ll == l])
-                way = _exit_path(o, cu, cu.buffer(h), union[l].convex_hull.buffer(h), bl, inside, h / 2, goal=goal)
-                if way is None:
+            joined = []                         # internal: what the net's later pads join (pads, then lanes)
+            found, free, lost = None, False, False
+            for k, (name, q, o, layers) in enumerate(members):
+                mine = next((g for net_, g in held_pads if net_ == n and g.buffer(1e-6).contains(o)), o.buffer(1e-3))
+                if (internal and k == 0) or not layers:
+                    joined.append(mine)
+                    free = free or (poured and not layers)
                     continue
-                if way[0] <= 0:
-                    best = None             # a way that crosses no other net's held copper: the router takes it
-                    free = True
-                    break
-                spine = LineString(way[2]).simplify(h / 4)
-                lane = spine.buffer(h)
-                a = sum(g.intersection(lane).area for m, g in by_layer[l] if m != n)
-                if best is None or a < best[0]:
-                    best = (a, l, lane, spine, w, c)
-            joined.append(mine)
-            if best is None or best[0] <= 1e-6:
-                continue
-            if poured:                      # the pad whose way out cuts the least
-                if found is None or best[0] < found[0][0]:
-                    found = (best, name)
-                continue
-            a, l, lane, spine, w, c = best
-            joined.append(spine.buffer(w / 2))
-            laid.append((n, l, spine, w, c))
-            cut.setdefault(l, []).append((n, lane))
-            exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
-                              path=[[float(x), float(y)] for x, y in spine.coords]))
-        if poured and found is not None and not free:
-            (a, l, lane, spine, w, c), name = found
-            laid.append((n, l, spine, w, c))
-            cut.setdefault(l, []).append((n, lane))
-            exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
-                              path=[[float(x), float(y)] for x, y in spine.coords]))
+                c = net_clearance(board, n, getattr(q, "clearance", 0.0))
+                w = class_width(board, n) or track_min
+                h = w / 2 + c
+                if h <= 0:
+                    joined.append(mine)
+                    continue
+                blocked = unary_union([g.buffer(h) for net_, g in held_pads if net_ != n])
+                goal = unary_union(joined) if internal else None
+                best, ways = None, 0
+                for l in layers:
+                    cu = other(l, n)
+                    # another net's lane already laid on this layer keeps the larger of the two clearances
+                    bl = unary_union([blocked] + [sp.buffer(wo / 2 + max(c, co) + w / 2)
+                                                  for m, ll, sp, wo, co in laid if m != n and ll == l])
+                    way = _exit_path(o, cu, cu.buffer(h), union[l].convex_hull.buffer(h), bl, inside, h / 2, goal=goal)
+                    if way is None:
+                        continue
+                    ways += 1
+                    if way[0] <= 0:
+                        best = None             # a way that crosses no other net's held copper: the router takes it
+                        free = True
+                        break
+                    spine = LineString(way[2]).simplify(h / 4)
+                    lane = spine.buffer(h)
+                    a = sum(g.intersection(lane).area for m, g in by_layer[l] if m != n)
+                    if best is None or a < best[0]:
+                        best = (a, l, lane, spine, w, c)
+                joined.append(mine)
+                lost = lost or not ways
+                if not ways and not poured:
+                    stuck.append(n)
+                if best is None or best[0] <= 1e-6:
+                    continue
+                if poured:                      # the pad whose way out cuts the least
+                    if found is None or best[0] < found[0][0]:
+                        found = (best, name)
+                    continue
+                a, l, lane, spine, w, c = best
+                joined.append(spine.buffer(w / 2))
+                laid.append((n, l, spine, w, c))
+                cut.setdefault(l, []).append((n, lane))
+                exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
+                                  path=[[float(x), float(y)] for x, y in spine.coords]))
+            if poured and found is not None and not free:
+                (a, l, lane, spine, w, c), name = found
+                laid.append((n, l, spine, w, c))
+                cut.setdefault(l, []).append((n, lane))
+                exits.append(dict(net=n, pad=name, layer=l, lane=lane, cut_mm2=round(a, 4), width=w,
+                                  path=[[float(x), float(y)] for x, y in spine.coords]))
+            elif poured and found is None and not free and lost:
+                stuck.append(n)
+        return exits, cut, stuck
+
+    # lanes are laid one net after another: a net left with no way by the lanes before it is laid first next time,
+    # until an order repeats; the order that strands the fewest nets, then cuts the least held copper, is kept
+    order, seen, best = list(pads), set(), None
+    while tuple(order) not in seen:
+        seen.add(tuple(order))
+        exits, cut, stuck = lay(order)
+        key = (len(set(stuck)), sum(e["cut_mm2"] for e in exits))
+        if best is None or key < best[0]:
+            best = (key, exits, cut)
+        if not stuck:
+            break
+        first = list(dict.fromkeys(stuck))
+        order = first + [n for n in order if n not in first]
+    _key, exits, cut = best
     if not cut:
         return zones, exits
     out = []
