@@ -7,6 +7,8 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
+**Current work.** [M9a](#m9a-first-executable-synthesis-and-placement-handoff) generates discrete research circuits for the 3.32 V brief. Continue the pipeline through M12 and track outstanding qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+
 ## First deliverable and boundaries
 
 Given a fixed outline, stack, connectors, electrical requirements and approved parts, return a set of routed, refillable KiCad boards with BOMs, per-case evidence, constraint margins and a reproducible comparison to controls. The first optimization changes the input capacitor location and feed/return geometry. Freeze every other choice until the engine predicts the effect of this change.
@@ -1514,9 +1516,64 @@ python alternate8c.py SRC OUT --review
 python ledger8c.py SRC OUT
 ```
 
+## TODO after the first end-to-end pipeline
+
+Proceed through M9–M12 with research models. Earlier hold decisions above record what each experiment established at the time. The following work can run in parallel or resume after the pipeline works. **Keep release disabled** until applicable checks pass. Retain missing evidence, rejected designs and numerical failures in each run.
+
+### Electrical and component accuracy
+
+- [ ] **M0–M3, M8c.1, switched operation.** Replace imposed edges with both nonlinear devices, real driver and bootstrap, package ports, source impedance and measured timing. Include gate charge, recovery, diode conduction, dead time and ringing. Compare node waveforms, RMS and loss partitions to an independently assembled switching SPICE circuit at line and load corners. The M8c AC stamp checks cannot establish switching accuracy.
+- [ ] **M5, M8c.1, magnetics.** Obtain bias- and temperature-dependent incremental L, AC winding resistance and core loss for both XGL4030 options. Fit separate DC, AC and core losses without double counting. Hold out frequency and ripple points. Recheck the 4.7 µH slow-clock peak failure and the 5.6 µH headroom.
+- [ ] **M5, M8c.1, capacitors.** Replace estimated output temperature drift and ESL with de-embedded complex sweeps across DC bias, temperature, AC amplitude and aging. Check passivity, resonance, antiresonance, unequal current sharing, individual contact heating and RMS limits. Keep the four out-of-range cases blocked until reevaluated.
+- [ ] **M8c, M9, regulation and protection.** Confirm the required output window, measurement pins and bandwidth. Exercise line/load steps, startup into prebias, light load, DCM, mode transitions, fault recovery, current-limit tolerance and hot DCR tracking. Verify all loop crossings and stability with the actual control law, delay, capacitor corners, source and load. Include auxiliary power and divider errors.
+
+### Field, thermal and numerical performance
+
+- [ ] **M1–M4, M8b, conductor loss.** Resolve absolute AC resistance and contact sensitivity against independent mesh-converged methods across all seven geometries. Revisit thin diagonals, oblique slots, edges, corners, vias, shared returns, planes, pours and parallel paths. Track open shells, near-degenerate triangles and contact-model differences explicitly. Keep C1 and v0125-0 as regressions.
+- [ ] **M4, M8b, broadband limits.** Refine through thickness and across width independently. Cross-check inductance, capacitance, mutual pickup, phase and damping against openEMS and independent quasi-static solvers on matched stackups and ports. Publish the frequency range supported for each observable before extending claims to RF.
+- [ ] **M8b.6–M8c, edge convergence.** Vary mesh, reduction order, timestep and harmonic cutoff independently on finalists and borderline designs. Preserve v0144, v0182, v0291 and v0329 pairs. Report raw spikes separately from filtered ripple. Require the inferred design choice and limit classification to settle under further refinement, including individual lines.
+- [ ] **M4.6, M5, M8b.6, thermal closure.** Replace inherited coupon temperatures with actual footprints, solder, package thermal paths, vias, board stack and cooling. Recompute local copper and device losses to a fixed point. Check conservation, hotspot movement, ambient extremes and transient heating.
+- [ ] **M4.5–M6.5, speed and RAM.** Profile cold extraction, incremental edits, circuit solve, thermal feedback and verification separately. Reduce dense workspace peaks that exceeded 9 GiB. Benchmark matrix-free or hierarchical products and reusable sparse factors against direct controls. Invalidate cached operators on geometry, material, port or model changes. Report peak RAM and end-to-end feasible designs per hour.
+- [ ] **M6–M7.5, optimization integrity.** Repeat exhaustive controls with genuinely different placements, widths, topology, stackups and host locations. Audit rejected samples, direction reversals, ties, correlated corners, uncertainty bands, hypervolume and missed feasible/frontier members. Recheck all selectable axes together, including temperature, coupling, cost and area. Preserve ambiguous candidates until resolved.
+
+### Physical evidence and delivery
+
+- [ ] **M8a, when hardware arrives.** Freeze blind predictions before measurement. Record as-built geometry, fixture calibration, de-embedding, bandwidth and uncertainty. Separate calibration and holdout boards, then rerun electrical, thermal and ranking gates.
+- [ ] **M9–M11, fabrication.** Replace staging patterns with verified library footprints, pin maps, paste, mask, courtyards, vias and connector constraints. Check stackup, refill, clearances, current paths and assembly limits. Refresh stock, substitutes, lead times and complete BOM cost at the target quantity. Run independent ERC, DRC and connectivity checks after export and reimport.
+- [ ] **M12, evidence and deployment.** Ask the LLM for missing operating conditions and sourced component data before ranking. Record provenance, units, model revisions and assumptions. Reject unsupported briefs and stale evidence, preserve privacy hooks, and keep the qualified engine opt-in with comparison and rollback.
+
 ## M9. Complete converter synthesis
 
-After M8c, enumerate discrete and integrated implementations, switching frequency, inductors and capacitor banks, compensation and feedback, input supply, sensing, protection, connectors and stackup. Produce a complete pin-level netlist with verified parts, qualified land patterns, source evidence and explicit gaps. Return trade-offs across efficiency, price, area, thermal limits, EMI, ripple and robustness.
+Start with the current research models and keep the TODO gates visible. Enumerate discrete and integrated implementations, switching frequency, inductors and capacitor banks, compensation and feedback, input supply, sensing, protection, connectors and stackup. Produce a complete pin-level netlist with verified parts, qualified land patterns, source evidence and explicit gaps. Return trade-offs across efficiency, price, area, thermal limits, EMI, ripple and robustness.
+
+### M9a. First executable synthesis and placement handoff
+
+[Run the search](../../../tools/research/buck/synthesis9.py) from `tools/research/buck` with the research Python environment. Provide a new output directory. The default [study](../../../tools/research/buck/buck-332.json) supplies the brief and required quantities. The legacy proposed circuit is ignored. Other electrical requirements are rejected explicitly.
+
+```sh
+python synthesis9.py results-m9 --study buck-332.json
+python -m unittest test_m9
+```
+
+The [circuit template](../../../tools/research/buck/circuit9.py) maps the [LM27402 HTSSOP](https://www.ti.com/lit/ds/symlink/lm27402.pdf) and [Q3A switches](https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf) to numbered lands. It adds input filtering, bootstrap, EN divider, VDD bypass, soft start, power-good pull-up, DCR sensing and wire terminals. Select sense resistance for 220 nF to match L/DCR within 2% at nominal temperature. The approximate 3 A protection setting differs from the 2.4 A design screening limit. Nominal soft start is 2 ms. Check both functions under real tolerances before use.
+
+Enumerate 4.7 and 5.6 µH, Type III series resistors of 820, 1000, 1200 and 1500 Ω, and shunt capacitors of 68, 100 and 150 pF. Use the component values from the generated circuit in the control solver. Test three [frozen M8c boundaries](../../../tools/research/buck/ports9.json) across three lines and three scenarios with 1,024 harmonics. Regenerate these inputs with `python ports9.py OUT` using the M8c results directory. These are selected routing proxies with inherited temperatures. The staging board has no solved geometry.
+
+Of 24 circuits, nine passed the provisional M8c limits. Minimize worst loss and filtered ripple while maximizing minimum phase margin and minimum crossover. All three leaders use the 5.6 µH choke and 68 pF shunt. Their worst modeled loss, ripple and peak current are identical at 898 mW, 14.17 mV and 2.343 A because compensation does not change the imposed switching waveform in this approximation.
+
+| Series resistor | Minimum phase margin | Minimum crossover |
+|---|---:|---:|
+| 820 Ω | 60.60° | 16.13 kHz |
+| 1 kΩ | 58.55° | 17.60 kHz |
+| 1.2 kΩ | 55.36° | 19.33 kHz |
+
+`search.json` retains every score and case. Each frontier directory contains `circuit.json` with nets, evidence requests and per-part lands, `bom.csv` with unselected parts identified, and `staging.kicad_pcb` for M10. Check all 32 references, 19 nets and 93 pad assignments after reimport. The staging grid, two-layer coupon stack and provisional footprints serve only as a layout interface. Expect library warnings and unrouted connections. No fabrication or purchase authorization follows.
+
+### M9b. Expand the candidate space
+
+- [ ] Implement a second, integrated power-stage template and compare it with the discrete path under the same contract. Separate clock settings from oscillator tolerance. Generate divider, compensation, current-sense and capacitor-bank options from supported part data.
+- [ ] Bind each circuit to reviewed part, footprint, sourcing and stackup records. Evaluate auxiliary circuitry. Return rejection reasons and unsupported conditions alongside the Pareto set.
+- [ ] Hand candidates to M10, re-extract routed boards and feed their actual performance back into circuit selection. Compare against the proxy rankings and retain uncertainty where the choice reverses.
 
 ## M10–M12. Autonomous design
 

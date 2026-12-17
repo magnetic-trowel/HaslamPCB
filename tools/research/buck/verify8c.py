@@ -19,13 +19,13 @@ LOW = Corner(fs=600e3,l_scale=1.2,c_in=1.1,c_out=1.2,tempco=.001,
              qrr=0,ac_excess=0,core=0)
 
 
-def point(item,n,reference,c=Corner()):
+def point(item,n,reference,c=Corner(),**options):
     if item['status']=='failed':
         raise ValueError('missing routing solution')
     if sorted(r['vin'] for r in item['points'])!=sorted(LINES):
         raise ValueError('missing line')
     try:
-        points = [simulate(r,c,n,reference) for r in item['points']]
+        points = [simulate(r,c,n,reference,**options) for r in item['points']]
     except ValueError as exc:
         if str(exc)!='outside capacitor temperature rating':
             raise

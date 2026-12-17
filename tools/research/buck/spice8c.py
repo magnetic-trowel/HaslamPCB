@@ -7,21 +7,21 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
 import numpy as np
-from real8c import loop
+from real8c import loop,Compensation
 
 
-def check(L=4.4e-6,rd=.06,C=33e-6,esr=.00152,esl=.325e-9,fs=500e3):
+def check(L=4.4e-6,rd=.06,C=33e-6,esr=.00152,esl=.325e-9,fs=500e3,network=Compensation()):
     # Lossless matched line implements half-period delay. The source
     # impedance is zero and the far end is matched, so no divider.
     deck = f"""Return ratio
 Vs in 0 AC 1
 Rt in fb 13600
 Rb fb 0 3000
-R3 in lead 330
-C3 lead fb 2.7n
-C2 fb comp 100p
-R2 comp lag 1k
-C1 lag fb 27n
+R3 in lead {network.lead_R}
+C3 lead fb {network.lead_C}
+C2 fb comp {network.shunt_C}
+R2 comp lag {network.series_R}
+C1 lag fb {network.series_C}
 Gamp pole 0 fb 0 1
 Ra pole 0 316.227766016838
 Ca pole 0 79.577471545948n
@@ -51,7 +51,7 @@ quit
         f,x,y = np.loadtxt(Path(wd)/'loop.dat').T
     if len(f)<500 or not np.isfinite([f,x,y]).all():
         raise ValueError('incomplete AC analysis')
-    h = loop(f,L,rd,C,esr,esl,fs)
+    h = loop(f,L,rd,C,esr,esl,fs,network)
     return dict(points=len(f),max_relative=max(abs((x+1j*y)/h-1)))
 
 

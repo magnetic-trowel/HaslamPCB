@@ -94,21 +94,34 @@ def terminal(r,c):
         [OUTPUT.effective_uF(VO)*c.c_out]*2)*.5e-6
 
 
-def loop(f,L,rd,C,esr,esl,fs):
+@dataclass(frozen=True)
+class Compensation:
+    lead_R: float = 330
+    lead_C: float = 2.7e-9
+    series_R: float = 1000
+    series_C: float = 27e-9
+    shunt_C: float = 100e-12
+
+    def __post_init__(self):
+        if not all(np.isfinite(v) and v>0 for v in vars(self).values()):
+            raise ValueError('invalid Type III network')
+
+
+def loop(f,L,rd,C,esr,esl,fs,network=Compensation()):
     """LM27402 Type III negative return ratio (positive at DC)."""
     s = 2j*np.pi*f
     z = esr+s*esl+1/(s*C)
     load = 1/(IO/VO+1/z)
     plant = 7*load/(rd+s*L+load)
-    yi = 1/13600+1/(330+1/(s*2.7e-9))
-    yf = s*100e-12+1/(1000+1/(s*27e-9))
+    yi = 1/13600+1/(network.lead_R+1/(s*network.lead_C))
+    yf = s*network.shunt_C+1/(network.series_R+1/(s*network.series_C))
     a = 1/(10**(-50/20)+s/(2*np.pi*2e6))
     return plant*yi/(yf+(yi+yf+1/3000)/a)*np.exp(-s/(2*fs))
 
 
-def margins(L,rd,C,esr,esl,fs,n):
+def margins(L,rd,C,esr,esl,fs,n,network=Compensation()):
     f = np.geomspace(1,fs/2,n)
-    h = loop(f,L,rd,C,esr,esl,fs)
+    h = loop(f,L,rd,C,esr,esl,fs,network)
     db = 20*np.log10(abs(h))
     phase = 180+np.rad2deg(np.unwrap(np.angle(h)))
     def roots(y,x):
@@ -145,7 +158,7 @@ def currents(z,feed,drive,reference):
     return i,-np.einsum('ij,ij->i',z[:,6],i)
 
 
-def simulate(r,c=Corner(),n=128,reference=False,probe=None):
+def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation()):
     """Harmonic balance with prescribed PWM edges, no fitted board correction."""
     vin,fs = r['vin'],c.fs
     if tuple(r.get('refs',('U1','L1',*REFS)))!=('U1','L1',*REFS):
@@ -221,7 +234,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None):
     # Low-frequency common output mode for the averaged compensation test.
     output = np.r_[np.zeros(6),cap[-2:]/sum(cap[-2:]),1.]
     control = margins(L+output @ M @ output,rd+on+output @ R @ output,
-                      sum(cap[-2:]),OUTPUT.resistance(1e5),c.esl/2,fs,max(96,n*2))
+                      sum(cap[-2:]),OUTPUT.resistance(1e5),c.esl/2,fs,max(96,n*2),network)
     values = dict(loss_W=loss,ripple_V=ripple,wide_V=np.ptp(wave(v)),peak_A=max(il),
                   cap_A=max(np.linalg.norm(i[:,2:8],axis=0)),efficiency=5/(5+loss),**control)
     if min(il)<=0 or max(il)>knots[-1] or not np.isfinite([x for x in values.values() if x is not None]).all():
