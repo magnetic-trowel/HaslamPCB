@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M9a](#m9a-first-executable-synthesis-and-placement-handoff) generates discrete research circuits for the 3.32 V brief. Continue the pipeline through M12 and track outstanding qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M9b](#m9b-expand-the-candidate-space) compares integrated and discrete circuits and rechecks routed controls. Continue through M10–M12 and track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1571,9 +1571,49 @@ Of 24 circuits, nine passed the provisional M8c limits. Minimize worst loss and 
 
 ### M9b. Expand the candidate space
 
-- [ ] Implement a second, integrated power-stage template and compare it with the discrete path under the same contract. Separate clock settings from oscillator tolerance. Generate divider, compensation, current-sense and capacitor-bank options from supported part data.
-- [ ] Bind each circuit to reviewed part, footprint, sourcing and stackup records. Evaluate auxiliary circuitry. Return rejection reasons and unsupported conditions alongside the Pareto set.
-- [ ] Hand candidates to M10, re-extract routed boards and feed their actual performance back into circuit selection. Compare against the proxy rankings and retain uncertainty where the choice reverses.
+- [x] Generate integrated and discrete circuits under the same brief, separate oscillator settings from tolerances, and enumerate divider, compensation, current sense and capacitor choices.
+- [x] Attach research part records, copper lands, price and stock snapshots, candidate stackups, auxiliary checks, unsupported conditions and rejection evidence. Keep missing purchasing and footprint data explicit.
+- [x] Export placement inputs, reimport routed KiCad boards, check design identity, extract the circuit ports, rescore and retain ranking reversals. The first end-to-end control uses fixed integrated routes.
+- [ ] Before release, bind the unselected support parts, validate protection and loop behavior, verify the layout library and rerun on host-routed discrete and integrated candidates with thermal feedback. Carry these into M10–M11 and the TODO gates.
+
+**Search contract.** [Catalog](../../../tools/research/buck/catalog9b.py) and [enumeration](../../../tools/research/buck/search9b.py) target the original 11–15 V, 3.32 V, 5 W brief only. There are 288 LM27402 and 24 TPS62933 circuits. Each sees 27 cases, the Cartesian product of three frozen networks, three lines and the M8c nominal, slow and fast probes. These probes correlate tolerances. A complete corner sweep remains open. Two or four input MLCCs and one or two output MLCCs are populated. Open missing current paths exactly, retaining mutual impedance among active paths. Compare original and doubled feedback resistances. The discrete stage explores three series compensation resistances, two shunt capacitances and three DCR trip resistors per inductor.
+
+| Stage | Program | Low / nominal / high clock | Choke options |
+|---|---|---|---|
+| LM27402 | 20 kΩ FADJ | 400 / 500 / 600 kHz | 4.7 or 5.6 µH |
+| TPS62933DRLR | RT open | 450 / 500 / 550 kHz | 4.7 or 5.6 µH |
+| TPS62933DRLR | RT grounded | 1000 / 1200 / 1350 kHz | 2.2 µH |
+
+The [TPS62933 sheet](https://www.ti.com/lit/ds/symlink/tps62933.pdf) supplies DRL0008A lands, internal channel ratings, clock settings, timing limits, SS charging current and the 3.3 V guidance in Table 10-2. Use the M5 temperature curves, a 0.8 V divider reference, 33 nF soft start, a 100 nF bootstrap capacitor and internal current limiting. Test minimum effective output capacitance, nominal inductor ripple, on/off times, and high and low current limits. The 5.6 µH trial departs from the typical 4.7 µH recommendation. Internal compensation, actual switching losses and off-table loop stability remain unverified. Use explicit sensitivity assumptions of 5 ns edges, 6 nC total gate charge and 2 nC effective commutation charge. These are separate from the discrete MOSFET model. [Coilcraft XGL4030-222MEC](https://www.coilcraft.com/en-us/products/power/high-voltage-inductors/xgl/xgl4030/xgl4030-222/) adds 13.5/15 mΩ typical/maximum DCR, 40 MHz SRF and bias points at 3.1/5/7 A.
+
+Check nominal enable divider voltage, soft start, feedback tolerance, bootstrap sag and bias filter drop where applicable. Include enable divider and filter dissipation. Compare hot DCR drop at peak current to a low trip threshold including 1% resistor tolerance and comparator offset. All original 208 trials failed. Keeping the thresholds fixed, add the off-table integrated option and another discrete sense option. The discrete survivors use 12 kΩ and 5.6 µH, giving a nominal 3.81 A trip. The high-offset estimate at typical DCR reaches 4.199 A, close to the last 4.2 A bias point. Cold protection remains unresolved. The integrated 100 nF local bypass and auxiliary transients are present in the circuit but outside the six-site harmonic bank model.
+
+**Results.** [Full ledger](buck-m9b.csv). Eight provisional passes, six discrete and two integrated, all at 500 kHz nominal with 5.6 µH and all six bank sites populated. Require 15 mV filtered ripple and 2.4 A peak, retaining the M9a margin checks for discrete control. Unknown integrated margins are never assigned a numerical pass. Minimize loss, filtered ripple, partial unit-price subtotal, summed copper land area and static divider span. Preserve ties. Keep stage-specific frontiers alongside this exploratory comparison. Additional discrete objectives maximize minimum phase margin and minimum crossover. Three discrete and two integrated choices survive the respective stage frontiers.
+
+| Template | Worst modeled loss | Filtered ripple | Partial USD | Unselected support positions |
+|---|---:|---:|---:|---:|
+| Discrete | 901 mW | 14.17 mV | 16.78 | 22 |
+| Integrated | 698–699 mW | 13.71 mV | 9.69 | 10 |
+
+Use these figures for prioritization only. Prices include the M8c main parts and a [TPS62933 listing](https://www.digikey.com/en/products/detail/texas-instruments/TPS62933DRLR/15853991) at $1.50. No cost is imputed for unselected parts. Both templates flag capacitor stock gaps. Land area omits spacing and routing. Internal compensation evidence, supported BOM, completed layout and temperature checks are required before choosing a winner.
+
+[Verification](../../../tools/research/buck/verify9b.py) independently enumerates nondominated sets. On the recorded run 128 harmonics with eliminated constraints took 9.36 s, versus 22.73 s at 512 harmonics with augmented equations, excluding exports and routed extraction. All 312 screening decisions and three frontier sets agree. Maximum relative differences were 0.034% loss, 1.37% filtered ripple and 0.076% peak current. After collapsing duplicate pairs, signs matched 640/640, 177/178 and 144/144 respectively for reference differences above 1% of the larger value. Raw ripple differed by up to 50.6%. This compares numerical implementations with shared assumptions.
+
+**M10 handoff.** Each exported candidate has numbered pins, a BOM, detailed cases, two staging boards and a manifest with limitations. The [routing control](../../../tools/research/buck/route9b.py) exercises the 500 kHz integrated path. The [feedback reader](../../../tools/research/buck/feedback9b.py) checks the circuit, land sizes, net mapping, stack, KiCad DRC and file hash. Permit only the recorded library warnings. Use representative source/drain terminals for the discrete bridge. Extract populated branches only, remove the synthetic pickup and apply the dispersive impedance at each harmonic. Keep inherited device temperatures, room-temperature copper and one cell through thickness. Limit the field model to 120 MHz with relative permittivity 4.2. Compare both paths at 80 harmonics to stay inside the band.
+
+Both integrated divider variants were routed on each stack. All four boards have zero unconnected items and 18 library warnings each. Compare 1.6 and 1.15 mm span. Both levels preserve the decision reversal. The common proxy gives 13.72 mV, the 18 µm copper / 0.382 mm core gives 15.61 mV, and the 35 µm copper / 1.53 mm core gives 14.46 mV. Both foil and spacing change together. Retain all four for review, including the two that lose eligibility. The staging geometry, library, inherited temperatures and assumed dynamic parameters prevent release.
+
+Reproduce with single-thread BLAS, the research Python environment, `HASLAM_KICAD_CLI` and `NGSPICE`. Use empty output directories. For the routing control, run the route command for both exported integrated candidate directories in FULL.
+
+```sh
+python search9b.py QUICK --screen
+python search9b.py FULL
+python verify9b.py QUICK FULL
+python route9b.py FULL/integrated-500-562-4-2-1-0-0-internal
+python route9b.py FULL/integrated-500-562-4-2-2-0-0-internal
+python feedback9b.py FULL
+python -m unittest test_m9b
+```
 
 ## M10–M12. Autonomous design
 

@@ -58,7 +58,7 @@ class Corner:
     iq: float = .0045
 
     def __post_init__(self):
-        if (self.nominal_uH not in (4.7,5.6) or not np.isfinite(list(vars(self).values())).all() or
+        if (self.nominal_uH not in (2.2,4.7,5.6) or not np.isfinite(list(vars(self).values())).all() or
                 not 400e3<=self.fs<=600e3 or not .8<=self.l_scale<=1.2 or
                 not .9<=self.c_in<=1.1 or not .8<=self.c_out<=1.2 or
                 not 0<self.plateau<4.5 or abs(self.tempco)>.0015 or
@@ -79,9 +79,11 @@ def charge(v):
     return 6e-9*x
 
 
-def terminal(r,c):
+def terminal(r,c,active=None):
     t = r['temperature_C']
     temp = np.array([t[k] for k in REFS])
+    if active is not None:
+        temp = np.where(active,temp,25.)
     if np.any(temp < -55) or np.any(temp > [125]*4+[85]*2):
         raise ValueError('outside capacitor temperature rating')
     # CGA sheet, unbiased temperature plot. Separability under bias
@@ -101,6 +103,7 @@ class Compensation:
     series_R: float = 1000
     series_C: float = 27e-9
     shunt_C: float = 100e-12
+    divider_scale: float = 1.
 
     def __post_init__(self):
         if not all(np.isfinite(v) and v>0 for v in vars(self).values()):
@@ -113,10 +116,10 @@ def loop(f,L,rd,C,esr,esl,fs,network=Compensation()):
     z = esr+s*esl+1/(s*C)
     load = 1/(IO/VO+1/z)
     plant = 7*load/(rd+s*L+load)
-    yi = 1/13600+1/(network.lead_R+1/(s*network.lead_C))
+    yi = 1/(13600*network.divider_scale)+1/(network.lead_R+1/(s*network.lead_C))
     yf = s*network.shunt_C+1/(network.series_R+1/(s*network.series_C))
     a = 1/(10**(-50/20)+s/(2*np.pi*2e6))
-    return plant*yi/(yf+(yi+yf+1/3000)/a)*np.exp(-s/(2*fs))
+    return plant*yi/(yf+(yi+yf+1/(3000*network.divider_scale))/a)*np.exp(-s/(2*fs))
 
 
 def margins(L,rd,C,esr,esl,fs,n,network=Compensation()):
@@ -158,9 +161,16 @@ def currents(z,feed,drive,reference):
     return i,-np.einsum('ij,ij->i',z[:,6],i)
 
 
-def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation()):
+def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(),
+             *,population=REFS,integrated_hz=None):
     """Harmonic balance with prescribed PWM edges, no fitted board correction."""
-    vin,fs = r['vin'],c.fs
+    integrated = integrated_hz is not None
+    vin,fs = r['vin'],integrated_hz if integrated else c.fs
+    if integrated and not (450e3<=fs<=550e3 or 1e6<=fs<=1.35e6):
+        raise ValueError('unsupported TPS62933 clock')
+    active = np.array([k in population for k in REFS])
+    if not active[4] or not active[0] or len(population)!=sum(active):
+        raise ValueError('bank must include C1 and C6 with unique known references')
     if tuple(r.get('refs',('U1','L1',*REFS)))!=('U1','L1',*REFS):
         raise ValueError('unexpected port mapping')
     if not 11<=vin<=15 or not 2<=n<=1024:
@@ -171,19 +181,29 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         if (m.shape!=(9,9) or not np.isfinite(m).all() or
                 not np.allclose(m,m.T,atol=1e-16) or np.linalg.eigvalsh(m)[0]<-1e-16):
             raise ValueError('non-passive routing')
-    cap = terminal(r,c)
+    cap = terminal(r,c,active)
     rated = c.nominal_uH*1e-6
     knots,srf = (([0,2.1,3.2,4.4],26e6) if c.nominal_uH==4.7 else
                  ([0,2.,3.1,4.2],25e6))
+    if c.nominal_uH==2.2:
+        knots,srf = [0,3.1,5.,7.],40e6
     L = rated*c.l_scale*np.interp(IO,knots,[1,.9,.8,.7])
     rd = c.dcr*(1+.00393*(t['L1']-25))
     on = c.rds*np.interp(t['U1'],[-55,25,75,125,150],[.76,1,1.19,1.43,1.55])
     duty = (VO+IO*(rd+on+R[8,8])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045))
+    if integrated:
+        from parts5 import channels
+        high,low = channels(t['U1'])
+        duty = (VO+IO*(rd+low+R[8,8])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))
+        on = duty*high+(1-duty)*low
     pp = VO*(1-duty)/L/fs
     if pp>=2*IO or not 0<duty<1:
         raise ArithmeticError('outside CCM')
     tr = 2.8e-9*(1.7+1.4)/(4.5-c.plateau)
     tf = 2.8e-9*(1.2+1.4)/c.plateau
+    if integrated:
+        # Explicit sensitivity assumptions for the uncharacterized internal bridge.
+        tr,tf = 5e-9,5e-9
     k = np.arange(1,n+1)
     f = k*fs
     s = 2j*np.pi*f
@@ -197,6 +217,12 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     feed = window*((IO-pp/2)*pulse+pp*(pulse/duty-e)/a)
     drive = window*vin*pulse
     z = R+s[:,None,None]*M
+    routed = r.get('routing')
+    if routed is not None:
+        # A routed board has no synthetic victim and only populated ports.
+        indices,field = routed
+        ac = field.impedance(f)
+        z[:,indices[:,None],indices] = ac
     port = np.array([1,0,1,1,1,1,0,0,0])
     z += (.045+s*5e-9)[:,None,None]*np.outer(port,port)
     z[:,1,1] += 50
@@ -209,6 +235,17 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     # Lossy self-resonance proxy. Broadband core damping is unknown.
     branch = winding/(1+s*stray*winding)
     z[:,8,8] += branch
+    # Open unpopulated branches exactly, including mutual terms. The
+    # output constraint still includes the placeholder current, so remove
+    # its incidence in the reduced problem by changing the return basis.
+    for j in 2+np.flatnonzero(~active):
+        z[:,j,:] = z[:,:,j] = 0
+        z[:,j,j] = 1
+    if not active[5]:
+        # i6' = i6 + i7. A.T Z A with physical i6=i6'+i7'
+        # forces i7'=0 under either formulation.
+        z[:,7,:] += z[:,6,:]
+        z[:,:,7] += z[:,:,6]
     i,v = currents(z,feed,drive,reference)
     if probe is not None:
         probe.update(amps=i,volts=v,feed=feed,drive=drive)
@@ -223,6 +260,10 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     dc = np.zeros(9)
     dc[0],dc[-1] = IO*duty,IO
     cu = dc @ R @ dc+np.real(np.sum((i @ R)*i.conj()))
+    if routed is not None:
+        amps = i[:,indices]
+        excess = ac.real-R[np.ix_(indices,indices)]
+        cu += np.einsum('ki,kij,kj->',amps.conj(),excess,amps).real
     rms2 = np.sum(abs(winding_i)**2)
     breakdown = dict(copper=cu,capacitors=np.sum(abs(i[:,2:8])**2*esr),
         conduction=on*(IO**2+rms2),gate=2*c.qg*vin*fs,bias=vin*c.iq,
@@ -230,14 +271,22 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         commutation=vin*(charge(vin)+c.qrr)*fs,diode=2*.7*IO*c.dead*fs,
         winding_dc=rd*IO**2,winding_ac=np.sum(rw*abs(winding_i)**2),
         core=c.core*(fs/500e3)**1.5*np.ptp(il)**2.4,divider=VO**2/16600)
+    breakdown['divider'] /= network.divider_scale
     loss = sum(breakdown.values())
+    if integrated:
+        breakdown.update(gate=6e-9*vin*fs,bias=vin*12e-6,
+                         commutation=vin*2e-9*fs,divider=VO**2/(41500*network.divider_scale))
+        loss = sum(breakdown.values())
     # Low-frequency common output mode for the averaged compensation test.
-    output = np.r_[np.zeros(6),cap[-2:]/sum(cap[-2:]),1.]
-    control = margins(L+output @ M @ output,rd+on+output @ R @ output,
-                      sum(cap[-2:]),OUTPUT.resistance(1e5),c.esl/2,fs,max(96,n*2),network)
+    cout = cap[-2:]*active[-2:]
+    count = int(sum(active[-2:]))
+    output = np.r_[np.zeros(6),cout/sum(cout),1.]
+    control = {} if integrated else margins(L+output @ M @ output,rd+on+output @ R @ output,
+                      sum(cout),OUTPUT.resistance(1e5)*2/count,c.esl/count,fs,max(96,n*2),network)
     values = dict(loss_W=loss,ripple_V=ripple,wide_V=np.ptp(wave(v)),peak_A=max(il),
                   cap_A=max(np.linalg.norm(i[:,2:8],axis=0)),efficiency=5/(5+loss),**control)
     if min(il)<=0 or max(il)>knots[-1] or not np.isfinite([x for x in values.values() if x is not None]).all():
         raise ArithmeticError('invalid operating point')
-    return dict(values,vin=vin,watts=breakdown,duty=duty,
+    return dict(values,vin=vin,watts=breakdown,duty=duty,fs_Hz=fs,cout_F=sum(cout),
+                ripple_A=np.ptp(il),
                 currents_A=np.linalg.norm(i[:,2:8],axis=0).tolist())

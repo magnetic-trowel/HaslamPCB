@@ -15,8 +15,8 @@ def check(L=4.4e-6,rd=.06,C=33e-6,esr=.00152,esl=.325e-9,fs=500e3,network=Compen
     # impedance is zero and the far end is matched, so no divider.
     deck = f"""Return ratio
 Vs in 0 AC 1
-Rt in fb 13600
-Rb fb 0 3000
+Rt in fb {13600*network.divider_scale}
+Rb fb 0 {3000*network.divider_scale}
 R3 in lead {network.lead_R}
 C3 lead fb {network.lead_C}
 C2 fb comp {network.shunt_C}
