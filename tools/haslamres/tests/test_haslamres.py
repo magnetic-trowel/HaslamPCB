@@ -1048,13 +1048,13 @@ def test_store_reads_memo_is_scoped(monkeypatch):
 
 
 def test_constraint_override_is_another_task_and_only_where_the_board_has_one(tmp_path, monkeypatch):
-    """An experiment's `overrides` name picks boards/<id>/overrides/<name>.json (haslam.feasibility.overrides):
+    """An experiment's `constraint_overrides` name picks boards/<id>/overrides/<name>.json (haslam.feasibility.overrides):
     such a board runs a task of its own id, every other board its original task."""
     monkeypatch.setattr(haslamres, "STORE", tmp_path)
     d = tmp_path / "boards" / "b1" / "overrides"
     d.mkdir(parents=True)
     (d / "fab-min.json").write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.1}]}))
-    e = dict(overrides="fab-min")
+    e = dict(constraint_overrides="fab-min", overrides=[dict(what="tier ladder")])   # beside the tier records
     ov = haslamres.override_of(e, "b1")
     assert ov["name"] == "fab-min" and len(ov["sha256"]) == 64
     assert haslamres.override_of(e, "b2") is None and haslamres.override_of({}, "b1") is None

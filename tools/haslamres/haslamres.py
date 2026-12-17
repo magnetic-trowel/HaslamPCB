@@ -1012,7 +1012,8 @@ def cmd_exp_create(a):
              **({"suite": a.suite} if getattr(a, "suite", None) else {}),
              **({"cost_from": cost_from} if cost_from else {}), **({"arms": arms} if arms > 1 else {}),
              **({"over_cap": dict(reason=over_cap, boards=guard["over"])} if over_cap else {}),
-             **({"overrides": a.overrides} if getattr(a, "overrides", None) else {}),
+             # not "overrides": that key holds the session's tier and cap override records (overridden())
+             **({"constraint_overrides": a.overrides} if getattr(a, "overrides", None) else {}),
              **(getattr(a, "record", None) or {}))
     if a.tier != "sprint":
         e = overridden(e, f"tier {a.tier}")
@@ -1053,9 +1054,11 @@ def exp_task_id(e, bid, kind):
 
 def override_of(e, bid):
     """The rule changes an experiment runs this board under (haslam.feasibility.overrides): the change set
-    boards/<id>/overrides/<name>.json of the experiment's `overrides` name, as dict(name, path, sha256); None for
-    an experiment without one or a board without that file (it runs its original task)."""
-    name = (e or {}).get("overrides")
+    boards/<id>/overrides/<name>.json of the experiment's `constraint_overrides` name, as dict(name, path, sha256);
+    None for an experiment without one or a board without that file (it runs its original task)."""
+    name = (e or {}).get("constraint_overrides")
+    if not isinstance(name, str):
+        return None
     p = board_dir(bid) / "overrides" / f"{name}.json" if name else None
     if p is None or not p.exists():
         return None
