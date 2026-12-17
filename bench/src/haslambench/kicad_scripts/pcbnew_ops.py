@@ -877,7 +877,6 @@ def _net_names(board):
 
 
 # --- Zones a route method adds (transplant-routing --zones; score v10) ---
-OUTLINE_TOL_NM = 10000  # board outline grown by 10 um: its arcs are polygonized to ~5 um
 ZONE_COPY_IOU = 0.8  # an added zone this close to a human zone (same net and layer) is a copy
 
 
@@ -909,18 +908,6 @@ def _iou(a, b):
     return inter / u.Area() if u.Area() > 0 else 0.0
 
 
-def _outer_outline(board):
-    """The board's outer outline (cut-outs filled in), grown by OUTLINE_TOL_NM; None if none."""
-    poly = pcbnew.SHAPE_POLY_SET()
-    if not board.GetBoardPolygonOutlines(poly, False) or poly.OutlineCount() == 0:
-        return None
-    outer = pcbnew.SHAPE_POLY_SET()
-    for i in range(poly.OutlineCount()):
-        outer.AddOutline(poly.COutline(i))
-    outer.Inflate(OUTLINE_TOL_NM, pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, 1000)
-    return outer
-
-
 def _share_layer(a, b):
     return any(b.IsOnLayer(l) for l in _zone_layers(a))
 
@@ -930,8 +917,8 @@ def _added_zones(out, board, ref, nets):
 
     Added = not a teardrop and a uuid no input zone has. Each must be a copper zone (no rule
     area) on the board's enabled copper layers, on a net the task has (named; no net-less
-    zones), on a board with an outline, with a uuid of its own. Input zones that are missing or
-    changed are reported by _foreign.
+    zones), with a uuid of its own. Input zones that are missing or changed are reported by
+    _foreign.
 
     Judged by the copper the zone fills, not by its outline (score v16): KiCad's filler clips
     the fill to the board outline (less the edge clearance), knocks out every rule area that
@@ -939,8 +926,12 @@ def _added_zones(out, board, ref, nets):
     and knocks it out of the other (clearance included); at equal priority the zone uuid breaks
     the tie, the same way on every fill. DRC checks the refilled copper (copper_edge_clearance,
     items_not_allowed, clearance, unconnected), so an outline drawn past the board edge, across a
-    keepout or over another net's zone makes the copper it fills and is judged by that. Human
-    pours are drawn all these ways (task spec 12 hands them to the scorer as added zones).
+    keepout or over another net's zone makes the copper it fills and is judged by that. So does a
+    board whose Edge.Cuts do not chain into a closed outline (a 25 um gap at a corner): KiCad
+    fills and checks against the outline it infers (the bounding box of the edges), as it did for
+    the human layout that qualified the board (v10 to v15 refused every added zone there, "board
+    has no outline"). Human pours are drawn all these ways (task spec 12 hands them to the scorer
+    as added zones).
 
     Unique uuids are what keeps the fill well defined: KiCad 10.0.7's filler waits for the
     higher-priority zone of an overlapping pair to be filled first, and two zones of different
@@ -960,7 +951,6 @@ def _added_zones(out, board, ref, nets):
     if not added:
         return [], problems, None
     enabled = board.GetEnabledLayers()
-    outline = _outer_outline(board)
     accepted = []
     for z in added:
         u = z.m_Uuid.AsString()
@@ -977,8 +967,6 @@ def _added_zones(out, board, ref, nets):
             why.append("no net")
         elif name not in nets:
             why.append(f"net {name!r} not in the task")
-        if not why and outline is None:
-            why.append("board has no outline")
         if why:
             problems.append(dict(uuid=u, net=name, reasons=why))
         else:

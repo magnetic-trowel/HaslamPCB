@@ -34,12 +34,13 @@ Integrity (`zones`; any violation makes the result invalid and is listed in zone
   - only on the board's enabled copper layers;
   - on a net the task has, by name: no new nets and no net-less zones (floating copper connects
     nothing and is not routing);
-  - on a board with an outline. The zone is judged by the copper it fills, not by its outline
-    (v16): KiCad clips the fill to the board outline less the edge clearance and knocks out every
-    rule area that forbids pours, and DRC checks the refilled copper (copper_edge_clearance,
+  - judged by the copper it fills, not by its outline (v16): KiCad clips the fill to the board
+    outline less the edge clearance and knocks out every rule area that forbids pours, and DRC checks the refilled copper (copper_edge_clearance,
     items_not_allowed, clearance, width, zones_intersect), so an outline past the edge, across a
     keepout or over another zone at equal priority is legal (the filler breaks priority ties by
-    uuid, the same way on every fill, and knocks the winner out of the other net's zone);
+    uuid, the same way on every fill, and knocks the winner out of the other net's zone), and so is a
+    pour on a board whose Edge.Cuts do not chain into a closed outline (KiCad fills and checks it
+    against the outline it infers; v10 to v15 refused every added zone there);
   - a uuid no other zone has (KiCad 10.0.7's filler deadlocks on overlapping zones of different
     nets that tie on priority and uuid).
 Added copper graphics (v16; pcbnew_ops._added_graphics): board-level shapes on an enabled copper

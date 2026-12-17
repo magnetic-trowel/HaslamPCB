@@ -108,3 +108,23 @@ def test_placement_strip_gives_the_same(tmp_path):
     text = (tmp_path / "out.kicad_pcb").read_text()
     assert all(u not in text for u in STRIPPED) and all(u in text for u in GIVEN + RADIATORS)
     assert res["given_copper"]["zones_removed"] == 4, res
+
+
+@kicad
+def test_human_pours_score_on_an_outline_that_does_not_close(tmp_path):
+    """Edge.Cuts with a 25 um gap at a corner do not chain into an outline (GetBoardPolygonOutlines fails); KiCad
+    fills and checks against the outline it infers, as it did for the human layout that qualified the board. Score
+    v16 judges the human's pours by that fill: none is refused for want of an outline."""
+    text = FIXTURE.read_text()
+    rect = ('(gr_rect (start 100 100) (end 150 120) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") '
+            '(uuid "e0000000-0000-0000-0000-000000000001"))')
+    assert rect in text
+    edges = [((100, 100), (150, 100)), ((150, 100.025), (150, 120)), ((150, 120), (100, 120)), ((100, 120), (100, 100))]
+    lines = "\n\t".join(f'(gr_line (start {a[0]} {a[1]}) (end {b[0]} {b[1]}) (stroke (width 0.1) (type solid)) '
+                        f'(layer "Edge.Cuts") (uuid "e0000000-0000-0000-0000-00000000001{i}"))' for i, (a, b) in enumerate(edges))
+    ref = tmp_path / "ref.kicad_pcb"
+    ref.write_text(text.replace(rect, lines))
+    inp, dst = tmp_path / "in.kicad_pcb", tmp_path / "dst.kicad_pcb"
+    tools.run_ops("strip-routing", ref, inp)
+    res = tools.run_ops("transplant-routing", ref, inp, dst, ref, "--zones")
+    assert res["n_zone_problems"] == 0 and res["zones_added"] == 4, res
