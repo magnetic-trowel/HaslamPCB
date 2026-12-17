@@ -348,7 +348,15 @@ def _feed_mm(terms, t):
 
 
 def rail_widths(terms, poses):
-    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target).
+    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target):
+    rail_targets' first value."""
+    return {n: t for n, (t, _) in rail_targets(terms, poses).items()}
+
+
+def rail_targets(terms, poses):
+    """{net: (target mm, need mm)}: rail_widths' target, and the width the net's current asks for: the drop width and
+    the heat width, without the widening toward the feed width (the routing plan's retry width, at which a connection
+    that fails at the target is retried before the board minimum).
 
     The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
     with one width per net: the same current density J in every net, J = dV / (R_s L_max), L_max the longest
@@ -382,6 +390,8 @@ def rail_widths(terms, poses):
             w_drop = a / J                    # spends the whole budget along the longest path
             # better where there is room: toward the feed width, but no wider than where the net spends GOOD_SHARE of
             # its budget (beyond it, copper buys little drop and costs routing room: a 60 mA rail stays narrow)
-            w = max(w_drop, ipc_width_mm(a, inf['dT']), min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
-            out[net] = max(out.get(net, 0.0), w)
+            need = max(w_drop, ipc_width_mm(a, inf['dT']))
+            w = max(need, min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
+            t0, n0 = out.get(net, (0.0, 0.0))
+            out[net] = (max(t0, w), max(n0, need))
     return out

@@ -1,0 +1,66 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Necked retry at the current's need: constraints.retry_widths, bridge autorouter.retry_widths_um,
+distribution.rail_targets."""
+import pytest
+
+from haslam.route import bridge as B
+from haslam.route.constraints import Plan, RoutingClass, retry_widths
+
+
+def _plan(*classes, neck=0.127):
+    p = Plan(copper=["F.Cu", "B.Cu"])
+    p.min_width = p.neck_width = neck
+    p.classes = {n: RoutingClass(n, list(nets), n, {"F.Cu": w, "B.Cu": w}, (0.6, 0.3)) for n, w, nets in classes}
+    return p
+
+
+def test_a_class_is_retried_at_its_largest_need_between_the_neck_and_its_width():
+    p = _plan(("sig", 0.2, ["a"]), ("pwr", 1.2574, ["VOUT", "VBUS"]))
+    assert retry_widths(p, {"VOUT": 0.6758, "VBUS": 0.3}) == {"pwr": pytest.approx(0.6758)}
+
+
+def test_no_retry_width_where_it_would_repeat_a_search_or_a_net_has_no_need():
+    p = _plan(("pwr", 0.45, ["V33"]), ("low", 0.8, ["V5"]), ("mixed", 0.8, ["V12", "sig"]))
+    # the need is the class width (the class search), at the neck (the necked retry), a signal shares the class
+    assert retry_widths(p, {"V33": 0.45, "V5": 0.1, "V12": 0.5}) == {}
+
+
+def test_router_settings_send_the_retry_widths_and_nothing_without_them():
+    p = _plan(("sig", 0.2, ["a"]), ("pwr", 1.2, ["V"]))
+    assert "autorouter.retry_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
+    p.retry_widths = {"pwr": 0.6758, "pwr_2": 0.3}
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert s["autorouter.retry_widths_um"] == "pwr:675.8,pwr_2:300"
+    p.neck_width = None          # no necked retry at all: nothing to retry before it
+    assert "autorouter.retry_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
+
+
+def test_rail_targets_need_is_the_drop_and_heat_width_within_the_target():
+    from haslam.physics import distribution as D
+
+    class Comp:
+        hops = []
+
+        def lengths(self, st):
+            return [50.0]
+
+        def net_currents(self):
+            return {"V": 1.8}
+
+    class S:
+        kind = "distribution"
+        comps = [Comp()]
+        info = {"dV": 0.1, "dT": 10.0}
+
+    class T:
+        structs = [S()]
+        st = None
+
+        def total(self, poses):
+            return 0.0
+
+    t, need = D.rail_targets(T(), {})["V"]
+    w_drop = 1.8 / (0.1 / (D.R_S * 50.0))
+    assert need == pytest.approx(max(w_drop, D.ipc_width_mm(1.8, 10.0)))
+    assert t >= need and D.rail_widths(T(), {}) == {"V": t}

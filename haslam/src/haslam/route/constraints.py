@@ -151,6 +151,8 @@ class Plan:
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
+    retry_widths: dict = field(default_factory=dict)   # class name -> mm: where a connection that fails at class
+                                                       # width is retried before the neck (retry_widths)
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -635,22 +637,48 @@ def current_widths(board_path, opts, copper):
 
 def drop_widths(board_path, opts, copper):
     """{net: {layer: mm}}: the drop width of each rail the distribution term prices (width_drop), {} when off."""
+    return drop_targets(board_path, opts, copper)[0]
+
+
+def drop_targets(board_path, opts, copper):
+    """({net: {layer: mm}}, {net: mm}): drop_widths, and each such rail's need (rail_targets: its drop and heat
+    width, without the widening toward its feed width), both within power_copper's current_cap; ({}, {}) when off."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
-        return {}
+        return {}, {}
     from . import power_copper as PC
     try:
         from haslam.board.kicad_file import load
         from haslam.circuit.brief import build
-        from haslam.physics.distribution import rail_widths
+        from haslam.physics.distribution import rail_targets
         from haslam.physics.place_terms import Terms
         from haslam.physics.priors import Knobs
         board = load(board_path)
         T = Terms(board, build(board), knobs=Knobs(distribution=True, jit='off'))
-        need = rail_widths(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
+        tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
-        return {}
+        return {}, {}
     cap = PC.DEFAULTS["current_cap"]
-    return {n: {l: min(cap, w) for l in copper} for n, w in need.items()}
+    return ({n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()},
+            {n: min(cap, need) for n, (_, need) in tn.items()})
+
+
+def retry_widths(p, need):
+    """{class name: mm}: the width at which Freerouting retries a connection of the class that failed at its class
+    width, before the neck width (the fork's autorouter.retry_widths_um; builds without it neck at once): the
+    largest of its nets' needs (`need`, drop_targets: what the current asks of the copper, without the widening
+    toward the feed width), for a class whose every net has one. Only where that lies between the neck width and the
+    class's narrowest layer width: at or above the class width the class-width search has been tried, at or below
+    the neck the necked retry is the same search."""
+    out = {}
+    for name, rc in p.classes.items():
+        ws = [w for l, w in rc.widths.items() if w and (not rc.layers or l in rc.layers)]
+        if not rc.nets or not ws or any(not need.get(n) for n in rc.nets):
+            continue
+        w = up(max(need[n] for n in rc.nets))
+        lo = p.neck_width or p.min_width or 0.0
+        if lo + 1e-9 < w < min(ws) - 1e-9:
+            out[name] = w
+    return out
 
 
 def role_nets(board_path, opts):
@@ -715,7 +743,8 @@ def plan(info, board_path, opts=None):
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
-    for n, ws in drop_widths(board_path, opts, cu).items():
+    drop_w, drop_need = drop_targets(board_path, opts, cu)
+    for n, ws in drop_w.items():
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
     p.current_widths = {}
@@ -797,6 +826,7 @@ def plan(info, board_path, opts=None):
     # the narrowest class width (legal for every class: each class width is >= its own minimum, and the
     # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
     p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
+    p.retry_widths = retry_widths(p, drop_need)
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)
