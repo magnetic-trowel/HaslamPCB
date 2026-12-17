@@ -57,7 +57,8 @@ def run(a):
                     continue
                 t = time.perf_counter()
                 try:
-                    rec["kinds"][kind] = check(inp, reference=ref if kind == "route" and ref.exists() else None,
+                    kref = ref if kind == "route" else d / "place-fixed" / "reference" / "board.kicad_pcb"
+                    rec["kinds"][kind] = check(inp, reference=kref if kref.exists() else None,
                                                movable=mov)
                 except Exception as e:   # noqa: BLE001 - recorded per board
                     rec["kinds"][kind] = dict(error=f"{type(e).__name__}: {e}", trace=traceback.format_exc(limit=4),

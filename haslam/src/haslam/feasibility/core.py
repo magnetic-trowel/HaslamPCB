@@ -219,7 +219,36 @@ def spacing_findings(br, board, movable):
                               clearance_severity=br.severities.get("clearance", "error")),
             relax, fix="decide whether the fab builds the smaller clearance (relaxations); lower the rule to it, "
                        "or move the fixed parts / change the footprints, then check again"))
+    if movable and counted_any(br):
+        # parts the task moves, where the input puts them (a human placement as the start): not a proof (the placer
+        # may spread them), but the spacing the design was drawn to, and the clearance that would admit it
+        moved = [g for g in _gaps(br, board, items, lambda A, B: not fixed(A, B)
+                                  and board.footprints[A[3]].on_board and board.footprints[B[3]].on_board)
+                 if g[0] > TOL]
+        if moved:
+            gs = sorted(g[0] for g in moved)
+            req = max(g[1] for g in moved)
+            out.append(finding(
+                "placed_pads_below_clearance", "warn", "manufacturing",
+                f"Where the input places the parts the task moves, {len(moved)} pair(s) of pads of different parts "
+                f"are closer than the clearance ({req:.3f} mm): gaps from {gs[0]:.4f} mm, median "
+                f"{statistics.median(gs):.4f} mm. The design was drawn to a smaller clearance than the board's rules; "
+                f"the placer must spread these parts (more board area, longer nets) or the rule is too strict for "
+                f"this design.", objs(moved),
+                dict(pairs=len(moved), min_gap=round(gs[0], 4), median_gap=round(statistics.median(gs), 4),
+                     p10_gap=round(gs[len(gs) // 10], 4), required=round(req, 4), where=where(moved)),
+                [_relax(br, "clearance", _um(gs[0]), "space", scope="board",
+                        note="admits the input placement's gaps")],
+                proof=False, needs_decision=True,
+                assumed=dict(what="the input placement shows the spacing the design intends",
+                             basis="measured on the input's own part positions; the placer may move them apart"),
+                fix="decide whether the fab builds the smaller clearance; if so lower the rule to it, else accept a "
+                    "spread placement"))
     return out
+
+
+def counted_any(br):
+    return br.counted("clearance")
 
 
 def _grid_rules(br, pkg, need):
