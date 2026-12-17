@@ -25,6 +25,12 @@ def test_a_net_in_a_mixed_class_gets_its_own_need_without_the_others_having_one(
     assert retry_widths(p, {"GND": 0.302}) == {"GND": pytest.approx(0.302)}
 
 
+def test_no_retry_width_without_a_neck():
+    p = _plan(("mixed", 0.8, ["GND", "sig"]))
+    p.neck_width = None
+    assert retry_widths(p, {"GND": 0.302}) == {}
+
+
 def test_no_retry_width_where_it_would_repeat_a_search():
     p = _plan(("pwr", 0.45, ["V33"]), ("low", 0.8, ["V5"]), ("wide", 0.3, ["V12"]))
     # the need is the class width (the class search), at the neck (the necked retry), above the class width

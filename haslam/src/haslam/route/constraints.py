@@ -686,8 +686,10 @@ def retry_widths(p, need):
     without the widening toward the feed width). Per net, whatever the other nets of its class: only where the need
     lies between the neck width and its class's narrowest layer width (at or above the class width the class-width
     search has been tried, at or below the neck the necked retry is the same search)."""
-    lo = p.neck_width or p.min_width or 0.0
+    lo = p.neck_width
     out = {}
+    if not lo:                  # no necked retry: nothing to retry before it
+        return out
     for rc in p.classes.values():
         ws = [w for l, w in rc.widths.items() if w and (not rc.layers or l in rc.layers)]
         if not ws:
