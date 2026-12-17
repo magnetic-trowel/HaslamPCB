@@ -18,7 +18,7 @@ Measured on 45 two-arm A/Bs (5,087 board pairs):
 | **puzzles** | windows cut from human-clean boards, the human routing as known solution (not built yet) | seconds each | does the mechanism work at all; every change |
 | **sprint** | `sprint-frontier.txt` (60: cheap boards that responded in past A/Bs, a fifth random) and `sprint-quality.txt` (80: small human-clean boards with a converter, rich decoupling or a crystal) | no board over 0.5 CPU-h per method-run (priced from the control's own stored runs, else history, else killed runs or size; unpriced counts as over), unless the plan states why the question needs it (`--allow-over-cap`); arm commit built on origin/main (`--allow-off-main`); queue priority 5 or higher | every experiment |
 | **ladder** | `ladder.txt` (300 human-clean boards by footprints and layers, up to 400 footprints) | `--tier ladder`; needs a sprint result (not checked by the tool; the tier is recorded with the session) | confirming what passed sprint |
-| **canary** | `canary.txt` (28: merit boards over 1,000 pads, human-clean boards over 400 footprints) | `--tier canary`; one deep run per board | scaling regressions, router-engine work |
+| **canary** | `canary.txt` (28: merit boards over 1,000 pads, human-clean boards over 400 footprints) | `--tier canary`; weekly, one deep run per board | scaling regressions, router-engine work |
 
 Suites: `bench/suites/`. `merit-213.txt` is an archived regression set, not a tier.
 

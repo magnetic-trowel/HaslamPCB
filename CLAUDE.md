@@ -82,7 +82,7 @@ Several Claude sessions run experiments here at once; tokens are the scarce reso
 
 Every experiment runs on the sprint suites first; details: `docs/topics/verification/experiment-tiers.md`.
 - Suites in `bench/suites/`: `sprint-frontier.txt` + `sprint-quality.txt` (every experiment), `ladder.txt` (only what
-  passed sprint, `--tier ladder`), `canary.txt` (big boards, `--tier canary`).
+  passed sprint, `--tier ladder`), `canary.txt` (big boards, weekly, `--tier canary`).
 - `haslamres exp create|submit` print the estimated CPU-hours and refuse a sprint with a board whose history is over
   0.5 CPU-h per method-run. The refusal's second line says what to do. There is no total CPU-hour limit: size each
   experiment by its estimate, large enough to get a result without bogging down the shared host.

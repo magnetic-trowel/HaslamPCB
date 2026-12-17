@@ -27,7 +27,7 @@ Every experiment starts here. Tiers and rules: [experiment tiers](../../docs/top
    (step 3 prints it). `haslamres quality` is on branch `quality-report`, not merged yet: run it from a checkout of that branch.
 5. Verdict: better, worse or undecided, paired per board and seed; write it into the experiment folder, with the report's
    physics guard (a flagged arm bought completion with worse physics: say why that is acceptable, or it is not better). Only a change that
-   is better goes on to `ladder.txt` (`haslamres exp create ... --tier ladder`); `canary.txt` is not run per experiment.
+   is better goes on to `ladder.txt` (`haslamres exp create ... --tier ladder`); `canary.txt` runs weekly, not per experiment.
 
 Main's control (`SPRINT_BASES` in `tools/haslamres/haslamres.py`; one attempt per seed, no restart wrapper, no
 operating facts, counted-work budget 900 s × sqrt(footprints/40)): `--base bridge` is the bridge on the human placement,
