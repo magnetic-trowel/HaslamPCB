@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Legalize M9 components on the staging outline, dimensions in millimeters."""
 from random import Random
+from numba import njit
 import numpy as np
 from escape10 import fanout
 
@@ -9,6 +10,30 @@ from escape10 import fanout
 BODY = {'XGL4030':(4.4,4.4),'PWP0016A':(7.4,5.2),'Q3A':(3.8,3.6),
         'DRL0008A':(2.2,2.),'1206':(4.2,1.9),'0805':(3,1.5),
         '0603':(2.5,1.1),'wire':(6.6,3.2),'SOD-123':(4.5,1.9)}
+
+
+@njit(cache=True)
+def legal_sites(dx,dy,floor,boxes):
+    """Scan sorted half-mm rows, clipping exclusion rectangles once per row."""
+    result = np.empty((94*114,2))
+    used = 0
+    xs = np.arange(12.,69.,.5)
+    for row in range(94):
+        y = 12.+row*.5
+        if y<floor or y>59-dy:
+            continue
+        ok = np.ones(114,np.bool_)
+        for x,v,a,b in boxes:
+            if abs(y-v)<b:
+                # Use the original difference test even at fractional boundaries.
+                for i in range(114):
+                    if abs(xs[i]-x)<a:
+                        ok[i] = False
+        for i in range(114):
+            if ok[i] and 11+dx<=xs[i]<=69-dx:
+                result[used,0],result[used,1] = xs[i],y
+                used += 1
+    return result[:used]
 
 
 def place(parts,seed,*,fixed=None):
@@ -21,8 +46,6 @@ def place(parts,seed,*,fixed=None):
     hub = 'Q1' if discrete else 'U1'
     center = np.array([rng.randint(34,40),rng.randint(29,41)])
     # Candidate translations on a half mm grid. J1/J2 stay accessible at opposite edges.
-    xs,ys = np.meshgrid(np.arange(12,69,.5),np.arange(12,59,.5))
-    sites = np.column_stack((xs.ravel(),ys.ravel()))
     sizes = {k:np.array(BODY[p['package']])/2 for k,p in parts.items()}
     anchors = {'J1':(15,rng.randint(23,47)),'J2':(65,rng.randint(23,47)),hub:center}
     if fixed:
@@ -62,17 +85,15 @@ def place(parts,seed,*,fixed=None):
     gap = rng.choice([1.3,1.6,2.])
     for k in order:
         dx,dy = sizes[k]
-        ok = ((sites[:,0]>=11+dx)&(sites[:,0]<=69-dx)&
-              (sites[:,1]>=11+dy)&(sites[:,1]<=59-dy))
-        if fixed:
-            ok &= sites[:,1]>=anchors['Q2'][1]+4+dy
+        floor = max(11+dy,anchors['Q2'][1]+4+dy) if fixed else 11+dy
+        boxes = []
         for j,(x,y) in xy.items():
             a,b = sizes[j]+sizes[k]+gap
             if 'U1' in (k,j):
                 a += reserve-sizes['U1'][0]
                 b += .7
-            ok &= (abs(sites[:,0]-x)>=a)|(abs(sites[:,1]-y)>=b)
-        free = sites[ok]
+            boxes.append((x,y,a,b))
+        free = legal_sites(dx,dy,float(floor),np.array(boxes))
         if not len(free):
             raise ValueError('no legal placement')
         def distance(target):

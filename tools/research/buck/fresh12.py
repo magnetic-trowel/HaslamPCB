@@ -77,6 +77,7 @@ def worker(task,*,cache_dir=None):
     parts = build(d)
     for trial in range(24):
         t = seed+100*i+trial+(1000000 if d.integrated else 0)
+        snapshot = {}
         try:
             if d.integrated:
                 pos = place(parts,t)
@@ -88,13 +89,13 @@ def worker(task,*,cache_dir=None):
                 warnings = inspect(path,parts,stack)
             else:
                 routes = generate(d,t,width)
-                _,warnings = fill(path,d,routes,half,stack)
+                _,warnings = fill(path,d,routes,half,stack,snapshot=snapshot)
             sha = digest(path)
             data = dict(name=name,seed=t,choice=asdict(d),stack=stack,width=width,half=half,
                         sha=sha,warnings=warnings,route_s=perf_counter()-start,errors=errors)
             if cache_dir is not None:
                 from screen12 import save_screen
-                return save_screen(out,cache_dir,data,routes,d)
+                return save_screen(out,cache_dir,data,routes,d,snapshot=snapshot)
             job = path,sha,stack,d
             for ref in (bool(i%2),not bool(i%2)):
                 data['direct' if ref else 'fast'] = solve(job,ref)

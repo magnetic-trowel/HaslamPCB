@@ -41,6 +41,7 @@ def edit(task):
     for i in range(16):
         t = seed+i
         half,width = info['half'],info['width']
+        snapshot = {}
         try:
             if index%2==0 and i<10:
                 # A moved part invalidates the maze obstacles and all routed nets.
@@ -76,11 +77,11 @@ def edit(task):
                 path.write_text(render(parts,routes[0],info['stack'],*routes[1:]))
                 warnings = inspect(path,parts,info['stack'])
             else:
-                _,warnings = fill(path,d,routes,half,info['stack'])
+                _,warnings = fill(path,d,routes,half,info['stack'],snapshot=snapshot)
             data = dict(name=name,seed=t,parent=parent,edit=kind,choice=asdict(d),
                         stack=info['stack'],width=width,half=half,sha=digest(path),
                         warnings=warnings,route_s=perf_counter()-start,errors=errors)
-            return save_screen(out,cache,data,routes,d)
+            return save_screen(out,cache,data,routes,d,snapshot=snapshot)
         except (ArithmeticError,RuntimeError,ValueError) as e:
             errors.append([t,type(e).__name__,str(e)[:140]])
     write(out/(name+'.failed'),errors)

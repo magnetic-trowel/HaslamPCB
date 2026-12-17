@@ -195,7 +195,7 @@ class Run:
             coverage['checks'][-1] = 'Direct checks of contenders and sampled screen error'
             base['uncertainty'].append('Screening uses observed errors. Counts and rankings cover directly checked survivors.')
             if a.get('resolved'):
-                base['method'] = 'M12d full-resolution stressed build, selective nominal completion'
+                base['method'] = 'M12e geometry search, M12d full-resolution stressed build and selective nominal completion'
                 coverage['boundary_QR_checks'] = len(self.boundary)
                 coverage['checks'][-1] = 'Cycle reduction, direct KKT and uniform thermal mesh. M12c numerical guards.'
 

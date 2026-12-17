@@ -12,7 +12,8 @@ from mount5 import saved_fills,load
 from catalog9b import build,records
 from place10 import place
 from maze10 import route,render
-from feedback9b import inspect
+from feedback9b import check_parts,inspect
+from hashlib import sha256
 
 
 def layout(parts,seed):
@@ -102,7 +103,7 @@ def verify(path,pos,half):
     return corridor(pos,half).verify(saved_fills(path),load(path).vias)
 
 
-def fill(path,d,routes,half,stack='thin'):
+def fill(path,d,routes,half,stack='thin',*,snapshot=None):
     path.write_text(board(d,routes,half,stack))
     with TemporaryDirectory() as wd:
         report = Path(wd)/'drc.json'
@@ -113,7 +114,14 @@ def fill(path,d,routes,half,stack='thin'):
         issues = [x for x in r['violations'] if x['type']!='lib_footprint_issues']
         if issues or r['unconnected_items']:
             raise ValueError(str((issues+r['unconnected_items'])[:1])[:350])
-    warnings = inspect(path,build(d),stack)
-    if len(routes)>3:
-        return routes[3].verify(saved_fills(path),load(path).vias),warnings
-    return verify(path,routes[0],half),warnings
+    # KiCad already ran connectivity and DRC on the refilled board. Reimport
+    # its saved copper, and keep a separate DRC on the actual exported package.
+    sha = sha256(path.read_bytes()).hexdigest()
+    b = load(path)
+    check_parts(b,build(d),stack)
+    fills = tuple(saved_fills(path))
+    plane = routes[3] if len(routes)>3 else corridor(routes[0],half)
+    area = plane.verify(fills,b.vias)
+    if snapshot is not None:
+        snapshot.update(board=b,fills=fills,sha=sha)
+    return area,len(r['violations'])

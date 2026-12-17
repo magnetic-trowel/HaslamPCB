@@ -2251,6 +2251,54 @@ python profile12d.py BENCH FAST/profile.json --profile
 python -m unittest test_speed12d
 ```
 
+### M12e. Placement, routing and saved geometry
+
+The control is the M12d checkout at `cecc0944ac52396e86786b19295ae2cd115aaa30`. Use the same intent, seed 124000, 40 discrete and eight integrated seeds, two rounds of six children, three workers and single-threaded BLAS. Both branches start with no layouts or scores. The public entry point remains `python design12.py intent12.json --accelerated RUN`. The electrical and thermal solvers, verification guards, objectives and trial budgets are unchanged.
+
+- Scan placement rows against overlapping body envelopes. Keep the original coordinate order, floating point boundary tests, proximity objective and randomized choice among legal sites.
+- Keep the M12d Manhattan heuristic. A lateral step increases the estimated total cost by at most 29 plus the bend penalty. A via adds at most 360. This permits a ring of 512 priority buckets. Inside each bucket use a heap ordered by accumulated cost and then vertex ID, since incoming direction affects subsequent bend costs. Share stamped labels across branches. For a single target, a bounded reverse search can prove disconnection. If it runs out of space, run full A*.
+- Probe only the three launch rays for reserved escape vias. Build clearance once per net and update the via exclusion after each new same-net drill. New same-net segments leave the clearance test unchanged. Rebuild on net changes and after component moves. Pour and width mutations retain the parent centerlines.
+- Use the KiCad refill and DRC report for the discrete trial. Reimport the saved board once, check the stack, parts, pins, connected pour and stitches, and pass its geometry to stressed extraction with a file digest guard. A separate DRC still runs on the exported package. The audit runs an additional independent DRC on every saved trial survivor. Library warnings remain visible. Release stays disabled.
+
+**Measurements.** The [alternating comparison](buck-m12e-paired.json) covers 200 new placements, equally split between architectures, with five widths and both escape reservation settings. Placement fell from 3.03 to 1.24 s and routing from 47.21 to 23.69 s. Combined throughput improved 2.02× (48.16 to 23.72 CPU seconds). All 132 routed geometries and 68 failure nets matched, including 61 failed discrete and seven failed integrated first attempts.
+
+The [full profiles](buck-m12e-profiles.json) time fresh jobs. An exploratory pair before deterministic geometry ordering measured 307.16 s for M12d and 149.35 s for the prototype. Treat it as a diagnostic only. After the ordering fix we reversed execution order. The 267-test regression suite overlapped the beginning of the M12e run. The final repeat ran separately and reproduced all 60 route files, all 60 stressed metric sets and both online frontiers exactly. Profile keys d1/e1 denote the exploratory pair, e2/d2 the reverse pair and e3 the standalone repeat. The audit helper changed between e2 and e3, which changes the source digest.
+
+| Time or count | M12d | M12e reverse pair | M12e standalone |
+|---|---:|---:|---:|
+| Request including package, s | 211.86 | 204.49 | 200.56 |
+| Including imports, s | 213.87 | 206.48 | 203.18 |
+| Seed phase, s | 152.13 | 147.28 | 160.06 |
+| Two generations, s | 32.82 | 35.18 | 20.41 |
+| Selective verification, s | 24.28 | 19.8 | 17.43 |
+| Geometry worker sum, s | 290.42 | 241.96 | 209.29 |
+| Maze worker sum, s | 173.48 | 82.52 | 92.93 |
+| Stressed solves worker sum, s | 240.35 | 287.08 | 311.01 |
+| Trial subprocess worker sum, s | 109.47 | 151.46 | 107.79 |
+| Trial subprocess launches | 112 | 64 | 64 |
+
+The M12d run also varied substantially between trials. The machine ran unrelated work and KiCad startup varied even on unmodified boards. Do not extrapolate a single end-to-end factor. The most reliable effects are the alternating kernel measurements, exact equality of the 260 maze calls and the reduction from 112 to 64 trial KiCad calls. The export DRC is separate. The two-generation elapsed time actually increased in the reverse pair despite faster maze work.
+
+**Verification.** The [audit](buck-m12e-audit.json) compares the reverse pair. It verifies manifests, trial errors, route tuples and reimported geometry on both processes using the same deterministic reader. Each checkout completed 45 withheld nominal builds after its own 15 online checks. All 60 boards passed separate saved-board DRC with library warnings. All 300 candidate IDs had the same eligibility over 9,000 conditions. Each implementation's online loss–ripple and thermal frontiers exactly matched its own exhaustive enumeration. Exhaustive protection and stability comparisons use every board. Enable `--verify-margins` for those objectives online.
+
+KiCad writes items in varying order. Sorting footprints, lands, tracks and vias before polygon operations prevents that order from perturbing simplification and meshing. The physical routing input is unchanged. Maximum absolute differences from M12d across all conditions were 54.08 µW, 26.33 µV filtered ripple, 0.02007 °C, 52.39 µA of headroom, 0.00411° phase and 0.000077 dB gain. These measure software differences under shared physics. They do not establish absolute accuracy against hardware or provide bounds for new layouts.
+
+The d111 pour edit recreated d035 with the same routes, stack and copper. Six network variants are duplicated. Removing these aliases for comparison leaves 294 designs on 59 distinct layouts. The physical frontiers matched exactly (52 power, 59 thermal, 78 protection and 85 loop). All four recommendations matched. The raw M12e fronts retained six extra IDs each for power, thermal and protection, and three for loop, with zero misses. All 36 strict ordering changes involve the duplicate ripple values (maximum prior gap 4.17e−17 V). All 251,526 distinct comparisons, 42,624 tolerance directions and 304 mutation directions matched. Direction triples in the audit give disagreement count, comparisons and largest discrepant gap.
+
+**Follow-up.** Coalesce equivalent candidates before solving while retaining aliases for provenance. Study persistent KiCad workers and measure startup separately. Recheck numerical guards for hard constraints on broader board families, since reader order alone moved some values more than the historical solver-only guard.
+
+**Reproduction.** Use a sibling copy of the M12d buck source and fixtures at the same depth under tools/research. Run each command separately with the same KiCad CLI, PYTHONHASHSEED=0, OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Warm the compiled kernels on both versions before timing. The full profile starts before imports and stops after the design package returns. It records nested worker totals, so fill includes its subprocess and route includes placement, maze, refill and failed attempts. The paired study alternates version order and compares placement, all track and via tuples, or the failing net on each attempted route. Its free placements exercise the router without the fixed discrete corridor or recovery loop. They are separate from the verified converter population.
+
+```text
+python profile12e.py ../.control12e OLD
+python profile12e.py . NEW
+python audit12e.py --complete ../.control12e OLD
+python audit12e.py --complete . NEW
+python audit12e.py OLD NEW audit.json
+python bench12e.py ../.control12e paired.json 200
+python -m unittest test_speed12e
+```
+
 ### Next M12 work
 
 - [ ] Test brief extraction against paraphrases, omissions, contradictory units and unsupported constraints. Check that the structured intent preserves every mandatory condition before running an expensive study.

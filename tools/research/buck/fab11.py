@@ -33,8 +33,8 @@ BUILDS = (Process(),Process(.9,.012,.03,-.02,.016,1.08,3.95,.9),
           Process(1.1,-.012,-.03,.02,.024,.92,4.45,1.1))
 
 
-def shape_board(path,p):
-    b = load(path)
+def shape_board(path,p,*,board=None,fills=None):
+    b = load(path) if board is None else board
     s = b.stackup
     if s.source!='file' or s.copper!=['F.Cu','B.Cu'] or b.graphics or b.copper:
         raise ValueError('expected explicit two-layer staging board')
@@ -42,8 +42,10 @@ def shape_board(path,p):
     shapes,pads = {},{}
     def add(net,layer,g):
         shapes.setdefault((net,layer),[]).append(g)
-    for f in b.footprints:
-        for pad in f.pads:
+    # KiCad may serialize by a fresh UUID. Stabilize polygon overlay,
+    # simplification and mesh order before assigning any field unknowns.
+    for f in sorted(b.footprints,key=lambda f:f.ref):
+        for pad in sorted(f.pads,key=lambda a:a.number):
             if pad.kind!='smd' or pad.shape!='rect' or 'F.Cu' not in pad.layers:
                 raise ValueError('unsupported land')
             g = place_geom(pad_shape(pad,'F.Cu'),f.x,f.y,f.rot,f.side)
@@ -54,14 +56,14 @@ def shape_board(path,p):
             if not contact.area:
                 raise ValueError('lost contact')
             pads[key] = net,contact
-    for t in b.tracks:
+    for t in sorted(b.tracks,key=lambda t:(t.net or "",t.layer,t.start,t.end,t.width)):
         if t.mid or t.width<=2*p.etch:
             raise ValueError('unsupported or vanished track')
         add(t.net,t.layer,sh.LineString([t.start,t.end]).buffer(t.width/2,quad_segs=8))
-    for net,layer,g in saved_fills(path):
+    for net,layer,g in (saved_fills(path) if fills is None else fills):
         add(net,layer,g)
     holes = []
-    for v in b.vias:
+    for v in sorted(b.vias,key=lambda v:(v.net or "",v.x,v.y,v.size,v.drill)):
         if v.type!='through' or v.drill<=0 or v.size/2-p.etch<=np.hypot(p.dx,p.dy)+v.drill/2+p.plating:
             raise ValueError('insufficient annulus')
         for layer in layers:
@@ -86,8 +88,13 @@ def shape_board(path,p):
 
 
 class Fabricated(Domain):
-    def __init__(self,path,d,p,span=1.5):
-        outline,cu,pads,holes,foil,gap = shape_board(path,p)
+    def __init__(self,path,d,p,span=1.5,*,snapshot=None):
+        inputs = dict(snapshot or {})
+        if inputs:
+            from hashlib import sha256
+            if inputs.pop('sha')!=sha256(path.read_bytes()).hexdigest():
+                raise ValueError('stale copper snapshot')
+        outline,cu,pads,holes,foil,gap = shape_board(path,p,**inputs)
         self.outline = outline
         self.gap_m = gap*.001
         self.conductivity = p.conductivity

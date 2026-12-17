@@ -19,8 +19,7 @@ BAND = 120e6
 HARMONICS = 80  # 1.35 MHz maximum clock -> 108 MHz
 
 
-def inspect(path,parts,stack):
-    b = load(path)
+def check_parts(b,parts,stack):
     spec = STACKS[stack]
     if (b.stackup.source!='file' or b.stackup.copper!=['F.Cu','B.Cu'] or
             b.stackup.cu_thickness!=[spec['foil']]*2 or b.stackup.gaps!=[spec['core']] or
@@ -40,6 +39,10 @@ def inspect(path,parts,stack):
                 raise ValueError('unreviewed land '+f.ref)
     if not b.tracks:
         raise ValueError('unrouted')
+
+
+def inspect(path,parts,stack):
+    check_parts(load(path),parts,stack)
     with TemporaryDirectory() as wd:
         report = Path(wd)/'drc.json'
         subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--format','json',

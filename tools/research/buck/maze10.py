@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Two-layer rectilinear tree routing with variable width and via keepouts."""
-from heapq import heappush,heappop
+from queue12e import search,workspace
 from random import Random
 import numpy as np
 from numba import njit
@@ -36,49 +36,32 @@ def mask(obstacles,net,width):
 
 
 @njit(cache=True)
+def launch_site(obstacles,net,x,y,direction):
+    # Probe only the three short escape rays, in the original order.
+    for dx,dy in ((direction,0),(0,1),(0,-1)):
+        for k in range(1,18):
+            a,b = x+k*dx,y+k*dy
+            if not (0<=a<=580 and 0<=b<=480):
+                break
+            blocked,drill = False,False
+            for u,v,w,h,layer,n,kind in obstacles:
+                if n==net and kind==0:
+                    continue
+                gap = max(u-a,a-w,v-b,b-h)
+                if n!=net and layer!=1 and gap<2.999:
+                    blocked = True
+                    break
+                if gap<(5. if kind==2 and n==net else 4.999):
+                    drill = True
+            if blocked:
+                break
+            if not drill:
+                return a,b
+    return -1,-1
+
+
 def path(grid,tree,start,via_cost,bend,bounds):
-    W,H = 581,481
-    plane = W*H
-    dist = np.full(2*plane,2**30,np.int32)
-    prev = np.full(2*plane,-1,np.int32)
-    dist[start] = 0
-    queue = [(0,0,start)]
-    xmin,ymin,xmax,ymax = bounds
-    while queue:
-        _,cost,p = heappop(queue)
-        if cost!=dist[p]:
-            continue
-        if tree[p]:
-            out = [p]
-            while p!=start:
-                p = int(prev[p])
-                out.append(p)
-            return out
-        z = p//plane
-        y,x = (p%plane)//W,p%W
-        for delta in (1,-1,W,-W,plane*(1-2*z)):
-            if ((delta==1 and x==W-1) or (delta==-1 and x==0) or
-                (delta==W and y==H-1) or (delta==-W and y==0)):
-                continue
-            q = p+delta
-            if abs(delta)==plane:
-                if grid[2,y,x]:
-                    continue
-                step = via_cost
-            else:
-                blocked = grid[z,(q%plane)//W,q%W]
-                if blocked==2:
-                    continue
-                step = 10+blocked*8+int(z)
-                if prev[p]>=0 and p-prev[p]!=delta:
-                    step += bend
-            if cost+step<dist[q]:
-                dist[q] = cost+step
-                prev[q] = p
-                a,b = q%W,(q%plane)//W
-                lower = max(0,xmin-a,a-xmax)+max(0,ymin-b,b-ymax)
-                heappush(queue,(cost+step+10*lower,cost+step,q))
-    return [start][:0]
+    return search(grid,tree,start,via_cost,bend,bounds,1,*workspace())
 
 
 def decode(index):
@@ -147,26 +130,18 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
                 if ref[0] not in 'RCD':
                     continue
                 n = codes[key]
-                launch = mask(np.array(obstacles,float),n,.2)
                 direction = 1 if x>(pos[ref][0]-11)*10 else -1
-                found = False
-                for dx,dy in [(direction,0),(0,1),(0,-1)]:
-                    for k in range(1,18):
-                        a,b = x+k*dx,y+k*dy
-                        if not (0<=a<=580 and 0<=b<=480) or launch[0,b,a]==2:
-                            break
-                        if not launch[2,b,a]:
-                            obstacles.append((min(a,x)-1,min(b,y)-1,max(a,x)+1,max(b,y)+1,0,n,0))
-                            obstacles.append((a-3,b-3,a+3,b+3,2,n,0))
-                            found = True
-                            break
-                    if found:
-                        break
+                a,b = launch_site(np.array(obstacles,float),n,x,y,direction)
+                if a>=0:
+                    obstacles.append((min(a,x)-1,min(b,y)-1,max(a,x)+1,max(b,y)+1,0,n,0))
+                    obstacles.append((a-3,b-3,a+3,b+3,2,n,0))
     order = list(nets)
     rng.shuffle(order)
     ranks = ['HG','LG','SW','GND','VIN','OUT','BOOT','FB','SS','EN']
     order.sort(key=lambda k:-1 if k==first else ranks.index(k) if k in ranks else 30)
     via_cost,bend = rng.randint(180,360),rng.randint(20,46)
+    labels = workspace()
+    stamp = 0
     for key in order:
         n = codes[key]
         wide = preferred if key in POWER else .2
@@ -178,12 +153,15 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
         tree[y*581+x] = True
         done = [(x,y)]
         bounds = (x,y,x,y)
+        # Same-net segments never block another branch. Only new drills
+        # affect the via mask, so paint their open clearance rectangles below.
+        g = mask(np.array(obstacles,float),n,wide)
         while left:
             k = min(range(len(left)),key=lambda i:min(abs(left[i][0]-x)+abs(left[i][1]-y) for x,y in done))
             x,y,_ = left.pop(k)
             done.append((x,y))
-            g = mask(np.array(obstacles,float),n,wide)
-            steps = path(g,tree,y*581+x,via_cost,bend,bounds)
+            stamp += 1
+            steps = search(g,tree,y*581+x,via_cost,bend,bounds,stamp,*labels)
             if not steps:
                 raise ValueError('unrouted '+key)
             if len(steps)==1:
@@ -198,6 +176,7 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
                 delta = steps[i+1]-steps[i]
                 if abs(delta)==581*481:
                     vias.append((x,y,n))
+                    g[2,max(0,y-7):y+8,max(0,x-7):x+8] = 2
                     obstacles.append((x-3,y-3,x+3,y+3,2,n,2))
                     i += 1
                     continue
