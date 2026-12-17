@@ -442,6 +442,13 @@ OBD = os.path.join("/var/tmp", os.environ.get("USER", ""), "elastic/inputs/obd-s
 POSES = os.path.join("/var/tmp", os.environ.get("USER", ""), "elastic/test-poses")
 
 
+def real_board(path):
+    """Skip a test whose real board input (kept locally, off the repository) is missing, unless the host says it
+    has them (HASLAM_REAL_BOARDS set): there a missing input fails the test instead of skipping it silently."""
+    return pytest.mark.skipif(not os.path.exists(path) and not os.environ.get("HASLAM_REAL_BOARDS"),
+                              reason="real board input not present on this host")
+
+
 def _seeded(path):
     """The board at fixed seeded poses: relax.seed + relax.relax once, the poses stored locally (they are a part
     layout of that board, so they stay off the repository) under the input file's hash, and applied from then on,
@@ -468,7 +475,7 @@ def _seeded(path):
     return d
 
 
-@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
+@real_board(OBD)
 def test_warm_start_jitter_on_a_real_board():
     d = _seeded(OBD)
     p1 = P.plan(d)
@@ -497,18 +504,49 @@ def test_warm_start_keeps_topology_through_a_1mm_move():
     assert s2["crossings"] <= s1["crossings"] + max(3, int(0.16 * len(p2.bands)))
 
 
-@pytest.mark.skipif(not os.path.exists(OBD), reason="real board input not present on this host")
-def test_warm_start_1mm_move_on_a_real_board():
+JITTER_SEEDS = range(10)
+
+
+@pytest.fixture(scope="module")
+def moved_plans():
+    """obd-solar at the stored poses, planned once; then per jitter seed a random 1 mm move of every body, planned
+    warm (from the first plan) and fresh."""
     d = _seeded(OBD)
     p1 = P.plan(d)
-    _jitter(d, 1.0)
-    s2 = P.summary(P.plan(d, prev=p1))
-    # at the stored seeded poses (_seeded) a random 1 mm move of every body breaks 15 of 123 carried lines
-    # (bodies packed closer than the 10 % target assumed: lines run into walls, pad exits are buried); the limit
-    # holds today's planner there, the 10 % target stays the goal. With one price (price.py, 2026-12-06) 23 of 123:
-    # the physical via (1.2 mm on this board instead of 3) and the bands' worth instead of fixed tensions make more
-    # routes near-equal (18 with only the via at 3 mm, 20 with only the worth at 1)
-    assert s2["rerouted"] < 0.2 * len(p1.bands)
+    out = {}
+    for js in JITTER_SEEDS:
+        d = _seeded(OBD)
+        _jitter(d, 1.0, seed=js)
+        out[js] = (P.summary(P.plan(d, prev=p1)), P.summary(P.plan(d)))
+    return out
+
+
+def _has_reason(r):
+    """plan()'s warm-start promise: a carried band is searched again only when it no longer threads, or when its
+    conflicts or overflow got worse than in the previous plan (overflow beyond the planner's own allowance)."""
+    return (r["unthreaded"] or r["cross"] > r["base_cross"]
+            or r["over"] > r["base_over"] + max(P.OVER_TOL, P.OVER_REL * r["base_over"]))
+
+
+@real_board(OBD)
+def test_warm_start_1mm_move_searches_a_band_again_only_for_a_reason(moved_plans):
+    bad = {}
+    for js, (warm, _fresh) in moved_plans.items():
+        got = warm["searched"]
+        assert sum(r["ended"] == "rerouted" for r in got) == warm["rerouted"]
+        assert sum(r["ended"] == "repulled" for r in got) == warm["repulled"]
+        no = [r for r in got if not _has_reason(r)]
+        if no:
+            bad[js] = no
+    assert not bad, bad
+
+
+@real_board(OBD)
+def test_warm_start_1mm_move_is_no_worse_than_a_fresh_plan(moved_plans):
+    worse = {js: dict(warm=(w["crossings"], round(w["overflow"], 3)), fresh=(f["crossings"], round(f["overflow"], 3)))
+             for js, (w, f) in moved_plans.items()
+             if w["crossings"] > f["crossings"] or w["overflow"] > f["overflow"]}
+    assert not worse, worse
 
 
 def test_ground_field_prices_other_nets_only():
@@ -639,7 +677,7 @@ def test_random_walk_crossings_do_not_creep(path):
     # fresh plan at the final poses (mean of three seeds: one fresh plan varies by several crossings from one
     # pose to the next), and each round searches under 10 % of the bands freely (before: bme280-array 28 -> 56
     # crossings over the 8 rounds against 36 fresh; now 28 -> 34)
-    if not os.path.exists(path):
+    if not os.path.exists(path) and not os.environ.get("HASLAM_REAL_BOARDS"):
         pytest.skip("real board input not present on this host")
     d, _p, rows = _random_walk(path)
     fresh = np.mean([P.summary(P.plan(d, seed=s))["crossings"] for s in range(3)])
