@@ -431,6 +431,36 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
     assert all(u in text for u in path | {ant})
 
 
+# copper of R1 alone that runs from its pad 1 up and along the top edge past R2 to the right edge (a trace
+# from a module's pad to its antenna connector): R1 with it spans 21 x 6 mm of the 30 x 10 mm board
+_N1_TRACE = [("108.9 100.5", "109.2 104.6", "c4000000-0000-0000-0000-000000000001"),
+             ("108.9 100.5", "129.5 100.9", "c4000000-0000-0000-0000-000000000002")]
+
+
+@needs_kicad
+@pytest.mark.parametrize("lock,folded", [("R2", 0), (None, 2)])
+def test_place_inputs_keep_copper_that_leaves_its_part_no_spot(tmp_path, lock, folded):
+    """Copper of one moved part is folded into it only if the part with it still has a spot on the board clear of
+    the parts that stay. With R2 locked mid-board, R1 and its trace (21 x 6 mm) fit nowhere beside R2 (18.5 mm
+    to its left, 3.5 mm above and below it), so the trace stays on the board at the human's position, as base
+    keeps it; with R2 free to move, the trace folds into R1."""
+    src = tmp_path / "src.kicad_pcb"
+    text = FIXTURE.read_text()
+    if lock:
+        text = text.replace(f'(property "Reference" "{lock}"', f'(locked yes) (property "Reference" "{lock}"', 1)
+    text = text.rstrip()
+    src.write_text(text[:-1] + "".join(_cu_rect(a, b, u, 1) for a, b, u in _N1_TRACE) + ")\n")
+    dst = tmp_path / "input.kicad_pcb"
+    res = tools.run_ops("strip-placement", src, dst)
+    out = dst.read_text()
+    assert res["folded_copper"] == folded and res["placement_copper"] == 0, res
+    if folded:
+        assert _N1_TRACE[0][2] in out and _N1_TRACE[1][2] not in out   # one pad, named by the first shape
+    else:
+        assert all(u in out for *_, u in _N1_TRACE)
+        assert out.count("gr_rect") - text.count("gr_rect") == 2   # both still board graphics
+
+
 @needs_kicad
 @pytest.mark.parametrize("spreads,dropped,folded", [(False, 1, 0), (True, 0, 1)])
 def test_place_inputs_strip_copper_tying_terminals_of_one_part(tmp_path, spreads, dropped, folded):

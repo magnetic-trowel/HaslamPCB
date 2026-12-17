@@ -338,7 +338,90 @@ def _placement_copper(board):
             drop += group
         else:
             fold.append((next(iter(fps.values())), touched, group))
-    return drop, fold
+    # copper that would leave its part no spot clear of the parts that stay (a trace from a module's pad
+    # across the board to its antenna connector, weaving between mounting holes) is not part of the part:
+    # it stays on the board at the human's position, as copper of the layout, and the part moves without it.
+    # A part with no such spot even without it (a module overhanging the edge) folds as before: the copper
+    # does not change that
+    kept, extra = [], {}
+    for fp, touched, group in fold:
+        u = fp.m_Uuid.AsString()
+        if _fits_clear(board, fp, extra.get(u, []) + group) or not _fits_clear(board, fp, extra.get(u, [])):
+            kept.append((fp, touched, group))
+            extra.setdefault(u, []).extend(group)
+    return drop, kept
+
+
+def _box(items):
+    """Bounding box (x0, y0, x1, y1) in nm of items with GetBoundingBox(), or None."""
+    bs = [i.GetBoundingBox() for i in items]
+    if not bs:
+        return None
+    return (min(b.GetLeft() for b in bs), min(b.GetTop() for b in bs),
+            max(b.GetRight() for b in bs), max(b.GetBottom() for b in bs))
+
+
+def _union_box(*bs):
+    bs = [b for b in bs if b is not None]
+    return (min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)) if bs else None
+
+
+def _extent(fp, shapes=()):
+    """A footprint's extent on the board: its pads, the courtyards it draws and `shapes`, as a box (nm)."""
+    fp.BuildCourtyardCaches()
+    cy = []
+    for ly in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
+        c = fp.GetCourtyard(ly)
+        if c.OutlineCount():
+            b = c.BBox()
+            cy.append((b.GetLeft(), b.GetTop(), b.GetRight(), b.GetBottom()))
+    return _union_box(_box(list(fp.Pads())), _box(list(shapes)), *cy)
+
+
+def _fits_clear(board, fp, shapes):
+    """Whether footprint fp with `shapes` folded in has a spot on the board clear of the footprints that stay
+    (_anchored): its extent (pads, drawn courtyards and the shapes, as a box), at any position and any quarter
+    turn, inside the outline and overlapping no box of a staying footprint on its side or with holes through
+    the board. Candidate spots are the ones whose left and top edges meet an edge of the board or of a staying
+    footprint (a free box can always slide there)."""
+    e = _extent(fp, shapes)
+    if e is None:
+        return True
+    w, h = e[2] - e[0], e[3] - e[1]
+    outline = pcbnew.SHAPE_POLY_SET()
+    if not (board.GetBoardPolygonOutlines(outline, False) and outline.OutlineCount()):
+        return True
+    ob = outline.BBox()
+    bx0, by0, bx1, by1 = ob.GetLeft(), ob.GetTop(), ob.GetRight(), ob.GetBottom()
+    front = fp.GetLayer() == pcbnew.F_Cu
+    stays = []
+    for f in board.GetFootprints():
+        if f.m_Uuid.AsString() == fp.m_Uuid.AsString() or not _anchored(f):
+            continue
+        through = any(p.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH) for p in f.Pads())
+        if through or (f.GetLayer() == pcbnew.F_Cu) == front:
+            b = _extent(f)
+            if b is not None:
+                stays.append(b)
+    xs = sorted({bx0} | {b[2] for b in stays})
+    ys = sorted({by0} | {b[3] for b in stays})
+
+    def inside(x0, y0, x1, y1):
+        x0, y0, x1, y1 = x0 + 1000, y0 + 1000, x1 - 1000, y1 - 1000   # corners on the outline count as inside
+        return all(outline.Contains(pcbnew.VECTOR2I(int(x), int(y))) for x, y in
+                   ((x0, y0), (x1, y0), (x1, y1), (x0, y1), ((x0 + x1) // 2, (y0 + y1) // 2)))
+
+    for ww, hh in {(w, h), (h, w)}:
+        for x in xs:
+            for y in ys:
+                r = (x, y, x + ww, y + hh)
+                if r[2] > bx1 or r[3] > by1:
+                    continue
+                if any(r[0] < b[2] and b[0] < r[2] and r[1] < b[3] and b[1] < r[3] for b in stays):
+                    continue
+                if inside(*r):
+                    return True
+    return False
 
 
 def _joins_terminals(pads, shapes):
