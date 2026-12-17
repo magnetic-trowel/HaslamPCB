@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The via every haslam stage lays for a net, from the pure-Python board model (no KiCad).
+"""The via, track width and clearance every haslam stage lays for a net, from the pure-Python board model (no KiCad).
 
 One resolver for all stages: haslam.route.constraints.via_choice, which the default flow's routing plan uses (with
 KiCad's own probes there). The net class's via where the board's rules allow it; where they do not (a class via
@@ -12,7 +12,12 @@ minimums, net-class rules and the custom .kicad_dru rules. Each replacement is r
     vias = BoardVias.of(board)       # cached on the board model
     D, d = vias.via(net)             # what to lay
     D, d = vias.smallest(net)        # the smallest legal via (no class via)
-    vias.notes                       # one line per replaced class via
+    vias.notes                       # one line per replaced class via or width
+    w, lo, hi = vias.track(net)      # track width (constraints.width_choice), its legal [min, max] on every layer
+    c = vias.clearance(net)          # the net's own clearance: class, board minimum, custom rules naming it
+
+Track widths follow the same rule (constraints.width_choice, the routing plan's): the class width clamped into the
+resolved [min, max] (a 0.15 mm class on a board whose minimum is 0.1524 mm lays 0.1524).
 """
 from __future__ import annotations
 
@@ -101,6 +106,54 @@ class BoardVias:
                 self.replaced[nc] = rep
                 if rep:
                     self.notes.append(C.via_notice(rep, [net]))
+        return v
+
+    def track(self, net, layer=None, opt=None):
+        """(width, min, max) of a track of `net` on `layer` (None: legal on every copper layer: the largest minimum,
+        the smallest maximum): the class width (`opt` where the rules hold none) clamped into the resolved
+        [min, max], as the routing plan sizes it. A class width the rules refuse is noted once per class."""
+        from . import constraints as C
+        from . import rules as R
+        key = ("trk", net if self._per_net else self._class(net), layer, opt)
+        v = self._memo.get(key)
+        if v is None:
+            nc = self.info["netclasses"].get(self._class(net)) or {}
+            cw = nc.get("track_width")
+            if cw is None:
+                cw = (self.info["netclasses"].get("Default") or {}).get("track_width")
+            cw = cw if cw is not None else opt
+            ws, los, his = [], [], []
+            for l in ([layer] if layer else self.info["copper"]):
+                strict = R.strictest(self.rb, "track_width", C.net_item(self.info, net, "track", l), None, l)
+                w, lo, hi = C._width_choice(None, strict, cw)
+                ws.append(w)
+                los.append(lo)
+                if hi is not None:
+                    his.append(hi)
+            lo, hi = max(los), (min(his) if his else None)
+            w = max(ws)
+            if hi is not None and w > hi:
+                w = max(hi, lo)
+            v = self._memo[key] = (w, lo, hi)
+            nm = self._class(net)
+            if cw and (cw < lo - 1e-6 or (hi is not None and cw > hi + 1e-6)) and ("trk", nm) not in self.replaced:
+                self.replaced[("trk", nm)] = True
+                self.notes.append(C.width_notice(nm, cw, w, lo, hi, [net]))
+        return v
+
+    def clearance(self, net):
+        """The clearance KiCad asks of copper of `net` by its own rules: its class's, the board minimum, and custom
+        rules that name its net or class (a rule on the pair's other item is the other net's own clearance)."""
+        from . import constraints as C
+        from . import rules as R
+        key = ("clr", net if self._per_net else self._class(net))
+        v = self._memo.get(key)
+        if v is None:
+            nc = self.info["netclasses"].get(self._class(net)) or {}
+            it = C.net_item(self.info, net, "track", self.info["copper"][0])
+            v = max([float(nc.get("clearance") or 0.0), float(self.info["settings"].get("min_clearance") or 0.0)] +
+                     [R.strictest(self.rb, "clearance", it, it, l).min or 0.0 for l in self.info["copper"]])
+            self._memo[key] = v
         return v
 
     def smallest(self, net):

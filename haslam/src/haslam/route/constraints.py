@@ -635,6 +635,18 @@ def via_class_check(info, rb, net, opt=None):
                 why=why or ["the board's rules"])
 
 
+def width_notice(netclass, class_w, w, lo, hi, nets=None):
+    """Record (haslam.settings.notice) that a net class's track width is outside the board's resolved [min, max] and
+    haslam lays the clamped width (width_choice); the message text, for notes."""
+    from haslam.settings import notice
+    lim = f"minimum {lo:g}" + (f", maximum {hi:g}" if hi is not None else "")
+    msg = (f"net class {netclass!r}: its track width {class_w:g} mm is outside the board's own rules ({lim} mm); "
+           f"haslam lays {w:g} mm")
+    notice("netclass_width_replaced", msg, objects=[f"netclass:{netclass}"] + list(nets or [])[:5],
+           evidence=dict(netclass=netclass, class_mm=class_w, laid_mm=w, min_mm=lo, max_mm=hi))
+    return msg
+
+
 def via_notice(rep, nets=None):
     """Record (haslam.settings.notice; the command line reports it among the hazards) that a net class's via breaks
     the board's own rules and haslam lays the legal via of via_choice instead; the message text, for notes."""
@@ -819,6 +831,10 @@ def plan(info, board_path, opts=None):
             ti = net_item(info, net, "track", l, width=None)
             strict = R.strictest(rb, "track_width", ti, None, l)
             w, mn, mx = _width_choice((pr.get("track") or {}).get(l, {}).get("width"), strict, nc.get("track_width"))
+            cw = nc.get("track_width")
+            if cw and (cw < mn - 1e-6 or (mx is not None and cw > mx + 1e-6)) and ("trk", nc_name) not in via_checked:
+                via_checked[("trk", nc_name)] = True        # a class width the board's rules refuse: said once
+                width_notice(nc_name, cw, w, mn, mx, [net])
             need = by_current.get(net, {}).get(l)
             if net in by_role and l not in by_role[net]:
                 need = max(need or 0.0, floor_k * w)

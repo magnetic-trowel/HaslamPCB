@@ -104,6 +104,11 @@ def _track_and_clearance(board):
             c = getattr(nc, "clearance", None) or None
         w = w or (getattr(r, "track_min", 0.0) or None)
         c = c or (getattr(r, "clearance", 0.0) or None)
+        if isinstance(getattr(board, "nets", None), dict) and hasattr(board, "stackup"):
+            # as the routers lay them (haslam.route.legal_via): inside the board's resolved limits
+            from haslam.route.legal_via import BoardVias
+            lv = BoardVias.of(board)
+            w, c = lv.track("", opt=w)[0], max(c or 0.0, lv.clearance(""))
     return float(w or 0.2), float(c or 0.2)
 
 

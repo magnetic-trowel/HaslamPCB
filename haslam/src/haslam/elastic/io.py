@@ -552,8 +552,9 @@ def _items(info, net, layer):
 
 
 def _legal_vias(d, board, path, info, rb, notes):
-    """Every net's via as the board's rules allow it (haslam.route.legal_via, the resolver of the default flow's
-    routing plan): its class via where legal, else the smallest legal via no smaller than it. Every stage that
+    """Every net's via and track width as the board's rules allow them (haslam.route.legal_via, the resolvers of the
+    default flow's routing plan): its class via where legal, else the smallest legal via no smaller than it; widths
+    inside the resolved [min, max]. Every stage that
     lays a via of a net (plan, realise, negotiate, grounds, power, warm start) takes NetSpec.via_size/via_drill;
     a replaced class via is noted once per class (and among the report's hazards)."""
     from haslam.route.legal_via import BoardVias
@@ -561,6 +562,13 @@ def _legal_vias(d, board, path, info, rb, notes):
     for name, ns in d.nets.items():
         ns.via_size, ns.via_drill = vias.via(name, (ns.via_size, ns.via_drill))
         ns.via_min = vias.smallest(name)
+        # tracks too: never under the resolved minimum width (custom rules included) nor over a maximum; the neck
+        # (the narrowest stretch into a pad) never under the minimum either
+        _w, lo, hi = vias.track(name, opt=ns.seed_width or ns.width)
+        for k in ("width", "seed_width"):
+            v = max(getattr(ns, k), lo)
+            setattr(ns, k, max(hi, lo) if hi is not None and v > hi else v)
+        ns.neck = min(max(ns.neck, lo), ns.width)
     notes.extend(f"rules: {m}" for m in vias.notes)
 
 

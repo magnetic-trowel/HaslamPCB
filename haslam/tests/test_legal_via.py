@@ -137,7 +137,7 @@ def test_elastic_clean_board_unchanged(tmp_path):
     d = io.load(str(_fixture(tmp_path)))
     assert (d.nets["GND"].via_size, d.nets["GND"].via_drill) == (0.6, 0.3)
     assert (d.nets["VCC"].via_size, d.nets["VCC"].via_drill) == (0.8, 0.4)
-    assert not any("net class" in n for n in d.notes if n.startswith("rules:"))
+    assert not any("its via" in n for n in d.notes if n.startswith("rules:"))
 
 
 def test_stage_via_spec_legal(tmp_path):
@@ -161,3 +161,62 @@ def test_space_fallback_keeps_the_ring():
             raise KeyError(net)
     sp = SimpleNamespace(eff=Eff(), settings=dict(min_via=0.0, min_drill=0.4, min_annular=0.15))
     assert Space.via_size(sp, "N") == (0.7, 0.4)
+
+
+# ------------------------------------------------------------------ track widths and clearances
+def test_track_width_raised_to_the_board_minimum(tmp_path):
+    """healthypi-6 display: a 0.15 mm Default class under a 0.1524 mm board minimum; the stage module laid 0.15 mm
+    tracks (track_width errors). Laid at the minimum, noted once."""
+    b = load(_fixture(tmp_path, min_track_width=0.3))
+    lv = BoardVias.of(b)
+    w, lo, hi = lv.track("GND")
+    assert (w, lo) == (0.3, 0.3) and hi is None
+    assert lv.track("VCC")[0] == 0.5                          # the Power class's 0.5 is legal: kept
+    assert any("track width 0.25" in n for n in lv.notes)
+    assert any(n["code"] == "netclass_width_replaced" for n in S.notices())
+
+
+def test_track_width_custom_rule(tmp_path):
+    """The fixture's hs_width rule (outer layers: min 0.15, opt 0.2, max 10 mil) sizes the HS nets, as the routing
+    plan does (constraints._width_choice); a class width inside the rule's limits is not a replacement."""
+    b = load(_fixture(tmp_path))
+    lv = BoardVias.of(b)
+    w, lo, hi = lv.track("SIG1")
+    assert w == pytest.approx(0.2) and lo == pytest.approx(0.15) and hi == pytest.approx(0.254)
+    assert lv.track("GND")[0] == 0.25 and lv.notes == []
+    # SIG3 is HS and Power (composite class): Power's 0.5 mm is over the HS rule's 10 mil maximum, as KiCad reads it
+    assert lv.track("SIG3")[0] == pytest.approx(0.254) and len(lv.notes) == 1
+
+
+def test_clearance_custom_rule(tmp_path):
+    b = load(_fixture(tmp_path))
+    dru = tmp_path / "fixture.kicad_dru"
+    dru.write_text(dru.read_text() + "(rule gnd_wide (condition \"A.NetName == 'GND'\") (constraint clearance (min 0.4mm)))\n")
+    lv = BoardVias.of(b)
+    assert lv.clearance("GND") == pytest.approx(0.4)
+    assert lv.clearance("SIG1") == pytest.approx(0.2)
+    from haslam.stage.copper import net_clearance
+    assert net_clearance(b, "GND") == pytest.approx(0.4) and net_clearance(b, "SIG1") == pytest.approx(0.2)
+
+
+def test_stage_track_spec_legal(tmp_path):
+    from haslam.stage.copper import _track_spec
+    (tmp_path / "clean").mkdir()
+    assert _track_spec(load(_fixture(tmp_path / "clean")), "GND") == (0.25, 0.2)
+    b = load(_fixture(tmp_path, min_track_width=0.3, min_clearance=0.25))
+    assert _track_spec(b, "GND") == (0.3, 0.25)
+
+
+def test_elastic_widths_inside_the_rules(tmp_path):
+    from haslam.elastic import io
+    d = io.load(str(_fixture(tmp_path, min_track_width=0.3)))
+    ns = d.nets["GND"]
+    assert ns.width >= 0.3 - 1e-9 and ns.neck >= 0.3 - 1e-9 and ns.seed_width >= 0.3 - 1e-9
+    (tmp_path / "c").mkdir()
+    d = io.load(str(_fixture(tmp_path / "c")))
+    assert d.nets["SIG1"].width <= 0.254 + 1e-9 and d.nets["SIG1"].neck >= 0.15 - 1e-9
+
+
+def test_placement_estimates_use_the_laid_width(tmp_path):
+    from haslam.place.escape_band import _track_and_clearance
+    assert _track_and_clearance(load(_fixture(tmp_path, min_track_width=0.3))) == (0.3, 0.2)
