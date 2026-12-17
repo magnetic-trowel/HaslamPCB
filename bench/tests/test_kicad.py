@@ -431,19 +431,18 @@ def test_place_inputs_strip_copper_drawn_for_the_human_placement(tmp_path, lock,
     assert all(u in text for u in path | {ant})
 
 
-# copper of R1 alone that runs from its pad 1 up and along the top edge past R2 to the right edge (a trace
-# from a module's pad to its antenna connector): R1 with it spans 21 x 6 mm of the 30 x 10 mm board
-_N1_TRACE = [("108.9 100.5", "109.2 104.6", "c4000000-0000-0000-0000-000000000001"),
-             ("108.9 100.5", "129.5 100.9", "c4000000-0000-0000-0000-000000000002")]
+# copper of R1 alone that runs from its pad 1 up and right, through R2's courtyard above R2's pads, to 124 mm
+_N1_TRACE = [("108.9 103.8", "109.2 104.6", "c4000000-0000-0000-0000-000000000001"),
+             ("108.9 103.8", "124 104.1", "c4000000-0000-0000-0000-000000000002")]
 
 
 @needs_kicad
 @pytest.mark.parametrize("lock,folded", [("R2", 0), (None, 2)])
 def test_place_inputs_keep_copper_that_leaves_its_part_no_spot(tmp_path, lock, folded):
-    """Copper of one moved part is folded into it only if the part with it still has a spot on the board clear of
-    the parts that stay. With R2 locked mid-board, R1 and its trace (21 x 6 mm) fit nowhere beside R2 (18.5 mm
-    to its left, 3.5 mm above and below it), so the trace stays on the board at the human's position, as base
-    keeps it; with R2 free to move, the trace folds into R1."""
+    """Copper of one moved part is folded into it only if the part with it keeps the human's spot clear of the parts
+    that stay. R1's trace crosses R2's courtyard: with R2 locked, folded into R1 it would put R1 on R2 even where
+    the human placed it, so it stays on the board at the human's position, as base keeps it; with R2 free to move,
+    the trace folds into R1."""
     src = tmp_path / "src.kicad_pcb"
     text = FIXTURE.read_text()
     if lock:
