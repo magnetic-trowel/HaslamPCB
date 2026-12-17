@@ -343,8 +343,8 @@ def _loop_keys():
 
 def _run_budget(a):
     """The run's budget for its wall limits (haslam.budget.start_run): --time, plus the kept board's power-copper
-    pass's own need when it runs (loop final_power_copper; stages.power_copper_need), which comes after the loop's
-    --time and is not taken from it."""
+    pass's own need when it runs (loop final_power_copper; stages.power_copper_need), and that of its power-alone
+    retry, which come after the loop's --time and are not taken from it."""
     from haslam import settings as S
     from .loop import DEFAULTS
     t = float(a.time)
@@ -365,7 +365,8 @@ def _run_budget(a):
         return t
     from .stages import power_copper_need
     try:
-        return t + power_copper_need(a.input)
+        # the copper parts as one candidate, and the power part alone when that one is not kept (loop.py)
+        return t + power_copper_need(a.input) + power_copper_need(a.input, ["power"])
     except OSError:
         return t
 

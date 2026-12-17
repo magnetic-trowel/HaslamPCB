@@ -451,6 +451,36 @@ class JointLoop:
             if keep:
                 best, best_card, best_fb, best_it = cand, card, fb, it
                 self._save(st, best, output, rep)
+            elif card is not None and best_card.checked.get("drc", True):
+                # the copper parts are judged as one candidate; when it is worse, the power part alone is a candidate
+                # of its own (the reference planes' return paths are not in the routed physics this judges, and their
+                # copper must not cost the rails theirs), with its own budget
+                it += 1
+                t = clock_now()
+                budget = float(st.power_copper_need(parts=["power"]))
+                try:
+                    cand = st.power_copper(best, it, time_s=budget, drc=best_fb.get("drc"), parts=["power"])
+                    if cand is None:
+                        card = fb = None
+                        keep, why = False, "nothing kept by the power-copper gate"
+                    else:
+                        card, fb = st.evaluate(cand, it)
+                        keep, why = no_worse(best_card, card)
+                except Exception as e:  # noqa: BLE001 - the incumbent stands
+                    cand, card, fb, keep, why = None, None, None, False, f"error: {type(e).__name__}: {e}"
+                dt = clock_now() - t
+                pcr = (cand.info or {}).get("power_copper") if cand is not None else None
+                row = dict(iter=it, finish="power copper (power alone)", accepted=keep, why=why, seconds=round(dt, 1),
+                           budget_s=round(budget, 1), power_copper=pcr)
+                if card is not None:
+                    row = self._row(it, card, finish="power copper (power alone)", accepted=keep, why=why,
+                                    seconds=round(dt, 1), budget_s=round(budget, 1), power_copper=pcr)
+                rows.append(row)
+                self.log(f"power copper alone on the kept board ({budget:.0f}s budget): "
+                         f"{'kept' if keep else 'reverted'} ({why}, {dt:.0f}s)")
+                if keep:
+                    best, best_card, best_fb, best_it = cand, card, fb, it
+                    self._save(st, best, output, rep)
         rep["final"] = best_card.to_dict()
         rep["final"]["iter"] = best_it
         rep["initial"] = rows[0] if rows else None

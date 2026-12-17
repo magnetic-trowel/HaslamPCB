@@ -1040,26 +1040,29 @@ class HaslamStages:
                                  blocked=rep.get("blocked"))
         return new
 
-    def power_copper_need(self):
+    def power_copper_need(self, parts=None):
         """The kept board's power-copper pass's own budget (s): its fitted need for a board of this size (a stage need
-        of haslam.budget where that exists, PC_NEED), not a share of what the loop left."""
-        return power_copper_need(self.input)
+        of haslam.budget where that exists, PC_NEED), not a share of what the loop left. `parts`: the finish parts
+        it runs (default finish.COPPER_PARTS)."""
+        return power_copper_need(self.input, parts)
 
-    def power_copper(self, lay, it, time_s, drc=None):
+    def power_copper(self, lay, it, time_s, drc=None, parts=None):
         """haslam.route.finish's "power" part (haslam.route.power_copper) on the routed board of `lay`, with the task's
         rules, behind finish's journaled DRC gate (never worse than the board it got; `drc`: that board's KiCad DRC
         report, which the gate reuses). Returns a new Layout with the grown copper, or None when the gate kept
         nothing. Its zones (haslam-pc:) are output with the routing (finish)."""
         from haslam.route import bridge as BR
-        d = self.wd / f"it{it:02d}" / "power"
+        from haslam.route.finish import COPPER_PARTS
+        parts = list(parts or COPPER_PARTS)
+        tag = "power" if parts == list(COPPER_PARTS) else "power-" + "-".join(parts)
+        d = self.wd / f"it{it:02d}" / tag
         d.mkdir(parents=True, exist_ok=True)
-        out = self._path(it, "power")
+        out = self._path(it, tag)
         shutil.copy2(lay.board, out)
         _project(self.input, out)
-        from haslam.route.finish import COPPER_PARTS
-        rep = BR.finish_hook(out, self.input, d, list(COPPER_PARTS), time_s, base_report=drc,
+        rep = BR.finish_hook(out, self.input, d, parts, time_s, base_report=drc,
                              log=lambda m: self.log(m))
-        summary = dict(kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
+        summary = dict(parts=parts, kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
                        stage=(rep.get("stages") or {}).get("power"), skipped=(rep.get("parts") or {}).get("skipped"),
                        error=rep.get("error"))
         if not rep.get("kept"):
@@ -1351,7 +1354,7 @@ class HaslamStages:
 PC_NEED = (1.283, "pads", 0.427, 6.76)
 
 
-def power_copper_need(board_path):
+def power_copper_need(board_path, parts=None):
     """Nominal seconds of the kept board's power-copper pass for `board_path`: its stage need (haslam.budget.stage_need
     where that exists, the PC_NEED row registered as "power_copper"; else the same fit here)."""
     from haslam import budget as B
@@ -1363,15 +1366,15 @@ def power_copper_need(board_path):
     else:
         coef, feat, exp_, q = PC_NEED
         need = coef * max(1.0, float(size.get(feat) or 0.0)) ** exp_ * q
-    return need + copper_parts_extra(size["pads"])
+    return need + copper_parts_extra(size["pads"], parts)
 
 
-def copper_parts_extra(pads):
+def copper_parts_extra(pads, parts=None):
     """Seconds the copper parts after `power` (finish.COPPER_PARTS: planes, return_vias) add to the pass: their own
     estimates (finish.COEF) and one KiCad refill each (finish.DRC_COEF) unless the estimate was measured with its
     refills (finish.PART_REFILLS), so they get a budget of their own."""
     from haslam.route import finish as F
-    extra = [p for p in F.COPPER_PARTS if p != "power"]
+    extra = [p for p in (parts or F.COPPER_PARTS) if p != "power"]
     return sum(F.COEF[p][0] + F.COEF[p][1] * pads
                + (0.0 if F.PART_REFILLS.get(p) else F.DRC_COEF[0] + F.DRC_COEF[1] * pads) for p in extra)
 
