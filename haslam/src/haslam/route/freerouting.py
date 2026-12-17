@@ -542,6 +542,7 @@ def _route(dsn, ses, workdir, *, passes=0, settings=None, budget_s=600.0, margin
     except (OSError, ValueError):
         pass
     _keep_raw(ses, out, result)
+    _print_necking(out)
     if key:
         _store(key, rc, dt, timed_out, out or "", report, ses, result, workdir, job_s)
     return Run(rc=rc, ses=ses if ses.exists() and ses.stat().st_size > 0 else None, log=out or "",
@@ -665,6 +666,7 @@ def _replay(key, ses, result, workdir, budget_s, margin, hard_s, log_path, passe
         except (OSError, ValueError):
             report = {}
         _keep_raw(ses, log, result)
+        _print_necking(log)
         stepcache.charge("freerouting", True, meta["seconds"], time.monotonic() - t0, k)
         return Run(rc=meta["rc"], ses=ses, log=log, seconds=meta["seconds"], timed_out=False,
                    report=dict(_summary(report, log), slot_wait_s=0.0, job_timeout_s=round(job_s, 1),
@@ -706,6 +708,18 @@ _PASS_LINE = re.compile(r"Auto-routing pass #(\d+) on board '[^']*' was complete
 _NECK_LINE = re.compile(r"Start necked: (\d+) connection.*?, (\d+) did not route")
 _POUR_CONNECTED = re.compile(r"Connected (\d+) group\(s\) of copper that foreign tracks")
 _POUR_CUT_OFF = re.compile(r"(\d+) pin\(s\) or via\(s\) are cut off from the fill")
+
+
+_NECKING = re.compile(r"(Start necked|Start at need|Need-width retry): (\d+) [^,]*, (\d+) ")
+
+
+def _print_necking(log):
+    """The fork's counts of connections it laid narrower than their class (start necked, start at need, need-width
+    retry: routed / not) as one line of the run's own log, so a run's output keeps them for diagnosis."""
+    got = [f"{m.group(1).lower()} {m.group(2)}/{m.group(3)}" for m in _NECKING.finditer(log or "")]
+    if got:
+        print(f"[haslam.route {time.strftime('%H:%M:%S')}] freerouting necking (routed/not): {'; '.join(got)}",
+              flush=True)
 
 
 def _keep_raw(ses, log, result):

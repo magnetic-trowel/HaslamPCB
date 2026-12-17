@@ -100,3 +100,14 @@ def test_needs_are_on_the_boards_own_outer_copper(monkeypatch):
     w1 = D.ground_needs(NS(path=None, footprints=fp, stackup=NS(cu_thickness=[0.035, 0.035])), {"GND"})["GND"][0]
     wh = D.ground_needs(NS(path=None, footprints=fp, stackup=NS(cu_thickness=[0.018, 0.018])), {"GND"})["GND"][0]
     assert abs(wh / w1 - 0.035 / 0.018) < 1e-9
+
+
+def test_the_forks_necking_counts_go_to_the_runs_log(capsys):
+    from haslam.route import freerouting as F
+    F._print_necking("x Need-width retry: 3 connection(s) that failed at class width routed at their class's current "
+                     "need, 1 fell to the neck width.\ny Start at need: 2 connection(s) of nets that needed a narrower "
+                     "width before routed at their class's current need, 0 started at the neck width.")
+    out = capsys.readouterr().out
+    assert "need-width retry 3/1" in out and "start at need 2/0" in out
+    F._print_necking("nothing")
+    assert capsys.readouterr().out == ""
