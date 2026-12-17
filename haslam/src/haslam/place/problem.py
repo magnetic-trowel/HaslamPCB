@@ -907,7 +907,9 @@ class Problem:
                 try:
                     from .legalize import pad_shape
                     g = pad_shape(pads[k]).buffer(grow[k], join_style=2)
-                    cu_cover[k] = poly_min_cover_rects(g, self._min_part_area()) or [infl[k]]
+                    cv = poly_min_cover_rects(g, self._min_part_area())
+                    if cv and _union_area(cv) < _rect_area(infl[k]) - self._min_part_area():
+                        cu_cover[k] = cv     # only where it frees at least a part's box over the pad's box
                 except Exception:       # noqa: BLE001 - its box stands
                     pass
         plain = [infl[k] for k in near if k not in cu_cover]
