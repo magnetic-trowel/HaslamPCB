@@ -315,7 +315,7 @@ def run(design, seed=0, budget=None, log=print, deadline=None, step_iters=150, p
         else:
             stall += 1
         s.update(best=better, trust=trust, gaps=len(gaps), plan_s=tp, relax_s=t_rel, t=time.time() - t0)
-        rep["rounds"].append({k: v for k, v in s.items() if k not in ("per_layer", "dirty_why", "searched")})
+        rep["rounds"].append({k: v for k, v in s.items() if k not in ("per_layer", "dirty_why", "searched", "carried")})
         log(f"plan {it}: driven overflow {s['driven']:.2f} mm (all {s.get('overflow', 0):.1f}: "
             + " ".join(f"{k} {v:.1f}" for k, v in s["split"].items()) + f"), crossings "
             f"{s.get('crossings', 0)}, unrouted {s.get('unrouted', 0)}, kept/repulled/rerouted/dirty "
