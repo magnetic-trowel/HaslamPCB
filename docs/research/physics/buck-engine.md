@@ -1405,6 +1405,50 @@ python -B gallery85.py .m85
 python -B -m unittest test_layout85 test_layout84 test_update83
 ```
 
+### M8b.6. Geometry-native electrothermal screening and refinement
+
+**Population and scope.** Retain every M8b.5 board, including all 71 parallel-path, 67 corner and 62 pour pairs. Hash-check each saved KiCad board. Use 13 V input, 3.32 V output, 5 W, 25 °C ambient and the same M7 components and thermal contacts. The three switching objectives change. Hold passive R, L, pickup and area fixed at their finer M8b.5 values to isolate the electrothermal change. Seven-objective rankings include designs violating converter limits. No hardware or full-line qualification follows from dominance.
+
+**Geometry.** [Thermal FEM](../../../tools/research/buck/thermal86.py) uses the actual foil, hole and land boundaries from the electrical mesh. Overlay both foils and the package contacts on a common triangulation. Recover material edges by bisection down to a 2 µm stopping tolerance at acute intersections. Check the area of each foil and contact to 0.0001 mm² and compare nodal connected component counts to the input mesh. Bound grid size and reject unresolved geometry. This retains M8b.5's electrical polygon simplification. An insulating gap no longer disappears merely because both sides intersect one thermal cell.
+
+Use two linear finite-element sheets. Integrate in-plane copper plus half the laminate on each face. Couple them through the 0.382 mm dielectric and distributed plated rim links. Apply 40 W/m²K on each outer surface and distribute package conductance over actual pad area. Transfer triangle watts by positive three-point quadrature with linear interpolation between foils for barrel sources. The transpose returns local temperatures for copper feedback. Reuse a sparse symmetric factor for every subsequent load on the same mesh. This is a steady two-sheet approximation with no explicit internal dielectric temperatures.
+
+**Adaptive solve.** [Screen](../../../tools/research/buck/bench86.py) from 0.40 mm thermal spacing. Estimate normal heat-flux jumps under the first switching load. Mark up to a quarter of faces in descending squared jump order, targeting 85% of the indicator. Bisect selected longest edges and retriangulate once. Use cycle elimination, 27 reduced modes, predictor orbits, reused shooting derivatives and Anderson acceleration. Require a final 0.2 ns nominal-step orbit and a measured fixed point. The reference starts independently at 0.20 mm with a cotangent conduction stencil, fresh QR, 54 modes and 0.1 ns steps. Both start from the 0.95 mm electrical span, with the previous one-cell 400 MHz volume approximation. [Current refinement](../../../tools/research/buck/current86.py) ranks planar non-electrode triangles by recovered cycle-average Joule heat and splits the top 24 with conforming neighbors. Rebuild the electrical and thermal operators and solve again at reference settings.
+
+**Numerical integrity.** On the unconditioned v0125-0 board, a nearly flat output triangle next to L1 dissipated 130 mW. Ordinary midpoint refinement changed the predicted peak by 34.99 °C. For current triangles with maximum angle above 179°, project the opposite vertex onto the longest edge and split both sides of the seam before solving. Three of 400 original meshes triggered the rule. The corrected v0125-0 peak is 96.362 °C before and 96.361 °C after current refinement. Keep this failure in the record. The fixed passive M8b.5 axes were not recomputed with this guard.
+
+**Independent checks.** [Analytic tests](../../../tools/research/buck/test_thermal86.py) exercise laminate-only slits of 40, 150 and 350 µm against exact series resistance, uniform heating, source reciprocity and a conforming off-center pad split. On the first pair of each edit type, [unprojected replay](../../../tools/research/buck/verify86.py) at 0.05 ns agrees with the 54-mode reference within 2.37 µW, 0.066 mV and 0.00025 °C. Changing only thermal pitch from 0.20 to 0.125 mm shifts the peak by up to 0.351 °C. All nine signs survive both checks. These six controls test discretization and reduction, without establishing full spatial or broadband convergence.
+
+On a separate contact check, regenerating v0125-0 at 0.95, 0.80 and 0.65 mm electrical spans gives 96.362, 96.359 and 96.441 °C. Ripple changes from 31.07 to 31.43 to 43.52 mV. Local heating refinement alone cannot certify ripple convergence.
+
+**Results.** [All 400 measurements](buck-m8b6.csv) include baseline, finer and current-refined membership. Against the 0.20 mm reference at fixed electrical mesh, adding thermal refinement reduces median peak error from 0.798 to 0.419 °C and the 95th percentile from 1.277 to 0.718 °C. The comparison before refinement replays the same final heat vector on the initial grid. The peak moves closer to the reference in all 400 cases. Largest fast-versus-reference errors are 1.14 mW, 2.95 mV and 1.35 °C. Median node counts per sheet are 3,371 initially, 3,711 after marking and 9,683 in the uniform reference.
+
+The following table compares the fast solve with the separately current-refined and thermally refined result. Correct directions include every local edit and every pair of distinct initial boards. For material edits use greater than 1% of the reference baseline, with temperature measured in °C.
+
+| Objective | Median absolute error | 95th percentile | Maximum | Correct edits | Correct material edits | Correct initial-board comparisons |
+|---|---:|---:|---:|---:|---:|---:|
+| Onboard loss | 0.55 mW | 2.28 mW | 10.76 mW | 198/200 | 64/64 | 19,811/19,900 |
+| Output ripple | 0.315 mV | 6.19 mV | 39.62 mV | 194/200 | 125/125 | 19,880/19,900 |
+| Peak temperature | 0.346 °C | 0.681 °C | 1.098 °C | 196/200 | 70/70 | 19,826/19,900 |
+
+**Ranking.** The [audit](../../../tools/research/buck/audit86.py) uses independent insertion and vectorized dominance implementations. The raw fast front retains 26/27 switching and 113/114 combined members. Use the first 50 families to calibrate interval half-widths of 1.25 times the maximum relative discrepancy, using rise above ambient for temperature. Hold out the remaining 150 complete families. Against current refinement the empirical margins are 0.731% loss, 3.403% ripple and 1.361% temperature rise. The four shared passive values have zero uncertainty in this replay only. The three-objective screen retains 37/300 and recovers 25/25 held-out frontier members. The seven-objective screen retains 107/300 and recovers 96/96. After including calibration boards both frontiers match exactly. Calibration cannot guarantee preservation elsewhere. Only 21/400 current-refined boards pass the nominal 14.95 mV ripple guard.
+
+**Cost.** Rotate fast, finer and previous M8b.5 fine raster runs three times on each of the six controls in isolation, excluding shared mesh preparation. Sum per-board median times for the coupled buck solve including construction. Fast takes 9.00 s, finer 20.06 s and raster 17.12 s, giving 2.23× and 1.90× speedups. Across the full concurrent workload including mesh preparation, fast costs 1,519 worker-seconds versus 3,426 for the fixed-electrical-mesh reference. It wins 393/400 solves. Replaying the seven-objective interval schedule against current refinement costs 3,142 worker-seconds versus 4,580 for refining every board, a 1.46× reduction in work including the initial screen, marking and calibration. These are measured stage sums, not elapsed times. Exclude prior passive field extraction, routing, KiCad and independent verification.
+
+**Decision.** Keep M8c on hold. Use the adaptive electrothermal solve for screening, then refine ambiguous and leading candidates. Resolve ripple sensitivity and recheck passive axes with the new contact conditioning before relying on joint rankings. Hardware, realistic package materials and the full operating envelope remain open.
+
+**Reproduction.** Use the M8b.5 source manifest, saved KiCad boards and pair records, a fresh output directory and one BLAS thread per process. Run serial checks without other workloads.
+
+```sh
+python -B bench86.py .m85 .m86
+python -B current86.py .m85 .m86
+python -B verify86.py .m85 .m86
+python -B verify86.py .m85 .m86 --contact
+python -B verify86.py .m85 .m86 --serial
+python -B audit86.py .m85 .m86
+python -B -m unittest test_thermal86 test_layout85
+```
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.

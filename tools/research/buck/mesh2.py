@@ -48,15 +48,24 @@ class Mesh:
     pads: tuple                           # contact index per face or -1
     nets: tuple
 
-    def refine(self, marked, *, longest=False):
+    def refine(self, marked, *, longest=False, project=False):
         """Split all sides of marked faces, applying green templates to neighbors."""
+        if project and (not longest or len(marked)!=1):
+            raise ValueError('project a single longest edge')
         edges = {}
         for k in marked:
             sides = _edges(self.xyz[k])
             if longest:
                 sides = [max(sides, key=lambda ab: np.linalg.norm(ab[0]-ab[1]))]
             for a, b in sides:
-                edges[_key(a, b)] = (a+b)/2
+                if project:
+                    c = next(x for x in self.xyz[k] if not np.array_equal(a,x) and not np.array_equal(b,x))
+                    fraction = (c-a)@(b-a)/((b-a)@(b-a))
+                    if not 0<fraction<1:
+                        raise ArithmeticError('outside projection')
+                    edges[_key(a,b)] = a+fraction*(b-a)
+                else:
+                    edges[_key(a, b)] = (a+b)/2
         if not edges:
             raise ValueError("no marked faces")
         faces, parents = [], []

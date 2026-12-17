@@ -157,9 +157,12 @@ class Fixture:
             x,data,rec = solve(b,m,.8 if predict else h,seed,history=shooting)
             seed = x
             watts,j,metrics = recover(s,b,data,rec)
-            cells = self.transfer @ watts.reshape(self.assembly[1][1],-1).sum(0)
+            surface_W = watts.reshape(self.assembly[1][1],-1).sum(0)
+            if hasattr(self,'adapt_heat'):
+                self.adapt_heat(surface_W,j)
+            cells = self.transfer @ surface_W
             grid,parts = self.thermal.solve_j(cells.reshape(self.thermal.shape),j)
-            imbalance = self.thermal.h*self.thermal.p2*grid.sum()-watts.sum()-j.sum()
+            imbalance = self.thermal.h*(self.thermal.p2*grid).sum()-watts.sum()-j.sum()
             if abs(imbalance)>1e-8:
                 raise ArithmeticError("thermal balance")
             state = 25+np.r_[parts,self.transfer.T @ grid.ravel()]
