@@ -2323,7 +2323,7 @@ Follow the [implementation plan](converter-synthesis.md). Keep the existing buck
 
 - [x] M13a. Generate the upfront manifest and validate a mixed portfolio offline. See [audit](converter-m13a-audit.json).
 - [x] M13b. [Review catalog evidence and qualify a third buck controller](converter-synthesis.md#m13b-reviewed-catalog-and-compatibility) for fixed-domain research screening. Keep production qualification open.
-- [ ] M14. Run the current buck and an unseen step-down specification through one data-driven path.
+- [x] M14. Run the original buck and four new rails through one [step-down synthesis path](converter-synthesis.md#m14-remove-the-fixed-design-point). See [measured coverage and outstanding limitations](converter-m14-audit.json).
 - [ ] M15. Add boost and crossing-range converters, then additional control modes and topologies.
 - [ ] M16. Jointly optimize circuits and terminal-derived geometry across families.
 - [ ] M17. Independently qualify the supported domains and check host handoff.

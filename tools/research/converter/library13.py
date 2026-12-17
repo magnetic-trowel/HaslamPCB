@@ -17,7 +17,7 @@ def export():
     from mount5 import PCB
     library = dict(kicad_header=PCB.read_text().split('  (net 0')[0],domain=DOMAIN,model_revision=version(),line_V=[11,13,15],
                    stackups=STACKS,fixtures={},components={},builds=[],
-                   scope='M12 research replay only. Staging lands, unselected support parts, '
+                   scope='M14 steady CCM research only. Staging lands, unselected support parts, '
                          'proxy switching and thermal models, no hardware or release qualification.')
     for process,cards in scenarios():
         library['builds'].append(dict(process=asdict(process),

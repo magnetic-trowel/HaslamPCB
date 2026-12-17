@@ -16,20 +16,23 @@ def simulate_batch(solver,cards,*,order=(13,11,15)):
     counts = []
     d = solver.d
     networks = options(d)
+    operating = getattr(solver,'application',None) or {}
+    cases = operating.get('cases')
+    sweep = [(x.vin_V,dict(operating=x,ambient=x.ambient_C)) for x in cases] if cases else [(v,{}) for v in order]
     for card in cards:
-        for vin in order:
-            initial = states.get(vin,states.get(13))
+        for vin,params in sweep:
+            initial = states.get(vin,states.get(sweep[0][0]))
             capture = {}
             mix = Mixer(initial is None)
             try:
-                point = solver.point(card,vin,initial=initial,probe=capture,acceleration=mix)
+                point = solver.point(card,vin,initial=initial,probe=capture,acceleration=mix,**params)
             except (ArithmeticError,ValueError):
                 # Neither an extrapolation nor a truncated warmup may reject a circuit.
-                point = solver.point(card,vin,probe=capture)
+                point = solver.point(card,vin,probe=capture,**params)
             counts.extend(mix.counts)
             states[vin] = capture['state']
             args = point.pop('loop_args')
-            loops = {} if d.integrated else {q.key:margins(*args,card.network(q)) for q in networks}
+            loops = {} if d.integrated else {q.key:margins(*args,card.network(q),operating=params.get('operating')) for q in networks}
             rows.append(dict(point,card=card.label,vin=vin,loops=loops))
     return dict(points=rows,harmonic_evaluations=sum(counts),iterations=len(counts))
 
@@ -63,7 +66,9 @@ def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None,scena
     batch = simulate_batch(solver,cards)
     stats.update(iteration_s=perf_counter()-t,iterations=batch['iterations'],
                  harmonic_evaluations=batch['harmonic_evaluations'])
-    rows = [(index,r) for r in points({'batch':batch},d,'batch',cards)]
+    cases = application.get('cases') if application else None
+    rows = [(index,r) for r in points({'batch':batch},d,'batch',cards,
+                                      **({'cases':cases} if cases else {}))]
     if digest(path)!=sha:
         raise ValueError('board changed')
     return dict(seconds=perf_counter()-start,rows=rows,stats=stats,

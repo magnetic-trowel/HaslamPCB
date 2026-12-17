@@ -91,9 +91,9 @@ def generate(d,seed,width=.8,*,planner=None):
     raise ValueError('unrouted '+first)
 
 
-def board(d,layout,half,stack,*,header=None):
+def board(d,layout,half,stack,*,header=None,parts=None):
     pos,t,v = layout[:3]
-    parts = build(d)
+    parts = build(d) if parts is None else parts
     plane = layout[3] if len(layout)>3 else corridor(pos,half)
     code = sorted(records(parts)['nets']).index(plane.net)+1
     return render(parts,pos,stack,t,v,header=header).rstrip()[:-1]+plane.zone(code,.25,.2)+'\n)\n'
@@ -103,8 +103,8 @@ def verify(path,pos,half):
     return corridor(pos,half).verify(saved_fills(path),load(path).vias)
 
 
-def fill(path,d,routes,half,stack='thin',*,snapshot=None,header=None):
-    path.write_text(board(d,routes,half,stack,header=header))
+def fill(path,d,routes,half,stack='thin',*,snapshot=None,header=None,parts=None):
+    path.write_text(board(d,routes,half,stack,header=header,parts=parts))
     with TemporaryDirectory() as wd:
         report = Path(wd)/'drc.json'
         subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
@@ -118,7 +118,7 @@ def fill(path,d,routes,half,stack='thin',*,snapshot=None,header=None):
     # its saved copper, and keep a separate DRC on the actual exported package.
     sha = sha256(path.read_bytes()).hexdigest()
     b = load(path)
-    check_parts(b,build(d),stack)
+    check_parts(b,build(d) if parts is None else parts,stack)
     fills = tuple(saved_fills(path))
     plane = routes[3] if len(routes)>3 else corridor(routes[0],half)
     area = plane.verify(fills,b.vias)

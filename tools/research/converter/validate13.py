@@ -309,9 +309,7 @@ def evaluate(project,data):
         if not any(record(p).get('mpn')==req['controller'] for p in data['parts'].values()):
             check.issue('request.requirements.controller','mandatory MPN absent from portfolio')
     blockers = []
-    if any(req.get(k)!=v for k,v in lib['domain'].items()):
-        blockers.append('outside fixed M12 buck model or missing explicit topology')
-    if set(req)-lib['domain'].keys()-{'controller'}:
+    if set(req)-lib['domain'].keys()-{'controller','current_out_A'}:
         blockers.append('additional requirements need model support')
     if any(v is not None for k,v in project['context'].items() if k not in ('quantity','region','currency')):
         blockers.append('project overrides need engineering review')
@@ -320,18 +318,26 @@ def evaluate(project,data):
         blockers.append('model requires one input and output sharing a return')
     if data['request'].get('questions'):
         blockers.append('unresolved decisions')
-    for case in record(data['request'].get('scenarios')).values():
-        x = record(case)
-        if (x.get('vin_V') not in lib['line_V'] or
-            not (x.get('power_W')==5 or (number(x.get('current_A')) and isclose(x['current_A']*3.32,5)))):
-            blockers.append('unsupported correlated case')
-            break
+    excluded = {}
+    if not blockers and not check.issues:
+        from problem14 import Problem,plan
+        try:
+            problem = Problem.parse(data['request'])
+        except ValueError as exc:
+            blockers.append(str(exc))
+        else:
+            for name in list(available):
+                try:
+                    plan(problem,db['controllers'][name],db,lib)
+                except ValueError as exc:
+                    excluded[name] = str(exc)
+                    del available[name]
     if not available:
-        blockers.append('no compatible frozen application')
+        blockers.append('no compatible application')
     status = 'invalid' if check.issues else 'blocked' if blockers else 'research_ready'
     return dict(schema='haslam.converter-report/1',status=status,release=False,
                 packet_sha256=digest(data),project_sha256=digest(project),issues=check.issues,
-                claims=review['policy'],unresolved={k:db['controllers'][k]['unresolved'] for k in available},
+                excluded=excluded,claims=review['policy'],unresolved={k:db['controllers'][k]['unresolved'] for k in available},
                 gaps=check.pending,blockers=blockers,scope=lib['scope'],
                 eligible=sorted(available) if status=='research_ready' else [])
 

@@ -119,7 +119,7 @@ RECORDS = {k:v.split() for k,v in RECORDS.items()}
 UNITS = dict(vin_V='V',vout_nominal_V='V',power_out_W='W',current_out_A='A',
              ripple_V='V',max_C='degC',loss_W='W')
 RULES = [
-    'The immutable library is approved for fixed research replay only, never for production.',
+    'The immutable library is approved for checked buck research only, never for production.',
     'Use keyed objects for requirements, ports, scenarios, parts, applications, sources and gaps.',
     'Context null denotes unknown. Preserve project context. This version supports inline tables only.',
     'Each requirement key maps to {value, quote} with the exact brief substring. Use canonical units. Cite the number with unit, exact MPN or explicit topology wording. '
@@ -143,10 +143,14 @@ RULES = [
 
 def manifest():
     return deepcopy(dict(
-        model=dict(name='M12 single synchronous buck',vin_V=[11,13,15],vout_V=3.32,power_W=5,
-                   ambient_C=25,mode='steady full load',nominal_Hz=500000,inductance_H=5.6e-6,
+        model=dict(name='M14 single synchronous buck',ambient_C=25,mode='steady CCM',
+                   inputs='Supply vin_V endpoints, vout_nominal_V and power_out_W or current_out_A. '
+                          'Include correlated scenarios. Line endpoints and midpoint at rated load are added.',
+                   limits='Reviewed cards only. Integrated input through 30 V, discrete through 15 V, '
+                          'output bias data through 10 V. Current, duty, CCM and startup checked per application.',
+                   unresolved=['transient regulation','stability of internally compensated devices','production DFM'],
                    coverage=['loss','filtered ripple','thermal','current headroom','external compensation margins'],
-                   external_tools=['KiCad CLI for DRC and refill'],assumptions='M12 snapshots, not vendor limits',
+                   external_tools=['KiCad CLI for DRC and refill'],assumptions='M12 process and thermal sensitivities, fixed 45 mOhm and 5 nH source',
                    geometry_units='mm for imported lands, stack dimensions and process offsets',
                    scenario_units='SI except nominal_uH, clock in choice is kHz, shunt in choice is pF'),
         schema=VERSION,features=FEATURES,records=RECORDS,units=UNITS,rules=RULES,fields=FIELDS,roles=ROLES,families=FAMILIES,

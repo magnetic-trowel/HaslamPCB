@@ -22,12 +22,15 @@ DIRECTIONS = dict(THERMAL,headroom_A='max',peak_A='min',copper_W='min',cu_C='min
                   phase_deg='max',gain_dB='max')
 
 
-def points(data,d,method,cards=CARDS):
+def points(data,d,method,cards=CARDS,*,cases=None):
     """Require an exact rectangular sweep and a complete compensation set."""
     expected = set(product([c.label for c in cards],(11,13,15)))
     rows = data[method]['points']
-    if (len(rows)!=len(expected) or len(expected)!=3*len(cards) or
-            {(r['card'],r['vin']) for r in rows}!=expected):
+    got = {(r['card'],r['vin']) for r in rows}
+    if cases:
+        expected = set(product([c.label for c in cards],[(x.vin_V,x.current_A) for x in cases]))
+        got = {(r['card'],(r['vin'],r['current_A'])) for r in rows}
+    if len(rows)!=len(expected) or got!=expected:
         raise ValueError('missing or duplicate condition')
     networks = set() if d.integrated else {q.key for q in options(d)}
     for r in rows:
@@ -65,6 +68,8 @@ def envelope(rows,q):
                     (x>metrics[k] if direction=='min' else x<metrics[k])):
                 metrics[k] = x
                 drivers[k] = [i,r['card'],r['vin'],r['hotspot']] if k=='max_C' else [i,r['card'],r['vin']]
+                if 'current_A' in r:
+                    drivers[k].append(r['current_A'])
     if not metrics:
         raise ValueError('empty scenario set')
     return dict(choice=asdict(q),reasons=sorted(flags),metrics=metrics,drivers=drivers)

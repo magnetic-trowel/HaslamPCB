@@ -72,10 +72,38 @@ Remaining work includes validating the closed-loop dynamics, startup sequencing,
 
 ## M14. Remove the fixed design point
 
-- [ ] Introduce a typed conversion problem with source/load ports, rails, modes, physical domains, scenarios and objective definitions. Replace [design12.DOMAIN](../../../tools/research/buck/design12.py), [catalog9b.Choice](../../../tools/research/buck/catalog9b.py), [fresh12.synthesize](../../../tools/research/buck/fresh12.py), [coupled11.PartCase](../../../tools/research/buck/coupled11.py) and [solve12d](../../../tools/research/buck/solve12d.py) fixed line order through adapters. Include all solver call sites, score aggregation, thermal sources, scenario hashes and cache keys. Remove implicit dependencies on 11/13/15 V, 500 kHz, 5.6 µH, capacitor count, controller names and reference designators from the new path.
-- [ ] Compile each candidate into a graph of components, terminals, rails, switch states, control events and thermal contacts. Keep commanded quantities separate from solved quantities. Carry source impedance, load behavior, ambient, cooling, tolerances and process correlations through every stage. Generate line, load, mode boundary, transient and stress cases from the request and model domains.
-- [ ] Start with arbitrary supported synchronous buck operating points for both integrated and external switches. Select practical clock settings, switches, L, input and output networks, divider, compensation, bootstrap, decoupling, sensing, protection and optional damping from admissible parts. Solve for real output voltage including reference and divider tolerances. Include minimum pulse times, dropout, current limits, saturation, thermal and stability checks. Report unavailable coverage explicitly.
-- [ ] First end-to-end demonstration uses the original 11–15 V to 3.32 V, 5 W control and a held-out 18–30 V to 5 V, 3 A request. Use the same executable and different data. Require changed component values, waveforms, checks and routed copper. Include an infeasible control. If the catalog cannot support the new request, qualify additional parts through M13 before claiming success.
+- [x] Compile a [typed buck problem](../../../tools/research/converter/problem14.py) and correlated cases from positive common-return source and load ports. Accept a rated current or power. Generate full-load endpoints and midpoint, deduplicate equal lines and retain requested partial loads. Carry the actual divider setpoint, current, source impedance and ambient into the electrical and thermal path. Record the switched network, contacts, process cases, objectives and scenario identity. Preserve the old entry points for regression.
+- [x] Bind reviewed integrated and discrete applications. Select enable and feedback values, clock, magnetics and copper build. Screen CCM, dropout, enable bias, pulse width, effective capacitance, switch limits and magnetic coverage. Report exclusions and unavailable solutions. Preserve the existing external compensation sweep. Run KiCad connectivity and geometry checks and recompute copper fields and heat.
+- [x] Run the original and four new [rail specifications](../../../tools/research/converter/rails14.json) through the same executable, including the 18–30 V to 5 V, 3 A holdout and a separate infeasible 6 A control. See the [reproduction commands](../../../tools/research/converter/README.md#step-down-synthesis) and [audit](converter-m14-audit.json).
+
+### Results
+
+Each completed application has ten component cases across two process builds in total, with three line voltages each. The solver ran 330 routed conditions. The table uses the 3 A integrated card for comparable sampled thermal and ripple extrema. Wall time covers all eligible cards per request including KiCad. One local run took 83.25 seconds in total, excluding packet preparation. Other processes were active during parts of the run.
+
+| Input | Output | Cards | Seconds | Hottest °C | Worst ripple mV pp |
+|---|---|---:|---:|---:|---:|
+| 11–15 V | 3.32 V, 5 W | 3 | 20.60 | 108.01 | 93.74 |
+| 18–30 V | 5 V, 3 A | 1 | 12.76 | 148.35 | 39.85 |
+| 9–12 V | 2.5 V, 1.2 A | 3 | 28.18 | 77.81 | 74.99 |
+| 12–16 V | 1.8 V, 1.5 A | 2 | 8.05 | 103.95 | 94.75 |
+| 18–24 V | 5 V, 1.6 A | 2 | 13.67 | 140.54 | 99.03 |
+| 18–30 V | 5 V, 6 A | 0 | blocked | — | — |
+
+The two original control boards reproduced the reference routes and geometry. The largest absolute numerical delta was 7.11 × 10⁻¹⁵ °C. The audit permits 10⁻¹¹ absolute roundoff in per-axis comparisons. The discrete 2.5 V example realizes 2.506 V nominal with the selected resistor, and the ledger retains both the command and realized value. No user accuracy or ripple preference was inferred.
+
+The industrial holdout rejects the 500 kHz stage on current margin. It grounds RT and uses 1.2 MHz, 105 kΩ over 20 kΩ, and a 3.3 μH XGL4030-332MEC. [TI Tables 8.5 and 10-2](https://www.ti.com/lit/ds/symlink/tps62932.pdf), [Coilcraft DC bias and resistance](https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl4030/) and the [TDK input MLCC bias plot](https://product.tdk.com/info/en/documents/chara_sheet/CGA5L1X7R1H106K160AC.pdf) support these screening inputs. The 25, 35 and 50 V bias samples are approximate read-offs. Thinner copper trials exceeded the junction-resistance model range. The selected research stack has 70 μm foils and a 0.66 mm core, local ground fills and vias placed inside the overlap of both filled faces. KiCad refills the board before field extraction. The hottest sampled junction is within 1.65 °C of the model ceiling. There is no input overshoot allowance at 30 V. The 2 A card on the auxiliary rail has only 46 mA of modeled trip headroom. Treat both as marginal.
+
+### Independent electrical comparison
+
+[ngspice 41 harness](../../../tools/research/converter/spice14.py) uses the realized nominal network at 25 °C. Switched resistances, inductor DCR, effective L and C, a lumped series ESR/ESL and a resistive load are simulated for 900 μs. Duty comes from volt-second balance independently of the harmonic waveform. Measurements cover ten whole cycles with fourth-order 20 MHz voltage filtering. The 33 application and line comparisons include shared power stages. Maximum absolute differences were 0.175% peak current, 1.019% current ripple and 11.26% voltage ripple. At 30 V the last comparison is 5.303 versus 4.767 mV. A separate ramped-drive sensitivity with winding capacitance yielded 4.705 mV. Investigate the frequency-dependent passives and edge model. The 78 MHz board model limits the available harmonics. Comparing the corresponding harmonic counts with 512 on the unrouted stages changed ripple voltage by at most 0.104%.
+
+The [TI SLUM808 controller](https://www.ti.com/lit/zip/slum808) ran independently on the TPS62932 at the line midpoints of the 2.5 V, 1.8 V and 5 V / 1.6 A designs. At 320 μs the largest absolute discrepancies were 0.207% peak current, 0.626% current ripple and 3.21% voltage ripple. Earlier measurements are retained for settling checks. The 3 A holdout has only the switched-stage comparison. The original TI comparison remains in [M13b](converter-m13b-audit.json). Neither SPICE setup includes the extracted routing or verifies board temperatures. Median warmed electrical evaluation was 1.42 ms. Median standalone switched transient including process overhead and measurement was 1.31 seconds. These are different workloads.
+
+### Remaining work
+
+- [ ] Extend synthesis beyond the two reviewed templates and their pad mappings. Search capacitor populations, switch variants, protection, sensing, bootstrap, compensation and damping jointly. Current selection uses the first compatible catalog stage. It makes no global optimality claim.
+- [ ] Extend operating modes to discontinuous conduction, startup, arbitrary load laws and transients. The present path converts power to a nominal current at the command voltage. It uses a 45 mΩ, 5 nH source, 25 °C ambient and the inherited thermal boundary. Add user-defined cooling, component range correlations and direct loop validation. Reference and divider tolerances are reported as static bounds.
+- [ ] Independently validate the complete routed broadband network, high-line switching losses, stability, heat transfer and 70 μm fabrication rules. Optimize the hot and low-headroom examples before considering a physical build.
 
 ## M15. Prove topology independence
 

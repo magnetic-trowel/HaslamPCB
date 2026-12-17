@@ -100,7 +100,7 @@ def circuit(code,network,*,integrated_khz=None):
     return parts
 
 
-def check(parts):
+def check(parts,output=VO):
     nets = defaultdict(list)
     for ref,p in parts.items():
         for pin,net in p['pins'].items():
@@ -117,7 +117,7 @@ def check(parts):
     for net,pins in critical.items():
         if set(nets[net])!=pins:
             raise ValueError('miswired '+net)
-    if abs(.6*(1+parts['R1']['ohm']/parts['R2']['ohm'])-VO)>1e-9:
+    if abs(.6*(1+parts['R1']['ohm']/parts['R2']['ohm'])-output)>1e-9:
         raise ValueError('divider mismatch')
     L = parts['L1']
     tau = parts['R10']['ohm']*parts['C15']['F']

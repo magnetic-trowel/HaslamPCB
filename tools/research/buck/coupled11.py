@@ -85,6 +85,7 @@ class Coupled:
         self.size = len(refs)+3
         self.idx = np.array([0,*[2+refs.index(k) for k in d.bank],self.size-1])
         self.parts = application['parts'] if application else build(d)
+        self.application = application
         self.controller = application['controller'] if application else None
         self.names = list(domain.contacts)
         self.names_all = list(dict.fromkeys([*self.names,*refs]))
@@ -92,15 +93,28 @@ class Coupled:
         self.R[np.ix_(self.idx,self.idx)] = self.sources.model.R
         self.L[np.ix_(self.idx,self.idx)] = self.sources.model.L
 
-    def point(self,card,vin,ambient=25.,n=128,*,probe=None,initial=None,acceleration=None):
+    def point(self,card,vin,ambient=25.,n=128,*,probe=None,initial=None,acceleration=None,operating=None):
         d,p = self.d,self.parts
-        c,scales,integrated = card.parts(d)
+        c,scales,integrated = card.parts(self.application['basis'] if operating else d)
+        current = IO if operating is None else operating.current_A
+        if operating is not None:
+            if not d.integrated:
+                c = replace(c,qrr=c.qrr*current/IO)
+            if integrated:
+                spec = self.application['magnet']
+                c = replace(c,nominal_uH=spec['nominal_uH'],dcr=spec['dcr_mohm'][0]*.001*
+                            (c.dcr/.0315))
+                low,mid,high = self.controller['clock_kHz']
+                integrated = 1000*np.interp(card.clock,[0,.5,1],[low,mid,high])
         fs = integrated or c.fs
         profile = self.controller
         if profile:
             lo,_,hi = profile['clock_kHz']
             if not lo*1000<=fs<=hi*1000:
                 raise ValueError('oscillator outside reviewed range')
+        if operating is not None:
+            # Keep every harmonic inside the extracted quasistatic model.
+            n = min(n,int(self.sources.model.band/fs))
         f = np.arange(1,n+1)*fs
         state = np.full(len(self.names)+1,float(ambient))
         if initial is not None:
@@ -117,11 +131,11 @@ class Coupled:
             a = 1+.00393*(state[-1]-20)
             hot = self.hot_model(self.sources,a)
             r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
-                     routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch,controller=profile)
+                     routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch,controller=profile,operating=operating)
             probe = {}
             v = simulate(r,c,count,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
             dc = np.zeros(len(self.idx))
-            dc[0],dc[-1] = IO*v['duty'],IO
+            dc[0],dc[-1] = current*v['duty'],current
             watts = hot.joule(f[:count],probe['amps'][:,self.idx],dc)
             w = v['watts']
             if abs(watts.sum()-w['copper'])>1e-9:
@@ -174,7 +188,12 @@ class Coupled:
             on,off = profile['pulse_ns'] if profile else (70,140)
             if v['duty']/fs<on*1e-9 or (1-v['duty'])/fs<off*1e-9:
                 reasons.append('pulse width')
-        return dict(loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
+        detail = {}
+        if operating is not None:
+            detail = dict(harmonics=n,output_V=operating.output_V,current_A=current,frequency_Hz=fs,
+                          duty=v['duty'],effective_C_F=v['cout_F'],
+                          efficiency=operating.output_V*current/(operating.output_V*current+loss))
+        return dict(**detail,loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
                     ripple_A=v['ripple_A'],
                     max_C=ambient+max(board.max(),junction.max()),copper_W=w['copper'],
                     cu_C=state[-1],balance_W=balance,residual_K=residual,iterations=iteration+1,

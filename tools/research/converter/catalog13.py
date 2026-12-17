@@ -25,6 +25,7 @@ def identities(db,lib):
         f = c['family']
         yield 'controllers/'+name,digest([c,db['networks'][f],lib['fixtures'][f],
             lib['model_revision'],lib['domain'],lib['builds'],lib['stackups'],
+            [db['components'][x['inductor']] for x in c.get('power_stages',())],
             {m:db['components'][m] for m in {p['mpn'] for k,p in
              lib['fixtures'][f]['inputs']['parts'].items() if k!='U1' and p['mpn']}}])
 

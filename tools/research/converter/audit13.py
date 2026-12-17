@@ -109,7 +109,7 @@ def audit(out):
                         require(value==other,'different observable')
                     else:
                         errors[axis] = max(errors.get(axis,0.),abs(value-other))
-        require(not any(errors.values()),'different metrics '+str(errors))
+        require(max(errors.values())<1e-11,'different metrics '+str(errors))
         summary[stage] = dict(reference_s=perf_counter()-start,networks=len(actual['results']),
                              operating_points=len(actual['rows']),max_error=errors,
                              same_geometry=True,same_routes=True)

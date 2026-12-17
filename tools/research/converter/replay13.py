@@ -40,8 +40,50 @@ def decode(build,access):
     return Process(**access.unpack('process',build['process'])),cards
 
 
+def spread(path,pos,nets,radius):
+    # Refill local ground copper on both faces, then import the actual polygons.
+    import subprocess,os
+    from return10 import Return
+    from mount5 import saved_fills
+    x,y = pos['U1']
+    zones = []
+    for layer in ('F.Cu','B.Cu'):
+        box = tuple((x+i*radius,y+j*radius) for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)])
+        zone = Return('GND',layer,box,{'U1':(x,y)},'U1')
+        zones.append(zone.zone(sorted(nets).index('GND')+1,.22,.2))
+    plain = path.read_text().rstrip()[:-1]+'\n'.join(zones)
+    path.write_text(plain+'\n)')
+    def refill():
+        subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
+                    '--save-board','--format','json','-o',str(path.with_suffix('.drc.json')),str(path)],
+                   capture_output=True,check=True,timeout=90)
+    refill()
+    from shapely import union_all
+    from shapely.geometry import Point
+    from shapely.ops import nearest_points
+    fills = list(saved_fills(path))
+    front = union_all([g for _,layer,g in fills if layer=='F.Cu'])
+    sites = []
+    for _,layer,g in fills:
+        if layer!='B.Cu':
+            continue
+        area = g.intersection(front).buffer(-.52)
+        for ref in ('U1','C1','C2','C3','C4','C6','C7','L1'):
+            if area.is_empty or ref not in pos:
+                continue
+            point = nearest_points(area,Point(pos[ref]))[0]
+            sites.append(point)
+            area = area.difference(point.buffer(2.0))
+    code = sorted(nets).index('GND')+1
+    vias = ''.join(f' (via (at {q.x:.4f} {q.y:.4f}) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net {code}))' for q in sites)
+    path.write_text(plain+vias+'\n)')
+    refill()
+
+
 def execute(folder,data,report,dest):
-    from catalog13 import reviewed,compile_card
+    from catalog13 import reviewed
+    from problem14 import Problem,plan,graph
+    from dataclasses import replace
     from catalog9b import Choice,build,nets_for,auxiliary,STACKS
     from run12 import version
     from fresh12 import place,recover,render,inspect,options,envelope
@@ -57,11 +99,13 @@ def execute(folder,data,report,dest):
     access = Inputs()
     def get(k):
         return access.take('library',lib,k)
-    domain = {k:access.take('request',data['request']['requirements'],k)['value']
-              for k in INPUTS['request']}
-    if (domain!=lib['domain'] or get('model_revision')!=version() or get('stackups')!=STACKS or
-            get('line_V')!=[11,13,15]):
-        raise ValueError('stale fixed-model binding')
+    problem = Problem.parse(data['request'])
+    for key in INPUTS['request']:
+        if key in data['request']['requirements']:
+            access.take('request',data['request']['requirements'],key)
+    if (get('model_revision')!=version() or get('stackups')!=STACKS or
+            not get('line_V')):
+        raise ValueError('stale solver binding')
     header = get('kicad_header')
     cases = [decode(x,access) for x in get('builds')]
     dest.mkdir(parents=True,exist_ok=False)
@@ -69,7 +113,8 @@ def execute(folder,data,report,dest):
     db,review = reviewed()
     for name in report['eligible']:
         c = db['controllers'][name]
-        application = compile_card(c,db['networks'][c['family']],lib,db['components'])
+        application = plan(problem,c,db,lib)
+        c = application['controller']
         raw = lib['fixtures'][application['fixture']]['inputs']
         def field(k):
             return access.take('fixture',raw,k)
@@ -80,14 +125,19 @@ def execute(folder,data,report,dest):
         width,half = field('width_mm'),field('half_mm')
         if digest(parts)!=digest(build(d)) or c['mpn']!=data['parts'][name]['mpn']:
             raise ValueError('model mismatch')
+        application['basis'] = d
+        selected = application['selected']
+        d = replace(d,clock=c['clock_kHz'][1],choke=selected.get('choke',d.choke))
+        stack = selected.get('stack',stack)
+        application.update(stack=stack,builds=lib['builds'],switches=db['networks'][c['family']]['switches'])
         parts = application['parts']
         nets = nets_for(parts)
-        checks = auxiliary(d,parts,c)
+        checks = auxiliary(d,parts,c,output=application['output_V'],lines=problem.lines)
         checks['enabled_typical_max_line_V'] = application['enabled_typical_max_line_V']
         if d.integrated:
             checks['soft_start_range_s'] = [ref*parts['C14']['F']/(current*1e-6)
                 for ref,current in zip(c['feedback_V'][::2],c['soft_start_uA'][::-2])]
-        if not d.integrated and checks['bias_drop_V']>min(lib['line_V'])-c['recommended_V'][0]:
+        if not d.integrated and checks['bias_drop_V']>min(problem.lines)-c['recommended_V'][0]:
             raise ValueError('insufficient startup bias')
         pcb = dest/(name+'.kicad_pcb')
         if d.integrated:
@@ -97,17 +147,33 @@ def execute(folder,data,report,dest):
                 raise ValueError('control route failed')
             routes = (pos,*lines)
             pcb.write_text(render(parts,pos,stack,*lines,header=header))
+            if selected.get('spread'):
+                plain = pcb.read_text()
+                for radius in (11,10,13,9,14,8,7):
+                    pcb.write_text(plain)
+                    spread(pcb,pos,nets,radius)
+                    violations = read(pcb.with_suffix('.drc.json'))['violations']
+                    if all(x['type']=='lib_footprint_issues' for x in violations):
+                        break
             warnings = inspect(pcb,parts,stack)
         else:
             pos = layout(parts,t)
             routes = (pos,*route(parts,pos,t,width,plane=corridor(pos,3.6)))
-            _,warnings = fill(pcb,d,routes,half,stack,header=header)
+            _,warnings = fill(pcb,d,routes,half,stack,header=header,parts=parts)
         job = pcb,sha256(pcb.read_bytes()).hexdigest(),stack,d
-        rows = [r for i,case in enumerate(cases) for r in stage(job,i,scenario=case,application=application)['rows']]
+        try:
+            rows = [r for i,case in enumerate(cases)
+                    for r in stage(job,i,scenario=case,application=application)['rows']]
+        except (ArithmeticError,ValueError) as exc:
+            # No partial envelopes when a correlated case leaves model coverage.
+            report.setdefault('unresolved_solutions',{})[name] = str(exc)
+            continue
         metrics = {q.key:envelope(rows,q) for q in options(d)}
-        save(dest/(name+'.json'),dict(parts=parts,nets=nets,checks=checks,claims=review["policy"],rows=rows,results=metrics,routes=routes,sha256=job[1]))
+        save(dest/(name+'.json'),dict(graph=graph(application,nets,lib['model_revision']),parts=parts,nets=nets,checks=checks,claims=review["policy"],rows=rows,results=metrics,routes=routes,sha256=job[1]))
         results[name] = dict(mpn=parts['U1']['mpn'],conditions=len(rows),warnings=warnings,
                              routes=digest(routes),metrics=metrics)
+    if not results:
+        raise ValueError('no complete operating envelope '+str(report.get('unresolved_solutions')))
     summary = dict(report=report,claims=review['policy'],reads=sorted(access.reads),results=results,release=False)
     save(dest/'report.json',summary)
     return summary

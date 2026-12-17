@@ -50,14 +50,15 @@ quit
 .end"""
 
 
-def measure(wave,end):
+def measure(wave,end,hz=500e3):
     t,v,i,s = wave
     require(t[-1]>=end-1e-8 and np.all(np.isfinite([t,v,i,s])),'incomplete transient')
     keep = t<=end
     t,v,i,s = wave[:,keep]
-    edges = t[1:][(s[1:]>5)&(s[:-1]<=5)]
-    require(len(edges)>=22 and edges[-1]>t[-1]-3e-6 and
-            np.all((np.diff(edges[-21:])>1e-6)&(np.diff(edges[-21:])<3e-6)),'missing or extra edges')
+    threshold = .5*(np.median(s[s>0.8*s.max()]))
+    edges = t[1:][(s[1:]>threshold)&(s[:-1]<=threshold)]
+    require(len(edges)>=22 and edges[-1]>t[-1]-1.5/hz and
+            np.all((np.diff(edges[-21:])>.5/hz)&(np.diff(edges[-21:])<1.5/hz)),'missing or extra edges')
     # Resample before filtering and averaging to avoid bias at adaptive time steps.
     times = np.linspace(edges[-21],edges[-1],40000,endpoint=False)
     v,i = (np.interp(times,t,x) for x in (v,i))

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Converter intake and offline research replay
 
-The M13 converter intake is a sibling of the [buck design adapter](../buck/design12.py). It makes no LLM or vendor API calls. Start from this directory. Request generation and validation need only Python 3.10+ and the checkout. Simulation also needs the same Python environment as M12, including haslam on the module search path, numerical libraries and KiCad CLI on PATH or set in `HASLAM_KICAD_CLI`.
+The converter intake is a sibling of the [buck design adapter](../buck/design12.py). It makes no LLM or vendor API calls. Start from this directory. Request generation and validation need only Python 3.10+ and the checkout. Simulation also needs the same Python environment as M12, including haslam on the module search path, numerical libraries and KiCad CLI on PATH or set in `HASLAM_KICAD_CLI`.
 
 ## One handoff
 
@@ -10,9 +10,23 @@ The M13 converter intake is a sibling of the [buck design adapter](../buck/desig
 2. Provide **the whole JOB folder** to the agent. Read ASSIGNMENT.md, project.json, manifest.json, library.json, catalog.json and response.schema.json. Preserve these files. Use templates.json, example.json and the five editable JSON files. Do not submit executable models. The project ID binds the brief, context, schema, field declarations and catalog snapshot. It guards against accidental cross-project reuse, not malicious modifications by a writer with access to the entire checkout.
 3. Fill request.json, parts.json, applications.json, sources.json and gaps.json once. Reuse a stable part ID in multiple applications. For an external card, union the common fields marked * with all device roles. Fill each field with evidence, an explanation of inapplicability or an explicit gap. For a frozen application, copy its part and application references as a pair. The library records the actual package, land, pin and support network inputs. The bundled controller references have research scope only. Keep stock, physical facts and engineering review distinct.
 4. Run `python converter.py check JOB` to see all repair paths, owners, affected analyses, explicit gaps and eligible fixtures. For a single combined reply add `--packet reply.json` to check, status or solve. `status` rechecks the input and summarizes the same report. JSON Schema describes the wire structure. The offline checker additionally enforces the field registry and semantic constraints.
-5. For eligible controls run `python converter.py solve JOB --out RUN`. Each eligible architecture gets a newly routed KiCad board and condition ledger. report.json provides the input digests, decision, access list and sampled extrema. The solve is a verification replay, not the M12 evolutionary search. No unsupported circuit is substituted. Existing fixed solver assumptions and provisional support parts still apply.
+5. For eligible controls run `python converter.py solve JOB --out RUN`. Each eligible architecture gets a newly routed KiCad board and condition ledger. report.json provides the input digests, decision, access list and sampled extrema. M14 synthesizes a screened application per eligible card, then routes it and solves the correlated cases. It retains the reviewed footprints and provisional support parts. A missing envelope is unresolved. This path does not run an evolutionary search.
 
 Exit 0 indicates generation or a research-ready submission. Exit 2 means malformed or incomplete data. Exit 3 means well-formed but blocked. Exit 1 covers operational errors. Any malformed record blocks the packet. A well-formed gap on an unreviewed candidate does not prevent unrelated frozen controls from running. A required unknown controller blocks substitution. Noncommercial project overrides, unresolved questions and additional hard requirements exceed the replay scope. Put enforceable restrictions in requirements. Assumptions and preferences are retained as text and do not configure the physics. Numeric quote checks cover common explicit English forms only.
+
+## Step-down synthesis
+
+Run the [sample specifications](rails14.json) together or provide a file containing a JSON object keyed by rail name. Each entry has vin_V as a two-element array, vout_nominal_V and either current_out_A or power_out_W. Names accept letters, digits, hyphens and underscores. Each rail is a separate nonisolated synchronous buck. The batch adapter creates the same request, selected catalog references and validated handoff that an LLM would submit. Use a fresh output directory.
+
+```text
+python audit14.py STUDY rails14.json
+python spice14.py STUDY
+python spice14.py STUDY --model path/to/TPS62932_TRANS.LIB
+```
+
+The first command writes the input packets, routed KiCad files, component graph, operating rows and timing summary. The second runs ideal complementary switches with separate on-resistances in ngspice, with 20 MHz output measurement. Add --finite to exercise the separate ramped-drive and winding-capacitance sensitivity model. The third command is optional and runs TI's model at the central line of compatible 500 kHz applications. Set NGSPICE to the console executable if necessary.
+
+For a free-form brief, the ordinary request/check/solve commands above also accept named positive ports with a common return and correlated steady loads up to the rated current. Additional cases are preserved alongside the generated full-load endpoints and midpoint. Inspect graph.conditions for actual feedback-set voltages and graph.problem for commands. The enable and divider networks are synthesized from the template and E96 values. Each application uses the first supported stage in catalog order. This is a deterministic feasibility demonstration. Read the [coverage and limitations](../../../docs/research/physics/converter-synthesis.md#m14-remove-the-fixed-design-point) before comparing results.
 
 ## Optional reviewed library
 

@@ -58,7 +58,7 @@ class Corner:
     iq: float = .0045
 
     def __post_init__(self):
-        if (self.nominal_uH not in (2.2,4.7,5.6) or not np.isfinite(list(vars(self).values())).all() or
+        if (self.nominal_uH not in (2.2,3.3,4.7,5.6) or not np.isfinite(list(vars(self).values())).all() or
                 not 400e3<=self.fs<=600e3 or not .8<=self.l_scale<=1.2 or
                 not .9<=self.c_in<=1.1 or not .8<=self.c_out<=1.2 or
                 not 0<self.plateau<4.5 or abs(self.tempco)>.0015 or
@@ -93,7 +93,7 @@ def terminal(r,c,active=None,refs=REFS):
                          [.93,.96,.985,1,1,.995,.975,.94,.915,.875])
     return scale*np.array(
         [INPUT.effective_uF(r['vin'])*c.c_in]*4+
-        [OUTPUT.effective_uF(VO)*c.c_out]*(len(refs)-4))*.5e-6
+        [OUTPUT.effective_uF(r.get("output_V",VO))*c.c_out]*(len(refs)-4))*.5e-6
 
 
 @dataclass(frozen=True)
@@ -110,21 +110,23 @@ class Compensation:
             raise ValueError('invalid Type III network')
 
 
-def loop(f,L,rd,C,esr,esl,fs,network=Compensation()):
+def loop(f,L,rd,C,esr,esl,fs,network=Compensation(),*,operating=None):
     """LM27402 Type III negative return ratio (positive at DC)."""
     s = 2j*np.pi*f
     z = esr+s*esl+1/(s*C)
-    load = 1/(IO/VO+1/z)
+    conductance,upper,lower = (IO/VO,13600,3000) if operating is None else (
+        operating.current_A/operating.output_V,operating.upper_ohm,operating.lower_ohm)
+    load = 1/(conductance+1/z)
     plant = 7*load/(rd+s*L+load)
-    yi = 1/(13600*network.divider_scale)+1/(network.lead_R+1/(s*network.lead_C))
+    yi = 1/(upper*network.divider_scale)+1/(network.lead_R+1/(s*network.lead_C))
     yf = s*network.shunt_C+1/(network.series_R+1/(s*network.series_C))
     a = 1/(10**(-50/20)+s/(2*np.pi*2e6))
-    return plant*yi/(yf+(yi+yf+1/(3000*network.divider_scale))/a)*np.exp(-s/(2*fs))
+    return plant*yi/(yf+(yi+yf+1/(lower*network.divider_scale))/a)*np.exp(-s/(2*fs))
 
 
-def margins(L,rd,C,esr,esl,fs,n,network=Compensation()):
+def margins(L,rd,C,esr,esl,fs,n,network=Compensation(),*,operating=None):
     f = np.geomspace(1,fs/2,n)
-    h = loop(f,L,rd,C,esr,esl,fs,network)
+    h = loop(f,L,rd,C,esr,esl,fs,network,operating=operating)
     db = 20*np.log10(abs(h))
     phase = 180+np.rad2deg(np.unwrap(np.angle(h)))
     def roots(y,x):
@@ -179,7 +181,14 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         raise ValueError('bank must include C1 and C6 with unique known references')
     if tuple(r.get('refs',('U1','L1',*refs)))!=('U1','L1',*refs):
         raise ValueError('unexpected port mapping')
-    if not 11<=vin<=15 or not 2<=n<=1024:
+    op = r.get('operating')
+    vo,io = (VO,IO) if op is None else (op.output_V,op.current_A)
+    power = 5 if op is None else vo*io
+    source_R,source_L = (.045,5e-9) if op is None else (op.source_ohm,op.source_H)
+    if op is not None and (op.vin_V!=vin or not 0<vo<vin or io<=0 or
+                           (not integrated and vin>15)):
+        raise ValueError('unsupported operating point')
+    if not (11<=vin<=15 if op is None else 0<vin<=30) or not 2<=n<=1024:
         raise ValueError('outside study')
     t = r['temperature_C']
     R,M = [np.asarray(r[k]) for k in ('R_ohm','L_H')]
@@ -192,7 +201,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         live = np.any(m!=0,axis=0)|np.any(m!=0,axis=1)
         if live.any() and np.linalg.eigvalsh(m[np.ix_(live,live)])[0]<-1e-16:
             raise ValueError('non-passive routing')
-    cap = terminal(r,c,active,refs)
+    cap = terminal(dict(r,output_V=vo),c,active,refs)
     # Optional per-land mismatch relative to the shared bank tolerance.
     if 'cap_scale' in r:
         factors = np.array([r['cap_scale'].get(k,1.) for k in refs])
@@ -204,10 +213,14 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
                  ([0,2.,3.1,4.2],25e6))
     if c.nominal_uH==2.2:
         knots,srf = [0,3.1,5.,7.],40e6
-    L = rated*c.l_scale*np.interp(IO,knots,[1,.9,.8,.7])
+    if c.nominal_uH==3.3:
+        knots,srf = [0,2.4,3.8,5.3],30e6
+    if io>knots[-1]:
+        raise ValueError('outside DC bias data')
+    L = rated*c.l_scale*np.interp(io,knots,[1,.9,.8,.7])
     rd = c.dcr*(1+.00393*(t['L1']-25))
     on = c.rds*np.interp(t['U1'],[-55,25,75,125,150],[.76,1,1.19,1.43,1.55])
-    duty = (VO+IO*(rd+on+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045))
+    duty = (vo+io*(rd+on+R[-1,-1])+2*c.dead*fs*.7)/(vin-io*(R[0,0]+source_R))
     if integrated:
         from parts5 import channels
         high,low = channels(t['U1'])
@@ -217,10 +230,10 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
             low *= l25/32
         high *= r.get('switch_scale',1.)
         low *= r.get('switch_scale',1.)
-        duty = (VO+IO*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))
+        duty = (vo+io*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-io*(R[0,0]+source_R+high-low))
         on = duty*high+(1-duty)*low
-    pp = VO*(1-duty)/L/fs
-    if pp>=2*IO or not 0<duty<1:
+    pp = vo*(1-duty)/L/fs
+    if pp>=2*io or not 0<duty<1:
         raise ArithmeticError('outside CCM')
     tr = 2.8e-9*(1.7+1.4)/(4.5-c.plateau)
     tf = 2.8e-9*(1.2+1.4)/c.plateau
@@ -237,7 +250,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     e = np.exp(-a*duty)
     window = np.sqrt(2)*np.exp(-.5*(2*np.pi*f*(tr+tf)/5.126)**2)
     pulse = (1-e)/a
-    feed = window*((IO-pp/2)*pulse+pp*(pulse/duty-e)/a)
+    feed = window*((io-pp/2)*pulse+pp*(pulse/duty-e)/a)
     drive = window*vin*pulse
     z = R+s[:,None,None]*M
     routed = r.get('routing')
@@ -247,7 +260,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         ac = field.impedance(f)
         z[:,indices[:,None],indices] = ac
     port = np.array([1,0,1,1,1,1]+[0]*(outputs+1))
-    z += (.045+s*5e-9)[:,None,None]*np.outer(port,port)
+    z += (source_R+s*source_L)[:,None,None]*np.outer(port,port)
     z[:,1,1] += 50
     esr = 2*np.column_stack([INPUT.resistance(f)]*4+[OUTPUT.resistance(f)]*outputs)
     esr *= r.get('esr_scale',1.)
@@ -282,9 +295,9 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     # Fourth-order 20 MHz Butterworth measurement, with phase.
     u = s/(2*np.pi*20e6)
     ripple = np.ptp(wave(v/((1+.765366865*u+u*u)*(1+1.847759065*u+u*u))))
-    il = IO+wave(winding_i)
+    il = io+wave(winding_i)
     dc = np.zeros(size)
-    dc[0],dc[-1] = IO*duty,IO
+    dc[0],dc[-1] = io*duty,io
     cu = dc @ R @ dc+np.real(np.sum((i @ R)*i.conj()))
     if routed is not None:
         amps = i[:,indices]
@@ -292,16 +305,19 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         cu += np.einsum('ki,kij,kj->',amps.conj(),excess,amps).real
     rms2 = np.sum(abs(winding_i)**2)
     breakdown = dict(copper=cu,capacitors=np.sum(abs(i[:,2:-1])**2*esr),
-        conduction=on*(IO**2+rms2),gate=2*c.qg*vin*fs,bias=vin*c.iq,
-        transition=.5*vin*fs*((IO-pp/2)*tr+(IO+pp/2)*tf),
-        commutation=vin*(charge(vin)+c.qrr)*fs,diode=2*.7*IO*c.dead*fs,
-        winding_dc=rd*IO**2,winding_ac=np.sum(rw*abs(winding_i)**2),
-        core=c.core*(fs/500e3)**1.5*np.ptp(il)**2.4,divider=VO**2/16600)
+        conduction=on*(io**2+rms2),gate=2*c.qg*vin*fs,bias=vin*c.iq,
+        transition=.5*vin*fs*((io-pp/2)*tr+(io+pp/2)*tf),
+        commutation=vin*((2e-9 if integrated else charge(vin)+c.qrr))*fs,diode=2*.7*io*c.dead*fs,
+        winding_dc=rd*io**2,winding_ac=np.sum(rw*abs(winding_i)**2),
+        core=c.core*(fs/500e3)**1.5*np.ptp(il)**2.4,divider=vo**2/16600)
     breakdown['divider'] /= network.divider_scale
     loss = sum(breakdown.values())
     if integrated:
         breakdown.update(gate=6e-9*vin*fs,bias=vin*12e-6,
-                         commutation=vin*2e-9*fs,divider=VO**2/(41500*network.divider_scale))
+                         commutation=vin*2e-9*fs,divider=vo**2/(41500*network.divider_scale))
+        loss = sum(breakdown.values())
+    if op is not None:
+        breakdown['divider'] = vo**2/(op.upper_ohm+op.lower_ohm)
         loss = sum(breakdown.values())
     # Low-frequency common output mode for the averaged compensation test.
     cout = cap[4:]*active[4:]
@@ -311,9 +327,9 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
             sum(cout),OUTPUT.resistance(1e5)*2/count*r.get('esr_scale',1.),c.esl/count,fs,max(96,n*2))
     if probe is not None:
         probe['loop_args'] = args
-    control = {} if integrated else margins(*args,network)
+    control = {} if integrated else margins(*args,network,operating=op)
     values = dict(loss_W=loss,ripple_V=ripple,wide_V=np.ptp(wave(v)),peak_A=max(il),
-                  cap_A=max(np.linalg.norm(i[:,2:-1],axis=0)),efficiency=5/(5+loss),**control)
+                  cap_A=max(np.linalg.norm(i[:,2:-1],axis=0)),efficiency=power/(power+loss),**control)
     if min(il)<=0 or max(il)>knots[-1] or not np.isfinite([x for x in values.values() if x is not None]).all():
         raise ArithmeticError('invalid operating point')
     return dict(values,vin=vin,watts=breakdown,duty=duty,fs_Hz=fs,cout_F=sum(cout),

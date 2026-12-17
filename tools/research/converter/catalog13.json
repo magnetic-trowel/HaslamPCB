@@ -77,7 +77,7 @@
    ],
    "source": "https://www.ti.com/lit/ds/symlink/tps62932.pdf",
    "revision": "SLUSEA4D",
-   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum",
+   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum, RT modes in 8.5, 5 V LC guidance for TPS62933 in Table 10-2",
    "recommended_V": [
     3.8,
     30
@@ -162,7 +162,8 @@
     "ambient_C": 25,
     "load": "steady full load CCM",
     "frequencies": "clock_kHz window only",
-    "package": "M9b staging lands only"
+    "package": "M9b staging lands only",
+    "extension": "M14 research only, full-load CCM with validated template settings. No new stability, switching loss or thermal guarantees."
    },
    "unresolved": [
     "No qualified loop or transient prediction",
@@ -175,7 +176,52 @@
     6.5
    ],
    "min_effective_uF": 15,
-   "min_nominal_ripple_A": 0.3
+   "min_nominal_ripple_A": 0.3,
+   "power_stages": [
+    {
+     "clock_kHz": [
+      450,
+      500,
+      550
+     ],
+     "rt": "",
+     "inductor": "XGL4030-562MEC"
+    },
+    {
+     "clock_kHz": [
+      1000,
+      1200,
+      1350
+     ],
+     "rt": "GND",
+     "inductor": "XGL4030-332MEC",
+     "stack": "heavy",
+     "spread": true,
+     "choke": "332"
+    }
+   ],
+   "output_bank_minima": [
+    {
+     "clock_kHz": 500,
+     "output_V": 3.3,
+     "uF": 15
+    },
+    {
+     "clock_kHz": 1200,
+     "output_V": 3.3,
+     "uF": 10
+    },
+    {
+     "clock_kHz": 500,
+     "output_V": 5,
+     "uF": 10
+    },
+    {
+     "clock_kHz": 1200,
+     "output_V": 5,
+     "uF": 10
+    }
+   ]
   },
   "discrete": {
    "manufacturer": "Texas Instruments",
@@ -384,7 +430,8 @@
     "ambient_C": 25,
     "load": "steady full load CCM",
     "frequencies": "clock_kHz window only",
-    "package": "M9b staging lands only"
+    "package": "M9b staging lands only",
+    "extension": "M14 research only, full-load CCM with validated template settings. No new stability, switching loss or thermal guarantees."
    },
    "unresolved": [
     "Averaged loop model only",
@@ -479,7 +526,7 @@
    ],
    "source": "https://www.ti.com/lit/ds/symlink/tps62932.pdf",
    "revision": "SLUSEA4D",
-   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum",
+   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum, RT modes in 8.5, 5 V LC guidance for TPS62933 in Table 10-2",
    "recommended_V": [
     3.8,
     30
@@ -578,7 +625,8 @@
     "ambient_C": 25,
     "load": "steady full load CCM",
     "frequencies": "clock_kHz window only",
-    "package": "M9b staging lands only"
+    "package": "M9b staging lands only",
+    "extension": "M14 research only, full-load CCM with validated template settings. No new stability, switching loss or thermal guarantees."
    },
    "unresolved": [
     "No qualified loop or transient prediction",
@@ -590,6 +638,29 @@
     4.5,
     5.5,
     6.5
+   ],
+   "power_stages": [
+    {
+     "clock_kHz": [
+      450,
+      500,
+      550
+     ],
+     "rt": "",
+     "inductor": "XGL4030-562MEC"
+    },
+    {
+     "clock_kHz": [
+      1000,
+      1200,
+      1350
+     ],
+     "rt": "GND",
+     "inductor": "XGL4030-332MEC",
+     "stack": "heavy",
+     "spread": true,
+     "choke": "332"
+    }
    ]
   }
  },
@@ -997,7 +1068,8 @@
      0.3
     ]
    ],
-   "srf_MHz": 25
+   "srf_MHz": 25,
+   "nominal_uH": 5.6
   },
   "CGA5L1X7R1H106K160AC": {
    "package": "1206",
@@ -1062,6 +1134,18 @@
     [
      20,
      0.46
+    ],
+    [
+     25,
+     0.35
+    ],
+    [
+     35,
+     0.23
+    ],
+    [
+     50,
+     0.15
     ]
    ],
    "zero_bias_Hz_ESR_mohm": [
@@ -1267,6 +1351,38 @@
    "locator": "page 1 absolute maximum",
    "nominal": "CSD17577Q3AT",
    "absolute_VDS_V": 30
+  },
+  "XGL4030-332MEC": {
+   "package": "XGL4030",
+   "source": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl4030/",
+   "manufacturer": "Coilcraft",
+   "revision": "2026-12-17",
+   "locator": "XGL4030-332MEC row, typical at 25 C",
+   "nominal": "3.3uH",
+   "dcr_mohm": [
+    19.9,
+    21.9
+   ],
+   "typical_drop_fraction_by_A": [
+    [
+     0,
+     0
+    ],
+    [
+     2.4,
+     0.1
+    ],
+    [
+     3.8,
+     0.2
+    ],
+    [
+     5.3,
+     0.3
+    ]
+   ],
+   "srf_MHz": 30,
+   "nominal_uH": 3.3
   }
  },
  "vendors": {

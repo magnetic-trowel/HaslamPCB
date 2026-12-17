@@ -8,7 +8,7 @@ from itertools import product
 from circuit9 import circuit,check
 from real8c import BOM,VO,Compensation,REFS
 
-STACKS = {'thin':dict(foil=.018,core=.382),'standard':dict(foil=.035,core=1.53)}
+STACKS = {'thin':dict(foil=.018,core=.382),'standard':dict(foil=.035,core=1.53),'heavy':dict(foil=.070,core=.66)}
 CLOCKS = {('discrete',500):(400,500,600),('integrated',500):(450,500,550),
           ('integrated',1200):(1000,1200,1350)}
 COST = {p:(price,stock) for p,_,price,stock in BOM}
@@ -93,33 +93,33 @@ def build(d):
     return parts
 
 
-def auxiliary(d,p,controller=None):
+def auxiliary(d,p,controller=None,*,output=VO,lines=(11,15)):
     if not d.integrated:
-        check(p)
+        check(p,output)
     upper = p['R1']['ohm']+(p['R2']['ohm'] if d.integrated else 0)
     lower = p['R3' if d.integrated else 'R2']['ohm']
     ref,spread,bias = (.8,.016,150e-9) if d.integrated else (.6,.006,50e-9)
     if controller:
         low,ref,high = controller["feedback_V"]
         spread = max(ref-low,high-ref)
-    if abs(ref*(1+upper/lower)-VO)>1e-9:
+    if abs(ref*(1+upper/lower)-output)>1e-9:
         raise ValueError('feedback mismatch')
     window = [(ref+s*spread)*(1+upper*(1+s*.001)/(lower*(1-s*.001)))+
               s*upper*(1+s*.001)*bias for s in (-1,1)]
     top,bottom = p['R7']['ohm'],p['R8']['ohm']
-    en = [vin*bottom/(top+bottom) for vin in (11,15)]
+    en = [vin*bottom/(top+bottom) for vin in lines]
     ss = ref*p['C14']['F']/(5.5e-6 if d.integrated else 3e-6)
     data = dict(divider_V=window,enable_V=en,soft_start_s=ss,
-                boot_F=p['C13']['F'],enable_W=15**2/(top+bottom))
+                boot_F=p['C13']['F'],enable_W=max(lines)**2/(top+bottom))
     if d.integrated:
         if p['U1']['pins']['1']!=('' if d.clock==500 else 'GND'):
             raise ValueError('RT setting mismatch')
         data.update(high_trip_min_A=controller["high_min_A"] if controller else 4.2,
                     low_trip_min_A=controller["low_min_A"] if controller else 2.9)
     else:
-        data.update(sense_relative_error=check(p)['sense_time_error'],
+        data.update(sense_relative_error=check(p,output)['sense_time_error'],
                     trip_at_typical_dcr_high_offset_A=(1.01*p['R11']['ohm']*10.5e-6+.005)/p['L1']['dcr_ohm'],
-                    nominal_trip_A=check(p)['nominal_trip_A'],
+                    nominal_trip_A=check(p,output)['nominal_trip_A'],
                     boot_sag_V=17e-9/p['C13']['F'],bias_drop_V=p['R6']['ohm']*(.006+2*17e-9*600e3))
     return data
 

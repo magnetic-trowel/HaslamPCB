@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Converter research request for the LLM
 
-M13a offline handoff. Send this whole document together with the completed project header, all applicable field lists, available library records and empty response files in **one request before synthesis**. No hidden second questionnaire. The agent may use multiple searches and local checks while preparing one submission. Use the generated manifest and response.schema.json for the exact wire format. Only the frozen M12 research models are runnable.
+M13a offline handoff. Send this whole document together with the completed project header, all applicable field lists, available library records and empty response files in **one request before synthesis**. No hidden second questionnaire. The agent may use multiple searches and local checks while preparing one submission. Use the generated manifest and response.schema.json for the exact wire format. M14 runs reviewed synchronous buck applications within their component domains. Provide positive input and output ports sharing a return, a line range, the regulated voltage, rated current or power and correlated operating scenarios. Select applicable card references from catalog.json. Preserve unsupported requirements for review.
 
 ## Project header supplied by HaslamPCB
 
