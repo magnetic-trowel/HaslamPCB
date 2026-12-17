@@ -1536,6 +1536,14 @@ Proceed through M9–M12 with research models. Earlier hold decisions above reco
 - [ ] **M4.5–M6.5, speed and RAM.** Profile cold extraction, incremental edits, circuit solve, thermal feedback and verification separately. Reduce dense workspace peaks that exceeded 9 GiB. Benchmark matrix-free or hierarchical products and reusable sparse factors against direct controls. Invalidate cached operators on geometry, material, port or model changes. Report peak RAM and end-to-end feasible designs per hour.
 - [ ] **M6–M7.5, optimization integrity.** Repeat exhaustive controls with genuinely different placements, widths, topology, stackups and host locations. Audit rejected samples, direction reversals, ties, correlated corners, uncertainty bands, hypervolume and missed feasible/frontier members. Recheck all selectable axes together, including temperature, coupling, cost and area. Preserve ambiguous candidates until resolved.
 
+### M11 follow-up during and after M12
+
+- [ ] **Circuit diversity.** Repeat blind tolerance search and ranking checks with new controllers, capacitor counts, routing families and eventually other circuit types. Keep pilot selection separate from evaluation. Report missed extrema and Pareto members by family.
+- [ ] **Manufacturing yield.** Collect measured distributions and correlations by process, lot and component. Validate predicted yield and confidence intervals against unseen lots. Keep targeted adverse samples separate from probability estimates.
+- [ ] **Continuous worst cases.** Bound unsampled regions where possible. Report residual gaps, numerical uncertainty and unresolved regions per objective. Keep sampled robustness distinct from guaranteed bounds.
+- [ ] **Acceleration.** Profile geometry setup, reuse across nearby builds and incremental solves on end-to-end workloads. Compare wall time, memory, direction changes and missed frontier members against independent controls.
+- [ ] **Hardware correlation.** Feed M8a measurements and holdout errors back into M12 coverage reports by model revision. Retain the simulated results separately from measurements.
+
 ### Physical evidence and delivery
 
 - [ ] **M8a, when hardware arrives.** Freeze blind predictions before measurement. Record as-built geometry, fixture calibration, de-embedding, bandwidth and uncertainty. Separate calibration and holdout boards, then rerun electrical, thermal and ranking gates.
@@ -2067,6 +2075,46 @@ python -m unittest test_explore11
 ## M12. Autonomous design
 
 M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
+
+### M12a. One recommendation from an engineering brief
+
+Use the [offline design adapter](../../../tools/research/buck/design12.py) from `tools/research/buck`. Give the LLM the contract once. The [example request](../../../tools/research/buck/intent12.json) records just the brief and its operating requirements.
+
+```text
+python design12.py --contract
+python design12.py intent12.json
+python design12.py intent12.json --detail
+python -m unittest test_design12
+```
+
+**LLM responsibilities.** Preserve the human's words and extract explicit intent in SI units as specified by the contract. Use known context first. When intent is missing, ask one focused question covering only unresolved fields. A stated priority is optional. Do not solicit objective weights, a ripple ceiling, a controller, stackup or solver settings by default. Carry unmodeled hard requirements in `required.other`. The adapter trusts the structured extraction and cannot detect a constraint omitted from it.
+
+**Chip selection.** Research promising parts and identify manufacturer evidence. Use `suggested_controller` for a lead. The engine reports the change in sampled performance if restricted to that part when a comparison is available. Only a mandatory part goes in `required.controller`. A mandatory unknown chip returns `needs_model`. Route model gaps through the [evidence intake](#initial-llm-request) and engineering review. A suggestion alone cannot qualify a model.
+
+**Engine responsibilities.** M12a replays the frozen M11 study for the one supported buck specification. It verifies both artifact hashes, applies explicit ceilings to sampled extrema and recomputes the Pareto front over loss, filtered ripple and peak temperature. A stated priority minimizes the corresponding metric first. Otherwise minimize the largest distance from each metric's best value divided by its range on the eligible frontier. Constant metrics contribute zero. Break ties by summed distance, then greater headroom, phase and gain margins where available (missing margins score zero for tie breaking), then stable identifier. This policy selects one representative without adding acceptance limits. Preserve the complete study for reranking.
+
+**Report.** Return one candidate, its driver chip, separate adverse extrema, coverage, assumptions, unverified behavior and any change from the balanced selection. Give the human the main trade-off and the material uncertainties. Use `--detail` only for investigation, including component provenance, geometry hash and per-metric screen differences. Shared solver assumptions limit what numerical agreement establishes. Every result keeps release disabled. A missing sampled match leaves feasibility open outside this study.
+
+For the example, 224 choices give 56 frontier members. The default selects p10-1 with LM27402MH/NOPB, 0.774 W loss, 13.76 mV peak-to-peak ripple and 60.14 °C peak across separate sampled extremes. Prioritizing efficiency selects TPS62933DRLR with 57.70 mV ripple and unverified internal compensation. The [tests](../../../tools/research/buck/test_design12.py) reconstruct the front by pairwise enumeration and check priorities, limits, part mandates and stale evidence.
+
+**Optional layout comparison.** Start with one recommendation. Explain one concrete trade-off and offer to show more layouts. For this brief the lowest-loss alternative saves 63.75 mW, while peak ripple rises by 43.95 mV and peak temperature by 14.16 °C. The best individual improvements in the report generally occur on different boards.
+
+Repeat the same request with one optional top-level field. Keep the original candidate as the comparison baseline. Positive changes mean increases in the named quantity.
+
+| Added field | Other layouts returned for this brief |
+| --- | --- |
+| `"alternatives": 2` | Two diverse alternatives, here the lowest loss and lowest ripple |
+| `"alternatives": "front"` | All 10 other Pareto layouts |
+| `"alternatives": "all"` | All 43 other eligible layouts with Pareto membership marked |
+
+Group by board hash and keep the highest ranked compensation choice on each board, preferring frontier members. The 56 Pareto configurations represent 11 boards. For a small count, repeatedly choose the frontier layout farthest from its nearest presented layout in normalized objective space. Larger counts fill remaining slots with ranked dominated layouts up to the available number. Missing loop margins remain unknown. This interface returns identifiers and comparisons. Board files remain a separate handoff.
+
+### Next M12 work
+
+- [ ] Test brief extraction against paraphrases, omissions, contradictory units and unsupported constraints. Check that the structured intent preserves every mandatory condition before running an expensive study.
+- [ ] Connect reviewed chip proposals to model onboarding and compatibility checks. Let the engine select passives, compensation, stackup, placement, return paths and routing.
+- [ ] Dispatch fresh M9–M11 runs on a cache miss within supported domains. Bind reports to input, model and solver versions. Retain rejected candidates, failures and unresolved evidence. Add a verified board handoff with independent connectivity and fabrication checks.
+- [ ] Measure task success, unnecessary clarification turns, latency, and the quality of the recommended design relative to exhaustive controls. Keep solver controls and full frontiers available for explicit investigation.
 
 ## Adoption and experiment protocol
 
