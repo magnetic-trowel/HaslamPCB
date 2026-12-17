@@ -110,6 +110,9 @@ class Domain:
         xyz = mesh.xyz*1e3
         z = xyz[:,:,2]
         lo,hi = z.min(),z.max()
+        if hi==lo and np.isclose(hi,.409):
+            # Front-only routing still has a laminate back surface.
+            lo = hi-.4
         if not np.isclose(hi-lo,.4) or not np.all(np.isin(z,[lo,hi])):
             raise ValueError('expected M7 stack')
         self.top = hi
@@ -119,6 +122,11 @@ class Domain:
         lines = [outline.boundary]
         for height in (hi,lo):
             ids = np.all(z==height,axis=1)
+            if not ids.any():
+                self.foils.append(sh.Polygon())
+                self.patches.append(0)
+                self.thickness.append(0.)
+                continue
             vertices,index = np.unique(xyz[ids,:,:2].reshape(-1,2),axis=0,return_inverse=True)
             self.patches.append(patches(index.reshape(-1,3),len(vertices)))
             foil = sh.union_all(sh.polygons(xyz[ids,:,:2]),grid_size=1e-6)

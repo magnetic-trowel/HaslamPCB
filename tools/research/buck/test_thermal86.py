@@ -10,6 +10,16 @@ from mesh2 import Copper,Contact,Barrel,build
 
 
 class ThermalTests(TestCase):
+    def test_front_only(self):
+        # Back laminate remains a cooling surface even without any back traces.
+        foil = Copper('A',.000409,box(0,0,.004,.003),18e-6)
+        mesh = build([foil],[Contact('U.1','A',.000409,box(.001,.001,.002,.002))],span=.0008)
+        d = Domain(mesh,box(0,0,4,3),{'U':18})
+        job = Native(d,triangulate(d.lines,d.outline,.4,holes=d.holes))
+        self.assertTrue(d.foils[1].is_empty)
+        grid,_ = job.solve_j(np.zeros(job.shape),[.01])
+        self.assertAlmostEqual(job.h*(grid*job.p2).sum(),.01)
+
     def test_pad_altitude(self):
         from mesh2 import Mesh
         from bench86 import condition

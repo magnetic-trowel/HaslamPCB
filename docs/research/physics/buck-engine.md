@@ -1449,9 +1449,82 @@ python -B audit86.py .m85 .m86
 python -B -m unittest test_thermal86 test_layout85
 ```
 
-## M9. Adoption and experiment protocol
+### M8c. Real components and datasheet validation (research in progress)
 
-M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
+**Question.** Can a discrete, nonisolated synchronous buck deliver 3.32 V at 5 W from 11, 13 and 15 V? Model the parts separately from layout synthesis. Hardware correlation (M8a), open M8b resistance errors and the final parts qualification remain independent gates. No production path changes.
+
+[Component model](../../../tools/research/buck/real8c.py) and [machine-readable evidence requests](../../../tools/research/buck/evidence8c.py) cover the following candidate. Run `python evidence8c.py` to obtain the initial questions for the LLM, part numbers, counts, source gaps and rectangular land coordinates. An LLM must request missing conditions and identify data sources. Only the deterministic solver makes numerical decisions.
+
+| Part | Evidence used | Outstanding evidence |
+|---|---|---|
+| [LM27402MH/NOPB](https://www.ti.com/lit/ds/symlink/lm27402.pdf) | 0.6 V feedback, 20 kΩ frequency setting, 500 kHz nominal, line feedforward gain 7, 4.5 V supply, 4.5 mA idle current | Delay, measured gain/phase, bias while switching, current sense, startup and protection |
+| Two [CSD17577Q3AT](https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf) | 30 V FETs, 5.3 mΩ at 4.5 V, temperature ratios from Fig. 8. Page 3 gives 13 nC gate charge, 2.8 nC Miller charge, 6 nC output charge and 208 pF at 15 V | Actual low-current recovery charge, Miller plateau, driver and dead-time waveforms |
+| [XGL4030-472MEC and -562MEC](https://www.coilcraft.com/getmedia/032d9c73-4222-482f-b6bc-7808590e27c9/xgl4030.pdf) | 4.7 or 5.6 µH ±20%, DCR 28.5 or 31.5 mΩ typical, SRF 26 or 25 MHz, incremental L interpolated at DC load using 10/20/30% drop currents | AC copper and core watts versus ripple, bias, temperature and frequency, measured damping around SRF |
+| Four [CGA5L1X7R1H106K160AC](https://product.tdk.com/info/en/documents/chara_sheet/CGA5L1X7R1H106K160AC.pdf), two [C3216X5R1V226M160AC](https://product.tdk.com/info/en/documents/chara_sheet/C3216X5R1V226M160AC.pdf) | M5 digitized TDK bias and zero-bias ESR curves, individual terminals and unequal sharing, input temperature plot and ~1.5 MHz resonance giving 1.15 nH | Joint temperature/bias/aging and complex sweeps. Output uses 0.65 nH and −0.1%/K scenarios. Enforce 125/85 °C respectively |
+
+The divider is 13.6 kΩ over 3 kΩ. Combining 0.1% resistors, 0.594–0.606 V reference and ±50 nA input current gives 3.2807–3.3594 V before load regulation and finite gain. Specify an acceptance window before release. Type III uses 330 Ω in series with 2.7 nF across the upper leg and 1 kΩ in series with 27 nF shunted by 100 pF from COMP to FB. Solve the feedback node with finite 50 dB gain, an assumed 2 MHz unity-gain frequency and half-cycle PWM delay, resistive incremental load and common-mode approximation for the output loop. Check crossings through half the clock. Require a single crossing below or at one tenth of the clock, ≥45° phase and ≥6 dB gain margin. The first 2.2 kΩ/2.2 nF, 3.3 kΩ/15 nF/220 pF trial had poor margin. All compensation values are design choices.
+
+**Procurement and lands.** Recorded US single-piece page snapshots during the study. [Controller](https://www.digikey.com/en/products/detail/texas-instruments/LM27402MH-NOPB/3478634) $4.35, [switch](https://www.digikey.com/en/products/detail/texas-instruments/CSD17577Q3AT/4968303) $2.12, [4.7 µH](https://www.coilcraft.com/en-us/products/power/high-voltage-inductors/xgl/xgl4030/xgl4030-472/) or [5.6 µH](https://www.coilcraft.com/en-us/products/power/high-voltage-inductors/xgl/xgl4030/xgl4030-562/) $2.21, [input](https://www.digikey.com/en/products/detail/tdk-corporation/CGA5L1X7R1H106K160AC/9555471) $1.05 and [output](https://www.digikey.com/en/products/detail/tdk/C3216X5R1V226M160AC/2792165) $0.89 each. Partial subtotal $16.78 excludes passives around the controller, PCB and assembly. Controller and both MLCC listings showed zero stock. Refresh quotes and availability before selection. Copper rectangles follow TI PWP0016A, TI Q3A section 7.2, Coilcraft document 1575-4 and [KiCad metric 3216](https://github.com/KiCad/kicad-footprints/blob/master/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod). Add pad shape details, net ties, solder mask, paste, thermal vias, tolerances and courtyards before fabrication.
+
+**Model boundary.** Replay the hot nine-port R and L matrices and contact temperatures from the prior coupon solve. U1 temperature proxies both FETs. The coupons use test pads. This preserves mutual terms and placement variation but omits dynamic copper modes, real-package feedback into temperature, and new pin geometry. A prescribed PWM source uses a triangular on-current and Gaussian edges from Miller charge, nominal driver impedances and assumed 2.5 V plateau. Fit a monotone cubic V(Q) to both Coss and Qoss at 15 V. Include hard commutation V·Q, recovery scaled from the 16 A test, gate charge drawn through the linear regulator, overlap, 12 ns dead times, winding losses, capacitor loss and copper. AC excess winding resistance defaults to 28.5 mΩ times the square root of frequency relative to 500 kHz. Core loss defaults to 8 mW at 1 A peak-to-peak and 500 kHz, scaling with ripple and frequency to powers 2.4 and 1.5. These two coefficients are uncalibrated sensitivity inputs. Include the parallel self-capacitance implied by SRF. Interpret high-frequency peaks cautiously, especially above the extraction band.
+
+**Independent comparisons.** [Sweep](../../../tools/research/buck/verify8c.py) 400 frozen boards in 200 pairs, three lines per board. Four exceed the output MLCC temperature range under inherited conditions. Keep their rows blocked. Measure peak-to-peak ripple through a fourth-order 20 MHz Butterworth response and report unfiltered peaks separately. Screening limits of 15 mV and 2.4 A are study choices. Minimize worst loss, filtered ripple and maximum individual capacitor RMS current. Temperature stays in the separate electrothermal control. Screen with 128 harmonics and eliminated constraints. Reference uses 512 harmonics, a separately remeshed network and an augmented current/voltage system. Compare skyline code against an independent exhaustive implementation.
+
+| 4.7 µH nominal | p95 relative error | Maximum | Matched edit directions |
+|---|---:|---:|---:|
+| Loss | 0.252% | 0.531% | 195/198 |
+| Filtered ripple | 1.725% | 5.027% | 193/198 |
+| Highest capacitor RMS | 0.499% | 1.284% | 196/198 |
+| Unfiltered ripple | 72.02% | 82.66% | 166/198 |
+
+[Ledger](buck-components.csv). After warmup, on cached networks, 2.934 s for screening versus 9.590 s reference (3.27×), excluding extraction, I/O and refinement. Isolating harmonic truncation on the same reference networks gives 0.426% p95 filtered ripple error. Both initial paths admit 50 and agree on 13/13 frontier members. Keeping candidates up to 18 mV plus blocked cases queues 72. [ngspice](../../../tools/research/buck/spice8c.py) matches three averaged control circuits over 1,619 AC samples within 7e−14 relative complex error. Independently stamp coupled inductors and controlled resistance sources for each finalist at all lines and 0.5, 5, 20, 26 and 100 MHz. Across 195 AC checks, maximum deviations were below 4.2e−14 A and 1.2e−15 V. Shared parameters and imposed sources limit these checks to equation and implementation agreement.
+
+[Targeted checks](../../../tools/research/buck/finish8c.py) include both frontiers and layouts within 1.5 mV of the ripple limit. Compare 512 to 1,024 harmonics on the finest mesh and compare 0.65 and 0.55 mm at 1,024. Check every line, flag limit crossings and differences above 2% loss, max(0.25 mV, 5%) ripple, max(5 mA, 3%) capacitor current, max(5 mA, 1%) choke peak or 1° phase. Of 32 checked, six show filtered ripple mesh drift, five remain close to a limit and 21 show unfiltered harmonic drift. v0051-0 and both v0182 variants move into the preliminary pass set. The mixed-resolution frontier drops v0144-0 and v0181-0, leaving 11, all retained by the initial screen. Only v0295-1 among the original 13 clears both final drift checks including unfiltered peaks. No exhaustive finest-mesh claim.
+
+**Sensitivity.** Repeat at 400 kHz with minimum L and C, maximum DCR, gate charge, channel resistance and idle current, full test recovery charge, tripled AC excess and core coefficients and −0.15%/K output drift. At 600 kHz use maximum L and C, +0.1%/K drift, zero recovery, core and excess winding terms. These are two correlated probes. They cannot bound all component combinations. With 4.7 µH the slow case reaches 2.467–2.528 A, eliminating every candidate. The fast-clock case admits 63 and shares nine of its 15 leading layouts with nominal.
+
+[Same-package substitution](../../../tools/research/buck/alternate8c.py). Repeat the entire comparison for the XGL4030-562MEC, aggregating worst values over all nine line/scenario combinations. [Ledger](buck-562.csv). Cached-network time was 4.45 versus 13.54 s. Direction matches were 194/198 for loss, 192/198 for filtered ripple and 195/198 for capacitor current. Respective p95 errors were 0.201%, 1.666% and 0.524%. Screening admitted eight, enumeration seven. The 28-member review queue retained all three reference leaders. Recheck every initial pass and near miss, including v0329-1, which passes on refinement. Ten reviews yield eight preliminary passes. All ten show wideband harmonic sensitivity. The three leading layouts remain unchanged. Additional ngspice checks cover these three on the finest mesh at nominal clock and five frequencies per line.
+
+| Provisional leader | Worst loss | Filtered ripple | Peak choke | Highest capacitor RMS | Minimum phase margin |
+|---|---:|---:|---:|---:|---:|
+| v0291-0 | 898 mW | 11.12 mV | 2.337 A | 0.348 A | 58.24° |
+| v0291-1 | 889 mW | 11.75 mV | 2.336 A | 0.342 A | 58.18° |
+| v0329-0 | 868 mW | 14.17 mV | 2.343 A | 0.553 A | 60.63° |
+
+Both v0291 variants exceed the filtered mesh drift budget on at least one line. v0329-0 has less than 1 mV filtered headroom. Unfiltered swings are approximately 32–34 mV. Preserve alternatives and require measured impedance, magnetic loss, controller and package validation before sign-off. Keep wideband peaks out of fast rejection decisions. A screen can preserve the reference frontier while the reference itself remains uncertain.
+
+**Separate numerical control.** [Electrothermal ledger](buck-m8c.csv) includes the original synthetic bank models, 400 boards and 23 M7 controls. [Screen](../../../tools/research/buck/search8c.py) uses M8b.6 at 0.95 mm electrical span. Remesh the reference at 0.80 mm, 0.20 mm thermal pitch and 0.10 ns step. Rebuild 31 selected boards at 0.65/0.16 mm and 0.075 ns, then 23 at 0.55/0.125 mm and 0.05 ns. Include all 23 prior controls through the finest level. Check each line individually and repeat passive extraction at each targeted level. Six 9 GiB workspace refusals passed on serial retry with an 11 GiB allowance. Count both attempts. [Independent audit](../../../tools/research/buck/audit8c.py) found 18 preliminary passes at each of the first two levels. The raw screen captured 6/6 switching leaders plus two extras and 15/15 seven-axis leaders. Direction matched 197/200 loss, 190/200 ripple and 196/200 temperature changes. Nine selected boards cleared all convergence gates, 14 remained unresolved and eight failed limits. All 23 prior controls exceed the resistance drift budget. Summed worker times for the 400 were 1,639 s screen and 5,081 s reference, or 2,019 s screening plus selected audits before another 2,193 s of targeted checks. Cached part timings above exclude these costs. No temperature, production feasibility or broadband accuracy claim follows from the discrete replay.
+
+Reproduce from `tools/research/buck` with single-threaded BLAS and `NGSPICE` pointing to the batch executable. Use the frozen M8b.5 population, M7 controls and a fresh output directory. In the commands below replace SRC, OUT and M7 with those directories. The serial retry is for hosts with sufficient memory.
+
+```sh
+python bench8c.py SRC OUT
+python target8c.py SRC OUT
+python gate8c.py SRC OUT
+python target8c.py SRC OUT --serial-retry
+python target8c.py M7 OUT --control
+python gate8c.py M7 OUT --control
+python audit8c.py SRC OUT M7
+python verify8c.py SRC OUT
+python verify8c.py SRC OUT --refine
+python finish8c.py SRC OUT
+python finish8c.py SRC OUT --spice
+python alternate8c.py SRC OUT
+python alternate8c.py SRC OUT --review
+python ledger8c.py SRC OUT
+```
+
+## M9. Complete converter synthesis
+
+After M8c, enumerate discrete and integrated implementations, switching frequency, inductors and capacitor banks, compensation and feedback, input supply, sensing, protection, connectors and stackup. Produce a complete pin-level netlist with verified parts, qualified land patterns, source evidence and explicit gaps. Return trade-offs across efficiency, price, area, thermal limits, EMI, ripple and robustness.
+
+## M10–M12. Autonomous design
+
+M10 places and routes complete candidates with stackup and fabrication rules. M11 optimizes for manufacturing, tolerances and operating corners. M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
+
+## Adoption and experiment protocol
+
+M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. Admit the qualified domain only behind an opt-in switch with the previous engine available for comparison.
 
 - Freeze control commits, board hashes, seeds, numerical budgets, hardware, thread counts and time limits before running comparisons. Follow [experiment tiers](../../topics/verification/experiment-tiers.md) and record runs through haslamres. Include synthesis, failed attempts, export and verification in the clock.
 - Compare feasible designs per hour, peak memory, missed feasible members versus enumeration, hypervolume with a fixed reference point, and ranking reversals. Audit a random sample of screened-out designs. Distinguish solver failure from physical failure and job timeout.
