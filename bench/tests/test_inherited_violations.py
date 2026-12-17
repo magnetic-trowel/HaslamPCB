@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Score 16 through prepare and the scorer: violations the task input already has are inherited, not the method's,
-and shorts between items without a net are dropped. Needs KiCad 10."""
+"""Score 16 through prepare and the scorer: violations the task input already has are inherited, not the method's.
+Needs KiCad 10. (Net-less shorts are unit-tested on KiCad's wording from real boards: KiCad 10.0.7 reports this
+fixture's text on net-less copper as a clearance violation, not a short.)"""
 import json
 from pathlib import Path
 
@@ -24,7 +25,8 @@ def _have(fn):
 pytestmark = pytest.mark.skipif(not (_have(tools.kicad_cli) and _have(tools.kicad_python)), reason="KiCad 10 not installed")
 
 # a connector whose two pads of different nets overlap (an import defect: the part shorts in the human layout and in
-# every task input), and a board text on copper touching a net-less copper line (a layer marker: joins no net)
+# every task input), and a board text on copper touching a net-less copper line (a layer marker; KiCad 10.0.7
+# reports it as `clearance` between two board items: rigid, so inherited in every task kind)
 DEFECTS = '''\t(footprint "test:J"
 \t\t(layer "F.Cu")
 \t\t(uuid "77777777-7777-7777-7777-777777777771")
@@ -71,14 +73,14 @@ def _shorts(report):
     return [v for v in report["violations"] if v["type"] == "shorting_items"]
 
 
-def test_the_inputs_short_is_inherited_and_a_netless_short_dropped(tmp_path):
+def test_the_inputs_short_is_inherited(tmp_path):
     tdir, rec = prep(tmp_path)
     inp = json.loads((tdir / "route" / "input" / "drc.json").read_text())
-    assert any(tools.netless_short(v) for v in _shorts(inp)) and any(not tools.netless_short(v) for v in _shorts(inp))
+    assert len(_shorts(inp)) == 1
     human = score.score_route_task(tdir, output(tmp_path, tdir, "human"), tmp_path / "s-human", rec, allow_copy=True)
     assert human["valid"]
-    assert human["errors_by_type_inherited"].get("shorting_items") == 1 and human["netless_shorts"] == 1
-    assert "shorting_items" not in human["errors_by_type"]
+    assert human["errors_by_type_inherited"] == {"shorting_items": 1, "clearance": 1} and human["netless_shorts"] == 0
+    assert "shorting_items" not in human["errors_by_type"] and "clearance" not in human["errors_by_type"]
     bad = score.score_route_task(tdir, output(tmp_path, tdir, "bad", NEW_SHORT), tmp_path / "s-bad", rec, allow_copy=True)
     assert bad["errors_by_type"].get("shorting_items", 0) >= 1 and not bad["clean"]       # the method's own short
     assert bad["errors_by_type_inherited"] == human["errors_by_type_inherited"]
@@ -87,9 +89,14 @@ def test_the_inputs_short_is_inherited_and_a_netless_short_dropped(tmp_path):
 
 def test_a_part_inherits_its_own_short_wherever_it_is_placed(tmp_path):
     tdir, rec = prep(tmp_path)
-    s, _ = score.score_place_task(tdir, output(tmp_path, tdir, "placed"), tmp_path / "s-place", rec, allow_copy=True)
-    assert s["valid"] and s["placement_errors_inherited"].get("shorting_items") == 1
-    assert "shorting_items" not in s["placement_errors"] and s["netless_shorts"] == 1
+    placed = tmp_path / "placed"   # the human placement, without its copper (a place output may add none)
+    placed.mkdir()
+    tools.run_ops("strip-routing", board_path(tdir / "reference"), board_path(placed))
+    s, _ = score.score_place_task(tdir, board_path(placed), tmp_path / "s-place", rec, allow_copy=True)
+    assert s["valid"], s["integrity"]
+    # the connector's own short (inside one footprint) and the board's text on the copper line (board items only)
+    assert s["placement_errors_inherited"] == {"shorting_items": 1, "clearance": 1}
+    assert s["placement_errors"] == {} and s["netless_shorts"] == 0
     assert s["placement_errors_beyond_human"] == {}
 
 
