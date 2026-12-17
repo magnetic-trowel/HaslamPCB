@@ -776,9 +776,13 @@ def router_settings(p, opts, repair=False):
     # board minimum and custom rules); with the fork's floor (min_trace_width_um, the largest
     # legal minimum) Freerouting may narrow a track into a pin narrower than the class
     neck = bool(opts.get("neckdown")) and bool(p.min_width)
-    power = bool(getattr(p, "min_width", 0)) and bool(wide_classes(p, opts.get("power_boards")))
+    wide = bool(wide_classes(p, opts.get("power_boards")))
+    # pin neck-down needs the fork's floor (min_trace_width_um, set from min_width below)
+    power = bool(getattr(p, "min_width", 0)) and wide
     s = {"automatic_neckdown": "true" if (neck or power) else "false"}
-    if power:
+    if wide:
+        # whatever the board's minimum: with none set (KiCad's min track width 0) the neck is the narrowest
+        # class width, and a wide class still fails into it
         # a class wider than the pads it must enter fails the class-width search, and the fork re-routes the
         # whole connection at the board minimum, then routes every later connection of the net there
         # (start_necked): power nets drawn at 0.127 mm (obd-solar, docs/research/routing/power-net-track-width.md)

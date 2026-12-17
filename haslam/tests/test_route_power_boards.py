@@ -29,3 +29,12 @@ def test_the_policy_is_on_by_default_and_off_with_zero():
     p = _plan(("sig", 0.25), ("pwr", 0.8))
     assert B.router_settings(p, dict(B.DEFAULT_OPTS))["autorouter.start_necked"] == "false"
     assert "autorouter.start_necked" not in B.router_settings(p, dict(B.DEFAULT_OPTS, power_boards=0))
+
+
+def test_a_board_without_a_minimum_width_still_starts_its_wide_class_at_class_width():
+    # KiCad's min track width 0: the neck is the narrowest class width, and the wide class still fails into
+    # it; start_necked goes off, the pin neck (which needs the fork's floor) stays off
+    p = _plan(("sig", 0.2), ("pwr", 0.458))
+    p.min_width = 0.0
+    s = B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert s["autorouter.start_necked"] == "false" and s["automatic_neckdown"] == "false"
