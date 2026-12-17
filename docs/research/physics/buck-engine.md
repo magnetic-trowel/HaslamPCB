@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M11 adaptive tolerance exploration](#m11-adaptive-tolerance-exploration) searches for adverse combinations and verifies design rankings on common physical samples. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** M12e is the fixed buck control. The [M13–M18 general converter roadmap](converter-synthesis.md) starts with a [complete upfront LLM research request](converter-research-request.md). Track outstanding qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -2316,6 +2316,17 @@ Run `python -m unittest test_brief12 test_design12` for paired prose and structu
 - [ ] Connect reviewed chip proposals to model onboarding and compatibility checks. Let the engine select passives, compensation, stackup, placement, return paths and routing.
 - [ ] Automate cache dispatch and selective refinement. Expand the fresh model domain, decouple stack from bank count, and benchmark the full M11 tolerance campaign on new boards. Complete fabrication and footprint qualification before release.
 - [ ] Measure task success, unnecessary clarification turns, latency, and the quality of the recommended design relative to exhaustive controls. Keep solver controls and full frontiers available for explicit investigation.
+
+## M13–M18. General switching power converters
+
+Follow the [implementation plan](converter-synthesis.md). Keep the existing buck as a regression fixture. Issue the [whole research assignment](converter-research-request.md) before candidate selection. Return one portfolio of chips, application circuits, part data, evidence and gaps. After intake the deterministic engine owns synthesis through verification. Preserve compatibility with main's design directory and pipeline gates while developing in the submodule.
+
+- [ ] M13. Generate the upfront manifest and validate a mixed portfolio offline.
+- [ ] M14. Run the current buck and an unseen step-down specification through one data-driven path.
+- [ ] M15. Add boost and crossing-range converters, then additional control modes and topologies.
+- [ ] M16. Jointly optimize circuits and terminal-derived geometry across families.
+- [ ] M17. Independently qualify the supported domains and check host handoff.
+- [ ] M18. Expand into isolated, resonant and other separately qualified classes.
 
 ## Adoption and experiment protocol
 
