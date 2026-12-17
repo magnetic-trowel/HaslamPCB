@@ -56,6 +56,7 @@ def test_rail_targets_need_is_the_drop_and_heat_width_within_the_target():
     class T:
         structs = [S()]
         st = None
+        board = None                      # no stackup: the fab default, 35 um
 
         def total(self, poses):
             return 0.0
@@ -82,3 +83,20 @@ def test_a_ground_needs_the_heat_width_of_the_current_the_plan_returns_through_i
     monkeypatch.setattr(DC, "planned_injections", inj)
     need, assumed = D.ground_needs(board, {"GND"})["GND"]
     assert need == D.ipc_width_mm(1.5, DC.DT_MAX) and assumed
+
+
+def test_needs_are_on_the_boards_own_outer_copper(monkeypatch):
+    # half-ounce outer copper carries half the current per mm of width: the heat width doubles (IPC area w x t)
+    from types import SimpleNamespace as NS
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    from haslam.physics import distribution as D
+    assert D.outer_cu_mm(NS(stackup=NS(cu_thickness=[0.018, 0.035, 0.035, 0.018]))) == 0.018
+    assert D.outer_cu_mm(NS(stackup=None)) == 0.035
+    fp = [NS(ref="U1", pads=[NS(number="1", net="GND")]), NS(ref="J1", pads=[NS(number="1", net="GND")])]
+    monkeypatch.setattr(F, "for_board", lambda path: ({}, None))
+    monkeypatch.setattr(F, "facts_of", lambda doc: {})
+    monkeypatch.setattr(DC, "planned_injections", lambda b, f, sources=None, per_net=False: {"U1.1": 0.6, "J1.1": -0.6})
+    w1 = D.ground_needs(NS(path=None, footprints=fp, stackup=NS(cu_thickness=[0.035, 0.035])), {"GND"})["GND"][0]
+    wh = D.ground_needs(NS(path=None, footprints=fp, stackup=NS(cu_thickness=[0.018, 0.018])), {"GND"})["GND"][0]
+    assert abs(wh / w1 - 0.035 / 0.018) < 1e-9
