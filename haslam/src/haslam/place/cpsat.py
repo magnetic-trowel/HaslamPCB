@@ -77,7 +77,7 @@ def _rects_of(P, item, v):
             a, b, c, d = r.g_kin
             boards.append((dx + a, dx + b, dy + c, dy + d, t))
         # drilled pads and via sites off other nets' inner copper (Problem._inner_copper): table t's cover
-        for (a, b, c, d, t) in (getattr(r, "g_thru", ()) if getattr(p, "movable", True) else ()):
+        for (a, b, c, d, t) in (r.g_thru if getattr(p, "movable", True) else ()):
             boards.append((dx + a, dx + b, dy + c, dy + d, "thru", t))
     # each member's board rectangles separately (allowed_boxes intersects them): one bounding
     # box over a macro had to fit in ONE cover rectangle, so on a non-rectangular outline a

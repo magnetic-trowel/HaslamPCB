@@ -1224,9 +1224,9 @@ def build(ann, hash_cap=None):
             # drilled pads and via sites off other nets' inner copper (Problem._inner_copper): table
             # 1 + (number of keep-ins) + t
             nkin = len(getattr(P, "kin_tabs", ()))
-            th = [getattr(p.rots[min(k, nk - 1)], "g_thru", ()) for k in range(NR)]
-            for m in range(len(th[0])):
-                brd_list.append([tuple(th[k][m][:4]) + (1 + nkin + th[k][m][4],) for k in range(NR)])
+            for m in range(len(p.rots[0].g_thru)):
+                brd_list.append([tuple(p.rots[min(k, nk - 1)].g_thru[m][:4]) + (1 + nkin + p.rots[min(k, nk - 1)].g_thru[m][4],)
+                                 for k in range(NR)])
                 nb_ += 1
         opp_ptr[p.i + 1] = opp_ptr[p.i] + no
         brd_ptr[p.i + 1] = brd_ptr[p.i] + nb_

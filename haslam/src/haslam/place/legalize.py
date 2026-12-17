@@ -463,7 +463,7 @@ def _has_region(P, i):
 
 def _n_regions(P, i, r):
     """Array passes the region tests of part i at rotation r take."""
-    return (_kin_of(P, i) is not None) + len(getattr(r, "g_thru", ()))
+    return (_kin_of(P, i) is not None) + len(r.g_thru)
 
 
 def _part_origins(P, i, k, xa, xb, ya, yb):
@@ -478,7 +478,7 @@ def _part_origins(P, i, k, xa, xb, ya, yb):
     kin = _kin_of(P, i)
     if kin is not None:
         ok &= _inside_origins(P, r.g_kin, xa, xb, ya, yb, S=kin[0])
-    for (a, b, c, d, t) in getattr(r, "g_thru", ()):
+    for (a, b, c, d, t) in r.g_thru:
         # drilled pads and via sites off other nets' inner copper (Problem._inner_copper)
         if not ok.any():
             return ok

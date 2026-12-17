@@ -534,6 +534,7 @@ class Rot:
     g_boards_exact: tuple = ()
     thru: tuple = ()             # drilled pads (+ clearance) with their table: ((rect mm), t), see _inner_copper
     g_thru: tuple = ()           # the same on the grid: (i0, i1, j0, j1, t), fan-out via sites included
+    g_thru_base: tuple = ()      # g_thru without the fan-out via sites (set_margin adds them)
 
 
 @dataclass
@@ -1295,7 +1296,7 @@ class Problem:
                                           if p.i in fan else ())
                 if getattr(self, "thru_tabs", None) and p.movable:
                     # a via reaches every inner layer: its site keeps off the inner copper (net-less table)
-                    r.g_thru = getattr(r, "g_thru_base", ()) + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (0,)
+                    r.g_thru = r.g_thru_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (0,)
                                                                       for x in fan[p.i]) if p.i in fan else ())
                 a, b, c, d = r.g_board_exact          # room to route between parts and the edge
                 r.g_board = (a - kb, b + kb, c - kb, d + kb)
@@ -1430,7 +1431,7 @@ class Problem:
         """SAT of the cells outside the outline or forbidden by any of part i's drilled-pad tables
         (kernels that test every board rect against one table: conservative, its board rects then
         also stay off the inner copper)."""
-        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in getattr(r, "g_thru", ())}))
+        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in r.g_thru}))
         cache = self.__dict__.setdefault("_region_both", {})
         if ts not in cache:
             ok = self.inside.copy()
@@ -1527,7 +1528,7 @@ class Problem:
         its keep-in, its drilled pads and via sites on other nets' inner copper (0 without either)."""
         r = self.parts[i].rots[k]
         n = 0
-        for (a, b, c, d, t) in getattr(r, "g_thru", ()):
+        for (a, b, c, d, t) in r.g_thru:
             n += sat_query(self.thru_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
         t = getattr(self, "kin", {}).get(i)
         if t is None:
@@ -1537,7 +1538,7 @@ class Problem:
 
     def has_region(self, i):
         """Part i has a region besides the outline: a hard keep-in or drilled pads near inner copper."""
-        return getattr(self, "kin", {}).get(i) is not None or any(getattr(r, "g_thru", ()) for r in self.parts[i].rots)
+        return getattr(self, "kin", {}).get(i) is not None or any(r.g_thru for r in self.parts[i].rots)
 
     def part_outside(self, i, X, Y, k):
         """Cells of part i (origin X, Y, rotation k) outside the outline plus outside its keep-in."""
