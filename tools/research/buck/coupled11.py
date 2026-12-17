@@ -91,12 +91,17 @@ class Coupled:
         self.R[np.ix_(self.idx,self.idx)] = self.sources.model.R
         self.L[np.ix_(self.idx,self.idx)] = self.sources.model.L
 
-    def point(self,card,vin,ambient=25.,n=128):
+    def point(self,card,vin,ambient=25.,n=128,*,probe=None,initial=None):
         d,p = self.d,self.parts
         c,scales,integrated = card.parts(d)
         fs = integrated or c.fs
         f = np.arange(1,n+1)*fs
         state = np.full(len(self.names)+1,float(ambient))
+        if initial is not None:
+            if np.shape(initial)!=state.shape or not np.isfinite(initial).all():
+                raise ValueError('invalid temperature seed')
+            state = np.asarray(initial,float)
+        capture = probe
         for iteration in range(40):
             temps = dict.fromkeys(self.names_all,ambient)
             temps.update(zip(self.names,state[:-1]))
@@ -141,6 +146,8 @@ class Coupled:
                 break
         else:
             raise ArithmeticError('electrothermal iteration failed')
+        if capture is not None:
+            capture.update(state=state,board=board,watts=watts,parts=np.array([heat[k] for k in self.names]))
         if d.integrated:
             margin = min(4.2-v['peak_A'],2.9-v['peak_A']+v['ripple_A'])
         else:

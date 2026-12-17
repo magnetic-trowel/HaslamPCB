@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M11 fabricated boards](#m11-fabricated-boards) ranks layouts and parts using coupled electrical and thermal solves under manufacturing and component variation. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M11 adaptive electrothermal refinement](#m11-adaptive-electrothermal-refinement) concentrates thermal nodes around active heat paths and ranks independently varied builds and components. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1952,7 +1952,57 @@ python childfab11.py BUILD JOINT RUN
 python -m unittest test_fab11
 ```
 
-**M11 follow-up.** Cross additional independent process dimensions and measured lot distributions. These three correlated builds and six component cases establish finite sensitivity only. Repeat interior clock searches under coupled temperatures, refine the thermal and field meshes of borderline designs and check closed-loop load sweeps. Validate plating conventions, etch, mask, stencil and assembly against a specified fabricator and assembler. Resolve sourcing and complete hardware correlation. All staging boards remain unreleased.
+### M11 adaptive electrothermal refinement
+
+**Sampling.** [Independent Latin hypercubes](../../../tools/research/buck/sample11.py) generate fabrication and device populations from separate random streams. Each column independently permutes and jitters equal strata. The control uses seed 1107 and crosses three process draws with four device draws and 11, 13 and 15 V. Every design sees the same draws. Using the same capacitor designator across populations preserves the comparison when a bank grows. The 224 combinations span 44 boards, with six compensation choices per discrete layout sharing one switching solution. A separate seed tests sensitivity to the sample set.
+
+The eight manufacturing coordinates vary foil, radial etch, horizontal and vertical drill registration, plating, core thickness, permittivity and laminate conductivity separately within the preceding study ranges. The 22 device coordinates vary clock, L, DCR, temperature coefficient, reverse recovery, excess winding loss, core loss, bias current, switch resistance, gate charge, internal channel multiplier, capacitor ESR, R4, C10 and eight individual capacitances. Unpopulated parts and topology-specific parameters are inactive. These ranges are configurable sensitivity assumptions. Independent columns do not model common production lots or establish statistical yield. Keep prescribed endpoint and fault checks alongside sampled screening.
+
+**Adaptive solve.** [Mesh generation](../../../tools/research/buck/adaptfab11.py) first converges the coupled temperatures on a 1.5 mm grid. For each load it computes the triangle contributions to in-plane thermal conduction energy and convective dissipation. Take the maximum of the normalized contributions over loads. Mark the cells covering 90% of the combined indicator and add two rings of neighbors. Use 0.6 mm interior points there and every third grid point along each axis elsewhere. Recover all material boundaries, contact edges and plated rims. The area check uses the same 1 nm coordinate precision as the thermal interface mesh. Reuse the magnetic model and warm-start each coupled solve from its own coarse temperatures. The field geometry and magnetic depth setting stay fixed across thermal refinement.
+
+**Ranking and refinement.** [Decision checks](../../../tools/research/buck/decide11.py) use coarse-to-adaptive shifts as empirical error indicators in physical units. Resolve overlapping dominance comparisons and changes near modeled trip or stability limits using the uniform mesh. Preserve ties for shared power axes. [Search](../../../tools/research/buck/searchadapt11.py) accepts caller-selected views, optional absolute numerical targets and decreasing finer pitches. With a supplied sequence it revisits leaders, disputed layouts and designs exceeding the targets until successive changes meet the requested budgets or levels run out. Recheck entrants after reranking. Read history and unresolved alongside the resulting selection. These indicators do not certify untested designs or limit permissible ripple.
+
+**Independent checks.** On the full population the control uses a uniform 0.6 mm thermal grid, cotangent conduction assembly, KKT circuit solve, eight magnetic projection shifts and 1e-8 K iteration tolerance. Adaptive runs use gradient assembly, condensed currents, four shifts and 1e-5 K. Both share magnetic geometry and the underlying cycle decomposition. Separate serial controls rebuild the geometry and use dense QR. [Resolution sweeps](../../../tools/research/buck/controladapt11.py) use all unprojected modes and independent heat quadrature at 15 V and the highest sampled clock.
+
+| Board and process | 1.5 mm | 0.9 mm | 0.6 mm | 0.4 mm | 0.3 mm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| p00-0 draw 1 | 60.10 | 60.34 | 60.51 | 60.63 | 60.73 |
+| p07-1 draw 0 | 51.92 | 52.03 | 52.10 | 52.20 | 52.25 |
+| i00-000-0 draw 2 | 123.96 | 124.85 | 126.34 | 127.12 | 127.74 |
+| i00-003-1 draw 1 | 62.81 | 63.13 | 63.47 | 63.80 | 63.99 |
+
+Temperatures in °C rise on all four finer grids. The last change reaches 0.62 °C. Treat thermal rankings inside the observed resolution uncertainty as provisional. Agreement on the 0.6 mm control does not establish mesh independence.
+
+**Population results.** The [224-candidate ledger](buck-m11-adaptive.csv) and [exhaustive comparison](../../../tools/research/buck/auditadapt11.py) cover 8,064 candidate conditions per mesh and 132 fabricated geometries. Against the uniform fine grid, the maximum hotspot discrepancy fell from 2.4213 to 0.01413 °C, the mean from 0.2801 to 0.00488 °C and the 95th percentile from 0.5798 to 0.00952 °C. Every sampled temperature error decreased. Maximum loss discrepancy fell from 6.497 mW to 67.47 µW and filtered ripple discrepancy from 272.68 to 5.51 µV. Mean thermal nodes per sheet were 6,091 coarse, 9,436 adaptive and 14,114 uniform. Peak heat imbalance was below 5.6e-10 W.
+
+| Objectives | Uniform front | Boards flagged for review | Adaptive missing / extra |
+| --- | ---: | ---: | ---: |
+| Loss and ripple | 74 | 8 | 0 / 0 |
+| Loss, ripple and maximum temperature | 86 | 23 | 0 / 0 |
+| Same three plus current headroom | 91 | 22 | 0 / 0 |
+| Loss, ripple, maximum temperature, phase and gain margins | 65 | 10 | 0 / 0 |
+
+All four coarse fronts also matched in this population. Coarse maximum temperature reversed 540 of 24,976 candidate comparisons, loss reversed six and current headroom reversed 324. The adaptive envelopes agreed on all 24,976 pairs per common axis and 23,220 pairs per discrete loop axis. Mixing reviewed and unreviewed scores produced six reversals on the auxiliary mean copper temperature axis. No requested frontier changed. Within designs, comparing each process or device draw with draw zero gave six ripple, six headroom and one gain margin direction disagreements. The largest reversed differences were 0.181 µV, 2.64 µA and 8.43e-6 dB. Matching a frontier does not imply that every small sensitivity has a reliable sign.
+
+**Speed and review costs.** Alternating independent serial runs on the four boards in the resolution table took 20.63 s adaptive versus 37.36 s dense QR reference, 1.81× including geometry, both adaptive meshes and all operating points. This measures screening. Rebuilding the two flagged boards in that subset would add 20.25 s. The population run used a shared cycle decomposition and concurrent workers. Summed worker times including common setup were 1,831 s for both adaptive stages and 2,112 s uniform. The union of all four review sets covered 25 boards. Cold replay at the recorded uniform cycle-solver costs would add 1,288 s. These estimates are neither wall times nor measurements of the production QR rechecks.
+
+An optional pilots argument uses maximum per-axis envelope discrepancies from specified layouts as empirical radii. The retrospective timing-board pilot covered 14 candidates and requested no further uniform solves on the other 40 boards. It preserved all fronts and would add 141 s of recorded uniform replay cost. The pilot radii are sample-specific and can underestimate local errors. The default retains the more conservative per-candidate mesh change indicator.
+
+**Tolerance holdout.** [Separate seed 91107](../../../tools/research/buck/checksample11.py) crosses four new builds and 64 new part draws at 15 V on p00-0 and i00-001-1. Of 261,120 within-board pair comparisons over temperature, loss, ripple and headroom, 22 reversed. The largest reversed temperature gap was 0.00530 °C. Comparing the first 8, 16, 32 and all 64 part draws across the four builds, the discrete board's worst filtered ripple rose through 9.55, 9.98, 11.83 and 14.15 mV. The integrated board moved from 57.28 to 57.49 mV. These prefixes are nested subsets of one sample. The discrete ripple tail remains unresolved. Do not use the sampled extremes as guaranteed operating limits.
+
+**Replay.** Use a fresh ADAPT directory, the M10 JOINT and RUN inputs and single-threaded BLAS. Use searchadapt11.py separately for selective optimization. The control computes every reference case to audit all pruning decisions.
+
+```text
+python adaptfab11.py ADAPT JOINT RUN
+python auditadapt11.py ADAPT JOINT RUN
+python controladapt11.py ADAPT JOINT RUN timing
+python controladapt11.py ADAPT JOINT RUN resolution
+python controladapt11.py ADAPT JOINT RUN holdout
+python checksample11.py ADAPT
+python -m unittest test_adapt11
+```
+
+**M11 follow-up.** Calibrate manufacturing and component distributions against lot data. Extend sampling around adverse combinations, repeat interior clock searches under coupled temperatures, refine the electrical field mesh and check closed-loop load sweeps. Validate plating conventions, etch, mask, stencil and assembly against a specified fabricator and assembler. Resolve sourcing and complete hardware correlation. All staging boards remain unreleased.
 
 ## M12. Autonomous design
 
