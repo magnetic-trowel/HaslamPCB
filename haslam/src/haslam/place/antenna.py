@@ -9,11 +9,12 @@ A part carries an antenna when
     chip antenna's part number), or its footprint's name starts with ANT or Antenna as a word (a chip antenna
     imported as easyeda2kicad:ANT-SMD_L3.2-W1.6 under reference U6) and it is no connector, or
   - it holds a radiator's copper: copper beyond a pad's land (a custom pad's primitives past its anchor, or a
-    copper graphic drawn in the footprint touching a pad) on a net that carries RF, by its name
+    copper graphic drawn in the footprint with an open end: touching one such pad and otherwise ground only) on a
+    net that carries RF, by its name
     (haslam.circuit.roles.RF_NET) or by the antenna whose pin KiCad named it after ("Net-(AE1-Pad1)"): a meander
     or inverted-F trace folded into a module or into a passive at the feed.
 Copper beyond a land on any other net (a heat spreader, a touch pad's comb, an inductor's or a connector's shaped
-lands) is no radiator.
+lands) is no radiator, nor is a graphic joining two signal nets (a net tie, a bridged jumper on GPS_VCCRF).
 """
 from __future__ import annotations
 
@@ -60,6 +61,30 @@ def _beyond_land(p):
     return p.outline.area > w * h + 1e-6
 
 
+def _graphic_radiator(fp, kinds):
+    """Why a copper graphic drawn in the footprint is a radiator ('' when none is): it touches one pad on a net
+    that carries RF and no pad of any other net but ground (an inverted-F's short); a net tie or a bridged jumper
+    joins two signal nets, and copper tying several pads of one part is a land, not a radiator."""
+    gr = [g for ly in ("F.Cu", "B.Cu") for g in (getattr(fp, "graphics", None) or {}).get(ly, ()) if not g.is_empty]
+    if not gr:
+        return ""
+    from .legalize import pad_shape
+    lands = []
+    for p in fp.pads:
+        try:
+            lands.append((p, pad_shape(p).buffer(1e-3)))
+        except Exception:       # noqa: BLE001 - no shape: not known to touch
+            pass
+    for g in gr:
+        for part in getattr(g, "geoms", [g]):
+            touch = [p for p, land in lands if part.intersects(land)]
+            rf = [p for p in touch if _rf_net(p.net, kinds)]
+            other = [p for p in touch if p not in rf and not roles.GND_NET.search(_short(p.net))]
+            if len(rf) == 1 and not other:
+                return f"copper graphic at pad {rf[0].number} on {_rf_net(rf[0].net, kinds)}"
+    return ""
+
+
 def antenna_parts(board):
     """{footprint uuid: reason} for every part that carries an antenna (module docstring)."""
     from haslam.circuit.netlist import Netlist
@@ -86,20 +111,7 @@ def antenna_parts(board):
                     why = f"pad {p.number}'s custom copper on {why}"
                     break
         if not why:
-            gr = [g for ly in ("F.Cu", "B.Cu") for g in (getattr(fp, "graphics", None) or {}).get(ly, ()) if not g.is_empty]
-            if gr:
-                from .legalize import pad_shape
-                for p in fp.pads:
-                    r = _rf_net(p.net, kinds)
-                    if not r:
-                        continue
-                    try:
-                        land = pad_shape(p).buffer(1e-3)
-                    except Exception:       # noqa: BLE001 - no shape: not known to touch
-                        continue
-                    if any(g.intersects(land) for g in gr):
-                        why = f"copper graphic at pad {p.number} on {r}"
-                        break
+            why = _graphic_radiator(fp, kinds)
         if why:
             out[fp.uuid] = why
     return out
