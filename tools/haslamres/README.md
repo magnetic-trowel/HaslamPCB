@@ -78,6 +78,13 @@ a retry runs them again; `exp report` counts the attempt as `killed_<reason>`, n
 no store entry, but the job's haslamq log has each step and attempt as it started (`[start] ...`, restart.py's
 `[restart ...]` lines) and haslamq salvages the scratch's logs (`~/.haslamq/jobs/<id>/salvage/`).
 
+A job that ends without being killed but leaves one of its own (method, attempt) pairs without a run (an attempt the
+job's deadline starved, a preparation that was starved or failed, an attempt haslambench wrote nothing for, or a run
+the experiment does not count) names each one and exits 1, so haslamq reports it failed rather than ok. A board's
+attempts may be split over several jobs (`--method ID@N`); each job runs only its own attempts: haslambench runs
+attempts 0..k-1, so the job gives every other attempt a stand-in `attempt.json` (status `other_job`) that
+haslambench's resume skips.
+
 ## Commands
 
 ```bash
