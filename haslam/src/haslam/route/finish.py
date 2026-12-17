@@ -84,11 +84,14 @@ DEFAULTS = dict(
 # smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
 # power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
-            return_vias=(5.0, 0.02), planes=(4.5, 0.0385))
-# planes: least squares over the part's measured times in the reference-planes A/B runs with the thermal relief
-# (36 runs, 74-574 pads, 4-29 s; largest residual 16 s), its own KiCad refills (relief DRC passes) included.
-PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
+            return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
+# planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
+# reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
+# DRC_COEF, residuals within 7 s), plus the one relief pass a two-layer board's pours take. Further passes are
+# charged as they run: ref_planes.relieve_starved starts one only while its deadline holds the last pass's time.
+COEF["planes"] = (2.9 + DRC_COEF[0], 0.018 + DRC_COEF[1])
+PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
 
 
 SAFETY_S = (15.0, 0.05)      # s: the margin finish keeps below its --time: fixed, and per second of budget

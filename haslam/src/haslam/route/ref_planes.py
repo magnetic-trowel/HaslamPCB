@@ -430,7 +430,7 @@ def _owned(pieces, sp, net):
     return out
 
 
-def plan(board_path, opts=None, log=print):
+def plan(board_path, opts=None, log=print, deadline=None):
     """The finish part's plan on a routed board: (zones [(uuid, sexpr, layer)], vias [(net, x, y, D, d, uuid, False)],
     report)."""
     from haslam.board import pcbnew_io
@@ -466,7 +466,7 @@ def plan(board_path, opts=None, log=print):
             rep["zones"].append(dict(layer=layer, pieces=len(polys), **prm))
     # reliefs first: the stitching below is planned on the fills of the pours as they will be written (a pour cut
     # after the vias are placed strands the vias that joined the pieces it removes)
-    zones, _none, rep = relieve_starved(path, board, net, planned, zones, [], rep, log)
+    zones, _none, rep = relieve_starved(path, board, net, planned, zones, [], rep, log, deadline)
     if not o.get("stitch_fills"):
         return zones, [], rep
     # the fills as KiCad makes them with every planned pour and island kept (island_removal_mode 1), to see the islands
@@ -544,27 +544,34 @@ def plan(board_path, opts=None, log=print):
     return zones, vias, rep
 
 
-def relieve_starved(path, board, net, planned, zones, vias, rep, log=print):
+def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, deadline=None):
     """(zones, vias, rep) with the pours cleared around every pad of `net` whose thermal relief KiCad's DRC finds
     starved on the board with the pours written (fewer spokes than it needs: routing crowds the pad, or its spokes
     reach only a piece the fill removes); before the stitching is planned on the fills. Such a pad is already joined to
     its net by its routing; a relief it cannot have would fail the board, and a solid joint would sink the heat a
     through-hole joint's soldering needs (R25), so the pour keeps its thermal gap around the whole pad instead. A cut
     changes the fill near it, so DRC runs again on the cut pours until no pad is starved (each pass clears at least
-    one more pad of the finite set, so it ends)."""
+    one more pad of the finite set, so it ends). A further pass starts only while `deadline` (clock_now seconds) holds
+    the time the last pass took; past it the remaining starved pads are left to the finish gate."""
     if not planned:
         return zones, vias, rep
     from . import drc
     pads = [p for fp in board.footprints for p in fp.pads if p.net == net]
-    holes, passes = [], 0
+    holes, passes, last_s = [], 0, 0.0
     while True:
+        if passes and deadline is not None and clock_now() + last_s > deadline:
+            rep["relief_stopped"] = f"deadline: {deadline - clock_now():.0f} s left, a pass takes {last_s:.0f} s"
+            log(f"[ref-planes] {net}: relief passes stopped ({rep['relief_stopped']})")
+            break
         passes += 1
+        t_pass = clock_now()
         with tempfile.TemporaryDirectory(prefix="haslam-ref-drc-") as d:
             cand = W.stage(path, Path(d), "board")
             text = cand.read_text(encoding="utf-8")
             cand.write_text(W._insert(text, [s for _u, s, _l in zones] +
                                       [W.via_sexpr(*v[:5], uid=v[5], locked=False) for v in vias]), encoding="utf-8")
             report = drc.run(cand, Path(d) / "drc.json", timeout=1800)
+        last_s = clock_now() - t_pass
         pts = [i.get("pos") for v in drc.errors(report) if v.get("type") == "starved_thermal"
                for i in v.get("items") or [] if i.get("pos") and not (i.get("description") or "").startswith("Zone")]
         new = []
@@ -600,7 +607,7 @@ def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=prin
     wd = Path(workdir or tempfile.mkdtemp(prefix="haslam-ref-"))
     wd.mkdir(parents=True, exist_ok=True)
     staged = W.stage(inp, wd / "in", "board")
-    zones, vias, rep = plan(staged, opts, log)
+    zones, vias, rep = plan(staged, opts, log, deadline=clock_now() + timeout if timeout else None)
     rep.update(board=str(inp), planned=len(zones) + len(vias))
     cand = wd / "out" / "board.kicad_pcb"
     cand.parent.mkdir(parents=True, exist_ok=True)
