@@ -461,3 +461,11 @@ def test_write_ground_slots(tmp_path):
     finally:
         if d0 != tmp_path:
             shutil.rmtree(d0, ignore_errors=True)
+
+
+def test_report_preserves_refill_warnings_without_changing_error_gate():
+    rep = {"violations": [{"type": "via_dangling", "severity": "warning"}] * 2 +
+                         [{"type": "clearance", "severity": "error"}]}
+    result = io.parse_report(rep, plane_nets=set())
+    assert result["warnings_by_type"] == {"via_dangling": 2}
+    assert result["counts"] == {"clearance": 1}

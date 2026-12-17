@@ -379,6 +379,7 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         'grounds': roles.grounds, 'rails': {n: (roles.rails[n].attrs.get('volts') or {}).get('value') for n in roles.rails},
         'switch_nodes': sorted(roles.switch_nodes), 'sheets_used': use_sheets and any(p.sheet for p in nl.parts.values()),
         'power_pins_without_caps': [{'ic': nl.parts[u['ic']].refdes, 'rail': u['rail'], 'pins': u['pins']} for u in st['uncovered']],
+        'unsupported_switches': st.get('unsupported_switches', []),
         'caps_over_rating': caps_over_rating(nl, roles, ids),
         'ambiguous_values': ambiguous_values(nl, roles, ids),
         'converters_without_cell': [dict(u, ic=nl.parts[u['ic']].refdes, ic_value=nl.parts[u['ic']].value,

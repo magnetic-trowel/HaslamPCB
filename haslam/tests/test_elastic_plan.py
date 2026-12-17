@@ -810,3 +810,23 @@ def test_via_reach_matches_exhaustive_distances_across_batches():
         span = slice(*graph.vr_ptr[i:i+2])
         np.testing.assert_array_equal(graph.vr_p[span], ix)
         np.testing.assert_allclose(graph.vr_cut[span], 2*np.sqrt(rho**2 - dist[ix]**2))
+
+
+@pytest.mark.parametrize("threshold", [0, 100])
+def test_physical_pad_bonds_need_shared_copper(monkeypatch, threshold):
+    monkeypatch.setattr(P, "BOND_TREE", threshold)
+    monkeypatch.setenv("HASLAM_PHYSICAL_PAD_BONDS", "1")
+    lands = [(box(1, 1, 2, 2), ("F.Cu",)), (box(1.5, 1, 3, 2), ("F.Cu",)),
+             (box(1, 1, 2, 2), ("B.Cu",)), (box(4, 4, 5, 5), ("F.Cu",))]
+    part = _part("U", lands)
+    pins = [(0, i) for i in range(len(lands))]
+    for pad in part.pads:
+        pad.number = "1"
+    design = _design([part], {"A": NetSpec("A", 0.2, 0.2, 0.2, pins=pins)})
+    # an ordinary part keeps the pin-number bond: the option binds held stage modules only
+    assert len(P._bonded_groups(design, pins)) == 1
+    part.stage = dict(name="stage:U")
+    groups = P._bonded_groups(design, pins)
+    assert sorted(map(sorted, groups)) == [pins[:2], pins[2:3], pins[3:]]
+    monkeypatch.delenv("HASLAM_PHYSICAL_PAD_BONDS")
+    assert len(P._bonded_groups(design, pins)) == 1

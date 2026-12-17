@@ -353,8 +353,48 @@ def _call(ctx, which, fn, args):
     raise KeyError(f"unsupported rule function {fn}()")
 
 
+def fold_memberships(node):
+    """Collapse ORs of literal membership checks. Preserve order around arbitrary expressions."""
+    if not node or node[0] not in ("and", "or"):
+        return node
+    if node[0] == "and":
+        return ("and", fold_memberships(node[1]), fold_memberships(node[2]))
+    stack, leaves = [node], []
+    while stack:
+        item = stack.pop()
+        if item[0] == "or":
+            stack.extend([item[2], item[1]])
+        else:
+            leaves.append(item)
+    key, values = None, set()
+    for leaf in leaves:
+        if leaf[0] != "call" or len(leaf[3]) != 1 or leaf[3][0][0] != "str":
+            break
+        pair = (leaf[1], leaf[2].lower())
+        arg = leaf[3][0][1]
+        if pair[1] not in ("hasnetclass", "memberoffootprint") or (key and key != pair):
+            break
+        if any(c in arg for c in "*?["):
+            break
+        key = pair
+        values.add(arg)
+    else:
+        return ("membership", *key, frozenset(values))
+    return ("or", fold_memberships(node[1]), fold_memberships(node[2]))
+
+
 def ev(node, ctx):
     k = node[0]
+    if k == "membership":
+        item = _get(ctx, node[1])
+        if item is None:
+            return 0.
+        values = node[3]
+        if node[2] == "hasnetclass":
+            nc = item.get("netclass")
+            return float(nc is not None and not values.isdisjoint(item.get("constituents") or nc.split(",")))
+        ref, lib = item.get("ref"), item.get("lib")
+        return float(ref is not None and (ref in values or (":" in (lib or "") and lib in values)))
     if k == "num":
         return node[1]
     if k == "str":

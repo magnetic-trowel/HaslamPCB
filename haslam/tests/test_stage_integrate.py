@@ -574,3 +574,46 @@ def test_soften_out_names_only_the_pour_outside_the_hot_loop_soft(tmp_path):
     SI.soften_out(p, ["cell:buck:U1", "cell:boost:U2"])
     got = {n: hard_zone(m) for n, m in zip(names, __import__("re").findall(r'\(name "([^"]+)"\)', p.read_text()))}
     assert got == {names[0]: True, names[1]: False, names[2]: True, names[3]: True, names[4]: False, names[5]: True}
+
+
+def test_the_hold_judges_a_stage_by_the_boards_own_rules(tmp_path, monkeypatch):
+    """hold() copied the board without its project, so its conflicts read the loader's default copper-to-edge
+    clearance (0.5 mm) instead of the board's own (0 here): every pose front() found legal near the edge was refused
+    as 'a held part off the board' and the cell was dropped (ericmullally power-supply, j101-staged-builder)."""
+    import shutil
+    from pathlib import Path
+    import haslam.module as M
+    data = Path(__file__).parent / "data" / "board"
+    src = tmp_path / "placed.kicad_pcb"
+    shutil.copy2(data / "fixture.kicad_pcb", src)
+    pro = json.loads((data / "fixture.kicad_pro").read_text())
+    pro["board"]["design_settings"]["rules"]["min_copper_edge_clearance"] = 0.0
+    src.with_suffix(".kicad_pro").write_text(json.dumps(pro))
+    seen = []
+    monkeypatch.setattr(M, "plan", lambda b, m, anchor, at=None, inside=None: dict(unmatched=[], moves={}, zones=[],
+                                                                                    vias=[]))
+    monkeypatch.setattr(SI, "conflicts", lambda b, p, **kw: seen.append(b.rules.edge_clearance) or
+                        ["a held part off the board"])
+    mod = dict(source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1"))
+    r = SI.hold(src, tmp_path / "held.kicad_pcb", [("a.module.json", mod)], log=lambda *_: None)
+    assert seen == [0.0] and r["skipped"]
+    assert (tmp_path / "held.kicad_pro").exists()          # the held board keeps the project too
+
+
+def test_a_held_part_without_a_courtyard_is_not_held_with_its_pad_on_a_neighbours(tmp_path):
+    """conflicts compared courtyards only: a held part whose footprint draws none (fabiansteiner's DRV8837) was held
+    with its pins on a neighbour's pad of another net, a short the routed board could not lose."""
+    from critical_fixtures import write_board
+    from haslam.board import transform as T
+    from haslam.board.kicad_file import load
+    b = load(write_board(tmp_path / "b"))
+    fps = sorted((f for f in b.footprints if len(f.pads) == 2 and all(q.net for q in f.pads)), key=lambda f: f.ref)
+    held, other = fps[0], next(f for f in fps[1:] if not {q.net for q in f.pads} & {q.net for q in fps[0].pads})
+    held.courtyard, held.body = [], []
+    q, p = held.pads[0], other.pads[0]
+    # the held part's first pad onto the other part's first pad (another net): held at its own rotation and side
+    hx, hy = T.to_board(q.lx, q.ly, 0.0, 0.0, held.rot, held.side)
+    plan = dict(moves={held.uuid: (p.x - hx, p.y - hy, held.rot, held.side)}, zones=[], vias=[])
+    assert any(f"{other.ref}.{p.number} on a held" in w for w in SI.conflicts(b, plan))
+    far = dict(plan, moves={held.uuid: (held.x, held.y, held.rot, held.side)})        # where it stands: no conflict
+    assert not any("on a held" in w for w in SI.conflicts(b, far))

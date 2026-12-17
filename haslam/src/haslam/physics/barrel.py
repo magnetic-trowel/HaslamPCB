@@ -72,3 +72,42 @@ def solve(G, keep, I, barrels, depths, rho, hz):
     total = float(np.vdot(amps, L @ amps).real)
     mutual = total - float(np.dot(abs(amps)**2, np.diag(L)))
     return V, amps, total, mutual
+
+
+# bytes per (section count)^2 of the projection and its harmonic replays: three float64 n x n matrices and two
+# complex128 ones (8 + 8 + 8 + 16 + 16)
+DENSE_SECTION_BYTES = 56
+
+
+def projection(G, keep, barrels, depths):
+    """Return DC port response and aligned partial L for equal-foil sweeps.
+
+    Eliminate the reference and sheet nodes once. Only the vertical
+    impedances change after dividing the network by the foil skin factor.
+    """
+    from .memory import refuse_over
+    if not barrels:
+        raise ValueError("need active sections")
+    # dense n x n float section matrices: H, its work copy and the partial inductances, and the harmonic solves'
+    # complex system of the same size (haslam.stage.cycle_barrels.response); no fixed section count caps it
+    over = refuse_over(DENSE_SECTION_BYTES * len(barrels) ** 2, f"{len(barrels)} coupled via sections")
+    if over:
+        raise ValueError(over)
+    a, b, area, length = (np.array(t) for t in list(zip(*barrels))[:4])
+    resistance = mat.RHO_CU_OHM_MM * length / area
+    n = len(a)
+    k = np.arange(n)
+    P = sparse.csc_matrix((np.r_[np.ones(n), -np.ones(n)], (np.r_[a, b], np.r_[k, k])),
+                          shape=(len(keep), n))[keep]
+    lu = splu(G[keep][:, keep].tocsc())
+    # R^-1 - R^-1 P' G^-1 P R^-1 is positive semidefinite. Limit dense
+    # solve workspace even for large ground sheets.
+    H = np.eye(n)
+    for i in range(0, n, 8):
+        H[:, i:i+8] -= (P.T @ lu.solve(P[:, i:i+8].toarray())) / resistance[:, None]
+    H /= resistance[None, :]
+    geometry = tuple((x, y, depths[layer], h, A / (2 * math.pi * mat.VIA_PLATING_MM))
+                     for _, _, A, h, x, y, layer in barrels)
+    if not np.allclose(H, H.T, atol=1e-6, rtol=1e-7):
+        raise ArithmeticError("nonreciprocal section response")
+    return resistance, H, partial_matrix(geometry)

@@ -214,9 +214,10 @@ def _extent(board, f):
 
 def conflicts(board, plan, exclude=()):
     """Why a module plan (haslam.module.plan) cannot be held on `board` as placed: other parts' courtyards over the held
-    parts' courtyards at their module poses (same side), other parts' pads on the module's copper (same layer), or
-    fixed copper (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or
-    via."""
+    parts' courtyards at their module poses (same side; a footprint that draws none: its body), other parts' pads on
+    the module's copper (same layer) or within the larger of the two nets' clearances of a held part's pad of another
+    net (same layer: a part without a courtyard is otherwise held with its pads on a neighbour's), or fixed copper
+    (fixed_copper; `exclude`: uuids of the module's own locked vias) of another net under a held pad or via."""
     from shapely.geometry import Point, Polygon
     from haslam.board import transform as T
     from haslam.route.critical_recheck import pad_poly
@@ -227,14 +228,14 @@ def conflicts(board, plan, exclude=()):
         if f.uuid not in held:
             continue
         x0, y0, r0, s0 = plan["moves"][f.uuid]
-        for c in getattr(f, "courtyard", None) or []:
+        for c in T.courtyard(f, x0, y0, r0, s0, which="extent"):
             for piece in getattr(c, "geoms", [c]):
-                held_cy.append((s0, Polygon([T.to_board(u, v, x0, y0, r0, s0) for u, v in piece.exterior.coords])))
+                held_cy.append((s0, Polygon(piece.exterior)))
     zones = [(z["layer"], Polygon(z["outline"], z.get("holes") or []).buffer(0)) for z in plan["zones"]]
     why = []
     from haslam.stage.resources import clearance
     # fixed copper (zone fills keep their clearance from it; held vias and pads do not move off it)
-    pads = []
+    pads, held_pads = [], []
     for f in board.footprints:
         if f.uuid in held:
             x0, y0, r0, s0 = plan["moves"][f.uuid]
@@ -242,6 +243,11 @@ def conflicts(board, plan, exclude=()):
                 if q.net:
                     pads.append((q.net, _poly_layers(q, cu), Point(*T.to_board(q.lx, q.ly, x0, y0, r0, s0)).buffer(
                         max(q.size) / 2)))
+                w, h = q.size
+                corners = [T.rotate(u, v, q.lrot or 0.0) for u, v in ((-w / 2, -h / 2), (w / 2, -h / 2),
+                                                                      (w / 2, h / 2), (-w / 2, h / 2))]
+                g = Polygon([T.to_board(q.lx + u, q.ly + v, x0, y0, r0, s0) for u, v in corners])
+                held_pads.append((q.net, set(_poly_layers(q, cu)), g, g.bounds))
     for n, l, g in fixed_copper(board, exclude):
         for pn, pl, pg in pads:
             if pn != n and l in pl and pg.distance(g) < clearance(board, n):
@@ -273,12 +279,24 @@ def conflicts(board, plan, exclude=()):
             if s0 == f.side and any(over(c.bounds, gb) and c.intersection(g).area > 1e-3 for c in cy):
                 why.append(f"{f.ref} courtyard over a held part")
                 break
+        hit = None
         for p, pp in _pad_polys(board, f):
             ls = _poly_layers(p, cu)
             pb = pp.bounds
             if any(l in ls and over(pb, gb) and pp.intersects(g) for l, g, gb in zb):
-                why.append(f"{f.ref}.{p.number} on held copper")
+                hit = f"{f.ref}.{p.number} on held copper"
                 break
+            for n, hl, g, gb in held_pads:
+                if n == p.net or not hl.intersection(ls):
+                    continue
+                c = max(clearance(board, n), clearance(board, p.net))
+                if over(pb, (gb[0] - c, gb[1] - c, gb[2] + c, gb[3] + c)) and pp.distance(g) < c + 1e-6:
+                    hit = f"{f.ref}.{p.number} on a held {n or 'unconnected'} pad"
+                    break
+            if hit:
+                break
+        if hit:
+            why.append(hit)
     return why
 
 
@@ -1238,6 +1256,18 @@ def agreement(pairs):
     return out
 
 
+PROJECT_FILES = (".kicad_pro", ".kicad_dru", ".kicad_prl", ".haslam_intent.json")
+
+
+def _project_beside(src, dst):
+    """Copy the project files of board `src` beside board `dst` (same stem): a board read without them takes the
+    loader's rule defaults (a 0.5 mm copper-to-edge clearance, say) instead of the board's own."""
+    for ext in PROJECT_FILES:
+        s, t = Path(src).with_suffix(ext), Path(dst).with_suffix(ext)
+        if s.exists() and s.resolve() != t.resolve():
+            shutil.copy2(s, t)
+
+
 def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=None):
     """Write each module's hot-loop copper at its placed anchor's pose (haslam.module.apply), in turn, src -> dst.
     overlap_ok: hold a module even where other parts lie on it (conflicts): the caller places those parts again
@@ -1250,6 +1280,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
     from haslam.module import apply, plan
     cur = Path(dst).with_suffix(".hold0.kicad_pcb")
     shutil.copy2(src, cur)
+    _project_beside(src, cur)       # its rules are the board's own, as front()'s legal poses read them
     rep = dict(held=[], skipped=[])
     for k, (f, m) in enumerate(modules):
         cell = (m.get("source") or {}).get("cell")
@@ -1282,6 +1313,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         nxt = Path(dst).with_suffix(f".hold{k + 1}.kicad_pcb")
         from haslam.route.critical_write import routing
         before = {x["uuid"] for x in routing(cur)}
+        _project_beside(src, nxt)
         r = apply(str(cur), str(nxt), str(f), anchor, at=at, inside=inside)
         r["via_uuids"] = sorted(x["uuid"] for x in routing(nxt) if x["uuid"] not in before)
         rep["held"].append(dict(cell=cell, anchor=anchor, zones=r["zones"], vias=r["vias"], locked=r["locked"],
@@ -1289,6 +1321,7 @@ def hold(src, dst, modules, log=print, overlap_ok=False, immovable=(), poses=Non
         log(f"stage {cell}: held at {anchor} ({r['zones']} zones, {r['vias']} vias)")
         cur = nxt
     shutil.copy2(cur, dst)
+    _project_beside(src, dst)
     if rep["held"]:
         # the held copper above every zone the board came with: a stage zone that ties in priority with a board zone
         # it overlaps is an integrity fault (the fill would depend on uuid order), and the board's own zones must

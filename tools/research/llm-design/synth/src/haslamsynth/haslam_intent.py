@@ -79,6 +79,23 @@ def _volts(v):
     return {"V": x, "mV": x * 1e-3, "kV": x * 1e3}.get(parts[1])
 
 
+
+def valid_rows(validate, rows, parts):
+    """haslam.stage.assembly.validate row by row: keep every valid exposed-pad row and report each bad one by its
+    own index (validate alone grants nothing when one row is bad). Duplicates are judged against the rows kept."""
+    if not isinstance(rows, list):
+        return validate(rows, parts)
+    kept, errors = [], []
+    for i, row in enumerate(rows):
+        ok, bad = validate(kept + [row], parts)
+        if bad:
+            errors += [e.replace(f"assembly.exposed_pads[{len(kept)}]", f"assembly.exposed_pads[{i}]", 1)
+                       for e in bad]
+        else:
+            kept = list(ok)
+    return kept, errors
+
+
 class HaslamIntent:
     def __init__(self, design):
         self.d = design
@@ -116,7 +133,89 @@ class HaslamIntent:
     def knob(self, key, value):
         self.knobs[key] = value
 
+    def stage_electrical(self, request, vin=None, vout=None):
+        """Attach the source, export and switching envelope to the generated design (internal: d.converter's
+        electrical= binds it to the converter's cell and frequency). Pins and capacitor references are checked
+        against the design's parts when the intent file is written (electrical_problems)."""
+        from .ir import DesignError
+        try:
+            from haslam.stage.electrical_request import validate
+        except ImportError as exc:
+            raise DesignError(f"electrical: haslam is not importable ({exc}); put haslam/src on PYTHONPATH") from None
+        if "electrical" in self.knobs.get("stage", {}):
+            raise DesignError("electrical: one stage electrical request per design; it is already set")
+        try:
+            validate(request)
+        except ValueError as exc:
+            raise DesignError(str(exc)) from None
+        self.knobs.setdefault("stage", {})["electrical"] = json.loads(json.dumps(request, allow_nan=False))
+        self._electrical_nets = (vin, vout)
+
+    def electrical_problems(self, request):
+        """Generation-time checks of knobs.stage.electrical against the design: every REF.PIN names a pin of a part on
+        the board, the positive source pin is on the converter's input net and the positive load pin on its output
+        net, and every cap_scale reference is a capacitor on the board."""
+        out, parts = [], {p.ref: p for p in self.d.all_parts() if p.on_board}
+        nets = dict(zip(("source", "load"), getattr(self, "_electrical_nets", (None, None))))
+        for key in ("source", "load"):
+            for i, pin in enumerate(request.get(key) or []):
+                ref, _, number = pin.partition(".")
+                part = parts.get(ref)
+                where = f"knobs.stage.electrical.{key}[{i}] {pin!r}"
+                if part is None:
+                    out.append(f"{where}: no part {ref!r} on the board; use 'REF.PIN' of a part in the design")
+                    continue
+                if number not in {p.number for p in part.pins}:
+                    out.append(f"{where}: {ref} has no pin number {number!r}; use one of "
+                               f"({', '.join(sorted({p.number for p in part.pins}))})")
+                    continue
+                want, net = nets[key], part.conn.get(number)
+                try:
+                    target = self.d.net_by_name(want) if want is not None else None
+                except Exception:
+                    target = None
+                if i == 0 and target is not None and net is not target:
+                    out.append(f"{where}: the positive {key} pin must be on {want}, it is on "
+                               f"{kicad_net_name(net) if net is not None else 'no net'}")
+        for name, case in (request.get("cases") or {}).items():
+            for ref in (case.get("cap_scale") or {}):
+                part = parts.get(ref)
+                if part is None or not part.defn.category.startswith("capacitor"):
+                    out.append(f"knobs.stage.electrical.cases.{name}.cap_scale.{ref}: "
+                               + ("no part on the board" if part is None else f"{ref} is a {part.defn.category}, "
+                                  "not a capacitor") + "; use the references of the converter's input capacitors")
+        return out
+
     # -- checks ---------------------------------------------------------------------------------
+    def exposed_pad(self, ref, pad, net, *, decision, **evidence):
+        """Record each pad decision after checking the exact package PDF, fabricator and assembler. The compiler binds it to the actual part and land."""
+        rows = self.knobs.setdefault("stage", {}).setdefault("exposed_pads", [])
+        rows.append(dict(evidence, ref=ref, pad=str(pad), net=net, decision=decision))
+
+    def package_questions(self):
+        import re
+        controllers = {cid.split(":")[-1] for cid in self.cells}
+        entries = (self.knobs.get("stage") or {}).get("exposed_pads", [])
+        reviewed = {(e.get("ref"), str(e.get("pad"))) for e in entries
+                    if isinstance(e, dict) and e.get("decision") in ("allow", "forbid")}
+        for p in self.d.all_parts():
+            if not p.on_board:
+                continue
+            lib = p.defn.footprint or ""
+            marked = {pin.number for pin in p.pins if re.match(
+                r"^(?:E_|EP_|EPAD_|(?:EP|EPAD|EXPOSED PAD|THERMAL PAD)$)", pin.name or "", re.I)}
+            pending = sorted(num for num in marked if (p.ref, num) not in reviewed)
+            if not pending and any(ref == p.ref for ref, _ in reviewed):
+                continue
+            if pending or p.ref in controllers or re.search(r"QFN|DFN|CSP|W?SON[-_]|PowerPAD|ThermalVias|\dEP", lib, re.I):
+                detail = " Check pads " + ", ".join(pending) + "." if pending else ""
+                yield ("haslam_intent.exposed_pad",
+                       f"{p.ref} ({p.value}, {lib}) needs a package check before layout.{detail} Read the manufacturer's "
+                       "PDF pin table, land pattern and stencil drawings. Cite revision and pages. Identify each "
+                       "exposed pad's net and plane, required vias, drill sizes, mask and paste. Check the fabricator "
+                       "and assembler separately. Record d.haslam.exposed_pad for each pad. Withhold new holes "
+                       "if the process is unknown.", [p.ref])
+
     def warnings(self):
         """[(check, message, objects)] for terms that cannot bind. An overshoot.peak term bounds the ring above
         the switch's bus (haslam.excite.harm: the observation is the peak minus V_bus), not the switch node's
@@ -143,6 +242,7 @@ class HaslamIntent:
                                 f"rating already reaches haslam from the facts. Restate it as the ring limit V_abs - "
                                 f"V_bus,max less a margin, or drop it", [ref]))
         out += self.supply_priors(parts)
+        out += list(self.package_questions())
         out += self.thermal_priors(parts)
         out += self.fsw_priors(parts)
         return out
@@ -233,7 +333,7 @@ class HaslamIntent:
 
     def empty(self):
         dn, dp = self.defaults()
-        return not (self.nets or self.parts or self.cells or self.cables or self.terms or dn or dp
+        return not (self.knobs or self.nets or self.parts or self.cells or self.cables or self.terms or dn or dp
                     or self.d.place.relations or self.relations()[0])
 
     def defaults(self):
@@ -458,7 +558,30 @@ class HaslamIntent:
         if env:
             doc["environment"] = env
         if self.knobs:
-            doc["knobs"] = dict(self.knobs)
+            from copy import deepcopy
+            doc["knobs"] = deepcopy(self.knobs)
+            stage = doc["knobs"].get("stage") or {}
+            if "electrical" in stage:
+                problems += self.electrical_problems(stage["electrical"])
+            if "exposed_pads" in stage:
+                parts_by_ref = {p.ref:p for p in d.all_parts() if p.on_board}
+                owners = []
+                for ref,p in parts_by_ref.items():
+                    owners.append(dict(ref=ref, value=p.value, lib_id=p.defn.footprint,
+                                       lands=[[str(k),kicad_net_name(n)] for k,n in p.conn.items()]))
+                for row in stage["exposed_pads"]:
+                    p = parts_by_ref.get(row.get("ref"))
+                    if p:
+                        row.update(value=p.value,lib_id=p.defn.footprint)
+                        row["net"] = self._net(row["net"], problems, "exposed_pad")
+                try:
+                    from haslam.stage.assembly import validate
+                except ImportError:
+                    problems.append("Cannot check exposed pad approvals without haslam.stage.assembly")
+                    stage["exposed_pads"] = []
+                else:
+                    stage["exposed_pads"], errors = valid_rows(validate, stage["exposed_pads"], owners)
+                    problems += errors
         problems += haslam_check(doc)
         return doc, problems
 

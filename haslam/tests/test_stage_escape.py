@@ -121,6 +121,36 @@ def test_power_escape_is_sized_on_the_inner_layer_it_traverses(tmp_path, monkeyp
     inner_width, = {w for _, layer, w, *_ in result["tracks"] if layer == "In1.Cu"}
     assert ipc2221_dT(2., inner_width, .0175, internal=True) == pytest.approx(10.)
     assert row["port"]["w_mm"] == round(inner_width, 4)
+
+
+def test_connected_stage_power_net_gets_an_interface_lane(tmp_path):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    net = info["vin"]
+    layers = list(b.stackup.copper)
+    source = {}
+    for fp in info["fps"]:
+        for pad in fp.pads:
+            if pad.net == net:
+                for layer, geom in E.pad_start(fp, pad, layers).items():
+                    source[layer] = source[layer].union(geom) if layer in source else geom
+    route = E.channels(b, info, region, connected={net: source}, grid=0.1, shared_perimeter=True)
+    port, = route["nets"]
+    assert port["net"] == net and port["status"] == "reserved"
+    assert port["port"]["layer"] in layers
+    assert region.envelope.distance(Point(port["port"]["x"], port["port"]["y"])) > port["w_mm"] / 2
+
+
+def test_external_approach_can_select_a_different_reachable_exit(tmp_path):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    ports = []
+    for direction in (-1.0, 1.0):
+        rows = E.channels(b, info, region, grid=0.1, approach={BST: (direction, 0.0)})["nets"]
+        escape = next(r for r in rows if r["net"] == BST)
+        assert escape["status"] == "reserved"
+        ports.append(escape["port"]["x"])
+    assert ports[0] < ports[1]
+
+
 def test_stage_pours_wall_the_bootstrap_pin_unless_channels_are_reserved(tmp_path):
     p, b, cell, _info, _R = _setup(tmp_path)
     r0 = C.synthesize(p, tmp_path / "s0.kicad_pcb", cell, board=b, fills={}, margin=1.5)
@@ -379,3 +409,93 @@ def test_a_lane_necks_to_the_legal_minimum_where_its_class_width_does_not_fit(tm
     clr = C.net_clearance(b, BST)
     assert E.walled(b, _ring(gap=0.15 + 2 * clr + 0.1), info, R, grid=0.025) == []        # necked, it fits
     assert E.walled(b, _ring(gap=0.15 + 2 * clr - 0.1), info, R, grid=0.025) != []        # narrower than the neck
+
+
+def test_source_contract_rejects_lost_or_reassigned_pads(tmp_path):
+    from copy import deepcopy
+    from haslam.stage.interface import Contract
+    _, b, _, info, _ = _setup(tmp_path)
+    ids = {fp.uuid for fp in info["fps"]}
+    c = Contract(b, ids)
+    core = deepcopy(b)
+    core.footprints = [f for f in core.footprints if f.uuid in ids]
+    c.check(core)
+    f = core.footprints[0]
+    pad = f.pads.pop()
+    with pytest.raises(ValueError, match="pad identity"):
+        c.check(core)
+    f.pads.append(pad)
+    pad.net += "-changed"
+    with pytest.raises(ValueError, match="pad identity"):
+        c.check(core)
+    core.footprints.pop()
+    with pytest.raises(ValueError, match="membership"):
+        c.check(core)
+
+
+def test_same_net_pad_blocks_vias_but_not_traces(tmp_path):
+    _, b, _, _, region = _setup(tmp_path)
+    obstacles = E.obstacles(b, {}, BST, region, allow_vip=False)
+    assert any(k == "via_keepout" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
+    assert not any(k == "pad" and g.covers(U16) for k, _, _, g in obstacles["F.Cu"])
+    allowed = E.obstacles(b, {}, BST, region)        # default: the design's "warn" (vias in pads reported)
+    assert not any(k == "via_keepout" and g.covers(U16) for k, _, _, g in allowed["F.Cu"])
+
+
+def test_via_drill_edge_not_just_center(tmp_path):
+    from types import SimpleNamespace
+    _, board, _, _, _ = _setup(tmp_path)
+    via = SimpleNamespace(net=BST, x=123.34, y=106.8, drill=0.2)
+    board.vias = [via]
+    assert C.vias_in_pads(board, touch=True)[0][0] == "C6.1"
+    assert not C.vias_in_pads(board)             # its centre is off the pad: "warn" lists centres in pads
+    via.x += 0.2
+    assert not C.vias_in_pads(board, touch=True)
+
+
+def test_a_lane_through_another_nets_copper_pays_the_band_it_cuts(tmp_path, monkeypatch):
+    _p, b, _cell, info, region = _setup(tmp_path)
+    seen = []
+    grid3 = E._grid3
+    monkeypatch.setattr(E, "_grid3", lambda ok_t, ok_v, cost, via: seen.append(cost) or grid3(ok_t, ok_v, cost, via))
+    w, _vs, _vd = E._spec(b, BST)
+    clr = C.net_clearance(b, BST)
+    gap = max(clr, C.net_clearance(b, "GND"))
+    copper = box(121.0, 104.0, 124.0, 108.0)
+    for entry, price in ((copper, (w + 2 * gap) / (w + 2 * clr)), ((copper, 0.3), 0.3)):
+        seen.clear()
+        E.channels(b, info, region, grid=0.1, copper_price={"GND": {"B.Cu": [entry]}}, skip=[SW])
+        assert seen and max(c["B.Cu"].max() for c in seen) == pytest.approx(1.0 + price)
+        assert min(c["B.Cu"].min() for c in seen) == pytest.approx(1.0)
+
+
+def test_search_pitch_and_outline_room_come_from_the_rules(tmp_path):
+    from haslam.stage import interface
+    _p, b, _cell, info, _R = _setup(tmp_path)
+    nets = [BST, info["vin"]]
+    clr = min(C.net_clearance(b, n) for n in nets)
+    assert E.raster_pitch(b, nets) == pytest.approx(clr / 2)
+    lane = max(C.net_clearance(b, n) + max(E._spec(b, n)[1], *(E.lane_width(b, n, None, l) for l in b.stackup.copper))
+               for n in nets)
+    assert E.window_margin(b, nets, grid=0.1) == pytest.approx(lane + 0.8)
+    room = interface.outline_margin(b, nets, grid=0.1)
+    assert room == pytest.approx(2 * lane + 0.8 + 8 * clr / 2 + b.rules.edge_clearance)
+
+
+def test_a_back_side_stage_is_written_front_side_up_and_held_on_its_own_side(tmp_path):
+    """The module is in the anchor's frame, front side up: its coordinates are mirrored for a back-side anchor, so
+    are its layers. Written with the board's own layer names, haslam.module.plan flipped them a second time and a
+    back-side stage's copper was held on the far side from its parts."""
+    from haslam import module as M
+    from haslam.stage import macro
+    p = write_board(tmp_path / "b", back=("U1", "C1", "C2", "L1", "C6"), extra=(CBOOT,))
+    q = p.with_name("t.kicad_pcb")
+    append_items(p, q, tracks=[("GND", "B.Cu", 0.25, (118.0, 108.0), (120.0, 108.0), new_uuid(), False)])
+    q.replace(p)
+    b = load(p)
+    cell = [s for s in build(b, facts=False)["structures"] if s["kind"] == "commutation_cell"][0]
+    m = macro.export(str(p), cell, margin=1.5)
+    (t,) = m["tracks"]
+    assert t["layer"] == "F.Cu"                           # the anchor's own side, named as the front
+    plan = M.plan(b, m, "U1")
+    assert {tr["layer"] for tr in plan["tracks"] if tr["net"] == "GND"} == {"B.Cu"}

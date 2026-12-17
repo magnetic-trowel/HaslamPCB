@@ -85,6 +85,11 @@ class Ctx:
         return bool(s and s["ok"] and not s.get("provisional") and s["at"] >= self.sources_mtime())
 
 
+def haslam_py():
+    """The haslam venv's python, chosen as layout.sh chooses it: HASLAM_PY, else <repo>/haslam/.venv/bin/python."""
+    return os.environ.get("HASLAM_PY") or str(REPO / "haslam/.venv/bin/python")
+
+
 def sh(cmd, log=None, env=None, cwd=None):
     with (open(log, "w") if log else open(os.devnull, "w")) as f:
         r = subprocess.run(cmd, stdout=f if log else subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
@@ -435,7 +440,7 @@ def _evaluate(c, run, refresh=False):
     intent = run / f"{c.slug}.haslam_intent.json"
     ex, sp = run / "eval/excite.json", run / "eval/status.json"
     env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
-    py = str(REPO / "haslam/.venv/bin/python")
+    py = haslam_py()
     if refresh or not _saved(ex, board, intent):
         # 0.125 mm cell windows: the default 0.0625 mm needed > 8.5 GB on obd-solar's spread U301 input loop
         # (FRICTION #52)
@@ -480,7 +485,7 @@ def _return_path(c, run, refresh=False):
     out = run / "eval/return_path.json"
     if refresh or not _fresh(out, board, intent):
         env = dict(os.environ, PYTHONPATH=str(REPO / "haslam/src"))
-        sh([str(REPO / "haslam/.venv/bin/python"), "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
+        sh([haslam_py(), "-u", "-W", "ignore", "-m", "haslam.physics.return_path",
             str(board), "-o", str(out)], c.work / f"return-path-{run.name}.log", env=env)
     return json.loads(out.read_text()) if out.exists() else None
 
@@ -496,6 +501,32 @@ def return_verdict(rp, critical):
             bad.setdefault(f["net"], []).append(f)
     return [f"{n}: {len(fs)} return-path warning(s), worst {fs[0]['kind']} at {fs[0]['at']} "
             f"(dV/V {fs[0]['dv']:.3f} at t_r {fs[0]['t_r_ns']:g} ns)" for n, fs in sorted(bad.items())]
+
+
+def final_limits(c, run):
+    """One report after seed selection. Never reuse a different seed's operating limits."""
+    path = run / "eval/operating_limits.json"
+    log = run / "eval/operating_limits.final.log"
+    log.parent.mkdir(exist_ok=True, parents=True)
+    cmd = [haslam_py(), "-m", "haslam.stage.operating_limits",
+           str(run / f"{c.slug}.kicad_pcb"), "--intent", str(run / f"{c.slug}.haslam_intent.json")]
+    if os.environ.get("HASLAM_OPERATING_REQUEST"):
+        cmd.extend(["--request", str(Path(os.environ["HASLAM_OPERATING_REQUEST"]).resolve())])
+    try:
+        # no time limit of its own: it runs to its end, and a failure is reported with its log
+        code, text = sh(cmd, log, env=dict(os.environ, PYTHONPATH=str(REPO / "haslam/src")))
+        if code:
+            raise RuntimeError(f"operating limits process exited {code}: {tail_text(text)} (log {log})")
+        report = json.loads(text.strip().splitlines()[-1])
+        if report.get("schema") != "haslam.operating-limits/1":
+            raise ValueError(f"no operating limits report in its output (log {log})")
+    except (OSError, ValueError, RuntimeError, IndexError) as exc:
+        print(f"  FAILED operating limits: {exc}")
+        report = dict(state="unknown", verified=False, missing=[str(exc)])
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(json.dumps(report, indent=1) + "\n")
+    print("  Operating limits " + json.dumps(report.get("summary", report)))
+    return report
 
 
 def st_physics(c, a):
@@ -550,7 +581,9 @@ def st_physics(c, a):
               + ("" if v["ok"] else f"; {same}" if same else
                  "; route another seed (`layout`) and run `physics` again, or fix the design")
               + "".join(f"; WARN {w}" for w in tj))
-    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same, tj_warnings=tj)
+    limits = final_limits(c, Path(pick))
+    return c.record("physics", v["ok"], detail, best=str(pick), seeds=seeds, design_issue=same,
+                    tj_warnings=tj, operating_limits=limits)
 
 
 # ------------------------------------------------------------------------------------- design calcs vs physics

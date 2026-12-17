@@ -133,7 +133,7 @@ def _cli(tmp_path, monkeypatch, extra, run=None):
     monkeypatch.setattr(L, "JointLoop", Loop)
     report = tmp_path / "rep.json"
     seen["rc"] = cli.main(["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10",
-                           "--report", str(report), *extra])
+                           "--report", str(report), "--set", "stage_modules=0", *extra])   # the stubs have no board
     seen["rep"] = json.loads(report.read_text())
     return seen
 

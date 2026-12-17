@@ -174,3 +174,151 @@ def test_an_internal_lane_that_changes_layer_keeps_its_via():
     p = M.plan(board(u, c), mod, "U1")
     boot = [v for v in p["vias"] if v["net"] == "BOOT"]
     assert len(boot) == 1 and (boot[0]["x"], boot[0]["y"]) == T.to_board(0.0, 2.0, 10, 20, 0, "F")
+
+
+def _fb_board(fb_outside=True):
+    """U1 with VIN and GND pads the module's VIN pour covers, and an FB pad between them whose net goes to R1 (not
+    held) when fb_outside."""
+    from place_terms_fixtures import board, fp
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "GND", 1.0, 0.0, 0.5, 0.5),
+                         ("3", "FB", 0.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    fps = [u1] + ([fp("R1", "R", [("1", "FB", 0.0, 0.0, 0.5, 0.5)], 35.0, 15.0)] if fb_outside else [])
+    b = board(fps, size=(40.0, 30.0), layers=2, planes=())
+    for f in b.footprints:
+        for p in f.pads:
+            p.x, p.y = f.x + p.lx, f.y - p.ly
+    return b
+
+
+def _fb_module():
+    return dict(schema="haslam.module/1", source=dict(cell="cell:buck:U1"), anchor=dict(ref="U1", pins={"1": "vin",
+                "2": "gnd"}), slots=[], vias=[],
+                copper=[dict(layer="F.Cu", net="vin", outline=[[-3, -3], [3, -3], [3, 3], [-3, 3]])])
+
+
+def test_a_held_pad_of_a_net_the_module_does_not_carry_gets_a_way_out_of_the_held_copper():
+    """hugglesfox sludge: the held stage's pours sealed its controller's FB pin in (the gap left was narrower than
+    the board's minimum track plus clearance), the router could not leave the pin and the held board was not
+    clean. A lane of the net's width plus clearance is cut, the least copper way out, clear of the other nets' pads."""
+    import math
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely.geometry import Point
+    from haslam.module import plan
+    b = _fb_board()
+    p = plan(b, _fb_module(), "U1")
+    assert [(e["net"], e["pad"], e["layer"]) for e in p["exits"]] == [("FB", "U1.3", "F.Cu")]
+    assert 0 < p["exits"][0]["cut_mm2"] < 3.0                  # a strip, not the pour
+    fb = [t for t in p["tracks"] if t["net"] == "FB"]
+    assert fb and fb[0]["a"] == [20.0, 15.0] and {t["width"] for t in fb} == {0.15}   # laid from the pad, held
+    from haslam.module import _exits
+    zones = [dict(layer="F.Cu", net="VIN", outline=[[17, 12], [23, 12], [23, 18], [17, 18]], holes=[])]
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in b.footprints[0].pads]
+    cut, exits = _exits(b, zones, {"uuid-U1": (20.0, 15.0, 0.0, "F")}, held_pads, None)
+    lane = exits[0]["lane"]
+    after = unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
+    assert lane.contains(Point(20.0, 15.0)) and not lane.difference(Polygon(zones[0]["outline"])).is_empty
+    assert after.intersection(lane).area < 1e-9 and after.area > 36.0 - 3.0
+    h = 0.15 / 2 + 0.15                                        # track_min / 2 + clearance of the fixture's rules
+    assert all(lane.distance(g) > 0.15 for net, g in held_pads if net != "FB")   # clear of the other nets' pads
+    # a pad already free of the held copper, or a net only held parts carry, gets nothing
+    assert plan(_fb_board(fb_outside=False), _fb_module(), "U1")["exits"] == []
+    m = _fb_module()
+    m["copper"][0]["outline"] = [[-3, -3], [-0.4, -3], [-0.4, 3], [-3, 3]]
+    assert plan(b, m, "U1")["exits"] == []
+
+
+def test_a_net_only_held_parts_carry_is_joined_through_the_held_copper():
+    """jrsteensen absis: the bootstrap capacitor and its controller were both held, the menu's module did not join
+    BST and the held pour lay between the two pads: the stage left BST open and was dropped. A lane is cut from the
+    capacitor's pad to the controller's and the net's track held along it, unless a module track already joins it."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "VIN", -1.0, 0.0, 0.5, 0.5), ("2", "BST", 0.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    c1 = fp("C1", "C", [("1", "BST", 0.0, 0.0, 0.5, 0.5), ("2", "SW", 1.0, 0.0, 0.5, 0.5)], 24.0, 15.0)
+    b = board([u1, c1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F"), "uuid-C1": (24.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(x + q.lx, 15.0).buffer(q.size[0] / 2).envelope)
+                 for f, x in ((u1, 20.0), (c1, 24.0)) for q in f.pads]
+    pour = [dict(layer="F.Cu", net="VIN", outline=[[16, 11], [23.5, 11], [23.5, 19], [16, 19]], holes=[])]
+    cut, exits = _exits(b, pour, moves, held_pads, None)
+    assert [(e["net"], e["layer"]) for e in exits] == [("BST", "F.Cu")]
+    lane, after = exits[0]["lane"], unary_union([Polygon(z["outline"], z["holes"]) for z in cut])
+    ends = [Point(exits[0]["path"][0]), Point(exits[0]["path"][-1])]
+    assert {round(e.x) for e in ends} == {20, 24} and after.intersection(lane).area < 1e-9
+    assert _exits(b, pour, moves, held_pads, None, linked={"BST"})[1] == []     # a module track joins it already
+
+
+def test_a_poured_net_another_nets_pour_boxes_in_gets_one_way_out_through_it():
+    """fabiansteiner openvalve: a half bridge's switch node had its own held pour, so no lane was cut for it, and the
+    held ground pour around it left its connector pin no way in. One lane is cut through the other net's pour only
+    (its own pour is its way); a pour with a free way out needs none."""
+    from shapely.geometry import Point, Polygon
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "SW", 0.0, 0.0, 0.5, 0.5), ("2", "GND", 2.0, 0.0, 0.5, 0.5)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "SW", 0.0, 0.0, 1.0, 1.0)], 35.0, 15.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    sw = dict(layer="F.Cu", net="SW", outline=[[19, 14], [21, 14], [21, 16], [19, 16]], holes=[])
+    ring = dict(layer="F.Cu", net="GND", outline=[[16, 11], [26, 11], [26, 19], [16, 19]],
+                holes=[[[18.6, 13.6], [21.4, 13.6], [21.4, 16.4], [18.6, 16.4]]])
+    cut, exits = _exits(b, [sw, ring], moves, held_pads, None)
+    assert [(e["net"], e["pad"]) for e in exits] == [("SW", "U1.1")]
+    gnd = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "GND"])
+    own = unary_union([Polygon(z["outline"], z["holes"]) for z in cut if z["net"] == "SW"])
+    assert gnd.intersection(exits[0]["lane"]).area < 1e-9                       # cut out of the ground pour
+    assert own.area == Polygon(sw["outline"]).area                               # its own pour is whole
+    open_ring = dict(ring, outline=[[16, 11], [26, 11], [26, 13], [16, 13]], holes=[])   # nothing between it and out
+    assert _exits(b, [sw, open_ring], moves, held_pads, None)[1] == []
+
+
+def test_two_nets_lanes_out_of_one_pour_keep_their_clearance_from_each_other():
+    """fabiansteiner openvalve: the lanes of two neighbouring pins were each cut as if alone and their held tracks ran
+    into each other (clearance errors on the placed board: every hold refused). A lane already laid blocks the
+    others on its layer by the larger of the two nets' clearances."""
+    from shapely.geometry import LineString, Point
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    from haslam.stage.copper import net_clearance
+    u1 = fp("U1", "IC", [("1", "A", 0.0, 0.0, 0.3, 0.3), ("2", "B", 0.65, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "A", 0.0, 0.0, 1.0, 1.0), ("2", "B", 0.0, 2.54, 1.0, 1.0)], 35.0, 15.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    # a ground pour round both pins, thin (0.2 mm) only under a notch wide enough for one lane: both would take it
+    ring = dict(layer="F.Cu", net="GND",
+                outline=[[16, 11], [20.0, 11], [20.0, 14.4], [20.6, 14.4], [20.6, 11], [26, 11], [26, 19], [16, 19]],
+                holes=[[[19.6, 14.6], [21.05, 14.6], [21.05, 15.4], [19.6, 15.4]]])
+    _cut, exits = _exits(b, [ring], moves, held_pads, None)
+    assert sorted(e["net"] for e in exits) == ["A", "B"]
+    a, bb = (LineString(e["path"]).buffer(e["width"] / 2) for e in sorted(exits, key=lambda e: e["net"]))
+    need = max(net_clearance(b, n, 0.0) for n in ("A", "B"))
+    assert a.distance(bb) >= need - 1e-6
+
+
+def test_a_net_the_lanes_before_it_strand_is_laid_first():
+    """fabiansteiner openvalve: the lane laid first took the switch node's only way out and the node was left with
+    none. A stranded net is laid first and the order that strands the fewest nets is kept: here A, which has a
+    second (longer) way, gives the shared corridor to B, which has no other."""
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    from place_terms_fixtures import board, fp
+    from haslam.module import _exits
+    u1 = fp("U1", "IC", [("1", "A", 0.0, 0.0, 0.3, 0.3), ("2", "B", 1.0, 0.0, 0.3, 0.3)], 20.0, 15.0)
+    j1 = fp("J1", "J", [("1", "A", 0.0, 0.0, 1.0, 1.0), ("2", "B", 0.0, 2.54, 1.0, 1.0)], 35.0, 25.0)
+    b = board([u1, j1], size=(40.0, 30.0), layers=2, planes=())
+    moves = {"uuid-U1": (20.0, 15.0, 0.0, "F")}
+    held_pads = [(q.net, Point(20.0 + q.lx, 15.0).buffer(q.size[0] / 2).envelope) for q in u1.pads]
+    pour = dict(layer="F.Cu", net="GND", outline=[[10, 9], [26, 9], [26, 17], [10, 17]],
+                holes=[[[19.5, 14.6], [21.5, 14.6], [21.5, 15.4], [19.5, 15.4]]])
+    # where a lane may run: round the pins, one corridor up between them (room for one lane), one left from A
+    inside = unary_union([box(19.4, 14.7, 21.6, 15.3), box(20.4, 7.0, 20.6, 15.0), box(8.0, 14.7, 19.6, 15.3)])
+    _cut, exits = _exits(b, [pour], moves, held_pads, inside)
+    assert sorted(e["net"] for e in exits) == ["A", "B"]
+    a = next(e for e in exits if e["net"] == "A")
+    assert min(x for x, _y in a["path"]) < 15.0                                  # A takes the way left

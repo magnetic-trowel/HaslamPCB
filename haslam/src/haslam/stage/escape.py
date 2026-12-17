@@ -33,12 +33,15 @@ def _on(p, layer):
     return layer in (p.layers or []) or any("*" in x for x in p.layers or [])
 
 
-def obstacles(board, fills, net, window, layers=None):
+def obstacles(board, fills, net, window, layers=None, *, allow_vip=True, via_spec=None):
     """Copper a track of `net` must keep clear of, per copper layer, inside `window` (a shapely geometry):
     {layer: [(kind, obj, clearance_mm, geometry)]}; kind in pad (obj = (footprint, pad)), track, via, fill (obj = net
     name; KiCad's fill, `fills` as haslam.route.critical_recheck.fills_of gives it), copper (board-level copper shapes
-    and no-net footprint copper), wire_keepout and via_keepout (rule areas), hole (obj = (x, y, drill): the hole
-    clearance applies, on every layer)."""
+    and no-net footprint copper), wire_keepout and via_keepout (rule areas; and with `allow_vip` not True, obj = the
+    pad, the SMD pads of `net` itself), hole (obj = (x, y, drill): the hole clearance applies, on every layer).
+    `allow_vip`: may a via of `net` go in the net's own SMD pads (haslam.stage.assembly.permissions)? True (the
+    design's via_in_pad "warn" or "allow"), False ("forbid"), or {(ref, pad, net): approval}: only in the approved
+    pads, for a via of `via_spec` (size, drill) the approval accepts."""
     from shapely.geometry import Point
     from haslam.route.critical_recheck import pad_poly
     from .copper import _track_geom, footprint_copper, margin_edges, net_clearance
@@ -51,6 +54,18 @@ def obstacles(board, fills, net, window, layers=None):
     for fp in board.footprints:
         for p in fp.pads:
             if p.net == net and net:
+                # a track starts on the net's own pad; a via lands off it unless the via-in-pad policy admits it
+                allowed = allow_vip is True
+                if isinstance(allow_vip, dict) and via_spec:
+                    from .assembly import accepts
+                    rule = allow_vip.get((fp.ref, p.number, p.net))
+                    allowed = rule and accepts(rule, *via_spec)
+                if not allowed and not p.drill:
+                    for l in layers:
+                        if _on(p, l):
+                            geom = pad_poly(fp, p, l)
+                            if geom.intersects(window):
+                                out[l].append(("via_keepout", p, 0.0, geom))
                 continue
             c = max(own, net_clearance(board, p.net, getattr(p, "clearance", 0.0)))
             for l in layers:
@@ -119,7 +134,8 @@ def inside(board, window):
 class Raster:
     """Pixel raster over a window's bounds."""
 
-    def __init__(self, window, grid):
+    def __init__(self, window, grid, *, segment_guard=False):
+        self.segment_guard = segment_guard
         self.x0, self.y0, x1, y1 = window.bounds
         self.h = grid
         self.nx = max(1, int(math.ceil((x1 - self.x0) / grid)))
@@ -138,6 +154,12 @@ class Raster:
         if not geoms:
             return np.zeros((self.ny, self.nx), bool)
         copper = unary_union(geoms)
+        if self.segment_guard:
+            # For an edge of length <= sqrt(2) h, the nearest endpoint to a
+            # perpendicular projection on the edge is at most h / sqrt(2) away.
+            # Compensate for the inscribed chords of Shapely's 16-segment quadrant.
+            return self.mask(copper.buffer(math.hypot(d, self.h / math.sqrt(2)) / math.cos(math.pi / 64)
+                                           + .000002, resolution=16))
         m = self.mask(copper)
         # a geometry thinner than a pixel can miss every centre: its outline's pixels count too
         return _dilate(m, d / self.h + 0.71) | self.mask(copper.buffer(d))
@@ -236,18 +258,18 @@ def pad_start(fp, pad, layers):
     return {l: pad_poly(fp, pad, l) for l in layers if _on(pad, l)}
 
 
-def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None, extra=None):
+def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None, extra=None, allow_vip=True):
     """Can `pad` (of the part `fp`) still be connected from outside `region` (the stage's extent: its parts and held
     copper)? The track of the pad's net at its class width, and one of its vias, against everything on the board.
     Returns dict(net, w, via, on_layer=[layers reached beyond the region without a via], any=[layers reached with
-    vias], res=reach result, window)."""
+    vias], res=reach result, window). `allow_vip`: the via-in-pad policy (obstacles)."""
     w, vsize, vdrill = _spec(board, pad.net)
     from .copper import net_clearance
     clr = net_clearance(board, pad.net)
     m = margin if margin is not None else 2 * (clr + max(w, vsize))      # room to stand clear beyond the region
     window = region.buffer(m, join_style=2).envelope
     cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
-    obst = obstacles(board, fills, pad.net, window)
+    obst = obstacles(board, fills, pad.net, window, allow_vip=allow_vip, via_spec=(vsize, vdrill))
     r = board.rules
     res = reach(obst, pad_start(fp, pad, cu), w, window, via=(vsize, vdrill), grid=grid, bounds=inside(board, window),
                 drop=drop, hole_clearance=float(getattr(r, "hole_clearance", 0.0) or 0.0) if r else 0.0, extra=extra)
@@ -259,7 +281,7 @@ def pin_escapes(board, fills, fp, pad, region, grid=0.05, margin=None, drop=None
 # ----------------------------------------------------------------------------- channels (PST4 through-nets)
 SLACK_PX = 0.5       # raster pixels a reserved channel is widened by on each side (resolution, not a rule): the
 #                      pours' edges are drawn on the raster and can lie half a pixel inside their clearance band
-def signal_pads(board, info, held=None):
+def signal_pads(board, info, held=None, *, all_named=False):
     """{net: [(footprint, pad)]}: the stage members' pads on nets the stage does not carry (bootstrap, feedback,
     VCC, enable, gate, ...). A pad KiCad names unconnected (a net of one pad) is not one. `held` (footprint uuids):
     only the pads of these members (the parts a module holds in place: its anchor and slots; a member the board's
@@ -270,7 +292,7 @@ def signal_pads(board, info, held=None):
         if held is not None and fp.uuid not in held:
             continue
         for p in fp.pads:
-            if p.net and p.net not in stage and not p.net.startswith("unconnected-"):
+            if p.net and p.net not in stage and (all_named or not p.net.startswith("unconnected-")):
                 out.setdefault(p.net, []).append((fp, p))
     return out
 
@@ -292,7 +314,7 @@ def net_tree(board, info, net, R=None, grid=0.05):
         pts = [g.centroid for g in polys]
         routed = False
         if R is not None:
-            from .copper import _route, net_clearance
+            from .copper import _route_many, net_clearance
             win = R.buffer(wd, join_style=2).envelope
             Rr = Raster(win, grid)
             clr = net_clearance(board, net)
@@ -303,7 +325,7 @@ def net_tree(board, info, net, R=None, grid=0.05):
             tree, left, path_all = masks[0].copy(), list(range(1, len(masks))), np.zeros_like(masks[0])
             routed = True
             while left:
-                got = [(k, _route(allowed, tree, masks[k])) for k in left]
+                got = zip(left, _route_many(allowed, tree, [masks[k] for k in left]))
                 got = [(k, pth) for k, pth in got if pth is not None]
                 if not got:
                     routed = False
@@ -397,6 +419,20 @@ def _grid3(ok_t, ok_v, cost, via_cost):
     return G, offs, idxs, flats
 
 
+def _approach_cost(targets, offsets, flats, raster, center, hint):
+    """Extra exit cost in target order, using flat raster indices in bulk."""
+    layer = np.searchsorted(offsets, targets, side="right") - 1
+    cells = np.empty_like(targets)
+    for i, flat in enumerate(flats):
+        on_layer = layer == i
+        cells[on_layer] = flat[targets[on_layer] - offsets[i]]
+    iy, ix = np.divmod(cells, raster.nx)
+    x = raster.x0 + (ix + 0.5) * raster.h - center[0]
+    y = raster.y0 + (iy + 0.5) * raster.h - center[1]
+    projected = x * hint[0] + y * hint[1]
+    return 2 * (projected.max() - projected) / raster.h
+
+
 def layer_height(board, layer):
     """Dielectric height (mm) from `layer` to the nearest other copper layer (its reference); the board's thickness
     on a one-layer board."""
@@ -426,6 +462,29 @@ def lane_width(board, net, current_a=None, layer=None):
     return max(_spec(board, net)[0], _current_width(board, current_a, layer))
 
 
+def window_margin(board, nets, currents=None, grid=0.05, min_widths=None):
+    """How far channels' search window reaches beyond its region R for `nets`, with the shared perimeter's band: the
+    widest clearance + max(via size, lane width on any layer) (lane_width at `currents`, at least `min_widths`), then
+    four raster pixels, then the perimeter's four more (channels' own window)."""
+    from .copper import net_clearance
+    cu = list(board.stackup.copper) if board.stackup else ["F.Cu", "B.Cu"]
+    m = max((net_clearance(board, n) + max(_spec(board, n)[1], (min_widths or {}).get(n, 0.0),
+                                           *(lane_width(board, n, (currents or {}).get(n), l) for l in cu))
+             for n in nets), default=0.0)
+    return m + 8 * grid
+
+
+def raster_pitch(board, nets):
+    """A search raster's pitch from the rules: half the smallest clearance among `nets` (net_clearance: never below
+    the board's minimum). A raster is conservative by up to h / sqrt(2) on each side of an obstacle (Raster's segment
+    guard), so at this pitch that margin stays under ~0.35 of the tightest clearance the search has to resolve."""
+    from .copper import net_clearance
+    c = min((net_clearance(board, n) for n in nets), default=net_clearance(board, ""))
+    if c <= 0:
+        raise ValueError("no clearance rule to derive a raster pitch from")
+    return c / 2
+
+
 def victim_area(board, info, R=None, grid=0.05):
     """Where a sensitive net's lane (a victim: feedback, sense, compensation, analog; haslam.route.power_copper
     classify) runs only when it has no other way: within the crosstalk distance of the switch node's copper and of
@@ -449,8 +508,37 @@ def victim_area(board, info, R=None, grid=0.05):
     return unary_union(gs).buffer(d) if gs else None
 
 
+def layer_floors(board, nets, layers):
+    """Resolve layer and class minima before searching. KiCad still judges the emitted geometry."""
+    from .poses import _RuleBook
+    from haslam.route.rules import strictest
+    book = _RuleBook(board, layers[0])
+    widths, gaps = {}, {}
+    for net in nets:
+        for layer in layers:
+            book.layer = layer
+            track = book.item("Track", net, width=_spec(board, net)[0])
+            widths[net, layer] = board.rules.track_min or _spec(board, net)[0]
+            gaps[net, layer] = 0.
+            if book.custom:
+                for name, target in (("track_width", widths), ("clearance", gaps)):
+                    limit = strictest(book.rb, name, track, layer=layer).min
+                    target[net, layer] = max(target[net, layer], limit or 0.)
+    return widths, gaps
+
+
+def compact_via(rules, size, drill):
+    """Only use a smaller barrel where all manufacturing minima are explicit."""
+    if not all((rules.via_min, rules.via_drill_min, rules.annular_min)):
+        return size, drill
+    d = rules.via_drill_min
+    s = max(rules.via_min, d + 2*rules.annular_min)
+    return (s, d) if s < size and d <= drill else (size, drill)
+
+
 def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), extra=(), held=None, currents=None,
-             victims=(), price_nets=(), soft=(), skip=()):
+             victims=(), price_nets=(), soft=(), skip=(), connected=None, copper_price=None, shared_perimeter=False,
+             approach=None, allow_vip=True, joint=False, priced=None, pair_gaps=None, min_widths=None, planar=(), compact=False, copper_limit=None):
     """Reserve a way out for every signal pad of the stage's members (signal_pads) before the stage's pours are drawn.
 
     Each net's pads among the members are joined to each other and, unless the net is `internal` (every pad of it on a
@@ -481,6 +569,19 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     `held`: signal_pads' (the members whose pads get a channel; default all).
     `removed`: uuids of tracks and vias the synthesis deletes (no obstacle). `extra`: [(layer or None, geometry)] of
     other copper the synthesis adds first (None: every layer).
+    `connected`: optional {net: {layer: geometry}} of already connected copper on a DRC-checked stage. Reserve an
+    exit for each of these nets, including power nets, using the existing copper as the source and keeping all
+    other nets' fills as obstacles.
+    `copper_price`: optional {net: {layer: [geometry]}}: another net's copper (a fill) a lane may cut through, KiCad
+    refilling around it. In the search's currency (copper taken, one unit = a track step's band (w + 2 clearance) x
+    grid, via_px in the same unit) a step through it costs the band it removes from that copper as well,
+    (w + 2 max(clearance, its net's clearance)) / (w_min + 2 clearance) units. An entry (geometry, price) prices a
+    step by the caller's own number instead.
+    `grid`: the raster pitch; None derives it from the lanes' clearances (raster_pitch).
+    `priced`: optional geometry used as priced_area (taken only where no other way exists) instead of the one
+    channels derives from `info` (e.g. every cell's hot loop of a multi-cell stage).
+    `shared_perimeter`: extend lanes to a common rectangle outside the stage's copper.
+    `allow_vip`: the via-in-pad policy for the lanes' vias in their own net's pads (obstacles; True: as any via).
     Returns dict(tracks=[(net, layer, w, a, b)], vias=[(net, x, y, size, drill)], nets=[dict(net, pads, status
     "reserved" | "walled" | "routed", exit, length_mm, vias, priced_mm, walled=[what was not reached])])."""
     from scipy.sparse.csgraph import dijkstra
@@ -490,7 +591,10 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     stage = set(info["nets"])
     removed = set(removed or ())
     internal = set(internal or ())
-    sig = {n: v for n, v in signal_pads(board, info, held).items() if n not in set(skip or ())}
+    sig = {n: v for n, v in signal_pads(board, dict(info, nets=[]) if connected is not None else info, held, all_named=joint).items()
+           if (connected is None or n in connected) and n not in set(skip or ())}
+    if grid is None:
+        grid = raster_pitch(board, sig)
     out = dict(tracks=[], vias=[], nets=[], slack=SLACK_PX * grid)
     if not sig:
         return out
@@ -498,23 +602,46 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
     currents = currents or {}
     victims = set(victims or ())
     spec = {n: (*_spec(board, n), net_clearance(board, n)) for n in sig}
-    minimum = {n: {l: _current_width(board, currents.get(n), l) for l in cu} for n in sig}
+    if compact and joint:
+        spec = {n: (w, *compact_via(board.rules, size, drill), gap)
+                for n, (w, size, drill, gap) in spec.items()}
+    if isinstance(allow_vip,dict):
+        for n,(w,size,drill,gap) in spec.items():
+            dims = {(r["diameter_mm"],r["drill_mm"]) for key,r in allow_vip.items() if key[2]==n}
+            if len(dims)==1:
+                spec[n] = (w,*next(iter(dims)),gap)
+    floors, gaps = layer_floors(board, sig, cu) if joint else ({}, {})
+    minimum = {n: {l: max(_current_width(board, currents.get(n), l), (min_widths or {}).get(n, 0.),
+                          floors.get((n, l), 0.))
+                   for l in cu} for n in sig}
     widths = {n: {l: max(spec[n][0], w) for l, w in minimum[n].items()} for n in sig}
+    if compact and joint and connected is None:
+        widths = minimum
     m = max(c + max(vs, *widths[n].values()) for n, (_w, vs, _vd, c) in spec.items()) + 4 * grid
-    window = R.buffer(m, join_style=2).envelope
-    Rr = Raster(window, grid)
+    perimeter = R.envelope.buffer(m, join_style=2) if shared_perimeter else None
+    window = (R.buffer(m, join_style=2) if perimeter is None else perimeter.buffer(4 * grid)).envelope
+    Rr = Raster(window, grid, segment_guard=joint)
     bounds = inside(board, window)
-    F = priced_area(board, info, R, grid, nets=price_nets)
+    if copper_limit is not None:
+        # Real edge clearance was already applied to the board. This hull
+        # constrains copper only, including the swept radius on every layer.
+        if not joint or copper_limit.is_empty or not copper_limit.equals(copper_limit.convex_hull):
+            raise ValueError("need a convex copper envelope for joint routing")
+        limit = copper_limit.buffer(-.0001)  # endpoint serialization
+        bounds = limit if bounds is None else bounds.intersection(limit)
+    F = priced if priced is not None else None if joint else priced_area(board, info, R, grid, nets=price_nets)
     Fm = Rr.mask(F) if F is not None else np.zeros((Rr.ny, Rr.nx), bool)
     Vm = None
     if victims & set(sig):
         V = victim_area(board, info, R, grid)
         Vm = Rr.mask(V) if V is not None else None
-    fills_ = {n: v for n, v in (fills or {}).items() if n not in stage}   # the stage's pours are drawn afterwards
+    fills_ = (fills or {}) if connected is not None else {n: v for n, v in (fills or {}).items() if n not in stage}
     hc = float(getattr(board.rules, "hole_clearance", 0.0) or 0.0) if board.rules else 0.0
     edge = R.exterior if hasattr(R, "exterior") else R.convex_hull.exterior
     soft = set(soft or ())          # another cell's stage nets: after every other net (that cell pours them)
     order = sorted(sig, key=lambda n: (n in soft, min(edge.distance(Point(p.x, p.y)) for _f, p in sig[n]), n))
+    if planar:
+        order.sort(key=lambda n: n not in planar)
     laid = []                                 # (net, layer or None, geometry) of the channels reserved so far
 
     def route(net):
@@ -538,16 +665,31 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         vic = Vm is not None and net in victims
         if vic:
             rec["victim_mm"] = 0.0
-        if any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks) or \
-                any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias):
+        if connected is None and (
+            any(t.net == net and t.uuid not in removed and _track_geom(t).intersects(window) for t in board.tracks)
+            or any(v.net == net and v.uuid not in removed and window.contains(Point(v.x, v.y)) for v in board.vias)
+        ):
             rec["status"] = "routed"
             return rec, [], []
-        obst = obstacles(board, fills_, net, window)
+        obst = obstacles(board, fills_, net, window, allow_vip=allow_vip, via_spec=(vs,vd))
+        if joint:
+            for layer, entries in obst.items():
+                obst[layer] = [(k, obj, max(c, gaps[net, layer]) if k in ("pad", "track", "fill", "via", "copper")
+                                else c, shape) for k, obj, c, shape in entries]
         ex = {l: [] for l in cu}
         for n2, lay, g in laid:
             for l in cu:
                 if lay is None or lay == l:
-                    ex[l].append((max(clr, net_clearance(board, n2)), g))
+                    gap = (pair_gaps or {}).get(frozenset((net, n2)), 0.)
+                    if joint:
+                        # Copper-to-hole and hole-to-hole can bind even when
+                        # the edge clearance between both annuli is legal.
+                        gap = max(gap, gaps[net, l], gaps[n2, l], hc - (vs-vd)/2)
+                        if lay is None:
+                            _, size, drill, _ = spec[n2]
+                            gap = max(gap, hc - (size-drill)/2,
+                                      (board.rules.hole_to_hole or 0.) - (size-drill+vs-vd)/2)
+                    ex[l].append((max(clr, net_clearance(board, n2), gap), g))
         for lay, g in extra or ():
             for l in cu:
                 if lay is None or lay == l:
@@ -556,8 +698,23 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         for fp, p in pads:
             for l, g in pad_start(fp, p, cu).items():
                 start[l] = g if l not in start else start[l].union(g)
-        ok_t, ok_v = _masks(Rr, obst, start, w, (vs, vd), bounds,
+        ok_t, ok_v = _masks(Rr, obst, {} if joint else start, w, (vs, vd), bounds,
                             lambda k, o, l: getattr(o, "uuid", None) in removed, hc, ex)
+        if joint:
+            # A via barrel can violate the hole-to-copper clearance even
+            # where both copper lands satisfy their netclass constraints.
+            if hc > (vs - vd)/2:
+                foreign = [g for entries in obst.values() for k, _, _, g in entries
+                           if k in ("pad", "track", "fill", "copper")]
+                if foreign:
+                    ok_v &= ~Rr.near(foreign, hc + vd/2)
+            # Same-net PTH holes remain mechanical obstacles.
+            hole_gap = board.rules.hole_to_hole or 0.
+            holes = [Point(p.x, p.y).buffer(p.drill/2) for f in board.footprints for p in f.pads if p.drill]
+            if holes:
+                ok_v &= ~Rr.near(holes, hole_gap + vd/2)
+        if net in planar:
+            ok_v.fill(False)
         n_nodes = sum(int(mk.sum()) for mk in ok_t.values())
         via_px = len(cu) * math.pi * (vs / 2 + clr) ** 2 / ((min(w.values()) + 2 * clr) * grid)
         K = n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0     # above any path's cost outside the priced area
@@ -571,7 +728,22 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             Kv = K
             K = Kv * (n_nodes * math.sqrt(2) + via_px * len(cu) + 1.0)
         cost = {l: 1.0 + (K if l == info["layer"] else 0.0) * Fm + (Kv * Vm if vic else 0.0) for l in cu}
-        G, offs, idxs, flats = _grid3(ok_t, ok_v, cost, via_px)
+        unit = min(w.values()) + 2 * clr            # the band of one track step: the cost unit (as in via_px)
+        for n, layers in (copper_price or {}).items():
+            if n != net:
+                gap = max(clr, net_clearance(board, n))
+                for l, regions in layers.items():
+                    if l in cost:
+                        for region in regions:
+                            geometry, price = region if isinstance(region, tuple) else \
+                                (region, (w[l] + 2 * gap) / unit)       # the band the lane cuts from that copper
+                            cost[l] += price * Rr.mask(geometry.buffer(clr + w[l] / 2))
+        implicit = None
+        if joint:
+            # the joint search's grid (numba, a dependency): it re-reads ok_v, so each via laid below closes the
+            # hole-to-hole disc around it for the next branch; _grid3's prebuilt graph could not
+            from .wave import grid as implicit
+        G, offs, idxs, flats = (implicit or _grid3)(ok_t, ok_v, cost, via_px)
 
         def nodes(geoms_by_layer):
             ns = []
@@ -588,25 +760,56 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
             f = flats[i][k - offs[i]]
             return i, int(f // Rr.nx), int(f % Rr.nx)
 
-        tree = nodes(pad_start(*pads[0], cu))
-        goals = [(f"{fp.ref}.{p.number}", nodes(pad_start(fp, p, cu))) for fp, p in pads[1:]]
+        tree = nodes(pad_start(*pads[0], cu) if connected is None else connected[net])
+        goals = ([] if connected is not None else
+                 [(f"{fp.ref}.{p.number}", nodes(pad_start(fp, p, cu))) for fp, p in pads[1:]])
         if net not in internal:
-            goals.append(("exit", nodes({l: window.difference(R.buffer(clr + w[l] / 2, join_style=2)) for l in cu})))
+            targets = {l: window.difference(
+                perimeter if perimeter is not None else R.buffer(clr + w[l] / 2, join_style=2)) for l in cu}
+            if copper_limit is not None:
+                # Allow contact from inside the perimeter. External approach
+                # is verified independently on the actual refill.
+                targets = {l: g.union(limit.difference(limit.buffer(-w[l]/2 - 1.5*grid)))
+                           for l, g in targets.items()}
+                # A zero-length path into a pad face has no trace endpoint
+                # for the exported port. Require a real escape edge.
+                sources = start if connected is None else connected[net]
+                for l, face in sources.items():
+                    if l in targets:
+                        targets[l] = targets[l].difference(face.buffer(.0001))
+            goals.append(("exit", nodes(targets)))
+        # Prefer exits facing the external pads. Charge only at the terminal so an
+        # approach preference cannot make an otherwise reachable port infeasible.
+        exit_cost = None
+        if goals and goals[-1][0] == "exit" and (hint := (approach or {}).get(net)):
+            targets = goals[-1][1]
+            if len(targets):
+                exit_cost = _approach_cost(targets, offs, flats, Rr, R.centroid.coords[0], hint)
         tracks, vias = [], []
         while goals and len(tree):
-            dist, pred, _s = dijkstra(G, directed=False, indices=tree, min_only=True, return_predecessors=True)
-            best = None
-            for gi, (name, tg) in enumerate(goals):
-                if len(tg) and np.isfinite(dist[tg]).any():
-                    k = tg[np.argmin(dist[tg])]
-                    # pads before the exit (the exit leaves from the joined tree); among pads the nearest
-                    key = (name == "exit", dist[k])
-                    if best is None or key < best[0]:
-                        best = (key, gi, k)
+            if implicit:
+                best, pred = G(tree, goals, exit_cost)
+            else:
+                # _grid3 emits both directions, so SciPy need not build a second transpose.
+                dist, pred, _s = dijkstra(G, directed=True, indices=tree, min_only=True, return_predecessors=True)
+                best = None
+                for gi, (name, tg) in enumerate(goals):
+                    if len(tg) and np.isfinite(dist[tg]).any():
+                        ranked = dist[tg] + exit_cost if name == "exit" and exit_cost is not None else dist[tg]
+                        k = tg[np.argmin(ranked)]
+                        # pads before the exit (the exit leaves from the joined tree); among pads the nearest
+                        key = (name == "exit", dist[k])
+                        if best is None or key < best[0]:
+                            best = (key, gi, k)
             if best is None:
                 break
             _key, gi, k = best
-            gname = goals.pop(gi)[0]
+            gname, contact = goals.pop(gi)
+            # After a branch touches a terminal, its entire copper face can
+            # launch the next branch. A plated pad also joins the other faces.
+            # Never confer that property on the disconnected exit target set.
+            if joint and gname != "exit":
+                tree = np.union1d(tree, contact)
             path = []
             while k >= 0:
                 path.append(where(int(k)))
@@ -623,7 +826,9 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                 if run and run[0][0] != i:
                     vias.append((net, xy[0], xy[1], vs, vd))
                     rec["vias"] += 1
-                    _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks)
+                    if joint:
+                        ok_v &= ~Rr.near([Point(*xy)], vd + hole_gap)
+                    _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks, exact=joint)
                     run = []
                 run.append((i, xy))
                 if q and path[q - 1][0] == i:
@@ -634,7 +839,7 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
                     if vic and Vm[iy, ix] and Vm[path[q - 1][1], path[q - 1][2]] and not _in_start(start, cu[i], xy):
                         rec["victim_mm"] += step
             if run:
-                _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks)
+                _emit(run, net, cu, w[cu[run[0][0]]], grid, tracks, exact=joint)
         rec["walled"] = [name for name, _tg in goals]
         if rec["walled"]:
             rec["status"] = "walled"
@@ -656,11 +861,19 @@ def channels(board, info, R, fills=None, grid=0.05, internal=(), removed=(), ext
         return recs, tr, vi
 
     recs, tr, vi = run_all(order)
-    bad = [r["net"] for r in recs if r["status"] == "walled"]
-    if bad:                                   # a pad an earlier channel closed in: those nets first
-        recs2, tr2, vi2 = run_all(bad + [n for n in order if n not in bad])
-        if sum(len(r["walled"]) for r in recs2) < sum(len(r["walled"]) for r in recs):
-            recs, tr, vi = recs2, tr2, vi2
+    tried = {tuple(order)}
+    trial = recs
+    for _ in range(5 if connected is not None or joint else 1):
+        bad = [r["net"] for r in trial if r["status"] == "walled"]
+        if not bad:
+            break
+        order = bad + [n for n in order if n not in bad]
+        if tuple(order) in tried:
+            break
+        tried.add(tuple(order))
+        trial, tr2, vi2 = run_all(order)
+        if sum(len(r["walled"]) for r in trial) < sum(len(r["walled"]) for r in recs):
+            recs, tr, vi = trial, tr2, vi2
     out["tracks"], out["vias"], out["nets"] = tr, vi, recs
     return out
 
@@ -671,12 +884,12 @@ def _in_start(start, layer, xy):
     return g is not None and g.contains(Point(xy))
 
 
-def _emit(run, net, cu, w, grid, tracks):
+def _emit(run, net, cu, w, grid, tracks, *, exact=False):
     from shapely.geometry import LineString
     if len(run) < 2:
         return
     line = LineString([xy for _i, xy in run])
-    cs = list(line.simplify(grid * 0.5).coords) if len(run) > 2 else list(line.coords)
+    cs = list(line.simplify(1e-9 if exact else grid * 0.5).coords) if len(run) > 2 else list(line.coords)
     for a, b in zip(cs[:-1], cs[1:]):
         if math.dist(a, b) > 1e-6:
             tracks.append((net, cu[run[0][0]], w, tuple(a), tuple(b)))
@@ -740,11 +953,11 @@ def honoured(board, ch, clearance_of, prefix=None, fills=None):
     return out
 
 
-def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
+def walled(board, fills, info, R, internal=(), grid=0.05, held=None, allow_vip=True):
     """The stage's signal pads that can no longer be connected on `board` as it stands (its real pours in `fills`):
     [dict(net, pad, missing=[pad or "exit"])]. Per net: from its first pad, each other pad of it on a stage member,
     and (unless `internal`) the area beyond the stage region R, must be within reach of a track of the net's class
-    width with its via (reach)."""
+    width with its via (reach); `allow_vip`: the via-in-pad policy (obstacles)."""
     from shapely.ops import unary_union
     from .copper import net_clearance
     sig = signal_pads(board, info, held)
@@ -755,7 +968,7 @@ def walled(board, fills, info, R, internal=(), grid=0.05, held=None):
         w0, vs, vd = _spec(board, net)
         clr = net_clearance(board, net)
         window = R.buffer(clr + max(w0, vs) + 4 * grid, join_style=2).envelope
-        obst = obstacles(board, fills, net, window)
+        obst = obstacles(board, fills, net, window, allow_vip=allow_vip, via_spec=(vs, vd))
         start = pad_start(*pads[0], cu)
         # at its class width, else necked to the board's legal minimum (as the lanes and the router neck at pins)
         wmin = float(getattr(board.rules, "track_min", 0.0) or 0.0) if board.rules else 0.0

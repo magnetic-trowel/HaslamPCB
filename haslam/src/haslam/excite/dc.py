@@ -143,6 +143,15 @@ def _eta(v, what):
     return t if 0 < t[1] <= t[2] <= 1 else None
 
 
+def _reference_input(fn):
+    """Symbols often mark a voltage reference as power_in for ERC.
+    It has no basis for carrying the IC's class load. Its bias is unknown
+    until specified per rail.
+    """
+    return bool(re.fullmatch(r"(?:[A-Z]?VREF(?:[PN]|IN|[+-])?|REFIN)(?:_?\d+)?",
+                             (fn or "").split("/")[0].strip(), re.I))
+
+
 def draws_from(pp, net, rails):
     """Whether an IC or module with pads pp [(number, net, pintype, pinfunction)] takes supply current
     from rail `net`: a pad on it typed power_in or named as a supply (VCC, VDD, 3V3...), or, on a board
@@ -153,6 +162,8 @@ def draws_from(pp, net, rails):
         if nt != net:
             continue
         f = (fn or "").split("/")[0].strip()
+        if _reference_input(f):
+            continue
         if pt == "power_in" or (pt != "power_out" and (SUPPLY_PIN.match(f) or VOLT_PIN.match(f))):
             return True
         if not f and not pt and (net in rails or _unannotated_pin_sem(net) == "supply"):
@@ -323,7 +334,7 @@ def plan(board, brief, bd, P, srcs, intent=None):
         return tok(ref, [n for n, nt, pt, fn in pads.get(ref, []) if nt == net and (sel is None or sel(pt, fn))])
 
     def supply(ref, net):
-        s = on(ref, net, lambda pt, fn: pt == "power_in" or SUPPLY_PIN.match(fn))
+        s = on(ref, net, lambda pt, fn: not _reference_input(fn) and (pt == "power_in" or SUPPLY_PIN.match(fn)))
         return s or on(ref, net)
 
     def volts(net):
@@ -723,6 +734,9 @@ def plan(board, brief, bd, P, srcs, intent=None):
             if port:
                 a = fact_interval(iv, f"facts.parts.{ref}.I_A")[0]
                 pl.notes.append(f"{r}: {ref} ({kind}) is a load by the facts' parts.{ref}.I_A (a stated port)")
+            elif r in by_rail(ref) and kind in ("ic", "module") and any(
+                    nt == r and _reference_input(fn) for _, nt, _, fn in pp):
+                a = fact_interval(by_rail(ref)[r], f"facts.parts.{ref}.I_A_by_rail.{r}")[0]
             elif kind in LOAD_PRIOR:
                 a = LOAD_PRIOR[kind] if supply(ref, r) and draws_from(pp, r, rails) or kind == "oscillator" else 0.0
             else:
@@ -1292,7 +1306,7 @@ def cell_topology(st, nets):
     return CV.topology_of(st["class"], st, vout, vin)[0] or st["class"]
 
 
-def load_currents(pl, cv):
+def load_currents(pl, cv, *, limits=None):
     """Each load's current at one corner: its own parameter, scaled down where a rail on its chain would
     carry more than its feed delivers (a source's rating, a cell's top operating current: it current-limits)."""
     xs = [cv.get(ld["key"], 0.0) for ld in pl.loads]
@@ -1305,6 +1319,11 @@ def load_currents(pl, cv):
                 tot[r] = tot.get(r, 0.0) + a
                 a *= _ratio(pl, r, cv)
     cap = {r: pl.feeds[r].get("rating") or _cell_cap(pl, r, cv) for r in tot}
+    if limits is not None:
+        for rail, demand in tot.items():
+            if cap[rail] and demand > cap[rail] + 1e-9:
+                limits.append(dict(rail=rail, demand_A=demand, available_A=cap[rail],
+                                   feed_kind=pl.feeds[rail]["kind"], factor=cap[rail]/demand))
     out = []
     for ld, x in zip(pl.loads, xs):
         k = 1.0
@@ -1654,7 +1673,7 @@ def element_terminals(pads, elems, inj):
     return {t: a for t, a in out.items() if a}, notes
 
 
-def _nominal_plan(board, intent, brief):
+def _nominal_plan(board, intent, brief, *, thermal_plan=False):
     from haslam.circuit import brief as B
     from haslam.circuit.roles import cells_inverting
     from . import models as M
@@ -1673,7 +1692,24 @@ def _nominal_plan(board, intent, brief):
     for s_ in srcs:
         if s_.kind == "cell":
             cv[s_.name] = {k: getattr(v, "typ", v) for k, v in (P.get(s_.name) or {}).items()}
+    if thermal_plan:
+        for name, values in P.items():
+            if name in cv and isinstance(cv[name], dict):
+                cv[name] = {getattr(v, "name", k): getattr(v, "typ", v) for k, v in values.items()}
+        return bd, pl, cv, P, brief
     return bd, pl, cv
+
+
+def planned_part_heat(board, intent, brief=None):
+    """Typical sustained component dissipation from the evaluator's DC plan before routing."""
+    from .heat import part_heat, sustained_load_corner
+
+    if (intent or {}).get("schema") == "haslam.intent/1":
+        intent = intent.get("facts") or {}
+    bd, pl, cv = _nominal_plan(board, intent, brief)
+    cv = sustained_load_corner(bd, pl, intent, cv)
+    inj = injections(pl, cv, [])
+    return part_heat(bd, pl, cv, cv, inj)
 
 
 def planned_injections(board, intent, brief=None, heat=None, sources=None, per_net=False):

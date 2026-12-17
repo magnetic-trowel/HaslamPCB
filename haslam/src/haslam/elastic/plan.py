@@ -105,6 +105,7 @@ searched again).
 """
 from __future__ import annotations
 
+import os
 import math
 from itertools import chain
 
@@ -906,7 +907,15 @@ def _bonded_groups(design, pins):
     """Pins of one net grouped where the footprint itself joins them: the same pad number repeated on one part,
     copper that overlaps on a shared layer, or a body's own copper of the net (a module's tracks and vias, a
     part-attached ground via and its straps) touching both. Each group needs no band inside it. Above BOND_TREE pins
-    the overlap pairs come from a spatial tree (the same groups, found faster; their order may differ)."""
+    the overlap pairs come from a spatial tree (the same groups, found faster; their order may differ).
+    HASLAM_PHYSICAL_PAD_BONDS=1 requires actual copper even for repeated pin numbers on a held stage module's own
+    pads (other parts keep the pin-number bond)."""
+    # A repeated pin number may describe electrically common silicon
+    # without any path between the lands in the manufactured copper.
+    physical = os.environ.get("HASLAM_PHYSICAL_PAD_BONDS") == "1"
+
+    def staged(bi):
+        return getattr(design.bodies[bi], "stage", None) is not None
     n = len(pins)
     parent = list(range(n))
 
@@ -928,13 +937,13 @@ def _bonded_groups(design, pins):
                 (bi, pi), (bj, pj) = pins[i], pins[j]
                 pa_, pb_ = design.bodies[bi].pads[pi], design.bodies[bj].pads[pj]
                 same_pad = bi == bj and pa_.ref == pb_.ref and pa_.number and pa_.number == pb_.number
-                if same_pad or (lays[i] & lays[j] and shapes[i].intersects(shapes[j])):
+                if (same_pad and not (physical and staged(bi))) or (lays[i] & lays[j] and shapes[i].intersects(shapes[j])):
                     parent[find(i)] = find(j)
     else:
         first = {}
         for i, (bi, pi) in enumerate(pins):
             p = design.bodies[bi].pads[pi]
-            if p.number:
+            if p.number and not (physical and staged(bi)):
                 k = (bi, p.ref, p.number)
                 if k in first:
                     parent[find(i)] = find(first[k])
@@ -1344,6 +1353,14 @@ class _Planner:
                 keys = [bp[1]] + [-(k + 1) for k in metal if L in self.d.pad_layers(b, b.copper[k])]
                 for key in keys:
                     for t, seg in self.meshes[L].entries(bp[0], key):
+                        out.append((int(t + self.g.toff[li]), seg, self._wall_id(seg)))
+            if not out and pad.port == "lane" and os.environ.get("HASLAM_STAGE_LAUNCH") == "1":
+                from .launch import exposed
+                for L in self.d.pad_layers(b, pad):
+                    if L not in self.meshes:
+                        continue
+                    li = self.g.layers.index(L)
+                    for t, seg in exposed(self.d, self.meshes[L], L, bp):
                         out.append((int(t + self.g.toff[li]), seg, self._wall_id(seg)))
             self._ends[bp] = sorted(set(out), key=lambda e: (e[0], e[1]))
         return self._ends[bp]

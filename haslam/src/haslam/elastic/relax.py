@@ -1925,6 +1925,14 @@ def relax(design: Design, plan: Plan | None = None, pushes=(), iters: int = 400,
     _write(design, X, snapped)
     items = _movable_items(design)
     note = ""
+    if (final and getattr(design, "margin_walls", ())
+            and any(kind == "margin" for kind, *_ in items)):
+        from .launch import separate
+        shifts = separate(design)
+        if shifts:
+            X[:len(B), :2] = [(b.x, b.y) for b in B]
+            design.__dict__.setdefault("margin_trials", []).extend(shifts)
+            items = _movable_items(design)
     if final and items:
         best = (_viol_score(items), X.copy())
         wo = 2000.0
@@ -2065,6 +2073,15 @@ def legal(design: Design, margin: float = 0.0) -> list:
                 dp = depth(g, gj)
                 if dp > 1e-9:
                     out.append(("copper", i, j, dp))
+    if walls := getattr(design, "margin_walls", ()):
+        index = getattr(design, "margin_index", None)
+        for i, parts in enumerate(cop):
+            if getattr(B[i], "stage", None) is None:
+                continue        # Margin walls bind the held stage modules only (io.load)
+            for g, _ in parts:
+                for k in index.query(g) if index is not None else range(len(walls)):
+                    if walls[k].intersects(g) and (dp := depth(g, walls[k])) > 1e-9:
+                        out.append(("margin", i, -1, dp))
     region = _region(design)
     if design.outline is not None and not design.outline.is_empty:
         for i, b in enumerate(B):

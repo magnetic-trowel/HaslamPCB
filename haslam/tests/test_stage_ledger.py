@@ -160,3 +160,34 @@ def test_thermal_facts_read_the_bottom_case_resistance_and_psi_from_the_table_ro
     assert psi_jb(rec(13, "RthetaJB, RJE (psiJB 12.4, page 5)")) == 12.4
     assert psi_jb(rec(19.0, "RthetaJB, RTE 16-pin WQFN (psiJB is 19)")) == 19.0
     assert psi_jb(rec(7.5, "RthetaJB, RGZ (VQFN) 48 pin, JEDEC board")) is None
+
+
+def test_stage_ripple_uses_switch_swing_and_keeps_input_for_duty(monkeypatch):
+    from types import SimpleNamespace
+    import pytest
+    from haslam.stage import cells, ledger
+    b = SimpleNamespace(footprints=[SimpleNamespace(uuid="l", value="10uH")])
+    def facts(board, cell, src):
+        return {k: {"value": v} for k, v in dict(V_in_V=5, V_out_V=12, V_V=12,
+                                                  f_sw_Hz=500000, I_out_A=2).items()}
+    monkeypatch.setattr(ledger, "stage_facts", facts)
+    op = cells._operating_point(b, {"class": "boost", "inductor": "l"})
+    assert op["D"] == pytest.approx(7 / 12)
+    assert op["V"] == 12
+    assert op["dI"] == pytest.approx(5 * (7 / 12) / (10e-6 * 500000))
+
+
+def test_open_or_unknown_loop_not_a_zero_cost_candidate():
+    from haslam.stage.cells import loop_quote
+    assert loop_quote(dict(state="open", L_nH=1, R_mohm=1), 1, 1e6) is None
+    assert loop_quote(dict(state="ok", L_nH=1), 1, 1e6) is None
+    assert loop_quote(dict(state="ok", L_nH=1, R_mohm=1), 1, 1e6) > 0
+
+
+def test_inconsistent_boost_voltages_do_not_get_a_ripple(monkeypatch):
+    from types import SimpleNamespace
+    from haslam.stage import cells, ledger
+    b = SimpleNamespace(footprints=[SimpleNamespace(uuid="l", value="10uH")])
+    monkeypatch.setattr(ledger, "stage_facts", lambda *_: {"V_in_V": {"value": 12}, "V_out_V": {"value": 5}})
+    op = cells._operating_point(b, {"class": "boost", "inductor": "l"})
+    assert op["dI"] is None and op["ripple_basis"] == "outside boost region"

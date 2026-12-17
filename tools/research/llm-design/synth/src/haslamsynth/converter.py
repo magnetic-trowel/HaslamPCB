@@ -94,7 +94,7 @@ class Converter:
 
 def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source="", eta=None, f_sw_Hz=None, i_L=None,
               hot_loops=(), near=(), fb=None, v_ref=None, fb_pickup_pct=1.0, abs_max_V=None, tj_max_C=None,
-              fb_rate="2 mW_eq/mV", theta_jb_C_W=None, v_in_transient=None):
+              fb_rate="2 mW_eq/mV", theta_jb_C_W=None, v_in_transient=None, electrical=None, t_i_s=None):
     if topology not in TOPOLOGIES:
         raise DesignError(f"converter {ref}: topology {topology!r}; use one of {sorted(TOPOLOGIES)}")
     if not why:
@@ -107,14 +107,42 @@ def converter(d, ref, topology, *, vin, vout, v_in, v_out, i_out, why, source=""
         if v_in_transient < vi[2]:
             raise DesignError(f"converter {ref}: v_in_transient {v_in_transient:g} V is below the operating v_in max "
                               f"{vi[2]:g} V; give the transient peak, or leave it out")
+    from math import isfinite
+    if f_sw_Hz is not None and (type(f_sw_Hz) not in (int, float) or not isfinite(f_sw_Hz) or f_sw_Hz <= 0):
+        raise DesignError(f"converter {ref}: f_sw_Hz={f_sw_Hz!r}; give one switching frequency in Hz as a positive "
+                          f"number (the datasheet's typical value; a range is not accepted here)")
     cv = Converter(ref, topology, vin, vout, vi, vo, io, il, et, f_sw_Hz, why, source, v_in_transient=v_in_transient)
     k, pl = d.haslam, d.place
+    if t_i_s is not None and (type(t_i_s) not in (int, float) or not isfinite(t_i_s) or t_i_s <= 0):
+        raise DesignError(f"converter {ref}: t_i_s={t_i_s!r}; give the current transition time in seconds as a "
+                          f"positive number, or leave it out")
+    if electrical is not None:
+        if topology != "buck":
+            raise DesignError(f"converter {ref}: electrical= is supported for topology 'buck' only, not {topology!r}")
+        if not f_sw_Hz:
+            raise DesignError(f"converter {ref}: electrical= needs f_sw_Hz (the comparison runs at the switching "
+                              f"frequency)")
+        if not isinstance(electrical, dict):
+            raise DesignError(f"converter {ref}: electrical= expects a dict with keys (source, load, cases, "
+                              f"evidence, assumptions[, limits]), got {type(electrical).__name__}")
+        own = sorted({"cell", "frequency_Hz"} & set(electrical))
+        if own:
+            raise DesignError(f"converter {ref}: electrical keys {own} come from the converter declaration; drop them")
+        try:
+            k.stage_electrical(dict(electrical, cell=f"cell:buck:{ref}", frequency_Hz=float(f_sw_Hz)),
+                               vin=vin, vout=vout)
+        except DesignError:
+            raise
+        except ValueError as exc:
+            raise DesignError(f"converter {ref}: electrical: {exc}") from None
     k.net(vout, vo[1], range_V=(vo[0], vo[2]), source=ref, from_=vin, kind="linear" if topology == "linear" else
           "switching", eta=et, why=why)
     for cls in TOPOLOGIES[topology]:
         # f_sw_Hz on the cell: haslam's every reader (excite params, facts.apply, the router's critical modules)
         # takes cells.<id>.f_sw_Hz, else a 1 MHz class prior
         k.cell(ref, cls, I_A=il, vin=vin, vout=vout, V_V=vo if cls == "boost" else vi, why=why,
+               **({"t_i_s": t_i_s} if t_i_s is not None else {}),
+               **(dict(V_in_V=vi, V_out_V=vo, I_out_A=io) if topology == "buck" else {}),
                **({"f_sw_Hz": float(f_sw_Hz)} if f_sw_Hz else {}))
     for pins in hot_loops:
         pl.hot_loop(list(pins), note=f"{ref} hot loop")

@@ -166,6 +166,10 @@ def search(tmp_path, monkeypatch):
 
     cell = dict(kind="commutation_cell", id="cell:buck:U1")
     monkeypatch.setenv("HASLAMQ_SCRATCH", str(tmp_path / "scratch"))
+    monkeypatch.setattr(S, "CORPUS", tmp_path)
+    project = tmp_path / "boards" / "board"
+    project.mkdir(parents=True)
+    (project / "board.haslam_intent.json").write_text(json.dumps({"knobs": {"stage": {"via_in_pad": "allow"}}}))
     (tmp_path / "scratch").mkdir()
     monkeypatch.setattr(pcbnew_io, "resave", lambda a, b: Path(b).write_text("(kicad_pcb)\n"))
     monkeypatch.setattr(p2_stage, "set_project", lambda *a: None)
@@ -211,3 +215,32 @@ def test_a_cache_it_cannot_write_leaves_the_menu_in_the_work_directory(fake, mon
         assert rep["cache_error"] and rep["root"] == str(fake["tmp"] / "w") and rep["modules"]
     finally:
         ro.chmod(0o755)
+
+
+def test_search_cli_cannot_upgrade_fabrication(search):
+    S, out = search
+    (S.CORPUS / "boards" / "board" / "board.haslam_intent.json").write_text("{}")
+    with pytest.raises(SystemExit) as error:
+        S.main([str(out)] + ARGS)
+    assert error.value.code == 2
+
+
+def test_the_run_holds_stages_unless_a_set_replaces_the_default():
+    from haslam.joint.cli import with_stage_defaults
+    from haslam.joint.stages import STAGE_DEFAULTS
+    on = with_stage_defaults(None)
+    assert _menu_from(on) == "auto" and len(on) == len(STAGE_DEFAULTS)
+    off = with_stage_defaults(["stages.stage_modules=0", "seed=3"])
+    assert _menu_from(off) == "0" and off[-2:] == ["stages.stage_modules=0", "seed=3"]
+    assert "stage_pick_axes=W,displaced" in off            # the other defaults stay
+    from haslam import settings as S
+    S.parse(with_stage_defaults(["stage_pick_axes=W"]))     # every default is a key the settings accept
+
+
+def _menu_from(sets):
+    last = None
+    for kv in sets:
+        k, _, v = kv.partition("=")
+        if k.rsplit(".", 1)[-1] == "stage_modules":
+            last = v
+    return last

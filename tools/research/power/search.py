@@ -211,7 +211,18 @@ def _file_digest(path):
         return None
 
 
-def trial_stage(args):
+def trial_placement(board, cell, info, knobs, fills, facts=None, fixed_poses=None):
+    """Resolve the actual footprint poses before drawing any copper."""
+    from haslam.stage import cells as C
+
+    if fixed_poses is not None:
+        return legalize_poses(board, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
+    return C.poses(board, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
+                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
+                   bootstrap=bool(knobs.get("_escapes")), driven=bool(knobs.get("_driven")))
+
+
+def trial_stage(args, *, placement=None):
     """Phase 1 of a trial in a worker: knobs -> poses -> copper -> DRC -> cell quote (seconds, no full evaluation).
     The items it writes take uuids seeded by the trial's input (the board's bytes, the cell, the knobs, the fixed poses,
     the facts and the target board's bytes), so the same trial gives the same board whatever process runs it."""
@@ -221,10 +232,10 @@ def trial_stage(args):
                      args[7] if len(args) > 7 else None, bool(args[8]) if len(args) > 8 else False,
                      _file_digest(target) if target else None)
     with seeded_uuids(seed):
-        return _trial_stage(args)
+        return _trial_stage(args, placement=placement)
 
 
-def _trial_stage(args):
+def _trial_stage(args, *, placement=None):
     (src, cell, knobs, work, ref_drc) = args[:5]
     fixed_poses = args[5] if len(args) > 5 else None
     ref_drc_path = args[6] if len(args) > 6 else None
@@ -244,13 +255,8 @@ def _trial_stage(args):
         b = load(src)
         info = stage_info(b, cell)
         fills = _fills(src)                     # other nets' pours by their KiCad fill, not their outline
-        if fixed_poses is not None:              # a library stage: its poses, legalized by the stage's own scene
-            poses, notes = legalize_poses(b, cell, info, fixed_poses, fills=fills, margin=knobs.get("margin"))
-        else:
-            poses, notes = C.poses(b, cell, info, {k: knobs[k] for k in C.KNOBS}, fills=fills,
-                                   via_in_pad=knobs.get("_via_in_pad"), facts=facts, margin=knobs.get("margin"),
-                                   bootstrap=bool(knobs.get("_escapes")),    # --escapes: the bootstrap cap by role
-                                   driven=bool(knobs.get("_driven")))   # switches a controller drives: at its pins
+        poses, notes = (placement if placement is not None else
+                        trial_placement(b, cell, info, knobs, fills, facts, fixed_poses))
         rec["unplaced"] = notes["unplaced"]
         if notes["unplaced"]:                    # a member without a legal pose: infeasible, decided before synthesis
             rec["drc_excess"] = 10 * len(notes["unplaced"])
@@ -327,6 +333,7 @@ def _trial_stage(args):
                                   spread_mm=float(knobs.get("spread_mm", 0.0)),
                                   ep_connect=EP_CONNECT[int(knobs.get("ep_connect_i", 0))],
                                   repair=bool(ref_drc_path), reference_drc=ref_drc_path,
+                                  max_repairs=knobs.get("_max_repairs", 5),
                                   via_in_pad=knobs.get("_via_in_pad"),
                                   escapes=knobs.get("_escapes"),      # --escapes: room kept for the signal pads
                                   allow_human_copper=False)  # a new design has no human copper to fall back on
@@ -389,9 +396,8 @@ def _trial_stage(args):
             I, f = ex.get("I") or 1.0, ex.get("f_sw_Hz") or 1e6
             if facts:                            # the quote prices the operating point the evaluator is given
                 op = C._operating_point(bp, cell, facts)
-                I, f = op["I"], op["f"]
-            if r.get("state") == "ok" and r.get("L_nH") is not None:
-                rec["quote_W"] = 0.5 * r["L_nH"] * 1e-9 * I * I * f + I * I * 0.25 * (r.get("R_mohm") or 0) * 1e-3
+                I, f = op["I_switch"] if op["I_switch"] is not None else op["I"], op["f"]
+            rec["quote_W"] = C.loop_quote(r, I, f)
     except Exception as e:  # noqa: BLE001
         rec["error"] = f"{type(e).__name__}: {e}"[:300]
         rec["tb"] = traceback.format_exc()[-800:]
@@ -1185,8 +1191,8 @@ def main(argv=None):
     ap.add_argument("--physical-ranges", action="store_true",
                     help="copper knob ranges from this board's parts: SW width up to the longest SW pad side, ground "
                          "vias from 0 (a loop closed on the stage layer) to as many as fit in the stage region")
-    ap.add_argument("--via-in-pad", default="", choices=("", "warn", "allow", "forbid"),
-                    help="override the design's knobs.stage.via_in_pad (haslam.stage.options)")
+    ap.add_argument("--via-in-pad", default="", choices=("", "allow", "forbid"),
+                    help="restrict via-in-pad or require an explicit design authorization")
     ap.add_argument("--escapes", action="store_true",
                     help="reserve an escape channel for every signal pad of the stage's members before its pours are "
                          "drawn (haslam.stage.escape); a trial with a pad still walled in is not legal")
@@ -1239,7 +1245,11 @@ def main(argv=None):
     with_project(src)
     ref_drc = drc_counts(src, tmp / "ref.drc.json")
     from haslam.stage.options import via_in_pad as _vip
-    vip_mode = a.via_in_pad or _vip(CORPUS / "boards" / a.board / "board.kicad_pcb")
+    vip_mode = _vip(CORPUS / "boards" / a.board / "board.kicad_pcb")
+    if a.via_in_pad == "allow" and vip_mode != "allow":
+        ap.error("via-in-pad requires knobs.stage.via_in_pad=allow in the design intent")
+    if a.via_in_pad == "forbid":
+        vip_mode = "forbid"
     b = load(src)
     cells = [s for s in build(b, facts=False).get("structures") or [] if s.get("kind") == "commutation_cell"]
     if a.cells:

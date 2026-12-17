@@ -118,17 +118,9 @@ class Thermal:
         for l in range(L - 1):
             gap = gaps[l] * 1e-3
             link(idx[l].ravel(), idx[l + 1].ravel(), active.ravel() * (k_fr4 * p * p / gap))
-        for v in m.vias:
-            j, i = m.cell(v.x, v.y)
-            if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
-                continue
-            ls = sorted(v.layers)
-            for la, lb in zip(ls[:-1], ls[1:]):
-                dz = sum(gaps[la:lb]) * 1e-3
-                if dz <= 0:                                   # not two meshed layers apart: no barrel to model
-                    continue
-                link(np.array([idx[la, j, i]]), np.array([idx[lb, j, i]]),
-                     np.array([k_cu * MAT.barrel_area_mm2(v.drill, getattr(v, "plating", T_PLATING) * 1e3) * 1e-6 / dz]))
+        self.gaps, self.k_cu = list(gaps), k_cu
+        for (la, j, i), (lb, _, _), G in self._barrels(m.vias, active):
+            link(np.array([idx[la, j, i]]), np.array([idx[lb, j, i]]), np.array([G]))
         for (la, ja, ia), (lb, jb, ib), G in links:                # relief spokes and other lumped paths
             if 0 <= ja < ny and 0 <= ia < nx and 0 <= jb < ny and 0 <= ib < nx and active[ja, ia] and active[jb, ib]:
                 link(np.array([idx[la, ja, ia]]), np.array([idx[lb, jb, ib]]), np.array([float(G)]))
@@ -161,11 +153,22 @@ class Thermal:
             j, i = np.nonzero(active)
             xy[:n_cells] = np.tile(np.column_stack((i, j)), (L, 1))
             self.perm = OR.nested_dissection(self.A, xy)
-        self.lu = self._factor(self.A)
-        self.nnz = OR.fill(self.lu)
-        budget.charge("em_factor", self.nnz)        # units: nonzeros of the thermal network's LU factor
+        self._lu = self._nnz = None      # factored at the first solve (lu): a copper variant never needs this one
         self.delta = None                # a variant's change (cooling, junction links), solved by CG on this factor
         self.n = n
+
+    @property
+    def lu(self):
+        if self._lu is None:
+            self._lu = self._factor(self.A)
+            self._nnz = OR.fill(self._lu)
+            budget.charge("em_factor", self._nnz)        # units: nonzeros of the thermal network's LU factor
+        return self._lu
+
+    @property
+    def nnz(self):
+        self.lu
+        return self._nnz
 
     def _factor(self, A):
         """A sparse LU of A (this network or a variant of it, the same structure): in the nested-dissection order
@@ -174,11 +177,28 @@ class Thermal:
             return sla.splu(A, permc_spec="MMD_AT_PLUS_A", options=dict(SymmetricMode=True))
         return OR.OrderedLU(A, self.perm, dict(SymmetricMode=True))
 
-    def variant(self, h=None, sinks=None, junctions=None):
+    def _barrels(self, vias, active):
+        """((layer, j, i), (layer, j, i), G W/K) of each via barrel between consecutive meshed layers it joins."""
+        m, (L, ny, nx) = self.m, self.shape
+        for v in vias:
+            j, i = m.cell(v.x, v.y)
+            if not (0 <= j < ny and 0 <= i < nx and active[j, i]):
+                continue
+            ls = sorted(v.layers)
+            for la, lb in zip(ls[:-1], ls[1:]):
+                dz = sum(self.gaps[la:lb]) * 1e-3
+                if dz <= 0:                                   # not two meshed layers apart: no barrel to model
+                    continue
+                yield ((la, j, i), (lb, j, i),
+                       self.k_cu * MAT.barrel_area_mm2(v.drill, getattr(v, "plating", T_PLATING) * 1e3) * 1e-6 / dz)
+
+    def variant(self, h=None, sinks=None, junctions=None, sheet=None, vias=()):
         """The same network with other surface cooling h, other sink conductances (the same sinks' layers and cells,
-        other G) and other junction conductances (junctions: [(G, G_air)] per junction, the same cells): a small
-        symmetric change, so its solves reuse this factorization as the preconditioner of a conjugate-gradient
-        solve (a few iterations) instead of factoring again."""
+        other G), other junction conductances (junctions: [(G, G_air)] per junction, the same cells) and other sheet
+        conductances (sheet: (L, ny, nx) W/K per square, as __init__'s). Cooling and junction changes are small and
+        symmetric, so their solves reuse this factorization as the preconditioner of a conjugate-gradient solve (a few
+        iterations) instead of factoring again. A sheet change or vias (barrels added: objects with x, y, drill,
+        layers, as the mesh's vias; their pads' copper goes in sheet) are factored once, in this factor's ordering."""
         v = object.__new__(Thermal)
         v.__dict__.update(self.__dict__)
         d = np.zeros_like(self.diag)
@@ -202,12 +222,50 @@ class Thermal:
                 cols += [cs, np.full(len(cs), node)]
                 vals += [np.full(len(cs), -g)] * 2
             jn[k] = (cells, float(G1), float(Ga1))
+        geometry = bool(vias)
+        if sheet is not None:
+            g1 = np.asarray(sheet, float)
+            g1 = np.where(self.substrate, g1, 0.0)
+            changed = g1 != self.g
+            geometry |= bool(changed.any())
+            if changed.any():
+                idx = self.idx
+                for (sa, sb) in ((np.s_[:, :, :-1], np.s_[:, :, 1:]), (np.s_[:, :-1, :], np.s_[:, 1:, :])):
+                    near = changed[sa] | changed[sb]
+                    with np.errstate(divide="ignore"):
+                        G0 = 2.0 / (1.0 / self.g[sa][near] + 1.0 / self.g[sb][near])
+                        G1 = 2.0 / (1.0 / g1[sa][near] + 1.0 / g1[sb][near])
+                    a, b, dG = idx[sa][near], idx[sb][near], G1 - G0
+                    keep = (dG != 0) & (a >= 0) & (b >= 0)
+                    a, b, dG = a[keep], b[keep], dG[keep]
+                    np.add.at(d, a, dG), np.add.at(d, b, dG)
+                    rows += [a, b]
+                    cols += [b, a]
+                    vals += [-dG, -dG]
+            v.g = g1
+        for (la, j, i), (lb, _, _), G in self._barrels(vias, self.substrate):
+            a, b = self.idx[la, j, i], self.idx[lb, j, i]
+            d[a] += G
+            d[b] += G
+            rows += [np.array([a]), np.array([b])]
+            cols += [np.array([b]), np.array([a])]
+            vals += [np.array([-G]), np.array([-G])]
         v.sinks, v.h, v.junctions = new, (h if h is not None else self.h), jn
         D = sp.diags(d)
         if rows:
             D = D + sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=self.A.shape)
         v.delta = D if (np.any(d) or rows) else None
         v.Av = (self.A + D).tocsr() if v.delta is not None else None
+        if v.delta is not None and geometry:
+            # added copper or barrels change conductance by orders of magnitude over many cells: CG on the base factor
+            # then needs tens of iterations per solve, and the electro-thermal loop solves several times, so the
+            # variant has a factor of its own (measured on a stage synthesis: 107 s a probe with CG, 55 s factored),
+            # made at its first solve; the base is never factored for it (two factors at once outgrew memory)
+            v.A, v.diag = v.Av.tocsc(), self.diag + d
+            v._lu = v._nnz = None
+            v.delta = v.Av = None
+        elif v.delta is not None:
+            v._lu, v._nnz = self.lu, self._nnz          # shared: CG on the base factor
         return v
 
     def solve_shifted(self, rhs_cells, rhs_j=None, d_cells=None, d_j=None):
