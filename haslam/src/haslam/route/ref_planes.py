@@ -70,7 +70,7 @@ DEFAULTS = dict(
     inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
                              # an outer layer), "one" (only the one next to the outer layer with the most pads), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
-    stitch=True,             # test switch: stitching vias (islands, cavity lattice)
+    stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
 
 
@@ -362,7 +362,7 @@ def plan(board_path, opts=None, log=print):
             for uid, s in zone_chunks(net, layer, polys, prm):
                 zones.append((uid, s, layer))
             rep["zones"].append(dict(layer=layer, pieces=len(polys), **prm))
-    if not o.get("stitch"):
+    if not o.get("stitch_fills"):
         return zones, [], rep
     # the fills as KiCad makes them with every planned pour and island kept (island_removal_mode 1), to see the islands
     with tempfile.TemporaryDirectory(prefix="haslam-ref-") as d:
