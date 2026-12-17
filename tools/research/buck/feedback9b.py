@@ -50,7 +50,7 @@ def inspect(path,parts,stack):
     return len(drc['violations'])
 
 
-def extract(path,d,span,*,band=BAND,solver=reduce):
+def extract(path,d,span,*,band=BAND,solver=reduce,refinement=None):
     # Discrete bridge uses representative source and drain contacts.
     vin,gnd,sw = ('U1.3','U1.4','U1.5') if d.integrated else ('Q1.9','Q2.1','Q2.9')
     feed = [('J1.1',vin),(gnd,'J1.2')]
@@ -62,9 +62,18 @@ def extract(path,d,span,*,band=BAND,solver=reduce):
         drives.append([(j+'.1',k+'.1'),(k+'.2',j+'.2')])
     drives.append([(sw,'L1.1'),('L1.2','J2.1'),('J2.2',gnd)])
     mesh,_ = geometry(path,(),(),drives=drives,span=span)
-    mesh = condition(mesh)
-    assembly = extrude(mesh,drives,1,band=band,eps_r=4.2,grant=4<<30,assembly=True)
-    field = solver(*assembly[0]).ports
+    diagnostics = {}
+    if refinement is None:
+        mesh = condition(mesh)
+        assembly = extrude(mesh,drives,1,band=band,eps_r=4.2,grant=4<<30,assembly=True)
+        field = solver(*assembly[0]).ports
+    else:
+        from amr10 import adaptive
+        if solver is not reduce:
+            raise ValueError('adaptive refinement selects its own solver')
+        result = adaptive(mesh,drives,band=band,eps_r=4.2,grant=4<<30,**refinement)
+        field = result.field.ports
+        diagnostics['refinement'] = dict(status=result.status,history=result.history)
     refs = REFS+d.bank[d.inputs+2:]
     size = len(refs)+3
     indices = np.array([0,*[2+refs.index(k) for k in d.bank],size-1])
@@ -72,7 +81,7 @@ def extract(path,d,span,*,band=BAND,solver=reduce):
         result = np.zeros((size,size))
         result[np.ix_(indices,indices)] = z
         return result
-    return dict(R_ohm=expand(field.R),L_H=expand(field.L),routing=(indices,field))
+    return dict(R_ohm=expand(field.R),L_H=expand(field.L),routing=(indices,field),**diagnostics)
 
 
 def feedback(folder,path,stack,span=1.6):

@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M10 joint search](#m10-joint-search) compares discrete layouts with continuous returns and separately modeled capacitor banks. Ripple is a tradeoff. The brief specifies no ripple ceiling. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M10 adaptive current mesh](#m10-adaptive-current-mesh) compares geometry-driven field refinement across five routing families. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1751,6 +1751,47 @@ python -m unittest test_paths10
 ```
 
 **Open work.** Replace sampled stitch locations with continuous optimization where needed, negotiate conflicting return domains, support multilayer transitions and pours with interior cutouts, and refine meshes near contacts and narrow branches. A blocked search is not proof of infeasibility. The current adapter assumes unique front SMD terminals, straight stitch launches and through vias. Keep placement priors in fixtures. No host integration.
+
+### M10 adaptive current mesh
+
+**Decision.** Use local refinement as an opt-in screening step and independently remesh contenders before reporting tradeoffs. On the [200-layout control](buck-m10-adaptive.csv) this recovered all 25 reference front IDs after rechecking 62 layouts. Screening alone missed point-10-1 and included filter-14-1. These are numerical comparisons within the single-depth field model. The 0.7 mm reference is a comparison mesh, not physical truth.
+
+**Algorithm.** [amr10.py](../../../tools/research/buck/amr10.py) solves the sparse resistive saddle-point problem for every port before spending work on dense magnetic interactions. From edge flux and triangle geometry it estimates four contributions per face.
+
+- Joule loss adjacent to contact boundaries and on via walls.
+- Current in slender triangles, using the longest edge relative to its altitude as a local proxy for narrow branches.
+- Local Joule loss throughout the board.
+- Tangential sheet-current jumps across shared edges.
+
+Normalize each contribution per excitation so strong ports cannot mask weak ones. Rank by the largest normalized contribution times diameter. Bisect the longest marked edges and conform their neighbors, including barrel seams. The default per-pass growth budget is 18% of the current face count. A conservative allowance for neighboring splits limited actual mean growth to 8.0%. Further passes recover complex currents at each supplied frequency, re-mark and reuse unchanged magnetic interaction blocks. The optional relative stopping criterion requires two consecutive small changes in both resistive and reactive matrices. A budget stop provides a usable estimate with no assertion of convergence. Even stability is not an error bound.
+
+The [board adapter](../../../tools/research/buck/feedback9b.py) accepts a refinement dictionary with frequencies in Hz, levels, face_limit, fraction and optional rtol. The adaptive path owns its cycle-space solver and returns refinement history. The prior fixed-mesh solver remains available. In a separate smoke test the automatically routed discrete buck grew from 1,759 to 1,920 faces on one pass.
+
+**Validation.** Use the same saved copper, contact inset and frequencies as the automatic-return experiment. Compare a single sparse-guided pass from a 1 mm mesh with a fresh 0.7 mm triangulation solved by dense QR. Use the maximum relative impedance matrix error across frequency for each layout. The 1 mm baseline had median / p95 / maximum differences of 1.07 / 3.21 / 8.49 percent. Adaptive differences were 1.02 / 2.53 / 5.25 percent. Only 98 of 200 layouts moved closer individually. The benefit was concentrated in the tail.
+
+| Topology | Median / p95 error (%) | Raw overlap | Rechecked | Final overlap |
+| --- | ---: | ---: | ---: | ---: |
+| Point to point | 0.90 / 1.94 | 3/4 | 8 | 4/4 |
+| Series and shunt | 1.63 / 5.07 | 6/6 | 20 | 6/6 |
+| Multidrop | 1.14 / 2.35 | 8/8 | 13 | 8/8 |
+| Separate returns | 0.88 / 1.53 | 4/4 | 16 | 4/4 |
+| Angled exclusion | 0.94 / 1.61 | 3/3 | 5 | 3/3 |
+
+All 100 maximum self-resistance, 100 maximum self-inductance and 60 nonzero maximum mutual-inductance changes at 10 MHz had the correct sign on paired corridor widths. This includes the four previously reversed mutual comparisons. Replay the first two adaptive Pareto layers per topology against all independent reference scores using the previous four axes. No scalar performance limits. This sample does not guarantee recall on unseen layouts.
+
+**Convergence.** [Seven targeted controls](buck-m10-sensitivity.csv) include the six earlier mesh outliers and the newly missed point-to-point layout. Rebuild each at 0.5 mm and independently solve with QR. Three nested adaptive passes moved closer to that reference than one pass in five cases. The maximum difference after three passes was 2.29%. Filter-15-1 moved from 2.10% to 2.29% despite just 0.245% change on the last pass. Separate returns also ended slightly farther from the reference. Uncached QR on each final adaptive mesh agreed within 5.6 × 10⁻¹⁵ relative error. This isolates mesh sensitivity from solver and cache discrepancies. Investigate independent remeshing at constrictions, stronger error estimators for contacts, and sensitivity to contact size and through-thickness resolution.
+
+**Speed.** [Ten serial comparisons](../../../tools/research/buck/checkamr10.py) used both widths of the first placement in each family, reversing order between widths. Board read through extraction and sweep took 3.61 s for the base cycle solver, 4.15 s adaptive and 12.35 s for the finer QR reference. Adaptive cost 15% more than the base and was 2.97× faster than the finer solve, winning 10/10. An earlier two-way run took 5.65 and 17.60 s respectively. Concurrent study sums were 222.8 adaptive worker-seconds plus 164.6 for the retained controls versus 553.9 for the exhaustive 0.7 mm solves. This is a replayed work estimate with varying contention. It excludes routing and KiCad.
+
+**Reproduction.** Start with the prior RUN containing the 200 hashed boards and 1 mm reference files. Use one BLAS thread. The first command evaluates all adaptive candidates. For a selective run append `adaptive 2` to the 0.7 mm command. The complete audit requires all references.
+
+```sh
+python studyamr10.py RUN 1 1 2
+python refineloops10.py RUN 20 0.7
+python auditamr10.py RUN
+python checkamr10.py RUN
+python -m unittest test_amr10
+```
 
 ## M11–M12. Autonomous design
 

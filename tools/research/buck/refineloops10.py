@@ -8,10 +8,10 @@ from auditloops10 import read,metrics
 from pareto10 import shortlist
 
 
-def select(rows,layers):
+def select(rows,layers,method='screen'):
     result = set()
     for kind in {k.split('-')[0] for k in rows}:
-        v = {k:metrics(r,'screen') for k,r in rows.items() if k.startswith(kind+'-')}
+        v = {k:metrics(r,method) for k,r in rows.items() if k.startswith(kind+'-')}
         result.update(shortlist(v,layers))
     return result
 
@@ -36,6 +36,15 @@ if __name__=='__main__':
     out = Path(sys.argv[1])
     rows = read(out,int(sys.argv[2]))
     mode = sys.argv[4:] or ['full']
-    selected = select(rows,int(mode[0])) if mode[0].isdigit() else rows
+    if mode[0]=='adaptive':
+        import json
+        for key,row in rows.items():
+            result = json.loads((out/(key+'.1.1.amr')).read_text())
+            if row['sha']!=result['sha']:
+                raise ValueError('stale adaptive screen')
+            row['amr'] = result
+        selected = select(rows,int(mode[1]),'amr')
+    else:
+        selected = select(rows,int(mode[0])) if mode[0].isdigit() else rows
     with ProcessPoolExecutor(2) as pool:
         list(pool.map(refine,[(out,k,float(sys.argv[3]),*mode) for k in sorted(selected)]))
