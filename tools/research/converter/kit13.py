@@ -47,7 +47,8 @@ def references(lib):
 
 
 def header(brief,context):
-    return dict(brief=brief,context=context,contract=digest(manifest()),catalog=digest(library()),
+    from catalog13 import lookup
+    return dict(evidence=digest(lookup(detail=True)),brief=brief,context=context,contract=digest(manifest()),catalog=digest(library()),
                 response_schema=digest(packet_schema()))
 
 
@@ -69,6 +70,8 @@ def create(brief,out,context=None):
     save(out/'response.schema.json',packet_schema())
     save(out/'manifest.json',schema)
     save(out/'library.json',lib)
+    from catalog13 import lookup
+    save(out/'catalog.json',lookup(detail=True))
     for key in FILES:
         save(out/(key+'.json'),req if key=='request' else {})
     save(out/'templates.json',dict(
@@ -97,7 +100,7 @@ def create(brief,out,context=None):
         '# Complete this packet offline\n\nRead project.json, manifest.json and library.json first. '
         'See response.schema.json for the wire format. Copy applicable templates into the five response files. Use the exact field names in '
         'manifest.json and include all inherited fields. Preserve request.id and brief. '
-        'example.json shows how to reference frozen fixtures only. Never run submitted code. '
+        'Optional catalog.json has research leads, limits and exact packet snippets. Recheck sources or supply your own evidence. Merge only chosen packet entries into parts and applications. Vendor records never set board constraints. example.json shows how to reference frozen fixtures only. Never run submitted code. '
         'Use python converter.py check JOB for all diagnostics.\n\n'+guide,encoding='utf8')
     return dict(id=req['id'],fields=len(schema['fields']),fixtures=list(lib['fixtures']))
 

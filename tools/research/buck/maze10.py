@@ -7,7 +7,7 @@ import numpy as np
 from numba import njit
 from circuit9 import board
 from escape10 import fanout
-from catalog9b import records,STACKS
+from catalog9b import nets_for,STACKS
 
 # Board interior is x=11..69, y=11..59. Distances in tenths of a mm.
 POWER = ('VIN','GND','SW','OUT')
@@ -70,7 +70,7 @@ def decode(index):
 
 def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None):
     rng = Random(seed)
-    nets = records(parts)['nets']
+    nets = nets_for(parts)
     codes = {k:i for i,k in enumerate(sorted(nets),1)}
     obstacles,tracks,vias = [],[],[]
     pads = {k:[] for k in nets}
@@ -197,7 +197,7 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
 
 
 def render(parts,pos,stack,tracks,vias,*,header=None):
-    head = board(parts,records(parts)['nets'],positions=pos,header=header,**STACKS[stack])
+    head = board(parts,nets_for(parts),positions=pos,header=header,**STACKS[stack])
     lines = [head.rstrip()[:-1].replace('F.SilkS','F.Fab')]
     for x,y,u,v,z,n,w in tracks:
         layer = ('F.Cu','B.Cu')[z]

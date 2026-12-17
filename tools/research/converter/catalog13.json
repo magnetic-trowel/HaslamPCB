@@ -1,0 +1,1296 @@
+{
+ "schema": "haslam.reviewed/1",
+ "controllers": {
+  "integrated": {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS62933DRLR",
+   "package": "DRL0008A",
+   "label": "TPS62933",
+   "family": "integrated",
+   "pinout": {
+    "RT": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6",
+    "SS": "7",
+    "FB": "8"
+   },
+   "lands_mm": [
+    [
+     1,
+     -0.74,
+     -0.75,
+     0.67,
+     0.3
+    ],
+    [
+     2,
+     -0.74,
+     -0.25,
+     0.67,
+     0.3
+    ],
+    [
+     3,
+     -0.74,
+     0.25,
+     0.67,
+     0.3
+    ],
+    [
+     4,
+     -0.74,
+     0.75,
+     0.67,
+     0.3
+    ],
+    [
+     8,
+     0.74,
+     -0.75,
+     0.67,
+     0.3
+    ],
+    [
+     7,
+     0.74,
+     -0.25,
+     0.67,
+     0.3
+    ],
+    [
+     6,
+     0.74,
+     0.25,
+     0.67,
+     0.3
+    ],
+    [
+     5,
+     0.74,
+     0.75,
+     0.67,
+     0.3
+    ]
+   ],
+   "source": "https://www.ti.com/lit/ds/symlink/tps62932.pdf",
+   "revision": "SLUSEA4D",
+   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum",
+   "recommended_V": [
+    3.8,
+    30
+   ],
+   "absolute_max_V": 32,
+   "clock_kHz": [
+    450,
+    500,
+    550
+   ],
+   "feedback_V": [
+    0.784,
+    0.8,
+    0.816
+   ],
+   "uncertainty": {
+    "clock_kHz": "range",
+    "feedback_V": "range",
+    "recommended_V": "operating limits",
+    "absolute_max_V": "stress only",
+    "rated_A": "continuous rating",
+    "high_min_A": "minimum",
+    "low_min_A": "minimum",
+    "channels_mohm": "typical 25 C, 5 V drive",
+    "pulse_ns": "typical",
+    "output_V": "recommended",
+    "en_V": "maximum rising threshold through recommended maximum",
+    "ss_min_nF": "minimum",
+    "en_pullup_uA": "Typical sum of initial and hysteresis currents after enabling",
+    "soft_start_uA": "charge current range",
+    "min_effective_uF": "M12 inherited application screen, no stability guarantee",
+    "min_nominal_ripple_A": "10.2.2.7 rule of thumb"
+   },
+   "losses": {
+    "U1": [
+     "bias",
+     "drive",
+     "bridge",
+     "transition"
+    ],
+    "PCB": [
+     "copper"
+    ],
+    "L1": [
+     "winding",
+     "core"
+    ],
+    "bank": [
+     "ESR"
+    ]
+   },
+   "rated_A": 3,
+   "high_min_A": 4.2,
+   "low_min_A": 2.9,
+   "channels_mohm": [
+    76,
+    32
+   ],
+   "pulse_ns": [
+    70,
+    140
+   ],
+   "output_V": [
+    0.8,
+    22
+   ],
+   "en_V": [
+    1.28,
+    5.5
+   ],
+   "ss_min_nF": 6.8,
+   "support": {
+    "domain": {
+     "topology": "single_nonisolated_synchronous_buck",
+     "vin_V": [
+      11,
+      15
+     ],
+     "vout_nominal_V": 3.32,
+     "power_out_W": 5
+    },
+    "ambient_C": 25,
+    "load": "steady full load CCM",
+    "frequencies": "clock_kHz window only",
+    "package": "M9b staging lands only"
+   },
+   "unresolved": [
+    "No qualified loop or transient prediction",
+    "No validated total loss or junction temperature bounds"
+   ],
+   "en_pullup_uA": 2.1,
+   "soft_start_uA": [
+    4.5,
+    5.5,
+    6.5
+   ],
+   "min_effective_uF": 15,
+   "min_nominal_ripple_A": 0.3
+  },
+  "discrete": {
+   "manufacturer": "Texas Instruments",
+   "mpn": "LM27402MH/NOPB",
+   "package": "PWP0016A",
+   "label": "LM27402",
+   "family": "discrete",
+   "pinout": {
+    "CSP": "1",
+    "CSN": "2",
+    "SS": "3",
+    "FB": "4",
+    "COMP": "5",
+    "FADJ": "6",
+    "SYNC": "7",
+    "EN": "8",
+    "PGOOD": "9",
+    "VIN": "10",
+    "GND": "11",
+    "VDD": "12",
+    "LG": "13",
+    "SW": "14",
+    "HG": "15",
+    "CBOOT": "16",
+    "EP": "17"
+   },
+   "lands_mm": [
+    [
+     1,
+     -2.9,
+     -2.275,
+     1.5,
+     0.45
+    ],
+    [
+     2,
+     -2.9,
+     -1.625,
+     1.5,
+     0.45
+    ],
+    [
+     3,
+     -2.9,
+     -0.9750000000000001,
+     1.5,
+     0.45
+    ],
+    [
+     4,
+     -2.9,
+     -0.325,
+     1.5,
+     0.45
+    ],
+    [
+     5,
+     -2.9,
+     0.325,
+     1.5,
+     0.45
+    ],
+    [
+     6,
+     -2.9,
+     0.9750000000000001,
+     1.5,
+     0.45
+    ],
+    [
+     7,
+     -2.9,
+     1.625,
+     1.5,
+     0.45
+    ],
+    [
+     8,
+     -2.9,
+     2.275,
+     1.5,
+     0.45
+    ],
+    [
+     16,
+     2.9,
+     -2.275,
+     1.5,
+     0.45
+    ],
+    [
+     15,
+     2.9,
+     -1.625,
+     1.5,
+     0.45
+    ],
+    [
+     14,
+     2.9,
+     -0.9750000000000001,
+     1.5,
+     0.45
+    ],
+    [
+     13,
+     2.9,
+     -0.325,
+     1.5,
+     0.45
+    ],
+    [
+     12,
+     2.9,
+     0.325,
+     1.5,
+     0.45
+    ],
+    [
+     11,
+     2.9,
+     0.9750000000000001,
+     1.5,
+     0.45
+    ],
+    [
+     10,
+     2.9,
+     1.625,
+     1.5,
+     0.45
+    ],
+    [
+     9,
+     2.9,
+     2.275,
+     1.5,
+     0.45
+    ],
+    [
+     17,
+     0,
+     0,
+     3.3,
+     3.3
+    ]
+   ],
+   "source": "https://www.ti.com/lit/ds/symlink/lm27402.pdf",
+   "revision": "SNVS615K",
+   "locator": "6.1, 6.3 and 6.5, ordering addendum. M9b fixture for circuit and sensitivity assumptions",
+   "recommended_V": [
+    3,
+    20
+   ],
+   "absolute_max_V": 22,
+   "clock_kHz": [
+    400,
+    500,
+    600
+   ],
+   "feedback_V": [
+    0.594,
+    0.6,
+    0.606
+   ],
+   "uncertainty": {
+    "clock_kHz": "500 typical at 20 kohm. Adjacent limits have a conflicting RFADJ label, use endpoints for sensitivity only.",
+    "feedback_V": "range",
+    "recommended_V": "operating limits",
+    "absolute_max_V": "stress only",
+    "en_V": "Maximum rising threshold through minimum running VDD. Power sequencing unresolved.",
+    "uvlo_max_V": "rising limit",
+    "vdd_V": "range at 25 mA",
+    "en_pullup_uA": "typical only"
+   },
+   "losses": {
+    "U1": [
+     "bias",
+     "drive"
+    ],
+    "PCB": [
+     "copper"
+    ],
+    "L1": [
+     "winding",
+     "core"
+    ],
+    "bank": [
+     "ESR"
+    ],
+    "Q1/Q2": [
+     "bridge",
+     "transition"
+    ]
+   },
+   "support": {
+    "domain": {
+     "topology": "single_nonisolated_synchronous_buck",
+     "vin_V": [
+      11,
+      15
+     ],
+     "vout_nominal_V": 3.32,
+     "power_out_W": 5
+    },
+    "ambient_C": 25,
+    "load": "steady full load CCM",
+    "frequencies": "clock_kHz window only",
+    "package": "M9b staging lands only"
+   },
+   "unresolved": [
+    "Averaged loop model only",
+    "No validated total loss or junction temperature bounds",
+    "RFADJ label conflict in 6.5 precludes oscillator guarantee"
+   ],
+   "en_V": [
+    1.24,
+    4
+   ],
+   "uvlo_max_V": 2.99,
+   "vdd_V": [
+    4,
+    4.5,
+    5
+   ],
+   "en_pullup_uA": 2
+  },
+  "compact": {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS62932DRLR",
+   "package": "DRL0008A",
+   "label": "TPS62932",
+   "family": "integrated",
+   "pinout": {
+    "RT": "1",
+    "EN": "2",
+    "VIN": "3",
+    "GND": "4",
+    "SW": "5",
+    "BST": "6",
+    "SS": "7",
+    "FB": "8"
+   },
+   "lands_mm": [
+    [
+     1,
+     -0.74,
+     -0.75,
+     0.67,
+     0.3
+    ],
+    [
+     2,
+     -0.74,
+     -0.25,
+     0.67,
+     0.3
+    ],
+    [
+     3,
+     -0.74,
+     0.25,
+     0.67,
+     0.3
+    ],
+    [
+     4,
+     -0.74,
+     0.75,
+     0.67,
+     0.3
+    ],
+    [
+     8,
+     0.74,
+     -0.75,
+     0.67,
+     0.3
+    ],
+    [
+     7,
+     0.74,
+     -0.25,
+     0.67,
+     0.3
+    ],
+    [
+     6,
+     0.74,
+     0.25,
+     0.67,
+     0.3
+    ],
+    [
+     5,
+     0.74,
+     0.75,
+     0.67,
+     0.3
+    ]
+   ],
+   "source": "https://www.ti.com/lit/ds/symlink/tps62932.pdf",
+   "revision": "SLUSEA4D",
+   "locator": "Tables 7-1, 8.1, 8.3, 8.5 and ordering addendum",
+   "recommended_V": [
+    3.8,
+    30
+   ],
+   "absolute_max_V": 32,
+   "clock_kHz": [
+    450,
+    500,
+    550
+   ],
+   "feedback_V": [
+    0.784,
+    0.8,
+    0.816
+   ],
+   "uncertainty": {
+    "clock_kHz": "range",
+    "feedback_V": "range",
+    "recommended_V": "operating limits",
+    "absolute_max_V": "stress only",
+    "rated_A": "continuous rating",
+    "high_min_A": "minimum",
+    "low_min_A": "minimum",
+    "channels_mohm": "typical 25 C, 5 V drive",
+    "pulse_ns": "typical",
+    "output_V": "recommended",
+    "en_V": "maximum rising threshold through recommended maximum",
+    "ss_min_nF": "minimum",
+    "en_pullup_uA": "Typical sum of initial and hysteresis currents after enabling",
+    "soft_start_uA": "charge current range"
+   },
+   "losses": {
+    "U1": [
+     "bias",
+     "drive",
+     "bridge",
+     "transition"
+    ],
+    "PCB": [
+     "copper"
+    ],
+    "L1": [
+     "winding",
+     "core"
+    ],
+    "bank": [
+     "ESR"
+    ]
+   },
+   "rated_A": 2,
+   "high_min_A": 2.8,
+   "low_min_A": 2,
+   "channels_mohm": [
+    76,
+    32
+   ],
+   "pulse_ns": [
+    70,
+    140
+   ],
+   "output_V": [
+    0.8,
+    22
+   ],
+   "en_V": [
+    1.28,
+    5.5
+   ],
+   "ss_min_nF": 6.8,
+   "spice": {
+    "source": "https://www.ti.com/lit/zip/slum808",
+    "revision": "1.00",
+    "sha256": "0327e62f9af981a8cccf7352908ae37470bea5ce34893dddd9e963b6582314ed",
+    "subckt": "TPS62932_TRANS",
+    "pins": [
+     "BST",
+     "EN",
+     "FB",
+     "GND",
+     "RT",
+     "SS",
+     "SW",
+     "VIN"
+    ]
+   },
+   "support": {
+    "domain": {
+     "topology": "single_nonisolated_synchronous_buck",
+     "vin_V": [
+      11,
+      15
+     ],
+     "vout_nominal_V": 3.32,
+     "power_out_W": 5
+    },
+    "ambient_C": 25,
+    "load": "steady full load CCM",
+    "frequencies": "clock_kHz window only",
+    "package": "M9b staging lands only"
+   },
+   "unresolved": [
+    "No qualified loop or transient prediction",
+    "No validated total loss or junction temperature bounds",
+    "Do not inherit the higher current part’s application table or minimum output capacitance check"
+   ],
+   "en_pullup_uA": 2.1,
+   "soft_start_uA": [
+    4.5,
+    5.5,
+    6.5
+   ]
+  }
+ },
+ "networks": {
+  "integrated": {
+   "functions": {
+    "RT": "",
+    "EN": "EN",
+    "VIN": "VIN",
+    "GND": "GND",
+    "SW": "SW",
+    "BST": "BOOT",
+    "SS": "SS",
+    "FB": "FB"
+   },
+   "terminals": {
+    "L1": {
+     "1": "SW",
+     "2": "OUT"
+    },
+    "C1": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C2": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C3": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C4": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C6": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "C7": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "J1": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "J2": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "R1": {
+     "1": "OUT",
+     "2": "DIV"
+    },
+    "R2": {
+     "1": "DIV",
+     "2": "FB"
+    },
+    "R3": {
+     "1": "FB",
+     "2": "GND"
+    },
+    "R7": {
+     "1": "VIN",
+     "2": "EN"
+    },
+    "R8": {
+     "1": "EN",
+     "2": "GND"
+    },
+    "C5": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C13": {
+     "1": "BOOT",
+     "2": "SW"
+    },
+    "C14": {
+     "1": "SS",
+     "2": "GND"
+    }
+   },
+   "values": {
+    "L1": "5.6uH",
+    "C1": "10uF",
+    "C2": "10uF",
+    "C3": "10uF",
+    "C4": "10uF",
+    "C6": "22uF",
+    "C7": "22uF",
+    "J1": "INPUT",
+    "J2": "OUTPUT",
+    "R1": "60200R",
+    "R2": "2800R",
+    "R3": "20000R",
+    "R7": "100000R",
+    "R8": "18000R",
+    "C5": "100nF",
+    "C13": "100nF",
+    "C14": "33nF"
+   },
+   "choice": {
+    "stage": "integrated",
+    "clock": 500,
+    "choke": "562",
+    "inputs": 4,
+    "outputs": 2,
+    "scale": 2,
+    "series": 0,
+    "shunt": 0,
+    "sense": "internal"
+   },
+   "switches": [
+    [
+     "VIN",
+     "SW",
+     "U1"
+    ],
+    [
+     "SW",
+     "GND",
+     "U1"
+    ]
+   ],
+   "feedback": [
+    "OUT",
+    "GND"
+   ],
+   "sense": [],
+   "options": {
+    "oscillator": "RT open",
+    "bootstrap": "internal"
+   }
+  },
+  "discrete": {
+   "functions": {
+    "CSP": "CSP",
+    "CSN": "CSN",
+    "SS": "SS",
+    "FB": "FB",
+    "COMP": "COMP",
+    "FADJ": "FADJ",
+    "SYNC": "GND",
+    "EN": "EN",
+    "PGOOD": "PGOOD",
+    "VIN": "BIAS",
+    "GND": "GND",
+    "VDD": "VDD",
+    "LG": "LG",
+    "SW": "SW",
+    "HG": "HG",
+    "CBOOT": "BOOT",
+    "EP": "GND"
+   },
+   "terminals": {
+    "Q1": {
+     "1": "SW",
+     "2": "SW",
+     "3": "SW",
+     "4": "HG",
+     "5": "VIN",
+     "6": "VIN",
+     "7": "VIN",
+     "8": "VIN",
+     "9": "VIN"
+    },
+    "Q2": {
+     "1": "GND",
+     "2": "GND",
+     "3": "GND",
+     "4": "LG",
+     "5": "SW",
+     "6": "SW",
+     "7": "SW",
+     "8": "SW",
+     "9": "SW"
+    },
+    "L1": {
+     "1": "SW",
+     "2": "OUT"
+    },
+    "C1": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C2": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C3": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C4": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "C6": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "C7": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "J1": {
+     "1": "VIN",
+     "2": "GND"
+    },
+    "J2": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "D1": {
+     "1": "BOOT",
+     "2": "VDD"
+    },
+    "R1": {
+     "1": "OUT",
+     "2": "FB"
+    },
+    "R2": {
+     "1": "FB",
+     "2": "GND"
+    },
+    "R3": {
+     "1": "OUT",
+     "2": "LEAD"
+    },
+    "C8": {
+     "1": "LEAD",
+     "2": "FB"
+    },
+    "R4": {
+     "1": "COMP",
+     "2": "LAG"
+    },
+    "C9": {
+     "1": "LAG",
+     "2": "FB"
+    },
+    "C10": {
+     "1": "COMP",
+     "2": "FB"
+    },
+    "R5": {
+     "1": "FADJ",
+     "2": "GND"
+    },
+    "R6": {
+     "1": "VIN",
+     "2": "BIAS"
+    },
+    "C11": {
+     "1": "BIAS",
+     "2": "GND"
+    },
+    "C12": {
+     "1": "VDD",
+     "2": "GND"
+    },
+    "C13": {
+     "1": "BOOT",
+     "2": "SW"
+    },
+    "C14": {
+     "1": "SS",
+     "2": "GND"
+    },
+    "R7": {
+     "1": "VIN",
+     "2": "EN"
+    },
+    "R8": {
+     "1": "EN",
+     "2": "GND"
+    },
+    "R9": {
+     "1": "VDD",
+     "2": "PGOOD"
+    },
+    "R10": {
+     "1": "SW",
+     "2": "CSP"
+    },
+    "C15": {
+     "1": "CSP",
+     "2": "OUT"
+    },
+    "R11": {
+     "1": "OUT",
+     "2": "CSN"
+    },
+    "C16": {
+     "1": "OUT",
+     "2": "GND"
+    },
+    "C17": {
+     "1": "OUT",
+     "2": "GND"
+    }
+   },
+   "values": {
+    "Q1": "CSD17577Q3AT",
+    "Q2": "CSD17577Q3AT",
+    "L1": "5.6uH",
+    "C1": "10uF",
+    "C2": "10uF",
+    "C3": "10uF",
+    "C4": "10uF",
+    "C6": "22uF",
+    "C7": "22uF",
+    "J1": "INPUT",
+    "J2": "OUTPUT",
+    "D1": "Schottky 40V",
+    "R1": "13600R",
+    "R2": "3000R",
+    "R3": "330R",
+    "C8": "2.7nF",
+    "R4": "1000R",
+    "C9": "27nF",
+    "C10": "0.068nF",
+    "R5": "20000R",
+    "R6": "1R",
+    "C11": "1000nF",
+    "C12": "1000nF",
+    "C13": "100nF",
+    "C14": "10nF",
+    "R7": "100000R",
+    "R8": "18000R",
+    "R9": "10000R",
+    "R10": "806R",
+    "C15": "220nF",
+    "R11": "12000R",
+    "C16": "22uF",
+    "C17": "22uF"
+   },
+   "choice": {
+    "stage": "discrete",
+    "clock": 500,
+    "choke": "562",
+    "inputs": 4,
+    "outputs": 4,
+    "scale": 1,
+    "series": 1000,
+    "shunt": 68,
+    "sense": "hot"
+   },
+   "switches": [
+    [
+     "VIN",
+     "SW",
+     "Q1"
+    ],
+    [
+     "SW",
+     "GND",
+     "Q2"
+    ]
+   ],
+   "feedback": [
+    "OUT",
+    "GND"
+   ],
+   "sense": [
+    "CSP",
+    "CSN"
+   ],
+   "options": {
+    "oscillator": "FADJ 20k, SYNC grounded",
+    "bootstrap": "external D1"
+   }
+  }
+ },
+ "components": {
+  "XGL4030-562MEC": {
+   "package": "XGL4030",
+   "source": "https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xgl/xgl4030/",
+   "manufacturer": "Coilcraft",
+   "revision": "2026-12-17",
+   "locator": "XGL4030-562MEC row, typical at 25 C",
+   "nominal": "5.6uH",
+   "dcr_mohm": [
+    31.5,
+    34.7
+   ],
+   "typical_drop_fraction_by_A": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0.1
+    ],
+    [
+     3.1,
+     0.2
+    ],
+    [
+     4.2,
+     0.3
+    ]
+   ],
+   "srf_MHz": 25
+  },
+  "CGA5L1X7R1H106K160AC": {
+   "package": "1206",
+   "source": "https://product.tdk.com/info/en/documents/chara_sheet/CGA5L1X7R1H106K160AC.pdf",
+   "manufacturer": "TDK",
+   "revision": "2018-03-29",
+   "locator": "Inherited M5 manual read-offs from characteristic sheet. Confirm revision and axes before reuse.",
+   "nominal": "10uF",
+   "uncertainty": "Nominal capacitance tolerance only. Curve errors unbounded. No combined temperature and bias data.",
+   "max_C": 125.0,
+   "nominal_uF": 10.0,
+   "tolerance_fraction": 0.1,
+   "bias_V_fraction": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1.01
+    ],
+    [
+     4,
+     0.97
+    ],
+    [
+     6,
+     0.9
+    ],
+    [
+     8,
+     0.84
+    ],
+    [
+     10,
+     0.77
+    ],
+    [
+     11,
+     0.73
+    ],
+    [
+     12,
+     0.68
+    ],
+    [
+     13,
+     0.67
+    ],
+    [
+     14,
+     0.63
+    ],
+    [
+     15,
+     0.59
+    ],
+    [
+     16,
+     0.56
+    ],
+    [
+     20,
+     0.46
+    ]
+   ],
+   "zero_bias_Hz_ESR_mohm": [
+    [
+     100000.0,
+     2.81
+    ],
+    [
+     450000.0,
+     1.52
+    ],
+    [
+     500000.0,
+     1.51
+    ],
+    [
+     550000.0,
+     1.56
+    ],
+    [
+     1000000.0,
+     1.86
+    ],
+    [
+     2000000.0,
+     2.93
+    ],
+    [
+     5000000.0,
+     8.58
+    ],
+    [
+     10000000.0,
+     10
+    ],
+    [
+     20000000.0,
+     13.14
+    ],
+    [
+     50000000.0,
+     20.64
+    ],
+    [
+     100000000.0,
+     30.3
+    ],
+    [
+     150000000.0,
+     33.5
+    ],
+    [
+     200000000.0,
+     37.4
+    ],
+    [
+     300000000.0,
+     46.9
+    ],
+    [
+     500000000.0,
+     54.7
+    ],
+    [
+     800000000.0,
+     75.1
+    ],
+    [
+     980000000.0,
+     84.9
+    ]
+   ]
+  },
+  "C3216X5R1V226M160AC": {
+   "package": "1206",
+   "source": "https://product.tdk.com/info/en/documents/chara_sheet/C3216X5R1V226M160AC.pdf",
+   "manufacturer": "TDK",
+   "revision": "2016-01-03",
+   "locator": "Inherited M5 manual read-offs from characteristic sheet. Confirm revision and axes before reuse.",
+   "nominal": "22uF",
+   "uncertainty": "Nominal capacitance tolerance only. Curve errors unbounded. No combined temperature and bias data.",
+   "max_C": 85.0,
+   "nominal_uF": 22.0,
+   "tolerance_fraction": 0.2,
+   "bias_V_fraction": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0.99
+    ],
+    [
+     2,
+     0.91
+    ],
+    [
+     3,
+     0.79
+    ],
+    [
+     3.32,
+     0.77
+    ],
+    [
+     4,
+     0.69
+    ],
+    [
+     5,
+     0.59
+    ],
+    [
+     6,
+     0.5
+    ],
+    [
+     8,
+     0.38
+    ],
+    [
+     10,
+     0.3
+    ]
+   ],
+   "zero_bias_Hz_ESR_mohm": [
+    [
+     100000.0,
+     3.04
+    ],
+    [
+     450000.0,
+     2.22
+    ],
+    [
+     500000.0,
+     2.17
+    ],
+    [
+     550000.0,
+     2.17
+    ],
+    [
+     1000000.0,
+     2.43
+    ],
+    [
+     2000000.0,
+     5.89
+    ],
+    [
+     5000000.0,
+     8.34
+    ],
+    [
+     10000000.0,
+     10.2
+    ],
+    [
+     20000000.0,
+     12.77
+    ],
+    [
+     50000000.0,
+     17.88
+    ],
+    [
+     100000000.0,
+     27.7
+    ],
+    [
+     150000000.0,
+     32.3
+    ],
+    [
+     200000000.0,
+     37.9
+    ],
+    [
+     300000000.0,
+     48.3
+    ],
+    [
+     500000000.0,
+     63.3
+    ],
+    [
+     800000000.0,
+     81.7
+    ],
+    [
+     980000000.0,
+     94.8
+    ]
+   ]
+  },
+  "CSD17577Q3AT": {
+   "package": "Q3A",
+   "source": "https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf",
+   "manufacturer": "Texas Instruments",
+   "revision": "SLPS515A",
+   "locator": "page 1 absolute maximum",
+   "nominal": "CSD17577Q3AT",
+   "absolute_VDS_V": 30
+  }
+ },
+ "vendors": {
+  "JLCPCB": {
+   "source": "https://jlcpcb.com/capabilities/Capabilities?type=1",
+   "revision": "2026-12-17",
+   "locator": "Track width/spacing and via rows, 2 layer 1 oz",
+   "layers": 2,
+   "copper_oz": 1,
+   "min_track_mm": 0.1,
+   "min_space_mm": 0.1,
+   "min_via_drill_mm": 0.15,
+   "min_via_pad_mm": 0.25,
+   "width_tolerance_fraction": 0.2
+  },
+  "PCBWay": {
+   "source": "https://www.pcbway.com/capabilities.html",
+   "revision": "2026-12-17",
+   "locator": "Standard capabilities, CNC drilling, centered via annular ring, PTH hole tolerance",
+   "min_track_mm": 0.1,
+   "min_space_mm": 0.1,
+   "min_CNC_drill_mm": 0.15,
+   "min_centered_ring_mm": 0.15,
+   "PTH_tolerance_mm": 0.08
+  }
+ }
+}

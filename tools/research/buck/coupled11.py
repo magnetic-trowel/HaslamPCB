@@ -76,7 +76,7 @@ class Hot:
 
 
 class Coupled:
-    def __init__(self,domain,thermal,d,assembly,reference=False,order=None,*,sources=None,hot_model=Hot):
+    def __init__(self,domain,thermal,d,assembly,reference=False,order=None,*,sources=None,hot_model=Hot,application=None):
         self.d,self.domain,self.thermal,self.reference = d,domain,thermal,reference
         self.hot_model = hot_model
         self.sources = sources if sources is not None else prism_sources(
@@ -84,7 +84,8 @@ class Coupled:
         refs = REFS+d.bank[d.inputs+2:]
         self.size = len(refs)+3
         self.idx = np.array([0,*[2+refs.index(k) for k in d.bank],self.size-1])
-        self.parts = build(d)
+        self.parts = application['parts'] if application else build(d)
+        self.controller = application['controller'] if application else None
         self.names = list(domain.contacts)
         self.names_all = list(dict.fromkeys([*self.names,*refs]))
         self.R,self.L = [np.zeros((self.size,self.size)) for _ in range(2)]
@@ -95,6 +96,11 @@ class Coupled:
         d,p = self.d,self.parts
         c,scales,integrated = card.parts(d)
         fs = integrated or c.fs
+        profile = self.controller
+        if profile:
+            lo,_,hi = profile['clock_kHz']
+            if not lo*1000<=fs<=hi*1000:
+                raise ValueError('oscillator outside reviewed range')
         f = np.arange(1,n+1)*fs
         state = np.full(len(self.names)+1,float(ambient))
         if initial is not None:
@@ -111,7 +117,7 @@ class Coupled:
             a = 1+.00393*(state[-1]-20)
             hot = self.hot_model(self.sources,a)
             r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
-                     routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch)
+                     routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch,controller=profile)
             probe = {}
             v = simulate(r,c,count,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
             dc = np.zeros(len(self.idx))
@@ -151,20 +157,25 @@ class Coupled:
         if capture is not None:
             capture.update(state=state,board=board,watts=watts,parts=np.array([heat[k] for k in self.names]))
         if d.integrated:
-            margin = min(4.2-v['peak_A'],2.9-v['peak_A']+v['ripple_A'])
+            high,low = (profile['high_min_A'],profile['low_min_A']) if profile else (4.2,2.9)
+            margin = min(high-v['peak_A'],low-v['peak_A']+v['ripple_A'])
         else:
             margin = (.99*p['R11']['ohm']*9.5e-6-.005)/(c.dcr*(1+.00393*(temps['L1']-25)))-v['peak_A']
         reasons = []
         if margin<=0:
             reasons.append('current trip')
         if d.integrated:
-            if v['cout_F']<15e-6:
+            min_cap = profile.get('min_effective_uF') if profile else 15
+            min_ripple = profile.get('min_nominal_ripple_A') if profile else .3
+            if min_cap is not None and v['cout_F']<min_cap*1e-6:
                 reasons.append('effective C')
-            if card.label=='nominal' and v['ripple_A']<.3:
+            if min_ripple is not None and card.label=='nominal' and v['ripple_A']<min_ripple:
                 reasons.append('minimum current ripple')
-            if v['duty']/fs<70e-9 or (1-v['duty'])/fs<140e-9:
+            on,off = profile['pulse_ns'] if profile else (70,140)
+            if v['duty']/fs<on*1e-9 or (1-v['duty'])/fs<off*1e-9:
                 reasons.append('pulse width')
         return dict(loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
+                    ripple_A=v['ripple_A'],
                     max_C=ambient+max(board.max(),junction.max()),copper_W=w['copper'],
                     cu_C=state[-1],balance_W=balance,residual_K=residual,iterations=iteration+1,
                     reasons=reasons,loop_args=probe['loop_args'],hotspot=self.names[np.argmax(junction)]

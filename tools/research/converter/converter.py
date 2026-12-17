@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generate a single research kit, validate a reply, or run the fixed M12 controls."""
+"""Generate a single research kit, validate a reply, or run reviewed buck applications."""
 import argparse
 import json
 from pathlib import Path
@@ -11,6 +11,9 @@ from validate13 import inspect_job
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command',required=True)
+    search = commands.add_parser('lookup')
+    search.add_argument('term',nargs='?',default='')
+    search.add_argument('--detail',action='store_true')
     request = commands.add_parser('request')
     request.add_argument('brief',type=Path,help='verbatim UTF-8 brief')
     request.add_argument('--out',required=True,type=Path)
@@ -25,7 +28,10 @@ def main():
     a = parser.parse_args()
     rc = 0
     try:
-        if a.command=='request':
+        if a.command=='lookup':
+            from catalog13 import lookup
+            result = lookup(a.term,a.detail)
+        elif a.command=='request':
             result = create(a.brief.read_text(encoding='utf-8-sig'),a.out,read(a.context) if a.context else None)
         elif a.command=='demo':
             result = create(CONTROL,a.job)

@@ -73,7 +73,7 @@ def audit(out):
         runs.append((result,perf_counter()-t))
     tracking = False
     permitted = {f.name for f in job.glob('*.json')} | {'discrete.json','integrated.json',
-        'discrete.kicad_pcb','integrated.kicad_pcb','report.json','library13.json','drc.json'}
+        'discrete.kicad_pcb','integrated.kicad_pcb','report.json','library13.json','catalog13.json','reviews13.json','drc.json'}
     require(not accessed-permitted,'unexpected data read '+str(accessed-permitted))
     require(runs[0][0]==runs[1][0],'nonrepeatable report, evidence or results')
     expected = read(job/'manifest.json')['inputs']

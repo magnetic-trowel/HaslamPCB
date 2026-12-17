@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Execute the two pinned M12 controls with packet inputs. Never import candidate code."""
+"""Execute reviewed M12-family applications with packet inputs. Never import candidate code."""
 import sys
 from pathlib import Path
 from kit13 import ROOT,digest,save,library
@@ -41,7 +41,8 @@ def decode(build,access):
 
 
 def execute(folder,data,report,dest):
-    from catalog9b import Choice,build,records,auxiliary,STACKS
+    from catalog13 import reviewed,compile_card
+    from catalog9b import Choice,build,nets_for,auxiliary,STACKS
     from run12 import version
     from fresh12 import place,recover,render,inspect,options,envelope
     from pour10 import layout,corridor,fill,route
@@ -65,8 +66,11 @@ def execute(folder,data,report,dest):
     cases = [decode(x,access) for x in get('builds')]
     dest.mkdir(parents=True,exist_ok=False)
     results = {}
+    db,review = reviewed()
     for name in report['eligible']:
-        raw = lib['fixtures'][name]['inputs']
+        c = db['controllers'][name]
+        application = compile_card(c,db['networks'][c['family']],lib,db['components'])
+        raw = lib['fixtures'][application['fixture']]['inputs']
         def field(k):
             return access.take('fixture',raw,k)
         d = Choice(**access.unpack('choice',field('choice')))
@@ -74,12 +78,17 @@ def execute(folder,data,report,dest):
         parts = {k:access.unpack('component',v) for k,v in parts.items()}
         access.unpack('stack',lib['stackups'][stack])
         width,half = field('width_mm'),field('half_mm')
-        # The legacy thermal and board builders also instantiate parts. Check
-        # equality before using them. New MPNs cannot borrow those models.
-        if digest(parts)!=digest(build(d)) or parts['U1']['mpn']!=data['parts'][name]['mpn']:
+        if digest(parts)!=digest(build(d)) or c['mpn']!=data['parts'][name]['mpn']:
             raise ValueError('model mismatch')
-        records(parts)
-        auxiliary(d,parts)
+        parts = application['parts']
+        nets = nets_for(parts)
+        checks = auxiliary(d,parts,c)
+        checks['enabled_typical_max_line_V'] = application['enabled_typical_max_line_V']
+        if d.integrated:
+            checks['soft_start_range_s'] = [ref*parts['C14']['F']/(current*1e-6)
+                for ref,current in zip(c['feedback_V'][::2],c['soft_start_uA'][::-2])]
+        if not d.integrated and checks['bias_drop_V']>min(lib['line_V'])-c['recommended_V'][0]:
+            raise ValueError('insufficient startup bias')
         pcb = dest/(name+'.kicad_pcb')
         if d.integrated:
             pos = place(parts,t)
@@ -94,11 +103,11 @@ def execute(folder,data,report,dest):
             routes = (pos,*route(parts,pos,t,width,plane=corridor(pos,3.6)))
             _,warnings = fill(pcb,d,routes,half,stack,header=header)
         job = pcb,sha256(pcb.read_bytes()).hexdigest(),stack,d
-        rows = [r for i,case in enumerate(cases) for r in stage(job,i,scenario=case)['rows']]
+        rows = [r for i,case in enumerate(cases) for r in stage(job,i,scenario=case,application=application)['rows']]
         metrics = {q.key:envelope(rows,q) for q in options(d)}
-        save(dest/(name+'.json'),dict(rows=rows,results=metrics,routes=routes,sha256=job[1]))
+        save(dest/(name+'.json'),dict(parts=parts,nets=nets,checks=checks,claims=review["policy"],rows=rows,results=metrics,routes=routes,sha256=job[1]))
         results[name] = dict(mpn=parts['U1']['mpn'],conditions=len(rows),warnings=warnings,
                              routes=digest(routes),metrics=metrics)
-    summary = dict(report=report,reads=sorted(access.reads),results=results,release=False)
+    summary = dict(report=report,claims=review['policy'],reads=sorted(access.reads),results=results,release=False)
     save(dest/'report.json',summary)
     return summary

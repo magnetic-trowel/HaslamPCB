@@ -168,7 +168,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     integrated = integrated_hz is not None
     vin,fs = r['vin'],integrated_hz if integrated else c.fs
     if integrated and not (450e3<=fs<=550e3 or 1e6<=fs<=1.35e6):
-        raise ValueError('unsupported TPS62933 clock')
+        raise ValueError('unsupported integrated clock')
     refs = REFS+tuple(k for k in ('C16','C17') if k in population)
     outputs = len(refs)-4
     size = len(refs)+3
@@ -211,6 +211,10 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     if integrated:
         from parts5 import channels
         high,low = channels(t['U1'])
+        if r.get('controller'):
+            h25,l25 = r['controller']['channels_mohm']
+            high *= h25/76
+            low *= l25/32
         high *= r.get('switch_scale',1.)
         low *= r.get('switch_scale',1.)
         duty = (VO+IO*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))

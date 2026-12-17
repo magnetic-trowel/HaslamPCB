@@ -34,7 +34,7 @@ def simulate_batch(solver,cards,*,order=(13,11,15)):
     return dict(points=rows,harmonic_evaluations=sum(counts),iterations=len(counts))
 
 
-def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None,scenario=None):
+def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None,scenario=None,application=None):
     start = perf_counter()
     path,sha,_,d = job
     if digest(path)!=sha:
@@ -58,7 +58,7 @@ def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None,scena
     t = perf_counter()
     mesh = thermal(b)
     stats.update(mesh_s=perf_counter()-t,nodes=mesh.shape[1])
-    solver = Coupled(b,mesh,d,None,True,sources=CompactHeat(sources))
+    solver = Coupled(b,mesh,d,None,True,sources=CompactHeat(sources),application=application)
     t = perf_counter()
     batch = simulate_batch(solver,cards)
     stats.update(iteration_s=perf_counter()-t,iterations=batch['iterations'],

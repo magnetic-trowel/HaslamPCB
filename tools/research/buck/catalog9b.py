@@ -93,12 +93,15 @@ def build(d):
     return parts
 
 
-def auxiliary(d,p):
+def auxiliary(d,p,controller=None):
     if not d.integrated:
         check(p)
     upper = p['R1']['ohm']+(p['R2']['ohm'] if d.integrated else 0)
     lower = p['R3' if d.integrated else 'R2']['ohm']
     ref,spread,bias = (.8,.016,150e-9) if d.integrated else (.6,.006,50e-9)
+    if controller:
+        low,ref,high = controller["feedback_V"]
+        spread = max(ref-low,high-ref)
     if abs(ref*(1+upper/lower)-VO)>1e-9:
         raise ValueError('feedback mismatch')
     window = [(ref+s*spread)*(1+upper*(1+s*.001)/(lower*(1-s*.001)))+
@@ -111,7 +114,8 @@ def auxiliary(d,p):
     if d.integrated:
         if p['U1']['pins']['1']!=('' if d.clock==500 else 'GND'):
             raise ValueError('RT setting mismatch')
-        data.update(high_trip_min_A=4.2,low_trip_min_A=2.9)
+        data.update(high_trip_min_A=controller["high_min_A"] if controller else 4.2,
+                    low_trip_min_A=controller["low_min_A"] if controller else 2.9)
     else:
         data.update(sense_relative_error=check(p)['sense_time_error'],
                     trip_at_typical_dcr_high_offset_A=(1.01*p['R11']['ohm']*10.5e-6+.005)/p['L1']['dcr_ohm'],
@@ -120,7 +124,7 @@ def auxiliary(d,p):
     return data
 
 
-def records(parts):
+def nets_for(parts):
     nets = defaultdict(list)
     for ref,p in parts.items():
         if set(p['pins'])!={str(x[0]) for x in p['lands']}:
@@ -128,10 +132,16 @@ def records(parts):
         for pin,net in p['pins'].items():
             if net:
                 nets[net].append(ref+'.'+pin)
-            elif (ref,pin,p['mpn'])!=('U1','1','TPS62933DRLR'):
+            elif not (ref=='U1' and pin=='1' and p['functions'][0]=='RT' and
+                      (p['mpn']=='TPS62933DRLR' or pin in p.get('open_pins',()))):
                 raise ValueError('unintended open pin')
     if any(len(v)<2 for v in nets.values()):
         raise ValueError('floating net')
+    return dict(nets)
+
+
+def records(parts):
+    nets = nets_for(parts)
     counts = Counter(p['mpn'] for p in parts.values())
     prices = {k:source(k) for k in counts if k}
     return dict(nets=dict(nets),sources=prices,unselected=counts[None],

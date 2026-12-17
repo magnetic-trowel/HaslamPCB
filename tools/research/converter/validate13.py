@@ -5,7 +5,7 @@ from datetime import date
 from math import isclose,isfinite
 import sys
 import re
-from kit13 import FILES,ROOT,read,digest,library,references,header
+from kit13 import FILES,ROOT,read,digest,library,header
 from registry import (VERSION,RECORDS,STATES,UNITS,OWNERS,GRADES,FAMILIES,FEATURES,ROLES,
                       applicable,manifest)
 
@@ -236,7 +236,10 @@ def evaluate(project,data):
         check.issue(k,'unrecognized packet section')
     req = check.intent(data['request'],project)
     check.evidence(data)
-    parts,apps = references(lib)
+    from catalog13 import selection,reviewed
+    db,review = reviewed()
+    selected = selection((db,review))
+    parts,apps = selected['parts'],selected['applications']
     known,available = {},{}
     for name,item in data['parts'].items():
         p = 'parts.'+name
@@ -328,6 +331,7 @@ def evaluate(project,data):
     status = 'invalid' if check.issues else 'blocked' if blockers else 'research_ready'
     return dict(schema='haslam.converter-report/1',status=status,release=False,
                 packet_sha256=digest(data),project_sha256=digest(project),issues=check.issues,
+                claims=review['policy'],unresolved={k:db['controllers'][k]['unresolved'] for k in available},
                 gaps=check.pending,blockers=blockers,scope=lib['scope'],
                 eligible=sorted(available) if status=='research_ready' else [])
 
@@ -345,7 +349,8 @@ def inspect_job(folder,packet=None):
             header(project.get('brief'),project.get('context'))!=project):
         errors.append(dict(path='project.json',reason='invalid project or stale version'))
     from schema13 import schema
-    for name,expected in [('manifest',manifest()),('library',library()),('response.schema',schema())]:
+    from catalog13 import lookup
+    for name,expected in [('catalog',lookup(detail=True)),('manifest',manifest()),('library',library()),('response.schema',schema())]:
         if digest(load(folder/(name+'.json')))!=digest(expected):
             errors.append(dict(path=name+'.json',reason='changed trusted inputs'))
     data = load(packet) if packet else {k:load(folder/(k+'.json')) for k in FILES}
