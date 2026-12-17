@@ -357,6 +357,14 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         translate.write_rules(p, dsn)
         log(f"plan: {len(p.classes)} classes, {len(p.obstacle_classes)} obstacle classes, "
             f"{report['translate'].get('obstacles')} obstacles ({clock_now() - t0:.1f}s)")
+        if getattr(p, "current_classes", None) or getattr(p, "retry_widths", None):
+            log(f"plan: current-sized classes {p.current_classes}, retry widths "
+                f"{ {n: round(w, 3) for n, w in sorted(p.retry_widths.items())} }"
+                + (f"; ground needs from an assumed load current (class prior): {p.need_assumed}"
+                   if getattr(p, "need_assumed", None) else ""))
+            report.setdefault("plan", {}).update(current_classes=list(p.current_classes),
+                                                 retry_widths=dict(p.retry_widths),
+                                                 need_assumed=list(getattr(p, "need_assumed", None) or []))
         if p.notes.get("dru_rejected"):
             log(f"rules: KiCad drops the .kicad_dru ({p.notes['dru_rejected']}); no custom rules applied")
 

@@ -173,6 +173,29 @@ def _flows(board):
     return out, facts
 
 
+def ground_needs(board, grounds):
+    """{net: (need mm, assumed)} of the ground nets `grounds`: the heat width (ipc_width_mm at the board's dT_max_K, the
+    distribution's rise) of the current the evaluator's DC plan returns through each, the sum of what enters its
+    copper, as power copper takes a ground's current (route.power_copper._plan_currents). `assumed`: some load
+    current behind it is a class prior, not a stated fact or a curated part. {} without a plan."""
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    doc, _ = F.for_board(getattr(board, 'path', None))
+    facts = F.facts_of(doc) or {}
+    src = {}
+    inj = DC.planned_injections(board, facts, sources=src, per_net=True)
+    dT = float((facts.get('requirements') or {}).get('dT_max_K') or DC.DT_MAX)
+    net_of = {f"{f.ref}.{p.number}": p.net for f in board.footprints for p in f.pads}
+    amps, known = {}, {}
+    for tok, a in inj.items():
+        n = net_of.get(tok)
+        if n in grounds:
+            if a > 0:
+                amps[n] = amps.get(n, 0.0) + float(a)
+            known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
+    return {n: (ipc_width_mm(a, dT), not known.get(n, False)) for n, a in amps.items() if a > 0}
+
+
 def _terminals(ctx, toks, net):
     """({part index: (Term, A)} sources, {part index: (Term, A)} sinks): a part's pads of one sign on the net merge
     into one terminal at their centroid."""

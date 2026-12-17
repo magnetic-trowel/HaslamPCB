@@ -64,3 +64,21 @@ def test_rail_targets_need_is_the_drop_and_heat_width_within_the_target():
     w_drop = 1.8 / (0.1 / (D.R_S * 50.0))
     assert need == pytest.approx(max(w_drop, D.ipc_width_mm(1.8, 10.0)))
     assert t >= need and D.rail_widths(T(), {}) == {"V": t}
+
+
+def test_a_ground_needs_the_heat_width_of_the_current_the_plan_returns_through_it(monkeypatch):
+    from types import SimpleNamespace as NS
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    from haslam.physics import distribution as D
+    board = NS(path=None, footprints=[NS(ref="U1", pads=[NS(number="1", net="GND"), NS(number="2", net="VCC")]),
+                                      NS(ref="J1", pads=[NS(number="1", net="GND"), NS(number="2", net="VCC")])])
+    monkeypatch.setattr(F, "for_board", lambda path: ({}, None))
+    monkeypatch.setattr(F, "facts_of", lambda doc: {})
+
+    def inj(board, facts, sources=None, per_net=False):
+        sources.update({"U1.1": {"prior"}, "J1.1": {"intent"}})
+        return {"U1.1": 1.5, "J1.1": -1.5, "U1.2": -1.5, "J1.2": 1.5}
+    monkeypatch.setattr(DC, "planned_injections", inj)
+    need, assumed = D.ground_needs(board, {"GND"})["GND"]
+    assert need == D.ipc_width_mm(1.5, DC.DT_MAX) and assumed

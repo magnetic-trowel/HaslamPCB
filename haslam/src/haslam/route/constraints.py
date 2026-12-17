@@ -152,6 +152,7 @@ class Plan:
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
     current_classes: list = field(default_factory=list)  # classes with a net whose need exceeds the neck width
+    need_assumed: list = field(default_factory=list)   # grounds whose need rests on a class-prior load current
     retry_widths: dict = field(default_factory=dict)   # class name -> mm: where a connection that fails at class
                                                        # width is retried before the neck (retry_widths)
     min_width: float = 0.0                             # narrowest legal track for every net
@@ -642,10 +643,12 @@ def drop_widths(board_path, opts, copper):
 
 
 def drop_targets(board_path, opts, copper):
-    """({net: {layer: mm}}, {net: mm}): drop_widths, and each such rail's need (rail_targets: its drop and heat
-    width, without the widening toward its feed width), both within power_copper's current_cap; ({}, {}) when off."""
+    """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
+    without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
+    current the DC plan returns through it; grounds keep their class width), all within power_copper's current_cap;
+    and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
-        return {}, {}
+        return {}, {}, []
     from . import power_copper as PC
     try:
         from haslam.board.kicad_file import load
@@ -654,14 +657,24 @@ def drop_targets(board_path, opts, copper):
         from haslam.physics.place_terms import Terms
         from haslam.physics.priors import Knobs
         board = load(board_path)
-        T = Terms(board, build(board), knobs=Knobs(distribution=True, jit='off'))
+        brief = build(board)
+        T = Terms(board, brief, knobs=Knobs(distribution=True, jit='off'))
         tn = rail_targets(T, {f.uuid: (f.x, f.y, f.rot, f.side) for f in board.footprints})
     except Exception:           # noqa: BLE001 - no plan: class widths as before, never a failed route
-        return {}, {}
+        return {}, {}, []
+    try:
+        from haslam.physics.distribution import ground_needs
+        gnd = {n for n, r in (brief.get("nets") or {}).items() if (r or {}).get("role") == "ground"}
+        gn = ground_needs(board, gnd) if gnd else {}
+    except Exception:           # noqa: BLE001 - no DC plan: grounds without a need, as before
+        gn = {}
     cap = PC.DEFAULTS["current_cap"]
-    return ({n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()},
-            {n: min(cap, need) for n, (_, need) in tn.items()})
-
+    need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
+    for n, (nd, _) in gn.items():
+        if n not in need:
+            need[n] = min(cap, nd)
+    return ({n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()}, need,
+            sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 
 def retry_widths(p, need):
     """{class name: mm}: the width at which Freerouting retries a connection of the class that failed at its class
@@ -755,7 +768,7 @@ def plan(info, board_path, opts=None):
                         any(k in r.text.lower() for k in ("net", "indiffpair", "fromto", "memberof"))]
     sig_of, per_net = {}, {}
     by_current = current_widths(board_path, opts, cu)
-    drop_w, drop_need = drop_targets(board_path, opts, cu)
+    drop_w, drop_need, p.need_assumed = drop_targets(board_path, opts, cu)
     for n, ws in drop_w.items():
         by_current[n] = {l: max(w, by_current.get(n, {}).get(l, 0.0)) for l, w in ws.items()}
     floor_k, by_role = float(setting("width_role_floor", board_path, opts)), role_nets(board_path, opts)
