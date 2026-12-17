@@ -12,6 +12,7 @@ from time import perf_counter
 
 from catalog9b import Choice, build, records
 from intake import read_json
+from brief12 import conflicts
 from pareto10 import prune
 
 DOCS = Path(__file__).resolve().parents[3]/'docs/research/physics'
@@ -165,6 +166,11 @@ def design(request,*,detail=False,folder=DOCS,fresh=None,run=None,accelerated=No
     limits = {k:required[k] for k in AXES if k in required}
     if any(type(v) not in (int,float) or not isfinite(v) for v in limits.values()):
         raise ValueError('expected finite upper limits')
+    suspect = conflicts(brief,required)
+    if suspect:
+        return dict(base,status='needs_intent',review=suspect,
+                    next_action='Reconcile these fields with the original brief. Preserve unsupported requirements '
+                                'in required.other. Ask only if the wording remains ambiguous.')
     controller = required.get('controller')
     suggested = request.get('suggested_controller')
     if controller and controller not in CONTROLLERS.values():

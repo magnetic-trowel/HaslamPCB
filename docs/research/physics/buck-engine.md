@@ -2087,7 +2087,7 @@ python design12.py intent12.json --detail
 python -m unittest test_design12
 ```
 
-**LLM responsibilities.** Preserve the human's words and extract explicit intent in SI units as specified by the contract. Use known context first. When intent is missing, ask one focused question covering only unresolved fields. A stated priority is optional. Do not solicit objective weights, a ripple ceiling, a controller, stackup or solver settings by default. Carry unmodeled hard requirements in `required.other`. The adapter trusts the structured extraction and cannot detect a constraint omitted from it.
+**LLM responsibilities.** Preserve the human's words and extract explicit intent in SI units as specified by the contract. Use known context first. When intent is missing, ask one focused question covering only unresolved fields. A stated priority is optional. Do not solicit objective weights, a ripple ceiling, a controller, stackup or solver settings by default. Carry unmodeled hard requirements in `required.other`. The adapter checks a subset of explicit statements before searching. The LLM remains responsible for preserving the complete intent.
 
 **Chip selection.** Research promising parts and identify manufacturer evidence. Use `suggested_controller` for a lead. The engine reports the change in sampled performance if restricted to that part when a comparison is available. Only a mandatory part goes in `required.controller`. A mandatory unknown chip returns `needs_model`. Route model gaps through the [evidence intake](#initial-llm-request) and engineering review. A suggestion alone cannot qualify a model.
 
@@ -2285,7 +2285,12 @@ KiCad writes items in varying order. Sorting footprints, lands, tracks and vias 
 
 The d111 pour edit recreated d035 with the same routes, stack and copper. Six network variants are duplicated. Removing these aliases for comparison leaves 294 designs on 59 distinct layouts. The physical frontiers matched exactly (52 power, 59 thermal, 78 protection and 85 loop). All four recommendations matched. The raw M12e fronts retained six extra IDs each for power, thermal and protection, and three for loop, with zero misses. All 36 strict ordering changes involve the duplicate ripple values (maximum prior gap 4.17e−17 V). All 251,526 distinct comparisons, 42,624 tolerance directions and 304 mutation directions matched. Direction triples in the audit give disagreement count, comparisons and largest discrepant gap.
 
-**Follow-up.** Coalesce equivalent candidates before solving while retaining aliases for provenance. Study persistent KiCad workers and measure startup separately. Recheck numerical guards for hard constraints on broader board families, since reader order alone moved some values more than the historical solver-only guard.
+**Deferred performance TODOs**
+
+- [ ] Benchmark persistent KiCad workers against fresh CLI processes. Measure startup separately and verify project isolation, saved fills, DRC and recovery after a failed job.
+- [ ] Detect equivalent designs before simulation, including mutations that recreate older layouts. Preserve lineage and distinct networks. Verify cache invalidation on geometry, stack, component, model and scenario changes.
+- [ ] Profile thermal mesh construction and electrothermal iteration separately. Accelerate both and compare convergence, hotspots, directionality and frontiers with the current full-resolution solver.
+- [ ] Recheck numerical guards for hard constraints on broader board families. Reader order alone moved some values more than the historical solver-only guard.
 
 **Reproduction.** Use a sibling copy of the M12d buck source and fixtures at the same depth under tools/research. Run each command separately with the same KiCad CLI, PYTHONHASHSEED=0, OPENBLAS_NUM_THREADS=1 and OMP_NUM_THREADS=1. Warm the compiled kernels on both versions before timing. The full profile starts before imports and stops after the design package returns. It records nested worker totals, so fill includes its subprocess and route includes placement, maze, refill and failed attempts. The paired study alternates version order and compares placement, all track and via tuples, or the failing net on each attempted route. Its free placements exercise the router without the fixed discrete corridor or recovery loop. They are separate from the verified converter population.
 
@@ -2298,6 +2303,12 @@ python audit12e.py OLD NEW audit.json
 python bench12e.py ../.control12e paired.json 200
 python -m unittest test_speed12e
 ```
+
+### M12 intent verification
+
+Before loading evidence or starting a new study, compare explicit English voltage ranges, labeled output values, power, selected ripple and loss ceilings, topology and controller mandates with the extracted request. Return `needs_intent` with `review` listing suspect fields. Recheck the original words first. Keep any unresolved hard constraint in `required.other`. Existing checks for missing or unsupported structured fields still run first. The check never supplies a missing value or invents a ceiling.
+
+Run `python -m unittest test_brief12 test_design12` for paired prose and structured requests. This is a limited consistency check. It does not verify arbitrary language, evaluate an LLM or establish that all requirements survived extraction.
 
 ### Next M12 work
 
