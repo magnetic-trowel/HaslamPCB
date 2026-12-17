@@ -97,3 +97,11 @@ def test_default_flow_runs_the_plane_parts():
     from haslam.route import finish
     assert finish.PARTS.index("planes") > finish.PARTS.index("power")       # pours fill what power copper left
     assert "planes" in finish.COPPER_PARTS and "return_vias" in finish.COPPER_PARTS
+
+
+def test_tree_drop_sums_subtree_currents_along_the_shortest_tree():
+    # source S at 0, loads A at 10 mm (1 A) and B at 20 mm (2 A) on a line: S-A carries 3 A, A-B 2 A
+    pts = {"S.1": (0.0, 0.0), "A.1": (10.0, 0.0), "B.1": (20.0, 0.0), "X.1": (5.0, 5.0)}
+    inj = {"S.1": 3.0, "A.1": -1.0, "B.1": -2.0}          # X carries no current: not in the tree
+    assert abs(R.tree_drop(pts, inj, 0.001) - (3.0 * 10 + 2.0 * 10) * 0.001) < 1e-12
+    assert R.tree_drop({"S.1": (0, 0)}, {"S.1": 1.0}, 0.001) == 0.0

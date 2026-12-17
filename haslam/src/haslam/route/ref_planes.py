@@ -69,7 +69,7 @@ BELOV_K = 0.5275             # wire-medium constant of Belov's cut-off (fields-s
 DEFAULTS = dict(
     inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
                              # an outer layer), "one" (only the one next to the outer layer with the most pads),
-                             # "gnd-pwr" (that one the reference, the other adjacent one the most loaded rail), "off"
+                             # "gnd-pwr" (that one the reference, the other adjacent one the rail of the most drop), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
     stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
@@ -126,44 +126,86 @@ def inner_plane_layers(cu, mode="adjacent", pads_per_layer=None):
     return list(dict.fromkeys([top, bot]))
 
 
+def tree_drop(points, inj, r_per_mm):
+    """Worst DC drop (V) from the sources to the loads of one rail laid as its shortest tree: the minimum spanning tree
+    of the rail's pads that carry current (`points` {token: (x, y)}, `inj` {token: A}, positive into the copper),
+    rooted at its largest source; each edge carries the sum of what its subtree injects, at `r_per_mm` ohm per mm.
+    The shortest copper the router could lay, so a lower bound of the routed drop, the same for every rail."""
+    toks = [t for t in points if abs(inj.get(t, 0.0)) > 0]
+    if len(toks) < 2:
+        return 0.0
+    root = max(toks, key=lambda t: (inj[t], t))
+    dist = lambda a, b: math.hypot(points[a][0] - points[b][0], points[a][1] - points[b][1])
+    parent, best, done = {}, {t: (dist(root, t), root) for t in toks if t != root}, {root}
+    while best:
+        t = min(best, key=lambda k: best[k][0])
+        parent[t] = best.pop(t)[1]
+        done.add(t)
+        for k in best:
+            d = dist(t, k)
+            if d < best[k][0]:
+                best[k] = (d, t)
+    order = [t for t in toks if t != root]
+    depth = {root: 0}
+    def dep(t):
+        if t not in depth:
+            depth[t] = dep(parent[t]) + 1
+        return depth[t]
+    order.sort(key=dep, reverse=True)
+    sub = {t: inj[t] for t in toks}
+    for t in order:
+        sub[parent[t]] += sub[t]
+    drop = {root: 0.0}
+    for t in sorted(order, key=dep):
+        drop[t] = drop[parent[t]] + abs(sub[t]) * dist(t, parent[t]) * r_per_mm
+    return max(drop.values())
+
+
 def plane_rail(path, board, brief):
-    """(net, amps, why) of the rail a power plane carries: the rail (haslam.route.power_copper.classify, switch nodes
-    excluded) with the most load current: stated and rated currents (operating facts, the design's loads), else the
-    evaluator's DC plan, which estimates each load from its part (haslam.excite.dc.planned_injections; "assumed" where
-    a load rests on a class prior), the same currents power_copper sizes copper by. (None, 0, why) without rails or
-    without any current."""
-    from .power_copper import classify, design_currents, _operating
-    power, ground, _sw, _v = classify(brief, board.nets)
+    """(net, volts, why) of the rail a power plane carries: the rail (haslam.route.power_copper.classify, switch nodes
+    excluded) whose copper would drop the most, I x R: the evaluator's DC plan of the board (haslam.excite.dc
+    .planned_injections: each load estimated from its part, "assumed" where it rests on a class prior) laid as the
+    rail's shortest tree (tree_drop) in its net class's track width of 1 oz copper. (None, 0, why) without rails or
+    without a plan that loads one."""
+    from haslam import materials as MAT
+    from haslam.board.kicad_file import netclass_of
+    from haslam.excite import dc as DC
+    from haslam.excite.beliefs import board_facts
+    from .power_copper import classify, _operating
+    power, _g, _sw, _v = classify(brief, board.nets)
     if not power:
         return None, 0.0, "the brief names no rail"
-    nets_of, net_of = {}, {}
+    pos, net_of = {}, {}
     for f in board.footprints:
-        nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
         for p in f.pads:
-            if p.net:
-                net_of[f"{f.ref}.{p.number}"] = p.net
-    op = _operating(path)
-    amps = {n: a for n, a in design_currents(path, op, nets_of, power, ground).items() if n in power and a > 0}
-    why = "stated or rated load current"
-    if not amps:
-        from haslam.excite import dc as DC
-        from haslam.excite.beliefs import board_facts
-        src = {}
-        try:
-            inj = DC.planned_injections(board, board_facts(op, str(path)), sources=src, per_net=True) or {}
-        except Exception as e:      # noqa: BLE001 - no plan: no rail plane, never a failed pass
-            return None, 0.0, f"no DC plan ({type(e).__name__}: {e})"
-        known = True
-        for tok, a in inj.items():
-            n = net_of.get(tok)
-            if n in power and a > 0:
-                amps[n] = amps.get(n, 0.0) + float(a)
-                known = known and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
-        why = "DC plan load current" + ("" if known else " (assumed: class priors of the parts)")
-    if not amps:
-        return None, 0.0, "no rail carries a known or planned load"
-    n = max(amps, key=lambda k: (amps[k], k))
-    return n, amps[n], f"the rail with the most {why}"
+            if p.net in power:
+                tok = f"{f.ref}.{p.number}"
+                pos[tok], net_of[tok] = (p.x, p.y), p.net
+    src = {}
+    try:
+        inj = DC.planned_injections(board, board_facts(_operating(path), str(path)), sources=src, per_net=True) or {}
+    except Exception as e:      # noqa: BLE001 - no plan: no rail plane, never a failed pass
+        return None, 0.0, f"no DC plan ({type(e).__name__}: {e})"
+    r = board.rules
+    drops, assumed = {}, set()
+    for n in power:
+        pts = {t: xy for t, xy in pos.items() if net_of[t] == n}
+        nc = r.netclasses.get(netclass_of(r, n)) if r is not None else None
+        dflt = r.netclasses.get("Default") if r is not None else None
+        w = next((float(c.track_width) for c in (nc, dflt) if c is not None and getattr(c, "track_width", None)),
+                 float(getattr(r, "track_min", 0.0) or 0.0) if r is not None else 0.0)
+        if w <= 0:
+            continue
+        d = tree_drop(pts, inj, MAT.RHO_CU_OHM_MM / (MAT.CU_1OZ_MM * w))
+        if d > 0:
+            drops[n] = d
+            if any(not ((src.get(t) or {"intent"}) <= {"intent", "part_table"}) for t in pts if inj.get(t)):
+                assumed.add(n)
+    if not drops:
+        return None, 0.0, "no rail carries a planned load"
+    n = max(drops, key=lambda k: (drops[k], k))
+    return n, drops[n], ("the rail whose shortest tree drops the most under the DC plan"
+                         + (" (assumed: class priors of the parts)" if n in assumed else ""))
 
 
 def belov_fp(a_mm, r_mm, er):
@@ -335,8 +377,8 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
             rep["skipped"][layer] = "the layer already has copper zones"
     want = [(l, net) for l in free]
     if mode == "gnd-pwr" and len(free) == 2:
-        rail, amps, rwhy = plane_rail(input_path, board, brief)
-        rep["rail"] = dict(net=rail, amps=amps, why=rwhy)
+        rail, volts, rwhy = plane_rail(input_path, board, brief)
+        rep["rail"] = dict(net=rail, volts=volts, why=rwhy)
         if rail is not None:
             want[1] = (free[1], rail)
     elif mode == "gnd-pwr":
@@ -360,7 +402,7 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     staged.write_text(W._insert(text, chunks), encoding="utf-8")
     rep["board"] = str(staged)
     log(f"[ref-planes] planes before routing: {', '.join(f'{rep['nets'][l]} on {l}' for l in rep['layers'])} ({why}"
-        + (f"; rail {rep['rail']['net']}: {rep['rail']['why']}, {rep['rail']['amps']:.3g} A" if rep.get("rail") else "")
+        + (f"; rail {rep['rail']['net']}: {rep['rail']['why']}, {rep['rail']['volts'] * 1e3:.3g} mV" if rep.get("rail") else "")
         + ")")
     return rep
 
