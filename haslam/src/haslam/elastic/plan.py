@@ -3045,7 +3045,8 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     rides with the bodies and is threaded through the new mesh. Only bands that no longer thread (dirty), bands
     whose crossings or overflow got worse than in `prev` (checked again after the searches), and bands in a
     conflict (carried or new, which the repair works off a few per round) are searched again, against the kept
-    ones; a band kept on its carried route does not end worse than it carried. Why each band was searched:
+    ones; a band kept on its carried route without being searched does not end worse than it carried (a hurt band
+    the searches cannot improve keeps its old route). Why each band was searched:
     summary()['searched']; the kept ones against what they carried: summary()['carried']. Same poses give the same
     plan."""
     mem = None if fresh or prev is None else getattr(prev, "memory", None)
