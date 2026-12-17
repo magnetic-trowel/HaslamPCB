@@ -355,6 +355,8 @@ def _call(ctx, which, fn, args):
 
 def ev(node, ctx):
     k = node[0]
+    if k == "val":   # a value folded in by _fold
+        return node[1]
     if k == "num":
         return node[1]
     if k == "str":
@@ -638,7 +640,17 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
                 out.min, out.rule = max(val, floor), "local override"
                 return out
     winner = None
-    for rule in board.rules:
+    idx = _index(board)
+    plain, conditioned = _ctype_rules(board, idx, ctype)
+    live = None
+    order = plain
+    if conditioned:
+        ka, kb = _item_key(a), _item_key(b)
+        live = (_live(board, idx, ka, a), _live(board, idx, kb, b) if b is not None else {}, ka, kb)
+        alive = [i for i in live[0] if i in conditioned] + [i for i in live[1] if i in conditioned]
+        if alive:
+            order = sorted(set(plain).union(alive))
+    for rule in (board.rules[i] for i in order):
         if not custom and rule.source == "custom":
             continue
         for c in rule.constraints:
@@ -655,7 +667,7 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
                 continue
             if ctype == "hole_to_hole" and not (a.get("drilled") or (b is not None and b.get("drilled"))):
                 continue
-            if rule.condition is not None and not _cond(board, rule, ctype, a, b, layer, geometric):
+            if rule.condition is not None and not _cond(board, rule, ctype, a, b, layer, geometric, live):
                 continue
             if c.min is not None:
                 out.min = c.min
@@ -683,15 +695,149 @@ def evaluate(board, ctype, a, b=None, layer=None, geometric=False, custom=True):
     return out
 
 
-def _cond(board, rule, ctype, a, b, layer, geometric):
+# ----------------------------------------------------------------------------- folding
+# DEAD END (tag dead-end/rule-fold-cache): a condition folded once per item, the parts that read only A as
+# values, and the residual folded again per B, both cached on the board per item. Correct (0 mismatches in
+# 1.7M checks) but on liion-balancer-4l (1454 rules, 1082 with conditions) constraints.plan took 3268 s and
+# peaked near 30 GB: items differ by width, layer and kind, so the per-item caches re-fold every condition
+# for thousands of items. Replaced by guard-indexed rules (fix/rule-eval-bridge-deadline).
+_LOCAL_FNS = {"isplated", "hasnetclass", "hasexactnetclass", "memberoffootprint", "existsonlayer",
+              "ismicrovia", "isblindvia", "isburiedvia", "isblindburiedvia", "getfield"}
+
+
+def _freeze(v):
+    if isinstance(v, dict):
+        return tuple(sorted((k, _freeze(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple, set, frozenset)):
+        return tuple(_freeze(x) for x in (sorted(v, key=repr) if isinstance(v, (set, frozenset)) else v))
+    return v
+
+
+def _item_key(item):
+    return None if item is None else _freeze(item)
+
+
+def _fold(node, side, item):
+    """`node` with what reads only item `side` ('A' or 'B') evaluated: ("val", v) when the whole node is
+    known, else a node of the same meaning for `ev`."""
+    k = node[0]
+    if k in ("val", "num", "str", "null"):
+        return node if k == "val" else ("val", ev(node, None))
+    if k == "prop":
+        if node[1].upper() == side and _PROPS.get(node[2].lower(), node[2].lower()) != "layer":
+            one = Ctx(item, None, None, "") if side == "A" else Ctx(None, item, None, "")
+            return ("val", _prop(one, node[1], node[2]))
+        return node
+    if k == "call":
+        f = node[2].lower()
+        args = [_fold(x, side, item) for x in node[3]]
+        if node[1].upper() == side and f in _LOCAL_FNS and all(x[0] == "val" for x in args):
+            one = Ctx(item, None, None, "") if side == "A" else Ctx(None, item, None, "")
+            return ("val", _call(one, node[1], node[2], args))
+        return ("call", node[1], node[2], args)
+    if k == "not":
+        x = _fold(node[1], side, item)
+        return ("val", 0.0 if truth(x[1]) else 1.0) if x[0] == "val" else ("not", x)
+    if k in ("and", "or"):
+        x = _fold(node[1], side, item)
+        if x[0] == "val":
+            if truth(x[1]) == (k == "or"):
+                return ("val", 1.0 if k == "or" else 0.0)
+            y = _fold(node[2], side, item)
+            return ("val", 1.0 if truth(y[1]) else 0.0) if y[0] == "val" else ("and", ("val", 1.0), y)
+        y = _fold(node[2], side, item)
+        if y[0] == "val" and truth(y[1]) == (k == "or"):
+            if not _calls_unknown(x):
+                return ("val", 1.0 if k == "or" else 0.0)
+        return (k, x, y)
+    if k == "neg":
+        x = _fold(node[1], side, item)
+        return ("val", ev(("neg", x), None)) if x[0] == "val" else ("neg", x)
+    if k == "arith":
+        x, y = _fold(node[2], side, item), _fold(node[3], side, item)
+        if x[0] == "val" and y[0] == "val":
+            return ("val", ev(("arith", node[1], x, y), None))
+        return ("arith", node[1], x, y)
+    if k == "cmp":
+        x, y = _fold(node[2], side, item), _fold(node[3], side, item)
+        if x[0] == "val" and y[0] == "val":
+            return ("val", ev(("cmp", node[1], x, y), None))
+        return ("cmp", node[1], x, y)
+    return node
+
+
+def _calls_unknown(node):
+    if not isinstance(node, tuple) or not node:
+        return False
+    if node[0] == "call":
+        return node[2].lower() not in _KNOWN_FNS or any(_calls_unknown(x) for x in node[3])
+    return any(_calls_unknown(x) for x in node[1:] if isinstance(x, tuple))
+
+
+_KNOWN_FNS = _LOCAL_FNS | GEOMETRIC | {"iscoupleddiffpair", "indiffpair", "memberofgroup", "memberof",
+                                       "memberofsheet", "memberofsheetorchildren", "fromto",
+                                       "hascomponentclass"}
+
+
+def _index(board):
+    sig = (id(board.rules), len(board.rules))
+    idx = board.__dict__.get("_fold_index")
+    if idx is None or idx["sig"] != sig:
+        idx = board.__dict__["_fold_index"] = dict(
+            sig=sig, pos={id(r): i for i, r in enumerate(board.rules)},
+            cond=[i for i, r in enumerate(board.rules) if r.condition is not None],
+            ctype={}, live={}, folds={})
+    return idx
+
+
+def _ctype_rules(board, idx, ctype):
+    got = idx["ctype"].get(ctype)
+    if got is None:
+        has = [i for i, r in enumerate(board.rules) if any(c.type == ctype for c in r.constraints)]
+        got = idx["ctype"][ctype] = ([i for i in has if board.rules[i].condition is None],
+                                     {i for i in has if board.rules[i].condition is not None})
+    return got
+
+
+def _live(board, idx, key, item):
+    got = idx["live"].get(key)
+    if got is None:
+        got = {}
+        for i in idx["cond"]:
+            r = _fold(board.rules[i].condition, "A", item)
+            if r[0] != "val" or truth(r[1]):
+                got[i] = r
+        idx["live"][key] = got
+    return got
+
+
+def _cond(board, rule, ctype, a, b, layer, geometric, live=None):
+    idx = _index(board)
+    i = idx["pos"].get(id(rule))
+    if i is None:
+        i, idx = -1, dict(folds={})
+        live = ({i: _fold(rule.condition, "A", a)}, {i: _fold(rule.condition, "A", b)} if b is not None else {},
+                None, None)
+    elif live is None:
+        ka, kb = _item_key(a), _item_key(b)
+        live = (_live(board, idx, ka, a), _live(board, idx, kb, b) if b is not None else {}, ka, kb)
+    la, lb, ka, kb = live
     try:
-        if truth(ev(rule.condition, Ctx(a, b, layer, ctype, geometric, board))):
-            return True
-        if b is not None and truth(ev(rule.condition, Ctx(b, a, layer, ctype, geometric, board))):
-            return True
+        for x, y, lx, ky in ((a, b, la, kb), (b, a, lb, ka)) if b is not None else ((a, b, la, kb),):
+            r = lx.get(i)
+            if r is None:
+                continue
+            if r[0] != "val" and y is not None:
+                k = (id(r), ky)
+                got = idx["folds"].get(k)
+                if got is None:
+                    got = idx["folds"][k] = (_fold(r, "B", y), r)
+                r = got[0]
+            if truth(r[1] if r[0] == "val" else ev(r, Ctx(x, y, layer, ctype, geometric, board))):
+                return True
     except KeyError as e:
         board.unsupported.add(str(e))
-        return geometric  # unknown function: assume it matches only on the strict pass
+        return geometric
     return False
 
 
