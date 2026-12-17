@@ -125,10 +125,14 @@ def layouts(candidates,key,front,rank,count):
     return summary
 
 
-def design(request,*,detail=False,folder=DOCS,fresh=None,run=None):
+def design(request,*,detail=False,folder=DOCS,fresh=None,run=None,accelerated=None,verify_margins=False):
     started = perf_counter()
-    if fresh is not None and run is not None:
+    if verify_margins and accelerated is None:
+        raise ValueError('extended verification requires a new accelerated run')
+    if sum(p is not None for p in (fresh,run,accelerated))>1:
         raise ValueError('choose one run source')
+    if accelerated is not None:
+        fresh = accelerated
     base = dict(schema='haslam.design-report/1',release=False)
     if not isinstance(request,dict) or request.get('schema')!='haslam.design/1':
         raise ValueError('expected haslam.design/1')
@@ -169,11 +173,18 @@ def design(request,*,detail=False,folder=DOCS,fresh=None,run=None):
     session = None
     if fresh is not None or run is not None:
         from run12 import prepare
-        session = prepare(Path(fresh if fresh is not None else run),controller,fresh is not None)
-    population_rows = session.population() if session else population(folder)
-    candidates = {k:v for k,v in population_rows
-                  if (not controller or CONTROLLERS[v[0].stage]==controller)
-                  and all(v[1][axis]<=limit for axis,limit in limits.items())}
+        session = prepare(Path(fresh if fresh is not None else run),controller,fresh is not None,
+                          accelerated=accelerated is not None,verify_margins=verify_margins)
+    def eligible():
+        rows = session.population() if session else population(folder)
+        return {k:v for k,v in rows if (not controller or CONTROLLERS[v[0].stage]==controller)
+                and all(v[1][axis]<=limit for axis,limit in limits.items())}
+    candidates = eligible()
+    if session and session.manifest.get('accelerated'):
+        if not candidates or count=='all' or (isinstance(count,int) and
+                count>=len({candidates[k][2]['sha256'] for k in select(candidates,priority)[1]})):
+            session.complete(controller)
+            candidates = eligible()
     base.update(method='M11 frozen simulation replay',required=required,
                 assumptions=dict(ambient_C=25,load='steady full power',ripple_filter_Hz=20000000,
                                  nominal_kHz=500,inductance_uH=5.6),
@@ -243,6 +254,8 @@ def design(request,*,detail=False,folder=DOCS,fresh=None,run=None):
             base['evidence'].update(revision=session.manifest['solver'],
                 sha256={'manifest.json':session.revision},verification='audit.json',
                 screen_max_error=session.audit['max_error'])
+            if session.manifest.get('accelerated'):
+                base['evidence']['comparison'] = 'Stressed subset versus both builds. Max errors use matched points only.'
     return base
 
 
@@ -251,8 +264,10 @@ def main():
     parser.add_argument('request',type=Path,nargs='?')
     parser.add_argument('--contract',action='store_true')
     parser.add_argument('--detail',action='store_true')
+    parser.add_argument('--verify-margins',action='store_true',help='Also preserve protection and loop fronts with --accelerated')
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--fresh',type=Path,help='Generate and verify boards in a new directory')
+    source.add_argument('--accelerated',type=Path,help='Screen, evolve and verify contenders in a new directory')
     source.add_argument('--run',type=Path,help='Rerank an existing verified run')
     args = parser.parse_args()
     try:
@@ -260,9 +275,12 @@ def main():
             result = contract()
         elif args.request:
             with args.request.open(encoding='utf-8-sig') as stream:
-                result = design(read_json(stream),detail=args.detail,fresh=args.fresh,run=args.run)
+                request = read_json(stream)
+            result = design(request,detail=args.detail,fresh=args.fresh,run=args.run,
+                            accelerated=args.accelerated,verify_margins=args.verify_margins)
         else:
-            result = design(read_json(sys.stdin),detail=args.detail,fresh=args.fresh,run=args.run)
+            result = design(read_json(sys.stdin),detail=args.detail,fresh=args.fresh,run=args.run,
+                            accelerated=args.accelerated,verify_margins=args.verify_margins)
         print(json.dumps(result,allow_nan=False,indent=2))
     except (ValueError,OSError) as e:
         parser.error(str(e))

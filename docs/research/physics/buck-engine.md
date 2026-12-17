@@ -2147,6 +2147,47 @@ The default selected i007 (TPS62933DRLR) from 15 distinct Pareto layouts. Separa
 
 **Timing.** Generation including both solver passes took 1,249.72 s wall time. The separately invoked audit, sealing, ranking and first export took another 4.07 s. Summed worker times were 567.30 s generation and retries, 1,369.79 s adaptive solves and 2,964.30 s direct solves. These concurrent times include contention. A subsequent serial rerun of `fresh12.solve` on i007 and d010 alternated method order and reproduced both sets of envelopes exactly. Adaptive took 4.90 and 16.88 s versus direct 9.88 and 35.27 s (2.07× combined). Ten warm calls to `design` requesting all alternatives from the same verified run had a median duration of 0.153 s including artifact validation. This is a reranking time. A fresh run still pays for both solvers.
 
+### M12c. Screening, evolution and selective verification
+
+The agent supplies the same intent and receives one recommendation. The host can now use `python design12.py intent12.json --accelerated RUN` or `design(request,accelerated=path)` with a new directory. Revisit that directory with `--run RUN`. Keep `--fresh` for the exhaustive M12b comparison. These are separate populations once evolution adds children.
+
+**Screen and evolve.** Start from the M12b synthesis and routing policy. The [screen](../../../tools/research/buck/screen12.py) solves the six targeted component cases across three line voltages on the adverse fabrication build. The other 12 conditions remain unseen at this stage. Every additional measurement can only worsen or preserve the adverse envelope for the same solver. Use two draws for thermal marking. Select diverse parents separately by architecture via Pareto layers and crowding distance. [Two generations](../../../tools/research/buck/evolve12.py) each take up to four discrete and two integrated parents without reusing parents. Children compete with the incumbents. Move components and reroute or edit the width of a ground pour or power trace. Recheck DRC, connectivity and saved return copper. Keep failures and retry within the run budget.
+
+**Incremental extraction.** Cache the scalar prism interaction matrix with the ordered triangle coordinates and thicknesses for each parent during search. Reuse entries only when both triangles match exactly at the same depth. Recompute rows and columns touching changed faces. Rebuild topology, contacts, resistance, inductance projection, thermal mesh and feedback. A parent cache miss is equivalent to a cold extraction. The cache uses temporary disk space during generation and is discarded when the host finishes the search.
+
+**Direct verification.** The [verifier](../../../tools/research/buck/verify12.py) first checks each controller family's predicted frontier. Solve all 30 conditions from fresh geometry and compare matching stressed points to estimate the largest screen discrepancies. Skip a board only when a directly feasible candidate from its own controller family strictly improves all three objectives even after subtracting each observed error from the board's partial envelope. Recompute that test after every new batch, including boards previously skipped. A failed circuit cannot eliminate another design. These radii are empirical. An unseen numerical error can invalidate a dominance decision.
+
+The default covers loss, ripple and temperature. Strict dominance in all three also protects power-only ties and arbitrary upper limits on those objectives within the observed error model. For other objectives use the additional verification pass via `refine(pool,evaluate,views=...)`. It checks every compensation option against the requested objective combinations, including margin maxima. The LLM-facing adapter retains its three primary objectives. Display direct metrics only. Asking for all layouts or a count beyond the checked frontier completes outstanding direct solves in the requested family and caches those results against the immutable manifest. The same fallback applies when no checked candidate qualifies.
+
+**Independent comparison.** Run in the M12b environment. Use the previous two-family RUN with all base boards, a fresh BENCH directory, and single-thread BLAS. The [benchmark](../../../tools/research/buck/bench12c.py) transfers geometry and synthesis metadata without scores to the workers. It does not rerun placement on the initial 48 boards. New children require actual routing and verification. The [audit](../../../tools/research/buck/audit12c.py) opens the held-out seed controls after selection, checks board identities and scenario values, and completes direct controls for skipped children. Keep BENCH/cache for cold matrix checks. The [serial test](../../../tools/research/buck/time12c.py) alternates solver order on matched retained and skipped layouts.
+
+```text
+python bench12c.py RUN BENCH
+python accelerate12.py BENCH
+python audit12c.py RUN BENCH
+python time12c.py BENCH
+python -m unittest test_accelerate12
+```
+
+**M12c results.** The [ledger](buck-m12c.csv) contains 300 circuit variants on 60 boards. The [audit](buck-m12c-audit.json) compares 5,400 screen conditions with the corresponding subset of 9,000 direct conditions. The 48 original boards were the M12b cohort used to identify the stress build. Their scores were withheld from the search. Only the 12 children (52 variants) are new geometry holdouts. All four recommendation policies chose the same candidates as enumeration.
+
+| Objective set | Direct frontier | Missed with primary checks | Missed with extended checks |
+| --- | ---: | ---: | ---: |
+| Loss and ripple | 82 | 0 | 0 |
+| Add temperature | 101 | 0 | 0 |
+| Add current headroom to thermal objectives | 108 | 7 | 0 |
+| Add phase and gain margins to thermal objectives | 87 | 39 | 0 |
+
+There were no extra members in these comparisons. The default verified 21 layouts and 101 variants, preserving both primary fronts and all 180 single-axis boundary decisions. Use the host flag `--verify-margins` with `--accelerated` when protection and loop fronts matter. Replaying the additional checks on the exhaustive controls required 41 layouts and preserved all four fronts. Find the verified fronts in the generated audit. The LLM still sees a single recommendation. The 21-board primary set is insufficient for subsequent margin optimization.
+
+Matched maximum errors were 0.0696 mW, 3.335 µV, 0.03913 °C, 0.237 mA headroom, 0.00136° phase and 0.000323 dB gain. All 26,640 matched changes from the first stressed component case agreed in direction. The partial screen and full envelopes agreed on all 134,550 pairwise comparisons of the primary objectives. There were 36 disagreements on headroom, 527 on phase and three on gain. Omitting nominal fabrication can shift the minimum phase margin by 1.158° despite close agreement at matched points. Do not use that partial margin as a release test.
+
+Nine children entered the thermal frontier. Both extreme designs improved. Minimum sampled ripple fell from 8.239 to 8.096 mV and the lowest peak fell from 57.97 to 57.21 °C on different boards. The balanced recommendation stayed i007. The search cannot establish global optimality.
+
+**Cost.** The seed screen took 200.98 s, two generations took 81.57 s and direct verification took 331.31 s with four workers. The 613.86 s total excludes original seed routing, the independent audit and package export. A separate end-to-end integrated-only request including extended verification and export took 71.61 s. The [serial comparison](buck-m12c-serial.json) measured 62.48 s for four direct solves versus 45.18 s for screening all four plus the two required direct solves (1.38×). Replaying paired worker costs over all 60 boards gives an estimated 1.62× for primary checks or 1.08× with extended verification. These estimates combine solver timings from runs with different contention. They exclude routing and do not measure a full fresh-run wall-clock speedup.
+
+Incremental interactions retained 11,481 of 21,850 child triangles. Cold and updated scalar matrices differed by at most 3.64e−12 in absolute kernel values. Kernel computation took 14.05 versus 19.70 s, excluding file I/O and the rest of assembly. The measured speedups for two trace edits, four pour edits and six placement changes were 4.50×, 1.70× and 1.16× respectively. Full extraction and solve savings depend on the unchanged geometry.
+
 ### Next M12 work
 
 - [ ] Test brief extraction against paraphrases, omissions, contradictory units and unsupported constraints. Check that the structured intent preserves every mandatory condition before running an expensive study.

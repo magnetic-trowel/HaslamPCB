@@ -29,7 +29,7 @@ def read(path):
     return json.loads(path.read_text(encoding='utf8'))
 
 
-def seal(out,summary,stages,revision):
+def seal(out,summary,stages,revision,*,accelerated=False):
     started = perf_counter()
     names = [k for k in summary['names'] if k]
     if any(not re.fullmatch('[di][0-9]{3}',k) for k in names):
@@ -41,30 +41,55 @@ def seal(out,summary,stages,revision):
     expected = [dict(process=asdict(p),cards=[asdict(c) for c in cs]) for p,cs in scenarios()]
     if json.loads(json.dumps(summary['scenarios']))!=json.loads(json.dumps(expected)):
         raise ValueError('scenario mismatch')
-    audit(out,names)
-    files = ['run.json','comparison.csv','audit.json']
+    files = ['run.json','audit.json']
+    if accelerated:
+        report = read(out/'selection.json')
+        if (set(report['verified'])|set(report['witnesses'])!=set(names) or
+                set(report['verified']) & set(report['witnesses'])):
+            raise ValueError('incomplete adaptive search')
+        records = [read(out/(name+'.json')) for name in names]
+        controls = [r['direct'] for r in records if 'direct' in r]
+        from optimize11 import VIEWS
+        from decide11 import project
+        views = list(VIEWS) if report.get('verify_margins') else ['power','thermal']
+        rows = {r['name']+'/'+k:v for r in records if 'direct' in r for k,v in r['direct']['results'].items()}
+        a = dict(layouts=len(records),designs=sum(len(r['fast']['results']) for r in records),
+                 direct_layouts=len(controls),direct_designs=sum(len(c['results']) for c in controls),
+                 rejected=sum(bool(r['reasons']) for c in controls for r in c['results'].values()),
+                 fronts={v:sorted(project(rows,VIEWS[v])['front']) for v in views},
+                 max_error=report['screen_error'],release=False)
+        a['conditions'] = sum(len(b['cards'])*3 for b in summary['scenarios'])*a['designs']
+        write(out/'audit.json',a)
+        files.extend(['selection.json','generation.json'])
+    else:
+        audit(out,names)
+        files.append('comparison.csv')
     files.extend(f.name for f in out.glob('*.failed'))
     files += [n+suffix for n in names for suffix in ('.json','.routes','.kicad_pcb')]
     manifest = dict(schema='haslam.fresh-buck/1',domain=DOMAIN,stages=stages,solver=revision,
                     challenge=FILES['buck-m11-challenges.json'],release=False,
-                    files={f:digest(out/f) for f in files},audit_s=perf_counter()-started)
+                    accelerated=accelerated,files={f:digest(out/f) for f in files},audit_s=perf_counter()-started)
     write(out/'manifest.json',manifest)
     return manifest
 
 
-def prepare(out,controller,fresh):
+def prepare(out,controller,fresh,*,accelerated=False,verify_margins=False):
     stages = [s for s,c in CONTROLLERS.items() if not controller or controller==c]
     revision = version()
     if fresh:
-        summary = generate_run(out,stages)
-        manifest = seal(out,summary,stages,revision)
+        if accelerated:
+            from accelerate12 import generate
+            summary = generate(out,stages,verify_margins=verify_margins)
+        else:
+            summary = generate_run(out,stages)
+        manifest = seal(out,summary,stages,revision,accelerated=accelerated)
     else:
         manifest = read(out/'manifest.json')
         if (manifest.get('schema')!='haslam.fresh-buck/1' or manifest['solver']!=revision
                 or manifest['domain']!=DOMAIN or not set(stages)<=set(manifest['stages'])
                 or manifest['challenge']!=FILES['buck-m11-challenges.json']):
             raise ValueError('stale run or missing architecture')
-        for name in ('run.json','audit.json','comparison.csv'):
+        for name in ('run.json','audit.json','selection.json' if manifest.get('accelerated') else 'comparison.csv'):
             check(out,manifest,name)
         summary = read(out/'run.json')
     return Run(out,manifest,summary)
@@ -80,6 +105,41 @@ class Run:
         self.out,self.manifest,self.summary = out,manifest,summary
         self.audit = read(out/'audit.json')
         self.revision = digest(out/'manifest.json')
+        self.extra = {}
+
+    def complete(self,controller):
+        """Explicit requests beyond the verified frontier need the remaining direct solves."""
+        if not self.manifest.get('accelerated'):
+            return
+        from concurrent.futures import ProcessPoolExecutor
+        from verify12 import verify
+        pending = read(self.out/'selection.json')['witnesses']
+        tasks = []
+        folder = self.out/'supplement'/self.revision
+        folder.mkdir(parents=True,exist_ok=True)
+        for n in pending:
+            data = read(self.out/(n+'.json'))
+            if controller and CONTROLLERS[data['choice']['stage']]!=controller:
+                continue
+            path = folder/(n+'.json')
+            if not path.exists():
+                tasks.append((self.out,n))
+                continue
+            item = read(path)
+            if (item['board']!=data['sha'] or item['manifest']!=self.revision or
+                    item['digest']!=hashlib.sha256(json.dumps(item['result'],allow_nan=False).encode()).hexdigest()):
+                raise ValueError('stale supplementary result')
+            self.extra[n] = item['result']
+        if tasks:
+            with ProcessPoolExecutor(self.summary['workers']) as executor:
+                for n,result in executor.map(verify,tasks):
+                    checksum = hashlib.sha256(json.dumps(result,allow_nan=False).encode()).hexdigest()
+                    with TemporaryDirectory(dir=folder) as temp:
+                        path = Path(temp)/(n+'.json')
+                        write(path,dict(board=self.manifest['files'][n+'.kicad_pcb'],manifest=self.revision,
+                                        digest=checksum,result=result))
+                        path.replace(folder/path.name)
+                    self.extra[n] = result
 
     def population(self):
         for name in self.summary['names']:
@@ -88,7 +148,10 @@ class Run:
             for suffix in ('.json','.routes','.kicad_pcb'):
                 check(self.out,self.manifest,name+suffix)
             data = read(self.out/(name+'.json'))
-            for k,v in data['direct']['results'].items():
+            direct = data.get('direct',self.extra.get(name))
+            if direct is None and self.manifest.get('accelerated'):
+                continue
+            for k,v in direct['results'].items():
                 if v['reasons']:
                     continue
                 q = Choice(**v['choice'])
@@ -109,12 +172,24 @@ class Run:
                                   rejected=a['rejected'],failed_layouts=self.summary['names'].count(None),
                                   checks=['KiCad refill for pours, DRC and connectivity','paired numerical audit']))
         base['uncertainty'].append('Two selected fabrication cases with different component draws. Research footprints.')
+        if self.manifest.get('accelerated'):
+            base['method'] = 'M12c stress screening, two evolutionary rounds, direct finalist ranking'
+            coverage = base['coverage']
+            coverage.update(screen_conditions_per_design=18,
+                            verified_views=list(a['fronts']),
+                            direct_layouts=a['direct_layouts']+len(self.extra),
+                            direct_designs=a['direct_designs']+sum(len(r['results']) for r in self.extra.values()))
+            coverage['rejected'] += sum(bool(v['reasons']) for r in self.extra.values() for v in r['results'].values())
+            coverage['direct_conditions_per_design'] = coverage.pop('conditions_per_design')
+            coverage['checks'][-1] = 'Direct checks of contenders and sampled screen error'
+            base['uncertainty'].append('Screening uses observed errors. Counts and rankings cover directly checked survivors.')
 
     def export(self,key,d):
         start = perf_counter()
         name = key.split('/')[0]
         info = read(self.out/(name+'.json'))
-        if d.key not in info['direct']['results'] or info['direct']['results'][d.key]['reasons']:
+        direct = info.get('direct',self.extra.get(name))
+        if not direct or d.key not in direct['results'] or direct['results'][d.key]['reasons']:
             raise ValueError('unverified choice')
         base = self.out/(name+'.kicad_pcb')
         check(self.out,self.manifest,base.name)

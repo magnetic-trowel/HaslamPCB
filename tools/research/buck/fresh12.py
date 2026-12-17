@@ -64,7 +64,7 @@ def solve(job,reference):
     return dict(seconds=perf_counter()-start,rows=rows,results=results)
 
 
-def worker(task):
+def worker(task,*,cache_dir=None):
     out,stage,i,seed = task
     start = perf_counter()
     d = synthesize(stage,i)
@@ -92,6 +92,9 @@ def worker(task):
             sha = digest(path)
             data = dict(name=name,seed=t,choice=asdict(d),stack=stack,width=width,half=half,
                         sha=sha,warnings=warnings,route_s=perf_counter()-start,errors=errors)
+            if cache_dir is not None:
+                from screen12 import save_screen
+                return save_screen(out,cache_dir,data,routes,d)
             job = path,sha,stack,d
             for ref in (bool(i%2),not bool(i%2)):
                 data['direct' if ref else 'fast'] = solve(job,ref)
