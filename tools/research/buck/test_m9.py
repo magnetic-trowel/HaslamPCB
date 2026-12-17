@@ -45,8 +45,11 @@ class Synthesis(TestCase):
             result = synthesize(study,root)
             scores = result['scores']
             self.assertEqual(len(scores),24)
-            self.assertEqual(sum(v['pass_limits'] for v in scores.values()),9)
-            self.assertEqual(result['front'],['562-1000-68','562-1200-68','562-820-68'])
+            self.assertTrue(result['front'])
+            eligible = {k:(r['worst_loss_W'],r['worst_ripple_V'],-r['phase_deg'],-r['min_crossover_Hz'])
+                        for k,r in scores.items() if r['pass_limits']}
+            self.assertEqual(set(result['front']),{k for k,v in eligible.items()
+                if not any(w!=v and all(a<=b for a,b in zip(w,v)) for w in eligible.values())})
             for k in result['front']:
                 self.assertEqual(len(scores[k]['cases']),9)
                 folder = root/k
@@ -55,7 +58,7 @@ class Synthesis(TestCase):
                 with (folder/'bom.csv').open() as f:
                     bom = {r['ref']:r for r in csv.DictReader(f)}
                 self.assertEqual(len(bom),32)
-                self.assertEqual(bom['L1']['mpn'],'XGL4030-562MEC')
+                self.assertEqual(bom['L1']['mpn'],'XGL4030-'+k.split('-')[0]+'MEC')
                 self.assertEqual(bom['R4']['value'],k.split('-')[1]+'R')
                 path = folder/'staging.kicad_pcb'
                 board = load(path)

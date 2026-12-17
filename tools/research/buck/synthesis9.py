@@ -28,11 +28,14 @@ def evaluate(parts,boundaries):
             score = point(boundary,FINE,True,corner,network=network)
             if 'blocked' in score:
                 return dict(pass_limits=False,blocked=score['blocked'])
+            # M8c's historical study limits are not part of the design brief.
+            score.pop('pass_limits',None)
             cases.append(dict(boundary=boundary['id'],scenario=label,**score))
     points = [p for case in cases for p in case['points']]
     if not points:
         raise ValueError('missing boundary cases')
-    return dict(pass_limits=all(case['pass_limits'] for case in cases),
+    return dict(pass_limits=all(p['phase_deg']>0 and p['crossings']==1 and
+                                (p['gain_dB'] is None or p['gain_dB']>0) for p in points),
                 worst_loss_W=max(p['loss_W'] for p in points),
                 worst_ripple_V=max(p['ripple_V'] for p in points),
                 peak_A=max(p['peak_A'] for p in points),
@@ -66,7 +69,7 @@ def synthesize(study,out):
     result = dict(schema='haslam.buck-search/1',release=False,required=study['required'],
                   brief=study['brief'],unresolved=study.get('unresolved',[]),
                   assumptions=['M8c proxy temperatures and routing', '500 kHz nominal',
-                               '15 mV at 20 MHz and 2.4 A are study limits',
+                               'Ripple reported through a 20 MHz measurement filter',
                                'Support circuitry and protection require independent verification'],
                   axes=['worst_loss_W','worst_ripple_V','-phase_deg','-min_crossover_Hz'],
                   front=front,scores=scores)

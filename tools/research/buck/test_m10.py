@@ -7,7 +7,7 @@ from unittest import TestCase,skipUnless
 from test_m9b import I,D
 from escape10 import fanout,plan,box,overlap
 from evolve10 import recover,place,mutate,build,render,inspect,write
-from audit10 import population,shortlist,guarded
+from audit10 import population,guarded
 from report10 import direction
 from dataclasses import asdict
 
@@ -53,8 +53,6 @@ class Layout(TestCase):
     def test_replay(self):
         a = dict(screen=dict(filtered_V=.017,peak_A=2.43),reference=dict(filtered_V=.014))
         b = dict(screen=dict(filtered_V=.016,peak_A=2.5),reference=dict(filtered_V=.016))
-        self.assertTrue(shortlist(a))
-        self.assertFalse(shortlist(b))
         self.assertEqual(direction([('a','b')],dict(a=a,b=b),'filtered_V'),[0,1,0,1])
 
     def test_guard(self):

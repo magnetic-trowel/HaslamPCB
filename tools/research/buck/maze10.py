@@ -85,7 +85,7 @@ def decode(index):
     return index%581,(index//581)%481,index//(581*481)
 
 
-def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False):
+def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,plane=None):
     rng = Random(seed)
     nets = records(parts)['nets']
     codes = {k:i for i,k in enumerate(sorted(nets),1)}
@@ -109,6 +109,31 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False):
             # Q3A drain fingers already touch the common drain land.
             if net and not (ref.startswith('Q') and 5<=i<=8):
                 pads[net].append((round(x),round(y),ref))
+    if plane:
+        if plane.layer!='B.Cu':
+            raise ValueError('two-layer router expects a back reference')
+        def grid_point(xy):
+            return tuple(round(10*(v-11)) for v in xy)
+        stitches = {ref:grid_point(xy) for ref,xy in plane.sites.items()}
+        # Reserve the bounding box even for angled zone edges.
+        corridor = grid_point([min(c) for c in zip(*plane.outline)]+[max(c) for c in zip(*plane.outline)])
+        ground = codes[plane.net]
+        if not stitches.keys()<={ref for _,_,ref in pads[plane.net]}:
+            raise ValueError('missing return pad')
+        obstacles.append((*corridor,1,ground,0))
+        remaining = []
+        for x,y,ref in pads[plane.net]:
+            if ref in stitches:
+                a,b = stitches[ref]
+                tracks.append((x,y,a,b,0,ground,.3))
+                obstacles.append((min(x,a)-1.5,min(y,b)-1.5,max(x,a)+1.5,max(y,b)+1.5,0,ground,0))
+                if (a,b,ground) not in vias:
+                    vias.append((a,b,ground))
+                    obstacles.append((a-3,b-3,a+3,b+3,2,ground,2))
+                if ref!=plane.anchor:
+                    continue
+            remaining.append((x,y,ref))
+        pads[plane.net] = remaining
     if reserve:
         # Give small passive pads a reachable layer-change option. Reserve
         # copper only in the search mask. Do not emit unused vias or stubs.

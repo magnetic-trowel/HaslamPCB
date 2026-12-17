@@ -20,7 +20,7 @@ AXES = ('loss_W','filtered_V','partial_USD','land_mm2','divider_span_V')
 SCENARIOS = [('nominal',Corner(),1),('slow',HIGH,0),('fast',LOW,2)]
 
 
-def evaluate(d,parts,boundaries,n=512,reference=True):
+def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate):
     a = auxiliary(d,parts)
     clock = CLOCKS[d.stage,d.clock]
     network = (Compensation(divider_scale=d.scale) if d.integrated else
@@ -45,15 +45,11 @@ def evaluate(d,parts,boundaries,n=512,reference=True):
             if not d.integrated and fs!=c.fs:
                 raise ValueError('oscillator mismatch')
             for r in b['points']:
-                v = simulate(r,c,n,reference,network=network,population=d.bank,
-                             integrated_hz=fs if d.integrated else None)
+                v = point_solver(r,c,n,reference,network=network,population=d.bank,
+                                 integrated_hz=fs if d.integrated else None)
                 vin = r['vin']
                 extra = vin**2/(parts['R7']['ohm']+parts['R8']['ohm'])
                 reasons = []
-                if v['peak_A']>2.4:
-                    reasons.append('peak')
-                if v['ripple_V']>.015:
-                    reasons.append('filtered ripple')
                 if d.integrated:
                     if v['cout_F']<(15e-6 if d.clock==500 else 10e-6):
                         reasons.append('effective C')
@@ -64,10 +60,10 @@ def evaluate(d,parts,boundaries,n=512,reference=True):
                     if v['peak_A']>a['high_trip_min_A'] or v['peak_A']-v['ripple_A']>a['low_trip_min_A']:
                         reasons.append('internal current limit')
                 else:
-                    if v['phase_deg']<45 or v['gain_dB'] is None or v['gain_dB']<6:
-                        reasons.append('loop margin')
-                    if v['crossings']!=1 or v['fc_Hz']>fs/10:
-                        reasons.append('crossover')
+                    if v['phase_deg']<=0 or (v['gain_dB'] is not None and v['gain_dB']<=0):
+                        reasons.append('nonpositive stability margin')
+                    if v['crossings']!=1:
+                        reasons.append('unresolved multiple crossings')
                     rd = c.dcr*(1+.00393*(r['temperature_C']['L1']-25))
                     v['trip_min_A'] = (.99*parts['R11']['ohm']*9.5e-6-.005)/rd
                     if v['peak_A']>=v['trip_min_A']:
@@ -86,6 +82,8 @@ def evaluate(d,parts,boundaries,n=512,reference=True):
                    land_mm2=sum(w*h for p in parts.values() for _,_,_,w,h in p['lands']))
     if not d.integrated:
         metrics.update(phase_deg=min(v['phase_deg'] for v in cases),
+                       gain_dB=min((v['gain_dB'] for v in cases if v['gain_dB'] is not None),default=None),
+                       max_cross_ratio=max(v['fc_Hz']/v['fs_Hz'] for v in cases),
                        min_cross_Hz=min(v['fc_Hz'] for v in cases))
     warnings = ['wideband convergence', 'proxy temperatures', 'partial sourcing']
     if d.integrated:

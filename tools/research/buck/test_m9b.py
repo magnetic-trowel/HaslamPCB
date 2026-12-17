@@ -57,8 +57,9 @@ class SynthesisB(TestCase):
         for d in [Choice('integrated',1200,'222',2,1,2,0,0,'internal'),
                   Choice('discrete',500,'562',4,2,1,1000,68,'low')]:
             v = evaluate(d,build(d),fixtures())
-            self.assertTrue(v['reasons'])
             if d.integrated:
+                self.assertGreater(v['filtered_V'],.015)
+                self.assertNotIn('filtered ripple',v['reasons'])
                 self.assertEqual({r['fs_Hz'] for r in v['cases']},{1e6,1.2e6,1.35e6})
             else:
                 self.assertIn('hot DCR trip',v['reasons'])
@@ -88,7 +89,8 @@ class SynthesisB(TestCase):
                 path = folder/(stack+'-routed.kicad_pcb')
                 path.write_text(routed(p,stack))
                 r = feedback(folder,path,stack)
-                self.assertEqual(r['decision_changed'],stack=='thin')
+                self.assertFalse(r['decision_changed'])
+                self.assertEqual(r['routed']['filtered_V']>.015,stack=='thin')
                 self.assertFalse(r['release'])
             payload = json.loads((folder/'circuit.json').read_text())
             payload['parts']['U1']['pins']['1'] = 'GND'

@@ -11,7 +11,7 @@ BODY = {'XGL4030':(4.4,4.4),'PWP0016A':(7.4,5.2),'Q3A':(3.8,3.6),
         '0603':(2.5,1.1),'wire':(6.6,3.2),'SOD-123':(4.5,1.9)}
 
 
-def place(parts,seed):
+def place(parts,seed,*,fixed=None):
     rng = Random(seed)
     xy = {}
     pins = {k:{int(i):np.array([x,y]) for i,x,y,_,_ in p['lands']} for k,p in parts.items()}
@@ -25,6 +25,9 @@ def place(parts,seed):
     sites = np.column_stack((xs.ravel(),ys.ravel()))
     sizes = {k:np.array(BODY[p['package']])/2 for k,p in parts.items()}
     anchors = {'J1':(15,rng.randint(23,47)),'J2':(65,rng.randint(23,47)),hub:center}
+    if fixed:
+        anchors.update(fixed)
+        center = np.array(anchors[hub])
     for k,v in anchors.items():
         xy[k] = np.array(v,dtype=float)
     edges = {k:[] for k in parts}
@@ -61,6 +64,8 @@ def place(parts,seed):
         dx,dy = sizes[k]
         ok = ((sites[:,0]>=11+dx)&(sites[:,0]<=69-dx)&
               (sites[:,1]>=11+dy)&(sites[:,1]<=59-dy))
+        if fixed:
+            ok &= sites[:,1]>=anchors['Q2'][1]+4+dy
         for j,(x,y) in xy.items():
             a,b = sizes[j]+sizes[k]+gap
             if 'U1' in (k,j):

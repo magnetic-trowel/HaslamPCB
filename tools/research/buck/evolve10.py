@@ -8,13 +8,13 @@ from random import Random
 from time import perf_counter
 from hashlib import sha256
 import json
-import numpy as np
 from catalog9b import Choice,build
 from search9b import evaluate,fixtures,write
 from feedback9b import extract,inspect
 from diffusion import cycle_field,reduce
 from place10 import place,mutate
 from maze10 import route,render
+from pareto10 import diversify
 
 BAND = 78e6
 AXES = ('loss_W','filtered_V','length_mm','vias')
@@ -101,23 +101,10 @@ def family(out,d,stage,generation,index,parent,robust):
 
 
 def select(pool,count):
-    # Penalties are screen-only. Keep multiple parents and one representative
-    # per placement so a narrow/wide sibling pair cannot crowd out both slots.
-    candidates = {}
-    for item in pool:
-        for r in item['rows']:
-            v = r['screen']
-            penalty = max(0,v['filtered_V']/.015-1)+len(set(v['reasons'])-{'filtered ripple'})
-            candidates[r['id']] = [v['loss_W'],v['filtered_V'],r['length_mm'],r['vias'],penalty]
-    keys = sorted(candidates)
-    values = np.array([candidates[k] for k in keys])
-    ranks = np.argsort(np.argsort(values[:,:4],axis=0,kind='stable'),axis=0,kind='stable')/len(keys)
-    weights = [[.45,.4,.1,.05],[.7,.2,.05,.05],[.2,.7,.05,.05],[.2,.2,.3,.3]]
-    selected = []
-    while len(selected)<count:
-        cost = ranks @ weights[len(selected)%len(weights)]+values[:,-1]
-        i = next(i for i in np.argsort(cost) if keys[i][:-2] not in selected)
-        selected.append(keys[i][:-2])
+    # Sample extremes and then the widest gaps in each nondominated layer.
+    candidates = {r['id']:[r['screen']['loss_W'],r['screen']['filtered_V'],r['length_mm'],r['vias']]
+                  for item in pool for r in item['rows']}
+    selected = diversify(candidates,{k:k[:-2] for k in candidates},count)
     return [next(r for r in pool if r['id']==k) for k in selected]
 
 

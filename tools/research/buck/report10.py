@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
-from audit10 import population,shortlist,guarded
+from audit10 import population,guarded
 from audit8c import match,skyline
 from evolve10 import AXES,STAGES,Choice,write
 
@@ -41,7 +41,7 @@ def summary(items,out):
                 changes.append((item['parent']+i[-2:],i))
             record = {k:v for k,v in r.items() if k!='screen'}
             record.update(parent=item['parent'],generation=item['generation'],seed=item['seed'],
-                          circuit=Choice(**item['choice']).key,stack=item['stack'],selected=shortlist(r))
+                          circuit=Choice(**item['choice']).key,stack=item['stack'])
             for key in ('screen','reference'):
                 data = rows[i][key]
                 record.update({key+'_'+k:data[k] for k in FIELDS})
@@ -51,14 +51,14 @@ def summary(items,out):
         return {i:[(r|r[method])[k] for k in AXES] for i,r in rows.items()
                 if not valid or not r[method]['reasons']}
     fast,full = objectives('screen',True),objectives('reference',True)
-    kept = {i:v for i,v in full.items() if shortlist(rows[i])}
     ids = guarded(list(rows.values()))
+    kept = {i:v for i,v in full.items() if i in ids}
     all_ref = objectives('reference',False)
     front = skyline(full)
     for r in ledger:
         r['front'] = r['id'] in front
         r['guarded'] = r['id'] in ids
-    stats = dict(n=len(rows),passed=[len(fast),len(full)],selected=sum(map(shortlist,rows.values())),
+    stats = dict(n=len(rows),passed=[len(fast),len(full)],selected=len(ids),
                  guarded=len(ids),guarded_s=sum(rows[i]['reference']['seconds'] for i in ids),
                  guarded_front=match({i:all_ref[i] for i in ids},all_ref),
                  front=match(fast,full),rescored=match(kept,full),
@@ -72,7 +72,7 @@ def summary(items,out):
         if not np.isfinite(v).all():
             raise ValueError('non-finite '+k)
         if k=='seconds':
-            stats[k] = [*v.sum(axis=1),sum(r['reference'][k] for r in rows.values() if shortlist(r))]
+            stats[k] = [*v.sum(axis=1),sum(r['reference'][k] for i,r in rows.items() if i in ids)]
             continue
         diff = abs(v[0]-v[1])
         stats[k] = dict(abs=np.percentile(diff,[50,95,100]).tolist(),

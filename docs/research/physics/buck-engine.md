@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M10](#m10-autonomous-placement-and-routing) evolves and audits integrated and discrete layouts. Discrete electrical feasibility remains open. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M10 joint search](#m10-joint-search) compares discrete layouts with continuous returns and separately modeled capacitor banks. Ripple is a tradeoff. The brief specifies no ripple ceiling. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1544,6 +1544,8 @@ Proceed through M9–M12 with research models. Earlier hold decisions above reco
 
 ## M9. Complete converter synthesis
 
+**Policy change after M10.** Treat all numerical ceilings in earlier experiment controls as historical assumptions. The original M9 and M10 ledgers below used those controls. They do not define electrical requirements for future synthesis. Use the [joint search](#m10-joint-search) for the current interpretation. The original M9 and M10 reproduction commands require commit 9f6d66ae to reproduce the historical selections.
+
 Start with the current research models and keep the TODO gates visible. Enumerate discrete and integrated implementations, switching frequency, inductors and capacitor banks, compensation and feedback, input supply, sensing, protection, connectors and stackup. Produce a complete pin-level netlist with verified parts, qualified land patterns, source evidence and explicit gaps. Return trade-offs across efficiency, price, area, thermal limits, EMI, ripple and robustness.
 
 ### M9a. First executable synthesis and placement handoff
@@ -1617,7 +1619,7 @@ python -m unittest test_m9b
 
 ## M10. Autonomous placement and routing
 
-**Decision.** Keep the [evolutionary search](../../../tools/research/buck/evolve10.py) experimental. It produced 120 distinct placements and 240 distinct DRC-checked layouts. See the [paired ledger](buck-m10.csv). Only the integrated path has electrically eligible layouts under the M9b assumptions. No layout is cleared for manufacture.
+**Historical control.** The [evolutionary search](../../../tools/research/buck/evolve10.py) produced 120 distinct placements and 240 distinct DRC-checked layouts. See the [paired ledger](buck-m10.csv). Its discrete rejection count depended on experimental ceilings that the brief never requested. No layout is cleared for manufacture.
 
 ### Package escape before global routing
 
@@ -1680,6 +1682,40 @@ python -m unittest test_m10
 
 - [ ] Connect the package contract to the host BGA planner. Include board-specific mask and fab constraints, rotation, adjacent packages, paired signals, actual exit demand and legal layer pairs. Recheck translated cached patterns against external obstacles. Separate proven capacity failures from exhausted search. Test real BGA grids and four-sided fine-pitch devices on held-out boards.
 - [ ] Return failed corridors to placement, optimize continuous ground returns and pours, retune discrete sense and component choices within fault limits, and rerun thermal and stability verification. Compare evolution against equally budgeted independent starts. Include failed seeds in a holdout speed and recall study with the retry policy enabled.
+
+### M10 joint search
+
+**Scope.** Develop the physics submodule independently. Use the discrete converter as a regression fixture for placement, return continuity, branch currents and tradeoff selection. No changes to the host placer or router. The original brief leaves ripple, measurement bandwidth and other performance preferences unresolved. Report both 20 MHz filtered and modeled wideband ripple. Do not infer a ripple ceiling, peak current budget or desired control margins. Report the modeled operating limits separately, including protection trips and nonpositive margins. Multiple loop crossings require review. Keep all cases in the exhaustive audit. A simulation without flags is not a hardware qualification.
+
+**Reusable pieces.** A [return requirement](../../../tools/research/buck/return10.py) specifies the net, layer, polygon, stitch positions and routing anchor. Before routing, keep competing bottom copper and vias outside its envelope. After KiCad refill, require one connected piece covering the interior and the stitch annuli. Check actual holes on the requested net and layer, then reimport the saved copper. The interior check allows 0.1 mm at the boundary for rounded corners. The [fixture](../../../tools/research/buck/pour10.py) supplies a rectangular 5 or 7.2 mm wide bottom pour beneath the power path. This protects a local return corridor. It does not ensure continuous reference for every signal.
+
+[Pruning](../../../tools/research/buck/pareto10.py) compares objective vectors in native units. Exact ties survive. With supplied error radii, discard only when the worst case of one candidate dominates the best case of another. The caller owns error bounds. Point pruning offers no guarantee on a different mesh. Select parents from successive fronts using normalized crowding distance, with at most one parent per geometry family. Keep this search budget separate from the reported frontier.
+
+**Joint experiment.** Compare 18 distinct placements with two pour widths each. Vary input count (2 or 4), output count (2, 3 or 4), placement, trace width and stack. Reuse each extracted field with six R4/C10 pairs. Additional capacitor pads each get a separate port, ESR, ESL, bias response and solved branch current. Use the hotter inherited output capacitor temperature for added parts. The prescribed PWM model permits sharing the switching solution across compensation variants on one layout. Recompute the averaged loop for every network. Changing the power stage or adopting a closed-loop switching model invalidates that reuse.
+
+[Ledger](buck-m10-joint.csv) covers 216 circuit/layout combinations, 27 cases each. All 36 routed layouts passed connectivity and DRC apart from library warnings. Six placement seeds were rejected before the study filled its slots. No modeled current trip, nonpositive margin or multiple crossover was reported. The two extremes illustrate why a scalar cutoff was inappropriate. The lowest loss is 0.682 W at 15.80 mV. The lowest filtered ripple is 11.50 mV at 0.742 W. Both remain selectable.
+
+| Minimize unless marked ↑ | Reference candidates | Fast overlap | Layouts retained for verification |
+| --- | ---: | ---: | ---: |
+| Loss, filtered ripple | 66 | 66 | 11/36 |
+| Add length and vias | 96 | 96 | 16/36 |
+| Loss, filtered ripple, partial cost, phase ↑, gain margin ↑, minimum crossover ↑ | 108 | 108 | 36/36 |
+
+The reference uses exhaustive pairwise dominance, QR field reduction and a constrained circuit solve with fresh switching calculations. The screen uses cycle-space reduction, condensed constraints and compensation reuse. Both use 128 harmonics, a 78 MHz field band and 1.5 mm target span. Worst relative difference across measured loss, ripple, peak and margins was below 4 × 10⁻¹¹ percent on this shared discretization. Both loss and ripple direction agreed on 18/18 width changes. Phase and gain direction each agreed on 180/180 comparisons across widths and compensation changes. The original 2 mm, 80-harmonic pilot missed two of eleven loss/ripple layouts and reached 33.4% wideband error. Matching harmonics alone still missed those layouts. Do not use the coarse mesh alone to prune.
+
+**Speed and accuracy.** [Six warmed serial pairs](../../../tools/research/buck/serial10p.py) alternating solver order took 20.94 s versus 73.45 s, 3.51× for extraction plus six component choices per layout. Timing excludes placement, routing, KiCad and verification. Pruning counts above replay the exhaustive control. They are not wall time savings. [Three independent rechecks](../../../tools/research/buck/check10p.py) at 1.2 mm changed filtered ripple by at most 0.030 mV, loss by 0.74 mW and phase by 0.055°. For those boards ngspice agreed within 1.1 × 10⁻¹⁵ V and 1.2 × 10⁻¹³ A at harmonics 1, 3, 11, 40, 100 and 128 at nominal clock and 15 V. This checks AC circuit assembly using the same excitations and extracted impedance. Component data, inherited temperatures, assumed edges, startup, transients, switching stability, EMI, fabrication and hardware remain open.
+
+**Reproduce.** Use the M10 environment and a fresh RUN. Omit --pilot to skip the two historical screens. The final command below is a separate selective run. Pass the desired axes explicitly. The ledger's board column identifies shared copper, with R4 and C10 specified by the circuit column. The check command regenerates matching component values and verifies unchanged routing.
+
+```sh
+python study10p.py RUN --pilot
+python trade10.py RUN
+python serial10p.py RUN
+python check10p.py RUN p07-1-1000-68 p13-0-1200-68 p02-0-820-100
+python study10p.py SELECTIVE loss_W filtered_V
+```
+
+**Next submodule work.** Derive stitch sites and candidate corridors from actual terminal geometry and layer rules. Validate on unrelated circuits with split planes, angled obstacles and competing returns. Benchmark dominance pruning against exhaustive controls on unseen boards before relying on it to reject candidates. Keep device-specific placement priors and model assumptions in fixtures.
 
 ## M11–M12. Autonomous design
 

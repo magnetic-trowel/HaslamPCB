@@ -35,8 +35,7 @@ def resize(job):
 
 
 def size(out,mixed=False):
-    options = [i for i in population(out) if i['choice']['stage']=='discrete' and
-               set(i['rows'][0]['screen']['reasons']) <= {'filtered ripple'}]
+    options = [i for i in population(out) if i['choice']['stage']=='discrete' ]
     best = sorted(options,key=lambda i:i['rows'][0]['screen']['filtered_V'])[:6]
     jobs = ([(out,i,w,n) for i in best[:3] for w in (.32,.44) for n in ('VIN','OUT','GND','SW')]
             if mixed else [(out,i,w,'') for i in best for w in (.24,.30)])

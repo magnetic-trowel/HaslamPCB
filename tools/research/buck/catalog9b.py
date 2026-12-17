@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Research configurations and provenance for the two buck templates."""
 from collections import Counter,defaultdict
-from dataclasses import dataclass,asdict
+from dataclasses import dataclass,asdict,replace
+from copy import deepcopy
 from itertools import product
 from circuit9 import circuit,check
 from real8c import BOM,VO,Compensation,REFS
@@ -61,7 +62,7 @@ class Choice:
 
     @property
     def bank(self):
-        return REFS[:self.inputs]+REFS[4:4+self.outputs]
+        return REFS[:self.inputs]+(REFS[4:]+('C16','C17'))[:self.outputs]
 
 
 def choices():
@@ -73,10 +74,14 @@ def choices():
 
 
 def build(d):
-    if d not in set(choices()):
+    base = replace(d,outputs=2) if not d.integrated and d.outputs in (3,4) else d
+    if base not in set(choices()):
         raise ValueError('unsupported combination')
     comp = Compensation() if d.integrated else Compensation(series_R=d.series,shunt_C=d.shunt*1e-12)
     parts = circuit(d.choke,comp,integrated_khz=d.clock if d.integrated else None)
+    for ref in d.bank:
+        if ref not in parts:
+            parts[ref] = deepcopy(parts['C7'])
     for ref in set(REFS)-set(d.bank):
         del parts[ref]
     for ref in (('R1','R2','R3') if d.integrated else ('R1','R2')):

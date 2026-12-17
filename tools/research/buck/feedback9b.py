@@ -65,9 +65,11 @@ def extract(path,d,span,*,band=BAND,solver=reduce):
     mesh = condition(mesh)
     assembly = extrude(mesh,drives,1,band=band,eps_r=4.2,grant=4<<30,assembly=True)
     field = solver(*assembly[0]).ports
-    indices = np.array([0,*[2+REFS.index(k) for k in d.bank],8])
+    refs = REFS+d.bank[d.inputs+2:]
+    size = len(refs)+3
+    indices = np.array([0,*[2+refs.index(k) for k in d.bank],size-1])
     def expand(z):
-        result = np.zeros((9,9))
+        result = np.zeros((size,size))
         result[np.ix_(indices,indices)] = z
         return result
     return dict(R_ohm=expand(field.R),L_H=expand(field.L),routing=(indices,field))

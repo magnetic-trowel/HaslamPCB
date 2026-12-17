@@ -79,12 +79,12 @@ def charge(v):
     return 6e-9*x
 
 
-def terminal(r,c,active=None):
+def terminal(r,c,active=None,refs=REFS):
     t = r['temperature_C']
-    temp = np.array([t[k] for k in REFS])
+    temp = np.array([t[k] for k in refs])
     if active is not None:
         temp = np.where(active,temp,25.)
-    if np.any(temp < -55) or np.any(temp > [125]*4+[85]*2):
+    if np.any(temp < -55) or np.any(temp > [125]*4+[85]*(len(refs)-4)):
         raise ValueError('outside capacitor temperature rating')
     # CGA sheet, unbiased temperature plot. Separability under bias
     # remains an assumption. Output uses the supplied X5R scenario.
@@ -93,7 +93,7 @@ def terminal(r,c,active=None):
                          [.93,.96,.985,1,1,.995,.975,.94,.915,.875])
     return scale*np.array(
         [INPUT.effective_uF(r['vin'])*c.c_in]*4+
-        [OUTPUT.effective_uF(VO)*c.c_out]*2)*.5e-6
+        [OUTPUT.effective_uF(VO)*c.c_out]*(len(refs)-4))*.5e-6
 
 
 @dataclass(frozen=True)
@@ -140,22 +140,23 @@ def margins(L,rd,C,esr,esl,fs,n,network=Compensation()):
 
 def currents(z,feed,drive,reference):
     # Known bridge current. External load is AC open, so i6+i7=iL.
+    msize = z.shape[1]
     if reference:
         # Independent KKT system, multipliers give feed voltage and Vout.
-        d = np.zeros((9,2))
+        d = np.zeros((msize,2))
         d[0,0] = 1
-        d[6:,1] = [1,1,-1]
-        m = np.zeros((len(z),11,11),complex)
-        m[:,:9,:9],m[:,:9,9:],m[:,9:,:9] = z,d,d.T
-        rhs = np.zeros((len(z),11,1),complex)
-        rhs[:,8,0],rhs[:,9,0] = drive,feed
+        d[6:-1,1],d[-1,1] = 1,-1
+        m = np.zeros((len(z),msize+2,msize+2),complex)
+        m[:,:-2,:-2],m[:,:-2,-2:],m[:,-2:,:-2] = z,d,d.T
+        rhs = np.zeros((len(z),msize+2,1),complex)
+        rhs[:,-3,0],rhs[:,-2,0] = drive,feed
         x = np.linalg.solve(m,rhs)[:,:,0]
-        return x[:,:9],x[:,10]
+        return x[:,:-2],x[:,-1]
     # Condense both constraints explicitly.
-    p = np.eye(9)[:,1:8]
-    p[8,-2:] = 1
+    p = np.eye(msize)[:,1:-1]
+    p[-1,5:] = 1
     b = -z[:,:,0]*feed[:,None]
-    b[:,8] += drive
+    b[:,-1] += drive
     i = np.linalg.solve(p.T @ z @ p,(b @ p)[:,:,None])[:,:,0] @ p.T
     i[:,0] = feed
     return i,-np.einsum('ij,ij->i',z[:,6],i)
@@ -168,17 +169,22 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     vin,fs = r['vin'],integrated_hz if integrated else c.fs
     if integrated and not (450e3<=fs<=550e3 or 1e6<=fs<=1.35e6):
         raise ValueError('unsupported TPS62933 clock')
-    active = np.array([k in population for k in REFS])
+    refs = REFS+tuple(k for k in ('C16','C17') if k in population)
+    outputs = len(refs)-4
+    size = len(refs)+3
+    active = np.array([k in population for k in refs])
+    if outputs>2 and not active[4:].all():
+        raise ValueError('missing output capacitor')
     if not active[4] or not active[0] or len(population)!=sum(active):
         raise ValueError('bank must include C1 and C6 with unique known references')
-    if tuple(r.get('refs',('U1','L1',*REFS)))!=('U1','L1',*REFS):
+    if tuple(r.get('refs',('U1','L1',*refs)))!=('U1','L1',*refs):
         raise ValueError('unexpected port mapping')
     if not 11<=vin<=15 or not 2<=n<=1024:
         raise ValueError('outside study')
     t = r['temperature_C']
     R,M = [np.asarray(r[k]) for k in ('R_ohm','L_H')]
     for m in (R,M):
-        if (m.shape!=(9,9) or not np.isfinite(m).all() or
+        if (m.shape!=(size,size) or not np.isfinite(m).all() or
                 not np.allclose(m,m.T,atol=1e-16)):
             raise ValueError('non-passive routing')
         # An exactly zero row/column is an absent port. Its exact zero
@@ -186,7 +192,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         live = np.any(m!=0,axis=0)|np.any(m!=0,axis=1)
         if live.any() and np.linalg.eigvalsh(m[np.ix_(live,live)])[0]<-1e-16:
             raise ValueError('non-passive routing')
-    cap = terminal(r,c,active)
+    cap = terminal(r,c,active,refs)
     rated = c.nominal_uH*1e-6
     knots,srf = (([0,2.1,3.2,4.4],26e6) if c.nominal_uH==4.7 else
                  ([0,2.,3.1,4.2],25e6))
@@ -195,11 +201,11 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     L = rated*c.l_scale*np.interp(IO,knots,[1,.9,.8,.7])
     rd = c.dcr*(1+.00393*(t['L1']-25))
     on = c.rds*np.interp(t['U1'],[-55,25,75,125,150],[.76,1,1.19,1.43,1.55])
-    duty = (VO+IO*(rd+on+R[8,8])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045))
+    duty = (VO+IO*(rd+on+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045))
     if integrated:
         from parts5 import channels
         high,low = channels(t['U1'])
-        duty = (VO+IO*(rd+low+R[8,8])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))
+        duty = (VO+IO*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))
         on = duty*high+(1-duty)*low
     pp = VO*(1-duty)/L/fs
     if pp>=2*IO or not 0<duty<1:
@@ -228,18 +234,18 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         indices,field = routed
         ac = field.impedance(f)
         z[:,indices[:,None],indices] = ac
-    port = np.array([1,0,1,1,1,1,0,0,0])
+    port = np.array([1,0,1,1,1,1]+[0]*(outputs+1))
     z += (.045+s*5e-9)[:,None,None]*np.outer(port,port)
     z[:,1,1] += 50
-    esr = 2*np.column_stack([INPUT.resistance(f)]*4+[OUTPUT.resistance(f)]*2)
-    j = np.arange(2,8)
-    z[:,j,j] += esr+s[:,None]*np.array([c.input_esl]*4+[c.esl]*2)+1/(s[:,None]*cap)
+    esr = 2*np.column_stack([INPUT.resistance(f)]*4+[OUTPUT.resistance(f)]*outputs)
+    j = np.arange(2,size-1)
+    z[:,j,j] += esr+s[:,None]*np.array([c.input_esl]*4+[c.esl]*outputs)+1/(s[:,None]*cap)
     rw = rd+c.ac_excess*np.sqrt(f/500e3)
     winding = rw+s*L
     stray = 1/((2*np.pi*srf)**2*rated)
     # Lossy self-resonance proxy. Broadband core damping is unknown.
     branch = winding/(1+s*stray*winding)
-    z[:,8,8] += branch
+    z[:,-1,-1] += branch
     # Open unpopulated branches exactly, including mutual terms. The
     # output constraint still includes the placeholder current, so remove
     # its incidence in the reduced problem by changing the return basis.
@@ -254,7 +260,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     i,v = currents(z,feed,drive,reference)
     if probe is not None:
         probe.update(amps=i,volts=v,feed=feed,drive=drive)
-    winding_i = i[:,8]*branch/winding
+    winding_i = i[:,-1]*branch/winding
     def wave(coeff):
         size = 8*n
         return np.fft.irfft(np.r_[0,coeff],n=size)*size/np.sqrt(2)
@@ -262,7 +268,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     u = s/(2*np.pi*20e6)
     ripple = np.ptp(wave(v/((1+.765366865*u+u*u)*(1+1.847759065*u+u*u))))
     il = IO+wave(winding_i)
-    dc = np.zeros(9)
+    dc = np.zeros(size)
     dc[0],dc[-1] = IO*duty,IO
     cu = dc @ R @ dc+np.real(np.sum((i @ R)*i.conj()))
     if routed is not None:
@@ -270,7 +276,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         excess = ac.real-R[np.ix_(indices,indices)]
         cu += np.einsum('ki,kij,kj->',amps.conj(),excess,amps).real
     rms2 = np.sum(abs(winding_i)**2)
-    breakdown = dict(copper=cu,capacitors=np.sum(abs(i[:,2:8])**2*esr),
+    breakdown = dict(copper=cu,capacitors=np.sum(abs(i[:,2:-1])**2*esr),
         conduction=on*(IO**2+rms2),gate=2*c.qg*vin*fs,bias=vin*c.iq,
         transition=.5*vin*fs*((IO-pp/2)*tr+(IO+pp/2)*tf),
         commutation=vin*(charge(vin)+c.qrr)*fs,diode=2*.7*IO*c.dead*fs,
@@ -283,15 +289,18 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
                          commutation=vin*2e-9*fs,divider=VO**2/(41500*network.divider_scale))
         loss = sum(breakdown.values())
     # Low-frequency common output mode for the averaged compensation test.
-    cout = cap[-2:]*active[-2:]
-    count = int(sum(active[-2:]))
+    cout = cap[4:]*active[4:]
+    count = int(sum(active[4:]))
     output = np.r_[np.zeros(6),cout/sum(cout),1.]
-    control = {} if integrated else margins(L+output @ M @ output,rd+on+output @ R @ output,
-                      sum(cout),OUTPUT.resistance(1e5)*2/count,c.esl/count,fs,max(96,n*2),network)
+    args = (L+output @ M @ output,rd+on+output @ R @ output,
+            sum(cout),OUTPUT.resistance(1e5)*2/count,c.esl/count,fs,max(96,n*2))
+    if probe is not None:
+        probe['loop_args'] = args
+    control = {} if integrated else margins(*args,network)
     values = dict(loss_W=loss,ripple_V=ripple,wide_V=np.ptp(wave(v)),peak_A=max(il),
-                  cap_A=max(np.linalg.norm(i[:,2:8],axis=0)),efficiency=5/(5+loss),**control)
+                  cap_A=max(np.linalg.norm(i[:,2:-1],axis=0)),efficiency=5/(5+loss),**control)
     if min(il)<=0 or max(il)>knots[-1] or not np.isfinite([x for x in values.values() if x is not None]).all():
         raise ArithmeticError('invalid operating point')
     return dict(values,vin=vin,watts=breakdown,duty=duty,fs_Hz=fs,cout_F=sum(cout),
                 ripple_A=np.ptp(il),
-                currents_A=np.linalg.norm(i[:,2:8],axis=0).tolist())
+                currents_A=np.linalg.norm(i[:,2:-1],axis=0).tolist())

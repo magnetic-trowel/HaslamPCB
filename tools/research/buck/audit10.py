@@ -51,11 +51,6 @@ def audit_one(out,d,row):
     return a.get('error')
 
 
-def shortlist(row):
-    v = row['screen']
-    return v['filtered_V']<=.018 and v['peak_A']<=2.45
-
-
 def guarded(rows):
     """Empirical post-study guard for unconstrained four-axis comparisons."""
     def certain(a,b):
@@ -69,14 +64,14 @@ def guarded(rows):
 def audit(out,workers=3,partial=False,after=-1,selected=False):
     items = population(out,partial)
     keep = set()
-    if selected=='guard':
+    if selected:
         for stage in STAGES:
             keep.update(guarded([r for item in items if item['choice']['stage']==stage
                                  for r in item['rows']]))
     with ProcessPoolExecutor(workers) as pool:
         jobs = {pool.submit(audit_one,out,Choice(**item['choice']),r):r['id']
                 for item in reversed(items) if item['generation']>after for r in item['rows']
-                if not selected or (r['id'] in keep if selected=='guard' else shortlist(r))}
+                if not selected or r['id'] in keep}
         for n,f in enumerate(as_completed(jobs),1):
             error = f.result()
             if n%10==0 or error:
@@ -86,4 +81,4 @@ def audit(out,workers=3,partial=False,after=-1,selected=False):
 if __name__=='__main__':
     import sys
     audit(Path(sys.argv[1]),int(sys.argv[2]),'--partial' in sys.argv,0 if '--children' in sys.argv else -1,
-          'guard' if '--guard' in sys.argv else '--shortlist' in sys.argv)
+          '--guard' in sys.argv or '--shortlist' in sys.argv)
