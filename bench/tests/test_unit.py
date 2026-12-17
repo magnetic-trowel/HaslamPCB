@@ -280,6 +280,23 @@ def test_command_killed_at_the_deadline_keeps_its_output(tmp_path, monkeypatch):
         assert (res.output == tmp_path / f"w{wrote}" / "output" / "board.kicad_pcb") if wrote else res.output is None
 
 
+def test_method_stopped_as_infeasible(tmp_path, monkeypatch):
+    """A method that writes no board but feasibility.json beside {output} (haslam's early feasibility check) is an
+    infeasible board, not a failed method: meta says so and the findings are kept with the attempt."""
+    inp = tmp_path / "in"
+    inp.mkdir()
+    (inp / "board.kicad_pcb").write_text("(kicad_pcb)")
+    for stopped in (True, False):
+        def run(cmd, timeout=None, **kw):
+            if stopped:
+                (kw["cwd"] / "output" / "feasibility.json").write_text('{"blocked": true}')
+            return subprocess.CompletedProcess(cmd, 2, "", "")
+        monkeypatch.setattr(tools, "run_measured", run)
+        res = adapters.Command("true", sandbox=False).run("route", inp, tmp_path / f"w{stopped}", 0, 10)
+        assert res.output is None and bool(res.meta.get("infeasible")) == stopped
+        assert any(p.name == "feasibility.json" for p in res.meta["artifacts"]) == stopped
+
+
 def test_dsn_unset_netclass_sizes(tmp_path):
     dsn = tmp_path / "b.dsn"
     dsn.write_text('(pcb b (resolution um 10) (unit um)\n (structure (via "Via[0-1]_-0.001:-0.001_um")\n'

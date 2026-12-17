@@ -1012,6 +1012,7 @@ def cmd_exp_create(a):
              **({"suite": a.suite} if getattr(a, "suite", None) else {}),
              **({"cost_from": cost_from} if cost_from else {}), **({"arms": arms} if arms > 1 else {}),
              **({"over_cap": dict(reason=over_cap, boards=guard["over"])} if over_cap else {}),
+             **({"overrides": a.overrides} if getattr(a, "overrides", None) else {}),
              **(getattr(a, "record", None) or {}))
     if a.tier != "sprint":
         e = overridden(e, f"tier {a.tier}")
@@ -1045,7 +1046,40 @@ def exp_task_id(e, bid, kind):
         _BOARD_SHAS[bid] = sha256_file(p) if p and p.exists() else None
     if spec is None or _BOARD_SHAS[bid] is None:
         return None
-    return ident(dict(board_sha256=_BOARD_SHAS[bid], task_spec=spec, kind=kind, kicad=e["kicad"]))
+    ov = override_of(e, bid)
+    return ident(dict(board_sha256=_BOARD_SHAS[bid], task_spec=spec, kind=kind, kicad=e["kicad"],
+                      **({"constraint_override": ov["sha256"]} if ov else {})))
+
+
+def override_of(e, bid):
+    """The rule changes an experiment runs this board under (haslam.feasibility.overrides): the change set
+    boards/<id>/overrides/<name>.json of the experiment's `overrides` name, as dict(name, path, sha256); None for
+    an experiment without one or a board without that file (it runs its original task)."""
+    name = (e or {}).get("overrides")
+    p = board_dir(bid) / "overrides" / f"{name}.json" if name else None
+    if p is None or not p.exists():
+        return None
+    return dict(name=name, path=str(p), sha256=sha256_file(p))
+
+
+def apply_override(ov, src, haslam):
+    """Write the change set `ov` into the job's copy of the board's project files (src: the board folder of
+    symlinks into the corpus, which stays untouched) with haslam.feasibility at the experiment's haslam commit;
+    -> the record of the changes (haslam-overrides.json)."""
+    kv = code_dir(haslam).with_name(code_dir(haslam).name + ".venv-haslam")
+    tmp = Path(tempfile.mkdtemp(prefix="override-", dir=src.parent))
+    r = subprocess.run([kv / "bin" / "python", "-m", "haslam.feasibility", "apply", src / "board.kicad_pcb", ov["path"],
+                        tmp], cwd=code_dir(haslam) / "haslam", capture_output=True, text=True,
+                       env=dict(os.environ, PYTHONPATH=str(code_dir(haslam) / "haslam" / "src")))
+    if r.returncode != 0:
+        raise SystemExit(f"constraint override {ov['name']}: haslam.feasibility apply failed: {r.stderr[-800:]}")
+    for f in tmp.iterdir():
+        if f.name.startswith("board.") and f.suffix in (".kicad_pro", ".kicad_dru"):
+            (src / f.name).unlink(missing_ok=True)
+            shutil.copy2(f, src / f.name)
+    rec = read_json(tmp / "haslam-overrides.json")
+    shutil.rmtree(tmp, ignore_errors=True)
+    return rec
 
 
 def missing(e, bid):
@@ -1529,6 +1563,15 @@ def cmd_job(a):
     for p in (CORPUS / row["path"]).iterdir():
         if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
             os.symlink(p, src / p.name)
+    ov = override_of(e, bid)
+    if ov:
+        # the board's rules as the experiment's change set says (the original task stays for comparison: this is
+        # another task id, override_of / task_recipe_of); the change record goes into every run.json
+        rec = apply_override(ov, src, haslam)
+        row = dict(row, constraint_override=dict(ov, changes=(rec or {}).get("changes")))
+        a._override = row["constraint_override"]
+        print(f"{bid}: constraint override {ov['name']} ({ov['sha256'][:12]}): "
+              f"{[c.get('rule') for c in row['constraint_override']['changes'] or []]}", flush=True)
     size = board_size_mb(row)
     env = dict(os.environ)
     env.update({k: v for k, v in env_sh().items() if k not in env})
@@ -1762,6 +1805,8 @@ def task_recipe_of(record, row, kind, kicad):
     task_recipe = dict(board_sha256=record.get("pcb_sha256"), task_spec=record.get("task_spec"), kind=kind, kicad=kicad)
     if row.get("dru_fix"):  # rules file repaired in the corpus (dru_fixes.py): a different task
         task_recipe["dru_fix"] = row["dru_fix"]["sha256_after"] or "removed"
+    if row.get("constraint_override"):  # the experiment's recorded rule changes (override_of): a different task
+        task_recipe["constraint_override"] = row["constraint_override"]["sha256"]
     return task_recipe
 
 
@@ -2106,7 +2151,8 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc,
                env=result_env(env), installs=m.get("installs"),
                status=aj.get("status"), error=aj.get("error"), runtime_s=aj.get("runtime_s"), over_time=aj.get("over_time"),
                method_usage=aj.get("method_usage"), adapter_meta=aj.get("adapter_meta"), load_avg=[aj.get("load_avg_start"), aj.get("load_avg_end")],
-               job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}))
+               job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}),
+               **({"constraint_override": a._override} if getattr(a, "_override", None) else {}))
     write_json(tmp / "run.json", run)
     _keep_restart_files(art, tmp)
     if not (tmp / "restarts.json").exists():
@@ -3734,6 +3780,9 @@ def main():
                         "(not part of any method's identity)")
     s.add_argument("--reuse-runs", action="store_true",
                    help="allow methods that already have runs from other experiments (made at another time: the report warns)")
+    s.add_argument("--overrides", metavar="NAME",
+                   help="run each board that has boards/<id>/overrides/NAME.json under those recorded rule changes "
+                        "(haslam.feasibility.overrides; another task id, the original task stays); others as they are")
     s.set_defaults(f=cmd_exp_create)
     s = ep.add_parser("submit")
     s.add_argument("name"), s.add_argument("--only"), s.add_argument("--limit", type=int)

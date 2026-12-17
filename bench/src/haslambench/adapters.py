@@ -374,8 +374,14 @@ class Command(Adapter):
                                  dict(timed_out=True, partial=ok, sandboxed=self.sandbox.enabled,
                                       artifacts=_restart_reports(w)))
         ok = _own_file(board_path(out), w)
-        return AdapterResult(board_path(out) if ok else None, log,
-                             dict(rc=r.returncode, sandboxed=self.sandbox.enabled, artifacts=_restart_reports(w)))
+        meta = dict(rc=r.returncode, sandboxed=self.sandbox.enabled, artifacts=_restart_reports(w))
+        feas = out / "feasibility.json"
+        if not ok and _own_file(feas, w):
+            # haslam's early feasibility check stopped the method: the board cannot be built under its own rules
+            # (haslam.feasibility); the findings and their relaxations are kept with the attempt
+            meta["infeasible"] = True
+            meta["artifacts"] = list(meta["artifacts"]) + [feas]
+        return AdapterResult(board_path(out) if ok else None, log, meta)
 
 
 def make(name, command=None, passes=None, sandbox=None, freerouting=None):

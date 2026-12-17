@@ -39,6 +39,8 @@ Consequences:
     tasks/<task-id>/task.json         prepared task (board sha256, task spec, KiCad); human DRC
     tasks/<task-id>/content.json      content hash of the prepared task, per harness commit that prepared it
     prepare-failures/<harness>.json   when a harness could not build the task
+    overrides/<name>.json             recorded rule changes (haslam.feasibility.overrides) an experiment created with
+                                      --overrides <name> runs the board under: another task id; the original stays
     incomplete/<slug>.<method-id8>.a<attempt>.j<haslamq job>/   a killed job's unfinished attempt, for diagnosis (see Killed jobs)
     runs/<slug>.<method-id8>.a<attempt>/
       run.json                        method, task, harness commit, timing, CPU, router outcome

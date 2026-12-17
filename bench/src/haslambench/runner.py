@@ -62,7 +62,7 @@ def _attempt(task_dir, rec, adapter, kind, attempt, timeout, adir, probe, keep_w
     t0 = time.monotonic()
     try:
         res = adapter.run(kind, inp, work, attempt, timeout, reference=reference)
-        row["status"] = "ok" if res.output else "no_output"
+        row["status"] = "ok" if res.output else ("infeasible" if (res.meta or {}).get("infeasible") else "no_output")
         row["adapter_meta"] = res.meta
         (adir / "adapter.log").write_text(res.log or "")
         _keep_artifacts(res.meta, adir / "artifacts")
