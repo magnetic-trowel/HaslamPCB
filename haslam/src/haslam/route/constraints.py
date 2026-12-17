@@ -151,6 +151,7 @@ class Plan:
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
+    current_classes: list = field(default_factory=list)  # classes with a net whose need exceeds the neck width
     retry_widths: dict = field(default_factory=dict)   # class name -> mm: where a connection that fails at class
                                                        # width is retried before the neck (retry_widths)
     min_width: float = 0.0                             # narrowest legal track for every net
@@ -681,6 +682,17 @@ def retry_widths(p, need):
     return out
 
 
+def current_classes(p, need):
+    """Sorted names of the routing classes with a net whose current needs more copper than the neck width (`need`,
+    drop_targets: the drop and heat width): a necked retry lays that current on too little copper, so these classes
+    take the power-board policy (bridge.router_settings: every connection tries its class width first). No neck
+    width: no necked retry, none."""
+    lo = p.neck_width or 0.0
+    if lo <= 0:
+        return []
+    return sorted(name for name, rc in p.classes.items() if any((need.get(n) or 0.0) > lo + 1e-9 for n in rc.nets))
+
+
 def role_nets(board_path, opts):
     """{net: layers it has a zone on} for the rails, grounds and switch nodes of the board's circuit brief when
     width_role_floor > 0, else {}. With width_role_floor_poured, the zone layers are left empty (floor everywhere)."""
@@ -827,6 +839,7 @@ def plan(info, board_path, opts=None):
     # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
     p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
     p.retry_widths = retry_widths(p, drop_need)
+    p.current_classes = current_classes(p, drop_need)
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)
