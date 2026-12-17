@@ -5,7 +5,8 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate,
+neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -35,3 +36,28 @@ Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_chec
 - **Code:** tag `dead-end/egate-default` d937d4a0ca73f7d1ffda55217be34954d0a7c76d (env switch `HASLAM_ELECTRICAL_GATE`,
   gate verdict log line, the fix). Host-only: `~/haslam-baselines/experiments/sprint-egate/` (PLAN.md with amendments,
   an.py), `sprint-egate-fix/` (cmp.py).
+
+## 2. Neck rewiden and corridor on the need-width retry (fork patch 0001)
+
+**Completion loss (dropped)**; experiments `rcw2-broad`, `rcw2-thk`, 2026-12-16..17, as the second fix arm of the
+router current-width change (supply and return current laid at the neck width).
+
+- **Tried:** fork patch 0001 (`tools/research/routing/freerouting-patches/0001-neck-rewiden-corridor.patch`, rebased
+  onto the need-width retry): after a necked or need-width retry, re-widen the retried traces where the class width
+  clears (`autorouter.neck_rewiden`, `neck_rewiden_end`, `neck_rewiden_keepout_um`), optionally first searching a route
+  with room for the class width beyond `neck_corridor_um` of the pins. Bridge settings of the power-width bench's
+  `nd_corridor_end` arm: neck_rewiden=3, neck_rewiden_end, neck_corridor_um=2000.
+- **Evidence** (rcw2-broad, 44 boards x 3 seeds, joint-fixed, against main; deco025 and feastorg from rcw2-thk):
+  clean 124/132 vs base 128/132 and the fix without the patch 127/132; unconnected 9 vs 3. Losses: codesqueak a0
+  (0 -> 1 unconnected) and a1 (0 -> 5, +1 clearance), ampcd-ddi a2 (0 -> 1), bandselector a0 (0 -> 1, +1
+  starved_thermal); lionv3 a0/a2 gained one connection each. It changed the copper of 67 of 132 runs (the fix alone:
+  25), including boards whose plan the fix leaves alone. Physics on the pairs evaluated when it was dropped (25 of 67,
+  rails closed in both arms): copper loss worse on 45 of 90 rail observations, better on 29 (geomean +3.6%), drop
+  -3.8%, hottest track -3.4%; no physics gain that pays for the lost connections.
+- **Why it stopped:** the re-widened traces take room later connections need, on boards where nothing is necked by
+  current; the need-width retry and the per-net start at class width (same PR) put power copper at its need without it.
+- **Reopen if:** a necked power net remains whose need lies above the neck after the per-net retry, and the re-widening
+  can be priced against the connections it blocks (a rip-up of the re-widened piece when a later connection fails).
+- **Code:** tag `dead-end/router-rewiden-0001` in this repo (164a1aff: the bridge settings on the fix; the rcw2-broad
+  arm ran its earlier rebase d77ccb39) and in the fork (a95dbb331: patch 0001 on the need-width retry). Host-only:
+  `~/haslam-baselines/experiments/rcw2-broad/` (PLAN.md, pairs.py, an_rail.py), `rcw2-thk/`.
