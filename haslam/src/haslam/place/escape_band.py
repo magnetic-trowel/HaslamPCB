@@ -193,13 +193,19 @@ def bands(P, board_path=None, opts=None, log=None):
 
 
 def _via_size(board):
-    """The board's own via diameter (default net class, then the setup's minimum), else 0.6 mm."""
+    """The diameter of the via the routers lay for a Default-class net (haslam.route.legal_via: the class via where
+    the board's rules allow it, else the smallest legal via no smaller than it); without a board model's rules the
+    default net class's, then the setup's minimum, else 0.6 mm."""
     r = getattr(board, "rules", None)
     d = None
     if r is not None:
         nc = (getattr(r, "netclasses", None) or {}).get("Default")
         d = (getattr(nc, "via_dia", None) or getattr(nc, "via_diameter", None)) if nc is not None else None
         d = d or getattr(r, "via_min", None) or getattr(r, "via_dia_min", None)
+        drill = getattr(nc, "via_drill", None) if nc is not None else None
+        if isinstance(getattr(board, "nets", None), dict) and hasattr(board, "stackup"):
+            from haslam.route.legal_via import BoardVias
+            d = BoardVias.of(board).via("", (d, drill) if d and drill else None)[0] or d
     return float(d or 0.6)
 
 

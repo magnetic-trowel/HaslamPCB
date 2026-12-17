@@ -257,6 +257,14 @@ def main(argv=None):
         from .grounds import metrics
         rep["metrics"] = metrics.measure(io.load(a.board, modules=modules, optimization=a.optimization), a.out, judge=j)
         mark("metrics")
+    # what the run did over KiCad's own definitions (haslam.settings.notice: e.g. a net class via the board's rules
+    # refuse, laid at the legal size), among the report's hazards as the joint and route commands report them
+    from haslam import settings as S
+    for n in S.notices():
+        have = rep.setdefault("hazards", [])
+        if n not in have:
+            have.append(n)
+            print(f"notice: {n['code']}: {n['message']}")
     rep["wall_by_phase_s"] = phases
     rep["wall_s"] = last - started
     if a.report:

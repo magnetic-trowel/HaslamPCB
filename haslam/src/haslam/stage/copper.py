@@ -1407,12 +1407,18 @@ def _remove_zones(path_in, path_out, uuids):
 
 
 def _via_spec(board, net):
+    """(via diameter, drill, clearance) of `net`'s vias in a stage module."""
     r = board.rules
     nc = None
     if r is not None and board.nets.get(net) is not None:
         nc = (r.netclasses or {}).get(board.nets[net].netclass)
     size = (nc.via_diameter if nc and nc.via_diameter else None) or max(0.6, (r.via_min if r else 0) or 0)
     drill = (nc.via_drill if nc and nc.via_drill else None) or max(0.3, (r.via_drill_min if r else 0) or 0)
+    if r is not None:
+        # the via the board's rules allow (haslam.route.legal_via): the class via where legal, else the smallest
+        # legal via no smaller than it; a class via under the board's minimum hole or ring is a DRC error per via
+        from haslam.route.legal_via import BoardVias
+        size, drill = BoardVias.of(board).via(net, (size, drill))
     clr = (nc.clearance if nc and nc.clearance else None) or max(0.2, (r.clearance if r else 0) or 0)
     return size, drill, clr
 
