@@ -72,8 +72,9 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    prepared task of an earlier spec may be of a changed board, so all must be prepared again
 # 12: every task starts from the circuit and the outline: the copper pours and copper graphics on a net are
 #    stripped from every task input with the routing (before, every zone stayed and methods could only add more,
-#    so each task kept the human plane layout). Kept as given: rule areas and keepouts, copper without a net,
-#    footprint copper, and antenna radiator copper (kicad_scripts/antenna_rules.py). The human reference keeps
+#    so each task kept the human plane layout). Kept as given: rule areas and keepouts, copper without a net or
+#    on a net no pad carries (it connects nothing), footprint copper, and antenna radiator copper
+#    (kicad_scripts/antenna_rules.py; never on a ground or supply rail). The human reference keeps
 #    its pours and qualifies only if they pass as added copper (score v16: added zones judged by their filled
 #    copper, net copper graphics transplanted as routing). Boards with no net-carrying pour or graphic give the
 #    same task files as under spec 11 (haslamres aliases their runs)
