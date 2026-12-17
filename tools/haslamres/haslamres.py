@@ -2271,6 +2271,11 @@ def mfg_of(ed):
     return dict(v["mfg"], evaluator=k)
 
 
+def _json_or_none(x):
+    """A dict as a results.csv cell; None (a score that has no such field) stays None, unlike {}."""
+    return None if x is None else json.dumps(x, sort_keys=True)
+
+
 def run_view(bid, d, r, evs, human_phys=None):
     """One flat row: a run with the given evaluators' results."""
     ed = evals_of(d) if d else {}   # no run dir: a placeholder of exp_rows for an attempt without a run
@@ -2280,7 +2285,8 @@ def run_view(bid, d, r, evs, human_phys=None):
         # clean also needs a legal placement: parts left off the outline are no DRC error, so a probe can
         # route an illegal placement clean (haslambench's joint clean is legal and routed clean, too)
         s = dict(pr, valid=bool(s.get("valid") and pr.get("valid")), legal=s.get("legal"),
-                 clean=bool(pr.get("clean") and s.get("legal")))
+                 clean=bool(pr.get("clean") and s.get("legal")),
+                 placement_errors_beyond_human=s.get("placement_errors_beyond_human"))
     ph = ((ed.get(evs.get("physics")) or {}).get("physics")) or {}
     mfg = mfg_of(ed)
     meta = r.get("adapter_meta") or {}
@@ -2290,6 +2296,10 @@ def run_view(bid, d, r, evs, human_phys=None):
                task_id=r["task_id"], status=r["status"], valid=s.get("valid"), legal=s.get("legal"), clean=s.get("clean"),
                completion=s.get("completion"), start_unconnected=s.get("start_unconnected"), unconnected=s.get("unconnected"),
                errors=s.get("errors"), warnings=s.get("warnings"), errors_by_type=json.dumps(s.get("errors_by_type") or {}, sort_keys=True),
+               errors_inherited=s.get("errors_inherited"),
+               errors_by_type_inherited=_json_or_none(s.get("errors_by_type_inherited")),
+               netless_shorts=s.get("netless_shorts"),
+               placement_errors_beyond_human=_json_or_none(s.get("placement_errors_beyond_human")),
                track_length_mm=s.get("track_length_mm"), vias=s.get("vias"), wl_ratio=s.get("wl_ratio"), via_delta=s.get("via_delta"),
                runtime_s=r.get("runtime_s"), cpu_s=method_cpu_s(r),
                max_rss_mb=(r.get("work") or {}).get("peak_rss_mb") or mu.get("max_rss_mb"),
@@ -2398,18 +2408,17 @@ def cmd_rerun(a):
 
 
 # ------------------------------------------------------------------ experiment reports
-def clean_net_of_input(row, input_drc):
-    """xc, "clean net of the input": valid, nothing unconnected, and no DRC error type above its count in
-    the route task's input (input_drc: the human placement with its copper stripped). The same test
-    restart.py stops on. Report-only; `clean` is unchanged. None when the input's DRC is not known.
-    Fair for route-only methods: a method that moves parts no longer has the input's errors to inherit,
-    so for placing methods (`kind` not route) reports mark it instead of comparing it."""
-    if input_drc is None or input_drc.get("errors_by_type") is None:
+def clean_net_of_input(row):
+    """xc, "clean net of the input": valid, nothing unconnected, and no DRC error but those the task input already
+    has, item by item (the same type between the same items by uuid; haslambench score 16 reports those apart as
+    errors_inherited, and its `errors` are the method's own). A placing method inherits only violations no placement
+    can change (a part's own, locked parts', the board's), so xc compares alike across task kinds. Report-only.
+    None for a score from before score 16: equal counts per type do not say the errors are the input's."""
+    if row.get("errors_inherited") is None:
         return None
     if not row.get("valid") or row.get("unconnected") != 0:
         return False
-    base = input_drc["errors_by_type"]
-    return all(n <= base.get(t, 0) for t, n in json.loads(row.get("errors_by_type") or "{}").items())
+    return not row.get("errors")
 
 
 # bench/src/haslambench/score.py PLACEMENT_ERROR_TYPES (a test keeps them equal): the DRC types that make a placement illegal
@@ -2418,21 +2427,20 @@ PLACEMENT_ERROR_TYPES = ("courtyards_overlap", "copper_edge_clearance", "clearan
                          "npth_inside_courtyard", "pth_inside_courtyard", "shorting_items")
 
 
-def legal_vs_human(row, input_drc):
-    """legal_h, "not worse than the human" (user decision 2026-11-22): for every placement-type DRC error kind
-    (PLACEMENT_ERROR_TYPES), the run has no more errors than the board's human layout has. The human counts are the
-    route task's input DRC (the human placement with its copper stripped), computed once per board when the task is
-    prepared and stored in its task record. On boards whose own human layout breaks the board's rules (courtyards
-    overlapping, header pads within the copper-to-edge clearance), `legal` asks more than the human met; this asks
-    for no more than that. Report-only: `legal` and `clean` are unchanged. None when the human layout's DRC is not
-    known or the run has no score."""
-    if input_drc is None or input_drc.get("errors_by_type") is None or row.get("errors_by_type") is None:
+def legal_vs_human(row):
+    """legal_h, "not worse than the human" (user decision 2026-11-22): valid, and every placement-type DRC error
+    (PLACEMENT_ERROR_TYPES) of the method's own is one the board's human layout has too, item by item (the same type
+    between the same items by uuid: haslambench score 16's placement_errors_beyond_human, against the task's human
+    layout DRC). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads within
+    the copper-to-edge clearance), `legal` asks more than the human met; this asks for no more than that, and no
+    other error in its place. Report-only: `legal` and `clean` are unchanged. None for a score from before score 16
+    (equal counts per type do not say the errors are the human's) or without a human DRC."""
+    beyond = row.get("placement_errors_beyond_human")
+    if beyond is None:
         return None
     if not row.get("valid"):
         return False
-    base = input_drc["errors_by_type"]
-    errs = json.loads(row.get("errors_by_type") or "{}")
-    return all(errs.get(t, 0) <= base.get(t, 0) for t in PLACEMENT_ERROR_TYPES)
+    return not json.loads(beyond)
 
 
 def fixed_input_placement_errors(e, bid):
@@ -2447,14 +2455,6 @@ def fixed_input_placement_errors(e, bid):
         if drc is not None and drc.get("errors_by_type") is not None:
             return {k: n for k, n in drc["errors_by_type"].items() if k in PLACEMENT_ERROR_TYPES}
     return None
-
-
-def route_input_drc(e, bid, r=None):
-    """The route task's input DRC a run's xc is measured against: the experiment's route task of the board, else
-    (given run r, when the experiment's task is not in the store) the run's own task if it is a route task.
-    Unknown, None, otherwise, rather than guessed."""
-    t = task_meta(bid, exp_task_id(e, bid, "route") or "") or (task_meta(bid, r["task_id"]) if r and _run_kind(r) == "route" else None)
-    return ((((t or {}).get("record") or {}).get("tasks") or {}).get("route") or {}).get("input_drc")
 
 
 def exp_arms(e):
@@ -2506,7 +2506,6 @@ def _exp_rows(e):
             fails.append(read_json(p))
         killed = [r for p in sorted((bd / "incomplete").glob("*/run.json")) for r in [read_json(p)] if r]
         meta = None
-        route_drc = route_input_drc(e, bid)
         fixed_errors = fixed_input_placement_errors(e, bid)
         human_base = human_drc_baseline(bid, human, exp_task_id(e, bid, "route"), evs["drc"]) if human else dict(types=None, source="none", evaluator=None)
         for (m, label), att in ((x, att) for x in want for att in range(1 if x is want[0] and human else e.get("attempts") or 1)):
@@ -2528,10 +2527,9 @@ def _exp_rows(e):
                         other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
                         use[key] = other[-1] if other else None
                 v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
-            inp = route_drc if route_drc is not None else route_input_drc(e, bid, d and r)
             v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
                      foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
-                     kind=_run_kind(r), xc=clean_net_of_input(v, inp), legal_h=legal_vs_human(v, inp),
+                     kind=_run_kind(r), xc=clean_net_of_input(v), legal_h=legal_vs_human(v),
                      winnable=None if fixed_errors is None else not fixed_errors)
             brows.append(v)
             if d is None:
@@ -2749,11 +2747,11 @@ def physics_guard_table(rows, base, names, repos):
 
 
 def _xc_cell(rs):
-    """xc share of a method's attempt-0 rows (not counted where the input's DRC is unknown), † for a placing method."""
+    """xc share of a method's attempt-0 rows that have one (scored by score 16 or later)."""
     known = [r.get("xc") for r in rs if r.get("xc") is not None]
     if not known:
         return "—"
-    return _f(_mean([1.0 if x else 0.0 for x in known])) + ("" if all(r.get("kind", "route") == "route" for r in rs) else "†")
+    return _f(_mean([1.0 if x else 0.0 for x in known]))
 
 
 def method_table(rows, names, title):
@@ -2765,7 +2763,7 @@ def method_table(rows, names, title):
     every = rows
     rows = [r for r in rows if r["attempt"] == 0]
     ce, cp = _common(rows, names, "errors"), _common(rows, names, "physics_total")
-    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
+    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
            f"DRC errors / board, {len(ce)} common boards | "
            "timeouts | no output | errors | CPU s median / p90 / total h | restarts median / p90 | wall s median | "
            f"physics Σu (boards) | physics Σu, {len(cp)} common boards | Σu vs human (median) | module ratio (median) |",
@@ -2841,11 +2839,11 @@ def legal_h_table(rows, names):
     if not any(r.get("legal_h") is not None for r in rows):
         return []
     out = ["### Legal, and not worse than the human layout", "",
-           "legal_h (user decision 2026-11-22): for every placement-type DRC error kind, no more errors than the board's "
-           "human layout has (the route task's input DRC). On boards whose human layout breaks the board's own rules, "
-           "`legal` asks more than the human met. Report-only: `legal` and `clean` are unchanged, and the column is new, "
-           "so baselines show it once their reports are regenerated.", "",
-           "| method | boards | legal | legal_h | boards without a human DRC |", "|---|---|---|---|---|"]
+           "legal_h (user decision 2026-11-22): valid, and every placement-type DRC error of the method's own is one the "
+           "board's human layout has too, item by item (same type between the same items). On boards whose human layout "
+           "breaks the board's own rules, `legal` asks more than the human met. Report-only: `legal` and `clean` are "
+           "unchanged; runs scored before haslambench score 16 have none.", "",
+           "| method | boards | legal | legal_h | boards without legal_h |", "|---|---|---|---|---|"]
     for n in names:
         rs = [r for r in rows if r["method"] == n]
         if not rs:
@@ -3090,10 +3088,9 @@ def cmd_exp_report(a):
             "counts as not clean in every column and is counted in brackets by reason; cp1 = share of boards routed clean "
             "(valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the experiment's attempts; cpk = share of boards with "
             "any clean attempt among k (equal to cp1 when k = 1). A name two methods share is shown with each one's id8. "
-            "xc (clean net of the input) = valid, 0 unconnected, and no DRC error type above its count in the route task's "
-            "input DRC (the human placement, copper stripped): the same test restart.py stops on, report-only, `clean` "
-            "unchanged. It is meant for route-only methods; a placing method (marked †) moves parts, so the input's errors are "
-            "not its to inherit and its xc is not comparable. A method "
+            "xc (clean net of the input) = valid, 0 unconnected, and no DRC error but those the task input already has, "
+            "item by item (same type between the same items; a placing method inherits only violations no placement can "
+            "change); report-only, `clean` unchanged; — for runs scored before haslambench score 16. A method "
             "named *restarts* is wrapped by restart.py, so one of its runs is already the best of its internal restarts "
             "(restarts column): its cp1 is a best-of-N over seeds within one wall budget; completion = "
             "share of initially unconnected items routed (0 for no output or not finished); not closed = boards with "

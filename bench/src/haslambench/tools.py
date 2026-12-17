@@ -530,6 +530,97 @@ def drc_by_scope(report, ignore=ENV_DEPENDENT_CHECKS, refs=None):
     return dict(between=between, within=within, locked=lock)
 
 
+# KiCad's shorting_items message names the two nets it found joined, "Items shorting two nets (nets A and B)";
+# an item that carries no net (board text, graphics, net-less copper) is named "<no net>".
+_NETLESS_SHORT = "(nets <no net> and <no net>)"
+
+
+def netless_short(v):
+    """A shorting_items violation whose items carry no net at all (e.g. a board text "L1" touching net-less
+    copper): it joins no two nets, so it is not a short (score 16)."""
+    return v.get("type") == "shorting_items" and (v.get("description") or "").rstrip().endswith(_NETLESS_SHORT)
+
+
+def violation_key(v):
+    """What identifies a DRC violation across two boards made from one task input: its type and the uuids of its
+    items (order-free). None when an item has no uuid: such a violation is never matched."""
+    uu = [it.get("uuid") for it in v.get("items") or []]
+    if not uu or not all(uu):
+        return None
+    return v.get("type"), tuple(sorted(uu))
+
+
+def _key_counts(report):
+    out = {}
+    for b in (report or {}).get("violations", []):
+        k = violation_key(b)
+        if k is not None:
+            out[k] = out.get(k, 0) + 1
+    return out
+
+
+def rigid_violation(v, refs):
+    """Whether no placement can change a violation: its items are of one footprint only (within_footprint), of
+    locked parts and the board (locked_only), or of the board alone (edge, zones, board text and graphics:
+    drc_item_refs names no footprint). Then the same violation in a task input and in an output is the input's,
+    not the method's. Needs `refs` (score.footprint_refs)."""
+    got = drc_item_refs(v) if refs else None
+    if got is None:
+        return False
+    return (not got[0] and got[1] > 0) or within_footprint(v, refs) or locked_only(v, refs)
+
+
+def split_drc(report, base=None, fixed=None, ignore=ENV_DEPENDENT_CHECKS):
+    """The violations of a DRC report (ignored checks left out), split three ways (score 16):
+      netless    shorting_items between items that carry no net (netless_short): not shorts, dropped;
+      inherited  violations the task input already has (`base`: the input's own DRC report): the same type
+                 between the same items by uuid (violation_key), each of base's violations matched at most once,
+                 and `fixed(v)` true when given (the caller's rule that no allowed change can move the items
+                 relative to each other);
+      own        the rest: the method's.
+    Without `base` nothing is inherited. Severity is not compared: the input and the output share one project."""
+    avail = _key_counts(base)
+    own, inherited, netless = [], [], []
+    for v in report.get("violations", []):
+        if v.get("type") in ignore:
+            continue
+        if netless_short(v):
+            netless.append(v)
+            continue
+        k = violation_key(v)
+        if k is not None and avail.get(k) and (fixed is None or fixed(v)):
+            avail[k] -= 1
+            inherited.append(v)
+        else:
+            own.append(v)
+    return dict(own=own, inherited=inherited, netless=netless)
+
+
+def unmatched_errors(violations, other):
+    """The error-level violations of a list that the DRC report `other` does not have (the same type between the
+    same items by uuid, each of other's violations matched at most once)."""
+    avail = _key_counts(other)
+    out = []
+    for v in violations:
+        if v.get("severity") != "error":
+            continue
+        k = violation_key(v)
+        if k is not None and avail.get(k):
+            avail[k] -= 1
+        else:
+            out.append(v)
+    return out
+
+
+def errors_by_type(violations):
+    """{type: n} of the error-level violations of a list."""
+    out = {}
+    for v in violations:
+        if v.get("severity") == "error":
+            out[v["type"]] = out.get(v["type"], 0) + 1
+    return out
+
+
 def summarize_drc(report, ignore=ENV_DEPENDENT_CHECKS):
     """Counts used for scoring. Severities come from the board's own project settings."""
     errors, warnings, by_type = 0, 0, {}

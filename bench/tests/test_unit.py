@@ -404,6 +404,74 @@ def test_locked_only_errors_leave_legality_and_nothing_else_moves():
     assert score.library_errors(d) == {"clearance": 1}
 
 
+def _u(t, *items, desc="", sev="error"):
+    """A violation whose items carry uuids: items are (description, uuid) pairs."""
+    return dict(type=t, severity=sev, description=desc, items=[dict(description=d, uuid=u) for d, u in items])
+
+
+def test_a_short_between_items_without_nets_is_dropped():
+    # Altium layer-marker text touching net-less copper (KiCad 10 wording)
+    netless = _u("shorting_items", ("PCB text 'L1' on L1 Top Layer", "t1"), ("Segment [<no net>] on L1 Top Layer", "s1"),
+                 desc="Items shorting two nets (nets <no net> and <no net>)")
+    one_net = _u("shorting_items", ("Pad 33 [GND] of U501 on F.Cu", "p1"), ("Rectangle [<no net>] on F.Cu", "r1"),
+                 desc="Items shorting two nets (nets GND and <no net>)")
+    real = _u("shorting_items", ("Pad A1 [PRSNT1#] of PCIE1 on TOP", "a1"), ("Pad B1 [V12_PCI] of PCIE1 on TOP", "b1"),
+              desc="Items shorting two nets (nets PRSNT1# and V12_PCI)")
+    assert tools.netless_short(netless)
+    assert not tools.netless_short(one_net) and not tools.netless_short(real)
+    assert not tools.netless_short(_u("clearance", ("a", "x"), ("b", "y"), desc="(nets <no net> and <no net>)"))
+    d = score._summarize(dict(violations=[netless, one_net, real], unconnected_items=[]), _refs("U501", "PCIE1"))
+    assert d["errors"] == 2 and d["errors_by_type"] == {"shorting_items": 2} and d["netless_shorts"] == 1
+    assert d["errors_inherited"] == 0 and d["errors_by_type_inherited"] == {}
+
+
+def test_violations_the_task_input_has_are_inherited_item_by_item():
+    fingers = [_u("shorting_items", (f"Pad A{i} [X{i}] of PCIE1 on TOP", f"a{i}"), (f"Pad B{i} [Y{i}] of PCIE1 on TOP", f"b{i}"))
+               for i in range(3)]
+    base = dict(violations=fingers + [_u("clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", "u2"))])
+    out = [_u("shorting_items", ("Pad B0 [Y0] of PCIE1 on TOP", "b0"), ("Pad A0 [X0] of PCIE1 on TOP", "a0")),  # order-free
+           fingers[1], fingers[1],                                    # twice in the output, once in the input
+           _u("shorting_items", ("Pad A2 [X2] of PCIE1 on TOP", "a2"), ("Track [Y2] on TOP", "t9")),  # a new item: own
+           _u("clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", None)),  # no uuid: own
+           _u("hole_clearance", ("Pad 1 [GND] of U1 on F.Cu", "u1"), ("Pad 2 [VCC] of U1 on F.Cu", "u2"))]  # other type: own
+    sp = tools.split_drc(dict(violations=out), base)
+    assert [v["items"][0]["uuid"] for v in sp["inherited"]] == ["b0", "a1"]
+    assert len(sp["own"]) == 4 and sp["netless"] == []
+    assert tools.split_drc(dict(violations=out))["inherited"] == []                 # no input report: all own
+    d = score._summarize(dict(violations=out, unconnected_items=[]), _refs("PCIE1", "U1"), base=base)
+    assert d["errors"] == 4 and d["errors_by_type"] == {"shorting_items": 2, "clearance": 1, "hole_clearance": 1}
+    assert d["errors_inherited"] == 2 and d["errors_by_type_inherited"] == {"shorting_items": 2}
+    # inherited errors still count where they are (a part's own errors), never in what a placement is judged on
+    assert d["errors_by_type_within"] == {"shorting_items": 3, "clearance": 1, "hole_clearance": 1}
+    assert d["errors_by_type_between"] == {"shorting_items": 1}                     # the new track's short
+
+
+def test_only_rigid_violations_are_inherited_where_parts_move():
+    refs = _refs("R1", "R2", "PCIE1", locked=("J4",))
+    stacked = _u("courtyards_overlap", ("Footprint R1", "r1"), ("Footprint R2", "r2"))
+    own_part = _u("shorting_items", ("Pad A1 [X] of PCIE1 on TOP", "a1"), ("Pad B1 [Y] of PCIE1 on TOP", "b1"))
+    locked = _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [VBAT] of J4 on F.Cu", "j1"))
+    board = _u("zones_intersect", ("Zone [GND] on F.Cu, priority 0", "z1"), ("Zone [VCC] on F.Cu, priority 0", "z2"))
+    moved = _u("copper_edge_clearance", ("Segment on Edge.Cuts", "e1"), ("Pad 1 [N] of R1 on F.Cu", "q1"))
+    rep = dict(violations=[stacked, own_part, locked, board, moved])
+    assert [tools.rigid_violation(v, refs) for v in rep["violations"]] == [False, True, True, True, False]
+    assert not tools.rigid_violation(own_part, None)
+    sp = tools.split_drc(rep, rep, fixed=lambda v: tools.rigid_violation(v, refs))
+    assert sp["inherited"] == [own_part, locked, board] and sp["own"] == [stacked, moved]
+    assert len(tools.split_drc(rep, rep)["inherited"]) == 5                          # route tasks: parts never move
+
+
+def test_placement_errors_beyond_the_human_layout_item_by_item():
+    refs = _refs("SW1", "SW2", "R1", "R2")
+    human = dict(violations=[_u("courtyards_overlap", ("Footprint SW1", "s1"), ("Footprint SW2", "s2"))])
+    out = dict(violations=[_u("courtyards_overlap", ("Footprint SW2", "s2"), ("Footprint SW1", "s1")),
+                           _u("courtyards_overlap", ("Footprint R1", "r1"), ("Footprint R2", "r2"))], unconnected_items=[])
+    d = score._summarize(out, refs, human=human)
+    assert score.placement_errors(d) == {"courtyards_overlap": 2}
+    assert d["errors_by_type_between_beyond_human"] == {"courtyards_overlap": 1}  # the human's own overlap is not held against it
+    assert score._summarize(out, refs)["errors_by_type_beyond_human"] is None     # no human report: unknown
+
+
 def test_footprint_refs_from_the_stats_placement_rows():
     st = dict(placement=[dict(ref="J4", locked=True, anchored=True), dict(ref="SW1", locked=False, anchored=True),
                          dict(ref="R1", locked=False, anchored=False), dict(ref="J9", locked=True, anchored=True),
