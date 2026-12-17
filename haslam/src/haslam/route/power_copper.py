@@ -1068,7 +1068,13 @@ class PowerCopper:
         return signal_gap(base, it.width if it.kind == "track" else 0.0, self.o["signal_clr_mult"], self.o["signal_w_mult"])
 
     def _constraints(self, net, layer, geom, reach, ignore):
-        """[(geometry, radius, required gap)] around `geom` for grown copper of `net` on `layer`."""
+        """[(geometry, radius, required gap, share f, floor)] around `geom` for grown copper of `net` on `layer`.
+
+        floor is None where the gap is the board's own requirement (clearance, keepouts, necks); where this pass's
+        own crosstalk spacing (_extra: a victim's, a switch node's, an antenna's or a signal's gap) asks for more than
+        the board, floor is the board's requirement (0 on another layer) and the gap is soft: copper the router already
+        laid closer than it does not have to move away (_allowed_half with `orig`, _legal), it only must not come
+        closer (the coupling K = 1/(1+(D/h)^2) of victim_gap is a function of that edge gap D)."""
         x0, y0, x1, y1 = geom.bounds
         out = []
         seen = set()
@@ -1076,7 +1082,7 @@ class PowerCopper:
         if mc is not None and mc.intersects(shapely.box(x0 - reach, y0 - reach, x1 + reach, y1 + reach)):
             # a minimal-copper rule area (setting minimal_copper): grown copper keeps out of it entirely; the routed
             # track inside keeps its width (power copper never narrows)
-            out.append((mc, 0.0, 0.0, 1.0))
+            out.append((mc, 0.0, 0.0, 1.0, None))
         for l in [layer] + self.adj[layer]:
             for it in self.sp.query(l, (x0, y0, x1, y1), reach):
                 if id(it) in seen or it in ignore:
@@ -1086,17 +1092,18 @@ class PowerCopper:
                         and self._entering is not None and self._tht_geom[id(it.geom)] not in self._entering:
                     # a THT pad this track only passes (it ends elsewhere): no neck along the run; the grown
                     # copper keeps a relief-like gap from the pad, so the pad's only joint stays its own entries
-                    out.append((it.geom, 0.0, self.o["tht_gap"], 1.0))
+                    out.append((it.geom, 0.0, self.o["tht_gap"], 1.0, None))
                     continue
                 if l == layer and it.kind == "pad" and it.net == net and (
                         id(it) in self.necks or id(it) in self.caps or id(it) in self.tht_necks):
                     # necked land: f < 0 carries the neck width (see _allowed_half, _legal)
                     w = self.necks.get(id(it), self.tht_necks.get(id(it), self.caps.get(id(it))))
-                    out.append((it.geom, 0.0, self.o["neck_len"], -w))
+                    out.append((it.geom, 0.0, self.o["neck_len"], -w, None))
                     continue
                 if it.net == net and it.kind in ("track", "via", "pad"):
                     continue                # own copper (a switch node's own pads are no victim of it)
                 ex = self._extra(it, l, layer)
+                floor = None
                 if l == layer:
                     nd = self.sp.need(it, net, "track", layer)
                     if nd is None and ex is None:
@@ -1104,10 +1111,12 @@ class PowerCopper:
                     req = max(nd or 0.0, ex or 0.0)
                     if it.kind in ("keepout", "corridor"):
                         req = 0.0
+                    elif ex is not None and ex > (nd or 0.0):
+                        floor = nd or 0.0
                 elif ex is None or it.kind == "pad" and it.fp not in self.antenna_fps:
                     continue
                 else:
-                    req = ex
+                    req, floor = ex, 0.0
                 f = 1.0
                 if self.o["share"] and l == layer and it.kind == "track" and it.net != net \
                         and it.net in self.power | self.ground \
@@ -1115,19 +1124,24 @@ class PowerCopper:
                     # a competing power/ground track that has not grown yet: this net takes its
                     # current-proportional share of the room between them (min sum I^2 R at w ~ I)
                     f = share(self.current.get(net), self.current.get(it.net))
-                out.append((it.geom, it.r, req, f))
+                out.append((it.geom, it.r, req, f, floor))
         return out
 
-    def _allowed_half(self, pts, cons, net, layer, h0=0.0):
+    def _allowed_half(self, pts, cons, net, layer, h0=0.0, orig=None):
         """Per sample point: the largest half-width the copper may have there (h0: the track's own
-        half-width; a competing net's ungrown track leaves this net only its share of the gap)."""
+        half-width; a competing net's ungrown track leaves this net only its share of the gap).
+        orig: the routed track's centre points matching `pts` (copper centred off the track, copper_opt._sided):
+        a soft gap (_constraints) is then held at no more than the routed copper's own gap there, h0 wide at orig."""
         a = np.full(len(pts), np.inf)
         if cons:
             P = shapely.points(pts)
-            for g, r, req, f in cons:
+            P0 = shapely.points(orig) if orig is not None else None
+            for g, r, req, f, floor in cons:
                 if f < 0:
                     a = np.minimum(a, neck_half(shapely.distance(g, P) - TOL, -f, req))
                     continue
+                if P0 is not None and floor is not None:
+                    req = np.maximum(floor, np.minimum(req, shapely.distance(g, P0) - r - h0))
                 d = shapely.distance(g, P) - r - req - TOL
                 if f < 1.0:
                     d = np.where(d > h0, h0 + f * (d - h0), d)
@@ -1152,14 +1166,40 @@ class PowerCopper:
             return False
         else:
             seg = LineString([a, b])
-        for g, r, req, f in self._constraints(net, layer, seg, w / 2 + self.o["victim_gap_max"] + self.o["antenna_gap"], ignore):
+        own = None
+        for g, r, req, f, floor in self._constraints(net, layer, seg, w / 2 + self.o["victim_gap_max"] + self.o["antenna_gap"], ignore):
             if f < 0:
                 if w > -f + 1e-9 and g.distance(seg) - w / 2 < req - TOL:
                     return False
                 continue
+            if floor is not None:
+                if own is None:
+                    own = self._routed_beside(net, layer, seg, w, ignore)
+                if own:
+                    # a soft gap: no closer than the routed copper alongside already is (_constraints); where that
+                    # binds, copper level with the routed edge is legal (the routed track's own end points are)
+                    held = min(g.distance(q) - r - h for q, h in own)
+                    if held < req:
+                        if g.distance(seg) - r - w / 2 < max(floor + TOL, held - TOL) + sag:
+                            return False
+                        continue
             if g.distance(seg) - r - w / 2 < req + TOL + sag:
                 return False
         return True
+
+    @staticmethod
+    def _routed_beside(net, layer, seg, w, ignore):
+        """[(geometry, half-width)]: the parts of the routed tracks being replaced (`ignore`: own tracks of `net` on
+        `layer`) that the copper `seg` (w wide) covers, i.e. the routed copper it lies alongside."""
+        cover = seg.buffer(w / 2)
+        out = []
+        for it in ignore:
+            if getattr(it, "kind", None) != "track" or it.net != net or layer not in it.layers:
+                continue
+            part = it.geom.intersection(cover)
+            if not part.is_empty:
+                out.append((part, it.r))
+        return out
 
     # ---------------------------------------------------------------- 1. widen
     def widen(self):
@@ -1287,7 +1327,7 @@ class PowerCopper:
         def w_of(h):
             return next((w for w in steps if w / 2 <= h), t.width)
 
-        for g, _r, req, f in th:
+        for g, _r, req, f, _ in th:
             # the samples within neck_len of the pad, where the neck holds the copper below what it had room for
             d = shapely.distance(g, P)
             nh = neck_half(d - TOL, -f, req)
@@ -1507,7 +1547,7 @@ class PowerCopper:
                     continue
                 # polygon margin: chord sag of round shapes (pads are already polygons inscribed in their
                 # arcs) and the 0.01 mm simplification below
-                obs = [g.buffer(r + req + VTOL, quad_segs=8) for g, r, req, _ in
+                obs = [g.buffer(r + req + VTOL, quad_segs=8) for g, r, req, *_ in
                        self._constraints(net, layer, corridor, reach, ())]
                 # (a necked land comes back as (land, 0, neck_len, -w): grown copper stays neck_len
                 # away and only the routed track, no wider than the neck, enters the land)
