@@ -2321,7 +2321,8 @@ Run `python -m unittest test_brief12 test_design12` for paired prose and structu
 
 Follow the [implementation plan](converter-synthesis.md). Keep the existing buck as a regression fixture. Issue the [whole research assignment](converter-research-request.md) before candidate selection. Return one portfolio of chips, application circuits, part data, evidence and gaps. After intake the deterministic engine owns synthesis through verification. Preserve compatibility with main's design directory and pipeline gates while developing in the submodule.
 
-- [ ] M13. Generate the upfront manifest and validate a mixed portfolio offline.
+- [x] M13a. Generate the upfront manifest and validate a mixed portfolio offline. See [audit](converter-m13a-audit.json).
+- [ ] M13b. Review model evidence and qualify additional components.
 - [ ] M14. Run the current buck and an unseen step-down specification through one data-driven path.
 - [ ] M15. Add boost and crossing-range converters, then additional control modes and topologies.
 - [ ] M16. Jointly optimize circuits and terminal-derived geometry across families.

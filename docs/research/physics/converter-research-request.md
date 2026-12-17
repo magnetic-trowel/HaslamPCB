@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Converter research request for the LLM
 
-Proposed M13 handoff. Send this whole document together with the completed project header, all applicable field lists, available library records and empty response files in **one request before synthesis**. No hidden second questionnaire. The agent may use multiple searches and local checks while preparing one submission. This is a design for an offline workflow. The converter commands and file formats below are proposed.
+M13a offline handoff. Send this whole document together with the completed project header, all applicable field lists, available library records and empty response files in **one request before synthesis**. No hidden second questionnaire. The agent may use multiple searches and local checks while preparing one submission. Use the generated manifest and response.schema.json for the exact wire format. Only the frozen M12 research models are runnable.
 
 ## Project header supplied by HaslamPCB
 
@@ -22,42 +22,9 @@ Use the repository's `haslamsynth api`, `parts search`, `datasheet`, `fp-fetch` 
 
 ## One submission
 
-Return a directory with `request.json`, `parts.json`, `applications.json`, `sources.json`, `gaps.json` and any referenced tables, footprints or models. A single JSON object with the same five keys and inline tables is equivalent. Store a fact once. Refer to it by ID elsewhere. All collections are keyed by stable IDs. Use the same schema across candidates. The snippets are structural examples with invented test IDs and data, unsuitable for engineering use.
+Run `python converter.py request brief.txt --out JOB` in [the converter tools directory](../../../tools/research/converter). Send the complete generated directory. Return the five JSON files or provide an equivalent combined object with keys `request`, `parts`, `applications`, `sources` and `gaps`. Use the exact field names from `manifest.json`. The generated `example.json` is the existing control request. It demonstrates whole-card references. Keep the actual project's ID and verbatim brief when working on a different design.
 
-```json
-{
-  "request": {
-    "schema": "haslam.converter-research/1",
-    "id": "example-only",
-    "brief": "11–15 V in, 3.32 V out at 5 W",
-    "requirements": {
-      "R1": {"quote": "11–15 V in", "port": "in", "field": "voltage_V", "range": [11, 15]},
-      "R2": {"quote": "3.32 V out", "port": "out", "field": "voltage_V", "nominal": 3.32},
-      "R3": {"quote": "5 W", "port": "out", "field": "power_W", "value": 5}
-    },
-    "preferences": [], "assumptions": [], "questions": []
-  },
-  "parts": {
-    "IC1": {
-      "manufacturer": "Example only", "mpn": "TEST-IC-A", "role": "regulator",
-      "package": "TEST-PKG", "applications": ["A1"],
-      "facts": {
-        "vin_operating_V": {"state": "published", "min": 4, "max": 18, "unit": "V",
-          "grade": "recommended", "conditions": {"mode": "PWM"}, "source": "S1", "locator": "p. 4 table 2"},
-        "min_on_s": {"state": "unavailable", "gap": "G1"}
-      }
-    }
-  },
-  "applications": {
-    "A1": {"controller": "IC1", "family": "buck", "switches": "integrated",
-      "rectification": "synchronous", "source": "S1", "locator": "p. 12 figure 5"}
-  },
-  "sources": {"S1": {"type": "test_fixture", "revision": "example", "url": "https://example.invalid/fixture"}},
-  "gaps": {"G1": {"part": "IC1", "field": "min_on_s", "searched": ["S1"], "reason": "No limit published"}}
-}
-```
-
-This is an abbreviated, deliberately incomplete packet. The checker must reject it for qualification and list all missing fields together. Use the manifest to complete the real submission.
+Use `templates.json` for new parts. Combine fields for all roles and features. Copy the scalar or table shape for available facts and the gap shape for missing ones. Every field initialized with a null gap in a blank template needs a real response. Record external files by reference for separate review. The validator handles inline tables only. All technical observations must carry their own evidence, even when they share a source.
 
 ## Human intent
 
@@ -65,7 +32,7 @@ Preserve all requirements, including those without a supported model. Separate m
 
 ## Evidence conventions for every section
 
-Every applicable field must have a value, reviewed reference or explicit gap. Use `published`, `measured`, `digitized`, `reviewed_ref`, `unavailable`, `conflict` or `not_applicable`. Give a reason for the last three. Never replace unknowns with zero, typical values with limits or absolute ratings with operating ranges. Keep competing sources separately. A model approved for one variant or package needs evidence of transfer to another.
+Every applicable field must have a value or explicit gap. Existing frozen cards are referenced as a whole using library_digest. Use `published`, `measured`, `digitized`, `unavailable`, `conflict` or `not_applicable`. Give a reason for the last three. Never replace unknowns with zero, typical values with limits or absolute ratings with operating ranges. Keep competing sources separately. A model approved for one variant or package needs evidence of transfer to another.
 
 - Scalars carry unit, grade (recommended, absolute, guaranteed, typical or characterization), available min/typ/max or value, tolerances, dependencies, conditions, source ID and locator. Record temperature reference and bias. SI units with explicit °C for temperature. Preserve original value and unit when converting. Retain signed currents and voltages. Do not manufacture a midpoint.
 - Curves use numeric rows with named axes and units, test circuit, swept and fixed variables, sample frequency or excitation, reference plane, citable figure or file, extraction method and uncertainty. Include original point order and discontinuities. Complex impedance may use frequency, real and imaginary columns. Keep amplitude convention, phase convention and de-embedding explicit.

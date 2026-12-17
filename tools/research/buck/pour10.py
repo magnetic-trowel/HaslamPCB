@@ -91,20 +91,20 @@ def generate(d,seed,width=.8,*,planner=None):
     raise ValueError('unrouted '+first)
 
 
-def board(d,layout,half,stack):
+def board(d,layout,half,stack,*,header=None):
     pos,t,v = layout[:3]
     parts = build(d)
     plane = layout[3] if len(layout)>3 else corridor(pos,half)
     code = sorted(records(parts)['nets']).index(plane.net)+1
-    return render(parts,pos,stack,t,v).rstrip()[:-1]+plane.zone(code,.25,.2)+'\n)\n'
+    return render(parts,pos,stack,t,v,header=header).rstrip()[:-1]+plane.zone(code,.25,.2)+'\n)\n'
 
 
 def verify(path,pos,half):
     return corridor(pos,half).verify(saved_fills(path),load(path).vias)
 
 
-def fill(path,d,routes,half,stack='thin',*,snapshot=None):
-    path.write_text(board(d,routes,half,stack))
+def fill(path,d,routes,half,stack='thin',*,snapshot=None,header=None):
+    path.write_text(board(d,routes,half,stack,header=header))
     with TemporaryDirectory() as wd:
         report = Path(wd)/'drc.json'
         subprocess.run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',

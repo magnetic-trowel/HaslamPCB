@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate a single research kit, validate a reply, or run the fixed M12 controls."""
+import argparse
+import json
+from pathlib import Path
+from kit13 import create,read,save,CONTROL,control,library
+from validate13 import inspect_job
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command',required=True)
+    request = commands.add_parser('request')
+    request.add_argument('brief',type=Path,help='verbatim UTF-8 brief')
+    request.add_argument('--out',required=True,type=Path)
+    request.add_argument('--context',type=Path)
+    commands.add_parser('demo').add_argument('job',type=Path)
+    for action in ('check','status','solve'):
+        p = commands.add_parser(action)
+        p.add_argument('job',type=Path)
+        p.add_argument('--packet',type=Path,help='single combined reply instead of five sections')
+        if action=='solve':
+            p.add_argument('--out',required=True,type=Path)
+    a = parser.parse_args()
+    rc = 0
+    try:
+        if a.command=='request':
+            result = create(a.brief.read_text(encoding='utf-8-sig'),a.out,read(a.context) if a.context else None)
+        elif a.command=='demo':
+            result = create(CONTROL,a.job)
+            for k,v in control(result['id'],library()).items():
+                save(a.job/(k+'.json'),v)
+        else:
+            result,data = inspect_job(a.job,a.packet)
+            if result['status']!='research_ready':
+                rc = 2 if result['issues'] else 3
+            elif a.command=='solve':
+                from replay13 import execute
+                result = execute(a.job,data,result,a.out)
+            if a.command=='status':
+                result = dict(result,issues=len(result['issues']),gaps=len(result['gaps']))
+    except (ValueError,OSError,RuntimeError,ArithmeticError) as exc:
+        result,rc = dict(status='error',reason=str(exc),release=False),1
+    print(json.dumps(result,indent=2,allow_nan=False))
+    return rc
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

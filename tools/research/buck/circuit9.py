@@ -129,9 +129,11 @@ def check(parts):
                 nominal_soft_start_s=.6*parts['C14']['F']/3e-6)
 
 
-def board(parts,nets,*,foil=.018,core=.382,positions=None):
-    from mount5 import PCB
-    lines = [PCB.read_text().split('  (net 0')[0],'  (net 0 "")']
+def board(parts,nets,*,foil=.018,core=.382,positions=None,header=None):
+    if header is None:
+        from mount5 import PCB
+        header = PCB.read_text().split('  (net 0')[0]
+    lines = [header,'  (net 0 "")']
     lines[0] = lines[0].replace('0.418)',f'{core+2*foil:g})').replace(
         '0.382)',f'{core:g})').replace('0.018)',f'{foil:g})')
     codes = {net:i for i,net in enumerate(sorted(nets),1)}

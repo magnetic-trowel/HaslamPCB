@@ -196,8 +196,8 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
     return tracks,vias
 
 
-def render(parts,pos,stack,tracks,vias):
-    head = board(parts,records(parts)['nets'],positions=pos,**STACKS[stack])
+def render(parts,pos,stack,tracks,vias,*,header=None):
+    head = board(parts,records(parts)['nets'],positions=pos,header=header,**STACKS[stack])
     lines = [head.rstrip()[:-1].replace('F.SilkS','F.Fab')]
     for x,y,u,v,z,n,w in tracks:
         layer = ('F.Cu','B.Cu')[z]

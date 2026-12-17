@@ -34,12 +34,12 @@ def simulate_batch(solver,cards,*,order=(13,11,15)):
     return dict(points=rows,harmonic_evaluations=sum(counts),iterations=len(counts))
 
 
-def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None):
+def stage(job,index,cache_dir=None,parent=None,*,kernel=None,snapshot=None,scenario=None):
     start = perf_counter()
     path,sha,_,d = job
     if digest(path)!=sha:
         raise ValueError('board changed')
-    p,cards = scenarios()[index]
+    p,cards = scenarios()[index] if scenario is None else scenario
     b = thermal_geometry(Fabricated(path,d,p,snapshot=snapshot))
     cache,prior = {},None
     if parent and cache_dir is not None:
