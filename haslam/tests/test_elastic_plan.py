@@ -568,15 +568,16 @@ def _worse(r):
 
 @real_board(OBD)
 def test_warm_start_searches_a_band_again_only_for_a_reason_and_keeps_none_hurt(moved_plans):
-    # plan()'s promise: only bands that no longer thread, or whose conflicts or overflow got worse, are searched
-    # again; and a band it keeps on its carried route does not end worse than it carried
+    # plan()'s promise: only bands that no longer thread, whose conflicts or overflow got worse, or that are in a
+    # conflict (carried or new: the repair works those off) are searched again; and a band it keeps on its carried
+    # route does not end worse than it carried
     no_reason, hurt = {}, {}
     for case, (warm, _fresh) in moved_plans.items():
         got = warm["searched"]
         assert sum(r["ended"] == "rerouted" for r in got) == warm["rerouted"]
         assert sum(r["ended"] == "repulled" for r in got) == warm["repulled"]
         assert len(warm["carried"]) == warm["kept"]
-        bad = [r for r in got if not (r["unthreaded"] or _worse(r))]
+        bad = [r for r in got if not (r["unthreaded"] or _worse(r) or r["cross"] > 0)]
         if bad:
             no_reason[case] = bad
         bad = [r for r in warm["carried"] if _worse(r)]
