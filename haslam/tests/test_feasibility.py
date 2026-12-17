@@ -333,3 +333,13 @@ def test_a_stated_rail_voltage_goes_into_the_boards_intent_file(tmp_path):
     assert facts_of(doc)["nets"]["A"]["V_V"] == 3.3
     res2 = apply(res["board"], {"changes": [{"rule": "clearance", "value": 0.15}]}, tmp_path / "g")
     assert (tmp_path / "g" / "board.haslam_intent.json").exists()      # a later copy carries it
+
+
+def test_a_rule_added_to_a_rules_file_kicad_rejects_gives_a_valid_file(tmp_path):
+    b = _two_nets(tmp_path, _pro())
+    b.with_suffix(".kicad_dru").write_text("#(version 1)\n# all commented out\n")      # rejected: no version
+    res = apply(b, {"changes": [{"rule": "dru", "text": "(rule \"x\" (constraint clearance (min 0.1mm)))"}]},
+                tmp_path / "out")
+    text = (tmp_path / "out" / "board.kicad_dru").read_text()
+    assert text.startswith("(version 1)\n# #(version 1)") and text.rstrip().endswith("(min 0.1mm)))")
+    assert any(c["rule"] == "note" for c in res["record"]["changes"])

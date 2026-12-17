@@ -221,7 +221,20 @@ def apply_in_place(board, spec, record=None, now=None, source=None):
     pro_p.write_text(json.dumps(pro, indent=2) + "\n")
     if dru_lines:
         old = dru_p.read_text() if dru_p.exists() else "(version 1)\n"
-        dru_p.write_text(old.rstrip("\n") + "\n" + "\n".join(dru_lines) + "\n")
+        from haslam.board.dru_check import rule_spans, static_check
+
+        def why_not(text):
+            err = next((x for x in static_check(text) if x.severity == "error"), None)
+            return str(err) if err else None
+        text = old.rstrip("\n") + "\n" + "\n".join(dru_lines) + "\n"
+        if why_not(text) and (why_not(old) or not rule_spans(old)):
+            # the old file had no effect on KiCad's DRC (rejected, so dropped, or no rule in it, e.g. all comments
+            # and no version header): a valid file with the new rules, the old text kept as comments
+            done.append(dict(rule="note", applied=False, edits=[],
+                             text=f"the board's .kicad_dru had no effect in KiCad ({why_not(old) or 'no rule in it'}); "
+                                  f"the copy keeps its text as comments under a valid header"))
+            text = "(version 1)\n" + "".join(f"# {l}\n" for l in old.splitlines()) + "\n".join(dru_lines) + "\n"
+        dru_p.write_text(text)
         try:
             from haslam.board.dru_check import rejection
             why = rejection(str(dru_p), str(board))
