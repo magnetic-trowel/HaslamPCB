@@ -2109,11 +2109,49 @@ Repeat the same request with one optional top-level field. Keep the original can
 
 Group by board hash and keep the highest ranked compensation choice on each board, preferring frontier members. The 56 Pareto configurations represent 11 boards. For a small count, repeatedly choose the frontier layout farthest from its nearest presented layout in normalized objective space. Larger counts fill remaining slots with ranked dominated layouts up to the available number. Missing loop margins remain unknown. This interface returns identifiers and comparisons. Board files remain a separate handoff.
 
+### M12b. Fresh synthesis, routing and verification
+
+Keep the [intent](../../../tools/research/buck/intent12.json) and LLM tool contract unchanged. The host supplies the working directory and chooses the execution mode. Give the agent the JSON report on stdout. Worker progress goes to stderr. Use the M10 environment (KiCad CLI in `HASLAM_KICAD_CLI`, Haslam Python package, numerical dependencies and single-thread BLAS). Run from `tools/research/buck` with a new directory for each generation.
+
+```text
+python design12.py intent12.json --fresh RUN
+python design12.py intent12.json --run RUN --detail
+python design12.py followup.json --run RUN
+python -m unittest test_fresh12 test_design12
+```
+
+Use `--run` to investigate a trade-off, change a ceiling or retrieve alternatives without rebuilding copper. Keep the operating point and topology unchanged. The host can also call `design(request, fresh=path)` or `design(request, run=path)`. Set `HASLAM_M12_RUN` to a completed two-architecture run for the optional handoff test. Omitting both switches preserves the M12a archived comparison.
+
+**Generation.** The [driver](../../../tools/research/buck/fresh12.py) uses the M9 component catalog, auxiliary checks and pin maps. The coupled model currently covers a 5.6 µH choke and 500 kHz nominal clock on this brief. A mandatory supported controller restricts generation to its family. Otherwise synthesize both. Vary input banks of two or four, discrete output banks of two to four, integrated divider scale, placement, trace width, stack and discrete return width. Each discrete board serves six land-compatible compensation choices. The 40 discrete and eight integrated seeds use the M10 placement and maze routers. Discrete layouts reserve a return corridor, stitch and refill saved ground copper. Reimport each board and check the stack, component values, lands, nets, connectivity and KiCad DRC. Retain library footprint warnings. Retry failed seeds up to 24 attempts and keep failure records.
+
+**Verification scope.** Use nominal fabrication with a nominal component case and three independent draws, then the first M11 stress build with six targeted component cases. Only the physical inputs of the [challenge set](buck-m11-challenges.json) carry forward. All placements, routes and solver outputs are generated afresh. Each design has 30 operating conditions including 11, 13 and 15 V at steady 5 W output and 25 °C ambient. This smaller study does not recertify the 108-condition M11 archive. Stack and output count covary in this seed schedule. Do not infer an isolated stack effect.
+
+Both solvers rebuild geometry and fields. Alternate their order by layout. The adaptive path uses four shifts, a cycle basis and two seed cases to mark the thermal mesh. The direct control uses eight shifts, independent field reduction, direct constrained currents, uniform 0.6 mm thermal resolution and tighter feedback convergence. The two paths share the geometry definition, material data and component equations. The [audit](../../../tools/research/buck/audit12.py) independently aggregates the raw conditions, checks direction at fixed input and build, compares all pairs of design envelopes and applies exhaustive dominance tests on four objective sets. For each distinct single-axis upper bound, filter the exhaustive frontier and compare against recomputation on eligible designs. A surviving design keeps every dominator when the ceiling applies to a minimized objective. This gives a separate oracle for the constrained frontiers.
+
+**Handoff.** [Run handling](../../../tools/research/buck/run12.py) uses direct results for eligibility, ranking and selection. Each manifest binds source and artifact hashes, the supported domain, model challenges and permitted architectures. The response includes an intent digest. Reuse checks the run before ranking. Each chosen package contains a KiCad board, BOM, circuit and checks. Only the two compensation value properties may change from the solved base layout. Reimport the selected board, rerun DRC and compare every modeled copper shape, contact, drill and stack in both builds. Treat the exported packages as research artifacts. Library warnings, unselected auxiliary parts, production review and hardware checks remain open.
+
+**First fresh control.** Seed 124000, four workers and single-thread BLAS produced 48 routed layouts after 30 retries. The [candidate ledger](buck-m12-fresh.csv) contains 240 discrete and eight integrated configurations. The [independent audit](buck-m12-audit.json) covers 7,440 candidate conditions from 1,440 power solves per method. Compensation variants share each power solution. Both paths agreed on electrical eligibility for every candidate.
+
+| Objective set | Exhaustive members | Screen misses | Screen extras |
+| --- | ---: | ---: | ---: |
+| Loss and ripple | 51 | 0 | 0 |
+| Add peak temperature | 70 | 0 | 0 |
+| Thermal objectives plus headroom | 74 | 0 | 0 |
+| Thermal objectives plus phase and gain margins, discrete only | 75 | 0 | 0 |
+
+Maximum matched discrepancies were 0.0696 mW loss, 3.335 µV ripple, 0.03691 °C temperature, 0.237 mA headroom, 0.00136° phase and 0.000323 dB gain margin. The paths agreed on all 35,328 changes from the first component case at matched line and fabrication. Among 179,872 pairwise rankings there were 36 disagreements on headroom and two each on phase and gain margin. Both methods chose the same balanced, minimum loss, minimum ripple and minimum temperature candidates.
+
+The fast path alone changed constrained frontier membership at two of 48 loss boundaries and nine of 48 ripple boundaries. All 48 temperature boundaries agreed. The interface recomputed from direct metrics and matched the independent oracle for all 144 limits. These deliberately exact boundary probes measure sensitivity to rounding and solver error. They are not estimates of failure probability.
+
+The default selected i007 (TPS62933DRLR) from 15 distinct Pareto layouts. Separate simulated extrema were 0.6531 W, 15.48 mV peak-to-peak and 70.50 °C. The board retained 16 library warnings. A separate integrated-only request regenerated all eight board hashes and direct envelopes exactly. Its 188.35 s elapsed time overlapped the main run.
+
+**Timing.** Generation including both solver passes took 1,249.72 s wall time. The separately invoked audit, sealing, ranking and first export took another 4.07 s. Summed worker times were 567.30 s generation and retries, 1,369.79 s adaptive solves and 2,964.30 s direct solves. These concurrent times include contention. A subsequent serial rerun of `fresh12.solve` on i007 and d010 alternated method order and reproduced both sets of envelopes exactly. Adaptive took 4.90 and 16.88 s versus direct 9.88 and 35.27 s (2.07× combined). Ten warm calls to `design` requesting all alternatives from the same verified run had a median duration of 0.153 s including artifact validation. This is a reranking time. A fresh run still pays for both solvers.
+
 ### Next M12 work
 
 - [ ] Test brief extraction against paraphrases, omissions, contradictory units and unsupported constraints. Check that the structured intent preserves every mandatory condition before running an expensive study.
 - [ ] Connect reviewed chip proposals to model onboarding and compatibility checks. Let the engine select passives, compensation, stackup, placement, return paths and routing.
-- [ ] Dispatch fresh M9–M11 runs on a cache miss within supported domains. Bind reports to input, model and solver versions. Retain rejected candidates, failures and unresolved evidence. Add a verified board handoff with independent connectivity and fabrication checks.
+- [ ] Automate cache dispatch and selective refinement. Expand the fresh model domain, decouple stack from bank count, and benchmark the full M11 tolerance campaign on new boards. Complete fabrication and footprint qualification before release.
 - [ ] Measure task success, unnecessary clarification turns, latency, and the quality of the recommended design relative to exhaustive controls. Keep solver controls and full frontiers available for explicit investigation.
 
 ## Adoption and experiment protocol

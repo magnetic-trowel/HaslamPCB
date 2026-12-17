@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""One engineering recommendation from the frozen M11 study, with evidence on demand."""
+"""Recommend a research design from fresh runs or a verified M11 archive."""
 import argparse
 import csv
 import hashlib
@@ -8,6 +8,7 @@ import json
 from math import isfinite
 from pathlib import Path
 import sys
+from time import perf_counter
 
 from catalog9b import Choice, build, records
 from intake import read_json
@@ -124,7 +125,10 @@ def layouts(candidates,key,front,rank,count):
     return summary
 
 
-def design(request,*,detail=False,folder=DOCS):
+def design(request,*,detail=False,folder=DOCS,fresh=None,run=None):
+    started = perf_counter()
+    if fresh is not None and run is not None:
+        raise ValueError('choose one run source')
     base = dict(schema='haslam.design-report/1',release=False)
     if not isinstance(request,dict) or request.get('schema')!='haslam.design/1':
         raise ValueError('expected haslam.design/1')
@@ -162,7 +166,12 @@ def design(request,*,detail=False,folder=DOCS):
     if controller and controller not in CONTROLLERS.values():
         return dict(base,status='needs_model',controller=controller,
                     next_action='Source the manufacturer datasheet, package and model for engineering review.')
-    candidates = {k:v for k,v in population(folder)
+    session = None
+    if fresh is not None or run is not None:
+        from run12 import prepare
+        session = prepare(Path(fresh if fresh is not None else run),controller,fresh is not None)
+    population_rows = session.population() if session else population(folder)
+    candidates = {k:v for k,v in population_rows
                   if (not controller or CONTROLLERS[v[0].stage]==controller)
                   and all(v[1][axis]<=limit for axis,limit in limits.items())}
     base.update(method='M11 frozen simulation replay',required=required,
@@ -174,6 +183,11 @@ def design(request,*,detail=False,folder=DOCS):
                              'Continuous worst cases, yield and model error are unknown.',
                              'Finer integrated thermal meshes shifted peaks by up to 1.41 C.'],
                 unchecked=['startup and load steps','EMI','production and sourcing','hardware correlation'])
+    if session:
+        session.describe(base)
+        base['intent_sha256'] = hashlib.sha256(json.dumps(request,sort_keys=True,
+                                                         allow_nan=False).encode()).hexdigest()
+        base['source'] = 'generated' if fresh is not None else 'verified run reuse'
     if not candidates:
         return dict(base,status='no_sampled_match')
     key,front,rank = select(candidates,priority)
@@ -222,6 +236,13 @@ def design(request,*,detail=False,folder=DOCS):
             comparison='Adaptive screen versus direct KKT and uniform 0.6 mm thermal mesh, shared physics',
             screen_minus_reference={k:float(row['screen_'+k])-v for k,v in m.items()},
             verification='docs/research/physics/buck-engine.md#m11-adaptive-tolerance-exploration')
+    if session:
+        base['package'] = session.export(key,d)
+        base['request_seconds'] = perf_counter()-started
+        if detail:
+            base['evidence'].update(revision=session.manifest['solver'],
+                sha256={'manifest.json':session.revision},verification='audit.json',
+                screen_max_error=session.audit['max_error'])
     return base
 
 
@@ -230,15 +251,18 @@ def main():
     parser.add_argument('request',type=Path,nargs='?')
     parser.add_argument('--contract',action='store_true')
     parser.add_argument('--detail',action='store_true')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--fresh',type=Path,help='Generate and verify boards in a new directory')
+    source.add_argument('--run',type=Path,help='Rerank an existing verified run')
     args = parser.parse_args()
     try:
         if args.contract:
             result = contract()
         elif args.request:
             with args.request.open(encoding='utf-8-sig') as stream:
-                result = design(read_json(stream),detail=args.detail)
+                result = design(read_json(stream),detail=args.detail,fresh=args.fresh,run=args.run)
         else:
-            result = design(read_json(sys.stdin),detail=args.detail)
+            result = design(read_json(sys.stdin),detail=args.detail,fresh=args.fresh,run=args.run)
         print(json.dumps(result,allow_nan=False,indent=2))
     except (ValueError,OSError) as e:
         parser.error(str(e))
