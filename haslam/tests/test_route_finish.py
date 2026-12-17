@@ -594,3 +594,12 @@ def test_finish_need_follows_the_attempts_parts(tmp_path):
     assert bridge.finish_need(src, dict(finish=True, finish_parts=["power"])) == finish.need(src, ["power"])
     assert bridge.finish_need(src, dict(finish=False)) == 0.0
     assert bridge.finish_need(src, dict(finish=False, power_copper=True)) == finish.need(src, ["power"])
+
+
+def test_the_stages_after_routing_have_fitted_needs_that_grow_with_their_work():
+    """The diagnosis and the repair loop's round 0 get budgets of their own (fitted rows), not fixed reservations."""
+    from haslam.route import blocked, repair
+    assert 0 < blocked.need_s(100, 3) < blocked.need_s(100, 30) < blocked.need_s(1500, 30)
+    assert 0 < repair.round0_need(50) < repair.round0_need(500) < repair.round0_need(5000)
+    # the 58 diagnoses the old 30 s reservation cut short needed 127-778 s by the fit
+    assert blocked.need_s(600, 50) > 30.0

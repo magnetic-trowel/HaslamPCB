@@ -161,7 +161,7 @@ def test_finish_skips_without_time(tmp_path):
     pcb.write_text(TWO_PADS.read_text())
     budget.set_mode("time")
     try:
-        budget.set_ceiling(1.0)                   # a hard deadline 5 s out: less than one recheck's need
+        budget.set_ceiling(0.1)                   # a hard deadline 0.5 s out: less than one recheck's need
         rep = B.finish(dict(), str(pcb), str(pcb), mode="auto", deadline=budget.now() + 1)
     finally:
         budget.set_mode("time")
@@ -187,13 +187,13 @@ def test_finish_reads_the_deadline_on_the_budget_clock(monkeypatch, tmp_path, mo
     try:
         budget.set_ceiling(600.0)
         rep = B.finish(dict(), str(pcb), str(pcb), mode="auto", deadline=budget.now() + 300)
-        assert rep["recheck"] == dict(ran=True) and B.MIN_RECHECK_S <= seen["timeout"] <= budget.wall_left() + 1
+        assert rep["recheck"] == dict(ran=True) and B.recheck_need(str(pcb)) <= seen["timeout"] <= budget.wall_left() + 1
         # the run's own deadline passed: the recheck still gets its own need (one DRC) while the room holds it
         need = B.recheck_need(str(pcb))
         rep = B.finish(dict(), str(pcb), str(pcb), mode="auto", deadline=budget.now() - 100)
-        assert rep["recheck"] == dict(ran=True) and need - 5 - 1 <= seen["timeout"] <= budget.wall_left() + 1
+        assert rep["recheck"] == dict(ran=True) and need - 0.1 <= seen["timeout"] <= budget.wall_left() + 1
         budget.set_mode(mode)
-        budget.set_ceiling(1.0)                   # no room for it: skipped, and said so
+        budget.set_ceiling(0.1)                   # no room for it: skipped, and said so
         rep = B.finish(dict(), str(pcb), str(pcb), mode="auto", deadline=budget.now() + 1)
         assert rep["recheck"]["skipped"].startswith("time")
     finally:

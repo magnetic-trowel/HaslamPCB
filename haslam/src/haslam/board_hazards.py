@@ -624,13 +624,9 @@ def return_path_hazards(board, brief=None, deadline=None):
 
 
 def recheck_need(output):
-    """Seconds of budget the recheck needs: one KiCad DRC of `output` (haslam.route.drc.need_s) and the 5 s the
-    recheck keeps for itself, at least MIN_RECHECK_S."""
+    """Seconds of budget the recheck needs: one KiCad DRC of `output` (haslam.route.drc.need_s)."""
     from haslam.route import drc as kdrc
-    try:
-        return max(MIN_RECHECK_S, kdrc.need_s(output)) + 5.0
-    except OSError:
-        return MIN_RECHECK_S + 5.0
+    return kdrc.need_s(output)
 
 
 # The return-path check's need (haslam.budget.NEEDS row form: coef, feature, exponent, q95 of measured / fit): the
@@ -659,7 +655,6 @@ def own_left(deadline, need):
 # kinds of output: what the recheck leaves out. A placement is not routed: its opens and the
 # stubs of moved parts are the router's job, not a hazard of the placement.
 SKIP_BY_KIND = dict(place=("unconnected_items", "track_dangling", "via_dangling"))
-MIN_RECHECK_S = 20.0      # less time than this left: the recheck is skipped (and says so)
 
 
 def add_arguments(ap):
@@ -709,8 +704,9 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
         elif not Path(output).exists():
             meta["skipped"] = "no output board"
         else:
-            left = None if deadline is None else own_left(deadline, recheck_need(output))
-            if left is not None and left < MIN_RECHECK_S and mode != "on":
+            need = recheck_need(output)
+            left = None if deadline is None else own_left(deadline, need)
+            if left is not None and left < need and mode != "on":
                 meta["skipped"] = f"time ({left:.0f} s left)"
                 hidden = {k: v for k, v in downgraded(project_severities(project_board)).items()
                           if DRC_CHECKS[k][0] != "info"}
@@ -723,7 +719,7 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
                                     fix="Run again with --recheck on, or run kicad-cli pcb drc with the checks set "
                                         "to error."))
             else:
-                timeout = budget.wall_timeout(None if left is None else max(MIN_RECHECK_S, left - 5.0))
+                timeout = budget.wall_timeout(None if left is None else max(need, left))
                 hz, meta = recheck(output, project_board, timeout=timeout, log=log)
                 skip = {f"drc_{t}" for t in SKIP_BY_KIND.get(kind, ())}
                 extra += [h for h in hz if h["code"] not in skip]

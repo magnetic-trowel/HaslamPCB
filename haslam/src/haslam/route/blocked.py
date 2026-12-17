@@ -54,6 +54,19 @@ from . import rules as R
 from .critical_grid import GridRouter
 from .critical_space import Space
 
+# The diagnosis's need (stage-need form, two features): coef * pads ** e_pads * opens ** e_opens seconds is the fit,
+# q the 95th percentile of measured / fit. Fitted 2026-12-17 on the 344 diagnoses that finished (bridge runs and the
+# joint flow's first bridge in haslamres, 34-4,760 pads, 1-60 open connections; its own "(N s)" in the log). 58 more
+# were cut short by the old fixed reservation (blocked_s, 30 s): their need by this fit was 127-778 s
+NEED = (0.4252, 0.098, 0.841, 3.78)
+
+
+def need_s(pads, opens):
+    """Seconds of budget the diagnosis of `opens` open connections on a board of `pads` pads needs."""
+    coef, e_pads, e_opens, q = NEED
+    return coef * max(1.0, float(pads)) ** e_pads * max(1.0, float(opens)) ** e_opens * q
+
+
 PENALTY = 60.0        # cells of detour one cell inside a real requirement costs in the relaxed search
 SHORT = 0.001         # mm: what stays of every clearance in the relaxed search (overlap is a short)
 WINDOWS = (1.0, 4.0, 12.0)

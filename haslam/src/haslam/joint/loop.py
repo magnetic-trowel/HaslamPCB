@@ -66,7 +66,6 @@ DEFAULTS = dict(
     finish_release=True,   # a second finishing try releases the module copper on open corridors
     last_mile_min_s=60.0,  # with finish: when no finishing try could run (<= 60 s left), the kept
                            # board's open nets still get lastmile.close for at least this long
-    diagnose_s=30.0,       # the final board's "blocked" diagnosis: at most this (and 5 % of the budget)
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
@@ -183,8 +182,15 @@ class JointLoop:
         elif not hasattr(st, "diagnose"):
             blk, note = None, "not diagnosed: these stages have no diagnosis"
         else:
-            t = min(float(o["diagnose_s"]), 0.05 * time_s, to_deadline() - 10.0)
-            if t < 5.0:
+            # its own budget (haslam.route.blocked.need_s from the board's pads and open connections), not what the
+            # loop left; skipped only when the run's wall room cannot hold any of it
+            from haslam import budget as _budget
+            from haslam.route import blocked as _blocked
+            from haslam.route.finish import size_of
+            src = getattr(st, "input", None)
+            pads = size_of(src)["pads"] if src else 0
+            t = min(max(_blocked.need_s(pads, card.unconnected), to_deadline()), _budget.room())
+            if t <= 0:
                 blk, note = None, f"not diagnosed: no time left ({max(0.0, to_deadline()):.0f}s)"
             else:
                 try:

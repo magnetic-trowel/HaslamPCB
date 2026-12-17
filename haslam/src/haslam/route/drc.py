@@ -53,7 +53,10 @@ def need_s(board):
     of board file, per zone layer refilled) times DRC_NEED_Q."""
     from haslam.board.pcbnew_io import zone_layers
     r = budget.clock().rates
-    mb = Path(board).stat().st_size / 1e6
+    try:
+        mb = Path(board).stat().st_size / 1e6
+    except OSError:     # no board file (yet): a DRC's start-up alone
+        mb = 0.0
     return DRC_NEED_Q * (r["drc_run"] + r["drc_mb"] * mb + r["drc_zone"] * zone_layers(board))
 
 

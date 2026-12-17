@@ -164,8 +164,8 @@ DEFAULT_OPTS = dict(
     escape_share=0.15,       # of the time left: the plane escapes' and escape plans' share at most
     escape_min_s=45.0,       # but the escape plans get this much at least (cached for a restart's later attempts)
     blocked=True,            # at the end, diagnose the connections still open (haslam.route.blocked): the report's
-                             # "blocked" names the board rule (or haslam default) that makes each impossible
-    blocked_s=30.0,          # with blocked: seconds kept for it at most (taken from the repair rounds)
+                             # "blocked" names the board rule (or haslam default) that makes each impossible; in a
+                             # budget of its own (blocked.need_s from the board's pads and its open connections)
     thermal_via_s=60.0,      # with thermal vias to place (haslam.route.thermal_vias: a hot part over a heat-sink
                              # plate on the other face): seconds kept from the repair rounds for their pass and DRC
     pad_shapes="kicad",      # pin shapes in the DSN: "kicad" (KiCad's export: rounded corners and arcs as
@@ -460,8 +460,10 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         _add_soft(opts, input_path, [r["uuid"] for r in routed if r.get("locked")], report, log)
 
         # 5: DRC and repair. The stages after routing end at t0 + time_s: what follows them has a budget of its own
-        # (finish: finish.need; the CLI's recheck: board_hazards.recheck_need), so no slice is kept for it
-        diag_s = min(float(opts.get("blocked_s") or 0.0), 0.05 * time_s) if opts.get("blocked") else 0.0
+        # (the diagnosis: blocked.need_s; finish: finish.need; the CLI's recheck: board_hazards.recheck_need), so no
+        # slice is kept for it. Each runs while the run's wall room (haslam.budget.room) holds its need
+        from .finish import size_of
+        n_pads = size_of(original_input)["pads"]
         final_rep = None
         from . import thermal_vias
         try:
@@ -477,10 +479,12 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             # with the cell stage the round may end in Freerouting repair rounds (hotloop.escape_round)
             cells = (hl.get("settings") or {}).get("cells")
             esc_s = min(max(120.0, 0.15 * time_s), 0.25 * time_s) if cells else min(max(60.0, 0.08 * time_s), 0.2 * time_s)
-        if opts.get("repair") and left() > 30:
-            from . import repair
+        from . import repair
+        r0 = repair.round0_need(n_pads)
+        if opts.get("repair") and _budget.room() >= r0:
+            # the loop's round 0 (the DRC every later stage reuses) gets its own need even when routing used the time
             report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts,
-                                           deadline=t0 + time_s - diag_s - tv_s - esc_s, log=log)
+                                           deadline=max(t0 + time_s - tv_s - esc_s, clock_now() + r0), log=log)
             final_rep = report["repair"].pop("_report", None)
             report.setdefault("hazards", []).extend(report["repair"].pop("hazards", None) or [])
             if hl is not None and hl.get("_ko") and final_rep and left() > 30 \
@@ -488,7 +492,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # a cell's own pin walled in by its keep-out: open that pin's corridor, last mile again
                 try:
                     got = hotloop.escape_round(input_path, output_path, wd / "hotloop-escape", p, info, opts, hl,
-                                               final_rep, deadline=t0 + time_s - diag_s - tv_s, log=log)
+                                               final_rep, deadline=t0 + time_s - tv_s, log=log)
                 except Exception as e:  # noqa: BLE001 - the routed board stands
                     log(f"hotloop escape round: {type(e).__name__}: {e}")
                     got = None
@@ -503,7 +507,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # after the repair and last-mile rounds, which judge connections only: the hot parts'
                 # thermal vias and solid heat pads, judged by KiCad's DRC like a round (haslam.route.thermal_vias)
                 report["thermal_vias"] = thermal_vias.run(input_path, output_path, wd, p, info, opts,
-                                                          deadline=t0 + time_s - diag_s,
+                                                          deadline=t0 + time_s,
                                                           best=report["repair"].get("final"), log=log)
                 tv_rep = report["thermal_vias"].pop("_report", None)
                 if report["thermal_vias"].get("thermal"):
@@ -513,10 +517,16 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 if report["thermal_vias"].get("kept"):
                     report["repair"]["final"] = report["thermal_vias"]["after"]
                     final_rep = tv_rep or final_rep
-            if diag_s and final_rep and (report["repair"].get("final") or {}).get("unconnected"):
-                report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
-                                             deadline=clock_now() + max(5.0, left()), log=log, opts=opts)
-                report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
+            opens = (report["repair"].get("final") or {}).get("unconnected")
+            if opts.get("blocked") and final_rep and opens:
+                from . import blocked as _blocked
+                need = _blocked.need_s(n_pads, opens)
+                diag = finish_time(need, left(), _budget.room())
+                report["blocked_budget"] = dict(need_s=round(need, 1), given_s=round(diag, 1))
+                if diag > 0:
+                    report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
+                                                 deadline=clock_now() + diag, log=log, opts=opts)
+                    report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
         elif opts.get("drc", True) and left() > 20:
             staged = drc.stage_board(output_path, input_path, wd / "drc")
             rep = drc.run(staged, wd / "drc" / "drc.json", timeout=max(10, left() - 5))

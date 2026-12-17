@@ -68,7 +68,7 @@ SHARED = {
     "module_clock": "loop",     # the module stage keeps its clock: the loop's switch, which the stages read too
 }
 # Different settings that share a name: always named in full (bridge.passes, incremental.passes, taut.passes).
-DISTINCT = frozenset({"ball_escapes", "drc_budget", "finish", "finish_min_s", "margin", "passes", "rails", "router_share",
+DISTINCT = frozenset({"ball_escapes", "drc_budget", "finish", "margin", "passes", "rails", "router_share",
                       "step", "pour"})
 
 
