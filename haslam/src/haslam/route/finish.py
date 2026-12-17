@@ -34,7 +34,8 @@ after `power`. `return_vias` (haslam.route.return_vias: a reference-net via next
 haslam.physics.return_path finds without one) is off by default until a sprint A/B; name it last.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
-(`safety_margin`: 15 s + 5 %, at most a quarter) for a gate DRC started late and the exit. Each part
+(`safety_margin`: one KiCad DRC of the board at haslam.budget's fitted rates, haslam.route.drc.need_s) for a
+gate DRC started late. Each part
 runs only when its estimate from the board's size (`estimate`) and the gate's fit in what is left; a
 part gets what is left less the gate's estimate, and the taut pass checks it between branches and
 passes, keeping (and journaling) what it finished. A board too big for its time runs (a) and (b)
@@ -95,12 +96,11 @@ NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57
             gate=(1.096, "pads", 0.373, 17.33))
 
 
-SAFETY_S = (15.0, 0.05)      # s: the margin finish keeps below its --time: fixed, and per second of budget
-
-
-def safety_margin(time_s):
-    """Seconds finish keeps free below its budget `time_s` (at most a quarter of it)."""
-    return round(min(0.25 * time_s, SAFETY_S[0] + SAFETY_S[1] * time_s), 1)
+def safety_margin(board_path):
+    """Seconds finish keeps free below its budget for a gate DRC started just before its deadline: one KiCad DRC of
+    `board_path` (haslam.route.drc.need_s: the fitted DRC rates at their largest per-board ratio)."""
+    from . import drc
+    return round(drc.need_s(board_path), 1)
 
 
 def size_of(board_path):
@@ -129,13 +129,12 @@ def part_need(part, pads):
 
 
 def need(board_path, parts=PARTS):
-    """Seconds of budget finish needs on `board_path` to run `parts` and its gate: their needs (part_need) and the
-    safety margin it keeps below its budget (safety_margin), so a caller gives it a budget of its own instead of the
-    time another stage left."""
+    """Seconds of budget finish needs on `board_path` to run `parts` and its gate: their fitted needs (part_need) and
+    the margin it keeps below its budget (safety_margin, one DRC), so a caller gives it a budget of its own instead of
+    the time another stage left."""
     pads = size_of(board_path)["pads"]
     work = sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
-    # the least t with t - safety_margin(t) >= work: safety_margin is the smaller of 0.25 t and 15 s + 5 % of t
-    return round(min((work + SAFETY_S[0]) / (1.0 - SAFETY_S[1]), work / 0.75), 1)
+    return round(work + safety_margin(board_path), 1)
 
 
 def can_start(board_path, parts, time_s, drc_s=None):
@@ -143,7 +142,7 @@ def can_start(board_path, parts, time_s, drc_s=None):
     if not parts:
         return False
     est = estimate(board_path, drc_s, parts)
-    return float(time_s) - safety_margin(float(time_s)) >= min(est[p] for p in parts) + est["gate"]
+    return float(time_s) - safety_margin(board_path) >= min(est[p] for p in parts) + est["gate"]
 
 
 def _pass(part, src, dst, o, wd, timeout, log):
@@ -288,10 +287,9 @@ def _run(inp, out, project, o, workdir, time_s, base_report, drc_s, log):
     from haslam import hazards as H
     from . import drc
     t0 = clock_now()
-    # the parts and the gate plan against `deadline`; the margin below it covers what may still run
-    # after them: a gate DRC started just before the deadline (journal: timeout >= 10 s), writing the
-    # board, and the caller's exit (haslam.route.cli finish's recheck is skipped with under 20 s left)
-    margin = None if time_s is None else safety_margin(float(time_s))
+    # the parts and the gate plan against `deadline`; the margin below it covers a gate DRC started just before
+    # the deadline (the caller's recheck has a need of its own: haslam.board_hazards.recheck_need)
+    margin = None if time_s is None else safety_margin(inp)
     deadline = None if time_s is None else t0 + float(time_s) - margin
     own = workdir is None
     wd = Path(workdir).resolve() if workdir else Path(tempfile.mkdtemp(prefix="haslam-finish-", dir=out.parent))

@@ -459,7 +459,8 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         # tier, under the physics guard
         _add_soft(opts, input_path, [r["uuid"] for r in routed if r.get("locked")], report, log)
 
-        # 5: DRC and repair
+        # 5: DRC and repair. The stages after routing end at t0 + time_s: what follows them has a budget of its own
+        # (finish: finish.need; the CLI's recheck: board_hazards.recheck_need), so no slice is kept for it
         diag_s = min(float(opts.get("blocked_s") or 0.0), 0.05 * time_s) if opts.get("blocked") else 0.0
         final_rep = None
         from . import thermal_vias
@@ -479,7 +480,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         if opts.get("repair") and left() > 30:
             from . import repair
             report["repair"] = repair.loop(input_path, output_path, wd, p, info, opts,
-                                           deadline=t0 + time_s - 10 - diag_s - tv_s - esc_s, log=log)
+                                           deadline=t0 + time_s - diag_s - tv_s - esc_s, log=log)
             final_rep = report["repair"].pop("_report", None)
             report.setdefault("hazards", []).extend(report["repair"].pop("hazards", None) or [])
             if hl is not None and hl.get("_ko") and final_rep and left() > 30 \
@@ -487,7 +488,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # a cell's own pin walled in by its keep-out: open that pin's corridor, last mile again
                 try:
                     got = hotloop.escape_round(input_path, output_path, wd / "hotloop-escape", p, info, opts, hl,
-                                               final_rep, deadline=t0 + time_s - 10 - diag_s - tv_s, log=log)
+                                               final_rep, deadline=t0 + time_s - diag_s - tv_s, log=log)
                 except Exception as e:  # noqa: BLE001 - the routed board stands
                     log(f"hotloop escape round: {type(e).__name__}: {e}")
                     got = None
@@ -502,7 +503,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                 # after the repair and last-mile rounds, which judge connections only: the hot parts'
                 # thermal vias and solid heat pads, judged by KiCad's DRC like a round (haslam.route.thermal_vias)
                 report["thermal_vias"] = thermal_vias.run(input_path, output_path, wd, p, info, opts,
-                                                          deadline=t0 + time_s - 10 - diag_s,
+                                                          deadline=t0 + time_s - diag_s,
                                                           best=report["repair"].get("final"), log=log)
                 tv_rep = report["thermal_vias"].pop("_report", None)
                 if report["thermal_vias"].get("thermal"):
@@ -514,7 +515,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                     final_rep = tv_rep or final_rep
             if diag_s and final_rep and (report["repair"].get("final") or {}).get("unconnected"):
                 report["blocked"] = diagnose(output_path, input_path, original_input, info, p, final_rep, sev, wd,
-                                             deadline=clock_now() + max(5.0, left() - 8), log=log, opts=opts)
+                                             deadline=clock_now() + max(5.0, left()), log=log, opts=opts)
                 report.setdefault("hazards", []).extend(report["blocked"].get("hazards") or [])
         elif opts.get("drc", True) and left() > 20:
             staged = drc.stage_board(output_path, input_path, wd / "drc")
@@ -527,7 +528,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if final_rep and (report.get("repair") or {}).get("final", {}).get("unconnected"):
                 report.setdefault("hazards", []).extend(hotloop.blocked_by_keepout(
                     final_rep, hl["guards"], gnd={g["net"] for g in hl["guards"]}))
-        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts, deadline=t0 + time_s - 10, log=log,
+        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts, deadline=t0 + time_s, log=log,
                         report=report)
         if hc is not None:
             report["hotloop_clear"] = hc
@@ -538,7 +539,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             from . import finish
             # its own budget (finish.need), or what routing left when that is more; never past the run's wall limits
             need_s = finish.need(output_path, parts)
-            fin_s = finish_time(need_s, left() - 10, _budget.room())
+            fin_s = finish_time(need_s, left(), _budget.room())
             report.setdefault("finish_budget", {}).update(need_s=need_s, given_s=round(fin_s, 1))
         if parts and finish.can_start(output_path, parts, fin_s):
             # the keep-outs dropped above are ground copper over the ground plane, which refills there: the

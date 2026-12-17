@@ -480,7 +480,7 @@ def test_finish_never_runs_past_its_time(tmp_path, monkeypatch):
     start = _t.monotonic()
     rep = finish.run(src, tmp_path / "out" / "board.kicad_pcb", time_s=24, workdir=tmp_path / "w", log=lambda *a: None)
     took = _t.monotonic() - start
-    assert took <= 24 and rep["margin_s"] == finish.safety_margin(24) > 0
+    assert took <= 24 and rep["margin_s"] == finish.safety_margin(src) > 0
     assert all(t <= 24 - rep["margin_s"] for _, t in given)
     assert rep["parts"]["ran"] and (tmp_path / "out" / "board.kicad_pcb").exists()
 
@@ -552,9 +552,12 @@ def test_a_budget_of_finish_need_starts_every_part_that_takes_its_need(tmp_path,
     from haslam.route import finish
     src = _pads_board(tmp_path, pads)
     t = finish.need(src)
-    assert t - finish.safety_margin(t) >= sum(finish.part_need(p, pads) for p in finish.PARTS + ("gate",)) - 0.1
+    from haslam.route import drc
+    margin = finish.safety_margin(src)
+    assert margin > 0 and margin == pytest.approx(drc.need_s(src), abs=0.05)    # one DRC at the fitted rates
+    assert t - margin >= sum(finish.part_need(p, pads) for p in finish.PARTS + ("gate",)) - 0.1
     est = finish.estimate(src)
-    left = t - finish.safety_margin(t)
+    left = t - margin
     for p in finish.PARTS:
         assert left >= est[p] + est["gate"], (p, left, est)
         left -= finish.part_need(p, pads)

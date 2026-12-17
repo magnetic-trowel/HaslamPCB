@@ -603,12 +603,13 @@ def summary_hazards(report, skip=()):
 def return_path_hazards(board, brief=None, deadline=None):
     """haslam.physics.return_path on a routed board: voids under a net, layer changes without a return via or
     across reference nets, judged at each net's edge rate. Returns (hazards, summary or None). Skipped (and said
-    so) when the board has no zone with a net, or less than MIN_RECHECK_S is left (KiCad refills the zones)."""
+    so) when the board has no zone with a net, or when neither the run's `deadline` nor its wall room
+    (haslam.budget.room) leaves the check its own need (return_path_need; the analysis has no deadline inside)."""
     try:
         if not any(getattr(z, "net", "") for z in board.zones):
             return [], dict(skipped="no zone with a net: no reference plane to judge")
-        left = None if deadline is None else budget.clock().left(deadline)
-        if left is not None and left < MIN_RECHECK_S:
+        left = None if deadline is None else own_left(deadline, return_path_need(board))
+        if left is not None and left < return_path_need(board):
             return ([H.make("return_path_skipped", "info", "data", f"Return paths not checked: {left:.0f} s left")],
                     dict(skipped="time"))
         from haslam.physics import return_path as RP
@@ -630,6 +631,19 @@ def recheck_need(output):
         return max(MIN_RECHECK_S, kdrc.need_s(output)) + 5.0
     except OSError:
         return MIN_RECHECK_S + 5.0
+
+
+# The return-path check's need (haslam.budget.NEEDS row form: coef, feature, exponent, q95 of measured / fit): the
+# brief, KiCad's refill and the analysis took coef * pads ** exponent seconds, fitted 2026-12-17 on 28 stored outputs
+# (34-4,897 pads, a timed haslamq job, measured = the larger of wall and counted seconds; median 5.6 s, max 115 s)
+RP_NEED = (0.3763, "pads", 0.545, 2.71)
+
+
+def return_path_need(board):
+    """Seconds of budget the return-path check needs on `board` (a haslam.board Board): its RP_NEED row."""
+    coef, _feature, exp_, q = RP_NEED
+    pads = sum(len(getattr(f, "pads", None) or ()) for f in getattr(board, "footprints", None) or ())
+    return coef * max(1.0, float(pads)) ** exp_ * q
 
 
 def own_left(deadline, need):

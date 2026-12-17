@@ -145,7 +145,7 @@ Reported per arm: cp1 and cpk, completion, errors by type, `clean_strict`, obliq
 
 ### 7.1 Finish runs in the time left
 
-A single attempt (`bridge.route`) no longer does: finish gets a budget of its own, `finish.need` = Σ part needs + gate need + `safety_margin`, on top of the routing's `time_s`, so the run may take `time_s + need` [I]. Rows `finish.NEED` (coef · pads^exp · q95), fitted on 267 bridge runs with finish (35–795 pads, 2026-12, the larger of counted and wall seconds per part):
+A single attempt (`bridge.route`) no longer does: finish gets a budget of its own, `finish.need` = Σ part needs + gate need + `safety_margin` (one DRC of the board at `haslam.budget`'s fitted DRC rates × 1.56, `drc.need_s`), on top of the routing's `time_s`, so the run may take `time_s + need` [I]. Rows `finish.NEED` (coef · pads^exp · q95), fitted on 267 bridge runs with finish (35–795 pads, 2026-12, the larger of counted and wall seconds per part):
 
 | Part | coef | exp | q95 | at 100 / 600 / 1,500 pads (s) |
 |---|---|---|---|---|
@@ -154,7 +154,7 @@ A single attempt (`bridge.route`) no longer does: finish gets a budget of its ow
 | power | 1.442 | 0.304 | 2.17 | 13 / 22 / 29 |
 | gate (gate, replan, second gate) | 1.096 | 0.373 | 17.33 | 106 / 207 / 292 |
 
-Parts without a row (`trim`, `balance`, `return_vias`) need their `finish.COEF` estimate (not fitted). Only when the run's wall limits (`haslam.budget.room`: the hard deadline `HASLAM_DEADLINE`, the work-mode ceiling) cannot hold both does routing give up the difference (`bridge.routing_cut`). The closing recheck likewise gets its own need, one DRC at `haslam.budget`'s fitted rates × 1.56 (`board_hazards.recheck_need`). The portfolios below (`restart.py --finish`, `haslam.route.portfolio`) still finish in the time left.
+Parts without a row (`trim`, `balance`, `return_vias`) need their `finish.COEF` estimate (not fitted). Only when the run's wall limits (`haslam.budget.room`: the hard deadline `HASLAM_DEADLINE`, the work-mode ceiling) cannot hold both does routing give up the difference (`bridge.routing_cut`). The routing stages end at `t0 + time_s` (no 10 s slices before what follows). The closing recheck likewise gets its own need, one DRC at `haslam.budget`'s fitted rates × 1.56 (`board_hazards.recheck_need`), and the return-path check its fitted `RP_NEED` (0.3763 · pads^0.545 · 2.71, 28 stored outputs of 34–4,897 pads: median 5.6 s, max 115 s; `board_hazards.return_path_need`). The portfolios below (`restart.py --finish`, `haslam.route.portfolio`) still finish in the time left.
 
 Stage 2 of the A/B (213 boards; arm C, finish with its time reserved from the start, against A, no finish) [M: `rf-ab-s2`, s2-boards findings]:
 - **Physics.** C/A: copper loss 0.65×, rail drop 0.65×, supply peak 0.94×; C is about equal to the human layouts on copper loss and rail drop.

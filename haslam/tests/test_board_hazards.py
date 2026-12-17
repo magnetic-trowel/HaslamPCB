@@ -215,3 +215,28 @@ def test_fail_on_turns_a_blocking_hazard_into_exit_4():
     assert exit_status(warn_only, ap.parse_args(["--fail-on", "block"]), 0) == 0
     assert exit_status(warn_only, ap.parse_args(["--fail-on", "warn"]), 0) == HAZARD_EXIT
     assert exit_status({}, argparse.Namespace(), 0) == 0                    # callers without the flag
+
+
+def test_the_return_path_check_has_its_own_need(monkeypatch):
+    """Not a fixed 20 s cutoff: the check runs whenever the run's room holds its fitted need (RP_NEED), even past the
+    run's deadline, and is skipped (and says so) only when the room cannot hold it."""
+    from types import SimpleNamespace as NS
+    from haslam import budget
+    from haslam.physics import return_path as RP
+    small = NS(zones=[NS(net="GND")], footprints=[NS(pads=[1] * 2)] * 50)
+    big = NS(zones=[NS(net="GND")], footprints=[NS(pads=[1] * 4)] * 1000)
+    assert 0 < B.return_path_need(small) < B.return_path_need(big)
+    monkeypatch.setattr(RP, "analyze", lambda board, brief=None: dict(summary=dict(warn=0), findings=[]))
+    monkeypatch.setattr(RP, "hazards", lambda res: [])
+    brief = dict(nets={"S": dict(edge=1e-9)})
+    budget.set_mode("time")
+    try:
+        hz, rp = B.return_path_hazards(small, brief, budget.now() - 100)        # the run's deadline passed
+        assert rp == dict(warn=0, findings=[])
+        budget.set_ceiling(1.0)                                                  # a hard deadline 5 s out
+        need = B.return_path_need(big)
+        assert need > 5
+        hz, rp = B.return_path_hazards(big, brief, budget.now() + 1)
+        assert rp == dict(skipped="time") and hz[0]["code"] == "return_path_skipped"
+    finally:
+        budget.set_mode("time")
