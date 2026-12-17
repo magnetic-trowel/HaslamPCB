@@ -152,10 +152,9 @@ DEFAULT_OPTS = dict(
                              # class width fits (haslam.route.pad_stubs.fatten_dsn; power_width_bench arm fatpads)
     neck_floor="min",        # neck_width_um: "min" (the largest legal minimum, as before) or "class" (at least the
                              # narrowest class width: a necked power track keeps a signal's width, not the fab minimum)
-    power_boards=1.4,        # > 0: on a board with a routing class at least this factor wider than its narrowest
-                             # class (current-sized power classes), every connection tries its class width first and
-                             # necks alone (the fork's autorouter.start_necked=false) and necks only at its pins
-                             # (automatic_neckdown, floored at the legal minimum). Other boards route as before.
+    power_boards=True,       # a net with a planned current (constraints.current_nets) never starts necked, necks
+                             # down at pins and retries a failed connection at its need before the neck (the fork's
+                             # autorouter.current_net_widths_um); other nets route as before.
     plane_escapes=True,      # before routing, join each pad of a zone net that the input's fill does not
                              # reach to that fill with a short stub and via (lastmile.plane_escapes),
                              # unlocked: the plane connections the human boards make first
@@ -357,6 +356,13 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
         translate.write_rules(p, dsn)
         log(f"plan: {len(p.classes)} classes, {len(p.obstacle_classes)} obstacle classes, "
             f"{report['translate'].get('obstacles')} obstacles ({clock_now() - t0:.1f}s)")
+        if getattr(p, "current_nets", None):
+            log(f"plan: nets with a planned current (need, mm) "
+                f"{ {n: round(w, 3) for n, w in sorted(p.current_nets.items())} }"
+                + (f"; ground needs from an assumed load current (class prior): {p.need_assumed}"
+                   if getattr(p, "need_assumed", None) else ""))
+            report.setdefault("plan", {}).update(current_nets=dict(p.current_nets),
+                                                 need_assumed=list(getattr(p, "need_assumed", None) or []))
         if p.notes.get("dru_rejected"):
             log(f"rules: KiCad drops the .kicad_dru ({p.notes['dru_rejected']}); no custom rules applied")
 
@@ -776,13 +782,7 @@ def router_settings(p, opts, repair=False):
     # board minimum and custom rules); with the fork's floor (min_trace_width_um, the largest
     # legal minimum) Freerouting may narrow a track into a pin narrower than the class
     neck = bool(opts.get("neckdown")) and bool(p.min_width)
-    power = bool(getattr(p, "min_width", 0)) and bool(wide_classes(p, opts.get("power_boards")))
-    s = {"automatic_neckdown": "true" if (neck or power) else "false"}
-    if power:
-        # a class wider than the pads it must enter fails the class-width search, and the fork re-routes the
-        # whole connection at the board minimum, then routes every later connection of the net there
-        # (start_necked): power nets drawn at 0.127 mm (obd-solar, docs/research/routing/power-net-track-width.md)
-        s["autorouter.start_necked"] = "false"
+    s = {"automatic_neckdown": "true" if neck else "false"}
     fan = opts.get("fanout")
     if not fan or (repair and fan == "first"):
         s["fanout.enabled"] = "false"
@@ -792,6 +792,13 @@ def router_settings(p, opts, repair=False):
         if opts.get("neck_floor") == "class" and p.class_floor > nw:
             nw = p.class_floor
         s["neck_width_um"] = specctra.fmt(nw * 1000)
+    if (p.neck_width and getattr(p, "current_nets", None)
+            and opts.get("power_boards") not in (None, False, 0, "0", "false", "False", "")):
+        # per net, the width its planned current needs: the fork never starts such a net necked (a necked start lays
+        # the current on the neck for the whole connection: obd-solar, diode663), necks it down at pins, and retries
+        # a connection that fails at class width at its need before the neck (older builds ignore it)
+        s["autorouter.current_net_widths_um"] = ",".join(f"{_fr_name(n)}:{specctra.fmt(w * 1000)}"
+                                                         for n, w in sorted(p.current_nets.items()))
     if not opts.get("start_necked", True):
         s["autorouter.start_necked"] = "false"
     if int(float(opts.get("neck_rewiden") or 0)) > 0:
@@ -810,18 +817,9 @@ def router_settings(p, opts, repair=False):
     return s
 
 
-def wide_classes(p, factor):
-    """Routing classes whose narrowest layer width is at least factor x the narrowest class width and wider than
-    it (current-sized power classes; opts power_boards). 0 / None: none."""
-    f = float(factor or 0)
-    classes = getattr(p, "classes", None)
-    if f <= 0 or not classes:
-        return []
-    ws = {n: min(rc.widths.values()) for n, rc in classes.items() if rc.widths and rc.nets}
-    if not ws:
-        return []
-    floor = min(ws.values())
-    return sorted(n for n, w in ws.items() if w >= f * floor - 1e-9 and w > floor + 1e-9)
+def _fr_name(net):
+    """A net name for the fork's net:value lists: '%', ',' and ':' percent-encoded (the fork decodes them)."""
+    return net.replace("%", "%25").replace(",", "%2C").replace(":", "%3A")
 
 
 def ripup_cost(p, opts):
