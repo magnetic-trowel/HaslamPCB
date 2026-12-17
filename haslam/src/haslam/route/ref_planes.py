@@ -422,8 +422,11 @@ def plan(board_path, opts=None, log=print):
             for uid, s in zone_chunks(net, layer, polys, prm):
                 zones.append((uid, s, layer))
             rep["zones"].append(dict(layer=layer, pieces=len(polys), **prm))
+    # reliefs first: the stitching below is planned on the fills of the pours as they will be written (a pour cut
+    # after the vias are placed strands the vias that joined the pieces it removes)
+    zones, _none, rep = relieve_starved(path, board, net, planned, zones, [], rep, log)
     if not o.get("stitch_fills"):
-        return relieve_starved(path, board, net, planned, zones, [], rep, log)
+        return zones, [], rep
     # the fills as KiCad makes them with every planned pour and island kept (island_removal_mode 1), to see the islands
     with tempfile.TemporaryDirectory(prefix="haslam-ref-") as d:
         probe = W.stage(path, Path(d), "board")
@@ -438,7 +441,7 @@ def plan(board_path, opts=None, log=print):
     pieces = _fill_pieces(fills, net)
     if sum(1 for gs in pieces.values() if gs) < 2:
         rep["stitch"] = "the reference has fill on fewer than two layers"
-        return relieve_starved(path, board, net, planned, zones, [], rep, log)
+        return zones, [], rep
     sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
     fix_space_arcs(sp, pboard.tracks)
     D, dr = sp.via_size(net)
@@ -496,44 +499,54 @@ def plan(board_path, opts=None, log=print):
         f"{rep['vias']['lattice']} lattice vias"
         + (f" (pitch {rep['lattice'].get('pitch_mm')} mm for {rep['lattice'].get('f_knee_GHz')} GHz)"
            if rep["lattice"].get("pitch_mm") else ""))
-    return relieve_starved(path, board, net, planned, zones, vias, rep, log)
+    return zones, vias, rep
 
 
 def relieve_starved(path, board, net, planned, zones, vias, rep, log=print):
     """(zones, vias, rep) with the pours cleared around every pad of `net` whose thermal relief KiCad's DRC finds
-    starved on the written board (fewer spokes than it needs: routing crowds the pad). Such a pad is already joined to
+    starved on the board with the pours written (fewer spokes than it needs: routing crowds the pad, or its spokes
+    reach only a piece the fill removes); before the stitching is planned on the fills. Such a pad is already joined to
     its net by its routing; a relief it cannot have would fail the board, and a solid joint would sink the heat a
-    through-hole joint's soldering needs (R25), so the pour keeps its thermal gap around the whole pad instead. One DRC."""
+    through-hole joint's soldering needs (R25), so the pour keeps its thermal gap around the whole pad instead. A cut
+    changes the fill near it, so DRC runs again on the cut pours until no pad is starved (each pass clears at least
+    one more pad of the finite set, so it ends)."""
     if not planned:
         return zones, vias, rep
     from . import drc
-    with tempfile.TemporaryDirectory(prefix="haslam-ref-drc-") as d:
-        cand = W.stage(path, Path(d), "board")
-        text = cand.read_text(encoding="utf-8")
-        cand.write_text(W._insert(text, [s for _u, s, _l in zones] +
-                                  [W.via_sexpr(*v[:5], uid=v[5], locked=False) for v in vias]), encoding="utf-8")
-        report = drc.run(cand, Path(d) / "drc.json", timeout=1800)
-    pts = [i.get("pos") for v in drc.errors(report) if v.get("type") == "starved_thermal"
-           for i in v.get("items") or [] if i.get("pos") and not (i.get("description") or "").startswith("Zone")]
-    if not pts:
-        return zones, vias, rep
     pads = [p for fp in board.footprints for p in fp.pads if p.net == net]
-    holes = []
-    for q in pts:
-        near = min(pads, key=lambda p: math.hypot(p.x - q["x"], p.y - q["y"]), default=None)
-        if near is not None and math.hypot(near.x - q["x"], near.y - q["y"]) < 0.05:
-            holes.append((near.x, near.y, math.hypot(*near.size) / 2.0))
-    if not holes:
-        return zones, vias, rep
-    out = []
-    for layer, polys, prm in planned:
-        cut = unary_union([Point(x, y).buffer(r + prm["thermal_gap"], 32) for x, y, r in holes])
-        new = [g for p in polys for g in getattr(p.difference(cut), "geoms", [p.difference(cut)])
-               if g.geom_type == "Polygon" and g.area > 1.0]
-        out += [(uid, s, layer) for uid, s in zone_chunks(net, layer, new, prm)]
-    rep["starved_relieved"] = len(holes)
-    log(f"[ref-planes] {net}: pours cleared around {len(holes)} pads whose thermal relief would starve")
-    return out, vias, rep
+    holes, passes = [], 0
+    while True:
+        passes += 1
+        with tempfile.TemporaryDirectory(prefix="haslam-ref-drc-") as d:
+            cand = W.stage(path, Path(d), "board")
+            text = cand.read_text(encoding="utf-8")
+            cand.write_text(W._insert(text, [s for _u, s, _l in zones] +
+                                      [W.via_sexpr(*v[:5], uid=v[5], locked=False) for v in vias]), encoding="utf-8")
+            report = drc.run(cand, Path(d) / "drc.json", timeout=1800)
+        pts = [i.get("pos") for v in drc.errors(report) if v.get("type") == "starved_thermal"
+               for i in v.get("items") or [] if i.get("pos") and not (i.get("description") or "").startswith("Zone")]
+        new = []
+        for q in pts:
+            near = min(pads, key=lambda p: math.hypot(p.x - q["x"], p.y - q["y"]), default=None)
+            if near is not None and math.hypot(near.x - q["x"], near.y - q["y"]) < 0.05:
+                h = (near.x, near.y, math.hypot(*near.size) / 2.0)
+                if h not in holes and h not in new:
+                    new.append(h)
+        if not new:
+            break
+        holes += new
+        zones = []
+        for layer, polys, prm in planned:
+            cut = unary_union([Point(x, y).buffer(r + prm["thermal_gap"], 32) for x, y, r in holes])
+            kept = [g for p in polys for g in getattr(p.difference(cut), "geoms", [p.difference(cut)])
+                    if g.geom_type == "Polygon" and g.area > 1.0]
+            zones += [(uid, s, layer) for uid, s in zone_chunks(net, layer, kept, prm)]
+    if holes:
+        rep["starved_relieved"] = len(holes)
+        rep["relief_drc_passes"] = passes
+        log(f"[ref-planes] {net}: pours cleared around {len(holes)} pads whose thermal relief would starve "
+            f"({passes} DRC passes)")
+    return zones, vias, rep
 
 
 def run(input_path, output_path, opts=None, workdir=None, timeout=1800, log=print, gate=True):
