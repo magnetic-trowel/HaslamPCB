@@ -151,10 +151,9 @@ class Plan:
     edge_clearance: float = 0.0                        # for Freerouting's board outline
     neck_width: float | None = None
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
-    current_classes: list = field(default_factory=list)  # classes with a net whose need exceeds the neck width
     need_assumed: list = field(default_factory=list)   # grounds whose need rests on a class-prior load current
-    retry_widths: dict = field(default_factory=dict)   # net -> mm: where a connection that fails at class width
-                                                       # is retried before the neck (retry_widths)
+    current_nets: dict = field(default_factory=dict)   # net -> mm: the nets with a planned current and the width
+                                                       # it needs (current_nets; the fork's current_net_widths_um)
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -679,38 +678,16 @@ def drop_targets(board_path, opts, copper):
     return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 
-def retry_widths(p, need):
-    """{net: mm}: the width at which Freerouting retries a connection of the net that failed at its class width, and
-    starts one that once needed a narrower width, before the neck width (the fork's autorouter.retry_net_widths_um;
-    builds without it neck at once): the net's need (`need`, drop_targets: what its current asks of the copper,
-    without the widening toward the feed width). Per net, whatever the other nets of its class: only where the need
-    lies between the neck width and its class's narrowest layer width (at or above the class width the class-width
-    search has been tried, at or below the neck the necked retry is the same search)."""
-    lo = p.neck_width
-    out = {}
-    if not lo:                  # no necked retry: nothing to retry before it
-        return out
-    for rc in p.classes.values():
-        ws = [w for l, w in rc.widths.items() if w and (not rc.layers or l in rc.layers)]
-        if not ws:
-            continue
-        for n in rc.nets:
-            if need.get(n):
-                w = up(need[n])
-                if lo + 1e-9 < w < min(ws) - 1e-9:
-                    out[n] = w
-    return out
-
-
-def current_classes(p, need):
-    """Sorted names of the routing classes with a net whose current needs more copper than the neck width (`need`,
-    drop_targets: the drop and heat width): a necked retry lays that current on too little copper, so these classes
-    take the power-board policy (bridge.router_settings: every connection tries its class width first). No neck
-    width: no necked retry, none."""
-    lo = p.neck_width or 0.0
-    if lo <= 0:
-        return []
-    return sorted(name for name, rc in p.classes.items() if any((need.get(n) or 0.0) > lo + 1e-9 for n in rc.nets))
+def current_nets(p, need):
+    """{net: mm}: every routed net with a planned current (`need`, drop_targets: the width its current asks of the
+    copper, without the widening toward the feed width), rounded up to the grid. The fork never starts such a net
+    necked, necks it down at pins, and retries a connection that fails at class width at this width before the
+    neck where it lies between the two (autorouter.current_net_widths_um). No neck width: no necked retry or
+    start, none."""
+    if not p.neck_width:
+        return {}
+    routed = {n for rc in p.classes.values() for n in rc.nets}
+    return {n: up(w) for n, w in need.items() if w and w > 0 and n in routed}
 
 
 def role_nets(board_path, opts):
@@ -858,8 +835,7 @@ def plan(info, board_path, opts=None):
     # the narrowest class width (legal for every class: each class width is >= its own minimum, and the
     # neck only narrows a class wider than it); bridge.router_settings' neck_floor "class" necks there
     p.class_floor = up(min(widths_all)) if widths_all and min(widths_all) >= neck else 0.0
-    p.retry_widths = retry_widths(p, drop_need)
-    p.current_classes = current_classes(p, drop_need)
+    p.current_nets = current_nets(p, drop_need)
 
     # ---- class pair requirements: tracks and vias of R vs S, per layer
     names = sorted(p.classes)

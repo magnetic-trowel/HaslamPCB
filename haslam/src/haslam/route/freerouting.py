@@ -710,7 +710,7 @@ _POUR_CONNECTED = re.compile(r"Connected (\d+) group\(s\) of copper that foreign
 _POUR_CUT_OFF = re.compile(r"(\d+) pin\(s\) or via\(s\) are cut off from the fill")
 
 
-_NECKING = re.compile(r"(Start necked|Start at need|Need-width retry): (\d+) [^,]*, (\d+) ")
+_NECKING = re.compile(r"(Start necked|Start at need|Start at class width|Need-width retry): (\d+) [^,]*, (\d+) ")
 _NEED_BY_NET = re.compile(r"Need-width retry by net \(routed/failed\): ([^\n]*)")
 
 
