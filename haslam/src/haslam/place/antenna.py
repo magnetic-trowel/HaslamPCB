@@ -8,7 +8,7 @@ A part carries an antenna when
   - its own text classes it as one (haslam.circuit.roles.classify_part: an antenna reference, value or library, a
     chip antenna's part number), or its footprint's name starts with ANT or Antenna as a word (a chip antenna
     imported as easyeda2kicad:ANT-SMD_L3.2-W1.6 under reference U6) and it is no connector, or
-  - it holds a radiator's copper: copper beyond a pad's land (a custom pad's primitives past its anchor, or a
+  - it holds a radiator's copper: copper mostly beyond a pad's land (a custom pad's primitives past its anchor, or a
     copper graphic drawn in the footprint with an open end: touching one such pad and otherwise ground only) on a
     net that carries RF, by its name
     (haslam.circuit.roles.RF_NET) or by the antenna whose pin KiCad named it after ("Net-(AE1-Pad1)"): a meander
@@ -19,6 +19,8 @@ lands) is no radiator, nor is a graphic joining two signal nets (a net tie, a br
 from __future__ import annotations
 
 import re
+
+import shapely
 
 from haslam.circuit import roles
 
@@ -54,11 +56,11 @@ def _rf_net(net, kinds):
 
 
 def _beyond_land(p):
-    """A custom pad's copper reaches past its anchor (its primitives are more than the land it solders to)."""
+    """Most of a custom pad's copper lies past its anchor, the land it solders to (a trace, not a shaped land)."""
     if p.shape != "custom" or getattr(p, "outline", None) is None or p.outline.is_empty:
         return False
     w, h = p.size
-    return p.outline.area > w * h + 1e-6
+    return p.outline.area - w * h > w * h
 
 
 def _graphic_radiator(fp, kinds):
@@ -77,7 +79,12 @@ def _graphic_radiator(fp, kinds):
             pass
     for g in gr:
         for part in getattr(g, "geoms", [g]):
-            touch = [p for p, land in lands if part.intersects(land)]
+            touch = [(p, land) for p, land in lands if part.intersects(land)]
+            # most of it past the lands it touches: a trace, not copper drawn over a land
+            if not touch or part.difference(shapely.union_all([land for _, land in touch])).area <= \
+                    sum(land.area for _, land in touch):
+                continue
+            touch = [p for p, _ in touch]
             rf = [p for p in touch if _rf_net(p.net, kinds)]
             other = [p for p in touch if p not in rf and not roles.GND_NET.search(_short(p.net))]
             if len(rf) == 1 and not other:
