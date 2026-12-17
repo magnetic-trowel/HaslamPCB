@@ -1368,10 +1368,12 @@ def power_copper_need(board_path):
 
 def copper_parts_extra(pads):
     """Seconds the copper parts after `power` (finish.COPPER_PARTS: planes, return_vias) add to the pass: their own
-    estimates (finish.COEF) and one KiCad refill each (finish.DRC_COEF), so they get a budget of their own."""
+    estimates (finish.COEF) and one KiCad refill each (finish.DRC_COEF) unless the estimate was measured with its
+    refills (finish.PART_REFILLS), so they get a budget of their own."""
     from haslam.route import finish as F
     extra = [p for p in F.COPPER_PARTS if p != "power"]
-    return sum(F.COEF[p][0] + F.COEF[p][1] * pads + F.DRC_COEF[0] + F.DRC_COEF[1] * pads for p in extra)
+    return sum(F.COEF[p][0] + F.COEF[p][1] * pads
+               + (0.0 if F.PART_REFILLS.get(p) else F.DRC_COEF[0] + F.DRC_COEF[1] * pads) for p in extra)
 
 
 CARRIED_ZONES = ('(name "haslam-pc:', '(name "haslam-ref:')

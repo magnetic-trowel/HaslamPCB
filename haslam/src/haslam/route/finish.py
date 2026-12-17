@@ -84,7 +84,10 @@ DEFAULTS = dict(
 # smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
 # power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
-            return_vias=(5.0, 0.02), planes=(10.0, 0.03))
+            return_vias=(5.0, 0.02), planes=(4.5, 0.0385))
+# planes: least squares over the part's measured times in the reference-planes A/B runs with the thermal relief
+# (36 runs, 74-574 pads, 4-29 s; largest residual 16 s), its own KiCad refills (relief DRC passes) included.
+PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 
 
