@@ -37,6 +37,25 @@ So the run fills its set from the search alone. The synthesis keeps serving `has
 dropped whole stages where every layout it made failed one of its hard screens (the DC screen's 10 K rise, a port
 left unconnected after its lanes were reserved), which the search's menu did not.
 
+What the default holds was then measured on the 27 of those boards whose stage menu has modules (the others hold
+nothing, so nothing changes), 3 seeds paired (j101-stage-held): the default run (g: no `--set`) against the
+staged pipeline without stages (a) and with the stages by `--set` before the hold's fixes (b):
+
+| pair | clean runs | unconnected | physics_total GM ratio | CPU GM ratio | Pareto |
+|---|---|---|---|---|---|
+| g vs a | 80 / 77 | 1 / 2 | 0.826 [0.745, 0.923] | 9.2 | g dominates |
+| g vs b | 80 / 79 | 1 / 2 | 0.982 [0.908, 1.064] | 1.7 | g dominates |
+
+59 of g's 81 runs deliver a held stage; the others deliver the default flow's board (16 held one but routed it less
+clean, 6 held none). The fixes behind the hold, each found on a board that dropped its stage: the hold is judged
+with the board's own project rules (the board's edge clearance, not the loader's default); a back-side stage's module
+is written front side up (its copper had been held on the far side from its parts: jrsteensen absis, feastorg
+slice, id-studiolab radar, physics about 0.5 to 0.8 of b's once held); a held part's pads are checked against its
+neighbours' pads (a part with no courtyard was held on a neighbour's pad); and `module._exits` cuts a lane, with the
+net's track held along it, for every held pad the held copper would cut off from its net (a controller's FB or SS
+pin, a bootstrap net joined through the held copper, a pour another net's pour boxes in), each lane keeping its
+clearance from the lanes laid before it and a net those lanes strand laid first.
+
 ## build
 
 `build(board, cells=None, trials, variants, jobs, seed, deadline_s, feedback_steps, portfolio, ...)` runs
