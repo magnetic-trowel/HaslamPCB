@@ -120,6 +120,8 @@ def run(a):
         from haslam.route.constraints import setting
         if out.exists() and int(setting("connector_edge", a.input, opts)) >= 1:
             _edge_hazards(rep, a.input, out)
+        if out.exists():
+            _antenna_hazards(rep, a.input, out)
     except DeliverDefault as e:
         fallback = dict(why=e.why, stage=e.stage_report)
         rep = dict(status="error")
@@ -332,6 +334,22 @@ def _edge_hazards(rep, input_path, out):
     except Exception as e:      # noqa: BLE001 - a check must not cost the result
         hz = [dict(code="edge_check_failed", severity="info", category="data",
                    message=f"the connector edge check failed ({type(e).__name__}: {e})", objects=[])]
+    if hz:
+        rep.setdefault("hazards", []).extend(hz)
+
+
+def _antenna_hazards(rep, input_path, out):
+    """antenna_space_changed for each part carrying an antenna whose free space the run filled with parts the
+    input kept out of it (haslam.place.antenna): the antenna must be re-simulated in openEMS."""
+    try:
+        from haslam.board.kicad_file import load
+        from haslam.place import antenna
+        res = load(out)
+        poses = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in res.footprints}
+        hz = antenna.hazards(load(input_path), poses)
+    except Exception as e:      # noqa: BLE001 - a check must not cost the result
+        hz = [dict(code="antenna_check_failed", severity="info", category="data",
+                   message=f"the antenna free-space check failed ({type(e).__name__}: {e})", objects=[])]
     if hz:
         rep.setdefault("hazards", []).extend(hz)
 

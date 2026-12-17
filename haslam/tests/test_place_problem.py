@@ -386,45 +386,48 @@ def _folded_meander(b, net):
     return fp, q, shapely.affinity.translate(shapely.box(*q.outline.bounds), q.lx, q.ly)
 
 
-def test_a_part_carrying_an_antenna_keeps_the_occupancy_of_its_boxes():
-    """An antenna is tuned for the free space around it: a part carrying one (a meander on an RF net folded into a
-    module, an antenna by its reference) is modelled by its boxes, as before the shape cover, and the placer says
-    so; the same meander on a ground net (a heat spreader) still gets the cover of its shape."""
+def test_an_antenna_part_is_covered_like_any_other():
+    """A part carrying an antenna (a meander on an RF net folded into it) gets the cover of its shape like a heat
+    spreader's copper does: the placer may use its free space, and haslam.place.antenna.hazards says so."""
     from haslam.place.antenna import antenna_parts
-    from haslam.place.problem import poly_cover_rects
+    for net, is_ant in (("/RF/ANT_915", True), ("GND", False)):
+        b = load(FIXTURE)
+        fp, q, mbox = _folded_meander(b, net)
+        assert (fp.uuid in antenna_parts(b)) is is_ant
+        P = Problem.build(b, custom_pad_copper=True)
+        p = next(r for r in P.parts if r.ref == "U1")
+        u = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+        assert u.intersection(mbox).area < 0.85 * mbox.area and len(p.rots[0].boards) > 1
 
-    def pieces(P, ref):
-        p = next(r for r in P.parts if r.ref == ref)
-        return p, shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
 
+def test_a_part_placed_into_an_antenna_s_free_space_is_a_hazard():
+    """antenna_space_changed names the antenna part and each part the placement moved into the free space the input
+    left around it (the boxes of its courtyard and copper), and asks for an openEMS re-simulation; a placement that
+    leaves that space as it was, or moves the antenna with its space clear, raises none."""
+    from haslam.place.antenna import _reserved, _to_board, hazards
     b = load(FIXTURE)
-    fp, q, mbox = _folded_meander(b, "/RF/ANT_915")
-    assert "RF net" in antenna_parts(b)[fp.uuid]
-    P = Problem.build(b, custom_pad_copper=True)
-    p, u = pieces(P, "U1")
-    assert u.buffer(1e-6).covers(mbox)                           # the meander's whole box, as main had it
-    assert len(p.rots[0].boards) == 1
-    assert any(n.startswith("U1: antenna (") for n in P.notes)
-
-    b = load(FIXTURE)
-    fp, q, mbox = _folded_meander(b, "GND")                      # a heat spreader's copper
-    assert fp.uuid not in antenna_parts(b)
-    P = Problem.build(b, custom_pad_copper=True)
-    p, u = pieces(P, "U1")
-    assert u.intersection(mbox).area < 0.85 * mbox.area and len(p.rots[0].boards) > 1
-    assert not any(n.startswith("U1: antenna") for n in P.notes)
-
-    # the meander inside a drawn courtyard of a part classed an antenna by its reference: four strips, as main
-    b = load(FIXTURE)
-    fp = next(f for f in b.footprints if f.ref == "U1")
-    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
-    fp.courtyard = [_meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0)]
-    fp.ref = fp.fields["Reference"] = "AE7"
-    P = Problem.build(b)
-    p, u = pieces(P, "AE7")
-    g = fp.courtyard[0]
-    st = shapely.union_all([shapely.box(*r) for r in poly_cover_rects(g, (g.bounds[2] - g.bounds[0]) / 4)])
-    assert u.buffer(1e-6).covers(st)
+    ae1 = next(f for f in b.footprints if f.ref == "AE1")
+    same = {fp.uuid: (fp.x, fp.y, fp.rot, fp.side) for fp in b.footprints}
+    assert hazards(b, same) == []
+    c = _to_board(_reserved(ae1), ae1, None).centroid
+    others = [fp for fp in b.footprints if fp.uuid != ae1.uuid and fp.pads]
+    q = others[0]
+    moved = dict(same)
+    moved[q.uuid] = (c.x, c.y, q.rot, q.side)
+    hz = hazards(b, moved)
+    assert len(hz) == 1 and hz[0]["code"] == "antenna_space_changed" and hz[0]["severity"] == "warn"
+    assert hz[0]["objects"][0] == "AE1" and q.ref in hz[0]["objects"] and "openEMS" in hz[0]["fix"]
+    # in the placement report the LLM reads: hoisted into its hazards by haslam.hazards.finalize
+    from haslam import hazards as H
+    from haslam.place.pipeline import antenna_hazards
+    rep = {}
+    antenna_hazards(rep, b, moved)
+    rep = H.finalize(rep)
+    assert [h["code"] for h in rep["hazards"]] == ["antenna_space_changed"] and rep["hazard_summary"]["warn"] == 1
+    # the antenna moved far from everything: its space is clear, nothing to re-simulate for
+    far = dict(same)
+    far[ae1.uuid] = (ae1.x + 500.0, ae1.y + 500.0, ae1.rot, ae1.side)
+    assert hazards(b, far) == []
 
 
 def test_antenna_parts_from_board_facts():

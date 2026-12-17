@@ -853,13 +853,6 @@ class Problem:
             self._min_part_area_v = min((x for x in a if x > 0), default=0.0)
         return self._min_part_area_v
 
-    def _antennas(self):
-        """{footprint uuid: why} for the parts that carry an antenna (haslam.place.antenna)."""
-        if getattr(self, "_antennas_v", None) is None:
-            from .antenna import antenna_parts
-            self._antennas_v = antenna_parts(self.board)
-        return self._antennas_v
-
     def _part(self, i, fp, name_to_net, rotations, own=False):
         s = transform.side_sign(fp.side)
         has_cy = bool(fp.courtyard)
@@ -874,13 +867,7 @@ class Problem:
         # parts the module's own courtyard leaves room for)
         custom = getattr(self, "custom_pad_copper", False)
         ucy = shapely.union_all(fcy) if custom and has_cy else None
-        # a part carrying an antenna keeps the cover a box gives (its courtyard in four strips, its custom copper as
-        # its box): an antenna is tuned for the free space around it, and parts moved into the space a tighter
-        # cover frees would detune it (haslam.place.antenna)
-        ant = self._antennas().get(fp.uuid)
-        if ant:
-            self.notes.append(f"{fp.ref}: antenna ({ant}): occupancy kept as its boxes, its free space reserved")
-        own_cu = [custom and p.shape == "custom" and (bool(ant) or not _custom_inside(p, ucy)) for p in pads]
+        own_cu = [custom and p.shape == "custom" and not _custom_inside(p, ucy) for p in pads]
         pad_rects = [pad_lib_rect(p, custom=o) for p, o in zip(pads, own_cu)]
         # pads inflated by the clearance they need from other copper (see module docstring)
         infl, grow = [], []
@@ -916,7 +903,7 @@ class Problem:
         # between mounting holes, was one box over the holes at every pose, so the module had no spot
         cu_cover = {}
         for k in near:
-            if own_cu[k] and not ant:
+            if own_cu[k]:
                 try:
                     from .legalize import pad_shape
                     g = pad_shape(pads[k]).buffer(grow[k], join_style=2)
@@ -939,11 +926,7 @@ class Problem:
         pad_pieces = pad_pieces + [r for r in g_near if not any(_inside(r, q) for q in pad_pieces)]
         cy_pieces = []
         if cy is not None and self.is_error("courtyards_overlap"):
-            if has_cy and ant:
-                u = shapely.union_all(fcy)
-                # at most 4 strips (they touch, so they are not clustered back into one box)
-                cy_pieces = poly_cover_rects(u, max(1e-3, (u.bounds[2] - u.bounds[0]) / 4.0)) or [cy]
-            elif has_cy:
+            if has_cy:
                 # the cover that leaves free the most of the space its box would block: of the courtyard,
                 # beside its pad groups outside it, or of the courtyard and the pad groups together, whichever
                 # takes less (a mounting hole's ring past its round courtyard is tighter as a piece of its own)
@@ -962,15 +945,10 @@ class Problem:
                 and not (cu is not None and cu.covers(box(*r)))]
         # the courtyard's cover stays as it is (merging its pieces gives back the space it freed); the pad and
         # graphic pieces past it merge as before
-        if ant:
-            own_pieces = cy_pieces + [r for r in pad_pieces if not any(_inside(r, c) for c in cy_pieces)]
-            if len(own_pieces) > 8 and not frame:
-                own_pieces = _cluster_rects(own_pieces, max_n=8)
-        else:
-            if len(rest) > 8 and not frame:
-                keep = [r for r in rest if r in cu_pieces]
-                rest = _cluster_rects([r for r in rest if r not in cu_pieces], max_n=8) + keep
-            own_pieces = cy_pieces + rest
+        if len(rest) > 8 and not frame:
+            keep = [r for r in rest if r in cu_pieces]
+            rest = _cluster_rects([r for r in rest if r not in cu_pieces], max_n=8) + keep
+        own_pieces = cy_pieces + rest
         # rule areas the footprint owns (an antenna or sensor keepout): no other part's pads
         # or courtyard inside, on the sides of their layers; KiCad moves them with the part
         # and does not apply them to its own items
@@ -999,9 +977,8 @@ class Problem:
         lib_opp = _cluster_rects([rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)])
                                   for k in drilled] + [infl[k] for k in far])
         if fcy_back and self.is_error("courtyards_overlap"):
-            ub = shapely.union_all(fcy_back)
-            lib_opp += (poly_cover_rects(ub, max(1e-3, (ub.bounds[2] - ub.bounds[0]) / 4.0)) if ant else
-                        poly_min_cover_rects(ub, self._min_part_area())) or [polys_lib_rect(fcy_back)]
+            lib_opp += poly_min_cover_rects(shapely.union_all(fcy_back), self._min_part_area()) or \
+                [polys_lib_rect(fcy_back)]
         lib_opp = [r for r in lib_opp if r is not None] + ko_opp + g_far
         cut = edge_cut_lib_rect(fp)
         if cut is not None and frame:

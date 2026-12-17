@@ -1,8 +1,10 @@
 """Parts that carry an antenna, from the board's own facts.
 
 An antenna is tuned for the space around it as the designer drew it: a part placed into that space detunes it, and
-the match then has to be simulated again (openEMS). The placer models such a part as its boxes do (Problem._part),
-not by the tighter cover of its courtyard and custom copper, so the free space it reserves stays free.
+the match then has to be simulated again (openEMS). The placer covers an antenna part like any other (Problem._part:
+its courtyard and custom copper by their shape), so it may place parts into that space; `hazards` then tells the
+caller, per antenna part, which parts now sit in the free space the input left around it (the boxes of its courtyard
+and copper) and that the antenna must be re-simulated.
 
 A part carries an antenna when
   - its own text classes it as one (haslam.circuit.roles.classify_part: an antenna reference, value or library, a
@@ -121,4 +123,95 @@ def antenna_parts(board):
             why = _graphic_radiator(fp, kinds)
         if why:
             out[fp.uuid] = why
+    return out
+
+
+def _to_board(g, fp, pose):
+    """Library-frame geometry of `fp` at `pose` (x, y, rot, side; None: the footprint's own) in board coordinates."""
+    import numpy as np
+    from haslam.board import transform
+    x, y, rot, side = pose if pose is not None else (fp.x, fp.y, fp.rot, fp.side)
+
+    def f(c):
+        u, v = transform.to_board(c[:, 0], c[:, 1], x, y, rot, side)
+        return np.column_stack([u, v])
+    return shapely.transform(g, f)
+
+
+def _copper(fp):
+    """The footprint's copper, library frame: its pads' shapes and its copper graphics."""
+    from .legalize import pad_shape
+    out = []
+    for p in fp.pads:
+        try:
+            out.append(pad_shape(p))
+        except Exception:       # noqa: BLE001 - a pad without a shape takes no room here
+            pass
+    out += [g for ly in ("F.Cu", "B.Cu") for g in (getattr(fp, "graphics", None) or {}).get(ly, ()) if not g.is_empty]
+    return out
+
+
+def _reserved(fp):
+    """The free space the antenna part's drawing leaves around its antenna, library frame: the box of its courtyard
+    (or body) and the box of its copper; the copper itself and a courtyard drawn tight round a meander leave that
+    space between its turns."""
+    gs = list(fp.courtyard or fp.body or []) + _copper(fp)
+    return shapely.union_all([shapely.box(*g.bounds) for g in gs if g is not None and not g.is_empty]) if gs else None
+
+
+def _body(fp):
+    """What a part takes on the board, library frame: its courtyard (or body) and its copper."""
+    gs = [g for g in list(fp.courtyard or fp.body or []) + _copper(fp) if g is not None and not g.is_empty]
+    return shapely.union_all(gs) if gs else None
+
+
+def _intruders(board, ant, poses):
+    """{uuid: area mm2} of the other on-board parts inside the antenna part's reserved space, at `poses`."""
+    region = _reserved(ant)
+    if region is None:
+        return {}
+    region = _to_board(region, ant, poses.get(ant.uuid))
+    out = {}
+    for fp in board.footprints:
+        if fp.uuid == ant.uuid or (fp.uuid not in poses and not getattr(fp, "on_board", True)):
+            continue
+        g = _body(fp)
+        if g is None:
+            continue
+        a = _to_board(g, fp, poses.get(fp.uuid)).intersection(region).area
+        if a > 1e-6:
+            out[fp.uuid] = a
+    return out
+
+
+def hazards(board, poses):
+    """antenna_space_changed (haslam.hazards schema), one per part carrying an antenna (antenna_parts) whose reserved
+    space holds a part at the placed `poses` ({uuid: (x, y, rot, side)} of the parts placed; the rest stay as in
+    `board`, the input) that was not in it in the input, or holds more of one: the antenna must be re-simulated."""
+    ants = antenna_parts(board)
+    if not ants:
+        return []
+    by = {fp.uuid: fp for fp in board.footprints}
+    out = []
+    for u, why in sorted(ants.items(), key=lambda kv: by[kv[0]].ref):
+        ant = by[u]
+        if u not in poses and not getattr(ant, "on_board", True):
+            continue
+        before = _intruders(board, ant, {})
+        after = _intruders(board, ant, poses)
+        new = {k: a for k, a in after.items() if a > before.get(k, 0.0) + 1e-3}
+        if not new:
+            continue
+        refs = sorted(by[k].ref for k in new)
+        area = sum(new[k] - before.get(k, 0.0) for k in new)
+        out.append(dict(
+            code="antenna_space_changed", severity="warn", category="electrical",
+            message=(f"{ant.ref} carries an antenna ({why}); the placement put {', '.join(refs[:8])}"
+                     f"{' and more' if len(refs) > 8 else ''} into the free space around it that the input left "
+                     f"clear ({area:.1f} mm2 more occupied): the antenna's tuning may have changed"),
+            objects=[ant.ref] + refs,
+            evidence=dict(antenna=ant.ref, reason=why, parts=refs, added_mm2=round(area, 2),
+                          source="haslam.place.antenna: the boxes of the antenna part's courtyard and copper"),
+            fix=(f"re-simulate {ant.ref}'s match and pattern in openEMS with the placed board; if it detunes, hold "
+                 f"those parts out of its space (fix their poses, or draw a keepout rule area round the antenna)")))
     return out
