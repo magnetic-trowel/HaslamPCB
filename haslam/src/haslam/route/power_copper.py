@@ -211,6 +211,13 @@ def width_cap(max_width, current_a, margin=DEFAULTS["current_margin"], cap=DEFAU
     return max(max_width, min(cap, ipc_width(margin * (current_a or 0.0))))
 
 
+def track_content_key(t):
+    """A track's order among equals by what it is (net, layer, width, ends, arc midpoint), not by its uuid: uuids
+    are drawn afresh on every import, so ordering by them made the widening differ between identical runs."""
+    a, b = tuple(t.start), tuple(t.end)
+    return (t.net, t.layer, t.width, min(a, b), max(a, b), tuple(t.mid) if t.mid else ())
+
+
 def share(i_own, i_other):
     """This net's share of the room it contests with another power/ground net: total copper loss
     sum(I^2 R), R ~ 1/w, under sum(w) fixed is least at w ~ |I|. Without both currents: equal."""
@@ -1214,7 +1221,8 @@ class PowerCopper:
         if self.plan_inj:
             # contested room goes to the copper that saves the most watts per mm2 (the DC plan's branch currents)
             order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.watts_key(t, self._cap(t))
-                                                             if t.net in self.power | self.ground else 0.0, t.uuid))
+                                                             if t.net in self.power | self.ground else 0.0,
+                                                             track_content_key(t)))
         else:
             order = sorted(self.board.tracks, key=lambda t: (t.net in extra, -self.current.get(t.net, 0.0),
                                                              t.net in self.ground))

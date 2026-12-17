@@ -44,7 +44,8 @@ import math
 from . import priors as PR
 from .structures import txy
 
-R_S = 1.72e-5 / 0.035          # ohm per square: 1 oz (35 um) copper at 20 C (build.CU_RHO_OHM_MM / CU_T_MM)
+RHO = 1.72e-5                  # ohm mm: copper at 20 C (build.CU_RHO_OHM_MM)
+R_S = RHO / 0.035               # ohm per square: 1 oz (35 um) copper (the placement term's price)
 U_MIN = 0.1                    # a rail whose u stays below this over the whole board is not priced
 CONF = 0.7                     # structure confidence: the plan's currents are priors unless facts state them
 GROUND_SHARE = {True: 0.8, False: 0.5}   # the rail's part of the rail + ground drop budget, by ground zone present
@@ -134,6 +135,15 @@ class TransportComp:
         return out
 
 
+def outer_cu_mm(board):
+    """The thinnest outer copper (mm) of the board's stackup: a track's need must hold on the layer that carries least
+    current per mm of width. A board whose file states no stackup has the fab's default (kicad_file's Stackup: 35 um
+    outer, the JLC default)."""
+    st = getattr(board, 'stackup', None)
+    tc = list(getattr(st, 'cu_thickness', None) or [])
+    return min(tc[0], tc[-1]) if tc else 0.035
+
+
 def ipc_width_mm(i_a, dT, t_mm=0.035):
     """IPC-2221 external width (mm) that carries i_a at a dT rise: I = k dT^0.44 A^0.725, A in mil^2 (the
     evaluator's own law, haslam.excite.dc.K_IPC)."""
@@ -171,6 +181,30 @@ def _flows(board):
         if n:
             out.setdefault(n, {})[tok] = float(a)
     return out, facts
+
+
+def ground_needs(board, grounds):
+    """{net: (need mm, assumed)} of the ground nets `grounds`: the heat width (ipc_width_mm at the board's dT_max_K, the
+    distribution's rise, on its thinnest outer copper) of the current the evaluator's DC plan returns through each, the sum of what enters its
+    copper, as power copper takes a ground's current (route.power_copper._plan_currents). `assumed`: some load
+    current behind it is a class prior, not a stated fact or a curated part. {} without a plan."""
+    from haslam.excite import dc as DC
+    from haslam.intent import facts as F
+    doc, _ = F.for_board(getattr(board, 'path', None))
+    facts = F.facts_of(doc) or {}
+    src = {}
+    inj = DC.planned_injections(board, facts, sources=src, per_net=True)
+    dT = float((facts.get('requirements') or {}).get('dT_max_K') or DC.DT_MAX)
+    net_of = {f"{f.ref}.{p.number}": p.net for f in board.footprints for p in f.pads}
+    amps, known = {}, {}
+    for tok, a in inj.items():
+        n = net_of.get(tok)
+        if n in grounds:
+            if a > 0:
+                amps[n] = amps.get(n, 0.0) + float(a)
+            known[n] = known.get(n, True) and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
+    t_cu = outer_cu_mm(board)
+    return {n: (ipc_width_mm(a, dT, t_cu), not known.get(n, False)) for n, a in amps.items() if a > 0}
 
 
 def _terminals(ctx, toks, net):
@@ -348,7 +382,15 @@ def _feed_mm(terms, t):
 
 
 def rail_widths(terms, poses):
-    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target).
+    """{net: mm}: the track width each priced rail's nets are planned at on this placement (the routing plan's target):
+    rail_targets' first value."""
+    return {n: t for n, (t, _) in rail_targets(terms, poses).items()}
+
+
+def rail_targets(terms, poses):
+    """{net: (target mm, need mm)}: rail_widths' target, and the width the net's current asks for: the drop width and
+    the heat width on the board's thinnest outer copper (outer_cu_mm), without the widening toward the feed width (the routing plan's retry width, at which a connection
+    that fails at the target is retried before the board minimum).
 
     The drop budget sets a floor, not the target. Least copper for a rail whose every load holds the drop budget dV,
     with one width per net: the same current density J in every net, J = dV / (R_s L_max), L_max the longest
@@ -365,6 +407,7 @@ def rail_widths(terms, poses):
     free space. Switch nodes (in their converter modules) and quiet or sensitive nets are not rails and keep their
     class width. `terms`: a haslam.physics.place_terms.Terms built with Knobs(distribution=True)."""
     terms.total(poses)                       # the term state at these poses
+    t_cu = outer_cu_mm(getattr(terms, "board", None))   # the routed copper's own thickness (the term prices 1 oz, R_S)
     out = {}
     for s in terms.structs:
         if s.kind != 'distribution':
@@ -373,7 +416,7 @@ def rail_widths(terms, poses):
         L = max(comp.lengths(terms.st) or [0.0])
         if L <= 0:
             continue
-        J = inf['dV'] / (R_S * L)            # A per mm of width
+        J = inf['dV'] * t_cu / (RHO * L)     # A per mm of width, on the board's thinnest outer copper
         feed = {}
         for ta, tb in comp.hops:
             n = tb.net
@@ -382,6 +425,8 @@ def rail_widths(terms, poses):
             w_drop = a / J                    # spends the whole budget along the longest path
             # better where there is room: toward the feed width, but no wider than where the net spends GOOD_SHARE of
             # its budget (beyond it, copper buys little drop and costs routing room: a 60 mA rail stays narrow)
-            w = max(w_drop, ipc_width_mm(a, inf['dT']), min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
-            out[net] = max(out.get(net, 0.0), w)
+            need = max(w_drop, ipc_width_mm(a, inf['dT'], t_cu))
+            w = max(need, min(feed.get(net, 0.0), w_drop / GOOD_SHARE))
+            t0, n0 = out.get(net, (0.0, 0.0))
+            out[net] = (max(t0, w), max(n0, need))
     return out

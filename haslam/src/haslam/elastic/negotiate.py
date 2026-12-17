@@ -1700,16 +1700,20 @@ def bridge(design, plan, drawn, out_path, seed=0, time_s=BRIDGE_TIME, log=print,
         cmd += ["--passes", "1", "--rounds", "0", "--no-finish", "--no-last-mile", "--no-thermal",
                 "--router-share", "0.45", "--set", "bridge.thermal_via_s=0"]
     logf = wd / "route.log"
+    # every bridge runs through haslam.proc, so the router inherits this run's hard deadline as HASLAM_DEADLINE (its
+    # own clock winds its stages down before it) and past that deadline its whole process group is stopped. The
+    # probe keeps its stage limit (budget.stage_wall); the full and 'close' bridges are bounded by the hard deadline
+    # only, so a bridge that finishes is never cut short. Before, those ran with no limit: a router stuck before its
+    # first deadline check (a 7 h rule evaluation in constraints.plan) outlived the run and lost its result.
+    from haslam import proc
     with open(logf, "w") as lf:
-        if probe:
-            from haslam import proc
-            try:
-                rc = proc.run("elastic.fanout", cmd, cwd=str(routed.parent), env=env, stdout=lf,
-                              stderr=subprocess.STDOUT, timeout=budget.stage_wall(time_s)).returncode
-            except subprocess.TimeoutExpired:
-                rc = 124
-        else:
-            rc = subprocess.call(cmd, cwd=str(routed.parent), env=env, stdout=lf, stderr=subprocess.STDOUT)
+        try:
+            rc = proc.run("elastic.fanout" if probe else "elastic.bridge", cmd, cwd=str(routed.parent), env=env,
+                          stdout=lf, stderr=subprocess.STDOUT,
+                          timeout=budget.stage_wall(time_s) if probe else None).returncode
+        except subprocess.TimeoutExpired:
+            budget.note_wall_stop("elastic.fanout" if probe else "elastic.bridge")
+            rc = 124
     # counted work: the router's own clock (it runs under HASLAM_BUDGET=work) charged to this run's, so the bridge
     # spends the run's one budget; its last '[haslam.budget]' report says what it charged
     charged = None
