@@ -90,15 +90,46 @@ class State:
 
 
 def _overlaps(rects):
-    """Pairs (a, b) of indices into rects [(i0, i1, j0, j1)] that overlap (open sets)."""
+    """Pairs (a, b), a < b, of indices into rects [(i0, i1, j0, j1)] that overlap (open sets), in ascending order.
+
+    A sweep along i: with the rectangles sorted by i0, the ones whose i-span meets rectangle p's are those that
+    start in [i0_p, i1_p), a contiguous run of the sorted order; only those candidates are tested in j. Memory
+    grows with the candidates, not with n^2; empty rectangles (i1 <= i0 or j1 <= j0) overlap nothing."""
     if len(rects) < 2:
         return []
-    R = np.asarray(rects, dtype=np.int64)
-    ox = (np.minimum(R[:, None, 1], R[None, :, 1]) > np.maximum(R[:, None, 0], R[None, :, 0]))
-    oy = (np.minimum(R[:, None, 3], R[None, :, 3]) > np.maximum(R[:, None, 2], R[None, :, 2]))
-    hit = np.triu(ox & oy, 1)
-    a, b = np.nonzero(hit)
-    return list(zip(a.tolist(), b.tolist()))
+    R = np.asarray(rects, dtype=np.int64).reshape(-1, 4)
+    live = np.flatnonzero((R[:, 1] > R[:, 0]) & (R[:, 3] > R[:, 2]))
+    if len(live) < 2:
+        return []
+    order = live[np.argsort(R[live, 0], kind="stable")]
+    s0 = R[order, 0]
+    end = np.searchsorted(s0, R[order, 1], side="left")
+    pos = np.arange(len(order))
+    count = np.maximum(end - pos - 1, 0)
+    out_a, out_b = [], []
+    # candidates are made in batches of about one row of a dense test (n pairs), so the work arrays stay O(n)
+    batch = max(len(order), 1)
+    cum = np.cumsum(count)
+    start = 0
+    while start < len(order):
+        stop = int(np.searchsorted(cum, (cum[start - 1] if start else 0) + batch, side="right")) + 1
+        stop = min(max(stop, start + 1), len(order))
+        c = count[start:stop]
+        p = np.repeat(pos[start:stop], c)
+        if len(p):
+            first = np.repeat(pos[start:stop] + 1 - np.concatenate(([0], np.cumsum(c)[:-1])), c)
+            q = first + np.arange(len(p))
+            a, b = order[p], order[q]
+            hit = np.minimum(R[a, 3], R[b, 3]) > np.maximum(R[a, 2], R[b, 2])
+            a, b = a[hit], b[hit]
+            out_a.append(np.minimum(a, b))
+            out_b.append(np.maximum(a, b))
+        start = stop
+    if not out_a:
+        return []
+    a, b = np.concatenate(out_a), np.concatenate(out_b)
+    k = np.lexsort((b, a))
+    return list(zip(a[k].tolist(), b[k].tolist()))
 
 
 def grid_violations(st, parts=None):
