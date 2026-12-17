@@ -2164,6 +2164,10 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc,
         shutil.copy2(art / "result.json", tmp / "router-report.json")
     if (art / "board.ses").exists():
         gz(art / "board.ses", tmp / "board.ses.gz")
+    if aj.get("status") == "infeasible" and _own_file(art / "feasibility.json", adir):
+        # the method stopped before routing: its findings (what is infeasible, the relaxations, their fab cost) are
+        # the run's result, what the change set (boards/<id>/overrides/) is decided from
+        shutil.copy2(art / "feasibility.json", tmp / "feasibility.json")
     if any(b["category"] not in ("drc",) for b in bugs) and art.exists():  # the router's exact input, to reproduce
         (tmp / "artifacts").mkdir()
         for p in art.iterdir():
@@ -2436,7 +2440,8 @@ def cmd_board(a):
     w = [max(len(str(x[i])) for x in rows + [hdr]) for i in range(len(hdr))]
     for x in [hdr] + rows:
         print("  ".join(str(c).ljust(w[i]) for i, c in enumerate(x)))
-    print(f"\nfiles: {board_dir(bid)}/runs/<run>/ (run.json, output.kicad_pcb.gz, evals/, bugs.json)")
+    print(f"\nfiles: {board_dir(bid)}/runs/<run>/ (run.json, output.kicad_pcb.gz, evals/, bugs.json; feasibility.json "
+          f"when the method stopped as infeasible)")
 
 
 def cmd_rerun(a):

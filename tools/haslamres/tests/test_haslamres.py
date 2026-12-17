@@ -1105,3 +1105,21 @@ def test_constraint_override_goes_into_every_board_folder_of_a_prepared_task(tmp
     for d in dirs:
         assert json.loads(outs[0][d])["net_settings"]["classes"][0]["clearance"] == 0.092
         assert json.loads((task0 / d / "board.kicad_pro").read_text())["net_settings"]["classes"][0]["clearance"] == 0.2
+
+
+def test_a_run_stopped_as_infeasible_keeps_its_findings(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    adir = tmp_path / "attempt"
+    (adir / "artifacts").mkdir(parents=True)
+    (adir / "artifacts" / "feasibility.json").write_text('{"schema": "haslam.feasibility/1", "blocked": true}')
+    m = dict(id="abcdef123456", name="m", slug="m", recipe=dict(runner=dict(type="command")))
+    aj = dict(status="infeasible", adapter_meta=dict(rc=2, infeasible=True, artifacts_kept=["feasibility.json"]))
+    a = SimpleNamespace(repro=False, experiment="e")
+    haslamres._write_run("b1", m, 0, "t" * 16, "h" * 40, aj, adir, None, dict(drc="d", physics="p"), [], {}, a,
+                         None, {})
+    d = haslamres.board_dir("b1") / "runs"
+    run = next(d.iterdir())
+    assert json.loads((run / "feasibility.json").read_text())["blocked"]
+    assert json.loads((run / "run.json").read_text())["status"] == "infeasible"
+    assert not list((run / "evals").iterdir())                      # nothing routed, nothing scored
