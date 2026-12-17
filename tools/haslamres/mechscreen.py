@@ -20,8 +20,8 @@ board's routing does not enter any screen here. KiCad is read once per board
 (gzip JSON) so later screens of the same boards need no KiCad.
 
 Screens are functions `screen(ctx) -> dict(count=, examples=[...], **extra)`, registered in
-SCREENS. A screen that compares the tag's code with a candidate commit loads the candidate's
-module from git (`variant_module`): the tool runs with the tag's haslam on PYTHONPATH and never
+SCREENS. A screen that compares main's code with a candidate commit loads the candidate's
+module from git (`variant_module`): the tool runs with main's haslam on PYTHONPATH and never
 imports a candidate into haslam's own namespace."""
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ _variants = {}
 
 def variant_module(commit, relpath, name):
     """Module `name` (e.g. 'haslam.route.constraints_3eb6a72f') loaded from haslam/src/`relpath` as it is at
-    `commit` of this repository, inside the tag's package (relative imports resolve to the tag's
+    `commit` of this repository, inside main's package (relative imports resolve to main's
     modules). The source is read once per process."""
     key = (commit, relpath, name)
     if key not in _variants:
@@ -146,7 +146,7 @@ def _pad_name(p):
 THERMAL_RING_COMMIT = os.environ.get("MECHSCREEN_THERMAL_RING", "3eb6a72f")
 
 
-@screen("thermal-ring", "other nets' pads whose copper the tag's thermal-spoke corridors (haslam.route.constraints."
+@screen("thermal-ring", "other nets' pads whose copper main's thermal-spoke corridors (haslam.route.constraints."
                         "thermal_corridors, zero-clearance keepouts for the router) cover by at least 10 % of its "
                         "area, and gfix-thermal-ring 3eb6a72f's by less (its relief ring keeps out other nets' pads "
                         "within the zone clearance); pads of nets with two or more pads only. The neighbours of a "
@@ -156,7 +156,7 @@ THERMAL_RING_COMMIT = os.environ.get("MECHSCREEN_THERMAL_RING", "3eb6a72f")
                         "copper freed, `shut` pads whose every straight way out (a minimum-width lane along the "
                         "pad's axes crossing no other net's pad, as thermal_corridors' free_lanes) crosses a tag "
                         "corridor and not at the candidate, `differ` zone pads whose corridor changes at all, "
-                        "`corridors` at the tag")
+                        "`corridors` at main")
 def screen_thermal_ring(ctx, frac=0.1):
     import math
     import shapely

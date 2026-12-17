@@ -913,14 +913,14 @@ def _share_layer(a, b):
 
 
 def _added_zones(out, board, ref, nets):
-    """Judge the zones OUTPUT adds to INPUT (score v10, v16). Returns (accepted uuids, problems, copy).
+    """Judge the zones OUTPUT adds to INPUT (score v10, v17). Returns (accepted uuids, problems, copy).
 
     Added = not a teardrop and a uuid no input zone has. Each must be a copper zone (no rule
     area) on the board's enabled copper layers, on a net the task has (named; no net-less
     zones), with a uuid of its own. Input zones that are missing or changed are reported by
     _foreign.
 
-    Judged by the copper the zone fills, not by its outline (score v16): KiCad's filler clips
+    Judged by the copper the zone fills, not by its outline (score v17): KiCad's filler clips
     the fill to the board outline (less the edge clearance), knocks out every rule area that
     forbids pours, and where zones of different nets overlap it fills the higher priority first
     and knocks it out of the other (clearance included); at equal priority the zone uuid breaks
@@ -981,7 +981,7 @@ def _added_zones(out, board, ref, nets):
 
 
 def _added_graphics(out, board, nets):
-    """Copper graphics OUTPUT adds to INPUT that are routing (task spec 12, score v16): board-level shapes on an
+    """Copper graphics OUTPUT adds to INPUT that are routing (task spec 12, score v17): board-level shapes on an
     enabled copper layer, on a net the task has (by name), with a uuid no input graphic has. The human layout's
     power copper drawn as polygons is of this kind, and prepare strips it from every task input
     (_given_copper). Returns their uuids. Copper graphics without a net connect nothing and stay foreign."""
@@ -1027,7 +1027,7 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
 
     With zones (route tasks, score v10), also the copper zones OUTPUT adds (unfilled; DRC
     refills every zone) when they pass _added_zones, the copper graphics it adds on a task net
-    (_added_graphics, score v16), and pads' own zone connection (zone_connect) as OUTPUT sets it;
+    (_added_graphics, score v17), and pads' own zone connection (zone_connect) as OUTPUT sets it;
     all are then left out of the foreign changes.
 
     Works on KiCad's own re-save of OUTPUT: accepted routing objects and zones are copied as

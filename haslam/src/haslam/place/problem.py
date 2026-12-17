@@ -158,6 +158,17 @@ def pad_lib_rect(p, custom=False):
     return rect_union([r, hole_lib_rect(p)])
 
 
+def _custom_inside(p, ucy):
+    """A custom pad whose copper (anchor and primitives) lies inside the courtyard polygon ucy (library frame)."""
+    if ucy is None or ucy.is_empty or p.shape != "custom" or getattr(p, "outline", None) is None:
+        return False
+    from .legalize import pad_shape
+    try:
+        return bool(ucy.buffer(1e-6).covers(pad_shape(p)))
+    except Exception:       # noqa: BLE001 - not known to be inside: its box stands
+        return False
+
+
 def hole_lib_rect(p):
     if not p.drill:
         return None
@@ -433,7 +444,14 @@ def board_texts(board):
     return out
 
 
-def _fixed_copper_shapes(board):
+def inner_copper(board):
+    """Copper graphics at board level on inner layers (In1.Cu ...): [(shapely geometry, net)]. A
+    drilled pad or a via reaches every inner layer, so they keep their clearance from it; parts
+    without drilled pads sit above it. Read like fixed_copper (empty without the board file)."""
+    return [(gm, net) for _, gm, net in _fixed_copper_shapes(board, inner=True)]
+
+
+def _fixed_copper_shapes(board, inner=False):
     from pathlib import Path
 
     from haslam.board import sexpr
@@ -450,7 +468,9 @@ def _fixed_copper_shapes(board):
         if type(node) is not list or not node or node[0] not in GR_SHAPES:
             continue
         layer = sexpr.value(node, "layer")
-        if layer not in ("F.Cu", "B.Cu"):
+        if inner != bool(isinstance(layer, str) and re.fullmatch(r"In\d+\.Cu", layer)):
+            continue
+        if not inner and layer not in ("F.Cu", "B.Cu"):
             continue
         st = sexpr.first(node, "stroke")
         w = sexpr.value(st, "width") if st is not None else sexpr.value(node, "width")
@@ -478,7 +498,7 @@ def _fixed_copper_shapes(board):
             net = nn[-1] if len(nn) > 2 else nn[1]
         for gm in geoms:
             if not gm.is_empty:
-                out.append((0 if layer == "F.Cu" else 1, gm, net))
+                out.append((2 if inner else 0 if layer == "F.Cu" else 1, gm, net))
     return out
 
 
@@ -523,6 +543,9 @@ class Rot:
     boards: tuple = ()           # rectangles that must each lie inside (one, or pad groups)
     g_boards: tuple = ()
     g_boards_exact: tuple = ()
+    thru: tuple = ()             # drilled pads (+ clearance) with their table: ((rect mm), t), see _inner_copper
+    g_thru: tuple = ()           # the same on the grid: (i0, i1, j0, j1, t), fan-out via sites included
+    g_thru_base: tuple = ()      # g_thru without the fan-out via sites (set_margin adds them)
 
 
 @dataclass
@@ -643,6 +666,7 @@ class Problem:
         P._fit_check()
         P._grid_shapes()
         P._fixed_obstacles(board)
+        P._inner_copper(board)
         P.mov = [p.i for p in P.parts if p.movable]
         P._straddle_check()
         return P
@@ -833,6 +857,15 @@ class Problem:
             self.nets.append(net)
         return name_to_net
 
+    def _min_part_area(self):
+        """The smallest box any part takes (its courtyard's, else its body's), mm2: space a cover frees in pieces
+        smaller than this holds no part."""
+        if getattr(self, "_min_part_area_v", None) is None:
+            a = [(r[2] - r[0]) * (r[3] - r[1]) for r in (polys_lib_rect(fp.courtyard) or polys_lib_rect(fp.body)
+                                                         for fp in self.board.footprints) if r is not None]
+            self._min_part_area_v = min((x for x in a if x > 0), default=0.0)
+        return self._min_part_area_v
+
     def _part(self, i, fp, name_to_net, rotations, own=False):
         s = transform.side_sign(fp.side)
         has_cy = bool(fp.courtyard)
@@ -842,9 +875,15 @@ class Problem:
         # too full (a mechanical lid's body covered a whole interposer)
         cy = polys_lib_rect(fcy) or polys_lib_rect(fp.body)
         pads = fp.pads
-        pad_rects = [pad_lib_rect(p, custom=getattr(self, "custom_pad_copper", False)) for p in pads]
+        # a custom pad's primitives as its box only where no drawn courtyard covers them: inside one, the
+        # courtyard's cover models them (a meander antenna folded into a module, 64 x 41 mm, was one box over the
+        # parts the module's own courtyard leaves room for)
+        custom = getattr(self, "custom_pad_copper", False)
+        ucy = shapely.union_all(fcy) if custom and has_cy else None
+        own_cu = [custom and p.shape == "custom" and not _custom_inside(p, ucy) for p in pads]
+        pad_rects = [pad_lib_rect(p, custom=o) for p, o in zip(pads, own_cu)]
         # pads inflated by the clearance they need from other copper (see module docstring)
-        infl = []
+        infl, grow = [], []
         # a footprint without a courtyard gets the courtyard excess IPC-7351 would have drawn
         # (0.25 mm): pads closer than that bridge solder mask and starve routing
         excess = 0.0 if has_cy else COURTYARD_EXCESS
@@ -860,27 +899,36 @@ class Problem:
                 rr = self.board.rules
                 c = max(c, mask_margin(self, p) + float(getattr(rr, "mask_min_width", 0.0) or 0.0) / 2 + 0.001)
             infl.append(rect_grow(r, max(c, excess)))
+            grow.append(max(c, excess))
         # occupancy pieces: the courtyard (only when the project checks courtyard overlap as an
         # error; a cover of its polygon when it is not a rectangle) or the body of a part that
         # has none, and the pad groups outside it (+ clearance). One box around everything would
         # swallow the space a module leaves between its pin rows (an Arduino footprint on a
         # shield covered 37% of the board) or inside an L-shaped courtyard.
-        cy_pieces = []
-        if cy is not None and self.is_error("courtyards_overlap"):
-            if has_cy:
-                u = shapely.union_all(fcy)
-                bx0, by0, bx1, by1 = u.bounds
-                # at most 4 strips (they touch, so they are not clustered back into one box)
-                cy_pieces = poly_cover_rects(u, max(1e-3, (bx1 - bx0) / 4.0)) or [cy]
-            else:
-                cy_pieces = [cy]
         # pads with copper on the part's own side (an LGA footprint on F whose lands are all on
         # B.Cu, an interposer's, takes room on the back only: see lib_opp)
         near = [k for k, q in enumerate(pads) if is_drilled(q) or _on_own_copper(q, fp.side)]
         # a footprint drawing the board outline (held where it is) keeps every pad: clustered,
         # a castellated module's ring of edge pads became one box over the whole board
         frame = bool(fp.edge_cuts) and draws_outline(fp, self.board)
-        pad_pieces = [infl[k] for k in near] if frame else _cluster_rects([infl[k] for k in near], max_n=6)
+        # a custom pad's copper outside any drawn courtyard by the cover of its own shape (+ clearance), as a
+        # courtyard is covered, not its box: a module's RF trace folded in as one pad, 45 mm across the board
+        # between mounting holes, was one box over the holes at every pose, so the module had no spot
+        cu_cover = {}
+        for k in near:
+            if own_cu[k]:
+                try:
+                    from .legalize import pad_shape
+                    g = pad_shape(pads[k]).buffer(grow[k], join_style=2)
+                    cv = poly_min_cover_rects(g, self._min_part_area())
+                    if cv and _union_area(cv) < _rect_area(infl[k]) - self._min_part_area():
+                        cu_cover[k] = cv     # only where it frees at least a part's box over the pad's box
+                except Exception:       # noqa: BLE001 - its box stands
+                    pass
+        plain = [infl[k] for k in near if k not in cu_cover]
+        pad_pieces = plain if frame else _cluster_rects(plain, max_n=6)
+        cu_pieces = [r for k in near if k in cu_cover for r in cu_cover[k]]
+        pad_pieces = pad_pieces + cu_pieces
         # copper and mask graphics (logos, mask apertures): copper keeps clearance from other
         # copper, a mask aperture may not expose another part's pads (solder_mask_bridge)
         gr = getattr(fp, "graphics", None) or {}
@@ -889,9 +937,31 @@ class Problem:
         g_far = _cluster_rects([rect_grow(polys_lib_rect([g]), self.clr_min / 2)
                                 for ly in ("B.Cu", "B.Mask") for g in gr.get(ly, ()) if not g.is_empty], max_n=4)
         pad_pieces = pad_pieces + [r for r in g_near if not any(_inside(r, q) for q in pad_pieces)]
-        own_pieces = cy_pieces + [r for r in pad_pieces if not any(_inside(r, c) for c in cy_pieces)]
-        if len(own_pieces) > 8 and not frame:
-            own_pieces = _cluster_rects(own_pieces, max_n=8)
+        cy_pieces = []
+        if cy is not None and self.is_error("courtyards_overlap"):
+            if has_cy:
+                # the cover that leaves free the most of the space its box would block: of the courtyard,
+                # beside its pad groups outside it, or of the courtyard and the pad groups together, whichever
+                # takes less (a mounting hole's ring past its round courtyard is tighter as a piece of its own)
+                u = shapely.union_all(fcy)
+                mg = self._min_part_area()
+                out = [r for r in pad_pieces if not u.covers(box(*r))]
+                cy_pieces = poly_min_cover_rects(u, mg) or [cy]
+                if out and not frame:
+                    joint = poly_min_cover_rects(shapely.union_all([u] + [box(*r) for r in pad_pieces]), mg)
+                    if joint and _union_area(joint) < _union_area(cy_pieces + out) - 1e-9:
+                        cy_pieces = joint
+            else:
+                cy_pieces = [cy]
+        cu = shapely.union_all([box(*c) for c in cy_pieces]) if len(cy_pieces) > 1 else None
+        rest = [r for r in pad_pieces if not any(_inside(r, c) for c in cy_pieces)
+                and not (cu is not None and cu.covers(box(*r)))]
+        # the courtyard's cover stays as it is (merging its pieces gives back the space it freed); the pad and
+        # graphic pieces past it merge as before
+        if len(rest) > 8 and not frame:
+            keep = [r for r in rest if r in cu_pieces]
+            rest = _cluster_rects([r for r in rest if r not in cu_pieces], max_n=8) + keep
+        own_pieces = cy_pieces + rest
         # rule areas the footprint owns (an antenna or sensor keepout): no other part's pads
         # or courtyard inside, on the sides of their layers; KiCad moves them with the part
         # and does not apply them to its own items
@@ -920,8 +990,7 @@ class Problem:
         lib_opp = _cluster_rects([rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)])
                                   for k in drilled] + [infl[k] for k in far])
         if fcy_back and self.is_error("courtyards_overlap"):
-            ub = shapely.union_all(fcy_back)
-            lib_opp += poly_cover_rects(ub, max(1e-3, (ub.bounds[2] - ub.bounds[0]) / 4.0)) or \
+            lib_opp += poly_min_cover_rects(shapely.union_all(fcy_back), self._min_part_area()) or \
                 [polys_lib_rect(fcy_back)]
         lib_opp = [r for r in lib_opp if r is not None] + ko_opp + g_far
         cut = edge_cut_lib_rect(fp)
@@ -956,11 +1025,30 @@ class Problem:
         lib_board_full = rect_union([lib_edge, cy if cy is not None else lib_own, lib_cut])
         lib_board_pads = rect_union([lib_edge if lib_edge is not None else lib_own, lib_cut])
         # pad groups that must each lie inside (a module may bridge a cut-out with its pad rows)
-        groups = _cluster_rects([rect_grow(r, self.edge_clearance + 0.002) for r in cu_rects] + exempt +
-                                [h for h in holes if h is not None], max_n=4)
+        # a custom pad covered by its own shape (cu_cover) lies inside by that cover too, not by its box
+        e_cov = []
+        for k in cu_cover:
+            if not edge_exempt(pads[k]):
+                try:
+                    from .legalize import pad_shape
+                    g = pad_shape(pads[k]).buffer(self.edge_clearance + 0.002, join_style=2)
+                    e_cov += poly_min_cover_rects(g, self._min_part_area()) or [rect_grow(pad_rects[k], self.edge_clearance + 0.002)]
+                except Exception:       # noqa: BLE001 - its box stands
+                    e_cov.append(rect_grow(pad_rects[k], self.edge_clearance + 0.002))
+        boxed = [r for k, (r, q) in enumerate(zip(pad_rects, pads)) if not edge_exempt(q) and k not in cu_cover] + \
+            [polys_lib_rect([q]) for ly in ("F.Cu", "B.Cu") for q in gr.get(ly, ()) if not q.is_empty]
+        groups = _cluster_rects([rect_grow(r, self.edge_clearance + 0.002) for r in boxed] + exempt +
+                                [h for h in holes if h is not None], max_n=4) + e_cov
         if lib_cut is not None:
             groups.append(lib_cut)
         lib_board_groups = groups or [lib_board_pads]
+        # with custom copper covered by its shape, the part lies inside by its pieces (courtyard or body, and
+        # the copper groups with the edge clearance), not by the box around them all: on a board that is no
+        # rectangle the box of a trace across it reaches outside
+        board_pieces = None
+        if cu_cover:
+            base = list(cy_pieces) if cy_pieces else ([cy] if cy is not None else [lib_own])
+            board_pieces = [r for r in base + groups if r is not None]
         pad_net = np.array([name_to_net.get(p.net, -1) if p.net else -1 for p in pads], dtype=int)
         local = transform.local_pads(fp)
         movable = not fp.locked and fp.uuid not in self.held
@@ -971,11 +1059,14 @@ class Problem:
             [infl[k] for k in near] + \
             ([cut] if cut is not None else []) + ko_own
         part._lib = dict(own=lib_own, opp=lib_opp, board_full=lib_board_full, board_pads=lib_board_pads,
-                         board_groups=lib_board_groups, crt=cy if cy is not None else lib_own,
+                         board_groups=lib_board_groups, board_pieces=board_pieces,
+                         crt=cy if cy is not None else lib_own,
                          own_pads=rect_union([infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
                          own_parts=[r for r in own_parts if r is not None] or [lib_own],
                          own_pieces=own_pieces,
-                         own_pads_pieces=(pad_pieces + ([cut] if cut is not None else []) + ko_own) or [POINT])
+                         own_pads_pieces=(pad_pieces + ([cut] if cut is not None else []) + ko_own) or [POINT],
+                         thru=[(rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)]), pads[k].net or "")
+                               for k in drilled])
         rots = list(rotations) if movable else [fp.rot]
         part.n_ortho = len(rots)
         if movable and self.angle_step and not own and not right_angles_only(fp):
@@ -1022,8 +1113,9 @@ class Problem:
         else:
             pins = np.zeros((0, 2))
         board = rr(lib_board)
+        boards = tuple(rr(r) for r in L["board_pieces"]) if L.get("board_pieces") else (board,)
         return Rot(rot=float(rot), own=own, opp=tuple(rr(r) for r in L["opp"]), board=board,
-                   crt=rr(L["crt"]), pins=pins, boards=(board,), own_rects=own_rects)
+                   crt=rr(L["crt"]), pins=pins, boards=boards, own_rects=own_rects)
 
     def _fit_check(self):
         """A part whose courtyard cannot fit inside the outline in any rotation only keeps
@@ -1279,6 +1371,10 @@ class Problem:
                     r.g_opp_base = r.g_opp
                 r.g_opp = r.g_opp_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) for x in fan[p.i])
                                           if p.i in fan else ())
+                if getattr(self, "thru_tabs", None) and p.movable:
+                    # a via reaches every inner layer: its site keeps off the inner copper (net-less table)
+                    r.g_thru = r.g_thru_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (0,)
+                                                                      for x in fan[p.i]) if p.i in fan else ())
                 a, b, c, d = r.g_board_exact          # room to route between parts and the edge
                 r.g_board = (a - kb, b + kb, c - kb, d + kb)
                 r.g_boards = tuple((a - kb, b + kb, c - kb, d + kb) for (a, b, c, d) in r.g_boards_exact)
@@ -1358,6 +1454,69 @@ class Problem:
             self._band_obstacles()
         _ = g
 
+    def _inner_copper(self, board):
+        """Board-level copper on inner layers (inner_copper) as a region the drilled pads of movable
+        parts stay out of: one table per copper net a drilled pad carries (that net's own copper may
+        touch it; a net-less graphic touches no pad), each the outline minus the other copper grown
+        by half the largest clearance, a cell forbidden when its square reaches the copper (like a
+        grid obstacle). Rot.g_thru holds each rotation's drilled-pad pieces with their table; every
+        stage reads them like the outline (region_cells, the annealers' legality term, the
+        legalizers, the CP-SAT boxes, the exact check). A board without such copper gets no tables
+        and no pieces: nothing else changes."""
+        self.inner_copper = inner_copper(board)
+        self.thru_tabs, self.thru_ok, self.thru_cover, self.thru_key = [], [], [], {}
+        self.__dict__.pop("_region_both", None)
+        if not self.inner_copper:
+            return
+        g = self.g
+        nets = {n for _, n in self.inner_copper if n}
+
+        def table(key):
+            if key not in self.thru_key:
+                ok = self.inside.copy()
+                gs = [gm for gm, n in self.inner_copper if not (key and n == key)]
+                u = shapely.union_all(gs).buffer(self.clr_max / 2) if gs else None
+                for (x0, y0, x1, y1) in (geom_cover_rects(u, g) if u is not None and not u.is_empty else ()):
+                    i0 = max(0, math.floor((x0 - self.ox) / g + EPS))
+                    i1 = min(self.ncx, math.ceil((x1 - self.ox) / g - EPS))
+                    j0 = max(0, math.floor((y0 - self.oy) / g + EPS))
+                    j1 = min(self.ncy, math.ceil((y1 - self.oy) / g - EPS))
+                    if i0 < i1 and j0 < j1:
+                        ok[i0:i1, j0:j1] = False
+                self.thru_key[key] = len(self.thru_tabs)
+                self.thru_tabs.append(sat(~ok))
+                self.thru_ok.append(ok)
+                self.thru_cover.append(cover_rects(ok, max_rects=16))
+            return self.thru_key[key]
+
+        table("")                       # net-less: every inner graphic (fan-out via sites, pads without a net)
+        for p in self.parts:
+            pieces = p._lib.get("thru") or []
+            if not p.movable or not pieces:
+                continue
+            by_t = {}
+            for rect, net in pieces:
+                by_t.setdefault(table(net if net in nets else ""), []).append(rect)
+            lib = [(r, t) for t, rs in sorted(by_t.items()) for r in _cluster_rects(rs, max_n=4)]
+            for r in p.rots:
+                r.thru = tuple((rot_rect(x, r.rot, p.s), t) for x, t in lib)
+                r.g_thru = r.g_thru_base = tuple(to_grid(x, g) + (t,) for x, t in r.thru)
+            # interchangeable only with parts whose drilled pads read the same tables (swaps)
+            p.shape_key = p._key_base = tuple(p.shape_key[:5]) + (("thru", tuple(t for _, t in lib)),)
+
+    def thru_sat_in_outline(self, i):
+        """SAT of the cells outside the outline or forbidden by any of part i's drilled-pad tables
+        (kernels that test every board rect against one table: conservative, its board rects then
+        also stay off the inner copper)."""
+        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in r.g_thru}))
+        cache = self.__dict__.setdefault("_region_both", {})
+        if ts not in cache:
+            ok = self.inside.copy()
+            for t in ts:
+                ok &= self.thru_ok[t]
+            cache[ts] = sat(~ok)
+        return cache[ts]
+
     def _add_obstacle(self, side, rect, why):
         g = self.g
         gi = (math.floor((rect[0] - self.ox) / g + EPS), math.ceil((rect[2] - self.ox) / g - EPS),
@@ -1421,10 +1580,10 @@ class Problem:
                 r.kin_mm = rot_rect(lib, r.rot, p.s)
                 r.g_kin = to_grid(r.kin_mm, g)
             # interchangeable only with parts of the same keep-in (swaps: crossings, the annealers)
-            p.shape_key = tuple(p.shape_key[:5]) + (("kin", t),)
+            p.shape_key = getattr(p, "_key_base", tuple(p.shape_key[:5])) + (("kin", t),)
         for p in self.parts:
             if p.i not in self.kin and len(p.shape_key) > 5:
-                p.shape_key = tuple(p.shape_key[:5])
+                p.shape_key = getattr(p, "_key_base", tuple(p.shape_key[:5]))
         return sorted(self.kin)
 
     def kin_of(self, i):
@@ -1442,12 +1601,21 @@ class Problem:
         return cache[t]
 
     def region_cells(self, i, X, Y, k):
-        """Grid cells of part i's courtyard box at origin (X, Y), rotation k, outside its keep-in (0 without one)."""
+        """Grid cells of part i at origin (X, Y), rotation k, outside its regions: its courtyard box outside
+        its keep-in, its drilled pads and via sites on other nets' inner copper (0 without either)."""
+        r = self.parts[i].rots[k]
+        n = 0
+        for (a, b, c, d, t) in r.g_thru:
+            n += sat_query(self.thru_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
         t = getattr(self, "kin", {}).get(i)
         if t is None:
-            return 0
-        a, b, c, d = self.parts[i].rots[k].g_kin
-        return sat_query(self.kin_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
+            return n
+        a, b, c, d = r.g_kin
+        return n + sat_query(self.kin_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
+
+    def has_region(self, i):
+        """Part i has a region besides the outline: a hard keep-in or drilled pads near inner copper."""
+        return getattr(self, "kin", {}).get(i) is not None or any(r.g_thru for r in self.parts[i].rots)
 
     def part_outside(self, i, X, Y, k):
         """Cells of part i (origin X, Y, rotation k) outside the outline plus outside its keep-in."""
@@ -1574,6 +1742,178 @@ def _grow_rect(r, S_out, ni, nj):
             j1 += 1
             changed = True
     return (i0, i1, j0, j1)
+
+
+def _ring_coords(g):
+    """Every boundary vertex of a polygon or multipolygon, (n, 2), and its edges as (a, b) index pairs."""
+    pts, ea = [], []
+    k = 0
+    for pg in getattr(g, "geoms", [g]):
+        if pg.is_empty or pg.geom_type != "Polygon":
+            continue
+        for ring in [pg.exterior, *pg.interiors]:
+            c = np.asarray(ring.coords, dtype=float)[:-1]
+            n = len(c)
+            if n < 2:
+                continue
+            pts.append(c)
+            ea.append(np.stack([k + np.arange(n), k + (np.arange(n) + 1) % n], axis=1))
+            k += n
+    if not pts:
+        return np.zeros((0, 2)), np.zeros((0, 2), dtype=int)
+    return np.concatenate(pts), np.concatenate(ea)
+
+
+def _best_cut(g, r):
+    """(area saved, axis, coordinate) of the axis-parallel cut of polygon g (inside rectangle r) whose two sides'
+    bounding boxes cover least: every vertex coordinate is a candidate, and each side's box is read from the
+    vertices strictly on that side and the points where edges from that side reach the cut (a polygon's box is
+    its boundary's; a vertex on the cut with no edge from a side bounds only a zero-area sliver of it)."""
+    P, E = _ring_coords(g)
+    if len(P) < 3:
+        return 0.0, 0, 0.0
+    area = _rect_area(r)
+    best = (0.0, 0, 0.0)
+    A, B = P[E[:, 0]], P[E[:, 1]]
+    inf = np.inf
+    for ax in (0, 1):
+        o = 1 - ax
+        cs = np.unique(P[:, ax])
+        cs = cs[(cs > r[ax] + 1e-9) & (cs < r[ax + 2] - 1e-9)]
+        if not len(cs):
+            continue
+        c = cs[:, None]
+        v, w = P[:, ax][None, :], P[:, o][None, :]
+        a, b = A[:, ax][None, :], B[:, ax][None, :]
+        t = (c - a) / np.where(b == a, 1.0, b - a)
+        y = A[:, o][None, :] + t * (B[:, o] - A[:, o])[None, :]
+        ext = []
+        for sgn in (-1.0, 1.0):
+            m = sgn * (v - c) > 0
+            reach = ((sgn * (a - c) > 0) & (sgn * (b - c) <= 0)) | ((sgn * (b - c) > 0) & (sgn * (a - c) <= 0))
+            hit = reach.any(axis=1)
+            vmin = np.minimum(np.where(m, v, inf).min(axis=1), np.where(hit, cs, inf))
+            vmax = np.maximum(np.where(m, v, -inf).max(axis=1), np.where(hit, cs, -inf))
+            omin = np.minimum(np.where(m, w, inf).min(axis=1), np.where(reach, y, inf).min(axis=1))
+            omax = np.maximum(np.where(m, w, -inf).max(axis=1), np.where(reach, y, -inf).max(axis=1))
+            ok = np.isfinite(vmin) & np.isfinite(omin)
+            ext.append(np.where(ok, np.maximum(vmax - vmin, 0.0) * np.maximum(omax - omin, 0.0), 0.0))
+        saved = area - ext[0] - ext[1]
+        k = int(np.argmax(saved))
+        if saved[k] > best[0]:
+            best = (float(saved[k]), ax, float(cs[k]))
+    return best
+
+
+def _clip(g, q):
+    """[(box, part)]: the polygon parts of g inside rectangle q, with their bounding boxes (a clip's
+    zero-area slivers along the cut are dropped). An intersection, not shapely.clip_by_rect: that lost the
+    body of a courtyard whose arcs left two vertices 2 um apart (sidstuff robot's D1)."""
+    h = g.intersection(box(*q))
+    parts = [x for x in getattr(h, "geoms", [h]) if x.geom_type == "Polygon" and x.area > 0]
+    return [(tuple(float(v) for v in x.bounds), x) for x in parts]
+
+
+def _rect_area(r):
+    return (r[2] - r[0]) * (r[3] - r[1])
+
+
+def _strip_split(g, r, ax, k=None, at=None):
+    """Polygon g (inside rectangle r) cut across axis ax into k equal strips, or at the coordinates `at`:
+    [(box, part)], one per separate part of the polygon in each strip."""
+    out = []
+    xs = np.linspace(r[ax], r[ax + 2], k + 1) if at is None else [r[ax], *at, r[ax + 2]]
+    for a, b in zip(xs[:-1], xs[1:]):
+        q = list(r)
+        q[ax], q[ax + 2] = float(a), float(b)
+        out += _clip(g, q)
+    return out
+
+
+def _best_split(g, r, min_gain):
+    """The split of piece g (box r) that frees the most area per added rectangle, freeing at least min_gain per
+    added rectangle: (area freed, children [(box, part)]) or (0, None). Two kinds: one cut at a vertex coordinate (an L, a frame,
+    a module with a tab) and k equal strips (a round or many-sided courtyard, which no single cut shrinks); one
+    strip more is tried while it frees at least min_gain more."""
+    best, kids = 0.0, None
+    area = _rect_area(r)
+
+    def take(ch):
+        nonlocal best, kids
+        freed = area - sum(_rect_area(q) for q, _ in ch)
+        if len(ch) > 1 and freed >= min_gain * (len(ch) - 1) and (kids is None or freed / (len(ch) - 1) > best / (len(kids) - 1)):
+            best, kids = freed, ch
+        return freed
+
+    gain, ax, c = _best_cut(g, r)
+    if gain >= min_gain:
+        ch = []
+        for lo, hi in ((r[ax], c), (c, r[ax + 2])):
+            q = list(r)
+            q[ax], q[ax + 2] = lo, hi
+            side = _clip(g, q)
+            if side:
+                part = shapely.union_all([x for _, x in side])
+                ch.append((tuple(float(v) for v in part.bounds), part))
+        if len(ch) == 2:
+            take(ch)
+    P, _ = _ring_coords(g)
+    for ax in (0, 1):
+        # strips between every vertex coordinate (a frame: its two sides and the top and bottom between them)
+        at = [float(x) for x in np.unique(P[:, ax]) if r[ax] + 1e-9 < x < r[ax + 2] - 1e-9]
+        if len(at) > 1:
+            take(_strip_split(g, r, ax, at=at))
+        prev, k = 0.0, 2
+        while True:
+            freed = take(_strip_split(g, r, ax, k))
+            if freed - prev < min_gain:
+                break
+            prev, k = freed, k + 1
+    return (best, kids) if kids is not None and best > 0 else (0.0, None)
+
+
+def poly_min_cover_rects(poly, min_gain):
+    """Rectangles whose union covers a polygon with little else: best-first, the piece whose split frees the most
+    area per added rectangle is split (one cut at a vertex coordinate, or equal strips), while each rectangle a
+    split adds frees at least min_gain of area (space smaller than any part holds none), so the cover has at most
+    one rectangle more than its pieces per min_gain of its box outside the polygon.
+    A meander antenna's copper folded into a module's courtyard (lionv3's E80 module, 861 mm2) took 2248 mm2
+    under four vertical strips, the space beside and below the module with it; a rectangle gives itself, an L
+    two rectangles, a frame four."""
+    if poly is None or poly.is_empty:
+        return []
+    pieces = [(tuple(float(v) for v in g.bounds), g) for g in getattr(poly, "geoms", [poly]) if g.area > 0]
+    if not pieces:
+        return []
+    floor = max(min_gain, 1e-9)
+    cache = {}
+    while True:
+        best = None
+        for idx, (r, g) in enumerate(pieces):
+            if r not in cache:
+                cache[r] = _best_split(g, r, floor)
+            freed, ch = cache[r]
+            if ch is None:
+                continue
+            score = freed / (len(ch) - 1)
+            if best is None or score > best[0]:
+                best = (score, idx, ch)
+        if best is None:
+            break
+        _, idx, ch = best
+        pieces[idx:idx + 1] = ch
+    out = [r for r, _ in pieces]
+    # four equal strips (the cover before this one) where they cover less: slivers below min_gain at a round
+    # courtyard's corners still let a neighbour's corner in
+    x0, y0, x1, y1 = poly.bounds
+    st = poly_cover_rects(poly, max(1e-3, (x1 - x0) / 4.0))
+    if st and _union_area(st) < _union_area(out) - 1e-9:
+        return st
+    return out
+
+
+def _union_area(rects):
+    return shapely.union_all([box(*r) for r in rects]).area
 
 
 def poly_cover_rects(poly, step):

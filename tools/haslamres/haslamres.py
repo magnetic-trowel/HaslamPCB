@@ -18,7 +18,7 @@ exists for a method on a board is reused by every later experiment.
   haslamres exp create NAME --method NAME_OR_ID [...] [--boards @FILE] [--harness REF] [--haslam REF] [--tier TIER]
   haslamres exp submit NAME [--limit N] [--only ids|@FILE]    # queue one haslamq job per board that lacks runs
   haslamres exp status NAME | report NAME | install-timer NAME
-  haslamres sprint NAME --base bridge|staged --commit REF [--set K=V] [--arm N:K=V,...] [--suite S]   # arms vs the tag's stored control
+  haslamres sprint NAME --base bridge|staged --commit REF [--set K=V] [--arm N:K=V,...] [--suite S]   # main plus one change vs main
   haslamres board ID                                          # every run and score of one board
   haslamres rerun RUN_DIR [--submit]                          # how to reproduce a run (or queue it again)
   haslamres index                                             # index.sqlite over every run and evaluation
@@ -487,6 +487,34 @@ def cmd_method_show(a):
 
 # ------------------------------------------------------------------ evaluators
 DRC_REPORTS = (("drc.json", "drc"), ("placement/drc.json", "placement-drc"), ("routing/drc.json", "routing-drc"))
+
+
+INPUT_DRC, INPUT_BLOCKING = "input-drc.json.gz", "input-blocking.json"
+
+
+def store_input_drc(bid, tid, task, kind, py, env, log):
+    """Keep the DRC record of a stored task's input (tools/haslamres/input_drc.py, run by `py`, a harness venv's python
+    with the scorer that judges against it) beside the task: tasks/<tid>/input-drc.json.gz (the input's DRC report,
+    its strict-profile report, footprint refs; with the kept DRC reports of runs, a later change to how reports are
+    judged needs no KiCad) and input-blocking.json (the errors no method can avoid or inherit, for `winnable`).
+    Once per task; written by the job that prepared or re-scored it. A failure only leaves it for a later job."""
+    tdir = board_dir(bid) / "tasks" / tid
+    inp = task / INPUT_KIND.get(kind, kind) / "input" / "board.kicad_pcb"
+    if (tdir / INPUT_DRC).exists() or not (tdir / "task.json").exists() or not inp.exists():
+        return
+    tmp = tdir / f"{INPUT_DRC}.tmp{os.getpid()}"
+    drc_s = float(env.get("HASLAM_DRC_TIMEOUT") or 900)
+    rc, to = run_logged([str(py), str(Path(__file__).resolve().parent / "input_drc.py"), "--board", str(inp),
+                         "--work", str(task.parent / f"input-drc-{tid}"), "--out", str(tmp)], log, env,
+                        timeout=int(2 * drc_s + 600))
+    if rc != 0 or to or not tmp.exists():
+        tmp.unlink(missing_ok=True)
+        print(f"{bid}: task {tid} input DRC record not kept (rc {rc}, timed out {to})", flush=True)
+        return
+    with gzip.open(tmp, "rt") as f:
+        rec = json.load(f)
+    write_json(tdir / INPUT_BLOCKING, dict(blocking=rec["blocking"], score_version=rec["score_version"], at=now()))
+    os.replace(tmp, tdir / INPUT_DRC)
 
 
 def keep_drc_reports(score_dir, evals_dir, eid):
@@ -1144,9 +1172,76 @@ def cmd_exp_watchdog(a):
 
 
 # ------------------------------------------------------------------ sprint: one command for a sprint experiment
-SPRINT_BASES = {"bridge": "route", "staged": "joint-fixed"}  # base -> the kind of the stored control's method
+# The control of a sprint is main when the experiment is made: its haslam, harness and evaluators at that commit and the
+# Freerouting fork bench/freerouting.ref names there. One attempt per seed, no restart wrapper, no operating facts,
+# counted-work budgets (HASLAM_BUDGET=work), nominal 900 s x sqrt(footprints/40) with the haslambench timeout as the 4x
+# wall ceiling, so runs are paired per board and seed. base -> (kind, the module it runs, what it is)
+SPRINT_BASES = {
+    "bridge": ("route", "-m haslam.route.cli route {input} {output} --seed {attempt} --time $(( {timeout} / 4 ))",
+               "haslam bridge at its defaults, one attempt per seed from the stripped human placement"),
+    "staged": ("joint-fixed", "-m haslam.joint.cli run {input} {output} --seed {attempt} --time $(( {timeout} / 4 )) "
+                              "--max-iters 0 --no-modules",
+               "haslam staged place-and-route, the fresh attempt once per seed (place, then the bridge)")}
+SPRINT_NAMES = {"bridge": "bridge", "staged": "place-and-route"}
+SPRINT_PARAMS = ("timeout_s=3600", "timeout_scale=sqrt-fp40", "timeout_cap_s=57600")
+SPRINT_SEEDS = 2   # seeds 0 and 1
 SPRINT_SUITES = ("sprint-frontier.txt", "sprint-quality.txt")
 SUITES_DIR = HERE.parents[1] / "bench" / "suites"
+
+
+def control_template(base, commit, fork):
+    """The command of main's control of `base` at haslam `commit` with Freerouting fork build `fork` (its numba cache is
+    the commit's: a cache serves only the code that made it; warm it with experiments/warm-numba.sh, jobs never fill it).
+    At dfbd333 and fork 37b1a8b it is the command of the stored control-w48 methods."""
+    kh = "$HOME/.cache/haslambench"
+    fr = f"{kh}/haslam-freerouting-fork-{fork}/bin/freerouting"
+    return (f"cp -r {kh}/numba-default-{commit[:7]} numba 2>/dev/null; env HASLAM_BUDGET=work PYTHONHASHSEED=0 HASLAM_WORKERS=1 "
+            f"NUMBA_CACHE_DIR=$PWD/numba OMP_NUM_THREADS=1 HASLAM_BRIDGE_FREEROUTING={fr} HASLAM_FREEROUTING={fr} "
+            f"{{py:haslam}} {SPRINT_BASES[base][1]}")
+
+
+def main_commit(repo):
+    """origin's main now, fetched so its code is here: the control of an experiment made now."""
+    sh(["git", "-C", repo, "-c", "gc.auto=0", "fetch", "-q", "origin", "main"])
+    return git(repo, "rev-parse", "refs/remotes/origin/main^{commit}")
+
+
+def fork_pin(repo, commit):
+    """The Freerouting fork ref bench/freerouting.ref names at `commit` (its first word outside comments)."""
+    try:
+        text = git(repo, "show", f"{commit}:bench/freerouting.ref")
+    except subprocess.CalledProcessError:
+        text = ""
+    ref = next((w[0] for ln in text.splitlines() for w in [ln.split("#", 1)[0].split()] if w), None)
+    if not ref:
+        raise SystemExit(f"{commit[:7]} has no bench/freerouting.ref: it names no Freerouting fork to run")
+    return ref
+
+
+def pinned_method(m, commit, fork, sets, params, name, description):
+    """Register method m's command recipe with its haslam at `commit` (the numba cache too), the Freerouting fork build
+    `fork` in place of the one it names, `sets` appended and `params` over its own, harness at `commit`. Same recipe,
+    same id (cmd_method_add): a recipe registered before keeps its id and its stored runs."""
+    if m["recipe"]["runner"]["type"] != "command":
+        raise SystemExit(f"{m['name']!r} {m['id']}: a {m['recipe']['runner']['type']} method; a sprint pins a command recipe")
+    template = m["recipe"]["runner"]["template"]
+    # the code goes under the name the template uses ({py:NAME}): a recipe stored before the rename of PR #163 names it kae
+    cname = next((k for k in m.get("code") or {} if k != "harness"), "haslam")
+    own = ((m.get("code") or {}).get(cname) or {}).get("commit")
+    if own:
+        template = template.replace(f"numba-default-{own[:7]}", f"numba-default-{commit[:7]}")
+    olds = sorted(set(FORK_RE.findall(template)))
+    if len(olds) > 1:
+        raise SystemExit(f"{m['name']!r} {m['id']}: its command names {len(olds)} fork builds, not one")
+    if olds:
+        template = template.replace(f"haslam-freerouting-fork-{olds[0]}", f"haslam-freerouting-fork-{fork}")
+    template += "".join(f" --set {kv}" for kv in sets)
+    params = dict(m["recipe"]["params"], **params)
+    return cmd_method_add(argparse.Namespace(
+        name=name, description=description, reference=False, adapter=None, binary=None, command=template,
+        kind=m["recipe"]["kind"], code=[f"{cname}={main_repo()}@{commit}"], harness=commit,
+        param=[f"{k}={v}" for k, v in params.items()], timeout=900,
+        kicad_threads=m["recipe"]["environment"]["kicad_threads"], build=None, allow_dirty=False))
 
 
 def suite_file(name):
@@ -1178,97 +1273,80 @@ def parse_arm(spec):
     return name, sets
 
 
-def sprint_control(c, base, method=None):
-    """The stored control's method in control experiment `c`: `method` (an id or id prefix of one of its methods, e.g.
-    the stored TraceMaker hybrid of hybrid-bga-w47, the BGA baseline), else its first method of the base's kind."""
-    ms = [find_method(m["id"]) for m in c["methods"]]
-    if method:
-        hit = [m for m in ms if m["id"].startswith(method)]
-        if len(hit) != 1:
-            raise SystemExit(f"--control-method {method}: {len(hit)} of {c['name']}'s methods match "
-                             f"({', '.join(m['id'] + ' ' + m['name'] for m in ms)})")
-        if hit[0]["recipe"]["kind"] != SPRINT_BASES[base]:
-            raise SystemExit(f"--control-method {method}: a {hit[0]['recipe']['kind']} method, not --base {base}'s {SPRINT_BASES[base]}")
-        return hit[0]
-    return next(m for m in ms if m["recipe"]["kind"] == SPRINT_BASES[base])
-
-
 def cmd_sprint(a):
-    """A sprint experiment in one command (bench/suites/README.md): each arm is the stored control's recipe
-    of `--base` at `--commit` with its settings; they run on one suite (--suite; default the two sprint
-    suites) with the control's seeds, against the control's stored runs (not run again), tier sprint, queue
-    priority 5. Boards of the suite without a stored control run get the control run in the same campaign,
-    stored like the control's own for later sprints. Cost and the per-board limit come from the control's
-    own runs of the same base recipe."""
+    """A sprint experiment in one command (bench/suites/README.md): the control is main now (its sha recorded), each arm
+    is that main plus one change: the control's recipe of `--base` at `--commit` with its settings. They run on one
+    suite (--suite; default the two sprint suites), tier sprint, queue priority 5. Stored runs of the control are
+    reused where its method matches exactly (one id: same haslam, harness, fork build, recipe, KiCad); on the other
+    boards the control runs in this campaign and is stored for the next sprint on the same main. Cost and the
+    per-board limit come from the control's own runs, else board history."""
     d = exp_dir(a.name)
     if not (d / "PLAN.md").exists():
         raise SystemExit(f"refused: no {d / 'PLAN.md'} (the question, the one change, what will decide it).\n"
                          "Do this: write it, then run the same command again.")
-    c = load_exp(a.control)
-    ctl = sprint_control(c, a.base, getattr(a, "control_method", None))
-    tag, repo = c["harness"]["commit"], main_repo()
+    repo = main_repo()
+    main = main_commit(repo)
+    fork = fork_pin(repo, main)
     commit = git(repo, "rev-parse", f"{a.commit}^{{commit}}")
-    # an arm is the tag plus one change: on a commit not built on the tag, every change since the tag is in the comparison
-    off_tag = getattr(a, "allow_off_tag", None)
+    # an arm is main plus one change: on a commit not built on main, every change it lacks counts as the arm's
+    off_main = getattr(a, "allow_off_main", None)
     try:
-        git(repo, "merge-base", "--is-ancestor", tag, commit)
+        git(repo, "merge-base", "--is-ancestor", main, commit)
     except subprocess.CalledProcessError:
-        if not off_tag:
-            raise SystemExit(f"refused: {commit[:7]} is not built on {tag[:7]}, the tag of the control {a.control}, so every "
-                             "change between them would count as the arm's.\n"
-                             f"Do this: rebase the one change onto {tag[:7]} and push it; --allow-off-tag \"REASON\" if the arm "
-                             "must run on this commit (the reason is recorded).")
+        if not off_main:
+            raise SystemExit(f"refused: {commit[:7]} is not built on main ({main[:7]}, origin/main now), so every "
+                             "change of main it lacks would count as the arm's.\n"
+                             "Do this: merge origin/main into the branch and push it; --allow-off-main \"REASON\" if "
+                             "the arm must run on this commit (the reason is recorded).")
     else:
-        off_tag = None
-    change = dict(base=tag, commit=commit, diffstat=git(repo, "diff", "--shortstat", tag, commit) or "no change",
-                  **({"off_tag": off_tag} if off_tag else {}))
+        off_main = None
+    change = dict(base=main, commit=commit, diffstat=git(repo, "diff", "--shortstat", main, commit) or "no change",
+                  **({"off_main": off_main} if off_main else {}))
+    kind, _, what = SPRINT_BASES[a.base]
+    tpl = getattr(a, "control_method", None)
+    if tpl:
+        # another control recipe (the BGA baseline: the stored TraceMaker hybrid), run at main
+        tpl = find_method(tpl)
+        if tpl["recipe"]["kind"] != kind:
+            raise SystemExit(f"--control-method {tpl['id']}: a {tpl['recipe']['kind']} method, not --base {a.base}'s {kind}")
+        cid = pinned_method(tpl, main, fork, [], {}, f"{tpl['name']} at main {main[:7]} fr{fork}",
+                            f"control at main {main[:7]}: the recipe of {tpl['name']!r} {tpl['id']}, Freerouting fork {fork}")
+    else:
+        cid = cmd_method_add(argparse.Namespace(
+            name=f"control {SPRINT_NAMES[a.base]} single {main[:7]} fr{fork}",
+            description=f"control at main {main[:7]}, sprint tier: {what} ({SPRINT_BASES[a.base][1].split()[1]} at "
+                        f"{main[:7]}), no restart wrapper, no operating facts, counted-work budget 900 s x "
+                        f"sqrt(footprints/40), Freerouting fork {fork}",
+            reference=False, adapter=None, binary=None, command=control_template(a.base, main, fork), kind=kind,
+            code=[f"haslam={repo}@{main}"], harness=main, param=list(SPRINT_PARAMS), timeout=900, kicad_threads=2,
+            build=None, allow_dirty=False))
+    ctl = find_method(cid)
     common = list(a.set or [])
     arms = [parse_arm(s) for s in a.arm or []] or [(None, [])]
     if len({n for n, _ in arms}) < len(arms):
         raise SystemExit("--arm: two arms with one name")
     check_arm_settings(commit, [common + own for _, own in arms])
-    attempts = a.attempts or c["attempts"]
-    if not 1 <= attempts <= c["attempts"]:
-        raise SystemExit(f"--attempts {attempts}: the control {a.control} stores seeds 0-{c['attempts'] - 1}")
+    attempts = a.attempts or SPRINT_SEEDS
+    if attempts < 1:
+        raise SystemExit(f"--attempts {attempts}: seeds 0..N-1, N at least 1")
     extra = list(getattr(a, "param", None) or [])
     note = getattr(a, "note", None)
     if any("=" not in kv for kv in extra):
         raise SystemExit("--param: give K=V")
-    # the arm's code goes under the name the control's template uses ({py:NAME}): a control stored before the
-    # rename of PR #163 (control-w47) names it kae, a later one haslam
-    cname = next((k for k in ctl.get("code") or {} if k != "harness"), "haslam")
+    # the arm runs the Freerouting fork its commit pins (a change may move it), or --fork's build
+    afork = getattr(a, "fork", None) or fork_pin(repo, commit)
     mids = []
     for arm, own in arms:
-        sets = "".join(f" --set {kv}" for kv in common + own)
-        if commit == tag and not sets:
-            raise SystemExit(f"refused: at {tag[:7]} without --set the arm is the control itself.\n"
-                             "Do this: give --commit (the tag plus one change, pushed) or --set KEY=VALUE.")
+        sets = common + own
+        if commit == main and not sets and afork == fork:
+            raise SystemExit(f"refused: at main ({main[:7]}) without --set the arm is the control itself.\n"
+                             "Do this: give --commit (main plus one change, pushed) or --set KEY=VALUE.")
         label = f"{a.name}{'-' + arm if arm else ''}"
-        # the control's recipe, with a numba cache of its own checkout (a cache serves only the code that made it;
-        # warm it with experiments/warm-numba.sh, jobs never fill it)
-        own = ((ctl.get("code") or {}).get("haslam") or {}).get("commit") or tag   # the control's haslam (a stored arm's: not the tag)
-        template = ctl["recipe"]["runner"]["template"].replace(f"numba-default-{own[:7]}", f"numba-default-{commit[:7]}") + sets
-        fork = getattr(a, "fork", None)
-        if fork:
-            # an arm on another fork build (a fork setting the control's build lacks): the control's build path
-            # in the template, replaced by the given one; the build must be installed
-            olds = sorted(set(re.findall(r"haslam-freerouting-fork-([0-9a-f]{7,40})", template)))
-            if len(olds) != 1:
-                raise SystemExit(f"--fork: the control's template names {len(olds)} fork builds, not one")
-            path = Path(os.path.expanduser(f"~/.cache/haslambench/haslam-freerouting-fork-{fork}/bin/freerouting"))
-            if not path.is_file():
-                raise SystemExit(f"--fork: {path} is not installed (tools/research/routing/install_freerouting_fork.sh)")
-            template = template.replace(f"haslam-freerouting-fork-{olds[0]}", f"haslam-freerouting-fork-{fork}")
-        # --param: method parameters over the control's (e.g. parallel=8 for an arm whose router runs 8 threads,
-        # so the queue reserves them); they are part of the arm's identity, not haslam settings
-        params = dict(ctl["recipe"]["params"], **dict(kv.split("=", 1) for kv in extra))
-        mids.append(cmd_method_add(argparse.Namespace(
-            name=f"{label} {a.base} {commit[:7]}{' fr' + fork[:7] if fork else ''}{sets}",
-            description=f"sprint arm {arm or ''} of {a.name}: {ctl['name']!r} at {commit[:7]}{sets}"
-                        + (f"; {note}" if note else ""),
-            reference=False, adapter=None, binary=None, command=template, kind=ctl["recipe"]["kind"], code=[f"{cname}={repo}@{commit}"],
-            harness=tag, param=[f"{k}={v}" for k, v in params.items()], timeout=900,
-            kicad_threads=ctl["recipe"]["environment"]["kicad_threads"], build=None, allow_dirty=False)))
+        flag = "".join(f" --set {kv}" for kv in sets)
+        mids.append(pinned_method(
+            ctl, commit, afork, sets, dict(kv.split("=", 1) for kv in extra),
+            f"{label} {a.base} {commit[:7]}{' fr' + afork[:7] if afork != fork else ''}{flag}",
+            f"sprint arm {arm or ''} of {a.name}: {ctl['name']!r} at {commit[:7]}{flag}" + (f"; {note}" if note else "")))
     if a.suite:
         files = [suite_file(a.suite)]
     else:
@@ -1276,7 +1354,7 @@ def cmd_sprint(a):
     boards = list(dict.fromkeys(b for f in files for b in suite_boards(f)))
     suite = a.suite or "+".join(Path(f).stem for f in SPRINT_SUITES)
     cost = control_costs(ctl["id"], boards)
-    record = dict(control=dict(experiment=a.control, method=ctl["id"], name=ctl["name"]), change=change)
+    record = dict(control=dict(method=ctl["id"], name=ctl["name"], main=main, fork=fork), change=change)
     if a.skip_over_cap:
         cap, price = TIERS["sprint"]["board_cpu_h"], board_pricer(cost)   # the guard's prices; unpriced counts as over
         skipped = {b: None if c is None else round(c, 2) for b in boards for c in [price(b)[0]] if c is None or c > cap}
@@ -1284,27 +1362,22 @@ def cmd_sprint(a):
         record["skipped_over_cap"] = skipped
         print(f"{a.name}: left out {len(skipped)} boards priced over {cap:g} CPU-h or not at all: "
               + (", ".join(f"{b} {'?' if v is None else v}" for b, v in skipped.items()) or "none"))
-    # boards of the suite the control has not run on, at the seeds used: the control runs there in this campaign
+    # boards without a stored run of this exact control at the seeds used: the control runs there in this campaign
     stored = {b for b in boards if board_dir(b).exists()
               and {k for _, r in board_runs(b) if r["method_id"] == ctl["id"] and not r.get("repro_of")
                    for k in [r["attempt"]]} >= set(range(attempts))}
     fill = [b for b in boards if b not in stored]
     record["control_fill"] = fill
     if fill:
-        print(f"{a.name}: {len(fill)} of {len(boards)} boards have no stored run of {ctl['name']!r} on seeds 0-{attempts - 1}: "
-              "the control runs on them in this campaign, stored for reuse by later sprints")
+        print(f"{a.name}: {len(fill)} of {len(boards)} boards have no stored run of the control {ctl['name']!r} "
+              f"{ctl['id']} on seeds 0-{attempts - 1}: it runs on them in this campaign")
     cmd_exp_create(argparse.Namespace(
-        name=a.name, description=f"sprint on {suite}: {ctl['name']!r} against itself at {commit[:7]} ("
+        name=a.name, description=f"sprint on {suite}: {ctl['name']!r} (main {main[:7]}) against itself at {commit[:7]} ("
                                  + "; ".join(f"{n or 'arm'}:{','.join(common + s)}" for n, s in arms)
-                                 + f"); control runs of {a.control} reused",
-        method=[ctl["id"], *mids], boards=",".join(boards), attempts=attempts, harness=tag, haslam=tag, env=None,
+                                 + f"); stored runs of the control reused on {len(boards) - len(fill)} boards",
+        method=[ctl["id"], *mids], boards=",".join(boards), attempts=attempts, harness=main, haslam=main, env=None,
         reuse_runs=True, tier="sprint", suite=suite, cost_from=ctl["id"], allow_over_cap=a.allow_over_cap,
         arms=len(mids), record=dict(record, arm_methods={(n or "arm"): mid for (n, _), mid in zip(arms, mids)})))
-    if fill and not a.dry_run:
-        f = exp_dir(a.control) / "control-fill.jsonl"   # who added runs to the stored control, where
-        f.parent.mkdir(parents=True, exist_ok=True)
-        with open(f, "a") as fh:
-            fh.write(json.dumps(dict(experiment=a.name, method=ctl["id"], attempts=attempts, boards=fill, when=now())) + "\n")
     only = None
     if a.smoke:
         # the cheapest boards first, one of them needing the control's run if any does, so both paths are tried
@@ -1581,17 +1654,30 @@ def cmd_job(a):
     if human and (human["id"], 0) not in todo and human_missing(e or dict(harness=dict(commit=harness), kicad=kicad),
                                                                  bid, human):
         groups[harness].append((human, 0))  # every board gets the human layout scored, once per task content
-    made = []
+    made, lost = [], []
     for hc, items in groups.items():
         if STOP:
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
-        made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness))
+        made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness),
+                           lost=lost)
     print(f"{bid}: {len(made)} run(s){' and incomplete (.j<job>)' if STOP else ''} written in {time.monotonic() - t0:.0f}s: "
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
         return 143
     shutil.rmtree(ws / "w", ignore_errors=True)
+    if e and not a.repro and not getattr(a, "content_only", False):
+        # whatever the reason (a run stored on a task the experiment does not count, say), a pair of this job
+        # that the experiment still misses is lost too: exp submit would queue it again, every time
+        seen = {(mid, att) for mid, att, _ in lost}
+        lost += [(mid, att, "no run on the experiment's task") for mid, att in missing(e, bid)
+                 if (mid, att) in set(todo) and (mid, att) not in seen]
+    if lost:
+        # the queue must not call a job ok that left a run of its own missing (it ran out of time, preparing failed,
+        # haslambench wrote no attempt): its campaign would look finished with the run silently absent
+        print(f"{bid}: {len(lost)} run(s) of this job not stored: "
+              + ", ".join(f"{mid[:8]}#{att} ({why})" for mid, att, why in lost), flush=True)
+        return 1
     return 0
 
 
@@ -1779,8 +1865,11 @@ def task_recipe_of(record, row, kind, kicad):
     return task_recipe
 
 
-def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None):
+def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None, lost=None):
+    """Prepare the board with harness phc, run `items` [(method, attempt)] with harness hc, store their runs; returns
+    the names written. Each (method id, attempt, why) of `items` that ends with no run is appended to `lost`."""
     phc = phc or hc  # the harness that prepares the tasks (prep_harness); hc runs and scores the methods
+    lost = [] if lost is None else lost
     d, venv = _venv(hc)
     work = ws / f"w-{phc[:8]}"
     kb = [venv / "bin" / "haslambench", "--workdir", work]
@@ -1801,6 +1890,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         # which would keep the board out of every experiment of this harness; its methods stay missing
         print(f"{bid}: prepare with harness {phc[:7]} stopped at the job's deadline (rc={rc}): its methods did not run",
               flush=True)
+        lost += [(m["id"], att, "prepare starved") for m, att in items]
         return []
     if not tj.exists():
         txt = tail(log, 200)
@@ -1813,6 +1903,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         write_json(board_dir(bid) / "prepare-failures" / f"{phc[:12]}.json",
                    dict(board=bid, harness=phc, at=now(), steps=steps, bugs=bugs.items, log_tail=tail(log, 200)))
         _board_json(bid, row)
+        lost += [(m["id"], att, "prepare failed") for m, att in items]
         return []
     record = json.loads(tj.read_text())
     tids = {}  # one task per kind; the route task keeps the id it had before other kinds existed
@@ -1831,6 +1922,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             except OSError:
                 shutil.rmtree(tmp, ignore_errors=True)
         record_content(bid, tids[kind], phc, task_content(task, kind))
+        store_input_drc(bid, tids[kind], task, kind, venv / "bin" / "python", genv, log)
     # runs on older tasks of equal content count on these (on_task): record what those tasks held
     fill_old_contents(bid, tids, kicad, {m["id"] for m, _ in items}, ws, env, log, steps)
     task_id = tids["route"]
@@ -1855,6 +1947,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             cmds.append(m)
     timeout = max([method_timeout(m, row) for m, _ in todo] + [900])
     k = max(att for _, att in todo) + 1
+    _leave_other_attempts(work, hc, bid, todo, k)
     with Step("run", steps):
         if arms:
             print(f"{bid}: run {', '.join(m['name'] for m, _ in todo if m['recipe']['runner']['type'] != 'command')} "
@@ -1884,16 +1977,14 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                       "-k", str(k), "--timeout", str(method_timeout(m, row)), "--all", "--only", bid,
                                       "--name", f"cmd-{m['id']}", "-j", "1"], log, cenv,
                                 timeout=k * (method_timeout(m, row) + 1800) + 3600)
-    adirs = {}
-    for m, att in todo:
-        rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
-        adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    adirs = {(m["id"], att): _attempt_dir(work, hc, bid, m, att) for m, att in todo}
     # attempts the job's deadline starved (haslambench's attempt.json `starved`: an earlier attempt or group used the
     # job's time) are no draw of the method: no run, no bug; they stay missing and a later job runs them
     starved = {x for x, ad in adirs.items() if (read_json(ad / "attempt.json") or {}).get("starved")}
     for mid, att in sorted(starved):
         print(f"{bid}: {mid[:8]} attempt {att} stopped at the job's deadline before its budget: not stored, runs again",
               flush=True)
+        lost.append((mid, att, "starved by the job's deadline"))
     adirs = {x: ad for x, ad in adirs.items() if x not in starved}
     kept = []
     if STOP:
@@ -1943,6 +2034,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         aj = read_json(adir / "attempt.json")
         if aj is None:
             bugs.add("harness", "attempt_missing", f"haslambench wrote no attempt.json for {m['name']}", log_tail=tail(log, 60))
+            lost.append((mid, att, "no attempt.json"))
             continue
         if m["recipe"]["runner"]["type"] != "reference":
             _run_bugs(rb, m, aj, adir, human_base)
@@ -1958,6 +2050,36 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if name:
             made.append(name)
     return kept + made
+
+
+OTHER_JOB = "other_job"   # attempt.json status of an attempt this job leaves to another (_leave_other_attempts)
+
+
+def _attempt_dir(work, hc, bid, m, att):
+    """Where haslambench writes a method's attempt in a job's work directory."""
+    rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
+    return work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+
+
+def _leave_other_attempts(work, hc, bid, todo, k):
+    """haslambench runs attempts 0..k-1 of every method it is given; this job owns only its own (method, attempt)
+    pairs. Every other attempt below k gets a stand-in attempt.json, which haslambench's resume takes as done, so
+    the job does not run it: a board's attempts are split over jobs that run at the same time, each in its own
+    work directory, and a job for attempt 1 that also ran attempt 0 ran out of its time in attempt 1 (warmhead-
+    traces, 2026-12-17). A stand-in left in an attempt the job owns (a reused work directory) is removed."""
+    own, ms = defaultdict(set), {}
+    for m, att in todo:
+        own[m["id"]].add(att)
+        ms[m["id"]] = m
+    for mid, atts in own.items():
+        for att in range(k):
+            aj = _attempt_dir(work, hc, bid, ms[mid], att) / "attempt.json"
+            if att in atts:
+                if (read_json(aj) or {}).get("status") == OTHER_JOB:
+                    aj.unlink()
+            elif not aj.exists():
+                write_json(aj, dict(adapter=f"m{mid}", kind=ms[mid]["recipe"]["kind"], id=bid, attempt=att,
+                                    status=OTHER_JOB, runtime_s=0.0))
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):
@@ -2285,6 +2407,11 @@ def mfg_of(ed):
     return dict(v["mfg"], evaluator=k)
 
 
+def _json_or_none(x):
+    """A dict as a results.csv cell; None (a score that has no such field) stays None, unlike {}."""
+    return None if x is None else json.dumps(x, sort_keys=True)
+
+
 def run_view(bid, d, r, evs, human_phys=None):
     """One flat row: a run with the given evaluators' results."""
     ed = evals_of(d) if d else {}   # no run dir: a placeholder of exp_rows for an attempt without a run
@@ -2294,7 +2421,8 @@ def run_view(bid, d, r, evs, human_phys=None):
         # clean also needs a legal placement: parts left off the outline are no DRC error, so a probe can
         # route an illegal placement clean (haslambench's joint clean is legal and routed clean, too)
         s = dict(pr, valid=bool(s.get("valid") and pr.get("valid")), legal=s.get("legal"),
-                 clean=bool(pr.get("clean") and s.get("legal")))
+                 clean=bool(pr.get("clean") and s.get("legal")),
+                 placement_errors_beyond_human=s.get("placement_errors_beyond_human"))
     ph = ((ed.get(evs.get("physics")) or {}).get("physics")) or {}
     mfg = mfg_of(ed)
     meta = r.get("adapter_meta") or {}
@@ -2304,6 +2432,10 @@ def run_view(bid, d, r, evs, human_phys=None):
                task_id=r["task_id"], status=r["status"], valid=s.get("valid"), legal=s.get("legal"), clean=s.get("clean"),
                completion=s.get("completion"), start_unconnected=s.get("start_unconnected"), unconnected=s.get("unconnected"),
                errors=s.get("errors"), warnings=s.get("warnings"), errors_by_type=json.dumps(s.get("errors_by_type") or {}, sort_keys=True),
+               errors_inherited=s.get("errors_inherited"),
+               errors_by_type_inherited=_json_or_none(s.get("errors_by_type_inherited")),
+               netless_shorts=s.get("netless_shorts"),
+               placement_errors_beyond_human=_json_or_none(s.get("placement_errors_beyond_human")),
                track_length_mm=s.get("track_length_mm"), vias=s.get("vias"), wl_ratio=s.get("wl_ratio"), via_delta=s.get("via_delta"),
                runtime_s=r.get("runtime_s"), cpu_s=method_cpu_s(r),
                max_rss_mb=(r.get("work") or {}).get("peak_rss_mb") or mu.get("max_rss_mb"),
@@ -2412,18 +2544,17 @@ def cmd_rerun(a):
 
 
 # ------------------------------------------------------------------ experiment reports
-def clean_net_of_input(row, input_drc):
-    """xc, "clean net of the input": valid, nothing unconnected, and no DRC error type above its count in
-    the route task's input (input_drc: the human placement with its copper stripped). The same test
-    restart.py stops on. Report-only; `clean` is unchanged. None when the input's DRC is not known.
-    Fair for route-only methods: a method that moves parts no longer has the input's errors to inherit,
-    so for placing methods (`kind` not route) reports mark it instead of comparing it."""
-    if input_drc is None or input_drc.get("errors_by_type") is None:
+def clean_net_of_input(row):
+    """xc, "clean net of the input": valid, nothing unconnected, and no DRC error but those the task input already
+    has, item by item (the same type between the same items by uuid; haslambench score 16 reports those apart as
+    errors_inherited, and its `errors` are the method's own). A placing method inherits only violations no placement
+    can change (a part's own, locked parts', the board's), so xc compares alike across task kinds. Report-only.
+    None for a score from before score 16: equal counts per type do not say the errors are the input's."""
+    if row.get("errors_inherited") is None:
         return None
     if not row.get("valid") or row.get("unconnected") != 0:
         return False
-    base = input_drc["errors_by_type"]
-    return all(n <= base.get(t, 0) for t, n in json.loads(row.get("errors_by_type") or "{}").items())
+    return not row.get("errors")
 
 
 # bench/src/haslambench/score.py PLACEMENT_ERROR_TYPES (a test keeps them equal): the DRC types that make a placement illegal
@@ -2432,43 +2563,36 @@ PLACEMENT_ERROR_TYPES = ("courtyards_overlap", "copper_edge_clearance", "clearan
                          "npth_inside_courtyard", "pth_inside_courtyard", "shorting_items")
 
 
-def legal_vs_human(row, input_drc):
-    """legal_h, "not worse than the human" (user decision 2026-11-22): for every placement-type DRC error kind
-    (PLACEMENT_ERROR_TYPES), the run has no more errors than the board's human layout has. The human counts are the
-    route task's input DRC (the human placement with its copper stripped), computed once per board when the task is
-    prepared and stored in its task record. On boards whose own human layout breaks the board's rules (courtyards
-    overlapping, header pads within the copper-to-edge clearance), `legal` asks more than the human met; this asks
-    for no more than that. Report-only: `legal` and `clean` are unchanged. None when the human layout's DRC is not
-    known or the run has no score."""
-    if input_drc is None or input_drc.get("errors_by_type") is None or row.get("errors_by_type") is None:
+def legal_vs_human(row):
+    """legal_h, "not worse than the human" (user decision 2026-11-22): valid, and every placement-type DRC error
+    (PLACEMENT_ERROR_TYPES) of the method's own is one the board's human layout has too, item by item (the same type
+    between the same items by uuid: haslambench score 16's placement_errors_beyond_human, against the task's human
+    layout DRC). On boards whose own human layout breaks the board's rules (courtyards overlapping, header pads within
+    the copper-to-edge clearance), `legal` asks more than the human met; this asks for no more than that, and no
+    other error in its place. Report-only: `legal` and `clean` are unchanged. None for a score from before score 16
+    (equal counts per type do not say the errors are the human's) or without a human DRC."""
+    beyond = row.get("placement_errors_beyond_human")
+    if beyond is None:
         return None
     if not row.get("valid"):
         return False
-    base = input_drc["errors_by_type"]
-    errs = json.loads(row.get("errors_by_type") or "{}")
-    return all(errs.get(t, 0) <= base.get(t, 0) for t in PLACEMENT_ERROR_TYPES)
+    return not json.loads(beyond)
 
 
 def fixed_input_placement_errors(e, bid):
-    """Placement-type DRC errors of a board's fixed input ({type: count}; `record.tasks["place-fixed"].input_drc` of the
-    experiment's joint-fixed task, else its place-fixed task): the placed parts a task can never move. Non-empty means
-    the board cannot be `clean` (clean requires legal) for any method. Empty means winnable as far as this check
-    knows, and None that the experiment's task spec has no such task for this board. Report-only."""
+    """The DRC errors of a board's fixed input that keep every method from `clean` ({type: count}; the experiment's
+    joint-fixed task, else its place-fixed task), item by item as haslambench score 16 judges (input-blocking.json,
+    store_input_drc): errors no placement can change (a part's own, locked parts', the board's) that the scorer cannot
+    inherit (an item without a uuid, or a type at the DRC report's cap). Every other error of the input is either
+    inherited or the method's to avoid. Non-empty: no method can be `clean`; empty: winnable as far as this check
+    knows; None: no such task, or its input's DRC record not kept yet (a job that prepares or re-scores the task keeps
+    it). Report-only."""
     for kind in ("joint-fixed", "place-fixed"):
         tid = exp_task_id(e, bid, kind)
-        t = task_meta(bid, tid) if tid else None
-        drc = (((t or {}).get("record") or {}).get("tasks") or {}).get("place-fixed", {}).get("input_drc")
-        if drc is not None and drc.get("errors_by_type") is not None:
-            return {k: n for k, n in drc["errors_by_type"].items() if k in PLACEMENT_ERROR_TYPES}
+        rec = read_json(board_dir(bid) / "tasks" / tid / INPUT_BLOCKING) if tid else None
+        if rec is not None and rec.get("blocking") is not None:
+            return rec["blocking"]
     return None
-
-
-def route_input_drc(e, bid, r=None):
-    """The route task's input DRC a run's xc is measured against: the experiment's route task of the board, else
-    (given run r, when the experiment's task is not in the store) the run's own task if it is a route task.
-    Unknown, None, otherwise, rather than guessed."""
-    t = task_meta(bid, exp_task_id(e, bid, "route") or "") or (task_meta(bid, r["task_id"]) if r and _run_kind(r) == "route" else None)
-    return ((((t or {}).get("record") or {}).get("tasks") or {}).get("route") or {}).get("input_drc")
 
 
 def exp_arms(e):
@@ -2520,7 +2644,6 @@ def _exp_rows(e):
             fails.append(read_json(p))
         killed = [r for p in sorted((bd / "incomplete").glob("*/run.json")) for r in [read_json(p)] if r]
         meta = None
-        route_drc = route_input_drc(e, bid)
         fixed_errors = fixed_input_placement_errors(e, bid)
         human_base = human_drc_baseline(bid, human, exp_task_id(e, bid, "route"), evs["drc"]) if human else dict(types=None, source="none", evaluator=None)
         for (m, label), att in ((x, att) for x in want for att in range(1 if x is want[0] and human else e.get("attempts") or 1)):
@@ -2542,10 +2665,9 @@ def _exp_rows(e):
                         other = [k for k, v in ed.items() if (v or {}).get(field) is not None]
                         use[key] = other[-1] if other else None
                 v = run_view(bid, d, r, use, human_physics(bid, r["task_id"], use))
-            inp = route_drc if route_drc is not None else route_input_drc(e, bid, d and r)
             v.update(method=label, evaluator_drc=use["drc"], evaluator_physics=use["physics"],
                      foreign_evaluator=use["drc"] is not None and use["drc"] != evs["drc"],  # scored, but by another scorer
-                     kind=_run_kind(r), xc=clean_net_of_input(v, inp), legal_h=legal_vs_human(v, inp),
+                     kind=_run_kind(r), xc=clean_net_of_input(v), legal_h=legal_vs_human(v),
                      winnable=None if fixed_errors is None else not fixed_errors)
             brows.append(v)
             if d is None:
@@ -2763,11 +2885,11 @@ def physics_guard_table(rows, base, names, repos):
 
 
 def _xc_cell(rs):
-    """xc share of a method's attempt-0 rows (not counted where the input's DRC is unknown), † for a placing method."""
+    """xc share of a method's attempt-0 rows that have one (scored by score 16 or later)."""
     known = [r.get("xc") for r in rs if r.get("xc") is not None]
     if not known:
         return "—"
-    return _f(_mean([1.0 if x else 0.0 for x in known])) + ("" if all(r.get("kind", "route") == "route" for r in rs) else "†")
+    return _f(_mean([1.0 if x else 0.0 for x in known]))
 
 
 def method_table(rows, names, title):
@@ -2779,7 +2901,7 @@ def method_table(rows, names, title):
     every = rows
     rows = [r for r in rows if r["attempt"] == 0]
     ce, cp = _common(rows, names, "errors"), _common(rows, names, "physics_total")
-    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input; † placing method, not comparable) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
+    out = [f"### {title}", "", "| method | boards (not finished) | ok | cp1 (clean) | xc (clean net of input) | k | cpk (any clean) | completion | not closed | DRC errors / board (boards) | "
            f"DRC errors / board, {len(ce)} common boards | "
            "timeouts | no output | errors | CPU s median / p90 / total h | restarts median / p90 | wall s median | "
            f"physics Σu (boards) | physics Σu, {len(cp)} common boards | Σu vs human (median) | module ratio (median) |",
@@ -2821,7 +2943,7 @@ def _bus_section(rows, name):
 
 
 def winnable_table(rows, names, spec=None):
-    """cp1 on all boards and on the winnable boards (no placement-type DRC error in the fixed input), side by side, with
+    """cp1 on all boards and on the winnable boards (fixed_input_placement_errors empty), side by side, with
     the size of each set. Empty list when no board's fixed input is known. `spec` is only named in the text."""
     rows = [r for r in rows if r["attempt"] == 0]
     flag = {}
@@ -2831,9 +2953,11 @@ def winnable_table(rows, names, spec=None):
         return []
     win, lost, unk = [sorted(b for b, v in flag.items() if v is w) for w in (True, False, None)]
     out = ["### Winnable boards", "",
-           f"Winnable: {len(win)} of {len(flag)} boards. {len(lost)} have a placement-type DRC error in the fixed input of their "
-           f"task (`place-fixed.input_drc`), so no method can be `clean` on them (`clean` needs a legal placement); "
-           f"{len(unk)} have no such task at this experiment's task spec{f' ({spec})' if spec else ''}, so are left out of the winnable set. "
+           f"Winnable: {len(win)} of {len(flag)} boards. {len(lost)} have a DRC error in the fixed input of their task that no "
+           f"placement can change and the scorer cannot inherit (an item without a uuid, or a type at the report's cap; "
+           f"`input-blocking.json`), so no method can be `clean` on them; "
+           f"{len(unk)} have no such task at this experiment's task spec{f' ({spec})' if spec else ''}, or no stored input DRC record yet, "
+           f"so are left out of the winnable set. "
            "The set depends on the task spec (95 boards at spec 8, 100 at specs 9-10, of the 213 merit boards). "
            "Report-only, not a score or a task change.", "",
            "| method | boards | cp1 (all) | winnable boards | cp1 (winnable) | clean on non-winnable |", "|---|---|---|---|---|---|"]
@@ -2855,11 +2979,11 @@ def legal_h_table(rows, names):
     if not any(r.get("legal_h") is not None for r in rows):
         return []
     out = ["### Legal, and not worse than the human layout", "",
-           "legal_h (user decision 2026-11-22): for every placement-type DRC error kind, no more errors than the board's "
-           "human layout has (the route task's input DRC). On boards whose human layout breaks the board's own rules, "
-           "`legal` asks more than the human met. Report-only: `legal` and `clean` are unchanged, and the column is new, "
-           "so baselines show it once their reports are regenerated.", "",
-           "| method | boards | legal | legal_h | boards without a human DRC |", "|---|---|---|---|---|"]
+           "legal_h (user decision 2026-11-22): valid, and every placement-type DRC error of the method's own is one the "
+           "board's human layout has too, item by item (same type between the same items). On boards whose human layout "
+           "breaks the board's own rules, `legal` asks more than the human met. Report-only: `legal` and `clean` are "
+           "unchanged; runs scored before haslambench score 16 have none.", "",
+           "| method | boards | legal | legal_h | boards without legal_h |", "|---|---|---|---|---|"]
     for n in names:
         rs = [r for r in rows if r["method"] == n]
         if not rs:
@@ -3083,7 +3207,7 @@ def cmd_exp_report(a):
                          for k, c in m["code"].items())
         rep.append(f"- **{m['name']}** `{m['id']}` {m.get('version') or ''}: {m['recipe']['runner'].get('adapter') or m['recipe']['runner']['type']}, "
                    f"{json.dumps(m['recipe']['params'])}; {code}")
-    # what the experiment was allowed and who lifted a limit, why (tier_guard, overridden, cmd_sprint's tag check)
+    # what the experiment was allowed and who lifted a limit, why (tier_guard, overridden, cmd_sprint's main check)
     ch, cap, by = e.get("change"), (e.get("cpu_cap") or {}).get("cpu_h"), f"session {e.get('session') or 'none'}, {e.get('created', '?')}"
     meth_h = sum(float(r["cpu_s"] or 0) for r in rows) / 3600
     spent = f"{camp['spent_cpu_h']:.1f}" if camp else "?"
@@ -3091,13 +3215,13 @@ def cmd_exp_report(a):
             f"methods, haslambench's scoring, physics and requeued work; what the CPU cap and the watchdog count), "
             f"{meth_h:.1f} CPU-h of it by the methods' runs (cpu_s in results.csv; the arms' CPU-h columns)."]
     rep += ["", f"Tier {e.get('tier', 'sprint')}; CPU cap {f'{cap:g} CPU-h' if cap else 'none'}."
-            + (f" Change over the tag: {ch['base'][:7]}..{ch['commit'][:7]}, {ch['diffstat']}." if ch else "")]
+            + (f" Change over main: {ch['base'][:7]}..{ch['commit'][:7]}, {ch['diffstat']}." if ch else "")]
     rep += [f"- override {o['what']}{': ' + o['reason'] if o.get('reason') else ''} (session {o.get('session') or 'none'}, {o['when']})"
             for o in e.get("overrides", [])]
     if e.get("over_cap"):
         rep.append(f"- override allow-over-cap for {len(e['over_cap']['boards'])} boards: {e['over_cap']['reason']} ({by})")
-    if (ch or {}).get("off_tag"):
-        rep.append(f"- override allow-off-tag, the commit is not built on the tag: {ch['off_tag']} ({by})")
+    if (ch or {}).get("off_main"):
+        rep.append(f"- override allow-off-main, the commit is not built on main: {ch['off_main']} ({by})")
     foreign = sum(1 for r in rows if r["foreign_evaluator"])
     if foreign:
         rep += ["", f"**Note:** {foreign} runs were scored by a different DRC evaluator than this experiment's (reused runs from "
@@ -3111,10 +3235,9 @@ def cmd_exp_report(a):
             "counts as not clean in every column and is counted in brackets by reason; cp1 = share of boards routed clean "
             "(valid, 0 unconnected, 0 DRC errors) on attempt 0; k = the experiment's attempts; cpk = share of boards with "
             "any clean attempt among k (equal to cp1 when k = 1). A name two methods share is shown with each one's id8. "
-            "xc (clean net of the input) = valid, 0 unconnected, and no DRC error type above its count in the route task's "
-            "input DRC (the human placement, copper stripped): the same test restart.py stops on, report-only, `clean` "
-            "unchanged. It is meant for route-only methods; a placing method (marked †) moves parts, so the input's errors are "
-            "not its to inherit and its xc is not comparable. A method "
+            "xc (clean net of the input) = valid, 0 unconnected, and no DRC error but those the task input already has, "
+            "item by item (same type between the same items; a placing method inherits only violations no placement can "
+            "change); report-only, `clean` unchanged; — for runs scored before haslambench score 16. A method "
             "named *restarts* is wrapped by restart.py, so one of its runs is already the best of its internal restarts "
             "(restarts column): its cp1 is a best-of-N over seeds within one wall budget; completion = "
             "share of initially unconnected items routed (0 for no output or not finished); not closed = boards with "
@@ -3518,6 +3641,7 @@ def cmd_rescore_job(a):
             items = keep
             if not items:
                 continue
+        store_input_drc(bid, scored_on or tid, task, kind, py, dict(env, PATH=f"{py.parent}:{env.get('PATH', '')}"), log)
         key = {r["run"]: HUMAN_REF if _is_reference(r) else r["run"] for _, r in items}  # every human run: one score
         man_p = ws / f"rescore-{phc[:8]}-{kind}.json"
         runs = [f"{r['run']}={d / 'output.kicad_pcb.gz'}:{kind}:0" for d, r in items if not _is_reference(r)]
@@ -3780,23 +3904,23 @@ def main():
             s.add_argument("--no-watchdog", action="store_true", help="do not run the cost watchdog after the report")
             s.add_argument("--intent", metavar="DIR", help="also report external intent evaluations from DIR/<board>/<run>.status.json (tools/research/physics/eval_intent.sh)")
         s.set_defaults(f=f)
-    s = sub.add_parser("sprint", help="a sprint experiment in one command: arms against the tag's stored control")
+    s = sub.add_parser("sprint", help="a sprint experiment in one command: arms of main plus one change against main")
     s.add_argument("name", help="experiment name; its folder must hold a PLAN.md")
-    s.add_argument("--base", choices=sorted(SPRINT_BASES), required=True, help="which control recipe the arm is: bridge | staged")
-    s.add_argument("--commit", required=True, help="pushed commit with the change (the baseline tag plus one change)")
+    s.add_argument("--base", choices=sorted(SPRINT_BASES), required=True, help="which of main's control recipes the arm is: bridge | staged")
+    s.add_argument("--commit", required=True, help="pushed commit with the change (main plus one change)")
     s.add_argument("--set", action="append", metavar="KEY=VALUE", help="haslam setting of every arm (repeatable)")
     s.add_argument("--arm", action="append", metavar="NAME:K=V[,K=V]",
                    help="a named treatment arm with its own settings (repeatable: several arms in one campaign; "
                         "all arms together in one estimate); without it, one arm of --set")
     s.add_argument("--suite", help="one suite: a file in bench/suites/ or bench/suites/mech/ (default: sprint-frontier + "
                                    "sprint-quality)")
-    s.add_argument("--attempts", type=int, help="seeds 0..N-1 (default: all the control stores)")
+    s.add_argument("--attempts", type=int, help="seeds 0..N-1 (default: 0 and 1)")
     s.add_argument("--skip-over-cap", action="store_true",
                    help="leave out the suite's boards whose control runs cost over the per-board limit (recorded)")
     s.add_argument("--allow-over-cap", metavar="REASON", type=reason_arg,
                    help="keep boards over the per-board limit because the question needs them; the reason is recorded")
-    s.add_argument("--allow-off-tag", metavar="REASON", type=reason_arg,
-                   help="run an arm whose --commit is not built on the control's tag; the reason and the diffstat are recorded")
+    s.add_argument("--allow-off-main", metavar="REASON", type=reason_arg,
+                   help="run an arm whose --commit is not built on origin/main; the reason and the diffstat are recorded")
     s.add_argument("--smoke", type=int, metavar="N", help="submit only N cheap boards now; the rest with exp submit later")
     s.add_argument("--param", action="append", metavar="K=V",
                    help="method parameter of every arm over the control's (repeatable; e.g. parallel=8: the queue "
@@ -3804,11 +3928,9 @@ def main():
     s.add_argument("--cpu-cap", type=float, metavar="CPU_H", help="the campaign's CPU-h cap for the cost watchdog (default: none)")
     s.add_argument("--note", help="appended to every arm's method description (e.g. a stage that runs on wall clock)")
     s.add_argument("--fork", metavar="SHA", help="the arm runs this installed Freerouting fork build "
-                   "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the control's; part of the arm's identity")
-    s.add_argument("--control", default="control-w48", help="the tag's stored control experiment")
-    s.add_argument("--control-method", metavar="ID", help="which of the control experiment's methods is the control (default: "
-                   "its first of the base's kind); the BGA baseline: --control hybrid-bga-w47 --control-method <hybrid id> "
-                   "(bench/suites/README.md)")
+                   "($HASLAM_HOME/haslam-freerouting-fork-SHA) instead of the one its commit pins; part of the arm's identity")
+    s.add_argument("--control-method", metavar="ID", help="a stored command method whose recipe, run at main, is the "
+                   "control instead of main's --base recipe; the BGA baseline: the TraceMaker hybrid (bench/suites/README.md)")
     s.add_argument("--dry-run", action="store_true", help="register and create, write the job file, submit nothing")
     s.set_defaults(f=cmd_sprint)
     s = sub.add_parser("job", help="one board (what each queued job runs)")

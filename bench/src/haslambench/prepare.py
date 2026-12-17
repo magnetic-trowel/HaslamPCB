@@ -75,7 +75,7 @@ TASK_KINDS = ("route", "place", "place-fixed")
 #    so each task kept the human plane layout). Kept as given: rule areas and keepouts, copper without a net or
 #    on a net no pad carries (it connects nothing), footprint copper, and antenna radiator copper
 #    (kicad_scripts/antenna_rules.py; never on a ground or supply rail). The human reference keeps
-#    its pours and qualifies only if they pass as added copper (score v16: added zones judged by their filled
+#    its pours and qualifies only if they pass as added copper (score v17: added zones judged by their filled
 #    copper, net copper graphics transplanted as routing). Boards with no net-carrying pour or graphic give the
 #    same task files as under spec 11 (haslamres aliases their runs)
 TASK_SPEC = 12

@@ -193,7 +193,7 @@ ROUTE.update({
     "zone_unknown_net": lambda t: add_items(routed(t), [zone("GND", rect(101, 110, 106, 113), layer="B.Cu")]),
     "zone_no_net": lambda t: add_items(routed(t), [zone(None, rect(101, 110, 106, 113), layer="B.Cu")]),
     "zone_non_copper": lambda t: add_items(routed(t), [zone("N1", rect(101, 110, 106, 113), layer="F.CrtYd")]),
-    # outlines past the board edge, or across the no-pour keepout: legal (score v16), the fill is clipped
+    # outlines past the board edge, or across the no-pour keepout: legal (score v17), the fill is clipped
     "zone_outside": lambda t: add_items(routed(t), [zone("N1", rect(131, 110, 145, 113), layer="B.Cu")]),
     "zone_in_keepout": lambda t: add_items(routed(t), [zone("N1", rect(123, 107.5, 129, 111))]),
     "zone_rule_area": lambda t: add_items(routed(t), [zone("N1", rect(101, 110, 106, 113), layer="B.Cu",
@@ -214,7 +214,7 @@ ROUTE.update({
                                                              zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
     # the human's N2 pour drawn again under a new uuid
     "zone_copy": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu", priority=1)]),
-    # copper graphics (score v16): on a task net they are routing (an N1 polygon over both N1 pads joins them);
+    # copper graphics (score v17): on a task net they are routing (an N1 polygon over both N1 pads joins them);
     # without a net, or on a new net, they are foreign
     "graphic_route": lambda t: add_items(n2_routed(t), [graphic("N1", N1_POLY)]),
     "graphic_no_net": lambda t: add_items(routed(t), [graphic(None, rect(101, 110, 106, 113), layer="B.Cu")]),

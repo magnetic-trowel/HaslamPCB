@@ -242,7 +242,7 @@ def test_pad_zone_connection_is_a_route_edit(rt):
 
 
 def test_overlapping_zones_are_judged_by_their_fill(rt):
-    """Score v16: an N1 zone over an added N2 zone is legal at equal priority (the filler breaks the tie by uuid,
+    """Score v17: an N1 zone over an added N2 zone is legal at equal priority (the filler breaks the tie by uuid,
     the same way on every fill, and knocks the winner out of the other with clearance) and at a higher one. Two
     zones of one net that tie are legal too, and DRC judges them: KiCad reports them as zones_intersect. Under one
     uuid zones are refused: KiCad 10.0.7's filler deadlocks on overlapping zones of different nets tied on
@@ -261,7 +261,7 @@ def test_overlapping_zones_are_judged_by_their_fill(rt):
 
 @pytest.mark.parametrize("mode,check", [("zone_outside", "copper_edge_clearance"), ("zone_in_keepout", "items_not_allowed")])
 def test_zone_is_judged_by_its_fill(rt, mode, check):
-    """Score v16: an added zone's outline may run past the board edge or across a no-pour keepout, as human pours
+    """Score v17: an added zone's outline may run past the board edge or across a no-pour keepout, as human pours
     are drawn: KiCad clips the fill to the outline and knocks the keepout out of it, and DRC checks the refilled
     copper, which here breaks neither rule."""
     root, _ = rt
@@ -271,7 +271,7 @@ def test_zone_is_judged_by_its_fill(rt, mode, check):
 
 
 def test_copper_graphics_on_a_net_are_routing(rt):
-    """Score v16: a filled N1 polygon over both N1 pads routes N1 like a pour (transplanted, counted in
+    """Score v17: a filled N1 polygon over both N1 pads routes N1 like a pour (transplanted, counted in
     connectivity); a copper graphic without a net, or on a net the task does not have, is a foreign change; the
     human's N2 polygon drawn again is a copy."""
     root, _ = rt

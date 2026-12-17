@@ -114,7 +114,7 @@ def test_placement_strip_gives_the_same(tmp_path):
 def test_human_pours_score_on_an_outline_that_does_not_close(tmp_path):
     """Edge.Cuts with a 25 um gap at a corner do not chain into an outline (GetBoardPolygonOutlines fails); KiCad
     fills and checks against the outline it infers, as it did for the human layout that qualified the board. Score
-    v16 judges the human's pours by that fill: none is refused for want of an outline."""
+    v17 judges the human's pours by that fill: none is refused for want of an outline."""
     text = FIXTURE.read_text()
     rect = ('(gr_rect (start 100 100) (end 150 120) (stroke (width 0.1) (type solid)) (fill no) (layer "Edge.Cuts") '
             '(uuid "e0000000-0000-0000-0000-000000000001"))')
