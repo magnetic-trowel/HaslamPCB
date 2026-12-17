@@ -1063,3 +1063,45 @@ def test_constraint_override_is_another_task_and_only_where_the_board_has_one(tm
     changed = haslamres.task_recipe_of(rec, dict(constraint_override=ov), "route", "10.0.7")
     assert "constraint_override" not in plain and changed["constraint_override"] == ov["sha256"]
     assert haslamres.ident(plain) != haslamres.ident(changed)
+
+
+def test_constraint_override_goes_into_every_board_folder_of_a_prepared_task(tmp_path, monkeypatch):
+    """A prepared task (haslambench prepare-dir) holds the rules a method routes under (its input's project) and the
+    ones it is scored under (the reference's): the change set goes into every board folder, the same bytes every
+    time (record_content refuses a task whose content changes), and the original task is not touched."""
+    import shutil
+    import subprocess
+    repo = Path(__file__).resolve().parents[3]
+    sys.path.insert(0, str(repo / "haslam" / "tests"))
+    from test_feasibility import write_board
+    code = tmp_path / "code" / "HaslamPCB@x"
+    (code / "haslam").mkdir(parents=True)
+    (code / "haslam" / "src").symlink_to(repo / "haslam" / "src")
+    (code.with_name(code.name + ".venv-haslam") / "bin").mkdir(parents=True)
+    py = code.with_name(code.name + ".venv-haslam") / "bin" / "python"
+    py.write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')       # this interpreter, with its own site-packages
+    py.chmod(0o755)
+    monkeypatch.setattr(haslamres, "code_dir", lambda c: code)
+    task0 = tmp_path / "w" / "tasks" / "b1"
+    dirs = ["reference", "route/input", "place-fixed/input", "place-fixed/reference", "place-fixed/human-placement"]
+    for d in dirs:
+        (task0 / d).mkdir(parents=True)
+        write_board(task0 / d / "board.kicad_pcb", [("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")])])
+    (task0 / "task.json").write_text("{}")
+    ch = tmp_path / "jlc.json"
+    ch.write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.092, "reason": "test"}]}))
+    ov = dict(name="jlc", path=str(ch), sha256="ab" * 32)
+    outs = []
+    for k in range(2):
+        task = tmp_path / f"copy{k}" / "b1"
+        shutil.copytree(task0, task)
+        rec = haslamres.apply_override(ov, task, "x")
+        assert rec["changes"][0]["edits"] == [["Default.clearance", 0.2, 0.092]]
+        assert [str(d.relative_to(task)) for d in haslamres.override_dirs(task)] == sorted(dirs)
+        outs.append({d: (task / d / "board.kicad_pro").read_bytes() for d in dirs})
+        assert not any((task / d / "haslam-overrides.json").exists() for d in dirs)
+        assert haslamres.apply_override(ov, task, "x") == rec          # once per task
+    assert outs[0] == outs[1]
+    for d in dirs:
+        assert json.loads(outs[0][d])["net_settings"]["classes"][0]["clearance"] == 0.092
+        assert json.loads((task0 / d / "board.kicad_pro").read_text())["net_settings"]["classes"][0]["clearance"] == 0.2

@@ -255,3 +255,15 @@ def test_unknown_rule_change_is_refused(tmp_path):
     b = _blocked_board(tmp_path)
     with pytest.raises(ValueError):
         apply(b, {"changes": [{"rule": "magic", "value": 1}]}, tmp_path / "x")
+
+
+def test_rule_change_on_a_board_without_a_project_writes_one(tmp_path):
+    # a corpus board imported from another tool ships no .kicad_pro (haslambench's prepare writes KiCad's defaults)
+    b = _blocked_board(tmp_path)
+    b.with_suffix(".kicad_pro").unlink()
+    assert check(b, movable="none")["blocked"]          # KiCad's default 0.2 mm clearance
+    res = apply(b, {"changes": [{"rule": "clearance", "value": 0.15}]}, tmp_path / "relaxed")
+    pro = json.loads((tmp_path / "relaxed" / "board.kicad_pro").read_text())
+    assert pro["net_settings"]["classes"][0]["clearance"] == 0.15
+    assert any("no .kicad_pro" in n for n in res["record"]["notes"])
+    assert not check(res["board"], movable="none")["blocked"]

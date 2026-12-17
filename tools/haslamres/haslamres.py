@@ -1062,23 +1062,43 @@ def override_of(e, bid):
     return dict(name=name, path=str(p), sha256=sha256_file(p))
 
 
-def apply_override(ov, src, haslam):
-    """Write the change set `ov` into the job's copy of the board's project files (src: the board folder of
-    symlinks into the corpus, which stays untouched) with haslam.feasibility at the experiment's haslam commit;
-    -> the record of the changes (haslam-overrides.json)."""
+_OVERRIDE = {}   # the job's constraint override (cmd_job): dict(override_of, haslam, changes) once applied
+
+
+def override_dirs(task):
+    """The board folders of a prepared task (haslambench prepare-dir: reference/, route/input/, place-fixed/{input,
+    reference,human-placement}/, ...): every folder holding a board.kicad_pcb. The rules a method routes under are its
+    input's project; the rules it is scored under are the reference's (haslambench installs them into the output), so
+    a rule change goes into all of them."""
+    return sorted(p.parent for p in Path(task).rglob("board.kicad_pcb") if p.parent.name != "roundtrip")
+
+
+def apply_override(ov, task, haslam):
+    """Write the change set `ov` into every board folder of the prepared task `task` (the job's own copy: the corpus
+    and the task cache keep the original) with haslam.feasibility at the experiment's haslam commit; -> the record of
+    the changes (haslam-overrides.json). Once per task (a marker names the change set's sha256)."""
+    task = Path(task)
+    mark = task / f".constraint-override-{ov['sha256'][:16]}"
+    if mark.exists():
+        return read_json(mark)
     kv = code_dir(haslam).with_name(code_dir(haslam).name + ".venv-haslam")
-    tmp = Path(tempfile.mkdtemp(prefix="override-", dir=src.parent))
-    r = subprocess.run([kv / "bin" / "python", "-m", "haslam.feasibility", "apply", src / "board.kicad_pcb", ov["path"],
-                        tmp], cwd=code_dir(haslam) / "haslam", capture_output=True, text=True,
-                       env=dict(os.environ, PYTHONPATH=str(code_dir(haslam) / "haslam" / "src")))
-    if r.returncode != 0:
-        raise SystemExit(f"constraint override {ov['name']}: haslam.feasibility apply failed: {r.stderr[-800:]}")
-    for f in tmp.iterdir():
-        if f.name.startswith("board.") and f.suffix in (".kicad_pro", ".kicad_dru"):
-            (src / f.name).unlink(missing_ok=True)
-            shutil.copy2(f, src / f.name)
-    rec = read_json(tmp / "haslam-overrides.json")
-    shutil.rmtree(tmp, ignore_errors=True)
+    rec = None
+    for d in override_dirs(task):
+        tmp = Path(tempfile.mkdtemp(prefix="override-", dir=task.parent))
+        r = subprocess.run([kv / "bin" / "python", "-m", "haslam.feasibility", "apply", d / "board.kicad_pcb", ov["path"],
+                            tmp], cwd=code_dir(haslam) / "haslam", capture_output=True, text=True,
+                           env=dict(os.environ, PYTHONPATH=str(code_dir(haslam) / "haslam" / "src")))
+        if r.returncode != 0:
+            raise SystemExit(f"constraint override {ov['name']} on {d}: haslam.feasibility apply failed: {r.stderr[-800:]}")
+        for f in tmp.iterdir():
+            # the project files only: a prepared task is byte-identical every time (record_content); the record, with
+            # its times and paths, goes into run.json
+            if f.name in ("board.kicad_pro", "board.kicad_dru"):
+                (d / f.name).unlink(missing_ok=True)
+                shutil.copy2(f, d / f.name)
+        rec = rec or read_json(tmp / "haslam-overrides.json")
+        shutil.rmtree(tmp, ignore_errors=True)
+    write_json(mark, rec or {})
     return rec
 
 
@@ -1564,14 +1584,14 @@ def cmd_job(a):
         if (p.name.startswith("board.") or p.name == "row.json") and not (src / p.name).exists():
             os.symlink(p, src / p.name)
     ov = override_of(e, bid)
+    _OVERRIDE.clear()
     if ov:
-        # the board's rules as the experiment's change set says (the original task stays for comparison: this is
-        # another task id, override_of / task_recipe_of); the change record goes into every run.json
-        rec = apply_override(ov, src, haslam)
-        row = dict(row, constraint_override=dict(ov, changes=(rec or {}).get("changes")))
-        a._override = row["constraint_override"]
-        print(f"{bid}: constraint override {ov['name']} ({ov['sha256'][:12]}): "
-              f"{[c.get('rule') for c in row['constraint_override']['changes'] or []]}", flush=True)
+        # the board's rules as the experiment's change set says, written into the prepared task (_job_group; the
+        # original task stays for comparison: this is another task id, override_of / task_recipe_of); the change
+        # record goes into every run.json
+        _OVERRIDE.update(ov, haslam=haslam)
+        row = dict(row, constraint_override=ov)
+        a._override = _OVERRIDE
     size = board_size_mb(row)
     env = dict(os.environ)
     env.update({k: v for k, v in env_sh().items() if k not in env})
@@ -1823,6 +1843,12 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
     # prepare.INPUT_KIND), which must be asked for even when no place method is in the group
     inputs = sorted({INPUT_KIND.get(k, k) for k in kinds})
     task, rc, to, starved = _prepare(bid, phc, inputs, ws, env, log, steps)
+    if task is not None and _OVERRIDE:
+        rec = apply_override(_OVERRIDE, task, _OVERRIDE["haslam"])
+        _OVERRIDE["changes"] = (rec or {}).get("changes")
+        print(f"{bid}: constraint override {_OVERRIDE['name']} ({_OVERRIDE['sha256'][:12]}) in "
+              f"{[str(d.relative_to(task)) for d in override_dirs(task)]}: "
+              f"{[c.get('rule') for c in _OVERRIDE['changes'] or []]}", flush=True)
     if STOP:
         return []   # killed while preparing: no method ran (haslamq keeps the job's logs)
     task = task or work / "tasks" / bid
@@ -2152,7 +2178,8 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc,
                status=aj.get("status"), error=aj.get("error"), runtime_s=aj.get("runtime_s"), over_time=aj.get("over_time"),
                method_usage=aj.get("method_usage"), adapter_meta=aj.get("adapter_meta"), load_avg=[aj.get("load_avg_start"), aj.get("load_avg_end")],
                job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}),
-               **({"constraint_override": a._override} if getattr(a, "_override", None) else {}))
+               **({"constraint_override": {k: v for k, v in a._override.items() if k != "haslam"}}
+                  if getattr(a, "_override", None) else {}))
     write_json(tmp / "run.json", run)
     _keep_restart_files(art, tmp)
     if not (tmp / "restarts.json").exists():

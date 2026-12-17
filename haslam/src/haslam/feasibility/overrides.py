@@ -139,13 +139,37 @@ def apply(board, spec, outdir, now=None):
     return dict(board=str(out / board.name), record=rec)
 
 
+def project_of(board):
+    """A .kicad_pro (as a dict) holding the design rules the board states (haslam.board.kicad_file's reading: the
+    board file's own setup for a board without a project, KiCad's defaults where it states none), for a board that
+    has no project file: KiCad reads the rules from the project when there is one, so the change goes there."""
+    from haslam.board import kicad_file as K
+    r = K.load(board).rules
+    rules = dict(min_clearance=r.clearance, min_track_width=r.track_min, min_via_diameter=r.via_min,
+                 min_through_hole_diameter=r.via_drill_min, min_via_annular_width=r.annular_min,
+                 min_microvia_diameter=r.microvia_min, min_microvia_drill=r.microvia_drill_min,
+                 min_hole_clearance=r.hole_clearance, min_hole_to_hole=r.hole_to_hole,
+                 min_copper_edge_clearance=r.edge_clearance)
+    classes = []
+    for name, c in (r.netclasses or {}).items():
+        if "," in name:
+            continue     # a composite KiCad derives from its members
+        d = dict(name=name, clearance=c.clearance, track_width=c.track_width, via_diameter=c.via_diameter,
+                 via_drill=c.via_drill, microvia_diameter=c.microvia_diameter, microvia_drill=c.microvia_drill,
+                 diff_pair_width=c.diff_pair_width, diff_pair_gap=c.diff_pair_gap)
+        classes.append({k: v for k, v in d.items() if v is not None})
+    ns = dict(classes=classes)
+    if r.netclass_patterns:
+        ns["netclass_patterns"] = [dict(pattern=p, netclass=c) for p, c in r.netclass_patterns]
+    return dict(board=dict(design_settings=dict(rules=rules)), net_settings=ns, meta=dict(version=3))
+
+
 def apply_in_place(board, spec, record=None, now=None, source=None):
     """Apply `spec` to the project files beside `board` (a copy: never the original) and write the record."""
     board = Path(board)
     pro_p = board.with_suffix(".kicad_pro")
-    if not pro_p.exists():
-        raise FileNotFoundError(f"{pro_p}: no project file to hold the rules (KiCad 6+ projects only)")
-    pro = json.loads(pro_p.read_text())
+    created = not pro_p.exists()
+    pro = project_of(board) if created else json.loads(pro_p.read_text())
     dru_p = board.with_suffix(".kicad_dru")
     dru_lines = []
     done = []
@@ -171,6 +195,9 @@ def apply_in_place(board, spec, record=None, now=None, source=None):
     rec["changes"] = list(rec.get("changes") or []) + done
     if source:
         rec.setdefault("sources", []).append(dict(source, at=stamp))
+    if created:
+        rec.setdefault("notes", []).append("the board had no .kicad_pro: one was written holding the rules haslam "
+                                           "reads from the board (haslam.board.kicad_file), then changed")
     if spec.get("note"):
         rec.setdefault("notes", []).append(spec["note"])
     board.with_name(OVERRIDES).write_text(json.dumps(rec, indent=1) + "\n")
