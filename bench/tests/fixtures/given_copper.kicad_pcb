@@ -22,6 +22,7 @@
 	(net 2 "VCC")
 	(net 3 "Net-(AE1-Pad1)")
 	(net 4 "/RF_OUT")
+	(net 5 "-1")
 	(footprint "RF_Antenna:Chip_Antenna"
 		(layer "F.Cu")
 		(uuid "a0000000-0000-0000-0000-000000000001")
@@ -62,6 +63,8 @@
 	(zone (net 1) (net_name "GND") (locked yes) (layer "F.Cu") (uuid "d0000000-0000-0000-0000-000000000004") (hatch edge 0.5) (connect_pads (clearance 0.2)) (min_thickness 0.2) (fill (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 135 112) (xy 145 112) (xy 145 118) (xy 135 118))))
 	(gr_poly (pts (xy 118 110) (xy 124 110) (xy 124 114) (xy 118 114)) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.Cu") (net 2) (uuid "d0000000-0000-0000-0000-000000000005"))
 	(gr_poly (pts (xy 102 112) (xy 106 112) (xy 106 116) (xy 102 116)) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.Cu") (uuid "b0000000-0000-0000-0000-000000000001"))
+	(zone (net 5) (net_name "-1") (layer "B.Cu") (uuid "b0000000-0000-0000-0000-000000000005") (hatch edge 0.5) (connect_pads (clearance 0.2)) (min_thickness 0.2) (fill (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 102 102) (xy 106 102) (xy 106 106) (xy 102 106))))
+	(gr_poly (pts (xy 112 116) (xy 115 116) (xy 115 118) (xy 112 118)) (stroke (width 0.1) (type solid)) (fill yes) (layer "B.Cu") (net 5) (uuid "b0000000-0000-0000-0000-000000000006"))
 	(gr_text "LOGO" (at 104 118 0) (layer "F.Cu") (uuid "b0000000-0000-0000-0000-000000000002") (effects (font (size 1 1) (thickness 0.15))))
 	(zone (net 0) (net_name "") (layer "F.Cu") (uuid "b0000000-0000-0000-0000-000000000003") (hatch edge 0.5) (connect_pads (clearance 0.2)) (min_thickness 0.2) (fill (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 107 112) (xy 110 112) (xy 110 116) (xy 107 116))))
 	(zone (net 0) (net_name "") (layer "F.Cu") (uuid "b0000000-0000-0000-0000-000000000004") (hatch edge 0.5) (connect_pads (clearance 0.2)) (min_thickness 0.2) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.3) (thermal_bridge_width 0.3)) (polygon (pts (xy 100 102) (xy 108 102) (xy 108 108) (xy 100 108))))

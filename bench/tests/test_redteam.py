@@ -241,18 +241,22 @@ def test_pad_zone_connection_is_a_route_edit(rt):
     assert rebuilt.count("(zone_connect 2)") == 1
 
 
-def test_overlapping_zone_needs_its_own_priority(rt):
-    """Over an added N2 zone, an N1 zone at the same priority is refused (which net wins would rest on a uuid
-    tie-break; KiCad 10.0.7's filler deadlocks on such ties when uuids tie too); at a higher priority it is
-    legal, and two zones of one net may tie (the same copper either way)."""
+def test_overlapping_zones_are_judged_by_their_fill(rt):
+    """Score v16: an N1 zone over an added N2 zone is legal at equal priority (the filler breaks the tie by uuid,
+    the same way on every fill, and knocks the winner out of the other with clearance) and at a higher one. Two
+    zones of one net that tie are legal too, and DRC judges them: KiCad reports them as zones_intersect. Under one
+    uuid zones are refused: KiCad 10.0.7's filler deadlocks on overlapping zones of different nets tied on
+    priority and uuid, and the refused zones never reach DRC."""
     root, _ = rt
     s = cheat(root, "zone_overlap_tie")[0]["score"]
+    assert s["valid"] and s["clean"] and s["zones_added"] == 2, s
+    s = cheat(root, "zone_overlap_tie_uuid")[0]["score"]
     assert not s["valid"] and s["integrity"]["zones"] is False, s
-    assert all("equal priority" in z["reasons"][0] for z in s["zone_problems"]), s
+    assert all("duplicate uuid" in z["reasons"][0] for z in s["zone_problems"]), s
     s = cheat(root, "zone_overlap_priority")[0]["score"]
     assert s["valid"] and s["clean"] and s["zones_added"] == 2, s
     s = cheat(root, "zone_overlap_same_net")[0]["score"]
-    assert s["valid"] and s["clean"] and s["zones_added"] == 2, s
+    assert s["valid"] and s["zones_added"] == 2 and s["errors_by_type"] == {"zones_intersect": 1}, s
 
 
 @pytest.mark.parametrize("mode,check", [("zone_outside", "copper_edge_clearance"), ("zone_in_keepout", "items_not_allowed")])
@@ -345,7 +349,7 @@ def test_joint_tasks_may_add_zones(rt, kind):
     ("zone_no_net", "zones", "no net"),
     ("zone_non_copper", "zones", "copper layers"),
     ("zone_rule_area", "zones", "rule area"),
-    ("zone_overlap_tie", "zones", "equal priority"),
+    ("zone_overlap_tie_uuid", "zones", "duplicate uuid"),
 ])
 def test_illegal_zones_are_invalid_in_joint_tasks(rt, kind, mode, broken, reason):
     root, _ = rt

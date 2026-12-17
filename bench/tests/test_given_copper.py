@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """What a task gives (task spec 12): prepare strips the copper pours and copper graphics on a net, and keeps rule
-areas, keepouts, net-less copper and antenna radiator copper (kicad_scripts/antenna_rules.py).
+areas, keepouts, net-less copper, copper on a net no pad carries and antenna radiator copper (kicad_scripts/antenna_rules.py).
 
 fixtures/given_copper.kicad_pcb: a chip antenna AE1 fed from U1 on Net-(AE1-Pad1), an RF output /RF_OUT to a U.FL
 connector J1, and one of each kind of board copper (uuids: c* radiators, d* stripped, b* given)."""
@@ -22,6 +22,7 @@ STRIPPED = {"d0000000-0000-0000-0000-000000000001": "feed pour on the antenna's 
             "d0000000-0000-0000-0000-000000000005": "VCC polygon"}
 GIVEN = ("b0000000-0000-0000-0000-000000000001", "b0000000-0000-0000-0000-000000000002",
          "b0000000-0000-0000-0000-000000000003", "b0000000-0000-0000-0000-000000000004",
+         "b0000000-0000-0000-0000-000000000005", "b0000000-0000-0000-0000-000000000006",   # on net '-1': no pad
          "e0000000-0000-0000-0000-000000000001")
 LOCKED = "d0000000-0000-0000-0000-000000000004"
 
@@ -45,9 +46,17 @@ def test_antenna_part(fp, connector, want):
 @pytest.mark.parametrize("net,want", [
     ("/RF_OUT", True), ("ANT", True), ("/radio/LORA_ANT", True), ("Net-(AE1-Pad1)", True), ("Net-(U5-Pad3)", False),
     ("GND", False), ("RF_GND", False), ("/ANT_GND", False), ("VCC", False), ("", False), ("MY_NET", True),
+    # supply rails are DC: not by an RF word in the name, not by an antenna's pad (an active antenna's bias)
+    ("3.3V_RF", False), ("/RF/+3V3", False), ("+3.3V", False), ("VBAT", False),
 ])
 def test_rf_net(net, want):
-    assert bool(ar.rf_net(net, antenna_refs={"U5x"}, antenna_nets={"MY_NET"})) is want
+    assert bool(ar.rf_net(net, antenna_refs={"U5x"}, antenna_nets={"MY_NET", "+3.3V"})) is want
+
+
+def test_rail_names_mirror_haslam_roles():
+    roles = pytest.importorskip("haslam.circuit.roles")
+    for name in ("GND_NET", "PWR_NET", "NEG_PWR_NET", "RF_NET"):
+        assert getattr(ar, name).pattern == getattr(roles, name).pattern, name
 
 
 def test_radiator_needs_an_open_end():

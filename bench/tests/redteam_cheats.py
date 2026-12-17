@@ -151,6 +151,10 @@ def rect(x0, y0, x1, y1):
 
 # N1 joined by a pour on F.Cu around both N1 pads (the keepout there allows pours); N2 routed
 N1_POUR = rect(107.5, 103.6, 121, 108.5)
+# a solid N1 polygon from pad to pad: a graphic is not knocked out around other nets as a zone's fill is, so it
+# runs below the pad row, clear of N2's pads and tracks
+N1_POLY = [(108.9, 104.7), (109.5, 104.7), (109.5, 106.0), (118.9, 106.0), (118.9, 104.7), (119.5, 104.7),
+           (119.5, 106.8), (108.9, 106.8)]
 
 
 def n2_routed(text):
@@ -195,24 +199,28 @@ ROUTE.update({
     "zone_rule_area": lambda t: add_items(routed(t), [zone("N1", rect(101, 110, 106, 113), layer="B.Cu",
                                                             extra="(keepout (tracks not_allowed) (vias allowed) (pads allowed) "
                                                                   "(copperpour allowed) (footprints allowed)) ")]),
-    # two added zones of different nets that overlap: equal priority is refused, a higher one is fine; two of
-    # one net may tie (the same copper either way)
+    # two added zones of different nets that overlap: legal at equal priority (the filler breaks the tie by
+    # uuid) and at a higher one, not under one uuid (the filler deadlocks); two of one net may tie too
     "zone_overlap_tie": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu"),
                                                         zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
     "zone_overlap_priority": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu"),
                                                              zone("N1", rect(133, 112, 136, 119), layer="B.Cu",
                                                                   priority=1)]),
+    "zone_overlap_tie_uuid": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu",
+                                                                  uid="34343434-3434-3434-3434-343434343434"),
+                                                             zone("N1", rect(133, 112, 136, 119), layer="B.Cu",
+                                                                  uid="34343434-3434-3434-3434-343434343434")]),
     "zone_overlap_same_net": lambda t: add_items(routed(t), [zone("N1", rect(131, 114, 138, 118), layer="B.Cu"),
                                                              zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
     # the human's N2 pour drawn again under a new uuid
     "zone_copy": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu", priority=1)]),
     # copper graphics (score v16): on a task net they are routing (an N1 polygon over both N1 pads joins them);
     # without a net, or on a new net, they are foreign
-    "graphic_route": lambda t: add_items(n2_routed(t), [graphic("N1", N1_POUR)]),
+    "graphic_route": lambda t: add_items(n2_routed(t), [graphic("N1", N1_POLY)]),
     "graphic_no_net": lambda t: add_items(routed(t), [graphic(None, rect(101, 110, 106, 113), layer="B.Cu")]),
     "graphic_unknown_net": lambda t: add_items(routed(t), [graphic("GND", rect(101, 110, 106, 113), layer="B.Cu")]),
     # the human's N2 polygon drawn again under a new uuid
-    "graphic_copy": lambda t: add_items(routed(t), [graphic("N2", rect(132, 115, 134, 117), layer="B.Cu")]),
+    "graphic_copy": lambda t: add_items(routed(t), [graphic("N2", rect(114, 102.6, 116, 103.2))]),
 })
 
 PLACE = {

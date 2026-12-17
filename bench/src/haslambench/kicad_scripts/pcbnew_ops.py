@@ -308,10 +308,13 @@ def _given_copper(board, keep_locked=False):
     """Split the board-level copper that is not routing into what a task gives and what it strips (task
     spec 12). Returns (items to remove, report).
 
-    Stripped: copper zones on a net (pours, planes) and copper graphics on a net (polygons and lines drawn as
-    power copper), unless they are an antenna's radiator (antenna_rules.radiator: tuned geometry, given) or,
-    with keep_locked, locked. Given and kept: rule areas and keepouts, copper zones and graphics without a net
-    (logos, copper text, floating marks), and everything inside footprints. Teardrops go with the routing
+    Stripped: copper zones on a circuit net (pours, planes) and copper graphics on one (polygons and lines
+    drawn as power copper), unless they are an antenna's radiator (antenna_rules.radiator: tuned geometry,
+    given) or, with keep_locked, locked. A circuit net is one that some pad carries. Given and kept: rule areas
+    and keepouts, copper zones and graphics without a net or on a net no pad carries (logos, copper text,
+    floating marks; importers name such copper's net after the source's: '-1' from a PADS board, Net_215), and
+    everything inside footprints. Copper on a pad-less net connects nothing, so no method could rebuild it
+    from the circuit, and the scorer could not take it back as routing (no task net). Teardrops go with the routing
     (_strip_routing)."""
     ar, mr = _antenna_rules()
     ant_refs, ant_nets = set(), set()
@@ -321,12 +324,13 @@ def _given_copper(board, keep_locked=False):
             ant_refs.add(row["ref"])
             ant_nets.update(row["nets"])
     pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    pad_nets = {p.GetNetCode() for p in pads}
     err = board.GetDesignSettings().m_MaxError
     zones = [z for z in _zones(board) if not z.GetIsRuleArea() and not z.IsTeardropArea()]
     remove, kept, counts = [], [], dict(zones=0, graphics=0)
     for kind, items in (("zones", zones), ("graphics", _copper_shapes(board))):
         for it in items:
-            if it.GetNetCode() <= 0 or (keep_locked and it.IsLocked()):
+            if it.GetNetCode() <= 0 or it.GetNetCode() not in pad_nets or (keep_locked and it.IsLocked()):
                 continue
             net = it.GetNetname()
             why = ar.rf_net(net, ant_refs, ant_nets) and ar.radiator(net, _pads_joined(it, pads, err), ant_refs, ant_nets)
@@ -874,7 +878,6 @@ def _net_names(board):
 
 # --- Zones a route method adds (transplant-routing --zones; score v10) ---
 OUTLINE_TOL_NM = 10000  # board outline grown by 10 um: its arcs are polygonized to ~5 um
-AREA_TOL_NM2 = 1e8  # 100 um^2: overlaps smaller than this are rounding, not copper
 ZONE_COPY_IOU = 0.8  # an added zone this close to a human zone (same net and layer) is a copy
 
 
@@ -927,18 +930,23 @@ def _added_zones(out, board, ref, nets):
 
     Added = not a teardrop and a uuid no input zone has. Each must be a copper zone (no rule
     area) on the board's enabled copper layers, on a net the task has (named; no net-less
-    zones), on a board with an outline, and, where it overlaps a zone of another net on a shared
-    layer, at a strictly different priority (which net's copper wins must be the designer's
-    choice, not a uuid tie-break; KiCad 10.0.7's filler deadlocks on overlapping zones of
-    different nets that tie on priority and uuid). Zone uuids must be unique. Input zones that
-    are missing or changed are reported by _foreign.
+    zones), on a board with an outline, with a uuid of its own. Input zones that are missing or
+    changed are reported by _foreign.
 
     Judged by the copper the zone fills, not by its outline (score v16): KiCad's filler clips
-    the fill to the board outline (less the edge clearance) and knocks out every rule area that
-    forbids pours, and DRC checks the refilled copper (copper_edge_clearance, items_not_allowed),
-    so an outline drawn past the board edge or across a keepout makes the same copper as one cut
-    around them. Same-net zones that overlap at equal priority fill the same copper in either
-    order. Human pours are drawn both ways (task spec 12 hands them to the scorer as added zones).
+    the fill to the board outline (less the edge clearance), knocks out every rule area that
+    forbids pours, and where zones of different nets overlap it fills the higher priority first
+    and knocks it out of the other (clearance included); at equal priority the zone uuid breaks
+    the tie, the same way on every fill. DRC checks the refilled copper (copper_edge_clearance,
+    items_not_allowed, clearance, unconnected), so an outline drawn past the board edge, across a
+    keepout or over another net's zone makes the copper it fills and is judged by that. Human
+    pours are drawn all these ways (task spec 12 hands them to the scorer as added zones).
+
+    Unique uuids are what keeps the fill well defined: KiCad 10.0.7's filler waits for the
+    higher-priority zone of an overlapping pair to be filled first, and two zones of different
+    nets that tie on priority and on uuid each wait for the other, so ZONE_FILLER::Fill (and
+    kicad-cli DRC --refill-zones) polls forever. A zone that repeats a uuid is refused here and
+    never reaches the rebuilt board.
 
     copy: added zones whose outline matches a human zone on the same net and a shared layer
     (IoU >= ZONE_COPY_IOU)."""
@@ -953,7 +961,6 @@ def _added_zones(out, board, ref, nets):
         return [], problems, None
     enabled = board.GetEnabledLayers()
     outline = _outer_outline(board)
-    others = [z for z in out_zones if not z.GetIsRuleArea()]
     accepted = []
     for z in added:
         u = z.m_Uuid.AsString()
@@ -970,14 +977,8 @@ def _added_zones(out, board, ref, nets):
             why.append("no net")
         elif name not in nets:
             why.append(f"net {name!r} not in the task")
-        if not why:
-            if outline is None:
-                why.append("board has no outline")
-            for w in others:
-                if (w is not z and w.GetNetname() != name and _share_layer(z, w)
-                        and w.GetAssignedPriority() == z.GetAssignedPriority() and _overlap(z, w) > AREA_TOL_NM2):
-                    why.append(f"overlaps zone {w.m_Uuid.AsString()} of net {w.GetNetname()!r} at equal priority")
-                    break
+        if not why and outline is None:
+            why.append("board has no outline")
         if why:
             problems.append(dict(uuid=u, net=name, reasons=why))
         else:

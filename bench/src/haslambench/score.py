@@ -37,12 +37,11 @@ Integrity (`zones`; any violation makes the result invalid and is listed in zone
   - on a board with an outline. The zone is judged by the copper it fills, not by its outline
     (v16): KiCad clips the fill to the board outline less the edge clearance and knocks out every
     rule area that forbids pours, and DRC checks the refilled copper (copper_edge_clearance,
-    items_not_allowed, clearance, width), so an outline past the edge or across a keepout is legal;
-  - where it overlaps a zone of another net on a shared layer, a strictly different priority, so
-    which net wins never rests on a uuid tie-break (KiCad 10.0.7's filler deadlocks on overlapping
-    zones of different nets that tie on priority and uuid); same-net overlaps fill the same copper
-    either way;
-  - a uuid no other zone has.
+    items_not_allowed, clearance, width, zones_intersect), so an outline past the edge, across a
+    keepout or over another zone at equal priority is legal (the filler breaks priority ties by
+    uuid, the same way on every fill, and knocks the winner out of the other net's zone);
+  - a uuid no other zone has (KiCad 10.0.7's filler deadlocks on overlapping zones of different
+    nets that tie on priority and uuid).
 Added copper graphics (v16; pcbnew_ops._added_graphics): board-level shapes on an enabled copper
 layer on a task net are routing, transplanted like tracks; one without a net, or on a new net or
 another layer, stays a foreign change.
@@ -85,8 +84,8 @@ from .boardfiles import board_path, install_rules, unconnected_ignored
 # 15: a footprint is named by its ref only where one footprint holds that ref: a violation among parts
 #     that share one (REF**, logos, copied mounting holes) is judged (13 let them stack for free)
 # 16: added zones are judged by their filled copper (an outline past the board edge or across a no-pour
-#     keepout is legal: the fill is clipped and knocked out, DRC checks it; same-net overlaps at equal priority
-#     are legal), and copper graphics on a task net are routing (transplanted). With task spec 12 the human
+#     keepout is legal: the fill is clipped and knocked out, DRC checks it; overlapping zones at equal priority
+#     are legal: the filler breaks the tie by uuid, which must be unique), and copper graphics on a task net are routing (transplanted). With task spec 12 the human
 #     reference's pours and power polygons are added copper, and qualify the board only if they pass
 SCORE_VERSION = 16
 # KiCad 10's DRC report stops listing unconnected items at 499 and other violations at 199
