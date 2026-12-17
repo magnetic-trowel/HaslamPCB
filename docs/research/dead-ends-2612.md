@@ -6,7 +6,7 @@ Lines tried and dropped in December 2026: what was tried, the evidence, why each
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
 Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate,
-neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes
+neck_rewiden, neck_corridor_um, patch 0001, nd_corridor_end, rcw2-broad, last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes, rule fold, rule conditions, constraints.plan, kicad_dru
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -118,3 +118,29 @@ router current-width change (supply and return current laid at the neck width).
 - **Code:** tag `dead-end/router-rewiden-0001` in this repo (164a1aff: the bridge settings on the fix; the rcw2-broad
   arm ran its earlier rebase d77ccb39) and in the fork (a95dbb331: patch 0001 on the need-width retry). Host-only:
   `~/haslam-baselines/experiments/rcw2-broad/` (PLAN.md, pairs.py, an_rail.py), `rcw2-thk/`.
+
+## 4. Rule conditions folded per item, cached on the board
+
+**Correct but too costly (replaced)**; 2026-12-17, during the fix of the bridge's 7 h stall in `constraints.plan`.
+
+- **Tried:** `haslam.route.rules` evaluated a pair's rule conditions in full for every rule; on a board with a
+  thousand net-by-net custom rules (`(A.NetName == 'x' && (B.NetName == 'y' || ...)) || ...`) the class-pair loop of
+  `constraints.plan` took hours. The fold evaluated a condition's reads of item A once per item (`_fold`: properties
+  other than Layer, item-local functions with constant arguments), folded the residual again per item B, cached both on
+  the board keyed by a frozen copy of the item, and walked only the rules whose fold was not constant false.
+- **Evidence:** liion-balancer-4l (1454 rules, 1082 with conditions), the elastic bridge's saved input. Results exact:
+  0 mismatches in 1,731,200 condition checks against the whole-condition evaluation. Cost: `constraints.plan` 4664 s
+  (first version, one cache entry per rule and item) and 3268 s (second, per-item list of live rules), peak 30.2 and
+  29.6 GB, against main's 0.3-0.4 GB (main itself did not finish in 80 min). A profile of 3000 `pair_clearances`
+  calls: 278M recursive `_fold` calls (1083 s of 1161 s), 2606 distinct items, 1.1M live entries, 2.9M B-folds.
+- **Why it stopped:** items differ by width, layer and kind, which no net-by-net condition reads, so a cache keyed by
+  the item re-folds all 1082 conditions for thousands of items, and the B-side cache grows with residuals x items.
+  Replaced by guard-indexed rules (`rules._guard`): each condition's necessary facts (a net name or net class equal to
+  a literal, `hasNetclass` / `hasExactNetclass` of one) index the rule, and a resolution walks only the unguarded rules
+  and those an item's facts name (a net class's implicit rules by the class), with the whole condition as before,
+  and each condition's value is memoized on what it reads (`rules._cond_memo`). Same board: 278 s, 0.43 GB, 0
+  mismatches in 30k resolutions against walking and evaluating every rule.
+- **Reopen if:** conditions with no such facts (layer, geometry or width tests over many rules) become the cost; a
+  fold keyed by the properties a condition actually reads (not the whole item) would then be the next step.
+- **Code:** tag `dead-end/rule-fold-cache` 3cb38374 (rules.py `_fold`, `_live`, the per-item caches, and the
+  equivalence test). Host-only: the `bridge-diag` scratch folder (steps2.py, prof.py and their logs).
