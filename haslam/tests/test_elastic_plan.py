@@ -580,8 +580,8 @@ def test_warm_start_searches_a_band_again_only_for_a_reason_and_keeps_none_hurt(
         bad = [r for r in got if not (r["unthreaded"] or _worse(r) or r["cross"] > 0)]
         if bad:
             no_reason[case] = bad
-        # a hurt band the planner searched and could not improve keeps its old route (the loop gets the gap)
-        looked = {r["band"] for r in got}
+        # a hurt band the planner searched for it and could not improve keeps its old route (the loop gets the gap)
+        looked = {r["band"] for r in got if "hurt" in r}
         bad = [r for r in warm["carried"] if r["band"] not in looked and _worse(r)]
         if bad:
             hurt[case] = bad
