@@ -43,6 +43,9 @@ def test_inner_plane_layers():
     assert R.inner_plane_layers(cu6) == ["In1.Cu", "In4.Cu"]      # stripline layers between stay for routing
     assert R.inner_plane_layers(cu4, "one", {"F.Cu": 10, "B.Cu": 50}) == ["In2.Cu"]
     assert R.inner_plane_layers(cu4, "off") == []
+    # gnd-pwr: the reference next to the outer layer with the most pads first, the rail plane on the other one
+    assert R.inner_plane_layers(cu4, "gnd-pwr", {"F.Cu": 10, "B.Cu": 50}) == ["In2.Cu", "In1.Cu"]
+    assert R.inner_plane_layers(cu6, "gnd-pwr", {"F.Cu": 50, "B.Cu": 10}) == ["In1.Cu", "In4.Cu"]
 
 
 def test_copper_order_without_a_stackup():

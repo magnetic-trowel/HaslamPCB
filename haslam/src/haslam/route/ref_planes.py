@@ -68,7 +68,8 @@ BELOV_K = 0.5275             # wire-medium constant of Belov's cut-off (fields-s
 
 DEFAULTS = dict(
     inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
-                             # an outer layer), "one" (only the one next to the outer layer with the most pads), "off"
+                             # an outer layer), "one" (only the one next to the outer layer with the most pads),
+                             # "gnd-pwr" (that one the reference, the other adjacent one the most loaded rail), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
     stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
@@ -116,10 +117,53 @@ def inner_plane_layers(cu, mode="adjacent", pads_per_layer=None):
     if mode == "off" or len(cu) < 4:
         return []
     top, bot = cu[1], cu[-2]
-    if mode == "one":
+    if mode in ("one", "gnd-pwr"):
         pp = pads_per_layer or {}
-        return [top if pp.get(cu[0], 0) >= pp.get(cu[-1], 0) else bot]
+        first = top if pp.get(cu[0], 0) >= pp.get(cu[-1], 0) else bot
+        if mode == "one":
+            return [first]
+        return list(dict.fromkeys([first, bot if first == top else top]))
     return list(dict.fromkeys([top, bot]))
+
+
+def plane_rail(path, board, brief):
+    """(net, amps, why) of the rail a power plane carries: the rail (haslam.route.power_copper.classify, switch nodes
+    excluded) with the most load current: stated and rated currents (operating facts, the design's loads), else the
+    evaluator's DC plan, which estimates each load from its part (haslam.excite.dc.planned_injections; "assumed" where
+    a load rests on a class prior), the same currents power_copper sizes copper by. (None, 0, why) without rails or
+    without any current."""
+    from .power_copper import classify, design_currents, _operating
+    power, ground, _sw, _v = classify(brief, board.nets)
+    if not power:
+        return None, 0.0, "the brief names no rail"
+    nets_of, net_of = {}, {}
+    for f in board.footprints:
+        nets_of.setdefault(f.ref, set()).update(p.net for p in f.pads if p.net)
+        for p in f.pads:
+            if p.net:
+                net_of[f"{f.ref}.{p.number}"] = p.net
+    op = _operating(path)
+    amps = {n: a for n, a in design_currents(path, op, nets_of, power, ground).items() if n in power and a > 0}
+    why = "stated or rated load current"
+    if not amps:
+        from haslam.excite import dc as DC
+        from haslam.excite.beliefs import board_facts
+        src = {}
+        try:
+            inj = DC.planned_injections(board, board_facts(op, str(path)), sources=src, per_net=True) or {}
+        except Exception as e:      # noqa: BLE001 - no plan: no rail plane, never a failed pass
+            return None, 0.0, f"no DC plan ({type(e).__name__}: {e})"
+        known = True
+        for tok, a in inj.items():
+            n = net_of.get(tok)
+            if n in power and a > 0:
+                amps[n] = amps.get(n, 0.0) + float(a)
+                known = known and (src.get(tok) or {"intent"}) <= {"intent", "part_table"}
+        why = "DC plan load current" + ("" if known else " (assumed: class priors of the parts)")
+    if not amps:
+        return None, 0.0, "no rail carries a known or planned load"
+    n = max(amps, key=lambda k: (amps[k], k))
+    return n, amps[n], f"the rail with the most {why}"
 
 
 def belov_fp(a_mm, r_mm, er):
@@ -284,18 +328,30 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
                 pads[l] = pads.get(l, 0) + 1
     zoned = {l for z in board.zones or [] if z.net for l in (z.layers or [])}
     chunks = []
-    for layer in inner_plane_layers(cu, str(o.get("inner")), pads):
+    mode = str(o.get("inner"))
+    free = [l for l in inner_plane_layers(cu, mode, pads) if l not in zoned]
+    for layer in inner_plane_layers(cu, mode, pads):
         if layer in zoned:
             rep["skipped"][layer] = "the layer already has copper zones"
-            continue
-        prm = zone_params(board, net, layer, hand=False)
-        polys = pour_regions(board, layer, net, prm["clearance"])
+    want = [(l, net) for l in free]
+    if mode == "gnd-pwr" and len(free) == 2:
+        rail, amps, rwhy = plane_rail(input_path, board, brief)
+        rep["rail"] = dict(net=rail, amps=amps, why=rwhy)
+        if rail is not None:
+            want[1] = (free[1], rail)
+    elif mode == "gnd-pwr":
+        want = want[:1]
+    for layer, n in want:
+        prm = zone_params(board, n, layer, hand=False)
+        polys = pour_regions(board, layer, n, prm["clearance"])
         if not polys:
             rep["skipped"][layer] = "no outline to pour"
             continue
-        chunks += [s for _u, s in zone_chunks(net, layer, polys, prm)]
+        chunks += [s for _u, s in zone_chunks(n, layer, polys, prm)]
         rep["layers"].append(layer)
-        rep["params"] = prm
+        rep.setdefault("nets", {})[layer] = n
+        if n == net:
+            rep["params"] = prm
     if not chunks:
         return rep
     staged = W.stage(input_path, Path(workdir), "board")
@@ -303,7 +359,9 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     W.require_kicad10(text, staged)
     staged.write_text(W._insert(text, chunks), encoding="utf-8")
     rep["board"] = str(staged)
-    log(f"[ref-planes] {net} planes on {', '.join(rep['layers'])} before routing ({why})")
+    log(f"[ref-planes] planes before routing: {', '.join(f'{rep['nets'][l]} on {l}' for l in rep['layers'])} ({why}"
+        + (f"; rail {rep['rail']['net']}: {rep['rail']['why']}, {rep['rail']['amps']:.3g} A" if rep.get("rail") else "")
+        + ")")
     return rep
 
 
