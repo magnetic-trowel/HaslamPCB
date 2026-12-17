@@ -33,9 +33,9 @@ diagnosis alone on any routed board.
 `lastmile` is the post-route stage alone (bridge.last_mile_only): BOARD, routed from the task
 INPUT, gets the last mile with INPUT's rules; OUTPUT is BOARD or a round KiCad's DRC finds better.
 
-`route` ends with stage 7, finish (haslam.route.finish), when time is left (on by default; --no-finish
-turns it off). Routing gets its time first: finish runs on what the repair rounds and the last mile
-leave, and a `finish_part_skipped` hazard says when that was too little. In a restart portfolio's
+`route` ends with stage 7, finish (haslam.route.finish; on by default, --no-finish turns it off), in a
+budget of its own (finish.need) on top of --time: the run may take --time plus that. Routing gives
+part of --time up only where the run's hard deadline cannot hold both. In a restart portfolio's
 attempts (HASLAM_FINISH_KEPT=1, set by tools/haslamres/restart.py --finish and haslam.route.portfolio) it is
 deferred: the wrapper finishes the board it keeps, once.
 

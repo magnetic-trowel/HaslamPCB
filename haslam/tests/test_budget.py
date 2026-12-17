@@ -163,3 +163,22 @@ def test_an_evaluation_charges_its_field_work_and_the_same_on_a_second_run(tmp_p
     for kd in ("em_kernel", "em_factor", "em_iter", "em_paint"):
         assert a.get(kd, 0) > 0, (kd, a)
     assert a == b
+
+
+def test_room_is_the_sooner_of_the_hard_deadline_and_the_work_ceiling(monkeypatch):
+    monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+    try:
+        budget.set_mode("time")
+        assert budget.room() == float("inf")
+        budget.set_ceiling(100.0)                    # hard: 5 x the budget; time mode has no ceiling of its own
+        assert 499.0 < budget.room() <= 500.0
+        budget.set_mode("work")
+        budget.set_ceiling(100.0)                    # work mode: the 4 x ceiling comes first
+        assert 399.0 < budget.room() <= 400.0
+        monkeypatch.setenv("HASLAM_DEADLINE", f"{time.time() + 50:.0f}")
+        budget.set_mode("work")
+        budget.set_ceiling(100.0)
+        assert budget.room() <= 51.0
+    finally:
+        monkeypatch.delenv("HASLAM_DEADLINE", raising=False)
+        budget.set_mode("time")

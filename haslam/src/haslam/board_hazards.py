@@ -622,6 +622,26 @@ def return_path_hazards(board, brief=None, deadline=None):
                 dict(error=f"{type(e).__name__}: {e}"[:200]))
 
 
+def recheck_need(output):
+    """Seconds of budget the recheck needs: one KiCad DRC of `output` (haslam.route.drc.need_s) and the 5 s the
+    recheck keeps for itself, at least MIN_RECHECK_S."""
+    from haslam.route import drc as kdrc
+    try:
+        return max(MIN_RECHECK_S, kdrc.need_s(output)) + 5.0
+    except OSError:
+        return MIN_RECHECK_S + 5.0
+
+
+def own_left(deadline, need):
+    """Seconds a closing check may use: what the run's `deadline` (a haslam.budget.now() value) leaves, or its own
+    `need` when that is more and the run's wall limits (haslam.budget.room) hold it, so a run whose stages used its
+    time is still checked instead of the check getting only what they left."""
+    left = budget.clock().left(deadline)
+    if left < need and budget.room() >= need:
+        return float(need)
+    return left
+
+
 # kinds of output: what the recheck leaves out. A placement is not routed: its opens and the
 # stubs of moved parts are the router's job, not a hazard of the placement.
 SKIP_BY_KIND = dict(place=("unconnected_items", "track_dangling", "via_dangling"))
@@ -675,7 +695,7 @@ def finish(report, output=None, project_board=None, kind="route", mode="auto", d
         elif not Path(output).exists():
             meta["skipped"] = "no output board"
         else:
-            left = None if deadline is None else budget.clock().left(deadline)
+            left = None if deadline is None else own_left(deadline, recheck_need(output))
             if left is not None and left < MIN_RECHECK_S and mode != "on":
                 meta["skipped"] = f"time ({left:.0f} s left)"
                 hidden = {k: v for k, v in downgraded(project_severities(project_board)).items()

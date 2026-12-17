@@ -23,6 +23,7 @@ The output is written as soon as a routed board exists and replaced only by bett
 so a run that is killed still leaves its best board. Returns a JSON-able report.
 """
 from haslam import settings as _settings
+from haslam import budget as _budget
 from haslam.budget import now as clock_now
 import json
 import os
@@ -172,13 +173,13 @@ DEFAULT_OPTS = dict(
                              # "outside" (polygons that contain the pad's copper, translate.circumscribe_pins)
     import_tails=False,      # arm D: in each repair round, rule D tails (exact check only) on the tracks the
                              # session import added; a tail the round's DRC names goes back to its raw shape
-    finish=False,            # at the end, when time is left: haslam.route.finish (stage 7: rule D tails, taut arcs,
+    finish=False,            # at the end, in a budget of its own: haslam.route.finish (stage 7: rule D tails, taut arcs,
                              # power copper, one journaled DRC gate; never worse). Off for library callers (the
                              # joint loop's stages, placement probes); on by default in `haslam.route.cli route`
                              # unless HASLAM_FINISH_KEPT=1, which a restart portfolio sets for its attempts: it
                              # runs finish once on the kept board (restart.py --finish, haslam.route.portfolio)
-    finish_parts=None,       # with finish: its parts (default finish.PARTS: tails, taut, power)
-    finish_min_s=60.0,       # with finish: run it only with this much time left
+    finish_parts=None,       # with finish: its parts (default finish.PARTS: tails, taut, power); finish runs in a
+                             # budget of its own (finish.need) on top of the run's time, not in what routing left
     power_copper=False,      # power copper alone, through finish (parts ["power"]): widen rails and grounds,
                              # ground vias at decap/IC pads, stitch pours, kept only where DRC is no worse
     pad_trim=None,           # Freerouting's centre ends cut back to the pad edge, through finish (part "trim",
@@ -259,6 +260,15 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
     report = dict(input=str(input_path), seed=seed, budget_s=time_s, opts=opts)
     original_input = input_path
     t_start = t0
+    # finish (stage 7) has a budget of its own, finish.need (its parts' and its gate's fitted needs), on top of the
+    # routing's time_s: the run may take time_s plus that, and finish never gets only what routing left. Where the
+    # run's wall limits (haslam.budget.room: the hard deadline, the work-mode ceiling) cannot hold both, routing
+    # gives up the difference, unless they cannot hold even finish's need (then routing keeps its time)
+    fin_need = finish_need(input_path, opts)
+    if fin_need:
+        cut = routing_cut(time_s, fin_need, _budget.room())
+        report["finish_budget"] = dict(need_s=fin_need, routing_cut_s=round(cut, 1))
+        time_s -= cut
 
     def left():
         return time_s - (clock_now() - t0)
@@ -517,30 +527,36 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             if final_rep and (report.get("repair") or {}).get("final", {}).get("unconnected"):
                 report.setdefault("hazards", []).extend(hotloop.blocked_by_keepout(
                     final_rep, hl["guards"], gnd={g["net"] for g in hl["guards"]}))
-        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts,
-                        deadline=t0 + time_s - 10 - (float(opts.get("finish_min_s") or 60.0)
-                                                     if finish_parts(opts, p) else 0.0), log=log, report=report)
+        hc = clear_hook(output_path, input_path, wd / "hotloop-clear", opts, deadline=t0 + time_s - 10, log=log,
+                        report=report)
         if hc is not None:
             report["hotloop_clear"] = hc
         stepcache.save_fork(fork, "repaired", {"board": output_path}, clock_now() - t0)
         parts = finish_parts(opts, p)
-        if parts and left() > float(opts.get("finish_min_s") or 60.0):
+        fin_s = 0.0
+        if parts:
+            from . import finish
+            # its own budget (finish.need), or what routing left when that is more; never past the run's wall limits
+            need_s = finish.need(output_path, parts)
+            fin_s = finish_time(need_s, left() - 10, _budget.room())
+            report.setdefault("finish_budget", {}).update(need_s=need_s, given_s=round(fin_s, 1))
+        if parts and finish.can_start(output_path, parts, fin_s):
             # the keep-outs dropped above are ground copper over the ground plane, which refills there: the
             # repair loop's DRC stands for the board (a DRC more cost aifryz K finish's power part, skipped for
             # time, and with it the ground vias round the cell: 1.49 -> 2.24 nH)
-            report["finish"] = finish_hook(output_path, input_path, wd / "finish", parts, time_s=left() - 10,
+            report["finish"] = finish_hook(output_path, input_path, wd / "finish", parts, time_s=fin_s,
                                            base_report=final_rep if opts.get("repair") else None, log=log)
             report.setdefault("hazards", []).extend(report["finish"].pop("hazards", None) or [])
         elif parts:
             from haslam import hazards as H
-            why = f"time: {left():.0f} s left, {float(opts.get('finish_min_s') or 60.0):.0f} s needed"
+            why = f"time: {fin_s:.0f} s to the run's wall limit, {need_s:.0f} s needed"
             report["finish"] = dict(skipped=why, parts=parts)
             report.setdefault("hazards", []).append(H.make(
                 "finish_part_skipped", "info", "data",
-                f"The finish stage ({', '.join(parts)}) did not run: routing used the time ({why}); the board "
-                f"has the router's copper shapes and widths.",
+                f"The finish stage ({', '.join(parts)}) did not run: the run's hard deadline left no room for it "
+                f"({why}); the board has the router's copper shapes and widths.",
                 objects=list(parts), evidence=dict(reason=why, parts=list(parts)),
-                fix="Run python -m haslam.route.cli finish on the board, or route with more --time."))
+                fix="Run python -m haslam.route.cli finish on the board, or give the run a later hard deadline."))
         elif opts.get("finish_deferred"):
             # a portfolio attempt (HASLAM_FINISH_KEPT=1): the wrapper finishes the board it keeps (P6)
             report["finish"] = dict(skipped="deferred: the restart portfolio finishes the kept board")
@@ -610,6 +626,26 @@ def finish_parts(opts, plan=None):
     if trim if trim is not None else getattr(plan, "pad_entry", "centre") == "edge":
         parts.append("trim")
     return parts
+
+
+def routing_cut(time_s, need_s, room_s):
+    """Seconds routing gives up from its `time_s` so that finish's own `need_s` fits in the `room_s` the run's wall
+    limits leave: none while both fit, and none when not even `need_s` fits (routing first: no finish without it)."""
+    return max(0.0, time_s + need_s - room_s) if room_s >= need_s else 0.0
+
+
+def finish_time(need_s, left_s, room_s):
+    """finish's budget: its own `need_s`, or what routing left (`left_s`) when that is more, within `room_s`."""
+    return min(max(need_s, left_s), room_s)
+
+
+def finish_need(board_path, opts, plan=None):
+    """Seconds of budget the attempt's finish needs on `board_path` (finish.need of finish_parts), 0 without one."""
+    parts = finish_parts(opts, plan)
+    if not parts:
+        return 0.0
+    from . import finish
+    return finish.need(board_path, parts)
 
 
 def finish_hook(output_path, project_board, workdir, parts, time_s, base_report=None, log=_log):

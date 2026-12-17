@@ -54,7 +54,7 @@ Status at HEAD (2026-12-03): column `Today` is the state before this design; the
 - **Measured** (12 pad-edge boards, 300 s, two seeds): `plan` cuts oblique/acute entries 472/97 → 279/79 and 498/101 → 277/75. Unconnected 253 → 234 and 223 → 220, dominated by nekoink's noise. Errors rise +18 and +33, nearly all `starved_thermal` on two boards. Rails cost completion (234 → 314) [M: [results](../../../bench/results/2026-11-05-fr-entry-phase2-167451c.md)]. Keep it off until the thermal errors are gone.
 - **Still finished in stage 7:** raw ends (285 of 2,206 at listed pins), the repair rounds' grid joins and the last mile.
 
-**Where the portfolio runs it.** Attempts run stages 1–6. The kept board gets the last mile (`--final`, time reserved from the start), then stage 7 in the time routing leaves ([§ 7.1](#71-finish-runs-in-the-time-left)). A single attempt (`haslam.route.cli route`) runs stage 7 at its end when time is left.
+**Where the portfolio runs it.** Attempts run stages 1–6. The kept board gets the last mile (`--final`, time reserved from the start), then stage 7 in the time routing leaves ([§ 7.1](#71-finish-runs-in-the-time-left)). A single attempt (`haslam.route.cli route`) runs stage 7 at its end in a budget of its own, on top of `--time` ([§ 7.1](#71-finish-runs-in-the-time-left)).
 
 ### As built (stages 1, 2, 3, 5, 6; branch `rf-plan`)
 
@@ -108,7 +108,7 @@ Where the code differs from the table above, and why [I]:
 - **KiCad DRC runs.** Run on their own, power copper, `pad_trim` and the taut pass each run a DRC in and out plus ddmin rounds. Finish runs one DRC of its input (reused from the final pass's judgement, which already has it) and one of its output, plus ddmin only when the output is worse.
 - **Incremental.** Taut and rule D work per branch; a retweak or an in-loop arm passes the changed nets only.
 - **Cache.** Stage 7's output is a deterministic function of the input board, code and options; it goes into the step cache like Freerouting's sessions. A/B arms that differ only after stage 6 share everything before it.
-- **Budget.** Nothing is reserved for finish ([§ 7.1](#71-finish-runs-in-the-time-left)). Its parts cost about one DRC plus taut's measured 6–150 s plus power copper's 6–341 s on the 12 boards; a part whose estimate does not fit is skipped and reported (`finish_part_skipped`).
+- **Budget.** A single attempt gives finish its own need on top of the routing's time; the portfolios reserve nothing ([§ 7.1](#71-finish-runs-in-the-time-left)). Its parts cost about one DRC plus taut's measured 6–150 s plus power copper's 6–341 s on the 12 boards; a part whose estimate does not fit is skipped and reported (`finish_part_skipped`).
 
 ## 6. What the A/B measures
 
@@ -144,6 +144,17 @@ Reported per arm: cp1 and cpk, completion, errors by type, `clean_strict`, obliq
 | Arm D on "each import" | In `repair.loop` rounds only (opts `import_tails`); the first import's copper is finished by stage 7 | The first import has no round DRC of its own to judge the tails against |
 
 ### 7.1 Finish runs in the time left
+
+A single attempt (`bridge.route`) no longer does: finish gets a budget of its own, `finish.need` = Σ part needs + gate need + `safety_margin`, on top of the routing's `time_s`, so the run may take `time_s + need` [I]. Rows `finish.NEED` (coef · pads^exp · q95), fitted on 267 bridge runs with finish (35–795 pads, 2026-12, the larger of counted and wall seconds per part):
+
+| Part | coef | exp | q95 | at 100 / 600 / 1,500 pads (s) |
+|---|---|---|---|---|
+| tails | 0.181 | 0.722 | 2.00 | 10 / 37 / 71 |
+| taut | 0.143 | 0.858 | 2.57 | 19 / 89 / 195 |
+| power | 1.442 | 0.304 | 2.17 | 13 / 22 / 29 |
+| gate (gate, replan, second gate) | 1.096 | 0.373 | 17.33 | 106 / 207 / 292 |
+
+Parts without a row (`trim`, `balance`, `return_vias`) need their `finish.COEF` estimate (not fitted). Only when the run's wall limits (`haslam.budget.room`: the hard deadline `HASLAM_DEADLINE`, the work-mode ceiling) cannot hold both does routing give up the difference (`bridge.routing_cut`). The closing recheck likewise gets its own need, one DRC at `haslam.budget`'s fitted rates × 1.56 (`board_hazards.recheck_need`). The portfolios below (`restart.py --finish`, `haslam.route.portfolio`) still finish in the time left.
 
 Stage 2 of the A/B (213 boards; arm C, finish with its time reserved from the start, against A, no finish) [M: `rf-ab-s2`, s2-boards findings]:
 - **Physics.** C/A: copper loss 0.65×, rail drop 0.65×, supply peak 0.94×; C is about equal to the human layouts on copper loss and rail drop.

@@ -597,6 +597,17 @@ def wall_left():
     return math.inf if h is None else h - time.time()
 
 
+def room():
+    """Wall seconds this run may still use: to its hard deadline (wall_left) and, in work mode, to its wall ceiling,
+    whichever is sooner; inf with neither. A stage that extends the run past its budget (haslam.route.bridge's
+    finish) stays inside it."""
+    c = clock()
+    r = wall_left()
+    if c.mode == "work" and c.ceiling is not None:
+        r = min(r, c.ceiling - c.wall())
+    return r
+
+
 def wall_timeout(seconds=None):
     """Wall seconds to allow a subprocess (None: no limit). Time mode: `seconds`, if given; work mode:
     the budget does not run while a subprocess waits on a busy host, so no limit of its own. Either way

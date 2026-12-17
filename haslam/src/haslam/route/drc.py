@@ -43,6 +43,20 @@ def kicad_cli():
     return (p,)
 
 
+# haslam.budget's DRC rates (drc_run, drc_mb, drc_zone) were fitted to 0.55-1.56x of the measured seconds per board:
+# a stage's own budget for one DRC (need_s) takes the largest ratio
+DRC_NEED_Q = 1.56
+
+
+def need_s(board):
+    """Seconds of budget one KiCad DRC of `board` needs: its charge at haslam.budget's fitted rates (start-up, per MB
+    of board file, per zone layer refilled) times DRC_NEED_Q."""
+    from haslam.board.pcbnew_io import zone_layers
+    r = budget.clock().rates
+    mb = Path(board).stat().st_size / 1e6
+    return DRC_NEED_Q * (r["drc_run"] + r["drc_mb"] * mb + r["drc_zone"] * zone_layers(board))
+
+
 def run(board, out_json, timeout=None, cache=True):
     """kicad-cli pcb drc on `board`; returns the parsed JSON report. `cache=False` runs KiCad even
     with the step cache on (a second run of the same board, to see which checks are noisy)."""

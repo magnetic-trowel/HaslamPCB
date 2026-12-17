@@ -38,7 +38,9 @@ Time (`time_s`): finish never runs past it. It plans against `time_s` less a saf
 runs only when its estimate from the board's size (`estimate`) and the gate's fit in what is left; a
 part gets what is left less the gate's estimate, and the taut pass checks it between branches and
 passes, keeping (and journaling) what it finished. A board too big for its time runs (a) and (b)
-and reports (c) as skipped (`finish_part_skipped`). The result is cached in the step cache (HASLAM_STEP_CACHE) by input board, project files,
+and reports (c) as skipped (`finish_part_skipped`). A caller gives finish a budget of its own, `need` (each
+part's and the gate's fitted need, NEED, and the margin), not the time routing left: the bridge adds it to the
+run's time. The result is cached in the step cache (HASLAM_STEP_CACHE) by input board, project files,
 code and options, unless a part was skipped or the gate stopped for time.
 """
 from __future__ import annotations
@@ -74,12 +76,23 @@ DEFAULTS = dict(
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
-# Seconds per part from the board's size, fitted on the 12 boards of the taut and power-copper
-# smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
-# power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
+# Seconds per part from the board's size, for planning inside a budget (which parts start). tails, taut and power
+# were fitted on the 12 boards of the taut and power-copper smoke sets (planning only, gates excluded): taut 2-124 s
+# for 36-1,245 pads, rule D 4-10 s, power copper's planning 2-15 s; trim, balance and return_vias are not fitted.
+# A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
             return_vias=(5.0, 0.02))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
+
+# What finish needs as a stage budget of its own (`need`), per part and for the gate: rows (coef, feature, exponent,
+# q) of haslam.budget's stage-need form (as joint.stages.PC_NEED): coef * pads ** exponent seconds is the fit, q the
+# 95th percentile of measured / fit. Fitted 2026-12-17 on the 267 bridge runs with finish of 2026-12-05..17 (35-795
+# pads, counted work; haslamres), measured = the larger of the part's seconds in finish's report (the run's clock)
+# and its wall seconds from the log's timestamps. "gate" is everything after the last part: the gate, the replan and
+# its second gate (median 5.7 s, but 386 s where the gate bisected reverts, hence its q). A part without a row
+# (trim, balance, return_vias, or one a caller adds) needs its COEF estimate, which is not fitted.
+NEED = dict(tails=(0.181, "pads", 0.722, 2.00), taut=(0.143, "pads", 0.858, 2.57), power=(1.442, "pads", 0.304, 2.17),
+            gate=(1.096, "pads", 0.373, 17.33))
 
 
 SAFETY_S = (15.0, 0.05)      # s: the margin finish keeps below its --time: fixed, and per second of budget
@@ -104,6 +117,33 @@ def estimate(board_path, drc_s=None, parts=PARTS):
     est["gate"] = 2 * est["drc"]
     est["total"] = sum(est[p] for p in parts) + est["gate"] + 5.0
     return {k: round(v, 1) for k, v in est.items()}
+
+
+def part_need(part, pads):
+    """Seconds part `part` (or "gate") needs on a board of `pads` pads: its NEED row, else its COEF estimate."""
+    if part in NEED:
+        coef, _feature, exp_, q = NEED[part]
+        return coef * max(1.0, float(pads)) ** exp_ * q
+    a, b = COEF[part]
+    return a + b * float(pads)
+
+
+def need(board_path, parts=PARTS):
+    """Seconds of budget finish needs on `board_path` to run `parts` and its gate: their needs (part_need) and the
+    safety margin it keeps below its budget (safety_margin), so a caller gives it a budget of its own instead of the
+    time another stage left."""
+    pads = size_of(board_path)["pads"]
+    work = sum(part_need(p, pads) for p in parts) + part_need("gate", pads)
+    # the least t with t - safety_margin(t) >= work: safety_margin is the smaller of 0.25 t and 15 s + 5 % of t
+    return round(min((work + SAFETY_S[0]) / (1.0 - SAFETY_S[1]), work / 0.75), 1)
+
+
+def can_start(board_path, parts, time_s, drc_s=None):
+    """True when a budget of `time_s` fits at least one of `parts` and the gate (the test run() makes per part)."""
+    if not parts:
+        return False
+    est = estimate(board_path, drc_s, parts)
+    return float(time_s) - safety_margin(float(time_s)) >= min(est[p] for p in parts) + est["gate"]
 
 
 def _pass(part, src, dst, o, wd, timeout, log):

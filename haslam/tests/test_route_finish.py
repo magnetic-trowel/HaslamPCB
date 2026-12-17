@@ -530,3 +530,64 @@ def test_finish_retains_verified_independent_subset(tmp_path, monkeypatch):
     assert rep["electrical"]["accepted"] and rep["kept"] == 1
     assert [row["id"] for row in rep["journal"] if row["kept"]] == ["power:B"]
     assert set(J.items(src.read_text())) == {"A", "B"}
+
+
+def _pads_board(tmp_path, n):
+    src = tmp_path / f"b{n}.kicad_pcb"
+    src.write_text(HEAD + "".join("\t(footprint\n\t\t(pad \"1\")\n\t)\n" for _ in range(n)) + ")\n")
+    return src
+
+
+def test_every_default_part_and_the_gate_have_a_fitted_need():
+    from haslam.route import finish
+    assert set(finish.PARTS) | {"gate"} <= set(finish.NEED)
+    for coef, feature, exp_, q in finish.NEED.values():
+        assert feature == "pads" and coef > 0 and 0 < exp_ < 2 and q >= 1
+
+
+@pytest.mark.parametrize("pads", [10, 300, 1500, 6000])
+def test_a_budget_of_finish_need_starts_every_part_that_takes_its_need(tmp_path, pads):
+    """finish's own budget: with time_s = need, run()'s per-part test (estimate of the part and the gate in what is
+    left below the safety margin) passes for every part, each part taking its full need."""
+    from haslam.route import finish
+    src = _pads_board(tmp_path, pads)
+    t = finish.need(src)
+    assert t - finish.safety_margin(t) >= sum(finish.part_need(p, pads) for p in finish.PARTS + ("gate",)) - 0.1
+    est = finish.estimate(src)
+    left = t - finish.safety_margin(t)
+    for p in finish.PARTS:
+        assert left >= est[p] + est["gate"], (p, left, est)
+        left -= finish.part_need(p, pads)
+    assert finish.can_start(src, finish.PARTS, t)
+    assert finish.need(_pads_board(tmp_path, pads * 2)) > t       # grows with the board
+
+
+def test_a_part_without_a_fitted_row_needs_its_estimate(tmp_path):
+    from haslam.route import finish
+    src = _pads_board(tmp_path, 400)
+    assert finish.part_need("trim", 400) == pytest.approx(finish.COEF["trim"][0] + finish.COEF["trim"][1] * 400)
+    assert finish.need(src, finish.PARTS + ("trim",)) > finish.need(src)
+    assert not finish.can_start(src, finish.PARTS, 5.0) and not finish.can_start(src, (), 1e6)
+
+
+def test_finish_gets_its_own_need_not_what_routing_left():
+    """The bridge's rules: finish's budget is its need however little routing left (the run is longer), more when
+    routing left more, and never past the run's wall room; routing gives up time only where the room cannot hold
+    both, and none where not even finish fits."""
+    from haslam.route import bridge
+    assert bridge.finish_time(300.0, -297.0, float("inf")) == 300.0        # routing overran: finish still gets its need
+    assert bridge.finish_time(300.0, 32.0, float("inf")) == 300.0          # planes-ab12 owl-mainboard: 32 s left
+    assert bridge.finish_time(300.0, 500.0, float("inf")) == 500.0
+    assert bridge.finish_time(300.0, 0.0, 120.0) == 120.0                  # the hard deadline caps it
+    assert bridge.routing_cut(1471.0, 300.0, 10 * 1471.0) == 0.0           # room for both: routing keeps its time
+    assert bridge.routing_cut(1000.0, 300.0, 1100.0) == pytest.approx(200.0)
+    assert bridge.routing_cut(1000.0, 300.0, 200.0) == 0.0                 # not even finish fits: routing first
+
+
+def test_finish_need_follows_the_attempts_parts(tmp_path):
+    from haslam.route import bridge, finish
+    src = _pads_board(tmp_path, 200)
+    assert bridge.finish_need(src, dict(finish=True)) == finish.need(src)
+    assert bridge.finish_need(src, dict(finish=True, finish_parts=["power"])) == finish.need(src, ["power"])
+    assert bridge.finish_need(src, dict(finish=False)) == 0.0
+    assert bridge.finish_need(src, dict(finish=False, power_copper=True)) == finish.need(src, ["power"])
