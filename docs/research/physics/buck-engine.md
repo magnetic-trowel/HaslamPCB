@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M9b](#m9b-expand-the-candidate-space) compares integrated and discrete circuits and rechecks routed controls. Continue through M10–M12 and track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M10](#m10-autonomous-placement-and-routing) evolves and audits integrated and discrete layouts. Discrete electrical feasibility remains open. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1615,9 +1615,75 @@ python feedback9b.py FULL
 python -m unittest test_m9b
 ```
 
-## M10–M12. Autonomous design
+## M10. Autonomous placement and routing
 
-M10 places and routes complete candidates with stackup and fabrication rules. M11 optimizes for manufacturing, tolerances and operating corners. M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
+**Decision.** Keep the [evolutionary search](../../../tools/research/buck/evolve10.py) experimental. It produced 120 distinct placements and 240 distinct DRC-checked layouts. See the [paired ledger](buck-m10.csv). Only the integrated path has electrically eligible layouts under the M9b assumptions. No layout is cleared for manufacture.
+
+### Package escape before global routing
+
+HaslamPCB already has two useful pieces. Its [BGA escape planner](../../../haslam/src/haslam/route/escape.py) assigns sides, layers and candidate dogbones using tile capacities. Its [placement logic](../../../haslam/src/haslam/place/escape_band.py) keeps space for exits. Earlier [negotiated window repairs](../routing/bga-window-repair.md) found no repeatable improvement. [Altium's fanout controls](https://www.altium.com/documentation/altium-designer/pcb/routing/interactive) distinguish direct access, via selection and escape to the package edge. [Matching-based escape research](https://scholars.lib.ntu.edu.tw/entities/publication/374611b8-bf3c-4d55-9575-b19a0826c641) motivates assigning scarce exits together.
+
+Use a common package boundary contract. Supply the pad, net, rules, layer pairs, nearby obstacles and destination sector. Return legal copper to an exit, a reserved area, remaining layer choices and any binding constraint. Keep the grid planner for BGAs. For the two opposing rows on these buck controllers use [bounded matching](../../../tools/research/buck/escape10.py). Test pitch first. Enumerate straight, staggered and spread exits in pin order. Include virtual via disks in collision checks, try the most constrained pin first, cap search at 1,024 trials per side and cache the local pattern. A timeout means unknown feasibility. Place neighbors outside the escape band. Emit a via only where a route changes layers.
+
+The [two-layer router](../../../tools/research/buck/maze10.py) grows trees using A* with bend, via and neck penalties. Use a 0.1 mm grid, 0.2 mm signal width and clearance, 0.6/0.3 mm through vias, and exclude holes on pads. On failure retry with temporary passive access corridors, then prioritize a blocked net and repeat both modes. After four attempts move the parts. The archived paired electrical control used the earlier blocked-net-only retries. Run the newer policy in a fresh directory.
+
+| Fresh placements, same circuits and seeds | Integrated / 50 | Discrete / 50 |
+| --- | ---: | ---: |
+| Direct maze from lands | 0 | 0 |
+| Controller escape | 44 | 17 |
+| Controller plus passive reservation alone | 43 | 19 |
+| Either reservation policy | 47 | 24 |
+| Four attempts including reprioritization | 49 | 34 |
+
+The [paired experiment](../../../tools/research/buck/fanout10.py) uses 0.65 mm preferred power traces on the standard stack. Success requires KiCad connectivity and DRC with only library warnings. Including failures, controller escape averaged 0.23 / 0.57 s routing per integrated / discrete placement. The retry policy averaged 0.25 / 1.39 s, or 1.13 / 2.03 s including export and inspection. A quick failure can make direct routing look cheap. No BGA was in this benchmark.
+
+### Search and audit
+
+Use the two integrated and three discrete M9b frontier circuits. The [placer](../../../tools/research/buck/place10.py) scores pin distances and power neighborhoods on a fixed 60 × 50 mm outline with provisional body envelopes and fixed orientations. Each architecture starts with 20 independently placed families. Each next generation takes six parents from the accumulated pool by rotating weights on loss, filtered ripple, length and via ranks with feasibility penalties. Move one to four parts for 16 descendants and introduce four fresh placements. Stop after two such rounds. Preserve both stack options and compare narrow and wide siblings on identical centerlines. Each family has up to 18 placement trials. The ledger includes accepted boards only. Family clocks include 165 unsuccessful routing attempts, two DRC failures and eight rejected numerical attempts.
+
+Reimport the boards, verify pins, lands, stack, connectivity and hashes. Each integrated / discrete board has 18 / 32 library warnings. Compare 80 harmonics and a 2 mm cycle-space field solve with separately remeshed 1.5 mm QR extraction, 128 harmonics and constrained circuit solve. Both use a 78 MHz field band, one thickness cell, representative bridge contacts, ambient copper and inherited device temperatures. This checks numerical agreement within the same model. It does not establish physical accuracy, control stability, RF performance, or layout-specific thermal safety.
+
+| 120 boards per architecture | Integrated | Discrete |
+| --- | ---: | ---: |
+| Reference passes by generation out of 40 | 4, 11, 23 | 0, 0, 0 |
+| Loss absolute relative error, median / p95 / max (%) | 0.034 / 0.38 / 2.05 | 0.127 / 0.69 / 1.07 |
+| Filtered ripple relative error (%) | 0.30 / 1.84 / 3.47 | 0.73 / 2.41 / 4.66 |
+| Peak current max absolute error (mA) | 1.56 or less | 2.90 or less |
+| Width direction, loss and ripple | 60/60 each | 60/60 each |
+| Child vs parent direction, loss / ripple | 64/64, 64/64 | 64/64, 62/64 |
+| Raw screen overlap ignoring feasibility | 20/20 | 35/37 |
+
+Child comparisons include rerouting and width changes. All changes over 1% of the larger reference value agreed in direction for loss and filtered ripple. No pass/fail mismatches. The independent pairwise oracle and production frontier agree on the reference scores. Both the raw screen and rescoring all 69 boards within 18 mV and 2.45 A recover exactly the 14 eligible integrated tradeoffs. An empty discrete feasible set gives no preservation evidence. For an exploratory unconstrained comparison, require separate ±2.5% loss and ±5% ripple intervals to be strictly ordered with no worse length and via count before pruning. Rescoring 40 integrated and 57 discrete layouts recovers both entire unconstrained fronts. These retrospective guards require fresh holdouts. No claim extends to unseen placements.
+
+The [finer 1.2 mm solve](../../../tools/research/buck/refine10.py) covered all finalists and boards within 0.5 mV of 15 mV, 25 in total. Maximum changes were 0.181% loss and 1.97% ripple with no eligibility changes. The discrete near miss d01-000-0 stayed at 15.15 mV. A separate [sizing study](../../../tools/research/buck/size10.py) tried 12 narrower and 24 mixed-width discrete boards. None passed all limits. Two narrower variants below 15 mV violated peak and hot DCR protection.
+
+[Serial paired timing](../../../tools/research/buck/time10.py) sampled every fifth family, alternated solver order and warmed both paths. The screen won 24/24, taking 24.61 s versus 59.74 s including field setup (1.82× integrated, 2.70× discrete, 2.43× combined). Across the concurrent control the screen used 414.8 worker-seconds, reference 972.9, and placement through screening 804.7. Replaying the eligibility shortlist adds 194.4 worker-seconds. That projects 999.1 versus 1,362.8 worker-seconds including common placement and routing, assuming identical proposals. This is a work estimate, not measured end-to-end wall speed. Timing excludes independent audit reruns and later sensitivity studies.
+
+### Reproduction and remaining work
+
+Run from tools/research/buck with the M9b FULL output, KiCad CLI, Numba, the Haslam Python package and single-thread BLAS. Use a fresh RUN. Omit --control to use the passive retry policy. For the archived study, replay accepted seeds from its manifest. A numerical fix excludes exactly absent ports before the passivity eigenvalue check, so fresh generation may accept formerly rejected seeds. The replay checks every emitted track and via. For a selective run use audit10.py RUN 3 --shortlist or --guard. The complete report requires exhaustive references.
+
+```sh
+python evolve10.py FULL RUN --control
+python replay10.py RUN
+python audit10.py RUN 3
+python report10.py RUN
+python refine10.py RUN
+python size10.py RUN
+python size10.py RUN --mixed
+python fanout10.py FULL RUN
+python fanout10.py FULL RUN --extended
+python fanout10.py FULL RUN --repair
+python time10.py RUN
+python -m unittest test_m10
+```
+
+- [ ] Connect the package contract to the host BGA planner. Include board-specific mask and fab constraints, rotation, adjacent packages, paired signals, actual exit demand and legal layer pairs. Recheck translated cached patterns against external obstacles. Separate proven capacity failures from exhausted search. Test real BGA grids and four-sided fine-pitch devices on held-out boards.
+- [ ] Return failed corridors to placement, optimize continuous ground returns and pours, retune discrete sense and component choices within fault limits, and rerun thermal and stability verification. Compare evolution against equally budgeted independent starts. Include failed seeds in a holdout speed and recall study with the retry policy enabled.
+
+## M11–M12. Autonomous design
+
+M11 optimizes for manufacturing, tolerances and operating corners. M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
 
 ## Adoption and experiment protocol
 

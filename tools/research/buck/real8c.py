@@ -179,7 +179,12 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     R,M = [np.asarray(r[k]) for k in ('R_ohm','L_H')]
     for m in (R,M):
         if (m.shape!=(9,9) or not np.isfinite(m).all() or
-                not np.allclose(m,m.T,atol=1e-16) or np.linalg.eigvalsh(m)[0]<-1e-16):
+                not np.allclose(m,m.T,atol=1e-16)):
+            raise ValueError('non-passive routing')
+        # An exactly zero row/column is an absent port. Its exact zero
+        # eigenvalue can round negative in the padded matrix.
+        live = np.any(m!=0,axis=0)|np.any(m!=0,axis=1)
+        if live.any() and np.linalg.eigvalsh(m[np.ix_(live,live)])[0]<-1e-16:
             raise ValueError('non-passive routing')
     cap = terminal(r,c,active)
     rated = c.nominal_uH*1e-6
