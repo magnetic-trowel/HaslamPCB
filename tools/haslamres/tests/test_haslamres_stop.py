@@ -195,3 +195,121 @@ def test_an_attempt_starved_by_the_job_deadline_is_no_run(tmp_path, monkeypatch)
     assert made == ["haslam-x.abcdef01.a0"]
     assert [(r["attempt"], r["status"]) for _, r in haslamres.board_runs("brd")] == [(0, "ok")]
     assert not (tmp_path / "store" / "boards" / "brd" / "incomplete").exists()
+
+
+def _command_method_group(tmp_path, monkeypatch, run):
+    """A command method on board brd with prepare, scoring and storage reduced to what _job_group needs; `run` is
+    haslambench run. Returns the method and the work directory's attempt results."""
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    monkeypatch.setattr(haslamres, "STOP", {})
+    m = dict(id="abcdef0123456789", name="haslam x", slug="haslam-x", code={},
+             recipe=dict(kind="route", runner=dict(type="command", template="t"), params={}))
+    monkeypatch.setattr(haslamres, "find_method", lambda i: m)
+    task = tmp_path / "task"
+    task.mkdir(exist_ok=True)
+    (task / "task.json").write_text(json.dumps(dict(pcb_sha256="x", task_spec=10)))
+    for f, v in (("_venv", lambda hc: (tmp_path, tmp_path)), ("_prepare", lambda *a, **k: (task, 0, False, False)),
+                 ("record_content", lambda *a: None), ("task_content", lambda *a: None), ("fill_old_contents", lambda *a: None),
+                 ("evaluators_for", lambda *a: dict(drc="e1", physics="p1")), ("command_template", lambda m, t=None: ("t", []))):
+        monkeypatch.setattr(haslamres, f, v)
+    monkeypatch.setattr(haslamres, "run_logged", run)
+    return m, tmp_path / "ws" / "w-hhhhhhhh" / "results" / f"cmd-{m['id']}" / f"m{m['id']}" / "route" / "brd"
+
+
+def _haslambench(res, ran):
+    """haslambench run as it resumes: attempts 0..k-1, each one that has no attempt.json yet runs (and is recorded)."""
+    def run(cmd, log, env, timeout):
+        k = int(cmd[cmd.index("-k") + 1])
+        for att in range(k):
+            aj = res / f"attempt-{att}" / "attempt.json"
+            if not aj.exists():
+                ran.append(att)
+                haslamres.write_json(aj, dict(status="ok", runtime_s=1.0, score=dict(clean=True, errors_by_type={})))
+        return 0, False
+    return run
+
+
+def test_a_job_for_a_later_attempt_runs_only_that_attempt(tmp_path, monkeypatch):
+    """A board's attempts are split over jobs that run at the same time, each in its own work directory. The job for
+    attempt 1 must not run attempt 0 too: that is the other job's, and running it used up this job's time (warmhead-
+    traces, 2026-12-17: attempt 1 was killed at the job's deadline and the queue said ok)."""
+    ran = []
+    m, res = _command_method_group(tmp_path, monkeypatch, None)
+    monkeypatch.setattr(haslamres, "run_logged", _haslambench(res, ran))
+    log = tmp_path / "job.log"
+    log.write_text("log\n")
+    a = SimpleNamespace(method=[f"{m['id']}@1"], experiment="e", repro=False, content_only=False)
+    lost = []
+    made = haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 1)], None, tmp_path / "ws", {}, log, "9", a, 1.0,
+                                lost=lost)
+    assert ran == [1] and made == ["haslam-x.abcdef01.a1"] and lost == []
+    assert [r["attempt"] for _, r in haslamres.board_runs("brd")] == [1]   # the stand-in for attempt 0 is no run
+    # the work directory reused by a job that owns attempt 0: the stand-in goes, attempt 0 runs
+    a.method = [f"{m['id']}@0"]
+    made = haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0)], None, tmp_path / "ws", {}, log, "9", a, 1.0,
+                                lost=lost)
+    assert ran == [1, 0] and made == ["haslam-x.abcdef01.a0"] and lost == []
+
+
+def test_every_run_a_job_leaves_missing_is_reported_lost(tmp_path, monkeypatch):
+    """An attempt starved by the job's deadline, an attempt haslambench wrote nothing for, and the methods of a
+    preparation that was starved or failed: no run, so each is reported, for the job to exit non-zero."""
+    def run(cmd, log, env, timeout):
+        haslamres.write_json(res / "attempt-0" / "attempt.json", dict(status="ok", runtime_s=1.0, score=dict(clean=True, errors_by_type={})))
+        haslamres.write_json(res / "attempt-1" / "attempt.json", dict(status="killed", stopped_status="no_output", runtime_s=6.3,
+                                                                     starved=dict(budget_s=9000, limit_s=6.3)))
+        return 0, False
+    m, res = _command_method_group(tmp_path, monkeypatch, run)
+    log = tmp_path / "job.log"
+    log.write_text("log\n")
+    a = SimpleNamespace(method=None, experiment="e", repro=False, content_only=False)
+    lost = []
+    made = haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 0), (m, 1), (m, 2)], None, tmp_path / "ws", {}, log,
+                                "9", a, 1.0, lost=lost)
+    assert made == ["haslam-x.abcdef01.a0"]
+    assert lost == [(m["id"], 1, "starved by the job's deadline"), (m["id"], 2, "no attempt.json")]
+    monkeypatch.setattr(haslamres, "_board_json", lambda *a: None)
+    for prep, why in (((None, None, True, True), "prepare starved"), ((None, 1, False, False), "prepare failed")):
+        monkeypatch.setattr(haslamres, "_prepare", lambda *a_, p=prep, **k: p)
+        lost = []
+        assert haslamres._job_group("brd", {}, "h" * 40, "k" * 40, [(m, 3)], None, tmp_path / "ws", {}, log, "9", a,
+                                    1.0, lost=lost) == []
+        assert lost == [(m["id"], 3, why)]
+
+
+def test_a_job_that_leaves_a_run_missing_exits_non_zero(tmp_path, monkeypatch, capsys):
+    """haslamq reports a job by its exit status: one that stored all its runs exits 0, one that left a run missing
+    (lost in a group, or still missing for the experiment however it was stored) exits 1 and names it."""
+    monkeypatch.setattr(haslamres, "STOP", {})
+    monkeypatch.setenv("HASLAMQ_SCRATCH", str(tmp_path / "ws"))
+    corpus = tmp_path / "corpus"
+    (corpus / "b").mkdir(parents=True)
+    monkeypatch.setattr(haslamres, "CORPUS", corpus)
+    monkeypatch.setattr(haslamres, "STORE", tmp_path / "store")
+    m = dict(id="abcdef0123456789", name="haslam x", code={}, recipe=dict(kind="route", runner=dict(type="command")))
+    for f, v in (("load_exp", lambda n: dict(harness=dict(commit="h" * 40), haslam=dict(commit="k" * 40))),
+                 ("corpus_rows", lambda: {"brd": dict(path="b")}), ("find_method", lambda i: m), ("methods", lambda: {}),
+                 ("board_size_mb", lambda row: 1.0), ("env_sh", lambda: {}), ("kicad_version", lambda: "9"),
+                 ("check_installs", lambda m: None)):
+        monkeypatch.setattr(haslamres, f, v)
+    monkeypatch.setattr(haslamres.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0, stderr=""))
+    monkeypatch.setattr(haslamres.signal, "signal", lambda *a: None)
+    a = SimpleNamespace(experiment="e", board="brd", method=[f"{m['id']}@0", f"{m['id']}@1"], attempt=0, harness=None,
+                        haslam=None, repro=False, content_only=False)
+    still = []                       # what the experiment misses after the job
+    monkeypatch.setattr(haslamres, "missing", lambda e, bid: still)
+
+    def group(*args, lost, **k):
+        return ["haslam-x.abcdef01.a0", "haslam-x.abcdef01.a1"]
+    monkeypatch.setattr(haslamres, "_job_group", group)
+    assert haslamres.cmd_job(a) == 0
+    still[:] = [(m["id"], 1), ("another method", 0)]        # stored, but the experiment still misses it
+    assert haslamres.cmd_job(a) == 1 and "abcdef01#1 (no run on the experiment's task)" in capsys.readouterr().out
+
+    def group_lost(*args, lost, **k):
+        lost.append((m["id"], 1, "starved by the job's deadline"))
+        return ["haslam-x.abcdef01.a0"]
+    monkeypatch.setattr(haslamres, "_job_group", group_lost)
+    assert haslamres.cmd_job(a) == 1
+    out = capsys.readouterr().out
+    assert "1 run(s) of this job not stored: abcdef01#1 (starved by the job's deadline)" in out

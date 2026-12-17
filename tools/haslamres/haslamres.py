@@ -1567,17 +1567,30 @@ def cmd_job(a):
         groups[(m["code"].get("harness") or {}).get("commit") or harness].append((m, att))
     if human and not find_run(bid, human["id"], 0)[0] and (human["id"], 0) not in todo:
         groups[harness].append((human, 0))  # every board gets the human layout scored, once
-    made = []
+    made, lost = [], []
     for hc, items in groups.items():
         if STOP:
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
-        made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness))
+        made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness),
+                           lost=lost)
     print(f"{bid}: {len(made)} run(s){' and incomplete (.j<job>)' if STOP else ''} written in {time.monotonic() - t0:.0f}s: "
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
         return 143
     shutil.rmtree(ws / "w", ignore_errors=True)
+    if e and not a.repro and not getattr(a, "content_only", False):
+        # whatever the reason (a run stored on a task the experiment does not count, say), a pair of this job
+        # that the experiment still misses is lost too: exp submit would queue it again, every time
+        seen = {(mid, att) for mid, att, _ in lost}
+        lost += [(mid, att, "no run on the experiment's task") for mid, att in missing(e, bid)
+                 if (mid, att) in set(todo) and (mid, att) not in seen]
+    if lost:
+        # the queue must not call a job ok that left a run of its own missing (it ran out of time, preparing failed,
+        # haslambench wrote no attempt): its campaign would look finished with the run silently absent
+        print(f"{bid}: {len(lost)} run(s) of this job not stored: "
+              + ", ".join(f"{mid[:8]}#{att} ({why})" for mid, att, why in lost), flush=True)
+        return 1
     return 0
 
 
@@ -1765,8 +1778,11 @@ def task_recipe_of(record, row, kind, kicad):
     return task_recipe
 
 
-def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None):
+def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None, lost=None):
+    """Prepare the board with harness phc, run `items` [(method, attempt)] with harness hc, store their runs; returns
+    the names written. Each (method id, attempt, why) of `items` that ends with no run is appended to `lost`."""
     phc = phc or hc  # the harness that prepares the tasks (prep_harness); hc runs and scores the methods
+    lost = [] if lost is None else lost
     d, venv = _venv(hc)
     work = ws / f"w-{phc[:8]}"
     kb = [venv / "bin" / "haslambench", "--workdir", work]
@@ -1787,6 +1803,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         # which would keep the board out of every experiment of this harness; its methods stay missing
         print(f"{bid}: prepare with harness {phc[:7]} stopped at the job's deadline (rc={rc}): its methods did not run",
               flush=True)
+        lost += [(m["id"], att, "prepare starved") for m, att in items]
         return []
     if not tj.exists():
         txt = tail(log, 200)
@@ -1799,6 +1816,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         write_json(board_dir(bid) / "prepare-failures" / f"{phc[:12]}.json",
                    dict(board=bid, harness=phc, at=now(), steps=steps, bugs=bugs.items, log_tail=tail(log, 200)))
         _board_json(bid, row)
+        lost += [(m["id"], att, "prepare failed") for m, att in items]
         return []
     record = json.loads(tj.read_text())
     tids = {}  # one task per kind; the route task keeps the id it had before other kinds existed
@@ -1841,6 +1859,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
             cmds.append(m)
     timeout = max([method_timeout(m, row) for m, _ in todo] + [900])
     k = max(att for _, att in todo) + 1
+    _leave_other_attempts(work, hc, bid, todo, k)
     with Step("run", steps):
         if arms:
             print(f"{bid}: run {', '.join(m['name'] for m, _ in todo if m['recipe']['runner']['type'] != 'command')} "
@@ -1870,16 +1889,14 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
                                       "-k", str(k), "--timeout", str(method_timeout(m, row)), "--all", "--only", bid,
                                       "--name", f"cmd-{m['id']}", "-j", "1"], log, cenv,
                                 timeout=k * (method_timeout(m, row) + 1800) + 3600)
-    adirs = {}
-    for m, att in todo:
-        rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
-        adirs[(m["id"], att)] = work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+    adirs = {(m["id"], att): _attempt_dir(work, hc, bid, m, att) for m, att in todo}
     # attempts the job's deadline starved (haslambench's attempt.json `starved`: an earlier attempt or group used the
     # job's time) are no draw of the method: no run, no bug; they stay missing and a later job runs them
     starved = {x for x, ad in adirs.items() if (read_json(ad / "attempt.json") or {}).get("starved")}
     for mid, att in sorted(starved):
         print(f"{bid}: {mid[:8]} attempt {att} stopped at the job's deadline before its budget: not stored, runs again",
               flush=True)
+        lost.append((mid, att, "starved by the job's deadline"))
     adirs = {x: ad for x, ad in adirs.items() if x not in starved}
     kept = []
     if STOP:
@@ -1929,6 +1946,7 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         aj = read_json(adir / "attempt.json")
         if aj is None:
             bugs.add("harness", "attempt_missing", f"haslambench wrote no attempt.json for {m['name']}", log_tail=tail(log, 60))
+            lost.append((mid, att, "no attempt.json"))
             continue
         if m["recipe"]["runner"]["type"] != "reference":
             _run_bugs(rb, m, aj, adir, human_base)
@@ -1944,6 +1962,36 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         if name:
             made.append(name)
     return kept + made
+
+
+OTHER_JOB = "other_job"   # attempt.json status of an attempt this job leaves to another (_leave_other_attempts)
+
+
+def _attempt_dir(work, hc, bid, m, att):
+    """Where haslambench writes a method's attempt in a job's work directory."""
+    rn = f"base-{hc[:8]}" if m["recipe"]["runner"]["type"] != "command" else f"cmd-{m['id']}"
+    return work / "results" / rn / f"m{m['id']}" / m["recipe"]["kind"] / bid / f"attempt-{att}"
+
+
+def _leave_other_attempts(work, hc, bid, todo, k):
+    """haslambench runs attempts 0..k-1 of every method it is given; this job owns only its own (method, attempt)
+    pairs. Every other attempt below k gets a stand-in attempt.json, which haslambench's resume takes as done, so
+    the job does not run it: a board's attempts are split over jobs that run at the same time, each in its own
+    work directory, and a job for attempt 1 that also ran attempt 0 ran out of its time in attempt 1 (warmhead-
+    traces, 2026-12-17). A stand-in left in an attempt the job owns (a reused work directory) is removed."""
+    own, ms = defaultdict(set), {}
+    for m, att in todo:
+        own[m["id"]].add(att)
+        ms[m["id"]] = m
+    for mid, atts in own.items():
+        for att in range(k):
+            aj = _attempt_dir(work, hc, bid, ms[mid], att) / "attempt.json"
+            if att in atts:
+                if (read_json(aj) or {}).get("status") == OTHER_JOB:
+                    aj.unlink()
+            elif not aj.exists():
+                write_json(aj, dict(adapter=f"m{mid}", kind=ms[mid]["recipe"]["kind"], id=bid, attempt=att,
+                                    status=OTHER_JOB, runtime_s=0.0))
 
 
 def _store_incomplete(bid, todo, adirs, hc, tid, steps, a, log, phc):
