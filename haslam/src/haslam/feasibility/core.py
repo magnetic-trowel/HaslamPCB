@@ -468,10 +468,11 @@ def _via_class_owner(board, cname):
 
 
 def via_findings(br, board):
-    """Check 2b (rules): each net class's via, the one haslam's routers lay for its nets, against the board's own
-    via rules (hole size, annular ring, via diameter, as KiCad resolves them for a via of that class). A class via
-    the rules refuse makes every via of its nets a DRC error, so a net that must change layer cannot be routed
-    legally with it: the smallest legal via (from the same rules) is the proposed class via."""
+    """Check 2b (rules): each net class's via against the board's own via rules (hole size, annular ring, via
+    diameter, as KiCad resolves them for a via of that class). A class via the rules refuse is an inconsistency in
+    the task's rules, not an infeasibility: a legal via exists, the smallest one (from the same rules) is the
+    proposed class via. A warning (needs a decision): a router that lays the class via as set makes every via of
+    its nets a DRC error."""
     if br.nlay < 2:
         return []
     pads = {}
@@ -519,20 +520,25 @@ def via_findings(br, board):
                                 note="keep the class via; lower the board's minimum via diameter, hole and annular "
                                      "ring to it (the fab label says whether it is built)",
                                 kicad="Board Setup > Constraints: minimum via diameter, through hole, annular width"))
-        sev = "block" if counted else "info"
+        # not a stop: a legal via exists (the board is buildable), and a router that sizes its vias by the
+        # board's minimums lays it (haslam's default flow does: on the corpus scan's clean controls it lays the
+        # smallest legal via, 0 DRC errors); a router that lays the class via as set makes every via an error
+        sev = "warn" if counted else "info"
         out.append(finding(
             "netclass_via_illegal", sev, "manufacturing",
-            f"Net class {cname}'s via ({D:.3f} / {d:.3f} mm), the via the routers lay for its {len(nets)} net(s), "
-            f"breaks the board's own rules: {'; '.join(b[1] for b in bad)}. Every via of these nets is a DRC error"
-            + ("." if counted else " the project does not count (its severity is below error).")
-            + f" The smallest legal via is {LD:.3f} / {Ld:.3f} mm.",
+            f"Net class {cname}'s via ({D:.3f} / {d:.3f} mm), set for {len(nets)} net(s), breaks the board's own "
+            f"rules: {'; '.join(b[1] for b in bad)}. A router that lays the class via as set makes every via of "
+            f"these nets a DRC error"
+            + ("" if counted else " the project does not count (its severity is below error)")
+            + f"; one that sizes vias by the board's minimums lays the smallest legal via, {LD:.3f} / {Ld:.3f} mm.",
             [f"netclass:{cname}"] + nets[:MAX_OBJECTS - 1],
             dict(netclass=cname, via=[D, d], min_hole=round(dmin, 4), min_annular=round(amin, 4),
                  min_via_diameter=round(Dmin, 4), smallest_legal_via=[LD, Ld], smallest_legal_source=src,
                  nets=len(nets), violates=[k for k, _ in bad],
                  severities={checks[k]: br.severities.get(checks[k], "error") for k, _ in bad}),
-            relax, fix="set the class via to the smallest legal via (or a larger one), or lower the board's via "
-                       "minimums to the class via if the fab builds it; then check again"))
+            relax, needs_decision=True,
+            fix="set the class via to the smallest legal via (or a larger one), or lower the board's via "
+                "minimums to the class via if the fab builds it; then check again"))
     for D, d in getattr(board.rules, "via_sizes", None) or []:
         # Board Setup's predefined via sizes: offered to whoever edits the board, not laid by haslam's routers
         it = br.via_item("")

@@ -277,12 +277,13 @@ def _two_nets(tmp_path, pro, name="v"):
     return b
 
 
-def test_a_net_class_via_the_board_rules_refuse_blocks_with_the_smallest_legal_via(tmp_path):
+def test_a_net_class_via_the_board_rules_refuse_is_reported_with_the_smallest_legal_via(tmp_path):
     # the class lays 0.25 / 0.15 mm vias; the board asks a 0.3 mm hole and a 0.1 mm ring: every via is an error
     b = _two_nets(tmp_path, _pro(via=(0.25, 0.15), min_via=0.25, min_drill=0.3))
     rep = check(b, movable="none")
     f = next(f for f in rep["findings"] if f["code"] == "netclass_via_illegal")
-    assert rep["blocked"] and f["severity"] == "block" and f["proof"]
+    # a legal via exists: a warning that needs a decision, not a stop (routers sizing vias by the minimums pass)
+    assert not rep["blocked"] and f["severity"] == "warn" and f["needs_decision"]
     assert set(f["evidence"]["violates"]) == {"hole_size", "annular_width"}
     assert f["evidence"]["smallest_legal_via"] == [0.5, 0.3]     # 0.3 hole + 2 x 0.1 ring, from the rules
     r = {x["rule"]: x for x in f["relaxations"]}
