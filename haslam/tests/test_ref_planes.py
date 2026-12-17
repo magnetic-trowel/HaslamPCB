@@ -1,0 +1,96 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""haslam.route.ref_planes: which net and layers become reference planes, the stitching lattice, the zone text."""
+from types import SimpleNamespace
+
+import pytest
+from shapely.geometry import box
+
+from haslam.route import ref_planes as R
+
+
+def test_belov_cutoff_matches_the_cavity_table():
+    # docs/topics/physics/fields-si-emi.md section 5: 10, 7.5 and 5 mm grids, r 0.15 mm, er 4.3
+    for a, f in ((10.0, 3.39e9), (7.5, 4.77e9), (5.0, 7.78e9)):
+        assert R.belov_fp(a, 0.15, 4.3) == pytest.approx(f, rel=0.02)
+
+
+def test_lattice_pitch_inverts_the_cutoff():
+    a = R.lattice_pitch(1.0e9, 0.15, 4.5)
+    assert R.belov_fp(a, 0.15, 4.5) == pytest.approx(1.0e9, rel=1e-3)
+    assert R.lattice_pitch(2.0e9, 0.15, 4.5) < a          # a faster edge wants a denser lattice
+    assert R.lattice_pitch(None, 0.15, 4.5) is None
+
+
+def test_reference_net_prefers_the_primary_ground():
+    brief = dict(nets={"GND": dict(role="ground", subrole="ground"),
+                       "AGND": dict(role="ground", subrole="ground_secondary", confidence=0.9),
+                       "EARTH": dict(role="ground", subrole="chassis", confidence=0.99),
+                       "+5V": dict(role="rail")})
+    assert R.reference_net(brief)[0] == "GND"
+    brief["nets"].pop("GND")
+    assert R.reference_net(brief)[0] == "AGND"                 # chassis is never the signal reference
+    brief["nets"].pop("AGND")
+    assert R.reference_net(brief)[0] is None
+    assert R.reference_net(dict(nets={"+5V": dict(role="rail")}))[0] is None
+
+
+def test_inner_plane_layers():
+    cu4 = ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+    cu6 = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
+    assert R.inner_plane_layers(["F.Cu", "B.Cu"]) == []
+    assert R.inner_plane_layers(cu4) == ["In1.Cu", "In2.Cu"]
+    assert R.inner_plane_layers(cu6) == ["In1.Cu", "In4.Cu"]      # stripline layers between stay for routing
+    assert R.inner_plane_layers(cu4, "one", {"F.Cu": 10, "B.Cu": 50}) == ["In2.Cu"]
+    assert R.inner_plane_layers(cu4, "off") == []
+
+
+def test_copper_order_without_a_stackup():
+    b = SimpleNamespace(stackup=None, layers={"B.Cu": "signal", "In2.Cu": "signal", "F.Cu": "signal",
+                                              "In1.Cu": "power", "F.SilkS": "user"})
+    assert R.copper_order(b) == ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"]
+
+
+def _board(zones=(), keepouts=()):
+    rules = SimpleNamespace(edge_clearance=0.5, clearance=0.2, track_min=0.15, mask_margin=0.0,
+                            netclasses={}, netclass_patterns=[])
+    return SimpleNamespace(outline=[box(0, 0, 50, 40)], rules=rules, zones=list(zones), keepouts=list(keepouts),
+                           footprints=[])
+
+
+def test_pour_regions_stay_inside_and_below_other_zones():
+    z = SimpleNamespace(net="+5V", layers=["F.Cu"], priority=0, outline=box(10, 10, 20, 20))
+    hi = SimpleNamespace(net="+3V3", layers=["F.Cu"], priority=2, outline=box(30, 10, 40, 20))
+    k = SimpleNamespace(layers=["F.Cu"], copperpour=True, outline=box(0, 30, 10, 40))
+    [g] = R.pour_regions(_board([z, hi], [k]), "F.Cu", "GND", 0.2)
+    assert box(0, 0, 50, 40).buffer(-0.49).contains(g)                       # inside the outline less the edge
+    assert not g.intersects(box(10.1, 10.1, 19.9, 19.9).buffer(0.1))         # a priority-0 zone of another net: cut
+    assert g.contains(box(31, 11, 39, 19))                                    # a higher zone fills over the pour
+    assert not g.intersects(box(1, 31, 9, 39))                                # no-pour rule area
+    assert R.pour_regions(_board([z]), "B.Cu", "GND", 0.2)[0].area == pytest.approx(49 * 39)    # other layers are not cut
+
+
+def test_zone_chunks_name_priority_and_island_mode():
+    prm = dict(clearance=0.2, min_thickness=0.15, thermal_gap=0.2, spoke_width=0.25, connect="thru_hole_only")
+    [(uid, s)] = R.zone_chunks("GND", "B.Cu", [box(0, 0, 10, 10)], prm)
+    assert uid in s and '(name "haslam-ref:GND")' in s and "(priority 0)" in s
+    assert "(connect_pads thru_hole_only" in s and "island_removal_mode" not in s
+    [(_u, s1)] = R.zone_chunks("GND", "B.Cu", [box(0, 0, 10, 10)], prm, island_removal=1)
+    assert "(island_removal_mode 1)" in s1
+
+
+def test_carry_includes_reference_pours(tmp_path):
+    from haslam.joint.stages import carry_pc_zones
+    src = tmp_path / "src.kicad_pcb"
+    dst = tmp_path / "dst.kicad_pcb"
+    src.write_text('(kicad_pcb\n\t(version 20250114)\n\t(zone\n\t\t(net "GND")\n\t\t(name "keep")\n\t)\n'
+                   '\t(zone\n\t\t(net "GND")\n\t\t(name "haslam-ref:GND")\n\t)\n)\n', encoding="utf-8")
+    dst.write_text('(kicad_pcb\n\t(version 20250114)\n)\n', encoding="utf-8")
+    assert carry_pc_zones(src, dst) == 1
+    assert dst.read_text(encoding="utf-8").count("haslam-ref:GND") == 1
+
+
+def test_default_flow_runs_the_plane_parts():
+    from haslam.route import finish
+    assert finish.PARTS.index("planes") > finish.PARTS.index("power")       # pours fill what power copper left
+    assert "planes" in finish.COPPER_PARTS and "return_vias" in finish.COPPER_PARTS

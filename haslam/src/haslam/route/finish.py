@@ -20,18 +20,22 @@ KiCad's DRC itself (`gate=False`: each returns its changes as haslam.route.journ
   (c) `power`: power copper (haslam.route.power_copper): widening with current-proportional sharing
       and necks at small lands, rails above `zone_above_a` (5 A) as pours, ground vias at decap
       and IC ground pads, stitching;
-  (d) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
+  (d) `planes`: the circuit's ground poured on both outer layers of a two-layer board in the room the
+      routing left, and stitching vias between its fills (islands, and a lattice at the knee frequency
+      of the fastest known edge) on every board (haslam.route.ref_planes; inner planes come before routing);
+  (e) `return_vias`: a ground via next to each signal layer change between two planes of one net that has
+      none nearby (haslam.route.return_vias, from haslam.physics.return_path's findings);
+  (f) one gate (journal.gate): KiCad's DRC of the input (the caller's report when it has one) and
       of the output, compared by violation identity; noisy checks found by a second run of the
       input; reverts by attribution, then ddmin by stage, net and entry, each revert taking the
       entries that built on it. The board kept is never worse than the input (DRC by type, and
       unconnected);
-  (e) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
+  (g) hazards (haslam.hazards schema): the passes' land hazards, parts skipped for time, noisy
       checks, entries reverted.
 
 `pad_trim` (`trim`) can be added to `parts` (the bridge's pad_entry=edge cut), and `balance` (haslam.route.pad_balance:
 necks that balance the reflow heating of small two-terminal parts' lands; off by default until measured on a corpus),
-after `power`. `return_vias` (haslam.route.return_vias: a reference-net via next to each signal layer change that
-haslam.physics.return_path finds without one) is off by default until a sprint A/B; name it last.
+after `power`.
 
 Time (`time_s`): finish never runs past it. It plans against `time_s` less a safety margin
 (`safety_margin`: 15 s + 5 %, at most a quarter) for a gate DRC started late and the exit. Each part
@@ -55,8 +59,9 @@ from pathlib import Path
 
 from . import journal as J
 
-PARTS = ("tails", "taut", "power")
-OPTIONAL = ("trim", "balance", "return_vias")     # parts a caller names in `parts`; off by default
+PARTS = ("tails", "taut", "power", "planes", "return_vias")
+OPTIONAL = ("trim", "balance")     # parts a caller names in `parts`; off by default
+COPPER_PARTS = ("power", "planes", "return_vias")  # the copper parts a placement flow runs on its kept board (joint)
 DEFAULTS = dict(
     parts=PARTS,
     zone_above_a=5.0,       # A: power copper pours rails above this instead of widening their tracks
@@ -71,6 +76,7 @@ DEFAULTS = dict(
     power_opts=None,        # power_copper.DEFAULTS overrides
     balance_opts=None,      # pad_balance.DEFAULTS overrides (the `balance` part)
     return_vias_opts=None,  # return_vias.DEFAULTS overrides (the `return_vias` part)
+    planes_opts=None,       # ref_planes.DEFAULTS overrides (the `planes` part)
     operating=None,         # operating facts JSON for all passes (pad and net currents); default: HASLAM_OPERATING
 )
 
@@ -78,7 +84,7 @@ DEFAULTS = dict(
 # smoke sets (planning only, gates excluded): taut 2-124 s for 36-1,245 pads, rule D 4-10 s,
 # power copper's planning 2-15 s. A board without tracks (a task input) counts pads.
 COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0.005), balance=(3.0, 0.005),
-            return_vias=(5.0, 0.02))
+            return_vias=(5.0, 0.02), planes=(10.0, 0.03))
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 
 
@@ -134,6 +140,9 @@ def _pass(part, src, dst, o, wd, timeout, log):
     if part == "balance":
         from . import pad_balance
         return pad_balance.run(src, dst, opts=o.get("balance_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
+    if part == "planes":
+        from . import ref_planes
+        return ref_planes.run(src, dst, opts=o.get("planes_opts"), workdir=wd, timeout=timeout, log=log, gate=False)
     if part == "return_vias":
         from . import return_vias
         return return_vias.run(src, dst, opts=o.get("return_vias_opts"), workdir=wd, timeout=timeout, log=log,

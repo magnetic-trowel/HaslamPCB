@@ -1056,7 +1056,9 @@ class HaslamStages:
         out = self._path(it, "power")
         shutil.copy2(lay.board, out)
         _project(self.input, out)
-        rep = BR.finish_hook(out, self.input, d, ["power"], time_s, base_report=drc, log=lambda m: self.log(m))
+        from haslam.route.finish import COPPER_PARTS
+        rep = BR.finish_hook(out, self.input, d, list(COPPER_PARTS), time_s, base_report=drc,
+                             log=lambda m: self.log(m))
         summary = dict(kept=rep.get("kept"), entries=rep.get("entries"), seconds=rep.get("seconds"),
                        stage=(rep.get("stages") or {}).get("power"), skipped=(rep.get("parts") or {}).get("skipped"),
                        error=rep.get("error"))
@@ -1307,7 +1309,7 @@ class HaslamStages:
         # may use the write reserve) leaves the previous incumbent, never a cut-off file
         part = output.with_name(output.name + ".part")
         W.transplant(lay.board, tmp, part)
-        carry_pc_zones(lay.board, part)       # the kept board's power-copper pours (power_copper), if any
+        carry_pc_zones(lay.board, part)       # the kept board's power-copper and reference pours, if any
         if self._stage_mods:                  # opt-in (M3): the held stage copper and soft pours are output too
             from haslam.stage.integrate import carry_zones
             carry_zones(lay.board, part)
@@ -1357,18 +1359,32 @@ def power_copper_need(board_path):
     if hasattr(B, "stage_need"):
         if "power_copper" not in B.NEEDS:
             B.register_need("power_copper", *PC_NEED)
-        return float(B.stage_need("power_copper", size))
-    coef, feat, exp_, q = PC_NEED
-    return coef * max(1.0, float(size.get(feat) or 0.0)) ** exp_ * q
+        need = float(B.stage_need("power_copper", size))
+    else:
+        coef, feat, exp_, q = PC_NEED
+        need = coef * max(1.0, float(size.get(feat) or 0.0)) ** exp_ * q
+    return need + copper_parts_extra(size["pads"])
+
+
+def copper_parts_extra(pads):
+    """Seconds the copper parts after `power` (finish.COPPER_PARTS: planes, return_vias) add to the pass: their own
+    estimates (finish.COEF) and one KiCad refill each (finish.DRC_COEF), so they get a budget of their own."""
+    from haslam.route import finish as F
+    extra = [p for p in F.COPPER_PARTS if p != "power"]
+    return sum(F.COEF[p][0] + F.COEF[p][1] * pads + F.DRC_COEF[0] + F.DRC_COEF[1] * pads for p in extra)
+
+
+CARRIED_ZONES = ('(name "haslam-pc:', '(name "haslam-ref:')
 
 
 def carry_pc_zones(src, dst):
-    """Append to `dst` the power-copper zones of `src` (named haslam-pc:..., haslam.route.power_copper.zone_sexpr):
-    the joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
+    """Append to `dst` the copper zones haslam drew on `src`: power copper's (named haslam-pc:...,
+    haslam.route.power_copper.zone_sexpr) and the reference planes and pours (haslam-ref:..., haslam.route.ref_planes).
+    The joint loop's output is the input plus poses and routing, and these pours are routing a route task may add
     (the scorer transplants added zones). Returns how many were carried."""
     from haslam.route.critical_write import _blocks, _insert
     st = Path(src).read_text(encoding="utf-8")
-    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if '(name "haslam-pc:' in st[a:b]]
+    zs = [st[a:b] for _h, a, b in _blocks(st, ("zone",)) if any(t in st[a:b] for t in CARRIED_ZONES)]
     if not zs:
         return 0
     dt = Path(dst).read_text(encoding="utf-8")

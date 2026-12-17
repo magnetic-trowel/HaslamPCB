@@ -50,6 +50,7 @@ REGISTRY = {
     "taut": ("haslam.route.taut", "DEFAULTS"),
     "pad_balance": ("haslam.route.pad_balance", "DEFAULTS"),
     "return_vias": ("haslam.route.return_vias", "DEFAULTS"),
+    "ref_planes": ("haslam.route.ref_planes", "DEFAULTS"),
     "width_human": ("haslam.route.width_human", "DEFAULTS"),
     "loop": ("haslam.joint.loop", "DEFAULTS"),
     "stages": ("haslam.joint.stages", "STAGE_KEYS"),     # keys only (no defaults: each stage reads its own fallback)
