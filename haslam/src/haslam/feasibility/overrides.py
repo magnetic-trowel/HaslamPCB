@@ -1,0 +1,177 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Recorded rule changes: the decision the commanding LLM takes on a feasibility finding, written into a copy of
+the board's own design rules (board facts, never a haslam setting) with its provenance beside it.
+
+A change set (JSON):
+
+    {"changes": [
+       {"rule": "clearance", "value": 0.1, "scope": "all",
+        "reason": "the source's PADS rules give PAD_TO_PAD 4 mil; JLCPCB standard builds 0.09 mm",
+        "finding": "pad_spacing_below_clearance", "fab": "JLCPCB", "fab_class": "standard",
+        "fab_cost": "no surcharge", "decided_by": "<who decided>"},
+       {"rule": "via", "value": [0.45, 0.2]},
+       {"rule": "dru", "text": "(rule \"U101 field\" (condition \"A.insideCourtyard('U101')\") (constraint clearance (min 0.09mm)))"},
+       {"rule": "stackup", "text": "1+8+1 HDI: microvias B.Cu-In8.Cu", "reason": "..."}],
+     "note": "..."}
+
+Rules applied to the copy (`scope` "all", the default, or "netclass:NAME"):
+- clearance: net-class clearances above the value lowered to it, the board minimum too;
+- track_width: net-class track widths above the value lowered to it (the width haslam's routers use), the board
+  minimum track width too;
+- via: [diameter, drill]: net-class vias above it lowered to it, the board minimums (via diameter, hole, annular
+  ring) too;
+- microvia: [diameter, drill]: net-class and board microvia sizes;
+- hole_clearance, hole_to_hole: the board minimums;
+- dru: a custom rule appended to the .kicad_dru (checked with haslam.board.dru_check when KiCad's grammar is known);
+- stackup (or note): recorded only (applied: false): a stack-up the board does not state cannot be written by rule.
+Each applied change records the values before and after. The copy carries haslam-overrides.json: the source
+board (path, sha256 of each file), the changes and when; haslam.feasibility.check reports them as
+`constraints_changed`, so every later report says which constraints differ from the original board.
+The original board is never written.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+from .core import OVERRIDES
+
+APPLIED = ("clearance", "track_width", "via", "microvia", "hole_clearance", "hole_to_hole", "dru")
+RECORDED = ("stackup", "note")
+
+
+def _sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _classes(pro, scope):
+    cls = (pro.get("net_settings") or {}).get("classes") or []
+    if scope in (None, "", "all"):
+        return cls
+    name = scope.split(":", 1)[1] if scope.startswith("netclass:") else scope
+    out = [c for c in cls if c.get("name") == name]
+    if not out:
+        raise ValueError(f"no net class {name!r} in the project")
+    return out
+
+
+def _lower(obj, key, v, log):
+    old = obj.get(key)
+    if old is None or old > v + 1e-9:
+        obj[key] = v
+        log.append([key if "name" not in obj else f"{obj['name']}.{key}", old, v])
+
+
+def _floor(obj, key, v, log):
+    """Board minimums: lowered to v where above it (a minimum of 0 stays: it imposes nothing)."""
+    old = obj.get(key)
+    if old is not None and old > v + 1e-9:
+        obj[key] = v
+        log.append([key, old, v])
+
+
+def change(pro, dru_lines, ch):
+    """Apply one change to the project dict / custom-rule lines; -> [[what, before, after]] (None: recorded only)."""
+    r = ch.get("rule")
+    rules = pro.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {})
+    scope = ch.get("scope", "all")
+    log = []
+    if r == "clearance":
+        v = float(ch["value"])
+        for c in _classes(pro, scope):
+            _lower(c, "clearance", v, log)
+        _floor(rules, "min_clearance", v, log)
+    elif r == "track_width":
+        v = float(ch["value"])
+        for c in _classes(pro, scope):
+            _lower(c, "track_width", v, log)
+        _floor(rules, "min_track_width", v, log)
+    elif r in ("via", "microvia"):
+        D, d = (float(x) for x in ch["value"])
+        pre = "microvia_" if r == "microvia" else "via_"
+        for c in _classes(pro, scope):
+            _lower(c, pre + "diameter", D, log)
+            _lower(c, pre + "drill", d, log)
+        if r == "via":
+            _floor(rules, "min_via_diameter", D, log)
+            _floor(rules, "min_through_hole_diameter", d, log)
+            _floor(rules, "min_via_annular_width", round((D - d) / 2, 6), log)
+        else:
+            _floor(rules, "min_microvia_diameter", D, log)
+            _floor(rules, "min_microvia_drill", d, log)
+    elif r == "hole_clearance":
+        _floor(rules, "min_hole_clearance", float(ch["value"]), log)
+    elif r == "hole_to_hole":
+        _floor(rules, "min_hole_to_hole", float(ch["value"]), log)
+    elif r == "dru":
+        text = str(ch["text"]).strip()
+        if not text.startswith("(rule"):
+            raise ValueError("a dru change is one (rule ...) expression")
+        dru_lines.append(text)
+        log.append(["kicad_dru", None, text])
+    elif r in RECORDED:
+        return None
+    else:
+        raise ValueError(f"unknown rule change {r!r} (known: {', '.join(APPLIED + RECORDED)})")
+    return log
+
+
+def apply(board, spec, outdir, now=None):
+    """Copy the board (its .kicad_pcb and the project files of the same stem) to `outdir`, apply the change set
+    `spec` to the copy's .kicad_pro / .kicad_dru, and write the record (haslam-overrides.json) beside it.
+    -> dict(board: the copy's .kicad_pcb, record: the record)."""
+    board = Path(board)
+    out = Path(outdir)
+    if out.resolve() == board.parent.resolve():
+        raise ValueError("the copy must not overwrite the original board")
+    out.mkdir(parents=True, exist_ok=True)
+    srcs = sorted(p for p in board.parent.iterdir() if p.is_file() and p.stem == board.stem)
+    for p in srcs:
+        shutil.copy2(p, out / p.name)
+    prev = board.parent / OVERRIDES
+    record = json.loads(prev.read_text()) if prev.exists() else dict(changes=[])
+    rec = apply_in_place(out / board.name, spec, record=record, now=now,
+                         source=dict(path=str(board), files={p.name: _sha(p) for p in srcs}))
+    return dict(board=str(out / board.name), record=rec)
+
+
+def apply_in_place(board, spec, record=None, now=None, source=None):
+    """Apply `spec` to the project files beside `board` (a copy: never the original) and write the record."""
+    board = Path(board)
+    pro_p = board.with_suffix(".kicad_pro")
+    if not pro_p.exists():
+        raise FileNotFoundError(f"{pro_p}: no project file to hold the rules (KiCad 6+ projects only)")
+    pro = json.loads(pro_p.read_text())
+    dru_p = board.with_suffix(".kicad_dru")
+    dru_lines = []
+    done = []
+    for ch in spec.get("changes") or []:
+        log = change(pro, dru_lines, ch)
+        done.append(dict(ch, applied=log is not None, edits=log or []))
+    pro_p.write_text(json.dumps(pro, indent=2) + "\n")
+    if dru_lines:
+        old = dru_p.read_text() if dru_p.exists() else "(version 1)\n"
+        dru_p.write_text(old.rstrip("\n") + "\n" + "\n".join(dru_lines) + "\n")
+        try:
+            from haslam.board.dru_check import rejection
+            why = rejection(str(dru_p), str(board))
+        except Exception:   # noqa: BLE001 - the checker is optional here
+            why = None
+        if why:
+            raise ValueError(f"the custom rules after the change are rejected by KiCad's grammar: {why}")
+    rec = dict(record or dict(changes=[]))
+    stamp = now or _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+    for d in done:
+        d.setdefault("at", stamp)
+    rec["schema"] = "haslam.feasibility.overrides/1"
+    rec["changes"] = list(rec.get("changes") or []) + done
+    if source:
+        rec.setdefault("sources", []).append(dict(source, at=stamp))
+    if spec.get("note"):
+        rec.setdefault("notes", []).append(spec["note"])
+    board.with_name(OVERRIDES).write_text(json.dumps(rec, indent=1) + "\n")
+    return rec

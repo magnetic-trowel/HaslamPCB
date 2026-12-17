@@ -70,6 +70,12 @@ def run(a):
             Path(a.report).write_text(text + "\n")
         print(text, flush=True)
         return 2
+    # the early feasibility check (haslam.feasibility, seconds): a board that cannot be built under its own rules is
+    # not placed or routed; the findings, with the relaxations that remove them, are the report
+    from haslam.feasibility import gate
+    stop, feas = gate(a.input, out, movable="unlocked", log=_log)
+    if stop is not None:
+        return _stopped(a, stop, wd if own else None)
     stage_menu = None
     q = {k.rsplit(".", 1)[-1]: v for k, v in S.current().items()}
     if q.get("stage_modules") == "auto":
@@ -134,6 +140,7 @@ def run(a):
                    output_exists=written)
     finally:
         rep["physics_fidelity"] = dict(mode=a.physics_fidelity, k=a.physics_k)
+        rep["feasibility"] = feas
         if hasattr(stages, "place_hazards"):
             # errors of locked parts only, left out of legality (haslam.place.pipeline.locked_input_errors)
             rep.setdefault("hazards", []).extend(stages.place_hazards())
@@ -187,6 +194,21 @@ def run(a):
         Path(a.report).write_text(text + "\n")
     print(text, flush=True)
     return 0 if rep.get("status") in ("ok", "partial") else 2
+
+
+def _stopped(a, rep, wd=None):
+    """Write the report of a run the feasibility check stopped (haslam.feasibility.gate); exit 2 (no output)."""
+    if wd is not None:
+        shutil.rmtree(wd, ignore_errors=True)
+    from haslam.hazards import finalize
+    rep = finalize(rep)
+    from haslam.budget import clock
+    rep["budget"] = clock().report()
+    text = json.dumps(rep, default=str)
+    if a.report:
+        Path(a.report).write_text(text + "\n")
+    print(text, flush=True)
+    return 2
 
 
 def _default_flow(a, out, wd):
