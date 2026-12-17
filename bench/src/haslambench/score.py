@@ -115,11 +115,12 @@ def _summarize(report, refs=None, base=None, fixed=None, human=None):
                               footprint_refs `refs`);
       errors_by_type_within / errors_by_type_locked   errors inside one footprint / of locked parts only, own
                               or inherited (what the part or the input is, reported as before);
-      errors_inherited, errors_by_type_inherited, netless_shorts   what was left out;
+      errors_inherited, errors_by_type_inherited, netless_shorts   what was left out (a type the report lists only
+                              up to its cap is never inherited: its unlisted violations may be the method's);
       errors_by_type_beyond_human, errors_by_type_between_beyond_human   own errors the human layout's DRC
                               report `human` does not have (None without it).
     Without base every violation but a net-less short is the method's."""
-    sp = tools.split_drc(report, base, fixed)
+    sp = tools.split_drc(report, base, fixed, unsure=_report_capped(report))
     own = dict(report, violations=sp["own"])
     d = tools.summarize_drc(own)
     sc = tools.drc_by_scope(own, refs=refs)
@@ -134,6 +135,14 @@ def _summarize(report, refs=None, base=None, fixed=None, human=None):
         d.update(errors_by_type_beyond_human=tools.errors_by_type(beyond),
                  errors_by_type_between_beyond_human=tools.drc_by_scope(dict(violations=beyond), refs=refs)["between"])
     return d
+
+
+def _report_capped(report):
+    """Types a DRC report lists only up to its cap (DRC_TYPE_CAPS, any severity): the report may leave some out."""
+    n = {}
+    for v in report.get("violations", []):
+        n[v.get("type")] = n.get(v.get("type"), 0) + 1
+    return {t for t, c in n.items() if c in DRC_TYPE_CAPS}
 
 
 def _placement_types(by):

@@ -570,7 +570,7 @@ def rigid_violation(v, refs):
     return (not got[0] and got[1] > 0) or within_footprint(v, refs) or locked_only(v, refs)
 
 
-def split_drc(report, base=None, fixed=None, ignore=ENV_DEPENDENT_CHECKS):
+def split_drc(report, base=None, fixed=None, ignore=ENV_DEPENDENT_CHECKS, unsure=()):
     """The violations of a DRC report (ignored checks left out), split three ways (score 16):
       netless    shorting_items between items that carry no net (netless_short): not shorts, dropped;
       inherited  violations the task input already has (`base`: the input's own DRC report): the same type
@@ -578,7 +578,9 @@ def split_drc(report, base=None, fixed=None, ignore=ENV_DEPENDENT_CHECKS):
                  and `fixed(v)` true when given (the caller's rule that no allowed change can move the items
                  relative to each other);
       own        the rest: the method's.
-    Without `base` nothing is inherited. Severity is not compared: the input and the output share one project."""
+    Without `base` nothing is inherited. Severity is not compared: the input and the output share one project.
+    Types in `unsure` are never inherited: where the output's report lists only the first violations of a type (its
+    cap), the unlisted ones may be the method's, so none of that type is taken off its count."""
     avail = _key_counts(base)
     own, inherited, netless = [], [], []
     for v in report.get("violations", []):
@@ -588,7 +590,7 @@ def split_drc(report, base=None, fixed=None, ignore=ENV_DEPENDENT_CHECKS):
             netless.append(v)
             continue
         k = violation_key(v)
-        if k is not None and avail.get(k) and (fixed is None or fixed(v)):
+        if k is not None and avail.get(k) and v.get("type") not in unsure and (fixed is None or fixed(v)):
             avail[k] -= 1
             inherited.append(v)
         else:

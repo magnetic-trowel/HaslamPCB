@@ -472,6 +472,19 @@ def test_placement_errors_beyond_the_human_layout_item_by_item():
     assert score._summarize(out, refs)["errors_by_type_beyond_human"] is None     # no human report: unknown
 
 
+def test_a_type_at_the_reports_cap_is_never_inherited():
+    refs = _refs("U1")
+    cap = score.DRC_TYPE_CAPS[0]
+    vs = [_u("item_on_disabled_layer", (f"Segment [<no net>] on In1.Cu", f"s{i}")) for i in range(cap)]
+    full = dict(violations=vs, unconnected_items=[])
+    d = score._summarize(full, refs, base=full, fixed=lambda v: tools.rigid_violation(v, refs))
+    # all listed ones are the input's, but KiCad stopped listing at the cap: the rest may be the method's
+    assert d["errors_inherited"] == 0 and d["errors_by_type"] == {"item_on_disabled_layer": cap}
+    short = dict(violations=vs[:-1], unconnected_items=[])
+    d = score._summarize(short, refs, base=full, fixed=lambda v: tools.rigid_violation(v, refs))
+    assert d["errors_inherited"] == cap - 1 and d["errors"] == 0
+
+
 def test_blocking_errors_are_rigid_and_cannot_be_inherited():
     refs = _refs("R1", "R2", "PCIE1", locked=("J4",))
     rep = dict(violations=[
