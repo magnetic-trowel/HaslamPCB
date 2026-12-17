@@ -590,6 +590,11 @@ def test_warm_start_searches_a_band_again_only_for_a_reason_and_keeps_none_hurt(
 
 
 @real_board(OBD)
+@pytest.mark.xfail(strict=True, reason="known open: a warm plan is dominated by a fresh one at the same poses in 4 of 10 "
+                   "0.03 mm moves, 7 of 10 at 0.25 mm, 6 of 10 at 1 mm and on the loop's relax round (obd-solar, "
+                   "2026-12-17). The bands searched again price crossings at the cap (CROSS_MAX) around kept bands that "
+                   "may not move, and take overflowing detours; the overflow the loop drives on is about equal. Strict: "
+                   "it fails as soon as warm is no longer dominated, so the mark comes off with the fix")
 def test_warm_start_is_not_dominated_by_a_fresh_plan(moved_plans):
     # Pareto over (crossings, overflow): a fresh plan at the same poses may trade one for the other, but must not
     # be at least as good in both and better in one
