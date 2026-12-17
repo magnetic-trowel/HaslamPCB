@@ -1715,7 +1715,42 @@ python check10p.py RUN p07-1-1000-68 p13-0-1200-68 p02-0-820-100
 python study10p.py SELECTIVE loss_W filtered_V
 ```
 
-**Next submodule work.** Derive stitch sites and candidate corridors from actual terminal geometry and layer rules. Validate on unrelated circuits with split planes, angled obstacles and competing returns. Benchmark dominance pruning against exhaustive controls on unseen boards before relying on it to reject candidates. Keep device-specific placement priors and model assumptions in fixtures.
+### M10 automatic returns
+
+The [geometry planner](../../../tools/research/buck/paths10.py) accepts arbitrary single-polygon terminal shapes in board coordinates. The electrical input maps each return net to its associated forward nets. Specify this mapping from the netlist and current intent. Geometry alone cannot tell which reference a signal needs. The KiCad adapter reads a two-layer board's outline, front SMD lands, existing copper and keepouts. Supply fabrication clearances and widths explicitly.
+
+Grow shared signal trunks in free space. Use direct visibility where possible, otherwise traverse a constrained triangulation and shorten the path across visible portals. Sample via sites on offset pad boundaries. Reject blocked annuli and launches, then backtrack over competing sites with the most constrained pad first. Join the projected trunks and stitches on the reference layer. Clip neither the requested corridor width nor the fabrication clearance to force a solution. Reserve prior return domains before planning subsequent ones. The converter can also use [terminal-driven returns](../../../tools/research/buck/pour10.py) via `generate(d,seed,width,planner=automatic(d,half))`. The converter adapter supplies the modeled return terminals, then the existing maze routes the remaining nets. This adapter protects a bounding box and does not guarantee an uninterrupted reference beneath every later maze segment.
+
+**Evidence.** The [controlled study](../../../tools/research/buck/loops10.py) exercised 100 distinct terminal configurations with paired 1.4 and 2.3 mm corridor widths. Each family varied terminal positions, rectangular, oval and circular lands, orientations and forward width. The slot is an angled reference-layer exclusion. All 200 saved boards passed KiCad refill, connectivity and DRC apart from library warnings. Reopened polygons covered the projected forward traces and stitch annuli. The vectorized site search reproduced all recorded segment endpoints and vias. A separate discrete buck smoke test routed the power returns and passed KiCad. These are routing and impedance fixtures, not functional qualifications of five products.
+
+| Topology | Boards | 1 mm reference front | Recovered from 1.4 mm first front | Recovered from first two layers |
+| --- | ---: | ---: | ---: | ---: |
+| Point to point | 40 | 3 | 3 | 3 |
+| Series element with shunt branch | 40 | 7 | 6 | 7 |
+| Multidrop supply | 40 | 8 | 8 | 8 |
+| Separate analog and digital returns | 40 | 4 | 4 | 4 |
+| Angled reference exclusion | 40 | 3 | 3 | 3 |
+
+[Ledger](buck-m10-loops.csv). Rank within each topology by maximum self resistance, maximum self inductance, maximum absolute mutual inductance at 10 MHz and saved return area. Those are experiment axes. Use the generic vector functions for other selections. Compare impedance matrices by maximum relative Frobenius error over 0.1, 1, 10 and 30 MHz. Each field uses one through-thickness cell. A 0.05 mm contact inset avoids boundary errors on simplified curved pads. Changing the inset to 0.075 mm changed impedance by up to 3.56% on ten controls.
+
+- On the same 1 mm mesh, cycle-space reduction and QR agreed to within 1.5 × 10⁻¹⁴ relative matrix error. Independent exhaustive dominance recovered the same 25 front IDs. All 100 self-resistance, 100 self-inductance and 60 mutual comparisons agreed in direction. Ten direct complex constrained solves also agreed with QR at 10 MHz on the original 1.4 mm meshes to within 4 × 10⁻¹⁵.
+- Remeshing from 1.4 to 1 mm changed impedance by 2.98% median, 11.30% p95 and 24.45% maximum. Self directions held but four of twenty mutual changes on the separate returns reversed. Across six targeted controls, including the largest error and the missed filter layout, moving from 1 to 0.7 mm changed impedance by up to 2.45%. These are sensitivity checks, not error bounds.
+- Replaying [two-layer pruning](../../../tools/research/buck/pareto10.py) retained 84 of 200 for refinement and recovered 25/25 in this sample. The single coarse front retained 35 and missed one. Treat two layers as an optional workload policy. Use matched resolution for direction-sensitive comparisons. Test unseen circuit families before relying on pruning.
+- Planning from loaded boards took 10.75 ms median and 20.36 ms p95 in replay. Ten serial matched 1 mm field pairs alternated order and took 3.54 s screen versus 5.19 s reference, 1.47× including extraction. Across all 200 boards, separate concurrent runs used 96.86 and 168.48 worker-seconds. Neither timing includes KiCad. The ledger's plan_s records the initial non-vectorized generation.
+
+**Reproduction.** Run with Shapely 2.1 or newer and the earlier research environment. The optional fourth argument of refineloops10.py accepts a front count for selective reference work. The full audit requires every row.
+
+```sh
+python loops10.py RUN 20
+python refineloops10.py RUN 20 1
+python refineloops10.py RUN 20 1 screen
+python auditloops10.py RUN 20 --dense
+python auditloops10.py RUN 20 --matched
+python replayloops10.py RUN 20 1
+python -m unittest test_paths10
+```
+
+**Open work.** Replace sampled stitch locations with continuous optimization where needed, negotiate conflicting return domains, support multilayer transitions and pours with interior cutouts, and refine meshes near contacts and narrow branches. A blocked search is not proof of infeasibility. The current adapter assumes unique front SMD terminals, straight stitch launches and through vias. Keep placement priors in fixtures. No host integration.
 
 ## M11–M12. Autonomous design
 

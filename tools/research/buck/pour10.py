@@ -55,16 +55,34 @@ def rectangle(pos,half):
     return (pos['J1'][0]-4,pos['Q2'][1]-half,pos['J2'][0]+4.6,pos['Q2'][1]+half)
 
 
-def generate(d,seed,width=.8):
+def automatic(d,half):
+    """Use the same return terminals as the discrete multiport extraction."""
+    from shapely.geometry import box
+    from paths10 import Land,plan
+    if d.integrated:
+        raise ValueError('discrete fixture only')
+    ports = {'J1.2','J2.2','Q2.1',*(ref+'.2' for ref in d.bank)}
+    def planner(parts,pos):
+        lands = {}
+        for ref,p in parts.items():
+            x,y = pos[ref]
+            for i,u,v,w,h in p['lands']:
+                g = box(x+u-w/2,y+v-h/2,x+u+w/2,y+v+h/2)
+                lands[f'{ref}.{i}'] = Land(p['pins'][str(i)],g)
+        return plan(box(11,11,69,59),lands,{'GND':[]},terminals=ports,width=.3,half=half)[1]['GND']
+    return planner
+
+
+def generate(d,seed,width=.8,*,planner=None):
     p = build(d)
     pos = layout(p,seed)
-    plane = corridor(pos,3.6)
+    plane = corridor(pos,3.6) if planner is None else planner(p,pos)
     first = None
     for trial in range(6):
         try:
             t,v = route(p,pos,seed+trial*100000,width,first,reserve=bool(trial%2),
                         plane=plane)
-            return pos,t,v
+            return (pos,t,v) if planner is None else (pos,t,v,plane)
         except ValueError as e:
             if not str(e).startswith('unrouted '):
                 raise
@@ -73,9 +91,9 @@ def generate(d,seed,width=.8):
 
 
 def board(d,layout,half,stack):
-    pos,t,v = layout
+    pos,t,v = layout[:3]
     parts = build(d)
-    plane = corridor(pos,half)
+    plane = layout[3] if len(layout)>3 else corridor(pos,half)
     code = sorted(records(parts)['nets']).index(plane.net)+1
     return render(parts,pos,stack,t,v).rstrip()[:-1]+plane.zone(code,.25,.2)+'\n)\n'
 
@@ -96,4 +114,6 @@ def fill(path,d,routes,half,stack='thin'):
         if issues or r['unconnected_items']:
             raise ValueError(str((issues+r['unconnected_items'])[:1])[:350])
     warnings = inspect(path,build(d),stack)
+    if len(routes)>3:
+        return routes[3].verify(saved_fills(path),load(path).vias),warnings
     return verify(path,routes[0],half),warnings

@@ -34,6 +34,22 @@ def prune(vectors,errors=None):
     return {keys[i] for i in kept}
 
 
+def shortlist(vectors,layers,errors=None):
+    """Peel successive fronts for refinement without scalar performance cutoffs."""
+    if not isinstance(layers,int) or layers<1:
+        raise ValueError('positive layer count required')
+    left = dict(vectors)
+    selected = set()
+    for _ in range(layers):
+        if not left:
+            break
+        front = prune(left,None if errors is None else {k:errors[k] for k in left})
+        selected.update(front)
+        for k in front:
+            del left[k]
+    return selected
+
+
 def diversify(vectors,groups,capacity):
     """Select distinct parents by Pareto layer and normalized crowding distance."""
     if capacity<0 or capacity>len(set(groups.values())) or groups.keys()!=vectors.keys():

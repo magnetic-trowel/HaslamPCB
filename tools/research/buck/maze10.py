@@ -91,6 +91,7 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
     codes = {k:i for i,k in enumerate(sorted(nets),1)}
     obstacles,tracks,vias = [],[],[]
     pads = {k:[] for k in nets}
+    terminal = {}
     phase,escapes = fanout(parts['U1'])
     if not planned:
         escapes = {}
@@ -109,30 +110,34 @@ def route(parts,pos,seed,preferred=.55,first=None,*,planned=True,reserve=False,p
             # Q3A drain fingers already touch the common drain land.
             if net and not (ref.startswith('Q') and 5<=i<=8):
                 pads[net].append((round(x),round(y),ref))
+                terminal[net,round(x),round(y),ref] = f'{ref}.{i}'
     if plane:
         if plane.layer!='B.Cu':
             raise ValueError('two-layer router expects a back reference')
         def grid_point(xy):
             return tuple(round(10*(v-11)) for v in xy)
-        stitches = {ref:grid_point(xy) for ref,xy in plane.sites.items()}
+        stitches = {key:tuple(round((a-11)*10,5) for a in xy) for key,xy in plane.sites.items()}
         # Reserve the bounding box even for angled zone edges.
         corridor = grid_point([min(c) for c in zip(*plane.outline)]+[max(c) for c in zip(*plane.outline)])
         ground = codes[plane.net]
-        if not stitches.keys()<={ref for _,_,ref in pads[plane.net]}:
-            raise ValueError('missing return pad')
+        used = set()
         obstacles.append((*corridor,1,ground,0))
         remaining = []
         for x,y,ref in pads[plane.net]:
-            if ref in stitches:
-                a,b = stitches[ref]
+            key = ref if ref in stitches else terminal[plane.net,x,y,ref]
+            if key in stitches:
+                used.add(key)
+                a,b = stitches[key]
                 tracks.append((x,y,a,b,0,ground,.3))
                 obstacles.append((min(x,a)-1.5,min(y,b)-1.5,max(x,a)+1.5,max(y,b)+1.5,0,ground,0))
                 if (a,b,ground) not in vias:
                     vias.append((a,b,ground))
                     obstacles.append((a-3,b-3,a+3,b+3,2,ground,2))
-                if ref!=plane.anchor:
+                if key!=plane.anchor:
                     continue
             remaining.append((x,y,ref))
+        if used!=stitches.keys():
+            raise ValueError('missing return pad')
         pads[plane.net] = remaining
     if reserve:
         # Give small passive pads a reachable layer-change option. Reserve
