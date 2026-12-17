@@ -372,6 +372,88 @@ def test_occupancy_of_a_meander_courtyard_frees_the_space_beside_it():
     assert len(p.rots[0].boards) > 1
 
 
+def _folded_meander(b, net):
+    """The fixture's U1 with no courtyard and a meander folded into its pad 1 as custom copper (strayshapes folds a
+    module's RF trace so), that pad on `net`: (footprint, pad, the meander's box in the library frame)."""
+    fp = next(f for f in b.footprints if f.ref == "U1")
+    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
+    g = _meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0).difference(shapely.box(cx0, cy0, cx1, cy1)).buffer(-0.05)
+    q = fp.pads[0]
+    assert q.lrot == 0
+    q.shape, q.net = "custom", net
+    q.outline = shapely.affinity.translate(g, -q.lx, -q.ly)
+    fp.courtyard = []
+    return fp, q, shapely.affinity.translate(shapely.box(*q.outline.bounds), q.lx, q.ly)
+
+
+def test_a_part_carrying_an_antenna_keeps_the_occupancy_of_its_boxes():
+    """An antenna is tuned for the free space around it: a part carrying one (a meander on an RF net folded into a
+    module, an antenna by its reference) is modelled by its boxes, as before the shape cover, and the placer says
+    so; the same meander on a ground net (a heat spreader) still gets the cover of its shape."""
+    from haslam.place.antenna import antenna_parts
+    from haslam.place.problem import poly_cover_rects
+
+    def pieces(P, ref):
+        p = next(r for r in P.parts if r.ref == ref)
+        return p, shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+
+    b = load(FIXTURE)
+    fp, q, mbox = _folded_meander(b, "/RF/ANT_915")
+    assert "RF net" in antenna_parts(b)[fp.uuid]
+    P = Problem.build(b, custom_pad_copper=True)
+    p, u = pieces(P, "U1")
+    assert u.buffer(1e-6).covers(mbox)                           # the meander's whole box, as main had it
+    assert len(p.rots[0].boards) == 1
+    assert any(n.startswith("U1: antenna (") for n in P.notes)
+
+    b = load(FIXTURE)
+    fp, q, mbox = _folded_meander(b, "GND")                      # a heat spreader's copper
+    assert fp.uuid not in antenna_parts(b)
+    P = Problem.build(b, custom_pad_copper=True)
+    p, u = pieces(P, "U1")
+    assert u.intersection(mbox).area < 0.85 * mbox.area and len(p.rots[0].boards) > 1
+    assert not any(n.startswith("U1: antenna") for n in P.notes)
+
+    # the meander inside a drawn courtyard of a part classed an antenna by its reference: four strips, as main
+    b = load(FIXTURE)
+    fp = next(f for f in b.footprints if f.ref == "U1")
+    cx0, cy0, cx1, cy1 = shapely.union_all(fp.courtyard).bounds
+    fp.courtyard = [_meander_module(cx0, cy0, cx1 - cx0, cy1 - cy0)]
+    fp.ref = fp.fields["Reference"] = "AE7"
+    P = Problem.build(b)
+    p, u = pieces(P, "AE7")
+    g = fp.courtyard[0]
+    st = shapely.union_all([shapely.box(*r) for r in poly_cover_rects(g, (g.bounds[2] - g.bounds[0]) / 4)])
+    assert u.buffer(1e-6).covers(st)
+
+
+def test_antenna_parts_from_board_facts():
+    """Antennas by their text (reference, value, library), and copper past a land on a net that carries RF, by its
+    name or by the antenna KiCad named it after; shaped lands on other nets (touch pads, inductors) are none."""
+    from haslam.place.antenna import antenna_parts
+    b = load(FIXTURE)
+    ae1 = next(f for f in b.footprints if f.ref == "AE1")
+    assert antenna_parts(b) == {ae1.uuid: "classed an antenna by its reference, value or library"}
+    for net, is_ant in (("Net-(AE101-Pad1)", True), ("/RF/ANT_915", True), ("ANT", True),
+                        ("COL2", False), ("GND", False), ("+3V3", False), ("Net-(C17-Pad1)", False)):
+        b = load(FIXTURE)
+        fp, q, _ = _folded_meander(b, net)
+        assert (fp.uuid in antenna_parts(b)) is is_ant, net
+    # a chip antenna under another reference, named by its footprint (easyeda2kicad:ANT-SMD_L3.2-W1.6, U6)
+    b = load(FIXTURE)
+    u1 = next(f for f in b.footprints if f.ref == "U1")
+    u1.lib_id = "easyeda2kicad:ANT-SMD_L3.2-W1.6"
+    assert "names an antenna" in antenna_parts(b)[u1.uuid]
+    u1.lib_id = "easyeda2kicad:ANTMAN-12"
+    assert u1.uuid not in antenna_parts(b)
+    # an RF pad whose custom shape stays inside its land is no radiator
+    b = load(FIXTURE)
+    fp, q, _ = _folded_meander(b, "ANT")
+    w, h = q.size
+    q.outline = shapely.box(-w / 2, -h / 2, w / 2, h / 2)
+    assert fp.uuid not in antenna_parts(b)
+
+
 def test_relaxing_bodies_frees_a_locked_module_too():
     """Regression (obsidian): a locked courtyard-less module (an Arduino under its shield)
     kept its whole body as an obstacle when the board was too full; relax_bodies now frees
