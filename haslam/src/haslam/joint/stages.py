@@ -899,6 +899,14 @@ class HaslamStages:
         ropts = dict(keep=bool(self.opts.get("keep")), passes=int(self.opts.get("window_passes", 3)))
 
         def one(k, out, budget):
+            # each restart draws its uuids from its own seeded stream (a thread does not inherit the run's scope, and
+            # two threads sharing one stream would interleave in a racy order)
+            import hashlib
+            from haslam.route.critical_write import seeded_uuids, uuid_seed
+            with seeded_uuids(uuid_seed("route_window", it, k, seed, hashlib.sha256(Path(locked).read_bytes()).hexdigest())):
+                return _one(k, out, budget)
+
+        def _one(k, out, budget):
             return route_open(locked, out, seed=seed + 7919 * k, time_s=budget, workdir=wd / f"r{k}" if k else wd,
                               opts=ropts, log=lambda m: self.log(f"incremental{'' if not k else ' #' + str(k)}: {m}"))
         t0 = clock_now()

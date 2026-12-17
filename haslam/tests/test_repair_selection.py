@@ -28,7 +28,7 @@ def test_gate_reuses_only_unchanged_input(tmp_path, monkeypatch):
     gate = electrical.Gate(path)
     calls = []
 
-    def measure(board, seconds):
+    def measure(board, seconds, copper_from=None):
         calls.append(board)
         if seconds <= 0:
             raise TimeoutError()
@@ -128,7 +128,7 @@ def test_an_electrical_check_that_cannot_run_does_not_reject(tmp_path, monkeypat
     gate = electrical.Gate(tmp_path / "b.kicad_pcb")
     assert gate.enabled
 
-    def boom(board, seconds):
+    def boom(board, seconds, copper_from=None):
         raise TimeoutError("no electrical verification budget")
 
     monkeypatch.setattr(gate, "measure", boom)
@@ -145,11 +145,17 @@ def test_a_malformed_netlist_gives_no_loads(tmp_path, monkeypatch):
         electrical.loads(tmp_path / "b.kicad_pcb", strict=True)
 
 
-def test_without_width_check_the_gate_is_off(tmp_path, monkeypatch):
+def test_the_checker_is_part_of_the_package(tmp_path, monkeypatch):
+    """The gate's checker is haslam.physics.width_check: it runs from any directory and with no PYTHONPATH, so
+    an enabled gate never depends on a research checkout being present."""
+    import subprocess
+    import sys
     monkeypatch.setenv("HASLAM_POWER_NETLIST", str(tmp_path / "netlist.json"))
-    monkeypatch.setenv("HASLAM_WIDTH_CHECK", str(tmp_path / "missing.py"))
-    gate = electrical.Gate(tmp_path / "b.kicad_pcb")
-    assert not gate.enabled and gate.check("a", "b")["accepted"]
+    monkeypatch.delenv("PYTHONPATH", raising=False)
+    assert electrical.Gate(tmp_path / "b.kicad_pcb").enabled
+    r = subprocess.run([sys.executable, "-m", "haslam.physics.width_check", "--help"], cwd=tmp_path,
+                       env=electrical._checker_env(), capture_output=True, text=True)
+    assert r.returncode == 0 and "--optimization" in r.stdout
 
 
 def test_lastmile_is_opt_in(tmp_path, monkeypatch):
@@ -177,3 +183,21 @@ def test_lastmile_is_opt_in(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "_last_mile", lambda *a: pytest.fail("lastmile ran without --lastmile"))
     cli.bridge_finish(a, NS(), None, None, None, {}, judge(out))
     assert calls == ["close", "full"]
+
+
+def test_the_candidate_is_judged_with_the_originals_current_estimates(tmp_path, monkeypatch):
+    """Estimated currents and their confidence read copper (net_current's copper tier): the candidate is checked
+    with the original's copper, so widening a net cannot turn its warn into a new failure."""
+    path = tmp_path / "board.kicad_pcb"
+    path.write_text("one")
+    (tmp_path / "netlist.json").write_text('{"nets":[]}')
+    gate = electrical.Gate(path)
+    seen = []
+
+    def measure(board, seconds, copper_from=None):
+        seen.append((board, copper_from))
+        return dict(nets={"A"}, fail=[])
+
+    monkeypatch.setattr(gate, "measure", measure)
+    assert gate.check(path, "candidate")["accepted"]
+    assert seen == [(path, None), ("candidate", path)]

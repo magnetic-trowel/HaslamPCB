@@ -222,10 +222,10 @@ def _capacitance(v: str) -> float | None:
     if not v:
         return None
     mult = {'p': 1e-12, 'n': 1e-9, 'u': 1e-6, 'U': 1e-6, 'N': 1e-9, 'P': 1e-12}
-    m = re.search(r'(?<![\w.])(\d+)([pnu])(\d+)(?:F)?(?![\w.])', v)            # 4u7, 2n2, 4p7
+    m = re.search(r'(?<![\w.])(\d+)([pnuPNU])(\d+)(?:F)?(?![\w.])', v)       # 4u7, 2n2, 4p7, 0U1 (100 nF)
     if m:
         return float(f"{m.group(1)}.{m.group(3)}") * mult[m.group(2)]
-    m = re.search(r'(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*([pnuPNU])(?:F|f)?(?![a-zA-Z])', v)
+    m = re.search(r'(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*([pnuPNU])(?:F|f)?(?![a-zA-Z\d])', v)
     if m:
         return float(m.group(1)) * mult[m.group(2)]
     m = re.search(r'(?<![\w.])(\d+(?:\.\d+)?|\.\d+)\s*[mM][fF](?![a-zA-Z])', v)          # 1mF

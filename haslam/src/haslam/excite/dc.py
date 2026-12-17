@@ -251,12 +251,16 @@ def _pads(board):
     every pad: the field solve splits the pin's current over them by their conductance), so they are listed once.
     Listed twice, every token list built from them named the pin twice: a regulator's output `[U4.2, U4.2]` summed
     its injection twice in its heat (2x the loss of a SOT-223 LDO), and a part's supply pads were over-counted in its
-    rails' shares. The entry keeps the first non-empty pin type and function among the pads."""
+    rails' shares. The entry keeps the first non-empty pin type and function among the pads. A pad without a number
+    is no pin (no entry)."""
     out, at = {}, {}
     for f in board.footprints:
         out.setdefault(f.ref, [])            # a part with no pad on a net is still a part (no copper of its own)
         for p in f.pads:
-            if not p.net:
+            if not p.net or not p.number:
+                # a pad without a number is no pin of the part (a copper shape of the footprint: tinysniff's gas
+                # sensors' heater and electrode pads on VCC, GND and CH4): its token REF. named all of them, so a
+                # load's supply and return pads were one token on several nets and its current balanced on none
                 continue
             e = (p.number, p.net, p.pintype or "", (p.pinfunction or "").split("/")[0].strip())
             k = (f.ref, p.number, p.net)
@@ -1787,6 +1791,81 @@ def _mean(V, toks):
     return float(np.mean(np.real(vals))) if vals else None
 
 
+def _load_sources(pl, ld):
+    """(the source pads on load ld's rail, its source's ground pads): what the load's drop is read against."""
+    f = pl.feeds[ld["rail"]]
+    if f["kind"] == "cell":
+        c = f["cell"]
+        src_r = [f"{c['rect']}.{n}" for n, nt, _, _ in pl.pads.get(c["rect"], []) if nt == ld["rail"]] if c["rect"] else \
+            [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == ld["rail"]]
+        src_g = [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt in pl.grounds]
+        if _top(c) == "inverting_buck_boost" and not src_g and c.get("ind"):
+            # an inverter's IC has no ground pin (its reference is the negative rail): its ground is where its
+            # inductor's current returns
+            src_g = [f"{c['ind']}.{n}" for n, nt, _, _ in pl.pads.get(c["ind"], []) if nt in pl.grounds]
+    else:
+        src_r, src_g = f["out"], f["gnd"] or []
+    if ld.get("ret"):
+        # a split-supply load's other side is its negative rail, whose source stands in for the ground
+        src_g = _feed_pads(pl, ld["ret"])
+    return src_r, src_g
+
+
+def unpowered_loads(pl, V, info):
+    """The loads of one balanced DC solve that no forward voltage reaches: a load takes its current only while the
+    voltage across it, its rail's less its drop, is above zero (a constant-current load would otherwise deliver
+    energy). Two ways a balanced solve puts one there: its supply pad shares no piece of the network (copper and
+    lumped parts) with its source's pads, so its current returns through parts off its rail only; or it shares one
+    through parts whose resistance at the load's current drops more than the rail's voltage (a rail piece cut off its
+    source and tied to the rest only through a divider or a pull-down). A regulator whose input is so starved takes
+    the loads of the rails it feeds with it (dj-bauer dac-pcb: an LDO's and a ferrite's input on the cut +3.3V
+    piece)."""
+    net = info["net"]
+
+    def comp(ts):
+        return {int(net.comp[net.term_node[t]]) for t in ts if t in net.term_node}
+
+    def starved(ld):
+        if pl.feeds.get(ld["rail"]) is None:
+            return False
+        src_r, src_g = _load_sources(pl, ld)
+        f = pl.feeds[ld["rail"]]
+        if not src_r and f["kind"] == "cell" and f["cell"].get("ind"):
+            # a synchronous converter whose IC has no pad on its output rail (dj-bauer dac-pcb's +3.3V buck): the
+            # output current reaches the rail through its inductor, whose pad on the rail is the source's
+            src_r = [f"{f['cell']['ind']}.{n}" for n, nt, _, _ in pl.pads.get(f["cell"]["ind"], []) if nt == ld["rail"]]
+        cs, cr = comp(ld["sup"]), comp(src_r)
+        if not cs or not cr:
+            return False
+        if not cs & cr:
+            return True
+        # potentials compare within one piece only (each is grounded at a node of its own): a source whose pads lie
+        # in several pieces (joined off the board, joined_pieces) is read at those in the load's
+        vs, vl = _mean(V, [t for t in src_r if comp([t]) & cs]), _mean(V, ld["sup"])
+        if vs is None or vl is None:
+            return False
+        dv = vs - vl
+        cg = comp(ld["gnd"])
+        gs, gl = _mean(V, [t for t in src_g if comp([t]) & cg]), _mean(V, ld["gnd"])
+        if gs is not None and gl is not None:
+            dv += gl - gs
+        return dv * _sign(pl, ld["rail"]) >= load_volts(pl, ld)
+
+    # regulators as loads on their input rail: one starved there feeds nothing
+    cut = set()
+    for r, f in pl.feeds.items():
+        if f.get("flow_external"):
+            continue
+        if f["kind"] == "cell":
+            c = f["cell"]
+            rin, inp = c.get("vin"), [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == c.get("vin")]
+        else:
+            rin, inp = f.get("rin"), list(f.get("inp") or [])
+        if rin and inp and starved(dict(ref=f.get("ref"), rail=rin, sup=inp, gnd=list(f.get("gnd") or []))):
+            cut.add(r)
+    return [ld for ld in pl.loads if set(_chain(pl, ld["rail"])) & cut or starved(ld)]
+
+
 def observe(pl, cv, V, info, tracks=None):
     """The DC observers at one corner from its solve: dict(loss=(u, P_cu, budget), drops=[(ref, rail, u,
     dV, budget)], drops_signed=[(ref, rail, signed dV)], heat=[(track index, u, dT, I)]). dV >= 0: a load whose
@@ -1804,23 +1883,9 @@ def observe(pl, cv, V, info, tracks=None):
     budget = pl.loss_share * P_del
     out = dict(loss=(P_cu / budget if budget > 0 else 0.0, P_cu, budget), drops=[], drops_signed=[], heat=[])
     for ld, xk in zip(pl.loads, xs):
-        f = pl.feeds.get(ld["rail"])
-        if f is None or xk <= 0:
+        if pl.feeds.get(ld["rail"]) is None or xk <= 0:
             continue
-        if f["kind"] == "cell":
-            c = f["cell"]
-            src_r = [f"{c['rect']}.{n}" for n, nt, _, _ in pl.pads.get(c["rect"], []) if nt == ld["rail"]] if c["rect"] else \
-                [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt == ld["rail"]]
-            src_g = [f"{c['ctrl']}.{n}" for n, nt, _, _ in pl.pads.get(c["ctrl"], []) if nt in pl.grounds]
-            if _top(c) == "inverting_buck_boost" and not src_g and c.get("ind"):
-                # an inverter's IC has no ground pin (its reference is the negative rail): its ground is where its
-                # inductor's current returns
-                src_g = [f"{c['ind']}.{n}" for n, nt, _, _ in pl.pads.get(c["ind"], []) if nt in pl.grounds]
-        else:
-            src_r, src_g = f["out"], f["gnd"] or []
-        if ld.get("ret"):
-            # a split-supply load's other side is its negative rail, whose source stands in for the ground
-            src_g = _feed_pads(pl, ld["ret"])
+        src_r, src_g = _load_sources(pl, ld)
         vs, vl = _mean(V, src_r), _mean(V, ld["sup"])
         if vs is None or vl is None:
             continue

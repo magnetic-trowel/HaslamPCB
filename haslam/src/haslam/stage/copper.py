@@ -310,9 +310,6 @@ def cut_plan(board, info, R, fills=None, keep_nets=(), trims=None, pads=None, ga
     return rm_t, rm_v, rm_z, kept
 
 
-_MARGIN = {}
-
-
 def joined_copper(board, info, R, fills, removed=(), removed_zones=(), grid=0.05):
     """{net: [geometry]}: for each stage net, its copper that stays (tracks, vias, pads and zone fills on every layer,
     less what the cut removes), grouped into the pieces KiCad connects (touching on a shared layer; vias and
@@ -403,28 +400,10 @@ def footprint_copper(board, layer):
 
 
 def margin_edges(board, clearance=None):
-    """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance), as one geometry
-    grown by the board's edge clearance, or None. Read from the board file (the loader keeps only copper and mask
-    graphics); cached per file."""
-    from shapely.geometry import LineString, Polygon
-    from shapely.ops import unary_union
-    path = getattr(board, "path", None)
-    if not path:
-        return None
-    if path not in _MARGIN:
-        from haslam.board.kicad_file import GR_SHAPES, _shape_layers, parse_board, shape_pieces
-        geoms = []
-        try:
-            tree = parse_board(Path(path).read_text(encoding="utf-8"))
-            for g in tree:
-                if type(g) is list and g and g[0] in GR_SHAPES and "Margin" in _shape_layers(g):
-                    opens, rings = shape_pieces(g)
-                    geoms += [LineString(list(o)) for o in opens if len(list(o)) >= 2]
-                    geoms += [Polygon(r).exterior for r in rings if len(r) >= 3]
-        except Exception:  # noqa: BLE001 (an unreadable board has no margin edges we can honour)
-            geoms = []
-        _MARGIN[path] = unary_union(geoms) if geoms else None
-    g = _MARGIN[path]
+    """KiCad's Margin-layer shapes (DRC treats them as board edges for the copper edge clearance, at their stroke
+    width: haslam.board.kicad_file.margin_shapes), as one geometry grown by the board's edge clearance, or None."""
+    from haslam.board.kicad_file import margin_shapes
+    g = margin_shapes(board)
     if g is None:
         return None
     if clearance is None:
