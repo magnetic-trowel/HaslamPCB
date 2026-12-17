@@ -11,6 +11,12 @@ from haslam.joint.loop import JointLoop, derive_seed
 from haslam.joint.scorecard import Scorecard, accept, physics_guard, physics_total
 
 
+def _board(path):
+    """A minimal KiCad board at `path`: the run keys its uuids by the input's content, so the input must exist."""
+    Path(path).write_text('(kicad_pcb (version 20240108) (generator "pcbnew") (generator_version "8.0"))\n')
+    return path
+
+
 def card(unc=0, err=0, pe=0, mods=None):
     return Scorecard(placement_errors=pe, unconnected=unc, errors=err, modules=dict(mods or {}))
 
@@ -315,7 +321,7 @@ def test_cli_first_route_keeps_the_last_mile_unless_set_off(tmp_path, monkeypatc
 
     monkeypatch.setattr(S, "HaslamStages", Stub)
     monkeypatch.setattr(L, "JointLoop", Loop)
-    base = ["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10"]
+    base = ["run", str(_board(tmp_path / "in.kicad_pcb")), str(tmp_path / "out.kicad_pcb"), "--time", "10"]
     cli.main(base)
     assert "first_last_mile" not in seen["sopts"]          # the bridge's default (last mile on), loop or not
     cli.main(base + ["--max-iters", "0"])
@@ -344,6 +350,7 @@ def test_window_restarts_keep_the_fewest_open(tmp_path, monkeypatch):
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
     raw = tmp_path / "raw.kicad_pcb"
+    _board(tmp_path / "in.kicad_pcb")
     rep = st._route_window(tmp_path / "in.kicad_pcb", raw, 1, 5, 60.0)
     assert rep["restart_kept"] == 1 and raw.read_text() == f"seed {5 + 7919}"
     st.opts = dict(route_parallel=1)                 # default: one run, as before
@@ -377,6 +384,7 @@ def test_no_window_restarts_after_a_timeout_or_with_many_open(tmp_path, monkeypa
     monkeypatch.setattr(I, "route_open", fake)
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
+    _board(tmp_path / "in.kicad_pcb")
     for router in (dict(incomplete=2, autorouter_stop="TIMED_OUT"), dict(incomplete=40, autorouter_stop="COMPLETED")):
         fake.router, calls[:] = router, []
         st._route_window(tmp_path / "in.kicad_pcb", tmp_path / "raw.kicad_pcb", 1, 5, 60.0)

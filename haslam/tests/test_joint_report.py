@@ -12,7 +12,7 @@ from haslam.joint.feedback import PartGeom, Spot
 from haslam.joint.loop import DEFAULTS, JointLoop, escalate
 from haslam.joint.scorecard import Scorecard
 
-from test_joint_loop import FakeStages, _run
+from test_joint_loop import FakeStages, _board, _run
 
 PKG = [dict(ref="U1", balls=["A1"], summary="U1: 1 ball no routing can escape")]
 DIAG = dict(blocked=[dict(net="N1", cause="rule", binding="clearance 0.2 mm")], congestion=[], summary=["N1: rule"],
@@ -132,7 +132,7 @@ def _cli(tmp_path, monkeypatch, extra, run=None):
     monkeypatch.setattr(S, "HaslamStages", Stub)
     monkeypatch.setattr(L, "JointLoop", Loop)
     report = tmp_path / "rep.json"
-    seen["rc"] = cli.main(["run", str(tmp_path / "in.kicad_pcb"), str(tmp_path / "out.kicad_pcb"), "--time", "10",
+    seen["rc"] = cli.main(["run", str(_board(tmp_path / "in.kicad_pcb")), str(tmp_path / "out.kicad_pcb"), "--time", "10",
                            "--report", str(report), *extra])
     seen["rep"] = json.loads(report.read_text())
     return seen
