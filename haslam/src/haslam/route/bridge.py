@@ -137,15 +137,15 @@ DEFAULT_OPTS = dict(
                              # VBUS 0 -> 81 % of length at class width on the first route)
                              # (kept true here, so power_width_bench's baseline stays the production default;
                              # the nd_nostart arm sets it false)
-    neck_rewiden=0,          # the fork's autorouter.neck_rewiden (HaslamPCB patch 06d2686-neck-rewiden; older builds
+    neck_rewiden=3,          # the fork's autorouter.neck_rewiden (HaslamPCB patch 06d2686-neck-rewiden; older builds
                              # ignore it): after a connection routed at the neck width, re-widen its traces where they
                              # clear. 0 off, 1 class width only, n > 1 also n - 1 widths between neck and class
                              # (power_width_bench arms nd_rewiden, nd_rewiden3)
-    neck_rewiden_end=False,  # with neck_rewiden: re-widen once when Freerouting's routing ends (autorouter.neck_rewiden_end),
+    neck_rewiden_end=True,   # with neck_rewiden: re-widen once when Freerouting's routing ends (autorouter.neck_rewiden_end),
                              # keeping the neck within neck_rewiden_keepout_um of every connection still open, instead of
                              # after each necked connection (arms nd_rwend, nd_corridor_end)
     neck_rewiden_keepout_um=2000,
-    neck_corridor_um=0,      # the fork's autorouter.neck_corridor_um (HaslamPCB patch): a necked retry first searches
+    neck_corridor_um=2000,   # the fork's autorouter.neck_corridor_um (HaslamPCB patch): a necked retry first searches
                              # a route with room for the class width beyond this radius (um) of the connection's pins,
                              # laid at the neck (neck_rewiden widens it); else the plain neck. 0 off (arm nd_corridor)
     fat_pins=False,          # DSN only: each small power pad's pin polygon grows by a breakout corridor to where its
