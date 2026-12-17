@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M11 adaptive electrothermal refinement](#m11-adaptive-electrothermal-refinement) concentrates thermal nodes around active heat paths and ranks independently varied builds and components. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M11 adaptive tolerance exploration](#m11-adaptive-tolerance-exploration) searches for adverse combinations and verifies design rankings on common physical samples. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -2002,7 +2002,67 @@ python checksample11.py ADAPT
 python -m unittest test_adapt11
 ```
 
-**M11 follow-up.** Calibrate manufacturing and component distributions against lot data. Extend sampling around adverse combinations, repeat interior clock searches under coupled temperatures, refine the electrical field mesh and check closed-loop load sweeps. Validate plating conventions, etch, mask, stencil and assembly against a specified fabricator and assembler. Resolve sourcing and complete hardware correlation. All staging boards remain unreleased.
+### M11 adaptive tolerance exploration
+
+**Search.** The [bounded explorer](../../../tools/research/buck/explore11.py) accepts measured adverse scores and either a finite pool of unevaluated points or continuous parameter ranges. Higher scores are worse. Normalize active coordinates to the unit box. Fit a linear trend plus a Gaussian kernel to each requested response and use the predicted adverse value plus one posterior standard deviation to order probes. The candidate set includes single-coordinate endpoints, a trend-selected corner, perturbations of the current worst observed point, random interiors and corners. Coverage probes maximize distance from prior samples. The trend is a proposal heuristic. Only solver evaluations enter the envelope. The controller can request multiple objectives without combining watts, volts and temperature in one utility function.
+
+**Transfer to new layouts.** The [pilot study](../../../tools/research/buck/stress11.py) starts with the previous three builds and four component draws. Use p00-0 and i00-001-1 as discrete and integrated pilots. Select the first process by integrated hotspot temperature, measure it on both pilots, then refit and select the next by discrete ripple. Both proposals used 90% foil, 12 µm etch, −30 and +20 µm drill shifts, 16 µm plating, relative permittivity 4.45 and 90% laminate conductivity. The selected core multipliers were 0.92 and 1.08. Independent coordinates can still steer toward the same edges. These are targeted stress cases without probability weights.
+
+For each new process, use the four common component draws to place thermal nodes. Propose six sequential device challenges targeting loss, ripple, peak temperature, current headroom, phase and gain margins in turn. Fit only populated and electrically active parameters. Two additional Latin hypercube draws per build remain unseen during proposal selection. [Frozen challenge set](buck-m11-challenges.json) records the physical inputs, pilot board hashes and scores. These two architectures and compensation networks are fixtures. Circuits with different sensitivities need their own pilots.
+
+**Pruning.** The [population search](../../../tools/research/buck/racestress11.py) starts from archived M11 envelopes and orders boards by membership of the original fronts. Within an architecture, prioritize conditions that frequently set adverse extrema for completed candidates. Evaluate all three line voltages together and reuse each assembly across its component draws. A partial envelope is an optimistic bound. Eliminate a board only with strict dominance witnesses from completed candidates for every eligible network in every requested view. Equal vectors survive. The guarantee is relative to the same finite scenario set, solver and objective choices. Adaptive proposal scores never serve as rejection evidence.
+
+**Population verification.** The [candidate results](buck-m11-exploration.csv) cover 36 discrete layouts with six compensation choices each and eight integrated layouts. The two pilots account for seven choices, leaving 217 choices on 42 layouts outside proposal fitting. Cross the original 12 process and device combinations and 24 new combinations with three input voltages. Each solver covers 24,192 candidate conditions through 4,752 shared power solves, including the archived original cases.
+
+| Objectives | Original front | With two new builds and four seed draws each | With two more probes per build | Exhaustive reference | Screen misses / extras |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss and ripple | 74 | 74 | 44 | 44 | 0 / 0 |
+| Add peak temperature | 86 | 74 | 56 | 56 | 0 / 0 |
+| Thermal objectives plus headroom | 91 | 85 | 67 | 67 | 0 / 0 |
+| Thermal objectives plus phase and gain margins, discrete only | 65 | 59 | 58 | 58 | 0 / 0 |
+
+The reference fronts stabilized after two probes per new build. Worst values took longer. The table gives the largest absolute gap to the exhaustive reference envelope across candidates as each build gains probes. The last column isolates numerical error by comparing the two solvers at matched conditions.
+
+| Metric | Seed draws | +2 | +4 | +6 | Max solver difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss (mW) | 75.139 | 0.137 | 0 | 0 | 0.117 |
+| Ripple (mV) | 3.891 | 0.987 | 0.0482 | 0 | 0.00701 |
+| Peak (°C) | 6.503 | 0.00472 | 0 | 0 | 0.0210 |
+| Headroom (mA) | 234.106 | 121.403 | 0 | 0 | 0.234 |
+| Phase (°) | 3.295 | 0.439 | 0.199 | 0 | 0.00103 |
+| Gain (dB) | 1.786 | 0.0971 | 0.0748 | 0 | 0.000166 |
+
+Neither blind draw per new build extended any six-probe envelope. The [audit](../../../tools/research/buck/auditstress11.py) compares the adaptive mesh and condensed current solver with uniform 0.6 mm thermal and direct KKT solves. All changes relative to the first draw at matched build and line voltage had consistent direction. Of 146,344 pairwise envelope comparisons, 36 differed on headroom (reference separation up to 0.180 mA) and one on phase (0.000013°). Pruning also preserved all four fronts. Replay visited 848 of 1,056 new board and draw batches and avoided six of 88 geometry setups. Estimated worker time fell from 1,357 to 1,217 seconds (10.3%) using recorded batch costs, excluding proposal generation and prior work.
+
+Four [serial cold comparisons](../../../tools/research/buck/timestress11.py) including setup, 12 draws and three voltages per board took 26.90 s adaptive versus 60.56 s direct (2.25×). Regenerating the direct cycle basis independently reproduced the archived controls within 1.71e−13 °C and 2.23e−15 V. Both paths share physical models. Agreement measures numerical consistency at this reference resolution. Prior mesh checks showed up to 1.41 °C change on finer integrated meshes. Unseen failure modes, including sensitivity to extra capacitor positions absent from the pilots, remain open.
+
+**Separate pool study.** On the two previous 15 V holdout boards, hide outcomes and expose only the parameter coordinates of four builds crossed with 64 device draws. [Sequential replay](../../../tools/research/buck/pool11.py) compares eight paired random orders, with identical first eight observations per pair. Rotate response axes and insert a coverage probe after each cycle. The adaptive predictor sees only selected screen results. Measure gaps using independent uniform thermal and KKT results. Each gap is the difference from the worst value anywhere in that pool divided by the axis range for that board. The 80 comparisons per budget are four integrated and six discrete metrics times eight starts. They share the same pools.
+
+| Evaluated per 256 | Random mean gap | Adaptive mean gap | Random exact extrema | Adaptive exact extrema |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 23.98% | 23.98% | 3 | 3 |
+| 16 | 17.11% | 6.08% | 3 | 23 |
+| 32 | 9.41% | 1.08% | 8 | 55 |
+| 64 | 4.27% | 0% | 23 | 80 |
+
+The [live serial comparison](../../../tools/research/buck/timepool11.py) took 18.23 versus 30.44 s discrete and 15.17 versus 29.38 s integrated, including geometry setup with the same screening solver. Sampling 64 of 256 combinations on each pilot found all ten reference extrema in 33.40 versus 59.82 s (1.79×). This measures search savings on two pools. The cold solver comparison above measures a different workload and the factors cannot be multiplied.
+
+At 16 probes the single largest adaptive gap was 49.07%, slightly worse than random's 47.50%. The largest adaptive gap fell to 9.76% at 32. Finite pool recovery says nothing about a continuous maximum outside the pool. The archived holdout thermal mesh used all card loads for marking. The separate live run builds each process mesh from its first selected card only.
+
+**Replay.** Use the previous ADAPT directory including holdouts, M10 JOINT and RUN, single-threaded BLAS and a fresh EXPLORE directory. The population search can use the plan without exhaustive controls. Run serial timings separately.
+
+```text
+python stress11.py EXPLORE ADAPT JOINT RUN
+python racestress11.py EXPLORE ADAPT JOINT RUN
+python sweepstress11.py EXPLORE JOINT RUN
+python auditstress11.py EXPLORE ADAPT JOINT RUN
+python pool11.py EXPLORE ADAPT JOINT RUN
+python timepool11.py EXPLORE ADAPT JOINT RUN
+python timestress11.py EXPLORE JOINT RUN
+python -m unittest test_explore11
+```
+
+**M11 follow-up.** Calibrate distributions and correlations against lot data. Expand pilot diversity, test additional independent challenge pools and new architectures, refine the electrical field mesh and check closed-loop load sweeps. Retain prescribed endpoint and fault checks. Validate plating conventions, etch, mask, stencil and assembly against a specified fabricator and assembler. Resolve sourcing and complete hardware correlation. All staging boards remain unreleased.
 
 ## M12. Autonomous design
 
