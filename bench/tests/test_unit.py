@@ -1182,3 +1182,16 @@ def test_run_measured_counts_a_killed_tree_that_left_the_process_group(tmp_path)
             os.kill(int(pidf.read_text()), 9)
         except (OSError, ValueError):
             pass
+
+
+def test_copy_board_carries_the_intent_file_but_scoring_rules_do_not(tmp_path):
+    from haslambench.boardfiles import copy_board, install_rules
+    src = tmp_path / "src"
+    src.mkdir()
+    for n in ("board.kicad_pcb", "board.kicad_pro", "board.haslam_intent.json"):
+        (src / n).write_text("x")
+    copy_board(src, tmp_path / "in")
+    assert (tmp_path / "in" / "board.haslam_intent.json").exists()
+    (tmp_path / "score").mkdir()
+    install_rules(src, tmp_path / "score")
+    assert not (tmp_path / "score" / "board.haslam_intent.json").exists()

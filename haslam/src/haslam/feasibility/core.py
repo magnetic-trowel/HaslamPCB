@@ -204,7 +204,7 @@ def spacing_findings(br, board, movable):
             fps[ref] = min(fps.get(ref, 9.9), g[0])
         for ref, v in sorted(fps.items(), key=lambda kv: kv[1])[:6]:
             relax.append(_relax(br, "clearance", _um(v), "space", scope=f"inside footprint {ref}",
-                                kicad=f"(rule \"{ref} pads\" (condition \"A.Parent == '{ref}' && B.Parent == '{ref}'\") "
+                                kicad=f"(rule \"{ref} pads\" (condition \"A.Reference == '{ref}' && B.Reference == '{ref}'\") "
                                       f"(constraint clearance (min {_um(v)}mm)))"))
         sev = "block" if counted else "info"
         out.append(finding(

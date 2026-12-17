@@ -1093,7 +1093,7 @@ def apply_override(ov, task, haslam):
         for f in tmp.iterdir():
             # the project files only: a prepared task is byte-identical every time (record_content); the record, with
             # its times and paths, goes into run.json
-            if f.name in ("board.kicad_pro", "board.kicad_dru"):
+            if f.name in ("board.kicad_pro", "board.kicad_dru", "board.haslam_intent.json"):
                 (d / f.name).unlink(missing_ok=True)
                 shutil.copy2(f, d / f.name)
         rec = rec or read_json(tmp / "haslam-overrides.json")

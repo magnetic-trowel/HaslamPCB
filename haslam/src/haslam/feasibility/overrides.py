@@ -15,7 +15,7 @@ A change set (JSON):
        {"rule": "stackup", "text": "1+8+1 HDI: microvias B.Cu-In8.Cu", "reason": "..."}],
      "note": "..."}
 
-Rules applied to the copy (`scope` "all", the default, or "netclass:NAME"):
+Rules applied to the copy (`scope` "all", the default, "netclass:NAME", or "board": the board minimum only):
 - clearance: net-class clearances above the value lowered to it, the board minimum too;
 - track_width: net-class track widths above the value lowered to it (the width haslam's routers use), the board
   minimum track width too;
@@ -26,6 +26,9 @@ Rules applied to the copy (`scope` "all", the default, or "netclass:NAME"):
 - microvia: [diameter, drill]: net-class and board microvia sizes;
 - hole_clearance, hole_to_hole: the board minimums;
 - dru: a custom rule appended to the .kicad_dru (checked with haslam.board.dru_check when KiCad's grammar is known);
+- facts: {"facts": {"nets": {...}, "parts": {...}}}: operating facts (haslam.intent.facts: a rail's V_V with its
+  source and why) merged into the board's intent file (<stem>.haslam_intent.json), what a rail voltage estimated from
+  the parts becomes once the LLM states it; the facts it replaces are recorded;
 - stackup (or note): recorded only (applied: false): a stack-up the board does not state cannot be written by rule.
 Each applied change records the values before and after. The copy carries haslam-overrides.json: the source
 board (path, sha256 of each file), the changes and when; haslam.feasibility.check reports them as
@@ -42,7 +45,8 @@ from pathlib import Path
 
 from .core import OVERRIDES
 
-APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole", "dru")
+APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole", "dru",
+           "facts")
 RECORDED = ("stackup", "note")
 
 
@@ -54,6 +58,8 @@ def _classes(pro, scope):
     cls = (pro.get("net_settings") or {}).get("classes") or []
     if scope in (None, "", "all"):
         return cls
+    if scope == "board":
+        return []        # the board minimum only
     name = scope.split(":", 1)[1] if scope.startswith("netclass:") else scope
     out = [c for c in cls if c.get("name") == name]
     if not out:
@@ -140,7 +146,8 @@ def apply(board, spec, outdir, now=None):
     if out.resolve() == board.parent.resolve():
         raise ValueError("the copy must not overwrite the original board")
     out.mkdir(parents=True, exist_ok=True)
-    srcs = sorted(p for p in board.parent.iterdir() if p.is_file() and p.stem == board.stem)
+    # the project files of the board: <stem>.kicad_pro, .kicad_dru, .kicad_prl, <stem>.haslam_intent.json
+    srcs = sorted(p for p in board.parent.iterdir() if p.is_file() and p.name.startswith(board.stem + "."))
     for p in srcs:
         shutil.copy2(p, out / p.name)
     prev = board.parent / OVERRIDES
@@ -175,6 +182,27 @@ def project_of(board):
     return dict(board=dict(design_settings=dict(rules=rules)), net_settings=ns, meta=dict(version=3))
 
 
+def _facts(board, ch):
+    """Merge ch["facts"] into the intent file beside `board`; -> [[facts.<section>.<key>.<field>, before, after]]."""
+    from haslam.intent.facts import INTENT_EXT, SCHEMA as INTENT_SCHEMA
+    p = Path(board).with_suffix(INTENT_EXT)
+    doc = json.loads(p.read_text()) if p.exists() else {"schema": INTENT_SCHEMA}
+    facts = doc.setdefault("facts", {})
+    log = []
+    for sec, items in (ch.get("facts") or {}).items():
+        if not isinstance(items, dict):
+            raise ValueError(f"facts.{sec} must be an object")
+        dst = facts.setdefault(sec, {})
+        for key, vals in items.items():
+            cur = dst.setdefault(key, {})
+            for f, v in (vals.items() if isinstance(vals, dict) else [("value", vals)]):
+                if cur.get(f) != v:
+                    log.append([f"facts.{sec}.{key}.{f}", cur.get(f), v])
+                    cur[f] = v
+    p.write_text(json.dumps(doc, indent=1) + "\n")
+    return log
+
+
 def apply_in_place(board, spec, record=None, now=None, source=None):
     """Apply `spec` to the project files beside `board` (a copy: never the original) and write the record."""
     board = Path(board)
@@ -185,7 +213,10 @@ def apply_in_place(board, spec, record=None, now=None, source=None):
     dru_lines = []
     done = []
     for ch in spec.get("changes") or []:
-        log = change(pro, dru_lines, ch)
+        if ch.get("rule") == "facts":
+            log = _facts(board, ch)
+        else:
+            log = change(pro, dru_lines, ch)
         done.append(dict(ch, applied=log is not None, edits=log or []))
     pro_p.write_text(json.dumps(pro, indent=2) + "\n")
     if dru_lines:

@@ -85,7 +85,10 @@ def test_pads_inside_one_footprint_are_fixed_even_when_it_moves(tmp_path):
     rep = check(b, movable="unlocked")
     f = next(f for f in rep["findings"] if f["code"] == "pad_spacing_below_clearance")
     assert f["severity"] == "block" and f["evidence"]["inside_one_footprint"] == 1
-    assert any(r.get("scope") == "inside footprint U1" for r in f["relaxations"])
+    r = next(r for r in f["relaxations"] if r.get("scope") == "inside footprint U1")
+    # the proposed custom rule, applied, admits the footprint's own pads (KiCad's syntax, as haslam resolves it)
+    res = apply(b, {"changes": [{"rule": "dru", "text": r["kicad"]}]}, tmp_path / "relaxed")
+    assert not check(res["board"], movable="unlocked")["blocked"]
 
 
 def test_clearance_the_project_does_not_count_is_not_a_stop(tmp_path):
@@ -317,3 +320,16 @@ def test_an_illegal_predefined_via_is_only_reported(tmp_path):
     rep = check(_two_nets(tmp_path, pro), movable="none")
     f = next(f for f in rep["findings"] if f["code"] == "predefined_via_illegal")
     assert f["severity"] == "info" and not rep["blocked"] and f["evidence"]["via"] == [0.4, 0.2]
+
+
+def test_a_stated_rail_voltage_goes_into_the_boards_intent_file(tmp_path):
+    from haslam.intent.facts import facts_of, for_board
+    b = _two_nets(tmp_path, _pro())
+    fact = {"nets": {"A": {"V_V": 3.3, "source": "U1", "why": "LDO output (part number)"}}}
+    res = apply(b, {"changes": [{"rule": "facts", "facts": fact}]}, tmp_path / "f")
+    assert res["record"]["changes"][0]["edits"] == [["facts.nets.A.V_V", None, 3.3], ["facts.nets.A.source", None, "U1"],
+                                                     ["facts.nets.A.why", None, "LDO output (part number)"]]
+    doc, _ = for_board(res["board"])
+    assert facts_of(doc)["nets"]["A"]["V_V"] == 3.3
+    res2 = apply(res["board"], {"changes": [{"rule": "clearance", "value": 0.15}]}, tmp_path / "g")
+    assert (tmp_path / "g" / "board.haslam_intent.json").exists()      # a later copy carries it
