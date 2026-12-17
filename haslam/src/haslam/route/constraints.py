@@ -153,8 +153,8 @@ class Plan:
     class_floor: float = 0.0        # the narrowest routing-class width (bridge neck_floor "class")
     current_classes: list = field(default_factory=list)  # classes with a net whose need exceeds the neck width
     need_assumed: list = field(default_factory=list)   # grounds whose need rests on a class-prior load current
-    retry_widths: dict = field(default_factory=dict)   # class name -> mm: where a connection that fails at class
-                                                       # width is retried before the neck (retry_widths)
+    retry_widths: dict = field(default_factory=dict)   # net -> mm: where a connection that fails at class width
+                                                       # is retried before the neck (retry_widths)
     min_width: float = 0.0                             # narrowest legal track for every net
     notes: dict = field(default_factory=dict)
     rule_board: object = None
@@ -645,7 +645,7 @@ def drop_widths(board_path, opts, copper):
 def drop_targets(board_path, opts, copper):
     """({net: {layer: mm}}, {net: mm}, [net]): drop_widths; each rail's need (rail_targets: its drop and heat width,
     without the widening toward its feed width) and each ground's (distribution.ground_needs: the heat width of the
-    current the DC plan returns through it; grounds keep their class width), all within power_copper's current_cap;
+    current the DC plan returns through it, which is also its width), all within power_copper's current_cap;
     and the grounds whose current rests on a class prior (assumed). ({}, {}, []) when off."""
     if not float(setting("width_drop", board_path, opts)) or board_path is None:
         return {}, {}, []
@@ -670,28 +670,33 @@ def drop_targets(board_path, opts, copper):
         gn = {}
     cap = PC.DEFAULTS["current_cap"]
     need = {n: min(cap, nd) for n, (_, nd) in tn.items()}
+    widths = {n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()}
     for n, (nd, _) in gn.items():
         if n not in need:
+            # a ground's width is its need: the return current's heat width (no drop budget of its own here)
             need[n] = min(cap, nd)
-    return ({n: {l: min(cap, w) for l in copper} for n, (w, _) in tn.items()}, need,
+            widths[n] = {l: need[n] for l in copper}
+    return (widths, need,
             sorted(n for n, (_, assumed) in gn.items() if assumed and n not in tn))
 
 def retry_widths(p, need):
-    """{class name: mm}: the width at which Freerouting retries a connection of the class that failed at its class
-    width, before the neck width (the fork's autorouter.retry_widths_um; builds without it neck at once): the
-    largest of its nets' needs (`need`, drop_targets: what the current asks of the copper, without the widening
-    toward the feed width), for a class whose every net has one. Only where that lies between the neck width and the
-    class's narrowest layer width: at or above the class width the class-width search has been tried, at or below
-    the neck the necked retry is the same search."""
+    """{net: mm}: the width at which Freerouting retries a connection of the net that failed at its class width, and
+    starts one that once needed a narrower width, before the neck width (the fork's autorouter.retry_net_widths_um;
+    builds without it neck at once): the net's need (`need`, drop_targets: what its current asks of the copper,
+    without the widening toward the feed width). Per net, whatever the other nets of its class: only where the need
+    lies between the neck width and its class's narrowest layer width (at or above the class width the class-width
+    search has been tried, at or below the neck the necked retry is the same search)."""
+    lo = p.neck_width or p.min_width or 0.0
     out = {}
-    for name, rc in p.classes.items():
+    for rc in p.classes.values():
         ws = [w for l, w in rc.widths.items() if w and (not rc.layers or l in rc.layers)]
-        if not rc.nets or not ws or any(not need.get(n) for n in rc.nets):
+        if not ws:
             continue
-        w = up(max(need[n] for n in rc.nets))
-        lo = p.neck_width or p.min_width or 0.0
-        if lo + 1e-9 < w < min(ws) - 1e-9:
-            out[name] = w
+        for n in rc.nets:
+            if need.get(n):
+                w = up(need[n])
+                if lo + 1e-9 < w < min(ws) - 1e-9:
+                    out[n] = w
     return out
 
 

@@ -806,10 +806,10 @@ def router_settings(p, opts, repair=False):
             nw = p.class_floor
         s["neck_width_um"] = specctra.fmt(nw * 1000)
     if p.neck_width and getattr(p, "retry_widths", None):
-        # a connection that fails at its class width is retried at the width its current needs before the neck
-        # (constraints.retry_widths; the fork's autorouter.retry_widths_um, older builds ignore it)
-        s["autorouter.retry_widths_um"] = ",".join(f"{n}:{specctra.fmt(w * 1000)}"
-                                                   for n, w in sorted(p.retry_widths.items()))
+        # a connection that fails at its class width is retried at the width its net's current needs before the
+        # neck (constraints.retry_widths; the fork's autorouter.retry_net_widths_um, older builds ignore it)
+        s["autorouter.retry_net_widths_um"] = ",".join(f"{_fr_name(n)}:{specctra.fmt(w * 1000)}"
+                                                       for n, w in sorted(p.retry_widths.items()))
     if not opts.get("start_necked", True):
         s["autorouter.start_necked"] = "false"
     if int(float(opts.get("neck_rewiden") or 0)) > 0:
@@ -826,6 +826,11 @@ def router_settings(p, opts, repair=False):
     if cost is not None:
         s["scoring.start_ripup_costs"] = str(cost)
     return s
+
+
+def _fr_name(net):
+    """A net name for the fork's net:value lists: '%', ',' and ':' percent-encoded (the fork decodes them)."""
+    return net.replace("%", "%25").replace(",", "%2C").replace(":", "%3A")
 
 
 def ripup_cost(p, opts):

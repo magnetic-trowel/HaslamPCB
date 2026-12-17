@@ -711,15 +711,20 @@ _POUR_CUT_OFF = re.compile(r"(\d+) pin\(s\) or via\(s\) are cut off from the fil
 
 
 _NECKING = re.compile(r"(Start necked|Start at need|Need-width retry): (\d+) [^,]*, (\d+) ")
+_NEED_BY_NET = re.compile(r"Need-width retry by net \(routed/failed\): ([^\n]*)")
 
 
 def _print_necking(log):
     """The fork's counts of connections it laid narrower than their class (start necked, start at need, need-width
-    retry: routed / not) as one line of the run's own log, so a run's output keeps them for diagnosis."""
+    retry: routed / not; the retry's per-net counts) as lines of the run's own log, so a run's output keeps them for
+    diagnosis."""
     got = [f"{m.group(1).lower()} {m.group(2)}/{m.group(3)}" for m in _NECKING.finditer(log or "")]
     if got:
         print(f"[haslam.route {time.strftime('%H:%M:%S')}] freerouting necking (routed/not): {'; '.join(got)}",
               flush=True)
+    for m in _NEED_BY_NET.finditer(log or ""):
+        print(f"[haslam.route {time.strftime('%H:%M:%S')}] freerouting need-width retry by net (routed/failed): "
+              f"{m.group(1).strip()}", flush=True)
 
 
 def _keep_raw(ses, log, result):

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Necked retry at the current's need: constraints.retry_widths, bridge autorouter.retry_widths_um,
+"""Necked retry at the current's need: constraints.retry_widths, bridge autorouter.retry_net_widths_um,
 distribution.rail_targets."""
 import pytest
 
@@ -15,25 +15,31 @@ def _plan(*classes, neck=0.127):
     return p
 
 
-def test_a_class_is_retried_at_its_largest_need_between_the_neck_and_its_width():
+def test_each_net_is_retried_at_its_own_need_between_the_neck_and_its_class_width():
     p = _plan(("sig", 0.2, ["a"]), ("pwr", 1.2574, ["VOUT", "VBUS"]))
-    assert retry_widths(p, {"VOUT": 0.6758, "VBUS": 0.3}) == {"pwr": pytest.approx(0.6758)}
+    assert retry_widths(p, {"VOUT": 0.6758, "VBUS": 0.3}) == {"VOUT": pytest.approx(0.6758), "VBUS": pytest.approx(0.3)}
 
 
-def test_no_retry_width_where_it_would_repeat_a_search_or_a_net_has_no_need():
-    p = _plan(("pwr", 0.45, ["V33"]), ("low", 0.8, ["V5"]), ("mixed", 0.8, ["V12", "sig"]))
-    # the need is the class width (the class search), at the neck (the necked retry), a signal shares the class
+def test_a_net_in_a_mixed_class_gets_its_own_need_without_the_others_having_one():
+    p = _plan(("mixed", 0.8, ["GND", "sig1", "sig2"]))
+    assert retry_widths(p, {"GND": 0.302}) == {"GND": pytest.approx(0.302)}
+
+
+def test_no_retry_width_where_it_would_repeat_a_search():
+    p = _plan(("pwr", 0.45, ["V33"]), ("low", 0.8, ["V5"]), ("wide", 0.3, ["V12"]))
+    # the need is the class width (the class search), at the neck (the necked retry), above the class width
     assert retry_widths(p, {"V33": 0.45, "V5": 0.1, "V12": 0.5}) == {}
 
 
-def test_router_settings_send_the_retry_widths_and_nothing_without_them():
+def test_router_settings_send_the_retry_widths_per_net_and_nothing_without_them():
     p = _plan(("sig", 0.2, ["a"]), ("pwr", 1.2, ["V"]))
-    assert "autorouter.retry_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
-    p.retry_widths = {"pwr": 0.6758, "pwr_2": 0.3}
+    assert "autorouter.retry_net_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
+    p.retry_widths = {"+3V3": 0.6758, "GND": 0.3, "a,b:c%": 0.25}
     s = B.router_settings(p, dict(B.DEFAULT_OPTS))
-    assert s["autorouter.retry_widths_um"] == "pwr:675.8,pwr_2:300"
+    # net names percent-encoded where they would break the list (the fork decodes %25 %2C %3A)
+    assert s["autorouter.retry_net_widths_um"] == "+3V3:675.8,GND:300,a%2Cb%3Ac%25:250"
     p.neck_width = None          # no necked retry at all: nothing to retry before it
-    assert "autorouter.retry_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
+    assert "autorouter.retry_net_widths_um" not in B.router_settings(p, dict(B.DEFAULT_OPTS))
 
 
 def test_rail_targets_need_is_the_drop_and_heat_width_within_the_target():
@@ -106,8 +112,29 @@ def test_the_forks_necking_counts_go_to_the_runs_log(capsys):
     from haslam.route import freerouting as F
     F._print_necking("x Need-width retry: 3 connection(s) that failed at class width routed at their class's current "
                      "need, 1 fell to the neck width.\ny Start at need: 2 connection(s) of nets that needed a narrower "
-                     "width before routed at their class's current need, 0 started at the neck width.")
+                     "width before routed at their class's current need, 0 started at the neck width.\n"
+                     "z Need-width retry by net (routed/failed): GND 3/1 (neck routed 1, out of time 0)\n")
     out = capsys.readouterr().out
     assert "need-width retry 3/1" in out and "start at need 2/0" in out
+    assert "by net (routed/failed): GND 3/1 (neck routed 1, out of time 0)" in out
     F._print_necking("nothing")
     assert capsys.readouterr().out == ""
+
+
+def test_a_grounds_need_is_also_its_width(monkeypatch):
+    # a ground in a signal class (0.2 mm) whose return current needs 0.302 mm gets that width, as a rail gets its target
+    from types import SimpleNamespace as NS
+    import haslam.board.kicad_file as KF
+    import haslam.circuit.brief as BR
+    import haslam.physics.distribution as D
+    import haslam.physics.place_terms as PT
+    from haslam.route import constraints as C
+    monkeypatch.setattr(C, "setting", lambda k, bp, o: 1.0)
+    monkeypatch.setattr(KF, "load", lambda p: NS(footprints=[]))
+    monkeypatch.setattr(BR, "build", lambda b: {"nets": {"GND": {"role": "ground"}, "V": {"role": "rail"}}})
+    monkeypatch.setattr(PT, "Terms", lambda *a, **k: None)
+    monkeypatch.setattr(D, "rail_targets", lambda T, poses: {"V": (0.5, 0.4)})
+    monkeypatch.setattr(D, "ground_needs", lambda board, gnd: {"GND": (0.302, True)})
+    widths, need, assumed = C.drop_targets("b.kicad_pcb", {}, ["F.Cu", "B.Cu"])
+    assert widths["GND"] == {"F.Cu": 0.302, "B.Cu": 0.302} and widths["V"] == {"F.Cu": 0.5, "B.Cu": 0.5}
+    assert need == {"V": 0.4, "GND": 0.302} and assumed == ["GND"]
