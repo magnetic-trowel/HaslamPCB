@@ -358,6 +358,19 @@ def test_occupancy_of_a_meander_courtyard_frees_the_space_beside_it():
     union = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
     assert union.area < 0.85 * area(poly_cover_rects(fp.courtyard[0], (fp.courtyard[0].bounds[2] - cx0) / 4))
 
+    # without a drawn courtyard (a module that draws none, its RF trace folded in as one pad) the copper is
+    # covered by its own shape as well, not by its box: the space inside the meander's bend stays free, and the
+    # part lies inside the board by those pieces
+    mbox = shapely.box(*q.outline.bounds)
+    fp.courtyard = []
+    P = Problem.build(b, custom_pad_copper=True)
+    p = next(r for r in P.parts if r.ref == "U1")
+    pieces = shapely.union_all([shapely.box(*r) for r in p.rots[0].own_rects])
+    meander = shapely.affinity.translate(q.outline, q.lx, q.ly)
+    assert pieces.buffer(1e-6).covers(meander)
+    assert pieces.intersection(shapely.affinity.translate(mbox, q.lx, q.ly)).area < 0.85 * mbox.area
+    assert len(p.rots[0].boards) > 1
+
 
 def test_relaxing_bodies_frees_a_locked_module_too():
     """Regression (obsidian): a locked courtyard-less module (an Arduino under its shield)

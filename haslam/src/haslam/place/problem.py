@@ -863,9 +863,10 @@ class Problem:
         # parts the module's own courtyard leaves room for)
         custom = getattr(self, "custom_pad_copper", False)
         ucy = shapely.union_all(fcy) if custom and has_cy else None
-        pad_rects = [pad_lib_rect(p, custom=custom and not _custom_inside(p, ucy)) for p in pads]
+        own_cu = [custom and p.shape == "custom" and not _custom_inside(p, ucy) for p in pads]
+        pad_rects = [pad_lib_rect(p, custom=o) for p, o in zip(pads, own_cu)]
         # pads inflated by the clearance they need from other copper (see module docstring)
-        infl = []
+        infl, grow = [], []
         # a footprint without a courtyard gets the courtyard excess IPC-7351 would have drawn
         # (0.25 mm): pads closer than that bridge solder mask and starve routing
         excess = 0.0 if has_cy else COURTYARD_EXCESS
@@ -881,6 +882,7 @@ class Problem:
                 rr = self.board.rules
                 c = max(c, mask_margin(self, p) + float(getattr(rr, "mask_min_width", 0.0) or 0.0) / 2 + 0.001)
             infl.append(rect_grow(r, max(c, excess)))
+            grow.append(max(c, excess))
         # occupancy pieces: the courtyard (only when the project checks courtyard overlap as an
         # error; a cover of its polygon when it is not a rectangle) or the body of a part that
         # has none, and the pad groups outside it (+ clearance). One box around everything would
@@ -892,7 +894,22 @@ class Problem:
         # a footprint drawing the board outline (held where it is) keeps every pad: clustered,
         # a castellated module's ring of edge pads became one box over the whole board
         frame = bool(fp.edge_cuts) and draws_outline(fp, self.board)
-        pad_pieces = [infl[k] for k in near] if frame else _cluster_rects([infl[k] for k in near], max_n=6)
+        # a custom pad's copper outside any drawn courtyard by the cover of its own shape (+ clearance), as a
+        # courtyard is covered, not its box: a module's RF trace folded in as one pad, 45 mm across the board
+        # between mounting holes, was one box over the holes at every pose, so the module had no spot
+        cu_cover = {}
+        for k in near:
+            if own_cu[k]:
+                try:
+                    from .legalize import pad_shape
+                    g = pad_shape(pads[k]).buffer(grow[k], join_style=2)
+                    cu_cover[k] = poly_min_cover_rects(g, self._min_part_area()) or [infl[k]]
+                except Exception:       # noqa: BLE001 - its box stands
+                    pass
+        plain = [infl[k] for k in near if k not in cu_cover]
+        pad_pieces = plain if frame else _cluster_rects(plain, max_n=6)
+        cu_pieces = [r for k in near if k in cu_cover for r in cu_cover[k]]
+        pad_pieces = pad_pieces + cu_pieces
         # copper and mask graphics (logos, mask apertures): copper keeps clearance from other
         # copper, a mask aperture may not expose another part's pads (solder_mask_bridge)
         gr = getattr(fp, "graphics", None) or {}
@@ -923,7 +940,8 @@ class Problem:
         # the courtyard's cover stays as it is (merging its pieces gives back the space it freed); the pad and
         # graphic pieces past it merge as before
         if len(rest) > 8 and not frame:
-            rest = _cluster_rects(rest, max_n=8)
+            keep = [r for r in rest if r in cu_pieces]
+            rest = _cluster_rects([r for r in rest if r not in cu_pieces], max_n=8) + keep
         own_pieces = cy_pieces + rest
         # rule areas the footprint owns (an antenna or sensor keepout): no other part's pads
         # or courtyard inside, on the sides of their layers; KiCad moves them with the part
@@ -988,11 +1006,30 @@ class Problem:
         lib_board_full = rect_union([lib_edge, cy if cy is not None else lib_own, lib_cut])
         lib_board_pads = rect_union([lib_edge if lib_edge is not None else lib_own, lib_cut])
         # pad groups that must each lie inside (a module may bridge a cut-out with its pad rows)
-        groups = _cluster_rects([rect_grow(r, self.edge_clearance + 0.002) for r in cu_rects] + exempt +
-                                [h for h in holes if h is not None], max_n=4)
+        # a custom pad covered by its own shape (cu_cover) lies inside by that cover too, not by its box
+        e_cov = []
+        for k in cu_cover:
+            if not edge_exempt(pads[k]):
+                try:
+                    from .legalize import pad_shape
+                    g = pad_shape(pads[k]).buffer(self.edge_clearance + 0.002, join_style=2)
+                    e_cov += poly_min_cover_rects(g, self._min_part_area()) or [rect_grow(pad_rects[k], self.edge_clearance + 0.002)]
+                except Exception:       # noqa: BLE001 - its box stands
+                    e_cov.append(rect_grow(pad_rects[k], self.edge_clearance + 0.002))
+        boxed = [r for k, (r, q) in enumerate(zip(pad_rects, pads)) if not edge_exempt(q) and k not in cu_cover] + \
+            [polys_lib_rect([q]) for ly in ("F.Cu", "B.Cu") for q in gr.get(ly, ()) if not q.is_empty]
+        groups = _cluster_rects([rect_grow(r, self.edge_clearance + 0.002) for r in boxed] + exempt +
+                                [h for h in holes if h is not None], max_n=4) + e_cov
         if lib_cut is not None:
             groups.append(lib_cut)
         lib_board_groups = groups or [lib_board_pads]
+        # with custom copper covered by its shape, the part lies inside by its pieces (courtyard or body, and
+        # the copper groups with the edge clearance), not by the box around them all: on a board that is no
+        # rectangle the box of a trace across it reaches outside
+        board_pieces = None
+        if cu_cover:
+            base = list(cy_pieces) if cy_pieces else ([cy] if cy is not None else [lib_own])
+            board_pieces = [r for r in base + groups if r is not None]
         pad_net = np.array([name_to_net.get(p.net, -1) if p.net else -1 for p in pads], dtype=int)
         local = transform.local_pads(fp)
         movable = not fp.locked and fp.uuid not in self.held
@@ -1003,7 +1040,8 @@ class Problem:
             [infl[k] for k in near] + \
             ([cut] if cut is not None else []) + ko_own
         part._lib = dict(own=lib_own, opp=lib_opp, board_full=lib_board_full, board_pads=lib_board_pads,
-                         board_groups=lib_board_groups, crt=cy if cy is not None else lib_own,
+                         board_groups=lib_board_groups, board_pieces=board_pieces,
+                         crt=cy if cy is not None else lib_own,
                          own_pads=rect_union([infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
                          own_parts=[r for r in own_parts if r is not None] or [lib_own],
                          own_pieces=own_pieces,
@@ -1054,8 +1092,9 @@ class Problem:
         else:
             pins = np.zeros((0, 2))
         board = rr(lib_board)
+        boards = tuple(rr(r) for r in L["board_pieces"]) if L.get("board_pieces") else (board,)
         return Rot(rot=float(rot), own=own, opp=tuple(rr(r) for r in L["opp"]), board=board,
-                   crt=rr(L["crt"]), pins=pins, boards=(board,), own_rects=own_rects)
+                   crt=rr(L["crt"]), pins=pins, boards=boards, own_rects=own_rects)
 
     def _fit_check(self):
         """A part whose courtyard cannot fit inside the outline in any rotation only keeps
