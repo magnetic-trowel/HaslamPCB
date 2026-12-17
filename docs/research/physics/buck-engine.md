@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M11 robust optimization](#m11-robust-optimization) screens operating corners and fabrication tolerances in the submodule. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M11 robust evolution](#m11-robust-evolution) uses operating envelopes to select parents and adaptively search clock frequencies in the submodule. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1844,7 +1844,48 @@ python corners11.py TIMING JOINT RUN --serial
 python -m unittest test_m11
 ```
 
-**M11 follow-up.** Feed robust selection into generation before narrowing component and placement pools. Add interior frequency searches, closed-loop load sweeps, measured independent tolerance cards and coupled thermal updates. Re-extract electrical effects of process changes. Validate pour necks, drill and plating conventions, mask, stencil and assembly against a specified fabricator and assembler. Resolve complete sourcing and rerun finalist convergence before release review.
+### M11 robust evolution
+
+**Search.** [Seed scheduling](../../../tools/research/buck/seeds11.py) prioritizes the union of endpoint fronts, then visits every remaining board. [Parent selection](../../../tools/research/buck/breed11.py) rotates objective sets, uses Pareto layers and crowding, and excludes sibling seed widths from the same parent batch. The benchmark allocates four discrete and two integrated parents per generation to keep both architectures in play. Offspring inherit a stack and circuit, perturb placements and preferred widths, reroute, refill discrete returns and run KiCad checks. After 18 unsuccessful moves retry routing from the original placement. Retain failed attempts for review. Sweep all six discrete compensation choices again. The physics submodule owns the entire search.
+
+**Safe early exits.** [Adaptive evaluation](../../../tools/research/buck/adaptive11.py) bisects the clock interval near observed extrema, then fills gaps. Every additional case can only worsen or preserve an adverse envelope. For each eligible option and requested view, require a complete incumbent at least as good on every coordinate and strictly better on one before dropping that board. Different views can have different witnesses. Ties survive. A partial candidate never certifies a rejection or becomes a parent. The guarantee applies to the sampled grid, requested views and modeled checks. Rerun screening if the objectives change. Pass a JSON map of named objective sets to seeds11.py to change them. For example, use `{"power":{"loss_W":"min","ripple_V":"min"}}`. The supported directions follow the adverse envelopes in adaptive11.py.
+
+**Population.** The [verification ledger](buck-m11-evolution.csv) contains 224 initial and 52 evolved circuit/layout combinations across 56 boards. Ten children changed placement and two used the routing fallback. Both architectures contributed a child to the next parent pool. Replaying selection on the independent exhaustive results chose all 12 parents in the same order. Evolution improved the intermediate tradeoffs while preserving the original minimum loss and minimum ripple extremes.
+
+| Requested view | Seed front | Evolved candidates on final front | Displaced seeds | Final front | Missing / extra |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss and filtered ripple | 68 | 26 | 24 | 70 | 0 / 0 |
+| Same plus current headroom | 97 | 28 | 30 | 95 | 0 / 0 |
+| Loss, ripple, phase and gain margins | 57 | 17 | 4 | 70 | 0 / 0 |
+
+**Accuracy and direction.** Nine evenly spaced clocks cover 400–600 kHz discrete or 450–550 kHz integrated. With 16 component combinations, a separate nominal case, three temperature profiles and three input voltages this gives 1,305 cases per candidate. The [audit](../../../tools/research/buck/auditbreed11.py) independently enumerated all 360,180 reference cases using dense QR and KKT and compared the fast cycle and condensed solves. Both paths cache each board's harmonic grids and reuse the power solution across compensation networks. The control recomputes each loop. Both use the same physical assumptions. Replaying all eight early exits for verification gave maximum differences of 2.45e-15 W loss, 9.03e-14 V filtered ripple and 3.56e-14 degrees phase. There were zero direction disagreements including ties across 37,950 pairs per common metric and 34,716 pairs per discrete loop metric.
+
+**Clock resolution.** Relative to M11 endpoints, two seed designs gained up to 59.81 µV worst ripple and 211 had lower minimum crossover frequency by up to 4.29 Hz. An independent 33-clock sweep of the affected integrated pair and two discrete layouts (14 candidates) exposed another 12.71 µV and 2.01 Hz. [Local refinement](../../../tools/research/buck/polish11.py) follows limiting component combinations at successively smaller frequency steps. For crossover it also scans the entire limiting clock slice because interpolation has multiple extrema. This took four extra clock/component combinations per integrated board and 26 per discrete board versus 384 for exhaustive refinement. It matched dense ripple within 6.50e-15 V and reproduced minimum crossover on this sample. These probes are diagnostic. The reported fronts use the uniform nine-clock grid. No continuous worst-case guarantee follows from either check.
+
+**Speed.** Early exits saved 43,344 of 360,180 candidate cases (12.0%). Six compensation options share each discrete power solve. With four workers the seed pass took 100.41 s starting from cached M11 endpoints and evolution took 37.94 s including routing and KiCad. Summed worker solver times were 416.6 s plus 125.3 s for existing endpoints versus 790.4 s direct under varying concurrent load. For a matched comparison, alternate solver order serially with no prior endpoint cache. All four timing boards ran the whole grid. Extraction and electrical evaluation took 15.49 s versus 24.27 s (1.57×). The previous 5.87× control used a more expensive reference that repeated the power solve across compensation choices.
+
+| Board | Adaptive seconds | Direct seconds |
+| --- | ---: | ---: |
+| p00-0 | 4.53 | 6.29 |
+| p05-0 | 5.98 | 12.41 |
+| i00-000-0 | 2.16 | 2.85 |
+| i00-003-1 | 2.82 | 2.71 |
+
+**Replay.** Use the M11 endpoint directory OUT, original JOINT and RUN, a fresh EVOLVE directory and single-threaded BLAS. The first two commands produce selection.json without needing the verification runs. Use the default objective sets for the following benchmark controls.
+
+```text
+python seeds11.py EVOLVE OUT JOINT RUN
+python breed11.py EVOLVE JOINT RUN
+python clock11.py EVOLVE JOINT RUN
+python breed11.py EVOLVE --control
+python replay11.py EVOLVE JOINT RUN
+python replay11.py EVOLVE JOINT RUN --time
+python polish11.py EVOLVE JOINT RUN
+python auditbreed11.py EVOLVE JOINT RUN OUT
+python -m unittest test_evolve11 test_m11
+```
+
+**M11 follow-up.** Extend the search to new part populations and architectures before component pruning. Add closed-loop load sweeps, measured independent tolerance cards and coupled thermal updates. Re-extract electrical effects of process changes. Validate pour necks, drill and plating conventions, mask, stencil and assembly against a specified fabricator and assembler. Resolve complete sourcing and rerun finalist convergence before release review. All staging boards remain unreleased.
 
 ## M12. Autonomous design
 

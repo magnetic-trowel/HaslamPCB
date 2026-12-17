@@ -41,7 +41,13 @@ def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate,sce
                 c = alternate(c)
             elif d.choke=='222':
                 c = replace(c,nominal_uH=2.2,dcr=.015 if c.dcr==HIGH.dcr else .0135)
-            fs = clock[index]*1e3
+            if isinstance(index,tuple):
+                num,den = index
+                if not 0<=num<=den or den<=0:
+                    raise ValueError('invalid clock fraction')
+                fs = (clock[0]+(clock[-1]-clock[0])*num/den)*1e3
+            else:
+                fs = clock[index]*1e3
             if not d.integrated and fs!=c.fs:
                 raise ValueError('oscillator mismatch')
             for r in b['points']:

@@ -37,10 +37,11 @@ class Grid:
         return self.cache[key]
 
 
-def summarize(result):
+def summarize(result,scenarios=None):
     rows = result['cases']
-    expected = set(product({r['boundary'] for r in rows},(11,13,15),[x[0] for x in corners()]))
-    if len(expected)!=297 or len(rows)!=297 or expected!={(r['boundary'],r['vin'],r['scenario']) for r in rows}:
+    scenarios = corners() if scenarios is None else scenarios
+    expected = set(product({r['boundary'] for r in rows},(11,13,15),[x[0] for x in scenarios]))
+    if len(expected)!=9*len(scenarios) or len(rows)!=len(expected) or expected!={(r['boundary'],r['vin'],r['scenario']) for r in rows}:
         raise ValueError('missing or duplicate operating conditions')
     aux = result['auxiliary']
     d = Choice(**result['choice'])
@@ -64,6 +65,9 @@ def summarize(result):
                     flags=sorted({reason for r in subset for reason in r['reasons']}))
     nominal = [r for r in rows if r['scenario']=='nominal']
     old = [r for r in rows if r['scenario'] in ('nominal','00001','11110')]
+    if not nominal:
+        return dict(key=d.key,choice=asdict(d),cases=len(rows),robust=envelope(rows),
+                    reasons=result['reasons'],partial_USD=result['partial_USD'])
     return dict(key=d.key,choice=asdict(d),cases=len(rows),nominal=envelope(nominal),
                 paired=envelope(old),robust=envelope(rows),reasons=result['reasons'],
                 warnings=result['warnings'],divider_V=aux['divider_V'],partial_USD=result['partial_USD'])
