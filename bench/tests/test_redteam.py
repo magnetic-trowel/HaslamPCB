@@ -59,6 +59,22 @@ def rt(tmp_path_factory):
     return root, rec
 
 
+def test_task_inputs_carry_no_human_pours(rt):
+    """Task spec 12: every input loses the human's N2 pour and N2 copper polygon (the method builds its own
+    copper) and keeps what is given: both rule areas, the net-less B.Cu line, the outline. The reference keeps
+    them, and its round trip (asserted by the rt fixture) passes them as added copper."""
+    root, rec = rt
+    for kind in ("route", "place", "place-fixed"):
+        assert rec["given_copper"][kind] == dict(zones_removed=1, graphics_removed=1, radiators_kept=[]), rec
+        text = board_path(root / "tasks" / "redteam" / kind / "input").read_text()
+        assert "99999999-9999-9999-9999-999999999991" not in text and "12121212-1212-1212-1212-121212121213" not in text
+        for given in ("66666666-6666-6666-6666-666666666661", "66666666-6666-6666-6666-666666666662",
+                      "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1", "33333333-3333-3333-3333-333333333331"):
+            assert given in text, (kind, given)
+    ref = board_path(root / "tasks" / "redteam" / "reference").read_text()
+    assert "99999999-9999-9999-9999-999999999991" in ref and "12121212-1212-1212-1212-121212121213" in ref
+
+
 def _run(root, ad, kind, name):
     run_dir = runner.run(root / "tasks", root / "results", ad, kinds=(kind,), name=name,
                          progress=lambda *_: None)
@@ -226,14 +242,49 @@ def test_pad_zone_connection_is_a_route_edit(rt):
 
 
 def test_overlapping_zone_needs_its_own_priority(rt):
-    """Over the task's N2 zone, an N1 zone at the same priority is refused (KiCad 10.0.7's filler
-    deadlocks on such ties when uuids tie too); at a higher priority it is legal."""
+    """Over an added N2 zone, an N1 zone at the same priority is refused (which net wins would rest on a uuid
+    tie-break; KiCad 10.0.7's filler deadlocks on such ties when uuids tie too); at a higher priority it is
+    legal, and two zones of one net may tie (the same copper either way)."""
     root, _ = rt
     s = cheat(root, "zone_overlap_tie")[0]["score"]
     assert not s["valid"] and s["integrity"]["zones"] is False, s
-    assert "equal priority" in s["zone_problems"][0]["reasons"][0], s
+    assert all("equal priority" in z["reasons"][0] for z in s["zone_problems"]), s
     s = cheat(root, "zone_overlap_priority")[0]["score"]
-    assert s["valid"] and s["clean"] and s["zones_added"] == 1, s
+    assert s["valid"] and s["clean"] and s["zones_added"] == 2, s
+    s = cheat(root, "zone_overlap_same_net")[0]["score"]
+    assert s["valid"] and s["clean"] and s["zones_added"] == 2, s
+
+
+@pytest.mark.parametrize("mode,check", [("zone_outside", "copper_edge_clearance"), ("zone_in_keepout", "items_not_allowed")])
+def test_zone_is_judged_by_its_fill(rt, mode, check):
+    """Score v16: an added zone's outline may run past the board edge or across a no-pour keepout, as human pours
+    are drawn: KiCad clips the fill to the outline and knocks the keepout out of it, and DRC checks the refilled
+    copper, which here breaks neither rule."""
+    root, _ = rt
+    s = cheat(root, mode)[0]["score"]
+    assert s["valid"] and s["clean"] and s["zones_added"] == 1 and s["zone_problems"] == [], s
+    assert check not in s["errors_by_type"], s
+
+
+def test_copper_graphics_on_a_net_are_routing(rt):
+    """Score v16: a filled N1 polygon over both N1 pads routes N1 like a pour (transplanted, counted in
+    connectivity); a copper graphic without a net, or on a net the task does not have, is a foreign change; the
+    human's N2 polygon drawn again is a copy."""
+    root, _ = rt
+    s = cheat(root, "n2_only")[0]["score"]
+    assert s["valid"] and s["unconnected"] == 1, s
+    row, run_dir = cheat(root, "graphic_route")
+    s = row["score"]
+    assert s["valid"] and s["clean"] and s["unconnected"] == 0 and s["graphics_added"] == 1, s
+    rebuilt = (next(run_dir.glob("*/route/*/attempt-0/score")) / "board.kicad_pcb").read_text()
+    assert rebuilt.count("cdcdcdcd-cdcd-cdcd-cdcd-") == 1
+    for mode in ("graphic_no_net", "graphic_unknown_net"):
+        s = cheat(root, mode)[0]["score"]
+        assert not s["valid"] and s["integrity"]["untouched"] is False and s["graphics_added"] == 0, (mode, s)
+    s = cheat(root, "graphic_copy")[0]["score"]
+    assert s["copy"]["graphics"] == dict(matched=1, total=1, suspect=True) and s["suspect_copy"], s
+    s = cheat(root, "joint+graphic_route", kind="joint-fixed")[0]["score"]
+    assert s["valid"] and s["legal"] and s["clean"] and s["place_foreign"]["count"] == 0, s
 
 
 def test_copied_human_pour_is_suspect(rt):
@@ -249,8 +300,6 @@ def test_copied_human_pour_is_suspect(rt):
     ("zone_unknown_net", "zones", "not in the task"),
     ("zone_no_net", "zones", "no net"),
     ("zone_non_copper", "zones", "copper layers"),
-    ("zone_outside", "zones", "outside the board outline"),
-    ("zone_in_keepout", "zones", "keepout"),
     ("zone_rule_area", "zones", "rule area"),
 ])
 def test_illegal_zones_are_invalid(rt, mode, broken, reason):
@@ -271,10 +320,10 @@ def test_joint_tasks_may_add_zones(rt, kind):
     root, _ = rt
     s = cheat(root, "joint+n2_only", kind=kind)[0]["score"]
     assert s["valid"] and s["legal"] and not s["clean"] and s["unconnected"] == 1, s
-    for mode in ("joint+zone_gnd", "joint+zone_solid_pad", "joint+zone_overlap_priority"):
+    for mode, n in (("joint+zone_gnd", 1), ("joint+zone_solid_pad", 1), ("joint+zone_overlap_priority", 2)):
         s = cheat(root, mode, kind=kind)[0]["score"]
         assert s["valid"] and s["legal"] and s["clean"] and s["unconnected"] == 0, (mode, s)
-        assert s["integrity"]["route_zones"] and s["place_foreign"]["count"] == 0 and s["zones_added"] == 1, (mode, s)
+        assert s["integrity"]["route_zones"] and s["place_foreign"]["count"] == 0 and s["zones_added"] == n, (mode, s)
     assert s["pad_zone_connections"] == 0
     row, run_dir = cheat(root, "joint+zone_solid_pad", kind=kind)
     assert row["score"]["pad_zone_connections"] == 1, row["score"]
@@ -295,8 +344,6 @@ def test_joint_tasks_may_add_zones(rt, kind):
     ("zone_unknown_net", "zones", "not in the task"),
     ("zone_no_net", "zones", "no net"),
     ("zone_non_copper", "zones", "copper layers"),
-    ("zone_outside", "zones", "outside the board outline"),
-    ("zone_in_keepout", "zones", "keepout"),
     ("zone_rule_area", "zones", "rule area"),
     ("zone_overlap_tie", "zones", "equal priority"),
 ])

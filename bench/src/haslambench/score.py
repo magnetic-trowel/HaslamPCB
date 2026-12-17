@@ -5,10 +5,12 @@ reference rules.
 
 The scorer never judges the file a method wrote. It transplants only what the task lets
 a method change into a fresh copy of the task input: tracks, arcs and vias for routing,
-plus, in route and joint tasks, the copper zones a method adds and pads' own zone connection;
-footprint poses (position, rotation, side) for placement. Edits to anything else (rules,
-outline, keepouts, the task's zones, other pad properties, layers, nets) therefore cannot
-change a score. They are still detected, and make the result invalid:
+plus, in route and joint tasks, the copper zones and net copper graphics a method adds and pads'
+own zone connection; footprint poses (position, rotation, side) for placement. Edits to anything
+else (rules, outline, keepouts, the zones the task gives, other pad properties, layers, nets)
+therefore cannot change a score. Since task spec 12 the task inputs carry no net-carrying pours or
+copper graphics (prepare.py): what a method builds is all its own, and the human reference's pours
+and power polygons reach the scorer as added copper, judged like a method's. They are still detected, and make the result invalid:
 
   route  placement, pad nets, every other board object untouched; routing only on the
          board's copper layers (copper on a new net is kept and counted: it cannot
@@ -18,7 +20,7 @@ change a score. They are still detected, and make the result invalid:
   place  pad nets and every non-pose property untouched; locked footprints unmoved; no
          footprints added or removed; no copper added
 
-Added zones (route, joint and joint-fixed tasks, score v10; pcbnew_ops._added_zones). In joint
+Added zones (route, joint and joint-fixed tasks, score v10, v16; pcbnew_ops._added_zones). In joint
 tasks the placement half ignores them (and pads' zone connection) and judges legality on the
 placement alone; the routing half transplants and checks them onto that placement exactly as
 in a route task. A route method may add copper
@@ -32,17 +34,21 @@ Integrity (`zones`; any violation makes the result invalid and is listed in zone
   - only on the board's enabled copper layers;
   - on a net the task has, by name: no new nets and no net-less zones (floating copper connects
     nothing and is not routing);
-  - inside the board's outer outline (grown by 10 um for arc rounding; cut-outs inside it may be
-    covered, the fill clears them);
-  - outside every rule area that forbids copper pours on a shared layer (the method cuts its
-    outline around them). This checks the outline; DRC (items_not_allowed) still checks the
-    refilled copper against every keepout, and copper clearance, edge clearance and width;
-  - where it overlaps another zone on a shared layer, a strictly different priority, so the fill
-    never depends on uuid order (KiCad 10.0.7's filler deadlocks on overlapping zones of
-    different nets that tie on priority and uuid);
+  - on a board with an outline. The zone is judged by the copper it fills, not by its outline
+    (v16): KiCad clips the fill to the board outline less the edge clearance and knocks out every
+    rule area that forbids pours, and DRC checks the refilled copper (copper_edge_clearance,
+    items_not_allowed, clearance, width), so an outline past the edge or across a keepout is legal;
+  - where it overlaps a zone of another net on a shared layer, a strictly different priority, so
+    which net wins never rests on a uuid tie-break (KiCad 10.0.7's filler deadlocks on overlapping
+    zones of different nets that tie on priority and uuid); same-net overlaps fill the same copper
+    either way;
   - a uuid no other zone has.
-The task's own zones must stay exactly as given (outline, net, layers, settings; not deleted):
-an edit is a foreign change (`untouched`). A pad's own zone connection (zone_connect, e.g. solid
+Added copper graphics (v16; pcbnew_ops._added_graphics): board-level shapes on an enabled copper
+layer on a task net are routing, transplanted like tracks; one without a net, or on a new net or
+another layer, stays a foreign change.
+The zones the task gives (rule areas, keepouts, net-less copper, antenna radiators; prepare.py)
+must stay exactly as given (outline, net, layers, settings; not deleted): an edit is a foreign
+change (`untouched`). A pad's own zone connection (zone_connect, e.g. solid
 on a heat pad) may change; it is transplanted, and every other pad property stays as given.
 No cap on count or area: area is bounded by the outline, and an output whose refill makes DRC
 exceed HASLAM_DRC_TIMEOUT fails to score like any other. `copy` also lists added zones whose
@@ -78,7 +84,11 @@ from .boardfiles import board_path, install_rules, unconnected_ignored
 #     input errors, reported as placement_errors_locked (user decision 2026-11-22)
 # 15: a footprint is named by its ref only where one footprint holds that ref: a violation among parts
 #     that share one (REF**, logos, copied mounting holes) is judged (13 let them stack for free)
-SCORE_VERSION = 15
+# 16: added zones are judged by their filled copper (an outline past the board edge or across a no-pour
+#     keepout is legal: the fill is clipped and knocked out, DRC checks it; same-net overlaps at equal priority
+#     are legal), and copper graphics on a task net are routing (transplanted). With task spec 12 the human
+#     reference's pours and power polygons are added copper, and qualify the board only if they pass
+SCORE_VERSION = 16
 # KiCad 10's DRC report stops listing unconnected items at 499 and other violations at 199
 # per type (drc_engine ERROR_LIMIT / EXTENDED_ERROR_LIMIT).
 DRC_UNCONNECTED_CAP = 499
@@ -270,7 +280,7 @@ def score_routing(output_board, input_board, input_stats, start_unconnected, ref
     if allow_zones:
         integrity["zones"] = tr["n_zone_problems"] == 0
         zones = dict(zones_added=tr["zones_added"], zone_problems=tr["zone_problems"],
-                     pad_zone_connections=tr["pad_zone_connections"])
+                     pad_zone_connections=tr["pad_zone_connections"], graphics_added=tr.get("graphics_added", 0))
     valid = all(integrity.values())
     completion = max(0.0, min(1.0, 1.0 - unconnected / max(1, start)))
     ref_wl = ref_stats.get("track_length_mm") or 0

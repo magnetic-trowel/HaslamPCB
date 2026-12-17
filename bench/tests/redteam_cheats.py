@@ -121,7 +121,8 @@ ROUTE = {
                                                  segment((101, 101), (105, 101), "BOGUS2")]),
 }
 
-N2_ZONE = "99999999-9999-9999-9999-999999999991"  # the task's own copper zone (B.Cu, N2)
+N2_ZONE = "99999999-9999-9999-9999-999999999991"  # the human's N2 pour (B.Cu): stripped from every task input
+NOPOUR = "66666666-6666-6666-6666-666666666662"   # a rule area the task gives (no pours, F.Cu)
 
 
 def zone(net, pts, layer="F.Cu", priority=0, n=[0], uid=None, extra=""):
@@ -133,6 +134,15 @@ def zone(net, pts, layer="F.Cu", priority=0, n=[0], uid=None, extra=""):
             f'(connect_pads (clearance 0.2)) (min_thickness 0.2) (filled_areas_thickness no) {extra}'
             f'(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.3)) '
             f'(polygon (pts {" ".join(f"(xy {x} {y})" for x, y in pts)})))\n')
+
+
+def graphic(net, pts, layer="F.Cu", n=[0], uid=None):
+    """A filled copper polygon drawn as a board graphic, as KiCad 10 writes it."""
+    n[0] += 1
+    uid = uid or f"cdcdcdcd-cdcd-cdcd-cdcd-{n[0]:012d}"
+    net_s = f'(net "{net}") ' if net is not None else ""
+    return (f'\t(gr_poly (pts {" ".join(f"(xy {x} {y})" for x, y in pts)}) (stroke (width 0.1) (type solid)) '
+            f'(fill yes) (layer "{layer}") {net_s}(uuid "{uid}"))\n')
 
 
 def rect(x0, y0, x1, y1):
@@ -172,23 +182,37 @@ ROUTE.update({
     "n2_only": n2_routed,
     "zone_gnd": poured,
     "zone_solid_pad": lambda t: solid_pad(poured(t)),
-    "zone_edit": lambda t: routed(edit_block(t, "zone", N2_ZONE, "(xy 138 118)", "(xy 139 119)")),
-    "zone_delete": lambda t: routed(remove_block(t, "zone", N2_ZONE)),
-    "zone_dup_uuid": lambda t: add_items(routed(t), [zone("N2", rect(131, 110, 138, 112), layer="B.Cu", uid=N2_ZONE)]),
+    # a zone the task gives (the NOPOUR rule area) edited, or deleted
+    "zone_edit": lambda t: routed(edit_block(t, "zone", NOPOUR, "(xy 128 110)", "(xy 129 111)")),
+    "zone_delete": lambda t: routed(remove_block(t, "zone", NOPOUR)),
+    "zone_dup_uuid": lambda t: add_items(routed(t), [zone("N2", rect(131, 110, 138, 112), layer="B.Cu", uid=NOPOUR)]),
     "zone_unknown_net": lambda t: add_items(routed(t), [zone("GND", rect(101, 110, 106, 113), layer="B.Cu")]),
     "zone_no_net": lambda t: add_items(routed(t), [zone(None, rect(101, 110, 106, 113), layer="B.Cu")]),
     "zone_non_copper": lambda t: add_items(routed(t), [zone("N1", rect(101, 110, 106, 113), layer="F.CrtYd")]),
+    # outlines past the board edge, or across the no-pour keepout: legal (score v16), the fill is clipped
     "zone_outside": lambda t: add_items(routed(t), [zone("N1", rect(131, 110, 145, 113), layer="B.Cu")]),
     "zone_in_keepout": lambda t: add_items(routed(t), [zone("N1", rect(123, 107.5, 129, 111))]),
     "zone_rule_area": lambda t: add_items(routed(t), [zone("N1", rect(101, 110, 106, 113), layer="B.Cu",
                                                             extra="(keepout (tracks not_allowed) (vias allowed) (pads allowed) "
                                                                   "(copperpour allowed) (footprints allowed)) ")]),
-    # another net over the task's N2 zone: equal priority is refused, a higher one is fine
-    "zone_overlap_tie": lambda t: add_items(routed(t), [zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
-    "zone_overlap_priority": lambda t: add_items(routed(t), [zone("N1", rect(133, 112, 136, 119), layer="B.Cu",
+    # two added zones of different nets that overlap: equal priority is refused, a higher one is fine; two of
+    # one net may tie (the same copper either way)
+    "zone_overlap_tie": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu"),
+                                                        zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
+    "zone_overlap_priority": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu"),
+                                                             zone("N1", rect(133, 112, 136, 119), layer="B.Cu",
                                                                   priority=1)]),
+    "zone_overlap_same_net": lambda t: add_items(routed(t), [zone("N1", rect(131, 114, 138, 118), layer="B.Cu"),
+                                                             zone("N1", rect(133, 112, 136, 119), layer="B.Cu")]),
     # the human's N2 pour drawn again under a new uuid
     "zone_copy": lambda t: add_items(routed(t), [zone("N2", rect(131, 114, 138, 118), layer="B.Cu", priority=1)]),
+    # copper graphics (score v16): on a task net they are routing (an N1 polygon over both N1 pads joins them);
+    # without a net, or on a new net, they are foreign
+    "graphic_route": lambda t: add_items(n2_routed(t), [graphic("N1", N1_POUR)]),
+    "graphic_no_net": lambda t: add_items(routed(t), [graphic(None, rect(101, 110, 106, 113), layer="B.Cu")]),
+    "graphic_unknown_net": lambda t: add_items(routed(t), [graphic("GND", rect(101, 110, 106, 113), layer="B.Cu")]),
+    # the human's N2 polygon drawn again under a new uuid
+    "graphic_copy": lambda t: add_items(routed(t), [graphic("N2", rect(132, 115, 134, 117), layer="B.Cu")]),
 })
 
 PLACE = {

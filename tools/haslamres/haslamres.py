@@ -661,6 +661,8 @@ def corpus_rows():
 
 
 INPUT_KIND = {"joint": "place", "joint-fixed": "place-fixed"}  # task kind -> the input it runs on
+# report order: the headline task (haslambench prepare.HEADLINE_KIND), then the router alone and the placer alone
+KIND_ORDER = ("joint-fixed", "route", "place-fixed", "place", "joint")
 PLACE_KINDS = ("place", "place-fixed")
 
 
@@ -3013,7 +3015,14 @@ def cmd_exp_report(a):
         bugs += f.get("bugs") or []
     human = next((m for m in methods().values() if m["recipe"]["runner"]["type"] == "reference"), None)
     label = {m["id"]: n for m, n in exp_arms(e)}
-    names = list(label.values())
+    # tables lead with the headline task kind (joint-fixed), then the router alone and the placer alone; the default
+    # baseline below is still the first non-human method in the experiment's own order
+    def rank(m):
+        if human and m["id"] == human["id"]:
+            return -1   # the human reference stays first
+        k = (find_method(m["id"]) or {}).get("recipe", {}).get("kind", "route")
+        return KIND_ORDER.index(k) if k in KIND_ORDER else len(KIND_ORDER)
+    names = [label[m["id"]] for m in sorted((m for m, _ in exp_arms(e)), key=rank)]
     fields = list(rows[0].keys()) if rows else ["board"]
     with open(d / "results.csv.tmp", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)

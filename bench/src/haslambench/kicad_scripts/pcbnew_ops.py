@@ -9,6 +9,7 @@ process from the harness. Every operation prints one JSON object on stdout.
     python pcbnew_ops.py convert IN OUT
     python pcbnew_ops.py strip-routing IN OUT [--keep-locked]
     python pcbnew_ops.py strip-placement IN OUT
+    python pcbnew_ops.py given-copper BOARD
     python pcbnew_ops.py classify-mech BOARD
     python pcbnew_ops.py lock-footprints IN OUT UUIDS_JSON
     python pcbnew_ops.py export-dsn IN DSN
@@ -259,11 +260,93 @@ def _dedupe_uuids(path):
     return n
 
 
-def _strip_routing(board, keep_locked):
-    """Remove tracks, arcs and vias, and the teardrops KiCad generated at their ends.
+def _antenna_rules():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import antenna_rules
+    import mech_rules
+    return antenna_rules, mech_rules
+
+
+def _copper_shapes(board):
+    """Board-level graphic shapes on copper layers (not text, not footprint graphics)."""
+    out = []
+    for d in board.GetDrawings():
+        if d.GetClass() == "PCB_SHAPE" and pcbnew.IsCopperLayer(d.GetLayer()):
+            out.append(d.Cast())
+    return out
+
+
+def _item_poly(item, layer, err):
+    poly = pcbnew.SHAPE_POLY_SET()
+    if item.GetClass() == "ZONE":
+        return pcbnew.SHAPE_POLY_SET(item.Outline())
+    item.TransformShapeToPolygon(poly, layer, 0, err, pcbnew.ERROR_INSIDE)
+    return poly
+
+
+def _pads_joined(item, pads, err):
+    """Pads of the item's net that its copper (a zone's outline, a shape's area) touches on a layer they share.
+    err: the board's arc approximation error (its design settings' max error)."""
+    layers = _zone_layers(item) if item.GetClass() == "ZONE" else [item.GetLayer()]
+    n = 0
+    for p in pads:
+        if p.GetNetCode() != item.GetNetCode():
+            continue
+        for l in layers:
+            if not p.IsOnLayer(l):
+                continue
+            pp = pcbnew.SHAPE_POLY_SET()
+            p.TransformShapeToPolygon(pp, l, 0, err, pcbnew.ERROR_OUTSIDE)
+            pp.BooleanIntersection(_item_poly(item, l, err))
+            if pp.OutlineCount():
+                n += 1
+                break
+    return n
+
+
+def _given_copper(board, keep_locked=False):
+    """Split the board-level copper that is not routing into what a task gives and what it strips (task
+    spec 12). Returns (items to remove, report).
+
+    Stripped: copper zones on a net (pours, planes) and copper graphics on a net (polygons and lines drawn as
+    power copper), unless they are an antenna's radiator (antenna_rules.radiator: tuned geometry, given) or,
+    with keep_locked, locked. Given and kept: rule areas and keepouts, copper zones and graphics without a net
+    (logos, copper text, floating marks), and everything inside footprints. Teardrops go with the routing
+    (_strip_routing)."""
+    ar, mr = _antenna_rules()
+    ant_refs, ant_nets = set(), set()
+    for fp in board.GetFootprints():
+        row = _mech_row(fp)
+        if ar.antenna_part(row, connector=mr.classify(row)[0] == "connector"):
+            ant_refs.add(row["ref"])
+            ant_nets.update(row["nets"])
+    pads = [p for fp in board.GetFootprints() for p in fp.Pads()]
+    err = board.GetDesignSettings().m_MaxError
+    zones = [z for z in _zones(board) if not z.GetIsRuleArea() and not z.IsTeardropArea()]
+    remove, kept, counts = [], [], dict(zones=0, graphics=0)
+    for kind, items in (("zones", zones), ("graphics", _copper_shapes(board))):
+        for it in items:
+            if it.GetNetCode() <= 0 or (keep_locked and it.IsLocked()):
+                continue
+            net = it.GetNetname()
+            why = ar.rf_net(net, ant_refs, ant_nets) and ar.radiator(net, _pads_joined(it, pads, err), ant_refs, ant_nets)
+            if why:
+                kept.append(dict(kind=kind[:-1], uuid=it.m_Uuid.AsString(), net=net, why=why))
+                continue
+            remove.append(it)
+            counts[kind] += 1
+    return remove, dict(zones_removed=counts["zones"], graphics_removed=counts["graphics"], radiators_kept=kept)
+
+
+def _strip_routing(board, keep_locked, given=None):
+    """Remove tracks, arcs and vias, the teardrops KiCad generated at their ends, and the copper pours and
+    copper graphics on a net that a task does not give (_given_copper, task spec 12). Returns (items removed,
+    _given_copper's report).
 
     Teardrops are zones that belong to the routing: left behind, they are stray copper at
     old track ends and, in a place task, they mark the human pad positions.
+    given: _given_copper's result when the caller judged the copper before changing the board (a place
+    input judges it on the human placement, before the parts move away from it).
     """
     # Stale fills would hide unrouted connections; DRC refills zones before checking.
     # Unfill before removing anything: after Remove() SWIG returns untyped zone objects.
@@ -271,22 +354,30 @@ def _strip_routing(board, keep_locked):
     for z in zones:
         z.UnFill()
     teardrops = [z for z in zones if z.IsTeardropArea()]
+    copper, report = given or _given_copper(board, keep_locked)
     removed = 0
     for t in list(board.GetTracks()):
         if keep_locked and t.IsLocked():
             continue
         board.Remove(t)
         removed += 1
-    for z in teardrops:
+    for z in teardrops + copper:
         board.Remove(z)
-    return removed + len(teardrops)
+    return removed + len(teardrops) + len(copper), report
 
 
 def strip_routing(src, dst, keep_locked):
     board = _load(src, seed=True)
-    removed = _strip_routing(board, keep_locked)
+    removed, given = _strip_routing(board, keep_locked)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed))
+    _out(dict(ok=True, path=dst, removed=removed, given_copper=given))
+
+
+def given_copper(path):
+    """What strip-routing would strip and keep of the board's pours and copper graphics (nothing is saved)."""
+    board = _load(path)
+    remove, report = _given_copper(board)
+    _out(dict(ok=True, path=path, **report))
 
 
 def strip_placement(src, dst):
@@ -299,6 +390,7 @@ def strip_placement(src, dst):
     edges in the outline and add outline polygons in the staging area).
     """
     board = _load(src, seed=True)
+    given = _given_copper(board)   # on the human placement: which copper joins which pads
     # Move footprints before removing tracks: after Remove() SWIG returns untyped objects.
     bb = board.GetBoardEdgesBoundingBox()
     x0 = bb.GetRight() + int(10 * NM)
@@ -321,9 +413,9 @@ def strip_placement(src, dst):
         y += h
         col_w = max(col_w, w)
         moved += 1
-    removed = _strip_routing(board, False)
+    removed, given = _strip_routing(board, False, given)
     _save(board, dst)
-    _out(dict(ok=True, path=dst, removed=removed, moved=moved))
+    _out(dict(ok=True, path=dst, removed=removed, moved=moved, given_copper=given))
 
 
 def _mech_row(fp):
@@ -831,15 +923,23 @@ def _share_layer(a, b):
 
 
 def _added_zones(out, board, ref, nets):
-    """Judge the zones OUTPUT adds to INPUT (score v10). Returns (accepted uuids, problems, copy).
+    """Judge the zones OUTPUT adds to INPUT (score v10, v16). Returns (accepted uuids, problems, copy).
 
     Added = not a teardrop and a uuid no input zone has. Each must be a copper zone (no rule
     area) on the board's enabled copper layers, on a net the task has (named; no net-less
-    zones), inside the board's outer outline, out of every rule area that forbids copper pours
-    on a shared layer, and, where it overlaps another zone on a shared layer, at a strictly
-    different priority (so the fill never depends on uuid tie-breaks; KiCad 10.0.7's filler
-    deadlocks on overlapping zones of different nets that tie on priority and uuid). Zone
-    uuids must be unique. Input zones that are missing or changed are reported by _foreign.
+    zones), on a board with an outline, and, where it overlaps a zone of another net on a shared
+    layer, at a strictly different priority (which net's copper wins must be the designer's
+    choice, not a uuid tie-break; KiCad 10.0.7's filler deadlocks on overlapping zones of
+    different nets that tie on priority and uuid). Zone uuids must be unique. Input zones that
+    are missing or changed are reported by _foreign.
+
+    Judged by the copper the zone fills, not by its outline (score v16): KiCad's filler clips
+    the fill to the board outline (less the edge clearance) and knocks out every rule area that
+    forbids pours, and DRC checks the refilled copper (copper_edge_clearance, items_not_allowed),
+    so an outline drawn past the board edge or across a keepout makes the same copper as one cut
+    around them. Same-net zones that overlap at equal priority fill the same copper in either
+    order. Human pours are drawn both ways (task spec 12 hands them to the scorer as added zones).
+
     copy: added zones whose outline matches a human zone on the same net and a shared layer
     (IoU >= ZONE_COPY_IOU)."""
     in_ids = {z.m_Uuid.AsString() for z in _zones(board) if not z.IsTeardropArea()}
@@ -853,9 +953,6 @@ def _added_zones(out, board, ref, nets):
         return [], problems, None
     enabled = board.GetEnabledLayers()
     outline = _outer_outline(board)
-    keepouts = [z for z in _zones(board) if z.GetIsRuleArea() and z.GetDoNotAllowZoneFills()]
-    keepouts += [z for fp in board.GetFootprints() for z in fp.Zones()
-                 if z.GetIsRuleArea() and z.GetDoNotAllowZoneFills()]
     others = [z for z in out_zones if not z.GetIsRuleArea()]
     accepted = []
     for z in added:
@@ -876,19 +973,10 @@ def _added_zones(out, board, ref, nets):
         if not why:
             if outline is None:
                 why.append("board has no outline")
-            else:
-                rest = _poly(z)
-                rest.BooleanSubtract(outline)
-                if rest.Area() > AREA_TOL_NM2:
-                    why.append("outside the board outline")
-            for k in keepouts:
-                if _share_layer(z, k) and _overlap(z, k) > AREA_TOL_NM2:
-                    why.append("in a keepout that forbids copper pours")
-                    break
             for w in others:
-                if (w is not z and _share_layer(z, w) and w.GetAssignedPriority() == z.GetAssignedPriority()
-                        and _overlap(z, w) > AREA_TOL_NM2):
-                    why.append(f"overlaps zone {w.m_Uuid.AsString()} at equal priority")
+                if (w is not z and w.GetNetname() != name and _share_layer(z, w)
+                        and w.GetAssignedPriority() == z.GetAssignedPriority() and _overlap(z, w) > AREA_TOL_NM2):
+                    why.append(f"overlaps zone {w.m_Uuid.AsString()} of net {w.GetNetname()!r} at equal priority")
                     break
         if why:
             problems.append(dict(uuid=u, net=name, reasons=why))
@@ -901,6 +989,30 @@ def _added_zones(out, board, ref, nets):
             h.GetNetname() == z.GetNetname() and _share_layer(z, h) and _iou(z, h) >= ZONE_COPY_IOU for h in human))
         copy = dict(matched=matched, total=len(added), suspect=matched > 0)
     return accepted, problems, copy
+
+
+def _added_graphics(out, board, nets):
+    """Copper graphics OUTPUT adds to INPUT that are routing (task spec 12, score v16): board-level shapes on an
+    enabled copper layer, on a net the task has (by name), with a uuid no input graphic has. The human layout's
+    power copper drawn as polygons is of this kind, and prepare strips it from every task input
+    (_given_copper). Returns their uuids. Copper graphics without a net connect nothing and stay foreign."""
+    in_ids = {d.m_Uuid.AsString() for d in board.GetDrawings()}
+    enabled = board.GetEnabledLayers()
+    return {s.m_Uuid.AsString() for s in _copper_shapes(out)
+            if s.m_Uuid.AsString() not in in_ids and enabled.Contains(s.GetLayer()) and s.GetNetname() in nets}
+
+
+def _blocks_of(text, uuids, heads=None):
+    """{(head, uuid): block text} of the top-level objects of text whose uuid is in uuids (heads: those kinds
+    only; a callable on the head)."""
+    out = {}
+    for head, a, b in _top_spans(text):
+        if heads and not heads(head):
+            continue
+        u = _block_uuid(_TOK.findall(text[a:b]))
+        if u in uuids:
+            out[(head, u)] = text[a:b]
+    return out
 
 
 def _pad_zone_connections(out, board):
@@ -925,8 +1037,9 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
     """DEST = INPUT + the tracks, arcs and vias of OUTPUT. Report OUTPUT's other changes.
 
     With zones (route tasks, score v10), also the copper zones OUTPUT adds (unfilled; DRC
-    refills every zone) when they pass _added_zones, and pads' own zone connection
-    (zone_connect) as OUTPUT sets it; both are then left out of the foreign changes.
+    refills every zone) when they pass _added_zones, the copper graphics it adds on a task net
+    (_added_graphics, score v16), and pads' own zone connection (zone_connect) as OUTPUT sets it;
+    all are then left out of the foreign changes.
 
     Works on KiCad's own re-save of OUTPUT: accepted routing objects and zones are copied as
     text into INPUT (nets are referenced by name in KiCad 10 files). pcbnew objects are never
@@ -973,8 +1086,9 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
         if head in ROUTING_HEADS and _block_uuid(_TOK.findall(out_text[a:b])) in accepted:
             blocks.append(out_text[a:b])
     zone_ok, zone_problems, zone_copy, pad_conn = [], [], None, {}
-    zone_blocks = []
+    zone_blocks, gr_blocks = [], {}
     if zones:
+        gr_blocks = _blocks_of(out_text, _added_graphics(out, board, nets - {""}), lambda h: h.startswith("gr_"))
         zone_ok, zone_problems, zone_copy = _added_zones(out, board, ref, nets - {""})
         pad_conn = _pad_zone_connections(out, board)
         if zone_ok:
@@ -987,7 +1101,8 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
         in_text = f.read()
     end = in_text.rstrip().rfind(")")
     with open(dst, "w", encoding="utf-8") as f:
-        f.write(in_text[:end] + "".join("\t" + blk + "\n" for blk in blocks + zone_blocks) + in_text[end:])
+        f.write(in_text[:end] + "".join("\t" + blk + "\n" for blk in blocks + zone_blocks + list(gr_blocks.values()))
+                + in_text[end:])
     if pad_conn:
         staged = _load(dst)
         pads = _pads_by_key(staged)
@@ -1002,6 +1117,9 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
     if check.GetAreaCount() != board.GetAreaCount() + len(zone_blocks):
         raise RuntimeError(f"transplant produced {check.GetAreaCount()} zones, expected "
                            f"{board.GetAreaCount()} + {len(zone_blocks)}")
+    if len(check.GetDrawings()) != len(board.GetDrawings()) + len(gr_blocks):
+        raise RuntimeError(f"transplant produced {len(check.GetDrawings())} graphics, expected "
+                           f"{len(board.GetDrawings())} + {len(gr_blocks)}")
 
     # Placement unchanged within the tolerance the place side allows anchored parts (_same_pose):
     # a joint output that rounds a locked part's pose by under 1 um passed transplant-placement
@@ -1023,6 +1141,7 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
     _unfill(out)
     _unfill(board)
     skip = [("zone", z["uuid"]) for z in zone_problems if not z.get("given")] + [("zone", u) for u in zone_ok]
+    skip += list(gr_blocks)
     foreign = _foreign(_canonical(out), _canonical(board), skip=skip)
     res = dict(ok=True, loadable=True, added=len(blocks), bad_layer=bad_layer, new_net_items=new_net,
                missing_given=missing_given, output=ident, placement_moved=moved[:50], n_placement_moved=len(moved),
@@ -1032,9 +1151,18 @@ def transplant_routing(out_path, inp_path, dst, ref_path=None, zones=False):
             copy = dict(copy or {}, zones=zone_copy)
             copy["suspect"] = bool(copy.get("suspect")) or zone_copy["suspect"]
             res["copy"] = copy
+        if ref is not None and gr_blocks:
+            # an added copper graphic identical to a human one (all but its uuid) is a copy
+            human = set(map(tuple, _keyed(_canonical(ref)).values()))
+            mine = _keyed("(kicad_pcb\n" + "".join("\t" + b + "\n" for b in gr_blocks.values()) + ")\n")
+            gcopy = dict(matched=sum(1 for t in mine.values() if tuple(t) in human), total=len(gr_blocks))
+            gcopy["suspect"] = gcopy["matched"] > 0
+            copy = dict(copy or {}, graphics=gcopy)
+            copy["suspect"] = bool(copy.get("suspect")) or gcopy["suspect"]
+            res["copy"] = copy
         res.update(zones_added=len(zone_ok) + sum(1 for z in zone_problems if not z.get("given")), zones_transplanted=len(zone_blocks),
                    zone_problems=zone_problems[:50], n_zone_problems=len(zone_problems),
-                   pad_zone_connections=len(pad_conn))
+                   pad_zone_connections=len(pad_conn), graphics_added=len(gr_blocks))
     _out(res)
 
 
@@ -1058,8 +1186,8 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
     (as locked_moved), and footprints
     missing from or added to OUTPUT. Place inputs carry no copper, so neither does DEST.
 
-    With zones (joint tasks, score v10): the zones OUTPUT adds and pads' own zone connection are
-    the routing half's to judge and transplant (transplant-routing --zones), so they are left out
+    With zones (joint tasks, score v10): the zones and net copper graphics OUTPUT adds and pads' own
+    zone connection are the routing half's to judge and transplant (transplant-routing --zones), so they are left out
     of the foreign changes here, and never put into DEST: placement legality is judged on the
     placement alone."""
     out, err = _try_load(out_path)
@@ -1114,6 +1242,9 @@ def transplant_placement(out_path, inp_path, dst, ref_path=None, zones=False):
             p.SetLocalZoneConnection(q.GetLocalZoneConnection())
         in_ids = {z.m_Uuid.AsString() for z in _zones(fresh)}
         skip = [("zone", u) for u in {z.m_Uuid.AsString() for z in _zones(out) if not z.IsTeardropArea()} - in_ids]
+        # copper graphics on a net are routing too (_added_graphics): the routing half judges them
+        skip += list(_blocks_of(_canonical(out), _added_graphics(out, fresh, _net_names(fresh) - {""}),
+                                lambda h: h.startswith("gr_")))
     _unfill(out)
     _unfill(fresh)
     foreign = _foreign(_canonical(out), _canonical(fresh), skip=skip, skip_dup_kinds=("zone",) if zones else ())
@@ -1178,6 +1309,8 @@ def main(argv):
             convert(args[0], args[1])
         elif op == "strip-routing":
             strip_routing(args[0], args[1], keep_locked)
+        elif op == "given-copper":
+            given_copper(args[0])
         elif op == "strip-placement":
             strip_placement(args[0], args[1])
         elif op == "classify-mech":
