@@ -21,6 +21,7 @@ Keys: feasibility, infeasible, haslam.feasibility, feasibility.json, haslam-over
 | `pad_spacing_below_clearance` | block (info when the project does not count `clearance` as an error) | fixed copper of different nets closer than the clearance KiCad's rule resolution requires (`haslam.route.rules`, loosest of its geometric readings). Fixed: one footprint's pads always; another part's only when neither moves (a route task: none move; a placement task: the locked ones) |
 | `ball_grid_cannot_escape` | block, manufacturing | below |
 | `reference_below_clearance` | warn, `proof: false` | with `--reference`: where the human layout is closer than the task's clearance, the gaps it uses (marked assumed: the design was drawn to tighter rules) |
+| `placed_pads_below_clearance` | warn, `proof: false` | placement tasks: pads of moving parts, where the input places them (a human placement as the start), closer than the clearance, with the clearance that admits them |
 | `courtyards_exceed_board` | warn, `proof: false` | placement tasks: the courtyards of one side cover more than the board (parts may overhang) |
 
 Pads without a net are left out (fewer findings than KiCad, never more): on the mc2-plus route input the check finds 173 of KiCad's 185 pad-to-pad violations and no other; on tr-pexp all 103 [M].
@@ -44,7 +45,7 @@ Relaxations, each the exact threshold by bisection on whole micrometres and labe
 |---|---|---|---|
 | librem5 mainboard U101 (621 balls) | `ball_grid_cannot_escape` | 0.65 mm pitch, 0.330 mm balls, O = 0; site room 0.2945 < 0.25 + 0.2; 389 neighbouring pairs need in-pad 0.5 mm vias 0.15 mm apart < 0.2 | none by clearance or via alone; JLCPCB standard class (0.09/0.09, via 0.45/0.2 in pad) removes the proof; microvia 0.3/0.1 in pad B.Cu→In8.Cu (HDI), what the human board does (157 In8→B.Cu microvias) |
 | librem5 mainboard | `pad_spacing_below_clearance` | 544 pairs, 512 inside one footprint, gaps from 0.1012 mm, median 0.175 | clearance ≤ 0.101 (JLCPCB standard) |
-| mc2-plus rev1 (PADS import) | `pad_spacing_below_clearance` | 173 pairs, gaps from 0.0922, median 0.1524, against 0.2 (KiCad's default; the PADS source says PAD_TO_PAD 4 mil = 0.1016) | clearance ≤ 0.092 (JLCPCB standard 0.09); with it applied the check passes |
+| mc2-plus rev1 (PADS import) | `pad_spacing_below_clearance`, `ball_grid_cannot_escape` (U1, 0.65 mm pitch, 0.22 mm balls: in-pad 0.5 mm vias clash) | 173 pairs, gaps from 0.0922, median 0.1524, against 0.2 (KiCad's default; the PADS source says PAD_TO_PAD 4 mil = 0.1016) | clearance ≤ 0.092 (JLCPCB standard 0.09) removes both; with it applied the check passes |
 | tr-pexp-ftrn-pcie revb | `footprint_pads_overlap` | PCIE1 A/B fingers, 28 pairs | correct the footprint |
 
 ## The decision loop: a recorded rule change
