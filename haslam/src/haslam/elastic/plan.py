@@ -1288,6 +1288,7 @@ class _Planner:
         self._div_open = False
         self.guide_of = {}
         self.why = {}                      # warm start: why carried bands could not be kept (counts)
+        self.searched = {}                 # warm start: band -> (why it was searched again, its conflicts and overflow then)
         self._pcache = {}
         self._feet = {}
         self.stub_goal = {}
@@ -2051,6 +2052,13 @@ class _Planner:
         for b, (legs, vias, routed) in zip(self.bands, routes):
             b.legs, b.vias, b.routed = legs, vias, routed
 
+    def note_search(self, bi, why, unthreaded=False):
+        """Record, once per band, why a warm start searches carried band bi again and its conflicts and overflow
+        at that moment (summary()['searched'])."""
+        if bi not in self.searched:
+            self.searched[bi] = dict(why=why, unthreaded=unthreaded, cross=int(self.count_crossings()[bi]),
+                                     over=self.band_over(bi))
+
     def repair_crossings(self, order, tries, first=(), moves=None):
         """Warm rounds inherit their conflicts: kept bands never move. Here each band in a conflict (a same-layer
         crossing, or a chord through another net's via triangle) is searched again freely,
@@ -2081,6 +2089,8 @@ class _Planner:
                 break
             c = cand[0]
             tried.add(c)
+            for i in c:
+                self.note_search(i, "repair: conflict")
             tries -= 1
             self.why["repair: tried"] = self.why.get("repair: tried", 0) + 1
             over0 = float(self.overuse().sum())
@@ -3098,6 +3108,8 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             hit = by_key.get((b.net, tuple(b.a), tuple(b.b)))
             if hit is None or hit[1]["legs"] is None or (b.net, tuple(b.a), tuple(b.b)) in force:
                 dirty.append(i)
+                pl.searched[i] = dict(why="new connection" if hit is None else "no carried route"
+                                      if hit[1]["legs"] is None else "forced", unthreaded=True)
             else:
                 known.append((prev_rank.get(hit[0], hit[0]), i, hit[1]))
         unthreaded = []
@@ -3107,6 +3119,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
                 kept.add(i)
             else:
                 unthreaded.append((i, e))
+                pl.searched[i] = dict(why="no longer threads", unthreaded=True)
         # the rest keep their topology: re-pulled inside the sleeve around their old route, through their old vias
         # (or ones close by), after every exactly kept band holds its slots
         stage_x['carried'] = int(pl.count_crossings(False).sum()) // 2
@@ -3167,6 +3180,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             why = "more conflicts" if cross0[i] > base_cross[i] else "more overflow"
             pl.why["hurt: " + why] = pl.why.get("hurt: " + why, 0) + 1
             info[i] = (why, i in kept, int(cross0[i]), pl.band_over(i, over0))
+            pl.searched.setdefault(i, dict(why="hurt: " + why, unthreaded=False, cross=info[i][2], over=info[i][3]))
             pl.remove(i)
             kept.discard(i)
             repulled.discard(i)
@@ -3216,6 +3230,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             for j in pl.partners(i):
                 if budget < 1 or not (j in kept or j in repulled):
                     continue
+                pl.note_search(j, "pair: crossed by a searched band")
                 if pl.pair_fix(i, j):
                     paired.add(j)
                     kept.discard(j)
@@ -3323,6 +3338,10 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
     out.diagnostics = dict(pour_served=served, conflicts=int(pl.count_crossings().sum()) // 2,
                            kept=len(kept), repulled=len(repulled), rerouted=len(rerouted), dirty=len(dirty),
                            dirty_why=dict(pl.why), stage_crossings=stage_x, path_shortfall=short,
+                           searched=[dict(band=i, key=(bands[i].net, tuple(bands[i].a), tuple(bands[i].b)),
+                                          base_cross=int(base_cross[i]), base_over=float(base_over[i]),
+                                          ended="rerouted" if i in rerouted else "repulled" if i in repulled
+                                          else "kept", **r) for i, r in sorted(pl.searched.items())],
                            unrouted_why=[pl.unrouted_why[i] for i in range(len(bands))
                                          if not bands[i].routed and i in pl.unrouted_why])
     out.portal_offset = {L: int(g.off[li]) for li, L in enumerate(g.layers)}
