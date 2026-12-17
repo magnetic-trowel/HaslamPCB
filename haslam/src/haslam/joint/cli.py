@@ -447,9 +447,11 @@ def main(argv=None):
     # in file order, so random uuids made the same input and seed give a different board from run to run
     from haslam.route.critical_write import seeded_uuids, uuid_seed
     import hashlib
-    key = uuid_seed("haslam.joint.cli run", hashlib.sha256(Path(a.input).read_bytes()).hexdigest(), a.seed,
+    # a file the run cannot read seeds nothing: run() reports it (and an unknown --set) as the run's error
+    digest = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest() if p and Path(p).is_file() else None  # noqa: E731
+    key = uuid_seed("haslam.joint.cli run", digest(a.input), a.seed,
                     a.max_iters, a.no_modules, a.no_physics, a.route_parallel, a.no_finish, a.time, sorted(a.set or []),
-                    hashlib.sha256(Path(a.start).read_bytes()).hexdigest() if a.start else None)
+                    digest(a.start))
     with seeded_uuids(key):
         return run(a)
 
