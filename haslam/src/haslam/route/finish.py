@@ -88,9 +88,10 @@ COEF = dict(tails=(5.0, 0.02), taut=(5.0, 0.12), power=(5.0, 0.03), trim=(3.0, 0
 DRC_COEF = (3.0, 0.02)       # one KiCad DRC: about 8 s at 300 pads, 30 s at 1,300 (zones refilled)
 # planes: its planning, fitted with its relief DRC passes as a term of their own on the part's measured times in the
 # reference-planes A/B runs (36 runs, 74-574 pads, 4-29 s, 0-3 passes; time = 2.9 + 0.018 pads + 0.85 passes x
-# DRC_COEF, residuals within 7 s), plus the one relief pass a two-layer board's pours take. Further passes are
-# charged as they run: ref_planes.relieve_starved starts one only while its deadline holds the last pass's time.
-COEF["planes"] = (2.9 + DRC_COEF[0], 0.018 + DRC_COEF[1])
+# DRC_COEF, residuals within 7 s), plus the two relief passes a two-layer board's pours take at least (the pours
+# alone, then with their stitching vias). Further passes are charged as they run: ref_planes.relieve_starved starts
+# one only while its deadline holds the last pass's time.
+COEF["planes"] = (2.9 + 2 * DRC_COEF[0], 0.018 + 2 * DRC_COEF[1])
 PART_REFILLS = dict(planes=True)   # parts whose COEF already holds their KiCad refill
 
 

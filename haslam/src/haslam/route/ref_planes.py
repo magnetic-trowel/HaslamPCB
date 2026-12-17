@@ -532,85 +532,101 @@ def plan(board_path, opts=None, log=print, deadline=None):
             rep["zones"].append(dict(layer=layer, pieces=len(polys), **prm))
     # reliefs first: the stitching below is planned on the fills of the pours as they will be written (a pour cut
     # after the vias are placed strands the vias that joined the pieces it removes)
-    zones, _none, rep = relieve_starved(path, board, net, planned, zones, [], rep, log, deadline)
+    holes = []
+    zones, _none, rep = relieve_starved(path, board, net, planned, zones, [], rep, log, deadline, holes)
     if not o.get("stitch_fills"):
         return zones, [], rep
-    # the fills as KiCad makes them with every planned pour and island kept (island_removal_mode 1), to see the islands
-    with tempfile.TemporaryDirectory(prefix="haslam-ref-") as d:
-        probe = W.stage(path, Path(d), "board")
-        if zones:
-            text = probe.read_text(encoding="utf-8")
-            probe.write_text(W._insert(text, [s.replace("\t\t\t(thermal_bridge_width", "\t\t\t(island_removal_mode 1)\n"
-                                                       "\t\t\t(thermal_bridge_width", 1) for _u, s, _l in zones]),
-                             encoding="utf-8")
-        fills = fills_of(probe)
-        info = pcbnew_io.export_dsn(probe, Path(d) / "board.dsn")
-        pboard = load(probe)
-    pieces = _fill_pieces(fills, net)
-    if sum(1 for gs in pieces.values() if gs) < 2:
-        rep["stitch"] = "the reference has fill on fewer than two layers"
-        return zones, [], rep
-    sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
-    fix_space_arcs(sp, pboard.tracks)
-    D, dr = sp.via_size(net)
-    rv = D / 2.0
-    other = unary_union([g for n, by in fills.items() if n != net for gs in by.values() for g in gs])
-    owned = _owned(pieces, sp, net)
-    keep = {l: unary_union([g for i, g in enumerate(gs) if owned.get((l, i))]) for l, gs in pieces.items()}
-    vias = []
 
-    def place(region, want, tag):
-        if region is None or region.is_empty:
+    def stitch(zones):
+        rep["vias"] = dict(islands=0, lattice=0)
+        # the fills as KiCad makes them with every planned pour and island kept (island_removal_mode 1), to see the islands
+        with tempfile.TemporaryDirectory(prefix="haslam-ref-") as d:
+            probe = W.stage(path, Path(d), "board")
+            if zones:
+                text = probe.read_text(encoding="utf-8")
+                probe.write_text(W._insert(text, [s.replace("\t\t\t(thermal_bridge_width", "\t\t\t(island_removal_mode 1)\n"
+                                                           "\t\t\t(thermal_bridge_width", 1) for _u, s, _l in zones]),
+                                 encoding="utf-8")
+            fills = fills_of(probe)
+            info = pcbnew_io.export_dsn(probe, Path(d) / "board.dsn")
+            pboard = load(probe)
+        pieces = _fill_pieces(fills, net)
+        if sum(1 for gs in pieces.values() if gs) < 2:
+            rep["stitch"] = "the reference has fill on fewer than two layers"
             return []
-        region = region.buffer(-rv)
-        if not other.is_empty:
-            region = region.difference(other.buffer(rv + sp.max_need))
-        if region.is_empty:
-            return []
-        got = PS.spread(region, sp, net, want=want, pitch=2 * D, owner=("ref-stitch", tag))
-        for x, y in got:
-            vias.append((net, x, y, D, dr, W.new_uuid(), False))
-        return got
+        sp = Space(pboard, info, sev=severities(path), opts=dict(no_corridors=False))
+        fix_space_arcs(sp, pboard.tracks)
+        D, dr = sp.via_size(net)
+        rv = D / 2.0
+        other = unary_union([g for n, by in fills.items() if n != net for gs in by.values() for g in gs])
+        owned = _owned(pieces, sp, net)
+        keep = {l: unary_union([g for i, g in enumerate(gs) if owned.get((l, i))]) for l, gs in pieces.items()}
+        vias = []
 
-    # (a) islands: a piece no copper of the net touches, joined to kept fill on another layer
-    for l, gs in pieces.items():
-        for i, g in enumerate(gs):
-            if owned.get((l, i)) or g.area < math.pi * rv * rv * 4:
-                continue
-            over = unary_union([g.intersection(k) for m, k in keep.items() if m != l and not k.is_empty])
-            if place(over, 1, f"island:{l}:{i}"):
-                rep["vias"]["islands"] += 1
-                keep[l] = keep[l].union(g)
-    # (b) the cavity lattice at the knee frequency of the fastest known edge
-    f, basis = knee(brief, pboard)
-    er, er_assumed = board_er(pboard)
-    rep["lattice"] = dict(basis, er=er, er_assumed=er_assumed)
-    if f:
-        a = lattice_pitch(f, dr / 2.0, er)
-        rep["lattice"].update(f_knee_GHz=round(f / 1e9, 3), pitch_mm=round(a, 2))
-        both = unary_union([keep[l].intersection(keep[m]) for i, l in enumerate(cu) for m in cu[i + 1:]
-                            if l in keep and m in keep])
-        if not both.is_empty:
-            have = [Point(v.x, v.y) for v in pboard.vias if v.net == net]
-            have += [Point(p.x, p.y) for fp in pboard.footprints for p in fp.pads if p.net == net and p.drill]
-            have += [Point(x, y) for _n, x, y, *_r in vias]
-            x0, y0, x1, y1 = both.bounds
-            nx, ny = max(1, math.ceil((x1 - x0) / a)), max(1, math.ceil((y1 - y0) / a))
-            for ix in range(nx):
-                for iy in range(ny):
-                    cell = box(x0 + ix * a, y0 + iy * a, x0 + (ix + 1) * a, y0 + (iy + 1) * a)
-                    if any(cell.contains(p) for p in have):
-                        continue
-                    if place(both.intersection(cell), 1, f"lattice:{ix}:{iy}"):
-                        rep["vias"]["lattice"] += 1
-    log(f"[ref-planes] {net}: {len(zones)} pour pieces, {rep['vias']['islands']} island vias, "
-        f"{rep['vias']['lattice']} lattice vias"
-        + (f" (pitch {rep['lattice'].get('pitch_mm')} mm for {rep['lattice'].get('f_knee_GHz')} GHz)"
-           if rep["lattice"].get("pitch_mm") else ""))
-    return zones, vias, rep
+        def place(region, want, tag):
+            if region is None or region.is_empty:
+                return []
+            region = region.buffer(-rv)
+            if not other.is_empty:
+                region = region.difference(other.buffer(rv + sp.max_need))
+            if region.is_empty:
+                return []
+            got = PS.spread(region, sp, net, want=want, pitch=2 * D, owner=("ref-stitch", tag))
+            for x, y in got:
+                vias.append((net, x, y, D, dr, W.new_uuid(), False))
+            return got
+
+        # (a) islands: a piece no copper of the net touches, joined to kept fill on another layer
+        for l, gs in pieces.items():
+            for i, g in enumerate(gs):
+                if owned.get((l, i)) or g.area < math.pi * rv * rv * 4:
+                    continue
+                over = unary_union([g.intersection(k) for m, k in keep.items() if m != l and not k.is_empty])
+                if place(over, 1, f"island:{l}:{i}"):
+                    rep["vias"]["islands"] += 1
+                    keep[l] = keep[l].union(g)
+        # (b) the cavity lattice at the knee frequency of the fastest known edge
+        f, basis = knee(brief, pboard)
+        er, er_assumed = board_er(pboard)
+        rep["lattice"] = dict(basis, er=er, er_assumed=er_assumed)
+        if f:
+            a = lattice_pitch(f, dr / 2.0, er)
+            rep["lattice"].update(f_knee_GHz=round(f / 1e9, 3), pitch_mm=round(a, 2))
+            both = unary_union([keep[l].intersection(keep[m]) for i, l in enumerate(cu) for m in cu[i + 1:]
+                                if l in keep and m in keep])
+            if not both.is_empty:
+                have = [Point(v.x, v.y) for v in pboard.vias if v.net == net]
+                have += [Point(p.x, p.y) for fp in pboard.footprints for p in fp.pads if p.net == net and p.drill]
+                have += [Point(x, y) for _n, x, y, *_r in vias]
+                x0, y0, x1, y1 = both.bounds
+                nx, ny = max(1, math.ceil((x1 - x0) / a)), max(1, math.ceil((y1 - y0) / a))
+                for ix in range(nx):
+                    for iy in range(ny):
+                        cell = box(x0 + ix * a, y0 + iy * a, x0 + (ix + 1) * a, y0 + (iy + 1) * a)
+                        if any(cell.contains(p) for p in have):
+                            continue
+                        if place(both.intersection(cell), 1, f"lattice:{ix}:{iy}"):
+                            rep["vias"]["lattice"] += 1
+        log(f"[ref-planes] {net}: {len(zones)} pour pieces, {rep['vias']['islands']} island vias, "
+            f"{rep['vias']['lattice']} lattice vias"
+            + (f" (pitch {rep['lattice'].get('pitch_mm')} mm for {rep['lattice'].get('f_knee_GHz')} GHz)"
+               if rep["lattice"].get("pitch_mm") else ""))
+        return vias
+
+    # a via can change which fill pieces KiCad keeps, and so which pads' spokes reach an island: DRC with the vias,
+    # and where it finds a pad starved again, the cut grows and the stitching is planned anew (each round clears at
+    # least one more pad of the finite set)
+    while True:
+        vias = stitch(zones)
+        if not vias:
+            return zones, vias, rep
+        n0 = len(holes)
+        zones, vias, rep = relieve_starved(path, board, net, planned, zones, vias, rep, log, deadline, holes)
+        if len(holes) == n0:
+            return zones, vias, rep
 
 
-def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, deadline=None):
+def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, deadline=None, holes=None):
     """(zones, vias, rep) with the pours cleared around every pad of `net` whose thermal relief KiCad's DRC finds
     starved on the board with the pours written (fewer spokes than it needs: routing crowds the pad, or its spokes
     reach only a piece the fill removes); before the stitching is planned on the fills. Such a pad is already joined to
@@ -623,7 +639,8 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
         return zones, vias, rep
     from . import drc
     pads = [p for fp in board.footprints for p in fp.pads if p.net == net]
-    holes, passes, last_s = [], 0, 0.0
+    holes = [] if holes is None else holes        # (x, y, r) already cut; extended in place
+    passes, last_s = 0, 0.0
     while True:
         if passes and deadline is not None and clock_now() + last_s > deadline:
             rep["relief_stopped"] = f"deadline: {deadline - clock_now():.0f} s left, a pass takes {last_s:.0f} s"
@@ -658,7 +675,7 @@ def relieve_starved(path, board, net, planned, zones, vias, rep, log=print, dead
             zones += [(uid, s, layer) for uid, s in zone_chunks(net, layer, kept, prm)]
     if holes:
         rep["starved_relieved"] = len(holes)
-        rep["relief_drc_passes"] = passes
+        rep["relief_drc_passes"] = rep.get("relief_drc_passes", 0) + passes
         log(f"[ref-planes] {net}: pours cleared around {len(holes)} pads whose thermal relief would starve "
             f"({passes} DRC passes)")
     return zones, vias, rep
