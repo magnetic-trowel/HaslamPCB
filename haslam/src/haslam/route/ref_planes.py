@@ -69,7 +69,9 @@ BELOV_K = 0.5275             # wire-medium constant of Belov's cut-off (fields-s
 DEFAULTS = dict(
     inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
                              # an outer layer), "one" (only the one next to the outer layer with the most pads),
-                             # "gnd-pwr" (that one the reference, the other adjacent one the rail of the most drop), "off"
+                             # "gnd-pwr" (that one the reference, the other adjacent one the rail of the most drop),
+                             # "choose" (gnd-pwr where its rail's drop outprices its reference changes, see
+                             # plane_choice; else "adjacent"), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
     stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
@@ -117,7 +119,7 @@ def inner_plane_layers(cu, mode="adjacent", pads_per_layer=None):
     if mode == "off" or len(cu) < 4:
         return []
     top, bot = cu[1], cu[-2]
-    if mode in ("one", "gnd-pwr"):
+    if mode in ("one", "gnd-pwr", "choose"):
         pp = pads_per_layer or {}
         first = top if pp.get(cu[0], 0) >= pp.get(cu[-1], 0) else bot
         if mode == "one":
@@ -206,6 +208,67 @@ def plane_rail(path, board, brief):
     n = max(drops, key=lambda k: (drops[k], k))
     return n, drops[n], ("the rail whose shortest tree drops the most under the DC plan"
                          + (" (assumed: class priors of the parts)" if n in assumed else ""))
+
+
+def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
+    """(gnd_pwr: bool, why) for the two inner layers next to the outer ones, each choice priced as the fraction of its
+    voltage a signal or a load loses (dV/V):
+    - a power plane of `rail` removes the drop its copper would have (plane_rail's `drop_v`, DC) from the rail's
+      voltage: x_rail = drop_v / V_rail (the brief's volts; "assumed" when the brief's are);
+    - and makes the outer layer next to it reference the rail: a signal changing between the outer layers then
+      changes between the ground and the rail planes, its return through the nearest capacitor between the two
+      (haslam.physics.return_path's ref_change: plane-pair inductance to it plus mounting, over Z0 t_r). Counted for
+      every net the brief knows an edge of with surface-mount pads on both outer layers (it must change layers; a
+      lower bound: the router may change layers on others), at the via size of its net class, to the capacitor nearest
+      any of its pads. With two ground planes the same change has a return via, which return_vias places within
+      return_path's tolerance, so it is not counted against that choice.
+    Ground plane plus power plane when x_rail exceeds the summed reference-change dV/V."""
+    from haslam.board.kicad_file import netclass_of
+    from haslam.physics import return_path as RP
+    if rail is None or drop_v <= 0:
+        return False, dict(why="no rail drop to remove")
+    info = (brief.get("nets") or {}).get(rail) or {}
+    volts = abs(float(info.get("volts") or 0.0))
+    if volts <= 0:
+        return False, dict(why=f"no voltage known for {rail}")
+    x_rail = drop_v / volts
+    st = board.stackup
+    cu = list(st.copper)
+    i, j = sorted((cu.index(gnd_layer), cu.index(pwr_layer)))
+    t_pp = sum(st.gaps[k] for k in range(i, j))
+    caps = []
+    for f in board.footprints:
+        ns = {p.net for p in f.pads if p.net}
+        if len(f.pads) == 2 and ns == {gnd, rail}:
+            caps.append((f.x, f.y))
+    edges = RP.net_edges(brief)[0]
+    r = board.rules
+    sides = {}
+    for f in board.footprints:
+        for p in f.pads:
+            if p.net in edges and not p.drill:
+                for l in p.layers or []:
+                    if l in (cu[0], cu[-1]):
+                        sides.setdefault(p.net, {}).setdefault(l, []).append((p.x, p.y))
+    x_ret, nets = 0.0, []
+    for n, by in sides.items():
+        if len(by) < 2:
+            continue
+        nc = r.netclasses.get(netclass_of(r, n)) if r is not None else None
+        dflt = r.netclasses.get("Default") if r is not None else None
+        dia = next((float(c.via_diameter) for c in (nc, dflt) if c is not None and getattr(c, "via_diameter", None)),
+                   None)
+        if not dia:
+            continue
+        pts = [q for qs in by.values() for q in qs]
+        d = min((math.dist(c, q) for c in caps for q in pts), default=RP.RAY_MM)
+        l_x = RP.plane_pair_l(max(t_pp, 0.02), d, dia / 2) + RP.MOUNT_L
+        x = RP.dv(l_x, float(edges[n]["t_r_ns"]))
+        x_ret += x
+        nets.append(dict(net=n, dv=round(x, 4), cap_mm=round(d, 2)))
+    why = dict(rail=rail, x_rail=round(x_rail, 5), x_ref_changes=round(x_ret, 5), nets=len(nets),
+               volts_assumed=bool(info.get("volts_assumed")), worst=sorted(nets, key=lambda e: -e["dv"])[:3])
+    return x_rail > x_ret, why
 
 
 def belov_fp(a_mm, r_mm, er):
@@ -376,10 +439,13 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
         if layer in zoned:
             rep["skipped"][layer] = "the layer already has copper zones"
     want = [(l, net) for l in free]
-    if mode == "gnd-pwr" and len(free) == 2:
+    if mode in ("gnd-pwr", "choose") and len(free) == 2:
         rail, volts, rwhy = plane_rail(input_path, board, brief)
         rep["rail"] = dict(net=rail, volts=volts, why=rwhy)
-        if rail is not None:
+        use = rail is not None
+        if use and mode == "choose":
+            use, rep["choice"] = plane_choice(board, brief, rail, volts, net, free[1], free[0])
+        if use:
             want[1] = (free[1], rail)
     elif mode == "gnd-pwr":
         want = want[:1]
