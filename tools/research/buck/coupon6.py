@@ -150,20 +150,21 @@ class Fixture:
                 args,geo = self.assembly
                 s = prism_sources((args,geo),len(args[0]),t[count:])
             else:
-                s = reheat(self.base,np.tile(t[count:],2))
+                s = reheat(self.base,np.tile(t[count:],self.assembly[1][1]))
             m = s.model
             b = device(m,vin,temps,self.provider,refs=names[2:])
             predict = fast and step is None and predictors<2
             x,data,rec = solve(b,m,.8 if predict else h,seed,history=shooting)
             seed = x
             watts,j,metrics = recover(s,b,data,rec)
-            cells = self.transfer @ watts.reshape(2,-1).sum(0)
+            cells = self.transfer @ watts.reshape(self.assembly[1][1],-1).sum(0)
             grid,parts = self.thermal.solve_j(cells.reshape(self.thermal.shape),j)
             imbalance = self.thermal.h*self.thermal.p2*grid.sum()-watts.sum()-j.sum()
             if abs(imbalance)>1e-8:
                 raise ArithmeticError("thermal balance")
             state = 25+np.r_[parts,self.transfer.T @ grid.ravel()]
             row = dict(vin=vin,metrics=metrics.tolist(),temperature_C=dict(zip(names,parts+25)),
+                       board_max_C=float(grid.max()+25),onboard_W=float(watts.sum()+j.sum()),
                        power_W=dict(zip(names,j)),duty=x[-1],balance_W=data[6],
                        thermal_W=imbalance,modes=len(m.tau),R_ohm=m.R.tolist(),L_H=m.L.tolist(),
                        refs=names,capacitors=[vars(p) for bank in b.networks for p in bank.parts],

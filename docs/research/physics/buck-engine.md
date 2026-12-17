@@ -1362,6 +1362,49 @@ python -B gallery84.py .m84
 python -B -m unittest test_layout84 test_update83
 ```
 
+### M8b.5. Oblique routes, copper pours and parallel paths
+
+**Decision.** Use fine incremental surface updates for local research trials and keep M8c on hold. Coarse-only pruning loses 9 of 115 seven-objective frontier members. Grid sensitivity, open shells on some routes, independent AC resistance validation and hardware qualification remain unresolved.
+
+**Geometry.** The [router](../../../tools/research/buck/layout85.py) starts with M8b.4 free placements and power trees. Shorten degree-two corners by cutting across them between independently sampled points on a 1 µm grid. Preserve branch points and via endpoints. Add a three-segment parallel path on a power run, requiring a new hole in the planar union before drilling. Use a separate power net for the local pour. Refill and save the zone in KiCad with direct pad connection, 0.25 mm clearance and 0.20 mm minimum thickness. Feed the actual saved fill to both field models. Check attachment, clearance and setback. [Reopen and audit](../../../tools/research/buck/audit85.py) tracks, holes, displayed fill polygons, hashes and summed copper area on both layers. These are local shortcuts, rectangular pour windows clipped by obstacles and single bypasses. Global routing still starts on a rectilinear lattice.
+
+Out of 351 consecutive seeds, 110 did not route, 15 failed DRC, five would move a bypass endpoint, 18 produced open or nonmanifold conductors and one exceeded the 9 GiB dense-solve budget. Two more edits were masked by a same-net fill. Retain those as negative controls and exclude them from the timed population. Before adding the equality check, independently remeshing unchanged copper on seed 205 moved fine pickup by 0.087%. Compare per-net, per-layer copper symmetric differences before remeshing equal-area siblings and reuse identical results.
+
+The [400-board data](buck-m8b5.csv) cover 200 distinct placements and starting trees. Each pair changes one routing decision. Add a parallel path in 71 pairs, cut another corner in 67 and shrink a pour in 62. Every board has oblique copper, an actual fill and zero reported KiCad violations or unconnected items. There are 642 directed headings modulo 180° rounded to 0.01°, including axis-aligned runs. Added pour copper spans 0.64–42.65 mm². Front pours occur on 318 boards and back pours on 82.
+
+**What the axes measure.** Keep M8b.4's passive R, L, host pickup and area. The [gallery](../../../tools/research/buck/gallery85.py) also plots onboard loss in mW, peak-to-peak output ripple in mV and maximum component or board temperature in °C. It can highlight any of three unconstrained frontiers. At 13 V in, 3.32 V out, 5 W and 25 °C ambient, only 19 boards clear the guarded 14.95 mV ripple ceiling. The gallery flags it. This benchmark deliberately includes poor layouts and does not qualify any candidate against the complete converter requirements.
+
+The [switching axes](../../../tools/research/buck/buck85.py) use M7's BAAA population, dispersive capacitor branches, load and receiver, coupled steady-period solve, thermal contacts, 40 W/m²K heat transfer and temperature feedback. Sum copper and device powers excluding external source and receiver loss. Use a separate nine-port volume extraction with one through-thickness cell and 400 MHz model band. The closed-surface model supplies the passive objectives only. The volume approximation does not resolve broadband skin depth. The two paths share the same saved geometry. The finer buck calculation changes mesh span from 1.60 to 0.95 mm, projection order from 3 to 6, cycle elimination to independent QR, nominal step from 0.2 to 0.1 ns and thermal pitch from 0.25 to 0.20 mm.
+
+**Accuracy and directionality.** [Fresh LU versus updates](../../../tools/research/buck/bench85.py) at each span agree within 1.38 × 10⁻⁸ Ω across all terminal entries and 5.63 × 10⁻¹⁰ relative across the passive objectives. All 200 local edit signs and 19,900 baseline comparisons agree per passive objective. Both same-mesh rankings share the corresponding switching values. The following comparison varies resolution and takes the fine calculation as comparator. Ignore fine relative changes at or below 10⁻⁸. One edit ties on all three switching axes.
+
+| Objective | 95th percentile error | Worst error | Correct edit directions | Correct baseline comparisons |
+|---|---:|---:|---:|---:|
+| R | 6.13% | 17.35% | 172/200 | 19,423/19,900 |
+| L | 1.29% | 3.30% | 195/200 | 19,862/19,900 |
+| Pickup | 4.81% | 14.39% | 196/200 | 19,822/19,900 |
+| Area | 0 | 0 | 200/200 | 19,900/19,900 |
+| Onboard loss | 3.07% | 4.27% | 189/199 | 19,556/19,900 |
+| Ripple | 8.01% | 34.87% | 182/199 | 19,732/19,900 |
+| Maximum temperature | 20.11 °C | 28.12 °C | 190/199 | 17,408/19,900 |
+
+Pour changes account for 16 of 28 R direction misses. Even above 1% fine change, coarse R agrees 60/68 times and ripple 114/122. All fine switching points close the power balance within 1.79 µW and converge within 0.002 K. On the first pair of each kind, [unprojected QR replay](../../../tools/research/buck/verify85.py) with 0.05 ns steps and the same thermal grid differs by at most 0.00040% in loss, 0.00821% in ripple and 0.00031 °C in temperature. All nine edit signs match. Halving thermal pitch alone to 0.10 mm shifts peak temperature by up to 8.50 °C on these six boards. Small iteration residuals do not establish spatial convergence.
+
+**Pareto replay.** Independent incremental insertion and vectorized dominance checks agree exactly for the same mesh on both passive and seven-objective sets. Across meshes, raw coarse ranking keeps 18/19 passive, 24/30 switching and 106/115 combined fine members. Use M8b.4's interval calibration on 50 complete families and test on 150 others. The passive screen keeps 24/300 and recovers 17/17 held-out passive members. The combined screen keeps all 300. An exploratory alternative solves fine switching first and screens only passive uncertainty. It retains 122/300 and recovers 100/100 held-out and 115/115 overall after refinement. This is an empirical replay with no universal guarantee.
+
+**Speed.** The first pair per kind, three serial coarse repeats each, gives summed per-edit median field times of 8.79 s fresh and 3.02 s updated (2.91×). Across 200 paired edits under parallel load, total field-only speedups are 3.07× coarse and 2.94× fine. Including mesh and anchor costs gives 1.20× and 1.14× respectively. Replaying measured work totals across 400 boards, including switching and mesh costs, takes 5,587 worker-seconds for fine fresh solves and 5,173 for fine updates. The exploratory hybrid costs 5,858 worker-seconds including calibration and fresh solves for lone survivors. It saves fine field calls but increases total cost by 13% versus fine updates. These estimates exclude routing, DRC and validation overhead.
+
+**Reproduction.** Use a new directory, single-threaded BLAS, the M8b Python environment and KiCad CLI. The paired sweep uses three workers. Run serial replay alone.
+
+```sh
+python -B bench85.py .m85
+python -B audit85.py .m85
+python -B verify85.py .m85 control
+python -B verify85.py .m85 serial
+python -B gallery85.py .m85
+python -B -m unittest test_layout85 test_layout84 test_update83
+```
+
 ## M9. Adoption and experiment protocol
 
 M0 → M1 → M2 → M3 establishes the direct reference. M4 and M4.5 qualify reduction and design-loop speed. M4.6 maps electrical losses to thermal sources before M5 adds component and thermal models. M6 establishes the finite control. M6.5a checks boundary conditions and ranking sensitivity. M6.5b tests adaptive refinement and decision uncertainty before M7 expands geometry. M8 closes the physical evidence gap. M9 admits the qualified domain behind an opt-in switch with the previous engine available for comparison.
