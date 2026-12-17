@@ -3163,6 +3163,8 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             dirty.append(i)
             pl.guide_from(i, entries[i])
 
+        hurt_done = set()         # bands that went through the hurt handling (settle), each at most once
+
         def is_hurt(i, cross, over):
             """Band i has more conflicts, or more overflow beyond the allowance, than it carried from `prev`."""
             return cross[i] > base_cross[i] or pl.band_over(i, over) > base_over[i] + max(OVER_TOL, OVER_REL * base_over[i])
@@ -3173,12 +3175,14 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
             ones (give_up)."""
             # all of them leave first, so two bands that now cross can both find their places again
             info = {}
+            hurt_done.update(hurt)
             for i in hurt:
                 why = "more conflicts" if cross0[i] > base_cross[i] else "more overflow"
                 tag = "hurt: " + why + (" (after the searches)" if late else "")
                 pl.why[tag] = pl.why.get(tag, 0) + 1
                 info[i] = (why, i in kept, int(cross0[i]), pl.band_over(i, over0))
                 pl.searched.setdefault(i, dict(why=tag, unthreaded=False, cross=info[i][2], over=info[i][3]))
+                pl.searched[i]["hurt"] = tag              # (a band first searched for a conflict can be hurt later)
                 pl.remove(i)
                 kept.discard(i)
                 repulled.discard(i)
@@ -3318,7 +3322,7 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
         # are checked again and any now hurt is treated the same way, until none is or the rounds run out
         for _r in range(round_limit):
             cross0, over0 = pl.count_crossings(), pl.overuse()
-            late = [i for i in sorted(kept, key=order.index) if i not in pl.searched and is_hurt(i, cross0, over0)]
+            late = [i for i in sorted(kept, key=order.index) if i not in hurt_done and is_hurt(i, cross0, over0)]
             if not late:
                 break
             n_dirty = len(dirty)
