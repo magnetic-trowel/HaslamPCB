@@ -80,6 +80,12 @@ def prism_sources(assembly,order,temperature=20.,*,solver=reduce):
         from prism import resistance
         args = (resistance(B,arms,var,weights,avg,slope),*args[1:])
     model,W = project(args,order,solver)
+    return prism_factors(geo,model,W,weights)
+
+
+def prism_factors(geo,model,W,weights):
+    mesh,d,B,avg,slope,arms,var,scale,normal = geo
+    n = len(mesh.xyz)
     e = B.shape[1]
     tang = W[:d*e].reshape(d,e,-1)
     flux = np.stack([B @ w for w in tang]).reshape(d,n,3,-1)

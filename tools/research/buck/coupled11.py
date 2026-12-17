@@ -91,7 +91,7 @@ class Coupled:
         self.R[np.ix_(self.idx,self.idx)] = self.sources.model.R
         self.L[np.ix_(self.idx,self.idx)] = self.sources.model.L
 
-    def point(self,card,vin,ambient=25.,n=128,*,probe=None,initial=None):
+    def point(self,card,vin,ambient=25.,n=128,*,probe=None,initial=None,acceleration=None):
         d,p = self.d,self.parts
         c,scales,integrated = card.parts(d)
         fs = integrated or c.fs
@@ -103,6 +103,7 @@ class Coupled:
             state = np.asarray(initial,float)
         capture = probe
         for iteration in range(40):
+            count = n if acceleration is None else acceleration.harmonics(n,fs,iteration)
             temps = dict.fromkeys(self.names_all,ambient)
             temps.update(zip(self.names,state[:-1]))
             if not d.integrated:
@@ -112,10 +113,10 @@ class Coupled:
             r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
                      routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch)
             probe = {}
-            v = simulate(r,c,n,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
+            v = simulate(r,c,count,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
             dc = np.zeros(len(self.idx))
             dc[0],dc[-1] = IO*v['duty'],IO
-            watts = hot.joule(f,probe['amps'][:,self.idx],dc)
+            watts = hot.joule(f[:count],probe['amps'][:,self.idx],dc)
             w = v['watts']
             if abs(watts.sum()-w['copper'])>1e-9:
                 raise ArithmeticError('electrical heat imbalance')
@@ -141,8 +142,9 @@ class Coupled:
             cu = (cells*board).sum()/watts.sum()
             target = np.r_[junction,cu]+ambient
             residual = max(abs(target-state))
-            state = target
-            if residual<(1e-8 if self.reference else 1e-5):
+            state = target if acceleration is None else acceleration.step(state,target,count==n)
+            if count==n and residual<(1e-8 if self.reference else 1e-5):
+                state = target
                 break
         else:
             raise ArithmeticError('electrothermal iteration failed')

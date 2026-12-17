@@ -54,6 +54,7 @@ def seal(out,summary,stages,revision,*,accelerated=False):
         views = list(VIEWS) if report.get('verify_margins') else ['power','thermal']
         rows = {r['name']+'/'+k:v for r in records if 'direct' in r for k,v in r['direct']['results'].items()}
         a = dict(layouts=len(records),designs=sum(len(r['fast']['results']) for r in records),
+                 resolved=all(r['fast'].get('resolved',False) for r in records),
                  direct_layouts=len(controls),direct_designs=sum(len(c['results']) for c in controls),
                  rejected=sum(bool(r['reasons']) for c in controls for r in c['results'].values()),
                  fronts={v:sorted(project(rows,VIEWS[v])['front']) for v in views},
@@ -106,6 +107,7 @@ class Run:
         self.audit = read(out/'audit.json')
         self.revision = digest(out/'manifest.json')
         self.extra = {}
+        self.boundary = {}
 
     def complete(self,controller):
         """Explicit requests beyond the verified frontier need the remaining direct solves."""
@@ -141,7 +143,7 @@ class Run:
                         path.replace(folder/path.name)
                     self.extra[n] = result
 
-    def population(self):
+    def population(self,limits=None,controller=None):
         for name in self.summary['names']:
             if not name:
                 continue
@@ -151,6 +153,15 @@ class Run:
             direct = data.get('direct',self.extra.get(name))
             if direct is None and self.manifest.get('accelerated'):
                 continue
+            if limits and self.audit.get('resolved') and (not controller or
+                    controller==CONTROLLERS[data['choice']['stage']]):
+                from verify12 import near_limit
+                if any(near_limit(r['metrics'],limits) for r in direct['results'].values()):
+                    if name not in self.boundary:
+                        from fresh12 import solve
+                        job = self.out/(name+'.kicad_pcb'),data['sha'],data['stack'],Choice(**data['choice'])
+                        self.boundary[name] = solve(job,True)
+                    direct = self.boundary[name]
             for k,v in direct['results'].items():
                 if v['reasons']:
                     continue
@@ -183,12 +194,16 @@ class Run:
             coverage['direct_conditions_per_design'] = coverage.pop('conditions_per_design')
             coverage['checks'][-1] = 'Direct checks of contenders and sampled screen error'
             base['uncertainty'].append('Screening uses observed errors. Counts and rankings cover directly checked survivors.')
+            if a.get('resolved'):
+                base['method'] = 'M12d full-resolution stressed build, selective nominal completion'
+                coverage['boundary_QR_checks'] = len(self.boundary)
+                coverage['checks'][-1] = 'Cycle reduction, direct KKT and uniform thermal mesh. M12c numerical guards.'
 
     def export(self,key,d):
         start = perf_counter()
         name = key.split('/')[0]
         info = read(self.out/(name+'.json'))
-        direct = info.get('direct',self.extra.get(name))
+        direct = self.boundary.get(name,info.get('direct',self.extra.get(name)))
         if not direct or d.key not in direct['results'] or direct['results'][d.key]['reasons']:
             raise ValueError('unverified choice')
         base = self.out/(name+'.kicad_pcb')

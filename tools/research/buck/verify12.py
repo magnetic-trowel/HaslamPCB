@@ -8,13 +8,27 @@ from run12 import read
 from design12 import AXES
 from pareto10 import prune
 
+# Rounded up from M12c's matched screen vs QR discrepancies. These trigger
+# more work near numerical decisions, never relax an engineering requirement.
+GUARD = dict(loss_W=6.96e-5,ripple_V=3.335e-6,max_C=.03913,
+             headroom_A=.000237,phase_deg=.00136,gain_dB=.000323)
+
+
+def near_limit(metrics,limits):
+    return any(abs(metrics[k]-v)<=GUARD[k] for k,v in limits.items())
+
 
 def verify(task):
     out,name = task
     data = read(out/(name+'.json'))
     path = out/(name+'.kicad_pcb')
     d = Choice(**data['choice'])
-    result = solve((path,data['sha'],data['stack'],d),True)
+    job = path,data['sha'],data['stack'],d
+    if data['fast'].get('resolved'):
+        from solve12d import complete
+        result = complete(job,data['fast'])
+    else:
+        result = solve(job,True)
     return name,result
 
 
@@ -34,7 +48,7 @@ def initial(pool):
 def calibrate(pool,checked):
     # Do not treat the difference between *different* scenario envelopes as
     # discretization error. Compare only the same stressed operating points.
-    errors = dict.fromkeys(AXES,0.)
+    errors = {k:GUARD[k] if any(v['fast'].get('resolved') for v in pool.values()) else 0. for k in AXES}
     for name,control in checked.items():
         ref = {(i,r['card'],r['vin']):r for i,r in control['rows']}
         for i,r in pool[name]['fast']['rows']:
@@ -76,7 +90,8 @@ def extra_checks(pool,checked,skipped,views):
     """Protect optional margin objectives too. A witness must cover each network."""
     from auditstress11 import reference
     from fresh12 import options
-    errors = {axis:0. for view in views for axis in view}
+    reuse = any(v['fast'].get('resolved') for v in pool.values())
+    errors = {axis:GUARD.get(axis,0.) if reuse else 0. for view in views for axis in view}
     for name,control in checked.items():
         for q in options(Choice(**pool[name]['choice'])):
             _,screen = reference(pool[name]['fast']['rows'],q)
@@ -116,7 +131,7 @@ def refine(pool,evaluate,*,views=()):
         actual = dict(evaluate(todo))
         if set(actual)!=set(todo):
             raise ValueError('incomplete verification')
-        checked.update(actual)
+        checked.update((k,actual[k]) for k in todo)
         errors = calibrate(pool,checked)
         skipped,todo = classify(pool,checked,errors)
         if views and not todo:
@@ -131,7 +146,10 @@ def selective(out,names,executor,*,verify_margins=False):
     start = perf_counter()
     pool = {n:read(out/(n+'.json')) for n in names if n}
     def evaluate(todo):
-        for name,result in executor.map(verify,[(out,n) for n in todo]):
+        from concurrent.futures import as_completed
+        tasks = sorted(todo,key=lambda n:-pool[n]['fast']['faces'])
+        for future in as_completed([executor.submit(verify,(out,n)) for n in tasks]):
+            name,result = future.result()
             write(out/(name+'.json'),dict(pool[name],direct=result))
             yield name,result
     checked,report = refine(pool,evaluate,views=list(VIEWS.values()) if verify_margins else ())

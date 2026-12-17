@@ -10,7 +10,7 @@ from scipy.sparse.linalg import splu
 from haslam.em.thermal import K_CU,K_FR4,K_FR4_IN
 
 
-def triangulate(lines,outline,pitch,nodes=None,holes=None,*,keep_grid=None):
+def triangulate(lines,outline,pitch,nodes=None,holes=None,*,keep_grid=None,presplit=None):
     """Recover noded interfaces to the 2 um tolerance by local bisection."""
     if not np.isfinite(pitch) or pitch<=0 or not outline.equals(outline.envelope):
         raise ValueError('expected a rectangular coupon and positive pitch')
@@ -29,6 +29,8 @@ def triangulate(lines,outline,pitch,nodes=None,holes=None,*,keep_grid=None):
         tree = sh.STRtree(sh.linestrings(edges))
         near = tree.query(sh.points(grid),predicate='dwithin',distance=.025)[0]
         nodes = np.unique(np.vstack((points,np.delete(grid,np.unique(near),axis=0))),axis=0)
+    if presplit is not None:
+        nodes,edges = presplit(nodes,edges)
     for _ in range(20):
         if len(nodes)>80000 or len(edges)>80000:
             raise MemoryError('thermal interface budget')

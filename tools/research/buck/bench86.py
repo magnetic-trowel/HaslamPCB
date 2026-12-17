@@ -16,6 +16,32 @@ from diffusion import cycle_field
 from prism import extrude
 
 
+def weld_roundoff(mesh):
+    """Collapse only existing edges shorter than eight coordinate ulps, within one net."""
+    from dataclasses import replace
+    xyz = mesh.xyz
+    prev = np.roll(xyz,1,axis=1)
+    tiny = np.linalg.norm(xyz-prev,axis=2)<=8*np.spacing(np.max(abs(xyz)))
+    if not tiny.any():
+        return mesh
+    links = {}
+    def root(net,x):
+        while (net,x) in links:
+            x = links[net,x]
+        return x
+    for i,j in zip(*np.nonzero(tiny)):
+        net = mesh.nets[i]
+        a,b = sorted(root(net,tuple(v)) for v in (prev[i,j],xyz[i,j]))
+        if a!=b:
+            links[net,b] = a
+    faces = np.array([[root(net,tuple(x)) for x in tri] for net,tri in zip(mesh.nets,xyz,strict=True)])
+    keep = np.flatnonzero(~np.all(faces==np.roll(faces,1,axis=1),axis=2).any(axis=1))
+    if not len(keep) or set(mesh.pads)-set(mesh.pads[i] for i in keep):
+        raise ArithmeticError('roundoff collapse removed a terminal or all faces')
+    return replace(mesh,xyz=faces[keep],sheet=mesh.sheet[keep],thickness=mesh.thickness[keep],
+                   pads=tuple(mesh.pads[i] for i in keep),nets=tuple(mesh.nets[i] for i in keep))
+
+
 def condition(mesh):
     """Split nearly flat current triangles at the foot of the altitude.
 
@@ -23,6 +49,7 @@ def condition(mesh):
     Project one vertex at a time so both sides of a seam use the same split.
     """
     for _ in range(32):
+        mesh = weld_roundoff(mesh)
         p,q,r = mesh.xyz.transpose(1,0,2)
         d = np.sort(np.linalg.norm(mesh.xyz-np.roll(mesh.xyz,1,axis=1),axis=2),axis=1)
         cross = np.linalg.norm(np.cross(q-p,r-p),axis=1)

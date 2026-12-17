@@ -2188,6 +2188,69 @@ Nine children entered the thermal frontier. Both extreme designs improved. Minim
 
 Incremental interactions retained 11,481 of 21,850 child triangles. Cold and updated scalar matrices differed by at most 3.64e−12 in absolute kernel values. Kernel computation took 14.05 versus 19.70 s, excluding file I/O and the rest of assembly. The measured speedups for two trace edits, four pour edits and six placement changes were 4.50×, 1.70× and 1.16× respectively. Full extraction and solve savings depend on the unchanged geometry.
 
+### M12d. Faster field and electrothermal solves
+
+The host still calls `python design12.py intent12.json --accelerated RUN`. M12d replaces the M12c screen and completion backend. The LLM contract stays the same. Use `--verify-margins` for the extra protection and loop objectives, and `--fresh` for the original exhaustive cold QR path. The historical M12c comparison used commit fa430e5b. Reuse assumes the same solver revision.
+
+**Profile first.** On discrete d007, cProfile attributed 9.69 s of a 28.49 s reference solve to dense field reduction, 6.17 s to thermal model construction, 5.54 s to geometry and inductance assembly and 7.00 s to coupled conditions. Converting currents to watts accounted for 4.26 s within the last item. On integrated i001 the entire solve took 11.72 s. Iteration and thermal setup together took 8.08 s. Both boards already shared field models across component draws. Reusing a single nominal factor blindly across etched or displaced copper would change the electrical problem.
+
+**Field extraction.** [Cycle assembly](../../../tools/research/buck/field12d.py) expresses admissible branch currents as a particular tree flow plus free circulations. Project local mass and flux operators onto those coordinates before assembling magnetic energy. For d007 this gave 361 free currents for 2,129 branches on the adverse build. A single Cholesky factor solves the DC correction and whitens magnetic energy. The small generalized eigenproblem yields diffusion poles. Project at eight shifts before lifting current modes back to the physical cells. Retain passivity checks. This avoids the dense branch inductance, full constraint QR, explicit inverse whitening and constraint-rank SVD. The original QR algorithm supplies the independent control.
+
+For a changed layout, reuse an exactly equal leading principal mass block and factor the remaining Schur complement. This is a bordered dense update. [Davis and Hager](https://epubs.siam.org/doi/10.1137/S0895479899357346) treat the related sparse update problem. Only 266 pivots carried over in this study, including all 123 on each of two trace edits. The whole factorization stage cost 1.12 worker seconds across 120 assemblies. Most of the benefit came from reducing the system dimension. The [parametric reduction literature](https://arxiv.org/abs/0710.4654) motivates further work on nearby material changes. Here exact scalar temperature scaling and component variation share the solved field. Changed geometry uses new projected operators.
+
+**Magnetic integrals and memory.** [Compiled quadrature](../../../tools/research/buck/kernel12d.py) computes a symmetric pair once, evaluates both near-field directions and applies depth integration directly where required. Reuse unchanged triangle pairs across edits. [FastHenry](https://www.rle.mit.edu/cpg/publications/pub01.pdf), [adaptive cross approximation in circuit extraction](https://ieeexplore.ieee.org/document/8065481/) and [hierarchical compression](https://epubs.siam.org/doi/10.1137/080720693) informed a second [hierarchical kernel](../../../tools/research/buck/hierarchy12d.py). It recursively partitions the scalar operator, retains dense near blocks and applies fully pivoted cross approximation to separated tiles. Each compressed tile must meet a relative Frobenius residual of 1e−8 and save payload bytes. Symmetric products reuse transposes. Pass `kernel=Hierarchy` to a cold `solve12d.stage` without a parent cache. This research backend still forms dense cycle matrices and expands one tile at a time. It has no measured RF qualification.
+
+**Thermal and harmonic work.** The [thermal path](../../../tools/research/buck/heat12d.py) uses nearest-point witnesses to rule out empty circles through both segment ends before triangulation. See [Shewchuk on Delaunay refinement](https://www.cs.cmu.edu/~quake-papers/delaunay-refinement.pdf). Retain the original final triangulation, interface, area and connectivity checks. Contract all nonzero loss channels in one matrix operation. Solve 13 V first and warm-start nearby points on the same mesh. Use a short [Anderson mixing](https://users.wpi.edu/~walker/Papers/Walker-Ni%2CSINUM%2CV49%2C1715-1735.pdf) history with restart on residual growth and bounded corrections. The first cold temperature estimate uses enough harmonics to cover 20 MHz with a minimum of 32. It cannot terminate the iteration. All reported points use the original 128 harmonics, KKT circuit equations, uniform 0.6 mm thermal pitch and 1e−8 K residual criterion. Keep the fixed 78 MHz field validity check. The adaptive harmonic work is restricted to warmup.
+
+**Search policy.** Schedule larger banks first with three workers and single-thread BLAS. Solve the adverse build once at full resolution. [Completion](../../../tools/research/buck/solve12d.py) reuses its 18 points and adds the 12 nominal-build points only when needed. Reusing identical values gives no independent error estimate. Keep empirical guards from the M12c cold comparisons for dominance decisions and run an independent cold QR solve when a requested ceiling is within its historical numerical guard. A guard changes the amount of work, never the requested ceiling.
+
+**Numerical defect found during profiling.** Board d004 had a ground triangle with a 6.94e−18 m edge that produced a negative magnetic self term in the original quadrature. Collapse only existing same-net edges within eight coordinate ulps, remove collapsed triangles and check terminal retention. Reject nonpositive kernel entries. The mesh scan found one such face on d004 in each build. Regenerating its direct control changed the sampled ripple envelope by less than 1e−15 V.
+
+**Verification.** The [300-variant ledger](buck-m12d.csv) covers 60 layouts and 9,000 candidate conditions. The [audit](buck-m12d-audit.json) independently aggregates cold QR controls on matching copper. It uses the M12b and M12c archives plus the two-build d004 repair. Both algorithms share the constitutive laws, circuit and stack assumptions. Results quantify numerical agreement within this finite study.
+
+| Quantity | Maximum matched absolute difference |
+| --- | ---: |
+| Loss | 1.20 µW |
+| Filtered ripple | 28.6 nV |
+| Peak temperature | 0.00152 °C |
+| Current headroom | 4.29 µA |
+| Phase margin | 0.0000108° |
+| Gain margin | 0.00000747 dB |
+
+All 262,056 pairwise comparisons and 42,624 within-build changes agreed in direction. All four recommendations matched the control. Primary verification completed 21 layouts and retained the exact 82-member power and 101-member thermal frontiers. Adding the margin checks completed 41 layouts and recovered the 108-member protection and 87-member loop frontiers. The primary set alone omits seven protection and 39 loop candidates. Of 180 ceilings placed exactly on reference values, 37 changed membership without numerical adjudication. Applying the boundary fallback in replay recovered all 180. Sampled checks cannot guarantee correctness outside the tested population.
+
+**Timing.** The [matched serial measurements](buck-m12d-serial.json) alternate solver order on d007, i001 and d100. The same two-build work took 75.00 s cold QR and 15.74 s optimized, a 4.76× speedup. The three-worker full re-extraction of 60 existing geometries took 248.57 s, including both builds even for skipped layouts. The sum of worker clocks was 711.31 s. Replaying primary selection used 490.26 worker seconds and extended selection used 598.35. Worker sums are not elapsed times. The hierarchical matrix payload was 37–46% of the dense scalar matrix with relative product differences below 6.5e−10 on four random vectors per board. Its construction took longer on all three. Keep compiled dense interactions as the default for these sizes.
+
+**Fresh generation.** The [live control](buck-m12d-live.json) began with the two-architecture intent and no seed layouts. The request took 211.82 s including 170.14 s for synthesis, placement, routing and seed evaluation, 20.46 s for evolution and 16.0 s for nominal completion. The remaining time includes setup, audit and export. Of 60 boards, 14 received immediate nominal checks and one more required promotion. A total of 65 of 300 configurations received both builds. The screen solved the adverse build for every configuration.
+
+Three seed routes changed and their descendants differed from the frozen comparison. Check the saved copper, contacts, stack and holes at both builds even when route metadata matches. Regenerate direct results for every changed route or geometry. Twenty boards required fresh QR controls. The remaining 40 used matching direct controls. Exhaustive ranking recovered the same 52 power and 59 thermal frontier members and the same balanced, efficiency, ripple and temperature recommendations. The balanced i007 board still has 16 library warnings. Release stays disabled.
+
+The fresh run spent about 313 worker seconds on routing, retries and related checks, 112 on operating-point iteration and 80 on thermal setup. The corresponding Cholesky factorization work was under half a second. Prioritize placement and routing throughput and thermal reuse for the next speed study. Compare fresh-run elapsed times only at matched scope. M12c's 613.86 s benchmark reused seed boards.
+
+**Reproduction.** From `tools/research/buck`, use the M12c benchmark directory as BENCH and its matching M12b source directory as RUN. Use new directories for FAST and REPAIRS. In the historical cohort the only repaired geometry is d004. Regenerate its QR control with this Python snippet. For another cohort repeat the mesh scan and refresh all changed controls.
+
+```python
+from pathlib import Path
+from catalog9b import Choice
+from fresh12 import solve, write
+from run12 import read
+
+bench, repairs = Path('BENCH'), Path('REPAIRS')
+repairs.mkdir()
+row = read(bench / 'd004.json')
+job = (bench / 'd004.kicad_pcb', row['sha'], row['stack'], Choice(**row['choice']))
+write(repairs / 'd004.json', solve(job, True))
+write(repairs / 'changed.json', [('d004', 0, 1), ('d004', 1, 1)])
+```
+
+```text
+python bench12d.py BENCH FAST
+python audit12d.py RUN BENCH FAST REPAIRS
+python profile12d.py BENCH FAST/serial.json
+python profile12d.py BENCH FAST/profile.json --profile
+python -m unittest test_speed12d
+```
+
 ### Next M12 work
 
 - [ ] Test brief extraction against paraphrases, omissions, contradictory units and unsupported constraints. Check that the structured intent preserves every mandatory condition before running an expensive study.

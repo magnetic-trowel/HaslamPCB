@@ -176,7 +176,7 @@ def design(request,*,detail=False,folder=DOCS,fresh=None,run=None,accelerated=No
         session = prepare(Path(fresh if fresh is not None else run),controller,fresh is not None,
                           accelerated=accelerated is not None,verify_margins=verify_margins)
     def eligible():
-        rows = session.population() if session else population(folder)
+        rows = session.population(limits,controller) if session else population(folder)
         return {k:v for k,v in rows if (not controller or CONTROLLERS[v[0].stage]==controller)
                 and all(v[1][axis]<=limit for axis,limit in limits.items())}
     candidates = eligible()
@@ -256,6 +256,9 @@ def design(request,*,detail=False,folder=DOCS,fresh=None,run=None,accelerated=No
                 screen_max_error=session.audit['max_error'])
             if session.manifest.get('accelerated'):
                 base['evidence']['comparison'] = 'Stressed subset versus both builds. Max errors use matched points only.'
+                if session.audit.get('resolved'):
+                    base['evidence']['comparison'] = 'Same stressed solves reused. Guards from M12c, not independent errors for this run.'
+                    base['evidence']['numerical_guards'] = base['evidence'].pop('screen_max_error')
     return base
 
 

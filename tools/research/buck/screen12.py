@@ -47,9 +47,11 @@ def screen(job,cache_dir,parent=None):
 
 
 def save_screen(out,cache_dir,data,routes,d):
+    from solve12d import stage
     name = data['name']
     job = out/(name+'.kicad_pcb'),data['sha'],data['stack'],d
-    data['fast'] = screen(job,cache_dir,data.get('parent'))
+    data['fast'] = stage(job,1,cache_dir,data.get('parent'))
+    data['fast'].update(resolved=True,**{k:data['fast']['stats'][k] for k in ('faces','retained')})
     write(out/(name+'.routes'),routes)
     write(out/(name+'.json'),data)
     print(name,'screen',round(data['fast']['seconds'],2),file=sys.stderr,flush=True)
