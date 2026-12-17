@@ -1430,7 +1430,7 @@ class Problem:
         """SAT of the cells outside the outline or forbidden by any of part i's drilled-pad tables
         (kernels that test every board rect against one table: conservative, its board rects then
         also stay off the inner copper)."""
-        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in r.g_thru}))
+        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in getattr(r, "g_thru", ())}))
         cache = self.__dict__.setdefault("_region_both", {})
         if ts not in cache:
             ok = self.inside.copy()
@@ -1527,7 +1527,7 @@ class Problem:
         its keep-in, its drilled pads and via sites on other nets' inner copper (0 without either)."""
         r = self.parts[i].rots[k]
         n = 0
-        for (a, b, c, d, t) in r.g_thru:
+        for (a, b, c, d, t) in getattr(r, "g_thru", ()):
             n += sat_query(self.thru_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
         t = getattr(self, "kin", {}).get(i)
         if t is None:
@@ -1537,7 +1537,7 @@ class Problem:
 
     def has_region(self, i):
         """Part i has a region besides the outline: a hard keep-in or drilled pads near inner copper."""
-        return getattr(self, "kin", {}).get(i) is not None or any(r.g_thru for r in self.parts[i].rots)
+        return getattr(self, "kin", {}).get(i) is not None or any(getattr(r, "g_thru", ()) for r in self.parts[i].rots)
 
     def part_outside(self, i, X, Y, k):
         """Cells of part i (origin X, Y, rotation k) outside the outline plus outside its keep-in."""
