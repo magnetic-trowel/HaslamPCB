@@ -105,6 +105,9 @@ def conduction(points,faces,area,grads,sheet,reference):
 
 
 class Domain:
+    spacing_mm = .4
+    gap_m = .382e-3
+    conductivity = 1.
     def __init__(self,mesh,outline,contacts):
         self.mesh,self.outline,self.contacts = mesh,outline,contacts
         xyz = mesh.xyz*1e3
@@ -162,7 +165,7 @@ class Domain:
         T = tri.transform[ix]
         w = np.einsum('nij,nj->ni',T[:,:2],q[:,:2]-T[:,2])
         w = np.c_[w,1-w.sum(1)]/3
-        side = (self.top-q[:,2])/.4
+        side = (self.top-q[:,2])/self.spacing_mm
         mat = []
         for scale in (1-side,side):
             mat.append(sp.coo_matrix(((w*scale[:,None]).ravel(),
@@ -190,7 +193,7 @@ class Native:
         self.shape = (2,n)
         area,grads = operators(nodes,faces)
         self.area,self.grads = area,grads
-        gap = .382e-3
+        gap = domain.gap_m
         M = mass(faces,area*1e-6,n).tocsr()
         self.p2 = np.asarray(M.sum(axis=1)).ravel()
         self.sheet = []
@@ -203,16 +206,16 @@ class Native:
             # would bias spreading resistance. Count connected nodal patches.
             if patches(faces[metal],n)!=count:
                 raise ArithmeticError('thermal copper topology changed')
-            sheet = K_FR4_IN*gap/2+metal*K_CU*t
+            sheet = domain.conductivity*K_FR4_IN*gap/2+metal*K_CU*t
             self.sheet.append(sheet)
             A.append(conduction(nodes,faces,area,grads,sheet,reference)+h*M)
         # Through-core conduction plus distributed plated-wall conductance.
         rim = domain.rim
-        wall = np.linalg.norm(rim[:,1]-rim[:,0],axis=1)*1e-3*K_CU*domain.plating/.4e-3
+        wall = np.linalg.norm(rim[:,1]-rim[:,0],axis=1)*K_CU*domain.plating/domain.spacing_mm
         dist,idx = cKDTree(nodes).query(rim.reshape(-1,2))
         if len(dist) and dist.max()>2e-6:
             raise ArithmeticError('missing rim')
-        link = K_FR4/gap*M+sp.diags(np.bincount(idx,np.repeat(wall/2,2),minlength=n))
+        link = domain.conductivity*K_FR4/gap*M+sp.diags(np.bincount(idx,np.repeat(wall/2,2),minlength=n))
         R = np.array(list(domain.contacts.values()))
         if not np.isfinite(R).all() or np.any(R<=0):
             raise ValueError('invalid pad resistance')

@@ -8,6 +8,7 @@ from pareto10 import prune
 from clock11 import Board,grid,digest
 
 SENSE = dict(loss_W='min',ripple_V='min',wide_V='min',peak_A='min',efficiency='max',
+             max_C='min',cu_C='min',copper_W='min',
              headroom_A='max',phase_deg='max',gain_dB='max',fc_Hz='max',partial_USD='min')
 POWER = dict(loss_W='min',ripple_V='min')
 VIEWS = dict(power=POWER,protection=dict(POWER,headroom_A='max'),loop=dict(POWER,phase_deg='max',gain_dB='max'))

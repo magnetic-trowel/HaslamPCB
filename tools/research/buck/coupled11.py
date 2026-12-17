@@ -1,0 +1,195 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Steady electrothermal buck evaluation on one fabricated geometry."""
+from dataclasses import dataclass,replace
+from time import perf_counter
+import numpy as np
+from prism import extrude
+from thermal46 import prism_sources
+from diffusion import cycle_field,reduce
+from real8c import simulate,Corner,Compensation,IO,REFS,margins
+from verify8c import HIGH,LOW
+from catalog9b import build
+from clock11 import options
+
+
+@dataclass(frozen=True)
+class PartCase:
+    label: str
+    corner: Corner
+    clock: float             # fraction across the oscillator window
+    switch: float             # internal switch multiplier. Discrete uses corner.rds
+    esr: float
+    mismatch: int = 0        # paired opposite tolerance, starting polarity
+    comp: int = 0            # sign of R4 and opposite C10 changes
+
+    def __post_init__(self):
+        if (not np.isfinite([self.clock,self.switch,self.esr]).all() or not 0<=self.clock<=1 or
+                min(self.switch,self.esr)<=0 or self.comp not in (-1,0,1) or self.mismatch not in (-1,0,1)):
+            raise ValueError('invalid component case')
+
+    def parts(self,d):
+        if d.choke!='562' or d.clock!=500:
+            raise ValueError('study requires 5.6 uH and 500 kHz nominal')
+        c = self.corner
+        fs = 400e3+200e3*self.clock
+        c = replace(c,fs=fs,nominal_uH=5.6,dcr=c.dcr*(.0347/.0315 if c.dcr==HIGH.dcr else .0315/.0285))
+        scales = {}
+        if self.mismatch:
+            if c.c_in!=1 or c.c_out!=1:
+                raise ValueError('do not stack mismatch on common C limits')
+            for bank,delta in [(d.bank[:d.inputs],.1),(d.bank[d.inputs:],.2)]:
+                scales.update({k:1+delta*self.mismatch*(-1)**i for i,k in enumerate(bank)})
+        return c,scales,(450e3+100e3*self.clock if d.integrated else None)
+
+    def network(self,d):
+        if d.integrated:
+            return Compensation(divider_scale=d.scale)
+        return Compensation(divider_scale=d.scale,series_R=d.series*(1+.01*self.comp),
+                            shunt_C=d.shunt*1e-12*(1-.05*self.comp))
+
+
+CARDS = (PartCase('nominal',Corner(),.5,1,1),
+         PartCase('slow',HIGH,0,1.15,1.2,comp=1),
+         PartCase('fast',HIGH,1,1.15,1.2,comp=-1),
+         PartCase('low',LOW,1,.85,.8,comp=1),
+         PartCase('mixed+',replace(HIGH,c_in=1.,c_out=1.),.75,1.15,1.2,1,-1),
+         PartCase('mixed-',replace(LOW,c_in=1.,c_out=1.),.25,.85,.8,-1,1))
+
+
+class Hot:
+    """Uniform copper temperature. Z for scalar rho change a equals a Z(f/a)."""
+    def __init__(self,sources,scale):
+        self.s = sources
+        self.a = scale
+
+    def impedance(self,f):
+        return self.a*self.s.model.impedance(f/self.a)
+
+    def joule(self,f,i,dc):
+        m = self.s.model
+        x = 2j*np.pi*f[:,None]*m.tau/self.a
+        ac = np.column_stack((i,(i @ m.g.T)*(x/(1+x))))
+        moment = (ac.conj().T @ ac).real
+        moment[:len(dc),:len(dc)] += np.outer(dc,dc)
+        return self.s.watts(moment)*self.a
+
+
+class Coupled:
+    def __init__(self,domain,thermal,d,assembly,reference=False,order=None,*,sources=None,hot_model=Hot):
+        self.d,self.domain,self.thermal,self.reference = d,domain,thermal,reference
+        self.hot_model = hot_model
+        self.sources = sources if sources is not None else prism_sources(
+            assembly,order or (8 if reference else 4),solver=reduce if reference else cycle_field)
+        refs = REFS+d.bank[d.inputs+2:]
+        self.size = len(refs)+3
+        self.idx = np.array([0,*[2+refs.index(k) for k in d.bank],self.size-1])
+        self.parts = build(d)
+        self.names = list(domain.contacts)
+        self.names_all = list(dict.fromkeys([*self.names,*refs]))
+        self.R,self.L = [np.zeros((self.size,self.size)) for _ in range(2)]
+        self.R[np.ix_(self.idx,self.idx)] = self.sources.model.R
+        self.L[np.ix_(self.idx,self.idx)] = self.sources.model.L
+
+    def point(self,card,vin,ambient=25.,n=128):
+        d,p = self.d,self.parts
+        c,scales,integrated = card.parts(d)
+        fs = integrated or c.fs
+        f = np.arange(1,n+1)*fs
+        state = np.full(len(self.names)+1,float(ambient))
+        for iteration in range(40):
+            temps = dict.fromkeys(self.names_all,ambient)
+            temps.update(zip(self.names,state[:-1]))
+            if not d.integrated:
+                temps['U1'] = (temps['Q1']+temps['Q2'])/2
+            a = 1+.00393*(state[-1]-20)
+            hot = self.hot_model(self.sources,a)
+            r = dict(vin=vin,temperature_C=temps,R_ohm=self.R*a,L_H=self.L,
+                     routing=(self.idx,hot),cap_scale=scales,esr_scale=card.esr,switch_scale=card.switch)
+            probe = {}
+            v = simulate(r,c,n,self.reference,probe,card.network(d),population=d.bank,integrated_hz=integrated)
+            dc = np.zeros(len(self.idx))
+            dc[0],dc[-1] = IO*v['duty'],IO
+            watts = hot.joule(f,probe['amps'][:,self.idx],dc)
+            w = v['watts']
+            if abs(watts.sum()-w['copper'])>1e-9:
+                raise ArithmeticError('electrical heat imbalance')
+            w['overlap'] = self.domain.switch_F*vin**2*fs
+            w['auxiliary'] = vin**2/(p['R7']['ohm']+p['R8']['ohm'])
+            if not d.integrated:
+                w['auxiliary'] += (c.iq+2*c.qg*fs)**2*p['R6']['ohm']
+            heat = {k:probe['cap_watts'][k] for k in d.bank}
+            heat['L1'] = w['core']+w['winding_ac']+w['winding_dc']
+            heat['U1'] = w['gate']+w['bias']+w['auxiliary']+w['divider']
+            switching = w['transition']+w['commutation']+w['overlap']
+            if d.integrated:
+                heat['U1'] += w['conduction']+switching+w['diode']
+            else:
+                heat['Q1'] = w['conduction']*v['duty']+switching
+                heat['Q2'] = w['conduction']*(1-v['duty'])+w['diode']
+            cells = (self.thermal.transfer @ watts).reshape(self.thermal.shape)
+            board,junction = self.thermal.solve_j(cells,np.array([heat[k] for k in self.names]))
+            loss = sum(w.values())
+            balance = abs(loss-self.thermal.h*(board.sum(0) @ self.thermal.p2))
+            if balance>1e-7:
+                raise ArithmeticError('thermal imbalance')
+            cu = (cells*board).sum()/watts.sum()
+            target = np.r_[junction,cu]+ambient
+            residual = max(abs(target-state))
+            state = target
+            if residual<(1e-8 if self.reference else 1e-5):
+                break
+        else:
+            raise ArithmeticError('electrothermal iteration failed')
+        if d.integrated:
+            margin = min(4.2-v['peak_A'],2.9-v['peak_A']+v['ripple_A'])
+        else:
+            margin = (.99*p['R11']['ohm']*9.5e-6-.005)/(c.dcr*(1+.00393*(temps['L1']-25)))-v['peak_A']
+        reasons = []
+        if margin<=0:
+            reasons.append('current trip')
+        if d.integrated:
+            if v['cout_F']<15e-6:
+                reasons.append('effective C')
+            if card.label=='nominal' and v['ripple_A']<.3:
+                reasons.append('minimum current ripple')
+            if v['duty']/fs<70e-9 or (1-v['duty'])/fs<140e-9:
+                reasons.append('pulse width')
+        return dict(loss_W=loss,ripple_V=v['ripple_V'],peak_A=v['peak_A'],headroom_A=margin,
+                    max_C=ambient+max(board.max(),junction.max()),copper_W=w['copper'],
+                    cu_C=state[-1],balance_W=balance,residual_K=residual,iterations=iteration+1,
+                    reasons=reasons,loop_args=probe['loop_args'],hotspot=self.names[np.argmax(junction)]
+                    if junction.max()>=board.max() else 'board')
+
+
+def sweep(solver,cards=CARDS,ambient=25.):
+    choices = options(solver.d)
+    points = []
+    for card in cards:
+        for vin in (11,13,15):
+            point = solver.point(card,vin,ambient)
+            args = point.pop('loop_args')
+            loops = {}
+            if not solver.d.integrated:
+                for q in choices:
+                    loops[q.key] = margins(*args,card.network(q))
+            points.append(dict(point,loops=loops,vin=vin,card=card.label))
+    return points
+
+
+def compare(domain,model,d,process,mode,cards=CARDS,*,ambient=25.):
+    if mode not in ('fast','direct','pair') or not cards or len({c.label for c in cards})!=len(cards):
+        raise ValueError('invalid sweep')
+    start = perf_counter()
+    assembly = extrude(domain.mesh,domain.drives,1,band=78e6,eps_r=process.er,grant=4<<30,assembly=True)
+    result = dict(common=perf_counter()-start,switch_F=domain.switch_F,faces=len(domain.mesh.xyz))
+    for ref in ([False,True] if mode=='pair' else [mode=='direct']):
+        start = perf_counter()
+        if ref:
+            from thermal86 import Native
+            model = Native(domain,model.tri,True,h=model.h)
+        solver = Coupled(domain,model,d,assembly,ref)
+        setup = perf_counter()-start
+        points = sweep(solver,cards,ambient)
+        result['direct' if ref else 'fast'] = dict(seconds=perf_counter()-start,setup=setup,points=points)
+    return result

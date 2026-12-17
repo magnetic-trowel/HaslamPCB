@@ -50,7 +50,7 @@ def inspect(path,parts,stack):
     return len(drc['violations'])
 
 
-def extract(path,d,span,*,band=BAND,solver=reduce,refinement=None):
+def port_drives(d):
     # Discrete bridge uses representative source and drain contacts.
     vin,gnd,sw = ('U1.3','U1.4','U1.5') if d.integrated else ('Q1.9','Q2.1','Q2.9')
     feed = [('J1.1',vin),(gnd,'J1.2')]
@@ -61,6 +61,11 @@ def extract(path,d,span,*,band=BAND,solver=reduce,refinement=None):
         j = 'J1' if k in REFS[:4] else 'J2'
         drives.append([(j+'.1',k+'.1'),(k+'.2',j+'.2')])
     drives.append([(sw,'L1.1'),('L1.2','J2.1'),('J2.2',gnd)])
+    return drives
+
+
+def extract(path,d,span,*,band=BAND,solver=reduce,refinement=None):
+    drives = port_drives(d)
     mesh,_ = geometry(path,(),(),drives=drives,span=span)
     diagnostics = {}
     if refinement is None:

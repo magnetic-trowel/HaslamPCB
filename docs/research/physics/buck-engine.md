@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M11 robust evolution](#m11-robust-evolution) uses operating envelopes to select parents and adaptively search clock frequencies in the submodule. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M11 fabricated boards](#m11-fabricated-boards) ranks layouts and parts using coupled electrical and thermal solves under manufacturing and component variation. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1885,7 +1885,74 @@ python auditbreed11.py EVOLVE JOINT RUN OUT
 python -m unittest test_evolve11 test_m11
 ```
 
-**M11 follow-up.** Extend the search to new part populations and architectures before component pruning. Add closed-loop load sweeps, measured independent tolerance cards and coupled thermal updates. Re-extract electrical effects of process changes. Validate pour necks, drill and plating conventions, mask, stencil and assembly against a specified fabricator and assembler. Resolve complete sourcing and rerun finalist convergence before release review. All staging boards remain unreleased.
+### M11 fabricated boards
+
+**Scope.** [Process geometry](../../../tools/research/buck/fab11.py) reconstructs the two-layer staging board from saved copper, lands, zones and holes. It offsets the copper boundary on each net, keeps via lands fixed during drill registration shifts, cuts the plated shells, recomputes foil elevations and checks annuli, shorts, contacts and connected port drives. The thermal domain includes signal copper outside the electrical ports. A zero-area point touch on p09-0 would have created a spurious thermal mesh connection. Separate such vertices by removing a 2 µm radius around the point in the thermal domain.
+
+Use Process to define a build. All dimensional changes below are study inputs. The original M10 stack is 18 µm foil on a 0.382 mm core or 35 µm foil on a 1.53 mm core. Plating denotes radial wall thickness at fixed finished bore. Registration is one translation of all drills relative to the artwork. Positive etch removes copper from each edge.
+
+| Build | Foil factor | Etch µm | Drill shift µm | Plating µm | Core factor | Relative permittivity | Laminate conductivity factor |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 0 | 1.00 | 0 | 0, 0 | 20 | 1.00 | 4.20 | 1.00 |
+| 1 | 0.90 | 12 | 30, −20 | 16 | 1.08 | 3.95 | 0.90 |
+| 2 | 1.10 | −12 | −30, 20 | 24 | 0.92 | 4.45 | 1.10 |
+
+**Component inputs.** [PartCase and coupled solver](../../../tools/research/buck/coupled11.py) cross each build with all six study cases and 11, 13 and 15 V at 5 W. Fractions interpolate the 400–600 kHz discrete and 450–550 kHz integrated clocks. The M8c HIGH and LOW cards bundle temperature coefficient, DCR, discrete switch, core and gate assumptions. The integrated bridge uses its own channel curves. Capacitor mismatch alternates signs in each bank, starting with the marked sign. The two mixed cases substitute these individual tolerances for the bank multiplier. The shunt capacitor sweep is a sensitivity assumption. The divider window remains an independent M9 check and the PWM model still regulates to nominal voltage.
+
+| Case | Card | Clock fraction | L factor | Input / output C | ESR factor | Internal switch R factor | R4 / C10 change |
+| --- | --- | ---: | ---: | --- | ---: | ---: | --- |
+| nominal | nominal | 0.50 | 1 | 1 / 1 | 1 | 1 | 0 / 0 |
+| slow | HIGH | 0 | 0.8 | 0.9 / 0.8 | 1.2 | 1.15 | +1% / −5% |
+| fast | HIGH | 1 | 0.8 | 0.9 / 0.8 | 1.2 | 1.15 | −1% / +5% |
+| low | LOW | 1 | 1.2 | 1.1 / 1.2 | 0.8 | 0.85 | +1% / −5% |
+| mixed+ | HIGH | 0.75 | 0.8 | ±10% / ±20% | 1.2 | 1.15 | −1% / +5% |
+| mixed− | LOW | 0.25 | 1.2 | ∓10% / ∓20% | 0.8 | 0.85 | +1% / −5% |
+
+**Feedback.** Rebuild the magnetic port model per fabricated board. Estimate the extra hard-switching loss of broadside SW overlap with VIN, OUT and GND from ε₀εᵣA/g times V²f. Fringing, coplanar coupling and dielectric dissipation remain open. Use 128 harmonics and the M10 single-depth field setting. Compute spatial copper watts from the joint DC and AC current second moment, preserving mutual terms. Integrate individual capacitor ESR losses. Place inductor loss at L1, controller and auxiliary heat at U1, and discrete switch heat at Q1 and Q2. The model partitions discrete conduction by duty and uses mean switch temperature for the channel curve. It assigns switching transitions and commutation to Q1 and freewheeling diode loss to Q2.
+
+The contact model assumes 18 K/W for U1 and each switch, 24 K/W for L1 and 35 K/W for each capacitor, with 25 °C ambient and 40 W/(m² K) on both faces. Solve a conforming two-sheet thermal FEM including plated walls and anisotropic laminate. Feed back component temperatures and the Joule-weighted mean copper temperature. For uniform resistivity factor a, use Zₐ(f) = a Z(f/a) so magnetic diffusion shifts with resistance. Spatially varying resistivity within one board remains open. The algorithm requires heat balance and temperature convergence. Outside characterized component temperature ranges it stops instead of extrapolating.
+
+**Optimization.** [Manufacturing search](../../../tools/research/buck/searchfab11.py) accepts board jobs, process cases, component cases, cooling assumptions and named objective sets. Try build 1 first in the benchmark. Each partial worst-case score is an optimistic bound. Drop a board only after a completed candidate dominates each eligible compensation option in every requested view. Store the witnesses. Completed envelopes can select parents using the M11 layout mutations. The population control optimizes over the original 44 boards, with the same six networks per discrete layout. It isolates changes from fabrication and temperature feedback. Reusing the power solve assumes that these pin-compatible compensation choices affect only the averaged loop.
+
+**Exhaustive control.** The [candidate ledger](buck-m11-builds.csv) records both memberships, direct extrema, nominal comparisons and screen witnesses. The [independent audit](../../../tools/research/buck/auditfab11.py) checks 224 combinations × 54 conditions = 12,096 candidate cases per solver. These share 2,376 power-stage solves per path on 132 fabricated geometries. The fast path uses fundamental cycles, four magnetic projection shifts, condensed circuit equations, gradient FEM and a 1e-5 K iteration residual. The control uses dense QR, eight shifts, constrained KKT equations, cotangent FEM and 1e-8 K. Both share the same geometry, material assumptions, prescribed excitation and thermal mesh. All 224 passed the modeled electrical screens. Integrated stability remains unknown.
+
+| Objectives | Direct front | Fast missed / extra | Missed using nominal only | Missed with part variation only | Builds skipped when requested alone |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss and filtered ripple | 68 | 0 / 0 | 14 | 0 | 37 |
+| Same plus maximum temperature | 74 | 0 / 0 | 8 | 6 | 30 |
+| Same three plus current headroom | 86 | 0 / 0 | 6 | 1 | 20 |
+| Loss, ripple, maximum temperature, phase and gain margins | 77 | 0 / 0 | 2 | 3 | 17 |
+
+Screening all four views together skipped one of 132 board builds. The individual counts replay the same input order. Maximum pointwise solver differences were 12.38 µW loss, 5.16 µV ripple and 0.000702 °C hotspot temperature. Heat balance errors stayed below 6.2e-13 W. Every direction including ties agreed. Per common axis this covered 24,976 candidate pairs, 8,064 process deviations and 10,080 component deviations against respective nominal inputs. Per discrete loop axis the corresponding counts were 23,220, 7,776 and 9,720.
+
+The largest changes from adding fabrication variation to the component envelope occurred on integrated layouts. On i00-000-0 the worst temperature rose from 121.78 to 141.91 °C and worst loss rose by 249 mW. Those extrema occurred on different component cases. On i00-003-0 worst ripple rose by 12.70 mV. Across discrete designs the largest corresponding shifts were 3.71 °C, 23.51 mW and 0.518 mV. These are simulated sensitivities of staging layouts.
+
+**Evolution holdout.** [Two new routed boards](../../../tools/research/buck/childfab11.py) used parents p02-0 and i00-001-1 selected independently by both solvers for loss, ripple and temperature. The discrete child was dominated after its first build. The integrated child joined the thermal frontier. Full evaluation of all six child builds and exhaustive ranking over the resulting 231 candidates reproduced both decisions.
+
+**Resolution.** [Full magnetic modes and independent triangle quadrature](../../../tools/research/buck/resolution11.py) on three fast-card cases at 15 V agreed with the reference on the same mesh within 3.18e-9 W and 3.51e-7 °C. Thermal discretization is a much larger uncertainty. The predicted maximum temperatures in °C below use the unprojected field. Treat close thermal rankings as unresolved until refined.
+
+| Board and build | 1.5 mm pitch | 0.9 mm | 0.6 mm |
+| --- | ---: | ---: | ---: |
+| p00-0 build 1 | 70.16 | 70.47 | 70.69 |
+| p07-1 build 0 | 55.62 | 55.74 | 55.82 |
+| i00-000-0 build 1 | 141.91 | 143.05 | 144.89 |
+
+**Speed.** [Serial paired runs](../../../tools/research/buck/timefab11.py) alternated solver order and reassembled both fields and thermal models on each pass. All 18 operating points per fabricated board included. Fast versus reference took 3.32 / 8.50 s on p00-0, 5.64 / 14.19 s on p07-1, 3.29 / 7.69 s on i00-000-0 and 2.14 / 4.21 s on i00-003-1. Total 14.40 / 34.60 s (2.40×). Excludes placement, routing, KiCad and verification. The four-worker exhaustive batch shared geometry and field assembly. Summed worker time including common setup was 1,620 s fast versus 4,314 s reference under concurrent workloads. These sums do not measure wall time.
+
+**Replay.** Use single-threaded BLAS, the M10 JOINT and RUN directories and a fresh BUILD directory. The paired study includes both solvers. The optimizer can also accept an optional profile with objectives, minimum, maximum and per-axis numerical errors in physical units. The error-aware shortlist covers objective uncertainty among eligible candidates. Feasibility limits are evaluated at the computed envelope. Use searchfab11.py without --replay and a separate empty output directory to generate children without the control files.
+
+```text
+python buildstudy11.py BUILD JOINT RUN pair
+python optimize11.py BUILD JOINT RUN
+python searchfab11.py BUILD JOINT RUN --replay
+python auditfab11.py BUILD JOINT RUN
+python resolution11.py BUILD JOINT RUN
+python timefab11.py BUILD JOINT RUN
+python childfab11.py BUILD JOINT RUN
+python -m unittest test_fab11
+```
+
+**M11 follow-up.** Cross additional independent process dimensions and measured lot distributions. These three correlated builds and six component cases establish finite sensitivity only. Repeat interior clock searches under coupled temperatures, refine the thermal and field meshes of borderline designs and check closed-loop load sweeps. Validate plating conventions, etch, mask, stencil and assembly against a specified fabricator and assembler. Resolve sourcing and complete hardware correlation. All staging boards remain unreleased.
 
 ## M12. Autonomous design
 

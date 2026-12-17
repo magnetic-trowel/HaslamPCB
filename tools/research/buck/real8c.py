@@ -193,6 +193,12 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
         if live.any() and np.linalg.eigvalsh(m[np.ix_(live,live)])[0]<-1e-16:
             raise ValueError('non-passive routing')
     cap = terminal(r,c,active,refs)
+    # Optional per-land mismatch relative to the shared bank tolerance.
+    if 'cap_scale' in r:
+        factors = np.array([r['cap_scale'].get(k,1.) for k in refs])
+        if not np.isfinite(factors).all() or min(factors)<=0:
+            raise ValueError('invalid capacitance multiplier')
+        cap *= factors
     rated = c.nominal_uH*1e-6
     knots,srf = (([0,2.1,3.2,4.4],26e6) if c.nominal_uH==4.7 else
                  ([0,2.,3.1,4.2],25e6))
@@ -205,6 +211,8 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     if integrated:
         from parts5 import channels
         high,low = channels(t['U1'])
+        high *= r.get('switch_scale',1.)
+        low *= r.get('switch_scale',1.)
         duty = (VO+IO*(rd+low+R[-1,-1])+2*c.dead*fs*.7)/(vin-IO*(R[0,0]+.045+high-low))
         on = duty*high+(1-duty)*low
     pp = VO*(1-duty)/L/fs
@@ -238,6 +246,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     z += (.045+s*5e-9)[:,None,None]*np.outer(port,port)
     z[:,1,1] += 50
     esr = 2*np.column_stack([INPUT.resistance(f)]*4+[OUTPUT.resistance(f)]*outputs)
+    esr *= r.get('esr_scale',1.)
     j = np.arange(2,size-1)
     z[:,j,j] += esr+s[:,None]*np.array([c.input_esl]*4+[c.esl]*outputs)+1/(s[:,None]*cap)
     rw = rd+c.ac_excess*np.sqrt(f/500e3)
@@ -260,6 +269,8 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     i,v = currents(z,feed,drive,reference)
     if probe is not None:
         probe.update(amps=i,volts=v,feed=feed,drive=drive)
+        if 'cap_scale' in r:
+            probe['cap_watts'] = dict(zip(refs,np.sum(abs(i[:,2:-1])**2*esr,axis=0)))
     winding_i = i[:,-1]*branch/winding
     def wave(coeff):
         size = 8*n
@@ -293,7 +304,7 @@ def simulate(r,c=Corner(),n=128,reference=False,probe=None,network=Compensation(
     count = int(sum(active[4:]))
     output = np.r_[np.zeros(6),cout/sum(cout),1.]
     args = (L+output @ M @ output,rd+on+output @ R @ output,
-            sum(cout),OUTPUT.resistance(1e5)*2/count,c.esl/count,fs,max(96,n*2))
+            sum(cout),OUTPUT.resistance(1e5)*2/count*r.get('esr_scale',1.),c.esl/count,fs,max(96,n*2))
     if probe is not None:
         probe['loop_args'] = args
     control = {} if integrated else margins(*args,network)
