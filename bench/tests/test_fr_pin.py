@@ -3,7 +3,6 @@
 """haslambench's Freerouting is named (HASLAM_FREEROUTING or the bridge's pin), never the newest install."""
 import hashlib
 import re
-from pathlib import Path
 
 import pytest
 
@@ -63,13 +62,11 @@ def test_identity_is_the_bundles_jar(home):
     assert ident["sha256"] == hashlib.sha256(b"the 2.5.0 jar").hexdigest()
 
 
-def test_freerouting_ref_is_the_baseline_pin():
-    """bench/freerouting.ref (what setup.sh --all builds) moves with the weekly tag's fork pin."""
+def test_freerouting_ref_is_the_control_pin():
+    """bench/freerouting.ref (what setup.sh --all builds and haslamres sprint runs main's control on) is a fork commit,
+    and doctor's CONTROL_FORK names the same one: they move together, in one commit on main."""
     ref = tools.freerouting_ref()
     assert ref and re.fullmatch(r"[0-9a-f]{7,40}", ref), ref
-    tiers = Path(__file__).resolve().parents[2] / "docs/topics/verification/experiment-tiers.md"
-    current = next(ln for ln in tiers.read_text().splitlines() if "Current:" in ln and "baseline/" in ln)
-    assert f"fork `{ref}`" in current, (ref, current)
     assert ref == tools.CONTROL_FORK, "bench/freerouting.ref and haslambench.tools.CONTROL_FORK name one control"
 
 

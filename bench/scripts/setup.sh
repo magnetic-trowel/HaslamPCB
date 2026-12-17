@@ -45,8 +45,8 @@ KICAD_APT_VERSION="${KICAD_APT_VERSION:-}"
 KICAD_IMAGE_TAG="${KICAD_IMAGE_TAG:-10.0.7}"
 APPTAINER_VERSION="1.5.4"
 APPTAINER_INSTALLER_SHA256="a097956eafa6ab3dd843ee429d0b774ed029753bfadf013b8046556228fac6f2"
-# the magnetic-trowel/freerouting fork build that is the control, the fork the stored baselines ran on (control-w48:
-# tools/haslamres/experiments/control-tag.sh FORK=): first non-comment line of bench/freerouting.ref (the same sha
+# the magnetic-trowel/freerouting fork build that is the control, the fork main's control runs (haslamres sprint reads
+# it at origin/main): first non-comment line of bench/freerouting.ref (the same sha
 # as haslambench.tools.CONTROL_FORK, which doctor checks the pin against; bench/tests/test_fr_pin.py keeps them equal)
 FR_REF="$(sed 's/#.*//' "$BENCH_DIR/freerouting.ref" | awk 'NF {print $1; exit}')"
 
