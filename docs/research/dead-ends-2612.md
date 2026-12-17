@@ -5,7 +5,8 @@
 Lines tried and dropped in December 2026: what was tried, the evidence, why each stopped, what would reopen it, and the
 tag that keeps its code. Earlier: [dead-ends-2611](dead-ends-2611.md), [2611b](dead-ends-2611b.md),
 [2611c](dead-ends-2611c.md), [2611d](dead-ends-2611d.md).
-Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate
+Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_check, copper_from, sprint-egate,
+last mile, copper graphics, gr_poly net, lastmile.parts, net_shapes, lmgfx, strayshapes
 
 ## 1. Electrical gate around finishing on every board (egate default)
 
@@ -35,3 +36,60 @@ Keys: dead ends 2612, electrical gate, egate, HASLAM_ELECTRICAL_GATE, width_chec
 - **Code:** tag `dead-end/egate-default` d937d4a0ca73f7d1ffda55217be34954d0a7c76d (env switch `HASLAM_ELECTRICAL_GATE`,
   gate verdict log line, the fix). Host-only: `~/haslam-baselines/experiments/sprint-egate/` (PLAN.md with amendments,
   an.py), `sprint-egate-fix/` (cmp.py).
+
+## 2. Last mile joins net-carrying copper graphics (lmgfx)
+
+**Dropped in favour of strayshapes**; experiments `lmgfx-broad` (2026-12-14..15) and `strayshapes-broad2`
+(2026-12-15..17).
+
+- **Tried:** KiCad 10 counts a board graphic on copper that carries a net (`gr_poly (net ...)`) as a connectivity item
+  of that net, so a graphic left apart from the net's other copper is an open. `lastmile.parts` left such graphics
+  out, so the last mile and the blocked diagnosis saw the net as whole while KiCad named it open (rheoboard-v1: the
+  switch-node polygons of U2 and U3 stay where the human's converters were, 2 unconnected). The change
+  (`Space.net_shapes`, `lastmile.parts`) makes each net graphic a node of its net, except a critical pour's outline,
+  whose copper is the zone's fill. The last mile, which runs in the default flow, then joins a stray graphic with
+  tracks.
+- **Evidence alone** (`lmgfx-broad`, base main 79217cf5 against 1e3507ce, the 39 boards whose task has net-carrying
+  copper graphics, seeds 0-2, 117 pairs):
+  - clean runs 13 / 13;
+  - unconnected 4029 -> 4011;
+  - KiCad opens on graphics 76 -> 60;
+  - DRC errors 6531 -> 6535, scorer noise.
+  - Physics on 96 pairs is slightly worse: mW_eq x1.003 [1.00004, 1.0067] and temp.rise x1.005 [1.00003, 1.016],
+    both CIs above 1.
+  - The cost comes from long joins onto graphics the human drew for another placement: openwch +245 mm of track and
+    rail+return x2.34; connectm +311 mm; hologram +269 mm.
+- **Against strayshapes** (`strayshapes-broad2`, 26 boards whose task the strayshapes rule changes, 78 pairs, base
+  main 79217cf5):
+
+  | arm | clean | unconnected | errors | rail+return | heat.track |
+  |---|---|---|---|---|---|
+  | base | 9 | 3559 | 3566 | 1 | 1 |
+  | lmgfx | 9 | 3541 | 3565 | 1.022 [0.890, 1.148] | 1.034 [1.000, 1.118] |
+  | strayshapes | 14 | 3473 | 3750 | 0.782 [0.537, 1.102] | 0.742 [0.532, 0.958] |
+  | strayshapes with the placer courtyard cover | 14 | 3337 | 3554 | | |
+
+  - The strayshapes rule acts in task preparation: it strips copper joining moved parts and folds copper of one part
+    into that part's footprint.
+  - Its error increase was one board, lionv3. The placer's courtyard cover fixes it: 144 / 208 -> 8 / 12 over 3 seeds.
+  - The last row takes lionv3's numbers from the cover runs (main a6d5d149) and keeps strayshapes' numbers on the
+    other 25 boards.
+  - Physics: geometric-mean ratio against base with the board-bootstrap 95 % CI, on pairs whose copper differs.
+  - Pareto per board against base:
+    - lmgfx: 5 better, 10 equal, 6 trade, 5 worse;
+    - strayshapes: 7 better, 1 equal, 17 trade, 1 worse.
+- **Why dropped:**
+  - strayshapes removes the cause. The graphics the last mile would join are stripped or move with their part, and
+    no copper is added.
+  - What strayshapes leaves for lmgfx is 71 kept graphics: 28 on an anchored part, 43 touching no pad. There
+    lmgfx's effect was neutral.
+  - lmgfx alone buys a few opens with long tracks and a small physics cost. Combining the two is untested and not
+    supported by these numbers.
+  - The connectivity count itself (a net graphic is a node of its net, as in KiCad) is correct. It is dropped only
+    because, without a way to close such opens that costs no physics, it makes the last mile add long tracks.
+- **Reopen if:** tasks still carry net graphics apart from their net after strayshapes (for example graphics on
+  anchored parts), or a closing step appears that joins a graphic without long tracks (rerouting through the
+  router's placement-aware stage rather than the last mile).
+- **Code:** tag `dead-end/lastmile-copper-graphics` 1e3507ce52b1f2de10c197ed23862f74733a8ac9 (`Space.net_shapes`,
+  `lastmile.parts`, test in `tests/test_route_lastmile.py`). Host-only: `~/haslam-baselines/experiments/lmgfx-broad/`
+  (PLAN.md, VERDICT.md, an.py), `strayshapes-broad2/` (VERDICT.md, verdict/an.py, verdict/an2.py).
