@@ -344,6 +344,7 @@ def test_window_restarts_keep_the_fewest_open(tmp_path, monkeypatch):
     monkeypatch.setattr(I, "route_open", fake)
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
+    (tmp_path / "in.kicad_pcb").write_text("(kicad_pcb)")    # the window's input: its bytes seed the restarts' uuids
     raw = tmp_path / "raw.kicad_pcb"
     rep = st._route_window(tmp_path / "in.kicad_pcb", raw, 1, 5, 60.0)
     assert rep["restart_kept"] == 1 and raw.read_text() == f"seed {5 + 7919}"
@@ -378,6 +379,7 @@ def test_no_window_restarts_after_a_timeout_or_with_many_open(tmp_path, monkeypa
     monkeypatch.setattr(I, "route_open", fake)
     st = HaslamStages.__new__(HaslamStages)
     st.opts, st.wd, st.log = dict(route_parallel=2), tmp_path, lambda m: None
+    (tmp_path / "in.kicad_pcb").write_text("(kicad_pcb)")    # the window's input: its bytes seed the restarts' uuids
     for router in (dict(incomplete=2, autorouter_stop="TIMED_OUT"), dict(incomplete=40, autorouter_stop="COMPLETED")):
         fake.router, calls[:] = router, []
         st._route_window(tmp_path / "in.kicad_pcb", tmp_path / "raw.kicad_pcb", 1, 5, 60.0)
