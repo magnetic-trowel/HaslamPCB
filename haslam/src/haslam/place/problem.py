@@ -433,7 +433,14 @@ def board_texts(board):
     return out
 
 
-def _fixed_copper_shapes(board):
+def inner_copper(board):
+    """Copper graphics at board level on inner layers (In1.Cu ...): [(shapely geometry, net)]. A
+    drilled pad or a via reaches every inner layer, so they keep their clearance from it; parts
+    without drilled pads sit above it. Read like fixed_copper (empty without the board file)."""
+    return [(gm, net) for _, gm, net in _fixed_copper_shapes(board, inner=True)]
+
+
+def _fixed_copper_shapes(board, inner=False):
     from pathlib import Path
 
     from haslam.board import sexpr
@@ -450,7 +457,9 @@ def _fixed_copper_shapes(board):
         if type(node) is not list or not node or node[0] not in GR_SHAPES:
             continue
         layer = sexpr.value(node, "layer")
-        if layer not in ("F.Cu", "B.Cu"):
+        if inner != bool(isinstance(layer, str) and re.fullmatch(r"In\d+\.Cu", layer)):
+            continue
+        if not inner and layer not in ("F.Cu", "B.Cu"):
             continue
         st = sexpr.first(node, "stroke")
         w = sexpr.value(st, "width") if st is not None else sexpr.value(node, "width")
@@ -478,7 +487,7 @@ def _fixed_copper_shapes(board):
             net = nn[-1] if len(nn) > 2 else nn[1]
         for gm in geoms:
             if not gm.is_empty:
-                out.append((0 if layer == "F.Cu" else 1, gm, net))
+                out.append((2 if inner else 0 if layer == "F.Cu" else 1, gm, net))
     return out
 
 
@@ -523,6 +532,9 @@ class Rot:
     boards: tuple = ()           # rectangles that must each lie inside (one, or pad groups)
     g_boards: tuple = ()
     g_boards_exact: tuple = ()
+    thru: tuple = ()             # drilled pads (+ clearance) with their table: ((rect mm), t), see _inner_copper
+    g_thru: tuple = ()           # the same on the grid: (i0, i1, j0, j1, t), fan-out via sites included
+    g_thru_base: tuple = ()      # g_thru without the fan-out via sites (set_margin adds them)
 
 
 @dataclass
@@ -643,6 +655,7 @@ class Problem:
         P._fit_check()
         P._grid_shapes()
         P._fixed_obstacles(board)
+        P._inner_copper(board)
         P.mov = [p.i for p in P.parts if p.movable]
         P._straddle_check()
         return P
@@ -975,7 +988,9 @@ class Problem:
                          own_pads=rect_union([infl[k] for k in near] + ([cut] if cut is not None else [])) or POINT,
                          own_parts=[r for r in own_parts if r is not None] or [lib_own],
                          own_pieces=own_pieces,
-                         own_pads_pieces=(pad_pieces + ([cut] if cut is not None else []) + ko_own) or [POINT])
+                         own_pads_pieces=(pad_pieces + ([cut] if cut is not None else []) + ko_own) or [POINT],
+                         thru=[(rect_union([infl[k], rect_grow(hole_lib_rect(pads[k]), self.clr_min / 2)]), pads[k].net or "")
+                               for k in drilled])
         rots = list(rotations) if movable else [fp.rot]
         part.n_ortho = len(rots)
         if movable and self.angle_step and not own and not right_angles_only(fp):
@@ -1279,6 +1294,10 @@ class Problem:
                     r.g_opp_base = r.g_opp
                 r.g_opp = r.g_opp_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) for x in fan[p.i])
                                           if p.i in fan else ())
+                if getattr(self, "thru_tabs", None) and p.movable:
+                    # a via reaches every inner layer: its site keeps off the inner copper (net-less table)
+                    r.g_thru = r.g_thru_base + (tuple(to_grid(rot_rect(x, r.rot, p.s), g) + (0,)
+                                                                      for x in fan[p.i]) if p.i in fan else ())
                 a, b, c, d = r.g_board_exact          # room to route between parts and the edge
                 r.g_board = (a - kb, b + kb, c - kb, d + kb)
                 r.g_boards = tuple((a - kb, b + kb, c - kb, d + kb) for (a, b, c, d) in r.g_boards_exact)
@@ -1358,6 +1377,69 @@ class Problem:
             self._band_obstacles()
         _ = g
 
+    def _inner_copper(self, board):
+        """Board-level copper on inner layers (inner_copper) as a region the drilled pads of movable
+        parts stay out of: one table per copper net a drilled pad carries (that net's own copper may
+        touch it; a net-less graphic touches no pad), each the outline minus the other copper grown
+        by half the largest clearance, a cell forbidden when its square reaches the copper (like a
+        grid obstacle). Rot.g_thru holds each rotation's drilled-pad pieces with their table; every
+        stage reads them like the outline (region_cells, the annealers' legality term, the
+        legalizers, the CP-SAT boxes, the exact check). A board without such copper gets no tables
+        and no pieces: nothing else changes."""
+        self.inner_copper = inner_copper(board)
+        self.thru_tabs, self.thru_ok, self.thru_cover, self.thru_key = [], [], [], {}
+        self.__dict__.pop("_region_both", None)
+        if not self.inner_copper:
+            return
+        g = self.g
+        nets = {n for _, n in self.inner_copper if n}
+
+        def table(key):
+            if key not in self.thru_key:
+                ok = self.inside.copy()
+                gs = [gm for gm, n in self.inner_copper if not (key and n == key)]
+                u = shapely.union_all(gs).buffer(self.clr_max / 2) if gs else None
+                for (x0, y0, x1, y1) in (geom_cover_rects(u, g) if u is not None and not u.is_empty else ()):
+                    i0 = max(0, math.floor((x0 - self.ox) / g + EPS))
+                    i1 = min(self.ncx, math.ceil((x1 - self.ox) / g - EPS))
+                    j0 = max(0, math.floor((y0 - self.oy) / g + EPS))
+                    j1 = min(self.ncy, math.ceil((y1 - self.oy) / g - EPS))
+                    if i0 < i1 and j0 < j1:
+                        ok[i0:i1, j0:j1] = False
+                self.thru_key[key] = len(self.thru_tabs)
+                self.thru_tabs.append(sat(~ok))
+                self.thru_ok.append(ok)
+                self.thru_cover.append(cover_rects(ok, max_rects=16))
+            return self.thru_key[key]
+
+        table("")                       # net-less: every inner graphic (fan-out via sites, pads without a net)
+        for p in self.parts:
+            pieces = p._lib.get("thru") or []
+            if not p.movable or not pieces:
+                continue
+            by_t = {}
+            for rect, net in pieces:
+                by_t.setdefault(table(net if net in nets else ""), []).append(rect)
+            lib = [(r, t) for t, rs in sorted(by_t.items()) for r in _cluster_rects(rs, max_n=4)]
+            for r in p.rots:
+                r.thru = tuple((rot_rect(x, r.rot, p.s), t) for x, t in lib)
+                r.g_thru = r.g_thru_base = tuple(to_grid(x, g) + (t,) for x, t in r.thru)
+            # interchangeable only with parts whose drilled pads read the same tables (swaps)
+            p.shape_key = p._key_base = tuple(p.shape_key[:5]) + (("thru", tuple(t for _, t in lib)),)
+
+    def thru_sat_in_outline(self, i):
+        """SAT of the cells outside the outline or forbidden by any of part i's drilled-pad tables
+        (kernels that test every board rect against one table: conservative, its board rects then
+        also stay off the inner copper)."""
+        ts = tuple(sorted({rect[4] for r in self.parts[i].rots for rect in r.g_thru}))
+        cache = self.__dict__.setdefault("_region_both", {})
+        if ts not in cache:
+            ok = self.inside.copy()
+            for t in ts:
+                ok &= self.thru_ok[t]
+            cache[ts] = sat(~ok)
+        return cache[ts]
+
     def _add_obstacle(self, side, rect, why):
         g = self.g
         gi = (math.floor((rect[0] - self.ox) / g + EPS), math.ceil((rect[2] - self.ox) / g - EPS),
@@ -1421,10 +1503,10 @@ class Problem:
                 r.kin_mm = rot_rect(lib, r.rot, p.s)
                 r.g_kin = to_grid(r.kin_mm, g)
             # interchangeable only with parts of the same keep-in (swaps: crossings, the annealers)
-            p.shape_key = tuple(p.shape_key[:5]) + (("kin", t),)
+            p.shape_key = getattr(p, "_key_base", tuple(p.shape_key[:5])) + (("kin", t),)
         for p in self.parts:
             if p.i not in self.kin and len(p.shape_key) > 5:
-                p.shape_key = tuple(p.shape_key[:5])
+                p.shape_key = getattr(p, "_key_base", tuple(p.shape_key[:5]))
         return sorted(self.kin)
 
     def kin_of(self, i):
@@ -1442,12 +1524,21 @@ class Problem:
         return cache[t]
 
     def region_cells(self, i, X, Y, k):
-        """Grid cells of part i's courtyard box at origin (X, Y), rotation k, outside its keep-in (0 without one)."""
+        """Grid cells of part i at origin (X, Y), rotation k, outside its regions: its courtyard box outside
+        its keep-in, its drilled pads and via sites on other nets' inner copper (0 without either)."""
+        r = self.parts[i].rots[k]
+        n = 0
+        for (a, b, c, d, t) in r.g_thru:
+            n += sat_query(self.thru_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
         t = getattr(self, "kin", {}).get(i)
         if t is None:
-            return 0
-        a, b, c, d = self.parts[i].rots[k].g_kin
-        return sat_query(self.kin_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
+            return n
+        a, b, c, d = r.g_kin
+        return n + sat_query(self.kin_tabs[t], X + a, X + b, Y + c, Y + d, self.ncx, self.ncy)
+
+    def has_region(self, i):
+        """Part i has a region besides the outline: a hard keep-in or drilled pads near inner copper."""
+        return getattr(self, "kin", {}).get(i) is not None or any(r.g_thru for r in self.parts[i].rots)
 
     def part_outside(self, i, X, Y, k):
         """Cells of part i (origin X, Y, rotation k) outside the outline plus outside its keep-in."""
