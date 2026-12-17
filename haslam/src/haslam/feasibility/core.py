@@ -458,6 +458,97 @@ def density_findings(br, board, movable):
     return out
 
 
+def _via_class_owner(board, cname):
+    """The net class whose via sizes a (possibly composite, 'HS,Default') class takes: the first that sets them."""
+    for p in cname.split(","):
+        c = (board.rules.netclasses or {}).get(p)
+        if c is not None and c.via_diameter is not None:
+            return p
+    return cname.split(",")[0]
+
+
+def via_findings(br, board):
+    """Check 2b (rules): each net class's via, the one haslam's routers lay for its nets, against the board's own
+    via rules (hole size, annular ring, via diameter, as KiCad resolves them for a via of that class). A class via
+    the rules refuse makes every via of its nets a DRC error, so a net that must change layer cannot be routed
+    legally with it: the smallest legal via (from the same rules) is the proposed class via."""
+    if br.nlay < 2:
+        return []
+    pads = {}
+    for fp in board.footprints:
+        for pad in fp.pads:
+            if pad.net:
+                pads[pad.net] = pads.get(pad.net, 0) + 1
+    groups = {}     # one rule query per distinct via item (per net only where custom rules may name nets)
+    for net, n in sorted(pads.items()):
+        if n >= 2:
+            it = br.via_item(net)
+            groups.setdefault((br.netclass(net), br._key(it)), []).append(net)
+    checks = dict(hole_size="drill_out_of_range", annular_width="annular_width", via_diameter="via_diameter")
+    out, seen = [], set()
+    for (cname, _), nets in sorted(groups.items(), key=lambda kv: kv[0][0]):
+        nc = (board.rules.netclasses or {}).get(cname)
+        D, d = (nc.via_diameter, nc.via_drill) if nc is not None else (None, None)
+        if not D or not d:
+            continue
+        it = br.via_item(nets[0])
+        dmin = min(c.min or 0.0 for c in br._eval("hole_size", it))
+        Dmin = min(c.min or 0.0 for c in br._eval("via_diameter", it))
+        amin = min(c.min or 0.0 for c in br._eval("annular_width", it, None, br.copper[0]))
+        bad = []
+        if d < dmin - TOL:
+            bad.append(("hole_size", f"drill {d:.3f} mm < the minimum hole {dmin:.3f} mm"))
+        if d >= D - TOL:
+            bad.append(("annular_width", f"drill {d:.3f} mm is not smaller than the pad {D:.3f} mm"))
+        elif (D - d) / 2 < amin - TOL:
+            bad.append(("annular_width", f"annular ring {(D - d) / 2:.3f} mm < the minimum {amin:.3f} mm"))
+        if D < Dmin - TOL:
+            bad.append(("via_diameter", f"diameter {D:.3f} mm < the minimum {Dmin:.3f} mm"))
+        if not bad or (cname, D, d, tuple(b[1] for b in bad)) in seen:
+            continue
+        seen.add((cname, D, d, tuple(b[1] for b in bad)))
+        counted = [k for k, _ in bad if br.counted(checks[k])]
+        LD, Ld, src = br.via_min(nets[0])
+        owner = _via_class_owner(board, cname)
+        relax = [_relax(br, "netclass_via", [LD, Ld], "via", scope=f"netclass:{owner}", clears=True,
+                        note=f"the smallest via the board's rules allow ({src}); the board's minimums stay",
+                        kicad=f"Board Setup > Net Classes > {owner}: via size {LD} / via hole {Ld}")]
+        if d < D - TOL:
+            relax.append(_relax(br, "via", [D, d], "via", scope=f"netclass:{owner}",
+                                clears=not any(not r.implicit for r in br.rb.rules) or None,
+                                note="keep the class via; lower the board's minimum via diameter, hole and annular "
+                                     "ring to it (the fab label says whether it is built)",
+                                kicad="Board Setup > Constraints: minimum via diameter, through hole, annular width"))
+        sev = "block" if counted else "info"
+        out.append(finding(
+            "netclass_via_illegal", sev, "manufacturing",
+            f"Net class {cname}'s via ({D:.3f} / {d:.3f} mm), the via the routers lay for its {len(nets)} net(s), "
+            f"breaks the board's own rules: {'; '.join(b[1] for b in bad)}. Every via of these nets is a DRC error"
+            + ("." if counted else " the project does not count (its severity is below error).")
+            + f" The smallest legal via is {LD:.3f} / {Ld:.3f} mm.",
+            [f"netclass:{cname}"] + nets[:MAX_OBJECTS - 1],
+            dict(netclass=cname, via=[D, d], min_hole=round(dmin, 4), min_annular=round(amin, 4),
+                 min_via_diameter=round(Dmin, 4), smallest_legal_via=[LD, Ld], smallest_legal_source=src,
+                 nets=len(nets), violates=[k for k, _ in bad],
+                 severities={checks[k]: br.severities.get(checks[k], "error") for k, _ in bad}),
+            relax, fix="set the class via to the smallest legal via (or a larger one), or lower the board's via "
+                       "minimums to the class via if the fab builds it; then check again"))
+    for D, d in getattr(board.rules, "via_sizes", None) or []:
+        # Board Setup's predefined via sizes: offered to whoever edits the board, not laid by haslam's routers
+        it = br.via_item("")
+        dmin = min(c.min or 0.0 for c in br._eval("hole_size", it))
+        amin = min(c.min or 0.0 for c in br._eval("annular_width", it, None, br.copper[0]))
+        Dmin = min(c.min or 0.0 for c in br._eval("via_diameter", it))
+        if d < dmin - TOL or d >= D - TOL or (D - d) / 2 < amin - TOL or D < Dmin - TOL:
+            out.append(finding(
+                "predefined_via_illegal", "info", "manufacturing",
+                f"Board Setup's predefined via {D:.3f} / {d:.3f} mm breaks the board's via rules (minimum hole "
+                f"{dmin:.3f}, annular ring {amin:.3f}, diameter {Dmin:.3f} mm); haslam's routers do not lay it.",
+                [], dict(via=[D, d], min_hole=round(dmin, 4), min_annular=round(amin, 4),
+                         min_via_diameter=round(Dmin, 4)), needs_decision=False))
+    return out
+
+
 def _net_scope(board):
     """({footprint index: nets with copper outside it}, nets with a zone)."""
     where = {}
@@ -524,6 +615,7 @@ def check(board_path, reference=None, fab=None, movable="unlocked", board=None, 
     if g:
         rep["findings"] += g[0]
         rep["grids"] = g[1]
+    rep["findings"] += timed("vias", via_findings, br, board) or []
     rep["findings"] += timed("density", density_findings, br, board, mov) or []
     if reference:
         rb = K.load(reference)

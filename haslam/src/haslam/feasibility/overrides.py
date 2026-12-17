@@ -21,6 +21,8 @@ Rules applied to the copy (`scope` "all", the default, or "netclass:NAME"):
   minimum track width too;
 - via: [diameter, drill]: net-class vias above it lowered to it, the board minimums (via diameter, hole, annular
   ring) too;
+- netclass_via: [diameter, drill]: the net class's via set to it (raised or lowered: a class via the board's own
+  rules refuse, feasibility finding netclass_via_illegal), the board minimums unchanged;
 - microvia: [diameter, drill]: net-class and board microvia sizes;
 - hole_clearance, hole_to_hole: the board minimums;
 - dru: a custom rule appended to the .kicad_dru (checked with haslam.board.dru_check when KiCad's grammar is known);
@@ -40,7 +42,7 @@ from pathlib import Path
 
 from .core import OVERRIDES
 
-APPLIED = ("clearance", "track_width", "via", "microvia", "hole_clearance", "hole_to_hole", "dru")
+APPLIED = ("clearance", "track_width", "via", "netclass_via", "microvia", "hole_clearance", "hole_to_hole", "dru")
 RECORDED = ("stackup", "note")
 
 
@@ -90,6 +92,15 @@ def change(pro, dru_lines, ch):
         for c in _classes(pro, scope):
             _lower(c, "track_width", v, log)
         _floor(rules, "min_track_width", v, log)
+    elif r == "netclass_via":
+        D, d = (float(x) for x in ch["value"])
+        if not d < D:
+            raise ValueError("a via's drill must be smaller than its diameter")
+        for c in _classes(pro, scope):
+            for key, v in (("via_diameter", D), ("via_drill", d)):
+                if c.get(key) != v:
+                    log.append([f"{c.get('name')}.{key}", c.get(key), v])
+                    c[key] = v
     elif r in ("via", "microvia"):
         D, d = (float(x) for x in ch["value"])
         pre = "microvia_" if r == "microvia" else "via_"

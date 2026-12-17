@@ -267,3 +267,52 @@ def test_rule_change_on_a_board_without_a_project_writes_one(tmp_path):
     assert pro["net_settings"]["classes"][0]["clearance"] == 0.15
     assert any("no .kicad_pro" in n for n in res["record"]["notes"])
     assert not check(res["board"], movable="none")["blocked"]
+
+
+def _two_nets(tmp_path, pro, name="v"):
+    (tmp_path / name).mkdir()
+    b = write_board(tmp_path / name / "board.kicad_pcb", [
+        ("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect"), ("2", 3, 0, 1, 1, "B", "rect")]),
+        ("R2", 30, 30, True, [("1", 0, 0, 1, 1, "A", "rect"), ("2", 3, 0, 1, 1, "B", "rect")])], pro=pro)
+    return b
+
+
+def test_a_net_class_via_the_board_rules_refuse_blocks_with_the_smallest_legal_via(tmp_path):
+    # the class lays 0.25 / 0.15 mm vias; the board asks a 0.3 mm hole and a 0.1 mm ring: every via is an error
+    b = _two_nets(tmp_path, _pro(via=(0.25, 0.15), min_via=0.25, min_drill=0.3))
+    rep = check(b, movable="none")
+    f = next(f for f in rep["findings"] if f["code"] == "netclass_via_illegal")
+    assert rep["blocked"] and f["severity"] == "block" and f["proof"]
+    assert set(f["evidence"]["violates"]) == {"hole_size", "annular_width"}
+    assert f["evidence"]["smallest_legal_via"] == [0.5, 0.3]     # 0.3 hole + 2 x 0.1 ring, from the rules
+    r = {x["rule"]: x for x in f["relaxations"]}
+    assert r["netclass_via"]["value"] == [0.5, 0.3] and r["netclass_via"]["scope"] == "netclass:Default"
+    assert r["via"]["value"] == [0.25, 0.15]                      # or admit the class via, at its fab class
+    res = apply(b, {"changes": [{"rule": "netclass_via", "value": [0.5, 0.3], "scope": "netclass:Default"}]},
+                tmp_path / "fixed")
+    assert res["record"]["changes"][0]["edits"] == [["Default.via_diameter", 0.25, 0.5], ["Default.via_drill", 0.15, 0.3]]
+    assert not any(f["code"] == "netclass_via_illegal" for f in check(res["board"], movable="none")["findings"])
+
+
+def test_a_legal_class_via_or_an_uncounted_check_does_not_block(tmp_path):
+    assert not check(_two_nets(tmp_path, _pro(via=(0.6, 0.3))), movable="none")["findings"]
+    rep = check(_two_nets(tmp_path, _pro(via=(0.25, 0.15), min_via=0.25, min_drill=0.3,
+                                          severities=dict(drill_out_of_range="warning", annular_width="ignore")),
+                          name="w"), movable="none")
+    f = next(f for f in rep["findings"] if f["code"] == "netclass_via_illegal")
+    assert f["severity"] == "info" and not rep["blocked"]
+
+
+def test_a_drill_not_inside_its_pad_is_an_illegal_class_via(tmp_path):
+    rep = check(_two_nets(tmp_path, _pro(via=(0.3, 0.3), min_via=0.2, min_drill=0.2)), movable="none")
+    f = next(f for f in rep["findings"] if f["code"] == "netclass_via_illegal")
+    assert "annular_width" in f["evidence"]["violates"] and f["evidence"]["smallest_legal_via"] == [0.4, 0.2]
+    assert [x["rule"] for x in f["relaxations"]] == ["netclass_via"]
+
+
+def test_an_illegal_predefined_via_is_only_reported(tmp_path):
+    pro = _pro()
+    pro["board"]["design_settings"]["via_dimensions"] = [{"diameter": 0.4, "drill": 0.2}]
+    rep = check(_two_nets(tmp_path, pro), movable="none")
+    f = next(f for f in rep["findings"] if f["code"] == "predefined_via_illegal")
+    assert f["severity"] == "info" and not rep["blocked"] and f["evidence"]["via"] == [0.4, 0.2]
