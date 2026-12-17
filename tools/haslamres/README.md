@@ -114,7 +114,7 @@ cost watchdog; without it there is no cap.
 - **Estimate.** Method-runs to make (boards × methods × attempts at `create`; the runs still missing at `submit`; the
   human reference not counted) times each board's price (`board_pricer`, the one pricing of the guard and
   `--skip-over-cap`), CPU-h per method-run, the first that exists:
-  1. the stored control's own runs of the same base recipe (a sprint: `cost_from` in `experiment.json`);
+  1. the control's own stored runs (a sprint: `cost_from` in `experiment.json`; exists once a sprint on the same main ran it);
   2. the board's mean in `index.sqlite` (`suites.history`: runs an experiment asked for, corpus sweeps left out; it
      mixes methods, so a restart-wrapped haslam method costs several times the estimate);
   3. killed jobs (`boards/<id>/incomplete/`, never in the history): the longest killed attempt's CPU, else its wall
@@ -131,24 +131,28 @@ cost watchdog; without it there is no cap.
   changes it. An experiment created before the tiers counts as `sprint` when it is submitted again. Nothing checks that
   a ladder experiment passed sprint first; the guard says so.
 - **Overrides.** Raising the tier (`--tier ladder|canary` at `create` or `submit`) goes to `overrides` in
-  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-tag "REASON"` to `change.off_tag`. A reason must not be blank. The report
-  header lists them all, with the tier, the cap and the arm's diffstat over the tag.
+  `experiment.json` (what, session, time); `--allow-over-cap "REASON"` (`create`, `sprint`) goes to `over_cap` (reason, boards), `--allow-off-main "REASON"` to `change.off_main`. A reason must not be blank. The report
+  header lists them all, with the tier, the cap and the arm's diffstat over main.
 - **`sprint NAME --base bridge|staged --commit SHA [--set K=V ...] [--arm NAME:K=V,K=V ...] [--suite S]`** is the one-command path
-  ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; registers the arm as the stored
-  control's recipe of that base (`--control`, default `control-w48`) with `haslam` at SHA and the settings appended, the
-  harness and evaluators at the control's tag; creates the experiment on the two sprint suites with the control's
-  seeds and `--reuse-runs`, so only the new arm runs; submits at haslamq priority 5 (`exp submit --prio`); prints the
+  ([procedure](../../bench/suites/README.md)). It needs `experiments/NAME/PLAN.md`; fetches origin/main and
+  registers main's control of that base (`SPRINT_BASES`: haslam and harness at main, the Freerouting fork
+  `bench/freerouting.ref` names there; recorded as `control` with `main` and `fork`), and the arm as that recipe with
+  `haslam` and harness at SHA, the fork SHA pins (or `--fork`) and the settings appended; creates the experiment
+  (harness and evaluators at main) on the two sprint suites, seeds 0-1, with `--reuse-runs`; submits at haslamq priority 5 (`exp submit --prio`); prints the
   verdict command. With `--reuse-runs`, `exp create` estimates only the runs still to make.
   - `--suite S`: one suite, a file in `bench/suites/` or `bench/suites/mech/` (recorded as `suite`). Default: both
     sprint suites.
   - `--arm NAME:K=V,...` (repeatable): several treatment arms in one campaign; `--set` applies to all of them.
-  - Boards of the suite with no stored control run on the seeds used get the control run in the same campaign; they are
-    listed as `control_fill` and in `experiments/<control>/control-fill.jsonl`, and later sprints reuse those runs.
+  - Stored control runs are reused only when their method is the control's (one id: same haslam and harness commit,
+    fork build, recipe, KiCad), i.e. from an earlier sprint on the same main. Boards without them get the control run
+    in the same campaign; they are listed as `control_fill`, and later sprints on that main reuse those runs.
+  - `--control-method ID`: a stored command method whose recipe, run at main (haslam, numba cache, fork), is the control
+    instead of main's `--base` recipe (the BGA baseline, [procedure](../../bench/suites/README.md)).
   - `--skip-over-cap` leaves out the boards over the per-board limit or unpriced (`skipped_over_cap`). `--allow-over-cap
     "REASON"` keeps them because the question needs them; reason and boards go to `over_cap`. Without either, the guard refuses.
-  - `--commit` must have the control's tag as an ancestor (`git merge-base --is-ancestor`): an arm on a later main
-    would count every change since the tag as its own. `--allow-off-tag "REASON"` runs it anyway, recorded. Either way
-    `change` records `git diff --shortstat TAG COMMIT`, how big the one change is.
+  - `--commit` must have origin/main (as fetched now) as an ancestor (`git merge-base --is-ancestor`): an arm missing
+    some of main would count those changes as its own; merge origin/main into the branch. `--allow-off-main "REASON"`
+    runs it anyway, recorded. Either way `change` records `git diff --shortstat MAIN COMMIT`, how big the one change is.
   - The cost watchdog runs when someone runs `exp report` or `exp watchdog`; `haslamres exp install-timer NAME` runs the
     report hourly (submit prints it). It cancels queued jobs only; running ones finish.
   - `--attempts N`: seeds 0..N-1 only. `--smoke N`: queue N cheap boards (one needing the control if any does); the
@@ -252,7 +256,7 @@ A suite picked by a broad tag can barely contain the situation a change acts on:
 prepared route input (no routing; about a second per board), so the suite is chosen by measurement:
 
 ```bash
-PY=<the tag's haslam venv python>; export PYTHONPATH=haslam/src; source ~/.cache/haslambench/env.sh
+PY=<main's haslam venv python>; export PYTHONPATH=haslam/src; source ~/.cache/haslambench/env.sh
 $PY tools/haslamres/mechscreen.py --list
 $PY tools/haslamres/mechscreen.py --screen thermal-ring --screen netrules --boards @ids.txt \
     --out screen.jsonl --info-cache DIR            # resumable; DIR keeps KiCad's export for later screens
@@ -263,9 +267,9 @@ $PY tools/haslamres/mechscreen.py --top screen.jsonl --screen thermal-ring -n 40
   board. One line per board and screen: `{board, screen, count, examples, source, s, ...}`; `count` 0 means
   the change cannot act there.
 - A screen is a function of the board (`ctx.info`: KiCad's export without probes; `ctx.dru`: the custom rules)
-  registered with `@screen(name, doc)`. To compare the tag's code with a candidate commit, load the
+  registered with `@screen(name, doc)`. To compare main's code with a candidate commit, load the
   candidate's module with `variant_module(commit, path, name)`: it is read from git, never put on the path.
-- Screens: `thermal-ring` (other nets' pads that the tag's thermal-spoke corridors cover by 10 % or more and
+- Screens: `thermal-ring` (other nets' pads that main's thermal-spoke corridors cover by 10 % or more and
   gfix-thermal-ring 3eb6a72f's do not), `netrules` (pad pairs near enough that a net-conditioned `.kicad_dru`
   clearance rule, evaluated with gfix-place-netrules' `haslam.board.dru_cond`, is stricter than their net classes).
 - Pick the suite from the boards with the highest counts that fit the tier, and say in the plan how many

@@ -13,16 +13,14 @@ Suites, their sizes, cost and tier: [TABLE](TABLE.md) (generated), `suites.json`
 
 ```bash
 K="python3 tools/haslamres/haslamres.py"
-# sprint on a mechanism: the suite named in the experiment's PLAN.md, the control arm side by side
-$K exp create bga-escape-x --method CONTROL --method NEW --boards @bench/suites/mech/bga.txt \
-   --harness baseline/2026-w48 --haslam baseline/2026-w48 --description "mechanism: bga; ..."
-$K exp submit bga-escape-x && haslamq prio 5 --owner exp-bga-escape-x
+# sprint on a mechanism: the suite named in the experiment's PLAN.md, main's control arm side by side
+$K sprint bga-escape-x --base bridge --commit SHA --suite mech/bga
 # a suite whose tier is "ladder" in TABLE.md (the mechanism exists only on costly boards): after a sprint result
 $K exp create bga-escape-x-325 ... --boards @bench/suites/mech/bga-balls-325plus.txt --tier ladder
 ```
 
-- One arm against the stored control: `$K sprint NAME --base bridge|staged --commit SHA --suite mech/NAME` ([procedure](../README.md)). There is no `--mechanism` option; with `exp create`, name the mechanism in the description and pass `--boards @bench/suites/mech/NAME.txt`.
-- Control runs: the `stored control` column of the table counts the suite's boards that are in a sprint suite. The weekly control (`control-w48`) is stored for those boards; on the others `haslamres sprint` runs the control in the same campaign and stores it.
+- One arm against main's control: `$K sprint NAME --base bridge|staged --commit SHA --suite mech/NAME` ([procedure](../README.md)). There is no `--mechanism` option; with `exp create`, name the mechanism in the description and pass `--boards @bench/suites/mech/NAME.txt`.
+- Control runs: the `stored control` column of the table counts the suite's boards that are in a sprint suite. Sprints on the same main share the control's runs (the method must match exactly); on boards without them `haslamres sprint` runs the control in the same campaign and stores it.
 - Two mechanisms at once: intersect the lists (`comm -12 <(sort a.txt) <(sort b.txt)`), or write a new expression in `MECHANISMS` and rebuild.
 
 ## Hand-made suites
