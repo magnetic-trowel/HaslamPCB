@@ -3042,9 +3042,12 @@ def plan(design, prev=None, rounds=16, seed=0, fresh=False):
 
     Warm start (`prev` a plan made by this module, `fresh` False): every band whose net still needs the same
     connections is carried over from `prev`: its route (side of each obstacle, layer, vias, order in each gap)
-    rides with the bodies and is threaded through the new mesh. Only bands that no longer thread (dirty), and
-    bands whose crossings or overflow got worse than in `prev`, are searched again, against the kept ones. Same
-    poses give the same plan."""
+    rides with the bodies and is threaded through the new mesh. Only bands that no longer thread (dirty), bands
+    whose crossings or overflow got worse than in `prev` (checked again after the searches), and bands in a
+    conflict (carried or new, which the repair works off a few per round) are searched again, against the kept
+    ones; a band kept on its carried route does not end worse than it carried. Why each band was searched:
+    summary()['searched']; the kept ones against what they carried: summary()['carried']. Same poses give the same
+    plan."""
     mem = None if fresh or prev is None else getattr(prev, "memory", None)
     round_limit = rounds
     upd = getattr(design, "ground_update", None)        # ground hook: prices and keep-outs at these poses
