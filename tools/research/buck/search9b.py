@@ -20,7 +20,7 @@ AXES = ('loss_W','filtered_V','partial_USD','land_mm2','divider_span_V')
 SCENARIOS = [('nominal',Corner(),1),('slow',HIGH,0),('fast',LOW,2)]
 
 
-def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate):
+def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate,scenarios=SCENARIOS):
     a = auxiliary(d,parts)
     clock = CLOCKS[d.stage,d.clock]
     network = (Compensation(divider_scale=d.scale) if d.integrated else
@@ -31,16 +31,16 @@ def evaluate(d,parts,boundaries,n=512,reference=True,*,point_solver=simulate):
     if a['enable_V'][0]<1.28 or a['enable_V'][1]>4 or a.get('boot_sag_V',0)>.5:
         failures.add('auxiliary voltage')
     cases = []
-    if not boundaries:
-        raise ValueError('no geometry evidence')
+    if not boundaries or not scenarios:
+        raise ValueError('no geometry evidence or scenarios')
     for b in boundaries:
         if sorted(p['vin'] for p in b['points'])!=[11,13,15]:
             raise ValueError('missing line')
-        for scenario,c,index in SCENARIOS:
+        for scenario,c,index in scenarios:
             if d.choke=='562':
                 c = alternate(c)
             elif d.choke=='222':
-                c = replace(c,nominal_uH=2.2,dcr=.015 if scenario=='slow' else .0135)
+                c = replace(c,nominal_uH=2.2,dcr=.015 if c.dcr==HIGH.dcr else .0135)
             fs = clock[index]*1e3
             if not d.integrated and fs!=c.fs:
                 raise ValueError('oscillator mismatch')

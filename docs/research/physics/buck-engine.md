@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** [M10 adaptive current mesh](#m10-adaptive-current-mesh) compares geometry-driven field refinement across five routing families. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M11 robust optimization](#m11-robust-optimization) screens operating corners and fabrication tolerances in the submodule. Ripple remains a tradeoff. Track qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -1793,9 +1793,62 @@ python checkamr10.py RUN
 python -m unittest test_amr10
 ```
 
-## M11–M12. Autonomous design
+## M11. Robust optimization
 
-M11 optimizes for manufacturing, tolerances and operating corners. M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
+**First control.** The [224 candidate ledger](buck-m11.csv) reuses the 36 M10 joint search boards with six R4/C10 options each and eight integrated boards from four M10 placement pairs. Each SHA identifies the base board. The circuit key identifies the simulated population. The same lands and routes serve all six compensation networks. This is a finite reoptimization of existing layouts. It cannot recover designs rejected during earlier synthesis.
+
+**Operating envelope.** [Sweep](../../../tools/research/buck/corners11.py) the original 5 W load at 11, 13 and 15 V across three inherited temperature profiles. Each has a nominal case plus 32 combinations. Driver columns identify the profile, line voltage and five endpoint bits in order.
+
+| Variable | 0 | 1 |
+| --- | --- | --- |
+| Clock, discrete / integrated in kHz | 400 / 450 | 600 / 550 |
+| Inductance multiplier | 0.8 | 1.2 |
+| Input capacitor multiplier | 0.9 | 1.1 |
+| Output capacitor multiplier | 0.8 | 1.2 |
+| Remaining M8c parameters including DCR, temperature coefficient and switching losses | LOW | HIGH |
+
+Take each metric's adverse extreme separately. Driver combinations can differ. The paired control uses nominal, 00001 and 11110. Nominal here still sweeps line and temperature. The 297 cases per candidate are sampled bounds. Intermediate resonances, independent variation within the remaining card, component mismatches, load transients and actual layout temperatures remain open. The model gives no yield probability.
+
+**Selection.** [Generic ranking](../../../tools/research/buck/robust11.py) accepts candidate metrics, min/max directions, explicit bounds and modeled violations. Keep missing data separate and retain equal vectors. The [study](../../../tools/research/buck/study11.py) accepts an optional JSON profile. For example, this selects three objectives without adding performance limits.
+
+```json
+{"objectives":{"loss_W":"min","ripple_V":"min","headroom_A":"max"}}
+```
+
+Use optional minimum and maximum maps on the recorded aggregate values. For example, constrain divider_low_V from below and divider_high_V from above. Selecting phase_deg leaves integrated candidates unscored because internal compensation is unknown. The loop view covers discrete designs only. Review warnings and model limits in the individual run files. All 224 passed the existing electrical screens. The smallest modeled current headroom was 62.8 mA.
+
+**Fabrication.** [Process model](../../../tools/research/buck/process11.py) measures straight round-ended tracks, rectangular SMD lands, through vias and saved zone fills on these checked boards. The optional variation map accepts nonnegative radial deviations in mm named etch, registration, drill_radius, edge_error and thickness_error. The optional requirements map specifies minima for width, space, ring, drill, edge, hole_space and hole_to_pad and a maximum for aspect. For example, two opposing copper edges consume twice the etch allowance. Track width excludes pour necks. Aspect uses modeled stack thickness and minimum drill diameter. Refill and run KiCad checks before extraction. The study records limiting feature IDs and signed slack. With no profile the ledger shows nominal geometry and assumes no vendor rules.
+
+All boards have 0.20 mm minimum track width and different-net clearance and 0.15 mm nominal via rings. Every board lacks paste apertures on 42–97 SMD lands. The archived catalog reports 10–22 unselected parts, two or three shortage lines and one unknown stock line per candidate. Partial USD excludes unselected parts. These are historical sourcing inputs. Every row remains unreleased.
+
+**Independent numerical audit.** [Exhaustive comparison](../../../tools/research/buck/check11.py) evaluated 66,528 cases per path. Both use the M10 1.5 mm field setting and 128 harmonics. The fast path uses fundamental cycles, cached exact harmonic grids and shared switching solutions across compensation options. The reference uses dense QR and fresh reference circuit solves. Both share geometry, excitations and component assumptions. The paired reference reproduced all eight archived discrete metrics exactly. Expanding the corners increased worst loss by up to 133.86 mW and filtered ripple by 10.56 mV and lowered minimum phase by up to 2.01 degrees.
+
+| Objectives | Reference candidates | Boards | Fast missing / extra | Missed by paired | Missed by nominal |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss and 20 MHz ripple | 68 | 13 | 0 / 0 | 1 | 20 |
+| Same plus partial cost, current headroom, edge and hole spacing | 128 | 28 | 0 / 0 | 0 | 6 |
+| Loss, filtered ripple, phase and gain margins | 57 | 29 | 0 / 0 | 6 | 13 |
+
+Maximum differences were 2.0e-15 W loss, 5.36e-14 V filtered ripple and 3.56e-14 degrees phase. Every pairwise direction including ties agreed across six common axes and three discrete loop axes. These differences measure numerical reuse on a shared model. Hardware accuracy and mesh convergence require separate evidence.
+
+Alternating serial order on p00-0, p16-1, i00-000-0 and i00-003-1 took 7.94 s fast versus 46.65 s reference (5.87×), including extraction and excluding board generation, KiCad inspection and file I/O outside the solver. Summed worker times for the entire population were 125.3 and 1217.4 s under different concurrent loads. Geometry measurement took 6.60 s and three rankings together took 0.73 s on that run.
+
+**Replay.** Use single-threaded BLAS and the M10 study10p pilot directory JOINT and evolve10 control directory RUN. Pass a profile path after RUN to study11.py for a custom view. Use a fresh output directory for each change to the electrical inputs.
+
+```text
+python corners11.py OUT JOINT RUN
+python corners11.py OUT JOINT RUN --reference
+python study11.py OUT JOINT RUN
+python check11.py OUT JOINT RUN
+python corners11.py TIMING JOINT RUN --serial
+python -m unittest test_m11
+```
+
+**M11 follow-up.** Feed robust selection into generation before narrowing component and placement pools. Add interior frequency searches, closed-loop load sweeps, measured independent tolerance cards and coupled thermal updates. Re-extract electrical effects of process changes. Validate pour necks, drill and plating conventions, mask, stencil and assembly against a specified fabricator and assembler. Resolve complete sourcing and rerun finalist convergence before release review.
+
+## M12. Autonomous design
+
+M12 translates a human brief into the engineering contract, requests missing inputs, and interprets independently checked results. The deterministic engine owns feasibility and optimization. Complete M8a hardware calibration and holdouts when measurements arrive.
 
 ## Adoption and experiment protocol
 
