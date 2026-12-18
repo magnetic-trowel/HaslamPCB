@@ -601,6 +601,57 @@ def find_run(bid, method_id, attempt=0, task_id=None):
     return hits[-1] if hits else (None, None)
 
 
+# ------------------------------------------------------------------ task identity: one source
+# A task's id is ident(task_recipe(...)). Every place that names a task (the job that prepares and stores it, the
+# experiment that looks for its runs, a re-score that scores the human on it) builds the recipe here and nowhere else:
+# two constructions drift (an experiment that left out the corpus's dru_fix looked for its runs under another id than
+# the job stored them under), and test_task_identity fails if a second one appears.
+TASK_MISMATCH_RC = 65  # the job prepared another task than its experiment counts: final, haslamq does not retry it
+
+
+def task_recipe(board_sha256, task_spec, row, override, kind, kicad):
+    """The recipe of a task: the board file (sha256 of the board.kicad_pcb prepared), the harness's TASK_SPEC, the task
+    kind, KiCad, the corpus row's rules repair (dru_fixes.py: another task) and the rule changes it runs under
+    (override_of: dict with the change set's sha256, or None: another task)."""
+    recipe = dict(board_sha256=board_sha256, task_spec=task_spec, kind=kind, kicad=kicad)
+    if (row or {}).get("dru_fix"):
+        recipe["dru_fix"] = row["dru_fix"]["sha256_after"] or "removed"
+    if override:
+        recipe["constraint_override"] = override["sha256"]
+    return recipe
+
+
+def task_id_of(board_sha256, task_spec, row, override, kind, kicad):
+    """The id of the task task_recipe describes."""
+    return ident(task_recipe(board_sha256, task_spec, row, override, kind, kicad))
+
+
+def recipe_diff(want, got, ignore=()):
+    """{field: (want, got)} of the fields two task recipes differ in."""
+    return {k: (want.get(k), got.get(k)) for k in sorted((set(want) | set(got)) - set(ignore)) if want.get(k) != got.get(k)}
+
+
+def task_mismatch(e, bid, phc, args):
+    """Why the task a job prepared with harness phc (task_recipe's arguments `args`) is not the task of that kind the
+    experiment e counts runs on, else None. A method run with an older harness prepares its tasks with that harness
+    (prep_harness): its task spec differs by design and its runs count through equal content (on_task), so then the
+    task spec is not compared; every other field must be the experiment's."""
+    kind = args[4]
+    want_args = _exp_task_args(e, bid, kind)
+    if want_args is None:
+        return None
+    want, got = task_recipe(*want_args), task_recipe(*args)
+    same_spec = harness_task_spec(phc) == harness_task_spec(e["harness"]["commit"])
+    diff = recipe_diff(want, got, ignore=() if same_spec else ("task_spec",))
+    if not diff:
+        return None
+    return (f"{bid}: task mismatch: the job prepared {kind} task {task_id_of(*args)} (harness {phc[:7]}) but experiment "
+            f"{e.get('name')} counts runs on task {task_id_of(*want_args)}, so no run of this job would count. Differing: "
+            + "; ".join(f"{k}: experiment {w!r}, prepared {g!r}" for k, (w, g) in diff.items())
+            + f". Experiment's recipe {json.dumps(want, sort_keys=True)}; prepared {json.dumps(got, sort_keys=True)}. "
+            f"Not retried (exit {TASK_MISMATCH_RC}): the same preparation gives the same task.")
+
+
 # ------------------------------------------------------------------ task content and aliases
 # A task id names a recipe (board file sha256, task spec, kind, KiCad), so a task spec bump gives every
 # board a new task id although most boards' prepared inputs do not change. Each prepared task also gets
@@ -1070,10 +1121,10 @@ def harness_task_spec(commit):
     return _TASK_SPECS[commit]
 
 
-def exp_task_id(e, bid, kind):
-    """The id of the task an experiment's harness prepares for a board and task kind, as _job_group
-    names it (the corpus board file's sha256, the harness's TASK_SPEC, the kind, KiCad); None when the
-    harness code or the board is not here, and then any task matches (as before task ids were checked)."""
+def _exp_task_args(e, bid, kind):
+    """task_recipe's arguments for the task an experiment's harness prepares for a board and task kind: the corpus board
+    file's sha256, the harness's TASK_SPEC, the corpus row, the experiment's rule changes on the board, the kind, the
+    experiment's KiCad; None when the harness code or the board is not here."""
     spec = harness_task_spec(e["harness"]["commit"])
     if bid not in _BOARD_SHAS:
         row = corpus_rows().get(bid)
@@ -1081,10 +1132,21 @@ def exp_task_id(e, bid, kind):
         _BOARD_SHAS[bid] = sha256_file(p) if p and p.exists() else None
     if spec is None or _BOARD_SHAS[bid] is None:
         return None
-    ov = override_of(e, bid)
-    # the same recipe task_recipe_of gives the job's preparation, or the job's runs never count as the experiment's
-    return ident(task_recipe_of(dict(pcb_sha256=_BOARD_SHAS[bid], task_spec=spec), dict(corpus_rows().get(bid) or {},
-                                constraint_override=ov), kind, e["kicad"]))
+    return (_BOARD_SHAS[bid], spec, corpus_rows().get(bid) or {}, override_of(e, bid), kind, e["kicad"])
+
+
+def exp_task_id(e, bid, kind):
+    """The id of the task an experiment's harness prepares for a board and task kind, as _job_group names it
+    (task_id_of); None when the harness code or the board is not here, and then any task matches (as before task ids
+    were checked)."""
+    args = _exp_task_args(e, bid, kind)
+    return task_id_of(*args) if args else None
+
+
+def exp_task_recipe(e, bid, kind):
+    """The recipe of the task exp_task_id names (None alike)."""
+    args = _exp_task_args(e, bid, kind)
+    return task_recipe(*args) if args else None
 
 
 def override_of(e, bid):
@@ -1681,10 +1743,9 @@ def cmd_job(a):
     _OVERRIDE.clear()
     if ov:
         # the board's rules as the experiment's change set says, written into the prepared task (_job_group; the
-        # original task stays for comparison: this is another task id, override_of / task_recipe_of); the change
-        # record goes into every run.json
+        # original task stays for comparison: this is another task id, task_recipe); the change record goes into
+        # every run.json
         _OVERRIDE.update(ov, haslam=haslam)
-        row = dict(row, constraint_override=ov)
         a._override = _OVERRIDE
     size = board_size_mb(row)
     env = dict(os.environ)
@@ -1731,7 +1792,7 @@ def cmd_job(a):
             break
         print(f"{bid}: harness {hc[:8]}: " + ", ".join(f"{m['name']}#{att}" for m, att in items), flush=True)
         made += _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, prep_harness(hc, harness),
-                           lost=lost)
+                           lost=lost, e=e if e and not a.repro else None)
     print(f"{bid}: {len(made)} run(s){' and incomplete (.j<job>)' if STOP else ''} written in {time.monotonic() - t0:.0f}s: "
           f"{', '.join(made) or '-'}", flush=True)
     if STOP:
@@ -1928,19 +1989,10 @@ def fill_old_contents(bid, tids, kicad, method_ids, ws, env, log, steps):
                 record_content(bid, tid, phc, task_content(task, kind))
 
 
-def task_recipe_of(record, row, kind, kicad):
-    """The recipe (hence the id) of the task a haslambench preparation (its task.json record) makes of a corpus row."""
-    task_recipe = dict(board_sha256=record.get("pcb_sha256"), task_spec=record.get("task_spec"), kind=kind, kicad=kicad)
-    if row.get("dru_fix"):  # rules file repaired in the corpus (dru_fixes.py): a different task
-        task_recipe["dru_fix"] = row["dru_fix"]["sha256_after"] or "removed"
-    if row.get("constraint_override"):  # the experiment's recorded rule changes (override_of): a different task
-        task_recipe["constraint_override"] = row["constraint_override"]["sha256"]
-    return task_recipe
-
-
-def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None, lost=None):
+def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size, phc=None, lost=None, e=None):
     """Prepare the board with harness phc, run `items` [(method, attempt)] with harness hc, store their runs; returns
-    the names written. Each (method id, attempt, why) of `items` that ends with no run is appended to `lost`."""
+    the names written. Each (method id, attempt, why) of `items` that ends with no run is appended to `lost`. With the
+    experiment `e`, a prepared task that is not the one e counts stops the job before anything runs (task_mismatch)."""
     phc = phc or hc  # the harness that prepares the tasks (prep_harness); hc runs and scores the methods
     lost = [] if lost is None else lost
     d, venv = _venv(hc)
@@ -1985,15 +2037,23 @@ def _job_group(bid, row, hc, haslam, items, human, ws, env, log, kicad, a, size,
         lost += [(m["id"], att, "prepare failed") for m, att in items]
         return []
     record = json.loads(tj.read_text())
+    args = {kind: (record.get("pcb_sha256"), record.get("task_spec"), row, _OVERRIDE or None, kind, kicad) for kind in kinds}
+    if e is not None:
+        bad = [m for m in (task_mismatch(e, bid, phc, args[kind]) for kind in kinds) if m]
+        if bad:
+            # deterministic: the same preparation gives the same task, so neither running the methods (their runs would
+            # be stored where the experiment never looks) nor a retry can help; haslamq does not retry this exit code
+            print("\n".join(bad), flush=True)
+            raise SystemExit(TASK_MISMATCH_RC)
     tids = {}  # one task per kind; the route task keeps the id it had before other kinds existed
     for kind in kinds:
-        task_recipe = task_recipe_of(record, row, kind, kicad)
-        tids[kind] = ident(task_recipe)
+        recipe = task_recipe(*args[kind])
+        tids[kind] = task_id_of(*args[kind])
         tdir = board_dir(bid) / "tasks" / tids[kind]
         if not (tdir / "task.json").exists():
             tmp = tdir.with_name(tdir.name + f".tmp{os.getpid()}")
             tmp.mkdir(parents=True, exist_ok=True)
-            write_json(tmp / "task.json", dict(schema=SCHEMA, id=tids[kind], recipe=task_recipe, prepared_by=phc, at=now(), record=record))
+            write_json(tmp / "task.json", dict(schema=SCHEMA, id=tids[kind], recipe=recipe, prepared_by=phc, at=now(), record=record))
             if (task / "reference" / "drc.json").exists():
                 gz(task / "reference" / "drc.json", tmp / "human-drc.json.gz")
             try:
@@ -3744,7 +3804,7 @@ def cmd_rescore_job(a):
         scored_on = None
         if tid is None:   # the human runs' group
             rec = read_json(task / "task.json") or {}
-            scored_on = ident(task_recipe_of(rec, dict(row, constraint_override=ov) if ov else row, "route", kicad_version()))
+            scored_on = task_id_of(rec.get("pcb_sha256"), rec.get("task_spec"), row, ov, "route", kicad_version())
             keep = []
             for d, r in items:
                 sha = ((task_meta(bid, r["task_id"]) or {}).get("recipe") or {}).get("board_sha256")
