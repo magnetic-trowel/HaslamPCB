@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VLS5045EX-100M",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % magnetically shielded wound-ferrite power inductor (VLS-EX series), 5.0 × 5.0 × 4.5 mm max, DCR 61 mOhm typ ±30 %, Isat 3.10 A (30 % below initial L), Itemp 2.50 A typ (40 °C self-heating rise), operating −40 to +105 °C including self-heating.",
+ "family": "VLS5045EX",
+ "variants": ["VLS5045EX-100M (1500 pcs per reel); series values 1.0 µH (1R0N) to 220 µH (221M) in the same table; -H suffixed parts (e.g. VLS5045EX-4R7M-H, 5.3 × 5 mm per JLC) are a different variant not covered by this catalogue"],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e0c1c102c51cec3d6e5da72df382ac4d.pdf?productCode=C404485",
+   "revision": "TDK catalogue \"Inductors for power circuits, Wound ferrite, VLS-EX series, VLS5045EX type\", 5 pages, page footer code 20230111 and file name inductor_commercial_power_vls5045ex_en.xml, PDF created 2023-01-12; LCSC mirror linked from the JLC listing (product.tdk.com answered HTTP 403 on 2026-12-18)",
+   "retrieved": "2026-12-18",
+   "sha256": "d944b3ed6e0775498588949ffbb05b6d5fb7db8667860552026f112630e39ec1"
+  },
+  {
+   "id": "jlc",
+   "kind": "web",
+   "url": "https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList",
+   "revision": "JLCPCB parts-library search API (POST keyword \"VLS5045EX\", page 1, 50 per page) JSON response; stockCount, componentLibraryType and preferredComponentFlag as served on 2026-12-18",
+   "retrieved": "2026-12-18",
+   "sha256": "09dc1475cbcd6583891099cc401c5fe376dff1892ee56cc5f89f5e7f9f7ea235"
+  }
+ ],
+ "package": {
+  "name": "VLS5045EX (5.0 × 5.0 mm wound ferrite, two bottom terminals)",
+  "body_mm": [5.0, 5.0, 4.5],
+  "pins": {
+   "1": "winding terminal (the top marking in the p. 4 drawing has a dot beside the inductance code, but the catalogue does not say what it marks; pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "lands_mm": [[1, -1.8, 0, 1.5, 4.0], [2, 1.8, 0, 1.5, 4.0]],
+  "src": "ds",
+  "loc": "p. 4 RECOMMENDED LAND PATTERN: two 1.5 mm wide × 4.0 mm pads with a 2.1 mm gap (centres 3.6 mm apart, computed); SHAPE & DIMENSIONS: 5.0 ±0.3 × 5.0 ±0.3 mm, height 4.5 mm max, terminals 1.3 ±0.2 mm wide with (2.4) mm between them, terminal length 3.9 ±0.2 mm"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10,
+   "cond": "100 kHz, 0 A DC; measured with Keysight 4194A (p. 1 Measurement equipment); tolerance ±20 %",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, L (μH) column"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "100 kHz",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Tolerance column"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "cond": "test signal level not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Measuring frequency (kHz) column"
+  },
+  "dcr_mohm": {
+   "min": 42.7,
+   "typ": 61,
+   "max": 79.3,
+   "cond": "table value typ. with ±30 % tolerance (column header \"DC resistance typ. (Ω)±30%\"); min and max computed from that tolerance; temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, DC resistance column (0.061 Ω)",
+   "method": "computed"
+  },
+  "isat_A": {
+   "max": 3.1,
+   "cond": "DC current at which L falls 30 % below its initial value (footnote \"Isat: When based on the inductance change rate (30% below the initial L value)\"); column header \"(A)max.\"; temperature not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Rated current Isat column; table footnote"
+  },
+  "isat_30pct_A": {
+   "max": 3.1,
+   "cond": "30 % below the initial L value; column header \"(A)max.\"",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Rated current Isat column"
+  },
+  "irms_A": {
+   "typ": 2.5,
+   "cond": "DC current for a 40 °C temperature increase by self-heating (footnote \"Itemp: ... temperature increase of 40°C by self heating\"); test board and ambient not stated",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Rated current Itemp (A) typ. column; table footnote"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.5,
+   "cond": "40 °C self-heating rise",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Itemp column"
+  },
+  "rated_current_A": {
+   "typ": 2.5,
+   "cond": "rated current = the smaller of Isat and Itemp (table footnote); here Itemp 2.50 A",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M; footnote \"* Rated current: smaller value of either Isat or Itemp.\"",
+   "method": "computed"
+  },
+  "temperature_max_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "operating temperature range, self-temperature rise included",
+   "src": "ds",
+   "loc": "p. 4 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Operating temperature range and footnote *"
+  },
+  "storage_temperature_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "after assembly (footnote **)",
+   "src": "ds",
+   "loc": "p. 4 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Storage temperature range"
+  },
+  "mass_g": {
+   "typ": 0.46,
+   "cond": "individual weight",
+   "src": "ds",
+   "loc": "p. 4 TEMPERATURE RANGE, INDIVIDUAL WEIGHT table, Individual weight"
+  },
+  "srf_MHz": {
+   "min": 20.2,
+   "cond": "not tabulated; lower bound from the L-f curve: the apparent inductance of the 100M curve is still rising steeply (3.4 times its 1 MHz value) where the plotted curve stops, so the self-resonant frequency lies above that frequency",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS, curve 100M (last plotted point)",
+   "method": "digitized",
+   "uncertainty": "±1.5 % in L and ±1.5 % in f: vector path from the PDF mapped log-linearly between the decade grid lines on both axes (113.2 pt per decade in x, 116.8 pt per decade in y); dense polyline (measured trace)"
+  },
+  "inductance_zero_current_figure_uH": {
+   "typ": 9.429,
+   "cond": "typical curve; temperature and test frequency not stated (measured with 4285A+42841A+42842C per p. 3)",
+   "src": "ds",
+   "loc": "p. 3 INDUCTANCE VS. DC BIAS CHARACTERISTICS, curve 100M at 0 A",
+   "method": "digitized",
+   "uncertainty": "±1 % in L and ±0.02 A in x at the plotted vertices: vector path from the PDF (pdftocairo SVG) mapped linearly between the 1 A grid lines (37.7 pt per A) and log-linearly between the decade grid lines (126.3 pt per decade); the vendor curve is a polyline through 5 points (0, 1, 2, 3 and 3.4 A), so values between the vertices are straight-line interpolation in the log plot, not data"
+  },
+  "inductance_100kHz_figure_uH": {
+   "typ": 9.49,
+   "cond": "typical curve, 0 A",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS, curve 100M at 0.1 MHz",
+   "method": "digitized",
+   "uncertainty": "±1.5 % in L and ±1.5 % in f: vector path from the PDF mapped log-linearly between the decade grid lines on both axes (113.2 pt per decade in x, 116.8 pt per decade in y); dense polyline (measured trace)"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [[0.0, 9.429], [0.999, 9.325], [1.999, 8.979], [2.998, 7.753], [3.397, 6.46]],
+   "cond": "DC bias, typical vendor curve; temperature and test frequency not stated",
+   "src": "ds",
+   "loc": "p. 3 INDUCTANCE VS. DC BIAS CHARACTERISTICS (log L axis), curve 100M",
+   "method": "digitized",
+   "uncertainty": "±1 % in L and ±0.02 A in x at the plotted vertices: vector path from the PDF (pdftocairo SVG) mapped linearly between the 1 A grid lines (37.7 pt per A) and log-linearly between the decade grid lines (126.3 pt per decade); the vendor curve is a polyline through 5 points (0, 1, 2, 3 and 3.4 A), so values between the vertices are straight-line interpolation in the log plot, not data",
+   "note": "0 A: 9.429 µH. 10/20/30 % below that at 2.40/3.06/3.35 A; at the table Isat (3.10 A, defined at 30 % drop) the curve is 21.3 % down, at Itemp (2.50 A) 11.3 %. Curve ends at 3.397 A, 6.46 µH."
+  },
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [[0.0, 0.0], [3.1, 0.3]],
+   "cond": "drop relative to the initial inductance; Isat column is \"(A)max.\"",
+   "src": "ds",
+   "loc": "p. 1 CHARACTERISTICS SPECIFICATION TABLE, row VLS5045EX-100M, Isat column; table footnote",
+   "method": "table"
+  },
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [[0.01, 9.607], [0.0133, 9.609], [0.0178, 9.621], [0.0237, 9.613], [0.0316, 9.602], [0.0422, 9.582], [0.0562, 9.558], [0.075, 9.527], [0.1, 9.491], [0.1334, 9.453], [0.1778, 9.408], [0.2371, 9.358], [0.3162, 9.299], [0.4217, 9.231], [0.5623, 9.157], [0.7499, 9.086], [1.0, 9.028], [1.334, 8.988], [1.778, 8.973], [2.371, 8.988], [3.162, 9.046], [4.217, 9.179], [5.623, 9.54], [7.499, 10.048], [10.0, 11.066], [13.335, 13.352], [15.0, 15.198], [17.0, 18.639], [19.0, 24.832], [20.0, 29.809], [20.205, 30.973]],
+   "cond": "0 A, typical vendor curve; apparent (series) inductance including the self-capacitance",
+   "src": "ds",
+   "loc": "p. 2 L FREQUENCY CHARACTERISTICS (log-log), curve 100M",
+   "method": "digitized",
+   "uncertainty": "±1.5 % in L and ±1.5 % in f: vector path from the PDF mapped log-linearly between the decade grid lines on both axes (113.2 pt per decade in x, 116.8 pt per decade in y); dense polyline (measured trace)",
+   "note": "9.49 µH at 100 kHz, minimum 8.97 µH at 1.8 MHz, then rising; the plotted curve stops at 20.21 MHz (31.0 µH, its maximum) without turning down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The catalogue has no core-loss, AC-resistance or impedance data. TDK publishes SPICE/S-parameter models and the SEAT tool on product.tdk.com, which answered HTTP 403 to the fetcher on 2026-12-18 (one test, not retried); nothing retrieved."
+  },
+  {
+   "key": "ac_resistance_vs_frequency",
+   "reason": "Not published in the catalogue; no vendor model retrieved."
+  },
+  {
+   "key": "srf_typ_MHz",
+   "reason": "No SRF in the table; params.srf_MHz is a digitized lower bound only."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "Not published; only the 40 °C-rise Itemp is tabulated."
+  },
+  {
+   "key": "inductance_vs_temperature",
+   "reason": "Not published."
+  },
+  {
+   "key": "inductance_vs_current_other_temperatures",
+   "reason": "One L vs DC-bias curve per value, temperature not stated."
+  },
+  {
+   "key": "dcr_temperature_coefficient",
+   "reason": "Not published."
+  },
+  {
+   "key": "voltage_max_V",
+   "reason": "No rated or operating voltage is stated."
+  },
+  {
+   "key": "irms_20K_rise_A",
+   "reason": "Only the 40 °C-rise Itemp is tabulated."
+  }
+ ],
+ "notes": ["The Isat column is headed \"(A)max.\" and Itemp \"(A)typ.\"; recorded as such. The DCR column is \"typ. (Ω)±30%\".", "The DC-bias curve starts at 9.429 µH and the L-f curve reads 9.49 µH at 100 kHz; both about 5 % below the 10 µH nominal, within the ±20 % tolerance. The figures use different instruments (p. 2 lists 4284A+42841A+42842A, p. 3 4285A+42841A+42842C).", "Construction: magnetic-shield wound ferrite (p. 1 FEATURES). Ferrite core: the DC-bias curve bends more sharply than for metal-powder parts, but the table Isat is still conservative against the plotted curve.", "Reflow profile (p. 4): preheat 150-180 °C for 60-120 s, above 220 °C for 40 s, peak 250 °C for 5 s. Storage before use 6 months at 5-30 °C, 0-75 % RH (p. 5).", "Pin numbers are this record's convention; the drawing shows a dot on the top marking, not defined in the catalogue."],
+ "stock": [
+  {
+   "distributor": "JLCPCB",
+   "part": "C404485",
+   "library": "extended",
+   "count": 15507,
+   "url": "https://jlcpcb.com/partdetail/C404485",
+   "retrieved": "2026-12-18",
+   "note": "JLC Extended part, preferredComponentFlag false; erpComponentName \"10uH ±20% 3.1A\", package \"SMD,5x5mm\""
+  }
+ ]
+}
