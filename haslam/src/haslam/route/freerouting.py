@@ -216,18 +216,24 @@ _ROUTE_PASS = re.compile(r"Auto-routing pass #\d+ on board .* was completed in (
 _PASS_STEPS = re.compile(r"Auto-routing pass #\d+: (\d+) search steps so far in the pass loop")
 _STAGE_START = re.compile(r"Auto-routing stage started .* for (\d+) unrouted")
 _STAGE_DONE = re.compile(r"(Auto-routing|Optimization) stage (?:completed|interrupted)[^,]*?(?:,| ).*?completed in ([0-9.]+) seconds")
+_STAGE_END_UNROUTED = re.compile(r"Auto-routing stage (?:completed|interrupted).*?final score: [0-9.]+ \((\d+) unrouted")
+_STOP_IN_PASS = re.compile(r"Stopping the auto-router in pass #(\d+): its work budget is spent")
 
 
 def phases(log, wall_s):
     """Where a Freerouting run's wall time went, from its log: `outside_s` before its first and after its
     last log line (JVM start and exit), `load_s` up to the routing stage, the routing passes (`route_pass_s`
     each), `opt_passes` and `opt_s` of the optimizer (it runs only on a fully routed board), `other_s` the
-    rest (fanout, saving). For calibrating haslam.budget's rates (tools/research/budget/fr_calibrate.py)."""
+    rest (fanout, saving). `unrouted0` and `unrouted_end` are the connections unrouted when the routing stage
+    started and ended (`unrouted_end` also when no pass finished), `stopped_in_pass` the pass the work budget
+    stopped part way (None: it stopped between passes, or not on the work budget). For calibrating
+    haslam.budget's rates (tools/research/budget/fr_calibrate.py)."""
     from datetime import datetime
     ts, first_route, first_opt = [], None, None
     route_pass, stage = [], {}
     opt_passes = 0
     unrouted0, unrouted, alloc, steps = None, [], [], []
+    unrouted_end, stopped_in_pass = None, None
     for ln in (log or "").splitlines():
         m = _TS.match(ln)
         if not m:
@@ -250,12 +256,17 @@ def phases(log, wall_s):
             opt_passes += 1
         if (d := _STAGE_DONE.search(ln)):
             stage[d.group(1)] = float(d.group(2))
+        if (e := _STAGE_END_UNROUTED.search(ln)):
+            unrouted_end = int(e.group(1))
+        if (k := _STOP_IN_PASS.search(ln)):
+            stopped_in_pass = int(k.group(1))
     span = (ts[-1] - ts[0]) if ts else 0.0
     route_s, opt_s = stage.get("Auto-routing", sum(route_pass)), stage.get("Optimization", 0.0)
     return dict(wall_s=round(wall_s, 2), outside_s=round(max(0.0, wall_s - span), 2),
                 load_s=round(first_route - ts[0], 2) if first_route and ts else None,
                 route_passes=len(route_pass), route_pass_s=[round(x, 2) for x in route_pass], route_s=round(route_s, 2),
-                unrouted0=unrouted0, unrouted_after=unrouted, alloc_gb=alloc, steps=steps,
+                unrouted0=unrouted0, unrouted_after=unrouted, unrouted_end=unrouted_end, stopped_in_pass=stopped_in_pass,
+                alloc_gb=alloc, steps=steps,
                 opt_passes=opt_passes, opt_s=round(opt_s, 2),
                 other_s=round(max(0.0, span - route_s - opt_s - ((first_route - ts[0]) if first_route and ts else 0.0)), 2))
 
@@ -690,6 +701,28 @@ def _autorouter_stop(log, final_state):
     return "COMPLETED" if final_state else None
 
 
+def first_pass_cut(report):
+    """True when a run's autorouter budget (its work budget, or the clock) ran out before its first pass
+    finished: the connections after the cut were never tried, though the job's final_state is COMPLETED (a
+    work-budget stop ends the job normally). From a run's report (route's `report`, with its `phases`)."""
+    ph = (report or {}).get("phases") or {}
+    return ((report or {}).get("autorouter_stop") in ("WORK_BUDGET", "TIMED_OUT") and ph.get("route_passes") == 0
+            and bool(ph.get("unrouted0")))
+
+
+def stop_text(report):
+    """How a run's autorouter stopped, for its log line: the stop reason and the passes it finished, and, for a
+    run cut in its first pass (first_pass_cut), the connections it left unrouted of those it started with."""
+    r = report or {}
+    ph = r.get("phases") or {}
+    text = f"stop={r.get('autorouter_stop')} passes={ph.get('route_passes')}"
+    if first_pass_cut(r):
+        left = r.get("incomplete") if r.get("incomplete") is not None else ph.get("unrouted_end")
+        what = "work budget" if r.get("autorouter_stop") == "WORK_BUDGET" else "time"
+        text += f" (its {what} ran out inside pass 1: {left if left is not None else '?'} of {ph['unrouted0']} unrouted)"
+    return text
+
+
 def _optimizer_stop(log):
     """Why the optimizer stage ended, from Freerouting's log (the result file does not say)."""
     if "Stopping optimizer because the improvement" in log:
@@ -793,7 +826,9 @@ def _summary(d, log=""):
     att = fb.get("attempts") or []
     chosen = next((a for a in att if a.get("strategy") == fb.get("chosen")), att[-1] if att else {})
     ar_stop = chosen.get("stop_reason") or _autorouter_stop(log, d.get("final_state"))
+    conn = (d.get("board_statistics") or {}).get("connections") or {}
     return dict(final_state=d.get("final_state"), router_score=d.get("normalized_score"),
+                incomplete=conn.get("incomplete_count"), connections=conn.get("maximum_count"),
                 optimizer_score=d.get("optimizer_score"), cpu_s=use.get("cpu_time"),
                 peak_mb=use.get("peak_memory"), app_version=d.get("app_version"),
                 autorouter_stop=ar_stop, optimizer_stop=_optimizer_stop(log),

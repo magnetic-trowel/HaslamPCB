@@ -426,8 +426,11 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
                                     log_path=wd / "freerouting.log")
             report["router"] = dict(seconds=run.seconds, rc=run.rc, timed_out=run.timed_out, report=run.report,
                                     settings=settings)
+            # final_state COMPLETED also ends a run whose work budget ran out inside its first pass, with most
+            # connections never tried: the stop reason and the passes say which (freerouting.stop_text)
+            report["router"]["first_pass_cut"] = freerouting.first_pass_cut(run.report)
             log(f"freerouting: rc={run.rc} {run.seconds:.1f}s state={run.report.get('final_state')} "
-                f"score={run.report.get('router_score')}")
+                f"{freerouting.stop_text(run.report)} score={run.report.get('router_score')}")
         if run is None:
             pass    # TraceMaker's board is in place
         elif run.ses is None and left() > 25:
