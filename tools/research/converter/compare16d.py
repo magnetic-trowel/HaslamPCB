@@ -44,6 +44,8 @@ def score(out,arm,rail,budget):
     profile = read(t)
     profile['source'] = out.parent.name+'/'+out.name
     start = t.stat().st_mtime-profile['wall_s']
+    revisit = read(timed/'retry-time.json') if (timed/'retry-time.json').exists() else {}
+    start = revisit.get('start',start)
     audit = read(out/'audit.json')
     require(not any(audit[k] for k in ('missed','extra','bad_witnesses','unaccounted_valid','unexpected_invalid')),
             'independent audit disagreement')
@@ -73,6 +75,8 @@ def score(out,arm,rail,budget):
         check_angles(b,geom.get('angles',{}))
         flag = data.get('error') or ', '.join(data.get('flags',[]))
         seconds = (timed/(k+'.json')).stat().st_mtime-start
+        if name in revisit.get('changed',[]):
+            seconds = profile['wall_s']
         changes = Counter()
         widths = {}
         for tr in b.tracks:

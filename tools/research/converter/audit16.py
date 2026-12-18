@@ -23,7 +23,11 @@ def independent(job):
     path = out/board['board']
     t = perf_counter()
     try:
-        f = extract(path,m,True,repair_seams=True)
+        if 'strategy' in base:
+            from recover16e import checked
+            f = checked(path,m)
+        else:
+            f = extract(path,m,True,repair_seams=True)
         require(f['modes']==f['cycles'],'reduced control')
         rows = simulate(dict(m,lines=m['lines'][::-1]),f,[1.,1.25],True,retry_transition=True)
         seconds = perf_counter()-t
