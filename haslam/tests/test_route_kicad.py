@@ -477,6 +477,32 @@ def test_router_killed_at_its_deadline_still_yields_a_board(exported, tmp_path, 
     assert (rep3.get("repair") or {}).get("rounds"), rep3.get("repair")
 
 
+def test_finish_gets_its_own_budget_when_routing_used_the_time(exported, tmp_path, monkeypatch):
+    """Routing (a Freerouting that never ends, killed at its deadline) uses the whole --time: finish still runs, with
+    its own need (finish.need) as its budget, not the seconds routing left (planes-ab12 owl-mainboard: 32 s)."""
+    from haslam.route import finish
+    fake = tmp_path / "fake-freerouting"
+    fake.write_text(FAKE_ROUTER.format(canned=str(tmp_path / "none.ses")))
+    fake.chmod(0o755)
+    monkeypatch.setenv("HASLAM_BRIDGE_FREEROUTING", str(fake))
+    monkeypatch.setenv("HASLAM_FR_LOCKDIR", str(tmp_path / "fr-slots"))
+    seen = {}
+
+    def hook(output_path, project_board, workdir, parts, time_s, base_report=None, log=None):
+        seen.update(parts=list(parts), time_s=time_s)
+        return dict(kept=0)
+    monkeypatch.setattr(bridge, "finish_hook", hook)
+    board = _unrouted_copy(tmp_path)
+    out = tmp_path / "out" / "board.kicad_pcb"
+    rep = bridge.route(board, out, time_s=30, workdir=tmp_path / "wd",
+                       opts=dict(repair=False, drc=False, router_share_alone=0.9, router_grace=2, plane_escapes=False,
+                                 finish=True))
+    need = finish.need(out, finish.PARTS)
+    assert seen["parts"] == list(finish.PARTS) and seen["time_s"] >= need > 30 - rep["seconds"] + 10
+    assert rep["finish_budget"]["routing_cut_s"] == 0.0 and rep["finish"] == dict(kept=0)
+    assert not [h for h in rep.get("hazards") or [] if h["code"] == "finish_part_skipped"]
+
+
 @needs_router
 def test_repair_round_without_a_session_is_a_failed_round(routed, exported, tmp_path, monkeypatch):
     """A repair round whose router run is killed before writing anything counts as a failed

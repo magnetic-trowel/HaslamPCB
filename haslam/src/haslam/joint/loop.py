@@ -33,8 +33,10 @@ same result whenever no time budget binds (a time-bound stage stops at the clock
 from __future__ import annotations
 from haslam import settings as _settings
 
+from haslam import budget as _budget
 from haslam.budget import now as clock_now
 import time
+from pathlib import Path
 
 from .feedback import CongestionHistory, error_spots, physics_spots, plan_windows, unrouted_spots
 from .scorecard import accept, no_worse
@@ -66,7 +68,6 @@ DEFAULTS = dict(
     finish_release=True,   # a second finishing try releases the module copper on open corridors
     last_mile_min_s=60.0,  # with finish: when no finishing try could run (<= 60 s left), the kept
                            # board's open nets still get lastmile.close for at least this long
-    diagnose_s=30.0,       # the final board's "blocked" diagnosis: at most this (and 5 % of the budget)
     recycle=True,          # when every window is exhausted and time is left, sample them all again
     min_cycle_s=5.0,       # ... unless the last cycle took less than this (nothing could be routed)
     patience_cycles=2,     # stop after this many full cycles over the windows in a row accept nothing
@@ -183,8 +184,15 @@ class JointLoop:
         elif not hasattr(st, "diagnose"):
             blk, note = None, "not diagnosed: these stages have no diagnosis"
         else:
-            t = min(float(o["diagnose_s"]), 0.05 * time_s, to_deadline() - 10.0)
-            if t < 5.0:
+            # its own budget (haslam.route.blocked.need_s from the board's pads and open connections), not what the
+            # loop left; skipped only when the run's wall room cannot hold any of it
+            from haslam import budget as _budget
+            from haslam.route import blocked as _blocked
+            from haslam.route.finish import size_of
+            src = getattr(st, "input", None)
+            pads = size_of(src)["pads"] if src else 0
+            t = min(max(_blocked.need_s(pads, card.unconnected), to_deadline()), _budget.room())
+            if t <= 0:
                 blk, note = None, f"not diagnosed: no time left ({max(0.0, to_deadline()):.0f}s)"
             else:
                 try:
@@ -200,7 +208,25 @@ class JointLoop:
     # ------------------------------------------------------------------ run
     def run(self, output, time_s=900.0, seed=0, start=None):
         """start: an already placed board path (skip the placer), else the stages place."""
+        import contextlib
+        self._keep = contextlib.ExitStack()
+        with self._keep:
+            return self._run(output, time_s, seed, start)
+
+    def _run(self, output, time_s, seed, start):
         o = self.opts
+        st = self.stages
+        board = getattr(st, "input", None)
+        if o.get("final_power_copper") and hasattr(st, "power_copper") and hasattr(st, "power_copper_need") \
+                and board is not None and Path(board).exists():
+            # the kept board's power copper has a budget of its own (stages.power_copper_need, counted seconds) after
+            # the loop's; the run's wall limits are wall seconds, so the loop keeps that need in wall seconds at the
+            # wall per counted second measured as it goes (haslam.route.bridge.finish_wall_need), unless the room
+            # cannot hold even the need (then the loop comes first)
+            from haslam.route.bridge import finish_wall_need
+            pc_need = float(st.power_copper_need())
+            if _budget.room() >= pc_need:
+                self._keep.enter_context(_budget.keep_wall(finish_wall_need(board, pc_need, _budget.mark())))
         t0 = clock_now()
         reserve = max(float(o["reserve"]), 0.04 * time_s)
         deadline = t0 + time_s
@@ -424,6 +450,7 @@ class JointLoop:
         # cost 27-43 % more open connections: docs/research/dead-ends-2611d.md §16-18), in its own budget (a stage
         # need, not what the loop left), DRC-gated inside and judged here like any other candidate: a board that is
         # worse on legality, completion or DRC, or on routed physics, is not kept
+        self._keep.close()            # the loop is done: the power copper's kept wall is its own
         if o.get("final_power_copper") and hasattr(st, "power_copper") and best_card.checked.get("drc", True):
             it += 1
             t = clock_now()
