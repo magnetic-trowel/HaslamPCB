@@ -107,6 +107,85 @@ def test_tree_drop_sums_subtree_currents_along_the_shortest_tree():
     assert R.tree_drop({"S.1": (0, 0)}, {"S.1": 1.0}, 0.001) == 0.0
 
 
+def test_io_standard_scales_from_the_nearest_jedec_range():
+    lo, hi, nm, name = R.io_standard(3.3)
+    assert (lo, hi, nm) == (3.0, 3.6, 0.4) and "JESD8-C" in name
+    lo, hi, nm, name = R.io_standard(3.0)                  # nearest 3.3 V, scaled
+    assert lo == pytest.approx(3.0 * 3.0 / 3.3) and nm == pytest.approx(0.4 * 3.0 / 3.3) and "scaled" in name
+    assert R.io_standard(1.8)[2] == pytest.approx(0.18)
+
+
+def _pad(net, x, y, layers=("F.Cu",), drill=0.0):
+    return SimpleNamespace(net=net, x=x, y=y, layers=list(layers), drill=drill)
+
+
+def _fp_board(pads, outline=box(0, 0, 20, 20)):
+    rules = SimpleNamespace(clearance=0.2, track_min=0.2, netclasses={}, netclass_patterns=[])
+    st = SimpleNamespace(copper=["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"])
+    fp = SimpleNamespace(ref="U1", value="X", pads=list(pads), x=0, y=0)
+    return SimpleNamespace(footprints=[fp], outline=[outline], rules=rules, stackup=st, layers={})
+
+
+def test_layer_changes_count_only_nets_with_pads_on_both_outer_layers():
+    # A and B cross (whether either changes layer is not known before routing); D has pads on both outer layers
+    b = _fp_board([_pad("A", 0, 5), _pad("A", 10, 5), _pad("B", 5, 0), _pad("B", 5, 10),
+                   _pad("C", 15, 15), _pad("C", 18, 15), _pad("D", 1, 18), _pad("D", 3, 18, ("B.Cu",)),
+                   _pad("GND", 2, 2), _pad("GND", 8, 8)])
+    p = R.layer_changes(b, {"GND"})
+    assert p == {"D": 1.0}
+    assert "GND" not in p
+
+
+def _sized(net, x, y, w, h, layers=("F.Cu",), drill=0.0):
+    return SimpleNamespace(net=net, x=x, y=y, size=(w, h), layers=list(layers), drill=drill, outline=None)
+
+
+def test_routing_room_counts_the_tracks_a_cut_passes(monkeypatch):
+    monkeypatch.setattr(R, "_net_class", lambda board, net: (0.2, 0.2))
+    # ten nets cross a 10 x 2 mm strip; a wall of through-hole pads at x = 5 leaves a 0.6 mm gap: one track of
+    # 0.2 mm at 0.2 mm clearance per layer (floor((0.6 - 0.2) / 0.4))
+    nets = [p for k in range(10) for p in (_sized(f"N{k}", 1.0, 0.1 + 0.18 * k, 0.01, 0.01),
+                                           _sized(f"N{k}", 9.0, 0.1 + 0.18 * k, 0.01, 0.01))]
+    wall = [_sized("", 5.0, 0.5, 0.4, 1.0, drill=0.3), _sized("", 5.0, 1.8, 0.4, 0.4, drill=0.3)]
+    b = _fp_board(nets + wall, outline=box(0, 0, 10, 2))
+    none = R.routing_room(b)
+    planes = R.routing_room(b, {"GND"}, ["In1.Cu", "In2.Cu"])
+    assert none["connections"] == 10 and none["bin_mm"] == pytest.approx(8.0)
+    assert none["open"] == pytest.approx(10 - 4)               # four routing layers, one track each
+    assert planes["open"] == pytest.approx(10 - 2)             # the planes leave two
+    assert R.routing_room(b, {f"N{k}" for k in range(10)})["connections"] == 0
+
+
+def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatch):
+    b = _fp_board([])
+    rails = {"+5V": (0.30, False), "+3V3": (0.05, False)}
+    monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: (rails, ""))
+    monkeypatch.setattr(R, "supply_headroom", lambda board, brief, n: (0.25, "test"))
+    monkeypatch.setattr(R, "_reference_changes", lambda *a: [])
+    room = {(): 0.0}
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(): dict(
+        open=room.get(tuple(sorted(nets)), 0.0), bin_mm=1.0, connections=1))
+    free = ["In1.Cu", "In2.Cu"]
+    # equal open connections: +5V exceeds its tolerance as a track (u 1.2), a power plane of it removes that
+    cfg, why = R.plane_choice("x", b, {}, "GND", free)
+    assert cfg["name"] == "gnd-pwr:+5V" and cfg["planes"] == [("In1.Cu", "GND"), ("In2.Cu", "+5V")]
+    # a +5V plane that leaves connections open loses to a +3V3 plane; no plane wins only on fewer open
+    room[("+5V", "GND")] = 3.0
+    assert R.plane_choice("x", b, {}, "GND", free)[0]["name"] == "gnd-pwr:+3V3"
+    # no plane needs a lead over the best plane configuration beyond the estimate's uncertainty
+    room.update({("+3V3", "GND"): 3.0, ("GND",): 3.0})
+    cfg, why = R.plane_choice("x", b, {}, "GND", free)
+    assert cfg["name"] == "gnd-pwr:+5V" and why["none_lead"] == 3.0
+    assert why["none_sigma"] == pytest.approx(R.ROOM_SIGMA * 3.0 ** 0.5, abs=0.01)
+    room.update({("+5V", "GND"): 30.0, ("+3V3", "GND"): 30.0, ("GND",): 30.0})
+    assert R.plane_choice("x", b, {}, "GND", free)[0] == dict(planes=[], name="none")
+    # gnd-pwr mode: the rail by the same objective, never "none"
+    assert R.plane_choice("x", b, {}, "GND", free, mode="gnd-pwr")[0]["name"] == "gnd-pwr:+5V"
+    # one free layer: ground or nothing
+    room.clear()
+    assert R.plane_choice("x", b, {}, "GND", free[:1])[0] == dict(planes=[("In1.Cu", "GND")], name="gnd")
+
+
 def test_relieve_reference_clears_a_starved_pad_of_a_pre_route_plane(tmp_path, monkeypatch):
     """A plane pre_route pours keeps its thermal gap around a through-hole pad of its net whose relief would starve
     (KiCad's starved_thermal); the zone keeps its uuid and other zones are untouched."""
