@@ -187,6 +187,7 @@ def audit(out):
         for k,row in b.items():
             for axis in errors:
                 error = abs(a[k][axis]-row[axis])
+                require(np.isfinite(error),'nonfinite corner comparison')
                 errors[axis].append(error)
                 family = model_errors.setdefault(model['choice'].stage,Counter())
                 family[axis] = max(family[axis],error)
@@ -241,4 +242,8 @@ def audit(out):
         published_missed=sorted(set(brute(exact,5))-set(report['front'])),
         published_extra=sorted(set(report['front'])-set(brute(exact,5))))
     save(out/'audit.json',results)
+    require(not results['false_positive'] and not results['false_negative'],'eligibility mismatch')
+    require(not results['published_missed'] and not results['published_extra'],'published frontier mismatch')
+    for key in ('fast_fronts','verified_fronts','selected_layouts','assignment_fronts'):
+        require(all(not f['missed'] and not f['extra'] for f in results[key].values()),key+' mismatch')
     return results

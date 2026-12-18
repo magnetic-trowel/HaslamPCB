@@ -301,6 +301,7 @@ AXES = (*DEFAULT,'regulation_V')
 SUPPORTED = {*AXES,'efficiency','area_mm2','sense_mm','copper_W','cost'}
 SCOPE = ('Buck CCM steady-state research. Local single-ended amplifier reference, dedicated load taps, '
          'ideal amplifier and nominal divider. Thermal and EMI assumptions remain uncalibrated. '
+         'Discrete current headroom uses hot DCR times peak current and omits the sense filter response. '
          'Integrated loop stability, transient response and hardware qualification unresolved.')
 
 
