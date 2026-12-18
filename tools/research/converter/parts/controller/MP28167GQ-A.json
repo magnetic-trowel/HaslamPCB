@@ -1,0 +1,1643 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP28167GQ-A",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "research record",
+ "summary": "2.8-22 V in, 1-20.47 V out, 3 A out / 4 A in four-switch buck-boost converter with integrated 25/21 mohm switches, 1.0 V FB reference (I2C 0.08-1.637 V), 500/750 kHz COT/constant-off-time control, I2C-set output current limit, QFN-16 3 x 3 mm without exposed pad.",
+ "family": "MP28167-A (MP28167GQ-A, tape and reel MP28167GQ-A-Z)",
+ "variants": [
+  "MP28167GQ-A-Z"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/04d0/A700000013716514.pdf",
+   "revision": "MP28167-A Rev. 1.0 (4/15/2020)",
+   "retrieved": "2026-12-18",
+   "sha256": "065e99fe6eacf9da36d69113f677f8f6dbb17e40f4eddec84c1b2add7814a25f",
+   "note": "RS Components mirror of the MPS datasheet. www.monolithicpower.com served a JavaScript client-challenge page instead of the product page or PDF on 2026-12-18, so the MPS copy and any newer revision were not checked."
+  }
+ ],
+ "package": {
+  "name": "QFN-16 (3 mm x 3 mm), MPS, JEDEC MO-220 reference, wettable flanks, no exposed pad; leads 14/15 (SW2/SW1) and 6/7 (SDA/OC) are elongated",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "ALT",
+   "5": "SCL",
+   "6": "SDA",
+   "7": "OC",
+   "8": "FB",
+   "9": "VCC",
+   "10": "AGND",
+   "11": "GND",
+   "12": "OUT",
+   "13": "BST2",
+   "14": "SW2",
+   "15": "SW1",
+   "16": "BST1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.45,
+    -0.75,
+    0.7,
+    0.25
+   ],
+   [
+    2,
+    -1.45,
+    -0.25,
+    0.7,
+    0.25
+   ],
+   [
+    3,
+    -1.45,
+    0.25,
+    0.7,
+    0.25
+   ],
+   [
+    4,
+    -1.45,
+    0.75,
+    0.7,
+    0.25
+   ],
+   [
+    5,
+    -0.75,
+    1.45,
+    0.25,
+    0.7
+   ],
+   [
+    6,
+    -0.25,
+    1.2,
+    0.25,
+    1.2
+   ],
+   [
+    7,
+    0.25,
+    1.2,
+    0.25,
+    1.2
+   ],
+   [
+    8,
+    0.75,
+    1.45,
+    0.25,
+    0.7
+   ],
+   [
+    9,
+    1.45,
+    0.75,
+    0.7,
+    0.25
+   ],
+   [
+    10,
+    1.45,
+    0.25,
+    0.7,
+    0.25
+   ],
+   [
+    11,
+    1.45,
+    -0.25,
+    0.7,
+    0.25
+   ],
+   [
+    12,
+    1.45,
+    -0.75,
+    0.7,
+    0.25
+   ],
+   [
+    13,
+    0.75,
+    -1.45,
+    0.25,
+    0.7
+   ],
+   [
+    14,
+    0.25,
+    -1.2,
+    0.25,
+    1.2
+   ],
+   [
+    15,
+    -0.25,
+    -1.2,
+    0.25,
+    1.2
+   ],
+   [
+    16,
+    -0.75,
+    -1.45,
+    0.25,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 Package Information: body 2.90-3.10 mm square, height 0.80-1.00 mm (body_mm uses nominal 3.0 and max height), 0.50 mm BSC pitch, lead width 0.20-0.30. Recommended Land Pattern: side pads 0.70 x 0.25 at +/-1.45 mm (2.90 between centre lines), pitch 0.50; top/bottom pads 0.25 wide, outer pads from 1.10 to 1.80 mm, inner (long) pads from 0.60 to 1.80 mm off centre (ordinates 0.00/0.60/1.10/1.80 printed). Pad x positions of the top/bottom rows (+/-0.25, +/-0.75) follow the 0.50 pitch and were confirmed by measuring the raster drawing (about 158 px/mm at 400 dpi, within 0.01 mm). Pin map p. 4 top view. y grows downward, pin 1 upper left, as catalog13 lands_mm."
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.8,
+   "max": 22,
+   "cond": "operation input voltage range (Recommended Operating Conditions)",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions; p. 1 Features"
+  },
+  "vin_abs_max_V": {
+   "max": 26,
+   "cond": "supply voltage VIN absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1,
+   "max": 20.47,
+   "cond": "output voltage range (Recommended Operating Conditions); VOUT below 3 V lowers the switching frequency (p. 1 Note 1)",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions"
+  },
+  "vout_abs_max_V": {
+   "max": 24,
+   "cond": "VOUT absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "min": -0.3,
+   "max": 24.3,
+   "cond": "VSW1, VSW2 DC absolute maximum (-7 V to +26 V for 10 ns)",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "output_current_A": {
+   "max": 3,
+   "cond": "output current, continuous (or 4 A input current); recommended operating condition; see curve io_max_vs_vin for the VIN-dependent limit",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions; p. 1 Features"
+  },
+  "input_current_A": {
+   "max": 4,
+   "cond": "input current (alternative to the 3 A output-current rating)",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions"
+  },
+  "clock_kHz": {
+   "min": 416,
+   "typ": 520,
+   "max": 624,
+   "cond": "fS1, FREQ register set to 500 kHz (CTL1 D[3:2] = 00, default), TJ = 25 C; EC prints -20 % / 520 / +20 %, min and max computed as 520*(1 -/+ 0.20)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Oscillator frequency fS1",
+   "method": "computed"
+  },
+  "clock_750_kHz": {
+   "typ": 750,
+   "cond": "fS2, FREQ register set to 750 kHz (CTL1 D[3:2] = 01), TJ = 25 C; no limits printed",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Oscillator frequency fS2"
+  },
+  "clock_setting_default_kHz": {
+   "typ": 500,
+   "cond": "CTL1 FREQ D[3:2] default 00 = 500 kHz; 01 = 750 kHz; 10, 11 reserved. Frequency is quasi-fixed (COT buck / constant off-time boost); it stretches in PSM at light load and drops for VOUT < 3 V",
+   "src": "ds",
+   "loc": "p. 25 CTL1 Register; p. 19 Working Mode Selection; p. 1 Note 1"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "feedback voltage VFB, TJ = -40 C to +125 C (printed -1.5 % / 1000 mV / +1.5 %; min/max computed); default VREF register 1250 x 0.8 mV",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Feedback voltage",
+   "method": "computed"
+  },
+  "reference_25C_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "feedback voltage VFB at TJ = 25 C (printed -1 % / 1000 mV / +1 %; min/max computed)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Feedback voltage",
+   "method": "computed"
+  },
+  "reference_range_V": {
+   "min": 0.08,
+   "max": 1.637,
+   "cond": "VREF programmable through I2C (VREF register, 11 bit, 0.8 mV/LSB); default 1.000 V",
+   "src": "ds",
+   "loc": "p. 1 Features; p. 24 Output Reference Voltage Setting"
+  },
+  "reference_step_mV": {
+   "typ": 0.8,
+   "cond": "VREF resolution per LSB",
+   "src": "ds",
+   "loc": "p. 24 Equation (1)"
+  },
+  "reference_slew_V_us": {
+   "typ": 0.001,
+   "cond": "VREF change slew rate, fixed 1 mV/us",
+   "src": "ds",
+   "loc": "p. 24 Output Reference Voltage Setting"
+  },
+  "fb_current_nA": {
+   "typ": 10,
+   "cond": "IFB at VFB = 1.05 V",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Feedback current"
+  },
+  "switch_high_side_mohm": {
+   "typ": 25,
+   "max": 40,
+   "cond": "RDSON_HS, switches A and D, VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, HS switch on resistance"
+  },
+  "switch_low_side_mohm": {
+   "typ": 21,
+   "max": 35,
+   "cond": "RDSON_LS, switches B and C, VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, LS switch on resistance"
+  },
+  "switch_leakage_uA": {
+   "max": 5,
+   "cond": "SWLKG, VEN = 0 V, VSW1 = VSW2 = 22 V, TJ = -40..125 C (max 1 uA at TJ = 25 C); both values sit in the Max column",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Switch leakage"
+  },
+  "current_limit_A": {
+   "min": 6,
+   "typ": 8,
+   "max": 10,
+   "cond": "ILIMIT2, low-side switch B VALLEY current limit (buck leg), VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation); a valley limit, so the peak inductor current at limit is this plus the ripple",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Low-side B valley limit"
+  },
+  "current_limit_boost_peak_A": {
+   "typ": 10,
+   "cond": "ILIMIT3, low-side switch C PEAK current limit (boost leg), VIN = 12 V, VEN = 5 V, typ at TJ = 25 C (Note 8: all min/max tested at TJ = 25 C; over-temperature limits guaranteed by design, characterization and correlation)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Low-side C peak current limit"
+  },
+  "output_current_limit_1A_A": {
+   "min": 0.85,
+   "typ": 1,
+   "max": 1.15,
+   "cond": "IOUT_LIM1, output AVERAGE current limit at the 1 A setting, VOUT = 5 V, 0..125 C (Note 9: engineering-sample characterization)",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), Output average current IOUT_LIM1"
+  },
+  "output_current_limit_A": {
+   "min": 3.325,
+   "typ": 3.5,
+   "max": 3.675,
+   "cond": "IOUT_LIM2, output AVERAGE current limit at the 3.5 A setting (IOUT_LIM register default 70), VOUT = 5 V, 0..125 C; printed -5 % / 3.5 / +5 %, min/max computed; constant-current loop, sensed from switches A-D",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), Output average current IOUT_LIM2; p. 24 IOUT_LIM Register; p. 20 OCP",
+   "method": "computed"
+  },
+  "output_current_limit_range_A": {
+   "min": 0,
+   "max": 6.35,
+   "cond": "IOUT_LIM register range (7 bit, 50 mA/LSB); needs 21.5 kohm OC resistor and 22 nF OC filter capacitor",
+   "src": "ds",
+   "loc": "p. 25 Equation (2) and IOUT_LIM text"
+  },
+  "on_time_min_ns": {
+   "typ": 160,
+   "cond": "tON_MIN1, switches A, B, C, D (Note 9: engineering-sample characterization); no max printed",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Minimum on time"
+  },
+  "duty_max_buck_pct": {
+   "typ": 85,
+   "cond": "DMAX, buck mode, FREQ = 500 kHz",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Maximum duty cycle"
+  },
+  "duty_min_boost_pct": {
+   "typ": 15,
+   "cond": "DMIN, boost mode, FREQ = 500 kHz (Note 9)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Minimum duty cycle"
+  },
+  "off_time_min_buck_ns": {
+   "typ": 288,
+   "cond": "derived: (1 - DMAX 0.85)/fS1 520 kHz; the datasheet names a buck minimum off time (p. 19) but prints no value",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics (DMAX, fS1), derived",
+   "method": "computed"
+  },
+  "mode_transition_buck_pct": {
+   "typ": 130,
+   "cond": "VIN/VOUT above which buck-boost mode hands over to buck mode",
+   "src": "ds",
+   "loc": "p. 19 Buck-Boost Mode",
+   "method": "text"
+  },
+  "mode_transition_boost_pct": {
+   "typ": 20,
+   "cond": "VIN/VOUT below which buck-boost mode hands over to boost mode, as printed (\"If VIN drops below 20% of VOUT\"); see notes",
+   "src": "ds",
+   "loc": "p. 19 Buck-Boost Mode",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 1000,
+   "cond": "IQ, non-switching, I2C sets PFM mode",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Quiescent supply current"
+  },
+  "shutdown_current_uA": {
+   "typ": 0,
+   "max": 3,
+   "cond": "IIN, VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Shutdown supply current"
+  },
+  "enable_threshold_V": {
+   "min": 1.0,
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "VEN_RISING",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, EN rising threshold"
+  },
+  "enable_hysteresis_mV": {
+   "typ": 110,
+   "cond": "VEN_HYS",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, EN hysteresis"
+  },
+  "enable_pulldown_Mohm": {
+   "typ": 2,
+   "cond": "REN, VEN = 2 V (internal pull-down; floating EN disables)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, EN to ground resistance"
+  },
+  "enable_delay_ms": {
+   "typ": 3.6,
+   "cond": "tDELAY, EN on to VOUT > 90 %",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, EN on to VOUT > 90% delay"
+  },
+  "enable_off_reset_ms": {
+   "typ": 55,
+   "cond": "EN low longer than this with output discharge enabled resets the I2C registers to default (100 us when discharge is disabled)",
+   "src": "ds",
+   "loc": "p. 20 Enable (EN) Control",
+   "method": "text"
+  },
+  "vcc_V": {
+   "min": 3.3,
+   "typ": 3.65,
+   "max": 4,
+   "cond": "VCC internal LDO output; decouple with 1 uF",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, VCC regulator; p. 5 Pin Functions"
+  },
+  "vcc_load_regulation_pct": {
+   "typ": 1,
+   "cond": "ICC = 10 mA",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, VCC load regulation"
+  },
+  "uvlo_rising_V": {
+   "min": 2.5,
+   "typ": 2.65,
+   "max": 2.8,
+   "cond": "VIN UVLO rising threshold",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, VIN under-voltage lockout rising threshold"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 160,
+   "cond": "VIN UVLO hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, VIN under-voltage lockout threshold hysteresis"
+  },
+  "soft_start_ms": {
+   "typ": 3.5,
+   "cond": "tSS, VREF from 0 V to 1 V, default SS setting (CTL2 SS D[5:4] = 10); options 01 = 2.2 ms, 10 = 3.5 ms, 11 = 4.4 ms; constant slew, so time scales with VREF (5.25 ms at 1.5 V VREF)",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Soft-start time; p. 25 CTL2 Register"
+  },
+  "output_discharge_ohm": {
+   "typ": 60,
+   "max": 100,
+   "cond": "RDIS, output discharge resistance",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Output discharge resistance"
+  },
+  "ovp_rising_pct": {
+   "min": 150,
+   "typ": 160,
+   "max": 170,
+   "cond": "output OVP rising, percent of VREF",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Output over-voltage protection"
+  },
+  "ovp_recovery_pct": {
+   "min": 130,
+   "typ": 140,
+   "max": 150,
+   "cond": "output OVP recovery, percent of VREF",
+   "src": "ds",
+   "loc": "p. 7 Electrical Characteristics, Output OVP recovery"
+  },
+  "uvp_threshold_pct": {
+   "min": 45,
+   "typ": 50,
+   "max": 55,
+   "cond": "output UV threshold, falling, 20 us deglitch, percent of VREF",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), Output UV threshold"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature (Recommended Operating Conditions); absolute maximum junction 150 C",
+   "src": "ds",
+   "loc": "p. 6 Recommended Operating Conditions; Absolute Maximum Ratings"
+  },
+  "thermal_shutdown_C": {
+   "typ": 150,
+   "cond": "TSTD rising (Note 9)",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), Thermal shutdown rising threshold"
+  },
+  "thermal_hysteresis_C": {
+   "typ": 20,
+   "cond": "TSTD_HYS (Note 9)",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), Thermal hysteresis"
+  },
+  "theta_ja_K_W": {
+   "typ": 26,
+   "cond": "QFN-16 3x3 on EV28167-A-Q-00A, 4-layer PCB 64 x 64 mm (Note 6); JESD51-7 value 50 C/W (Note 7, for package comparison only)",
+   "src": "ds",
+   "loc": "p. 6 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "cond": "on EV28167-A-Q-00A (Note 6); JESD51-7 value 12 C/W (Note 7)",
+   "src": "ds",
+   "loc": "p. 6 Thermal Resistance"
+  },
+  "theta_ja_jesd51_K_W": {
+   "typ": 50,
+   "cond": "JESD51-7, 4-layer PCB (Note 7: for comparison with other packages, not for design)",
+   "src": "ds",
+   "loc": "p. 6 Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 4.8,
+   "cond": "continuous power dissipation at TA = 25 C (Notes 3, 6: EV board)",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "i2c_clock_kHz": {
+   "typ": 400,
+   "max": 3400,
+   "cond": "fSCL",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), I2C Specification"
+  },
+  "alt_low_V": {
+   "typ": 0.2,
+   "max": 0.4,
+   "cond": "ALT output low, sinking 4 mA",
+   "src": "ds",
+   "loc": "p. 8 Electrical Characteristics (continued), ALT sink current capability"
+  },
+  "line_drop_compensation_mV": {
+   "max": 200,
+   "cond": "CTL2 LINE DROP D[7:6]: 00 none (default), 01 60 mV, 10 120 mV, 11 200 mV at IOUT = 3 A, referred through VLINE = (1 + R1/R2) x VREFLINE",
+   "src": "ds",
+   "loc": "p. 25 CTL2 Register"
+  },
+  "inductance_recommended_uH": {
+   "typ": 4.7,
+   "cond": "recommended for 500 kHz (3.3 uH for 750 kHz); Table 1 uses 4.7 uH for 5-15 V and 3.3 uH for 20 V",
+   "src": "ds",
+   "loc": "p. 28 Selecting the Inductor; Table 1"
+  },
+  "output_capacitance_min_uF": {
+   "min": 110,
+   "cond": "minimum ceramic COUT 22 uF x 5 (computed sum)",
+   "src": "ds",
+   "loc": "p. 29 Input and Output Capacitor Selection",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "efficiency_vs_iout_12V_pwm": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0198,
+     60.67
+    ],
+    [
+     0.02,
+     60.91
+    ],
+    [
+     0.03,
+     69.98
+    ],
+    [
+     0.05,
+     79.45
+    ],
+    [
+     0.07,
+     84.33
+    ],
+    [
+     0.1,
+     88.39
+    ],
+    [
+     0.15,
+     91.88
+    ],
+    [
+     0.2,
+     94.11
+    ],
+    [
+     0.3,
+     95.5
+    ],
+    [
+     0.5,
+     96.67
+    ],
+    [
+     0.7,
+     97.36
+    ],
+    [
+     1.0,
+     97.6
+    ],
+    [
+     1.5,
+     97.63
+    ],
+    [
+     2.0,
+     97.43
+    ],
+    [
+     2.5,
+     97.14
+    ],
+    [
+     3.0,
+     96.76
+    ],
+    [
+     3.0389,
+     96.73
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 12 V, L = 4.7 uH (RDC 16.5 mohm), fSW = 500 kHz setting, forced PWM, TA = 25 C (legend colour light blue)",
+   "src": "ds",
+   "loc": "p. 10 Efficiency vs. Output Current, forced PWM mode",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled at chosen currents by linear interpolation in log-current; curve clipped at the 60 % axis floor."
+  },
+  "efficiency_vs_iout_5V_pwm": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0447,
+     60.38
+    ],
+    [
+     0.05,
+     63.01
+    ],
+    [
+     0.07,
+     70.37
+    ],
+    [
+     0.1,
+     77.08
+    ],
+    [
+     0.15,
+     82.86
+    ],
+    [
+     0.2,
+     86.71
+    ],
+    [
+     0.3,
+     90.36
+    ],
+    [
+     0.5,
+     93.12
+    ],
+    [
+     0.7,
+     94.2
+    ],
+    [
+     1.0,
+     95.26
+    ],
+    [
+     1.5,
+     95.4
+    ],
+    [
+     2.0,
+     95.15
+    ],
+    [
+     2.5,
+     94.69
+    ],
+    [
+     3.0,
+     94.08
+    ],
+    [
+     3.0389,
+     94.03
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 5 V, otherwise as efficiency_vs_iout_12V_pwm",
+   "src": "ds",
+   "loc": "p. 10 Efficiency vs. Output Current, forced PWM mode",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above."
+  },
+  "efficiency_vs_iout_9V_pwm": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0198,
+     60.58
+    ],
+    [
+     0.02,
+     60.82
+    ],
+    [
+     0.03,
+     69.86
+    ],
+    [
+     0.05,
+     79.3
+    ],
+    [
+     0.07,
+     84.26
+    ],
+    [
+     0.1,
+     88.81
+    ],
+    [
+     0.15,
+     91.98
+    ],
+    [
+     0.2,
+     93.99
+    ],
+    [
+     0.3,
+     95.35
+    ],
+    [
+     0.5,
+     96.62
+    ],
+    [
+     0.7,
+     97.26
+    ],
+    [
+     1.0,
+     97.6
+    ],
+    [
+     1.5,
+     97.63
+    ],
+    [
+     2.0,
+     97.39
+    ],
+    [
+     2.5,
+     97.05
+    ],
+    [
+     3.0,
+     96.68
+    ],
+    [
+     3.0389,
+     96.66
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 9 V, otherwise as efficiency_vs_iout_12V_pwm",
+   "src": "ds",
+   "loc": "p. 10 Efficiency vs. Output Current, forced PWM mode",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above; nearly coincident with the 12 V trace."
+  },
+  "efficiency_vs_iout_15V_pwm": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0142,
+     61.42
+    ],
+    [
+     0.02,
+     69.28
+    ],
+    [
+     0.03,
+     77.12
+    ],
+    [
+     0.05,
+     84.8
+    ],
+    [
+     0.07,
+     88.59
+    ],
+    [
+     0.1,
+     92.37
+    ],
+    [
+     0.15,
+     94.37
+    ],
+    [
+     0.2,
+     95.58
+    ],
+    [
+     0.3,
+     96.68
+    ],
+    [
+     0.5,
+     97.27
+    ],
+    [
+     0.7,
+     97.71
+    ],
+    [
+     1.0,
+     97.88
+    ],
+    [
+     1.5,
+     97.79
+    ],
+    [
+     2.0,
+     97.52
+    ],
+    [
+     2.5,
+     97.13
+    ],
+    [
+     3.0,
+     96.65
+    ],
+    [
+     3.0389,
+     96.62
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 15 V, otherwise as efficiency_vs_iout_12V_pwm",
+   "src": "ds",
+   "loc": "p. 10 Efficiency vs. Output Current, forced PWM mode",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above."
+  },
+  "efficiency_vs_iout_20V_pwm": {
+   "x": "output_current_A",
+   "y": "efficiency_pct",
+   "points": [
+    [
+     0.0271,
+     60.73
+    ],
+    [
+     0.03,
+     63.21
+    ],
+    [
+     0.05,
+     74.74
+    ],
+    [
+     0.07,
+     80.17
+    ],
+    [
+     0.1,
+     85.41
+    ],
+    [
+     0.15,
+     89.47
+    ],
+    [
+     0.2,
+     92.09
+    ],
+    [
+     0.3,
+     94.23
+    ],
+    [
+     0.5,
+     96.01
+    ],
+    [
+     0.7,
+     96.34
+    ],
+    [
+     1.0,
+     96.7
+    ],
+    [
+     1.5,
+     96.69
+    ],
+    [
+     1.9773,
+     96.29
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 20 V, otherwise as efficiency_vs_iout_12V_pwm (trace ends near 2 A)",
+   "src": "ds",
+   "loc": "p. 10 Efficiency vs. Output Current, forced PWM mode",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; resampled as above."
+  },
+  "io_max_vs_vin_12V": {
+   "x": "input_voltage_V",
+   "y": "output_current_A",
+   "points": [
+    [
+     2.828,
+     0.783
+    ],
+    [
+     3.026,
+     0.841
+    ],
+    [
+     5.009,
+     1.498
+    ],
+    [
+     6.993,
+     2.136
+    ],
+    [
+     8.976,
+     2.794
+    ],
+    [
+     9.571,
+     2.987
+    ],
+    [
+     21.967,
+     2.987
+    ]
+   ],
+   "cond": "recommended maximum output current for VOUT = 12 V, 22 uF x 5 ceramic COUT, L = 4.7 uH, 500 kHz, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 10 Recommended VIN, VOUT, IOUT Operation Range",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn (axis 0-24 V, 0-3.5 A); frame-mapping error about 0.03 V and 0.015 A at the end points (2.83 V vs 2.8 V start, 2.987 A vs the 3 A plateau)."
+  },
+  "io_max_vs_vin_5V": {
+   "x": "input_voltage_V",
+   "y": "output_current_A",
+   "points": [
+    [
+     2.828,
+     1.943
+    ],
+    [
+     3.026,
+     2.078
+    ],
+    [
+     4.018,
+     2.871
+    ],
+    [
+     4.216,
+     2.987
+    ],
+    [
+     21.967,
+     2.987
+    ]
+   ],
+   "cond": "VOUT = 5 V, otherwise as io_max_vs_vin_12V",
+   "src": "ds",
+   "loc": "p. 10 Recommended VIN, VOUT, IOUT Operation Range",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn."
+  },
+  "io_max_vs_vin_9V": {
+   "x": "input_voltage_V",
+   "y": "output_current_A",
+   "points": [
+    [
+     2.828,
+     1.053
+    ],
+    [
+     3.026,
+     1.131
+    ],
+    [
+     4.018,
+     1.576
+    ],
+    [
+     5.009,
+     2.001
+    ],
+    [
+     6.001,
+     2.426
+    ],
+    [
+     6.993,
+     2.891
+    ],
+    [
+     7.29,
+     2.987
+    ],
+    [
+     21.967,
+     2.987
+    ]
+   ],
+   "cond": "VOUT = 9 V, otherwise as io_max_vs_vin_12V",
+   "src": "ds",
+   "loc": "p. 10 Recommended VIN, VOUT, IOUT Operation Range",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn."
+  },
+  "io_max_vs_vin_15V": {
+   "x": "input_voltage_V",
+   "y": "output_current_A",
+   "points": [
+    [
+     2.828,
+     0.609
+    ],
+    [
+     3.026,
+     0.667
+    ],
+    [
+     5.009,
+     1.189
+    ],
+    [
+     7.984,
+     1.962
+    ],
+    [
+     9.968,
+     2.484
+    ],
+    [
+     11.951,
+     2.987
+    ],
+    [
+     21.967,
+     2.987
+    ]
+   ],
+   "cond": "VOUT = 15 V, otherwise as io_max_vs_vin_12V",
+   "src": "ds",
+   "loc": "p. 10 Recommended VIN, VOUT, IOUT Operation Range",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn."
+  },
+  "io_max_vs_vin_20V": {
+   "x": "input_voltage_V",
+   "y": "output_current_A",
+   "points": [
+    [
+     2.828,
+     0.454
+    ],
+    [
+     3.026,
+     0.493
+    ],
+    [
+     5.009,
+     0.879
+    ],
+    [
+     7.984,
+     1.479
+    ],
+    [
+     11.951,
+     2.252
+    ],
+    [
+     15.025,
+     2.833
+    ],
+    [
+     15.819,
+     2.987
+    ],
+    [
+     21.967,
+     2.987
+    ]
+   ],
+   "cond": "VOUT = 20 V, otherwise as io_max_vs_vin_12V",
+   "src": "ds",
+   "loc": "p. 10 Recommended VIN, VOUT, IOUT Operation Range",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn."
+  },
+  "buck_current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -40.56,
+     7.65
+    ],
+    [
+     -20.14,
+     7.812
+    ],
+    [
+     -0.39,
+     8.083
+    ],
+    [
+     24.64,
+     8.029
+    ],
+    [
+     84.56,
+     8.191
+    ]
+   ],
+   "cond": "buck current limit (switch-B valley limit, 8 A typ in the EC table), VIN = 12 V, VOUT = 5 V",
+   "src": "ds",
+   "loc": "p. 11 Buck Current Limit vs. Temperature",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; polyline vertices as drawn (axis -60..100 C, 0..10 A)."
+  },
+  "thermal_rise_vs_iout_12V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.494,
+     13.3
+    ],
+    [
+     0.685,
+     13.95
+    ],
+    [
+     0.88,
+     14.54
+    ],
+    [
+     1.078,
+     15.11
+    ],
+    [
+     1.275,
+     15.69
+    ],
+    [
+     1.468,
+     16.31
+    ],
+    [
+     1.654,
+     17.02
+    ],
+    [
+     1.83,
+     17.86
+    ],
+    [
+     1.993,
+     18.85
+    ],
+    [
+     2.142,
+     20.03
+    ],
+    [
+     2.279,
+     21.37
+    ],
+    [
+     2.405,
+     22.82
+    ],
+    [
+     2.525,
+     24.37
+    ],
+    [
+     2.64,
+     25.96
+    ],
+    [
+     2.755,
+     27.57
+    ],
+    [
+     2.872,
+     29.15
+    ],
+    [
+     2.993,
+     30.67
+    ]
+   ],
+   "cond": "case/IC thermal rise above ambient, VIN = 12 V, VOUT = 12 V, on the evaluation board (board not named on the plot; theta_ja note 6 uses EV28167-A-Q-00A); trace starts at 0.5 A",
+   "src": "ds",
+   "loc": "p. 9 Thermal Rise vs. Output Current",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn (axis 0-3 A, 0-40 C)."
+  },
+  "thermal_rise_vs_iout_5V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     3.63
+    ],
+    [
+     0.119,
+     3.97
+    ],
+    [
+     0.244,
+     4.26
+    ],
+    [
+     0.369,
+     4.53
+    ],
+    [
+     0.494,
+     4.82
+    ],
+    [
+     0.619,
+     5.14
+    ],
+    [
+     0.744,
+     5.53
+    ],
+    [
+     0.869,
+     6.01
+    ],
+    [
+     0.994,
+     6.62
+    ],
+    [
+     1.119,
+     7.33
+    ],
+    [
+     1.244,
+     8.1
+    ],
+    [
+     1.369,
+     8.95
+    ],
+    [
+     1.494,
+     9.88
+    ],
+    [
+     1.619,
+     10.89
+    ],
+    [
+     1.744,
+     11.99
+    ],
+    [
+     1.868,
+     13.19
+    ],
+    [
+     1.993,
+     14.49
+    ],
+    [
+     2.118,
+     15.93
+    ],
+    [
+     2.243,
+     17.52
+    ],
+    [
+     2.368,
+     19.22
+    ],
+    [
+     2.493,
+     21.0
+    ],
+    [
+     2.618,
+     22.83
+    ],
+    [
+     2.743,
+     24.67
+    ],
+    [
+     2.868,
+     26.49
+    ],
+    [
+     2.993,
+     28.25
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 5 V, otherwise as thermal_rise_vs_iout_12V",
+   "src": "ds",
+   "loc": "p. 9 Thermal Rise vs. Output Current",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn; first x clamped from -0.006 to 0."
+  },
+  "thermal_rise_vs_iout_9V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     4.94
+    ],
+    [
+     0.119,
+     5.09
+    ],
+    [
+     0.244,
+     5.18
+    ],
+    [
+     0.369,
+     5.25
+    ],
+    [
+     0.494,
+     5.33
+    ],
+    [
+     0.619,
+     5.45
+    ],
+    [
+     0.744,
+     5.66
+    ],
+    [
+     0.869,
+     5.98
+    ],
+    [
+     0.994,
+     6.46
+    ],
+    [
+     1.119,
+     7.08
+    ],
+    [
+     1.244,
+     7.8
+    ],
+    [
+     1.369,
+     8.63
+    ],
+    [
+     1.494,
+     9.55
+    ],
+    [
+     1.619,
+     10.55
+    ],
+    [
+     1.744,
+     11.61
+    ],
+    [
+     1.868,
+     12.74
+    ],
+    [
+     1.993,
+     13.92
+    ],
+    [
+     2.118,
+     15.18
+    ],
+    [
+     2.243,
+     16.54
+    ],
+    [
+     2.368,
+     17.99
+    ],
+    [
+     2.493,
+     19.5
+    ],
+    [
+     2.618,
+     21.04
+    ],
+    [
+     2.743,
+     22.59
+    ],
+    [
+     2.868,
+     24.12
+    ],
+    [
+     2.993,
+     25.61
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 9 V, otherwise as thermal_rise_vs_iout_12V",
+   "src": "ds",
+   "loc": "p. 9 Thermal Rise vs. Output Current",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn; first x clamped from -0.006 to 0."
+  },
+  "thermal_rise_vs_iout_20V": {
+   "x": "output_current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.494,
+     16.38
+    ],
+    [
+     0.548,
+     16.84
+    ],
+    [
+     0.603,
+     17.24
+    ],
+    [
+     0.658,
+     17.62
+    ],
+    [
+     0.716,
+     18.04
+    ],
+    [
+     0.777,
+     18.54
+    ],
+    [
+     0.843,
+     19.17
+    ],
+    [
+     0.915,
+     19.98
+    ],
+    [
+     0.994,
+     21.03
+    ],
+    [
+     1.095,
+     22.54
+    ],
+    [
+     1.208,
+     24.35
+    ],
+    [
+     1.332,
+     26.4
+    ],
+    [
+     1.462,
+     28.61
+    ],
+    [
+     1.597,
+     30.92
+    ],
+    [
+     1.732,
+     33.25
+    ],
+    [
+     1.865,
+     35.54
+    ],
+    [
+     1.993,
+     37.7
+    ]
+   ],
+   "cond": "VIN = 12 V, VOUT = 20 V, otherwise as thermal_rise_vs_iout_12V (trace 0.5-2 A)",
+   "src": "ds",
+   "loc": "p. 9 Thermal Rise vs. Output Current",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits; about +/-0.5 % of full scale; vertices as drawn."
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fSW_kHz = 500 if FREQ == 0b00 (default) else 750 if FREQ == 0b01 (10 and 11 reserved); FREQ = CTL1 D[3:2], written over I2C or held in OTP. No RT resistor: COT buck / constant off-time boost with internal timers giving a quasi-fixed frequency",
+   "src": "ds",
+   "loc": "p. 25 CTL1 Register; p. 1 Features; p. 18 Operation",
+   "check": "Default FREQ = 00 selects the 500 kHz setting, which the EC table measures as fS1 = 520 kHz typ (+/-20 %, 416-624 kHz) at TJ = 25 C; FREQ = 01 gives fS2 = 750 kHz typ (p. 7)."
+  },
+  "output_setting": {
+   "expr": "VOUT_V = VREF_V*(1 + R1_ohm/R2_ohm), R1 from VOUT to FB tap, R2 from FB tap to GND; datasheet form R1 = (VOUT - VREF)/VREF*R2; VREF = 1.000 V default",
+   "src": "ds",
+   "loc": "p. 28 Setting the Output Voltage, Equation (1), Figure 15, Table 1",
+   "check": "Table 1 with VREF = 1 V: 5 V: R1 = 430k, R2 = 107k gives 5.019 V; 9 V: R1 = 430k, R2 = 53.6k gives 9.022 V; 12 V: R1 = 430k, R2 = 39.2k gives 11.969 V; 15 V: R1 = 402k, R2 = 28.7k gives 15.007 V; 20 V: R1 = 390k, R2 = 20.5k gives 20.024 V."
+  },
+  "vref_setting": {
+   "expr": "VREF_mV = 0.8*N, N = VREF[10:0] (0..2047), slew 1 mV/us, applied on GO_BIT",
+   "src": "ds",
+   "loc": "p. 24 Output Reference Voltage Setting, Equation (1)",
+   "check": "Default N = 1250 gives 1000 mV; N = 2047 gives 1637.6 mV, matching the 1.637 V top of the Features range."
+  },
+  "current_limit_setting": {
+   "expr": "IOUT_OC_A = 0.05*N, N = IOUT_LIM[6:0] (0..127); OC pin to GND 21.5 kohm and 22 nF filter required when the register is used",
+   "src": "ds",
+   "loc": "p. 25 Equation (2); p. 24 IOUT_LIM Register",
+   "check": "Default N = 70 gives 3.5 A, the IOUT_LIM2 EC row (3.5 A +/-5 %); N = 127 gives 6.35 A, the stated maximum."
+  },
+  "inductor_buck": {
+   "expr": "L_BUCK_H = VOUT_V/(fSW_Hz*dIL_A)*(1 - VOUT_V/VIN_V), dIL = 30-50 % of max load current",
+   "src": "ds",
+   "loc": "p. 28 Selecting the Inductor, Equation (2)",
+   "check": "VIN = 16 V, VOUT = 12 V, fSW = 520 kHz, dIL = 0.4 x 3 A = 1.2 A gives 4.81 uH (computed; the datasheet recommends 4.7 uH at 500 kHz)."
+  },
+  "inductor_boost": {
+   "expr": "L_BOOST_H = VIN_V*(VOUT_V - VIN_V)/(VOUT_V*fSW_Hz*dIL_A), dIL = 30-50 % of max input current",
+   "src": "ds",
+   "loc": "p. 28 Equation (3)",
+   "check": "VIN = 8 V, VOUT = 12 V, fSW = 520 kHz, dIL = 0.4 x 4.5 A input = 1.8 A gives 2.85 uH (computed)."
+  },
+  "ipeak_buck": {
+   "expr": "IPEAK_BUCK_A = IOUT_A + VOUT_V*(VIN_MAX_V - VOUT_V)/(2*VIN_MAX_V*fSW_Hz*L_H)",
+   "src": "ds",
+   "loc": "p. 28 Equation (4)",
+   "check": "VIN(MAX) = 16 V, VOUT = 12 V, IOUT = 3 A, fSW = 520 kHz, L = 4.7 uH gives 3.61 A (computed), below the 6 A min switch-B valley limit."
+  },
+  "ipeak_boost": {
+   "expr": "IPEAK_BOOST_A = VOUT_V*IOUT_A/(eta*VIN_MIN_V) + VIN_MIN_V*(VOUT_V - VIN_MIN_V)/(2*VOUT_V*fSW_Hz*L_H)",
+   "src": "ds",
+   "loc": "p. 28 Equation (5) (eta = estimated efficiency)",
+   "check": "VIN(MIN) = 8 V, VOUT = 12 V, IOUT = 3 A, eta = 0.95 (assumed for the check only), fSW = 520 kHz, L = 4.7 uH gives 5.28 A (computed), below the 10 A typ switch-C peak limit. The curve io_max_vs_vin_12V limits 12 V output at 8 V input to about 2.5 A."
+  },
+  "line_drop": {
+   "expr": "VLINE_V = (1 + R1_ohm/R2_ohm)*VREFLINE_V, VREFLINE = 60/120/200 mV-at-3 A setting divided by the divider gain (register CTL2 LINE DROP)",
+   "src": "ds",
+   "loc": "p. 25 CTL2 Register",
+   "check": "Not checked: the datasheet prints the formula without a worked value."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.monolithicpower.com/en/mp28167-a.html",
+   "note": "Product page (where MPS lists SIMPLIS/PSpice models when they exist). Not retrieved: monolithicpower.com returned a JavaScript challenge page on 2026-12-18. MPS publishes SIMPLIS/PSpice models for many converters on product pages; whether one exists for MP28167-A was not confirmed. The datasheet names no model."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns_max",
+   "reason": "only a typical 160 ns (engineering-sample characterization) is printed; no guaranteed max."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "buck minimum off time and boost minimum on time are named (p. 19) but not given; off_time_min_buck_ns is derived from DMAX and fS1."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "COT/constant-off-time control with internal compensation; no error-amplifier gm, gain or COMP pin is documented."
+  },
+  {
+   "key": "current_limit_A_over_temperature",
+   "reason": "switch-B valley limit 6/8/10 A is tested at TJ = 25 C only (Note 8); the p. 11 curve gives the typical temperature drift (7.65 A at -40 C to 8.19 A at 85 C)."
+  },
+  {
+   "key": "current_limit_boost_peak_A",
+   "reason": "switch-C peak limit has a typical value (10 A) only."
+  },
+  {
+   "key": "rt_resistor_role",
+   "reason": "Table 1 lists an \"RT (kohm)\" column (806k/787k/787k/402k/200k for 5/9/12/15/20 V) and Figures 15/17 draw RT at the FB node, but the text never states its function or equation; treat it as a required part of the feedback network and copy Table 1."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  }
+ ],
+ "notes": [
+  "Kind: four-switch buck-boost with integrated switches (M15/M16 \"four\"), controlled over I2C (address 0x60) with OTP defaults; the FB divider sets VOUT with the default 1.000 V reference, so the part works without I2C (SCL/SDA pulled up to VCC).",
+  "Card for stage15/package15b: vin_V [2.8, 22], vout_V [1, 20.47], clock options 500 kHz (measured 520 typ, +/-20 %) or 750 kHz only (stage15 tries 400/600 kHz; neither is selectable), feedback_typ_V 1.000, ron_typ_ohm [A, B, C, D] = [0.025, 0.021, 0.021, 0.025] (max [0.040, 0.035, 0.035, 0.040]), limit_min_A 6.0 (switch-B valley, buck leg), on_min_max_ns: no max published (160 typ).",
+  "Current limits differ in kind from the LTC3119 card: switch B has a VALLEY limit (6 A min) in buck mode, switch C a PEAK limit (10 A typ) in boost mode, and above both sits an output AVERAGE constant-current loop (default 3.5 A +/-5 %, I2C 0-6.35 A). With the default register, load current above about 3.3 A folds VOUT back regardless of the switch limits. stage15 compares mean + half ripple with limit_min_A as a peak; for a valley limit the conservative check is mean - half ripple < 6 A, so treating 6 A as a peak is doubly conservative.",
+  "M15/M16 fit: io_max_vs_vin_12V gives about 2.47 A at 8 V input (interpolated between 6.99 V/2.14 A and 8.98 V/2.79 A) and the 3 A plateau from about 9.6 V, so 12 V at >= 2 A from 8-16 V is inside the recommended range. Thermal rise at 12 V in/12 V out, 3 A is about 31 C on the evaluation board (p. 9).",
+  "Mode boundaries as printed (p. 19): buck-boost to buck when VIN > 130 % of VOUT, buck-boost to boost when VIN < 20 % of VOUT. The 20 % figure looks inconsistent with the 15 % DMIN boost row and may be a typo for a ratio near unity; recorded verbatim, not corrected.",
+  "Note 8: all min/max limits are tested at TJ = 25 C only; over-temperature limits are by design/characterization. Rows marked Note 9 (tON_MIN, DMIN, IOUT_LIM1, TSD) are engineering-sample characterization only.",
+  "Land pattern has no exposed pad; heat leaves through the IN, GND, OUT and the long SW1/SW2 leads, so copper on those pins sets theta_ja (26 C/W on the 4-layer 64 x 64 mm EV board vs 50 C/W JESD51-7). Layout guidance (p. 29): CIN/COUT next to IN-GND and OUT-GND, large PGND and SW copper, vias under the IC, route OUT on both layers, keep FB away from SWx/BSTx.",
+  "Typical application (p. 30): VIN 2.8-22 V, VOUT 5 V, L 4.7 uH, COUT 5 x 22 uF + 0.1 uF, CIN 100 uF electrolytic + 22 uF + 0.1 uF, BST caps 100 nF with 0 ohm series, VCC 1 uF, OC 21.5 kohm + 22 nF, EN pull-up 499 kohm with 22 nF, R1 430 kohm, R2 107 kohm, RT 806 kohm. Inductor recommendation: MPS MPL-AL6050-4R7 (500 kHz) or -3R3 (750 kHz).",
+  "Ordering: MP28167GQ-A (tape and reel MP28167GQ-A-Z, 5000/reel), MSL 1, top marking BKN; evaluation kit EVKT-MP28167-A (board EV28167-A-Q-00A)."
+ ]
+}
