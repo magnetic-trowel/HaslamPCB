@@ -1,0 +1,974 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP3437GRP",
+ "manufacturer": "Monolithic Power Systems",
+ "class": "controller",
+ "status": "research record",
+ "summary": "16 V-output, 9.5 A (8.5 A min) peak-limit synchronous boost with integrated 14 mohm LS / 21 mohm HS MOSFETs, fixed 600 kHz COT control, 1.0 V FB reference, 2.7-16 V start-up input, QFN-10 2 x 2.5 mm without exposed pad.",
+ "family": "MP3437 (MP3437GRP QFN-10, MP3437GJ TSOT23-8)",
+ "variants": [
+  "MP3437GRP-Z",
+  "MP3437GJ",
+  "MP3437GJ-Z"
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/551f/A700000013717276.pdf",
+   "revision": "MP3437 Rev. 1.01 (11/20/2024)",
+   "retrieved": "2026-12-18",
+   "sha256": "f9f46706d1f53c5b80a8baddbc17e55ee0fe69bcc076361138338945393be10d",
+   "note": "RS Components mirror of the MPS datasheet. www.monolithicpower.com served a JavaScript client-challenge page on 2026-12-18, so the MPS copy was not compared."
+  }
+ ],
+ "package": {
+  "name": "QFN-10 (2.0 mm x 2.5 mm), MPS 10L FCQFN, JEDEC MO-220 reference, no exposed pad; SW and VOUT leads elongated",
+  "body_mm": [
+   2.0,
+   2.5,
+   1.0
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VDD",
+   "3": "FB",
+   "4": "GND",
+   "5": "GND",
+   "6": "SW",
+   "7": "VOUT",
+   "8": "BST",
+   "9": "MODE",
+   "10": "VIN"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.325,
+    0.7,
+    0.3
+   ],
+   [
+    2,
+    -0.95,
+    0.325,
+    0.7,
+    0.3
+   ],
+   [
+    3,
+    -0.65,
+    1.2,
+    0.3,
+    0.7
+   ],
+   [
+    4,
+    0.0,
+    1.2,
+    0.3,
+    0.7
+   ],
+   [
+    5,
+    0.65,
+    1.2,
+    0.3,
+    0.7
+   ],
+   [
+    6,
+    0.75,
+    0.325,
+    1.1,
+    0.3
+   ],
+   [
+    7,
+    0.75,
+    -0.325,
+    1.1,
+    0.3
+   ],
+   [
+    8,
+    0.65,
+    -1.2,
+    0.3,
+    0.7
+   ],
+   [
+    9,
+    0.0,
+    -1.2,
+    0.3,
+    0.7
+   ],
+   [
+    10,
+    -0.65,
+    -1.2,
+    0.3,
+    0.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 24 Package Information: body 1.90-2.10 (x) by 2.40-2.60 (y) mm, height 0.80-1.00 mm (body_mm: nominal, max height), lead pitch 0.65 BSC, lead width 0.25-0.35. Recommended Land Pattern read from the vector drawing (pdftocairo SVG, 25.4 pt per mm, checked on the 0.65 pitch and 0.30/0.70 pad sizes): pads 0.30 wide; top/bottom rows 0.30 x 0.70 at x = -0.65/0/+0.65, centres y = +/-1.20 (2.40 printed between rows); left pads 0.70 x 0.30 from x = -1.30 to -0.60, right (SW, VOUT) pads 1.10 x 0.30 from x = 0.20 to 1.30 (ordinates 1.30/0.60/0.00/0.20/1.30 printed), rows at y = +/-0.325 (0.65 printed). Pin map p. 2 top view. y grows downward, pin 1 upper left."
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.8,
+   "max": 16,
+   "cond": "operating input voltage once started (VDD held up from VOUT or an external VDD bias); start-up needs 2.7 V (no VDD bias) or 0.95 V with VDD = 3 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Operating input voltage; p. 4 Recommended Operating Conditions"
+  },
+  "vin_startup_V": {
+   "min": 2.7,
+   "max": 16,
+   "cond": "start-up input voltage VST, no VDD bias (Note 10: HS-FET body-diode inrush below 15 A)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Start-up input voltage"
+  },
+  "vin_startup_vdd_bias_V": {
+   "min": 0.95,
+   "max": 16,
+   "cond": "start-up input voltage with VDD = 3 V external bias",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Start-up input voltage"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18,
+   "cond": "VIN, EN, MODE, VOUT absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 16,
+   "cond": "boost output voltage, VIN to 16 V (Recommended Operating Conditions); in PSM with VIN > VOUT_SET the part passes VIN through",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions"
+  },
+  "switch_rating_V": {
+   "min": -0.3,
+   "max": 18,
+   "cond": "SW absolute maximum DC (-5 V for < 10 ns, 22 V for < 10 ns)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "body_diode_inrush_A": {
+   "max": 15,
+   "cond": "HS-FET body-diode inrush current during input start-up; avoid continuous body-diode current",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings, Note 2; p. 20 Input Start-Up Inrush Current Control"
+  },
+  "clock_kHz": {
+   "min": 500,
+   "typ": 600,
+   "max": 700,
+   "cond": "switching frequency fSW, VIN = 3.3 V, VOUT = 8 V, fixed (not programmable); COT off time adapts to VIN/VOUT to hold it; PSM/USM stretch it at light load",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Switching frequency; p. 16 Operation Mode"
+  },
+  "clock_usm_kHz": {
+   "min": 23,
+   "typ": 33,
+   "cond": "fUSM, ultrasonic-mode frequency floor (QFN, MODE < 0.6 V)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, USM frequency"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "FB reference VREF, TJ = -40..125 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Feedback (FB) reference voltage"
+  },
+  "reference_25C_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "FB reference VREF, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Feedback (FB) reference voltage"
+  },
+  "fb_current_nA": {
+   "max": 50,
+   "cond": "IFB, VFB = 1.05 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, FB input current"
+  },
+  "soft_start_ms": {
+   "typ": 4,
+   "cond": "tSS, VFB from 0 V to 1 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Soft-start (SS) time"
+  },
+  "switch_low_side_mohm": {
+   "typ": 14,
+   "cond": "RON_L, LS-FET (boost switch), VIN = VEN = 3.3 V, typ at TJ = 25 C (Note 9: limits over -40..125 C guaranteed by over-temperature correlation, not production tested)",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), LS-FET switch on resistance"
+  },
+  "switch_high_side_mohm": {
+   "typ": 21,
+   "cond": "RON_H, HS-FET (synchronous rectifier), VIN = VEN = 3.3 V, typ at TJ = 25 C (Note 9: limits over -40..125 C guaranteed by over-temperature correlation, not production tested)",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), High-side synchronous switch on resistance"
+  },
+  "switch_leakage_uA": {
+   "max": 0.1,
+   "cond": "LS-FET leakage at VSW = 16 V, and HS-FET leakage at VOUT = 16 V, VSW = 0 V, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), LS-FET / HS-FET leakage current"
+  },
+  "current_limit_A": {
+   "min": 8.5,
+   "typ": 9.5,
+   "max": 11,
+   "cond": "IPK_LIMT, cycle-by-cycle PEAK current limit sensed on the LS-FET, VIN = VEN = 3.3 V, typ at TJ = 25 C (Note 9: limits over -40..125 C guaranteed by over-temperature correlation, not production tested); current signal blanked about 130 ns",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), Switching current limit; p. 19 Switching Peak Current Limit"
+  },
+  "hs_zcd_mA": {
+   "min": -200,
+   "typ": 0,
+   "max": 300,
+   "cond": "HS-FET zero-current detection, PSM, VFB = 1 V, L = 1.5 uH, VOUT = 8 V",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, HS-FET zero-current detection"
+  },
+  "hs_zcd_negative_A": {
+   "max": -2,
+   "cond": "HS-FET ZCD in USM and FCCM is below -2 A (Notes 12, 14: sample characterization); reverse inductor current allowed",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, HS-FET ZCD"
+  },
+  "on_time_min_ns": {
+   "typ": 130,
+   "cond": "tMIN_ON, LS-FET minimum on time (Note 12: sample characterization; no max printed); restricts high VIN/VOUT ratios",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, LS-FET minimum on time; p. 17 Minimum On Time and Minimum Off Time"
+  },
+  "on_time_max_us": {
+   "typ": 7.5,
+   "cond": "tMAX_ON, LS-FET maximum on time; after it the LS-FET turns off (about 133 kHz minimum refresh under heavy transients)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, LS-FET maximum on time; p. 17 LS-FET Maximum On Time"
+  },
+  "quiescent_uA": {
+   "typ": 380,
+   "max": 500,
+   "cond": "IQ measured on VOUT, VFB = 1.05 V (not switching), VIN = 3 V, VOUT = 8 V; the VIN pin adds 3 typ / 6 max uA (quiescent_vin_uA)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Quiescent current"
+  },
+  "quiescent_vin_uA": {
+   "typ": 3,
+   "max": 6,
+   "cond": "IQ measured on VIN, VFB = 1.05 V, VIN = 3 V, VOUT = 8 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Quiescent current"
+  },
+  "quiescent_passthrough_uA": {
+   "typ": 430,
+   "max": 550,
+   "cond": "IQ on VIN, VFB = 1.05 V, VIN = 9 V, VOUT floating, PSM pass-through mode",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Quiescent current"
+  },
+  "shutdown_current_uA": {
+   "max": 2,
+   "cond": "ISD, VEN = 0 V, measured on VIN",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Shutdown current"
+  },
+  "vdd_V": {
+   "min": 2.3,
+   "typ": 2.6,
+   "cond": "operating VDD, VIN = 2.7 V, 0 mA (Note 11); 3.4 V typ at VIN = 12 V, 0-10 mA",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Operating VDD voltage"
+  },
+  "vdd_regulated_V": {
+   "typ": 3.4,
+   "cond": "VDD, VIN = 12 V, 0-10 mA; external VDD bias up to 3.6 V max (Note 7); decouple with >= 4.7 uF",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Operating VDD voltage; p. 4 Recommended Operating Conditions"
+  },
+  "uvlo_rising_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "max": 2.6,
+   "cond": "VDD UVLO rising",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VDD UVLO rising threshold"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VDD UVLO falling",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, VDD UVLO falling threshold"
+  },
+  "enable_threshold_V": {
+   "min": 1.15,
+   "typ": 1.23,
+   "max": 1.31,
+   "cond": "VEN_ON, EN rising, switching starts",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, EN turn-on voltage threshold"
+  },
+  "enable_micropower_high_V": {
+   "max": 1.0,
+   "cond": "VEN_H, EN rising into micro-power mode",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, EN high voltage threshold"
+  },
+  "enable_low_V": {
+   "min": 0.4,
+   "cond": "VEN_L, EN falling (micro-power); EN <= 0.4 V for full shutdown",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, EN low voltage threshold; p. 18"
+  },
+  "enable_hysteresis_uA": {
+   "min": 3.5,
+   "typ": 5,
+   "max": 6.5,
+   "cond": "IEN_HYS, EN sink current while 1.0 V < EN < VEN_ON (sets VIN UVLO hysteresis with RTOP)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, EN turn-on hysteresis"
+  },
+  "enable_delay_us": {
+   "typ": 220,
+   "cond": "EN on to switching start",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, EN turn-on delay"
+  },
+  "mode_usm_V": {
+   "min": 0,
+   "max": 0.6,
+   "cond": "MODE voltage range for ultrasonic mode (QFN only)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Mode Selection"
+  },
+  "mode_psm_V": {
+   "min": 0.95,
+   "max": 1.2,
+   "cond": "MODE tri-state range for pulse-skip mode (floating MODE)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Mode Selection"
+  },
+  "mode_fccm_V": {
+   "min": 1.6,
+   "cond": "MODE high for FCCM (up to VDD)",
+   "src": "ds",
+   "loc": "p. 5 Electrical Characteristics, Mode Selection"
+  },
+  "ovp_V": {
+   "min": 16,
+   "typ": 16.5,
+   "cond": "VOUT over-voltage threshold; switching stops until VOUT falls 0.5 V (to 16 V)",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), Output OVP threshold; p. 19 OVP"
+  },
+  "ovp_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "VOUT OVP hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), Output OVP hysteresis"
+  },
+  "fb_ovp_pct": {
+   "typ": 110,
+   "cond": "FB OVP threshold, percent of VREF, PSM only (Note 15); recovers at 107 %",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), FB OVP threshold; p. 19"
+  },
+  "passthrough_exit_pct": {
+   "typ": 95,
+   "cond": "PSM pass-through returns to boost switching when VOUT falls below 95 % of VREF (as printed) and VCOMP exceeds the PSM threshold",
+   "src": "ds",
+   "loc": "p. 17 Automatic Pass-Through in PSM",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40,
+   "max": 125,
+   "cond": "operating junction temperature; absolute maximum 150 C",
+   "src": "ds",
+   "loc": "p. 4 Recommended Operating Conditions; Absolute Maximum Ratings"
+  },
+  "thermal_shutdown_C": {
+   "typ": 150,
+   "cond": "TSD (Note 12); restarts at about 125 C",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), Thermal shutdown; p. 19 Thermal Protection"
+  },
+  "thermal_hysteresis_C": {
+   "typ": 25,
+   "cond": "TSD_HYS (Note 12)",
+   "src": "ds",
+   "loc": "p. 6 Electrical Characteristics (continued), Thermal shutdown hysteresis"
+  },
+  "theta_ja_K_W": {
+   "typ": 44,
+   "cond": "QFN-10 on EV3437-RP-00A, 2-layer 63 x 63 mm 2 oz PCB (Note 4); JESD51-7 value 70 C/W (Note 8, comparison only)",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "theta_jc_K_W": {
+   "typ": 11,
+   "cond": "QFN-10 on EV3437-RP-00A (Note 4); JESD51-7 value 15 C/W",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "theta_ja_jesd51_K_W": {
+   "typ": 70,
+   "cond": "QFN-10, JESD51-7 (Note 8: for package comparison only)",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "theta_ja_tsot_K_W": {
+   "typ": 52,
+   "cond": "TSOT23-8 variant (MP3437GJ) on EVL3437-J-00A, 2-layer 63 x 63 mm 2 oz (Note 5); JESD51-7 100 C/W, theta_jc 12 (EV) / 55 (JESD) C/W",
+   "src": "ds",
+   "loc": "p. 4 Thermal Resistance"
+  },
+  "power_dissipation_W": {
+   "max": 2.8,
+   "cond": "continuous power dissipation at TA = 25 C, QFN-10 on EV3437-RP-00A (TSOT23-8: 2.4 W)",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "inductance_recommended_uH": {
+   "typ": 1.5,
+   "cond": "typically recommended inductance (MPS MPL-AL6050-1R5; 1.2 and 2.2 uH also listed); ripple 20-50 % of maximum average current",
+   "src": "ds",
+   "loc": "p. 20 Selecting the Inductor, Table 2"
+  },
+  "vdd_capacitance_min_uF": {
+   "min": 4.7,
+   "cond": "VDD ceramic bypass capacitor",
+   "src": "ds",
+   "loc": "p. 21 VDD Capacitor Selection"
+  },
+  "bst_capacitance_uF": {
+   "typ": 0.1,
+   "cond": "BST-SW bootstrap capacitor",
+   "src": "ds",
+   "loc": "p. 21 Bootstrap (BST) Capacitor"
+  },
+  "fb_r1_range_kohm": {
+   "min": 100,
+   "max": 800,
+   "cond": "recommended top feedback resistor R1 for stability and dynamic response",
+   "src": "ds",
+   "loc": "p. 20 Setting the Output Voltage"
+  }
+ },
+ "curves": {
+  "current_limit_vs_temperature": {
+   "x": "temperature_C",
+   "y": "current_limit_A",
+   "points": [
+    [
+     -39.92,
+     9.648
+    ],
+    [
+     -29.95,
+     9.655
+    ],
+    [
+     -19.98,
+     9.649
+    ],
+    [
+     -10.32,
+     9.6
+    ],
+    [
+     -0.03,
+     9.544
+    ],
+    [
+     10.23,
+     9.518
+    ],
+    [
+     20.51,
+     9.504
+    ],
+    [
+     30.98,
+     9.495
+    ],
+    [
+     46.53,
+     9.49
+    ],
+    [
+     63.68,
+     9.484
+    ],
+    [
+     78.92,
+     9.476
+    ],
+    [
+     91.37,
+     9.454
+    ],
+    [
+     102.77,
+     9.397
+    ],
+    [
+     114.64,
+     9.372
+    ],
+    [
+     124.61,
+     9.359
+    ]
+   ],
+   "cond": "switching (LS-FET peak) current limit, VIN = 3.3 V, VOUT = 8 V, L = 1.5 uH",
+   "src": "ds",
+   "loc": "p. 8 Switching Current Limit vs. TJ",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis -50..150 C, 7..12 A)."
+  },
+  "current_limit_vs_vin": {
+   "x": "input_voltage_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     2.7,
+     9.529
+    ],
+    [
+     3.0,
+     9.529
+    ],
+    [
+     3.33,
+     9.515
+    ],
+    [
+     3.6,
+     9.503
+    ],
+    [
+     3.87,
+     9.493
+    ],
+    [
+     4.13,
+     9.488
+    ],
+    [
+     4.38,
+     9.487
+    ],
+    [
+     4.63,
+     9.488
+    ],
+    [
+     4.88,
+     9.489
+    ],
+    [
+     5.13,
+     9.49
+    ],
+    [
+     5.38,
+     9.49
+    ],
+    [
+     5.63,
+     9.49
+    ],
+    [
+     5.89,
+     9.49
+    ],
+    [
+     6.01,
+     9.49
+    ]
+   ],
+   "cond": "switching current limit vs VIN, VOUT = 8 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7 Switching Current Limit vs. VIN",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis 2..7 V, 8..11 A)."
+  },
+  "current_limit_vs_vout_vin3v3": {
+   "x": "output_voltage_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     5.04,
+     9.502
+    ],
+    [
+     5.87,
+     9.502
+    ],
+    [
+     6.72,
+     9.502
+    ],
+    [
+     7.51,
+     9.502
+    ],
+    [
+     8.29,
+     9.502
+    ],
+    [
+     9.28,
+     9.502
+    ],
+    [
+     10.03,
+     9.502
+    ],
+    [
+     11.03,
+     9.505
+    ],
+    [
+     12.03,
+     9.502
+    ],
+    [
+     13.02,
+     9.486
+    ],
+    [
+     13.77,
+     9.467
+    ],
+    [
+     14.52,
+     9.44
+    ],
+    [
+     15.52,
+     9.395
+    ],
+    [
+     16.02,
+     9.373
+    ]
+   ],
+   "cond": "switching current limit vs VOUT, VIN = 3.3 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7 Switching Current Limit vs. VOUT",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis 0..18 V, 8..11 A)."
+  },
+  "current_limit_vs_vout_vin6v6": {
+   "x": "output_voltage_V",
+   "y": "current_limit_A",
+   "points": [
+    [
+     8.03,
+     9.543
+    ],
+    [
+     8.9,
+     9.543
+    ],
+    [
+     9.76,
+     9.543
+    ],
+    [
+     10.53,
+     9.543
+    ],
+    [
+     11.52,
+     9.543
+    ],
+    [
+     12.27,
+     9.543
+    ],
+    [
+     13.02,
+     9.543
+    ],
+    [
+     13.77,
+     9.543
+    ],
+    [
+     14.77,
+     9.543
+    ],
+    [
+     15.77,
+     9.543
+    ],
+    [
+     16.02,
+     9.543
+    ]
+   ],
+   "cond": "switching current limit vs VOUT, VIN = 6.6 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7 Switching Current Limit vs. VOUT",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis 0..18 V, 8..11 A)."
+  },
+  "clock_vs_temperature": {
+   "x": "temperature_C",
+   "y": "frequency_kHz",
+   "points": [
+    [
+     -39.49,
+     603.9
+    ],
+    [
+     -29.5,
+     603.4
+    ],
+    [
+     -19.51,
+     602.8
+    ],
+    [
+     -9.83,
+     601.8
+    ],
+    [
+     0.47,
+     601.0
+    ],
+    [
+     10.75,
+     601.2
+    ],
+    [
+     21.05,
+     601.6
+    ],
+    [
+     31.53,
+     601.6
+    ],
+    [
+     47.12,
+     601.6
+    ],
+    [
+     64.3,
+     601.4
+    ],
+    [
+     79.57,
+     601.1
+    ],
+    [
+     92.1,
+     600.2
+    ],
+    [
+     103.47,
+     598.1
+    ],
+    [
+     115.36,
+     598.3
+    ],
+    [
+     125.35,
+     599.2
+    ]
+   ],
+   "cond": "switching frequency, VIN = 3.3 V, VOUT = 8 V",
+   "src": "ds",
+   "loc": "p. 8 Switching Frequency vs. TJ",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis -50..150 C, 540..640 kHz)."
+  },
+  "reference_vs_temperature": {
+   "x": "temperature_C",
+   "y": "reference_mV",
+   "points": [
+    [
+     -40.12,
+     999.93
+    ],
+    [
+     -30.08,
+     999.95
+    ],
+    [
+     -20.05,
+     999.96
+    ],
+    [
+     -10.33,
+     999.9
+    ],
+    [
+     0.02,
+     999.86
+    ],
+    [
+     10.35,
+     999.98
+    ],
+    [
+     20.7,
+     1000.08
+    ],
+    [
+     31.23,
+     1000.1
+    ],
+    [
+     46.88,
+     1000.09
+    ],
+    [
+     64.14,
+     1000.06
+    ],
+    [
+     79.48,
+     1000.03
+    ],
+    [
+     91.99,
+     999.99
+    ],
+    [
+     101.56,
+     999.92
+    ],
+    [
+     112.92,
+     999.9
+    ],
+    [
+     122.96,
+     999.94
+    ],
+    [
+     125.47,
+     999.94
+    ]
+   ],
+   "cond": "FB reference voltage",
+   "src": "ds",
+   "loc": "p. 8 Reference Voltage vs. TJ",
+   "method": "digitized",
+   "uncertainty": "vector path coordinates read from the PDF figure (pdftocairo SVG), mapped linearly from the plot frame with frame edges taken as the printed axis limits (label positions checked against the frame within 1 pt); about +/-0.5 % of full scale; vertices as drawn (axis -50..150 C, 985..1010 mV)."
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "fSW_kHz = 600 (fixed, internal; no RT pin). Light load: MODE high (QFN) = FCCM at 600 kHz; MODE floating = PSM (frequency stretches, pass-through when VIN > VOUT_SET); MODE < 0.6 V = USM (>= 23 kHz, 33 typ). TSOT23-8 has no MODE pin and runs PSM.",
+   "src": "ds",
+   "loc": "p. 16 Operation Mode; p. 5 Electrical Characteristics; p. 3 Pin Functions",
+   "check": "EC fSW 500/600/700 kHz at VIN = 3.3 V, VOUT = 8 V; the p. 8 Switching Frequency vs. TJ curve stays within 598-604 kHz over -40..125 C."
+  },
+  "output_setting": {
+   "expr": "VOUT_V = VREF_V*(1 + R1_ohm/R2_ohm), VREF = 1 V; datasheet form R2 = VREF/(VOUT - VREF)*R1 with R1 100-800 kohm",
+   "src": "ds",
+   "loc": "p. 20 Setting the Output Voltage, Equation (3)",
+   "check": "Figure 5 (p. 23): R1 = 750k, R2 = 107k gives 8.009 V (labelled 8 V). For 12 V with R1 = 750k, Equation (3) gives R2 = 68.2 kohm (computed)."
+  },
+  "uvlo_setting": {
+   "expr": "VIN_ON_V = VEN_ON_V*(1 + RTOP_ohm/RBOT_ohm) + 5e-6*RTOP_ohm; VIN_UVLO_HYS_V = 5e-6*RTOP_ohm; VEN_ON = 1.23 V typ",
+   "src": "ds",
+   "loc": "p. 18 Equations (1)-(2); p. 21 Equations (7)-(8)",
+   "check": "Text (p. 21): for automatic start-up connect EN to VIN through RTOP = 30 kohm for 150 mV hysteresis; 5 uA x 30 kohm = 0.150 V."
+  },
+  "inductor": {
+   "expr": "L_H = VIN_V*(VOUT_V - VIN_V)/(fSW_Hz*VOUT_V*dIL_A), dIL 20-50 % of the maximum average (input) current",
+   "src": "ds",
+   "loc": "p. 20 Selecting the Inductor, Equation (6)",
+   "check": "Design example VIN = 3.3 V, VOUT = 8 V, L = 1.5 uH, fSW = 600 kHz gives dIL = 2.15 A (computed by inverting Equation 6); input current about 6.7 A at 2.5 A out and 90 % efficiency (assumed), so dIL is about 32 %, inside 20-50 %."
+  },
+  "vin_ripple": {
+   "expr": "dVIN_V = VIN_V/(8*fSW_Hz**2*L_H*C1_F)*(1 - VIN_V/VOUT_V)",
+   "src": "ds",
+   "loc": "p. 20 Selecting the Input Capacitor, Equation (4)",
+   "check": "VIN = 3.3 V, VOUT = 8 V, L = 1.5 uH, C1 = 44 uF (Figure 5, 2 x 22 uF nominal) gives 10.2 mV (computed, before DC-bias derating)."
+  },
+  "vout_ripple": {
+   "expr": "dVOUT_V = VOUT_V/(fSW_Hz*RL_ohm*C2_F)*(1 - VIN_V/VOUT_V)",
+   "src": "ds",
+   "loc": "p. 20 Selecting the Output Capacitor, Equation (5)",
+   "check": "VIN = 3.3 V, VOUT = 8 V, RL = 3.2 ohm (2.5 A), C2 = 66 uF (3 x 22 uF nominal) gives 37.1 mV (computed, before DC-bias derating)."
+  },
+  "duty_limit_min_on": {
+   "expr": "VIN_V/VOUT_V <= 1 - tON_MIN_s*fSW_Hz (CCM boost duty D = 1 - VIN/VOUT must exceed tON_MIN*fSW)",
+   "src": "ds",
+   "loc": "p. 17 Minimum On Time and Minimum Off Time (qualitative); p. 5 tMIN_ON, fSW (values); derived",
+   "method": "computed",
+   "check": "tON_MIN = 130 ns typ, fSW = 600 kHz: VIN/VOUT <= 0.922 (computed). M15 worst case 9 V to 12 V needs D = 0.25, an on time of 417 ns."
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.monolithicpower.com/en/mp3437.html",
+   "note": "Product page, where MPS lists SIMPLIS/PSpice models when they exist. Not retrieved: JavaScript challenge page on 2026-12-18; whether a model exists was not confirmed."
+  },
+  {
+   "kind": "reference-design",
+   "url": "https://www.monolithicpower.com/en/ev3437-rp-00a.html",
+   "note": "EV3437-RP-00A evaluation board (QFN-10), the board behind theta_ja = 44 C/W. Not retrieved (same JavaScript challenge)."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns_max",
+   "reason": "tMIN_ON is a typical 130 ns from sample characterization; no guaranteed max."
+  },
+  {
+   "key": "off_time_min_ns",
+   "reason": "a minimum off time exists (p. 17) but no value is printed; maximum duty cycle not given."
+  },
+  {
+   "key": "switch_on_resistance_max",
+   "reason": "RON_L 14 mohm and RON_H 21 mohm are typical only."
+  },
+  {
+   "key": "error_amp_gm_uS",
+   "reason": "internal compensation, no COMP pin; no error-amplifier gm, gain or compensation network published."
+  },
+  {
+   "key": "efficiency_vs_iout_12V",
+   "reason": "efficiency, load-regulation and thermal curves exist only for VOUT = 8 V at VIN 3-4.2 V (p. 10); none at 12 V output."
+  },
+  {
+   "key": "spice_model",
+   "reason": "MPS product page unreachable (JavaScript challenge); no model retrieved."
+  }
+ ],
+ "notes": [
+  "Kind: synchronous boost with integrated switches (M15/M16 \"sync\"), fixed 600 kHz adaptive constant-off-time control with internal compensation. Card for stage15/package15b: vin_V [2.7 start-up (0.8 after start), 16], vout_V [VIN, 16], clock_kHz [500, 700] (fixed 600, not programmable: stage15 fs = 600 kHz fits, 400 kHz does not), feedback_typ_V 1.0, ron_typ_ohm [low, high] = [0.014, 0.021], limit_min_A 8.5 (LS-FET peak, cycle by cycle), on_min_max_ns: no max (130 typ).",
+  "M15/M16 fit (computed, not from the datasheet): 5 V to 12 V at 1 A needs about 2.7 A input at 90 % efficiency; with 1.5 uH at 600 kHz the ripple is 5*(12-5)/(600e3*12*1.5e-6) = 3.24 A p-p, so the peak is about 4.3 A, half the 8.5 A minimum limit. 9 V to 12 V needs D = 0.25 (417 ns on time), well above tON_MIN.",
+  "Output limit is 16 V (VOUT OVP 16 min / 16.5 typ V; SW absolute maximum 18 V). For VOUT_SET above 15 V the layout guide asks for an RC snubber from SW to GND (p. 22).",
+  "There is no output disconnect: in shutdown or start-up VIN reaches VOUT through the HS-FET body diode (inrush must stay below 15 A, p. 20). In PSM with VIN > VOUT_SET the HS-FET is held on (pass-through, VOUT follows VIN); in FCCM it keeps switching at 600 kHz and in USM at about 33 kHz.",
+  "Typical application (p. 23, Figure 5, QFN): VIN 3-4.2 V, VOUT 8 V at 2.5 A, L1 MPL-AL6050-1R5 (1.5 uH), C1 2 x 22 uF, C2 3 x 22 uF + 0.1 uF, C3 (VDD) 4.7 uF, C4 (BST) 0.1 uF, R1 750k, R2 107k, R4 30k EN to VIN, RC snubber R6/C5 not stuffed.",
+  "Layout (p. 22): output capacitors tight to VOUT and GND with a 0.1 uF next to the IC; QFN SW pin is connected underneath the IC through vias; FB divider next to FB, R2 ground near GND pin 4; small input loop C1-L1-SW-GND; GND vias near the IC for heat (no exposed pad).",
+  "Variants: MP3437GRP (QFN-10, this record; MODE pin) and MP3437GJ (TSOT23-8: no MODE pin, PSM only; pins 1 BST, 2 VOUT, 3 SW, 4 GND, 5 FB, 6 VDD, 7 EN, 8 VIN; theta_ja 52 C/W on EVL3437-J-00A); tape and reel suffix -Z; MSL 1; top marking JD (QFN) / BGZ (TSOT).",
+  "EC limits: Note 9 says over-temperature limits come from correlation, not production test; rows marked Note 12 (tMIN_ON, HS ZCD in USM/FCCM, TSD) are sample characterization only."
+ ]
+}
