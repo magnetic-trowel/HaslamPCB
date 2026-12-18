@@ -92,10 +92,12 @@ def _groups(body, net, layer):
     return [(v[0], unary_union(v[1]) if v[1] else None, "port" in v) for v in out.values()]
 
 
-def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()):
+def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=(), limits=None):
     """Escape every group of `body` (module docstring). `external`: nets with pins outside the module. Returns the
     report {escaped, failed, cut_mm2}. Adds port pads, tracks (body.module_tracks, local frame) and their
-    Copper, cuts other nets' copper, grows body.outline, extends body.port_closed."""
+    Copper, cuts other nets' copper, grows body.outline, extends body.port_closed. `limits`: net -> (min width, max
+    width or None, clearance) by the board's rules (io._track_limits): a track is TRACK_W raised to its net's
+    minimum (under its maximum), its clearance CLEAR raised to the net's; the raster's walls take the widest."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import dijkstra
     rep = dict(escaped=[], failed=[], cut_mm2=0.0)
@@ -110,6 +112,12 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
     # nets to treat, the ones with fewer pads first (a lone control pin before a rail)
     nets = sorted({p.net for p in body.pads if p.net and not p.port and (layer in p.layers or ALL in p.layers)},
                   key=lambda n: (n not in first, sum(q.net == n for q in body.pads), n))
+    width, W, C = {}, TRACK_W, CLEAR
+    for n in nets:
+        lo, hi, c = limits(n) if limits else (0.0, None, 0.0)
+        w = max(TRACK_W, lo)
+        width[n] = max(hi, lo) if hi is not None and w > hi else w
+        W, C = max(W, width[n]), max(C, c)
     x0, y0, x1, y1 = body.outline.buffer(MARGIN).bounds
     xs = np.arange(x0, x1 + PITCH, PITCH)
     ys = np.arange(y0, y1 + PITCH, PITCH)
@@ -121,7 +129,7 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
                      + [p.shape for p in body.pads if p.net in sw_nets])
     sw_d = _dist(sw, X, Y)
     near_loop = LOOP_COST * np.clip(1.0 - loop_d / LOOP_REACH, 0.0, 1.0)
-    grow = CLEAR + TRACK_W / 2 + SLACK
+    grow = C + W / 2 + SLACK
     # earlier escapes (this call's and a previous call's), walls for the later ones: (net, polygon)
     drawn = [(c.net, c.shape) for c in body.copper if c.track]
     for net in nets:
@@ -160,7 +168,7 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
         if pin_walls:
             # tight (the retry for what found no way): the pins' walls less a raster cell, a path the raster cannot
             # resolve at full clearance (KiCad may then see a clearance error at a pin's corner)
-            H |= _cells(unary_union(pin_walls).buffer(CLEAR + TRACK_W / 2 + (-PITCH if tight else 0.02)), X, Y)
+            H |= _cells(unary_union(pin_walls).buffer(C + W / 2 + (-PITCH if tight else 0.02)), X, Y)
         # a pin's own lane: straight out along its long axis past its end (how a fine-pitch row escapes; legal with
         # TRACK_W on the axis, but narrower than a raster cell once the neighbours' clearance is taken off)
         lanes = []
@@ -179,7 +187,7 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
         if lanes:
             lane = unary_union(lanes).buffer(PITCH * 0.75, cap_style="flat")
             if pin_walls:
-                lane = lane.difference(unary_union(pin_walls).buffer(CLEAR + TRACK_W / 2 - 0.05))
+                lane = lane.difference(unary_union(pin_walls).buffer(C + W / 2 - 0.05))
             H &= ~_cells(lane, X, Y)
         S = _cells(unary_union(soft).buffer(grow), X, Y) if soft else np.zeros(X.shape, bool)
         LP = _cells(unary_union(loop_cu).buffer(grow), X, Y) if loop_cu else np.zeros(X.shape, bool)
@@ -264,9 +272,9 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
                 if math.dist(coords[0], (p0.x, p0.y)) > 1e-6 and body.pads[near_pad].shape.distance(Point(coords[0])) < 2 * PITCH:
                     coords = [(p0.x, p0.y)] + coords
             line = LineString(coords)
-            tr = line.buffer(TRACK_W / 2, quad_segs=2)      # few vertices: every one is a collision piece in relax
+            tr = line.buffer(width[net] / 2, quad_segs=2)      # few vertices: every one is a collision piece in relax
             # cut the pours it crosses back by the clearance
-            cutter = line.buffer(TRACK_W / 2 + CLEAR)
+            cutter = line.buffer(width[net] / 2 + C)
             new = []
             for c in body.copper:
                 if c.net != net and ALL not in c.layers and on(c.layers) and c.shape.intersects(cutter):
@@ -280,7 +288,7 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
             body.copper[:] = new
             body.copper.append(Copper(net, tr, (layer,), track=True))
             for a, b in zip(coords[:-1], coords[1:]):
-                tracks.append((net, layer, TRACK_W, a, b))
+                tracks.append((net, layer, width[net], a, b))
             drawn.append((net, tr))
             label = f"{body.pads[pads_k[0]].ref}.{body.pads[pads_k[0]].number}"
             ex, ey = coords[-1]
@@ -291,7 +299,7 @@ def escapes(body, spec, layer, notes, external, hint=None, tight=False, first=()
             sq = box(ex - PORT_W / 2, ey - PORT_W / 2, ex + PORT_W / 2, ey + PORT_W / 2)
             body.pads.append(PadShape(body.name, f"port:esc:{label}", net, sq, (layer,), port="esc"))
             pi = len(body.pads) - 1
-            g = unary_union([body.outline, tr.buffer(CLEAR), sq.buffer(0.05)])
+            g = unary_union([body.outline, tr.buffer(C), sq.buffer(0.05)])
             body.outline = Polygon(g.exterior) if isinstance(g, Polygon) else Polygon(g.convex_hull.exterior)
             closed |= set(pads_k)
             body.stage["ports"].append(dict(net=net, role="esc", pad=pi, joined=len(pads_k), left=0,
