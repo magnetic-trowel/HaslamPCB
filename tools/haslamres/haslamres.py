@@ -2185,8 +2185,7 @@ def _write_run(bid, m, att, task_id, hc, aj, adir, ph, evs, bugs, steps, a, phc,
                status=aj.get("status"), error=aj.get("error"), runtime_s=aj.get("runtime_s"), over_time=aj.get("over_time"),
                method_usage=aj.get("method_usage"), adapter_meta=aj.get("adapter_meta"), load_avg=[aj.get("load_avg_start"), aj.get("load_avg_end")],
                job_steps=steps, work=_work(adir), **({"repro_of": run_name(m, att)} if suffix else {}),
-               **({"constraint_override": {k: v for k, v in a._override.items() if k != "haslam"}}
-                  if getattr(a, "_override", None) else {}))
+               **({"constraint_override": dict(a._override)} if getattr(a, "_override", None) else {}))
     write_json(tmp / "run.json", run)
     _keep_restart_files(art, tmp)
     if not (tmp / "restarts.json").exists():
@@ -3490,6 +3489,9 @@ def cmd_rescore_submit(a):
         only = set(Path(a.only[1:]).read_text().split() if a.only.startswith("@") else a.only.split(","))
         boards = [b for b in boards if b in only]
     py = cd.with_name(cd.name + ".venv") / "bin" / "python"
+    haslam = (e.get("haslam") or {}).get("commit")
+    if e.get("constraint_overrides") and haslam and not a.dry_run:
+        ensure_harness(haslam, haslam=True)   # re-applies the runs' change sets (cmd_rescore_job)
     owner = f"rescore-{a.name}"
     pending = _haslamq_active(owner)
     jobs = []
@@ -3501,7 +3503,8 @@ def cmd_rescore_submit(a):
             continue
         sz = board_size_mb(rows[bid])
         jobs.append(dict(cmd=shlex.join([str(py), str(cd / "tools" / "haslamres" / "haslamres.py"), "rescore-job", "--board", bid,
-                                         "--harness", harness, "--methods", ",".join(sorted(mids))]),
+                                         "--harness", harness, "--methods", ",".join(sorted(mids)),
+                                         *(["--haslam", haslam] if haslam else [])]),
                          name=f"{owner}:{bid}", cpus=2, mem=f"{1.5 + 0.12 * sz + 0.3 * heap_gb(sz):.1f}G",
                          disk=f"{int(200 + 20 * sz)}M", timeout=f"{int(min(24 * 3600, 1800 + len(todo) * (600 + 240 * sz)))}s",
                          prio=a.prio))
@@ -3525,7 +3528,10 @@ def cmd_rescore_submit(a):
 
 def cmd_rescore_job(a):
     """One board: score its runs' stored outputs again with harness a.harness's scorer, on the task each run was
-    made on (prepared again by the harness that prepared it, from the task cache when it can)."""
+    made on (prepared again by the harness that prepared it, from the task cache when it can). A run made under an
+    experiment's rule changes (its run.json `constraint_override`) is scored on that task: the same change set,
+    checked by its sha256, applied again (apply_override) in a workspace of its own, so tasks without it stay as
+    prepared."""
     bid = a.board
     row = corpus_rows()[bid]
     eid = evaluators_for(a.harness, a.harness, kicad_version())["drc"]
@@ -3552,22 +3558,44 @@ def cmd_rescore_job(a):
     py = cd.with_name(cd.name + ".venv") / "bin" / "python"
     groups = defaultdict(list)
     for d, r in todo:
+        ov = (r.get("constraint_override") or {}).get("sha256")
         if _is_reference(r):  # the human layout: the board as this harness prepares it, on this harness's route task
-            groups[(a.harness, None, "route")].append((d, r))
+            groups[(a.harness, None, "route", ov)].append((d, r))
         else:                 # a method's output: on the task its run was made on, prepared by the harness that prepared it
-            groups[(run_prepared_by(r), r["task_id"], _run_kind(r))].append((d, r))
+            groups[(run_prepared_by(r), r["task_id"], _run_kind(r), ov)].append((d, r))
     written, failed = 0, []
-    for (phc, tid, kind), items in groups.items():
+    for (phc, tid, kind, ovsha), items in groups.items():
         steps = {}
-        task, rc, to, starved = _prepare(bid, phc, sorted({INPUT_KIND.get(kind, kind)}), ws, env, log, steps, f"prepare-{phc[:8]}")
+        ov, gws = None, ws
+        if ovsha:
+            ov = items[0][1]["constraint_override"]
+            p = Path(ov.get("path") or "")
+            haslam = ov.get("haslam") or getattr(a, "haslam", None)
+            why = (f"its change set {p} is gone" if not p.is_file() else
+                   f"its change set {p} changed since (sha256 {ov['sha256'][:12]})" if sha256_file(p) != ovsha else
+                   "the haslam commit that applies its change set is not known (--haslam)" if not haslam else None)
+            if why:
+                failed += [f"{r['run']}: not re-scored: {why}" for _, r in items]
+                continue
+            gws = ws / f"ov-{ovsha[:12]}"   # its own task copy: the change set is written into it
+            gws.mkdir(parents=True, exist_ok=True)
+            if not (gws / "src").exists():
+                (gws / "src").symlink_to(ws / "src")
+        task, rc, to, starved = _prepare(bid, phc, sorted({INPUT_KIND.get(kind, kind)}), gws, env, log, steps, f"prepare-{phc[:8]}")
         if task is None:
             failed += [f"{r['run']}: task not prepared (harness {phc[:7]}, rc {rc}, timed out {to}"
                        f"{', at the job deadline' if starved else ''})" for _, r in items]
             continue
+        if ov:
+            try:
+                apply_override(dict(ov, path=str(p)), task, haslam)
+            except SystemExit as x:
+                failed += [f"{r['run']}: not re-scored: {x}" for _, r in items]
+                continue
         scored_on = None
         if tid is None:   # the human runs' group
             rec = read_json(task / "task.json") or {}
-            scored_on = ident(task_recipe_of(rec, row, "route", kicad_version()))
+            scored_on = ident(task_recipe_of(rec, dict(row, constraint_override=ov) if ov else row, "route", kicad_version()))
             keep = []
             for d, r in items:
                 sha = ((task_meta(bid, r["task_id"]) or {}).get("recipe") or {}).get("board_sha256")
@@ -3579,7 +3607,7 @@ def cmd_rescore_job(a):
             if not items:
                 continue
         key = {r["run"]: HUMAN_REF if _is_reference(r) else r["run"] for _, r in items}  # every human run: one score
-        man_p = ws / f"rescore-{phc[:8]}-{kind}.json"
+        man_p = ws / f"rescore-{phc[:8]}-{kind}{'-' + ovsha[:12] if ovsha else ''}.json"
         runs = [f"{r['run']}={d / 'output.kicad_pcb.gz'}:{kind}:0" for d, r in items if not _is_reference(r)]
         if len(runs) < len(items):  # as haslambench's reference adapter: its output is the task's reference board
             runs.append(f"{HUMAN_REF}={task / 'reference' / 'board.kicad_pcb'}:route:1")
@@ -3601,6 +3629,7 @@ def cmd_rescore_job(a):
             ev = dict(schema=SCHEMA, evaluator=eid, run=r["run"], at=now(), rescored=True, rescored_with=a.harness,
                       task_prepared_by=phc, score_version=man.get("score_version"), status=got.get("status"),
                       **({"human_from": "board", "task_id": scored_on} if scored_on else {}),
+                      **({"constraint_override": ovsha} if ovsha else {}),
                       error=got.get("error"), score=got.get("score"), scoring_usage=got.get("scoring_usage"),
                       probe=(old or {}).get("probe"), probe_from=(old or {}).get("evaluator") if (old or {}).get("probe") else None)
             for tag, path in (got.get("drc") or {}).items():
@@ -3918,6 +3947,7 @@ def main():
     s = sub.add_parser("rescore-job", help="one board's re-scoring (what each queued job runs)")
     s.add_argument("--board", required=True), s.add_argument("--harness", required=True)
     s.add_argument("--methods", required=True)
+    s.add_argument("--haslam", help="the experiment's haslam commit: applies the change sets of runs made under one")
     s.set_defaults(f=cmd_rescore_job)
     s = sub.add_parser("rephysics-job", help="one board's physics re-evaluation (what each queued job runs)")
     s.add_argument("--board", required=True), s.add_argument("--harness", required=True), s.add_argument("--haslam", required=True)

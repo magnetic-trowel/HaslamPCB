@@ -503,6 +503,69 @@ def test_rescore_job_scores_the_human_layout_on_its_own_harnesss_task(tmp_path, 
     ev = json.loads((tmp_path / "runs" / "m.a0" / "evals" / "eid.json").read_text())
     assert ev["task_prepared_by"] == "d" * 40 and "human_from" not in ev
 
+def test_rescore_job_scores_a_run_made_under_a_change_set_on_that_task(tmp_path, monkeypatch):
+    """A run made under an experiment's rule changes (run.json constraint_override) is re-scored on the task with
+    the same change set applied again, in a task copy of its own (runs without it keep the plain task); a change set
+    that changed since, or is gone, is not re-scored on the wrong rules."""
+    import json
+    import hashlib
+    todo = _remeasure_env(tmp_path, monkeypatch, [("human.a0", "h", "9"), ("human.a1", "h", "9"), ("m.a0", "m", "d"),
+                                                  ("m.a1", "m", "d"), ("m.a2", "m", "d")])
+    ch = tmp_path / "boards" / "b1" / "overrides" / "relaxed.json"
+    ch.parent.mkdir(parents=True)
+    ch.write_text(json.dumps({"changes": [{"rule": "clearance", "value": 0.1}]}))
+    sha = hashlib.sha256(ch.read_bytes()).hexdigest()
+    ov = dict(name="relaxed", path=str(ch), sha256=sha)
+    gone = dict(name="old", path=str(tmp_path / "nope.json"), sha256="0" * 64)
+    for d, r in todo:
+        if r["run"] in ("human.a1", "m.a1"):
+            r["constraint_override"] = ov
+        if r["run"] == "m.a2":
+            r["constraint_override"] = gone
+    monkeypatch.setattr(haslamres, "evaluators_for", lambda h, k, kc: dict(drc="eid"))
+    monkeypatch.setattr(haslamres, "_rescore_todo", lambda bid, mids, eid: todo)
+
+    def fake_prepare(bid, phc, inputs, ws, env, log, steps, step="prepare"):
+        task = ws / f"task-{phc[:1]}"
+        task.mkdir(parents=True, exist_ok=True)
+        (task / "task.json").write_text(json.dumps(dict(pcb_sha256="sha", task_spec=11)))
+        return task, 0, False, False
+    monkeypatch.setattr(haslamres, "_prepare", fake_prepare)
+    applied = []
+    monkeypatch.setattr(haslamres, "apply_override", lambda o, task, haslam: applied.append((o["sha256"], task, haslam)))
+    specs = []
+
+    def fake_run(cmd, log, env, timeout):
+        cmd = [str(x) for x in cmd]
+        got = [x for i, x in enumerate(cmd) if cmd[i - 1] == "--run"]
+        specs.append((cmd[cmd.index("--task") + 1], sorted(got)))
+        Path(cmd[cmd.index("--out") + 1]).write_text(json.dumps(dict(score_version=10, runs={
+            x.split("=")[0]: dict(status="ok", score=dict(errors=1), drc={}) for x in got})))
+        return 0, False
+    monkeypatch.setattr(haslamres, "run_logged", fake_run)
+    a = type("A", (), dict(board="b1", harness="c" * 40, methods="h,m", haslam="k" * 40))()
+    assert haslamres.cmd_rescore_job(a) == 0
+    ws, ows = tmp_path / "ws", tmp_path / "ws" / f"ov-{sha[:12]}"
+    assert sorted(applied) == sorted([(sha, ows / "task-c", "k" * 40), (sha, ows / "task-d", "k" * 40)])
+    out = lambda n: f"{n}={tmp_path / 'runs' / n / 'output.kicad_pcb.gz'}:route:0"
+    ref = lambda t: f"{haslamres.HUMAN_REF}={t / 'reference' / 'board.kicad_pcb'}:route:1"
+    assert sorted(specs) == sorted([(str(ws / "task-c"), [ref(ws / "task-c")]), (str(ws / "task-d"), [out("m.a0")]),
+                                    (str(ows / "task-c"), [ref(ows / "task-c")]), (str(ows / "task-d"), [out("m.a1")])])
+    plain = haslamres.ident(dict(board_sha256="sha", task_spec=11, kind="route", kicad="10.0.7"))
+    changed = haslamres.ident(dict(board_sha256="sha", task_spec=11, kind="route", kicad="10.0.7", constraint_override=sha))
+    ev = lambda n: json.loads((tmp_path / "runs" / n / "evals" / "eid.json").read_text())
+    assert ev("human.a0")["task_id"] == plain and "constraint_override" not in ev("human.a0")
+    assert ev("human.a1")["task_id"] == changed and ev("human.a1")["constraint_override"] == sha
+    assert ev("m.a1")["constraint_override"] == sha and "constraint_override" not in ev("m.a0")
+    assert not (tmp_path / "runs" / "m.a2" / "evals" / "eid.json").exists()      # its change set is gone
+    ch.write_text(json.dumps({"changes": []}))                                    # changed since the run
+    for n in ("human.a1", "m.a1"):
+        (tmp_path / "runs" / n / "evals" / "eid.json").unlink()
+    applied.clear()
+    assert haslamres.cmd_rescore_job(a) == 1                                      # nothing re-scored: failed
+    assert applied == [] and not (tmp_path / "runs" / "m.a1" / "evals" / "eid.json").exists()
+
+
 def _xr(method, board, xc, kind="route"):
     return dict(_r(method, board, 0, False), xc=xc, kind=kind)
 
