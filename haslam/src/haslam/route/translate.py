@@ -14,7 +14,10 @@ fixed wiring are kept):
 - pins: each component placement names a clearance class for each of its pins;
 - obstacles: KiCad's keepouts (outline holes, rule areas, NPTH holes) are replaced by the
   plan's, held in one virtual component placed at the origin (a component's keepouts can
-  name a clearance class; board-level keepouts are read before the classes exist); copper
+  name a clearance class), except the tracks-only ones (wire_keepout), which are board-level:
+  Freerouting reads wire_keepout in the structure only and skips it in an image without a word
+  (tr-pexp: 132 tracks through rule areas that forbid tracks on the first route), and resolves a
+  board-level keepout's clearance class once the network is read; copper
   graphics that carry a net, and the fills of haslam.route.critical's zones, are pins of that
   component (centred inside their copper), listed in their net;
 - vias: one padstack per routing class at its real size, named Via[0-n]_<D>:<d>_um in
@@ -797,6 +800,10 @@ def apply(tree, plan, info):
         for main, windows in _shape_nodes(ob, lname, cu):
             name = f"ko{n_ko}"
             n_ko += 1
+            if ob.kind == "wire_keepout":
+                # board-level: in an image Freerouting drops it (module docstring)
+                struct.append([ob.kind, name, main, *windows, ["clearance_class", ob.cls]])
+                continue
             image.append([ob.kind, name, main, *windows])
             place.append([ob.kind, name, ["clearance_class", ob.cls]])
     # copper graphics of a net: pins of the obstacle component in that net
@@ -824,7 +831,7 @@ def apply(tree, plan, info):
             dsn_nets[net].append(pins)
         pins.append(f"{OBSTACLE_REF}-{pin_id}")
         n_gp += 1
-    if n_ko or n_gp:
+    if len(image) > 2:            # keepouts or pins of the obstacle component
         lib.append(image)
         placement.append(["component", OBSTACLE_IMAGE, place])
     summary["obstacles"] = n_ko
