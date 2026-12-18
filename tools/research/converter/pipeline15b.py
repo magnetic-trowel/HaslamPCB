@@ -112,6 +112,7 @@ def seed_batch(out,h,executor):
 
 def solve(task):
     from broad15b import field_options,extract,simulate
+    from energy15f import EnergyError
     from switch15 import metrics
     out,n,known = task
     r = read(out/(n+'.route'))
@@ -125,8 +126,8 @@ def solve(task):
                            density='distribution_bus' in r,**field_options(r))
         try:
             f = assemble()
-        except ArithmeticError as exc:
-            if not r.get('adaptive') or str(exc)!='nonpositive diffusion time':
+        except EnergyError as exc:
+            if not r.get('adaptive'):
                 raise
             # Change the initial lattice, keeping the geometry and RAM budget.
             # Never clip an unphysical eigenvalue or hide a failed retry.
@@ -135,9 +136,7 @@ def solve(task):
             r['failures'].append(str(exc))
             try:
                 f = assemble()
-            except ArithmeticError as second:
-                if str(second)!='nonpositive diffusion time':
-                    raise
+            except EnergyError as second:
                 r['failures'].append(str(second))
                 r.update(span_mm=start_pitch,resolved_mm=1.5)
                 f = assemble()
@@ -149,6 +148,7 @@ def solve(task):
         if f.get('hot'):
             from density15d import distribution
             r['density'] = distribution(f)
+        r['energy'] = f['energy']
         if f['mesh_history']:
             r['mesh_history'] = f['mesh_history']
         r.update(screen=first,metrics=metrics(rows),rows=rows,witness=w,

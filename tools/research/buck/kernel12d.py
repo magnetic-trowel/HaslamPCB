@@ -70,7 +70,7 @@ def pairs(G,rows,cols,symmetric,old,prior,tri,center,normal,area,radius,length,u
                 G[b,a] = g
 
 
-def geometry_data(mesh):
+def geometry_data(mesh,*,diagonal=True):
     tri,t = mesh.xyz,mesh.thickness
     c,a,n = geo = geometry(mesh)
     delta = tri-c[:,None]
@@ -79,7 +79,7 @@ def geometry_data(mesh):
     edge = np.roll(tri,-1,axis=1)-tri
     length = np.linalg.norm(edge,axis=2)
     unit = np.cross(edge,n[:,None])/length[:,:,None]
-    return _volume_self(mesh,geo),(tri,c,n,a,radius,length,unit,c[:,None]+delta/2,
+    return (_volume_self(mesh,geo) if diagonal else None),(tri,c,n,a,radius,length,unit,c[:,None]+delta/2,
                                   n*t[:,None]/math.sqrt(12),t,cov,cov.trace(axis1=1,axis2=2))
 
 

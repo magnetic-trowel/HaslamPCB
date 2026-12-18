@@ -8,6 +8,7 @@ from diffusion import cycle_basis,Spectrum,symmetric
 from field2 import _mass
 from prism import constraints
 from kernel12d import magnetic
+from energy15f import guard,EnergyError
 from thermal46 import prism_factors
 
 
@@ -35,7 +36,7 @@ def update_factor(b,prior=None):
     return factor,k
 
 
-def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kernel=magnetic):
+def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kernel=magnetic,energy_check=guard):
     start = perf_counter()
     B,D,P,normal,arms,var,area,z0,z1 = constraints(mesh,drives,1,band,grant,er,cache)
     avg = sp.diags(.5*mesh.thickness) @ (z0+z1)
@@ -64,6 +65,9 @@ def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kern
     h = symmetric(h)*1e-7
     stats['assembly_s'] = perf_counter()-t
     t = perf_counter()
+    stats['energy'] = energy_check(h,mass)
+    stats['energy_s'] = perf_counter()-t
+    t = perf_counter()
     b = symmetric(mass[p:,p:])
     root,k = update_factor(b,prior)
     stats.update(reused_pivots=k,factor_s=perf_counter()-t)
@@ -77,8 +81,9 @@ def project(mesh,drives,er,cache,prior=None,order=8,*,band=78e6,grant=4<<30,kern
     if info:
         raise ArithmeticError('cycle whitening failed')
     tau,v = linalg.eigh(white,lower=True,driver='evd')
-    if np.any(tau<=0):
-        raise ArithmeticError('nonpositive diffusion time')
+    if not np.isfinite(tau).all() or np.any(tau<=0):
+        raise EnergyError('nonpositive diffusion time')
+    stats['tau_min_s'] = float(tau[0])
     v = linalg.solve_triangular(root,v,lower=True,trans='T')
     link = h[p:,:p]+h[p:,p:] @ correction
     port = h[:p,:p]+h[:p,p:] @ correction+correction.T @ link

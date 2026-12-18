@@ -194,3 +194,17 @@ python -c "from pathlib import Path; from watch15c import stream; stream(Path('O
 ```
 
 The audit fills missing replays, runs the independent controller and ngspice checks and compares all raw and operating fronts. It also records mesh exclusions and retries. The study targets the same four-switch stress experiment as M15d. The production search can separately explore multiple extents and adaptive fields through pipeline15b.search. Set incremental='density' for the previous solver policy. Use incremental='adaptive' for an exploratory search with a 4 GiB field workspace. The ordinary spread search ranks the area-based reference solves. Recheck the entire adaptive population on a common reference policy before relying on close rankings. An off setting for pours prevents growth. See [M15e](../../../docs/research/physics/converter-synthesis.md#m15e-routing-recovery-and-heat-spreading) for qualifications.
+
+## M15f magnetic energy checks
+
+Use the frozen M15e crossing directory as SOURCE. Include the original .adaptive, .route, .failed and .kicad_pcb files. Use a fresh WORK directory and run all scripts from tools/research/converter. The diagnostic command is optional and reports the strongest original shared-edge coupling on the initial adaptive mesh before dense assembly.
+
+```
+python diagnose15f.py SOURCE b00321 --adaptive
+python study15f.py SOURCE WORK 4
+python audit_pairs15f.py SOURCE WORK
+python controls15f.py SOURCE WORK
+python audit15f.py SOURCE WORK REPORT
+```
+
+The study explicitly replays the original kernel and records the energy check without stopping the historical eigensolve. Normal solver calls enforce the check. The holdout reruns uniform failures and the two M15e finalists. Keep numerical evidence from different solver revisions separate. See [M15f](../../../docs/research/physics/converter-synthesis.md#m15f-magnetic-energy-and-failed-diffusion-modes) for methods and limits.

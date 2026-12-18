@@ -172,6 +172,7 @@ A separate serial comparison alternated which solver ran first on each saved boa
 - [x] M15c. Add incremental route reuse, power reinforcement and paired yield and resistance controls.
 - [x] M15d. Drive four-switch placement and power distribution from broadband current density and audit operating extrema.
 - [x] M15e. Recover routing failures, evolve connected ground spreaders and compare bounded adaptive meshes.
+- [x] M15f. Check positive energy before whitening and correct strong coplanar mutual interactions.
 - [ ] Qualify support components, dispersed banks, paste, thermal vias and package parasitics. Close the broadband voltage feedback loop and calibrate switching losses.
 - [ ] Validate actual startup, DCM, light load, dropout, protection, controller transitions, hysteresis, stability and reverse current. Compare overlapping architectures at fixed budget.
 - [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
@@ -406,6 +407,48 @@ The largest spread on this wiring won efficiency (b00567). The coolest layout (b
 **Adaptive mesh qualification.** Of 202 spreads, 151 solved on the first 4 GiB mesh, 12 more on a shifted pitch and 11 after restricting extra refinement to longer edges. Twenty-eight retained nonpositive modes. Seven more had uncertain transitions, leaving 167 comparable boards. Pairwise agreement varied from 97.7% to 98.9% across objectives. The adaptive meshes retained only 3 of 9, 6 of 14 and 9 of 18 reference front members on that common subset. At the efficiency winner, uniform 1.5 mm pitch called for a conservative 42.83 GB allocation estimate for 10,524 faces. Adaptive refinement used 3,589 faces under 4 GiB, giving 70.82 °C versus 71.13 °C at the reference pitch. The 6 and 8 GiB adaptive checks failed positivity on both finalists. Keep adaptive results exploratory. More cells alone do not guarantee convergence. Resolve the modal failures, incorporate AC indicators and repeat the independent comparison before using adaptive estimates for irreversible pruning.
 
 **Timing.** Two warm serial rounds covered five matched parent and spread pairs, one per initial extent, with both stress sweeps. Ten M15d parent solves took 20.84 s, the spread reference search 29.19 s, adaptive spreads 44.87 s and full spread replays 119.94 s. Reference search was 4.11× faster than full replay and cost 40% more than solving the smaller parent layouts. Median recorded layout time for a first-pass spread was 1.05 s versus 5.18 s for the archived M15d population. These layout timings are observational. A long interruption, two KiCad timeouts and competing jobs invalidate end-to-end wall-time comparisons. Preserve all failures in the counts.
+
+### M15f. Magnetic energy and failed diffusion modes
+
+[Audit](converter-m15f-audit.json) · [Mesh results](converter-m15f-meshes.json) · [Shared-edge reference data](converter-m15f-pairs.json) · [Reproduction](../../../tools/research/converter/README.md#m15f-magnetic-energy-checks)
+
+**Failure mechanism.** At a fixed mesh the magnetic energy is a quadratic form. The relaxation times are generalized eigenvalues of the inductance and resistance on independent circulating currents. Positive definite forms imply strictly positive times. A negative time would produce a growing exponential in a passive conductor. Checking only terminal impedance at selected frequencies can miss a weakly coupled internal direction.
+
+The old self term integrated the triangular distribution of depth differences. Mutual terms used two Gaussian points per thickness and three receiver points. Equal coplanar foils then put half the depth weight at exactly zero separation. Thin, adjacent triangles created during plane refinement make that sampling error particularly large. For example, in b00321 the two ground triangles share a side about 1.87 mm long, have altitudes near 14 µm, and sit in 70 µm copper. The approximate mutual coefficient was 5,777 m⁻¹, exceeding the geometric mean of the self coefficients, about 5,729 m⁻¹. Reintegrating gives 5,387 m⁻¹ on identical copper. These are scalar interaction coefficients before projection onto physical current paths.
+
+[Ekman et al.](https://www.diva-portal.org/smash/get/diva2%3A976911/FULLTEXT01.pdf) describe the connection between partial-element errors, mesh quality and stability. [Reid et al.](https://arxiv.org/abs/1312.1703) develop transformations for singular Galerkin integrals. Our implementation uses a square-to-triangle transform, an analytical source potential and a separate depth integral. It is a specialized treatment of neighboring coplanar prisms, not the complete generalized Taylor–Duffy method.
+
+**Detection and correction.**
+
+1. Before allocating a dense kernel, an optional shared-edge probe reports the worst original coupling ratio, the triangle locations and nets. The bound is `|Gij| < sqrt(Gii Gjj)` for distinct volume elements. A failing pair can be outside the admissible current space. A passing set of pairs can still contain an indefinite larger block. Never use this probe alone to reject a board or certify a solve.
+2. During converter extraction, recompute strongly coupled, equal-thickness coplanar interactions in both directions. Use normalized absolute depth difference s with density 2(1−s), and change variables to s = z². Integrate both receiver coordinates and depth with order 10 Gauss rules. The 0.45 coupling cutoff selects integration work. It does not define acceptable physics. The solver still checks all pair bounds and the complete assembled energy. Curved, unequal-depth or folded elements have no automatic correction from this coplanar formula.
+3. Before whitening or extracting modes, [check both assembled forms](../../../tools/research/buck/energy15f.py) on the full port and circulation basis. Apply shifted Cholesky to a copy, using [Rump, Corollary 2.4 and Section 3, bound I](https://www.tuhh.de/ti3/paper/rump/Ru06c.pdf). Use n times the largest diagonal to bound the trace and a conservative shift of 4 n(n+1) eps times the largest diagonal, with one additional downward rounding step. Reject unsupported scales, nonfinite entries, asymmetry and failed pivots. The shift is never added to the simulation. A failed shifted factorization means unverified and need not mean strictly negative.
+4. Keep complete-spectrum finite and positivity checks before reduction, and keep the high-frequency and reduced-model checks. On failure, adaptive search can retry another mesh and otherwise withholds that solve. A successful numerical check concerns the assembled binary64 matrices under the arithmetic and factorization assumptions. It cannot certify geometry import, convergence, high-frequency modeling, semiconductor behavior or measured board performance. Do not clip modes or infer physical accuracy from passivity.
+
+**Independent pair check.** For the strongest shared-edge warning on each previously failed adaptive board, integrate both along-edge coordinates analytically with the primitive x asinh(x/r) − hypot(x,r). The remaining two cross-section coordinates and absolute depth are integrated with 32 and 64 point rules. This calculation uses neither the production triangle potential nor its receiver rule. Repeating with the old discrete depths isolates depth aliasing. This is an independent numerical check for those pairs only.
+
+#### M15f measurements
+
+The experiment reconstructed the 202 initial adaptive meshes at 4 GiB, with no edits to copper. All 51 original failures recurred with the historical integration. The other 151 remained successful.
+
+| Test | Original failures | Previously passing |
+| --- | ---: | ---: |
+| Shared-edge bound warned | 45 / 51 | 3 / 151 |
+| Full energy check rejected before whitening | 51 / 51 | 0 / 151 |
+| Corrected solver passed | 51 / 51 | 151 / 151 |
+
+Recomputing only coplanar pairs above 0.75 at order 8 recovered 49 of 51. Extending the work to 0.45 at order 10 recovered all 51. These are engineering choices tested together, without a claim of optimal cutoff. The independent strip reference on 51 selected interactions measured median absolute relative error of 8.18% originally, 5.26% with exact longitudinal integration but the old discrete depths, and 0.00106% with the new rule. The corresponding maxima were 63.40%, 61.71% and 0.0672%. The 32 versus 64 point reference discrepancy reached 0.00269%. These selected extreme interactions do not represent average board error. Six rejected boards passed all two-element checks. Local bounds cannot replace the global energy condition.
+
+The separate 29 uniform-mesh failures all passed the new field solve. One still required an uncertain controller transition. A synthetic suite with positive two-variable minors accepted 128 positive controls and rejected 128 indefinite and 128 nominally singular matrices. A regression also forces a negative kernel and verifies that the eigensolver is never reached.
+
+The median preflight took 0.60 s and the assembled energy check took 0.047 s. Preflight is optional since it is only a warning. The median additional integration time was 1.60 s under concurrent load. These worker times do not constitute a serial speed comparison.
+
+| M15e finalist at 8 V, 1.25× stress | Corrected uniform | Adaptive 4 GiB | Adaptive 6 GiB | Adaptive 8 GiB |
+| --- | ---: | ---: | ---: | ---: |
+| b00565, temperature | 70.54 °C | 69.85 °C | 69.69 °C | 69.64 °C |
+| b00567, efficiency | 71.13 °C | 70.82 °C | 70.69 °C | 70.66 °C |
+
+These are peak temperatures using full circulation modes at the original hot case. All four larger-budget failures now complete. The smaller increments are encouraging, but the two mesh policies still differ by up to 0.90 °C here. No new Pareto claim follows from this stability study. Repeat independent adaptive front verification before promoting it to the default search.
 
 ## M16. Search circuits and geometry together
 

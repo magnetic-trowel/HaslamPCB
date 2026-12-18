@@ -5,6 +5,7 @@ from time import perf_counter
 import numpy as np
 from board15 import StageBoard,thermal_geometry,thermal
 from field12d import project
+from energy15f import verified_kernel
 from catalog13 import require
 from stage15 import ASSUMPTIONS
 from switch15 import operating
@@ -22,7 +23,7 @@ def field_options(record):
     return dict(span=record['span_mm'],grant=10<<30)
 
 
-def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=False,grant=4<<30,adaptive=False,resolved_mm=0.):
+def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=False,grant=4<<30,adaptive=False,resolved_mm=0.,assembly=None):
     start = perf_counter()
     history = []
     if adaptive:
@@ -37,8 +38,12 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=
     else:
         d = StageBoard(path,m['kind'],span,True,repair_seams=repair_seams)
     d = thermal_geometry(d)
+    evidence = {}
+    if assembly is None:
+        assembly = dict(kernel=verified_kernel(evidence))
     sources,_,stats = project(d.mesh,d.drives,4.2,{},order=100000 if direct else 8,
-                              band=band,grant=grant)
+                              band=band,grant=grant,**assembly)
+    evidence.update(check=stats['energy'],check_s=stats['energy_s'],tau_min_s=stats['tau_min_s'])
     f = sources.model
     # Static flux derivative for the series inductor path. Use the instantaneous
     # high-frequency inductance at the commutations.
@@ -49,7 +54,7 @@ def extract(path,m,direct=False,span=1.5,band=BAND,*,repair_seams=False,density=
     require(np.allclose(heat.sum(axis=0),f.R,atol=1e-9,rtol=1e-8),'DC loss mismatch')
     t = perf_counter()
     mesh = thermal(d)
-    return dict(mesh_history=history,domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
+    return dict(energy=evidence,mesh_history=history,domain=d if density else None,R=f.R,L=L,heat=heat,thermal=mesh,contacts=list(d.contacts),
                 sources=sources,thickness=d.mesh.thickness,field_s=t-start,thermal_s=perf_counter()-t,
                 faces=len(a),modes=len(f.tau),cycles=stats['cycles'])
 
