@@ -164,6 +164,15 @@ def test_task_content_covers_inputs_not_paths_or_reports(tmp_path):
     assert haslamres.task_content(_task_dir(tmp_path / "d"), "place") is None
 
 
+def test_task_content_leaves_out_the_scorers_strict_report_cached_beside_the_input(tmp_path):
+    # the scorer caches drc-strict.json beside the input at the first score: a task copied after one job scored
+    # it must have the content of one copied before (spec12-main: the second job of a board refused its task)
+    a = _task_dir(tmp_path / "a")
+    before = haslamres.task_content(a, "route")
+    (a / "route" / "input" / "drc-strict.json").write_text('{"date": "now"}')
+    assert haslamres.task_content(a, "route") == before
+
+
 def _store(tmp_path, monkeypatch, old_content, new_content):
     """A board with a spec-9 route task (a run of method m on it, prepared by harness h9) and a spec-10
     route task of the same board file and KiCad, each with the recorded content."""
