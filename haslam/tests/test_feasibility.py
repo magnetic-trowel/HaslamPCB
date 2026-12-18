@@ -3,6 +3,7 @@
 """haslam.feasibility: each check on small boards written here (no KiCad), the stop of the run commands, and the
 recorded rule changes."""
 import json
+import re
 import math
 
 import pytest
@@ -43,7 +44,9 @@ def write_board(path, parts, nlayers=2, pro=None, size=(60, 60), tracks=()):
         out.append(f'\t\t(property "Reference" "{ref}" (at 0 0) (layer "F.Fab"))')
         for num, dx, dy, w, h, net, shape in pads:
             ns = f' (net {nid[net]} "{net}")' if net else ""
-            out.append(f'\t\t(pad "{num}" smd {shape} (at {dx} {dy}) (size {w} {h}) (layers "F.Cu"){ns})')
+            pid = sum(len(p[4]) for p in parts[:k]) + [p[0] for p in pads].index(num) + len(out)
+            out.append(f'\t\t(pad "{num}" smd {shape} (at {dx} {dy}) (size {w} {h}) (layers "F.Cu"){ns} '
+                       f'(uuid "10000000-0000-0000-0000-{pid:012d}"))')
         out.append("\t)")
     for net, (x0, y0), (x1, y1), w in tracks:
         out.append(f'\t(segment (start {x0} {y0}) (end {x1} {y1}) (width {w}) (layer "F.Cu") (net {nid[net]}))')
@@ -133,14 +136,88 @@ def test_same_net_pads_are_not_findings_and_pads_of_no_net_are(tmp_path):
         assert (f[0]["evidence"]["pairs"] if f else 0) == want, nets
 
 
+def test_a_pair_of_no_net_items_does_not_set_the_clearance_of_pairs_of_nets(tmp_path):
+    """Two items of no net get the board minimum (no net class applies), two items of nets their class clearance:
+    the clearance memo keeps them apart, whichever pair is checked first."""
+    b = write_board(tmp_path / "board.kicad_pcb", [
+        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "", "rect"), ("2", 0.4, 0, 0.3, 1, "", "rect")]),
+        ("U2", 20, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect")])])
+    f = [x for x in check(b, movable="none")["findings"] if x["code"] == "pad_spacing_below_clearance"]
+    assert f and f[0]["evidence"]["pairs"] == 1 and f[0]["evidence"]["where"][0]["a"].startswith("U2")
+
+
+def test_pads_kicad_does_not_check_against_each_other_are_not_findings(tmp_path):
+    """KiCad's copper clearance test leaves out pads of one footprint with the same number (PAD::SameLogicalPadAs:
+    a mounting hole's ring and its via pads, unconnected-(...)_1/_2 copies of one exposed pad) and pads of one
+    net-tie group (net_tie_pad_groups)."""
+    b = write_board(tmp_path / "board.kicad_pcb", [
+        ("H1", 10, 10, True, [("1", 0, 0, 1, 1, "", "rect"), ("1", 0.5, 0, 1, 1, "", "rect")]),
+        ("U1", 20, 10, True, [("9", 0, 0, 1, 1, "unconnected-(U1-EPAD-Pad9)", "rect"),
+                              ("9", 1.05, 0, 1, 1, "unconnected-(U1-EPAD-Pad9)_1", "rect")]),
+        ("JP1", 30, 10, True, [("1", 0, 0, 1, 1, "A", "rect"), ("2", 0.9, 0, 1, 1, "B", "rect")])])
+    assert [f["code"] for f in check(b, movable="none")["findings"]] == ["footprint_pads_overlap"]   # JP1 1-2
+    txt = b.read_text().replace('(property "Reference" "JP1" (at 0 0) (layer "F.Fab"))',
+                                '(property "Reference" "JP1" (at 0 0) (layer "F.Fab")) (net_tie_pad_groups "1, 2")')
+    b.write_text(txt)
+    assert check(b, movable="none")["findings"] == []
+
+
+def test_fixed_copper_the_inputs_own_drc_report_lists_is_reported_not_a_stop(tmp_path):
+    """A scorer that takes the input's own violations off an output's (haslambench score 16: same type, same items by
+    uuid) counts none of them against a layout: listed in drc.json beside the input, they are a warning; a pair the
+    report does not list (it stops at a cap) still blocks."""
+    b = write_board(tmp_path / "board.kicad_pcb", [
+        ("U1", 10, 10, True, [("1", 0, 0, 0.3, 1, "A", "rect"), ("2", 0.4, 0, 0.3, 1, "B", "rect"),
+                              ("3", 0.8, 0, 0.3, 1, "C", "rect")])])
+    from haslam.board import kicad_file as K
+    pads = K.load(b).footprints[0].pads
+    assert all(p.uuid for p in pads)
+    item = lambda p: dict(description=f"Pad {p.number} of U1", uuid=p.uuid)
+    rep = lambda prs: dict(violations=[dict(type="clearance", severity="error", items=[item(a), item(c)]) for a, c in prs])
+    sev = lambda: [f["severity"] for f in check(b, movable="none")["findings"] if f["code"] == "pad_spacing_below_clearance"]
+    assert sev() == ["block"]                                                    # no report
+    (tmp_path / "drc.json").write_text(json.dumps(rep([(pads[0], pads[1])])))
+    assert sev() == ["block"]                                                    # 2-3 not listed
+    (tmp_path / "drc.json").write_text(json.dumps(rep([(pads[0], pads[1]), (pads[2], pads[1])])))
+    assert sev() == ["warn"]
+
+
+def test_only_locked_tracks_are_fixed_copper_of_a_routing_task(tmp_path):
+    """A routing task keeps the input's locked tracks and vias (haslam.route.bridge exports them as fixed wiring);
+    unlocked ones are wiring the router may rip up and lay again, so a gap of theirs is no proof."""
+    b = write_board(tmp_path / "board.kicad_pcb", [("R1", 10, 10, True, [("1", 0, 0, 1, 1, "A", "rect")])],
+                    tracks=[("B", (10.65, 12), (10.65, 8), 0.2)])
+    codes = lambda: [f["code"] for f in check(b, movable="none")["findings"]]
+    assert codes() == []
+    b.write_text(b.read_text().replace("(segment (start", "(segment (locked yes) (start"))
+    assert codes() == ["pad_spacing_below_clearance"]
+
+
+def test_a_locked_arc_is_measured_as_an_arc_not_as_its_chords(tmp_path):
+    """An arc is copper along its circle: as its three points joined by two chords it would come 0.29 mm closer
+    to a pad on its concave side than it does. Here the arc keeps 0.7 mm from the pad and its chords would not
+    keep the 0.2 mm clearance."""
+    h = 1.2 / math.sqrt(2) * 2          # the pad's corner 1.2 mm from the arc's centre along 45 degrees
+    b = write_board(tmp_path / "board.kicad_pcb", [("U1", 20, 20, True, [("1", 0, 0, h, h, "A", "rect")])],
+                    tracks=[("B", (40, 40), (41, 40), 0.2)])
+    arc = '\t(arc (locked yes) (start 22 20) (mid 20 22) (end 18 20) (width 0.2) (layer "F.Cu") (net 2))'
+    b.write_text(b.read_text().replace("\t(gr_rect", arc + "\n\t(gr_rect"))
+    from haslam.board import kicad_file as K
+    assert [t.mid is not None and t.locked for t in K.load(b).tracks] == [False, True]
+    assert check(b, movable="none")["findings"] == []
+    near = b.read_text().replace("(start 22 20) (mid 20 22) (end 18 20)", "(start 21.2 20) (mid 20 21.2) (end 18.8 20)")
+    b.write_text(near)                  # the arc itself 1.2 - 0.1 - 1.2 mm away: touching, a short
+    assert "input_short" in [f["code"] for f in check(b, movable="none")["findings"]]
+
+
 def test_an_npth_pad_with_a_ring_is_copper_of_no_net_and_one_without_is_not(tmp_path):
     """KiCad's PAD::IsOnCopperLayer: an NPTH pad larger than its hole has a copper ring (of no net); one no larger
     than its hole has none."""
     for size, want in ((0.85, 1), (0.7, 0)):
         b = write_board(tmp_path / "board.kicad_pcb", [("J1", 10, 10, True, [("1", 0, 0, 0.4, 1.3, "A", "rect")])])
-        txt = b.read_text().replace('(layers "F.Cu") (net 1 "A"))', '(layers "F.Cu") (net 1 "A"))\n'
-                                    f'\t\t(pad "" np_thru_hole circle (at 0.65 0) (size {size} {size}) (drill 0.7) '
-                                    '(layers "*.Cu" "*.Mask"))')
+        txt = re.sub(r'(\(net 1 "A"\) \(uuid "[^"]*"\)\))', lambda m: m.group(1) + '\n'
+                     f'\t\t(pad "" np_thru_hole circle (at 0.65 0) (size {size} {size}) (drill 0.7) '
+                     '(layers "*.Cu" "*.Mask"))', b.read_text(), count=1)
         b.write_text(txt)
         f = [x for x in check(b, movable="none")["findings"] if x["code"] == "pad_spacing_below_clearance"]
         assert (f[0]["evidence"]["pairs"] if f else 0) == want, size

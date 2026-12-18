@@ -536,6 +536,11 @@ class _Reader:
                 nums = [x for x in g if type(x) is str]
                 if len(nums) > 1:
                     fp.jumpers.append(nums)
+        nt = first(node, "net_tie_pad_groups")
+        for g in (nt[1:] if nt else ()):
+            nums = [x.strip() for x in g.split(",") if x.strip()] if type(g) is str else []
+            if len(nums) > 1:
+                fp.net_ties.append(nums)
         if value(node, "duplicate_pad_numbers_are_jumpers") == "yes":
             seen = {}
             for p in fp.pads:

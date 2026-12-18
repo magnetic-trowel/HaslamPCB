@@ -127,9 +127,9 @@ def test_the_experiments_task_of_a_board_with_a_repaired_rules_file_is_the_one_i
     monkeypatch.setattr(haslamres, "_BOARD_SHAS", {})
     e = dict(name="x", harness=dict(commit="c" * 40), kicad="10.0.7", attempts=1, methods=[])
     sha = haslamres.sha256_file(corpus / "boards" / "b1" / "board.kicad_pcb")
-    prepared = haslamres.task_recipe_of(dict(pcb_sha256=sha, task_spec=12), row, "route", "10.0.7")
+    prepared = haslamres.task_recipe(sha, 12, row, None, "route", "10.0.7")
     assert prepared["dru_fix"] == "d" * 64
-    assert haslamres.exp_task_id(e, "b1", "route") == haslamres.ident(prepared)
+    assert haslamres.exp_task_id(e, "b1", "route") == haslamres.task_id_of(sha, 12, row, None, "route", "10.0.7")
 
 
 def test_a_place_run_is_clean_only_if_its_placement_is_legal(tmp_path):
@@ -1161,8 +1161,8 @@ def test_constraint_override_is_another_task_and_only_where_the_board_has_one(tm
     assert ov["name"] == "fab-min" and len(ov["sha256"]) == 64
     assert haslamres.override_of(e, "b2") is None and haslamres.override_of({}, "b1") is None
     rec = dict(pcb_sha256="x", task_spec=11)
-    plain = haslamres.task_recipe_of(rec, {}, "route", "10.0.7")
-    changed = haslamres.task_recipe_of(rec, dict(constraint_override=ov), "route", "10.0.7")
+    plain = haslamres.task_recipe(rec["pcb_sha256"], rec["task_spec"], {}, None, "route", "10.0.7")
+    changed = haslamres.task_recipe(rec["pcb_sha256"], rec["task_spec"], {}, ov, "route", "10.0.7")
     assert "constraint_override" not in plain and changed["constraint_override"] == ov["sha256"]
     assert haslamres.ident(plain) != haslamres.ident(changed)
 
