@@ -136,16 +136,49 @@ def test_layer_changes_count_only_nets_with_pads_on_both_outer_layers():
     assert "GND" not in p
 
 
-def test_routing_room_overflows_only_above_the_layers_supply(monkeypatch):
+def _sized(net, x, y, w, h, layers=("F.Cu",), drill=0.0):
+    return SimpleNamespace(net=net, x=x, y=y, size=(w, h), layers=list(layers), drill=drill, outline=None)
+
+
+def test_routing_room_counts_the_tracks_a_cut_passes(monkeypatch):
     monkeypatch.setattr(R, "_net_class", lambda board, net: (0.2, 0.2))
-    # ten parallel 10 mm nets in a 2 x 10 mm strip: 40 mm^2 of demand on 20 mm^2 of board
-    pads = [p for k in range(10) for p in (_pad(f"N{k}", 0.1, 0.1 + 0.18 * k), _pad(f"N{k}", 9.9, 0.1 + 0.18 * k))]
-    b = _fp_board(pads, outline=box(0, 0, 10, 2))
-    two = R.routing_room(b, set(), layers=2, bin_mm=10.0)
-    one = R.routing_room(b, set(), layers=1, bin_mm=10.0)
-    assert two["demand"] == pytest.approx(10 * 9.8 * 0.4) and two["connections"] == 10
-    assert two["overflow"] == pytest.approx(max(0.0, 39.2 - 40.0)) and one["overflow"] == pytest.approx(39.2 - 20.0)
-    assert R.routing_room(b, {f"N{k}" for k in range(10)})["demand"] == 0.0
+    # ten nets cross a 10 x 2 mm strip; a wall of through-hole pads at x = 5 leaves a 0.6 mm gap: one track of
+    # 0.2 mm at 0.2 mm clearance per layer (floor((0.6 - 0.2) / 0.4))
+    nets = [p for k in range(10) for p in (_sized(f"N{k}", 1.0, 0.1 + 0.18 * k, 0.01, 0.01),
+                                           _sized(f"N{k}", 9.0, 0.1 + 0.18 * k, 0.01, 0.01))]
+    wall = [_sized("", 5.0, 0.5, 0.4, 1.0, drill=0.3), _sized("", 5.0, 1.8, 0.4, 0.4, drill=0.3)]
+    b = _fp_board(nets + wall, outline=box(0, 0, 10, 2))
+    none = R.routing_room(b)
+    planes = R.routing_room(b, {"GND"}, ["In1.Cu", "In2.Cu"])
+    assert none["connections"] == 10 and none["bin_mm"] == pytest.approx(8.0)
+    assert none["open"] == pytest.approx(10 - 4)               # four routing layers, one track each
+    assert planes["open"] == pytest.approx(10 - 2)             # the planes leave two
+    assert R.routing_room(b, {f"N{k}" for k in range(10)})["connections"] == 0
+
+
+def test_plane_choice_ranks_open_connections_then_exceeded_then_spent(monkeypatch):
+    b = _fp_board([])
+    rails = {"+5V": (0.30, False), "+3V3": (0.05, False)}
+    monkeypatch.setattr(R, "rail_drops", lambda path, board, brief: (rails, ""))
+    monkeypatch.setattr(R, "supply_headroom", lambda board, brief, n: (0.25, "test"))
+    monkeypatch.setattr(R, "_reference_changes", lambda *a: [])
+    room = {(): 0.0}
+    monkeypatch.setattr(R, "routing_room", lambda board, nets=(), layers=(): dict(
+        open=room.get(tuple(sorted(nets)), 0.0), bin_mm=1.0, connections=1))
+    free = ["In1.Cu", "In2.Cu"]
+    # equal open connections: +5V exceeds its tolerance as a track (u 1.2), a power plane of it removes that
+    cfg, why = R.plane_choice("x", b, {}, "GND", free)
+    assert cfg["name"] == "gnd-pwr:+5V" and cfg["planes"] == [("In1.Cu", "GND"), ("In2.Cu", "+5V")]
+    # a +5V plane that leaves connections open loses to a +3V3 plane; no plane wins only on fewer open
+    room[("+5V", "GND")] = 3.0
+    assert R.plane_choice("x", b, {}, "GND", free)[0]["name"] == "gnd-pwr:+3V3"
+    room.update({("+3V3", "GND"): 3.0, ("GND",): 3.0})
+    assert R.plane_choice("x", b, {}, "GND", free)[0] == dict(planes=[], name="none")
+    # gnd-pwr mode: the rail by the same objective, never "none"
+    assert R.plane_choice("x", b, {}, "GND", free, mode="gnd-pwr")[0]["name"] == "gnd-pwr:+5V"
+    # one free layer: ground or nothing
+    room.clear()
+    assert R.plane_choice("x", b, {}, "GND", free[:1])[0] == dict(planes=[("In1.Cu", "GND")], name="gnd")
 
 
 def test_relieve_reference_clears_a_starved_pad_of_a_pre_route_plane(tmp_path, monkeypatch):

@@ -28,6 +28,13 @@ docs/topics/physics/fields-si-emi.md section 5):
    thermal gap all round instead (relieve_reference, by KiCad's DRC on the unrouted board), and is routed.
    Middle layers of six or more (stripline between the planes) stay routing layers: ground fill on multilayer is
    no default (R28).
+   What the two layers become is chosen per board (plane_choice, setting ref_planes.inner "choose"): no plane,
+   ground on both, or ground and a power plane of one rail, ranked as the joint loop ranks boards: connections the
+   remaining routing layers cannot carry (routing_room: global-routing cut capacity of each boundary between regions
+   one median connection long, against the minimum spanning tree demand crossing it), then budgets exceeded, then
+   budgets spent (each rail routed as a track: its drop over its loads' supply tolerance; each signal that changes
+   between a ground and a power plane: its return's dV over its receivers' noise margin). A plane takes a routing
+   layer, and on a dense board the connections it costs outweigh the return paths it gives.
 3. Outer pours, after routing (`run`, finish part "planes"). On a two-layer board the reference pours both outer
    layers in the room the routing left (R27: the pour becomes the return plane where it is stitched and continuous),
    below every other zone; KiCad's fill keeps the clearances. It comes after routing: a pour drawn first is cut into
@@ -82,11 +89,11 @@ IO_STANDARDS = {
 }
 
 DEFAULTS = dict(
-    inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
-                             # an outer layer), "one" (only the one next to the outer layer with the most pads),
-                             # "gnd-pwr" (that one the reference, the other adjacent one the rail of the most drop),
-                             # "choose" (gnd-pwr where plane_choice ranks it first: open connections, then
-                             # budgets exceeded, then budgets spent; else "adjacent"), "off"
+    inner="choose",          # inner layers made planes before routing: "choose" (plane_choice: no plane, two ground
+                             # planes or a ground and a power plane, whichever ranks first: open connections, then
+                             # budgets exceeded, then budgets spent), and test switches "adjacent" (two ground
+                             # planes), "one" (one ground plane next to the outer layer with the most pads),
+                             # "gnd-pwr" (a ground and a power plane, the rail by plane_choice), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
     stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
@@ -178,12 +185,12 @@ def tree_drop(points, inj, r_per_mm):
     return max(drop.values())
 
 
-def plane_rail(path, board, brief):
-    """(net, volts, why) of the rail a power plane carries: the rail (haslam.route.power_copper.classify, switch nodes
-    excluded) whose copper would drop the most, I x R: the evaluator's DC plan of the board (haslam.excite.dc
-    .planned_injections: each load estimated from its part, "assumed" where it rests on a class prior) laid as the
-    rail's shortest tree (tree_drop) in its net class's track width of 1 oz copper. (None, 0, why) without rails or
-    without a plan that loads one."""
+def rail_drops(path, board, brief):
+    """{net: (drop V, assumed)} of the rails (haslam.route.power_copper.classify, switch nodes excluded) under the
+    evaluator's DC plan of the board (haslam.excite.dc.planned_injections: each load estimated from its part,
+    "assumed" where it rests on a class prior) laid as the rail's shortest tree (tree_drop) in its net class's track
+    width of 1 oz copper; a rail no planned load draws from is left out. -> (drops, why): why says what is missing
+    when drops is empty."""
     from haslam import materials as MAT
     from haslam.board.kicad_file import netclass_of
     from haslam.excite import dc as DC
@@ -191,7 +198,7 @@ def plane_rail(path, board, brief):
     from .power_copper import classify, _operating
     power, _g, _sw, _v = classify(brief, board.nets)
     if not power:
-        return None, 0.0, "the brief names no rail"
+        return {}, "the brief names no rail"
     pos, net_of = {}, {}
     for f in board.footprints:
         for p in f.pads:
@@ -202,9 +209,9 @@ def plane_rail(path, board, brief):
     try:
         inj = DC.planned_injections(board, board_facts(_operating(path), str(path)), sources=src, per_net=True) or {}
     except Exception as e:      # noqa: BLE001 - no plan: no rail plane, never a failed pass
-        return None, 0.0, f"no DC plan ({type(e).__name__}: {e})"
+        return {}, f"no DC plan ({type(e).__name__}: {e})"
     r = board.rules
-    drops, assumed = {}, set()
+    drops = {}
     for n in power:
         pts = {t: xy for t, xy in pos.items() if net_of[t] == n}
         nc = r.netclasses.get(netclass_of(r, n)) if r is not None else None
@@ -215,17 +222,23 @@ def plane_rail(path, board, brief):
             continue
         d = tree_drop(pts, inj, MAT.RHO_CU_OHM_MM / (MAT.CU_1OZ_MM * w))
         if d > 0:
-            drops[n] = d
-            if any(not ((src.get(t) or {"intent"}) <= {"intent", "part_table"}) for t in pts if inj.get(t)):
-                assumed.add(n)
+            drops[n] = (d, any(not ((src.get(t) or {"intent"}) <= {"intent", "part_table"}) for t in pts if inj.get(t)))
+    return drops, ("" if drops else "no rail carries a planned load")
+
+
+def plane_rail(path, board, brief):
+    """(net, volts, why) of the rail whose shortest tree under the DC plan spends the most of its loads' supply
+    tolerance (rail_drops over supply_headroom); (None, 0, why) without one. plane_choice picks the power plane's
+    rail by routing room as well; this is the drop ranking alone."""
+    drops, why = rail_drops(path, board, brief)
     if not drops:
-        return None, 0.0, "no rail carries a planned load"
+        return None, 0.0, why
     heads = {n: supply_headroom(board, brief, n) for n in drops}
-    u = {n: drops[n] / heads[n][0] if heads[n][0] else 0.0 for n in drops}
-    n = max(drops, key=lambda k: (u[k], drops[k], k))
-    return n, drops[n], ("the rail whose shortest tree under the DC plan spends the most of its loads' supply "
-                         f"tolerance ({u[n]:.3g} of {heads[n][0] * 1e3:.3g} mV: {heads[n][1]})"
-                         + (" (assumed: class priors of the parts)" if n in assumed else ""))
+    u = {n: drops[n][0] / heads[n][0] if heads[n][0] else 0.0 for n in drops}
+    n = max(drops, key=lambda k: (u[k], drops[k][0], k))
+    return n, drops[n][0], ("the rail whose shortest tree under the DC plan spends the most of its loads' supply "
+                            f"tolerance ({u[n]:.3g} of {heads[n][0] * 1e3:.3g} mV: {heads[n][1]})"
+                            + (" (assumed: class priors of the parts)" if drops[n][1] else ""))
 
 
 def io_standard(volts):
@@ -311,49 +324,159 @@ def layer_changes(board, skip):
     return {n: 1.0 for n, s in sides.items() if len(s) >= 2}
 
 
-def routing_room(board, skip, layers=2, bin_mm=2.0):
-    """Pre-route congestion of the outer layers (RUDY, Spindler and Johannes 2007, as haslam.stage.resources): each net
-    with pads, other than the plane nets `skip` (their pads reach the plane by vias), demands its pads' Euclidean
-    minimum spanning tree length x (track width + clearance) of copper, spread evenly over its pads' bounding box;
-    `layers` signal layers each supply one mm^2 of copper per mm^2 of board. -> dict(overflow mm^2, demand mm^2,
-    connections): the demand above the supply, bin by bin, and the connections it is made of (the expected open
-    connections are overflow / demand x connections)."""
+def _pad_shape(p):
+    o = getattr(p, "outline", None)
+    if o is not None and not o.is_empty:
+        return o
+    w, h = p.size
+    return box(p.x - w / 2, p.y - h / 2, p.x + w / 2, p.y + h / 2)
+
+
+def _octilinear(a, b):
+    """Length of the shortest 0/45/90-degree path between two points (the router's track directions)."""
+    dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+    return max(dx, dy) + (math.sqrt(2.0) - 1.0) * min(dx, dy)
+
+
+def _run_tracks(free, r, pitch, s):
+    """Tracks of pitch `pitch` that pass through each row of `free` (2-D bool, cells of `r` mm along the row): each run
+    of free cells of length g (copper on both sides, or the row's end) passes floor((g - s) / pitch) of them (a track
+    of width w keeps s from the copper on each side: n tracks need n (w + s) + s). -> per-row sums."""
     import numpy as np
-    pads = {}
-    for f in board.footprints:
-        for p in f.pads:
-            if p.net and p.net not in skip:
-                pads.setdefault(p.net, []).append((p.x, p.y))
+    n, m = free.shape
+    if n == 0 or m == 0:
+        return np.zeros(n)
+    f = np.zeros((n, m + 2), dtype=np.int8)
+    f[:, 1:-1] = free
+    d = np.diff(f, axis=1)
+    rs, cs = np.nonzero(d == 1)
+    re_, ce = np.nonzero(d == -1)
+    tracks = np.maximum(0, np.floor(((ce - cs) * r - s) / pitch + 1e-9))
+    return np.bincount(rs, weights=tracks, minlength=n)
+
+
+def routing_room(board, plane_nets=(), plane_layers=()):
+    """Pre-route congestion: the connections a board's routing layers cannot carry when `plane_layers` are planes of
+    `plane_nets`, as a global router counts them (each crossing between two regions takes one track of a cut's
+    capacity). -> dict(open: expected open connections, bin_mm, connections, overflow: tracks over capacity).
+    - Regions: square bins of the board's median connection length B (the octilinear length of its nets' minimum
+      spanning tree edges; a connection then spans about one boundary).
+    - Capacity of the boundary between two bins, per routing layer: a track from one to the other crosses every line
+      between the two bins' centres, so the cut is the line of fewest tracks in that band, each line passing
+      floor((g - s) / (w + s)) tracks through each free stretch g (_run_tracks; w, s the Default class's). Copper on
+      a line: every pad on its layers (a through-hole pad on all), rule areas that forbid tracks, and, when there are
+      planes, the escape via each surface-mount pad of a plane net needs next to it on every routing layer (its
+      class's via diameter, one clearance off the pad's long side; through vias), as the bridge's plane escapes place
+      them.
+    - Demand: each minimum spanning tree edge of every net but the plane nets (their pads reach the plane by vias)
+      crosses each boundary between its pads' bins once in x and once in y, spread evenly over the rows (columns) of
+      its box (RUDY, Spindler and Johannes 2007).
+    - Expected open: per connection, the largest share of demand over capacity among the boundaries it crosses (the
+      least-loaded row or column it could use, at its most loaded step), summed."""
+    import numpy as np
+    from shapely import contains_xy
+    cu = copper_order(board)
+    plane_nets, plane_layers = set(plane_nets or ()), set(plane_layers or ())
+    sig = [l for l in cu if l not in plane_layers]
     outline = [g for g in (board.outline or []) if g is not None and not g.is_empty]
-    if not outline:
-        return dict(overflow=0.0, demand=0.0, connections=0)
-    x0, y0, x1, y1 = unary_union(outline).bounds
-    nx, ny = max(1, int(math.ceil((x1 - x0) / bin_mm))), max(1, int(math.ceil((y1 - y0) / bin_mm)))
-    rho = np.zeros((ny, nx))
-    demand, conns = 0.0, 0
-    for net, pts in pads.items():
-        pts = sorted(set(pts))
-        if len(pts) < 2:
-            continue
-        length = sum(math.dist(pts[i], pts[j]) for i, j in _mst(pts))
-        w, s = _net_class(board, net)
-        a = length * (w + s)
-        demand += a
-        conns += len(pts) - 1
-        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
-        i0, i1 = int((min(xs) - x0) // bin_mm), int((max(xs) - x0) // bin_mm)
-        j0, j1 = int((min(ys) - y0) // bin_mm), int((max(ys) - y0) // bin_mm)
-        i0, i1 = max(0, min(i0, nx - 1)), max(0, min(i1, nx - 1))
-        j0, j1 = max(0, min(j0, ny - 1)), max(0, min(j1, ny - 1))
-        rho[j0:j1 + 1, i0:i1 + 1] += a / ((i1 - i0 + 1) * (j1 - j0 + 1))
-    supply = np.zeros((ny, nx))
+    pads = [p for f in board.footprints for p in f.pads]
+    if not outline or not sig or not pads:
+        return dict(open=0.0, bin_mm=0.0, connections=0, overflow=0.0)
     shape = unary_union(outline)
+    w0, s0 = _net_class(board, "")
+    pitch = w0 + s0
+    r = min(w0, s0) / 2.0                      # raster: half the finest feature the rules allow
+    x0, y0, x1, y1 = shape.bounds
+    nx, ny = int(math.ceil((x1 - x0) / r)), int(math.ceil((y1 - y0) / r))
+    xs, ys = x0 + (np.arange(nx) + 0.5) * r, y0 + (np.arange(ny) + 0.5) * r
+    outside = np.ones((ny, nx), bool)
     for j in range(ny):
-        for i in range(nx):
-            b_ = box(x0 + i * bin_mm, y0 + j * bin_mm, x0 + (i + 1) * bin_mm, y0 + (j + 1) * bin_mm)
-            supply[j, i] = layers * b_.intersection(shape).area
-    over = float(np.maximum(rho - supply, 0.0).sum())
-    return dict(overflow=over, demand=demand, connections=conns)
+        outside[j] = ~contains_xy(shape, xs, np.full(nx, ys[j]))
+    blk = {l: outside.copy() for l in sig}
+
+    def stamp(geom, layers):
+        a, b, c, d = geom.bounds
+        i0, i1 = max(0, int((a - x0) // r)), min(nx - 1, int((c - x0) // r))
+        j0, j1 = max(0, int((b - y0) // r)), min(ny - 1, int((d - y0) // r))
+        if i1 < i0 or j1 < j0:
+            return
+        X, Y = np.meshgrid(xs[i0:i1 + 1], ys[j0:j1 + 1])
+        sub = contains_xy(geom, X, Y)
+        for l in layers:
+            if l in blk:
+                blk[l][j0:j1 + 1, i0:i1 + 1] |= sub
+    for p in pads:
+        stamp(_pad_shape(p), cu if p.drill else [l for l in (p.layers or []) if l in cu])
+    for k in getattr(board, "keepouts", None) or []:
+        if getattr(k, "tracks", False) and k.outline is not None and not k.outline.is_empty:
+            stamp(k.outline, [l for l in (k.layers or []) if l in cu])
+    if plane_layers:
+        for p in pads:
+            if p.net in plane_nets and not p.drill:
+                D = _via_dia(board, p.net) or 0.0
+                if D <= 0:
+                    continue
+                _w, s = _net_class(board, p.net)
+                w_, h_ = p.size
+                off = max(w_, h_) / 2.0 + s + D / 2.0
+                dx, dy = (off, 0.0) if w_ >= h_ else (0.0, off)
+                stamp(Point(p.x + dx, p.y + dy).buffer(D / 2.0, 16), sig)
+    pts_of = {}
+    for p in pads:
+        if p.net and p.net not in plane_nets:
+            pts_of.setdefault(p.net, set()).add((p.x, p.y))
+    edges = []
+    for n, pts in pts_of.items():
+        pts = sorted(pts)
+        edges += [(pts[i], pts[j]) for i, j in _mst(pts)]
+    allpts = {}
+    for p in pads:
+        if p.net:
+            allpts.setdefault(p.net, set()).add((p.x, p.y))
+    lens = sorted(_octilinear(pts[i], pts[j]) for ps in allpts.values() for pts in [sorted(ps)] for i, j in _mst(pts))
+    if not edges or not lens:
+        return dict(open=0.0, bin_mm=0.0, connections=0, overflow=0.0)
+    k = max(1, int(round(lens[len(lens) // 2] / r)))
+    B = k * r
+    bx, by = int(math.ceil(nx / k)), int(math.ceil(ny / k))
+    capV, capH = np.zeros((by, max(bx - 1, 0))), np.zeros((max(by - 1, 0), bx))
+    for l in sig:
+        free = np.zeros((by * k, bx * k), bool)
+        free[:ny, :nx] = ~blk[l]
+        # tracks across each vertical line x (columns), per bin row: column segments of k cells
+        colseg = free.reshape(by, k, bx * k).transpose(0, 2, 1).reshape(by * bx * k, k)
+        tv = _run_tracks(colseg, r, pitch, s0).reshape(by, bx * k)
+        rowseg = free.reshape(by * k, bx, k).reshape(by * k * bx, k)
+        th = _run_tracks(rowseg, r, pitch, s0).reshape(by * k, bx)
+        for c in range(bx - 1):
+            lo, hi = c * k + k // 2, min(nx, (c + 1) * k + k // 2 + 1)
+            capV[:, c] += tv[:, lo:hi].min(axis=1) if hi > lo else 0
+        for q in range(by - 1):
+            lo, hi = q * k + k // 2, min(ny, (q + 1) * k + k // 2 + 1)
+            capH[q, :] += th[lo:hi, :].min(axis=0) if hi > lo else 0
+    dV, dH = np.zeros_like(capV), np.zeros_like(capH)
+    boxes = []
+    for a, b in edges:
+        ia, ja = min(bx - 1, int((a[0] - x0) // B)), min(by - 1, int((a[1] - y0) // B))
+        ib, jb = min(bx - 1, int((b[0] - x0) // B)), min(by - 1, int((b[1] - y0) // B))
+        i0, i1, j0, j1 = min(ia, ib), max(ia, ib), min(ja, jb), max(ja, jb)
+        if i1 > i0:
+            dV[j0:j1 + 1, i0:i1] += 1.0 / (j1 - j0 + 1)
+        if j1 > j0:
+            dH[j0:j1, i0:i1 + 1] += 1.0 / (i1 - i0 + 1)
+        boxes.append((i0, i1, j0, j1))
+    oV = np.where(dV > 0, np.maximum(dV - capV, 0.0) / np.maximum(dV, 1e-12), 0.0)
+    oH = np.where(dH > 0, np.maximum(dH - capH, 0.0) / np.maximum(dH, 1e-12), 0.0)
+    total = 0.0
+    for i0, i1, j0, j1 in boxes:
+        m = 0.0
+        if i1 > i0:
+            m = max(m, float(oV[j0:j1 + 1, i0:i1].min(axis=0).max()))
+        if j1 > j0:
+            m = max(m, float(oH[j0:j1, i0:i1 + 1].min(axis=1).max()))
+        total += m
+    return dict(open=total, bin_mm=round(B, 3), connections=len(edges),
+                overflow=float(np.maximum(dV - capV, 0).sum() + np.maximum(dH - capH, 0).sum()))
 
 
 def _io_margin(board, brief, net, edge):
@@ -372,36 +495,19 @@ def _io_margin(board, brief, net, edge):
     return io_standard(v)[2] / v, f"{how}, {v:g} V: {io_standard(v)[3]}"
 
 
-def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
-    """(gnd_pwr: bool, why): two ground planes or a ground plane and a power plane of `rail` on the two inner layers
-    next to the outer ones, each choice scored by what it spends against its own budgets, ranked as the joint loop
-    ranks boards: open connections first, then the budgets exceeded, then the budgets spent.
-    - open connections: the outer layers' pre-route congestion (routing_room) with the plane nets' pads on vias:
-      a power plane also takes `rail`'s demand off them; expected open = overflow / demand x connections;
-    - the rail (two ground planes only; the power plane holds it): its shortest-tree drop (`drop_v`, plane_rail)
-      over its loads' supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
-    - reference changes (ground and power planes only; with two ground planes return_vias gives each change a
-      return via within return_path's tolerance): for every net the brief knows an edge of that must change outer
-      layers (layer_changes: SMD pads on both), the dV/V of its return through the nearest capacitor between the planes (haslam.physics.return_path: plane-pair inductance to it plus mounting, over Z0 t_r) over
-      its receivers' noise margin (_io_margin: the IO standard of its driver's supply, assumed).
-    A budget's spend u = spend / budget; exceeded counts max(0, u - 1). Ground and power planes when their
-    (open, exceeded, spent) is lower."""
+def _reference_changes(board, brief, gnd, rail, pwr_layer, gnd_layer):
+    """[{net, u, ...}] of the signal nets that change reference between a ground plane on `gnd_layer` and a power
+    plane of `rail` on `pwr_layer`: every net the brief knows an edge of that must change outer layers
+    (layer_changes: SMD pads on both) spends the dV/V of its return through the nearest capacitor between the planes
+    (haslam.physics.return_path: plane-pair inductance to it plus mounting, over Z0 t_r) of its receivers' noise
+    margin (_io_margin: the IO standard of its driver's supply, assumed)."""
     from haslam.physics import return_path as RP
-    if rail is None or drop_v <= 0:
-        return False, dict(why="no rail drop to remove")
-    head, head_why = supply_headroom(board, brief, rail)
-    if head <= 0:
-        return False, dict(why=head_why)
-    u_rail = drop_v / head
     st = board.stackup
     cu = list(st.copper)
     i, j = sorted((cu.index(gnd_layer), cu.index(pwr_layer)))
     t_pp = sum(st.gaps[k] for k in range(i, j))
-    caps = []
-    for f in board.footprints:
-        ns = {p.net for p in f.pads if p.net}
-        if len(f.pads) == 2 and ns == {gnd, rail}:
-            caps.append((f.x, f.y))
+    caps = [(f.x, f.y) for f in board.footprints
+            if len(f.pads) == 2 and {p.net for p in f.pads if p.net} == {gnd, rail}]
     edges = RP.net_edges(brief)[0]
     sides = {}
     for f in board.footprints:
@@ -409,38 +515,78 @@ def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
             if p.net in edges and not p.drill:
                 for l in p.layers or []:
                     if l in (cu[0], cu[-1]):
-                        sides.setdefault(p.net, {}).setdefault(l, []).append((p.x, p.y))
-    us, nets = [], []
+                        sides.setdefault(p.net, []).append((p.x, p.y))
     bnets = brief.get("nets") or {}
     change = layer_changes(board, {gnd, rail})
-    for n, by in sides.items():
+    out = []
+    for n, pts in sides.items():
         p_n = change.get(n, 0.0)
-        if p_n <= 0:
-            continue
         dia = _via_dia(board, n)
-        if not dia:
+        if p_n <= 0 or not dia:
             continue
-        pts = [q for qs in by.values() for q in qs]
         d = min((math.dist(c, q) for c in caps for q in pts), default=RP.RAY_MM)
         x = RP.dv(RP.plane_pair_l(max(t_pp, 0.02), d, dia / 2) + RP.MOUNT_L, float(edges[n]["t_r_ns"]))
         m, mwhy = _io_margin(board, brief, n, (bnets.get(n) or {}).get("edge") or {})
-        us.append(p_n * x / m)
-        nets.append(dict(net=n, dv=round(x, 4), margin=round(m, 4), u=round(x / m, 3), p_change=round(p_n, 3),
-                         cap_mm=round(d, 2), why=mwhy))
-    room = {k: routing_room(board, skip) for k, skip in (("gnd-gnd", {gnd}), ("gnd-pwr", {gnd, rail}))}
+        out.append(dict(net=n, u=p_n * x / m, dv=round(x, 4), margin=round(m, 4), p_change=round(p_n, 3),
+                        cap_mm=round(d, 2), why=mwhy))
+    return out
 
-    def opened(r):
-        return r["overflow"] / r["demand"] * r["connections"] if r["demand"] > 0 else 0.0
-    score = {"gnd-gnd": (opened(room["gnd-gnd"]), max(0.0, u_rail - 1.0), u_rail),
-             "gnd-pwr": (opened(room["gnd-pwr"]), sum(max(0.0, u - 1.0) for u in us), sum(us))}
-    key = {k: (round(v[0], 3), round(v[1], 6), round(v[2], 6)) for k, v in score.items()}
-    pick = key["gnd-pwr"] < key["gnd-gnd"]
-    why = dict(rail=rail, u_rail=round(u_rail, 4), headroom_mv=round(head * 1e3, 2), headroom_why=head_why,
-               u_ref_changes=round(sum(us), 4), nets=len(nets), worst=sorted(nets, key=lambda e: -e["u"])[:3],
-               expected_open={k: round(v[0], 2) for k, v in score.items()},
-               overflow_mm2={k: round(v["overflow"], 1) for k, v in room.items()},
-               score={k: list(v) for k, v in key.items()}, choice="gnd-pwr" if pick else "gnd-gnd")
-    return pick, why
+
+def plane_choice(path, board, brief, gnd, free, mode="choose"):
+    """(config, why): what the free inner layers `free` (inner_plane_layers order: the one next to the outer layer
+    with the most pads first) become before routing, each candidate scored by what it spends against its own budgets
+    and ranked as the joint loop ranks boards: open connections first, then the budgets exceeded, then the budgets
+    spent. config: {"planes": [(layer, net)], "name": ...}.
+    Candidates: "none" (no inner plane; all layers route), "gnd" (ground planes on all free layers) and, with two
+    free layers, "gnd-pwr:<rail>" (ground on the first, a power plane of the rail on the other) for every rail with
+    a planned load (rail_drops). mode "gnd-pwr" restricts the candidates to the gnd-pwr ones (the rail by the same
+    objective).
+    - open connections: routing_room with the candidate's plane nets and layers, rounded to whole connections;
+    - rails routed as tracks (every rail but a power plane's): its shortest-tree drop (rail_drops) over its loads'
+      supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
+    - reference changes (ground and power planes only; with ground planes on both, return_vias gives each change a
+      return via within return_path's tolerance): _reference_changes;
+    - "none" has no reference plane to price return paths against; its exceeded and spent are unbounded, so it
+      wins only on fewer open connections.
+    A budget's spend u = spend / budget; exceeded counts max(0, u - 1)."""
+    drops, dwhy = rail_drops(path, board, brief)
+    u_rail, heads = {}, {}
+    for n, (d, assumed) in drops.items():
+        h, hwhy = supply_headroom(board, brief, n)
+        if h > 0:
+            u_rail[n] = d / h
+            heads[n] = dict(drop_mv=round(d * 1e3, 3), headroom_mv=round(h * 1e3, 2), u=round(d / h, 4),
+                            why=hwhy + (" (drop assumed: class priors of the parts)" if assumed else ""))
+    cands = {}
+    if mode != "gnd-pwr":
+        cands["none"] = ([], set())
+        cands["gnd"] = ([(l, gnd) for l in free], {gnd})
+    if len(free) == 2:
+        for r in u_rail:
+            cands[f"gnd-pwr:{r}"] = ([(free[0], gnd), (free[1], r)], {gnd, r})
+    score, detail = {}, {}
+    for k, (planes, nets) in cands.items():
+        room = routing_room(board, nets, [l for l, _n in planes])
+        if k == "none":
+            ex = sp = math.inf
+            info = {}
+        else:
+            us = [u for n, u in u_rail.items() if n not in nets]
+            info = {}
+            if k.startswith("gnd-pwr:"):
+                ch = _reference_changes(board, brief, gnd, k.split(":", 1)[1], free[1], free[0])
+                us += [c["u"] for c in ch]
+                info = dict(ref_changes=len(ch), u_ref_changes=round(sum(c["u"] for c in ch), 4),
+                            worst=sorted(ch, key=lambda c: -c["u"])[:3])
+            ex, sp = sum(max(0.0, u - 1.0) for u in us), sum(us)
+        score[k] = (int(round(room["open"])), round(ex, 6), round(sp, 6))
+        detail[k] = dict(open=round(room["open"], 2), bin_mm=room["bin_mm"], connections=room["connections"], **info)
+    if not score:
+        return dict(planes=[], name="none"), dict(why=dwhy or "no candidate")
+    pick = min(score, key=lambda k: (score[k], k != "gnd"))
+    planes = cands[pick][0]
+    return dict(planes=planes, name=pick), dict(choice=pick, rails=heads, rails_why=dwhy,
+                                                 score={k: list(v) for k, v in score.items()}, detail=detail)
 
 
 def _via_dia(board, net):
@@ -620,16 +766,11 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
         if layer in zoned:
             rep["skipped"][layer] = "the layer already has copper zones"
     want = [(l, net) for l in free]
-    if mode in ("gnd-pwr", "choose") and len(free) == 2:
-        rail, volts, rwhy = plane_rail(input_path, board, brief)
-        rep["rail"] = dict(net=rail, volts=volts, why=rwhy)
-        use = rail is not None
-        if use and mode == "choose":
-            use, rep["choice"] = plane_choice(board, brief, rail, volts, net, free[1], free[0])
-        if use:
-            want[1] = (free[1], rail)
-    elif mode == "gnd-pwr":
-        want = want[:1]
+    if mode in ("gnd-pwr", "choose") and free:
+        cfg, rep["choice"] = plane_choice(input_path, board, brief, net, free, mode)
+        want = cfg["planes"] if (cfg["planes"] or mode == "choose") else want[:1]
+        if mode == "choose" and not want:
+            log(f"[ref-planes] no inner planes: {rep['choice'].get('score')}")
     for layer, n in want:
         prm = zone_params(board, n, layer, hand=False)
         polys = pour_regions(board, layer, n, prm["clearance"])
@@ -651,7 +792,7 @@ def pre_route(input_path, workdir, opts=None, log=print, board=None, brief=None)
     _w, rrep = relieve_reference(staged, log)
     rep.update(rrep)
     log(f"[ref-planes] planes before routing: {', '.join(f'{rep['nets'][l]} on {l}' for l in rep['layers'])} ({why}"
-        + (f"; rail {rep['rail']['net']}: {rep['rail']['why']}, {rep['rail']['volts'] * 1e3:.3g} mV" if rep.get("rail") else "")
+        + (f"; {rep['choice']['choice']}: {rep['choice']['score']}" if rep.get("choice") else "")
         + ")")
     return rep
 
