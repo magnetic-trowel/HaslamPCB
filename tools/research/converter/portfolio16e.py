@@ -24,7 +24,7 @@ def choose(options,counts,cost,credit):
     return max(options,key=utility)
 
 
-def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours):
+def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours,settle=False):
     from joint16 import vector,prune
     valid = {k:vector(r['metrics'],axes) for k,r in records.items() if r['status']=='verified'}
     front = sorted(prune(valid)) if valid else []
@@ -45,6 +45,16 @@ def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours):
         better = sum(all(x<=y for x,y in zip(valid[k],v)) and v!=valid[k] for v in valid.values())
         reward[a] += 1+better/len(valid)
     plans = []
+    moves = ('settle','relieve','bypass') if settle and front else ()
+    # Keep geometry leaders available even if a different board wins on
+    # every electrical objective. Only the user's axes decide publication.
+    breeders = list(front)
+    if moves:
+        for axis in ('signal_mm','internal_mm','steps'):
+            k = min(valid,key=lambda k:(records[k]['metrics'][axis],valid[k]))
+            if k not in breeders:
+                breeders.append(k)
+    used = Counter((x.get('parent'),x['strategy']) for x in ledger.values())
     for job in jobs:
         name,m,demand,seed,parent,stack,width,pour = job
         options = list(STRATEGIES)
@@ -53,10 +63,24 @@ def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours):
         if not front:
             options = ['fresh','local']
         # Keep an independent start even after a long series of successful edits.
-        a = 'fresh' if len(plans)==0 and len(jobs)>1 else choose(options,counts,cost,reward)
+        a = 'fresh' if len(plans)==0 and len(jobs)>1 else choose(options+list(moves),counts,cost,reward)
+        if moves and len(plans)==int(len(jobs)>1):
+            a = choose(moves,counts,cost,reward)
         counts[a] += 1
         if a in ('fresh','local'):
             parent = None
+        elif a in moves:
+            rng = Random(seed)
+            axis = dict(settle='signal_mm',relieve='steps',bypass='internal_mm')[a]
+            pool = breeders if counts[a]%2 else front
+            k = min(pool,key=lambda k:(used[records[k]['layout'],a],
+                    records[k]['metrics'][axis] if counts[a]%2 else rng.random(),valid[k]))
+            chosen = records[k]
+            parent = layouts[chosen['layout']]
+            used[parent['name'],a] += 1
+            m,demand = chosen['model'],chosen['intent']
+            parent = dict(parent,intent=demand)
+            stack,pour,width = parent['stack'],parent['pour'],max(width,parent['width'])
         elif a in ('controller','exchange'):
             pool = [k for k in front if not layouts[records[k]['layout']].get('angles',{}).get('U1')]
             k = Random(seed).choice(pool or front)
@@ -73,7 +97,7 @@ def schedule_portfolio(jobs,records,axes,layouts,ledger,protected,pours):
     it = iter(edits)
     result = []
     for j,a in plans:
-        job,method,_ = next(it) if a in ('local','combined') else (j,None,protected)
+        job,method,_ = next(it) if a in ('local','combined') else (j,a if a in moves else None,protected)
         result.append((job,a,method,protected))
     return result
 

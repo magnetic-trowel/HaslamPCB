@@ -398,6 +398,25 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
     spread = replace(bus,outline=r['thermal_outline']) if r.get('thermal_outline') else None
     loads = r['intent']['loads']
     moved,attempted = [],[]
+    settling = method in ('settle','relieve','bypass')
+    if settling:
+        from compact16f import compact,bypass
+        if method=='bypass':
+            original_vias = set(vias)
+            pos,angles,tracks,vias,moved = bypass(p,pos,angles,tracks,vias,bus,loads,protected,
+                                                   r['intent']['links'],seed%3)
+            if bus:
+                removed = [v[:2] for v in original_vias-set(vias) if v[2]==bus.net]
+                added = [v[:2] for v in set(vias)-original_vias if v[2]==bus.net]
+                if removed:
+                    require(len(removed)==len(added)==1,'ambiguous stitch relocation')
+                    bus = replace(bus,sites={k:added[0] if tuple(v)==removed[0] else v for k,v in bus.sites.items()})
+                    if spread:
+                        spread = replace(spread,sites=bus.sites)
+        else:
+            pos,angles,tracks,vias,moved = compact(p,pos,angles,tracks,vias,bus,loads,protected,
+                                                    2*(seed%3)+int(method=='relieve'))
+        attempted = list(ANGLES)
     if method in ('pose','rotate','swap','all'):
         pos,angles,tracks,moved,attempted = move(p,pos,angles,tracks,vias,bus,loads,rng,method=='swap',protected,method=='rotate')
     obs = obstacles(p,pos,angles,vias,bus)
@@ -422,6 +441,8 @@ def refine(path,source,r,m,method,seed,heat,protected,limit):
             spread = wing
     obs = obstacles(p,pos,angles,vias,bus)
     penalty = 0 if method=='sharp' else rng.choice([.05,.25,1.])
+    if settling:
+        penalty = 1.
     before = tracks
     tracks = allocate(tracks,obs,vias,loads,heat,limit,penalty,protected)
     codes = {net:i for i,net in enumerate(sorted(nets_for(p)),1)}

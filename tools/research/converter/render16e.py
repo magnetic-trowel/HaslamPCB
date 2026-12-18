@@ -13,13 +13,13 @@ from evolve16d import body,shapes,check_angles
 from compare16e import source
 
 
-def draw(folder,r,d,x,y,components=True):
+def draw(folder,r,d,x,y,components=True,*,model=None):
     export = folder/r['board']
     require(file_hash(export)==r['sha'],'stale board')
     b = load(export)
     info = read(folder/(r['layout']+'.route'))
     check_angles(b,info.get('angles',{}))
-    p = parts(read(folder/(r['id']+'.json'))['model'])
+    p = parts(model or read(folder/(r['id']+'.json'))['model'])
     def xy(pos):
         return round(S*(x+20*(pos[0]-10))),round(S*(y+20*(pos[1]-10)))
     d.rectangle([xy((10,10)),xy((70,60))],fill=BOARD)

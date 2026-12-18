@@ -349,3 +349,17 @@ python render16e.py M16D OUT
 The comparison validates matching specifications, options, objectives, attempt counts, exported hashes and cold controls. Keep the archive within one model and solver revision family. `comparison.csv` includes assigned designs, `frontier.json` and `layouts.zip` pool both milestones, and `winners.zip` holds M16e objective leaders with their routes, assignment data and independent controls. Rendering needs Pillow. The alternate mesh report includes every M16e finalist, field retries and the best prior loss board plus any prior survivors. The serial finer controls use a 6 GiB workspace allowance. Treat failed or changed controls as unresolved evidence for that comparison.
 
 For an existing search with a newly supported field failure, `python revisit16e.py OUT/portfolio-boost` can recheck affected geometry before the cold audit. It accounts for added runtime separately. It does not replay earlier parent choices. Use a fresh run to test selection effects.
+
+## M16f evolving neighborhoods
+
+Use `python converter.py solve JOB --joint --settle --out RUN --layouts 144 --workers 4` for the experimental packaged search. This enables the shared portfolio. Leave axes unspecified for the M16e comparison, or add e.g. `--axes loss_W ripple_V max_C headroom_A signal_mm internal_mm steps` to request geometry trade-offs explicitly. These are optional proxies.
+
+Run the local operator challenge against a completed M16e study with the saved route and cold files. Use a fresh destination. The integer argument selects how many leading parents per rail to challenge.
+
+```
+python study16f.py M16E OUT 2
+python -c "from study16f import *; run(Path('M16E/portfolio-boost'),Path('OUT/repeat'),0,('settle','relieve','bypass','settle'))"
+python render16f.py M16E/portfolio-boost OUT/repeat
+```
+
+The comparison view shows the last valid descendant. The search itself still publishes the nondominated set across all verified candidates. See [the implementation study](../../../docs/research/physics/converter-synthesis.md#m16f-evolve-routed-neighborhoods).

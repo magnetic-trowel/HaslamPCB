@@ -90,6 +90,34 @@ def thermal_zone(bus,center,radius):
     return replace(bus,outline=tuple(merged.exterior.coords[:-1]))
 
 
+def roundtrip_parts(board,parts):
+    """Compare rotated two-land local offsets on KiCad's integer nanometre grid.
+
+    The existing tolerance is one nm. Binary subtraction can make exactly
+    one nm appear larger. Normalize only that boundary for the shared checker.
+    Never change the supplied parts, exported geometry or field inputs.
+    """
+    from decimal import Decimal
+    result = parts.copy()
+    for f in board.footprints:
+        if not f.rot or f.ref not in parts or len(f.pads)!=2:
+            continue
+        part = parts[f.ref]
+        offsets = {a.number:(a.lx,a.ly) for a in f.pads}
+        if len(offsets)!=2 or len(part['lands'])!=2:
+            continue
+        lands = []
+        for i,x,y,w,h in part['lands']:
+            def boundary(a,b):
+                if abs(a-b)>1e-6 and abs(Decimal(str(a))-Decimal(str(b)))==Decimal('0.000001'):
+                    return b
+                return a
+            u,v = offsets.get(str(i),(x,y))
+            lands.append([i,boundary(x,u),boundary(y,v),w,h])
+        result[f.ref] = dict(part,lands=lands)
+    return result
+
+
 def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
     plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
     if angles:
@@ -121,7 +149,7 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None):
     require(not drc['unconnected_items'] and all(v['type']=='lib_footprint_issues'
             for v in drc['violations']),'connectivity or DRC failure')
     board = load(path)
-    check_parts(board,parts,stack)
+    check_parts(board,roundtrip_parts(board,parts),stack)
     if angles:
         from evolve16d import check_angles
         check_angles(board,angles)
