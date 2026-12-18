@@ -1,0 +1,144 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Route reference stages, reimport filled copper and solve balanced terminal drives."""
+from time import perf_counter
+from subprocess import run,SubprocessError
+import os
+import numpy as np
+import shapely as sh
+from shapely.errors import GEOSException
+from scipy.sparse.linalg import splu
+from kit13 import read,save,library,digest
+from catalog13 import require
+from stage15 import ports,circuit,WIDTHS,ASSUMPTIONS
+from layout14 import copper,file_hash
+from fresh12 import place,recover,render,inspect
+from place10 import mutate
+from catalog9b import nets_for
+from feedback9b import check_parts
+from return10 import Return
+from fab11 import shape_board,Process,si
+from mesh2 import Copper,Contact,Barrel,build
+from thermal86 import Domain
+from heat12d import thermal
+from adaptfab11 import thermal_geometry
+from bench86 import condition
+from field2 import Dense
+from mount5 import load,saved_fills
+
+
+def route_board(path,m,seed,parent,stack,width,pour):
+    import maze10
+    from place10 import BODY
+    BODY['REFERENCE6'] = (7.4,5.2)
+    parts = circuit(m)
+    pos = mutate(parts,parent['pos'],seed) if parent else place(parts,seed)
+    previous = maze10.POWER
+    try:
+        maze10.POWER = (*previous,'LX')
+        lines = recover(parts,pos,seed,width,[])
+    finally:
+        maze10.POWER = previous
+    require(lines,'unrouted')
+    plain = render(parts,pos,stack,*lines,header=library()['kicad_header'])
+    if pour:
+        codes = sorted(nets_for(parts))
+        layers = [('F.Cu',pour['net'])]
+        if any(n==1+codes.index('GND') for x,y,n in lines[1]):
+            layers.append(('B.Cu','GND'))
+        for layer,net in layers:
+            anchor = {'GND':'U1','OUT':'C6','VIN':'C1'}[net]
+            x,y = pos[anchor]
+            r = pour['radius']
+            outline = [(max(11,min(69,x+i*r)),max(11,min(59,y+j*r)))
+                       for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+            zone = Return(net,layer,outline,{anchor:(x,y)},anchor)
+            plain = plain.rstrip()[:-1]+zone.zone(1+codes.index(net),.25,.25)+'\n)'
+    path.write_text(plain)
+    # KiCad checks its actual refill in the same invocation.
+    report = path.with_suffix('.drc.json')
+    run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
+         *(['--refill-zones','--save-board'] if pour else []),'--format','json','-o',str(report),str(path)],
+         check=True,capture_output=True,timeout=120)
+    drc = read(report)
+    require(not drc['unconnected_items'] and all(v['type']=='lib_footprint_issues'
+            for v in drc['violations']),'connectivity or DRC failure')
+    board = load(path)
+    check_parts(board,parts,stack)
+    fills = list(saved_fills(path))
+    if pour:
+        require(any(net==pour['net'] and l=='F.Cu' for net,l,g in fills),'empty front pour')
+    return dict(pos=pos,sha=file_hash(path),copper=copper(path),warnings=len(drc['violations']),
+                widths=sorted(set(t.width for t in board.tracks)),
+                fills_mm2=sum(g.area for _,_,g in fills))
+
+
+class StageBoard(Domain):
+    def __init__(self,path,kind,span):
+        outline,cu,pads,holes,foil,gap = shape_board(path,Process())
+        self.outline,self.gap_m,self.conductivity = outline,gap*.001,1.
+        self.top = self.spacing_mm = gap+sum(foil)/2
+        self.thickness = foil*.001
+        z = {'F.Cu':self.top*.001,'B.Cu':0.}
+        self.drives = ports(kind)
+        names = sorted({n for drive in self.drives for pair in drive for n in pair})
+        contacts = [Contact(k,pads[k][0],z['F.Cu'],si(pads[k][1])) for k in names]
+        nets = {c.net for c in contacts}
+        sheets = [Copper(n,z[l],si(g),self.thickness[int(l=='B.Cu')])
+                  for (n,l),g in cu.items() if n in nets]
+        vias = [Barrel(n,(x*.001,y*.001),0.,self.top*.001,r*.001,.020e-3,8)
+                for n,x,y,r in holes if n in nets]
+        self.mesh = condition(build(sheets,contacts,vias,span=span*.001))
+        disks = [sh.Point(x,y).buffer(r,quad_segs=2) for _,x,y,r in holes]
+        self.holes = sh.union_all(disks)
+        self.rim = np.array([[a,b] for g in disks for a,b in
+            zip(g.exterior.coords,list(g.exterior.coords)[1:])]).reshape(-1,2,2)
+        self.plating = np.full(len(self.rim),.020)
+        self.foils = [sh.union_all([g for (n,l),g in cu.items() if l==layer]).difference(self.holes)
+                      for layer in z]
+        self.patches = [len(sh.get_parts(g)) for g in self.foils]
+        self.contacts = {k:v for k,v in ASSUMPTIONS['contact_K_W'].items() if k!='D1' or kind=='diode'}
+        self.pads = [sh.union_all([g for k,(_,g) in pads.items() if k.split('.')[0]==ref])
+                     for ref in self.contacts]
+
+
+def extract(path,m,direct=False,span=1.5):
+    start = perf_counter()
+    d = thermal_geometry(StageBoard(path,m['kind'],span))
+    f = Dense(d.mesh,0,grant=2<<30)
+    rhs = np.zeros((f.matrix.shape[0],len(d.drives)))
+    for j,drive in enumerate(d.drives):
+        for a,b in drive:
+            i,k = f.names.index(a),f.names.index(b)
+            require(f.component[i]==f.component[k],'open drive')
+            rhs[f.e+i,j] += 1.
+            rhs[f.e+k,j] -= 1.
+    if direct:
+        current = np.column_stack([sum(f.solve(a,b).current for a,b in drive) for drive in d.drives])
+    else:
+        keep = np.ones(len(rhs),bool)
+        keep[f.e+f.gauges] = False
+        sol = np.zeros_like(rhs)
+        sol[keep] = splu(f.matrix[keep][:,keep].tocsc()).solve(rhs[keep])
+        require(np.max(abs(f.matrix@sol-rhs))<1e-8,'KCL residual')
+        current = sol[:f.e]
+    local = (f.B@current).reshape(-1,3,5)
+    w = f.arms.transpose(0,2,1)@local
+    div = local.sum(axis=1)
+    mass = w.transpose(0,2,1)@w+f.variance[:,None,None]*div[:,:,None]*div[:,None,:]
+    heat = mass*(d.mesh.sheet/f.area)[:,None,None]
+    R = heat.sum(axis=0)
+    np.linalg.cholesky(R)
+    # Magnetostatic energy at the DC current distribution, projected into the
+    # same ports as the resistance. Keep the complete mutual matrix.
+    from kernel12d import magnetic
+    G = magnetic(d.mesh)
+    L = sum(a.T@(G@a) for a in w.transpose(1,0,2))
+    L += div.T@((G.diagonal()*f.variance)[:,None]*div)
+    L *= 1e-7
+    np.linalg.cholesky(L)
+    del G
+    t = perf_counter()
+    model = thermal(d)
+    return dict(R=R,L=L,heat=heat,thermal=model,contacts=list(d.contacts),faces=len(heat),
+                field_s=t-start,thermal_s=perf_counter()-t)

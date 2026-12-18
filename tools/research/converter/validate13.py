@@ -30,6 +30,9 @@ def record(x):
 
 
 def supported_quote(key,value,quote):
+    if key=='topology' and value in ('boost','buck_boost'):
+        is_bridge = bool(re.search(r'\bbuck[- ]?boost\b',quote,re.I))
+        return is_bridge if value=='buck_boost' else not is_bridge and bool(re.search(r'\bboost\b|step[- ]up',quote,re.I))
     if key=='controller':
         return value.casefold() in quote.casefold()
     if key=='topology' and value=='single_nonisolated_synchronous_buck':
@@ -238,7 +241,7 @@ def evaluate(project,data):
     check.evidence(data)
     from catalog13 import selection,reviewed
     db,review = reviewed()
-    selected = selection((db,review))
+    selected = selection((db,review),stages=True)
     parts,apps = selected['parts'],selected['applications']
     known,available = {},{}
     for name,item in data['parts'].items():
@@ -319,7 +322,21 @@ def evaluate(project,data):
     if data['request'].get('questions'):
         blockers.append('unresolved decisions')
     excluded = {}
-    if not blockers and not check.issues:
+    stage = req.get('topology') in ('boost','buck_boost','auto')
+    if not blockers and not check.issues and stage:
+        from stage15 import request_spec,synthesize
+        try:
+            spec = request_spec(data['request'])
+            lines = [x['vin_V'] for x in data['request']['scenarios'].values()]
+            for name in list(available):
+                try:
+                    synthesize(spec,[name],lines)
+                except ValueError as exc:
+                    excluded[name] = str(exc)
+                    del available[name]
+        except ValueError as exc:
+            blockers.append(str(exc))
+    elif not blockers and not check.issues:
         from problem14 import Problem,plan
         try:
             problem = Problem.parse(data['request'])
@@ -328,6 +345,8 @@ def evaluate(project,data):
         else:
             for name in list(available):
                 try:
+                    if name not in db['controllers']:
+                        raise ValueError('requires different topology')
                     plan(problem,db['controllers'][name],db,lib)
                 except ValueError as exc:
                     excluded[name] = str(exc)
@@ -337,8 +356,9 @@ def evaluate(project,data):
     status = 'invalid' if check.issues else 'blocked' if blockers else 'research_ready'
     return dict(schema='haslam.converter-report/1',status=status,release=False,
                 packet_sha256=digest(data),project_sha256=digest(project),issues=check.issues,
-                excluded=excluded,claims=review['policy'],unresolved={k:db['controllers'][k]['unresolved'] for k in available},
-                gaps=check.pending,blockers=blockers,scope=lib['scope'],
+                excluded=excluded,claims=review['policy'],unresolved={k:db['controllers'][k]['unresolved'] if k in db['controllers']
+                else [db['components'][v]['scope']] for k,v in available.items()},
+                gaps=check.pending,blockers=blockers,scope='M15 CCM research module, no release or approved footprint' if stage else lib['scope'],
                 eligible=sorted(available) if status=='research_ready' else [])
 
 

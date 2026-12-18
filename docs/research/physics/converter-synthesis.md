@@ -167,9 +167,48 @@ A separate serial comparison alternated which solver ran first on each saved boa
 
 ## M15. Prove topology independence
 
-- [ ] Implement topology providers that expose permitted power flow, device and controller roles, switch states, transition guards, state equations, sizing bounds, failure checks and layout ports. Share passive, thermal, switching event and field solvers. Compare providers against independently authored circuits. Never assume a buck hot loop by default.
-- [ ] Add diode and synchronous boost, then noninverting four-switch buck-boost. Exercise startup, discontinuous operation, light load, dropout, reverse conduction and both sides of each mode transition. Include overlapping alternatives for the same brief. Example holdouts are 5–9 V to 12 V at 1 A and 8–16 V to 12 V at 2 A. Compare modes and switching sequences near equal rail voltages.
-- [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately. Keep operating envelopes machine readable.
+- [x] M15a. Add diode boost, synchronous boost and noninverting four-switch CCM power stages to the converter interface, placement, routing, copper extraction, heat analysis and evolutionary search. Preserve M14b buck applications and compare all three new families against independently netlisted circuits.
+- [ ] Qualify real packages and full application circuits including mode selection, frequency, current limiting, compensation, bias, protection, gate drive and bootstrap. Replace the research module only with verified pin maps, support values, land patterns and manufacturer constraints. Extend the port model to dispersed banks, broadband edge currents, calibrated switching losses and iterated temperature feedback.
+- [ ] Model startup, DCM, light load, dropout and reverse current beyond the current rejection guards. Validate actual controller transitions, hysteresis, stability and transients. Compare overlapping architectures at fixed budget.
+- [ ] Add inverting buck-boost, SEPIC and Ćuk, then multiphase and bidirectional variants, constant-current outputs and cascaded rails. Preserve signed voltages, multiple energy storage elements, shared impedances, interleaving, input filters and cross-stage stability. Qualify each region separately.
+
+### M15a implementation and evidence
+
+The [reproduction commands](../../../tools/research/converter/README.md#boost-and-buck-boost-synthesis), [audit](converter-m15-audit.json) and [layout ledger](converter-m15-ledger.csv) cover two fresh requests. Results apply to **reference power stages only**. U1 is a six-terminal abstraction. The layout does not implement a supplier package. No fabrication or efficiency guarantee follows.
+
+The catalog binds [TI TPS61088](https://www.ti.com/lit/ds/symlink/tps61088.pdf), [TI TPS55340](https://www.ti.com/lit/ds/symlink/tps55340.pdf) and [ADI LTC3119](https://www.analog.com/media/en/technical-documentation/data-sheets/3119fb.pdf) operating limits, reference voltages and typical switch resistances to cited conditions. Additional screening leads and uncertain identifiers are separated from runnable models. [TI TPS61023](https://www.ti.com/product/TPS61023) is a boost device with pass-through. A pass-through path does not establish regulated step-down capability. Chargers, LED drivers, bridges, gate drivers and audio amplifiers retain their actual functions.
+
+The compiler varies 400/600 kHz, 10/15 µH and 22/47 µF effective output capacitance with a 22 µF input capacitor. Component and switching assumptions are explicit in input.json. The stage has common returns and regulated positive, rated-current loads. Scheduled high-side states a and b give the ideal inductor drive a Vin − b Vout. A boost stage keeps a high. A buck interval keeps b high. When the single-bridge solution violates pulse limits near unity, the four-switch solver tries a three-interval charge, through and discharge sequence. Piecewise affine propagation imposes periodic inductor current and both capacitor voltages. A duty root enforces mean terminal voltage. This is ideal regulation with an illustrative switching policy. Reject solutions outside the CCM, pulse and current domain.
+
+The geometry adapter reuses the M12 placer, escape and maze routing, KiCad checks and real saved fills. Five balanced copper drives represent supply, load, switched input, switched output and fixed inductor paths. A shared DC mixed finite-element solve yields the multiport resistance and spatial heat. Project the magnetostatic kernel at those currents. Include fixed-path inductance in the winding and use current differences across events for a dissipated commutation-energy estimate. Shared resistance enters the switched equations. Capacitor ESR, winding resistance, switch conduction and a piecewise-linear external diode are included. The edge estimate and heat are postprocessed. Source resistance affects the operating point and its dissipation is excluded from board efficiency. The thermal FEM uses the actual two copper layers, contacts, plated vias, 25 °C ambient and 40 W/m²K convection. Stress increases winding, switch, diode slope, ESR and copper resistances 25% and reduces both capacitances 20%. These correlated examples do not bound process or temperature uncertainty. Nominal and stressed comparisons omit feedback load, switching-control consumption and core loss.
+
+The search evolves parents selected by Pareto depth and crowding, adds independent placements, changes passive options within each controller and reroutes children. Width, stack and pour choices vary. The archive screens stressed conditions first and reuses M14b numerical guards for strict domination, including an explicit efficiency test. The existing buck search retains its broadband and incremental field paths. This adapter rebuilds each geometry. A reference run takes no saved scores or designs.
+
+| Experiment | Boost, 5–9 V to 12 V at 1 A | Four-switch, 8–16 V to 12 V at 2 A |
+|---|---:|---:|
+| Attempts / distinct placements / parent edits | 201 / 200 / 92 | 203 / 200 / 92 |
+| Controller populations | 138 synchronous, 62 diode | 200 four-switch |
+| Stage combinations / foil stacks | 16 / 3 | 8 / 3 |
+| Front pour GND / VIN / OUT / none | 50 / 45 / 40 / 65 | 50 / 47 / 40 / 63 |
+| Search points / exhaustive points | 918 / 1,200 | 2,184 / 2,800 |
+| Skipped nominal builds | 94 | 88 |
+| Loss-ripple / thermal / protection front sizes | 5 / 10 / 19 | 4 / 9 / 17 |
+| Missed / spurious across all views | 0 / 0 | 0 / 0 |
+| Best seed / final minimum efficiency | 96.010% / 96.016% | 93.976% / 94.064% |
+| Winner / template | b00097 / TPS61088 | b00190 / LTC3119 |
+| Worst loss / peak-to-peak ripple | 0.498 W / 56.30 mV | 1.515 W / 65.10 mV |
+| Peak modeled temperature | 47.63 °C | 90.06 °C |
+| Search wall seconds, four workers | 162.6 | 341.1 |
+| Aggregate search / direct solver worker seconds | 307 / 603 | 529 / 642 |
+| Serial search / direct, 8 boards × 3 rounds | 18.78 / 19.46 s | 22.99 / 24.34 s |
+
+Ten preferred widths from 0.35 through 2.4 mm and 0.2 mm escapes occurred on each rail. Both winners used 2 mm preferred width, 70 µm copper, 400 kHz and 10 µH. The boost winner used ground fill and the bridge used an output pour. One boost attempt failed the thermal topology check. One bridge exceeded workspace and two failed DRC/connectivity. All four were excluded from both archives. The study samples one template per family and one random seed. Neither front membership nor minimum efficiency is certified outside the evaluated set.
+
+The direct control reimports board files, checks the copper and DRC, solves electrode pairs individually, reverses line and stress order and uses direct matrix exponentials at quadrature points. A separate exhaustive ranking checks witnesses, objective extrema and all fronts. All 19,900 strict pairs per rail on each axis and all 184 parent edits agreed in direction. The stressed screen already found the same sets in this experiment. Maximum matched errors were below 3e-13 W, 1.1e-14 V ripple and 6e-12 °C. This is numerical agreement within shared assumptions.
+
+The independent ngspice deck realizes the five-port with current sensing and dependent voltage sources, separate switches, a forward drop for the CCM rectifier and a constant-current load. It uses the extracted network, duty and periodic starting point. Compare the fourth cycle. One sample per board cycles through line and stress, with the maximum step set to one period divided by 768. Across 400 decks the maximum discrepancies were 0.325 µV mean output, 0.206 µV ripple, 2.10 µA peak current and 27.1 µW conduction loss. All 3,234 boost and 1,330 bridge like-condition pairs agreed on conduction loss, ripple and peak direction. Additional 2,048-step checks covered all conditions on both winners and a diode example. SPICE does not verify the extraction itself, edge-loss estimate, controller, thermal model or entire front. The full four-switch replay included 1,533 boost, 677 crossing and 590 buck points.
+
+Population timings were collected under variable concurrent load. The three-round serial benchmark alternated search and direct order on the first retained and skipped examples per pour category. It excludes routing and initial compilation. The solver gains were 1.04× and 1.06×. The switching calculations alone took 0.62 vs 0.81 s and 1.78 vs 2.23 s. Geometry, KiCad and heat dominate. Prioritize incremental field and thermal updates and repeat at matched wall budgets.
 
 ## M16. Search circuits and geometry together
 

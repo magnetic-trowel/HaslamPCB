@@ -139,7 +139,7 @@ def reviewed():
     return db,reviews
 
 
-def selection(catalog=None):
+def selection(catalog=None,*,stages=False):
     db,review = reviewed() if catalog is None else catalog
     lib = library()
     parts,apps = references(lib)
@@ -147,12 +147,19 @@ def selection(catalog=None):
         if name not in parts:
             parts[name] = dict(mpn=c['mpn'],library_digest=digest(c))
             apps[name] = dict(controller=name,family='buck',library_digest=review['bindings']['controllers/'+name])
+    if stages:
+        for mpn,item in db['components'].items():
+            if item.get('role')=='controller':
+                name = mpn.lower()
+                parts[name] = dict(mpn=mpn,library_digest=digest(item))
+                apps[name] = dict(controller=name,family='boost' if item['kind']!='four' else 'buck_boost',
+                                  library_digest=digest([item,'reference-stage/1']))
     return dict(parts=parts,applications=apps)
 
 
 def lookup(term='',detail=False):
     db,review = reviewed()
-    refs = selection((db,review))
+    refs = selection((db,review),stages=True)
     hits = {}
     for key,sha in review['bindings'].items():
         kind,name = key.split('/',1)
@@ -162,9 +169,31 @@ def lookup(term='',detail=False):
         row = dict(source=item['source'],revision=item['revision'],locator=item['locator'])
         if kind=='controllers':
             row.update(mpn=item['mpn'],packet={k:{name:v[name]} for k,v in refs.items()})
+        if kind=='components' and item.get('role')=='controller':
+            k = name.lower()
+            row.update(mpn=name,scope=item['scope'],packet={a:{k:v[k]} for a,v in refs.items()})
         if detail:
             row.update(evidence=item,digest=sha)
             if kind=='controllers':
                 row.update(application=db['networks'][item['family']])
         hits[key] = row
-    return dict(policy=review['policy'],model_revision=library()['model_revision'],matches=hits)
+    gaps = {}
+    for filename,sha in review['evidence_files'].items():
+        records = read(ROOT/filename)
+        require(digest(records)==sha,'stale evidence '+filename)
+        for name,item in records.items():
+            if '-gaps' in filename:
+                if term.casefold() in name.casefold():
+                    gaps[name] = item
+                continue
+            key = 'leads/'+name
+            terms = [key,item['topology'],item['manufacturer'],*item.get('part_kinds',[]),
+                     *item.get('library_keys',[])]
+            if term.casefold() in ' '.join(terms).casefold():
+                require(key not in hits and name==item['mpn'],'ambiguous device lead')
+                hits[key] = dict(mpn=name,source=item['source'],topology=item['topology'],
+                                 scope=item['scope'],eligible=False)
+                if detail:
+                    hits[key].update(evidence=item,digest=digest(item))
+    return dict(policy=review['policy'],model_revision=library()['model_revision'],matches=hits,
+                unresolved=gaps)

@@ -151,7 +151,8 @@ def candidate(task):
         solving = False
         t = model['seed'] if control else seed+trial
         stack = old['stack'] if old else app['stack']
-        width = model['width'] if control else (.55,.65,.75,.85,.95,1.05)[(index+trial)%6]
+        widths = model.get('widths') or (.55,.65,.75,.85,.95,1.05)
+        width = model['width'] if control else widths[(index+trial)%len(widths)]
         half = model['half']
         radius = None
         if d.integrated:
@@ -159,6 +160,11 @@ def candidate(task):
                 stack = ('thin','standard','heavy')[index%3]
             if app['selected'].get('spread') or (not control and index%5==0):
                 radius = 11 if control else (9,10,11,12)[(index+trial)%4]
+        if not control and d.integrated:
+            if model.get('pours')=='on':
+                radius = (9,10,11,12)[(index+trial)%4]
+            elif model.get('pours')=='off':
+                radius = None
         try:
             edit = 'control' if control else 'seed'
             if old and index%3==0 and trial<4:
@@ -166,7 +172,8 @@ def candidate(task):
                 width = old['width']
                 if d.integrated:
                     lines = edit_net(tracks,t),vias
-                    radius = old['radius']
+                    if model.get('pours','auto')=='auto':
+                        radius = old['radius']
                     edit = 'trace'
                 else:
                     lines = tracks,vias

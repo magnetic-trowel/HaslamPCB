@@ -7,7 +7,7 @@ Keys: buck inverse design, buck reference orbit, physical ports, buck validation
 
 2026-12-16 · `physics/buck-first-principles` from `main` a6d5d149 · **not finished**. M0–M4.6 have executable numerical checks. The [accelerated search](#m45-numerical-evidence) preserves the audited ten-layout front with [spatial heat recovery](#m46-numerical-evidence). [M5 thermal feedback](#m5-thermal-experiment) runs on an assumed board. Component calibration, full-wave RF and measured hardware accuracy remain open. [M6.5a](#m65a-numerical-evidence) supersedes the M6 empty-land model. [M6.5b](#m65b-numerical-evidence) qualifies adaptive ranking on the fixed coupon. [M7](#m7-numerical-evidence) tests 23 synthetic geometries with a nearby victim. [M7.5](#m75-numerical-evidence) tests joint routing and sizing across three host positions. [M8a](#m8a-passive-coupon-preparation) has a draft bench packet. [M8b](#m8b-independent-numerical-comparisons) checks electrostatics, broadband response [lossy laminate builds](#m8b-lossy-laminate-builds) and [routed loops](#m8b-routed-loop-controls). Physical measurements remain open.
 
-**Current work.** M14b connects the [evolutionary layout search](converter-synthesis.md#m14b-evolutionary-placement-and-routing) to generalized buck requests. M12e remains the fixed buck control. The [M13–M18 general converter roadmap](converter-synthesis.md) starts with a [complete upfront LLM research request](converter-research-request.md). Track outstanding qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
+**Current work.** [M15a](converter-synthesis.md#m15-prove-topology-independence) adds boost and four-switch reference stages. M14b connects the [evolutionary layout search](converter-synthesis.md#m14b-evolutionary-placement-and-routing) to generalized buck requests. M12e remains the fixed buck control. The [M13–M18 general converter roadmap](converter-synthesis.md) starts with a [complete upfront LLM research request](converter-research-request.md). Track outstanding qualification in the [TODO list](#todo-after-the-first-end-to-end-pipeline).
 
 ## First deliverable and boundaries
 
@@ -2325,7 +2325,8 @@ Follow the [implementation plan](converter-synthesis.md). Keep the existing buck
 - [x] M13b. [Review catalog evidence and qualify a third buck controller](converter-synthesis.md#m13b-reviewed-catalog-and-compatibility) for fixed-domain research screening. Keep production qualification open.
 - [x] M14. Run the original buck and four new rails through one [step-down synthesis path](converter-synthesis.md#m14-remove-the-fixed-design-point). See [measured coverage and outstanding limitations](converter-m14-audit.json).
 - [x] M14b. Evolve reviewed converter layouts and [audit search against all sampled boards](converter-synthesis.md#m14b-evolutionary-placement-and-routing).
-- [ ] M15. Add boost and crossing-range converters, then additional control modes and topologies.
+- [x] M15a. Evolve diode and synchronous boost and noninverting four-switch reference layouts. [Coverage and limitations](converter-synthesis.md#m15-prove-topology-independence).
+- [ ] M15 follow-up. Qualify packages, full controller models, broadband thermal feedback, additional modes and topologies.
 - [ ] M16. Jointly optimize circuits and terminal-derived geometry across families.
 - [ ] M17. Independently qualify the supported domains and check host handoff.
 - [ ] M18. Expand into isolated, resonant and other separately qualified classes.

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Generate a single research kit, validate a reply, or run reviewed buck applications."""
+"""Generate a single research kit, validate a reply, or run converter applications."""
 import argparse
 import json
 from pathlib import Path
@@ -28,6 +28,8 @@ def main():
             mode = p.add_mutually_exclusive_group()
             mode.add_argument('--single',action='store_true',help='M14 fixed-layout regression')
             mode.add_argument('--layouts',type=int,default=40,help='target distinct layouts (default 40)')
+            p.add_argument('--widths',nargs='+',type=float,help='preferred trace widths in mm')
+            p.add_argument('--pours',choices=('auto','on','off'),default='auto')
             p.add_argument('--workers',type=int,default=3)
             p.add_argument('--seed',type=int,default=2148800)
     a = parser.parse_args()
@@ -47,12 +49,24 @@ def main():
             if result['status']!='research_ready':
                 rc = 2 if result['issues'] else 3
             elif a.command=='solve':
-                if a.single:
+                if a.single and (a.widths or a.pours!='auto'):
+                    raise ValueError('fixed reference cannot override routing')
+                if data['request']['requirements']['topology']['value'] in ('boost','buck_boost','auto'):
+                    if a.single:
+                        raise ValueError('--single is the M14 buck regression only')
+                    from stage15 import request_spec
+                    from search15 import search
+                    r = data['request']
+                    result = search(request_spec(r),a.out,a.layouts,a.workers,a.seed,eligible=result['eligible'],
+                                    extra_lines=[x['vin_V'] for x in r['scenarios'].values()],
+                                    packet=dict(report=result,data=data),widths=a.widths,pours=a.pours)
+                elif a.single:
                     from replay13 import execute
                     result = execute(a.job,data,result,a.out)
                 else:
                     from search14 import search
-                    result = search(a.job,a.out,a.packet,target=a.layouts,workers=a.workers,seed=a.seed)
+                    result = search(a.job,a.out,a.packet,target=a.layouts,workers=a.workers,seed=a.seed,
+                                    widths=a.widths,pours=a.pours)
             if a.command=='status':
                 result = dict(result,issues=len(result['issues']),gaps=len(result['gaps']))
     except (ValueError,OSError,RuntimeError,ArithmeticError,MemoryError) as exc:

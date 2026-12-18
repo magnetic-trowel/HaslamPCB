@@ -34,6 +34,30 @@ python bench14b.py RUN
 
 The study runs both holdouts and the exhaustive audit. For a separate solve directory, audit14b rechecks every archived layout with KiCad, rebuilds the fields without parent data, reverses continuation order and checks all conditions, pair directions, exclusion witnesses and independent brute-force fronts. The resulting audit.json and ledger.csv preserve aggregate errors and per-application scores. It requires the requested count of distinct fully feasible geometries. Run qr14b after the audit for a separate dense field and heat assembly with cold nonlinear starts on one or more board IDs. bench14b alternates serial direct and search solves on the first control and examples of each available edit and disposition. It excludes routing, compilation and preparing parent state. Keep BLAS single threaded for worker comparisons. Retain the same KiCad version and numerical environment when comparing runs. See [M14b](../../../docs/research/physics/converter-synthesis.md#m14b-evolutionary-placement-and-routing).
 
+## Boost and buck-boost synthesis
+
+Use the same request, check and solve commands as for buck. Set the request topology to `boost`, `buck_boost` or `auto` (unconstrained M15 family only). Select the parts and applications snippets from catalog.json for TPS61088, TPS55340 or LTC3119. Provide the full-load line range and setpoint, common return and current or power. Other load levels and unmodeled hard requirements must remain blocked. The catalog distinguishes three levels of evidence.
+
+- Controller and component entries with packet references are eligible only in their recorded research domain. M15 uses sourced operating ranges, nominal switch resistances, reference voltages and current-limit facts. Its module has six abstract connections and is unsuitable for fabrication.
+- The 49 entries under leads are searchable as screening data. Use `python converter.py lookup AP63203WU-7 --detail` to see the manufacturer source, conditions and library names. `python converter.py lookup SY7208` shows the suffix issue. Ten ambiguous names have explicit gaps. A family name, file prefix or board frequency is insufficient for approving a pinout. Source updates invalidate old research kits.
+- Only the model bindings in the reviewed catalog authorize a solver. The M14 controllers retain their original buck networks. A boost rectifier, charger, LED driver, gate driver or motor bridge must never be inferred from a family-level voltage rating alone.
+
+For M15 the default preferred widths range from 0.35 through 2.4 mm. Traces can neck down to 0.2 mm around obstacles and at escapes. `--widths 0.6 1.2 2.4` supplies preferred widths. `--pours auto` explores bare tracks and local ground, input or output copper. Use `--pours on` or `--pours off` to force or exclude pours. The same options apply to evolved integrated buck layouts, whose pours are ground only. Buck regression controls remain unchanged. The discrete buck requires its return corridor.
+
+Reproduce the two full-load experiments and direct replays from this directory with a new STUDY directory. The first command uses the same stage compiler and evolution as solve with all applicable M15 cards. Set NGSPICE to the ngspice console executable and restrict BLAS to a single thread.
+
+```text
+python search15.py STUDY 200 4
+python audit15.py 3 STUDY/boost STUDY/crossing
+python sweep15.py STUDY/boost 2 768
+python sweep15.py STUDY/crossing 2 768
+python bench15.py STUDY/boost STUDY/crossing
+python spice15.py STUDY/boost 2048 b00000 b00097
+python spice15.py STUDY/crossing 2048 b00190
+```
+
+The final two commands name the sampled diode control and recorded winners. Check result.json for the IDs in a new run. The default M15 command seed for the standalone experiment is 150015. Use `--seed 150015` for a matching solve. Read [what was measured and what is missing](../../../docs/research/physics/converter-synthesis.md#m15-prove-topology-independence) before using the reported efficiency, loss, ripple or temperature.
+
 ## Step-down synthesis
 
 Run the [sample specifications](rails14.json) together or provide a file containing a JSON object keyed by rail name. Each entry has vin_V as a two-element array, vout_nominal_V and either current_out_A or power_out_W. Names accept letters, digits, hyphens and underscores. Each rail is a separate nonisolated synchronous buck. The batch adapter creates the same request, selected catalog references and validated handoff that an LLM would submit. Use a fresh output directory.

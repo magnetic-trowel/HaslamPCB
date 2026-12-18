@@ -1,0 +1,168 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Periodic affine state propagation for CCM boost and non-inverting bridge stages."""
+import numpy as np
+from scipy.linalg import expm
+from numba import njit
+from scipy.optimize import brentq
+from stage15 import ASSUMPTIONS as A,states,modes
+from catalog13 import require
+
+I,V,W,ONE = np.eye(4)
+NODES,WEIGHTS = np.polynomial.legendre.leggauss(8)
+E = np.eye(5)
+CI,CO = E[0]-E[2],E[3]-E[1]
+
+
+@njit(cache=True)
+def samples(F,d,x,nodes):
+    # Affine generators can have Jordan blocks during freewheel.
+    # Apply the Taylor series on scaled intervals, without diagonalizing.
+    n = max(1,int(np.ceil(d*np.max(np.sum(np.abs(F),axis=1))/4)))
+    X = np.empty((len(nodes),4))
+    for j in range(len(nodes)):
+        h = d*(nodes[j]+1)/(2*n)
+        y = x.copy()
+        for k in range(n):
+            term = y.copy()
+            for i in range(1,48):
+                term = (F@term)*(h/i)
+                y += term
+                if np.max(np.abs(term))<1e-15:
+                    break
+        X[j] = y
+    return X
+
+
+def segment(m,R,L,vin,a,b,stress):
+    # Port columns correspond to source current, load current, a*i, b*i, i.
+    # Capacitor charge currents are source-a*i and b*i-load.
+    io = m['io']
+    k = np.array([0.,0.,a,b,1.])
+    base = np.outer(k,I)+np.outer(E[1],io*ONE)
+    g = R+A['source_ohm']*np.outer(E[0],E[0])
+    g = g+stress*(A['esr_in']*np.outer(CI,CI)+A['esr_out']*np.outer(CO,CO))
+    source = (vin*ONE-V-g[0]@base)/g[0,0]
+    P = base+np.outer(E[0],source)
+    ron = m['card']['ron_typ_ohm']
+    diode = m['kind']=='diode' and b
+    if m['kind']=='four':
+        sw = ron[1-a]+ron[2+b]
+    else:
+        sw = 0 if diode else ron[b]
+    drop = A['diode_V'] if diode else 0.
+    series = stress*(sw+m['dcr']+(A['diode_ohm'] if diode else 0))
+    slope = (a*V-b*W-k@g@P-series*I-drop*ONE)/(m['L']+L[4,4])
+    scale = .8 if stress>1 else 1.
+    F = np.vstack([slope,CI@P/(A['cin_F']*scale),CO@P/(m['C']*scale),np.zeros(4)])
+    return F,P,W-g[1]@P,sw*stress,diode
+
+
+def operating(m,field,vin,stress,direct=False):
+    fs = m['fs']
+    R,L = field['R']*stress,field['L']
+    kind = m['kind']
+    seg = {(a,b):segment(m,R,L,vin,a,b,stress) for a,b in [(1,0),(1,1),(0,1)]}
+    def run(mode,q,detail=False):
+        seq = states(kind,mode,q)
+        # Augment the three dynamic states by a constant and output integral.
+        M = np.eye(5)
+        phases = []
+        for duty,a,b in seq:
+            F,P,out,sw,diode = seg[a,b]
+            B = np.zeros((5,5))
+            B[:4,:4],B[4,:4] = F/fs,out
+            T = expm(B*duty)
+            M = T@M
+            phases.append((duty,F/fs,P,out,sw,diode,T[:4,:4],a,b))
+        x = np.r_[np.linalg.solve(np.eye(3)-M[:3,:3],M[:3,3]),1.]
+        mean = M[4,:4]@x
+        if not detail:
+            return mean-m['vo']
+        initial = x.copy()
+        peak,low,high,valley = x[0],np.inf,-np.inf,x[0]
+        heat = dict.fromkeys(field['contacts'],0.)
+        rms = np.zeros((5,5))
+        source = switch = 0.
+        events = []
+        for j,(d,F,P,out,sw,diode,T,a,b) in enumerate(phases):
+            start = x.copy()
+            last = phases[j-1]
+            da,db = a-last[-2],b-last[-1]
+            loop = np.array([0.,0.,da,db,0.])
+            stray = float(loop@L@loop)
+            switch += .5*fs*(stray*x[0]**2+A['edge_s']*x[0]*(abs(da)*vin+abs(db)*m['vo']))
+            events.append(dict(fraction=d,a=a,b=b,loop_H=stray,start=x[:3].tolist()))
+            # Independent reference propagates each quadrature point directly.
+            if direct:
+                X = np.array([expm(F*(d*(u+1)/2))@x for u in NODES])
+            else:
+                X = samples(F,d,x,NODES)
+            x = T@x
+            require(np.isfinite(X).all(),'unstable trajectory')
+            avg = WEIGHTS*d/2
+            J = X@P.T
+            rms += J.T@(avg[:,None]*J)
+            source += avg@J[:,0]
+            i2 = avg@(X[:,0]**2)
+            heat['L1'] += i2*m['dcr']*stress
+            heat['U1'] += i2*sw
+            if diode:
+                heat['D1'] += A['diode_V']*(avg@X[:,0])+i2*A['diode_ohm']*stress
+            points = np.vstack((start,X,x))
+            for k,axis in enumerate((out,I)):
+                values = points@axis
+                slope = points@(axis@F)
+                limits = np.r_[0,(NODES+1)*d/2,d]
+                extrema = [values.min(),values.max()]
+                for idx in np.flatnonzero(slope[:-1]*slope[1:]<0):
+                    u = brentq(lambda t:axis@F@expm(F*t)@start,limits[idx],limits[idx+1])
+                    extrema.append(axis@expm(F*u)@start)
+                if k:
+                    peak,valley = max(peak,max(extrema)),min(valley,min(extrema))
+                else:
+                    low,high = min(low,min(extrema)),max(high,max(extrema))
+        require(max(abs(x-initial))<1e-8,'period closure')
+        heat['C1'] = A['esr_in']*stress*(CI@rms@CI)
+        heat['C6'] = A['esr_out']*stress*(CO@rms@CO)
+        cu = stress*np.einsum('kij,ij->k',field['heat'],rms)
+        conduction = sum(heat.values())+cu.sum()
+        load = mean*m['io']
+        residual = vin*source-load-conduction-A['source_ohm']*rms[0,0]
+        require(abs(residual)<1e-7,'energy balance')
+        heat['U1'] += switch
+        loss = conduction+switch
+        thermal = field['thermal']
+        grid,parts = thermal.solve_j((thermal.transfer@cu).reshape(thermal.shape),list(heat.values()))
+        temp = A['ambient_C']+max(grid.max(),parts.max())
+        return dict(vin=vin,stress=stress,mode=mode,q=q,events=events,output_V=mean,
+                    loss_W=loss,efficiency=load/(load+loss),ripple_V=high-low,max_C=temp,
+                    peak_A=peak,min_A=valley,headroom_A=m['limit']-peak,copper_W=cu.sum(),
+                    component_W=heat,edge_W=switch,residual_W=residual)
+    for mode in modes(kind,vin,m['vo']):
+        guard = fs*A['min_pulse_s']
+        on = max(guard,fs*m['card'].get('on_min_max_ns',0)*1e-9)
+        # Find the normal, high output-conduction root. Near zero
+        # transfer a constant current load can also have a collapsed solution.
+        left,right = max(guard,.5*vin/m['vo']),1-on
+        if mode=='buck':
+            left,right = guard,1-guard
+        if mode=='crossing':
+            left,right = -.15+guard,.15-guard
+        if run(mode,left)*run(mode,right)>0:
+            continue
+        q = brentq(lambda u:run(mode,u),left,right,xtol=1e-13)
+        row = run(mode,q,True)
+        require(row['min_A']>0,'requires DCM or reverse current')
+        require(row['headroom_A']>0,'current limit')
+        return row
+    raise ValueError('dropout or pulse limit')
+
+
+def evaluate(m,field,stresses,direct=False):
+    return [operating(m,field,v,s,direct) for s in stresses for v in m['lines']]
+
+
+def metrics(rows):
+    return {k:float((min if k in ('headroom_A','efficiency') else max)(r[k] for r in rows))
+            for k in ('loss_W','ripple_V','max_C','headroom_A','efficiency')}

@@ -223,11 +223,25 @@ def publish(out,models,records,front):
     return summary
 
 
-def search(folder,out,packet=None,*,target=40,workers=3,seed=2148800):
+def routing_options(widths,pours):
+    from math import isfinite
+    require(pours in ('auto','on','off'),'unsupported pour policy')
+    if widths is not None:
+        require(widths and all(isfinite(w) and .2<=w<48 for w in widths),'width outside routing grid')
+    return dict(widths=widths,pours=pours)
+
+
+def search(folder,out,packet=None,*,target=40,workers=3,seed=2148800,widths=None,pours='auto'):
     from kernel12d import warmup
     require(workers>0 and target>0 and seed>=0,'positive budget and workers, nonnegative seed required')
     start = perf_counter()
+    routing = routing_options(widths,pours)
     models = setup(folder,out,packet)
+    if pours=='off':
+        require(all(m['choice'].integrated for m in models.values()),'discrete buck needs return corridor')
+    save(out/'routing.json',routing)
+    for m in models.values():
+        m.update(routing)
     require(target>=len(models),'budget below controller count')
     warmup()
     with TemporaryDirectory(dir=out) as tmp,ProcessPoolExecutor(workers) as executor:

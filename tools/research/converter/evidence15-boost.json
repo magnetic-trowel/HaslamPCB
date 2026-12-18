@@ -1,0 +1,252 @@
+{
+ "MT3608": {
+  "mpn": "MT3608",
+  "manufacturer": "Aerosemi",
+  "role": "research_lead",
+  "topology": "boost",
+  "source": "https://www.aerosemi.com/forum.php?mod=viewthread&tid=32",
+  "revision": "Product article 2023-08-07",
+  "locator": "Product overview and key parameters",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2,
+   24
+  ],
+  "clock_max_kHz": 1200,
+  "peak_input_max_A": 4,
+  "switch_ohm": 0.08,
+  "package": "SOT23-6",
+  "library_keys": [
+   "mt3608.pdf"
+  ],
+  "caveat": "PFM at light load. A module and bare IC require separate validation. Peak input current cannot be used as continuous load current.",
+  "part_kinds": [
+   "MT3608"
+  ]
+ },
+ "MAX1771": {
+  "mpn": "MAX1771",
+  "manufacturer": "Analog Devices",
+  "role": "research_lead",
+  "topology": "boost_controller",
+  "source": "https://www.analog.com/en/products/MAX1771.html",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Overview and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2,
+   16.5
+  ],
+  "preset_V": 12,
+  "frequency_max_kHz": 300,
+  "current_sense_threshold_V": 0.1,
+  "library_keys": [
+   "max1771csat.pdf",
+   "max1771esa-t.pdf"
+  ],
+  "caveat": "Current-limited PFM, adjustable output option. Check external power switch, current sense, start-up and supply configuration.",
+  "part_kinds": [
+   "MAX1771CSA",
+   "MAX1771ESA"
+  ]
+ },
+ "TPS61169": {
+  "mpn": "TPS61169",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "boost_led_driver",
+  "source": "https://www.ti.com/product/TPS61169",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2.7,
+   5.5
+  ],
+  "string_max_V": 38,
+  "clock_kHz": 1200,
+  "switch_limit_min_A": 1.2,
+  "reference_V": 0.204,
+  "caveat": "Current-regulated LED driver with PWM dimming. Exclude from generic voltage rail selection."
+ },
+ "TPS61170": {
+  "mpn": "TPS61170",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "boost",
+  "source": "https://www.ti.com/product/TPS61170",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   3,
+   18
+  ],
+  "vout_max_V": 38,
+  "clock_kHz": 1200,
+  "switch_A": 1.2,
+  "caveat": "Also supports SEPIC and flyback with different external circuits. Switch current cannot be used as output rating."
+ },
+ "LM2735": {
+  "mpn": "LM2735",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "boost",
+  "source": "https://www.ti.com/product/LM2735",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2.7,
+   5.5
+  ],
+  "vout_V": [
+   3,
+   24
+  ],
+  "switch_A": 2.1,
+  "variant_frequency_kHz": {
+   "X": 1600,
+   "Y": 520
+  },
+  "switch_ohm": 0.17,
+  "caveat": "Require frequency suffix before using a fixed clock. Check converter gain and inductor current for the target load."
+ },
+ "CAT4139": {
+  "mpn": "CAT4139",
+  "manufacturer": "onsemi",
+  "role": "research_lead",
+  "topology": "boost_led_driver",
+  "source": "https://www.onsemi.com/download/data-sheet/pdf/cat4139-d.pdf",
+  "revision": "CAT4139/D Rev. 3, August 2024",
+  "locator": "Page 1, features and description",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "string_max_V": 22,
+  "clock_kHz": 1000,
+  "switch_limit_A": 0.75,
+  "package": "TSOT-23-5",
+  "caveat": "LED current set by an external sense resistor. Exclude from constant-voltage rail selection."
+ },
+ "TPS61023": {
+  "mpn": "TPS61023",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "synchronous_boost",
+  "source": "https://www.ti.com/product/TPS61023",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   0.5,
+   5.5
+  ],
+  "startup_min_V": 1.8,
+  "vout_V": [
+   2.2,
+   5.5
+  ],
+  "valley_limit_A": 3.7,
+  "low_high_ohm": [
+   0.047,
+   0.068
+  ],
+  "clock_kHz_above_1_5_V": 1000,
+  "clock_kHz_below_1_V": 500,
+  "caveat": "Pass-through above set point, no regulated step-down. Valley limit is distinct from peak limit. PFM at light load."
+ },
+ "TPS630701": {
+  "mpn": "TPS630701",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "buck_boost",
+  "source": "https://www.ti.com/lit/ds/symlink/tps63070.pdf",
+  "revision": "SLVSC58B Rev. B, March 2019",
+  "locator": "Page 1 and section 9.3, figure 37",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2,
+   16
+  ],
+  "fixed_output_V": 5,
+  "library_keys": [
+   "tps630701rnmr.pdf"
+  ],
+  "caveat": "Fixed 5 V variant. Do not assume adjustable feedback from the shared TPS63070 family sheet.",
+  "part_kinds": [
+   "TPS630701"
+  ]
+ },
+ "TPS63805": {
+  "mpn": "TPS63805",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "buck_boost",
+  "source": "https://www.ti.com/product/TPS63805",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   1.3,
+   5.5
+  ],
+  "startup_strictly_above_V": 1.8,
+  "vout_V": [
+   1.8,
+   5.2
+  ],
+  "caveat": "Check startup independently from running voltage. Distinguish power save and forced PWM modes, including reverse current."
+ },
+ "TPS63900": {
+  "mpn": "TPS63900",
+  "manufacturer": "Texas Instruments",
+  "role": "research_lead",
+  "topology": "buck_boost",
+  "source": "https://www.ti.com/product/TPS63900",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Product details and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   1.8,
+   5.5
+  ],
+  "vout_V": [
+   1.8,
+   5
+  ],
+  "vout_step_V": 0.1,
+  "peak_switch_limit_typ_A": 1.45,
+  "output_above_A": 0.4,
+  "output_condition": "VIN >= 2.0 V and VOUT = 3.3 V",
+  "library_keys": [
+   "tps63900.pdf"
+  ],
+  "caveat": "Check configured input current limit and SEL preset. Do not extrapolate load capability across the full envelope.",
+  "part_kinds": [
+   "TPS63900"
+  ]
+ },
+ "LT8705": {
+  "mpn": "LT8705",
+  "manufacturer": "Analog Devices",
+  "role": "research_lead",
+  "topology": "four_switch_buck_boost_controller",
+  "source": "https://www.analog.com/en/products/lt8705.html",
+  "revision": "Manufacturer product page, accessed 2026-12-17",
+  "locator": "Overview and features",
+  "scope": "Manufacturer summary for candidate screening only. Verify exact variant, ratings, package, pin mapping and application before modeling.",
+  "vin_V": [
+   2.8,
+   80
+  ],
+  "vout_V": [
+   1.3,
+   80
+  ],
+  "clock_kHz": [
+   100,
+   400
+  ],
+  "external_mosfets": 4,
+  "caveat": "2.8 V input requires EXTVCC above 6.4 V. Size the external N-channel bridge and sense network. Verify LT8705 versus LT8705A."
+ }
+}

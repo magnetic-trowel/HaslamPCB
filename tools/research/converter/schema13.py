@@ -58,7 +58,7 @@ def schema():
                 application=dict(oneOf=[row('application',family=dict(enum=FAMILIES),
                     companions=items(),features=items(dict(enum=FEATURES)),facts=facts),
                     obj(['controller','family','library_digest'],controller=TEXT,
-                        family=dict(const='buck'),library_digest=SHA)]),
+                        family=dict(enum=['buck','boost','buck_boost']),library_digest=SHA)]),
                 review=row('review',digest=SHA,limitations=items()))
     packet = obj(['request','parts','applications','sources','gaps'],request=ref('request'),
                  parts=keyed(ref('part')),applications=keyed(ref('application')),
