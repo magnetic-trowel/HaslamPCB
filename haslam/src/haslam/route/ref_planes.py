@@ -66,12 +66,25 @@ NAME = "haslam-ref:"         # zone name prefix: haslam-ref:<net>
 C0 = 299792458.0             # m/s
 BELOV_K = 0.5275             # wire-medium constant of Belov's cut-off (fields-si-emi.md section 5)
 
+# JEDEC supply ranges and LVTTL/LVCMOS noise margins by nominal supply (V): (supply min, supply max, noise margin, standard).
+# A load's supply tolerance below nominal is the budget of its rail's drop; a receiver's noise margin (the smaller of
+# V_OH min - V_IH min and V_IL max - V_OL max) the budget of the noise a reference change adds to its signal. Used where
+# no datasheet states the part's range, marked "assumed"; a rail between standards takes the nearest one's fractions.
+IO_STANDARDS = {
+    5.0: (4.5, 5.5, 0.4, "5 V TTL levels (V_OH 2.4/V_IH 2.0, V_IL 0.8/V_OL 0.4), supply +-10 %"),
+    3.3: (3.0, 3.6, 0.4, "JESD8-C LVTTL/LVCMOS (V_OH 2.4/V_IH 2.0, V_IL 0.8/V_OL 0.4)"),
+    2.5: (2.3, 2.7, 0.3, "JESD8-5 (V_OH 2.0/V_IH 1.7, V_IL 0.7/V_OL 0.4)"),
+    1.8: (1.65, 1.95, 0.18, "JESD8-7 (V_OH VDD-0.45/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.45)"),
+    1.5: (1.4, 1.6, 0.15, "JESD8-11 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
+    1.2: (1.14, 1.26, 0.12, "JESD8-12 (V_OH 0.75 VDD/V_IH 0.65 VDD, V_IL 0.35 VDD/V_OL 0.25 VDD)"),
+}
+
 DEFAULTS = dict(
     inner="adjacent",        # test switch: inner layers made planes before routing: "adjacent" (each inner layer next to
                              # an outer layer), "one" (only the one next to the outer layer with the most pads),
                              # "gnd-pwr" (that one the reference, the other adjacent one the rail of the most drop),
-                             # "choose" (gnd-pwr where its rail's drop outprices its reference changes, see
-                             # plane_choice; else "adjacent"), "off"
+                             # "choose" (gnd-pwr where plane_choice ranks it first: open connections, then
+                             # budgets exceeded, then budgets spent; else "adjacent"), "off"
     outer=True,              # test switch: two-layer boards get reference pours on both outer layers after routing
     stitch_fills=True,       # test switch: stitching vias between the reference's fills (islands, cavity lattice)
 )
@@ -205,33 +218,198 @@ def plane_rail(path, board, brief):
                 assumed.add(n)
     if not drops:
         return None, 0.0, "no rail carries a planned load"
-    n = max(drops, key=lambda k: (drops[k], k))
-    return n, drops[n], ("the rail whose shortest tree drops the most under the DC plan"
+    heads = {n: supply_headroom(board, brief, n) for n in drops}
+    u = {n: drops[n] / heads[n][0] if heads[n][0] else 0.0 for n in drops}
+    n = max(drops, key=lambda k: (u[k], drops[k], k))
+    return n, drops[n], ("the rail whose shortest tree under the DC plan spends the most of its loads' supply "
+                         f"tolerance ({u[n]:.3g} of {heads[n][0] * 1e3:.3g} mV: {heads[n][1]})"
                          + (" (assumed: class priors of the parts)" if n in assumed else ""))
 
 
-def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
-    """(gnd_pwr: bool, why) for the two inner layers next to the outer ones, each choice priced as the fraction of its
-    voltage a signal or a load loses (dV/V):
-    - a power plane of `rail` removes the drop its copper would have (plane_rail's `drop_v`, DC) from the rail's
-      voltage: x_rail = drop_v / V_rail (the brief's volts; "assumed" when the brief's are);
-    - and makes the outer layer next to it reference the rail: a signal changing between the outer layers then
-      changes between the ground and the rail planes, its return through the nearest capacitor between the two
-      (haslam.physics.return_path's ref_change: plane-pair inductance to it plus mounting, over Z0 t_r). Counted for
-      every net the brief knows an edge of with surface-mount pads on both outer layers (it must change layers; a
-      lower bound: the router may change layers on others), at the via size of its net class, to the capacitor nearest
-      any of its pads. With two ground planes the same change has a return via, which return_vias places within
-      return_path's tolerance, so it is not counted against that choice.
-    Ground plane plus power plane when x_rail exceeds the summed reference-change dV/V."""
+def io_standard(volts):
+    """(supply min, supply max, noise margin, name) scaled to `volts` from the nearest IO_STANDARDS entry (by ratio)."""
+    v = abs(float(volts))
+    nom = min(IO_STANDARDS, key=lambda s: abs(math.log(v / s)))
+    lo, hi, nm, name = IO_STANDARDS[nom]
+    k = v / nom
+    return lo * k, hi * k, nm * k, name if abs(k - 1) < 1e-6 else f"{name}, scaled from {nom:g} V to {v:.3g} V"
+
+
+def _rail_parts(board, rail):
+    """The footprints with a pad on `rail` that are not two-pad parts (the loads, not the capacitors)."""
+    return [f for f in board.footprints if len(f.pads) > 2 and any(p.net == rail for p in f.pads)]
+
+
+def supply_headroom(board, brief, rail):
+    """(volts, why) the rail may drop before a load on it leaves its supply range: the rail's voltage minus the highest
+    supply minimum of its loads, each from its datasheet (haslam.stage.ledger's library, V_supply_V) or else assumed
+    from the IO standard of the rail's voltage (IO_STANDARDS). (0, why) for a rail without a known voltage."""
+    from haslam.stage import ledger as L
+    volts = abs(float(((brief.get("nets") or {}).get(rail) or {}).get("volts") or 0.0))
+    if volts <= 0:
+        return 0.0, f"no voltage known for {rail}"
+    lo_std, _hi, _nm, name = io_standard(volts)
+    lib = L.library()
+    mins, cited = [], []
+    for f in _rail_parts(board, rail):
+        d = L.datasheet_for(f"{f.value} {getattr(f, 'lib_id', '') or ''}", f.value, lib) if lib else None
+        v = L.ds_value(d, "V_supply_V") if d else None
+        if v and v[1] < volts <= v[2] * 1.001:
+            mins.append(v[1])
+            cited.append(f"{f.ref} {v[1]:g} V ({v[3]})")
+    if mins:
+        lo = max(mins)
+        return max(volts - lo, 0.0), f"{rail} {volts:g} V, highest load minimum {lo:g} V: " + "; ".join(cited[:3])
+    return volts - lo_std, f"{rail} {volts:g} V, assumed: load supply minimum {lo_std:.3g} V of {name}"
+
+
+def _net_class(board, net):
+    """(track width, clearance) mm of `net`'s net class, else the Default class's, else the board minimums."""
     from haslam.board.kicad_file import netclass_of
+    r = board.rules
+    if r is None:
+        return 0.2, 0.2
+    cs = [r.netclasses.get(netclass_of(r, net)), r.netclasses.get("Default")]
+    w = next((float(c.track_width) for c in cs if c is not None and getattr(c, "track_width", None)),
+             float(getattr(r, "track_min", 0.0) or 0.2))
+    s = next((float(c.clearance) for c in cs if c is not None and getattr(c, "clearance", None)),
+             float(getattr(r, "clearance", 0.0) or 0.2))
+    return w, s
+
+
+def _mst(pts):
+    """[(i, j)] edges of the Euclidean minimum spanning tree of `pts` (Prim)."""
+    if len(pts) < 2:
+        return []
+    left = set(range(1, len(pts)))
+    best = {i: (math.dist(pts[0], pts[i]), 0) for i in left}
+    out = []
+    while left:
+        i = min(left, key=lambda k: best[k][0])
+        out.append((best[i][1], i))
+        left.discard(i)
+        for j in left:
+            d = math.dist(pts[i], pts[j])
+            if d < best[j][0]:
+                best[j] = (d, i)
+    return out
+
+
+def layer_changes(board, skip):
+    """{net: chance it changes outer layers}: on two signal layers each crossing of two nets' minimum spanning trees
+    sends one of the two to the other layer (each net half a change per crossing, at most 1); nets with pads on both
+    outer layers change for certain. `skip`: the plane nets (their pads reach the plane by vias)."""
+    from shapely.geometry import LineString
+    from shapely.strtree import STRtree
+    cu = copper_order(board)
+    pads, sides = {}, {}
+    for f in board.footprints:
+        for p in f.pads:
+            if p.net and p.net not in skip:
+                pads.setdefault(p.net, set()).add((p.x, p.y))
+                if not p.drill:
+                    sides.setdefault(p.net, set()).update(l for l in p.layers or [] if l in (cu[0], cu[-1]))
+    segs, owner = [], []
+    for net, pts in pads.items():
+        pts = sorted(pts)
+        for i, j in _mst(pts):
+            segs.append(LineString([pts[i], pts[j]]))
+            owner.append(net)
+    hits = {}
+    if segs:
+        tree = STRtree(segs)
+        for k, s in enumerate(segs):
+            for m in tree.query(s):
+                m = int(m)
+                if m > k and owner[m] != owner[k] and s.crosses(segs[m]):
+                    hits[owner[k]] = hits.get(owner[k], 0) + 1
+                    hits[owner[m]] = hits.get(owner[m], 0) + 1
+    return {n: 1.0 if len(sides.get(n, ())) >= 2 else min(1.0, 0.5 * hits.get(n, 0)) for n in pads}
+
+
+def routing_room(board, skip, layers=2, bin_mm=2.0):
+    """Pre-route congestion of the outer layers (RUDY, Spindler and Johannes 2007, as haslam.stage.resources): each net
+    with pads, other than the plane nets `skip` (their pads reach the plane by vias), demands its pads' Euclidean
+    minimum spanning tree length x (track width + clearance) of copper, spread evenly over its pads' bounding box;
+    `layers` signal layers each supply one mm^2 of copper per mm^2 of board. -> dict(overflow mm^2, demand mm^2,
+    connections): the demand above the supply, bin by bin, and the connections it is made of (the expected open
+    connections are overflow / demand x connections)."""
+    import numpy as np
+    pads = {}
+    for f in board.footprints:
+        for p in f.pads:
+            if p.net and p.net not in skip:
+                pads.setdefault(p.net, []).append((p.x, p.y))
+    outline = [g for g in (board.outline or []) if g is not None and not g.is_empty]
+    if not outline:
+        return dict(overflow=0.0, demand=0.0, connections=0)
+    x0, y0, x1, y1 = unary_union(outline).bounds
+    nx, ny = max(1, int(math.ceil((x1 - x0) / bin_mm))), max(1, int(math.ceil((y1 - y0) / bin_mm)))
+    rho = np.zeros((ny, nx))
+    demand, conns = 0.0, 0
+    for net, pts in pads.items():
+        pts = sorted(set(pts))
+        if len(pts) < 2:
+            continue
+        length = sum(math.dist(pts[i], pts[j]) for i, j in _mst(pts))
+        w, s = _net_class(board, net)
+        a = length * (w + s)
+        demand += a
+        conns += len(pts) - 1
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        i0, i1 = int((min(xs) - x0) // bin_mm), int((max(xs) - x0) // bin_mm)
+        j0, j1 = int((min(ys) - y0) // bin_mm), int((max(ys) - y0) // bin_mm)
+        i0, i1 = max(0, min(i0, nx - 1)), max(0, min(i1, nx - 1))
+        j0, j1 = max(0, min(j0, ny - 1)), max(0, min(j1, ny - 1))
+        rho[j0:j1 + 1, i0:i1 + 1] += a / ((i1 - i0 + 1) * (j1 - j0 + 1))
+    supply = np.zeros((ny, nx))
+    shape = unary_union(outline)
+    for j in range(ny):
+        for i in range(nx):
+            b_ = box(x0 + i * bin_mm, y0 + j * bin_mm, x0 + (i + 1) * bin_mm, y0 + (j + 1) * bin_mm)
+            supply[j, i] = layers * b_.intersection(shape).area
+    over = float(np.maximum(rho - supply, 0.0).sum())
+    return dict(overflow=over, demand=demand, connections=conns)
+
+
+def _io_margin(board, brief, net, edge):
+    """(noise margin as a fraction of the signal's swing, why) of `net`'s receivers: the IO standard (io_standard) of
+    the lowest margin among its driver's supply rails, else among all the board's rails (assumed)."""
+    nets = brief.get("nets") or {}
+    rails = {n: abs(float(v.get("volts"))) for n, v in nets.items()
+             if v.get("role") == "rail" and v.get("volts") and 0.5 <= abs(float(v.get("volts"))) <= 5.5}
+    ref = edge.get("driver_ref")
+    mine = sorted({rails[p.net] for f in board.footprints if f.ref == ref for p in f.pads if p.net in rails})
+    pool, how = (mine, f"driver {ref}'s rails") if mine else (sorted(set(rails.values())), "assumed: the board's rails")
+    if not pool:
+        lo, hi, nm, name = io_standard(3.3)
+        return nm / 3.3, f"assumed: no logic rail known, {name}"
+    v = min(pool, key=lambda x: io_standard(x)[2] / x)
+    return io_standard(v)[2] / v, f"{how}, {v:g} V: {io_standard(v)[3]}"
+
+
+def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
+    """(gnd_pwr: bool, why): two ground planes or a ground plane and a power plane of `rail` on the two inner layers
+    next to the outer ones, each choice scored by what it spends against its own budgets, ranked as the joint loop
+    ranks boards: open connections first, then the budgets exceeded, then the budgets spent.
+    - open connections: the outer layers' pre-route congestion (routing_room) with the plane nets' pads on vias:
+      a power plane also takes `rail`'s demand off them; expected open = overflow / demand x connections;
+    - the rail (two ground planes only; the power plane holds it): its shortest-tree drop (`drop_v`, plane_rail)
+      over its loads' supply tolerance (supply_headroom: datasheets, else the IO standard of its voltage, assumed);
+    - reference changes (ground and power planes only; with two ground planes return_vias gives each change a
+      return via within return_path's tolerance): for every net the brief knows an edge of, weighted by its chance
+      of changing outer layers (layer_changes: crossings of the nets' spanning trees), the dV/V of its return through the nearest capacitor
+      between the planes (haslam.physics.return_path: plane-pair inductance to it plus mounting, over Z0 t_r) over
+      its receivers' noise margin (_io_margin: the IO standard of its driver's supply, assumed).
+    A budget's spend u = spend / budget; exceeded counts max(0, u - 1). Ground and power planes when their
+    (open, exceeded, spent) is lower."""
     from haslam.physics import return_path as RP
     if rail is None or drop_v <= 0:
         return False, dict(why="no rail drop to remove")
-    info = (brief.get("nets") or {}).get(rail) or {}
-    volts = abs(float(info.get("volts") or 0.0))
-    if volts <= 0:
-        return False, dict(why=f"no voltage known for {rail}")
-    x_rail = drop_v / volts
+    head, head_why = supply_headroom(board, brief, rail)
+    if head <= 0:
+        return False, dict(why=head_why)
+    u_rail = drop_v / head
     st = board.stackup
     cu = list(st.copper)
     i, j = sorted((cu.index(gnd_layer), cu.index(pwr_layer)))
@@ -242,7 +420,6 @@ def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
         if len(f.pads) == 2 and ns == {gnd, rail}:
             caps.append((f.x, f.y))
     edges = RP.net_edges(brief)[0]
-    r = board.rules
     sides = {}
     for f in board.footprints:
         for p in f.pads:
@@ -250,25 +427,46 @@ def plane_choice(board, brief, rail, drop_v, gnd, pwr_layer, gnd_layer):
                 for l in p.layers or []:
                     if l in (cu[0], cu[-1]):
                         sides.setdefault(p.net, {}).setdefault(l, []).append((p.x, p.y))
-    x_ret, nets = 0.0, []
+    us, nets = [], []
+    bnets = brief.get("nets") or {}
+    change = layer_changes(board, {gnd, rail})
     for n, by in sides.items():
-        if len(by) < 2:
+        p_n = change.get(n, 0.0)
+        if p_n <= 0:
             continue
-        nc = r.netclasses.get(netclass_of(r, n)) if r is not None else None
-        dflt = r.netclasses.get("Default") if r is not None else None
-        dia = next((float(c.via_diameter) for c in (nc, dflt) if c is not None and getattr(c, "via_diameter", None)),
-                   None)
+        dia = _via_dia(board, n)
         if not dia:
             continue
         pts = [q for qs in by.values() for q in qs]
         d = min((math.dist(c, q) for c in caps for q in pts), default=RP.RAY_MM)
-        l_x = RP.plane_pair_l(max(t_pp, 0.02), d, dia / 2) + RP.MOUNT_L
-        x = RP.dv(l_x, float(edges[n]["t_r_ns"]))
-        x_ret += x
-        nets.append(dict(net=n, dv=round(x, 4), cap_mm=round(d, 2)))
-    why = dict(rail=rail, x_rail=round(x_rail, 5), x_ref_changes=round(x_ret, 5), nets=len(nets),
-               volts_assumed=bool(info.get("volts_assumed")), worst=sorted(nets, key=lambda e: -e["dv"])[:3])
-    return x_rail > x_ret, why
+        x = RP.dv(RP.plane_pair_l(max(t_pp, 0.02), d, dia / 2) + RP.MOUNT_L, float(edges[n]["t_r_ns"]))
+        m, mwhy = _io_margin(board, brief, n, (bnets.get(n) or {}).get("edge") or {})
+        us.append(p_n * x / m)
+        nets.append(dict(net=n, dv=round(x, 4), margin=round(m, 4), u=round(x / m, 3), p_change=round(p_n, 3),
+                         cap_mm=round(d, 2), why=mwhy))
+    room = {k: routing_room(board, skip) for k, skip in (("gnd-gnd", {gnd}), ("gnd-pwr", {gnd, rail}))}
+
+    def opened(r):
+        return r["overflow"] / r["demand"] * r["connections"] if r["demand"] > 0 else 0.0
+    score = {"gnd-gnd": (opened(room["gnd-gnd"]), max(0.0, u_rail - 1.0), u_rail),
+             "gnd-pwr": (opened(room["gnd-pwr"]), sum(max(0.0, u - 1.0) for u in us), sum(us))}
+    key = {k: (round(v[0], 3), round(v[1], 6), round(v[2], 6)) for k, v in score.items()}
+    pick = key["gnd-pwr"] < key["gnd-gnd"]
+    why = dict(rail=rail, u_rail=round(u_rail, 4), headroom_mv=round(head * 1e3, 2), headroom_why=head_why,
+               u_ref_changes=round(sum(us), 4), nets=len(nets), worst=sorted(nets, key=lambda e: -e["u"])[:3],
+               expected_open={k: round(v[0], 2) for k, v in score.items()},
+               overflow_mm2={k: round(v["overflow"], 1) for k, v in room.items()},
+               score={k: list(v) for k, v in key.items()}, choice="gnd-pwr" if pick else "gnd-gnd")
+    return pick, why
+
+
+def _via_dia(board, net):
+    from haslam.board.kicad_file import netclass_of
+    r = board.rules
+    if r is None:
+        return None
+    cs = [r.netclasses.get(netclass_of(r, net)), r.netclasses.get("Default")]
+    return next((float(c.via_diameter) for c in cs if c is not None and getattr(c, "via_diameter", None)), None)
 
 
 def belov_fp(a_mm, r_mm, er):

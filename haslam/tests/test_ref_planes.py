@@ -105,3 +105,44 @@ def test_tree_drop_sums_subtree_currents_along_the_shortest_tree():
     inj = {"S.1": 3.0, "A.1": -1.0, "B.1": -2.0}          # X carries no current: not in the tree
     assert abs(R.tree_drop(pts, inj, 0.001) - (3.0 * 10 + 2.0 * 10) * 0.001) < 1e-12
     assert R.tree_drop({"S.1": (0, 0)}, {"S.1": 1.0}, 0.001) == 0.0
+
+
+def test_io_standard_scales_from_the_nearest_jedec_range():
+    lo, hi, nm, name = R.io_standard(3.3)
+    assert (lo, hi, nm) == (3.0, 3.6, 0.4) and "JESD8-C" in name
+    lo, hi, nm, name = R.io_standard(3.0)                  # nearest 3.3 V, scaled
+    assert lo == pytest.approx(3.0 * 3.0 / 3.3) and nm == pytest.approx(0.4 * 3.0 / 3.3) and "scaled" in name
+    assert R.io_standard(1.8)[2] == pytest.approx(0.18)
+
+
+def _pad(net, x, y, layers=("F.Cu",), drill=0.0):
+    return SimpleNamespace(net=net, x=x, y=y, layers=list(layers), drill=drill)
+
+
+def _fp_board(pads, outline=box(0, 0, 20, 20)):
+    rules = SimpleNamespace(clearance=0.2, track_min=0.2, netclasses={}, netclass_patterns=[])
+    st = SimpleNamespace(copper=["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"])
+    fp = SimpleNamespace(ref="U1", value="X", pads=list(pads), x=0, y=0)
+    return SimpleNamespace(footprints=[fp], outline=[outline], rules=rules, stackup=st, layers={})
+
+
+def test_layer_changes_count_spanning_tree_crossings():
+    # A and B cross once: half a change each; C is apart; D has pads on both outer layers
+    b = _fp_board([_pad("A", 0, 5), _pad("A", 10, 5), _pad("B", 5, 0), _pad("B", 5, 10),
+                   _pad("C", 15, 15), _pad("C", 18, 15), _pad("D", 1, 18), _pad("D", 3, 18, ("B.Cu",)),
+                   _pad("GND", 2, 2), _pad("GND", 8, 8)])
+    p = R.layer_changes(b, {"GND"})
+    assert p["A"] == p["B"] == pytest.approx(0.5) and p["C"] == 0.0 and p["D"] == 1.0
+    assert "GND" not in p
+
+
+def test_routing_room_overflows_only_above_the_layers_supply(monkeypatch):
+    monkeypatch.setattr(R, "_net_class", lambda board, net: (0.2, 0.2))
+    # ten parallel 10 mm nets in a 2 x 10 mm strip: 40 mm^2 of demand on 20 mm^2 of board
+    pads = [p for k in range(10) for p in (_pad(f"N{k}", 0.1, 0.1 + 0.18 * k), _pad(f"N{k}", 9.9, 0.1 + 0.18 * k))]
+    b = _fp_board(pads, outline=box(0, 0, 10, 2))
+    two = R.routing_room(b, set(), layers=2, bin_mm=10.0)
+    one = R.routing_room(b, set(), layers=1, bin_mm=10.0)
+    assert two["demand"] == pytest.approx(10 * 9.8 * 0.4) and two["connections"] == 10
+    assert two["overflow"] == pytest.approx(max(0.0, 39.2 - 40.0)) and one["overflow"] == pytest.approx(39.2 - 20.0)
+    assert R.routing_room(b, {f"N{k}" for k in range(10)})["demand"] == 0.0
