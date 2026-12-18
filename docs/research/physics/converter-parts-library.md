@@ -5,7 +5,7 @@
 Scope: the `tools/research/converter/parts/` records, their schema (`partlib.py`), what each class must supply, and the records collected so far. Not here: how the solvers use part data -> [converter-synthesis](converter-synthesis.md), [buck-engine](buck-engine.md); review findings that motivated several records -> [converter-synthesis-audit](converter-synthesis-audit.md).
 Keys: parts library, partlib, part record, haslam.part/1, component data, datasheet facts, inductance vs current, saturation curve, core loss fit, Steinmetz, DC bias derating, MLCC ESR, impedance curve, ESL, Schottky VF curve, MOSFET gate charge, Coss, clock setting equation, RT equation, FSW resistor, current limit peak valley, SPICE model reference, research record, gaps
 
-- Provenance: 2026-12-18, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
+- Provenance: 2026-12-18, branch `claude/friendly-shannon-xzo5h5` on top of `physics/buck-first-principles` at `729a698b`, merged with `8332dc6e`. Research records only: no approval, no review binding, no change to `catalog13.json`, `library13.json` or `reviews13.json`. Promoting a record into the reviewed catalog is a separate reviewed change (README "To onboard a variant").
 - Method: research agents read primary datasheets, characterization sheets, product pages and vendor SPICE models, one connection per host, with every download cached and hashed. Each number cites a source id and a locator. Curves record how they were obtained.
 
 ## Record layout
@@ -146,12 +146,12 @@ Check: integrating each digitized Coss curve from 0 to 15 V gives Qoss 20.3 nC (
 
 ## Record facts that disagree with the code
 
-Each line: what the record says, the code or catalog it contradicts, and the change it implies.
+Each line: what the record says, the code or catalog it contradicts, and the change it implies. Items 1–4 and 14 were written against `729a698b`; `2a0e1dfa` (codex) fixed them by binding `stage15` to the Coilcraft XGL6060-103/153 (`catalog13.json`) with DC-bias drop, tolerance, lands and DCR, and by mapping D1 pin 1 to the cathode. XGL6060 has no record here yet. Line numbers are at `8332dc6e`.
 
-1. Peak inductor current near 6 A needs a 6×6 mm class part: of the XGL4030 values only 2.2 µH reaches Isat (30 %) ≥ 6 A; 3.3–5.6 µH reach 4.2–5.3 A. `XAL6060-103MEC`, `XAL7070-153MEC`, `744393465100` and `744393465150` do (audit [A2](converter-synthesis-audit.md)).
-2. Inductance falls 12–26 % at 6 A in the 10 µH and 15 µH parts (`L(6 A)` column). `stage15` uses a constant L; ripple and the current-limit margin need `inductance_vs_current`.
-3. `stage15.py:104` draws the XGL4030 lands at ±1.4 mm, 1.3×3.4 mm. Coilcraft Doc 1575-4 gives ±1.185 mm, 0.98×3.4 mm.
-4. `stage15.py:63` pairs 10 µH with 26 mΩ and 15 µH with 40 mΩ. The 6 A capable records give 18–29.8 mΩ at 10 µH and 25.7–31.1 mΩ at 15 µH (typ to max), so the 15 µH copper loss in `stage15` is high by about 30–55 %.
+1. Fixed in `2a0e1dfa`. Peak inductor current near 6 A needs a 6×6 mm class part: of the XGL4030 values only 2.2 µH reaches Isat (30 %) ≥ 6 A; 3.3–5.6 µH reach 4.2–5.3 A. `XAL6060-103MEC`, `XAL7070-153MEC`, `744393465100` and `744393465150` do (audit [A2](converter-synthesis-audit.md)).
+2. Fixed in `2a0e1dfa` (`switch15.operating` applies the typical bias drop and the 20 % tolerance). Inductance falls 12–26 % at 6 A in the 10 µH and 15 µH records (`L(6 A)` column).
+3. Fixed in `2a0e1dfa` (lands now come from the magnet card). At `729a698b`, `stage15` drew XGL4030 lands at ±1.4 mm, 1.3×3.4 mm; Coilcraft Doc 1575-4 gives ±1.185 mm, 0.98×3.4 mm.
+4. Fixed in `2a0e1dfa` (DCR from the magnet card). At `729a698b`, `stage15` paired 10 µH with 26 mΩ and 15 µH with 40 mΩ; the 6 A capable records give 18–29.8 mΩ at 10 µH and 25.7–31.1 mΩ at 15 µH.
 5. The XGL4030 loss is unpublished. The sibling XGL4020 model indicates that `buck/real8c.py` `ac_excess` and core loss are low by several times; this is not checked for XGL4030.
 6. `package15b.py:82` (LTC3119 RT) is the exact inverse of the data-sheet equation. The data sheet's 7/8 A limit (`catalog13` limit) is an average-current limit measured without switching; the switching peak limit is about 11 A typ, so a peak-current check against 7 A is conservative.
 7. `MP28167GQ-A` sets its clock over I2C to 500 or 750 kHz, off the `stage15` 400/600 kHz grid, and limits valley and average current, not peak current. `MP3437GRP` runs only at 600 kHz.
@@ -161,9 +161,9 @@ Each line: what the record says, the code or catalog it contradicts, and the cha
 11. `TPS62932DRLR` in `catalog13` cites `tps62932.pdf`; the current data sheet for both parts is `tps62933.pdf` (SLUSEA4D).
 12. `LM27402`: the catalog13 sense network (806 Ω, 220 nF: 177.3 µs) matches the XGL4030-562 L/DCR of 177.8 µs. With RSET = 12 kΩ the peak trip is `(ICS−·RSET ± VOFFSET)/DCR` = 3.1–4.2 A over ICS−, offset and DCR tolerance. CSBY (47–100 pF) is missing from `catalog13` `networks.discrete`.
 13. `buck/real8c.py` FET constants (Coss 208 pF, Qoss 6 nC, plateau 2.5 V) fit `CSD17577Q3AT` only. The three alternatives have Qoss 18–30 nC, Coss 790–1040 pF at 15 V and plateaus 2.6–3.1 V. Rds tempco at 125 °C: 1.39 (BSZ050N03LS, 10 V curve), 1.49 (NTTFS4C06N), 1.35 (SiSA04DN, 4.5 V) against 1.43 in `real8c`.
-14. `stage15` wires D1 pin 1 to SW; every diode record has pin 1 = cathode, so D1 needs a pin map (audit [E2](converter-synthesis-audit.md)).
+14. Fixed in `2a0e1dfa`. Every diode record has pin 1 = cathode (audit [E2](converter-synthesis-audit.md)).
 15. `stage15` `ASSUMPTIONS` diode model 0.36 V + 0.018 Ω understates the slope: the 3 A parts fit about 0.05 Ω at 25 °C over 0.5–3 A.
-16. `stage15.py:63-64` offers output C 22 or 47 µF, and `switch15.py:58` integrates with that nominal value (`control15b.py:21` derates it to 0.8 only in stress rows). At a 12 V output the real small-signal capacitance of 1206/1210 parts is 4.87–13.6 µF at 22 µF nominal and 9.68–11.4 µF at 47 µF nominal: 1.6–4.9 times less.
+16. `stage15.py:112-113` offers output C 22 or 47 µF, and `switch15.py:58` integrates with that nominal value (`control15b.py:21` derates it to 0.8 only in stress rows). At a 12 V output the real small-signal capacitance of 1206/1210 parts is 4.87–13.6 µF at 22 µF nominal and 9.68–11.4 µF at 47 µF nominal: 1.6–4.9 times less.
 17. The 47 µF parts that exist in 1206/1210 are rated 16 V, 1.33 times a 12 V output; only TDK lists a 25 V one, without curves.
 18. `stage15` `ASSUMPTIONS` ESR 3 mΩ (input) and 4 mΩ (output) are above every netlist value at 400–600 kHz and 0 V (2.04–3.14 mΩ). At 12 V bias `CL31A226KAHNNNE` reaches 4.10 mΩ at 500 kHz.
 19. `library13.json` gives the TDK 1206 lands as ±1.475 mm, 1.15×1.8 mm without a source; Samsung's 3216 table has the same centres with lands 0.10 mm longer.
